@@ -1,2 +1,2 @@
 django==1.9.2
-guinicorn==19.4
+gunicorn==19.4
