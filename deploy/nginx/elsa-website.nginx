@@ -10,6 +10,7 @@ server {
         }
 
     location /assets/ {
+        autoindex on;
         root /assets/;
     }
 }
