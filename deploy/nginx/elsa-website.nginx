@@ -7,10 +7,9 @@ server {
 
     location / {
         index index.html;
-        }
+    }
 
-    location /assets/ {
+    location /assets {
         autoindex on;
-        root /assets/;
     }
 }
