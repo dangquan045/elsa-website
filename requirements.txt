@@ -2,3 +2,8 @@ django==1.9.2
 gunicorn==19.4
 
 # For deploy
+# from http://www.merixstudio.com/blog/django-fabric/
+#
+# fabric
+# fabric-virtualenv
+# unipath
