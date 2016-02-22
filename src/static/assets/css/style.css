@@ -158,6 +158,24 @@ img { max-width: 100%; }
 .btn-link-2:hover, .btn-link-2:focus, 
 .btn-link-2:active { outline: 0; opacity: 0.6; color: #fff; }
 
+.btn-link-3 {
+	position: relative;
+	display: inline-block;
+	height: 40px;
+    width: 135px;
+	margin: 0 5px;
+	padding: 10px 20px 0 20px;
+	background: #71b3fa;
+	border: 0;
+	font-size: 18px;
+    font-weight: 500;
+    line-height: 16px;
+    color: #fff;
+    -moz-border-radius: 4px; -webkit-border-radius: 4px; border-radius: 4px;
+}
+.btn-link-3:hover, .btn-link-3:focus, .btn-link-3:active { outline: 0; opacity: 0.6; color: #fff; }
+
+
 
 /***** Divider *****/
 
