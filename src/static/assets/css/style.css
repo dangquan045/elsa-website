@@ -118,15 +118,15 @@ img { max-width: 100%; }
 	position: relative;
 	display: inline-block;
 	height: 40px;
-    width: 130px;
+    width: 135px;
 	margin: 0 5px;
 	padding: 10px 20px 0 20px;
-	background: #71b3fa;
+	background: url(../img/downloadbutton/googleplay.png) center center no-repeat;
 	border: 0;
 	font-size: 18px;
     font-weight: 500;
     line-height: 16px;
-    color: #000;
+    color: #fff;
     -moz-border-radius: 4px; -webkit-border-radius: 4px; border-radius: 4px;
 }
 .btn-link-1:hover, .btn-link-1:focus, .btn-link-1:active { outline: 0; opacity: 0.6; color: #fff; }
@@ -147,16 +147,16 @@ img { max-width: 100%; }
     width: 130px;
 	margin: 0 5px;
 	padding: 10px 20px 0 20px;
-	background: #fff;
+	background: url(../img/downloadbutton/appstore.png) center center no-repeat;
 	border: 0;
 	font-size: 18px;
     font-weight: 500;
     line-height: 16px;
-    color: #000;
+    color: skyblue;
     -moz-border-radius: 4px; -webkit-border-radius: 4px; border-radius: 4px;
 }
 .btn-link-2:hover, .btn-link-2:focus, 
-.btn-link-2:active, .btn-link-2:active:focus { outline: 0; opacity: 1; background: rgba(0, 0, 0, 0.3); color: #fff; }
+.btn-link-2:active { outline: 0; opacity: 0.6; color: #fff; }
 
 
 /***** Divider *****/
