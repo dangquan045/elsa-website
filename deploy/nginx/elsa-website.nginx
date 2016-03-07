@@ -11,19 +11,17 @@ server {
     }
 
     location /privacy {
-        privacy assets/privacy.html;
+        default_type "text/html";
+        alias /opt/elsa-website/src/static/assets/privacy.html;
     }
 
     location /terms {
-        terms assets/terms.html;
+        default_type "text/html";
+        alias /opt/elsa-website/src/static/assets/terms.html;
     }
 
     location /assets {
         autoindex on;
     }
 
-    location / {
-            include         uwsgi_params;
-            uwsgi_pass      unix:/opt/elsa-website/tmp/gunicorn.sock;
-    }
 }
