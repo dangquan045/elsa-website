@@ -1,0 +1,15 @@
+##
+# Elsa Website
+##
+server {
+    listen     80;
+    root       /opt/elsa-website/src/static;
+
+    location / {
+        index index.html;
+    }
+
+    location /assets {
+        autoindex on;
+    }
+}
