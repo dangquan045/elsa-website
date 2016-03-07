@@ -8,9 +8,6 @@ server {
 
     location / {
         index index.html;
-    }
-
-    location /assets {
         autoindex on;
     }
 
