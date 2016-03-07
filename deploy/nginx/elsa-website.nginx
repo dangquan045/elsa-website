@@ -8,11 +8,22 @@ server {
 
     location / {
         index index.html;
+    }
+
+    location /privacy {
+        privacy assets/privacy.html;
+    }
+
+    location /terms {
+        terms assets/terms.html;
+    }
+
+    location /assets {
         autoindex on;
     }
 
     location / {
             include         uwsgi_params;
             uwsgi_pass      unix:/opt/elsa-website/tmp/gunicorn.sock;
-        }
+    }
 }

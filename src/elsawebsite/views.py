@@ -24,4 +24,4 @@ class PrivacyView(MarkdownView):
 
 
 class TermsView(MarkdownView):
-    markdown = markdown_template("terms.md")
+    markdown = markdown_template("terms.html.md")
