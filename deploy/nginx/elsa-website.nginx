@@ -2,16 +2,6 @@
 # Elsa Website
 ##
 
-upstream app_server {
-    # fail_timeout=0 means we always retry an upstream even if it failed
-    # to return a good HTTP response
-
-    # for UNIX domain socket setups
-    server unix:/opt/elsa-website/tmp/gunicorn.sock fail_timeout=0;
-
-    # for a TCP configuration
-    # server 192.168.0.7:8000 fail_timeout=0;
-  }
 server {
     listen     80;
     root       /opt/elsa-website/src/static;
@@ -23,4 +13,9 @@ server {
     location /assets {
         autoindex on;
     }
+
+    location / {
+            include         uwsgi_params;
+            uwsgi_pass      unix:/opt/elsa-website/tmp/gunicorn.sock;
+        }
 }
