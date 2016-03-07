@@ -14,10 +14,10 @@
         <link rel="stylesheet" href="assets/typicons/typicons.min.css">
         <link rel="stylesheet" href="assets/css/animate.css">
         <link rel="stylesheet" href="assets/css/magnific-popup.css">
-		<link rel="stylesheet" href="assets/css/form-elements.css">
+				<link rel="stylesheet" href="assets/css/form-elements.css">
         <link rel="stylesheet" href="assets/css/style.css">
         <link rel="stylesheet" href="assets/css/media-queries.css">
-      <link rel="shortcut icon" href=assets/ico.ico/favicon-32x32.png>
+      	<link rel="shortcut icon" href=assets/ico.ico/favicon-32x32.png>
 
         <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
         <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
@@ -73,6 +73,40 @@
         <meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
         <meta name="theme-color" content="#ffffff">
 
+				<style>
+				.fake_ios_link {
+					display: inline-block;
+					height: 40px;
+				    width: 130px;
+					margin: 0 5px;
+					padding: 10px 20px 0 20px;
+					background: url(assets/img/downloadbutton/appstore.jpg) center center no-repeat;
+					border: 0;
+					font-size: 18px;
+				    font-weight: 500;
+				    line-height: 16px;
+				    color: skyblue;
+				    -moz-border-radius: 4px; -webkit-border-radius: 4px; border-radius: 4px;
+				}
+				/*responsive youtube video*/
+				.videowrapper {
+				    float: none;
+				    clear: both;
+				    width: 100%;
+				    position: relative;
+				    padding-bottom: 56.25%;
+				    padding-top: 25px;
+				    height: 0;
+				}
+				.videowrapper iframe {
+				    position: absolute;
+				    top: 0;
+				    left: 0;
+				    width: 100%;
+				    height: 100%;
+				}
+				</style>
+
     </head>
 
     <body>
@@ -95,9 +129,9 @@
 							<span class="sr-only">Toggle navigation</span>
 							<span class="icon-bar"></span>
 							<span class="icon-bar"></span>
-							<span class="icon-bar"></span>onclick="trackOutboundLink('http://www.example.com');
+							<span class="icon-bar"></span>
 						</button>
-						<a class="navbar-brand" href="index.html">ELSA - Your Personal English Speech Assistant</a>
+						<a class="navbar-brand" style="background: url(assets/img/elsa-logo-127x43.png) left center no-repeat;" href="index.html">ELSA - Your Personal English Speech Assistant</a>
 					</div>
 					<!-- Collect the nav links, forms, and other content for toggling -->
 					<div class="collapse navbar-collapse" id="top-navbar-1">
@@ -130,10 +164,11 @@
                             <div class="top-big-link">
 		                    	<a class="btn btn-link-1" target="_blank"
                                    href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa"
-                                   onclick="trackOutboundLink('https://play.google.com/store/apps/details?id=us.nobarriers.elsa');" ></a>
+                                   onclick="trackOutboundLink('https://play.google.com/store/apps/details?id=us.nobarriers.elsa');return false;" ></a>
 		                    	<!--img class="btn btn-link-2 scroll-link" -->
-                                <a href="#" onclick="trackOutboundLink('#apple-store');">
-                                    <img src="assets/img/downloadbutton/appstore.jpg" data-no-retina>
+													<a class="btn fake_ios_link" target="_blank" href="#" onclick="trackOutboundLink('#apple-store');return false;"></a>
+                                <!--<a href="#" onclick="trackOutboundLink('#apple-store');return false;">
+                                    <img src="assets/img/downloadbutton/appstore.jpg" data-no-retina>-->
                                 </a>
 		                    </div>
                             <div class="top-big-link">
@@ -234,8 +269,12 @@
 	                    </p>
 	                </div>
 	            </div>
-	            <div><iframe width="650" height="365" src="https://www.youtube.com/embed/X1rqAx_oLVg" frameborder="0" allowfullscreen></iframe>
+	            <div class="row">
+								<div class="col-xs-12 col-sm-10 col-sm-offset-1 col-md-8 col-md-offset-2 col-lg-6 col-lg-offset-3">
+	            		<div class="videowrapper"><iframe width="650" height="365" src="https://www.youtube.com/embed/X1rqAx_oLVg?rel=0&amp;fs=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
                     </div>
+								</div>
+							</div>
 	            <div class="row">
 	            	<div class="col-sm-12 section-bottom-button wow fadeInUp">
                         <a class="btn btn-link-3 scroll-link" href="#top-content">Download</a>
@@ -315,7 +354,7 @@
 	            <div class="row">
 	            	<div class="col-sm-12 section-bottom-button wow fadeInUp">
                         <a class="btn btn-link-3" target="_blank" href="http://blog.elsanow.io"
-                           onclick="trackOutboundLink('http://blog.elsanow.io');" >Visit blog</a>
+                           onclick="trackOutboundLink('http://blog.elsanow.io');return false;" >Visit blog</a>
 	            	</div>
 	            </div>
 	        </div>
@@ -375,8 +414,8 @@ Previously was a senior Speech<br>Scientist at Telefonica research</p>
 	                    <h3>Joao Nuno</h3>
 	                    <p>
 Applied Statistics on The Faculty of Sciences in University of Lisbon<br>
-Co-Created the Frappe Recommendation engine<br>
-Worked in Telefonica core project.<br>
+Co-Created the Frappe Recommendation<br>engine used by Mozilla<br>
+Worked in Telefonica core projects.<br>
 Can hold his breath for almost 2 minutes</p>
 	                    
                     </div> 
@@ -552,11 +591,11 @@ Founder of International Dialects of English Archive</p>
               <div><p>Or reach us here</p></div>
                     <div class="col-sm-12 footer-social">
                     	<a target="_blank" href="https://www.facebook.com/elsanow"
-                           onclick="trackOutboundLink('https://www.facebook.com/elsanow');" ><span class="typcn typcn-social-facebook"></span></a>
+                           onclick="trackOutboundLink('https://www.facebook.com/elsanow');return false;" ><span class="typcn typcn-social-facebook"></span></a>
                     	<a target="_blank" href="https://twitter.com/elsa_now"
-                           onclick="trackOutboundLink('https://twitter.com/elsa_now');" ><span class="typcn typcn-social-twitter"></span></a>
+                           onclick="trackOutboundLink('https://twitter.com/elsa_now');return false;" ><span class="typcn typcn-social-twitter"></span></a>
                     	<a target="_blank" href="https://www.instagram.com/elsanow.io"
-                           onclick="trackOutboundLink('https://www.instagram.com/elsanow.io');" ><span class="typcn typcn-social-instagram"></span></a>
+                           onclick="trackOutboundLink('https://www.instagram.com/elsanow.io');return false;" ><span class="typcn typcn-social-instagram"></span></a>
                     </div>
 	            </div>
 	            <div class="row">
