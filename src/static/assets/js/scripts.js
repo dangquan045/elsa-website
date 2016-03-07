@@ -14,6 +14,8 @@ function scroll_to(clicked_link, nav_height) {
 
 jQuery(document).ready(function() {
 	
+$('.readmore').readmore({ collapsedHeight: 55 });
+  
 	/*
 	    Navigation
 	*/
@@ -25,10 +27,10 @@ jQuery(document).ready(function() {
     /*
         Background slideshow
     */
-    $('.top-content').backstretch("assets/img/backgrounds/bg_2.png");
-    $('.how-it-works-container').backstretch("assets/img/backgrounds/bg_2.png");
-    $('.blog-container').backstretch("assets/img/backgrounds/bg_2.png");
-    $('.testimonials-container').backstretch("assets/img/backgrounds/bg_2.png");
+    $('.top-content').backstretch("assets/img/backgrounds/bg10.jpg");
+    $('.how-it-works-container').backstretch("assets/img/backgrounds/bg10.jpg");
+    $('.blog-container').backstretch("assets/img/backgrounds/bg10.jpg");
+    $('.testimonials-container').backstretch("assets/img/backgrounds/bg10.jpg");
     
     $('#top-navbar-1').on('shown.bs.collapse', function(){
     	$('.top-content').backstretch("resize");

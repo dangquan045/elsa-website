@@ -8,7 +8,7 @@ body {
     text-align: center;
 }
 
-strong { font-weight: 600; }
+strong { font-weight: 650; }
 
 a, a:hover, a:focus {
 	color: #6aaddd;
@@ -96,7 +96,7 @@ img { max-width: 100%; }
 
 .section-description {
 	margin-top: 60px;
-    font-weight: 400;
+    font-weight: 500;
     padding-bottom: 10px;
     font-size: 20px;
     color: #71b3fa;
@@ -118,15 +118,15 @@ img { max-width: 100%; }
 	position: relative;
 	display: inline-block;
 	height: 40px;
-    width: 130px;
+    width: 135px;
 	margin: 0 5px;
 	padding: 10px 20px 0 20px;
-	background: #71b3fa;
+	background: url(../img/downloadbutton/googleplay.png) center center no-repeat;
 	border: 0;
 	font-size: 18px;
     font-weight: 500;
     line-height: 16px;
-    color: #000;
+    color: #fff;
     -moz-border-radius: 4px; -webkit-border-radius: 4px; border-radius: 4px;
 }
 .btn-link-1:hover, .btn-link-1:focus, .btn-link-1:active { outline: 0; opacity: 0.6; color: #fff; }
@@ -147,16 +147,34 @@ img { max-width: 100%; }
     width: 130px;
 	margin: 0 5px;
 	padding: 10px 20px 0 20px;
-	background: #fff;
+	background: url(../img/downloadbutton/appstore.jpg) center center no-repeat;
 	border: 0;
 	font-size: 18px;
     font-weight: 500;
     line-height: 16px;
-    color: #000;
+    color: skyblue;
     -moz-border-radius: 4px; -webkit-border-radius: 4px; border-radius: 4px;
 }
 .btn-link-2:hover, .btn-link-2:focus, 
-.btn-link-2:active, .btn-link-2:active:focus { outline: 0; opacity: 1; background: rgba(0, 0, 0, 0.3); color: #fff; }
+.btn-link-2:active { outline: 0; opacity: 0.6; color: #fff; }
+
+.btn-link-3 {
+	position: relative;
+	display: inline-block;
+	height: 40px;
+  width: 135px;
+	margin: 0 5px;
+	padding: 12px 20px 0 20px;
+	background: #71b3fa;
+	border: 0;
+	font-size: 18px;
+  font-weight: 500;
+  line-height: 16px;
+  color: #fff;
+    -moz-border-radius: 4px; -webkit-border-radius: 4px; border-radius: 4px;
+}
+.btn-link-3:hover, .btn-link-3:focus, .btn-link-3:active { outline: 0; opacity: 0.6; color: #fff; }
+
 
 
 /***** Divider *****/
@@ -269,6 +287,27 @@ ul.navbar-nav {
 }
 
 
+/***** Dropdown *****/
+
+.dropdown {
+  position: relative;
+  
+}
+
+.drop-nav {
+  position: absolute;
+  display: none;
+}
+
+.drop-nav li {
+  border-bottom: 1px solid rgba (255,255,255,.2);
+}
+
+ul.dropdown li.dropdown:hover > ul.drop-nav {
+  display: block;
+  margin: 0;
+}
+
 /***** Top content *****/
 
 .inner-bg {
@@ -286,11 +325,11 @@ ul.navbar-nav {
 .top-content .description {
 	margin: 20px 0 10px 0;
     color: #71b3fa;
-    font-weight: 500;
-    font-size: 20px;
+    font-weight: 640;
+    font-size: 21px;
 }
 
-.top-content .description p { opacity: 0.8; }
+.top-content .description p { opacity: 1; }
 
 .top-content .top-big-link {
 	margin-top: 40px;
@@ -389,7 +428,7 @@ ul.navbar-nav {
 
 .where-you-might-have-seen-us-box .where-you-might-have-seen-us-photo {
 	position: relative;
-	width: 250px;
+	width: 130px;
 	margin: 0 auto;
 }
 
@@ -593,6 +632,10 @@ ul.navbar-nav {
 
 .about-us-box .about-us-social a { color: #ddd; }
 .about-us-box .about-us-social a:hover, .about-us-box .about-us-social a:focus { color: #1759a1; }
+
+.team-description {
+  text-align: inherit;
+}
 
 
 /***** Testimonials *****/
