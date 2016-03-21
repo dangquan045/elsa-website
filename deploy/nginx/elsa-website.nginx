@@ -1,0 +1,27 @@
+##
+# Elsa Website
+##
+
+server {
+    listen     80;
+    root       /opt/elsa-website/src/static;
+
+    location / {
+        index index.html;
+    }
+
+    location /privacy {
+        default_type "text/html";
+        alias /opt/elsa-website/src/static/assets/privacy.html;
+    }
+
+    location /terms {
+        default_type "text/html";
+        alias /opt/elsa-website/src/static/assets/terms.html;
+    }
+
+    location /assets {
+        autoindex on;
+    }
+
+}

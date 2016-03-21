@@ -14,10 +14,10 @@
         <link rel="stylesheet" href="assets/typicons/typicons.min.css">
         <link rel="stylesheet" href="assets/css/animate.css">
         <link rel="stylesheet" href="assets/css/magnific-popup.css">
-		<link rel="stylesheet" href="assets/css/form-elements.css">
+				<link rel="stylesheet" href="assets/css/form-elements.css">
         <link rel="stylesheet" href="assets/css/style.css">
         <link rel="stylesheet" href="assets/css/media-queries.css">
-      <link rel="shortcut icon" href=assets/ico.ico/favicon-32x32.png>
+      	<link rel="shortcut icon" href="assets/ico.ico/favicon-32x32.png">
 
         <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
         <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
@@ -25,36 +25,98 @@
             <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
             <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
         <![endif]-->
-      
+
+        <!-- Google Analytics -->
+        <script>
+            (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+                        (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+                    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+            })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+            ga('create', 'UA-64202623-2', 'auto');
+            ga('send', 'pageview');
+        </script>
+        <!-- End Google Analytics -->
+
+        <script>
+            /**
+             * Function that tracks a click on an outbound link in Analytics
+             * This function takes a valid URL string as an argument, and uses that URL string
+             * as the event label. Setting the transport method to 'beacon' lets the hit be sent
+             * using 'navigator.sendBeacon' in browser that support it.
+             */
+            var trackOutboundLink = function(url) {
+                ga('send', 'event', 'outbound', 'click', url, {
+                    'transport': 'beacon',
+                    'hitCallback': function(){document.location = url;}
+                });
+            }
+        </script>
 
         <!-- Favicon and touch icons -->
-<link rel="shortcut icon" href="assets/ico/favicon.png">
-<link rel="apple-touch-icon" sizes="57x57" href="/apple-icon-57x57.png">
-<link rel="apple-touch-icon" sizes="60x60" href="/apple-icon-60x60.png">
-<link rel="apple-touch-icon" sizes="72x72" href="/apple-icon-72x72.png">
-<link rel="apple-touch-icon" sizes="76x76" href="/apple-icon-76x76.png">
-<link rel="apple-touch-icon" sizes="114x114" href="/apple-icon-114x114.png">
-<link rel="apple-touch-icon" sizes="120x120" href="/apple-icon-120x120.png">
-<link rel="apple-touch-icon" sizes="144x144" href="/apple-icon-144x144.png">
-<link rel="apple-touch-icon" sizes="152x152" href="/apple-icon-152x152.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180x180.png">
-<link rel="icon" type="image/png" sizes="192x192"  href="/android-icon-192x192.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-<link rel="manifest" href="/manifest.json">
-<meta name="msapplication-TileColor" content="#ffffff">
-<meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
-<meta name="theme-color" content="#ffffff">
+        <link rel="shortcut icon" href="assets/ico.ico/favicon.png">
+        <link rel="apple-touch-icon" sizes="57x57" href="assets/ico.ico/apple-icon-57x57.png">
+        <link rel="apple-touch-icon" sizes="60x60" href="assets/ico.ico/apple-icon-60x60.png">
+        <link rel="apple-touch-icon" sizes="72x72" href="assets/ico.ico/apple-icon-72x72.png">
+        <link rel="apple-touch-icon" sizes="76x76" href="assets/ico.ico/apple-icon-76x76.png">
+        <link rel="apple-touch-icon" sizes="114x114" href="assets/ico.ico/apple-icon-114x114.png">
+        <link rel="apple-touch-icon" sizes="120x120" href="assets/ico.ico/apple-icon-120x120.png">
+        <link rel="apple-touch-icon" sizes="144x144" href="assets/ico.ico/apple-icon-144x144.png">
+        <link rel="apple-touch-icon" sizes="152x152" href="assets/ico.ico/apple-icon-152x152.png">
+        <link rel="apple-touch-icon" sizes="180x180" href="assets/ico.ico/apple-icon-180x180.png">
+        <link rel="icon" type="image/png" sizes="192x192"  href="assets/ico.ico/android-icon-192x192.png">
+        <link rel="icon" type="image/png" sizes="32x32" href="assets/ico.ico/favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="96x96" href="assets/ico.ico/favicon-96x96.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="assets/ico.ico/favicon-16x16.png">
+        <link rel="manifest" href="assets/ico.ico/manifest.json">
+        <meta name="msapplication-TileColor" content="#ffffff">
+        <meta name="msapplication-TileImage" content="assets/ico.ico/ms-icon-144x144.png">
+        <meta name="theme-color" content="#ffffff">
+
+				<style>
+				.fake_ios_link {
+					display: inline-block;
+					height: 40px;
+				    width: 130px;
+					margin: 0 5px;
+					padding: 10px 20px 0 20px;
+					background: url(assets/img/downloadbutton/appstore.jpg) center center no-repeat;
+					border: 0;
+					font-size: 18px;
+				    font-weight: 500;
+				    line-height: 16px;
+				    color: skyblue;
+				    -moz-border-radius: 4px; -webkit-border-radius: 4px; border-radius: 4px;
+				}
+				/*responsive youtube video*/
+				.videowrapper {
+				    float: none;
+				    clear: both;
+				    width: 100%;
+				    position: relative;
+				    padding-bottom: 56.25%;
+				    padding-top: 25px;
+				    height: 0;
+				}
+				.videowrapper iframe {
+				    position: absolute;
+				    top: 0;
+				    left: 0;
+				    width: 100%;
+				    height: 100%;
+				}
+				</style>
 
     </head>
 
     <body>
     
         <!-- Loader -->
+				<!--
     	<div class="loader">
     		<div class="loader-img"></div>
     	</div>
+				-->
 				
         <!-- Top content -->
         <div class="top-content">
@@ -69,7 +131,7 @@
 							<span class="icon-bar"></span>
 							<span class="icon-bar"></span>
 						</button>
-						<a class="navbar-brand" href="index.html">ELSA - Your Personal English Speech Assistant</a>
+						<a class="navbar-brand" style="background: url(assets/img/elsa-logo-127x43.png) left center no-repeat;" href="index.html">ELSA - Your Personal English Speech Assistant</a>
 					</div>
 					<!-- Collect the nav links, forms, and other content for toggling -->
 					<div class="collapse navbar-collapse" id="top-navbar-1">
@@ -91,7 +153,7 @@
                 <div class="container">
                     <div class="row">
                     	<div class="col-sm-5 phone wow fadeInLeft">
-                        	<img src="assets/img/devices/iphone_demo.png" alt="">
+                        	<img src="assets/img/devices/iphone_demo.png" data-no-retina alt="">
                         </div>
                         <div class="col-sm-7 text wow fadeInUp">
                           <a target="_blank" href="http://blog.elsanow.io/press-release/">
@@ -104,10 +166,16 @@
                             	</p>
                             </div>
                             <div class="top-big-link">
-		                    	<a class="btn btn-link-1" target="_blank" href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa"></a>
-		                    	<a class="btn btn-link-2 scroll-link" href="#app-features"></a>
+		                    	<a class="btn btn-link-1" target="_blank"
+                                   href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa"
+                                   onclick="trackOutboundLink('https://play.google.com/store/apps/details?id=us.nobarriers.elsa');return false;" ></a>
+		                    	<a class="btn btn-link-2" target="_blank"
+                                   href="https://itunes.apple.com/us/app/elsa-speak/id1083804886"
+                                   onclick="trackOutboundLink('https://itunes.apple.com/us/app/elsa-speak/id1083804886');return false;" ></a>
+													<!-- <a class="btn fake_ios_link" target="_blank" href="#" onclick="trackOutboundLink('#apple-store');return false;"></a> -->
+                                </a>
 		                    </div>
-                            <div class="top-big-link"> 
+                            <div class="top-big-link">
                                 <a class="learn-more scroll-link" href="#app-features">Learn more &gt; &gt;</a>
                             </div>
                         </div>
@@ -142,7 +210,7 @@
                         </p>
                     </div>
                     <div class="about-image wow fadeInDown">
-	                	<img src="assets/img/devices/iphone_demo_3.png" alt="">
+	                	<img src="assets/img/devices/iphone_demo_3.png" data-no-retina alt="">
                     </div>
                 </div>
             </div>
@@ -178,7 +246,7 @@
 	                    </div>
                     </div>
                     <div class="col-sm-4 app-features-image wow fadeInDown">
-	                	<img src="assets/img/devices/iphone_demo_gold.png" alt="">
+	                	<img src="assets/img/devices/iphone_demo_gold.png" data-no-retina alt="">
                     </div>
                     <div class="col-sm-4 app-features-wrapper wow fadeInUp">
                 		<div class="app-features-box">
@@ -201,12 +269,16 @@
 	                    <h2>How it works</h2>
 	                    <div class="divider-1 wow fadeInUp"><span></span></div>
 	                    <p>
-	                    	<strong>20 minutes</strong> a week with ELSA can result in <strong>20% pronunciation score</strong> over <strong>4 weeks</strong>
+	                    	<strong>20 minutes</strong> a week with ELSA can result in <strong>40% pronunciation score</strong> over <strong>4 weeks</strong>
 	                    </p>
 	                </div>
 	            </div>
-	            <div><iframe width="650" height="365" src="https://www.youtube.com/embed/X1rqAx_oLVg" frameborder="0" allowfullscreen></iframe>
+	            <div class="row">
+								<div class="col-xs-12 col-sm-10 col-sm-offset-1 col-md-8 col-md-offset-2 col-lg-6 col-lg-offset-3">
+	            		<div class="videowrapper"><iframe width="650" height="365" src="https://www.youtube.com/embed/X1rqAx_oLVg?rel=0&amp;fs=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
                     </div>
+								</div>
+							</div>
 	            <div class="row">
 	            	<div class="col-sm-12 section-bottom-button wow fadeInUp">
                         <a class="btn btn-link-3 scroll-link" href="#top-content">Download</a>
@@ -285,7 +357,8 @@
 	            </div>
 	            <div class="row">
 	            	<div class="col-sm-12 section-bottom-button wow fadeInUp">
-                        <a class="btn btn-link-3" target="_blank" href="http://blog.elsanow.io">Visit blog</a>
+                        <a class="btn btn-link-3" target="_blank" href="http://blog.elsanow.io"
+                           onclick="trackOutboundLink('http://blog.elsanow.io');return false;" >Visit blog</a>
 	            	</div>
 	            </div>
 	        </div>
@@ -328,26 +401,25 @@ Engagement Manager, Booz & Co</p>
 	                </div>
 	                <div class="col-sm-4 about-us-box wow fadeInUp">
 		                <div class="about-us-photo">
-		                	<img src="assets/img/about/xavier.png" alt="" data-at2x="assets/img/about/xavier.pngs">
-		                	<div class="about-us-role">CSO & CTO</div>
+		                	<img src="assets/img/about/xavier.png" alt="" data-at2x="assets/img/about/xavier.png">
+		                	<div class="about-us-role">CSO &amp; CTO</div>
 		                </div>
 	                    <h3>Xavier Anguera</h3>
 	                    <p class="team-description">Leading speech expert <br>PhD Speech Processing, 15yrs experience, 100+ research papers <br>
-Founded an audio e-book<br>
-Senior Speech Scientist, Telefonica</p>
+Previously was a senior Speech<br>Scientist at Telefonica research</p>
 	                    
                     </div>
                     <div class="row">
                     <div class="col-sm-4 col-sm-offset-2 about-us-box wow fadeInUp">
 		                <div class="about-us-photo">
 		                	<img src="assets/img/about/joao.png" alt="" data-at2x="assets/img/about/joao.png">
-		                	<div class="about-us-role">DEVELOPER</div>
+		                	<div class="about-us-role">Engineering</div>
 		                </div>
-	                    <h3>Joao Nuno</h3>
+	                    <h3>Jo&atilde;o Nuno</h3>
 	                    <p>
 Applied Statistics on The Faculty of Sciences in University of Lisbon<br>
-Co-Created the Frappe Recommendation engine<br>
-Worked in Telefonica core project.<br>
+Co-Created the Frappe Recommendation<br>engine used by Mozilla<br>
+Worked in Telefonica core projects.<br>
 Can hold his breath for almost 2 minutes</p>
 	                    
                     </div> 
@@ -358,7 +430,7 @@ Can hold his breath for almost 2 minutes</p>
 		                </div>
 	                    <h3>Khanh Nguyen</h3>
 	                    Foreign Trade University
-                        <br>Organizer at Grokking Engineering & BarCamp Saigon 
+                        <br>Organizer at Grokking Engineering &amp; BarCamp Saigon 
                       <br>Proud leaper in the dark</p>
 	                    
                         </div> 
@@ -411,6 +483,19 @@ Founder of International Dialects of English Archive</p>
 	                	<div role="tabpanel">
 	                		<!-- Tab panes -->
 	                		<div class="tab-content">
+	                			<div role="tabpanel" class="tab-pane fade in active" id="tab1">
+	                				<div class="testimonial-image">
+	                					<img src="assets/img/testimonials/vinh.JPG" alt="" data-no-retina>
+	                				</div>
+	                				<div class="testimonial-text">
+		                                <p>
+		                                	<strong>"Amazing technology </strong> <br>Amazing technology recognizes your voice and compares that with the correct way to pronounce anything. This promises to revolutionize the way languages are taught."
+                                        </p>
+                                    </div>
+                                    <div class="testimonial-text-credit">
+		                                	<a href="#"> <strong><i>Vinh Pham, Google Play Store</i></strong></a>
+                          </div>
+	                			</div>
 	                			<div role="tabpanel" class="tab-pane fade" id="tab2">
 	                				<div class="testimonial-image">
 	                					<img src="assets/img/testimonials/nhan.jpg" alt="" data-at2x="assets/img/testimonials/nhan.jpg">
@@ -521,9 +606,12 @@ Founder of International Dialects of English Archive</p>
 	        	<div class="row">
               <div><p>Or reach us here</p></div>
                     <div class="col-sm-12 footer-social">
-                    	<a target="_blank" href="https://www.facebook.com/elsanow/?fref=ts"><span class="typcn typcn-social-facebook"></span></a>
-                    	<a target="_blank" href="https://twitter.com/elsa_now?lang=en"><span class="typcn typcn-social-twitter"></span></a>
-                    	<a target="_blank" href="https://www.instagram.com/elsanow.io/"><span class="typcn typcn-social-instagram"></span></a>
+                    	<a target="_blank" href="https://www.facebook.com/elsanow"
+                           onclick="trackOutboundLink('https://www.facebook.com/elsanow');return false;" ><span class="typcn typcn-social-facebook"></span></a>
+                    	<a target="_blank" href="https://twitter.com/elsa_now"
+                           onclick="trackOutboundLink('https://twitter.com/elsa_now');return false;" ><span class="typcn typcn-social-twitter"></span></a>
+                    	<a target="_blank" href="https://www.instagram.com/elsanow.io"
+                           onclick="trackOutboundLink('https://www.instagram.com/elsanow.io');return false;" ><span class="typcn typcn-social-instagram"></span></a>
                     </div>
 	            </div>
 	            <div class="row">
@@ -539,7 +627,7 @@ Founder of International Dialects of English Archive</p>
         <script src="assets/bootstrap/js/bootstrap.min.js"></script>
         <script src="assets/js/jquery.backstretch.min.js"></script>
         <script src="assets/js/wow.min.js"></script>
-        <script src="assets/js/retina-1.1.0.min.js"></script>
+        <!--<script src="assets/js/retina-1.1.0.min.js"></script>-->
         <script src="assets/js/jquery.magnific-popup.min.js"></script>
         <script src="//cdnjs.cloudflare.com/ajax/libs/Readmore.js/2.1.0/readmore.min.js"></script>
         <script src="assets/js/scripts.js"></script>
