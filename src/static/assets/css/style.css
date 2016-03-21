@@ -315,12 +315,13 @@ ul.dropdown li.dropdown:hover > ul.drop-nav {
 }
 
 .top-content .text {
-	padding-top: 120px;
+	padding-top: 60px;
 	color: #fff;
 	text-align: left;
 }
 
-.top-content .text h1 { color: #fff; }
+.top-content .text h1 { color: #fff; padding-top: 30px;
+}
 
 .top-content .description {
 	margin: 20px 0 10px 0;
@@ -794,7 +795,7 @@ a.learn-more:hover {
 }
 
 .media-date {
-  color: #fff;
+  color: gainsboro;
   font-size: 17px;
   text-align: left;
   float: left;
