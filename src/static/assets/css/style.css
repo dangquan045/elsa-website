@@ -792,3 +792,26 @@ a.learn-more:hover {
   bottom: 20px;
   
 }
+
+.media-date {
+  color: #fff;
+  font-size: 17px;
+  text-align: left;
+  float: left;
+}
+
+.media-name {
+  font-size: 15px;
+  text-align: left;
+  float: left;
+}
+a.media-name:hover {
+    text-decoration: underline;
+}
+
+.media-description {
+  font-size: 25px;
+  color: #fff;
+  text-align: left;
+}
+
