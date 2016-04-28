@@ -911,6 +911,7 @@ a.media-name:hover {
 }
 
 .card .card-content .job-title {
+  color: dodgerblue;
   font-size: 25px;
   font-weight: bold;
   position: relative;
