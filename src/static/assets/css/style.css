@@ -31,6 +31,17 @@ h3 {
     line-height: 30px;
 }
 
+h4 {
+  color: #000;
+  font-weight: bold;
+  font-size: 65px;
+
+  line-height: 1;
+  text-align: center;
+  padding-top: 55px;
+  
+}
+
 img { max-width: 100%; }
 
 .medium-paragraph {
@@ -311,7 +322,13 @@ ul.dropdown li.dropdown:hover > ul.drop-nav {
 /***** Top content *****/
 
 .inner-bg {
-    padding: 70px 0 100px 0;
+  padding: 70px 0 100px 0;
+  
+}
+
+
+.inner-bg-1 {
+    padding: 10px 0 10px 0;
 }
 
 .top-content .text {
@@ -815,4 +832,91 @@ a.media-name:hover {
   color: #fff;
   text-align: left;
 }
+
+.careers {
+  background-size: 100%;
+}
+
+.banner-container {
+  height: 300px;
+}
+
+.card {
+  box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.16), 0 2px 10px 0 rgba(0, 0, 0, 0.12);
+}
+
+.card {
+  margin-top: 25px;
+  box-sizing: border-box;
+  border-radius: 2px;
+  background-clip: padding-box;
+  background-color: #fff;
+}
+.card span.card-title {
+    color: #fff;
+    font-size: 24px;
+    font-weight: 300;
+    text-transform: uppercase;
+}
+
+.card .card-image {
+  width: auto;
+  height: 280px;
+  position: relative;
+  overflow: hidden;
+}
+.card .card-image img {
+  border-radius: 2px 2px 0 0;
+  background-clip: padding-box;
+  position: relative;
+  z-index: -1;
+}
+.card .card-image span.card-title {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding-top: 16px;
+}
+.card .card-content {
+  padding: 16px;
+  border-radius: 0 0 2px 2px;
+  background-clip: padding-box;
+  box-sizing: border-box;
+}
+.card .card-content p {
+  margin: 0;
+  color: #000;
+  font-size: 550px;
+  text-align: justify;
+  font-size: 15px; 
+  padding-top: 15px;
+}
+.card .card-content span.card-title {
+  line-height: 48px;
+}
+.card .card-action {
+  border-top: 1px solid rgba(160, 160, 160, 0.2);
+  padding: 16px;
+}
+.card .card-action a {
+  color: dodgerblue;
+  margin-right: 16px;
+  transition: color 0.3s ease;
+  text-transform: uppercase;
+  font-weight: 500px;
+}
+.card .card-action a:hover {
+  color: #ffd8a6;
+  text-decoration: none;
+}
+
+.card .card-content .job-title {
+  color: dodgerblue;
+  font-size: 25px;
+  font-weight: bold;
+  position: relative;
+
+}
+
+
 
