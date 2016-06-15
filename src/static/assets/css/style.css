@@ -44,7 +44,7 @@ h4 {
   line-height: 1;
   text-align: center;
   padding-top: 55px;
-  
+
 }
 
 img { max-width: 100%; }
@@ -100,8 +100,8 @@ img { max-width: 100%; }
 	border-bottom: 1px solid #ddd;
 }
 
-.section-container-image-bg, 
-.section-container-image-bg h2, 
+.section-container-image-bg,
+.section-container-image-bg h2,
 .section-container-image-bg h3 {
 	color: #fff;
 }
@@ -171,7 +171,7 @@ img { max-width: 100%; }
     color: skyblue;
     -moz-border-radius: 4px; -webkit-border-radius: 4px; border-radius: 4px;
 }
-.btn-link-2:hover, .btn-link-2:focus, 
+.btn-link-2:hover, .btn-link-2:focus,
 .btn-link-2:active { outline: 0; opacity: 0.6; color: #fff; }
 
 .btn-link-3 {
@@ -252,8 +252,8 @@ img { max-width: 100%; }
 }
 .modal-footer button:hover { outline: 0; opacity: 0.6; background: none; border: 1px solid #888; color: #888; }
 
-.modal-footer button:focus, .modal-footer button:active:focus, .modal-footer button.active:focus { 
-	outline: 0; opacity: 0.6; background: none; border: 1px solid #888; color: #888; 
+.modal-footer button:focus, .modal-footer button:active:focus, .modal-footer button.active:focus {
+	outline: 0; opacity: 0.6; background: none; border: 1px solid #888; color: #888;
 	-moz-box-shadow: none; -webkit-box-shadow: none; box-shadow: none;
 }
 
@@ -290,9 +290,9 @@ ul.navbar-nav {
 	padding-bottom: 10px;
 	border: 0;
 }
-.navbar-inverse ul.navbar-nav li a.btn-link-2:hover, 
-.navbar-inverse ul.navbar-nav li a.btn-link-2:focus, 
-.navbar-inverse ul.navbar-nav li a.btn-link-2:active, 
+.navbar-inverse ul.navbar-nav li a.btn-link-2:hover,
+.navbar-inverse ul.navbar-nav li a.btn-link-2:focus,
+.navbar-inverse ul.navbar-nav li a.btn-link-2:active,
 .navbar-inverse ul.navbar-nav li a.btn-link-2:active:focus { outline: 0; opacity: 0.6; background: rgba(0, 0, 0, 0.3); color: #fff; }
 
 .navbar-brand {
@@ -307,7 +307,7 @@ ul.navbar-nav {
 
 .dropdown {
   position: relative;
-  
+
 }
 
 .drop-nav {
@@ -328,7 +328,7 @@ ul.dropdown li.dropdown:hover > ul.drop-nav {
 
 .inner-bg {
   padding: 70px 0 100px 0;
-  
+
 }
 
 
@@ -411,7 +411,7 @@ ul.dropdown li.dropdown:hover > ul.drop-nav {
 .more-features-box-text {
 	margin-top: 40px;
 	overflow: hidden;
-	text-align: left;     
+	text-align: left;
 }
 .more-features-box-text:first-child { margin-top: 20px; }
 
@@ -608,7 +608,7 @@ ul.dropdown li.dropdown:hover > ul.drop-nav {
 .blog-container .section-bottom-button {
 	padding-top: 30px;
 }
- 
+
 /***** About *****/
 .about-container {
 	padding-bottom: 65px;
@@ -650,7 +650,7 @@ ul.dropdown li.dropdown:hover > ul.drop-nav {
   font-weight: 500;
 	color: #000;
 	line-height: 15px;
-	text-transform: uppercase; 
+	text-transform: uppercase;
   -webkit-border-radius: 10px;
      -moz-border-radius: 10px;
           border-radius: 10px;
@@ -737,12 +737,12 @@ ul.dropdown li.dropdown:hover > ul.drop-nav {
 	width: 100%;
     color: #1759a1;
     font-weight: 500;
-  
+
 }
 
 .testimonial-list .testimonial-text p { opacity: 0.8; }
 .testimonial-list .testimonial-text p a { color: #fff; border-bottom: 1px dotted #fff; }
-.testimonial-list .testimonial-text p a:hover, 
+.testimonial-list .testimonial-text p a:hover,
 .testimonial-list .testimonial-text p a:focus { color: #fff; border: 0; }
 
 .testimonial-list .nav-tabs {
@@ -813,7 +813,7 @@ a.learn-more:hover {
   text-align: center;
   color: #636363;
   bottom: 20px;
-  
+
 }
 
 .media-date {
@@ -893,7 +893,7 @@ a.media-name:hover {
   color: #000;
   font-size: 550px;
   text-align: justify;
-  font-size: 15px; 
+  font-size: 15px;
   padding-top: 15px;
 }
 .card .card-content span.card-title {
@@ -922,6 +922,118 @@ a.media-name:hover {
   position: relative;
 
 }
+/*******************************Euro Cup Page *****************************/
+.text-center {
+	text-align: center !important;
+}
 
 
+.euro-cup {
+	/*, #228c8f, #429940, */
+	background: linear-gradient(#1b7ab7, #eebd05);
+}
 
+
+.social-icons {
+	padding: 0 30px 0 30px;
+	font-size: 50px;
+}
+
+
+.social-media {
+	padding-top: 50px;
+}
+
+#how-to-enter {
+	font-size: 60px;
+	color: #508b8a;
+	/*background: -webkit-linear-gradient(#228c8f, #eebd05);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;*/
+}
+.eurotrip{
+	font-size: 60px;
+	font-weight: bold;
+	color: white;
+}
+
+.euro-hero {
+	padding-top: 100px;
+	padding-bottom: 100px;
+	min-height: 80vh;
+	/*background: linear-gradient(rgba(255, 255, 255, .1), rgba(255, 255, 255, .9)), url('../img/eurocup/contest.png');*/
+	/*background-attachment: fixed;*/
+	/*background-size: cover;*/
+
+}
+
+.enter {
+	background: rgba(255, 255, 255, 1);
+	height: 100%;
+}
+
+#learn-more {
+	text-decoration: none;
+	color: gray;
+	font-size: 20px;
+}
+
+#learn-more:hover {
+	color: rgba(0, 0, 0, .4);
+	border-bottom: 1px solid grey;
+}
+
+#playstore {
+	color: #1b7ab7;
+	font-size: 120%;
+	border-bottom: 1px solid #1b7ab7;
+}
+
+#playstore:hover {
+	color: #eebd05;
+	border-bottom: 1px solid #eebd05;
+}
+
+.small-text {
+	margin-top: -20px !important;
+}
+.big-text {
+	font-size: 150% !important;
+}
+.hashtag {
+	color: black !important;
+}
+
+#letsgoelsa {
+	color: white;
+}
+.hero-banner {
+	margin-top: 50px;
+	padding: 10px;
+	background: rgba(0, 0, 0, .5);
+}
+
+.social-icons {
+	color: rgba(255, 255, 255, .5);
+}
+.social-icons:hover {
+	color: white;
+}
+
+.euro-content {
+	height: 100vh;
+}
+.instalink {
+	color: #228c8f;
+}
+.instalink:hover {
+	color: white;
+}
+#dotted-line {
+	opacity: .2;
+	width: 75%;
+	position: absolute;
+	left: 0;
+	bottom: 0;
+}
+.white-text {color: white !important;}
