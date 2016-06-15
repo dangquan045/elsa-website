@@ -1,0 +1,158 @@
+/*************Standard text format**********/
+.text-center {
+	text-align: center !important;
+}
+
+.20-px {
+	font-size: 20px;
+}
+
+.margin-up {
+	margin-top: -20px !important;
+}
+.big-text {
+	font-size: 150% !important;
+}
+/*************Standard text format**********/
+
+.euro-cup {
+	/*, #228c8f, #429940, */
+	background: linear-gradient(#1b7ab7, #eebd05);
+}
+
+
+.social-icons {
+	padding: 0 30px 0 30px;
+	font-size: 50px;
+}
+
+.social-media {
+	padding-top: 50px;
+}
+
+#how-to-enter {
+	font-size: 60px;
+	color: #508b8a;
+	/*background: -webkit-linear-gradient(#228c8f, #eebd05);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;*/
+}
+.hero-header {
+	font-size: 60px;
+	font-weight: bold;
+}
+
+.euro-hero {
+	padding-top: 100px;
+	padding-bottom: 100px;
+	min-height: 80vh;
+	/*background: linear-gradient(rgba(255, 255, 255, .1), rgba(255, 255, 255, .9)), url('../img/eurocup/contest.png');*/
+	/*background-attachment: fixed;*/
+	/*background-size: cover;*/
+}
+
+.trip-description {
+	padding-right: 40px;
+}
+
+.enter {
+	background: rgba(255, 255, 255, .75);
+	height: 100%;
+	margin-top: 100px;
+}
+
+#learn-more {
+	text-decoration: none;
+	color: gray;
+	font-size: 20px;
+}
+
+#learn-more:hover {
+	color: rgba(0, 0, 0, .4);
+	border-bottom: 1px solid grey;
+}
+
+#playstore {
+	color: #1b7ab7;
+	font-size: 120%;
+	border-bottom: 1px solid #1b7ab7;
+}
+
+#playstore:hover {
+	color: #eebd05;
+	border-bottom: 1px solid #eebd05;
+}
+
+
+.hashtag {
+	color: black !important;
+}
+
+#letsgoelsa {
+	color: white;
+}
+
+.hero-banner {
+	margin-top: 50px;
+	padding: 10px;
+	background: rgba(0, 0, 0, .5);
+}
+
+.social-icons {
+	color: rgba(255, 255, 255, .5);
+}
+
+.social-icons:hover {
+	color: white;
+}
+
+.euro-content {
+	height: 100vh;
+}
+
+.instalink {
+	color: #228c8f;
+}
+
+.instalink:hover {
+	color: white;
+}
+
+#dotted-line {
+	opacity: .2;
+	width: 75%;
+	position: absolute;
+	left: 0;
+	bottom: 0;
+}
+
+.white-text {
+  color: white !important;
+}
+
+@media (max-width: 767px) {
+	.hero-header {
+		font-size: 30px;
+	}
+	#letsgoelsa {
+		font-size: 30px;
+	}
+	h3 {
+		font-size: 12px;
+	}
+	#how-to-enter > strong {
+		font-size: 30px;
+	}
+	.enter {
+		margin-top: 100px;
+	}
+	.euro-trip-description {
+		margin: 5px 0 0 0;
+	}
+	.animated {
+		margin-bottom: 20px;
+	}
+	.trip-description {
+		padding: 0 40px 0 40px;
+	}
+}
