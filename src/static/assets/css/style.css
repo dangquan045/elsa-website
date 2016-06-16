@@ -922,3 +922,19 @@ a.media-name:hover {
   position: relative;
 
 }
+
+.euro-banner {
+	width: 100%;
+	background: #eebd05;
+	padding: 10px;
+}
+.euro-banner h2 {
+	color: white;
+}
+.euro-banner:hover {
+	background: #429940;
+}
+
+body {
+	background: url('../img/backgrounds/bg10.jpg');
+}
