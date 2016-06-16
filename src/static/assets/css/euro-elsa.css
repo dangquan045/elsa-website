@@ -86,7 +86,8 @@
 }
 
 .fine-print {
-	font-size: 10px !important;
+	margin-top: 30px !important;
+	font-size: 12px !important;
 }
 
 #letsgoelsa {
@@ -132,8 +133,15 @@
 }
 
 @media (max-width: 767px) {
+	.win-euro-trip {
+		font-size: 30px !important;
+	}
 	.hero-header {
-		font-size: 30px;
+		font-size: 26px;
+	}
+	.hero-caption {
+		padding: 26px;
+		font-size: 20px !important;
 	}
 	#letsgoelsa {
 		font-size: 30px;
@@ -148,12 +156,21 @@
 		margin-top: 100px;
 	}
 	.euro-trip-description {
-		margin: 5px 0 0 0;
+		margin: 5px 0 -5px 0;
+	}
+	.sign-picture {
+		padding-bottom: 30px;
 	}
 	.animated {
 		margin-bottom: 20px;
 	}
 	.trip-description {
 		padding: 0 40px 0 40px;
+	}
+	.fine-print {
+		font-size: 8px !important;
+	}
+	.terms {
+		font-size: 8px;
 	}
 }
