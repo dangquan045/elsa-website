@@ -14,7 +14,7 @@
 
 .euro-cup {
 	/*, #228c8f, #429940, */
-	background: linear-gradient(#1b7ab7, #eebd05);
+	background: linear-gradient(#1b7ab7, rgba(255, 189, 0, 1));
 }
 
 
@@ -80,14 +80,12 @@
 	border-bottom: 1px solid #eebd05;
 }
 
-
-.hashtag {
-	color: black !important;
+.rules {
+	font-size: 20px !important;
 }
-
 .fine-print {
 	margin-top: 30px !important;
-	font-size: 12px !important;
+	font-size: 16px !important;
 }
 
 #letsgoelsa {
@@ -112,14 +110,22 @@
 	height: 100vh;
 }
 
+.terms {
+	padding-top: 30px;
+}
+
 .instalink {
-	color: #228c8f;
+	color: rgba(255, 189, 0, 1);
 }
 
 .instalink:hover {
 	color: white;
 }
 
+.elsa-description {
+	font-size: 20px;
+	padding: 20px;
+}
 #dotted-line {
 	opacity: .2;
 	width: 75%;
@@ -131,29 +137,37 @@
 .white-text {
   color: white !important;
 }
-
+.about-elsa {
+	font-size: 60px;
+}
 @media (max-width: 767px) {
-	.win-euro-trip {
+
+	iframe {
+		width: 75%;
+
+	}
+	.about-elsa, .win-euro-trip, .hero-header, #letsgoelsa, #how-to-enter > strong {
 		font-size: 30px !important;
 	}
+
 	.hero-header {
-		font-size: 26px;
+		padding: 5px;
+		font-size: 30px;
 	}
 	.hero-caption {
 		padding: 26px;
 		font-size: 20px !important;
 	}
-	#letsgoelsa {
-		font-size: 30px;
-	}
+
 	h3 {
-		font-size: 12px;
+		font-weight: bold;
+		font-size: 16px;
 	}
 	#how-to-enter > strong {
 		font-size: 30px;
 	}
 	.enter {
-		margin-top: 100px;
+		margin-top: 200px;
 	}
 	.euro-trip-description {
 		margin: 5px 0 -5px 0;
@@ -168,9 +182,25 @@
 		padding: 0 40px 0 40px;
 	}
 	.fine-print {
-		font-size: 8px !important;
+		font-size: 10px !important;
 	}
 	.terms {
-		font-size: 8px;
+		padding: 0 20px 0 20px;
+		font-weight: bold;
+		font-size: 10px;
+		margin-top: 50px;
+	}
+	.elsa-description {
+		font-size: 16px;
+	}
+}
+
+@media (max-width: 376px) {
+	.hero-header, .header-caption {
+		padding: 10px;
+		font-size: 28px !important;
+	}
+	.enter {
+		margin-top: 250px;
 	}
 }
