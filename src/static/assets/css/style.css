@@ -644,11 +644,11 @@ ul.dropdown li.dropdown:hover > ul.drop-nav {
 	bottom: 0px;
   top: 15px;
 	left: 0;
-	padding: 3px 5px;
+	padding: 6px 5px;
 	background: #71b3fa;
 	font-size: 14px;
   font-weight: 500;
-	color: #000;
+	color: #FFF;
 	line-height: 15px;
 	text-transform: uppercase;
   -webkit-border-radius: 10px;
