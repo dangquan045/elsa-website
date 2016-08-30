@@ -1,7 +1,13 @@
 
 from django.views.generic import TemplateView
 import mistune
+from django.shortcuts import render
 
+def login(request):
+    if request.method == 'GET':
+        return render(request, 'pages/login.html')
+    elif request.method == 'POST':
+        print ("vien is awesome")
 
 def markdown_template(name):
     with open("templates/%s" % name) as f:
@@ -24,4 +30,4 @@ class PrivacyView(MarkdownView):
 
 
 class TermsView(MarkdownView):
-    markdown = markdown_template("terms.html.md")
+    markdown = markdown_template("terms.md")
