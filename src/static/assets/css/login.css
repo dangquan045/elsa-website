@@ -1,27 +1,100 @@
+/******************************************/
+/*              PAGE FORMATS              */
+/******************************************/
 body {
   background: linear-gradient(rgba(0, 0, 0, .35), rgba(0, 0, 0, .35)), url('/static/assets/img/backgrounds/login-bg-01.jpg');
   background-size: cover;
   background-repeat: none;
-  overflow-y: hidden !important;
+  overflow: hidden !important;
+  height: 100vh;
 }
 
-/*Get Started Screen */
-#get-started-screen {
-  text-align: center;
-  transform: translateY(50%);
+.container { width: 600px; }
+
+.fixed-bottom {
+  position: fixed;
+  bottom: 5px;
+  right: 50%;
+  transform: translateX(50%);
 }
-#get-started-btn {
-  display: block;
-  margin: auto;
-  font-size: 150%;
-  transform: translateY(50%);
+
+.screen { text-align: center; }
+/******************************************/
+/*              END PAGE FORMATS          */
+/******************************************/
+
+
+/******************************************/
+/*              FORM FORMATS              */
+/******************************************/
+
+input {
+  width: 60%;
+  font-size: 110%;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  background: transparent;
+  color: white;
+  border: none;
+  border-bottom: 1px solid white;
+}
+input:focus {
+  outline: none;
+}
+::-webkit-input-placeholder {
+   color: white;
+}
+:-moz-placeholder { /* Firefox 18- */
+   color: white;
+}
+::-moz-placeholder {  /* Firefox 19+ */
+   color: white;
+}
+:-ms-input-placeholder {
+   color: white;
+}
+
+.screen-btn {
+  font-size: 125%;
   font-weight: 500;
   text-shadow: 0 0 10px black;
-  width: 500px;
-  background: linear-gradient(to left, #34c3e8, #30c774);
+  width: 60%;
   border: none;
+  padding: 5px;
   border-radius: 20px;
+  background: linear-gradient(to left, #34c3e8, #30c774);
 }
-/*Get Started Screen */
 
-/*General Format*/
+#login-btn { margin: 15px 0 15px 0; }
+
+button:hover { box-shadow: inset 0 0 10px black; }
+
+.facebook-btn {
+  background: #3b5998 !important;
+  font-size: 100%;
+}
+
+.or-line { margin: 30px 0 20px 0; }
+
+/******************************************/
+/*              END FORM FORMATS          */
+/******************************************/
+
+
+/******************************************/
+/*              MEDIA QUERIES             */
+/******************************************/
+
+@media (max-width: 415px) {
+
+	.container {
+    /*background: red;*/
+    width: 350px;
+  }
+  .or-line, button, input {
+    width: 90% !important;
+  }
+  img {
+    width: 75%;
+  }
+}

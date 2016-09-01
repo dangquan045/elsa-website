@@ -1,4 +1,14 @@
-
+function showSignUp() {
+	$('#login-screen').hide();
+	$('#sign-up-screen').show();
+}
+function back(currentDivId, prevDivId) {
+		$('#' + currentDivId).hide();
+		$('#' + prevDivId).show();
+		if(currentDivId=="sign-up-screen") {
+			$('#next-button-screen').hide();
+		}
+}
 function scroll_to(clicked_link, nav_height) {
 	var element_class = clicked_link.attr('href').replace('#', '.');
 	var scroll_to = 0;
@@ -13,17 +23,30 @@ function scroll_to(clicked_link, nav_height) {
 
 
 jQuery(document).ready(function() {
-	
+
 $('.readmore').readmore({ collapsedHeight: 55 });
-  
+
 	/*
 	    Navigation
 	*/
 	$('a.scroll-link').on('click', function(e) {
 		e.preventDefault();
 		scroll_to($(this), 0);
-	});	
-	
+	});
+	/*
+			Redeem Voucher Work Flow
+	*/
+
+	var hideoptions = {  "direction" : "left",  "mode" : "hide" };
+
+	var showoptions = {"direction" : "right","mode" : "show" };
+
+	$('button#get-started-btn').on('click', function() {
+		$('#get-started-screen').hide();
+		$('#sign-up-screen').show();
+		$('#next-button-screen').show();
+	})
+
     /*
         Background slideshow
     */
@@ -32,27 +55,27 @@ $('.readmore').readmore({ collapsedHeight: 55 });
     $('.blog-container').backstretch("assets/img/backgrounds/bg10.jpg");
     $('.testimonials-container').backstretch("assets/img/backgrounds/bg10.jpg");
     $('.careers').backstretch("assets/img/backgrounds/thumbnail.jpg");
-    
+
     $('#top-navbar-1').on('shown.bs.collapse', function(){
     	$('.top-content').backstretch("resize");
     });
     $('#top-navbar-1').on('hidden.bs.collapse', function(){
     	$('.top-content').backstretch("resize");
     });
-    
+
     $('#top-navbar-1').on('hidden.bs.collapse', function(){
     	$('.careers').backstretch("resize");
     });
-  
+
     $('a[data-toggle="tab"]').on('shown.bs.tab', function() {
     	$('.testimonials-container').backstretch("resize");
     });
-    
+
     /*
         Wow
     */
     new WOW().init();
-    
+
 	/*
 	    Modals
 	*/
@@ -60,22 +83,21 @@ $('.readmore').readmore({ collapsedHeight: 55 });
 		e.preventDefault();
 		$( '#' + $(this).data('modal-id') ).modal();
 	});
-    
+
 });
 
 
 jQuery(window).load(function() {
-	
+
 	/*
 		Loader
 	*/
 	$(".loader-img").fadeOut();
 	$(".loader").delay(1000).fadeOut("slow");
-	
+
 	/*
 		Hidden images
 	*/
 	$(".modal-body img, .testimonial-image img").attr("style", "width: auto !important; height: auto !important;");
-	
-});
 
+});
