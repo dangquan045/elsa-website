@@ -4,6 +4,10 @@ function showSignUp() {
 	$('#login-screen').hide();
 	$('#sign-up-screen').show();
 }
+function showLogIn() {
+	$('#sign-up-screen').hide();
+	$('#login-screen').show();
+}
 
 function back(currentDivId, prevDivId) {
 		$('#' + currentDivId).hide();
