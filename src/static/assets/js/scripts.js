@@ -1,14 +1,3 @@
-function showSignUp() {
-	$('#login-screen').hide();
-	$('#sign-up-screen').show();
-}
-function back(currentDivId, prevDivId) {
-		$('#' + currentDivId).hide();
-		$('#' + prevDivId).show();
-		if(currentDivId=="sign-up-screen") {
-			$('#next-button-screen').hide();
-		}
-}
 function scroll_to(clicked_link, nav_height) {
 	var element_class = clicked_link.attr('href').replace('#', '.');
 	var scroll_to = 0;
@@ -29,23 +18,10 @@ $('.readmore').readmore({ collapsedHeight: 55 });
 	/*
 	    Navigation
 	*/
-	$('a.scroll-link').on('click', function(e) {
-		e.preventDefault();
-		scroll_to($(this), 0);
-	});
-	/*
-			Redeem Voucher Work Flow
-	*/
-
-	var hideoptions = {  "direction" : "left",  "mode" : "hide" };
-
-	var showoptions = {"direction" : "right","mode" : "show" };
-
-	$('button#get-started-btn').on('click', function() {
-		$('#get-started-screen').hide();
-		$('#sign-up-screen').show();
-		$('#next-button-screen').show();
-	})
+		$('a.scroll-link').on('click', function(e) {
+			e.preventDefault();
+			scroll_to($(this), 0);
+		});
 
     /*
         Background slideshow

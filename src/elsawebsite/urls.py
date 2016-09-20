@@ -21,5 +21,7 @@ urlpatterns = [
     # url(r'^admin/', admin.site.urls),
     url(r"^terms", views.TermsView.as_view(), name="terms"),
     url(r"^privacy", views.PrivacyView.as_view(), name="privacy"),
-    url(r'^login', views.login, name="login"),
+    url(r"^login", views.login, name="login"),
+    url(r"^redeem", views.redeemVoucher, name="redeem"),
+    url(r"^signup", views.signUp, name="signUp")
 ]

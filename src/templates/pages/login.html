@@ -75,12 +75,16 @@
                   <div id="login-screen">
                     <h1 style="margin-bottom: 50px; font-weight: bolder; text-shadow: 0 0 5px black;">Login</h1>
                     <button class="screen-btn facebook-btn">LOGIN IN WITH FACEBOOK</button><br>
-                    <img src="/static/assets/img/backgrounds/or-line-01.png" alt="OR" width="60%;" class="or-line"></img>
+                    <img src="/static/assets/img/backgrounds/or-line-01.png" alt="OR" width="60%;" class="or-line"></img><br>
+                    <p>{{error}}</p>
                     <div class="input-group" style="display: block; margin: auto;">
-                      <input type="text" placeholder="Email" autofocus><br>
-                      <input type="password" placeholder="Password"><br>
-                      <a href="#"><em>Forgot your password?</em></a><br>
-                      <button class="screen-btn" id="login-btn">Log In</button>
+                      <form action="/login" method="post">
+                        <input type="hidden" name="voucher" id="voucher">
+                        <input type="email" placeholder="Email" name="email" autofocus><br>
+                        <input type="password" placeholder="Password" name="password" minlength="8"><br>
+                        <a href="#"><em>Forgot your password?</em></a><br>
+                        <button class="screen-btn" id="login-btn">Log In</button>
+                      </form>
                     </div>
 
                     <a href="javascript:showSignUp();" style="font-weight: bold;">Sign Up</a>
@@ -93,10 +97,12 @@
                     <button class="screen-btn facebook-btn">Sign Up with Facebook</button>
                     <img src="/static/assets/img/backgrounds/or-line-01.png" alt="OR" width="60%;" class="or-line"></img>
                     <div class="input-group" style="display: block; margin: auto;">
-                      <input type="text" placeholder="Your name" autofocus><br>
-                      <input type="text" placeholder="Your email"><br>
-                      <input type="password" placeholder="Your password"><br>
-                      <button class="screen-btn" id="login-btn">Sign Up</button>
+                      <form action="/signup" method="post">
+                        <input type="text" placeholder="Your name" name="name" autofocus><br>
+                        <input type="email" placeholder="Your email" name="email"><br>
+                        <input type="password" placeholder="Your password" name="password" minlength="8"><br>
+                        <button class="screen-btn" id="login-btn">Sign Up</button>
+                      </form>
                       <p style="width: 60%; margin:auto; font-size: 80%;">By signing up, you agree to our <a href="/terms">terms of service.</a></p>
                     </div>
                   </div><!-- signup screen -->
@@ -120,6 +126,20 @@
         <script src="/static/assets/js/jquery.magnific-popup.min.js"></script>
         <script src="//cdnjs.cloudflare.com/ajax/libs/Readmore.js/2.1.0/readmore.min.js"></script>
         <script src="/static/assets/js/scripts.js"></script>
+        <script src="/static/assets/js/login.js"></script>
+        <script type="text/javascript">
+        function checkUrl() {
+          console.log("checkurl");
+          var url = window.location.href;
+          var field = "voucher";
+          if(url.indexOf('?') != -1) {
+            sessionStorage.setItem('voucher-code', window.location.search.split("=")[1]);
+            console.log("voucher", window.location.search.split("=")[1]);
+            document.getElementById("voucher").value = sessionStorage.getItem("voucher-code");
+          }
+        }
+        window.onload = checkUrl;
+        </script>
 
     </body>
 
