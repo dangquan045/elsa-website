@@ -98,13 +98,16 @@
                     <img src="/static/assets/img/backgrounds/or-line-01.png" alt="OR" width="60%;" class="or-line"></img>
                     <div class="input-group" style="display: block; margin: auto;">
                       <form action="/signup" method="post">
+                        <input type="hidden" name="finish_onboard" value="false">
                         <input type="text" placeholder="Your name" name="name" autofocus><br>
                         <input type="email" placeholder="Your email" name="email"><br>
                         <input type="password" placeholder="Your password" name="password" minlength="8"><br>
                         <button class="screen-btn" id="login-btn">Sign Up</button>
                       </form>
+                      <a href="javascript:showLogIn();" style="font-weight: bold;">Log In</a>
                       <p style="width: 60%; margin:auto; font-size: 80%;">By signing up, you agree to our <a href="/terms">terms of service.</a></p>
                     </div>
+
                   </div><!-- signup screen -->
 
             </div>

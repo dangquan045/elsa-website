@@ -23,12 +23,15 @@ def login(request):
 
         response = requests.post(url, headers=headers, json=body)
         if response.status_code == 200:
+            #debug
             print ("success", response.status_code, response.text)
             session_token = json.loads(response.text)['session']
+            # check if voucher exists in hidden field
             if voucher != "":
                 voucher_headers  = {"x-access-token": "development-token", "x-session-token": session_token}
                 url      = "https://sus.elsanow.co/voucher/"+voucher
                 response = requests.post(url, headers=voucher_headers)
+                #debug
                 print(response.status_code, response.text)
                 return render(request, 'pages/results.html')
             return render(request, 'pages/redeem.html')
@@ -58,11 +61,21 @@ def redeemVoucher(request):
 
 def signUp(request):
     if request.method   == 'POST':
-        name     = request.POST.get('name')
-        email    = request.POST.get('email')
-        password = request.POST.get('password')
+        name           = request.POST.get('name')
+        email          = request.POST.get('email')
+        password       = request.POST.get('password')
+        finish_onboard = request.POST.get('finish_onboard')
         print (name, email, password)
-        return render(request, 'pages/redeem.html')
+        headers        = {"x-access-token": "development-token"}
+        body           = {"email": email, "password": password, "finish_onboard": finish_onboard, "name": name}
+        url            = "https://sus.elsanow.co/api/v1/account"
+        response       = requests.post(url, headers=headers, json=body)
+        # debug
+        print(response.status_code)
+        if response.status_code == 201:
+            return render(request, 'pages/redeem.html', {"welcome_message": "Welcome to Elsa!"})
+        elif response.status_code == 409:
+            return render(request, 'pages/login.html', {"error": "Email already exists. Please sign in."})
 
 def markdown_template(name):
     with open("templates/%s" % name) as f:
