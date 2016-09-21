@@ -63,6 +63,120 @@
     </head>
 
     <body>
+      <script>
+        // This is called with the results from from FB.getLoginStatus().
+        // function statusChangeCallback(response) {
+        //   console.log('statusChangeCallback');
+        //   console.log(response);
+        //   // The response object is returned with a status field that lets the
+        //   // app know the current login status of the person.
+        //   // Full docs on the response object can be found in the documentation
+        //   // for FB.getLoginStatus().
+        //   if (response.status === 'connected') {
+        //     // Logged into your app and Facebook.
+        //     testAPI(response);
+        //   } else if (response.status === 'not_authorized') {
+        //     console.log("nope");
+        //     // The person is logged into Facebook, but not your app.
+        //     // document.getElementById('status').innerHTML = 'Please log ' +
+        //       // 'into this app.';
+        //   } else {
+        //     console.log("hell no");
+        //     // The person is not logged into Facebook, so we're not sure if
+        //     // they are logged into this app or not.
+        //     // document.getElementById('status').innerHTML = 'Please log ' +
+        //       // 'into Facebook.';
+        //   }
+        // }
+        // This function is called when someone finishes with the Login
+        // Button.  See the onlogin handler attached to it in the sample
+        // code below.
+        // function checkLoginState() {
+        //   FB.getLoginStatus(function(response) {
+        //     statusChangeCallback(response);
+        //   });
+        // }
+        window.fbAsyncInit = function() {
+        FB.init({
+          appId      : '208440107778',
+          cookie     : true,  // enable cookies to allow the server to access
+                              // the session
+          xfbml      : true,  // parse social plugins on this page
+          version    : 'v2.5' // use graph api version 2.5
+        });
+        // Now that we've initialized the JavaScript SDK, we call
+        // FB.getLoginStatus().  This function gets the state of the
+        // person visiting this page and can return one of three states to
+        // the callback you provide.  They can be:
+        //
+        // 1. Logged into your app ('connected')
+        // 2. Logged into Facebook, but not your app ('not_authorized')
+        // 3. Not logged into Facebook and can't tell if they are logged into
+        //    your app or not.
+        //
+        // These three cases are handled in the callback function.
+        // FB.getLoginStatus(function(response) {
+        //   statusChangeCallback(response);
+        // });
+        };
+        function checkLoginState(type){
+          FB.login(function(response) {
+            console.log("0", type)
+
+              if (response.authResponse) {
+                  testAPI(response, type);
+                  access_token = response.authResponse.accessToken; //get access token
+                  console.log(access_token)
+
+                //   FB.api('/me', function(response) {
+                //       user_email = response.email; //get user email
+                // // you can store this data into your database
+                //   });
+
+              } else {
+                  //user hit cancel button
+                  console.log('User cancelled login or did not fully authorize.');
+
+              }
+          }, {
+              scope: 'publish_stream,email'
+          });
+      }
+        // Load the SDK asynchronously
+        (function(d, s, id) {
+          var js, fjs = d.getElementsByTagName(s)[0];
+          if (d.getElementById(id)) return;
+          js = d.createElement(s); js.id = id;
+          js.src = "//connect.facebook.net/en_US/sdk.js";
+          fjs.parentNode.insertBefore(js, fjs);
+        }(document, 'script', 'facebook-jssdk'));
+        // Here we run a very simple test of the Graph API after login is
+        // successful.  See statusChangeCallback() for when this call is made.
+        function testAPI(response,type) {
+          console.log("1");
+          console.log(type);
+          // console.log('Welcome!  Fetching your information.... ');
+          document.getElementById('fb_login_token').value = response.authResponse.accessToken;
+          document.getElementById('fb_signup_token').value = response.authResponse.accessToken;
+
+          FB.api('/me', function(response) {
+            console.log("2");
+            console.log(type);
+            if (type === "login") {
+              console.log("login fb");
+              document.getElementById("fb_login").submit();
+            }
+            else if(type === "signup") {
+              console.log("signup fb");
+              document.getElementById("fb_signup").submit();
+            }
+
+
+
+          });
+        }
+      </script>
+
 
       <!-- Top content -->
     <div class="top-content">
@@ -74,7 +188,11 @@
                   <!-- login screen   -->
                   <div id="login-screen">
                     <h1 style="margin-bottom: 50px; font-weight: bolder; text-shadow: 0 0 5px black;">Login</h1>
-                    <button class="screen-btn facebook-btn">LOGIN IN WITH FACEBOOK</button><br>
+                    <form action="/login" method="post" id="fb_login">
+                      <input type="hidden" id="fb_login_token" name="facebook_token">
+                      <input type="hidden" name="type" value="fb_login">
+                    </form>
+                    <button class="screen-btn facebook-btn" onclick="checkLoginState('login');">LOGIN IN WITH FACEBOOK</button><br>
                     <img src="/static/assets/img/backgrounds/or-line-01.png" alt="OR" width="60%;" class="or-line"></img><br>
                     <p>{{error}}</p>
                     <div class="input-group" style="display: block; margin: auto;">
@@ -94,7 +212,12 @@
                   <div id="sign-up-screen" style="display:none">
                     <img src="/static/assets/img/backgrounds/elsa-logo-01.png" alt="ELSA Talk Bubble" width="30%;">
                     <p style="margin-top: 20px;">Welcome! Sign up now to start learning!</p>
-                    <button class="screen-btn facebook-btn">Sign Up with Facebook</button>
+                    <form action="/signup" method="post" id="fb_signup">
+                      <input type="hidden" id="fb_signup_token" name="facebook_token">
+                      <input type="hidden" name="type" value="fb_signup">
+                      <input type="hidden" name="finish_onboard" value="false">
+                    </form>
+                    <button class="screen-btn facebook-btn" onclick="checkLoginState('signup');">Sign up with facebook</button><br>
                     <img src="/static/assets/img/backgrounds/or-line-01.png" alt="OR" width="60%;" class="or-line"></img>
                     <div class="input-group" style="display: block; margin: auto;">
                       <form action="/signup" method="post">

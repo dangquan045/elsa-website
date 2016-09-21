@@ -16,8 +16,12 @@ def login(request):
         email    = request.POST.get('email')
         password = request.POST.get('password')
         voucher  = request.POST.get('voucher')
-        # User server params
-        body     = {"email": email, "password": password}
+        request_type     = request.POST.get('type')
+        facebook_token = request.POST.get('facebook_token')
+        if request_type == 'fb_login':
+            body = {"facebook_token": facebook_token}
+        else:# User server params
+            body     = {"email": email, "password": password}
         headers  = {"x-access-token": "development-token"}
         url      = "https://sus.elsanow.co/api/v1/account/login"
 
@@ -25,9 +29,10 @@ def login(request):
         if response.status_code == 200:
             #debug
             print ("success", response.status_code, response.text)
+            print("voucher", voucher)
             session_token = json.loads(response.text)['session']
             # check if voucher exists in hidden field
-            if voucher != "":
+            if voucher != None:
                 voucher_headers  = {"x-access-token": "development-token", "x-session-token": session_token}
                 url      = "https://sus.elsanow.co/voucher/"+voucher
                 response = requests.post(url, headers=voucher_headers)
@@ -65,13 +70,17 @@ def signUp(request):
         email          = request.POST.get('email')
         password       = request.POST.get('password')
         finish_onboard = request.POST.get('finish_onboard')
-        print (name, email, password)
+        facebook_token = request.POST.get('facebook_token')
+        request_type   = request.POST.get('type')
         headers        = {"x-access-token": "development-token"}
-        body           = {"email": email, "password": password, "finish_onboard": finish_onboard, "name": name}
+        if request_type == "fb_signup":
+            body           = {"facebook_token": facebook_token}
+        else:
+            body           = {"email": email, "password": password, "finish_onboard": finish_onboard, "name": name}
         url            = "https://sus.elsanow.co/api/v1/account"
         response       = requests.post(url, headers=headers, json=body)
         # debug
-        print(response.status_code)
+        print(response.status_code, body)
         if response.status_code == 201:
             return render(request, 'pages/redeem.html', {"welcome_message": "Welcome to Elsa!"})
         elif response.status_code == 409:
