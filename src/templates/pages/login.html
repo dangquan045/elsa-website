@@ -59,12 +59,63 @@
                 });
             }
         </script>
-
+    <script src="https://www.google.com/recaptcha/api.js"></script>
     </head>
 
     <body>
+      <!-- facebook oauth -->
+      <script>
+        window.fbAsyncInit = function() {
+          FB.init({
+            appId      : '208440107778',
+            cookie     : true,  // enable cookies to allow the server to access
+                                // the session
+            xfbml      : true,  // parse social plugins on this page
+            version    : 'v2.5' // use graph api version 2.5
+          });
+        };
+        function checkLoginState(type){
+          // prompt user to login via facebook
+          FB.login(function(response) {
+              if (response.authResponse) {
+                  processResponse(response, type);
+              } else {
+                  console.log('User cancelled login or did not fully authorize.');
+              }
+          },
+          {
+              scope: 'publish_stream,email'
+          }
+        );
+      }
+        // Load the SDK asynchronously
+        (function(d, s, id) {
+          var js, fjs = d.getElementsByTagName(s)[0];
+          if (d.getElementById(id)) return;
+          js = d.createElement(s); js.id = id;
+          js.src = "//connect.facebook.net/en_US/sdk.js";
+          fjs.parentNode.insertBefore(js, fjs);
+        }(document, 'script', 'facebook-jssdk'));
 
-      <!-- Top content -->
+        // Add access token as hidden fields, submit forms to backend
+        function processResponse(response,type) {
+
+          document.getElementById('fb_login_token').value = response.authResponse.accessToken;
+          document.getElementById('fb_signup_token').value = response.authResponse.accessToken;
+
+          FB.api('/me', function(response) {
+            if (type === "login") {
+              document.getElementById("fb_login").submit();
+            }
+            else if(type === "signup") {
+              document.getElementById("fb_signup").submit();
+            }
+          });
+        }
+      </script> <!-- end facebook oauth -->
+
+
+    <!-- Top content -->
     <div class="top-content">
         <div class="container">
           <div class="row">
@@ -74,18 +125,31 @@
                   <!-- login screen   -->
                   <div id="login-screen">
                     <h1 style="margin-bottom: 50px; font-weight: bolder; text-shadow: 0 0 5px black;">Login</h1>
-                    <button class="screen-btn facebook-btn">LOGIN IN WITH FACEBOOK</button><br>
+
+                    <!-- facebook login -->
+                    <form action="/login" method="post" id="fb_login">
+                      <input type="hidden" id="fb_voucher" name="voucher">
+                      <input type="hidden" id="fb_login_token" name="facebook_token">
+                      <input type="hidden" name="type" value="fb_login">
+                    </form>
+                    <button class="screen-btn facebook-btn" onclick="checkLoginState('login');">LOGIN IN WITH FACEBOOK</button><br>
+                    <!-- facebook login -->
+
                     <img src="/static/assets/img/backgrounds/or-line-01.png" alt="OR" width="60%;" class="or-line"></img><br>
                     <p>{{error}}</p>
+
+                    <!-- email login -->
                     <div class="input-group" style="display: block; margin: auto;">
                       <form action="/login" method="post">
                         <input type="hidden" name="voucher" id="voucher">
                         <input type="email" placeholder="Email" name="email" autofocus><br>
                         <input type="password" placeholder="Password" name="password" minlength="8"><br>
-                        <a href="#"><em>Forgot your password?</em></a><br>
+                        <a href="#" data-toggle="modal" data-target="#myModal" id="forgot-password">Forgot your password?</a><br>
+                        <div class="g-recaptcha" data-sitekey="6Ld8TwcUAAAAALFGykjpmmSayRog-OpT3PdbzVo0" data-theme="dark"></div>
                         <button class="screen-btn" id="login-btn">Log In</button>
                       </form>
                     </div>
+                    <!-- email login -->
 
                     <a href="javascript:showSignUp();" style="font-weight: bold;">Sign Up</a>
                   </div> <!-- end login screen !-->
@@ -94,8 +158,18 @@
                   <div id="sign-up-screen" style="display:none">
                     <img src="/static/assets/img/backgrounds/elsa-logo-01.png" alt="ELSA Talk Bubble" width="30%;">
                     <p style="margin-top: 20px;">Welcome! Sign up now to start learning!</p>
-                    <button class="screen-btn facebook-btn">Sign Up with Facebook</button>
+
+                    <!-- facebook signup -->
+                    <form action="/signup" method="post" id="fb_signup">
+                      <input type="hidden" id="fb_signup_token" name="facebook_token">
+                      <input type="hidden" name="type" value="fb_signup">
+                      <input type="hidden" name="finish_onboard" value="false">
+                    </form>
+                    <button class="screen-btn facebook-btn" onclick="checkLoginState('signup');">Sign up with facebook</button><br>
+                    <!-- facebook signup -->
+
                     <img src="/static/assets/img/backgrounds/or-line-01.png" alt="OR" width="60%;" class="or-line"></img>
+                    <!-- email signup -->
                     <div class="input-group" style="display: block; margin: auto;">
                       <form action="/signup" method="post">
                         <input type="hidden" name="finish_onboard" value="false">
@@ -107,8 +181,9 @@
                       <a href="javascript:showLogIn();" style="font-weight: bold;">Log In</a>
                       <p style="width: 60%; margin:auto; font-size: 80%;">By signing up, you agree to our <a href="/terms">terms of service.</a></p>
                     </div>
+                    <!-- email signup -->
 
-                  </div><!-- signup screen -->
+                  </div><!-- end signup screen -->
 
             </div>
             </div>
@@ -116,6 +191,27 @@
           </div>
         </div>
 
+      <!-- Modal -->
+      <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document" style="transform: translateY(50%);">
+          <div class="modal-content" style="background: rgba(50, 50, 50, .95); color: white;">
+            <div class="modal-header">
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+              <h3 style="color: white;">Forgot your password?</h3>
+            </div>
+            <div class="modal-body">
+              <div class="input-group" style="display: block; margin: auto;">
+                <form action="/passwordReset" method="post">
+                  <input type="email" placeholder="Email" name="email" autofocus style="width: 100%;"><br>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="submit" class="btn btn-primary" style="width: 100%;background: linear-gradient(to left, #34c3e8, #30c774); color: white;">Send</button>
+            </div>
+          </form>
+          </div>
+        </div>
+      </div>
 
     </div><!-- end of top content -->
 
@@ -132,13 +228,16 @@
         <script src="/static/assets/js/login.js"></script>
         <script type="text/javascript">
         function checkUrl() {
-          console.log("checkurl");
+
           var url = window.location.href;
           var field = "voucher";
           if(url.indexOf('?') != -1) {
-            sessionStorage.setItem('voucher-code', window.location.search.split("=")[1]);
-            console.log("voucher", window.location.search.split("=")[1]);
+            sessionStorage.setItem('voucher-code', window.location.search.split("=")[1])
             document.getElementById("voucher").value = sessionStorage.getItem("voucher-code");
+            document.getElementById("fb_voucher").value = sessionStorage.getItem("voucher-code");
+          }
+          else {
+            sessionStorage.clear();
           }
         }
         window.onload = checkUrl;
