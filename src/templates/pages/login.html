@@ -142,7 +142,7 @@
                     <div class="input-group" style="display: block; margin: auto;">
                       <form action="/login" method="post">
                         <input type="hidden" name="voucher" id="voucher">
-                        <input type="email" placeholder="Email" name="email" autofocus><br>
+                        <input type="email" placeholder="Email" name="email" autofocus autocomplete="off"><br>
                         <input type="password" placeholder="Password" name="password" minlength="8"><br>
                         <a href="#" data-toggle="modal" data-target="#myModal" id="forgot-password">Forgot your password?</a><br>
                         <div class="g-recaptcha" data-sitekey="6Ld8TwcUAAAAALFGykjpmmSayRog-OpT3PdbzVo0" data-theme="dark"></div>
@@ -174,7 +174,7 @@
                       <form action="/signup" method="post">
                         <input type="hidden" name="finish_onboard" value="false">
                         <input type="text" placeholder="Your name" name="username" autofocus><br>
-                        <input type="email" placeholder="Your email" name="email"><br>
+                        <input type="email" placeholder="Your email" name="email" autocomplete="off"><br>
                         <input type="password" placeholder="Your password" name="password" minlength="8"><br>
                         <button class="screen-btn" id="login-btn">Sign Up</button>
                       </form>

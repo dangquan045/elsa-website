@@ -30,6 +30,7 @@ body {
 
   input {
     width: 60%;
+    /*padding-left: 10px;*/
     font-size: 110%;
     margin-top: 10px;
     margin-bottom: 10px;
@@ -39,7 +40,16 @@ body {
     border-bottom: 1px solid white;
   }
 
-input:focus { outline: none; }
+input:focus { outline: none; padding-left: 10px;}
+
+input:-webkit-autofill {
+  background-color: transparent;
+  /*-webkit-box-shadow: 0 0 0 1000px transparent inset !important;*/
+    /*-webkit-text-fill-color:  white !important;*/
+}
+
+
+
 ::-webkit-input-placeholder { color: white; }
 
 :-moz-placeholder      { color: white; }

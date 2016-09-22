@@ -96,7 +96,7 @@ def redeemVoucher(request):
 def signUp(request):
     if request.method   == 'POST':
         # form params
-        name            = request.POST.get('name')
+        username        = request.POST.get('username')
         email           = request.POST.get('email')
         password        = request.POST.get('password')
         finish_onboard  = request.POST.get('finish_onboard')
@@ -105,9 +105,9 @@ def signUp(request):
         headers         = {"x-access-token": "development-token"}
         # check if it is a fb signup
         if request_type == "fb_signup":
-            body        = {"facebook_token": facebook_token}
+            body        = {"facebook_token": facebook_token, "finish_onboard": finish_onboard}
         else:
-            body        = {"email": email, "password": password, "finish_onboard": finish_onboard, "name": name}
+            body        = {"email": email, "password": password, "finish_onboard": finish_onboard, "username": username}
         url             = "https://sus.elsanow.co/api/v1/account"
         # make call to user server
         response        = requests.post(url, headers=headers, json=body)
