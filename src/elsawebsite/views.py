@@ -79,7 +79,7 @@ def redeemVoucher(request):
     # Get session_token from login
     global session_token
     if request.method   == 'GET':
-        return render(request, 'pages/results.html')
+        return render(request, 'pages/login.html')
 
     elif request.method == 'POST':
         # Params to post to user server
