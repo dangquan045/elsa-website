@@ -99,9 +99,6 @@ button:hover { box-shadow: inset 0 0 10px black; }
   margin: auto;
   padding: 20px;
 }
-.g-recaptcha > .rc-anchor-dark {
-  border: 1px solid transparent !important;
-}
 
 
 /******************************************/
@@ -112,4 +109,17 @@ button:hover { box-shadow: inset 0 0 10px black; }
 	.container              { width: 350px; }
   .or-line, button, input { width: 90% !important; }
   img                     { width: 75%; }
+  .g-recaptcha {
+    width: 100%;
+    /*margin-right: 5% !important;*/
+    padding: 10px;
+  }
+  img { width: 50%;}
+  #redeem-voucher-screen {
+    padding: 10px;
+  }
+  #redeem-voucher-screen > img { width: 50%;}
+  h3 { font-size: 80%;}
+  .container {padding: 2px;}
+
 }
