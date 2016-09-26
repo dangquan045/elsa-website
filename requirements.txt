@@ -1,6 +1,7 @@
-django==1.9.2
-gunicorn==19.4
-mistune==0.7.2
+django
+gunicorn
+mistune
+geevent
 
 # For deploy
 # from http://www.merixstudio.com/blog/django-fabric/
