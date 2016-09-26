@@ -1,7 +1,7 @@
 django
 gunicorn
 mistune
-geevent
+gevent
 
 # For deploy
 # from http://www.merixstudio.com/blog/django-fabric/
