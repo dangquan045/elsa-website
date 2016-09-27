@@ -7,17 +7,17 @@ server {
     root       /opt/elsa-website/src;
 
     location /home {
-        index index.html;
+        index static/index.html;
     }
 
     location /privacy {
         default_type "text/html";
-        alias /opt/elsa-website/src/static/assets/privacy.html;
+        alias static/assets/privacy.html;
     }
 
     location /terms {
         default_type "text/html";
-        alias /opt/elsa-website/src/static/assets/terms.html;
+        alias static/assets/terms.html;
     }
 
     location /static {
