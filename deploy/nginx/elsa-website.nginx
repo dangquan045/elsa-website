@@ -21,13 +21,12 @@ server {
         alias /opt/elsa-website/src/static/index.html/assets/terms.html;
     }
 
-    location /static {
+    location /assets/ {
         root /opt/elsa-website/src/static;
         autoindex on;
     }
 
-    location /assets {
-        root /opt/elsa-website/src/static/assets;
+    location /static/ {
         autoindex on;
     }
 
