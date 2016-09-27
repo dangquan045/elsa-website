@@ -7,17 +7,18 @@ server {
     root       /opt/elsa-website/src;
 
     location /home {
-        index static/index.html;
+        default_type "text/html";
+        alias /opt/elsa-website/src/static/index.html;
     }
 
     location /privacy {
         default_type "text/html";
-        alias static/assets/privacy.html;
+        alias /opt/elsa-website/src/static/assets/privacy.html;
     }
 
     location /terms {
         default_type "text/html";
-        alias static/assets/terms.html;
+        alias /opt/elsa-website/src/static/index.html/assets/terms.html;
     }
 
     location /static {
@@ -38,4 +39,3 @@ server {
         proxy_connect_timeout 60s;
     }
 }
-
