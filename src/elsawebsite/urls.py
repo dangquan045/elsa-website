@@ -16,13 +16,15 @@ Including another URLconf
 from django.conf.urls import url
 # from django.contrib import admin
 from elsawebsite import views
+from django.shortcuts import redirect
 
 urlpatterns = [
     # url(r'^admin/', admin.site.urls),
-    url(r"^terms", views.TermsView.as_view(), name="terms"),
-    url(r"^privacy", views.PrivacyView.as_view(), name="privacy"),
-    url(r"^login", views.login, name="login"),
-    url(r"^redeem", views.redeemVoucher, name="redeem"),
-    url(r"^signup", views.signUp, name="signUp"),
-    url(r"^passwordReset", views.resetPassword, name="passwordReset"),
+    url(r"^$", lambda _: redirect("/home")),
+    url(r"^terms$", views.TermsView.as_view(), name="terms"),
+    url(r"^privacy$", views.PrivacyView.as_view(), name="privacy"),
+    url(r"^login$", views.login, name="login"),
+    url(r"^redeem$", views.redeemVoucher, name="redeem"),
+    url(r"^signup$", views.signUp, name="signUp"),
+    url(r"^passwordReset$", views.resetPassword, name="passwordReset"),
 ]
