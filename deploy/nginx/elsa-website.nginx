@@ -22,11 +22,12 @@ server {
     }
 
     location /static {
+        root /opt/elsa-website/src/static;
         autoindex on;
     }
 
     location /assets {
-        root static;
+        root /opt/elsa-website/src/static/assets;
         autoindex on;
     }
 
