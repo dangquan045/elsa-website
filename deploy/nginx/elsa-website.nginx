@@ -4,7 +4,7 @@
 
 server {
     listen     80;
-    root       /opt/elsa-website/src/static;
+    root       /opt/elsa-website/src;
 
     location /home {
         index index.html;
@@ -20,7 +20,12 @@ server {
         alias /opt/elsa-website/src/static/assets/terms.html;
     }
 
+    location /static {
+        autoindex on;
+    }
+
     location /assets {
+        root static;
         autoindex on;
     }
 
