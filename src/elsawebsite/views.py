@@ -102,8 +102,9 @@ class RedeemVoucherView(View):
             new_session_token = session_token
             return render(request, 'pages/redeem.html', {'error': 'Invalid Code', 'session_token': new_session_token})
 
-def signUp(request):
-    if request.method == 'POST':
+class SignUp(request):
+
+    def post(self, request):
         # form params
         username = request.POST.get('username')
         email = request.POST.get('email')

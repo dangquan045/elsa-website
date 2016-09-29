@@ -27,6 +27,6 @@ urlpatterns = [
     url(r"^privacy$", views.PrivacyView.as_view(), name="privacy"),
     url(r"^login$", views.LoginView.as_view(), name="login"),
     url(r"^redeem$", views.RedeemVoucherView.as_view(), name="redeem"),
-    url(r"^signup$", views.signUp, name="signUp"),
+    url(r"^signup$", views.SignUp.as_view(), name="signUp"),
     url(r"^passwordReset$", views.resetPassword, name="passwordReset"),
 ]
