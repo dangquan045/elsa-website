@@ -14,7 +14,7 @@ class CareersView(View):
 class MediaView(View):
     def get(self, request):
         return render(request, 'pages/media.html')
-        
+
 class LoginView(View):
 
     def get(self, request):
@@ -100,8 +100,7 @@ class RedeemVoucherView(View):
             return render(request, 'pages/results.html')
         else:
             new_session_token = session_token
-            print("new token", new_session_token)
-            return render(request, 'pages/redeem.html', {'error': 'Invalid Code'}, {"session_token": new_session_token})
+            return render(request, 'pages/redeem.html', {'error': 'Invalid Code', 'session_token': new_session_token})
 
 def signUp(request):
     if request.method == 'POST':
