@@ -1,10 +1,6 @@
-django==1.9.2
-gunicorn==19.4
-mistune==0.7.2
-
-# For deploy
-# from http://www.merixstudio.com/blog/django-fabric/
-#
-# fabric
-# fabric-virtualenv
-# unipath
+Django==1.10.1
+gevent==1.1.2
+greenlet==0.4.10
+gunicorn==19.6.0
+mistune==0.7.3
+requests==2.11.1
