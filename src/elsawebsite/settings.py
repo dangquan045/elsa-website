@@ -29,6 +29,11 @@ ALLOWED_HOSTS = []
 # GOOGLE RECAPTCHA KEYS
 GOOGLE_RECAPTCHA_SITE_KEY = "YOUR-PUBLIC-KEY"
 GOOGLE_RECAPTCHA_SECRET_KEY = "6Ld8TwcUAAAAAGPbWQztE6Lj48TY1zZcIAFZLwSH"
+LOGIN_URL = "https://sus.elsanow.co/api/v1/account/login"
+CAPTCHA_URL = "https://www.google.com/recaptcha/api/siteverify"
+VOUCHER_URL = "https://sus.elsanow.co/voucher/"
+SIGNUP_URL = "https://sus.elsanow.co/api/v1/account"
+PASSWORD_RESET_URL = "https://sus.elsanow.co/api/v1/password/reset?e="
 
 # Application definition
 

@@ -3,18 +3,24 @@ import json
 import requests
 import mistune
 from django.views.generic import TemplateView
+from django.views import View
 from django.shortcuts import render
 from django.conf import settings
 
-session_token = ''
+class CareersView(View):
+    def get(self, request):
+        return render(request, 'pages/careers.html')
 
+class MediaView(View):
+    def get(self, request):
+        return render(request, 'pages/media.html')
+        
+class LoginView(View):
 
-def login(request):
-    global session_token
-    if request.method == 'GET':
+    def get(self, request):
         return render(request, 'pages/login.html', {'GOOGLE_RECAPTCHA_SITE_KEY': settings.GOOGLE_RECAPTCHA_SITE_KEY})
 
-    elif request.method == 'POST':
+    def post(self, request):
         # Form Params
         email = request.POST.get('email')
         password = request.POST.get('password')
@@ -22,39 +28,39 @@ def login(request):
         request_type = request.POST.get('type')
         facebook_token = request.POST.get('facebook_token')
         # test the google recaptcha
-        url = "https://www.google.com/recaptcha/api/siteverify"
+        CAPTCHA_URL = settings.CAPTCHA_URL
         values = {
             'secret': settings.GOOGLE_RECAPTCHA_SECRET_KEY,
             'response': request.POST.get(u'g-recaptcha-response', None),
             'remoteip': request.META.get("REMOTE_ADDR", None),
         }
-        captcha_response = requests.post(url, params=values)
+        captcha_response = requests.post(CAPTCHA_URL, params=values)
         result = json.loads(captcha_response.text)['success']
 
         headers = {"x-access-token": "development-token"}
-        url = "https://sus.elsanow.co/api/v1/account/login"
+        LOGIN_URL = settings.LOGIN_URL
         # Check if it is a fb login
         if request_type == 'fb_login':
             body = {"facebook_token": facebook_token}
-            response = requests.post(url, headers=headers, json=body)
+            response = requests.post(LOGIN_URL, headers=headers, json=body)
             if response.status_code == 200:
                 session_token = json.loads(response.text)['session']
                 # check if voucher exists in hidden field
                 if voucher != "":
                     print("voucher is not null", voucher)
                     voucher_headers = {"x-access-token": "development-token", "x-session-token": session_token}
-                    url = "https://sus.elsanow.co/voucher/" + voucher
+                    VOUCHER_URL = settings.VOUCHER_URL + voucher
                     # activate voucher with voucher in url
-                    response = requests.post(url, headers=voucher_headers)
+                    response = requests.post(VOUCHER_URL, headers=voucher_headers)
                     return render(request, 'pages/results.html')
                 # render redeem form after login
-                return render(request, 'pages/redeem.html')
+                return render(request, 'pages/redeem.html', {"session_token": session_token})
             else:
                 error = 'Invalid email/password'
                 return render(request, 'pages/login.html', {'error': error})
         else:
             body = {"email": email, "password": password}
-            response = requests.post(url, headers=headers, json=body)
+            response = requests.post(LOGIN_URL, headers=headers, json=body)
             # Make call to user server
             if response.status_code == 200:
                 session_token = json.loads(response.text)['session']
@@ -63,12 +69,12 @@ def login(request):
                     if voucher != "":
                         print("voucher is not null", voucher)
                         voucher_headers = {"x-access-token": "development-token", "x-session-token": session_token}
-                        url = "https://sus.elsanow.co/voucher/" + voucher
+                        VOUCHER_URL = settings.VOUCHER_URL + voucher
                         # activate voucher with voucher in url
-                        response = requests.post(url, headers=voucher_headers)
+                        response = requests.post(VOUCHER_URL, headers=voucher_headers)
                         return render(request, 'pages/results.html')
                     # render redeem form after login
-                    return render(request, 'pages/redeem.html')
+                    return render(request, 'pages/redeem.html', {"session_token": session_token})
                 else:
                     return render(request, 'pages/login.html', {"error": "Only humans allowed!"})
             else:
@@ -76,25 +82,26 @@ def login(request):
                 error = 'Invalid email/password'
                 return render(request, 'pages/login.html', {'error': error})
 
+class RedeemVoucherView(View):
 
-def redeemVoucher(request):
-    # Get session_token from login
-    global session_token
-    if request.method == 'GET':
+    def get(self, request):
         return render(request, 'pages/login.html')
 
-    elif request.method == 'POST':
+    def post(self, request):
         # Params to post to user server
+        session_token = request.POST.get('session_token')
         voucher = request.POST.get('voucher')
         headers = {"x-access-token": "development-token", "x-session-token": session_token}
-        url = "https://sus.elsanow.co/voucher/" + voucher
+        VOUCHER_URL = settings.VOUCHER_URL + voucher
         # Make call to user server
-        response = requests.post(url, headers=headers)
+        response = requests.post(VOUCHER_URL, headers=headers)
+        print(response.status_code, response.text)
         if response.status_code == 202:
             return render(request, 'pages/results.html')
         else:
-            return render(request, 'pages/redeem.html', {'error': 'Invalid Code'})
-
+            new_session_token = session_token
+            print("new token", new_session_token)
+            return render(request, 'pages/redeem.html', {'error': 'Invalid Code'}, {"session_token": new_session_token})
 
 def signUp(request):
     if request.method == 'POST':
@@ -111,9 +118,9 @@ def signUp(request):
             body = {"facebook_token": facebook_token, "finish_onboard": finish_onboard}
         else:
             body = {"email": email, "password": password, "finish_onboard": finish_onboard, "username": username}
-        url = "https://sus.elsanow.co/api/v1/account"
+        SIGNUP_URL = settings.SIGNUP_URL
         # make call to user server
-        response = requests.post(url, headers=headers, json=body)
+        response = requests.post(SIGNUP_URL, headers=headers, json=body)
         if response.status_code == 201:
             return render(request, 'pages/redeem.html', {"welcome_message": "Welcome to Elsa!"})
         elif response.status_code == 409:
@@ -124,15 +131,14 @@ def resetPassword(request):
     if request.method == 'POST':
         email = request.POST.get('email')
         headers = {"x-access-token": "development-token"}
-        url = "https://sus.elsanow.co/api/v1/password/reset?e=" + email
-        response = requests.get(url, headers=headers)
+        PASSWORD_RESET_URL = settings.PASSWORD_RESET_URL + email
+        response = requests.get(PASSWORD_RESET_URL, headers=headers)
         print(response.status_code, response.text)
         message = json.loads(response.text)['message']
         if response.status_code == 200:
             return render(request, 'pages/login.html', {"error": message})
         else:
             return render(request, 'pages/login.html', {"error": "Invalid Email Address"})
-
 
 def markdown_template(name):
     with open(os.path.join(os.path.abspath(os.path.dirname(__file__)), "../templates/%s" % name)) as f:
