@@ -99,10 +99,8 @@ class RedeemVoucherView(View):
         if response.status_code == 202:
             return render(request, 'pages/results.html')
         else:
-            new_session_token = session_token
-            print("new token1", new_session_token)
-            return render(request, 'pages/redeem.html', {'error': 'Invalid Code', 'session_token': new_session_token})
-    
+            return render(request, 'pages/redeem.html', {'error': 'Invalid Code', 'session_token': session_token})
+
 
 def signUp(request):
     if request.method == 'POST':
