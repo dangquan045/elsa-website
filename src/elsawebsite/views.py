@@ -7,13 +7,13 @@ from django.views import View
 from django.shortcuts import render
 from django.conf import settings
 
-class CareersView(View):
-    def get(self, request):
-        return render(request, 'pages/careers.html')
-
-class MediaView(View):
-    def get(self, request):
-        return render(request, 'pages/media.html')
+# class CareersView(View):
+#     def get(self, request):
+#         return render(request, 'pages/careers.html')
+#
+# class MediaView(View):
+#     def get(self, request):
+#         return render(request, 'pages/media.html')
 
 class LoginView(View):
 
@@ -99,8 +99,7 @@ class RedeemVoucherView(View):
         if response.status_code == 202:
             return render(request, 'pages/results.html')
         else:
-            new_session_token = session_token
-            return render(request, 'pages/redeem.html', {'error': 'Invalid Code', 'session_token': new_session_token})
+            return render(request, 'pages/redeem.html', {'error': 'Invalid Code', 'session_token': session_token})
 
 class SignUp(request):
 
