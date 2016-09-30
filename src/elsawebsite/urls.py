@@ -21,8 +21,8 @@ from django.shortcuts import redirect
 urlpatterns = [
     # url(r'^admin/', admin.site.urls),
     url(r"^$", lambda _: redirect("/home")),
-    url(r"^media$", views.MediaView.as_view(), name="careers"),
-    url(r"^careers$", views.CareersView.as_view(), name="careers"),
+    # url(r"^media$", views.MediaView.as_view(), name="careers"),
+    # url(r"^careers$", views.CareersView.as_view(), name="careers"),
     url(r"^terms$", views.TermsView.as_view(), name="terms"),
     url(r"^privacy$", views.PrivacyView.as_view(), name="privacy"),
     url(r"^login$", views.LoginView.as_view(), name="login"),

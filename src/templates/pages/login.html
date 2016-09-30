@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 
@@ -14,16 +15,16 @@
 
         <!-- CSS -->
         <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Quicksand:400,700,300' rel='stylesheet' type='text/css">
-        <link rel="stylesheet" href="/static/assets/bootstrap/css/bootstrap.min.css">
-        <link rel="stylesheet" href="/static/assets/typicons/typicons.min.css">
-        <link rel="stylesheet" href="/static/assets/css/animate.css">
-        <link rel="stylesheet" href="/static/assets/css/magnific-popup.css">
-				<!-- <link rel="stylesheet" href="/static/assets/css/form-elements.css"> -->
+        <link rel="stylesheet" href={% static "assets/bootstrap/css/bootstrap.min.css" %}>
+        <link rel="stylesheet" href={% static "assets/typicons/typicons.min.css" %}>
+        <link rel="stylesheet" href={% static "assets/css/animate.css" %}>
+        <link rel="stylesheet" href={% static "assets/css/magnific-popup.css" %}>
+				<!-- <link rel="stylesheet" href={% "static /css/form-elements.css"> -->
         <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
-        <link rel="stylesheet" href="/static/assets/css/style.css">
-        <link rel="stylesheet" href="/static/assets/css/login.css">
-        <link rel="stylesheet" href="/static/assets/css/media-queries.css">
-      	<link rel="shortcut icon" href="/static/assets/ico.ico/favicon-32x32.png">
+        <link rel="stylesheet" href={% static "assets/css/style.css" %}>
+        <link rel="stylesheet" href={% static "assets/css/login.css" %}>
+        <link rel="stylesheet" href={% static "assets/css/media-queries.css" %}>
+      	<link rel="shortcut icon" href={% static "assets/ico.ico/favicon-32x32.png" %}>
 
 
         <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
@@ -135,7 +136,7 @@
                     <button class="screen-btn facebook-btn" onclick="checkLoginState('login');">LOGIN IN WITH FACEBOOK</button><br>
                     <!-- facebook login -->
 
-                    <img src="/static/assets/img/backgrounds/or-line-01.png" alt="OR" width="60%;" class="or-line"></img><br>
+                    <img src='{% static "assets/img/backgrounds/or-line-01.png" %}' alt="OR" width="60%;" class="or-line"></img><br>
                     <p>{{error}}</p>
 
                     <!-- email login -->
@@ -156,7 +157,7 @@
 
                   <!-- signup screen -->
                   <div id="sign-up-screen" style="display:none">
-                    <img src="/static/assets/img/backgrounds/elsa-logo-01.png" alt="ELSA Talk Bubble" width="30%;">
+                    <img src='{% static "assets/img/backgrounds/elsa-logo-01.png" %}' alt="ELSA Talk Bubble" width="30%;">
                     <p style="margin-top: 20px;">Welcome! Sign up now to start learning!</p>
 
                     <!-- facebook signup -->
@@ -168,7 +169,7 @@
                     <button class="screen-btn facebook-btn" onclick="checkLoginState('signup');">Sign up with facebook</button><br>
                     <!-- facebook signup -->
 
-                    <img src="/static/assets/img/backgrounds/or-line-01.png" alt="OR" width="60%;" class="or-line"></img>
+                    <img src='{% static "assets/img/backgrounds/or-line-01.png" %}' alt="OR" width="60%;" class="or-line"></img>
                     <!-- email signup -->
                     <div class="input-group" style="display: block; margin: auto;">
                       <form action="/signup" method="post">
@@ -216,16 +217,16 @@
     </div><!-- end of top content -->
 
         <!-- Javascript -->
-        <script src="/static/assets/js/jquery-1.11.1.min.js"></script>
+        <script src={% static "assets/js/jquery-1.11.1.min.js" %}></script>
         <script src="https://cdn.rawgit.com/nnattawat/flip/master/dist/jquery.flip.min.js"></script>
-        <script src="/static/assets/bootstrap/js/bootstrap.min.js"></script>
-        <!-- <script src="/static/assets/js/jquery.backstretch.min.js"></script> -->
-        <script src="/static/assets/js/wow.min.js"></script>
-        <!--<script src="/static/assets/js/retina-1.1.0.min.js"></script>-->
-        <script src="/static/assets/js/jquery.magnific-popup.min.js"></script>
+        <script src={% static "assets/bootstrap/js/bootstrap.min.js" %}></script>
+        <!-- <script src={% "static /js/jquery.backstretch.min.js"></script> -->
+        <script src={% static "assets/js/wow.min.js" %}></script>
+        <!--<script src={% "static /js/retina-1.1.0.min.js"></script>-->
+        <script src={% static "assets/js/jquery.magnific-popup.min.js" %}></script>
         <script src="//cdnjs.cloudflare.com/ajax/libs/Readmore.js/2.1.0/readmore.min.js"></script>
-        <script src="/static/assets/js/scripts.js"></script>
-        <script src="/static/assets/js/login.js"></script>
+        <script src={% static "assets/js/scripts.js" %}></script>
+        <script src={% static "assets/js/login.js" %}></script>
         <script type="text/javascript">
         function checkUrl() {
 
