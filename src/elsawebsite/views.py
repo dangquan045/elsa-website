@@ -101,7 +101,7 @@ class RedeemVoucherView(View):
         else:
             return render(request, 'pages/redeem.html', {'error': 'Invalid Code', 'session_token': session_token})
 
-class SignUp(request):
+class SignUp(View):
 
     def post(self, request):
         # form params
