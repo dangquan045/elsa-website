@@ -23,7 +23,7 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SECRET_KEY = "()apl+4ns#rl(2jj88aozwaqi701-fz4y2s6$lqfyjvouk6t48"
 
 # SECURITY WARNING: don"t run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get("ELSA_STAGE", "development") == "development"
 
 ALLOWED_HOSTS = []
 # GOOGLE RECAPTCHA KEYS
@@ -127,7 +127,7 @@ USE_TZ = False
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/1.9/howto/static-files/
 
-STATIC_URL = "/static/"
+STATIC_URL = "/"
 STATICFILES_DIRS = [
     os.path.join(BASE_DIR, "static"),
 ]
