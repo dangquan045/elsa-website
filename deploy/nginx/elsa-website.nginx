@@ -13,7 +13,7 @@ server {
 server {
     listen 443 ssl;
 
-    root /opt/elsa-website/src;
+    root /opt/elsa-website/src/static;
     server_name elsanow.io www.elsanow.io;
 
     ssl_certificate /etc/letsencrypt/live/elsanow.io/fullchain.pem;
@@ -41,15 +41,20 @@ server {
 
     location /terms {
         default_type "text/html";
-        alias /opt/elsa-website/src/static/index.html/assets/terms.html;
+        alias /opt/elsa-website/src/static/assets/terms.html;
+    }
+
+    location /media {
+        default_type "text/html";
+        alias /opt/elsa-website/src/static/media.html;
+    }
+
+    location /careers {
+        default_type "text/html";
+        alias /opt/elsa-website/src/static/careers.html;
     }
 
     location /assets/ {
-        root /opt/elsa-website/src/static;
-        autoindex on;
-    }
-
-    location /static/ {
         autoindex on;
     }
 
