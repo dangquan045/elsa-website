@@ -136,7 +136,7 @@
                     <button class="screen-btn facebook-btn" onclick="checkLoginState('login');">LOGIN IN WITH FACEBOOK</button><br>
                     <!-- facebook login -->
 
-                    <img src='{% static "assets/img/backgrounds/or-line-01.png" %}' alt="OR" width="60%;" class="or-line"></img><br>
+                    <img src="{% static "assets/img/backgrounds/or-line-01.png" %}" alt="OR" width="60%;" class="or-line"></img><br>
                     <p>{{error}}</p>
 
                     <!-- email login -->
@@ -157,7 +157,7 @@
 
                   <!-- signup screen -->
                   <div id="sign-up-screen" style="display:none">
-                    <img src='{% static "assets/img/backgrounds/elsa-logo-01.png" %}' alt="ELSA Talk Bubble" width="30%;">
+                    <img src="{% static "assets/img/backgrounds/elsa-logo-01.png" %}" alt="ELSA Talk Bubble" width="30%;">
                     <p style="margin-top: 20px;">Welcome! Sign up now to start learning!</p>
 
                     <!-- facebook signup -->
@@ -169,7 +169,7 @@
                     <button class="screen-btn facebook-btn" onclick="checkLoginState('signup');">Sign up with facebook</button><br>
                     <!-- facebook signup -->
 
-                    <img src='{% static "assets/img/backgrounds/or-line-01.png" %}' alt="OR" width="60%;" class="or-line"></img>
+                    <img src="{% static "assets/img/backgrounds/or-line-01.png" %}" alt="OR" width="60%;" class="or-line"></img>
                     <!-- email signup -->
                     <div class="input-group" style="display: block; margin: auto;">
                       <form action="/signup" method="post">
