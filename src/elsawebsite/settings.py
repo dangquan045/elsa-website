@@ -23,18 +23,19 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SECRET_KEY = "()apl+4ns#rl(2jj88aozwaqi701-fz4y2s6$lqfyjvouk6t48"
 
 # SECURITY WARNING: don"t run with debug turned on in production!
-DEBUG = os.environ.get("ELSA_STAGE", "development") == "development"
+DEBUG = False
+#os.environ.get("ELSA_STAGE", "development") == "development"
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']
 # GOOGLE RECAPTCHA KEYS
 GOOGLE_RECAPTCHA_SITE_KEY = "YOUR-PUBLIC-KEY"
 GOOGLE_RECAPTCHA_SECRET_KEY = "6Ld8TwcUAAAAAGPbWQztE6Lj48TY1zZcIAFZLwSH"
 LOGIN_URL = "https://sus.elsanow.co/api/v1/account/login"
 CAPTCHA_URL = "https://www.google.com/recaptcha/api/siteverify"
-VOUCHER_URL = "https://sus.elsanow.co/voucher/"
+VOUCHER_URL = "https://pool.elsanow.io/user/voucher/"
 SIGNUP_URL = "https://sus.elsanow.co/api/v1/account"
-PASSWORD_RESET_URL = "https://sus.elsanow.co/api/v1/password/reset?e="
-
+PASSWORD_RESET_URL = "https://pool.elsanow.io/user/api/v1/password/reset?e="
+# "https://sus.elsanow.co/api/v1/account/login"
 # Application definition
 
 INSTALLED_APPS = [
@@ -59,11 +60,13 @@ MIDDLEWARE_CLASSES = [
 
 ROOT_URLCONF = "elsawebsite.urls"
 
+
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
         "DIRS": [
-            os.path.join(os.path.abspath(os.path.dirname(__file__)), "../templates")
+            os.path.join(BASE_DIR, 'templates')
+            # os.path.join(os.path.abspath(os.path.dirname(__file__)), "../templates/")
         ],
         "APP_DIRS": True,
         "OPTIONS": {

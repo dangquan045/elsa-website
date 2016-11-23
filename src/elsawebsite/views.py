@@ -15,6 +15,11 @@ from django.conf import settings
 #     def get(self, request):
 #         return render(request, 'pages/media.html')
 
+def test(request):
+    if request.method == 'GET':
+        return render(request, 'pages/login.html')
+
+
 class LoginView(View):
 
     def get(self, request):
@@ -124,6 +129,8 @@ class SignUp(View):
             return render(request, 'pages/redeem.html', {"welcome_message": "Welcome to Elsa!"})
         elif response.status_code == 409:
             return render(request, 'pages/login.html', {"error": "Email already exists. Please sign in."})
+        else:
+            print(response.text, response.status_code)
 
 
 def resetPassword(request):
