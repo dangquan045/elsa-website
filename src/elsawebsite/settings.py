@@ -23,14 +23,13 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SECRET_KEY = "()apl+4ns#rl(2jj88aozwaqi701-fz4y2s6$lqfyjvouk6t48"
 
 # SECURITY WARNING: don"t run with debug turned on in production!
-DEBUG = False
-#os.environ.get("ELSA_STAGE", "development") == "development"
+DEBUG = os.environ.get("ELSA_STAGE", "development") == "development"
 
-ALLOWED_HOSTS = ['*']
+ALLOWED_HOSTS = []
 # GOOGLE RECAPTCHA KEYS
 GOOGLE_RECAPTCHA_SITE_KEY = "YOUR-PUBLIC-KEY"
 GOOGLE_RECAPTCHA_SECRET_KEY = "6Ld8TwcUAAAAAGPbWQztE6Lj48TY1zZcIAFZLwSH"
-LOGIN_URL = "https://sus.elsanow.co/api/v1/account/login"
+LOGIN_URL = "https://pool.elsanow.io/user/api/v1/account/login"
 CAPTCHA_URL = "https://www.google.com/recaptcha/api/siteverify"
 VOUCHER_URL = "https://pool.elsanow.io/user/voucher/"
 SIGNUP_URL = "https://sus.elsanow.co/api/v1/account"
@@ -130,7 +129,7 @@ USE_TZ = False
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/1.9/howto/static-files/
 
-STATIC_URL = "/"
+STATIC_URL = "/static/" if DEBUG else "/"
 STATICFILES_DIRS = [
     os.path.join(BASE_DIR, "static"),
 ]
