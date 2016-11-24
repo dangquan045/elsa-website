@@ -129,8 +129,8 @@ class SignUp(View):
             return render(request, 'pages/redeem.html', {"welcome_message": "Welcome to Elsa!"})
         elif response.status_code == 409:
             return render(request, 'pages/login.html', {"error": "Email already exists. Please sign in."})
-        else:
-            print(response.text, response.status_code)
+        # else:
+        #     print(response.text, response.status_code)
 
 
 def resetPassword(request):
