@@ -37,7 +37,7 @@ class LoginView(View):
         captcha_response = requests.post(CAPTCHA_URL, params=values)
         result = json.loads(captcha_response.text)['success']
 
-        headers = {"x-access-token": "development-token"}
+        headers = {"x-access-token": settings.PRODUCTION_TOKEN}
         LOGIN_URL = settings.LOGIN_URL
         # Check if it is a fb login
         if request_type == 'fb_login':
@@ -48,7 +48,7 @@ class LoginView(View):
                 # check if voucher exists in hidden field
                 if voucher != "":
                     print("voucher is not null", voucher)
-                    voucher_headers = {"x-access-token": "development-token", "x-session-token": session_token}
+                    voucher_headers = {"x-access-token": settings.PRODUCTION_TOKEN, "x-session-token": session_token}
                     VOUCHER_URL = settings.VOUCHER_URL + voucher
                     # activate voucher with voucher in url
                     response = requests.post(VOUCHER_URL, headers=voucher_headers)
@@ -68,7 +68,7 @@ class LoginView(View):
                     # check if voucher exists in hidden field
                     if voucher != "":
                         print("voucher is not null", voucher)
-                        voucher_headers = {"x-access-token": "development-token", "x-session-token": session_token}
+                        voucher_headers = {"x-access-token": settings.PRODUCTION_TOKEN, "x-session-token": session_token}
                         VOUCHER_URL = settings.VOUCHER_URL + voucher
                         # activate voucher with voucher in url
                         response = requests.post(VOUCHER_URL, headers=voucher_headers)
@@ -91,7 +91,7 @@ class RedeemVoucherView(View):
         # Params to post to user server
         session_token = request.POST.get('session_token')
         voucher = request.POST.get('voucher')
-        headers = {"x-access-token": "development-token", "x-session-token": session_token}
+        headers = {"x-access-token": settings.PRODUCTION_TOKEN, "x-session-token": session_token}
         VOUCHER_URL = settings.VOUCHER_URL + voucher
         # Make call to user server
         response = requests.post(VOUCHER_URL, headers=headers)
@@ -111,7 +111,7 @@ class SignUp(View):
         finish_onboard = request.POST.get('finish_onboard')
         facebook_token = request.POST.get('facebook_token')
         request_type = request.POST.get('type')
-        headers = {"x-access-token": "development-token"}
+        headers = {"x-access-token": settings.PRODUCTION_TOKEN}
         # check if it is a fb signup
         if request_type == "fb_signup":
             body = {"facebook_token": facebook_token, "finish_onboard": finish_onboard}
@@ -129,7 +129,7 @@ class SignUp(View):
 def resetPassword(request):
     if request.method == 'POST':
         email = request.POST.get('email')
-        headers = {"x-access-token": "development-token"}
+        headers = {"x-access-token": settings.PRODUCTION_TOKEN}
         PASSWORD_RESET_URL = settings.PASSWORD_RESET_URL + email
         response = requests.get(PASSWORD_RESET_URL, headers=headers)
         print(response.status_code, response.text)
