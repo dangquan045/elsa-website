@@ -49,7 +49,7 @@ class LoginView(View):
             TOKEN = settings.PRODUCTION_TOKEN
         headers = {"x-access-token": TOKEN}
         #debug
-        print(LOGIN_URL, TOKEN)
+        logging.debug(LOGIN_URL, TOKEN)
         # Check if it is a fb login
         if request_type == 'fb_login':
             body = {"facebook_token": facebook_token}
@@ -58,7 +58,7 @@ class LoginView(View):
                 session_token = json.loads(response.text)['session']
                 # check if voucher exists in hidden field
                 if voucher != "":
-                    print("voucher is not null", voucher)
+                    logging.debug("voucher is not null", voucher)
                     voucher_headers = {"x-access-token": TOKEN, "x-session-token": session_token}
                     VOUCHER_URL = BASE_VOUCHER_URL + voucher
                     # activate voucher with voucher in url
@@ -78,7 +78,7 @@ class LoginView(View):
                 if result:
                     # check if voucher exists in hidden field
                     if voucher != "":
-                        print("voucher is not null", voucher)
+                        logging.debug("voucher is not null", voucher)
                         voucher_headers = {"x-access-token": TOKEN, "x-session-token": session_token}
                         VOUCHER_URL = BASE_VOUCHER_URL + voucher
                         # activate voucher with voucher in url
@@ -89,7 +89,7 @@ class LoginView(View):
                 else:
                     return render(request, 'pages/login.html', {"error": "Only humans allowed!"})
             else:
-                print("error", response.status_code, response.text, body)
+                logging.debug("error", response.status_code, response.text, body)
                 error = 'Invalid email/password'
                 return render(request, 'pages/login.html', {'error': error})
 
@@ -114,7 +114,7 @@ class RedeemVoucherView(View):
         VOUCHER_URL = VOUCHER_BASE_URL + voucher
         # Make call to user server
         response = requests.post(VOUCHER_URL, headers=headers)
-        print(response.status_code, response.text)
+        logging.debug(response.status_code, response.text)
         if response.status_code == 202:
             return render(request, 'pages/results.html')
         else:
@@ -160,7 +160,7 @@ def resetPassword(request):
         headers = {"x-access-token": TOKEN}
 
         response = requests.get(PASSWORD_RESET_URL, headers=headers)
-        print(response.status_code, response.text)
+        logging.debug(response.status_code, response.text)
         message = json.loads(response.text)['message']
         if response.status_code == 200:
             return render(request, 'pages/login.html', {"error": message})
