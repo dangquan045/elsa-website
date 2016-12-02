@@ -32,8 +32,13 @@ ALLOWED_HOSTS = []
 GOOGLE_RECAPTCHA_SITE_KEY = "YOUR-PUBLIC-KEY"
 GOOGLE_RECAPTCHA_SECRET_KEY = "6Ld8TwcUAAAAAGPbWQztE6Lj48TY1zZcIAFZLwSH"
 
-# USER SERVER URLS
+# USER STAGING SERVER URLS
 STAGING_URL = "https://sus.elsanow.co"
+STAGING_LOGIN_URL = STAGING_URL + "/api/v1/account/login"
+STAGING_VOUCHER_URL = STAGING_URL + "/voucher/"
+STAGING_PASSWORD_RESET_URL = STAGING_URL + "/api/v1/password/reset?e="
+
+# USER PRODUCTION URL
 PRODUCTION_URL = "https://pool.elsanow.io/user"
 LOGIN_URL = PRODUCTION_URL + "/api/v1/account/login"
 CAPTCHA_URL = "https://www.google.com/recaptcha/api/siteverify"

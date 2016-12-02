@@ -15,11 +15,6 @@ from django.conf import settings
 #     def get(self, request):
 #         return render(request, 'pages/media.html')
 
-def test(request):
-    if request.method == 'GET':
-        return render(request, 'pages/login.html')
-
-
 class LoginView(View):
 
     def get(self, request):
@@ -31,6 +26,7 @@ class LoginView(View):
         password = request.POST.get('password')
         voucher = request.POST.get('voucher')
         request_type = request.POST.get('type')
+        server = request.POST.get('server')
         facebook_token = request.POST.get('facebook_token')
         # test the google recaptcha
         CAPTCHA_URL = settings.CAPTCHA_URL
@@ -42,8 +38,18 @@ class LoginView(View):
         captcha_response = requests.post(CAPTCHA_URL, params=values)
         result = json.loads(captcha_response.text)['success']
 
-        headers = {"x-access-token": "development-token"}
-        LOGIN_URL = settings.LOGIN_URL
+        # change urls and tokens there's a server params in url
+        if server == 'staging':
+            LOGIN_URL = settings.STAGING_LOGIN_URL
+            BASE_VOUCHER_URL = settings.STAGING_VOUCHER_URL
+            TOKEN = settings.DEVELOPMENT_TOKEN
+        else:
+            LOGIN_URL = settings.LOGIN_URL
+            BASE_VOUCHER_URL = settings.VOUCHER_URL
+            TOKEN = settings.PRODUCTION_TOKEN
+        headers = {"x-access-token": TOKEN}
+        #debug
+        print(LOGIN_URL, TOKEN)
         # Check if it is a fb login
         if request_type == 'fb_login':
             body = {"facebook_token": facebook_token}
@@ -53,13 +59,13 @@ class LoginView(View):
                 # check if voucher exists in hidden field
                 if voucher != "":
                     print("voucher is not null", voucher)
-                    voucher_headers = {"x-access-token": "development-token", "x-session-token": session_token}
-                    VOUCHER_URL = settings.VOUCHER_URL + voucher
+                    voucher_headers = {"x-access-token": TOKEN, "x-session-token": session_token}
+                    VOUCHER_URL = BASE_VOUCHER_URL + voucher
                     # activate voucher with voucher in url
                     response = requests.post(VOUCHER_URL, headers=voucher_headers)
                     return render(request, 'pages/results.html')
                 # render redeem form after login
-                return render(request, 'pages/redeem.html', {"session_token": session_token})
+                return render(request, 'pages/redeem.html', {"session_token": session_token, "server": server})
             else:
                 error = 'Invalid email/password'
                 return render(request, 'pages/login.html', {'error': error})
@@ -73,8 +79,8 @@ class LoginView(View):
                     # check if voucher exists in hidden field
                     if voucher != "":
                         print("voucher is not null", voucher)
-                        voucher_headers = {"x-access-token": "development-token", "x-session-token": session_token}
-                        VOUCHER_URL = settings.VOUCHER_URL + voucher
+                        voucher_headers = {"x-access-token": TOKEN, "x-session-token": session_token}
+                        VOUCHER_URL = BASE_VOUCHER_URL + voucher
                         # activate voucher with voucher in url
                         response = requests.post(VOUCHER_URL, headers=voucher_headers)
                         return render(request, 'pages/results.html')
@@ -95,9 +101,17 @@ class RedeemVoucherView(View):
     def post(self, request):
         # Params to post to user server
         session_token = request.POST.get('session_token')
+        server = request.POST.get('server')
         voucher = request.POST.get('voucher')
-        headers = {"x-access-token": "development-token", "x-session-token": session_token}
-        VOUCHER_URL = settings.VOUCHER_URL + voucher
+        # Change token and url if server is staging
+        if server == 'staging':
+            TOKEN = settings.DEVELOPMENT_TOKEN
+            VOUCHER_BASE_URL = settings.STAGING_VOUCHER_URL
+        else:
+            TOKEN = settings.PRODUCTION_TOKEN
+            VOUCHER_BASE_URL = settings.VOUCHER_URL
+        headers = {"x-access-token": TOKEN, "x-session-token": session_token}
+        VOUCHER_URL = VOUCHER_BASE_URL + voucher
         # Make call to user server
         response = requests.post(VOUCHER_URL, headers=headers)
         print(response.status_code, response.text)
@@ -116,7 +130,7 @@ class SignUp(View):
         finish_onboard = request.POST.get('finish_onboard')
         facebook_token = request.POST.get('facebook_token')
         request_type = request.POST.get('type')
-        headers = {"x-access-token": "development-token"}
+        headers = {"x-access-token": settings.PRODUCTION_TOKEN}
         # check if it is a fb signup
         if request_type == "fb_signup":
             body = {"facebook_token": facebook_token, "finish_onboard": finish_onboard}
@@ -129,15 +143,22 @@ class SignUp(View):
             return render(request, 'pages/redeem.html', {"welcome_message": "Welcome to Elsa!"})
         elif response.status_code == 409:
             return render(request, 'pages/login.html', {"error": "Email already exists. Please sign in."})
-        # else:
-        #     print(response.text, response.status_code)
+        else:
+            return render(request, 'pages/login.html', {"error": "Email already exists. Please sign in."})
 
 
 def resetPassword(request):
     if request.method == 'POST':
         email = request.POST.get('email')
-        headers = {"x-access-token": "development-token"}
-        PASSWORD_RESET_URL = settings.PASSWORD_RESET_URL + email
+        server = request.POST.get('pw-server')
+        if server == "staging":
+            PASSWORD_RESET_URL = settings.STAGING_PASSWORD_RESET_URL + email
+            TOKEN = settings.DEVELOPMENT_TOKEN
+        else:
+            PASSWORD_RESET_URL = settings.PASSWORD_RESET_URL + email
+            TOKEN = settings.PRODUCTION_TOKEN
+        headers = {"x-access-token": TOKEN}
+
         response = requests.get(PASSWORD_RESET_URL, headers=headers)
         print(response.status_code, response.text)
         message = json.loads(response.text)['message']
