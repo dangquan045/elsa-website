@@ -130,6 +130,7 @@
                     <!-- facebook login -->
                     <form action="/login" method="post" id="fb_login">
                       <input type="hidden" id="fb_voucher" name="voucher">
+                      <input type="hidden" id="server" name="server">
                       <input type="hidden" id="fb_login_token" name="facebook_token">
                       <input type="hidden" name="type" value="fb_login">
                     </form>
@@ -203,6 +204,7 @@
             <div class="modal-body">
               <div class="input-group" style="display: block; margin: auto;">
                 <form action="/passwordReset" method="post">
+                  <input type="hidden" name="pw-server" id="pw-server">
                   <input type="email" placeholder="Email" name="email" autofocus style="width: 100%;"><br>
               </div>
             </div>
@@ -227,22 +229,31 @@
         <script src="//cdnjs.cloudflare.com/ajax/libs/Readmore.js/2.1.0/readmore.min.js"></script>
         <script src={% static "assets/js/scripts.js" %}></script>
         <script src={% static "assets/js/login.js" %}></script>
-        <script type="text/javascript">
+        <!-- <script type="text/javascript">
         function checkUrl() {
 
           var url = window.location.href;
-          var field = "voucher";
+          // var field = "voucher";
           if(url.indexOf('?') != -1) {
-            sessionStorage.setItem('voucher-code', window.location.search.split("=")[1])
-            document.getElementById("voucher").value = sessionStorage.getItem("voucher-code");
-            document.getElementById("fb_voucher").value = sessionStorage.getItem("voucher-code");
+            if(window.location.search.split("=")[0] == "?voucher")
+            {
+              sessionStorage.setItem("voucher-code", window.location.search.split("=")[1]);
+              document.getElementById("voucher").value = sessionStorage.getItem("voucher-code");
+              document.getElementById("fb_voucher").value = sessionStorage.getItem("voucher-code");
+            }
+            else if(window.location.search.split("=")[0] == "?server")
+            {
+              sessionStorage.setItem("server", window.location.search.split("=")[1]);
+              document.getElementById("server").value = sessionStorage.getItem("server");
+              document.getElementById("pw-server").value = sessionStorage.getItem("server");
+            }
           }
           else {
             sessionStorage.clear();
           }
         }
         window.onload = checkUrl;
-        </script>
+        </script> -->
 
     </body>
 
