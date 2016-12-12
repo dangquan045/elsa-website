@@ -6,6 +6,7 @@ from django.views.generic import TemplateView
 from django.views import View
 from django.shortcuts import render
 from django.conf import settings
+import logging
 
 # class CareersView(View):
 #     def get(self, request):
