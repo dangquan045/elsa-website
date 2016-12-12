@@ -19,7 +19,7 @@ import logging
 class LoginView(View):
 
     def get(self, request):
-        return render(request, 'pages/login.html', {'GOOGLE_RECAPTCHA_SITE_KEY': settings.GOOGLE_RECAPTCHA_SITE_KEY})
+        return render(request, 'pages/test.html', {'GOOGLE_RECAPTCHA_SITE_KEY': settings.GOOGLE_RECAPTCHA_SITE_KEY})
 
     def post(self, request):
         # Form Params
