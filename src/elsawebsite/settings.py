@@ -36,6 +36,7 @@ STAGING_URL = "https://sus.elsanow.co"
 STAGING_LOGIN_URL = STAGING_URL + "/api/v1/account/login"
 STAGING_VOUCHER_URL = STAGING_URL + "/voucher/"
 STAGING_PASSWORD_RESET_URL = STAGING_URL + "/api/v1/password/reset?e="
+STAGING_SIGNUP_URL = STAGING_URL + "/api/v1/account"
 
 # USER PRODUCTION URL
 PRODUCTION_URL = "https://pool.elsanow.io/user"
