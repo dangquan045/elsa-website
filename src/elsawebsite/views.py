@@ -87,7 +87,7 @@ class LoginView(View):
                         response = requests.post(VOUCHER_URL, headers=voucher_headers)
                         return render(request, 'pages/results.html')
                     # render redeem form after login
-                    return render(request, 'pages/redeem.html', {"session_token": session_token})
+                    return render(request, 'pages/redeem.html', {"session_token": session_token, "server": server})
                 else:
                     return render(request, 'pages/login.html', {"error": "Only humans allowed!"})
             else:
@@ -149,7 +149,7 @@ class SignUp(View):
         # make call to user server
         response = requests.post(SIGNUP_URL, headers=headers, json=body)
         if response.status_code == 201:
-            return render(request, 'pages/redeem.html', {"welcome_message": "Welcome to Elsa!"})
+            return render(request, 'pages/redeem.html', {"welcome_message": "Welcome to Elsa!", "server": server})
         elif response.status_code == 409:
             return render(request, 'pages/login.html', {"error": "Email already exists. Please sign in."})
         else:
