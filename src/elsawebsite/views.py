@@ -141,7 +141,6 @@ class SignUp(View):
             SIGNUP_URL = settings.SIGNUP_URL
             TOKEN = settings.PRODUCTION_TOKEN
         headers = {"x-access-token": TOKEN}
-        print(SIGNUP_URL, TOKEN)
         # check if it is a fb signup
         if request_type == "fb_signup":
             body = {"facebook_token": facebook_token, "finish_onboard": finish_onboard}
