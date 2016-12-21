@@ -151,10 +151,8 @@ class SignUp(View):
         if response.status_code == 201:
             return render(request, 'pages/redeem.html', {"welcome_message": "Welcome to Elsa!"})
         elif response.status_code == 409:
-            print(response.status_code, response.text, "409")
             return render(request, 'pages/login.html', {"error": "Email already exists. Please sign in."})
         else:
-            print(response.status_code)
             return render(request, 'pages/login.html', {"error": "Email already exists. Please sign in."})
 
 
