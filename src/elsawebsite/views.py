@@ -87,7 +87,7 @@ class LoginView(View):
                         response = requests.post(VOUCHER_URL, headers=voucher_headers)
                         return render(request, 'pages/results.html')
                     # render redeem form after login
-                    return render(request, 'pages/redeem.html', {"session_token": session_token})
+                    return render(request, 'pages/redeem.html', {"session_token": session_token, "server": server})
                 else:
                     return render(request, 'pages/login.html', {"error": "Only humans allowed!"})
             else:
@@ -132,17 +132,24 @@ class SignUp(View):
         finish_onboard = request.POST.get('finish_onboard').lower() == 'true'
         facebook_token = request.POST.get('facebook_token')
         request_type = request.POST.get('type')
-        headers = {"x-access-token": settings.PRODUCTION_TOKEN}
+        server = request.POST.get('server')
+        # change urls and tokens there's a server params in url
+        if server == 'staging':
+            SIGNUP_URL = settings.STAGING_SIGNUP_URL
+            TOKEN = settings.DEVELOPMENT_TOKEN
+        else:
+            SIGNUP_URL = settings.SIGNUP_URL
+            TOKEN = settings.PRODUCTION_TOKEN
+        headers = {"x-access-token": TOKEN}
         # check if it is a fb signup
         if request_type == "fb_signup":
             body = {"facebook_token": facebook_token, "finish_onboard": finish_onboard}
         else:
             body = {"email": email, "password": password, "finish_onboard": finish_onboard, "username": username}
-        SIGNUP_URL = settings.SIGNUP_URL
         # make call to user server
         response = requests.post(SIGNUP_URL, headers=headers, json=body)
         if response.status_code == 201:
-            return render(request, 'pages/redeem.html', {"welcome_message": "Welcome to Elsa!"})
+            return render(request, 'pages/redeem.html', {"welcome_message": "Welcome to Elsa!", "server": server})
         elif response.status_code == 409:
             return render(request, 'pages/login.html', {"error": "Email already exists. Please sign in."})
         else:

@@ -130,7 +130,7 @@
                     <!-- facebook login -->
                     <form action="/login" method="post" id="fb_login">
                       <input type="hidden" id="fb_voucher" name="voucher">
-                      <input type="hidden" id="server" name="server">
+                      <input type="hidden" class="server" name="server">
                       <input type="hidden" id="fb_login_token" name="facebook_token">
                       <input type="hidden" name="type" value="fb_login">
                     </form>
@@ -144,6 +144,7 @@
                     <div class="input-group" style="display: block; margin: auto;">
                       <form action="/login" method="post">
                         <input type="hidden" name="voucher" id="voucher">
+                        <input type="hidden" class="server" name="server">
                         <input type="email" placeholder="Email" name="email" autofocus autocomplete="off"><br>
                         <input type="password" placeholder="Password" name="password" minlength="8"><br>
                         <a href="#" data-toggle="modal" data-target="#myModal" id="forgot-password">Forgot your password?</a><br>
@@ -165,6 +166,7 @@
                     <form action="/signup" method="post" id="fb_signup">
                       <input type="hidden" id="fb_signup_token" name="facebook_token">
                       <input type="hidden" name="type" value="fb_signup">
+                      <input type="hidden" class="server" name="server">
                       <input type="hidden" name="finish_onboard" value="false">
                     </form>
                     <button class="screen-btn facebook-btn" onclick="checkLoginState('signup');">Sign up with facebook</button><br>
@@ -175,6 +177,7 @@
                     <div class="input-group" style="display: block; margin: auto;">
                       <form action="/signup" method="post">
                         <input type="hidden" name="finish_onboard" value="false">
+                        <input type="hidden" class="server" name="server">
                         <input type="text" placeholder="Your name" name="username" autofocus><br>
                         <input type="email" placeholder="Your email" name="email" autocomplete="off"><br>
                         <input type="password" placeholder="Your password" name="password" minlength="8"><br>
@@ -244,7 +247,10 @@
             else if(window.location.search.split("=")[0] == "?server")
             {
               sessionStorage.setItem("server", window.location.search.split("=")[1]);
-              document.getElementById("server").value = sessionStorage.getItem("server");
+              document.getElementsByClassName("server")[0].value = sessionStorage.getItem("server");
+              document.getElementsByClassName("server")[1].value = sessionStorage.getItem("server");
+              document.getElementsByClassName("server")[2].value = sessionStorage.getItem("server");
+              document.getElementsByClassName("server")[3].value = sessionStorage.getItem("server");
               document.getElementById("pw-server").value = sessionStorage.getItem("server");
             }
           }
