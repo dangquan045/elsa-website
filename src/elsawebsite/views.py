@@ -129,7 +129,7 @@ class SignUp(View):
         username = request.POST.get('username')
         email = request.POST.get('email')
         password = request.POST.get('password')
-        finish_onboard = request.POST.get('finish_onboard')
+        finish_onboard = request.POST.get('finish_onboard').lower() == 'true'
         facebook_token = request.POST.get('facebook_token')
         request_type = request.POST.get('type')
         headers = {"x-access-token": settings.PRODUCTION_TOKEN}
