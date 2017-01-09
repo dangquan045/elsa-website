@@ -51,24 +51,27 @@
 	.navbar-inverse ul.navbar-nav li a.btn-link-2:focus,
 	.navbar-inverse ul.navbar-nav li a.btn-link-2:active,
 	.navbar-inverse ul.navbar-nav li a.btn-link-2:active:focus { outline: 0; opacity: 0.6; background: rgba(0, 0, 0, 0.3); border: 1px solid #fff; color: #fff; }
-	.top-content .text { padding-top: 60px; text-align: center; }
-	.top-content .top-big-link { margin-top: 20px; }
-	.top-content .top-big-link a.btn { margin-top: 0px;}
+	.top-content .text { padding-top: 30px; text-align: center; }
+	.top-content .top-big-link { margin-top: 0px; }
+	.top-content .top-big-link a.btn { margin-top: -10px;}
 	.top-content .top-big-link a:first-child { margin-left: 5px; }
 	.btn-link-2, .btn-link-1 { width: 175px;}
-	.top-content .text h1 { font-weight: 500; font-size: 36px;}
+	.top-content .text h1 { font-weight: 500; font-size: 36px; margin-bottom: 20px;}
 	#sxsw {
+		text-align: center;
 		position: relative;
-		width: 200px;
-		margin: 0 auto;
-		display: none;
+		width: 150px;
+		margin: 20px auto;
+		transform: translateX(10%);
+		padding: 2px;
+		/*display: none;*/
 	}
-	.top-phone-demo img { width: 100%;}
+	.top-phone-demo img { width: 90%;}
 
 	.section-description p { padding: 0; }
 
-	.about-image img { width: 75% !important; }
-	
+	.about-image img { width: 75%; }
+
 	.app-features { padding-bottom: 0; }
 	.app-features-wrapper, .app-features-image { padding-top: 30px; }
 	.app-features-wrapper:first-child { padding-top: 0; }
