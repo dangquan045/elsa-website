@@ -645,6 +645,10 @@ ul.dropdown li.dropdown:hover > ul.drop-nav {
 	padding-bottom: 65px;
 }
 
+.about-us-container .container {
+	width: 100% !important;
+}
+
 .about-us-box {
 	padding-top: 30px;
 	padding-bottom: 15px;
