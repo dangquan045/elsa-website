@@ -23,10 +23,10 @@ a, a:hover, a:focus {
 
 h1, h2 {
 	margin-top: 10px;
-	font-size: 38px;
-    font-weight: 100;
-    color: #555;
-    line-height: 50px;
+	font-size: 2em;
+  font-weight: 100;
+  color: #555;
+  line-height: 50px;
 }
 
 h3 {
@@ -133,11 +133,11 @@ img { max-width: 100%; }
 .btn-link-1 {
 	position: relative;
 	display: inline-block;
-	height: 40px;
-    width: 135px;
-	margin: 0 5px;
-	padding: 10px 20px 0 20px;
-	background: url(../img/downloadbutton/googleplay.png) center center no-repeat;
+	height: 75px;
+  width: 200px;
+	/*margin: 0 5px;*/
+	/*padding: 10px 20px 0 20px;*/
+	/*background: url(../img/downloadbutton/googleplay.png) center center no-repeat;*/
 	border: 0;
 	font-size: 18px;
     font-weight: 500;
@@ -159,17 +159,17 @@ img { max-width: 100%; }
 
 .btn-link-2 {
 	display: inline-block;
-	height: 40px;
-    width: 130px;
-	margin: 0 5px;
-	padding: 10px 20px 0 20px;
-	background: url(../img/downloadbutton/appstore.png) center center no-repeat;
+	height: 75px;
+  width: 200px;
+	/*margin: 0 5px;*/
+	/*padding: 10px 20px 0 20px;*/
+	/*background: url(../img/downloadbutton/appstore.png) center center no-repeat;*/
 	border: 0;
 	font-size: 18px;
-    font-weight: 500;
-    line-height: 16px;
-    color: skyblue;
-    -moz-border-radius: 4px; -webkit-border-radius: 4px; border-radius: 4px;
+  font-weight: 500;
+  line-height: 16px;
+  color: skyblue;
+  -moz-border-radius: 4px; -webkit-border-radius: 4px; border-radius: 4px;
 }
 .btn-link-2:hover, .btn-link-2:focus,
 .btn-link-2:active { outline: 0; opacity: 0.6; color: #fff; }
@@ -327,22 +327,33 @@ ul.dropdown li.dropdown:hover > ul.drop-nav {
 /***** Top content *****/
 
 .inner-bg {
-
-  padding: 70px 0 100px 0;
+	position: relative;
+  padding: 40px 0 100px 0;
+	height: 90vh;
 }
 
-
+.top-phone-demo img{
+	position: absolute;
+	bottom: 0;
+	left: 50%;
+	transform: translatex(-50%);
+}
 .inner-bg-1 {
     padding: 10px 0 10px 0;
 }
 
 .top-content .text {
-	padding-top: 60px;
+	/*padding-top: 60px;*/
 	color: #fff;
-	text-align: left;
+	/*text-align: left;*/
 }
 
-.top-content .text h1 { color: #fff; padding-top: 30px;
+.top-content .text h1 {
+	color: #fff;
+	font-size: 48px;
+	padding-top: -30px;
+	font-weight: 500;
+	padding-bottom: 30px;
 }
 
 .top-content .description {
@@ -355,7 +366,7 @@ ul.dropdown li.dropdown:hover > ul.drop-nav {
 .top-content .description p { opacity: 1; }
 
 .top-content .top-big-link {
-	margin-top: 40px;
+	margin-top: 20px;
 }
 
 .top-content .top-big-link a:first-child {
@@ -371,7 +382,19 @@ ul.dropdown li.dropdown:hover > ul.drop-nav {
 .top-content .vendors a { color: #fff; }
 .top-content .vendors a:hover, .top-content .vendors a:focus { outline: 0; color: #6aaddd; }
 
-
+#sxsw {
+	position: absolute;
+	bottom: 5%;
+	right: 5%;
+	color: #fff;
+	font-weight: 550;
+	border-radius: 20px;
+	background: -webkit-linear-gradient(left, #325def, #20c963);
+	background: -o-linear-gradient(left, #325def, #20c963);
+	background: linear-gradient(to right, #325def, #20c963);
+	width: 200px;
+	padding: 5px;
+}
 /***** Features *****/
 
 .app-features {
@@ -622,6 +645,10 @@ ul.dropdown li.dropdown:hover > ul.drop-nav {
 	padding-bottom: 65px;
 }
 
+.about-us-container .container {
+	width: 100% !important;
+}
+
 .about-us-box {
 	padding-top: 30px;
 	padding-bottom: 15px;
@@ -799,9 +826,10 @@ footer {
 
 .learn-more {
     margin-top: 30px;
-    font-size: 18px;
+    font-size: 24px;
     color: #fff;
-    text-decoration: underline;
+		font-weight: 500;
+    /*text-decoration: underline;*/
 }
 a.learn-more:hover {
     text-decoration: underline;
@@ -921,16 +949,4 @@ a.media-name:hover {
   font-weight: bold;
   position: relative;
 
-}
-
-.euro-banner {
-	width: 100%;
-	background: #eebd05;
-	padding: 10px;
-}
-.euro-banner h2 {
-	color: white;
-}
-.euro-banner:hover {
-	background: #429940;
 }
