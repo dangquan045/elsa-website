@@ -120,6 +120,7 @@ class RedeemVoucherView(View):
         if response.status_code == 202:
             return render(request, 'pages/results.html')
         else:
+            print(VOUCHER_URL, response.status_code)
             return render(request, 'pages/redeem.html', {'error': 'Invalid Code', 'session_token': session_token})
 
 class SignUp(View):
