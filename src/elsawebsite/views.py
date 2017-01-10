@@ -176,6 +176,10 @@ def resetPassword(request):
         else:
             return render(request, 'pages/login.html', {"error": "Invalid Email Address"})
 
+def test(request):
+    if request.method == 'GET':
+        return render(request, 'pages/test.html')
+
 def markdown_template(name):
     with open(os.path.join(os.path.abspath(os.path.dirname(__file__)), "../templates/%s" % name)) as f:
         return mistune.markdown(f.read())
