@@ -44,6 +44,7 @@ LOGIN_URL = PRODUCTION_URL + "/api/v1/account/login"
 CAPTCHA_URL = "https://www.google.com/recaptcha/api/siteverify"
 VOUCHER_URL = PRODUCTION_URL + "/voucher/"
 SIGNUP_URL = PRODUCTION_URL + "/api/v1/account"
+DELETE_URL = PRODUCTION_URL + "/api/v1/account"
 PASSWORD_RESET_URL = PRODUCTION_URL + "/api/v1/password/reset?e="
 
 #x access tokens
