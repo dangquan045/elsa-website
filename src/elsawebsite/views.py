@@ -27,7 +27,7 @@ class LoginView(View):
         password = request.POST.get('password')
         voucher = request.POST.get('voucher')
         request_type = request.POST.get('type')
-        server = request.POST.get('server')
+        server = request.POST.get('server') 
         facebook_token = request.POST.get('facebook_token')
         # test the google recaptcha
         CAPTCHA_URL = settings.CAPTCHA_URL
@@ -114,12 +114,14 @@ class RedeemVoucherView(View):
             VOUCHER_BASE_URL = settings.VOUCHER_URL
         headers = {"x-access-token": TOKEN, "x-session-token": session_token}
         VOUCHER_URL = VOUCHER_BASE_URL + voucher
+        print("***********", headers)
         # Make call to user server
         response = requests.post(VOUCHER_URL, headers=headers)
         logging.debug(response.status_code, response.text)
         if response.status_code == 202:
             return render(request, 'pages/results.html')
         else:
+            print(response.status_code, response.text)
             return render(request, 'pages/redeem.html', {'error': 'Invalid Code', 'session_token': session_token})
 
 class SignUp(View):
