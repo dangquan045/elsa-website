@@ -114,12 +114,14 @@ class RedeemVoucherView(View):
             VOUCHER_BASE_URL = settings.VOUCHER_URL
         headers = {"x-access-token": TOKEN, "x-session-token": session_token}
         VOUCHER_URL = VOUCHER_BASE_URL + voucher
+        print("***********", headers)
         # Make call to user server
         response = requests.post(VOUCHER_URL, headers=headers)
         logging.debug(response.status_code, response.text)
         if response.status_code == 202:
             return render(request, 'pages/results.html')
         else:
+            print(response.status_code, response.text)
             return render(request, 'pages/redeem.html', {'error': 'Invalid Code', 'session_token': session_token})
 
 class SignUp(View):
@@ -179,6 +181,10 @@ def test(request):
     if request.method == 'GET':
         return render(request, 'pages/test.html')
 
+def unsubscribe(request):
+    if request.method == 'GET':
+        return render(request, 'pages/unsubscribe.html')
+        
 def markdown_template(name):
     with open(os.path.join(os.path.abspath(os.path.dirname(__file__)), "../templates/%s" % name)) as f:
         return mistune.markdown(f.read())
