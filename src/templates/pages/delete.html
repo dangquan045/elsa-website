@@ -76,13 +76,9 @@
                   <div id="results-message" style="transform: translateY(-5%);">
                     <h1 style="color: black;"><strong>Hello!</strong></h1>
                     <h3>So you want to delete your account. Are you sure? If so, press the big red button.</h3>
-                    <button class="btn btn-lg btn-danger">Delete</button>
+                    <a class="btn btn-lg btn-danger" data-toggle="modal" data-target="#myModal">Delete</a>
 
-                    <form action="/dashboard" method="post">
-                      <input type="hidden" name="session-token" value={{session_token}}>
-                      <input type="hidden" name="type" value="delete">
-                      <input type="submit" value="Delete">
-                    </form>
+
 
                   </div>
                 </div>
@@ -90,6 +86,32 @@
 
           </div>
         </div>
+        <!-- Modal -->
+        <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+          <div class="modal-dialog" role="document" style="transform: translateY(50%);">
+            <div class="modal-content" style="background: rgba(50, 50, 50, .95); color: white;">
+              <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h3 style="color: white;">WARNING!!</h3>
+              </div>
+              <div class="modal-body">
+                <h6>This will permanently delete your account. Are you sure you want to proceed?</h6>
+                <div class="input-group" style="display: block; margin: auto;">
+                  <form action="/dashboard" method="post">
+                    <input type="hidden" name="session-token" value={{session_token}}>
+                    <input type="hidden" name="type" value="delete">
+
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button type="submit" class="btn btn-danger" style="width: 100%;background: red; color: white;">Yes</button>
+                <!-- <button type="button" class="btn btn-info" style="width: 100%;background: linear-gradient(to left, #34c3e8, #30c774); color: white;" data-dismiss="modal" aria-label="Close">No</button> -->
+              </div>
+            </form>
+
+            </div>
+          </div>
+        </div> <!-- end modal -->
 
 
     </div><!-- end of top content -->

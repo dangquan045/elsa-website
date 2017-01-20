@@ -11,7 +11,7 @@ import logging
 class Dashboard(View):
 
     def get(self, request):
-        return render(request, 'pages/user-dash.html', {'GOOGLE_RECAPTCHA_SECRET_KEY': settings.GOOGLE_RECAPTCHA_SITE_KEY})
+        return render(request, 'pages/unsubscribe.html', {'GOOGLE_RECAPTCHA_SECRET_KEY': settings.GOOGLE_RECAPTCHA_SITE_KEY})
 
     def post(self, request):
 
