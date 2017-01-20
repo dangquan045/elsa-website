@@ -1,0 +1,104 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+
+			<meta charset="UTF-8">
+			<meta name="description" content="ELSA is a mobile application that functions as a personal coach to help English learners around the world	speak English more correctly and confidently">
+			<meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile">
+			<meta name="author" content="ELSA Corporation">
+
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>ELSA - Redeem Your Voucher!</title>
+
+        <!-- CSS -->
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Quicksand:400,700,300' rel='stylesheet' type='text/css">
+        <link rel="stylesheet" href="{% static "assets/bootstrap/css/bootstrap.min.css" %}">
+        <link rel="stylesheet" href="{% static "assets/typicons/typicons.min.css" %}">
+        <link rel="stylesheet" href="{% static "assets/css/animate.css" %}">
+        <link rel="stylesheet" href="{% static "assets/css/magnific-popup.css" %}">
+				<!-- <link rel="stylesheet" href={% "static /css/form-elements.css"> -->
+        <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="{% static "assets/css/style.css" %}">
+        <link rel="stylesheet" href="{% static "assets/css/login.css" %}">
+        <link rel="stylesheet" href="{% static "assets/css/media-queries.css" %}">
+      	<link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
+
+
+        <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+        <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+        <!--[if lt IE 9]>
+            <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+            <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+        <![endif]-->
+
+        <!-- Google Analytics -->
+        <script>
+            (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+                        (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+                    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+            })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+            ga('create', 'UA-64202623-2', 'auto');
+            ga('send', 'pageview');
+        </script>
+        <!-- End Google Analytics -->
+
+        <script>
+            /**
+             * Function that tracks a click on an outbound link in Analytics
+             * This function takes a valid URL string as an argument, and uses that URL string
+             * as the event label. Setting the transport method to 'beacon' lets the hit be sent
+             * using 'navigator.sendBeacon' in browser that support it.
+             */
+            var trackOutboundLink = function(url) {
+                ga('send', 'event', 'outbound', 'click', url, {
+                    'transport': 'beacon',
+                    'hitCallback': function(){document.location = url;}
+                });
+            }
+        </script>
+
+    </head>
+
+    <!-- <body style="background: url('{% static 'assets/img/backgrounds/background.png' %}'); margin-top: 5%;"> -->
+  <body style="background: white; overflow-y: hidden; ">
+      <!-- Top content -->
+    <div class="top-content container" style="margin-top: 20px;text-align: left !important;">
+      <!-- <div class="container" style="margin: 0 100px !important;"> -->
+          <img src="{% static "assets/img/Logo_grey_text.png" %}" width="30%;" alt="Elsa Speak Logo" style="text-align: right;">
+          <h1 style="color: #1f81bf; font-size: 150%;"><strong>We are sad to see you go!</strong></h1>
+
+          <!-- <h3 style="color: white;">Are you sure you want to unsubscribe from our mailing list? Click below to unsubscribe...</h3> -->
+
+
+
+        <!-- </div> -->
+      <div>
+        <iframe src="https://docs.google.com/a/elsanow.io/forms/d/e/1FAIpQLSfcD3dpyaQLZCv5g2OqRLLRqMuNUw0nspLSzA6LhrUxxvTHlQ/viewform?embedded=true" style="background: transparent;" width="100%" height="1000" frameborder="0" marginheight="0" marginwidth="0">Loading...</iframe>
+      </div>
+
+
+
+
+
+
+    </div><!-- end of top content -->
+
+      <!-- Javascript -->
+      <script src="{% static "assets/js/jquery-1.11.1.min.js" %}"></script>
+      <script src="https://cdn.rawgit.com/nnattawat/flip/master/dist/jquery.flip.min.js"></script>
+      <script src="{% static "assets/bootstrap/js/bootstrap.min.js" %}"></script>
+      <!-- <script src={% "static /js/jquery.backstretch.min.js"></script> -->
+      <script src="{% static "assets/js/wow.min.js" %}"></script>
+      <!--<script src={% "static /js/retina-1.1.0.min.js"></script>-->
+      <script src="{% static "assets/js/jquery.magnific-popup.min.js" %}"></script>
+      <script src="//cdnjs.cloudflare.com/ajax/libs/Readmore.js/2.1.0/readmore.min.js"></script>
+      <script src="{% static "assets/js/scripts.js" %}"></script>
+      <script src="{% static "assets/js/login.js" %}"></script>
+
+    </body>
+
+</html>

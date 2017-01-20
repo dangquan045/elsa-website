@@ -27,7 +27,7 @@ class LoginView(View):
         password = request.POST.get('password')
         voucher = request.POST.get('voucher')
         request_type = request.POST.get('type')
-        server = request.POST.get('server') 
+        server = request.POST.get('server')
         facebook_token = request.POST.get('facebook_token')
         # test the google recaptcha
         CAPTCHA_URL = settings.CAPTCHA_URL
@@ -181,6 +181,10 @@ def test(request):
     if request.method == 'GET':
         return render(request, 'pages/test.html')
 
+def unsubscribe(request):
+    if request.method == 'GET':
+        return render(request, 'pages/unsubscribe.html')
+        
 def markdown_template(name):
     with open(os.path.join(os.path.abspath(os.path.dirname(__file__)), "../templates/%s" % name)) as f:
         return mistune.markdown(f.read())
