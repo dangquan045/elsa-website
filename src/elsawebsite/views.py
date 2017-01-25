@@ -11,10 +11,9 @@ import logging
 class Dashboard(View):
 
     def get(self, request):
-        return render(request, 'pages/unsubscribe.html', {'GOOGLE_RECAPTCHA_SECRET_KEY': settings.GOOGLE_RECAPTCHA_SITE_KEY})
+        return render(request, 'pages/user-dash.html', {'GOOGLE_RECAPTCHA_SECRET_KEY': settings.GOOGLE_RECAPTCHA_SITE_KEY})
 
     def post(self, request):
-
         # Form Params
         email = request.POST.get('email')
         password = request.POST.get('password')
@@ -40,25 +39,46 @@ class Dashboard(View):
             response = requests.post(LOGIN_URL, headers=headers, json=body)
             if response.status_code == 200:
                 session_token = json.loads(response.text)['session']
-                return render(request, 'pages/delete.html', {"session_token": session_token})
+                return render(request, 'pages/delete.html', {"session_token": session_token, "email": 'facebook', "facebook_token": facebook_token })
             else:
                 error = 'Invalid email/password'
                 return render(request, 'pages/user-dash.html', {'error': error})
+
+        #handle delete request form. This elif allows using post as a faux delete request
         elif request_type == 'delete':
             session_token = request.POST.get('session-token')
-            print("*********", session_token)
-            # response = requests.delete(settings.DELETE_URL)
-            return render(request, 'pages/user-dash.html', {"error": "vien is awesome"})
+            email = request.POST.get('email')
+            password = request.POST.get('password')
+            facebook_token = request.POST.get('facebook_token')
+            delete_headers = {"x-access-token": TOKEN, "x-session-token": session_token}
+            if(email=='facebook'):
+                body = {"type": "facebook", "facebook_token": facebook_token}
+            else:
+                body = {"password": password}
+            response = requests.delete(settings.DELETE_URL, headers=delete_headers, json=body)
+            #debug
+            # print("************", body, delete_headers)
+            print(response.status_code, response.text)
+            if(response.status_code == 200):
+                return render(request, 'pages/login.html', {"error": "Your account was successfully deleted. If you changeed your mind, please sign up again."})
+            elif(response.status_code == 500):
+                return render(request, 'pages/user-dash.html', {"error": "Internal Server Error"})
+            else:
+                return render(request, 'pages/user-dash.html', {"error": "Your account was not deleted. Please try again."})
+
         else:
+            # Make call to user server
             body = {"email": email, "password": password}
             response = requests.post(LOGIN_URL, headers=headers, json=body)
-            # Make call to user server
             if response.status_code == 200:
                 session_token = json.loads(response.text)['session']
+                #check if captcha is valid
                 if result:
-                    return render(request, 'pages/delete.html', {"session_token": session_token})
+                    return render(request, 'pages/delete.html', {"session_token": session_token, "email": email, "password": password})
                 else:
                     return render(request, 'pages/user-dash.html', {"error": "Only humans allowed!"})
+            else:
+                return render(request, 'pages/user-dash.html', {"error": "Invalid email/password."})
 
 
 class LoginView(View):

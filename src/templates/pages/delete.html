@@ -67,45 +67,71 @@
 
 
       <!-- Top content -->
-    <div class="top-content">
-        <div class="container">
-          <div class="row">
-            <div class="col-sm-12 text wow fadeInUp">
-                <div class="screen">
-                  <img src="{% static '/assets/img/backgrounds/elsa-logo-01.png' %}" alt="ELSA" width="30%;">
-                  <div id="results-message" style="transform: translateY(-5%);">
-                    <h1 style="color: black;"><strong>Hello!</strong></h1>
-                    <h3>So you want to delete your account. Are you sure? If so, press the big red button.</h3>
-                    <a class="btn btn-lg btn-danger" data-toggle="modal" data-target="#myModal">Delete</a>
+    <div class="top-content" >
+        <div class="container" style="width: 80% !important; margin-top: 50px;">
+          <!-- <div class="row"> -->
+            <!-- <div class="col-sm-12 text wow fadeInUp"> -->
+                <div class="screen" style="text-align: left !important;">
+                  <a href="/home"><img src="{% static '/assets/img/logo_grey_text.png' %}" alt="ELSA" width="25%;"></a>
+                  <br>
+                  <br>
+                  <div id="results-message">
+                    <h1 style="color: black; font-size: 300% !important;"><strong>Deleting your account</strong></h1>
+    <br>
+                    <!-- <hr> -->
 
+                    <h3>Waiiiiit, are you sure you want to do this? </h3>
+                    <h3>ELSA Speak is your best friend that can help you speak English fluently and confidently like an American. I’m here to help you unlock new opportunities in life.</h3>
+                    <!-- <br> -->
+                    <h3>By deleting your account, you'll lose all of your Elsa data, including:</h3>
+                    <ul style="color: black !important; list-style: circle;">
+                      <!-- <h3> -->
+                        <li>Training Progress</li>
+                        <li>Pronunciation Score</li>
+                        <li>Game Scores and History</li>
+                      <!-- </h3> -->
+                    </ul>
 
+                    <br>
+                    <h3 >Are you sure you want to delete your account?</h3>
+                    <br>
+
+                    <a class="btn btn-lg btn-danger" style="border-radius: 75px;" data-toggle="modal" data-target="#myModal">Yes, Delete my account</a>
+                    &nbsp;&nbsp;<a href="/home"><strong>Maybe I shouldn't.</strong></a>
+                    <br>
+                    <br>
 
                   </div>
                 </div>
-            </div>
+            <!-- </div> -->
 
-          </div>
+          <!-- </div> -->
         </div>
         <!-- Modal -->
         <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
           <div class="modal-dialog" role="document" style="transform: translateY(50%);">
-            <div class="modal-content" style="background: rgba(50, 50, 50, .95); color: white;">
+            <div class="modal-content" style="background: rgba(255, 255, 255, .95); color: black;">
               <div class="modal-header">
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                <h3 style="color: white;">WARNING!!</h3>
+                <h1 style="color: black;"><strong>Hooooooold up!</strong></h1>
+                <!-- <hr> -->
               </div>
               <div class="modal-body">
-                <h6>This will permanently delete your account. Are you sure you want to proceed?</h6>
+                <h5 style="font-size: 120%;">This action is permanent. Your account will be deleted immediately and you will no longer be able to log in or access this application. <strong>Are you sure?</strong></h5>
                 <div class="input-group" style="display: block; margin: auto;">
                   <form action="/dashboard" method="post">
                     <input type="hidden" name="session-token" value={{session_token}}>
+                    <input type="hidden" name="email" value={{email}}>
+                    <input type="hidden" name="password" value={{password}}>
+                    <input type="hidden" name="facebook_token" value={{facebook_token}}>
                     <input type="hidden" name="type" value="delete">
-
                 </div>
               </div>
-              <div class="modal-footer">
-                <button type="submit" class="btn btn-danger" style="width: 100%;background: red; color: white;">Yes</button>
-                <!-- <button type="button" class="btn btn-info" style="width: 100%;background: linear-gradient(to left, #34c3e8, #30c774); color: white;" data-dismiss="modal" aria-label="Close">No</button> -->
+
+              <div class="modal-footer" style="text-align: left !important;">
+                <hr>
+                <button type="submit" class="btn btn-lg btn-danger" style="color: white; border-radius: 75px;">Delete My Account</button>
+                <a data-dismiss="modal" aria-label="Close"><strong>Cancel</strong></a>
               </div>
             </form>
 

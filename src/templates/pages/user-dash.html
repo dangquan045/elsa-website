@@ -111,7 +111,7 @@
         function processResponse(response,type) {
 
           document.getElementById('fb_login_token').value = response.authResponse.accessToken;
-          
+
 
           FB.api('/me', function(response) {
             if (type === "login") {
