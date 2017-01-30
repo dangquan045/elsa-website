@@ -8,13 +8,78 @@ from django.shortcuts import render
 from django.conf import settings
 import logging
 
-# class CareersView(View):
-#     def get(self, request):
-#         return render(request, 'pages/careers.html')
-#
-# class MediaView(View):
-#     def get(self, request):
-#         return render(request, 'pages/media.html')
+class Dashboard(View):
+
+    def get(self, request):
+        return render(request, 'pages/user-dash.html', {'GOOGLE_RECAPTCHA_SECRET_KEY': settings.GOOGLE_RECAPTCHA_SITE_KEY})
+
+    def post(self, request):
+        # Form Params
+        email = request.POST.get('email')
+        password = request.POST.get('password')
+        request_type = request.POST.get('type')
+        facebook_token = request.POST.get('facebook_token')
+        # test the google recaptcha
+        CAPTCHA_URL = settings.CAPTCHA_URL
+        values = {
+            'secret': settings.GOOGLE_RECAPTCHA_SECRET_KEY,
+            'response': request.POST.get(u'g-recaptcha-response', None),
+            'remoteip': request.META.get("REMOTE_ADDR", None),
+        }
+        captcha_response = requests.post(CAPTCHA_URL, params=values)
+        result = json.loads(captcha_response.text)['success']
+
+        LOGIN_URL = settings.LOGIN_URL
+        TOKEN = settings.PRODUCTION_TOKEN
+        headers = {"x-access-token": TOKEN}
+
+        # Check if it is a fb login
+        if request_type == 'fb_login':
+            body = {"facebook_token": facebook_token}
+            response = requests.post(LOGIN_URL, headers=headers, json=body)
+            if response.status_code == 200:
+                session_token = json.loads(response.text)['session']
+                return render(request, 'pages/delete.html', {"session_token": session_token, "email": 'facebook', "facebook_token": facebook_token })
+            else:
+                error = 'Invalid email/password'
+                return render(request, 'pages/user-dash.html', {'error': error})
+
+        #handle delete request form. This elif allows using post as a faux delete request
+        elif request_type == 'delete':
+            session_token = request.POST.get('session-token')
+            email = request.POST.get('email')
+            password = request.POST.get('password')
+            facebook_token = request.POST.get('facebook_token')
+            delete_headers = {"x-access-token": TOKEN, "x-session-token": session_token}
+            if(email=='facebook'):
+                body = {"type": "facebook", "facebook_token": facebook_token}
+            else:
+                body = {"password": password}
+            # response = requests.delete(settings.DELETE_URL, headers=delete_headers, json=body)
+            response = requests.delete(settings.DELETE_URL, headers=delete_headers, json=body)
+
+            if(response.status_code == 200):
+                return render(request, 'pages/login.html', {"error": "Your account was successfully deleted. If you changeed your mind, please sign up again."})
+            elif(response.status_code == 500):
+                return render(request, 'pages/user-dash.html', {"error": "Internal Server Error"})
+            else:
+                return render(request, 'pages/user-dash.html', {"error": "Your account was not deleted. Please try again."})
+
+        #regular email and password flow
+        else:
+            # Make call to user server
+            body = {"email": email, "password": password}
+            response = requests.post(LOGIN_URL, headers=headers, json=body)
+            if response.status_code == 200:
+                session_token = json.loads(response.text)['session']
+                #check if captcha is valid
+                if result:
+                    return render(request, 'pages/delete.html', {"session_token": session_token, "email": email, "password": password})
+                else:
+                    return render(request, 'pages/user-dash.html', {"error": "Only humans allowed!"})
+            else:
+                return render(request, 'pages/user-dash.html', {"error": "Invalid email/password."})
+
 
 class LoginView(View):
 
@@ -71,6 +136,7 @@ class LoginView(View):
             else:
                 error = 'Invalid email/password'
                 return render(request, 'pages/login.html', {'error': error})
+
         else:
             body = {"email": email, "password": password}
             response = requests.post(LOGIN_URL, headers=headers, json=body)
@@ -184,7 +250,7 @@ def test(request):
 def unsubscribe(request):
     if request.method == 'GET':
         return render(request, 'pages/unsubscribe.html')
-        
+
 def markdown_template(name):
     with open(os.path.join(os.path.abspath(os.path.dirname(__file__)), "../templates/%s" % name)) as f:
         return mistune.markdown(f.read())
