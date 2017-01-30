@@ -55,10 +55,9 @@ class Dashboard(View):
                 body = {"type": "facebook", "facebook_token": facebook_token}
             else:
                 body = {"password": password}
+            # response = requests.delete(settings.DELETE_URL, headers=delete_headers, json=body)
             response = requests.delete(settings.DELETE_URL, headers=delete_headers, json=body)
-            #debug
-            # print("************", body, delete_headers)
-            print(response.status_code, response.text)
+
             if(response.status_code == 200):
                 return render(request, 'pages/login.html', {"error": "Your account was successfully deleted. If you changeed your mind, please sign up again."})
             elif(response.status_code == 500):
@@ -66,6 +65,7 @@ class Dashboard(View):
             else:
                 return render(request, 'pages/user-dash.html', {"error": "Your account was not deleted. Please try again."})
 
+        #regular email and password flow
         else:
             # Make call to user server
             body = {"email": email, "password": password}
