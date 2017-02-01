@@ -27,7 +27,7 @@ $('.readmore').readmore({ collapsedHeight: 55 });
     /*
         Background slideshow
     */
-    $('.top-content').backstretch("assets/img/backgrounds/background.png");
+    $('.top-content').backstretch("assets/img/backgrounds/background.jpg");
     $('.how-it-works-container').backstretch("assets/img/backgrounds/bg10.jpg");
     $('.blog-container').backstretch("assets/img/backgrounds/bg10.jpg");
     $('.testimonials-container').backstretch("assets/img/backgrounds/bg10.jpg");
