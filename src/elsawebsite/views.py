@@ -247,6 +247,10 @@ def test(request):
     if request.method == 'GET':
         return render(request, 'pages/test.html')
 
+def sitemap(request):
+    if request.method == 'GET':
+        return render(request, 'pages/sitemap.xml')
+
 def unsubscribe(request):
     if request.method == 'GET':
         return render(request, 'pages/unsubscribe.html')
