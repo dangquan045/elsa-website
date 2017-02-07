@@ -59,7 +59,7 @@ class Dashboard(View):
             response = requests.delete(settings.DELETE_URL, headers=delete_headers, json=body)
 
             if(response.status_code == 200):
-                return render(request, 'pages/login.html', {"error": "Your account was successfully deleted. If you changeed your mind, please sign up again."})
+                return render(request, 'pages/login.html', {"error": "Your account was successfully deleted. If you changed your mind, please sign up again."})
             elif(response.status_code == 500):
                 return render(request, 'pages/user-dash.html', {"error": "Internal Server Error"})
             else:
