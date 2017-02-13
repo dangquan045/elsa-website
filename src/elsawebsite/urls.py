@@ -30,6 +30,7 @@ urlpatterns = [
     url(r"^signup$", views.SignUp.as_view(), name="signUp"),
     url(r"^passwordReset$", views.resetPassword, name="passwordReset"),
     url(r"^test$", views.test, name="test"),
+    url(r"^sitemap.xml$", views.sitemap, name="sitemap"),
     url(r"^unsubscribe$", views.unsubscribe, name="unsubscribe"),
     url(r"^dashboard$", views.Dashboard.as_view(), name="dashboard"),
     # url(r"^staging$", views.StagingView.as_view(), name="staging"),
