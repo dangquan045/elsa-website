@@ -69,12 +69,16 @@ class Dashboard(View):
         else:
             # Make call to user server
             body = {"email": email, "password": password}
+
             response = requests.post(LOGIN_URL, headers=headers, json=body)
             if response.status_code == 200:
                 session_token = json.loads(response.text)['session']
                 #check if captcha is valid
                 if result:
-                    return render(request, 'pages/delete.html', {"session_token": session_token, "email": email, "password": password})
+                    if (email == "vu@elsanow.io" or email == "vien@elsanow.io"):
+                        return render(request, 'pages/admin.html', {"session_token": session_token, "email": email, "password": password})
+                    else:
+                        return render(request, 'pages/delete.html', {"session_token": session_token, "email": email, "password": password})
                 else:
                     return render(request, 'pages/user-dash.html', {"error": "Only humans allowed!"})
             else:

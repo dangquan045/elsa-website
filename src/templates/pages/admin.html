@@ -1,0 +1,95 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+
+			<meta charset="UTF-8">
+			<meta name="description" content="ELSA is a mobile application that functions as a personal coach to help English learners around the world	speak English more correctly and confidently">
+			<meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile">
+			<meta name="author" content="ELSA Corporation">
+
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>ELSA - Your virtual pronunciation coach</title>
+
+        <!-- CSS -->
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Quicksand:400,700,300' rel='stylesheet' type='text/css">
+        <link rel="stylesheet" href="{% static "assets/bootstrap/css/bootstrap.min.css" %}">
+        <link rel="stylesheet" href="{% static "assets/typicons/typicons.min.css" %}">
+        <link rel="stylesheet" href="{% static "assets/css/animate.css" %}">
+        <link rel="stylesheet" href="{% static "assets/css/magnific-popup.css" %}">
+				<!-- <link rel="stylesheet" href={% "static /css/form-elements.css"> -->
+        <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="{% static "assets/css/style.css" %}">
+        <link rel="stylesheet" href="{% static "assets/css/login.css" %}">
+        <link rel="stylesheet" href="{% static "assets/css/media-queries.css" %}">
+      	<link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
+
+    </head>
+
+    <body>
+
+        <!-- Loader -->
+				<!--
+    	<div class="loader">
+    		<div class="loader-img"></div>
+    	</div>
+				-->
+
+        <!-- Top content -->
+		  <div class="top-content">
+
+
+
+        <h1 style="color: white;"><strong>Hello, you are ugly. </strong></h1>
+        <input type="text" id="voucherBatchName">
+        <button onclick="getVoucher()" class='btn'><strong>How many vouchers?</strong></button>
+        <input type="hidden" value={{session_token}} id="session-token">
+        <h2 id="count" style="color:white; font-weight:bolder;"></h2>
+
+        <!-- Javascript -->
+        <script src={% static "assets/js/jquery-1.11.1.min.js" %}></script>
+        <script src="https://cdn.rawgit.com/nnattawat/flip/master/dist/jquery.flip.min.js"></script>
+        <script src={% static "assets/bootstrap/js/bootstrap.min.js" %}></script>
+
+        <script src={% static "assets/js/wow.min.js" %}></script>
+
+        <script src={% static "assets/js/jquery.magnific-popup.min.js" %}></script>
+        <script src="//cdnjs.cloudflare.com/ajax/libs/Readmore.js/2.1.0/readmore.min.js"></script>
+
+        <script>
+        // var response;
+        function getVoucher() {
+          var session_token = $("#session-token").val();
+          console.log(session_token);
+          var voucherBatchName = $("#voucherBatchName").val();
+          $.ajax({
+           url: "https://pool.elsanow.io/user/admin/list/vouchers?code=" + voucherBatchName,
+           type: "GET",
+           headers: {
+             "x-access-token": "Izz0SadYv1XeCstGZycwq33G",
+             "x-session-token": session_token
+           },
+           success: function(response) {
+             var count = 0;
+             Window.asd = response;
+             console.log('Success!' + JSON.stringify(response.results));
+             $.each(Window.asd.results, function(index, element) {
+              if(element.amount_left === 0)
+	            count++;
+              })
+              $("#count").append(count);
+            //  [].length
+           },
+           error: function(error) {
+             console.log(error);
+           }
+      });
+        }
+
+        </script>
+
+    </body>
+
+</html>
