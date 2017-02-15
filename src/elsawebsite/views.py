@@ -192,7 +192,7 @@ class RedeemVoucherView(View):
             return render(request, 'pages/results.html')
         else:
             print(response.status_code, response.text)
-            return render(request, 'pages/redeem.html', {'error': response.text, 'session_token': session_token})
+            return render(request, 'pages/redeem.html', {'error': "Invalid Code", 'session_token': session_token})
 
 class SignUp(View):
 
