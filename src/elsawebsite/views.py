@@ -69,12 +69,16 @@ class Dashboard(View):
         else:
             # Make call to user server
             body = {"email": email, "password": password}
+
             response = requests.post(LOGIN_URL, headers=headers, json=body)
             if response.status_code == 200:
                 session_token = json.loads(response.text)['session']
                 #check if captcha is valid
                 if result:
-                    return render(request, 'pages/delete.html', {"session_token": session_token, "email": email, "password": password})
+                    if (email == "vu@elsanow.io" or email == "vien@elsanow.io"):
+                        return render(request, 'pages/admin.html', {"session_token": session_token, "email": email, "password": password})
+                    else:
+                        return render(request, 'pages/delete.html', {"session_token": session_token, "email": email, "password": password})
                 else:
                     return render(request, 'pages/user-dash.html', {"error": "Only humans allowed!"})
             else:
@@ -180,15 +184,18 @@ class RedeemVoucherView(View):
             VOUCHER_BASE_URL = settings.VOUCHER_URL
         headers = {"x-access-token": TOKEN, "x-session-token": session_token}
         VOUCHER_URL = VOUCHER_BASE_URL + voucher
-        print("***********", headers)
+        # print("***********", headers)
         # Make call to user server
         response = requests.post(VOUCHER_URL, headers=headers)
         logging.debug(response.status_code, response.text)
         if response.status_code == 202:
             return render(request, 'pages/results.html')
+        #check if user already adds voucher to account
+        elif response.status_code == 400:
+            return render(request, 'pages/redeem.html', {'error': json.loads(response.text)['message'], 'session_token': session_token})
         else:
-            print(response.status_code, response.text)
-            return render(request, 'pages/redeem.html', {'error': 'Invalid Code', 'session_token': session_token})
+            print(response.status_code, response.text, session_token)
+            return render(request, 'pages/redeem.html', {'error': "Invalid Code", 'session_token': session_token})
 
 class SignUp(View):
 
