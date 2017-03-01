@@ -57,7 +57,7 @@ class Dashboard(View):
                 body = {"password": password}
             # response = requests.delete(settings.DELETE_URL, headers=delete_headers, json=body)
             response = requests.delete(settings.DELETE_URL, headers=delete_headers, json=body)
-
+            # print("response********", response.text, response.status_code);
             if(response.status_code == 200):
                 return render(request, 'pages/login.html', {"error": "Your account was successfully deleted. If you changed your mind, please sign up again."})
             elif(response.status_code == 500):
@@ -171,10 +171,13 @@ class RedeemVoucherView(View):
         return render(request, 'pages/login.html')
 
     def post(self, request):
+
+        logging.debug("Form params: %s", request.body)
         # Params to post to user server
         session_token = request.POST.get('session_token')
         server = request.POST.get('server')
         voucher = request.POST.get('voucher')
+
         # Change token and url if server is staging
         if server == 'staging':
             TOKEN = settings.DEVELOPMENT_TOKEN
