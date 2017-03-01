@@ -192,7 +192,8 @@ class RedeemVoucherView(View):
             return render(request, 'pages/results.html')
         #check if user already adds voucher to account
         elif response.status_code == 400:
-            return render(request, 'pages/redeem.html', {'error': json.loads(response.text)['message'], 'session_token': session_token})
+            error = "You have already redeemed this type of code and cannot redeem another code. If you believe this is a mistake, please contact support@elsanow.io"
+            return render(request, 'pages/redeem.html', {'error': error, 'session_token': session_token})
         else:
             print(response.status_code, response.text, session_token)
             return render(request, 'pages/redeem.html', {'error': "Invalid Code", 'session_token': session_token})
