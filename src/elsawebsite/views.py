@@ -224,8 +224,15 @@ class SignUp(View):
             body = {"email": email, "password": password, "finish_onboard": finish_onboard, "username": username}
         # make call to user server
         response = requests.post(SIGNUP_URL, headers=headers, json=body)
+        logging.debug("sign_up resquests: ", response.text, response.status_code)
+
         if response.status_code == 201:
-            return render(request, 'pages/redeem.html', {"welcome_message": "Welcome to Elsa!", "server": server})
+            #sign users in after they have successfully signed up
+            login_response = requests.post(settings.LOGIN_URL, headers=headers, json=body)
+            logging.debug("login requests: ", login_response.text, login_response.status_code)
+            #get session token to pass to voucher
+            session_token = json.loads(login_response.text)['session']
+            return render(request, 'pages/redeem.html', {"welcome_message": "Welcome to Elsa!", "server": server, "session_token": session_token})
         elif response.status_code == 409:
             return render(request, 'pages/login.html', {"error": "Email already exists. Please sign in."})
         else:
