@@ -57,7 +57,8 @@ class Dashboard(View):
                 body = {"password": password}
             # response = requests.delete(settings.DELETE_URL, headers=delete_headers, json=body)
             response = requests.delete(settings.DELETE_URL, headers=delete_headers, json=body)
-            # print("response********", response.text, response.status_code);
+
+            print("response********", response.text, response.status_code);
             if(response.status_code == 200):
                 return render(request, 'pages/login.html', {"error": "Your account was successfully deleted. If you changed your mind, please sign up again."})
             elif(response.status_code == 500):
@@ -195,7 +196,8 @@ class RedeemVoucherView(View):
             return render(request, 'pages/results.html')
         #check if user already adds voucher to account
         elif response.status_code == 400:
-            return render(request, 'pages/redeem.html', {'error': json.loads(response.text)['message'], 'session_token': session_token})
+            error = "You have already redeemed this type of code and cannot redeem another code. If you believe this is a mistake, please contact support@elsanow.io"
+            return render(request, 'pages/redeem.html', {'error': error, 'session_token': session_token})
         else:
             print(response.status_code, response.text, session_token)
             return render(request, 'pages/redeem.html', {'error': "Invalid Code", 'session_token': session_token})
@@ -226,10 +228,19 @@ class SignUp(View):
             body = {"email": email, "password": password, "finish_onboard": finish_onboard, "username": username}
         # make call to user server
         response = requests.post(SIGNUP_URL, headers=headers, json=body)
+        logging.debug("sign_up resquests: ", response.text, response.status_code)
+
         if response.status_code == 201:
-            return render(request, 'pages/redeem.html', {"welcome_message": "Welcome to Elsa!", "server": server})
+            #sign users in after they have successfully signed up
+            login_response = requests.post(settings.LOGIN_URL, headers=headers, json=body)
+            logging.debug("login requests: ", login_response.text, login_response.status_code)
+            #get session token to pass to voucher
+            session_token = json.loads(login_response.text)['session']
+            return render(request, 'pages/redeem.html', {"welcome_message": "Welcome to Elsa!", "server": server, "session_token": session_token})
+
         elif response.status_code == 409:
             return render(request, 'pages/login.html', {"error": "Email already exists. Please sign in."})
+
         else:
             return render(request, 'pages/login.html', {"error": "Email already exists. Please sign in."})
 
