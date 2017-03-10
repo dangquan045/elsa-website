@@ -57,11 +57,11 @@ class Dashboard(View):
                 body = {"password": password}
             # response = requests.delete(settings.DELETE_URL, headers=delete_headers, json=body)
             response = requests.delete(settings.DELETE_URL, headers=delete_headers, json=body)
-
+            error = "Your account was successfully deleted. If you changed your mind, please sign up again."
             if(response.status_code == 200):
-                return render(request, 'pages/login.html', {"error": "Your account was successfully deleted. If you changed your mind, please sign up again."})
+                return render(request, 'pages/login.html', {"error": error})
             elif(response.status_code == 500):
-                return render(request, 'pages/user-dash.html', {"error": "Internal Server Error"})
+                return render(request, 'pages/user-dash.html', {"error": error})
             else:
                 return render(request, 'pages/user-dash.html', {"error": "Your account was not deleted. Please try again."})
 
@@ -192,10 +192,12 @@ class RedeemVoucherView(View):
             return render(request, 'pages/results.html')
         #check if user already adds voucher to account
         elif response.status_code == 400:
-            error = "You have already redeemed this type of code and cannot redeem another code. If you believe this is a mistake, please contact support@elsanow.io"
+            error = json.loads(response.text)['message']
+            #customize message
+            if 'depleted' in error:
+                error = "Voucher " + voucher + " has been redeemed and cannot be used again"
             return render(request, 'pages/redeem.html', {'error': error, 'session_token': session_token})
         else:
-            print(response.status_code, response.text, session_token)
             return render(request, 'pages/redeem.html', {'error': "Invalid Code", 'session_token': session_token})
 
 class SignUp(View):
