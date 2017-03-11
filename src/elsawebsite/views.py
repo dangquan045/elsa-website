@@ -196,6 +196,8 @@ class RedeemVoucherView(View):
             #customize message
             if 'depleted' in error:
                 error = "Voucher " + voucher + " has been redeemed and cannot be used again"
+            elif 'already' in error:
+                error = "You have already redeemed this type of voucher and cannot redeem another voucher. If you think this is a mistake, please contact support@elsanow.io"
             return render(request, 'pages/redeem.html', {'error': error, 'session_token': session_token})
         else:
             return render(request, 'pages/redeem.html', {'error': "Invalid Code", 'session_token': session_token})
