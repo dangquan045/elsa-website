@@ -33,5 +33,6 @@ urlpatterns = [
     url(r"^sitemap.xml$", views.sitemap, name="sitemap"),
     url(r"^unsubscribe$", views.unsubscribe, name="unsubscribe"),
     url(r"^dashboard$", views.Dashboard.as_view(), name="dashboard"),
+    url(r"^student$", views.Student.as_view(), name="student"),
     # url(r"^staging$", views.StagingView.as_view(), name="staging"),
 ]
