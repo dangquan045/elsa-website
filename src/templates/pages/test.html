@@ -112,6 +112,53 @@
 				    width: 100%;
 				    height: 100%;
 				}
+        @media (max-width : 375px)
+        {
+          .btn-link-2, .btn-link-1
+          {
+            width: 150px;
+          }
+          .top-content .top-big-link
+          {
+            margin-top: -15px;
+          }
+        }
+        @media (max-width: 320px)
+        {
+          h1 > strong
+          {
+            font-size: 30px;
+          }
+          #sxsw
+          {
+            margin: 5px auto;
+            width: 40%;
+            padding: .25px;
+          }
+          #sxsw > strong{
+            font-size: 10px;
+          }
+          #phone-demo
+          {
+            width: 80%;
+          }
+          .btn-link-2, .btn-link-1
+          {
+            width: 125px;
+          }
+          .top-content .top-big-link
+          {
+            margin-top: -20px;
+          }
+          .top-content .text
+          {
+            padding-top: 0px;
+          }
+          .scroll-link > strong{
+            font-size: 15px;
+          }
+
+        }
 				</style>
 
     </head>
@@ -182,7 +229,7 @@
             </div>
 					</div>
           <div class="top-phone-demo fadeInUp">
-            <img src="/static/assets/img/devices/phone-demo.png" alt="Iphones showing Elsa Speak Demos" width="50%;">
+            <img id="phone-demo" src="/static/assets/img/devices/phone-demo.png" alt="Iphones showing Elsa Speak Demos" width="50%;">
           </div>
 				</div>
 

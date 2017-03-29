@@ -8,6 +8,10 @@ from django.shortcuts import render
 from django.conf import settings
 import logging
 
+class Student(View):
+    def get(self, request):
+        return render(request, 'pages/payment.html')
+
 class Dashboard(View):
 
     def get(self, request):
@@ -57,12 +61,11 @@ class Dashboard(View):
                 body = {"password": password}
             # response = requests.delete(settings.DELETE_URL, headers=delete_headers, json=body)
             response = requests.delete(settings.DELETE_URL, headers=delete_headers, json=body)
-
-            print("response********", response.text, response.status_code);
+            error = "Your account was successfully deleted. If you changed your mind, please sign up again."
             if(response.status_code == 200):
-                return render(request, 'pages/login.html', {"error": "Your account was successfully deleted. If you changed your mind, please sign up again."})
+                return render(request, 'pages/login.html', {"error": error})
             elif(response.status_code == 500):
-                return render(request, 'pages/user-dash.html', {"error": "Internal Server Error"})
+                return render(request, 'pages/user-dash.html', {"error": error})
             else:
                 return render(request, 'pages/user-dash.html', {"error": "Your account was not deleted. Please try again."})
 
@@ -196,10 +199,15 @@ class RedeemVoucherView(View):
             return render(request, 'pages/results.html')
         #check if user already adds voucher to account
         elif response.status_code == 400:
-            error = "You have already redeemed this type of code and cannot redeem another code. If you believe this is a mistake, please contact support@elsanow.io"
+            error = json.loads(response.text)['message']
+            #customize message
+            if 'depleted' in error:
+                error = "Voucher " + voucher + " has been redeemed and cannot be used again"
+            elif 'already' in error:
+                error = "You have already redeemed this type of voucher and cannot redeem another voucher. If you think this is a mistake, please contact support@elsanow.io"
             return render(request, 'pages/redeem.html', {'error': error, 'session_token': session_token})
+
         else:
-            print(response.status_code, response.text, session_token)
             return render(request, 'pages/redeem.html', {'error': "Invalid Code", 'session_token': session_token})
 
 class SignUp(View):
@@ -237,7 +245,6 @@ class SignUp(View):
             #get session token to pass to voucher
             session_token = json.loads(login_response.text)['session']
             return render(request, 'pages/redeem.html', {"welcome_message": "Welcome to Elsa!", "server": server, "session_token": session_token})
-
         elif response.status_code == 409:
             return render(request, 'pages/login.html', {"error": "Email already exists. Please sign in."})
 
