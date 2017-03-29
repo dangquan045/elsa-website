@@ -34,5 +34,6 @@ urlpatterns = [
     url(r"^unsubscribe$", views.unsubscribe, name="unsubscribe"),
     url(r"^dashboard$", views.Dashboard.as_view(), name="dashboard"),
     url(r"^student$", views.Student.as_view(), name="student"),
+    url(r"^youglish$", views.Youglish.as_view(), name="youglish"),
     # url(r"^staging$", views.StagingView.as_view(), name="staging"),
 ]

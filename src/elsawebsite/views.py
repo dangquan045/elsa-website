@@ -8,6 +8,10 @@ from django.shortcuts import render
 from django.conf import settings
 import logging
 
+class Youglish(View):
+    def get(self, request):
+        return render(request, 'pages/youglish.html')
+        
 class Student(View):
     def get(self, request):
         return render(request, 'pages/payment.html')
