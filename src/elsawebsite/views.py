@@ -8,6 +8,10 @@ from django.shortcuts import render
 from django.conf import settings
 import logging
 
+class Youglish(View):
+    def get(self, request):
+        return render(request, 'pages/youglish.html')
+        
 class Student(View):
     def get(self, request):
         return render(request, 'pages/payment.html')
@@ -175,10 +179,13 @@ class RedeemVoucherView(View):
         return render(request, 'pages/login.html')
 
     def post(self, request):
+
+        logging.debug("Form params: %s", request.body)
         # Params to post to user server
         session_token = request.POST.get('session_token')
         server = request.POST.get('server')
         voucher = request.POST.get('voucher')
+
         # Change token and url if server is staging
         if server == 'staging':
             TOKEN = settings.DEVELOPMENT_TOKEN
@@ -203,6 +210,7 @@ class RedeemVoucherView(View):
             elif 'already' in error:
                 error = "You have already redeemed this type of voucher and cannot redeem another voucher. If you think this is a mistake, please contact support@elsanow.io"
             return render(request, 'pages/redeem.html', {'error': error, 'session_token': session_token})
+
         else:
             return render(request, 'pages/redeem.html', {'error': "Invalid Code", 'session_token': session_token})
 
@@ -243,6 +251,7 @@ class SignUp(View):
             return render(request, 'pages/redeem.html', {"welcome_message": "Welcome to Elsa!", "server": server, "session_token": session_token})
         elif response.status_code == 409:
             return render(request, 'pages/login.html', {"error": "Email already exists. Please sign in."})
+
         else:
             return render(request, 'pages/login.html', {"error": "Email already exists. Please sign in."})
 
