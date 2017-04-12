@@ -11,7 +11,7 @@ import logging
 class Youglish(View):
     def get(self, request):
         return render(request, 'pages/youglish.html')
-        
+
 class Student(View):
     def get(self, request):
         return render(request, 'pages/payment.html')
@@ -282,6 +282,10 @@ def test(request):
 def sitemap(request):
     if request.method == 'GET':
         return render(request, 'pages/sitemap.xml')
+
+def googleVerification(request):
+    if request.method == 'GET':
+        return render(request, 'pages/google2a0e4a46c32a6de1.html')
 
 def unsubscribe(request):
     if request.method == 'GET':

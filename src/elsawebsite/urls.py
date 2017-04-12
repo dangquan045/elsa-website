@@ -35,5 +35,6 @@ urlpatterns = [
     url(r"^dashboard$", views.Dashboard.as_view(), name="dashboard"),
     url(r"^student$", views.Student.as_view(), name="student"),
     url(r"^youglish$", views.Youglish.as_view(), name="youglish"),
+    url(r"^google2a0e4a46c32a6de1.html$", views.googleVerification, name="googleVerification"),
     # url(r"^staging$", views.StagingView.as_view(), name="staging"),
 ]
