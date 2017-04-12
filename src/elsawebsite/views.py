@@ -285,7 +285,7 @@ def sitemap(request):
 
 def googleVerification(request):
     if request.method == 'GET':
-        return render(request, 'pages/google2a0e4a46c32a6de1.html')
+        return render(request, 'pages/googlea66a74647c13d8ab.html')
 
 def unsubscribe(request):
     if request.method == 'GET':
