@@ -16,6 +16,10 @@ class Student(View):
     def get(self, request):
         return render(request, 'pages/payment.html')
 
+class Discount(View):
+    def get(self, request):
+        return render(request, 'pages/discount.html')
+
 class Dashboard(View):
 
     def get(self, request):
