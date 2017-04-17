@@ -20,6 +20,10 @@ class Discount(View):
     def get(self, request):
         return render(request, 'pages/discount.html')
 
+class LifetimeDiscount(View):
+    def get(self, request):
+        return render(request, 'pages/lifetimediscount.html')
+
 class Dashboard(View):
 
     def get(self, request):
@@ -287,9 +291,6 @@ def sitemap(request):
     if request.method == 'GET':
         return render(request, 'pages/sitemap.xml')
 
-def googleVerification(request):
-    if request.method == 'GET':
-        return render(request, 'pages/googlea66a74647c13d8ab.html')
 
 def unsubscribe(request):
     if request.method == 'GET':
