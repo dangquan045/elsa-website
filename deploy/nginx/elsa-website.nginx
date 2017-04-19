@@ -33,8 +33,6 @@ server {
     add_header X-Xss-Protection "1";
     add_header Content-Security-Policy "default-src 'self'; script-src 'self' *.google-analytics.com";
     add_header Referrer-Policy origin-when-cross-origin;
-    ssl_stapling on;
-    ssl_stapling_verify on;
     # Your favorite resolver may be used instead of the Google one below
     resolver 8.8.8.8;
 
