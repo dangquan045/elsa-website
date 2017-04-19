@@ -6,7 +6,6 @@
 
 server {
     listen 80;
-    server_name elsanow.io www.elsanow.io;
     return 301 https://$host$request_uri;
 }
 
@@ -14,7 +13,6 @@ server {
     listen 443 ssl;
 
     root /opt/elsa-website/src/static;
-    server_name elsanow.io www.elsanow.io;
 
     ssl_certificate /etc/letsencrypt/live/elsanow.io/fullchain.pem;
     ssl_certificate_key /etc/letsencrypt/live/elsanow.io/privkey.pem;
@@ -60,7 +58,7 @@ server {
 
     # Lets encrypt conf
     location ~ /.well-known {
-        root /home/deploy/le-root;
+        root /opt/elsa;
         allow all;
     }
 
