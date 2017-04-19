@@ -28,11 +28,11 @@ server {
     ssl_stapling_verify on;
     ssl_session_cache shared:SSL:128m;
     add_header Strict-Transport-Security "max-age=31557600; includeSubDomains";
-    add_header X-Frame-Options "SAMEORIGIN" always;
-    add_header X-Content-Type-Options "nosniff" always;
+    # add_header X-Frame-Options "SAMEORIGIN" always;
+    # add_header X-Content-Type-Options "nosniff" always;
     # add_header X-Xss-Protection "1";
     # add_header Content-Security-Policy "default-src 'self'; script-src 'self' *.google-analytics.com";
-    add_header Referrer-Policy origin-when-cross-origin;
+    # add_header Referrer-Policy origin-when-cross-origin;
     # Your favorite resolver may be used instead of the Google one below
     # resolver 8.8.8.8;
 
