@@ -38,27 +38,27 @@ server {
 
     location /home {
         default_type "text/html";
-        alias /opt/elsa-website/src/static/index.html;
+        alias /opt/elsa-website/src/static/index;
     }
 
     location /privacy {
         default_type "text/html";
-        alias /opt/elsa-website/src/static/assets/privacy.html;
+        alias /opt/elsa-website/src/static/assets/privacy;
     }
 
     location /terms {
         default_type "text/html";
-        alias /opt/elsa-website/src/static/assets/terms.html;
+        alias /opt/elsa-website/src/static/assets/terms;
     }
 
     location /media {
         default_type "text/html";
-        alias /opt/elsa-website/src/static/media.html;
+        alias /opt/elsa-website/src/static/media;
     }
 
     location /careers {
         default_type "text/html";
-        alias /opt/elsa-website/src/static/careers.html;
+        alias /opt/elsa-website/src/static/careers;
     }
 
     location /assets/ {
