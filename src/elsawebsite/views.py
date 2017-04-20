@@ -301,7 +301,9 @@ def unsubscribe(request):
         return render(request, 'pages/unsubscribe.html')
 
 def markdown_template(name):
-    with open(os.path.join(os.path.abspath(os.path.dirname(__file__)), "../templates/%s" % name)) as f:
+    path = os.path.join(os.path.abspath(os.path.dirname(__file__)), "../templates/%s" % name)
+    logging.debug("Markdown template at %s", path)
+    with open(path) as f:
         return mistune.markdown(f.read())
 
 
