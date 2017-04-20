@@ -302,7 +302,7 @@ def unsubscribe(request):
 
 def markdown_template(name):
     path = os.path.join(os.path.abspath(os.path.dirname(__file__)), "../templates/%s" % name)
-    logging.debug("Markdown template at %s", path)
+    logging.info("Markdown template at %s", path)
     with open(path) as f:
         return mistune.markdown(f.read())
 
