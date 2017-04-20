@@ -24,6 +24,10 @@ class LifetimeDiscount(View):
     def get(self, request):
         return render(request, 'pages/lifetimediscount.html')
 
+class HoaVan(View):
+    def get(self, request):
+        return render(request, 'pages/hoavandiscount.html')
+
 class Dashboard(View):
 
     def get(self, request):
