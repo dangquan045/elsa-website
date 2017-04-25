@@ -63,6 +63,11 @@ server {
         alias /opt/elsa-website/src/static/careers.html;
     }
 
+    location /about {
+        default_type "text/html";
+        alias /opt/elsa-website/src/static/about.html;
+    }
+
     location /assets/ {
         autoindex on;
     }
