@@ -39,6 +39,7 @@ urlpatterns = [
     url(r"^lifetimediscount$", views.LifetimeDiscount.as_view(), name="lifetimediscount"),
     url(r"^hoavan$", views.HoaVan.as_view(), name="hoavan"),
     url(r"^danhauer$", views.DanHauer.as_view(), name="danhauer"),
+    url(r"^about$", views.About.as_view(), name="about"),
 
     # url(r"^staging$", views.StagingView.as_view(), name="staging"),
 ]
