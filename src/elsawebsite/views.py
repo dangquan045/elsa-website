@@ -36,6 +36,10 @@ class About(View):
     def get(self, request):
         return render(request, 'pages/about.html')
 
+class Contact(View):
+    def get(self, request):
+        return render(request, 'pages/contact.html')
+
 class Dashboard(View):
 
     def get(self, request):
