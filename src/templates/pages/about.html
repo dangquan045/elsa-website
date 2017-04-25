@@ -1,0 +1,510 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+
+			<meta charset="UTF-8">
+			<meta name="description" content="ELSA's team of world class pronunciation coaches and artificial intelligence experts created a proven technology to teach you how to speak English fluently">
+			<meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile, speak English, pronunciation, accent reduction, Elsa">
+			<meta name="author" content="ELSA Corporation">
+      <meta property="og:image" content="assets/img/backgrounds/facebook_banner-01.png">
+      <meta name="google-site-verification" content="NVLqfTxnXh5Q-F2WGtNz3J_HiAvvdZaiDhk9bRfA-rM" />
+
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Learn to speak English fluently like an American | ELSA Speak</title>
+
+
+        <!-- CSS -->
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Quicksand:400,700,300' rel='stylesheet' type='text/css">
+        <link rel="stylesheet" href="{% static "assets/bootstrap/css/bootstrap.min.css" %}">
+        <link rel="stylesheet" href="{% static "assets/typicons/typicons.min.css" %}">
+        <link rel="stylesheet" href="{% static "assets/css/animate.css" %}">
+        <link rel="stylesheet" href="{% static "assets/css/magnific-popup.css" %}">
+        <!-- <link rel="stylesheet" href={% "static /css/form-elements.css"> -->
+        <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="{% static "assets/css/style.css" %}">
+        <link rel="stylesheet" href="{% static "assets/css/login.css" %}">
+        <link rel="stylesheet" href="{% static "assets/css/media-queries.css" %}">
+        <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
+
+
+
+        <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+        <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+        <!--[if lt IE 9]>
+            <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+            <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+        <![endif]-->
+
+        <!-- Google Analytics -->
+        <script>
+            (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+                        (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+                    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+            })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+            ga('create', 'UA-64202623-2', 'auto');
+            ga('send', 'pageview');
+        </script>
+        <!-- End Google Analytics -->
+
+        <script>
+            /**
+             * Function that tracks a click on an outbound link in Analytics
+             * This function takes a valid URL string as an argument, and uses that URL string
+             * as the event label. Setting the transport method to 'beacon' lets the hit be sent
+             * using 'navigator.sendBeacon' in browser that support it.
+             */
+            var trackOutboundLink = function(url) {
+                ga('send', 'event', 'outbound', 'click', url, {
+                    'transport': 'beacon',
+                    'hitCallback': function(){document.location = url;}
+                });
+            }
+        </script>
+
+        <!-- Favicon and touch icons -->
+        <link rel="shortcut icon" href="assets/ico.ico/favicon.png">
+        <link rel="apple-touch-icon" sizes="57x57" href="{% static "assets/ico.ico/apple-icon-57x57.png" %}">
+        <link rel="apple-touch-icon" sizes="60x60" href="{% static "assets/ico.ico/apple-icon-60x60.png" %}">
+        <link rel="apple-touch-icon" sizes="72x72" href="{% static "assets/ico.ico/apple-icon-72x72.png" %}">
+        <link rel="apple-touch-icon" sizes="76x76" href="{% static "assets/ico.ico/apple-icon-76x76.png" %}">
+        <link rel="apple-touch-icon" sizes="114x114" href="{% static "assets/ico.ico/apple-icon-114x114.png" %}">
+        <link rel="apple-touch-icon" sizes="120x120" href="{% static "assets/ico.ico/apple-icon-120x120.png" %}">
+        <link rel="apple-touch-icon" sizes="144x144" href="{% static "assets/ico.ico/apple-icon-144x144.png" %}">
+        <link rel="apple-touch-icon" sizes="152x152" href="{% static "assets/ico.ico/apple-icon-152x152.png" %}">
+        <link rel="apple-touch-icon" sizes="180x180" href="{% static "assets/ico.ico/apple-icon-180x180.png" %}">
+        <link rel="icon" type="image/png" sizes="192x192"  href="{ % static "assets/ico.ico/android-icon-192x192.png" %}">
+        <link rel="icon" type="image/png" sizes="32x32" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
+        <link rel="icon" type="image/png" sizes="96x96" href="{% static "assets/ico.ico/favicon-96x96.png" %}">
+        <link rel="icon" type="image/png" sizes="16x16" href="{% static "assets/ico.ico/favicon-16x16.png" %}">
+        <link rel="manifest" href="{ % static "assets/ico.ico/manifest.json" %}">
+        <meta name="msapplication-TileColor" content="#ffffff">
+        <meta name="msapplication-TileImage" content="{ %static "assets/ico.ico/ms-icon-144x144.png" %}">
+        <meta name="theme-color" content="#ffffff">
+
+				<style>
+				.fake_ios_link {
+					display: inline-block;
+					height: 40px;
+				    width: 130px;
+					margin: 0 5px;
+					padding: 10px 20px 0 20px;
+					background: url(assets/img/downloadbutton/appstore.jpg) center center no-repeat;
+					border: 0;
+					font-size: 18px;
+				    font-weight: 500;
+				    line-height: 16px;
+				    color: skyblue;
+				    -moz-border-radius: 4px; -webkit-border-radius: 4px; border-radius: 4px;
+				}
+				/*responsive youtube video*/
+				.videowrapper {
+				    float: none;
+				    clear: both;
+				    width: 100%;
+				    position: relative;
+				    padding-bottom: 56.25%;
+				    padding-top: 25px;
+				    height: 0;
+				}
+				.videowrapper iframe {
+				    position: absolute;
+				    top: 0;
+				    left: 0;
+				    width: 100%;
+				    height: 100%;
+				}
+        @media (max-width : 375px)
+        {
+          .btn-link-2, .btn-link-1
+          {
+            width: 150px;
+          }
+          .top-content .top-big-link
+          {
+            margin-top: -15px;
+          }
+        }
+        @media (max-width: 320px)
+        {
+          h1 > strong
+          {
+            font-size: 30px;
+          }
+          #sxsw
+          {
+            margin: 5px auto;
+            width: 40%;
+            padding: .25px;
+          }
+          #sxsw > strong{
+            font-size: 10px;
+          }
+          #phone-demo
+          {
+            width: 80%;
+          }
+          .btn-link-2, .btn-link-1
+          {
+            width: 125px;
+          }
+          .top-content .top-big-link
+          {
+            margin-top: -20px;
+          }
+          .top-content .text
+          {
+            padding-top: 0px;
+          }
+          .scroll-link > strong
+          {
+            font-size: 15px;
+          }
+          .inner-bg
+          {
+            padding: 0px 0 100px 0;
+          }
+        }
+				</style>
+
+    </head>
+
+    <body>
+
+        <!-- Loader -->
+				<!--
+    	<div class="loader">
+    		<div class="loader-img"></div>
+    	</div>
+				-->
+
+        <!-- Top content -->
+		  <div class="top-content">
+
+	      <!-- Top menu -->
+				<nav class="navbar navbar-inverse navbar-no-bg" role="navigation">
+					<div class="container">
+						<div class="navbar-header">
+							<button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#top-navbar-1">
+								<span class="sr-only">Toggle navigation</span>
+								<span class="icon-bar"></span>
+								<span class="icon-bar"></span>
+								<span class="icon-bar"></span>
+							</button>
+							<a class="navbar-brand" style="background: url(assets/img/elsa-logo-127x43.png) left center no-repeat;" alt="Elsa Speak Logo" href="home">ELSA - Your Personal English Speech Assistant</a>
+						</div>
+						<!-- Collect the nav links, forms, and other content for toggling -->
+						<div class="collapse navbar-collapse" id="top-navbar-1">
+							<ul class="nav navbar-nav navbar-right">
+	              <li><a rel="nofollow" href="https://www.elsanow.io/home">Home</a></li>
+	              <li><a href="https://elsanow.io/about">About</a></li>
+                <li><a href="https://blog.elsanow.io/">Blog</a></li>
+                <li><a href="#contact-us">Contact</a></li>
+	              <!-- <li><a class="scroll-link" href="#app-features">Features</a></li> -->
+	              <!-- <li><a class="scroll-link" href="#how-it-works">How it works</a></li> -->
+
+
+
+							</ul>
+						</div>
+					</div>
+				</nav>
+
+
+			</div><!-- end of top content -->
+
+      <!-- Team -->
+      <a name="about-us"></a>
+      <div class="about-us-container section-container">
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-12 about-us section-description wow fadeIn">
+                    <h2>Team</h2>
+                    <div class="divider-1 wow fadeInUp"><span></span></div>
+                    <p>
+                      The people behind ELSA.
+                    </p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-6 about-us-box wow fadeInUp">
+                  <div class="about-us-photo">
+                    <img src="{% static "assets/img/about/vu.png" %}" alt="Vu Van picture" data-at2x="assets/img/about/vu.png">
+                    <div class="about-us-role">Co-founder/CEO</div>
+                  </div>
+                    <h3>Vu Van</h3>
+                    <p>MBA & M.Ed @ Stanford <br>
+Co-founded a boutique mobile app outsourcing agency <br>
+8yrs experience in international ops <br>
+Engagement Manager, Booz & Co</p>
+
+                </div>
+
+
+                <div class="col-sm-6 about-us-box wow fadeInUp">
+                  <div class="about-us-photo">
+                    <img src="{% static "assets/img/about/xavier.png" %}" alt="Xavier Anguera picture" data-at2x="assets/img/about/xavier.png">
+                    <div class="about-us-role">Co-founder/CTO</div>
+                  </div>
+                    <h3>Xavier Anguera</h3>
+                    <p class="team-description">Leading speech expert <br>PhD in Speech Processing, 15yrs experience, 100+ research papers <br>
+Previously a senior Speech<br>Scientist at Telefonica research</p>
+
+                  </div>
+                  <div class="row">
+                  <div class="col-sm-4 about-us-box wow fadeInUp">
+                  <div class="about-us-photo">
+                    <img src="{% static "assets/img/about/joao.png" %}" alt="Joao Nuno Babtista picture" data-at2x="assets/img/about/joao.png">
+                    <div class="about-us-role">Full-stack engineer</div>
+                  </div>
+                    <h3>Jo&atilde;o Nuno</h3>
+                    <p>
+                      Applied Statistics on The Faculty of Sciences in University of Lisbon<br>
+                      Co-Created the Frappe Recommendation<br>engine used by Mozilla<br>
+                      Worked in Telefonica core projects.<br>
+                      Can hold his breath for almost 2 minutes
+                    </p>
+
+                  </div>
+                  <div class="col-sm-4 about-us-box wow fadeInDown">
+                    <div class="about-us-photo">
+                      <img src="{% static "assets/img/about/miguel-01.png" %}" alt="Miguel Gomes picture" data-at2x="assets/img/about/miguel-01.png">
+                      <div class="about-us-role">iOS Developer</div>
+                    </div>
+                      <h3>Miguel Gomes</h3>
+                      <p>
+                        Computer Engineering at Instituto Superior Técnico<br>
+                        Mobile developer with a taste for UX<br>
+                        Can dance and drive race cars, but not at the same time
+                      </p>
+                  </div>
+                  <div class="col-sm-4 about-us-box wow fadeInUp">
+                  <div class="about-us-photo">
+                    <img src="{% static "assets/img/about/khanh.png" %}" alt="Khanh Nguyen picture" data-at2x="assets/img/about/khanh.png">
+                    <div class="about-us-role">Growth Ninja</div>
+                  </div>
+                    <h3>Khanh Nguyen</h3>
+                    <p>
+                    Foreign Trade University
+                    <br>Organizer at Grokking Engineering &amp; BarCamp Saigon
+                    <br>Proud leaper in the dark
+                    </p>
+
+                      </div>
+                </div>
+         </div>
+                  <div class="row">
+                  <div class="col-sm-4 about-us-box wow fadeInUp">
+                  <div class="about-us-photo">
+                    <img src="{% static "assets/img/about/povey.png" %}" alt="Dan Povey picture" data-at2x="assets/img/about/povey.png">
+                    <div class="about-us-role">Technical Advisor</div>
+                  </div>
+                    <h3>Daniel Povey</h3>
+                    <p>
+World-leading speech recognition expert<br>
+PhD Speech Recognition (Cambridge)<br>
+Prof @ Johns Hopkins University <br>
+Creator of KALDI (leading speech open source platform)</p>
+
+                  </div>
+                  <div class="col-sm-4 about-us-box wow fadeInUp">
+                    <div class="about-us-photo">
+                      <img src="{% static "assets/img/about/tu.png" %}" alt="Tu Ngo picture" data-at2x="assets/img/about/tu.png">
+                      <div class="about-us-role">Evangelist</div>
+                    </div>
+                      <h3>Tu Ngo</h3>
+                      <p>
+                        BA @ Stanford | MBA @ INSEAD
+                        <br>
+                        Co-founded YOLA, a leading test prep school in Vietnam
+                        <br>
+                        Forbes 30 under 30 Vietnam
+                      </p>
+
+                  </div>
+                  <div class="col-sm-4 about-us-box wow fadeInUp">
+                  <div class="about-us-photo">
+                    <img src="{% static "assets/img/about/meierpaul.png" %}" alt="Paul Meyer picture" data-at2x="assets/img/about/meierpaul.png">
+                    <div class="about-us-role">Speech Advisor</div>
+                  </div>
+                    <h3>Paul Meier</h3>
+                    <p>
+                    World-class accent reduction coach
+                    <br>
+                    35+ years of experience training executives
+                    and Hollywood stars
+                    <br>
+                    Founder of International
+                    Dialects of English Archive
+                  </p>
+
+                      </div>
+                </div>
+
+
+        </div>
+              </div>
+      </div>
+
+
+      <!-- More Where you might have seen us  -->
+      <div class="where-you-might-have-seen-us-container section-container section-container-gray-bg">
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-12 where-you-might-have-seen-us section-description wow fadeIn">
+                    <h2>Where you might have seen us</h2>
+                    <div class="divider-1 wow fadeInUp"><span></span></div>
+                </div>
+            </div>
+            <div class="row">
+              <div class="col-sm-2 where-you-might-have-seen-us-box wow fadeInDown">
+               <div class="where-you-might-have-seen-us-photo">
+                         <a target='_blank' rel="nofollow" href="http://mashable.com/2016/06/25/7-cant-miss-apps-bittorrent-now/#hPtbUdWkqmqr">
+                            <img src="{% static "assets/img/mention/mashable.png" %}" style="width:75% !important;" alt="Mashable logo" data-at2x="assets/img/mention/mashable.png">
+                         </a>
+               </div>
+              </div>
+              <div class="col-sm-2 where-you-might-have-seen-us-box wow fadeInUp">
+                <div class="where-you-might-have-seen-us-photo">
+                         <a target="_blank" rel="nofollow" href="http://lifehacker.com/elsa-is-a-pronunciation-coach-for-non-english-speakers-1782308051">
+                             <img src="{% static "assets/img/mention/lifehacker.png" %}" alt="Life Hacker logo" data-at2x="assets/img/mention/lifehacker.png">
+                         </a>
+                </div>
+              </div>
+              <div class="col-sm-2 where-you-might-have-seen-us-box wow fadeInDown">
+                <div class="where-you-might-have-seen-us-photo">
+                         <a target='_blank' rel="nofollow" href="http://venturebeat.com/2016/06/25/this-app-teaches-people-a-midwestern-accent/">
+                      <img src="{% static "assets/img/mention/venturebeat.png" %}" alt="Venture Beat logo" data-at2x="assets/img/mention/venturebeat.png">
+                         </a>
+                </div>
+               </div>
+               <div class="col-sm-2 where-you-might-have-seen-us-box wow fadeInDown">
+                <div class="where-you-might-have-seen-us-photo">
+                         <a target='_blank' rel="nofollow" href="https://www.producthunt.com/tech/elsa">
+                             <img src="{% static "assets/img/mention/producthunt.png" %}" alt="Product Hunt logo" data-at2x="assets/img/mention/producthunt.png">
+                         </a>
+                </div>
+               </div>
+
+               <div class="col-sm-2 where-you-might-have-seen-us-box wow fadeInDown">
+                <div class="where-you-might-have-seen-us-photo">
+                         <a target='_blank' rel="nofollow" href="http://www.digitaltrends.com/mobile/elsa-speak-accent-app/">
+                             <img src="{% static "assets/img/mention/digital-trends.png" %}" alt="Digital Trends logo" data-at2x="assets/img/mention/digital-trends.png">
+                         </a>
+                </div>
+               </div>
+               <div class="col-sm-2 where-you-might-have-seen-us-box wow fadeInDown">
+                <div class="where-you-might-have-seen-us-photo">
+                         <a target='_blank' rel="nofollow" href="https://www.yahoo.com/tech/adopt-accent-downloading-app-115541175.html">
+                             <img src="{% static "assets/img/mention/yahoo.png" %}" alt="Yahoo logo" data-at2x="assets/img/mention/yahoo.png">
+                         </a>
+                </div>
+              </div>
+            </div>
+            <!-- More Where you might have seen us  -->
+
+        <!-- Where you might have seen us-->
+        <div class="where-you-might-have-seen-us-container section-container section-container-gray-bg">
+	        <div class="container">
+
+	            <div class="row">
+                <div class="col-sm-2 where-you-might-have-seen-us-box wow fadeInUp">
+	                <div class="where-you-might-have-seen-us-photo">
+                           <a target="_blank" rel="nofollow" href="http://startx.com/">
+                               <img src="{% static "assets/img/mention/startx_logo.png" %}" alt="Startx logo" data-at2x="assets/img/mention/startx_logo.png">
+                           </a>
+	                </div>
+                </div>
+                <div class="col-sm-2 where-you-might-have-seen-us-box wow fadeInDown">
+	                <div class="where-you-might-have-seen-us-photo">
+                           <a target='_blank' rel="nofollow" href="http://500.co/">
+	                	    <img src="{% static "assets/img/mention/500-startups.png" %}" alt="500 startups logo" data-at2x="assets/img/mention/500-startups.png">
+                           </a>
+	                </div>
+                 </div>
+                 <div class="col-sm-2 where-you-might-have-seen-us-box wow fadeInDown">
+	              	<div class="where-you-might-have-seen-us-photo">
+                           <a target='_blank' rel="nofollow" href="http://sxswedu.com/news/2016/elsa-announced-winner-sxswedu-2016-launch-competition">
+                               <img src="{% static "assets/img/mention/sxsw.png" %}" alt="SXSW (South by South West) logo" data-at2x="assets/img/mention/sxsw.png">
+                           </a>
+	                </div>
+                 </div>
+                 <div class="col-sm-2 where-you-might-have-seen-us-box wow fadeInDown">
+	                <div class="where-you-might-have-seen-us-photo">
+                            <a target='_blank' rel="nofollow" href="http://nhipcaudautu.vn/cong-nghe/ict/van-dinh-hong-vu-khoi-nghiep-voi-cong-nghe-nhan-dang-giong-noi-3283147/#axzz41jD7EdKw">
+                               <img src="{% static "assets/img/mention/nhipcaudautu.png" %}" alt="nhipcaudautu logo" data-at2x="assets/img/mention/nhipcaudautu.png">
+                            </a>
+	                </div>
+                 </div>
+                 <div class="col-sm-2 where-you-might-have-seen-us-box wow fadeInDown">
+	                <div class="where-you-might-have-seen-us-photo">
+                           <a target='_blank' rel="nofollow" href="https://tinhte.vn/threads/android-beta-elsa-choi-game-de-noi-tieng-anh-tot-hon.2539225/">
+                               <img src="{% static "assets/img/mention/tinhte.png" %}" alt="Tinhte logo" data-at2x="assets/img/mention/tinhte.png">
+                           </a>
+	                </div>
+                 </div>
+                 <div class="col-sm-2 where-you-might-have-seen-us-box wow fadeInDown">
+	                <div class="where-you-might-have-seen-us-photo">
+                           <a target='_blank' rel="nofollow" href="http://www.thesaigontimes.vn/140485/Chat-voi-nhung-nha-khoi-nghiep-khong-bien-gioi.html">
+                               <img src="{% static "assets/img/mention/saigontimes.png" %}" alt="Saigon Times logo" data-at2x="assets/img/mention/saigontimes.png">
+                           </a>
+	                </div>
+                </div>
+           		</div>
+
+
+	            <div class="row">
+	            	<div class="col-sm-12 section-bottom-button wow fadeInUp">
+                        <a class="btn btn-link-3 scroll-link" href="media.html">Read more</a>
+	            	</div>
+	            </div>
+	        </div>
+        </div>
+
+
+
+
+
+
+        <!-- Footer -->
+        <footer>
+	        <div class="container">
+	        	<div class="row">
+              <div><p>Reach us here</p></div>
+                    <div class="col-sm-12 footer-social">
+                    	<a target="_blank" rel="nofollow" href="https://www.facebook.com/elsaspeak"
+                           onclick="trackOutboundLink('https://www.facebook.com/elsaspeak');return false;" ><span class="typcn typcn-social-facebook"></span></a>
+                    	<a target="_blank" rel="nofollow" href="https://twitter.com/elsa_speak"
+                           onclick="trackOutboundLink('https://twitter.com/elsa_speak');return false;" ><span class="typcn typcn-social-twitter"></span></a>
+                    	<a target="_blank" rel="nofollow" href="https://www.instagram.com/elsa_speak"
+                           onclick="trackOutboundLink('https://www.instagram.com/elsa_speak');return false;" ><span class="typcn typcn-social-instagram"></span></a>
+                    </div>
+	            </div>
+	            <div class="row">
+                    <div class="col-sm-12 footer-copyright">
+                    	&copy; ELSA 2015 <br> 121 Day Street, San Francisco, CA 94131
+                    </div>
+                </div>
+	        </div>
+        </footer>
+
+        <!-- Javascript -->
+        <!-- Javascript -->
+        <script src="{% static "assets/js/jquery-1.11.1.min.js" %}"></script>
+        <script src="https://cdn.rawgit.com/nnattawat/flip/master/dist/jquery.flip.min.js"></script>
+        <script src="{% static "assets/bootstrap/js/bootstrap.min.js" %}"></script>
+        <!-- <script src={% "static /js/jquery.backstretch.min.js"></script> -->
+        <script src="{% static "assets/js/wow.min.js" %}"></script>
+        <!--<script src={% "static /js/retina-1.1.0.min.js"></script>-->
+        <script src="{% static "assets/js/jquery.magnific-popup.min.js" %}"></script>
+        <script src="//cdnjs.cloudflare.com/ajax/libs/Readmore.js/2.1.0/readmore.min.js"></script>
+        <script src="{% static "assets/js/scripts.js" %}"></script>
+        <script src="{% static "assets/js/login.js" %}"></script>
+
+
+    </body>
+
+</html>

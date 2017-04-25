@@ -34,7 +34,7 @@ class DanHauer(View):
 
 class About(View):
     def get(self, request):
-        return render(request, 'static/about.html')
+        return render(request, 'pages/about.html')
 
 class Dashboard(View):
 
