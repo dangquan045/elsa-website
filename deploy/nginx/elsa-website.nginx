@@ -65,7 +65,7 @@ server {
 
     location /huongmysheo {
         default_type "text/html";
-        alias /opt/elsa-website/src/static/careers.html;
+        alias /opt/elsa-website/src/static/huongmysheo.html;
     }
 
 

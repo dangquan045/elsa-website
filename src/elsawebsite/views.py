@@ -32,6 +32,10 @@ class DanHauer(View):
     def get(self, request):
         return render(request, 'pages/danHauer.html')
 
+class Huongmysheo(View):
+    def get(self, request):
+        return render(request, 'pages/huongmysheo.html')
+
 class About(View):
     def get(self, request):
         return render(request, 'pages/about.html')
