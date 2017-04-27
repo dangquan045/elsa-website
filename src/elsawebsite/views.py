@@ -28,6 +28,10 @@ class HoaVan(View):
     def get(self, request):
         return render(request, 'pages/hoavandiscount.html')
 
+class ThaiDinh(View):
+    def get(self, request):
+        return render(request, 'pages/thaidinh.html')
+
 class DanHauer(View):
     def get(self, request):
         return render(request, 'pages/danHauer.html')
