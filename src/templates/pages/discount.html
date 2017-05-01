@@ -113,7 +113,7 @@
                     <p><small>Once you submit your payment, ELSA team will email you within 24 hours with an activation code to unlock ELSA PRO.</small></p>
                     <p><small>If you can’t send payment via credit card, please email us at support@elsanow.io for alternative payment options.</small></p>
                     <br>
-                    <p id="fine-print">*This offer expires on April 24th, 2017</p>
+                    <p id="fine-print">*This offer expires on <span id="expiredDate">April 24th, 2017</span></p>
                       <!-- </div> -->
 
                   </div>
@@ -137,6 +137,16 @@
       <script src="//cdnjs.cloudflare.com/ajax/libs/Readmore.js/2.1.0/readmore.min.js"></script>
       <script src="{% static "assets/js/scripts.js" %}"></script>
       <script src="{% static "assets/js/login.js" %}"></script>
+      <script type="text/javascript">
+
+          var sevenDaysInMs = 6.048e+8;
+
+          var nextWeekDate = new Date(Date.now() + sevenDaysInMs);
+          console.log(nextWeekDate);
+          var nextWeekdateString = nextWeekDate.getMonth() + 1 + "/" + nextWeekDate.getDate() + "/" + nextWeekDate.getFullYear();
+          console.log(nextWeekDate.getDay());
+          document.getElementById("expiredDate").innerHTML = nextWeekdateString;
+      </script>
 
     </body>
 
