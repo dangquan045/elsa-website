@@ -51,14 +51,21 @@
           p {
             color: black !important;
           }
-          @media (max-width : 720px)
+
+          @media (max-width: 720px)
           {
             .container {
               width: 100%;
             }
+
+            .table {
+              font-size: 75%;
+            }
           }
-          @media (max-width: 720px)
-          {
+            h2 {
+              font-size: 90%;
+            }
+          }
             #paypal-table {
               font-size: 75%;
               width: 100% !important;
@@ -110,6 +117,7 @@
                 <div class="screen" style="text-align: left !important; margin-top: 100px; box-shadow: 0px 0px 75px rgba(0, 0, 0, .16); padding: 20px; border-radius: 5px;">
                   <img src="{% static '/assets/img/logo_grey_text.png' %}" alt="ELSA" width="30%;">
                   <div id="results-message" style="transform: translateY(-5%);">
+                    <br>
                     <br>
                     <br>
                     <h3>Congratulations! You are receiving a special discount for an <strong>ELSA PRO membership</strong></h3>
@@ -182,7 +190,7 @@
                       Account number: 201768469
                     </p>
                     <p>When you make the bank transfer, please include in the note: <br>1) your email <br> 2) phone number <br>3) discount code: MotherDay</p>
-                    <br>
+
                     <p><small>If you can’t send payment via the above methods, please email us at support@elsanow.io for alternative payment options.</small></p>
                     <h2>3. Activate your code in ELSA</h2>
                     <p>Once you submit your payment, ELSA team will email you within 24 hours with an activation code to unlock ELSA <PRO class=""></PRO></p>
