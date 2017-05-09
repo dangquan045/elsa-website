@@ -5,13 +5,13 @@
 ##
 
 server {
-    listen 80;
-    return 301 https://$host$request_uri;
+    server_name elsaspeak.com elsanow.io www.elsanow.io;
+    return 301 https://www.elsaseak.com$request_uri;
 }
 
 server {
-    server_name elsaspeak.com elsanow.io www.elsanow.io;
-    return 302 https://www.elsaseak.com$request_uri;
+    listen 80;
+    return 301 https://www.elsaseak.com$request_uri;
 }
 
 server {
