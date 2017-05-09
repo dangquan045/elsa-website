@@ -40,6 +40,10 @@ class Huongmysheo(View):
     def get(self, request):
         return render(request, 'pages/huongmysheo.html')
 
+class HolidaySpecial(View):
+    def get(self, request):
+        return render(request, 'pages/holidaySpecial.html')
+
 class About(View):
     def get(self, request):
         return render(request, 'pages/about.html')

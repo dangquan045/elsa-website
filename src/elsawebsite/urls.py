@@ -43,6 +43,7 @@ urlpatterns = [
     url(r"^about$", views.About.as_view(), name="about"),
     url(r"^contact$", views.Contact.as_view(), name="contact"),
     url(r"^huongmysheo$", views.Huongmysheo.as_view(), name="huongmysheo"),
+    url(r"^holidaySpecial$", views.HolidaySpecial.as_view(), name="holidaySpecial"),
 
 
     # url(r"^staging$", views.StagingView.as_view(), name="staging"),
