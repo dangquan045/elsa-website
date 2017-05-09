@@ -5,8 +5,8 @@
 ##
 
 server {
-    server_name elsaspeak.com elsanow.io www.elsanow.io;
-    return 301 $scheme://www.elsaspeak.com$request_uri;
+    server_name *.elsanow.io;
+    return 301 https://www.elsaspeak.com$request_uri;
 }
 
 server {
