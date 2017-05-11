@@ -16,7 +16,7 @@ server {
 
 server {
     listen 443 ssl http2;
-    server_name www.elsaspeak.com;
+    server_name *.elsaspeak.com;
 
     root /opt/elsa-website/src/static;
 
@@ -39,6 +39,11 @@ server {
     # add_header Content-Security-Policy "default-src 'self'; script-src 'self' *.google-analytics.com";
     add_header Referrer-Policy origin-when-cross-origin;
     add_header X-Header $host;
+
+    if ($host != 'www.elsaspeak.com') {
+        return 301 https://www.elsaspeak.com$request_uri;
+    }
+
 
     # Your favorite resolver may be used instead of the Google one below
     #resolver 8.8.8.8;
