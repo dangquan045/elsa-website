@@ -48,6 +48,14 @@ class HolidaySpecial(View):
     def get(self, request):
         return render(request, 'pages/holidaySpecial.html')
 
+class SamsungVN(View):
+    def get(self, request):
+        return render(request, 'pages/samsungVN.html')
+
+class EllieTrangNgo(View):
+    def get(self, request):
+        return render(request, 'pages/EllieTrangNgo.html')
+
 class About(View):
     def get(self, request):
         return render(request, 'pages/about.html')
