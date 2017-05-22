@@ -64,6 +64,10 @@ class Contact(View):
     def get(self, request):
         return render(request, 'pages/contact.html')
 
+class GoogleVerify(View):
+    def get(self, request):
+        return render(request, 'pages/googlec54ae7914c848522.html')
+
 class Dashboard(View):
 
     def get(self, request):
