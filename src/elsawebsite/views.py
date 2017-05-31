@@ -8,6 +8,10 @@ from django.shortcuts import render
 from django.conf import settings
 import logging
 
+class BacDuong(View):
+    def get(self, request):
+        return render(request, 'pages/BacDuong.html')
+
 class DiscountWeek(View):
     def get(self, request):
         return render(request, 'pages/discountweek.html')
