@@ -1,4 +1,104 @@
 // Reedeem Voucher workflow
+(function(){
+	var password = document.querySelector('.password');
+	var helperText = {
+			charLength: document.querySelector('.helper-text .length'),
+			lowercase: document.querySelector('.helper-text .lowercase'),
+			uppercase: document.querySelector('.helper-text .uppercase'),
+			special: document.querySelector('.helper-text .special')
+	};
+
+	var pattern = {
+		charLength: function() {
+				if( password.value.length >= 6 ) {
+						return true;
+				}
+		},
+		lowercase: function() {
+				var regex = /^(?=.*[a-z]).+$/;
+				if( regex.test(password.value) ) {
+						return true;
+				}
+		},
+		uppercase: function() {
+				var regex = /^(?=.*[A-Z]).+$/;
+				if( regex.test(password.value) ) {
+						return true;
+				}
+		},
+		special: function() {
+				var regex = /^(?=.*[0-9]).+$/;
+				if( regex.test(password.value) ) {
+						return true;
+				}
+		}
+	};
+	function patternTest(pattern, response) {
+			if(pattern) {
+					addClass(response, 'valid');
+			} else {
+					removeClass(response, 'valid');
+					addClass(response, 'invalid');
+			}
+	}
+
+	function addClass(el, className) {
+			if (el.classList) {
+					el.classList.add(className);
+			} else {
+					el.className += ' ' + className;
+			}
+	}
+
+	function removeClass(el, className) {
+			if (el.classList) {
+					el.classList.remove(className);
+			} else {
+					el.className = el.className.replace(new RegExp('(^|\\b)' + className.split(' ').join('|') + '(\\b|$)', 'gi'), ' ');
+			}
+	}
+
+	function hasClass(el, className) {
+			if (el.classList) {
+					console.log(el.classList);
+					return el.classList.contains(className);
+			} else {
+					new RegExp('(^| )' + className + '( |$)', 'gi').test(el.className);
+			}
+	}
+	password.addEventListener('keyup', testPassword);
+
+	function testPassword(){
+		patternTest( pattern.charLength(), helperText.charLength );
+		patternTest( pattern.lowercase(), helperText.lowercase );
+		patternTest( pattern.uppercase(), helperText.uppercase );
+		patternTest( pattern.special(), helperText.special );
+		if( hasClass(helperText.charLength, 'valid') &&
+				hasClass(helperText.lowercase, 'valid') &&
+				hasClass(helperText.uppercase, 'valid') &&
+				hasClass(helperText.special, 'valid')
+		) {
+				addClass(password.parentElement, 'valid');
+				return true;
+		}
+		else {
+				removeClass(password.parentElement, 'valid');
+				return false;
+		}
+	}
+	$("#signup-form").submit(function(event) {
+		if(!testPassword()) {
+				event.preventDefault();
+				console.log("preventing dedault");
+				$("#pw-error").text("Password must: contains 6 characters, 1 uppercase, 1 lowercase, 1 number");
+				// alert("")
+		}
+	});
+
+
+})();
+
+
 
 function showSignUp() {
 	$('#login-screen').hide();
@@ -25,28 +125,3 @@ $('button#get-started-btn').on('click', function() {
   $('#sign-up-screen').show();
   $('#next-button-screen').show();
 })
-
-// change settings if url params exist
-// function checkUrl() {
-//
-// 	var url = window.location.href;
-// 	// var field = "voucher";
-// 	if(url.indexOf('?') != -1) {
-// 		if(window.location.search.split("=")[0] == "?voucher")
-// 		{
-// 			sessionStorage.setItem("voucher-code", window.location.search.split("=")[1]);
-// 			document.getElementById("voucher").value = sessionStorage.getItem("voucher-code");
-// 			document.getElementById("fb_voucher").value = sessionStorage.getItem("voucher-code");
-// 		}
-// 		else if(window.location.search.split("=")[0] == "?server")
-// 		{
-// 			sessionStorage.setItem("server", window.location.search.split("=")[1]);
-// 			document.getElementById("server").value = sessionStorage.getItem("server");
-// 			document.getElementById("pw-server").value = sessionStorage.getItem("server");
-// 		}
-// 	}
-// 	else {
-// 		sessionStorage.clear();
-// 	}
-// }
-// window.onload = checkUrl;

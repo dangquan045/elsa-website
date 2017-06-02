@@ -26,7 +26,26 @@
         <link rel="stylesheet" href="{% static "assets/css/media-queries.css" %}">
       	<link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
 
+        <style>
+        ul.helper-text {
+            display: block;
+            margin-top: 6px;
+            font-size: 12px;
+            line-height: 22px;
+            color: #808080 !important;
+            list-style: none;
+        }
+        li.invalid {
+          color: red;
+          font-weight: 700;
+        }
+        li.valid {
+            color: #1fd34a ;
+            font-weight: 700;
+        }
+  
 
+</style>
         <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
         <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
         <!--[if lt IE 9]>
@@ -145,8 +164,8 @@
                       <form action="/login" method="post">
                         <input type="hidden" name="voucher" id="voucher">
                         <input type="hidden" class="server" name="server">
-                        <input type="email" placeholder="Email" name="email" autofocus autocomplete="off"><br>
-                        <input type="password" placeholder="Password" name="password"><br>
+                        <input type="email" placeholder="Email" name="email" autofocus autocomplete="off" required="required"><br>
+                        <input type="password" placeholder="Password" name="password" required="required"><br>
                         <a href="#" data-toggle="modal" data-target="#myModal" id="forgot-password">Forgot your password?</a><br>
                         <div class="g-recaptcha" data-sitekey="6Ld8TwcUAAAAALFGykjpmmSayRog-OpT3PdbzVo0" data-theme="dark"></div>
                         <button class="screen-btn" id="login-btn">Log In</button>
@@ -175,12 +194,19 @@
                     <img src="{% static "assets/img/backgrounds/or-line-01.png" %}" alt="OR" width="60%;" class="or-line"></img>
                     <!-- email signup -->
                     <div class="input-group" style="display: block; margin: auto;">
-                      <form action="/signup" method="post">
+                      <p id="pw-error"></p>
+                      <form action="/signup" id="signup-form" method="POST" >
                         <input type="hidden" name="finish_onboard" value="false">
                         <input type="hidden" class="server" name="server">
                         <input type="text" placeholder="Your name" name="username" autofocus><br>
-                        <input type="email" placeholder="Your email" name="email" autocomplete="off"><br>
-                        <input type="password" placeholder="Your password" name="password" minlength="8"><br>
+                        <input type="email" placeholder="Your email" name="email" required="required"><br>
+                        <input type="password" placeholder="Your password" required="required" class="password" name="password" minlength="6"><br>
+                        <ul class="helper-text">
+                          <li class="length">Must be at least 6 characters long</li>
+                          <li class="lowercase">Must contain a lowercase letter</li>
+                          <li class="uppercase">Must contain an uppercase letter</li>
+                          <li class="special">Must contain a number</li>
+                        </ul>
                         <button class="screen-btn" id="login-btn">Sign Up</button>
                       </form>
                       <a href="javascript:showLogIn();" style="font-weight: bold;">Log In</a>
@@ -230,9 +256,11 @@
         <!--<script src={% "static /js/retina-1.1.0.min.js"></script>-->
         <script src={% static "assets/js/jquery.magnific-popup.min.js" %}></script>
         <script src="//cdnjs.cloudflare.com/ajax/libs/Readmore.js/2.1.0/readmore.min.js"></script>
-        <script src={% static "assets/js/scripts.js" %}></script>
-        <script src={% static "assets/js/login.js" %}></script>
+        <script src={% static "assets/js/Login.js" %}></script>
+        <!-- <script src={% static "assets/js/scripts.js" %}></script> -->
         <script type="text/javascript">
+
+
         function checkUrl() {
 
           var url = window.location.href;
