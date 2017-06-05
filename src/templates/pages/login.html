@@ -26,26 +26,6 @@
         <link rel="stylesheet" href="{% static "assets/css/media-queries.css" %}">
       	<link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
 
-        <style>
-        ul.helper-text {
-            display: block;
-            margin-top: 6px;
-            font-size: 12px;
-            line-height: 22px;
-            color: #808080 !important;
-            list-style: none;
-        }
-        li.invalid {
-          color: red;
-          font-weight: 700;
-        }
-        li.valid {
-            color: #1fd34a ;
-            font-weight: 700;
-        }
-
-
-</style>
         <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
         <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
         <!--[if lt IE 9]>
@@ -201,12 +181,6 @@
                         <input type="text" placeholder="Your name" name="username" autofocus><br>
                         <input type="email" placeholder="Your email" name="email" required="required"><br>
                         <input type="password" placeholder="Your password" required="required" class="password" name="password" minlength="6"><br>
-                        <ul class="helper-text">
-                          <li class="length">Must be at least 6 characters long</li>
-                          <li class="lowercase">Must contain a lowercase letter</li>
-                          <li class="uppercase">Must contain an uppercase letter</li>
-                          <li class="special">Must contain a number</li>
-                        </ul>
                         <button class="screen-btn" id="login-btn">Sign Up</button>
                       </form>
                       <a href="javascript:showLogIn();" style="font-weight: bold;">Log In</a>
