@@ -8,10 +8,18 @@ from django.shortcuts import render
 from django.conf import settings
 import logging
 
+class MoonESL(View):
+    def get(self, request):
+        return render(request, 'pages/moonESL.html')
+
+class TriangleEnglish(View):
+    def get(self, request):
+        return render(request, 'pages/triangleEnglish.html')
+        
 class FptDay(View):
     def get(self, request):
         return render(request, 'pages/fptday.html')
-        
+
 class BacDuong(View):
     def get(self, request):
         return render(request, 'pages/BacDuong.html')

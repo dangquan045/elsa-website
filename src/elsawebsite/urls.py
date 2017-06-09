@@ -51,6 +51,8 @@ urlpatterns = [
     url(r"^childrenday$", views.DiscountWeek.as_view(), name="childrenday"),
     url(r"^bacduong$", views.BacDuong.as_view(), name="bacduong"),
     url(r"^fptday$", views.FptDay.as_view(), name="fptday"),
+    url(r"^triangleEnglish$", views.TriangleEnglish.as_view(), name="triangleEnglish"),
+    url(r"^moonesl$", views.MoonESL.as_view(), name="moonesl"),
     url(r"^googlec54ae7914c848522$", views.GoogleVerify.as_view(), name="googlec54ae7914c848522"),
 
 
