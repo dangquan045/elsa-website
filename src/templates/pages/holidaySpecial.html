@@ -36,7 +36,7 @@
 
         <!-- Google Analytics -->
         <style>
-          body {
+          /*body {
             overflow: hidden;
           }
 
@@ -64,7 +64,7 @@
             display: block;
             margin: 0 auto;
 
-          }
+          }*/
           p {
             color: black;
           }
@@ -87,13 +87,13 @@
 
           @media (max-width: 720px)
           {
-            #overlay {
+            /*#overlay {
               width: 90vw;
               margin-left: -45vw;
             }
             #astronaut {
               width: 20%;
-            }
+            }*/
             h1 {
               font-size: 1.1em !important;
             }
@@ -106,17 +106,18 @@
 
             .table {
               font-size: 90%;
+
             }
 
             #paypal-table {
               font-size: 75%;
               width: 100% !important;
-              margin-left: 0 !important;
+              margin-left: 20% !important;
             }
 
             #paypal-button {
               width: 50% !important;
-              margin-left: 20% !important;
+              margin-left: 25% !important;
             }
           }
         </style>
@@ -152,11 +153,11 @@
 
 
       <!-- Top content -->
-      <div id="overlay" class="card">
+      <!-- <div id="overlay" class="card">
         <img id="elsa-logo" src="{% static '/assets/img/backgrounds/elsa-logo-01.png' %}" alt="ELSA" width="15%;">
-        <h1>ELSA’s special campaign on Mother’s Day has just ended. Stay tuned for future promotional campaigns via our emails, <a href="https://blog.elsaspeak.com/">blog</a> or <a href="https://www.facebook.com/elsaspeak">Facebook</a> page!</h1>
+        <h1>ELSA’s special campaign on’s Day has just ended. Stay tuned for future promotional campaigns via our emails, <a href="https://blog.elsaspeak.com/">blog</a> or <a href="https://www.facebook.com/elsaspeak">Facebook</a> page!</h1>
         <img id="astronaut" src="{% static '/assets/img/astronaut.png' %}" alt="ELSA marker" width="10%;">
-      </div>
+      </div> -->
     <div class="top-content">
         <div class="container">
           <div class="row">
@@ -167,7 +168,7 @@
                     <br>
                     <br>
                     <br>
-                    <h3>Congratulations! You are receiving a special discount on Mother's Day for an <strong>ELSA PRO membership</strong></h3>
+                    <h3>Congratulations! You are receiving a special discount on Father's Day for an <strong>ELSA PRO membership</strong></h3>
                     <h3>Please follow these 3 steps below</h3>
 
                     <h3>1. Choose a membership package</h3>
@@ -205,7 +206,7 @@
                     <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
                     <input type="hidden" name="cmd" value="_s-xclick">
                     <input type="hidden" name="hosted_button_id" value="HQA9JXFUHWVHY">
-                    <table id="paypal-table" style="color: black; margin-left: 20%;">
+                    <table id="paypal-table" style="color: black; margin-left: 30%;">
                     <tr><td><input type="hidden" name="on0" value="ELSA Membership">ELSA Membership</td></tr><tr><td><select name="os0">
                     <option value="Lifetime (80% off)">Lifetime (80% off) $59.99 USD</option>
                     <option value="1-year (25% off)">1-year (25% off) $22.49 USD</option>
@@ -213,8 +214,8 @@
                     </select> </td></tr>
                     </table>
                     <input type="hidden" name="currency_code" value="USD">
-                    <input type="image" id="paypal-button" style="width: 25%; margin-left: 30%;" src="https://www.paypalobjects.com/en_US/i/btn/btn_buynowCC_LG.gif" border="0" name="submit" alt="PayPal - The safer, easier way to pay online!">
-                    <img alt="" border="0" src="https://www.paypalobjects.com/en_US/i/scr/pixel.gif" width="1" height="1">
+                    <input type="image" id="paypal-button" style="width: 25%; margin-left: 35%;" src="https://www.paypalobjects.com/en_US/i/btn/btn_buynowCC_LG.gif" border="0" name="submit" alt="PayPal - The safer, easier way to pay online!">
+                    <img alt="" border="0" src="http://www.paypalobjects.com/en_US/i/scr/pixel.gif" width="1" height="1">
                     </form>
 
                     <p><strong>Option 2: If you are based in Viet Nam, you can also pay via Bank Transfer</strong></p>
@@ -230,12 +231,13 @@
                     <p>
                       Account number: 201768469
                     </p>
-                    <p>When you make the bank transfer, please include in the note: <br>1) your email <br> 2) phone number <br>3) discount code: MotherDay</p>
+                    <p>When you make the bank transfer, please include in the note: <br>1) your email <br> 2) phone number <br>3) discount code: FatherDay</p>
 
-                    <p><small>If you can’t send payment via the above methods, please email us at support@elsanow.io for alternative payment options.</small></p>
+                    <p>If you can’t send payment via the above methods, please email us at support@elsanow.io for alternative payment options.</p>
                     <h3>3. Activate your code in ELSA</h3>
                     <p>Once you submit your payment, ELSA team will email you within 24 hours with an activation code to unlock ELSA <PRO class=""></PRO></p>
                     <br>
+                    <p id="fine-print">*This offer expires on Friday, 06/23/2017</p>
 
                       <!-- </div> -->
 
@@ -259,7 +261,7 @@
       <script src="{% static "assets/js/jquery.magnific-popup.min.js" %}"></script>
       <script src="//cdnjs.cloudflare.com/ajax/libs/Readmore.js/2.1.0/readmore.min.js"></script>
       <script src="{% static "assets/js/scripts.js" %}"></script>
-      <script src="{% static "assets/js/login.js" %}"></script>
+      <script src="{% static "assets/js/signup.js" %}"></script>
 
     </body>
 
