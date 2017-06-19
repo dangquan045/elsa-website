@@ -8,10 +8,15 @@ from django.shortcuts import render
 from django.conf import settings
 import logging
 
+
+class IELTS(View):
+    def get(self ,request):
+        return render(request, 'pages/IELTS.html')
+
 class KennyN(View):
     def get(self ,request):
         return render(request, 'pages/KennyN.html')
-        
+
 class MoonESL(View):
     def get(self, request):
         return render(request, 'pages/moonESL.html')

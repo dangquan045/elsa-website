@@ -54,6 +54,7 @@ urlpatterns = [
     url(r"^triangleEnglish$", views.TriangleEnglish.as_view(), name="triangleEnglish"),
     url(r"^moonesl$", views.MoonESL.as_view(), name="moonesl"),
     url(r"^KennyN$", views.KennyN.as_view(), name="KennyN"),
+    url(r"^tuhocIELTS$", views.IELTS.as_view(), name="tuhocIELTS"),
     url(r"^googlec54ae7914c848522$", views.GoogleVerify.as_view(), name="googlec54ae7914c848522"),
 
 
