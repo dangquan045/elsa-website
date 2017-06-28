@@ -37,10 +37,11 @@
         <!-- Google Analytics -->
         <style>
           body {
-            overflow: hidden;
+            /*overflow: hidden;*/
           }
 
-          #overlay
+
+          /*#overlay
           {
             position: fixed;
             width: 80vw;
@@ -52,8 +53,8 @@
             z-index: 999;
             background: rgba(80, 80, 80, .90);
             padding: 30px;
-          }
-          #overlay h1 {
+          }*/
+          /*#overlay h1 {
             font-weight: 400;
             text-align: center;
             color: white;
@@ -64,7 +65,7 @@
             display: block;
             margin: 0 auto;
 
-          }
+          }*/
           p {
             color: black;
           }
@@ -84,6 +85,9 @@
             display: block;
             margin: 30px auto;
           }
+          .price {
+            font-weight: 700;
+          }
 
           @media (max-width: 720px)
           {
@@ -97,8 +101,11 @@
             h1 {
               font-size: 1.1em !important;
             }
-            p {
+            h3 {
               font-size: 90%;
+            }
+            p {
+              font-size: 75%;
             }
             .container {
               width: 100%;
@@ -113,6 +120,9 @@
               font-size: 75%;
               width: 100% !important;
               margin-left: 20% !important;
+            }
+            #banner {
+              width: 100%;
             }
 
             #paypal-button {
@@ -153,22 +163,23 @@
 
 
       <!-- Top content -->
-      <div id="overlay" class="card">
+      <!-- <div id="overlay" class="card">
         <img id="elsa-logo" src="{% static '/assets/img/backgrounds/elsa-logo-01.png' %}" alt="ELSA" width="15%;">
         <h1>ELSA’s special campaign on Father’s Day has just ended. Stay tuned for future promotional campaigns via our emails, <a href="https://blog.elsaspeak.com/">blog</a> or <a href="https://www.facebook.com/elsaspeak">Facebook</a> page!</h1>
         <img id="astronaut" src="{% static '/assets/img/astronaut.png' %}" alt="ELSA marker" width="10%;">
-      </div>
+      </div> -->
     <div class="top-content">
         <div class="container">
           <div class="row">
             <div class="col-sm-12 text wow fadeInUp">
                 <div class="screen" style="text-align: left !important; margin-top: 100px; box-shadow: 0px 0px 75px rgba(0, 0, 0, .16); padding: 20px; border-radius: 5px;">
-                  <img src="{% static '/assets/img/logo_grey_text.png' %}" alt="ELSA" width="30%;">
+                  <img src="{% static '/assets/img/logo_grey_text.png' %}" alt="ELSA" width="15%;" style="display: block; margin: 10px auto;">
+                  <img id="banner" src="{% static '/assets/img/discount-campaigns/4thJuly1.png' %}" alt="Memorial Day Weekend Special Promotion" width="100%;">
                   <div id="results-message" style="transform: translateY(-5%);">
                     <br>
                     <br>
                     <br>
-                    <h3>Congratulations! You are receiving a special discount on Father's Day for an <strong>ELSA PRO membership</strong></h3>
+                    <h3>Congratulations! You are receiving a special discount on July 4th for an <strong>ELSA PRO membership</strong></h3>
                     <h3>Please follow these 3 steps below</h3>
 
                     <h3>1. Choose a membership package</h3>
@@ -181,20 +192,20 @@
                           </tr>
                         </thead>
                         <tbody>
-                          <tr style="color: green;">
-                            <th scope="row">Lifetime (80%)</th>
-                            <td>$59.99</td>
+                          <tr class="price" style="color: #b32930;">
+                            <th scope="row">Lifetime (75%)</th>
+                            <td>$74.99</td>
                             <td> <strike>$300.00</strike></td>
                           </tr>
-                          <tr style="color: blue;">
-                            <th scope="row">1 Year (25% off)</th>
-                            <td>$22.49</td>
+                          <tr class="price" style="color: #2876a7;">
+                            <th scope="row">1 Year (10% off)</th>
+                            <td>$26.99</td>
                             <td> <strike>$30.00</strike></td>
                           </tr>
-                          <tr style="color: orange;">
-                            <th scope="row" >3 Month (20% off)</th>
-                            <td>$7.19</td>
-                            <td> <strike>$8.99</strike></td>
+                          <tr class="price" style="color: #e7ad48;">
+                            <th scope="row" >6 Month (5% off)</th>
+                            <td>$16.99</td>
+                            <td> <strike>$18.00</strike></td>
                           </tr>
 
                         </tbody>
@@ -202,42 +213,49 @@
                     <!-- <div class="container"> -->
 
                     <h3>2. Select a payment option</h3>
-                    <p><strong>Option 1: Pay by credit card</strong></p>
+                    <p><em>Option 1: Pay by credit card</em></p>
                     <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
-                    <input type="hidden" name="cmd" value="_s-xclick">
-                    <input type="hidden" name="hosted_button_id" value="HQA9JXFUHWVHY">
-                    <table id="paypal-table" style="color: black; margin-left: 30%;">
-                    <tr><td><input type="hidden" name="on0" value="ELSA Membership">ELSA Membership</td></tr><tr><td><select name="os0">
-                    <option value="Lifetime (80% off)">Lifetime (80% off) $59.99 USD</option>
-                    <option value="1-year (25% off)">1-year (25% off) $22.49 USD</option>
-                    <option value="3-month (20% off)">3-month (20% off) $7.19 USD</option>
-                    </select> </td></tr>
-                    </table>
-                    <input type="hidden" name="currency_code" value="USD">
-                    <input type="image" id="paypal-button" style="width: 25%; margin-left: 35%;" src="https://www.paypalobjects.com/en_US/i/btn/btn_buynowCC_LG.gif" border="0" name="submit" alt="PayPal - The safer, easier way to pay online!">
-                    <img alt="" border="0" src="http://www.paypalobjects.com/en_US/i/scr/pixel.gif" width="1" height="1">
+                        <input type="hidden" name="cmd" value="_s-xclick">
+                        <input type="hidden" name="hosted_button_id" value="HQA9JXFUHWVHY">
+                        <table id="paypal-table" style="color: black; margin-left: 30%;">
+                        <tr><td><input type="hidden" name="on0" value="ELSA Membership">ELSA Membership</td></tr><tr><td><select name="os0">
+                        	<option value="Lifetime (75% off)">Lifetime (75% off) $74.99 USD</option>
+                        	<option value="1-year (10% off)">1-year (10% off) $26.99 USD</option>
+                        	<option value="6-month (5% off)">6-month (5% off) $16.99 USD</option>
+                        </select> </td></tr>
+                        </table>
+                        <input type="hidden" name="currency_code" value="USD">
+                        <input type="image" id="paypal-button" style="width: 25%; margin-left: 35%;" src="https://www.paypalobjects.com/en_US/i/btn/btn_buynowCC_LG.gif" border="0" name="submit" alt="PayPal - The safer, easier way to pay online!">
+                        <img alt="" border="0" src="https://www.paypalobjects.com/en_US/i/scr/pixel.gif" width="1" height="1">
                     </form>
 
-                    <p><strong>Option 2: If you are based in Viet Nam, you can also pay via Bank Transfer</strong></p>
-                    <p>
-                      Account Holder: Cong Ty TNHH ELSA
-                    </p>
-                    <p>
-                      Bank Name: ACB
-                    </p>
-                    <p>
-                      Bank Branch: HCM City
-                    </p>
-                    <p>
-                      Account number: 201768469
-                    </p>
-                    <p>When you make the bank transfer, please include in the note: <br>1) your email <br> 2) phone number <br>3) discount code: FatherDay</p>
-
-                    <p>If you can’t send payment via the above methods, please email us at support@elsanow.io for alternative payment options.</p>
+                    <p><em>Option 2: If you are based in Viet Nam, you can also pay via Bank Transfer</em></p>
+                    <div class="row">
+                      <div class="col-sm-6" style="border-right: 1px solid rgba(0,0,0, .25);">
+                        <p>
+                          Account Holder: Cong Ty TNHH ELSA
+                        </p>
+                        <p>
+                          Bank Name: ACB
+                        </p>
+                        <p>
+                          Bank Branch: HCM City
+                        </p>
+                        <p>
+                          Account number: 201768469
+                        </p>
+                      </div>
+                      <div class="col-sm-6">
+                        <p>When you make the bank transfer, please include in the note: <br>1) your email <br> 2) phone number <br>3) discount code: July4</p>
+                      </div>
+                    </div>
+                    <p><small>If you can’t send payment via the above methods, please email us at support@elsanow.io for alternative payment options.</small></p>
                     <h3>3. Activate your code in ELSA</h3>
-                    <p>Once you submit your payment, ELSA team will email you within 24 hours with an activation code to unlock ELSA <PRO class=""></PRO></p>
-                    <br>
-                    <p id="fine-print">*This offer expires on Friday, 06/23/2017</p>
+                    <p>Once you submit your payment, ELSA team will email you within 24 hours with an activation code to unlock ELSA PRO</p>
+                    <h3>For any questions or issues with the purchase, please contact us at <a href="mailto:support@elsanow.io">support@elsanow.io</a></h3>
+
+
+                    <p id="fine-print">*This offer is valid from 06/30/2017 to 07/08/2017</p>
 
                       <!-- </div> -->
 
