@@ -56,6 +56,7 @@ urlpatterns = [
     url(r"^KennyN$", views.KennyN.as_view(), name="KennyN"),
     url(r"^tuhocIELTS9$", views.IELTS.as_view(), name="tuhocIELTS9"),
     url(r"^talk2misslan$", views.MissLan.as_view(), name="talk2misslan"),
+    url(r"^ucan$", views.UCAN.as_view(), name="ucan"),
     url(r"^googlec54ae7914c848522$", views.GoogleVerify.as_view(), name="googlec54ae7914c848522"),
 
 

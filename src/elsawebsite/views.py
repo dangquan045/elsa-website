@@ -8,6 +8,10 @@ from django.shortcuts import render
 from django.conf import settings
 import logging
 
+class UCAN(View):
+    def get(self ,request):
+        return render(request, 'pages/ucan.html')
+
 class MissLan(View):
     def get(self ,request):
         return render(request, 'pages/misslan.html')
