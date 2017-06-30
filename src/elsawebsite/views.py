@@ -8,6 +8,9 @@ from django.shortcuts import render
 from django.conf import settings
 import logging
 
+class MissLan(View):
+    def get(self ,request):
+        return render(request, 'pages/misslan.html')
 
 class IELTS(View):
     def get(self ,request):

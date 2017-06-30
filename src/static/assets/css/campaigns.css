@@ -1,0 +1,114 @@
+
+body {
+  background: white;
+  color: black;
+  text-align:
+  left !important;
+}
+
+/*#overlay
+{
+  position: fixed;
+  width: 80vw;
+  height: 80vh;
+  top: 39%;
+  left: 50%;
+  margin-top: -25vh;
+  margin-left: -40vw;
+  z-index: 999;
+  background: rgba(80, 80, 80, .90);
+  padding: 30px;
+}*/
+/*#overlay h1 {
+  font-weight: 400;
+  text-align: center;
+  color: white;
+
+}
+#astronaut {
+  text-align: center;
+  display: block;
+  margin: 0 auto;
+
+}*/
+
+/***************** Typography *******************/
+div.english {
+  display: none;
+}
+div.vietnamese {
+  font-family: "Nunito Sans", sans-serif;
+}
+p {
+  color: black !important;
+}
+h2 {
+  color: black !important;
+}
+.container {
+  width: 70%;
+}
+
+#fine-print {
+  font-size: 60%;
+}
+
+.highlight {
+  text-decoration: underline !important;
+  color: #3aa760;
+}
+
+.price {
+  font-weight: 700;
+}
+
+/***************** Typography *******************/
+
+/******************* Images  ********************/
+#elsa-logo {
+  display: block;
+  margin: 30px auto;
+}
+/***************Media Queries********************/
+
+@media (max-width: 720px)
+{
+  /*#overlay {
+    width: 90vw;
+    margin-left: -45vw;
+  }
+  #astronaut {
+    width: 20%;
+  }*/
+  h1 {
+    font-size: 1.1em !important;
+  }
+  h3 {
+    font-size: 90%;
+  }
+  p {
+    font-size: 75%;
+  }
+
+  #paypal-table {
+    font-size: 75%;
+    width: 100% !important;
+    margin-left: 20% !important;
+  }
+  table {
+    margin-left: 0 !important;
+  }
+  #banner {
+    width: 100%;
+  }
+
+  .container {
+    width: 100%;
+  }
+  #paypal-button {
+    width: 50% !important;
+    margin-left: 20% !important;
+  }
+}
+
+/***************Media Queries******************/
