@@ -8,6 +8,10 @@ from django.shortcuts import render
 from django.conf import settings
 import logging
 
+class TuVung(View):
+    def get(self, request):
+        return render(request, 'pages/tuvung.html')
+        
 class UCAN(View):
     def get(self ,request):
         return render(request, 'pages/ucan.html')
