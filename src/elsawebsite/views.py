@@ -11,7 +11,11 @@ import logging
 class TuVung(View):
     def get(self, request):
         return render(request, 'pages/tuvung.html')
-        
+
+class SieuToc(View):
+    def get(self, request):
+        return render(request, 'pages/sieutoc.html')
+
 class UCAN(View):
     def get(self ,request):
         return render(request, 'pages/ucan.html')
