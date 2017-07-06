@@ -950,3 +950,8 @@ a.media-name:hover {
   position: relative;
 
 }
+
+.highlight {
+	text-decoration: underline;
+	font-size: 150%;
+}
