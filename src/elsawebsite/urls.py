@@ -59,6 +59,7 @@ urlpatterns = [
     url(r"^ucan$", views.UCAN.as_view(), name="ucan"),
     url(r"^hoctuvungcotloi$", views.TuVung.as_view(), name="hoctuvungcotloi"),
     url(r"^hoctienganhsieutoc$", views.SieuToc.as_view(), name="hoctienganhsieutoc"),
+    url(r"^cindy$", views.Cindy.as_view(), name="cindy"),
     url(r"^googlec54ae7914c848522$", views.GoogleVerify.as_view(), name="googlec54ae7914c848522"),
 
 
