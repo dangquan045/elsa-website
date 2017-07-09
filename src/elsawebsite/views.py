@@ -8,6 +8,10 @@ from django.shortcuts import render
 from django.conf import settings
 import logging
 
+class ElsaVN(View):
+    def get(self, request):
+        return render(request, 'pages/vn-index.html')
+
 class Cindy(View):
     def get(self, request):
         return render(request, 'pages/cindy.html')
