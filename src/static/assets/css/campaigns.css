@@ -4,9 +4,11 @@ body {
   color: black;
   text-align:
   left !important;
+  overflow-y: hidden;
 }
 
-/*#overlay
+
+#overlay
 {
   position: fixed;
   width: 80vw;
@@ -18,8 +20,9 @@ body {
   z-index: 999;
   background: rgba(80, 80, 80, .90);
   padding: 30px;
-}*/
-/*#overlay h1 {
+}
+
+#overlay h1 {
   font-weight: 400;
   text-align: center;
   color: white;
@@ -30,7 +33,7 @@ body {
   display: block;
   margin: 0 auto;
 
-}*/
+}
 
 /***************** Typography *******************/
 div.english {
@@ -75,13 +78,13 @@ h2 {
 
 @media (max-width: 720px)
 {
-  /*#overlay {
+  #overlay {
     width: 90vw;
     margin-left: -45vw;
   }
   #astronaut {
     width: 20%;
-  }*/
+  }
   h1 {
     font-size: 1.1em !important;
   }
