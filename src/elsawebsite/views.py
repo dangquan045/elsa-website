@@ -8,6 +8,10 @@ from django.shortcuts import render
 from django.conf import settings
 import logging
 
+class NoiChuan(View):
+    def get(self, request):
+        return render(request, 'pages/noiChuan.html')
+
 class ElsaVN(View):
     def get(self, request):
         return render(request, 'pages/vn-index.html')

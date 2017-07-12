@@ -113,6 +113,12 @@ h2 {
     width: 50% !important;
     margin-left: 20% !important;
   }
+
+}
+@media (max-width: 410px) {
+  .dl-img {
+    width: 100% !important;
+  }
 }
 
 /***************Media Queries******************/
