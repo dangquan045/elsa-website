@@ -36,7 +36,26 @@
         <![endif]-->
 
         <!-- Google Analytics -->
-
+        <style>
+        .emoji {
+          font-size: 150%;
+        }
+        .banner {
+          text-align: center;
+          padding: 5px;
+          border-radius: 5px;
+          background: rgba(38, 173, 140, .95);
+        }
+        .banner > h3 {
+          font-size: 1.5em;
+          color: white !important;
+          font-weight: 700;
+        }
+        .banner > p {
+          font-size: .75em;
+          color: white !important;
+          font-weight: 500;
+        }</style>
 
         <script>
             (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
@@ -64,9 +83,9 @@
             }
         </script>
         <style>
-          body {
+          /*body {
             overflow-y: hidden;
-          }
+          }*/
         </style>
 
     </head>
@@ -75,23 +94,27 @@
 
 
       <!-- Top content -->
-      <div id="overlay" class="card">
+      <!-- <div id="overlay" class="card">
         <img id="elsa-logo" src="{% static '/assets/img/backgrounds/elsa-logo-01.png' %}" alt="ELSA" width="15%;">
         <h1>ELSA’s special campaign on July Fourth has just ended. Stay tuned for future promotional campaigns via our emails, <a href="https://blog.elsaspeak.com/">blog</a> or <a href="https://www.facebook.com/elsaspeak">Facebook</a> page!</h1>
         <img id="astronaut" src="{% static '/assets/img/astronaut.png' %}" alt="ELSA marker" width="10%;">
-      </div>
+      </div> -->
     <div class="top-content">
         <div class="container">
           <div class="row">
             <div class="col-sm-12 text wow fadeInUp">
                 <div class="screen" style="text-align: left !important; margin-top: 100px; box-shadow: 0px 0px 75px rgba(0, 0, 0, .16); padding: 20px; border-radius: 5px;">
-                  <img src="{% static '/assets/img/logo_grey_text.png' %}" alt="ELSA" width="15%;" style="display: block; margin: 10px auto;">
-                  <img id="banner" src="{% static '/assets/img/discount-campaigns/4thJuly1.png' %}" alt="Memorial Day Weekend Special Promotion" width="100%;">
+                  <img src="{% static '/assets/img/logo_grey_text.png' %}" alt="ELSA" width="20%;" style="display: block; margin: 10px auto;">
+                  <!-- <img id="banner" src="{% static '/assets/img/discount-campaigns/4thJuly1.png' %}" alt="Memorial Day Weekend Special Promotion" width="100%;"> -->
                   <div id="results-message" style="transform: translateY(-5%);">
                     <br>
                     <br>
                     <br>
-                    <h3>Congratulations! You are receiving a special discount on July 4th for an <strong>ELSA PRO membership</strong></h3>
+                    <div class="banner">
+                    <h3><span class="emoji">🎉</span>FLASH SALE! ONE TIME ONLY! 50% OFF ALL ELSA MEMBERSHIP<span class="emoji">🎉</span></h3>
+                    <p>OFFER VALID 07/14 - 07/16</p>
+                    </div>
+                    <h3>Congratulations! Take advantage of this one time offer and save 50% off <strong>all ELSA PRO membership</strong></h3>
                     <h3>Please follow these 3 steps below</h3>
 
                     <h3>1. Choose a membership package</h3>
@@ -105,19 +128,24 @@
                         </thead>
                         <tbody>
                           <tr class="price" style="color: #b32930;">
-                            <th scope="row">Lifetime (75%)</th>
-                            <td>$74.99</td>
-                            <td> <strike>$300.00</strike></td>
+                            <th scope="row">1 Year (50% off)</th>
+                            <td>$14.99</td>
+                            <td> <strike>$29.99</strike></td>
                           </tr>
                           <tr class="price" style="color: #2876a7;">
-                            <th scope="row">1 Year (10% off)</th>
-                            <td>$26.99</td>
-                            <td> <strike>$30.00</strike></td>
+                            <th scope="row">6 Month (50% off)</th>
+                            <td>$8.99</td>
+                            <td> <strike>$17.99</strike></td>
                           </tr>
                           <tr class="price" style="color: #e7ad48;">
-                            <th scope="row" >6 Month (5% off)</th>
-                            <td>$16.99</td>
-                            <td> <strike>$18.00</strike></td>
+                            <th scope="row">3-month (50% off)</th>
+                            <td>$4.49</td>
+                            <td> <strike>$8.99</strike></td>
+                          </tr>
+                          <tr class="price" style="color: #57ac4c;">
+                            <th scope="row" >Lifetime (50% off)</th>
+                            <td>$149.99</td>
+                            <td> <strike>$299.99</strike></td>
                           </tr>
 
                         </tbody>
@@ -131,9 +159,10 @@
                         <input type="hidden" name="hosted_button_id" value="HQA9JXFUHWVHY">
                         <table id="paypal-table" style="color: black; margin-left: 30%;">
                         <tr><td><input type="hidden" name="on0" value="ELSA Membership">ELSA Membership</td></tr><tr><td><select name="os0">
-                        	<option value="Lifetime (75% off)">Lifetime (75% off) $74.99 USD</option>
-                        	<option value="1-year (10% off)">1-year (10% off) $26.99 USD</option>
-                        	<option value="6-month (5% off)">6-month (5% off) $16.99 USD</option>
+                        	<option value="1-year (50% off)">1-year (50% off) $14.99 USD</option>
+                        	<option value="6-month (50% off)">6-month (50% off) $8.99 USD</option>
+                        	<option value="3-month (50% off)">3-month (50% off) $4.49 USD</option>
+                        	<option value="Lifetime (50% off)">Lifetime (50% off) $149.99 USD</option>
                         </select> </td></tr>
                         </table>
                         <input type="hidden" name="currency_code" value="USD">
@@ -158,7 +187,7 @@
                         </p>
                       </div>
                       <div class="col-sm-6">
-                        <p>When you make the bank transfer, please include in the note: <br>1) your email <br> 2) phone number <br>3) discount code: July4</p>
+                        <p>When you make the bank transfer, please include in the note: <br>1) your email <br> 2) phone number <br>3) discount code: FlashSale</p>
                       </div>
                     </div>
                     <p><small>If you can’t send payment via the above methods, please email us at support@elsanow.io for alternative payment options.</small></p>
@@ -167,7 +196,7 @@
                     <h3>For any questions or issues with the purchase, please contact us at <a href="mailto:support@elsanow.io">support@elsanow.io</a></h3>
 
 
-                    <p id="fine-print">*This offer is valid from 06/30/2017 to 07/08/2017</p>
+
 
                       <!-- </div> -->
 

@@ -34,6 +34,25 @@ body {
 
 }
 
+.emoji {
+  font-size: 150%;
+}
+.banner {
+  text-align: center;
+  padding: 5px;
+  border-radius: 5px;
+  background: rgba(202, 53, 139, 0.76);
+  font-weight: 700;
+}
+.banner > h3 {
+  font-size: 2em;
+  color: white !important;
+}
+.banner > p {
+  font-size: .5em;
+  color: white !important;
+}
+
 /***************** Typography *******************/
 div.english {
   display: none;
@@ -113,7 +132,9 @@ h2 {
     width: 50% !important;
     margin-left: 20% !important;
   }
-
+  .banner {
+    font-size: 85% !important;
+  }
 }
 @media (max-width: 410px) {
   .dl-img {
