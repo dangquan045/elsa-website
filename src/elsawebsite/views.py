@@ -8,9 +8,9 @@ from django.shortcuts import render
 from django.conf import settings
 import logging
 
-class VNStartUp(View):
-    def get(self, request):
-        return render(request, 'pages/vn-startup.html')
+# class VNStartUp(View):
+#     def get(self, request):
+#         return render(request, 'pages/vn-startup.html')
 
 class NoiChuan(View):
     def get(self, request):
