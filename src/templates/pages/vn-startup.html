@@ -39,6 +39,9 @@
         <!-- Google Analytics -->
         <!-- make the banner the top of a card -->
         <style>
+        *:not(html) {
+            -webkit-transform: translate3d(0, 0, 0) !important;
+        }
         body {
           font-family: Nunito !important;
         }
@@ -125,7 +128,6 @@
             -ms-transform:     rotate(45deg);
             -o-transform:      rotate(45deg);
             position: relative;
-            -webkit-transform: translate3d(0,0,0);
             padding: 7px 0;
             left: -5px;
             top: 15px;
@@ -149,6 +151,7 @@
             border-right: 3px solid transparent;
             position:absolute;
             bottom: -3px;
+            -webkit-transform: translate3d(0,0,0)
           }
 
           .ribbon-green:before {
