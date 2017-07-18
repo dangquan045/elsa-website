@@ -14,8 +14,7 @@
         <title>ELSA - Special Discount!</title>
 
         <!-- CSS -->
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Nunito:400,700,300' rel='stylesheet' type='text/css">
-        <link href="http://fonts.googleapis.com/css?family=Lato:300,400,400italic,600,700|Raleway:300,400,500,600,700|Crete+Round:400italic" rel="stylesheet" type="text/css" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Quicksand:400,700,300' rel='stylesheet' type='text/css">
         <link rel="stylesheet" href="{% static "assets/bootstrap/css/bootstrap.min.css" %}">
         <link rel="stylesheet" href="{% static "assets/typicons/typicons.min.css" %}">
         <link rel="stylesheet" href="{% static "assets/css/animate.css" %}">
@@ -23,8 +22,7 @@
 				<!-- <link rel="stylesheet" href={% "static /css/form-elements.css"> -->
         <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
         <link rel="stylesheet" href="{% static "assets/css/style.css" %}">
-        <!-- <link rel="stylesheet" href="{% static "assets/css/login.css" %}"> -->
-        <!-- <link rel="stylesheet" href="{% static "assets/css/campaigns.css" %}"> -->
+        <link rel="stylesheet" href="{% static "assets/css/login.css" %}">
         <link rel="stylesheet" href="{% static "assets/css/media-queries.css" %}">
       	<link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
 
@@ -39,21 +37,19 @@
         <!-- Google Analytics -->
         <!-- make the banner the top of a card -->
         <style>
-        *:not(html) {
-            -webkit-transform: translate3d(0, 0, 0) !important;
+        .memberships {
+          padding: 20px;
+          /*margin: 10px !important:;*/
         }
-        body {
-          font-family: Nunito !important;
-        }
-
         h3 {
+
           text-shadow: 0 0 150px white;
         }
-        /*body {
+        body {
           overflow: hidden;
-        }*/
+        }
 
-        /*#overlay
+        #overlay
         {
           position: fixed;
           width: 80vw;
@@ -77,107 +73,28 @@
           display: block;
           margin: 0 auto;
 
-        }*/
-          .paypal-button {
-            width: 30% !important;
+        }
+        #elsa-logo {
+          display: block;
+          margin: 30px auto;
+        }
+          .container {
+            width: 60%;
           }
-
-          .single-price-card {
-            width: 50%;
-            display: block;
-            margin: 25px auto;
-            padding: 20px;
-            border-radius: 10px;
-            background: rgba(226, 84, 114, 0.7);
-            /*position: relative;*/
-            z-index: 90;
-            -webkit-transform: translate3d(0,0,0);
-          }
-
-          #elsa-logo {
-            display: block;
-            margin: 30px auto;
-          }
-
           #fine-print {
             font-size: 60%;
           }
           p {
             color: black !important;
           }
-
-          /*.ribbon-wrapper-green {
-            width: 85px;
-            height: 88px;
-            overflow: hidden;
-            position: absolute;
-            top: -3px;
-            right: -3px;
-          }*/
-          .price-table {
-            margin: 20px 10%;
+          @media (max-width : 720px)
+          {
+            .container {
+              width: 100%;
+            }
           }
-
-          /*.ribbon-green {
-            font: bold 15px Sans-Serif;
-            color: #333;
-            text-align: center;
-            text-shadow: rgba(255,255,255,0.5) 0px 1px 0px;
-            -webkit-transform: rotate(45deg);
-            -moz-transform:    rotate(45deg);
-            -ms-transform:     rotate(45deg);
-            -o-transform:      rotate(45deg);
-            position: relative;
-            -webkit-transform: translate3d(0,0,0);
-            padding: 7px 0;
-            left: -5px;
-            top: 15px;
-            width: 120px;
-            background-color: #fee5b4;
-            background-image: -webkit-gradient(linear, left top, left bottom, from(#fee5b4), to(#8EBF45));
-            background-image: -webkit-linear-gradient(top, #fee5b4, #ffad2f);
-            background-image:    -moz-linear-gradient(top, #fee5b4, #8EBF45);
-            background-image:     -ms-linear-gradient(top, #fee5b4, #8EBF45);
-            background-image:      -o-linear-gradient(top, #fee5b4, #8EBF45);
-            color: #6a6340;
-            -webkit-box-shadow: 0px 0px 3px rgba(0,0,0,0.3);
-            -moz-box-shadow:    0px 0px 3px rgba(0,0,0,0.3);
-            box-shadow:         0px 0px 3px rgba(0,0,0,0.3);
-          }*/
-
-          /*.ribbon-green:before, .ribbon-green:after {
-            content: "";
-            border-top:   3px solid #6e8900;
-            border-left:  3px solid transparent;
-            border-right: 3px solid transparent;
-            position:absolute;
-            bottom: -3px;
-
-          }
-
-          .ribbon-green:before {
-            left: 0;
-          }
-          .ribbon-green:after {
-            right: 0;
-          }*/
-
           @media (max-width: 720px)
           {
-
-            .card {
-              width: 100% !important;
-            }
-            .price-table {
-              margin: 0 !important
-            }
-            .container {
-              width: 100% !important;
-            }
-
-            .card {
-              width: 90% !important;
-            }
 
             #overlay {
               width: 90vw;
@@ -200,30 +117,13 @@
             h3 {
               font-size: 1.5em !important;
             }
-
+            #banner {
+              width: 100%;
+            }
             .paypal-button {
-              width: 20% !important;
-            }
-            .price-input {
-              width: 100% !important;
-              margin-left: -5% !important;
+              width: 50% !important;
             }
           }
-          @media (max-width: 400px) {
-
-            .card {
-              width: 100% !important;
-            }
-            .price-table {
-              margin: 25px !important;
-            }
-            .price-input {
-              width: 100% !important;
-              margin-left: -10% !important;
-
-            }
-          }
-
         </style>
         <script>
             (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
@@ -257,65 +157,62 @@
 
 
       <!-- Top content -->
-      <!-- <div id="overlay" class="card">
+      <div id="overlay" class="card">
         <img id="elsa-logo" src="{% static '/assets/img/backgrounds/elsa-logo-01.png' %}" alt="ELSA" width="15%;">
         <h1>ELSA’s special campaign on Children’s Day has just ended. Stay tuned for future promotional campaigns via our emails, <a href="https://blog.elsaspeak.com/">blog</a> or <a href="https://www.facebook.com/elsaspeak">Facebook</a> page!</h1>
         <img id="astronaut" src="{% static '/assets/img/astronaut.png' %}" alt="ELSA marker" width="10%;">
-      </div> -->
+      </div>
     <div class="top-content">
-        <div class="container" style="width: 75%;">
+        <div class="container">
           <div class="row">
 
+            <div style="text-align: left !important; margin-top: 100px; box-shadow: 0px 0px 75px rgba(0, 0, 0, .16); padding: 30px; border-radius: 5px;">
+                <img src="{% static '/assets/img/logo_grey_text.png' %}" alt="ELSA" width="25%;" style="display: block; margin: 0 auto;">
+                <!-- <br> -->
+                <!-- <img id="banner" src="{% static '/assets/img/memorial.png' %}" alt="Memorial Day Weekend Special Promotion" width="100%;"> -->
+                <div id="results-message" style="text-align: center !important;">
 
 
-<!-- background: rgba(239, 188, 45, .2); -->
-                <div style="text-align: left !important; margin-top: 100px; box-shadow: 0px 0px 75px rgba(0, 0, 0, .16); padding: 30px; border-radius: 5px;">
-                  <img src="{% static '/assets/img/logo_grey_text.png' %}" alt="ELSA" width="25%;" style="display: block; margin: 0 auto;">
-                  <!-- <br> -->
-                  <!-- <img id="banner" src="{% static '/assets/img/memorial.png' %}" alt="Memorial Day Weekend Special Promotion" width="100%;"> -->
-                  <div id="results-message" style="text-align: center !important;">
+                  <!-- <div class="container"> -->
 
-
-                    <!-- <div class="container"> -->
-
-                    <h1>Nói tiếng Anh tốt hơn chỉ với ₫1000/ngày!</h1>
-                    <div class="card single-price-card">
-                             <div class="ribbon-wrapper-green"><div class="ribbon-green" style="color: rgba(44, 44, 44, .75);">ĐẶC BIỆT</div></div>
-                    <h3 style="color: white;"><strong>ELSA Pro 1-Năm</strong></h3>
-                    <!-- <h3 style="color: white !important;">(Buy 1 get 2 Free)</h3> -->
-                    <p style="color: rgba(255, 5, 5, 0.41) !important; font-size: 1.5em;"><strike>₫689,000</strike> &nbsp; <span style="color: #fffb00; font-weight: 700; text-shadow: 0 0 200px white;">₫365,000</span></p>
-                    <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
-                        <input type="hidden" name="cmd" value="_s-xclick">
-                        <input type="hidden" name="hosted_button_id" value="3P4MSPX82H29U">
-                        <table class="price-table" >
+                  <h1>Nói tiếng Anh tốt hơn chỉ với ₫1000/ngày!</h1>
+                  <div class="card single-price-card">
+                           <div class="ribbon-wrapper-green"><div class="ribbon-green" style="color: rgba(44, 44, 44, .75);">ĐẶC BIỆT</div></div>
+                  <h3 style="color: white;"><strong>ELSA Pro 1-Năm</strong></h3>
+                  <!-- <h3 style="color: white !important;">(Buy 1 get 2 Free)</h3> -->
+                  <p style="color: rgba(255, 5, 5, 0.41) !important; font-size: 1.5em;"><strike>₫689,000</strike> &nbsp; <span style="color: #fffb00; font-weight: 700; text-shadow: 0 0 200px white;">₫365,000</span></p>
+                  <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+                      <input type="hidden" name="cmd" value="_s-xclick">
+                      <input type="hidden" name="hosted_button_id" value="3P4MSPX82H29U">
+                      <table class="price-table" >
+                      <tr>
+                        <td  style="color: white !important;">
+                          <input type="hidden" name="on0" value="ELSA Membership" style="text-align: center;">ELSA Membership
+                        </td>
+                      </tr>
                         <tr>
-                          <td  style="color: white !important;">
-                            <input type="hidden" name="on0" value="ELSA Membership" style="text-align: center;">ELSA Membership
-                          </td>
-                        </tr>
-                          <tr>
-                            <td><select name="os0" class="price-input">
-                        	<option value="1-year (VND 365,000)">1-year (VND 365,000) $15.99 USD</option>
-                        </select> </td></tr>
-                        </table>
-                        <input type="hidden" name="currency_code" value="USD">
-                        <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_buynowCC_LG.gif" border="0" name="submit" alt="PayPal - The safer, easier way to pay online!">
-                        <img alt="" border="0" src="https://www.paypalobjects.com/en_US/i/scr/pixel.gif" width="1" height="1">
-                    </form>
-                    <img id="astronaut" src="{% static '/assets/img/astronaut.png' %}" alt="ELSA marker" width="10%;">
-                    </div>
-
-
-                    <br>
-                    <p style="text-align: left;">Sau khi bạn hoàn tất chuyển khoản, đội ngũ ELSA sẽ email cho bạn trong vòng <span style="text-decoration: underline; font-size: 125%; color: green;">24h</span> với một Mã kích hoạt để bạn có thể dùng tiếp app ELSA. Hãy chú ý check mail thường xuyên nhé!</strong></p>
-                    <p style="text-align: left;"><small>Nếu bạn không thể sử dụng những hình thức trên, hãy email cho chúng tôi tới <a href="mailto:support@elsanow.io">support@elsaspeak.com</a> để được tư vấn phương thức thanh toán khác.</small></p>
-                    <br>
-                    <!-- <p id="fine-print">*This offer expires on 06/02/2017</p> -->
-
-                      <!-- </div> -->
-
+                          <td><select name="os0" class="price-input">
+                        <option value="1-year (VND 365,000)">1-year (VND 365,000) $15.99 USD</option>
+                      </select> </td></tr>
+                      </table>
+                      <input type="hidden" name="currency_code" value="USD">
+                      <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_buynowCC_LG.gif" border="0" name="submit" alt="PayPal - The safer, easier way to pay online!">
+                      <img alt="" border="0" src="https://www.paypalobjects.com/en_US/i/scr/pixel.gif" width="1" height="1">
+                  </form>
+                  <img id="astronaut" src="{% static '/assets/img/astronaut.png' %}" alt="ELSA marker" width="10%;">
                   </div>
+
+
+                  <br>
+                  <p style="text-align: left;">Sau khi bạn hoàn tất chuyển khoản, đội ngũ ELSA sẽ email cho bạn trong vòng <span style="text-decoration: underline; font-size: 125%; color: green;">24h</span> với một Mã kích hoạt để bạn có thể dùng tiếp app ELSA. Hãy chú ý check mail thường xuyên nhé!</strong></p>
+                  <p style="text-align: left;"><small>Nếu bạn không thể sử dụng những hình thức trên, hãy email cho chúng tôi tới <a href="mailto:support@elsanow.io">support@elsaspeak.com</a> để được tư vấn phương thức thanh toán khác.</small></p>
+                  <br>
+                  <!-- <p id="fine-print">*This offer expires on 06/02/2017</p> -->
+
+                    <!-- </div> -->
+
                 </div>
+              </div>
 
 
           </div>
@@ -333,9 +230,18 @@
       <!--<script src={% "static /js/retina-1.1.0.min.js"></script>-->
       <script src="{% static "assets/js/jquery.magnific-popup.min.js" %}"></script>
       <script src="//cdnjs.cloudflare.com/ajax/libs/Readmore.js/2.1.0/readmore.min.js"></script>
-      <!-- <script src="{% static "assets/js/scripts.js" %}"></script> -->
-      <!-- <script src="{% static "assets/js/login.js" %}"></script> -->
+      <script src="{% static "assets/js/scripts.js" %}"></script>
+      <script src="{% static "assets/js/login.js" %}"></script>
+      <script type="text/javascript">
 
+          var sevenDaysInMs = 6.048e+8;
+
+          var nextWeekDate = new Date(Date.now() + sevenDaysInMs);
+          console.log(nextWeekDate);
+          var nextWeekdateString = nextWeekDate.getMonth() + 1 + "/" + nextWeekDate.getDate() + "/" + nextWeekDate.getFullYear();
+          console.log(nextWeekDate.getDay());
+          document.getElementById("expiredDate").innerHTML = nextWeekdateString;
+      </script>
 
     </body>
 
