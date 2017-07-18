@@ -110,16 +110,19 @@
             top: -3px;
             right: -3px;
           }
+          .price-table {
+            margin: 20px 10%;
+          }
 
           .ribbon-green {
             font: bold 15px Sans-Serif;
             color: #333;
             text-align: center;
             text-shadow: rgba(255,255,255,0.5) 0px 1px 0px;
-            /*-webkit-transform: rotate(45deg);
+            -webkit-transform: rotate(45deg);
             -moz-transform:    rotate(45deg);
             -ms-transform:     rotate(45deg);
-            -o-transform:      rotate(45deg);*/
+            -o-transform:      rotate(45deg);
             position: relative;
             padding: 7px 0;
             left: -5px;
@@ -127,13 +130,13 @@
             width: 120px;
             background-color: #fee5b4;
             background-image: -webkit-gradient(linear, left top, left bottom, from(#fee5b4), to(#8EBF45));
-            /*background-image: -webkit-linear-gradient(top, #fee5b4, #ffad2f);
+            background-image: -webkit-linear-gradient(top, #fee5b4, #ffad2f);
             background-image:    -moz-linear-gradient(top, #fee5b4, #8EBF45);
             background-image:     -ms-linear-gradient(top, #fee5b4, #8EBF45);
-            background-image:      -o-linear-gradient(top, #fee5b4, #8EBF45);*/
+            background-image:      -o-linear-gradient(top, #fee5b4, #8EBF45);
             color: #6a6340;
-            /*-webkit-box-shadow: 0px 0px 3px rgba(0,0,0,0.3);
-            -moz-box-shadow:    0px 0px 3px rgba(0,0,0,0.3);*/
+            -webkit-box-shadow: 0px 0px 3px rgba(0,0,0,0.3);
+            -moz-box-shadow:    0px 0px 3px rgba(0,0,0,0.3);
             box-shadow:         0px 0px 3px rgba(0,0,0,0.3);
           }
 
@@ -155,6 +158,13 @@
 
           @media (max-width: 720px)
           {
+
+            .card {
+              width: 100vw !important;
+            }
+            .price-table {
+              margin: 0 !important;
+            }
             .container {
               width: 100vw !important;
             }
@@ -184,12 +194,12 @@
             h3 {
               font-size: 1.5em !important;
             }
-            #banner {
-              width: 100%;
-            }
+
             .paypal-button {
               width: 20% !important;
             }
+          }
+          @media (max-width: 400px) {
             .price-table {
               margin: 25px !important;
             }
@@ -197,7 +207,6 @@
               width: 100% !important;
             }
           }
-        
 
         </style>
         <script>
@@ -262,7 +271,7 @@
                     <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
                         <input type="hidden" name="cmd" value="_s-xclick">
                         <input type="hidden" name="hosted_button_id" value="3P4MSPX82H29U">
-                        <table class="price-table" style="margin: 20px 10%;">
+                        <table class="price-table" >
                         <tr>
                           <td  style="color: white !important;">
                             <input type="hidden" name="on0" value="ELSA Membership" style="text-align: center;">ELSA Membership
