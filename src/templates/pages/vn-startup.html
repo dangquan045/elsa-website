@@ -69,9 +69,16 @@
             margin-top: 20px;
             margin-bottom: 20px;
           }
+          .price-input {
+            width: 490px !important;
+          }
 
           @media (max-width: 720px)
           {
+
+            .price-input {
+              width: 328px !important;
+            }
             .card {
               width: 98%;
             }
@@ -102,7 +109,8 @@
       <!-- Top content -->
     <div class="top-content" style="margin-top: 20px;">
         <div class="container">
-          <div>
+          <div class="row">
+            <div class="col-sm-12">
                     <img src="{% static '/assets/img/logo_grey_text.png' %}" alt="ELSA" width="25%;" style="display: block; margin: 0 auto;">
                     <!-- <br> -->
                     <!-- <img id="banner" src="{% static '/assets/img/memorial.png' %}" alt="Memorial Day Weekend Special Promotion" width="100%;"> -->
@@ -117,8 +125,8 @@
                       <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
                         <input type="hidden" name="cmd" value="_s-xclick">
                         <input type="hidden" name="hosted_button_id" value="3P4MSPX82H29U">
-                        <table>
-                        <tr><td><input type="hidden" name="on0" value="ELSA Membership">ELSA Membership</td></tr><tr><td><select name="os0">
+                        <table style="width: 100%; display: block; margin: 0 auto !important;">
+                        <tr><td><input type="hidden" name="on0" value="ELSA Membership">ELSA Membership</td></tr><tr><td><select name="os0" class="price-input">
                         	<option value="1-year (VND 365,000)">1-year (VND 365,000) $15.99 USD</option>
                         </select> </td></tr>
                         </table>
@@ -143,7 +151,8 @@
                         <!-- </div> -->
 
                     </div>
-                  </div>
+                    </div>
+                      </div>
         </div>
 
 
