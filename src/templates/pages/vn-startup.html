@@ -14,7 +14,7 @@
         <title>ELSA - Special Discount!</title>
 
         <!-- CSS -->
-        <link href="https://fonts.googleapis.com/css?family=Quicksand:300, 400, 700|Source+Sans+Pro" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css?family=Nunito:300, 400, 700|Source+Sans+Pro" rel="stylesheet">
         <link rel="stylesheet" href="{% static "assets/bootstrap/css/bootstrap.min.css" %}">
         <link rel="stylesheet" href="{% static "assets/typicons/typicons.min.css" %}">
         <link rel="stylesheet" href="{% static "assets/css/animate.css" %}">
@@ -36,11 +36,15 @@
 
         <!-- Google Analytics -->
         <style>
-          div#english {
-            display: none;
-          }
-          div#vietnamese {
-            font-family: "Source Sans Pro", sans-serif;
+          .card {
+            padding: 20px;
+            background: rgba(255, 151, 151, 0.9);
+            border-radius: 10px;
+            width: 60%;
+            display: block;
+            margin: 0 auto;
+            font-weight: 700;
+
           }
           p {
             color: black;
@@ -57,17 +61,29 @@
           p {
             color: black !important;
           }
-          @media (max-width : 720px)
-          {
-            .container {
-              width: 100%;
-            }
+          #paypal-button {
+            width: 50%;
+            margin-top: 20px;
+            margin-bottom: 20px;
           }
+
           @media (max-width: 720px)
           {
+            .card {
+              width: 90%;
+            }
+
+            .container {
+              width: 100%;
+              padding: 20px;
+            }
             #paypal-button {
-              width: 50% !important;
-              margin-left: 20% !important;
+              width: 75% !important;
+              margin-top: 20px;
+              /*margin-left: 20% !important;*/
+            }
+            #astronaut {
+              width: 20%;
             }
           }
         </style>
@@ -103,7 +119,7 @@
 
 
       <!-- Top content -->
-    <div class="top-content">
+    <div class="top-content" style="font-family: Nunito !important; margin-top: 20px;">
         <div class="container">
           <div>
                     <img src="{% static '/assets/img/logo_grey_text.png' %}" alt="ELSA" width="25%;" style="display: block; margin: 0 auto;">
@@ -113,15 +129,47 @@
 
 
                       <!-- <div class="container"> -->
-
                       <h1>Nói tiếng Anh tốt hơn chỉ với ₫1000/ngày!</h1>
+                      <div class="card">
+                      <h1 style="text-shadow: 0 0 40px rgba(255, 255, 255, .7);"><strong>ELSA Pro 1 Năm</strong></h1>
+                      <p style="color: rgba(255, 5, 5, 0.41) !important; font-size: 1.5em;"><strike>₫689,000</strike> &nbsp; <span style="color: #fffb00; font-weight: 700; text-shadow: 0 0 200px white;">₫365,000</span></p>
+                      <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+                        <input type="hidden" name="cmd" value="_s-xclick">
+                        <input type="hidden" name="hosted_button_id" value="3P4MSPX82H29U">
+
+                          <table class="price-table">
+                          <tr>
+                            <td>
+                              <input type="hidden" name="on0" value="ELSA Membership" style="text-align: center;">ELSA Membership
+                            </td>
+                          </tr>
+
+                            <tr>
+                              <td style="width: 900px !important;">
+                          <select name="os0" class="price-input">
+                          	<option value="1-year (VND 365,000)">1-year (VND 365,000) $15.99 USD</option>
+                          </select> </td></tr>
+                          </table>
+
+                        <input type="hidden" name="currency_code" value="USD">
+                        <!-- <div style="width: 60%; display: block; margin: 0 auto;"> -->
+                        <input id="paypal-button" type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_buynowCC_LG.gif" border="0" name="submit" alt="PayPal - The safer, easier way to pay online!">
+                        <!-- </div> -->
+                        <img alt="" border="0" src="https://www.paypalobjects.com/en_US/i/scr/pixel.gif" width="1" height="1">
+                      </form>
+                      <img id="astronaut" src="{% static '/assets/img/astronaut.png' %}" alt="ELSA marker" width="10%;" style="margin-top: -5%;">
+                      <p style="text-align: left;"><small>Nếu bạn không thể sử dụng những hình thức trên, hãy email cho chúng tôi tới <a href="mailto:support@elsanow.io" style="color: #2684c7;">support@elsaspeak.com</a> để được tư vấn phương thức thanh toán khác.</small></p>
+                      </div>
 
 
 
                       <br>
+                      <div style="width: 75%; display: block; margin: 0 auto;">
                       <p style="text-align: left;">Sau khi bạn hoàn tất chuyển khoản, đội ngũ ELSA sẽ email cho bạn trong vòng <span style="text-decoration: underline; font-size: 125%; color: green;">24h</span> với một Mã kích hoạt để bạn có thể dùng tiếp app ELSA. Hãy chú ý check mail thường xuyên nhé!</strong></p>
-                      <p style="text-align: left;"><small>Nếu bạn không thể sử dụng những hình thức trên, hãy email cho chúng tôi tới <a href="mailto:support@elsanow.io">support@elsaspeak.com</a> để được tư vấn phương thức thanh toán khác.</small></p>
+
                       <br>
+                      </div>
+
                       <!-- <p id="fine-print">*This offer expires on 06/02/2017</p> -->
 
                         <!-- </div> -->
