@@ -63,6 +63,7 @@ urlpatterns = [
     url(r"^elsa-vn$", views.ElsaVN.as_view(), name="elsa-vn"),
     url(r"^tu-hoc-noi-chuan-giong-my$", views.NoiChuan.as_view(), name="tu-hoc-noi-chuan-giong-my"),
     url(r"^vietnamstartup$", views.VnStartUp.as_view(), name="vietnamstartup"),
+    url(r"^bancuaha$", views.BanCuaHa.as_view(), name="bancuaha"),
     url(r"^googlec54ae7914c848522$", views.GoogleVerify.as_view(), name="googlec54ae7914c848522"),
 
 
