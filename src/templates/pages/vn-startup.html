@@ -90,31 +90,9 @@
             }
           }
         </style>
-        <script>
-            (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-                        (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-                    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-            })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
 
-            ga('create', 'UA-64202623-2', 'auto');
-            ga('send', 'pageview');
-        </script>
-        <!-- End Google Analytics -->
 
-        <script>
-            /**
-             * Function that tracks a click on an outbound link in Analytics
-             * This function takes a valid URL string as an argument, and uses that URL string
-             * as the event label. Setting the transport method to 'beacon' lets the hit be sent
-             * using 'navigator.sendBeacon' in browser that support it.
-             */
-            var trackOutboundLink = function(url) {
-                ga('send', 'event', 'outbound', 'click', url, {
-                    'transport': 'beacon',
-                    'hitCallback': function(){document.location = url;}
-                });
-            }
-        </script>
+
 
     </head>
 
@@ -132,7 +110,7 @@
 
 
                       <!-- <div class="container"> -->
-                      <h1>Nói tiếng Anh tốt hơn chỉ với 1000/ngày!</h1>
+                      <h1>Nói tiếng Anh tốt hơn chỉ với VND1000/ngày!</h1>
                       <div class="card">
                       <h1 style="text-shadow: 0 0 40px rgba(255, 255, 255, .7);"><strong>ELSA Pro 1 Năm</strong></h1>
                       <p style="color: rgba(255, 5, 5, 0.41) !important; font-size: 1.5em;"><strike>VND689,000</strike> &nbsp; <span style="color: #fffb00; font-weight: 700; text-shadow: 0 0 200px white;">VND365,000</span></p>
@@ -151,7 +129,6 @@
                       <img id="astronaut" src="{% static '/assets/img/astronaut.png' %}" alt="ELSA marker" width="10%;" style="margin-top: -5%;">
                       <p style="text-align: left;"><small>Nếu bạn không thể sử dụng những hình thức trên, hãy email cho chúng tôi tới <a href="mailto:support@elsanow.io" style="color: #2684c7;">support@elsaspeak.com</a> để được tư vấn phương thức thanh toán khác.</small></p>
                       </div>
-
 
 
                       <br>
@@ -177,19 +154,13 @@
       <script src="https://cdn.rawgit.com/nnattawat/flip/master/dist/jquery.flip.min.js"></script>
       <script src="{% static "assets/bootstrap/js/bootstrap.min.js" %}"></script>
       <!-- <script src={% "static /js/jquery.backstretch.min.js"></script> -->
-      <script src="{% static "assets/js/wow.min.js" %}"></script>
+      <!-- <script src="{% static "assets/js/wow.min.js" %}"></script> -->
       <!--<script src={% "static /js/retina-1.1.0.min.js"></script>-->
-      <script src="{% static "assets/js/jquery.magnific-popup.min.js" %}"></script>
-      <script src="//cdnjs.cloudflare.com/ajax/libs/Readmore.js/2.1.0/readmore.min.js"></script>
-      <script src="{% static "assets/js/scripts.js" %}"></script>
-      <script src="{% static "assets/js/login.js" %}"></script>
-      <script>
-        $(".translate").click(function(){
-          $("#vietnamese").toggle();
-          $("#english").toggle();
-        });
+      <!-- <script src="{% static "assets/js/jquery.magnific-popup.min.js" %}"></script> -->
+      <!-- <script src="//cdnjs.cloudflare.com/ajax/libs/Readmore.js/2.1.0/readmore.min.js"></script> -->
+      <!-- <script src="{% static "assets/js/scripts.js" %}"></script> -->
+      <!-- <script src="{% static "assets/js/login.js" %}"></script> -->
 
-      </script>
 
     </body>
 
