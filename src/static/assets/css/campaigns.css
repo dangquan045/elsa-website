@@ -85,6 +85,13 @@ p.larger-text {
 .purple-shadow {
   text-shadow: 0 0 5px #b30ce8;
 }
+.underline {
+  text-decoration: underline !important;
+  color: #eebc2d;
+}
+.fa-times {
+  color: #A91213 !important;
+}
 /***************** END Typography *******************/
 
 
@@ -107,6 +114,9 @@ p.larger-text {
 
 @media (max-width: 720px)
 {
+  .row {
+    margin: 0 !important;
+  }
   #overlay {
     width: 90vw;
     margin-left: -45vw;
