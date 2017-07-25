@@ -87,10 +87,13 @@ p.larger-text {
 }
 .underline {
   text-decoration: underline !important;
-  color: #eebc2d;
+  text-shadow: 0 0 5px black;
 }
 .fa-times {
   color: #A91213 !important;
+}
+#elsa-pro {
+  text-shadow: 0 0 5px black;
 }
 /***************** END Typography *******************/
 
@@ -114,6 +117,9 @@ p.larger-text {
 
 @media (max-width: 720px)
 {
+  .fa-times {
+    font-size: 1.5em;
+  }
   .row {
     margin: 0 !important;
   }
@@ -132,6 +138,9 @@ p.larger-text {
   }
   p {
     font-size: 75%;
+  }
+  p.benefit-list, p.free-list {
+    font-size: 100%;
   }
 
   #paypal-table {
