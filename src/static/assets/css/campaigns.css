@@ -1,11 +1,7 @@
-
 body {
   background: white;
-  color: black;
-  text-align:
-  left !important;
+  text-align: left !important;
 }
-
 
 #overlay
 {
@@ -27,21 +23,12 @@ body {
   color: white;
 
 }
-#astronaut {
-  text-align: center;
-  display: block;
-  margin: 0 auto;
 
-}
-
-.emoji {
-  font-size: 150%;
-}
 .banner {
   text-align: center;
   padding: 5px;
   border-radius: 5px;
-  background: rgba(202, 53, 139, 0.76);
+  background: rgba(53, 202, 157, 0.76);
   font-weight: 700;
 }
 .banner > h3 {
@@ -54,6 +41,7 @@ body {
 }
 
 /***************** Typography *******************/
+
 div.english {
   display: none;
 }
@@ -61,13 +49,10 @@ div.vietnamese {
   font-family: "Nunito Sans", sans-serif;
 }
 
+p, h2 {
+  color: black !important;
+}
 
-p {
-  color: black !important;
-}
-h2 {
-  color: black !important;
-}
 .container {
   width: 70%;
 }
@@ -81,16 +66,40 @@ h2 {
   color: #3aa760;
 }
 
-.price {
+.bold {
   font-weight: 700;
 }
 
-/***************** Typography *******************/
+.white-text {
+  color: white !important;
+}
+.dark-shadow {
+  text-shadow: 0 0 100px rgba(0, 0, 0, .5);
+}
+
+p.larger-text {
+  font-size: 1.5em !important;
+}
+.purple-shadow {
+  text-shadow: 0 0 5px #b30ce8;
+}
+/***************** END Typography *******************/
+
 
 /******************* Images  ********************/
 #elsa-logo {
   display: block;
   margin: 30px auto;
+}
+
+#astronaut {
+  text-align: center;
+  display: block;
+  margin: 0 auto;
+}
+
+.emoji {
+  font-size: 150%;
 }
 /***************Media Queries********************/
 

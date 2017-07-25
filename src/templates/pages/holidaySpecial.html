@@ -11,7 +11,7 @@
 
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>ELSA - Flash Sale! 50% Off!</title>
+        <title>ELSA - Summer Sale!</title>
 
         <!-- CSS -->
         <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Quicksand:400,700,300' rel='stylesheet' type='text/css">
@@ -36,29 +36,6 @@
         <![endif]-->
 
         <!-- Google Analytics -->
-        <style>
-        body {
-          overflow-y: hidden;
-        }
-        .emoji {
-          font-size: 150%;
-        }
-        .banner {
-          text-align: center;
-          padding: 5px;
-          border-radius: 5px;
-          background: rgba(38, 173, 140, .95);
-        }
-        .banner > h3 {
-          font-size: 1.5em;
-          color: white !important;
-          font-weight: 700;
-        }
-        .banner > p {
-          font-size: .75em;
-          color: white !important;
-          font-weight: 500;
-        }</style>
 
         <script>
             (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
@@ -93,15 +70,15 @@
 
     </head>
 
-    <body style="background: white; color: black; text-align: left !important;">
+    <body style="font-weight: 500 !important;">
 
 
       <!-- Top content -->
-    <div id="overlay" class="card">
+    <!-- <div id="overlay" class="card">
       <img id="elsa-logo" src="{% static '/assets/img/backgrounds/elsa-logo-01.png' %}" alt="ELSA" width="15%;">
       <h1>ELSA’s 50% Off Flash Sale just ended! Stay tuned for future promotional campaigns via our emails, <a href="https://blog.elsaspeak.com/">blog</a> or <a href="https://www.facebook.com/elsaspeak">Facebook</a> page!</h1>
       <img id="astronaut" src="{% static '/assets/img/astronaut.png' %}" alt="ELSA marker" width="10%;">
-    </div>
+    </div> -->
     <div class="top-content">
         <div class="container">
           <div class="row">
@@ -114,14 +91,27 @@
                     <br>
                     <br>
                     <div class="banner">
-                    <h3><span class="emoji">🎉</span>FLASH SALE! ONE TIME ONLY! 50% OFF ALL ELSA MEMBERSHIP<span class="emoji">🎉</span></h3>
-                    <p>OFFER VALID 07/14 - 07/16</p>
+                    <h3><span class="emoji">🍹</span> &nbsp;<span class="purple-shadow">SUMMER SALE! </span>&nbsp;<span class="emoji">🍹</span></h3>
+                    <p>OFFER VALID 07/25 - 07/31</p>
                     </div>
                     <h3>Congratulations! Take advantage of this one time offer and save 50% off <strong>all ELSA PRO membership</strong></h3>
                     <h3>Please follow these 3 steps below</h3>
 
                     <h3>1. Choose a membership package</h3>
-                    <table class="table" style="color: black;">
+                    <div class="row" style="margin-left: 5%;">
+
+                      <div class="col-sm-5 col-xs-12 memberships card" style="background:#3ca668;">
+                        <h3 class="white-text dark-shadow"><strong>1-year <br>Membership</strong></h3>
+                        <p class="white-text purple-shadow larger-text">20% OFF</p>
+                        <p style="color: red !important; font-size: 1.5em;"><strike>$29.99</strike> &nbsp; <span style="color: #fad73b !important; font-weight: 700;">$23.99</span></p>
+                      </div>
+                      <div class="col-sm-5 col-sm-offset-1 col-xs-12 memberships card" style="background: #efbc2d;">
+                        <h3 class="white-text dark-shadow"><strong>Lifetime<br>Membership</strong></h3>
+                        <p class="white-text purple-shadow larger-text">80% OFF</p>
+                        <p style="color: red !important; font-size: 1.5em;"><strike>$299.99</strike> &nbsp; <span style="color: #43a86e; font-weight: 700;">$59.99</span></p>
+                      </div>
+                    </div>
+                    <!-- <table class="table" style="color: black;">
                         <thead>
                           <tr>
                             <th>Membership Type</th>
@@ -130,47 +120,45 @@
                           </tr>
                         </thead>
                         <tbody>
-                          <tr class="price" style="color: #b32930;">
+                          <tr class="bold" style="color: #b32930;">
                             <th scope="row">1 Year (50% off)</th>
                             <td>$14.99</td>
                             <td> <strike>$29.99</strike></td>
                           </tr>
-                          <tr class="price" style="color: #2876a7;">
+                          <tr class="bold" style="color: #2876a7;">
                             <th scope="row">6 Month (50% off)</th>
                             <td>$8.99</td>
                             <td> <strike>$17.99</strike></td>
                           </tr>
-                          <tr class="price" style="color: #e7ad48;">
+                          <tr class="bold" style="color: #e7ad48;">
                             <th scope="row">3-month (50% off)</th>
                             <td>$4.49</td>
                             <td> <strike>$8.99</strike></td>
                           </tr>
-                          <tr class="price" style="color: #57ac4c;">
+                          <tr class="bold" style="color: #57ac4c;">
                             <th scope="row" >Lifetime (50% off)</th>
                             <td>$149.99</td>
                             <td> <strike>$299.99</strike></td>
                           </tr>
 
                         </tbody>
-                      </table>
+                      </table> -->
                     <!-- <div class="container"> -->
 
                     <h3>2. Select a payment option</h3>
                     <p><em>Option 1: Pay by credit card</em></p>
                     <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
-                        <input type="hidden" name="cmd" value="_s-xclick">
-                        <input type="hidden" name="hosted_button_id" value="HQA9JXFUHWVHY">
-                        <table id="paypal-table" style="color: black; margin-left: 30%;">
-                        <tr><td><input type="hidden" name="on0" value="ELSA Membership">ELSA Membership</td></tr><tr><td><select name="os0">
-                        	<option value="1-year (50% off)">1-year (50% off) $14.99 USD</option>
-                        	<option value="6-month (50% off)">6-month (50% off) $8.99 USD</option>
-                        	<option value="3-month (50% off)">3-month (50% off) $4.49 USD</option>
-                        	<option value="Lifetime (50% off)">Lifetime (50% off) $149.99 USD</option>
-                        </select> </td></tr>
-                        </table>
-                        <input type="hidden" name="currency_code" value="USD">
-                        <input type="image" id="paypal-button" style="width: 25%; margin-left: 35%;" src="https://www.paypalobjects.com/en_US/i/btn/btn_buynowCC_LG.gif" border="0" name="submit" alt="PayPal - The safer, easier way to pay online!">
-                        <img alt="" border="0" src="https://www.paypalobjects.com/en_US/i/scr/pixel.gif" width="1" height="1">
+                      <input type="hidden" name="cmd" value="_s-xclick">
+                      <input type="hidden" name="hosted_button_id" value="HQA9JXFUHWVHY">
+                      <table id="paypal-table" style="color: black; margin-left: 30%;">
+                      <tr><td><input type="hidden" name="on0" value="ELSA Membership">ELSA Membership</td></tr><tr><td><select name="os0">
+                      	<option value="Lifetime (80% off)">Lifetime (80% off) $59.99 USD</option>
+                      	<option value="1-year (20% discount)">1-year (20% discount) $23.99 USD</option>
+                      </select> </td></tr>
+                      </table>
+                      <input type="hidden" name="currency_code" value="USD">
+                      <input type="image" id="paypal-button" style="width: 25%; margin-left: 35%;" src="https://www.paypalobjects.com/en_US/i/btn/btn_buynowCC_LG.gif" border="0" name="submit" alt="PayPal - The safer, easier way to pay online!">
+                      <img alt="" border="0" src="https://www.paypalobjects.com/en_US/i/scr/pixel.gif" width="1" height="1">
                     </form>
 
                     <p><em>Option 2: If you are based in Viet Nam, you can also pay via Bank Transfer</em></p>
@@ -222,7 +210,7 @@
       <!--<script src={% "static /js/retina-1.1.0.min.js"></script>-->
       <script src="{% static "assets/js/jquery.magnific-popup.min.js" %}"></script>
       <script src="//cdnjs.cloudflare.com/ajax/libs/Readmore.js/2.1.0/readmore.min.js"></script>
-      <script src="{% static "assets/js/scripts.js" %}"></script>
+      <!-- <script src="{% static "assets/js/scripts.js" %}"></script> -->
       <script src="{% static "assets/js/signup.js" %}"></script>
 
     </body>
