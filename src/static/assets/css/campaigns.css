@@ -38,6 +38,7 @@ body {
 .banner > p {
   font-size: .5em;
   color: white !important;
+  text-shadow: 0 0 1px black;
 }
 
 /***************** Typography *******************/
