@@ -8,10 +8,14 @@ from django.shortcuts import render
 from django.conf import settings
 import logging
 
+class AmericanAccentCourse(View):
+    def get(self, request):
+        return render(request, 'pages/AmericanAccentCourse.html')
+        
 class EnglishFluently(View):
     def get(self, request):
         return render(request, 'pages/speakEnglishFluently.html')
-        
+
 class GoogleSearch(View):
     def get(self, request):
         return render(request, 'pages/googlec7e62fe3a5ce64c9.html')
