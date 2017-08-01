@@ -41,7 +41,14 @@ body {
   color: white !important;
   text-shadow: 0 0 1px black;
 }
-
+.flex {
+  display: flex;
+  justify-content: space-between;
+}
+.flex > img {
+  width: 25% !important;
+  align-self: center !important;
+}
 /***************** Typography *******************/
 
 div.english {
@@ -94,6 +101,12 @@ p.larger-text {
 }
 #elsa-pro {
   text-shadow: 0 0 5px black;
+}
+.hide {
+  display: none !important;
+}
+.center {
+  text-align: center !important;
 }
 /***************** END Typography *******************/
 

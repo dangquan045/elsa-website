@@ -64,7 +64,7 @@
 
     </head>
 
-    <body style="">
+    <body style="text-align: center !important;">
 
 
       <!-- Top content -->
@@ -75,9 +75,10 @@
 
 
                 <div class="screen" style="text-align: left !important; margin-top: 100px; box-shadow: 0px 0px 75px rgba(0, 0, 0, .16); padding: 20px; border-radius: 5px;">
-
-                  <img src="{% static '/assets/img/logo_grey_text.png' %}" alt="ELSA" width="30%;">
-
+                  <div class="flex">
+                    <img src="{% static '/assets/img/logos/speakenglishfluently.png' %}" alt="Speak English Fluently" width="30%;">
+                    <img src="{% static '/assets/img/logo_grey_text.png' %}" alt="ELSA" width="30%;">
+                  </div>
                   <!---       English Translation ------------------------------------>
                   <div id="results-message" style="transform: translateY(-5%);">
                     <br>
@@ -85,84 +86,109 @@
                     <br>
                     <h3>Congratulations! You are receiving a special discount from <em>Speak English Fluently</em> for an <strong>ELSA PRO membership</strong></h3>
 
-                    <h3>Please follow these 3 steps below</h3>
-
-                    <h2>1. Choose a membership package</h2>
-                    <table class="table" style="color: black;">
-                        <thead>
-                          <tr>
-                            <th>Membership Type</th>
-                            <th>Your Price</th>
-                            <th>Regular Price</th>
+                    <h2>Choose a membership package</h2>
+                    <table class="table" style="color: black; text-align: center !important;">
+                        <thead style="text-align: center !important;">
+                          <tr >
+                            <th style="text-align: center !important;">Membership Type</th>
+                            <th style="text-align: center !important;">Your Price</th>
+                            <th style="text-align: center !important;">Buy Now!</th>
                           </tr>
                         </thead>
                         <tbody style="font-weight: 700;">
                           <tr style="color: green;">
                             <th scope="row">Lifetime (80%)</th>
-                            <td>$59.99</td>
-                            <td> <strike>$300</strike></td>
+                            <td><strike>$300</strike> $59.99</td>
+                            <td>
+                              <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+                                <input type="hidden" name="cmd" value="_s-xclick">
+                                <input type="hidden" name="hosted_button_id" value="BEGLCZZDB5KN4">
+                                <table class="hide">
+                                <tr><td><input type="hidden" name="on0" value="ELSA Membership">ELSA Membership</td></tr><tr><td><select name="os0">
+                                <option value="Lifetime (80% off)">Lifetime (80% off) $59.99 USD</option>
+                                </select> </td></tr>
+                                </table>
+                                <input type="hidden" name="currency_code" value="USD">
+                                <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_buynowCC_LG.gif" border="0" name="submit" alt="PayPal - The safer, easier way to pay online!">
+                                <img alt="" border="0" src="https://www.paypalobjects.com/en_US/i/scr/pixel.gif" width="1" height="1">
+                              </form>
+                            </td>
                           </tr>
                           <tr style="color: blue;">
                             <th scope="row">1 Year (25% off)</th>
-                            <td>$22.49</td>
-                            <td> <strike>$30</strike></td>
+                            <td><strike>$29.99</strike> $22.49</td>
+                            <td>
+                              <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+                                <input type="hidden" name="cmd" value="_s-xclick">
+                                <input type="hidden" name="hosted_button_id" value="HLHSUXGT8ZHZC">
+                                <table class="hide">
+                                <tr><td><input type="hidden" name="on0" value="ELSA Membership">ELSA Membership</td></tr><tr><td><select name="os0">
+                                <option value="1-year (25% discount)">1-year (25% discount) $22.49 USD</option>
+                                </select> </td></tr>
+                                </table>
+                                <input type="hidden" name="currency_code" value="USD">
+                                <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_buynowCC_LG.gif" border="0" name="submit" alt="PayPal - The safer, easier way to pay online!">
+                                <img alt="" border="0" src="https://www.paypalobjects.com/en_US/i/scr/pixel.gif" width="1" height="1">
+                              </form>
+                            </td>
                           </tr>
                           <tr style="color: orange;">
                             <th scope="row" >6-Month (20% off)</th>
-                            <td>$14.39</td>
-                            <td> <strike>$17.99</strike></td>
+                            <td><strike>$17.99</strike> $14.39</td>
+                            <td>
+                              <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+                              <input type="hidden" name="cmd" value="_s-xclick">
+                              <input type="hidden" name="hosted_button_id" value="YDCARGULJVX7G">
+                              <table class="hide">
+                              <tr><td><input type="hidden" name="on0" value="ELSA Membership">ELSA Membership</td></tr><tr><td><select name="os0">
+                              <option value="6-month (20% off)">6-month (20% off) $14.39 USD</option>
+                              </select> </td></tr>
+                              </table>
+                              <input type="hidden" name="currency_code" value="USD">
+                              <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_buynowCC_LG.gif" border="0" name="submit" alt="PayPal - The safer, easier way to pay online!">
+                              <img alt="" border="0" src="https://www.paypalobjects.com/en_US/i/scr/pixel.gif" width="1" height="1">
+                            </form>
+                            </td>
                           </tr>
                           <tr style="color: red;">
                             <th scope="row" >3-Month (10% off)</th>
-                            <td>$8.09</td>
-                            <td> <strike>$8.99</strike></td>
+                            <td><strike>$8.99</strike> $8.09</td>
+                            <td>
+                              <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+                                <input type="hidden" name="cmd" value="_s-xclick">
+                                <input type="hidden" name="hosted_button_id" value="FSUXCFEGS5MWQ">
+                                <table class="hide">
+                                <tr><td><input type="hidden" name="on0" value="ELSA Membership">ELSA Membership</td></tr><tr><td><select name="os0">
+                                <option value="3-month (10% off)">3-month (10% off) $8.09 USD</option>
+                                </select> </td></tr>
+                                </table>
+                                <input type="hidden" name="currency_code" value="USD">
+                                <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_buynowCC_LG.gif" border="0" name="submit" alt="PayPal - The safer, easier way to pay online!">
+                                <img alt="" border="0" src="https://www.paypalobjects.com/en_US/i/scr/pixel.gif" width="1" height="1">
+                              </form>
+                            </td>
                           </tr>
                         </tbody>
                       </table>
                     <!-- <div class="container"> -->
-                    <h2>2. Pay by Credit Card</h2>
-                    <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
-                        <input type="hidden" name="cmd" value="_s-xclick">
-                        <input type="hidden" name="hosted_button_id" value="BEGLCZZDB5KN4">
-                        <table id="paypal-table" style="color: black; margin-left: 30%;">
-                        <tr><td><input type="hidden" name="on0" value="ELSA Membership">ELSA Membership</td></tr><tr><td><select name="os0">
-                        <option value="Lifetime (80% off)">Lifetime (80% off) $59.99 USD</option>
-                        <option value="1-year (25% off)">1-year (25% off) $22.49 USD</option>
-                        <option value="6-month (20% off)">6-month (20% off) $14.39 USD</option>
-                        <option value="3-month (10% off)">3-month (10% off) $8.09 USD</option>
-                        </select> </td></tr>
-                        </table>
-                        <input type="hidden" name="currency_code" value="USD">
-                        <input type="image" id="paypal-button" style="width: 25%; margin-left: 35%;" src="https://www.paypalobjects.com/en_US/i/btn/btn_buynowCC_LG.gif" border="0" name="submit" alt="PayPal - The safer, easier way to pay online!">
-                        <img alt="" border="0" src="https://www.paypalobjects.com/en_US/i/scr/pixel.gif" width="1" height="1">
-                    </form>
 
                     <p><small>If you can’t send payment via the above method, please email us at <a href="mailto:support@elsanow.io">support@elsanow.io</a> for alternative payment options.</small></p>
-                    <h2>3. Activate your code in ELSA</h2>
+
                     <p>Once you submit your payment, ELSA team will email you <span class="highlight">within 24 hours</span> with an activation code to unlock ELSA PRO!!</p>
                     <p>Look at the benefits of being an ELSA PRO member!</p>
-                    <div class="row" style="margin-left: 5%; text-align: center; font-weight: 700;">
-                      <div class="col-sm-5 col-xs-12 card" style="background: rgb(68, 169, 82);">
-                        <h3 id="elsa-pro" class="white-text"><strong>Elsa PRO</strong></h3>
-                        <p class="benefit-list white-text"><span class="underline">Unlimited</span> Unlocked Lessons</p>
-                        <p class="benefit-list white-text"><span class="underline">Unlimited</span> Access To New Content</p>
-                        <p class="benefit-list white-text"><span class="underline">Unlimited</span> Progress Tracking</p>
-                      </div>
-                      <div class="col-sm-5 col-sm-offset-1 col-xs-12 card" style="background: rgb(68, 169, 82);">
-                        <h3 ><strong>ELSA Free</strong></h3>
-                        <p class="free-list white-text">25 Unlocked Lessons</p>
-                        <p class="free-list white-text"><i class="fa fa-times"></i></p>
-                        <p class="free-list white-text"><i class="fa fa-times"></i></p>
-                      </div>
-                    </div>
+
                     <h3>For any questions or issues with the purchase, please contact us at <a href="mailto:support@elsanow.io">support@elsanow.io</a></h3>
 
                       <!-- </div> -->
 
 
 
-                  </div> <!---   End English Translation ------------------------------------>
-
+                  </div>
+                  <div class="footer" style="text-align: center;">
+                    <a rel="nofollow" href="https://elsaspeak.com/terms">Terms</a>
+                    <span style="color: black;">&</span>
+                    <a rel="nofollow" href="https://elsaspeak.com/privacy">Privacy</a>
+                  </div>
                 </div>
             </div>
 
