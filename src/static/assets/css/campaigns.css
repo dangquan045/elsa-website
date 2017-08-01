@@ -108,6 +108,10 @@ p.larger-text {
 .center {
   text-align: center !important;
 }
+
+.grey {
+  color: grey !important;
+}
 /***************** END Typography *******************/
 
 
