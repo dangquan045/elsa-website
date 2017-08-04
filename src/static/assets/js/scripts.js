@@ -14,7 +14,7 @@ function scroll_to(clicked_link, nav_height) {
 
 jQuery(document).ready(function() {
 
-$('.readmore').readmore({ collapsedHeight: 55 });
+// $('.readmore').readmore({ collapsedHeight: 55 });
 
 	/*
 	    Navigation
