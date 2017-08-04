@@ -8,6 +8,10 @@ from django.shortcuts import render
 from django.conf import settings
 import logging
 
+class YolaCamp(View):
+    def get(self,request):
+        return render(request, 'pages/yola.html')
+
 class Vacc(View):
     def get(self,request):
         return render(request, 'pages/vacc.html')
