@@ -29,17 +29,24 @@ body {
   text-align: center;
   padding: 5px;
   border-radius: 5px;
-  background: rgba(53, 202, 157, 0.76);
+  background: linear-gradient(rgba(253, 174, 97, 0.81), rgba(243, 0, 0, .3));
   font-weight: 700;
 }
+
 .banner > h3 {
   font-size: 2em;
   color: white !important;
 }
-.banner > p {
-  font-size: .5em;
+.banner > h4 {
+  font-size: 1.5em;
   color: white !important;
-  text-shadow: 0 0 1px black;
+  font-weight: 700;
+  padding-top: 0;
+}
+.banner > p {
+  font-size: .75em;
+  color: white !important;
+  /*text-shadow: 0 0 1px black;*/
 }
 .flex {
   display: flex;
@@ -91,6 +98,11 @@ p.larger-text {
 }
 .purple-shadow {
   text-shadow: 0 0 5px #b30ce8;
+}
+.red-shadow {
+  font-weight: 700;
+  color: white !important;
+  text-shadow: 0 0 5px #f5882c !important;
 }
 .underline {
   text-decoration: underline !important;
@@ -182,10 +194,22 @@ p.larger-text {
   .banner {
     font-size: 85% !important;
   }
+  .leo-pic {
+    width: 15% !important;
+  }
 }
 @media (max-width: 410px) {
+  .banner > h3 {
+    font-size: 1.25em;
+  }
+  .banner > h4 {
+    font-size: 1em;
+  }
   .dl-img {
     width: 100% !important;
+  }
+  .leo-pic {
+    width: 15% !important;
   }
 }
 
