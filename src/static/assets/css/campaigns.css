@@ -200,10 +200,10 @@ p.larger-text {
 }
 @media (max-width: 410px) {
   .banner > h3 {
-    font-size: 1.25em;
+    font-size: .95em;
   }
   .banner > h4 {
-    font-size: 1em;
+    font-size: .75em !important;
   }
   .dl-img {
     width: 100% !important;
