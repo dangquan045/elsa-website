@@ -69,6 +69,8 @@ urlpatterns = [
     url(r"^(?i)vacc2017$", views.Vacc.as_view(), name="vacc2017"),
     url(r"^(?i)yolacamp$", views.YolaCamp.as_view(), name="yolacamp"),
     url(r"^(?i)fullstack$", views.FullStack.as_view(), name="fullstack"),
+    url(r"^(?i)kevinkien$", views.KevinKien.as_view(), name="kevinkien"),
+    url(r"^(?i)mysheolivestream$", views.MSLiveStream.as_view(), name="mysheolivestream"),
     url(r"^googlec7e62fe3a5ce64c9.html$", views.GoogleSearch.as_view(), name="googlec7e62fe3a5ce64c9"),
     url(r"^googlec54ae7914c848522$", views.GoogleVerify.as_view(), name="googlec54ae7914c848522"),
 

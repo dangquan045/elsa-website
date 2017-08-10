@@ -8,10 +8,18 @@ from django.shortcuts import render
 from django.conf import settings
 import logging
 
+class KevinKien(View):
+    def get(self, request):
+        return render(request, 'pages/kevinkien.html')
+
+class MSLiveStream(View):
+    def get(self, request):
+        return render(request, 'pages/livestream.html')
+
 class FullStack(View):
     def get(self, request):
         return render(request, 'pages/fullstack.html')
-        
+
 class YolaCamp(View):
     def get(self,request):
         return render(request, 'pages/yola.html')
