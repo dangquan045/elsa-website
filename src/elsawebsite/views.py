@@ -8,6 +8,14 @@ from django.shortcuts import render
 from django.conf import settings
 import logging
 
+class Willielts(View):
+    def get(self, requests):
+        return render(requests, 'pages/willielts.html')
+
+class Aesla(View):
+    def get(self, request):
+        return render(request, 'pages/aesla.html')
+
 class KevinKien(View):
     def get(self, request):
         return render(request, 'pages/kevinkien.html')
