@@ -58,6 +58,7 @@ body {
 }
 /***************** Typography *******************/
 
+
 div.english {
   display: none;
 }
@@ -106,7 +107,7 @@ p.larger-text {
 }
 .underline {
   text-decoration: underline !important;
-  text-shadow: 0 0 5px black;
+  /*text-shadow: 0 0 5px black;*/
 }
 .fa-times {
   color: #A91213 !important;
