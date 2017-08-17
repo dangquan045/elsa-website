@@ -8,6 +8,38 @@ from django.shortcuts import render
 from django.conf import settings
 import logging
 
+class TrangDang(View):
+    def get(self, requests):
+        return render(requests, 'pages/trangdang.html')
+
+class NhiTran(View):
+    def get(self, requests):
+        return render(requests, 'pages/nhitran.html')
+
+class HienHo(View):
+    def get(self, requests):
+        return render(requests, 'pages/hienho.html')
+
+class ThanhLam(View):
+    def get(self, requests):
+        return render(requests, 'pages/thanhlam.html')
+
+class MyNguyen(View):
+    def get(self, requests):
+        return render(requests, 'pages/mynguyen.html')
+
+class ChiNguyen(View):
+    def get(self, requests):
+        return render(requests, 'pages/chinguyen.html')
+
+class HaoTruong(View):
+    def get(self, requests):
+        return render(requests, 'pages/haotruong.html')
+
+class CongBui(View):
+    def get(self, requests):
+        return render(requests, 'pages/congbui.html')
+
 class Willielts(View):
     def get(self, requests):
         return render(requests, 'pages/willielts.html')
