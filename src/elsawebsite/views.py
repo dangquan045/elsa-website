@@ -8,6 +8,14 @@ from django.shortcuts import render
 from django.conf import settings
 import logging
 
+class SSP(View):
+    def get(self, requests):
+        return render(requests, 'pages/speech-scientist.html')
+
+class VP(View):
+    def get(self, requests):
+        return render(requests, 'pages/vp-engineer.html')
+
 class SeniorIOS(View):
     def get(self, requests):
         return render(requests, 'pages/senior-ios.html')
