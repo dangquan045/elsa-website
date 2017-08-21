@@ -81,6 +81,7 @@ urlpatterns = [
     url(r"^(?i)chinguyen$", views.ChiNguyen.as_view(), name="chinguyen"),
     url(r"^(?i)haotruong$", views.HaoTruong.as_view(), name="haotruong"),
     url(r"^(?i)congbui$", views.CongBui.as_view(), name="congbui"),
+    url(r"^(?i)senior-ios$", views.SeniorIOS.as_view(), name="seniorios"),
     url(r"^googlec7e62fe3a5ce64c9.html$", views.GoogleSearch.as_view(), name="googlec7e62fe3a5ce64c9"),
     url(r"^googlec54ae7914c848522$", views.GoogleVerify.as_view(), name="googlec54ae7914c848522"),
 

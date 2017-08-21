@@ -8,6 +8,10 @@ from django.shortcuts import render
 from django.conf import settings
 import logging
 
+class SeniorIOS(View):
+    def get(self, requests):
+        return render(requests, 'pages/senior-ios.html')
+
 class TrangDang(View):
     def get(self, requests):
         return render(requests, 'pages/trangdang.html')
