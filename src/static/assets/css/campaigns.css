@@ -58,6 +58,21 @@ body {
 }
 /***************** Typography *******************/
 
+.green-text {
+  color: #3ba856 !important;
+}
+
+.bigger-text {
+  font-size: 150%;
+}
+
+.highlighted {
+  background-color: yellow !important;
+}
+
+.red {
+  color: red !important;
+}
 
 div.english {
   display: none;
