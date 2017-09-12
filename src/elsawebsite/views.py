@@ -61,7 +61,7 @@ class Huongmysheo(View):
 class IELTS(View):
     def get(self ,request):
         return render(request, 'pages/danHauer_template.html', {
-        "name": "Tự Học IELTS 9.0",
+        "name": "TU HOC IELTS 9.0",
         "discount_code": "TU HOC IELTS",
         "paypal_ID": "RWQ25G2BN2KMN"
         })
