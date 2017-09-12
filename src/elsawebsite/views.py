@@ -227,7 +227,7 @@ class BanCuaHa(View):
 class NoiChuan(View):
     def get(self, request):
         return render(request, 'pages/misslan_template.html', {
-        "name": "Tự Học Nói Chuẩn Giọng Mỹ",
+        "name": "Tu Hoc Noi Chuan Giong My",
         "discount_code": "tu-hoc-noi-chuan-giong-my",
         "paypal_ID": "HPRZE34VWM948"
         })
@@ -243,8 +243,8 @@ class Cindy(View):
 class TuVung(View):
     def get(self, request):
         return render(request, 'pages/misslan_template.html', {
-        "name": "HỌC TỪ VỰNG CỐT LÕI",
-        "discount_code": "HỌC TỪ VỰNG CỐT LÕI ",
+        "name": "Hoc Tu Vung Cot Loi",
+        "discount_code": "Hoc Tu Vung Cot Loi",
         "paypal_ID": "4Q9ENGSZ3C37J"
         })
 
