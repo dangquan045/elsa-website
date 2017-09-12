@@ -8,57 +8,197 @@ from django.shortcuts import render
 from django.conf import settings
 import logging
 
-class OpenM(View):
-    def get(self, requests):
-        return render(requests, 'pages/openm.html')
-        
+# JOBS PAGES
 class SSP(View):
-    def get(self, requests):
-        return render(requests, 'pages/speech-scientist.html')
+    def get(self, request):
+        return render(request, 'pages/speech-scientist.html')
 
 class VP(View):
-    def get(self, requests):
-        return render(requests, 'pages/vp-engineer.html')
+    def get(self, request):
+        return render(request, 'pages/vp-engineer.html')
 
 class SeniorIOS(View):
-    def get(self, requests):
-        return render(requests, 'pages/senior-ios.html')
+    def get(self, request):
+        return render(request, 'pages/senior-ios.html')
+
+class FullStack(View):
+    def get(self, request):
+        return render(request, 'pages/fullstack.html')
+
+# Dan Hauer Templates (with 1-month, no 6-month)
+class DanHauer(View):
+    def get(self, request):
+        return render(request, 'pages/danHauer_template.html', {
+        "name": "Dan Hauer",
+        "discount_code": "DanHauer",
+        "paypal_ID": "QV7Y7JSUVNRXE"
+        })
+
+class Promote(View):
+    def get(self, request):
+        return render(request, 'pages/danHauer_template.html', {
+        "name": "Elsa",
+        "discount_code": "ElsaPromo",
+        "paypal_ID": "NUC8WTSGHGWVQ"
+        })
+
+class HoaVan(View):
+    def get(self, request):
+        return render(request, 'pages/danHauer_template.html', {
+        "name": "Hoa Van",
+        "discount_code": "HoaVan",
+        "paypal_ID": "SMP862YFSNS2L"
+        })
+
+class Huongmysheo(View):
+    def get(self, request):
+        return render(request, 'pages/danHauer_template.html', {
+        "name": "Huong Mysheo",
+        "discount_code": "Huongmysheo",
+        "paypal_ID": "CVZHBBDYYJXLE"
+        })
+
+class IELTS(View):
+    def get(self ,request):
+        return render(request, 'pages/danHauer_template.html', {
+        "name": "Tự Học IELTS 9.0",
+        "discount_code": "TU HOC IELTS",
+        "paypal_ID": "RWQ25G2BN2KMN"
+        })
+
+class CoQuynh(View):
+    def get(self, request):
+        return render(request, 'pages/danHauer_template.html', {
+        "name": "Co Quynh",
+        "discount_code": "CoQuynh",
+        "paypal_ID": "97TABGWZQUYAL"
+        })
+
+class BacDuong(View):
+    def get(self, request):
+        return render(request, 'pages/danHauer_template.html', {
+        "name": "Bac Duong",
+        "discount_code": "BacDuong",
+        "paypal_ID": "3SVULRZV93U7Y"
+        })
+
+class FptDay(View):
+    def get(self, request):
+        return render(request, 'pages/danHauer_template.html', {
+        "name": "Elsa",
+        "discount_code": "FPTDAY",
+        "paypal_ID": "CVZHBBDYYJXLE"
+        })
+
+class TriangleEnglish(View):
+    def get(self, request):
+        return render(request, 'pages/danHauer_template.html', {
+        "name": "Triangle English",
+        "discount_code": "TriangleEnglish",
+        "paypal_ID": "6DRCABR429T5Q"
+        })
+
+class KennyN(View):
+    def get(self ,request):
+        return render(request, 'pages/danHauer_template.html', {
+        "name": "Kenny N",
+        "discount_code": "KennyN",
+        "paypal_ID": "Y5WG6ZJRZA8NN"
+        })
+
+class MoonESL(View):
+    def get(self, request):
+        return render(request, 'pages/danHauer_template.html', {
+        "name": "Moon ESL",
+        "discount_code": "MoonESL",
+        "paypal_ID": "W7Y3RWRER6KNY"
+        })
+
+#different price
+class VanTran(View):
+    def get(self, request):
+        return render(request, 'pages/vantran.html')
+
+#MISS LAN Templates (with 6-month, no 1-month)
+class OpenM(View):
+    def get(self, request):
+        return render(request, 'pages/misslan_template.html', {
+        "name": "OPENM",
+        "discount_code": "OPENM",
+        "paypal_ID": "D8FZJ5KRZ98QG"
+        })
 
 class TrangDang(View):
-    def get(self, requests):
-        return render(requests, 'pages/trangdang.html')
+    def get(self, request):
+        return render(request, 'pages/misslan_template.html', {
+        "name": "Trang Dang",
+        "discount_code": "TrangDang",
+        "paypal_ID": "J2MTG6C49B4YS"
+        })
 
 class NhiTran(View):
-    def get(self, requests):
-        return render(requests, 'pages/nhitran.html')
+    def get(self, request):
+        return render(request, 'pages/misslan_template.html', {
+        "name": "Nhi Tran",
+        "discount_code": "NhiTran",
+        "paypal_ID": "VJV7LUPWJKQSW"
+        })
 
 class HienHo(View):
-    def get(self, requests):
-        return render(requests, 'pages/hienho.html')
+    def get(self, request):
+        return render(request, 'pages/misslan_template.html', {
+        "name": "Hien Ho",
+        "discount_code": "HienHo",
+        "paypal_ID": "D63H7PGX5CWP"
+        })
 
 class ThanhLam(View):
-    def get(self, requests):
-        return render(requests, 'pages/thanhlam.html')
+    def get(self, request):
+        return render(request, 'pages/misslan_template.html', {
+        "name": "Thanh Lam",
+        "discount_code": "ThanhLam",
+        "paypal_ID": "DXPFB6XL6EWF6"
+        })
 
 class MyNguyen(View):
-    def get(self, requests):
-        return render(requests, 'pages/mynguyen.html')
+    def get(self, request):
+        return render(request, 'pages/misslan_template.html', {
+        "name": "My Nguyen",
+        "discount_code": "MyNguyen",
+        "paypal_ID": "BKSPBRXB8YP64"
+        })
 
 class ChiNguyen(View):
-    def get(self, requests):
-        return render(requests, 'pages/chinguyen.html')
+    def get(self, request):
+        return render(request, 'pages/misslan_template.html', {
+        "name": "Chi Nguyen",
+        "discount_code": "ChiNguyen",
+        "paypal_ID": "3RXHYQ6C34KN6"
+        })
 
 class HaoTruong(View):
-    def get(self, requests):
-        return render(requests, 'pages/haotruong.html')
+    def get(self, request):
+        return render(request, 'pages/misslan_template.html', {
+        "name": "Hao Truong",
+        "discount_code": "HaoTruong",
+        "paypal_ID": "D84JRXDE2A7ZS"
+        })
 
 class CongBui(View):
-    def get(self, requests):
-        return render(requests, 'pages/congbui.html')
+    def get(self, request):
+        return render(request, 'pages/misslan_template.html', {
+        "name": "Cong Bui",
+        "discount_code": "CongBui",
+        "paypal_ID": "LFEVTQZQARNTC"
+        })
 
 class Willielts(View):
-    def get(self, requests):
-        return render(requests, 'pages/willielts.html')
+    def get(self, request):
+        return render(request, 'pages/misslan_template.html', {
+        "name": "Will IELTS",
+        "discount_code": "willielts",
+        "paypal_ID": "ZYVJQ3UHRPNFG"
+        })
 
 class Aesla(View):
     def get(self, request):
@@ -66,23 +206,83 @@ class Aesla(View):
 
 class KevinKien(View):
     def get(self, request):
-        return render(request, 'pages/kevinkien.html')
+        return render(request, 'pages/misslan_template.html', {
+        "name": "Kevin Kien",
+        "discount_code": "KevinKien",
+        "paypal_ID": "FGJSKMK6W6YAS"
+        })
 
-class MSLiveStream(View):
-    def get(self, request):
-        return render(request, 'pages/livestream.html')
+class Vacc(View):
+    def get(self,request):
+        return render(request, 'pages/misslan_template.html', {
+        "name": "VACC2017",
+        "discount_code": "VACC2017",
+        "paypal_ID": "3E76VGNZTNMCL"
+        })
 
-class FullStack(View):
+class BanCuaHa(View):
     def get(self, request):
-        return render(request, 'pages/fullstack.html')
+        return render(request, 'pages/bancuaha.html')
+
+class NoiChuan(View):
+    def get(self, request):
+        return render(request, 'pages/misslan_template.html', {
+        "name": "Tự Học Nói Chuẩn Giọng Mỹ",
+        "discount_code": "tu-hoc-noi-chuan-giong-my",
+        "paypal_ID": "HPRZE34VWM948"
+        })
+
+class Cindy(View):
+    def get(self, request):
+        return render(request, 'pages/misslan_template.html', {
+        "name": "Cindy",
+        "discount_code": "Cindy",
+        "paypal_ID": "XYJ45ZATYL3V4"
+        })
+
+class TuVung(View):
+    def get(self, request):
+        return render(request, 'pages/misslan_template.html', {
+        "name": "HỌC TỪ VỰNG CỐT LÕI",
+        "discount_code": "HỌC TỪ VỰNG CỐT LÕI ",
+        "paypal_ID": "4Q9ENGSZ3C37J"
+        })
+
+class SieuToc(View):
+    def get(self, request):
+        return render(request, 'pages/sieutoc.html')
+
+class UCAN(View):
+    def get(self ,request):
+        return render(request, 'pages/misslan_template.html', {
+        "name": "UCAN",
+        "discount_code": "UCAN",
+        "paypal_ID": "XXCUS9J3THRTY"
+        })
+
+class ThaiDinh(View):
+    def get(self, request):
+        return render(request, 'pages/misslan_template.html', {
+        "name": "Thai Dinh",
+        "discount_code": "ThaiDinh",
+        "paypal_ID": "28BBWNRS66HSL"
+        })
+
+class MissLan(View):
+    def get(self ,request):
+        return render(request, 'pages/misslan_template.html', {
+        "name": "Miss Lan",
+        "discount_code": "talk2misslan",
+        "paypal_ID": "WN65U5JL597G2"
+        })
 
 class YolaCamp(View):
     def get(self,request):
         return render(request, 'pages/yola.html')
 
-class Vacc(View):
-    def get(self,request):
-        return render(request, 'pages/vacc.html')
+class MSLiveStream(View):
+    def get(self, request):
+        return render(request, 'pages/livestream.html')
 
 class AmericanAccentCourse(View):
     def get(self, request):
@@ -96,73 +296,17 @@ class GoogleSearch(View):
     def get(self, request):
         return render(request, 'pages/googlec7e62fe3a5ce64c9.html')
 
-class BanCuaHa(View):
-    def get(self, request):
-        return render(request, 'pages/bancuaha.html')
-
 class VnStartUp(View):
     def get(self, request):
         return render(request, 'pages/vn-startup.html')
-
-class NoiChuan(View):
-    def get(self, request):
-        return render(request, 'pages/noiChuan.html')
 
 class ElsaVN(View):
     def get(self, request):
         return render(request, 'pages/vn-index.html')
 
-class Cindy(View):
-    def get(self, request):
-        return render(request, 'pages/cindy.html')
-
-class TuVung(View):
-    def get(self, request):
-        return render(request, 'pages/tuvung.html')
-
-class SieuToc(View):
-    def get(self, request):
-        return render(request, 'pages/sieutoc.html')
-
-class UCAN(View):
-    def get(self ,request):
-        return render(request, 'pages/ucan.html')
-
-class MissLan(View):
-    def get(self ,request):
-        return render(request, 'pages/misslan.html')
-
-class IELTS(View):
-    def get(self ,request):
-        return render(request, 'pages/IELTS.html')
-
-class KennyN(View):
-    def get(self ,request):
-        return render(request, 'pages/KennyN.html')
-
-class MoonESL(View):
-    def get(self, request):
-        return render(request, 'pages/moonESL.html')
-
-class TriangleEnglish(View):
-    def get(self, request):
-        return render(request, 'pages/triangleEnglish.html')
-
-class FptDay(View):
-    def get(self, request):
-        return render(request, 'pages/fptday.html')
-
-class BacDuong(View):
-    def get(self, request):
-        return render(request, 'pages/BacDuong.html')
-
 class DiscountWeek(View):
     def get(self, request):
         return render(request, 'pages/discountweek.html')
-
-class VanTran(View):
-    def get(self, request):
-        return render(request, 'pages/vantran.html')
 
 class Youglish(View):
     def get(self, request):
@@ -179,26 +323,6 @@ class Discount(View):
 class LifetimeDiscount(View):
     def get(self, request):
         return render(request, 'pages/lifetimediscount.html')
-
-class HoaVan(View):
-    def get(self, request):
-        return render(request, 'pages/hoavandiscount.html')
-
-class ThaiDinh(View):
-    def get(self, request):
-        return render(request, 'pages/thaidinh.html')
-
-class DanHauer(View):
-    def get(self, request):
-        return render(request, 'pages/danHauer.html')
-
-class CoQuynh(View):
-    def get(self, request):
-        return render(request, 'pages/coquynh.html')
-
-class Huongmysheo(View):
-    def get(self, request):
-        return render(request, 'pages/huongmysheo.html')
 
 class HolidaySpecial(View):
     def get(self, request):
@@ -224,6 +348,7 @@ class GoogleVerify(View):
     def get(self, request):
         return render(request, 'pages/googlec54ae7914c848522.html')
 
+#END STATIC PAGES
 class Dashboard(View):
 
     def get(self, request):

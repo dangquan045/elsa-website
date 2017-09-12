@@ -58,6 +58,12 @@ body {
   width: 25% !important;
   align-self: center !important;
 }
+
+.box {
+  border: 1px solid rgba(0, 0, 0, .25);
+  border-radius: 5px;
+  padding: 5px;
+}
 /***************** Typography *******************/
 
 .green-text {
@@ -76,12 +82,14 @@ body {
   color: red !important;
 }
 
-div.english {
-  display: none;
+.footnote {
+  color: black !important;
 }
-div.vietnamese {
-  font-family: "Nunito Sans", sans-serif;
+
+.red-text {
+  color: red !important;
 }
+
 
 p, h2 {
   color: black !important;
@@ -93,6 +101,10 @@ p, h2 {
 
 #fine-print {
   font-size: 60%;
+}
+
+a.underline:hover {
+  color: blue !important;
 }
 
 .highlight {
@@ -126,6 +138,24 @@ p.larger-text {
   text-decoration: underline !important;
   /*text-shadow: 0 0 5px black;*/
 }
+
+.translate {
+  /*text-align:center;*/
+  background: rgb(44, 143, 154);
+  box-shadow: 1px 1px 5px rgba(0, 0, 0 ,.25);
+  font-size: 1.5em;
+  /*text-shadow: 0 0 20px rgba(0, 0, 0 , .5);*/
+}
+
+.special-promo {
+  border-radius: 5px;
+  background: #e9bb2d;
+  color: white !important;
+  margin-top: 5%;
+  font-weight: bolder;
+  padding: 5px;
+}
+
 .fa-times {
   color: #A91213 !important;
 }
@@ -201,7 +231,9 @@ p.larger-text {
   #banner {
     width: 100%;
   }
-
+  .special-promo {
+    font-size: 80%;
+  }
   .container {
     width: 100%;
   }
