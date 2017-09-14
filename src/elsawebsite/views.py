@@ -124,7 +124,7 @@ class OnlineFriday(View):
     def get(self, request):
         return render(request, 'pages/threeMemberships_template.html', {
         "name": "Elsa",
-        "discount_code": "OnlineFriday",
+        "discount_code": "ElsaOF2017",
         "paypal_ID": "KFE4BW79CNENY"
         })
 
