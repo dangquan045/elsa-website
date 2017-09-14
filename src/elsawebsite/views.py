@@ -120,6 +120,14 @@ class VanTran(View):
         return render(request, 'pages/vantran.html')
 
 #MISS LAN Templates (with 6-month, no 1-month)
+class OnlineFriday(View):
+    def get(self, request):
+        return render(request, 'pages/threeMemberships_template.html', {
+        "name": "Elsa",
+        "discount_code": "OnlineFriday",
+        "paypal_ID": "KFE4BW79CNENY"
+        })
+
 class OpenM(View):
     def get(self, request):
         return render(request, 'pages/misslan_template.html', {
