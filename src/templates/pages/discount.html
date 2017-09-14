@@ -22,6 +22,7 @@
 				<!-- <link rel="stylesheet" href={% "static /css/form-elements.css"> -->
         <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
         <link rel="stylesheet" href="{% static "assets/css/style.css" %}">
+        <link rel="stylesheet" href="{% static "assets/css/campaigns.css" %}">
         <link rel="stylesheet" href="{% static "assets/css/login.css" %}">
         <link rel="stylesheet" href="{% static "assets/css/media-queries.css" %}">
       	<link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
@@ -100,18 +101,19 @@
                   <div id="results-message" style="transform: translateY(-5%);">
                     <br>
                     <br>
-                    <h3>Congratulations! You are receiving our special 30% discount for a <strong>1-year ELSA PRO membership.</strong></h3>
+                    <h3>Congratulations! You are receiving our special 80% discount for a <strong>1-year ELSA PRO membership.</strong></h3>
 
 
                     <!-- <div class="container"> -->
+
                     <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
                         <input type="hidden" name="cmd" value="_s-xclick">
-                        <input type="hidden" name="hosted_button_id" value="VJ74TCHCKNKRU">
+                        <input type="hidden" name="hosted_button_id" value="2NK3CXYZYS4KC">
                         <input type="image" id="paypal-button" style="width: 40%; margin-left: 30%;" src="https://www.paypalobjects.com/en_US/i/btn/btn_buynowCC_LG.gif" border="0" name="submit" alt="PayPal - The safer, easier way to pay online!">
                         <img alt="" border="0" src="https://www.paypalobjects.com/en_US/i/scr/pixel.gif" width="1" height="1">
                     </form>
-                    <p><small>Once you submit your payment, ELSA team will email you within 24 hours with an activation code to unlock ELSA PRO.</small></p>
-                    <p><small>If you can’t send payment via credit card, please email us at support@elsanow.io for alternative payment options.</small></p>
+                    <p><small>Once you submit your payment, ELSA team will email you within <span class="underline highlighted red-text">24 hours</span> with an activation code to unlock ELSA PRO.</small></p>
+                    <p><small>If you can’t send payment via credit card, please email us at <a href="mailto:support@elsanow.io" class="underline">support@elsanow.io</a> for alternative payment options.</small></p>
                     <br>
                     <p id="fine-print">*This offer expires on <span id="expiredDate">April 24th, 2017</span></p>
                       <!-- </div> -->
