@@ -206,7 +206,7 @@ class Willielts(View):
 class Choimirai(View):
     def get(self, request):
         return render(request, 'pages/englishOnlyTemplate.html', {
-        "name": "Choimirai",
+        "name": "The Choimirai Company",
         "discount_code": "Choimirai",
         "paypal_ID": "TLWRCLWM5NM5L"
         })
