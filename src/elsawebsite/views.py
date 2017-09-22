@@ -8,6 +8,7 @@ from django.shortcuts import render
 from django.conf import settings
 import logging
 
+
 # JOBS PAGES
 class SSP(View):
     def get(self, request):
@@ -119,14 +120,7 @@ class VanTran(View):
     def get(self, request):
         return render(request, 'pages/vantran.html')
 
-#MISS LAN Templates (with 6-month, no 1-month)
-class OnlineFriday(View):
-    def get(self, request):
-        return render(request, 'pages/threeMemberships_template.html', {
-        "name": "Elsa",
-        "discount_code": "ElsaOF2017",
-        "paypal_ID": "KFE4BW79CNENY"
-        })
+#MISS LAN Templates (with 6-month, no 1-month
 
 class OpenM(View):
     def get(self, request):
@@ -208,6 +202,15 @@ class Willielts(View):
         "paypal_ID": "ZYVJQ3UHRPNFG"
         })
 
+# English Templates
+class Choimirai(View):
+    def get(self, request):
+        return render(request, 'pages/englishOnlyTemplate.html', {
+        "name": "Choimirai",
+        "discount_code": "Choimirai",
+        "paypal_ID": "TLWRCLWM5NM5L"
+        })
+
 class Aesla(View):
     def get(self, request):
         return render(request, 'pages/aesla.html')
@@ -282,6 +285,14 @@ class MissLan(View):
         "name": "Miss Lan",
         "discount_code": "talk2misslan",
         "paypal_ID": "WN65U5JL597G2"
+        })
+
+class OnlineFriday(View):
+    def get(self, request):
+        return render(request, 'pages/threeMemberships_template.html', {
+        "name": "Elsa",
+        "discount_code": "ElsaOF2017",
+        "paypal_ID": "KFE4BW79CNENY"
         })
 
 class YolaCamp(View):
