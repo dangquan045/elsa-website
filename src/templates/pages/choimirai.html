@@ -1,0 +1,253 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+
+			<meta charset="UTF-8">
+			<meta name="description" content="ELSA is a mobile application that functions as a personal coach to help English learners around the world	speak English more correctly and confidently">
+			<meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile">
+			<meta name="author" content="ELSA Corporation">
+
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{{ name }} with ELSA!</title>
+
+        <!-- CSS -->
+        <link href="https://fonts.googleapis.com/css?family=Quicksand:300, 400, 700|Source+Sans+Pro|Nunito|Nunito+Sans" rel="stylesheet">
+        <link rel="stylesheet" href="{% static "assets/bootstrap/css/bootstrap.min.css" %}">
+        <link rel="stylesheet" href="{% static "assets/typicons/typicons.min.css" %}">
+        <link rel="stylesheet" href="{% static "assets/css/animate.css" %}">
+        <link rel="stylesheet" href="{% static "assets/css/magnific-popup.css" %}">
+				<!-- <link rel="stylesheet" href={% "static /css/form-elements.css"> -->
+        <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="{% static "assets/css/style.css" %}">
+        <link rel="stylesheet" href="{% static "assets/css/login.css" %}">
+        <link rel="stylesheet" href="{% static "assets/css/campaigns.css" %}">
+        <link rel="stylesheet" href="{% static "assets/css/media-queries.css" %}">
+      	<link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
+
+        <style>
+
+        .footnote {
+          color: black !important;
+        }
+        .red-text {
+          color: red !important;
+        }
+        .green-text {
+          color: #3ba856 !important;
+        }
+        .bigger-text {
+          font-size: 150%;
+        }
+        .highlighted {
+          background-color: yellow !important;
+        }
+        a.underline:hover {
+          color: blue !important;
+        }
+        .red {
+          color: red;
+        }
+        .translate {
+          /*text-align:center;*/
+          background: rgb(44, 143, 154);
+          box-shadow: 1px 1px 5px rgba(0, 0, 0 ,.25);
+          font-size: 1.5em;
+          /*text-shadow: 0 0 20px rgba(0, 0, 0 , .5);*/
+        }
+        .special-promo {
+          border-radius: 5px;
+          background: #e9bb2d;
+          color: white !important;
+          margin-top: 5%;
+          font-weight: bolder;
+          padding: 5px;
+        }
+          div#english {
+            display: none;
+          }
+          div#vietnamese {
+            font-family: "Nunito Sans", sans-serif;
+          }
+          p {
+            color: black;
+          }
+          h2 {
+            color: black !important;
+          }
+          .container {
+            width: 70%;
+          }
+          #fine-print {
+            font-size: 60%;
+          }
+          p {
+            color: black !important;
+          }
+
+          @media (max-width: 720px)
+          {
+            .container {
+              width: 100%;
+            }
+            .special-promo {
+              font-size: 80%;
+            }
+            #paypal-button {
+              width: 50% !important;
+              margin-left: 20% !important;
+            }
+          }
+        </style>
+        <script>
+            (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+                        (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+                    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+            })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+            ga('create', 'UA-64202623-2', 'auto');
+            ga('send', 'pageview');
+        </script>
+        <!-- End Google Analytics -->
+
+        <script>
+            /**
+             * Function that tracks a click on an outbound link in Analytics
+             * This function takes a valid URL string as an argument, and uses that URL string
+             * as the event label. Setting the transport method to 'beacon' lets the hit be sent
+             * using 'navigator.sendBeacon' in browser that support it.
+             */
+            var trackOutboundLink = function(url) {
+                ga('send', 'event', 'outbound', 'click', url, {
+                    'transport': 'beacon',
+                    'hitCallback': function(){document.location = url;}
+                });
+            }
+        </script>
+
+    </head>
+
+    <body style="background: white; color: black; text-align: left !important;">
+
+
+      <!-- Top content -->
+    <div class="top-content">
+        <div class="container">
+          <div class="row">
+            <div class="col-sm-12 text wow fadeInUp">
+                <div class="screen" style="text-align: left !important; margin-top: 100px; box-shadow: 0px 0px 75px rgba(0, 0, 0, .16); padding: 20px; border-radius: 5px;">
+                  <img src="{% static '/assets/img/logo_grey_text.png' %}" alt="ELSA" width="30%;">
+                  <div id="results-message">
+                    <!-- <div class="banner">
+
+                    <h3>
+                        <span class="red-shadow">
+                          Buy Lifetime Membership, get <span class="red-shadow underline">TWO 3-month vouchers for FREE</span> !!
+                        </span>
+
+                    </h3>
+                    <h4 class="red-shadow"> Buy one-year membership, get <span class="red-shadow underline">3-month of PRO for FREE</span> !! </h4>
+                    <p style="color: black !important;">OFFER VALID 08/16 - 09/02</p>
+                    </div> -->
+
+                    <!-- <h2 class="special-promo">&nbsp;&nbsp;SAVE AN EXTRA 30% OFF FROM 06/28-06/30</h2> -->
+                    <h3 style="font-family: Source Sans Pro; color: #ff7373 !important" class="attention">Activation code will be sent within <span class="underline bigger-text">24H</span> (Excludes weekends and holidays)</h3>
+                    <h3>Congratulations! You are receiving a special discount from <strong class="green-text">{{ name }}</strong> for an <strong>ELSA PRO membership</strong></h3>
+                    <h3>Discount Code: <span class="highlighted red underline">{{ discount_code }}</span></h3>
+                    <h3>Please follow these 3 steps below</h3>
+
+                    <h2>1. Choose a membership package</h2>
+                    <table class="table" style="color: black; font-weight: 700;">
+                        <thead>
+                          <tr>
+                            <th>Membership Type</th>
+                            <th>Your Price</th>
+                            <th>Regular Price</th>
+                          </tr>
+                        </thead>
+                        <tbody style="font-weight: 700;">
+                          <tr style="color: green;">
+                            <th scope="row">Lifetime (80%)</th>
+                            <td>$59.99</td>
+                            <td> <strike>$300</strike></td>
+                          </tr>
+                          <tr style="color: blue;">
+                            <th scope="row">1 Year (25% off)</th>
+                            <td>$22.49</td>
+                            <td> <strike>$30</strike></td>
+                          </tr>
+                          <tr style="color: orange;">
+                            <th scope="row" >6-Month (20% off)</th>
+                            <td>$14.39</td>
+                            <td> <strike>$17.99</strike></td>
+                          </tr>
+                          <tr style="color: red;">
+                            <th scope="row" >3-Month (20% off)</th>
+                            <td>$7.19</td>
+                            <td> <strike>$8.99</strike></td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    <!-- <div class="container"> -->
+                    <h2>2. Pay via PayPal</h2>
+                    <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+                        <input type="hidden" name="cmd" value="_s-xclick">
+                        <input type="hidden" name="hosted_button_id" value="TLWRCLWM5NM5L">
+                        <table style="color: black; margin-left: 25%;">
+                        <tr><td><input type="hidden" name="on0" value="ELSA Membership">ELSA Membership</td></tr><tr><td><select name="os0">
+                        	<option value="Lifetime (80% off, VND 1.3 million)">Lifetime (80% off, VND 1.3 million) $59.99 USD</option>
+                        	<option value="1-year (25% off, VND 509K)">1-year (25% off, VND 509K) $22.49 USD</option>
+                        	<option value="6-month (20% off, VND 326K)">6-month (20% off, VND 326K) $14.39 USD</option>
+                        	<option value="3-month (20% off, VND 183K)">3-month (20% off, VND 183K) $7.19 USD</option>
+                        </select> </td></tr>
+                        </table>
+                        <input type="hidden" name="currency_code" value="USD">
+                        <input type="image" id="paypal-button" style="width: 25%; margin-left: 35%;" src="https://www.paypalobjects.com/en_US/i/btn/btn_buynowCC_LG.gif" border="0" name="submit" alt="PayPal - The safer, easier way to pay online!">
+                        <img alt="" border="0" src="https://www.paypalobjects.com/en_US/i/scr/pixel.gif" width="1" height="1">
+                    </form>
+
+                    <p><small>If you can’t send payment via the above method, please email us at <a class="bigger-text underline" href="mailto:support@elsanow.io">support@elsanow.io</a> for alternative payment options.</small></p>
+                    <h2>3. Activate your code in ELSA</h2>
+                    <p>Once you submit your payment, ELSA team will email you within 24 hours with an activation code to unlock ELSA <PRO class=""></PRO></p>
+                    <hr>
+                    <h3>For any questions or issues with the purchase, please contact us at <a href="mailto:support@elsanow.io">support@elsanow.io</a></h3>
+
+                      <!-- </div> -->
+
+
+
+                  </div> <!---   End English Translation ------------------------------------>
+
+                </div>
+            </div>
+
+          </div>
+        </div>
+
+
+    </div><!-- end of top content -->
+
+      <!-- Javascript -->
+      <script src="{% static "assets/js/jquery-1.11.1.min.js" %}"></script>
+      <script src="https://cdn.rawgit.com/nnattawat/flip/master/dist/jquery.flip.min.js"></script>
+      <script src="{% static "assets/bootstrap/js/bootstrap.min.js" %}"></script>
+      <!-- <script src={% "static /js/jquery.backstretch.min.js"></script> -->
+      <script src="{% static "assets/js/wow.min.js" %}"></script>
+      <!--<script src={% "static /js/retina-1.1.0.min.js"></script>-->
+      <script src="{% static "assets/js/jquery.magnific-popup.min.js" %}"></script>
+      <script src="//cdnjs.cloudflare.com/ajax/libs/Readmore.js/2.1.0/readmore.min.js"></script>
+      <script src="{% static "assets/js/scripts.js" %}"></script>
+      <script src="{% static "assets/js/login.js" %}"></script>
+      <script>
+        // $(".translate").click(function(){
+        //   $("#vietnamese").toggle();
+        //   $("#english").toggle();
+        // });
+
+      </script>
+
+    </body>
+
+</html>

@@ -205,10 +205,18 @@ class Willielts(View):
 # English Templates
 class Choimirai(View):
     def get(self, request):
-        return render(request, 'pages/englishOnlyTemplate.html', {
+        return render(request, 'pages/choimirai.html', {
         "name": "The Choimirai Company",
         "discount_code": "Choimirai",
         "paypal_ID": "TLWRCLWM5NM5L"
+        })
+
+class NikPeachey(View):
+    def get(self, request):
+        return render(request, 'pages/english_template.html', {
+        "name": "Nik Peachey",
+        "discount_code": "NikPeachey",
+        "paypal_ID": "ZVLDKAVE3XVMG"
         })
 
 class Aesla(View):
