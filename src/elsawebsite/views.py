@@ -629,7 +629,8 @@ def resetPassword(request):
         headers = {"x-access-token": TOKEN}
         response = requests.get(PASSWORD_RESET_URL, headers=headers)
         logging.debug(response.status_code, response.text)
-        message = json.loads(response.text)['message']
+        # message = json.loads(response.text)['message'] + ""
+        message = "A link was sent to " + email + " to change your password. Please check your email and the Spam folder."
         if response.status_code == 200:
             return render(request, 'pages/login.html', {"error": message})
         else:
