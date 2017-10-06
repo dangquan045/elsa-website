@@ -89,6 +89,9 @@ urlpatterns = [
     url(r"^(?i)onlinefriday$", views.OnlineFriday.as_view(), name="onlinefriday"),
     url(r"^(?i)choimirai$", views.Choimirai.as_view(), name="choimirai"),
     url(r"^(?i)NikPeachey$", views.NikPeachey.as_view(), name="NikPeachey"),
+    url(r"^(?i)vipdeal$", views.VIPDeal.as_view(), name="vipdeal"),
+    url(r"^(?i)specialdeal$", views.SpecialDeal.as_view(), name="specialdeal"),
+    url(r"^(?i)falldeal$", views.FallDeal.as_view(), name="falldeal"),
 
     url(r"^googlec7e62fe3a5ce64c9.html$", views.GoogleSearch.as_view(), name="googlec7e62fe3a5ce64c9"),
     url(r"^googlec54ae7914c848522$", views.GoogleVerify.as_view(), name="googlec54ae7914c848522"),
