@@ -11,6 +11,16 @@ import logging
 
 
 #DISCOUNT CAMPAIGNS
+class VIPDealVN(View):
+    def get(self, request):
+        return render(request, 'pages/holidaySpecialVN_template.html', {
+        'deal_name': "VIP",
+        'discount_code': "CEO_GIFT",
+        'paypal_code': "TDPW86PAW9BJN",
+        'banner_display': 'block !important;',
+        'campaign_img': 'none !important'
+        })
+
 class VIPDeal(View):
     def get(self, request):
         return render(request, 'pages/holidaySpecial_template.html', {
@@ -19,7 +29,7 @@ class VIPDeal(View):
         'congrats_msg': "HAPPY MID-AUTUMN FESTIVAL!",
         'paypal_code': "TDPW86PAW9BJN",
         'offer_valid': "OFFER VALID FOR 48 HOURS",
-        'banner_displa;y': 'block !important;',
+        'banner_display': 'block !important;',
         'campaign_img': 'none !important'
         })
 
