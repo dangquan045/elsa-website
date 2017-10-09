@@ -314,9 +314,14 @@ class TuVung(View):
         "paypal_ID": "4Q9ENGSZ3C37J"
         })
 
+
 class SieuToc(View):
     def get(self, request):
-        return render(request, 'pages/sieutoc.html')
+        return render(request, 'pages/danHauer_template.html', {
+        "name": "Hoc Tieng Anh Sieu Toc",
+        "discount_code": "SieuToc",
+        "paypal_ID": "8H45N3A9PFWFC"
+        })
 
 class UCAN(View):
     def get(self ,request):
