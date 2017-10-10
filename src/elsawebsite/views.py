@@ -26,7 +26,7 @@ class VIPDeal(View):
         return render(request, 'pages/holidaySpecial_template.html', {
         'deal_name': "VIP",
         'discount_code': "CEO_GIFT",
-        # 'congrats_msg': "HAPPY MID-AUTUMN FESTIVAL!",
+        'congrats_msg': "Congratulations!",
         'paypal_code': "TDPW86PAW9BJN",
         'offer_valid': "OFFER VALID FOR 48 HOURS",
         'banner_display': 'block !important;',
