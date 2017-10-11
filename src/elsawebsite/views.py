@@ -16,8 +16,7 @@ class EmailSpecialVN(View):
         'deal_name': "Email Special",
         'discount_code': "FallDeal",
         'paypal_code': "YM27PKCUGT7JQ",
-        'banner_display': 'block !important;',
-        'campaign_img': 'none !important'
+        'banner_display': "none !important;",
         })
 
 class AppSpecialVN(View):
@@ -26,8 +25,7 @@ class AppSpecialVN(View):
         'deal_name': "VIP",
         'discount_code': "FallSpecial",
         'paypal_code': "TDPW86PAW9BJN",
-        'banner_display': 'block !important;',
-        'campaign_img': 'none !important'
+        'banner_display': "none !important;",
         })
 
 class CEOSpecialVN(View):
