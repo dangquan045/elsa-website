@@ -90,6 +90,7 @@ urlpatterns = [
     url(r"^(?i)onlinefriday$", views.OnlineFriday.as_view(), name="onlinefriday"),
     url(r"^(?i)choimirai$", views.Choimirai.as_view(), name="choimirai"),
     url(r"^(?i)NikPeachey$", views.NikPeachey.as_view(), name="NikPeachey"),
+    url(r"^(?i)thaynamtienganh$", views.ThayNam.as_view(), name="thaynamtienganh"),
     url(r"^(?i)ceospecial-en$", views.CEOSpecialEN.as_view(), name="ceospecial-en"),
     url(r"^(?i)emailspecial-en$", views.EmailSpecialEN.as_view(), name="emailspecial-en"),
     url(r"^(?i)appspecial-en$", views.AppSpecialEN.as_view(), name="appspecial-en"),

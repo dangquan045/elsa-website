@@ -136,6 +136,14 @@ class FullStack(View):
         return render(request, 'pages/fullstack.html')
 
 # Dan Hauer Templates (with 1-month, no 6-month)
+class ThayNam(View):
+    def get(self, request):
+        return render(request, 'pages/danHauer_template.html', {
+        "name": "Thay Nam Tieng Anh",
+        "discount_code": "ThayNam",
+        "paypal_ID": "5KF8VQF7JMRMN"
+        })
+
 class DanHauer(View):
     def get(self, request):
         return render(request, 'pages/danHauer_template.html', {
