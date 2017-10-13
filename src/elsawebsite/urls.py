@@ -44,7 +44,7 @@ urlpatterns = [
     url(r"^about$", views.About.as_view(), name="about"),
     url(r"^contact$", views.Contact.as_view(), name="contact"),
     url(r"^huongmysheo$", views.Huongmysheo.as_view(), name="huongmysheo"),
-    url(r"^(?i)holidaySpecial$", views.HolidaySpecial.as_view(), name="holidaySpecial"),
+
     url(r"^(?i)coQuynh$", views.CoQuynh.as_view(), name="coQuynh"),
     url(r"^SamsungVN$", views.SamsungVN.as_view(), name="SamsungVN"),
     url(r"^(?i)EllieTrangNgo$", views.EllieTrangNgo.as_view(), name="EllieTrangNgo"),
@@ -91,6 +91,8 @@ urlpatterns = [
     url(r"^(?i)choimirai$", views.Choimirai.as_view(), name="choimirai"),
     url(r"^(?i)NikPeachey$", views.NikPeachey.as_view(), name="NikPeachey"),
     url(r"^(?i)thaynamtienganh$", views.ThayNam.as_view(), name="thaynamtienganh"),
+	url(r"^(?i)holidaySpecial$", views.HolidaySpecial.as_view(), name="holidaySpecial"),
+	url(r"^(?i)holidaySpecial-vn$", views.HolidaySpecialVN.as_view(), name="holidaySpecial-vn"),
     url(r"^(?i)ceospecial-en$", views.CEOSpecialEN.as_view(), name="ceospecial-en"),
     url(r"^(?i)emailspecial-en$", views.EmailSpecialEN.as_view(), name="emailspecial-en"),
     url(r"^(?i)appspecial-en$", views.AppSpecialEN.as_view(), name="appspecial-en"),

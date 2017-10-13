@@ -10,6 +10,28 @@ import logging
 
 
 #DISCOUNT CAMPAIGNS
+class HolidaySpecial(View):
+    def get(self, request):
+        return render(request, 'pages/holidaySpecial_template.html', {
+        'deal_name': "Holiday Special",
+        'discount_code': "FallDeal",
+        'congrats_msg': "Congratulations!",
+        'paypal_code': "HQA9JXFUHWVHY",
+        'offer_valid': "OFFER VALID FOR 48 HOURS",
+        'banner_display': 'block !important;',
+        'campaign_img': 'none !important'
+        })
+
+class HolidaySpecialVN(View):
+    def get(self, request):
+        return render(request, 'pages/holidaySpecialVN_template.html', {
+        'deal_name': "Holiday Special",
+        'discount_code': "HappyFall",
+        'paypal_code': "HQA9JXFUHWVHY",
+        'banner_display': 'block !important;',
+        'campaign_img': 'none !important'
+        })
+
 class EmailSpecialVN(View):
     def get(self, request):
         return render(request, 'pages/holidaySpecialVN_template.html', {
@@ -473,10 +495,6 @@ class Discount(View):
 class LifetimeDiscount(View):
     def get(self, request):
         return render(request, 'pages/lifetimediscount.html')
-
-class HolidaySpecial(View):
-    def get(self, request):
-        return render(request, 'pages/holidaySpecial.html')
 
 class SamsungVN(View):
     def get(self, request):
