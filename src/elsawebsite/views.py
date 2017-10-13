@@ -7,29 +7,29 @@ from django.views import View
 from django.shortcuts import render
 from django.conf import settings
 import logging
-import geoip2.database
+# import geoip2.database
 
 
-reader = geoip2.database.Reader(settings.GEOLITEDB_PATH)
-
-def _getIP(request):
-	ip = request.META['REMOTE_ADDR']
-	response = reader.country('ip')
-	return(response.country.iso_code)
+# reader = geoip2.database.Reader(settings.GEOLITEDB_PATH)
+#
+# def _getIP(request):
+# 	ip = request.META['REMOTE_ADDR']
+# 	response = reader.country('ip')
+# 	return(response.country.iso_code)
 
 #DISCOUNT CAMPAIGNS
 class HolidaySpecial(View):
 	def get(self, request):
-		country = _getIP(request)
-		if(country == 'VN'):
-			return render(request, 'pages/holidaySpecialVN_template.html', {
-			'deal_name': "Holiday Special",
-			'discount_code': "HappyFall",
-			'paypal_code': "HQA9JXFUHWVHY",
-			'banner_display': 'block !important;',
-			'campaign_img': 'none !important'
-			})
-		else:
+		# country = _getIP(request)
+		# if(country == 'VN'):
+		# 	return render(request, 'pages/holidaySpecialVN_template.html', {
+		# 	'deal_name': "Holiday Special",
+		# 	'discount_code': "HappyFall",
+		# 	'paypal_code': "HQA9JXFUHWVHY",
+		# 	'banner_display': 'block !important;',
+		# 	'campaign_img': 'none !important'
+		# 	})
+		# else:
 			return render(request, 'pages/holidaySpecial_template.html', {
 			'deal_name': "Holiday Special",
 			'discount_code': "FallDeal",
