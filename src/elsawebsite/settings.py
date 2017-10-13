@@ -25,7 +25,7 @@ SECRET_KEY = "()apl+4ns#rl(2jj88aozwaqi701-fz4y2s6$lqfyjvouk6t48"
 # SECURITY WARNING: don"t run with debug turned on in production!
 DEBUG = os.environ.get("ELSA_STAGE", "development") == "development"
 
-
+GEOLITEDB_PATH = os.path.join(BASE_DIR, "GeoLite2-Country.mmdb")
 
 ALLOWED_HOSTS = []
 # GOOGLE RECAPTCHA KEYS
@@ -53,43 +53,43 @@ DEVELOPMENT_TOKEN = "development-token"
 # Application definition
 
 INSTALLED_APPS = [
-    # "django.contrib.admin",
-    # "django.contrib.auth",
-    # "django.contrib.contenttypes",
-    # "django.contrib.sessions",
-    # "django.contrib.messages",
-    "django.contrib.staticfiles",
+	# "django.contrib.admin",
+	# "django.contrib.auth",
+	# "django.contrib.contenttypes",
+	# "django.contrib.sessions",
+	# "django.contrib.messages",
+	"django.contrib.staticfiles",
 ]
 
 MIDDLEWARE_CLASSES = [
-    # "django.middleware.security.SecurityMiddleware",
-    # "django.contrib.sessions.middleware.SessionMiddleware",
-    # "django.middleware.common.CommonMiddleware",
-    # "django.middleware.csrf.CsrfViewMiddleware",
-    # "django.contrib.auth.middleware.AuthenticationMiddleware",
-    # "django.contrib.auth.middleware.SessionAuthenticationMiddleware",
-    # "django.contrib.messages.middleware.MessageMiddleware",
-    # "django.middleware.clickjacking.XFrameOptionsMiddleware",
+	# "django.middleware.security.SecurityMiddleware",
+	# "django.contrib.sessions.middleware.SessionMiddleware",
+	# "django.middleware.common.CommonMiddleware",
+	# "django.middleware.csrf.CsrfViewMiddleware",
+	# "django.contrib.auth.middleware.AuthenticationMiddleware",
+	# "django.contrib.auth.middleware.SessionAuthenticationMiddleware",
+	# "django.contrib.messages.middleware.MessageMiddleware",
+	# "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
 ROOT_URLCONF = "elsawebsite.urls"
 
 TEMPLATES = [
-    {
-        "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [
-            os.path.join(os.path.abspath(os.path.dirname(__file__)), "../templates")
-        ],
-        "APP_DIRS": True,
-        "OPTIONS": {
-            "context_processors": [
-                "django.template.context_processors.debug",
-                "django.template.context_processors.request",
-                # "django.contrib.auth.context_processors.auth",
-                # "django.contrib.messages.context_processors.messages",
-            ],
-        },
-    },
+	{
+		"BACKEND": "django.template.backends.django.DjangoTemplates",
+		"DIRS": [
+			os.path.join(os.path.abspath(os.path.dirname(__file__)), "../templates")
+		],
+		"APP_DIRS": True,
+		"OPTIONS": {
+			"context_processors": [
+				"django.template.context_processors.debug",
+				"django.template.context_processors.request",
+				# "django.contrib.auth.context_processors.auth",
+				# "django.contrib.messages.context_processors.messages",
+			],
+		},
+	},
 ]
 
 WSGI_APPLICATION = "elsawebsite.wsgi.application"
@@ -99,10 +99,10 @@ WSGI_APPLICATION = "elsawebsite.wsgi.application"
 # https://docs.djangoproject.com/en/1.9/ref/settings/#databases
 
 DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": os.path.join(BASE_DIR, "db.sqlite3"),
-    }
+	"default": {
+		"ENGINE": "django.db.backends.sqlite3",
+		"NAME": os.path.join(BASE_DIR, "db.sqlite3"),
+	}
 }
 
 
@@ -110,18 +110,18 @@ DATABASES = {
 # https://docs.djangoproject.com/en/1.9/ref/settings/#auth-password-validators
 
 AUTH_PASSWORD_VALIDATORS = [
-    {
-        "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",
-    },
-    {
-        "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator",
-    },
-    {
-        "NAME": "django.contrib.auth.password_validation.CommonPasswordValidator",
-    },
-    {
-        "NAME": "django.contrib.auth.password_validation.NumericPasswordValidator",
-    },
+	{
+		"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",
+	},
+	{
+		"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator",
+	},
+	{
+		"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator",
+	},
+	{
+		"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator",
+	},
 ]
 
 
@@ -144,5 +144,5 @@ USE_TZ = False
 
 STATIC_URL = "/static/" if DEBUG else "/"
 STATICFILES_DIRS = [
-    os.path.join(BASE_DIR, "static"),
+	os.path.join(BASE_DIR, "static"),
 ]

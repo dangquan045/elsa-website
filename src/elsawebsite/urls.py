@@ -18,12 +18,16 @@ from django.conf.urls import url
 from elsawebsite import views
 from django.shortcuts import redirect
 from django.views.generic.base import RedirectView
+# from django.contrib.gis.geoip2 import GeoIP2
+
+# check IP Address
+# g = GeoIP2()
+# g.country
 
 urlpatterns = [
     # url(r'^admin/', admin.site.urls),
-    url(r"^$", lambda _: redirect("/home")),
-    # url(r"^media$", views.MediaView.as_view(), name="careers"),
-    # url(r"^careers$", views.CareersView.as_view(), name="careers"),
+	# elsa website pages
+	url(r"^$", lambda _: redirect("/home")),
     url(r"^terms$", views.TermsView.as_view(), name="terms"),
     url(r"^privacy$", views.PrivacyView.as_view(), name="privacy"),
     url(r"^login$", views.LoginView.as_view(), name="login"),
@@ -34,17 +38,14 @@ urlpatterns = [
     url(r"^sitemap.xml$", views.sitemap, name="sitemap"),
     url(r"^unsubscribe$", views.unsubscribe, name="unsubscribe"),
     url(r"^dashboard$", views.Dashboard.as_view(), name="dashboard"),
-    url(r"^student$", views.Student.as_view(), name="student"),
-    url(r"^discount$", views.Discount.as_view(), name="discount"),
-    url(r"^youglish$", views.Youglish.as_view(), name="youglish"),
-    url(r"^lifetimediscount$", views.LifetimeDiscount.as_view(), name="lifetimediscount"),
+
+	# Influencers
     url(r"^hoavan$", views.HoaVan.as_view(), name="hoavan"),
     url(r"^thaidinh$", views.ThaiDinh.as_view(), name="thaidinh"),
     url(r"^danhauer$", views.DanHauer.as_view(), name="danhauer"),
     url(r"^about$", views.About.as_view(), name="about"),
     url(r"^contact$", views.Contact.as_view(), name="contact"),
     url(r"^huongmysheo$", views.Huongmysheo.as_view(), name="huongmysheo"),
-
     url(r"^(?i)coQuynh$", views.CoQuynh.as_view(), name="coQuynh"),
     url(r"^SamsungVN$", views.SamsungVN.as_view(), name="SamsungVN"),
     url(r"^(?i)EllieTrangNgo$", views.EllieTrangNgo.as_view(), name="EllieTrangNgo"),
@@ -86,27 +87,38 @@ urlpatterns = [
     url(r"^(?i)vp$", views.VP.as_view(), name="vp"),
     url(r"^(?i)ssp$", views.SSP.as_view(), name="ssp"),
     url(r"^(?i)openm$", views.OpenM.as_view(), name="openm"),
-    url(r"^(?i)promote$", views.Promote.as_view(), name="promote"),
     url(r"^(?i)onlinefriday$", views.OnlineFriday.as_view(), name="onlinefriday"),
     url(r"^(?i)choimirai$", views.Choimirai.as_view(), name="choimirai"),
     url(r"^(?i)NikPeachey$", views.NikPeachey.as_view(), name="NikPeachey"),
     url(r"^(?i)thaynamtienganh$", views.ThayNam.as_view(), name="thaynamtienganh"),
+
+	# English holiday promos
 	url(r"^(?i)holidaySpecial$", views.HolidaySpecial.as_view(), name="holidaySpecial"),
-	url(r"^(?i)holidaySpecial-vn$", views.HolidaySpecialVN.as_view(), name="holidaySpecial-vn"),
+	url(r"^(?i)fbspecial-en$", views.FacebookEN.as_view(), name="fbspecial-en"),
     url(r"^(?i)ceospecial-en$", views.CEOSpecialEN.as_view(), name="ceospecial-en"),
     url(r"^(?i)emailspecial-en$", views.EmailSpecialEN.as_view(), name="emailspecial-en"),
     url(r"^(?i)appspecial-en$", views.AppSpecialEN.as_view(), name="appspecial-en"),
     url(r"^(?i)day7special-en$", views.Day7SpecialEN.as_view(), name="day7special-en"),
+	url(r"^(?i)student$", views.Student.as_view(), name="student"),
+	url(r"^(?i)discount$", views.Discount.as_view(), name="discount"),
+	url(r"^lifetimediscount$", views.LifetimeDiscount.as_view(), name="lifetimediscount"),
+	url(r"^(?i)elsapromote$", views.Promote.as_view(), name="promote"),
+
+	# VN holiday promos
+	url(r"^(?i)holidaySpecial-vn$", views.HolidaySpecialVN.as_view(), name="holidaySpecial-vn"),
     url(r"^(?i)day7special-vn$", views.Day7SpecialVN.as_view(), name="day7special-vn"),
     url(r"^(?i)ceospecial-vn$", views.CEOSpecialVN.as_view(), name="ceospecial-vn"),
-    url(r"^(?i)fbspecial-en$", views.FacebookEN.as_view(), name="fbspecial-en"),
     url(r"^(?i)fbspecial-vn$", views.FacebookVN.as_view(), name="fbspecial-vn"),
     url(r"^(?i)appspecial-vn$", views.AppSpecialVN.as_view(), name="appspecial-vn"),
     url(r"^(?i)emailspecial-vn$", views.EmailSpecialVN.as_view(), name="emailspecial-vn"),
     url(r"^(?i)vipdeal-vn$", RedirectView.as_view(pattern_name='ceospecial-vn', permanent=True)),
+
+	# Old links (redirected)
     url(r"^(?i)vipdeal$", RedirectView.as_view(pattern_name='ceospecial-en', permanent=True)),
     url(r"^(?i)specialdeal$", RedirectView.as_view(pattern_name='appspecial-en', permanent=True)),
     url(r"^(?i)falldeal$", RedirectView.as_view(pattern_name='emailspecial-en', permanent=True)),
+
+	# google verification
     url(r"^googlec7e62fe3a5ce64c9.html$", views.GoogleSearch.as_view(), name="googlec7e62fe3a5ce64c9"),
     url(r"^googlec54ae7914c848522$", views.GoogleVerify.as_view(), name="googlec54ae7914c848522"),
 
