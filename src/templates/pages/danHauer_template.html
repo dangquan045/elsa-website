@@ -2,408 +2,407 @@
 <!DOCTYPE html>
 <html lang="en">
 
-    <head>
+	<head>
 
 			<meta charset="UTF-8">
 			<meta name="description" content="ELSA is a mobile application that functions as a personal coach to help English learners around the world	speak English more correctly and confidently">
 			<meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile">
 			<meta name="author" content="ELSA Corporation">
 
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>{{ name }} with ELSA!</title>
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>{{ name }} with ELSA!</title>
 
-        <!-- CSS -->
-        <link href="https://fonts.googleapis.com/css?family=Quicksand:300, 400, 700|Source+Sans+Pro|Nunito|Nunito+Sans" rel="stylesheet">
-        <link rel="stylesheet" href="{% static "assets/bootstrap/css/bootstrap.min.css" %}">
-        <link rel="stylesheet" href="{% static "assets/typicons/typicons.min.css" %}">
-        <link rel="stylesheet" href="{% static "assets/css/animate.css" %}">
-        <link rel="stylesheet" href="{% static "assets/css/magnific-popup.css" %}">
+		<!-- CSS -->
+		<link href="https://fonts.googleapis.com/css?family=Quicksand:300, 400, 700|Source+Sans+Pro|Nunito|Nunito+Sans" rel="stylesheet">
+		<link rel="stylesheet" href="{% static "assets/bootstrap/css/bootstrap.min.css" %}">
+		<link rel="stylesheet" href="{% static "assets/typicons/typicons.min.css" %}">
+		<link rel="stylesheet" href="{% static "assets/css/animate.css" %}">
+		<link rel="stylesheet" href="{% static "assets/css/magnific-popup.css" %}">
 				<!-- <link rel="stylesheet" href={% "static /css/form-elements.css"> -->
-        <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
-        <link rel="stylesheet" href="{% static "assets/css/style.css" %}">
-        <link rel="stylesheet" href="{% static "assets/css/login.css" %}">
-        <link rel="stylesheet" href="{% static "assets/css/campaigns.css" %}">
-        <link rel="stylesheet" href="{% static "assets/css/media-queries.css" %}">
-      	<link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
+		<link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
+		<link rel="stylesheet" href="{% static "assets/css/style.css" %}">
+		<link rel="stylesheet" href="{% static "assets/css/login.css" %}">
+		<link rel="stylesheet" href="{% static "assets/css/campaigns.css" %}">
+		<link rel="stylesheet" href="{% static "assets/css/media-queries.css" %}">
+		  <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
 
-        <style>
+		<style>
 
-        .footnote {
-          color: black !important;
-        }
-        .red-text {
-          color: red !important;
-        }
-        .green-text {
-          color: #3ba856 !important;
-        }
-        .bigger-text {
-          font-size: 150%;
-        }
-        .highlighted {
-          background-color: yellow !important;
-        }
-        a.underline:hover {
-          color: blue !important;
-        }
-        .red {
-          color: red;
-        }
-        .translate {
-          /*text-align:center;*/
-          background: rgb(44, 143, 154);
-          box-shadow: 1px 1px 5px rgba(0, 0, 0 ,.25);
-          font-size: 1.5em;
-          /*text-shadow: 0 0 20px rgba(0, 0, 0 , .5);*/
-        }
-        .special-promo {
-          border-radius: 5px;
-          background: #e9bb2d;
-          color: white !important;
-          margin-top: 5%;
-          font-weight: bolder;
-          padding: 5px;
-        }
-          div#english {
-            display: none;
-          }
-          div#vietnamese {
-            font-family: "Nunito Sans", sans-serif;
-          }
-          p {
-            color: black;
-          }
-          h2 {
-            color: black !important;
-          }
-          .container {
-            width: 70%;
-          }
-          #fine-print {
-            font-size: 60%;
-          }
-          p {
-            color: black !important;
-          }
+		.footnote {
+		  color: black !important;
+		}
+		.red-text {
+		  color: red !important;
+		}
+		.green-text {
+		  color: #3ba856 !important;
+		}
+		.bigger-text {
+		  font-size: 150%;
+		}
+		.highlighted {
+		  background-color: yellow !important;
+		}
+		a.underline:hover {
+		  color: blue !important;
+		}
+		.red {
+		  color: red;
+		}
+		.translate {
+		  /*text-align:center;*/
+		  background: rgb(44, 143, 154);
+		  box-shadow: 1px 1px 5px rgba(0, 0, 0 ,.25);
+		  font-size: 1.5em;
+		  /*text-shadow: 0 0 20px rgba(0, 0, 0 , .5);*/
+		}
+		.special-promo {
+		  border-radius: 5px;
+		  background: #e9bb2d;
+		  color: white !important;
+		  margin-top: 5%;
+		  font-weight: bolder;
+		  padding: 5px;
+		}
+		  div#english {
+			display: none;
+		  }
+		  div#vietnamese {
+			font-family: "Nunito Sans", sans-serif;
+		  }
+		  p {
+			color: black;
+		  }
+		  h2 {
+			color: black !important;
+		  }
+		  .container {
+			width: 70%;
+		  }
+		  #fine-print {
+			font-size: 60%;
+		  }
+		  p {
+			color: black !important;
+		  }
 
-          @media (max-width: 720px)
-          {
-            .container {
-              width: 100%;
-            }
-            .special-promo {
-              font-size: 80%;
-            }
-            #paypal-button {
-              width: 50% !important;
-              margin-left: 20% !important;
-            }
-          }
-        </style>
-        <script>
-            (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-                        (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-                    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-            })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+		  @media (max-width: 720px)
+		  {
+			.container {
+			  width: 100%;
+			}
+			.special-promo {
+			  font-size: 80%;
+			}
+			#paypal-button {
+			  width: 50% !important;
+			  margin-left: 20% !important;
+			}
+		  }
+		</style>
+		<script>
+			(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+						(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+					m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+			})(window,document,'script','//www.google-analytics.com/analytics.js','ga');
 
-            ga('create', 'UA-64202623-2', 'auto');
-            ga('send', 'pageview');
-        </script>
-        <!-- End Google Analytics -->
+			ga('create', 'UA-64202623-2', 'auto');
+			ga('send', 'pageview');
+		</script>
+		<!-- End Google Analytics -->
 
-        <script>
-            /**
-             * Function that tracks a click on an outbound link in Analytics
-             * This function takes a valid URL string as an argument, and uses that URL string
-             * as the event label. Setting the transport method to 'beacon' lets the hit be sent
-             * using 'navigator.sendBeacon' in browser that support it.
-             */
-            var trackOutboundLink = function(url) {
-                ga('send', 'event', 'outbound', 'click', url, {
-                    'transport': 'beacon',
-                    'hitCallback': function(){document.location = url;}
-                });
-            }
-        </script>
+		<script>
+			/**
+			 * Function that tracks a click on an outbound link in Analytics
+			 * This function takes a valid URL string as an argument, and uses that URL string
+			 * as the event label. Setting the transport method to 'beacon' lets the hit be sent
+			 * using 'navigator.sendBeacon' in browser that support it.
+			 */
+			var trackOutboundLink = function(url) {
+				ga('send', 'event', 'outbound', 'click', url, {
+					'transport': 'beacon',
+					'hitCallback': function(){document.location = url;}
+				});
+			}
+		</script>
 
-    </head>
+	</head>
 
-    <body style="background: white; color: black; text-align: left !important;">
-
-
-      <!-- Top content -->
-    <div class="top-content">
-        <div class="container">
-          <div class="row">
-            <div class="col-sm-12 text wow fadeInUp">
+	<body style="background: white; color: black; text-align: left !important;">
 
 
-                <div class="screen" style="text-align: left !important; margin-top: 100px; box-shadow: 0px 0px 75px rgba(0, 0, 0, .16); padding: 20px; border-radius: 5px;">
-                  <div style="margin-bottom: 25px; display: flex; justify-content: space-between;">
-                    <button class="translate btn">Translate</button>
-                  </div>
+	  <!-- Top content -->
+	<div class="top-content">
+		<div class="container">
+		  <div class="row">
+			<div class="col-sm-12 text wow fadeInUp">
 
-                  <img src="{% static '/assets/img/logo_grey_text.png' %}" alt="ELSA" width="30%;">
 
-                  <div id="vietnamese">
-                  <h3 style="font-family: Source Sans Pro; color: #ff7373 !important" class="attention">MÃ CODE KÍCH HOẠT SẼ ĐƯỢC GỬI TRONG VÒNG <span class="underline bigger-text">24H</span> (KHÔNG TÍNH LỄ VÀ CUỐI TUẦN)</h3>
-                  <!---       Vietnamese Translation ------------------------------------>
-                  <div id="results-message">
-                    <!-- <div class="banner">
+				<div class="screen" style="text-align: left !important; margin-top: 100px; box-shadow: 0px 0px 75px rgba(0, 0, 0, .16); padding: 20px; border-radius: 5px;">
+				  <div style="margin-bottom: 25px; display: flex; justify-content: space-between;">
+					<button class="translate btn">Translate</button>
+				  </div>
 
-                    <h3>
+				  <img src="{% static '/assets/img/logo_grey_text.png' %}" alt="ELSA" width="30%;">
 
-                        <span class="red-shadow">
-                          Mua 1 thành viên trọn đời, nhận được <span class="red-shadow underline">2 mã 3 tháng miễn phí</span> !!
-                        </span>
+				  <div id="vietnamese">
+				  <h3 style="font-family: Source Sans Pro; color: #ff7373 !important" class="attention">MÃ CODE KÍCH HOẠT SẼ ĐƯỢC GỬI TRONG VÒNG <span class="underline bigger-text">24H</span> (KHÔNG TÍNH LỄ VÀ CUỐI TUẦN)</h3>
+				  <!---       Vietnamese Translation ------------------------------------>
+				  <div id="results-message">
+					  <div class="banner" style="display: {{ banner_display }}">
+						<h3>
+							<span class="red-shadow">
+							  SIÊU GIẢM GIÁ! MUA 1 TẶNG 1!
+							</span>
+						</h3>
+						<!-- <h4 class="red-shadow">Limited time only!</h4> -->
 
-                    </h3>
-                    <h4 class="red-shadow"> Mua thành viên 1 năm và nhận <span class="red-shadow underline">1 mã 3 tháng miễn phí</span> !! </h4>
-                    <p style="color: black !important;">KHUYẾN MÃI TỪ 16/08 - 02/09</p>
-                    </div> -->
+					  </div>
+				  </div>
+					  <p style="color: #fe8426 !important; text-align: center;"><strong>KHUYẾN MÃI CHỈ GIỚI HẠN TỪ {{ offer_valid}}</strong></p>
 
-                    <!-- <h2 class="special-promo"> &nbsp; ĐẶC BIỆT GIẢM GIÁ THÊM 30% TỪ 06/28 ĐẾN 06/30</h2> -->
-                    <h3>Xin chúc mừng! Bạn đã nhận được Mã giảm giá đặc biệt từ <strong>{{ name }}</strong> để trở thành thành viên của <strong>ELSA PRO </strong>.
+					<!-- <h2 class="special-promo"> &nbsp; ĐẶC BIỆT GIẢM GIÁ THÊM 30% TỪ 06/28 ĐẾN 06/30</h2> -->
+					<h3>Xin chúc mừng!<span style="display: {{vn_congrats_message}}"> Nhân dịp ngày <span class="purple-text">Phụ Nữ Việt Nam</span>, </span> Bạn đã nhận được Mã giảm giá đặc biệt từ <strong>{{ name }}</strong> để trở thành thành viên của <strong>ELSA PRO </strong>.
 </h3>
-                    <h3>Mã giảm giá của bạn là : <strong class="underline red highlighted">{{ discount_code }}</strong></h3>
-                    <h3>Để sử dụng Mã giảm giá, hãy làm theo 3 bước sau: </h3>
+					<h3>Mã giảm giá của bạn là : <strong class="underline red highlighted">{{ discount_code }}</strong></h3>
+					<h3>Để sử dụng Mã giảm giá, hãy làm theo 3 bước sau: </h3>
 
-                    <h2>1. Chọn gói thành viên</h2>
-                    <table class="table" style="color: black;">
-                        <thead>
-                          <tr>
-                            <th>Loại thành viên</th>
-                            <th>Giá ưu đãi</th>
-                            <th>Giá thường</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          <tr style="color: green;">
-                            <th scope="row">Trọn đời (tiết kiệm 80%)</th>
-                            <td>VND 1,365,000</td>
-                            <td> <strike>VND 6,890,000</strike></td>
-                          </tr>
-                          <tr style="color: blue;">
-                            <th scope="row">1 Năm (tiết kiệm 25%)</th>
-                            <td>VND 509,000</td>
-                            <td> <strike>VND 689,000</strike></td>
-                          </tr>
-                          <tr style="color: orange;">
-                            <th scope="row" >3 Tháng (tiết kiệm 20%)</th>
-                            <td>VND 162,000</td>
-                            <td> <strike>VND 204,000</strike></td>
-                          </tr>
-                          <tr style="color: red;">
-                            <th scope="row" >1 Tháng (tiết kiệm 10%)</th>
-                            <td>VND 81,000</td>
-                            <td> <strike>VND 90,000</strike></td>
-                          </tr>
-                        </tbody>
+					<h2>1. Chọn gói thành viên</h2>
+					<table class="table" style="color: black;">
+						<thead>
+						  <tr>
+							<th>Loại thành viên</th>
+							<th>Giá ưu đãi</th>
+							<th>Giá thường</th>
+						  </tr>
+						</thead>
+						<tbody>
+						  <tr style="color: green;">
+							<th scope="row">Trọn đời (tiết kiệm 80%)</th>
+							<td>VND 1,365,000</td>
+							<td> <strike>VND 6,890,000</strike></td>
+						  </tr>
+						  <tr style="color: blue;">
+							<th scope="row">1 Năm (tiết kiệm 25%)</th>
+							<td>VND 509,000</td>
+							<td> <strike>VND 689,000</strike></td>
+						  </tr>
+						  <tr style="color: orange;">
+							<th scope="row" >3 Tháng (tiết kiệm 20%)</th>
+							<td>VND 162,000</td>
+							<td> <strike>VND 204,000</strike></td>
+						  </tr>
+						  <tr style="color: red;">
+							<th scope="row" >1 Tháng (tiết kiệm 10%)</th>
+							<td>VND 81,000</td>
+							<td> <strike>VND 90,000</strike></td>
+						  </tr>
+						</tbody>
 
-                      </table>
-                    <div class="box">
-                    <p class="red-text">Ghi chú:</p>
-                      <small>
-                        <ul class="footnote">
-                          <li>ELSA không cung cấp gói Trọn đời đại trà mà chỉ thông qua một số giáo viên. Vì vậy, bạn  không thể tìm thấy gói đại trà trên app.</li>
-                          <li>Nếu muốn hưởng ưu đãi hãy làm theo hướng dẫn phía dưới.
-                             Thanh toán trực tiếp từ app sẽ không nhận được ưu đãi.</li>
-                        </ul>
-                      </small>
-                    </div>
+					  </table>
+					<div class="box">
+					<p class="red-text">Ghi chú:</p>
+					  <small>
+						<ul class="footnote">
+						  <li>ELSA không cung cấp gói Trọn đời đại trà mà chỉ thông qua một số giáo viên. Vì vậy, bạn  không thể tìm thấy gói đại trà trên app.</li>
+						  <li>Nếu muốn hưởng ưu đãi hãy làm theo hướng dẫn phía dưới.
+							 Thanh toán trực tiếp từ app sẽ không nhận được ưu đãi.</li>
+						</ul>
+					  </small>
+					</div>
 
-                    <!-- <div class="container"> -->
-                    <h2>2. Chọn loại hình thanh toán</h2>
-                    <p><strong>Cách 1: Chuyển khoản qua ngân hàng</strong></p>
-                    <p class="green-text"><small>(Chuyển đúng số tiền ứng với gói thành viên bạn đã chọn phía trên)</small></p>
-                    <p>
-                      Người nhận: Cong Ty TNHH ELSA
-                    </p>
-                    <p>
-                      Ngân hàng: ACB
-                    </p>
-                    <p>
-                      Chi nhánh: HCM hoặc SGD HCM
-                    </p>
-                    <p>
-                      Số tài khoản: 201768469
-                    </p>
-                    <p>Khi chuyển khoản qua ngân hàng, vui lòng ghi rõ 3 mục sau trong nội dung chuyển tiền:<br>1) Email của bạn <br> 2) Số điện thoại của bạn <br>3) <span class="underline red highlighted">{{ discount_code }} </span>(Mã giảm giá)</p>
-                    <p class="green-text">Ví dụ: nguyenvana@gmail.com, 091231234, {{ discount_code }}</p>
-                    <div class="box">
-                      <p class="red-text">Ghi chú:</p>
-                      <small>
-                        <ul class="footnote">
-                          <li>Email: nếu bạn không gõ được kí tự đặc biệt như “@”; “.” => Hãy thay thế theo nguyên tắc: </li>
-                          <ul>
-                            <li> @ => AT</li>
-                            <li> Dấu chấm => khoảng cách </li>
-                          </ul>
-                          <li>Vì ngân hàng thường không thực hiện chuyển khoản vào cuối tuần (Chiều thứ 7 và chủ nhật), ELSA chỉ có thể nhận thanh toán và thực hiện gửi code cho bạn vào thứ hai - thứ ba.</li>
-                        </ul>
-                      </small>
-                    </div>
-
-
-                    <p><strong>Cách 2: Chuyển khoản bằng thẻ tín dụng (credit card)</strong></p>
-                    <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
-                        <input type="hidden" name="cmd" value="_s-xclick">
-                        <input type="hidden" name="hosted_button_id" value="{{ paypal_ID }}">
-                        <table style="color: black; margin-left: 20%;">
-                        <tr><td><input type="hidden" name="on0" value="ELSA Membership">ELSA Membership</td></tr><tr><td><select name="os0">
-                        	<option value="Lifetime (80% off, VND 1.3 million)">Lifetime (80% off, VND 1.365 million) $59.99 USD</option>
-                        	<option value="1-year (25% off, VND 509K)">1-year (25% off, VND 509K) $22.49 USD</option>
-                        	<option value="3-month (20% off, VND 162K)">3-month (20% off, VND 162K) $7.19 USD</option>
-                        	<option value="1-month (10% off, VND 81K)">1-month (10% off, VND 81K) $3.59 USD</option>
-                        </select> </td></tr>
-                        </table>
-                        <input type="hidden" name="currency_code" value="USD">
-                        <input type="image" id="paypal-button" style="width: 25%; margin-left: 30%;" src="https://www.paypalobjects.com/en_US/i/btn/btn_buynowCC_LG.gif" border="0" name="submit" alt="PayPal - The safer, easier way to pay online!">
-                        <img alt="" border="0" src="https://www.paypalobjects.com/en_US/i/scr/pixel.gif" width="1" height="1">
-                    </form>
-
-                    <p><small>Nếu bạn không thể sử dụng những hình thức trên, hãy email cho chúng tôi tới <a class="bigger-text underline" href="mailto:support@elsanow.io">support@elsanow.io</a> để được tư vấn phương thức thanh toán khác.</small></p>
-                    <h2>Bước 3: Kích hoạt mã code ELSA</h2>
-                    <p>Sau khi bạn hoàn tất chuyển khoản, đội ngũ ELSA sẽ email cho bạn MỘT MÃ CODE kèm HƯỚNG DẪN kích hoạt trong vòng <span class="underline bigger-text highlighted">24h</span> (Không tính lễ/cuối tuần). Hãy chú ý check mail thường xuyên nhé!</p>
-                    <hr>
-                    <p>Nếu có thắc mắc, hãy email tới <a class="underline" href="mailto:support@elsanow.io">support@elsanow.io</a> hoặc gọi đến <a href="callto:+84982786546" class="green-text underline">+84 982 786 546</a> (Hỏi về thanh toán) hoặc <a href="callto:+84962787362" class="green-text underline">+84 96 278 7362</a> (Hỏi về ứng dụng/chức năng ELSA)</p>
-                    <h3 class="bigger-text">Email: <a class="underline" href="mailto:support@elsanow.io">support@elsanow.io</a></h3>
+					<!-- <div class="container"> -->
+					<h2>2. Chọn loại hình thanh toán</h2>
+					<p><strong>Cách 1: Chuyển khoản qua ngân hàng</strong></p>
+					<p class="green-text"><small>(Chuyển đúng số tiền ứng với gói thành viên bạn đã chọn phía trên)</small></p>
+					<p>
+					  Người nhận: Cong Ty TNHH ELSA
+					</p>
+					<p>
+					  Ngân hàng: ACB
+					</p>
+					<p>
+					  Chi nhánh: HCM hoặc SGD HCM
+					</p>
+					<p>
+					  Số tài khoản: 201768469
+					</p>
+					<p>Khi chuyển khoản qua ngân hàng, vui lòng ghi rõ 3 mục sau trong nội dung chuyển tiền:<br>1) Email của bạn <br> 2) Số điện thoại của bạn <br>3) <span class="underline red highlighted">{{ discount_code }} </span>(Mã giảm giá)</p>
+					<p class="green-text">Ví dụ: nguyenvana@gmail.com, 091231234, {{ discount_code }}</p>
+					<div class="box">
+					  <p class="red-text">Ghi chú:</p>
+					  <small>
+						<ul class="footnote">
+						  <li>Email: nếu bạn không gõ được kí tự đặc biệt như “@”; “.” => Hãy thay thế theo nguyên tắc: </li>
+						  <ul>
+							<li> @ => AT</li>
+							<li> Dấu chấm => khoảng cách </li>
+						  </ul>
+						  <li>Vì ngân hàng thường không thực hiện chuyển khoản vào cuối tuần (Chiều thứ 7 và chủ nhật), ELSA chỉ có thể nhận thanh toán và thực hiện gửi code cho bạn vào thứ hai - thứ ba.</li>
+						</ul>
+					  </small>
+					</div>
 
 
-                      <!-- </div> -->
+					<p><strong>Cách 2: Chuyển khoản bằng thẻ tín dụng (credit card)</strong></p>
+					<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+						<input type="hidden" name="cmd" value="_s-xclick">
+						<input type="hidden" name="hosted_button_id" value="{{ paypal_ID }}">
+						<table style="color: black; margin-left: 20%;">
+						<tr><td><input type="hidden" name="on0" value="ELSA Membership">ELSA Membership</td></tr><tr><td><select name="os0">
+							<option value="Lifetime (80% off, VND 1.3 million)">Lifetime (80% off, VND 1.365 million) $59.99 USD</option>
+							<option value="1-year (25% off, VND 509K)">1-year (25% off, VND 509K) $22.49 USD</option>
+							<option value="3-month (20% off, VND 162K)">3-month (20% off, VND 162K) $7.19 USD</option>
+							<option value="1-month (10% off, VND 81K)">1-month (10% off, VND 81K) $3.59 USD</option>
+						</select> </td></tr>
+						</table>
+						<input type="hidden" name="currency_code" value="USD">
+						<input type="image" id="paypal-button" style="width: 25%; margin-left: 30%;" src="https://www.paypalobjects.com/en_US/i/btn/btn_buynowCC_LG.gif" border="0" name="submit" alt="PayPal - The safer, easier way to pay online!">
+						<img alt="" border="0" src="https://www.paypalobjects.com/en_US/i/scr/pixel.gif" width="1" height="1">
+					</form>
 
-                  </div> <!--- End Vietnamese Translation ------------------------------------>
-                  </div>
-
-                  <div id="english">
-
-                  <!---       English Translation ------------------------------------>
-                  <div id="results-message">
-                    <!-- <div class="banner">
-
-                    <h3>
-                        <span class="red-shadow">
-                          Buy Lifetime Membership, get <span class="red-shadow underline">TWO 3-month vouchers for FREE</span> !!
-                        </span>
-
-                    </h3>
-                    <h4 class="red-shadow"> Buy one-year membership, get <span class="red-shadow underline">3-month of PRO for FREE</span> !! </h4>
-                    <p style="color: black !important;">OFFER VALID 08/16 - 09/02</p>
-                    </div> -->
-
-                    <!-- <h2 class="special-promo">&nbsp;&nbsp;SAVE AN EXTRA 30% OFF FROM 06/28-06/30</h2> -->
-                    <h3 style="font-family: Source Sans Pro; color: #ff7373 !important" class="attention">Activation code will be sent within <span class="underline bigger-text">24H</span> (Excludes weekends and holidays)</h3>
-                    <h3>Congratulations! You are receiving a special discount from {{ name }} for an <strong>ELSA PRO membership</strong></h3>
-                    <h3>Discount Code: <span class="highlighted red underline">{{ discount_code }}</span></h3>
-                    <h3>Please follow these 3 steps below</h3>
-
-                    <h2>1. Choose a membership package</h2>
-                    <table class="table" style="color: black; font-weight: 700;">
-                        <thead>
-                          <tr>
-                            <th>Membership Type</th>
-                            <th>Your Price</th>
-                            <th>Regular Price</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          <tr style="color: green;">
-                            <th scope="row">Lifetime (80%)</th>
-                            <td>$59.99</td>
-                            <td> <strike>$300</strike></td>
-                          </tr>
-                          <tr style="color: blue;">
-                            <th scope="row">1 Year (25% off)</th>
-                            <td>$22.49</td>
-                            <td> <strike>$30</strike></td>
-                          </tr>
-                          <tr style="color: orange;">
-                            <th scope="row" >3 Month (20% off)</th>
-                            <td>$7.19</td>
-                            <td> <strike>$8.99</strike></td>
-                          </tr>
-                          <tr style="color: red;">
-                            <th scope="row" >1 Month (10% off)</th>
-                            <td>$3.59</td>
-                            <td> <strike>$3.99</strike></td>
-                          </tr>
-                        </tbody>
-                      </table>
-                    <!-- <div class="container"> -->
-                    <h2>2. Select a payment option</h2>
-                    <p><strong>Option 1: Bank transfer</strong></p>
-                    <p>
-                      Account Holder: Cong Ty TNHH ELSA
-                    </p>
-                    <p>
-                      Bank Name: ACB
-                    </p>
-                    <p>
-                      Bank Branch: HCM city (Chi nhanh HCM or SGD HCM)
-                    </p>
-                    <p>
-                      Account number: 201768469
-                    </p>
-                    <p>When you make the bank transfer, please include in the note: <br>1) your email <br> 2) phone number <br>3) discount code: <span class="highlighted red underline">{{ discount_code }}</span></p>
-                    <p>Note: For payment transfer over the weekend, due to bank closure, Elsa can only receive the payment on Monday. Please expect to receive your activation code by 2pm Monday at the latest.</p>
-                    <p><strong>Option 2: Pay by credit card</strong></p>
-                    <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
-                        <input type="hidden" name="cmd" value="_s-xclick">
-                        <input type="hidden" name="hosted_button_id" value="{{ paypal_ID }}">
-                        <table style="color: black; margin-left: 20%;">
-                        <tr><td><input type="hidden" name="on0" value="ELSA Membership">ELSA Membership</td></tr><tr><td><select name="os0">
-                        	<option value="Lifetime (80% off, VND 1.3 million)">Lifetime (80% off, VND 1.365 million) $59.99 USD</option>
-                        	<option value="1-year (25% off, VND 509K)">1-year (25% off, VND 509K) $22.49 USD</option>
-                        	<option value="3-month (20% off, VND 162K)">3-month (20% off, VND 162K) $7.19 USD</option>
-                        	<option value="1-month (10% off, VND 81K)">1-month (10% off, VND 81K) $3.59 USD</option>
-                        </select> </td></tr>
-                        </table>
-                        <input type="hidden" name="currency_code" value="USD">
-                        <input type="image" id="paypal-button" style="width: 25%; margin-left: 30%;" src="https://www.paypalobjects.com/en_US/i/btn/btn_buynowCC_LG.gif" border="0" name="submit" alt="PayPal - The safer, easier way to pay online!">
-                        <img alt="" border="0" src="https://www.paypalobjects.com/en_US/i/scr/pixel.gif" width="1" height="1">
-                    </form>
-
-                    <p><small>If you can’t send payment via the above methods, please email us at <a class="bigger-text underline" href="mailto:support@elsanow.io">support@elsanow.io</a> for alternative payment options.</small></p>
-                    <h2>3. Activate your code in ELSA</h2>
-                    <p>Once you submit your payment, ELSA team will email you within 24 hours with an activation code to unlock ELSA <PRO class=""></PRO></p>
-                    <hr>
-                    <h3>For any questions or issues with the purchase, please contact us at <a href="mailto:support@elsanow.io">support@elsanow.io</a></h3>
-
-                      <!-- </div> -->
+					<p><small>Nếu bạn không thể sử dụng những hình thức trên, hãy email cho chúng tôi tới <a class="bigger-text underline" href="mailto:support@elsanow.io">support@elsanow.io</a> để được tư vấn phương thức thanh toán khác.</small></p>
+					<h2>Bước 3: Kích hoạt mã code ELSA</h2>
+					<p>Sau khi bạn hoàn tất chuyển khoản, đội ngũ ELSA sẽ email cho bạn MỘT MÃ CODE kèm HƯỚNG DẪN kích hoạt trong vòng <span class="underline bigger-text highlighted">24h</span> (Không tính lễ/cuối tuần). Hãy chú ý check mail thường xuyên nhé!</p>
+					<hr>
+					<p>Nếu có thắc mắc, hãy email tới <a class="underline" href="mailto:support@elsanow.io">support@elsanow.io</a> hoặc gọi đến <a href="callto:+84982786546" class="green-text underline">+84 982 786 546</a> (Hỏi về thanh toán) hoặc <a href="callto:+84962787362" class="green-text underline">+84 96 278 7362</a> (Hỏi về ứng dụng/chức năng ELSA)</p>
+					<h3 class="bigger-text">Email: <a class="underline" href="mailto:support@elsanow.io">support@elsanow.io</a></h3>
 
 
+					  <!-- </div> -->
 
-                  </div> <!---   End English Translation ------------------------------------>
-                  </div>
-                </div>
-            </div>
+				  </div> <!--- End Vietnamese Translation ------------------------------------>
+				  </div>
 
-          </div>
-        </div>
+				  <div id="english">
+
+				  <!---       English Translation ------------------------------------>
+				  <div id="results-message">
+
+						  <div class="banner" style="display: {{ banner_display }}">
+							<h3>
+								<span class="red-shadow">
+								  SUPER SALE! - BUY 1 GET 1 FREE
+								</span>
+							</h3>
+							<h4 class="red-shadow">Limited time only!</h4>
+						  </div>
+						  <p style="color: #fe8426 !important; text-align: center;"><strong>Offer Valid {{ offer_valid_en}}</strong></p>
 
 
-    </div><!-- end of top content -->
+					<!-- <h2 class="special-promo">&nbsp;&nbsp;SAVE AN EXTRA 30% OFF FROM 06/28-06/30</h2> -->
+					<h3 style="font-family: Source Sans Pro; color: #ff7373 !important" class="attention">Activation code will be sent within <span class="underline bigger-text">24H</span> (Excludes weekends and holidays)</h3>
+					<h3><strong>{{congrats_msg}}</strong> You are receiving a special discount from {{ name }} for an <strong>ELSA PRO membership</strong></h3>
+					<h3>Discount Code: <span class="highlighted red underline">{{ discount_code }}</span></h3>
+					<h3>Please follow these 3 steps below</h3>
 
-      <!-- Javascript -->
-      <script src="{% static "assets/js/jquery-1.11.1.min.js" %}"></script>
-      <script src="https://cdn.rawgit.com/nnattawat/flip/master/dist/jquery.flip.min.js"></script>
-      <script src="{% static "assets/bootstrap/js/bootstrap.min.js" %}"></script>
-      <!-- <script src={% "static /js/jquery.backstretch.min.js"></script> -->
-      <script src="{% static "assets/js/wow.min.js" %}"></script>
-      <!--<script src={% "static /js/retina-1.1.0.min.js"></script>-->
-      <script src="{% static "assets/js/jquery.magnific-popup.min.js" %}"></script>
-      <script src="//cdnjs.cloudflare.com/ajax/libs/Readmore.js/2.1.0/readmore.min.js"></script>
-      <script src="{% static "assets/js/scripts.js" %}"></script>
-      <script src="{% static "assets/js/login.js" %}"></script>
-      <script>
-        $(".translate").click(function(){
-          $("#vietnamese").toggle();
-          $("#english").toggle();
-        });
+					<h2>1. Choose a membership package</h2>
+					<table class="table" style="color: black; font-weight: 700;">
+						<thead>
+						  <tr>
+							<th>Membership Type</th>
+							<th>Your Price</th>
+							<th>Regular Price</th>
+						  </tr>
+						</thead>
+						<tbody>
+						  <tr style="color: green;">
+							<th scope="row">Lifetime (80%)</th>
+							<td>$59.99</td>
+							<td> <strike>$300</strike></td>
+						  </tr>
+						  <tr style="color: blue;">
+							<th scope="row">1 Year (25% off)</th>
+							<td>$22.49</td>
+							<td> <strike>$30</strike></td>
+						  </tr>
+						  <tr style="color: orange;">
+							<th scope="row" >3 Month (20% off)</th>
+							<td>$7.19</td>
+							<td> <strike>$8.99</strike></td>
+						  </tr>
+						  <tr style="color: red;">
+							<th scope="row" >1 Month (10% off)</th>
+							<td>$3.59</td>
+							<td> <strike>$3.99</strike></td>
+						  </tr>
+						</tbody>
+					  </table>
+					<!-- <div class="container"> -->
+					<h2>2. Select a payment option</h2>
+					<p><strong>Option 1: Bank transfer</strong></p>
+					<p>
+					  Account Holder: Cong Ty TNHH ELSA
+					</p>
+					<p>
+					  Bank Name: ACB
+					</p>
+					<p>
+					  Bank Branch: HCM city (Chi nhanh HCM or SGD HCM)
+					</p>
+					<p>
+					  Account number: 201768469
+					</p>
+					<p>When you make the bank transfer, please include in the note: <br>1) your email <br> 2) phone number <br>3) discount code: <span class="highlighted red underline">{{ discount_code }}</span></p>
+					<p>Note: For payment transfer over the weekend, due to bank closure, Elsa can only receive the payment on Monday. Please expect to receive your activation code by 2pm Monday at the latest.</p>
+					<p><strong>Option 2: Pay by credit card</strong></p>
+					<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+						<input type="hidden" name="cmd" value="_s-xclick">
+						<input type="hidden" name="hosted_button_id" value="{{ paypal_ID }}">
+						<table style="color: black; margin-left: 20%;">
+						<tr><td><input type="hidden" name="on0" value="ELSA Membership">ELSA Membership</td></tr><tr><td><select name="os0">
+							<option value="Lifetime (80% off, VND 1.3 million)">Lifetime (80% off, VND 1.365 million) $59.99 USD</option>
+							<option value="1-year (25% off, VND 509K)">1-year (25% off, VND 509K) $22.49 USD</option>
+							<option value="3-month (20% off, VND 162K)">3-month (20% off, VND 162K) $7.19 USD</option>
+							<option value="1-month (10% off, VND 81K)">1-month (10% off, VND 81K) $3.59 USD</option>
+						</select> </td></tr>
+						</table>
+						<input type="hidden" name="currency_code" value="USD">
+						<input type="image" id="paypal-button" style="width: 25%; margin-left: 30%;" src="https://www.paypalobjects.com/en_US/i/btn/btn_buynowCC_LG.gif" border="0" name="submit" alt="PayPal - The safer, easier way to pay online!">
+						<img alt="" border="0" src="https://www.paypalobjects.com/en_US/i/scr/pixel.gif" width="1" height="1">
+					</form>
 
-      </script>
+					<p><small>If you can’t send payment via the above methods, please email us at <a class="bigger-text underline" href="mailto:support@elsanow.io">support@elsanow.io</a> for alternative payment options.</small></p>
+					<h2>3. Activate your code in ELSA</h2>
+					<p>Once you submit your payment, ELSA team will email you within 24 hours with an activation code to unlock ELSA <PRO class=""></PRO></p>
+					<hr>
+					<h3>For any questions or issues with the purchase, please contact us at <a href="mailto:support@elsanow.io">support@elsanow.io</a></h3>
 
-    </body>
+					  <!-- </div> -->
+
+
+
+				  </div> <!---   End English Translation ------------------------------------>
+				  </div>
+				</div>
+			</div>
+
+		  </div>
+		</div>
+
+
+	</div><!-- end of top content -->
+
+	  <!-- Javascript -->
+	  <script src="{% static "assets/js/jquery-1.11.1.min.js" %}"></script>
+	  <script src="https://cdn.rawgit.com/nnattawat/flip/master/dist/jquery.flip.min.js"></script>
+	  <script src="{% static "assets/bootstrap/js/bootstrap.min.js" %}"></script>
+	  <!-- <script src={% "static /js/jquery.backstretch.min.js"></script> -->
+	  <script src="{% static "assets/js/wow.min.js" %}"></script>
+	  <!--<script src={% "static /js/retina-1.1.0.min.js"></script>-->
+	  <script src="{% static "assets/js/jquery.magnific-popup.min.js" %}"></script>
+	  <script src="//cdnjs.cloudflare.com/ajax/libs/Readmore.js/2.1.0/readmore.min.js"></script>
+	  <script src="{% static "assets/js/scripts.js" %}"></script>
+	  <script src="{% static "assets/js/login.js" %}"></script>
+	  <script>
+		$(".translate").click(function(){
+		  $("#vietnamese").toggle();
+		  $("#english").toggle();
+		});
+
+	  </script>
+
+	</body>
 
 </html>
