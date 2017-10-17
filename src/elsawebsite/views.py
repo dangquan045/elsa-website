@@ -36,6 +36,7 @@ class HolidaySpecial(View):
 			'congrats_msg': "Congratulations!",
 			'paypal_code': "HQA9JXFUHWVHY",
 			'offer_valid': "OFFER VALID FOR 48 HOURS",
+			'banner2_display': 'none !important;',
 			'banner_display': 'block !important;',
 			'campaign_img': 'none !important'
 			})
@@ -46,6 +47,7 @@ class HolidaySpecialVN(View):
 		'deal_name': "Holiday Special",
 		'discount_code': "HOLIDAYSPECIAL",
 		'paypal_code': "HQA9JXFUHWVHY",
+		'banner2_display': 'none !important;',
 		'banner_display': 'block !important;',
 		'campaign_img': 'none !important'
 		})
