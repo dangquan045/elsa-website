@@ -9,38 +9,38 @@ from django.conf import settings
 import logging
 from django.contrib.gis.geoip2 import GeoIP2
 # #
-# reader = GeoIP2(settings.GEOIP_PATH)
+reader = GeoIP2(settings.GEOIP_PATH)
 # #
-# def _getIP(request):
-# 	ip = request.META['REMOTE_ADDR']
-# 	# ip = "112.78.1.170"
-# 	response = reader.country(ip)
-# 	logging.debug("iso_code", response['country_code'])
-# 	print(response['country_code'])
-# 	return(response['country_code'])
-# #
-# class TestHoliday(View):
-# 	def get(self, request):
-# 		country = _getIP(request)
-# 		if(country == 'VN'):
-# 			return render(request, 'pages/holidaySpecialVN_template.html', {
-# 			'deal_name': "Holiday Special",
-# 			'discount_code': "HappyFall",
-# 			'paypal_code': "HQA9JXFUHWVHY",
-# 			'banner_display': 'block !important;',
-# 			'campaign_img': 'none !important'
-# 			})
-# 		else:
-# 			return render(request, 'pages/holidaySpecial_template.html', {
-# 			'deal_name': "Holiday Special",
-# 			'discount_code': "HOLIDAYSPECIAL",
-# 			'congrats_msg': "Congratulations!",
-# 			'paypal_code': "HQA9JXFUHWVHY",
-# 			'offer_valid': "OFFER VALID FOR 48 HOURS",
-# 			'banner2_display': 'none !important;',
-# 			'banner_display': 'block !important;',
-# 			'campaign_img': 'none !important'
-# 			})
+def _getIP(request):
+	ip = request.META['REMOTE_ADDR']
+	# ip = "112.78.1.170"
+	response = reader.country(ip)
+	logging.debug("iso_code", response['country_code'])
+	print(response['country_code'])
+	return(response['country_code'])
+#
+class TestHoliday(View):
+	def get(self, request):
+		country = _getIP(request)
+		if(country == 'VN'):
+			return render(request, 'pages/holidaySpecialVN_template.html', {
+			'deal_name': "Holiday Special",
+			'discount_code': "HappyFall",
+			'paypal_code': "HQA9JXFUHWVHY",
+			'banner_display': 'block !important;',
+			'campaign_img': 'none !important'
+			})
+		else:
+			return render(request, 'pages/holidaySpecial_template.html', {
+			'deal_name': "Holiday Special",
+			'discount_code': "HOLIDAYSPECIAL",
+			'congrats_msg': "Congratulations!",
+			'paypal_code': "HQA9JXFUHWVHY",
+			'offer_valid': "OFFER VALID FOR 48 HOURS",
+			'banner2_display': 'none !important;',
+			'banner_display': 'block !important;',
+			'campaign_img': 'none !important'
+			})
 
 #DISCOUNT CAMPAIGNS
 class EPower(View):
