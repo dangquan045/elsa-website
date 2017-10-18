@@ -21,6 +21,11 @@ body {
 .purple-text {
 	color: #f973ff !important;
 }
+
+.white-text {
+	color: white !important;
+}
+
 #overlay h1 {
   font-weight: 400;
   text-align: center;

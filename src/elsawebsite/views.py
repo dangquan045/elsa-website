@@ -18,6 +18,18 @@ import logging
 # 	return(response.country.iso_code)
 
 #DISCOUNT CAMPAIGNS
+class WelcomeSpecialEN(View):
+	def get(self, request):
+		return render(request, 'pages/holidaySpecial_template.html', {
+		'deal_name': "Welcome Special",
+		'discount_code': "WelcomeSpecial",
+		'congrats_msg': "Congratulations!",
+		'paypal_code': "TXDFNSF5NFLY2",
+		'banner2_display': 'block !important;',
+		'banner_display': 'none !important;',
+		'campaign_img': 'none !important'
+		})
+
 class HolidaySpecial(View):
 	def get(self, request):
 		# country = _getIP(request)
@@ -58,6 +70,7 @@ class EmailSpecialVN(View):
 		'deal_name': "Email Special",
 		'discount_code': "EMAILSPECIAL",
 		'paypal_code': "YM27PKCUGT7JQ",
+		'banner2_display': 'none !important;',
 		'banner_display': "none !important;",
 		})
 
@@ -67,7 +80,10 @@ class AppSpecialVN(View):
 		'deal_name': "VIP",
 		'discount_code': "APPSPECIAL",
 		'paypal_code': "TDPW86PAW9BJN",
+		'banner3_display': "block !important;",
+		'banner2_display': "none !important;",
 		'banner_display': "none !important;",
+		'campaign_img': "none !important",
 		})
 
 class CEOSpecialVN(View):
@@ -87,6 +103,7 @@ class Day7SpecialVN(View):
 		'deal_name': "Day 7",
 		'discount_code': "Day7",
 		'paypal_code': "HL9485MZLV5P2",
+		'banner2_display': 'none !important;',
 		'banner_display': 'block !important;',
 		'campaign_img': 'none !important'
 		})
@@ -100,6 +117,7 @@ class Day7SpecialEN(View):
 		'congrats_msg': "Congratulations!",
 		'paypal_code': "HL9485MZLV5P2",
 		# 'offer_valid': "OFFER VALID FOR 48 HOURS",
+		'banner2_display': 'none !important;',
 		'banner_display': 'block !important;',
 		'campaign_img': 'none !important'
 		})
@@ -110,6 +128,7 @@ class FacebookVN(View):
 		'deal_name': "Facebook",
 		'discount_code': "FACEBOOK",
 		'paypal_code': "N8LKABBB55HKC",
+		'banner2_display': 'none !important;',
 		'banner_display': 'block !important;',
 		'campaign_img': 'none !important'
 		})
@@ -122,6 +141,7 @@ class FacebookEN(View):
 		'congrats_msg': "Congratulations!",
 		'paypal_code': "N8LKABBB55HKC",
 		'offer_valid': "OFFER VALID FOR 48 HOURS",
+		'banner2_display': 'none !important;',
 		'banner_display': 'block !important;',
 		'campaign_img': 'none !important'
 		})
@@ -147,6 +167,7 @@ class AppSpecialEN(View):
 		'congrats_msg': "Congratulations!",
 		'paypal_code': "TDPW86PAW9BJN",
 		'offer_valid': "OFFER VALID FOR 48 HOURS",
+		'banner2_display': "none !important;",
 		'banner_display': "none !important;",
 		})
 
@@ -158,14 +179,19 @@ class EmailSpecialEN(View):
 		'congrats_msg': "Congratulations!",
 		'paypal_code': "YM27PKCUGT7JQ",
 		'offer_valid': "OFFER VALID FOR 48 HOURS",
+		'banner2_display': 'none !important;',
 		'banner_display': "none !important;",
 
 		})
 
 # JOBS PAGES
+class SP(View):
+	def get(self, request):
+		return render(request, 'pages/sp.html')
+
 class SSP(View):
 	def get(self, request):
-		return render(request, 'pages/speech-scientist.html')
+		return render(request, 'pages/ssp.html')
 
 class VP(View):
 	def get(self, request):
@@ -214,8 +240,8 @@ class HoaVan(View):
 
 class Huongmysheo(View):
 	def get(self, request):
-		return render(request, 'pages/danHauer_template.html', {
-		"name": "Huong Mysheo",
+		return render(request, 'pages/huongmysheo.html', {
+		"deal_name": "Huong Mysheo",
 		"discount_code": "Huongmysheo",
 		"paypal_ID": "CVZHBBDYYJXLE"
 		})
@@ -230,6 +256,7 @@ class IELTS(View):
 		"discount_code": "IELTS",
 		"paypal_ID": "RWQ25G2BN2KMN",
 		"vn_congrats_message": "inline !important",
+		'banner2_display': 'none !important;',
 		"banner_display" : "block !important",
 		})
 

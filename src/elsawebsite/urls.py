@@ -39,6 +39,12 @@ urlpatterns = [
 	url(r"^unsubscribe$", views.unsubscribe, name="unsubscribe"),
 	url(r"^dashboard$", views.Dashboard.as_view(), name="dashboard"),
 
+	#JOBS
+	url(r"^(?i)seniorios$", views.SeniorIOS.as_view(), name="seniorios"),
+	url(r"^(?i)vp$", views.VP.as_view(), name="vp"),
+	url(r"^(?i)ssp$", views.SSP.as_view(), name="ssp"),
+	url(r"^(?i)sp$", views.SP.as_view(), name="sp"),
+
 	# Influencers
 	url(r"^hoavan$", views.HoaVan.as_view(), name="hoavan"),
 	url(r"^thaidinh$", views.ThaiDinh.as_view(), name="thaidinh"),
@@ -83,9 +89,6 @@ urlpatterns = [
 	url(r"^(?i)chinguyen$", views.ChiNguyen.as_view(), name="chinguyen"),
 	url(r"^(?i)haotruong$", views.HaoTruong.as_view(), name="haotruong"),
 	url(r"^(?i)congbui$", views.CongBui.as_view(), name="congbui"),
-	url(r"^(?i)seniorios$", views.SeniorIOS.as_view(), name="seniorios"),
-	url(r"^(?i)vp$", views.VP.as_view(), name="vp"),
-	url(r"^(?i)ssp$", views.SSP.as_view(), name="ssp"),
 	url(r"^(?i)openm$", views.OpenM.as_view(), name="openm"),
 	url(r"^(?i)onlinefriday$", views.OnlineFriday.as_view(), name="onlinefriday"),
 	url(r"^(?i)choimirai$", views.Choimirai.as_view(), name="choimirai"),
@@ -99,6 +102,7 @@ urlpatterns = [
 	url(r"^(?i)emailspecial-en$", views.EmailSpecialEN.as_view(), name="emailspecial-en"),
 	url(r"^(?i)appspecial-en$", views.AppSpecialEN.as_view(), name="appspecial-en"),
 	url(r"^(?i)day7special-en$", views.Day7SpecialEN.as_view(), name="day7special-en"),
+	url(r"^(?i)welcomespecial-en$", views.WelcomeSpecialEN.as_view(), name="day7special-en"),
 	url(r"^(?i)student$", views.Student.as_view(), name="student"),
 	url(r"^(?i)discount$", views.Discount.as_view(), name="discount"),
 	url(r"^lifetimediscount$", views.LifetimeDiscount.as_view(), name="lifetimediscount"),
