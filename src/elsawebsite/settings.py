@@ -25,8 +25,6 @@ SECRET_KEY = "()apl+4ns#rl(2jj88aozwaqi701-fz4y2s6$lqfyjvouk6t48"
 # SECURITY WARNING: don"t run with debug turned on in production!
 DEBUG = os.environ.get("ELSA_STAGE", "development") == "development"
 
-GEOLITEDB_PATH = os.path.join(BASE_DIR, "GeoLite2-Country.mmdb")
-
 ALLOWED_HOSTS = []
 # GOOGLE RECAPTCHA KEYS
 GOOGLE_RECAPTCHA_SITE_KEY = "YOUR-PUBLIC-KEY"
@@ -59,6 +57,7 @@ INSTALLED_APPS = [
 	# "django.contrib.sessions",
 	# "django.contrib.messages",
 	"django.contrib.staticfiles",
+	"geoip2"
 ]
 
 MIDDLEWARE_CLASSES = [
@@ -105,6 +104,8 @@ DATABASES = {
 	}
 }
 
+#geoip2 database
+GEOLITEDB_PATH = os.path.join(BASE_DIR, "GeoLite2-Country.mmdb")
 
 # Password validation
 # https://docs.djangoproject.com/en/1.9/ref/settings/#auth-password-validators
