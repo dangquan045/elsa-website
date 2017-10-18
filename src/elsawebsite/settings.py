@@ -57,7 +57,7 @@ INSTALLED_APPS = [
 	# "django.contrib.sessions",
 	# "django.contrib.messages",
 	"django.contrib.staticfiles",
-	"geoip2",
+	# "geoip2",
 ]
 
 MIDDLEWARE_CLASSES = [
