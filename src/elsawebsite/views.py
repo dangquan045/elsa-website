@@ -7,7 +7,7 @@ from django.views import View
 from django.shortcuts import render
 from django.conf import settings
 import logging
-# from django.contrib.gis.geoip2 import GeoIP2
+from django.contrib.gis.geoip2 import GeoIP2
 # # #
 # reader = GeoIP2(settings.GEOIP_PATH)
 # # #
@@ -58,6 +58,7 @@ class WelcomeSpecialEN(View):
 		'discount_code': "WelcomeSpecial",
 		'congrats_msg': "Congratulations!",
 		'paypal_code': "TXDFNSF5NFLY2",
+		'banner3_display': 'none !important;',
 		'banner2_display': 'block !important;',
 		'banner_display': 'none !important;',
 		'campaign_img': 'none !important'
@@ -81,6 +82,7 @@ class HolidaySpecial(View):
 			'congrats_msg': "Congratulations!",
 			'paypal_code': "HQA9JXFUHWVHY",
 			'offer_valid': "OFFER VALID FOR 48 HOURS",
+			'banner3_display': 'none !important;',
 			'banner2_display': 'none !important;',
 			'banner_display': 'block !important;',
 			'campaign_img': 'none !important'
@@ -92,6 +94,7 @@ class HolidaySpecialVN(View):
 		'deal_name': "Holiday Special",
 		'discount_code': "HOLIDAYSPECIAL",
 		'paypal_code': "HQA9JXFUHWVHY",
+		'banner3_display': 'none !important;',
 		'banner2_display': 'none !important;',
 		'banner_display': 'block !important;',
 		'campaign_img': 'none !important'
@@ -103,6 +106,7 @@ class EmailSpecialVN(View):
 		'deal_name': "Email Special",
 		'discount_code': "EMAILSPECIAL",
 		'paypal_code': "YM27PKCUGT7JQ",
+		'banner3_display': 'none !important;',
 		'banner2_display': 'none !important;',
 		'banner_display': "none !important;",
 		})
@@ -125,6 +129,7 @@ class CEOSpecialVN(View):
 		'deal_name': "VIP",
 		'discount_code': "CEO_GIFT",
 		'paypal_code': "5DBSUQ87H7QQS",
+		'banner3_display': 'none !important;',
 		'banner2_display': 'block !important;',
 		'banner_display': 'none !important;',
 		'campaign_img': 'none !important'
@@ -136,6 +141,7 @@ class Day7SpecialVN(View):
 		'deal_name': "Day 7",
 		'discount_code': "Day7",
 		'paypal_code': "HL9485MZLV5P2",
+		'banner3_display': 'none !important;',
 		'banner2_display': 'none !important;',
 		'banner_display': 'block !important;',
 		'campaign_img': 'none !important'
@@ -149,6 +155,7 @@ class Day7SpecialEN(View):
 		'discount_code': "Day7",
 		'congrats_msg': "Congratulations!",
 		'paypal_code': "HL9485MZLV5P2",
+		'banner3_display': 'none !important;',
 		# 'offer_valid': "OFFER VALID FOR 48 HOURS",
 		'banner2_display': 'none !important;',
 		'banner_display': 'block !important;',
@@ -161,6 +168,7 @@ class FacebookVN(View):
 		'deal_name': "Facebook",
 		'discount_code': "FACEBOOK",
 		'paypal_code': "N8LKABBB55HKC",
+		'banner3_display': 'none !important;',
 		'banner2_display': 'none !important;',
 		'banner_display': 'block !important;',
 		'campaign_img': 'none !important'
@@ -174,6 +182,7 @@ class FacebookEN(View):
 		'congrats_msg': "Congratulations!",
 		'paypal_code': "N8LKABBB55HKC",
 		'offer_valid': "OFFER VALID FOR 48 HOURS",
+		'banner3_display': 'none !important;',
 		'banner2_display': 'none !important;',
 		'banner_display': 'block !important;',
 		'campaign_img': 'none !important'
@@ -187,6 +196,7 @@ class CEOSpecialEN(View):
 		'congrats_msg': "Congratulations!",
 		'paypal_code': "5DBSUQ87H7QQS",
 		'offer_valid': "OFFER VALID FOR 48 HOURS",
+		'banner3_display': 'none !important;',
 		'banner2_display': 'block !important;',
 		'banner_display': 'none !important;',
 		'campaign_img': 'none !important'
@@ -200,6 +210,7 @@ class AppSpecialEN(View):
 		'congrats_msg': "Congratulations!",
 		'paypal_code': "TDPW86PAW9BJN",
 		'offer_valid': "OFFER VALID FOR 48 HOURS",
+		'banner3_display': 'none !important;',
 		'banner2_display': "none !important;",
 		'banner_display': "none !important;",
 		})
@@ -212,6 +223,7 @@ class EmailSpecialEN(View):
 		'congrats_msg': "Congratulations!",
 		'paypal_code': "YM27PKCUGT7JQ",
 		'offer_valid': "OFFER VALID FOR 48 HOURS",
+		'banner3_display': 'none !important;',
 		'banner2_display': 'none !important;',
 		'banner_display': "none !important;",
 
