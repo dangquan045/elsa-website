@@ -18,6 +18,14 @@ import logging
 # 	return(response.country.iso_code)
 
 #DISCOUNT CAMPAIGNS
+class EPower(View):
+	def get(self, request):
+		return render(request, 'pages/epower.html', {
+		'deal_name': "E-Power",
+		'discount_code': "E-Power",
+		'paypal_ID': "WN65U5JL597G2"
+	})
+
 class WelcomeSpecialEN(View):
 	def get(self, request):
 		return render(request, 'pages/holidaySpecial_template.html', {

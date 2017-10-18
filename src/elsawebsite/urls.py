@@ -116,6 +116,7 @@ urlpatterns = [
 	url(r"^(?i)appspecial-vn$", views.AppSpecialVN.as_view(), name="appspecial-vn"),
 	url(r"^(?i)emailspecial-vn$", views.EmailSpecialVN.as_view(), name="emailspecial-vn"),
 	url(r"^(?i)vipdeal-vn$", RedirectView.as_view(pattern_name='ceospecial-vn', permanent=True)),
+	url(r"^(?i)epower$", views.EPower.as_view(), name="epower"),
 
 	# Old links (redirected)
 	url(r"^(?i)vipdeal$", RedirectView.as_view(pattern_name='ceospecial-en', permanent=True)),
