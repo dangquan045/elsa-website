@@ -57,7 +57,7 @@ INSTALLED_APPS = [
 	# "django.contrib.sessions",
 	# "django.contrib.messages",
 	"django.contrib.staticfiles",
-	# "geoip2",
+	"django.contrib.gis.geoip2",
 ]
 
 MIDDLEWARE_CLASSES = [
@@ -105,7 +105,7 @@ DATABASES = {
 }
 
 #geoip2 database
-GEOLITEDB_PATH = os.path.join(BASE_DIR, "GeoLite2-Country.mmdb")
+GEOIPPATH = os.path.join(BASE_DIR, "GeoLite2-Country.mmdb")
 
 # Password validation
 # https://docs.djangoproject.com/en/1.9/ref/settings/#auth-password-validators
