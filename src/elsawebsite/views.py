@@ -7,9 +7,9 @@ from django.views import View
 from django.shortcuts import render
 from django.conf import settings
 import logging
-from django.contrib.gis.geoip2 import GeoIP2
+# from django.contrib.gis.geoip2 import GeoIP2
 # # #
-reader = GeoIP2(settings.GEOIP_PATH)
+# reader = GeoIP2(settings.GEOIP_PATH)
 # # #
 # def _getIP(request):
 # 	ip = request.META['REMOTE_ADDR']
