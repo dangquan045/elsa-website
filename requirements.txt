@@ -4,4 +4,5 @@ greenlet==0.4.10
 gunicorn==19.6.0
 mistune==0.7.3
 requests==2.11.1
-geoip2
+geoip2==2.5.0
+certifi==2017.7.27.1
