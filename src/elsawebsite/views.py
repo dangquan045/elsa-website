@@ -87,7 +87,7 @@ class HolidaySpecial(View):
 			'offer_valid': "OFFER VALID FOR 48 HOURS",
 			'banner3_display': 'none !important;',
 			'banner2_display': 'none !important;',
-			'banner_display': 'none !important;',
+			'banner_display': 'block !important;',
 			'campaign_img': 'none !important'
 			})
 
