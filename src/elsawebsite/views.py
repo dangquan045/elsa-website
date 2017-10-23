@@ -62,7 +62,7 @@ class WelcomeSpecialEN(View):
 		'congrats_msg': "Congratulations!",
 		'paypal_code': "TXDFNSF5NFLY2",
 		'banner3_display': 'none !important;',
-		'banner2_display': 'block !important;',
+		'banner2_display': 'none !important;',
 		'banner_display': 'none !important;',
 		'campaign_img': 'none !important'
 		})
@@ -87,7 +87,7 @@ class HolidaySpecial(View):
 			'offer_valid': "OFFER VALID FOR 48 HOURS",
 			'banner3_display': 'none !important;',
 			'banner2_display': 'none !important;',
-			'banner_display': 'block !important;',
+			'banner_display': 'none !important;',
 			'campaign_img': 'none !important'
 			})
 
@@ -560,10 +560,13 @@ class UCAN(View):
 
 class ThaiDinh(View):
 	def get(self, request):
-		return render(request, 'pages/misslan_template.html', {
+		return render(request, 'pages/thaidinh.html', {
 		"name": "Thai Dinh",
 		"discount_code": "ThaiDinh",
-		"paypal_ID": "28BBWNRS66HSL"
+		"paypal_ID": "28BBWNRS66HSL",
+		"banner_display": "block !important",
+		"offer_valid": "31/10",
+		"offer_valid_EN": "Until 10/31"
 		})
 
 class MissLan(View):
