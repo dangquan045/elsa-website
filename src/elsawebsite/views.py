@@ -87,7 +87,7 @@ class HolidaySpecial(View):
 			'offer_valid': "OFFER VALID FOR 48 HOURS",
 			'banner3_display': 'none !important;',
 			'banner2_display': 'none !important;',
-			'banner_display': 'block !important;',
+			'banner_display': 'none !important;',
 			'campaign_img': 'none !important'
 			})
 
@@ -99,7 +99,7 @@ class HolidaySpecialVN(View):
 		'paypal_code': "HQA9JXFUHWVHY",
 		'banner3_display': 'none !important;',
 		'banner2_display': 'none !important;',
-		'banner_display': 'block !important;',
+		'banner_display': 'none !important;',
 		'campaign_img': 'none !important'
 		})
 
@@ -566,7 +566,7 @@ class ThaiDinh(View):
 		"paypal_ID": "28BBWNRS66HSL",
 		"banner_display": "block !important",
 		"offer_valid": "31/10",
-		"offer_valid_EN": "Until 10/31"
+		"offer_valid_en": "Until 10/31"
 		})
 
 class MissLan(View):
