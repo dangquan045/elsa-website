@@ -259,7 +259,10 @@ class ThayNam(View):
 		return render(request, 'pages/danHauer_template.html', {
 		"name": "Thay Nam Tieng Anh",
 		"discount_code": "ThayNam",
-		"paypal_ID": "5KF8VQF7JMRMN"
+		"paypal_ID": "5KF8VQF7JMRMN",
+		'banner3_display': 'none !important;',
+		'banner2_display': 'none !important;',
+		'banner_display': "none !important;"
 		})
 
 class DanHauer(View):
@@ -267,7 +270,10 @@ class DanHauer(View):
 		return render(request, 'pages/danHauer_template.html', {
 		"name": "Dan Hauer",
 		"discount_code": "DanHauer",
-		"paypal_ID": "QV7Y7JSUVNRXE"
+		"paypal_ID": "QV7Y7JSUVNRXE",
+		'banner3_display': 'none !important;',
+		'banner2_display': 'none !important;',
+		'banner_display': "none !important;"
 		})
 
 class Promote(View):
@@ -275,7 +281,10 @@ class Promote(View):
 		return render(request, 'pages/danHauer_template.html', {
 		"name": "Elsa",
 		"discount_code": "ElsaPromo",
-		"paypal_ID": "NUC8WTSGHGWVQ"
+		"paypal_ID": "NUC8WTSGHGWVQ",
+		'banner3_display': 'none !important;',
+		'banner2_display': 'none !important;',
+		'banner_display': "none !important;"
 		})
 
 class HoaVan(View):
@@ -283,7 +292,10 @@ class HoaVan(View):
 		return render(request, 'pages/danHauer_template.html', {
 		"name": "Hoa Van",
 		"discount_code": "HoaVan",
-		"paypal_ID": "SMP862YFSNS2L"
+		"paypal_ID": "SMP862YFSNS2L",
+		'banner3_display': 'none !important;',
+		'banner2_display': 'none !important;',
+		'banner_display': "none !important;"
 		})
 
 class Huongmysheo(View):
@@ -291,7 +303,10 @@ class Huongmysheo(View):
 		return render(request, 'pages/huongmysheo.html', {
 		"deal_name": "Huong Mysheo",
 		"discount_code": "Huongmysheo",
-		"paypal_ID": "CVZHBBDYYJXLE"
+		"paypal_ID": "CVZHBBDYYJXLE",
+		'banner3_display': 'none !important;',
+		'banner2_display': 'none !important;',
+		'banner_display': "none !important;"
 		})
 
 class IELTS(View):
@@ -313,7 +328,10 @@ class CoQuynh(View):
 		return render(request, 'pages/danHauer_template.html', {
 		"name": "Co Quynh",
 		"discount_code": "CoQuynh",
-		"paypal_ID": "97TABGWZQUYAL"
+		"paypal_ID": "97TABGWZQUYAL",
+		'banner3_display': 'none !important;',
+		'banner2_display': 'none !important;',
+		'banner_display': "none !important;"
 		})
 
 class BacDuong(View):
@@ -321,7 +339,10 @@ class BacDuong(View):
 		return render(request, 'pages/danHauer_template.html', {
 		"name": "Bac Duong",
 		"discount_code": "BacDuong",
-		"paypal_ID": "3SVULRZV93U7Y"
+		"paypal_ID": "3SVULRZV93U7Y",
+		'banner3_display': 'none !important;',
+		'banner2_display': 'none !important;',
+		'banner_display': "none !important;"
 		})
 
 class FptDay(View):
@@ -329,7 +350,10 @@ class FptDay(View):
 		return render(request, 'pages/danHauer_template.html', {
 		"name": "Elsa",
 		"discount_code": "FPTDAY",
-		"paypal_ID": "CVZHBBDYYJXLE"
+		"paypal_ID": "CVZHBBDYYJXLE",
+		'banner3_display': 'none !important;',
+		'banner2_display': 'none !important;',
+		'banner_display': "none !important;"
 		})
 
 class TriangleEnglish(View):
@@ -337,7 +361,10 @@ class TriangleEnglish(View):
 		return render(request, 'pages/danHauer_template.html', {
 		"name": "Triangle English",
 		"discount_code": "TriangleEnglish",
-		"paypal_ID": "6DRCABR429T5Q"
+		"paypal_ID": "6DRCABR429T5Q",
+		'banner3_display': 'none !important;',
+		'banner2_display': 'none !important;',
+		'banner_display': "none !important;"
 		})
 
 class KennyN(View):
@@ -345,7 +372,10 @@ class KennyN(View):
 		return render(request, 'pages/danHauer_template.html', {
 		"name": "Kenny N",
 		"discount_code": "KennyN",
-		"paypal_ID": "Y5WG6ZJRZA8NN"
+		"paypal_ID": "Y5WG6ZJRZA8NN",
+		'banner3_display': 'none !important;',
+		'banner2_display': 'none !important;',
+		'banner_display': "none !important;"
 		})
 
 class MoonESL(View):
@@ -353,7 +383,10 @@ class MoonESL(View):
 		return render(request, 'pages/danHauer_template.html', {
 		"name": "Moon ESL",
 		"discount_code": "MoonESL",
-		"paypal_ID": "W7Y3RWRER6KNY"
+		"paypal_ID": "W7Y3RWRER6KNY",
+		'banner3_display': 'none !important;',
+		'banner2_display': 'none !important;',
+		'banner_display': "none !important;"
 		})
 
 #different price
