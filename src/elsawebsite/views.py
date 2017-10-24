@@ -88,7 +88,7 @@ class HolidaySpecial(View):
 			'banner3_display': 'none !important;',
 			'banner2_display': 'none !important;',
 			'banner_display': 'none !important;',
-			'campaign_img': 'none !important'
+			'campaign_img': 'block !important'
 			})
 
 class HolidaySpecialVN(View):
@@ -100,7 +100,7 @@ class HolidaySpecialVN(View):
 		'banner3_display': 'none !important;',
 		'banner2_display': 'none !important;',
 		'banner_display': 'none !important;',
-		'campaign_img': 'none !important'
+		'campaign_img': 'block !important'
 		})
 
 class EmailSpecialVN(View):
@@ -120,10 +120,10 @@ class AppSpecialVN(View):
 		'deal_name': "VIP",
 		'discount_code': "APPSPECIAL",
 		'paypal_code': "TDPW86PAW9BJN",
-		'banner3_display': "block !important;",
+		'banner3_display': "none !important;",
 		'banner2_display': "none !important;",
 		'banner_display': "none !important;",
-		'campaign_img': "none !important",
+		'campaign_img': "block !important",
 		})
 
 class CEOSpecialVN(View):
