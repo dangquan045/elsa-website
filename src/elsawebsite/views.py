@@ -28,9 +28,9 @@ import logging
 # 			'deal_name': "Holiday Special",
 # 			'discount_code': "HappyFall",
 # 			'paypal_code': "HQA9JXFUHWVHY",
-# 			'banner3_display': 'block !important;',
-# 			'banner2_display': 'none !important;',
-# 			'banner_display': 'block !important;',
+# 			'special_bogo_display': 'block !important;',
+# 			'buy_lifetime_get_3_month_display': 'none !important;',
+# 			'bogo_display': 'block !important;',
 # 			'campaign_img': 'none !important'
 # 			})
 # 		else:
@@ -40,8 +40,8 @@ import logging
 # 			'congrats_msg': "Congratulations!",
 # 			'paypal_code': "HQA9JXFUHWVHY",
 # 			'offer_valid': "OFFER VALID FOR 48 HOURS",
-# 			'banner2_display': 'none !important;',
-# 			'banner_display': 'block !important;',
+# 			'buy_lifetime_get_3_month_display': 'none !important;',
+# 			'bogo_display': 'block !important;',
 # 			'campaign_img': 'none !important'
 # 			})
 
@@ -61,9 +61,9 @@ class WelcomeSpecialEN(View):
 		'discount_code': "WelcomeSpecial",
 		'congrats_msg': "Congratulations!",
 		'paypal_code': "TXDFNSF5NFLY2",
-		'banner3_display': 'none !important;',
-		'banner2_display': 'none !important;',
-		'banner_display': 'none !important;',
+		'special_bogo_display': 'none !important;',
+		'buy_lifetime_get_3_month_display': 'block !important;',
+		'bogo_display': 'none !important;',
 		'campaign_img': 'none !important'
 		})
 
@@ -75,7 +75,7 @@ class HolidaySpecial(View):
 		# 	'deal_name': "Holiday Special",
 		# 	'discount_code': "HappyFall",
 		# 	'paypal_code': "HQA9JXFUHWVHY",
-		# 	'banner_display': 'block !important;',
+		# 	'bogo_display': 'block !important;',
 		# 	'campaign_img': 'none !important'
 		# 	})
 		# else:
@@ -85,9 +85,9 @@ class HolidaySpecial(View):
 			'congrats_msg': "Congratulations!",
 			'paypal_code': "HQA9JXFUHWVHY",
 			'offer_valid': "OFFER VALID FOR 48 HOURS",
-			'banner3_display': 'none !important;',
-			'banner2_display': 'none !important;',
-			'banner_display': 'none !important;',
+			'special_bogo_display': 'none !important;',
+			'buy_lifetime_get_3_month_display': 'none !important;',
+			'bogo_display': 'none !important;',
 			'campaign_img': 'block !important'
 			})
 
@@ -97,9 +97,9 @@ class HolidaySpecialVN(View):
 		'deal_name': "Holiday Special",
 		'discount_code': "HOLIDAYSPECIAL",
 		'paypal_code': "HQA9JXFUHWVHY",
-		'banner3_display': 'none !important;',
-		'banner2_display': 'none !important;',
-		'banner_display': 'none !important;',
+		'special_bogo_display': 'none !important;',
+		'buy_lifetime_get_3_month_display': 'none !important;',
+		'bogo_display': 'none !important;',
 		'campaign_img': 'block !important'
 		})
 
@@ -109,9 +109,9 @@ class EmailSpecialVN(View):
 		'deal_name': "Email Special",
 		'discount_code': "EMAILSPECIAL",
 		'paypal_code': "YM27PKCUGT7JQ",
-		'banner3_display': 'none !important;',
-		'banner2_display': 'none !important;',
-		'banner_display': "none !important;",
+		'special_bogo_display': 'none !important;',
+		'buy_lifetime_get_3_month_display': 'none !important;',
+		'bogo_display': "none !important;",
 		})
 
 class AppSpecialVN(View):
@@ -120,9 +120,9 @@ class AppSpecialVN(View):
 		'deal_name': "VIP",
 		'discount_code': "APPSPECIAL",
 		'paypal_code': "TDPW86PAW9BJN",
-		'banner3_display': "none !important;",
-		'banner2_display': "none !important;",
-		'banner_display': "none !important;",
+		'special_bogo_display': "none !important;",
+		'buy_lifetime_get_3_month_display': "none !important;",
+		'bogo_display': "none !important;",
 		'campaign_img': "block !important",
 		})
 
@@ -132,9 +132,9 @@ class CEOSpecialVN(View):
 		'deal_name': "VIP",
 		'discount_code': "CEO_GIFT",
 		'paypal_code': "5DBSUQ87H7QQS",
-		'banner3_display': 'none !important;',
-		'banner2_display': 'block !important;',
-		'banner_display': 'none !important;',
+		'special_bogo_display': 'none !important;',
+		'buy_lifetime_get_3_month_display': 'block !important;',
+		'bogo_display': 'none !important;',
 		'campaign_img': 'none !important'
 		})
 
@@ -144,10 +144,10 @@ class Day7SpecialVN(View):
 		'deal_name': "Day 7",
 		'discount_code': "Day7",
 		'paypal_code': "HL9485MZLV5P2",
-		'banner3_display': 'none !important;',
-		'banner2_display': 'none !important;',
-		'banner_display': 'block !important;',
-		'campaign_img': 'none !important'
+		'special_bogo_display': 'none !important;',
+		'buy_lifetime_get_3_month_display': 'none !important;',
+		'bogo_display': 'none !important;',
+		'campaign_img': 'block !important'
 		})
 
 
@@ -158,11 +158,11 @@ class Day7SpecialEN(View):
 		'discount_code': "Day7",
 		'congrats_msg': "Congratulations!",
 		'paypal_code': "HL9485MZLV5P2",
-		'banner3_display': 'none !important;',
+		'special_bogo_display': 'none !important;',
 		# 'offer_valid': "OFFER VALID FOR 48 HOURS",
-		'banner2_display': 'none !important;',
-		'banner_display': 'block !important;',
-		'campaign_img': 'none !important'
+		'buy_lifetime_get_3_month_display': 'none !important;',
+		'bogo_display': 'none !important;',
+		'campaign_img': 'block !important'
 		})
 
 class FacebookVN(View):
@@ -171,10 +171,10 @@ class FacebookVN(View):
 		'deal_name': "Facebook",
 		'discount_code': "FACEBOOK",
 		'paypal_code': "N8LKABBB55HKC",
-		'banner3_display': 'none !important;',
-		'banner2_display': 'none !important;',
-		'banner_display': 'block !important;',
-		'campaign_img': 'none !important'
+		'special_bogo_display': 'none !important;',
+		'buy_lifetime_get_3_month_display': 'none !important;',
+		'bogo_display': 'none !important;',
+		'campaign_img': 'block !important'
 		})
 
 class FacebookEN(View):
@@ -185,10 +185,10 @@ class FacebookEN(View):
 		'congrats_msg': "Congratulations!",
 		'paypal_code': "N8LKABBB55HKC",
 		'offer_valid': "OFFER VALID FOR 48 HOURS",
-		'banner3_display': 'none !important;',
-		'banner2_display': 'none !important;',
-		'banner_display': 'block !important;',
-		'campaign_img': 'none !important'
+		'special_bogo_display': 'none !important;',
+		'buy_lifetime_get_3_month_display': 'none !important;',
+		'bogo_display': 'none !important;',
+		'campaign_img': 'block !important'
 		})
 
 class CEOSpecialEN(View):
@@ -199,9 +199,9 @@ class CEOSpecialEN(View):
 		'congrats_msg': "Congratulations!",
 		'paypal_code': "5DBSUQ87H7QQS",
 		'offer_valid': "OFFER VALID FOR 48 HOURS",
-		'banner3_display': 'none !important;',
-		'banner2_display': 'block !important;',
-		'banner_display': 'none !important;',
+		'special_bogo_display': 'none !important;',
+		'buy_lifetime_get_3_month_display': 'block !important;',
+		'bogo_display': 'none !important;',
 		'campaign_img': 'none !important'
 		})
 
@@ -213,9 +213,9 @@ class AppSpecialEN(View):
 		'congrats_msg': "Congratulations!",
 		'paypal_code': "TDPW86PAW9BJN",
 		'offer_valid': "OFFER VALID FOR 48 HOURS",
-		'banner3_display': 'none !important;',
-		'banner2_display': "none !important;",
-		'banner_display': "none !important;",
+		'special_bogo_display': 'none !important;',
+		'buy_lifetime_get_3_month_display': "none !important;",
+		'bogo_display': "none !important;",
 		})
 
 class EmailSpecialEN(View):
@@ -226,9 +226,9 @@ class EmailSpecialEN(View):
 		'congrats_msg': "Congratulations!",
 		'paypal_code': "YM27PKCUGT7JQ",
 		'offer_valid': "OFFER VALID FOR 48 HOURS",
-		'banner3_display': 'none !important;',
-		'banner2_display': 'none !important;',
-		'banner_display': "none !important;",
+		'special_bogo_display': 'none !important;',
+		'buy_lifetime_get_3_month_display': 'none !important;',
+		'bogo_display': "none !important;",
 
 		})
 
@@ -260,9 +260,9 @@ class ThayNam(View):
 		"name": "Thay Nam Tieng Anh",
 		"discount_code": "ThayNam",
 		"paypal_ID": "5KF8VQF7JMRMN",
-		'banner3_display': 'none !important;',
-		'banner2_display': 'none !important;',
-		'banner_display': "none !important;"
+		'special_bogo_display': 'none !important;',
+		'buy_lifetime_get_3_month_display': 'none !important;',
+		'bogo_display': "none !important;"
 		})
 
 class DanHauer(View):
@@ -271,9 +271,9 @@ class DanHauer(View):
 		"name": "Dan Hauer",
 		"discount_code": "DanHauer",
 		"paypal_ID": "QV7Y7JSUVNRXE",
-		'banner3_display': 'none !important;',
-		'banner2_display': 'none !important;',
-		'banner_display': "none !important;"
+		'special_bogo_display': 'none !important;',
+		'buy_lifetime_get_3_month_display': 'none !important;',
+		'bogo_display': "none !important;"
 		})
 
 class Promote(View):
@@ -282,9 +282,9 @@ class Promote(View):
 		"name": "Elsa",
 		"discount_code": "ElsaPromo",
 		"paypal_ID": "NUC8WTSGHGWVQ",
-		'banner3_display': 'none !important;',
-		'banner2_display': 'none !important;',
-		'banner_display': "none !important;"
+		'special_bogo_display': 'none !important;',
+		'buy_lifetime_get_3_month_display': 'none !important;',
+		'bogo_display': "none !important;"
 		})
 
 class HoaVan(View):
@@ -293,9 +293,9 @@ class HoaVan(View):
 		"name": "Hoa Van",
 		"discount_code": "HoaVan",
 		"paypal_ID": "SMP862YFSNS2L",
-		'banner3_display': 'none !important;',
-		'banner2_display': 'none !important;',
-		'banner_display': "none !important;"
+		'special_bogo_display': 'none !important;',
+		'buy_lifetime_get_3_month_display': 'none !important;',
+		'bogo_display': "none !important;"
 		})
 
 class Huongmysheo(View):
@@ -304,9 +304,9 @@ class Huongmysheo(View):
 		"deal_name": "Huong Mysheo",
 		"discount_code": "Huongmysheo",
 		"paypal_ID": "CVZHBBDYYJXLE",
-		'banner3_display': 'none !important;',
-		'banner2_display': 'none !important;',
-		'banner_display': "none !important;"
+		'special_bogo_display': 'none !important;',
+		'buy_lifetime_get_3_month_display': 'none !important;',
+		'bogo_display': "none !important;"
 		})
 
 class IELTS(View):
@@ -319,8 +319,8 @@ class IELTS(View):
 		"discount_code": "IELTS",
 		"paypal_ID": "RWQ25G2BN2KMN",
 		"vn_congrats_message": "inline !important",
-		'banner2_display': 'none !important;',
-		"banner_display" : "block !important",
+		'buy_lifetime_get_3_month_display': 'none !important;',
+		"bogo_display" : "block !important",
 		})
 
 class CoQuynh(View):
@@ -329,9 +329,9 @@ class CoQuynh(View):
 		"name": "Co Quynh",
 		"discount_code": "CoQuynh",
 		"paypal_ID": "97TABGWZQUYAL",
-		'banner3_display': 'none !important;',
-		'banner2_display': 'none !important;',
-		'banner_display': "none !important;"
+		'special_bogo_display': 'none !important;',
+		'buy_lifetime_get_3_month_display': 'none !important;',
+		'bogo_display': "none !important;"
 		})
 
 class BacDuong(View):
@@ -340,9 +340,9 @@ class BacDuong(View):
 		"name": "Bac Duong",
 		"discount_code": "BacDuong",
 		"paypal_ID": "3SVULRZV93U7Y",
-		'banner3_display': 'none !important;',
-		'banner2_display': 'none !important;',
-		'banner_display': "none !important;"
+		'special_bogo_display': 'none !important;',
+		'buy_lifetime_get_3_month_display': 'none !important;',
+		'bogo_display': "none !important;"
 		})
 
 class FptDay(View):
@@ -351,9 +351,9 @@ class FptDay(View):
 		"name": "Elsa",
 		"discount_code": "FPTDAY",
 		"paypal_ID": "CVZHBBDYYJXLE",
-		'banner3_display': 'none !important;',
-		'banner2_display': 'none !important;',
-		'banner_display': "none !important;"
+		'special_bogo_display': 'none !important;',
+		'buy_lifetime_get_3_month_display': 'none !important;',
+		'bogo_display': "none !important;"
 		})
 
 class TriangleEnglish(View):
@@ -362,9 +362,9 @@ class TriangleEnglish(View):
 		"name": "Triangle English",
 		"discount_code": "TriangleEnglish",
 		"paypal_ID": "6DRCABR429T5Q",
-		'banner3_display': 'none !important;',
-		'banner2_display': 'none !important;',
-		'banner_display': "none !important;"
+		'special_bogo_display': 'none !important;',
+		'buy_lifetime_get_3_month_display': 'none !important;',
+		'bogo_display': "none !important;"
 		})
 
 class KennyN(View):
@@ -373,9 +373,9 @@ class KennyN(View):
 		"name": "Kenny N",
 		"discount_code": "KennyN",
 		"paypal_ID": "Y5WG6ZJRZA8NN",
-		'banner3_display': 'none !important;',
-		'banner2_display': 'none !important;',
-		'banner_display': "none !important;"
+		'special_bogo_display': 'none !important;',
+		'buy_lifetime_get_3_month_display': 'none !important;',
+		'bogo_display': "none !important;"
 		})
 
 class MoonESL(View):
@@ -384,9 +384,9 @@ class MoonESL(View):
 		"name": "Moon ESL",
 		"discount_code": "MoonESL",
 		"paypal_ID": "W7Y3RWRER6KNY",
-		'banner3_display': 'none !important;',
-		'banner2_display': 'none !important;',
-		'banner_display': "none !important;"
+		'special_bogo_display': 'none !important;',
+		'buy_lifetime_get_3_month_display': 'none !important;',
+		'bogo_display': "none !important;"
 		})
 
 #different price
@@ -564,7 +564,7 @@ class ThaiDinh(View):
 		"name": "Thai Dinh",
 		"discount_code": "ThaiDinh",
 		"paypal_ID": "28BBWNRS66HSL",
-		"banner_display": "block !important",
+		"bogo_display": "block !important",
 		"offer_valid": "31/10",
 		"offer_valid_en": "Until 10/31"
 		})
