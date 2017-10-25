@@ -233,6 +233,14 @@ class EmailSpecialEN(View):
 		})
 
 # JOBS PAGES
+class JuniorBackend(View):
+	def get(self, request):
+		return render(request, 'pages/junior_backend.html')
+
+class JuniorFrontend(View):
+	def get(self, request):
+		return render(request, 'pages/junior_frontend.html')
+
 class SP(View):
 	def get(self, request):
 		return render(request, 'pages/sp.html')
