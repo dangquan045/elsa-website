@@ -568,13 +568,13 @@ class UCAN(View):
 
 class ThaiDinh(View):
 	def get(self, request):
-		return render(request, 'pages/thaidinh.html', {
+		return render(request, 'pages/misslan_template.html', {
 		"name": "Thai Dinh",
 		"discount_code": "ThaiDinh",
 		"paypal_ID": "28BBWNRS66HSL",
-		"bogo_display": "block !important",
-		"offer_valid": "31/10",
-		"offer_valid_en": "Until 10/31"
+		# "bogo_display": "none !important",
+		# "offer_valid": "31/10",
+		# "offer_valid_en": "Until 10/31"
 		})
 
 class MissLan(View):
