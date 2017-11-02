@@ -490,7 +490,10 @@ class Choimirai(View):
 		return render(request, 'pages/choimirai.html', {
 		"name": "The Choimirai Company",
 		"discount_code": "Choimirai",
-		"paypal_ID": "TLWRCLWM5NM5L"
+		# 85off button
+		"paypal_ID": "7E5RBVPT7W4EC"
+		# regular button
+		# "paypal_ID": "TLWRCLWM5NM5L"
 		})
 
 class NikPeachey(View):
