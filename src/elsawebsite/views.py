@@ -22,28 +22,28 @@ def _getIP(request):
 #
 class TestHoliday(View):
 	def get(self, request):
-		# country = _getIP(request)
-		# if(country == 'VN'):
-		return render(request, 'pages/holidaySpecialVN_template.html', {
-		'deal_name': "Holiday Special",
-		'discount_code': "HappyFall",
-		'paypal_code': "HQA9JXFUHWVHY",
-		'special_bogo_display': 'block !important;',
-		'buy_lifetime_get_3_month_display': 'none !important;',
-		'bogo_display': 'block !important;',
-		'campaign_img': 'none !important'
-		})
-		# else:
-			# return render(request, 'pages/holidaySpecial_template.html', {
-			# 'deal_name': "Holiday Special",
-			# 'discount_code': "HOLIDAYSPECIAL",
-			# 'congrats_msg': "Congratulations!",
-			# 'paypal_code': "HQA9JXFUHWVHY",
-			# 'offer_valid': "OFFER VALID FOR 48 HOURS",
-			# 'buy_lifetime_get_3_month_display': 'none !important;',
-			# 'bogo_display': 'block !important;',
-			# 'campaign_img': 'none !important'
-			# })
+		country = _getIP(request)
+		if(country == 'VN'):
+			return render(request, 'pages/holidaySpecialVN_template.html', {
+			'deal_name': "Holiday Special",
+			'discount_code': "HappyFall",
+			'paypal_code': "HQA9JXFUHWVHY",
+			'special_bogo_display': 'block !important;',
+			'buy_lifetime_get_3_month_display': 'none !important;',
+			'bogo_display': 'block !important;',
+			'campaign_img': 'none !important'
+			})
+		else:
+			return render(request, 'pages/holidaySpecial_template.html', {
+			'deal_name': "Holiday Special",
+			'discount_code': "HOLIDAYSPECIAL",
+			'congrats_msg': "Congratulations!",
+			'paypal_code': "HQA9JXFUHWVHY",
+			'offer_valid': "OFFER VALID FOR 48 HOURS",
+			'buy_lifetime_get_3_month_display': 'none !important;',
+			'bogo_display': 'block !important;',
+			'campaign_img': 'none !important'
+			})
 
 #DISCOUNT CAMPAIGNS
 class EPower(View):
