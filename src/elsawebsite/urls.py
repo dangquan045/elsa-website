@@ -109,7 +109,7 @@ urlpatterns = [
 	url(r"^(?i)discount$", views.Discount.as_view(), name="discount"),
 	url(r"^lifetimediscount$", views.LifetimeDiscount.as_view(), name="lifetimediscount"),
 	url(r"^(?i)promote$", views.Promote.as_view(), name="promote"),
-	# url(r"^(?i)Testholiday$", views.TestHoliday.as_view(), name="Testholiday"),
+	url(r"^(?i)Testholiday$", views.TestHoliday.as_view(), name="Testholiday"),
 
 	# VN holiday promos
 	url(r"^(?i)holidaySpecial-vn$", views.HolidaySpecialVN.as_view(), name="holidaySpecial-vn"),
