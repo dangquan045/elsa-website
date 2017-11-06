@@ -58,7 +58,7 @@ class EPower(View):
 class SpecialOffer(View):
 	def get(self, request):
 		return render(request, 'pages/holidaySpecial_template.html', {
-		'deal_name': "Special Offer",
+		'deal_name': "Just For You",
 		'discount_code': "SPECIALOFFER",
 		'congrats_msg': "Congratulations!",
 		'paypal_code': "ZHG5GCLX5CG54",
@@ -244,7 +244,6 @@ class FacebookEN(View):
 		'bogo_display': 'none !important;',
 		'campaign_img': 'none !important'
 		})
-
 
 # JOBS PAGES
 class JuniorBackend(View):
