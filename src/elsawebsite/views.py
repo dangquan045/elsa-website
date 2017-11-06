@@ -15,6 +15,7 @@ def _getIP(request):
 	ip = request.META['REMOTE_ADDR']
 	# ip="169.233.195.230"
 	# ip = "112.78.1.170"
+	logging.debug("header", response['country_code'])
 	response = reader.country(ip)
 	logging.debug("iso_code", response['country_code'])
 	print(response['country_code'])
@@ -54,6 +55,20 @@ class EPower(View):
 		'paypal_ID': "WN65U5JL597G2"
 	})
 
+class SpecialOffer(View):
+	def get(self, request):
+		return render(request, 'pages/holidaySpecial_template.html', {
+		'deal_name': "Special Offer",
+		'discount_code': "SPECIALOFFER",
+		'congrats_msg': "Congratulations!",
+		'paypal_code': "ZHG5GCLX5CG54",
+		'offer_valid': "OFFER VALID FOR 48 HOURS",
+		'special_bogo_display': 'none !important;',
+		'buy_lifetime_get_3_month_display': 'none !important;',
+		'bogo_display': 'none !important;',
+		'campaign_img': 'none !important'
+		})
+
 class WelcomeSpecialEN(View):
 	def get(self, request):
 		return render(request, 'pages/holidaySpecial_template.html', {
@@ -88,7 +103,7 @@ class HolidaySpecial(View):
 			'special_bogo_display': 'none !important;',
 			'buy_lifetime_get_3_month_display': 'none !important;',
 			'bogo_display': 'none !important;',
-			'campaign_img': 'block !important'
+			'campaign_img': 'none !important'
 			})
 
 class HolidaySpecialVN(View):
@@ -100,9 +115,21 @@ class HolidaySpecialVN(View):
 		'special_bogo_display': 'none !important;',
 		'buy_lifetime_get_3_month_display': 'none !important;',
 		'bogo_display': 'none !important;',
-		'campaign_img': 'block !important'
+		'campaign_img': 'none !important'
 		})
 
+class EmailSpecialEN(View):
+	def get(self, request):
+		return render(request, 'pages/holidaySpecial_template.html', {
+		'deal_name': "Fall ",
+		'discount_code': "EMAILSPECIAL",
+		'congrats_msg': "Congratulations!",
+		'paypal_code': "YM27PKCUGT7JQ",
+		'offer_valid': "OFFER VALID FOR 48 HOURS",
+		'special_bogo_display': 'none !important;',
+		'buy_lifetime_get_3_month_display': 'none !important;',
+		'bogo_display': "none !important;",
+		})
 class EmailSpecialVN(View):
 	def get(self, request):
 		return render(request, 'pages/holidaySpecialVN_template.html', {
@@ -111,6 +138,19 @@ class EmailSpecialVN(View):
 		'paypal_code': "YM27PKCUGT7JQ",
 		'special_bogo_display': 'none !important;',
 		'buy_lifetime_get_3_month_display': 'none !important;',
+		'bogo_display': "none !important;",
+		})
+
+class AppSpecialEN(View):
+	def get(self, request):
+		return render(request, 'pages/holidaySpecial_template.html', {
+		'deal_name': "Fall ",
+		'discount_code': "APPSPECIAL",
+		'congrats_msg': "Congratulations!",
+		'paypal_code': "TDPW86PAW9BJN",
+		'offer_valid': "OFFER VALID FOR 48 HOURS",
+		'special_bogo_display': 'none !important;',
+		'buy_lifetime_get_3_month_display': "none !important;",
 		'bogo_display': "none !important;",
 		})
 
@@ -123,7 +163,21 @@ class AppSpecialVN(View):
 		'special_bogo_display': "none !important;",
 		'buy_lifetime_get_3_month_display': "none !important;",
 		'bogo_display': "none !important;",
-		'campaign_img': "block !important",
+		'campaign_img': "none !important",
+		})
+
+class CEOSpecialEN(View):
+	def get(self, request):
+		return render(request, 'pages/holidaySpecial_template.html', {
+		'deal_name': "VIP",
+		'discount_code': "CEO_GIFT",
+		'congrats_msg': "Congratulations!",
+		'paypal_code': "5DBSUQ87H7QQS",
+		'offer_valid': "OFFER VALID FOR 48 HOURS",
+		'special_bogo_display': 'none !important;',
+		'buy_lifetime_get_3_month_display': 'block !important;',
+		'bogo_display': 'none !important;',
+		'campaign_img': 'none !important'
 		})
 
 class CEOSpecialVN(View):
@@ -147,7 +201,7 @@ class Day7SpecialVN(View):
 		'special_bogo_display': 'none !important;',
 		'buy_lifetime_get_3_month_display': 'none !important;',
 		'bogo_display': 'none !important;',
-		'campaign_img': 'block !important'
+		'campaign_img': 'none !important'
 		})
 
 
@@ -162,7 +216,7 @@ class Day7SpecialEN(View):
 		# 'offer_valid': "OFFER VALID FOR 48 HOURS",
 		'buy_lifetime_get_3_month_display': 'none !important;',
 		'bogo_display': 'none !important;',
-		'campaign_img': 'block !important'
+		'campaign_img': 'none !important'
 		})
 
 class FacebookVN(View):
@@ -174,7 +228,7 @@ class FacebookVN(View):
 		'special_bogo_display': 'none !important;',
 		'buy_lifetime_get_3_month_display': 'none !important;',
 		'bogo_display': 'none !important;',
-		'campaign_img': 'block !important'
+		'campaign_img': 'none !important'
 		})
 
 class FacebookEN(View):
@@ -188,49 +242,9 @@ class FacebookEN(View):
 		'special_bogo_display': 'none !important;',
 		'buy_lifetime_get_3_month_display': 'none !important;',
 		'bogo_display': 'none !important;',
-		'campaign_img': 'block !important'
-		})
-
-class CEOSpecialEN(View):
-	def get(self, request):
-		return render(request, 'pages/holidaySpecial_template.html', {
-		'deal_name': "VIP",
-		'discount_code': "CEO_GIFT",
-		'congrats_msg': "Congratulations!",
-		'paypal_code': "5DBSUQ87H7QQS",
-		'offer_valid': "OFFER VALID FOR 48 HOURS",
-		'special_bogo_display': 'none !important;',
-		'buy_lifetime_get_3_month_display': 'block !important;',
-		'bogo_display': 'none !important;',
 		'campaign_img': 'none !important'
 		})
 
-class AppSpecialEN(View):
-	def get(self, request):
-		return render(request, 'pages/holidaySpecial_template.html', {
-		'deal_name': "Fall ",
-		'discount_code': "APPSPECIAL",
-		'congrats_msg': "Congratulations!",
-		'paypal_code': "TDPW86PAW9BJN",
-		'offer_valid': "OFFER VALID FOR 48 HOURS",
-		'special_bogo_display': 'none !important;',
-		'buy_lifetime_get_3_month_display': "none !important;",
-		'bogo_display': "none !important;",
-		})
-
-class EmailSpecialEN(View):
-	def get(self, request):
-		return render(request, 'pages/holidaySpecial_template.html', {
-		'deal_name': "Fall ",
-		'discount_code': "EMAILSPECIAL",
-		'congrats_msg': "Congratulations!",
-		'paypal_code': "YM27PKCUGT7JQ",
-		'offer_valid': "OFFER VALID FOR 48 HOURS",
-		'special_bogo_display': 'none !important;',
-		'buy_lifetime_get_3_month_display': 'none !important;',
-		'bogo_display': "none !important;",
-
-		})
 
 # JOBS PAGES
 class JuniorBackend(View):
