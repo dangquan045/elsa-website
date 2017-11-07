@@ -133,6 +133,7 @@ class EmailSpecialEN(View):
 			'special_bogo_display': 'none !important;',
 			'buy_lifetime_get_3_month_display': 'none !important;',
 			'bogo_display': "none !important;",
+			'campaign_img': "none !important",
 			})
 		else:
 			return render(request, 'pages/holidaySpecial_template.html', {
@@ -144,6 +145,7 @@ class EmailSpecialEN(View):
 			'special_bogo_display': 'none !important;',
 			'buy_lifetime_get_3_month_display': 'none !important;',
 			'bogo_display': "none !important;",
+			'campaign_img': "none !important",
 			})
 
 
@@ -181,6 +183,7 @@ class AppSpecialEN(View):
 			'special_bogo_display': 'none !important;',
 			'buy_lifetime_get_3_month_display': "none !important;",
 			'bogo_display': "none !important;",
+			'campaign_img': "none !important",
 			})
 
 # class AppSpecialVN(View):
