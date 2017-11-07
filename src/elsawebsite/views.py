@@ -10,15 +10,18 @@ import logging
 from django.contrib.gis.geoip2 import GeoIP2
 
 reader = GeoIP2(settings.GEOIP_PATH)
+def get_client_ip(request):
 
 def _getIP(request):
-	ip = request.META['REMOTE_ADDR']
-	# ip="169.233.195.230"
-	# ip = "112.78.1.170"
-	logging.debug("header", response['country_code'])
+	x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
+	if x_forwarded_for:
+		ip = x_forwarded_for.split(',')[2]
+	else:
+		ip = request.META.get('REMOTE_ADDR')
 	response = reader.country(ip)
+	logging.debug('IP', ip)
+	logging.debug("header", response['country_code'])
 	logging.debug("iso_code", response['country_code'])
-	print(response['country_code'])
 	return(response['country_code'])
 #
 class TestHoliday(View):
