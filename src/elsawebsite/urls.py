@@ -138,6 +138,7 @@ urlpatterns = [
 	url(r"^(?i)appspecial-vn$", RedirectView.as_view(pattern_name='appspecial', permanent=True)),
 	url(r"^(?i)day7special-vn$", RedirectView.as_view(pattern_name='day7special-en', permanent=True)),
 	url(r"^(?i)welcomespecial-vn$", RedirectView.as_view(pattern_name='welcomespecial-en', permanent=True)),
+	url(r"^(?i)holidaySpecial-vn$", RedirectView.as_view(pattern_name='holidaySpecial', permanent=True)),
 
 	# google verification
 	url(r"^googlec7e62fe3a5ce64c9.html$", views.GoogleSearch.as_view(), name="googlec7e62fe3a5ce64c9"),
