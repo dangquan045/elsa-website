@@ -10,7 +10,6 @@ import logging
 from django.contrib.gis.geoip2 import GeoIP2
 
 reader = GeoIP2(settings.GEOIP_PATH)
-def get_client_ip(request):
 
 def _getIP(request):
 	x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
