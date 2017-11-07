@@ -13,8 +13,10 @@ reader = GeoIP2(settings.GEOIP_PATH)
 
 def _getIP(request):
 	x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
+	logging.debug("x_forwarded_for", x_forwarded_for)
 	if x_forwarded_for:
-		ip = x_forwarded_for.split(',')[2]
+		ip = x_forwarded_for.split(',')[0]
+		logging.debug('IP', ip)
 	else:
 		ip = request.META.get('REMOTE_ADDR')
 	response = reader.country(ip)
