@@ -58,7 +58,7 @@ INSTALLED_APPS = [
 	# "django.contrib.messages",
 	"django.contrib.staticfiles",
 	"django.contrib.gis.geoip2",
-	"axes",
+	# "axes",
 ]
 
 MIDDLEWARE_CLASSES = [
@@ -140,7 +140,7 @@ USE_L10N = False
 
 USE_TZ = False
 
-AXES_BEHIND_REVERSE_PROXY = True
+# AXES_BEHIND_REVERSE_PROXY = True
 
 
 # Static files (CSS, JavaScript, Images)
