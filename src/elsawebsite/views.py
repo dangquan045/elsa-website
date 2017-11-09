@@ -110,17 +110,17 @@ class HolidaySpecial(View):
 			'campaign_img': 'none !important'
 			})
 
-# class HolidaySpecialVN(View):
-# 	def get(self, request):
-# 		return render(request, 'pages/holidaySpecialVN_template.html', {
-# 		'deal_name': "Holiday Special",
-# 		'discount_code': "HOLIDAYSPECIAL",
-# 		'paypal_code': "HQA9JXFUHWVHY",
-# 		'special_bogo_display': 'none !important;',
-# 		'buy_lifetime_get_3_month_display': 'none !important;',
-# 		'bogo_display': 'none !important;',
-# 		'campaign_img': 'none !important'
-# 		})
+class HolidaySpecialVN(View):
+	def get(self, request):
+		return render(request, 'pages/holidaySpecialVN_template.html', {
+		'deal_name': "Holiday Special",
+		'discount_code': "HOLIDAYSPECIAL",
+		'paypal_code': "HQA9JXFUHWVHY",
+		'special_bogo_display': 'none !important;',
+		'buy_lifetime_get_3_month_display': 'none !important;',
+		'bogo_display': 'none !important;',
+		'campaign_img': 'none !important'
+		})
 
 class EmailSpecialEN(View):
 	def get(self, request):
@@ -149,16 +149,16 @@ class EmailSpecialEN(View):
 			})
 
 
-# class EmailSpecialVN(View):
-# 	def get(self, request):
-# 		return render(request, 'pages/holidaySpecialVN_template.html', {
-# 		'deal_name': "Email Special",
-# 		'discount_code': "EMAILSPECIAL",
-# 		'paypal_code': "YM27PKCUGT7JQ",
-# 		'special_bogo_display': 'none !important;',
-# 		'buy_lifetime_get_3_month_display': 'none !important;',
-# 		'bogo_display': "none !important;",
-# 		})
+class EmailSpecialVN(View):
+	def get(self, request):
+		return render(request, 'pages/holidaySpecialVN_template.html', {
+		'deal_name': "Email Special",
+		'discount_code': "EMAILSPECIAL",
+		'paypal_code': "YM27PKCUGT7JQ",
+		'special_bogo_display': 'none !important;',
+		'buy_lifetime_get_3_month_display': 'none !important;',
+		'bogo_display': "none !important;",
+		})
 
 class AppSpecialEN(View):
 	def get(self, request):
@@ -186,17 +186,17 @@ class AppSpecialEN(View):
 			'campaign_img': "none !important",
 			})
 
-# class AppSpecialVN(View):
-# 	def get(self, request):
-# 		return render(request, 'pages/holidaySpecialVN_template.html', {
-# 		'deal_name': "VIP",
-# 		'discount_code': "APPSPECIAL",
-# 		'paypal_code': "TDPW86PAW9BJN",
-# 		'special_bogo_display': "none !important;",
-# 		'buy_lifetime_get_3_month_display': "none !important;",
-# 		'bogo_display': "none !important;",
-# 		'campaign_img': "none !important",
-# 		})
+class AppSpecialVN(View):
+	def get(self, request):
+		return render(request, 'pages/holidaySpecialVN_template.html', {
+		'deal_name': "VIP",
+		'discount_code': "APPSPECIAL",
+		'paypal_code': "TDPW86PAW9BJN",
+		'special_bogo_display': "none !important;",
+		'buy_lifetime_get_3_month_display': "none !important;",
+		'bogo_display': "none !important;",
+		'campaign_img': "none !important",
+		})
 
 class CEOSpecialEN(View):
 	def get(self, request):
@@ -224,17 +224,17 @@ class CEOSpecialEN(View):
 			'campaign_img': 'none !important'
 			})
 
-# class CEOSpecialVN(View):
-# 	def get(self, request):
-# 		return render(request, 'pages/holidaySpecialVN_template.html', {
-# 		'deal_name': "VIP",
-# 		'discount_code': "CEO_GIFT",
-# 		'paypal_code': "5DBSUQ87H7QQS",
-# 		'special_bogo_display': 'none !important;',
-# 		'buy_lifetime_get_3_month_display': 'block !important;',
-# 		'bogo_display': 'none !important;',
-# 		'campaign_img': 'none !important'
-# 		})
+class CEOSpecialVN(View):
+	def get(self, request):
+		return render(request, 'pages/holidaySpecialVN_template.html', {
+		'deal_name': "VIP",
+		'discount_code': "CEO_GIFT",
+		'paypal_code': "5DBSUQ87H7QQS",
+		'special_bogo_display': 'none !important;',
+		'buy_lifetime_get_3_month_display': 'block !important;',
+		'bogo_display': 'none !important;',
+		'campaign_img': 'none !important'
+		})
 
 class Day7SpecialEN(View):
 	def get(self, request):
@@ -261,17 +261,17 @@ class Day7SpecialEN(View):
 			'campaign_img': 'none !important'
 			})
 
-# class Day7SpecialVN(View):
-# 	def get(self, request):
-# 		return render(request, 'pages/holidaySpecialVN_template.html', {
-# 		'deal_name': "Day 7",
-# 		'discount_code': "Day7",
-# 		'paypal_code': "HL9485MZLV5P2",
-# 		'special_bogo_display': 'none !important;',
-# 		'buy_lifetime_get_3_month_display': 'none !important;',
-# 		'bogo_display': 'none !important;',
-# 		'campaign_img': 'none !important'
-# 		})
+class Day7SpecialVN(View):
+	def get(self, request):
+		return render(request, 'pages/holidaySpecialVN_template.html', {
+		'deal_name': "Day 7",
+		'discount_code': "Day7",
+		'paypal_code': "HL9485MZLV5P2",
+		'special_bogo_display': 'none !important;',
+		'buy_lifetime_get_3_month_display': 'none !important;',
+		'bogo_display': 'none !important;',
+		'campaign_img': 'none !important'
+		})
 
 class FacebookEN(View):
 	def get(self, request):
@@ -299,17 +299,17 @@ class FacebookEN(View):
 			'campaign_img': 'none !important'
 			})
 
-# class FacebookVN(View):
-# 	def get(self, request):
-# 		return render(request, 'pages/holidaySpecialVN_template.html', {
-# 		'deal_name': "Facebook",
-# 		'discount_code': "FACEBOOK",
-# 		'paypal_code': "N8LKABBB55HKC",
-# 		'special_bogo_display': 'none !important;',
-# 		'buy_lifetime_get_3_month_display': 'none !important;',
-# 		'bogo_display': 'none !important;',
-# 		'campaign_img': 'none !important'
-# 		})
+class FacebookVN(View):
+	def get(self, request):
+		return render(request, 'pages/holidaySpecialVN_template.html', {
+		'deal_name': "Facebook",
+		'discount_code': "FACEBOOK",
+		'paypal_code': "N8LKABBB55HKC",
+		'special_bogo_display': 'none !important;',
+		'buy_lifetime_get_3_month_display': 'none !important;',
+		'bogo_display': 'none !important;',
+		'campaign_img': 'none !important'
+		})
 
 # JOBS PAGES
 class JuniorBackend(View):
