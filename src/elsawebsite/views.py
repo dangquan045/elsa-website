@@ -39,7 +39,7 @@ class Singles(View):
 		return render(request, 'pages/singleSpecial_template.html', {
 		'deal_name': "Just For You",
 		'discount_code': "SINGLES",
-		'congrats_msg': "Congratulations!",
+		'congrats_msg': "Let’s celebrate Singles’ Day. ",
 		'paypal_code': "ZJS66949GZRGS",
 		'offer_valid': "OFFER VALID FOR 11/11",
 		'special_bogo_display': 'none !important;',
