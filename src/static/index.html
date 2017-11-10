@@ -15,6 +15,7 @@
 
 		<!-- CSS -->
 		<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Quicksand:400,700,300' rel='stylesheet' type='text/css">
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Helvetica+Neue:400,700,300' rel='stylesheet' type='text/css">
 		<link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
 		<link rel="stylesheet" href="assets/typicons/typicons.min.css">
 		<link rel="stylesheet" href="assets/css/animate.css">
@@ -95,38 +96,46 @@
 					opacity: .9 !important;
 				}*/
 				.banner {
+					font-family: Helvetica Neue !important;
 					/*border-radius: 500px !important;*/
 					text-align: center;
 					padding: 25px 10px;
-					border-radius: 20px;
-					background: #f29222;
+					border-radius: 0px;
+					background: #fafafa;
 					font-weight: 700;
 					color: white !important;
 					border-image: 🎃;
 				}
 				.banner > h3 {
 				  font-size: 1.5em;
-				  color: white !important;
-				  font-weight: 700;
-				  text-shadow: 0 0 3px rgba(0, 0, 0, .75);
+				  color: #111111 !important;
+				  font-weight: 400;
+				  /*text-shadow: 0 0 3px rgba(0, 0, 0, .75);*/
 				}
 				.banner > h5 {
-					color: white !important;
-					text-shadow: 0 0 1px rgba(0, 0, 0, .75);
+					color: #111111 !important;
+					font-weight: 400;
+					/*text-shadow: 0 0 1px rgba(0, 0, 0, .75);*/
+				}
+
+				.banner > h3 > small {
+					color: #111111 !important;
+					font-weight: 400;
+					/*text-shadow: 0 0 1px rgba(0, 0, 0, .75);*/
 				}
 				#banner-btn {
-					background: #522713 !important;
-					border: none;
-					border-radius: 5px;
+					background-color: #0070c9 !important;
+					background: linear-gradient(#42a1ec, #0070c9) !important;
+					border-radius: 4px;
+					border: 1px solid #07c;
 					/*padding: 10px;*/
-					font-size: 175%;
+					font-size: 125%;
 					color: white;
-					font-weight: 700;
-					text-shadow: 0 0 50px white;
-					box-shadow:  0 2px 2px 0 rgba(0,0,0,0.14), 0 1px 5px 0 rgba(0,0,0,0.12), 0 3px 1px -2px rgba(0,0,0,0.2);
+					font-weight: 300;
+					/*text-shadow: 0 0 50px white;*/
+					/*box-shadow:  0 2px 2px 0 rgba(0,0,0,0.14), 0 1px 5px 0 rgba(0,0,0,0.12), 0 3px 1px -2px rgba(0,0,0,0.2);*/
 				}
 				#banner-btn:hover {
-					background: #522713 !important;
 					opacity: .75;
 				}
 
@@ -163,14 +172,20 @@
 				}
 		@media (max-width : 375px)
 		{
-		  .btn-link-2, .btn-link-1
-		  {
-			width: 150px;
-		  }
-		  .top-content .top-big-link
-		  {
-			margin-top: -15px;
-		  }
+		.banner > h3, .banner > h5 {
+			font-size: 80% !important;
+		}
+		.banner > div > img {
+			width: 80% !important;
+		}
+		.btn-link-2, .btn-link-1
+		{
+		width: 150px;
+		}
+		.top-content .top-big-link
+		{
+		margin-top: -15px;
+		}
 		}
 		@media (max-width: 320px)
 		{
@@ -212,7 +227,7 @@
 			padding: 0px 0 100px 0;
 		  }
 		}
-				</style>
+	</style>
 
 	<!-- User Heat Tag -->
 	<script type="text/javascript">
@@ -252,33 +267,27 @@
 						<!-- Collect the nav links, forms, and other content for toggling -->
 						<div class="collapse navbar-collapse" id="top-navbar-1">
 							<ul class="nav navbar-nav navbar-right">
-				  <li><a rel="nofollow" href="https://www.elsaspeak.com/home">Home</a></li>
-				  <li><a href="https://elsaspeak.com/about">About</a></li>
-				<li><a rel="nofollow" href="https://blog.elsaspeak.com/">Blog</a></li>
-				<li><a href="https://elsaspeak.com/contact">Contact</a></li>
-				<li><a href="https://elsaspeak.com/careers">Careers</a></li>
-				  <!-- <li><a class="scroll-link" href="#app-features">Features</a></li> -->
-				  <!-- <li><a class="scroll-link" href="#how-it-works">How it works</a></li> -->
-				  <!-- <li><a class="scroll-link" href="#about-us">Team</a> -->
-								<!-- <li><a class="scroll-link" href="#testimonials">Reviews</a></li> -->
-				  <!-- <li><a href="media">In the press</a></li> -->
-				<!-- <li><a href="careers">Careers</a></li> -->
-				  <!-- <li><a rel="nofollow" href="https://www.elsanow.io/login">Have a voucher?</a></li> -->
-
+								<li><a rel="nofollow" href="https://www.elsaspeak.com/home">Home</a></li>
+								<li><a href="https://elsaspeak.com/about">About</a></li>
+								<li><a rel="nofollow" href="https://blog.elsaspeak.com/">Blog</a></li>
+								<li><a href="https://elsaspeak.com/contact">Contact</a></li>
+								<li><a href="https://elsaspeak.com/careers">Careers</a></li>
 							</ul>
 						</div>
 					</div>
 				</nav>
-				<!-- <div class="container">
-					<a id="banner" href="https://www.elsaspeak.com/holidaySpecial"><div class="banner">
+				<!-- <div class="container"> -->
+					<a id="banner" href="https://elsaspeak.blog/2017/11/04/elsa-celebrates-cyber-monday-with-iphonex-giveaway/">
+						<div class="banner">
+							<h3>Cyber Monday is coming!</h3>
 
-						<h3><span style="font-size: 120%;">🎃</span>  Happy Halloween!  <span style="font-size: 120%;">🎃</span></h3>
-						<h3>&nbsp;&nbsp;The trick is to treat yourself... to 80% OFF ELSA Pro's Lifetime membership.</h3>
-						<button id="banner-btn">Buy Now!</button>
-						<h5><small style="color: white !important;">Today only! Click here to claim your offer!</small></h5>
-					</div>
+							<h3>Celebrate with Elsa's iPhone X Giveaway! <strong>#ElsaXiPhoneX</strong></h3>
+							<div><img src="assets/img/devices/iphoneX2.png" alt="Win an iPhone X!" width="20%"></div>
+							<br>
+							<button id="banner-btn">SEE HOW TO ENTER</button>
+						</div>
 					</a>
-				</div> -->
+				<!-- </div> -->
 				<div class="inner-bg">
 
 					<div class="container">
@@ -609,6 +618,15 @@
 		<script src="assets/js/jquery.magnific-popup.min.js"></script>
 		<script src="//cdnjs.cloudflare.com/ajax/libs/Readmore.js/2.1.0/readmore.min.js"></script>
 		<script src="assets/js/scripts.js"></script>
+		<script type="text/javascript">
+			window._mfq = window._mfq || [];
+			(function() {
+			var mf = document.createElement("script");
+			mf.type = "text/javascript"; mf.async = true;
+			mf.src = "//cdn.mouseflow.com/projects/d50708cf-f66e-4a59-ace1-aa17c6c30936.js";
+			document.getElementsByTagName("head")[0].appendChild(mf);
+			})();
+		</script>
 
 
 	</body>
