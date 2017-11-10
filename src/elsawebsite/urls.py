@@ -110,8 +110,8 @@ urlpatterns = [
 	url(r"^(?i)discount$", views.Discount.as_view(), name="discount"),
 	url(r"^lifetimediscount$", views.LifetimeDiscount.as_view(), name="lifetimediscount"),
 	url(r"^(?i)promote$", views.Promote.as_view(), name="promote"),
-	url(r"^(?i)Testholiday$", views.TestHoliday.as_view(), name="Testholiday"),
 	url(r"^(?i)specialoffer$", views.SpecialOffer.as_view(), name="specialoffer"),
+	url(r"^(?i)singles$", views.Singles.as_view(), name="singles-vn"),
 
 	# VN holiday promos
 	url(r"^(?i)holidaySpecial-vn$", views.HolidaySpecialVN.as_view(), name="holidaySpecial-vn"),
@@ -122,6 +122,8 @@ urlpatterns = [
 	url(r"^(?i)emailspecial-vn$", views.EmailSpecialVN.as_view(), name="emailspecial-vn"),
 	url(r"^(?i)vipdeal-vn$", RedirectView.as_view(pattern_name='ceospecial-vn', permanent=True)),
 	url(r"^(?i)epower$", views.EPower.as_view(), name="epower"),
+	url(r"^(?i)singles-vn$", views.SinglesVN.as_view(), name="singles-vn"),
+
 
 	# Old links (redirected)
 	url(r"^(?i)vipdeal$", RedirectView.as_view(pattern_name='ceospecial-en', permanent=True)),

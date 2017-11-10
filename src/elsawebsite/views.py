@@ -24,31 +24,6 @@ def _getIP(request):
 	logging.debug("header", response['country_code'])
 	logging.debug("iso_code", response['country_code'])
 	return(response['country_code'])
-#
-class TestHoliday(View):
-	def get(self, request):
-		country = _getIP(request)
-		if(country == 'VN'):
-			return render(request, 'pages/holidaySpecialVN_template.html', {
-			'deal_name': "Holiday Special",
-			'discount_code': "HappyFall",
-			'paypal_code': "HQA9JXFUHWVHY",
-			'special_bogo_display': 'block !important;',
-			'buy_lifetime_get_3_month_display': 'none !important;',
-			'bogo_display': 'block !important;',
-			'campaign_img': 'none !important'
-			})
-		else:
-			return render(request, 'pages/holidaySpecial_template.html', {
-			'deal_name': "Holiday Special",
-			'discount_code': "HOLIDAYSPECIAL",
-			'congrats_msg': "Congratulations!",
-			'paypal_code': "HQA9JXFUHWVHY",
-			'offer_valid': "OFFER VALID FOR 48 HOURS",
-			'buy_lifetime_get_3_month_display': 'none !important;',
-			'bogo_display': 'block !important;',
-			'campaign_img': 'none !important'
-			})
 
 #DISCOUNT CAMPAIGNS
 class EPower(View):
@@ -58,6 +33,34 @@ class EPower(View):
 		'discount_code': "E-Power",
 		'paypal_ID': "WN65U5JL597G2"
 	})
+
+class Singles(View):
+	def get(self, request):
+		return render(request, 'pages/singleSpecial_template.html', {
+		'deal_name': "Just For You",
+		'discount_code': "SINGLES",
+		'congrats_msg': "Congratulations!",
+		'paypal_code': "ZJS66949GZRGS",
+		'offer_valid': "OFFER VALID FOR 11/11",
+		'special_bogo_display': 'none !important;',
+		'buy_lifetime_get_3_month_display': 'none !important;',
+		'bogo_display': 'none !important;',
+		'campaign_img': 'block !important'
+		})
+
+class SinglesVN(View):
+	def get(self, request):
+		return render(request, 'pages/singleSpecialVN_template.html', {
+		'deal_name': "Just For You",
+		'discount_code': "SINGLES",
+		'paypal_code': "ZJS66949GZRGS",
+		'special_bogo_display': 'none !important;',
+		'buy_lifetime_get_3_month_display': 'none !important;',
+		'bogo_display': 'none !important;',
+		'campaign_img': 'block !important',
+		'offer_valid_vn': "11/11",
+		})
+
 
 class SpecialOffer(View):
 	def get(self, request):

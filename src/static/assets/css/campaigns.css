@@ -17,7 +17,9 @@ body {
   background: rgba(80, 80, 80, .90);
   padding: 30px;
 }
-
+.blue-text {
+	color: #0960bf !important;
+}
 .purple-text {
 	color: #f973ff !important;
 }
@@ -60,7 +62,8 @@ body {
 }
 .flex {
   display: flex;
-  justify-content: space-between;
+  flex-direction: row;
+  justify-content: center;
 }
 .flex > img {
   width: 25% !important;
