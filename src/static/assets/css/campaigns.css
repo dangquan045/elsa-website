@@ -228,11 +228,6 @@ p.larger-text {
 	font-size: 100%;
   }
 
-  #paypal-table {
-	font-size: 75%;
-	width: 100% !important;
-	margin-left: 20% !important;
-  }
   table {
 	margin-left: 0 !important;
   }
@@ -245,10 +240,10 @@ p.larger-text {
   .container {
 	width: 100%;
   }
-  #paypal-button {
-	width: 50% !important;
-	margin-left: 20% !important;
+  #paypal-button, #paypal-select {
+	width: 100% !important;
   }
+
   .banner {
 	font-size: 85% !important;
   }
