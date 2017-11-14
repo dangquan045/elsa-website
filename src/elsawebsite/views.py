@@ -586,6 +586,14 @@ class NikPeachey(View):
 		"paypal_ID": "ZVLDKAVE3XVMG"
 		})
 
+class ToInfluence(View):
+	def get(self, request):
+		return render(request, 'pages/english_template.html', {
+		"name": "To Influence",
+		"discount_code": "TOINFLUENCE",
+		"paypal_ID": "442L6N2HY8TV2"
+		})
+
 class Aesla(View):
 	def get(self, request):
 		return render(request, 'pages/aesla.html')
