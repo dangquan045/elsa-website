@@ -160,6 +160,7 @@ class EmailSpecialVN(View):
 		'special_bogo_display': 'none !important;',
 		'buy_lifetime_get_3_month_display': 'none !important;',
 		'bogo_display': "none !important;",
+		'campaign_img': "none !important",
 		})
 
 class AppSpecialEN(View):
