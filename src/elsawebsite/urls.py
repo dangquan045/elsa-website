@@ -96,7 +96,7 @@ urlpatterns = [
 	url(r"^(?i)choimirai$", views.Choimirai.as_view(), name="choimirai"),
 	url(r"^(?i)NikPeachey$", views.NikPeachey.as_view(), name="NikPeachey"),
 	url(r"^(?i)thaynamtienganh$", views.ThayNam.as_view(), name="thaynamtienganh"),
-	url(r"^(?i)toinfluence$", views.ToInfluence.as_view(), name="ToInfluence"),
+	url(r"^(?i)tofluency$", views.ToFluency.as_view(), name="tofluency"),
 
 	# English holiday promos
 	url(r"^(?i)holidaySpecial$", views.HolidaySpecial.as_view(), name="holidaySpecial"),
