@@ -94,9 +94,11 @@ class HolidaySpecial(View):
 		if(country == 'VN'):
 			return render(request, 'pages/holidaySpecialVN_template.html', {
 			'deal_name': "Holiday Special",
-			'discount_code': "HappyFall",
+			'discount_code': "HOLIDAYSPECIAL",
 			'paypal_code': "HQA9JXFUHWVHY",
-			'bogo_display': 'block !important;',
+			'special_bogo_display': 'none !important;',
+			'buy_lifetime_get_3_month_display': 'none !important;',
+			'bogo_display': 'none !important;',
 			'campaign_img': 'none !important'
 			})
 		else:
