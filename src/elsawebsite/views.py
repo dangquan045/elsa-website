@@ -105,7 +105,7 @@ class HolidaySpecial(View):
 			return render(request, 'pages/holidaySpecial_template.html', {
 			'deal_name': "Black Friday",
 			'discount_code': "BLACKFRIDAY",
-			'congrats_msg': "Congratulations!",
+			'congrats_msg': "It's Black Friday!",
 			'paypal_code': "HQA9JXFUHWVHY",
 			'offer_valid': "OFFER VALID FOR 48 HOURS",
 			'special_bogo_display': 'none !important;',
