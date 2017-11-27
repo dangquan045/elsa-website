@@ -93,8 +93,8 @@ class HolidaySpecial(View):
 		country = _getIP(request)
 		if(country == 'VN'):
 			return render(request, 'pages/holidaySpecialVN_template.html', {
-			'deal_name': "Black Friday",
-			'discount_code': "BLACKFRIDAY",
+			'deal_name': "Cyber Monday",
+			'discount_code': "CYBERMONDAY",
 			'paypal_code': "HQA9JXFUHWVHY",
 			'special_bogo_display': 'none !important;',
 			'buy_lifetime_get_3_month_display': 'none !important;',
@@ -103,9 +103,9 @@ class HolidaySpecial(View):
 			})
 		else:
 			return render(request, 'pages/holidaySpecial_template.html', {
-			'deal_name': "Black Friday",
-			'discount_code': "BLACKFRIDAY",
-			'congrats_msg': "It's Black Friday!",
+			'deal_name': "Cyber Monday",
+			'discount_code': "CYBERMONDAY",
+			# 'congrats_msg': "",
 			'paypal_code': "HQA9JXFUHWVHY",
 			'offer_valid': "OFFER VALID FOR 48 HOURS",
 			'special_bogo_display': 'none !important;',
@@ -117,8 +117,8 @@ class HolidaySpecial(View):
 class HolidaySpecialVN(View):
 	def get(self, request):
 		return render(request, 'pages/holidaySpecialVN_template.html', {
-		'deal_name': "Black Friday",
-		'discount_code': "BLACKFRIDAY",
+		'deal_name': "Cyber Monday",
+		'discount_code': "CYBERMONDAY",
 		'paypal_code': "HQA9JXFUHWVHY",
 		'special_bogo_display': 'none !important;',
 		'buy_lifetime_get_3_month_display': 'none !important;',
