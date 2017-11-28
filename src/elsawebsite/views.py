@@ -99,19 +99,19 @@ class HolidaySpecial(View):
 			'special_bogo_display': 'none !important;',
 			'buy_lifetime_get_3_month_display': 'none !important;',
 			'bogo_display': 'none !important;',
-			'campaign_img': 'block !important'
+			'campaign_img': 'none !important'
 			})
 		else:
 			return render(request, 'pages/holidaySpecial_template.html', {
-			'deal_name': "Cyber Monday",
-			'discount_code': "CYBERMONDAY",
-			# 'congrats_msg': "",
+			'deal_name': "Holiday Specail",
+			'discount_code': "HolidaySpecial",
+			'congrats_msg': "Congratulations!",
 			'paypal_code': "HQA9JXFUHWVHY",
 			'offer_valid': "OFFER VALID FOR 48 HOURS",
 			'special_bogo_display': 'none !important;',
 			'buy_lifetime_get_3_month_display': 'none !important;',
 			'bogo_display': 'none !important;',
-			'campaign_img': 'block !important'
+			'campaign_img': 'none !important'
 			})
 
 class HolidaySpecialVN(View):
@@ -123,7 +123,7 @@ class HolidaySpecialVN(View):
 		'special_bogo_display': 'none !important;',
 		'buy_lifetime_get_3_month_display': 'none !important;',
 		'bogo_display': 'none !important;',
-		'campaign_img': 'block !important'
+		'campaign_img': 'none !important'
 		})
 
 class EmailSpecialEN(View):
