@@ -1,0 +1,86 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+	<head>
+
+		<meta charset="UTF-8">
+		<meta name="description" content="ELSA is a mobile application that functions as a personal coach to help English learners around the world	speak English more correctly and confidently">
+		<meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile">
+		<meta name="author" content="ELSA Corporation">
+
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>PayPal TEST PAGE!</title>
+
+		<!-- CSS -->
+		<link href="https://fonts.googleapis.com/css?family=Quicksand:300, 400, 700|Source+Sans+Pro|Nunito|Nunito+Sans" rel="stylesheet">
+		<link rel="stylesheet" href="{% static "assets/bootstrap/css/bootstrap.min.css" %}">
+		<link rel="stylesheet" href="{% static "assets/typicons/typicons.min.css" %}">
+		<link rel="stylesheet" href="{% static "assets/css/animate.css" %}">
+		<link rel="stylesheet" href="{% static "assets/css/magnific-popup.css" %}">
+				<!-- <link rel="stylesheet" href={% "static /css/form-elements.css"> -->
+		<link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
+		<link rel="stylesheet" href="{% static "assets/css/style.css" %}">
+		<link rel="stylesheet" href="{% static "assets/css/login.css" %}">
+		<link rel="stylesheet" href="{% static "assets/css/campaigns.css" %}">
+		<link rel="stylesheet" href="{% static "assets/css/media-queries.css" %}">
+		<link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
+	</head>
+	<body>
+		<h1>Vien is awesome</h1>
+		<form action="https://www.sandbox.paypal.com/cgi-bin/webscr" method="post">
+			<input type="hidden" name="cmd" value="_notify-synch">
+			<input type="hidden" name="tx" value="{{tx}}">
+			<input type="hidden" name="at" value="{{at}}">
+			<input type="submit" value="PDT">
+		</form>
+
+
+	  <!-- Javascript -->
+	  <script src="{% static "assets/js/jquery-1.11.1.min.js" %}"></script>
+	  <script src="https://cdn.rawgit.com/nnattawat/flip/master/dist/jquery.flip.min.js"></script>
+	  <script src="{% static "assets/bootstrap/js/bootstrap.min.js" %}"></script>
+	  <!-- <script src={% "static /js/jquery.backstretch.min.js"></script> -->
+	  <script src="{% static "assets/js/wow.min.js" %}"></script>
+	  <!--<script src={% "static /js/retina-1.1.0.min.js"></script>-->
+	  <script src="{% static "assets/js/jquery.magnific-popup.min.js" %}"></script>
+	  <script src="//cdnjs.cloudflare.com/ajax/libs/Readmore.js/2.1.0/readmore.min.js"></script>
+	  <script src="{% static "assets/js/scripts.js" %}"></script>
+	  <script src="{% static "assets/js/login.js" %}"></script>
+	  <script type="text/javascript">
+
+
+	  function checkUrl() {
+
+		var url = window.location.href;
+		console.log("vien is not crazy");
+		console.log("url", url);
+		// var field = "voucher";
+		// if(url.indexOf('?') != -1) {
+		//   if(window.location.search.split("=")[0] == "?voucher")
+		//   {
+		// 	sessionStorage.setItem("voucher-code", window.location.search.split("=")[1]);
+		// 	document.getElementById("voucher").value = sessionStorage.getItem("voucher-code");
+		// 	document.getElementById("fb_voucher").value = sessionStorage.getItem("voucher-code");
+		//   }
+		//   else if(window.location.search.split("=")[0] == "?server")
+		//   {
+		// 	sessionStorage.setItem("server", window.location.search.split("=")[1]);
+		// 	document.getElementsByClassName("server")[0].value = sessionStorage.getItem("server");
+		// 	document.getElementsByClassName("server")[1].value = sessionStorage.getItem("server");
+		// 	document.getElementsByClassName("server")[2].value = sessionStorage.getItem("server");
+		// 	document.getElementsByClassName("server")[3].value = sessionStorage.getItem("server");
+		// 	document.getElementById("pw-server").value = sessionStorage.getItem("server");
+		//   }
+		// }
+		// else {
+		//   sessionStorage.clear();
+		// }
+	  }
+	  window.onload = checkUrl;
+	  </script>
+
+	</body>
+
+</html>

@@ -93,8 +93,8 @@ class HolidaySpecial(View):
 		country = _getIP(request)
 		if(country == 'VN'):
 			return render(request, 'pages/holidaySpecialVN_template.html', {
-			'deal_name': "Cyber Monday",
-			'discount_code': "CYBERMONDAY",
+			'deal_name': "Holiday Special",
+			'discount_code': "HolidaySpecial",
 			'paypal_code': "HQA9JXFUHWVHY",
 			'special_bogo_display': 'none !important;',
 			'buy_lifetime_get_3_month_display': 'none !important;',
@@ -103,7 +103,7 @@ class HolidaySpecial(View):
 			})
 		else:
 			return render(request, 'pages/holidaySpecial_template.html', {
-			'deal_name': "Holiday Specail",
+			'deal_name': "Holiday Special",
 			'discount_code': "HolidaySpecial",
 			'congrats_msg': "Congratulations!",
 			'paypal_code': "HQA9JXFUHWVHY",
@@ -117,8 +117,8 @@ class HolidaySpecial(View):
 class HolidaySpecialVN(View):
 	def get(self, request):
 		return render(request, 'pages/holidaySpecialVN_template.html', {
-		'deal_name': "Cyber Monday",
-		'discount_code': "CYBERMONDAY",
+		'deal_name': "Holiday Special",
+		'discount_code': "HolidaySpecial",
 		'paypal_code': "HQA9JXFUHWVHY",
 		'special_bogo_display': 'none !important;',
 		'buy_lifetime_get_3_month_display': 'none !important;',
@@ -487,7 +487,6 @@ class VanTran(View):
 		return render(request, 'pages/vantran.html')
 
 #MISS LAN Templates (with 6-month, no 1-month
-
 class OpenM(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
@@ -757,8 +756,24 @@ class GoogleVerify(View):
 		return render(request, 'pages/googlec54ae7914c848522.html')
 
 #END STATIC PAGES
-class Dashboard(View):
 
+class PayPal(View):
+	#stopped at testing requests.post 11/30/2017 2:00AM
+	#currently not getting the right response from PayPal
+	def get(self, request):
+		tx = request.GET.get('tx')
+		sandbox_identity_token = "9EIjBZnORya3g0LVoPUqMgg4SBf-NRb2B2we61HnrVDprAKWCbCeRku4Goa"
+		cmd = "_notify-synch"
+		url = "https://www.sandbox.paypal.com/cgi-bin/webscr"
+		body = {"cmd": cmd, "tx": tx, "at": sandbox_identity_token}
+		response = requests.post(url, body)
+		response_dict = response.text.split('\n')
+		print("response", response.text)
+		print("response_dict[0]", response_dict[0])
+		# print("response[option_selection]", json.loads(response.text)['option_selection'])
+		return render(request, 'pages/paypal.html', {"tx": tx, "at": sandbox_identity_token})
+
+class Dashboard(View):
 	def get(self, request):
 		return render(request, 'pages/user-dash.html', {'GOOGLE_RECAPTCHA_SECRET_KEY': settings.GOOGLE_RECAPTCHA_SITE_KEY})
 
