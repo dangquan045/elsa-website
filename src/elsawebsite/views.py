@@ -7,6 +7,7 @@ from django.views import View
 from django.shortcuts import render
 from django.conf import settings
 import logging
+import html.parser
 from django.contrib.gis.geoip2 import GeoIP2
 
 reader = GeoIP2(settings.GEOIP_PATH)
@@ -758,20 +759,43 @@ class GoogleVerify(View):
 #END STATIC PAGES
 
 class PayPal(View):
-	#stopped at testing requests.post 11/30/2017 2:00AM
-	#currently not getting the right response from PayPal
 	def get(self, request):
+		# get paypal transaction #id and amt
 		tx = request.GET.get('tx')
+		amt = request.GET.get('amt')
+
+		# post transaction ID to paypal url to get transaction details
 		sandbox_identity_token = "9EIjBZnORya3g0LVoPUqMgg4SBf-NRb2B2we61HnrVDprAKWCbCeRku4Goa"
 		cmd = "_notify-synch"
 		url = "https://www.sandbox.paypal.com/cgi-bin/webscr"
 		body = {"cmd": cmd, "tx": tx, "at": sandbox_identity_token}
+
+		#split response line by line
 		response = requests.post(url, body)
-		response_dict = response.text.split('\n')
-		print("response", response.text)
-		print("response_dict[0]", response_dict[0])
-		# print("response[option_selection]", json.loads(response.text)['option_selection'])
-		return render(request, 'pages/paypal.html', {"tx": tx, "at": sandbox_identity_token})
+		fields = response.text.split('\n')
+		logging.debug("response status code", response.status_code)
+		transaction_status = fields[0]
+		logging.debug("Get Transaction Status", transaction_status)
+
+		if(transaction_status == 'SUCCESS'):
+			#convert response string to dict to extract fields
+			transaction_fields = dict()
+			for field in fields[1:(len(fields)-1)]:
+				details = field.split('=')
+				logging.debug("details", details)
+				transaction_fields[details[0]] = details[1]
+			logging.debug("transaction_fields", transaction_fields)
+			print(transaction_fields)
+
+			#extract transaction fields
+			membership = transaction_fields['option_selection1']
+			customer_email = transaction_fields['payer_email'].replace('%40', '@')
+			amt = transaction_fields['mc_gross']
+			quantity = transaction_fields['quantity']
+			discount_percent = membership.split('%')[2].split('+')[0]
+			return render(request, 'pages/paypal.html')
+		else:
+			return render(request, 'pages/paypal.html', {"error_msg": "Your payment did not go through. Please try again"})
 
 class Dashboard(View):
 	def get(self, request):
