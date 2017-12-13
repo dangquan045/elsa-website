@@ -48,6 +48,7 @@ urlpatterns = [
 	url(r"^(?i)sp$", views.SP.as_view(), name="sp"),
 	url(r"^(?i)juniorbackend$", views.JuniorBackend.as_view(), name="juniorbackend"),
 	url(r"^(?i)juniorfrontend$", views.JuniorFrontend.as_view(), name="juniorfrontend"),
+	url(r"^(?i)seniordesigner$", views.SeniorDesigner.as_view(), name="seniordesigner"),
 
 	# Influencers
 	url(r"^hoavan$", views.HoaVan.as_view(), name="hoavan"),

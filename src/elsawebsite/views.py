@@ -317,6 +317,10 @@ class FacebookVN(View):
 		})
 
 # JOBS PAGES
+class SeniorDesigner(View):
+	def get(self, request):
+		return render(request, 'pages/senior_designer.html')
+
 class JuniorBackend(View):
 	def get(self, request):
 		return render(request, 'pages/junior_backend.html')
