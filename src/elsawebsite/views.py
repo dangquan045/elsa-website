@@ -317,6 +317,14 @@ class FacebookVN(View):
 		})
 
 # JOBS PAGES
+class IntegrationBackend(View):
+	def get(self, request):
+		return render(request, 'pages/integration_backend.html')
+
+class IntegrationAndroid(View):
+	def get(self, request):
+		return render(request, 'pages/integration_android.html')
+
 class SeniorDesigner(View):
 	def get(self, request):
 		return render(request, 'pages/senior_designer.html')
