@@ -100,7 +100,7 @@ class HolidaySpecial(View):
 			'special_bogo_display': 'none !important;',
 			'buy_lifetime_get_3_month_display': 'none !important;',
 			'bogo_display': 'none !important;',
-			'campaign_img': 'none !important'
+			'campaign_img': 'block !important'
 			})
 		else:
 			return render(request, 'pages/holidaySpecial_template.html', {
@@ -112,7 +112,7 @@ class HolidaySpecial(View):
 			'special_bogo_display': 'none !important;',
 			'buy_lifetime_get_3_month_display': 'none !important;',
 			'bogo_display': 'none !important;',
-			'campaign_img': 'none !important'
+			'campaign_img': 'block !important'
 			})
 
 class HolidaySpecialVN(View):
@@ -124,7 +124,7 @@ class HolidaySpecialVN(View):
 		'special_bogo_display': 'none !important;',
 		'buy_lifetime_get_3_month_display': 'none !important;',
 		'bogo_display': 'none !important;',
-		'campaign_img': 'none !important'
+		'campaign_img': 'block !important'
 		})
 
 class EmailSpecialEN(View):
@@ -318,6 +318,18 @@ class FacebookVN(View):
 		})
 
 # JOBS PAGES
+class IntegrationBackend(View):
+	def get(self, request):
+		return render(request, 'pages/integration_backend.html')
+
+class IntegrationAndroid(View):
+	def get(self, request):
+		return render(request, 'pages/integration_android.html')
+
+class SeniorDesigner(View):
+	def get(self, request):
+		return render(request, 'pages/senior_designer.html')
+
 class JuniorBackend(View):
 	def get(self, request):
 		return render(request, 'pages/junior_backend.html')
@@ -406,13 +418,13 @@ class IELTS(View):
 	def get(self ,request):
 		return render(request, 'pages/danHauer_template.html', {
 		"name": "TU HOC IELTS 9.0",
-		"offer_valid": "18/10 - 23/10",
-		"offer_valid_en": "10/18 - 10/23",
+		"offer_valid": "20/12 - 10/01",
+		"offer_valid_en": "12/20 - 01/10",
 		"congrats_msg": "Congratulations!",
 		"discount_code": "IELTS",
 		"paypal_ID": "RWQ25G2BN2KMN",
 		"vn_congrats_message": "none !important",
-		'buy_lifetime_get_3_month_display': 'none !important;',
+		'buy_lifetime_get_3_month_display': 'block !important;',
 		"bogo_display" : "none !important",
 		})
 
