@@ -769,21 +769,25 @@ class GoogleVerify(View):
 		return render(request, 'pages/googlec54ae7914c848522.html')
 
 #END STATIC PAGES
-
 class PayPal(View):
+
+
+	def postToPaypal(tx):
+
+		return body
+
 	def get(self, request):
 		# get paypal transaction #id and amt
+		url = "https://www.sandbox.paypal.com/cgi-bin/webscr"
 		tx = request.GET.get('tx')
 		amt = request.GET.get('amt')
-
-		# post transaction ID to paypal url to get transaction details
 		sandbox_identity_token = "9EIjBZnORya3g0LVoPUqMgg4SBf-NRb2B2we61HnrVDprAKWCbCeRku4Goa"
 		cmd = "_notify-synch"
-		url = "https://www.sandbox.paypal.com/cgi-bin/webscr"
 		body = {"cmd": cmd, "tx": tx, "at": sandbox_identity_token}
+		# post transaction ID to paypal url to get transaction details
+		response = requests.post(url, body)
 
 		#split response line by line
-		response = requests.post(url, body)
 		fields = response.text.split('\n')
 		logging.debug("response status code", response.status_code)
 		transaction_status = fields[0]
