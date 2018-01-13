@@ -1,0 +1,152 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+	<head>
+
+			<meta charset="UTF-8">
+			<meta name="description" content="ELSA is a mobile application that functions as a personal coach to help English learners around the world	speak English more correctly and confidently">
+			<meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile">
+			<meta name="author" content="ELSA Corporation">
+
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>ELSA - {{ deal_name }} Special!</title>
+
+		<!-- CSS -->
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Quicksand:400,700,300' rel='stylesheet' type='text/css">
+		<link rel="stylesheet" href="{% static "assets/bootstrap/css/bootstrap.min.css" %}">
+		<link rel="stylesheet" href="{% static "assets/typicons/typicons.min.css" %}">
+		<link rel="stylesheet" href="{% static "assets/css/animate.css" %}">
+		<link rel="stylesheet" href="{% static "assets/css/magnific-popup.css" %}">
+				<!-- <link rel="stylesheet" href={% "static /css/form-elements.css"> -->
+		<link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
+		<link rel="stylesheet" href="{% static "assets/css/style.css" %}">
+		<link rel="stylesheet" href="{% static "assets/css/login.css" %}">
+		<link rel="stylesheet" href="{% static "assets/css/media-queries.css" %}">
+		<link rel="stylesheet" href="{% static "assets/css/campaigns.css" %}">
+		  <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
+
+
+
+		<!-- Global site tag (gtag.js) - Google Analytics -->
+		<script async src="https://www.googletagmanager.com/gtag/js?id=UA-65272551-2"></script>
+		<script>
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag('js', new Date());
+
+			gtag('config', 'UA-65272551-2');
+		</script>
+
+		<style>
+		  /*body {
+			overflow-y: hidden;
+		  }*/
+		</style>
+
+		<!-- User Heat Tag -->
+		<script type="text/javascript">
+		(function(add, cla){window['UserHeatTag']=cla;window[cla]=window[cla]||function(){(window[cla].q=window[cla].q||[]).push(arguments)},window[cla].l=1*new Date();var ul=document.createElement('script');var tag = document.getElementsByTagName('script')[0];ul.async=1;ul.src=add;tag.parentNode.insertBefore(ul,tag);})('//uh.nakanohito.jp/uhj2/uh.js', '_uhtracker');_uhtracker({id:'uhZejFj0IK'});
+		</script>
+		<!-- End User Heat Tag -->
+	</head>
+
+	<body style="font-weight: 500 !important;">
+
+
+	<!-- Top content -->
+	<div id="overlay" class="card">
+		<img id="elsa-logo" src="{% static '/assets/img/backgrounds/elsa-logo-01.png' %}" alt="ELSA" width="15%;">
+		<h1>ELSA’s {{deal_name}} Sale just ended! Stay tuned for future promotional campaigns via our emails, <a href="https://blog.elsaspeak.com/">blog</a> or <a href="https://www.facebook.com/elsaspeak">Facebook</a> page!</h1>
+		<img id="astronaut" src="{% static '/assets/img/astronaut.png' %}" alt="ELSA marker" width="10%;">
+	</div>
+	<div class="top-content">
+		<div class="container">
+		  <div class="row">
+			<div class="col-sm-12 text wow fadeInUp">
+				<div class="screen" style="text-align: left !important; margin-top: 20px; box-shadow: 0px 0px 75px rgba(0, 0, 0, .16); padding: 20px; border-radius: 5px;">
+				  <img src="{% static '/assets/img/logo_grey_text.png' %}" alt="ELSA" width="20%;" style="display: block; margin: 10px auto;">
+				  <img id="banner" style="display: {{campaign_img}}" src="{% static '/assets/img/discount-campaigns/singlesday.png' %}" alt="{{deal_name}} Promotion" width="100%;">
+				  <div class="banner" style="display: {{ buy_lifetime_get_3_month_display }}">
+					<h3>
+						<span class="red-shadow">
+						  Buy Lifetime Membership, get TWO 3-month vouchers for FREE !!
+						</span>
+					</h3>
+					<h4 class="red-shadow">Buy one-year membership, get 3-month of PRO for FREE !!</h4>
+					<h2 class="emoji">🐰</h2>
+				  </div>
+				  <div class="banner" style="display: {{ bogo_display }}">
+					<h3>
+						<span class="red-shadow">
+						  SUPER SALE! - BUY 1 GET 1 FREE
+						</span>
+					</h3>
+					<h4 class="red-shadow">Limited time only!</h4>
+					<!-- <h2 class="emoji">🐰</h2> -->
+				  </div>
+
+				  <p style="color: #fe8426 !important; text-align: center; display: {{bogo_display}}"><strong>{{offer_valid}}</strong></p>
+				  <p style="color: #fe8426 !important; text-align: center; display: {{buy_lifetime_get_3_month_display}}"><strong>{{ offer_valid}}</strong></p>
+				  <p style="color: #fe8426 !important; text-align: center; display: {{campaign_img}}"><strong>{{ offer_valid}}</strong></p>
+
+					<h3><span style="color: #ff1f00; font-weight: 700;"> Let's celebrate Single's day! </span>Today Only Limited offer at $11.11</h3>
+
+						  <div class="card" style="text-align: center; padding: 20px; background: #f5cb10;">
+							<h3 style="color: black !important;"><strong>Get <span class="underline blue-text">TWO vouchers</span> for 3-month Elsa Pro</strong></h3>
+								<h3><strike>$18.99</strike><strong class="red-text"> $11.11</strong></h3>
+							  <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+								  <input type="hidden" name="cmd" value="_s-xclick">
+								  <input type="hidden" name="hosted_button_id" value="{{paypal_code}}">
+								  <div style="text-align: center; margin-top: 10px;">
+									  <button id="paypal-button" style="color: white; border: none;font-size: 20px; background: #036fba; padding: 10px; border-radius: 10px;width: 100%;">Buy Now</button>
+								  </div>
+							  </form>
+							  <p><small>**Vouchers can be applied to any account at any time</small></p>
+						  </div>
+
+
+					  <!-- </div> -->
+
+
+					<p><small>If you can’t send payment via the above methods, please email us at <a href="mailto:support@elsanow.io">support@elsanow.io</a> for alternative payment options.</small></p>
+					<!-- <h3>3. Activate your code in ELSA</h3> -->
+					<p>Once you submit your payment, ELSA team will email you <span class="highlight">within 24 hours</span> with an activation code to unlock ELSA PRO</p>
+					<h3>For any questions or issues with the purchase, please contact us at <a href="mailto:support@elsanow.io">support@elsanow.io</a></h3>
+
+				  </div>
+				</div>
+			</div>
+
+		  </div>
+		</div>
+
+
+	</div><!-- end of top content -->
+
+	<!-- Javascript -->
+	<script src="{% static "assets/js/jquery-1.11.1.min.js" %}"></script>
+	<script src="https://cdn.rawgit.com/nnattawat/flip/master/dist/jquery.flip.min.js"></script>
+	<script src="{% static "assets/bootstrap/js/bootstrap.min.js" %}"></script>
+	<!-- <script src={% "static /js/jquery.backstretch.min.js"></script> -->
+	<script src="{% static "assets/js/wow.min.js" %}"></script>
+	<!--<script src={% "static /js/retina-1.1.0.min.js"></script>-->
+	<script src="{% static "assets/js/jquery.magnific-popup.min.js" %}"></script>
+	<script src="//cdnjs.cloudflare.com/ajax/libs/Readmore.js/2.1.0/readmore.min.js"></script>
+	<!-- <script src="{% static "assets/js/scripts.js" %}"></script> -->
+	<script src="{% static "assets/js/signup.js" %}"></script>
+	<script type="text/javascript">
+		window._mfq = window._mfq || [];
+		(function() {
+		var mf = document.createElement("script");
+		mf.type = "text/javascript"; mf.async = true;
+		mf.src = "//cdn.mouseflow.com/projects/d50708cf-f66e-4a59-ace1-aa17c6c30936.js";
+		document.getElementsByTagName("head")[0].appendChild(mf);
+		})();
+	</script>
+
+
+	</body>
+
+</html>

@@ -1,0 +1,312 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+
+			<meta charset="UTF-8">
+			<meta name="description" content="ELSA's team of world class pronunciation coaches and artificial intelligence experts created a proven technology to teach you how to speak English fluently">
+			<meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile, speak English, pronunciation, accent reduction, Elsa">
+			<meta name="author" content="ELSA Corporation">
+      <meta property='og:title' content='Senior iOS Opening'/>
+      <meta property='og:description' content='Senior iOS Engineer at Elsa Speak'/>
+      <meta property='og:url' content='elsaspeak.com/senior-ios' />
+      <meta property="og:image" content="assets/img/backgrounds/linkedin-01.png">
+      <meta name="google-site-verification" content="NVLqfTxnXh5Q-F2WGtNz3J_HiAvvdZaiDhk9bRfA-rM" />
+
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <title>Careers - Senior iOS Engineer| ELSA Speak</title>
+
+
+        <!-- CSS -->
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Quicksand:400,700,300' rel='stylesheet' type='text/css">
+        <link rel="stylesheet" href="{% static "assets/bootstrap/css/bootstrap.min.css" %}">
+        <link rel="stylesheet" href="{% static "assets/typicons/typicons.min.css" %}">
+        <link rel="stylesheet" href="{% static "assets/css/animate.css" %}">
+        <link rel="stylesheet" href="{% static "assets/css/magnific-popup.css" %}">
+        <!-- <link rel="stylesheet" href={% "static /css/form-elements.css"> -->
+        <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="{% static "assets/css/style.css" %}">
+        <link rel="stylesheet" href="{% static "assets/css/media-queries.css" %}">
+        <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
+
+
+
+        <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+        <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+        <!--[if lt IE 9]>
+            <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+            <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+        <![endif]-->
+
+        <!-- Google Analytics -->
+        <script>
+            (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+                        (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+                    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+            })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+            ga('create', 'UA-64202623-2', 'auto');
+            ga('send', 'pageview');
+        </script>
+        <!-- End Google Analytics -->
+
+        <script>
+            /**
+             * Function that tracks a click on an outbound link in Analytics
+             * This function takes a valid URL string as an argument, and uses that URL string
+             * as the event label. Setting the transport method to 'beacon' lets the hit be sent
+             * using 'navigator.sendBeacon' in browser that support it.
+             */
+            var trackOutboundLink = function(url) {
+                ga('send', 'event', 'outbound', 'click', url, {
+                    'transport': 'beacon',
+                    'hitCallback': function(){document.location = url;}
+                });
+            }
+        </script>
+
+        <!-- Favicon and touch icons -->
+        <link rel="shortcut icon" href="assets/ico.ico/favicon.png">
+        <link rel="apple-touch-icon" sizes="57x57" href="{% static "assets/ico.ico/apple-icon-57x57.png" %}">
+        <link rel="apple-touch-icon" sizes="60x60" href="{% static "assets/ico.ico/apple-icon-60x60.png" %}">
+        <link rel="apple-touch-icon" sizes="72x72" href="{% static "assets/ico.ico/apple-icon-72x72.png" %}">
+        <link rel="apple-touch-icon" sizes="76x76" href="{% static "assets/ico.ico/apple-icon-76x76.png" %}">
+        <link rel="apple-touch-icon" sizes="114x114" href="{% static "assets/ico.ico/apple-icon-114x114.png" %}">
+        <link rel="apple-touch-icon" sizes="120x120" href="{% static "assets/ico.ico/apple-icon-120x120.png" %}">
+        <link rel="apple-touch-icon" sizes="144x144" href="{% static "assets/ico.ico/apple-icon-144x144.png" %}">
+        <link rel="apple-touch-icon" sizes="152x152" href="{% static "assets/ico.ico/apple-icon-152x152.png" %}">
+        <link rel="apple-touch-icon" sizes="180x180" href="{% static "assets/ico.ico/apple-icon-180x180.png" %}">
+        <link rel="icon" type="image/png" sizes="192x192"  href="{ % static "assets/ico.ico/android-icon-192x192.png" %}">
+        <link rel="icon" type="image/png" sizes="32x32" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
+        <link rel="icon" type="image/png" sizes="96x96" href="{% static "assets/ico.ico/favicon-96x96.png" %}">
+        <link rel="icon" type="image/png" sizes="16x16" href="{% static "assets/ico.ico/favicon-16x16.png" %}">
+        <link rel="manifest" href="{ % static "assets/ico.ico/manifest.json" %}">
+        <meta name="msapplication-TileColor" content="#ffffff">
+        <meta name="msapplication-TileImage" content="{ %static "assets/ico.ico/ms-icon-144x144.png" %}">
+        <meta name="theme-color" content="#ffffff">
+
+				<style>
+        body {
+
+          font-weight: 400 !important;
+        }
+  				.table-borderless tbody tr td, .table-borderless tbody tr th, .table-borderless thead tr th {
+  				    border: none;
+  				}
+          .flex {
+            margin-top: 25px;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            /*padding: 20px;*/
+          }
+          .box {
+            margin: 20px;
+            width: 33%;
+            height: 250px;
+            border: 1px solid black;
+          }
+          .align-left {
+            text-align: left !important;
+          }
+          .align-right {
+            text-align: right !important;
+          }
+
+          .job-positions {
+            font-size: 1.2em;
+            padding: 10px;
+            border: 1px solid grey;
+            border-radius: 5px;
+          }
+          .descriptions {
+            font-size: 1.2em;
+            font-weight: 700;
+            color: #6aaddd;
+          }
+          .orange-font {
+            color: #e4b436;
+          }
+          .header {
+            color: rgba(0, 0, 0, .25);
+            text-align: left !important;
+          }
+          a:hover{
+            text-decoration: underline;
+            opacity: .75 !important;
+          }
+          .smaller-font {
+            font-size: .8em;
+          }
+          .hero-text {
+            color: white;
+            text-shadow: 0 0 10px grey;
+          }
+          @media (max-width: 720px) {
+            .section {
+              padding: 20px !important;
+            }
+
+            .align-right {
+              text-align: left !important;
+            }
+          }
+
+				/*responsive youtube video*/
+
+
+				</style>
+
+    </head>
+
+    <body>
+
+        <!-- Loader -->
+				<!--
+    	<div class="loader">
+    		<div class="loader-img"></div>
+    	</div>
+				-->
+
+        <!-- Top content -->
+		  <div class="top-content">
+
+	      <!-- Top menu -->
+				<nav class="navbar navbar-inverse navbar-no-bg" role="navigation">
+					<div class="container">
+						<div class="navbar-header">
+							<button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#top-navbar-1">
+								<span class="sr-only">Toggle navigation</span>
+								<span class="icon-bar"></span>
+								<span class="icon-bar"></span>
+								<span class="icon-bar"></span>
+							</button>
+							<a class="navbar-brand" style="background: url(assets/img/elsa-logo-127x43.png) left center no-repeat;" alt="Elsa Speak Logo" href="home">ELSA - Your Personal English Speech Assistant</a>
+						</div> <!-- END NAVBAR-HEADER -->
+
+						<!-- Collect the nav links, forms, and other content for toggling -->
+						<div class="collapse navbar-collapse" id="top-navbar-1">
+							<ul class="nav navbar-nav navbar-right">
+	              <li><a rel="nofollow" href="https://www.elsaspeak.com/home">Home</a></li>
+	              <li><a href="https://elsaspeak.com/about">About</a></li>
+                <li><a href="https://blog.elsanow.io/">Blog</a></li>
+                <li><a href="https://elsaspeak.com/contact">Contact</a></li>
+	              <!-- <li><a class="scroll-link" href="#app-features">Features</a></li> -->
+	              <!-- <li><a class="scroll-link" href="#how-it-works">How it works</a></li> -->
+							</ul>
+						</div> <!-- END Navbar-collapse -->
+					</div> <!-- END container -->
+				</nav>
+
+
+			</div><!-- end of top content -->
+
+      <!-- Team -->
+      <!-- <a name="about-us"></a> -->
+      <div class="about-us-container section-container">
+        <div class="container" style="padding: 50px;">
+            <div class="row" >
+                <div class="col-sm-12 about-us wow fadeIn">
+                    <h2>Senior iOS Engineer</h2>
+                    <div class="divider-1 wow fadeInUp"><span></span></div>
+                    <p class="descriptions"><i class="fa fa-clock-o">&nbsp;&nbsp;Full-Time</i> | <i class="fa fa-map-marker">&nbsp;&nbsp;Lisbon, Portugal</i></p>
+                    <h3><a class="orange-font" href="mailto:people@elsanow.io?subject=Senior%20iOS%20Engineer">Apply Now</a></h3>
+
+                </div>
+            </div> <!-- END div.row -->
+            <div class="row align-left job-positions" id="sse-details">
+                <p class="descriptions">Job Description</p>
+                <p class="smaller-font">
+                  We are looking for an awesome iOS programmer that align with ELSA’s mission to help every language learner speak English fluently and confidently.
+                </p>
+                <p class="smaller-font">As part of ELSA’s team, you will build high-quality features for English learners in over 100 countries around the world. Your role will influence the future of the ELSA product vision and help the iOS team stay on cutting edge technologies.</p>
+                <p class="smaller-font">At ELSA, solving a problem includes working with a team (backend, speech scientists, product managers, designers) to design solutions that would impact hundreds of thousands of users. We are an agile team. We are passionate engineers. We are highly collaborative. We value results. We go above and beyond to help our users and to deliver superb products, but we also value work-life balance - we are motorcycle riders, mountain climbers, food-enthusiasts, espresso lovers, yoga students, proud parents.</p>
+                <p class="smaller-font">Join our world-class team and be one of the personalities that make the ELSA culture awesome.</p>
+                <p class="descriptions">What will you do</p>
+                <ul class="smaller-font">
+                  <li>Design and implement new features for iOS, in Swift</li>
+                  <li>Think holistically about the performance of the app and find ways to improve reliability and scalability</li>
+                  <li>Mentor junior iOS engineers and share best practices you’ve learned</li>
+                  <li>Continue to learn and tackle new technical challenges</li>
+                </ul>
+                <p class="descriptions">We're looking for</p>
+                <ul class="smaller-font">
+                  <li>Expert knowledge of iOS platform (Swift preferable)</li>
+                  <li>Strong experience with iOS testing, from automated testing to unit tests for controller logic</li>
+                  <li>References to past mobile apps you’ve built</li>
+                  <li>Preferred: contribution to F/OSS projects</li>
+                </ul>
+                <p class="descriptions">What we offer</p>
+                <ul class="smaller-font">
+                  <li>Competitive salary according to seniority</li>
+                  <li>Company laptop</li>
+                  <li>Flexible working hours</li>
+                  <li>Ample room to grow professionally</li>
+                  <li>Pure American startup experience </li>
+                  <li>Office in a very centric part of Lisbon</li>
+                </ul>
+                <p class="descriptions">Application</p>
+                <p>Send your GitHub handle and either your LinkedIn profile or your CV to <a href="mailto:people@elsanow.io">people@elsanow.io</a></p>
+                <p class="descriptions">About us</p>
+          <p class="smaller-font">ELSA (English Language Speech Assistant) Corp. is a San Francisco-based funded startup with engineering offices in Lisbon. Our vision is to enable everyone to speak foreign languages with full confidence, reaching better life and career opportunities.
+
+          Our flagship product, ELSA speak, is a personal mobile coach who improves our users' English pronunciation and intonation using phoneme and suprasegmental analysis of the user's speech signal.  Our backend servers implement state-of-the-art speech recognition technology to pinpoint errors and give accurate and consistent feedback to our users on how to improve.
+
+          </p>
+            </div>
+
+
+
+
+
+        <!-- Footer -->
+        <footer>
+	        <div class="container">
+	        	<div class="row">
+              <div><p>Reach us here</p></div>
+                    <div class="col-sm-12 footer-social">
+                    	<a target="_blank" rel="nofollow" href="https://www.facebook.com/elsaspeak"
+                           onclick="trackOutboundLink('https://www.facebook.com/elsaspeak');return false;" ><span class="typcn typcn-social-facebook"></span></a>
+                    	<a target="_blank" rel="nofollow" href="https://twitter.com/elsa_speak"
+                           onclick="trackOutboundLink('https://twitter.com/elsa_speak');return false;" ><span class="typcn typcn-social-twitter"></span></a>
+                    	<a target="_blank" rel="nofollow" href="https://www.instagram.com/elsa_speak"
+                           onclick="trackOutboundLink('https://www.instagram.com/elsa_speak');return false;" ><span class="typcn typcn-social-instagram"></span></a>
+                    </div>
+	            </div>
+	            <div class="row">
+                    <div class="col-sm-12 footer-copyright">
+                    	&copy; ELSA 2015 <br> 121 Day Street, San Francisco, CA 94131
+                    </div>
+              </div>
+              <div class="row">
+  							<ul class="nav navbar-nav" style="width: 50%; margin: auto; float:none;">
+                  <li><a rel="nofollow" href="https://elsaspeak.com/about">About</a></li>
+                  <li><a rel="nofollow" href="https://blog.elsanow.io/">Blog</a></li>
+                  <li><a rel="nofollow" href="https://elsaspeak.com/contact">Contact</a></li>
+                  <li><a rel="nofollow" href="https://elsaspeak.com/terms">Terms</a></li>
+                  <li><a rel="nofollow" href="https://elsaspeak.com/privacy">Privacy</a></li>
+                  <li><a rel="nofollow" href="https://www.elsaspeak.com/login">Have a voucher?</a></li>
+  							</ul>
+  						</div>
+	        </div>
+        </footer>
+
+        <!-- Javascript -->
+        <!-- Javascript -->
+        <script src="{% static "assets/js/jquery-1.11.1.min.js" %}"></script>
+        <script src="https://cdn.rawgit.com/nnattawat/flip/master/dist/jquery.flip.min.js"></script>
+        <script src="{% static "assets/bootstrap/js/bootstrap.min.js" %}"></script>
+        <script src="{% static "assets/js/jquery.backstretch.min.js" %}"></script>
+        <script src="{% static "assets/js/wow.min.js" %}"></script>
+        <script src="{% static "assets/js/retina-1.1.0.min.js" %}"></script>
+        <script src="{% static "assets/js/jquery.magnific-popup.min.js" %}"></script>
+        <script src="//cdnjs.cloudflare.com/ajax/libs/Readmore.js/2.1.0/readmore.min.js"></script>
+        <script src="{% static "assets/js/scripts.js" %}"></script>
+        <script src="{% static "assets/js/login.js" %}"></script>
+
+
+    </body>
+
+</html>
