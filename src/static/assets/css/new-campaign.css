@@ -3,7 +3,7 @@ body {
 	font-family: Quicksand;
 }
 .paypal-btns {
-	border-radius: 50px;
+	border-radius: 10px;
 	/* background: linear-gradient(to left, #34fce8, #30ac04); */
 	background: #30ac04;
 	padding: 10px;

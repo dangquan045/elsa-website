@@ -39,7 +39,12 @@
 			<img src="{% static "assets/img/logo_grey_text.png" %}" alt="Elsa Speak AI" width="20%">
 		</div>
 		<div class="center">
-			<h5 class="banner">GET 1 YEAR + 6 FREE MONTHS OF ELSA PRO AT ONLY $29.99</h5>
+			<form class="paypal-form" action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+				<input type="hidden" name="cmd" value="_s-xclick">
+				<input type="hidden" name="hosted_button_id" value="L3JRE2D2S6R6Q">
+				<a href="#" id="paypal-submit" type="submit"><h5 class="banner">GET 1 YEAR + 6 FREE MONTHS OF ELSA PRO AT ONLY $29.99</h5></a>
+			</form>
+
 
 		</div>
 		<div class="main-content container">
@@ -53,18 +58,19 @@
 				<input type="hidden" name="hosted_button_id" value="L3JRE2D2S6R6Q">
 				<button class="waves-effect waves-light paypal-btns">GET 1 YEAR + 6 MONTHS FREE <br> Upgrade Now!</button>
 			</form>
-
-
 		</div>
+		<br>
+		<br>
+		<br>
 		<div class="container">
-			<h5>Learn Faster with Elsa PRO</h5>
+
 			<div class="row valign-wrapper">
 				<div class="col s12 m12 l8 benefits">
 
 					<table>
 						<thead>
 							<tr>
-								<th></th>
+								<th>Learn Faster with Elsa PRO</th>
 								<th>Free</th>
 								<th>PRO</th>
 							</tr>
@@ -135,6 +141,9 @@
 		$(document).ready(function(){
 			$('.carousel').carousel();
 			$('.carousel.carousel-slider').carousel({fullWidth: true});
+			$('#paypal-submit').click(function() {
+				$('.paypal-form').submit();
+			})
 		});
 		</script>
 
