@@ -26,9 +26,17 @@ def _getIP(request):
 	return(response['country_code'])
 
 #DISCOUNT CAMPAIGNS
+class SuperSaleVN(View):
+	def get(self, request):
+		return render(request, 'promo_campaigns/supersale-vn.html')
+		
 class SuperSale(View):
 	def get(self, request):
-		return render(request, 'promo_campaigns/supersale.html')
+		country = _getIP(request)
+		if(country == 'VN'):
+			return render(request, 'promo_campaigns/supersale-vn.html')
+		else:
+			return render(request, 'promo_campaigns/supersale.html')
 
 class EPower(View):
 	def get(self, request):

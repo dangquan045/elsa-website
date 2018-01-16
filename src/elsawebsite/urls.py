@@ -40,6 +40,7 @@ urlpatterns = [
 	url(r"^dashboard$", views.Dashboard.as_view(), name="dashboard"),
 	url(r"^paypal$", views.PayPal.as_view(), name="paypal"),
 	url(r"^elsasupersale$", views.SuperSale.as_view(), name="elsasupersale"),
+	url(r"^elsasupersale-vn$", views.SuperSaleVN.as_view(), name="elsasupersale-vn"),
 
 
 	#JOBS
