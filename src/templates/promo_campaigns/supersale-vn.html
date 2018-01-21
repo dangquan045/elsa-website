@@ -40,13 +40,7 @@
 			<img src="{% static "assets/img/logo_grey_text.png" %}" alt="Elsa Speak AI" width="20%">
 		</div>
 		<div class="center">
-			<form class="paypal-form" action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
-				<input type="hidden" name="cmd" value="_s-xclick">
-				<input type="hidden" name="hosted_button_id" value="L3JRE2D2S6R6Q">
-				<a href="#" id="paypal-submit" type="submit"><h5 class="banner">MUA 1 NĂM + ĐƯỢC 6 THÁNG MIỄN PHÍ ELSA PRO CHỈ CÓ ₫681,000 (HƠN 60% OFF!)</h5></a>
-			</form>
-
-
+			<a class="waves-effect waves-light waves-effect waves-light modal-trigger" style="width: 100% !important" href="#payment-modal"><h5 class="banner">MUA 1 NĂM CHỈ CÓ ₫681,000 + ĐƯỢC 6 THÁNG MIỄN PHÍ ELSA PRO  (HƠN 60% OFF!)</h5></a>
 		</div>
 		<div class="main-content container">
 			<div class="center">
@@ -54,11 +48,7 @@
 			</div>
 		</div>
 		<div class="center">
-			<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
-				<input type="hidden" name="cmd" value="_s-xclick">
-				<input type="hidden" name="hosted_button_id" value="L3JRE2D2S6R6Q">
-				<button class="waves-effect waves-light paypal-btns">MUA 1 NĂM + ĐƯỢC 6 THÁNG MIỄN PHÍ <br> NÂNG CẤP NGAY!</button>
-			</form>
+			<a class="waves-effect waves-light paypal-btns waves-effect waves-light modal-trigger" href="#payment-modal">MUA 1 NĂM + ĐƯỢC 6 THÁNG MIỄN PHÍ <br> NÂNG CẤP NGAY!</a>
 		</div>
 		<br>
 		<br>
@@ -84,7 +74,7 @@
 								<td><i class="green-text fa fa-check"></i></td>
 							</tr>
 							<tr>
-								<td>Truy cập vô hạn</td>
+								<td>Không giới hạn bài học (Miễn là còn hạn sử dụng)</td>
 								<td><i class="grey-text fa fa-lock"></i></td>
 								<td><i class="green-text fa fa-check"></i></td>
 							</tr>
@@ -94,7 +84,7 @@
 								<td><i class="green-text fa fa-check"></i></td>
 							</tr>
 							<tr>
-								<td>Nội dung video với Dan Hauer</td>
+								<td>Video bài học của Dan Hauer</td>
 								<td><i class="grey-text fa fa-lock"></i></td>
 								<td><i class="green-text fa fa-check"></i></td>
 							</tr>
@@ -109,11 +99,7 @@
 						<p> - Cảm thấy tự tin hơn</p>
 					</div>
 					<div class="center">
-						<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
-							<input type="hidden" name="cmd" value="_s-xclick">
-							<input type="hidden" name="hosted_button_id" value="L3JRE2D2S6R6Q">
-							<button class="waves-effect waves-light paypal-btns" style="width: 100%;">Nâng cấp ngay!</button>
-						</form>
+						<a style="width: 100%;" class="waves-effect waves-light paypal-btns waves-effect waves-light modal-trigger" href="#payment-modal">NÂNG CẤP NGAY!</a>
 					</div>
 					<p></p>
 				</div>
@@ -123,8 +109,64 @@
 		<div class="details container">
 			<h5>Kích hoạt mã code ELSA</h5>
 			<p>Sau khi bạn hoàn tất chuyển khoản, đội ngũ ELSA sẽ email cho bạn trong vòng <span class="highlight underline">24h </span> với một Mã kích hoạt để bạn có thể dùng tiếp app ELSA. Hãy chú ý check mail thường xuyên nhé!</h3>
-			<p>Đối với bất kỳ câu hỏi hoặc vấn đề gì với việc mua hàng, vui lòng liên hệ với chúng tôi theo địa chỉ <a href="mailto:support@elsanow.io">support@elsanow.io</a></p>
+			<hr>
+			<p>Nếu có thắc mắc, hãy email tới <a class="underline" href="mailto:support@elsanow.io">support@elsanow.io</a> hoặc gọi đến <a href="callto:+84982786546" class="green-text underline">+84 982 786 546</a> (Hỏi về thanh toán) hoặc <a href="callto:+84962787362" class="green-text underline">+84 96 278 7362</a> (Hỏi về ứng dụng/chức năng ELSA)</p>
 		</div>
+
+
+
+		<!-- Payment Modal Structure -->
+		<div id="payment-modal" class="modal" style="width: 75vw;">
+			<div class="modal-content">
+				<h4>Chọn loại hình thanh toán</h4>
+				<hr>
+				<h5><strong>Cách 1: Chuyển khoản qua ngân hàng</strong></h5>
+				<div class="row">
+					<div class="col s6 m6 l6">
+						<p class="green-text"><smalcmps112l>(Chuyển đúng ₫681,000)</small></p>
+						<div class="bank-details">
+							<p><strong>Người nhận:</strong> Công Ty TNHH ELSA</p>
+							<p><strong>Ngân hàng:</strong> ACB</p>
+							<p><strong>Chi nhánh:</strong> HCM hoặc SGD HCM</p>
+							<p><strong>Số tài khoản:</strong> 201768469</p>
+						</div>
+					</div>
+					<div class="col s6 m6 l6">
+						<p>Khi chuyển khoản qua ngân hàng, vui lòng ghi rõ 3 mục sau trong nội dung chuyển tiền:<br>1) Email của bạn <br> 2) Số điện thoại của bạn <br>3) <span class="underline red highlighted">{{ discount_code }} </span>(Mã giảm giá)</p>
+						<p class="green-text">Ví dụ: nguyenvana@gmail.com, 091231234, ElsaSuperSale</p>
+					</div>
+
+				</div>
+
+				<div class="box">
+					<p class="red-text">Ghi chú:</p>
+						<ul class="footnote">
+							<li>Email: nếu bạn không gõ được kí tự đặc biệt như “@”; “.” => Hãy thay thế theo nguyên tắc: </li>
+							<ul>
+							<li> @ => AT</li>
+							<li> Dấu chấm => khoảng cách </li>
+							</ul>
+							<li>Vì ngân hàng thường không thực hiện chuyển khoản vào cuối tuần (Chiều thứ 7 và chủ nhật), ELSA chỉ có thể nhận thanh toán và thực hiện gửi code cho bạn vào thứ hai - thứ ba.</li>
+						</ul>
+				</div>
+				<hr>
+				<h5><strong>Cách 2: Chuyển khoản bằng thẻ tín dụng (credit card qua PayPal)</strong></h5>
+				<!-- need to add paypal form here -->
+				<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+					<input type="hidden" name="cmd" value="_s-xclick">
+					<input type="hidden" name="hosted_button_id" value="L3JRE2D2S6R6Q">
+					<div class="center">
+						<button class="paypal-btns">Thanh toán bằng PayPal</button>
+					</div>
+					<img alt="" border="0" src="https://www.paypalobjects.com/en_US/i/scr/pixel.gif" width="1" height="1">
+				</form>
+
+			</div>
+			<div class="modal-footer">
+				<a href="#!" class="modal-action modal-close waves-effect waves-green btn-flat">Đóng</a>
+			</div>
+		</div>
+
 
 
 		<!-- Javascript -->
@@ -140,8 +182,7 @@
 
 		<script>
 		$(document).ready(function(){
-			$('.carousel').carousel();
-			$('.carousel.carousel-slider').carousel({fullWidth: true});
+			$('.modal').modal();
 			$('#paypal-submit').click(function() {
 				$('.paypal-form').submit();
 			})

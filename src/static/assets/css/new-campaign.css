@@ -26,6 +26,12 @@ body {
 	color: white;
 }
 
+.box {
+  border: 1px solid rgba(0, 0, 0, .25);
+  border-radius: 5px;
+  padding: 5px;
+}
+
 /* typography */
 .highlight {
 	background: yellow;
@@ -35,6 +41,8 @@ body {
 .underline {
 	text-decoration: underline;
 }
+
+
 
 @media (max-width: 415px) {
 	.paypal-btns {
