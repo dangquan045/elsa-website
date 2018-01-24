@@ -62,7 +62,9 @@
 	  text-shadow: 0 0 50px rgba(0, 0, 0, .3);
 	}
 	@media (max-width: 415px) {
-
+		.logo {
+			width: 30%;
+		}
 		.hero {
 			background-size:  fit !important;
 			/* background-repeat: repeat-x; */
@@ -79,16 +81,22 @@
 
 	<body style="font-family: Source Sans Pro !important; padding-top: 0px !important;">
 
-		<div class="hero valign-wrapper" style="height: 90vh; width: 100vw; background: linear-gradient(rgba(250, 250, 250, .45), rgba(255, 255, 255, .15)), url('assets/img/discount-campaigns/VNU23A.png'); background-repeat: no-repeat; background-size: cover; background-position: center;">
-			<div class="center-align" style="width: 100%;">
-				<a class="a-banner waves-effect waves-light waves-effect waves-light modal-trigger" style="box-shadow: 0 0 50px black; border-radius: 20px;width: 50%; margin-top: 25%;" href="#payment-modal">
-					<div class="u23-banner center" style="border-radius: 20px">
-						<h3 class="dark-shadow">HÂN HOAN CÙNG ELSA</h3>
-						<p class="dark-shadow">GIẢM 20% + GIẢM THÊM 23K 1 NĂM ELSA PRO</p>
-						<p class="dark-shadow">GIẢM 80% + GIẢM THÊM 230K TRỌN ĐỜI</p>
-					</div>
-				</a>
+		<div class="hero" style="height: 90vh; width: 100vw; background: linear-gradient(rgba(250, 250, 250, .45), rgba(255, 255, 255, .15)), url('assets/img/discount-campaigns/VNU23B.png'); background-repeat: no-repeat; background-size: cover; background-position: center;">
+			<div style="padding: 20px;">
+				<img class="logo" src="{% static "assets/img/logo_grey_text.png" %}" alt="Elsa Speak AI" width="15%">
+			</div>
+			<div class="valign-wrapper">
 
+				<div class="center-align" style="width: 100%;">
+					<a class="a-banner waves-effect waves-light waves-effect waves-light modal-trigger" style="box-shadow: 0 0 50px black; border-radius: 20px;width: 50%; margin-top: 25%;" href="#payment-modal">
+						<div class="u23-banner center" style="border-radius: 20px">
+							<h3 class="dark-shadow">HÂN HOAN CÙNG ELSA</h3>
+							<p class="dark-shadow">GIẢM 20% + GIẢM THÊM 23K 1 NĂM ELSA PRO</p>
+							<p class="dark-shadow">GIẢM 80% + GIẢM THÊM 230K TRỌN ĐỜI</p>
+						</div>
+					</a>
+
+				</div>
 			</div>
 		</div>
 
