@@ -3,6 +3,7 @@ body {
 	padding-top: 10px;
 	font-family: Quicksand;
 }
+
 .paypal-btns {
 	border-radius: 10px;
 	/* background: linear-gradient(to left, #34fce8, #30ac04); */
@@ -26,6 +27,21 @@ body {
 	color: white;
 }
 
+.u23-banner {
+	background: linear-gradient(to right, #e77332, #e3b954);
+	padding: 10px;
+	color: white;
+}
+
+.u23-banner > h3 .u23-banner > p {
+	color: red;
+	text-shadow: 0 0 50px black;
+}
+
+.u23-banner:hover {
+	background: linear-gradient(to right, #f76d32, #b620dd) !important;
+}
+
 .box {
   border: 1px solid rgba(0, 0, 0, .25);
   border-radius: 5px;
@@ -43,9 +59,9 @@ body {
 }
 
 
-
 @media (max-width: 415px) {
-	.paypal-btns {
-		width: 100% !important;
+	.paypal-btns, .a-banner {
+		width: 95% !important;
 	}
+
 }

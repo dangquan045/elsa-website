@@ -29,7 +29,7 @@ def _getIP(request):
 class SuperSaleVN(View):
 	def get(self, request):
 		return render(request, 'promo_campaigns/supersale-vn.html')
-		
+
 class SuperSale(View):
 	def get(self, request):
 		country = _getIP(request)
@@ -104,14 +104,14 @@ class HolidaySpecial(View):
 	def get(self, request):
 		country = _getIP(request)
 		if(country == 'VN'):
-			return render(request, 'promo_campaigns/holidaySpecialVN_template.html', {
-			'deal_name': "Holiday Special",
-			'discount_code': "HolidaySpecial",
-			'paypal_code': "HQA9JXFUHWVHY",
+			return render(request, 'promo_campaigns/new-holiday-vn_template.html', {
+			# 'deal_name': "Holiday Special",
+			# 'discount_code': "HolidaySpecial",
+			# 'paypal_code': "HQA9JXFUHWVHY",
 			'special_bogo_display': 'none !important;',
 			'buy_lifetime_get_3_month_display': 'none !important;',
 			'bogo_display': 'none !important;',
-			'campaign_img': 'block !important'
+			# 'campaign_img': 'block !important'
 			})
 		else:
 			return render(request, 'promo_campaigns/holidaySpecial_template.html', {
@@ -128,14 +128,14 @@ class HolidaySpecial(View):
 
 class HolidaySpecialVN(View):
 	def get(self, request):
-		return render(request, 'promo_campaigns/holidaySpecialVN_template.html', {
-		'deal_name': "Holiday Special",
-		'discount_code': "HolidaySpecial",
-		'paypal_code': "HQA9JXFUHWVHY",
+		return render(request, 'promo_campaigns/new-holiday-vn_template.html', {
+		# 'deal_name': "Holiday Special",
+		# 'discount_code': "HolidaySpecial",
+		# 'paypal_code': "HQA9JXFUHWVHY",
 		'special_bogo_display': 'none !important;',
 		'buy_lifetime_get_3_month_display': 'none !important;',
 		'bogo_display': 'none !important;',
-		'campaign_img': 'block !important'
+		# 'campaign_img': 'block !important'
 		})
 
 class EmailSpecialEN(View):
