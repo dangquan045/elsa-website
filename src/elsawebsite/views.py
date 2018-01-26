@@ -383,10 +383,11 @@ class ThayNam(View):
 
 class DanHauer(View):
 	def get(self, request):
-		return render(request, 'pages/danHauer_template.html', {
+		return render(request, 'pages/danHauer.html', {
 		"name": "Dan Hauer",
 		"discount_code": "DanHauer",
 		"paypal_ID": "QV7Y7JSUVNRXE",
+		'overlay_display': 'block !important',
 		'special_bogo_display': 'none !important;',
 		'buy_lifetime_get_3_month_display': 'none !important;',
 		'bogo_display': "none !important;"
