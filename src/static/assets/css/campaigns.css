@@ -16,12 +16,6 @@ body {
 	color: white !important;
 }
 
-#overlay h1 {
-  font-weight: 400;
-  text-align: center;
-  color: white;
-
-}
 .blue-shadow {
   text-shadow: 0 0 5px #123351;
 }
@@ -199,10 +193,10 @@ p.larger-text {
   .row {
 	margin: 0 !important;
   }
-  #overlay {
+  /* #overlay {
 	width: 90vw;
 	margin-left: -45vw;
-  }
+  } */
   #astronaut {
 	width: 20%;
   }
