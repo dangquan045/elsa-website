@@ -100,6 +100,10 @@ class WelcomeSpecialEN(View):
 		'campaign_img': 'none !important'
 		})
 
+# class HolidaySpecial(View):
+# 	def get(self, request):
+# 		return render(request, 'promo_campaigns/new-holidayspecial-template.html')
+
 class HolidaySpecial(View):
 	def get(self, request):
 		country = _getIP(request)
@@ -107,14 +111,14 @@ class HolidaySpecial(View):
 			return render(request, 'promo_campaigns/new-holiday-vn_template.html', {
 			# 'deal_name': "Holiday Special",
 			# 'discount_code': "HolidaySpecial",
-			# 'paypal_code': "HQA9JXFUHWVHY",
+			'paypal_code': "HQA9JXFUHWVHY",
 			'special_bogo_display': 'none !important;',
 			'buy_lifetime_get_3_month_display': 'none !important;',
 			'bogo_display': 'none !important;',
 			# 'campaign_img': 'block !important'
 			})
 		else:
-			return render(request, 'promo_campaigns/holidaySpecial_template.html', {
+			return render(request, 'promo_campaigns/new-holidayspecial-template.html', {
 			'deal_name': "Holiday Special",
 			'discount_code': "HolidaySpecial",
 			'congrats_msg': "Congratulations!",

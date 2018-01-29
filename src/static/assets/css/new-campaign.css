@@ -28,7 +28,8 @@ body {
 }
 
 .u23-banner {
-	background: linear-gradient(to right, #e77332, #e3b954);
+	background: linear-gradient(to right, #f78d32, #b623dd);
+	/* background: linear-gradient(to right, #e77332, #e3b954); */
 	padding: 10px;
 	color: white;
 }
@@ -39,7 +40,7 @@ body {
 }
 
 .u23-banner:hover {
-	background: linear-gradient(to right, #f76d32, #b620dd) !important;
+	background: linear-gradient(to right, #e77332, #e3b954);
 }
 
 .box {
