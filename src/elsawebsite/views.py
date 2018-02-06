@@ -95,7 +95,7 @@ class WelcomeSpecialEN(View):
 		'congrats_msg': "Congratulations!",
 		'paypal_code': "TXDFNSF5NFLY2",
 		'special_bogo_display': 'none !important;',
-		'buy_lifetime_get_3_month_display': 'none !important;',
+		'buy_lifetime_get_3_month_display': 'block!important;',
 		'bogo_display': 'none !important;',
 		'campaign_img': 'none !important'
 		})
