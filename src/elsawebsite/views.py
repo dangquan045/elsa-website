@@ -611,7 +611,7 @@ class Choimirai(View):
 		"name": "The Choimirai Company",
 		"discount_code": "Choimirai",
 		# 85off button
-		"paypal_ID": "7E5RBVPT7W4EC"
+		"paypal_ID": "TLWRCLWM5NM5L"
 		# regular button
 		# "paypal_ID": "TLWRCLWM5NM5L"
 		})
