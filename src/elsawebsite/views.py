@@ -110,6 +110,7 @@ class HolidaySpecial(View):
 		if(country == 'VN'):
 			return render(request, 'promo_campaigns/new-holiday-vn_template.html', {
 			# 'deal_name': "Holiday Special",
+			'img_name': 'winterolympics',
 			# 'discount_code': "HolidaySpecial",
 			'paypal_code': "HQA9JXFUHWVHY",
 			'special_bogo_display': 'none !important;',
@@ -120,6 +121,7 @@ class HolidaySpecial(View):
 		else:
 			return render(request, 'promo_campaigns/new-holidayspecial-template.html', {
 			'deal_name': "Holiday Special",
+			'img_name': 'winterolympics',
 			'discount_code': "HolidaySpecial",
 			'congrats_msg': "Congratulations!",
 			'paypal_code': "HQA9JXFUHWVHY",
@@ -136,6 +138,7 @@ class HolidaySpecialVN(View):
 		# 'deal_name': "Holiday Special",
 		# 'discount_code': "HolidaySpecial",
 		# 'paypal_code': "HQA9JXFUHWVHY",
+		'img_name': 'winterolympics',
 		'special_bogo_display': 'none !important;',
 		'buy_lifetime_get_3_month_display': 'none !important;',
 		'bogo_display': 'none !important;',
@@ -516,6 +519,14 @@ class VanTran(View):
 		return render(request, 'pages/vantran.html')
 
 #MISS LAN Templates (with 6-month, no 1-month
+class JaxTina(View):
+	def get(self, request):
+		return render(request, 'pages/misslan_template.html', {
+		"name": "Jaxtina",
+		"discount_code": "jaxtina",
+		"paypal_ID": "6FXNL7ZMD9GFJ"
+		})
+
 class SeanLaurence(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
