@@ -521,8 +521,9 @@ class VanTran(View):
 #MISS LAN Templates (with 6-month, no 1-month
 class JaxTina(View):
 	def get(self, request):
-		return render(request, 'pages/misslan_template.html', {
+		return render(request, 'pages/jaxtina.html', {
 		"name": "Jaxtina",
+		"buy_lifetime_get_3_month_display": "block !important",
 		"discount_code": "jaxtina",
 		"paypal_ID": "6FXNL7ZMD9GFJ"
 		})
