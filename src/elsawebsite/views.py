@@ -119,11 +119,12 @@ class HolidaySpecial(View):
 			})
 		else:
 			return render(request, 'promo_campaigns/new-holidayspecial-template.html', {
-			'deal_name': "Holiday Special",
-			'img_name': 'winterolympics',
+			'deal_name': "Winter Olympics",
+			'img_name': 'winterolympics.png',
 			'discount_code': "HolidaySpecial",
 			'paypal_code': "HQA9JXFUHWVHY",
-			'offer_valid': "OFFER VALID FOR 48 HOURS"
+			'offer_valid': "OFFER VALID FOR 48 HOURS",
+			'buy_lifetime_get_3_month_display': 'none !important;',
 			# 'campaign_img': 'block !important'
 			})
 
