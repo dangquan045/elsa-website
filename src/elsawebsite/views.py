@@ -89,13 +89,13 @@ class SpecialOffer(View):
 
 class WelcomeSpecialEN(View):
 	def get(self, request):
-		return render(request, 'promo_campaigns/holidaySpecial_template.html', {
-		'deal_name': "Welcome Special",
+		return render(request, 'promo_campaigns/new-holidayspecial-template.html', {
+		'deal_name': "Welcome",
+		'img_name': 'welcome.jpg',
 		'discount_code': "WelcomeSpecial",
-		'congrats_msg': "Congratulations!",
 		'paypal_code': "TXDFNSF5NFLY2",
 		'special_bogo_display': 'none !important;',
-		'buy_lifetime_get_3_month_display': 'block!important;',
+		'buy_lifetime_get_3_month_display': 'block! important;',
 		'bogo_display': 'none !important;',
 		'campaign_img': 'none !important'
 		})
@@ -109,13 +109,12 @@ class HolidaySpecial(View):
 		country = _getIP(request)
 		if(country == 'VN'):
 			return render(request, 'promo_campaigns/new-holiday-vn_template.html', {
-			# 'deal_name': "Holiday Special",
-			'img_name': 'winterolympics',
-			# 'discount_code': "HolidaySpecial",
+			'img_name': 'winterolympics.png',
+			'deal_name': 'Winter Olympics',
 			'paypal_code': "HQA9JXFUHWVHY",
 			'special_bogo_display': 'none !important;',
 			'buy_lifetime_get_3_month_display': 'none !important;',
-			'bogo_display': 'none !important;',
+			'bogo_display': 'none !important;'
 			# 'campaign_img': 'block !important'
 			})
 		else:
@@ -123,13 +122,9 @@ class HolidaySpecial(View):
 			'deal_name': "Holiday Special",
 			'img_name': 'winterolympics',
 			'discount_code': "HolidaySpecial",
-			'congrats_msg': "Congratulations!",
 			'paypal_code': "HQA9JXFUHWVHY",
-			'offer_valid': "OFFER VALID FOR 48 HOURS",
-			'special_bogo_display': 'none !important;',
-			'buy_lifetime_get_3_month_display': 'none !important;',
-			'bogo_display': 'none !important;',
-			'campaign_img': 'block !important'
+			'offer_valid': "OFFER VALID FOR 48 HOURS"
+			# 'campaign_img': 'block !important'
 			})
 
 class HolidaySpecialVN(View):
@@ -138,10 +133,11 @@ class HolidaySpecialVN(View):
 		# 'deal_name': "Holiday Special",
 		# 'discount_code': "HolidaySpecial",
 		# 'paypal_code': "HQA9JXFUHWVHY",
-		'img_name': 'winterolympics',
+		'img_name': 'winterolympics.png',
 		'special_bogo_display': 'none !important;',
 		'buy_lifetime_get_3_month_display': 'none !important;',
 		'bogo_display': 'none !important;',
+
 		# 'campaign_img': 'block !important'
 		})
 

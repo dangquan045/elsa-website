@@ -82,13 +82,14 @@
 
 	<body style="font-family: Source Sans Pro !important; padding-top: 0px !important;">
 
-		<div style="padding: 20px; background: url('assets/img/discount-campaigns/{{img_name}}.png'); background-repeat: no-repeat; background-size: cover; background-position: center;background-attachment: fixed;">
+		<div style="padding: 20px; background: url('assets/img/discount-campaigns/{{img_name}}'); background-repeat: no-repeat; background-size: cover; background-position: center;background-attachment: fixed;">
 			<img class="logo" src="{% static "assets/img/logo_grey_text.png" %}" alt="Elsa Speak AI" width="15%">
 		</div>
-			<div class="hero valign-wrapper " style="margin: 0 auto; height: 90vh; width: 100vw; background: url('assets/img/discount-campaigns/{{img_name}}.png'); background-repeat: no-repeat; background-size: cover; background-position: center; background-attachment: fixed;">
+
+			<div class="hero valign-wrapper " style="margin: 0 auto; height: 90vh; width: 100vw; background: url('assets/img/discount-campaigns/{{img_name}}'); background-repeat: no-repeat; background-size: cover; background-position: center; background-attachment: fixed;">
 				<!-- <div class="valign-wrapper"> -->
 					<div class="center-align" style="width: 100%;">
-						<h1 style="text-align: center; color: white; font-weight: 700; text-shadow: 0 0 10px rgba(0, 0, 0, .5);">Nói Tiếng Anh Hay Hơn Với Elsa PRO</h1>
+						<h1 style="text-align: center; color: white; font-weight: 700; text-shadow: 0 0 10px rgba(0, 0, 0, .75);">Nói Tiếng Anh Hay Hơn Với Elsa PRO</h1>
 						<a class="a-banner waves-effect waves-light waves-effect waves-light modal-trigger" style="box-shadow: 0 0 10px rgba(0, 0, 0,.5); border-radius: 20px;width: 50%;" href="#payment-modal">
 							<div class="u23-banner center" style="border-radius: 20px">
 								<p><strong>NÂNG CẤP NGAY!</strong></p>
@@ -188,7 +189,7 @@
 				<!-- need to add paypal form here -->
 				<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
 					<input type="hidden" name="cmd" value="_s-xclick">
-					<input type="hidden" name="hosted_button_id" value="HQA9JXFUHWVHY">
+					<input type="hidden" name="hosted_button_id" value="{{paypal_code}}">
 					<table id="paypal-table" style="color: black !important; width: 100%; text-align: center !important;">
 						<tr><td><input type="hidden" name="on0" value="ELSA Membership">ELSA Membership</td></tr>
 						<tr>
