@@ -5,19 +5,20 @@
 	<head>
 		<meta charset="UTF-8">
 		<meta name="description" content="ELSA's team of world class pronunciation coaches and artificial intelligence experts created a proven technology to teach you how to speak English fluently">
-		<meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile, speak English, pronunciation, accent reduction, Elsa">
+		<meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile, speak English, pronunciation, accent reduction, Elsa, Vietnam, soccer, football, U23, AFC, China, AFC U23 CHINA, Asian Football Confederation">
 		<meta name="author" content="ELSA Corporation">
+		<meta propery="og:title" content="Elsa Super Sale!"
 		<meta property="og:image" content="assets/img/backgrounds/facebook_banner-01.png">
 		<meta name="google-site-verification" content="NVLqfTxnXh5Q-F2WGtNz3J_HiAvvdZaiDhk9bRfA-rM" />
 
 		<meta http-equiv="X-UA-Compatible" content="IE=edge">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
-		<title>ELSA SUPER SALE | ELSA Speak</title>
+		<title>Elsa {{deal_name}} Special </title>
 
 
 		<!-- CSS -->
 		<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Quicksand:400,700,300' rel='stylesheet' type='text/css">
-		<link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400, 700, 300" rel="stylesheet">
 		<!-- Compiled and minified CSS -->
 		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/0.100.2/css/materialize.min.css">
 		<!-- <link rel="stylesheet" href="{% static "assets/bootstrap/css/bootstrap.min.css" %}"> -->
@@ -32,29 +33,99 @@
 		<link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
 		<link href="https://fonts.googleapis.com/css?family=Patua+One" rel="stylesheet">
 
+	<style>
+
+	.newprice {
+		color: #db1c31 !important;
+		font-weight: 700;
+	}
+	.u23-banner {
+		background: #fdc938;
+		padding: 10px;
+		color: white;
+		/* border-radius: 25px; */
+		box-shadow: 0 0 20px rgba(0, 0, 0, .2);
+	}
+
+	.u23-banner > h3 .u23-banner > p {
+		color: red;
+		text-shadow: 0 0 50px black;
+	}
+
+	.u23-banner:hover {
+		background: linear-gradient(to right, #ee9ca7, #ee9ca7);
+	}
+	strike {
+		/* opacity: 75% !important; */
+		color: rgba(68, 63, 56, .25) !important;
+
+	}
+	.dark-shadow {
+	  text-shadow: 0 0 50px rgba(0, 0, 0, .3);
+	}
+	@media (max-width: 415px) {
+		.logo {
+			width: 30%;
+		}
+		.hero {
+			background-size:  fit !important;
+			/* background-repeat: repeat-x; */
+		}
+		.paypal-btns, .a-banner {
+			width: 95% !important;
+		}
+
+
+	}
+
+	</style>
 	</head>
 
-	<body style="font-family: Source Sans Pro !important;">
+	<body style="font-family: Source Sans Pro !important; padding-top: 0px !important;">
 
-		<div class="logo-bar container">
-			<img src="{% static "assets/img/logo_grey_text.png" %}" alt="Elsa Speak AI" width="20%">
+		<div style="padding: 20px; background: linear-gradient(rgba(255, 255, 255, .25), rgba(255, 255, 255, .25)), url('assets/img/discount-campaigns/{{img_name}}'); background-repeat: no-repeat; background-size: cover; background-position: center;background-attachment: fixed;">
+			<img class="logo" src="{% static "assets/img/logo_grey_text.png" %}" alt="Elsa Speak AI" width="15%">
 		</div>
-		<div class="center">
-			<a class="waves-effect waves-light waves-effect waves-light modal-trigger" style="width: 100% !important" href="#payment-modal"><h5 class="banner">MUA 1 NĂM CHỈ CÓ ₫681,000 + ĐƯỢC 6 THÁNG MIỄN PHÍ ELSA PRO  (HƠN 60% OFF!)</h5></a>
+
+		<div class="center banner" style="display: {{buy_lifetime_get_1_year_display}}">
+			<h5>MUA TRỌN ĐỜI, ĐƯỢC 1 NĂM MIỄN PHÍ</h5>
+			<h6>MUA 1 NĂM, ĐƯỢC 3 THÁNG MIỄN PHÍ</h6>
 		</div>
-		<div class="main-content container">
-			<div class="center">
-				<img src="{% static "assets/img/discount-campaigns/super_sale.png" %}" width="75%" alt="Elsa Super Sale">
-			</div>
+
+		<div class="hero valign-wrapper " style="margin: 0 auto; height: 90vh; width: 100vw; background: linear-gradient(rgba(255, 255, 255, .25), rgba(255, 255, 255, .25)), url('assets/img/discount-campaigns/{{img_name}}'); background-repeat: no-repeat; background-size: cover; background-position: center; background-attachment: fixed;">
+			<!-- <div class="valign-wrapper"> -->
+				<div class="center-align" style="width: 100%;">
+					<h1 style="text-align: center; color: white; font-weight: 700; text-shadow: 0 0 10px rgba(0, 0, 0, .75);">Nói Tiếng Anh Hay Hơn Với Elsa PRO</h1>
+					<a class="a-banner waves-effect waves-light waves-effect waves-light modal-trigger" style="border-radius: 20px;width: 50%;" href="#payment-modal">
+						<div class="u23-banner center" style="border-radius: 20px">
+							<p style="color: black; font-weight: 700"><strong>NÂNG CẤP NGAY!</strong></p>
+						</div>
+					</a>
+				</div>
+			<!-- </div> -->
 		</div>
-		<div class="center">
-			<a class="waves-effect waves-light paypal-btns waves-effect waves-light modal-trigger" href="#payment-modal">MUA 1 NĂM + ĐƯỢC 6 THÁNG MIỄN PHÍ <br> NÂNG CẤP NGAY!</a>
-		</div>
-		<br>
-		<br>
-		<br>
+
 		<div class="container">
+			<h3>Học Tiếng Anh Nhanh Hơn với Elsa PRO</h3>
+			<div class="row valign-wrapper" >
+				<!-- <div class="row"> -->
+					<div class="col m5 s12 memberships card" style="background: {{card1_bg}}; margin: 0 auto !important;">
+					  <h5 class="white-text dark-shadow"><strong>Trọn Đời</strong> (Tiết Kiệm 80%)</h5>
+					  <p style="color: #decfca !important; font-size: 1.5em;"><strike>6.890.000 VND</strike> <br><span class="newprice">1.365.000 VND</span></p>
+					  <a style="width: 100%;" class="center waves-effect waves-light paypal-btns wave s-effect waves-light modal-trigger" href="#payment-modal">MUA TRỌN ĐỜI! <br> ĐƯỢC 1 NĂM MIỄN PHÍ </a>
+					  <br>
+					  <br>
+					</div>
+					  <div class="col m5 s12 memberships card" style="background: {{card2_bg}}; margin: 0 auto !important;">
+						<h5 class="white-text dark-shadow"><strong>1 Năm </strong>(Tiết Kiệm 20%)</h5>
+						<p style="color: #decfca !important; font-size: 1.5em;"><strike>689.000 VND</strike> <br> <span class="newprice">550.000 VND</span></p>
+						<a style="width: 100%;" class="center waves-effect waves-light paypal-btns waves-effect waves-light modal-trigger" href="#payment-modal">MUA 1 NĂM! <br>ĐƯỢC 3 THÁNG MIỄN PHÍ</a>
+						<br>
+						<br>
+					  </div>
 
+				<!-- </div> -->
+			</div>
 			<div class="row valign-wrapper">
 				<div class="col s12 m12 l8 benefits">
 
@@ -84,7 +155,7 @@
 								<td><i class="green-text fa fa-check"></i></td>
 							</tr>
 							<!-- <tr>
-								<td>Video bài học của Dan Hauer</td>
+								<td>Video</td>
 								<td><i class="grey-text fa fa-lock"></i></td>
 								<td><i class="green-text fa fa-check"></i></td>
 							</tr> -->
@@ -120,10 +191,35 @@
 			<div class="modal-content">
 				<h4>Chọn loại hình thanh toán</h4>
 				<hr>
-				<h5><strong>Cách 1: Chuyển khoản qua ngân hàng</strong></h5>
+				<h5><strong>Cách 1: Chuyển khoản bằng thẻ tín dụng (credit card qua PayPal)</strong></h5>
+				<!-- need to add paypal form here -->
+				<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+					<input type="hidden" name="cmd" value="_s-xclick">
+					<input type="hidden" name="hosted_button_id" value="{{paypal_code}}">
+					<table id="paypal-table" style="color: black !important; width: 100%; text-align: center !important;">
+						<tr><td><input type="hidden" name="on0" value="ELSA Membership">ELSA Membership</td></tr>
+						<tr>
+							<td>
+								<select name="os0" id="paypal-select" style="width: 25%;">
+								<option value="Lifetime (80% off)">Lifetime (80% off) 1.365.000 VND (ĐƯỢC 1 NĂM MIỄN PHÍ)</option>
+								<option value="1-year (20% discount)">1-year (20% discount) 550.000 VND (ĐƯỢC 3 THÁNG MIỄN PHÍ)</option>
+								</select>
+							</td>
+						</tr>
+					</table>
+					<input type="hidden" name="currency_code" value="USD">
+					<div class="center">
+						<button class="paypal-btns">Thanh toán bằng PayPal</button>
+					</div>
+					<!-- <input type="image" id="paypal-button" style="width: 25%; margin-left: 38%;" src="https://www.paypalobjects.com/en_US/i/btn/btn_buynowCC_LG.gif" border="0" name="submit" alt="PayPal - The safer, easier way to pay online!"> -->
+					<!-- <img alt="" border="0" src="https://www.paypalobjects.com/en_US/i/scr/pixel.gif" width="1" height="1"> -->
+				</form>
+
+				<hr>
+				<h5><strong>Cách 2: Chuyển khoản qua ngân hàng</strong></h5>
 				<div class="row">
 					<div class="col s6 m6 l6">
-						<p class="green-text"><smalcmps112l>(Chuyển đúng ₫681,000)</small></p>
+						<p class="green-text"><smalcmps112l>(Chuyển đúng ₫1.365.0000 (TRỌN ĐỜI) HOẶC ₫550.000 (1 NĂM))</small></p>
 						<div class="bank-details">
 							<p><strong>Người nhận:</strong> Công Ty TNHH ELSA</p>
 							<p><strong>Ngân hàng:</strong> ACB</p>
@@ -132,8 +228,8 @@
 						</div>
 					</div>
 					<div class="col s6 m6 l6">
-						<p>Khi chuyển khoản qua ngân hàng, vui lòng ghi rõ 3 mục sau trong nội dung chuyển tiền:<br>1) Email của bạn <br> 2) Số điện thoại của bạn <br>3) <span class="underline red highlighted">{{ discount_code }} </span>(Mã giảm giá)</p>
-						<p class="green-text">Ví dụ: nguyenvana@gmail.com, 091231234, ElsaSuperSale</p>
+						<p>Khi chuyển khoản qua ngân hàng, vui lòng ghi rõ 3 mục sau trong nội dung chuyển tiền:<br>1) Email của 2 bạn<br> 2) Số điện thoại của bạn <br>3) <span class="underline highlighted">HolidaySpecial</span>(Mã giảm giá)</p>
+						<p class="green-text">Ví dụ: nguyenvana@gmail.com, vanthib@gmail.com, 091231234, ElsaSuperSale</p>
 					</div>
 
 				</div>
@@ -150,16 +246,7 @@
 						</ul>
 				</div>
 				<hr>
-				<h5><strong>Cách 2: Chuyển khoản bằng thẻ tín dụng (credit card qua PayPal)</strong></h5>
-				<!-- need to add paypal form here -->
-				<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
-					<input type="hidden" name="cmd" value="_s-xclick">
-					<input type="hidden" name="hosted_button_id" value="L3JRE2D2S6R6Q">
-					<div class="center">
-						<button class="paypal-btns">Thanh toán bằng PayPal</button>
-					</div>
-					<img alt="" border="0" src="https://www.paypalobjects.com/en_US/i/scr/pixel.gif" width="1" height="1">
-				</form>
+
 
 			</div>
 			<div class="modal-footer">
@@ -182,6 +269,7 @@
 
 		<script>
 		$(document).ready(function(){
+			$('select').material_select();
 			$('.modal').modal();
 			$('#paypal-submit').click(function() {
 				$('.paypal-form').submit();

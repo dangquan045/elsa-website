@@ -26,17 +26,50 @@ def _getIP(request):
 	return(response['country_code'])
 
 #DISCOUNT CAMPAIGNS
-class SuperSaleVN(View):
-	def get(self, request):
-		return render(request, 'promo_campaigns/supersale-vn.html')
-
 class SuperSale(View):
 	def get(self, request):
 		country = _getIP(request)
 		if(country == 'VN'):
-			return render(request, 'promo_campaigns/supersale-vn.html')
+			return render(request, 'promo_campaigns/supersale-vn.html', {
+			'img_name': 'valentine.jpg',
+			'deal_name': "Valentine's Day",
+			'paypal_code': "P44Y5XER6M6A2",
+			'card1_bg': "#fe776e",
+			'card2_bg': "#b7e6e7",
+			'buy_lifetime_get_1_year_display': 'block !important',
+			'buy_lifetime_get_3_month_display': 'none !important;',
+			})
 		else:
-			return render(request, 'promo_campaigns/supersale.html')
+			return render(request, 'promo_campaigns/supersale.html', {
+			'deal_name': "Valentine's Day",
+			'img_name': 'valetine.jpg',
+			'card1_bg': "#fe776e",
+			'card2_bg': "#b7e6e7",
+			'discount_code': "ElsaSuperSale",
+			'paypal_code': "P44Y5XER6M6A2",
+			'buy_lifetime_get_1_year_display': 'block !important',
+			'buy_lifetime_get_3_month_display': 'none !important;',
+			})
+
+class SuperSaleVN(View):
+	def get(self, request):
+		return render(request, 'promo_campaigns/supersale-vn.html', {
+		'img_name': 'valentine.jpg',
+		'deal_name': "Valentine's Day",
+		'card1_bg': "#fe776e",
+		'card2_bg': "#b7e6e7",
+		'paypal_code': "P44Y5XER6M6A2",
+		'buy_lifetime_get_1_year_display': 'block !important',
+		'buy_lifetime_get_3_month_display': 'none !important;',
+		})
+
+# class SuperSale(View):
+# 	def get(self, request):
+# 		country = _getIP(request)
+# 		if(country == 'VN'):
+# 			return render(request, 'promo_campaigns/supersale-vn.html')
+# 		else:
+# 			return render(request, 'promo_campaigns/supersale.html')
 
 class EPower(View):
 	def get(self, request):
