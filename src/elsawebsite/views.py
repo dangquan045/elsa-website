@@ -42,7 +42,7 @@ class SuperSale(View):
 		else:
 			return render(request, 'promo_campaigns/supersale.html', {
 			'deal_name': "Valentine's Day",
-			'img_name': 'valetine.jpg',
+			'img_name': 'valentine.jpg',
 			'card1_bg': "#fe776e",
 			'card2_bg': "#b7e6e7",
 			'discount_code': "ElsaSuperSale",
