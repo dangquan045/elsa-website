@@ -45,6 +45,7 @@ urlpatterns = [
 
 	#JOBS
 	url(r"^(?i)seniorios$", views.SeniorIOS.as_view(), name="seniorios"),
+	url(r"^(?i)ios$", views.IOS.as_view(), name="ios"),
 	url(r"^(?i)vp$", views.VP.as_view(), name="vp"),
 	url(r"^(?i)ssp$", views.SSP.as_view(), name="ssp"),
 	url(r"^(?i)sp$", views.SP.as_view(), name="sp"),

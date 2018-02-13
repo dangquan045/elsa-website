@@ -366,6 +366,10 @@ class FacebookVN(View):
 		})
 
 # JOBS PAGES
+class IOS(View):
+	def get(self, request):
+		return render(request, 'jobs/ios.html')
+
 class IntegrationBackend(View):
 	def get(self, request):
 		return render(request, 'jobs/integration_backend.html')
