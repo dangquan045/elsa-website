@@ -34,8 +34,8 @@ class SuperSale(View):
 			'img_name': 'lunar-newyear.jpg',
 			'deal_name': "Lunar New Year",
 			'paypal_code': "P44Y5XER6M6A2",
-			'card1_bg': "#bda0e0",
-			'card2_bg': "#b7e6e7",
+			'card1_bg': "#e7ce4f",
+			'card2_bg': "#85d7d9",
 			'buy_lifetime_get_1_year_display': 'block !important',
 			'buy_lifetime_get_3_month_display': 'none !important;',
 			})
@@ -43,8 +43,8 @@ class SuperSale(View):
 			return render(request, 'promo_campaigns/supersale.html', {
 			'img_name': 'lunar-newyear.jpg',
 			'deal_name': "Lunar New Year",
-			'card1_bg': "#bda0e0",
-			'card2_bg': "#b7e6e7",
+			'card1_bg': "#e7ce4f",
+			'card2_bg': "#85d7d9",
 			'discount_code': "ElsaSuperSale",
 			'paypal_code': "P44Y5XER6M6A2",
 			'buy_lifetime_get_1_year_display': 'block !important',
@@ -56,8 +56,8 @@ class SuperSaleVN(View):
 		return render(request, 'promo_campaigns/supersale-vn.html', {
 		'img_name': 'lunar-newyear.jpg',
 		'deal_name': "Lunar New Year",
-		'card1_bg': "#bda0e0",
-		'card2_bg': "#b7e6e7",
+		'card1_bg': "#e7ce4f",
+		'card2_bg': "#85d7d9",
 		'paypal_code': "P44Y5XER6M6A2",
 		'buy_lifetime_get_1_year_display': 'block !important',
 		'buy_lifetime_get_3_month_display': 'none !important;',

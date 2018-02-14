@@ -22,7 +22,8 @@ body {
 }
 
 .banner {
-	background: linear-gradient(to right, #634cb6, #f6a7ad);
+	/* background: linear-gradient(to right, #634cb6, #f6a7ad); */
+	background: linear-gradient(to right, #f4c20d, #3cba54);
 	padding: 10px;
 	color: white;
 }
