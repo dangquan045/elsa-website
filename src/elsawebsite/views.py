@@ -139,37 +139,38 @@ class HolidaySpecial(View):
 		country = _getIP(request)
 		if(country == 'VN'):
 			return render(request, 'promo_campaigns/new-holiday-vn_template.html', {
-			'img_name': 'winterolympics.png',
-			'deal_name': 'Winter Olympics',
+			'img_name': 'holiday-special.jpg',
+			'deal_name': "Holiday Special",
 			'paypal_code': "HQA9JXFUHWVHY",
 			'special_bogo_display': 'none !important;',
 			'buy_lifetime_get_3_month_display': 'none !important;',
+			'buy_lifetime_get_1_year_display': 'none !important;',
 			'bogo_display': 'none !important;'
 			# 'campaign_img': 'block !important'
 			})
 		else:
 			return render(request, 'promo_campaigns/new-holidayspecial-template.html', {
-			'deal_name': "Winter Olympics",
-			'img_name': 'winterolympics.png',
+			'deal_name': "Holiday Special",
+			'img_name': 'holiday-special.jpg',
 			'discount_code': "HolidaySpecial",
 			'paypal_code': "HQA9JXFUHWVHY",
 			'offer_valid': "OFFER VALID FOR 48 HOURS",
 			'buy_lifetime_get_3_month_display': 'none !important;',
+			'buy_lifetime_get_1_year_display': 'none !important;',
 			# 'campaign_img': 'block !important'
 			})
 
 class HolidaySpecialVN(View):
 	def get(self, request):
 		return render(request, 'promo_campaigns/new-holiday-vn_template.html', {
-		# 'deal_name': "Holiday Special",
-		# 'discount_code': "HolidaySpecial",
-		# 'paypal_code': "HQA9JXFUHWVHY",
-		'img_name': 'winterolympics.png',
+		'deal_name': "Holiday Special",
+		'discount_code': "HolidaySpecial",
+		'paypal_code': "HQA9JXFUHWVHY",
+		'img_name': 'holiday-special.jpg',
 		'special_bogo_display': 'none !important;',
 		'buy_lifetime_get_3_month_display': 'none !important;',
+		'buy_lifetime_get_1_year_display': 'none !important;',
 		'bogo_display': 'none !important;',
-
-		# 'campaign_img': 'block !important'
 		})
 
 class EmailSpecialEN(View):
