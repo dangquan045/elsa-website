@@ -56,6 +56,7 @@ class SuperSaleVN(View):
 		return render(request, 'promo_campaigns/supersale-vn.html', {
 		'img_name': 'lunar-newyear.jpg',
 		'deal_name': "Lunar New Year",
+		'discount_code': "ElsaSuperSale",
 		'card1_bg': "#e7ce4f",
 		'card2_bg': "#85d7d9",
 		'paypal_code': "P44Y5XER6M6A2",
@@ -469,13 +470,14 @@ class IELTS(View):
 	def get(self ,request):
 		return render(request, 'pages/danHauer_template.html', {
 		"name": "TU HOC IELTS 9.0",
-		"offer_valid": "20/12 - 10/01",
-		"offer_valid_en": "12/20 - 01/10",
+		"offer_valid": "2/03 - 12/03",
+		"offer_valid_en": "3/2 - 3/12",
 		"congrats_msg": "Congratulations!",
 		"discount_code": "IELTS",
 		"paypal_ID": "RWQ25G2BN2KMN",
 		"vn_congrats_message": "none !important",
-		'buy_lifetime_get_3_month_display': 'none !important;',
+		'buy_lifetime_get_1_year_display': 'none !important;',
+		'buy_lifetime_get_3_month_display': 'block !important;',
 		"bogo_display" : "none !important",
 		})
 
