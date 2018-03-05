@@ -557,7 +557,7 @@ class JaxTina(View):
 	def get(self, request):
 		return render(request, 'pages/jaxtina.html', {
 		"name": "Jaxtina",
-		"buy_lifetime_get_3_month_display": "block !important",
+		"buy_lifetime_get_3_month_display": "none !important",
 		"discount_code": "jaxtina",
 		"paypal_ID": "6FXNL7ZMD9GFJ"
 		})
