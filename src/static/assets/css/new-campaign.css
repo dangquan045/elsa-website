@@ -29,12 +29,10 @@ body {
 }
 
 .u23-banner {
-	background: linear-gradient(to right, #f78d32, #b623dd);
-	/* background: linear-gradient(to right, #e77332, #e3b954); */
+	background:  #723cba8c;
 	padding: 10px;
 	color: white;
 }
-
 .u23-banner > h3 .u23-banner > p {
 	color: red;
 	text-shadow: 0 0 50px black;
