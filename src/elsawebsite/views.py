@@ -140,44 +140,44 @@ class HolidaySpecial(View):
 		country = _getIP(request)
 		if(country == 'VN'):
 			return render(request, 'promo_campaigns/new-holiday-vn_template.html', {
-			'img_name': 'womensday.jpg',
-			'deal_name': "Women's Day",
-			'discount_code': "WomensDay",
+			'img_name': 'holiday-special.jpg',
+			'deal_name': "Holiday Special",
+			'discount_code': "HolidaySpecial",
 			'paypal_code': "HQA9JXFUHWVHY",
 			'card1_bg': '#f0adab',
 			'card2_bg': '#fcd8d2',
 			'special_bogo_display': 'none !important;',
 			'buy_lifetime_get_3_month_display': 'none !important;',
-			'buy_lifetime_get_1_year_display': 'block !important;',
+			'buy_lifetime_get_1_year_display': 'none !important;',
 			'bogo_display': 'none !important;'
 			# 'campaign_img': 'block !important'
 			})
 		else:
 			return render(request, 'promo_campaigns/new-holidayspecial-template.html', {
-			'deal_name': "Women's Day",
-			'img_name': 'womensday.jpg',
-			'discount_code': "WomensDay",
+			'deal_name': "Holiday Special",
+			'img_name': 'holiday-special.jpg',
+			'discount_code': "HolidaySpecial",
 			'card1_bg': '#f0adab',
 			'card2_bg': '#fcd8d2',
 			'paypal_code': "HQA9JXFUHWVHY",
 			'offer_valid': "OFFER VALID FOR 48 HOURS",
 			'buy_lifetime_get_3_month_display': 'none !important;',
-			'buy_lifetime_get_1_year_display': 'block !important;',
+			'buy_lifetime_get_1_year_display': 'none !important;',
 			# 'campaign_img': 'block !important'
 			})
 
 class HolidaySpecialVN(View):
 	def get(self, request):
 		return render(request, 'promo_campaigns/new-holiday-vn_template.html', {
-		'deal_name': "Women's Day",
-		'discount_code': "WomensDay",
+		'deal_name': "Holiday Special",
+		'discount_code': "HolidaySpecial",
 		'paypal_code': "HQA9JXFUHWVHY",
 		'card1_bg': '#f0adab',
 		'card2_bg': '#fcd8d2',
-		'img_name': 'womensday.jpg',
+		'img_name': 'holiday-special.jpg',
 		'special_bogo_display': 'none !important;',
 		'buy_lifetime_get_3_month_display': 'none !important;',
-		'buy_lifetime_get_1_year_display': 'block !important;',
+		'buy_lifetime_get_1_year_display': 'none !important;',
 		'bogo_display': 'none !important;',
 		})
 
