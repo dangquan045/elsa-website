@@ -29,7 +29,7 @@ body {
 }
 
 .u23-banner {
-	background: #f1adab;
+	background: #5e77c1;
 	padding: 10px;
 	color: white;
 }
@@ -41,6 +41,10 @@ body {
 
 .u23-banner:hover {
 	background: linear-gradient(to right, #e77332, #e3b954);
+}
+
+.dark-shadow {
+  text-shadow: 0 0 50px rgba(0, 0, 0, .5);
 }
 
 .box {
