@@ -484,7 +484,7 @@ class IELTS(View):
 		"paypal_ID": "RWQ25G2BN2KMN",
 		"vn_congrats_message": "none !important",
 		'buy_lifetime_get_1_year_display': 'none !important;',
-		'buy_lifetime_get_3_month_display': 'block !important;',
+		'buy_lifetime_get_3_month_display': 'none !important;',
 		"bogo_display" : "none !important",
 		})
 
