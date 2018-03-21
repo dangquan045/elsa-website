@@ -36,7 +36,7 @@ class SuperSale(View):
 			'paypal_code': "P44Y5XER6M6A2",
 			'card1_bg': "#e7ce4f",
 			'card2_bg': "#85d7d9",
-			'buy_lifetime_get_1_year_display': 'block !important',
+			'buy_lifetime_get_1_year_display': 'none !important',
 			'buy_lifetime_get_3_month_display': 'none !important;',
 			})
 		else:
@@ -47,7 +47,7 @@ class SuperSale(View):
 			'card2_bg': "#85d7d9",
 			'discount_code': "ElsaSuperSale",
 			'paypal_code': "P44Y5XER6M6A2",
-			'buy_lifetime_get_1_year_display': 'block !important',
+			'buy_lifetime_get_1_year_display': 'none !important',
 			'buy_lifetime_get_3_month_display': 'none !important;',
 			})
 
@@ -60,7 +60,7 @@ class SuperSaleVN(View):
 		'card1_bg': "#e7ce4f",
 		'card2_bg': "#85d7d9",
 		'paypal_code': "P44Y5XER6M6A2",
-		'buy_lifetime_get_1_year_display': 'block !important',
+		'buy_lifetime_get_1_year_display': 'none !important',
 		'buy_lifetime_get_3_month_display': 'none !important;',
 		})
 
