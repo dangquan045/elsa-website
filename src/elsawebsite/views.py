@@ -9,6 +9,7 @@ from django.conf import settings
 import logging
 import html.parser
 from django.contrib.gis.geoip2 import GeoIP2
+import math
 
 reader = GeoIP2(settings.GEOIP_PATH)
 
@@ -850,9 +851,18 @@ class GoogleVerify(View):
 #END STATIC PAGES
 class PayPal(View):
 
+	def getDiscountPercent(membership,amt):
+		print (membership, amt)
+		if(membership == 'lifetime_membership'):
+			return math.floor((1 - (amt / 300))*100)
+		elif(membership == 'three_months_credit'):
+			return math.floor((1 - (amt / 9))*100)
+		elif(membership == 'six_months_credit'):
+			return math.floor((1 - (amt / 18))*100)
+		elif(membership == 'one_year_credit'):
+			return math.floor((1 - (amt / 30))*100)
 
 	def postToPaypal(tx):
-
 		return body
 
 	def get(self, request):
@@ -885,10 +895,25 @@ class PayPal(View):
 			#extract transaction fields
 			membership = transaction_fields['option_selection1']
 			customer_email = transaction_fields['payer_email'].replace('%40', '@')
-			amt = transaction_fields['mc_gross']
+			amt = float(transaction_fields['mc_gross'])
 			quantity = transaction_fields['quantity']
-			discount_percent = membership.split('%')[2].split('+')[0]
-			return render(request, 'pages/paypal.html')
+			discount_percent = str(PayPal.getDiscountPercent(membership, amt)) + "%"
+			print("membership", membership)
+			print("amt", amt)
+			# print("discount_percent", discount_percent)
+			voucher_json = {
+				"name": customer_email,
+				"type": "subscription",
+				"value": membership,
+				"quantity": quantity,
+				"expire_at": "30180914",
+				"number_of_uses": 1,
+				"allow_multiple": "true",
+				"prefix": "1YEAR",
+				"discount": discount_percent,
+				"price": amt
+			}
+			return render(request, 'pages/paypal.html', voucher_json)
 		else:
 			return render(request, 'pages/paypal.html', {"error_msg": "Your payment did not go through. Please try again"})
 
