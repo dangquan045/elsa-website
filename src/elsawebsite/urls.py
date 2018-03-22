@@ -39,10 +39,13 @@ urlpatterns = [
 	url(r"^unsubscribe$", views.unsubscribe, name="unsubscribe"),
 	url(r"^dashboard$", views.Dashboard.as_view(), name="dashboard"),
 	url(r"^paypal$", views.PayPal.as_view(), name="paypal"),
+	url(r"^elsasupersale$", views.SuperSale.as_view(), name="elsasupersale"),
+	url(r"^elsasupersale-vn$", views.SuperSaleVN.as_view(), name="elsasupersale-vn"),
 
 
 	#JOBS
 	url(r"^(?i)seniorios$", views.SeniorIOS.as_view(), name="seniorios"),
+	url(r"^(?i)ios$", views.IOS.as_view(), name="ios"),
 	url(r"^(?i)vp$", views.VP.as_view(), name="vp"),
 	url(r"^(?i)ssp$", views.SSP.as_view(), name="ssp"),
 	url(r"^(?i)sp$", views.SP.as_view(), name="sp"),
@@ -102,6 +105,8 @@ urlpatterns = [
 	url(r"^(?i)NikPeachey$", views.NikPeachey.as_view(), name="NikPeachey"),
 	url(r"^(?i)thaynamtienganh$", views.ThayNam.as_view(), name="thaynamtienganh"),
 	url(r"^(?i)tofluency$", views.ToFluency.as_view(), name="tofluency"),
+	url(r"^(?i)seanlaurence$", views.SeanLaurence.as_view(), name="seanlaurence"),
+	url(r"^(?i)jaxtina$", views.JaxTina.as_view(), name="jaxtina"),
 
 	# English holiday promos
 	url(r"^(?i)holidaySpecial$", views.HolidaySpecial.as_view(), name="holidaySpecial"),
