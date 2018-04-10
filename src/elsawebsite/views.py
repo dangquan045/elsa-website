@@ -565,7 +565,7 @@ class JaxTina(View):
 	def get(self, request):
 		return render(request, 'pages/jaxtina.html', {
 		"name": "Jaxtina",
-		"buy_lifetime_get_3_month_display": "none	 !important",
+		"buy_lifetime_get_3_month_display": "none !important",
 		"discount_code": "jaxtina",
 		"paypal_ID": "6FXNL7ZMD9GFJ"
 		})
@@ -659,6 +659,14 @@ class Willielts(View):
 		})
 
 # English Templates
+class Phil(View):
+	def get(self, request):
+		return render(request, 'promo_campaigns/english_template.html', {
+		"name": "Phil",
+		"discount_code": "Phil",
+		"paypal_ID": "7E6Z5Y827Q3XY"
+		})
+
 class Choimirai(View):
 	def get(self, request):
 		return render(request, 'pages/choimirai.html', {
