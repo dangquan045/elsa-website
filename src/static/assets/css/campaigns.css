@@ -113,7 +113,7 @@ a.underline:hover {
 	color: white !important;
 }
 .dark-shadow {
-	text-shadow: 0 0 5px rgba(0, 0, 0, .5);
+	text-shadow: 0 0 5px rgba(0, 0, 0, 1) !important;
 }
 
 p.larger-text {
