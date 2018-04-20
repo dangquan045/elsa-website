@@ -45,21 +45,8 @@
 		/* box-shadow: 0 0 50px black; */
 	}
 
-	.u23-banner > h3 .u23-banner > p {
-		color: red;
-		text-shadow: 0 0 50px black;
-	}
-
-	.u23-banner:hover {
-		background: linear-gradient(to right, #f76d32, #b620dd) !important;
-	}
-	strike {
-		/* opacity: 75% !important; */
-		color: rgba(68, 63, 56, .25) !important;
-
-	}
 	.dark-shadow {
-	  text-shadow: 0 0 50px rgba(0, 0, 0, .5);
+		text-shadow: 0 0 5px rgba(0, 0, 0, .5);
 	}
 	@media (max-width: 415px) {
 		.logo {
@@ -73,13 +60,12 @@
 			width: 95% !important;
 		}
 
-
 	}
 
 	</style>
 	</head>
 
-	<body style="font-family: Source Sans Pro !important; padding-top: 0px !important;">
+	<body style="font-family: 'Source Sans Pro', sans-serif; padding-top: 0px !important;">
 
 		<div style="padding: 20px; background: linear-gradient(rgba(250, 250, 250, .25), rgba(250, 250, 250, .25)), url('assets/img/discount-campaigns/{{img_name}}'); background-repeat: no-repeat; background-size: cover; background-position: center;background-attachment: fixed;">
 			<img class="logo" src="{% static "assets/img/logo_grey_text.png" %}" alt="Elsa Speak AI" width="15%">
@@ -94,10 +80,10 @@
 			<!-- <div class="valign-wrapper"> -->
 				<div class="center-align" style="width: 100%; position: relative;">
 					<h1 class="dark-shadow" style="text-align: center; color: white; font-weight: 700;">Nói Tiếng Anh Hay Hơn Với Elsa PRO</h1>
-					<a class="a-banner waves-effect waves-light waves-effect waves-light modal-trigger" style="box-shadow: 0 0 100px rgba(255, 255, 255,.5); border-radius: 20px;width: 50%;" href="#payment-modal">
-						<div class="u23-banner center" style="border-radius: 20px;">
+					<a class="a-banner paypal-btns waves-effect waves-light waves-effect waves-light modal-trigger" style="box-shadow: 0 0 100px rgba(255, 255, 255,.5); border-radius: 20px;width: 50%;" href="#payment-modal">
+
 							<p style="black-text"><strong>NÂNG CẤP NGAY!</strong></p>
-						</div>
+
 					</a>
 				</div>
 			<!-- </div> -->
@@ -108,19 +94,19 @@
 			<div class="row valign-wrapper" >
 				<!-- <div class="row"> -->
 					<div class="col m5 s12 memberships card" style="background: {{card1_bg}}; margin: 0 auto !important;">
-					  <h5 class="white-text dark-shadow"><strong>Trọn Đời</strong> (Tiết Kiệm 80%)</h5>
-					  <p style="color: #decfca !important; font-size: 1.5em;"><strike>6.890.000 VND</strike> <br><span class="newprice">1.365.000 VND</span></p>
-					  <a style="width: 100%;" class="center waves-effect waves-light paypal-btns wave s-effect waves-light modal-trigger" href="#payment-modal">MUA TRỌN ĐỜI!</a>
-					  <br>
-					  <br>
+						<h5 class="white-text dark-shadow"><strong>Trọn Đời</strong> (Tiết Kiệm 80%)</h5>
+						<p style="color: #decfca !important; font-size: 1.5em;"><strike>912.920.000 VND</strike> <br><span class="newprice">1.825.612 VND</span></p>
+						<a style="width: 100%;" class="center waves-effect waves-light paypal-btns wave s-effect waves-light modal-trigger" href="#payment-modal">MUA TRỌN ĐỜI!</a>
+						<br>
+						<br>
 					</div>
-					  <div class="col m5 s12 memberships card" style="background: {{card2_bg}}; margin: 0 auto !important;">
+						<div class="col m5 s12 memberships card" style="background: {{card2_bg}}; margin: 0 auto !important;">
 						<h5 class="white-text dark-shadow"><strong>1 Năm </strong>(Tiết Kiệm 20%)</h5>
 						<p style="color: #decfca !important; font-size: 1.5em;"><strike>689.000 VND</strike> <br> <span class="newprice">550.000 VND</span></p>
 						<a style="width: 100%;" class="center waves-effect waves-light paypal-btns waves-effect waves-light modal-trigger" href="#payment-modal">MUA 1 NĂM!</a>
 						<br>
 						<br>
-					  </div>
+						</div>
 
 				<!-- </div> -->
 			</div>
@@ -195,29 +181,23 @@
 					<input type="hidden" name="cmd" value="_s-xclick">
 					<input type="hidden" name="hosted_button_id" value="{{paypal_code}}">
 					<table id="paypal-table" style="color: black !important; width: 100%; text-align: center !important;">
-						<tr><td><input type="hidden" name="on0" value="ELSA Membership">ELSA Membership</td></tr>
-						<tr>
-							<td>
-								<select name="os0" id="paypal-select" style="width: 25%;">
-								<option value="Lifetime (80% off)">Lifetime (80% off) 1.365.000 VND</option>
-								<option value="1-year (20% discount)">1-year (20% discount) 550.000 VND</option>
-								</select>
-							</td>
-						</tr>
+					<tr><td><input type="hidden" name="on0" value="ELSA PRO Membership">ELSA PRO Membership</td></tr><tr><td>
+						<select name="os0" id="paypal-select" style="width: 40%;">
+						<option value="lifetime_membership">lifetime_membership (80% OFF) 1.825.612 VND USD</option>
+						<option value="one_year_credit">one_year_credit (20% OFF) 550.000 VND</option>
+					</select> </td></tr>
 					</table>
 					<input type="hidden" name="currency_code" value="USD">
-					<div class="center">
-						<button class="paypal-btns">Thanh toán bằng PayPal</button>
+					<div style="text-align: center; margin-top: 10px;">
+						<button id="paypal-button" style="color: white; font-size: 20px; background: #036fba; padding: 10px; border-radius: 10px;width: 25%;">Buy Now</button>
 					</div>
-					<!-- <input type="image" id="paypal-button" style="width: 25%; margin-left: 38%;" src="https://www.paypalobjects.com/en_US/i/btn/btn_buynowCC_LG.gif" border="0" name="submit" alt="PayPal - The safer, easier way to pay online!"> -->
-					<!-- <img alt="" border="0" src="https://www.paypalobjects.com/en_US/i/scr/pixel.gif" width="1" height="1"> -->
 				</form>
 
 				<hr>
 				<h5><strong>Cách 2: Chuyển khoản qua ngân hàng</strong></h5>
 				<div class="row">
 					<div class="col s6 m6 l6">
-						<p class="green-text"><smalcmps112l>(Chuyển đúng ₫1.365.0000 (TRỌN ĐỜI) HOẶC ₫550.000 (1 NĂM))</small></p>
+						<p class="green-text"><smalcmps112l>(Chuyển đúng ₫1.825.612 (TRỌN ĐỜI) HOẶC ₫550.000 (1 NĂM))</small></p>
 						<div class="bank-details">
 							<p><strong>Người nhận:</strong> Công Ty TNHH ELSA</p>
 							<p><strong>Ngân hàng:</strong> ACB</p>
@@ -226,7 +206,7 @@
 						</div>
 					</div>
 					<div class="col s6 m6 l6">
-						<p>Khi chuyển khoản qua ngân hàng, vui lòng ghi rõ 3 mục sau trong nội dung chuyển tiền:<br>1) Email của bạn <br> 2) Số điện thoại của bạn <br>3) <span class="underline highlighted">HolidaySpecial</span>(Mã giảm giá)</p>
+						<p>Khi chuyển khoản qua ngân hàng, vui lòng ghi rõ 3 mục sau trong nội dung chuyển tiền:<br>1) Email của bạn <br> 2) Số điện thoại của bạn <br>3) <span class="underline highlighted">{{discount_code}}</span>(Mã giảm giá)</p>
 						<p class="green-text">Ví dụ: nguyenvana@gmail.com, 091231234, ElsaSuperSale</p>
 					</div>
 

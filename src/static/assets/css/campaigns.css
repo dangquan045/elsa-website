@@ -1,7 +1,7 @@
 body {
-  background: white;
-  text-align: left !important;
-  font-weight: 500 !important;
+	background: white;
+	text-align: left !important;
+	font-weight: 500 !important;
 }
 
 .blue-text {
@@ -17,238 +17,250 @@ body {
 }
 
 .blue-shadow {
-  text-shadow: 0 0 5px #123351;
+	text-shadow: 0 0 5px #123351;
 }
 .banner {
-  text-align: center;
-  padding: 10px;
-  border-radius: 5px;
-  background: linear-gradient(rgba(253, 97, 97, 0.91), rgba(242, 174, 114, 1));
-  font-weight: 700;
+	text-align: center;
+	padding: 10px;
+	border-radius: 5px;
+	background: linear-gradient(rgba(253, 97, 97, 0.91), rgba(242, 174, 114, 1));
+	font-weight: 700;
 }
 
 .banner > h3 {
-  font-size: 2em;
-  color: white !important;
+	font-size: 2em;
+	color: white !important;
 }
 .banner > h4 {
-  font-size: 1.5em;
-  color: white !important;
-  font-weight: 700;
-  padding-top: 0;
+	font-size: 1.5em;
+	color: white !important;
+	font-weight: 700;
+	padding-top: 0;
 }
 .banner > p {
-  font-size: .75em;
-  color: white !important;
-  /*text-shadow: 0 0 1px black;*/
+	font-size: .75em;
+	color: white !important;
+	/*text-shadow: 0 0 1px black;*/
 }
 .flex {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
 }
 .flex > img {
-  width: 25% !important;
-  align-self: center !important;
+	width: 25% !important;
+	align-self: center !important;
 }
 
 .box {
-  border: 1px solid rgba(0, 0, 0, .25);
-  border-radius: 5px;
-  padding: 5px;
+	border: 1px solid rgba(0, 0, 0, .25);
+	border-radius: 5px;
+	padding: 5px;
 }
 /***************** Typography *******************/
 
 .green-text {
-  color: #3ba856 !important;
+	color: #3ba856 !important;
 }
 
 .bigger-text {
-  font-size: 150%;
+	font-size: 150%;
 }
 
 .highlighted {
-  background-color: yellow !important;
+	background-color: yellow !important;
 }
 
 .red {
-  color: red !important;
+	color: red !important;
 }
 
 .footnote {
-  color: black !important;
+	color: black !important;
 }
 
 .red-text {
-  color: red !important;
+	color: red !important;
 }
 
 
 p, h2 {
-  color: black !important;
+	color: black !important;
 }
 
 .container {
-  width: 70%;
+	width: 70%;
 }
 
 #fine-print {
-  font-size: 60%;
+	font-size: 60%;
 }
 
 a.underline:hover {
-  color: blue !important;
+	color: blue !important;
 }
 
 .highlight {
-  text-decoration: underline !important;
-  color: #3aa760;
+	text-decoration: underline !important;
+	color: #3aa760;
 }
 
 .bold {
-  font-weight: 700;
+	font-weight: 700;
 }
 
 .white-text {
-  color: white !important;
+	color: white !important;
 }
 .dark-shadow {
-  text-shadow: 0 0 100px rgba(0, 0, 0, .5);
+	text-shadow: 0 0 5px rgba(0, 0, 0, .5);
 }
 
 p.larger-text {
-  font-size: 1.5em !important;
+	font-size: 1.5em !important;
 }
 .purple-shadow {
-  text-shadow: 0 0 5px #b30ce8;
+	text-shadow: 0 0 5px #b30ce8;
 }
 .red-shadow {
-  font-weight: 700;
-  color: white !important;
-  text-shadow: 0 0 5px red !important;
+	font-weight: 700;
+	color: white !important;
+	text-shadow: 0 0 5px red !important;
 }
 .underline {
-  text-decoration: underline !important;
-  /*text-shadow: 0 0 5px black;*/
+	text-decoration: underline !important;
+	/*text-shadow: 0 0 5px black;*/
 }
 
 .translate {
-  /*text-align:center;*/
-  background: rgb(44, 143, 154);
-  box-shadow: 1px 1px 5px rgba(0, 0, 0 ,.25);
-  font-size: 1.5em;
-  /*text-shadow: 0 0 20px rgba(0, 0, 0 , .5);*/
+	/*text-align:center;*/
+	background: rgb(44, 143, 154);
+	box-shadow: 1px 1px 5px rgba(0, 0, 0 ,.25);
+	font-size: 1.5em;
+	/*text-shadow: 0 0 20px rgba(0, 0, 0 , .5);*/
 }
 
 .special-promo {
-  border-radius: 5px;
-  background: #e9bb2d;
-  color: white !important;
-  margin-top: 5%;
-  font-weight: bolder;
-  padding: 5px;
+	border-radius: 5px;
+	background: #e9bb2d;
+	color: white !important;
+	margin-top: 5%;
+	font-weight: bolder;
+	padding: 5px;
 }
 
 .fa-times {
-  color: #A91213 !important;
+	color: #A91213 !important;
 }
 #elsa-pro {
-  text-shadow: 0 0 5px black;
+	text-shadow: 0 0 5px black;
 }
 .hide {
-  display: none !important;
+	display: none !important;
 }
 .center {
-  text-align: center !important;
+	text-align: center !important;
 }
 
 .grey {
-  color: grey !important;
+	color: grey !important;
 }
 /***************** END Typography *******************/
 
 
 /******************* Images  ********************/
 #elsa-logo {
-  display: block;
-  margin: 30px auto;
+	display: block;
+	margin: 30px auto;
 }
 
 #astronaut {
-  text-align: center;
-  display: block;
-  margin: 0 auto;
+	text-align: center;
+	display: block;
+	margin: 0 auto;
 }
 
 .emoji {
-  font-size: 250%;
+	font-size: 250%;
 }
+
+.newprice {
+	color: #db1c31 !important;
+	font-weight: 700;
+}
+
+strike {
+	/* opacity: 75% !important; */
+	color: rgba(68, 63, 56, .25) !important;
+
+}
+
 /***************Media Queries********************/
 
 @media (max-width: 720px)
 {
-  .fa-times {
+	.fa-times {
 	font-size: 1.5em;
-  }
-  .row {
+	}
+	.row {
 	margin: 0 !important;
-  }
-  /* #overlay {
+	}
+	/* #overlay {
 	width: 90vw;
 	margin-left: -45vw;
-  } */
-  #astronaut {
+	} */
+	#astronaut {
 	width: 20%;
-  }
-  h1 {
+	}
+	h1 {
 	font-size: 1.1em !important;
-  }
-  h3 {
+	}
+	h3 {
 	font-size: 90%;
-  }
-  p {
+	}
+	p {
 	font-size: 75%;
-  }
-  p.benefit-list, p.free-list {
+	}
+	p.benefit-list, p.free-list {
 	font-size: 100%;
-  }
+	}
 
-  table {
+	table {
 	margin-left: 0 !important;
-  }
-  #banner {
+	}
+	#banner {
 	width: 100%;
-  }
-  .special-promo {
+	}
+	.special-promo {
 	font-size: 80%;
-  }
-  .container {
+	}
+	.container {
 	width: 100%;
-  }
-  #paypal-button, #paypal-select {
+	}
+	#paypal-button, #paypal-select {
 	width: 100% !important;
-  }
+	}
 
-  .banner {
+	.banner {
 	font-size: 85% !important;
-  }
-  .leo-pic {
+	}
+	.leo-pic {
 	width: 15% !important;
-  }
+	}
 }
 @media (max-width: 410px) {
-  .banner > h3 {
+	.banner > h3 {
 	font-size: .95em;
-  }
-  .banner > h4 {
+	}
+	.banner > h4 {
 	font-size: .75em !important;
-  }
-  .dl-img {
+	}
+	.dl-img {
 	width: 100% !important;
-  }
-  .leo-pic {
+	}
+	.leo-pic {
 	width: 15% !important;
-  }
+	}
 }
 
 /***************Media Queries******************/

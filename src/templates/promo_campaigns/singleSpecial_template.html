@@ -15,6 +15,7 @@
 
 		<!-- CSS -->
 		<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Quicksand:400,700,300' rel='stylesheet' type='text/css">
+		<link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro" rel="stylesheet">
 		<link rel="stylesheet" href="{% static "assets/bootstrap/css/bootstrap.min.css" %}">
 		<link rel="stylesheet" href="{% static "assets/typicons/typicons.min.css" %}">
 		<link rel="stylesheet" href="{% static "assets/css/animate.css" %}">
@@ -25,7 +26,7 @@
 		<link rel="stylesheet" href="{% static "assets/css/login.css" %}">
 		<link rel="stylesheet" href="{% static "assets/css/media-queries.css" %}">
 		<link rel="stylesheet" href="{% static "assets/css/campaigns.css" %}">
-		  <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
+			<link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
 
 
 
@@ -40,9 +41,9 @@
 		</script>
 
 		<style>
-		  /*body {
+			/*body {
 			overflow-y: hidden;
-		  }*/
+			}*/
 		</style>
 
 		<!-- User Heat Tag -->
@@ -52,74 +53,89 @@
 		<!-- End User Heat Tag -->
 	</head>
 
-	<body style="font-weight: 500 !important;">
+	<body style="font-weight: 500 !important; font-family: 'Source Sans Pro' !important; ">
 
 
 	<!-- Top content -->
-	<div id="overlay" class="card">
+	<!-- <div id="overlay" class="card">
 		<img id="elsa-logo" src="{% static '/assets/img/backgrounds/elsa-logo-01.png' %}" alt="ELSA" width="15%;">
 		<h1>ELSA’s {{deal_name}} Sale just ended! Stay tuned for future promotional campaigns via our emails, <a href="https://blog.elsaspeak.com/">blog</a> or <a href="https://www.facebook.com/elsaspeak">Facebook</a> page!</h1>
 		<img id="astronaut" src="{% static '/assets/img/astronaut.png' %}" alt="ELSA marker" width="10%;">
-	</div>
+	</div> -->
 	<div class="top-content">
 		<div class="container">
-		  <div class="row">
+			<div class="row">
 			<div class="col-sm-12 text wow fadeInUp">
 				<div class="screen" style="text-align: left !important; margin-top: 20px; box-shadow: 0px 0px 75px rgba(0, 0, 0, .16); padding: 20px; border-radius: 5px;">
-				  <img src="{% static '/assets/img/logo_grey_text.png' %}" alt="ELSA" width="20%;" style="display: block; margin: 10px auto;">
-				  <img id="banner" style="display: {{campaign_img}}" src="{% static '/assets/img/discount-campaigns/singlesday.png' %}" alt="{{deal_name}} Promotion" width="100%;">
-				  <div class="banner" style="display: {{ buy_lifetime_get_3_month_display }}">
+					<img src="{% static '/assets/img/logo_grey_text.png' %}" alt="ELSA" width="20%;" style="display: block; margin: 10px auto;">
+					<img id="banner" style="display: {{campaign_img}}" src="{% static '/assets/img/discount-campaigns/2018SALE1.png' %}" alt="{{deal_name}} Promotion" width="100%;">
+					<div class="banner" style="display: {{ buy_lifetime_get_3_month_display }}">
 					<h3>
 						<span class="red-shadow">
-						  Buy Lifetime Membership, get TWO 3-month vouchers for FREE !!
+							Buy Lifetime Membership, get TWO 3-month vouchers for FREE !!
 						</span>
 					</h3>
 					<h4 class="red-shadow">Buy one-year membership, get 3-month of PRO for FREE !!</h4>
 					<h2 class="emoji">🐰</h2>
-				  </div>
-				  <div class="banner" style="display: {{ bogo_display }}">
+					</div>
+					<div class="banner" style="display: {{ bogo_display }}">
 					<h3>
 						<span class="red-shadow">
-						  SUPER SALE! - BUY 1 GET 1 FREE
+							SUPER SALE! - BUY 1 GET 1 FREE
 						</span>
 					</h3>
 					<h4 class="red-shadow">Limited time only!</h4>
 					<!-- <h2 class="emoji">🐰</h2> -->
-				  </div>
-
-				  <p style="color: #fe8426 !important; text-align: center; display: {{bogo_display}}"><strong>{{offer_valid}}</strong></p>
-				  <p style="color: #fe8426 !important; text-align: center; display: {{buy_lifetime_get_3_month_display}}"><strong>{{ offer_valid}}</strong></p>
-				  <p style="color: #fe8426 !important; text-align: center; display: {{campaign_img}}"><strong>{{ offer_valid}}</strong></p>
-
-					<h3><span style="color: #ff1f00; font-weight: 700;"> Let's celebrate Single's day! </span>Today Only Limited offer at $11.11</h3>
-
-						  <div class="card" style="text-align: center; padding: 20px; background: #f5cb10;">
-							<h3 style="color: black !important;"><strong>Get <span class="underline blue-text">TWO vouchers</span> for 3-month Elsa Pro</strong></h3>
-								<h3><strike>$18.99</strike><strong class="red-text"> $11.11</strong></h3>
-							  <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
-								  <input type="hidden" name="cmd" value="_s-xclick">
-								  <input type="hidden" name="hosted_button_id" value="{{paypal_code}}">
-								  <div style="text-align: center; margin-top: 10px;">
-									  <button id="paypal-button" style="color: white; border: none;font-size: 20px; background: #036fba; padding: 10px; border-radius: 10px;width: 100%;">Buy Now</button>
-								  </div>
-							  </form>
-							  <p><small>**Vouchers can be applied to any account at any time</small></p>
-						  </div>
+					</div>
 
 
-					  <!-- </div> -->
+
+					<h3><span style="color: #ff1f00; font-weight: 700;"> Nói tiếng Anh tốt hơn chỉ với VND1000/ngày! </span></h3>
+
+							<div class="card" style="text-align: center; padding: 20px; background: #f5cb10;">
+							<h3 style="color: black !important;">Elsa PRO 1 Năm chỉ có </h3>
+								<h3><strike>VND689,000</strike><strong class="red-text"> VND 365,000</strong></h3>
+								<form target="paypal" action="https://www.paypal.com/cgi-bin/webscr" method="post">
+									<input type="hidden" name="cmd" value="_s-xclick">
+									<input type="hidden" name="hosted_button_id" value="{{paypal_ID}}">
+									<table id="paypal-table" style="color: black !important; width: 100%; text-align: center !important;">
+									<tr><td><input type="hidden" name="on0" value="Elsa Pro Membership">Elsa Pro Membership</td></tr><tr><td><select name="os0" id="paypal-select" style="width: 40%;">
+										<option value="one_year_credit">1 Năm VND365,000</option>
+									</select> </td></tr>
+									</table>
+									<input type="hidden" name="currency_code" value="USD">
+									<div style="text-align: center; margin-top: 10px;">
+										<button id="paypal-button" style="color: white; font-size: 20px; background: #036fba; padding: 10px; border-radius: 10px;width: 40%;">Buy Now</button>
+									</div>
+								</form>
+								<p><small>**Vouchers can be applied to any account at any time</small></p>
+
+							</div>
 
 
-					<p><small>If you can’t send payment via the above methods, please email us at <a href="mailto:support@elsanow.io">support@elsanow.io</a> for alternative payment options.</small></p>
+						<!-- </div> -->
+
+					<p><strong>Cách 2: Bạn cũng có thể chuyển khoản qua ngân hàng</strong></p>
+					<p class="green-text"><small>(Chuyển đúng số tiền ứng với gói thành viên bạn đã chọn phía trên)</small></p>
+					<p>Người nhận: Cong Ty TNHH ELSA</p>
+					<p>Ngân hàng: ACB</p>
+					<p>Chi nhánh: HCM hoặc SGD HCM</p>
+					<p>Số tài khoản: 201768469</p>
+					<p>Khi chuyển khoản qua ngân hàng, vui lòng ghi rõ 3 mục sau trong nội dung chuyển tiền:<br>1) Email của bạn <br> 2) Số điện thoại của bạn <br>3) <span class="underline red highlighted">{{ discount_code }} </span>(Mã giảm giá)</p>
+
+
+					<p><small>Nếu bạn không thể sử dụng những hình thức trên, hãy email cho chúng tôi tới <a class="bigger-text underline" href="mailto:support@elsanow.io">support@elsanow.io</a> để được tư vấn phương thức thanh toán khác.</small></p>
 					<!-- <h3>3. Activate your code in ELSA</h3> -->
-					<p>Once you submit your payment, ELSA team will email you <span class="highlight">within 24 hours</span> with an activation code to unlock ELSA PRO</p>
-					<h3>For any questions or issues with the purchase, please contact us at <a href="mailto:support@elsanow.io">support@elsanow.io</a></h3>
+					<p>Sau khi bạn hoàn tất chuyển khoản, đội ngũ ELSA sẽ email cho bạn MỘT MÃ CODE kèm HƯỚNG DẪN kích hoạt trong vòng <span class="underline bigger-text highlighted">24h</span> (Không tính lễ/cuối tuần). Hãy chú ý check mail thường xuyên nhé!</p>
+					<hr>
+					<p>Nếu có thắc mắc, hãy email tới <a class="underline" href="mailto:support@elsanow.io">support@elsanow.io</a> hoặc gọi đến <a href="callto:+84982786546" class="green-text underline">+84 982 786 546</a> (Hỏi về thanh toán) hoặc <a href="callto:+84962787362" class="green-text underline">+84 96 278 7362</a> (Hỏi về ứng dụng/chức năng ELSA)</p>
+					<h3 class="bigger-text">Email: <a class="underline" href="mailto:support@elsanow.io">support@elsanow.io</a></h3>
 
-				  </div>
+					</div>
 				</div>
 			</div>
 
-		  </div>
+			</div>
 		</div>
 
 

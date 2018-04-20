@@ -39,8 +39,8 @@ urlpatterns = [
 	url(r"^unsubscribe$", views.unsubscribe, name="unsubscribe"),
 	url(r"^dashboard$", views.Dashboard.as_view(), name="dashboard"),
 	url(r"^paypal$", views.PayPal.as_view(), name="paypal"),
-	url(r"^elsasupersale$", views.SuperSale.as_view(), name="elsasupersale"),
-	url(r"^elsasupersale-vn$", views.SuperSaleVN.as_view(), name="elsasupersale-vn"),
+	# url(r"^elsasupersale$", views.SuperSale.as_view(), name="elsasupersale"),
+	# url(r"^elsasupersale-vn$", views.SuperSaleVN.as_view(), name="elsasupersale-vn"),
 
 
 	#JOBS
@@ -121,9 +121,9 @@ urlpatterns = [
 	url(r"^(?i)student$", views.Student.as_view(), name="student"),
 	url(r"^(?i)discount$", views.Discount.as_view(), name="discount"),
 	url(r"^lifetimediscount$", views.LifetimeDiscount.as_view(), name="lifetimediscount"),
-	url(r"^(?i)promote$", views.Promote.as_view(), name="promote"),
+	# url(r"^(?i)promote$", views.Promote.as_view(), name="promote"),
 	url(r"^(?i)specialoffer$", views.SpecialOffer.as_view(), name="specialoffer"),
-	url(r"^(?i)singles$", views.Singles.as_view(), name="singles-vn"),
+	# url(r"^(?i)singles$", views.Singles.as_view(), name="singles-vn"),
 
 	# VN holiday promos
 	url(r"^(?i)holidaySpecial-vn$", views.HolidaySpecialVN.as_view(), name="holidaySpecial-vn"),
@@ -134,7 +134,7 @@ urlpatterns = [
 	url(r"^(?i)emailspecial-vn$", views.EmailSpecialVN.as_view(), name="emailspecial-vn"),
 	url(r"^(?i)vipdeal-vn$", RedirectView.as_view(pattern_name='ceospecial-vn', permanent=True)),
 	url(r"^(?i)epower$", views.EPower.as_view(), name="epower"),
-	url(r"^(?i)singles-vn$", views.SinglesVN.as_view(), name="singles-vn"),
+	# url(r"^(?i)singles-vn$", views.SinglesVN.as_view(), name="singles-vn"),
 
 
 	# Old links (redirected)
