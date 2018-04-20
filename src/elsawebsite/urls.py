@@ -107,7 +107,8 @@ urlpatterns = [
 	url(r"^(?i)tofluency$", views.ToFluency.as_view(), name="tofluency"),
 	url(r"^(?i)seanlaurence$", views.SeanLaurence.as_view(), name="seanlaurence"),
 	url(r"^(?i)jaxtina$", views.JaxTina.as_view(), name="jaxtina"),
-	url(r"^(?i)phil$", views.Phil.as_view(), name="phil"),
+	url(r"^(?i)phil$",  RedirectView.as_view(pattern_name='ee', permanent=True)),
+	url(r"^(?i)ee$", views.Phil.as_view(), name="ee"),
 
 	# English holiday promos
 	url(r"^(?i)holidaySpecial$", views.HolidaySpecial.as_view(), name="holidaySpecial"),
