@@ -109,7 +109,7 @@ class SinglesVN(View):
 
 class SpecialOffer(View):
 	def get(self, request):
-		return render(request, 'promo_campaigns/holidaySpecial_template.html', {
+		return render(request, 'promo_campaigns/holidayspecial_template.html', {
 		'deal_name': "Just For You",
 		'discount_code': "SPECIALOFFER",
 		'congrats_msg': "Congratulations!",
@@ -198,7 +198,7 @@ class EmailSpecialEN(View):
 			'campaign_img': "none !important",
 			})
 		else:
-			return render(request, 'promo_campaigns/holidaySpecial_template.html', {
+			return render(request, 'promo_campaigns/holidayspecial_template.html', {
 			'deal_name': "Fall ",
 			'discount_code': "EMAILSPECIAL",
 			'congrats_msg': "Congratulations!",
@@ -289,7 +289,7 @@ class CEOSpecialEN(View):
 			'campaign_img': 'none !important'
 			})
 		else:
-			return render(request, 'promo_campaigns/new-holidayspecial_template.html', {
+			return render(request, 'promo_campaigns/new-holidayspecial-template.html', {
 			'deal_name': "VIP",
 			'discount_code': "CEO_GIFT",
 			'congrats_msg': "Congratulations!",
@@ -333,7 +333,7 @@ class Day7SpecialEN(View):
 			'campaign_img': 'none !important'
 			})
 		else:
-			return render(request, 'promo_campaigns/new-holidayspecial_template.html', {
+			return render(request, 'promo_campaigns/new-holidayspecial-template.html', {
 			'deal_name': "Day 7 Special",
 			'discount_code': "Day7",
 			'congrats_msg': "Congratulations!",
@@ -374,7 +374,7 @@ class FacebookEN(View):
 			'campaign_img': 'none !important'
 			})
 		else:
-			return render(request, 'promo_campaigns/holidaySpecial_template.html', {
+			return render(request, 'promo_campaigns/holidayspecial_template.html', {
 			'deal_name': "Facebook",
 			'discount_code': "FACEBOOK",
 			'congrats_msg': "Congratulations!",
