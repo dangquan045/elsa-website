@@ -285,7 +285,8 @@ class CEOSpecialEN(View):
 			'card2_bg': "#85d7d9",
 			'paypal_code': "LEQW3MNX89J2U",
 			'special_bogo_display': 'none !important;',
-			'buy_lifetime_get_3_month_display': 'block !important;',
+			'buy_lifetime_get_3_month_display': 'none !important;',
+			'buy_lifetime_get_1_year_display' : 'block !important',
 			'bogo_display': 'none !important;',
 			'campaign_img': 'none !important'
 			})
@@ -300,7 +301,8 @@ class CEOSpecialEN(View):
 			'paypal_code': "LEQW3MNX89J2U",
 			'offer_valid': "OFFER VALID FOR 48 HOURS",
 			'special_bogo_display': 'none !important;',
-			'buy_lifetime_get_3_month_display': 'block !important;',
+			'buy_lifetime_get_3_month_display': 'none !important;',
+			'buy_lifetime_get_1_year_display' : 'block !important',
 			'bogo_display': 'none !important;',
 			'campaign_img': 'none !important'
 			})
@@ -315,7 +317,8 @@ class CEOSpecialVN(View):
 		'img_name': 'holiday-special.jpg',
 		'card2_bg': "#85d7d9",
 		'special_bogo_display': 'none !important;',
-		'buy_lifetime_get_3_month_display': 'block !important;',
+		'buy_lifetime_get_3_month_display': 'none !important;',
+		'buy_lifetime_get_1_year_display' : 'block !important',
 		'bogo_display': 'none !important;',
 		'campaign_img': 'none !important'
 		})
@@ -333,6 +336,7 @@ class Day7SpecialEN(View):
 			'card2_bg': "#85d7d9",
 			'special_bogo_display': 'none !important;',
 			'buy_lifetime_get_3_month_display': 'none !important;',
+			'buy_lifetime_get_1_year_display' : 'none !important',
 			'bogo_display': 'none !important;',
 			'campaign_img': 'none !important'
 			})
@@ -347,6 +351,7 @@ class Day7SpecialEN(View):
 			'paypal_code': "D45K8Z8WEAZ3W",
 			'special_bogo_display': 'none !important;',
 			'buy_lifetime_get_3_month_display': 'none !important;',
+			'buy_lifetime_get_1_year_display' : 'none !important',
 			'bogo_display': 'none !important;',
 			'campaign_img': 'none !important'
 			})
@@ -362,6 +367,7 @@ class Day7SpecialVN(View):
 		'card2_bg': "#85d7d9",
 		'special_bogo_display': 'none !important;',
 		'buy_lifetime_get_3_month_display': 'none !important;',
+		'buy_lifetime_get_1_year_display' : 'none !important',
 		'bogo_display': 'none !important;',
 		'campaign_img': 'none !important'
 		})
