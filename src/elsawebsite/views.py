@@ -277,21 +277,25 @@ class CEOSpecialEN(View):
 	def get(self, request):
 		country = _getIP(request)
 		if(country == 'VN'):
-			return render(request, 'promo_campaigns/holidaySpecialVN_template.html', {
+			return render(request, 'promo_campaigns/new-holiday-vn_template.html', {
 			'deal_name': "VIP",
 			'discount_code': "CEO_GIFT",
-			'paypal_code': "5DBSUQ87H7QQS",
+			'card1_bg': "#e7ce4f",
+			'card2_bg': "#85d7d9",
+			'paypal_code': "LEQW3MNX89J2U",
 			'special_bogo_display': 'none !important;',
 			'buy_lifetime_get_3_month_display': 'block !important;',
 			'bogo_display': 'none !important;',
 			'campaign_img': 'none !important'
 			})
 		else:
-			return render(request, 'promo_campaigns/holidaySpecial_template.html', {
+			return render(request, 'promo_campaigns/new-holidayspecial_template.html', {
 			'deal_name': "VIP",
 			'discount_code': "CEO_GIFT",
 			'congrats_msg': "Congratulations!",
-			'paypal_code': "5DBSUQ87H7QQS",
+			'card1_bg': "#e7ce4f",
+			'card2_bg': "#85d7d9",
+			'paypal_code': "LEQW3MNX89J2U",
 			'offer_valid': "OFFER VALID FOR 48 HOURS",
 			'special_bogo_display': 'none !important;',
 			'buy_lifetime_get_3_month_display': 'block !important;',
@@ -301,10 +305,12 @@ class CEOSpecialEN(View):
 
 class CEOSpecialVN(View):
 	def get(self, request):
-		return render(request, 'promo_campaigns/holidaySpecialVN_template.html', {
+		return render(request, 'promo_campaigns/new-holiday-vn_template.html', {
 		'deal_name': "VIP",
 		'discount_code': "CEO_GIFT",
-		'paypal_code': "5DBSUQ87H7QQS",
+		'paypal_code': "LEQW3MNX89J2U",
+		'card1_bg': "#e7ce4f",
+		'card2_bg': "#85d7d9",
 		'special_bogo_display': 'none !important;',
 		'buy_lifetime_get_3_month_display': 'block !important;',
 		'bogo_display': 'none !important;',
@@ -315,21 +321,25 @@ class Day7SpecialEN(View):
 	def get(self, request):
 		country = _getIP(request)
 		if(country == 'VN'):
-			return render(request, 'promo_campaigns/holidaySpecialVN_template.html', {
+			return render(request, 'promo_campaigns/new-holiday-vn_template.html', {
 			'deal_name': "Day 7",
 			'discount_code': "Day7",
-			'paypal_code': "HL9485MZLV5P2",
+			'paypal_code': "D45K8Z8WEAZ3W",
+			'card1_bg': "#e7ce4f",
+			'card2_bg': "#85d7d9",
 			'special_bogo_display': 'none !important;',
 			'buy_lifetime_get_3_month_display': 'none !important;',
 			'bogo_display': 'none !important;',
 			'campaign_img': 'none !important'
 			})
 		else:
-			return render(request, 'promo_campaigns/holidaySpecial_template.html', {
+			return render(request, 'promo_campaigns/new-holidayspecial_template.html', {
 			'deal_name': "Day 7 Special",
 			'discount_code': "Day7",
 			'congrats_msg': "Congratulations!",
-			'paypal_code': "HL9485MZLV5P2",
+			'card1_bg': "#e7ce4f",
+			'card2_bg': "#85d7d9",
+			'paypal_code': "D45K8Z8WEAZ3W",
 			'special_bogo_display': 'none !important;',
 			'buy_lifetime_get_3_month_display': 'none !important;',
 			'bogo_display': 'none !important;',
@@ -338,10 +348,12 @@ class Day7SpecialEN(View):
 
 class Day7SpecialVN(View):
 	def get(self, request):
-		return render(request, 'promo_campaigns/holidaySpecialVN_template.html', {
+		return render(request, 'promo_campaigns/new-holiday-vn_template.html', {
 		'deal_name': "Day 7",
 		'discount_code': "Day7",
-		'paypal_code': "HL9485MZLV5P2",
+		'paypal_code': "D45K8Z8WEAZ3W",
+		'card1_bg': "#e7ce4f",
+		'card2_bg': "#85d7d9",
 		'special_bogo_display': 'none !important;',
 		'buy_lifetime_get_3_month_display': 'none !important;',
 		'bogo_display': 'none !important;',
