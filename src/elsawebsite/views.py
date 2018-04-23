@@ -184,7 +184,7 @@ class HolidaySpecialVN(View):
 		'special_bogo_display': 'none !important;',
 		'buy_lifetime_get_3_month_display': 'block !important;',
 		'buy_lifetime_get_1_year_display': 'none !important;',
-		'bogo_display': 'none !important;',
+		'bogo_display': 'none !important;'
 		})
 
 class EmailSpecialEN(View):
@@ -197,23 +197,23 @@ class EmailSpecialEN(View):
 			'paypal_code': "2W5EKE7QHVTJC",
 			'card1_bg': '#f0adab',
 			'card2_bg': '#fcd8d2',
-			'img_name': 'welcome.png',
+			'img_name': 'welcome.jpg',
 			'special_bogo_display': 'none !important;',
 			'buy_lifetime_get_3_month_display': 'none !important;',
 			'buy_lifetime_get_1_year_display': 'none !important;',
-			'bogo_display': 'none !important;',
+			'bogo_display': 'none !important;'
 			})
 		else:
 			return render(request, 'promo_campaigns/new-holidayspecial-template.html', {
 			'deal_name': "Email Special",
-			'img_name': 'welcome.png',
+			'img_name': 'welcome.jpg',
 			'discount_code': "EMAILSPECIAL",
 			'card1_bg': '#f0adab',
 			'card2_bg': '#fcd8d2',
 			'paypal_code': "2W5EKE7QHVTJC",
 			'offer_valid': "OFFER VALID UNTIL 5/5",
 			'buy_lifetime_get_3_month_display': 'none !important;',
-			'buy_lifetime_get_1_year_display': 'none !important;',
+			'buy_lifetime_get_1_year_display': 'none !important;'
 			# 'campaign_img': 'block !important'
 			})
 
@@ -226,7 +226,7 @@ class EmailSpecialVN(View):
 		'paypal_code': "2W5EKE7QHVTJC",
 		'card1_bg': '#f0adab',
 		'card2_bg': '#fcd8d2',
-		'img_name': 'welcome.png',
+		'img_name': 'welcome.jpg',
 		'special_bogo_display': 'none !important;',
 		'buy_lifetime_get_3_month_display': 'none !important;',
 		'buy_lifetime_get_1_year_display': 'none !important;',
