@@ -195,6 +195,9 @@ strike {
 
 }
 
+.offer-valid {
+	color: #ffeb3b !important;
+}
 /***************Media Queries********************/
 
 @media (max-width: 720px)

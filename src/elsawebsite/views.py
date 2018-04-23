@@ -147,10 +147,11 @@ class HolidaySpecial(View):
 			'deal_name': "Holiday Special",
 			'discount_code': "HolidaySpecial",
 			'paypal_code': "UYLT2LMLEB4XQ",
+			'offer_valid': '24/04 - 05/05',
 			'card1_bg': '#f0adab',
 			'card2_bg': '#fcd8d2',
 			'special_bogo_display': 'none !important;',
-			'buy_lifetime_get_3_month_display': 'none !important;',
+			'buy_lifetime_get_3_month_display': 'block !important;',
 			'buy_lifetime_get_1_year_display': 'none !important;',
 			'bogo_display': 'none !important;'
 			# 'campaign_img': 'block !important'
@@ -160,11 +161,12 @@ class HolidaySpecial(View):
 			'deal_name': "Holiday Special",
 			'img_name': 'holiday-special.jpg',
 			'discount_code': "HolidaySpecial",
+			'offer_valid': '04/24 - 05/05',
 			'card1_bg': '#f0adab',
 			'card2_bg': '#fcd8d2',
 			'paypal_code': "UYLT2LMLEB4XQ",
 			'offer_valid': "OFFER VALID FOR 48 HOURS",
-			'buy_lifetime_get_3_month_display': 'none !important;',
+			'buy_lifetime_get_3_month_display': 'block !important;',
 			'buy_lifetime_get_1_year_display': 'none !important;',
 			# 'campaign_img': 'block !important'
 			})
@@ -177,9 +179,10 @@ class HolidaySpecialVN(View):
 		'paypal_code': "UYLT2LMLEB4XQ",
 		'card1_bg': '#f0adab',
 		'card2_bg': '#fcd8d2',
+		'offer_valid': '24/04 - 05/05',
 		'img_name': 'holiday-special.jpg',
 		'special_bogo_display': 'none !important;',
-		'buy_lifetime_get_3_month_display': 'none !important;',
+		'buy_lifetime_get_3_month_display': 'block !important;',
 		'buy_lifetime_get_1_year_display': 'none !important;',
 		'bogo_display': 'none !important;',
 		})
@@ -188,39 +191,46 @@ class EmailSpecialEN(View):
 	def get(self, request):
 		country = _getIP(request)
 		if(country == 'VN'):
-			return render(request, 'promo_campaigns/holidaySpecialVN_template.html', {
+			return render(request, 'promo_campaigns/new-holiday-vn_template.html', {
 			'deal_name': "Email Special",
 			'discount_code': "EMAILSPECIAL",
-			'paypal_code': "YM27PKCUGT7JQ",
+			'paypal_code': "2W5EKE7QHVTJC",
+			'card1_bg': '#f0adab',
+			'card2_bg': '#fcd8d2',
+			'img_name': 'welcome.png',
 			'special_bogo_display': 'none !important;',
 			'buy_lifetime_get_3_month_display': 'none !important;',
-			'bogo_display': "none !important;",
-			'campaign_img': "none !important",
+			'buy_lifetime_get_1_year_display': 'none !important;',
+			'bogo_display': 'none !important;',
 			})
 		else:
-			return render(request, 'promo_campaigns/holidayspecial_template.html', {
-			'deal_name': "Fall ",
+			return render(request, 'promo_campaigns/new-holidayspecial-template.html', {
+			'deal_name': "Email Special",
+			'img_name': 'welcome.png',
 			'discount_code': "EMAILSPECIAL",
-			'congrats_msg': "Congratulations!",
-			'paypal_code': "YM27PKCUGT7JQ",
-			'offer_valid': "OFFER VALID FOR 48 HOURS",
-			'special_bogo_display': 'none !important;',
+			'card1_bg': '#f0adab',
+			'card2_bg': '#fcd8d2',
+			'paypal_code': "2W5EKE7QHVTJC",
+			'offer_valid': "OFFER VALID UNTIL 5/5",
 			'buy_lifetime_get_3_month_display': 'none !important;',
-			'bogo_display': "none !important;",
-			'campaign_img': "none !important",
+			'buy_lifetime_get_1_year_display': 'none !important;',
+			# 'campaign_img': 'block !important'
 			})
 
 
 class EmailSpecialVN(View):
 	def get(self, request):
-		return render(request, 'promo_campaigns/holidaySpecialVN_template.html', {
+		return render(request, 'promo_campaigns/new-holiday-vn_template.html', {
 		'deal_name': "Email Special",
 		'discount_code': "EMAILSPECIAL",
-		'paypal_code': "YM27PKCUGT7JQ",
+		'paypal_code': "2W5EKE7QHVTJC",
+		'card1_bg': '#f0adab',
+		'card2_bg': '#fcd8d2',
+		'img_name': 'welcome.png',
 		'special_bogo_display': 'none !important;',
 		'buy_lifetime_get_3_month_display': 'none !important;',
-		'bogo_display': "none !important;",
-		'campaign_img': "none !important",
+		'buy_lifetime_get_1_year_display': 'none !important;',
+		'bogo_display': 'none !important;',
 		})
 
 class AppSpecialEN(View):
@@ -516,14 +526,14 @@ class IELTS(View):
 	def get(self ,request):
 		return render(request, 'pages/danHauer_template.html', {
 		"name": "TU HOC IELTS 9.0",
-		"offer_valid": "2/03 - 12/03",
-		"offer_valid_en": "3/2 - 3/12",
+		"offer_valid": " 24/04 - 05/05",
+		"offer_valid_en": "UNTIL 5/5",
 		"congrats_msg": "Congratulations!",
 		"discount_code": "IELTS",
 		"paypal_ID": "LMC4T7J8CWRYC",
 		"vn_congrats_message": "none !important",
 		'buy_lifetime_get_1_year_display': 'none !important;',
-		'buy_lifetime_get_3_month_display': 'none !important;',
+		'buy_lifetime_get_3_month_display': 'block !important;',
 		"bogo_display" : "none !important",
 		})
 
