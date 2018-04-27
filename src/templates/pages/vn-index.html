@@ -5,6 +5,7 @@
 
 	<meta http-equiv="content-type" content="text/html; charset=utf-8" />
 	<meta name="author" content="SemiColonWeb" />
+	<meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile, speak English, pronunciation, accent reduction, Elsa, ngôn ngữ,khoá,bài học,phát âm,giọng chuẩn,ngữ điệu,phiên,phương pháp,luyện tập,dịch,từ điển,dạy, học tiếng anh, học anh văn, tự học tiếng anh, tự học anh văn, tiếng anh giao tiếp, tiếng anh hàng ngày, từ vụng tiếng anh, phương pháp học tiếng anh, từ điển tiếng anh, cách đọc tiếng anh, ngu pháp tiếng anh, bài học tiếng anh, khóa học anh văn, luyện thi ielts/toeic/toefl, dạy đọc tiếng anh">
 
 	<!-- Stylesheets
 	============================================= -->
@@ -16,6 +17,7 @@
 	<link rel="stylesheet" href="{% static "assets/css/magnific-popup.css" %}">
 	<link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
 	<link rel="stylesheet" href="{% static "assets/css/vn-style.css" %}">
+	<link rel="stylesheet" href="{% static "assets/css/icons.css" %}">
 	<!-- <link rel="stylesheet" href="{% static "assets/css/style.css" %}"> -->
 	<link rel="stylesheet" href="{% static "assets/css/vn-dark.css" %}">
 	<link rel="stylesheet" href="{% static "assets/css/vn-responsive.css" %}">
@@ -33,7 +35,25 @@
 	<! Document Title
 	============================================= -->
 	<title>Services | Elsa</title>
-
+	<!-- Facebook Pixel Code -->
+	<script>
+	!function(f,b,e,v,n,t,s)
+	{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+	n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+	if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+	n.queue=[];t=b.createElement(e);t.async=!0;
+	t.src=v;s=b.getElementsByTagName(e)[0];
+	s.parentNode.insertBefore(t,s)}(window,document,'script',
+	'https://connect.facebook.net/en_US/fbevents.js');
+	 fbq('init', '1932551870109661');
+	fbq('track', 'PageView');
+	</script>
+	<noscript>
+	 <img height="1" width="1"
+	src="https://www.facebook.com/tr?id=1932551870109661&ev=PageView
+	&noscript=1"/>
+	</noscript>
+	<!-- End Facebook Pixel Code -->
 </head>
 
 <body class="stretched">
@@ -80,7 +100,7 @@
 						<h1 style="color: white !important; text-align: center;">ELSA dạy bạn nói tiếng Anh lưu loát</h1>
 					</div>
 				</div>
-				<button class="register-btn">ĐĂNG KÝ NGAY</button>
+				<a href="#register"><button class="register-btn">ĐĂNG KÝ NGAY</button></a>
 
 			</div>
 			<div class="top-phone-demo">
@@ -159,98 +179,101 @@
 
 				</div>
 				<div>
-					<button class="register-btn">ĐĂNG KÝ NGAY</button>
+					<a href="#register">
+						<button class="register-btn fbox-effect">ĐĂNG KÝ NGAY</button>
+					</a>
 				</div>
 
 				<!-- Testimonials -->
-        <a name="testimonials"></a>
-        <div class="section testimonials-container section-container" style="background: url({% static "assets/img/backgrounds/background.png" %}">
-          <div class="container">
-              <div class="row">
-                  <div class="col-sm-12 testimonials section-description wow fadeIn">
-                      <h2 style="color: white !important;">Chứng nhận</h2>
-                      <div class="divider-1 wow fadeInUp"><span></span></div>
-                  </div>
-              </div>
-              <div class="row">
-                  <div class="col-sm-10 col-sm-offset-1 testimonial-list wow fadeInUp">
-                    <div role="tabpanel">
-                      <!-- Tab panes -->
-                      <div class="tab-content">
-                        <div role="tabpanel" class="tab-pane fade in active" id="tab1">
-                          <div class="testimonial-image">
-                            <img src="{% static "assets/img/testimonials/vinh.JPG" %}" alt="ELSA Testimonial" data-no-retina>
-                          </div>
-                          <div class="testimonial-text">
-                                    <p>
-                                      <strong>"Amazing technology </strong> <br>Amazing technology recognizes your voice and compares that with the correct way to pronounce anything. This promises to revolutionize the way languages are taught."
-                                        </p>
-                                    </div>
-                                    <div class="testimonial-text-credit">
-                                      <a href="#"> <strong><i>Vinh Pham, Google Play Store</i></strong></a>
-                          </div>
-                        </div>
-                        <div role="tabpanel" class="tab-pane fade" id="tab2">
-                          <div class="testimonial-image">
-                            <img src="{% static "assets/img/testimonials/nhan.jpg" %}" alt="ELSA Testimonial" data-at2x="assets/img/testimonials/nhan.jpg">
-                          </div>
-                          <div class="testimonial-text">
-                                    <p>
-                                      "Did not know how bad my English was until Elsa told me. I love that ELSA is fun to improve my skill quickly."
-                                        </p>
-                                    </div>
-                                    <div class="testimonial-text-credit">
-                                      <a href="#"><strong><i>Nhan Nguyen, Engineer, Google </i></strong></a>
-                                    </div>
-                        </div>
-                        <div role="tabpanel" class="tab-pane fade" id="tab3">
-                          <div class="testimonial-image">
-                            <img src="{% static "assets/img/testimonials/thinh.jpg" %}" alt="ELSA Testimonial" data-at2x="assets/img/testimonials/thinh.jpg">
-                          </div>
-                          <div class="testimonial-text">
-                                    <p>
-                                      <strong>"Lovely, trendy and perfect partner.</strong> <br> This is the first time I use a mobile app that could help me practice English easily and effectively. Thank you, Elsa!"
-                                        </p>
-                                    </div>
-                                    <div class="testimonial-text-credit">
-                                      <a href="#"> <strong><i>Bao Thinh, Digital Media Specialist</i></strong></a>
-                          </div>
-                        </div>
-                        <div role="tabpanel" class="tab-pane fade" id="tab4">
-                          <div class="testimonial-image">
-                            <img src="{% static "assets/img/testimonials/mai.jpg" %}" alt="ELSA Testimonial" data-at2x="assets/img/testimonials/mai.jpg">
-                          </div>
-                          <div class="testimonial-text">
-                                    <p>
-                                      <strong>"I love it! </strong> <br> Elsa is truly a great app. My speaking skill improve day by day after practicing with Elsa!"
+				<a name="testimonials"></a>
+				<div class="section testimonials-container section-container" style="background: url({% static "assets/img/backgrounds/background.png" %}">
+					<div class="container">
+							<div class="row">
+									<div class="col-sm-12 testimonials section-description wow fadeIn">
+											<h2 style="color: white !important;">Chứng nhận</h2>
+											<div class="divider-1 wow fadeInUp"><span></span></div>
+									</div>
+							</div>
 
-                                        </p>
-                                    </div>
-                                    <div class="testimonial-text-credit">
-                                      <a href="#"> <strong><i>Mai Nguyen, Brand Manager, P&G</i></strong></a>
-                          </div>
-                        </div>
+							<div class="row">
+									<div class="col-sm-10 col-sm-offset-1 testimonial-list wow fadeInUp">
+										<div role="tabpanel">
+											<!-- Tab panes -->
+											<div class="tab-content">
+												<div role="tabpanel" class="tab-pane fade in active" id="tab1">
+													<div class="testimonial-image">
+														<img src="{% static "assets/img/testimonials/vinh.JPG" %}" alt="ELSA Testimonial" data-no-retina>
+													</div>
+													<div class="testimonial-text">
+																		<p>
+																			<strong>"Amazing technology </strong> <br>Amazing technology recognizes your voice and compares that with the correct way to pronounce anything. This promises to revolutionize the way languages are taught."
+																				</p>
+																		</div>
+																		<div class="testimonial-text-credit">
+																			<a href="#"> <strong><i>Vinh Pham, Google Play Store</i></strong></a>
+													</div>
+												</div>
+												<div role="tabpanel" class="tab-pane fade" id="tab2">
+													<div class="testimonial-image">
+														<img src="{% static "assets/img/testimonials/nhan.jpg" %}" alt="ELSA Testimonial" data-at2x="assets/img/testimonials/nhan.jpg">
+													</div>
+													<div class="testimonial-text">
+																		<p>
+																			"Did not know how bad my English was until Elsa told me. I love that ELSA is fun to improve my skill quickly."
+																				</p>
+																		</div>
+																		<div class="testimonial-text-credit">
+																			<a href="#"><strong><i>Nhan Nguyen, Engineer, Google </i></strong></a>
+																		</div>
+												</div>
+												<div role="tabpanel" class="tab-pane fade" id="tab3">
+													<div class="testimonial-image">
+														<img src="{% static "assets/img/testimonials/thinh.jpg" %}" alt="ELSA Testimonial" data-at2x="assets/img/testimonials/thinh.jpg">
+													</div>
+													<div class="testimonial-text">
+																		<p>
+																			<strong>"Lovely, trendy and perfect partner.</strong> <br> This is the first time I use a mobile app that could help me practice English easily and effectively. Thank you, Elsa!"
+																				</p>
+																		</div>
+																		<div class="testimonial-text-credit">
+																			<a href="#"> <strong><i>Bao Thinh, Digital Media Specialist</i></strong></a>
+													</div>
+												</div>
+												<div role="tabpanel" class="tab-pane fade" id="tab4">
+													<div class="testimonial-image">
+														<img src="{% static "assets/img/testimonials/mai.jpg" %}" alt="ELSA Testimonial" data-at2x="assets/img/testimonials/mai.jpg">
+													</div>
+													<div class="testimonial-text">
+																		<p>
+																			<strong>"I love it! </strong> <br> Elsa is truly a great app. My speaking skill improve day by day after practicing with Elsa!"
 
-                      </div>
-                      <!-- Nav tabs -->
-                      <ul class="nav nav-tabs" role="tablist">
-                        <li role="presentation" class="active">
-                          <a href="#tab1" aria-controls="tab1" role="tab" data-toggle="tab"></a>
-                        </li>
-                        <li role="presentation">
-                          <a href="#tab2" aria-controls="tab2" role="tab" data-toggle="tab"></a>
-                        </li>
-                        <li role="presentation">
-                          <a href="#tab3" aria-controls="tab3" role="tab" data-toggle="tab"></a>
-                        </li>
-                        <li role="presentation">
-                          <a href="#tab4" aria-controls="tab4" role="tab" data-toggle="tab"></a>
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-              </div>
-          </div> <!-- END Testimonials -->
+																				</p>
+																		</div>
+																		<div class="testimonial-text-credit">
+																			<a href="#"> <strong><i>Mai Nguyen, Brand Manager, P&G</i></strong></a>
+													</div>
+												</div>
+
+											</div>
+											<!-- Nav tabs -->
+											<ul class="nav nav-tabs" role="tablist">
+												<li role="presentation" class="active">
+													<a href="#tab1" aria-controls="tab1" role="tab" data-toggle="tab"></a>
+												</li>
+												<li role="presentation">
+													<a href="#tab2" aria-controls="tab2" role="tab" data-toggle="tab"></a>
+												</li>
+												<li role="presentation">
+													<a href="#tab3" aria-controls="tab3" role="tab" data-toggle="tab"></a>
+												</li>
+												<li role="presentation">
+													<a href="#tab4" aria-controls="tab4" role="tab" data-toggle="tab"></a>
+												</li>
+											</ul>
+										</div>
+									</div>
+							</div>
+					</div> <!-- END Testimonials -->
 
 				<div class="section">
 
@@ -347,12 +370,13 @@
 
 
 							</div>
-						<button class="register-btn">ĐĂNG KÝ NGAY</button>
+						<a href="#register"><button class="register-btn">ĐĂNG KÝ NGAY</button></a>
 						</div>
 
 					</div>
 
 				</div>
+
 
 				<div class="section" style="background: rgba(240, 240, 240, 1);">
 
@@ -372,7 +396,7 @@
 								<div class="pricing-price">
 									<span class="price-unit">&#8363;</span>90k<span class="price-tenure">/mo</span>
 								</div>
-								<div class="pricing-features">
+								<!-- <div class="pricing-features">
 									<ul>
 										<li><strong>Full</strong> Access</li>
 										<li><i class="icon-code"></i> Source Files</li>
@@ -380,9 +404,9 @@
 										<li><strong>1 Year</strong> License</li>
 										<li>Phone &amp; Email Support</li>
 									</ul>
-								</div>
+								</div> -->
 								<div class="pricing-action">
-									<a href="#" class="btn btn-danger btn-block btn-lg">ĐĂNG KÝ NGAY</a>
+									<a href="#register" class="btn btn-danger btn-block btn-lg">ĐĂNG KÝ NGAY</a>
 								</div>
 							</div>
 
@@ -398,7 +422,7 @@
 								<div class="pricing-price">
 									<span class="price-unit">&#8363;</span>204k<span class="price-tenure">/mo</span>
 								</div>
-								<div class="pricing-features">
+								<!-- <div class="pricing-features">
 									<ul>
 										<li><strong>Full</strong> Access</li>
 										<li><i class="icon-code"></i> Source Files</li>
@@ -410,9 +434,9 @@
 										<i class="icon-star3"></i>
 										<i class="icon-star3"></i></li>
 									</ul>
-								</div>
+								</div> -->
 								<div class="pricing-action">
-									<a href="#" class="btn btn-danger btn-block btn-lg bgcolor border-color">ĐĂNG KÝ NGAY</a>
+									<a href="#register" class="btn btn-danger btn-block btn-lg bgcolor border-color">ĐĂNG KÝ NGAY</a>
 								</div>
 							</div>
 
@@ -427,7 +451,7 @@
 								<div class="pricing-price">
 									<span class="price-unit">&#8363;</span>689k<span class="price-tenure">/mo</span>
 								</div>
-								<div class="pricing-features">
+								<!-- <div class="pricing-features">
 									<ul>
 										<li><strong>Full</strong> Access</li>
 										<li><i class="icon-code"></i> Source Files</li>
@@ -435,9 +459,9 @@
 										<li><strong>3 Years</strong> License</li>
 										<li>Phone &amp; Email Support</li>
 									</ul>
-								</div>
+								</div> -->
 								<div class="pricing-action">
-									<a href="#" class="btn btn-danger btn-block btn-lg">ĐĂNG KÝ NGAY</a>
+									<a href="#register" class="btn btn-danger btn-block btn-lg">ĐĂNG KÝ NGAY</a>
 								</div>
 							</div>
 
@@ -450,9 +474,9 @@
 									<h3>Trọn đời</h3>
 								</div>
 								<div class="pricing-price">
-									<span class="price-unit">&#8363;</span>6,890tr<span class="price-tenure">/mo</span>
+									<span class="price-unit">&#8363;</span>9.129tr<span class="price-tenure">/mo</span>
 								</div>
-								<div class="pricing-features">
+								<!-- <div class="pricing-features">
 									<ul>
 										<li><strong>Full</strong> Access</li>
 										<li><i class="icon-code"></i> Source Files</li>
@@ -460,9 +484,9 @@
 										<li><strong>5 Years</strong> License</li>
 										<li>Phone &amp; Email Support</li>
 									</ul>
-								</div>
+								</div> -->
 								<div class="pricing-action">
-									<a href="#" class="btn btn-danger btn-block btn-lg">ĐĂNG KÝ NGAY</a>
+									<a href="#register" class="btn btn-danger btn-block btn-lg">ĐĂNG KÝ NGAY</a>
 								</div>
 							</div>
 
@@ -472,7 +496,132 @@
 
 				</div>
 
+				<div id="register" class="content-wrap section">
+						<div class="container clearfix">
 
+							<!-- Contact Form
+							============================================= -->
+							<div class="col_half">
+
+								<div class="fancy-title title-dotted-border">
+									<h3>Send us an Email</h3>
+								</div>
+
+								<div class="contact-widget">
+
+									<div class="contact-form-result"></div>
+
+									<form class="nobottommargin" id="template-contactform" name="template-contactform" action="include/sendemail.php" method="post">
+
+										<div class="form-process"></div>
+
+										<div class="col_one_third">
+											<label for="template-contactform-name">Name <small>*</small></label>
+											<input type="text" id="template-contactform-name" name="template-contactform-name" value="" class="sm-form-control required" />
+										</div>
+
+										<div class="col_one_third">
+											<label for="template-contactform-email">Email <small>*</small></label>
+											<input type="email" id="template-contactform-email" name="template-contactform-email" value="" class="required email sm-form-control" />
+										</div>
+
+										<div class="col_one_third col_last">
+											<label for="template-contactform-phone">Phone</label>
+											<input type="text" id="template-contactform-phone" name="template-contactform-phone" value="" class="sm-form-control" />
+										</div>
+
+										<div class="clear"></div>
+
+										<div class="col_two_third">
+											<label for="template-contactform-subject">Subject <small>*</small></label>
+											<input type="text" id="template-contactform-subject" name="template-contactform-subject" value="" class="required sm-form-control" />
+										</div>
+
+										<div class="col_one_third col_last">
+											<label for="template-contactform-service">Services</label>
+											<select id="template-contactform-service" name="template-contactform-service" class="sm-form-control">
+												<option value="">-- Select One --</option>
+												<option value="Wordpress">Wordpress</option>
+												<option value="PHP / MySQL">PHP / MySQL</option>
+												<option value="HTML5 / CSS3">HTML5 / CSS3</option>
+												<option value="Graphic Design">Graphic Design</option>
+											</select>
+										</div>
+
+										<div class="clear"></div>
+
+										<div class="col_full">
+											<label for="template-contactform-message">Message <small>*</small></label>
+											<textarea class="required sm-form-control" id="template-contactform-message" name="template-contactform-message" rows="6" cols="30"></textarea>
+										</div>
+
+										<div class="col_full hidden">
+											<input type="text" id="template-contactform-botcheck" name="template-contactform-botcheck" value="" class="sm-form-control" />
+										</div>
+
+										<div class="col_full">
+											<button name="submit" type="submit" id="submit-button" tabindex="5" value="Submit" class="button button-3d nomargin">Submit Comment</button>
+										</div>
+
+									</form>
+								</div>
+
+							</div><!-- Contact Form End -->
+
+							<!-- Google Map
+							============================================= -->
+							<div class="col_half col_last">
+
+								<section id="google-map" class="gmap" style="height: 410px;"></section>
+
+							</div><!-- Google Map End -->
+
+							<div class="clear"></div>
+
+							<!-- Contact Info
+							============================================= -->
+							<div class="row clear-bottommargin">
+
+								<div class="col-md-3 col-sm-6 bottommargin clearfix">
+									<div class="feature-box fbox-center fbox-bg fbox-plain">
+										<div class="fbox-icon">
+											<a href="#"><i class="icon-map-marker2"></i></a>
+										</div>
+										<h3>Our Headquarters<span class="subtitle">Melbourne, Australia</span></h3>
+									</div>
+								</div>
+
+								<div class="col-md-3 col-sm-6 bottommargin clearfix">
+									<div class="feature-box fbox-center fbox-bg fbox-plain">
+										<div class="fbox-icon">
+											<a href="#"><i class="icon-phone3"></i></a>
+										</div>
+										<h3>Speak to Us<span class="subtitle">(123) 456 7890</span></h3>
+									</div>
+								</div>
+
+								<div class="col-md-3 col-sm-6 bottommargin clearfix">
+									<div class="feature-box fbox-center fbox-bg fbox-plain">
+										<div class="fbox-icon">
+											<a href="#"><i class="icon-skype2"></i></a>
+										</div>
+										<h3>Make a Video Call<span class="subtitle">CanvasOnSkype</span></h3>
+									</div>
+								</div>
+
+								<div class="col-md-3 col-sm-6 bottommargin clearfix">
+									<div class="feature-box fbox-center fbox-bg fbox-plain">
+										<div class="fbox-icon">
+											<a href="#"><i class="icon-twitter2"></i></a>
+										</div>
+										<h3>Follow on Twitter<span class="subtitle">2.3M Followers</span></h3>
+									</div>
+								</div>
+
+							</div><!-- Contact Info End -->
+
+						</div>
+				</div>
 				<div class="promo promo-dark promo-flat promo-full topmargin footer-stick">
 					<div class="container clearfix">
 						<h3>Call us today at <span>+4084316735</span> or Email us at <span>support@elsaspeak.com</span></h3>
@@ -487,39 +636,39 @@
 				<div class="container clearfix" style="color: black !important;">
 
 					<h1 style="color: black;">Các câu hỏi thường gặp</h1>
-          <a role="button" class="
+					<a role="button" class="
 					" data-toggle="collapse" href="#q1" aria-expanded="false" aria-controls="q1">
-          1. How do I sign up?
-          </a>
-          <br>
+					1. How do I sign up?
+					</a>
+					<br>
 
-          <div class="collapse" id="q1">
-              <p>Vien is awesome</p>
-          </div>
-          <a role="button" class="faq-link" data-toggle="collapse" href="#q2" aria-expanded="false" aria-controls="q1">
-          2. How do I pay??
-          </a>
-          <br>
+					<div class="collapse" id="q1">
+							<p>Vien is awesome</p>
+					</div>
+					<a role="button" class="faq-link" data-toggle="collapse" href="#q2" aria-expanded="false" aria-controls="q1">
+					2. How do I pay??
+					</a>
+					<br>
 
-          <div class="collapse" id="q2">
-              <p>Vien is awesome</p>
-          </div>
-          <a role="button" class="faq-link" data-toggle="collapse" href="#q3" aria-expanded="false" aria-controls="q1">
-          3. Can I get a refund?
-          </a>
-          <br>
+					<div class="collapse" id="q2">
+							<p>Vien is awesome</p>
+					</div>
+					<a role="button" class="faq-link" data-toggle="collapse" href="#q3" aria-expanded="false" aria-controls="q1">
+					3. Can I get a refund?
+					</a>
+					<br>
 
-          <div class="collapse" id="q3">
-              <p>Vien is awesome</p>
-          </div>
-          <a role="button" class="faq-link" data-toggle="collapse" href="#q4" aria-expanded="false" aria-controls="q1">
-          4. What does a membership give me access to?
-          </a>
-          <br>
+					<div class="collapse" id="q3">
+							<p>Vien is awesome</p>
+					</div>
+					<a role="button" class="faq-link" data-toggle="collapse" href="#q4" aria-expanded="false" aria-controls="q1">
+					4. What does a membership give me access to?
+					</a>
+					<br>
 
-          <div class="collapse" id="q4">
-              <p>Vien is awesome</p>
-          </div>
+					<div class="collapse" id="q4">
+							<p>Vien is awesome</p>
+					</div>
 				</div>
 
 			</div>
@@ -532,143 +681,6 @@
 		============================================= -->
 		<footer id="footer" class="dark">
 
-			<div class="container">
-
-				<!-- Footer Widgets
-				============================================= -->
-				<div class="footer-widgets-wrap clearfix">
-
-					<div class="col_two_third">
-
-						<div class="col_one_third">
-
-							<div class="widget clearfix">
-
-								<img src="images/footer-widget-logo.png" alt="" class="footer-logo">
-
-								<p>We believe in <strong>Simple</strong>, <strong>Creative</strong> &amp; <strong>Flexible</strong> Design Standards.</p>
-
-								<div style="background: url('images/world-map.png') no-repeat center center; background-size: 100%;">
-									<address>
-										<strong>Headquarters:</strong><br>
-										795 Folsom Ave, Suite 600<br>
-										San Francisco, CA 94107<br>
-									</address>
-									<abbr title="Phone Number"><strong>Phone:</strong></abbr> (91) 8547 632521<br>
-									<abbr title="Fax"><strong>Fax:</strong></abbr> (91) 11 4752 1433<br>
-									<abbr title="Email Address"><strong>Email:</strong></abbr> support@elsaspeak.com
-								</div>
-
-							</div>
-
-						</div>
-
-						<div class="col_one_third">
-
-							<div class="widget widget_links clearfix">
-
-								<h4>Blogroll</h4>
-
-								<ul>
-									<li><a href="http://codex.wordpress.org/">Documentation</a></li>
-									<li><a href="http://wordpress.org/support/forum/requests-and-feedback">Feedback</a></li>
-									<li><a href="http://wordpress.org/extend/plugins/">Plugins</a></li>
-									<li><a href="http://wordpress.org/support/">Support Forums</a></li>
-									<li><a href="http://wordpress.org/extend/themes/">Themes</a></li>
-									<li><a href="http://wordpress.org/news/">WordPress Blog</a></li>
-									<li><a href="http://planet.wordpress.org/">WordPress Planet</a></li>
-								</ul>
-
-							</div>
-
-						</div>
-
-						<div class="col_one_third col_last">
-
-							<div class="widget clearfix">
-								<h4>Recent Posts</h4>
-
-								<div id="post-list-footer">
-									<div class="spost clearfix">
-										<div class="entry-c">
-											<div class="entry-title">
-												<h4><a href="#">Lorem ipsum dolor sit amet, consectetur</a></h4>
-											</div>
-											<ul class="entry-meta">
-												<li>10th July 2014</li>
-											</ul>
-										</div>
-									</div>
-
-									<div class="spost clearfix">
-										<div class="entry-c">
-											<div class="entry-title">
-												<h4><a href="#">Elit Assumenda vel amet dolorum quasi</a></h4>
-											</div>
-											<ul class="entry-meta">
-												<li>10th July 2014</li>
-											</ul>
-										</div>
-									</div>
-
-									<div class="spost clearfix">
-										<div class="entry-c">
-											<div class="entry-title">
-												<h4><a href="#">Debitis nihil placeat, illum est nisi</a></h4>
-											</div>
-											<ul class="entry-meta">
-												<li>10th July 2014</li>
-											</ul>
-										</div>
-									</div>
-								</div>
-							</div>
-
-						</div>
-
-					</div>
-
-					<div class="col_one_third col_last">
-
-						<div class="widget clearfix" style="margin-bottom: -20px;">
-
-							<div class="row">
-
-								<div class="col-md-6 bottommargin-sm">
-									<div class="counter counter-small"><span data-from="50" data-to="15065421" data-refresh-interval="80" data-speed="3000" data-comma="true"></span></div>
-									<h5 class="nobottommargin">Total Downloads</h5>
-								</div>
-
-								<div class="col-md-6 bottommargin-sm">
-									<div class="counter counter-small"><span data-from="100" data-to="18465" data-refresh-interval="50" data-speed="2000" data-comma="true"></span></div>
-									<h5 class="nobottommargin">Clients</h5>
-								</div>
-
-							</div>
-
-						</div>
-
-						<div class="widget subscribe-widget clearfix">
-							<h5><strong>Đăng ký</strong> nhận bản tin của chúng tôi để nhận Tin tức quan trọng:</h5>
-							<div class="widget-subscribe-form-result"></div>
-							<form id="widget-subscribe-form" action="include/subscribe.php" role="form" method="post" class="nobottommargin">
-								<div class="input-group divcenter">
-									<span class="input-group-addon"><i class="icon-email2"></i></span>
-									<input type="email" id="widget-subscribe-form-email" name="widget-subscribe-form-email" class="form-control required email" placeholder="Enter your Email">
-									<span class="input-group-btn">
-										<button class="btn btn-success" type="submit">Đăng ký</button>
-									</span>
-								</div>
-							</form>
-						</div>
-
-
-
-					</div>
-
-				</div><!-- .footer-widgets-wrap end -->
-
-			</div>
 
 			<!-- Copyrights
 			============================================= -->
@@ -677,52 +689,9 @@
 				<div class="container clearfix">
 
 					<div class="col_half">
-						Copyrights &copy; 2015 All Rights Reserved by ELSA, CORP.<br>
-						<div class="copyright-links"><a href="#">Terms of Use</a> / <a href="#">Privacy Policy</a></div>
+						Copyrights &copy; 2018 All Rights Reserved by ELSA, CORP.<br>
 					</div>
 
-					<div class="col_half col_last tright">
-						<div class="fright clearfix">
-							<a href="#" class="social-icon si-small si-borderless si-facebook">
-								<i class="icon-facebook"></i>
-								<i class="icon-facebook"></i>
-							</a>
-
-							<a href="#" class="social-icon si-small si-borderless si-twitter">
-								<i class="icon-twitter"></i>
-								<i class="icon-twitter"></i>
-							</a>
-
-							<a href="#" class="social-icon si-small si-borderless si-gplus">
-								<i class="icon-gplus"></i>
-								<i class="icon-gplus"></i>
-							</a>
-
-							<a href="#" class="social-icon si-small si-borderless si-pinterest">
-								<i class="icon-pinterest"></i>
-								<i class="icon-pinterest"></i>
-							</a>
-
-							<a href="#" class="social-icon si-small si-borderless si-vimeo">
-								<i class="icon-vimeo"></i>
-								<i class="icon-vimeo"></i>
-							</a>
-
-							<a href="#" class="social-icon si-small si-borderless si-github">
-								<i class="icon-github"></i>
-								<i class="icon-github"></i>
-							</a>
-
-							<a href="#" class="social-icon si-small si-borderless si-yahoo">
-								<i class="icon-yahoo"></i>
-								<i class="icon-yahoo"></i>
-							</a>
-
-							<a href="#" class="social-icon si-small si-borderless si-linkedin">
-								<i class="icon-linkedin"></i>
-								<i class="icon-linkedin"></i>
-							</a>
-						</div>
 
 						<div class="clear"></div>
 
