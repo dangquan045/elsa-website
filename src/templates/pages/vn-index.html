@@ -17,7 +17,8 @@
 	<link rel="stylesheet" href="{% static "assets/css/magnific-popup.css" %}">
 	<link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
 	<link rel="stylesheet" href="{% static "assets/css/vn-style.css" %}">
-	<link rel="stylesheet" href="{% static "assets/css/icons.css" %}">
+	<link rel="stylesheet" href="{% static "assets/css/vn-custom.css" %}">
+	<link rel="stylesheet" href="{% static "assets/css/font-icons.css" %}">
 	<!-- <link rel="stylesheet" href="{% static "assets/css/style.css" %}"> -->
 	<link rel="stylesheet" href="{% static "assets/css/vn-dark.css" %}">
 	<link rel="stylesheet" href="{% static "assets/css/vn-responsive.css" %}">
@@ -71,17 +72,15 @@
 						<span class="icon-bar"></span>
 						<span class="icon-bar"></span>
 					</button>
-					<a class="navbar-brand" style="background: url({% static "assets/img/elsa-logo-127x43.png" %}) left center no-repeat;" alt="Elsa Speak Logo" href="home">asdas</a>
+					<a class="navbar-brand" style="background: url({% static "assets/img/elsa-logo-127x43.png" %}) left center no-repeat;" alt="Elsa Speak Logo" href="home"></a>
 				</div>
 				<!-- Collect the nav links, forms, and other content for toggling -->
 				<div class="collapse navbar-collapse" id="top-navbar-1">
 					<ul class="nav navbar-nav navbar-right">
-						<li><a rel="nofollow" href="https://www.elsaspeak.com/home">NHA</a></li>
+						<li><a rel="nofollow" href="https://www.elsaspeak.com/home">NHÀ</a></li>
 						<li><a href="https://elsaspeak.com/about">GIỚI THIỆU</a></li>
-						<li><a href="https://blog.elsaspeak.com/">BẢNG GIÁ</a></li>
-						<li><a href="https://elsaspeak.com/contact">HƯỚNG DẪN</a></li>
+						<li><a href="https://blog.elsaspeak.com/">BLOG</a></li>
 						<li><a href="https://elsaspeak.com/contact">LIÊN HỆ</a></li>
-						<li><a href="https://elsaspeak.com/contact">ĐỐI TÁC</a></li>
 
 						<!-- <li><a class="scroll-link" href="#app-features">Features</a></li> -->
 						<!-- <li><a class="scroll-link" href="#how-it-works">How it works</a></li> -->
@@ -474,7 +473,7 @@
 									<h3>Trọn đời</h3>
 								</div>
 								<div class="pricing-price">
-									<span class="price-unit">&#8363;</span>9.129tr<span class="price-tenure">/mo</span>
+									<span class="price-unit">&#8363;</span>9.129tr
 								</div>
 								<!-- <div class="pricing-features">
 									<ul>
@@ -496,71 +495,83 @@
 
 				</div>
 
-				<div id="register" class="content-wrap section">
+				<div id="register" class="content-wrap section" >
 						<div class="container clearfix">
+							<!-- Google Map
+							============================================= -->
+							<div class="col_half" style="text-align: center;">
+								<div>
+									<img src="{% static "assets/img/elsa-logo-127x43.png" %}" alt="Elsa Logo">
+								</div>
+								<br>
+								<br>
+								<section id="google-map" class="gmap" style="height: 410px;">
+									<h1 class="custom-green">HỌC PHÁT ÂM TIẾNG ANH <br>
+										<small>CHUẨN NHƯ NGƯỜI BẢN XỨ</small>
+									</h1>
 
+									<div class="col_full">
+										<div class="col_half" style="margin-bottom: 0 !important;">
+											<h4 class="right-align">GIẢM GIÁ <br>ĐẶC BIỆT</h4>
+										</div>
+										<div class="col_half col_last" style="margin-bottom: 0 !important;">
+											<h1 class="left-align custom-green">80%</h1>
+										</div>
+									</div>
+
+									<!-- <div class="col_full"> -->
+									<h1 class="original-price"><strike>₫9.129tr</strike></h1>
+									<h1 class="custom-green">₫1.825tr</h1>
+										<!-- <div class="col_half price-box">
+
+										</div>
+										<div class="col_half col_last price-box">
+
+										</div> -->
+
+									<!-- </div> -->
+								</section>
+
+							</div><!-- Google Map End -->
 							<!-- Contact Form
 							============================================= -->
-							<div class="col_half">
+							<div class="col_half col_last">
 
-								<div class="fancy-title title-dotted-border">
-									<h3>Send us an Email</h3>
+								<div style="text-align: center;">
+										<h3>ĐĂNG KÝ NGAY</h3>
+										<h4>THỜI GIAN ƯU ĐÃI CHỈ CÒN 48 TIẾNG</h4>
 								</div>
-
 								<div class="contact-widget">
 
 									<div class="contact-form-result"></div>
 
-									<form class="nobottommargin" id="template-contactform" name="template-contactform" action="include/sendemail.php" method="post">
+									<form class="nobottommargin" id="template-contactform"  action="https://formspree.io/your@email.com" method="POST">
 
-										<div class="form-process"></div>
 
-										<div class="col_one_third">
-											<label for="template-contactform-name">Name <small>*</small></label>
-											<input type="text" id="template-contactform-name" name="template-contactform-name" value="" class="sm-form-control required" />
-										</div>
 
-										<div class="col_one_third">
-											<label for="template-contactform-email">Email <small>*</small></label>
-											<input type="email" id="template-contactform-email" name="template-contactform-email" value="" class="required email sm-form-control" />
-										</div>
-
-										<div class="col_one_third col_last">
-											<label for="template-contactform-phone">Phone</label>
-											<input type="text" id="template-contactform-phone" name="template-contactform-phone" value="" class="sm-form-control" />
-										</div>
-
-										<div class="clear"></div>
-
-										<div class="col_two_third">
-											<label for="template-contactform-subject">Subject <small>*</small></label>
-											<input type="text" id="template-contactform-subject" name="template-contactform-subject" value="" class="required sm-form-control" />
-										</div>
-
-										<div class="col_one_third col_last">
-											<label for="template-contactform-service">Services</label>
-											<select id="template-contactform-service" name="template-contactform-service" class="sm-form-control">
-												<option value="">-- Select One --</option>
-												<option value="Wordpress">Wordpress</option>
-												<option value="PHP / MySQL">PHP / MySQL</option>
-												<option value="HTML5 / CSS3">HTML5 / CSS3</option>
-												<option value="Graphic Design">Graphic Design</option>
-											</select>
+										<div class="col_full">
+											<label for="name">Họ và tên <small>*</small></label>
+											<input type="text"  name="name" class="sm-form-control required" />
 										</div>
 
 										<div class="clear"></div>
 
 										<div class="col_full">
-											<label for="template-contactform-message">Message <small>*</small></label>
-											<textarea class="required sm-form-control" id="template-contactform-message" name="template-contactform-message" rows="6" cols="30"></textarea>
+											<label for="phone">Số điện thoại <small>*</small></label>
+											<input type="phone" id="template-contactform-email" name="phone" class="required sm-form-control" />
 										</div>
 
-										<div class="col_full hidden">
-											<input type="text" id="template-contactform-botcheck" name="template-contactform-botcheck" value="" class="sm-form-control" />
-										</div>
+										<div class="clear"></div>
 
 										<div class="col_full">
-											<button name="submit" type="submit" id="submit-button" tabindex="5" value="Submit" class="button button-3d nomargin">Submit Comment</button>
+											<label for="_replyto">Email <small>*</small></label>
+											<input type="text" name="_replyto" value="" class="sm-form-control" />
+										</div>
+
+										<div class="clear"></div>
+
+										<div class="col_full">
+											<button name="submit" type="submit" id="submit-button" tabindex="5" value="Submit" class="button button-3d nomargin" style="width: 100%;">ĐĂNG KÝ NGAY</button>
 										</div>
 
 									</form>
@@ -568,13 +579,7 @@
 
 							</div><!-- Contact Form End -->
 
-							<!-- Google Map
-							============================================= -->
-							<div class="col_half col_last">
 
-								<section id="google-map" class="gmap" style="height: 410px;"></section>
-
-							</div><!-- Google Map End -->
 
 							<div class="clear"></div>
 
@@ -585,9 +590,9 @@
 								<div class="col-md-3 col-sm-6 bottommargin clearfix">
 									<div class="feature-box fbox-center fbox-bg fbox-plain">
 										<div class="fbox-icon">
-											<a href="#"><i class="icon-map-marker2"></i></a>
+											<a href="https://elsaspeak.com"><i class="icon-map-marker2"></i></a>
 										</div>
-										<h3>Our Headquarters<span class="subtitle">Melbourne, Australia</span></h3>
+										<h3>TRỤ SỞ VIỆT NAM<span class="subtitle">SÀI GÒN</span></h3>
 									</div>
 								</div>
 
@@ -596,25 +601,25 @@
 										<div class="fbox-icon">
 											<a href="#"><i class="icon-phone3"></i></a>
 										</div>
-										<h3>Speak to Us<span class="subtitle">(123) 456 7890</span></h3>
+										<h3>GỌI ĐIỆN THOẠI<span class="subtitle">2312321312</span></h3>
 									</div>
 								</div>
 
 								<div class="col-md-3 col-sm-6 bottommargin clearfix">
 									<div class="feature-box fbox-center fbox-bg fbox-plain">
 										<div class="fbox-icon">
-											<a href="#"><i class="icon-skype2"></i></a>
+											<a href="https://elsaspeak.com/contact"><i class="icon-email"></i></a>
 										</div>
-										<h3>Make a Video Call<span class="subtitle">CanvasOnSkype</span></h3>
+										<h3>LIÊN LẠC BẰNG <a href="https://elsaspeak.com/contact"><span class="subtitle">EMAIL</span></a></h3>
 									</div>
 								</div>
 
 								<div class="col-md-3 col-sm-6 bottommargin clearfix">
 									<div class="feature-box fbox-center fbox-bg fbox-plain">
 										<div class="fbox-icon">
-											<a href="#"><i class="icon-twitter2"></i></a>
+											<a href="https://twitter.com/elsa_speak"><i class="icon-twitter2"></i></a>
 										</div>
-										<h3>Follow on Twitter<span class="subtitle">2.3M Followers</span></h3>
+										<h3>Follow on Twitter<span class="subtitle">1.1K Followers</span></h3>
 									</div>
 								</div>
 
@@ -622,53 +627,305 @@
 
 						</div>
 				</div>
-				<div class="promo promo-dark promo-flat promo-full topmargin footer-stick">
+				<!-- <div class="promo promo-dark promo-flat promo-full topmargin footer-stick">
 					<div class="container clearfix">
 						<h3>Call us today at <span>+4084316735</span> or Email us at <span>support@elsaspeak.com</span></h3>
 						<span>Chúng tôi cố gắng cung cấp Khách hàng của chúng tôi với sự hỗ trợ Top Notch</span>
 						<a href="#" class="button button-xlarge button-rounded">Start Browsing</a>
 					</div>
-				</div>
+				</div> -->
 
 			</div>
 
 			<div class="section" style="backgroud: grey;">
 				<div class="container clearfix" style="color: black !important;">
-
 					<h1 style="color: black;">Các câu hỏi thường gặp</h1>
-					<a role="button" class="
-					" data-toggle="collapse" href="#q1" aria-expanded="false" aria-controls="q1">
-					1. How do I sign up?
-					</a>
-					<br>
+					<div class="clear"></div>
+					<div class="col_half">
+						<h2>Hỗ trợ thanh toán</h2>
 
-					<div class="collapse" id="q1">
-							<p>Vien is awesome</p>
-					</div>
-					<a role="button" class="faq-link" data-toggle="collapse" href="#q2" aria-expanded="false" aria-controls="q1">
-					2. How do I pay??
-					</a>
-					<br>
+						<a role="button" class="faq-link" data-toggle="collapse" href="#q1a" aria-expanded="false" aria-controls="q1">
+						1. App này có phải miễn phí không?
+						</a>
+						<br>
+						<div class="collapse" id="q1a">
+								<p>
+									Đúng. Miễn phí tải ELSA và thử sử dụng với những bài học mẫu. Từ đó, bạn có thể hiểu rõ phương pháp học của ELSA. Tuy nhiên, toàn bộ khóa học có tính phí. Hãy xem biểu phí trong mục: Profile => Get ELSA Pro => Xem tai đây.
+								</p>
+						</div>
 
-					<div class="collapse" id="q2">
-							<p>Vien is awesome</p>
-					</div>
-					<a role="button" class="faq-link" data-toggle="collapse" href="#q3" aria-expanded="false" aria-controls="q1">
-					3. Can I get a refund?
-					</a>
-					<br>
+						<a role="button" class="faq-link" data-toggle="collapse" href="#q2a" aria-expanded="false" aria-controls="q2a">
+						2. Làm sao đăng ký thẻ thành viên?
+						</a>
+						<br>
+						<div class="collapse" id="q2a">
+								<p><strong>Bạn có thể thanh toán thẻ thành viên qua các hình thức sau:</strong></p>
+								<ul>
+									<li>Nếu có thẻ tín dụng: thanh toán trực tiếp qua app</li>
+									<ul>
+										<li>Android: Profile => Edit your Profile => Get ELSA Pro trong mục Account Status => Chọn gói thanh toán và tiến hành thanh toán
+										<li>Iphone: Profile => Upgrade to PRO  => Chọn gói thanh toán và tiến hành thanh toán</li>
+									</ul>
+									<li>Nếu không có thẻ tín dụng, bạn có thể chuyển khoản:</li>
+									<ul>
+										<li>Account holder: Cong ty TNHH ELSA </li>
+										<li>Bank name: ACB </li>
+										<li>Bank Branch: HCM city (Chi nhánh HCM hay Sở Giao dịch HCM)</li>
+										<li>Account number: 201768469</li>
+									</ul>
+								</ul>
+								<p>Khi chuyển khoản, bạn đừng quên Ghi chú (Note) những thông tin sau:</p>
+								<ul>
+									<li>Email</li>
+									<li>Điện thoại</li>
+									<li>Discount code (Nếu có)</li>
+								</ul>
+						</div>
 
-					<div class="collapse" id="q3">
-							<p>Vien is awesome</p>
-					</div>
-					<a role="button" class="faq-link" data-toggle="collapse" href="#q4" aria-expanded="false" aria-controls="q1">
-					4. What does a membership give me access to?
-					</a>
-					<br>
+						<a role="button" class="faq-link" data-toggle="collapse" href="#q3a" aria-expanded="false" aria-controls="q3a">
+						3. Sau khi tôi đăng ký thành viên, tôi sẽ được truy cập những gì/bài học gì?
+						</a>
+						<br>
+						<div class="collapse" id="q3a">
+								<ul>
+									<li>Bạn sẽ có quyền truy cập tất cả chức năng và nội dung học của ELSA, không giới hạn số lượng bài học để luyện tập.</li>
+									<li>Bạn sẽ có quyền cập nhật các nội dung/bài học/ chức năng mới mỗi 2 tuần. </li>
+								</ul>
+						</div>
 
-					<div class="collapse" id="q4">
-							<p>Vien is awesome</p>
+						<a role="button" class="faq-link" data-toggle="collapse" href="#q4a" aria-expanded="false" aria-controls="q4a">
+						4. Sau khi tôi đăng ký thành viên, tôi có quyền truy cập bài học trong thời gian bao lâu?
+						</a>
+						<br>
+						<div class="collapse" id="q4a">
+								<p>Tùy thuộc vào gói thành viên bạn đăng ký: 1-3-6 tháng; 1 năm.  Quyền truy cập của bạn sẽ hết hạn ngay khi gói thành viên của bạn hết hạn.</p>
+								<p>Nếu bạn đăng ký gói Trọn đời (Lifetime membership), bạn sẽ được truy cập ELSA và chính sách hỗ trợ khách hàng trọn đời. </p>
+						</div>
+
+						<a role="button" class="faq-link" data-toggle="collapse" href="#q5a" aria-expanded="false" aria-controls="q5a">
+						5. Làm sao để biết các chương trình ưu đãi của ELSA?
+						</a>
+						<br>
+						<div class="collapse" id="q5a">
+								<p>Về các chương trình ưu đãi của ELSA, ELSA thường xuyên chạy các chương trình ưu đãi/ khuyến mãi vào những dịp đặc biệt trong năm như Ngày lễ của Mẹ, ngày quốc tế Thiếu Nhi,..v.v.  Bạn có thể theo dõi trên các kênh truyền thông của ELSA như:</p>
+								<ul>
+									<li>ELSA Speak Facebook page</li>
+									<li>ELSA Speak Vietnam Facebook page</li>
+									<li>Email (tài khoản đăng ký với ELSA app)</li>
+								</ul>
+								<p>Ngoài ra, ELSA còn gửi đến các giáo viên Tiếng Anh trong cả nước nhiều Mã Khuyến Mãi đặc biệt (từ 10-80%). Nếu không có, hãy để họ liên lạc với ELSA qua <a href="mailto:an@elsanow.io">an@elsanow.io</a>, ELSA sẽ tặng riêng bạn một mã kích hoạt 7 ngày ELSA PRO.</p>
+						</div>
+
+						<a role="button" class="faq-link" data-toggle="collapse" href="#q6a" aria-expanded="false" aria-controls="q6a">
+						6. Có phải khi tôi thanh toán thì app sẽ tự động cập nhật thành tài khoản PRO không? Sau khi thanh toán tôi sẽ nhận được gì
+						</a>
+						<br>
+						<div class="collapse" id="q6a">
+								<p>Về thắc mắc của bạn:</p>
+								<ul>
+									<li>Nếu bạn thanh toán trực tiếp qua app (Trường hợp bạn có thẻ tín dụng kết nối trực tiếp với Google/iTune) thì app sẽ tự động cập nhật trực tiếp.</li>
+									<li>Nếu bạn thanh toán qua Paypal hoặc chuyển khoản qua ngân hàng (trong trường hợp bạn thanh toán thông qua Discount link của một giáo viên nào đó). ELSA sẽ gửi mã kích hoạt và hướng dẫn qua email của bạn. Bạn chỉ cần làm theo hướng dẫn và ELSA app sẽ cập nhật qua PRO ngay.</li>
+								</ul>
+						</div>
+
+						<a role="button" class="faq-link" data-toggle="collapse" href="#q7a" aria-expanded="false" aria-controls="q7a">
+						7. Tôi có mã kích hoạt. Làm sao để kích hoạt (redeem) mã?
+						</a>
+						<br>
+						<div class="collapse" id="q7a">
+								<p>Nếu bạn đã đăng ký ELSA premium trực tiếp từ app và vẫn chưa hết hạn, bạn KHÔNG được kích hoạt mã (redeem code) ngay. Bạn phải chờ membership hết hạn => tắt chức năng đăng ký tự động (Cancel automatic subscription: https://goo.gl/o4abJE) => sau đó mới kích hoạt mã (redeem code)
+								</p>
+								<p><strong>Dưới đây là hướng dẫn nhập mã:</strong></p>
+								<p>1. Android: nhập mã trực tiếp qua app</p>
+								<ul>
+									<li>Profile => Get ELSA Pro  => Have a Promo code? => Nhập mã đã nhận vào và nhấn “Redeem”.</li>
+									<li>Log out (Đăng xuất) => Log in (Đăng nhập)</li>
+									<li>Nhập mã thành công => Kiểm tra tại màn hình Profile (phía dưới tên người dùng, bên trái)</li>
+								</ul>
+								<p>2. iOS, nhập mã qua <a href="https://elsanow.io/redeem">website</a></p>
+								<ul>
+									<li>Đăng nhập tại địa chỉ trên. Hoặc nếu bạn chưa đăng ký, bạn có thể tạo tài khoản trực tiếp ở đây. </li>
+									<li>Sau đó, nhập mã code ở đây để kích hoạt</li>
+									<li>Cuối cùng bạn mở ứng dụng => logout (Đăng xuất) => login (Đăng nhập) => Nhập mã thành công</li>
+								</ul>
+
+
+						</div>
+
+						<a role="button" class="faq-link" data-toggle="collapse" href="#q8a" aria-expanded="false" aria-controls="q8a">
+						8. Tôi không thấy gói Trọn đời (Lifetime) trên app. Làm sao để tôi thanh toán trực tiếp từ app?
+						</a>
+						<br>
+						<div class="collapse" id="q8a">
+								<p>Về gói Lifetime, hiện tại ELSA chỉ cung cấp gói Trọn đời (Lifetime) trong một số trường hợp đặc biệt chứ không đại trà. Vì vậy, bạn không thể thanh toán trực tiếp từ app.</p>
+								<p>Với trường hợp này, bạn có thể thấy gói Trọn đời từ một link ưu đãi từ một referral hoặc một chương trình khuyến mãi nhận dịp đặc biệt nào đó từ ELSA. </p>
+						</div>
+
+						<a role="button" class="faq-link" data-toggle="collapse" href="#q9a" aria-expanded="false" aria-controls="q9a">
+						9. Có cách nào để sử dụng ELSA miễn phí không?
+						</a>
+						<br>
+						<div class="collapse" id="q9a">
+									<p>Về việc sử dụng ELSA miễn phí, bạn có 2 cách:</p>
+									<ul>
+										<li>Tải ELSA và đăng ký tài khoản: bạn sẽ có 7 ngày sử dụng miễn phí kèm lộ trình học cá nhân được thiết kế riêng cho bạn dựa trên Bài Kiểm Tra đầu vào.</li>
+										<li>Invite friends: Sử dụng chức năng Invite Friends (Profile => Get ELSA Pro => Invite friens). Khi bạn bè bạn đăng ký, cả bạn và bạn bè sẽ cùng nhận 7 ngày miễn phí.</li>
+									</ul>
+									<p>Trải nghiệm vui cùng ELSA bạn nhé.</p>
+						</div>
+
+						<a role="button" class="faq-link" data-toggle="collapse" href="#q10a" aria-expanded="false" aria-controls="q10a">
+						10. Tôi đã đăng ký membership trực tiếp qua Google/iTune nhưng chưa hết hạn, giờ tôi lại mua thêm mã code thông qua chương trình khuyến mãi. Tôi nên làm sao?
+						</a>
+						<br>
+						<div class="collapse" id="q10a">
+							Nếu bạn đã đăng ký ELSA premium trực tiếp từ app và vẫn chưa hết hạn, bạn KHÔNG được kích hoạt mã (redeem code) ngay. Bạn phải chờ membership hết hạn => tắt chức năng đăng ký tự động (<a href="https://goo.gl/o4abJE">Cancel automatic subscription</a>) => sau đó mới kích hoạt mã (redeem code)
+
+							Nếu bạn redeem code ngay lúc tài khoản membership bạn vẫn còn hiệu lực thì:
+							Tài khoản của bạn chỉ hiển thị membership bạn đã đăng ký mà vẫn chưa hết hạn kia. KHÔNG hiển thị số ngày mới kích hoạt từ code/voucher.
+							Mã sau khi kích hoạt sẽ tự động trừ dần số ngày, tính từ thời điểm bạn kích hoạt (Redeem code). Vì vậy, bạn xem như mất số ngày đó cho đến khi membership cũ của bạn hết hạn.
+							Nếu bạn vô tình trúng trường hợp này, hãy liên hệ ngay <a href="support@elsanow.io">support@elsanow.io</a> để được hỗ trợ
+
+						</div>
+
+						<a role="button" class="faq-link" data-toggle="collapse" href="#q11a" aria-expanded="false" aria-controls="q11a">
+						11. Tôi có thể kích hoạt hơn 1 code trong một lần không?
+						</a>
+						<br>
+						<div class="collapse" id="q11a">
+								<ul>
+									<li><strong>Nếu bạn chưa đăng ký ELSA Pro (nghĩa là các gói 1-3-6 tháng; 1 năm hay Trọn đời): </strong>
+									Bạn có thể kích hoạt hơn 1 code một lần. Tài khoản của bạn sẽ được cộng dồn vào số ngày có sẵn. <br>
+									<em>Ví dụ:</em> Nếu bạn có 2 mã code 3 tháng (bất kể code nào: free code hay Pro code), bạn có thể kích hoạt 2 code cùng lúc. Tình trạng tài khoản lúc này của bạn sẽ là 6 tháng.
+									</li>
+									<li><strong>Nếu bạn đã đăng ký ELSA Pro:</strong>Lúc này, bạn KHÔNG được kích hoạt code. Bạn phải chờ đến khi thẻ thành viên của bạn hết hạn =>  tắt chức năng đăng ký tự động (<a href="https://goo.gl/o4abJE">Cancel automatic subscription</a>) => sau đó mới kích hoạt mã (redeem code) </li>
+								</ul>
+								<p>Nếu bạn kích hoạt code trong lúc tài khoản bạn đang là ELSA Pro (đã đăng ký thành viên):</p>
+								<ul>
+									<li>Tài khoản của bạn vẫn chỉ loại thành viên bạn đăng ký, không phải số ngày mới mà bạn vừa kích hoạt.</li>
+									<li>Tuy nhiên, mã code sau khi được kích hoạt, vẫn sẽ được đếm ngược tính từ ngày bạn redeem code. Vì vậy, nếu bạn đang đăng ký thành viên, bạn sẽ mất số ngày đó. </li>
+								</ul>
+						</div>
+
 					</div>
+					<div class="col_half col_last">
+						<h2>Hỗ trợ kĩ thuật/ứng dụng</h2>
+
+						<a role="button" class="faq-link" data-toggle="collapse" href="#q1b" aria-expanded="false" aria-controls="q1">
+						1. Cách tải ELSA trên Google Play/iTune?
+						</a>
+						<br>
+						<div class="collapse" id="q1b">
+								<p>
+									Hiện tại chương trình được chạy trên các thiết bị dùng hệ điều hành Android và iOS. Gõ “ELSA Speak” => tìm kiếm => tải về và cài đặt theo hướng dẫn bạn nhé.
+								</p>
+						</div>
+
+						<a role="button" class="faq-link" data-toggle="collapse" href="#q2b" aria-expanded="false" aria-controls="q2b">
+						2. Cách cài đặt ELSA trên thiết bị di động
+						</a>
+						<br>
+						<div class="collapse" id="q2b">
+							<p><a href="https://goo.gl/l222ko">Chi tiết tại đây</a>  </p>
+						</div>
+
+						<a role="button" class="faq-link" data-toggle="collapse" href="#q3b" aria-expanded="false" aria-controls="q3b">
+						3.  Khi nào ELSA cập nhật bài học mới?
+						</a>
+						<br>
+						<div class="collapse" id="q3b">
+								<p>ELSA cập nhật nội dung mới mỗi 2 tuần, bao gồm 10-15 bài học, xuyên suốt các chủ đề (Topics). Nếu bạn muốn đóng góp bài học/chủ đề mới cho ELSA, hãy gửi   <a href="support@elsanow.io">email</a> cho chúng tôi, ELSA sẽ ghi nhận và sắp xếp chúng phù hợp cho từng đợt cập nhật bài học mới - sao cho sát với thực tế và nhu cầu của các bạn nhất. </p>
+						</div>
+
+						<a role="button" class="faq-link" data-toggle="collapse" href="#q4b" aria-expanded="false" aria-controls="q4b">
+						4. Làm thế nào để cập nhật ELSA Speak khi có phiên bản mới?
+						</a>
+						<br>
+						<div class="collapse" id="q4b">
+								<p>Hay cập nhật ELSA thường xuyên (trung bình 2 tuần/ lần) trên Google Play/App store để cập nhật nội dụng bài học/ tính năng mới nhất từ ELSA. Có 2 cách:</p>
+								<p>Bật cập nhật tự động</p>
+								<ul>
+									<li><a href="https://goo.gl/o69ZKa">Google</a></li>
+									<li><a href="https://goo.gl/RNNzos ">iOS</a></li>
+								</ul>
+								<p>Cập nhật mỗi 2 tuần một lần</p>
+						</div>
+
+						<a role="button" class="faq-link" data-toggle="collapse" href="#q5b" aria-expanded="false" aria-controls="q5b">
+						5. ELSA có sử dụng được trên PC/Laptop không?
+						</a>
+						<br>
+						<div class="collapse" id="q5b">
+								<p>
+									Hiện tại, ELSA chỉ sử dụng được trên điện thoại Android/ iOS. Chưa thể sử dụng trên PC/Laptop và điện thoại hệ điều hành Blackberry, Window phone.
+									<br>
+									Trong tương lai, ELSA sẽ cố gắng cải tiến để phục vụ người dùng tốt nhất.
+									<br>
+									Theo dõi cập nhật tin tức từ ELSA tại <a href="www.elsanow.io/blog">blog</a>
+								</p>
+						</div>
+
+						<a role="button" class="faq-link" data-toggle="collapse" href="#q6b" aria-expanded="false" aria-controls="q6b">
+						6. Tôi có thể sử dụng ELSA trên iPad hay máy tính bảng Android không?
+						</a>
+						<br>
+						<div class="collapse" id="q6b">
+								<p>Vâng tất nhiên rồi. Tuy nhiên, hãy lưu ý riêng với iPad, hãy tải ELSA từ iTune store (như iPhone vậy). ELSA chưa hỗ trợ tối đa cho các thiết bị màn hình lớn nên một số design có thể gặp lỗi. Vì vậy, để đạt chất lượng tốt nhất, hãy sử dụng ELSA với iPhone hay điện thoại Android. </p>
+						</div>
+
+						<a role="button" class="faq-link" data-toggle="collapse" href="#q7b" aria-expanded="false" aria-controls="q7b">
+						7.  Tôi có thể học ELSA khi thiết bị không kết nối internet được không?
+						</a>
+						<br>
+						<div class="collapse" id="q7b">
+								<p>Không. Vì số lượng dữ liệu rất lớn để ELSA có thể nhận diện giọng nói trực tuyến của tất cả các bạn, ELSA cần được kết nối wifi liên tục.</p>
+						</div>
+
+						<a role="button" class="faq-link" data-toggle="collapse" href="#q8b" aria-expanded="false" aria-controls="q8b">
+						8. Điều kiện như thế nào là lý tưởng để học ELSA?
+						</a>
+						<br>
+						<div class="collapse" id="q8b">
+								<p>Điều kiện lý tưởng nhất để học ELSA là </p>
+								<ul>
+									<li>Một không gian kín (không tiếng ồn) và</li>
+									<li>Chất lượng wifi tốt và ỔN ĐỊNH</li>
+									<li>Đeo tai nghe (Khuyến khích nhưng không bắt buộc)</li>
+								</ul>
+						</div>
+
+						<a role="button" class="faq-link" data-toggle="collapse" href="#q9b" aria-expanded="false" aria-controls="q9b">
+						9. Tôi đã mua mã kích hoạt nhưng vô tình xóa ELSA ra khỏi máy. Liệu có tải lại và dùng tiếp không? Nếu tôi đổi máy mới thì có sử dụng ELSA tiếp được không?
+						</a>
+						<br>
+						<div class="collapse" id="q9b">
+									<p>
+										Được. Bạn chỉ cần tải lại ( <a href="http://bit.ly/2bohR1t">Android</a>, <a href="http://apple.co/2kqiuZ3">iOS</a>)
+										và đăng nhập bằng tài khoản Pro (Pro account), nhấn Khôi phục mua hàng - Restore purchase (Profile - Hồ Sơ => Get ELSA Pro => Khôi phục mua hàng - Restore purchase) và làm theo hướng dẫn. Tải khoản của bạn sẽ tự động cập nhật.
+									</p>
+						</div>
+
+						<a role="button" class="faq-link" data-toggle="collapse" href="#q10b" aria-expanded="false" aria-controls="q10b">
+						10. Tôi là người học Tiếng Anh khá, liệu ELSA có phù hợp với tôi?
+						</a>
+						<br>
+						<div class="collapse" id="q10b">
+							<p>Để biết câu trả lời chính xác, hãy tài ELSA ngay tại ( <a href="http://bit.ly/2bohR1t">Android</a>, <a href="http://apple.co/2kqiuZ3">iOS</a>) và làm bài test để được ELSA đánh giá ngay. ELSA là công cụ đánh giá chính xác khả năng Phát   m của bạn so với người bản xứ, từ đó đưa lộ trình học phù hợp và chuyên biệt cho từng người.</p>
+
+						</div>
+
+						<a role="button" class="faq-link" data-toggle="collapse" href="#q11b" aria-expanded="false" aria-controls="q11b">
+						11. Tôi có thể liên lạc với công ty bằng cách nào?
+						</a>
+						<br>
+						<div class="collapse" id="q11b">
+								<p>
+									Xin vui lòng liên lạc với chúng tôi bằng cách email theo địa chỉ support@elsanow.io để được hổ trợ kịp thời.
+								</p>
+						</div>
+					</div>
+
+
 				</div>
 
 			</div>

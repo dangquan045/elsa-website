@@ -1,0 +1,52 @@
+.original-price {
+	color: #d9534f;
+	margin: 0 !important;
+}
+
+.discounted-price {
+	color: #1bbc9b;
+	margin: 0 !important;
+}
+
+.register-btn {
+	position: relative;
+	display: block;
+	margin: 50px auto;
+	font-size: 1.5em;
+	font-weight: 500;
+	width: 30vw;
+	border: none;
+	padding: 10px;
+	border-radius: 50px;
+	color: white;
+	background: linear-gradient(to left, #34c3e8, #30c774);
+}
+
+.custom-green {
+	color: #2da55e;
+}
+
+.register-btn:hover {
+	opacity: .75;
+}
+
+.left-align {
+	text-align: left !important;
+}
+
+.right-align {
+	text-align: right !important;
+}
+
+a.faq-link {
+	color: #22649e !important;
+	font-size: 16px !important;
+}
+
+a.faq-link:hover {
+	opacity: .5 !important;
+}
+
+.collapse {
+	margin-left: 10px !important;
+}
