@@ -151,7 +151,7 @@ class HolidaySpecial(View):
 			'card1_bg': '#f0adab',
 			'card2_bg': '#fcd8d2',
 			'special_bogo_display': 'none !important;',
-			'buy_lifetime_get_3_month_display': 'block !important;',
+			'buy_lifetime_get_3_month_display': 'none !important;',
 			'buy_lifetime_get_1_year_display': 'none !important;',
 			'bogo_display': 'none !important;'
 			# 'campaign_img': 'block !important'
@@ -166,7 +166,7 @@ class HolidaySpecial(View):
 			'card2_bg': '#fcd8d2',
 			'paypal_code': "UYLT2LMLEB4XQ",
 			'offer_valid': "OFFER VALID FOR 48 HOURS",
-			'buy_lifetime_get_3_month_display': 'block !important;',
+			'buy_lifetime_get_3_month_display': 'none !important;',
 			'buy_lifetime_get_1_year_display': 'none !important;',
 			# 'campaign_img': 'block !important'
 			})
@@ -182,7 +182,7 @@ class HolidaySpecialVN(View):
 		'offer_valid': '24/04 - 05/05',
 		'img_name': 'holiday-special.jpg',
 		'special_bogo_display': 'none !important;',
-		'buy_lifetime_get_3_month_display': 'block !important;',
+		'buy_lifetime_get_3_month_display': 'none !important;',
 		'buy_lifetime_get_1_year_display': 'none !important;',
 		'bogo_display': 'none !important;'
 		})
@@ -533,7 +533,7 @@ class IELTS(View):
 		"paypal_ID": "LMC4T7J8CWRYC",
 		"vn_congrats_message": "none !important",
 		'buy_lifetime_get_1_year_display': 'none !important;',
-		'buy_lifetime_get_3_month_display': 'block !important;',
+		'buy_lifetime_get_3_month_display': 'none !important;',
 		"bogo_display" : "none !important",
 		})
 
