@@ -737,7 +737,7 @@ html[xmlns] .slider-wrap {display: block;}
 ul.navbar-nav {
 	font-size: 16px;
 	color: #fff;
-  font-weight: 500;
+	font-weight: 500;
 }
 
 .navbar-inverse ul.navbar-nav li a { color: #fff; opacity: 0.8; border-bottom: 1px solid transparent; }
@@ -758,7 +758,7 @@ ul.navbar-nav {
 
 .navbar-brand {
 	width: 168px;
-    height: 60px;
+		height: 60px;
 	background: url(../img/topmenu/logo_topmenu.png) left center no-repeat;
 	text-indent: -99999px;
 }
@@ -767,29 +767,29 @@ ul.navbar-nav {
 /***** Dropdown *****/
 
 .dropdown {
-  position: relative;
+	position: relative;
 
 }
 
 .drop-nav {
-  position: absolute;
-  display: none;
+	position: absolute;
+	display: none;
 }
 
 .drop-nav li {
-  border-bottom: 1px solid rgba (255,255,255,.2);
+	border-bottom: 1px solid rgba (255,255,255,.2);
 }
 
 ul.dropdown li.dropdown:hover > ul.drop-nav {
-  display: block;
-  margin: 0;
+	display: block;
+	margin: 0;
 }
 
 /***** Top content *****/
 
 .inner-bg {
 	position: relative;
-  padding: 40px 0 100px 0;
+	padding: 10px 0 100px 0;
 	height: 90vh;
 }
 
@@ -800,22 +800,8 @@ ul.dropdown li.dropdown:hover > ul.drop-nav {
 	transform: translatex(-50%);
 }
 
-.register-btn {
-	position: relative;
-	display: block;
-	margin: 50px auto;
-	font-size: 1.5em;
-  font-weight: 500;
-  text-shadow: 0 0 10px rgba(0, 0, 0, .75);
-  width: 30vw;
-  border: none;
-  padding: 5px;
-  border-radius: 50px;
-	color: white;
-  background: linear-gradient(to left, #34c3e8, #30c774);
-}
 .inner-bg-1 {
-    padding: 10px 0 10px 0;
+		padding: 10px 0 10px 0;
 }
 
 .faq-link {
@@ -1053,18 +1039,18 @@ ul.dropdown li.dropdown:hover > ul.drop-nav {
 }
 
 .testimonial-box {
-    position: absolute;
-    width: 200;
-    height: 120;
-    float: left;
-    opacity: 0.5;
-    background-color: #fff;
-    -moz-border-radius: 15px; -webkit-border-radius: 15px; border-radius: 15px;
+		position: absolute;
+		width: 200;
+		height: 120;
+		float: left;
+		opacity: 0.5;
+		background-color: #fff;
+		-moz-border-radius: 15px; -webkit-border-radius: 15px; border-radius: 15px;
 }
 
 .testimonial-list {
-    margin-top: 30px;
-    text-align: left;
+		margin-top: 30px;
+		text-align: left;
 }
 
 .testimonial-list .tab-pane { overflow: hidden; }
@@ -1100,18 +1086,18 @@ ul.dropdown li.dropdown:hover > ul.drop-nav {
 .testimonial-list .testimonial-text {
 	left;
 	width: 100%;
-    color: #fff;
-    font-weight: 400;
+		color: #fff;
+		font-weight: 400;
 }
 
 .testimonial-list .testimonial-text-credit {
-    text-align: right;
-  float:right;
+		text-align: right;
+	float:right;
  padding-bottom: 20px;
-  padding-right: 30px;
+	padding-right: 30px;
 	width: 100%;
-    color: #1759a1;
-    font-weight: 500;
+		color: #1759a1;
+		font-weight: 500;
 
 }
 
@@ -1121,25 +1107,25 @@ ul.dropdown li.dropdown:hover > ul.drop-nav {
 .testimonial-list .testimonial-text p a:focus { color: #fff; border: 0; }
 
 .testimonial-list .nav-tabs {
-    border: 0;
-    text-align: right;
+		border: 0;
+		text-align: right;
 }
 
 .testimonial-list .nav-tabs li {
 	float: none;
 	display: inline-block;
 	margin-left: 5px;
-    margin-right: 5px;
+		margin-right: 5px;
 }
 
 .testimonial-list .nav-tabs li a {
-    width: 14px;
-    height: 14px;
-    padding: 0;
-    background: #fff;
-    background: rgba(255, 255, 255, 0.8);
-    border: 0;
-    -moz-border-radius: 0; -webkit-border-radius: 0; border-radius: 0;
+		width: 14px;
+		height: 14px;
+		padding: 0;
+		background: #fff;
+		background: rgba(255, 255, 255, 0.8);
+		border: 0;
+		-moz-border-radius: 0; -webkit-border-radius: 0; border-radius: 0;
 }
 
 .testimonial-list .nav-tabs li a:hover { border: 0; background: #71b3fa; }
@@ -12399,13 +12385,13 @@ body:not(.device-touch) .tagcloud a {
 .widget-twitter-feed .twitter-feed-avatar { margin-left: 44px; }
 
 .widget-twitter-feed .twitter-feed-avatar > li a.twitter-avatar {
-    display: block;
-    position: absolute;
-    left: -44px;
-    text-align: center;
-    top: 2px;
-    width: 32px;
-    height: 32px;
+		display: block;
+		position: absolute;
+		left: -44px;
+		text-align: center;
+		top: 2px;
+		width: 32px;
+		height: 32px;
 }
 
 .twitter-feed-avatar a.twitter-avatar img { border-radius: 50%; }
@@ -13159,29 +13145,29 @@ body:not(.no-transition) #wrapper,
 
 
 @-webkit-keyframes ballrotate {
-  0% {
+	0% {
 	-webkit-transform: rotate(0deg);
 	transform: rotate(0deg); }
 
-  50% {
+	50% {
 	-webkit-transform: rotate(180deg);
 	transform: rotate(180deg); }
 
-  100% {
+	100% {
 	-webkit-transform: rotate(360deg);
 	transform: rotate(360deg); }
 }
 
 @keyframes ballrotate {
-  0% {
+	0% {
 	-webkit-transform: rotate(0deg);
 	transform: rotate(0deg); }
 
-  50% {
+	50% {
 	-webkit-transform: rotate(180deg);
 	transform: rotate(180deg); }
 
-  100% {
+	100% {
 	-webkit-transform: rotate(360deg);
 	transform: rotate(360deg); }
 }
@@ -13221,105 +13207,105 @@ body:not(.no-transition) #wrapper,
 
 
 @-webkit-keyframes ball-zig-deflect {
-  17% {
+	17% {
 	-webkit-transform: translate(-15px, -30px);
 	transform: translate(-15px, -30px); }
 
-  34% {
+	34% {
 	-webkit-transform: translate(15px, -30px);
 	transform: translate(15px, -30px); }
 
-  50% {
+	50% {
 	-webkit-transform: translate(0, 0);
 	transform: translate(0, 0); }
 
-  67% {
+	67% {
 	-webkit-transform: translate(15px, -30px);
 	transform: translate(15px, -30px); }
 
-  84% {
+	84% {
 	-webkit-transform: translate(-15px, -30px);
 	transform: translate(-15px, -30px); }
 
-  100% {
+	100% {
 	-webkit-transform: translate(0, 0);
 	transform: translate(0, 0); }
 }
 
 @keyframes ball-zig-deflect {
-  17% {
+	17% {
 	-webkit-transform: translate(-15px, -30px);
 	transform: translate(-15px, -30px); }
 
-  34% {
+	34% {
 	-webkit-transform: translate(15px, -30px);
 	transform: translate(15px, -30px); }
 
-  50% {
+	50% {
 	-webkit-transform: translate(0, 0);
 	transform: translate(0, 0); }
 
-  67% {
+	67% {
 	-webkit-transform: translate(15px, -30px);
 	transform: translate(15px, -30px); }
 
-  84% {
+	84% {
 	-webkit-transform: translate(-15px, -30px);
 	transform: translate(-15px, -30px); }
 
-  100% {
+	100% {
 	-webkit-transform: translate(0, 0);
 	transform: translate(0, 0); }
 }
 
 @-webkit-keyframes ball-zag-deflect {
-  17% {
+	17% {
 	-webkit-transform: translate(15px, 30px);
 	transform: translate(15px, 30px); }
 
-  34% {
+	34% {
 	-webkit-transform: translate(-15px, 30px);
 	transform: translate(-15px, 30px); }
 
-  50% {
+	50% {
 	-webkit-transform: translate(0, 0);
 	transform: translate(0, 0); }
 
-  67% {
+	67% {
 	-webkit-transform: translate(-15px, 30px);
 	transform: translate(-15px, 30px); }
 
-  84% {
+	84% {
 	-webkit-transform: translate(15px, 30px);
 	transform: translate(15px, 30px); }
 
-  100% {
+	100% {
 	-webkit-transform: translate(0, 0);
 	transform: translate(0, 0); }
 }
 
 @keyframes ball-zag-deflect {
-  17% {
+	17% {
 	-webkit-transform: translate(15px, 30px);
 	transform: translate(15px, 30px); }
 
-  34% {
+	34% {
 	-webkit-transform: translate(-15px, 30px);
 	transform: translate(-15px, 30px); }
 
-  50% {
+	50% {
 	-webkit-transform: translate(0, 0);
 	transform: translate(0, 0); }
 
-  67% {
+	67% {
 	-webkit-transform: translate(-15px, 30px);
 	transform: translate(-15px, 30px); }
 
-  84% {
+	84% {
 	-webkit-transform: translate(15px, 30px);
 	transform: translate(15px, 30px); }
 
-  100% {
+	100% {
 	-webkit-transform: translate(0, 0);
 	transform: translate(0, 0); }
 }
@@ -13359,28 +13345,28 @@ body:not(.no-transition) #wrapper,
 }
 
 @-webkit-keyframes ball-scale-multiple {
-  0% {
+	0% {
 	-webkit-transform: scale(0);
 	transform: scale(0);
 	opacity: 0; }
 
-  5% { opacity: 1; }
+	5% { opacity: 1; }
 
-  100% {
+	100% {
 	-webkit-transform: scale(1);
 	transform: scale(1);
 	opacity: 0; }
 }
 
 @keyframes ball-scale-multiple {
-  0% {
+	0% {
 	-webkit-transform: scale(0);
 	transform: scale(0);
 	opacity: 0; }
 
-  5% { opacity: 1; }
+	5% { opacity: 1; }
 
-  100% {
+	100% {
 	-webkit-transform: scale(1);
 	transform: scale(1);
 	opacity: 0; }
@@ -13431,85 +13417,85 @@ body:not(.no-transition) #wrapper,
 }
 
 @-webkit-keyframes ball-triangle-path-1 {
-  33% {
+	33% {
 	-webkit-transform: translate(25px, -50px);
 	transform: translate(25px, -50px); }
 
-  66% {
+	66% {
 	-webkit-transform: translate(50px, 0px);
 	transform: translate(50px, 0px); }
 
-  100% {
+	100% {
 	-webkit-transform: translate(0px, 0px);
 	transform: translate(0px, 0px); }
 }
 
 @keyframes ball-triangle-path-1 {
-  33% {
+	33% {
 	-webkit-transform: translate(25px, -50px);
 	transform: translate(25px, -50px); }
 
-  66% {
+	66% {
 	-webkit-transform: translate(50px, 0px);
 	transform: translate(50px, 0px); }
 
-  100% {
+	100% {
 	-webkit-transform: translate(0px, 0px);
 	transform: translate(0px, 0px); }
 }
 
 @-webkit-keyframes ball-triangle-path-2 {
-  33% {
+	33% {
 	-webkit-transform: translate(25px, 50px);
 	transform: translate(25px, 50px); }
 
-  66% {
+	66% {
 	-webkit-transform: translate(-25px, 50px);
 	transform: translate(-25px, 50px); }
 
-  100% {
+	100% {
 	-webkit-transform: translate(0px, 0px);
 	transform: translate(0px, 0px); }
 }
 
 @keyframes ball-triangle-path-2 {
-  33% {
+	33% {
 	-webkit-transform: translate(25px, 50px);
 	transform: translate(25px, 50px); }
 
-  66% {
+	66% {
 	-webkit-transform: translate(-25px, 50px);
 	transform: translate(-25px, 50px); }
 
-  100% {
+	100% {
 	-webkit-transform: translate(0px, 0px);
 	transform: translate(0px, 0px); }
 }
 
 @-webkit-keyframes ball-triangle-path-3 {
-  33% {
+	33% {
 	-webkit-transform: translate(-50px, 0px);
 	transform: translate(-50px, 0px); }
 
-  66% {
+	66% {
 	-webkit-transform: translate(-25px, -50px);
 	transform: translate(-25px, -50px); }
 
-  100% {
+	100% {
 	-webkit-transform: translate(0px, 0px);
 	transform: translate(0px, 0px); }
 }
 
 @keyframes ball-triangle-path-3 {
-  33% {
+	33% {
 	-webkit-transform: translate(-50px, 0px);
 	transform: translate(-50px, 0px); }
 
-  66% {
+	66% {
 	-webkit-transform: translate(-25px, -50px);
 	transform: translate(-25px, -50px); }
 
-  100% {
+	100% {
 	-webkit-transform: translate(0px, 0px);
 	transform: translate(0px, 0px); }
 }
@@ -13558,19 +13544,19 @@ body:not(.no-transition) #wrapper,
 
 
 @-webkit-keyframes ball-pulse-sync {
-  33% {
+	33% {
 	-webkit-transform: translateY(10px);
 	transform: translateY(10px);
 	opacity: 0.85;
 	}
 
-  66% {
+	66% {
 	-webkit-transform: translateY(-10px);
 	transform: translateY(-10px);
 	opacity: 0.7;
 	}
 
-  100% {
+	100% {
 	-webkit-transform: translateY(0);
 	transform: translateY(0);
 	opacity: 1;
@@ -13578,19 +13564,19 @@ body:not(.no-transition) #wrapper,
 }
 
 @keyframes ball-pulse-sync {
-  33% {
+	33% {
 	-webkit-transform: translateY(10px);
 	transform: translateY(10px);
 	opacity: 0.85;
 	}
 
-  66% {
+	66% {
 	-webkit-transform: translateY(-10px);
 	transform: translateY(-10px);
 	opacity: 0.7;
 	}
 
-  100% {
+	100% {
 	-webkit-transform: translateY(0);
 	transform: translateY(0);
 	opacity: 1;
@@ -13643,32 +13629,32 @@ body:not(.no-transition) #wrapper,
 
 
 @-webkit-keyframes ball-scale-ripple-multiple {
-  0% {
+	0% {
 	-webkit-transform: scale(0.1);
 			transform: scale(0.1);
 	opacity: 1; }
 
-  70% {
+	70% {
 	-webkit-transform: scale(1);
 			transform: scale(1);
 	opacity: 0.7; }
 
-  100% {
+	100% {
 	opacity: 0.0; }
 }
 
 @keyframes ball-scale-ripple-multiple {
-  0% {
+	0% {
 	-webkit-transform: scale(0.1);
 			transform: scale(0.1);
 	opacity: 1; }
 
-  70% {
+	70% {
 	-webkit-transform: scale(1);
 			transform: scale(1);
 	opacity: 0.7; }
 
-  100% {
+	100% {
 	opacity: 0.0; }
 }
 

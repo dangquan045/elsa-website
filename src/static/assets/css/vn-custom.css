@@ -1,3 +1,17 @@
+/* containers  */
+.navbar {
+	background: white;
+}
+
+.section.achievement-box {
+	padding: 0 !important;
+}
+
+#register {
+	background: #f8bf02;
+}
+
+/* text format  */
 .original-price {
 	color: #d9534f;
 	margin: 0 !important;
@@ -8,36 +22,50 @@
 	margin: 0 !important;
 }
 
-.register-btn {
-	position: relative;
-	display: block;
-	margin: 50px auto;
-	font-size: 1.5em;
-	font-weight: 500;
-	width: 30vw;
-	border: none;
-	padding: 10px;
-	border-radius: 50px;
+.white-text {
 	color: white;
-	background: linear-gradient(to left, #34c3e8, #30c774);
 }
 
 .custom-green {
 	color: #2da55e;
 }
 
-.register-btn:hover {
-	opacity: .75;
-}
-
 .left-align {
 	text-align: left !important;
 }
+
+/* buttons  */
+.register-btn {
+	position: relative;
+	display: block;
+	margin: 10px auto;
+	font-size: 1.5em;
+	font-weight: 500;
+	width: 30vw;
+	border: none;
+	padding: 10px;
+}
+
+.nav-register, .register-btn {
+	color: white !important;
+	background: #ec3031;
+	border-radius: 50px;
+}
+
+.register-btn:hover, .nav-register:hover {
+	opacity: .75;
+}
+
 
 .right-align {
 	text-align: right !important;
 }
 
+/* links  */
+
+.nav li a {
+	color: #026670;
+}
 a.faq-link {
 	color: #22649e !important;
 	font-size: 16px !important;
@@ -49,4 +77,14 @@ a.faq-link:hover {
 
 .collapse {
 	margin-left: 10px !important;
+}
+
+.time, .caption {
+	color: red;
+}
+.block {
+	/* text-align: center; */
+	/* border: 1px solid black; */
+	padding: 10px;
+	display: inline!important;
 }

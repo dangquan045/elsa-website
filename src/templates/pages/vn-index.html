@@ -23,6 +23,7 @@
 	<link rel="stylesheet" href="{% static "assets/css/vn-dark.css" %}">
 	<link rel="stylesheet" href="{% static "assets/css/vn-responsive.css" %}">
 	<link rel="stylesheet" href="{% static "assets/css/media-queries.css" %}">
+	<link rel="stylesheet" href="{% static "assets/flipclock/css/flipclock.css" %}">
 	<link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
 	<!--
 
@@ -35,7 +36,7 @@
 
 	<! Document Title
 	============================================= -->
-	<title>Services | Elsa</title>
+	<title>Elsa</title>
 	<!-- Facebook Pixel Code -->
 	<script>
 	!function(f,b,e,v,n,t,s)
@@ -63,7 +64,7 @@
 	============================================= -->
 	<div id="wrapper" class="clearfix">
 		<div class="top-content" style="background: url({% static "assets/img/backgrounds/background.png" %}">
-		<nav class="navbar navbar-no-bg" role="navigation">
+		<nav class="navbar" role="navigation">
 			<div class="container">
 				<div class="navbar-header">
 					<button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#top-navbar-1">
@@ -81,6 +82,7 @@
 						<li><a href="https://elsaspeak.com/about">GIỚI THIỆU</a></li>
 						<li><a href="https://blog.elsaspeak.com/">BLOG</a></li>
 						<li><a href="https://elsaspeak.com/contact">LIÊN HỆ</a></li>
+						<li><a href="" class="nav-register">ĐĂNG KÝ NGAY</a></li>
 
 						<!-- <li><a class="scroll-link" href="#app-features">Features</a></li> -->
 						<!-- <li><a class="scroll-link" href="#how-it-works">How it works</a></li> -->
@@ -96,7 +98,9 @@
 			<div class="container">
 				<div class="row">
 					<div class="col-sm-12 text wow fadeInUp">
-						<h1 style="color: white !important; text-align: center;">ELSA dạy bạn nói tiếng Anh lưu loát</h1>
+						<h1 style="color: white !important; text-align: center;">Bạn muốn phát âm chuẩn giọng Mỹ?
+							<br><small class="white-text">Hãy học cùng ELSA </small>
+						</h1>
 					</div>
 				</div>
 				<a href="#register"><button class="register-btn">ĐĂNG KÝ NGAY</button></a>
@@ -116,13 +120,14 @@
 			<div class="content-wrap">
 
 				<div class="container clearfix">
-					<h1 style="text-align: center;">Tại sao bạn nên muốn sử dụng Elsa?</h1>
+					<h1 style="text-align: center;">ELSA LÀ GÌ?</h1>
 					<div class="col_one_third">
 						<div class="feature-box fbox-center fbox-outline fbox-effect nobottomborder">
 							<div class="fbox-icon">
 								<a href="#"><i class="fa fa-volume-up"></i></a>
 							</div>
-							<h3>Giọng Mỹ hoàn hảo<span class="subtitle">Nói tiếng Anh như người Mỹ</span></h3>
+							<h3>Phát âm chuẩn giọng Mỹ
+								<span class="subtitle">Được hỗ trợ bởi công nghệ nhận dạng giọng nói độc quyền và tân tiến, ELSA chính là huấn luyện viên phát âm nhân tạo đầu thông minh nhất thế giới nhằm giúp bạn hoàn thiện kĩ năng nói tiếng Anh của mình.</span></h3>
 						</div>
 					</div>
 
@@ -131,7 +136,7 @@
 							<div class="fbox-icon">
 								<a href="#"><i class="fa fa-thumbs-o-up"></i></a>
 							</div>
-							<h3>Nội dung hay<span class="subtitle">Tìm hiểu về các nghề cụ thể</span></h3>
+							<h3>Lộ trình học được cá nhân hóa<span class="subtitle">ELSA dạy bạn phát âm những câu thường gặp, thành ngữ của Mỹ, những đoạn hội thoại hằng ngày trong Tiếng Anh, và thậm chí là những câu bắt chuyện bình dân của người bản địa.  </span></h3>
 						</div>
 					</div>
 
@@ -140,12 +145,12 @@
 							<div class="fbox-icon">
 								<a href="#"><i class="fa fa-pencil-square-o"></i></a>
 							</div>
-							<h3>Chương trình học mở rộng<span class="subtitle">Học cách nói tiếng Anh cho tình huống cần thiết</span></h3>
+							<h3>Kiểm tra đầu vào miễn phí<span class="subtitle">Làm bài kiểm tra để đo lường khả năng Phát  m và Nói tiếng Anh của bạn. ELSA sẽ xác định đâu là điểm yếu nhất trong phát âm của bạn, ví dụ như «schwa» và «dipthong»</span></h3>
 						</div>
 					</div>
 
 					<div class="clear"></div>
-
+<!--
 					<div class="col_one_third nobottommargin">
 						<div class="feature-box fbox-center fbox-outline fbox-effect nobottomborder">
 							<div class="fbox-icon">
@@ -160,7 +165,7 @@
 							<div class="fbox-icon">
 								<a href="#"><i class="fa fa-user"></i></a>
 							</div>
-							<h3>Chương trình học được cá nhân hóa<span class="subtitle">Học theo nhịp độ của riêng bạn với một chương trình cá nhân</span></h3>
+							<h3>Lộ trình học được cá nhân hóa<span class="subtitle">Học theo nhịp độ của riêng bạn với một chương trình cá nhân</span></h3>
 						</div>
 					</div>
 
@@ -173,7 +178,7 @@
 						</div>
 					</div>
 					<br>
-					<br>
+					<br> -->
 
 
 				</div>
@@ -181,6 +186,9 @@
 					<a href="#register">
 						<button class="register-btn fbox-effect">ĐĂNG KÝ NGAY</button>
 					</a>
+
+					<br>
+					<br>
 				</div>
 
 				<!-- Testimonials -->
@@ -205,37 +213,25 @@
 													</div>
 													<div class="testimonial-text">
 																		<p>
-																			<strong>"Amazing technology </strong> <br>Amazing technology recognizes your voice and compares that with the correct way to pronounce anything. This promises to revolutionize the way languages are taught."
+																			<strong>Công nghệ nhận diện </strong> <br>giọng nói người dùng và so sánh trực tiếp với giọng bản xứ. Đây sẽ là một bước tiến lớn so với cách học tiếng Anh truyền thống</strong>
 																				</p>
-																		</div>
-																		<div class="testimonial-text-credit">
+													</div>
+													<div class="testimonial-text-credit">
 																			<a href="#"> <strong><i>Vinh Pham, Google Play Store</i></strong></a>
 													</div>
 												</div>
-												<div role="tabpanel" class="tab-pane fade" id="tab2">
-													<div class="testimonial-image">
-														<img src="{% static "assets/img/testimonials/nhan.jpg" %}" alt="ELSA Testimonial" data-at2x="assets/img/testimonials/nhan.jpg">
-													</div>
-													<div class="testimonial-text">
-																		<p>
-																			"Did not know how bad my English was until Elsa told me. I love that ELSA is fun to improve my skill quickly."
-																				</p>
-																		</div>
-																		<div class="testimonial-text-credit">
-																			<a href="#"><strong><i>Nhan Nguyen, Engineer, Google </i></strong></a>
-																		</div>
-												</div>
+
 												<div role="tabpanel" class="tab-pane fade" id="tab3">
 													<div class="testimonial-image">
 														<img src="{% static "assets/img/testimonials/thinh.jpg" %}" alt="ELSA Testimonial" data-at2x="assets/img/testimonials/thinh.jpg">
 													</div>
 													<div class="testimonial-text">
-																		<p>
-																			<strong>"Lovely, trendy and perfect partner.</strong> <br> This is the first time I use a mobile app that could help me practice English easily and effectively. Thank you, Elsa!"
-																				</p>
-																		</div>
-																		<div class="testimonial-text-credit">
-																			<a href="#"> <strong><i>Bao Thinh, Digital Media Specialist</i></strong></a>
+														<p>
+															<strong>Người bạn đồng hành dễ thương, </strong> <br>thời thượng và hoàn hảo. Đây là lần đầu tiên tôi tin rằng một ứng dụng có thể giúp tôi cải thiện tiếng Anh một cách dễ dàng và hiệu quả như vậy. Cám ơn ELSA"
+																</p>
+													</div>
+													<div class="testimonial-text-credit">
+															<a href="#"> <strong><i>Bao Thinh, Digital Media Specialist</i></strong></a>
 													</div>
 												</div>
 												<div role="tabpanel" class="tab-pane fade" id="tab4">
@@ -243,13 +239,12 @@
 														<img src="{% static "assets/img/testimonials/mai.jpg" %}" alt="ELSA Testimonial" data-at2x="assets/img/testimonials/mai.jpg">
 													</div>
 													<div class="testimonial-text">
-																		<p>
-																			<strong>"I love it! </strong> <br> Elsa is truly a great app. My speaking skill improve day by day after practicing with Elsa!"
-
-																				</p>
-																		</div>
-																		<div class="testimonial-text-credit">
-																			<a href="#"> <strong><i>Mai Nguyen, Brand Manager, P&G</i></strong></a>
+															<p>
+																<strong>Tôi yêu ELSA! </strong> <br>Nó thật sự rất tốt. Khả năng nói tiếng Anh của tôi dần được hoàn thiện mỗi ngày khi dùng ELSA”
+																	</p>
+													</div>
+													<div class="testimonial-text-credit">
+																<a href="#"> <strong><i>Mai Nguyen, Brand Manager, P&G</i></strong></a>
 													</div>
 												</div>
 
@@ -259,9 +254,9 @@
 												<li role="presentation" class="active">
 													<a href="#tab1" aria-controls="tab1" role="tab" data-toggle="tab"></a>
 												</li>
-												<li role="presentation">
+												<!-- <li role="presentation">
 													<a href="#tab2" aria-controls="tab2" role="tab" data-toggle="tab"></a>
-												</li>
+												</li> -->
 												<li role="presentation">
 													<a href="#tab3" aria-controls="tab3" role="tab" data-toggle="tab"></a>
 												</li>
@@ -269,54 +264,84 @@
 													<a href="#tab4" aria-controls="tab4" role="tab" data-toggle="tab"></a>
 												</li>
 											</ul>
+
+											<a href="#register"><button class="register-btn">ĐĂNG KÝ NGAY</button></a>
+											<br>
+											<br>
 										</div>
 									</div>
 							</div>
-					</div> <!-- END Testimonials -->
+					</div>
+				</div> <!-- END Testimonials -->
 
+				<div class="section" style="background: rgba(240, 240, 240, 1);">
+						<h1 style="text-align: center;">BÁO CHÍ NÓI VỀ CHÚNG TÔI</h1>
+						<div class="row" style="padding: 10px;">
+							<div class="col-sm-2 where-you-might-have-seen-us-box wow fadeInDown">
+								 <a target='_blank' rel="nofollow" href="http://mashable.com/2016/06/25/7-cant-miss-apps-bittorrent-now/#hPtbUdWkqmqr">
+									<img src="{% static "assets/img/mention/mashable.png" %}" style="width:75% !important;" alt="Mashable logo" data-at2x="assets/img/mention/mashable.png">
+								 </a>
+							 </div>
+
+							<div class="col-sm-2 where-you-might-have-seen-us-box wow fadeInUp">
+									 <a target="_blank" rel="nofollow" href="http://lifehacker.com/elsa-is-a-pronunciation-coach-for-non-english-speakers-1782308051">
+										 <img src="{% static "assets/img/mention/lifehacker.png" %}" alt="Life Hacker logo" data-at2x="assets/img/mention/lifehacker.png">
+									 </a>
+							</div>
+							<div class="col-sm-2 where-you-might-have-seen-us-box wow fadeInDown">
+									 <a target='_blank' rel="nofollow" href="http://venturebeat.com/2016/06/25/this-app-teaches-people-a-midwestern-accent/">
+									<img src="{% static "assets/img/mention/venturebeat.png" %}" alt="Venture Beat logo" data-at2x="assets/img/mention/venturebeat.png">
+									 </a>
+							</div>
+							<div class="col-sm-2 where-you-might-have-seen-us-box wow fadeInDown">
+										 <a target='_blank' rel="nofollow" href="https://www.yahoo.com/tech/adopt-accent-downloading-app-115541175.html">
+											 <img src="{% static "assets/img/mention/yahoo.png" %}" alt="Yahoo logo" data-at2x="assets/img/mention/yahoo.png">
+										 </a>
+							</div>
+							<div class="col-sm-2 where-you-might-have-seen-us-box wow fadeInDown">
+									<a target='_blank' rel="nofollow" href="http://sxswedu.com/news/2016/elsa-announced-winner-sxswedu-2016-launch-competition">
+										<img src="{% static "assets/img/mention/sxsw.png" %}" alt="SXSW (South by South West) logo" data-at2x="assets/img/mention/sxsw.png">
+									</a>
+							</div>
+							<div class="col-sm-2 where-you-might-have-seen-us-box wow fadeInDown">
+									 <a target='_blank' rel="nofollow" href="http://500.co/">
+									<img src="{% static "assets/img/mention/500-startups.png" %}" alt="500 startups logo" data-at2x="assets/img/mention/500-startups.png">
+									 </a>
+							</div>
+						</div>
+				</div>
 				<div class="section">
-
-					<div class="container clear-bottommargin clearfix">
-
-						<div class="heading-block center">
+						<div class="container clear-bottommargin clearfix">
+					<div class="heading-block center">
 							<h2>Bài học mẫu</h2>
 							<span>Nhận phản hồi tức thì từ công nghệ trí tuệ nhân tạo độc quyền.</span>
 						</div>
+					<div class="row">
 
-						<div class="row">
+						<div class="col-md-4 bottommargin">
+							<img data-animate="fadeInLeftBig" src="{% static "assets/img/devices/about-img.png" %}" alt="iPhone" class="center-block" width="65%;">
+						</div>
 
-							<div class="col-md-4 bottommargin">
-								<img data-animate="fadeInLeftBig" src="{% static "assets/img/devices/about-img.png" %}" alt="iPhone" class="center-block" width="65%;">
-							</div>
-
-							<div class="col-md-4 col-sm-6 topmargin bottommargin">
-
+						<div class="col-md-4 col-sm-6 topmargin bottommargin">
 								<div class="col_full">
-
 									<div class="feature-box fbox-plain fbox-small fbox-dark">
 										<div class="fbox-icon">
 											<a href="#"><i class="icon-line-monitor"></i></a>
 										</div>
 										<h3>Nghe</h3>
-										<p>Nói tiếng anh trong các cuộc đối thoại ngắn.</p>
+										<p>Nói tiếng anh trong các cuộc đối thoại ngắn, và thậm chí là những câu bắt chuyện bình dân của người bản địa.</p>
 									</div>
-
 								</div>
-
 								<div class="col_full">
-
 									<div class="feature-box fbox-plain fbox-small fbox-dark">
 										<div class="fbox-icon">
 											<a href="#"><i class="icon-line-eye"></i></a>
 										</div>
 										<h3>Nói</h3>
-										<p>Chuẩn bị cho cuộc phỏng vấn việc làm của bạn.</p>
+										<p>ELSA chính là huấn luyện viên phát âm nhân tạo đầu thông minh nhất thế giới nhằm giúp bạn hoàn thiện kĩ năng nói tiếng Anh của mình.</p>
 									</div>
-
 								</div>
-
 								<div class="col_full nobottommargin">
-
 									<div class="feature-box fbox-plain fbox-small fbox-dark">
 										<div class="fbox-icon">
 											<a href="#"><i class="icon-line-power"></i></a>
@@ -324,58 +349,49 @@
 										<h3>Trọng âm</h3>
 										<p>Học các cuộc hội thoại hàng ngày</p>
 									</div>
+								</div>
+							</div>
 
+						<div class="col-md-4 col-sm-6 topmargin bottommargin">
+							<div class="col_full">
+
+								<div class="feature-box fbox-plain fbox-small fbox-dark">
+									<div class="fbox-icon">
+										<a href="#"><i class="icon-line-layers"></i></a>
+									</div>
+									<h3>Phát âm</h3>
+									<p>Học từ vựng quan trọng</p>
 								</div>
 
 							</div>
+							<div class="col_full">
 
-							<div class="col-md-4 col-sm-6 topmargin bottommargin">
-
-								<div class="col_full">
-
-									<div class="feature-box fbox-plain fbox-small fbox-dark">
-										<div class="fbox-icon">
-											<a href="#"><i class="icon-line-layers"></i></a>
-										</div>
-										<h3>Phát âm</h3>
-										<p>Học từ vựng quan trọng</p>
+								<div class="feature-box fbox-plain fbox-small fbox-dark">
+									<div class="fbox-icon">
+										<a href="#"><i class="icon-line-star"></i></a>
 									</div>
-
+									<h3>Hội thoại</h3>
+									<p>Khám phá những lỗi phổ biến</p>
 								</div>
-
-								<div class="col_full">
-
-									<div class="feature-box fbox-plain fbox-small fbox-dark">
-										<div class="fbox-icon">
-											<a href="#"><i class="icon-line-star"></i></a>
-										</div>
-										<h3>hội thoại</h3>
-										<p>Khám phá những lỗi phổ biến</p>
-									</div>
-
-								</div>
-
-								<div class="col_full nobottommargin">
-
-									<div class="feature-box fbox-plain fbox-small fbox-dark">
-										<div class="fbox-icon">
-											<a href="#"><i class="icon-line-anchor"></i></a>
-										</div>
-										<h3>Sành điệu</h3>
-										<p>Gây ấn tượng với bạn bè</p>
-									</div>
-
-								</div>
-
 
 							</div>
-						<a href="#register"><button class="register-btn">ĐĂNG KÝ NGAY</button></a>
+							<div class="col_full nobottommargin">
+
+								<div class="feature-box fbox-plain fbox-small fbox-dark">
+									<div class="fbox-icon">
+										<a href="#"><i class="icon-line-anchor"></i></a>
+									</div>
+									<h3>Sành điệu</h3>
+									<p>Gây ấn tượng với bạn bè</p>
+								</div>
+
+							</div>
 						</div>
+						<a href="#register"><button class="register-btn">ĐĂNG KÝ NGAY</button></a>
 
 					</div>
-
 				</div>
-
+				</div>
 
 				<div class="section" style="background: rgba(240, 240, 240, 1);">
 
@@ -421,19 +437,7 @@
 								<div class="pricing-price">
 									<span class="price-unit">&#8363;</span>204k<span class="price-tenure">/mo</span>
 								</div>
-								<!-- <div class="pricing-features">
-									<ul>
-										<li><strong>Full</strong> Access</li>
-										<li><i class="icon-code"></i> Source Files</li>
-										<li><strong>1000</strong> User Accounts</li>
-										<li><strong>2 Years</strong> License</li>
-										<li><i class="icon-star3"></i>
-										<i class="icon-star3"></i>
-										<i class="icon-star3"></i>
-										<i class="icon-star3"></i>
-										<i class="icon-star3"></i></li>
-									</ul>
-								</div> -->
+
 								<div class="pricing-action">
 									<a href="#register" class="btn btn-danger btn-block btn-lg bgcolor border-color">ĐĂNG KÝ NGAY</a>
 								</div>
@@ -495,22 +499,50 @@
 
 				</div>
 
-				<div id="register" class="content-wrap section" >
+				<div class="section achievement-box">
+					<div class="col_half" style="background: url('assets/img/backgrounds/maxresdefault.jpg'); background-size: cover; height: 400px; background-position: center; margin: 0;">
+						<br>
+						<br>
+						<br>
+						<br>
+						<br>
+						<!-- <img src="{% static "assets/img/backgrounds/maxresdefault.jpg" %}" alt="sxsw2016"> -->
+					</div>
+					<div class="col_half col_last" style="padding: 20px;">
+						<h1 class="center">CÁC GIẢI THƯỞNG ELSA</h1>
+						<li>Giải Nhất SXSW EDU 2016</li>
+						<li>3 triệu my kim</li>
+						<li>asdsad</li>
+						<li>asdsd</li>
+						<li>asdd</li>
+						<a href="#register"><button class="register-btn">ĐĂNG KÝ NGAY</button></a>
+					</div>
+
+				</div>
+
+				<div id="register" class="content-wrap section register-container" >
 						<div class="container clearfix">
+							<div class="col_full center" style="width: 100%; display: block; margin: 0 auto;">
+								<img src="{% static "assets/img/elsa-logo-127x43.png" %}" alt="Elsa Logo" class="center">
+
+							</div>
+							<div class="clear"></div>
 							<!-- Google Map
 							============================================= -->
 							<div class="col_half" style="text-align: center;">
-								<div>
-									<img src="{% static "assets/img/elsa-logo-127x43.png" %}" alt="Elsa Logo">
-								</div>
-								<br>
-								<br>
-								<section id="google-map" class="gmap" style="height: 410px;">
-									<h1 class="custom-green">HỌC PHÁT ÂM TIẾNG ANH <br>
-										<small>CHUẨN NHƯ NGƯỜI BẢN XỨ</small>
-									</h1>
+
+									<h2>Bạn có muốn học tiếng Anh dễ dàng và phát âm chuẩn Mỹ?
+										<br>Hãy học cùng ứng dụng ELSA
+									</h2>
+
+									<!-- <ul>
+										<li>Học phát âm với kỹ thuật nhận dạng giọng nói bằng trí thông minh nhân tạo </li>
+										<li>Giúp bạn nói lưu loát và phát âm như người bản xứ</li>
+										<li>Khuyến mãi đặc biệt gói giảm giá trọn đời khi đăng ký tư vấn miễn phí</li>
+									</ul> -->
 
 									<div class="col_full">
+										<h3>100 NGƯỜI ĐẦU TIÊN ĐĂNG KÝ SẼ ĐƯỢC GÓI</h3>
 										<div class="col_half" style="margin-bottom: 0 !important;">
 											<h4 class="right-align">GIẢM GIÁ <br>ĐẶC BIỆT</h4>
 										</div>
@@ -519,121 +551,111 @@
 										</div>
 									</div>
 
-									<!-- <div class="col_full"> -->
-									<h1 class="original-price"><strike>₫9.129tr</strike></h1>
-									<h1 class="custom-green">₫1.825tr</h1>
-										<!-- <div class="col_half price-box">
+									<h1 class="original-price">Từ <strike>₫9.129tr</strike></h1>
+									<h1 class="custom-green">chỉ còn ₫1.825tr</h1>
 
-										</div>
-										<div class="col_half col_last price-box">
-
-										</div> -->
-
-									<!-- </div> -->
-								</section>
 
 							</div><!-- Google Map End -->
+
+
 							<!-- Contact Form
 							============================================= -->
 							<div class="col_half col_last">
 
 								<div style="text-align: center;">
-										<h3>ĐĂNG KÝ NGAY</h3>
-										<h4>THỜI GIAN ƯU ĐÃI CHỈ CÒN 48 TIẾNG</h4>
+										<h3>Nhanh tay ĐĂNG KÝ NGAY</h3>
+										<h4>THỜI GIAN ƯU ĐÃI CHỈ CÒN</h4>
+										<div class="timer">
+											<div id="clock" style="margin:2em;"></div>
+										</div>
 								</div>
 								<div class="contact-widget">
 
 									<div class="contact-form-result"></div>
 
-									<form class="nobottommargin" id="template-contactform"  action="https://formspree.io/your@email.com" method="POST">
+										<form class="nobottommargin" id="template-contactform"  action="https://formspree.io/your@email.com" method="POST">
+											<div class="col_full">
+												<label for="name">Họ và tên <small>*</small></label>
+												<input type="text"  name="name" class="sm-form-control required" />
+											</div>
 
+											<div class="clear"></div>
 
+											<div class="col_full">
+												<label for="phone">Số điện thoại <small>*</small></label>
+												<input type="phone" id="template-contactform-email" name="phone" class="required sm-form-control" />
+											</div>
 
-										<div class="col_full">
-											<label for="name">Họ và tên <small>*</small></label>
-											<input type="text"  name="name" class="sm-form-control required" />
-										</div>
+											<div class="clear"></div>
 
-										<div class="clear"></div>
+											<div class="col_full">
+												<label for="_replyto">Email <small>*</small></label>
+												<input type="text" name="_replyto" value="" class="sm-form-control" />
+											</div>
 
-										<div class="col_full">
-											<label for="phone">Số điện thoại <small>*</small></label>
-											<input type="phone" id="template-contactform-email" name="phone" class="required sm-form-control" />
-										</div>
+											<div class="clear"></div>
 
-										<div class="clear"></div>
+											<div class="col_full">
+												<button name="submit" type="submit" id="submit-button" tabindex="5" value="Submit" class="button button-3d nomargin" style="width: 100%;">ĐĂNG KÝ NGAY</button>
+											</div>
 
-										<div class="col_full">
-											<label for="_replyto">Email <small>*</small></label>
-											<input type="text" name="_replyto" value="" class="sm-form-control" />
-										</div>
-
-										<div class="clear"></div>
-
-										<div class="col_full">
-											<button name="submit" type="submit" id="submit-button" tabindex="5" value="Submit" class="button button-3d nomargin" style="width: 100%;">ĐĂNG KÝ NGAY</button>
-										</div>
-
-									</form>
+										</form>
 								</div>
 
 							</div><!-- Contact Form End -->
 
 
-
 							<div class="clear"></div>
 
-							<!-- Contact Info
-							============================================= -->
-							<div class="row clear-bottommargin">
 
-								<div class="col-md-3 col-sm-6 bottommargin clearfix">
-									<div class="feature-box fbox-center fbox-bg fbox-plain">
-										<div class="fbox-icon">
-											<a href="https://elsaspeak.com"><i class="icon-map-marker2"></i></a>
-										</div>
-										<h3>TRỤ SỞ VIỆT NAM<span class="subtitle">SÀI GÒN</span></h3>
-									</div>
-								</div>
-
-								<div class="col-md-3 col-sm-6 bottommargin clearfix">
-									<div class="feature-box fbox-center fbox-bg fbox-plain">
-										<div class="fbox-icon">
-											<a href="#"><i class="icon-phone3"></i></a>
-										</div>
-										<h3>GỌI ĐIỆN THOẠI<span class="subtitle">2312321312</span></h3>
-									</div>
-								</div>
-
-								<div class="col-md-3 col-sm-6 bottommargin clearfix">
-									<div class="feature-box fbox-center fbox-bg fbox-plain">
-										<div class="fbox-icon">
-											<a href="https://elsaspeak.com/contact"><i class="icon-email"></i></a>
-										</div>
-										<h3>LIÊN LẠC BẰNG <a href="https://elsaspeak.com/contact"><span class="subtitle">EMAIL</span></a></h3>
-									</div>
-								</div>
-
-								<div class="col-md-3 col-sm-6 bottommargin clearfix">
-									<div class="feature-box fbox-center fbox-bg fbox-plain">
-										<div class="fbox-icon">
-											<a href="https://twitter.com/elsa_speak"><i class="icon-twitter2"></i></a>
-										</div>
-										<h3>Follow on Twitter<span class="subtitle">1.1K Followers</span></h3>
-									</div>
-								</div>
-
-							</div><!-- Contact Info End -->
 
 						</div>
-				</div>
-				<!-- <div class="promo promo-dark promo-flat promo-full topmargin footer-stick">
-					<div class="container clearfix">
-						<h3>Call us today at <span>+4084316735</span> or Email us at <span>support@elsaspeak.com</span></h3>
-						<span>Chúng tôi cố gắng cung cấp Khách hàng của chúng tôi với sự hỗ trợ Top Notch</span>
-						<a href="#" class="button button-xlarge button-rounded">Start Browsing</a>
 					</div>
-				</div> -->
+						<div class="section">
+								<!-- Contact Info
+								============================================= -->
+								<div class="row clear-bottommargin">
+
+									<div class="col-md-3 col-sm-6 bottommargin clearfix">
+										<div class="feature-box fbox-center fbox-bg fbox-plain">
+											<div class="fbox-icon">
+												<a href="https://elsaspeak.com"><i class="icon-map-marker2"></i></a>
+											</div>
+											<h3>TRỤ SỞ VIỆT NAM<span class="subtitle">SÀI GÒN</span></h3>
+										</div>
+									</div>
+
+									<div class="col-md-3 col-sm-6 bottommargin clearfix">
+										<div class="feature-box fbox-center fbox-bg fbox-plain">
+											<div class="fbox-icon">
+												<a href="tel:+84 982 786 546"><i class="icon-phone3"></i></a>
+											</div>
+											<h3>GỌI ĐIỆN THOẠI<span class="subtitle"> (+84) 982 786 546</span></h3>
+										</div>
+									</div>
+
+									<div class="col-md-3 col-sm-6 bottommargin clearfix">
+										<div class="feature-box fbox-center fbox-bg fbox-plain">
+											<div class="fbox-icon">
+												<a href="mailto:partner@elsanow.io"><i class="icon-email"></i></a>
+											</div>
+											<h3>LIÊN LẠC BẰNG <a href="https://elsaspeak.com/contact"><span class="subtitle">EMAIL</span></a></h3>
+										</div>
+									</div>
+
+									<div class="col-md-3 col-sm-6 bottommargin clearfix">
+										<div class="feature-box fbox-center fbox-bg fbox-plain">
+											<div class="fbox-icon">
+												<a href="https://twitter.com/elsa_speak"><i class="icon-twitter2"></i></a>
+											</div>
+											<h3>Follow on Twitter<span class="subtitle">1.1K Followers</span></h3>
+										</div>
+									</div>
+
+								</div><!-- Contact Info End -->
+
+				</div>
+
 
 			</div>
 
@@ -955,6 +977,7 @@
 						<i class="fa fa-envelope"></i> support@elsaspeak.com <span class="middot">&middot;</span> <i class="fa fa-phone"></i> +14084316735 <span class="middot">&middot;</span>
 					</div>
 
+
 				</div>
 
 			</div><!-- #copyrights end -->
@@ -976,6 +999,10 @@
 	<script src={% static "assets/js/jquery.magnific-popup.min.js" %}></script>
 	<script src={% static "assets/js/vn-plugins.js" %}></script>
 	<script src={% static "assets/js/vn-functions.js" %}></script>
+	<script src={% static "assets/flipclock/js/compiled/flipclock.js" %}></script>
+
+
+
 	<!-- <script src={% static "assets/js/scripts.js" %}></script> -->
 
 	<!-- <script type="text/javascript" src="js/jquery.js"></script> -->
@@ -985,8 +1012,49 @@
 	============================================= -->
 	<!-- <script type="text/javascript" src="js/functions.js"></script> -->
 
+	<script src="https://www.gstatic.com/firebasejs/4.13.0/firebase.js"></script>
+	<script src="https://www.gstatic.com/firebasejs/4.13.0/firebase-app.js"></script>
+	<!-- <script src="https://www.gstatic.com/firebasejs/4.13.0/firebase-auth.js"></script> -->
+	<script src="https://www.gstatic.com/firebasejs/4.13.0/firebase-database.js"></script>
 	<script type="text/javascript">
+		var clock;
 
+		$(document).ready(function() {
+
+			var date = new Date('2018-05-21 05:02:12 pm');
+
+
+			// Instantiate a coutdown FlipClock
+			clock = $("#clock").FlipClock(date, {
+				clockFace: 'DailyCounterClock',
+				countdown: true
+			});
+		});
+	</script>
+	<script>
+	// Initialize Firebase
+	var config = {
+		apiKey: "AIzaSyDtQeTQDaQyVwsoHLJ5G03rdqOUJ3LkKB8",
+		authDomain: "contact-submissions-5549d.firebaseapp.com",
+		databaseURL: "https://contact-submissions-5549d.firebaseio.com",
+		projectId: "contact-submissions-5549d",
+		storageBucket: "contact-submissions-5549d.appspot.com",
+		messagingSenderId: "926095256793"
+	};
+	firebase.initializeApp(config);
+
+	console.log("vien is awesome");
+	function writeUserData(full_name, email, phone_number) {
+	firebase.database().ref('/' + full_name).set({
+		email: email,
+		phone_number
+	});
+
+
+	var database = firebase.database();
+
+	console.log(database);
+	}
 	</script>
 
 </body>
