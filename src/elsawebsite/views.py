@@ -910,6 +910,13 @@ class GoogleVerify(View):
 
 #END STATIC PAGES
 
+
+class Payment(View):
+	def get(self, request):
+		name = request.GET.get('name');
+		email = request.GET.get('email');
+		return render(request, 'pages/payment.html', {'name': name, 'email': email})
+		
 class PayPal(View):
 	#stopped at testing requests.post 11/30/2017 2:00AM
 	#currently not getting the right response from PayPal

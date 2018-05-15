@@ -39,6 +39,7 @@ urlpatterns = [
 	url(r"^unsubscribe$", views.unsubscribe, name="unsubscribe"),
 	url(r"^dashboard$", views.Dashboard.as_view(), name="dashboard"),
 	url(r"^paypal$", views.PayPal.as_view(), name="paypal"),
+	url(r"^payment$", views.Payment.as_view(), name="payment"),
 	# url(r"^elsasupersale$", views.SuperSale.as_view(), name="elsasupersale"),
 	# url(r"^elsasupersale-vn$", views.SuperSaleVN.as_view(), name="elsasupersale-vn"),
 
