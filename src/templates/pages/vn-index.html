@@ -11,6 +11,7 @@
 	============================================= -->
 	<!-- CSS -->
 	<link href="http://fonts.googleapis.com/css?family=Lato:300,400,400italic,600,700|Raleway:300,400,500,600,700|Crete+Round:400italic" rel="stylesheet" type="text/css" />
+	<link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro" rel="stylesheet">s
 	<link rel="stylesheet" href="{% static "assets/bootstrap/css/bootstrap.min.css" %}">
 	<link rel="stylesheet" href="{% static "assets/typicons/typicons.min.css" %}">
 	<link rel="stylesheet" href="{% static "assets/css/animate.css" %}">
@@ -19,12 +20,14 @@
 	<link rel="stylesheet" href="{% static "assets/css/vn-style.css" %}">
 	<link rel="stylesheet" href="{% static "assets/css/vn-custom.css" %}">
 	<link rel="stylesheet" href="{% static "assets/css/font-icons.css" %}">
+	<link rel="stylesheet" href="{% static "assets/typicons/typicons.min.css" %}">
 	<!-- <link rel="stylesheet" href="{% static "assets/css/style.css" %}"> -->
 	<link rel="stylesheet" href="{% static "assets/css/vn-dark.css" %}">
 	<link rel="stylesheet" href="{% static "assets/css/vn-responsive.css" %}">
 	<link rel="stylesheet" href="{% static "assets/css/media-queries.css" %}">
 	<link rel="stylesheet" href="{% static "assets/flipclock/css/flipclock.css" %}">
 	<link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.css">
 	<!--
 
 
@@ -64,63 +67,118 @@
 	============================================= -->
 	<div id="wrapper" class="clearfix">
 		<div class="top-content" style="background: url({% static "assets/img/backgrounds/background.png" %}">
-		<nav class="navbar" role="navigation">
-			<div class="container">
-				<div class="navbar-header">
-					<button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#top-navbar-1">
-						<span class="sr-only">Toggle navigation</span>
-						<span class="icon-bar"></span>
-						<span class="icon-bar"></span>
-						<span class="icon-bar"></span>
-					</button>
-					<a class="navbar-brand" style="background: url({% static "assets/img/elsa-logo-127x43.png" %}) left center no-repeat;" alt="Elsa Speak Logo" href="home"></a>
-				</div>
-				<!-- Collect the nav links, forms, and other content for toggling -->
-				<div class="collapse navbar-collapse" id="top-navbar-1">
-					<ul class="nav navbar-nav navbar-right">
-						<li><a rel="nofollow" href="https://www.elsaspeak.com/home">NHÀ</a></li>
-						<li><a href="https://elsaspeak.com/about">GIỚI THIỆU</a></li>
-						<li><a href="https://blog.elsaspeak.com/">BLOG</a></li>
-						<li><a href="https://elsaspeak.com/contact">LIÊN HỆ</a></li>
-						<li><a href="" class="nav-register">ĐĂNG KÝ NGAY</a></li>
+			<nav class="navbar" role="navigation">
+				<div class="container">
+					<div class="navbar-header">
+						<button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#top-navbar-1">
+							<span class="sr-only">Toggle navigation</span>
+							<span class="icon-bar"></span>
+							<span class="icon-bar"></span>
+							<span class="icon-bar"></span>
+						</button>
+						<a href="/vn" class="navbar-brand" style="background: url({% static "assets/img/elsa-logo-127x43.png" %}) left center no-repeat;" alt="Elsa Speak Logo" href="home"></a>
+					</div>
+					<!-- Collect the nav links, forms, and other content for toggling -->
+					<div class="collapse navbar-collapse" id="top-navbar-1">
+						<ul class="nav navbar-nav navbar-right">
+							<li><a rel="nofollow" href="https://www.elsaspeak.com/vn">NHÀ</a></li>
+							<li><a href="#app-features">GIỚI THIỆU</a></li>
+							<li><a href="https://blog.elsaspeak.com/">BLOG</a></li>
+							<li><a href="#register">LIÊN HỆ</a></li>
+							<li><a href="#register" class="nav-register">ĐĂNG KÝ NGAY</a></li>
 
-						<!-- <li><a class="scroll-link" href="#app-features">Features</a></li> -->
-						<!-- <li><a class="scroll-link" href="#how-it-works">How it works</a></li> -->
-					</ul>
-				</div>
-			</div>
-		</nav>
-
-
-		<!-- Content
-		============================================= -->
-		<div class="inner-bg" >
-			<div class="container">
-				<div class="row">
-					<div class="col-sm-12 text wow fadeInUp">
-						<h1 style="color: white !important; text-align: center;">Bạn muốn phát âm chuẩn giọng Mỹ?
-							<br><small class="white-text">Hãy học cùng ELSA </small>
-						</h1>
+							<!-- <li><a class="scroll-link" href="#app-features">Features</a></li> -->
+							<!-- <li><a class="scroll-link" href="#how-it-works">How it works</a></li> -->
+						</ul>
 					</div>
 				</div>
-				<a href="#register"><button class="register-btn">ĐĂNG KÝ NGAY</button></a>
+			</nav>
 
+
+			<!-- Content
+			============================================= -->
+			<div class="inner-bg" >
+				<div class="container">
+					<div class="row">
+						<div class="col-sm-12 text wow fadeInUp">
+							<h1 style="color: white !important; text-align: center;">Bạn muốn phát âm chuẩn giọng Mỹ?
+								<br><small class="white-text">Hãy học cùng ELSA </small>
+							</h1>
+						</div>
+					</div>
+					<a href="#register"><button class="register-btn">ĐĂNG KÝ NGAY</button></a>
+
+				</div>
+				<div class="top-phone-demo">
+					<img src="{% static "assets/img/devices/phone-demo.png" %}" alt="Iphones showing Elsa Speak Demos" width="50%;">
+				</div>
 			</div>
-			<div class="top-phone-demo">
-				<img src="{% static "assets/img/devices/phone-demo.png" %}" alt="Iphones showing Elsa Speak Demos" width="50%;">
-			</div>
-		</div>
 
 		</div>
 
 		<!-- elsa home page  -->
 
 		<section id="content">
+				<a name="app-features"></a>
+				<div class="section features">
+					<div class="container">
+						<div class="row">
+							<div class="col-sm-12 app-features section-description wow fadeIn">
+								<h2>ELSA LÀ GÌ?</h2>
+								<div class="divider-1 wow fadeInUp"><span></span></div>
+								<p>
+									Ứng dụng dạy Phát âm tiếng Anh cho người Việt, với công nghệ nhận dạng giọng nói bằng trí thông minh nhân tạo
+								</p>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-sm-4 app-features-wrapper wow fadeInUp">
+								<div class="app-features-box">
+									<div class="app-features-box-icon">
+										<span aria-hidden="true" class="typcn typcn-input-checked"></span>
+									</div>
+									<h3>Phát âm chuẩn giọng Mỹ</h3>
+									<p class="readmore">Được hỗ trợ bởi công nghệ nhận dạng giọng nói độc quyền và tân tiến, ELSA chính là huấn luyện viên phát âm nhân tạo đầu thông minh nhất thế giới nhằm giúp bạn hoàn thiện kĩ năng nói tiếng Anh của mình. </p>
+								</div>
+								<div class="app-features-box">
+									<div class="app-features-box-icon">
+										<span aria-hidden="true" class="typcn typcn-book"></span>
+									</div>
+									<h3>Từ điển Online miễn phí</h3>
+									<p class="readmore">Từ điển online miễn phí dành riêng cho Phát  m. Bạn chỉ cần nhập bất kì từ nào bạn cần tra và bắt đầu đọc theo hướng dẫn của ELSA.</p>
+								</div>
+							</div>
 
-			<div class="content-wrap">
+							<div class="col-sm-4 app-features-image wow fadeInDown">
+								<img src="{% static "assets/img/devices/feature-img.png" %}" data-no-retina alt="Iphone showing ELSA modules" width="75%;">
+							</div>
+							<div class="col-sm-4 app-features-wrapper wow fadeInUp">
+								<div class="app-features-box">
+									<div class="app-features-box-icon">
+										<span aria-hidden="true" class="typcn typcn-media-play-outline"></span>
+									</div>
+									<h3>Lộ trình học được cá nhân hóa</h3>
+									<p class="readmore">ELSA dạy bạn phát âm những câu thường gặp, thành ngữ của Mỹ, những đoạn hội thoại hằng ngày trong Tiếng Anh, và thậm chí là những câu bắt chuyện bình dân của người bản địa. </p>
+								</div>
+								<div class="app-features-box">
+									<div class="app-features-box-icon">
+										<span aria-hidden="true" class="typcn typcn-th-menu-outline"></span>
+									</div>
+									<h3>Kiểm tra đầu vào miễn phí</h3>
+									<p class="readmore">Làm bài kiểm tra để đo lường khả năng Phát  m và Nói tiếng Anh của bạn. ELSA sẽ xác định đâu là điểm yếu nhất trong phát âm của bạn, ví dụ như «schwa» và «dipthong»</p>
+								</div>
+							</div>
+						</div>
+					</div>
+					<br>
+					<a href="#register">
+						<button class="register-btn fbox-effect">ĐĂNG KÝ NGAY</button>
+					</a>
+				</div>
 
-				<div class="container clearfix">
-					<h1 style="text-align: center;">ELSA LÀ GÌ?</h1>
+				<!-- USP -->
+				<!-- <div class="container clearfix">
+					<h1 style="text-align: center;">USP</h1>
 					<div class="col_one_third">
 						<div class="feature-box fbox-center fbox-outline fbox-effect nobottomborder">
 							<div class="fbox-icon">
@@ -150,46 +208,15 @@
 					</div>
 
 					<div class="clear"></div>
-<!--
-					<div class="col_one_third nobottommargin">
-						<div class="feature-box fbox-center fbox-outline fbox-effect nobottomborder">
-							<div class="fbox-icon">
-								<a href="#"><i class="fa fa-black-tie"></i></a>
-							</div>
-							<h3>Chuyên gia ngành<span class="subtitle">Nhà văn viết chương trình hay nhất trong ngành</span></h3>
-						</div>
-					</div>
-
-					<div class="col_one_third nobottommargin">
-						<div class="feature-box fbox-center fbox-outline fbox-effect nobottomborder">
-							<div class="fbox-icon">
-								<a href="#"><i class="fa fa-user"></i></a>
-							</div>
-							<h3>Lộ trình học được cá nhân hóa<span class="subtitle">Học theo nhịp độ của riêng bạn với một chương trình cá nhân</span></h3>
-						</div>
-					</div>
-
-					<div class="col_one_third nobottommargin col_last">
-						<div class="feature-box fbox-center fbox-outline fbox-effect nobottomborder">
-							<div class="fbox-icon">
-								<a href="#"><i class="fa fa-clock-o"></i></a>
-							</div>
-							<h3>Chỉ năm phút một ngày<span class="subtitle">Cải thiện tiếng anh của bạn chỉ với năm phút thực hành một ngà</span></h3>
-						</div>
-					</div>
-					<br>
-					<br> -->
-
-
 				</div>
 				<div>
 					<a href="#register">
 						<button class="register-btn fbox-effect">ĐĂNG KÝ NGAY</button>
 					</a>
+					<br>
+					<br>
+				</div> -->
 
-					<br>
-					<br>
-				</div>
 
 				<!-- Testimonials -->
 				<a name="testimonials"></a>
@@ -274,6 +301,292 @@
 					</div>
 				</div> <!-- END Testimonials -->
 
+				<!-- Team -->
+				<a name="team"></a>
+				<div class="about-us-container section-container">
+					<div class="container">
+						<div class="row">
+							<div class="col-sm-12 about-us section-description wow fadeIn">
+								<h2>ĐỘI NGŨ CHUYÊN GIA QUỐC TẾ</h2>
+							</div>
+						</div> <!-- END div.row -->
+
+						<!-- C suites -->
+						<div class="row">
+							<div class="col-sm-3 about-us-box wow fadeInUp">
+									<div class="about-us-photo">
+										<img src="{% static "assets/img/about/vu.png" %}" alt="Vu Van CEO" data-at2x="assets/img/about/vu.png">
+										<div class="job-title">CO-FOUNDER/CEO</div>
+									</div>
+								<h3>Vu Van</h3>
+								<p>
+									MBA & M.Ed @ Stanford <br>
+									Đồng sáng lập công ty sản xuất phần mềm thuê ngoài
+									<br>
+									8 năm kinh nghiệm trong tổ chức quốc tế <br>
+									Quản lý Giao Thiệp, Booz & Co
+								</p>
+							</div>
+							<div class="col-sm-3 about-us-box wow fadeInUp">
+								<div class="about-us-photo">
+									<img src="{% static "assets/img/about/xavier.png" %}" alt="Xavier Anguera CTO" data-at2x="assets/img/about/xavier.png">
+									<div class="job-title">Co-founder/CTO</div>
+								</div>
+								<h3>Xavier Anguera</h3>
+								<p class="team-description">
+									Tiến sĩ  Speech Processing, 15 năm kinh nghiệm/100+ luận án<br>
+									Từng  là Senior Speech Scientist tại Telefonica research
+								</p>
+							</div>
+							<div class="col-sm-3 about-us-box wow fadeInUp">
+								<div class="about-us-photo">
+									<img src="{% static "assets/img/about/tia.png" %}" alt="Tia Product Manager" data-at2x="assets/img/about/tia.png">
+									<div class="job-title">P.M</div>
+								</div>
+								<h3>Tia Gao</h3>
+								<p class="team-description">
+									MS Electrical Engineering @ Stanford. <br>
+									30+ kinh nghiệm  engineering publications. Từng là Google PM.
+									<br>
+									YCombinator alum. Blogs về văn hóa quốc tế và startups.
+								</p>
+							</div>
+							<div class="col-sm-3 about-us-box wow fadeInUp">
+									<div class="about-us-photo">
+									<img src="{% static "assets/img/about/ganna.png" %}" alt="Ganna Speech Scientist" data-at2x="assets/img/about/ganna.png">
+									<div class="job-title">Speech Scientist</div>
+									</div>
+								<h3>Ganna Raboshchuk</h3>
+								<p>
+									Tiến sĩ PhD in Audio Processing <br>
+									Đam mê việc ứng dụng con người vào machine learning <br>
+									Thích đọc sách và tập yoga
+								</p>
+							</div>
+						</div> <!-- END 1st row -->
+
+						<!-- Engineers  -->
+						<div class="row">
+
+							<div class="col-sm-3 about-us-box wow fadeInUp">
+								<div class="about-us-photo">
+									<img src="{% static "assets/img/about/joao.png" %}" alt="Joao Nuno Babtista Full-Stack Ninja" data-at2x="assets/img/about/joao.png">
+									<div class="job-title">Full-stack</div>
+								</div>
+								<h3>Jo&atilde;o Nuno</h3>
+								<p>
+									Applied Statistics / University of Lisbon<br>
+									Đồng sáng tạo công cụ the Frappe Recommendation được dùng bởi Mozilla
+									<br>
+									Khả năng nhịn thở trong 2 phút
+								</p>
+							</div>
+							<div class="col-sm-3 about-us-box wow fadeInUp">
+								<div class="about-us-photo">
+									<img src="{% static "assets/img/about/nabil.png" %}" alt="Nabil Shabab Android" data-at2x="assets/img/about/nabil.png">
+									<div class="job-title">Android</div>
+								</div>
+								<h3>Nabil Shabab</h3>
+								<p>
+									BE Information Technology at Cochin University<br>
+									7 năm kinh nghiệm phát triển phần mềm Android <br>
+									Thích giúp đỡ người khác, là thành viên của tổ chức từ thiện<br>
+								</p>
+							</div>
+							<div class="col-sm-3 about-us-box wow fadeInUp">
+								<div class="about-us-photo">
+									<img src="{% static "assets/img/about/miguel-01.png" %}" alt="Miguel Gomes iOS Ninja" data-at2x="assets/img/about/miguel-01.png">
+									<div class="job-title">iOS</div>
+								</div>
+								<h3>Miguel Gomes</h3>
+								<p>
+									Computer Engineering at Instituto Superior Técnico<br>
+									Mobile developer có kinh nghiệm về UX<br>
+									Có 2 sở thích là nhảy và đua xe
+								</p>
+							</div>
+							<div class="col-sm-3 about-us-box wow fadeInUp">
+								<div class="about-us-photo">
+									<img src="{% static "assets/img/about/bruno.png" %}" alt="Bruno Morgado iOS" data-at2x="assets/img/about/bruno.png">
+									<div class="job-title">iOS</div>
+								</div>
+								<h3>Bruno Morgado</h3>
+								<p class="team-description">
+									MSc Comp Sci @ Birkbeck, University of London<br>
+									Nhà phát triển phần mềm chuyên về AI<br>
+									Từng sống ở 6 thành phố, 4 quốc gia trong vòng 7 năm
+								</p>
+							</div>
+						</div> <!-- End 2nd row -->
+						<!-- Advisors  -->
+						<div class="row">
+							<div class="col-sm-6 about-us-box wow fadeInUp">
+								<div class="about-us-photo">
+									<img src="{% static "assets/img/about/povey.png" %}" alt="Dan Povey picture" data-at2x="assets/img/about/povey.png">
+									<div class="job-title">Technical Advisor</div>
+								</div>
+								<h3>Daniel Povey</h3>
+								<p>
+									Chuyên gia Speech recognition hàng đầu thế giới<br>
+									Tiến sĩ Speech Recognition (Cambridge)<br>
+									Giáo sư tại Johns Hopkins University<br>
+									Sáng tạo ra KALDI
+								</p>
+							</div>
+							<div class="col-sm-6 about-us-box wow fadeInUp">
+								<div class="about-us-photo">
+									<img src="{% static "assets/img/about/meierpaul.png" %}" alt="Paul Meyer picture" data-at2x="assets/img/about/meierpaul.png">
+									<div class="job-title">Speech Advisor</div>
+								</div>
+								<h3>Paul Meier</h3>
+								<p>
+									Huấn luyện viên tầm cỡ về accent reduction
+									<br>
+									35+ năm kinh nghiệm giảng day,
+									and Hollywood stars
+									<br>
+									Nhà sáng lập của International Dialects of English Archive
+								</p>
+							</div>
+						 </div> <!-- END  3rd row -->
+
+					</div> <!-- End container -->
+				</div> <!-- END ABOUT US CONTAINER -->
+
+				<!-- sample lesson  -->
+				<a name="sample-lesson"></a>
+				<div class="section sample-lesson">
+					<div class="heading-block center">
+						<h2>USP</h2>
+						<!-- <span>TRỞ THÀNH CAO THỦ GIAO TIẾP TIẾNG ANH KHI HỌC CÙNG ELSA</span> -->
+					</div>
+					<div class="row">
+						<div class="col-md-4 bottommargin">
+							<img data-animate="fadeInLeftBig" src="{% static "assets/img/devices/about-img.png" %}" alt="iPhone" class="center-block" width="65%;">
+						</div>
+						<div class="col-md-8 col-sm-12 topmargin bottommargin">
+								<div class="col_full">
+									<div class="feature-box fbox-plain fbox-small fbox-dark">
+										<div class="fbox-icon">
+											<a href="#"><i class="icon-line-monitor"></i></a>
+										</div>
+										<h3>Ứng dụng ELSA dạy phát âm bằng trí thông minh nhân tạo</h3>
+										<p>Chương trình chuẩn quốc tế cho từng cá nhân ELSA so sánh cách bạn phát âm với
+											giọng bản xứ nhằm phân tích lỗi sai và hướng dẫn bạn cách uốn lưỡi để phát âm chuẩn xác hơn </p>
+									</div>
+								</div>
+								<div class="col_full">
+									<div class="feature-box fbox-plain fbox-small fbox-dark">
+										<div class="fbox-icon">
+											<a href="#"><i class="icon-line-eye"></i></a>
+										</div>
+										<h3>Lộ trình học tùy biến</h3>
+										<p>ELSA sẽ thiết kế một lộ trình riêng tùy theo cấp độ và tiến độ của bạn.</p>
+									</div>
+								</div>
+								<div class="col_full nobottommargin">
+									<div class="feature-box fbox-plain fbox-small fbox-dark">
+										<div class="fbox-icon">
+											<a href="#"><i class="icon-line-power"></i></a>
+										</div>
+										<h3>Tiến bộ từng ngày qua hệ thống chấm điểm thông minh</h3>
+										<p>Theo dõi mức độ cải thiện phát âm của mình từng ngày, từng tuần và theo từng bài. Bạn có thể thấy được rõ ràng sự tiến bộ của mình qua từng giai đoạn khi sử dụng ứng dụng.</p>
+									</div>
+								</div>
+							</div>
+
+						<a href="#register"><button class="register-btn">ĐĂNG KÝ NGAY</button></a>
+
+					</div>
+				</div>
+
+				<a name="call-to-action"></a>
+				<div class="section call-to-action">
+					<div class="container">
+						<div class="row">
+							<div class="col-sm-12 app-features section-description wow fadeIn">
+								<h2>Còn chần chờ gì nữa mà không đăng ký ngay</h2>
+								<div class="divider-1 wow fadeInUp"><span></span></div>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-sm-4 app-features-wrapper wow fadeInUp">
+								<div class="app-features-box">
+									<div class="app-features-box-icon">
+										<span aria-hidden="true" class="typcn typcn-input-checked"></span>
+									</div>
+									<h3>Bài kiểm tra phát âm đầu vào</h3>
+								</div>
+								<div class="app-features-box">
+									<div class="app-features-box-icon">
+										<span aria-hidden="true" class="typcn typcn-flag"></span>
+									</div>
+									<h3>12 cấp độ chuẩn quốc tế</h3>
+								</div>
+								<div class="app-features-box">
+									<div class="app-features-box-icon">
+										<span aria-hidden="true" class="typcn typcn-pen"></span>
+									</div>
+									<h3>21 chủ đề thường gặp trong giao tiếp Tiếng Anh</h3>
+								</div>
+							</div>
+
+							<div class="col-sm-4 app-features-image wow fadeInDown">
+								<img src="{% static "assets/img/devices/about-img.png" %}" data-no-retina alt="Iphone showing ELSA modules" width="75%;">
+							</div>
+							<div class="col-sm-4 app-features-wrapper wow fadeInUp">
+								<div class="app-features-box">
+										<div class="app-features-box-icon">
+											<span aria-hidden="true" class="typcn typcn-volume"></span>
+										</div>
+									<h3>800 bài học phát âm</h3>
+								</div>
+								<div class="app-features-box">
+										<div class="app-features-box-icon">
+											<span aria-hidden="true" class="typcn typcn-book"></span>
+										</div>
+									<h3>Kho từ điển tiếng Anh phát âm chuyên dụng </h3>
+								</div>
+								<div class="app-features-box">
+										<div class="app-features-box-icon">
+											<span aria-hidden="true" class="typcn typcn-pencil"></span>
+										</div>
+									<h3>Nội dung mới</h3>
+								</div>
+							</div>
+						</div>
+					</div>
+					<br>
+					<a href="#register">
+						<button class="register-btn fbox-effect">ĐĂNG KÝ NGAY</button>
+					</a>
+				</div>
+
+				<!-- achievements  -->
+				<a name="achievements"></a>
+				<div class="section achievement-box">
+					<!-- <div class="col_half" style="background: url('/static/assets/img/backgrounds/maxresdefault.jpg'); background-size: cover; height: 500px; background-position: center; margin: 0;">
+						<img src="{% static "assets/img/backgrounds/maxresdefault.jpg" %}" alt="sxsw2016">
+					</div> -->
+					<h1 class="center">THAM GIA CỘNG ĐỒNG 3 TRIỆU NGƯỜI HỌC ELSA TOÀN CẦU</h1>
+					<div class="row" style="padding: 20px;">
+						<div class="col-sm-4">
+							<h6>Hơn 3 triệu người dùng trên toàn thế giới</h6>
+						</div>
+						<div class="col-sm-4">
+							<h6>Giải Nhất Cuộc Thi Giành Cho Các Startup Giáo Dục Uy Tín Tại Mỹ (SXSWedu)</h6>
+						</div>
+						<div class="col-sm-4">
+							<h6>Chương trình học được chuẩn hóa quốc tế. Áp dụng cho một số chương trình học ngoại ngữ bổ sung MBA tại Mỹ.</h6>
+						</div>
+
+						<a href="#register"><button class="register-btn">ĐĂNG KÝ NGAY</button></a>
+					</div>
+
+				</div>
+
+				<!-- news -->
+				<a name="news"></a>
 				<div class="section" style="background: rgba(240, 240, 240, 1);">
 						<h1 style="text-align: center;">BÁO CHÍ NÓI VỀ CHÚNG TÔI</h1>
 						<div class="row" style="padding: 10px;">
@@ -282,7 +595,6 @@
 									<img src="{% static "assets/img/mention/mashable.png" %}" style="width:75% !important;" alt="Mashable logo" data-at2x="assets/img/mention/mashable.png">
 								 </a>
 							 </div>
-
 							<div class="col-sm-2 where-you-might-have-seen-us-box wow fadeInUp">
 									 <a target="_blank" rel="nofollow" href="http://lifehacker.com/elsa-is-a-pronunciation-coach-for-non-english-speakers-1782308051">
 										 <img src="{% static "assets/img/mention/lifehacker.png" %}" alt="Life Hacker logo" data-at2x="assets/img/mention/lifehacker.png">
@@ -309,221 +621,11 @@
 									 </a>
 							</div>
 						</div>
-				</div>
-				<div class="section">
-						<div class="container clear-bottommargin clearfix">
-					<div class="heading-block center">
-							<h2>Bài học mẫu</h2>
-							<span>Nhận phản hồi tức thì từ công nghệ trí tuệ nhân tạo độc quyền.</span>
-						</div>
-					<div class="row">
-
-						<div class="col-md-4 bottommargin">
-							<img data-animate="fadeInLeftBig" src="{% static "assets/img/devices/about-img.png" %}" alt="iPhone" class="center-block" width="65%;">
-						</div>
-
-						<div class="col-md-4 col-sm-6 topmargin bottommargin">
-								<div class="col_full">
-									<div class="feature-box fbox-plain fbox-small fbox-dark">
-										<div class="fbox-icon">
-											<a href="#"><i class="icon-line-monitor"></i></a>
-										</div>
-										<h3>Nghe</h3>
-										<p>Nói tiếng anh trong các cuộc đối thoại ngắn, và thậm chí là những câu bắt chuyện bình dân của người bản địa.</p>
-									</div>
-								</div>
-								<div class="col_full">
-									<div class="feature-box fbox-plain fbox-small fbox-dark">
-										<div class="fbox-icon">
-											<a href="#"><i class="icon-line-eye"></i></a>
-										</div>
-										<h3>Nói</h3>
-										<p>ELSA chính là huấn luyện viên phát âm nhân tạo đầu thông minh nhất thế giới nhằm giúp bạn hoàn thiện kĩ năng nói tiếng Anh của mình.</p>
-									</div>
-								</div>
-								<div class="col_full nobottommargin">
-									<div class="feature-box fbox-plain fbox-small fbox-dark">
-										<div class="fbox-icon">
-											<a href="#"><i class="icon-line-power"></i></a>
-										</div>
-										<h3>Trọng âm</h3>
-										<p>Học các cuộc hội thoại hàng ngày</p>
-									</div>
-								</div>
-							</div>
-
-						<div class="col-md-4 col-sm-6 topmargin bottommargin">
-							<div class="col_full">
-
-								<div class="feature-box fbox-plain fbox-small fbox-dark">
-									<div class="fbox-icon">
-										<a href="#"><i class="icon-line-layers"></i></a>
-									</div>
-									<h3>Phát âm</h3>
-									<p>Học từ vựng quan trọng</p>
-								</div>
-
-							</div>
-							<div class="col_full">
-
-								<div class="feature-box fbox-plain fbox-small fbox-dark">
-									<div class="fbox-icon">
-										<a href="#"><i class="icon-line-star"></i></a>
-									</div>
-									<h3>Hội thoại</h3>
-									<p>Khám phá những lỗi phổ biến</p>
-								</div>
-
-							</div>
-							<div class="col_full nobottommargin">
-
-								<div class="feature-box fbox-plain fbox-small fbox-dark">
-									<div class="fbox-icon">
-										<a href="#"><i class="icon-line-anchor"></i></a>
-									</div>
-									<h3>Sành điệu</h3>
-									<p>Gây ấn tượng với bạn bè</p>
-								</div>
-
-							</div>
-						</div>
-						<a href="#register"><button class="register-btn">ĐĂNG KÝ NGAY</button></a>
-
-					</div>
-				</div>
-				</div>
-
-				<div class="section" style="background: rgba(240, 240, 240, 1);">
-
-					<div class="heading-block center">
-						<h2>BẢNG GIÁ</h2>
-						<span>Giá cả phải chăng</span>
-					</div>
-
-					<div class="pricing bottommargin clearfix">
-
-						<div class="col-md-3">
-
-							<div class="pricing-box">
-								<div class="pricing-title">
-									<h3>một tháng</h3>
-								</div>
-								<div class="pricing-price">
-									<span class="price-unit">&#8363;</span>90k<span class="price-tenure">/mo</span>
-								</div>
-								<!-- <div class="pricing-features">
-									<ul>
-										<li><strong>Full</strong> Access</li>
-										<li><i class="icon-code"></i> Source Files</li>
-										<li><strong>100</strong> User Accounts</li>
-										<li><strong>1 Year</strong> License</li>
-										<li>Phone &amp; Email Support</li>
-									</ul>
-								</div> -->
-								<div class="pricing-action">
-									<a href="#register" class="btn btn-danger btn-block btn-lg">ĐĂNG KÝ NGAY</a>
-								</div>
-							</div>
-
-						</div>
-
-						<div class="col-md-3">
-
-							<div class="pricing-box best-price">
-								<div class="pricing-title">
-									<h3>ba tháng</h3>
-									<span>phổ biến nhất</span>
-								</div>
-								<div class="pricing-price">
-									<span class="price-unit">&#8363;</span>204k<span class="price-tenure">/mo</span>
-								</div>
-
-								<div class="pricing-action">
-									<a href="#register" class="btn btn-danger btn-block btn-lg bgcolor border-color">ĐĂNG KÝ NGAY</a>
-								</div>
-							</div>
-
-						</div>
-
-						<div class="col-md-3">
-
-							<div class="pricing-box">
-								<div class="pricing-title">
-									<h3>sáu tháng</h3>
-								</div>
-								<div class="pricing-price">
-									<span class="price-unit">&#8363;</span>689k<span class="price-tenure">/mo</span>
-								</div>
-								<!-- <div class="pricing-features">
-									<ul>
-										<li><strong>Full</strong> Access</li>
-										<li><i class="icon-code"></i> Source Files</li>
-										<li><strong>500</strong> User Accounts</li>
-										<li><strong>3 Years</strong> License</li>
-										<li>Phone &amp; Email Support</li>
-									</ul>
-								</div> -->
-								<div class="pricing-action">
-									<a href="#register" class="btn btn-danger btn-block btn-lg">ĐĂNG KÝ NGAY</a>
-								</div>
-							</div>
-
-						</div>
-
-						<div class="col-md-3">
-
-							<div class="pricing-box">
-								<div class="pricing-title">
-									<h3>Trọn đời</h3>
-								</div>
-								<div class="pricing-price">
-									<span class="price-unit">&#8363;</span>9.129tr
-								</div>
-								<!-- <div class="pricing-features">
-									<ul>
-										<li><strong>Full</strong> Access</li>
-										<li><i class="icon-code"></i> Source Files</li>
-										<li><strong>1000</strong> User Accounts</li>
-										<li><strong>5 Years</strong> License</li>
-										<li>Phone &amp; Email Support</li>
-									</ul>
-								</div> -->
-								<div class="pricing-action">
-									<a href="#register" class="btn btn-danger btn-block btn-lg">ĐĂNG KÝ NGAY</a>
-								</div>
-							</div>
-
-						</div>
-
-					</div>
-
-				</div>
-
-				<div class="section achievement-box">
-					<div class="col_half" style="background: url('assets/img/backgrounds/maxresdefault.jpg'); background-size: cover; height: 400px; background-position: center; margin: 0;">
-						<br>
-						<br>
-						<br>
-						<br>
-						<br>
-						<!-- <img src="{% static "assets/img/backgrounds/maxresdefault.jpg" %}" alt="sxsw2016"> -->
-					</div>
-					<div class="col_half col_last" style="padding: 20px;">
-						<h1 class="center">CÁC GIẢI THƯỞNG ELSA</h1>
-						<li>Giải Nhất SXSW EDU 2016</li>
-						<li>3 triệu my kim</li>
-						<li>asdsad</li>
-						<li>asdsd</li>
-						<li>asdd</li>
-						<a href="#register"><button class="register-btn">ĐĂNG KÝ NGAY</button></a>
-					</div>
-
-				</div>
-
+				</div> <!-- end news -->
 				<div id="register" class="content-wrap section register-container" >
 						<div class="container clearfix">
 							<div class="col_full center" style="width: 100%; display: block; margin: 0 auto;">
-								<img src="{% static "assets/img/elsa-logo-127x43.png" %}" alt="Elsa Logo" class="center">
+								<img src="{% static "/assets/img/elsa-logo-127x43.png" %}" alt="Elsa Logo" class="center">
 
 							</div>
 							<div class="clear"></div>
@@ -534,12 +636,6 @@
 									<h2>Bạn có muốn học tiếng Anh dễ dàng và phát âm chuẩn Mỹ?
 										<br>Hãy học cùng ứng dụng ELSA
 									</h2>
-
-									<!-- <ul>
-										<li>Học phát âm với kỹ thuật nhận dạng giọng nói bằng trí thông minh nhân tạo </li>
-										<li>Giúp bạn nói lưu loát và phát âm như người bản xứ</li>
-										<li>Khuyến mãi đặc biệt gói giảm giá trọn đời khi đăng ký tư vấn miễn phí</li>
-									</ul> -->
 
 									<div class="col_full">
 										<h3>100 NGƯỜI ĐẦU TIÊN ĐĂNG KÝ SẼ ĐƯỢC GÓI</h3>
@@ -566,7 +662,7 @@
 										<h3>Nhanh tay ĐĂNG KÝ NGAY</h3>
 										<h4>THỜI GIAN ƯU ĐÃI CHỈ CÒN</h4>
 										<div class="timer">
-											<div id="clock" style="margin:2em;"></div>
+											<div id="clock"></div>
 										</div>
 								</div>
 								<div class="contact-widget">
@@ -1000,6 +1096,7 @@
 	<script src={% static "assets/js/vn-plugins.js" %}></script>
 	<script src={% static "assets/js/vn-functions.js" %}></script>
 	<script src={% static "assets/flipclock/js/compiled/flipclock.js" %}></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.js"></script>
 
 
 
@@ -1021,7 +1118,7 @@
 
 		$(document).ready(function() {
 
-			var date = new Date('2018-05-21 05:02:12 pm');
+			var date = new Date('2018-05-15 05:02:12 pm');
 
 
 			// Instantiate a coutdown FlipClock
