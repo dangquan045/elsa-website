@@ -663,24 +663,24 @@
 
 								<div class="contact-widget">
 									<h1 class="center uppercase">Nhận tư vấn miễn phí</h1>
-									<form class="nobottommargin" id="contact_form" >
+									<form class="nobottommargin" name="contact_form" id="contact_form" >
 										<div class="col_full">
 											<label for="name">Họ và tên <small>*</small></label>
-											<input type="text"  name="name" id="full_name" class="sm-form-control required" />
+											<input type="text" id="name" name="name" class="sm-form-control required" />
 										</div>
 
 										<div class="clear"></div>
 
 										<div class="col_full">
 											<label for="phone">Số điện thoại <small>*</small></label>
-											<input type="phone" id="phone" name="phone" class="required sm-form-control" />
+											<input type="number" id="phone" name="phone" class="required sm-form-control" />
 										</div>
 
 										<div class="clear"></div>
 
 										<div class="col_full">
 											<label for="_replyto">Email <small>*</small></label>
-											<input type="text" id="email" name="email" value="" class="sm-form-control" />
+											<input type="email" id="email" name="email" class="sm-form-control" />
 										</div>
 
 										<div class="clear"></div>
@@ -1099,6 +1099,9 @@
 	<script src={% static "assets/js/vn-functions.js" %}></script>
 	<script src={% static "assets/flipclock/js/compiled/flipclock.js" %}></script>
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.js"></script>
+	<script src="https://wzrd.in/standalone/formdata-polyfill"></script>
+	<script src="https://wzrd.in/standalone/promise-polyfill@latest"></script>
+	<script src="https://wzrd.in/standalone/whatwg-fetch@latest"></script>
 
 
 
@@ -1116,32 +1119,27 @@
 	<!-- <script src="https://www.gstatic.com/firebasejs/4.13.0/firebase-auth.js"></script> -->
 	<script src="https://www.gstatic.com/firebasejs/4.13.0/firebase-database.js"></script>
 	<script type="text/javascript">
-		var clock;
+
+		const scriptURL = 'https://script.google.com/macros/s/AKfycbyqa9FUDbnk-3WjR4eMtQM4jw6KY2u9DnJXAvzPBhKX-Bad8ZA/exec'
+		const form = document.forms['contact_form']
+
+		form.addEventListener('submit', e => {
+		let body = new FormData(form);
+		let email = document.getElementById('email').value;
+		let name = document.getElementById('name').value;
+		e.preventDefault()
+		fetch(scriptURL, { method: 'POST', body: body})
+		.then(response =>
+			window.location = "/payment?email=" + email + "&name=" + name
+		)
+		.catch(error => console.error('Error!', error.message))
+		})
+		var $clock;
 
 		$(document).ready(function() {
-				var $form = $('#contact-form'),
-				url = 'https://script.google.com/macros/s/abcdefghijklmnopqrstuvwxyz1234567890/exec'
-
-			$('#submit-form').on('click', function(e) {
-				console.log("form clicked");
-				e.preventDefault();
-				var jqxhr = $.ajax({
-					url: url,
-					method: "GET",
-					dataType: "json",
-					data: $form.serialize()
-				}).success(function() {
-					alert("hooray");
-				}).error(function(error) {
-					console.log("nooo", error);
-				});
-			})
-
 			var date = new Date('2018-05-15 05:02:12 pm');
-
-
 			// Instantiate a coutdown FlipClock
-			clock = $("#clock").FlipClock(date, {
+			$clock = $("#clock").FlipClock(date, {
 				clockFace: 'DailyCounterClock',
 				countdown: true
 			});

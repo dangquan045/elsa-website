@@ -67,6 +67,7 @@ body {
 	color: #ffeb3b !important;
 }
 
+
 @media (max-width: 415px) {
 	.paypal-btns, .a-banner {
 		width: 95% !important;
