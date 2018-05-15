@@ -34,6 +34,10 @@ body {
 .features,.call-to-action {
 	text-align: center;
 }
+
+.call-to-action {
+	border: 30px solid yellow;
+}
 /* text format  */
 .original-price {
 	color: #d9534f;
