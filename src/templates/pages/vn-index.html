@@ -1125,7 +1125,6 @@
 
 		form.addEventListener('submit', e => {
 		let body = new FormData(form);
-		let name = document.getElementById('name').value;
 		let email = document.getElementById('email').value;
 		if (!email.match(/@/g)) {
 			alert("Xin bạn xem lại email");
@@ -1136,9 +1135,10 @@
 					window.location = "/payment?email=" + email + "&name=" + name
 				)
 				.catch(error => console.error('Error!', error.message))
-				})
 		}
-		
+
+
+		})
 		var $clock;
 
 		$(document).ready(function() {
