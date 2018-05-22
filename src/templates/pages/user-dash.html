@@ -141,8 +141,9 @@
                     <form action="/dashboard" method="post" id="fb_login">
                       <input type="hidden" id="fb_login_token" name="facebook_token">
                       <input type="hidden" name="type" value="fb_login">
+                      <input type="hidden" class="server" name="server">
                     </form>
-                    <button class="screen-btn facebook-btn" onclick="checkLoginState('login');">LOGIN IN WITH FACEBOOK</button><br>
+                    <button class="screen-btn facebook-btn" onclick="checkLoginState('login');">LOGIN WITH FACEBOOK</button><br>
                     <!-- facebook login -->
 
                     <img src="{% static "assets/img/backgrounds/or-line-01.png" %}" alt="OR" width="60%;" class="or-line"></img><br>
@@ -208,6 +209,28 @@
         <script src="//cdnjs.cloudflare.com/ajax/libs/Readmore.js/2.1.0/readmore.min.js"></script>
         <script src={% static "assets/js/scripts.js" %}></script>
         <script src={% static "assets/js/login.js" %}></script>
+        <script>
+        function checkUrl() {
+
+            var url = window.location.href;
+            console.log(url);
+            // var field = "voucher";
+            if(url.indexOf('?') != -1) {
+              if(window.location.search.split("=")[0] == "?server")
+              {
+                console.log(document.getElementsByClassName("server"))
+                sessionStorage.setItem("server", window.location.search.split("=")[1]);
+                document.getElementsByClassName("server")[0].value = sessionStorage.getItem("server");
+                document.getElementsByClassName("server")[1].value = sessionStorage.getItem("server");
+                // document.getElementsByClassName("server")[3].value = sessionStorage.getItem("server");
+                // document.getElementById("pw-server").value = sessionStorage.getItem("server");
+              }
+            }
+            else {
+            sessionStorage.clear();
+            }
+          }
+window.onload = checkUrl;</script>
 
 
     </body>

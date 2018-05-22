@@ -131,7 +131,7 @@ class WelcomeSpecialEN(View):
 		'card1_bg': '#f0adab',
 		'card2_bg': '#fcd8d2',
 		'special_bogo_display': 'none !important;',
-		'buy_lifetime_get_3_month_display': 'none! important;',
+		'buy_lifetime_get_3_month_display': 'block ! important;',
 		'buy_lifetime_get_1_year_display': 'none !important;',
 		'bogo_display': 'none !important;',
 		'campaign_img': 'none !important'
@@ -945,7 +945,9 @@ class Dashboard(View):
 		password = request.POST.get('password')
 		request_type = request.POST.get('type')
 		facebook_token = request.POST.get('facebook_token')
-		# test the google recaptcha
+		server = request.POST.get('server')
+		logging.debug("server:", server)
+		# get google captcha
 		CAPTCHA_URL = settings.CAPTCHA_URL
 		values = {
 			'secret': settings.GOOGLE_RECAPTCHA_SECRET_KEY,
@@ -955,39 +957,60 @@ class Dashboard(View):
 		captcha_response = requests.post(CAPTCHA_URL, params=values)
 		result = json.loads(captcha_response.text)['success']
 
-		LOGIN_URL = settings.LOGIN_URL
-		TOKEN = settings.PRODUCTION_TOKEN
-		headers = {"x-access-token": TOKEN}
+		# change urls and tokens if there's a server params in url
+		if server == 'staging':
+			LOGIN_URL = settings.STAGING_LOGIN_URL
+			DOWNLOAD_DATA_URL = settings.STAGING_DOWNLOAD_DATA_URL
+			TOKEN = settings.DEVELOPMENT_TOKEN
+		else:
+			LOGIN_URL = settings.LOGIN_URL
+			DOWNLOAD_DATA_URL = settings.DOWNLOAD_DATA_URL
+			TOKEN = settings.PRODUCTION_TOKEN
 
+		headers = {"x-access-token": TOKEN}
+		print headers
 		# Check if it is a fb login
 		if request_type == 'fb_login':
 			body = {"facebook_token": facebook_token}
 			response = requests.post(LOGIN_URL, headers=headers, json=body)
+			logging.debug("response", response)
+			logging.debug("headers", headers)
+			logging.debug("LOGIN_URL", LOGIN_URL)
 			if response.status_code == 200:
 				session_token = json.loads(response.text)['session']
-				return render(request, 'pages/delete.html', {"session_token": session_token, "email": 'facebook', "facebook_token": facebook_token })
+				return render(request, 'pages/dashboard.html', {"session_token": session_token, "email": 'facebook', "facebook_token": facebook_token, "server": server})
 			else:
 				error = 'Invalid email/password'
 				return render(request, 'pages/user-dash.html', {'error': error})
 
+		# handle download data request
+		elif request_type == 'downloadData':
+			session_token = request.POST.get('session-token')
+			download_data_headers = {"x-access-token": TOKEN,  "x-session-token": session_token}
+			response = requests.get(DOWNLOAD_DATA_URL + email, headers=download_data_headers)
+			logging.debug("response", response)
+			logging.debug("headers", headers)
+			logging.debug("DOWNLOAD_DATA_URL", DOWNLOAD_DATA_URL)
+			print("DOWNLOAD_DATA_URL", DOWNLOAD_DATA_URL)
+			print("response", response.status_code, response.text)
+			if response.status_code == 202:
+				return render(request, 'pages/dashboard.html', {"success_msg": "A link to download your data has been sent to your email.", "display": "none"})
+			else:
+				return render(request, 'pages/user-dash.html', {"error": "An error has occured. Please log in and try again."})
+
 		#handle delete request form. This elif allows using post as a faux delete request
 		elif request_type == 'delete':
 			session_token = request.POST.get('session-token')
-			email = request.POST.get('email')
-			password = request.POST.get('password')
 			facebook_token = request.POST.get('facebook_token')
 			delete_headers = {"x-access-token": TOKEN, "x-session-token": session_token}
 			if(email=='facebook'):
 				body = {"type": "facebook", "facebook_token": facebook_token}
 			else:
 				body = {"password": password}
-			# response = requests.delete(settings.DELETE_URL, headers=delete_headers, json=body)
 			response = requests.delete(settings.DELETE_URL, headers=delete_headers, json=body)
-			error = "Your account was successfully deleted. If you changed your mind, please sign up again."
+			success_msg = "Your account was successfully deleted. If you changed your mind, please sign up again."
 			if(response.status_code == 200):
-				return render(request, 'pages/login.html', {"error": error})
-			elif(response.status_code == 500):
-				return render(request, 'pages/user-dash.html', {"error": error})
+				return render(request, 'pages/login.html', {"error": success_msg})
 			else:
 				return render(request, 'pages/user-dash.html', {"error": "Your account was not deleted. Please try again."})
 
@@ -995,20 +1018,16 @@ class Dashboard(View):
 		else:
 			# Make call to user server
 			body = {"email": email, "password": password}
-
 			response = requests.post(LOGIN_URL, headers=headers, json=body)
 			if response.status_code == 200:
 				session_token = json.loads(response.text)['session']
 				#check if captcha is valid
 				if result:
-					if (email == "vu@elsanow.io" or email == "vien@elsanow.io"):
-						return render(request, 'pages/admin.html', {"session_token": session_token, "email": email, "password": password})
-					else:
-						return render(request, 'pages/delete.html', {"session_token": session_token, "email": email, "password": password})
+					return render(request, 'pages/dashboard.html', {"session_token": session_token, "email": 'facebook', "facebook_token": facebook_token, "server": server})
 				else:
-					return render(request, 'pages/user-dash.html', {"error": "Only humans allowed!"})
+					return render(request, 'pages/user-dash.html', {"error": "Only humans allowed!", "server": server})
 			else:
-				return render(request, 'pages/user-dash.html', {"error": "Invalid email/password."})
+				return render(request, 'pages/user-dash.html', {"error": "Invalid email/password.", "server": server})
 
 
 class LoginView(View):

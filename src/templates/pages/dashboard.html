@@ -1,0 +1,228 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+		<head>
+
+			<meta charset="UTF-8">
+			<meta name="description" content="ELSA is a mobile application that functions as a personal coach to help English learners around the world	speak English more correctly and confidently">
+			<meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile">
+			<meta name="author" content="ELSA Corporation">
+
+			<meta http-equiv="X-UA-Compatible" content="IE=edge">
+			<meta name="viewport" content="width=device-width, initial-scale=1">
+			<title>ELSA - Redeem Your Voucher!</title>
+
+			<!-- CSS -->
+			<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Quicksand:400,700,300' rel='stylesheet' type='text/css">
+			<link rel="stylesheet" href="{% static "assets/bootstrap/css/bootstrap.min.css" %}">
+			<link rel="stylesheet" href="{% static "assets/typicons/typicons.min.css" %}">
+			<link rel="stylesheet" href="{% static "assets/css/animate.css" %}">
+			<link rel="stylesheet" href="{% static "assets/css/magnific-popup.css" %}">
+			<!-- <link rel="stylesheet" href={% "static /css/form-elements.css"> -->
+			<link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
+			<link rel="stylesheet" href="{% static "assets/css/style.css" %}">
+			<link rel="stylesheet" href="{% static "assets/css/login.css" %}">
+			<link rel="stylesheet" href="{% static "assets/css/media-queries.css" %}">
+			<link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
+
+
+			<!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+			<!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+			<!--[if lt IE 9]>
+					<script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+					<script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+			<![endif]-->
+
+			<!-- Google Analytics -->
+			<script>
+					(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+											(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+									m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+					})(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+					ga('create', 'UA-64202623-2', 'auto');
+					ga('send', 'pageview');
+			</script>
+			<!-- End Google Analytics -->
+
+			<script>
+					/**
+					 * Function that tracks a click on an outbound link in Analytics
+					 * This function takes a valid URL string as an argument, and uses that URL string
+					 * as the event label. Setting the transport method to 'beacon' lets the hit be sent
+					 * using 'navigator.sendBeacon' in browser that support it.
+					 */
+					var trackOutboundLink = function(url) {
+							ga('send', 'event', 'outbound', 'click', url, {
+									'transport': 'beacon',
+									'hitCallback': function(){document.location = url;}
+							});
+					}
+			</script>
+			<style>
+			::-webkit-input-placeholder { color: black; }
+
+			:-moz-placeholder      { color: black; }
+			::-moz-placeholder     { color: black; }
+			:-ms-input-placeholder { color: black; }
+			input {color: black !important;}
+			</style>
+		</head>
+
+		<body style="background: white; color: black;">
+
+			<!-- Top content -->
+		<div class="top-content" >
+				<div class="container" style="width: 80% !important; margin-top: 50px;">
+					<div class="screen" style="text-align: center !important;">
+						<a href="/home"><img src="{% static '/assets/img/logo_grey_text.png' %}" alt="ELSA" width="25%;"></a>
+						<br>
+						<br>
+
+						<!-- main dashbaord  -->
+						<div id="results-message" class="main-screen">
+							<h1>Hello, welcome to your dashboard.</h1>
+							<h3>{{success_msg}}</h3>
+							<div style='display: {{display}}'>
+								<h2>What would you like to do?</h2>
+								<a class="btn btn-lg btn-danger" id="delete-btn">Delete my account</a>
+								<a class="btn btn-lg btn-info" data-toggle="modal" data-target="#downloadDataModal">Download my data</a>
+							</div>
+							<br>
+								
+						</div>
+
+						<!-- delete message screen  -->
+						<div class="delete-screen" style="display: none; text-align: left;">
+							<h3>Waiiiiit, are you sure you want to do this? </h3>
+							<h3>ELSA Speak is your best friend that can help you speak English fluently and confidently like an American. I’m here to help you unlock new opportunities in life.</h3>
+							<!-- <br> -->
+							<h3>By deleting your account, you'll lose all of your Elsa data, including:</h3>
+							<ul style="color: black !important; list-style: circle;">
+								<li>Training Progress</li>
+								<li>Pronunciation Score</li>
+								<li>Game Scores and History</li>
+							</ul>
+	
+							<br>
+							<h3 >Are you sure you want to delete your account?</h3>
+							<br>
+							<a class="btn btn-lg" data-toggle="modal" data-target="#deleteModal">Delete my account</a>
+							<a class="btn btn-lg btn-info cancel-btn"><strong>Just kidding</strong></a>
+						</div>
+					</div>
+				</div>
+				 <!-- Download Modal -->
+				 <div class="modal fade" id="downloadDataModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+					<div class="modal-dialog" role="document">
+						<div class="modal-content" style="background: rgba(255, 255, 255, .95); color: black;">
+							<div class="modal-header">
+								<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+								<h1 style="color: black;"><strong>Download my data</strong></h1>
+								<!-- <hr> -->
+							</div>
+							<div class="modal-body">
+								<h5 style="font-size: 120%;">Please confirm your email address:</h5>
+							<form action="/dashboard" method="post">
+									<div class="input-group" style="display: block; margin: auto;">
+										<label for"email" class="active">Email: </label>
+										<input type="text" id="email-input" name="email" placeholder="example@example.com" required autofocus>
+										<input type="hidden" name="session-token" value={{session_token}}>
+										<input type="hidden" name="password" value={{password}}>
+										<input type="hidden" name="facebook_token" value={{facebook_token}}>
+										<input type="hidden" name="server" value = {{server}}>
+										<input type="hidden" name="type" value="downloadData">
+									</div>
+							</div>
+							<div class="modal-footer" style="text-align: left !important;">
+								<hr>
+								<button type="submit" class="btn submit-btn btn-lg btn-info">Download Data</button>
+								<a class="btn" data-dismiss="modal" aria-label="Close"><strong>Cancel</strong></a>
+							</div>
+							</form>
+							
+						</div>
+					</div>
+				</div> <!-- end download modal -->
+
+				<!-- Delete Modal -->
+				<div class="modal fade" id="deleteModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" width="100vw;">
+					<div class="modal-dialog" role="document">
+						<div class="modal-content" style="background: rgba(255, 255, 255, .95); color: black;">
+							<div class="modal-header">
+								<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+								<h1 style="color: black;"><strong>Hooooooold up!</strong></h1>
+							</div>
+							<div class="modal-body">							
+								<h5 style="font-size: 120%;">This action is permanent. Your account will be deleted immediately and you will no longer be able to log in or access this application. <strong>Are you sure?</strong></h5>
+								<form action="/dashboard" method="post">
+									<div class="input-group" style="display: block; margin: auto;">
+										<input type="hidden" name="session-token" value={{session_token}}>
+										<input type="hidden" name="email" value={{email}}>
+										<input type="hidden" name="password" value={{password}}>
+										<input type="hidden" name="facebook_token" value={{facebook_token}}>
+										<input type="hidden" name="type" value="delete">
+									</div>
+							</div>
+
+									<div class="modal-footer" style="text-align: left !important;">
+										<hr>
+										<button type="submit" class="submit-btn btn-lg btn-danger">Delete My Account</button>
+										<a class="btn" data-dismiss="modal" aria-label="Close"><strong>Maybe I shouldn't</strong></a>
+									</div>
+								</form>
+
+						</div>
+					</div>
+				</div> <!-- end modal -->
+
+
+		</div><!-- end of top content -->
+
+			<!-- Javascript -->
+			<script src="{% static "assets/js/jquery-1.11.1.min.js" %}"></script>
+			<script src="https://cdn.rawgit.com/nnattawat/flip/master/dist/jquery.flip.min.js"></script>
+			<script src="{% static "assets/bootstrap/js/bootstrap.min.js" %}"></script>
+			<!-- <script src={% "static /js/jquery.backstretch.min.js"></script> -->
+			<script src="{% static "assets/js/wow.min.js" %}"></script>
+			<!--<script src={% "static /js/retina-1.1.0.min.js"></script>-->
+			<script src="{% static "assets/js/jquery.magnific-popup.min.js" %}"></script>
+			<script src="//cdnjs.cloudflare.com/ajax/libs/Readmore.js/2.1.0/readmore.min.js"></script>
+			<!-- <script src="{% static "assets/js/scripts.js" %}"></script> -->
+			<!-- <script src="{% static "assets/js/login.js" %}"></script> -->
+			<script>
+				function checkUrl() {
+
+					var url = window.location.href;
+					console.log(url);
+					// var field = "voucher";
+					if(url.indexOf('?') != -1) {
+						if(window.location.search.split("=")[0] == "?server")
+						{
+							console.log(document.getElementsByClassName("server"))
+							sessionStorage.setItem("server", window.location.search.split("=")[1]);
+							document.getElementsByClassName("server").value = sessionStorage.getItem("server");
+							// document.getElementsByClassName("server")[2].value = sessionStorage.getItem("server");
+							// document.getElementsByClassName("server")[3].value = sessionStorage.getItem("server");
+							// document.getElementById("pw-server").value = sessionStorage.getItem("server");
+						}
+					}
+					else {
+					sessionStorage.clear();
+					}
+				}
+				window.onload = checkUrl;
+				
+				$("#delete-btn").click(function(){
+					$(".main-screen").toggle();
+					$(".delete-screen").toggle();
+				});
+				$(".cancel-btn").click(function(){
+					$(".main-screen").toggle();
+					$(".delete-screen").toggle();
+				});
+			</script>
+		</body>
+
+</html>

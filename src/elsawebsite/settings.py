@@ -35,7 +35,7 @@ STAGING_LOGIN_URL = STAGING_URL + "/api/v1/account/login"
 STAGING_VOUCHER_URL = STAGING_URL + "/voucher/"
 STAGING_PASSWORD_RESET_URL = STAGING_URL + "/api/v1/password/reset?e="
 STAGING_SIGNUP_URL = STAGING_URL + "/api/v1/account"
-
+STAGING_DOWNLOAD_DATA_URL = STAGING_URL + "/api/v1/account/user-data?deliver_to="
 # USER PRODUCTION URL
 PRODUCTION_URL = "https://pool.elsanow.io/user"
 LOGIN_URL = PRODUCTION_URL + "/api/v1/account/login"
@@ -44,6 +44,7 @@ VOUCHER_URL = PRODUCTION_URL + "/voucher/"
 SIGNUP_URL = PRODUCTION_URL + "/api/v1/account"
 DELETE_URL = PRODUCTION_URL + "/api/v1/account"
 PASSWORD_RESET_URL = PRODUCTION_URL + "/api/v1/password/reset?e="
+DOWNLOAD_DATA_URL = PRODUCTION_URL + "/api/v1/account/user-data?deliver_to="
 
 #x access tokens
 PRODUCTION_TOKEN = "Izz0SadYv1XeCstGZycwq33G"
