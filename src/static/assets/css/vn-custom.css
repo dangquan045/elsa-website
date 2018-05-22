@@ -11,6 +11,10 @@ body {
 	padding: 30px;
 }
 
+.achievement-box, .news, .sample-lesson {
+	background-attachment: fixed !important;
+	background-repeat: no-repeat;
+}
 .achievement-pics {
 	height: 150px;
 	text-align: center;
@@ -36,6 +40,7 @@ body {
 
 .sample-lesson {
 	padding: 50px;
+	background-attachment: fixed;
 }
 
 .features,.call-to-action {
@@ -57,11 +62,38 @@ body {
 }
 
 .white-text {
-	color: white;
+	color: white !important;
+	text-shadow: 0 0 50px black;
 }
 
 .custom-green {
+	padding: 0;
+	/* font-size: 3em; */
 	color: #2da55e;
+	text-shadow: -2px 0 yellow, 0 2px yellow, 2px 0 yellow, 0 -2px yellow;
+}
+
+#submit-form.register-btn {
+	height: 75px;
+	position: relative;
+	display: block;
+	margin: 10px auto;
+	font-size: 1.5em;
+	font-weight: 500;
+	width: 30vw;
+	border: 2px solid yellow;
+	padding: 10px;
+	border-radius: 50px !important;
+}
+
+.selling-points {
+	font-size: 18px;
+	margin: 20px 0;
+	text-align: left;
+}
+
+.black-text {
+	color: black !important;
 }
 
 .left-align {
@@ -73,7 +105,27 @@ body {
 	color: #71b3fa !important;
 }
 
+.readmore {
+	font-size: 150% !important;
+}
+
 /* buttons  */
+
+.hero-btns {
+	width: 100%;
+	text-align: center;
+}
+
+.hero-btn {
+	border-radius: 50px;
+	font-size: 1.5em;
+	font-weight: 500;
+	width: 20vw;
+	border: none;
+	padding: 10px;
+	margin: 5px;
+}
+
 .register-btn {
 	position: relative;
 	display: block;
@@ -103,7 +155,7 @@ body {
 .job-title {
 	background: #71b3fa;
 	border-radius: 10px;
-	margin: 20px;
+	margin: 10px 0;
 	padding: 5px 1px;
 	text-transform: uppercase;
 	color: white;

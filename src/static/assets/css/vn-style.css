@@ -1034,7 +1034,7 @@ ul.dropdown li.dropdown:hover > ul.drop-nav {
 .testimonials-container {
 	padding-bottom: 70px;
 	color: black !important;
-	background-repeat: no-repeat;
+	/* background-repeat: no-repeat; */
 	background-attachment: fixed !important;
 }
 
@@ -1084,20 +1084,20 @@ ul.dropdown li.dropdown:hover > ul.drop-nav {
 .testimonial-list .testimonial-image:hover .testimonial-icon { opacity: 0; }
 
 .testimonial-list .testimonial-text {
-	left;
+	text-align: left;
 	width: 100%;
-		color: #fff;
-		font-weight: 400;
+	color: #000;
+	font-weight: 400;
 }
 
 .testimonial-list .testimonial-text-credit {
-		text-align: right;
+	text-align: right;
 	float:right;
- padding-bottom: 20px;
+	padding-bottom: 20px;
 	padding-right: 30px;
 	width: 100%;
-		color: #1759a1;
-		font-weight: 500;
+	color: #1759a1;
+	font-weight: 500;
 
 }
 
@@ -1107,30 +1107,55 @@ ul.dropdown li.dropdown:hover > ul.drop-nav {
 .testimonial-list .testimonial-text p a:focus { color: #fff; border: 0; }
 
 .testimonial-list .nav-tabs {
-		border: 0;
-		text-align: right;
+	border: 0;
+	text-align: right;
 }
 
 .testimonial-list .nav-tabs li {
 	float: none;
 	display: inline-block;
 	margin-left: 5px;
-		margin-right: 5px;
+	margin-right: 5px;
 }
 
 .testimonial-list .nav-tabs li a {
-		width: 14px;
-		height: 14px;
-		padding: 0;
-		background: #fff;
-		background: rgba(255, 255, 255, 0.8);
-		border: 0;
-		-moz-border-radius: 0; -webkit-border-radius: 0; border-radius: 0;
+	width: 14px;
+	height: 14px;
+	padding: 0;
+	background: grey;
+	/* background: rgba(255, 255, 255, 0.8); */
+	border: 0;
+	-moz-border-radius: 0; -webkit-border-radius: 0; border-radius: 0;
 }
 
 .testimonial-list .nav-tabs li a:hover { border: 0; background: #71b3fa; }
 .testimonial-list .nav-tabs li.active a { background: #71b3fa; }
 .testimonial-list .nav-tabs li.active a:focus { border: 0; }
+
+/***** Where you might have seen us *****/
+
+.where-you-might-have-seen-us-container {
+	padding-bottom: 60px;
+	border-bottom: 0;
+}
+
+.where-you-might-have-seen-us-box {
+	margin-top: 30px;
+	margin-bottom: 20px;
+}
+
+.where-you-might-have-seen-us-box {
+	/* position: relative; */
+	/* width: 130px; */
+	text-align: center;
+}
+
+
+.where-you-might-have-seen-us-box img {
+	max-width: 50% !important;
+}
+
+
 
 /* ----------------------------------------------------------------
 	Header Right Area
@@ -1639,16 +1664,16 @@ body:not(.device-sm):not(.device-xs):not(.device-xxs) #primary-menu.style-2.cent
 
 @media (min-width: 992px) {
 
-	#header.split-menu #logo {
-		position: absolute;
-		width: 100%;
-		text-align: center;
-		margin: 0;
-		float: none;
-		height: 100px;
-	}
+#header.split-menu #logo {
+	position: absolute;
+	width: 100%;
+	text-align: center;
+	margin: 0;
+	float: none;
+	height: 100px;
+}
 
-	#header.split-menu #logo a.standard-logo { display: inline-block; }
+#header.split-menu #logo a.standard-logo { display: inline-block; }
 
 }
 
@@ -11968,6 +11993,9 @@ button.toast-close-button {
 }
 /*Responsive Design*/
 @media all and (max-width: 240px) {
+	.inner-bg {
+		height: 40vh !important;
+	}
 	#toast-container > div {
 		padding: 8px 8px 8px 50px;
 		width: 11em;
@@ -11985,6 +12013,9 @@ button.toast-close-button {
 	}
 }
 @media all and (min-width: 241px) and (max-width: 480px) {
+	.inner-bg {
+		height: 40vh !important;
+	}
 	#toast-container > div {
 		padding: 8px 8px 8px 50px;
 		width: 18em;
@@ -12002,6 +12033,9 @@ button.toast-close-button {
 	}
 }
 @media all and (min-width: 481px) and (max-width: 768px) {
+	.inner-bg {
+		height: 40vh !important;
+	}
 	#toast-container > div {
 		padding: 15px 15px 15px 50px;
 		width: 25em;
