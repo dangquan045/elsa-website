@@ -51,11 +51,11 @@ input:-webkit-autofill {
 
 
 
-::-webkit-input-placeholder { color: black; }
+::-webkit-input-placeholder { color: white; }
 
-:-moz-placeholder      { color: black; }
-::-moz-placeholder     { color: black; }
-:-ms-input-placeholder { color: black; }
+:-moz-placeholder      { color: white; }
+::-moz-placeholder     { color: white; }
+:-ms-input-placeholder { color: white }
 
 .screen-btn {
 	font-size: 125%;
@@ -77,6 +77,10 @@ a.btn, button.submit-btn {
 
 #email-input { 	border-bottom: 1px solid black;}
 
+
+#email-input:-moz-placeholder, #email-input::-webkit-input-placeholder, #email-input:-ms-input-placeholder {
+	color: black !important;
+}
 button:hover {
 	box-shadow: inset 0 0 5px #3071A9;
 }
