@@ -71,6 +71,7 @@ input:-webkit-autofill {
 
 a.btn, button.submit-btn {
 	border-radius: 75px !important;
+	margin: 10px;
 }
 
 #login-btn { margin: 15px 0 15px 0; }
@@ -81,6 +82,7 @@ a.btn, button.submit-btn {
 #email-input:-moz-placeholder, #email-input::-webkit-input-placeholder, #email-input:-ms-input-placeholder {
 	color: black !important;
 }
+
 button:hover {
 	box-shadow: inset 0 0 5px #3071A9;
 }
@@ -88,6 +90,10 @@ button:hover {
 button.submit-btn {
 	background: #d9534f;
 	color: white !important;
+}
+
+button.submit-btn:hover {
+	opacity: .75 !important;
 }
 
 .facebook-btn {
