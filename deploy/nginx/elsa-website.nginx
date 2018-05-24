@@ -53,10 +53,10 @@ server {
         alias /opt/elsa-website/src/static/index.html;
     }
 
-    location /privacy {
-        default_type "text/html";
-        alias /opt/elsa-website/src/static/assets/privacy.html;
-    }
+    #location /privacy {
+    #    default_type "text/html";
+    #    alias /opt/elsa-website/src/static/assets/privacy.html;
+    #}
 
     location /terms {
         default_type "text/html";
