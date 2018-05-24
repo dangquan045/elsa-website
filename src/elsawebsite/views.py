@@ -725,6 +725,15 @@ class Choimirai(View):
 		"paypal_ID": "VJGDJ9NH66Y76"
 		})
 
+class MakeEasierYourLearning(View):
+	def get(self, request):
+		return render(request, 'promo_campaigns/english_template.html', {
+		"name": "Make Easier Your Learning",
+		"discount_code": "makeeasieryourlearning",
+		"paypal_ID": "XEQBKYSNMDYB4"
+		})
+
+
 class NikPeachey(View):
 	def get(self, request):
 		return render(request, 'promo_campaigns/english_template.html', {
