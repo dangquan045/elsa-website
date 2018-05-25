@@ -386,11 +386,11 @@ class FacebookEN(View):
 	def get(self, request):
 		country = _getIP(request)
 		if(country == 'VN'):
-			return render(request, 'promo_campaigns/facebook-vn_template.html', {
+			return render(request, 'promo_campaigns/new-holiday-vn_template.html', {
 			'deal_name': "Facebook",
 			'img_name': 'holiday-special.jpg',
 			'discount_code': "FacebookSpecial",
-			'pixel_id': '198696830756566',
+			'pixel_id': '212966222830033',
 			# 'offer_valid': '04/24 - 05/05',
 			'card1_bg': '#fe6b23',
 			'card2_bg': '#ff7121d4',
@@ -416,11 +416,11 @@ class FacebookEN(View):
 
 class FacebookVN(View):
 	def get(self, request):
-		return render(request, 'promo_campaigns/facebook-vn_template.html', {
+		return render(request, 'promo_campaigns/new-holiday-vn_template.html', {
 		'deal_name': "Facebook",
 		'img_name': 'holiday-special.jpg',
 		'discount_code': "FacebookSpecial",
-		'pixel_id': '198696830756566',
+		'pixel_id': '212966222830033',
 		# 'offer_valid': '04/24 - 05/05',
 		'card1_bg': '#fe6b23',
 		'card2_bg': '#ff7121d4',

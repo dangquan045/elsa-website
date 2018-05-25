@@ -85,7 +85,6 @@
 			'https://connect.facebook.net/en_US/fbevents.js');
 		fbq('init', '{{pixel_id}}');
 		fbq('track', 'PageView');
- 		fbq('track', 'AddToCart');
 	</script>
 	<noscript>
 		<img height="1" width="1" src="https://www.facebook.com/tr?id={{pixel_id}}&ev=PageView&noscript=1"/>
@@ -293,7 +292,7 @@
 
 		<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/0.100.2/js/materialize.min.js"></script>
 		<script type="text/javascript">
-		var button = document.getElementById('paypal-button'); var membership = document.getElementById('paypal-select').value;
+		var button = document.getElementById('paypal-button');
 		button.addEventListener( 'click', function () { fbq('track', 'AddToCart', { content_name: 'Elsa PRO ' + membership, }); },
 		false );
 			window._mfq = window._mfq || [];
