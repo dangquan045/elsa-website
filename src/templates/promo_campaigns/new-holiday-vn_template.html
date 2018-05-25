@@ -293,8 +293,9 @@
 		<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/0.100.2/js/materialize.min.js"></script>
 		<script type="text/javascript">
 		var button = document.getElementById('paypal-button');
-		button.addEventListener( 'click', function () { fbq('track', 'AddToCart', { content_name: 'Elsa PRO ' + membership, }); },
-		false );
+		button.addEventListener( 'click', function () { 
+			fbq('track', 'AddToCart');
+		}, false );
 			window._mfq = window._mfq || [];
 			(function() {
 			var mf = document.createElement("script");

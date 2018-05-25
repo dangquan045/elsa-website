@@ -404,7 +404,7 @@ class FacebookEN(View):
 			'deal_name': "Facebook",
 			'img_name': 'holiday-special.jpg',
 			'discount_code': "FacebookSpecial",
-			'pixel_id': '145111786207173',
+			'pixel_id': '362980334109075',
 			# 'offer_valid': '04/24 - 05/05',
 			'card1_bg': '#fe6b23',
 			'card2_bg': '#ff7121d4',
