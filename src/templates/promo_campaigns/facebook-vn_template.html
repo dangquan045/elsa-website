@@ -64,41 +64,39 @@
 
         }
     </style>
-<!-- Facebook Pixel Code -->
-<script>
-    ! function (f, b, e, v, n, t, s) {
-        if (f.fbq) return;
-        n = f.fbq = function () {
-            n.callMethod ?
-                n.callMethod.apply(n, arguments) : n.queue.push(arguments)
-        };
-        if (!f._fbq) f._fbq = n;
-        n.push = n;
-        n.loaded = !0;
-        n.version = '2.0';
-        n.queue = [];
-        t = b.createElement(e);
-        t.async = !0;
-        t.src = v;
-        s = b.getElementsByTagName(e)[0];
-        s.parentNode.insertBefore(t, s)
-    }(window, document, 'script',
-        'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '212966222830033');
-    fbq('track', 'PageView');
-</script>
-<noscript>
-    <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=212966222830033&ev=PageView&noscript=1"
-    />
-</noscript>
-<!-- End Facebook Pixel Code -->
-
+    <!-- Facebook Pixel Code -->
+    <script>
+        ! function (f, b, e, v, n, t, s) {
+            if (f.fbq) return;
+            n = f.fbq = function () {
+                n.callMethod ?
+                    n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+            };
+            if (!f._fbq) f._fbq = n;
+            n.push = n;
+            n.loaded = !0;
+            n.version = '2.0';
+            n.queue = [];
+            t = b.createElement(e);
+            t.async = !0;
+            t.src = v;
+            s = b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t, s)
+        }(window, document, 'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '{{pixel_id}}');
+        fbq('track', 'PageView');
+    </script>
+    <noscript>
+        <img height="1" width="1" src="https://www.facebook.com/tr?id={{pixel_id}}&ev=PageView&noscript=1" />
+    </noscript>
+    <!-- End Facebook Pixel Code -->
 </head>
 
 <body style="font-family: 'Source Sans Pro', sans-serif; padding-top: 0px !important;">
 
     <div style="padding: 20px; background: linear-gradient(rgba(250, 250, 250, .25), rgba(250, 250, 250, .25)), url('assets/img/discount-campaigns/{{img_name}}'); background-repeat: no-repeat; background-size: cover; background-position: center;background-attachment: fixed;">
-        <img class="logo" src="{% static " assets/img/logo_grey_text.png " %}" alt="Elsa Speak AI" width="15%">
+        <img class="logo" src="{% static 'assets/img/logo_grey_text.png' %}" alt="Elsa Speak AI" width="15%">
     </div>
 
     <div class="center banner" style="display: {{buy_lifetime_get_1_year_display}}">
@@ -348,13 +346,9 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/0.100.2/js/materialize.min.js"></script>
     <script type="text/javascript">
         var button = document.getElementById('paypal-button');
-        var membership = document.getElementById('paypal-select').value;
         button.addEventListener('click', function () {
-                fbq('track', 'AddToCart', {
-                    content_name: 'Elsa PRO ' + membership,
-                });
-            },
-            false);
+            fbq('track', 'AddToCart');
+        }, false);
         window._mfq = window._mfq || [];
         (function () {
             var mf = document.createElement("script");
