@@ -386,38 +386,48 @@ class FacebookEN(View):
 	def get(self, request):
 		country = _getIP(request)
 		if(country == 'VN'):
-			return render(request, 'promo_campaigns/holidaySpecialVN_template.html', {
+			return render(request, 'promo_campaigns/new-holiday-vn_template.html', {
 			'deal_name': "Facebook",
-			'discount_code': "FACEBOOK",
-			'paypal_code': "N8LKABBB55HKC",
-			'special_bogo_display': 'none !important;',
+			'img_name': 'holiday-special.jpg',
+			'discount_code': "FacebookSpecial",
+			'pixel_id': '145111786207173',
+			# 'offer_valid': '04/24 - 05/05',
+			'card1_bg': '#fe6b23',
+			'card2_bg': '#ff7121d4',
+			'paypal_code': "USREVDKDKHTP4",
+			'offer_valid': "OFFER VALID FOR 48 HOURS",
 			'buy_lifetime_get_3_month_display': 'none !important;',
-			'bogo_display': 'none !important;',
-			'campaign_img': 'none !important'
+			'buy_lifetime_get_1_year_display': 'none !important;',
 			})
 		else:
-			return render(request, 'promo_campaigns/holidayspecial_template.html', {
+			return render(request, 'promo_campaigns/new-holidayspecial-template.html', {
 			'deal_name': "Facebook",
-			'discount_code': "FACEBOOK",
-			'congrats_msg': "Congratulations!",
-			'paypal_code': "N8LKABBB55HKC",
+			'img_name': 'holiday-special.jpg',
+			'discount_code': "FacebookSpecial",
+			'pixel_id': '198696830756566',
+			# 'offer_valid': '04/24 - 05/05',
+			'card1_bg': '#fe6b23',
+			'card2_bg': '#ff7121d4',
+			'paypal_code': "USREVDKDKHTP4",
 			'offer_valid': "OFFER VALID FOR 48 HOURS",
-			'special_bogo_display': 'none !important;',
 			'buy_lifetime_get_3_month_display': 'none !important;',
-			'bogo_display': 'none !important;',
-			'campaign_img': 'none !important'
+			'buy_lifetime_get_1_year_display': 'none !important;',
 			})
 
 class FacebookVN(View):
 	def get(self, request):
-		return render(request, 'promo_campaigns/holidaySpecialVN_template.html', {
+		return render(request, 'promo_campaigns/new-holiday-vn_template.html', {
 		'deal_name': "Facebook",
-		'discount_code': "FACEBOOK",
-		'paypal_code': "N8LKABBB55HKC",
-		'special_bogo_display': 'none !important;',
+		'img_name': 'holiday-special.jpg',
+		'discount_code': "FacebookSpecial",
+		'pixel_id': '198696830756566',
+		# 'offer_valid': '04/24 - 05/05',
+		'card1_bg': '#fe6b23',
+		'card2_bg': '#ff7121d4',
+		'paypal_code': "USREVDKDKHTP4",
+		'offer_valid': "OFFER VALID FOR 48 HOURS",
 		'buy_lifetime_get_3_month_display': 'none !important;',
-		'bogo_display': 'none !important;',
-		'campaign_img': 'none !important'
+		'buy_lifetime_get_1_year_display': 'none !important;',
 		})
 
 # JOBS PAGES
