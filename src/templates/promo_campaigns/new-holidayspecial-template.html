@@ -258,7 +258,7 @@
 		<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/0.100.2/js/materialize.min.js"></script>
 		<script type="text/javascript">
  		var button = document.getElementById('paypal-button'); 
- 		var membership = document.getElementById('paypal-select').value();
+ 		var membership = document.getElementById('paypal-select').value;
 		button.addEventListener( 'click', function () { 
 			 	fbq('track', 'AddToCart', { content_name: 'Elsa PRO ' + membership, }); 
 				}, 
