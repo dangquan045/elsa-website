@@ -386,7 +386,7 @@ class FacebookEN(View):
 	def get(self, request):
 		country = _getIP(request)
 		if(country == 'VN'):
-			return render(request, 'promo_campaigns/new-holiday-vn_template.html', {
+			return render(request, 'promo_campaigns/facebook-vn_template.html', {
 			'deal_name': "Facebook",
 			'img_name': 'holiday-special.jpg',
 			'discount_code': "FacebookSpecial",
@@ -400,7 +400,7 @@ class FacebookEN(View):
 			'buy_lifetime_get_1_year_display': 'none !important;',
 			})
 		else:
-			return render(request, 'promo_campaigns/new-holidayspecial-template.html', {
+			return render(request, 'promo_campaigns/facebook-template.html', {
 			'deal_name': "Facebook",
 			'img_name': 'holiday-special.jpg',
 			'discount_code': "FacebookSpecial",
