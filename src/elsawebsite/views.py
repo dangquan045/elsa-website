@@ -721,6 +721,8 @@ class Phil(View):
 	def get(self, request):
 		return render(request, 'promo_campaigns/english_chinese_template.html', {
 		"name": "English Excellence",
+		"buy_one_year_get_three_month": "block !important",
+		"offer_valid": "5/28 - 06/03",
 		"discount_code": "EE",
 		"paypal_ID": "ZYHCD4FJEUXUA",
 		"influencer_logo_img": "EE-Logo"
