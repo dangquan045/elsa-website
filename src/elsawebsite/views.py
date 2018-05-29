@@ -807,6 +807,8 @@ class TuVung(View):
 		return render(request, 'pages/misslan_template.html', {
 		"name": "Hoc Tu Vung Cot Loi",
 		"discount_code": "Hoc Tu Vung Cot Loi",
+		"buy_lifetime_get_3_month_display": "none !important;",
+		"bogo_display": "none !important",
 		"paypal_ID": "E286NFELMJ89C"
 		})
 
@@ -815,6 +817,8 @@ class SieuToc(View):
 	def get(self, request):
 		return render(request, 'pages/danHauer_template.html', {
 		"name": "Hoc Tieng Anh Sieu Toc",
+		"buy_lifetime_get_3_month_display": "none !important;",
+		"bogo_display": "none !important",
 		"discount_code": "SieuToc",
 		"paypal_ID": "BLAE96TWP7Z3G"
 		})
