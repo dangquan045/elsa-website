@@ -67,6 +67,7 @@
 			::-moz-placeholder     { color: black; }
 			:-ms-input-placeholder { color: black; }
 			input {color: black !important;}
+			.modal-btn:hover: {opacity: .75 !important;}
 			</style>
 		</head>
 
@@ -90,7 +91,7 @@
 								<a class="btn btn-lg btn-info" data-toggle="modal" data-target="#downloadDataModal">Download my data</a>
 							</div>
 							<br>
-								
+
 						</div>
 
 						<!-- delete message screen  -->
@@ -104,11 +105,11 @@
 								<li>Pronunciation Score</li>
 								<li>Game Scores and History</li>
 							</ul>
-	
+
 							<br>
 							<h3 >Are you sure you want to delete your account?</h3>
 							<br>
-							<a class="btn btn-lg" data-toggle="modal" data-target="#deleteModal">Delete my account</a>
+							<a class="btn btn-lg" class="modal-btn" data-toggle="modal" data-target="#deleteModal">Delete my account</a>
 							<a class="btn btn-lg btn-info cancel-btn"><strong>Just kidding</strong></a>
 						</div>
 					</div>
@@ -137,11 +138,11 @@
 							</div>
 							<div class="modal-footer" style="text-align: left !important;">
 								<hr>
-								<button type="submit" class="btn submit-btn btn-lg btn-info">Download Data</button>
+								<button type="submit" class="modal-btn" class="btn submit-btn btn-lg btn-info">Download Data</button>
 								<a class="btn" data-dismiss="modal" aria-label="Close"><strong>Cancel</strong></a>
 							</div>
 							</form>
-							
+
 						</div>
 					</div>
 				</div> <!-- end download modal -->
@@ -154,7 +155,7 @@
 								<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
 								<h1 style="color: black;"><strong>Hooooooold up!</strong></h1>
 							</div>
-							<div class="modal-body">							
+							<div class="modal-body">
 								<h5 style="font-size: 120%;">This action is permanent. Your account will be deleted immediately and you will no longer be able to log in or access this application. <strong>Are you sure?</strong></h5>
 								<form action="/dashboard" method="post">
 									<div class="input-group" style="display: block; margin: auto;">
@@ -213,7 +214,7 @@
 					}
 				}
 				window.onload = checkUrl;
-				
+
 				$("#delete-btn").click(function(){
 					$(".main-screen").toggle();
 					$(".delete-screen").toggle();

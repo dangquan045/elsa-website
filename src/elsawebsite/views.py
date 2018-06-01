@@ -993,7 +993,6 @@ class Dashboard(View):
 			TOKEN = settings.PRODUCTION_TOKEN
 
 		headers = {"x-access-token": TOKEN}
-		print headers
 		# Check if it is a fb login
 		if request_type == 'fb_login':
 			body = {"facebook_token": facebook_token}
@@ -1027,12 +1026,18 @@ class Dashboard(View):
 		elif request_type == 'delete':
 			session_token = request.POST.get('session-token')
 			facebook_token = request.POST.get('facebook_token')
+			# password = request.POST.get('password')
+			# email = request.POST.get('email')
+			# print ('delete email', email)
 			delete_headers = {"x-access-token": TOKEN, "x-session-token": session_token}
 			if(email=='facebook'):
 				body = {"type": "facebook", "facebook_token": facebook_token}
+				logging.debug("facebook body: ", body)
 			else:
 				body = {"password": password}
+			logging.debug("Delete Body: ", body)
 			response = requests.delete(settings.DELETE_URL, headers=delete_headers, json=body)
+			logging.debug("Response from delete: ", response.text)
 			success_msg = "Your account was successfully deleted. If you changed your mind, please sign up again."
 			if(response.status_code == 200):
 				return render(request, 'pages/login.html', {"error": success_msg})
@@ -1048,7 +1053,7 @@ class Dashboard(View):
 				session_token = json.loads(response.text)['session']
 				#check if captcha is valid
 				if result:
-					return render(request, 'pages/dashboard.html', {"session_token": session_token, "email": 'facebook', "facebook_token": facebook_token, "server": server})
+					return render(request, 'pages/dashboard.html', {"session_token": session_token, "email": email, "password": password, "server": server})
 				else:
 					return render(request, 'pages/user-dash.html', {"error": "Only humans allowed!", "server": server})
 			else:
