@@ -127,6 +127,7 @@ class WelcomeSpecialEN(View):
 		'deal_name': "Welcome",
 		'img_name': 'welcome.jpg',
 		'discount_code': "WelcomeSpecial",
+		'offer_valid': 'FOR 48 HOURS',
 		'paypal_code': "87BYPUDQQW4H2",
 		'card1_bg': '#f0adab',
 		'card2_bg': '#fcd8d2',
