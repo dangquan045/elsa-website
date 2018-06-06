@@ -101,12 +101,16 @@ body {
 }
 
 .typcn {
-	font-size: -webkit-xxx-large !important;
+	font-size: 3em !important;
 	color: #71b3fa !important;
 }
 
 .readmore {
-	font-size: 150% !important;
+	font-size: 100% !important;
+}
+
+.blue-text {
+	color: #71b3fa !important;
 }
 
 /* buttons  */
@@ -223,4 +227,23 @@ a.faq-link:hover {
 	-webkit-border-radius: 10px;
  -moz-border-radius: 10px;
 	border-radius: 10px;
+}
+
+
+/***** Footer *****/
+
+footer {
+	padding: 40px 0 35px 0;
+}
+
+.footer-social {
+	font-size: 50px;
+		line-height: 50px;
+}
+
+.footer-social a { color: #6aaddd; }
+.footer-social a:hover, .footer-social a:focus { color: #71b3fa; }
+
+.footer-copyright {
+	margin-top: 25px;
 }
