@@ -892,7 +892,8 @@ class VnStartUp(View):
 
 class ElsaVN(View):
 	def get(self, request):
-		return render(request, 'pages/vn-index.html')
+		# return render(request, 'pages/vn-index.html')
+		return render(request, 'layout-6/index.html')
 
 class DiscountWeek(View):
 	def get(self, request):
