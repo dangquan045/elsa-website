@@ -221,7 +221,7 @@
 					arrows: false,
 					centerMode: true,
 					centerPadding: '0px',
-					slidesToShow: 3
+					slidesToShow: 1
 					}
 				},
 				{
@@ -230,7 +230,7 @@
 					arrows: false,
 					centerMode: true,
 					centerPadding: '0px',
-					slidesToShow: 3
+					slidesToShow: 1
 					}
 				},
 				{
