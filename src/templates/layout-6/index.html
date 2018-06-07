@@ -126,7 +126,7 @@
 								<ul class="navbar-nav ml-auto">
 									<li class="nav-item nl-simple"><a class="nav-link" href="/vn">TRANG CHỦ</a></li>
 									<li class="nav-item nl-simple"><a class="nav-link" href="#about">GIỚI THIỆU</a></li>
-									<li class="nav-item nl-simple"><a class="nav-link" href="elsaspeak.com/contacts">LIÊN HỆ</a></li>
+									<li class="nav-item nl-simple"><a class="nav-link" href="/contacts">LIÊN HỆ</a></li>
 									<li class="nav-item nl-simple"><a class="nav-link" href="#faqs-1">FAQs</a></li>
 									<li class="nav-item nl-simple"><a class="nav-link btn-yellow" href="#register">ĐĂNG KÝ NGAY</a></li>
 								</ul>
@@ -213,7 +213,7 @@
 							<div class="fbox-1 box-icon-lg red-icon">
 
 								<!-- Icon -->
-								<span class="pe-7s-piggy"></span>
+								<span class="pe-7s-speaker"></span>
 
 								<!-- Title -->
 								<h5 class="h5-md">Phát âm chuẩn giọng Mỹ</h5>
@@ -231,7 +231,7 @@
 							<div class="fbox-1 box-icon-lg red-icon">
 
 								<!-- Icon -->
-								<span class="pe-7s-expand1"></span>
+								<span class="pe-7s-user"></span>
 
 								<!-- Title -->
 								<h5 class="h5-md">Lộ trình học được cá nhân hóa</h5>
@@ -249,7 +249,7 @@
 							<div class="fbox-1 box-icon-lg red-icon">
 
 								<!-- Icon -->
-								<span class="pe-7s-shield"></span>
+								<span class="pe-7s-notebook"></span>
 
 								<!-- Title -->
 								<h5 class="h5-md">Từ điển Online miễn phí</h5>
@@ -266,7 +266,7 @@
 							<div class="fbox-1 box-icon-lg red-icon">
 
 								<!-- Icon -->
-								<span class="pe-7s-shield"></span>
+								<span class="pe-7s-pen"></span>
 
 								<!-- Title -->
 								<h5 class="h5-md">Kiểm tra đầu vào miễn phí</h5>
@@ -607,7 +607,7 @@
 					<div class="more-questions-btn animated" data-animation="fadeInUp" data-animation-delay="200">
 
 						<!-- Button -->
-						<a href="#contacts-1" class="btn btn-yellow"> ĐĂNG KÝ NGAY</a>
+						<a href="#register" class="btn btn-yellow"> ĐĂNG KÝ NGAY</a>
 
 					</div>
 				</div>
@@ -812,7 +812,7 @@
 
 
 								<!-- Button -->
-								<a href="elsaspeak.com/careers" class="btn btn-lightgreen">Join Our Team</a>
+								<a href="/careers" class="btn btn-lightgreen">Join Our Team</a>
 
 							</div>
 						</div>
@@ -1205,7 +1205,7 @@
 								<h4 class="h4-xs txt-500">Bạn vẫn còn thắc mắc?</h4>
 
 								<!-- Button -->
-								<a href="elsaspeak.com/contacts" class="btn">Liên Hệ tại đây!</a>
+								<a href="/contacts" class="btn">Liên Hệ tại đây!</a>
 
 							</div>
 						</div>
@@ -1312,6 +1312,9 @@
 
 								<!-- Title -->
 								<h3 class="h3-xs">100 NGƯỜI ĐẦU TIÊN ĐĂNG KÝ SẼ ĐƯỢC GÓI GIẢM GIÁ ĐẶC BIỆT LÊN ĐẾN 80% OFF</h3>
+								<h3>GÓI TRỌN ĐỜI CHỈ CÒN <br> <strike style="color: #ccc !important;">₫ 9 triệu</strike> </h3>
+								<br>
+								<h2 class="h2-lg"><span style="color: #fecb17 !important">₫ 1.8 triệu </span></h2>
 
 							</div>
 						</div>
@@ -1356,8 +1359,8 @@
 							<h2 class="h2-lg">Nhận tư vấn miễn phí</h2>
 
 							<!-- Text -->
-							<p>THỜI GIAN ƯU ĐÃI CHỈ CÒN</p>
-							<div class="row text-center" style="display: inline-block; zoom: .75;">
+							<p style="color: #e3512b !important;">THỜI GIAN ƯU ĐÃI CHỈ CÒN</p>
+							<div class="row text-center" style="display: inline-block; zoom: .75; margin-top: 10px;">
 								<div id="clock"></div>
 							</div>
 
@@ -1370,21 +1373,29 @@
 						 <div class="col-md-10 col-lg-8 offset-md-1 offset-lg-2">
 							 <div class="form-holder">
 								<form class="nobottommargin contact-form" name="contact_form" id="contact_form" >
-										<div id="input-name" class="col-lg-12">
-											<input type="text" name="name" class="form-control name" placeholder="Họ và tên*">
-										</div>
+											<div class="col-lg-12">
 
-										<div id="input-email" class="col-lg-12">
-											<input type="text" name="email" class="form-control email" placeholder="Email*">
-										</div>
+												<input type="text" id="name" name="name" class="form-control required" placeholder="Họ và tên"/>
+											</div>
 
-										<div id="input-number" class="col-lg-12">
-											<input type="text" name="phone" class="form-control email" placeholder="Số điện thoại*">
-										</div>
+											<div class="clear-fix"></div>
 
-									<div class="col-lg-12">
-										<button name="submit" id="submit-form" type="submit" tabindex="5" value="Submit" class="btn btn-yellow form-control"  style="width: 100%; background: #feca16; border-color: #feca16; padding: 20px; font-weight: 700;">ĐĂNG KÝ NGAY</button>
-									</div>
+											<div class="col-lg-12">
+												<input type="number" id="phone" name="phone" class="required form-control" placeholder="Số điện thoại"/>
+											</div>
+
+											<div class="clear-fix"></div>
+
+											<div class="col-lg-12">
+												<input type="email" id="email" name="email" class="form-control" placeholder="Email"/>
+											</div>
+
+											<div class="clear"></div>
+
+											<div class="col-lg-12">
+												<button name="submit" id="submit-form" type="submit" tabindex="5" value="Submit" class="button button-3d nomargin btn"  style="width: 100%; background: #3da55e; border: #3da55e;">ĐĂNG KÝ MUA</button>
+											</div>
+
 
 								</form>
 							 </div>
@@ -1517,56 +1528,63 @@
 		<script src="{% static "assets/vn/js/jquery.appear.js" %}"></script>
 		<script src="{% static "assets/vn/js/slick.min.js" %}"></script>
 		<script src="{% static "assets/vn/js/jquery.magnific-popup.min.js" %}"></script>
+		<!-- <script src="{% static "assets/vn/js/formdata-polyfill/formdata.min.js" %}"></script> -->
+		<!-- <script src="https://cdn.jsdelivr.net/npm/promise-polyfill@8/dist/polyfill.min.js"></script> -->
 		<!-- <script src="{% static "assets/vn/js/jquery.ajaxchimp.min.js" %}"></script> -->
-		<script src="https://wzrd.in/standalone/formdata-polyfill"></script>
-		<script src="https://wzrd.in/standalone/promise-polyfill@latest"></script>
-		<script src="https://wzrd.in/standalone/whatwg-fetch@latest"></script>
+		<!-- <script src="{% static "assets/vn/js/whatwg-fetch/fetch.js" %}"></script> -->
 		<!-- <script src="{% static "assets/vn/js/contact-form.js" %}"></script> -->
 		<!-- <script src="{% static "assets/vn/js/quick-form.js" %}"></script> -->
 		<!-- <script src="{% static "assets/vn/js/comment-form.js" %}"></script> -->
 		<script src="{% static "assets/vn/js/jquery.validate.min.js" %}"></script>
 
 
+
+
 		<!-- Custom Script -->
 		<script src="{% static "assets/vn/js/custom.js" %}"></script>
-		<script type="text/javascript">
+		<script src="{% static "assets/vn/js/polyfill.min.js" %}"></script>
+		<script src="{% static "assets/vn/js/promise.min.js" %}"></script>
+		<script src="{% static "assets/vn/js/fetch.min.js" %}"></script>
+		<!-- <script src="https://wzrd.in/standalone/formdata-polyfill"></script> -->
+		<!-- <script src="https://wzrd.in/standalone/promise-polyfill@latest"></script> -->
+		<!-- <script src="https://wzrd.in/standalone/whatwg-fetch@latest"></script> -->
+	<script type="text/javascript">
 
-			const scriptURL = 'https://script.google.com/macros/s/AKfycbyqa9FUDbnk-3WjR4eMtQM4jw6KY2u9DnJXAvzPBhKX-Bad8ZA/exec'
-			const form = document.forms['contact_form']
-			console.log('form', form);
+		const scriptURL = 'https://script.google.com/macros/s/AKfycbyqa9FUDbnk-3WjR4eMtQM4jw6KY2u9DnJXAvzPBhKX-Bad8ZA/exec'
+		const form = document.forms['contact_form']
 
-			form.addEventListener('submit', e => {
-			console.log("submit");
-			let body = new FormData(form);
-			let email = document.getElementById('email').value;
-			if (!email.match(/@/g)) {
-				alert("Xin bạn xem lại email");
-			} else {
-					e.preventDefault()
-					fetch(scriptURL, { method: 'POST', body: body})
-					.then(response =>
-						window.location = "/payment?email=" + email + "&name=" + name
-					)
-					.catch(error => console.error('Error!', error.message))
-			}
+		form.addEventListener('submit', e => {
+		let body = new FormData(form);
+		let email = document.getElementById('email').value;
+		if (!email.match(/@/g)) {
+			alert("Xin bạn xem lại email");
+		} else {
+				e.preventDefault()
+				fetch(scriptURL, { method: 'POST', body: body})
+				.then(response =>
+					window.location = "/payment?email=" + email + "&name=" + name
+				)
+				.catch(error => console.error('Error!', error.message))
+		}
 
 
-			})
-			var $clock;
+		})
+		var $clock;
 
-			$(document).ready(function() {
-				var date = new Date('2018-06-07 05:02:12 pm');
-				// Instantiate a coutdown FlipClock
-				$clock = $("#clock").FlipClock(date, {
-					clockFace: 'TwentyFourHourClock',
-					countdown: true,
-					label: 'bottom'
-				});
-				$(".minutes > .flip-clock-label").html("PHÚT");
-				$(".hours > .flip-clock-label").html("GIỜ");
-				$(".seconds > .flip-clock-label").html("GIÂY");
+		$(document).ready(function() {
+
+			var date = new Date();
+			date.setDate(date.getDate() + 1);
+			// Instantiate a coutdown FlipClock
+			$clock = $("#clock").FlipClock(date, {
+				clockFace: 'DailyCounterClock',
+				countdown: true
 			});
-		</script>
+			$(".minutes > .flip-clock-label").html("PHÚT");
+			$(".hours > .flip-clock-label").html("GIỜ");
+			$(".seconds > .flip-clock-label").html("GIÂY");
+		});
+	</script>
 
 		<!-- HTML5 shim, for IE6-8 support of HTML5 elements. All other JS at the end of file. -->
 		<!-- [if lt IE 9]>
