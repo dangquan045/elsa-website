@@ -49,7 +49,28 @@
 
 		<!-- RESPONSIVE CSS -->
 		<link href="{% static "assets/vn/css/responsive.css" %}" rel="stylesheet">
+		<link rel="stylesheet" href="{% static "assets/flipclock/css/flipclock.css" %}">
 
+		<!-- Facebook Pixel Code -->
+		<script>
+		!function(f,b,e,v,n,t,s)
+		{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+		n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+		if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+		n.queue=[];t=b.createElement(e);t.async=!0;
+		t.src=v;s=b.getElementsByTagName(e)[0];
+		s.parentNode.insertBefore(t,s)}(window,document,'script',
+		'https://connect.facebook.net/en_US/fbevents.js');
+		 fbq('init', '1932551870109661');
+		fbq('track', 'PageView');
+		</script>
+		<noscript>
+		 <img height="1" width="1"
+		src="https://www.facebook.com/tr?id=1932551870109661&ev=PageView
+		&noscript=1"/>
+		</noscript>
+
+		<!-- End Facebook Pixel Code -->
 
 
 	</head>
@@ -139,11 +160,11 @@
 
 
 								<!-- Button -->
-								<a href="#screens-1" class="btn btn-yellow animated" data-animation="fadeInUp" data-animation-delay="200">
+								<a href="#register" class="btn btn-yellow animated" data-animation="fadeInUp" data-animation-delay="200">
 									 ĐĂNG KÝ NGAY
 								</a>
 
-								<a href="" class="btn animated" data-animation="fadeInUp" data-animation-delay="200">
+								<a href="#about" class="btn animated" data-animation="fadeInUp" data-animation-delay="200">
 									TÌM HIỂU THÊM
 								</a>
 
@@ -166,8 +187,8 @@
 
 			<!-- GIOI THIEU (About)
 			============================================= -->
-			<a name="about"></a>
-			<section id="features-1" class="wide-60 featuress-section division">
+			<!-- <a href="about"></a> -->
+			<section id="about" class="wide-60 featuress-section division">
 				<!-- SECTION TITLE 	-->
 				<div class="row">
 					<div class="col-md-10 offset-md-1 section-title">
@@ -407,7 +428,7 @@
 
 			<!-- VIDEO-3
 			============================================= -->
-			<section id="video-3" class="bg-scroll bg-purple video-section division">
+			<section id="video-3" class="bg-scroll bg-dark video-section division">
 				<div class="container">
 
 
@@ -416,12 +437,12 @@
 						<div class="col-md-10 offset-md-1 white-color section-title">
 
 							<!-- Title 	-->
-							<h2 class="h2-lg">How MobiCom Works</h2>
+							<img class="img-fluid" src="{% static "assets/img/sxsw/banner.png" %}" alt="content-image" />
 
 							<!-- Text -->
-							<p>Aliquam a augue suscipit, luctus neque purus ipsum neque dolor primis libero tempus,
-								 tempor posuere ligula varius
-							</p>
+							<p>Giải Nhất Cuộc Thi Giành Cho Các Startup Giáo Dục Uy Tín Tại Mỹ (SXSWedu)</p>
+							<!-- <p>ELSA ĐƯỢC THAM GIA CỘNG ĐỒNG 3 TRIỆU NGƯỜI HỌC ELSA TOÀN CẦU
+							</p> -->
 
 						</div> 	 <!-- End row -->
 					</div>	 <!-- END SECTION TITLE -->
@@ -440,7 +461,7 @@
 
 
 												 <!-- Title -->
-												 <h4 class="h4-xl">Modern, Powerful and Creative</h4>
+												 <h4 class="h4-xl">Công nghệ hiện đại, được người dùng yêu thích</h4>
 
 												<!-- Text -->
 												<p>Gravida donec integer ipsum porta justo at velna vitae auctor integer magna at
@@ -455,7 +476,7 @@
 												</p>
 
 												<!-- Button -->
-												<a href="#" class="btn">Discover More</a>
+												<a href="#" class="btn btn-yellow">ĐĂNG KÝ NGAY</a>
 
 
 											</div>
@@ -468,15 +489,15 @@
 
 
 												 <!-- Change the link HERE!!! -->
-												<a class="video-popup" href="https://www.youtube.com/watch?v=kuceVNBTJio">
+												<!-- <a class="video-popup" href="https://www.youtube.com/watch?v=kuceVNBTJio"> -->
 
 													<!-- Play Icon -->
-													<div class="video-block-wrapper"><div class="play-icon-green"></div></div>
+													<!-- <div class="video-block-wrapper"><div class="play-icon-green"></div></div> -->
 
 													<!-- Preview Image -->
-													<img class="img-fluid" src="{% static "assets/vn/images/image-10.png" %}" alt="video-preview">
+													<img class="img-fluid" src="{% static "assets/img/devices/screenshot.png" %}" alt="video-preview">
 
-												</a>
+												<!-- </a> -->
 
 
 											</div>
@@ -801,74 +822,6 @@
 				</div>	    <!-- End container -->
 			</section>	<!-- END TEAM-1 -->
 
-
-			<!-- STATISTIC-2
-			============================================= -->
-			<div id="statistic-2" class="wide-60 statistic-section division">
-				<div class="container">
-					<div class="row d-flex align-items-center">
-
-
-						<!-- STATISTIC IMAGE -->
-						<div class="col-md-6 col-lg-5 animated" data-animation="fadeInLeft" data-animation-delay="400">
-							<div class="statistic-img text-center m-bottom-40">
-								<img class="img-fluid" src="{% static "assets/vn/images/image-06.png" %}" alt="content-image" />
-							</div>
-						</div>	<!-- END STATISTIC IMAGE -->
-
-
-						<div class="col-md-6 col-lg-6 offset-lg-1 m-bottom-40">
-							<div class="row">
-
-
-								<!-- STATISTIC BLOCK #1 -->
-								<div class="col-sm-6 b-bottom b-right">
-									<div class="statistic-block text-center box-icon red-icon animated" data-animation="fadeInUp" data-animation-delay="300">
-										<span class="pe-7s-smile"></span>
-										<div class="statistic-number">1154</div>
-										<p class="p-md">Happy Clients</p>
-									</div>
-								</div>
-
-								<!-- STATISTIC BLOCK #2 -->
-								<div class="col-sm-6 b-bottom">
-									<div class="statistic-block text-center box-icon red-icon animated" data-animation="fadeInUp" data-animation-delay="400">
-										<span class="pe-7s-help2"></span>
-										<div class="statistic-number">409</div>
-										<p class="p-md">Tickets Closed</p>
-									</div>
-								</div>
-
-								<!-- STATISTIC BLOCK #3 -->
-								<div class="col-sm-6 b-right">
-									<div class="statistic-block text-center box-icon red-icon animated" data-animation="fadeInUp" data-animation-delay="500">
-										<span class="pe-7s-users"></span>
-										<div class="statistic-number">869</div>
-										<p class="p-md">Followers</p>
-									</div>
-								</div>
-
-								<!-- STATISTIC BLOCK #4 -->
-								<div class="col-sm-6">
-									<div class="statistic-block text-center box-icon red-icon animated" data-animation="fadeInUp" data-animation-delay="600">
-										<span class="pe-7s-coffee"></span>
-										<div class="statistic-number">901</div>
-										<p class="p-md">Cups of Coffee</p>
-									</div>
-								</div>
-
-
-							</div>
-						</div>	<!-- END STATISTIC BLOCKS -->
-
-
-					</div>	 <!-- End row -->
-				</div>	 <!-- End container -->
-			</div>	<!-- END STATISTIC-2 -->
-
-
-
-
 			<!-- TESTIMONIALS-1
 			============================================= -->
 			<section id="reviews-1" class="wide-100 reviews-section division">
@@ -1023,7 +976,7 @@
 					<div class="row">
 
 						<!-- PRESS LOGO IMAGE -->
-						<div class="col-sm-6 col-md-3 animated" data-animation="fadeInUp" data-animation-delay="300">
+						<div class="col-sm-6 col-md-2 animated" data-animation="fadeInUp" data-animation-delay="300">
 							<div class="press-logo">
 								<a href="https://ybox.assets/vn/hoc-tap/elsa-speak-ung-dung-giup-ban-ban-tieng-anh-chuan-nhu-nguoi-ban-ngu-300168">
 									<img class="img-fluid" src="{% static "assets/img/mention/ybox.jpeg" %}" alt="press-logo" />
@@ -1033,7 +986,7 @@
 
 
 						<!-- PRESS LOGO IMAGE -->
-						<div class="col-sm-6 col-md-3 animated" data-animation="fadeInUp" data-animation-delay="500">
+						<div class="col-sm-6 col-md-2 animated" data-animation="fadeInUp" data-animation-delay="500">
 							<div class="press-logo">
 								<a href="https://vnexpress.net/tin-tuc/giao-duc/hoc-tieng-anh/forbes-danh-gia-cao-phan-mem-hoc-tieng-anh-made-in-vietnam-3461685.html">
 									<img class="img-fluid" src="{% static "assets/img/mention/saigontimes.png" %}" alt="press-logo" />
@@ -1042,7 +995,7 @@
 						</div>
 
 							<!-- PRESS LOGO IMAGE -->
-							<div class="col-sm-6 col-md-3 animated" data-animation="fadeInUp" data-animation-delay="400">
+							<div class="col-sm-6 col-md-2 animated" data-animation="fadeInUp" data-animation-delay="400">
 								<div class="press-logo">
 									<a href="http://kenh14.assets/vn/bao-my-het-loi-ca-ngoi-ung-dung-hoc-tieng-anh-cua-co-gai-nguoi-viet-20160901125935953.chn">
 										<img class="img-fluid" src="{% static "assets/img/mention/kenh14.jpeg" %}" alt="press-logo" />
@@ -1051,10 +1004,29 @@
 							</div>
 
 						<!-- PRESS LOGO IMAGE -->
-						<div class="col-sm-6 col-md-3 animated" data-animation="fadeInUp" data-animation-delay="600">
+						<div class="col-sm-6 col-md-2 animated" data-animation="fadeInUp" data-animation-delay="600">
 							<div class="press-logo">
 								<a href="https://tuoitrenews.assets/vn/business/33688/two-vietnamese-app-developers-crowned-champions-at-us-eduinnovation-contest">
 									<img class="img-fluid" src="{% static "assets/img/mention/tuoitre.png" %}" alt="press-logo" />
+								</a>
+							</div>
+						</div>
+
+						<!-- PRESS LOGO IMAGE -->
+						<div class="col-sm-6 col-md-2 animated" data-animation="fadeInUp" data-animation-delay="600">
+							<div class="press-logo">
+								<a href="https://tinhte.vn/threads/android-beta-elsa-choi-game-de-noi-tieng-anh-tot-hon.2539225/">
+									<img class="img-fluid" src="{% static "assets/img/mention/tinhte.png" %}" alt="press-logo" />
+								</a>
+							</div>
+						</div>
+
+						<!-- PRESS LOGO IMAGE -->
+						<div class="col-sm-6 col-md-2 animated" data-animation="fadeInUp" data-animation-delay="600">
+							<div class="press-logo">
+								<a href="http://500.co/
+">
+									<img class="img-fluid" src="{% static "assets/img/mention/500-startups.png" %}" alt="press-logo" />
 								</a>
 							</div>
 						</div>
@@ -1249,7 +1221,7 @@
 			<!-- DOWNLOAD-2
 			============================================= -->
 			<section id="download-2" class="wide-50 download-section">
-				<div class="bg-scroll bg-inner division">
+				<div class="bg-scroll bg-dark division">
 					<div class="container white-color">
 						 <div class="row d-flex align-items-center">
 
@@ -1260,7 +1232,7 @@
 
 
 									<!-- Title -->
-									<h2 class="h2-xs animated" data-animation="fadeInRight" data-animation-delay="300">
+									<h2 class="h2-xs animated" data-animation="fadeInRight" data-animation-delay="100">
 										 Hãy nói tiếng anh hằng ngày cùng ELSA
 									</h2>
 
@@ -1271,15 +1243,15 @@
 									</p> -->
 
 									<!-- HERO STORE BADGES -->
-									<div class="stores-badge animated" data-animation="fadeInRight" data-animation-delay="500">
+									<div class="stores-badge animated" data-animation="fadeInRight" data-animation-delay="100">
 
 										<!-- AppStore -->
-										<a href="#" class="store">
+										<a href="https://itunes.apple.com/us/app/elsa-speak/id1083804886" class="store">
 											<img class="appstore-white" src="{% static "assets/vn/images/store_badges/appstore-tra-white.png" %}" width="155" height="50" alt="appstore-logo">
 										</a>
 
 										<!-- Google Play -->
-										<a href="#" class="store">
+										<a href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa" class="store">
 											<img class="googleplay-white" src="{% static "assets/vn/images/store_badges/googleplay-tra-white.png" %}" width="164" height="50" alt="googleplay-logo">
 										</a>
 
@@ -1320,7 +1292,7 @@
 							<h2 class="h2-lg">Hãy học ứng dụng cùng ELSA</h2>
 
 							<!-- Text -->
-							<p>Bạn có muốn học tiếng Anh dễ dàng và phát âm chuẩn Mỹ?</p>
+							<h4>Bạn có muốn học tiếng Anh dễ dàng và phát âm chuẩn Mỹ?</h4>
 
 						</div>
 					</div>	 <!-- END SECTION TITLE -->
@@ -1369,9 +1341,10 @@
 
 
 
-			<!-- CONTACTS-1
+			<!-- Register
 			============================================= -->
-			<section id="contacts-1" class="bg-fixed bg-lightgrey wide-30 contacts-section division">
+			<!-- <a href="register"></a> -->
+			<section id="register" class="bg-fixed bg-lightgrey wide-30 contacts-section division">
 				<div class="container">
 
 
@@ -1383,8 +1356,10 @@
 							<h2 class="h2-lg">Nhận tư vấn miễn phí</h2>
 
 							<!-- Text -->
-							<p>THỜI GIAN ƯU ĐÃI CHỈ CÒN
-							</p>
+							<p>THỜI GIAN ƯU ĐÃI CHỈ CÒN</p>
+							<div class="row text-center" style="display: inline-block; zoom: .75;">
+								<div id="clock"></div>
+							</div>
 
 						</div>
 					</div>	 <!-- END SECTION TITLE -->
@@ -1394,41 +1369,21 @@
 					 <div class="row">
 						 <div class="col-md-10 col-lg-8 offset-md-1 offset-lg-2">
 							 <div class="form-holder">
-								<form name="contactform" class="row contact-form">
+								<form class="nobottommargin contact-form" name="contact_form" id="contact_form" >
+										<div id="input-name" class="col-lg-12">
+											<input type="text" name="name" class="form-control name" placeholder="Họ và tên*">
+										</div>
 
-									<!-- Contact Form Input -->
-									<div id="input-name" class="col-lg-6">
-										<input type="text" name="name" class="form-control name" placeholder="Họ và tên*">
-									</div>
+										<div id="input-email" class="col-lg-12">
+											<input type="text" name="email" class="form-control email" placeholder="Email*">
+										</div>
 
-									<div id="input-email" class="col-lg-6">
-										<input type="text" name="email" class="form-control email" placeholder="Email Address*">
-									</div>
+										<div id="input-number" class="col-lg-12">
+											<input type="text" name="phone" class="form-control email" placeholder="Số điện thoại*">
+										</div>
 
-									<!-- Form Select -->
-									<div id="input-subject" class="col-md-12 input-subject">
-										<select id="inlineFormCustomSelect1" name="Subject" class="custom-select subject">
-											<option>This question is about...</option>
-											<option>Registering/Authorising</option>
-											<option>Using Application</option>
-											<option>Troubleshooting</option>
-											<option>Backup/Restore</option>
-											<option>Other</option>
-											</select>
-									</div>
-
-									<div id="input-message" class="col-lg-12 input-message">
-										<textarea class="form-control message" name="message" rows="6" placeholder="Your Message ..."></textarea>
-									</div>
-
-									<!-- Contact Form Button -->
-									<div class="col-lg-12 m-top-15 form-btn text-right">
-										<button type="submit" class="btn btn-sky submit">Send Your Message</button>
-									</div>
-
-									<!-- Contact Form Message -->
-									<div class="col-lg-12 contact-form-msg">
-										<span class="loading"></span>
+									<div class="col-lg-12">
+										<button name="submit" id="submit-form" type="submit" tabindex="5" value="Submit" class="btn btn-yellow form-control"  style="width: 100%; background: #feca16; border-color: #feca16; padding: 20px; font-weight: 700;">ĐĂNG KÝ NGAY</button>
 									</div>
 
 								</form>
@@ -1512,6 +1467,8 @@
 							<div class="col-md-5">
 								<div class="footer-copyright">
 									<p>&copy; 2018 <span>Elsa CORP</span> All Rights Reserved</p>
+									<p>Email: <a href="mailto:sales@elsanow.io">sales@elsanow.io</a></p>
+									<p>Phone: <a href="tel:(+84) 962 787 362">(+84) 962 787 362</a></p>
 								</div>
 							</div>
 
@@ -1553,20 +1510,63 @@
 		<script src="{% static "assets/vn/js/fontawesome-all.js" %}"></script>
 		<script src="{% static "assets/vn/js/modernizr.custom.js"%}"></script>
 		<script src="{% static "assets/vn/js/jquery.easing.js" %}"></script>
-		<script src="{% static "assets/vn/js/retina.js" %}"></script>
+		<!-- <script src="{% static "assets/vn/js/retina.js" %}"></script> -->
+		<script src="{% static "assets/flipclock/js/compiled/flipclock.js" %}"></script>
 		<script src="{% static "assets/vn/js/jquery.stellar.min.js" %}"></script>
 		<script src="{% static "assets/vn/js/jquery.scrollto.js" %}"></script>
 		<script src="{% static "assets/vn/js/jquery.appear.js" %}"></script>
 		<script src="{% static "assets/vn/js/slick.min.js" %}"></script>
 		<script src="{% static "assets/vn/js/jquery.magnific-popup.min.js" %}"></script>
-		<script src="{% static "assets/vn/js/jquery.ajaxchimp.min.js" %}"></script>
-		<script src="{% static "assets/vn/js/contact-form.js" %}"></script>
-		<script src="{% static "assets/vn/js/quick-form.js" %}"></script>
-		<script src="{% static "assets/vn/js/comment-form.js" %}"></script>
+		<!-- <script src="{% static "assets/vn/js/jquery.ajaxchimp.min.js" %}"></script> -->
+		<script src="https://wzrd.in/standalone/formdata-polyfill"></script>
+		<script src="https://wzrd.in/standalone/promise-polyfill@latest"></script>
+		<script src="https://wzrd.in/standalone/whatwg-fetch@latest"></script>
+		<!-- <script src="{% static "assets/vn/js/contact-form.js" %}"></script> -->
+		<!-- <script src="{% static "assets/vn/js/quick-form.js" %}"></script> -->
+		<!-- <script src="{% static "assets/vn/js/comment-form.js" %}"></script> -->
 		<script src="{% static "assets/vn/js/jquery.validate.min.js" %}"></script>
+
 
 		<!-- Custom Script -->
 		<script src="{% static "assets/vn/js/custom.js" %}"></script>
+		<script type="text/javascript">
+
+			const scriptURL = 'https://script.google.com/macros/s/AKfycbyqa9FUDbnk-3WjR4eMtQM4jw6KY2u9DnJXAvzPBhKX-Bad8ZA/exec'
+			const form = document.forms['contact_form']
+			console.log('form', form);
+
+			form.addEventListener('submit', e => {
+			console.log("submit");
+			let body = new FormData(form);
+			let email = document.getElementById('email').value;
+			if (!email.match(/@/g)) {
+				alert("Xin bạn xem lại email");
+			} else {
+					e.preventDefault()
+					fetch(scriptURL, { method: 'POST', body: body})
+					.then(response =>
+						window.location = "/payment?email=" + email + "&name=" + name
+					)
+					.catch(error => console.error('Error!', error.message))
+			}
+
+
+			})
+			var $clock;
+
+			$(document).ready(function() {
+				var date = new Date('2018-06-07 05:02:12 pm');
+				// Instantiate a coutdown FlipClock
+				$clock = $("#clock").FlipClock(date, {
+					clockFace: 'TwentyFourHourClock',
+					countdown: true,
+					label: 'bottom'
+				});
+				$(".minutes > .flip-clock-label").html("PHÚT");
+				$(".hours > .flip-clock-label").html("GIỜ");
+				$(".seconds > .flip-clock-label").html("GIÂY");
+			});
+		</script>
 
 		<!-- HTML5 shim, for IE6-8 support of HTML5 elements. All other JS at the end of file. -->
 		<!-- [if lt IE 9]>
