@@ -30,38 +30,48 @@ class SuperSale(View):
 	def get(self, request):
 		country = _getIP(request)
 		if(country == 'VN'):
-			return render(request, 'promo_campaigns/supersale-vn.html', {
-			'img_name': 'lunar-newyear.jpg',
-			'deal_name': "Lunar New Year",
-			'paypal_code': "P44Y5XER6M6A2",
-			'card1_bg': "#e7ce4f",
-			'card2_bg': "#85d7d9",
-			'buy_lifetime_get_1_year_display': 'none !important',
-			'buy_lifetime_get_3_month_display': 'none !important;',
+			return render(request, 'promo_campaigns/new-holiday-vn_template.html', {
+				'img_name': 'holiday-special.jpg',
+				'deal_name': "Elsa Super Sale",
+				'discount_code': "ElsaSuperSale",
+				'paypal_code': "J7JHVNTAFY4YS",
+				'offer_valid': '24/04 - 05/05',
+				'card1_bg': '#f0adab',
+				'card2_bg': '#fcd8d2',
+				'special_bogo_display': 'none !important;',
+				'buy_lifetime_get_3_month_display': 'none !important;',
+				'buy_lifetime_get_1_year_display': 'none !important;',
+				'bogo_display': 'none !important;'
 			})
 		else:
-			return render(request, 'promo_campaigns/supersale.html', {
-			'img_name': 'lunar-newyear.jpg',
-			'deal_name': "Lunar New Year",
-			'card1_bg': "#e7ce4f",
-			'card2_bg': "#85d7d9",
-			'discount_code': "ElsaSuperSale",
-			'paypal_code': "P44Y5XER6M6A2",
-			'buy_lifetime_get_1_year_display': 'none !important',
-			'buy_lifetime_get_3_month_display': 'none !important;',
+			return render(request, 'promo_campaigns/new-holidayspecial-template.html', {
+				'img_name': 'holiday-special.jpg',
+				'deal_name': "Elsa Super Sale",
+				'discount_code': "ElsaSuperSale",
+				'paypal_code': "J7JHVNTAFY4YS",
+				'offer_valid': '24/04 - 05/05',
+				'card1_bg': '#f0adab',
+				'card2_bg': '#fcd8d2',
+				'special_bogo_display': 'none !important;',
+				'buy_lifetime_get_3_month_display': 'none !important;',
+				'buy_lifetime_get_1_year_display': 'none !important;',
+				'bogo_display': 'none !important;'
 			})
 
 class SuperSaleVN(View):
 	def get(self, request):
-		return render(request, 'promo_campaigns/supersale-vn.html', {
-		'img_name': 'lunar-newyear.jpg',
-		'deal_name': "Lunar New Year",
-		'discount_code': "ElsaSuperSale",
-		'card1_bg': "#e7ce4f",
-		'card2_bg': "#85d7d9",
-		'paypal_code': "P44Y5XER6M6A2",
-		'buy_lifetime_get_1_year_display': 'none !important',
-		'buy_lifetime_get_3_month_display': 'none !important;',
+		return render(request, 'promo_campaigns/new-holiday-vn_template.html', {
+			'img_name': 'holiday-special.jpg',
+			'deal_name': "Elsa Super Sale",
+			'discount_code': "ElsaSuperSale",
+			'paypal_code': "J7JHVNTAFY4YS",
+			'offer_valid': '24/04 - 05/05',
+			'card1_bg': '#f0adab',
+			'card2_bg': '#fcd8d2',
+			'special_bogo_display': 'none !important;',
+			'buy_lifetime_get_3_month_display': 'none !important;',
+			'buy_lifetime_get_1_year_display': 'none !important;',
+			'bogo_display': 'none !important;'
 		})
 
 # class SuperSale(View):
@@ -722,7 +732,7 @@ class Phil(View):
 	def get(self, request):
 		return render(request, 'promo_campaigns/english_chinese_template.html', {
 		"name": "English Excellence",
-		"buy_one_year_get_three_month": "block !important",
+		"buy_one_year_get_three_month": "none !important",
 		"offer_valid": "5/28 - 06/03",
 		"discount_code": "EE",
 		"paypal_ID": "ZYHCD4FJEUXUA",
