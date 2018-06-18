@@ -50,6 +50,12 @@
 		<!-- RESPONSIVE CSS -->
 		<link href="{% static "assets/vn/css/responsive.css" %}" rel="stylesheet">
 		<link rel="stylesheet" href="{% static "assets/flipclock/css/flipclock.css" %}">
+		<style>
+			div.m-img {
+				background-color: white !important;
+				height: 275px !important;
+			}
+		</style>
 
 		<!-- Facebook Pixel Code -->
 		<script>
@@ -101,7 +107,6 @@
 
 
 
-
 			<!-- HEADER
 			============================================= -->
 			<header id="header" class="header">
@@ -136,8 +141,6 @@
 					</div>	  <!-- End container -->
 				</nav>	   <!-- End navbar  -->
 			</header>	<!-- END HEADER -->
-
-
 
 
 			<!-- HERO-4
@@ -181,8 +184,6 @@
 
 				</div>	   <!-- End container -->
 			</section>	<!-- END HERO-4 -->
-
-
 
 
 			<!-- GIOI THIEU (About)
@@ -290,86 +291,9 @@
 				 </div>	   <!-- End container -->
 			</section>	<!-- END FEATURES-1 -->
 
-
-
-
 			<!-- CONTENT-1
 			============================================= -->
 			<section id="content-1" class="bg-fixed wide-60 content-section division">
-				<div class="container">
-					 <div class="row d-flex align-items-center">
-
-
-							 <div class="col-md-12 col-lg-6 m-bottom-40">
-							<div class="row">
-
-								<h2 class="h2-lg">TRỞ THÀNH CAO THỦ TIẾNG ANH</h2>
-								<!-- STATISTIC BLOCK #1 -->
-								<div class="col-sm-12 col-md-6 b-bottom b-right">
-									<div class="statistic-block text-center box-icon red-icon animated" data-animation="fadeInUp" data-animation-delay="300">
-										<span class="pe-7s-smile"></span>
-										<!-- <div class="statistic-number">1154</div> -->
-										<p class="p-md">80% người dùng phát âm chuẩn xác hơn sau khi dùng ELSA</p>
-									</div>
-								</div>
-
-								<!-- STATISTIC BLOCK #2 -->
-								<div class="col-sm-12 col-md-6 b-bottom">
-									<div class="statistic-block text-center box-icon red-icon animated" data-animation="fadeInUp" data-animation-delay="400">
-										<span class="pe-7s-help2"></span>
-										<!-- <div class="statistic-number">409</div> -->
-										<p class="p-md">Đạt điểm cao hơn trong các kì thi nói tiếng Anh (IELTS,TOELF, TOEIC)</p>
-									</div>
-								</div>
-
-								<!-- STATISTIC BLOCK #3 -->
-								<div class="col-sm-12 col-md-6 b-right">
-									<div class="statistic-block text-center box-icon red-icon animated" data-animation="fadeInUp" data-animation-delay="500">
-										<span class="pe-7s-users"></span>
-										<!-- <div class="statistic-number">869</div> -->
-										<p class="p-md">Dễ dàng tiếp cận với công việc mơ ước với khả năng phát âm chuẩn khi phỏng vấn việc làm</p>
-									</div>
-								</div>
-
-								<!-- STATISTIC BLOCK #4 -->
-								<div class="col-sm-12 col-md-6">
-									<div class="statistic-block text-center box-icon red-icon animated" data-animation="fadeInUp" data-animation-delay="600">
-										<span class="pe-7s-coffee"></span>
-										<!-- <div class="statistic-number">901</div> -->
-										<p class="p-md">Giao tiếp sành điệu, tự tin như người bản xứ</p>
-									</div>
-								</div>
-								<div class="container text-center">
-										<!-- Button -->
-									 <a href="#register" class="btn btn-yellow animated" data-animation="fadeInUp" data-animation-delay="500">
-											ĐĂNG KÝ NGAY
-									 </a>
-
-								</div>
-
-
-							</div>
-						</div>	<!-- END STATISTIC BLOCKS -->
-
-
-						 <!-- CONTENT IMAGE -->
-						<div class="col-md-12 col-lg-6 animated" data-animation="fadeInLeft" data-animation-delay="500">
-							<div class="content-img">
-								<img class="img-fluid" src="{% static "assets/img/devices/feature-img.png" %}" alt="content-image" width="75%;" />
-							 </div>
-						</div>
-
-
-					 </div>	   <!-- End row -->
-				 </div>	   <!-- End container -->
-			</section>	<!-- END CONTENT-1 -->
-
-
-
-
-			<!-- CONTENT-4
-			============================================= -->
-			<section id="content-4" class="bg-scroll bg-lightgrey wide-60 content-section division">
 				<div class="container">
 						<div class="col-md-10 offset-md-1 section-title">
 
@@ -437,118 +361,203 @@
 						</a>
 
 				 </div>
+			</section>	<!-- END CONTENT-1 -->
+
+			<!-- CONTENT-4
+			============================================= -->
+			<section id="content-4" class="bg-scroll bg-lightgrey wide-60 content-section division">
+				<div class="container">
+					 <div class="row d-flex align-items-center">
+
+
+							 <div class="col-md-12 col-lg-6 m-bottom-40">
+							<div class="row">
+
+								<h2 class="h2-lg">TRỞ THÀNH CAO THỦ TIẾNG ANH</h2>
+								<!-- STATISTIC BLOCK #1 -->
+								<div class="col-sm-12 col-md-6 b-bottom b-right">
+									<div class="statistic-block text-center box-icon red-icon animated" data-animation="fadeInUp" data-animation-delay="300">
+										<span class="pe-7s-smile"></span>
+										<!-- <div class="statistic-number">1154</div> -->
+										<p class="p-md">80% người dùng phát âm chuẩn xác hơn sau khi dùng ELSA</p>
+									</div>
+								</div>
+
+								<!-- STATISTIC BLOCK #2 -->
+								<div class="col-sm-12 col-md-6 b-bottom">
+									<div class="statistic-block text-center box-icon red-icon animated" data-animation="fadeInUp" data-animation-delay="400">
+										<span class="pe-7s-help2"></span>
+										<!-- <div class="statistic-number">409</div> -->
+										<p class="p-md">Đạt điểm cao hơn trong các kì thi nói tiếng Anh (IELTS,TOELF, TOEIC)</p>
+									</div>
+								</div>
+
+								<!-- STATISTIC BLOCK #3 -->
+								<div class="col-sm-12 col-md-6 b-right">
+									<div class="statistic-block text-center box-icon red-icon animated" data-animation="fadeInUp" data-animation-delay="500">
+										<span class="pe-7s-users"></span>
+										<!-- <div class="statistic-number">869</div> -->
+										<p class="p-md">Dễ dàng tiếp cận với công việc mơ ước với khả năng phát âm chuẩn khi phỏng vấn việc làm</p>
+									</div>
+								</div>
+
+								<!-- STATISTIC BLOCK #4 -->
+								<div class="col-sm-12 col-md-6">
+									<div class="statistic-block text-center box-icon red-icon animated" data-animation="fadeInUp" data-animation-delay="600">
+										<span class="pe-7s-coffee"></span>
+										<!-- <div class="statistic-number">901</div> -->
+										<p class="p-md">Giao tiếp sành điệu, tự tin như người bản xứ</p>
+									</div>
+								</div>
+								<div class="container text-center">
+										<!-- Button -->
+									 <a href="#register" class="btn btn-yellow animated" data-animation="fadeInUp" data-animation-delay="500">
+											ĐĂNG KÝ NGAY
+									 </a>
+
+								</div>
+
+
+							</div>
+						</div>	<!-- END STATISTIC BLOCKS -->
+
+
+						 <!-- CONTENT IMAGE -->
+						<div class="col-md-12 col-lg-6 animated" data-animation="fadeInLeft" data-animation-delay="500">
+							<div class="content-img">
+								<img class="img-fluid" src="{% static "assets/img/devices/feature-img.png" %}" alt="content-image" width="75%;" />
+							 </div>
+						</div>
+
+
+					 </div>	   <!-- End row -->
+				 </div>	   <!-- End container -->
+
 			</section>	<!-- END CONTENT-4 -->
 
-
-
-
-			<!-- VIDEO-3
-			============================================= -->
-			<!-- <section id="video-3" class="bg-scroll bg-dark video-section division"> -->
-				<!-- <div class="container"> -->
-
-
-					<!-- SECTION TITLE -->
-					<!-- <div class="row"> -->
-						<!-- <div class="col-md-10 offset-md-1 white-color section-title"> -->
-
+			<section class="bg-lightgrey wide-50" style="margin-bottom: 0 !important;">
+				<div class="container text-center">
+					<div class="row">
+						<div class="col-md-10 offset-md-1 section-title">
 							<!-- Title 	-->
-							<!-- <img class="img-fluid" src="{% static "assets/img/sxsw/banner.png" %}" alt="content-image" /> -->
+							<h2 class="h2-lg">CÒN CHẦN CHỜ GÌ NỮA MÀ KHÔNG ĐĂNG KÝ NGAY</h2>
+							<a href="#register" class="btn btn-yellow">ĐĂNG KÝ NGAY</a>
+							<!-- <div class="text-center" style="margin-top: 50px;"> -->
 
-							<!-- Text -->
-							<!-- <p>Giải Nhất Cuộc Thi Giành Cho Các Startup Giáo Dục Uy Tín Tại Mỹ (SXSWedu)</p> -->
-							<!-- <p>ELSA ĐƯỢC THAM GIA CỘNG ĐỒNG 3 TRIỆU NGƯỜI HỌC ELSA TOÀN CẦU
-							</p> -->
+							<!-- </div> -->
+						</div>
+					</div>
+				</div>
+			</section>
 
-						<!-- </div> 	  -->
-						<!-- End row -->
-					<!-- </div>	  -->
-					<!-- END SECTION TITLE -->
+			<section id="features-4" class="wide-80 bg-lightgrey featuress-section" style="padding-top: 0 !important; padding-bottom: 0 !important;">
 
+				<div class="bg-scroll bg-inner bg-purple division ">
+					<div class="container white-color">
+						 <div class="row d-flex align-items-center">
 
-					 <!-- <div class="row">
-						 <div class="video-inner-bg">
-							 <div class="col-xl-10 offset-xl-1">
-								 <div class="video-content">
-									 <div class="row d-flex align-items-center"> -->
-
-
-										 <!-- VIDEO TEXT -->
-										 <!-- <div class="col-md-7">
-											 <div class="video-txt p-right-30"> -->
+							<!-- LEFT SIDE CONTENT -->
+							<div class="col-md-4 text-right">
 
 
-												 <!-- Title -->
-												 <!-- <h4 class="h4-xl">Công nghệ hiện đại, được người dùng yêu thích</h4> -->
+								<!-- FEATURE BOX #1 -->
+								<div class="fbox-4 box-icon-md m-bottom-35 ind-15 animated" data-animation="fadeInRight" data-animation-delay="300">
 
-												<!-- Text -->
-												<!-- <p>Gravida donec integer ipsum porta justo at velna vitae auctor integer magna at
-													 risus auctor purus rutrum primis ultrice ligula luctus impedit magna dolor vitae
-													 risus auctor purus pretium
-												</p> -->
+									<!-- Icon -->
+									<span class="pe-7s-news-paper"></span>
 
-												<!-- Text  -->
-												<!-- <p>Donec enim ipsum porta justo integer at velna vitae auctor integer congue magna
-													 at risus auctor purus unt pretium ligula rutrum sapien ultrice eros dolor luctus
-													 odio placerat massa magna cursus
-												</p> -->
+									<!-- Title -->
+									<h5 class="h5-md">Bài kiểm tra phát âm đầu vào</h5>
 
-												<!-- Button -->
-												<!-- <a href="#" class="btn btn-yellow">ĐĂNG KÝ NGAY</a> -->
+									<!-- Text -->
+									<!-- <p>Purus ipsum neque primis libero tempor posuere in ligula varius ipsum</p> -->
+
+								</div>
 
 
-											<!-- </div> -->
-										 <!-- </div>	 -->
-										 <!-- END VIDEO TEXT -->
+								<!-- FEATURE BOX #2 -->
+								<div class="fbox-4 box-icon-md ind-15 animated" data-animation="fadeInRight" data-animation-delay="400">
+
+									<!-- Icon -->
+									<span class="pe-7s-world"></span>
+
+									<!-- Title -->
+									<h5 class="h5-md">12 cấp độ chuẩn quốc tế</h5>
+
+									<!-- Text -->
+									<!-- <p>Semper a augue suscipit, luctus neque purus ipsum neque primis libero</p> -->
+
+								</div>
 
 
-										 <!-- VIDEO PREVIEW -->
-										 <!-- <div class="col-md-5"> -->
-											 <!-- <div class="video-preview text-center"> -->
+							</div>	<!--END LEFT SIDE CONTENT -->
 
 
-												 <!-- Change the link HERE!!! -->
-												<!-- <a class="video-popup" href="https://www.youtube.com/watch?v=kuceVNBTJio"> -->
+							<!-- FEATURE IMAGE -->
+							<div class="col-md-4">
+								<div class="fbox-4-img text-center ind-10">
 
-													<!-- Play Icon -->
-													<!-- <div class="video-block-wrapper"><div class="play-icon-green"></div></div> -->
+									<!-- Change the link HERE!!! -->
+									<!-- <a class="video-popup" href="https://www.youtube.com/watch?v=kuceVNBTJio"> -->
 
-													<!-- Preview Image -->
-													<!-- <img class="img-fluid" src="{% static "assets/img/devices/screenshot.png" %}" alt="video-preview"> -->
+										<!-- Play Icon -->
+										<!-- <div class="video-block-wrapper"><div class="play-icon-green"></div></div> -->
 
-												<!-- </a> -->
+										<!-- Preview Image -->
+										<img class="img-fluid" src="{% static "assets/img/devices/about-img.png" %}" alt="features-image">
 
+									</a>
 
-											<!-- </div> -->
-										 <!-- </div>	 -->
-										 <!-- END VIDEO PREVIEW -->
-
-
-									 <!-- </div>	 -->
-									 <!-- End row -->
-								 <!-- </div>	 -->
-								 <!-- End video-content -->
-							 <!-- </div>	 -->
-								<!-- END CONTENT TEXT -->
-						 <!-- </div>	 -->
-							 <!-- End Inner Background -->
-					 <!-- </div>	 -->
-							<!-- End row -->
+								</div>
+							</div>
 
 
-				 <!-- </div>	 -->
-						<!-- End container -->
-			<!-- </section> -->
-				<!-- END VIDEO-3 -->
+							<!-- RIGHT SIDE CONTENT -->
+							<div class="col-md-4">
 
 
+								<!-- FEATURE BOX #3 -->
+								<div class="fbox-4 box-icon-md m-bottom-35 ind-15 animated" data-animation="fadeInLeft" data-animation-delay="300">
+
+									<!-- Icon -->
+									<span class="pe-7s-volume"></span>
+
+									<!-- Title -->
+									<h5 class="h5-md">800 bài học phát âm</h5>
+
+									<!-- Text -->
+									<!-- <p>Semper a augue suscipit, luctus neque purus ipsum neque primis libero</p> -->
+
+								</div>
 
 
+								<!-- FEATURE BOX #4 -->
+								<div class="fbox-4 box-icon-md ind-15 animated" data-animation="fadeInLeft" data-animation-delay="400">
+
+									<!-- Icon -->
+									<span class="pe-7s-notebook"></span>
+
+									<!-- Title -->
+									<h5 class="h5-md">Kho từ điển tiếng Anh phát âm chuyên dụng </h5>
+
+									<!-- Text -->
+									<!-- <p>Luctus neque purus ipsum neque primis libero tempor ligula varius ipsum</p> -->
+
+								</div>
 
 
+							</div>	<!-- END RIGHT SIDE CONTENT -->
 
-	<!-- TEAM-1
-			============================================= -->
+
+						 </div>	   <!-- End row -->
+					 </div>	   <!-- End container -->
+				 </div>		<!-- End Inner Background -->
+
+				 </div>
+
+
+			</section>	<!-- END FEATURES-4 -->
+
 			<section id="team-1" class="bg-fixed bg-lightgrey wide-50 team-section division">
 				<div class="container">
 
@@ -558,7 +567,7 @@
 						<div class="col-md-10 offset-md-1 section-title">
 
 							<!-- Title 	-->
-							<h2 class="h2-lg">ĐỘI NGŨ CHUYÊN GIA QUỐC TẾ</h2>
+							<h2 class="h2-md">ĐỘI NGŨ CHUYÊN GIA QUỐC TẾ</h2>
 
 							<!-- Text -->
 							<!-- <p>ELSA toàn cao thủ quốc tế!
@@ -708,16 +717,6 @@
 										<ul class="text-center clearfix">
 											<li><a href="#" class="ico-linkedin"><i class="fab fa-linkedin-in"></i></a></li>
 											<li><a href="#" class="ico-twitter"><i class="fab fa-twitter"></i></a></li>
-
-											<!--
-											<li><a href="#" class="ico-behance"><i class="fab fa-behance"></i></a></li>
-											<li><a href="#" class="ico-instagram"><i class="fab fa-instagram"></i></a></li>
-											<li><a href="#" class="ico-pinterest"><i class="fab fa-pinterest-p"></i></a></li>
-											<li><a href="#" class="ico-google-plus"><i class="fab fa-google-plus-g"></i></a></li>
-											<li><a href="#" class="ico-linkedin"><i class="fab fa-linkedin-in"></i></a></li>
-											<li><a href="#" class="ico-tumblr"><i class="fab fa-tumblr"></i></a></li>
-											<li><a href="#" class="ico-youtube"><i class="fab fa-youtube"></i></a></li>
-											<li><a href="#" class="ico-vk"><i class="fab fa-vk"></i></a></li>-->
 										</ul>
 									</div>
 
@@ -735,11 +734,6 @@
 						<div class="col-lg-10 offset-lg-1">
 							<div class="join-team text-center m-top-25">
 
-								<!-- Title -->
-								<!-- <h4 class="h4-md"><span>Elsa đang tuyễn người!</span> Hãy cùng hợp tác với ELSA</h4> -->
-
-
-
 								<!-- Button -->
 								<a href="#register" class="btn btn-yellow">ĐĂNG KÝ NGAY</a>
 
@@ -750,6 +744,89 @@
 
 				</div>	    <!-- End container -->
 			</section>	<!-- END TEAM-1 -->
+
+				<!-- MORE APPS
+			============================================= -->
+			<section id="more-apps" class="wide-60 moreapps-section division">
+				<div class="container">
+
+
+					<!-- SECTION TITLE -->
+					<div class="row">
+						<div class="col-md-10 offset-md-1 section-title">
+
+							<!-- Title 	-->
+							<h2 class="h2-md">THAM GIA CỘNG ĐỒNG 3 TRIỆU NGƯỜI HỌC ELSA TOÀN CẦU</h2>
+
+						</div>
+					</div>	 <!-- END SECTION TITLE -->
+
+
+					<div class="row">
+						<div class="col-lg-10 offset-lg-1">
+							<div class="row">
+
+								<!-- OTHER APP #1 -->
+								<div class="col-md-4 animated" data-animation="fadeInUp" data-animation-delay="300">
+									<div class="more-app-box text-center m-bottom-40">
+
+										<div class="m-img">
+											<img class="img-fluid" src="{% static "assets/img/backgrounds/maxresdefault.jpg" %}" width="200" height="150" alt="app-logo">
+										</div>
+
+										<!-- Text -->
+										<p>Hơn 2 triệu người dùng trên toàn thế giới</p>
+
+
+									</div>
+								</div>	<!-- END OTHER APP #1 -->
+
+								<!-- OTHER APP #2 -->
+								<div class="col-md-4 animated" data-animation="fadeInUp" data-animation-delay="400">
+									<div class="more-app-box text-center m-bottom-40">
+
+										<div class="m-img">
+											<img class="img-fluid" src="{% static "assets/img/mention/sxsw-prize.png" %}" width="100%" height="100" alt="SXSW">
+										</div>
+
+										<!-- Text -->
+										<p>Giải Nhất Cuộc Thi Giành Cho Các Startup Giáo Dục Uy Tín Tại Mỹ (SXSWedu)</p>
+
+
+									</div>
+								</div>	<!-- END OTHER APP #2 -->
+
+								<!-- OTHER APP #3 -->
+								<div class="col-md-4 animated" data-animation="fadeInUp" data-animation-delay="500">
+									<div class="more-app-box text-center m-bottom-40">
+
+										<div class="m-img">
+											<img class="img-fluid" src="{% static "assets/img/devices/phone-demo.png" %}" width="100%" height="150" alt="app-logo">
+										</div>
+
+
+										<!-- Text -->
+										<p>Chương trình học được chuẩn hóa quốc tế. Áp dụng cho một số chương trình học ngoại ngữ bổ sung MBA tại Mỹ</p>
+
+
+									</div>
+								</div>	<!-- END OTHER APP #3 -->
+
+							</div>
+
+						</div>
+					</div>	 <!-- End row -->
+					<div class="container text-center">
+							<!-- Button -->
+						 <a href="#register" class="btn btn-yellow animated" data-animation="fadeInUp" data-animation-delay="500">
+								ĐĂNG KÝ NGAY
+						 </a>
+
+					</div>
+
+
+				</div>	   <!-- End container -->
+			</section>	<!-- END MORE APPS -->
 
 			<!-- TESTIMONIALS-1
 			============================================= -->
@@ -882,135 +959,9 @@
 				</div>	   <!-- End container -->
 			</section>	<!-- END TESTIMONIALS-1 -->
 
-	<!-- FEATURES-4
+			<!-- PRESS-1
 			============================================= -->
-			<section style="margin-bottom: 0 !important;">
-				<div class="container text-center">
-					<div class="row">
-						<div class="col-md-10 offset-md-1 section-title">
-							<!-- Title 	-->
-							<h2 class="h2-lg">CÒN CHẦN CHỜ GÌ NỮA MÀ KHÔNG ĐĂNG KÝ NGAY</h2>
-							<a href="#register" class="btn btn-yellow">ĐĂNG KÝ NGAY</a>
-							<!-- <div class="text-center" style="margin-top: 50px;"> -->
-
-							<!-- </div> -->
-						</div>
-					</div>
-				</div>
-			</section>
-			<section id="features-4" class="wide-80 featuress-section">
-
-				<div class="bg-scroll bg-inner bg-purple division ">
-					<div class="container white-color">
-						 <div class="row d-flex align-items-center">
-
-							<!-- LEFT SIDE CONTENT -->
-							<div class="col-md-4 text-right">
-
-
-								<!-- FEATURE BOX #1 -->
-								<div class="fbox-4 box-icon-md m-bottom-35 ind-15 animated" data-animation="fadeInRight" data-animation-delay="300">
-
-									<!-- Icon -->
-									<span class="pe-7s-news-paper"></span>
-
-									<!-- Title -->
-									<h5 class="h5-md">Bài kiểm tra phát âm đầu vào</h5>
-
-									<!-- Text -->
-									<!-- <p>Purus ipsum neque primis libero tempor posuere in ligula varius ipsum</p> -->
-
-								</div>
-
-
-								<!-- FEATURE BOX #2 -->
-								<div class="fbox-4 box-icon-md ind-15 animated" data-animation="fadeInRight" data-animation-delay="400">
-
-									<!-- Icon -->
-									<span class="pe-7s-world"></span>
-
-									<!-- Title -->
-									<h5 class="h5-md">12 cấp độ chuẩn quốc tế</h5>
-
-									<!-- Text -->
-									<!-- <p>Semper a augue suscipit, luctus neque purus ipsum neque primis libero</p> -->
-
-								</div>
-
-
-							</div>	<!--END LEFT SIDE CONTENT -->
-
-
-							<!-- FEATURE IMAGE -->
-							<div class="col-md-4">
-								<div class="fbox-4-img text-center ind-10">
-
-									<!-- Change the link HERE!!! -->
-									<!-- <a class="video-popup" href="https://www.youtube.com/watch?v=kuceVNBTJio"> -->
-
-										<!-- Play Icon -->
-										<!-- <div class="video-block-wrapper"><div class="play-icon-green"></div></div> -->
-
-										<!-- Preview Image -->
-										<img class="img-fluid" src="{% static "assets/img/devices/about-img.png" %}" alt="features-image">
-
-									</a>
-
-								</div>
-							</div>
-
-
-							<!-- RIGHT SIDE CONTENT -->
-							<div class="col-md-4">
-
-
-								<!-- FEATURE BOX #3 -->
-								<div class="fbox-4 box-icon-md m-bottom-35 ind-15 animated" data-animation="fadeInLeft" data-animation-delay="300">
-
-									<!-- Icon -->
-									<span class="pe-7s-volume"></span>
-
-									<!-- Title -->
-									<h5 class="h5-md">800 bài học phát âm</h5>
-
-									<!-- Text -->
-									<!-- <p>Semper a augue suscipit, luctus neque purus ipsum neque primis libero</p> -->
-
-								</div>
-
-
-								<!-- FEATURE BOX #4 -->
-								<div class="fbox-4 box-icon-md ind-15 animated" data-animation="fadeInLeft" data-animation-delay="400">
-
-									<!-- Icon -->
-									<span class="pe-7s-notebook"></span>
-
-									<!-- Title -->
-									<h5 class="h5-md">Kho từ điển tiếng Anh phát âm chuyên dụng </h5>
-
-									<!-- Text -->
-									<!-- <p>Luctus neque purus ipsum neque primis libero tempor ligula varius ipsum</p> -->
-
-								</div>
-
-
-							</div>	<!-- END RIGHT SIDE CONTENT -->
-
-
-						 </div>	   <!-- End row -->
-					 </div>	   <!-- End container -->
-				 </div>		<!-- End Inner Background -->
-
-				 </div>
-
-
-			</section>	<!-- END FEATURES-4 -->
-
-
-
-		<!-- PRESS-1
-		============================================= -->
-		<div id="press-1" class="bg-lightgrey wide-100 press-section division">
+			<div id="press-1" class="bg-lightgrey wide-100 press-section division">
 			<div class="container">
 
 
@@ -1100,8 +1051,169 @@
 
 			</div>	   <!-- End container -->
 		</div>	  <!-- END PRESS-1 -->
-			<!-- FAQs-1
+
+			<!-- DOWNLOAD App Screen
 			============================================= -->
+			<section id="download-2" class="wide-50 download-section" style="padding-top: 0 !important;">
+				<div class="bg-scroll bg-dark division">
+					<div class="container white-color">
+						 <div class="row d-flex align-items-center">
+
+
+							<!-- DOWNLOAD TXT -->
+							<div class="col-md-7 col-lg-7">
+								<div class="download-txt ind-45">
+
+
+									<!-- Title -->
+									<h2 class="h2-xs animated" data-animation="fadeInRight" data-animation-delay="100">
+										 Hãy nói tiếng anh hằng ngày cùng ELSA
+									</h2>
+
+									<!-- Text -->
+									<!-- <p class="p-lg animated" data-animation="fadeInRight" data-animation-delay="400">
+										 Feugiat eros, ac tincidunt ligula massa in faucibus orci luctus posuere cubilia curae integer
+										 congue leo metus
+									</p> -->
+
+									<!-- HERO STORE BADGES -->
+									<div class="stores-badge animated" data-animation="fadeInRight" data-animation-delay="100">
+
+										<!-- AppStore -->
+										<a href="https://itunes.apple.com/us/app/elsa-speak/id1083804886" class="store">
+											<img class="appstore-white" src="{% static "assets/vn/images/store_badges/appstore-tra-white.png" %}" width="155" height="50" alt="appstore-logo">
+										</a>
+
+										<!-- Google Play -->
+										<a href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa" class="store">
+											<img class="googleplay-white" src="{% static "assets/vn/images/store_badges/googleplay-tra-white.png" %}" width="164" height="50" alt="googleplay-logo">
+										</a>
+
+									</div>
+
+
+								</div>
+							</div>	<!--END DOWNLOAD TXT -->
+
+
+							<!-- DOWNLOAD IMAGE -->
+							<div class="col-md-5 col-lg-4 offset-lg-1 animated" data-animation="fadeInLeft" data-animation-delay="500">
+								<div class="download-2-img text-center ind-15">
+									<img class="img-fluid" src="{% static "assets/img/devices/about-img.png" %}" alt="download-image">
+								</div>
+							</div>
+
+
+						 </div>	   <!-- End row -->
+					 </div>	   <!-- End container -->
+				 </div>		<!-- End Inner Background -->
+			</section>	<!-- END DOWNLOAD-2 -->
+
+			<!-- REGISTER slide
+			============================================= -->
+			<section id="blog-1" class="wide-60 blog-section division">
+				<div class="container">
+
+
+					<!-- SECTION TITLE -->
+					<div class="row">
+						<div class="col-md-10 offset-md-1 section-title">
+
+							<!-- Title 	-->
+							<h2 class="h2-md">Bạn có muốn học tiếng Anh dễ dàng và phát âm chuẩn Mỹ?</h2>
+
+							<!-- Text -->
+							<h4>Hãy học ứng dụng cùng ELSA</h4>
+
+						</div>
+					</div>	 <!-- END SECTION TITLE -->
+
+			<!-- Register
+			============================================= -->
+			<section id="newsletter-2" class="bg-scroll bg-purple newsletter-section division">
+				<div class="container white-color">
+					<div class="row d-flex align-items-center">
+						<!-- NEWSLETTER TEXT -->
+						<div class="col-lg-12 text-center">
+							<div class="newsletter-txt">
+
+								<!-- Title -->
+								<h3 class="h3-xs">100 NGƯỜI ĐẦU TIÊN ĐĂNG KÝ SẼ ĐƯỢC GÓI GIẢM GIÁ ĐẶC BIỆT LÊN ĐẾN 80% OFF</h3>
+								<h3>GÓI TRỌN ĐỜI CHỈ CÒN <br> <strike style="color: #ccc !important;">₫ 9.129.200</strike> </h3>
+								<br>
+								<h2 class="h2-lg"><span style="color: #fecb17 !important">₫ 1.825.000 </span></h2>
+
+							</div>
+						</div>
+
+					</div>	  <!-- End row -->
+				</div>	   <!-- End container -->
+			</section>	<!-- END NEWSLETTER-2 -->
+
+			<!-- Register
+			============================================= -->
+			<!-- <a href="register"></a> -->
+			<section id="register" class="bg-fixed bg-lightgrey wide-30 contacts-section division">
+				<div class="container">
+
+
+					<!-- SECTION TITLE -->
+					<div class="row">
+						<div class="col-md-10 offset-md-1 section-title">
+
+							<!-- Title 	-->
+							<h2 class="h2-lg">Nhận tư vấn miễn phí</h2>
+
+							<!-- Text -->
+							<p style="color: #e3512b !important;">THỜI GIAN ƯU ĐÃI CHỈ CÒN</p>
+							<div class="row text-center" style="display: inline-block; zoom: .75; margin-top: 10px;">
+								<div id="clock"></div>
+							</div>
+
+						</div>
+					</div>	 <!-- END SECTION TITLE -->
+
+
+					 <!-- CONTACT FORM -->
+					 <div class="row">
+						 <div class="col-md-10 col-lg-8 offset-md-1 offset-lg-2">
+							 <div class="form-holder">
+								<form class="nobottommargin contact-form" name="contact_form" id="contact_form" >
+											<div class="col-lg-12">
+
+												<input type="text" id="name" name="name" class="form-control required" placeholder="Họ và tên"/>
+											</div>
+
+											<div class="clear-fix"></div>
+
+											<div class="col-lg-12">
+												<input type="number" id="phone" name="phone" class="required form-control" placeholder="Số điện thoại"/>
+											</div>
+
+											<div class="clear-fix"></div>
+
+											<div class="col-lg-12">
+												<input type="email" id="email" name="email" class="form-control" placeholder="Email"/>
+											</div>
+
+											<div class="clear"></div>
+
+											<div class="col-lg-12">
+												<button name="submit" id="submit-form" type="submit" tabindex="5" value="Submit" class="button button-3d nomargin btn"  style="width: 100%; background: #3da55e; border: #3da55e;">ĐĂNG KÝ MUA</button>
+											</div>
+
+
+								</form>
+							 </div>
+						 </div>
+					 </div>	   <!-- END CONTACT FORM -->
+
+
+				</div>	   <!-- End container -->
+			</section>	<!-- END CONTACTS-1 -->
+
+
+			<!-- FAQs -->
 			<section id="faqs-1" class="bg-fixed wide-70 faqs-section division">
 				<div class="container">
 
@@ -1263,201 +1375,6 @@
 			</section>	<!-- END FAQs-1 -->
 
 
-
-
-
-
-			<!-- DOWNLOAD-2
-			============================================= -->
-			<section id="download-2" class="wide-50 download-section">
-				<div class="bg-scroll bg-dark division">
-					<div class="container white-color">
-						 <div class="row d-flex align-items-center">
-
-
-							<!-- DOWNLOAD TXT -->
-							<div class="col-md-7 col-lg-7">
-								<div class="download-txt ind-45">
-
-
-									<!-- Title -->
-									<h2 class="h2-xs animated" data-animation="fadeInRight" data-animation-delay="100">
-										 Hãy nói tiếng anh hằng ngày cùng ELSA
-									</h2>
-
-									<!-- Text -->
-									<!-- <p class="p-lg animated" data-animation="fadeInRight" data-animation-delay="400">
-										 Feugiat eros, ac tincidunt ligula massa in faucibus orci luctus posuere cubilia curae integer
-										 congue leo metus
-									</p> -->
-
-									<!-- HERO STORE BADGES -->
-									<div class="stores-badge animated" data-animation="fadeInRight" data-animation-delay="100">
-
-										<!-- AppStore -->
-										<a href="https://itunes.apple.com/us/app/elsa-speak/id1083804886" class="store">
-											<img class="appstore-white" src="{% static "assets/vn/images/store_badges/appstore-tra-white.png" %}" width="155" height="50" alt="appstore-logo">
-										</a>
-
-										<!-- Google Play -->
-										<a href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa" class="store">
-											<img class="googleplay-white" src="{% static "assets/vn/images/store_badges/googleplay-tra-white.png" %}" width="164" height="50" alt="googleplay-logo">
-										</a>
-
-									</div>
-
-
-								</div>
-							</div>	<!--END DOWNLOAD TXT -->
-
-
-							<!-- DOWNLOAD IMAGE -->
-							<div class="col-md-5 col-lg-4 offset-lg-1 animated" data-animation="fadeInLeft" data-animation-delay="500">
-								<div class="download-2-img text-center ind-15">
-									<img class="img-fluid" src="{% static "assets/img/devices/about-img.png" %}" alt="download-image">
-								</div>
-							</div>
-
-
-						 </div>	   <!-- End row -->
-					 </div>	   <!-- End container -->
-				 </div>		<!-- End Inner Background -->
-			</section>	<!-- END DOWNLOAD-2 -->
-
-
-
-
-			<!-- BLOG-1
-			============================================= -->
-			<section id="blog-1" class="wide-60 blog-section division">
-				<div class="container">
-
-
-					<!-- SECTION TITLE -->
-					<div class="row">
-						<div class="col-md-10 offset-md-1 section-title">
-
-							<!-- Title 	-->
-							<h2 class="h2-lg">Bạn có muốn học tiếng Anh dễ dàng và phát âm chuẩn Mỹ?</h2>
-
-							<!-- Text -->
-							<h4>Hãy học ứng dụng cùng ELSA</h4>
-
-						</div>
-					</div>	 <!-- END SECTION TITLE -->
-
-
-
-			<!-- NEWSLETTER-2
-			============================================= -->
-			<section id="newsletter-2" class="bg-scroll bg-purple newsletter-section division">
-				<div class="container white-color">
-					<div class="row d-flex align-items-center">
-
-
-						<!-- NEWSLETTER TEXT -->
-						<div class="col-lg-12 text-center">
-							<div class="newsletter-txt">
-
-								<!-- Title -->
-								<h3 class="h3-xs">100 NGƯỜI ĐẦU TIÊN ĐĂNG KÝ SẼ ĐƯỢC GÓI GIẢM GIÁ ĐẶC BIỆT LÊN ĐẾN 80% OFF</h3>
-								<h3>GÓI TRỌN ĐỜI CHỈ CÒN <br> <strike style="color: #ccc !important;">₫ 9.129.200</strike> </h3>
-								<br>
-								<h2 class="h2-lg"><span style="color: #fecb17 !important">₫ 1.825.000 </span></h2>
-
-							</div>
-						</div>
-
-
-						<!-- NEWSLETTER FORM -->
-						<!-- <div class="col-lg-6"> -->
-							<!-- <form class="newsletter-form p-left-30">
-
-								<div class="input-group">
-									<input type="email" class="form-control" placeholder="Your email address" required id="s-email">
-									<span class="input-group-btn">
-										<button type="submit" class="btn"><i class="fas fa-arrow-right"></i></button>
-									</span>
-								</div> -->
-
-								<!-- Newsletter Form Notification -->
-								<!-- <label for="s-email" class="form-notification"></label> -->
-<!--
-							</form>
-						</div> -->
-
-
-					</div>	  <!-- End row -->
-				</div>	   <!-- End container -->
-			</section>	<!-- END NEWSLETTER-2 -->
-
-
-
-			<!-- Register
-			============================================= -->
-			<!-- <a href="register"></a> -->
-			<section id="register" class="bg-fixed bg-lightgrey wide-30 contacts-section division">
-				<div class="container">
-
-
-					<!-- SECTION TITLE -->
-					<div class="row">
-						<div class="col-md-10 offset-md-1 section-title">
-
-							<!-- Title 	-->
-							<h2 class="h2-lg">Nhận tư vấn miễn phí</h2>
-
-							<!-- Text -->
-							<p style="color: #e3512b !important;">THỜI GIAN ƯU ĐÃI CHỈ CÒN</p>
-							<div class="row text-center" style="display: inline-block; zoom: .75; margin-top: 10px;">
-								<div id="clock"></div>
-							</div>
-
-						</div>
-					</div>	 <!-- END SECTION TITLE -->
-
-
-					 <!-- CONTACT FORM -->
-					 <div class="row">
-						 <div class="col-md-10 col-lg-8 offset-md-1 offset-lg-2">
-							 <div class="form-holder">
-								<form class="nobottommargin contact-form" name="contact_form" id="contact_form" >
-											<div class="col-lg-12">
-
-												<input type="text" id="name" name="name" class="form-control required" placeholder="Họ và tên"/>
-											</div>
-
-											<div class="clear-fix"></div>
-
-											<div class="col-lg-12">
-												<input type="number" id="phone" name="phone" class="required form-control" placeholder="Số điện thoại"/>
-											</div>
-
-											<div class="clear-fix"></div>
-
-											<div class="col-lg-12">
-												<input type="email" id="email" name="email" class="form-control" placeholder="Email"/>
-											</div>
-
-											<div class="clear"></div>
-
-											<div class="col-lg-12">
-												<button name="submit" id="submit-form" type="submit" tabindex="5" value="Submit" class="button button-3d nomargin btn"  style="width: 100%; background: #3da55e; border: #3da55e;">ĐĂNG KÝ MUA</button>
-											</div>
-
-
-								</form>
-							 </div>
-						 </div>
-					 </div>	   <!-- END CONTACT FORM -->
-
-
-				</div>	   <!-- End container -->
-			</section>	<!-- END CONTACTS-1 -->
-
-
-
-
 			<!-- FOOTER-2
 			============================================= -->
 			<footer id="footer-2" class="bg-grey wide-60 footer division">
@@ -1554,7 +1471,6 @@
 
 				</div>	    <!-- End container -->
 			</footer>	<!-- END FOOTER-2 -->
-
 
 
 
