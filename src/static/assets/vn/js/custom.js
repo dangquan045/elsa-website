@@ -212,7 +212,7 @@
 			autoplay: true,
 			centerPadding: '0px',
 			speed: 800,
-			slidesToShow: 3,
+			slidesToShow: 1,
 			dots: true,
 			responsive: [
 				{
