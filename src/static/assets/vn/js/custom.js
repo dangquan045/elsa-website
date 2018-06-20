@@ -309,7 +309,7 @@
 					name:{
 						required: true,
 						minlength: 1,
-						maxlength: 16,
+						maxlength: 48,
 					},
 					email:{
 						required: true,
@@ -344,7 +344,7 @@
 					name:{
 						required: true,
 						minlength: 1,
-						maxlength: 16,
+						maxlength: 48,
 					},
 					email:{
 						required: true,

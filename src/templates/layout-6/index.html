@@ -1083,7 +1083,7 @@
 
 			<!-- REGISTER slide
 			============================================= -->
-			<section id="blog-1" class="wide-60 blog-section division">
+			<section  class="wide-60 blog-section division">
 				<div class="container">
 
 
@@ -1102,7 +1102,7 @@
 
 			<!-- Register
 			============================================= -->
-			<section id="newsletter-2" class="bg-scroll bg-purple newsletter-section division">
+			<section id="register" class="bg-scroll bg-purple newsletter-section division">
 				<div class="container white-color">
 					<div class="row d-flex align-items-center">
 						<!-- NEWSLETTER TEXT -->
@@ -1125,7 +1125,7 @@
 			<!-- Register
 			============================================= -->
 			<!-- <a href="register"></a> -->
-			<section id="register" class="bg-fixed bg-lightgrey wide-30 contacts-section division">
+			<section class="bg-fixed bg-lightgrey wide-30 contacts-section division">
 				<div class="container">
 
 
@@ -1166,7 +1166,9 @@
 
 											<div class="col-lg-12">
 												<input type="email" id="email" name="email" class="form-control" placeholder="Email"/>
+												<input type="hidden" id="date" name="date">
 											</div>
+
 
 											<div class="clear"></div>
 
@@ -1486,9 +1488,11 @@
 		<!-- <script src="https://wzrd.in/standalone/promise-polyfill@latest"></script> -->
 		<!-- <script src="https://wzrd.in/standalone/whatwg-fetch@latest"></script> -->
 		<script type="text/javascript">
+		$("#date").val(new Date());
 
 		const scriptURL = 'https://script.google.com/macros/s/AKfycbyqa9FUDbnk-3WjR4eMtQM4jw6KY2u9DnJXAvzPBhKX-Bad8ZA/exec'
 		const form = document.forms['contact_form']
+
 
 		form.addEventListener('submit', e => {
 		let body = new FormData(form);
@@ -1520,6 +1524,7 @@
 			$(".minutes > .flip-clock-label").html("PHÚT");
 			$(".hours > .flip-clock-label").html("GIỜ");
 			$(".seconds > .flip-clock-label").html("GIÂY");
+
 		});
 	</script>
 
