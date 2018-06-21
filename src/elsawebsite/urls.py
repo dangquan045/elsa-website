@@ -62,6 +62,7 @@ urlpatterns = [
 	url(r"^danhauer$", views.DanHauer.as_view(), name="danhauer"),
 	url(r"^about$", views.About.as_view(), name="about"),
 	url(r"^contact$", views.Contact.as_view(), name="contact"),
+	url(r"^contact-vn$", views.ContactVN.as_view(), name="contact-vn"),
 	url(r"^huongmysheo$", views.Huongmysheo.as_view(), name="huongmysheo"),
 	url(r"^(?i)coQuynh$", views.CoQuynh.as_view(), name="coQuynh"),
 	url(r"^SamsungVN$", views.SamsungVN.as_view(), name="SamsungVN"),
