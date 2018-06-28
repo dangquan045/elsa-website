@@ -15,13 +15,13 @@
 
 		<!-- CSS -->
 		<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Quicksand:400,700,300">
-		<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Helvetica+Neue:400,700,300">
+		<!-- <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Helvetica+Neue:400,700,300"> -->
 		<link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
-		<link rel="stylesheet" href="assets/typicons/typicons.min.css">
-		<link rel="stylesheet" href="assets/css/animate.css">
+		<link rel="preload" href="assets/typicons/typicons.min.css" as="stylesheet">
+		<!-- <link rel="stylesheet" href="assets/css/animate.css"> -->
 		<link rel="stylesheet" href="assets/css/magnific-popup.css">
-		<link rel="stylesheet" href="assets/css/form-elements.css">
-		<link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
+		<!-- <link rel="stylesheet" href="assets/css/form-elements.css"> -->
+		<!-- <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet"> -->
 		<link rel="stylesheet" href="assets/css/style.css">
 		<link rel="stylesheet" href="assets/css/media-queries.css">
 		<link rel="shortcut icon" href="assets/ico.ico/favicon-32x32.png">
@@ -47,9 +47,22 @@
 		<meta name="theme-color" content="#ffffff">
 
 				<style>
-				body {
-					/* font-family: "Quicksand"; */
+				.top-content {
+					background: url(assets/img/backgrounds/background.jpg) center center no-repeat;
+					background-size: cover;
 				}
+
+				.testimonials-container  {
+					background: url(assets/img/backgrounds/bg10.jpg) center center no-repeat;
+					background-size: cover;
+				}
+
+				.how-it-works-container {
+					background: url(assets/img/backgrounds/bg10.jpg) center center no-repeat;
+					background-size: cover;
+				}
+
+				.
 				/*.banner:hover {
 					opacity: .9 !important;
 				}*/
@@ -302,7 +315,7 @@
 
 		<!-- Testimonials -->
 		<a name="testimonials"></a>
-		<div class="testimonials-container section-container section-container-image-bg">
+		<div class="lazy testimonials-container section-container section-container-image-bg" data-src="assets/img/backgrounds/bg-10.jpg">
 			<div class="container">
 				<div class="row">
 					<div class="col-sm-12 testimonials section-description wow fadeIn">
@@ -432,8 +445,8 @@
 			</div>
 		</div>
 		<!-- How it works -->
-				<a name="how-it-works"></a>
-		<div class="how-it-works-container section-container section-container-image-bg">
+		<a name="how-it-works"></a>
+		<div class="lazy how-it-works-container section-container section-container-image-bg" data-src="assets/img/backgrounds/bg-10.jpg">
 			<div class="container">
 				<div class="row">
 					<div class="col-sm-12 how-it-works section-description wow fadeIn">
@@ -562,18 +575,22 @@
 		</footer>
 
 		<!-- Javascript -->
-		<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-lazyload/8.9.0/lazyload.min.js"></script>
-		<script>
-			new LazyLoad();
-		</script>
+
 		<script src="assets/js/jquery-1.11.1.min.js"></script>
 		<script src="assets/bootstrap/js/bootstrap.min.js"></script>
 		<script src="assets/js/jquery.backstretch.min.js"></script>
-		<script src="assets/js/wow.min.js"></script>
+		<script async src="assets/js/wow.min.js"></script>
 		<!--<script src="assets/js/retina-1.1.0.min.js"></script>-->
 		<script src="assets/js/jquery.magnific-popup.min.js"></script>
-		<script src="//cdnjs.cloudflare.com/ajax/libs/Readmore.js/2.1.0/readmore.min.js"></script>
+		<script async src="//cdnjs.cloudflare.com/ajax/libs/Readmore.js/2.1.0/readmore.min.js"></script>
 		<script src="assets/js/scripts.js"></script>
+
+		<script>
+			var myLazyLoad = new LazyLoad({
+				elements_selector: ".lazy"
+			});
+		</script>
+		<script async src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-lazyload/8.9.0/lazyload.min.js"></script>
 
 
 	</body>
