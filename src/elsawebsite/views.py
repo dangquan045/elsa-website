@@ -744,8 +744,8 @@ class Choimirai(View):
 		return render(request, 'pages/choimirai.html', {
 		"name": "The Choimirai Company",
 		"discount_code": "Choimirai",
-		# 10off button
-		"paypal_ID": "VJGDJ9NH66Y76"
+		# "paypal_ID": "VJGDJ9NH66Y76", # 10off button
+		"paypal_ID": "HM5EG6FMMJEU8" 	# regular button
 		})
 
 class MakeEasierYourLearning(View):
@@ -791,6 +791,14 @@ class Vacc(View):
 		"name": "VACC2017",
 		"discount_code": "VACC2017",
 		"paypal_ID": "6LKUCWGRJFHUU"
+		})
+
+class BetterYou(View):
+	def get(self,request):
+		return render(request, 'pages/misslan_template.html', {
+		"name": "BETTERYOU",
+		"discount_code": "BETTERYOU",
+		"paypal_ID": "E8Z823NYCKX46"
 		})
 
 class BanCuaHa(View):

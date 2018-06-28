@@ -112,6 +112,7 @@ urlpatterns = [
 	url(r"^(?i)phil$",  RedirectView.as_view(pattern_name='ee', permanent=True)),
 	url(r"^(?i)ee$", views.Phil.as_view(), name="ee"),
 	url(r"^(?i)makeeasieryourlearning$", views.MakeEasierYourLearning.as_view(), name="makeeasieryourlearning"),
+	url(r"^(?i)betteryou$", views.BetterYou.as_view(), name="betteryou"),
 
 	# English holiday promos
 	url(r"^(?i)holidaySpecial$", views.HolidaySpecial.as_view(), name="holidaySpecial"),

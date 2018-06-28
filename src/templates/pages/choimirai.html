@@ -170,7 +170,8 @@
 						<tbody style="font-weight: 700;">
 							<tr style="color: green;">
 							<th scope="row">Lifetime</th>
-							<td>$54.99</td>
+							<!-- <td>$54.99</td> -->
+							<td>$59.99</td>
 							<td> <strike>$300</strike></td>
 							</tr>
 							<tr style="color: blue;">
@@ -185,14 +186,14 @@
 							</tr>
 							<tr style="color: red;">
 							<th scope="row" >3-Month (20% off)</th>
-							<td>$7.19</td>
+							<td>$8.09</td>
 							<td> <strike>$8.99</strike></td>
 							</tr>
 						</tbody>
 						</table>
 					<!-- <div class="container"> -->
 					<h2>2. Pay via PayPal</h2>
-					<form target="paypal" action="https://www.paypal.com/cgi-bin/webscr" method="post">
+					<!-- <form target="paypal" action="https://www.paypal.com/cgi-bin/webscr" method="post">
 						<input type="hidden" name="cmd" value="_s-xclick">
 						<input type="hidden" name="hosted_button_id" value="{{paypal_ID}}">
 						<table id="paypal-table" style="color: black !important; width: 100%; text-align: center !important;">
@@ -201,6 +202,22 @@
 							<option value="one_year_credit">one_year_credit $20.25 USD</option>
 							<option value="six_months_credit">six_months_credit $12.95 USD</option>
 							<option value="three_months_credit">three_months_credit $7.28 USD</option>
+						</select> </td></tr>
+						</table>
+						<input type="hidden" name="currency_code" value="USD">
+						<div style="text-align: center; margin-top: 10px;">
+							<button id="paypal-button" style="color: white; font-size: 20px; background: #036fba; padding: 10px; border-radius: 10px;width: 40%;">Buy Now</button>
+						</div>
+					</form> -->
+					<form target="paypal" action="https://www.paypal.com/cgi-bin/webscr" method="post">
+						<input type="hidden" name="cmd" value="_s-xclick">
+						<input type="hidden" name="hosted_button_id" value="{{paypal_ID}}">
+						<table id="paypal-table" style="color: black !important; width: 100%; text-align: center !important;">
+						<tr><td><input type="hidden" name="on0" value="Elsa Pro Membership">Elsa Pro Membership</td></tr><tr><td><select name="os0" id="paypal-select" style="width: 40%;">
+							<option value="lifetime_membership">lifetime_membership $59.99 USD</option>
+							<option value="one_year_credit">one_year_credit $22.49 USD</option>
+							<option value="six_months_credit">six_months_credit $14.39 USD</option>
+							<option value="three_months_credit">three_months_credit $8.09 USD</option>
 						</select> </td></tr>
 						</table>
 						<input type="hidden" name="currency_code" value="USD">
