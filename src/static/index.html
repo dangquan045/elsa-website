@@ -24,52 +24,7 @@
 		<link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
 		<link rel="stylesheet" href="assets/css/style.css">
 		<link rel="stylesheet" href="assets/css/media-queries.css">
-			<link rel="shortcut icon" href="assets/ico.ico/favicon-32x32.png">
-
-			<!-- Google Tag Manager -->
-		<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-		new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-		j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-		'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-		})(window,document,'script','dataLayer','GTM-PXQZFJ9');</script>
-		<!-- End Google Tag Manager -->
-		<script>
-		  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-		  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-		  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-		  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-
-		  ga('create', 'UA-65272551-2', 'auto');
-		  ga('send', 'pageview');
-
-		</script><!-- END NEW Google Analytics -->
-
-		<!-- Google Analytics -->
-		<script>
-			(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-						(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-					m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-			})(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-
-			ga('create', 'UA-64202623-2', 'auto');
-			ga('send', 'pageview');
-		</script>
-		<!-- End Google Analytics -->
-
-		<script>
-			/**
-			 * Function that tracks a click on an outbound link in Analytics
-			 * This function takes a valid URL string as an argument, and uses that URL string
-			 * as the event label. Setting the transport method to 'beacon' lets the hit be sent
-			 * using 'navigator.sendBeacon' in browser that support it.
-			 */
-			var trackOutboundLink = function(url) {
-				ga('send', 'event', 'outbound', 'click', url, {
-					'transport': 'beacon',
-					'hitCallback': function(){document.location = url;}
-				});
-			}
-		</script>
+		<link rel="shortcut icon" href="assets/ico.ico/favicon-32x32.png">
 
 		<!-- Favicon and touch icons -->
 		<link rel="shortcut icon" href="assets/ico.ico/favicon.png">
@@ -92,9 +47,16 @@
 		<meta name="theme-color" content="#ffffff">
 
 				<style>
+				body {
+					/* font-family: "Quicksand"; */
+				}
 				/*.banner:hover {
 					opacity: .9 !important;
 				}*/
+				img:not([src]) {
+					visibility: hidden;
+				}
+
 				.banner {
 					font-family: Helvetica Neue !important;
 					/*border-radius: 500px !important;*/
@@ -229,25 +191,10 @@
 		}
 	</style>
 
-	<!-- User Heat Tag -->
-	<script type="text/javascript">
-	(function(add, cla){window['UserHeatTag']=cla;window[cla]=window[cla]||function(){(window[cla].q=window[cla].q||[]).push(arguments)},window[cla].l=1*new Date();var ul=document.createElement('script');var tag = document.getElementsByTagName('script')[0];ul.async=1;ul.src=add;tag.parentNode.insertBefore(ul,tag);})('//uh.nakanohito.jp/uhj2/uh.js', '_uhtracker');_uhtracker({id:'uhZejFj0IK'});
-	</script>
-	<!-- End User Heat Tag -->
 	</head>
 
 	<body>
-		<!-- Google Tag Manager (noscript) -->
-		<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PXQZFJ9"
-		height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-		<!-- End Google Tag Manager (noscript) -->
 
-		<!-- Loader -->
-				<!--
-		<div class="loader">
-			<div class="loader-img"></div>
-		</div>
-				-->
 
 		<!-- Top content -->
 			<div class="top-content">
@@ -262,7 +209,7 @@
 								<span class="icon-bar"></span>
 								<span class="icon-bar"></span>
 							</button>
-							<a class="navbar-brand" style="background: url(assets/img/elsa-logo-127x43.png) left center no-repeat;" alt="Elsa Speak Logo" href="home">ELSA - Your Personal English Speech Assistant</a>
+							<a class="navbar-brand" style="background: url(assets/img/topmenu/logo_topmenu.png) left center no-repeat;" alt="Elsa Speak Logo" href="home">ELSA - Your Personal English Speech Assistant</a>
 						</div>
 						<!-- Collect the nav links, forms, and other content for toggling -->
 						<div class="collapse navbar-collapse" id="top-navbar-1">
@@ -272,7 +219,7 @@
 								<li><a rel="nofollow" href="https://blog.elsaspeak.com/">Blog</a></li>
 								<li><a href="https://elsaspeak.com/contact">Contact</a></li>
 								<li><a href="https://elsaspeak.com/careers">Careers</a></li>
-								
+
 							</ul>
 						</div>
 					</div>
@@ -295,7 +242,6 @@
 				<div class="inner-bg">
 
 					<div class="container">
-
 						<div class="row">
 							<div class="col-sm-12 text wow fadeInUp">
 								<h1><strong>ELSA teaches you to speak English fluently</strong></h1>
@@ -314,20 +260,20 @@
 
 							</div>
 						</div>
-			<div id="sxsw">
-				<img src="assets/img/sxsw/sxsw-logo.png" width="20%;">
-				<strong>2016 winner</strong>
-			</div>
+						<div id="sxsw">
+							<img src="assets/img/sxsw/sxsw-logo.png" width="20%;">
+							<strong>2016 winner</strong>
+						</div>
 					</div>
-			<div class="top-phone-demo fadeInUp">
-			<img src="assets/img/devices/phone-demo.png" alt="Iphones showing Elsa Speak Demos" width="50%;">
-			</div>
+					<div class="top-phone-demo fadeInUp">
+						<img src="assets/img/devices/phone-demo.png" alt="Iphones showing Elsa Speak Demos" width="50%;">
+					</div>
 				</div>
 
 			</div><!-- end of top content -->
 
 		<!-- About -->
-			<a name="about"></a>
+		<a name="about"></a>
 		<div class="about-container section-container-gray-bg">
 			<div class="container">
 				<div class="row">
@@ -348,7 +294,7 @@
 						</p>
 					</div>
 					<div class="about-image wow fadeInDown">
-							<img src="assets/img/devices/about-img.png" data-no-retina alt="Iphone showing ELSA exercise list" width="25%;">
+							<img class="lazy" data-src="assets/img/devices/about-img.png" data-no-retina alt="Iphone showing ELSA exercise list" width="25%;">
 					</div>
 				</div>
 			</div>
@@ -371,7 +317,7 @@
 						<div class="tab-content">
 						<div role="tabpanel" class="tab-pane fade in active" id="tab1">
 							<div class="testimonial-image">
-							<img src="assets/img/testimonials/vinh.JPG" alt="ELSA Testimonial" data-no-retina>
+							<img class="lazy" data-src="assets/img/testimonials/vinh.JPG" alt="ELSA Testimonial" data-no-retina>
 							</div>
 							<div class="testimonial-text">
 									<p>
@@ -385,7 +331,7 @@
 
 						<div role="tabpanel" class="tab-pane fade" id="tab3">
 							<div class="testimonial-image">
-							<img src="assets/img/testimonials/thinh.jpg" alt="ELSA Testimonial" data-at2x="assets/img/testimonials/thinh.jpg">
+							<img class="lazy" data-src="assets/img/testimonials/thinh.jpg" alt="ELSA Testimonial" data-at2x="assets/img/testimonials/thinh.jpg">
 							</div>
 							<div class="testimonial-text">
 									<p>
@@ -398,7 +344,7 @@
 						</div>
 						<div role="tabpanel" class="tab-pane fade" id="tab4">
 							<div class="testimonial-image">
-							<img src="assets/img/testimonials/mai.jpg" alt="ELSA Testimonial" data-at2x="assets/img/testimonials/mai.jpg">
+							<img class="lazy" data-src="assets/img/testimonials/mai.jpg" alt="ELSA Testimonial" data-at2x="assets/img/testimonials/mai.jpg">
 							</div>
 							<div class="testimonial-text">
 									<p>
@@ -463,7 +409,7 @@
 					</div>
 
 					<div class="col-sm-4 app-features-image wow fadeInDown">
-						<img src="assets/img/devices/feature-img.png" data-no-retina alt="Iphone showing ELSA modules" width="75%;">
+						<img class="lazy" data-src="assets/img/devices/feature-img.png" data-no-retina alt="Iphone showing ELSA modules" width="75%;">
 					</div>
 					<div class="col-sm-4 app-features-wrapper wow fadeInUp">
 						<div class="app-features-box">
@@ -530,21 +476,21 @@
 				<div class="col-sm-2 where-you-might-have-seen-us-box wow fadeInDown">
 				 <div class="where-you-might-have-seen-us-photo">
 						 <a target='_blank' rel="nofollow" href="http://mashable.com/2016/06/25/7-cant-miss-apps-bittorrent-now/#hPtbUdWkqmqr">
-							<img src="assets/img/mention/mashable.png" style="width:75% !important;" alt="Mashable logo" data-at2x="assets/img/mention/mashable.png">
+							<img class="lazy" data-src="assets/img/mention/mashable.png" style="width:75% !important;" alt="Mashable logo" data-at2x="assets/img/mention/mashable.png">
 						 </a>
 				 </div>
 				</div>
 				<div class="col-sm-2 where-you-might-have-seen-us-box wow fadeInUp">
 				<div class="where-you-might-have-seen-us-photo">
 						 <a target="_blank" rel="nofollow" href="http://lifehacker.com/elsa-is-a-pronunciation-coach-for-non-english-speakers-1782308051">
-							 <img src="assets/img/mention/lifehacker.png" alt="Life Hacker logo" data-at2x="assets/img/mention/lifehacker.png">
+							 <img class="lazy" data-src="assets/img/mention/lifehacker.png" alt="Life Hacker logo" data-at2x="assets/img/mention/lifehacker.png">
 						 </a>
 				</div>
 				</div>
 				<div class="col-sm-2 where-you-might-have-seen-us-box wow fadeInDown">
 				<div class="where-you-might-have-seen-us-photo">
 						 <a target='_blank' rel="nofollow" href="http://venturebeat.com/2016/06/25/this-app-teaches-people-a-midwestern-accent/">
-						<img src="assets/img/mention/venturebeat.png" alt="Venture Beat logo" data-at2x="assets/img/mention/venturebeat.png">
+						<img class="lazy" data-src="assets/img/mention/venturebeat.png" alt="Venture Beat logo" data-at2x="assets/img/mention/venturebeat.png">
 						 </a>
 				</div>
 				 </div>
@@ -552,7 +498,7 @@
 				 <div class="col-sm-2 where-you-might-have-seen-us-box wow fadeInDown">
 				<div class="where-you-might-have-seen-us-photo">
 						 <a target='_blank' rel="nofollow" href="https://www.yahoo.com/tech/adopt-accent-downloading-app-115541175.html">
-							 <img src="assets/img/mention/yahoo.png" alt="Yahoo logo" data-at2x="assets/img/mention/yahoo.png">
+							 <img class="lazy" data-src="assets/img/mention/yahoo.png" alt="Yahoo logo" data-at2x="assets/img/mention/yahoo.png">
 						 </a>
 				</div>
 				</div>
@@ -560,7 +506,7 @@
 				<div class="col-sm-2 where-you-might-have-seen-us-box wow fadeInDown">
 				 <div class="where-you-might-have-seen-us-photo">
 						<a target='_blank' rel="nofollow" href="http://sxswedu.com/news/2016/elsa-announced-winner-sxswedu-2016-launch-competition">
-							<img src="assets/img/mention/sxsw.png" alt="SXSW (South by South West) logo" data-at2x="assets/img/mention/sxsw.png">
+							<img class="lazy" data-src="assets/img/mention/sxsw.png" alt="SXSW (South by South West) logo" data-at2x="assets/img/mention/sxsw.png">
 						</a>
 				 </div>
 				</div>
@@ -568,7 +514,7 @@
 				<div class="col-sm-2 where-you-might-have-seen-us-box wow fadeInDown">
 				<div class="where-you-might-have-seen-us-photo">
 						 <a target='_blank' rel="nofollow" href="http://500.co/">
-						<img src="assets/img/mention/500-startups.png" alt="500 startups logo" data-at2x="assets/img/mention/500-startups.png">
+						<img class="lazy" data-src="assets/img/mention/500-startups.png" alt="500 startups logo" data-at2x="assets/img/mention/500-startups.png">
 						 </a>
 				</div>
 				</div>
@@ -616,6 +562,10 @@
 		</footer>
 
 		<!-- Javascript -->
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-lazyload/8.9.0/lazyload.min.js"></script>
+		<script>
+			new LazyLoad();
+		</script>
 		<script src="assets/js/jquery-1.11.1.min.js"></script>
 		<script src="assets/bootstrap/js/bootstrap.min.js"></script>
 		<script src="assets/js/jquery.backstretch.min.js"></script>
@@ -624,15 +574,6 @@
 		<script src="assets/js/jquery.magnific-popup.min.js"></script>
 		<script src="//cdnjs.cloudflare.com/ajax/libs/Readmore.js/2.1.0/readmore.min.js"></script>
 		<script src="assets/js/scripts.js"></script>
-		<!-- <script type="text/javascript">
-			window._mfq = window._mfq || [];
-			(function() {
-			var mf = document.createElement("script");
-			mf.type = "text/javascript"; mf.async = true;
-			mf.src = "//cdn.mouseflow.com/projects/d50708cf-f66e-4a59-ace1-aa17c6c30936.js";
-			document.getElementsByTagName("head")[0].appendChild(mf);
-			})();
-		</script> -->
 
 
 	</body>
