@@ -2,12 +2,16 @@ import os
 import json
 import requests
 import mistune
+import logging
+
+from django.conf import settings
+from django.contrib.gis.geoip2 import GeoIP2
+from django.core.mail import send_mail
+from django.shortcuts import render
 from django.views.generic import TemplateView
 from django.views import View
-from django.shortcuts import render
-from django.conf import settings
-import logging
-from django.contrib.gis.geoip2 import GeoIP2
+
+
 
 reader = GeoIP2(settings.GEOIP_PATH)
 
@@ -964,25 +968,30 @@ class Payment(View):
 	def get(self, request):
 		name = request.GET.get('name');
 		email = request.GET.get('email');
-		print("request", request)
-		print("request.GET", request.GET)
+		subject = 'New Form Submission from Telemarketing Page'
+		message = 'New submission from user ' + email + ' on telemarketing page.'
+		from_email = settings.EMAIL_HOST_USER
+		to_list = ['anh.nguyen@elsanow.io', settings.EMAIL_HOST_USER]
+		response = send_mail(subject, message, from_email, to_list, fail_silently=True)
 		return render(request, 'pages/telemarketing.html', {'name': name, 'email': email})
 
 class PayPal(View):
 	#stopped at testing requests.post 11/30/2017 2:00AM
 	#currently not getting the right response from PayPal
 	def get(self, request):
-		tx = request.GET.get('tx')
-		sandbox_identity_token = "9EIjBZnORya3g0LVoPUqMgg4SBf-NRb2B2we61HnrVDprAKWCbCeRku4Goa"
-		cmd = "_notify-synch"
-		url = "https://www.sandbox.paypal.com/cgi-bin/webscr"
-		body = {"cmd": cmd, "tx": tx, "at": sandbox_identity_token}
-		response = requests.post(url, body)
-		response_dict = response.text.split('\n')
-		print("response", response.text)
-		print("response_dict[0]", response_dict[0])
+		# # tx = request.GET.get('tx')
+		# # sandbox_identity_token = "9EIjBZnORya3g0LVoPUqMgg4SBf-NRb2B2we61HnrVDprAKWCbCeRku4Goa"
+		# # cmd = "_notify-synch"
+		# # url = "https://www.sandbox.paypal.com/cgi-bin/webscr"
+		# # body = {"cmd": cmd, "tx": tx, "at": sandbox_identity_token}
+		# # response = requests.post(url, body)
+		# # response_dict = response.text.split('\n')
+		# print("response", response.text)
+		# print("response_dict[0]", response_dict[0])
+		# print("response: ", response.message)
 		# print("response[option_selection]", json.loads(response.text)['option_selection'])
-		return render(request, 'pages/paypal.html', {"tx": tx, "at": sandbox_identity_token})
+		return render(request, 'pages/paypal.html')
+		# return render(request, 'pages/paypal.html', {"tx": tx, "at": sandbox_identity_token})
 
 class Dashboard(View):
 	def get(self, request):
