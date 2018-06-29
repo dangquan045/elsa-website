@@ -971,7 +971,7 @@ class Payment(View):
 		subject = 'New Form Submission from Telemarketing Page'
 		message = 'New submission from user ' + email + ' on telemarketing page.'
 		from_email = settings.EMAIL_HOST_USER
-		to_list = ['anh.nguyen@elsanow.io', 'sales@elsanow.io', settings.EMAIL_HOST_USER]
+		to_list = ['anh.nguyen@elsanow.io', 'sales@elsanow.io', 'xanh@elsanow.io', settings.EMAIL_HOST_USER]
 		response = send_mail(subject, message, from_email, to_list, fail_silently=True)
 		return render(request, 'pages/telemarketing.html', {'name': name, 'email': email})
 
