@@ -25,81 +25,81 @@
 		<link rel="stylesheet" href="{% static "assets/css/login.css" %}">
 		<link rel="stylesheet" href="{% static "assets/css/campaigns.css" %}">
 		<link rel="stylesheet" href="{% static "assets/css/media-queries.css" %}">
-		  <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
+			<link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
 
 		<style>
 
 		.footnote {
-		  color: black !important;
+			color: black !important;
 		}
 		.red-text {
-		  color: red !important;
+			color: red !important;
 		}
 		.green-text {
-		  color: #3ba856 !important;
+			color: #3ba856 !important;
 		}
 		.bigger-text {
-		  font-size: 150%;
+			font-size: 150%;
 		}
 		.highlighted {
-		  background-color: yellow !important;
+			background-color: yellow !important;
 		}
 		a.underline:hover {
-		  color: blue !important;
+			color: blue !important;
 		}
 		.red {
-		  color: red;
+			color: red;
 		}
 		.translate {
-		  /*text-align:center;*/
-		  background: rgb(44, 143, 154);
-		  box-shadow: 1px 1px 5px rgba(0, 0, 0 ,.25);
-		  font-size: 1.5em;
-		  /*text-shadow: 0 0 20px rgba(0, 0, 0 , .5);*/
+			/*text-align:center;*/
+			background: rgb(44, 143, 154);
+			box-shadow: 1px 1px 5px rgba(0, 0, 0 ,.25);
+			font-size: 1.5em;
+			/*text-shadow: 0 0 20px rgba(0, 0, 0 , .5);*/
 		}
 		.special-promo {
-		  border-radius: 5px;
-		  background: #e9bb2d;
-		  color: white !important;
-		  margin-top: 5%;
-		  font-weight: bolder;
-		  padding: 5px;
+			border-radius: 5px;
+			background: #e9bb2d;
+			color: white !important;
+			margin-top: 5%;
+			font-weight: bolder;
+			padding: 5px;
 		}
-		  div#english {
+			div#english {
 			display: none;
-		  }
-		  div#vietnamese {
+			}
+			div#vietnamese {
 			font-family: "Nunito Sans", sans-serif;
-		  }
-		  p {
+			}
+			p {
 			color: black;
-		  }
-		  h2 {
+			}
+			h2 {
 			color: black !important;
-		  }
-		  .container {
-			width: 70%;
-		  }
-		  #fine-print {
-			font-size: 60%;
-		  }
-		  p {
-			color: black !important;
-		  }
-
-		  @media (max-width: 720px)
-		  {
+			}
 			.container {
-			  width: 100%;
+			width: 70%;
+			}
+			#fine-print {
+			font-size: 60%;
+			}
+			p {
+			color: black !important;
+			}
+
+			@media (max-width: 720px)
+			{
+			.container {
+				width: 100%;
 			}
 			.special-promo {
-			  font-size: 80%;
+				font-size: 80%;
 			}
 			/*#paypal-button {
-			  width: 50% !important;
-			  margin-left: 20% !important;
+				width: 50% !important;
+				margin-left: 20% !important;
 			}*/
-		  }
+			}
 		</style>
 		<script>
 			(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
@@ -132,19 +132,19 @@
 	<body style="background: white; color: black; text-align: left !important;">
 
 
-	  <!-- Top content -->
+		<!-- Top content -->
 	<div class="top-content">
 		<div class="container">
-		  <div class="row">
+			<div class="row">
 			<div class="col-sm-12 text wow fadeInUp">
 				<div class="screen" style="text-align: left !important; margin-top: 100px; box-shadow: 0px 0px 75px rgba(0, 0, 0, .16); padding: 20px; border-radius: 5px;">
-				  <img src="{% static '/assets/img/logo_grey_text.png' %}" alt="ELSA" width="30%;">
-				  <div id="results-message">
+					<img src="{% static '/assets/img/logo_grey_text.png' %}" alt="ELSA" width="30%;">
+					<div id="results-message">
 					<!-- <div class="banner">
 
 					<h3>
 						<span class="red-shadow">
-						  Buy Lifetime Membership, get <span class="red-shadow underline">TWO 3-month vouchers for FREE</span> !!
+							Buy Lifetime Membership, get <span class="red-shadow underline">TWO 3-month vouchers for FREE</span> !!
 						</span>
 
 					</h3>
@@ -161,51 +161,51 @@
 					<h2>1. Choose a membership package</h2>
 					<table class="table" style="color: black; font-weight: 700;">
 						<thead>
-						  <tr>
+							<tr>
 							<th>Membership Type</th>
 							<th>Your Price</th>
 							<th>Regular Price</th>
-						  </tr>
+							</tr>
 						</thead>
 						<tbody style="font-weight: 700;">
-						  <tr style="color: green;">
+							<tr style="color: green;">
 							<th scope="row">Lifetime (80%)</th>
 							<td>$59.99</td>
 							<td> <strike>$300</strike></td>
-						  </tr>
-						  <tr style="color: blue;">
+							</tr>
+							<tr style="color: blue;">
 							<th scope="row">1 Year (25% off)</th>
 							<td>$22.49</td>
 							<td> <strike>$30</strike></td>
-						  </tr>
-						  <tr style="color: orange;">
+							</tr>
+							<tr style="color: orange;">
 							<th scope="row" >6-Month (20% off)</th>
 							<td>$14.39</td>
 							<td> <strike>$17.99</strike></td>
-						  </tr>
-						  <tr style="color: red;">
+							</tr>
+							<tr style="color: red;">
 							<th scope="row" >3-Month (10% off)</th>
 							<td>$8.09</td>
 							<td> <strike>$8.99</strike></td>
-						  </tr>
+							</tr>
 						</tbody>
-					  </table>
+						</table>
 					<!-- <div class="container"> -->
 					<h2>2. Pay via PayPal</h2>
-					<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+					<form target="paypal" action="https://www.paypal.com/cgi-bin/webscr" method="post">
 						<input type="hidden" name="cmd" value="_s-xclick">
-						<input type="hidden" name="hosted_button_id" value="{{ paypal_ID }}">
-						<table style="color: black; margin-left: 25%;">
-						<tr><td><input type="hidden" name="on0" value="ELSA Membership">ELSA Membership</td></tr><tr><td><select name="os0">
-							<option value="Lifetime (80% off, VND 1.3 million)">Lifetime (80% off, VND 1.3 million) $59.99 USD</option>
-							<option value="1-year (25% off, VND 509K)">1-year (25% off, VND 509K) $22.49 USD</option>
-							<option value="6-month (20% off, VND 326K)">6-month (20% off, VND 326K) $14.39 USD</option>
-							<option value="3-month (10% off, VND 183K)">3-month (10% off, VND 183K) $8.09 USD</option>
+						<input type="hidden" name="hosted_button_id" value="{{paypal_ID}}">
+						<table id="paypal-table" style="color: black !important; width: 100%; text-align: center !important;">
+						<tr><td><input type="hidden" name="on0" value="Elsa Pro Membership">Elsa Pro Membership</td></tr><tr><td><select name="os0" id="paypal-select" style="width: 40%;">
+							<option value="lifetime_membership"> Lifetime (80%OFF) $59.99 USD</option>
+							<option value="one_year_credit">1 Year (25%OFF) $22.49 USD</option>
+							<option value="six_months_credit">6 Months (20%OFF) $14.39 USD</option>
+							<option value="three_months_credit">3 Months (10%OFF) $8.09 USD</option>
 						</select> </td></tr>
 						</table>
 						<input type="hidden" name="currency_code" value="USD">
 						<div style="text-align: center; margin-top: 10px;">
-							<button id="paypal-button" style="color: white; font-size: 20px; background: #036fba; padding: 10px; border-radius: 10px;width: 25%;">Buy Now</button>
+							<button id="paypal-button" style="color: white; font-size: 20px; background: #036fba; padding: 10px; border-radius: 10px;width: 40%;">Buy Now</button>
 						</div>
 					</form>
 
@@ -215,39 +215,39 @@
 					<hr>
 					<h3>For any questions or issues with the purchase, please contact us at <a href="mailto:support@elsanow.io">support@elsanow.io</a></h3>
 
-					  <!-- </div> -->
+						<!-- </div> -->
 
 
 
-				  </div> <!---   End English Translation ------------------------------------>
+					</div> <!---   End English Translation ------------------------------------>
 
 				</div>
 			</div>
 
-		  </div>
+			</div>
 		</div>
 
 
 	</div><!-- end of top content -->
 
-	  <!-- Javascript -->
-	  <script src="{% static "assets/js/jquery-1.11.1.min.js" %}"></script>
-	  <script src="https://cdn.rawgit.com/nnattawat/flip/master/dist/jquery.flip.min.js"></script>
-	  <script src="{% static "assets/bootstrap/js/bootstrap.min.js" %}"></script>
-	  <!-- <script src={% "static /js/jquery.backstretch.min.js"></script> -->
-	  <script src="{% static "assets/js/wow.min.js" %}"></script>
-	  <!--<script src={% "static /js/retina-1.1.0.min.js"></script>-->
-	  <script src="{% static "assets/js/jquery.magnific-popup.min.js" %}"></script>
-	  <script src="//cdnjs.cloudflare.com/ajax/libs/Readmore.js/2.1.0/readmore.min.js"></script>
-	  <script src="{% static "assets/js/scripts.js" %}"></script>
-	  <script src="{% static "assets/js/login.js" %}"></script>
-	  <script>
+		<!-- Javascript -->
+		<script src="{% static "assets/js/jquery-1.11.1.min.js" %}"></script>
+		<script src="https://cdn.rawgit.com/nnattawat/flip/master/dist/jquery.flip.min.js"></script>
+		<script src="{% static "assets/bootstrap/js/bootstrap.min.js" %}"></script>
+		<!-- <script src={% "static /js/jquery.backstretch.min.js"></script> -->
+		<script src="{% static "assets/js/wow.min.js" %}"></script>
+		<!--<script src={% "static /js/retina-1.1.0.min.js"></script>-->
+		<script src="{% static "assets/js/jquery.magnific-popup.min.js" %}"></script>
+		<script src="//cdnjs.cloudflare.com/ajax/libs/Readmore.js/2.1.0/readmore.min.js"></script>
+		<script src="{% static "assets/js/scripts.js" %}"></script>
+		<script src="{% static "assets/js/login.js" %}"></script>
+		<script>
 		// $(".translate").click(function(){
 		//   $("#vietnamese").toggle();
 		//   $("#english").toggle();
 		// });
 
-	  </script>
+		</script>
 
 	</body>
 

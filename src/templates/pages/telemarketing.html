@@ -1,0 +1,160 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+		<head>
+
+			<meta charset="UTF-8">
+			<meta name="description" content="ELSA is a mobile application that functions as a personal coach to help English learners around the world	speak English more correctly and confidently">
+			<meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile">
+			<meta name="author" content="ELSA Corporation">
+
+				<meta http-equiv="X-UA-Compatible" content="IE=edge">
+				<meta name="viewport" content="width=device-width, initial-scale=1">
+				<title>ELSA - THANH TOÁN NGAY!</title>
+
+				<link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro" rel="stylesheet">
+				<link rel="stylesheet" href="{% static "assets/typicons/typicons.min.css" %}">
+				<link rel="stylesheet" href="{% static "assets/css/animate.css" %}">
+				<link rel="stylesheet" href="{% static "assets/css/magnific-popup.css" %}">
+				<link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
+				<link rel="stylesheet" href="{% static "assets/css/new-campaign.css" %}">
+				<link rel="stylesheet" href="{% static "assets/css/media-queries.css" %}">
+				<link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
+				<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/0.100.2/css/materialize.min.css">
+		<!-- Facebook Pixel Code -->
+		<!-- Facebook Pixel Code -->
+		<script>
+		!function(f,b,e,v,n,t,s)
+		{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+		n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+		if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+		n.queue=[];t=b.createElement(e);t.async=!0;
+		t.src=v;s=b.getElementsByTagName(e)[0];
+		s.parentNode.insertBefore(t,s)}(window,document,'script',
+		'https://connect.facebook.net/en_US/fbevents.js');
+		 fbq('init', '1932551870109661');
+		fbq('track', 'PageView');
+		</script>
+		<noscript>
+		 <img height="1" width="1"
+		src="https://www.facebook.com/tr?id=1932551870109661&ev=PageView
+		&noscript=1"/>
+		</noscript>
+		<script>fbq('track', 'CompleteRegistration')</script>
+
+		<!-- End Facebook Pixel Code -->
+
+		</head>
+
+		<body style="background: linear-gradient(rgba(0, 0, 0, .2), rgba(0, 0, 0, .2)), url('assets/img/backgrounds/profile-bg.jpg'); background-size: cover; font-family: Source Sans Pro !important;">
+		<!-- <body style="background: url('/Users/VienVonVan/Desktop/profile-bg.jpg'); background-size: cover;"> -->
+
+
+			<!-- Top content -->
+		<div class="top-content">
+				<div class="container">
+					<div class="row">
+						<div class="col-sm-12 text wow fadeInUp">
+								<div class="screen">
+									<!-- <h2>Hi, I'm Elsa!</h2> -->
+									<img src="{% static "assets/img/backgrounds/elsa-logo-01.png" %}" alt="ELSA" width="10%;">
+									<div id="redeem-voucher-screen" class="card" style="padding: 20px;">
+										<h3><strong>Elsa xin chào bạn {{name}},</strong></h3>
+										<h5>Cám ơn bạn đã đăng ký với ELSA. Để có thể thanh toán ngay với mức ưu đãi 80%. Bạn có thể bấm vào đây để thanh toán. </h5>
+										<br>
+										<div class="center">
+											<a style="width: 100%;" class="waves-effect waves-light paypal-btns waves-effect waves-light modal-trigger" href="#payment-modal">THANH TOÁN NGAY!</a>
+										</div>
+										<br>
+										<h5>Mã kích hoạt sẽ được gửi tới bạn qua email {{email}} trong vòng <span class="underline" style="background: yellow;">24 tiếng</span> kể từ lúc ELSA nhận được thông tin chuyển khoản (trừ cuối tuần/ngày lễ)</h5>
+									</div>
+
+						</div>
+						</div>
+
+					</div>
+				</div>
+
+				<!-- Payment Modal Structure -->
+				<div id="payment-modal" class="modal" style="width: 90vw;">
+					<div class="modal-content">
+						<h4>Chọn loại hình thanh toán</h4>
+						<hr>
+						<h5><strong>Cách 1: Chuyển khoản bằng thẻ tín dụng (credit card qua PayPal)</strong></h5>
+						<!-- need to add paypal form here -->
+						<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+						<input type="hidden" name="cmd" value="_s-xclick">
+						<input type="hidden" name="hosted_button_id" value="2PJCQ3AV6RLFA">
+							<div style="text-align: center; margin-top: 10px;">
+								<button id="paypal-button" style="color: white; font-size: 20px; background: #036fba; padding: 10px; border-radius: 10px;width: 25%;">THANH TOÁN NGAY</button>
+							</div>
+						</form>
+
+						<hr>
+						<h5><strong>Cách 2: Chuyển khoản qua ngân hàng</strong></h5>
+						<div class="row">
+							<div class="col s6 m6 l6">
+								<p class="green-text"><smalcmps112l>(Chuyển đúng ₫1.825.000</small></p>
+								<div class="bank-details">
+									<p><strong>Người nhận:</strong> Công Ty TNHH ELSA</p>
+									<p><strong>Ngân hàng:</strong> ACB</p>
+									<p><strong>Chi nhánh:</strong> HCM hoặc SGD HCM</p>
+									<p><strong>Số tài khoản:</strong> 201768469</p>
+								</div>
+							</div>
+							<div class="col s6 m6 l6">
+								<p>Khi chuyển khoản qua ngân hàng, vui lòng ghi rõ 3 mục sau trong nội dung chuyển tiền:<br>1) Email của bạn <br> 2) Số điện thoại của bạn 3) <br>3) LandingpageVN (Mã giảm giá)</p>
+								<p class="green-text">Ví dụ: nguyenvana@gmail.com, 091231234</p>
+							</div>
+
+						</div>
+
+						<div class="box">
+							<p class="red-text">Ghi chú:</p>
+								<ul class="footnote">
+									<li>Email: nếu bạn không gõ được kí tự đặc biệt như “@”; “.” => Hãy thay thế theo nguyên tắc: </li>
+									<ul>
+									<li> @ => AT</li>
+									<li> Dấu chấm => khoảng cách </li>
+									</ul>
+									<li>Vì ngân hàng thường không thực hiện chuyển khoản vào cuối tuần (Chiều thứ 7 và chủ nhật), ELSA chỉ có thể nhận thanh toán và thực hiện gửi code cho bạn vào thứ hai - thứ ba.</li>
+								</ul>
+						</div>
+						<hr>
+
+
+					</div>
+					<div class="modal-footer">
+						<a href="#!" class="modal-action modal-close waves-effect waves-green btn-flat">Đóng</a>
+					</div>
+				</div>
+
+
+		</div><!-- end of top content -->
+
+			<!-- Javascript -->
+			<script src="{% static "assets/js/jquery-1.11.1.min.js" %}"></script>
+			<script src="https://cdn.rawgit.com/nnattawat/flip/master/dist/jquery.flip.min.js"></script>
+			<script src="{% static "assets/bootstrap/js/bootstrap.min.js" %}"></script>
+			<!-- <script src={% "static /js/jquery.backstretch.min.js"></script> -->
+			<script src="{% static "assets/js/wow.min.js" %}"></script>
+			<!--<script src={% "static /js/retina-1.1.0.min.js"></script>-->
+			<script src="{% static "assets/js/jquery.magnific-popup.min.js" %}"></script>
+			<script src="//cdnjs.cloudflare.com/ajax/libs/Readmore.js/2.1.0/readmore.min.js"></script>
+			<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/0.100.2/js/materialize.min.js"></script>
+
+			<script>
+			$(document).ready(function(){
+				$('select').material_select();
+				$('.modal').modal();
+				$('#paypal-submit').click(function() {
+					$('.paypal-form').submit();
+				})
+			});
+			</script>
+
+
+		</body>
+
+</html>

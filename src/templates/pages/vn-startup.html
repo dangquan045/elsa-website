@@ -2,175 +2,200 @@
 <!DOCTYPE html>
 <html lang="en">
 
-    <head>
+		<head>
 
 			<meta charset="UTF-8">
 			<meta name="description" content="ELSA is a mobile application that functions as a personal coach to help English learners around the world	speak English more correctly and confidently">
 			<meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile">
 			<meta name="author" content="ELSA Corporation">
 
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>ELSA - Special Discount!</title>
+				<meta http-equiv="X-UA-Compatible" content="IE=edge">
+				<meta name="viewport" content="width=device-width, initial-scale=1">
+				<title>ELSA - Special Discount!</title>
 
-        <!-- CSS -->
-        <link href="https://fonts.googleapis.com/css?family=Quicksand:300, 400, 700|Source+Sans+Pro" rel="stylesheet">
-        <link rel="stylesheet" href="{% static "assets/bootstrap/css/bootstrap.min.css" %}">
-        <link rel="stylesheet" href="{% static "assets/typicons/typicons.min.css" %}">
-        <link rel="stylesheet" href="{% static "assets/css/animate.css" %}">
-        <link rel="stylesheet" href="{% static "assets/css/magnific-popup.css" %}">
+				<!-- CSS -->
+				<link href="https://fonts.googleapis.com/css?family=Quicksand:300, 400, 700|Source+Sans+Pro" rel="stylesheet">
+				<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/0.100.2/css/materialize.min.css">
+				<link rel="stylesheet" href="{% static "assets/typicons/typicons.min.css" %}">
+				<link rel="stylesheet" href="{% static "assets/css/animate.css" %}">
+				<link rel="stylesheet" href="{% static "assets/css/magnific-popup.css" %}">
 				<!-- <link rel="stylesheet" href={% "static /css/form-elements.css"> -->
-        <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
-        <link rel="stylesheet" href="{% static "assets/css/style.css" %}">
-        <link rel="stylesheet" href="{% static "assets/css/login.css" %}">
-        <link rel="stylesheet" href="{% static "assets/css/media-queries.css" %}">
-      	<link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
+				<link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
+				<link rel="stylesheet" href="{% static "assets/css/style.css" %}">
+				<link rel="stylesheet" href="{% static "assets/css/login.css" %}">
+				<link rel="stylesheet" href="{% static "assets/css/campaigns.css" %}">
+				<link rel="stylesheet" href="{% static "assets/css/media-queries.css" %}">
+				<link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
 
 
-        <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
-        <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-        <!--[if lt IE 9]>
-            <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
-            <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
-        <![endif]-->
+				<!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+				<!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+				<!--[if lt IE 9]>
+						<script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+						<script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+				<![endif]-->
 
-        <!-- Google Analytics -->
-        <style>
-          body {
-            font-family: "Source Sans Pro", sans-serif;
-          }
-          .card {
-            padding: 20px;
-            background: rgba(255, 151, 151, 0.9);
-            border-radius: 10px;
-            width: 60%;
-            display: block;
-            margin: 0 auto;
-            font-weight: 700;
+				<!-- Google Analytics -->
+				<style>
+					body {
+						font-family: "Source Sans Pro", sans-serif;
+					}
+					.card {
+						padding: 20px;
+						background: rgba(255, 151, 151, 0.9);
+						border-radius: 10px;
+						width: 60%;
+						display: block;
+						margin: 0 auto;
+						font-weight: 700;
 
-          }
-          p {
-            color: black;
-          }
-          h2 {
-            color: black !important;
-          }
-          .container {
-            width: 70%;
-          }
-          #fine-print {
-            font-size: 60%;
-          }
-          p {
-            color: black !important;
-          }
-          #paypal-button {
-            width: 50%;
-            margin-top: 20px;
-            margin-bottom: 20px;
-          }
-          .price-input {
-            width: 490px !important;
-          }
+					}
+					p {
+						color: black;
+					}
+					h2 {
+						color: black !important;
+					}
+					.container {
+						width: 100%;
+					}
+					#fine-print {
+						font-size: 60%;
+					}
+					p {
+						color: black !important;
+					}
+					#paypal-button {
+						width: 50%;
+						margin-top: 20px;
+						margin-bottom: 20px;
+					}
+					.price-input {
+						width: 490px !important;
+					}
 
-          @media (max-width: 720px)
-          {
+					@media (max-width: 720px)
+					{
 
-            .price-input {
-              width: 328px !important;
-            }
-            .card {
-              width: 98%;
-            }
+						.price-input {
+							width: 328px !important;
+						}
+						.card {
+							width: 98%;
+						}
 
-            .container {
-              width: 100%;
-              padding: 20px;
-            }
-            #paypal-button {
-              width: 75% !important;
-              margin-top: 20px;
-              /*margin-left: 20% !important;*/
-            }
-            #astronaut {
-              width: 20%;
-            }
-          }
-        </style>
-
-
+						.container {
+							width: 100%;
+							padding: 20px;
+						}
+						#paypal-button {
+							width: 75% !important;
+							margin-top: 20px;
+							/*margin-left: 20% !important;*/
+						}
+						#astronaut {
+							width: 20%;
+						}
+					}
+				</style>
 
 
-    </head>
-
-    <body style="background: white; color: black; text-align: left !important;">
 
 
-      <!-- Top content -->
-    <div class="top-content" style="margin-top: 20px;">
-        <div class="container">
-          <div class="row">
-            <div class="col-sm-12 text wow fadeInUp">
-                    <img src="{% static '/assets/img/logo_grey_text.png' %}" alt="ELSA" width="25%;" style="display: block; margin: 0 auto;">
-                    <!-- <br> -->
-                    <!-- <img id="banner" src="{% static '/assets/img/memorial.png' %}" alt="Memorial Day Weekend Special Promotion" width="100%;"> -->
-                    <div id="results-message" style="text-align: center !important;">
+		</head>
+
+		<body style="background: white; color: black; text-align: left !important;">
 
 
-                      <!-- <div class="container"> -->
-                      <h1 style="color: black !important;">Nói tiếng Anh tốt hơn chỉ với VND1000/ngày!</h1>
-                      <div class="card">
-                      <h1><strong>ELSA Pro 1 Năm</strong></h1>
-                      <p style="color: rgba(255, 5, 5, 0.41) !important; font-size: 1.5em;"><strike>VND689,000</strike> &nbsp;<span style="color: #fffb00; font-weight: 700;">VND365,000</span></p>
-                      <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
-                        <input type="hidden" name="cmd" value="_s-xclick">
-                        <input type="hidden" name="hosted_button_id" value="3P4MSPX82H29U">
-                        <table style="width: 100%; display: block; margin: 0 auto !important; color: black !important">
-                        <tr><td><input type="hidden" name="on0" value="ELSA Membership">ELSA Membership</td></tr><tr><td><select name="os0" class="price-input">
-                        	<option value="1-year (VND 365,000)">1-year (VND 365,000) $15.99 USD</option>
-                        </select> </td></tr>
-                        </table>
-                        <input type="hidden" name="currency_code" value="USD">
-                        <input id="paypal-button" type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_buynowCC_LG.gif" border="0" name="submit" alt="PayPal - The safer, easier way to pay online!">
-                        <img alt="" border="0" src="https://www.paypalobjects.com/en_US/i/scr/pixel.gif" width="1" height="1">
-                      </form>
-                      <img id="astronaut" src="{% static '/assets/img/astronaut.png' %}" alt="ELSA marker" width="10%;" style="margin-top: -5%;">
-                      <p style="text-align: left;"><small>Nếu bạn không thể sử dụng những hình thức trên, hãy email cho chúng tôi tới <a href="mailto:support@elsanow.io" style="color: #2684c7;">support@elsaspeak.com</a> để được tư vấn phương thức thanh toán khác.</small></p>
-                      </div>
+			<!-- Top content -->
+		<div class="top-content" style="margin-top: 20px;">
+				<div class="container">
+					<div class="row">
+						<div class="col-sm-12 text wow fadeInUp">
+										<img src="{% static '/assets/img/logo_grey_text.png' %}" alt="ELSA" width="25%;" style="display: block; margin: 0 auto;">
+										<!-- <br> -->
+										<!-- <img id="banner" src="{% static '/assets/img/memorial.png' %}" alt="Memorial Day Weekend Special Promotion" width="100%;"> -->
+										<div id="results-message" style="text-align: center !important;">
+											<!-- <div class="container"> -->
+											<h1 style="color: black !important;">Nói tiếng Anh tốt hơn chỉ với VND1000/ngày!</h1>
 
 
-                      <br>
-                      <div style="width: 75%; display: block; margin: 0 auto;">
-                      <p style="text-align: left;">Sau khi bạn hoàn tất chuyển khoản, đội ngũ ELSA sẽ email cho bạn trong vòng <span style="text-decoration: underline; font-size: 125%; color: green;">24h</span> với một Mã kích hoạt để bạn có thể dùng tiếp app ELSA. Hãy chú ý check mail thường xuyên nhé!</strong></p>
 
-                      <br>
-                      </div>
+											<h1><strong>ELSA Pro 1 Năm</strong></h1>
+											<p style="color: rgba(255, 5, 5, 0.41) !important; font-size: 1.5em;"><strike>VND689,000</strike> &nbsp;<span style="color: #fffb00; font-weight: 700;">VND365,000</span></p>
+											<div class="row valign-wrapper" >
+												<!-- <div class="row"> -->
+													<div class="col m6 s6 l6 memberships card" style="background: {{card1_bg}}; margin: 0 auto !important;">
+														<p><strong>Cách 1: Chuyển khoản qua ngân hàng</strong></p>
+														<p class="green-text"><small>(Chuyển đúng số tiền ứng với gói thành viên bạn đã chọn phía trên)</small></p>
+														<p>Người nhận: Cong Ty TNHH ELSA</p>
+														<p>Ngân hàng: ACB</p>
+														<p>Chi nhánh: HCM hoặc SGD HCM</p>
+														<p>Số tài khoản: 201768469</p>
+														<p>Khi chuyển khoản qua ngân hàng, vui lòng ghi rõ 3 mục sau trong nội dung chuyển tiền:<br>1) Email của bạn <br> 2) Số điện thoại của bạn <br>3) <span class="underline red highlighted">{{ discount_code }} </span>(Mã giảm giá)</p>
+														<br>
+														<br>
+													</div>
+													<div class="col m6 s6 l6 memberships card" style="background: {{card2_bg}}; margin: 0 auto !important;">
+															<p>Cách 2: Thanh toán bằng PayPal</p>
+															<form target="paypal" action="https://www.paypal.com/cgi-bin/webscr" method="post">
+																<input type="hidden" name="cmd" value="_s-xclick">
+																<input type="hidden" name="hosted_button_id" value="{{paypal_ID}}">
+																<table id="paypal-table" style="color: black !important; width: 100%; text-align: center !important;">
+																<tr><td><input type="hidden" name="on0" value="Elsa Pro Membership">Elsa Pro Membership</td></tr><tr><td><select name="os0" id="paypal-select" style="width: 40%;">
+																	<option value="one_year_credit">1 Năm VND365,000</option>
+																</select> </td></tr>
+																</table>
+																<input type="hidden" name="currency_code" value="USD">
+																<div style="text-align: center; margin-top: 10px;">
+																	<button id="paypal-button" style="color: white; font-size: 20px; background: #036fba; padding: 10px; border-radius: 10px;width: 40%;">Buy Now</button>
+																</div>
+															</form>
+														<br>
+														<br>
+													</div>
 
-                      <!-- <p id="fine-print">*This offer expires on 06/02/2017</p> -->
-
-                        <!-- </div> -->
-
-                    </div>
-                    </div>
-                      </div>
-        </div>
+												<!-- </div> -->
+											</div>
 
 
-    </div><!-- end of top content -->
 
-      <!-- Javascript -->
-      <script src="{% static "assets/js/jquery-1.11.1.min.js" %}"></script>
-      <script src="https://cdn.rawgit.com/nnattawat/flip/master/dist/jquery.flip.min.js"></script>
-      <script src="{% static "assets/bootstrap/js/bootstrap.min.js" %}"></script>
-      <!-- <script src={% "static /js/jquery.backstretch.min.js"></script> -->
-      <!-- <script src="{% static "assets/js/wow.min.js" %}"></script> -->
-      <!--<script src={% "static /js/retina-1.1.0.min.js"></script>-->
-      <!-- <script src="{% static "assets/js/jquery.magnific-popup.min.js" %}"></script> -->
-      <!-- <script src="//cdnjs.cloudflare.com/ajax/libs/Readmore.js/2.1.0/readmore.min.js"></script> -->
-      <!-- <script src="{% static "assets/js/scripts.js" %}"></script> -->
-      <!-- <script src="{% static "assets/js/login.js" %}"></script> -->
+											<p style="text-align: left;"><small>Nếu bạn không thể sử dụng những hình thức trên, hãy email cho chúng tôi tới <a href="mailto:support@elsanow.io" style="color: #2684c7;">support@elsaspeak.com</a> để được tư vấn phương thức thanh toán khác.</small></p>
 
 
-    </body>
+
+											<br>
+											<div style="width: 75%; display: block; margin: 0 auto;">
+											<p style="text-align: left;">Sau khi bạn hoàn tất chuyển khoản, đội ngũ ELSA sẽ email cho bạn trong vòng <span style="text-decoration: underline; font-size: 125%; color: green;">24h</span> với một Mã kích hoạt để bạn có thể dùng tiếp app ELSA. Hãy chú ý check mail thường xuyên nhé!</strong></p>
+
+											<br>
+											</div>
+
+											<!-- <p id="fine-print">*This offer expires on 06/02/2017</p> -->
+
+												<!-- </div> -->
+
+										</div>
+										</div>
+											</div>
+				</div>
+
+
+		</div><!-- end of top content -->
+
+			<!-- Javascript -->
+			<script src="{% static "assets/js/jquery-1.11.1.min.js" %}"></script>
+			<script src="https://cdn.rawgit.com/nnattawat/flip/master/dist/jquery.flip.min.js"></script>
+			<script src="{% static "assets/bootstrap/js/bootstrap.min.js" %}"></script>
+			<!-- <script src={% "static /js/jquery.backstretch.min.js"></script> -->
+			<!-- <script src="{% static "assets/js/wow.min.js" %}"></script> -->
+			<!--<script src={% "static /js/retina-1.1.0.min.js"></script>-->
+			<!-- <script src="{% static "assets/js/jquery.magnific-popup.min.js" %}"></script> -->
+			<!-- <script src="//cdnjs.cloudflare.com/ajax/libs/Readmore.js/2.1.0/readmore.min.js"></script> -->
+			<!-- <script src="{% static "assets/js/scripts.js" %}"></script> -->
+			<!-- <script src="{% static "assets/js/login.js" %}"></script> -->
+
+
+		</body>
 
 </html>

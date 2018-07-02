@@ -88,14 +88,14 @@
 			@media (max-width: 720px)
 			{
 				.container {
-				  width: 100%;
+					width: 100%;
 				}
 				.special-promo {
-				  font-size: 80%;
+					font-size: 80%;
 				}
 			/*#paypal-button {
-			  width: 50% !important;
-			  margin-left: 20% !important;
+				width: 50% !important;
+				margin-left: 20% !important;
 			}*/
 			}
 		</style>
@@ -121,7 +121,7 @@
 		<!-- Top content -->
 		<div class="top-content">
 			<div class="container">
-			  <div class="row">
+				<div class="row">
 					<div class="col-sm-12 text wow fadeInUp">
 						<div class="screen" style="text-align: left !important; margin-top: 100px; box-shadow: 0px 0px 75px rgba(0, 0, 0, .16); padding: 20px; border-radius: 5px;">
 							<div style="margin-bottom: 25px; display: flex; justify-content: space-between;">
@@ -139,18 +139,18 @@
 									<h2>1. Chọn gói thành viên</h2>
 									<table class="table" style="color: black;">
 										<thead>
-											  <tr>
+												<tr>
 												<th>Loại thành viên</th>
 												<th>Giá ưu đãi</th>
 												<th>Giá thường</th>
-											  </tr>
+												</tr>
 										</thead>
 										<tbody>
-											  <tr style="color: green;">
+												<tr style="color: green;">
 												<th scope="row">Trọn đời (tiết kiệm 80%)</th>
 												<td>VND 1,365,000</td>
 												<td> <strike>VND 6,890,000</strike></td>
-											  </tr>
+												</tr>
 											<tr style="color: blue;">
 												<th scope="row">1 Năm (tiết kiệm 25%)</th>
 												<td>VND 509,000</td>
@@ -167,7 +167,7 @@
 												<td> <strike>VND 209,000</strike></td>
 											</tr>
 										</tbody>
-									  </table>
+										</table>
 									<div class="box">
 										<small>
 											<p class="red-text">Ghi chú:</p>
@@ -207,32 +207,33 @@
 
 
 									<p><strong>Cách 2: Chuyển khoản bằng thẻ tín dụng (credit card qua PayPal)</strong></p>
-									<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+									<form target="paypal" action="https://www.paypal.com/cgi-bin/webscr" method="post">
 										<input type="hidden" name="cmd" value="_s-xclick">
-										<input type="hidden" name="hosted_button_id" value="{{ paypal_ID }}">
+										<input type="hidden" name="hosted_button_id" value="{{paypal_ID}}">
 										<table id="paypal-table" style="color: black !important; width: 100%; text-align: center !important;">
-										<tr><td><input type="hidden" name="on0" value="ELSA Membership">ELSA Membership</td></tr><tr><td><select name="os0" id="paypal-select" style="width: 25%;">
-											<option value="Lifetime (80% off, VND 1.3 million)">Lifetime (80% off, VND 1.365 million) $59.99 USD</option>
-											<option value="1-year (25% off, VND 509K)">1-year (25% off, VND 509K) $22.49 USD</option>
-											<option value="6-month (20% off, VND 326K)">6-month (20% off, VND 326K) $14.39 USD</option>
-											<option value="3-month (10% off, VND 183K)">3-month (10% off, VND 183K) $8.09 USD</option>
+										<tr><td><input type="hidden" name="on0" value="Elsa Pro Membership">Elsa Pro Membership</td></tr><tr><td><select name="os0" id="paypal-select" style="width: 40%;">
+											<option value="lifetime_membership">Lifetime VND 1,365,000</option>
+											<option value="one_year_credit">1 Year VND 509,000</option>
+											<option value="six_months_credit">6 Months VND 326,000</option>
+											<option value="three_months_credit">3 Months VND 183,000</option>
 										</select> </td></tr>
 										</table>
 										<input type="hidden" name="currency_code" value="USD">
-										<!-- <input type="image" id="paypal-button" style="width: 25%; margin-left: 30%;" src="https://www.paypalobjects.com/en_US/i/btn/btn_buynowCC_LG.gif" border="0" name="submit" alt="PayPal - The safer, easier way to pay online!">
-										<img alt="" border="0" src="https://www.paypalobjects.com/en_US/i/scr/pixel.gif" width="1" height="1"> -->
 										<div style="text-align: center; margin-top: 10px;">
-											<button id="paypal-button" style="color: white; font-size: 20px; background: #036fba; padding: 10px; border-radius: 10px;width: 25%;">Buy Now</button>
+											<button id="paypal-button" style="color: white; font-size: 20px; background: #036fba; padding: 10px; border-radius: 10px;width: 40%;">Buy Now</button>
 										</div>
 									</form>
+
+
 									<p><small>Nếu bạn không thể sử dụng những hình thức trên, hãy email cho chúng tôi tới <a class="bigger-text underline" href="mailto:support@elsanow.io">support@elsanow.io</a> để được tư vấn phương thức thanh toán khác.</small></p>
 									<h2>Bước 3: Kích hoạt mã code ELSA</h2>
 									<p>Sau khi bạn hoàn tất chuyển khoản, đội ngũ ELSA sẽ email cho bạn MỘT MÃ CODE kèm HƯỚNG DẪN kích hoạt trong vòng <span class="underline bigger-text highlighted">24h</span> (Không tính lễ/cuối tuần). Hãy chú ý check mail thường xuyên nhé!</p>
 									<hr>
-									<p>Nếu có thắc mắc, hãy email tới <a class="underline" href="mailto:support@elsanow.io">support@elsanow.io</a> hoặc gọi đến <a href="callto:+84982786546" class="green-text underline">+84 982 786 546</a> (Hỏi về thanh toán) hoặc <a href="callto:+84962787362" class="green-text underline">+84 96 278 7362</a> (Hỏi về ứng dụng/chức năng ELSA)</p>
+									<p>Nếu có thắc mắc, hãy email tới <a class="underline" href="mailto:support@elsanow.io">support@elsanow.io</a> hoặc gọi đến <a href="callto:+84 96 278 7362" class="green-text underline">+84 96 278 7362</a></p>
+									<p>Liên hệ cộng tác/đối tác <a href="callto:+84 982 786 546">(+84 982 786 546)</a></p>
 									<h3 class="bigger-text">Email: <a class="underline" href="mailto:support@elsanow.io">support@elsanow.io</a></h3>
 
-								  </div> <!--- End result message ------------------------------------>
+									</div> <!--- End result message ------------------------------------>
 							</div>	<!--- End Vietnamese Translation ------------------------------------>
 
 							<div id="english">
@@ -245,35 +246,35 @@
 					<h2>1. Choose a membership package</h2>
 					<table class="table" style="color: black; font-weight: 700;">
 						<thead>
-						  <tr>
+							<tr>
 							<th>Membership Type</th>
 							<th>Your Price</th>
 							<th>Regular Price</th>
-						  </tr>
+							</tr>
 						</thead>
 						<tbody style="font-weight: 700;">
-						  <tr style="color: green;">
+							<tr style="color: green;">
 							<th scope="row">Lifetime (80%)</th>
 							<td>$59.99</td>
 							<td> <strike>$300</strike></td>
-						  </tr>
-						  <tr style="color: blue;">
+							</tr>
+							<tr style="color: blue;">
 							<th scope="row">1 Year (25% off)</th>
 							<td>$22.49</td>
 							<td> <strike>$30</strike></td>
-						  </tr>
-						  <tr style="color: orange;">
+							</tr>
+							<tr style="color: orange;">
 							<th scope="row" >6-Month (20% off)</th>
 							<td>$14.39</td>
 							<td> <strike>$17.99</strike></td>
-						  </tr>
-						  <tr style="color: red;">
+							</tr>
+							<tr style="color: red;">
 							<th scope="row" >3-Month (10% off)</th>
 							<td>$8.09</td>
 							<td> <strike>$8.99</strike></td>
-						  </tr>
+							</tr>
 						</tbody>
-					  </table>
+						</table>
 
 					<h2>2. Select a payment option</h2>
 					<p><strong>Option 1: Bank transfer</strong></p>
@@ -284,24 +285,23 @@
 					<p>When you make the bank transfer, please include in the note: <br>1) your email <br> 2) phone number <br>3) discount code: <span class="highlighted red underline">{{ discount_code }}</span></p>
 					<p>Note: For payment transfer over the weekend, due to bank closure, Elsa can only receive the payment on Monday. Please expect to receive your activation code by 2pm Monday at the latest.</p>
 					<p><strong>Option 2: Pay by credit card through PayPal</strong></p>
-					<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+					<form target="paypal" action="https://www.paypal.com/cgi-bin/webscr" method="post">
 						<input type="hidden" name="cmd" value="_s-xclick">
-						<input type="hidden" name="hosted_button_id" value="{{ paypal_ID }}">
+						<input type="hidden" name="hosted_button_id" value="{{paypal_ID}}">
 						<table id="paypal-table" style="color: black !important; width: 100%; text-align: center !important;">
-						<tr><td><input type="hidden" name="on0" value="ELSA Membership">ELSA Membership</td></tr><tr><td><select name="os0" id="paypal-select" style="width: 25%;">
-							<option value="Lifetime (80% off, VND 1.3 million)">Lifetime (80% off, VND 1.3 million) $59.99 USD</option>
-							<option value="1-year (25% off, VND 509K)">1-year (25% off, VND 509K) $22.49 USD</option>
-							<option value="6-month (20% off, VND 326K)">6-month (20% off, VND 326K) $14.39 USD</option>
-							<option value="3-month (10% off, VND 183K)">3-month (10% off, VND 183K) $8.09 USD</option>
+						<tr><td><input type="hidden" name="on0" value="Elsa Pro Membership">Elsa Pro Membership</td></tr><tr><td><select name="os0" id="paypal-select" style="width: 40%;">
+							<option value="lifetime_membership">Lifetime $59.99</option>
+							<option value="one_year_credit">1 Year $22.49</option>
+							<option value="six_months_credit">6 Months $14.39</option>
+							<option value="three_months_credit">3 Months $8.09</option>
 						</select> </td></tr>
 						</table>
 						<input type="hidden" name="currency_code" value="USD">
-						<!-- <input type="image" id="paypal-button" style="width: 25%; margin-left: 30%;" src="https://www.paypalobjects.com/en_US/i/btn/btn_buynowCC_LG.gif" border="0" name="submit" alt="PayPal - The safer, easier way to pay online!">
-						<img alt="" border="0" src="https://www.paypalobjects.com/en_US/i/scr/pixel.gif" width="1" height="1"> -->
 						<div style="text-align: center; margin-top: 10px;">
-							<button id="paypal-button" style="color: white; font-size: 20px; background: #036fba; padding: 10px; border-radius: 10px;width: 25%;">Buy Now</button>
+							<button id="paypal-button" style="color: white; font-size: 20px; background: #036fba; padding: 10px; border-radius: 10px;width: 40%;">Buy Now</button>
 						</div>
 					</form>
+
 
 					<p><small>If you can’t send payment via the above methods, please email us at <a class="bigger-text underline" href="mailto:support@elsanow.io">support@elsanow.io</a> for alternative payment options.</small></p>
 					<h2>3. Activate your code in ELSA</h2>
@@ -331,8 +331,8 @@
 	<script src="{% static "assets/js/login.js" %}"></script>
 	<script>
 		$(".translate").click(function(){
-		  $("#vietnamese").toggle();
-		  $("#english").toggle();
+			$("#vietnamese").toggle();
+			$("#english").toggle();
 		});
 	</script>
 	<!-- <script type="text/javascript">

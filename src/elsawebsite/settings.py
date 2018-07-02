@@ -11,6 +11,15 @@ https://docs.djangoproject.com/en/1.9/ref/settings/
 """
 
 import os
+from .email_conf import *
+
+
+# Send Email Config
+EMAIL_USE_TLS = EMAIL_USE_TLS
+EMAIL_HOST = EMAIL_HOST
+EMAIL_HOST_USER = EMAIL_HOST_USER
+EMAIL_HOST_PASSWORD = EMAIL_PASSWORD
+EMAIL_PORT = EMAIL_PORT
 
 # Build paths inside the project like this: os.path.join(BASE_DIR, ...)
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -35,7 +44,7 @@ STAGING_LOGIN_URL = STAGING_URL + "/api/v1/account/login"
 STAGING_VOUCHER_URL = STAGING_URL + "/voucher/"
 STAGING_PASSWORD_RESET_URL = STAGING_URL + "/api/v1/password/reset?e="
 STAGING_SIGNUP_URL = STAGING_URL + "/api/v1/account"
-
+STAGING_DOWNLOAD_DATA_URL = STAGING_URL + "/api/v1/account/user-data?deliver_to="
 # USER PRODUCTION URL
 PRODUCTION_URL = "https://pool.elsanow.io/user"
 LOGIN_URL = PRODUCTION_URL + "/api/v1/account/login"
@@ -44,6 +53,7 @@ VOUCHER_URL = PRODUCTION_URL + "/voucher/"
 SIGNUP_URL = PRODUCTION_URL + "/api/v1/account"
 DELETE_URL = PRODUCTION_URL + "/api/v1/account"
 PASSWORD_RESET_URL = PRODUCTION_URL + "/api/v1/password/reset?e="
+DOWNLOAD_DATA_URL = PRODUCTION_URL + "/api/v1/account/user-data?deliver_to="
 
 #x access tokens
 PRODUCTION_TOKEN = "Izz0SadYv1XeCstGZycwq33G"

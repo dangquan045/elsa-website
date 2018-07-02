@@ -45,21 +45,8 @@
 		/* box-shadow: 0 0 50px black; */
 	}
 
-	.u23-banner > h3 .u23-banner > p {
-		color: red;
-		text-shadow: 0 0 50px black;
-	}
-
-	.u23-banner:hover {
-		background: linear-gradient(to right, #f76d32, #b620dd) !important;
-	}
-	strike {
-		/* opacity: 75% !important; */
-		color: rgba(68, 63, 56, .25) !important;
-
-	}
 	.dark-shadow {
-	  text-shadow: 0 0 50px rgba(0, 0, 0, .5);
+		text-shadow: 0 0 5px rgba(0, 0, 0, 1);
 	}
 	@media (max-width: 415px) {
 		.logo {
@@ -73,13 +60,39 @@
 			width: 95% !important;
 		}
 
-
 	}
 
 	</style>
+	<!-- Facebook Pixel Code -->
+	<script>
+		! function (f, b, e, v, n, t, s) {
+			if (f.fbq) return;
+			n = f.fbq = function () {
+				n.callMethod ?
+					n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+			};
+			if (!f._fbq) f._fbq = n;
+			n.push = n;
+			n.loaded = !0;
+			n.version = '2.0';
+			n.queue = [];
+			t = b.createElement(e);
+			t.async = !0;
+			t.src = v;
+			s = b.getElementsByTagName(e)[0];
+			s.parentNode.insertBefore(t, s)
+		}(window, document, 'script',
+			'https://connect.facebook.net/en_US/fbevents.js');
+		fbq('init', '{{pixel_id}}');
+		fbq('track', 'PageView');
+	</script>
+	<noscript>
+		<img height="1" width="1" src="https://www.facebook.com/tr?id={{pixel_id}}&ev=PageView&noscript=1"/>
+	</noscript>
+<!-- End Facebook Pixel Code -->
 	</head>
 
-	<body style="font-family: Source Sans Pro !important; padding-top: 0px !important;">
+	<body style="font-family: 'Source Sans Pro', sans-serif; padding-top: 0px !important;">
 
 		<div style="padding: 20px; background: linear-gradient(rgba(250, 250, 250, .25), rgba(250, 250, 250, .25)), url('assets/img/discount-campaigns/{{img_name}}'); background-repeat: no-repeat; background-size: cover; background-position: center;background-attachment: fixed;">
 			<img class="logo" src="{% static "assets/img/logo_grey_text.png" %}" alt="Elsa Speak AI" width="15%">
@@ -88,16 +101,24 @@
 		<div class="center banner" style="display: {{buy_lifetime_get_1_year_display}}">
 			<h5>MUA TRỌN ĐỜI, ĐƯỢC 1 NĂM MIỄN PHÍ</h5>
 			<h6>MUA 1 NĂM, ĐƯỢC 3 THÁNG MIỄN PHÍ</h6>
+			<p class="offer-valid">Giới Hạn {{offer_valid}}</p>
 		</div>
+
+		<div class="center banner" style="display: {{buy_lifetime_get_3_month_display}}">
+			<h5>MUA TRỌN ĐỜI, ĐƯỢC 2 MÃ 3 THÁNG MIỄN PHÍ</h5>
+			<h6>MUA 1 NĂM, ĐƯỢC 3 THÁNG MIỄN PHÍ</h6>
+			<p class="offer-valid">Giới Hạn {{offer_valid}}</p>
+		</div>
+
 
 		<div class="hero valign-wrapper " style="margin: 0 auto; height: 90vh; width: 100vw; background: linear-gradient(rgba(250, 250, 250, .25), rgba(250, 250, 250, .25)), url('assets/img/discount-campaigns/{{img_name}}'); background-repeat: no-repeat; background-size: cover; background-position: center; background-attachment: fixed;">
 			<!-- <div class="valign-wrapper"> -->
 				<div class="center-align" style="width: 100%; position: relative;">
-					<h1 class="dark-shadow" style="text-align: center; color: white; font-weight: 700;">Nói Tiếng Anh Hay Hơn Với Elsa PRO</h1>
-					<a class="a-banner waves-effect waves-light waves-effect waves-light modal-trigger" style="box-shadow: 0 0 100px rgba(255, 255, 255,.5); border-radius: 20px;width: 50%;" href="#payment-modal">
-						<div class="u23-banner center" style="border-radius: 20px;">
+					<h1 class="light-shadow" style="text-align: center; color: black; font-weight: 700;">Nói Tiếng Anh Hay Hơn Với Elsa PRO</h1>
+					<a class="a-banner paypal-btns waves-effect waves-light waves-effect waves-light modal-trigger" style="box-shadow: 0 0 100px rgba(255, 255, 255,.5); border-radius: 20px;width: 50%;" href="#payment-modal">
+
 							<p style="black-text"><strong>NÂNG CẤP NGAY!</strong></p>
-						</div>
+
 					</a>
 				</div>
 			<!-- </div> -->
@@ -105,22 +126,23 @@
 
 		<div class="container">
 			<h3>Học Tiếng Anh Nhanh Hơn với Elsa PRO</h3>
+			<p class="red-text">Lưu ý: Mã code sẽ được gửi tự động trong vòng 24h (trừ cuối tuần/ngày lễ). Bạn vui lòng kiểm tra hộp thư/spam nhé.</p>
 			<div class="row valign-wrapper" >
 				<!-- <div class="row"> -->
 					<div class="col m5 s12 memberships card" style="background: {{card1_bg}}; margin: 0 auto !important;">
-					  <h5 class="white-text dark-shadow"><strong>Trọn Đời</strong> (Tiết Kiệm 80%)</h5>
-					  <p style="color: #decfca !important; font-size: 1.5em;"><strike>6.890.000 VND</strike> <br><span class="newprice">1.365.000 VND</span></p>
-					  <a style="width: 100%;" class="center waves-effect waves-light paypal-btns wave s-effect waves-light modal-trigger" href="#payment-modal">MUA TRỌN ĐỜI!</a>
-					  <br>
-					  <br>
+						<h5 class="white-text dark-shadow"><strong>Trọn Đời</strong> (Tiết Kiệm 80%)</h5>
+						<p style="color: grey !important; font-size: 1.5em;"><strike>9.129.200 VND</strike> <br><span class="newprice">1.825.000 VND </span></p>
+						<a style="width: 100%;" class="center waves-effect waves-light paypal-btns wave s-effect waves-light modal-trigger" href="#payment-modal">MUA TRỌN ĐỜI!</a>
+						<br>
+						<br>
 					</div>
-					  <div class="col m5 s12 memberships card" style="background: {{card2_bg}}; margin: 0 auto !important;">
+						<div class="col m5 s12 memberships card" style="background: {{card2_bg}}; margin: 0 auto !important;">
 						<h5 class="white-text dark-shadow"><strong>1 Năm </strong>(Tiết Kiệm 20%)</h5>
-						<p style="color: #decfca !important; font-size: 1.5em;"><strike>689.000 VND</strike> <br> <span class="newprice">550.000 VND</span></p>
+						<p style="color: grey !important; font-size: 1.5em;"><strike>689.000 VND</strike> <br> <span class="newprice">550.000 VND</span></p>
 						<a style="width: 100%;" class="center waves-effect waves-light paypal-btns waves-effect waves-light modal-trigger" href="#payment-modal">MUA 1 NĂM!</a>
 						<br>
 						<br>
-					  </div>
+						</div>
 
 				<!-- </div> -->
 			</div>
@@ -177,9 +199,11 @@
 
 		<div class="details container">
 			<h5>Kích hoạt mã code ELSA</h5>
-			<p>Sau khi bạn hoàn tất chuyển khoản, đội ngũ ELSA sẽ email cho bạn trong vòng <span class="highlight underline">24h </span> với một Mã kích hoạt để bạn có thể dùng tiếp app ELSA. Hãy chú ý check mail thường xuyên nhé!</h3>
+			<p>Sau khi bạn hoàn tất chuyển khoản, đội ngũ ELSA sẽ email cho bạn trong vòng <span class="highlight underline">24h (Trừ cuối tuần/ngày lễ) </span> với một Mã kích hoạt để bạn có thể dùng tiếp app ELSA. Hãy chú ý check HỘP THƯ/SPAM thường xuyên nhé!</h3>
 			<hr>
-			<p>Nếu có thắc mắc, hãy email tới <a class="underline" href="mailto:support@elsanow.io">support@elsanow.io</a> hoặc gọi đến <a href="callto:+84982786546" class="green-text underline">+84 982 786 546</a> (Hỏi về thanh toán) hoặc <a href="callto:+84962787362" class="green-text underline">+84 96 278 7362</a> (Hỏi về ứng dụng/chức năng ELSA)</p>
+			<p>Nếu có thắc mắc, hãy email tới <a class="underline" href="mailto:support@elsanow.io" data-rel="external">support@elsanow.io</a>
+			hoặc gọi đến <a href="callto:+84 96 278 7362" class="green-text underline">+84 96 278 7362</a>
+			<p>Liên hệ cộng tác/đối tác <a href="callto:+84 982 786 546" class="green-text underline" data-rel="external">+84 982 786 546</a></p>
 		</div>
 
 
@@ -195,29 +219,23 @@
 					<input type="hidden" name="cmd" value="_s-xclick">
 					<input type="hidden" name="hosted_button_id" value="{{paypal_code}}">
 					<table id="paypal-table" style="color: black !important; width: 100%; text-align: center !important;">
-						<tr><td><input type="hidden" name="on0" value="ELSA Membership">ELSA Membership</td></tr>
-						<tr>
-							<td>
-								<select name="os0" id="paypal-select" style="width: 25%;">
-								<option value="Lifetime (80% off)">Lifetime (80% off) 1.365.000 VND</option>
-								<option value="1-year (20% discount)">1-year (20% discount) 550.000 VND</option>
-								</select>
-							</td>
-						</tr>
+					<tr><td><input type="hidden" name="on0" value="ELSA PRO Membership">ELSA PRO Membership</td></tr><tr><td>
+						<select name="os0" id="paypal-select" style="width: 40%;">
+						<option value="lifetime_membership">lifetime_membership (80% OFF) 1.825.612 VND USD</option>
+						<option value="one_year_credit">one_year_credit (20% OFF) 550.000 VND</option>
+					</select> </td></tr>
 					</table>
 					<input type="hidden" name="currency_code" value="USD">
-					<div class="center">
-						<button class="paypal-btns">Thanh toán bằng PayPal</button>
+					<div style="text-align: center; margin-top: 10px;">
+						<button id="paypal-button" style="color: white; font-size: 20px; background: #036fba; padding: 10px; border-radius: 10px;width: 25%;">Buy Now</button>
 					</div>
-					<!-- <input type="image" id="paypal-button" style="width: 25%; margin-left: 38%;" src="https://www.paypalobjects.com/en_US/i/btn/btn_buynowCC_LG.gif" border="0" name="submit" alt="PayPal - The safer, easier way to pay online!"> -->
-					<!-- <img alt="" border="0" src="https://www.paypalobjects.com/en_US/i/scr/pixel.gif" width="1" height="1"> -->
 				</form>
 
 				<hr>
 				<h5><strong>Cách 2: Chuyển khoản qua ngân hàng</strong></h5>
 				<div class="row">
 					<div class="col s6 m6 l6">
-						<p class="green-text"><smalcmps112l>(Chuyển đúng ₫1.365.0000 (TRỌN ĐỜI) HOẶC ₫550.000 (1 NĂM))</small></p>
+						<p class="green-text"><smalcmps112l>(Chuyển đúng ₫1.825.612 (TRỌN ĐỜI) HOẶC ₫550.000 (1 NĂM))</small></p>
 						<div class="bank-details">
 							<p><strong>Người nhận:</strong> Công Ty TNHH ELSA</p>
 							<p><strong>Ngân hàng:</strong> ACB</p>
@@ -226,8 +244,8 @@
 						</div>
 					</div>
 					<div class="col s6 m6 l6">
-						<p>Khi chuyển khoản qua ngân hàng, vui lòng ghi rõ 3 mục sau trong nội dung chuyển tiền:<br>1) Email của bạn <br> 2) Số điện thoại của bạn <br>3) <span class="underline highlighted">HolidaySpecial</span>(Mã giảm giá)</p>
-						<p class="green-text">Ví dụ: nguyenvana@gmail.com, 091231234, ElsaSuperSale</p>
+						<p>Khi chuyển khoản qua ngân hàng, vui lòng ghi rõ 3 mục sau trong nội dung chuyển tiền:<br>1) Email của bạn <br> 2) Số điện thoại của bạn <br>3) <span class="underline highlighted">{{discount_code}}</span>(Mã giảm giá)</p>
+						<p class="green-text">Ví dụ: nguyenvana@gmail.com, 091231234, {{discount_code}}</p>
 					</div>
 
 				</div>
@@ -277,6 +295,10 @@
 
 		<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/0.100.2/js/materialize.min.js"></script>
 		<script type="text/javascript">
+		var button = document.getElementById('paypal-button');
+		button.addEventListener( 'click', function () {
+			fbq('track', 'AddToCart');
+		}, false );
 			window._mfq = window._mfq || [];
 			(function() {
 			var mf = document.createElement("script");

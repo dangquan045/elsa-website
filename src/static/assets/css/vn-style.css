@@ -140,7 +140,7 @@ dl, dt, dd, ol, ul, li {
 body {
 	line-height: 1.5;
 	color: #555;
-	font-family: 'Lato', sans-serif;
+	font-family: 'Source Sans Pro';
 }
 
 a {
@@ -172,7 +172,7 @@ h6 {
 	font-weight: 600;
 	line-height: 1.5;
 	margin: 0 0 30px 0;
-	font-family: 'Raleway', sans-serif;
+	font-family: 'Source Sans Pro';
 }
 
 h5,
@@ -214,7 +214,7 @@ table,
 fieldset,
 form { margin-bottom: 30px; }
 
-small { font-family: 'Lato', sans-serif; }
+small { font-family: 'Source Sans Pro'; }
 
 
 /* ----------------------------------------------------------------
@@ -416,11 +416,11 @@ span.middot {
 
 .nolineheight { line-height: 0 !important; }
 
-.font-body { font-family: 'Lato', sans-serif; }
+.font-body { font-family: 'Source Sans Pro'; }
 
-.font-primary { font-family: 'Raleway', sans-serif; }
+.font-primary { font-family: 'Source Sans Pro'; }
 
-.font-secondary { font-family: 'Crete Round', serif; }
+.font-secondary { font-family: 'Source Sans Pro', serif; }
 
 .bgicon {
 	display: block;
@@ -737,7 +737,7 @@ html[xmlns] .slider-wrap {display: block;}
 ul.navbar-nav {
 	font-size: 16px;
 	color: #fff;
-  font-weight: 500;
+	font-weight: 500;
 }
 
 .navbar-inverse ul.navbar-nav li a { color: #fff; opacity: 0.8; border-bottom: 1px solid transparent; }
@@ -758,7 +758,7 @@ ul.navbar-nav {
 
 .navbar-brand {
 	width: 168px;
-    height: 60px;
+		height: 60px;
 	background: url(../img/topmenu/logo_topmenu.png) left center no-repeat;
 	text-indent: -99999px;
 }
@@ -767,29 +767,29 @@ ul.navbar-nav {
 /***** Dropdown *****/
 
 .dropdown {
-  position: relative;
+	position: relative;
 
 }
 
 .drop-nav {
-  position: absolute;
-  display: none;
+	position: absolute;
+	display: none;
 }
 
 .drop-nav li {
-  border-bottom: 1px solid rgba (255,255,255,.2);
+	border-bottom: 1px solid rgba (255,255,255,.2);
 }
 
 ul.dropdown li.dropdown:hover > ul.drop-nav {
-  display: block;
-  margin: 0;
+	display: block;
+	margin: 0;
 }
 
 /***** Top content *****/
 
 .inner-bg {
 	position: relative;
-  padding: 40px 0 100px 0;
+	padding: 10px 0 100px 0;
 	height: 90vh;
 }
 
@@ -800,22 +800,8 @@ ul.dropdown li.dropdown:hover > ul.drop-nav {
 	transform: translatex(-50%);
 }
 
-.register-btn {
-	position: relative;
-	display: block;
-	margin: 50px auto;
-	font-size: 1.5em;
-  font-weight: 500;
-  text-shadow: 0 0 10px rgba(0, 0, 0, .75);
-  width: 30vw;
-  border: none;
-  padding: 5px;
-  border-radius: 50px;
-	color: white;
-  background: linear-gradient(to left, #34c3e8, #30c774);
-}
 .inner-bg-1 {
-    padding: 10px 0 10px 0;
+		padding: 10px 0 10px 0;
 }
 
 .faq-link {
@@ -1011,7 +997,7 @@ ul.dropdown li.dropdown:hover > ul.drop-nav {
 #logo {
 	position: relative;
 	float: left;
-	font-family: 'Raleway', sans-serif;
+	font-family: 'Source Sans Pro';
 	font-size: 36px;
 	line-height: 100%;
 	margin-right: 40px;
@@ -1048,23 +1034,23 @@ ul.dropdown li.dropdown:hover > ul.drop-nav {
 .testimonials-container {
 	padding-bottom: 70px;
 	color: black !important;
-	background-repeat: no-repeat;
+	/* background-repeat: no-repeat; */
 	background-attachment: fixed !important;
 }
 
 .testimonial-box {
-    position: absolute;
-    width: 200;
-    height: 120;
-    float: left;
-    opacity: 0.5;
-    background-color: #fff;
-    -moz-border-radius: 15px; -webkit-border-radius: 15px; border-radius: 15px;
+		position: absolute;
+		width: 200;
+		height: 120;
+		float: left;
+		opacity: 0.5;
+		background-color: #fff;
+		-moz-border-radius: 15px; -webkit-border-radius: 15px; border-radius: 15px;
 }
 
 .testimonial-list {
-    margin-top: 30px;
-    text-align: left;
+		margin-top: 30px;
+		text-align: left;
 }
 
 .testimonial-list .tab-pane { overflow: hidden; }
@@ -1098,20 +1084,20 @@ ul.dropdown li.dropdown:hover > ul.drop-nav {
 .testimonial-list .testimonial-image:hover .testimonial-icon { opacity: 0; }
 
 .testimonial-list .testimonial-text {
-	left;
+	text-align: left;
 	width: 100%;
-    color: #fff;
-    font-weight: 400;
+	color: #000;
+	font-weight: 400;
 }
 
 .testimonial-list .testimonial-text-credit {
-    text-align: right;
-  float:right;
- padding-bottom: 20px;
-  padding-right: 30px;
+	text-align: right;
+	float:right;
+	padding-bottom: 20px;
+	padding-right: 30px;
 	width: 100%;
-    color: #1759a1;
-    font-weight: 500;
+	color: #1759a1;
+	font-weight: 500;
 
 }
 
@@ -1121,30 +1107,55 @@ ul.dropdown li.dropdown:hover > ul.drop-nav {
 .testimonial-list .testimonial-text p a:focus { color: #fff; border: 0; }
 
 .testimonial-list .nav-tabs {
-    border: 0;
-    text-align: right;
+	border: 0;
+	text-align: right;
 }
 
 .testimonial-list .nav-tabs li {
 	float: none;
 	display: inline-block;
 	margin-left: 5px;
-    margin-right: 5px;
+	margin-right: 5px;
 }
 
 .testimonial-list .nav-tabs li a {
-    width: 14px;
-    height: 14px;
-    padding: 0;
-    background: #fff;
-    background: rgba(255, 255, 255, 0.8);
-    border: 0;
-    -moz-border-radius: 0; -webkit-border-radius: 0; border-radius: 0;
+	width: 14px;
+	height: 14px;
+	padding: 0;
+	background: grey;
+	/* background: rgba(255, 255, 255, 0.8); */
+	border: 0;
+	-moz-border-radius: 0; -webkit-border-radius: 0; border-radius: 0;
 }
 
 .testimonial-list .nav-tabs li a:hover { border: 0; background: #71b3fa; }
 .testimonial-list .nav-tabs li.active a { background: #71b3fa; }
 .testimonial-list .nav-tabs li.active a:focus { border: 0; }
+
+/***** Where you might have seen us *****/
+
+.where-you-might-have-seen-us-container {
+	padding-bottom: 60px;
+	border-bottom: 0;
+}
+
+.where-you-might-have-seen-us-box {
+	margin-top: 30px;
+	margin-bottom: 20px;
+}
+
+.where-you-might-have-seen-us-box {
+	/* position: relative; */
+	/* width: 130px; */
+	text-align: center;
+}
+
+
+.where-you-might-have-seen-us-box img {
+	max-width: 50% !important;
+}
+
+
 
 /* ----------------------------------------------------------------
 	Header Right Area
@@ -1246,7 +1257,7 @@ ul.dropdown li.dropdown:hover > ul.drop-nav {
 	font-size: 13px;
 	letter-spacing: 1px;
 	text-transform: uppercase;
-	font-family: 'Raleway', sans-serif;
+	font-family: 'Source Sans Pro';
 	-webkit-transition: margin .4s ease, padding .4s ease;
 	-o-transition: margin .4s ease, padding .4s ease;
 	transition: margin .4s ease, padding .4s ease;
@@ -1321,7 +1332,7 @@ body.no-superfish #primary-menu li:hover > .mega-menu-content { display: block; 
 	padding-bottom: 10px;
 	border: 0;
 	letter-spacing: 0;
-	font-family: 'Lato', sans-serif;
+	font-family: 'Source Sans Pro';
 	-webkit-transition: all .2s ease-in-out;
 	-o-transition: all .2s ease-in-out;
 	transition: all .2s ease-in-out;
@@ -1409,7 +1420,7 @@ body.stretched #header.full-header #primary-menu ul li.mega-menu .mega-menu-cont
 #primary-menu ul li .mega-menu-content.style-2 ul.mega-menu-column > li.mega-menu-title > a {
 	font-size: 13px;
 	font-weight: bold;
-	font-family: 'Raleway', sans-serif;
+	font-family: 'Source Sans Pro';
 	letter-spacing: 1px;
 	text-transform: uppercase !important;
 	margin-bottom: 15px;
@@ -1653,16 +1664,16 @@ body:not(.device-sm):not(.device-xs):not(.device-xxs) #primary-menu.style-2.cent
 
 @media (min-width: 992px) {
 
-	#header.split-menu #logo {
-		position: absolute;
-		width: 100%;
-		text-align: center;
-		margin: 0;
-		float: none;
-		height: 100px;
-	}
+#header.split-menu #logo {
+	position: absolute;
+	width: 100%;
+	text-align: center;
+	margin: 0;
+	float: none;
+	height: 100px;
+}
 
-	#header.split-menu #logo a.standard-logo { display: inline-block; }
+#header.split-menu #logo a.standard-logo { display: inline-block; }
 
 }
 
@@ -1874,7 +1885,7 @@ body.top-search-open #top-search form {
 	color: #333;
 	font-weight: 700;
 	margin-top: 0 !important;
-	font-family: 'Raleway', sans-serif;
+	font-family: 'Source Sans Pro';
 	letter-spacing: 2px;
 }
 
@@ -2071,7 +2082,7 @@ body:not(.device-sm):not(.device-xs):not(.device-xxs) #header.transparent-header
 #top-account .dropdown-menu { padding: 10px 0; }
 
 #top-account .dropdown-menu li a {
-	font-family: 'Lato', sans-serif;
+	font-family: 'Source Sans Pro';
 	font-weight: 400;
 	text-align: left;
 	line-height: 22px;
@@ -5083,7 +5094,7 @@ body.device-touch.device-xxs .portfolio-notitle .portfolio-overlay { display: no
 	line-height: 14px;
 	margin: 0 10px 15px 0;
 	color: #999;
-	font-family: 'Crete Round', serif;
+	font-family: 'Source Sans Pro', serif;
 	font-style: italic;
 }
 
@@ -5130,7 +5141,7 @@ body.device-touch.device-xxs .portfolio-notitle .portfolio-overlay { display: no
 	padding: 30px 0;
 	text-align: center;
 	color: #444;
-	font-family: 'Raleway', sans-serif;
+	font-family: 'Source Sans Pro';
 	text-transform: uppercase;
 	letter-spacing: 1px;
 	font-size: 24px;
@@ -5153,7 +5164,7 @@ body:not(.device-touch) .entry-link {
 .entry-link span {
 	display: block;
 	margin-top: 5px;
-	font-family: 'Crete Round', serif;
+	font-family: 'Source Sans Pro', serif;
 	font-style: italic;
 	font-weight: normal;
 	text-transform: none;
@@ -5166,7 +5177,7 @@ body:not(.device-touch) .entry-link {
 
 .entry blockquote p {
 	font-weight: 400;
-	font-family: 'Crete Round', serif;
+	font-family: 'Source Sans Pro', serif;
 	font-style: italic;
 }
 
@@ -5372,7 +5383,7 @@ body:not(.device-touch) .entry-link {
 	font-weight: bold;
 	letter-spacing: 1px;
 	text-transform: uppercase;
-	font-family: 'Raleway', sans-serif;
+	font-family: 'Source Sans Pro';
 }
 
 .post-timeline .entry-timeline {
@@ -5509,7 +5520,7 @@ body:not(.device-touch) .entry-link {
 	display: inline-block;
 	border-bottom: 1px solid #1ABC9C;
 	padding: 0 2px;
-	font-family: 'Crete Round', serif;
+	font-family: 'Source Sans Pro', serif;
 	font-style: italic;
 }
 
@@ -5779,7 +5790,7 @@ body:not(.device-touch) .entry-link {
 .comment-content .comment-author span a {
 	font-size: 12px;
 	font-weight: normal;
-	font-family: 'Crete Round', serif;
+	font-family: 'Source Sans Pro', serif;
 	font-style: italic;
 	color: #AAA;
 }
@@ -5892,7 +5903,7 @@ div.alignright {
 .wp-caption {
 	text-align: center;
 	margin: 10px 20px 13px 20px;
-	font-family: 'Lato', Georgia, "Times New Roman", Times, serif;
+	font-family: 'Source Sans Pro', Georgia, "Times New Roman", Times, serif;
 	font-style: italic;
 }
 
@@ -6788,7 +6799,7 @@ body:not(.device-touch) .button {
 	font-size: 22px;
 	height: auto;
 	line-height: 1;
-	font-family: 'Raleway', sans-serif;
+	font-family: 'Source Sans Pro';
 }
 
 .button.button-desc span {
@@ -6797,7 +6808,7 @@ body:not(.device-touch) .button {
 	font-size: 14px;
 	font-weight: 400;
 	letter-spacing: 1px;
-	font-family: 'Crete Round', serif;
+	font-family: 'Source Sans Pro', serif;
 	font-style: italic;
 	text-transform: none;
 }
@@ -7970,7 +7981,7 @@ body:not(.device-touch) .button.button-full strong {
 
 .feature-box.fbox-center.fbox-italic p {
 	font-style: italic;
-	font-family: 'Lato', sans-serif;
+	font-family: 'Source Sans Pro';
 }
 
 
@@ -9386,7 +9397,7 @@ ul.tab-nav-lg li {
 ul.tab-nav-lg li a {
 	display: inline-block;
 	color: #444;
-	font-family: 'Raleway', sans-serif;
+	font-family: 'Source Sans Pro';
 	font-size: 13px;
 	font-weight: bold;
 	text-transform: uppercase;
@@ -9803,7 +9814,7 @@ body:not(.device-touch) .clients-grid li a {
 
 .testi-content p {
 	margin-bottom: 0;
-	font-family: 'Crete Round', serif;
+	font-family: 'Source Sans Pro', serif;
 	font-style: italic;
 }
 
@@ -9993,7 +10004,7 @@ body:not(.device-touch) .clients-grid li a {
 	display: block;
 	color: #1ABC9C;
 	font-weight: 400;
-	font-family: 'Crete Round', serif;
+	font-family: 'Source Sans Pro', serif;
 	font-style: italic;
 	font-size: 15px;
 	margin-top: 5px;
@@ -10345,7 +10356,7 @@ body:not(.device-touch) .team-overlay {
 .counter {
 	font-size: 42px;
 	font-weight: 600;
-	font-family: 'Raleway', sans-serif;
+	font-family: 'Source Sans Pro';
 }
 
 .counter.counter-small { font-size: 28px; }
@@ -10475,7 +10486,7 @@ body:not(.device-touch) .rounded-skill {
 
 .skills li .progress-percent .counter {
 	font-weight: 400;
-	font-family: 'Lato', sans-serif;
+	font-family: 'Source Sans Pro';
 }
 
 .progress-percent:after, .progress-percent:before {
@@ -11084,7 +11095,7 @@ label {
 	display: inline-block;
 	font-size: 13px;
 	font-weight: 700;
-	font-family: 'Raleway', sans-serif;
+	font-family: 'Source Sans Pro';
 	text-transform: uppercase;
 	letter-spacing: 1px;
 	color: #555;
@@ -11465,7 +11476,7 @@ input[type=checkbox]:not(:checked) + label.error { display: block !important; }
 	display: block;
 	margin: 0 0 5px;
 	font-size: 16px;
-	font-family: 'Crete Round', serif;
+	font-family: 'Source Sans Pro', serif;
 	font-style: italic;
 	font-weight: 400;
 	color: #999;
@@ -11982,6 +11993,9 @@ button.toast-close-button {
 }
 /*Responsive Design*/
 @media all and (max-width: 240px) {
+	.inner-bg {
+		height: 40vh !important;
+	}
 	#toast-container > div {
 		padding: 8px 8px 8px 50px;
 		width: 11em;
@@ -11999,6 +12013,9 @@ button.toast-close-button {
 	}
 }
 @media all and (min-width: 241px) and (max-width: 480px) {
+	.inner-bg {
+		height: 40vh !important;
+	}
 	#toast-container > div {
 		padding: 8px 8px 8px 50px;
 		width: 18em;
@@ -12016,6 +12033,9 @@ button.toast-close-button {
 	}
 }
 @media all and (min-width: 481px) and (max-width: 768px) {
+	.inner-bg {
+		height: 40vh !important;
+	}
 	#toast-container > div {
 		padding: 15px 15px 15px 50px;
 		width: 25em;
@@ -12399,13 +12419,13 @@ body:not(.device-touch) .tagcloud a {
 .widget-twitter-feed .twitter-feed-avatar { margin-left: 44px; }
 
 .widget-twitter-feed .twitter-feed-avatar > li a.twitter-avatar {
-    display: block;
-    position: absolute;
-    left: -44px;
-    text-align: center;
-    top: 2px;
-    width: 32px;
-    height: 32px;
+		display: block;
+		position: absolute;
+		left: -44px;
+		text-align: center;
+		top: 2px;
+		width: 32px;
+		height: 32px;
 }
 
 .twitter-feed-avatar a.twitter-avatar img { border-radius: 50%; }
@@ -12445,7 +12465,7 @@ body:not(.device-touch) .tagcloud a {
 .widget-filter-links li a {
 	display: block;
 	color: #444;
-	font-family: 'Raleway', sans-serif;
+	font-family: 'Source Sans Pro';
 	font-weight: 500;
 }
 
@@ -12501,7 +12521,7 @@ body:not(.device-touch) .tagcloud a {
 	font-size: 13px;
 	font-weight: 700;
 	letter-spacing: 2px;
-	font-family: 'Raleway', sans-serif;
+	font-family: 'Source Sans Pro';
 }
 
 .nav-tree li i {
@@ -12534,7 +12554,7 @@ body:not(.device-touch) .tagcloud a {
 	font-size: 12px;
 	padding: 6px 0;
 	letter-spacing: 1px;
-	font-family: 'Lato', sans-serif;
+	font-family: 'Source Sans Pro';
 }
 
 .nav-tree ul ul a i.icon-angle-down { font-size: 12px; }
@@ -12565,7 +12585,7 @@ body:not(.device-touch) .tagcloud a {
 	font-weight: bold;
 	text-align: right;
 	text-transform: uppercase;
-	font-family: 'Raleway', sans-serif;
+	font-family: 'Source Sans Pro';
 	letter-spacing: 2px;
 }
 
@@ -12581,7 +12601,7 @@ body:not(.device-touch) .tagcloud a {
 	font-size: 56px;
 	font-weight: 400;
 	font-style: italic;
-	font-family: 'Crete Round', serif;
+	font-family: 'Source Sans Pro', serif;
 	text-transform: none;
 }
 
@@ -13159,29 +13179,29 @@ body:not(.no-transition) #wrapper,
 
 
 @-webkit-keyframes ballrotate {
-  0% {
+	0% {
 	-webkit-transform: rotate(0deg);
 	transform: rotate(0deg); }
 
-  50% {
+	50% {
 	-webkit-transform: rotate(180deg);
 	transform: rotate(180deg); }
 
-  100% {
+	100% {
 	-webkit-transform: rotate(360deg);
 	transform: rotate(360deg); }
 }
 
 @keyframes ballrotate {
-  0% {
+	0% {
 	-webkit-transform: rotate(0deg);
 	transform: rotate(0deg); }
 
-  50% {
+	50% {
 	-webkit-transform: rotate(180deg);
 	transform: rotate(180deg); }
 
-  100% {
+	100% {
 	-webkit-transform: rotate(360deg);
 	transform: rotate(360deg); }
 }
@@ -13221,105 +13241,105 @@ body:not(.no-transition) #wrapper,
 
 
 @-webkit-keyframes ball-zig-deflect {
-  17% {
+	17% {
 	-webkit-transform: translate(-15px, -30px);
 	transform: translate(-15px, -30px); }
 
-  34% {
+	34% {
 	-webkit-transform: translate(15px, -30px);
 	transform: translate(15px, -30px); }
 
-  50% {
+	50% {
 	-webkit-transform: translate(0, 0);
 	transform: translate(0, 0); }
 
-  67% {
+	67% {
 	-webkit-transform: translate(15px, -30px);
 	transform: translate(15px, -30px); }
 
-  84% {
+	84% {
 	-webkit-transform: translate(-15px, -30px);
 	transform: translate(-15px, -30px); }
 
-  100% {
+	100% {
 	-webkit-transform: translate(0, 0);
 	transform: translate(0, 0); }
 }
 
 @keyframes ball-zig-deflect {
-  17% {
+	17% {
 	-webkit-transform: translate(-15px, -30px);
 	transform: translate(-15px, -30px); }
 
-  34% {
+	34% {
 	-webkit-transform: translate(15px, -30px);
 	transform: translate(15px, -30px); }
 
-  50% {
+	50% {
 	-webkit-transform: translate(0, 0);
 	transform: translate(0, 0); }
 
-  67% {
+	67% {
 	-webkit-transform: translate(15px, -30px);
 	transform: translate(15px, -30px); }
 
-  84% {
+	84% {
 	-webkit-transform: translate(-15px, -30px);
 	transform: translate(-15px, -30px); }
 
-  100% {
+	100% {
 	-webkit-transform: translate(0, 0);
 	transform: translate(0, 0); }
 }
 
 @-webkit-keyframes ball-zag-deflect {
-  17% {
+	17% {
 	-webkit-transform: translate(15px, 30px);
 	transform: translate(15px, 30px); }
 
-  34% {
+	34% {
 	-webkit-transform: translate(-15px, 30px);
 	transform: translate(-15px, 30px); }
 
-  50% {
+	50% {
 	-webkit-transform: translate(0, 0);
 	transform: translate(0, 0); }
 
-  67% {
+	67% {
 	-webkit-transform: translate(-15px, 30px);
 	transform: translate(-15px, 30px); }
 
-  84% {
+	84% {
 	-webkit-transform: translate(15px, 30px);
 	transform: translate(15px, 30px); }
 
-  100% {
+	100% {
 	-webkit-transform: translate(0, 0);
 	transform: translate(0, 0); }
 }
 
 @keyframes ball-zag-deflect {
-  17% {
+	17% {
 	-webkit-transform: translate(15px, 30px);
 	transform: translate(15px, 30px); }
 
-  34% {
+	34% {
 	-webkit-transform: translate(-15px, 30px);
 	transform: translate(-15px, 30px); }
 
-  50% {
+	50% {
 	-webkit-transform: translate(0, 0);
 	transform: translate(0, 0); }
 
-  67% {
+	67% {
 	-webkit-transform: translate(-15px, 30px);
 	transform: translate(-15px, 30px); }
 
-  84% {
+	84% {
 	-webkit-transform: translate(15px, 30px);
 	transform: translate(15px, 30px); }
 
-  100% {
+	100% {
 	-webkit-transform: translate(0, 0);
 	transform: translate(0, 0); }
 }
@@ -13359,28 +13379,28 @@ body:not(.no-transition) #wrapper,
 }
 
 @-webkit-keyframes ball-scale-multiple {
-  0% {
+	0% {
 	-webkit-transform: scale(0);
 	transform: scale(0);
 	opacity: 0; }
 
-  5% { opacity: 1; }
+	5% { opacity: 1; }
 
-  100% {
+	100% {
 	-webkit-transform: scale(1);
 	transform: scale(1);
 	opacity: 0; }
 }
 
 @keyframes ball-scale-multiple {
-  0% {
+	0% {
 	-webkit-transform: scale(0);
 	transform: scale(0);
 	opacity: 0; }
 
-  5% { opacity: 1; }
+	5% { opacity: 1; }
 
-  100% {
+	100% {
 	-webkit-transform: scale(1);
 	transform: scale(1);
 	opacity: 0; }
@@ -13431,85 +13451,85 @@ body:not(.no-transition) #wrapper,
 }
 
 @-webkit-keyframes ball-triangle-path-1 {
-  33% {
+	33% {
 	-webkit-transform: translate(25px, -50px);
 	transform: translate(25px, -50px); }
 
-  66% {
+	66% {
 	-webkit-transform: translate(50px, 0px);
 	transform: translate(50px, 0px); }
 
-  100% {
+	100% {
 	-webkit-transform: translate(0px, 0px);
 	transform: translate(0px, 0px); }
 }
 
 @keyframes ball-triangle-path-1 {
-  33% {
+	33% {
 	-webkit-transform: translate(25px, -50px);
 	transform: translate(25px, -50px); }
 
-  66% {
+	66% {
 	-webkit-transform: translate(50px, 0px);
 	transform: translate(50px, 0px); }
 
-  100% {
+	100% {
 	-webkit-transform: translate(0px, 0px);
 	transform: translate(0px, 0px); }
 }
 
 @-webkit-keyframes ball-triangle-path-2 {
-  33% {
+	33% {
 	-webkit-transform: translate(25px, 50px);
 	transform: translate(25px, 50px); }
 
-  66% {
+	66% {
 	-webkit-transform: translate(-25px, 50px);
 	transform: translate(-25px, 50px); }
 
-  100% {
+	100% {
 	-webkit-transform: translate(0px, 0px);
 	transform: translate(0px, 0px); }
 }
 
 @keyframes ball-triangle-path-2 {
-  33% {
+	33% {
 	-webkit-transform: translate(25px, 50px);
 	transform: translate(25px, 50px); }
 
-  66% {
+	66% {
 	-webkit-transform: translate(-25px, 50px);
 	transform: translate(-25px, 50px); }
 
-  100% {
+	100% {
 	-webkit-transform: translate(0px, 0px);
 	transform: translate(0px, 0px); }
 }
 
 @-webkit-keyframes ball-triangle-path-3 {
-  33% {
+	33% {
 	-webkit-transform: translate(-50px, 0px);
 	transform: translate(-50px, 0px); }
 
-  66% {
+	66% {
 	-webkit-transform: translate(-25px, -50px);
 	transform: translate(-25px, -50px); }
 
-  100% {
+	100% {
 	-webkit-transform: translate(0px, 0px);
 	transform: translate(0px, 0px); }
 }
 
 @keyframes ball-triangle-path-3 {
-  33% {
+	33% {
 	-webkit-transform: translate(-50px, 0px);
 	transform: translate(-50px, 0px); }
 
-  66% {
+	66% {
 	-webkit-transform: translate(-25px, -50px);
 	transform: translate(-25px, -50px); }
 
-  100% {
+	100% {
 	-webkit-transform: translate(0px, 0px);
 	transform: translate(0px, 0px); }
 }
@@ -13558,19 +13578,19 @@ body:not(.no-transition) #wrapper,
 
 
 @-webkit-keyframes ball-pulse-sync {
-  33% {
+	33% {
 	-webkit-transform: translateY(10px);
 	transform: translateY(10px);
 	opacity: 0.85;
 	}
 
-  66% {
+	66% {
 	-webkit-transform: translateY(-10px);
 	transform: translateY(-10px);
 	opacity: 0.7;
 	}
 
-  100% {
+	100% {
 	-webkit-transform: translateY(0);
 	transform: translateY(0);
 	opacity: 1;
@@ -13578,19 +13598,19 @@ body:not(.no-transition) #wrapper,
 }
 
 @keyframes ball-pulse-sync {
-  33% {
+	33% {
 	-webkit-transform: translateY(10px);
 	transform: translateY(10px);
 	opacity: 0.85;
 	}
 
-  66% {
+	66% {
 	-webkit-transform: translateY(-10px);
 	transform: translateY(-10px);
 	opacity: 0.7;
 	}
 
-  100% {
+	100% {
 	-webkit-transform: translateY(0);
 	transform: translateY(0);
 	opacity: 1;
@@ -13643,32 +13663,32 @@ body:not(.no-transition) #wrapper,
 
 
 @-webkit-keyframes ball-scale-ripple-multiple {
-  0% {
+	0% {
 	-webkit-transform: scale(0.1);
 			transform: scale(0.1);
 	opacity: 1; }
 
-  70% {
+	70% {
 	-webkit-transform: scale(1);
 			transform: scale(1);
 	opacity: 0.7; }
 
-  100% {
+	100% {
 	opacity: 0.0; }
 }
 
 @keyframes ball-scale-ripple-multiple {
-  0% {
+	0% {
 	-webkit-transform: scale(0.1);
 			transform: scale(0.1);
 	opacity: 1; }
 
-  70% {
+	70% {
 	-webkit-transform: scale(1);
 			transform: scale(1);
 	opacity: 0.7; }
 
-  100% {
+	100% {
 	opacity: 0.0; }
 }
 

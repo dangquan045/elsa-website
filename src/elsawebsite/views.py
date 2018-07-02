@@ -2,14 +2,16 @@ import os
 import json
 import requests
 import mistune
+import logging
+
+from django.conf import settings
+from django.contrib.gis.geoip2 import GeoIP2
+from django.core.mail import send_mail
+from django.shortcuts import render
 from django.views.generic import TemplateView
 from django.views import View
-from django.shortcuts import render
-from django.conf import settings
-import logging
-import html.parser
-from django.contrib.gis.geoip2 import GeoIP2
-import math
+
+
 
 reader = GeoIP2(settings.GEOIP_PATH)
 
@@ -32,38 +34,48 @@ class SuperSale(View):
 	def get(self, request):
 		country = _getIP(request)
 		if(country == 'VN'):
-			return render(request, 'promo_campaigns/supersale-vn.html', {
-			'img_name': 'lunar-newyear.jpg',
-			'deal_name': "Lunar New Year",
-			'paypal_code': "P44Y5XER6M6A2",
-			'card1_bg': "#e7ce4f",
-			'card2_bg': "#85d7d9",
-			'buy_lifetime_get_1_year_display': 'none !important',
-			'buy_lifetime_get_3_month_display': 'none !important;',
+			return render(request, 'promo_campaigns/new-holiday-vn_template.html', {
+				'img_name': 'holiday-special.jpg',
+				'deal_name': "Elsa Super Sale",
+				'discount_code': "ElsaSuperSale",
+				'paypal_code': "J7JHVNTAFY4YS",
+				'offer_valid': '24/04 - 05/05',
+				'card1_bg': '#f0adab',
+				'card2_bg': '#fcd8d2',
+				'special_bogo_display': 'none !important;',
+				'buy_lifetime_get_3_month_display': 'none !important;',
+				'buy_lifetime_get_1_year_display': 'none !important;',
+				'bogo_display': 'none !important;'
 			})
 		else:
-			return render(request, 'promo_campaigns/supersale.html', {
-			'img_name': 'lunar-newyear.jpg',
-			'deal_name': "Lunar New Year",
-			'card1_bg': "#e7ce4f",
-			'card2_bg': "#85d7d9",
-			'discount_code': "ElsaSuperSale",
-			'paypal_code': "P44Y5XER6M6A2",
-			'buy_lifetime_get_1_year_display': 'none !important',
-			'buy_lifetime_get_3_month_display': 'none !important;',
+			return render(request, 'promo_campaigns/new-holidayspecial-template.html', {
+				'img_name': 'holiday-special.jpg',
+				'deal_name': "Elsa Super Sale",
+				'discount_code': "ElsaSuperSale",
+				'paypal_code': "J7JHVNTAFY4YS",
+				'offer_valid': '24/04 - 05/05',
+				'card1_bg': '#f0adab',
+				'card2_bg': '#fcd8d2',
+				'special_bogo_display': 'none !important;',
+				'buy_lifetime_get_3_month_display': 'none !important;',
+				'buy_lifetime_get_1_year_display': 'none !important;',
+				'bogo_display': 'none !important;'
 			})
 
 class SuperSaleVN(View):
 	def get(self, request):
-		return render(request, 'promo_campaigns/supersale-vn.html', {
-		'img_name': 'lunar-newyear.jpg',
-		'deal_name': "Lunar New Year",
-		'discount_code': "ElsaSuperSale",
-		'card1_bg': "#e7ce4f",
-		'card2_bg': "#85d7d9",
-		'paypal_code': "P44Y5XER6M6A2",
-		'buy_lifetime_get_1_year_display': 'none !important',
-		'buy_lifetime_get_3_month_display': 'none !important;',
+		return render(request, 'promo_campaigns/new-holiday-vn_template.html', {
+			'img_name': 'holiday-special.jpg',
+			'deal_name': "Elsa Super Sale",
+			'discount_code': "ElsaSuperSale",
+			'paypal_code': "J7JHVNTAFY4YS",
+			'offer_valid': '24/04 - 05/05',
+			'card1_bg': '#f0adab',
+			'card2_bg': '#fcd8d2',
+			'special_bogo_display': 'none !important;',
+			'buy_lifetime_get_3_month_display': 'none !important;',
+			'buy_lifetime_get_1_year_display': 'none !important;',
+			'bogo_display': 'none !important;'
 		})
 
 # class SuperSale(View):
@@ -111,7 +123,7 @@ class SinglesVN(View):
 
 class SpecialOffer(View):
 	def get(self, request):
-		return render(request, 'promo_campaigns/holidaySpecial_template.html', {
+		return render(request, 'promo_campaigns/holidayspecial_template.html', {
 		'deal_name': "Just For You",
 		'discount_code': "SPECIALOFFER",
 		'congrats_msg': "Congratulations!",
@@ -129,9 +141,12 @@ class WelcomeSpecialEN(View):
 		'deal_name': "Welcome",
 		'img_name': 'welcome.jpg',
 		'discount_code': "WelcomeSpecial",
-		'paypal_code': "TXDFNSF5NFLY2",
+		'offer_valid': 'FOR 48 HOURS',
+		'paypal_code': "87BYPUDQQW4H2",
+		'card1_bg': '#f0adab',
+		'card2_bg': '#fcd8d2',
 		'special_bogo_display': 'none !important;',
-		'buy_lifetime_get_3_month_display': 'block! important;',
+		'buy_lifetime_get_3_month_display': 'block ! important;',
 		'buy_lifetime_get_1_year_display': 'none !important;',
 		'bogo_display': 'none !important;',
 		'campaign_img': 'none !important'
@@ -146,7 +161,8 @@ class HolidaySpecial(View):
 			'img_name': 'holiday-special.jpg',
 			'deal_name': "Holiday Special",
 			'discount_code': "HolidaySpecial",
-			'paypal_code': "HQA9JXFUHWVHY",
+			'paypal_code': "UYLT2LMLEB4XQ",
+			'offer_valid': '24/04 - 05/05',
 			'card1_bg': '#f0adab',
 			'card2_bg': '#fcd8d2',
 			'special_bogo_display': 'none !important;',
@@ -160,9 +176,10 @@ class HolidaySpecial(View):
 			'deal_name': "Holiday Special",
 			'img_name': 'holiday-special.jpg',
 			'discount_code': "HolidaySpecial",
+			'offer_valid': '04/24 - 05/05',
 			'card1_bg': '#f0adab',
 			'card2_bg': '#fcd8d2',
-			'paypal_code': "HQA9JXFUHWVHY",
+			'paypal_code': "UYLT2LMLEB4XQ",
 			'offer_valid': "OFFER VALID FOR 48 HOURS",
 			'buy_lifetime_get_3_month_display': 'none !important;',
 			'buy_lifetime_get_1_year_display': 'none !important;',
@@ -174,127 +191,159 @@ class HolidaySpecialVN(View):
 		return render(request, 'promo_campaigns/new-holiday-vn_template.html', {
 		'deal_name': "Holiday Special",
 		'discount_code': "HolidaySpecial",
-		'paypal_code': "HQA9JXFUHWVHY",
+		'paypal_code': "UYLT2LMLEB4XQ",
 		'card1_bg': '#f0adab',
 		'card2_bg': '#fcd8d2',
+		'offer_valid': '24/04 - 05/05',
 		'img_name': 'holiday-special.jpg',
 		'special_bogo_display': 'none !important;',
 		'buy_lifetime_get_3_month_display': 'none !important;',
 		'buy_lifetime_get_1_year_display': 'none !important;',
-		'bogo_display': 'none !important;',
+		'bogo_display': 'none !important;'
 		})
 
 class EmailSpecialEN(View):
 	def get(self, request):
 		country = _getIP(request)
 		if(country == 'VN'):
-			return render(request, 'promo_campaigns/holidaySpecialVN_template.html', {
+			return render(request, 'promo_campaigns/new-holiday-vn_template.html', {
 			'deal_name': "Email Special",
 			'discount_code': "EMAILSPECIAL",
-			'paypal_code': "YM27PKCUGT7JQ",
+			'paypal_code': "2W5EKE7QHVTJC",
+			'card1_bg': '#f0adab',
+			'card2_bg': '#fcd8d2',
+			'img_name': 'welcome.jpg',
 			'special_bogo_display': 'none !important;',
 			'buy_lifetime_get_3_month_display': 'none !important;',
-			'bogo_display': "none !important;",
-			'campaign_img': "none !important",
+			'buy_lifetime_get_1_year_display': 'none !important;',
+			'bogo_display': 'none !important;'
 			})
 		else:
-			return render(request, 'promo_campaigns/holidaySpecial_template.html', {
-			'deal_name': "Fall ",
+			return render(request, 'promo_campaigns/new-holidayspecial-template.html', {
+			'deal_name': "Email Special",
+			'img_name': 'welcome.jpg',
 			'discount_code': "EMAILSPECIAL",
-			'congrats_msg': "Congratulations!",
-			'paypal_code': "YM27PKCUGT7JQ",
-			'offer_valid': "OFFER VALID FOR 48 HOURS",
-			'special_bogo_display': 'none !important;',
+			'card1_bg': '#f0adab',
+			'card2_bg': '#fcd8d2',
+			'paypal_code': "2W5EKE7QHVTJC",
+			'offer_valid': "OFFER VALID UNTIL 5/5",
 			'buy_lifetime_get_3_month_display': 'none !important;',
-			'bogo_display': "none !important;",
-			'campaign_img': "none !important",
+			'buy_lifetime_get_1_year_display': 'none !important;'
+			# 'campaign_img': 'block !important'
 			})
 
 
 class EmailSpecialVN(View):
 	def get(self, request):
-		return render(request, 'promo_campaigns/holidaySpecialVN_template.html', {
+		return render(request, 'promo_campaigns/new-holiday-vn_template.html', {
 		'deal_name': "Email Special",
 		'discount_code': "EMAILSPECIAL",
-		'paypal_code': "YM27PKCUGT7JQ",
+		'paypal_code': "2W5EKE7QHVTJC",
+		'card1_bg': '#f0adab',
+		'card2_bg': '#fcd8d2',
+		'img_name': 'welcome.jpg',
 		'special_bogo_display': 'none !important;',
 		'buy_lifetime_get_3_month_display': 'none !important;',
-		'bogo_display': "none !important;",
-		'campaign_img': "none !important",
+		'buy_lifetime_get_1_year_display': 'none !important;',
+		'bogo_display': 'none !important;',
 		})
 
 class AppSpecialEN(View):
 	def get(self, request):
 		country = _getIP(request)
 		if(country == 'VN'):
-			return render(request, 'promo_campaigns/holidaySpecialVN_template.html', {
-			'deal_name': "VIP",
+			return render(request, 'promo_campaigns/new-holiday-vn_template.html', {
+			'deal_name': "App Special",
 			'discount_code': "APPSPECIAL",
-			'paypal_code': "TDPW86PAW9BJN",
-			'special_bogo_display': "none !important;",
-			'buy_lifetime_get_3_month_display': "none !important;",
-			'bogo_display': "none !important;",
-			'campaign_img': "none !important",
+			'paypal_code': "PUCPFPHZ3PNSN",
+			'img_name': 'welcome.jpg',
+			'card1_bg': '#f0adab',
+			'card2_bg': '#fcd8d2',
+			'special_bogo_display': 'none !important;',
+			'buy_lifetime_get_3_month_display': 'none! important;',
+			'buy_lifetime_get_1_year_display': 'none !important;',
+			'bogo_display': 'none !important;',
+			'campaign_img': 'none !important'
 			})
 		else:
-			return render(request, 'promo_campaigns/holidaySpecial_template.html', {
-			'deal_name': "Fall ",
+			return render(request, 'promo_campaigns/new-holidayspecial-template.html', {
+			'deal_name': "App Special",
 			'discount_code': "APPSPECIAL",
 			'congrats_msg': "Congratulations!",
-			'paypal_code': "TDPW86PAW9BJN",
+			'img_name': 'welcome.jpg',
+			'card1_bg': '#f0adab',
+			'card2_bg': '#fcd8d2',
+			'paypal_code': "PUCPFPHZ3PNSN",
 			'offer_valid': "OFFER VALID FOR 48 HOURS",
 			'special_bogo_display': 'none !important;',
-			'buy_lifetime_get_3_month_display': "none !important;",
-			'bogo_display': "none !important;",
-			'campaign_img': "none !important",
+			'buy_lifetime_get_3_month_display': 'none! important;',
+			'buy_lifetime_get_1_year_display': 'none !important;',
+			'bogo_display': 'none !important;',
+			'campaign_img': 'none !important'
 			})
 
 class AppSpecialVN(View):
 	def get(self, request):
-		return render(request, 'promo_campaigns/holidaySpecialVN_template.html', {
-		'deal_name': "VIP",
+		return render(request, 'promo_campaigns/new-holiday-vn_template.html', {
+		'deal_name': "App Special",
 		'discount_code': "APPSPECIAL",
-		'paypal_code': "TDPW86PAW9BJN",
-		'special_bogo_display': "none !important;",
-		'buy_lifetime_get_3_month_display': "none !important;",
-		'bogo_display': "none !important;",
-		'campaign_img': "none !important",
+		'paypal_code': "PUCPFPHZ3PNSN",
+		'img_name': 'welcome.jpg',
+		'card1_bg': '#f0adab',
+		'card2_bg': '#fcd8d2',
+		'special_bogo_display': 'none !important;',
+		'buy_lifetime_get_3_month_display': 'none! important;',
+		'buy_lifetime_get_1_year_display': 'none !important;',
+		'bogo_display': 'none !important;',
+		'campaign_img': 'none !important'
 		})
 
 class CEOSpecialEN(View):
 	def get(self, request):
 		country = _getIP(request)
 		if(country == 'VN'):
-			return render(request, 'promo_campaigns/holidaySpecialVN_template.html', {
+			return render(request, 'promo_campaigns/new-holiday-vn_template.html', {
 			'deal_name': "VIP",
 			'discount_code': "CEO_GIFT",
-			'paypal_code': "5DBSUQ87H7QQS",
+			'img_name': 'holiday-special.jpg',
+			'card1_bg': "#e7ce4f",
+			'card2_bg': "#85d7d9",
+			'paypal_code': "LEQW3MNX89J2U",
 			'special_bogo_display': 'none !important;',
-			'buy_lifetime_get_3_month_display': 'block !important;',
+			'buy_lifetime_get_3_month_display': 'none !important;',
+			'buy_lifetime_get_1_year_display' : 'block !important',
 			'bogo_display': 'none !important;',
 			'campaign_img': 'none !important'
 			})
 		else:
-			return render(request, 'promo_campaigns/holidaySpecial_template.html', {
+			return render(request, 'promo_campaigns/new-holidayspecial-template.html', {
 			'deal_name': "VIP",
 			'discount_code': "CEO_GIFT",
+			'img_name': 'holiday-special.jpg',
 			'congrats_msg': "Congratulations!",
-			'paypal_code': "5DBSUQ87H7QQS",
+			'card1_bg': "#e7ce4f",
+			'card2_bg': "#85d7d9",
+			'paypal_code': "LEQW3MNX89J2U",
 			'offer_valid': "OFFER VALID FOR 48 HOURS",
 			'special_bogo_display': 'none !important;',
-			'buy_lifetime_get_3_month_display': 'block !important;',
+			'buy_lifetime_get_3_month_display': 'none !important;',
+			'buy_lifetime_get_1_year_display' : 'block !important',
 			'bogo_display': 'none !important;',
 			'campaign_img': 'none !important'
 			})
 
 class CEOSpecialVN(View):
 	def get(self, request):
-		return render(request, 'promo_campaigns/holidaySpecialVN_template.html', {
+		return render(request, 'promo_campaigns/new-holiday-vn_template.html', {
 		'deal_name': "VIP",
 		'discount_code': "CEO_GIFT",
-		'paypal_code': "5DBSUQ87H7QQS",
+		'paypal_code': "LEQW3MNX89J2U",
+		'card1_bg': "#e7ce4f",
+		'img_name': 'holiday-special.jpg',
+		'card2_bg': "#85d7d9",
 		'special_bogo_display': 'none !important;',
-		'buy_lifetime_get_3_month_display': 'block !important;',
+		'buy_lifetime_get_3_month_display': 'none !important;',
+		'buy_lifetime_get_1_year_display' : 'block !important',
 		'bogo_display': 'none !important;',
 		'campaign_img': 'none !important'
 		})
@@ -303,35 +352,47 @@ class Day7SpecialEN(View):
 	def get(self, request):
 		country = _getIP(request)
 		if(country == 'VN'):
-			return render(request, 'promo_campaigns/holidaySpecialVN_template.html', {
+			return render(request, 'promo_campaigns/new-holiday-vn_template.html', {
 			'deal_name': "Day 7",
 			'discount_code': "Day7",
-			'paypal_code': "HL9485MZLV5P2",
+			'paypal_code': "D45K8Z8WEAZ3W",
+			'img_name': 'holiday-special.jpg',
+			'card1_bg': "#e7ce4f",
+			'card2_bg': "#85d7d9",
 			'special_bogo_display': 'none !important;',
 			'buy_lifetime_get_3_month_display': 'none !important;',
+			'buy_lifetime_get_1_year_display' : 'none !important',
 			'bogo_display': 'none !important;',
 			'campaign_img': 'none !important'
 			})
 		else:
-			return render(request, 'promo_campaigns/holidaySpecial_template.html', {
+			return render(request, 'promo_campaigns/new-holidayspecial-template.html', {
 			'deal_name': "Day 7 Special",
 			'discount_code': "Day7",
 			'congrats_msg': "Congratulations!",
-			'paypal_code': "HL9485MZLV5P2",
+			'img_name': 'holiday-special.jpg',
+			'card1_bg': "#e7ce4f",
+			'card2_bg': "#85d7d9",
+			'paypal_code': "D45K8Z8WEAZ3W",
 			'special_bogo_display': 'none !important;',
 			'buy_lifetime_get_3_month_display': 'none !important;',
+			'buy_lifetime_get_1_year_display' : 'none !important',
 			'bogo_display': 'none !important;',
 			'campaign_img': 'none !important'
 			})
 
 class Day7SpecialVN(View):
 	def get(self, request):
-		return render(request, 'promo_campaigns/holidaySpecialVN_template.html', {
+		return render(request, 'promo_campaigns/new-holiday-vn_template.html', {
 		'deal_name': "Day 7",
 		'discount_code': "Day7",
-		'paypal_code': "HL9485MZLV5P2",
+		'paypal_code': "D45K8Z8WEAZ3W",
+		'img_name': 'holiday-special.jpg',
+		'card1_bg': "#e7ce4f",
+		'card2_bg': "#85d7d9",
 		'special_bogo_display': 'none !important;',
 		'buy_lifetime_get_3_month_display': 'none !important;',
+		'buy_lifetime_get_1_year_display' : 'none !important',
 		'bogo_display': 'none !important;',
 		'campaign_img': 'none !important'
 		})
@@ -340,38 +401,48 @@ class FacebookEN(View):
 	def get(self, request):
 		country = _getIP(request)
 		if(country == 'VN'):
-			return render(request, 'promo_campaigns/holidaySpecialVN_template.html', {
+			return render(request, 'promo_campaigns/facebook-vn_template.html', {
 			'deal_name': "Facebook",
-			'discount_code': "FACEBOOK",
-			'paypal_code': "N8LKABBB55HKC",
-			'special_bogo_display': 'none !important;',
+			'img_name': 'holiday-special.jpg',
+			'discount_code': "FacebookSpecial",
+			'pixel_id': '212966222830033',
+			# 'offer_valid': '04/24 - 05/05',
+			'card1_bg': '#fe6b23',
+			'card2_bg': '#ff7121d4',
+			'paypal_code': "USREVDKDKHTP4",
+			'offer_valid': "OFFER VALID FOR 48 HOURS",
 			'buy_lifetime_get_3_month_display': 'none !important;',
-			'bogo_display': 'none !important;',
-			'campaign_img': 'none !important'
+			'buy_lifetime_get_1_year_display': 'none !important;',
 			})
 		else:
-			return render(request, 'promo_campaigns/holidaySpecial_template.html', {
+			return render(request, 'promo_campaigns/facebook-template.html', {
 			'deal_name': "Facebook",
-			'discount_code': "FACEBOOK",
-			'congrats_msg': "Congratulations!",
-			'paypal_code': "N8LKABBB55HKC",
+			'img_name': 'holiday-special.jpg',
+			'discount_code': "FacebookSpecial",
+			'pixel_id': '362980334109075',
+			# 'offer_valid': '04/24 - 05/05',
+			'card1_bg': '#fe6b23',
+			'card2_bg': '#ff7121d4',
+			'paypal_code': "USREVDKDKHTP4",
 			'offer_valid': "OFFER VALID FOR 48 HOURS",
-			'special_bogo_display': 'none !important;',
 			'buy_lifetime_get_3_month_display': 'none !important;',
-			'bogo_display': 'none !important;',
-			'campaign_img': 'none !important'
+			'buy_lifetime_get_1_year_display': 'none !important;',
 			})
 
 class FacebookVN(View):
 	def get(self, request):
-		return render(request, 'promo_campaigns/holidaySpecialVN_template.html', {
+		return render(request, 'promo_campaigns/facebook-vn_template.html', {
 		'deal_name': "Facebook",
-		'discount_code': "FACEBOOK",
-		'paypal_code': "N8LKABBB55HKC",
-		'special_bogo_display': 'none !important;',
+		'img_name': 'holiday-special.jpg',
+		'discount_code': "FacebookSpecial",
+		'pixel_id': '212966222830033',
+		# 'offer_valid': '04/24 - 05/05',
+		'card1_bg': '#fe6b23',
+		'card2_bg': '#ff7121d4',
+		'paypal_code': "USREVDKDKHTP4",
+		'offer_valid': "OFFER VALID FOR 48 HOURS",
 		'buy_lifetime_get_3_month_display': 'none !important;',
-		'bogo_display': 'none !important;',
-		'campaign_img': 'none !important'
+		'buy_lifetime_get_1_year_display': 'none !important;',
 		})
 
 # JOBS PAGES
@@ -425,7 +496,7 @@ class ThayNam(View):
 		return render(request, 'pages/danHauer_template.html', {
 		"name": "Thay Nam Tieng Anh",
 		"discount_code": "ThayNam",
-		"paypal_ID": "5KF8VQF7JMRMN",
+		"paypal_ID": "LK6R64STJARBS",
 		'special_bogo_display': 'none !important;',
 		'buy_lifetime_get_3_month_display': 'none !important;',
 		'bogo_display': "none !important;"
@@ -443,23 +514,23 @@ class DanHauer(View):
 		'bogo_display': "none !important;"
 		})
 
-class Promote(View):
-	def get(self, request):
-		return render(request, 'pages/danHauer_template.html', {
-		"name": "Elsa",
-		"discount_code": "ElsaPromo",
-		"paypal_ID": "NUC8WTSGHGWVQ",
-		'special_bogo_display': 'none !important;',
-		'buy_lifetime_get_3_month_display': 'none !important;',
-		'bogo_display': "none !important;"
-		})
+# class Promote(View):
+# 	def get(self, request):
+# 		return render(request, 'pages/danHauer_template.html', {
+# 		"name": "Elsa",
+# 		"discount_code": "ElsaPromo",
+# 		"paypal_ID": "NUC8WTSGHGWVQ",
+# 		'special_bogo_display': 'none !important;',
+# 		'buy_lifetime_get_3_month_display': 'none !important;',
+# 		'bogo_display': "none !important;"
+# 		})
 
 class HoaVan(View):
 	def get(self, request):
 		return render(request, 'pages/danHauer_template.html', {
 		"name": "Hoa Van",
 		"discount_code": "HoaVan",
-		"paypal_ID": "SMP862YFSNS2L",
+		"paypal_ID": "WDNRXMJ47U4T2",
 		'special_bogo_display': 'none !important;',
 		'buy_lifetime_get_3_month_display': 'none !important;',
 		'bogo_display': "none !important;"
@@ -480,11 +551,11 @@ class IELTS(View):
 	def get(self ,request):
 		return render(request, 'pages/danHauer_template.html', {
 		"name": "TU HOC IELTS 9.0",
-		"offer_valid": "2/03 - 12/03",
-		"offer_valid_en": "3/2 - 3/12",
+		"offer_valid": " 24/04 - 05/05",
+		"offer_valid_en": "UNTIL 5/5",
 		"congrats_msg": "Congratulations!",
 		"discount_code": "IELTS",
-		"paypal_ID": "RWQ25G2BN2KMN",
+		"paypal_ID": "LMC4T7J8CWRYC",
 		"vn_congrats_message": "none !important",
 		'buy_lifetime_get_1_year_display': 'none !important;',
 		'buy_lifetime_get_3_month_display': 'none !important;',
@@ -496,7 +567,7 @@ class CoQuynh(View):
 		return render(request, 'pages/danHauer_template.html', {
 		"name": "Co Quynh",
 		"discount_code": "CoQuynh",
-		"paypal_ID": "97TABGWZQUYAL",
+		"paypal_ID": "LWETPJ4BUKGCW",
 		'special_bogo_display': 'none !important;',
 		'buy_lifetime_get_3_month_display': 'none !important;',
 		'bogo_display': "none !important;"
@@ -507,7 +578,7 @@ class BacDuong(View):
 		return render(request, 'pages/danHauer_template.html', {
 		"name": "Bac Duong",
 		"discount_code": "BacDuong",
-		"paypal_ID": "3SVULRZV93U7Y",
+		"paypal_ID": "F6G98ETB3NW66",
 		'special_bogo_display': 'none !important;',
 		'buy_lifetime_get_3_month_display': 'none !important;',
 		'bogo_display': "none !important;"
@@ -518,7 +589,7 @@ class FptDay(View):
 		return render(request, 'pages/danHauer_template.html', {
 		"name": "Elsa",
 		"discount_code": "FPTDAY",
-		"paypal_ID": "CVZHBBDYYJXLE",
+		"paypal_ID": "EWHE95J5VH9NY",
 		'special_bogo_display': 'none !important;',
 		'buy_lifetime_get_3_month_display': 'none !important;',
 		'bogo_display': "none !important;"
@@ -529,7 +600,7 @@ class TriangleEnglish(View):
 		return render(request, 'pages/danHauer_template.html', {
 		"name": "Triangle English",
 		"discount_code": "TriangleEnglish",
-		"paypal_ID": "6DRCABR429T5Q",
+		"paypal_ID": "SBF69NPFGWCYY",
 		'special_bogo_display': 'none !important;',
 		'buy_lifetime_get_3_month_display': 'none !important;',
 		'bogo_display': "none !important;"
@@ -540,7 +611,7 @@ class KennyN(View):
 		return render(request, 'pages/danHauer_template.html', {
 		"name": "Kenny N",
 		"discount_code": "KennyN",
-		"paypal_ID": "Y5WG6ZJRZA8NN",
+		"paypal_ID": "2V2ZDD2XR6EPN",
 		'special_bogo_display': 'none !important;',
 		'buy_lifetime_get_3_month_display': 'none !important;',
 		'bogo_display': "none !important;"
@@ -551,7 +622,7 @@ class MoonESL(View):
 		return render(request, 'pages/danHauer_template.html', {
 		"name": "Moon ESL",
 		"discount_code": "MoonESL",
-		"paypal_ID": "W7Y3RWRER6KNY",
+		"paypal_ID": "EHSNW95MCPGG2",
 		'special_bogo_display': 'none !important;',
 		'buy_lifetime_get_3_month_display': 'none !important;',
 		'bogo_display': "none !important;"
@@ -567,9 +638,9 @@ class JaxTina(View):
 	def get(self, request):
 		return render(request, 'pages/jaxtina.html', {
 		"name": "Jaxtina",
-		"buy_lifetime_get_3_month_display": "none	 !important",
+		"buy_lifetime_get_3_month_display": "none !important",
 		"discount_code": "jaxtina",
-		"paypal_ID": "6FXNL7ZMD9GFJ"
+		"paypal_ID": "ES6A8745HCP46"
 		})
 
 class SeanLaurence(View):
@@ -577,7 +648,7 @@ class SeanLaurence(View):
 		return render(request, 'pages/misslan_template.html', {
 		"name": "Sean Laurence",
 		"discount_code": "laurence.sean",
-		"paypal_ID": "D8FZJ5KRZ98QG"
+		"paypal_ID": "TVE9U9UGTAMUU"
 		})
 
 class OpenM(View):
@@ -593,7 +664,7 @@ class TrangDang(View):
 		return render(request, 'pages/misslan_template.html', {
 		"name": "Trang Dang",
 		"discount_code": "TrangDang",
-		"paypal_ID": "J2MTG6C49B4YS"
+		"paypal_ID": "KZJBS9LPKUFUG"
 		})
 
 class NhiTran(View):
@@ -601,7 +672,7 @@ class NhiTran(View):
 		return render(request, 'pages/misslan_template.html', {
 		"name": "Nhi Tran",
 		"discount_code": "NhiTran",
-		"paypal_ID": "VJV7LUPWJKQSW"
+		"paypal_ID": "5X7984NERRZ22"
 		})
 
 class HienHo(View):
@@ -617,7 +688,7 @@ class ThanhLam(View):
 		return render(request, 'pages/misslan_template.html', {
 		"name": "Thanh Lam",
 		"discount_code": "ThanhLam",
-		"paypal_ID": "DXPFB6XL6EWF6"
+		"paypal_ID": "MT78WZU2Z63C8"
 		})
 
 class MyNguyen(View):
@@ -625,7 +696,7 @@ class MyNguyen(View):
 		return render(request, 'pages/misslan_template.html', {
 		"name": "My Nguyen",
 		"discount_code": "MyNguyen",
-		"paypal_ID": "BKSPBRXB8YP64"
+		"paypal_ID": "J7A77H2MD7ZZ8"
 		})
 
 class ChiNguyen(View):
@@ -633,7 +704,7 @@ class ChiNguyen(View):
 		return render(request, 'pages/misslan_template.html', {
 		"name": "Chi Nguyen",
 		"discount_code": "ChiNguyen",
-		"paypal_ID": "3RXHYQ6C34KN6"
+		"paypal_ID": "H8S7UUJ67WH38"
 		})
 
 class HaoTruong(View):
@@ -641,7 +712,7 @@ class HaoTruong(View):
 		return render(request, 'pages/misslan_template.html', {
 		"name": "Hao Truong",
 		"discount_code": "HaoTruong",
-		"paypal_ID": "D84JRXDE2A7ZS"
+		"paypal_ID": "K5QS4J2SZMZCJ"
 		})
 
 class CongBui(View):
@@ -649,7 +720,7 @@ class CongBui(View):
 		return render(request, 'pages/misslan_template.html', {
 		"name": "Cong Bui",
 		"discount_code": "CongBui",
-		"paypal_ID": "LFEVTQZQARNTC"
+		"paypal_ID": "9NMD73X335EPA"
 		})
 
 class Willielts(View):
@@ -657,27 +728,45 @@ class Willielts(View):
 		return render(request, 'pages/misslan_template.html', {
 		"name": "Will IELTS",
 		"discount_code": "willielts",
-		"paypal_ID": "ZYVJQ3UHRPNFG"
+		"paypal_ID": "HFPSGEK5XCTG2"
 		})
 
 # English Templates
+class Phil(View):
+	def get(self, request):
+		return render(request, 'promo_campaigns/english_chinese_template.html', {
+		"name": "English Excellence",
+		"buy_one_year_get_three_month": "none !important",
+		"offer_valid": "5/28 - 06/03",
+		"discount_code": "EE",
+		"paypal_ID": "ZYHCD4FJEUXUA",
+		"influencer_logo_img": "EE-Logo"
+		})
+
 class Choimirai(View):
 	def get(self, request):
 		return render(request, 'pages/choimirai.html', {
 		"name": "The Choimirai Company",
 		"discount_code": "Choimirai",
-		# 85off button
-		"paypal_ID": "TLWRCLWM5NM5L"
-		# regular button
-		# "paypal_ID": "TLWRCLWM5NM5L"
+		# "paypal_ID": "VJGDJ9NH66Y76", # 10off button
+		"paypal_ID": "HM5EG6FMMJEU8" 	# regular button
 		})
+
+class MakeEasierYourLearning(View):
+	def get(self, request):
+		return render(request, 'promo_campaigns/english_template.html', {
+		"name": "Make Easier Your Learning",
+		"discount_code": "makeeasieryourlearning",
+		"paypal_ID": "XEQBKYSNMDYB4"
+		})
+
 
 class NikPeachey(View):
 	def get(self, request):
 		return render(request, 'promo_campaigns/english_template.html', {
 		"name": "Nik Peachey",
 		"discount_code": "NikPeachey",
-		"paypal_ID": "ZVLDKAVE3XVMG"
+		"paypal_ID": "8U2ZCGL62A68E"
 		})
 
 class ToFluency(View):
@@ -685,7 +774,7 @@ class ToFluency(View):
 		return render(request, 'promo_campaigns/english_template.html', {
 		"name": "To Fluency",
 		"discount_code": "TOFLUENCY",
-		"paypal_ID": "442L6N2HY8TV2"
+		"paypal_ID": "TGU93G5JKFUGC"
 		})
 
 class Aesla(View):
@@ -697,7 +786,7 @@ class KevinKien(View):
 		return render(request, 'pages/misslan_template.html', {
 		"name": "Kevin Kien",
 		"discount_code": "KevinKien",
-		"paypal_ID": "FGJSKMK6W6YAS"
+		"paypal_ID": "6VRYBU24T8T62"
 		})
 
 class Vacc(View):
@@ -705,7 +794,15 @@ class Vacc(View):
 		return render(request, 'pages/misslan_template.html', {
 		"name": "VACC2017",
 		"discount_code": "VACC2017",
-		"paypal_ID": "3E76VGNZTNMCL"
+		"paypal_ID": "6LKUCWGRJFHUU"
+		})
+
+class BetterYou(View):
+	def get(self,request):
+		return render(request, 'pages/misslan_template.html', {
+		"name": "BETTERYOU",
+		"discount_code": "BETTERYOU",
+		"paypal_ID": "E8Z823NYCKX46"
 		})
 
 class BanCuaHa(View):
@@ -717,7 +814,7 @@ class NoiChuan(View):
 		return render(request, 'pages/misslan_template.html', {
 		"name": "Tu Hoc Noi Chuan Giong My",
 		"discount_code": "tu-hoc-noi-chuan-giong-my",
-		"paypal_ID": "HPRZE34VWM948"
+		"paypal_ID": "3G9PT3J9N53DU"
 		})
 
 class Cindy(View):
@@ -725,7 +822,7 @@ class Cindy(View):
 		return render(request, 'pages/misslan_template.html', {
 		"name": "Cindy",
 		"discount_code": "Cindy",
-		"paypal_ID": "XYJ45ZATYL3V4"
+		"paypal_ID": "3HZE5MVAYUPYN"
 		})
 
 class TuVung(View):
@@ -733,7 +830,9 @@ class TuVung(View):
 		return render(request, 'pages/misslan_template.html', {
 		"name": "Hoc Tu Vung Cot Loi",
 		"discount_code": "Hoc Tu Vung Cot Loi",
-		"paypal_ID": "4Q9ENGSZ3C37J"
+		"buy_lifetime_get_3_month_display": "none !important;",
+		"bogo_display": "none !important",
+		"paypal_ID": "E286NFELMJ89C"
 		})
 
 
@@ -741,8 +840,10 @@ class SieuToc(View):
 	def get(self, request):
 		return render(request, 'pages/danHauer_template.html', {
 		"name": "Hoc Tieng Anh Sieu Toc",
+		"buy_lifetime_get_3_month_display": "none !important;",
+		"bogo_display": "none !important",
 		"discount_code": "SieuToc",
-		"paypal_ID": "8H45N3A9PFWFC"
+		"paypal_ID": "BLAE96TWP7Z3G"
 		})
 
 class UCAN(View):
@@ -750,7 +851,7 @@ class UCAN(View):
 		return render(request, 'pages/misslan_template.html', {
 		"name": "UCAN",
 		"discount_code": "UCAN",
-		"paypal_ID": "XXCUS9J3THRTY"
+		"paypal_ID": "8D7XNDNMAZGNY"
 		})
 
 class ThaiDinh(View):
@@ -758,7 +859,7 @@ class ThaiDinh(View):
 		return render(request, 'pages/misslan_template.html', {
 		"name": "Thai Dinh",
 		"discount_code": "ThaiDinh",
-		"paypal_ID": "28BBWNRS66HSL",
+		"paypal_ID": "AQB7CJK99ANPL",
 		# "bogo_display": "none !important",
 		# "offer_valid": "31/10",
 		# "offer_valid_en": "Until 10/31"
@@ -769,7 +870,7 @@ class MissLan(View):
 		return render(request, 'pages/misslan_template.html', {
 		"name": "Miss Lan",
 		"discount_code": "talk2misslan",
-		"paypal_ID": "WN65U5JL597G2"
+		"paypal_ID": "QSWC72MNENPWA"
 		})
 
 class OnlineFriday(View):
@@ -802,11 +903,19 @@ class GoogleSearch(View):
 
 class VnStartUp(View):
 	def get(self, request):
-		return render(request, 'pages/vn-startup.html')
+		return render(request, 'promo_campaigns/singleSpecial_template.html', {
+		'paypal_ID': 'DPRBABWD5EP5U',
+		'offer_valid': "OFFER VALID FOR 11/11",
+		'special_bogo_display': 'none !important;',
+		'buy_lifetime_get_3_month_display': 'none !important;',
+		'bogo_display': 'none !important;',
+		'campaign_img': 'block !important'
+		})
 
 class ElsaVN(View):
 	def get(self, request):
-		return render(request, 'pages/vn-index.html')
+		# return render(request, 'pages/vn-index.html')
+		return render(request, 'layout-6/index.html')
 
 class DiscountWeek(View):
 	def get(self, request):
@@ -844,11 +953,16 @@ class Contact(View):
 	def get(self, request):
 		return render(request, 'pages/contact.html')
 
+class ContactVN(View):
+	def get(self, request):
+		return render(request, 'pages/contact-vn.html')
+
 class GoogleVerify(View):
 	def get(self, request):
 		return render(request, 'pages/googlec54ae7914c848522.html')
 
 #END STATIC PAGES
+
 class PayPal(View):
 
 	def getDiscountPercent(membership,amt):
@@ -927,7 +1041,9 @@ class Dashboard(View):
 		password = request.POST.get('password')
 		request_type = request.POST.get('type')
 		facebook_token = request.POST.get('facebook_token')
-		# test the google recaptcha
+		server = request.POST.get('server')
+		logging.debug("server:", server)
+		# get google captcha
 		CAPTCHA_URL = settings.CAPTCHA_URL
 		values = {
 			'secret': settings.GOOGLE_RECAPTCHA_SECRET_KEY,
@@ -937,39 +1053,65 @@ class Dashboard(View):
 		captcha_response = requests.post(CAPTCHA_URL, params=values)
 		result = json.loads(captcha_response.text)['success']
 
-		LOGIN_URL = settings.LOGIN_URL
-		TOKEN = settings.PRODUCTION_TOKEN
-		headers = {"x-access-token": TOKEN}
+		# change urls and tokens if there's a server params in url
+		if server == 'staging':
+			LOGIN_URL = settings.STAGING_LOGIN_URL
+			DOWNLOAD_DATA_URL = settings.STAGING_DOWNLOAD_DATA_URL
+			TOKEN = settings.DEVELOPMENT_TOKEN
+		else:
+			LOGIN_URL = settings.LOGIN_URL
+			DOWNLOAD_DATA_URL = settings.DOWNLOAD_DATA_URL
+			TOKEN = settings.PRODUCTION_TOKEN
 
+		headers = {"x-access-token": TOKEN}
 		# Check if it is a fb login
 		if request_type == 'fb_login':
 			body = {"facebook_token": facebook_token}
 			response = requests.post(LOGIN_URL, headers=headers, json=body)
+			logging.debug("response", response)
+			logging.debug("headers", headers)
+			logging.debug("LOGIN_URL", LOGIN_URL)
 			if response.status_code == 200:
 				session_token = json.loads(response.text)['session']
-				return render(request, 'pages/delete.html', {"session_token": session_token, "email": 'facebook', "facebook_token": facebook_token })
+				return render(request, 'pages/dashboard.html', {"session_token": session_token, "email": 'facebook', "facebook_token": facebook_token, "server": server})
 			else:
 				error = 'Invalid email/password'
 				return render(request, 'pages/user-dash.html', {'error': error})
 
+		# handle download data request
+		elif request_type == 'downloadData':
+			session_token = request.POST.get('session-token')
+			download_data_headers = {"x-access-token": TOKEN,  "x-session-token": session_token}
+			response = requests.get(DOWNLOAD_DATA_URL + email, headers=download_data_headers)
+			logging.debug("response", response)
+			logging.debug("headers", headers)
+			logging.debug("DOWNLOAD_DATA_URL", DOWNLOAD_DATA_URL)
+			print("DOWNLOAD_DATA_URL", DOWNLOAD_DATA_URL)
+			print("response", response.status_code, response.text)
+			if response.status_code == 202:
+				return render(request, 'pages/dashboard.html', {"success_msg": "A link to download your data has been sent to your email.", "display": "none"})
+			else:
+				return render(request, 'pages/user-dash.html', {"error": "An error has occured. Please log in and try again."})
+
 		#handle delete request form. This elif allows using post as a faux delete request
 		elif request_type == 'delete':
 			session_token = request.POST.get('session-token')
-			email = request.POST.get('email')
-			password = request.POST.get('password')
 			facebook_token = request.POST.get('facebook_token')
+			# password = request.POST.get('password')
+			# email = request.POST.get('email')
+			# print ('delete email', email)
 			delete_headers = {"x-access-token": TOKEN, "x-session-token": session_token}
 			if(email=='facebook'):
 				body = {"type": "facebook", "facebook_token": facebook_token}
+				logging.debug("facebook body: ", body)
 			else:
 				body = {"password": password}
-			# response = requests.delete(settings.DELETE_URL, headers=delete_headers, json=body)
+			logging.debug("Delete Body: ", body)
 			response = requests.delete(settings.DELETE_URL, headers=delete_headers, json=body)
-			error = "Your account was successfully deleted. If you changed your mind, please sign up again."
+			logging.debug("Response from delete: ", response.text)
+			success_msg = "Your account was successfully deleted. If you changed your mind, please sign up again."
 			if(response.status_code == 200):
-				return render(request, 'pages/login.html', {"error": error})
-			elif(response.status_code == 500):
-				return render(request, 'pages/user-dash.html', {"error": error})
+				return render(request, 'pages/login.html', {"error": success_msg})
 			else:
 				return render(request, 'pages/user-dash.html', {"error": "Your account was not deleted. Please try again."})
 
@@ -977,20 +1119,16 @@ class Dashboard(View):
 		else:
 			# Make call to user server
 			body = {"email": email, "password": password}
-
 			response = requests.post(LOGIN_URL, headers=headers, json=body)
 			if response.status_code == 200:
 				session_token = json.loads(response.text)['session']
 				#check if captcha is valid
 				if result:
-					if (email == "vu@elsanow.io" or email == "vien@elsanow.io"):
-						return render(request, 'pages/admin.html', {"session_token": session_token, "email": email, "password": password})
-					else:
-						return render(request, 'pages/delete.html', {"session_token": session_token, "email": email, "password": password})
+					return render(request, 'pages/dashboard.html', {"session_token": session_token, "email": email, "password": password, "server": server})
 				else:
-					return render(request, 'pages/user-dash.html', {"error": "Only humans allowed!"})
+					return render(request, 'pages/user-dash.html', {"error": "Only humans allowed!", "server": server})
 			else:
-				return render(request, 'pages/user-dash.html', {"error": "Invalid email/password."})
+				return render(request, 'pages/user-dash.html', {"error": "Invalid email/password.", "server": server})
 
 
 class LoginView(View):

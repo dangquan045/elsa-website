@@ -5,7 +5,7 @@
 	<head>
 		<meta charset="UTF-8">
 		<meta name="description" content="ELSA's team of world class pronunciation coaches and artificial intelligence experts created a proven technology to teach you how to speak English fluently">
-		<meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile, speak English, pronunciation, accent reduction, Elsa, Vietnam, soccer, football, U23, AFC, China, AFC U23 CHINA, Asian Football Confederation">
+		<meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile, speak English, pronunciation, accent reduction, Elsa, Vietnam, soccer, football, World Cup">
 		<meta name="author" content="ELSA Corporation">
 		<meta propery="og:title" content="Elsa Super Sale!"
 		<meta property="og:image" content="assets/img/backgrounds/facebook_banner-01.png">
@@ -14,7 +14,6 @@
 		<meta http-equiv="X-UA-Compatible" content="IE=edge">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<title>Elsa {{deal_name}}</title>
-
 
 		<!-- CSS -->
 		<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Quicksand:400,700,300' rel='stylesheet' type='text/css">
@@ -39,9 +38,6 @@
 		font-weight: 700;
 	}
 
-	.u23-banner:hover {
-		background: linear-gradient(to right, #f76d32, #b620dd) !important;
-	}
 	strike {
 		/* opacity: 75% !important; */
 		color: rgba(68, 63, 56, .25) !important;
@@ -60,10 +56,35 @@
 			width: 95% !important;
 		}
 
-
 	}
 
 	</style>
+	<script>
+		! function (f, b, e, v, n, t, s) {
+			if (f.fbq) return;
+			n = f.fbq = function () {
+				n.callMethod ?
+					n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+			};
+			if (!f._fbq) f._fbq = n;
+			n.push = n;
+			n.loaded = !0;
+			n.version = '2.0';
+			n.queue = [];
+			t = b.createElement(e);
+			t.async = !0;
+			t.src = v;
+			s = b.getElementsByTagName(e)[0];
+			s.parentNode.insertBefore(t, s)
+		}(window, document, 'script',
+			'https://connect.facebook.net/en_US/fbevents.js');
+		 fbq('init', '198696830756566');
+		fbq('track', 'PageView');
+		 // fbq('track', 'AddToCart');
+	</script>
+	<noscript>
+		<img height="1" width="1" src="https://www.facebook.com/tr?id=198696830756566&ev=PageView&noscript=1" />
+	</noscript>
 	</head>
 
 	<body style="font-weight: 500;padding-top: 0px !important;">
@@ -74,42 +95,44 @@
 		<div class="center banner" style="display: {{buy_lifetime_get_3_month_display}}">
 			<h5>BUY ONE LIFETIME, GET 2 3-MONTH MEMBERSHIP FREE</h5>
 			<h6>BUY ONE YEAR, GET 1 3-MONTH MEMBERSHIP FREE</h6>
+			<p class="offer-valid">Offer valid {{offer_valid}}</p>
 		</div>
 		<div class="center banner" style="display: {{buy_lifetime_get_1_year_display}}">
 			<h5>BUY ONE LIFETIME, GET 1 YEAR FREE</h5>
 			<h6>BUYE ONE YEAR, GET 3 MONTHS FREE</h6>
+			<p class="offer-valid">Offer valid {{offer_valid}}</p>
 		</div>
 		<div class="hero valign-wrapper " style="margin: 0 auto; height: 90vh; width: 100vw; background: linear-gradient(rgba(200, 200, 200, .15), rgba(200, 200, 200, .15)), url('assets/img/discount-campaigns/{{img_name}}'); background-repeat: no-repeat; background-size: cover; background-position: center; background-attachment: fixed;">
 			<!-- <div class="valign-wrapper"> -->
 				<div class="center-align" style="width: 100%;">
-					<h1 class="dark-shadow" style="text-align: center; color: white; font-weight: 700;">Speak English Better with Elsa PRO</h1>
-					<a class="a-banner waves-effect waves-light waves-effect waves-light modal-trigger" style="box-shadow: 0 0 10px rgba(0, 0, 0, .5); border-radius: 20px;width: 50%;" href="#payment-modal">
-						<div class="u23-banner center" style="border-radius: 20px">
-							<p class="black-text"><strong>UPGRADE NOW</strong></p>
-						</div>
+					<h1 class="light-shadow" style="text-align: center; color: black; font-weight: 700;">Speak English Better with Elsa PRO</h1>
+					<a class="a-banner paypal-btns waves-effect waves-light waves-effect waves-light modal-trigger" style="box-shadow: 0 0 10px rgba(0, 0, 0, .5); border-radius: 20px;width: 50%;" href="#payment-modal">
+							<p><strong>UPGRADE NOW</strong></p>
 					</a>
+
 				</div>
 			<!-- </div> -->
 		</div>
 
 		<div class="container">
 			<h3>Learn Faster with Elsa PRO</h3>
+			<p class="red-text">The code will be automatically sent out within 24 hours (Exclude weekend/public holidays). Please check your inbox/spam.</p>
 			<div class="row valign-wrapper" >
 				<!-- <div class="row"> -->
 					<div class="col m5 s12 memberships card" style="background: {{card1_bg}}; margin: 0 auto !important;">
-					  <h5 class="white-text dark-shadow"><strong>Lifetime</strong> (80% OFF)</h5>
-					  <p style="color: #decfca !important; font-size: 1.5em;"><strike>$299.99</strike> <br><span class="newprice">$59.99</span></p>
-					  <a style="width: 100%;" class="center waves-effect waves-light paypal-btns wave s-effect waves-light modal-trigger" href="#payment-modal">UPGRADE NOW</a>
-					  <br>
-					  <br>
+						<h5 class="white-text dark-shadow"><strong>Lifetime</strong> (80% OFF)</h5>
+						<p style="color: grey !important; font-size: 1.5em;"><strike>$399.99</strike> <br><span class="newprice">$79.99</span></p>
+						<a style="width: 100%;" class="center waves-effect waves-light paypal-btns wave s-effect waves-light modal-trigger" href="#payment-modal">UPGRADE NOW</a>
+						<br>
+						<br>
 					</div>
-					  <div class="col m5 s12 memberships card" style="background: {{card2_bg}}; margin: 0 auto !important;">
+						<div class="col m5 s12 memberships card" style="background: {{card2_bg}}; margin: 0 auto !important;">
 						<h5 class="white-text dark-shadow"><strong>1-Year </strong>(20% OFF)</h5>
-						<p style="color: #decfca !important; font-size: 1.5em;"><strike>$29.99</strike> <br> <span class="newprice">$23.99</span></p>
+						<p style="color: grey !important; font-size: 1.5em;"><strike>$29.99</strike> <br> <span class="newprice">$23.99</span></p>
 						<a style="width: 100%;" class="center waves-effect waves-light paypal-btns waves-effect waves-light modal-trigger" href="#payment-modal">UPGRADE NOW</a>
 						<br>
 						<br>
-					  </div>
+						</div>
 
 				<!-- </div> -->
 			</div>
@@ -167,8 +190,8 @@
 		<div class="details container">
 			<!-- <div class="details container"> -->
 				<h5>How to activate your code</h5>
-				<p>Once you submit your payment, ELSA team will email you <span class="highlight underline">within 24 hours</span> with an activation code to unlock ELSA PRO</h3>
-				<p>For any questions or issues with the purchase, please contact us at <a href="mailto:support@elsanow.io">support@elsanow.io</a></p>
+				<p>Once you submit your payment, ELSA team will email you <span class="highlight underline">within 24 hours (Exclude weekend/public holidays) </span> with an activation code to unlock ELSA PRO. Please check your INBOX/SPAM.</h3>
+				<p>For any questions or issues with the purchase, please contact us at <a href="mailto:support@elsanow.io" data-rel="external">support@elsanow.io</a></p>
 		</div>
 		<!-- </div> -->
 
@@ -180,27 +203,21 @@
 				<h5><strong>Pay with PayPal</strong></h5>
 				<!-- need to add paypal form here -->
 
-				<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
-					<input type="hidden" name="cmd" value="_s-xclick">
-					<input type="hidden" name="hosted_button_id" value="{{paypal_code}}">
-					<table id="paypal-table" style="color: black !important; width: 100%; text-align: center !important;">
-						<tr><td><input type="hidden" name="on0" value="ELSA Membership">ELSA Membership</td></tr>
-						<tr>
-							<td>
-								<select name="os0" id="paypal-select" style="width: 25%;">
-								<option value="Lifetime (80% off)">Lifetime (80% off) $59.99</option>
-								<option value="1-year (20% discount)">1-year (20% discount) $23.99</option>
-								</select>
-							</td>
-						</tr>
-					</table>
-					<input type="hidden" name="currency_code" value="USD">
-					<div style="text-align: center; margin-top: 10px;">
-						<button class="paypal-btns">Buy Now</button>
-					</div>
-					<!-- <input type="image" id="paypal-button" style="width: 25%; margin-left: 38%;" src="https://www.paypalobjects.com/en_US/i/btn/btn_buynowCC_LG.gif" border="0" name="submit" alt="PayPal - The safer, easier way to pay online!"> -->
-					<!-- <img alt="" border="0" src="https://www.paypalobjects.com/en_US/i/scr/pixel.gif" width="1" height="1"> -->
-				</form>
+					<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+						<input type="hidden" name="cmd" value="_s-xclick">
+						<input type="hidden" name="hosted_button_id" value="{{paypal_code}}">
+						<table id="paypal-table" style="color: black !important; width: 100%; text-align: center !important;">
+						<tr><td><input type="hidden" name="on0" value="ELSA PRO Membership">ELSA PRO Membership</td></tr><tr><td>
+							<select name="os0" id="paypal-select" style="width: 40%;">
+							<option value="lifetime_membership">lifetime_membership (80% OFF) $79.99 USD</option>
+							<option value="one_year_credit">one_year_credit (20% OFF) $23.99 USD</option>
+						</select> </td></tr>
+						</table>
+						<input type="hidden" name="currency_code" value="USD">
+						<div style="text-align: center; margin-top: 10px;">
+							<button id="paypal-button" style="color: white; font-size: 20px; background: #036fba; padding: 10px; border-radius: 10px;width: 25%;">Buy Now</button>
+						</div>
+					</form>
 
 
 				</div>
@@ -239,17 +256,6 @@
 		</script>
 
 		<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/0.100.2/js/materialize.min.js"></script>
-		<script type="text/javascript">
-			window._mfq = window._mfq || [];
-			(function() {
-			var mf = document.createElement("script");
-			mf.type = "text/javascript"; mf.async = true;
-			mf.src = "//cdn.mouseflow.com/projects/d50708cf-f66e-4a59-ace1-aa17c6c30936.js";
-			document.getElementsByTagName("head")[0].appendChild(mf);
-			})();
-		</script>
-
-
 	</body>
 
 </html>

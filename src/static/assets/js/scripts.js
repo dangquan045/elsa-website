@@ -17,44 +17,44 @@ jQuery(document).ready(function() {
 // $('.readmore').readmore({ collapsedHeight: 55 });
 
 	/*
-	    Navigation
+			Navigation
 	*/
 		$('a.scroll-link').on('click', function(e) {
 			e.preventDefault();
 			scroll_to($(this), 0);
 		});
 
-    /*
-        Background slideshow
-    */
-    $('.top-content').backstretch("assets/img/backgrounds/background.jpg");
-    $('.how-it-works-container').backstretch("assets/img/backgrounds/bg10.jpg");
-    $('.blog-container').backstretch("assets/img/backgrounds/bg10.jpg");
-    $('.testimonials-container').backstretch("assets/img/backgrounds/bg10.jpg");
-    $('.careers').backstretch("assets/img/backgrounds/thumbnail.jpg");
+		/*
+				Background slideshow
+		*/
+		// $('.top-content').backstretch("assets/img/backgrounds/background.jpg");
+		// $('.how-it-works-container').backstretch("assets/img/backgrounds/bg10.jpg");
+		// $('.blog-container').backstretch("assets/img/backgrounds/bg10.jpg");
+		// $('.testimonials-container').backstretch("assets/img/backgrounds/bg10.jpg");
+		// $('.careers').backstretch("assets/img/backgrounds/thumbnail.jpg");
 
-    $('#top-navbar-1').on('shown.bs.collapse', function(){
-    	$('.top-content').backstretch("resize");
-    });
-    $('#top-navbar-1').on('hidden.bs.collapse', function(){
-    	$('.top-content').backstretch("resize");
-    });
+		$('#top-navbar-1').on('shown.bs.collapse', function(){
+			$('.top-content').backstretch("resize");
+		});
+		$('#top-navbar-1').on('hidden.bs.collapse', function(){
+			$('.top-content').backstretch("resize");
+		});
 
-    $('#top-navbar-1').on('hidden.bs.collapse', function(){
-    	$('.careers').backstretch("resize");
-    });
+		$('#top-navbar-1').on('hidden.bs.collapse', function(){
+			$('.careers').backstretch("resize");
+		});
 
-    $('a[data-toggle="tab"]').on('shown.bs.tab', function() {
-    	$('.testimonials-container').backstretch("resize");
-    });
+		$('a[data-toggle="tab"]').on('shown.bs.tab', function() {
+			$('.testimonials-container').backstretch("resize");
+		});
 
-    /*
-        Wow
-    */
-    new WOW().init();
+		/*
+				Wow
+		*/
+		new WOW().init();
 
 	/*
-	    Modals
+			Modals
 	*/
 	$('.launch-modal').on('click', function(e){
 		e.preventDefault();
