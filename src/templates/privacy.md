@@ -8,14 +8,14 @@ WHAT WE COLLECT
 ---------------
 We get information about you in a range of ways.   
 - Information You Give Us.  We collect information you directly give us, such as your voice recording provided via the App, and your‎ name,‎ email address,‎ phone number,‎ password, login credentials to your social network accounts, and demographic information.
-- Information That Is Aggregated. “Aggregate data” are data we collect about a group or category of features, services or individuals, from which individual identities have been removed. For example, information about how you use a feature may be collected and combined with information about how others use the same feature, without any personal information included in the resulting data. 
+- Information That Is Aggregated. “Aggregate data” are data we collect about a group or category of features, services or individuals, from which individual identities have been removed. For example, information about how you use a feature may be collected and combined with information about how others use the same feature, without any personal information included in the resulting data.
 - Information We Get from Others. We may get information about you from other sources. We may add this to information
 we get from the Service. We allow you to access third party services, such as Facebook and Twitter, to import
 information about who you are connected with on those other services so you can connect with them on the Service. Some of those third party services may also provide us with information from your accounts there to enhance and personalize
 your use of the Service; you may modify your privacy settings with those other services directly.
 - Information We Get from Others.  We may get information about you from other sources. We may add this to information we get from the Service.  We allow you to access third party services, such as Facebook and Twitter, to import information about who you are connected with on those other services so you can connect with them on the Service.  Some of those third party services may also provide us with information from your accounts there to enhance and personalize your use of the Service; you may modify your privacy settings with those other services directly.
 - Information Automatically Collected.  We automatically log information about you and your computer. For example, when you visit ELSA, we log‎ your computer operating system type,‎ browser type,‎ browser language,‎ pages you viewed,‎ how long you spent on a page,‎ access times,‎ Internet protocol (IP) address, and information about your use of and actions on ELSA.  We also collect (a) information stored in your phone, such as advertiser ID, phone brand and model, and default language, (b) your login information (either through email or Facebook), and (c) your approximate location (via IP address).  
-- Cookies.  We may log information using "cookies" for the sole purpose of improving our Service.Cookies are small data files stored on your hard drive by a website. Cookies help us make our Service and your visit better. We use cookies to see which parts of our Service people use and like and to count visits to our Service. 
+- Cookies.  We may log information using "cookies" for the sole purpose of improving our Service.Cookies are small data files stored on your hard drive by a website. Cookies help us make our Service and your visit better. We use cookies to see which parts of our Service people use and like and to count visits to our Service.
 - Public Content.  You can contribute to the Service in a number of different ways that are intended to be viewed by other users, including writing reviews, uploading videos and photos, participating in forums, tagging products, filling out your public profile, and voting on other users’ contributions.  We may store these contributions (your “Public Content”), display them to other users, and use them for promotional purposes.  Note that if you include personally identifiable information in your Public Content, it can be used and viewed by others.  We are not responsible for the information you choose to include in your Public Content.
 
 HOW WE USE PERSONAL INFORMATION
@@ -25,7 +25,7 @@ We use your personal information for the following purposes:
 - To otherwise operate, maintain, and improve our sites, products, and services.
 - To analyze your usage of the App for the purpose of improving our App.
 - To find and connect with your friends (when instructed by you).
-- To provide custom, personalized advertisements, content, and information. 
+- To provide custom, personalized advertisements, content, and information.
 - To let your friends know about your activity on ELSA.
 - To monitor and analyze usage and trends, and to personalize and improve ELSA and your experiences when you use ELSA.
 - To respond to comments and questions and provide customer service.
@@ -43,11 +43,11 @@ SHARING OF PERSONAL INFORMATION
 - With your consent. For example, you may let us share personal information with third parties for their own marketing uses. Those uses will be subject to the privacy policies of such third parties.
 - With those who provide services to ELSA, such as sending ELSA email communications, analyzing usage logs, and managing ELSA marketing campaigns.
 - For legal, protection, and safety purposes:
-    - To comply with laws.
-    - To respond to lawful requests and legal processes.
-    - To protect the rights and property of ELSA Corp. our agents, customers, and others. This includes enforcing our agreements, policies, and terms of use.
-    - In an emergency. This includes protecting the safety of our employees and agents, our customers, or any person.
- - If and when we negotiate a transaction involving the sale or transfer of all or a part of our business or assets. These transactions can include any merger, financing, acquisition, or bankruptcy transaction or proceeding. 
+		- To comply with laws.
+		- To respond to lawful requests and legal processes.
+		- To protect the rights and property of ELSA Corp. our agents, customers, and others. This includes enforcing our agreements, policies, and terms of use.
+		- In an emergency. This includes protecting the safety of our employees and agents, our customers, or any person.
+ - If and when we negotiate a transaction involving the sale or transfer of all or a part of our business or assets. These transactions can include any merger, financing, acquisition, or bankruptcy transaction or proceeding.
  - If you post Public Content on the Site or the App, we may distribute such Public Content to a wider audience by
  sharing it (or portions of it) with third parties so that they can publish it on their own websites and media
  platforms. We allow you to access third party services, such as Facebook and Twitter, to share your selected Public
@@ -58,7 +58,7 @@ We may share aggregate data with interested third parties to assist them in unde
 
 RETENTION OF PERSONAL INFORMATION
 ---------------------------------
-We will retain your personal information for as long as your account is active, and as long as is reasonably necessary to comply with our legal obligations, resolve disputes, and enforce our agreements. 
+We will retain your personal information for as long as your account is active, and as long as is reasonably necessary to comply with our legal obligations, resolve disputes, and enforce our agreements.
 
 YOUR PRIVACY RIGHTS AND CHOICES
 -------------------------------
