@@ -45,6 +45,7 @@ STAGING_VOUCHER_URL = STAGING_URL + "/voucher/"
 STAGING_PASSWORD_RESET_URL = STAGING_URL + "/api/v1/password/reset?e="
 STAGING_SIGNUP_URL = STAGING_URL + "/api/v1/account"
 STAGING_DOWNLOAD_DATA_URL = STAGING_URL + "/api/v1/account/user-data?deliver_to="
+
 # USER PRODUCTION URL
 PRODUCTION_URL = "https://pool.elsanow.io/user"
 LOGIN_URL = PRODUCTION_URL + "/api/v1/account/login"
@@ -54,6 +55,10 @@ SIGNUP_URL = PRODUCTION_URL + "/api/v1/account"
 DELETE_URL = PRODUCTION_URL + "/api/v1/account"
 PASSWORD_RESET_URL = PRODUCTION_URL + "/api/v1/password/reset?e="
 DOWNLOAD_DATA_URL = PRODUCTION_URL + "/api/v1/account/user-data?deliver_to="
+
+# VOUCHER PRODUCTION URL
+VOUCHER_LOGIN_URL = "https://us-oregon-cron.elsanow.co/api/v1/account/login"
+VOUCHER_CREATION_URL = "https://us-oregon-cron.elsanow.co/admin/create/voucher"
 
 #x access tokens
 PRODUCTION_TOKEN = "Izz0SadYv1XeCstGZycwq33G"

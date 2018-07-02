@@ -1,9 +1,10 @@
-import os
 import json
-import requests
-import mistune
 import logging
-
+import mistune
+import os
+import requests
+import ssl
+ssl._create_default_https_context = ssl._create_unverified_context
 from django.conf import settings
 from django.contrib.gis.geoip2 import GeoIP2
 from django.core.mail import send_mail
@@ -962,19 +963,53 @@ class GoogleVerify(View):
 		return render(request, 'pages/googlec54ae7914c848522.html')
 
 #END STATIC PAGES
+class Payment(View):
+	def get(self, request):
+		name = request.GET.get('name');
+		email = request.GET.get('email');
+		subject = 'New Form Submission from Telemarketing Page'
+		message = 'New submission from user ' + email + ' on telemarketing page.'
+		from_email = settings.EMAIL_HOST_USER
+		to_list = ['anh.nguyen@elsanow.io', 'sales@elsanow.io', 'xanh@elsanow.io', settings.EMAIL_HOST_USER]
+		response = send_mail(subject, message, from_email, to_list, fail_silently=True)
+		return render(request, 'pages/telemarketing.html', {'name': name, 'email': email})
 
 class PayPal(View):
 
-	def getDiscountPercent(membership,amt):
-		print (membership, amt)
-		if(membership == 'lifetime_membership'):
-			return math.floor((1 - (amt / 300))*100)
-		elif(membership == 'three_months_credit'):
-			return math.floor((1 - (amt / 9))*100)
-		elif(membership == 'six_months_credit'):
-			return math.floor((1 - (amt / 18))*100)
-		elif(membership == 'one_year_credit'):
-			return math.floor((1 - (amt / 30))*100)
+	# def getDiscountPercent(membership,amt):
+	# 	print (membership, amt)
+	# 	if(membership == 'lifetime_membership'):
+	# 		return math.floor((1 - (amt / 300))*100)
+	# 	elif(membership == 'three_months_credit'):
+	# 		return math.floor((1 - (amt / 9))*100)
+	# 	elif(membership == 'six_months_credit'):
+	# 		return math.floor((1 - (amt / 18))*100)
+	# 	elif(membership == 'one_year_credit'):
+	# 		return math.floor((1 - (amt / 30))*100)
+
+	def get_voucher(self, session_token, voucher_json):
+		VOUCHER_URL = settings.VOUCHER_CREATION_URL
+		TOKEN = settings.PRODUCTION_TOKEN
+		headers = {"x-access-token": TOKEN, "x-session-token": session_token}
+		body = voucher_json
+
+		response = requests.post(VOUCHER_URL, headers=headers, json=body, verify=False)
+		# obj = json.loads(response.text)
+		# print("obj****", obj)
+		print ("response ********: ", response.status_code, response.text)
+
+	def get_session_token(self):
+		LOGIN_URL = settings.VOUCHER_LOGIN_URL
+		TOKEN = settings.PRODUCTION_TOKEN
+		headers = {"x-access-token": TOKEN}
+		body = {"email":"voucher@elsanow.io","password":"vienvien2elsa"}
+		response = requests.post(LOGIN_URL, headers=headers, body=body, verify=False)
+		logging.debug("Body: ", body)
+		logging.debug("Headers: ", headers)
+		logging.debug("Response: ", response.status_code)
+		if response.status_code == 200:
+			session_token = json.loads(response.text)['session']
+			return session_token
 
 	def postToPaypal(tx):
 		return body
@@ -984,7 +1019,7 @@ class PayPal(View):
 		url = "https://www.sandbox.paypal.com/cgi-bin/webscr"
 		tx = request.GET.get('tx')
 		amt = request.GET.get('amt')
-		sandbox_identity_token = "9EIjBZnORya3g0LVoPUqMgg4SBf-NRb2B2we61HnrVDprAKWCbCeRku4Goa"
+		sandbox_identity_token = "4VqUtHzj2Y4EsXXnfy1y2QNfq0zmIjgEU8_kSzHAL24y94CJruPYKSiwJ8q"
 		cmd = "_notify-synch"
 		body = {"cmd": cmd, "tx": tx, "at": sandbox_identity_token}
 		# post transaction ID to paypal url to get transaction details
@@ -1011,22 +1046,23 @@ class PayPal(View):
 			customer_email = transaction_fields['payer_email'].replace('%40', '@')
 			amt = float(transaction_fields['mc_gross'])
 			quantity = transaction_fields['quantity']
-			discount_percent = str(PayPal.getDiscountPercent(membership, amt)) + "%"
 			print("membership", membership)
 			print("amt", amt)
-			# print("discount_percent", discount_percent)
+			# 'name' = customer_email
 			voucher_json = {
-				"name": customer_email,
-				"type": "subscription",
-				"value": membership,
-				"quantity": quantity,
-				"expire_at": "30180914",
-				"number_of_uses": 1,
-				"allow_multiple": "true",
-				"prefix": "1YEAR",
-				"discount": discount_percent,
-				"price": amt
+				'name': str(customer_email),
+				'type': 'subscription',
+				'value': str(membership),
+				'quantity': int(quantity),
+				'expire_at': '30180914',
+				'number_of_uses': 1,
+				'allow_multiple': 'true',
+				'price': str(amt)
 			}
+			session_token = PayPal.get_session_token(self)
+			print("session_token: ", session_token)
+			PayPal.get_voucher(self, session_token, voucher_json)
+
 			return render(request, 'pages/paypal.html', voucher_json)
 		else:
 			return render(request, 'pages/paypal.html', {"error_msg": "Your payment did not go through. Please try again"})

@@ -25,7 +25,7 @@
 		<link rel="stylesheet" href="{% static "assets/css/login.css" %}">
 		<link rel="stylesheet" href="{% static "assets/css/media-queries.css" %}">
 		<link rel="stylesheet" href="{% static "assets/css/campaigns.css" %}">
-		  <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
+			<link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
 
 
 		<!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
@@ -67,20 +67,22 @@
 	<body style="">
 
 		<form action="https://www.sandbox.paypal.com/cgi-bin/webscr" method="post" target="_top">
-		<input type="hidden" name="cmd" value="_s-xclick">
-		<input type="hidden" name="hosted_button_id" value="JZNE8QCQZFTZS">
-		<table>
-		<tr><td><input type="hidden" name="on0" value="ELSA Membership">ELSA Membership</td></tr><tr><td><select name="os0">
-			<option value="lifetime_membership"><span name="discount_percent" value="80%OFF"></span>Lifetime (80% off, VND 1.3 million) $59.99 USD</option>
-			<option value="one_year_credit"><span name="discount_percent" value="25%OFF"></span>1-year (25% off, VND 509K) $22.49 USD</option>
-			<option value="six_months_credit"><span name="discount_percent" value="20%OFF"></span>6-month (20% off, VND 326K) $14.39 USD</option>
-			<option value="three_months_credit"><span name="discount_percent" value="10%OFF"></span>3-month (10% off, VND 183K) $8.09 USD</option>
-		</select> </td></tr>
-		</table>
-		<input type="hidden" name="currency_code" value="USD">
-		<input type="image" src="https://www.sandbox.paypal.com/en_US/i/btn/btn_buynowCC_LG.gif" border="0" name="submit" alt="PayPal - The safer, easier way to pay online!">
-		<img alt="" border="0" src="https://www.sandbox.paypal.com/en_US/i/scr/pixel.gif" width="1" height="1">
+			<input type="hidden" name="cmd" value="_s-xclick">
+			<input type="hidden" name="hosted_button_id" value="F7XC7PT2C9688">
+			<table>
+			<tr><td><input type="hidden" name="on0" value="Elsa Pro Membership">Elsa Pro Membership</td></tr><tr><td><select name="os0">
+				<option value="one_month_credit">one_month_credit $3.59 USD</option>
+				<option value="three_months_credit">three_months_credit $8.09 USD</option>
+				<option value="six_months_credit">six_months_credit $14.39 USD</option>
+				<option value="one_year_credit">one_year_credit $22.49 USD</option>
+				<option value="lifetime_membership">lifetime_membership $59.99 USD</option>
+			</select> </td></tr>
+			</table>
+			<input type="hidden" name="currency_code" value="USD">
+			<input type="image" src="https://www.sandbox.paypal.com/en_US/i/btn/btn_buynowCC_LG.gif" border="0" name="submit" alt="PayPal - The safer, easier way to pay online!">
+			<img alt="" border="0" src="https://www.sandbox.paypal.com/en_US/i/scr/pixel.gif" width="1" height="1">
 		</form>
+
 	</body>
 
 </html>
