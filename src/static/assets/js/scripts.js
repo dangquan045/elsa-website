@@ -30,7 +30,7 @@ jQuery(document).ready(function() {
 		// $('.top-content').backstretch("assets/img/backgrounds/background.jpg");
 		// $('.how-it-works-container').backstretch("assets/img/backgrounds/bg10.jpg");
 		// $('.blog-container').backstretch("assets/img/backgrounds/bg10.jpg");
-		// $('.testimonials-container').backstretch("assets/img/backgrounds/bg10.jpg");
+		$('.testimonials-container').backstretch("assets/img/backgrounds/bg10.jpg");
 		// $('.careers').backstretch("assets/img/backgrounds/thumbnail.jpg");
 
 		$('#top-navbar-1').on('shown.bs.collapse', function(){

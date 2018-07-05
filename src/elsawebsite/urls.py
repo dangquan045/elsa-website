@@ -59,7 +59,7 @@ urlpatterns = [
 	# Influencers
 	url(r"^hoavan$", views.HoaVan.as_view(), name="hoavan"),
 	url(r"^thaidinh$", views.ThaiDinh.as_view(), name="thaidinh"),
-	url(r"^danhauer$", views.DanHauer.as_view(), name="danhauer"),
+	# url(r"^danhauer$", views.DanHauer.as_view(), name="danhauer"),
 	url(r"^about$", views.About.as_view(), name="about"),
 	url(r"^contact$", views.Contact.as_view(), name="contact"),
 	url(r"^contact-vn$", views.ContactVN.as_view(), name="contact-vn"),
