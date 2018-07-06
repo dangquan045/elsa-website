@@ -14,7 +14,7 @@ any time, please do not use the Service.
 1. **Guidelines.**  When using the Service, you will be subject to any additional posted guidelines or rules applicable
 to specific services and features which may be posted from time to time (the "Guidelines"). All such Guidelines are
 hereby incorporated by reference into the Terms.
-2. **Privacy Policy. Please read our Privacy Policy carefully for details relating to what information and data we
+2. **Privacy Policy.** Please read our Privacy Policy carefully for details relating to what information and data we
 collect from you and other Users, and how we use that information internally and disclose it to third parties, including
 but not limited to advertisers. Our Privacy Policy is incorporated into these Terms by reference.
 3. **Modifications.**  From time to time, we may modify the Terms. If we do so, we will make the modified Terms
@@ -162,80 +162,80 @@ Content or your access to or use of the Service; (ii) your breach or alleged bre
 violation of any third-party right, including without limitation, any intellectual property right, publicity,
 confidentiality, property or privacy right; (iv) your violation of any laws, rules, regulations, codes, statutes,
 ordinances or orders of any governmental and quasi-governmental authorities, including, without limitation, all
-regulatory, administrative and legislative authorities; or (v) any misrepresentation made by you. You will cooperate as 
-fully required by the Company in the defense of any claim. We reserve the right to assume the exclusive defense and 
-control of any matter subject to indemnification by you, and you will not in any event settle any claim without our 
+regulatory, administrative and legislative authorities; or (v) any misrepresentation made by you. You will cooperate as
+fully required by the Company in the defense of any claim. We reserve the right to assume the exclusive defense and
+control of any matter subject to indemnification by you, and you will not in any event settle any claim without our
 prior written consent.
 
 ##Disclaimer of Warranties.
-1. **Warranty Disclaimer.**  YOU ACKNOWLEDGE THAT YOUR USE OF THE SERVICE IS AT YOUR SOLE RISK. THE ELSA PARTIES 
-DISCLAIM ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, THE WARRANTIES OF MERCHANTABILITY, FITNESS 
-FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT, AND FREEDOM FROM COMPUTER VIRUS. THE SERVICE IS PROVIDED ON AN "AS IS" AND 
-"AS AVAILABLE" BASIS. TO THE FULLEST EXTENT PERMISSIBLE BY LAW, THE ELSA PARTIES DO NOT MAKE ANY REPRESENTATIONS OR 
-WARRANTIES OR ENDORSEMENTS AS TO: (A) THE SERVICE; (B) THE ELSA CONTENT; (C) USER OR THIRD PARTY CONTENT; OR (D) 
+1. **Warranty Disclaimer.**  YOU ACKNOWLEDGE THAT YOUR USE OF THE SERVICE IS AT YOUR SOLE RISK. THE ELSA PARTIES
+DISCLAIM ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT, AND FREEDOM FROM COMPUTER VIRUS. THE SERVICE IS PROVIDED ON AN "AS IS" AND
+"AS AVAILABLE" BASIS. TO THE FULLEST EXTENT PERMISSIBLE BY LAW, THE ELSA PARTIES DO NOT MAKE ANY REPRESENTATIONS OR
+WARRANTIES OR ENDORSEMENTS AS TO: (A) THE SERVICE; (B) THE ELSA CONTENT; (C) USER OR THIRD PARTY CONTENT; OR (D)
 SECURITY ASSOCIATED WITH THE TRANSMISSION OF INFORMATION TO ELSA OR VIA THE SERVICE.
-2. **No Technical Warranties.**  THE ELSA PARTIES DO NOT REPRESENT OR WARRANT THAT (A) THE SERVICE WILL BE ERROR-FREE 
-OR UNINTERRUPTED, (B) DEFECTS WILL BE CORRECTED, (C) THE SERVICE OR THE SERVER THAT MAKES THE SERVICE AVAILABLE IS FREE 
-FROM ANY HARMFUL COMPONENTS, INCLUDING, WITHOUT LIMITATION, VIRUSES, OR (D) THE INFORMATION (INCLUDING ANY INSTRUCTIONS) 
+2. **No Technical Warranties.**  THE ELSA PARTIES DO NOT REPRESENT OR WARRANT THAT (A) THE SERVICE WILL BE ERROR-FREE
+OR UNINTERRUPTED, (B) DEFECTS WILL BE CORRECTED, (C) THE SERVICE OR THE SERVER THAT MAKES THE SERVICE AVAILABLE IS FREE
+FROM ANY HARMFUL COMPONENTS, INCLUDING, WITHOUT LIMITATION, VIRUSES, OR (D) THE INFORMATION (INCLUDING ANY INSTRUCTIONS)
 ON THE SERVICE IS ACCURATE, COMPLETE, OR USEFUL.
-3. **Certain Jurisdictions.**  THE ELSA PARTIES DO NOT WARRANT THAT YOUR USE OF THE SERVICE IS LAWFUL IN ANY PARTICULAR 
-JURISDICTION, AND THE ELSA PARTIES SPECIFICALLY DISCLAIM SUCH WARRANTIES. SOME JURISDICTIONS LIMIT OR DO NOT ALLOW THE 
-DISCLAIMER OF IMPLIED OR OTHER WARRANTIES, SO THE ABOVE DISCLAIMER MAY NOT APPLY TO YOU TO THE EXTENT SUCH 
+3. **Certain Jurisdictions.**  THE ELSA PARTIES DO NOT WARRANT THAT YOUR USE OF THE SERVICE IS LAWFUL IN ANY PARTICULAR
+JURISDICTION, AND THE ELSA PARTIES SPECIFICALLY DISCLAIM SUCH WARRANTIES. SOME JURISDICTIONS LIMIT OR DO NOT ALLOW THE
+DISCLAIMER OF IMPLIED OR OTHER WARRANTIES, SO THE ABOVE DISCLAIMER MAY NOT APPLY TO YOU TO THE EXTENT SUCH
 JURISDICTION'S LAW IS APPLICABLE TO YOU AND THESE TERMS OF USE. BY ACCESSING OR USING THE SERVICE YOU REPRESENT AND
  WARRANT THAT YOUR ACTIVITIES ARE LAWFUL IN EVERY JURISDICTION WHERE YOU ACCESS OR USE THE SERVICE.
 
 ##Limitation of Liability; Waiver.
-1. **No Liability for Losses or Damages.**  UNDER NO CIRCUMSTANCES WILL THE ELSA PARTIES BE LIABLE FOR ANY DIRECT, 
-INDIRECT, ECONOMIC, EXEMPLARY, SPECIAL, PUNITIVE, INCIDENTAL OR CONSEQUENTIAL LOSSES OR DAMAGES, INCLUDING BUT NOT 
-LIMITED TO LOSS OR DAMAGE DIRECTLY OR INDIRECTLY RELATED TO: (A) THE SERVICE AND ITS OPERATION; (B) THE ELSA CONTENT; 
-(C) USER OR THIRD PARTY CONTENT; (D) YOUR INABILITY TO USE THE SERVICE; (E) ANY ACTION TAKEN IN CONNECTION WITH AN 
+1. **No Liability for Losses or Damages.**  UNDER NO CIRCUMSTANCES WILL THE ELSA PARTIES BE LIABLE FOR ANY DIRECT,
+INDIRECT, ECONOMIC, EXEMPLARY, SPECIAL, PUNITIVE, INCIDENTAL OR CONSEQUENTIAL LOSSES OR DAMAGES, INCLUDING BUT NOT
+LIMITED TO LOSS OR DAMAGE DIRECTLY OR INDIRECTLY RELATED TO: (A) THE SERVICE AND ITS OPERATION; (B) THE ELSA CONTENT;
+(C) USER OR THIRD PARTY CONTENT; (D) YOUR INABILITY TO USE THE SERVICE; (E) ANY ACTION TAKEN IN CONNECTION WITH AN
 INVESTIGATION BY THE ELSA PARTIES OR LAW ENFORCEMENT AUTHORITIES REGARDING YOUR OR ANY OTHER PARTY'S USE OF THE SERVICE;
-(F) ANY DAMAGE TO ANY USER'S COMPUTER, MOBILE DEVICE, OR OTHER EQUIPMENT OR TECHNOLOGY; OR (G) LOST PROFITS, LOSS OF 
-GOODWILL, LOSS OF DATA, WORK STOPPAGE, ACCURACY OF RESULTS, DEATH, PERSONAL INJURY, OR COMPUTER FAILURE OR MALFUNCTION. 
-THE ELSA PARTIES SHALL NOT BE LIABLE FOR THE FOREGOING LOSSES OR DAMAGES (X) EVEN IF FORESEEABLE OR EVEN IF THE ELSA 
-PARTIES HAVE BEEN ADVISED OF OR SHOULD HAVE KNOWN OF THE POSSIBILITY OF SUCH DAMAGES, AND (Y) WHETHER IN AN ACTION OF 
-CONTRACT, NEGLIGENCE, STRICT LIABILITY OR TORT (INCLUDING, WITHOUT LIMITATION, WHETHER CAUSED IN WHOLE OR IN PART BY 
+(F) ANY DAMAGE TO ANY USER'S COMPUTER, MOBILE DEVICE, OR OTHER EQUIPMENT OR TECHNOLOGY; OR (G) LOST PROFITS, LOSS OF
+GOODWILL, LOSS OF DATA, WORK STOPPAGE, ACCURACY OF RESULTS, DEATH, PERSONAL INJURY, OR COMPUTER FAILURE OR MALFUNCTION.
+THE ELSA PARTIES SHALL NOT BE LIABLE FOR THE FOREGOING LOSSES OR DAMAGES (X) EVEN IF FORESEEABLE OR EVEN IF THE ELSA
+PARTIES HAVE BEEN ADVISED OF OR SHOULD HAVE KNOWN OF THE POSSIBILITY OF SUCH DAMAGES, AND (Y) WHETHER IN AN ACTION OF
+CONTRACT, NEGLIGENCE, STRICT LIABILITY OR TORT (INCLUDING, WITHOUT LIMITATION, WHETHER CAUSED IN WHOLE OR IN PART BY
 NEGLIGENCE, ACTS OF GOD, TELECOMMUNICATIONS FAILURE, OR THEFT OR DESTRUCTION OF THE SERVICE).
-2. **State Requirements.**  SOME STATES DO NOT ALLOW THE EXCLUSION OR LIMITATION OF INCIDENTAL OR CONSEQUENTIAL DAMAGES, 
+2. **State Requirements.**  SOME STATES DO NOT ALLOW THE EXCLUSION OR LIMITATION OF INCIDENTAL OR CONSEQUENTIAL DAMAGES,
 SO THE ABOVE LIMITATION OR EXCLUSION MAY NOT APPLY TO YOU.
-3. **Monetary Limitation.**  IN NO EVENT WILL THE ELSA PARTIES’ TOTAL LIABILITY TO YOU FOR ALL DAMAGES, LOSSES OR CAUSES 
+3. **Monetary Limitation.**  IN NO EVENT WILL THE ELSA PARTIES’ TOTAL LIABILITY TO YOU FOR ALL DAMAGES, LOSSES OR CAUSES
 OR ACTION EXCEED ONE HUNDRED UNITED STATES DOLLARS ($100.00).
-4. **No Injunctions.**  YOU AGREE THAT IN THE EVENT YOU INCUR ANY DAMAGES, LOSSES OR INJURIES THAT ARISE OUT OF THE ACTS 
-OR OMISSIONS OF THE ELSA PARTIES, THE DAMAGES, IF ANY, CAUSED TO YOU ARE NOT IRREPARABLE OR SUFFICIENT TO ENTITLE YOU TO 
+4. **No Injunctions.**  YOU AGREE THAT IN THE EVENT YOU INCUR ANY DAMAGES, LOSSES OR INJURIES THAT ARISE OUT OF THE ACTS
+OR OMISSIONS OF THE ELSA PARTIES, THE DAMAGES, IF ANY, CAUSED TO YOU ARE NOT IRREPARABLE OR SUFFICIENT TO ENTITLE YOU TO
 AN INJUNCTION OF ANY KIND.
-5. Waiver of California Civil Code Section 1542. BY ACCESSING THE SERVICE, YOU UNDERSTAND THAT YOU MAY BE WAIVING RIGHTS 
-WITH RESPECT TO CLAIMS THAT ARE AT THIS TIME UNKNOWN OR UNSUSPECTED, AND IN ACCORDANCE WITH SUCH WAIVER, YOU ACKNOWLEDGE 
-THAT YOU HAVE READ AND UNDERSTAND, AND HEREBY EXPRESSLY WAIVE, THE BENEFITS OF SECTION 1542 OF THE CIVIL CODE OF 
-CALIFORNIA, AND ANY SIMILAR LAW OF ANY STATE OR TERRITORY, WHICH PROVIDES AS FOLLOWS: "A GENERAL RELEASE DOES NOT EXTEND 
-TO CLAIMS WHICH THE CREDITOR DOES NOT KNOW OR SUSPECT TO EXIST IN HIS FAVOR AT THE TIME OF EXECUTING THE RELEASE, WHICH 
+5. Waiver of California Civil Code Section 1542. BY ACCESSING THE SERVICE, YOU UNDERSTAND THAT YOU MAY BE WAIVING RIGHTS
+WITH RESPECT TO CLAIMS THAT ARE AT THIS TIME UNKNOWN OR UNSUSPECTED, AND IN ACCORDANCE WITH SUCH WAIVER, YOU ACKNOWLEDGE
+THAT YOU HAVE READ AND UNDERSTAND, AND HEREBY EXPRESSLY WAIVE, THE BENEFITS OF SECTION 1542 OF THE CIVIL CODE OF
+CALIFORNIA, AND ANY SIMILAR LAW OF ANY STATE OR TERRITORY, WHICH PROVIDES AS FOLLOWS: "A GENERAL RELEASE DOES NOT EXTEND
+TO CLAIMS WHICH THE CREDITOR DOES NOT KNOW OR SUSPECT TO EXIST IN HIS FAVOR AT THE TIME OF EXECUTING THE RELEASE, WHICH
 IF KNOWN BY HIM MUST HAVE MATERIALLY AFFECTED HIS SETTLEMENT WITH THE DEBTOR."
-6. **Acts or Omissions of Third Parties.**  ELSA IS NOT RESPONSIBLE FOR THE ACTIONS, CONTENT, INFORMATION, OR DATA OF 
-THIRD PARTIES, AND YOU RELEASE THE ELSA PARTIES FROM ANY CLAIMS AND DAMAGES, KNOWN AND UNKNOWN, ARISING OUT OF OR IN ANY 
+6. **Acts or Omissions of Third Parties.**  ELSA IS NOT RESPONSIBLE FOR THE ACTIONS, CONTENT, INFORMATION, OR DATA OF
+THIRD PARTIES, AND YOU RELEASE THE ELSA PARTIES FROM ANY CLAIMS AND DAMAGES, KNOWN AND UNKNOWN, ARISING OUT OF OR IN ANY
 WAY CONNECTED WITH ANY CLAIM YOU HAVE AGAINST ANY SUCH THIRD PARTIES.
 
 ##Notice and Procedure for Making Claims of Copyright Infringement
-1. **Notification of Infringement.** ELSA respects the intellectual property of others. If you believe that your work 
+1. **Notification of Infringement.** ELSA respects the intellectual property of others. If you believe that your work
 has been copied in a way that constitutes copyright infringement, please provide us with this information:
-    - A physical signature of the person authorized to act on behalf of the owner of the copyright interest;
-    - A description of the copyrighted work that you claim has been infringed upon;
-    - A description of where the material that you claim is infringing is located on the site;
-    - Your address, telephone number, and e-mail address;
-    - A statement by you that you have a good-faith belief that the disputed use is not authorized by the copyright 
-    owner, its agent, or the law;
-    - A statement by you, made under penalty of perjury, that the above information in your notice is accurate and that 
-    you are the copyright owner or authorized to act on the copyright owner's behalf.
+		- A physical signature of the person authorized to act on behalf of the owner of the copyright interest;
+		- A description of the copyrighted work that you claim has been infringed upon;
+		- A description of where the material that you claim is infringing is located on the site;
+		- Your address, telephone number, and e-mail address;
+		- A statement by you that you have a good-faith belief that the disputed use is not authorized by the copyright
+		owner, its agent, or the law;
+		- A statement by you, made under penalty of perjury, that the above information in your notice is accurate and that
+		you are the copyright owner or authorized to act on the copyright owner's behalf.
 2. Please note that this procedure is exclusively for notifying ELSA that your copyrighted material has been infringed.
-11.	**Miscellaneous.** These Terms are the entire agreement between the parties on the subject matter hereof. The 
-relationship of the parties hereunder is that of independent contractors, and these Terms will not be construed to imply 
-that either party is the agent, employee, or joint venturer of the other. In the event that any provision of these Terms 
-is held to be unenforceable, these Terms will continue in full force and effect without said provision and will be 
+11.	**Miscellaneous.** These Terms are the entire agreement between the parties on the subject matter hereof. The
+relationship of the parties hereunder is that of independent contractors, and these Terms will not be construed to imply
+that either party is the agent, employee, or joint venturer of the other. In the event that any provision of these Terms
+is held to be unenforceable, these Terms will continue in full force and effect without said provision and will be
 interpreted to reflect the original intent of the parties. These Terms will be governed by the laws of California,
-without regard to its conflict of laws principles. The parties consent to the personal and exclusive jurisdiction of the 
-state and federal courts in San Francisco, California. You may not assign these Terms without the prior written consent 
-of Company, and any prohibited assignment will be null and void. Waiver by either party of a breach of any provision of 
-these Terms or the failure by either party to exercise any right hereunder will not operate or be construed as a waiver 
-of any subsequent breach of that right or as a waiver of any other right. YOU AGREE THAT ANY CAUSE OF ACTION BROUGHT BY 
-YOU ARISING OUT OF OR RELATED TO THE SERVICE MUST COMMENCE WITHIN ONE (1) YEAR AFTER THE CAUSE OF ACTION ACCRUES. 
+without regard to its conflict of laws principles. The parties consent to the personal and exclusive jurisdiction of the
+state and federal courts in San Francisco, California. You may not assign these Terms without the prior written consent
+of Company, and any prohibited assignment will be null and void. Waiver by either party of a breach of any provision of
+these Terms or the failure by either party to exercise any right hereunder will not operate or be construed as a waiver
+of any subsequent breach of that right or as a waiver of any other right. YOU AGREE THAT ANY CAUSE OF ACTION BROUGHT BY
+YOU ARISING OUT OF OR RELATED TO THE SERVICE MUST COMMENCE WITHIN ONE (1) YEAR AFTER THE CAUSE OF ACTION ACCRUES.
 OTHERWISE, SUCH CAUSE OF ACTION IS PERMANENTLY BARRED.
 
 Last Updated: February 12, 2016

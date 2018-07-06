@@ -28,31 +28,29 @@
 		<link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
 	</head>
 	<body>
-		<h1>Vien is awesome</h1>
-		<p>Name: {{name}}</p>
-		<p>Membership: {{value}}</p>
-		<p>Quantity: {{quantity}}</p>
-		<p>Discount: {{discount}}</p>
-		<p>Price: {{price}}</p>
-	
+		<h1>Hi, thank you for your purchase.</h1>
+		<p>Your ELSA Pro voucher code is: {{voucher_code}}</p>
+		<!-- <p>Name: {{name}}</p> -->
+		<!-- <p>Membership: {{value}}</p> -->
+		<!-- <p>Quantity: {{quantity}}</p> -->
+		<!-- <p>Discount: {{discount}}</p> -->
+		<!-- <p>Price: {{price}}</p> -->
+
+		<!-- Javascript -->
+		<script src="{% static "assets/js/jquery-1.11.1.min.js" %}"></script>
+		<script src="https://cdn.rawgit.com/nnattawat/flip/master/dist/jquery.flip.min.js"></script>
+		<script src="{% static "assets/bootstrap/js/bootstrap.min.js" %}"></script>
+		<!-- <script src={% "static /js/jquery.backstretch.min.js"></script> -->
+		<script src="{% static "assets/js/wow.min.js" %}"></script>
+		<!--<script src={% "static /js/retina-1.1.0.min.js"></script>-->
+		<script src="{% static "assets/js/jquery.magnific-popup.min.js" %}"></script>
+		<script src="//cdnjs.cloudflare.com/ajax/libs/Readmore.js/2.1.0/readmore.min.js"></script>
+		<script src="{% static "assets/js/scripts.js" %}"></script>
+		<script src="{% static "assets/js/login.js" %}"></script>
+		<script type="text/javascript">
 
 
-
-	  <!-- Javascript -->
-	  <script src="{% static "assets/js/jquery-1.11.1.min.js" %}"></script>
-	  <script src="https://cdn.rawgit.com/nnattawat/flip/master/dist/jquery.flip.min.js"></script>
-	  <script src="{% static "assets/bootstrap/js/bootstrap.min.js" %}"></script>
-	  <!-- <script src={% "static /js/jquery.backstretch.min.js"></script> -->
-	  <script src="{% static "assets/js/wow.min.js" %}"></script>
-	  <!--<script src={% "static /js/retina-1.1.0.min.js"></script>-->
-	  <script src="{% static "assets/js/jquery.magnific-popup.min.js" %}"></script>
-	  <script src="//cdnjs.cloudflare.com/ajax/libs/Readmore.js/2.1.0/readmore.min.js"></script>
-	  <script src="{% static "assets/js/scripts.js" %}"></script>
-	  <script src="{% static "assets/js/login.js" %}"></script>
-	  <script type="text/javascript">
-
-
-	  function checkUrl() {
+		function checkUrl() {
 
 		var url = window.location.href;
 		console.log("vien is not crazy");
@@ -78,9 +76,9 @@
 		// else {
 		//   sessionStorage.clear();
 		// }
-	  }
-	  window.onload = checkUrl;
-	  </script>
+		}
+		window.onload = checkUrl;
+		</script>
 
 	</body>
 
