@@ -28,13 +28,9 @@
 		<link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
 	</head>
 	<body>
-		<h1>Hi, thank you for your purchase.</h1>
+		<h1>Hi {{discount_code}}, thank you for your purchase.</h1>
 		<p>Your ELSA Pro voucher code is: {{voucher_code}}</p>
-		<!-- <p>Name: {{name}}</p> -->
-		<!-- <p>Membership: {{value}}</p> -->
-		<!-- <p>Quantity: {{quantity}}</p> -->
-		<!-- <p>Discount: {{discount}}</p> -->
-		<!-- <p>Price: {{price}}</p> -->
+
 
 		<!-- Javascript -->
 		<script src="{% static "assets/js/jquery-1.11.1.min.js" %}"></script>

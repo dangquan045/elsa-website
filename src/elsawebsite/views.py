@@ -6,6 +6,7 @@ import requests
 
 from django.conf import settings
 from django.contrib.gis.geoip2 import GeoIP2
+from django.core.mail import EmailMultiAlternatives
 from django.core.mail import send_mail
 from django.shortcuts import render
 from django.views.generic import TemplateView
