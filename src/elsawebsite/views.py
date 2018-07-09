@@ -899,7 +899,35 @@ class VnStartUp(View):
 class ElsaVN(View):
 	def get(self, request):
 		# return render(request, 'pages/vn-index.html')
-		return render(request, 'layout-6/index.html')
+		return render(request, 'vn/index.html', {
+		'paypal_ID': '2PJCQ3AV6RLFA',
+		'lifetime_display': 'block !important',
+		'twentyoff_display': 'none !important',
+		'three_month_free_display': 'none !important',
+		'price': '1.825.000'
+		})
+
+class ElsaVN20OFF(View):
+	def get(self, request):
+		# return render(request, 'pages/vn-index.html')
+		return render(request, 'vn/index-special.html', {
+		'paypal_ID': 'A7QFH38CRPLYQ',
+		'lifetime_display': 'none !important',
+		'twentyoff_display': 'block !important',
+		'three_month_free_display': 'none !important',
+		'price': '553.000',
+		})
+
+class ElsaVN3MONTHFREE(View):
+	def get(self, request):
+		# return render(request, 'pages/vn-index.html')
+		return render(request, 'vn/index-special.html', {
+		'paypal_ID': 'VGH6KLB79N4ZG',
+		'lifetime_display': 'none !important',
+		'twentyoff_display': 'none !important',
+		'three_month_free_display': 'block !important',
+		'price': '691.000'
+		})
 
 class DiscountWeek(View):
 	def get(self, request):
@@ -950,12 +978,14 @@ class Payment(View):
 	def get(self, request):
 		name = request.GET.get('name');
 		email = request.GET.get('email');
+		paypal_ID = request.GET.get('paypal_ID');
+		price = request.GET.get('price');
 		subject = 'New Form Submission from Telemarketing Page'
 		message = 'New submission from user ' + email + ' on telemarketing page.'
 		from_email = settings.EMAIL_HOST_USER
 		to_list = ['anh.nguyen@elsanow.io', 'sales@elsanow.io', 'xanh@elsanow.io', settings.EMAIL_HOST_USER]
 		response = send_mail(subject, message, from_email, to_list, fail_silently=True)
-		return render(request, 'pages/telemarketing.html', {'name': name, 'email': email})
+		return render(request, 'pages/telemarketing.html', {'name': name, 'email': email, 'paypal_ID' : paypal_ID, 'price': price})
 
 class PayPal(View):
 

@@ -315,9 +315,8 @@
 						required: true,
 						email: true,
 					},
-					message:{
-						required: true,
-						minlength: 2,
+					phone:{
+						required: true
 						}
 					},
 					messages:{
@@ -328,8 +327,8 @@
 								required: "We need your email address to contact you",
 								email: "Your email address must be in the format of name@domain.com"
 							},
-							message:{
-								required: "Please enter no more than (2) characters"
+							phone:{
+								required: "We need your phone number to contact you"
 							},
 						}
 		});
