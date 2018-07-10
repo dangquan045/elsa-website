@@ -28,9 +28,12 @@
 		<link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
 	</head>
 	<body>
-		<h1>Hi {{discount_code}}, thank you for your purchase.</h1>
-		<p>Your ELSA Pro voucher code is: {{voucher_code}}</p>
+		<h1>Thank you for your purhcase, an ELSA Pro voucher code has been sent to {{customer_email}}</h1>
+		<p>Below is your activation code to unlock your access:</p>
 
+			{% for voucher in voucher_list %}
+				<h3><strong style="color: green;">{{voucher}}</strong></h3>
+			{%endfor%}
 
 		<!-- Javascript -->
 		<script src="{% static "assets/js/jquery-1.11.1.min.js" %}"></script>
@@ -44,36 +47,20 @@
 		<script src="{% static "assets/js/scripts.js" %}"></script>
 		<script src="{% static "assets/js/login.js" %}"></script>
 		<script type="text/javascript">
-
-
-		function checkUrl() {
-
-		var url = window.location.href;
-		console.log("vien is not crazy");
-		console.log("url", url);
-		// var field = "voucher";
-		// if(url.indexOf('?') != -1) {
-		//   if(window.location.search.split("=")[0] == "?voucher")
-		//   {
-		// 	sessionStorage.setItem("voucher-code", window.location.search.split("=")[1]);
-		// 	document.getElementById("voucher").value = sessionStorage.getItem("voucher-code");
-		// 	document.getElementById("fb_voucher").value = sessionStorage.getItem("voucher-code");
-		//   }
-		//   else if(window.location.search.split("=")[0] == "?server")
-		//   {
-		// 	sessionStorage.setItem("server", window.location.search.split("=")[1]);
-		// 	document.getElementsByClassName("server")[0].value = sessionStorage.getItem("server");
-		// 	document.getElementsByClassName("server")[1].value = sessionStorage.getItem("server");
-		// 	document.getElementsByClassName("server")[2].value = sessionStorage.getItem("server");
-		// 	document.getElementsByClassName("server")[3].value = sessionStorage.getItem("server");
-		// 	document.getElementById("pw-server").value = sessionStorage.getItem("server");
-		//   }
+		// window.vouchers = {{ voucher_list | safe }}
+		//
+		// // console.log("vouchers", vouchers);
+		// console.log("typoevouchers", typeof(vouchers));
+		// for(var i=0; i < vouchers.length;i++){
+		// 	var obj = vouchers[i];
+		// localStorage.setItem(obj.key, obj.value);
 		// }
-		// else {
-		//   sessionStorage.clear();
-		// }
+		window.onload = function(event) {
+			console.log("event", event);
+			if(!window.location.href.includes("&voucher_created")) {
+				window.location.href += "&voucher_created=True"
+			}
 		}
-		window.onload = checkUrl;
 		</script>
 
 	</body>

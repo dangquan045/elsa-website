@@ -3,14 +3,18 @@ import logging
 import mistune
 import os
 import requests
+import sys
 
 from django.conf import settings
 from django.contrib.gis.geoip2 import GeoIP2
 from django.core.mail import EmailMultiAlternatives
 from django.core.mail import send_mail
 from django.shortcuts import render
+from django.template.loader import get_template
+from django.template import Context
 from django.views.generic import TemplateView
 from django.views import View
+
 
 reader = GeoIP2(settings.GEOIP_PATH)
 
@@ -1005,7 +1009,12 @@ class PayPal(View):
 		headers = {"x-access-token": TOKEN, "x-session-token": session_token}
 		body = voucher_json
 		response = requests.post(VOUCHER_URL, headers=headers, json=body, verify=False)
-		return response["vouchers"]
+		obj = json.loads(response.text)
+		print("obj", obj)
+		# print("voucher: ", obj["vouchers"])
+		# print("response: ", response.text)
+		print("type obj", type(obj["vouchers"]))
+		return obj["vouchers"]
 
 	def get_session_token(self):
 		LOGIN_URL = settings.VOUCHER_LOGIN_URL
@@ -1020,21 +1029,35 @@ class PayPal(View):
 			session_token = json.loads(response.text)['session']
 			return session_token
 
+	def send_email(self, name, to_email, voucher_list):
+		plaintext = get_template('emails/voucher-en.txt')
+		htmly     = get_template('emails/voucher-en.html')
+		d = Context({ 'name': name, 'voucher_list': voucher_list })
+
+		subject, from_email = 'Test Automate Voucher', settings.EMAIL_HOST_USER
+		to_list = ['vien@elsanow.io']
+		text_content = plaintext.render(d)
+		html_content = htmly.render(d)
+		msg = EmailMultiAlternatives(subject, text_content, from_email, to_list)
+		msg.attach_alternative(html_content, "text/html")
+		msg.send()
+
 	def get(self, request):
-		# get paypal transaction #id and amt
 		url = "https://www.sandbox.paypal.com/cgi-bin/webscr"
 		tx = request.GET.get('tx')
 		amt = request.GET.get('amt')
 		discount_code = request.GET.get('item_number')
+		voucher_created = request.GET.get('voucher_created')
 		sandbox_identity_token = "4VqUtHzj2Y4EsXXnfy1y2QNfq0zmIjgEU8_kSzHAL24y94CJruPYKSiwJ8q"
 		cmd = "_notify-synch"
 		body = {"cmd": cmd, "tx": tx, "at": sandbox_identity_token}
 		# post transaction ID to paypal url to get transaction details
-		response = requests.post(url, body)
+		paypal_response = requests.post(url, body)
+
 
 		#split response line by line
-		fields = response.text.split('\n')
-		logging.debug("response status code", response.status_code)
+		fields = paypal_response.text.split('\n')
+		logging.debug("paypal_response status code", paypal_response.status_code)
 		transaction_status = fields[0]
 		logging.debug("Get Transaction Status", transaction_status)
 
@@ -1060,12 +1083,17 @@ class PayPal(View):
 				"expire_at": '30180914',
 				"number_of_uses": 1,
 				"allow_multiple": True,
-				"prefix": str(item_number),
+				"prefix": str(discount_code),
 				"price": float(amt)
 			}
 			session_token = PayPal.get_session_token(self)
-			voucher = PayPal.get_voucher(self, session_token, voucher_json)
-			return render(request, 'pages/paypal.html', {"voucher_code": voucher})
+			print("session_token", session_token)
+			if request.session.get("voucher_created", True):
+				voucher_list = PayPal.get_voucher(self, session_token, voucher_json)
+				PayPal.send_email(self, "Test", customer_email, voucher_list)
+				request.session['voucher_list'] = voucher_list
+				request.session['voucher_created'] = False
+			return render(request, 'pages/paypal.html', {"voucher_list": request.session["voucher_list"], "customer_email": customer_email})
 		else:
 			return render(request, 'pages/paypal.html', {"error_msg": "Your payment did not go through. Please try again"})
 
