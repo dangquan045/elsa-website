@@ -1,5 +1,8 @@
+from oauth2client.service_account import ServiceAccountCredentials
+import datetime
 import json
 import logging
+import gspread
 import mistune
 import os
 import requests
@@ -992,16 +995,7 @@ class Payment(View):
 		return render(request, 'pages/telemarketing.html', {'name': name, 'email': email, 'paypal_ID' : paypal_ID, 'price': price})
 
 class PayPal(View):
-
-	def getDiscountPercent(self, membership,amt):
-		if(membership == 'lifetime_membership'):
-			return math.floor((1 - (amt / 300))*100)
-		elif(membership == 'three_months_credit'):
-			return math.floor((1 - (amt / 9))*100)
-		elif(membership == 'six_months_credit'):
-			return math.floor((1 - (amt / 18))*100)
-		elif(membership == 'one_year_credit'):
-			return math.floor((1 - (amt / 30))*100)
+	session_tx = ""
 
 	def get_voucher(self, session_token, voucher_json):
 		VOUCHER_URL = settings.VOUCHER_CREATION_URL
@@ -1010,10 +1004,6 @@ class PayPal(View):
 		body = voucher_json
 		response = requests.post(VOUCHER_URL, headers=headers, json=body, verify=False)
 		obj = json.loads(response.text)
-		print("obj", obj)
-		# print("voucher: ", obj["vouchers"])
-		# print("response: ", response.text)
-		print("type obj", type(obj["vouchers"]))
 		return obj["vouchers"]
 
 	def get_session_token(self):
@@ -1029,10 +1019,10 @@ class PayPal(View):
 			session_token = json.loads(response.text)['session']
 			return session_token
 
-	def send_email(self, name, to_email, voucher_list):
+	def send_email(self, name, to_email, voucher_list, discount_code):
 		plaintext = get_template('emails/voucher-en.txt')
 		htmly     = get_template('emails/voucher-en.html')
-		d = Context({ 'name': name, 'voucher_list': voucher_list })
+		d = Context({ 'name': name, 'voucher_list': voucher_list, 'discount_code':discount_code })
 
 		subject, from_email = 'Test Automate Voucher', settings.EMAIL_HOST_USER
 		to_list = ['vien@elsanow.io']
@@ -1042,18 +1032,46 @@ class PayPal(View):
 		msg.attach_alternative(html_content, "text/html")
 		msg.send()
 
+	def post_to_gsheet(self, tx, voucher_list, customer_email, discount_code, membership):
+		DIRNAME = os.path.dirname(__file__)
+		scope = ['https://spreadsheets.google.com/feeds','https://www.googleapis.com/auth/drive']
+		creds = ServiceAccountCredentials.from_json_keyfile_name(os.path.join(DIRNAME, 'client_secret.json'), scope)
+		client = gspread.authorize(creds)
+		now = datetime.datetime.now()
+		formatted_date = now.strftime("%Y-%m-%d %H:%M")
+
+		sheet = client.open('Automated Voucher Record').sheet1
+		for voucher in voucher_list:
+			row = [tx, membership, 0, discount_code, voucher, customer_email, formatted_date]
+			sheet.insert_row(row, 2)
+
+	def check_voucher_created(self, tx):
+		DIRNAME = os.path.dirname(__file__)
+		scope = ['https://spreadsheets.google.com/feeds','https://www.googleapis.com/auth/drive']
+		creds = ServiceAccountCredentials.from_json_keyfile_name(os.path.join(DIRNAME, 'client_secret.json'), scope)
+		client = gspread.authorize(creds)
+		sheet = client.open('Automated Voucher Record').sheet1
+		try:
+			sheet.find(tx)
+			return True
+		except:
+			return False
+
 	def get(self, request):
 		url = "https://www.sandbox.paypal.com/cgi-bin/webscr"
 		tx = request.GET.get('tx')
 		amt = request.GET.get('amt')
 		discount_code = request.GET.get('item_number')
-		voucher_created = request.GET.get('voucher_created')
 		sandbox_identity_token = "4VqUtHzj2Y4EsXXnfy1y2QNfq0zmIjgEU8_kSzHAL24y94CJruPYKSiwJ8q"
 		cmd = "_notify-synch"
 		body = {"cmd": cmd, "tx": tx, "at": sandbox_identity_token}
+		voucher_created = self.check_voucher_created(tx)
+
+		logging.debug("Current Transaction ID", tx)
+		# logging.debug("Previous Transaction ID", previous_tx)
+
 		# post transaction ID to paypal url to get transaction details
 		paypal_response = requests.post(url, body)
-
 
 		#split response line by line
 		fields = paypal_response.text.split('\n')
@@ -1066,12 +1084,16 @@ class PayPal(View):
 			transaction_fields = dict()
 			for field in fields[1:(len(fields)-1)]:
 				details = field.split('=')
+				# print("details", details)
 				logging.debug("details", details)
 				transaction_fields[details[0]] = details[1]
 			logging.debug("transaction_fields", transaction_fields)
 
 			#extract transaction fields
 			membership = transaction_fields['option_selection1']
+			first_name = transaction_fields['first_name']
+			last_name = transaction_fields['last_name']
+			name = first_name + ' ' + last_name
 			customer_email = transaction_fields['payer_email'].replace('%40', '@')
 			amt = float(transaction_fields['mc_gross'])
 			quantity = transaction_fields['quantity']
@@ -1086,14 +1108,17 @@ class PayPal(View):
 				"prefix": str(discount_code),
 				"price": float(amt)
 			}
-			session_token = PayPal.get_session_token(self)
-			print("session_token", session_token)
-			if request.session.get("voucher_created", True):
-				voucher_list = PayPal.get_voucher(self, session_token, voucher_json)
-				PayPal.send_email(self, "Test", customer_email, voucher_list)
+			if voucher_created == False:
+				session_token = self.get_session_token()
+				voucher_list = self.get_voucher(session_token, voucher_json)
+				self.post_to_gsheet(tx, voucher_list, customer_email, str(discount_code), str(membership))
+				self.send_email(name, customer_email, voucher_list, discount_code)
 				request.session['voucher_list'] = voucher_list
-				request.session['voucher_created'] = False
-			return render(request, 'pages/paypal.html', {"voucher_list": request.session["voucher_list"], "customer_email": customer_email})
+				return render(request, 'pages/paypal.html', {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
+			else:
+				voucher_list = request.session['voucher_list']
+				request.session.set_expiry(0)
+				return render(request, 'pages/paypal.html', {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
 		else:
 			return render(request, 'pages/paypal.html', {"error_msg": "Your payment did not go through. Please try again"})
 

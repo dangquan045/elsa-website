@@ -1,67 +1,74 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
-
 	<head>
+	<meta charset="UTF-8">
+	<meta name="description" content="ELSA is a mobile application that functions as a personal coach to help English learners around the world	speak English more correctly and confidently">
+	<meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile">
+	<meta name="author" content="ELSA Corporation">
 
-		<meta charset="UTF-8">
-		<meta name="description" content="ELSA is a mobile application that functions as a personal coach to help English learners around the world	speak English more correctly and confidently">
-		<meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile">
-		<meta name="author" content="ELSA Corporation">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Welcome to ELSA PRO</title>
+	<!-- CSS -->
+	<link href="https://fonts.googleapis.com/css?family=Quicksand:300, 400, 700|Source+Sans+Pro|Nunito|Nunito+Sans" rel="stylesheet">
+	<!-- Compiled and minified CSS -->
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0-rc.2/css/materialize.min.css">
 
-		<meta http-equiv="X-UA-Compatible" content="IE=edge">
-		<meta name="viewport" content="width=device-width, initial-scale=1">
-		<title>PayPal TEST PAGE!</title>
 
-		<!-- CSS -->
-		<link href="https://fonts.googleapis.com/css?family=Quicksand:300, 400, 700|Source+Sans+Pro|Nunito|Nunito+Sans" rel="stylesheet">
-		<link rel="stylesheet" href="{% static "assets/bootstrap/css/bootstrap.min.css" %}">
-		<link rel="stylesheet" href="{% static "assets/typicons/typicons.min.css" %}">
-		<link rel="stylesheet" href="{% static "assets/css/animate.css" %}">
-		<link rel="stylesheet" href="{% static "assets/css/magnific-popup.css" %}">
-				<!-- <link rel="stylesheet" href={% "static /css/form-elements.css"> -->
-		<link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
-		<link rel="stylesheet" href="{% static "assets/css/style.css" %}">
-		<link rel="stylesheet" href="{% static "assets/css/login.css" %}">
-		<link rel="stylesheet" href="{% static "assets/css/campaigns.css" %}">
-		<link rel="stylesheet" href="{% static "assets/css/media-queries.css" %}">
-		<link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
 	</head>
-	<body>
-		<h1>Thank you for your purhcase, an ELSA Pro voucher code has been sent to {{customer_email}}</h1>
-		<p>Below is your activation code to unlock your access:</p>
+		<body class="container" style="background: linear-gradient(rgba(0, 0, 0, .2), rgba(0, 0, 0, .2)), url(/static/assets/img/backgrounds/profile-bg.jpg); background-attachment: fixed; background-size: cover; font-family: Source Sans Pro !important;">
+		<div class="card" style="padding: 20px; margin-top: 20px;">
+			<img class="lazy" src="{% static "assets/img/logo_grey_text.png" %}" width="20%" alt="elsa logo">
+			<p>Dear <strong>{{name}}</strong>, </p>
 
-			{% for voucher in voucher_list %}
-				<h3><strong style="color: green;">{{voucher}}</strong></h3>
-			{%endfor%}
+			<p>Thank you for your payment. Your transaction has been completed, and a receipt for your purchase has been emailed to you. You may log into your account at <a href="www.paypal.com">www.paypal.com</a> to view details of this transaction.</p>
 
-		<!-- Javascript -->
-		<script src="{% static "assets/js/jquery-1.11.1.min.js" %}"></script>
-		<script src="https://cdn.rawgit.com/nnattawat/flip/master/dist/jquery.flip.min.js"></script>
-		<script src="{% static "assets/bootstrap/js/bootstrap.min.js" %}"></script>
-		<!-- <script src={% "static /js/jquery.backstretch.min.js"></script> -->
-		<script src="{% static "assets/js/wow.min.js" %}"></script>
-		<!--<script src={% "static /js/retina-1.1.0.min.js"></script>-->
-		<script src="{% static "assets/js/jquery.magnific-popup.min.js" %}"></script>
-		<script src="//cdnjs.cloudflare.com/ajax/libs/Readmore.js/2.1.0/readmore.min.js"></script>
-		<script src="{% static "assets/js/scripts.js" %}"></script>
-		<script src="{% static "assets/js/login.js" %}"></script>
-		<script type="text/javascript">
-		// window.vouchers = {{ voucher_list | safe }}
-		//
-		// // console.log("vouchers", vouchers);
-		// console.log("typoevouchers", typeof(vouchers));
-		// for(var i=0; i < vouchers.length;i++){
-		// 	var obj = vouchers[i];
-		// localStorage.setItem(obj.key, obj.value);
-		// }
-		window.onload = function(event) {
-			console.log("event", event);
-			if(!window.location.href.includes("&voucher_created")) {
-				window.location.href += "&voucher_created=True"
-			}
-		}
-		</script>
+			<p>Thanks a lot for your subscription to ELSA Pro membership from <span style="color: #efbe04">{{discount_code}}</span></p>
+
+			<p>Below is your activation code to unlock your access:</p>
+			<div class="container">
+				{% for voucher in voucher_list %}
+					<h5 style="text-align: center;"><strong style="color: green;">{{voucher}}</strong></h5>
+				{%endfor%}
+			</div>
+
+			<p><small><em><strong>WARNING:</strong> One code can be redeemed once - in one account only. You can use that Pro account to login any devices you have (Android phone/iPhone/iPad). ELSA will NOT provide new code in case you forget your account.. (Emergency? Contact: <a href="mailto:support@elsanow.io">support@elsanow.io</a>)</small></em></p>
+
+			<p>To redeem the code:</p>
+			<p>
+			1. On Android -  redeem directly inside the app <br>
+			- Go to your Profile screen --> Edit Profile => Get ELSA PRO --> "Have a Promo code" => Click and redeem code <br>
+			- Log out and log in again to the app and your code should be activated <br>
+			</p>
+
+			<p>
+			2. On iOS, redeem on  this website: <a href="https://www.elsanow.io/redeem">www.elsanow.io/redeem</a><br>
+			- Please log in to the Elsa account on this website. Or if you don't have an Elsa account yet you can create an account directly here too <br>
+			- Please put in the code to redeem <br>
+			- After that you can open the app / log out and log in to the app --> your code should be activated <br>
+			</p>
+
+			<p>For more instructions on how to redeem a code, follow this <a href="http://bit.ly/2mz8v8Y">link</a></p>
+
+			<p>Please note that if you are currently on subscription membership (in-app purchase via Google/iTune), please wait till your membership expire, remember to cancel your automatic subscription (<a href="https://goo.gl/o4abJE">https://goo.gl/o4abJE</a>) , and then apply the voucher.</p>
+
+			<p>Once again, thanks for becoming a VIP member of ELSA. Should you have any question or need additional support, don’t hesitate to contact us via <a href="mailto:support@elsanow.io">support@elsanow.io</a>. Please do not reply to this email.</p>
+
+
+			<p>
+			Best, <br>
+			ELSA
+			</p>
+
+			<p><em>Note: A copy of the code and the instruction has also been sent to your email at {{customer_email}}</em></p>
+			<h3></h3>
+
+
+		</div>
+
+		<!-- Compiled and minified JavaScript -->
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0-rc.2/js/materialize.min.js"></script>
 
 	</body>
 
