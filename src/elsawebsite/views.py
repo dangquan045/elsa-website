@@ -1,4 +1,8 @@
 from oauth2client.service_account import ServiceAccountCredentials
+from boto3.dynamodb.conditions import Key, Attr
+
+import boto3
+import botocore
 import datetime
 import json
 import logging
