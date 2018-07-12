@@ -229,9 +229,16 @@
 									 <br>
 									 <!-- <div style="> -->
 									<h4 style="padding: 10px; border: 4px dotted #fecb17; color: #fecb17;">
-										<span style="display: {{lifetime_display}}">GÓI TRỌN ĐỜI GIẢM 80%</span>
-										<span style="display: {{twentyoff_display}}">GIẢM 20% GÓI 1 NĂM</span>
-										<span style="display: {{three_month_free_display}}">TẶNG THÊM 3 THÁNG <br>SỬ DỤNG ELSA PRO</span>
+										{% if lifetime_display %}
+											<span style="display: {{lifetime_display}}">GÓI TRỌN ĐỜI GIẢM 80%</span>
+
+											<strike style="color: grey !important; font-size: 75%;">9.129.200 VND</strike> 1.825.000 VND
+										{% elif twentyoff_display %}
+											<span style="display: {{twentyoff_display}}">GIẢM 20% GÓI 1 NĂM</span>
+										{% elif three_mont_free_display %}
+											<span style="display: {{three_month_free_display}}">TẶNG THÊM 3 THÁNG <br>SỬ DỤNG ELSA PRO</span>
+										{% endif %}
+
 									</h4>
 									 <!-- </div> -->
 									 <div style="text-align: left; padding: 25px;">
@@ -282,7 +289,7 @@
 												<div class="clear"></div>
 
 												<div class="col-lg-12">
-													<button name="submit" id="submit-form" type="submit" tabindex="5" value="Submit" class="button button-3d nomargin btn"  style="width: 100%; background: #3da55e; border: #3da55e;">ĐĂNG KÝ MUA</button>
+													<button name="submit" id="submit-form" type="submit" tabindex="5" value="Submit" class="button button-3d nomargin btn" style="width: 100%; background: #3da55e; border: #3da55e;">ĐĂNG KÝ MUA</button>
 												</div>
 
 
@@ -1508,6 +1515,9 @@
 			alert("Xin bạn xem lại email");
 		} else {
 				e.preventDefault()
+				$("#submit-form").css("background", "grey");
+				$("#submit-form").text("LOADING");
+				$("#submit-form").attr("disabled", "disabled")
 				fetch(scriptURL, { method: 'POST', body: body})
 				.then(response =>
 					window.location = "/payment?email=" + email + "&name=" + name +"&paypal_ID=" + paypal_ID + "&price=" + price
