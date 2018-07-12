@@ -9,7 +9,6 @@ https://docs.djangoproject.com/en/1.9/topics/settings/
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/1.9/ref/settings/
 """
-
 import os
 from .email_conf import *
 
@@ -33,6 +32,12 @@ SECRET_KEY = "()apl+4ns#rl(2jj88aozwaqi701-fz4y2s6$lqfyjvouk6t48"
 
 # SECURITY WARNING: don"t run with debug turned on in production!
 DEBUG = os.environ.get("ELSA_STAGE", "development") == "development"
+
+#AWS DYNAMODB
+AWS_ACCESS_KEY_ID='AKIAIRCOR7352C2BLAYA'
+AWS_SECRET_ACCESS_KEY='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'
+REGION_NAME = "us-east-1" if DEBUG else "us-east-2"
+TABLE_NAME = "ghost-paypal-transactions" if DEBUG else "paypal-transactions"
 
 ALLOWED_HOSTS = []
 # GOOGLE RECAPTCHA KEYS
@@ -69,7 +74,7 @@ INSTALLED_APPS = [
 	# "django.contrib.admin",
 	# "django.contrib.auth",
 	# "django.contrib.contenttypes",
-	"django.contrib.sessions",
+	# "django.contrib.sessions",
 	# "django.contrib.messages",
 	"django.contrib.staticfiles",
 	"django.contrib.gis.geoip2",
@@ -78,7 +83,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE_CLASSES = [
 	# "django.middleware.security.SecurityMiddleware",
-	"django.contrib.sessions.middleware.SessionMiddleware",
+	# "django.contrib.sessions.middleware.SessionMiddleware",
 	# "django.middleware.common.CommonMiddleware",
 	# "django.middleware.csrf.CsrfViewMiddleware",
 	# "django.contrib.auth.middleware.AuthenticationMiddleware",

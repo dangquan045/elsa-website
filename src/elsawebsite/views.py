@@ -1,6 +1,3 @@
-from oauth2client.service_account import ServiceAccountCredentials
-from boto3.dynamodb.conditions import Key, Attr
-
 import boto3
 import botocore
 import datetime
@@ -12,6 +9,9 @@ import os
 import requests
 import sys
 
+from boto3.dynamodb.conditions import Key, Attr
+from oauth2client.service_account import ServiceAccountCredentials
+
 from django.conf import settings
 from django.contrib.gis.geoip2 import GeoIP2
 from django.core.mail import EmailMultiAlternatives
@@ -21,7 +21,6 @@ from django.template.loader import get_template
 from django.template import Context
 from django.views.generic import TemplateView
 from django.views import View
-
 
 reader = GeoIP2(settings.GEOIP_PATH)
 
@@ -999,7 +998,24 @@ class Payment(View):
 		return render(request, 'pages/telemarketing.html', {'name': name, 'email': email, 'paypal_ID' : paypal_ID, 'price': price})
 
 class PayPal(View):
-	session_tx = ""
+
+	def check_voucher_created(self, tx):
+		table = self.get_dynamodb_table()
+		response = table.query(
+			KeyConditionExpression=Key('Transaction_ID').eq(tx)
+		)
+		if response['Count'] == 0:
+			return False
+		return True
+
+	def get_dynamodb_table(self):
+		dynamodb = boto3.resource(
+			'dynamodb',
+			aws_access_key_id=settings.AWS_ACCESS_KEY_ID,
+			aws_secret_access_key=settings.AWS_SECRET_ACCESS_KEY,
+			region_name=settings.REGION_NAME
+		)
+		return dynamodb.Table(settings.TABLE_NAME)
 
 	def get_voucher(self, session_token, voucher_json):
 		VOUCHER_URL = settings.VOUCHER_CREATION_URL
@@ -1029,12 +1045,29 @@ class PayPal(View):
 		d = Context({ 'name': name, 'voucher_list': voucher_list, 'discount_code':discount_code })
 
 		subject, from_email = 'Test Automate Voucher', settings.EMAIL_HOST_USER
-		to_list = ['vien@elsanow.io']
+		to_list = ['vien@elsanow.io', to_email]
 		text_content = plaintext.render(d)
 		html_content = htmly.render(d)
 		msg = EmailMultiAlternatives(subject, text_content, from_email, to_list)
 		msg.attach_alternative(html_content, "text/html")
 		msg.send()
+
+	def post_to_dynamodb(self, tx, voucher_list, customer_email, discount_code, membership):
+		table = self.get_dynamodb_table()
+		now = datetime.datetime.now()
+		formatted_date = now.strftime("%Y-%m-%d %H:%M")
+
+		for voucher in voucher_list:
+			table.put_item(
+				Item={
+					'Transaction_ID' : tx,
+					'membership_type': membership,
+					'discount_code': discount_code,
+					'voucher': voucher,
+					'customer_email': customer_email,
+					'date': formatted_date
+				}
+			)
 
 	def post_to_gsheet(self, tx, voucher_list, customer_email, discount_code, membership):
 		DIRNAME = os.path.dirname(__file__)
@@ -1049,17 +1082,17 @@ class PayPal(View):
 			row = [tx, membership, 0, discount_code, voucher, customer_email, formatted_date]
 			sheet.insert_row(row, 2)
 
-	def check_voucher_created(self, tx):
-		DIRNAME = os.path.dirname(__file__)
-		scope = ['https://spreadsheets.google.com/feeds','https://www.googleapis.com/auth/drive']
-		creds = ServiceAccountCredentials.from_json_keyfile_name(os.path.join(DIRNAME, 'client_secret.json'), scope)
-		client = gspread.authorize(creds)
-		sheet = client.open('Automated Voucher Record').sheet1
-		try:
-			sheet.find(tx)
-			return True
-		except:
-			return False
+	def get_vouchers(self, tx):
+		voucher_list = []
+		table = self.get_dynamodb_table()
+		response = table.query(
+			KeyConditionExpression=Key('Transaction_ID').eq(tx)
+		)
+		for i in range (0, response['Count']):
+			voucher_list.append(response['Items'][0]['voucher'])
+		# print("response", response)
+		# print("response[items]", response['Items'][0]['voucher'])
+		return voucher_list
 
 	def get(self, request):
 		url = "https://www.sandbox.paypal.com/cgi-bin/webscr"
@@ -1072,7 +1105,6 @@ class PayPal(View):
 		voucher_created = self.check_voucher_created(tx)
 
 		logging.debug("Current Transaction ID", tx)
-		# logging.debug("Previous Transaction ID", previous_tx)
 
 		# post transaction ID to paypal url to get transaction details
 		paypal_response = requests.post(url, body)
@@ -1084,6 +1116,7 @@ class PayPal(View):
 		logging.debug("Get Transaction Status", transaction_status)
 
 		if(transaction_status == 'SUCCESS'):
+			print("SUCCESS")
 			#convert response string to dict to extract fields
 			transaction_fields = dict()
 			for field in fields[1:(len(fields)-1)]:
@@ -1116,15 +1149,16 @@ class PayPal(View):
 				session_token = self.get_session_token()
 				voucher_list = self.get_voucher(session_token, voucher_json)
 				self.post_to_gsheet(tx, voucher_list, customer_email, str(discount_code), str(membership))
+				self.post_to_dynamodb(tx, voucher_list, customer_email, str(discount_code), str(membership))
 				self.send_email(name, customer_email, voucher_list, discount_code)
 				request.session['voucher_list'] = voucher_list
 				return render(request, 'pages/paypal.html', {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
 			else:
-				voucher_list = request.session['voucher_list']
-				request.session.set_expiry(0)
+				voucher_list = self.get_vouchers(tx)
 				return render(request, 'pages/paypal.html', {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
 		else:
-			return render(request, 'pages/paypal.html', {"error_msg": "Your payment did not go through. Please try again"})
+			print("NOT SUCCCESS")
+			return render(request, 'pages/paypal.html', {"error_message": "Your payment did not go through. Please try again"})
 
 class Dashboard(View):
 	def get(self, request):
@@ -1409,7 +1443,7 @@ def resetPassword(request):
 
 def test(request):
 	if request.method == 'GET':
-		return render(request, 'pages/test.html')
+		return render(request, 'pages/test.html', {'paypal_code': 'FGT9QKYDQ3EV6'})
 
 def sitemap(request):
 	if request.method == 'GET':
