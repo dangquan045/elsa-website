@@ -124,8 +124,8 @@
 
 						<!-- LOGO IMAGE -->
 						<!-- For Retina Ready displays take a image with double the amount of pixels that your image will be displayed (e.g 260 x 60 pixels) -->
-						 <a href="/vn" class="navbar-brand logo-white"><img src="{% static "assets/ico.ico/ms-icon-150x150.png" %}"  alt="header-logo" width="30%"></a>
-						 <a href="/vn" class="navbar-brand logo-black"><img src="{% static "assets/vn/images/logo_grey_text.png" %}" width="30%" alt="header-logo"></a>
+						 <a href="#hero-4" class="navbar-brand logo-white"><img src="{% static "assets/ico.ico/ms-icon-150x150.png" %}"  alt="header-logo" width="30%"></a>
+						 <a href="#hero-4" class="navbar-brand logo-black"><img src="{% static "assets/vn/images/logo_grey_text.png" %}" width="30%" alt="header-logo"></a>
 
 
 						 <!-- Responsive Menu Button -->
@@ -137,7 +137,7 @@
 							<!-- Navigation Menu -->
 							<div id="navbarSupportedContent" class="collapse navbar-collapse">
 								<ul class="navbar-nav ml-auto">
-									<li class="nav-item nl-simple"><a class="nav-link" href="/vn">TRANG CHỦ</a></li>
+									<li class="nav-item nl-simple"><a class="nav-link" href="#hero-4">TRANG CHỦ</a></li>
 									<li class="nav-item nl-simple"><a class="nav-link" href="#about">GIỚI THIỆU</a></li>
 									<li class="nav-item nl-simple"><a class="nav-link" href="/contact-vn">LIÊN HỆ</a></li>
 									<li class="nav-item nl-simple"><a class="nav-link" href="#faqs-1">FAQs</a></li>
@@ -1509,6 +1509,9 @@
 			alert("Xin bạn xem lại email");
 		} else {
 				e.preventDefault()
+				$("#submit-form").css("background", "grey");
+				$("#submit-form").text("LOADING");
+				$("#submit-form").attr("disabled", "disabled")
 				fetch(scriptURL, { method: 'POST', body: body})
 				.then(response =>
 					window.location = "/payment?email=" + email + "&name=" + name +"&paypal_ID=" + paypal_ID + "&price=" + price

@@ -796,7 +796,10 @@ class BetterYou(View):
 	def get(self,request):
 		return render(request, 'pages/misslan_template.html', {
 		"name": "BETTERYOU",
+		"bogo_display": "block !important",
 		"discount_code": "BETTERYOU",
+		"offer_valid" : "12/07 - 19/07",
+		"offer_valid_en": "07/12 - 07/19",
 		"paypal_ID": "E8Z823NYCKX46"
 		})
 
@@ -994,7 +997,7 @@ class Payment(View):
 		subject = 'New Form Submission from Telemarketing Page'
 		message = 'New submission from user ' + email + ' on telemarketing page.'
 		from_email = settings.EMAIL_HOST_USER
-		to_list = ['anh.nguyen@elsanow.io', 'sales@elsanow.io', 'xanh@elsanow.io', settings.EMAIL_HOST_USER]
+		to_list = ['anh.nguyen@elsanow.io', 'sales@elsanow.io', 'xanh@elsanow.io']
 		response = send_mail(subject, message, from_email, to_list, fail_silently=True)
 		return render(request, 'pages/telemarketing.html', {'name': name, 'email': email, 'paypal_ID' : paypal_ID, 'price': price})
 
