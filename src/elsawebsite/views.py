@@ -4,6 +4,7 @@ import datetime
 import json
 import logging
 import gspread
+import math
 import mistune
 import os
 import requests
@@ -999,6 +1000,16 @@ class Payment(View):
 
 class PayPal(View):
 
+	def get_discount_percent(self, membership, amt):
+		if(membership == 'lifetime_membership'):
+			return math.floor((1 - (amt / 400))*100)
+		elif(membership == 'three_months_credit'):
+			return math.floor((1 - (amt / 9))*100)
+		elif(membership == 'six_months_credit'):
+			return math.floor((1 - (amt / 18))*100)
+		elif(membership == 'one_year_credit'):
+			return math.floor((1 - (amt / 30))*100)
+
 	def check_voucher_created(self, tx):
 		table = self.get_dynamodb_table()
 		response = table.query(
@@ -1017,15 +1028,6 @@ class PayPal(View):
 		)
 		return dynamodb.Table(settings.TABLE_NAME)
 
-	def get_voucher(self, session_token, voucher_json):
-		VOUCHER_URL = settings.VOUCHER_CREATION_URL
-		TOKEN = settings.PRODUCTION_TOKEN
-		headers = {"x-access-token": TOKEN, "x-session-token": session_token}
-		body = voucher_json
-		response = requests.post(VOUCHER_URL, headers=headers, json=body, verify=False)
-		obj = json.loads(response.text)
-		return obj["vouchers"]
-
 	def get_session_token(self):
 		LOGIN_URL = settings.VOUCHER_LOGIN_URL
 		TOKEN = settings.PRODUCTION_TOKEN
@@ -1038,6 +1040,19 @@ class PayPal(View):
 		if response.status_code == 200:
 			session_token = json.loads(response.text)['session']
 			return session_token
+
+	def get_voucher(self, session_token, voucher_json):
+		VOUCHER_URL = settings.VOUCHER_CREATION_URL
+		TOKEN = settings.PRODUCTION_TOKEN
+		headers = {"x-access-token": TOKEN, "x-session-token": session_token}
+		body = voucher_json
+		print ("headers", headers)
+		try:
+			response = requests.post(VOUCHER_URL, headers=headers, json=body, verify=False)
+			obj = json.loads(response.text)
+			return obj["vouchers"]
+		except:
+			raise Exception('[500] Internal Server Error. Please contact support@elsanow.io')
 
 	def send_email(self, name, to_email, voucher_list, discount_code):
 		plaintext = get_template('emails/voucher-en.txt')
@@ -1079,10 +1094,10 @@ class PayPal(View):
 
 		sheet = client.open('Automated Voucher Record').sheet1
 		for voucher in voucher_list:
-			row = [tx, membership, 0, discount_code, voucher, customer_email, formatted_date]
+			row = [tx, membership, discount_code, voucher, customer_email, formatted_date]
 			sheet.insert_row(row, 2)
 
-	def get_vouchers(self, tx):
+	def get_voucher_list(self, tx):
 		voucher_list = []
 		table = self.get_dynamodb_table()
 		response = table.query(
@@ -1116,7 +1131,6 @@ class PayPal(View):
 		logging.debug("Get Transaction Status", transaction_status)
 
 		if(transaction_status == 'SUCCESS'):
-			print("SUCCESS")
 			#convert response string to dict to extract fields
 			transaction_fields = dict()
 			for field in fields[1:(len(fields)-1)]:
@@ -1134,6 +1148,8 @@ class PayPal(View):
 			customer_email = transaction_fields['payer_email'].replace('%40', '@')
 			amt = float(transaction_fields['mc_gross'])
 			quantity = transaction_fields['quantity']
+			# discount_percent = self.get_discount_percent(str(membership), float(amt))
+
 			voucher_json = {
 				"name": "test",
 				"type": "subscription",
@@ -1151,13 +1167,11 @@ class PayPal(View):
 				self.post_to_gsheet(tx, voucher_list, customer_email, str(discount_code), str(membership))
 				self.post_to_dynamodb(tx, voucher_list, customer_email, str(discount_code), str(membership))
 				self.send_email(name, customer_email, voucher_list, discount_code)
-				request.session['voucher_list'] = voucher_list
 				return render(request, 'pages/paypal.html', {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
 			else:
-				voucher_list = self.get_vouchers(tx)
+				voucher_list = self.get_voucher_list(tx)
 				return render(request, 'pages/paypal.html', {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
 		else:
-			print("NOT SUCCCESS")
 			return render(request, 'pages/paypal.html', {"error_message": "Your payment did not go through. Please try again"})
 
 class Dashboard(View):
