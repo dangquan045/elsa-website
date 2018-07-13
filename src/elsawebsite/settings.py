@@ -9,7 +9,6 @@ https://docs.djangoproject.com/en/1.9/topics/settings/
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/1.9/ref/settings/
 """
-
 import os
 from .email_conf import *
 
@@ -34,6 +33,12 @@ SECRET_KEY = "()apl+4ns#rl(2jj88aozwaqi701-fz4y2s6$lqfyjvouk6t48"
 # SECURITY WARNING: don"t run with debug turned on in production!
 DEBUG = os.environ.get("ELSA_STAGE", "development") == "development"
 
+#AWS DYNAMODB
+AWS_ACCESS_KEY_ID='AKIAIRCOR7352C2BLAYA'
+AWS_SECRET_ACCESS_KEY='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'
+REGION_NAME = "us-east-1" if DEBUG else "us-east-2"
+TABLE_NAME = "ghost-paypal-transactions" if DEBUG else "paypal-transactions"
+
 ALLOWED_HOSTS = []
 # GOOGLE RECAPTCHA KEYS
 GOOGLE_RECAPTCHA_SITE_KEY = "YOUR-PUBLIC-KEY"
@@ -45,6 +50,7 @@ STAGING_VOUCHER_URL = STAGING_URL + "/voucher/"
 STAGING_PASSWORD_RESET_URL = STAGING_URL + "/api/v1/password/reset?e="
 STAGING_SIGNUP_URL = STAGING_URL + "/api/v1/account"
 STAGING_DOWNLOAD_DATA_URL = STAGING_URL + "/api/v1/account/user-data?deliver_to="
+
 # USER PRODUCTION URL
 PRODUCTION_URL = "https://pool.elsanow.io/user"
 LOGIN_URL = PRODUCTION_URL + "/api/v1/account/login"
@@ -54,6 +60,10 @@ SIGNUP_URL = PRODUCTION_URL + "/api/v1/account"
 DELETE_URL = PRODUCTION_URL + "/api/v1/account"
 PASSWORD_RESET_URL = PRODUCTION_URL + "/api/v1/password/reset?e="
 DOWNLOAD_DATA_URL = PRODUCTION_URL + "/api/v1/account/user-data?deliver_to="
+
+# VOUCHER PRODUCTION URL
+VOUCHER_LOGIN_URL = "https://us-oregon-cron.elsanow.co/api/v1/account/login"
+VOUCHER_CREATION_URL = "https://us-oregon-cron.elsanow.co/admin/create/voucher"
 
 #x access tokens
 PRODUCTION_TOKEN = "Izz0SadYv1XeCstGZycwq33G"

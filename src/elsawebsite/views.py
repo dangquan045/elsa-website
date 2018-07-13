@@ -1,13 +1,25 @@
-import os
+import boto3
+import botocore
+import datetime
 import json
-import requests
-import mistune
 import logging
+import gspread
+import math
+import mistune
+import os
+import requests
+import sys
+
+from boto3.dynamodb.conditions import Key, Attr
+from oauth2client.service_account import ServiceAccountCredentials
 
 from django.conf import settings
 from django.contrib.gis.geoip2 import GeoIP2
+from django.core.mail import EmailMultiAlternatives
 from django.core.mail import send_mail
 from django.shortcuts import render
+from django.template.loader import get_template
+from django.template import Context
 from django.views.generic import TemplateView
 from django.views import View
 
@@ -976,8 +988,6 @@ class GoogleVerify(View):
 		return render(request, 'pages/googlec54ae7914c848522.html')
 
 #END STATIC PAGES
-
-
 class Payment(View):
 	def get(self, request):
 		name = request.GET.get('name');
@@ -992,22 +1002,182 @@ class Payment(View):
 		return render(request, 'pages/telemarketing.html', {'name': name, 'email': email, 'paypal_ID' : paypal_ID, 'price': price})
 
 class PayPal(View):
-	#stopped at testing requests.post 11/30/2017 2:00AM
-	#currently not getting the right response from PayPal
+
+	def get_discount_percent(self, membership, amt):
+		if(membership == 'lifetime_membership'):
+			return math.floor((1 - (amt / 400))*100)
+		elif(membership == 'three_months_credit'):
+			return math.floor((1 - (amt / 9))*100)
+		elif(membership == 'six_months_credit'):
+			return math.floor((1 - (amt / 18))*100)
+		elif(membership == 'one_year_credit'):
+			return math.floor((1 - (amt / 30))*100)
+
+	def check_voucher_created(self, tx):
+		table = self.get_dynamodb_table()
+		response = table.query(
+			KeyConditionExpression=Key('Transaction_ID').eq(tx)
+		)
+		if response['Count'] == 0:
+			return False
+		return True
+
+	def get_dynamodb_table(self):
+		dynamodb = boto3.resource(
+			'dynamodb',
+			aws_access_key_id=settings.AWS_ACCESS_KEY_ID,
+			aws_secret_access_key=settings.AWS_SECRET_ACCESS_KEY,
+			region_name=settings.REGION_NAME
+		)
+		return dynamodb.Table(settings.TABLE_NAME)
+
+	def get_session_token(self):
+		LOGIN_URL = settings.VOUCHER_LOGIN_URL
+		TOKEN = settings.PRODUCTION_TOKEN
+		headers = {"x-access-token": TOKEN}
+		body = {"email":"voucher@elsanow.io","password":"vienvien2elsa"}
+		response = requests.post(LOGIN_URL, headers=headers, json=body, verify=False)
+		logging.debug("Body: ", body)
+		logging.debug("Headers: ", headers)
+		logging.debug("Response: ", response.status_code)
+		if response.status_code == 200:
+			session_token = json.loads(response.text)['session']
+			return session_token
+
+	def get_voucher(self, session_token, voucher_json):
+		VOUCHER_URL = settings.VOUCHER_CREATION_URL
+		TOKEN = settings.PRODUCTION_TOKEN
+		headers = {"x-access-token": TOKEN, "x-session-token": session_token}
+		body = voucher_json
+		print ("headers", headers)
+		try:
+			response = requests.post(VOUCHER_URL, headers=headers, json=body, verify=False)
+			obj = json.loads(response.text)
+			return obj["vouchers"]
+		except:
+			raise Exception('[500] Internal Server Error. Please contact support@elsanow.io')
+
+	def send_email(self, name, to_email, voucher_list, discount_code):
+		plaintext = get_template('emails/voucher-en.txt')
+		htmly     = get_template('emails/voucher-en.html')
+		d = Context({ 'name': name, 'voucher_list': voucher_list, 'discount_code':discount_code })
+
+		subject, from_email = 'Test Automate Voucher', settings.EMAIL_HOST_USER
+		to_list = ['vien@elsanow.io', to_email]
+		text_content = plaintext.render(d)
+		html_content = htmly.render(d)
+		msg = EmailMultiAlternatives(subject, text_content, from_email, to_list)
+		msg.attach_alternative(html_content, "text/html")
+		msg.send()
+
+	def post_to_dynamodb(self, tx, discount_percent, voucher_list, customer_email, discount_code, membership):
+		table = self.get_dynamodb_table()
+		now = datetime.datetime.now()
+		formatted_date = now.strftime("%Y-%m-%d %H:%M")
+
+		for voucher in voucher_list:
+			table.put_item(
+				Item={
+					'Transaction_ID' : tx,
+					'membership_type': membership,
+					'discount_code': discount_code,
+					'voucher': voucher,
+					'discount_percent': str(discount_percent),
+					'customer_email': customer_email,
+					'date': formatted_date
+				}
+			)
+
+	def post_to_gsheet(self, tx, discount_percent, voucher_list, customer_email, discount_code, membership):
+		DIRNAME = os.path.dirname(__file__)
+		scope = ['https://spreadsheets.google.com/feeds','https://www.googleapis.com/auth/drive']
+		creds = ServiceAccountCredentials.from_json_keyfile_name(os.path.join(DIRNAME, 'client_secret.json'), scope)
+		client = gspread.authorize(creds)
+		now = datetime.datetime.now()
+		formatted_date = now.strftime("%Y-%m-%d %H:%M")
+
+		sheet = client.open('Automated Voucher Record').sheet1
+		for voucher in voucher_list:
+			row = [tx, membership, discount_percent, discount_code, voucher, customer_email, formatted_date]
+			sheet.insert_row(row, 2)
+
+	def get_voucher_list(self, tx):
+		voucher_list = []
+		table = self.get_dynamodb_table()
+		response = table.query(
+			KeyConditionExpression=Key('Transaction_ID').eq(tx)
+		)
+		for i in range (0, response['Count']):
+			voucher_list.append(response['Items'][0]['voucher'])
+		# print("response", response)
+		# print("response[items]", response['Items'][0]['voucher'])
+		return voucher_list
+
 	def get(self, request):
-		# # tx = request.GET.get('tx')
-		# # sandbox_identity_token = "9EIjBZnORya3g0LVoPUqMgg4SBf-NRb2B2we61HnrVDprAKWCbCeRku4Goa"
-		# # cmd = "_notify-synch"
-		# # url = "https://www.sandbox.paypal.com/cgi-bin/webscr"
-		# # body = {"cmd": cmd, "tx": tx, "at": sandbox_identity_token}
-		# # response = requests.post(url, body)
-		# # response_dict = response.text.split('\n')
-		# print("response", response.text)
-		# print("response_dict[0]", response_dict[0])
-		# print("response: ", response.message)
-		# print("response[option_selection]", json.loads(response.text)['option_selection'])
-		return render(request, 'pages/paypal.html')
-		# return render(request, 'pages/paypal.html', {"tx": tx, "at": sandbox_identity_token})
+		url = "https://www.sandbox.paypal.com/cgi-bin/webscr"
+		tx = request.GET.get('tx')
+		amt = request.GET.get('amt')
+		discount_code = request.GET.get('item_number')
+		sandbox_identity_token = "4VqUtHzj2Y4EsXXnfy1y2QNfq0zmIjgEU8_kSzHAL24y94CJruPYKSiwJ8q"
+		cmd = "_notify-synch"
+		body = {"cmd": cmd, "tx": tx, "at": sandbox_identity_token}
+		voucher_created = self.check_voucher_created(tx)
+
+		logging.debug("Current Transaction ID", tx)
+
+		# post transaction ID to paypal url to get transaction details
+		paypal_response = requests.post(url, body)
+
+		#split response line by line
+		fields = paypal_response.text.split('\n')
+		logging.debug("paypal_response status code", paypal_response.status_code)
+		transaction_status = fields[0]
+		logging.debug("Get Transaction Status", transaction_status)
+
+		if(transaction_status == 'SUCCESS'):
+			#convert response string to dict to extract fields
+			transaction_fields = dict()
+			for field in fields[1:(len(fields)-1)]:
+				details = field.split('=')
+				# print("details", details)
+				logging.debug("details", details)
+				transaction_fields[details[0]] = details[1]
+			logging.debug("transaction_fields", transaction_fields)
+
+			#extract transaction fields
+			membership = transaction_fields['option_selection1']
+			first_name = transaction_fields['first_name']
+			last_name = transaction_fields['last_name']
+			name = first_name + ' ' + last_name
+			customer_email = transaction_fields['payer_email'].replace('%40', '@')
+			amt = float(transaction_fields['mc_gross'])
+			quantity = transaction_fields['quantity']
+			discount_percent = self.get_discount_percent(str(membership), float(amt))
+
+			voucher_json = {
+				"name": "test",
+				"type": "subscription",
+				"value": str(membership),
+				"quantity": int(quantity),
+				"expire_at": '30180914',
+				"number_of_uses": 1,
+				"allow_multiple": True,
+				"discount": str(discount_percent),
+				"prefix": str(discount_code),
+				"price": float(amt)
+			}
+			if voucher_created == False:
+				session_token = self.get_session_token()
+				voucher_list = self.get_voucher(session_token, voucher_json)
+				self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
+				self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
+				self.send_email(name, customer_email, voucher_list, discount_code)
+				return render(request, 'pages/paypal.html', {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
+			else:
+				voucher_list = self.get_voucher_list(tx)
+				return render(request, 'pages/paypal.html', {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
+		else:
+			return render(request, 'pages/paypal.html', {"error_message": "Your payment did not go through. Please try again"})
 
 class Dashboard(View):
 	def get(self, request):
@@ -1292,7 +1462,7 @@ def resetPassword(request):
 
 def test(request):
 	if request.method == 'GET':
-		return render(request, 'pages/test.html')
+		return render(request, 'pages/test.html', {'paypal_code': 'FGT9QKYDQ3EV6'})
 
 def sitemap(request):
 	if request.method == 'GET':
