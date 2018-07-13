@@ -125,22 +125,12 @@
 					<div class="col-sm-12 text wow fadeInUp">
 						<div class="screen" style="text-align: left !important; margin-top: 100px; box-shadow: 0px 0px 75px rgba(0, 0, 0, .16); padding: 20px; border-radius: 5px;">
 							<div style="margin-bottom: 25px; display: flex; justify-content: space-between;">
-								<img src="{% static '/assets/img/logo_grey_text.png' %}" alt="ELSA" width="25%;">
-								<button class="translate btn" style="height: 100px;">Translate</button>
+								<button class="translate btn">Translate</button>
 							</div>
-
+							<img src="{% static '/assets/img/logo_grey_text.png' %}" alt="ELSA" width="30%;">
 
 							<!---Vietnamese Translation ------------------------------------>
 							<div id="vietnamese">
-								{% if bogo_display %}
-									<div class="banner" style="display: {{bogo_display}}">
-										<h4>MUA TRỌN ĐỜI, TẶNG 1 NĂM MIỄN PHÍ</h4>
-										<h6>MUA 1 NĂM, TẶNG 3 THÁNG MIỄN PHÍ</h6>
-										<p class="offer-valid red">Giới Hạn {{offer_valid}}</p>
-								 </div>
-
-								{% endif %}
-
 								<h3 style="font-family: Source Sans Pro; color: #ff7373 !important" class="attention">MÃ CODE KÍCH HOẠT SẼ ĐƯỢC GỬI TRONG VÒNG <span class="underline bigger-text">24H</span> (KHÔNG TÍNH LỄ VÀ CUỐI TUẦN)</h3>
 								<div id="results-message">
 									<h3>Xin chúc mừng! Bạn đã nhận được Mã giảm giá đặc biệt từ <strong>{{ name }}</strong> để trở thành thành viên của <strong>ELSA PRO </strong>.</h3>
@@ -246,15 +236,7 @@
 									</div> <!--- End result message ------------------------------------>
 							</div>	<!--- End Vietnamese Translation ------------------------------------>
 
-					<div id="english">
-					{% if bogo_display %}
-					<div class="banner" style="display: {{bogo_display}}">
-							<h4>BUY LIFETIME, GET 1 YEAR FREE</h4>
-							<h6>BUY 1 YEAR, GET 3 MONTHS FREE</h6>
-							<p class="offer-valid">OFFER VALID {{offer_valid_en}}</p>
-					 </div>
-
-					{% endif %}
+							<div id="english">
 
 					<h3 style="font-family: Source Sans Pro; color: #ff7373 !important" class="attention">Activation code will be sent within <span class="underline bigger-text">24H</span> (Excludes weekends and holidays)</h3>
 					<h3>Congratulations! You are receiving a special discount from {{ name }} for an <strong>ELSA PRO membership</strong></h3>
