@@ -30,14 +30,18 @@ def _getIP(request):
 	logging.debug("x_forwarded_for", x_forwarded_for)
 	if x_forwarded_for:
 		ip = x_forwarded_for.split(',')[0]
+
 		logging.debug('IP', ip)
 	else:
 		ip = request.META.get('REMOTE_ADDR')
-	response = reader.country(ip)
-	logging.debug('IP', ip)
-	logging.debug("header", response['country_code'])
-	logging.debug("iso_code", response['country_code'])
-	return(response['country_code'])
+	if(ip == '127.0.0.1'):
+		return 'VN'
+	else:
+		response = reader.country(ip)
+		logging.debug('IP', ip)
+		logging.debug("header", response['country_code'])
+		logging.debug("iso_code", response['country_code'])
+		return(response['country_code'])
 
 ###################### DISCOUNT CAMPAIGNS ######################################
 class AppSpecialEN(View):
@@ -1057,12 +1061,16 @@ class PayPal(View):
 		except:
 			raise Exception('[500] Internal Server Error. Please contact support@elsanow.io')
 
-	def send_email(self, name, to_email, voucher_list, discount_code):
-		plaintext = get_template('emails/voucher-en.txt')
-		htmly     = get_template('emails/voucher-en.html')
-		d = Context({ 'name': name, 'voucher_list': voucher_list, 'discount_code':discount_code })
+	def send_email(self, name, to_email, voucher_list, discount_code, country):
+		if(country == 'VN'):
+			plaintext = get_template('emails/voucher-vn.txt')
+			htmly = get_template('pages/paypal-vn.html')
+		else:
+			plaintext = get_template('emails/voucher-en.txt')
+			htmly = get_template('pages/paypal.html')
 
-		subject, from_email = 'Test Automate Voucher', settings.EMAIL_HOST_USER
+		d = Context({ 'name': name, 'voucher_list': voucher_list, 'discount_code':discount_code })
+		subject, from_email = 'Welcome to ELSA Pro', settings.EMAIL_HOST_USER
 		to_list = ['vien@elsanow.io', to_email]
 		text_content = plaintext.render(d)
 		html_content = htmly.render(d)
@@ -1107,13 +1115,20 @@ class PayPal(View):
 		response = table.query(
 			KeyConditionExpression=Key('Transaction_ID').eq(tx)
 		)
+		logging.debug("Dynamo DB Query response", response)
 		for i in range (0, response['Count']):
 			voucher_list.append(response['Items'][0]['voucher'])
-		# print("response", response)
-		# print("response[items]", response['Items'][0]['voucher'])
+
 		return voucher_list
 
 	def get(self, request):
+		country = _getIP(request)
+		if(country == 'VN'):
+			page_template = 'pages/paypal-vn.html'
+		else:
+			page_template = 'pages/paypal.html'
+		logging.debug("country code / page template used: ", country, page_template)
+		print("country code / page template used: ", country, page_template)
 		url = "https://www.sandbox.paypal.com/cgi-bin/webscr"
 		tx = request.GET.get('tx')
 		amt = request.GET.get('amt')
@@ -1122,7 +1137,7 @@ class PayPal(View):
 		cmd = "_notify-synch"
 		body = {"cmd": cmd, "tx": tx, "at": sandbox_identity_token}
 		voucher_created = self.check_voucher_created(tx)
-
+		logging.debug("Voucher Created?", voucher_created)
 		logging.debug("Current Transaction ID", tx)
 
 		# post transaction ID to paypal url to get transaction details
@@ -1139,7 +1154,6 @@ class PayPal(View):
 			transaction_fields = dict()
 			for field in fields[1:(len(fields)-1)]:
 				details = field.split('=')
-				# print("details", details)
 				logging.debug("details", details)
 				transaction_fields[details[0]] = details[1]
 			logging.debug("transaction_fields", transaction_fields)
@@ -1171,13 +1185,13 @@ class PayPal(View):
 				voucher_list = self.get_voucher(session_token, voucher_json)
 				self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
 				self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
-				self.send_email(name, customer_email, voucher_list, discount_code)
-				return render(request, 'pages/paypal.html', {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
+				self.send_email(name, customer_email, voucher_list, discount_code, country)
+				return render(request, page_template, {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
 			else:
 				voucher_list = self.get_voucher_list(tx)
-				return render(request, 'pages/paypal.html', {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
+				return render(request, page_template, {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
 		else:
-			return render(request, 'pages/paypal.html', {"error_message": "Your payment did not go through. Please try again"})
+			return render(request, page_template, {"error_message": "Your payment did not go through. Please try again"})
 
 class Dashboard(View):
 	def get(self, request):
