@@ -36,7 +36,7 @@ DEBUG = os.environ.get("ELSA_STAGE", "development") == "development"
 #AWS DYNAMODB
 AWS_ACCESS_KEY_ID='AKIAIRCOR7352C2BLAYA'
 AWS_SECRET_ACCESS_KEY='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'
-REGION_NAME = "us-east-1" if DEBUG else "us-east-2"
+REGION_NAME = "us-east-1" if DEBUG else "us-west-2"
 TABLE_NAME = "ghost-paypal-transactions" if DEBUG else "paypal-transactions"
 
 ALLOWED_HOSTS = []
