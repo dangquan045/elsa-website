@@ -932,7 +932,7 @@ class ElsaVN20OFF(View):
 		'price': '553.000',
 		})
 
-class ElsaVN3MONTHFREE(View):
+class ElsaVN3MFREE(View):
 	def get(self, request):
 		# return render(request, 'pages/vn-index.html')
 		return render(request, 'vn/index-special.html', {
