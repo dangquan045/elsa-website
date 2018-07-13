@@ -1067,7 +1067,7 @@ class PayPal(View):
 		msg.attach_alternative(html_content, "text/html")
 		msg.send()
 
-	def post_to_dynamodb(self, tx, voucher_list, customer_email, discount_code, membership):
+	def post_to_dynamodb(self, tx, discount_percent, voucher_list, customer_email, discount_code, membership):
 		table = self.get_dynamodb_table()
 		now = datetime.datetime.now()
 		formatted_date = now.strftime("%Y-%m-%d %H:%M")
@@ -1079,12 +1079,13 @@ class PayPal(View):
 					'membership_type': membership,
 					'discount_code': discount_code,
 					'voucher': voucher,
+					'discount_percent': str(discount_percent),
 					'customer_email': customer_email,
 					'date': formatted_date
 				}
 			)
 
-	def post_to_gsheet(self, tx, voucher_list, customer_email, discount_code, membership):
+	def post_to_gsheet(self, tx, discount_percent, voucher_list, customer_email, discount_code, membership):
 		DIRNAME = os.path.dirname(__file__)
 		scope = ['https://spreadsheets.google.com/feeds','https://www.googleapis.com/auth/drive']
 		creds = ServiceAccountCredentials.from_json_keyfile_name(os.path.join(DIRNAME, 'client_secret.json'), scope)
@@ -1094,7 +1095,7 @@ class PayPal(View):
 
 		sheet = client.open('Automated Voucher Record').sheet1
 		for voucher in voucher_list:
-			row = [tx, membership, discount_code, voucher, customer_email, formatted_date]
+			row = [tx, membership, discount_percent, discount_code, voucher, customer_email, formatted_date]
 			sheet.insert_row(row, 2)
 
 	def get_voucher_list(self, tx):
@@ -1148,7 +1149,7 @@ class PayPal(View):
 			customer_email = transaction_fields['payer_email'].replace('%40', '@')
 			amt = float(transaction_fields['mc_gross'])
 			quantity = transaction_fields['quantity']
-			# discount_percent = self.get_discount_percent(str(membership), float(amt))
+			discount_percent = self.get_discount_percent(str(membership), float(amt))
 
 			voucher_json = {
 				"name": "test",
@@ -1158,14 +1159,15 @@ class PayPal(View):
 				"expire_at": '30180914',
 				"number_of_uses": 1,
 				"allow_multiple": True,
+				"discount": str(discount_percent),
 				"prefix": str(discount_code),
 				"price": float(amt)
 			}
 			if voucher_created == False:
 				session_token = self.get_session_token()
 				voucher_list = self.get_voucher(session_token, voucher_json)
-				self.post_to_gsheet(tx, voucher_list, customer_email, str(discount_code), str(membership))
-				self.post_to_dynamodb(tx, voucher_list, customer_email, str(discount_code), str(membership))
+				self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
+				self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
 				self.send_email(name, customer_email, voucher_list, discount_code)
 				return render(request, 'pages/paypal.html', {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
 			else:
