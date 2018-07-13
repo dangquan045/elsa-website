@@ -798,8 +798,8 @@ class BetterYou(View):
 		"name": "BETTERYOU",
 		"bogo_display": "block !important",
 		"discount_code": "BETTERYOU",
-		"offer_valid" : "12/07 - 19/07",
-		"offer_valid_en": "07/12 - 07/19",
+		"offer_valid" : "14/07 - 23/07",
+		"offer_valid_en": "07/14 - 07/23",
 		"paypal_ID": "E8Z823NYCKX46"
 		})
 
