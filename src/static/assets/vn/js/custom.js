@@ -316,7 +316,8 @@
 						email: true,
 					},
 					phone:{
-						required: true
+						required: true,
+						minlength: 8,
 						}
 					},
 					messages:{

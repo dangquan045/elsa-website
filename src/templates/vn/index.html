@@ -1511,8 +1511,12 @@
 		let body = new FormData(form);
 		let email = document.getElementById('email').value;
 		let phone = document.getElementById('phone').value;
-		if (!email.match(/@/g) || phone == "") {
-			alert("Xin bạn xem lại email và số phone");
+		if (!email.match(/@/g)) {
+			alert("Xin bạn xem lại email");
+		} else if(phone == "") {
+			alert("Xin bạn xem lại số phone")
+		} else if(phone.length < 8) {
+			alert("Số điện thoại của bạn không tồn tại")
 		} else {
 				e.preventDefault()
 				$("#submit-form").css("background", "grey");
