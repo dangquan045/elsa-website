@@ -933,6 +933,7 @@ class ElsaVN20OFF(View):
 		'lifetime_display': 'none !important',
 		'twentyoff_display': 'block !important',
 		'three_month_free_display': 'none !important',
+		'twenty_off': 'on',
 		'price': '553.000',
 		})
 
@@ -944,6 +945,7 @@ class ElsaVN3MFREE(View):
 		'lifetime_display': 'none !important',
 		'twentyoff_display': 'none !important',
 		'three_month_free_display': 'block !important',
+		'free_3M': 'on',
 		'price': '691.000'
 		})
 

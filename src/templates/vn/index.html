@@ -235,7 +235,7 @@
 											<strike style="color: grey !important; font-size: 75%;">9.129.200 VND</strike> 1.825.000 VND
 										{% elif twentyoff_display %}
 											<span style="display: {{twentyoff_display}}">GIẢM 20% GÓI 1 NĂM</span>
-										{% elif three_mont_free_display %}
+										{% elif three_month_free_display %}
 											<span style="display: {{three_month_free_display}}">TẶNG THÊM 3 THÁNG <br>SỬ DỤNG ELSA PRO</span>
 										{% endif %}
 
@@ -275,6 +275,13 @@
 
 												<div class="col-lg-12">
 													<input type="number" id="phone" name="phone" class="required form-control" placeholder="Số điện thoại"/>
+													{% if lifetime_display %}
+														<input type="hidden" name="discount" value="lifetime_80_off">
+													{% elif twentyoff_display %}
+														<input type="hidden" name="discount" value="1y-20-off">
+													{% elif three_month_free_display %}
+														<input type="hidden" name="discount" value="1y-3m-free">
+													{% endif %}
 												</div>
 
 												<div class="clear-fix"></div>

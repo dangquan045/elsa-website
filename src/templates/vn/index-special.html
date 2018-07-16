@@ -1170,6 +1170,12 @@
 											<div class="col-lg-12">
 												<input type="email" id="email" name="email" class="form-control" placeholder="Email"/>
 												<input type="hidden" id="date" name="date">
+												{% if twenty_off %}
+													<input type="hidden" id="discount" name="discount" value="1y-20-off">
+												{% elif free_3M %}
+													<input type="hidden" id="discount" name="discount" value="1y-3m-free">
+												{% endif %}
+
 
 											</div>
 
@@ -1512,7 +1518,7 @@
 			alert("Xin bạn xem lại số phone")
 		} else if(phone.length < 8) {
 			alert("Số điện thoại của bạn không tồn tại")
-		} else {	
+		} else {
 				e.preventDefault()
 				$("#submit-form").css("background", "grey");
 				$("#submit-form").text("LOADING");
