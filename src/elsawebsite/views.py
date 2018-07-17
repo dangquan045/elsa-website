@@ -926,7 +926,7 @@ class ElsaVN20OFF(View):
 	def get(self, request):
 		# return render(request, 'pages/vn-index.html')
 		return render(request, 'vn/index-special.html', {
-		'paypal_ID': 'A7QFH38CRPLYQ',
+		'paypal_ID': 'KW5CUZ7LWZ6L6',
 		'lifetime_display': 'none !important',
 		'twentyoff_display': 'block !important',
 		'three_month_free_display': 'none !important',
@@ -938,7 +938,7 @@ class ElsaVN3MFREE(View):
 	def get(self, request):
 		# return render(request, 'pages/vn-index.html')
 		return render(request, 'vn/index-special.html', {
-		'paypal_ID': 'VGH6KLB79N4ZG',
+		'paypal_ID': 'PAGZU9XJA6HKY',
 		'lifetime_display': 'none !important',
 		'twentyoff_display': 'none !important',
 		'three_month_free_display': 'block !important',
@@ -1129,7 +1129,7 @@ class PayPal(View):
 		url = "https://www.paypal.com/cgi-bin/webscr"
 		tx = request.GET.get('tx')
 		amt = request.GET.get('amt')
-		# discount_code = request.GET.get('item_number')
+		discount_code = request.GET.get('item_number')
 		sandbox_identity_token = "4VqUtHzj2Y4EsXXnfy1y2QNfq0zmIjgEU8_kSzHAL24y94CJruPYKSiwJ8q"
 		identity_token = "nTrjlVA_ckSKqLWSpmbovM41zikLUhjzglf4m1naet9GAwauc8HNsTKCEeC"
 		cmd = "_notify-synch"
@@ -1156,7 +1156,7 @@ class PayPal(View):
 				logging.debug("details", details)
 				transaction_fields[details[0]] = details[1]
 			logging.debug("transaction_fields", transaction_fields)
-
+			print("transaction_fields", transaction_fields)
 
 			#extract transaction fields
 			membership = transaction_fields['option_selection1'] #only works with buy now button, not with shopping cart
