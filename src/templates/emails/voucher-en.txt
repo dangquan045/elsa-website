@@ -31,3 +31,5 @@ Once again, thanks for becoming a VIP member of ELSA. Should you have any questi
 
 Best,
 ELSA
+
+Note: A copy of the code and the instruction has also been sent to your email at {{customer_email}}

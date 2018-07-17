@@ -32,3 +32,5 @@ Một lần nữa chân thành cảm ơn bạn đã trở thành thành viên VI
 
 Chân thành cảm ơn.
 ELSA.
+
+Lưu ý: Bản sao mã và hướng dẫn cũng đã được gửi đến email của bạn tại {{customer_email}}
