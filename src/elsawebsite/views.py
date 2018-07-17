@@ -1066,7 +1066,7 @@ class PayPal(View):
 			plaintext = get_template('emails/voucher-en.txt')
 			htmly = get_template('pages/paypal.html')
 
-		d = Context({ 'name': name, 'voucher_list': voucher_list, 'discount_code':discount_code })
+		d = Context({ 'name': name, 'voucher_list': voucher_list, 'discount_code':discount_code, 'customer_email': to_email})
 		subject, from_email = 'Welcome to ELSA Pro', settings.EMAIL_HOST_USER
 		to_list = ['vien@elsanow.io', to_email]
 		text_content = plaintext.render(d)
