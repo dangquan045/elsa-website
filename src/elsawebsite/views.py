@@ -1186,7 +1186,6 @@ class BogoSpecial(View):
 			quantity = transaction_fields['quantity']
 			discount_percent = self.get_discount_percent(str(membership), float(amt))
 			voucher_json_1 = self.get_voucher_json(membership, quantity, discount_percent, discount_code, amt)
-			 'one_year_credit')
 			if ( str(membership) == 'lifetime_membership' or str(membership) == 'one_year_credit'):
 				logging.debug("membership lifetime or one year", membership)
 				if(str(membership) == 'lifetime_membership'):
