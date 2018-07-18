@@ -1132,7 +1132,7 @@ class BogoSpecial(View):
 			"number_of_uses": 1,
 			"allow_multiple": True,
 			"discount": str(discount_percent),
-			"prefix": str(discount_code),
+			"prefix": str(discount_code).replace(" ", "_"),
 			"price": float(amt)
 		}
 		return voucher_json
@@ -1401,7 +1401,7 @@ class PayPal(View):
 				"number_of_uses": 1,
 				"allow_multiple": True,
 				"discount": str(discount_percent),
-				"prefix": str(discount_code),
+				"prefix": str(discount_code).replace(" ", "_"),
 				"price": float(amt)
 			}
 			if voucher_created == False:
