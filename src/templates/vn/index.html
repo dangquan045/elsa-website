@@ -303,6 +303,7 @@
 									</form>
 									<input type="hidden" id="paypal_ID" name="paypal_ID" value="{{paypal_ID}}">
 									<input type="hidden" id="price" name="price" value="{{price}}">
+									<input type="hidden" id="membership" name="membership" value="{{membership}}">
 								 </div>
 							 </div>
 						 </div>	   <!-- END CONTACT FORM -->
@@ -1513,6 +1514,7 @@
 		const form = document.forms['contact_form']
 
 		let paypal_ID = document.getElementById('paypal_ID').value;
+		let membership = document.getElementById('membership').value;
 		let price = document.getElementById('price').value;
 		form.addEventListener('submit', e => {
 		let body = new FormData(form);
@@ -1531,7 +1533,7 @@
 				$("#submit-form").attr("disabled", "disabled")
 				fetch(scriptURL, { method: 'POST', body: body})
 				.then(response =>
-					window.location = "/payment?email=" + email + "&name=" + name +"&paypal_ID=" + paypal_ID + "&price=" + price
+					window.location = "/payment?email=" + email + "&name=" + name +"&paypal_ID=" + paypal_ID + "&price=" + price + "&membership=" + membership
 				)
 				.catch(error => console.error('Error!', error.message))
 		}
