@@ -30,18 +30,15 @@ def _getIP(request):
 	logging.debug("x_forwarded_for", x_forwarded_for)
 	if x_forwarded_for:
 		ip = x_forwarded_for.split(',')[0]
-
-		logging.debug('IP', ip)
+		logging.debug('X_FORWARDED_FOR', ip)
 	else:
 		ip = request.META.get('REMOTE_ADDR')
-	if(ip == '127.0.0.1'):
-		return 'VN'
-	else:
-		response = reader.country(ip)
-		logging.debug('IP', ip)
-		logging.debug("header", response['country_code'])
-		logging.debug("iso_code", response['country_code'])
-		return(response['country_code'])
+		logging.debug("REMOTE_ADDR", ip)
+	response = reader.country(ip)
+	logging.debug('IP', ip)
+	logging.debug("header", response['country_code'])
+	logging.debug("iso_code", response['country_code'])
+	return(response['country_code'])
 
 ###################### DISCOUNT CAMPAIGNS ######################################
 class AppSpecialEN(View):
@@ -449,7 +446,7 @@ class WelcomeSpecialEN(View):
 		# 'campaign_img': 'none !important'
 		})
 
-###################### END DISCOUNT CAMPAIGNS ######################################
+###################### END DISCOUNT CAMPAIGNS ############g##########################
 
 
 # JOBS PAGES
