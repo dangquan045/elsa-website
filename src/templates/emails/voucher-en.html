@@ -1,33 +1,77 @@
-<p>Dear <strong> {{name}} </strong>,</p>
-<p>Thanks a lot for your subscription to ELSA Pro membership from {{discount_code}}</p>
-<p><strong>Below is your activation code to unlock your access:</strong></p>
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+	<meta charset="UTF-8">
+	<meta name="description" content="ELSA is a mobile application that functions as a personal coach to help English learners around the world	speak English more correctly and confidently">
+	<meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile">
+	<meta name="author" content="ELSA Corporation">
 
-	{% for voucher in voucher_list %}
-		<h3 style="color: green;text-align: center !importantt;"><strong>{{voucher}}</strong></h3>
-	{%endfor%}
-
-<p><small><em><strong>WARNING:</strong> One code can be redeemed once - in <strong>one account only</strong>. You can use that Pro account to login any devices you have (Android phone/iPhone/iPad). ELSA will NOT provide new code in case you forget your account.. (Emergency? Contact: <a href="mailto:support@elsanow.io">support@elsanow.io</a>)</small></em></p>
-
-<p><strong style="font-size: 125%;">To redeem the code:</strong> <br>
-1. <strong>On Android</strong> - redeem directly inside the app <br>
-- Go to your Profile screen --> Edit Profile => Get ELSA PRO --> "Have a Promo code" => Click and redeem code <br>
-- Log out and log in again to the app and your code should be activated <br>
-</p>
-
-<p>
-2. <strong>On iOS</strong> - redeem on  this website: <a href="www.elsanow.io/redeem">www.elsanow.io/redeem</a><br>
-- Please log in to the Elsa account on this website. Or if you don't have an Elsa account yet you can create an account directly here too <br>
-- Please put in the code to redeem <br>
-- After that you can open the app / log out and log in to the app --> your code should be activated <br>
-</p>
-<p>For more instructions on how to redeem a code, follow this <a href="http://bit.ly/2mz8v8Y">link</a></p>
-
-<p><em>Please note that if you are currently on subscription membership (in-app purchase via Google/iTune), please wait till your membership expire, remember to cancel your automatic subscription (<a href="https://goo.gl/o4abJE">https://goo.gl/o4abJE</a>) , and then apply the voucher.</em></p>
-
-<p>Once again, thanks for becoming a VIP member of ELSA. Should you have any question or need additional support, don’t hesitate to contact us via <a href="mailto:support@elsanow.io">support@elsanow.io</a>. Please do not reply to this email. <br></p>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Welcome to ELSA PRO</title>
+	<!-- CSS -->
+	<link href="https://fonts.googleapis.com/css?family=Quicksand:300, 400, 700|Source+Sans+Pro|Nunito|Nunito+Sans" rel="stylesheet">
+	<!-- Compiled and minified CSS -->
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0-rc.2/css/materialize.min.css">
 
 
-<p>
-Best, <br>
-ELSA
-</p>
+	</head>
+		<body class="container" style="font-family: Source Sans Pro !important;">
+		<div class="card" style="padding: 20px; margin-top: 20px;">
+			<img src="https://www.elsaspeak.com/assets/img/logo_grey_text.png" width="20%" alt="elsa logo">
+
+				<p>Dear <strong>{{name}}</strong>, </p>
+
+				<p>Thank you for your payment. Your transaction has been completed, and a receipt for your purchase has been emailed to you. You may log into your account at <a href="www.paypal.com">www.paypal.com</a> to view details of this transaction.</p>
+
+				<p>Thanks a lot for your subscription to ELSA Pro membership from <span style="color: #efbe04">{{discount_code}}</span></p>
+
+				<p>Below is your activation code to unlock your access:</p>
+				<div class="container">
+						<ol>
+							<li><h5 style="text-align: center;"><strong style="color: green;">{{voucher}}</strong></h5></li>
+						</ol>
+				</div>
+
+				<p><small><em><strong>WARNING:</strong> One code can be redeemed once - in one account only. You can use that Pro account to login any devices you have (Android phone/iPhone/iPad). ELSA will NOT provide new code in case you forget your account.. (Emergency? Contact: <a href="mailto:support@elsanow.io">support@elsanow.io</a>)</small></em></p>
+
+				<p>To redeem the code:</p>
+				<p>
+				1. On Android -  redeem directly inside the app <br>
+				- Go to your Profile screen --> Edit Profile => Get ELSA PRO --> "Have a Promo code" => Click and redeem code <br>
+				- Log out and log in again to the app and your code should be activated <br>
+				</p>
+
+				<p>
+				2. On iOS, redeem on  this website: <a href="https://www.elsanow.io/redeem">www.elsanow.io/redeem</a><br>
+				- Please log in to the Elsa account on this website. Or if you don't have an Elsa account yet you can create an account directly here too <br>
+				- Please put in the code to redeem <br>
+				- After that you can open the app / log out and log in to the app --> your code should be activated <br>
+				</p>
+
+				<p>For more instructions on how to redeem a code, follow this <a href="http://bit.ly/2mz8v8Y">link</a></p>
+
+				<p>Please note that if you are currently on subscription membership (in-app purchase via Google/iTune), please wait till your membership expire, remember to cancel your automatic subscription (<a href="https://goo.gl/o4abJE">https://goo.gl/o4abJE</a>) , and then apply the voucher.</p>
+
+				<p>Once again, thanks for becoming a VIP member of ELSA. Should you have any question or need additional support, don’t hesitate to contact us via <a href="mailto:support@elsanow.io">support@elsanow.io</a>. Please do not reply to this email.</p>
+
+
+				<p>
+				Best, <br>
+				ELSA
+				</p>
+
+				<p><em>Note: A copy of the code and the instruction has also been sent to your email at {{customer_email}}</em></p>
+				<h3></h3>
+			{% endif %}
+
+
+		</div>
+
+		<!-- Compiled and minified JavaScript -->
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0-rc.2/js/materialize.min.js"></script>
+
+	</body>
+
+</html>

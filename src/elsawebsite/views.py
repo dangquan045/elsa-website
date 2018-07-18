@@ -1065,10 +1065,10 @@ class BogoSpecial(View):
 	def send_email(self, name, to_email, voucher_list, discount_code, country):
 		if(country == 'VN'):
 			plaintext = get_template('emails/voucher-vn.txt')
-			htmly = get_template('pages/paypal-vn.html')
+			htmly = get_template('pages/voucher-vn.html')
 		else:
 			plaintext = get_template('emails/voucher-en.txt')
-			htmly = get_template('pages/paypal.html')
+			htmly = get_template('pages/voucher-en.html')
 
 		d = Context({ 'name': name, 'voucher_list': voucher_list, 'discount_code':discount_code, 'customer_email': to_email})
 		subject, from_email = 'Welcome to ELSA Pro', settings.EMAIL_HOST_USER
@@ -1700,7 +1700,7 @@ def resetPassword(request):
 
 def test(request):
 	if request.method == 'GET':
-		return render(request, 'pages/danHauer_template.html', {
+		return render(request, 'pages/test.html', {
 		# 'paypal_code': 'FGT9QKYDQ3EV6'
 		# "paypal_code": "V976EFZPBVD7N"
 		# "paypal_code": "FGT9QKYDQ3EV6"
