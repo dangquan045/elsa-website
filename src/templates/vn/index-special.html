@@ -1152,46 +1152,96 @@
 
 									 </div>
 								 </div>	 <!-- END SECTION TITLE -->
-							 <div class="form-holder">
-								<form class="nobottommargin contact-form" name="contact_form" id="contact_form" >
-											<div class="col-lg-12">
+<div class="form-holder">
+	<META HTTP-EQUIV ='content-type' CONTENT='text/html;charset=UTF-8'>
+	<form action='https://crm.zoho.com/crm/WebToContactForm' class="nobottommargin contact-form" name=WebToContacts3360854000000174001 method='POST' onSubmit='javascript:document.charset="UTF-8"; return checkMandatory()' accept-charset='UTF-8'>
 
-												<input type="text" id="name" name="name" class="form-control required" placeholder="Họ và tên"/>
-											</div>
+		 <!-- Do not remove this code. -->
+		<input type='text' style='display:none;' name='xnQsjsdp' value='bd517c6d196e9d044437dfc431c0d3d4fdb1e0e9f2ccab3a703772a6cab81de8'/>
+		<input type='hidden' name='zc_gad' id='zc_gad' value=''/>
+		<input type='text' style='display:none;' name='xmIwtLD' value='b64b3f8949106684444eb534cb45cf751b2f0af9ac27ca780e654aa08c872a4b'/>
+		<input type='text' style='display:none;'  name='actionType' value='Q29udGFjdHM='/>
 
-											<div class="clear-fix"></div>
+		<input type='text' style='display:none;' name='returnURL' id="return_url" value='https://www.elsaspeak.com/payment' />
+		 <!-- Do not remove this code. -->
 
-											<div class="col-lg-12">
-												<input type="number" id="phone" name="phone" class="required form-control" placeholder="Số điện thoại"/>
-											</div>
+		<div class="col-lg-12">
+			<input class="form-control" type='text' maxlength='40' name='First Name' placeholder="Tên"/>
+		</div>
 
-											<div class="clear-fix"></div>
+		<div class="col-lg-12">
+			<input class="form-control" type='text' maxlength='80' name='Last Name' placeholder="Họ" />
+		</div>
 
-											<div class="col-lg-12">
-												<input type="email" id="email" name="email" class="form-control" placeholder="Email"/>
-												<input type="hidden" id="date" name="date">
-												{% if twenty_off %}
-													<input type="hidden" id="discount" name="discount" value="1y-20-off">
-												{% elif free_3M %}
-													<input type="hidden" id="discount" name="discount" value="1y-3m-free">
-												{% endif %}
+		<div class="col-lg-12">
+			<input class="form-control" type='text' minlength='8' maxlength='50' name='Phone' placeholder="Số điện thoại"/>
+		</div>
+
+		<div class="col-lg-12">
+			<input class="form-control" type='text' maxlength='100' id="email" name='Email' placeholder="Email"/>
+		</div>
+		{% if twenty_off%}
+			<input type='hidden' style='display:hidden;'  maxlength='100' name='Account Name' id="discount_code" value="20OFF"/>
+		{% elif free_3M %}
+			<input type='hidden' style='display:hidden;'  maxlength='100' name='Account Name' id="discount_code" value="FREE3M"/>
+		{% else %}
+		{% endif %}
+		<div class="col-lg-12">
+			<button class="button button-3d nomargin btn" style="width: 100%; background: #3da55e; border: #3da55e;"  type='submit'>ĐĂNG KÝ MUA</button>
+		</div>
 
 
-											</div>
 
+	<script>
+		var mndFileds=new Array('Last Name');
+		var fldLangVal=new Array('Last Name');
+		var name='';
+		var email='';
 
-											<div class="clear"></div>
+		function checkMandatory() {
+		let discount_code = document.getElementById('discount_code').value.toLocaleUpperCase();
+		let email = document.getElementById('email').value;
+		let return_url = document.getElementById('return_url').value;
+		document.getElementById('return_url').value = return_url + "?discount=" + discount_code +"&email=" + email;
+		for(i=0;i<mndFileds.length;i++) {
+			var fieldObj=document.forms['WebToContacts3360854000000174001'][mndFileds[i]];
+			if(fieldObj) {
+			if (((fieldObj.value).replace(/^\s+|\s+$/g, '')).length==0) {
+			 if(fieldObj.type =='file')
+				{
+				 alert('Please select a file to upload.');
+				 fieldObj.focus();
+				 return false;
+				}
+			alert(fldLangVal[i] +' cannot be empty.');
+								fieldObj.focus();
+								return false;
+			}  else if(fieldObj.nodeName=='SELECT') {
+							 if(fieldObj.options[fieldObj.selectedIndex].value=='-None-') {
+				alert(fldLangVal[i] +' cannot be none.');
+				fieldObj.focus();
+				return false;
+				 }
+			} else if(fieldObj.type =='checkbox'){
+					if(fieldObj.checked == false){
+				alert('Please accept  '+fldLangVal[i]);
+				fieldObj.focus();
+				return false;
+				 }
+			 }
+			 try {
+					 if(fieldObj.name == 'Last Name') {
+				name = fieldObj.value;
+						 }
+			} catch (e) {}
+				}
+		}
+			 }
 
-											<div class="col-lg-12">
-												<button name="submit" id="submit-form" type="submit" tabindex="5" value="Submit" class="button button-3d nomargin btn"  style="width: 100%; background: #3da55e; border: #3da55e;">ĐĂNG KÝ MUA</button>
-											</div>
+	</script>
+	</form>
 
-
-								</form>
-								<input type="hidden" id="paypal_ID" name="paypal_ID" value="{{paypal_ID}}">
-								<input type="hidden" id="price" name="price" value="{{price}}">
-								<input type="hidden" id="membership" name="membership" value="{{membership}}">
-							 </div>
+</div>
 						 </div>
 					 </div>	   <!-- END CONTACT FORM -->
 
@@ -1503,36 +1553,36 @@
 		<script type="text/javascript">
 		$("#date").val(new Date());
 
-		const scriptURL = "https://script.google.com/macros/s/AKfycbyqa9FUDbnk-3WjR4eMtQM4jw6KY2u9DnJXAvzPBhKX-Bad8ZA/exec"
-		const form = document.forms['contact_form']
-
-		let paypal_ID = document.getElementById('paypal_ID').value;
-		let membership = document.getElementById('membership').value;
-		let price = document.getElementById('price').value;
-		form.addEventListener('submit', e => {
-		let body = new FormData(form);
-		let email = document.getElementById('email').value;
-		let phone = document.getElementById('email').value;
-
-		if (!email.match(/@/g)) {
-			alert("Xin bạn xem lại email");
-		} else if(phone == "") {
-			alert("Xin bạn xem lại số phone")
-		} else if(phone.length < 8) {
-			alert("Số điện thoại của bạn không tồn tại")
-		} else {
-				e.preventDefault()
-				$("#submit-form").css("background", "grey");
-				$("#submit-form").text("LOADING");
-				$("#submit-form").attr("disabled", "disabled")
-				fetch(scriptURL, { method: 'POST', body: body})
-				.then(response =>
-					window.location = "/payment?email=" + email + "&name=" + name +"&paypal_ID=" + paypal_ID + "&price=" + price + "&membership=" + membership
-				)
-				.catch(error => console.error('Error!', error.message))
-		}
-
-		})
+		// const scriptURL = "https://script.google.com/macros/s/AKfycbyqa9FUDbnk-3WjR4eMtQM4jw6KY2u9DnJXAvzPBhKX-Bad8ZA/exec"
+		// const form = document.forms['contact_form']
+		//
+		// let paypal_ID = document.getElementById('paypal_ID').value;
+		// let membership = document.getElementById('membership').value;
+		// let price = document.getElementById('price').value;
+		// form.addEventListener('submit', e => {
+		// let body = new FormData(form);
+		// let email = document.getElementById('email').value;
+		// let phone = document.getElementById('email').value;
+		//
+		// if (!email.match(/@/g)) {
+		// 	alert("Xin bạn xem lại email");
+		// } else if(phone == "") {
+		// 	alert("Xin bạn xem lại số phone")
+		// } else if(phone.length < 8) {
+		// 	alert("Số điện thoại của bạn không tồn tại")
+		// } else {
+		// 		e.preventDefault()
+		// 		$("#submit-form").css("background", "grey");
+		// 		$("#submit-form").text("LOADING");
+		// 		$("#submit-form").attr("disabled", "disabled")
+		// 		fetch(scriptURL, { method: 'POST', body: body})
+		// 		.then(response =>
+		// 			window.location = "/payment?email=" + email + "&name=" + name +"&paypal_ID=" + paypal_ID + "&price=" + price + "&membership=" + membership
+		// 		)
+		// 		.catch(error => console.error('Error!', error.message))
+		// }
+		//
+		// })
 		var $clock;
 
 		$(document).ready(function() {

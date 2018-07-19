@@ -991,17 +991,34 @@ class GoogleVerify(View):
 #END STATIC PAGES
 class Payment(View):
 	def get(self, request):
-		name = request.GET.get('name');
-		email = request.GET.get('email');
-		paypal_ID = request.GET.get('paypal_ID');
-		price = request.GET.get('price');
-		membership = request.GET.get('membership');
+		discount = request.GET.get('discount')
+		email = request.GET.get('email')
+		print("request.get", request.GET)
+		print("discount", discount, discount == 'LIFETIME')
+		if discount == 'LIFETIME':
+			membership = 'lifetime_membership'
+			paypal_ID = '2PJCQ3AV6RLFA'
+			price = '1.825.000'
+		elif discount == '20OFF':
+			membership = 'one_year_credit'
+			paypal_ID = 'KW5CUZ7LWZ6L6'
+			price = '553.000'
+		elif discount == 'FREE3M':
+			membership = 'one_year_credit'
+			paypal_ID = 'PAGZU9XJA6HKY'
+			price = '691.000'
+
+		# name = request.GET.get('name');
+		# email = request.GET.get('email');
+		# paypal_ID = request.GET.get('paypal_ID');
+		# price = request.GET.get('price');
+		# membership = request.GET.get('membership');
 		subject = 'New Form Submission from Telemarketing Page'
 		message = 'New submission from user ' + email + ' on telemarketing page.'
 		from_email = settings.EMAIL_HOST_USER
 		to_list = ['anh.nguyen@elsanow.io', 'sales@elsanow.io', 'xanh@elsanow.io']
 		response = send_mail(subject, message, from_email, to_list, fail_silently=True)
-		return render(request, 'pages/telemarketing.html', {'name': name, 'email': email, 'paypal_ID' : paypal_ID, 'price': price,
+		return render(request, 'pages/telemarketing.html', {'paypal_ID' : paypal_ID, 'price': price,
 		'membership': membership})
 
 class BogoSpecial(View):
