@@ -995,15 +995,15 @@ class Payment(View):
 		email = request.GET.get('email')
 		print("request.get", request.GET)
 		print("discount", discount, discount == 'LIFETIME')
-		if discount == 'LIFETIME':
+		if discount == 'PAGE_LIFETIME':
 			membership = 'lifetime_membership'
 			paypal_ID = '2PJCQ3AV6RLFA'
 			price = '1.825.000'
-		elif discount == '20OFF':
+		elif discount == 'PAGE_1Y20OFF':
 			membership = 'one_year_credit'
 			paypal_ID = 'KW5CUZ7LWZ6L6'
 			price = '553.000'
-		elif discount == 'FREE3M':
+		elif discount == 'PAGE_1YFREE3M':
 			membership = 'one_year_credit'
 			paypal_ID = 'PAGZU9XJA6HKY'
 			price = '691.000'

@@ -1174,71 +1174,22 @@
 		</div>
 
 		<div class="col-lg-12">
-			<input class="form-control" type='text' minlength='8' maxlength='50' name='Phone' placeholder="Số điện thoại"/>
+			<input class="form-control" type='text' minlength='8' maxlength='50' name='Phone' placeholder="Số điện thoại" required/>
 		</div>
 
 		<div class="col-lg-12">
-			<input class="form-control" type='text' maxlength='100' id="email" name='Email' placeholder="Email"/>
+			<input class="form-control" type='text' maxlength='100' id="email" name='Email' placeholder="Email" required/>
 		</div>
 		{% if twenty_off%}
-			<input type='hidden' style='display:hidden;'  maxlength='100' name='Account Name' id="discount_code" value="20OFF"/>
+			<input type='hidden' style='display:hidden;'  maxlength='100' name='Account Name' id="discount_code" value="Page_1Y20OFF"/>
 		{% elif free_3M %}
-			<input type='hidden' style='display:hidden;'  maxlength='100' name='Account Name' id="discount_code" value="FREE3M"/>
+			<input type='hidden' style='display:hidden;'  maxlength='100' name='Account Name' id="discount_code" value="Page_1yFREE3M"/>
 		{% else %}
 		{% endif %}
 		<div class="col-lg-12">
-			<button class="button button-3d nomargin btn" style="width: 100%; background: #3da55e; border: #3da55e;"  type='submit'>ĐĂNG KÝ MUA</button>
+			<button class="button button-3d nomargin btn" id="submit_btn" style="width: 100%; background: #3da55e; border: #3da55e;" type='submit'>ĐĂNG KÝ MUA</button>
 		</div>
 
-
-
-	<script>
-		var mndFileds=new Array('Last Name');
-		var fldLangVal=new Array('Last Name');
-		var name='';
-		var email='';
-
-		function checkMandatory() {
-		let discount_code = document.getElementById('discount_code').value.toLocaleUpperCase();
-		let email = document.getElementById('email').value;
-		let return_url = document.getElementById('return_url').value;
-		document.getElementById('return_url').value = return_url + "?discount=" + discount_code +"&email=" + email;
-		for(i=0;i<mndFileds.length;i++) {
-			var fieldObj=document.forms['WebToContacts3360854000000174001'][mndFileds[i]];
-			if(fieldObj) {
-			if (((fieldObj.value).replace(/^\s+|\s+$/g, '')).length==0) {
-			 if(fieldObj.type =='file')
-				{
-				 alert('Please select a file to upload.');
-				 fieldObj.focus();
-				 return false;
-				}
-			alert(fldLangVal[i] +' cannot be empty.');
-								fieldObj.focus();
-								return false;
-			}  else if(fieldObj.nodeName=='SELECT') {
-							 if(fieldObj.options[fieldObj.selectedIndex].value=='-None-') {
-				alert(fldLangVal[i] +' cannot be none.');
-				fieldObj.focus();
-				return false;
-				 }
-			} else if(fieldObj.type =='checkbox'){
-					if(fieldObj.checked == false){
-				alert('Please accept  '+fldLangVal[i]);
-				fieldObj.focus();
-				return false;
-				 }
-			 }
-			 try {
-					 if(fieldObj.name == 'Last Name') {
-				name = fieldObj.value;
-						 }
-			} catch (e) {}
-				}
-		}
-			 }
-
-	</script>
 	</form>
 
 </div>
@@ -1606,6 +1557,61 @@
 			elements_selector: ".lazy"
 		});
 	</script>
+	<script>
+		var mndFileds=new Array('Last Name');
+		var fldLangVal=new Array('Last Name');
+		var name='';
+		var email='';
+
+		function checkMandatory() {
+		let discount_code = document.getElementById('discount_code').value.toLocaleUpperCase();
+		let email = document.getElementById('email').value;
+		let return_url = document.getElementById('return_url').value;
+		submit_btn.value = ''
+
+		document.getElementById('return_url').value = return_url + "?discount=" + discount_code +"&email=" + email;
+
+		for(i=0;i<mndFileds.length;i++) {
+			var fieldObj=document.forms['WebToContacts3360854000000174001'][mndFileds[i]];
+			if(fieldObj) {
+				if (((fieldObj.value).replace(/^\s+|\s+$/g, '')).length==0) {
+					 if(fieldObj.type =='file')
+					{
+						 alert('Please select a file to upload.');
+						 fieldObj.focus();
+						 return false;
+					}
+					alert(fldLangVal[i] +' cannot be empty.');
+					fieldObj.focus();
+					return false;
+				} else if(fieldObj.nodeName=='SELECT') {
+						if(fieldObj.options[fieldObj.selectedIndex].value=='-None-') {
+							alert(fldLangVal[i] +' cannot be none.');
+							fieldObj.focus();
+							return false;
+						 }
+				} else if(fieldObj.type =='checkbox') {
+						if(fieldObj.checked == false){
+							alert('Please accept  '+fldLangVal[i]);
+							fieldObj.focus();
+							return false;
+						 }
+				 }
+				else {
+					$("#submit_btn").css("background", "grey");
+					$("#submit_btn").text("LOADING...");
+					$("#submit_btn").attr("disabled", "disabled")
+				}
+				 try {
+						if(fieldObj.name == 'Last Name') {
+							name = fieldObj.value;
+						}
+				} catch (e) {}
+			}
+		}
+ }
+
+</script>
 
 	<script async type="text/javascript">
 		window._mfq = window._mfq || [];

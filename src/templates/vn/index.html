@@ -300,53 +300,7 @@
 
 
 
-									 <script>
-										 var mndFileds=new Array('Last Name');
-										 var fldLangVal=new Array('Last Name');
-										 var name='';
-										 var email='';
 
-										 function checkMandatory() {
-										 let discount_code = document.getElementById('discount_code').value.toLocaleUpperCase();
-										 let email = document.getElementById('email').value;
-										 let return_url = document.getElementById('return_url').value;
-										 document.getElementById('return_url').value = return_url + "?discount=" + discount_code +"&email=" + email;
-										 for(i=0;i<mndFileds.length;i++) {
-											 var fieldObj=document.forms['WebToContacts3360854000000174001'][mndFileds[i]];
-											 if(fieldObj) {
-											 if (((fieldObj.value).replace(/^\s+|\s+$/g, '')).length==0) {
-												if(fieldObj.type =='file')
-												 {
-													alert('Please select a file to upload.');
-													fieldObj.focus();
-													return false;
-												 }
-											 alert(fldLangVal[i] +' cannot be empty.');
-																 fieldObj.focus();
-																 return false;
-											 }  else if(fieldObj.nodeName=='SELECT') {
-																if(fieldObj.options[fieldObj.selectedIndex].value=='-None-') {
-												 alert(fldLangVal[i] +' cannot be none.');
-												 fieldObj.focus();
-												 return false;
-													}
-											 } else if(fieldObj.type =='checkbox'){
-													 if(fieldObj.checked == false){
-												 alert('Please accept  '+fldLangVal[i]);
-												 fieldObj.focus();
-												 return false;
-													}
-												}
-												try {
-														if(fieldObj.name == 'Last Name') {
-												 name = fieldObj.value;
-															}
-											 } catch (e) {}
-												 }
-										 }
-												}
-
-									 </script>
 									 </form>
 
 								 </div>
@@ -1554,36 +1508,36 @@
 		<!-- <script src="https://wzrd.in/standalone/whatwg-fetch@latest"></script> -->
 		<script type="text/javascript">
 		$("#date").val(new Date());
-
-		const scriptURL = "https://script.google.com/macros/s/AKfycbyqa9FUDbnk-3WjR4eMtQM4jw6KY2u9DnJXAvzPBhKX-Bad8ZA/exec"
-		const form = document.forms['contact_form']
-
-		let paypal_ID = document.getElementById('paypal_ID').value;
-		let membership = document.getElementById('membership').value;
-		let price = document.getElementById('price').value;
-		form.addEventListener('submit', e => {
-		let body = new FormData(form);
-		let email = document.getElementById('email').value;
-		let phone = document.getElementById('phone').value;
-		if (!email.match(/@/g)) {
-			alert("Xin bạn xem lại email");
-		} else if(phone == "") {
-			alert("Xin bạn xem lại số phone")
-		} else if(phone.length < 8) {
-			alert("Số điện thoại của bạn không tồn tại")
-		} else {
-				e.preventDefault()
-				$("#submit-form").css("background", "grey");
-				$("#submit-form").text("LOADING");
-				$("#submit-form").attr("disabled", "disabled")
-				fetch(scriptURL, { method: 'POST', body: body})
-				.then(response =>
-					window.location = "/payment?email=" + email + "&name=" + name +"&paypal_ID=" + paypal_ID + "&price=" + price + "&membership=" + membership
-				)
-				.catch(error => console.error('Error!', error.message))
-		}
-
-		})
+		//
+		// const scriptURL = "https://script.google.com/macros/s/AKfycbyqa9FUDbnk-3WjR4eMtQM4jw6KY2u9DnJXAvzPBhKX-Bad8ZA/exec"
+		// const form = document.forms['contact_form']
+		//
+		// let paypal_ID = document.getElementById('paypal_ID').value;
+		// let membership = document.getElementById('membership').value;
+		// let price = document.getElementById('price').value;
+		// form.addEventListener('submit', e => {
+		// let body = new FormData(form);
+		// let email = document.getElementById('email').value;
+		// let phone = document.getElementById('phone').value;
+		// if (!email.match(/@/g)) {
+		// 	alert("Xin bạn xem lại email");
+		// } else if(phone == "") {
+		// 	alert("Xin bạn xem lại số phone")
+		// } else if(phone.length < 8) {
+		// 	alert("Số điện thoại của bạn không tồn tại")
+		// } else {
+		// 		e.preventDefault()
+		// 		$("#submit-form").css("background", "grey");
+		// 		$("#submit-form").text("LOADING");
+		// 		$("#submit-form").attr("disabled", "disabled")
+		// 		fetch(scriptURL, { method: 'POST', body: body})
+		// 		.then(response =>
+		// 			window.location = "/payment?email=" + email + "&name=" + name +"&paypal_ID=" + paypal_ID + "&price=" + price + "&membership=" + membership
+		// 		)
+		// 		.catch(error => console.error('Error!', error.message))
+		// }
+		//
+		// })
 		var $clock;
 
 		$(document).ready(function() {
@@ -1601,6 +1555,66 @@
 
 		});
 	</script>
+	<script>
+		var myLazyLoad = new LazyLoad({
+			elements_selector: ".lazy"
+		});
+	</script>
+	<script>
+		var mndFileds=new Array('Last Name');
+		var fldLangVal=new Array('Last Name');
+		var name='';
+		var email='';
+
+		function checkMandatory() {
+		let discount_code = document.getElementById('discount_code').value.toLocaleUpperCase();
+		let email = document.getElementById('email').value;
+		let return_url = document.getElementById('return_url').value;
+		submit_btn.value = ''
+
+		document.getElementById('return_url').value = return_url + "?discount=" + discount_code +"&email=" + email;
+
+		for(i=0;i<mndFileds.length;i++) {
+			var fieldObj=document.forms['WebToContacts3360854000000174001'][mndFileds[i]];
+			if(fieldObj) {
+				if (((fieldObj.value).replace(/^\s+|\s+$/g, '')).length==0) {
+					 if(fieldObj.type =='file')
+					{
+						 alert('Please select a file to upload.');
+						 fieldObj.focus();
+						 return false;
+					}
+					alert(fldLangVal[i] +' cannot be empty.');
+					fieldObj.focus();
+					return false;
+				} else if(fieldObj.nodeName=='SELECT') {
+						if(fieldObj.options[fieldObj.selectedIndex].value=='-None-') {
+							alert(fldLangVal[i] +' cannot be none.');
+							fieldObj.focus();
+							return false;
+						 }
+				} else if(fieldObj.type =='checkbox') {
+						if(fieldObj.checked == false){
+							alert('Please accept  '+fldLangVal[i]);
+							fieldObj.focus();
+							return false;
+						 }
+				 }
+				else {
+					$("#submit_btn").css("background", "grey");
+					$("#submit_btn").text("LOADING...");
+					$("#submit_btn").attr("disabled", "disabled")
+				}
+				 try {
+						if(fieldObj.name == 'Last Name') {
+							name = fieldObj.value;
+						}
+				} catch (e) {}
+			}
+		}
+ }
+
+</script>
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-lazyload/8.9.0/lazyload.min.js"></script>
 	<script>
 		var myLazyLoad = new LazyLoad({
