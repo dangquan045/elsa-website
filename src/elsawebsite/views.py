@@ -1301,7 +1301,6 @@ class PayPal(View):
 
 	def send_email(self, name, to_email, voucher_list, discount_code, country):
 
-
 		if(country == 'VN'):
 			plaintext = get_template('emails/voucher-vn.txt')
 			htmly = get_template('pages/paypal-vn.html')
@@ -1389,6 +1388,8 @@ class PayPal(View):
 
 		#split response line by line
 		fields = paypal_response.text.split('\n')
+		logging.debug("paypal_response", paypal_response.text)
+		print("paypal_response", paypal_response.text)
 
 		logging.debug("paypal_response status code", paypal_response.status_code)
 		transaction_status = fields[0]
@@ -1402,7 +1403,6 @@ class PayPal(View):
 				logging.debug("details", details)
 				transaction_fields[details[0]] = details[1]
 			logging.debug("transaction_fields", transaction_fields)
-			print("transaction_fields", transaction_fields)
 
 			#extract transaction fields
 			membership = transaction_fields['option_selection1'] #only works with buy now button, not with shopping cart
