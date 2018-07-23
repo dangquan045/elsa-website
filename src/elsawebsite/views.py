@@ -36,9 +36,8 @@ def _getIP(request):
 		logging.debug("REMOTE_ADDR", ip)
 	response = reader.country(ip)
 	logging.debug('IP', ip)
-	logging.debug("header", response['country_code'])
-	logging.debug("iso_code", response['country_code'])
 	return(response['country_code'])
+
 
 ###################### DISCOUNT CAMPAIGNS ######################################
 class AppSpecialEN(View):
@@ -1013,11 +1012,11 @@ class Payment(View):
 		# paypal_ID = request.GET.get('paypal_ID');
 		# price = request.GET.get('price');
 		# membership = request.GET.get('membership');
-		subject = 'New Form Submission from Telemarketing Page'
-		message = 'New submission from user ' + email + ' on telemarketing page.'
-		from_email = settings.EMAIL_HOST_USER
-		to_list = ['anh.nguyen@elsanow.io', 'sales@elsanow.io', 'xanh@elsanow.io']
-		response = send_mail(subject, message, from_email, to_list, fail_silently=True)
+		# subject = 'New Form Submission from Telemarketing Page'
+		# message = 'New submission from user ' + email + ' on telemarketing page.'
+		# from_email = settings.EMAIL_HOST_USER
+		# to_list = ['anh.nguyen@elsanow.io', 'sales@elsanow.io', 'xanh@elsanow.io']
+		# response = send_mail(subject, message, from_email, to_list, fail_silently=True)
 		return render(request, 'pages/telemarketing.html', {'paypal_ID' : paypal_ID, 'price': price,
 		'membership': membership})
 
