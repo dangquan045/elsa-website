@@ -89,6 +89,7 @@ urlpatterns = [
 	url(r"^(?i)nhitran$", views.NhiTran.as_view(), name="nhitran"),
 	url(r"^(?i)NikPeachey$", views.NikPeachey.as_view(), name="NikPeachey"),
 	url(r"^(?i)openm$", views.OpenM.as_view(), name="openm"),
+	url(r"^(?i)phatnguyen$", views.PhatNguyen.as_view(), name="phatnguyen"),
 	url(r"^(?i)phil$",  RedirectView.as_view(pattern_name='ee', permanent=True)),
 	# url(r"^SamsungVN$", views.SamsungVN.as_view(), name="SamsungVN"),
 	url(r"^(?i)seanlaurence$", views.SeanLaurence.as_view(), name="seanlaurence"),

@@ -746,6 +746,14 @@ class OpenM(View):
 		"paypal_ID": "D8FZJ5KRZ98QG", #vu@elsanow.io
 		})
 
+class PhatNguyen(View):
+	def get(self, request):
+		return render(request, 'pages/misslan_template.html', {
+		"name": "PHAT NGUYEN",
+		"discount_code": "PHATNGUYEN",
+		"paypal_ID": "R2Y3J8N27DCDC",
+		})
+
 class SeanLaurence(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
