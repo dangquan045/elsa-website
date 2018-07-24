@@ -628,10 +628,10 @@ class BetterYou(View):
 	def get(self,request):
 		return render(request, 'pages/misslan_template.html', {
 		"name": "BETTERYOU",
-		"bogo_display": "block !important",
+		# "bogo_display": "block !important",
 		"discount_code": "BETTERYOU",
-		"offer_valid" : "14/07 - 23/07",
-		"offer_valid_en": "07/14 - 07/23",
+		# "offer_valid" : "14/07 - 23/07",
+		# "offer_valid_en": "07/14 - 07/23",
 		"paypal_ID": "WBKSMJGGJX8CA", #automated payment@elsanow.io
 		# "paypal_ID": "Z8NMNFZQK3K2L", #vu@elsanow.io, buynow
 		})
