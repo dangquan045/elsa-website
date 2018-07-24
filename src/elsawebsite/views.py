@@ -342,7 +342,7 @@ class Singles(View):
 		'discount_code': "SINGLES",
 		'paypal_code': "ZJS66949GZRGS",
 		'offer_valid': "OFFER VALID FOR 11/11",
-		'special_bogo_display': 'none !important;',face
+		'special_bogo_display': 'none !important;',
 		'buy_lifetime_get_3_month_display': 'none !important;',
 		'bogo_display': 'none !important;',
 		'campaign_img': 'block !important'

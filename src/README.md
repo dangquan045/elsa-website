@@ -17,7 +17,11 @@ Discount Links:
 /elsasupersale
 /holidayspecial-vn
 ```
-**Note: Name of class-based views are the same as URL links, without the -vn and -en suffix**
+**Note: 
+- Name of class-based views are the same as URL links, without the -vn and -en suffix.
+- All -VN endpoints have separate classes (e.g HolidaySpecialVN) which does not depend on the getIP function to localize the app
+**
+
 
 Templates that need new design:
 
