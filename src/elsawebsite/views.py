@@ -228,10 +228,6 @@ class EmailSpecialVN(View):
 		'card1_bg': '#f0adab',
 		'card2_bg': '#fcd8d2',
 		'img_name': 'welcome.jpg',
-		'special_bogo_display': 'none !important;',
-		'buy_lifetime_get_3_month_display': 'none !important;',
-		'buy_lifetime_get_1_year_display': 'none !important;',
-		'bogo_display': 'none !important;',
 		})
 
 class EPower(View):

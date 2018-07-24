@@ -1,247 +1,1662 @@
 {% load static %}
 <!DOCTYPE html>
+<!-- MobiCom - Mobile App Landing Page Template design by DSAThemes (http://www.dsathemes.com) -->
+<!--[if lt IE 7 ]><html class="ie ie6" lang="en"> <![endif]-->
+<!--[if IE 7 ]><html class="ie ie7" lang="en"> <![endif]-->
+<!--[if IE 8 ]><html class="ie ie8" lang="en"> <![endif]-->
+<!--[if (gte IE 9)|!(IE)]><!-->
 <html lang="en">
 
 	<head>
-		<meta charset="UTF-8">
-		<meta name="description" content="ELSA's team of world class pronunciation coaches and artificial intelligence experts created a proven technology to teach you how to speak English fluently">
-		<meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile, speak English, pronunciation, accent reduction, Elsa, Vietnam, soccer, football, World Cup">
-		<meta name="author" content="ELSA Corporation">
-		<meta propery="og:title" content="Elsa Super Sale!"
-		<meta property="og:image" content="assets/img/backgrounds/facebook_banner-01.png">
-		<meta name="google-site-verification" content="NVLqfTxnXh5Q-F2WGtNz3J_HiAvvdZaiDhk9bRfA-rM" />
-
-		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta charset="utf-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+		<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+		<meta name="author" content="ELSA SPEAK" />
+		<meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile, speak English, pronunciation, accent reduction, Elsa, ngôn ngữ,khoá,bài học,phát âm,giọng chuẩn,ngữ điệu,phiên,phương pháp,luyện tập,dịch,từ điển,dạy, học tiếng anh, học anh văn, tự học tiếng anh, tự học anh văn, tiếng anh giao tiếp, tiếng anh hàng ngày, từ vụng tiếng anh, phương pháp học tiếng anh, từ điển tiếng anh, cách đọc tiếng anh, ngu pháp tiếng anh, bài học tiếng anh, khóa học anh văn, luyện thi ielts/toeic/toefl, dạy đọc tiếng anh">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
-		<title>Elsa TEST HOLIDAY SPECIAL</title>
 
-		<!-- CSS -->
-		<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Quicksand:400,700,300' rel='stylesheet' type='text/css">
-		<link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro" rel="stylesheet">
-		<!-- Compiled and minified CSS -->
-		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/0.100.2/css/materialize.min.css">
-		<!-- <link rel="stylesheet" href="{% static "assets/bootstrap/css/bootstrap.min.css" %}"> -->
-		<link rel="stylesheet" href="{% static "assets/typicons/typicons.min.css" %}">
-		<link rel="stylesheet" href="{% static "assets/css/animate.css" %}">
-		<link rel="stylesheet" href="{% static "assets/css/magnific-popup.css" %}">
-		<!-- <link rel="stylesheet" href={% "static /css/form-elements.css"> -->
-		<link rel="stylesheet" href="{% static "assets/css/new-campaign.css" %}">
-		<link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
-		<!-- <link rel="stylesheet" href="{% static "assets/css/style.css" %}"> -->
-		<!-- <link rel="stylesheet" href="{% static "assets/css/media-queries.css" %}"> -->
-		<link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
-		<link href="https://fonts.googleapis.com/css?family=Patua+One" rel="stylesheet">
+			<!-- SITE TITLE -->
+		<title>ELSA - TRÍ TUỆ NHÂN TẠO</title>
 
-	<style>
-	.newprice {
-		color: #db1c31 !important;
-		font-weight: 700;
-	}
+		<!-- FAVICON AND TOUCH ICONS  -->
+		<link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}" type="image/x-icon">
+		<link rel="icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}" type="image/x-icon">
+		<link rel="apple-touch-icon" sizes="152x152" href="{% static "assets/ico.ico/apple-icon-152x152.png" %}">
+		<link rel="apple-touch-icon" sizes="120x120" href="{% static "assets/ico.ico/apple-icon-120x120.png" %}">
+		<link rel="apple-touch-icon" sizes="76x76" href="{% static "assets/ico.ico/apple-icon-76x76.png" %}">
+		<link rel="apple-touch-icon" href="{% static "assets/ico.ico/favicon-32x32.png"%}">
 
-	strike {
-		/* opacity: 75% !important; */
-		color: rgba(68, 63, 56, .25) !important;
+		<!-- GOOGLE FONTS -->
+		<link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css?family=Montserrat:300,400,500,600,700" rel="stylesheet">
 
-	}
+		<!-- BOOTSTRAP CSS -->
+		<link href="{% static "assets/vn/css/bootstrap.min.css" %}" rel="stylesheet">
 
-	@media (max-width: 415px) {
-		.logo {
-			width: 30%;
-		}
-		.hero {
-			background-size:  fit !important;
-			/* background-repeat: repeat-x; */
-		}
-		.paypal-btns, .a-banner {
-			width: 95% !important;
-		}
+		<!-- FONT ICONS -->
+		<link href="{% static "assets/vn/css/fa-svg-with-js.css" %}" rel="stylesheet">
+		<link href="{% static "assets/vn/css/pe-icon-7-stroke.css" %}" rel="stylesheet">
 
-	}
+		<!-- PLUGINS STYLESHEET -->
+		<link href="{% static "assets/vn/css/magnific-popup.css" %}" rel="stylesheet">
+		<link href="{% static "assets/vn/css/slick.css" %}" rel="stylesheet">
+		<link href="{% static "assets/vn/css/slick-theme.css" %}" rel="stylesheet">
 
-	</style>
-	<script>
-		! function (f, b, e, v, n, t, s) {
-			if (f.fbq) return;
-			n = f.fbq = function () {
-				n.callMethod ?
-					n.callMethod.apply(n, arguments) : n.queue.push(arguments)
-			};
-			if (!f._fbq) f._fbq = n;
-			n.push = n;
-			n.loaded = !0;
-			n.version = '2.0';
-			n.queue = [];
-			t = b.createElement(e);
-			t.async = !0;
-			t.src = v;
-			s = b.getElementsByTagName(e)[0];
-			s.parentNode.insertBefore(t, s)
-		}(window, document, 'script',
-			'https://connect.facebook.net/en_US/fbevents.js');
-		 fbq('init', '198696830756566');
+		<!-- On Scroll Animations -->
+		<link href="{% static "assets/vn/css/animate.css" %}" rel="stylesheet">
+
+		<!-- TEMPLATE CSS -->
+		<link href="{% static "assets/vn/css/style.css" %}" rel="stylesheet">
+
+		<!-- RESPONSIVE CSS -->
+		<link href="{% static "assets/vn/css/responsive.css" %}" rel="stylesheet">
+		<link rel="stylesheet" href="{% static "assets/flipclock/css/flipclock.css" %}">
+		<style>
+			div.m-img {
+				background-color: white !important;
+				height: 275px !important;
+			}
+			.selling-points {
+				margin: 10px;
+				font-weight: bolder;
+			}
+			img:not([src]) {
+				visibility: hidden;
+			}
+		</style>
+
+		<!-- Facebook Pixel Code -->
+		<script>
+		!function(f,b,e,v,n,t,s)
+		{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+		n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+		if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+		n.queue=[];t=b.createElement(e);t.async=!0;
+		t.src=v;s=b.getElementsByTagName(e)[0];
+		s.parentNode.insertBefore(t,s)}(window,document,'script',
+		'https://connect.facebook.net/en_US/fbevents.js');
+		 fbq('init', '1932551870109661');
 		fbq('track', 'PageView');
-		 // fbq('track', 'AddToCart');
-	</script>
-	<noscript>
-		<img height="1" width="1" src="https://www.facebook.com/tr?id=198696830756566&ev=PageView&noscript=1" />
-	</noscript>
+		</script>
+		<noscript>
+		 <img height="1" width="1"
+		src="https://www.facebook.com/tr?id=1932551870109661&ev=PageView
+		&noscript=1"/>
+		</noscript>
+
+		<!-- End Facebook Pixel Code -->
+
+
 	</head>
 
-	<body style="font-weight: 500;padding-top: 0px !important;">
-<!-- linear-gradient(rgba(200, 200, 200, .45), rgba(200, 200, 200, .15)),  -->
-	<div style="padding: 20px; background: linear-gradient(rgba(200, 200, 200, .15), rgba(200, 200, 200, .15)), url('static/assets/img/discount-campaigns/holiday-special.jpg'); background-repeat: no-repeat; background-size: cover; background-position: center;background-attachment: fixed;">
-		<img class="logo" src="{% static "assets/img/logo_grey_text.png" %}" alt="Elsa Speak AI" width="15%">
-	</div>
 
-		<div class="hero valign-wrapper " style="margin: 0 auto; height: 90vh; width: 100vw; background: linear-gradient(rgba(200, 200, 200, .15), rgba(200, 200, 200, .15)), url('static/assets/img/discount-campaigns/holiday-special.jpg'); background-repeat: no-repeat; background-size: cover; background-position: center; background-attachment: fixed;">
-			<!-- <div class="valign-wrapper"> -->
-				<div class="center-align" style="width: 100%;">
-					<h1 class="light-shadow" style="text-align: center; color: black; font-weight: 700;">Speak English Better with Elsa PRO</h1>
-					<a class="a-banner paypal-btns waves-effect waves-light waves-effect waves-light modal-trigger" style="box-shadow: 0 0 10px rgba(0, 0, 0, .5); border-radius: 20px;width: 50%;" href="#payment-modal">
-							<p><strong>UPGRADE NOW</strong></p>
-					</a>
 
-				</div>
-			<!-- </div> -->
-		</div>
+	<body>
 
-		<div class="container">
-			<h3>Learn Faster with Elsa PRO</h3>
-			<p class="red-text">The code will be automatically sent out within 24 hours (Exclude weekend/public holidays). Please check your inbox/spam.</p>
-			<div class="row valign-wrapper" >
-				<!-- <div class="row"> -->
-					<div class="col m5 s12 memberships card" style="background: pink; margin: 0 auto !important;">
-						<h5 class="white-text dark-shadow"><strong>Lifetime</strong> (80% OFF)</h5>
-						<p style="color: grey !important; font-size: 1.5em;"><strike>$399.99</strike> <br><span class="newprice">$79.99</span></p>
-						<a style="width: 100%;" class="center waves-effect waves-light paypal-btns wave s-effect waves-light modal-trigger" href="#payment-modal">UPGRADE NOW</a>
-						<br>
-						<br>
+
+
+
+		<!-- PRELOADER
+		============================================= -->
+		<!-- <div id="loader-wrapper">
+			<div id="loader">
+				<ul class="cssload-flex-container">
+					<li><span class="cssload-loading"></span></li>
+				</ul>
+			</div>
+		</div> -->
+
+
+
+
+		<!-- PAGE CONTENT
+		============================================= -->
+		<div id="page" class="page">
+
+
+
+			<!-- HEADER
+			============================================= -->
+			<header id="header" class="header">
+				<nav class="navbar fixed-top navbar-expand-lg navbar-dark bg-tra">
+					<div class="container">
+
+
+						<!-- LOGO IMAGE -->
+						<!-- For Retina Ready displays take a image with double the amount of pixels that your image will be displayed (e.g 260 x 60 pixels) -->
+						 <a href="/vn" class="navbar-brand logo-white"><img src="{% static "assets/ico.ico/ms-icon-150x150.png" %}"  alt="header-logo" width="30%"></a>
+						 <a href="/vn" class="navbar-brand logo-black"><img src="{% static "assets/vn/images/logo_grey_text.png" %}" width="30%" alt="header-logo"></a>
+
+
+						 <!-- Responsive Menu Button -->
+						 <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+									<span class="navbar-toggler-icon"></span>
+							</button>
+
+
+							<!-- Navigation Menu -->
+							<div id="navbarSupportedContent" class="collapse navbar-collapse">
+								<ul class="navbar-nav ml-auto">
+									<li class="nav-item nl-simple"><a class="nav-link" href="/vn">TRANG CHỦ</a></li>
+									<li class="nav-item nl-simple"><a class="nav-link" href="#about">GIỚI THIỆU</a></li>
+									<li class="nav-item nl-simple"><a class="nav-link" href="/contact-vn">LIÊN HỆ</a></li>
+									<li class="nav-item nl-simple"><a class="nav-link" href="#faqs-1">FAQs</a></li>
+									<li class="nav-item nl-simple"><a class="nav-link btn-yellow" href="#register">ĐĂNG KÝ NGAY</a></li>
+								</ul>
+							</div>	<!-- End Navigation Menu -->
+
+
+					</div>	  <!-- End container -->
+				</nav>	   <!-- End navbar  -->
+			</header>	<!-- END HEADER -->
+
+
+			<!-- HERO-4
+			============================================= -->
+			<section id="hero-4" class="bg-scroll bg-purple hero-section division">
+				<div class="container white-color">
+
+
+					<!-- HERO TEXT -->
+					<div class="row">
+						<div class="col-md-10 offset-md-1">
+							<div class="hero-txt text-center">
+
+								<!-- Title -->
+								<h3 class="h3-xl">
+									 Bạn muốn phát âm chuẩn giọng Mỹ?
+								</h3>
+								<h5>Hãy học cùng ELSA - ứng dụng dạy phát âm tiên tiến sử dụng công nghệ nhận diện giọng nói & trí thông minh nhân tạo</h5>
+
+
+
+								<!-- Button -->
+								<a href="#register" class="btn btn-yellow">
+									 ĐĂNG KÝ NGAY
+								</a>
+
+								<a href="#about" class="btn">
+									TÌM HIỂU THÊM
+								</a>
+
+								<!-- Image -->
+								<div class="hero-img animated" data-animation="fadeInUp" data-animation-delay="100">
+									<img class="img-fluid" src="{% static "assets/vn/images/phone-demo.png" %}" alt="hero-image">
+								</div>
+
+
+							</div>	  <!-- End row -->
+						</div>	  <!-- End container -->
+					</div>	  <!-- END HERO TEXT -->
+
+
+				</div>	   <!-- End container -->
+			</section>	<!-- END HERO-4 -->
+
+				<!-- REGISTER slide
+				============================================= -->
+				<section class="wide-60 blog-section division">
+					<div class="container">
+
+
+						<!-- SECTION TITLE -->
+						<div id="register" class="row">
+							<div class="col-md-10 offset-md-1 section-title">
+
+								<!-- Title 	-->
+								<h2 class="h2-md">Bạn có muốn học tiếng Anh dễ dàng và phát âm chuẩn Mỹ?</h2>
+
+								<!-- Text -->
+								<h4>Hãy học ứng dụng cùng ELSA</h4>
+
+							</div>
+						</div>	 <!-- END SECTION TITLE -->
+			 </section>
+
+				<!-- Register
+				============================================= -->
+				<!-- <a href="register"></a> -->
+				<section class="contacts-section division">
+					<div class="container">
+
+						 <!-- CONTACT FORM -->
+						 <div class="row">
+							 <div class="col-lg-6 col-sm-12 text-center bg-fixed bg-purple wide-30" style="color: #fff !important;">
+									 <!-- Title -->
+									 <h4 style="color: white; display: {{lifetime_display}}">100 NGƯỜI ĐẦU TIÊN ĐĂNG KÝ SẼ ĐƯỢC GÓI GIẢM GIÁ ĐẶC BIỆT LÊN ĐẾN <span style="color: #fecb17 !important; font-family: 125%;" >80% OFF</span></h4>
+									 <h4 style="color: white; display: {{twentyoff_display}}">100 NGƯỜI ĐẦU TIÊN ĐĂNG KÝ SẼ ĐƯỢC 1 MÓN QUÀ TRỊ GIÁ 200,000 VND</h4>
+									 <h4 style="color: white; display: {{ three_month_free_display }}">100 NGƯỜI ĐẦU TIÊN ĐĂNG KÝ SẼ ĐƯỢC 1 MÓN QUÀ TRỊ GIÁ 200,000 VND</h4>
+									 <br>
+									 <!-- <div style="> -->
+									<h4 style="padding: 10px; border: 4px dotted #fecb17; color: #fecb17;">
+										{% if lifetime_display %}
+											<span style="display: {{lifetime_display}}">GÓI TRỌN ĐỜI GIẢM 80%</span>
+
+											<strike style="color: grey !important; font-size: 75%;">9.129.200 VND</strike> 1.825.000 VND
+										{% elif twentyoff_display %}
+											<span style="display: {{twentyoff_display}}">GIẢM 20% GÓI 1 NĂM</span>
+										{% elif three_month_free_display %}
+											<span style="display: {{three_month_free_display}}">TẶNG THÊM 3 THÁNG <br>SỬ DỤNG ELSA PRO</span>
+										{% endif %}
+
+									</h4>
+									 <!-- </div> -->
+									 <div style="text-align: left; padding: 25px;">
+										<li class="selling-points">Học phát âm với kỹ thuật nhận dạng giọng nói bằng trí thông minh nhân tạo</li>
+										<li class="selling-points">Giúp bạn nói lưu loát và phát âm như người bản xứ</li>
+										<li class="selling-points">Khuyến mãi đặc biệt gói giảm giá trọn đời khi đăng ký tư vấn miễn phí</li>
+									 </div>
+										<img src="{% static "assets/img/topmenu/logo_topmenu.png" %}" width="30%">
+							 </div>
+							 <div class="col-lg-6 col-sm-12 bg-fixed bg-lightgrey wide-30">
+									 <!-- SECTION TITLE -->
+									 <div class="row">
+										 <div class="col-md-10 offset-md-1 section-title">
+
+											 <!-- Title 	-->
+											 <h4>Nhận tư vấn miễn phí</h4>
+
+											 <!-- Text -->
+											 <p style="color: #e3512b !important;">THỜI GIAN ƯU ĐÃI CHỈ CÒN</p>
+											 <div class="row text-center" style="display: inline-block; zoom: .7; margin-top: 10px;">
+												 <div id="clock"></div>
+											 </div>
+
+										 </div>
+									 </div>	 <!-- END SECTION TITLE -->
+								 <div class="form-holder">
+									 <META HTTP-EQUIV ='content-type' CONTENT='text/html;charset=UTF-8'>
+									 <form action='https://crm.zoho.com/crm/WebToLeadForm' name=WebToLeads3360854000000197033 method='POST' onSubmit='javascript:document.charset="UTF-8"; return checkMandatory()' class="nobottommargin contact-form" accept-charset='UTF-8'>
+
+									 <!-- Do not remove this code. -->
+									<input type='text' style='display:none;' name='xnQsjsdp' value='bd517c6d196e9d044437dfc431c0d3d4fdb1e0e9f2ccab3a703772a6cab81de8'/>
+									<input type='hidden' name='zc_gad' id='zc_gad' value=''/>
+									<input type='text' style='display:none;' name='xmIwtLD' value='b64b3f8949106684444eb534cb45cf757272e3f4dac7decb5478f5d54cf90d92'/>
+									<input type='text' style='display:none;'  name='actionType' value='TGVhZHM='/>
+
+									<input type='text' style='display:none;' id="return_url" name='returnURL' value='http://127.0.0.1:8000/payment' />
+									 <!-- Do not remove this code. -->
+
+											<!-- Do not remove this code. -->
+
+										 <div class="col-lg-12">
+											 <input class="form-control" type='text' maxlength='40' name='First Name' placeholder="Tên"/>
+										 </div>
+
+										 <div class="col-lg-12">
+											 <input class="form-control" type='text' maxlength='80' name='Last Name' placeholder="Họ" />
+										 </div>
+
+										 <div class="col-lg-12">
+											 <input class="form-control" type='text' minlength='8' maxlength='50' name='Phone' placeholder="Số điện thoại"/>
+										 </div>
+
+										 <div class="col-lg-12">
+											 <input class="form-control" type='text' maxlength='100' id="email" name='Email' placeholder="Email"/>
+										 </div>
+
+										 <input type='hidden' style='display:hidden;'  maxlength='100' name='Website' id="discount_code" value="PAGE_LIFETIME"/>
+										 <div class="col-lg-12">
+											 <button class="button button-3d nomargin btn" style="width: 100%; background: #3da55e; border: #3da55e;" id="submit_btn" type='submit'>ĐĂNG KÝ MUA</button>
+										 </div>
+
+									 </form>
+
+								 </div>
+							 </div>
+						 </div>	   <!-- END CONTACT FORM -->
+
+
+					</div>	   <!-- End container -->
+				</section>	<!-- END CONTACTS-1 -->
+			<!-- GIOI THIEU (About)
+			============================================= -->
+			<!-- <a href="about"></a> -->
+			<section id="about" class="wide-60 featuress-section division">
+				<!-- SECTION TITLE 	-->
+				<div class="row">
+					<div class="col-md-10 offset-md-1 section-title">
+
+						<!-- Title 	-->
+						<h2 class="h2-lg">ELSA LÀ GÌ?</h2>
+
+						<!-- Text -->
+						<p>Ứng dụng dạy Phát âm tiếng Anh cho người Việt, với công nghệ nhận dạng giọng nói bằng trí thông minh nhân tạo
+						</p>
+
 					</div>
-						<div class="col m5 s12 memberships card" style="background: pink; margin: 0 auto !important;">
-						<h5 class="white-text dark-shadow"><strong>1-Year </strong>(20% OFF)</h5>
-						<p style="color: grey !important; font-size: 1.5em;"><strike>$29.99</strike> <br> <span class="newprice">$23.99</span></p>
-						<a style="width: 100%;" class="center waves-effect waves-light paypal-btns waves-effect waves-light modal-trigger" href="#payment-modal">UPGRADE NOW</a>
-						<br>
-						<br>
+				</div> 	<!-- END SECTION TITLE -->
+				<div class="container">
+
+					 <div class="row">
+
+
+						 <!-- FEATURE BOX #1 -->
+						<div class="col-md-12 col-lg-3 animated" data-animation="fadeInUp" data-animation-delay="5">
+
+							<div class="fbox-1 box-icon-lg red-icon">
+
+								<!-- Icon -->
+								<span class="pe-7s-speaker"></span>
+
+								<!-- Title -->
+								<h5 class="h5-md">Phát âm chuẩn giọng Mỹ</h5>
+
+								<!-- Text -->
+								<p class="grey-color">Được hỗ trợ bởi công nghệ nhận dạng giọng nói độc quyền và tân tiến, ELSA chính là huấn luyện viên phát âm nhân tạo thông minh nhất thế giới nhằm giúp bạn hoàn thiện kĩ năng nói tiếng Anh của mình.
+								</p>
+
+							</div>
 						</div>
 
-				<!-- </div> -->
-			</div>
-			<div class="row valign-wrapper">
-				<div class="col s12 m12 l8 benefits">
 
-					<table>
-						<thead>
-							<tr>
-								<th>Learn faster with Elsa PRO</th>
-								<th>Free</th>
-								<th>PRO</th>
-							</tr>
-						</thead>
+						<!-- FEATURE BOX #2 -->
+						<div class="col-md-12 col-lg-3 animated" data-animation="fadeInUp" data-animation-delay="400">
+							<div class="fbox-1 box-icon-lg red-icon">
 
-						<tbody>
-							<tr>
-								<td>Elsa Dictionary</td>
-								<td><i class="green-text fa fa-check"></i></td>
-								<td><i class="green-text fa fa-check"></i></td>
-							</tr>
-							<tr>
-								<td>Unlimited access to lessons</td>
-								<td><i class="grey-text fa fa-lock"></i></td>
-								<td><i class="green-text fa fa-check"></i></td>
-							</tr>
-							<tr>
-								<td>New modules</td>
-								<td><i class="grey-text fa fa-lock"></i></td>
-								<td><i class="green-text fa fa-check"></i></td>
-							</tr>
-							<!-- <tr>
-								<td>Video</td>
-								<td><i class="grey-text fa fa-lock"></i></td>
-								<td><i class="green-text fa fa-check"></i></td>
-							</tr> -->
-						</tbody>
-					</table>
-				</div>
-				<div class="col s12 m12 l4 card amber hide-on-med-and-down lighten-2">
-					<div style="font-weight: 700;">
-						<h5>Proven records</h5>
-						<p> - Pronounce words with less accent.</p>
-						<p> - People understand you better.</p>
-						<p> - Feel more confident.</p>
+								<!-- Icon -->
+								<span class="pe-7s-user"></span>
+
+								<!-- Title -->
+								<h5 class="h5-md">Lộ trình học được cá nhân hóa</h5>
+
+								<!-- Text -->
+								<p class="grey-color">ELSA dạy bạn phát âm những câu thường gặp, thành ngữ của Mỹ, những đoạn hội thoại hằng ngày trong Tiếng Anh, và thậm chí là những câu bắt chuyện bình dân của người bản địa.
+								</p>
+
+							</div>
+						</div>
+
+
+						<!-- FEATURE BOX #3 -->
+						<div class="col-md-12 col-lg-3 animated" data-animation="fadeInUp" data-animation-delay="500">
+							<div class="fbox-1 box-icon-lg red-icon">
+
+								<!-- Icon -->
+								<span class="pe-7s-notebook"></span>
+
+								<!-- Title -->
+								<h5 class="h5-md">Từ điển Online miễn phí</h5>
+
+								<!-- Text -->
+								<p class="grey-color">Từ điển online miễn phí dành riêng cho Phát Âm. Bạn chỉ cần nhập bất kì từ nào bạn cần tra và bắt đầu đọc theo hướng dẫn của ELSA.
+								</p>
+
+							</div>
+						</div>
+
+						<!-- FEATURE BOX #4 -->
+						<div class="col-md-12 col-lg-3 animated" data-animation="fadeInUp" data-animation-delay="500">
+							<div class="fbox-1 box-icon-lg red-icon">
+
+								<!-- Icon -->
+								<span class="pe-7s-pen"></span>
+
+								<!-- Title -->
+								<h5 class="h5-md">Kiểm tra đầu vào miễn phí</h5>
+
+								<!-- Text -->
+								<p class="grey-color">Làm bài kiểm tra để đo lường khả năng Phát Âm và Nói tiếng Anh của bạn. ELSA sẽ xác định đâu là điểm yếu nhất trong phát âm của bạn, ví dụ như «schwa» và «dipthong».
+								</p>
+
+							</div>
+						</div>
+
+
+					 </div>	   <!-- End row -->
+					 <div class="container text-center">
+							 <!-- Button -->
+							<a href="#register" class="btn btn-yellow animated" data-animation="fadeInUp" data-animation-delay="500">
+								 ĐĂNG KÝ NGAY
+							</a>
+
+					 </div>
+				 </div>	   <!-- End container -->
+			</section>	<!-- END FEATURES-1 -->
+
+			<!-- CONTENT-1
+			============================================= -->
+			<section id="content-1" class="bg-fixed wide-60 content-section division">
+				<div class="container">
+						<div class="col-md-10 offset-md-1 section-title">
+
+							<!-- Title 	-->
+							<h2 class="h2-lg">Ứng dụng ELSA dạy phát âm bằng trí thông minh nhân tạo</h2>
+
+						</div>
+					 <div class="row d-flex align-items-center">
+
+						<!-- SCREENSHOTS CAROUSEL -->
+									 <!-- CONTENT IMAGE -->
+						<div class="col-md-12 col-lg-6 animated" data-animation="fadeInRight" data-animation-delay="500">
+							<div class="content-img">
+								<img class="lazy img-fluid" data-src="{% static "assets/img/devices/about-img.png" %}" alt="content-image" width="50%;"/>
+							 </div>
+						</div>
+
+
+						<!-- CONTENT TEXT -->
+						 <div class="col-md-12 col-lg-6">
+							 <div class="content-txt ind-45">
+
+								<!-- Title -->
+								<h5 class="h5-md animated" data-animation="fadeInLeft" data-animation-delay="700">
+									 Chương trình chuẩn quốc tế cho từng cá nhân
+								</h5>
+
+								<!-- Text -->
+								<p class="animated" data-animation="fadeInLeft" data-animation-delay="400">
+									 ELSA SO SÁNH CÁCH BẠN PHÁT ÂM VỚI GIỌNG BẢN XỨ NHẰM PHÂN TÍCH LỖI SAI VÀ HƯỚNG DẪN BẠN CÁCH UỐN LƯỠI ĐỂ PHÁT ÂM CHUẨN XÁC HƠN
+								</p>
+
+								<!-- Title -->
+								<h5 class="h5-md animated" data-animation="fadeInLeft" data-animation-delay="500">
+									 Lộ trình học tùy biến
+								</h5>
+
+								<!-- Text -->
+								<p class="animated" data-animation="fadeInLeft" data-animation-delay="600">
+									ELSA SẼ THIẾT KẾ MỘT LỘ TRÌNH RIÊNG TÙY THEO CẤP ĐỘ VÀ TIẾN ĐỘ CỦA BẠN.
+								</p>
+
+								<!-- Title -->
+								<h5 class="h5-md animated" data-animation="fadeInLeft" data-animation-delay="700">
+									 Tiến bộ từng ngày qua hệ thống chấm điểm thông minh
+								</h5>
+
+								<!-- Text -->
+								<p class="animated" data-animation="fadeInLeft" data-animation-delay="800">
+									 THEO DÕI MỨC ĐỘ CẢI THIỆN PHÁT ÂM CỦA MÌNH TỪNG NGÀY, TỪNG TUẦN VÀ THEO TỪNG BÀI. BẠN CÓ THỂ THẤY ĐƯỢC RÕ RÀNG SỰ TIẾN BỘ CỦA MÌNH QUA TỪNG GIAI ĐOẠN KHI SỬ DỤNG ỨNG DỤNG.
+								</p>
+
+
+							 </div>
+						 </div>	<!-- END CONTENT TEXT -->
+
+					 </div>	   <!-- End row -->
+
+
+				 </div>	   <!-- End container -->
+				 <div class="container text-center">
+						 <!-- Button -->
+						<a href="#register" class="btn btn-yellow animated" data-animation="fadeInUp" data-animation-delay="500">
+							 ĐĂNG KÝ NGAY
+						</a>
+
+				 </div>
+			</section>	<!-- END CONTENT-1 -->
+
+			<!-- CONTENT-4
+			============================================= -->
+			<section id="content-4" class="bg-scroll bg-lightgrey wide-60 content-section division">
+				<div class="container">
+					 <div class="row d-flex align-items-center">
+
+
+							 <div class="col-md-12 col-lg-6 m-bottom-40">
+							<div class="row">
+
+								<h2 class="h2-lg">TRỞ THÀNH CAO THỦ TIẾNG ANH</h2>
+								<!-- STATISTIC BLOCK #1 -->
+								<div class="col-sm-12 col-md-6 b-bottom b-right">
+									<div class="statistic-block text-center box-icon red-icon animated" data-animation="fadeInUp" data-animation-delay="300">
+										<span class="pe-7s-smile"></span>
+										<!-- <div class="statistic-number">1154</div> -->
+										<p class="p-md">80% người dùng phát âm chuẩn xác hơn sau khi dùng ELSA</p>
+									</div>
+								</div>
+
+								<!-- STATISTIC BLOCK #2 -->
+								<div class="col-sm-12 col-md-6 b-bottom">
+									<div class="statistic-block text-center box-icon red-icon animated" data-animation="fadeInUp" data-animation-delay="400">
+										<span class="pe-7s-help2"></span>
+										<!-- <div class="statistic-number">409</div> -->
+										<p class="p-md">Đạt điểm cao hơn trong các kì thi nói tiếng Anh (IELTS,TOELF, TOEIC)</p>
+									</div>
+								</div>
+
+								<!-- STATISTIC BLOCK #3 -->
+								<div class="col-sm-12 col-md-6 b-right">
+									<div class="statistic-block text-center box-icon red-icon animated" data-animation="fadeInUp" data-animation-delay="500">
+										<span class="pe-7s-users"></span>
+										<!-- <div class="statistic-number">869</div> -->
+										<p class="p-md">Dễ dàng tiếp cận với công việc mơ ước với khả năng phát âm chuẩn khi phỏng vấn việc làm</p>
+									</div>
+								</div>
+
+								<!-- STATISTIC BLOCK #4 -->
+								<div class="col-sm-12 col-md-6">
+									<div class="statistic-block text-center box-icon red-icon animated" data-animation="fadeInUp" data-animation-delay="600">
+										<span class="pe-7s-coffee"></span>
+										<!-- <div class="statistic-number">901</div> -->
+										<p class="p-md">Giao tiếp sành điệu, tự tin như người bản xứ</p>
+									</div>
+								</div>
+								<div class="container text-center">
+										<!-- Button -->
+									 <a href="#register" class="btn btn-yellow animated" data-animation="fadeInUp" data-animation-delay="500">
+											ĐĂNG KÝ NGAY
+									 </a>
+
+								</div>
+
+
+							</div>
+						</div>	<!-- END STATISTIC BLOCKS -->
+
+
+						 <!-- CONTENT IMAGE -->
+						<div class="col-md-12 col-lg-6 animated" data-animation="fadeInLeft" data-animation-delay="500">
+							<div class="content-img">
+								<img class="lazy img-fluid" data-src="{% static "assets/img/devices/feature-img.png" %}" alt="content-image" width="75%;" />
+							 </div>
+						</div>
+
+
+					 </div>	   <!-- End row -->
+				 </div>	   <!-- End container -->
+
+			</section>	<!-- END CONTENT-4 -->
+
+			<section class="bg-lightgrey wide-50" style="margin-bottom: 0 !important;">
+				<div class="container text-center">
+					<div class="row">
+						<div class="col-md-10 offset-md-1 section-title">
+							<!-- Title 	-->
+							<h2 class="h2-lg">CÒN CHẦN CHỜ GÌ NỮA MÀ KHÔNG ĐĂNG KÝ NGAY</h2>
+							<a href="#register" class="btn btn-yellow">ĐĂNG KÝ NGAY</a>
+							<!-- <div class="text-center" style="margin-top: 50px;"> -->
+
+							<!-- </div> -->
+						</div>
 					</div>
-					<div class="center">
-						<a style="width: 100%;" class="waves-effect waves-light paypal-btns waves-effect waves-light modal-trigger" href="#payment-modal">Upgrade Now</a>
+				</div>
+			</section>
+
+			<section id="features-4" class="wide-80 bg-lightgrey featuress-section" style="padding-top: 0 !important; padding-bottom: 0 !important;">
+
+				<div class="bg-scroll bg-inner bg-purple division ">
+					<div class="container white-color">
+						 <div class="row d-flex align-items-center">
+
+							<!-- LEFT SIDE CONTENT -->
+							<div class="col-md-4 text-right">
+
+
+								<!-- FEATURE BOX #1 -->
+								<div class="fbox-4 box-icon-md m-bottom-35 ind-15 animated" data-animation="fadeInRight" data-animation-delay="300">
+
+									<!-- Icon -->
+									<span class="pe-7s-news-paper"></span>
+
+									<!-- Title -->
+									<h5 class="h5-md">Bài kiểm tra phát âm đầu vào</h5>
+
+									<!-- Text -->
+									<!-- <p>Purus ipsum neque primis libero tempor posuere in ligula varius ipsum</p> -->
+
+								</div>
+
+
+								<!-- FEATURE BOX #2 -->
+								<div class="fbox-4 box-icon-md ind-15 animated" data-animation="fadeInRight" data-animation-delay="400">
+
+									<!-- Icon -->
+									<span class="pe-7s-world"></span>
+
+									<!-- Title -->
+									<h5 class="h5-md">12 cấp độ chuẩn quốc tế</h5>
+
+									<!-- Text -->
+									<!-- <p>Semper a augue suscipit, luctus neque purus ipsum neque primis libero</p> -->
+
+								</div>
+
+
+							</div>	<!--END LEFT SIDE CONTENT -->
+
+
+							<!-- FEATURE IMAGE -->
+							<div class="col-md-4">
+								<div class="fbox-4-img text-center ind-10">
+
+									<!-- Change the link HERE!!! -->
+									<!-- <a class="video-popup" href="https://www.youtube.com/watch?v=kuceVNBTJio"> -->
+
+										<!-- Play Icon -->
+										<!-- <div class="video-block-wrapper"><div class="play-icon-green"></div></div> -->
+
+										<!-- Preview Image -->
+										<img class="lazy img-fluid" data-src="{% static "assets/img/devices/about-img.png" %}" alt="features-image">
+
+									</a>
+
+								</div>
+							</div>
+
+
+							<!-- RIGHT SIDE CONTENT -->
+							<div class="col-md-4">
+
+
+								<!-- FEATURE BOX #3 -->
+								<div class="fbox-4 box-icon-md m-bottom-35 ind-15 animated" data-animation="fadeInLeft" data-animation-delay="300">
+
+									<!-- Icon -->
+									<span class="pe-7s-volume"></span>
+
+									<!-- Title -->
+									<h5 class="h5-md">800 bài học phát âm</h5>
+
+									<!-- Text -->
+									<!-- <p>Semper a augue suscipit, luctus neque purus ipsum neque primis libero</p> -->
+
+								</div>
+
+
+								<!-- FEATURE BOX #4 -->
+								<div class="fbox-4 box-icon-md ind-15 animated" data-animation="fadeInLeft" data-animation-delay="400">
+
+									<!-- Icon -->
+									<span class="pe-7s-notebook"></span>
+
+									<!-- Title -->
+									<h5 class="h5-md">Kho từ điển tiếng Anh phát âm chuyên dụng </h5>
+
+									<!-- Text -->
+									<!-- <p>Luctus neque purus ipsum neque primis libero tempor ligula varius ipsum</p> -->
+
+								</div>
+
+
+							</div>	<!-- END RIGHT SIDE CONTENT -->
+
+
+						 </div>	   <!-- End row -->
+					 </div>	   <!-- End container -->
+				 </div>		<!-- End Inner Background -->
+
+				 </div>
+
+
+			</section>	<!-- END FEATURES-4 -->
+
+			<section id="team-1" class="bg-fixed bg-lightgrey wide-50 team-section division">
+				<div class="container">
+
+
+					 <!-- SECTION TITLE -->
+					<div class="row">
+						<div class="col-md-10 offset-md-1 section-title">
+
+							<!-- Title 	-->
+							<h2 class="h2-md">ĐỘI NGŨ CHUYÊN GIA QUỐC TẾ</h2>
+
+							<!-- Text -->
+							<!-- <p>ELSA toàn cao thủ quốc tế!
+							</p> -->
+
+						</div> 	 <!-- End row -->
+					</div>	 <!-- END SECTION TITLE -->
+
+
+					<div class="row">
+
+
+						<!-- TEAM MEMBER #1 -->
+						<div class="col-md-6 col-lg-3 animated" data-animation="fadeInUp" data-animation-delay="300">
+							<div class="team-member green-hover">
+								<div class="box-line"></div>
+
+								<!-- Team Member Photo -->
+								<div class="team-member-photo">
+									<img class="lazy img-fluid" data-src="{% static "assets/img/about/vu.png" %}" alt="Vu Van CEO">
+								</div>
+
+								<!-- Team Member Meta -->
+								<div class="team-img-meta">
+									<h5 class="h5-sm">Vu Van</h5>
+									<span>CO-FOUNDER/CEO</span>
+
+									<!-- Social Icons -->
+									<div class="tm-social clearfix">
+										<ul class="text-center clearfix">
+											<li><a href="#" class="ico-linkedin"><i class="fab fa-linkedin-in"></i></a></li>
+											<li><a href="#" class="ico-twitter"><i class="fab fa-twitter"></i></a></li>
+
+											<!--
+											<li><a href="#" class="ico-behance"><i class="fab fa-behance"></i></a></li>
+											<li><a href="#" class="ico-instagram"><i class="fab fa-instagram"></i></a></li>
+											<li><a href="#" class="ico-pinterest"><i class="fab fa-pinterest-p"></i></a></li>
+											<li><a href="#" class="ico-google-plus"><i class="fab fa-google-plus-g"></i></a></li>
+
+											<li><a href="#" class="ico-tumblr"><i class="fab fa-tumblr"></i></a></li>
+											<li><a href="#" class="ico-youtube"><i class="fab fa-youtube"></i></a></li>
+											<li><a href="#" class="ico-vk"><i class="fab fa-vk"></i></a></li>-->
+										</ul>
+									</div>
+
+								</div>
+
+							</div>
+						</div>	<!-- END TEAM MEMBER #1 -->
+
+
+						<!-- TEAM MEMBER #2 -->
+						<div class="col-md-6 col-lg-3 animated" data-animation="fadeInUp" data-animation-delay="400">
+							<div class="team-member green-hover">
+								<div class="box-line"></div>
+
+								<!-- Team Member Photo -->
+								<div class="team-member-photo">
+									<img class="lazy img-fluid" data-src="{% static "assets/img/about/xavier.png" %}" alt="Xavi CTO">
+								</div>
+
+								<!-- Team Member Meta -->
+								<div class="team-img-meta">
+									<h5 class="h5-sm">Xavier Anguera</h5>
+									<span>CO-FOUNDER/CTO</span>
+
+									<!-- Social Icons -->
+									<div class="tm-social clearfix">
+										<ul class="text-center clearfix">
+											<li><a href="#" class="ico-linkedin"><i class="fab fa-linkedin-in"></i></a></li>
+											<li><a href="#" class="ico-twitter"><i class="fab fa-twitter"></i></a></li>
+
+											<!--
+											<li><a href="#" class="ico-behance"><i class="fab fa-behance"></i></a></li>
+											<li><a href="#" class="ico-instagram"><i class="fab fa-instagram"></i></a></li>
+											<li><a href="#" class="ico-pinterest"><i class="fab fa-pinterest-p"></i></a></li>
+											<li><a href="#" class="ico-google-plus"><i class="fab fa-google-plus-g"></i></a></li>
+											<li><a href="#" class="ico-linkedin"><i class="fab fa-linkedin-in"></i></a></li>
+											<li><a href="#" class="ico-tumblr"><i class="fab fa-tumblr"></i></a></li>
+											<li><a href="#" class="ico-youtube"><i class="fab fa-youtube"></i></a></li>
+											<li><a href="#" class="ico-vk"><i class="fab fa-vk"></i></a></li>-->
+										</ul>
+									</div>
+
+								</div>
+
+							</div>
+						</div>	<!-- END TEAM MEMBER #2 -->
+
+
+						<!-- TEAM MEMBER #3 -->
+						<div class="col-md-6 col-lg-3 animated" data-animation="fadeInUp" data-animation-delay="500">
+							<div class="team-member green-hover">
+								<div class="box-line"></div>
+
+								<!-- Team Member Photo -->
+								<div class="team-member-photo">
+									<img class="lazy img-fluid" data-src="{% static "assets/img/about/tia.png" %}" alt="Tia Product Manager">
+								</div>
+
+								<!-- Team Member Meta -->
+								<div class="team-img-meta">
+									<h5 class="h5-sm">Tia Gao</h5>
+									<span>PRODUCT MANAGER</span>
+
+									<!-- Social Icons -->
+									<div class="tm-social clearfix">
+										<ul class="text-center clearfix">
+											<li><a href="#" class="ico-linkedin"><i class="fab fa-linkedin-in"></i></a></li>
+											<li><a href="#" class="ico-twitter"><i class="fab fa-twitter"></i></a></li>
+
+											<!--
+											<li><a href="#" class="ico-behance"><i class="fab fa-behance"></i></a></li>
+											<li><a href="#" class="ico-instagram"><i class="fab fa-instagram"></i></a></li>
+											<li><a href="#" class="ico-pinterest"><i class="fab fa-pinterest-p"></i></a></li>
+											<li><a href="#" class="ico-google-plus"><i class="fab fa-google-plus-g"></i></a></li>
+											<li><a href="#" class="ico-linkedin"><i class="fab fa-linkedin-in"></i></a></li>
+											<li><a href="#" class="ico-tumblr"><i class="fab fa-tumblr"></i></a></li>
+											<li><a href="#" class="ico-youtube"><i class="fab fa-youtube"></i></a></li>
+											<li><a href="#" class="ico-vk"><i class="fab fa-vk"></i></a></li>-->
+										</ul>
+									</div>
+
+								</div>
+
+							</div>
+						</div>	<!-- END TEAM MEMBER #3 -->
+
+
+						<!-- TEAM MEMBER #4 -->
+						<div class="col-md-6 col-lg-3 animated" data-animation="fadeInUp" data-animation-delay="600">
+							<div class="team-member green-hover">
+								<div class="box-line"></div>
+
+								<!-- Team Member Photo -->
+								<div class="team-member-photo">
+									<img class="lazy img-fluid" data-src="{% static "assets/img/about/ganna.png" %}" alt="Ganna Speech Scientists">
+								</div>
+
+								<!-- Team Member Meta -->
+								<div class="team-img-meta">
+									<h5 class="h5-sm">Ganna Raboshchuk</h5>
+									<span>SPEECH SCIENTIST</span>
+
+									<!-- Social Icons -->
+									<div class="tm-social clearfix">
+										<ul class="text-center clearfix">
+											<li><a href="#" class="ico-linkedin"><i class="fab fa-linkedin-in"></i></a></li>
+											<li><a href="#" class="ico-twitter"><i class="fab fa-twitter"></i></a></li>
+										</ul>
+									</div>
+
+								</div>
+
+							</div>
+						</div>	<!-- END TEAM MEMBER #4 -->
+
+
+					</div>	    <!-- End row -->
+
+
+					<!-- JOIN TEAM BUTTON -->
+					<div class="row">
+						<div class="col-lg-10 offset-lg-1">
+							<div class="join-team text-center m-top-25">
+
+								<!-- Button -->
+								<a href="#register" class="btn btn-yellow">ĐĂNG KÝ NGAY</a>
+
+							</div>
+						</div>
+					</div>	<!-- END JOIN TEAM BUTTON -->
+
+
+				</div>	    <!-- End container -->
+			</section>	<!-- END TEAM-1 -->
+
+				<!-- MORE APPS
+			============================================= -->
+			<section id="more-apps" class="wide-60 moreapps-section division">
+				<div class="container">
+
+
+					<!-- SECTION TITLE -->
+					<div class="row">
+						<div class="col-md-10 offset-md-1 section-title">
+
+							<!-- Title 	-->
+							<h2 class="h2-md">THAM GIA CỘNG ĐỒNG 3 TRIỆU NGƯỜI HỌC ELSA TOÀN CẦU</h2>
+
+						</div>
+					</div>	 <!-- END SECTION TITLE -->
+
+
+					<div class="row">
+						<div class="col-lg-10 offset-lg-1">
+							<div class="row">
+
+								<!-- OTHER APP #1 -->
+								<div class="col-md-4 animated" data-animation="fadeInUp" data-animation-delay="300">
+									<div class="more-app-box text-center m-bottom-40">
+
+										<div class="m-img">
+											<img class="lazy img-fluid" data-src="{% static "assets/img/backgrounds/maxresdefault.jpg" %}" width="200" height="150" alt="app-logo">
+										</div>
+
+										<!-- Text -->
+										<p>Hơn 2 triệu người dùng trên toàn thế giới</p>
+
+
+									</div>
+								</div>	<!-- END OTHER APP #1 -->
+
+								<!-- OTHER APP #2 -->
+								<div class="col-md-4 animated" data-animation="fadeInUp" data-animation-delay="400">
+									<div class="more-app-box text-center m-bottom-40">
+
+										<div class="m-img">
+											<img class="lazy img-fluid" data-src="{% static "assets/img/mention/sxsw-prize.png" %}" width="100%" height="100" alt="SXSW">
+										</div>
+
+										<!-- Text -->
+										<p>Giải Nhất Cuộc Thi Giành Cho Các Startup Giáo Dục Uy Tín Tại Mỹ (SXSWedu)</p>
+
+
+									</div>
+								</div>	<!-- END OTHER APP #2 -->
+
+								<!-- OTHER APP #3 -->
+								<div class="col-md-4 animated" data-animation="fadeInUp" data-animation-delay="500">
+									<div class="more-app-box text-center m-bottom-40">
+
+										<div class="m-img">
+											<img class="lazy img-fluid" data-src="{% static "assets/img/devices/phone-demo.png" %}" width="100%" height="150" alt="app-logo">
+										</div>
+
+
+										<!-- Text -->
+										<p>Chương trình học được chuẩn hóa quốc tế. Áp dụng cho một số chương trình học ngoại ngữ bổ sung MBA tại Mỹ</p>
+
+
+									</div>
+								</div>	<!-- END OTHER APP #3 -->
+
+							</div>
+
+						</div>
+					</div>	 <!-- End row -->
+					<div class="container text-center">
+							<!-- Button -->
+						 <a href="#register" class="btn btn-yellow animated" data-animation="fadeInUp" data-animation-delay="500">
+								ĐĂNG KÝ NGAY
+						 </a>
+
 					</div>
-					<p></p>
-				</div>
-			</div>
-		</div>
-
-		<div class="details container">
-			<!-- <div class="details container"> -->
-				<h5>How to activate your code</h5>
-				<p>Once you submit your payment, ELSA team will email you <span class="highlight underline">within 24 hours (Exclude weekend/public holidays) </span> with an activation code to unlock ELSA PRO. Please check your INBOX/SPAM.</h3>
-				<p>For any questions or issues with the purchase, please contact us at <a href="mailto:support@elsanow.io" data-rel="external">support@elsanow.io</a></p>
-		</div>
-		<!-- </div> -->
 
 
+				</div>	   <!-- End container -->
+			</section>	<!-- END MORE APPS -->
 
-		<!-- Payment Modal Structure -->
-		<div id="payment-modal" class="modal" style="width: 75vw;">
-			<div class="modal-content">
-				<h5><strong>Pay with PayPal</strong></h5>
-				<!-- need to add paypal form here -->
-				<form action="https://www.sandbox.paypal.com/cgi-bin/webscr" method="post" target="_top">
-					<input type="hidden" name="cmd" value="_s-xclick">
-					<input type="hidden" name="hosted_button_id" value="{{paypal_code}}">
-					<table id="paypal-table" style="color: black !important; width: 100%; text-align: center !important;">
-					<tr><td><input type="hidden" name="on0" value="Elsa Pro Membership">Elsa Pro Membership</td></tr><tr><td>
-						<select name="os0" id="paypal-select" style="width: 40%;">
-						<option value="lifetime_membership">lifetime_membership (80% OFF) $79.99 USD</option>
-						<option value="one_year_credit">one_year_credit (20% OFF) $23.99 USD</option>
-					</select> </td></tr>
-					</table>
-					<input type="hidden" name="currency_code" value="USD">
-					<div style="text-align: center; margin-top: 10px;">
-						<button id="paypal-button" style="color: white; font-size: 20px; background: #036fba; padding: 10px; border-radius: 10px;width: 25%;">Buy Now</button>
+			<!-- TESTIMONIALS-1
+			============================================= -->
+			<section id="reviews-1" class="wide-100 reviews-section division">
+				<div class="container">
+
+
+					<!-- SECTION TITLE -->
+					<div class="row">
+						<div class="col-md-10 offset-md-1 section-title">
+
+							<!-- Title 	-->
+							<h2 class="h2-lg">NGƯỜI DÙNG NÓI GÌ VỀ ELSA</h2>
+
+
+						</div>
+					</div>	 <!-- END SECTION TITLE -->
+
+
+					<!-- TESTIMONIALS CAROUSEL -->
+					<div class="reviews-carousel">
+						<div class="center slider">
+
+								<!-- TESTIMONIAL #1 -->
+								<div class="review-1">
+
+									<!-- Testimonial Author -->
+									<div class="testimonial-avatar text-center">
+										<img class="lazy" data-src="{% static "assets/img/testimonials/vinh.JPG" %}" alt="review-author">
+										<p class="testimonial-autor">Vinh Phạm, Google Play Store</p>
+									</div>
+
+									<!-- App Rating -->
+									<div class="app-rating m-bottom-15">
+										<i class="fas fa-star"></i>
+										<i class="fas fa-star"></i>
+										<i class="fas fa-star"></i>
+										<i class="fas fa-star"></i>
+										<i class="fas fa-star"></i>
+									</div>
+
+									<!-- Testimonial Text -->
+									<p>Công nghệ nhận diện giọng nói người dùng và so sánh trực tiếp với giọng bản xứ. Đây sẽ là một bước tiến lớn so với cách học tiếng Anh truyền thống
+									</p>
+
+								</div>	<!-- END TESTIMONIAL #1 -->
+
+
+								<!-- TESTIMONIAL #2 -->
+								<div class="review-1">
+
+									<!-- Testimonial Author -->
+									<div class="testimonial-avatar text-center">
+										<img class="lazy" data-src="{% static "assets/img/testimonials/mai.jpg" %}" alt="review-author">
+										<p class="testimonial-autor">Mai Nguyễn, Giám đốc thương hiệu, P&G</p>
+									</div>
+
+									<!-- App Rating -->
+									<div class="app-rating m-bottom-15">
+										<i class="fas fa-star"></i>
+										<i class="fas fa-star"></i>
+										<i class="fas fa-star"></i>
+										<i class="fas fa-star"></i>
+										<i class="fas fa-star-half"></i>
+									</div>
+
+									<!-- Testimonial Text -->
+									<p>Tôi yêu ELSA. Nó thật sự rất tốt. Khả năng nói tiếng Anh của tôi dần được hoàn thiện mỗi ngày khi dùng ELSA
+									</p>
+
+								</div>	<!-- END TESTIMONIAL #2 -->
+
+
+								<!-- TESTIMONIAL #3 -->
+								<div class="review-1">
+
+									<!-- Testimonial Author -->
+									<div class="testimonial-avatar text-center">
+										<img class="lazy" data-src="{% static "assets/img/testimonials/thinh.jpg" %}" alt="review-author">
+										<p class="testimonial-autor">Bảo Thịnh, Chuyên Gia Truyền Thông Kĩ Thuật Số</p>
+									</div>
+
+									<!-- App Rating -->
+									<div class="app-rating m-bottom-15">
+										<i class="fas fa-star"></i>
+										<i class="fas fa-star"></i>
+										<i class="fas fa-star"></i>
+										<i class="fas fa-star"></i>
+										<i class="fas fa-star"></i>
+									</div>
+
+									<!-- Testimonial Text -->
+									<p>Người bạn đồng hành dễ thương, thời thượng và hoàn hảo. Đây là lần đầu tiên tôi tin rằng một ứng dụng có thể giúp tôi cải thiện tiếng Anh một cách dễ dàng và hiệu quả như vậy. Cám ơn ELSA
+									</p>
+
+								</div>	<!-- END TESTIMONIAL #3 -->
+
+						</div>
+					</div>	<!-- TESTIMONIALS CAROUSEL -->
+
+
+				</div>	   <!-- End container -->
+			</section>	<!-- END TESTIMONIALS-1 -->
+
+			<!-- PRESS-1
+			============================================= -->
+			<div id="press-1" class="bg-lightgrey wide-100 press-section division">
+			<div class="container">
+
+
+				<!-- SECTION TITLE -->
+				<div class="row">
+					<div class="col-md-10 offset-md-1 section-title">
+
+						<!-- Title 	-->
+						<h2 class="h2-lg">Báo Chí Nói Gì Về ELSA</h2>
+
 					</div>
-				</form>
-
-				</div>
-
-				<div class="modal-footer">
-					<a href="#!" class="modal-action modal-close waves-effect waves-green btn-flat">Close</a>
-				</div>
-			</div>
-
-		</div>
+				</div>	 <!-- END SECTION TITLE -->
 
 
+				<div class="row">
 
-		<!-- Javascript -->
-		<script src="{% static "assets/js/jquery-1.11.1.min.js" %}"></script>
-		<script src="https://cdn.rawgit.com/nnattawat/flip/master/dist/jquery.flip.min.js"></script>
-		<script src="{% static "assets/bootstrap/js/bootstrap.min.js" %}"></script>
-		<script src="{% static "assets/js/jquery.backstretch.min.js" %}"></script>
-		<script src="{% static "assets/js/wow.min.js" %}"></script>
-		<script src="{% static "assets/js/retina-1.1.0.min.js" %}"></script>
-		<script src="{% static "assets/js/jquery.magnific-popup.min.js" %}"></script>
-		<script src="//cdnjs.cloudflare.com/ajax/libs/Readmore.js/2.1.0/readmore.min.js"></script>
-		<script src="{% static "assets/js/scripts.js" %}"></script>
+					<!-- PRESS LOGO IMAGE -->
+					<div class="col-sm-6 col-md-3 animated" data-animation="fadeInUp" data-animation-delay="300">
+						<div class="press-logo">
+							<a href="https://ybox.vn/hoc-tap/elsa-speak-ung-dung-giup-ban-ban-tieng-anh-chuan-nhu-nguoi-ban-ngu-300168">
+								<img class="lazy img-fluid" data-src="{% static "assets/img/mention/ybox.jpeg" %}" alt="press-logo" />
+							</a>
+						</div>
+					</div>
 
-		<script>
-		$(document).ready(function(){
-			$('select').material_select();
-			$('.modal').modal();
-			$('#paypal-submit').click(function() {
-				$('.paypal-form').submit();
-			})
+
+					<!-- PRESS LOGO IMAGE -->
+					<!-- <div class="col-sm-6 col-md-2 animated" data-animation="fadeInUp" data-animation-delay="500">
+						<div class="press-logo">
+							<a href="https://vnexpress.net/tin-tuc/giao-duc/hoc-tieng-anh/forbes-danh-gia-cao-phan-mem-hoc-tieng-anh-made-in-vietnam-3461685.html">
+								<img class="img-fluid" src="{% static "assets/img/mention/vn-express.png" %}" alt="press-logo" style="height: 100px !important"/>
+							</a>
+						</div>
+					</div> -->
+
+						<!-- PRESS LOGO IMAGE -->
+						<div class="col-sm-6 col-md-3 animated" data-animation="fadeInUp" data-animation-delay="400">
+							<div class="press-logo">
+								<a href="http://kenh14.vn/bao-my-het-loi-ca-ngoi-ung-dung-hoc-tieng-anh-cua-co-gai-nguoi-viet-20160901125935953.chn">
+									<img class="lazy img-fluid" data-src="{% static "assets/img/mention/kenh14.jpeg" %}" alt="press-logo" />
+								</a>
+							</div>
+						</div>
+
+					<!-- PRESS LOGO IMAGE -->
+					<div class="col-sm-6 col-md-3 animated" data-animation="fadeInUp" data-animation-delay="600">
+						<div class="press-logo">
+							<a href="https://tuoitrenews.vn/business/33688/two-vietnamese-app-developers-crowned-champions-at-us-eduinnovation-contest">
+								<img class="lazy img-fluid" data-src="{% static "assets/img/mention/tuoitre.png" %}" alt="press-logo" />
+							</a>
+						</div>
+					</div>
+
+					<!-- PRESS LOGO IMAGE -->
+					<div class="col-sm-6 col-md-3 animated" data-animation="fadeInUp" data-animation-delay="600">
+						<div class="press-logo">
+							<a href="https://tinhte.vn/threads/android-beta-elsa-choi-game-de-noi-tieng-anh-tot-hon.2539225/">
+								<img class="lazy img-fluid" data-src="{% static "assets/img/mention/tinhte.png" %}" alt="press-logo" />
+							</a>
+						</div>
+					</div>
+
+					<!-- PRESS LOGO IMAGE -->
+					<!-- <div class="col-sm-6 col-md-2 animated" data-animation="fadeInUp" data-animation-delay="600">
+						<div class="press-logo">
+							<a href="https://500.co/vietnam/">
+								<img class="img-fluid" src="{% static "assets/img/mention/500-startups.png" %}" alt="press-logo" />
+							</a>
+						</div>
+					</div> -->
+
+
+				</div>    <!-- End row -->
+
+
+				<!-- PRESS TEXT -->
+				<div class="row">
+					<div class="col-lg-10 offset-lg-1">
+						<div class="press-txt text-center m-top-20">
+							<!-- Button -->
+							<a href="#reviews-1" class="btn btn-yellow">ĐĂNG KÝ NGAY</a>
+
+						</div>
+					</div>
+				</div>	<!-- END PRESS TEXT -->
+
+
+			</div>	   <!-- End container -->
+		</div>	  <!-- END PRESS-1 -->
+
+			<!-- DOWNLOAD App Screen
+			============================================= -->
+			<section id="download-2" class="wide-50 download-section" style="padding-top: 0 !important;">
+				<div class="bg-scroll bg-dark division">
+					<div class="container white-color">
+						 <div class="row d-flex align-items-center">
+
+
+							<!-- DOWNLOAD TXT -->
+							<div class="col-md-7 col-lg-7">
+								<div class="download-txt ind-45">
+
+
+									<!-- Title -->
+									<h2 class="h2-xs animated" data-animation="fadeInRight" data-animation-delay="100">
+										 Hãy nói tiếng anh hằng ngày cùng ELSA
+									</h2>
+
+									<!-- Text -->
+									<!-- <p class="p-lg animated" data-animation="fadeInRight" data-animation-delay="400">
+										 Feugiat eros, ac tincidunt ligula massa in faucibus orci luctus posuere cubilia curae integer
+										 congue leo metus
+									</p> -->
+
+									<!-- HERO STORE BADGES -->
+									<div class="stores-badge animated" data-animation="fadeInRight" data-animation-delay="100">
+
+										<!-- AppStore -->
+										<a href="https://itunes.apple.com/us/app/elsa-speak/id1083804886" class="store">
+											<img class="lazy appstore-white" data-src="{% static "assets/vn/images/store_badges/appstore-tra-white.png" %}" width="155" height="50" alt="appstore-logo">
+										</a>
+
+										<!-- Google Play -->
+										<a href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa" class="store">
+											<img class="lazy googleplay-white" data-src="{% static "assets/vn/images/store_badges/googleplay-tra-white.png" %}" width="164" height="50" alt="googleplay-logo">
+										</a>
+
+									</div>
+
+
+								</div>
+							</div>	<!--END DOWNLOAD TXT -->
+
+
+							<!-- DOWNLOAD IMAGE -->
+							<div class="col-md-5 col-lg-4 offset-lg-1 animated" data-animation="fadeInLeft" data-animation-delay="500">
+								<div class="download-2-img text-center ind-15">
+									<img class="lazy img-fluid" data-src="{% static "assets/img/devices/about-img.png" %}" alt="download-image">
+								</div>
+							</div>
+
+
+						 </div>	   <!-- End row -->
+					 </div>	   <!-- End container -->
+				 </div>		<!-- End Inner Background -->
+			</section>	<!-- END DOWNLOAD-2 -->
+
+
+			<!-- FAQs -->
+			<section id="faqs-1" class="bg-fixed wide-70 faqs-section division">
+				<div class="container">
+
+
+					<!-- SECTION TITLE -->
+					<div class="row">
+						<div class="col-md-10 offset-md-1 section-title">
+							<!-- Title 	-->
+							<h2 class="h2-lg">Các câu hỏi thường gặp</h2>
+
+						</div> 	 <!-- End row -->
+					</div>	 <!-- END SECTION TITLE -->
+
+
+					<div class="row">
+
+
+						<!-- QUESTIONS HOLDER -->
+						<div class="col-lg-6 col-sm-12">
+							<div class="questions-holder ind-30">
+
+
+								<!-- QUESTION #1 -->
+								<div class="question animated" data-animation="fadeInUp" data-animation-delay="300">
+
+									<!-- Question -->
+									<h5 class="h5-sm">Sau khi tôi đăng ký thành viên, tôi sẽ được truy cập những gì/bài học gì? </h5>
+
+									<!-- Answer -->
+									<p>Bạn sẽ có quyền truy cập tất cả chức năng và nội dung học của ELSA, không giới hạn số lượng bài học để luyện tập. Bạn sẽ có quyền cập nhật các nội dung/bài học/ chức năng mới mỗi 2 tuần.
+									</p>
+
+								</div>
+
+
+								<!-- QUESTION #2 -->
+								<div class="question animated" data-animation="fadeInUp" data-animation-delay="400">
+
+									<!-- Question -->
+									<h5 class="h5-sm">Sau khi tôi đăng ký thành viên, tôi có quyền truy cập bài học trong thời gian bao lâu? </h5>
+
+									<!-- Answer -->
+									<p>Tùy thuộc vào gói thành viên bạn đăng ký: 1-3-6 tháng; 1 năm. Quyền truy cập của bạn sẽ hết hạn ngay khi gói thành viên của bạn hết hạn. Nếu bạn đăng ký gói Trọn đời (Lifetime membership), bạn sẽ được truy cập ELSA và chính sách hỗ trợ khách hàng trọn đời.
+									</p>
+
+								</div>
+
+
+								<!-- QUESTION #3 -->
+								<div class="question animated" data-animation="fadeInUp" data-animation-delay="500">
+
+									<!-- Question -->
+									<h5 class="h5-sm"> Làm sao để biết các chương trình ưu đãi của ELSA? </h5>
+
+									<!-- Answer -->
+									<p>Về các chương trình ưu đãi của ELSA, ELSA thường xuyên chạy các chương trình ưu đãi/ khuyến mãi vào những dịp đặc biệt trong năm như Ngày lễ của Mẹ, ngày quốc tế Thiếu Nhi,..v.v. Bạn có thể theo dõi trên các kênh truyền thông của ELSA như: ELSA Speak Facebook page, ELSA Speak Vietnam Facebook page, Email (tài khoản đăng ký với ELSA app)</p>
+
+								</div>
+
+
+								<!-- QUESTION #4 -->
+								<div class="question animated" data-animation="fadeInUp" data-animation-delay="600">
+
+									<!-- Question -->
+									<h5 class="h5-sm">Có phải khi tôi thanh toán thì app sẽ tự động cập nhật thành tài khoản PRO không? Sau khi thanh toán tôi sẽ nhận được gì ?</h5>
+
+									<!-- Answer -->
+									<p>Về thắc mắc của bạn: Nếu bạn thanh toán trực tiếp qua app (Trường hợp bạn có thẻ tín dụng kết nối trực tiếp với Google/iTune) thì app sẽ tự động cập nhật trực tiếp. Nếu bạn thanh toán qua Paypal hoặc chuyển khoản qua ngân hàng (trong trường hợp bạn thanh toán thông qua Discount link của một giáo viên nào đó). ELSA sẽ gửi mã kích hoạt và hướng dẫn qua email của bạn. Bạn chỉ cần làm theo hướng dẫn và ELSA app sẽ cập nhật qua PRO ngay.
+									</p>
+
+								</div>
+
+
+							</div>
+						</div>	<!-- END QUESTIONS HOLDER -->
+
+
+						<!-- QUESTIONS HOLDER -->
+						<div class="col-lg-6 col-sm-12">
+							<div class="questions-holder ind-30">
+
+
+								<!-- QUESTION #5 -->
+								<div class="question animated" data-animation="fadeInUp" data-animation-delay="300">
+
+									<!-- Question -->
+									<h5 class="h5-sm">Khi nào ELSA cập nhật bài học mới? </h5>
+
+									<!-- Answer -->
+									<p>ELSA cập nhật nội dung mới mỗi 2 tuần, bao gồm 10-15 bài học, xuyên suốt các chủ đề (Topics). Nếu bạn muốn đóng góp bài học/chủ đề mới cho ELSA, hãy gửi email cho chúng tôi, ELSA sẽ ghi nhận và sắp xếp chúng phù hợp cho từng đợt cập nhật bài học mới - sao cho sát với thực tế và nhu cầu của các bạn nhất
+									</p>
+
+								</div>
+
+
+								<!-- QUESTION #6 -->
+								<div class="question animated" data-animation="fadeInUp" data-animation-delay="400">
+
+									<!-- Question -->
+									<h5 class="h5-sm">ELSA có sử dụng được trên PC/Laptop không? </h5>
+
+									<!-- Answer -->
+									<p>Hiện tại, ELSA chỉ sử dụng được trên điện thoại Android/ iOS. Chưa thể sử dụng trên PC/Laptop và điện thoại hệ điều hành Blackberry, Window phone. Trong tương lai, ELSA sẽ cố gắng cải tiến để phục vụ người dùng tốt nhất. Theo dõi cập nhật tin tức từ ELSA tại blog
+									</p>
+
+								</div>
+
+
+								<!-- QUESTION #6 -->
+								<div class="question animated" data-animation="fadeInUp" data-animation-delay="500">
+
+									<!-- Question -->
+									<h5 class="h5-sm">Tôi đã mua mã kích hoạt nhưng vô tình xóa ELSA ra khỏi máy. Liệu có tải lại và dùng tiếp không? Nếu tôi đổi máy mới thì có sử dụng ELSA tiếp được không? </h5>
+
+									<!-- Answer -->
+									<p>Được. Bạn chỉ cần tải lại ( Android, iOS) và đăng nhập bằng tài khoản Pro (Pro account), nhấn Khôi phục mua hàng - Restore purchase (Profile - Hồ Sơ => Get ELSA Pro => Khôi phục mua hàng - Restore purchase) và làm theo hướng dẫn. Tải khoản của bạn sẽ tự động cập nhật.
+									</p>
+
+								</div>
+
+
+								<!-- QUESTION #7 -->
+								<div class="question animated" data-animation="fadeInUp" data-animation-delay="600">
+
+									<!-- Question -->
+									<h5 class="h5-sm">Tôi có thể sử dụng ELSA trên iPad hay máy tính bảng Android không? </h5>
+
+									<!-- Answer -->
+									<p> Vâng tất nhiên rồi. Tuy nhiên, hãy lưu ý riêng với iPad, hãy tải ELSA từ iTune store (như iPhone vậy). ELSA chưa hỗ trợ tối đa cho các thiết bị màn hình lớn nên một số design có thể gặp lỗi. Vì vậy, để đạt chất lượng tốt nhất, hãy sử dụng ELSA với iPhone hay điện thoại Android.
+									</p>
+
+								</div>
+
+
+							</div>
+						</div>	<!-- END  QUESTIONS HOLDER -->
+
+
+					</div>	<!-- End row -->
+
+
+					<!-- MORE QUESTIONS BUTTON -->
+					<div class="row">
+						<div class="col-md-12 text-center">
+							<div class="more-questions-btn animated" data-animation="fadeInUp" data-animation-delay="800">
+
+								<!-- Text -->
+								<h4 class="h4-xs txt-500">Bạn vẫn còn thắc mắc?</h4>
+
+								<!-- Button -->
+								<a href="/contact-vn" class="btn">Liên Hệ tại đây!</a>
+
+							</div>
+						</div>
+					</div>
+
+
+				</div>	   <!-- End container -->
+			</section>	<!-- END FAQs-1 -->
+
+
+			<!-- FOOTER-2
+			============================================= -->
+			<footer id="footer-2" class="bg-grey wide-60 footer division">
+				<div class="container">
+
+
+					<!-- FOOTER CONTENT -->
+					<div class="row d-flex align-items-center">
+
+
+						<!-- FOOTER ABOUT -->
+						<div class="col-md-8 col-lg-7">
+							<div class="footer-info p-right-30 m-bottom-40">
+
+								<!-- Footer Logo -->
+								<!-- For Retina Ready displays take a larger image, with double the amount of pixels that your image will be displayed (e.g 346 x 80 pixels) -->
+								<img class="lazy" data-src="{% static "assets/img/logo_grey_text.png" %}" width="50%" alt="footer-logo">
+
+								<!-- Text -->
+								<!-- <p>Elsa xin chúc mừng bạn đã tìm được quả trứng phục sinh
+								</p> -->
+								<!-- <div class="text-center"> -->
+									<!-- <a href="https://www.elsaspeak.com/welcomespecial" style="background: #f98eb"><button class="btn btn-purple" >
+										TRỨNG PHỤC SINH
+									</button>
+									</a> -->
+								<!-- </div> -->
+
+
+							</div>
+						</div>
+
+
+						<!-- FOOTER SOCIAL LINKS -->
+						<div class="col-md-4 col-lg-4 offset-lg-1">
+							<div class="footer-socials-links text-right m-bottom-25">
+
+								<!-- Social Links -->
+								<h5 class="h5-sm"><a href="https://www.facebook.com/elsaspeakvn/" class="foo-facebook">Facebook</a></h5>
+								<h5 class="h5-sm"><a href="https://twitter.com/elsa_speak" class="foo-twitter">Twitter</a></h5>
+								<h5 class="h5-sm"><a href="https://www.instagram.com/elsa_speak/" class="foo-instagram">Instagram</a></h5>
+
+
+								<!--
+								<h5 class="h5-sm"><a href="#" class="foo-behance">Facebook</a></h5>
+								<h5 class="h5-sm"><a href="#" class="foo-pinterest">Twitter</a></h5>
+								<h5 class="h5-sm"><a href="#" class="foo-linkedin">Instagram</a></h5>
+								<h5 class="h5-sm"><a href="#" class="google-plus">Dribbble</a></h5>
+								<h5 class="h5-sm"><a href="#" class="youtube">Twitter</a></h5>
+								<h5 class="h5-sm"><a href="#" class="foo-tumblr">Instagram</a></h5>
+								<h5 class="h5-sm"><a href="#" class="foo-vk">Dribbble</a></h5>
+								-->
+
+							</div>
+						</div>
+
+
+					</div>	<!-- END FOOTER CONTENT -->
+
+
+					<!-- BOTTOM FOOTER -->
+					<div class="bottom-footer">
+						<div class="row">
+
+
+							<!-- FOOTER COPYRIGHT -->
+							<div class="col-md-5">
+								<div class="footer-copyright">
+									<p>&copy; 2018 <span>Elsa CORP</span> All Rights Reserved</p>
+									<p>Email: <a href="mailto:sales@elsanow.io">sales@elsanow.io</a></p>
+									<p>Phone: <a href="tel:(+84) 962 787 362">(+84) 962 787 362</a></p>
+								</div>
+							</div>
+
+
+							<!-- FOOTER LINKS -->
+							<div class="col-md-7">
+								<div class="footer-links text-right">
+
+									<ul class="foo-links clearfix">
+										<!-- <li><a href="#">Editor Help</a></li> -->
+										<li><a href="https://www.elsaspeak.com/privacy">Privacy Policy</a></li>
+										<li><a href="https://www.elsaspeak.com/terms">Terms of Service</a></li>
+										<li><a href="https://elsaspeak.blog/">Blog</a></li>
+									</ul>
+
+								</div>
+							</div>
+
+
+						</div>	<!-- End row -->
+					</div>	<!-- END BOTTOM FOOTER -->
+
+
+				</div>	    <!-- End container -->
+			</footer>	<!-- END FOOTER-2 -->
+
+
+
+		</div>	<!-- END PAGE CONTENT -->
+
+
+
+
+		<!-- EXTERNAL SCRIPTS
+		============================================= -->
+		<script src="{% static "assets/vn/js/jquery-3.2.1.min.js" %}"></script>
+		<script src="{% static "assets/vn/js/bootstrap.min.js" %}"></script>
+		<script src="{% static "assets/vn/js/fontawesome-all.js" %}"></script>
+		<script src="{% static "assets/vn/js/modernizr.custom.js"%}"></script>
+		<script src="{% static "assets/vn/js/jquery.easing.js" %}"></script>
+		<!-- <script src="{% static "assets/vn/js/retina.js" %}"></script> -->
+		<script src="{% static "assets/flipclock/js/compiled/flipclock.js" %}"></script>
+		<script src="{% static "assets/vn/js/jquery.stellar.min.js" %}"></script>
+		<script src="{% static "assets/vn/js/jquery.scrollto.js" %}"></script>
+		<script src="{% static "assets/vn/js/jquery.appear.js" %}"></script>
+		<script src="{% static "assets/vn/js/slick.min.js" %}"></script>
+		<script src="{% static "assets/vn/js/jquery.magnific-popup.min.js" %}"></script>
+		<!-- <script src="{% static "assets/vn/js/formdata-polyfill/formdata.min.js" %}"></script> -->
+		<!-- <script src="https://cdn.jsdelivr.net/npm/promise-polyfill@8/dist/polyfill.min.js"></script> -->
+		<script src="{% static "assets/vn/js/jquery.ajaxchimp.min.js" %}"></script>
+		<!-- <script src="{% static "assets/vn/js/whatwg-fetch/fetch.js" %}"></script> -->
+		<!-- <script src="{% static "assets/vn/js/contact-form.js" %}"></script> -->
+		<!-- <script src="{% static "assets/vn/js/quick-form.js" %}"></script> -->
+		<!-- <script src="{% static "assets/vn/js/comment-form.js" %}"></script> -->
+		<script src="{% static "assets/vn/js/jquery.validate.min.js" %}"></script>
+
+
+
+
+		<!-- Custom Script -->
+		<script src="{% static "assets/vn/js/custom.js" %}"></script>
+		<script src="{% static "assets/vn/js/polyfill.min.js" %}"></script>
+		<script src="{% static "assets/vn/js/promise.min.js" %}"></script>
+		<script src="{% static "assets/vn/js/fetch.min.js" %}"></script>
+		<!-- <script src="https://wzrd.in/standalone/formdata-polyfill"></script> -->
+		<!-- <script src="https://wzrd.in/standalone/promise-polyfill@latest"></script> -->
+		<!-- <script src="https://wzrd.in/standalone/whatwg-fetch@latest"></script> -->
+		<script type="text/javascript">
+		$("#date").val(new Date());
+		//
+		// const scriptURL = "https://script.google.com/macros/s/AKfycbyqa9FUDbnk-3WjR4eMtQM4jw6KY2u9DnJXAvzPBhKX-Bad8ZA/exec"
+		// const form = document.forms['contact_form']
+		//
+		// let paypal_ID = document.getElementById('paypal_ID').value;
+		// let membership = document.getElementById('membership').value;
+		// let price = document.getElementById('price').value;
+		// form.addEventListener('submit', e => {
+		// let body = new FormData(form);
+		// let email = document.getElementById('email').value;
+		// let phone = document.getElementById('phone').value;
+		// if (!email.match(/@/g)) {
+		// 	alert("Xin bạn xem lại email");
+		// } else if(phone == "") {
+		// 	alert("Xin bạn xem lại số phone")
+		// } else if(phone.length < 8) {
+		// 	alert("Số điện thoại của bạn không tồn tại")
+		// } else {
+		// 		e.preventDefault()
+		// 		$("#submit-form").css("background", "grey");
+		// 		$("#submit-form").text("LOADING");
+		// 		$("#submit-form").attr("disabled", "disabled")
+		// 		fetch(scriptURL, { method: 'POST', body: body})
+		// 		.then(response =>
+		// 			window.location = "/payment?email=" + email + "&name=" + name +"&paypal_ID=" + paypal_ID + "&price=" + price + "&membership=" + membership
+		// 		)
+		// 		.catch(error => console.error('Error!', error.message))
+		// }
+		//
+		// })
+		var $clock;
+
+		$(document).ready(function() {
+
+			var date = new Date();
+			date.setDate(date.getDate() + 1);
+			// Instantiate a coutdown FlipClock
+			$clock = $("#clock").FlipClock(date, {
+				clockFace: 'DailyCounterClock',
+				countdown: true
+			});
+			$(".minutes > .flip-clock-label").html("PHÚT");
+			$(".hours > .flip-clock-label").html("GIỜ");
+			$(".seconds > .flip-clock-label").html("GIÂY");
+
 		});
-		</script>
+	</script>
+	<script>
+		var myLazyLoad = new LazyLoad({
+			elements_selector: ".lazy"
+		});
+	</script>
+	<script>
+		var mndFileds=new Array('Last Name');
+		var fldLangVal=new Array('Last Name');
+		var name='';
+		var email='';
 
-		<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/0.100.2/js/materialize.min.js"></script>
+		function checkMandatory() {
+		let discount_code = document.getElementById('discount_code').value.toLocaleUpperCase();
+		let email = document.getElementById('email').value;
+		let return_url = document.getElementById('return_url').value;
+		submit_btn.value = ''
+
+		document.getElementById('return_url').value = return_url + "?discount=" + discount_code +"&email=" + email;
+
+		for(i=0;i<mndFileds.length;i++) {
+			var fieldObj=document.forms['WebToContacts3360854000000174001'][mndFileds[i]];
+			if(fieldObj) {
+				if (((fieldObj.value).replace(/^\s+|\s+$/g, '')).length==0) {
+					 if(fieldObj.type =='file')
+					{
+						 alert('Please select a file to upload.');
+						 fieldObj.focus();
+						 return false;
+					}
+					alert(fldLangVal[i] +' cannot be empty.');
+					fieldObj.focus();
+					return false;
+				} else if(fieldObj.nodeName=='SELECT') {
+						if(fieldObj.options[fieldObj.selectedIndex].value=='-None-') {
+							alert(fldLangVal[i] +' cannot be none.');
+							fieldObj.focus();
+							return false;
+						 }
+				} else if(fieldObj.type =='checkbox') {
+						if(fieldObj.checked == false){
+							alert('Please accept  '+fldLangVal[i]);
+							fieldObj.focus();
+							return false;
+						 }
+				 }
+				else {
+					$("#submit_btn").css("background", "grey");
+					$("#submit_btn").text("LOADING...");
+					$("#submit_btn").attr("disabled", "disabled")
+				}
+				 try {
+						if(fieldObj.name == 'Last Name') {
+							name = fieldObj.value;
+						}
+				} catch (e) {}
+			}
+		}
+ }
+
+</script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-lazyload/8.9.0/lazyload.min.js"></script>
+	<script>
+		var myLazyLoad = new LazyLoad({
+			elements_selector: ".lazy"
+		});
+	</script>
+
+	<script async type="text/javascript">
+		window._mfq = window._mfq || [];
+		(function() {
+		var mf = document.createElement("script");
+		mf.type = "text/javascript"; mf.async = true;
+		mf.src = "//cdn.mouseflow.com/projects/d50708cf-f66e-4a59-ace1-aa17c6c30936.js";
+		document.getElementsByTagName("head")[0].appendChild(mf);
+		})();
+	</script>
+
+		<!-- HTML5 shim, for IE6-8 support of HTML5 elements. All other JS at the end of file. -->
+		<!-- [if lt IE 9]>
+			<script src="assets/vn/js/html5shiv.js" type="text/javascript"></script>
+			<script src="assets/vn/js/respond.min.js" type="text/javascript"></script>
+		<![endif] -->
+
+		<!-- Google Analytics: Change UA-XXXXX-X to be your site's ID. Go to http://www.google.com/analytics/ for more information. -->
+
+		<!--
+		<script>
+			var _gaq = _gaq || [];
+			_gaq.push(['_setAccount', 'UA-XXXXX-X']);
+			_gaq.push(['_trackPageview']);
+
+			(function() {
+				var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+				ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+				var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+			})();
+		</script>
+		-->
+
+
+
 	</body>
+
+
 
 </html>
