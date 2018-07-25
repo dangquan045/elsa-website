@@ -93,19 +93,15 @@
 
 	<body>
 
-
-
-
 		<!-- PRELOADER
 		============================================= -->
-		<!-- <div id="loader-wrapper">
+		<!-- <div id="loader-wrapper" style="display: hidden;">
 			<div id="loader">
 				<ul class="cssload-flex-container">
 					<li><span class="cssload-loading"></span></li>
 				</ul>
 			</div>
 		</div> -->
-
 
 
 
@@ -133,7 +129,6 @@
 									<span class="navbar-toggler-icon"></span>
 							</button>
 
-
 							<!-- Navigation Menu -->
 							<div id="navbarSupportedContent" class="collapse navbar-collapse">
 								<ul class="navbar-nav ml-auto">
@@ -144,7 +139,6 @@
 									<li class="nav-item nl-simple"><a class="nav-link btn-yellow" href="#register">ĐĂNG KÝ NGAY</a></li>
 								</ul>
 							</div>	<!-- End Navigation Menu -->
-
 
 					</div>	  <!-- End container -->
 				</nav>	   <!-- End navbar  -->
@@ -292,7 +286,11 @@
 										 <div class="col-lg-12">
 											 <input class="form-control" type='text' maxlength='100' id="email" name='Email' placeholder="Email"/>
 										 </div>
-
+										<div style="display: none;">
+											<select name='Lead Source'>
+												<option selected value='LP_LIFETIME'>LP_LIFETIME</option>
+											</select>
+										</div>
 										 <input type='hidden' style='display:hidden;'  maxlength='100' name='Website' id="discount_code" value="PAGE_LIFETIME"/>
 										 <div class="col-lg-12">
 												 <button class="button button-3d nomargin btn" id="submit_btn" style="width: 100%; background: #3da55e; border: #3da55e;" type='submit'>ĐĂNG KÝ MUA</button>
@@ -1466,6 +1464,10 @@
 
 		</div>	<!-- END PAGE CONTENT -->
 
+		<div id="overlay" style="width: 100vw; height: 100vh; display: none; background: red;">
+
+		</div>
+
 
 
 
@@ -1551,11 +1553,7 @@
 
 		});
 	</script>
-	<script>
-		var myLazyLoad = new LazyLoad({
-			elements_selector: ".lazy"
-		});
-	</script>
+
 	<script>
 		var mndFileds=new Array('Last Name');
 		var fldLangVal=new Array('Last Name');
@@ -1597,6 +1595,12 @@
 						 }
 				 }
 				else {
+
+					// $("#loader").delay(100).fadeOut();
+					// $("#loader-wrapper").delay(100).fadeOut("fast");
+
+					// $(window).stellar({});
+					$("#submit_btn").fadeOut();
 					$("#submit_btn").css("background", "grey");
 					$("#submit_btn").text("LOADING...");
 					$("#submit_btn").attr("disabled", "disabled")
