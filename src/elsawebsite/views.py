@@ -1134,7 +1134,7 @@ class BogoSpecial(View):
 
 		sheet = client.open('Automated Voucher Record').sheet1
 		for voucher in voucher_list:
-			row = [tx, membership, discount_percent, discount_code, voucher, customer_email, formatted_date]
+			row = [tx, membership, discount_percent, discount_code, voucher, customer_email, formatted_date, "Yes"]
 			sheet.insert_row(row, 2)
 
 	def get_voucher_list(self, tx):
@@ -1220,10 +1220,10 @@ class BogoSpecial(View):
 				logging.debug("membership lifetime or one year", membership)
 				if(str(membership) == 'lifetime_membership'):
 					prefix = "1_YEAR_CREDIT" + str(discount_code)
-					voucher_json_2 = self.get_voucher_json("one_year_credit", 1, 0, prefix, 0)
+					voucher_json_2 = self.get_voucher_json("one_year_credit", 1, .01, prefix, 0)
 				elif(str(membership) == 'one_year_credit'):
 					prefix = "3_MONTH_CREDIT" + str(discount_code)
-					voucher_json_2 = self.get_voucher_json("three_months_credit", 1, 0, prefix, 0)
+					voucher_json_2 = self.get_voucher_json("three_months_credit", 1, .01, prefix, 0)
 				if voucher_created == False:
 					session_token = self.get_session_token()
 					voucher_list_1 = self.get_voucher(session_token, voucher_json_1)
@@ -1237,7 +1237,7 @@ class BogoSpecial(View):
 					voucher_list = self.get_voucher_list(tx)
 					return render(request, page_template, {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
 			else:
-				logging.debug("membership 6motnh or 3 month", membership)
+				logging.debug("membership 6month or 3 month", membership)
 				if voucher_created == False:
 					session_token = self.get_session_token()
 					voucher_list = self.get_voucher(session_token, voucher_json_1)
