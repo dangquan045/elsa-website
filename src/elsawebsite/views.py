@@ -1313,10 +1313,10 @@ class PayPal(View):
 
 		if(country == 'VN'):
 			plaintext = get_template('emails/voucher-vn.txt')
-			htmly = get_template('pages/paypal-vn.html')
+			htmly = get_template('pages/voucher-vn.html')
 		else:
 			plaintext = get_template('emails/voucher-en.txt')
-			htmly = get_template('pages/paypal.html')
+			htmly = get_template('pages/voucher-en.html')
 		d = Context({ 'name': name, 'voucher_list': voucher_list, 'discount_code':discount_code, 'customer_email': to_email})
 		subject, from_email = 'Welcome to ELSA Pro', settings.EMAIL_HOST_USER
 		to_list = ['vien@elsanow.io', to_email]

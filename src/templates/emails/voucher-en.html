@@ -27,11 +27,12 @@
 				<p>Thanks a lot for your subscription to ELSA Pro membership from <span style="color: #efbe04">{{discount_code}}</span></p>
 
 				<p>Below is your activation code to unlock your access:</p>
-				<div class="container">
-						<ol>
-							<li><h5 style="text-align: center;"><strong style="color: green;">{{voucher}}</strong></h5></li>
-						</ol>
-				</div>
+				{% for voucher in voucher_list %}
+				<ol style="text-align: center;">
+					<li><h5 ><strong style="color: green;">{{voucher}}</strong></h5></li>
+				</ol>
+
+				{%endfor%}
 
 				<p><small><em><strong>WARNING:</strong> One code can be redeemed once - in one account only. You can use that Pro account to login any devices you have (Android phone/iPhone/iPad). ELSA will NOT provide new code in case you forget your account.. (Emergency? Contact: <a href="mailto:support@elsanow.io">support@elsanow.io</a>)</small></em></p>
 
