@@ -34,9 +34,12 @@ def _getIP(request):
 	else:
 		ip = request.META.get('REMOTE_ADDR')
 		logging.debug("REMOTE_ADDR", ip)
-	response = reader.country(ip)
-	logging.debug('IP', ip)
-	return(response['country_code'])
+	try:
+		response = reader.country(ip)
+		logging.debug('IP', ip)
+		return(response['country_code'])
+	except ValueError:
+		return('US')
 
 
 ###################### DISCOUNT CAMPAIGNS ######################################
