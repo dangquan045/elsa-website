@@ -1,70 +1,30 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+    <meta name="description"
+          content="ELSA's team of world class pronunciation coaches and artificial intelligence experts created a proven technology to teach you how to speak English fluently">
+    <meta name="keywords"
+          content="Learn English, improve pronunciation, ELSA speak, mobile, speak English, pronunciation, accent reduction, Elsa, Vietnam, soccer, football, U23, AFC, China, AFC U23 CHINA, Asian Football Confederation">
+    <meta name="author" content="ELSA Corporation">
+    <meta propery="og:title" content="Elsa Super Sale!">
+    <meta property="og:image" content="assets/img/backgrounds/facebook_banner-01.png">
+    <meta name="google-site-verification" content="NVLqfTxnXh5Q-F2WGtNz3J_HiAvvdZaiDhk9bRfA-rM"/>
 
-	<head>
-		<meta charset="UTF-8">
-		<meta name="description" content="ELSA's team of world class pronunciation coaches and artificial intelligence experts created a proven technology to teach you how to speak English fluently">
-		<meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile, speak English, pronunciation, accent reduction, Elsa, Vietnam, soccer, football, U23, AFC, China, AFC U23 CHINA, Asian Football Confederation">
-		<meta name="author" content="ELSA Corporation">
-		<meta propery="og:title" content="Elsa Super Sale!"
-		<meta property="og:image" content="assets/img/backgrounds/facebook_banner-01.png">
-		<meta name="google-site-verification" content="NVLqfTxnXh5Q-F2WGtNz3J_HiAvvdZaiDhk9bRfA-rM" />
+    <title>Elsa {{ deal_name }} </title>
 
-		<meta http-equiv="X-UA-Compatible" content="IE=edge">
-		<meta name="viewport" content="width=device-width, initial-scale=1">
-		<title>Elsa {{deal_name}} </title>
+    <link rel="stylesheet" href="{% static "assets/v2/styles/style.css" %}">
+    <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
+    <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
 
-
-		<!-- CSS -->
-		<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Quicksand:400,700,300' rel='stylesheet' type='text/css">
-		<link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro" rel="stylesheet">
-		<!-- Compiled and minified CSS -->
-		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/0.100.2/css/materialize.min.css">
-		<!-- <link rel="stylesheet" href="{% static "assets/bootstrap/css/bootstrap.min.css" %}"> -->
-		<link rel="stylesheet" href="{% static "assets/typicons/typicons.min.css" %}">
-		<link rel="stylesheet" href="{% static "assets/css/animate.css" %}">
-		<link rel="stylesheet" href="{% static "assets/css/magnific-popup.css" %}">
-		<!-- <link rel="stylesheet" href={% "static /css/form-elements.css"> -->
-		<link rel="stylesheet" href="{% static "assets/css/new-campaign.css" %}">
-		<link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
-		<!-- <link rel="stylesheet" href="{% static "assets/css/style.css" %}"> -->
-		<!-- <link rel="stylesheet" href="{% static "assets/css/media-queries.css" %}"> -->
-		<link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
-		<link href="https://fonts.googleapis.com/css?family=Patua+One" rel="stylesheet">
-
-	<style>
-	.newprice {
-		color: #db1c31 !important;
-		font-weight: 700;
-	}
-	.u23-banner {
-		padding: 10px;
-		color: white;
-		/* border-radius: 25px; */
-		/* box-shadow: 0 0 50px black; */
-	}
-
-	.dark-shadow {
-		text-shadow: 0 0 5px rgba(0, 0, 0, 1);
-	}
-	@media (max-width: 415px) {
-		.logo {
-			width: 30%;
-		}
-		.hero {
-			background-size:  fit !important;
-			/* background-repeat: repeat-x; */
-		}
-		.paypal-btns, .a-banner {
-			width: 95% !important;
-		}
-
-	}
-
-	</style>
-	<!-- Facebook Pixel Code -->
-	<script>
+    <!--[if lt IE 9]> <script src="https://oss.mfloat-left text-body font-weight-semibold nameaxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script> <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script> <![endif]-->
+    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&amp;subset=latin-ext,vietnamese"
+          rel="stylesheet">
+    <!-- Facebook Pixel Code -->
+    <script>
 		! function (f, b, e, v, n, t, s) {
 			if (f.fbq) return;
 			n = f.fbq = function () {
@@ -89,228 +49,599 @@
 	<noscript>
 		<img height="1" width="1" src="https://www.facebook.com/tr?id=212966222830033&ev=PageView&noscript=1"/>
 	</noscript>
-<!-- End Facebook Pixel Code -->
-	</head>
+    <!-- End Facebook Pixel Code -->
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-122933283-1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
 
-	<body style="font-family: 'Source Sans Pro', sans-serif; padding-top: 0px !important;">
-		<script>
-			fbq('track', 'AddToCart');
-		</script>
+        function gtag() {
+            dataLayer.push(arguments);
+        }
 
-		<div style="padding: 20px; background: linear-gradient(rgba(250, 250, 250, .25), rgba(250, 250, 250, .25)), url('assets/img/discount-campaigns/{{img_name}}'); background-repeat: no-repeat; background-size: cover; background-position: center;background-attachment: fixed;">
-			<img class="logo" src="{% static "assets/img/logo_grey_text.png" %}" alt="Elsa Speak AI" width="15%">
-		</div>
+        gtag('js', new Date());
 
-		<!-- <div class="center banner" style="display: {{buy_lifetime_get_1_year_display}}">
-			<h5>MUA TRỌN ĐỜI, ĐƯỢC 1 NĂM MIỄN PHÍ</h5>
-			<h6>MUA 1 NĂM, ĐƯỢC 3 THÁNG MIỄN PHÍ</h6>
-			<p class="offer-valid">Giới Hạn {{offer_valid}}</p>
-		</div>
+        gtag('config', 'UA-122933283-1');
+    </script>
+</head>
 
-		<div class="center banner" style="display: {{buy_lifetime_get_3_month_display}}">
-			<h5>MUA TRỌN ĐỜI, ĐƯỢC 2 MÃ 3 THÁNG MIỄN PHÍ</h5>
-			<h6>MUA 1 NĂM, ĐƯỢC 3 THÁNG MIỄN PHÍ</h6>
-			<p class="offer-valid">Giới Hạn {{offer_valid}}</p>
-		</div> -->
-
-
-		<div class="hero valign-wrapper " style="margin: 0 auto; height: 90vh; width: 100vw; background: linear-gradient(rgba(250, 250, 250, .25), rgba(250, 250, 250, .25)), url('assets/img/discount-campaigns/{{img_name}}'); background-repeat: no-repeat; background-size: cover; background-position: center; background-attachment: fixed;">
-			<!-- <div class="valign-wrapper"> -->
-				<div class="center-align" style="width: 100%; position: relative;">
-					<h1 class="dark-shadow" style="text-align: center; color: white; font-weight: 700;">Nói Tiếng Anh Hay Hơn Với Elsa PRO</h1>
-					<a class="a-banner paypal-btns waves-effect waves-light waves-effect waves-light modal-trigger" style="box-shadow: 0 0 100px rgba(255, 255, 255,.5); border-radius: 20px;width: 50%;" href="#payment-modal">
-
-							<p style="black-text"><strong>NÂNG CẤP NGAY!</strong></p>
-
-					</a>
-
-				</div>
-			<!-- </div> -->
-		</div>
-
-		<div class="container">
-			<h3>Học Tiếng Anh Nhanh Hơn với Elsa PRO</h3>
-			<p class="red-text">Lưu ý: Mã code sẽ được gửi tự động trong vòng 24h (trừ cuối tuần/ngày lễ). Bạn vui lòng kiểm tra hộp thư/spam nhé.</p>
-			<div class="row valign-wrapper" >
-				<!-- <div class="row"> -->
-					<div class="col m5 s12 memberships card" style="background: {{card1_bg}}; margin: 0 auto !important;">
-						<h5 class="white-text dark-shadow"><strong>Trọn Đời</strong> (Tiết Kiệm 80%)</h5>
-						<p style="color: grey !important; font-size: 1.5em;"><strike>9.129.200 VND</strike> <br><span class="newprice">1.825.000 VND </span></p>
-						<a style="width: 100%;" class="center waves-effect waves-light paypal-btns wave s-effect waves-light modal-trigger" href="#payment-modal">MUA TRỌN ĐỜI!</a>
-						<br>
-						<br>
-					</div>
-						<div class="col m5 s12 memberships card" style="background: {{card2_bg}}; margin: 0 auto !important;">
-						<h5 class="white-text dark-shadow"><strong>1 Năm </strong>(Tiết Kiệm 20%)</h5>
-						<p style="color: grey !important; font-size: 1.5em;"><strike>689.000 VND</strike> <br> <span class="newprice">550.000 VND</span></p>
-						<a style="width: 100%;" class="center waves-effect waves-light paypal-btns waves-effect waves-light modal-trigger" href="#payment-modal">MUA 1 NĂM!</a>
-						<br>
-						<br>
-						</div>
-
-				<!-- </div> -->
-			</div>
-			<div class="row valign-wrapper">
-				<div class="col s12 m12 l8 benefits">
-
-					<table>
-						<thead>
-							<tr>
-								<th>Học Tiếng Anh Nhanh Hơn với Elsa PRO</th>
-								<th>Miễn Phí</th>
-								<th>PRO</th>
-							</tr>
-						</thead>
-
-						<tbody>
-							<tr>
-								<td>Từ điển Elsa</td>
-								<td><i class="green-text fa fa-check"></i></td>
-								<td><i class="green-text fa fa-check"></i></td>
-							</tr>
-							<tr>
-								<td>Không giới hạn bài học (Miễn là còn hạn sử dụng)</td>
-								<td><i class="grey-text fa fa-lock"></i></td>
-								<td><i class="green-text fa fa-check"></i></td>
-							</tr>
-							<tr>
-								<td>Nội dung mới</td>
-								<td><i class="grey-text fa fa-lock"></i></td>
-								<td><i class="green-text fa fa-check"></i></td>
-							</tr>
-							<!-- <tr>
-								<td>Video</td>
-								<td><i class="grey-text fa fa-lock"></i></td>
-								<td><i class="green-text fa fa-check"></i></td>
-							</tr> -->
-						</tbody>
-					</table>
-				</div>
-				<div class="col s12 m12 l4 card amber hide-on-med-and-down lighten-2">
-					<div style="font-weight: 700;">
-						<h5>Kết quả đã được chứng minh</h5>
-						<p> - Phát âm các từ rõ hơn</p>
-						<p> - Mọi người hiểu bạn tốt hơn</p>
-						<p> - Cảm thấy tự tin hơn</p>
-					</div>
-					<div class="center">
-						<a style="width: 100%;" class="waves-effect waves-light paypal-btns waves-effect waves-light modal-trigger" href="#payment-modal">NÂNG CẤP NGAY!</a>
-					</div>
-					<p></p>
-				</div>
-			</div>
-		</div>
-
-		<div class="details container">
-			<h5>Kích hoạt mã code ELSA</h5>
-			<p>Sau khi bạn hoàn tất chuyển khoản, đội ngũ ELSA sẽ email cho bạn trong vòng <span class="highlight underline">24h (Trừ cuối tuần/ngày lễ) </span> với một Mã kích hoạt để bạn có thể dùng tiếp app ELSA. Hãy chú ý check HỘP THƯ/SPAM thường xuyên nhé!</h3>
-			<hr>
-			<p>Nếu có thắc mắc, hãy email tới <a class="underline" href="mailto:support@elsanow.io" data-rel="external">support@elsanow.io</a> hoặc gọi đến <a href="callto:+84982786546" class="green-text underline">+84 982 786 546</a> (Hỏi về thanh toán) hoặc <a href="callto:+84962787362" class="green-text underline" data-rel="external">+84 96 278 7362</a> (Hỏi về ứng dụng/chức năng ELSA)</p>
-		</div>
+<body class="">
+<script>
+	fbq('track', 'AddToCart');
+</script>
+<header class="navbar elsa-navbar bg-white">
+    <a class="navbar-brand m-0 p-0" href="/" aria-label="Elsa Speak AI">
+        <img src="{% static "assets/v2/images/logo.png" %}" alt="Elsa Speak AI" class="navbar-logo">
+    </a>
+    <ul class="navbar-nav flex-row ml-md-auto d-none d-md-flex"></ul>
+    <a class="btn btn-success text-uppercase font-weight-bold" href="#js-elsa-upgrade" data-toggle="modal">Nâng cấp Elsa Pro</a>
+</header>
 
 
+<section class="elsa-section section-pricing">
+    <div class="container">
+        <div class="elsa-banner text-center">
+            <h2 class="elsa-title-1 title font-weight-bold wow fadeInDown">
+                Nói tiếng Anh hay hơn
+                <br/>
+                với
+                <span class="text-success">Elsa PRO</span>
+            </h2>
+            <div class="subtitle font-weight-semibold wow fadeInDown" data-wow-delay="0.5s">
+                Khuyến mãi cực lớn dành cho bạn
+            </div>
+        </div>
+        <div class="elsa-pricing text-center">
+            <div class="row no-gutters">
+                <div class="col-12 col-lg-4 order-lg-1 order-3">
+                    <div class="item item-1 bg-white wow fadeInLeft" data-wow-delay="0.5s">
+                        <div class="elsa-pricing-info">
+                            <div class="name text-dark font-weight-semibold">
+                                Bản Elsa dùng thử
+                            </div>
+                            <div class="sale-price text-dark font-weight-bold">
+                                Miễn phí
+                            </div>
+                            <div class="original-price text-secondary">
+                                7 ngày học
+                            </div>
+                            <div class="cta">
+                                <a href="javascript:;" class="btn btn-cta btn-primary btn-block btn-lg text-uppercase font-weight-bold btn-download">
+                                    Tải app dùng thử
+                                </a>
+                            </div>
+                        </div>
+                        <ul class="elsa-plan-features list-unstyled text-left">
+                            <li>
+                                <i class="elsa-icon icon-check"></i>
+                                Từ điển Elsa
+                            </li>
+                            <li>
+                                <i class="elsa-icon icon-lock"></i>
+                                Nội dung bài học cập nhật liên tục
+                            </li>
+                            <li>
+                                <i class="elsa-icon icon-check"></i>
+                                30 bài học
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-4 order-lg-2 order-1">
+                    <div class="item item-2 item-highlighted bg-white wow fadeInUp">
+                        <div class="elsa-sale-badge font-weight-bold text-uppercase bg-success">
+                            GIẢM
+                            <br/>
+                            <span class="rate">80%</span>
+                        </div>
+                        <div class="elsa-pricing-info">
+                            <div class="tagline text-warning font-weight-bold text-uppercase flash animated infinite slow">
+                                Gói phổ biến nhất
+                            </div>
+                            <div class="name text-dark font-weight-semibold">
+                                Gói Elsa PRO/Trọn Đời
+                            </div>
+                            <div class="sale-price text-success font-weight-bold">
+                                1.825.000VND
+                            </div>
+                            <div class="original-price text-line-through text-secondary">
+                                9.129.200 VND
+                            </div>
+                            <div class="cta">
+                                <a href="javascript:;" data-type="lifetime_membership"
+                                   class="select-plan btn btn-cta btn-success btn-block btn-lg text-uppercase font-weight-bold">
+                                    Mua gói trọn đời
+                                </a>
+                            </div>
 
-		<!-- Payment Modal Structure -->
-		<div id="payment-modal" class="modal" style="width: 75vw;">
-			<div class="modal-content">
-				<h4>Chọn loại hình thanh toán</h4>
-				<hr>
-				<h5><strong>Cách 1: Chuyển khoản bằng thẻ tín dụng (credit card qua PayPal)</strong></h5>
-				<!-- need to add paypal form here -->
-				<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
-					<input type="hidden" name="cmd" value="_s-xclick">
-					<input type="hidden" name="hosted_button_id" value="{{paypal_code}}">
-					<table id="paypal-table" style="color: black !important; width: 100%; text-align: center !important;">
-					<tr><td><input type="hidden" name="on0" value="ELSA PRO Membership">ELSA PRO Membership</td></tr><tr><td>
-						<select name="os0" id="paypal-select" style="width: 40%;">
-						<option value="lifetime_membership">lifetime_membership (80% OFF) 1.825.612 VND USD</option>
-						<option value="one_year_credit">one_year_credit (20% OFF) 550.000 VND</option>
-					</select> </td></tr>
-					</table>
-					<input type="hidden" name="currency_code" value="USD">
-					<div style="text-align: center; margin-top: 10px;">
-						<button id="paypal-button" style="color: white; font-size: 20px; background: #036fba; padding: 10px; border-radius: 10px;width: 25%;">Buy Now</button>
-					</div>
-				</form>
+                        </div>
+                        <ul class="elsa-plan-features list-unstyled text-left">
+                            <li>
+                                <i class="elsa-icon icon-check"></i>
+                                Từ điển Elsa
+                            </li>
+                            <li>
+                                <i class="elsa-icon icon-check"></i>
+                                Nội dung bài học cập nhật liên tục
+                            </li>
+                            <li>
+                                <i class="elsa-icon icon-check"></i>
+                                600 bài học
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-4 order-lg-3 order-2">
+                    <div class="item item-3 bg-white wow fadeInRight" data-wow-delay="0.5s">
+                        <div class="elsa-sale-badge font-weight-bold text-uppercase bg-info">
+                            GIẢM
+                            <br/>
+                            <span class="rate">20%</span>
+                        </div>
+                        <div class="elsa-pricing-info">
+                            <div class="name text-dark font-weight-semibold">
+                                Gói Elsa PRO/1 năm
+                            </div>
+                            <div class="sale-price text-info font-weight-bold">
+                                550.000VND
+                            </div>
+                            <div class="original-price text-line-through text-secondary">
+                                689.000 VND
+                            </div>
+                            <div class="cta">
+                                <a data-type="one_year_credit" href="javascript:;"
+                                   class="select-plan btn btn-cta btn-info btn-block btn-lg text-uppercase font-weight-bold">
+                                    Mua gói 1 năm
+                                </a>
+                            </div>
+                        </div>
+                        <ul class="elsa-plan-features list-unstyled text-left">
+                            <li>
+                                <i class="elsa-icon icon-check"></i>
+                                Từ điển Elsa
+                            </li>
+                            <li>
+                                <i class="elsa-icon icon-check"></i>
+                                Nội dung bài học cập nhật liên tục
+                            </li>
+                            <li>
+                                <i class="elsa-icon icon-check"></i>
+                                600 bài học
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 
-				<hr>
-				<h5><strong>Cách 2: Chuyển khoản qua ngân hàng</strong></h5>
-				<div class="row">
-					<div class="col s6 m6 l6">
-						<p class="green-text"><smalcmps112l>(Chuyển đúng ₫1.825.612 (TRỌN ĐỜI) HOẶC ₫550.000 (1 NĂM))</small></p>
-						<div class="bank-details">
-							<p><strong>Người nhận:</strong> Công Ty TNHH ELSA</p>
-							<p><strong>Ngân hàng:</strong> ACB</p>
-							<p><strong>Chi nhánh:</strong> HCM hoặc SGD HCM</p>
-							<p><strong>Số tài khoản:</strong> 201768469</p>
-						</div>
-					</div>
-					<div class="col s6 m6 l6">
-						<p>Khi chuyển khoản qua ngân hàng, vui lòng ghi rõ 3 mục sau trong nội dung chuyển tiền:<br>1) Email của bạn <br> 2) Số điện thoại của bạn <br>3) <span class="underline highlighted">{{discount_code}}</span>(Mã giảm giá)</p>
-						<p class="green-text">Ví dụ: nguyenvana@gmail.com, 091231234, {{discount_code}}</p>
-					</div>
+<section class="elsa-section section-plan">
+    <div class="container">
+        <h2 class="elsa-title-2 title font-weight-bold">
+            Học tiếng Anh nhanh hơn đến 100% với Elsa PRO
+        </h2>
+        <div class="description text-secondary">
+            Với Elsa Pro, chúng tôi giúp bạn
+            <span class="font-weight-semibold">Phát âm</span>
+            các từ rõ hơn, mọi người
+            <span class="font-weight-semibold">Hiểu bạn</span>
+            tốt hơn, cảm thấy
+            <span class="font-weight-semibold">Tự tin</span>
+            hơn…
+        </div>
+        <a href="#js-elsa-upgrade" data-toggle="modal"
+           class="btn btn-success btn-block btn-lg btn-cta text-uppercase font-weight-bold">
+            Nâng cấp ngay
+        </a>
+        <table class="table elsa-plans-table">
+            <thead>
+            <tr>
+                <th>Chức năng sử dụng</th>
+                <th class="text-center">Miễn phí</th>
+                <th class="text-center">PRO</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td class="text-secondary">Từ điển Elsa</td>
+                <td class="text-center">
+                    <i class="elsa-icon icon-check"></i>
+                </td>
+                <td class="text-center">
+                    <i class="elsa-icon icon-check"></i>
+                </td>
+            </tr>
+            <tr>
+                <td class="text-secondary">
+                    Cập nhật bài học liên tục
+                </td>
+                <td class="text-center">
+                    <i class="elsa-icon icon-lock"></i>
+                </td>
+                <td class="text-center">
+                    <i class="elsa-icon icon-check"></i>
+                </td>
+            </tr>
+            <tr>
+                <td class="text-secondary">Số lượng bài học</td>
+                <td class="text-center font-weight-bold">
+                    30
+                </td>
+                <td class="text-center font-weight-bold">
+                    600
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <div class="elsa-benefits">
+            <div class="row">
+                <div class="col-4">
+                    <div class="item bg-info h-100 text-white font-weight-bold">
+                        <i class="elsa-icon icon-mic"></i>
+                        <div class="text">
+                            90%<br/>
+                            Phát âm<br/>
+                            rõ hơn
+                        </div>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div class="item bg-warning h-100 text-white font-weight-bold">
+                        <i class="elsa-icon icon-chat"></i>
+                        <div class="text">
+                            68%<br/>
+                            Nói chuyện<br/>
+                            dễ hiểu hơn
+                        </div>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div class="item bg-danger h-100 text-white font-weight-bold">
+                        <i class="elsa-icon icon-love"></i>
+                        <div class="text">
+                            100%<br/>
+                            Tự tin hơn
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 
-				</div>
+<section class="elsa-section section-guide">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 col-md-5 col-lg-6 d-flex align-items-center text-center order-2 order-md-1">
+                <div class="thumbnail w-100 wow fadeInLeft">
+                    <img src="{% static "assets/v2/images/guide.svg" %}" alt="Kích Hoạt Mã Code Elsa" class="img-fluid">
+                </div>
+            </div>
+            <div class="col-12 col-md-7 col-lg-6 d-flex align-items-center order-1 order-md-2">
+                <div class="info w-100">
+                    <h2 class="elsa-title-2 title font-weight-bold wow fadeInUp">
+                        Kích Hoạt Mã Code Elsa
+                    </h2>
+                    <div class="description text-secondary wow fadeInUp" data-wow-delay="0.25s">
+                        <p>Sau khi bạn hoàn tất chuyển khoản, đội ngũ ELSA sẽ email cho bạn
+                            <span class="text-danger"><span class="font-weight-semibold">trong vòng 24h</span>
+                (Trừ cuối tuần/ngày lễ)</span>
+                            với một
+                            <span class="font-weight-semibold">“Mã kích hoạt”</span>
+                            để bạn có thể dùng tiếp app ELSA.</p>
+                        <p>Hãy chú ý check
+                            <span class="font-weight-semibold">HỘP THƯ/SPAM</span>
+                            thường xuyên nhé!</p>
+                    </div>
+                    <a href="#js-elsa-upgrade" data-toggle="modal"
+                       class="btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp"
+                       data-wow-delay="0.5s">Nâng cấp Elsa Pro</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 
-				<div class="box">
-					<p class="red-text">Ghi chú:</p>
-						<ul class="footnote">
-							<li>Email: nếu bạn không gõ được kí tự đặc biệt như “@”; “.” => Hãy thay thế theo nguyên tắc: </li>
-							<ul>
-							<li> @ => AT</li>
-							<li> Dấu chấm => khoảng cách </li>
-							</ul>
-							<li>Vì ngân hàng thường không thực hiện chuyển khoản vào cuối tuần (Chiều thứ 7 và chủ nhật), ELSA chỉ có thể nhận thanh toán và thực hiện gửi code cho bạn vào thứ hai - thứ ba.</li>
-						</ul>
-				</div>
-				<hr>
+<section class="elsa-section section-member text-center">
+    <div class="container">
+        <h2 class="elsa-title-2 title font-weight-bold wow fadeInUp">
+            Tham gia chia sẻ kinh nghiệm học tiếng anh cùng<br/>
+            cộng đồng Elsa Speak
+            <span class="text-danger">38.929</span>
+            thành viên
+        </h2>
+    </div>
+    <div class="swiper-container elsa-members-swiper wow fadeIn" id="js-elsa-members" data-wow-delay="0.25s">
+    <div class="swiper-wrapper">
+      {% for facebook_id in facebook_ids %}
+            <div class="swiper-slide item">
+                 <a target="_blank" rel="nofollow" class="item-img" style="background-image: url('http://graph.facebook.com/{{ facebook_id }}/picture?type=large');" href="javascript:;"></a>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="swiper-pagination"></div>
+  </div>
+    <div class="cta wow fadeInUp" data-wow-delay="0.5s">
+        <a  href="https://www.facebook.com/groups/elsaspeakvietnam/" target="_blank" rel="nofollow" class="btn btn-cta btn-info btn-lg text-uppercase font-weight-bold">
+            <i class="elsa-icon icon-facebook float-left mr-2"></i>
+            Tham gia ngay
+        </a>
+    </div>
+</section>
+
+<section class="elsa-section section-mobile-app">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 col-md-6 d-flex align-items-center">
+                <div class="info w-100">
+                    <h2 class="elsa-title-2 title font-weight-bold wow fadeInUp">
+                        Luyện phát âm dễ dàng,
+                        <br/>
+                        chính xác hơn 100% với Elsa Speak
+                    </h2>
+                    <div class="cta">
+                        <div class="row">
+                            <div class="col-12 col-sm-6">
+                                <a href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa" class="btn btn-black btn-block wow fadeInUp" data-wow-delay="0.25s">
+                                    <img src="{% static "assets/v2/images/play-store.svg" %}" alt="Google play" class="img-fluid">
+                                </a>
+                            </div>
+                            <div class="col-12 col-sm-6">
+                                <a href="https://itunes.apple.com/us/app/elsa-speak/id1083804886" class="btn btn-black btn-block wow fadeInUp" data-wow-delay="0.5s">
+                                    <img src="{% static "assets/v2/images/app-store.svg" %}" alt="App Store" class="img-fluid">
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-md-6">
+                <div class="thumbnail w-100 wow fadeInRight">
+                    <img src="{% static "assets/v2/images/phone.png" %}" alt="Luyện phát âm dễ dàng, chính xác hơn 100% với Elsa Speak"
+                         class="img-fluid">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Modal -->
+<div class="elsa-modal modal fade" id="js-elsa-upgrade" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-body">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <i class="elsa-icon icon-close"></i>
+        </button>
+        <div class="elsa-upgrade-container">
+          <h3 class="title font-weight-semibold">Chọn gói Elsa PRO muốn đăng ký</h3>
+          <div class="elsa-plan-chooser row" id="js-elsa-plan">
+            <div class="col-12 col-md-6">
+              <a class="item item-success active" href="#" data-type="lifetime_membership">
+                <div class="plan-checkbox">
+                  <i class="elsa-icon icon-check"></i>
+                </div>
+                <h4 class="subtitle font-weight-semibold mb-2">Gói Elsa PRO trọn đời</h4>
+                <div class="price clearfix">
+                  <span class="sale-price text-success font-weight-bold float-left mr-2">1.825.000 VND</span>
+                  <span class="original-price text-secondary text-line-through float-left">
+                    9.129.200 VND</span>
+                </div>
+                <div class="text font-weight-semibold mt-1">
+                  Tiết kiệm
+                  <span class="text-success">80%</span>
+                </div>
+              </a>
+            </div>
+            <div class="col-12 col-md-6">
+              <a class="item item-info" href="#" data-type="one_year_credit">
+                <div class="plan-checkbox">
+                  <i class="elsa-icon icon-check"></i>
+                </div>
+                <h4 class="subtitle font-weight-semibold mb-2">Gói Elsa Pro 1 năm</h4>
+                <div class="price clearfix">
+                  <span class="sale-price text-info font-weight-bold float-left mr-2">550.000 VND</span>
+                  <span class="original-price text-secondary text-line-through float-left">
+                    689.000 VND</span>
+                </div>
+                <div class="text font-weight-semibold mt-1">
+                  Tiết kiệm đến
+                  <span class="text-info">20%</span>
+                </div>
+              </a>
+            </div>
+          </div>
+          <div class="clearfix mt-4"></div>
+          <h3 class="title font-weight-semibold">Hình thức thanh toán</h3>
+          <div class="elsa-payment-method" id="elsa-payment-method">
+            <div class="card elsa-card">
+              <a class="card-header collapsed" href="javascript:;" id="elsa-paypal">
+                <i class="elsa-svg icon-paypal mr-3 float-left"></i>
+                <span class="float-left text-body font-weight-semibold name">Thanh toán qua tài khoản PayPal</span>
+                <span class="toggle-icon">
+                  <i class="elsa-icon icon-chevron-right"></i>
+                </span>
+              </a>
+            </div>
+              <div class="card elsa-card mt-3">
+                  <a class="card-header collapsed" id="elsa-transfer" data-toggle="collapse"
+                     href="#elsa-transfer-collapse" aria-expanded="false" aria-controls="elsa-transfer-collapse">
+                      <i class="elsa-svg icon-bank mr-3 float-left"></i>
+                      <span class="float-left text-body font-weight-semibold name">Chuyển khoản ngân hàng</span>
+                      <span class="toggle-icon">
+                  <i class="elsa-icon icon-chevron-right"></i>
+                </span>
+                  </a>
+                  <div id="elsa-transfer-collapse" class="collapse" aria-labelledby="elsa-transfer"
+                       data-parent="#elsa-payment-method">
+                      <div class="card-body p-3 text-secondary">
+                          <div class="row">
+                              <div class="col-12 col-md-6">
+                                  <div class="text-uppercase mb-2 font-weight-semibold">
+                                      Chuyển đến
+                                  </div>
+                                  <ul class="list-unstyled elsa-checklist">
+                                      <li>Số tài khoản:
+                                          <span class="font-weight-bold text-body mr-2 d-inline-block" id="js-text">201768469</span>
+                                          <button type="button" class="btn btn-sm btn-white btn-copy" id="js-copy"
+                                                  data-target="#js-text">Sao chép
+                                          </button>
+                                      </li>
+                                      <li>Ngân hàng: ACB</li>
+                                      <li>Chi nhánh: HCM hoặc sở giao dịch HCM</li>
+                                      <li>Người nhận: Công ty TNHH ELSA</li>
+                                  </ul>
+                              </div>
+                              <div class="col-12 col-md-6">
+                                  <div class="text-uppercase mb-2 font-weight-semibold">
+                                      Lời nhắn khi chuyển
+                                      <span class="text-danger">*</span>
+                                  </div>
+                                  <ul class="list-unstyled elsa-checklist m-0">
+                                      <li>• Email đăng ký Elsa Speak</li>
+                                      <li>• Số điện thoại của bạn</li>
+                                      <li>• {{ discount_code }}</li>
+                                  </ul>
+                              </div>
+                              <div class="col-12 col-md-12">
+                                  Nếu nội dung chuyển khoản không được gõ ký tự đặc biệt "@";"."<br/>
+                                  Hãy thay thế theo nguyên tắc:<br/>
+                                  "@ => AT"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Dấu chấm => khoảng cách"
+                                  <div class="font-weight-bold text-body mr-2 d-inline-block">
+                                      Ví dụ: nguyenvanaATgmail.com, 09123 1234, {{ discount_code }}
+                                  </div>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+          <div class="hint">
+            <span class="text-danger">*</span>Chú ý: Vì ngân hàng thường không thực hiện chuyển khoản vào cuối tuần (Chiều thứ 7 và chủ nhật), ELSA chỉ có thể nhận thanh toán và thực hiện gửi code cho bạn vào thứ hai - thứ ba.
+          </div>
+          <form id="paypal-form" action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+            <input type="hidden" name="cmd" value="_s-xclick">
+            <input type="hidden" name="hosted_button_id" value="{{paypal_code}}">
+            <input type="hidden" name="os0" value="lifetime_membership">
+            <input type="hidden" name="currency_code" value="USD">
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
 
-			</div>
-			<div class="modal-footer">
-				<a href="#!" class="modal-action modal-close waves-effect waves-green btn-flat">Đóng</a>
-			</div>
-		</div>
+<footer class="elsa-footer">
+    <div class="footer-info">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 col-lg-2 col-xl-3 footer-block footer-logo-block">
+                    <img src="{% static "assets/v2/images/logo.png" %}" alt="Elsa Speak AI" class="elsa-footer-logo">
+                </div>
+                <div class="col-12 col-sm-6 col-md-6 col-lg-3 footer-block">
+                    <div class="title text-uppercase font-weight-semibold">
+                        Elsa Speak
+                    </div>
+                    <div class="content">
+                        <p>121 Day Street, San Francisco, CA 94131</p>
+                        <p class="has-icon">
+                            <i class="elsa-icon icon-user"></i>
+                            <span class="font-weight-semibold">Liên hệ:</span>
+                            <a href="tel:+84 982 786 546" class="text-body">+84 982 786 546</a>
+                        </p>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-md-6 col-lg-3 footer-block">
+                    <div class="title text-uppercase font-weight-semibold">
+                        Hỗ trợ
+                    </div>
+                    <div class="content">
+                        <p class="has-icon">
+                            <i class="elsa-icon icon-email"></i>
+                            <span class="font-weight-semibold">Email:</span>
+                            <a href="mailto:support@elsanow.io" class="text-body">support@elsanow.io</a>
+                        </p>
+                        <p class="has-icon">
+                            <i class="elsa-icon icon-phone"></i>
+                            <span class="font-weight-semibold">Hotline:</span>
+                            <a href="tel:+84 96 278 7362" class="text-body">+84 96 278 7362</a>
+                        </p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-12 col-lg-4 col-xl-3 footer-block">
+                    <div class="title text-uppercase font-weight-semibold">
+                        Đăng ký nhận tin
+                    </div>
+                    <form class="elsa-newsletter" action="" method="post">
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="Email của bạn"
+                                   aria-label="Email của bạn" aria-describedby="elsa-newsletter-button">
+                            <div class="input-group-append">
+                                <button class="btn btn-info" type="button" id="elsa-newsletter-button">Gửi</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer-copyright d-flex">
+        <p class="copyright">
+            Elsa Speak 2018 All rights reserved
+        </p>
+        <ul class="footer-social list-unstyled d-flex mb-0">
+            <li>
+                <a href="https://www.facebook.com/elsaspeak" target="_blank" rel="noopener">
+                    <i class="elsa-icon icon-facebook"></i>
+                </a>
+            </li>
+            <li>
+                <a href="https://twitter.com/elsa_speak" target="_blank" rel="noopener">
+                    <i class="elsa-icon icon-twitter"></i>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.instagram.com/elsa_speak" target="_blank" rel="noopener">
+                    <i class="elsa-icon icon-instagram"></i>
+                </a>
+            </li>
+        </ul>
+    </div>
+</footer>
 
+<script src="{% static "assets/v2/scripts/vendor.js" %}"></script>
 
-
-		<!-- Javascript -->
-		<script src="{% static "assets/js/jquery-1.11.1.min.js" %}"></script>
-		<script src="https://cdn.rawgit.com/nnattawat/flip/master/dist/jquery.flip.min.js"></script>
-		<script src="{% static "assets/bootstrap/js/bootstrap.min.js" %}"></script>
-		<script src="{% static "assets/js/jquery.backstretch.min.js" %}"></script>
-		<script src="{% static "assets/js/wow.min.js" %}"></script>
-		<script src="{% static "assets/js/retina-1.1.0.min.js" %}"></script>
-		<script src="{% static "assets/js/jquery.magnific-popup.min.js" %}"></script>
-		<script src="//cdnjs.cloudflare.com/ajax/libs/Readmore.js/2.1.0/readmore.min.js"></script>
-		<script src="{% static "assets/js/scripts.js" %}"></script>
-
-		<script>
-		$(document).ready(function(){
-			$('select').material_select();
-			$('.modal').modal();
-			$('#paypal-submit').click(function() {
-				$('.paypal-form').submit();
-			})
-		});
-		</script>
-
-		<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/0.100.2/js/materialize.min.js"></script>
-		<script type="text/javascript">
-		var button = document.getElementById('paypal-button');
-		button.addEventListener( 'click', function () {
-			fbq('track', 'AddToCart');
-		}, false );
-			window._mfq = window._mfq || [];
-			(function() {
-			var mf = document.createElement("script");
-			mf.type = "text/javascript"; mf.async = true;
-			mf.src = "//cdn.mouseflow.com/projects/d50708cf-f66e-4a59-ace1-aa17c6c30936.js";
-			document.getElementsByTagName("head")[0].appendChild(mf);
-			})();
-		</script>
-
-
-	</body>
+<script src="{% static "assets/v2/scripts/main.js" %}"></script>
+<script type="text/javascript">
+    var button = document.getElementById('elsa-paypal');
+    button.addEventListener('click', function () {
+        gtag('event', 'click', {
+          'event_category': 'CTA click',
+          'event_label': 'Pay with PayPal',
+          'value': 'Pay with PayPal'
+        });
+        fbq('track', 'AddToCart');
+    }, false);
+    window._mfq = window._mfq || [];
+    (function () {
+        var mf = document.createElement("script");
+        mf.type = "text/javascript";
+        mf.async = true;
+        mf.src = "//cdn.mouseflow.com/projects/d50708cf-f66e-4a59-ace1-aa17c6c30936.js";
+        document.getElementsByTagName("head")[0].appendChild(mf);
+    })();
+    $('.btn-cta').click(function () {
+        var buttonText = jQuery(this).text();
+        gtag('event', 'click', {
+          'event_category': 'CTA click',
+          'event_label': $.trim(buttonText),
+          'value': $.trim(buttonText)
+        });
+    });
+</script>
+</body>
 
 </html>

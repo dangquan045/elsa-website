@@ -42,6 +42,14 @@ def _getIP(request):
 		return('US')
 
 
+def _facebookIds():
+    facebook_ids = [100008323924434, 100005908800395, 100004280800176,
+                    100022093450858, 100020255105112, 100008096014534,
+                    100004996901005, 100010559449021, 100006702398079,
+                    100011655035871, 100014677876531, 100008961349328
+                    ]
+    return facebook_ids
+
 ###################### DISCOUNT CAMPAIGNS ######################################
 class AppSpecialEN(View):
 	def get(self, request):
@@ -58,7 +66,8 @@ class AppSpecialEN(View):
 			'buy_lifetime_get_3_month_display': 'none! important;',
 			'buy_lifetime_get_1_year_display': 'none !important;',
 			'bogo_display': 'none !important;',
-			'campaign_img': 'none !important'
+			'campaign_img': 'none !important',
+            'facebook_ids': _facebookIds()
 			})
 		else:
 			return render(request, 'promo_campaigns/new_holiday_template.html', {
@@ -74,7 +83,8 @@ class AppSpecialEN(View):
 			'buy_lifetime_get_3_month_display': 'none! important;',
 			'buy_lifetime_get_1_year_display': 'none !important;',
 			'bogo_display': 'none !important;',
-			'campaign_img': 'none !important'
+			'campaign_img': 'none !important',
+            'facebook_ids': _facebookIds()
 			})
 
 class AppSpecialVN(View):
@@ -90,7 +100,8 @@ class AppSpecialVN(View):
 		'buy_lifetime_get_3_month_display': 'none! important;',
 		'buy_lifetime_get_1_year_display': 'none !important;',
 		'bogo_display': 'none !important;',
-		'campaign_img': 'none !important'
+		'campaign_img': 'none !important',
+		'facebook_ids': _facebookIds()
 		})
 
 class CEOSpecialEN(View):
@@ -108,7 +119,8 @@ class CEOSpecialEN(View):
 			'buy_lifetime_get_3_month_display': 'none !important;',
 			'buy_lifetime_get_1_year_display' : 'block !important',
 			'bogo_display': 'none !important;',
-			'campaign_img': 'none !important'
+			'campaign_img': 'none !important',
+		    'facebook_ids': _facebookIds()
 			})
 		else:
 			return render(request, 'promo_campaigns/new_holiday_template.html', {
@@ -124,7 +136,8 @@ class CEOSpecialEN(View):
 			'buy_lifetime_get_3_month_display': 'none !important;',
 			'buy_lifetime_get_1_year_display' : 'block !important',
 			'bogo_display': 'none !important;',
-			'campaign_img': 'none !important'
+			'campaign_img': 'none !important',
+            'facebook_ids': _facebookIds()
 			})
 
 class CEOSpecialVN(View):
@@ -140,7 +153,8 @@ class CEOSpecialVN(View):
 		'buy_lifetime_get_3_month_display': 'none !important;',
 		'buy_lifetime_get_1_year_display' : 'block !important',
 		'bogo_display': 'none !important;',
-		'campaign_img': 'none !important'
+		'campaign_img': 'none !important',
+        'facebook_ids': _facebookIds()
 		})
 
 class Day7SpecialEN(View):
@@ -158,7 +172,8 @@ class Day7SpecialEN(View):
 			'buy_lifetime_get_3_month_display': 'none !important;',
 			'buy_lifetime_get_1_year_display' : 'none !important',
 			'bogo_display': 'none !important;',
-			'campaign_img': 'none !important'
+			'campaign_img': 'none !important',
+            'facebook_ids': _facebookIds()
 			})
 		else:
 			return render(request, 'promo_campaigns/new_holiday_template.html', {
@@ -173,7 +188,8 @@ class Day7SpecialEN(View):
 			'buy_lifetime_get_3_month_display': 'none !important;',
 			'buy_lifetime_get_1_year_display' : 'none !important',
 			'bogo_display': 'none !important;',
-			'campaign_img': 'none !important'
+			'campaign_img': 'none !important',
+            'facebook_ids': _facebookIds()
 			})
 
 class Day7SpecialVN(View):
@@ -189,7 +205,8 @@ class Day7SpecialVN(View):
 		'buy_lifetime_get_3_month_display': 'none !important;',
 		'buy_lifetime_get_1_year_display' : 'none !important',
 		'bogo_display': 'none !important;',
-		'campaign_img': 'none !important'
+		'campaign_img': 'none !important',
+        'facebook_ids': _facebookIds()
 		})
 
 class EmailSpecialEN(View):
@@ -206,7 +223,8 @@ class EmailSpecialEN(View):
 			'special_bogo_display': 'none !important;',
 			'buy_lifetime_get_3_month_display': 'none !important;',
 			'buy_lifetime_get_1_year_display': 'none !important;',
-			'bogo_display': 'none !important;'
+			'bogo_display': 'none !important;',
+            'facebook_ids': _facebookIds()
 			})
 		else:
 			return render(request, 'promo_campaigns/new_holiday_template.html', {
@@ -218,7 +236,8 @@ class EmailSpecialEN(View):
 			'paypal_code': "2W5EKE7QHVTJC",
 			'offer_valid': "OFFER VALID UNTIL 5/5",
 			'buy_lifetime_get_3_month_display': 'none !important;',
-			'buy_lifetime_get_1_year_display': 'none !important;'
+			'buy_lifetime_get_1_year_display': 'none !important;',
+            'facebook_ids': _facebookIds()
 			# 'campaign_img': 'block !important'
 			})
 
@@ -231,6 +250,7 @@ class EmailSpecialVN(View):
 		'card1_bg': '#f0adab',
 		'card2_bg': '#fcd8d2',
 		'img_name': 'welcome.jpg',
+        'facebook_ids': _facebookIds()
 		})
 
 class EPower(View):
@@ -257,6 +277,7 @@ class FacebookEN(View):
 			'offer_valid': "OFFER VALID FOR 48 HOURS",
 			'buy_lifetime_get_3_month_display': 'none !important;',
 			'buy_lifetime_get_1_year_display': 'none !important;',
+            'facebook_ids': _facebookIds()
 			})
 		else:
 			return render(request, 'promo_campaigns/facebook_template.html', {
@@ -271,6 +292,7 @@ class FacebookEN(View):
 			'offer_valid': "OFFER VALID FOR 48 HOURS",
 			'buy_lifetime_get_3_month_display': 'none !important;',
 			'buy_lifetime_get_1_year_display': 'none !important;',
+            'facebook_ids': _facebookIds()
 			})
 
 class FacebookVN(View):
@@ -287,6 +309,7 @@ class FacebookVN(View):
 		'offer_valid': "OFFER VALID FOR 48 HOURS",
 		'buy_lifetime_get_3_month_display': 'none !important;',
 		'buy_lifetime_get_1_year_display': 'none !important;',
+        'facebook_ids': _facebookIds()
 		})
 
 class HolidaySpecial(View):
@@ -304,7 +327,8 @@ class HolidaySpecial(View):
 			'special_bogo_display': 'none !important;',
 			'buy_lifetime_get_3_month_display': 'none !important;',
 			'buy_lifetime_get_1_year_display': 'none !important;',
-			'bogo_display': 'none !important;'
+			'bogo_display': 'none !important;',
+            'facebook_ids': _facebookIds()
 			# 'campaign_img': 'block !important'
 			})
 		else:
@@ -319,6 +343,7 @@ class HolidaySpecial(View):
 			'offer_valid': "OFFER VALID FOR 48 HOURS",
 			'buy_lifetime_get_3_month_display': 'none !important;',
 			'buy_lifetime_get_1_year_display': 'none !important;',
+            'facebook_ids': _facebookIds()
 			# 'campaign_img': 'block !important'
 			})
 
@@ -335,7 +360,8 @@ class HolidaySpecialVN(View):
 		'special_bogo_display': 'none !important;',
 		'buy_lifetime_get_3_month_display': 'none !important;',
 		'buy_lifetime_get_1_year_display': 'none !important;',
-		'bogo_display': 'none !important;'
+		'bogo_display': 'none !important;',
+        'facebook_ids': _facebookIds()
 		})
 
 class Singles(View):
@@ -394,7 +420,8 @@ class SuperSale(View):
 				'special_bogo_display': 'none !important;',
 				'buy_lifetime_get_3_month_display': 'none !important;',
 				'buy_lifetime_get_1_year_display': 'none !important;',
-				'bogo_display': 'none !important;'
+				'bogo_display': 'none !important;',
+                'facebook_ids': _facebookIds()
 			})
 		else:
 			return render(request, 'promo_campaigns/new_holiday_template.html', {
@@ -408,7 +435,8 @@ class SuperSale(View):
 				'special_bogo_display': 'none !important;',
 				'buy_lifetime_get_3_month_display': 'none !important;',
 				'buy_lifetime_get_1_year_display': 'none !important;',
-				'bogo_display': 'none !important;'
+				'bogo_display': 'none !important;',
+                'facebook_ids': _facebookIds()
 			})
 
 class SuperSaleVN(View):
@@ -424,7 +452,8 @@ class SuperSaleVN(View):
 			'special_bogo_display': 'none !important;',
 			'buy_lifetime_get_3_month_display': 'none !important;',
 			'buy_lifetime_get_1_year_display': 'none !important;',
-			'bogo_display': 'none !important;'
+			'bogo_display': 'none !important;',
+            'facebook_ids': _facebookIds()
 		})
 
 class WelcomeSpecialEN(View):
@@ -437,6 +466,7 @@ class WelcomeSpecialEN(View):
 		'paypal_code': "87BYPUDQQW4H2",
 		'card1_bg': '#f0adab',
 		'card2_bg': '#fcd8d2',
+        'facebook_ids': _facebookIds()
 		# 'special_bogo_display': 'none !important;',
 		# 'buy_lifetime_get_3_month_display': 'block ! important;',
 		# 'buy_lifetime_get_1_year_display': 'none !important;',
