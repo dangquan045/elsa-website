@@ -27,16 +27,16 @@ reader = GeoIP2(settings.GEOIP_PATH)
 
 def _getIP(request):
 	x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
-	logging.debug("x_forwarded_for", x_forwarded_for)
+	print("x_forwarded_for", x_forwarded_for)
 	if x_forwarded_for:
 		ip = x_forwarded_for.split(',')[0]
-		logging.debug('X_FORWARDED_FOR', ip)
+		print('X_FORWARDED_FOR', ip)
 	else:
 		ip = request.META.get('REMOTE_ADDR')
-		logging.debug("REMOTE_ADDR", ip)
+		print("REMOTE_ADDR", ip)
 	try:
 		response = reader.country(ip)
-		logging.debug('IP', ip)
+		print('IP', ip)
 		return(response['country_code'])
 	except ValueError:
 		return('US')
@@ -1072,9 +1072,9 @@ class BogoSpecial(View):
 		headers = {"x-access-token": TOKEN}
 		body = {"email":"voucher@elsanow.io","password":"vienvien2elsa"}
 		response = requests.post(LOGIN_URL, headers=headers, json=body, verify=False)
-		logging.debug("Body: ", body)
-		logging.debug("Headers: ", headers)
-		logging.debug("Response: ", response.status_code)
+		print("Body: ", body)
+		print("Headers: ", headers)
+		print("Response: ", response.status_code)
 		if response.status_code == 200:
 			session_token = json.loads(response.text)['session']
 			return session_token
@@ -1146,7 +1146,7 @@ class BogoSpecial(View):
 		response = table.query(
 			KeyConditionExpression=Key('Transaction_ID').eq(tx)
 		)
-		logging.debug("Dynamo DB Query response", response)
+		print("Dynamo DB Query response", response)
 		for i in range (0, response['Count']):
 			voucher_list.append(response['Items'][0]['voucher'])
 
@@ -1173,7 +1173,7 @@ class BogoSpecial(View):
 			page_template = 'pages/paypal-vn.html'
 		else:
 			page_template = 'pages/paypal.html'
-		logging.debug("country code / page template used: ", country, page_template)
+		print("country code / page template used: ", country, page_template)
 
 		sandbox_url = "https://www.sandbox.paypal.com/cgi-bin/webscr"
 		url = "https://www.paypal.com/cgi-bin/webscr"
@@ -1185,8 +1185,8 @@ class BogoSpecial(View):
 		cmd = "_notify-synch"
 		body = {"cmd": cmd, "tx": tx, "at": identity_token}
 		voucher_created = self.check_voucher_created(tx)
-		logging.debug("Voucher Created?", voucher_created)
-		logging.debug("Current Transaction ID", tx)
+		print("Voucher Created?", voucher_created)
+		print("Current Transaction ID", tx)
 
 		# post transaction ID to paypal url to get transaction details
 		paypal_response = requests.post(url, body)
@@ -1194,18 +1194,18 @@ class BogoSpecial(View):
 		#split response line by line
 		fields = paypal_response.text.split('\n')
 
-		logging.debug("paypal_response status code", paypal_response.status_code)
+		print("paypal_response status code", paypal_response.status_code)
 		transaction_status = fields[0]
-		logging.debug("Get Transaction Status", transaction_status)
+		print("Get Transaction Status", transaction_status)
 
 		if(transaction_status == 'SUCCESS'):
 			#convert response string to dict to extract fields
 			transaction_fields = dict()
 			for field in fields[1:(len(fields)-1)]:
 				details = field.split('=')
-				logging.debug("details", details)
+				print("details", details)
 				transaction_fields[details[0]] = details[1]
-			logging.debug("transaction_fields", transaction_fields)
+			print("transaction_fields", transaction_fields)
 			# print("transaction_fields", transaction_fields)
 
 			#extract transaction fields
@@ -1220,7 +1220,7 @@ class BogoSpecial(View):
 			prefix = str(membership).upper() + str(discount_code)
 			voucher_json_1 = self.get_voucher_json(membership, quantity, discount_percent, prefix, amt)
 			if ( str(membership) == 'lifetime_membership' or str(membership) == 'one_year_credit'):
-				logging.debug("membership lifetime or one year", membership)
+				print("membership lifetime or one year", membership)
 				if(str(membership) == 'lifetime_membership'):
 					prefix = "1_YEAR_CREDIT" + str(discount_code)
 					voucher_json_2 = self.get_voucher_json("one_year_credit", 1, .01, prefix, 0)
@@ -1240,7 +1240,7 @@ class BogoSpecial(View):
 					voucher_list = self.get_voucher_list(tx)
 					return render(request, page_template, {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
 			else:
-				logging.debug("membership 6month or 3 month", membership)
+				print("membership 6month or 3 month", membership)
 				if voucher_created == False:
 					session_token = self.get_session_token()
 					voucher_list = self.get_voucher(session_token, voucher_json_1)
@@ -1292,9 +1292,9 @@ class PayPal(View):
 		headers = {"x-access-token": TOKEN}
 		body = {"email":"voucher@elsanow.io","password":"vienvien2elsa"}
 		response = requests.post(LOGIN_URL, headers=headers, json=body, verify=False)
-		logging.debug("Body: ", body)
-		logging.debug("Headers: ", headers)
-		logging.debug("Response: ", response.status_code)
+		print("Body: ", body)
+		print("Headers: ", headers)
+		print("Response: ", response.status_code)
 		if response.status_code == 200:
 			session_token = json.loads(response.text)['session']
 			return session_token
@@ -1366,7 +1366,7 @@ class PayPal(View):
 		response = table.query(
 			KeyConditionExpression=Key('Transaction_ID').eq(tx)
 		)
-		logging.debug("Dynamo DB Query response", response)
+		print("Dynamo DB Query response", response)
 		for i in range (0, response['Count']):
 			voucher_list.append(response['Items'][0]['voucher'])
 
@@ -1378,7 +1378,7 @@ class PayPal(View):
 			page_template = 'pages/paypal-vn.html'
 		else:
 			page_template = 'pages/paypal.html'
-		logging.debug("country code / page template used: ", country, page_template)
+		print("country code / page template used: ", country, page_template)
 
 		url = "https://www.paypal.com/cgi-bin/webscr"
 		tx = request.GET.get('tx')
@@ -1389,8 +1389,8 @@ class PayPal(View):
 		cmd = "_notify-synch"
 		body = {"cmd": cmd, "tx": tx, "at": identity_token}
 		voucher_created = self.check_voucher_created(tx)
-		logging.debug("Voucher Created?", voucher_created)
-		logging.debug("Current Transaction ID", tx)
+		print("Voucher Created?", voucher_created)
+		print("Current Transaction ID", tx)
 
 		# post transaction ID to paypal url to get transaction details
 		paypal_response = requests.post(url, body)
@@ -1400,21 +1400,20 @@ class PayPal(View):
 
 		#split response line by line
 		fields = paypal_response.text.split('\n')
-		logging.debug("paypal_response", paypal_response.text)
 		print("paypal_response", paypal_response.text)
 
-		logging.debug("paypal_response status code", paypal_response.status_code)
+		print("paypal_response status code", paypal_response.status_code)
 		transaction_status = fields[0]
-		logging.debug("Get Transaction Status", transaction_status)
+		print("Get Transaction Status", transaction_status)
 
 		if(transaction_status == 'SUCCESS'):
 			#convert response string to dict to extract fields
 			transaction_fields = dict()
 			for field in fields[1:(len(fields)-1)]:
 				details = field.split('=')
-				logging.debug("details", details)
+				print("details", details)
 				transaction_fields[details[0]] = details[1]
-			logging.debug("transaction_fields", transaction_fields)
+			print("transaction_fields", transaction_fields)
 
 			#extract transaction fields
 			membership = transaction_fields['option_selection1'] #only works with buy now button, not with shopping cart
@@ -1462,7 +1461,7 @@ class Dashboard(View):
 		request_type = request.POST.get('type')
 		facebook_token = request.POST.get('facebook_token')
 		server = request.POST.get('server')
-		logging.debug("server:", server)
+		print("server:", server)
 		# get google captcha
 		CAPTCHA_URL = settings.CAPTCHA_URL
 		values = {
@@ -1488,9 +1487,9 @@ class Dashboard(View):
 		if request_type == 'fb_login':
 			body = {"facebook_token": facebook_token}
 			response = requests.post(LOGIN_URL, headers=headers, json=body)
-			logging.debug("response", response)
-			logging.debug("headers", headers)
-			logging.debug("LOGIN_URL", LOGIN_URL)
+			print("response", response)
+			print("headers", headers)
+			print("LOGIN_URL", LOGIN_URL)
 			if response.status_code == 200:
 				session_token = json.loads(response.text)['session']
 				return render(request, 'pages/dashboard.html', {"session_token": session_token, "email": 'facebook', "facebook_token": facebook_token, "server": server})
@@ -1503,9 +1502,9 @@ class Dashboard(View):
 			session_token = request.POST.get('session-token')
 			download_data_headers = {"x-access-token": TOKEN,  "x-session-token": session_token}
 			response = requests.get(DOWNLOAD_DATA_URL + email, headers=download_data_headers)
-			logging.debug("response", response)
-			logging.debug("headers", headers)
-			logging.debug("DOWNLOAD_DATA_URL", DOWNLOAD_DATA_URL)
+			print("response", response)
+			print("headers", headers)
+			print("DOWNLOAD_DATA_URL", DOWNLOAD_DATA_URL)
 
 
 			if response.status_code == 202:
@@ -1523,12 +1522,12 @@ class Dashboard(View):
 			delete_headers = {"x-access-token": TOKEN, "x-session-token": session_token}
 			if(email=='facebook'):
 				body = {"type": "facebook", "facebook_token": facebook_token}
-				logging.debug("facebook body: ", body)
+				print("facebook body: ", body)
 			else:
 				body = {"password": password}
-			logging.debug("Delete Body: ", body)
+			print("Delete Body: ", body)
 			response = requests.delete(settings.DELETE_URL, headers=delete_headers, json=body)
-			logging.debug("Response from delete: ", response.text)
+			print("Response from delete: ", response.text)
 			success_msg = "Your account was successfully deleted. If you changed your mind, please sign up again."
 			if(response.status_code == 200):
 				return render(request, 'pages/login.html', {"error": success_msg})
@@ -1584,7 +1583,7 @@ class LoginView(View):
 			TOKEN = settings.PRODUCTION_TOKEN
 		headers = {"x-access-token": TOKEN}
 		#debug
-		logging.debug(LOGIN_URL, TOKEN)
+		print(LOGIN_URL, TOKEN)
 
 		# Check if it is a fb login
 		if request_type == 'fb_login':
@@ -1594,7 +1593,7 @@ class LoginView(View):
 				session_token = json.loads(response.text)['session']
 				# check if voucher exists in hidden field
 				if voucher != "":
-					logging.debug("voucher is not null", voucher)
+					print("voucher is not null", voucher)
 					voucher_headers = {"x-access-token": TOKEN, "x-session-token": session_token}
 					VOUCHER_URL = BASE_VOUCHER_URL + voucher
 					# activate voucher with voucher in url
@@ -1615,7 +1614,7 @@ class LoginView(View):
 				if result:
 					# check if voucher exists in hidden field
 					if voucher != "":
-						logging.debug("voucher is not null", voucher)
+						print("voucher is not null", voucher)
 						voucher_headers = {"x-access-token": TOKEN, "x-session-token": session_token}
 						VOUCHER_URL = BASE_VOUCHER_URL + voucher
 						# activate voucher with voucher in url
@@ -1626,7 +1625,7 @@ class LoginView(View):
 				else:
 					return render(request, 'pages/login.html', {"error": "Only humans allowed!"})
 			else:
-				logging.debug("error", response.status_code, response.text, body)
+				print("error", response.status_code, response.text, body)
 				error = 'Invalid email/password'
 				return render(request, 'pages/login.html', {'error': error})
 
@@ -1637,7 +1636,7 @@ class RedeemVoucherView(View):
 
 	def post(self, request):
 
-		logging.debug("Form params: %s", request.body)
+		print("Form params: %s", request.body)
 		# Params to post to user server
 		session_token = request.POST.get('session_token')
 		server = request.POST.get('server')
@@ -1655,7 +1654,7 @@ class RedeemVoucherView(View):
 		# print("***********", headers)
 		# Make call to user server
 		response = requests.post(VOUCHER_URL, headers=headers)
-		logging.debug(response.status_code, response.text)
+		print(response.status_code, response.text)
 		if response.status_code == 202:
 			return render(request, 'pages/results.html')
 		#check if user already adds voucher to account
@@ -1697,12 +1696,12 @@ class SignUp(View):
 			body = {"email": email, "password": password, "finish_onboard": finish_onboard, "username": username}
 		# make call to user server
 		response = requests.post(SIGNUP_URL, headers=headers, json=body)
-		logging.debug("sign_up resquests: ", response.text, response.status_code)
+		print("sign_up resquests: ", response.text, response.status_code)
 
 		if response.status_code == 201:
 			#sign users in after they have successfully signed up
 			login_response = requests.post(settings.LOGIN_URL, headers=headers, json=body)
-			logging.debug("login requests: ", login_response.text, login_response.status_code)
+			print("login requests: ", login_response.text, login_response.status_code)
 			#get session token to pass to voucher
 			session_token = json.loads(login_response.text)['session']
 			return render(request, 'pages/redeem.html', {"welcome_message": "Welcome to Elsa!", "server": server, "session_token": session_token})
@@ -1724,7 +1723,7 @@ def resetPassword(request):
 			TOKEN = settings.PRODUCTION_TOKEN
 		headers = {"x-access-token": TOKEN}
 		response = requests.get(PASSWORD_RESET_URL, headers=headers)
-		logging.debug(response.status_code, response.text)
+		print(response.status_code, response.text)
 		# message = json.loads(response.text)['message'] + ""
 		message = "A link was sent to " + email + " to change your password. Please check your email and the Spam folder."
 		if response.status_code == 200:
