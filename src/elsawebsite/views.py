@@ -43,12 +43,12 @@ def _getIP(request):
 
 
 def _facebookIds():
-    facebook_ids = [100008323924434, 100005908800395, 100004280800176,
-                    100022093450858, 100020255105112, 100008096014534,
-                    100004996901005, 100010559449021, 100006702398079,
-                    100011655035871, 100014677876531, 100008961349328
-                    ]
-    return facebook_ids
+	facebook_ids = [100008323924434, 100005908800395, 100004280800176,
+					100022093450858, 100020255105112, 100008096014534,
+					100004996901005, 100010559449021, 100006702398079,
+					100011655035871, 100014677876531, 100008961349328
+					]
+	return facebook_ids
 
 ###################### DISCOUNT CAMPAIGNS ######################################
 class AppSpecialEN(View):
@@ -67,7 +67,7 @@ class AppSpecialEN(View):
 			'buy_lifetime_get_1_year_display': 'none !important;',
 			'bogo_display': 'none !important;',
 			'campaign_img': 'none !important',
-            'facebook_ids': _facebookIds()
+			'facebook_ids': _facebookIds()
 			})
 		else:
 			return render(request, 'promo_campaigns/new_holiday_template.html', {
@@ -84,7 +84,7 @@ class AppSpecialEN(View):
 			'buy_lifetime_get_1_year_display': 'none !important;',
 			'bogo_display': 'none !important;',
 			'campaign_img': 'none !important',
-            'facebook_ids': _facebookIds()
+			'facebook_ids': _facebookIds()
 			})
 
 class AppSpecialVN(View):
@@ -120,7 +120,7 @@ class CEOSpecialEN(View):
 			'buy_lifetime_get_1_year_display' : 'block !important',
 			'bogo_display': 'none !important;',
 			'campaign_img': 'none !important',
-		    'facebook_ids': _facebookIds()
+			'facebook_ids': _facebookIds()
 			})
 		else:
 			return render(request, 'promo_campaigns/new_holiday_template.html', {
@@ -137,7 +137,7 @@ class CEOSpecialEN(View):
 			'buy_lifetime_get_1_year_display' : 'block !important',
 			'bogo_display': 'none !important;',
 			'campaign_img': 'none !important',
-            'facebook_ids': _facebookIds()
+			'facebook_ids': _facebookIds()
 			})
 
 class CEOSpecialVN(View):
@@ -154,7 +154,7 @@ class CEOSpecialVN(View):
 		'buy_lifetime_get_1_year_display' : 'block !important',
 		'bogo_display': 'none !important;',
 		'campaign_img': 'none !important',
-        'facebook_ids': _facebookIds()
+		'facebook_ids': _facebookIds()
 		})
 
 class Day7SpecialEN(View):
@@ -173,7 +173,7 @@ class Day7SpecialEN(View):
 			'buy_lifetime_get_1_year_display' : 'none !important',
 			'bogo_display': 'none !important;',
 			'campaign_img': 'none !important',
-            'facebook_ids': _facebookIds()
+			'facebook_ids': _facebookIds()
 			})
 		else:
 			return render(request, 'promo_campaigns/new_holiday_template.html', {
@@ -189,7 +189,7 @@ class Day7SpecialEN(View):
 			'buy_lifetime_get_1_year_display' : 'none !important',
 			'bogo_display': 'none !important;',
 			'campaign_img': 'none !important',
-            'facebook_ids': _facebookIds()
+			'facebook_ids': _facebookIds()
 			})
 
 class Day7SpecialVN(View):
@@ -206,7 +206,7 @@ class Day7SpecialVN(View):
 		'buy_lifetime_get_1_year_display' : 'none !important',
 		'bogo_display': 'none !important;',
 		'campaign_img': 'none !important',
-        'facebook_ids': _facebookIds()
+		'facebook_ids': _facebookIds()
 		})
 
 class EmailSpecialEN(View):
@@ -224,7 +224,7 @@ class EmailSpecialEN(View):
 			'buy_lifetime_get_3_month_display': 'none !important;',
 			'buy_lifetime_get_1_year_display': 'none !important;',
 			'bogo_display': 'none !important;',
-            'facebook_ids': _facebookIds()
+			'facebook_ids': _facebookIds()
 			})
 		else:
 			return render(request, 'promo_campaigns/new_holiday_template.html', {
@@ -237,7 +237,7 @@ class EmailSpecialEN(View):
 			'offer_valid': "OFFER VALID UNTIL 5/5",
 			'buy_lifetime_get_3_month_display': 'none !important;',
 			'buy_lifetime_get_1_year_display': 'none !important;',
-            'facebook_ids': _facebookIds()
+			'facebook_ids': _facebookIds()
 			# 'campaign_img': 'block !important'
 			})
 
@@ -250,7 +250,7 @@ class EmailSpecialVN(View):
 		'card1_bg': '#f0adab',
 		'card2_bg': '#fcd8d2',
 		'img_name': 'welcome.jpg',
-        'facebook_ids': _facebookIds()
+		'facebook_ids': _facebookIds()
 		})
 
 class EPower(View):
@@ -277,7 +277,7 @@ class FacebookEN(View):
 			'offer_valid': "OFFER VALID FOR 48 HOURS",
 			'buy_lifetime_get_3_month_display': 'none !important;',
 			'buy_lifetime_get_1_year_display': 'none !important;',
-            'facebook_ids': _facebookIds()
+			'facebook_ids': _facebookIds()
 			})
 		else:
 			return render(request, 'promo_campaigns/facebook_template.html', {
@@ -292,7 +292,7 @@ class FacebookEN(View):
 			'offer_valid': "OFFER VALID FOR 48 HOURS",
 			'buy_lifetime_get_3_month_display': 'none !important;',
 			'buy_lifetime_get_1_year_display': 'none !important;',
-            'facebook_ids': _facebookIds()
+			'facebook_ids': _facebookIds()
 			})
 
 class FacebookVN(View):
@@ -309,7 +309,7 @@ class FacebookVN(View):
 		'offer_valid': "OFFER VALID FOR 48 HOURS",
 		'buy_lifetime_get_3_month_display': 'none !important;',
 		'buy_lifetime_get_1_year_display': 'none !important;',
-        'facebook_ids': _facebookIds()
+		'facebook_ids': _facebookIds()
 		})
 
 class HolidaySpecial(View):
@@ -328,7 +328,7 @@ class HolidaySpecial(View):
 			'buy_lifetime_get_3_month_display': 'none !important;',
 			'buy_lifetime_get_1_year_display': 'none !important;',
 			'bogo_display': 'none !important;',
-            'facebook_ids': _facebookIds()
+			'facebook_ids': _facebookIds()
 			# 'campaign_img': 'block !important'
 			})
 		else:
@@ -343,7 +343,7 @@ class HolidaySpecial(View):
 			'offer_valid': "OFFER VALID FOR 48 HOURS",
 			'buy_lifetime_get_3_month_display': 'none !important;',
 			'buy_lifetime_get_1_year_display': 'none !important;',
-            'facebook_ids': _facebookIds()
+			'facebook_ids': _facebookIds()
 			# 'campaign_img': 'block !important'
 			})
 
@@ -361,7 +361,7 @@ class HolidaySpecialVN(View):
 		'buy_lifetime_get_3_month_display': 'none !important;',
 		'buy_lifetime_get_1_year_display': 'none !important;',
 		'bogo_display': 'none !important;',
-        'facebook_ids': _facebookIds()
+		'facebook_ids': _facebookIds()
 		})
 
 class Singles(View):
@@ -421,7 +421,7 @@ class SuperSale(View):
 				'buy_lifetime_get_3_month_display': 'none !important;',
 				'buy_lifetime_get_1_year_display': 'none !important;',
 				'bogo_display': 'none !important;',
-                'facebook_ids': _facebookIds()
+				'facebook_ids': _facebookIds()
 			})
 		else:
 			return render(request, 'promo_campaigns/new_holiday_template.html', {
@@ -436,7 +436,7 @@ class SuperSale(View):
 				'buy_lifetime_get_3_month_display': 'none !important;',
 				'buy_lifetime_get_1_year_display': 'none !important;',
 				'bogo_display': 'none !important;',
-                'facebook_ids': _facebookIds()
+				'facebook_ids': _facebookIds()
 			})
 
 class SuperSaleVN(View):
@@ -453,7 +453,7 @@ class SuperSaleVN(View):
 			'buy_lifetime_get_3_month_display': 'none !important;',
 			'buy_lifetime_get_1_year_display': 'none !important;',
 			'bogo_display': 'none !important;',
-            'facebook_ids': _facebookIds()
+			'facebook_ids': _facebookIds()
 		})
 
 class WelcomeSpecialEN(View):
@@ -466,7 +466,7 @@ class WelcomeSpecialEN(View):
 		'paypal_code': "87BYPUDQQW4H2",
 		'card1_bg': '#f0adab',
 		'card2_bg': '#fcd8d2',
-        'facebook_ids': _facebookIds()
+		'facebook_ids': _facebookIds()
 		# 'special_bogo_display': 'none !important;',
 		# 'buy_lifetime_get_3_month_display': 'block ! important;',
 		# 'buy_lifetime_get_1_year_display': 'none !important;',
@@ -1446,14 +1446,17 @@ class PayPal(View):
 			print("transaction_fields", transaction_fields)
 
 			#extract transaction fields
-			membership = transaction_fields['option_selection1'] #only works with buy now button, not with shopping cart
-			first_name = transaction_fields['first_name']
-			last_name = transaction_fields['last_name']
-			name = (first_name + ' ' + last_name).replace('+', ' ')
-			customer_email = transaction_fields['payer_email'].replace('%40', '@')
-			amt = float(transaction_fields['mc_gross'])
-			quantity = transaction_fields['quantity']
-			discount_percent = self.get_discount_percent(str(membership), float(amt))
+			try:
+				membership = transaction_fields['option_selection1'] #only works with buy now button, not with shopping cart
+				first_name = transaction_fields['first_name']
+				last_name = transaction_fields['last_name']
+				name = (first_name + ' ' + last_name).replace('+', ' ')
+				customer_email = transaction_fields['payer_email'].replace('%40', '@')
+				amt = float(transaction_fields['mc_gross'])
+				quantity = transaction_fields['quantity']
+				discount_percent = self.get_discount_percent(str(membership), float(amt))
+			except:
+				raise Exception('[500] Internal Server Error. Please contact support@elsanow.io')
 
 			voucher_json = {
 				"name": "automated_voucher",
