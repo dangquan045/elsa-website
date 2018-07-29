@@ -1446,17 +1446,20 @@ class PayPal(View):
 			print("transaction_fields", transaction_fields)
 
 			#extract transaction fields
-			try:
+			amt = float(transaction_fields['mc_gross'])
+			if (amt == 79.99 or amt == 59.99):
+				membership = 'lifetime_membership'
+			elif (amt == 23.99):
+				membership = 'one_year_credit'
+			else:
 				membership = transaction_fields['option_selection1'] #only works with buy now button, not with shopping cart
-				first_name = transaction_fields['first_name']
-				last_name = transaction_fields['last_name']
-				name = (first_name + ' ' + last_name).replace('+', ' ')
-				customer_email = transaction_fields['payer_email'].replace('%40', '@')
-				amt = float(transaction_fields['mc_gross'])
-				quantity = transaction_fields['quantity']
-				discount_percent = self.get_discount_percent(str(membership), float(amt))
-			except:
-				raise Exception('[500] Internal Server Error. Please contact support@elsanow.io')
+			first_name = transaction_fields['first_name']
+			last_name = transaction_fields['last_name']
+			name = (first_name + ' ' + last_name).replace('+', ' ')
+			customer_email = transaction_fields['payer_email'].replace('%40', '@')
+
+			quantity = transaction_fields['quantity']
+			discount_percent = self.get_discount_percent(str(membership), float(amt))
 
 			voucher_json = {
 				"name": "automated_voucher",
