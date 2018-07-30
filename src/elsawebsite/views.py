@@ -30,13 +30,14 @@ def _getIP(request):
 	print("x_forwarded_for", x_forwarded_for)
 	if x_forwarded_for:
 		ip = x_forwarded_for.split(',')[0]
-		print('X_FORWARDED_FOR', ip)
+		# print('X_FORWARDED_FOR', ip)
 	else:
 		ip = request.META.get('REMOTE_ADDR')
-		print("REMOTE_ADDR", ip)
+		# print("REMOTE_ADDR", ip)
 	try:
 		response = reader.country(ip)
-		print('IP', ip)
+		# print('IP', ip)
+		print('country_code & IP', ip, response['country_code'])
 		return(response['country_code'])
 	except ValueError:
 		return('US')
@@ -1448,10 +1449,13 @@ class PayPal(View):
 			#extract transaction fields
 			amt = float(transaction_fields['mc_gross'])
 			if (amt == 79.99 or amt == 59.99):
+				print("amt == 79.99 or 59.99", amt, type(amt))
 				membership = 'lifetime_membership'
 			elif (amt == 23.99):
+				print("amt == 23.99", amt, amt == 23.99, type(amt))
 				membership = 'one_year_credit'
 			else:
+				print("amt ! 23.99 nor 79.99", amt, type(amt))
 				membership = transaction_fields['option_selection1'] #only works with buy now button, not with shopping cart
 			first_name = transaction_fields['first_name']
 			last_name = transaction_fields['last_name']
