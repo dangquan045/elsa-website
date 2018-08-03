@@ -965,40 +965,36 @@ class VnStartUp(View):
 class ElsaVN(View):
 	def get(self, request):
 		# return render(request, 'pages/vn-index.html')
-		return render(request, 'vn/index.html', {
+		return render(request, 'vn/new_index.html', {
 		'paypal_ID': '2PJCQ3AV6RLFA',
-		'lifetime_display': 'block !important',
-		'twentyoff_display': 'none !important',
-		'three_month_free_display': 'none !important',
-		'price': '1.825.000',
-		'membership': 'lifetime_membership'
+		# 'membership': 'lifetime_membership'
 		})
 
-class ElsaVN20OFF(View):
-	def get(self, request):
-		# return render(request, 'pages/vn-index.html')
-		return render(request, 'vn/index-special.html', {
-		'paypal_ID': 'KW5CUZ7LWZ6L6',
-		'lifetime_display': 'none !important',
-		'twentyoff_display': 'block !important',
-		'three_month_free_display': 'none !important',
-		'twenty_off': 'on',
-		'price': '553.000',
-		'membership': 'one_year_credit'
-		})
-
-class ElsaVN3MFREE(View):
-	def get(self, request):
-		# return render(request, 'pages/vn-index.html')
-		return render(request, 'vn/index-special.html', {
-		'paypal_ID': 'PAGZU9XJA6HKY',
-		'lifetime_display': 'none !important',
-		'twentyoff_display': 'none !important',
-		'three_month_free_display': 'block !important',
-		'free_3M': 'on',
-		'price': '691.000',
-		'membership': 'one_year_credit'
-		})
+# class ElsaVN20OFF(View):
+# 	def get(self, request):
+# 		# return render(request, 'pages/vn-index.html')
+# 		return render(request, 'vn/index-special.html', {
+# 		'paypal_ID': 'KW5CUZ7LWZ6L6',
+# 		'lifetime_display': 'none !important',
+# 		'twentyoff_display': 'block !important',
+# 		'three_month_free_display': 'none !important',
+# 		'twenty_off': 'on',
+# 		'price': '553.000',
+# 		'membership': 'one_year_credit'
+# 		})
+#
+# class ElsaVN3MFREE(View):
+# 	def get(self, request):
+# 		# return render(request, 'pages/vn-index.html')
+# 		return render(request, 'vn/index-special.html', {
+# 		'paypal_ID': 'PAGZU9XJA6HKY',
+# 		'lifetime_display': 'none !important',
+# 		'twentyoff_display': 'none !important',
+# 		'three_month_free_display': 'block !important',
+# 		'free_3M': 'on',
+# 		'price': '691.000',
+# 		'membership': 'one_year_credit'
+# 		})
 
 #inactive campaigns
 
@@ -1045,34 +1041,40 @@ class GoogleVerify(View):
 #END STATIC PAGES
 class Payment(View):
 	def get(self, request):
-		discount = request.GET.get('discount')
-		email = request.GET.get('email')
-		print("request.get", request.GET)
-		print("discount", discount, discount == 'LIFETIME')
-		if discount == 'PAGE_1Y20OFF':
-			membership = 'one_year_credit'
-			paypal_ID = 'KW5CUZ7LWZ6L6'
-			price = '553.000'
-		elif discount == 'PAGE_1YFREE3M':
-			membership = 'one_year_credit'
-			paypal_ID = 'PAGZU9XJA6HKY'
-			price = '691.000'
-		else:
-			membership = 'lifetime_membership'
-			paypal_ID = '2PJCQ3AV6RLFA'
-			price = '1.825.000'
-		# name = request.GET.get('name');
-		# email = request.GET.get('email');
-		# paypal_ID = request.GET.get('paypal_ID');
-		# price = request.GET.get('price');
-		# membership = request.GET.get('membership');
-		# subject = 'New Form Submission from Telemarketing Page'
+		print("request.GET", request.GET)
+		# discount = request.GET.get('discount')
+		# email = request.GET.get('email')
+		# membership = request.GET.get('membership')
+		# name = request.GET.get('name')
+		# paypal_ID = '2PJCQ3AV6RLFA'
+
+		# subject = 'New Form Submission from ELSA VN'
 		# message = 'New submission from user ' + email + ' on telemarketing page.'
 		# from_email = settings.EMAIL_HOST_USER
 		# to_list = ['anh.nguyen@elsanow.io', 'sales@elsanow.io', 'xanh@elsanow.io']
 		# response = send_mail(subject, message, from_email, to_list, fail_silently=True)
-		return render(request, 'pages/telemarketing.html', {'paypal_ID' : paypal_ID, 'price': price,
-		'membership': membership})
+		return render(request, 'vn/pay_now.html',
+		{
+			'complete_signup': 'yes',
+		})
+
+	def post(self, request):
+		print("request.POST", request.POST)
+		email = request.POST.get('email')
+		membership = request.POST.get('membership')
+		name = request.POST.get('name')
+		phone = request.POST.get('phone')
+		paypal_ID = '2PJCQ3AV6RLFA'
+
+		return render(request, 'vn/pay_now.html',
+		{
+			'paypal_ID' : paypal_ID,
+			'membership': membership,
+			'name': name,
+			'email': email,
+			'phone': phone,
+
+		})
 
 class BogoSpecial(View):
 

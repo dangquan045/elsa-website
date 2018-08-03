@@ -1,0 +1,63 @@
+{
+  "_from": "formdata-polyfill",
+  "_id": "formdata-polyfill@3.0.10",
+  "_inBundle": false,
+  "_integrity": "sha512-aAnr6/BW5pnzzeCvuYQBnyf6a2bovVeMwaFiMMkoH9RanBYAkBlTvB+RfNeNC4qLa5+m9ZtFGtrW+LzXqtXLbw==",
+  "_location": "/formdata-polyfill",
+  "_phantomChildren": {},
+  "_requested": {
+    "type": "tag",
+    "registry": true,
+    "raw": "formdata-polyfill",
+    "name": "formdata-polyfill",
+    "escapedName": "formdata-polyfill",
+    "rawSpec": "",
+    "saveSpec": null,
+    "fetchSpec": "latest"
+  },
+  "_requiredBy": [
+    "#USER",
+    "/"
+  ],
+  "_resolved": "https://registry.npmjs.org/formdata-polyfill/-/formdata-polyfill-3.0.10.tgz",
+  "_shasum": "4e1bfcc1e131f73b07856fc159ee103d0b37ec3c",
+  "_spec": "formdata-polyfill",
+  "_where": "/Users/VienVonVan",
+  "author": {
+    "name": "Jimmy Wärting"
+  },
+  "bugs": {
+    "url": "https://github.com/jimmywarting/FormData/issues"
+  },
+  "bundleDependencies": false,
+  "deprecated": false,
+  "description": "HTML5 `FormData` polyfill for Browsers.",
+  "devDependencies": {
+    "chai": "^4.1.2",
+    "karma": "^2.0.0",
+    "karma-chai": "^0.1.0",
+    "karma-chrome-launcher": "^2.2.0",
+    "karma-mocha": "^1.3.0",
+    "mocha": "^5.1.0"
+  },
+  "homepage": "https://github.com/jimmywarting/FormData#readme",
+  "keywords": [
+    "formdata",
+    "html5",
+    "browser",
+    "polyfill"
+  ],
+  "license": "MIT",
+  "main": "formdata.min.js",
+  "name": "formdata-polyfill",
+  "repository": {
+    "type": "git",
+    "url": "git+https://jimmywarting@github.com/jimmywarting/FormData.git"
+  },
+  "scripts": {
+    "build": "node build",
+    "prepare": "npm run build",
+    "test": "karma start --single-run --browsers ChromeHeadless karma.conf.js"
+  },
+  "version": "3.0.10"
+}

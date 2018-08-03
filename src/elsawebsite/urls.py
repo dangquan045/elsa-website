@@ -143,8 +143,8 @@ urlpatterns = [
 	# url(r"^vietnamstartup$", views.VnStartUp.as_view(), name="vietnamstartup"),
 	url(r"^(?i)vipdeal-vn$", RedirectView.as_view(pattern_name='ceospecial-vn', permanent=True)),
 	url(r"^(?i)vn$", views.ElsaVN.as_view(), name="vn"),
-	url(r"^(?i)vn-1y-20%$", views.ElsaVN20OFF.as_view(), name="vn-1y-20%"),
-	url(r"^(?i)vn-1y-3M$", views.ElsaVN3MFREE.as_view(), name="vn-1y-3M"),
+	# url(r"^(?i)vn-1y-20%$", views.ElsaVN20OFF.as_view(), name="vn-1y-20%"),
+	# url(r"^(?i)vn-1y-3M$", views.ElsaVN3MFREE.as_view(), name="vn-1y-3M"),
 
 
 	# Old links (redirected)
