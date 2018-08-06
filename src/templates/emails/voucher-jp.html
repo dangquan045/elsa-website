@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+	<meta charset="UTF-8">
+	<meta name="description" content="ELSA is a mobile application that functions as a personal coach to help English learners around the world	speak English more correctly and confidently">
+	<meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile">
+	<meta name="author" content="ELSA Corporation">
+
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Welcome to ELSA PRO</title>
+	<!-- CSS -->
+	<link href="https://fonts.googleapis.com/css?family=Quicksand:300, 400, 700|Source+Sans+Pro|Nunito|Nunito+Sans" rel="stylesheet">
+	<!-- Compiled and minified CSS -->
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0-rc.2/css/materialize.min.css">
+
+
+	</head>
+		<body style="font-family: "Source Sans Pro", "Lucida Console", "sans-serif"; background: white;">
+		<div class="card" style="padding: 20px; margin: 20px;">
+			<img src="https://www.elsaspeak.com/assets/img/logo_grey_text.png" width="20%" alt="elsa logo">
+
+				<p>{{ name }} 様</p>
+
+				<p>この度は、<span style="color: #efbe04">{{discount_code}}</span> から ELSA PRO をお買い上げいただきありがとうございます。購入手続きが完了しましたので、領収書をメールにてお送りいたします。またこの取引の詳細は、<a href="www.paypal.com">www.paypal.com</a> にてログインいただくことでご確認いただけます。</p>
+
+				<p>ELSA PRO へのアクセスのロックを解除するためのアクティベーションコードは次のとおりです。</p>
+				<ol style="text-align: center;">
+				{% for voucher in voucher_list %}
+					<li><h5 ><strong style="color: green;">{{voucher}}</strong></h5></li>
+				{%endfor%}
+				</ol>
+
+				<p><small><em><strong> 重要な注意：</strong>このコードは、一つのアカウントにて、１回のみ使用することができます。また、ELSA PRO アカウントには、所有している全てのデバイス (Android/iPhone/iPad) でログインすることができます。もしパスワードや登録したメールアドレスを忘れてアカウントにログインできない場合、ELSA チームから新しいアクティベーションコードを発行することはできませんので、ご注意ください。(ご質問は <a href="support@elsanow.io">support@elsanow.io</a> までご連絡ください)</small></em></p>
+
+				<p> コードを使う方法：</p>
+				<p>
+				1. アンドロイド機をお使いの方は、アプリケーション内でそのままアクティベートしていただけます。 <br>
+				- プロフィール → プロフィール変更 → ELSA PRO にアップグレード → 「アクティベーションコードを使用する」をクリック → コードを入力 <br>
+				- その後ログアウトして、再度ログインしてください。ELSA PRO アカウントがアクティベートされているはずです。 <br>
+				</p>
+
+				<p>
+				2. iOS 機をお使いの方は、<a href="https://www.elsanow.io/redeem">www.elsanow.io/redeem</a> にアクセスしてください <br>
+				- ウェブ上で ELSA のアカウントにログインしてください（もしまだ　ELSA のアカウントをお持ちでない方は、ここで直接アカウントをお作りいただけます）<br>
+				- アクティベーションコードを入力してください <br>
+				- その後、アプリを開いて、ログアウトしたのちログインしていただくと、ELSA PRO のアカウントの利用を初めていただけます。<br>
+				</p>
+
+				<p>より詳細なアクティベーションコードの利用については、<a href="http://bit.ly/2mz8v8Y">こちらにお進みください。</a></p>
+
+				<p>もしすでにメンバーシップをお持ちでしたら (Google store や iTune storeで直接購入された場合)、そのメンバーシップの有効期限が終わるまでお待ちください。自動更新を解除して、期限終了後、コードをお使いください。</p>
+
+				<p>あらためまして、この度は ELSA の VIP メンバーになっていただけることに、本当に感謝いたします。また、{{name}} 様の英語学習を、ELSA がサポートできること、大変光栄に思います。何かご不明な点がございましたら、いつでも <a href="support@elsanow.io">support@elsanow.io</a>  までお気軽にご連絡ください。（このメールへの返信はしていただけませんので、ご了承ください）</p>
+
+
+				<p>
+				ELSA チーム
+				</p>
+
+				<p><em>注意：コードと説明書のコピーを {{ customer_email }} にお送りいたしましたので、ご確認ください。</em></p>
+				<h3></h3>
+
+
+		</div>
+
+		<!-- Compiled and minified JavaScript -->
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0-rc.2/js/materialize.min.js"></script>
+
+	</body>
+
+</html>

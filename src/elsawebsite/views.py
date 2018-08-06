@@ -9,6 +9,8 @@ import mistune
 import os
 import requests
 import sys
+import urllib
+# from urllib.parse import unquote
 
 from boto3.dynamodb.conditions import Key, Attr
 from oauth2client.service_account import ServiceAccountCredentials
@@ -35,10 +37,13 @@ def _getIP(request):
 		ip = request.META.get('REMOTE_ADDR')
 		# print("REMOTE_ADDR", ip)
 	try:
-		response = reader.country(ip)
-		# print('IP', ip)
-		print('country_code & IP', ip, response['country_code'])
-		return(response['country_code'])
+		if ip == '127.0.0.1':
+			return('JP')
+		else:
+			response = reader.country(ip)
+			# print('IP', ip)
+			print('country_code & IP', ip, response['country_code'])
+			return(response['country_code'])
 	except ValueError:
 		return('US')
 
@@ -78,6 +83,7 @@ class AppSpecialEN(View):
 			'img_name': 'welcome.jpg',
 			'card1_bg': '#f0adab',
 			'card2_bg': '#fcd8d2',
+			# 'paypal_code': "FGT9QKYDQ3EV6" #sandbox
 			'paypal_code': "PUCPFPHZ3PNSN",
 			'offer_valid': "OFFER VALID FOR 48 HOURS",
 			'special_bogo_display': 'none !important;',
@@ -93,6 +99,7 @@ class AppSpecialVN(View):
 		return render(request, 'promo_campaigns/new_holiday_vn_template.html', {
 		'deal_name': "App Special",
 		'discount_code': "APPSPECIAL",
+		# 'paypal_code': "FGT9QKYDQ3EV6", #sandbox
 		'paypal_code': "PUCPFPHZ3PNSN",
 		'img_name': 'welcome.jpg',
 		'card1_bg': '#f0adab',
@@ -965,7 +972,7 @@ class VnStartUp(View):
 class ElsaVN(View):
 	def get(self, request):
 		# return render(request, 'pages/vn-index.html')
-		return render(request, 'vn/new_index.html', {
+		return render(request, 'vn/payindex.html', {
 		'paypal_ID': '2PJCQ3AV6RLFA',
 		# 'membership': 'lifetime_membership'
 		})
@@ -1041,21 +1048,24 @@ class GoogleVerify(View):
 #END STATIC PAGES
 class Payment(View):
 	def get(self, request):
-		print("request.GET", request.GET)
-		# discount = request.GET.get('discount')
-		# email = request.GET.get('email')
-		# membership = request.GET.get('membership')
-		# name = request.GET.get('name')
-		# paypal_ID = '2PJCQ3AV6RLFA'
+		# print("request.GET", request.GET)
+		discount = request.GET.get('discount')
+		email = request.GET.get('email')
+		membership = request.GET.get('membership')
+		name = request.GET.get('name')
+		paypal_ID = '2PJCQ3AV6RLFA'
 
 		# subject = 'New Form Submission from ELSA VN'
 		# message = 'New submission from user ' + email + ' on telemarketing page.'
 		# from_email = settings.EMAIL_HOST_USER
 		# to_list = ['anh.nguyen@elsanow.io', 'sales@elsanow.io', 'xanh@elsanow.io']
 		# response = send_mail(subject, message, from_email, to_list, fail_silently=True)
-		return render(request, 'vn/pay_now.html',
+		return render(request, 'vn/telemarketing.html',
 		{
 			'complete_signup': 'yes',
+			'discount': discount,
+			'paypal_ID': paypal_ID,
+			'membership': membership
 		})
 
 	def post(self, request):
@@ -1073,7 +1083,6 @@ class Payment(View):
 			'name': name,
 			'email': email,
 			'phone': phone,
-
 		})
 
 class BogoSpecial(View):
@@ -1355,10 +1364,13 @@ class PayPal(View):
 			raise Exception('[500] Internal Server Error. Please contact support@elsanow.io')
 
 	def send_email(self, name, to_email, voucher_list, discount_code, country):
-
+		print("Country: ", country)
 		if(country == 'VN'):
 			plaintext = get_template('emails/voucher-vn.txt')
 			htmly = get_template('emails/voucher-vn.html')
+		elif(country == 'JP'):
+			plaintext = get_template('emails/voucher-jp.txt')
+			htmly = get_template('emails/voucher-jp.html')
 		else:
 			plaintext = get_template('emails/voucher-en.txt')
 			htmly = get_template('emails/voucher-en.html')
@@ -1418,31 +1430,34 @@ class PayPal(View):
 		country = _getIP(request)
 		if(country == 'VN'):
 			page_template = 'pages/paypal-vn.html'
+		elif(country == 'JP'):
+			page_template = 'pages/paypal-jp.html'
 		else:
 			page_template = 'pages/paypal.html'
 		print("country code / page template used: ", country, page_template)
 
 		url = "https://www.paypal.com/cgi-bin/webscr"
+		sandbox_url = "https://www.sandbox.paypal.com/cgi-bin/webscr"
 		tx = request.GET.get('tx')
 		amt = request.GET.get('amt')
 		discount_code = request.GET.get('item_number')
 		sandbox_identity_token = "4VqUtHzj2Y4EsXXnfy1y2QNfq0zmIjgEU8_kSzHAL24y94CJruPYKSiwJ8q"
 		identity_token = "nTrjlVA_ckSKqLWSpmbovM41zikLUhjzglf4m1naet9GAwauc8HNsTKCEeC"
 		cmd = "_notify-synch"
-		body = {"cmd": cmd, "tx": tx, "at": identity_token}
+		body = {"cmd": cmd, "tx": tx, "at": sandbox_identity_token}
 		voucher_created = self.check_voucher_created(tx)
 		print("Voucher Created?", voucher_created)
 		print("Current Transaction ID", tx)
 
 		# post transaction ID to paypal url to get transaction details
-		paypal_response = requests.post(url, body)
+		paypal_response = requests.post(sandbox_url, body)
 		#check the Content-Type header in the response
 		#urllib.parse could be the right place to start
 
-
 		#split response line by line
+
 		fields = paypal_response.text.split('\n')
-		print("paypal_response", paypal_response.text)
+
 
 		print("paypal_response status code", paypal_response.status_code)
 		transaction_status = fields[0]
@@ -1468,8 +1483,10 @@ class PayPal(View):
 			else:
 				print("amt ! 23.99 nor 79.99", amt, type(amt))
 				membership = transaction_fields['option_selection1'] #only works with buy now button, not with shopping cart
-			first_name = transaction_fields['first_name']
-			last_name = transaction_fields['last_name']
+			last_name = transaction_fields['last_name'].encode('utf-8')
+			unquoted  = urllib.unquote(last_name)
+			first_name = urllib.unquote(transaction_fields['first_name'].encode('utf-8'))
+			last_name = urllib.unquote(transaction_fields['last_name'].encode('utf-8'))
 			name = (first_name + ' ' + last_name).replace('+', ' ')
 			customer_email = transaction_fields['payer_email'].replace('%40', '@')
 
@@ -1784,12 +1801,39 @@ def resetPassword(request):
 
 def test(request):
 	if request.method == 'GET':
+		# xmlData = "<Leads><row no='1'><FL val='Last Name'>Smith</FL><FL val='Phone'>1234567890</FL><FL val='Email'>testing@testing.com</FL><FL val='Street'>Day St.</FL><FL val='Description'>testing</FL><FL val='Lead Source'>Referal</FL></row></Leads>"
+		# url = "https://crm.zoho.com/crm/private/xml/Leads/insertRecords?newFormat=1&authtoken=152338430974694789f3495a36d9cded&scope=crmapi&xmlData" + xmlData
+		# response = requests.post(url)
+		# print("test response: ", response.text)
+		sandbox_url = "https://www.sandbox.paypal.com/cgi-bin/webscr"
+		tx = "2K725668P7366720S"
+		sandbox_identity_token = "4VqUtHzj2Y4EsXXnfy1y2QNfq0zmIjgEU8_kSzHAL24y94CJruPYKSiwJ8q"
+		cmd = "_notify-synch"
+		body = {"cmd": cmd, "tx": tx, "at": sandbox_identity_token}
+		paypal_response = requests.post(sandbox_url, body)
+
+
+		# paypal_response.encoding = 'latin1'
+		# print("encoding:", paypal_response.encoding)
+		# print("unquote", urllib.unquote(paypal_response.text).decode('cp1252'))
+		fields = paypal_response.text.split('\n')
+		transaction_fields = dict()
+		for field in fields[1:(len(fields)-1)]:
+			details = field.split('=')
+			transaction_fields[details[0]] = details[1]
+		# print("transaction_fields", transaction_fields)
+		last_name = transaction_fields['last_name'].encode('utf-8')
+		unquoted  = urllib.unquote(last_name)
+		print("unquoted", unquoted)
 		return render(request, 'pages/test.html', {
 		# 'paypal_code': 'FGT9QKYDQ3EV6'
 		# "paypal_code": "V976EFZPBVD7N"
 		# "paypal_code": "FGT9QKYDQ3EV6"
-		"paypal_ID": "3MTHZVL8785JE"
+		"response": unquoted,
+		"paypal_code": "3MTHZVL8785JE",
+		'facebook_ids': _facebookIds()
 		})
+
 
 def sitemap(request):
 	if request.method == 'GET':
