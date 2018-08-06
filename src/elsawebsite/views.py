@@ -1458,7 +1458,6 @@ class PayPal(View):
 
 		fields = paypal_response.text.split('\n')
 
-
 		print("paypal_response status code", paypal_response.status_code)
 		transaction_status = fields[0]
 		print("Get Transaction Status", transaction_status)
@@ -1489,6 +1488,14 @@ class PayPal(View):
 			last_name = urllib.unquote(transaction_fields['last_name'].encode('utf-8'))
 			name = (first_name + ' ' + last_name).replace('+', ' ')
 			customer_email = transaction_fields['payer_email'].replace('%40', '@')
+			customer_country = transaction_fields['residence_country']
+			if(customer_country == 'VN'):
+				page_template = 'pages/paypal-vn.html'
+			elif(customer_country == 'JP'):
+				page_template = 'pages/paypal-jp.html'
+			else:
+				page_template = 'pages/paypal.html'
+			print("country code / page template used: ", customer_country, page_template)
 
 			quantity = transaction_fields['quantity']
 			discount_percent = self.get_discount_percent(str(membership), float(amt))
@@ -1510,7 +1517,7 @@ class PayPal(View):
 				voucher_list = self.get_voucher(session_token, voucher_json)
 				self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
 				self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
-				self.send_email(name, customer_email, voucher_list, discount_code, country)
+				self.send_email(name, customer_email, voucher_list, discount_code, customer_country)
 				return render(request, page_template, {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
 			else:
 				voucher_list = self.get_voucher_list(tx)
