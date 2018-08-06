@@ -1836,7 +1836,7 @@ def test(request):
 		# "paypal_code": "V976EFZPBVD7N"
 		# "paypal_code": "FGT9QKYDQ3EV6"
 		"response": unquoted,
-		'paypal_code': "FGT9QKYDQ3EV6", #sandbox
+		# 'paypal_code': "FGT9QKYDQ3EV6", #sandbox
 		'facebook_ids': _facebookIds()
 		})
 
