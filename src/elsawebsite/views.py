@@ -799,7 +799,7 @@ class VnStartUp(View):
 
 class ElsaVN(View):
 	def get(self, request):
-		return render(request, 'vn/index-special.html')
+		return render(request, 'vn/new_index.html')
 		# return render(request, 'vn/index.html', {
 		# 'paypal_ID': '2PJCQ3AV6RLFA',
 		# # 'membership': 'lifetime_membership'
@@ -874,36 +874,111 @@ class GoogleVerify(View):
 		return render(request, 'pages/googlec54ae7914c848522.html')
 
 #END STATIC PAGES
-class Payment(View):
+class Zoho(View):
 	def get(self, request):
-		# print("request.GET", request.GET)
-		discount = request.GET.get('discount')
-		email = request.GET.get('email')
-		membership = request.GET.get('membership')
-		name = request.GET.get('name')
-		paypal_ID = '2PJCQ3AV6RLFA'
+		return render(request, 'vn/pay_now.html')
+
+	def post(self, request):
+		record_id = request.POST.get('record_id')
+		street = request.POST.get('Street')
+		url="https://www.zohoapis.com/crm/v2/Leads/" + record_id
+		# url = "https://www.zohoapis.com/crm/v2/Leads/upsert"
+		REFRESH_TOKEN = "1000.93033e47b0c262fd067fd8fffc20a7af.35b88068027ab1e96e1e4f8b923191c0"
+		OAUTH_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
+		headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
+		data = {
+			"data": [
+			{
+				"Street": street,
+			}
+			],
+			"wf_trigger": "true"
+		}
+		# data = {"Last_Name": "Van", "Email": "test@testing.com"}
+		response = requests.put(url, json=data, headers=headers)
+		print("putt response", response.text)
+		# print("fields[data]", fields[0]["data"])
 
 		# subject = 'New Form Submission from ELSA VN'
 		# message = 'New submission from user ' + email + ' on telemarketing page.'
 		# from_email = settings.EMAIL_HOST_USER
 		# to_list = ['anh.nguyen@elsanow.io', 'sales@elsanow.io', 'xanh@elsanow.io']
 		# response = send_mail(subject, message, from_email, to_list, fail_silently=True)
-		return render(request, 'vn/pay_now.html',
-		{
-			'complete_signup': 'yes',
-			'discount': discount,
-			'paypal_ID': paypal_ID,
-			'membership': membership
-		})
+		return render(request, 'vn/pay_now.html')
+
+class Payment(View):
+	def get_oauth_token(self):
+		CLIENT_ID = "1000.UPDDOD1KMBF0616706JNNYMXMTDGAX"
+		CLIENT_SECRET = "8c942460d344ba841ce49c33bcd4fdeeb8f9b45037"
+		REFRESH_TOKEN = "1000.93033e47b0c262fd067fd8fffc20a7af.35b88068027ab1e96e1e4f8b923191c0"
+		URL = "https://accounts.zoho.com/oauth/v2/token?refresh_token=" + REFRESH_TOKEN + "&client_id=" + CLIENT_ID + "&client_secret=" + CLIENT_SECRET + "&grant_type=refresh_token"
+		response = requests.post(URL)
+		print("response", json.loads(response.text))
+		print("json.loads[response.text][access_token]", json.loads(response.text)["access_token"])
+		ACCESS_TOKEN = json.loads(response.text)["access_token"]
+		return ACCESS_TOKEN
+		# request.session["access_token"] =
+	def get(self, request):
+		request.session["access_token"] = self.get_oauth_token()
+		record_id = request.GET.get('record_id')
+		street = request.GET.get('Street')
+
+		# url = "https://www.zohoapis.com/crm/v2/Leads/upsert"
+		REFRESH_TOKEN = "1000.93033e47b0c262fd067fd8fffc20a7af.35b88068027ab1e96e1e4f8b923191c0"
+		try:
+			OAUTH_TOKEN = request.session["access_token"]
+		except:
+			OAUTH_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
+		headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
+		url="https://www.zohoapis.com/crm/v2/Leads/" + record_id
+		data = {
+			"data": [
+			{
+				"Street": street,
+			}
+			],
+			"wf_trigger": "true"
+		}
+		# data = {"Last_Name": "Van", "Email": "test@testing.com"}
+		response = requests.put(url, json=data, headers=headers)
+		print("put response", response.text)
+		return render(request, 'vn/pay_now.html', {"submitted_msg": "Done"})
 
 	def post(self, request):
-		print("request.POST", request.POST)
+		request.session["access_token"] = self.get_oauth_token()
 		email = request.POST.get('email')
 		membership = request.POST.get('membership')
 		name = request.POST.get('name')
 		phone = request.POST.get('phone')
 		paypal_ID = '2PJCQ3AV6RLFA'
+		url = "https://www.zohoapis.com/crm/v2/Leads/upsert"
 
+		try:
+			OAUTH_TOKEN = request.session["access_token"]
+		except:
+			OAUTH_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
+		print("OAUTH TOKEN", OAUTH_TOKEN)
+		headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
+		data = {
+			"data": [
+			{
+				"Last_Name": name,
+				"Phone": phone,
+				"Email": email,
+			}
+			]
+		}
+		# data = {"Last_Name": "Van", "Email": "test@testing.com"}
+		response = requests.post(url, json=data, headers=headers)
+		print("response.text", response.text)
+		json_data = json.loads(response.text)["data"][0]
+		print("json_data", json_data)
+		# print("json.loads(jsondata)", json.loads(json_data))
+		print("type(json_data)", type(json_data))
+		print(json_data['details'])
+		id = json_data['details']['id']
+		print("id", id)
+		# print("fields", fields)
 		return render(request, 'vn/pay_now.html',
 		{
 			'paypal_ID' : paypal_ID,
@@ -911,6 +986,7 @@ class Payment(View):
 			'name': name,
 			'email': email,
 			'phone': phone,
+			'record_id': id,
 		})
 
 class BogoSpecial(View):
@@ -1647,9 +1723,21 @@ def test(request):
 		</row>
 		</Leads>
 		"""
-		url = "https://crm.zoho.com/crm/private/xml/Leads/insertRecords?newFormat=1&authtoken=152338430974694789f3495a36d9cded&scope=crmapi&xmlData=" + xmlData
-		headers = {'Content-Type': 'application/xml'}
-		response = requests.post(url, headers=headers)
+		# url = "https://crm.zoho.com/crm/private/xml/Leads/insertRecords?newFormat=1&authtoken=152338430974694789f3495a36d9cded&scope=crmapi&xmlData=" + xmlData
+		url = "https://www.zohoapis.com/crm/v2/Leads/upsert"
+		OAUTH_TOKEN = "1000.5538014c31885bf0d2cf742a67b071f7.535f2d8a2ce0873355502adb58701581"
+		headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
+		data = {
+			"data": [
+			{
+				"Last_Name": "Last_Name",
+				"Email": "newcrmapi@zoho.com",
+				"Street": "12312 Day St.",
+			}
+			]
+		}
+		# data = {"Last_Name": "Van", "Email": "test@testing.com"}
+		response = requests.post(url, json=data, headers=headers)
 		print("response", response.text)
 		return render(request, 'promo_campaigns/special_jp_template.html', {
 		# 'paypal_code': "FGT9QKYDQ3EV6", #sandbox

@@ -67,7 +67,11 @@
 								<span class="text-success">Elsa PRO</span>
 						</h2>
 						<div class="subtitle font-weight-semibold wow fadeInDown" data-wow-delay="0.5s">
+							{% if submitted_msg %}
+								Cám ơn bạn đã đăng ký
+							{% else %}
 								Khuyến mãi cực lớn dành cho bạn
+							{% endif %}
 						</div>
 				</div>
 				<div class="elsa-pricing no-gutters">
@@ -182,7 +186,8 @@
 										</div>
 							<div class="card elsa-card mt-3">
 											<a class="card-header collapsed" id="elsa-pay-at-home" data-toggle="collapse" href="#elsa-pay-at-home-collapse" aria-expanded="false" aria-controls="elsa-transfer-collapse">
-												<i class="elsa-svg icon-bank mr-3 float-left"></i>
+												<i style="color: #adbcd2;" class="elsa-icon icon-email mr-3 float-left"></i>
+												<!-- <i class="elsa-svg icon-bank mr-3 float-left"></i> -->
 												<span class="float-left text-body font-weight-semibold name">Thanh toán tại nhà</span>
 												<span class="toggle-icon">
 													<i class="elsa-icon icon-chevron-right"></i>
@@ -193,14 +198,15 @@
 														<div class="card-body p-3 text-secondary">
 																<div class="row no-gutters">
 																	<META HTTP-EQUIV ='content-type' CONTENT='text/html;charset=UTF-8'>
-																	<form action='https://crm.zoho.com/crm/WebToLeadForm' name=WebToLeads3360854000000197033 method='POST' onSubmit='javascript:document.charset="UTF-8"; return checkMandatory()' accept-charset='UTF-8' style="width: 100%;">
+																	<form action='/payment' id="leadsForm" method='GET' accept-charset='UTF-8' style="width: 100%;">
 																	<!-- Do not remove this code. -->
-																	<input type='text' style='display:none;' name='xnQsjsdp' value='bd517c6d196e9d044437dfc431c0d3d4fdb1e0e9f2ccab3a703772a6cab81de8'/>
+																	<!-- <input type='text' style='display:none;' name='xnQsjsdp' value='bd517c6d196e9d044437dfc431c0d3d4fdb1e0e9f2ccab3a703772a6cab81de8'/>
 																	<input type='hidden' name='zc_gad' id='zc_gad' value=''/>
 																	<input type='text' style='display:none;' name='xmIwtLD' value='b64b3f8949106684444eb534cb45cf757272e3f4dac7decb5478f5d54cf90d92'/>
 																	<input type='text' style='display:none;'  name='actionType' value='TGVhZHM='/>
 
-																	<input type='text' style='display:none;' name='returnURL' value='http://127.0.0.1:8000/payment' />
+																	<input type='text' style='display:none;' name='returnURL' value='http://127.0.0.1:8000/payment' /> -->
+																	<input type="hidden" placeholder="Email *" class="form-control" id="email" name="record_id" value={{record_id}}>
 																	<input type="hidden" placeholder="Email *" class="form-control" id="email" name="Email" value={{email}}>
 																	<input type="hidden" placeholder="Tên *" class="form-control" id="name" name="Last Name" value={{name}}>
 																	<input type="hidden" placeholder="Số điện thoại *" class="form-control" id="mobile" name="Phone" value={{phone}}>
@@ -234,7 +240,7 @@
 										</div>
 							<div class="card elsa-card mt-3">
 											<a class="card-header collapsed" id="elsa-pay-at-home" data-toggle="collapse" href="#elsa-pay-later-collapse" aria-expanded="false" aria-controls="elsa-pay-later-collapse">
-												<i class="elsa-svg icon-bank mr-3 float-left"></i>
+												<i style="color: #adbcd2;" class="elsa-icon icon-user mr-3 float-left"></i>
 												<span class="float-left text-body font-weight-semibold name">Thanh toán sau</span>
 												<span class="toggle-icon">
 													<i class="elsa-icon icon-chevron-right"></i>
@@ -244,31 +250,32 @@
 														 data-parent="#elsa-payment-method">
 														<div class="card-body p-3 text-secondary">
 																<div class="row no-gutters">
-																	<META HTTP-EQUIV ='content-type' CONTENT='text/html;charset=UTF-8'>
-																	<form action='https://crm.zoho.com/crm/WebToLeadForm' name=WebToLeads3360854000000197033 method='POST' onSubmit='javascript:document.charset="UTF-8"; return checkMandatory()' accept-charset='UTF-8' style="width: 100%;">
+
+																	<form action='/payment' method='GET' accept-charset='UTF-8' style="width: 100%;">
 																	<!-- Do not remove this code. -->
-																	<input type='text' style='display:none;' name='xnQsjsdp' value='bd517c6d196e9d044437dfc431c0d3d4fdb1e0e9f2ccab3a703772a6cab81de8'/>
+																	<!-- <input type='text' style='display:none;' name='xnQsjsdp' value='bd517c6d196e9d044437dfc431c0d3d4fdb1e0e9f2ccab3a703772a6cab81de8'/>
 																	<input type='hidden' name='zc_gad' id='zc_gad' value=''/>
 																	<input type='text' style='display:none;' name='xmIwtLD' value='b64b3f8949106684444eb534cb45cf757272e3f4dac7decb5478f5d54cf90d92'/>
 																	<input type='text' style='display:none;'  name='actionType' value='TGVhZHM='/>
 
-																	<input type='text' style='display:none;' name='returnURL' value='http://127.0.0.1:8000/payment' />
-																	<input type="hidden" placeholder="Email *" class="form-control" id="email" name="Email" value={{email}}>
-																	<input type="hidden" placeholder="Tên *" class="form-control" id="name" name="Last Name" value={{name}}>
-																	<input type="hidden" placeholder="Số điện thoại *" class="form-control" id="mobile" name="Phone" value={{phone}}>
+																	<input type='text' style='display:none;' name='returnURL' value='http://127.0.0.1:8000/payment?test=111' /> -->
+																	<input type="hidden" placeholder="Email *" class="form-control" id="email" name="record_id" value={{record_id}}>
+																	<input type="hidden" placeholder="Email *" class="form-control" id="email" name="email" value={{email}}>
+																	<input type="hidden" placeholder="Tên *" class="form-control" id="name" name="name" value={{name}}>
+																	<input type="hidden" placeholder="Số điện thoại *" class="form-control" id="mobile" name="phone" value={{phone}}>
 																	<!-- Do not remove this code. -->
 
 																	<p>Xin bạn điền ngày bạn dự định thanh toán: </p>
 																	<div class="row">
 																		<div class="col-lg-12">
-																			<input type='date' class="form-control" maxlength='250' name='Street' />
+																			<input type='date' class="form-control" maxlength='250' name='street' />
 																		</div>
 																	</div>
 
 
 																	<div class="row" style="margin-top: 10px;">
 																		<div class="col-lg-12">
-																			<button type="submit" class="btn btn-success form-control">
+																			<button type="submit" id="leadsBtn" class="btn btn-success form-control">
 																				ĐĂNG KÝ NGAY
 																			</button>
 																		</div>
@@ -364,8 +371,8 @@
 		</div>
 </footer>
 
-<script src="{% static "assets/v2/scripts/vendor.js" %}"></script>
 
+<script src="{% static "assets/v2/scripts/vendor.js" %}"></script>
 <script src="{% static "assets/v2/scripts/main.js" %}"></script>
 <script type="text/javascript">
 		var button = document.getElementById('elsa-paypal');

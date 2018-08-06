@@ -44,6 +44,7 @@ urlpatterns = [
 	url(r"^terms$", views.TermsView.as_view(), name="terms"),
 	url(r"^test$", views.test, name="test"),
 	url(r"^unsubscribe$", views.unsubscribe, name="unsubscribe"),
+	url(r"^zoho$", views.Zoho.as_view(), name="zoho"),
 
 	# JOB LISTINGS
 	url(r"^(?i)seniorios$", views.SeniorIOS.as_view(), name="seniorios"),
