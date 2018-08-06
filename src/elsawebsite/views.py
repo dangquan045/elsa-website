@@ -1812,7 +1812,6 @@ def test(request):
 		body = {"cmd": cmd, "tx": tx, "at": sandbox_identity_token}
 		paypal_response = requests.post(sandbox_url, body)
 
-
 		# paypal_response.encoding = 'latin1'
 		# print("encoding:", paypal_response.encoding)
 		# print("unquote", urllib.unquote(paypal_response.text).decode('cp1252'))
@@ -1830,7 +1829,7 @@ def test(request):
 		# "paypal_code": "V976EFZPBVD7N"
 		# "paypal_code": "FGT9QKYDQ3EV6"
 		"response": unquoted,
-		"paypal_code": "3MTHZVL8785JE",
+		'paypal_code': "FGT9QKYDQ3EV6" #sandbox
 		'facebook_ids': _facebookIds()
 		})
 
