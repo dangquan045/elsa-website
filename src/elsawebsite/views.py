@@ -1338,6 +1338,7 @@ class PayPal(View):
 			)
 
 	def post_to_rev_tracking(self, membership, voucher_list, customer_email, formatted_date, discount_code):
+		print("post_to_rev tracking, discount_code: ", discount_code)
 		if discount_code == 'KINYUUNIKKI':
 			sheet = client.open_by_key('1b20UK8Az-8HrDvT1TXeozHLd-LlBjAAQnKtJZhJyDME').sheet1
 			month = sheet.cell(2, 5, value_render_option='FORMULA').value
@@ -1359,6 +1360,7 @@ class PayPal(View):
 		try:
 			self.post_to_rev_tracking(membership, voucher_list, customer_email, formatted_date, discount_code)
 		except:
+			print("post_to_rev_tracking failed: ", [membership, voucher_list, customer_email, formatted_date, discount_code])
 			logging.debug("post_to_rev_tracking failed: ", [membership, voucher_list, customer_email, formatted_date, discount_code])
 		sheet = client.open('Automated Voucher Record').sheet1
 		for voucher in voucher_list:
@@ -1374,7 +1376,6 @@ class PayPal(View):
 		print("Dynamo DB Query response", response)
 		for i in range (0, response['Count']):
 			voucher_list.append(response['Items'][0]['voucher'])
-
 		return voucher_list
 
 	def get(self, request):
@@ -1760,7 +1761,7 @@ def resetPassword(request):
 class Test(View):
 
 	def get(self, request):
-		self.post_to_gsheet()
+		# self.post_to_gsheet()
 		return render(request, 'pages/test.html')
 
 	def post_to_gsheet(self):
