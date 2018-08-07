@@ -972,6 +972,7 @@ class Payment(View):
 				"Phone": phone,
 				"Email": email,
 				"Lead_Source": "Landing Page",
+				"Package" : membership
 			}
 			]
 		}
