@@ -946,7 +946,7 @@ class Payment(View):
 			print("put response", response.text)
 			return render(request, 'vn/pay_now.html', {"submitted_msg": "Done"})
 		except:
-			return render(request, 'vn/pay_now.htmk')
+			return render(request, 'vn/pay_now.html')
 
 	def post(self, request):
 		request.session["access_token"] = self.get_oauth_token()
