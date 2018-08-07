@@ -1337,6 +1337,18 @@ class PayPal(View):
 				}
 			)
 
+	def post_to_rev_tracking(self, membership, voucher_list, customer_email, formatted_date, discount_code):
+		if discount_code == 'KINYUUNIKKI':
+			sheet = client.open_by_key('1b20UK8Az-8HrDvT1TXeozHLd-LlBjAAQnKtJZhJyDME').sheet1
+			month = sheet.cell(2, 5, value_render_option='FORMULA').value
+			discount = sheet.cell(2, 6, value_render_option='FORMULA').value
+			usd = sheet.cell(2, 7, value_render_option='FORMULA').value
+			note = ""
+			rev_share = sheet.cell(2, 9, value_render_option='FORMULA').value
+			for voucher in voucher_list:
+				row = [membership, voucher, customer_email, formatted_date, month, discount, usd, note, rev_share]
+				sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+
 	def post_to_gsheet(self, tx, discount_percent, voucher_list, customer_email, discount_code, membership):
 		DIRNAME = os.path.dirname(__file__)
 		scope = ['https://spreadsheets.google.com/feeds','https://www.googleapis.com/auth/drive']
@@ -1344,7 +1356,10 @@ class PayPal(View):
 		client = gspread.authorize(creds)
 		now = datetime.datetime.now()
 		formatted_date = now.strftime("%Y-%m-%d %H:%M")
-
+		try:
+			self.post_to_rev_tracking(membership, voucher_list, customer_email, formatted_date, discount_code)
+		except:
+			logging.debug("post_to_rev_tracking failed: ", [membership, voucher_list, customer_email, formatted_date, discount_code])
 		sheet = client.open('Automated Voucher Record').sheet1
 		for voucher in voucher_list:
 			row = [tx, membership, discount_percent, discount_code, voucher, customer_email, formatted_date]
@@ -1742,39 +1757,35 @@ def resetPassword(request):
 		else:
 			return render(request, 'pages/login.html', {"error": "Invalid Email Address"})
 
-def test(request):
-	if request.method == 'GET':
+class Test(View):
 
-		xmlData = """
-		<?xml version='1.0' encoding='utf-8'?>
-		<Leads>
-		<row no='1'>
-		<FL val='Last Name'>Smith</FL>
-		<FL val='Email'>![CDATA[testing@testing.com]]</FL>
-		<FL val='Phone'>1234567890</FL>
-		</row>
-		</Leads>
-		"""
-		# url = "https://crm.zoho.com/crm/private/xml/Leads/insertRecords?newFormat=1&authtoken=152338430974694789f3495a36d9cded&scope=crmapi&xmlData=" + xmlData
-		url = "https://www.zohoapis.com/crm/v2/Leads/upsert"
-		OAUTH_TOKEN = "1000.5538014c31885bf0d2cf742a67b071f7.535f2d8a2ce0873355502adb58701581"
-		headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
-		data = {
-			"data": [
-			{
-				"Last_Name": "Last_Name",
-				"Email": "newcrmapi@zoho.com",
-				"Street": "12312 Day St.",
-			}
-			]
-		}
-		# data = {"Last_Name": "Van", "Email": "test@testing.com"}
-		response = requests.post(url, json=data, headers=headers)
-		print("response", response.text)
-		return render(request, 'promo_campaigns/new_holiday_template.html', {
-		# 'paypal_code': "FGT9QKYDQ3EV6", #sandbox
-		'facebook_ids': _facebookIds()
-		})
+	def get(self, request):
+		self.post_to_gsheet()
+		return render(request, 'pages/test.html')
+
+	def post_to_gsheet(self):
+		DIRNAME = os.path.dirname(__file__)
+		scope = ['https://spreadsheets.google.com/feeds','https://www.googleapis.com/auth/drive']
+		creds = ServiceAccountCredentials.from_json_keyfile_name(os.path.join(DIRNAME, 'client_secret.json'), scope)
+		client = gspread.authorize(creds)
+		now = datetime.datetime.now()
+		formatted_date = now.strftime("%Y-%m-%d %H:%M")
+
+		sheet = client.open_by_key('1b20UK8Az-8HrDvT1TXeozHLd-LlBjAAQnKtJZhJyDME').sheet1
+		month = sheet.cell(2, 5, value_render_option='FORMULA').value
+		discount = sheet.cell(2, 6, value_render_option='FORMULA').value
+		usd = sheet.cell(2, 7, value_render_option='FORMULA').value
+		note = ""
+		rev_share = sheet.cell(2, 9, value_render_option='FORMULA').value
+
+		row = ["lifetime_membership", "kinyuunikkiiNWYUI7", "nodachihiro@gmail.com", "2018-08-06 16:58", month, discount, usd, note, rev_share]
+		# print("cell value", sheet.cell(2, 5, value_render_option='FORMULA').value)
+		# print("type cell value", type(sheet.cell(2, 5, value_render_option='FORMULA').value))
+		# print("sheet", sheet)
+		sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+
+
+
 
 
 def sitemap(request):

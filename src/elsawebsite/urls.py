@@ -42,7 +42,7 @@ urlpatterns = [
 	url(r"^signup$", views.SignUp.as_view(), name="signUp"),
 	url(r"^sitemap.xml$", views.sitemap, name="sitemap"),
 	url(r"^terms$", views.TermsView.as_view(), name="terms"),
-	url(r"^test$", views.test, name="test"),
+	url(r"^test$", views.Test.as_view(), name="test"),
 	url(r"^unsubscribe$", views.unsubscribe, name="unsubscribe"),
 	url(r"^zoho$", views.Zoho.as_view(), name="zoho"),
 
