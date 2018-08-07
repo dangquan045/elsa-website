@@ -930,17 +930,18 @@ class Payment(View):
 		except:
 			OAUTH_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
 		headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
-		url="https://www.zohoapis.com/crm/v2/Leads/" + record_id
-		data = {
-			"data": [
-			{
-				"Street": street,
-			}
-			],
-			"wf_trigger": "true"
-		}
-		# data = {"Last_Name": "Van", "Email": "test@testing.com"}
+
 		try:
+			url="https://www.zohoapis.com/crm/v2/Leads/" + record_id
+			data = {
+				"data": [
+				{
+					"Street": street,
+				}
+				],
+				"wf_trigger": "true"
+			}
+			# data = {"Last_Name": "Van", "Email": "test@testing.com"}
 			response = requests.put(url, json=data, headers=headers)
 			print("put response", response.text)
 			return render(request, 'vn/pay_now.html', {"submitted_msg": "Done"})
