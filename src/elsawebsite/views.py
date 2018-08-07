@@ -63,7 +63,7 @@ class AppSpecialEN(View):
 		if(country == 'VN'):
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
 		elif(country == 'JP'):
-			page_template = 'promo_campaigns/special_jp_template.html'
+			page_template = 'promo_campaigns/new_holiday_template.html'
 		else:
 			page_template = 'promo_campaigns/new_holiday_template.html'
 		return render(request, page_template, {
@@ -92,7 +92,7 @@ class CEOSpecialEN(View):
 		if(country == 'VN'):
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
 		elif(country == 'JP'):
-			page_template = 'promo_campaigns/special_jp_template.html'
+			page_template = 'promo_campaigns/new_holiday_template.html'
 		else:
 			page_template = 'promo_campaigns/new_holiday_template.html'
 		return render(request, page_template, {
@@ -118,7 +118,7 @@ class Day7SpecialEN(View):
 		if(country == 'VN'):
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
 		elif(country == 'JP'):
-			page_template = 'promo_campaigns/special_jp_template.html'
+			page_template = 'promo_campaigns/new_holiday_template.html'
 		else:
 			page_template = 'promo_campaigns/new_holiday_template.html'
 		return render(request, page_template, {
@@ -144,7 +144,7 @@ class EmailSpecialEN(View):
 		if(country == 'VN'):
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
 		elif(country == 'JP'):
-			page_template = 'promo_campaigns/special_jp_template.html'
+			page_template = 'promo_campaigns/new_holiday_template.html'
 		else:
 			page_template = 'promo_campaigns/new_holiday_template.html'
 		return render(request, page_template, {
@@ -178,7 +178,7 @@ class FacebookEN(View):
 		if(country == 'VN'):
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
 		elif(country == 'JP'):
-			page_template = 'promo_campaigns/special_jp_template.html'
+			page_template = 'promo_campaigns/new_holiday_template.html'
 		else:
 			page_template = 'promo_campaigns/new_holiday_template.html'
 		return render(request, page_template, {
@@ -207,7 +207,7 @@ class HolidaySpecial(View):
 		if(country == 'VN'):
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
 		elif(country == 'JP'):
-			page_template = 'promo_campaigns/special_jp_template.html'
+			page_template = 'promo_campaigns/new_holiday_template.html'
 		else:
 			page_template = 'promo_campaigns/new_holiday_template.html'
 		return render(request, page_template, {
@@ -274,7 +274,7 @@ class SuperSale(View):
 		if(country == 'VN'):
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
 		elif(country == 'JP'):
-			page_template = 'promo_campaigns/special_jp_template.html'
+			page_template = 'promo_campaigns/new_holiday_template.html'
 		else:
 			page_template = 'promo_campaigns/new_holiday_template.html'
 		return render(request, page_template, {
@@ -300,7 +300,7 @@ class WelcomeSpecialEN(View):
 		if(country == 'VN'):
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
 		elif(country == 'JP'):
-			page_template = 'promo_campaigns/special_jp_template.html'
+			page_template = 'promo_campaigns/new_holiday_template.html'
 		else:
 			page_template = 'promo_campaigns/new_holiday_template.html'
 		return render(request, page_template, {
@@ -940,9 +940,12 @@ class Payment(View):
 			"wf_trigger": "true"
 		}
 		# data = {"Last_Name": "Van", "Email": "test@testing.com"}
-		response = requests.put(url, json=data, headers=headers)
-		print("put response", response.text)
-		return render(request, 'vn/pay_now.html', {"submitted_msg": "Done"})
+		try:
+			response = requests.put(url, json=data, headers=headers)
+			print("put response", response.text)
+			return render(request, 'vn/pay_now.html', {"submitted_msg": "Done"})
+		except:
+			return render(request, 'vn/pay_now.htmk')
 
 	def post(self, request):
 		request.session["access_token"] = self.get_oauth_token()
@@ -1739,7 +1742,7 @@ def test(request):
 		# data = {"Last_Name": "Van", "Email": "test@testing.com"}
 		response = requests.post(url, json=data, headers=headers)
 		print("response", response.text)
-		return render(request, 'promo_campaigns/special_jp_template.html', {
+		return render(request, 'promo_campaigns/new_holiday_template.html', {
 		# 'paypal_code': "FGT9QKYDQ3EV6", #sandbox
 		'facebook_ids': _facebookIds()
 		})
