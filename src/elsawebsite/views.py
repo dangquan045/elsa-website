@@ -1359,7 +1359,8 @@ class PayPal(View):
 		formatted_date = now.strftime("%Y-%m-%d %H:%M")
 		try:
 			self.post_to_rev_tracking(membership, voucher_list, customer_email, formatted_date, discount_code)
-		except:
+		except Exception as e:
+			print("Error: ", e)
 			print("post_to_rev_tracking failed: ", [membership, voucher_list, customer_email, formatted_date, discount_code])
 			logging.debug("post_to_rev_tracking failed: ", [membership, voucher_list, customer_email, formatted_date, discount_code])
 		sheet = client.open('Automated Voucher Record').sheet1
