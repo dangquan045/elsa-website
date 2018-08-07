@@ -532,6 +532,14 @@ class CongBui(View):
 		"paypal_ID": "CNZDNR9KSWM22", #buy now
 		})
 
+class HaBac(View):
+	def get(self, request):
+		return render(request, 'pages/misslan_template.html', {
+		"name": "Ha Bac",
+		"discount_code": "HABAC",
+		"paypal_ID": "G8B84TLX97HS2", #buy now
+		})
+
 class HaoTruong(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
@@ -582,6 +590,14 @@ class MaiLam(View):
 		"name": "Mai Lam",
 		"discount_code": "mailam_bestforyou" ,
 		"paypal_ID": "BSXRQ2WQ6G83L", #buy now
+		})
+
+class MikaringoJuice(View):
+	def get(self, request):
+		return render(request, 'promo_campaigns/english_template.html', {
+		"name": "Mikaringo Juice",
+		"discount_code": "MIKARINGOJUICE",
+		"paypal_ID": "D9YK9T9JVD3VA", #buy now
 		})
 
 class MissLan(View):
@@ -671,6 +687,14 @@ class TrangDang(View):
 		"discount_code": "TrangDang",
 		# "paypal_ID": "KZJBS9LPKUFUG", #add to cart
 		"paypal_ID": "AHWZNSJZM7EY8", #buy now
+		})
+
+class TrucQuynh(View):
+	def get(self, request):
+		return render(request, 'pages/misslan_template.html', {
+		"name": "Truc Quynh",
+		"discount_code": "TRUCQUYNH",
+		"paypal_ID": "EN8D48XKH3JH2", #buy now
 		})
 
 class Willielts(View):
