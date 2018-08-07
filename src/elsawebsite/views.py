@@ -922,6 +922,7 @@ class Payment(View):
 		request.session["access_token"] = self.get_oauth_token()
 		record_id = request.GET.get('record_id')
 		street = request.GET.get('Street')
+		date = request.GET.get('date')
 
 		# url = "https://www.zohoapis.com/crm/v2/Leads/upsert"
 		REFRESH_TOKEN = "1000.93033e47b0c262fd067fd8fffc20a7af.35b88068027ab1e96e1e4f8b923191c0"
@@ -937,6 +938,7 @@ class Payment(View):
 				"data": [
 				{
 					"Street": street,
+					"Description": date,
 				}
 				],
 				"wf_trigger": "true"
