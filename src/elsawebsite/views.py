@@ -1337,7 +1337,7 @@ class PayPal(View):
 				}
 			)
 
-	def post_to_rev_tracking(self, membership, voucher_list, customer_email, formatted_date, discount_code):
+	def post_to_rev_tracking(self, client, membership, voucher_list, customer_email, formatted_date, discount_code):
 		print("post_to_rev tracking, discount_code: ", discount_code)
 		if discount_code == 'KINYUUNIKKI':
 			sheet = client.open_by_key('1b20UK8Az-8HrDvT1TXeozHLd-LlBjAAQnKtJZhJyDME').sheet1
@@ -1358,7 +1358,7 @@ class PayPal(View):
 		now = datetime.datetime.now()
 		formatted_date = now.strftime("%Y-%m-%d %H:%M")
 		try:
-			self.post_to_rev_tracking(membership, voucher_list, customer_email, formatted_date, discount_code)
+			self.post_to_rev_tracking(client, membership, voucher_list, customer_email, formatted_date, discount_code)
 		except Exception as e:
 			print("Error: ", e)
 			print("post_to_rev_tracking failed: ", [membership, voucher_list, customer_email, formatted_date, discount_code])
