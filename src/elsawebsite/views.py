@@ -420,8 +420,8 @@ class IELTS(View):
 	def get(self ,request):
 		return render(request, 'pages/danHauer_template.html', {
 		"name": "TU HOC IELTS 9.0",
-		"offer_valid": " 20/07 - 08/08",
-		"offer_valid_en": "07/20 - 08/08",
+		# "offer_valid": " 20/07 - 08/08",
+		# "offer_valid_en": "07/20 - 08/08",
 		"congrats_msg": "Congratulations!",
 		"discount_code": "IELTS",
 		"paypal_ID": "MJ6GRNQ4RR6K6", #automated buy nowx at payment@elsanow.io
@@ -429,7 +429,7 @@ class IELTS(View):
 		# "paypal_ID": "LMC4T7J8CWRYC", #id for payment@elsanow.io account, shopping cart
 		# "paypal_ID": "EPU6N7CLW9AV6", #payment@elsanow.io, buy now
 		"vn_congrats_message": "none !important",
-		"bogo_display" : "block !important"
+		# "bogo_display" : "block !important"
 		})
 
 class KennyN(View):
