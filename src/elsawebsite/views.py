@@ -32,10 +32,8 @@ def _getIP(request):
 	print("x_forwarded_for", x_forwarded_for)
 	if x_forwarded_for:
 		ip = x_forwarded_for.split(',')[0]
-		# print('X_FORWARDED_FOR', ip)
 	else:
 		ip = request.META.get('REMOTE_ADDR')
-		# print("REMOTE_ADDR", ip)
 	try:
 		if ip == '127.0.0.1':
 			return('JP')
@@ -936,17 +934,23 @@ class Payment(View):
 		CLIENT_SECRET = "8c942460d344ba841ce49c33bcd4fdeeb8f9b45037"
 		REFRESH_TOKEN = "1000.93033e47b0c262fd067fd8fffc20a7af.35b88068027ab1e96e1e4f8b923191c0"
 		URL = "https://accounts.zoho.com/oauth/v2/token?refresh_token=" + REFRESH_TOKEN + "&client_id=" + CLIENT_ID + "&client_secret=" + CLIENT_SECRET + "&grant_type=refresh_token"
-		response = requests.post(URL)
-		print("response", json.loads(response.text))
-		print("json.loads[response.text][access_token]", json.loads(response.text)["access_token"])
-		ACCESS_TOKEN = json.loads(response.text)["access_token"]
-		return ACCESS_TOKEN
+		try:
+			response = requests.post(URL)
+			ACCESS_TOKEN = json.loads(response.text)["access_token"]
+			return ACCESS_TOKEN
+		except Exception as e:
+			logging.debug("post to get oauth token failed: ", e)
+			print("response", json.loads(response.text))
+
 		# request.session["access_token"] =
 	def get(self, request):
-		request.session["access_token"] = self.get_oauth_token()
-		record_id = request.GET.get('record_id')
-		street = request.GET.get('Street')
-		date = request.GET.get('date')
+		try:
+			request.session["access_token"] = self.get_oauth_token()
+			record_id = request.GET.get('record_id')
+			street = request.GET.get('Street')
+			date = request.GET.get('date')
+		except Exception as e:
+			logging.debug("Get params failed: ", e)
 
 		# url = "https://www.zohoapis.com/crm/v2/Leads/upsert"
 		REFRESH_TOKEN = "1000.93033e47b0c262fd067fd8fffc20a7af.35b88068027ab1e96e1e4f8b923191c0"
@@ -975,19 +979,21 @@ class Payment(View):
 			return render(request, 'vn/pay_now.html')
 
 	def post(self, request):
-		request.session["access_token"] = self.get_oauth_token()
-		email = request.POST.get('email')
-		membership = request.POST.get('membership')
-		name = request.POST.get('name')
-		phone = request.POST.get('phone')
+		try:
+			request.session["access_token"] = self.get_oauth_token()
+			email = request.POST.get('email')
+			membership = request.POST.get('membership')
+			name = request.POST.get('name')
+			phone = request.POST.get('phone')
+		except Exception as e:
+			logging.debug("Get Post params failed: ", e)
+
 		paypal_ID = '2PJCQ3AV6RLFA'
 		url = "https://www.zohoapis.com/crm/v2/Leads/upsert"
-
 		try:
 			OAUTH_TOKEN = request.session["access_token"]
 		except:
 			OAUTH_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
-		print("OAUTH TOKEN", OAUTH_TOKEN)
 		headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
 		data = {
 			"data": [
@@ -1001,15 +1007,16 @@ class Payment(View):
 			]
 		}
 		# data = {"Last_Name": "Van", "Email": "test@testing.com"}
-		response = requests.post(url, json=data, headers=headers)
-		print("response.text", response.text)
-		json_data = json.loads(response.text)["data"][0]
-		print("json_data", json_data)
-		# print("json.loads(jsondata)", json.loads(json_data))
-		print("type(json_data)", type(json_data))
-		print(json_data['details'])
-		id = json_data['details']['id']
-		print("id", id)
+		try:
+			response = requests.post(url, json=data, headers=headers)
+			json_data = json.loads(response.text)["data"][0]
+			id = json_data['details']['id']
+		except:
+			logging.debug("response.text", response.text)
+			logging.debug("json_data", json_data)
+			logging.debug("json_data['details']", json_data['details'])
+			loggin.debug("id", id)
+
 		# print("fields", fields)
 		return render(request, 'vn/pay_now.html',
 		{
@@ -1278,10 +1285,12 @@ class PayPal(View):
 		TOKEN = settings.PRODUCTION_TOKEN
 		headers = {"x-access-token": TOKEN}
 		body = {"email":"voucher@elsanow.io","password":"vienvien2elsa"}
-		response = requests.post(LOGIN_URL, headers=headers, json=body, verify=False)
-		print("Body: ", body)
-		print("Headers: ", headers)
-		print("Response: ", response.status_code)
+		try:
+			response = requests.post(LOGIN_URL, headers=headers, json=body, verify=False)
+		except:
+			print("Body: ", body)
+			print("Headers: ", headers)
+			print("Response: ", response.status_code)
 		if response.status_code == 200:
 			session_token = json.loads(response.text)['session']
 			return session_token
@@ -1300,7 +1309,6 @@ class PayPal(View):
 			raise Exception('[500] Internal Server Error. Please contact support@elsanow.io')
 
 	def send_email(self, name, to_email, voucher_list, discount_code, country):
-		print("Country: ", country)
 		if(country == 'VN'):
 			plaintext = get_template('emails/voucher-vn.txt')
 			htmly = get_template('emails/voucher-vn.html')
@@ -1317,7 +1325,11 @@ class PayPal(View):
 		html_content = htmly.render(d)
 		msg = EmailMultiAlternatives(subject, text_content, from_email, to_list)
 		msg.attach_alternative(html_content, "text/html")
-		msg.send()
+		try:
+			msg.send()
+		except Exception as e:
+			logging.debug("Send Email failed: ", e)
+			print.debug("Send Email failed: ", e)
 
 	def post_to_dynamodb(self, tx, discount_percent, voucher_list, customer_email, discount_code, membership):
 		table = self.get_dynamodb_table()
@@ -1380,40 +1392,49 @@ class PayPal(View):
 		return voucher_list
 
 	def get(self, request):
-		country = _getIP(request)
-		if(country == 'VN'):
-			page_template = 'pages/paypal-vn.html'
-		elif(country == 'JP'):
-			page_template = 'pages/paypal-jp.html'
-		else:
+		try:
+			country = _getIP(request)
+			if(country == 'VN'):
+				page_template = 'pages/paypal-vn.html'
+			elif(country == 'JP'):
+				page_template = 'pages/paypal-jp.html'
+			else:
+				page_template = 'pages/paypal.html'
+		except Exception as e:
+			logging.debug("get IP failed: ", e)
+			print("get IP failed: ", e)
 			page_template = 'pages/paypal.html'
-		print("country code / page template used: ", country, page_template)
 
 		url = "https://www.paypal.com/cgi-bin/webscr"
-		sandbox_url = "https://www.sandbox.paypal.com/cgi-bin/webscr"
-		tx = request.GET.get('tx')
-		amt = request.GET.get('amt')
-		discount_code = request.GET.get('item_number')
-		sandbox_identity_token = "4VqUtHzj2Y4EsXXnfy1y2QNfq0zmIjgEU8_kSzHAL24y94CJruPYKSiwJ8q"
+		# sandbox_url = "https://www.sandbox.paypal.com/cgi-bin/webscr"
+		try:
+			tx = request.GET.get('tx')
+			amt = request.GET.get('amt')
+			discount_code = request.GET.get('item_number')
+		except Exception as e:
+			logging.debug("get params failed: ", e)
+			print("get params failed: ", e)
+
 		identity_token = "nTrjlVA_ckSKqLWSpmbovM41zikLUhjzglf4m1naet9GAwauc8HNsTKCEeC"
+		# sandbox_identity_token = "4VqUtHzj2Y4EsXXnfy1y2QNfq0zmIjgEU8_kSzHAL24y94CJruPYKSiwJ8q"
 		cmd = "_notify-synch"
 		body = {"cmd": cmd, "tx": tx, "at": identity_token}
-		voucher_created = self.check_voucher_created(tx)
-		print("Voucher Created?", voucher_created)
-		print("Current Transaction ID", tx)
+		try:
+			voucher_created = self.check_voucher_created(tx)
+		except Exception as e:
+			logging.debug("check if voucher created failed: ", e)
+			print("check if voucher created failed: ", e)
+			print("Voucher Created?", voucher_created)
+			print("Current Transaction ID", tx)
 
 		# post transaction ID to paypal url to get transaction details
-		paypal_response = requests.post(url, body)
-		#check the Content-Type header in the response
-		#urllib.parse could be the right place to start
-
-		#split response line by line
+		try:
+			paypal_response = requests.post(url, body)
+		except Exeption as e:
+			logging.debug("Post to paypal failed: ", e)
 
 		fields = paypal_response.text.split('\n')
-
-		print("paypal_response status code", paypal_response.status_code)
 		transaction_status = fields[0]
-		print("Get Transaction Status", transaction_status)
 
 		if(transaction_status == 'SUCCESS'):
 			#convert response string to dict to extract fields
@@ -1427,14 +1448,11 @@ class PayPal(View):
 			#extract transaction fields
 			amt = float(transaction_fields['mc_gross'])
 			if (amt == 79.99 or amt == 59.99):
-				print("amt == 79.99 or 59.99", amt, type(amt))
 				membership = 'lifetime_membership'
 			elif (amt == 23.99):
-				print("amt == 23.99", amt, amt == 23.99, type(amt))
 				membership = 'one_year_credit'
 			else:
-				print("amt ! 23.99 nor 79.99", amt, type(amt))
-				membership = transaction_fields['option_selection1'] #only works with buy now button, not with shopping cart
+				membership = transaction_fields['option_selection1']
 			last_name = transaction_fields['last_name'].encode('utf-8')
 			unquoted  = urllib.unquote(last_name)
 			first_name = urllib.unquote(transaction_fields['first_name'].encode('utf-8'))
@@ -1448,7 +1466,7 @@ class PayPal(View):
 				page_template = 'pages/paypal-jp.html'
 			else:
 				page_template = 'pages/paypal.html'
-			print("country code / page template used: ", customer_country, page_template)
+			print("residence_country: ", customer_country, page_template)
 
 			quantity = transaction_fields['quantity']
 			discount_percent = self.get_discount_percent(str(membership), float(amt))
