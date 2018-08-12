@@ -1329,7 +1329,7 @@ class PayPal(View):
 			msg.send()
 		except Exception as e:
 			logging.debug("Send Email failed: ", e)
-			print.debug("Send Email failed: ", e)
+			print("Send Email failed: ", e)
 
 	def post_to_dynamodb(self, tx, discount_percent, voucher_list, customer_email, discount_code, membership):
 		table = self.get_dynamodb_table()
