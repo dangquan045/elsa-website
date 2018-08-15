@@ -124,13 +124,14 @@
 									</div>
 									<h4 class="subtitle font-weight-semibold mb-2 black-text">Gói Elsa Pro 1 năm</h4>
 									<div class="price clearfix">
-										<span class="sale-price text-info font-weight-bold float-left mr-2">550.000 VND</span>
-										<span class="original-price text-secondary text-line-through float-left">
-											689.000 VND</span>
+										<span class="sale-price text-info font-weight-bold float-left mr-2">689.000 VND</span>
+										<!-- <span class="original-price text-secondary text-line-through float-left">
+											689.000 VND</span> -->
 									</div>
 									<div class="text font-weight-semibold mt-1">
-										Tiết kiệm đến
-										<span class="text-info">20%</span>
+										&nbsp;
+										<!-- Tiết kiệm đến -->
+										<!-- <span class="text-info">20%</span> -->
 									</div>
 								</a>
 							</div>
@@ -314,7 +315,11 @@
 					<form id="paypal-form" action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
 						<input type="hidden" name="cmd" value="_s-xclick">
 						<input type="hidden" name="hosted_button_id" value="{{paypal_ID}}">
-						<input type="hidden" name="os0" value="lifetime_membership">
+						{% if membership == "one_year_credit"%}
+							<input type="hidden" name="os0" value="one_year_credit">
+						{% else %}
+							<input type="hidden" name="os0" value="lifetime_membership">
+						{%endif%}
 						<input type="hidden" name="currency_code" value="USD">
 					</form>
 				</div>

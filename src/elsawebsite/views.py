@@ -29,21 +29,24 @@ reader = GeoIP2(settings.GEOIP_PATH)
 
 def _getIP(request):
 	x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
-	print("x_forwarded_for", x_forwarded_for)
+	# print("x_forwarded_for", x_forwarded_for)
 	if x_forwarded_for:
 		ip = x_forwarded_for.split(',')[0]
 	else:
-		ip = request.META.get('REMOTE_ADDR')
-	try:
-		if ip == '127.0.0.1':
-			return('JP')
-		else:
+		try:
+			ip = request.META.get('REMOTE_ADDR')
+		except Exception as e:
+			logging.debug("get remote_addr failed: ", e)
+			return('US')
+	if ip == '127.0.0.1':
+		return('JP')
+	else:
+		try:
 			response = reader.country(ip)
-			# print('IP', ip)
-			print('country_code & IP', ip, response['country_code'])
 			return(response['country_code'])
-	except ValueError:
-		return('US')
+		except Exception as e:
+			logging.debug("reading country IP failed: ", e)
+			return('US')
 
 
 def _facebookIds():
@@ -1015,7 +1018,7 @@ class Payment(View):
 			logging.debug("response.text", response.text)
 			logging.debug("json_data", json_data)
 			logging.debug("json_data['details']", json_data['details'])
-			loggin.debug("id", id)
+			logging.debug("id", id)
 
 		# print("fields", fields)
 		return render(request, 'vn/pay_now.html',
