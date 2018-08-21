@@ -832,7 +832,13 @@ class VnStartUp(View):
 
 class ElsaVN(View):
 	def get(self, request):
-		return render(request, 'vn/new_index.html')
+		try:
+			facebook_adset = request.GET.get('utm_medium')
+			print("facebook_adset", type(facebook_adset), facebook_adset)
+		except Exception as e:
+			logging.debug("try getting utm_medium failed: ", e)
+			facebook_adset = " "
+		return render(request, 'vn/new_index.html', {"facebook_adset": facebook_adset})
 		# return render(request, 'vn/index.html', {
 		# 'paypal_ID': '2PJCQ3AV6RLFA',
 		# # 'membership': 'lifetime_membership'
@@ -996,7 +1002,10 @@ class Payment(View):
 			membership = request.POST.get('membership')
 			name = request.POST.get('name')
 			phone = request.POST.get('phone')
+			facebook_adset = request.POST.get('facebook_adset')
+			print("facebook_adset", facebook_adset)
 		except Exception as e:
+			print("error error", e)
 			logging.debug("Get Post params failed: ", e)
 
 		paypal_ID = '2PJCQ3AV6RLFA'
@@ -1013,7 +1022,8 @@ class Payment(View):
 				"Phone": phone,
 				"Email": email,
 				"Lead_Source": "Landing Page",
-				"Package" : membership
+				"Package" : membership,
+				"FB_AD_SET": facebook_adset,
 			}
 			]
 		}
@@ -1419,7 +1429,7 @@ class PayPal(View):
 		url = "https://www.paypal.com/cgi-bin/webscr"
 		# sandbox_url = "https://www.sandbox.paypal.com/cgi-bin/webscr"
 		try:
-			tx = request.GET.get('tx')
+			tx = request.GET.get('stx')
 			amt = request.GET.get('amt')
 			discount_code = request.GET.get('item_number')
 		except Exception as e:

@@ -119,7 +119,7 @@ urlpatterns = [
 
 	# English holiday promos
 	url(r"^(?i)appspecial$", views.AppSpecialEN.as_view(), name="appspecial-en"),
-	# url(r"^(?i)discount$", views.Discount.as_view(), name="discount"),
+	# url(r"^(?i)discount$", views.Discount.as_view(), name="discount"),b
 	url(r"^(?i)ceospecial$", views.CEOSpecialEN.as_view(), name="ceospecial-en"),
 	# url(r"^childrenday$", views.DiscountWeek.as_view(), name="childrenday"),
 	url(r"^(?i)day7special$", views.Day7SpecialEN.as_view(), name="day7special-en"),
