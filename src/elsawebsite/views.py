@@ -834,7 +834,7 @@ class ElsaVN(View):
 	def get(self, request):
 		try:
 			facebook_adset = request.GET.get('utm_medium')
-			print("facebook_adset", type(facebook_adset), facebook_adset)
+			# print("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
 			logging.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
@@ -1199,9 +1199,12 @@ class BogoSpecial(View):
 		identity_token = "nTrjlVA_ckSKqLWSpmbovM41zikLUhjzglf4m1naet9GAwauc8HNsTKCEeC"
 		cmd = "_notify-synch"
 		body = {"cmd": cmd, "tx": tx, "at": identity_token}
-		voucher_created = self.check_voucher_created(tx)
-		print("Voucher Created?", voucher_created)
-		print("Current Transaction ID", tx)
+		try:
+			voucher_created = self.check_voucher_created(tx)
+		except:
+			voucher_created = False
+			print("Voucher Created?", voucher_created)
+			print("Current Transaction ID", tx)
 
 		# post transaction ID to paypal url to get transaction details
 		paypal_response = requests.post(url, body)
