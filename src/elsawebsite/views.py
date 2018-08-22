@@ -1432,7 +1432,7 @@ class PayPal(View):
 		url = "https://www.paypal.com/cgi-bin/webscr"
 		# sandbox_url = "https://www.sandbox.paypal.com/cgi-bin/webscr"
 		try:
-			tx = request.GET.get('stx')
+			tx = request.GET.get('tx')
 			amt = request.GET.get('amt')
 			discount_code = request.GET.get('item_number')
 		except Exception as e:
@@ -1448,7 +1448,6 @@ class PayPal(View):
 		except Exception as e:
 			logging.debug("check if voucher created failed: ", e)
 			print("check if voucher created failed: ", e)
-			print("Voucher Created?", voucher_created)
 			print("Current Transaction ID", tx)
 
 		# post transaction ID to paypal url to get transaction details
