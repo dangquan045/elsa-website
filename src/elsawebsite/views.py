@@ -315,6 +315,11 @@ class WelcomeSpecialEN(View):
 
 
 # JOBS PAGES
+
+class BrandCommunication(View):
+	def get(self, request):
+		return render(request, 'jobs/brand_communication.html')
+
 class FullStack(View):
 	def get(self, request):
 		return render(request, 'jobs/fullstack.html')
@@ -338,6 +343,10 @@ class JuniorBackend(View):
 class JuniorFrontend(View):
 	def get(self, request):
 		return render(request, 'jobs/junior_frontend.html')
+
+class PerformanceMarketing(View):
+	def get(self, request):
+		return render(request, 'jobs/performance_marketing.html')
 
 class SeniorDesigner(View):
 	def get(self, request):

@@ -58,6 +58,8 @@ urlpatterns = [
 	url(r"^(?i)integrationandroid$", views.IntegrationAndroid.as_view(), name="integrationandroid"),
 	url(r"^(?i)integrationbackend$", views.IntegrationBackend.as_view(), name="integrationbackend"),
 	url(r"^(?i)fullstack$", views.FullStack.as_view(), name="fullstack"),
+	url(r"^(?i)performance-marketing$", views.PerformanceMarketing.as_view(), name="performance-marketing"),
+	url(r"^(?i)brand-communication$", views.BrandCommunication.as_view(), name="brand-communication"),
 
 	# Influencers
 	url(r"^(?i)aesla$", views.Aesla.as_view(), name="aesla"),
