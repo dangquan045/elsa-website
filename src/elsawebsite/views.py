@@ -847,7 +847,13 @@ class ElsaVN(View):
 		except Exception as e:
 			logging.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
-		return render(request, 'vn/new_index.html', {"facebook_adset": facebook_adset})
+
+		source = request.GET.get('utm_source')
+		campaign = request.GET.get('utm_campaign')
+		return render(request, 'vn/new_index.html', {"facebook_adset": facebook_adset,
+													 "source": source,
+													 "campaign": campaign
+													 })
 		# return render(request, 'vn/index.html', {
 		# 'paypal_ID': '2PJCQ3AV6RLFA',
 		# # 'membership': 'lifetime_membership'
@@ -1012,7 +1018,8 @@ class Payment(View):
 			name = request.POST.get('name')
 			phone = request.POST.get('phone')
 			facebook_adset = request.POST.get('facebook_adset')
-			print("facebook_adset", facebook_adset)
+			utm_source = request.POST.get('source')
+			utm_campaign = request.POST.get('campaign')
 		except Exception as e:
 			print("error error", e)
 			logging.debug("Get Post params failed: ", e)
@@ -1033,6 +1040,8 @@ class Payment(View):
 				"Lead_Source": "Landing Page",
 				"Package" : membership,
 				"FB_AD_SET": facebook_adset,
+				"UTM_Source": utm_source,
+				"UTM_Campaign": utm_campaign,
 			}
 			]
 		}
