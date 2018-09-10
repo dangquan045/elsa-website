@@ -405,8 +405,16 @@ class FptDay(View):
 		return render(request, 'pages/danHauer_template.html', {
 		"name": "Elsa",
 		"discount_code": "FPTDAY",
-		"paypal_ID": "EWHE95J5VH9NY", #shopping cart
+		# "paypal_ID": "EWHE95J5VH9NY", #shopping cart
 		"paypal_ID": "7R5YZNCS796RL", #buy now
+		})
+
+class FreeShare(View):
+	def get(self, request):
+		return render(request, 'pages/misslan_template.html', {
+		"name": "Free Share",
+		"discount_code": "FREESHARE",
+		"paypal_ID": "JEUL2KKQTHXUU", #buy now
 		})
 
 class HoaVan(View):
@@ -491,9 +499,8 @@ class TriangleEnglish(View):
 class TuVung(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "Hoc Tu Vung Cot Loi",
-		"discount_code": "Hoc Tu Vung Cot Loi",
-		# "paypal_ID": "E286NFELMJ89C", #shopping cart
+		"name": "Tu Vung Cot Loi",
+		"discount_code": "TVCL",
 		"paypal_ID": "J9H3E9G6UHN9U", #buy now
 		})
 
@@ -573,6 +580,14 @@ class HienHo(View):
 		"name": "Hien Ho",
 		"discount_code": "HienHo",
 		"paypal_ID": "D63H7PGX5CWP", #old account
+		})
+
+class HocTiengAnhNhanh(View):
+	def get(self, request):
+		return render(request, 'pages/misslan_template.html', {
+		"name": "Hoc Tieng Anh Nhanh",
+		"discount_code": "dosuong",
+		"paypal_ID": "AWKGQ3ELQR75A", #old account
 		})
 
 class JaxTina(View):
@@ -668,6 +683,14 @@ class PhatNguyen(View):
 		"name": "PHAT NGUYEN",
 		"discount_code": "PHATNGUYEN",
 		"paypal_ID": "R2Y3J8N27DCDC",
+		})
+
+class PhucNguyen(View):
+	def get(self, request):
+		return render(request, 'pages/misslan_template.html', {
+		"name": "PHUC NGUYEN",
+		"discount_code": "PHUCNGUYEN",
+		"paypal_ID": "7QVQZTDGU4HH4",
 		})
 
 class SeanLaurence(View):
