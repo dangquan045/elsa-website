@@ -951,6 +951,10 @@ class GoogleVerify(View):
 		return render(request, 'pages/googlec54ae7914c848522.html')
 
 #END STATIC PAGES
+class GiaoHang(View):
+	def get(self, request):
+		return render(request, 'vn/giaohang.html')
+		
 class Zoho(View):
 	def get(self, request):
 		return render(request, 'vn/pay_now.html')
@@ -973,14 +977,7 @@ class Zoho(View):
 		}
 		# data = {"Last_Name": "Van", "Email": "test@testing.com"}
 		response = requests.put(url, json=data, headers=headers)
-		print("putt response", response.text)
-		# print("fields[data]", fields[0]["data"])
-
-		# subject = 'New Form Submission from ELSA VN'
-		# message = 'New submission from user ' + email + ' on telemarketing page.'
-		# from_email = settings.EMAIL_HOST_USER
-		# to_list = ['anh.nguyen@elsanow.io', 'sales@elsanow.io', 'xanh@elsanow.io']
-		# response = send_mail(subject, message, from_email, to_list, fail_silently=True)
+		print("put response", response.text)
 		return render(request, 'vn/pay_now.html')
 
 class Payment(View):
