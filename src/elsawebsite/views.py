@@ -384,7 +384,7 @@ class VP(View):
 
 class BacDuong(View):
 	def get(self, request):
-		return render(request, 'pages/danHauer_template.html', {
+		return render(request, 'pages/misslan_template.html', {
 		"name": "Bac Duong",
 		"discount_code": "BacDuong",
 		"paypal_ID": "F6G98ETB3NW66", #shopping cart
@@ -393,7 +393,7 @@ class BacDuong(View):
 
 class CoQuynh(View):
 	def get(self, request):
-		return render(request, 'pages/danHauer_template.html', {
+		return render(request, 'pages/misslan_template.html', {
 		"name": "Co Quynh",
 		"discount_code": "CoQuynh",
 		"paypal_ID": "LWETPJ4BUKGCW", #shopping cart
@@ -402,7 +402,7 @@ class CoQuynh(View):
 
 class FptDay(View):
 	def get(self, request):
-		return render(request, 'pages/danHauer_template.html', {
+		return render(request, 'pages/misslan_template.html', {
 		"name": "Elsa",
 		"discount_code": "FPTDAY",
 		# "paypal_ID": "EWHE95J5VH9NY", #shopping cart
@@ -419,7 +419,7 @@ class FreeShare(View):
 
 class HoaVan(View):
 	def get(self, request):
-		return render(request, 'pages/danHauer_template.html', {
+		return render(request, 'pages/misslan_template.html', {
 		"name": "Hoa Van",
 		"discount_code": "HoaVan",
 		# "paypal_ID": "WDNRXMJ47U4T2", #shopping cart
@@ -436,23 +436,17 @@ class Huongmysheo(View):
 
 class IELTS(View):
 	def get(self ,request):
-		return render(request, 'pages/danHauer_template.html', {
+		return render(request, 'pages/misslan_template.html', {
 		"name": "TU HOC IELTS 9.0",
-		# "offer_valid": " 20/07 - 08/08",
-		# "offer_valid_en": "07/20 - 08/08",
 		"congrats_msg": "Congratulations!",
 		"discount_code": "IELTS",
 		"paypal_ID": "MJ6GRNQ4RR6K6", #automated buy nowx at payment@elsanow.io
-		# "paypal_ID": "3F3CXWSRQ52RW", #id for vu@elsanow.io account
-		# "paypal_ID": "LMC4T7J8CWRYC", #id for payment@elsanow.io account, shopping cart
-		# "paypal_ID": "EPU6N7CLW9AV6", #payment@elsanow.io, buy now
 		"vn_congrats_message": "none !important",
-		# "bogo_display" : "block !important"
 		})
 
 class KennyN(View):
 	def get(self ,request):
-		return render(request, 'pages/danHauer_template.html', {
+		return render(request, 'pages/misslan_template.html', {
 		"name": "Kenny N",
 		"discount_code": "KennyN",
 		# "paypal_ID": "2V2ZDD2XR6EPN", #shopping cart
@@ -461,7 +455,7 @@ class KennyN(View):
 
 class MoonESL(View):
 	def get(self, request):
-		return render(request, 'pages/danHauer_template.html', {
+		return render(request, 'pages/misslan_template.html', {
 		"name": "Moon ESL",
 		"discount_code": "MoonESL",
 		# "paypal_ID": "EHSNW95MCPGG2", #shopping cart
@@ -470,7 +464,7 @@ class MoonESL(View):
 
 class SieuToc(View):
 	def get(self, request):
-		return render(request, 'pages/danHauer_template.html', {
+		return render(request, 'pages/misslan_template.html', {
 		"name": "Hoc Tieng Anh Sieu Toc",
 		"discount_code": "SieuToc",
 		# "paypal_ID": "BLAE96TWP7Z3G",
@@ -479,7 +473,7 @@ class SieuToc(View):
 
 class ThayNam(View):
 	def get(self, request):
-		return render(request, 'pages/danHauer_template.html', {
+		return render(request, 'pages/misslan_template.html', {
 		"name": "Thay Nam Tieng Anh",
 		"discount_code": "ThayNam",
 		# "paypal_ID": "LK6R64STJARBS", #shopping cart
@@ -489,7 +483,7 @@ class ThayNam(View):
 
 class TriangleEnglish(View):
 	def get(self, request):
-		return render(request, 'pages/danHauer_template.html', {
+		return render(request, 'pages/misslan_template.html', {
 		"name": "Triangle English",
 		"discount_code": "TriangleEnglish",
 		# "paypal_ID": "SBF69NPFGWCYY", #shopping cart
@@ -1513,9 +1507,9 @@ class PayPal(View):
 
 			#extract transaction fields
 			amt = float(transaction_fields['mc_gross'])
-			if (amt == 79.99 or amt == 59.99):
+			if (amt == 79.99 or amt == 59.99 or amt == 64):
 				membership = 'lifetime_membership'
-			elif (amt == 23.99):
+			elif (amt == 23.99  or amt == 26.99):
 				membership = 'one_year_credit'
 			else:
 				membership = transaction_fields['option_selection1']
