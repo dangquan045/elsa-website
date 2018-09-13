@@ -954,9 +954,14 @@ class GoogleVerify(View):
 class GiaoHang(View):
 	def get(self, request):
 		return render(request, 'vn/giaohang.html')
-		
+
 class Zoho(View):
 	def get(self, request):
+		try:
+			token = Payment.get_oauth_token(self)
+			print("token", token)
+		except Exception as e:
+			print("error: ", e)
 		return render(request, 'vn/pay_now.html')
 
 	def post(self, request):
