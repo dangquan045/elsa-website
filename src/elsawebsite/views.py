@@ -1027,6 +1027,7 @@ class Payment(View):
 				{
 					"Street": street,
 					"Description": date,
+					"GCLID": "CMPjuu-Xx78CFRSTjgodPHsA3Q",
 				}
 				],
 				"wf_trigger": "true"
