@@ -1519,7 +1519,7 @@ class PayPal(View):
 			amt = float(transaction_fields['mc_gross'])
 			if (amt == 79.99 or amt == 59.99 or amt == 64):
 				membership = 'lifetime_membership'
-			elif (amt == 23.99  or amt == 26.99):
+			elif (amt == 23.99  or amt == 26.99 or amt == 29.99):
 				membership = 'one_year_credit'
 			else:
 				membership = transaction_fields['option_selection1']
