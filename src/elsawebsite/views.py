@@ -315,6 +315,17 @@ class WelcomeSpecialEN(View):
 
 
 # JOBS PAGES
+class Backend(View):
+	def get(self, request):
+		return render(request, 'jobs/backend.html')
+
+class DevOps(View):
+	def get(self, request):
+		return render(request, 'jobs/devops.html')
+
+class QAEngineer(View):
+	def get(self, request):
+		return render(request, 'jobs/qa.html')
 
 class BrandCommunication(View):
 	def get(self, request):

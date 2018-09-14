@@ -48,6 +48,9 @@ urlpatterns = [
 	url(r"^giaohang$", views.GiaoHang.as_view(), name="giaohang"),
 
 	# JOB LISTINGS
+	url(r"^(?i)backend$", views.Backend.as_view(), name="backend"),
+	url(r"^(?i)devops$", views.DevOps.as_view(), name="devops"),
+	url(r"^(?i)qa-engineer$", views.QAEngineer.as_view(), name="qa-engineer"),
 	url(r"^(?i)seniorios$", views.SeniorIOS.as_view(), name="seniorios"),
 	url(r"^(?i)ios$", views.IOS.as_view(), name="ios"),
 	url(r"^(?i)vp$", views.VP.as_view(), name="vp"),
