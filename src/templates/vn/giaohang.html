@@ -1,0 +1,143 @@
+{% load static %}
+<!DOCTYPE html>
+<!-- MobiCom - Mobile App Landing Page Template design by DSAThemes (http://www.dsathemes.com) -->
+<!--[if lt IE 7 ]><html class="ie ie6" lang="en"> <![endif]-->
+<!--[if IE 7 ]><html class="ie ie7" lang="en"> <![endif]-->
+<!--[if IE 8 ]><html class="ie ie8" lang="en"> <![endif]-->
+<!--[if (gte IE 9)|!(IE)]><!-->
+<html lang="en">
+
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+		<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+		<meta name="author" content="ELSA SPEAK" />
+		<meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile, speak English, pronunciation, accent reduction, Elsa, ngôn ngữ,khoá,bài học,phát âm,giọng chuẩn,ngữ điệu,phiên,phương pháp,luyện tập,dịch,từ điển,dạy, học tiếng anh, học anh văn, tự học tiếng anh, tự học anh văn, tiếng anh giao tiếp, tiếng anh hàng ngày, từ vụng tiếng anh, phương pháp học tiếng anh, từ điển tiếng anh, cách đọc tiếng anh, ngu pháp tiếng anh, bài học tiếng anh, khóa học anh văn, luyện thi ielts/toeic/toefl, dạy đọc tiếng anh">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+
+		<!-- GOOGLE FONTS -->
+		<link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css?family=Montserrat:300,400,500,600,700" rel="stylesheet">
+
+		<!-- BOOTSTRAP CSS -->
+		<link href="{% static "assets/vn/css/bootstrap.min.css" %}" rel="stylesheet">
+
+		<!-- FONT ICONS -->
+		<link href="{% static "assets/vn/css/fa-svg-with-js.css" %}" rel="stylesheet">
+		<link href="{% static "assets/vn/css/pe-icon-7-stroke.css" %}" rel="stylesheet">
+
+			<!-- SITE TITLE -->
+		<title>ELSA - Giao Hang</title>
+	</head>
+	<body>
+		<section class="container">
+			<form action="/giaohang" method="POST">
+				<input type="text" name="record_id" class="form-control" placeholder="Record ID">
+				<input type="submit" value="submit" class="btn">
+			</form>
+		</section>
+
+		<!-- <section class="container">
+			<p></p>
+			<h4 class="center">Đăng đơn giao hàng</h4>
+			<hr>
+			<form action="/giaohang">
+			<p>	Thông tin điểm giao hàng</p>
+			<div class="form-group row">
+				<label for="name" class="col-2 col-form-label">Tên khách hàng</label>
+				<div class="col-10">
+					<input class="form-control" type="text" id="name" name="name" placeholder="Tên khách hàng">
+				</div>
+			</div>
+			<div class="form-group row">
+				<label for="tel" class="col-2 col-form-label">Số điện thoại</label>
+				<div class="col-10">
+					<input class="form-control" type="text" id="tel" name="tel" placeholder="Số điện thoại">
+				</div>
+			</div>
+			<div class="form-group row">
+				<label for="province" class="col-2 col-form-label">Thành Phố</label>
+				<div class="col-10">
+					<input class="form-control" type="text" placeholder="Thành Phố" id="province" name="province">
+				</div>
+			</div>
+			<div class="form-group row">
+				<label for="district" class="col-2 col-form-label">Quận/Huyện</label>
+				<div class="col-10">
+					<input class="form-control" type="text" placeholder="Quận/Huyện" id="district" name="district">
+				</div>
+			</div>
+			<div class="form-group row">
+				<label for="ward" class="col-2 col-form-label">Phường/Xã</label>
+				<div class="col-10">
+					<input class="form-control" type="text" placeholder="Phường/Xã" id="ward" name="ward">
+				</div>
+			</div>
+			<div class="form-group row">
+				<label for="address	" class="col-2 col-form-label">Địa chỉ chi tiết</label>
+				<div class="col-10">
+					<input class="form-control" type="text" placeholder="Địa chỉ chi tiết" id="address" name="address	">
+				</div>
+			</div>
+			<div class="form-group row">
+				<label for="email" class="col-2 col-form-label">Email người nhận hàng </label>
+				<div class="col-10">
+					<input class="form-control" type="text" placeholder="Email người nhận hàng" id="email" name="email">
+				</div>
+			</div>
+			<hr>
+			<p>Thông tin lấy hàng/hàng hoá</p>
+			<div class="form-group row">
+				<label for="pick_name" class="col-2 col-form-label">Tên người liên hệ lấy hàng hóa</label>
+				<div class="col-10">
+					<input class="form-control" type="text" value="Anh Nguyen" id="pick_name" name="pick_name">
+				</div>
+			</div>
+			<div class="form-group row">
+				<label for="pick_address" class="col-2 col-form-label">Địa chỉ lấy hàng</label>
+				<div class="col-10">
+					<select class="form-control" id="pick_address" name="pick_address">
+						<option>Landmark 2, 720A Điện Biên Phủ, Quận Bình Thạnh, TP Hồ Chí Minh</option>
+						<option>43-45 Nguyễn Chí Thanh, Quận 5, TP Hồ Chí Minh</option>
+					</select>
+				</div>
+			</div>
+			<div class="form-group row">
+				<label for="lifetime_membership" class="col-2 col-form-label">Membership</label>
+				<div class="col-8">
+					<input class="form-control" id="lifetime_membership" name="lifetime_membership" value="lifetime_membership">
+				</div>
+				<div class="col-2">
+					<input class="form-control" type="number" placeholder="0" name="lifetime_membership_qty">
+				</div>
+			</div>
+			<div class="form-group row">
+				<label for="one_year_credit" class="col-2 col-form-label">Membership</label>
+				<div class="col-8">
+					<input class="form-control" id="one_year_credit" name="one_year_credit" value="one_year_credit">
+				</div>
+				<div class="col-2">
+					<input class="form-control" type="number" placeholder="0" name="one_year_credit_qty">
+				</div>
+			</div>
+			<div class="form-group row">
+				<label for="pick_money" class="col-2 col-form-label">Tiền thu hộ</label>
+				<div class="col-10">
+					<input class="form-control" type="text" id="pick_money" name="pick_money" placeholder="Tiền thu hộ (VND)">
+				</div>
+			</div>
+			<div class="form-group row">
+				<label for="pick_date" class="col-2 col-form-label">Dự kiến lấy hàng</label>
+				<div class="col-10">
+					<select class="form-control" id="pick_date" name="pick_date">
+						<option>Chiều nay</option>
+						<option>Tối nay</option>
+						<option>Sáng mai</option>
+					</select>
+				</div>
+			</div>
+			</form>
+
+		</section> -->
+	</body>
+</html>

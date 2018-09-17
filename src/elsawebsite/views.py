@@ -960,14 +960,69 @@ class GiaoHang(View):
 	def get(self, request):
 		return render(request, 'vn/giaohang.html')
 
-class Zoho(View):
-	def get(self, request):
+	def post(self, request):
+		CLIENT_ID = "1000.UPDDOD1KMBF0616706JNNYMXMTDGAX"
+		CLIENT_SECRET = "8c942460d344ba841ce49c33bcd4fdeeb8f9b45037"
 		try:
+			# get data from zoho
 			token = Payment.get_oauth_token(self)
-			print("token", token)
+			record_id = request.POST.get('record_id')
+			url = "https://www.zohoapis.com/crm/v2/Deals/" + record_id
+			headers = {"Authorization": "Zoho-oauthtoken " + token}
+			response = requests.get(url, headers=headers)
+			json_response = json.loads(response.text)['data'][0]
+			membership = json_response['Package_sold']
+			pick_address = "Pick_up_address_N_i_l_y_h_ng"
+			client_name = json_response['Contact_Name']['name']
+			client_city = json_response['City_Th_nh_Ph']
+			client_district = json_response['District_Qu_n_Huy_n']
+			client_ward = json_response['Ward_Ph_ng_X1']
+			tel = json_response["Phone_number"]
+			amount = json_response["Amount"]
+			address = json_response["Address"]
+
+			# post new order to giaohang
+
+			url="https://services.giaohangtietkiem.vn"
+			# endpoint = ""
+			endpoint = "/services/shipment/order/?ver=1.5"
+			headers={"Token": "500C963d485094512cB4365DD2BB829FAe488a5c", "Content-Type": "application/json"}
+			data = {
+				"products": [{"name": membership}],
+				"order": {
+					"id": record_id,
+					"pick_name": "Bùi Duyên",
+					"pick_address": pick_address,
+					"pick_province": "TP. Hồ Chí Minh",
+					"pick_district": "Quận Bình Thạnh",
+					"pick_ward": "Phường 22",
+					"pick_tel": "0961153460",
+					"name": client_name,
+					"province": client_city,
+					"district": client_district,
+					"address": address,
+					"tel": tel,
+					"is_freeship": "1",
+					"pick_money": amount,
+				}
+			}
+			giaohang_response = requests.post(url + endpoint, json=data, headers=headers)
+			print("giao hang response", giaohang_response.text)
+
 		except Exception as e:
 			print("error: ", e)
-		return render(request, 'vn/pay_now.html')
+		return render(request, 'vn/giaohang.html')
+
+class Zoho(View):
+	def get(self, request):
+		CLIENT_ID = "1000.UPDDOD1KMBF0616706JNNYMXMTDGAX"
+		CLIENT_SECRET = "8c942460d344ba841ce49c33bcd4fdeeb8f9b45037"
+		try:
+			token = Payment.get_oauth_token(self)
+		except Exception as e:
+			print("error: ", e)
+
+		return render(request, 'vn/giaohang.html')
 
 	def post(self, request):
 		record_id = request.POST.get('record_id')

@@ -1,615 +1,1390 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="en">
+<html xmlns="http://www.w3.org/1999/xhtml" class="bg10" lang="vi">
 <head>
-		<meta charset="utf-8">
-		<meta http-equiv="X-UA-Compatible" content="IE=edge">
-		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
-		<meta name="description"
-					content="ELSA's team of world class pronunciation coaches and artificial intelligence experts created a proven technology to teach you how to speak English fluently">
-		<meta name="keywords"
-					content="Learn English, improve pronunciation, ELSA speak, mobile, speak English, pronunciation, accent reduction, Elsa, Vietnam, soccer, football, World Cup">
-		<meta name="author" content="ELSA Corporation">
-		<meta propery="og:title" content="Elsa Super Sale!">
-		<meta property="og:image" content="assets/img/backgrounds/facebook_banner-01.png">
-		<meta name="google-site-verification" content="NVLqfTxnXh5Q-F2WGtNz3J_HiAvvdZaiDhk9bRfA-rM"/>
-		<title>Elsa {{ deal_name }} </title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<title>GHTK - Dịch vụ giao hàng trong ngày chuyên nghiệp</title>
 
-		<link rel="stylesheet" href="{% static "assets/v2/styles/bootstrap.css" %}">
-		<link rel="stylesheet" href="{% static "assets/v2/styles/style.css" %}">
-		<link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
-		<!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
-		<!--[if lt IE 9]> <script src="https://oss.mfloat-left text-body font-weight-semibold nameaxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script> <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script> <![endif]-->
-		<link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&amp;subset=latin-ext,vietnamese"
-					rel="stylesheet">
-		<!-- Facebook Pixel Code -->
-		<script>
-		! function (f, b, e, v, n, t, s) {
-			if (f.fbq) return;
-			n = f.fbq = function () {
-				n.callMethod ?
-					n.callMethod.apply(n, arguments) : n.queue.push(arguments)
-			};
-			if (!f._fbq) f._fbq = n;
-			n.push = n;
-			n.loaded = !0;
-			n.version = '2.0';
-			n.queue = [];
-			t = b.createElement(e);
-			t.async = !0;
-			t.src = v;
-			s = b.getElementsByTagName(e)[0];
-			s.parentNode.insertBefore(t, s)
-		}(window, document, 'script',
-			'https://connect.facebook.net/en_US/fbevents.js');
-		 fbq('init', '198696830756566');
-		fbq('track', 'PageView');
-		 // fbq('track', 'AddToCart');
-	</script>
-	<noscript>
-		<img height="1" width="1" src="https://www.facebook.com/tr?id=198696830756566&ev=PageView&noscript=1" />
-	</noscript>
-		<!-- End Facebook Pixel Code -->
-		<!-- Global site tag (gtag.js) - Google Analytics -->
-		<script async src="https://www.googletagmanager.com/gtag/js?id=UA-122933283-1"></script>
-		<script>
-				window.dataLayer = window.dataLayer || [];
+		<META name="description" content="Dịch vụ giao hàng trong ngày chuyên nghiệp" />
 
-				function gtag() {
-						dataLayer.push(arguments);
-				}
+	<META name="author" content="GHTK">
 
-				gtag('js', new Date());
+		<meta property="fb:admins" content="100000086780889" />
+		<meta property="fb:app_id" content="549731485071114" />
 
-				gtag('config', 'UA-122933283-1');
-		</script>
-</head>
+		<meta property="og:locale" content="vi_VN" />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content="GHTK - Dịch vụ giao hàng trong ngày chuyên nghiệp" />
+		<meta property="og:description" content="Dịch vụ giao hàng trong ngày chuyên nghiệp" />
+		<meta property="og:site_name" content="Giao hàng 6h trong ngày" />
+		<meta property="og:image" content="http://giaohangtietkiem.vn/wp-content/uploads/2015/10/2015-10-16_13-10-40-copy.png" />
 
-<body class="">
-<header class="navbar elsa-navbar bg-white">
-		<a class="navbar-brand m-0 p-0" href="/" aria-label="Elsa Speak AI">
-				<img src="{% static "assets/v2/images/logo.png" %}" alt="Elsa Speak AI" class="navbar-logo">
-		</a>
-		<ul class="navbar-nav flex-row ml-md-auto d-none d-md-flex"></ul>
-		<a class="btn btn-success text-uppercase font-weight-bold" href="#js-elsa-upgrade" data-toggle="modal">Upgrade to ELSA PRO</a>
-</header>
+		<meta name="twitter:card" content="summary"/>
+		<meta name="twitter:description" content="Dịch vụ giao hàng trong ngày chuyên nghiệp"/>
+		<meta name="twitter:title" content="GHTK - Dịch vụ giao hàng trong ngày chuyên nghiệp"/>
+		<meta name="twitter:domain" content="Giao hàng 6h trong ngày"/>
+
+<!--    <META http-equiv="Cache-Control" content="no-cache">-->
+<!--    <META http-equiv="Pragma" content="no-cache">-->
+<!--    <META http-equiv="Cache" content="no store">-->
+<!--    <META http-equiv="Expires" content="0">-->
+		<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,maximum-scale=1">
+
+	<!-- Le fav and touch icons -->
+				<link rel="apple-touch-icon-precomposed" sizes="144x144"
+					href="https://khachhang.giaohangtietkiem.vn/img/ico/apple-touch-icon-144-precomposed.png" />
+		<link rel="apple-touch-icon-precomposed" sizes="114x114"
+					href="https://khachhang.giaohangtietkiem.vn/img/ico/apple-touch-icon-114-precomposed.png" />
+		<link rel="apple-touch-icon-precomposed" sizes="72x72"
+					href="https://khachhang.giaohangtietkiem.vn/img/ico/apple-touch-icon-72-precomposed.png" />
+		<link rel="apple-touch-icon-precomposed"
+					href="https://khachhang.giaohangtietkiem.vn/img/ico/apple-touch-icon-57-precomposed.png" />
+		<link rel="shortcut icon" type="image/png" href="https://khachhang.giaohangtietkiem.vn/img/ico/favicon.png"/ >
 
 
-<section class="elsa-section section-pricing">
+		<link rel="stylesheet" type="text/css" href="https://s.giaohangtietkiem.vn/cache_css/customer_login.v1536997026.css"/></head>
 
-		<div class="container">
-				<div class="elsa-banner text-center">
+<body>
+		<div id="wrapper" class="wrapper">
 
-						<h2 class="elsa-title-1 title font-weight-bold wow fadeInDown">
-							{{ response }}
-							 Speak Better English
-								<br/>
-								with
-								<span class="text-success">ELSA PRO</span>
-						</h2>
-						<div class="subtitle font-weight-semibold wow fadeInDown" data-wow-delay="0.5s">
-								Extensive discount for you
-						</div>
-				</div>
-				<div class="elsa-pricing text-center">
-						<div class="row no-gutters">
-								<div class="col-12 col-lg-4 order-lg-1 order-3">
-										<div class="item item-1 bg-white wow fadeInLeft" data-wow-delay="0.5s">
-												<div class="elsa-pricing-info">
-														<div class="name text-dark font-weight-semibold">
-																Elsa Free Trial Version
-														</div>
-														<div class="sale-price text-dark font-weight-bold">
-																Free
-														</div>
-														<div class="original-price text-secondary">
-																7 days
-														</div>
-														<div class="cta">
-																<a href="javascript:;" class="btn btn-cta btn-primary btn-block btn-lg text-uppercase font-weight-bold btn-download">
-																		Download for free
-																</a>
-														</div>
-												</div>
-												<ul class="elsa-plan-features list-unstyled text-left">
-														<li>
-																<i class="elsa-icon icon-check"></i>
-																Elsa dictionary
-														</li>
-														<li>
-																<i class="elsa-icon icon-lock"></i>
-															 Lessons' contents are updated constantly
-														</li>
-														<li>
-																<i class="elsa-icon icon-check"></i>
-																30 lessons
-														</li>
-												</ul>
-										</div>
-								</div>
-								<div class="col-12 col-lg-4 order-lg-2 order-1">
-										<div class="item item-2 item-highlighted bg-white wow fadeInUp">
-												<div class="elsa-sale-badge font-weight-bold text-uppercase bg-success">
-														Discount
-														<br/>
-														<span class="rate">80%</span>
-												</div>
-												<div class="elsa-pricing-info">
-														<div class="tagline text-warning font-weight-bold text-uppercase flash animated infinite slow">
-																Favorite pack
-														</div>
-														<div class="name text-dark font-weight-semibold">
-																ELSA PRO pack for lifetime
-														</div>
-														<div class="sale-price text-success font-weight-bold">
-																$79.99
-														</div>
-														<div class="original-price text-line-through text-secondary">
-																$399.99
-														</div>
-														<div class="cta">
-																<a href="javascript:;" data-type="lifetime_membership"
-																	 class="select-plan btn btn-cta btn-success btn-block btn-lg text-uppercase font-weight-bold">
-																		Purchase lifetime pack
-																</a>
-														</div>
+				<!-- BEGIN: Top header -->
+<div class="top-container">
+		<div class="container text-right">
+				<nav class="nav navbar-default" style="background-color: #f2f2f2;">
+						<div class="container-fluid">
+								<div>
+										<ul class="nav navbar-nav" style="padding-top: 8px;">
+												<li class="pull-left">
+												<li style="font-size: 13px;">Bấm để tải app Giaohangtietkiem :</li>
+														<a href="https://itunes.apple.com/us/app/giao-hang-tiet-kiem/id1131996979" target="_blank" class="pull-left" style="margin: -4px 8px 0px 8px;">
+																<img class="img-responsive" src="//giaohangtietkiem.vn/wp-content/uploads/2016/11/ios1.png" width="80"/>
+														</a>
 
-												</div>
-												<ul class="elsa-plan-features list-unstyled text-left">
-														<li>
-																<i class="elsa-icon icon-check"></i>
-																Elsa dictionary
-														</li>
-														<li>
-																<i class="elsa-icon icon-check"></i>
-																Lessons' contents are updated constantly
-														</li>
-														<li>
-																<i class="elsa-icon icon-check"></i>
-																600 lessons
-														</li>
-												</ul>
-										</div>
-								</div>
-								<div class="col-12 col-lg-4 order-lg-3 order-2">
-										<div class="item item-3 bg-white wow fadeInRight" data-wow-delay="0.5s">
-												<div class="elsa-sale-badge font-weight-bold text-uppercase bg-info">
-														Discount
-														<br/>
-														<span class="rate">20%</span>
-												</div>
-												<div class="elsa-pricing-info">
-														<div class="name text-dark font-weight-semibold">
-																ELSA PRO pack for 1-year
-														</div>
-														<div class="sale-price text-info font-weight-bold">
-																$23.99
-														</div>
-														<div class="original-price text-line-through text-secondary">
-																$29.99
-														</div>
-														<div class="cta">
-																<a href="javascript:;" data-type="one_year_credit"
-																	 class="select-plan btn btn-cta btn-info btn-block btn-lg text-uppercase font-weight-bold">
-																		Purchase 1-year pack
-																</a>
-														</div>
-												</div>
-												<ul class="elsa-plan-features list-unstyled text-left">
-														<li>
-																<i class="elsa-icon icon-check"></i>
-																Elsa dictionary
-														</li>
-														<li>
-																<i class="elsa-icon icon-check"></i>
-																Lessons' contents are updated constantly
-														</li>
-														<li>
-																<i class="elsa-icon icon-check"></i>
-																600 lessons
-														</li>
-												</ul>
-										</div>
+														<a href="https://play.google.com/store/apps/details?id=com.EComJSC.EComShop&amp;hl=vi" target="_blank" class="pull-left" style="margin: -4px 8px 0px 8px;">
+																<img class="img-responsive" src="//giaohangtietkiem.vn/wp-content/uploads/2016/11/android.png" width="80"/>
+														</a>
+												</li>
+												<li class="pull-right" style="font-size: 13px;margin-left: 250px;">
+														<span style="color: red;">&nbsp;&nbsp;&nbsp;&nbsp;Hotline: 1800.6092 (miễn cước)</span>
+														<a href="https://sos.ghtk.vn/khach-hang/fb-shop" class="btn btn-feedback">
+																SOS / Gửi yêu cầu
+														</a>
+												</li>
+										</ul>
 								</div>
 						</div>
-				</div>
+				</nav>
 		</div>
-</section>
-
-<section class="elsa-section section-plan">
-		<div class="container">
-				<h2 class="elsa-title-2 title font-weight-bold">
-						Learn English 100% more effectively with ELSA PRO
-				</h2>
-				<div class="description text-secondary">
-						With ELSA PRO, we help you pronounce <span class="font-weight-semibold">words better</span>
-						, people <span class="font-weight-semibold">understand you</span> better, bring you more <span class="font-weight-semibold">confidence</span>.
-				</div>
-				<a href="#js-elsa-upgrade" data-toggle="modal"
-					 class="btn btn-success btn-block btn-lg btn-cta text-uppercase font-weight-bold">
-						Upgrade now
-				</a>
-				<table class="table elsa-plans-table">
-						<thead>
-						<tr>
-								<th>Functions</th>
-								<th class="text-center">Free</th>
-								<th class="text-center">PRO</th>
-						</tr>
-						</thead>
-						<tbody>
-						<tr>
-								<td class="text-secondary">Elsa dictionary</td>
-								<td class="text-center">
-										<i class="elsa-icon icon-check"></i>
-								</td>
-								<td class="text-center">
-										<i class="elsa-icon icon-check"></i>
-								</td>
-						</tr>
-						<tr>
-								<td class="text-secondary">
-										Lessons' contents are updated constantly
-								</td>
-								<td class="text-center">
-										<i class="elsa-icon icon-lock"></i>
-								</td>
-								<td class="text-center">
-										<i class="elsa-icon icon-check"></i>
-								</td>
-						</tr>
-						<tr>
-								<td class="text-secondary">Lessons</td>
-								<td class="text-center font-weight-bold">
-										30
-								</td>
-								<td class="text-center font-weight-bold">
-										600
-								</td>
-						</tr>
-						</tbody>
-				</table>
-				<div class="elsa-benefits">
-						<div class="row">
-								<div class="col-4">
-										<div class="item bg-info h-100 text-white font-weight-bold">
-												<i class="elsa-icon icon-mic"></i>
-												<div class="text">
-														90%<br/>
-														Pronounce<br/>
-														more clearly
-												</div>
-										</div>
-								</div>
-								<div class="col-4">
-										<div class="item bg-warning h-100 text-white font-weight-bold">
-												<i class="elsa-icon icon-chat"></i>
-												<div class="text">
-														68%<br/>
-														Easier<br/>
-														to talk
-												</div>
-										</div>
-								</div>
-								<div class="col-4">
-										<div class="item bg-danger h-100 text-white font-weight-bold">
-												<i class="elsa-icon icon-love"></i>
-												<div class="text">
-														100%<br/>
-														More confident
-												</div>
-										</div>
-								</div>
-						</div>
-				</div>
-		</div>
-</section>
-
-<section class="elsa-section section-guide">
-		<div class="container">
-				<div class="row">
-						<div class="col-12 col-md-5 col-lg-6 d-flex align-items-center text-center order-2 order-md-1">
-								<div class="thumbnail w-100 wow fadeInLeft">
-										<img src="{% static "assets/v2/images/guide.svg" %}" alt="Activate Elsa code" class="img-fluid">
-								</div>
-						</div>
-						<div class="col-12 col-md-7 col-lg-6 d-flex align-items-center order-1 order-md-2">
-								<div class="info w-100">
-										<h2 class="elsa-title-2 title font-weight-bold wow fadeInUp">
-												Activate Elsa code
-										</h2>
-
-										<div class="description text-secondary wow fadeInUp" data-wow-delay="0.25s">
-												<p>
-														After completing payment transaction, Elsa team would send you
-														a confirmation email with  <span class="font-weight-semibold">"activation code"</span> <span class="text-danger">
-														<span class="font-weight-semibold">within 24 hours (except weekend/ holiday)</span></span> to continue using ELSA application.
-												</p>
-												<p>
-														Please remember to check your  <span class="font-weight-semibold">MAILBOX/ SPAM</span> regularly.
-												</p>
-										</div>
-										<a href="#js-elsa-upgrade" data-toggle="modal"
-											 class="btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp"
-											 data-wow-delay="0.5s">Upgrade to ELSA PRO</a>
-								</div>
-						</div>
-				</div>
-		</div>
-</section>
-
-<section class="elsa-section section-member text-center">
-		<div class="container">
-				<h2 class="elsa-title-2 title font-weight-bold wow fadeInUp">
-						Join the Elsa Speak community for sharing learning <br/> experience with other <span class="text-danger">38.929</span> members.
-				</h2>
-		</div>
-		<div class="swiper-container elsa-members-swiper wow fadeIn" id="js-elsa-members" data-wow-delay="0.25s">
-		<div class="swiper-wrapper">
-			{% for facebook_id in facebook_ids %}
-						<div class="swiper-slide item">
-								 <a target="_blank" rel="nofollow" class="item-img" style="background-image: url('http://graph.facebook.com/{{ facebook_id }}/picture?type=large');" href="javascript:;"></a>
-						</div>
-			{% endfor %}
-		</div>
-
-		<div class="swiper-pagination"></div>
-	</div>
-		<div class="cta wow fadeInUp" data-wow-delay="0.5s">
-				<a  href="https://www.facebook.com/elsaspeak" target="_blank" rel="nofollow" class="btn btn-cta btn-info btn-lg text-uppercase font-weight-bold">
-						<i class="elsa-icon icon-facebook float-left mr-2"></i>
-						Join now
-				</a>
-		</div>
-</section>
-
-<section class="elsa-section section-mobile-app">
-		<div class="container">
-				<div class="row">
-						<div class="col-12 col-md-6 d-flex align-items-center">
-								<div class="info w-100">
-										<h2 class="elsa-title-2 title font-weight-bold wow fadeInUp">
-												Practice your pronunciation more easily,<br/> 100% accurately with Elsa Speak
-										</h2>
-										<div class="cta">
-												<div class="row">
-														<div class="col-12 col-sm-6">
-																<a href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa" class="btn btn-black btn-block wow fadeInUp" data-wow-delay="0.25s">
-																		<img src="{% static "assets/v2/images/play-store.svg" %}" alt="Google play" class="img-fluid">
-																</a>
-														</div>
-														<div class="col-12 col-sm-6">
-																<a href="https://itunes.apple.com/us/app/elsa-speak/id1083804886" class="btn btn-black btn-block wow fadeInUp" data-wow-delay="0.5s">
-																		<img src="{% static "assets/v2/images/app-store.svg" %}" alt="App Store" class="img-fluid">
-																</a>
-														</div>
-												</div>
-										</div>
-								</div>
-						</div>
-						<div class="col-12 col-md-6">
-								<div class="thumbnail w-100 wow fadeInRight">
-										<img src="{% static "assets/v2/images/phone.png" %}"
-												 class="img-fluid">
-								</div>
-						</div>
-				</div>
-		</div>
-</section>
-
-<!-- Modal -->
-<div class="elsa-modal modal fade" id="js-elsa-upgrade" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">
-	<div class="modal-dialog modal-dialog-centered" role="document">
-		<div class="modal-content">
-			<div class="modal-body">
-				<button type="button" class="close" data-dismiss="modal" aria-label="Close">
-					<i class="elsa-icon icon-close"></i>
-				</button>
-				<div class="elsa-upgrade-container">
-					<h3 class="title font-weight-semibold">Select the ELSA PRO package</h3>
-					<div class="elsa-plan-chooser row" id="js-elsa-plan">
-						<div class="col-12 col-md-6">
-							<a class="item item-success active" href="#" data-type="lifetime_membership">
-								<div class="plan-checkbox">
-									<i class="elsa-icon icon-check"></i>
-								</div>
-								<h4 class="subtitle font-weight-semibold mb-2">ELSA PRO pack for lifetime</h4>
-								<div class="price clearfix">
-									<span class="sale-price text-success font-weight-bold float-left mr-2">$79.99</span>
-									<span class="original-price text-secondary text-line-through float-left">
-										$399.99</span>
-								</div>
-								<div class="text font-weight-semibold mt-1">
-									Saving
-									<span class="text-success">80%</span>
-								</div>
-							</a>
-						</div>
-						<div class="col-12 col-md-6">
-							<a class="item item-info" href="#" data-type="one_year_credit">
-								<div class="plan-checkbox">
-									<i class="elsa-icon icon-check"></i>
-								</div>
-								<h4 class="subtitle font-weight-semibold mb-2">ELSA PRO pack for 1-year</h4>
-								<div class="price clearfix">
-									<span class="sale-price text-info font-weight-bold float-left mr-2">$23.99</span>
-									<span class="original-price text-secondary text-line-through float-left">
-										$29.99</span>
-								</div>
-								<div class="text font-weight-semibold mt-1">
-									Saving
-									<span class="text-info">20%</span>
-								</div>
-							</a>
-						</div>
-					</div>
-					<div class="clearfix mt-4"></div>
-					<div class="elsa-payment-method" id="elsa-payment-method">
-						<div class="card elsa-card">
-							<a class="card-header collapsed" href="javascript:;" id="elsa-paypal">
-								<i class="elsa-svg icon-paypal mr-3 float-left"></i>
-								<span class="float-left text-body font-weight-semibold name">Pay with PayPal</span>
-								<span class="toggle-icon">
-									<i class="elsa-icon icon-chevron-right"></i>
-								</span>
-							</a>
-						</div>
-							<div class="card elsa-card mt-3">
-							<a class="card-header collapsed" id="elsa-transfer" data-toggle="collapse" href="#elsa-transfer-collapse" aria-expanded="false" aria-controls="elsa-transfer-collapse">
-								<i class="elsa-svg icon-bank mr-3 float-left"></i>
-								<span class="float-left text-body font-weight-semibold name">Bank transfer</span>
-								<span class="toggle-icon">
-									<i class="elsa-icon icon-chevron-right"></i>
-								</span>
-							</a>
-								<div id="elsa-transfer-collapse" class="collapse" aria-labelledby="elsa-transfer"
-										 data-parent="#elsa-payment-method">
-										<div class="card-body p-3 text-secondary">
-												<div class="row">
-														<div class="col-12 col-md-6">
-																<div class="text-uppercase mb-2 font-weight-semibold">
-																		Transfer to
-																</div>
-																<ul class="list-unstyled elsa-checklist">
-																		<li>Account number:
-																				<span class="font-weight-bold text-body mr-2 d-inline-block" id="js-text">201768469</span>
-																				<button type="button" class="btn btn-sm btn-white btn-copy js-copy"
-																								data-target="#js-text">Copy
-																				</button>
-																		</li>
-																		<li>Bank Name: ACB</li>
-																		<li>Bank Branch: HCM city (Chi nhanh HCM or SGD HCM)</li>
-																		<li>Account Holder: Cong Ty TNHH ELSA</li>
-																</ul>
-														</div>
-														<div class="col-12 col-md-6">
-																<div class="text-uppercase mb-2 font-weight-semibold">
-																		Message on transfer
-																		<span class="text-danger">*</span>
-																</div>
-																<ul class="list-unstyled elsa-checklist m-0">
-																		<li>• Your email</li>
-																		<li>• Phone number</li>
-																		<li>• {{discount_code}}</li>
-																</ul>
-														</div>
-														<div class="col-12 col-md-12">
-																The content of transfer message must not contain the special characters "@";"."<br/>
-																Please follow the principle:<br/>
-																"@ => AT"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Dot => Space"
-																<div class="font-weight-bold text-body mr-2 d-inline-block">
-																		For example: nguyenvanaATgmail.com, 09123 1234, {{discount_code}}
-																</div>
-														</div>
-												</div>
-										</div>
-								</div>
-						</div>
-					</div>
-						<div class="hint">
-						<span class="text-danger">*</span>Note: For payment transfer over the weekend, due to bank closure, Elsa can only receive the payment on Monday. Please expect to receive your activation code by 2pm Monday at the latest.
-					</div>
-					<form id="paypal-form" action="https://www.sandbox.paypal.com/cgi-bin/webscr" method="post" target="_top">
-						<input type="hidden" name="cmd" value="_s-xclick">
-						<input type="hidden" name="hosted_button_id" value="{{paypal_code}}">
-						<input type="hidden" name="os0" value="lifetime_membership">
-						<input type="hidden" name="currency_code" value="USD">
-					</form>
-				</div>
-			</div>
-		</div>
-	</div>
 </div>
-
-<footer class="elsa-footer">
-		<div class="footer-info">
+<!-- END: Top header -->
+<!-- BEGIN: Header -->
+<header class="header">
+		<nav class="navbar navbar-default" role= "navigation">
 				<div class="container">
 						<div class="row">
-								<div class="col-12 col-lg-2 col-xl-3 footer-block footer-logo-block">
-										<img src="{% static "assets/v2/images/logo.png" %}" alt="Elsa Speak AI" class="elsa-footer-logo">
-								</div>
-								<div class="col-12 col-sm-6 col-md-6 col-lg-3 footer-block">
-										<div class="title text-uppercase font-weight-semibold">
-												Elsa Speak
-										</div>
-										<div class="content">
-												<p>121 Day Street, San Francisco, CA 94131</p>
-										</div>
-								</div>
-								<div class="col-12 col-sm-6 col-md-6 col-lg-3 footer-block">
-										<div class="title text-uppercase font-weight-semibold">
-												Support
-										</div>
-										<div class="content">
-												<p class="has-icon">
-														<i class="elsa-icon icon-email"></i>
-														<span class="font-weight-semibold">Email:</span>
-														<a href="mailto:support@elsanow.io" class="text-body">support@elsanow.io</a>
-												</p>
+								<!-- BEGIN: Header logo -->
+								<div class="col-sm-12 col-md-4">
+										<div class="navbar-header">
+												<button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target=".navbar-collapse " aria-expanded="false">
+														<span class="sr-only">Toggle navigation</span>
+														<span class="icon-bar"></span>
+														<span class="icon-bar"></span>
+														<span class="icon-bar"></span>
+												</button>
+												<a class="navbar-brand logo" href="http://giaohangtietkiem.vn/"><span>Giaohanngtietkiem</span></a>
 										</div>
 								</div>
-								<div class="col-12 col-md-12 col-lg-4 col-xl-3 footer-block">
-										<div class="title text-uppercase font-weight-semibold">
-												Register for Newsletter
-										</div>
-										<form class="elsa-newsletter" action="" method="post">
-												<div class="input-group">
-														<input type="text" class="form-control" placeholder="Email"
-																	 aria-label="Email" aria-describedby="elsa-newsletter-button">
-														<div class="input-group-append">
-																<button class="btn btn-info" type="button" id="elsa-newsletter-button">Send</button>
+								<!-- END: Header logo -->
+								<!-- BEGIN: Sign in form -->
+								<div class="col-sm-12 col-md-8">
+										<div class="navbar-collapse collapse">
+												<div class="block block-signin">
+														<div class="block-content">
+																<form action="/khach-hang/dang_nhap" id="ShopLoginForm" method="post" accept-charset="utf-8"><div style="display:none;"><input type="hidden" name="_method" value="POST"/></div>                                    <div class="row">
+																				<div class="col-sm-5 col-md-5">
+																						<div class="form-group">
+																								<input name="data[Shop][email]" required="required" class="form-control" placeholder="Email hoặc số điện thoại" maxlength="50" type="text" id="ShopEmail"/>                                            </div>
+																						<div class="checkbox">
+
+																						</div>
+																				</div>
+																				<div class="col-sm-5 col-md-5">
+																						<div class="form-group">
+																								<input name="data[Shop][password]" required="required" class="form-control" placeholder="Mật khẩu" type="password" id="ShopPassword"/>                                            </div>
+																						<div class="form-group">
+																								<a href="/khach-hang/quen-mat-khau" style="color: #fff">Bạn quên mật khẩu?</a>                                            </div>
+																				</div>
+																				<div class="col-sm-2 col-md-2">
+																						<button type="submit" class="btn btn-default btn-100">
+																								<span>Đăng Nhập</span>
+																						</button>
+																				</div>
+																		</div>
+																</form>
 														</div>
 												</div>
-										</form>
+										</div>
+								</div>
+								<!-- BEGIN: Sign in form -->
+						</div>
+				</div>
+		</nav>
+</header>
+<!-- END: Header -->
+<div class="header-resiger" style="margin-bottom: 10px;overflow: hidden;background-color: #01904a;height: 50px;">
+		<ul class="container" style="list-style: none;overflow: hidden;">
+				<li class="arrow-resiger" style="float: left;width: 5%;padding: 5px;cursor: pointer;text-align: left;display: none;"></li>
+				<li style="float: left;width: 95%;padding: 5px;text-align: center;">
+						<img src="/customer/img/logo-sos.png" class="logo-resiger" alt="Giaohangtietkiem.vn" width="40" height="35">
+						<span class="block-title-resiger"></span>
+						<span class="step" step='2/5' style="float: right;font-size: 20px;position: relative;top: 5px;color: #000;"><b>2/5</b></span>
+				</li>
+		</ul>
+</div>
+				<main id="main" class="main">
+						<div class="container">
+		<div class="row">
+										</div>
+		<div class="alert alert-success notification-form-success"></div>
+		<div class="alert alert-danger notification-form-error"></div>
+		<div class="row">
+
+				<div class="col-sm-5 col-md-4 nav-left">
+							<aside class="sidebar">
+		<div class="block block-features">
+				<div class="block-title">
+						GHTK có gì hay?
+				</div>
+				<div class="block-content">
+						<ul>
+								<li>
+										Phủ sóng 99% huyện xã
+										<span>
+												Lấy hàng / Giao hàng trên 11.000 huyện xa trên toàn quốc
+										</span>
+								</li>
+								<li>
+										App cho iOS và Android
+										<span>Đăng đơn - Tracking - Xử lý đơn hàng mọi lúc mọi nơi trên điện thoại! </span>
+								</li>
+								<li>
+										Giao nhanh không kịp hủy
+										<span>Giao nội tỉnh 6-12h</span>
+										<span>Giao nội miền 24-36h</span>
+										<span>Giao liên miền 48h</span>
+								</li>
+								<li>
+										Đối soát trả tiền nhanh
+										<span>Chuyển khoản vào tài khoản NH</span>
+										<span>3 lần/tuần vào thứ 2/4/6</span>
+								</li>
+								<li>
+										Miễn phí giao nhiều lần
+								</li>
+								<li>
+										Miễn phí thu hộ tiền
+								</li>
+								<li>
+										Giao hàng linh hoạt
+										<span>Linh hoạt giao hàng cho khách chọn, đổi địa chỉ giao, đổi tiền thu hộ, đổi SĐT, đổi người nhận hàng,…</span>
+								</li>
+						</ul>
+				</div>
+		</div>
+</aside>        </div>
+				<div class="col-sm-7 col-md-8" id="form-resiger">
+						<!-- BEGIN:  Đăng ký dịch vụ -->
+						<div class="block block-signup">
+								<div class="block-title" style="text-align: left;">
+										Đăng ký dịch vụ
+								</div>
+
+								<div class="block-content form-1" style="display: block;">
+										<form action="/khach-hang/dang-ky-tai-khoan" id="ShopQuickRegisterForm" method="post" accept-charset="utf-8"><div style="display:none;"><input type="hidden" name="_method" value="POST"/></div><input type="hidden" name="data[NewShop][act]" value="login" id="NewShopAct"/>
+										<div class="form-group">
+												<input name="data[NewShop][name]" required="required" class="form-control" placeholder="Tên cửa hàng/shop" data-message="Vui lòng nhập tên cửa hàng/shop" autocomplete="off" autocorrect="off" type="text" id="NewShopName"/>                    </div>
+										<div class="form-group">
+												<input name="data[NewShop][tel]" required="required" class="form-control" placeholder="Điện thoại liên hệ" data-message="Vui lòng nhập số điện thoại của bạn" autocomplete="off" autocorrect="off" type="tel" id="NewShopTel"/>                    </div>
+										<div class="form-group">
+												<input name="data[NewShop][email]" required="required" class="form-control" placeholder="Email" data-message="Vui lòng nhập Email của bạn" autocomplete="off" autocorrect="off" type="email" id="NewShopEmail"/>                    </div>
+										<div class="form-group">
+												<input name="data[NewShop][password]" required="required" class="form-control" placeholder="Mật khẩu" data-message="Vui lòng nhập password của bạn" autocomplete="off" autocorrect="off" type="password" id="NewShopPassword"/>                    </div>
+										<div class="form-group">
+												<input name="data[NewShop][confirm_password]" required="required" class="form-control" placeholder="Xác nhận mật khẩu" data-message="Vui lòng nhập lại password của bạn" autocomplete="off" autocorrect="off" type="password" id="NewShopConfirmPassword"/>                    </div>
+										<div class="row form-address">
+												<div class="col-sm-4 col-md-4">
+														<div class="jq-error" id="stationId" style="visibility: visible; position: absolute; top: -20px; left: 15.5px; display: none;z-index: 99999;">
+																<em></em>
+																<p>Vui lòng chọn thành phố</p>
+														</div>
+														<div class="form-group">
+																<select name="data[NewShop][province_id]" class="form-control" autocomplete="off" autocorrect="off" id="NewShopProvinceId">
+<option value="">Chọn thành phố</option>
+<option value="1">Hà Nội</option>
+<option value="126">TP. Hồ Chí Minh</option>
+<option value="129">Đà Nẵng</option>
+<option value="144">Bắc Giang</option>
+<option value="835">Bắc Kạn</option>
+<option value="837">Bắc Ninh</option>
+<option value="842">Cao Bằng</option>
+<option value="845">Điện Biên</option>
+<option value="830">Hà Giang</option>
+<option value="807">Hà Nam</option>
+<option value="848">Hà Tĩnh</option>
+<option value="805">Hải Dương</option>
+<option value="135">Hải Phòng</option>
+<option value="850">Hòa Bình</option>
+<option value="816">Hưng Yên</option>
+<option value="853">Lai Châu</option>
+<option value="134">Lạng Sơn</option>
+<option value="808">Lào Cai</option>
+<option value="811">Nam Định</option>
+<option value="821">Nghệ An</option>
+<option value="856">Ninh Bình</option>
+<option value="858">Phú Thọ</option>
+<option value="819">Quảng Ninh</option>
+<option value="130">Sơn La</option>
+<option value="863">Thái Bình</option>
+<option value="864">Thái Nguyên</option>
+<option value="865">Thanh Hóa</option>
+<option value="137">Tuyên Quang</option>
+<option value="827">Vĩnh Phúc</option>
+<option value="132">Yên Bái</option>
+<option value="826">Bình Định</option>
+<option value="843">Đắk Lắk</option>
+<option value="844">Đắk Nông</option>
+<option value="847">Gia Lai</option>
+<option value="831">Khánh Hòa</option>
+<option value="852">Kon Tum</option>
+<option value="869">Phú Yên</option>
+<option value="818">Quảng Bình</option>
+<option value="859">Quảng Nam</option>
+<option value="860">Quảng Ngãi</option>
+<option value="143">Quảng Trị</option>
+<option value="866">Thừa Thiên Huế</option>
+<option value="833">An Giang</option>
+<option value="834">Bà Rịa - Vũng Tàu</option>
+<option value="836">Bạc Liêu</option>
+<option value="838">Bến Tre</option>
+<option value="839">Bình Dương</option>
+<option value="840">Bình Phước</option>
+<option value="812">Bình Thuận</option>
+<option value="841">Cà Mau</option>
+<option value="806">Cần Thơ</option>
+<option value="823">Đồng Nai</option>
+<option value="846">Đồng Tháp</option>
+<option value="849">Hậu Giang</option>
+<option value="851">Kiên Giang</option>
+<option value="854">Lâm Đồng</option>
+<option value="855">Long An</option>
+<option value="857">Ninh Thuận</option>
+<option value="861">Sóc Trăng</option>
+<option value="862">Tây Ninh</option>
+<option value="824">Tiền Giang</option>
+<option value="867">Trà Vinh</option>
+<option value="868">Vĩnh Long</option>
+</select>                            </div>
+												</div>
+												<div class="col-sm-4 col-md-4">
+														<div class="jq-error" id="districtId" style="visibility: visible; position: absolute; top: -20px; left: 15.5px; display: none;z-index: 99999;">
+																<em></em>
+																<p>Vui lòng chọn quận huyện</p>
+														</div>
+														<div class="form-group">
+																<select name="data[NewShop][district_id]" url="/khach-hang/services/list-dia-chi-public" class="form-control" data-message="Vui lòng chọn quận huyện" autocomplete="off" autocorrect="off" id="NewShopDistrictId">
+<option value="">Chọn quận huyện</option>
+</select>                            </div>
+												</div>
+												<div class="col-sm-4 col-md-4 div-ward">
+														<div class="jq-error" id="wardId" style="visibility: visible; position: absolute; top: -20px; left: 15.5px; display: none;z-index: 99999;">
+																<em></em>
+																<p>Vui lòng chọn phường xã</p>
+														</div>
+														<div class="form-group">
+																<select name="data[NewShop][ward_id]" class="form-control" options="options" autocomplete="off" autocorrect="off" id="NewShopWardId">
+<option value="">Chọn phường xã</option>
+</select>                            </div>
+												</div>
+
+												<div class="col-sm-4 col-md-4 div-street"  style="display: none;">
+														<div class="jq-error" id="streetId" style="visibility: visible; position: absolute; top: 217px; left: 15.5px; display: none;z-index: 99999;">
+																<em></em>
+																<p>Vui lòng chọn đường phố</p>
+														</div>
+														<div class="form-group">
+																<div class="input select"><select name="data[NewShop][street_id]" url="/khach-hang/services/list-duong-pho" option="option" class="chzn-select-deselect aui-select2 full-width-field form-control" autocomplete="off" autocorrect="off" id="NewShopStreetId">
+</select></div>                            </div>
+												</div>
+										</div>
+
+										<div class="form-group">
+												<input name="data[NewShop][first_address]" required="required" class="form-control" data-message="Địa chỉ lấy hàng" placeholder="Số nhà, ngõ, ngách, hẻm, tòa nhà..." autocomplete="off" autocorrect="off" type="text" id="NewShopFirstAddress"/>                    </div>
+
+										<div class="form-group">
+												<label>Thông tin đối soát chuyển khoản: </label>
+												<input name="data[NewShop][against_bank_own]" required="required" class="form-control" maxlength="255" placeholder="Chủ tài khoản ngân hàng" data-message="Vui lòng nhập tên chủ tài khoản ngân hàng" autocomplete="off" autocorrect="off" type="text" id="NewShopAgainstBankOwn"/>                    </div>
+
+										<div class="form-group">
+												<input name="data[NewShop][against_bank_account]" required="required" class="form-control" maxlength="50" placeholder="Số tài khoản ngân hàng" data-message="Vui lòng nhập số tài khoản ngân hàng" autocomplete="off" autocorrect="off" type="text" id="NewShopAgainstBankAccount"/>                    </div>
+
+										<div class="form-group">
+												<select name="data[NewShop][against_bank_name]" required="required" class="chzn-select-deselect aui-select2 full-width-field form-control" placeholder="Chọn ngân hàng" data-message="Vui lòng chọn ngân hàng" autocomplete="off" autocorrect="off" id="NewShopAgainstBankName">
+<option value="">Chọn ngân hàng</option>
+<option value="ACB">ACB - NGAN HANG TMCP A CHAU</option>
+<option value="AGRIBANK">AGRIBANK - NGAN HANG NONG NGHIEP VA PT NN VN</option>
+<option value="ANBINH">ANBINH - NGAN HANG TMCP AN BINH</option>
+<option value="ANZ">ANZ - NH TNHH ANZ VIET NAM</option>
+<option value="BACA">BACA - NGAN HANG TMCP BAC A</option>
+<option value="BAOVIET">BAOVIET - NGAN HANG TMCP BAO VIET</option>
+<option value="BC">BC - BANK OF COMMUNICATIONS</option>
+<option value="BIDV">BIDV - NGAN HANG DAU TU VA PHAT TRIEN VN</option>
+<option value="BIDVC">BIDVC - NH DT VA PT CAMPUCHIA</option>
+<option value="BKB">BKB - BANGKOK  BANK VN</option>
+<option value="BNP">BNP - BNP PARIBAS BANK</option>
+<option value="BOC">BOC - BANK OF CHINA</option>
+<option value="BOT">BOT - BANK OF TOKYO-MITSUBISHI</option>
+<option value="BTMU">BTMU - NH THE BANK OF TOKYO</option>
+<option value="CALB">CALB - CREDIT AGRICOLE CIB</option>
+<option value="CHB">CHB - SHINHAN VINA BANK</option>
+<option value="CMB">CMB - JP MORGAN CHASE BANK HCM</option>
+<option value="CNCB">CNCB - CHINA CONSTRUCTION BANK CORPORATION</option>
+<option value="CTB">CTB - CITI BANK</option>
+<option value="CTCB">CTCB - CHINATRUST COMMERICAL BANK</option>
+<option value="CWB">CWB - COMMONWEALTH BANK OF AUSTRALIA</option>
+<option value="DAIA">DAIA - NGAN HANG TMCP DAI A</option>
+<option value="DBS">DBS - DBS BANK LTD</option>
+<option value="DEB">DEB - DEUSTCHE BANK</option>
+<option value="DONGA">DONGA - NGAN HANG TMCP DONG A</option>
+<option value="EIB">EIB - NGAN HANG TMCP XUAT NHAP KHAU VN</option>
+<option value="FCBHN">FCBHN - FIRST COMMERCIAL BANK</option>
+<option value="FENB">FENB - FAR EAST NATIONAL BANK (FENB)</option>
+<option value="FPC">FPC - TCT TAI CHINH CO PHAN DAU KHI</option>
+<option value="GPBANK">GPBANK - NGAN HANG TMCP DAU KHI TOAN CAU</option>
+<option value="HCB">HCB - HUANAN COMMERCIAL BANK</option>
+<option value="HDB">HDB - NGAN HANG TMCP PHAT TRIEN TPHCM</option>
+<option value="HLB">HLB - HONG LEONG VN</option>
+<option value="HSBC">HSBC - HSBC COR</option>
+<option value="IBK">IBK - NH CONG NGHIEP HAN QUOC</option>
+<option value="ICBC">ICBC - MEGA INTERL COMBANK (MEGA ICBC)</option>
+<option value="ICBCN">ICBCN - INDUST AND COMMERCIAL BANK OF CHINA</option>
+<option value="IDB">IDB - INDOVINA BANK</option>
+<option value="KBNN">KBNN - KHO BAC NHA NUOC</option>
+<option value="KEB">KEB - KOREA EXCHANGE BANK</option>
+<option value="KIENLONG">KIENLONG - NGAN HANG TMCP KIEN LONG</option>
+<option value="LAOVIET">LAOVIET - LD LAO VIET - HA NOI</option>
+<option value="LPB">LPB - NGAN HANG TMCP BUU DIEN LIEN VIET</option>
+<option value="MB">MB - NGAN HANG TMCP QUAN DOI</option>
+<option value="MBB">MBB - MALAYAN BANKING BERHAD (MAY BANK)</option>
+<option value="MHB">MHB - NGAN HANG PHAT TRIEN NHA DBSCL</option>
+<option value="MIZUHO">MIZUHO - MIZUHO BANK HA NOI</option>
+<option value="MKB">MKB - NGAN HANG TMCP PHAT TRIEN ME KONG</option>
+<option value="MSB">MSB - NGAN HANG TMCP HANG HAI</option>
+<option value="MZH">MZH - MIZUHO CORPORATE BANK HCM</option>
+<option value="NAMA">NAMA - NGAN HANG TMCP NAM A</option>
+<option value="NAMVIET">NAMVIET - NGAN HANG TMCP NAM VIET</option>
+<option value="NBP">NBP - NATIXIS BANK</option>
+<option value="NHCSXH">NHCSXH - NGAN HANG CHINH SACH XA HOI VN</option>
+<option value="OCB">OCB - NGAN HANG TMCP PHUONG DONG</option>
+<option value="OJB">OJB - NGAN HANG TMCP DAI DUONG</option>
+<option value="OVERCB">OVERCB - OVERSEA CHINESE BANKING CORP (OCBC)</option>
+<option value="PGB">PGB - NGAN HANG TMCP XANG DAU PETROLIMEX</option>
+<option value="PNB">PNB - NGAN HANG TMCP PHUONG NAM</option>
+<option value="QTDND">QTDND - NGAN HANG HOP TAC</option>
+<option value="SBV">SBV - NGAN HANG NHA NUOC VIET NAM</option>
+<option value="SCSB">SCSB - SHANGHAI COMMERCIAL SAVING BANK</option>
+<option value="SEABANK">SEABANK - NGAN HANG TMCP DONG NAM A</option>
+<option value="SFC">SFC - CONG TY TCHINH CNGHIEP TAU THUY</option>
+<option value="SGB">SGB - NGAN HANG TMCP SAI GON</option>
+<option value="SGCT">SGCT - NGAN HANG TMCP SAI GON CONG THUONG</option>
+<option value="SHB">SHB - NGAN HANG TMCP SAI GON HA NOI</option>
+<option value="SHINHAN">SHINHAN - SHINHAN BANK HCM</option>
+<option value="STB">STB - NGAN HANG TMCP SAI GON THUONG TIN</option>
+<option value="STC">STC - STANDARD CHARTERED BANK</option>
+<option value="SUMI">SUMI - SUMITOMO MITSUI BANK</option>
+<option value="TCB">TCB - NGAN HANG TMCP KY THUONG</option>
+<option value="TFB">TFB - TAIPEI FUBON COMMERCIAL BANK</option>
+<option value="TPB">TPB - NGAN HANG TMCP TIEN PHONG</option>
+<option value="UOB">UOB - UNITED OVERSEAS BANK (UOB)</option>
+<option value="VAB">VAB - NGAN HANG TMCP VIET A</option>
+<option value="VCB">VCB - NGAN HANG NGOAI THUONG VIET NAM</option>
+<option value="VDB">VDB - NGAN HANG PHAT TRIEN VIET NAM</option>
+<option value="VIB">VIB - NGAN HANG TMCP QUOC TE</option>
+<option value="VID">VID - VID PUBLIC BANK</option>
+<option value="VIETCAP">VIETCAP - NGAN HANG TMCP BAN VIET</option>
+<option value="VIETHAIB">VIETHAIB - VINASIAM (LD VIET THAI ) BANK</option>
+<option value="VIETIN">VIETIN - NGAN HANG CONG THUONG VIET NAM</option>
+<option value="VNB">VNB - NGAN HANG TMCP VN THUONG TIN</option>
+<option value="VNCB">VNCB - NGAN HANG TMCP XAY DUNG VN</option>
+<option value="VPB">VPB - NGAN HANG TMCP VIET NAM THINH VUONG</option>
+<option value="VRB">VRB - NH LIEN DOANH VIET NGA</option>
+<option value="WESTB">WESTB - NGAN HANG TMCP PHUONG TAY</option>
+<option value="WRBHCM">WRBHCM - WOORI BANK HCM</option>
+<option value="WRBHN">WRBHN - WOORI BANK HA NOI</option>
+</select>                    </div>
+
+										<div class="form-group">
+												<select name="data[NewShop][against_bank_brand]" data-selected="" required="required" class="chzn-select-deselect aui-select2 full-width-field form-control" placeholder="Chọn chi nhánh ngân hàng" data-message="Vui lòng chọn chi nhánh ngân hàng" autocomplete="off" autocorrect="off" id="NewShopAgainstBankBrand">
+<option value="">Chọn chi nhánh ngân hàng</option>
+</select>                    </div>
+
+																				</form>                    <div class="form-action">
+												<button type="button" class="btn btn-100 form-step-1" data-loading-text="<i class='fa fa-refresh fa-spin'></i>">Đăng KÝ NGAY</button>
+										</div>
+								</div>
+
+								<div class="block-content form-2 step-resiger">
+		<span style="text-align: center; font-size: 15px;">Để hoàn thành việc đăng kí bạn cần xác nhận các thông tin sau</span>
+		<div class="row" style="padding: 5px;">
+				<div class="field-group confirm-information" style="border: 1px solid #ccc; border-radius: 5px;">
+						<div class="accordion">
+								<form action="/khach-hang/confirm-code-email" id="confirmEmailRegister" method="post" accept-charset="utf-8"><div style="display:none;"><input type="hidden" name="_method" value="POST"/></div>                <!-- Xác nhận Email-->
+								<h4 class="accordion-toggle-customer active-title title-toggle-confirm" title-toggle="XÁC NHẬN EMAIL">
+										<span>XÁC NHẬN EMAIL</span>
+										<a href="#" class="edit-email" data-toggle="modal" data-target="#edit-email" style="display: block;">Sửa email</a>
+								</h4>
+								<div class="accordion-content confirm-email" style="display: block;">
+										<div class="title-confirm">
+												<span>Mã xác nhận đã được gửi đến email <b id="js-email"></b></span>
+												<span>Vui lòng kiểm tra email và điền mã xác nhận</span>
+										</div>
+
+										<div class="input-group">
+												<input name="data[#][confirm_email]" required="required" class="form-control" id="ConfirmEmail" placeholder="Nhập mã xác nhận" data-message="Vui lòng nhập mã xác nhận" autocomplete="off" autocorrect="off" style="width: 95%;" type="text"/>                        <span class="input-group-btn code-email">
+														<button class="btn" type="button" data-loading-text="<i class='fa fa-refresh fa-spin'></i>">OK</button>
+												</span>
+
+												<span class="input-group-btn send-code" url-send-code="/khach-hang/resend-confirm-code-email">
+														<button class="btn" type="button" data-loading-text="Đang gửi...">Gửi lại mã</button>
+												</span>
+										</div>
+								</div>
+								</form>                <!-- Xác nhận Số điện thoại -->
+								<form action="/khach-hang/confirm-opt-register" id="confirmOtpRegister" method="post" accept-charset="utf-8"><div style="display:none;"><input type="hidden" name="_method" value="POST"/></div>                <h4 class="accordion-toggle-customer disabel" title-toggle="XÁC NHẬN SỐ ĐIỆN THOẠI">
+										<span>XÁC NHẬN SỐ ĐIỆN THOẠI</span>
+										<a href="#" class="edit-phone" data-toggle="modal" data-target="#edit-phone">Sửa SĐT</a>
+								</h4>
+								<div class="accordion-content confirm-phone">
+										<div class="title-confirm">
+												<span>Mã xác nhận đã được gửi đến số điện thoại <b id="js-phone"></b></span>
+												<span>Vui lòng kiểm tra tin nhắn và mã xác nhận</span>
+										</div>
+
+										<div class="input-group">
+												<input name="data[#][confirm_phone]" required="required" id="ConfirmPhone" class="full-width-field form-control" placeholder="Nhập mã xác nhận" data-message="Vui lòng nhập mã xác nhận" autocomplete="off" autocorrect="off" style="width: 95%" type="number"/>
+												<span class="input-group-btn code-phone">
+														<button class="btn" type="button" data-loading-text="<i class='fa fa-refresh fa-spin'></i>">OK</button>
+												</span>
+
+												<span class="input-group-btn send-phone">
+														<button class="btn" type="button" data-loading-text="Đang gửi..." url-send-otp="/khach-hang/get-otp-register">Gửi lại mã</button>
+												</span>
+										</div>
+								</div>
+								</form>                <!-- Xác nhận địa chỉ-->
+								<form action="/khach-hang/update-pick-adress" id="confirmPickAddress" method="post" accept-charset="utf-8"><div style="display:none;"><input type="hidden" name="_method" value="POST"/></div>                <h4 class="accordion-toggle-customer disabel" title-toggle="XÁC NHẬN ĐỊA CHỈ">
+										<span>XÁC NHẬN ĐỊA CHỈ</span>
+										<a href="#" class="edit-address" data-toggle="modal">Sửa Đ/c</a>
+								</h4>
+								<div class="accordion-content confirm-address">
+												<!-- Chọn Thành phố-->
+												<div class="form-group">
+														<select name="data[PickAddress][confirm_province_id]" class="form-control" id="ConfirmProvinceId" autocomplete="off" autocorrect="off" disabled="disabled">
+<option value="">Chọn thành phố</option>
+<option value="1">Hà Nội</option>
+<option value="126">TP. Hồ Chí Minh</option>
+<option value="129">Đà Nẵng</option>
+<option value="144">Bắc Giang</option>
+<option value="835">Bắc Kạn</option>
+<option value="837">Bắc Ninh</option>
+<option value="842">Cao Bằng</option>
+<option value="845">Điện Biên</option>
+<option value="830">Hà Giang</option>
+<option value="807">Hà Nam</option>
+<option value="848">Hà Tĩnh</option>
+<option value="805">Hải Dương</option>
+<option value="135">Hải Phòng</option>
+<option value="850">Hòa Bình</option>
+<option value="816">Hưng Yên</option>
+<option value="853">Lai Châu</option>
+<option value="134">Lạng Sơn</option>
+<option value="808">Lào Cai</option>
+<option value="811">Nam Định</option>
+<option value="821">Nghệ An</option>
+<option value="856">Ninh Bình</option>
+<option value="858">Phú Thọ</option>
+<option value="819">Quảng Ninh</option>
+<option value="130">Sơn La</option>
+<option value="863">Thái Bình</option>
+<option value="864">Thái Nguyên</option>
+<option value="865">Thanh Hóa</option>
+<option value="137">Tuyên Quang</option>
+<option value="827">Vĩnh Phúc</option>
+<option value="132">Yên Bái</option>
+<option value="826">Bình Định</option>
+<option value="843">Đắk Lắk</option>
+<option value="844">Đắk Nông</option>
+<option value="847">Gia Lai</option>
+<option value="831">Khánh Hòa</option>
+<option value="852">Kon Tum</option>
+<option value="869">Phú Yên</option>
+<option value="818">Quảng Bình</option>
+<option value="859">Quảng Nam</option>
+<option value="860">Quảng Ngãi</option>
+<option value="143">Quảng Trị</option>
+<option value="866">Thừa Thiên Huế</option>
+<option value="833">An Giang</option>
+<option value="834">Bà Rịa - Vũng Tàu</option>
+<option value="836">Bạc Liêu</option>
+<option value="838">Bến Tre</option>
+<option value="839">Bình Dương</option>
+<option value="840">Bình Phước</option>
+<option value="812">Bình Thuận</option>
+<option value="841">Cà Mau</option>
+<option value="806">Cần Thơ</option>
+<option value="823">Đồng Nai</option>
+<option value="846">Đồng Tháp</option>
+<option value="849">Hậu Giang</option>
+<option value="851">Kiên Giang</option>
+<option value="854">Lâm Đồng</option>
+<option value="855">Long An</option>
+<option value="857">Ninh Thuận</option>
+<option value="861">Sóc Trăng</option>
+<option value="862">Tây Ninh</option>
+<option value="824">Tiền Giang</option>
+<option value="867">Trà Vinh</option>
+<option value="868">Vĩnh Long</option>
+</select>                        </div>
+												<!-- Chọn Quận, Huyện-->
+												<div class="form-group">
+														<select name="data[PickAddress][confirm_district_id]" url="/khach-hang/services/list-dia-chi-public" class="form-control" id="ConfirmDistrictId" data-message="Vui lòng chọn quận huyện" autocomplete="off" autocorrect="off" disabled="disabled">
+<option value="">Chọn quận huyện</option>
+</select>                        </div>
+												<!-- Chọn đường phố-->
+												<div class="form-group street">
+														<div class="input select"><select name="data[PickAddress][confirm_street_id]" url="/khach-hang/services/list-duong-pho" option="option" class="form-control" id="ConfirmStreetId" data-message="Vui lòng chọn đường phố" autocomplete="off" autocorrect="off" disabled="disabled">
+<option value="">Chọn đường phố</option>
+</select></div>                        </div>
+												<!-- Chọn Phường/Xã -->
+												<div class="form-group ward">
+														<select name="data[PickAddress][confirm_ward_id]" class="form-control" id="ConfirmWardId" data-message="Vui lòng chọn Phường/Xã" options="options" autocomplete="off" autocorrect="off" disabled="disabled">
+<option value="">Chọn phường xã</option>
+</select>                        </div>
+												<!-- Địa chỉ chi tiết -->
+												<div class="form-group">
+														<input name="data[PickAddress][first_address]" required="required" class="form-control" id="FirstAddress" data-message="Địa chỉ lấy hàng" placeholder="Số nhà, ngõ, ngách, hẻm, tòa nhà..." autocomplete="off" autocorrect="off" maxlength="500" type="text" disabled="disabled"/>                        </div>
+										<div class="title-confirm">
+												<span>Nếu bạn đồng ý lấy hàng tại địa chỉ trên, vui lòng <b>"XÁC NHẬN"</b>. Nếu muốn thay đổi, vui lòng sửa lại thông tin và xác nhận </span>
+										</div>
+										<button type="button" class="btn btn-primary btn-confirm-address" data-loading-text="XÁC NHẬN...">
+												XÁC NHẬN
+										</button>
+								</div>
+								</form>                <!-- Xác nhận Ngân hàng-->
+								<form action="/khach-hang/update-profile" id="confirmBank" method="post" accept-charset="utf-8"><div style="display:none;"><input type="hidden" name="_method" value="POST"/></div>                <h4 class="accordion-toggle-customer disabel bank" title-toggle="XÁC NHẬN NGÂN HÀNG" style="border-bottom: none;padding: 0 5px 0 5px;">
+										<span>XÁC NHẬN NGÂN HÀNG</span>
+										<a href="#" class="edit-bank">Sửa NH</a>
+								</h4>
+								<div class="accordion-content confirm-bank">
+										<!-- Chủ tài khoản NH-->
+										<div class="form-group">
+												<input name="data[Shop][confirm_against_bank_own]" required="required" class="form-control" maxlength="255" placeholder="Chủ tài khoản ngân hàng" data-message="Vui lòng nhập tên chủ tài khoản ngân hàng" autocomplete="off" autocorrect="off" type="text" disabled="disabled" id="ShopConfirmAgainstBankOwn"/>                    </div>
+										<!-- Số tk NH-->
+										<div class="form-group">
+												<input name="data[Shop][confirm_against_bank_account]" required="required" class="form-control" maxlength="255" placeholder="Chủ tài khoản ngân hàng" data-message="Vui lòng nhập tên chủ tài khoản ngân hàng" autocomplete="off" autocorrect="off" type="text" disabled="disabled" id="ShopConfirmAgainstBankAccount"/>                    </div>
+										 <!-- Chọn NH-->
+										<div class="form-group">
+												<select name="data[Shop][confirm_against_bank_name]" required="required" class="form-control" placeholder="Chọn ngân hàng" data-message="Vui lòng chọn ngân hàng" autocomplete="off" autocorrect="off" disabled="disabled" id="ShopConfirmAgainstBankName">
+<option value="">Chọn ngân hàng</option>
+<option value="ACB">ACB - NGAN HANG TMCP A CHAU</option>
+<option value="AGRIBANK">AGRIBANK - NGAN HANG NONG NGHIEP VA PT NN VN</option>
+<option value="ANBINH">ANBINH - NGAN HANG TMCP AN BINH</option>
+<option value="ANZ">ANZ - NH TNHH ANZ VIET NAM</option>
+<option value="BACA">BACA - NGAN HANG TMCP BAC A</option>
+<option value="BAOVIET">BAOVIET - NGAN HANG TMCP BAO VIET</option>
+<option value="BC">BC - BANK OF COMMUNICATIONS</option>
+<option value="BIDV">BIDV - NGAN HANG DAU TU VA PHAT TRIEN VN</option>
+<option value="BIDVC">BIDVC - NH DT VA PT CAMPUCHIA</option>
+<option value="BKB">BKB - BANGKOK  BANK VN</option>
+<option value="BNP">BNP - BNP PARIBAS BANK</option>
+<option value="BOC">BOC - BANK OF CHINA</option>
+<option value="BOT">BOT - BANK OF TOKYO-MITSUBISHI</option>
+<option value="BTMU">BTMU - NH THE BANK OF TOKYO</option>
+<option value="CALB">CALB - CREDIT AGRICOLE CIB</option>
+<option value="CHB">CHB - SHINHAN VINA BANK</option>
+<option value="CMB">CMB - JP MORGAN CHASE BANK HCM</option>
+<option value="CNCB">CNCB - CHINA CONSTRUCTION BANK CORPORATION</option>
+<option value="CTB">CTB - CITI BANK</option>
+<option value="CTCB">CTCB - CHINATRUST COMMERICAL BANK</option>
+<option value="CWB">CWB - COMMONWEALTH BANK OF AUSTRALIA</option>
+<option value="DAIA">DAIA - NGAN HANG TMCP DAI A</option>
+<option value="DBS">DBS - DBS BANK LTD</option>
+<option value="DEB">DEB - DEUSTCHE BANK</option>
+<option value="DONGA">DONGA - NGAN HANG TMCP DONG A</option>
+<option value="EIB">EIB - NGAN HANG TMCP XUAT NHAP KHAU VN</option>
+<option value="FCBHN">FCBHN - FIRST COMMERCIAL BANK</option>
+<option value="FENB">FENB - FAR EAST NATIONAL BANK (FENB)</option>
+<option value="FPC">FPC - TCT TAI CHINH CO PHAN DAU KHI</option>
+<option value="GPBANK">GPBANK - NGAN HANG TMCP DAU KHI TOAN CAU</option>
+<option value="HCB">HCB - HUANAN COMMERCIAL BANK</option>
+<option value="HDB">HDB - NGAN HANG TMCP PHAT TRIEN TPHCM</option>
+<option value="HLB">HLB - HONG LEONG VN</option>
+<option value="HSBC">HSBC - HSBC COR</option>
+<option value="IBK">IBK - NH CONG NGHIEP HAN QUOC</option>
+<option value="ICBC">ICBC - MEGA INTERL COMBANK (MEGA ICBC)</option>
+<option value="ICBCN">ICBCN - INDUST AND COMMERCIAL BANK OF CHINA</option>
+<option value="IDB">IDB - INDOVINA BANK</option>
+<option value="KBNN">KBNN - KHO BAC NHA NUOC</option>
+<option value="KEB">KEB - KOREA EXCHANGE BANK</option>
+<option value="KIENLONG">KIENLONG - NGAN HANG TMCP KIEN LONG</option>
+<option value="LAOVIET">LAOVIET - LD LAO VIET - HA NOI</option>
+<option value="LPB">LPB - NGAN HANG TMCP BUU DIEN LIEN VIET</option>
+<option value="MB">MB - NGAN HANG TMCP QUAN DOI</option>
+<option value="MBB">MBB - MALAYAN BANKING BERHAD (MAY BANK)</option>
+<option value="MHB">MHB - NGAN HANG PHAT TRIEN NHA DBSCL</option>
+<option value="MIZUHO">MIZUHO - MIZUHO BANK HA NOI</option>
+<option value="MKB">MKB - NGAN HANG TMCP PHAT TRIEN ME KONG</option>
+<option value="MSB">MSB - NGAN HANG TMCP HANG HAI</option>
+<option value="MZH">MZH - MIZUHO CORPORATE BANK HCM</option>
+<option value="NAMA">NAMA - NGAN HANG TMCP NAM A</option>
+<option value="NAMVIET">NAMVIET - NGAN HANG TMCP NAM VIET</option>
+<option value="NBP">NBP - NATIXIS BANK</option>
+<option value="NHCSXH">NHCSXH - NGAN HANG CHINH SACH XA HOI VN</option>
+<option value="OCB">OCB - NGAN HANG TMCP PHUONG DONG</option>
+<option value="OJB">OJB - NGAN HANG TMCP DAI DUONG</option>
+<option value="OVERCB">OVERCB - OVERSEA CHINESE BANKING CORP (OCBC)</option>
+<option value="PGB">PGB - NGAN HANG TMCP XANG DAU PETROLIMEX</option>
+<option value="PNB">PNB - NGAN HANG TMCP PHUONG NAM</option>
+<option value="QTDND">QTDND - NGAN HANG HOP TAC</option>
+<option value="SBV">SBV - NGAN HANG NHA NUOC VIET NAM</option>
+<option value="SCSB">SCSB - SHANGHAI COMMERCIAL SAVING BANK</option>
+<option value="SEABANK">SEABANK - NGAN HANG TMCP DONG NAM A</option>
+<option value="SFC">SFC - CONG TY TCHINH CNGHIEP TAU THUY</option>
+<option value="SGB">SGB - NGAN HANG TMCP SAI GON</option>
+<option value="SGCT">SGCT - NGAN HANG TMCP SAI GON CONG THUONG</option>
+<option value="SHB">SHB - NGAN HANG TMCP SAI GON HA NOI</option>
+<option value="SHINHAN">SHINHAN - SHINHAN BANK HCM</option>
+<option value="STB">STB - NGAN HANG TMCP SAI GON THUONG TIN</option>
+<option value="STC">STC - STANDARD CHARTERED BANK</option>
+<option value="SUMI">SUMI - SUMITOMO MITSUI BANK</option>
+<option value="TCB">TCB - NGAN HANG TMCP KY THUONG</option>
+<option value="TFB">TFB - TAIPEI FUBON COMMERCIAL BANK</option>
+<option value="TPB">TPB - NGAN HANG TMCP TIEN PHONG</option>
+<option value="UOB">UOB - UNITED OVERSEAS BANK (UOB)</option>
+<option value="VAB">VAB - NGAN HANG TMCP VIET A</option>
+<option value="VCB">VCB - NGAN HANG NGOAI THUONG VIET NAM</option>
+<option value="VDB">VDB - NGAN HANG PHAT TRIEN VIET NAM</option>
+<option value="VIB">VIB - NGAN HANG TMCP QUOC TE</option>
+<option value="VID">VID - VID PUBLIC BANK</option>
+<option value="VIETCAP">VIETCAP - NGAN HANG TMCP BAN VIET</option>
+<option value="VIETHAIB">VIETHAIB - VINASIAM (LD VIET THAI ) BANK</option>
+<option value="VIETIN">VIETIN - NGAN HANG CONG THUONG VIET NAM</option>
+<option value="VNB">VNB - NGAN HANG TMCP VN THUONG TIN</option>
+<option value="VNCB">VNCB - NGAN HANG TMCP XAY DUNG VN</option>
+<option value="VPB">VPB - NGAN HANG TMCP VIET NAM THINH VUONG</option>
+<option value="VRB">VRB - NH LIEN DOANH VIET NGA</option>
+<option value="WESTB">WESTB - NGAN HANG TMCP PHUONG TAY</option>
+<option value="WRBHCM">WRBHCM - WOORI BANK HCM</option>
+<option value="WRBHN">WRBHN - WOORI BANK HA NOI</option>
+</select>                    </div>
+										<!-- Chọn chi nhánh NH -->
+										<div class="form-group">
+												<select name="data[Shop][confirm_against_bank_brand]" required="required" class="form-control" placeholder="Chọn chi nhánh ngân hàng" data-message="Vui lòng chọn chi nhánh ngân hàng" autocomplete="off" autocorrect="off" disabled="disabled" id="ShopConfirmAgainstBankBrand">
+<option value="">Chọn chi nhánh ngân hàng</option>
+</select>                    </div>
+
+										<div class="title-confirm">
+												<span>
+														Tiền đối soát sẽ được GHTK chuyển vào tài khoản bên trên. Vui lòng kiểm tra lại thông tin, nếu dùng vui lòng <b>"XÁC NHẬN"</b> để hoàn thành hoặc <b>"SỬA NH"</b>
+														để cập nhật thông tin ngân hàng
+												</span>
+										</div>
+
+										<button type="button" class="btn btn-primary btn-confirm-bank">
+												XÁC NHẬN
+										</button>
+								</div>
+								</form>            </div>
+				</div>
+				<button type="button" class="btn next-form-02" disabled style="height: 40px;">TIẾP TỤC</button>
+		</div>
+</div>
+
+<!-- Danh mục sản phẩm -->
+<div class="block-content form-3 step-resiger" style="display: none;">
+		<div class="row" style="padding: 5px;">
+				<div class="form-input-categories">
+						<form action="/khach-hang/update-categories" id="updateCategories" method="post" accept-charset="utf-8"><div style="display:none;"><input type="hidden" name="_method" value="POST"/></div>            </form>        </div>
+				<div class="categories_product">
+						<h4 class="title-categories-product" title-toggle="DANH MỤC SẢN PHẨM">
+								<span><b>DANH MỤC SẢN PHẨM</b></span>
+								<a href="#" class="edit-categories">Sửa</a>
+						</h4>
+						<div class="body-categories-product">
+								<div class="field-group categories">
+										<img src="/img/khach-hang/uncheck2x.png" width="15" height="15" class="un-check" alt=""/>                    <img src="/img/khach-hang/checked.png" width="15" height="15" class="check" alt=""/>                    <label attr='fashion'>Thời trang & Mỹ Phẩm</label>
+								</div>
+
+								<div class="field-group categories">
+										<img src="/img/khach-hang/uncheck2x.png" width="15" height="15" class="un-check" alt=""/>                    <img src="/img/khach-hang/checked.png" width="15" height="15" class="check" alt=""/>                    <label attr='family'>Gia đình & Trẻ em</label>
+								</div>
+
+								<div class="field-group categories">
+										<img src="/img/khach-hang/uncheck2x.png" width="15" height="15" class="un-check" alt=""/>                    <img src="/img/khach-hang/checked.png" width="15" height="15" class="check" alt=""/>                    <label attr='stationery'>Sách & Văn phòng phẩm</label>
+								</div>
+
+								<div class="field-group categories">
+										<img src="/img/khach-hang/uncheck2x.png" width="15" height="15" class="un-check" alt=""/>                    <img src="/img/khach-hang/checked.png" width="15" height="15" class="check" alt=""/>                    <label attr='technology'>Máy tính & Công nghệ</label>
+								</div>
+
+								<div class="field-group categories">
+										<img src="/img/khach-hang/uncheck2x.png" width="15" height="15" class="un-check" alt=""/>                    <img src="/img/khach-hang/checked.png" width="15" height="15" class="check" alt=""/>                    <label attr='food_others'>Thực phẩm & Khác</label>
+								</div>
+
+								<div class="field-group" style="padding: 5px 5px 0 5px;">
+										<button class="btn btn-confirm-categories" type="button" disabled>XÁC NHẬN</button>
 								</div>
 						</div>
 				</div>
 		</div>
-		<div class="footer-copyright d-flex">
-				<p class="copyright">
-						Elsa Speak 2018 All rights reserved
+</div>
+
+<div class="block-content form-4 step-resiger" style="display: none;">
+		<div class="note-product">
+				<!-- Hàng hóa không hỗ trợ-->
+				<p>PHẢI ĐỌC: Một số lưu ý với mặt hàng <span class="title-categories"></span></p>
+				<h4 class="note-title note-title-active slide-active">
+						<img src="/img/khach-hang/cancel-icon-128.png" width="20" height="20" alt=""/>            HÀNG HÓA KHÔNG HỖ TRỢ
+						<img src="/img/khach-hang/success-green-icon.png" width="20" height="20" class="img-success" alt=""/>        </h4>
+				<div class="note-title-toogle" style="display: block;">
+						<p>
+								GHTK không hỗ trợ giao nhận các mặt hàng cấm theo quy định của nhà nước (ma túy, vũ khí, văn hóa phẩm đồ trụy...) và một số mặt hàng đặc thù
+								(thực phẩm tươi sống, cần bảo quản đặc biệt, hạn dùng ngắn, hàng giá trị cao, tiền và giấy tờ không thể cấp lại...). GHTK không chịu trách nhiệm nếu shop cố
+								ý gửi những mặt hàng này.
+						</p>
+						<a href="https://giaohangtietkiem.vn/mobile-v1/" target="_blank">Xem đầy đủ danh mục hàng hóa không hỗ trợ</a>
+						<button type="button" class="btn support_by_commodity">OK, TÔI ĐÃ HIỂU</button>
+				</div>
+				<!-- Lưu ý hàng hóa cấm bay -->
+				<h4 class="note-title note-before">
+						<img src="/img/khach-hang/plane.png" width="20" height="20" alt=""/>            LƯU Ý HÀNG HÓA CẤM BAY
+						<img src="/img/khach-hang/success-green-icon.png" width="20" height="20" class="img-success" alt=""/>        </h4>
+				<div class="note-title-toogle">
+						<p>
+								Theo quy định hàng không, một số hàng hóa dạng lỏng, nén khí, dễ cháy nổ, có nguy cơ phóng xạ,... thuộc hàng cấm bay. Với hàng hóa cấm bay GHTK giao đường bộ,
+								lâu hơn 3-4 ngày
+						</p>
+
+						<p class="fashion">
+								<i>
+										Lưu ý một số mặt hàng nghành hàng <b>Thời trang và Mỹ phẩm</b> như các sản phẩm <b>dạng xịt, dạng lỏng</b>
+										(Gel, Nước hoa, Xịt khoáng, Tinh dầu tràm...) sẽ bị cấm bay
+								</i>
+						</p>
+
+						<p class="family">
+								<i>
+										Lưu ý một số mặt hàng nghành <b>Gia đình và Trẻ em</b> bị cấm bay như hàng dạng bột, sữa bột, chất lỏng tẩy rửa...
+								</i>
+						</p>
+
+						<p class="technology">
+								<i>
+										Lưu ý một số mặt hàng như pin, sạc dự phòng, chất có nguy cơ phóng xạ, có tính độc, ăn mòn (ắc quy), từ tính (loa đài),
+										hàng điện tử giá trị cao (laptop, máy tính...) sẽ bị cấm bay
+								</i>
+						</p>
+
+						<p class="stationery">
+								<i>
+										Lưu ý một số mặt hàng nghành <b>Sách và Văn phòng phẩm</b> như bột hóa chất dễ cháy, mực in... sẽ bị cấm bay
+								</i>
+						</p>
+
+						<p class="food_others">
+								<i>
+										Lưu ý một số hàng hóa <b>Thực phẩm</b> cấm bay như thực phẩm dạng bột, sữa bột...
+								</i>
+						</p>
+
+						<a href="https://giaohangtietkiem.vn/mobile-v2/" target="_blank">Xem đầy đủ danh mục hàng cấm bay</a>
+						<button type="button" class="btn attachments_banned">OK, TÔI ĐÃ HIỂU</button>
+				</div>
+				<!-- Lưu ý đóng gói -->
+				<h4 class="note-title note-before">
+						<img src="/img/khach-hang/box.png" width="20" height="20" alt=""/>            LƯU Ý ĐÓNG GÓI
+						<img src="/img/khach-hang/success-green-icon.png" width="20" height="20" class="img-success" alt=""/>        </h4>
+				<div class="note-title-toogle">
+						<p>
+								Hàng hóa cần đóng gói hợp lí, GHTK không chịu trách nhiệm với hàng vỡ hỏng do lỗi đóng gói.
+						</p>
+
+						<p class="family">
+								<i>
+										Với các mặt hàng <b>Gia đình và Trẻ em</b> cần lưu ý đóng gói Đồ thủy tinh, gốm sứ, hàng gia dụng dễ vỡ: Sử dụng giấy bọt khí bọc kín mọi góc cạnh của sản
+										phẩm, trước khi đóng gói vào thùng carton với các vật liệu chèn (như xốp hoặc mụt, hạt xốp, tấm bọt khí...)
+								</i>
+						</p>
+
+						<p class="fashion">
+								<i>
+										Đối với hàng <b>Thời trang và Mỹ phẩm</b> dạng chai lọ cần được bịt kín, dùng băng dính quấn quanh miệng chai, đóng gói với giấy bọt khí và thùng cứng
+										(gỗ, thiếc) có chèn vật liệu hút chất lỏng. Lưu ý chèn lót với hàng mỹ phẩm dễ vỡ.
+								</i>
+						</p>
+
+						<p class="technology">
+								<i>
+										Các mặt hàng <b>Máy tính và Công nghệ</b> dễ bị hư hại trong môi trường độ ẩm cao, va chạm trong quá trình bốc dỡ, Vì thế shop cần:
+										<br /> - Đóng gói kín hàng hóa bằng đệm là miếng bọt PE, PU hoặc giấy bọt khí bọc, dùng băng dính cố định chặt các góc.
+										<br /> - Dùng thùng carton bọc phía ngoài, chèn lót để không có khoảng trống
+								</i>
+						</p>
+
+						<p class="stationery">
+								<i>
+										Với hàng hóa dạng mảnh như tranh vẽ, bản đồ..., dễ rách nát cần được cuộn tròn, cho vào ống nhựa hay các ống bằng bìa carton cứng, bịt kín 2 đầu ống. Sách báo, tạp chí,
+									 catalog, tài liệu... cần đóng gói kín, nên đóng trong hộp carton tránh bị bẩn, rách, cong, ẩm mốc... trong quá trình vận chuyển.
+								</i>
+						</p>
+
+						<p class="food_others">
+								<i>
+									 Các mặt hàng <b>Thực phẩm</b> cần được đóng gói nhiều lớp, kín, chống ẩm và lót xốp chống va đập, hút chân không để không ảnh hưởng chất lượng thực phẩm sau quá trình vận chuyển
+								</i>
+						</p>
+						<a href="https://giaohangtietkiem.vn/mobile-v3/" target="_blank">Xem thêm tiêu chuẩn đóng gói hàng hóa</a>
+						<button type="button" class="btn packaging_notice">OK, TÔI ĐÃ HIỂU</button>
+				</div>
+				<!-- GIẤY TỜ PHÁP LÝ -->
+				<h4 class="note-title note-before">
+						<img src="/img/khach-hang/shopping-list.png" width="20" height="20" alt=""/>            GIẤY TỜ PHÁP LÝ
+						<img src="/img/khach-hang/weight.png" width="20" height="20" class="img-success" alt=""/>        </h4>
+				<div class="note-title-toogle">
+						<p>
+								Hàng hóa cần có giấy tờ chứng minh nguồn gốc, xuất xứ hoặc hóa đơn GTGT đi kèm. GHTK không chịu trách nhiệm trong trường hợp hàng hóa bị Quản lý thị trường và các
+								cơ quan chức năng thư giữ theo quy định pháp luật
+						</p>
+						<button type="button" class="btn legal_documents">OK, TÔI ĐÃ HIỂU</button>
+				</div>
+				<!-- KHỐI LƯỢNG QUY ĐỔI -->
+				<h4 class="note-title note-before">
+						 <img src="/img/khach-hang/weight.png" width="20" height="20" alt=""/>            KHỐI LƯỢNG QUY ĐỔI
+						 <img src="/img/khach-hang/success-green-icon.png" width="20" height="20" class="img-success" alt=""/>        </h4>
+				<div class="note-title-toogle">
+						<p>
+								- GHTK chỉ nhận hàng hóa có kích thước < 80cm, khối lượng < 20kg <br />
+								- Hàng cồng kềnh được tính phí theo <b>khối lượng quy đổi(kg) = dài(cm) <small>x</small> rộng(cm) <small>x</small> cao(cm)/60000</b>
+						</p>
+						<button type="button" class="btn conversion_volume">OK, TÔI ĐÃ HIỂU</button>
+				</div>
+		</div>
+		<div class="form-group categories-check" style="margin-top: 15px;">
+				<img src="/img/khach-hang/uncheck2x.png" width="15" height="15" class="dk-un-check flag" alt=""/>        <img src="/img/khach-hang/checked.png" width="15" height="15" class="dk-check" alt=""/>        <span>Tôi đã đọc và đồng ý với <a href="http://admin.giaohangtietkiem.vn/files/templates/Bieuphi_Giaohangtietkiem.pdf" target="_blank" style="color: blue;">Điều khoản và quy định</a> của GHTK
+				</span>
+		</div>
+		<button class="btn next-form-04" type="button" disabled>TIẾP TỤC</button>
+</div>
+
+<div class="block-content form-5 step-resiger" style="display: none;">
+		<div class="row" style="padding: 5px;">
+				<div class="col-md-12" style="padding: 0;">
+						<h4 class="title-package active-package active-slide" style="border-top: none;">
+								1. ĐĂNG ĐƠN
+								<img src="/img/khach-hang/success-green-icon.png" width="20" height="20" class="img-success" alt=""/>            </h4>
+						<div class="accordion-content-package" style="display: block;">
+								<p>
+										Đăng đơn bằng <b>App điện thoại</b> (khuyên dùng), <b>Website</b> hoặc
+										kết nối <b>API</b> đồng bộ đơn hàng. <br />
+										✓ Đăng đơn - Tracking - Xử lý đơn hàng chỉ một chạm <br />
+										✓ Có thể đăng nhiều đơn hàng bằng Excel trên Web
+								</p>
+								<button class="btn btn-01" type="button">OK, TÔI ĐÃ HIỂU</button>
+						</div>
+
+						<h4 class="accordion-toggle-package title-package">
+								2. LẤY HÀNG
+								<img src="/img/khach-hang/success-green-icon.png" width="20" height="20" class="img-success" alt=""/>            </h4>
+						<div class="accordion-content-package">
+								<p><b>Sau khi đăng đơn, shop chuẩn bị :</b></p>
+
+								<p>
+										B1: Đóng gói hàng hóa <br />
+										(Xem thêm <a href="https://giaohangtietkiem.vn/mobile-v3/" target="_blank" style="text-decoration: underline;"><b>Tiêu chuẩn đóng gói hàng hóa</b></a>) <br />
+										B2: In <b>Phiếu gửi hàng</b> trên app/web và dán lên kiện hàng (<b>viết mã đơn</b> lên kiện hàng nếu shop không có máy in) <br />
+										B3: Chụp ảnh ĐH lên app. <br />
+										<div style="margin-left: 30%;width: 40%;text-align: center;">
+												<span><i>Ảnh minh họa</i></span>
+												<img src="/img/khach-hang/5ad721ab-cd90-456a-ae0c-5b360a0a0269.jpg" class="img-responsive" alt=""/>                    </div>
+								</p>
+								<p>
+										<b>Nhân viên GHTK đến shop</b> (gọi điện trước 15-30p) <br />
+										B1: Dán phiếu gửi hàng và chụp ảnh bổ sung (nếu cần) <br />
+										B2: Thu phí ship trả trước (nếu có) <br />
+										B3: Cập nhật lấy hàng trên App/web <br />
+										B4: Gửi SMS và thông báo xác nhận lấy hàng qua App
+								</p>
+								<p>
+										<b>Khung giờ lấy hàng</b>
+										<table style="width: 90%;margin-left: 25px;" class="table-time-pick">
+												<tr>
+														<th>Thời gian tạo đơn</th>
+														<th>Thời gian lấy hàng</th>
+												</tr>
+												<tr>
+														<td>Trước 10h30</td>
+														<td>8h30 - 12h30</td>
+												</tr>
+												<tr>
+														<td>10h30 - 16h</td>
+														<td>14h - 18h</td>
+												</tr>
+												<tr>
+														<td>Sau 16h</td>
+														<td>8h30 - 12h ngày kế</td>
+												</tr>
+										</table>
+								</p>
+								<p>
+										<table style="width: 90%;margin-left: 25px;">
+												<tr>
+														<td>
+																 <img src="/img/khach-hang/ic_green_information.png" width="20" height="20" alt=""/>                            </td>
+														<td style="width: 95%">Shop tại HN, TP HCM đăng đơn sau 16h có thể chọn lấy hàng ca tối để được lấy ngay trong ngày.</td>
+												</tr>
+												<tr>
+														<td>
+																<img src="/img/khach-hang/ic_red_quiz.png" width="20" height="20" alt=""/>                            </td>
+														<td style="width: 95%">
+																Shop cần Giục lấy hàng? Sửa địa điểm lấy hàng? <b>GỬI YÊU CẦU</b> trên App/Website (24/7) với đúng lý do để được hỗ trợ nhanh nhất. <br />
+																Shop muốn chủ động lấy hàng? Mang hàng tới điểm gửi hàng GHTK ngay.
+														</td>
+												</tr>
+										</table>
+								</p>
+
+								<button class="btn btn-02" type="button">OK, TÔI ĐÃ HIỂU</button>
+						</div>
+
+						<h4 class="accordion-toggle-package title-package">
+								3. GIAO HÀNG
+								<img src="/img/khach-hang/success-green-icon.png" width="20" height="20" class="img-success" alt=""/>            </h4>
+						<div class="accordion-content-package">
+								<p><b>GHTK cập nhật trạng thái ĐH sau khi giao:</b></p>
+								<p>
+										<table style="width: 90%;margin-left: 25px;">
+												<tr>
+														<td>
+																<img src="/img/khach-hang/ic_green_tick.png" width="20" height="20" alt=""/>                            </td>
+														<td style="width: 95%"><b>Đã giao hàng:</b> giao hàng thành công </td>
+												</tr>
+												<tr>
+														<td>
+																<img src="/img/khach-hang/ic_yellow_warning.png" width="20" height="20" alt=""/>                            </td>
+														<td style="width: 95%">
+																<b>Delay giao hàng:</b> chưa giao được hàng, GHTK giao lại vào ca sau (tối đa 3 lần) <br />
+																Một số lý do delay thường gặp: <br />
+																- Khách bận, hẹn giao lại <br />
+																- Sai địa chỉ giao, SĐT khách (shop cần chú ý sửa lại thông tin) <br />
+														</td>
+												</tr>
+												<tr>
+														<td>
+																<img src="/img/khach-hang/ic_red_close_no_border.png" width="20" height="20" alt=""/>                            </td>
+														<td style="width: 95%"><b>Không giao được hàng:</b> delay giao quá 3 lần; khách/shop hủy đơn. GHTK sẽ trả lại hàng cho Shop. </td>
+												</tr>
+												<tr>
+														<td>
+																<img src="/img/khach-hang/ic_red_quiz.png" width="20" height="20" alt=""/>                            </td>
+														<td style="width: 95%">Shop cần Giục giao hàng? Sửa thông tin người nhận hoặc địa chỉ giao? Hủy đơn hàng? <b>GỬI YÊU CẦU</b> trên App/Website để được hỗ trợ nhanh nhất.</td>
+												</tr>
+										</table>
+								</p>
+								<button class="btn btn-03" type="button">OK, TÔI ĐÃ HIỂU</button>
+						</div>
+
+						<h4 class="accordion-toggle-package title-package">
+								4. ĐỐI SOÁT
+								<img src="/img/khach-hang/success-green-icon.png" width="20" height="20" class="img-success" alt=""/>            </h4>
+						<div class="accordion-content-package">
+								<p>
+										Đối soát là quá trình GHTK chuyển khoản tiền thu hộ và phí dịch vụ của các đơn hàng đã hoàn thành
+										trước lịch đối soát. Đến lịch đối soát, GHTK gửi <b>Email đối soát</b> ->  Chuyển tiền vào tài khoản shop (trong vòng 24h) <br />
+								</p>
+								<p style="text-align: center;border-radius: 5px;border: 1px solid #ccc;width: 80%;margin-left: 50px;">
+										<b>Tiền đối soát = Tiền thu hộ - Phí dịch vụ - Phí bảo hiểm</b>
+								</p>
+								<p>
+										<table style="width:90%; margin-left: 25px;">
+												<tr>
+														<td>
+																 <img src="/img/khach-hang/ic_green_information.png" width="20" height="20" alt=""/>                            </td>
+														<td style="width: 95%">Khuyên dùng VIB hoặc Vietcombank để nhận tiền nhanh hơn. </td>
+												</tr>
+												<tr>
+														<td>
+																<img src="/img/khach-hang/ic_red_quiz.png" width="20" height="20" alt=""/>                            </td>
+														<td style="width: 95%">Shop không được tiền chuyển khoản? Tiền đối soát sai... <b>GỬI YÊU CẦU</b> (24/7) để được hỗ trợ.</td>
+												</tr>
+										</table>
+								</p>
+								<button class="btn btn-04" type="button">OK, TÔI ĐÃ HIỂU</button>
+						</div>
+
+						<h4 class="accordion-toggle-package title-package" style="border-bottom: none;padding: 10px 10px 0 10px;">
+								5. TRẢ HÀNG
+								<img src="/img/khach-hang/success-green-icon.png" width="20" height="20" class="img-success" alt=""/>            </h4>
+						<div class="accordion-content-package">
+								<p>
+										Với các đơn không giao được, GHTK lưu kho theo thời hạn shop chọn. <br />
+										- Trong thời hạn lưu kho: GHTK sẽ giao lại nếu có yêu cầu từ shop. <br />
+										- Hết thời hạn lưu kho: GHTK trả hàng lại shop, Shop ký xác nhận và cập nhật trạng thái <b>"Đã trả hàng"</b> trên App/Web.<br />
+										<table style="width:90%; margin-left: 25px;">
+												<tr>
+														<td>
+																<img src="/img/khach-hang/ic_red_quiz.png" width="20" height="20" alt=""/>                            </td>
+														<td style="width: 95%">Shop chưa nhận được trả hàng? Trả sai hàng? <b>GỬI YÊU CẦU để được hỗ trợ xử lý nhanh chóng.</b></td>
+												</tr>
+										</table>
+								</p>
+								<button class="btn btn-05" type="button">OK, TÔI ĐÃ HIỂU</button>
+						</div>
+				</div>
+		</div>
+		<button class="btn next-form-05" disabled style="height: 40px;">TIẾP TỤC</button>
+</div>
+
+<div class="block-content form-6 step-resiger" style="display: none;" url="/khach-hang/status">
+		<form action="/khach-hang/dang_nhap" add-pk="/khach-hang/don-hang/them-don-hang" confirm="/khach-hang/thong-tin-ca-nhan" id="login" method="post" accept-charset="utf-8"><div style="display:none;"><input type="hidden" name="_method" value="POST"/></div>    <div class="col-md-12 col-sm-12 text-form">
+				<b>BẠN ĐÃ ĐƯỢC CẤP TÀI KHOẢN TRÊN HỆ THỐNG</b> <a href="https://khachhang.giaohangtietkiem.vn" target="_blank" style="color : #5488c7;text-decoration: underline;">https://khachhang.giaohangtietkiem.vn</a>
+				<br />
+				Email đăng nhập: <span class="email-form-resiger"></span>
+				<br />
+				Mật khẩu: <span class="pw-resiger"></span>
+		</div>
+		<!-- Lưu ý về hàng hóa -->
+		<div class="col-md-12 col-sm-12 text-form">
+				<b><img src="/img/khach-hang/ic_yellow_warning.png" width="20" height="20" alt=""/> LƯU Ý VỀ HÀNG HÓA</b>
+				<p>
+						-   GHTK không hỗ trợ giao thực phẩm tươi sống, mặt hàng cấm (ma túy, vũ khí..), hàng cần bảo quản đặc biệt, hạn dùng ngắn, tiền và giấy tờ không thể cấp lại <br />
+						(GHTK không chịu trách nhiệm nếu shop cố ý gửi các mặt hàng này) <br />
+						-   Hàng hóa thuộc hàng cấm bay như hàng dạng lỏng(nước hoa, tinh dầu), nén khí, dễ cháy nổ(pin, điện thoại), có nguy cơ phóng xạ GHTK sẽ chuyển đường bộ lâu hơn 3-4 ngày<br />
+						-   Shop vui long đóng gói hàng hóa theo đúng tiêu chuẩn để bảo vệ hàng của mình. <br />
+						(GHTK không chịu trách nhiệm với hàng vỡ hỏng do lỗi đóng gói) <br />
+						Xem thêm <a href="https://admin.giaohangtietkiem.vn/files/templates/Bieuphi_Giaohangtietkiem.pdf" target="_blank" style="color: #5488c7; text-decoration: underline;">Điều khoản và Quy định</a>
 				</p>
-				<ul class="footer-social list-unstyled d-flex mb-0">
-						<li>
-								<a href="https://www.facebook.com/elsaspeak" target="_blank" rel="noopener">
-										<i class="elsa-icon icon-facebook"></i>
-								</a>
-						</li>
-						<li>
-								<a href="https://twitter.com/elsa_speak" target="_blank" rel="noopener">
-										<i class="elsa-icon icon-twitter"></i>
-								</a>
-						</li>
-						<li>
-								<a href="https://www.instagram.com/elsa_speak" target="_blank" rel="noopener">
-										<i class="elsa-icon icon-instagram"></i>
-								</a>
-						</li>
-				</ul>
+		</div>
+		<!-- Giới thiệu về quy trình làm việc của GHTK -->
+		<div class="col-md-12 col-sm-12 text-form">
+				<b>GIỚI THIỆU VỀ QUY TRÌNH LÀM VIỆC CỦA GIAOHANGTIETKIEM</b>
+				<p>
+						<b>1. LẤY HÀNG:</b> Shop đăng đơn - đóng gói hàng hóa - Viết mã đơn lên kiện hàng - Chụp ảnh ĐH trên app <br />
+									Nhân viên GHTK đến shop lấy hàng 2 lần/ngày - Dán phiếu gửi hàng - Chụp ảnh, thu phí ship trả trước (nếu có) - Gửi SMS thông báo <br /> <br />
+
+						<b>2. GIAO HÀNG:</b> GHTK cập nhật trạng thái ĐH sau khi giao: Giao hàng thành công / Delay giao hàng (kèm lý do) / Không giao được hàng(kèm lý do) <br /> <br />
+
+						<b>3. ĐỐI SOÁT:</b> Vào thứ 2/4/6 hàng tuần (Shop có thể đổi lịch tùy ý) .Tiền đối soát CoD = Tiền thu hộ - Phí dịch vụ - Phí bảo hiểm(nếu có) <br />
+								 (Lưu ý: SHOP nhận được tiền nhanh hơn nếu dùng VCB, VIB) <br /> <br />
+
+						<b>4. TRẢ HÀNG:</b> Với các đơn không giao được, GHTK lưu kho theo thời hạn shop chọn <br />
+								-Trong thời gian lưu kho: GHTK sẽ giao lại nếu có yêu cầu từ shop <br />
+								-Hết thời hạn lưu kho: GHTK trả hàng tại shop, Shop ký xác nhận <br />
+				</p>
+		</div>
+
+		<div class="col-md-12 col-sm-12">
+				<button class="btn start-using" type="button" data-loading-text="<i class='fa fa-refresh fa-spin'></i>">TÔI ĐÃ SẴN SÀNG, BẮT ĐẦU SỬ DỤNG NGAY</button>
+				<button class="btn need_more_advice" type="button" data-loading-text="<i class='fa fa-refresh fa-spin'></i>">TÔI CẦN GHTK LIÊN HỆ LẠI ĐỂ TƯ VẤN THÊM</button>
+		</div>
+		</form></div>
+						</div>
+				</div>
+				<!-- END: Side bar -->
+		</div>
+</div>
+<!-- Modal sửa lại Email -->
+<div id="edit-email" class="modal fade in" role="dialog" aria-hidden="false">
+		<div class="modal-header">
+				<i class="fa fa-times close" data-dismiss="modal" aria-label="Close"></i>
+				<h5 class="modal-title" id="title-modal-edemail">SỬA ĐỊA CHỈ EMAIL</h5>
+		</div>
+		<div class="modal-body">
+				<form action="/khach-hang/update-profile" id="ShopEditEmail" method="post" accept-charset="utf-8"><div style="display:none;"><input type="hidden" name="_method" value="POST"/></div>            <p>Nhập địa chỉ email mới và bấm xác nhận</p>
+						<input name="data[Shop][change_email]" required="required" class="form-control" id="ChangeEmail" placeholder="Nhập địa chỉ email" autocomplete="off" autocorrect="off" type="email"/>        </form>    </div>
+		<div class="modal-footer">
+				<button type="button" class="btn btn-secondary pop-up-email" data-dismiss="modal" disabled data-loading-text="Đang gửi..."
+								url="/khach-hang/update-profile">XÁC NHẬN</button>
+		</div>
+</div>
+<!-- Modal sửa lại Phone -->
+<div id="edit-phone" class="modal fade in" role="dialog" aria-hidden="false">
+		<div class="modal-header">
+				<i class="fa fa-times close" data-dismiss="modal" aria-label="Close"></i>
+				<h5 class="modal-title" id="title-modal-edemail">SỬA SỐ ĐIỆN THOẠI</h5>
+		</div>
+		<div class="modal-body">
+				<form action="/khach-hang/update-profile" id="ShopEditPhone" method="post" accept-charset="utf-8"><div style="display:none;"><input type="hidden" name="_method" value="POST"/></div>        <p>Nhập số điện thoại mới và bấm xác nhận</p>
+				<input name="data[Shop][change_tel]" required="required" class="form-control" id="ChangePhone" placeholder="Nhập số điện thoại" autocomplete="off" autocorrect="off" type="text"/>        </form>    </div>
+		<div class="modal-footer">
+				<button type="button" class="btn btn-secondary pop-up-phone" data-dismiss="modal" disabled data-loading-text="Đang gửi..."
+								url="/khach-hang/update-profile">XÁC NHẬN</button>
+		</div>
+</div>
+<!-- ===== Send feedback modal when customer not login ==== -->
+<div id="login-send-feedback-modal" class="modal fade in" role="dialog" aria-labelledby="sendFeedbackModal" aria-hidden="false" style="display: none;">
+		<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+				<h3 id="sendFeedbackModal">Gửi yêu cầu của bạn</h3>
+		</div>
+		<div class="modal-body">
+				<!-- show result message -->
+				<div id="feedback-message-modal"></div>
+
+				<form action="" class="form-inline" id="ShopCustomerFeedbackForm" enctype="multipart/form-data" method="post" accept-charset="utf-8">
+						<input type="hidden" id="is_mobile" name="is_mobile" value="false">
+						<div class="control-group">
+								<label class="control-label">Bạn muốn yêu cầu về vấn đề gì?</label>
+								<div class="controls">
+										<select name="feedback_type_id" style="width: 98%" id="feedback_type_id">
+												<option value="0" selected="selected">(Hãy chọn lý do)</option>
+												<option value="-1">Tư vấn dịch vụ</option>
+												<option value="1">Lấy hàng</option>
+												<option value="2">Giao hàng</option>
+												<option value="8">Trả hàng</option>
+												<option value="-2">Khác</option>
+										</select>
+								</div>
+								<div class="clear"></div>
+
+								<!-- Đơn hàng -->
+								<div class="feedback">
+										<label class="control-label">Đơn hàng</label>
+										<div class="controls">
+												<input type="text" class="form-control" name="package_alias" id="package_alias" style="width: 98%;padding-left: 4px;" placeholder="Vui lòng nhập chính xác mã đơn hàng" required=required>
+										</div>
+										<div class="clear"></div>
+
+										<label class="control-label">Bạn hãy vui lòng điền nội dung phản hồi của bạn<span class="red">*</span></label>
+										<div class="controls">
+												<textarea name="feedback_content" class="feedback_content" style="width: 98%" rows="3" placeholder="Bất kỳ thắc mắc hay yêu cầu đơn hàng như: sửa thông tin đơn hàng, sửa thông tin người nhận hàng, báo lỗi, hủy đơn... Chỉ cần bạn GỬI YÊU CẦU là GHTK sẽ xử lý nhanh nhất giúp bạn!" required></textarea>
+										</div>
+								</div>
+
+								<!-- Tư vấn, khác -->
+								<div class="consult">
+										<div class="station">
+												<label class="control-label">Bạn hãy chọn địa điểm<span class="red">*</span></label>
+												<div class="station-select">
+														<input type="radio" name="station" id="hn" value="1">
+														<label for="hn">Hà Nội</label>
+														<input type="radio" name="station" id="hcm"  value="2">
+														<label for="hcm">Hồ Chí Minh</label>
+												</div>
+										</div>
+
+										<label class="control-label">Bạn hãy vui lòng điền nội dung cần tư vấn<span class="red">*</span></label>
+										<div class="controls">
+												<textarea name="consult_content" class="consult_content" style="width: 98%;" rows="3" placeholder="Bạn hãy để lại thông tin địa chỉ, số điện thoại hoặc email. Giaohangtietkiem sẽ liên hệ với bạn sớm. Xin cảm ơn." required></textarea>
+										</div>
+								</div>
+				</form>
+		</div>
+		<div class="modal-footer">
+				<button class="btn" data-dismiss="modal" aria-hidden="true">Đóng</button>
+				<button id="submit-feedback-form" type="button" class="btn btn-primary">Gửi yêu cầu</button>
+		</div>
+</div>
+
+<!-- royride library show tooltips-->
+<ol id="customer-feedback-royride" style="display:none">
+		<li data-id="login-customer-feedback" class="custom">
+				<p>Bạn cần TƯ VẤN dịch vụ? <br/>
+						Hay bổ sung yêu cầu: <br/>
+						- Lấy hàng <br/>
+						- Giao hàng <br/>
+						- Đối soát / Trả tiền <br/>
+						... hay cần hỗ trợ bất cứ thông tin gì. <br/>
+						Chỉ cần bấm GỬI YÊU CẦU để GHTK xử lý nhanh nhất giúp bạn nhé!
+				</p>
+		</li>
+</ol>
+
+<!-- ==== End send feedback modal when customer not login ==== -->
+
+				</main>
+
+				<!-- BEGIN: Section Happy Customers -->
+<section class="section customers">
+		<div class="container">
+				<h3 class="section-title text-center">
+						Happy customers
+				</h3>
+	<div class="carousel slide" data-ride="carousel" data-type="multi" data-interval="3000" id="slide-ghtk">
+						<div class="carousel-inner" style="max-height: 100px;">
+								<div class="item ghtk active">
+										<div class="col-md-3 col-md-3"><a href="#"><img src="https://s.giaohangtietkiem.vn/khach-hang/shopee-02.png" class="img-responsive"></a></div>
+		</div>
+		<div class="item ghtk">
+										<div class="col-md-3 col-md-3"><a href="#"><img src="https://s.giaohangtietkiem.vn/khach-hang/sendo-02.png" class="img-responsive"></a></div>
+		</div>
+		<div class="item ghtk">
+										<div class="col-md-3 col-md-3"><a href="#"><img src="https://s.giaohangtietkiem.vn/khach-hang/vatgia.png" class="img-responsive"></a></div>
+		</div>
+		<div class="item ghtk">
+										<div class="col-md-3 col-md-3"><a href="#"><img src="https://s.giaohangtietkiem.vn/khach-hang/edumall-02.png" class="img-responsive"></a></div>
+		</div>
+		<div class="item ghtk">
+										<div class="col-sm-3 col-md-3 slide-2">
+												<a href="#1"><img src="https://s.giaohangtietkiem.vn/khach-hang/haravan-02.png" class="img-responsive"></a>
+												<a href="#1"><img src="https://s.giaohangtietkiem.vn/khach-hang/sapo-02.png" class="img-responsive"></a>
+										</div>
+		</div>
+		<div class="item ghtk">
+										<div class="col-sm-3 col-md-3 slide-2">
+												<a href="#1"><img src="https://s.giaohangtietkiem.vn/khach-hang/vascara-02.png" class="img-responsive"></a>
+			<a href="#1"><img src="https://s.giaohangtietkiem.vn/khach-hang/juky.vn-02.png" class="img-responsive"></a>
+										</div>
+		</div>
+		<div class="item ghtk">
+										<div class="col-sm-3 col-md-3 slide-2">
+												<a href="#1"><img src="https://s.giaohangtietkiem.vn/khach-hang/pham-gia-02.png" class="img-responsive"></a>
+			<a href="#1"><img src="https://s.giaohangtietkiem.vn/khach-hang/akulaku-02.png" class="img-responsive"></a>
+										</div>
+		</div>
+		<div class="item ghtk">
+										<div class="col-sm-3 col-md-3 icon-small">
+												<a href="#1"><img src="https://s.giaohangtietkiem.vn/khach-hang/re-moi-ngay.png" class="img-responsive"></a>
+												<a href="#1"><img src="https://s.giaohangtietkiem.vn/khach-hang/buzo-02.png" class="img-responsive" style="top: 10px;"></a>
+										</div>
+		</div>
+								<div class="item ghtk">
+										<div class="col-sm-3 col-md-3 slide-2">
+												<a href="#1"><img src="https://s.giaohangtietkiem.vn/khach-hang/goship-02.png" class="img-responsive"></a>
+			<a href="#1"><img src="https://s.giaohangtietkiem.vn/khach-hang/ship-chung-02.png" class="img-responsive"></a>
+										</div>
+		</div>
+								<div class="item ghtk">
+										<div class="col-sm-3 col-md-3 slide-2">
+												<a href="#1"><img src="https://s.giaohangtietkiem.vn/khach-hang/shipantoan.png" class="img-responsive"></a>
+			<a href="#1"><img src="https://s.giaohangtietkiem.vn/khach-hang/sohagame-02.png" class="img-responsive"></a>
+										</div>
+		</div>
+								<div class="item ghtk">
+										<div class="col-sm-3 col-md-3 slide-2">
+												<a href="#1"><img src="https://s.giaohangtietkiem.vn/khach-hang/we-fast-02.png" class="img-responsive"></a>
+												<a href="#1"><img src="https://s.giaohangtietkiem.vn/khach-hang/epay-02.png" class="img-responsive icon-epay"></a>
+										</div>
+		</div>
+								<div class="item ghtk">
+										<div class="col-sm-3 col-md-3 slide-2">
+												<a href="#1"><img src="https://s.giaohangtietkiem.vn/khach-hang/boxme-02.png" class="img-responsive"></a>
+			<a href="#1"><img src="https://s.giaohangtietkiem.vn/khach-hang/beecow-02.png" class="img-responsive"></a>
+										</div>
+		</div>
+						</div>
+						<a class="left carousel-control" href="#slide-ghtk" data-slide="prev"><i class="fa fa-angle-left fa-3x"></i></a>
+						<a class="right carousel-control" href="#slide-ghtk" data-slide="next"><i class="fa fa-angle-right fa-3x"></i></a>
+	</div>
+		</div>
+</section>
+<!-- END: Section Happy Customers -->
+
+<!-- BEGIN: Section Bắt đầu với GHTK? -->
+<section class="section section-signup">
+		<div class="container">
+				<h3>Bắt đầu với GHTK?</h3>
+				<p>Giao hàng trong ngày 6 tiếng  |  Miễn phí thu tiền  |  Giao hàng nhiều lần  |  Giao hàng linh hoạt  |   Đối soát nhanh | <a style="color: white;" href="https://goo.gl/B7eeeU" target="_blank">Chính sách vận chuyển</a></p>
+		</div>
+</section>
+<!-- END: Section Bắt đầu với GHTK? -->
+
+<!-- BEGIN: Footer -->
+<footer class="footer" style="background-color:black;padding: 20px;font-size: 12px;">
+		<div class="container">
+				<div class="pull-left" style="text-align: left;">
+						<div class="copy-right" style="color: white;font-weight: 700;">
+								&nbsp;&nbsp;CÔNG TY CỔ PHẦN GIAO HÀNG TIẾT KIỆM
+						</div>
+						<div class="footer-links">
+								<ul>
+										<li><a href="http://giaohangtietkiem.vn/gioi-thieu/" target="_blank">Giới thiệu </a></li>
+										<li><a href="http://giaohangtietkiem.vn/dich-vu/" target="_blank">Dịch vụ</a></li>
+										<li><a href="#">FAQs</a></li>
+										<li><a href="#">Hỗ trợ</a></li>
+										<li><a href="http://giaohangtietkiem.vn/category/blog/" target="_blank">Blog</a></li>
+										<li><a href="http://giaohangtietkiem.vn/category/tuyen-dung/">Tuyển dụng</a></li>
+										<br />
+										<li>
+												<a href="https://goo.gl/D6hNJ5" target="_blank">Quy định chung</a>&nbsp;&nbsp;&nbsp;
+												<a href="https://goo.gl/1njVc4" target="_blank">Chính sách bảo mật</a>
+										</li>
+								</ul>
+						</div>
+						<div class="social-links">
+								<ul>
+										<li><a href="https://www.facebook.com/Giaohangtietkiem.vn/" target="_blank"><i class="fa fa-facebook"></i></a></li>
+										<li><a href="https://www.facebook.com/Giaohangtietkiem.vn/" target="_blank"><i class="fa fa-youtube"></i></a></li>
+										<li><a href="https://www.facebook.com/Giaohangtietkiem.vn/" target="_blank"><i class="fa fa-envelope-o"></i></a></li>
+								</ul>
+						</div>
+				</div>
+				<div class="pull-right">
+						<div style="text-align: right; color: white;">
+								<div class="copy-right" style="font-weight: 700;">
+										CÔNG TY CỔ PHẦN GIAO HÀNG TIẾT KIỆM<br>
+								</div>
+								Giấy CNĐKKD: 0106181807 - Ngày cấp 21/05/2013, đăng ký thay đổi lần 06 ngày 01/09/2017.<br>
+								Cơ quan cấp: Phòng Đăng ký kinh doanh - Sở kế hoạch và đầu tư TP Hà Nội<br>
+								Địa chỉ trụ sở chính: Đường Tôn Đức Thắng, phường Ô Chợ Dừa, quận Đống Đa, TP Hà Nội
+						</div>
+				</div>
 		</div>
 </footer>
+<!-- END: Footer -->    </div>
 
-<script src="{% static "assets/v2/scripts/vendor.js" %}"></script>
+		<script type="text/javascript" src="https://s.giaohangtietkiem.vn/cache_js/customer_login.v1536997056.js"></script><script type="text/javascript">
+//<![CDATA[
 
-<script src="{% static "assets/v2/scripts/main.js" %}"></script>
-<script type="text/javascript">
-		var button = document.getElementById('elsa-paypal');
-		button.addEventListener('click', function () {
-				gtag('event', 'click', {
-					'event_category': 'CTA click',
-					'event_label': 'Pay with PayPal',
-					'value': 'Pay with PayPal'
-				});
-		}, false);
-		$('.btn-cta').click(function () {
-				var buttonText = jQuery(this).text();
-				gtag('event', 'click', {
-					'event_category': 'CTA click',
-					'event_label': $.trim(buttonText),
-					'value': $.trim(buttonText)
-				});
-		});
+						var arrQuan = [2,3,4,5,6,7,8,9,10,11,29,1094,1095,1096,1097,1098,1099,1106,1107,1108,1109,1110,2084,2085];
+						var arrHuyen = [12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,30,2074,2076,2077,2078,2079,2080,2081,2082,2083];
+						$(document).ready(function(){
+								function validateRegisterForm() {
+										$("#ShopQuickRegisterForm").validator({
+												position: "top left",
+												singleError: true,
+												messageClass: "jq-error",
+												message: "<div><em/></div>"
+										});
+								}
+
+								$("#ShopQuickRegisterForm input").on("focus", function() {
+										$(".error").remove();
+
+										validateRegisterForm();
+								});
+
+								$("#ShopEmail").on("blur", function(event) {
+										$(this).val($(this).val().trim().replace(/ /g, ""));
+								});
+
+								$("#NewShopCategoryList").select2();
+
+								validateRegisterForm();
+
+								$("#NewShopShopType").on("change", function(event){
+										$(".shop-type-message").hide();
+										$("#shop-type-message" + $(this).val()).show();
+								});
+						});
+
+//]]>
 </script>
-</body>
+		<script>
+				(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+						(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+						m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+				})(window,document,'script','//www.google-analytics.com/analytics.js','ga');
 
+				ga('create', 'UA-40438765-1', 'giaohangtietkiem.vn');
+				ga('send', 'pageview');
+
+		</script>
+</body>
 </html>
