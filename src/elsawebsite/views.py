@@ -464,6 +464,15 @@ class KennyN(View):
 		"paypal_ID": "NGSTJXJTHSLQC", #buy now
 		})
 
+class KhuyenHoc(View):
+	def get(self ,request):
+		return render(request, 'pages/misslan_template.html', {
+		"name": "IELTS - HP ACADEMY",
+		"discount_code": "KHUYENHOC",
+		# "paypal_ID": "2V2ZDD2XR6EPN", #shopping cart
+		"paypal_ID": "LFHPN2CHBDJT4", #buy now
+		})
+
 class MoonESL(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
