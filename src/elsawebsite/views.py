@@ -982,7 +982,6 @@ class GiaoHang(View):
 			address = json_response["Address"]
 
 			# post new order to giaohang
-
 			url="https://services.giaohangtietkiem.vn"
 			# endpoint = ""
 			endpoint = "/services/shipment/order/?ver=1.5"
@@ -1007,11 +1006,75 @@ class GiaoHang(View):
 				}
 			}
 			giaohang_response = requests.post(url + endpoint, json=data, headers=headers)
+			giaohang_status = json.loads(giaohang_response.text)['success']
+			if giaohang_status == False:
+				error = json.loads(giaohang_response.text)['error']
+				return render(request, 'vn/giaohang.html', {"fail": error})
 			print("giao hang response", giaohang_response.text)
+			return render(request, 'vn/giaohang.html', {"success": "Success!"})
 
 		except Exception as e:
 			print("error: ", e)
-		return render(request, 'vn/giaohang.html')
+			return render(request, 'vn/giaohang.html', {"fail": "Failed!"})
+
+class UpdateShipment(View):
+	def post(self, request):
+		CLIENT_ID = "1000.UPDDOD1KMBF0616706JNNYMXMTDGAX"
+		CLIENT_SECRET = "8c942460d344ba841ce49c33bcd4fdeeb8f9b45037"
+		try:
+			# get data from zoho
+			token = Payment.get_oauth_token(self)
+			status_code = request.POST.get('status_id')
+			record_id = request.POST.get('partner_id')
+			print("Status_code: ", status_code, ". Record_id: ", record_id)
+			if status_code == -1:
+				status = "Cancelled Order"
+			elif status_code == 1:
+				status = "Not Accepted"
+			elif status_code == 2:
+				status = "Accepted"
+			elif status_code == 3:
+				status = "Picked/In store"
+			elif status_code == 4:
+				status = "Delivering"
+			elif status_code == 5:
+				status = "Delivered"
+			elif status_code == 7:
+				status = "Failed to pickup"
+			elif status_code == 8:
+				status = "Delay Pickup"
+			elif status_code == 9:
+				status = "Failed to Deliver"
+			elif status_code == 10:
+				status = "Delay Deliver"
+			elif status_code == 12:
+				status = "Picking up"
+			elif status_code == 20:
+				status = "Returning"
+			elif status_code == 21:
+				status = "Returned"
+			else:
+				status = "Undetermined"
+			url="https://www.zohoapis.com/crm/v2/Deals/" + record_id
+			data= {
+				"data": [
+				{
+					"Delivery_Status": status,
+				}
+				],
+				"wf_trigger": "true"
+			}
+
+			headers = {"Authorization": "Zoho-oauthtoken " + token}
+			response = requests.put(url, json=data, headers=headers)
+			print("update shipment response", response.text)
+
+			return render(request, 'vn/giaohang.html')
+		except Exception as e:
+			print("error: ", e)
+			return render(request, 'vn/giaohang.html', {"fail": "Failed!"})
+
+
 
 class Zoho(View):
 	def get(self, request):
