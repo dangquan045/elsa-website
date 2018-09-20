@@ -982,7 +982,7 @@ class GiaoHang(View):
 			response = requests.get(url, headers=headers)
 			json_response = json.loads(response.text)['data'][0]
 			membership = json_response['Package_sold']
-			pick_address = "Pick_up_address_N_i_l_y_h_ng"
+			pick_address = json_response["Pick_up_address_N_i_l_y_h_ng"]
 			client_name = json_response['Contact_Name']['name']
 			client_city = json_response['City_Th_nh_Ph']
 			client_district = json_response['District_Qu_n_Huy_n']
@@ -1024,7 +1024,7 @@ class GiaoHang(View):
 			return render(request, 'vn/giaohang.html', {"success": "Success!"})
 
 		except Exception as e:
-			print("error: ", e)
+			print("Giao hang error: ", e)
 			return render(request, 'vn/giaohang.html', {"fail": "Failed!"})
 
 class UpdateShipment(View):
@@ -1086,7 +1086,7 @@ class UpdateShipment(View):
 
 			return render(request, 'vn/giaohang.html')
 		except Exception as e:
-			print("error: ", e)
+			print("Update Shipment error: ", e)
 			return render(request, 'vn/giaohang.html', {"fail": "Failed!"})
 
 
@@ -1098,7 +1098,7 @@ class Zoho(View):
 		try:
 			token = Payment.get_oauth_token(self)
 		except Exception as e:
-			print("error: ", e)
+			print("Zoho error: ", e)
 
 		return render(request, 'vn/giaohang.html')
 
@@ -1579,7 +1579,7 @@ class PayPal(View):
 		try:
 			self.post_to_rev_tracking(client, membership, voucher_list, customer_email, formatted_date, discount_code)
 		except Exception as e:
-			print("Error: ", e)
+			print("Post to g sheet Error: ", e)
 			print("post_to_rev_tracking failed: ", [membership, voucher_list, customer_email, formatted_date, discount_code])
 			logging.debug("post_to_rev_tracking failed: ", [membership, voucher_list, customer_email, formatted_date, discount_code])
 		sheet = client.open('Automated Voucher Record').sheet1
