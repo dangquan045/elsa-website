@@ -93,6 +93,7 @@ urlpatterns = [
 	url(r"^(?i)jaxtina$", views.JaxTina.as_view(), name="jaxtina"),
 	url(r"^(?i)ieltsphucnguyen$", views.PhucNguyen.as_view(), name="ieltsphucnguyen"),
 	url(r"^(?i)KennyN$", views.KennyN.as_view(), name="KennyN"),
+	url(r"^(?i)KhuyenHoc$", views.KhuyenHoc.as_view(), name="KhuyenHoc"),
 	url(r"^(?i)kinyuunikki$", views.Kinyuunikki.as_view(), name="kinyuunikki"),
 	url(r"^(?i)kevinkien$", views.KevinKien.as_view(), name="kevinkien"),
 	url(r"^(?i)makeeasieryourlearning$", views.MakeEasierYourLearning.as_view(), name="makeeasieryourlearning"),
