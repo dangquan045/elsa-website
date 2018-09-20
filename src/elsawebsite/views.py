@@ -974,7 +974,7 @@ class GiaoHang(View):
 		CLIENT_SECRET = "8c942460d344ba841ce49c33bcd4fdeeb8f9b45037"
 		try:
 			# get data from zoho
-			token = Payment.get_oauth_token(Payment)
+			token = Payment.get_oauth_token()
 			print("token", token)
 			record_id = request.POST.get('record_id')
 			url = "https://www.zohoapis.com/crm/v2/Deals/" + record_id
@@ -1029,7 +1029,7 @@ class GiaoHang(View):
 
 class UpdateShipment(View):
 	def get(self, request):
-		token = Payment.get_oauth_token(Payment)
+		token = Payment.get_oauth_token()
 		print("token", token)
 		return render(request, 'vn/giaohang.html')
 	def post(self, request):
@@ -1037,7 +1037,7 @@ class UpdateShipment(View):
 		CLIENT_SECRET = "8c942460d344ba841ce49c33bcd4fdeeb8f9b45037"
 		try:
 			# get data from zoho
-			token = Payment.get_oauth_token(Payment)
+			token = Payment.get_oauth_token()
 			status_code = request.POST.get('status_id')
 			record_id = request.POST.get('partner_id')
 			print("Status_code: ", status_code, ". Record_id: ", record_id)
@@ -1123,6 +1123,7 @@ class Zoho(View):
 		return render(request, 'vn/pay_now.html')
 
 class Payment(View):
+	@classmethod
 	def get_oauth_token(self):
 		CLIENT_ID = "1000.UPDDOD1KMBF0616706JNNYMXMTDGAX"
 		CLIENT_SECRET = "8c942460d344ba841ce49c33bcd4fdeeb8f9b45037"
