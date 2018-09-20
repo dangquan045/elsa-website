@@ -997,7 +997,7 @@ class GiaoHang(View):
 			endpoint = "/services/shipment/order/?ver=1.5"
 			headers={"Token": "500C963d485094512cB4365DD2BB829FAe488a5c", "Content-Type": "application/json"}
 			data = {
-				"products": [{"name": membership}],
+				"products": [{"name": membership, "quantity": 1, "weight": .01}],
 				"order": {
 					"id": record_id,
 					"pick_name": "Bui Duyen",
@@ -1121,7 +1121,7 @@ class Zoho(View):
 		}
 		# data = {"Last_Name": "Van", "Email": "test@testing.com"}
 		response = requests.put(url, json=data, headers=headers)
-		print("put response", response.text)
+		print("Zoho update street response", response.text)
 		return render(request, 'vn/pay_now.html')
 
 class Payment(View):
