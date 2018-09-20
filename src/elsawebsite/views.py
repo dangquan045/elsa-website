@@ -1739,7 +1739,7 @@ class Dashboard(View):
 		if request_type == 'fb_login':
 			body = {"facebook_token": facebook_token}
 			response = requests.post(LOGIN_URL, headers=headers, json=body)
-			print("response", response)
+			print("response.status_code", response.status_code)
 			print("headers", headers)
 			print("LOGIN_URL", LOGIN_URL)
 			if response.status_code == 200:
@@ -1754,7 +1754,7 @@ class Dashboard(View):
 			session_token = request.POST.get('session-token')
 			download_data_headers = {"x-access-token": TOKEN,  "x-session-token": session_token}
 			response = requests.get(DOWNLOAD_DATA_URL + email, headers=download_data_headers)
-			print("response", response)
+			print("response.status_code", response.status_code)
 			print("headers", headers)
 			print("DOWNLOAD_DATA_URL", DOWNLOAD_DATA_URL)
 
