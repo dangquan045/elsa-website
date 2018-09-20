@@ -1038,9 +1038,10 @@ class UpdateShipment(View):
 		try:
 			# get data from zoho
 			token = Payment.get_oauth_token()
-			status_code = request.POST.get('status_id')
+			status_code = int(request.POST.get('status_id'))
+			# print("type_ status code", type(status_code))
 			record_id = request.POST.get('partner_id')
-			print("Status_code: ", status_code, ". Record_id: ", record_id)
+			# print("Status_code: ", status_code, ". Record_id: ", record_id)
 			if status_code == -1:
 				status = "Cancelled Order"
 			elif status_code == 1:
