@@ -1071,6 +1071,7 @@ class UpdateShipment(View):
 			else:
 				status = "Undetermined"
 			url="https://www.zohoapis.com/crm/v2/Deals/" + record_id
+			print("update status: ", status)
 			data= {
 				"data": [
 				{
