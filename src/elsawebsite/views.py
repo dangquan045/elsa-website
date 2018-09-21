@@ -1020,12 +1020,13 @@ class GiaoHang(View):
 			giaohang_status = json.loads(giaohang_response.text)['success']
 			if giaohang_status == False:
 				print("giaohang_status = false: ", giaohang_status)
-				error = json.loads(giaohang_response.text)['error']['code']
-				if error:
-					return render(request, 'vn/giaohang.html', {"status": "fail", "msg": error})
-				else:
+				try:
+					error = json.loads(giaohang_response.text)['error']['code']
+				except:
 					error = json.loads(giaohang_response.text)['message']
-					return render(request, 'vn/giaohang.html', {"status": "fail", "msg": error})
+
+				return render(request, 'vn/giaohang.html', {"status": "fail", "msg": error})
+				
 			print("giao hang response", giaohang_response.text)
 			return render(request, 'vn/giaohang.html', {"status": "success", "msg": "Success!"})
 
