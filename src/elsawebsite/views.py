@@ -980,12 +980,14 @@ class GiaoHang(View):
 			url = "https://www.zohoapis.com/crm/v2/Deals/" + record_id
 			headers = {"Authorization": "Zoho-oauthtoken " + token}
 			response = requests.get(url, headers=headers)
+			print("json_response", response.text)
 			json_response = json.loads(response.text)['data'][0]
+
 			membership = json_response['Package_sold']
 			pick_address = json_response["Pick_up_address_N_i_l_y_h_ng"]
 			client_name = json_response['Contact_Name']['name']
 			client_city = json_response['City_Th_nh_Ph']
-			client_district = json_response['District_Qu_n_Huy_n']
+			client_district = json_response['District_Qu_n_Huya_n']
 			client_ward = json_response['Ward_Ph_ng_X1']
 			tel = json_response["Phone_number"]
 			amount = json_response["Amount"]
@@ -1026,7 +1028,7 @@ class GiaoHang(View):
 					error = json.loads(giaohang_response.text)['message']
 
 				return render(request, 'vn/giaohang.html', {"status": "fail", "msg": error})
-				
+
 			print("giao hang response", giaohang_response.text)
 			return render(request, 'vn/giaohang.html', {"status": "success", "msg": "Success!"})
 
