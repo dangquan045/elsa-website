@@ -1016,8 +1016,10 @@ class GiaoHang(View):
 				}
 			}
 			giaohang_response = requests.post(url + endpoint, json=data, headers=headers)
+			print("Giao hang response: ", giaohang_response)
 			giaohang_status = json.loads(giaohang_response.text)['success']
 			if giaohang_status == False:
+				print("giaohang_status = false: ", giaohang_status)
 				error = json.loads(giaohang_response.text)['error']
 				return render(request, 'vn/giaohang.html', {"fail": error})
 			print("giao hang response", giaohang_response.text)
