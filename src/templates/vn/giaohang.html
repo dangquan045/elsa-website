@@ -31,17 +31,18 @@
 	</head>
 	<body>
 		<section class="container" style="margin: 50px;">
-			{% if success == None%}
+
 			<p>Đăng đơn giao hàng</p>
 			<form action="/giaohang" method="POST">
 				<input type="text" name="record_id" class="form-control" placeholder="Record ID" autofocus>
 				<br>
 				<input type="submit" value="submit" class="btn btn-success" style="width: 100%;">
 			</form>
-			{%elif fail != None %}
-			<p>Đăng đơn hàng không thành công: {{fail}}</p>
-			{% else %}
-			<p>Đăng đơn hàng thành công. <a href="https://khachhang.giaohangtietkiem.vn/khach-hang">Giao hàng tiết kiệm website</a></p>
+
+			{% if status == 'fail'%}
+				<p>Đăng đơn hàng không thành công: {{msg}}</p>
+			{% elif status == 'success'%}
+				<p>Đăng đơn hàng thành công. <a href="https://khachhang.giaohangtietkiem.vn/khach-hang">Giao hàng tiết kiệm website</a></p>
 			{% endif %}
 		</section>
 
