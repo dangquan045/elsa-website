@@ -1022,16 +1022,16 @@ class GiaoHang(View):
 				print("giaohang_status = false: ", giaohang_status)
 				error = json.loads(giaohang_response.text)['error']['code']
 				if error:
-					return render(request, 'vn/giaohang.html', {"fail": error})
+					return render(request, 'vn/giaohang.html', {"status": "fail", "msg": error})
 				else:
 					error = json.loads(giaohang_response.text)['message']
-					return render(request, 'vn/giaohang.html', {"fail": error})
+					return render(request, 'vn/giaohang.html', {"status": "fail", "msg": error})
 			print("giao hang response", giaohang_response.text)
-			return render(request, 'vn/giaohang.html', {"success": "Success!"})
+			return render(request, 'vn/giaohang.html', {"status": "success", "msg": "Success!"})
 
 		except Exception as e:
 			print("Giao hang error: ", e)
-			return render(request, 'vn/giaohang.html', {"fail": "Failed!"})
+			return render(request, 'vn/giaohang.html', {"status": "fail", "msg": e})
 
 class UpdateShipment(View):
 	def get(self, request):
