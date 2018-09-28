@@ -402,13 +402,28 @@ class BacDuong(View):
 		"paypal_ID": "AH83J62JZMZHQ", #buy now
 		})
 
+class Brazil(View):
+	def get(self, request):
+		return render(request, 'promo_campaigns/english_template_newprice.html', {
+		"name": "Hilas Costas",
+		"discount_code": "BRAZIL",
+		"paypal_ID": "BY3YB7WZ5WL5G", #buy now
+		})
+
 class CoQuynh(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
 		"name": "Co Quynh",
 		"discount_code": "CoQuynh",
-		"paypal_ID": "LWETPJ4BUKGCW", #shopping cart
 		"paypal_ID": "SFAP8SWFGBNBG", #buy now
+		})
+
+class ECCYL(View):
+	def get(self, request):
+		return render(request, 'pages/misslan_template.html', {
+		"name": "ECCYL",
+		"discount_code": "ECCYL",
+		"paypal_ID": "XUSW2C2HHRAYL", #buy now
 		})
 
 class FptDay(View):
