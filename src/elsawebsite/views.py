@@ -407,7 +407,7 @@ class Brazil(View):
 		return render(request, 'promo_campaigns/english_template_newprice.html', {
 		"name": "Hilas Costas",
 		"discount_code": "BRAZIL",
-		"paypal_ID": "BY3YB7WZ5WL5G", #buy now
+		"paypal_ID": "BY3YB7WZ5WL5G", #buy noww
 		})
 
 class CoQuynh(View):
@@ -1241,11 +1241,8 @@ class Payment(View):
 			response = requests.post(url, json=data, headers=headers)
 			json_data = json.loads(response.text)["data"][0]
 			id = json_data['details']['id']
-		except:
-			logging.debug("response.text", response.text)
-			logging.debug("json_data", json_data)
-			logging.debug("json_data['details']", json_data['details'])
-			logging.debug("id", id)
+		except Exception as e:
+			print("Post Payment failed: ", e)
 
 		# print("fields", fields)
 		return render(request, 'vn/pay_now.html',
