@@ -891,6 +891,22 @@ class VnStartUp(View):
 		'campaign_img': 'block !important'
 		})
 
+class ElsaVNSPECIAL(View):
+	def get(self, request):
+		try:
+			facebook_adset = request.GET.get('utm_medium')
+			# print("facebook_adset/", type(facebook_adset), facebook_adset)
+		except Exception as e:
+			logging.debug("try getting utm_medium failed: ", e)
+			facebook_adset = " "
+
+		source = request.GET.get('utm_source')
+		campaign = request.GET.get('utm_campaign')
+		return render(request, 'vn/vn_alternate_options.html', {"facebook_adset": facebook_adset,
+													 "source": source,
+													 "campaign": campaign
+													 })
+
 class ElsaVN(View):
 	def get(self, request):
 		try:
@@ -1208,6 +1224,10 @@ class Payment(View):
 			membership = request.POST.get('membership')
 			name = request.POST.get('name')
 			phone = request.POST.get('phone')
+			memberships = request.POST.get('memberships')
+			print("memberships", memberships)
+			print("memberships", type(memberships))
+			print("type memberships == 2", memberships == "two")
 			facebook_adset = request.POST.get('facebook_adset')
 			utm_source = request.POST.get('source')
 			utm_campaign = request.POST.get('campaign')
@@ -1253,6 +1273,7 @@ class Payment(View):
 			'email': email,
 			'phone': phone,
 			'record_id': id,
+			'memberships': memberships,
 		})
 
 class BogoSpecial(View):
@@ -1680,6 +1701,10 @@ class PayPal(View):
 				membership = 'lifetime_membership'
 			elif (amt == 23.99  or amt == 26.99 or amt == 29.99):
 				membership = 'one_year_credit'
+			elif (amt == 17.52):
+				membership = 'six_months_credit'
+			elif (amt == 8.99):
+				membership = 'three_months_credit'
 			else:
 				membership = transaction_fields['option_selection1']
 			last_name = transaction_fields['last_name'].encode('utf-8')
