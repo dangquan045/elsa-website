@@ -907,6 +907,14 @@ class ElsaVNSPECIAL(View):
 													 "campaign": campaign
 													 })
 
+class Son(View):
+	def get(self, request):
+		return render(request, 'promo_campaigns/english_template.html', {'paypal_ID': '36P4YHTQQY4XE'})
+
+class RegularPayment(View):
+	def get(self, request):
+		return render(request, 'pages/thankyou.html')
+
 class ElsaVN(View):
 	def get(self, request):
 		try:
@@ -986,6 +994,26 @@ class About(View):
 class Contact(View):
 	def get(self, request):
 		return render(request, 'pages/contact.html')
+
+	def post(self, request):
+		to_email = 'support@elsanow.io'
+		from_email = request.POST.get('email')
+		name = request.POST.get('name')
+
+		subject = 'Contact form submission from ' + name
+
+		text_content = request.POST.get('message')
+
+		send_mail(
+			subject,
+			text_content,
+			from_email,
+			[to_email, 'vien@elsanow.io'],
+			fail_silently=False,
+		)
+
+		return render(request, 'pages/contact.html', {'msg': 'Sent!'
+		})
 
 class ContactVN(View):
 	def get(self, request):
