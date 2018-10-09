@@ -165,6 +165,23 @@ class EmailSpecialVN(View):
 		'facebook_ids': _facebookIds()
 		})
 
+class FBInboxEN(View):
+	def get(self, request):
+		country = _getIP(request)
+		if(country == 'VN'):
+			page_template = 'promo_campaigns/new_holiday_vn_template.html'
+		elif(country == 'JP'):
+			page_template = 'promo_campaigns/new_holiday_template.html'
+		else:
+			page_template = 'promo_campaigns/new_holiday_template.html'
+		return render(request, page_template, {
+		'deal_name': "FB Inbox",
+		'discount_code': "FBINBOX",
+		'paypal_code': "2W5EKE7QHVTJC",
+		'facebook_ids': _facebookIds()
+		})
+
+
 class EPower(View):
 	def get(self, request):
 		return render(request, 'pages/epower.html', {
