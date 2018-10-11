@@ -168,8 +168,8 @@ urlpatterns = [
 	url(r"^(?i)vipdeal-vn$", RedirectView.as_view(pattern_name='ceospecial-vn', permanent=True)),
 	url(r"^(?i)vn$", views.ElsaVN.as_view(), name="vn"),
 	url(r"^(?i)vn-special$", views.ElsaVNSPECIAL.as_view(), name="vn-special"),
+	url(r"^(?i)fbinbox", views.FBInboxEN.as_view(), name="fbinbox"),
 	url(r"^(?i)vn-pmax$", views.ElsaVNPMax.as_view(), name="vn-pmax"),
-
 
 	# Old links (redirected)
 	url(r"^(?i)appspecial-en$", views.AppSpecialEN.as_view(), name="appspecial-vn"),
@@ -181,7 +181,6 @@ urlpatterns = [
 	url(r"^(?i)holidaySpecial-en$", views.HolidaySpecial.as_view(), name="holidaySpecial-vn"),
 	url(r"^(?i)vipdeal$", RedirectView.as_view(pattern_name='ceospecial-en', permanent=True)),
 	url(r"^(?i)specialdeal$", RedirectView.as_view(pattern_name='appspecial-en', permanent=True)),
-
 
 	# google verification
 	url(r"^googlec7e62fe3a5ce64c9.html$", views.GoogleSearch.as_view(), name="googlec7e62fe3a5ce64c9"),
