@@ -24,6 +24,7 @@ from django.template.loader import get_template
 from django.template import Context
 from django.views.generic import TemplateView
 from django.views import View
+from django.http import HttpResponse
 
 reader = GeoIP2(settings.GEOIP_PATH)
 
@@ -391,6 +392,10 @@ class SP(View):
 class SSP(View):
 	def get(self, request):
 		return render(request, 'jobs/ssp.html')
+
+class TelesalesExec(View):
+	def get(self, request):
+		return render(request, 'jobs/telesales_exec.html')
 
 class VP(View):
 	def get(self, request):
@@ -908,6 +913,21 @@ class VnStartUp(View):
 		'campaign_img': 'block !important'
 		})
 
+class ElsaVNPMax(View):
+	def get(self, request):
+		try:
+			facebook_adset = request.GET.get('utm_medium')
+		except Exception as e:
+			logging.debug("try getting utm_medium failed: ", e)
+			facebook_adset = " "
+
+		source = request.GET.get('utm_source')
+		campaign = request.GET.get('utm_campaign')
+		return render(request, 'vn/vn_pmax.html', {"facebook_adset": facebook_adset,
+													 "source": source,
+													 "campaign": campaign,
+													 "lead_source": "PMAX"
+													 })
 class ElsaVNSPECIAL(View):
 	def get(self, request):
 		try:
@@ -921,7 +941,8 @@ class ElsaVNSPECIAL(View):
 		campaign = request.GET.get('utm_campaign')
 		return render(request, 'vn/vn_alternate_options.html', {"facebook_adset": facebook_adset,
 													 "source": source,
-													 "campaign": campaign
+													 "campaign": campaign,
+													 "lead_source": "LP2"
 													 })
 
 class Son(View):
@@ -945,38 +966,14 @@ class ElsaVN(View):
 		campaign = request.GET.get('utm_campaign')
 		return render(request, 'vn/new_index.html', {"facebook_adset": facebook_adset,
 													 "source": source,
-													 "campaign": campaign
+													 "campaign": campaign,
+													 "lead_source": "LP1"
 													 })
 		# return render(request, 'vn/index.html', {
 		# 'paypal_ID': '2PJCQ3AV6RLFA',
 		# # 'membership': 'lifetime_membership'
 		# })
 
-# class ElsaVN20OFF(View):
-# 	def get(self, request):
-# 		# return render(request, 'pages/vn-index.html')
-# 		return render(request, 'vn/index-special.html', {
-# 		'paypal_ID': 'KW5CUZ7LWZ6L6',
-# 		'lifetime_display': 'none !important',
-# 		'twentyoff_display': 'block !important',
-# 		'three_month_free_display': 'none !important',
-# 		'twenty_off': 'on',
-# 		'price': '553.000',
-# 		'membership': 'one_year_credit'
-# 		})
-#
-# class ElsaVN3MFREE(View):
-# 	def get(self, request):
-# 		# return render(request, 'pages/vn-index.html')
-# 		return render(request, 'vn/index-special.html', {
-# 		'paypal_ID': 'PAGZU9XJA6HKY',
-# 		'lifetime_display': 'none !important',
-# 		'twentyoff_display': 'none !important',
-# 		'three_month_free_display': 'block !important',
-# 		'free_3M': 'on',
-# 		'price': '691.000',
-# 		'membership': 'one_year_credit'
-# 		})
 
 #inactive campaigns
 
@@ -1270,9 +1267,7 @@ class Payment(View):
 			name = request.POST.get('name')
 			phone = request.POST.get('phone')
 			memberships = request.POST.get('memberships')
-			print("memberships", memberships)
-			print("memberships", type(memberships))
-			print("type memberships == 2", memberships == "two")
+			lead_source = request.POST.get('lead_source')
 			facebook_adset = request.POST.get('facebook_adset')
 			utm_source = request.POST.get('source')
 			utm_campaign = request.POST.get('campaign')
@@ -1293,7 +1288,7 @@ class Payment(View):
 				"Last_Name": name,
 				"Phone": phone,
 				"Email": email,
-				"Lead_Source": "Landing Page",
+				"Lead_Source": lead_source,
 				"Package" : membership,
 				"FB_AD_SET": facebook_adset,
 				"UTM_Source": utm_source,
@@ -1304,22 +1299,24 @@ class Payment(View):
 		# data = {"Last_Name": "Van", "Email": "test@testing.com"}
 		try:
 			response = requests.post(url, json=data, headers=headers)
+			print("response: ", response.text)
 			json_data = json.loads(response.text)["data"][0]
 			id = json_data['details']['id']
+			return render(request, 'vn/pay_now.html',
+			{
+				'paypal_ID' : paypal_ID,
+				'membership': membership,
+				'name': name,
+				'email': email,
+				'phone': phone,
+				'record_id': id,
+				'memberships': memberships,
+			})
 		except Exception as e:
 			print("Post Payment failed: ", e)
 
 		# print("fields", fields)
-		return render(request, 'vn/pay_now.html',
-		{
-			'paypal_ID' : paypal_ID,
-			'membership': membership,
-			'name': name,
-			'email': email,
-			'phone': phone,
-			'record_id': id,
-			'memberships': memberships,
-		})
+
 
 class BogoSpecial(View):
 
@@ -2136,3 +2133,51 @@ class PrivacyView(MarkdownView):
 
 class TermsView(MarkdownView):
 	markdown = markdown_template("terms.md")
+
+
+class AjaxPayment(View):
+
+	def post(self, request):
+		try:
+			request.session["access_token"] = Payment.get_oauth_token()
+			email = request.POST.get('email')
+			membership = request.POST.get('membership')
+			name = request.POST.get('name')
+			phone = request.POST.get('phone')
+			facebook_adset = request.POST.get('facebook_adset')
+			utm_source = request.POST.get('source')
+			utm_campaign = request.POST.get('campaign')
+		except Exception as e:
+			print("error error", e)
+			logging.debug("Get Post params failed: ", e)
+
+		url = "https://www.zohoapis.com/crm/v2/Leads/upsert"
+		try:
+			OAUTH_TOKEN = request.session["access_token"]
+		except:
+			OAUTH_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
+		headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
+		data = {
+			"data": [
+			{
+				"Last_Name": name,
+				"Phone": phone,
+				"Email": email,
+				"Lead_Source": "Landing Page",
+				"Package" : membership,
+				"FB_AD_SET": facebook_adset,
+				"UTM_Source": utm_source,
+				"UTM_Campaign": utm_campaign,
+			}
+			]
+		}
+		# data = {"Last_Name": "Van", "Email": "test@testing.com"}
+		try:
+			response = requests.post(url, json=data, headers=headers)
+			json_data = json.loads(response.text)["data"][0]
+			print(json_data)
+			id = json_data['details']['id']
+		except Exception as e:
+			print("Post Payment failed: ", e)
+
+		return HttpResponse(json.dumps({'record_id' : id}), content_type='application/json')

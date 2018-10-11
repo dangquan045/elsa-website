@@ -35,7 +35,9 @@ urlpatterns = [
 	url(r"^dashboard$", views.Dashboard.as_view(), name="dashboard"),
 	url(r"^login$", views.LoginView.as_view(), name="login"),
 	url(r"^passwordReset$", views.resetPassword, name="passwordReset"),
-	url(r"^payment$", views.Payment.as_view(), name="payment"),
+	url(r"^payment1$", views.Payment.as_view(), name="payment1"),
+	url(r"^payment2$", views.Payment.as_view(), name="payment2"),
+	url(r"^payment_pmax$", views.Payment.as_view(), name="payment_pmax"),
 	url(r"^paypal$", views.PayPal.as_view(), name="paypal"),
 	url(r"^privacy$", views.PrivacyView.as_view(), name="privacy"),
 	url(r"^redeem$", views.RedeemVoucherView.as_view(), name="redeem"),
@@ -66,6 +68,7 @@ urlpatterns = [
 	url(r"^(?i)fullstack$", views.FullStack.as_view(), name="fullstack"),
 	url(r"^(?i)performance-marketing$", views.PerformanceMarketing.as_view(), name="performance-marketing"),
 	url(r"^(?i)brand-communication$", views.BrandCommunication.as_view(), name="brand-communication"),
+	url(r"^(?i)telesales-executive$", views.TelesalesExec.as_view(), name="telesales-executive"),
 
 	# Influencers
 	url(r"^(?i)aesla$", views.Aesla.as_view(), name="aesla"),
@@ -165,9 +168,8 @@ urlpatterns = [
 	url(r"^(?i)vipdeal-vn$", RedirectView.as_view(pattern_name='ceospecial-vn', permanent=True)),
 	url(r"^(?i)vn$", views.ElsaVN.as_view(), name="vn"),
 	url(r"^(?i)vn-special$", views.ElsaVNSPECIAL.as_view(), name="vn-special"),
-	# url(r"^(?i)vn-1y-20%$", views.ElsaVN20OFF.as_view(), name="vn-1y-20%"),
-	# url(r"^(?i)vn-1y-3M$", views.ElsaVN3MFREE.as_view(), name="vn-1y-3M"),
 	url(r"^(?i)fbinbox", views.FBInboxEN.as_view(), name="fbinbox"),
+	url(r"^(?i)vn-pmax$", views.ElsaVNPMax.as_view(), name="vn-pmax"),
 
 	# Old links (redirected)
 	url(r"^(?i)appspecial-en$", views.AppSpecialEN.as_view(), name="appspecial-vn"),
@@ -183,6 +185,9 @@ urlpatterns = [
 	# google verification
 	url(r"^googlec7e62fe3a5ce64c9.html$", views.GoogleSearch.as_view(), name="googlec7e62fe3a5ce64c9"),
 	url(r"^googlec54ae7914c848522$", views.GoogleVerify.as_view(), name="googlec54ae7914c848522"),
+
+
+	url(r"^ajax-payment", views.AjaxPayment.as_view(), name="ajax-payment"),
 
 
 	# url(r"^staging$", views.StagingView.as_view(), name="staging"),
