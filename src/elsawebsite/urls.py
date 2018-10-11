@@ -188,5 +188,8 @@ urlpatterns = [
 	url(r"^googlec54ae7914c848522$", views.GoogleVerify.as_view(), name="googlec54ae7914c848522"),
 
 
+	url(r"^ajax-payment", views.AjaxPayment.as_view(), name="ajax-payment"),
+
+
 	# url(r"^staging$", views.StagingView.as_view(), name="staging"),
 ]

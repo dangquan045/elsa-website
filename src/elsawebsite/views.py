@@ -24,6 +24,7 @@ from django.template.loader import get_template
 from django.template import Context
 from django.views.generic import TemplateView
 from django.views import View
+from django.http import HttpResponse
 
 reader = GeoIP2(settings.GEOIP_PATH)
 
@@ -2115,3 +2116,51 @@ class PrivacyView(MarkdownView):
 
 class TermsView(MarkdownView):
 	markdown = markdown_template("terms.md")
+
+
+class AjaxPayment(View):
+
+	def post(self, request):
+		try:
+			request.session["access_token"] = Payment.get_oauth_token()
+			email = request.POST.get('email')
+			membership = request.POST.get('membership')
+			name = request.POST.get('name')
+			phone = request.POST.get('phone')
+			facebook_adset = request.POST.get('facebook_adset')
+			utm_source = request.POST.get('source')
+			utm_campaign = request.POST.get('campaign')
+		except Exception as e:
+			print("error error", e)
+			logging.debug("Get Post params failed: ", e)
+
+		url = "https://www.zohoapis.com/crm/v2/Leads/upsert"
+		try:
+			OAUTH_TOKEN = request.session["access_token"]
+		except:
+			OAUTH_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
+		headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
+		data = {
+			"data": [
+			{
+				"Last_Name": name,
+				"Phone": phone,
+				"Email": email,
+				"Lead_Source": "Landing Page",
+				"Package" : membership,
+				"FB_AD_SET": facebook_adset,
+				"UTM_Source": utm_source,
+				"UTM_Campaign": utm_campaign,
+			}
+			]
+		}
+		# data = {"Last_Name": "Van", "Email": "test@testing.com"}
+		try:
+			response = requests.post(url, json=data, headers=headers)
+			json_data = json.loads(response.text)["data"][0]
+			print(json_data)
+			id = json_data['details']['id']
+		except Exception as e:
+			print("Post Payment failed: ", e)
+
+		return HttpResponse(json.dumps({'record_id' : id}), content_type='application/json')

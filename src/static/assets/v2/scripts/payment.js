@@ -1,0 +1,136 @@
+jQuery(document).ready(function() {
+    payment.init()
+})
+var payment = {};
+payment.discount_code = '';
+payment.paypal_code = '';
+payment.package = 'lifetime_membership';
+payment.record_id = false;
+payment.information = {
+    name: '',
+    phone: '',
+    email: '',
+    membership: ''
+};
+payment.init = function() {
+    payment.discount_code = $('input[name=discount_code]').val();
+    payment.paypal_code = $('input[name=paypal_code]').val();
+}
+payment.step1 = function (select_package, step2 = false) {
+    if (select_package === 1){
+        payment.package = 'one_year_credit'
+    }else{
+        payment.package = 'lifetime_membership'
+    }
+    if(payment.canNextToStep2() && !step2){
+       payment.step2()
+    }else{
+        popup.open('popup-step-1', '',  new EJS({url: '/static/assets/v2/tpl/step1.ejs'}).render(payment.information))
+    }
+
+}
+payment.backToStep1 = function(){
+    popup.close('popup-step-2')
+    setTimeout(function(){
+          payment.step1(payment.package, true);
+    }, 500);
+
+}
+payment.canNextToStep2 = function(){
+    if(payment.information.name !== '' && payment.information.phone !== '' && payment.information.email !== ''){
+        return true;
+    }
+    return false;
+}
+
+payment.getDataForm = function(id){
+    var data = {};
+    $('#' + id).find('input, select, textarea').each(function () {
+            if ($(this).attr('type') === 'checkbox') {
+                if ($(this).is(':checked')) {
+                    data[$(this).attr('name')] = 1;
+                } else {
+                    data[$(this).attr('name')] = 0;
+                }
+            } else if ($(this).attr('type') === 'radio') {
+                if ($(this).is(':checked')) {
+                    data[$(this).attr('name')] = $(this).val();
+                }
+            }
+            else {
+                if (typeof $(this).attr('name') != 'undefined') {
+                    data[$(this).attr('name')] = $(this).val();
+                }
+            }
+        });
+    return data;
+}
+
+payment.step2 = function () {
+    payment.information = payment.getDataForm('step-1');
+    if(!payment.canNextToStep2()){
+        alert('Vui lòng điền đầy đủ thông tin')
+        return
+    }
+    popup.close('popup-step-1')
+    var data = {
+        paypal_code: payment.paypal_code,
+        discount_code: payment.discount_code,
+        paypal_package: payment.package,
+    }
+    setTimeout(function(){
+         popup.open('popup-step-2', '',  new EJS({url: '/static/assets/v2/tpl/step2.ejs'}).render(data));
+         payment.changePlan(payment.package)
+    }, 500);
+}
+
+payment.changePlan = function(plan){
+    $('#js-elsa-plan').find('.item.active').removeClass('active');
+    $('a[data-type='+plan+']').addClass('active');
+    $('#paypal-form input[name="os0"]').val(plan);
+}
+
+payment.submitPaypal = function () {
+    $('#paypal-form').submit();
+}
+
+payment.bankCopy = function (text) {
+      const tempInput = document.createElement('input');
+      tempInput.style = 'position: absolute; left: -1000px; top: -1000px; z-index:99999';
+      tempInput.value = text;
+      document.getElementById('js-elsa-upgrade').appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.getElementById('js-elsa-upgrade').removeChild(tempInput);
+}
+
+payment.step3 = function () {
+    popup.close('popup-step-2')
+    loading.show()
+    payment.information.membership = payment.package
+    if (payment.record_id) {
+        setTimeout(function () {
+            popup.open('popup-step-3', '', new EJS({url: '/static/assets/v2/tpl/step3.ejs'}).render());
+        }, 500);
+    } else {
+        $.ajax({
+            type: "POST",
+            url: '/ajax-payment',
+            data: payment.information,
+            dataType: 'json',
+            success: function (result) {
+                loading.hide()
+                setTimeout(function () {
+                    popup.open('popup-step-3', '', new EJS({url: '/static/assets/v2/tpl/step3.ejs'}).render());
+                }, 500);
+                payment.record_id = result.record_id
+            }
+        });
+    }
+}
+
+payment.finish = function () {
+     var formAddress = payment.getDataForm('step-3');
+     var address = 'Note: ' + formAddress['note'] + '. Address:' + formAddress['address'] + ',' +formAddress['ward'] + ',' +formAddress['district'] + ',' +formAddress['city'];
+     window.location = '/payment?record_id='+payment.record_id+'&Email='+payment.information.email+'&Last+Name='+payment.information.name+'&Phone='+payment.information.name+'&Street='+address
+}
