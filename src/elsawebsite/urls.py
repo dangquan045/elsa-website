@@ -35,6 +35,7 @@ urlpatterns = [
 	url(r"^dashboard$", views.Dashboard.as_view(), name="dashboard"),
 	url(r"^login$", views.LoginView.as_view(), name="login"),
 	url(r"^passwordReset$", views.resetPassword, name="passwordReset"),
+	url(r"^payment$", views.Payment.as_view(), name="payment"),
 	url(r"^payment1$", views.Payment.as_view(), name="payment1"),
 	url(r"^payment2$", views.Payment.as_view(), name="payment2"),
 	url(r"^payment_pmax$", views.Payment.as_view(), name="payment_pmax"),
