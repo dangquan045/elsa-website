@@ -25,7 +25,7 @@ payment.step1 = function (select_package, step2 = false) {
     if(payment.canNextToStep2() && !step2){
        payment.step2()
     }else{
-        popup.open('popup-step-1', '',  new EJS({url: '/static/assets/v2/tpl/step1.ejs'}).render(payment.information))
+        popup.open('popup-step-1', '',  new EJS({url: '/assets/v2/tpl/step1.ejs'}).render(payment.information))
     }
 
 }
@@ -79,7 +79,7 @@ payment.step2 = function () {
         paypal_package: payment.package,
     }
     setTimeout(function(){
-         popup.open('popup-step-2', '',  new EJS({url: '/static/assets/v2/tpl/step2.ejs'}).render(data));
+         popup.open('popup-step-2', '',  new EJS({url: '/assets/v2/tpl/step2.ejs'}).render(data));
          payment.changePlan(payment.package)
     }, 500);
 }
@@ -110,7 +110,7 @@ payment.step3 = function () {
     payment.information.membership = payment.package
     if (payment.record_id) {
         setTimeout(function () {
-            popup.open('popup-step-3', '', new EJS({url: '/static/assets/v2/tpl/step3.ejs'}).render());
+            popup.open('popup-step-3', '', new EJS({url: '/assets/v2/tpl/step3.ejs'}).render());
         }, 500);
     } else {
         $.ajax({
@@ -121,7 +121,7 @@ payment.step3 = function () {
             success: function (result) {
                 loading.hide()
                 setTimeout(function () {
-                    popup.open('popup-step-3', '', new EJS({url: '/static/assets/v2/tpl/step3.ejs'}).render());
+                    popup.open('popup-step-3', '', new EJS({url: '/assets/v2/tpl/step3.ejs'}).render());
                 }, 500);
                 payment.record_id = result.record_id
             }
