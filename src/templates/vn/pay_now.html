@@ -36,7 +36,17 @@
 	})(window,document,'script','dataLayer','GTM-PLTDG4D');</script>
 	<!-- End Google Tag Manager -->
 
-	<!-- Facebook Pixel Code -->
+	{% if lead_source == 'PMAX'%}
+		<!-- PMAX Google Tag Manager added 10/10/2018 requested by Anh for Telesales-->
+	<!-- Google Tag Manager -->
+	<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+	new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+	j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+	'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+	})(window,document,'script','dataLayer','GTM-5F6BRR2');</script>
+	<!-- End Google Tag Manager -->
+	{% endif %}
+
 	<!-- Facebook Pixel Code -->
 	<script>
 	!function(f,b,e,v,n,t,s)
@@ -73,6 +83,13 @@
 </head>
 
 <body class="">
+	{% if lead_source == 'PMAX'%}
+		<!-- PMAX Google Tag Manager added 10/10/2018 requested by Anh for Telesales-->
+		<!-- Google Tag Manager (noscript) -->
+		<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5F6BRR2"
+		height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+		<!-- End Google Tag Manager (noscript) -->
+	{% endif %}
 
 <header class="navbar elsa-navbar bg-white">
 		<a class="navbar-brand m-0 p-0" href="/" aria-label="Elsa Speak AI">
