@@ -1311,6 +1311,7 @@ class Payment(View):
 				'phone': phone,
 				'record_id': id,
 				'memberships': memberships,
+				'lead_source': lead_source
 			})
 		except Exception as e:
 			print("Post Payment failed: ", e)
