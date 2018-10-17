@@ -110,7 +110,7 @@ payment.step3 = function () {
     payment.information.membership = payment.package
     if (payment.record_id) {
         setTimeout(function () {
-            popup.open('popup-step-3', '', new EJS({url: '/assets/v2/tpl/step3.ejs'}).render());
+            popup.open('popup-step-3', '', new EJS({url: '/assets/v2/tpl/step3.ejs?v=1'}).render());
         }, 500);
     } else {
         $.ajax({
@@ -121,7 +121,7 @@ payment.step3 = function () {
             success: function (result) {
                 loading.hide()
                 setTimeout(function () {
-                    popup.open('popup-step-3', '', new EJS({url: '/assets/v2/tpl/step3.ejs'}).render());
+                    popup.open('popup-step-3', '', new EJS({url: '/assets/v2/tpl/step3.ejs?v=1'}).render());
                 }, 500);
                 payment.record_id = result.record_id
             }
