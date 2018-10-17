@@ -555,6 +555,15 @@ class TuVung(View):
 		"paypal_ID": "J9H3E9G6UHN9U", #buy now
 		})
 
+class Wao(View):
+	def get(self ,request):
+		return render(request, 'pages/misslan_template.html', {
+		"name": "WAO",
+		"discount_code": "WAO",
+		# "paypal_ID": "2V2ZDD2XR6EPN", #shopping cart
+		"paypal_ID": "RARHG84AYKU68", #buy now
+		})
+
 class WeleVN(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {

@@ -133,6 +133,7 @@ urlpatterns = [
 	url(r"^(?i)ucan$", views.UCAN.as_view(), name="ucan"),
 	url(r"^(?i)vacc2017$", views.Vacc.as_view(), name="vacc2017"),
 	# url(r"^(?i)vantran$", views.VanTran.as_view(), name="vantran"),
+	url(r"^(?i)wao$", views.Wao.as_view(), name="wao"),
 	url(r"^(?i)welevn$", views.WeleVN.as_view(), name="welevn"),
 	url(r"^(?i)willielts$", views.Willielts.as_view(), name="willielts"),
 	# url(r"^(?i)yolacamp$", views.YolaCamp.as_view(), name="yolacamp"),
