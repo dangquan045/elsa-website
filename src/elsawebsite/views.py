@@ -711,6 +711,15 @@ class MyNguyen(View):
 		"paypal_ID": "XWUEBGJYU8DYQ", #buy now
 		})
 
+class NgocBach(View):
+	def get(self, request):
+		return render(request, 'pages/misslan_template.html', {
+		"name": "Ngoc Bach",
+		"discount_code": "NGOCBACH",
+		# "paypal_ID": "KZJBS9LPKUFUG", #add to cart
+		"paypal_ID": "ZT74EVXT8JB22", #buy now
+		})
+
 class NhiTran(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
@@ -883,6 +892,7 @@ class BanCuaHa(View):
 	def get(self, request):
 		return render(request, 'pages/bancuaha.html')
 
+
 # class OnlineFriday(View):
 # 	def get(self, request):
 # 		return render(request, 'promo_campaigns/threeMemberships_template.html', {
@@ -953,7 +963,7 @@ class ElsaVNChinMedia(View):
 													 "campaign": campaign,
 													 "lead_source": "CHIN_MEDIA"
 													 })
-													 
+
 class ElsaVNSPECIAL(View):
 	def get(self, request):
 		try:

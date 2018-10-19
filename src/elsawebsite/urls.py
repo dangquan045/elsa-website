@@ -110,6 +110,7 @@ urlpatterns = [
 	url(r"^(?i)moonesl$", views.MoonESL.as_view(), name="moonesl"),
 	url(r"^(?i)mynguyen$", views.MyNguyen.as_view(), name="mynguyen"),
 	# url(r"^(?i)mysheolivestream$", views.MSLiveStream.as_view(), name="mysheolivestream"),
+	url(r"^(?i)ngocbach$", views.NgocBach.as_view(), name="ngocbach"),
 	url(r"^(?i)nhitran$", views.NhiTran.as_view(), name="nhitran"),
 	url(r"^(?i)NikPeachey$", views.NikPeachey.as_view(), name="NikPeachey"),
 	url(r"^(?i)openm$", views.OpenM.as_view(), name="openm"),
