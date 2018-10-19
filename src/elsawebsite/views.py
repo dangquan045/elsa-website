@@ -1712,8 +1712,9 @@ class PayPal(View):
 			print("post_to_rev_tracking failed: ", [membership, voucher_list, customer_email, formatted_date, discount_code])
 			logging.debug("post_to_rev_tracking failed: ", [membership, voucher_list, customer_email, formatted_date, discount_code])
 		sheet = client.open('Automated Voucher Record').sheet1
+		month = sheet.cell(2, 8, value_render_option='FORMULA').value
 		for voucher in voucher_list:
-			row = [tx, membership, discount_percent, discount_code, voucher, customer_email, formatted_date, amt]
+			row = [tx, membership, discount_percent, discount_code, voucher, customer_email, formatted_date, month, "", amt]
 			sheet.insert_row(row, 2)
 
 	def get_voucher_list(self, tx):
