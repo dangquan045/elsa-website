@@ -1679,8 +1679,14 @@ class PayPal(View):
 				}
 			)
 
-	def post_to_rev_tracking(self, client, membership, voucher_list, customer_email, formatted_date, discount_code):
-		print("post_to_rev tracking, discount_code: ", discount_code)
+	def post_to_rev_tracking(self, client, membership, voucher_list, customer_email, formatted_date, discount_code, amt):
+		rev_tracking_sheet = client.open_by_key('1ERYM7LsO5MvswOyThNQYtVcTxUXThWXOcQU19AIblaM').sheet1
+		month = rev_tracking_sheet.cell(2, 5, value_render_option='FORMULA').value
+		# row = [membership, "testingcode", "vien@elsanow.io", "10/21/2018", month, "", "PayPal", "80%", "", "influencer", "internal campaign", amt]
+		for voucher in voucher_list:
+			row = [membership, voucher, customer_email, formatted_date, month, "", "PayPal", discount, "", discount_code, discount_code, amt]
+			rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+
 		if discount_code == 'KINYUUNIKKI':
 			sheet = client.open_by_key('1b20UK8Az-8HrDvT1TXeozHLd-LlBjAAQnKtJZhJyDME').sheet1
 			month = sheet.cell(2, 5, value_render_option='FORMULA').value
@@ -1692,7 +1698,7 @@ class PayPal(View):
 				row = [membership, voucher, customer_email, formatted_date, month, discount, usd, note, rev_share]
 				sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
-	def post_to_gsheet(self, tx, discount_percent, voucher_list, customer_email, discount_code, membership):
+	def post_to_gsheet(self, tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt):
 		DIRNAME = os.path.dirname(__file__)
 		scope = ['https://spreadsheets.google.com/feeds','https://www.googleapis.com/auth/drive']
 		creds = ServiceAccountCredentials.from_json_keyfile_name(os.path.join(DIRNAME, 'client_secret.json'), scope)
@@ -1700,14 +1706,14 @@ class PayPal(View):
 		now = datetime.datetime.now()
 		formatted_date = now.strftime("%Y-%m-%d %H:%M")
 		try:
-			self.post_to_rev_tracking(client, membership, voucher_list, customer_email, formatted_date, discount_code)
+			self.post_to_rev_tracking(client, membership, voucher_list, customer_email, formatted_date, discount_code, amt)
 		except Exception as e:
 			print("Post to g sheet Error: ", e)
 			print("post_to_rev_tracking failed: ", [membership, voucher_list, customer_email, formatted_date, discount_code])
 			logging.debug("post_to_rev_tracking failed: ", [membership, voucher_list, customer_email, formatted_date, discount_code])
 		sheet = client.open('Automated Voucher Record').sheet1
 		for voucher in voucher_list:
-			row = [tx, membership, discount_percent, discount_code, voucher, customer_email, formatted_date]
+			row = [tx, membership, discount_percent, discount_code, voucher, customer_email, formatted_date, amt]
 			sheet.insert_row(row, 2)
 
 	def get_voucher_list(self, tx):
@@ -1819,7 +1825,7 @@ class PayPal(View):
 			if voucher_created == False:
 				session_token = self.get_session_token()
 				voucher_list = self.get_voucher(session_token, voucher_json)
-				self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
+				self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code), str(membership), amt)
 				self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
 				self.send_email(name, customer_email, voucher_list, discount_code, customer_country)
 				return render(request, page_template, {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
@@ -2114,15 +2120,28 @@ class Test(View):
 
 	def get(self, request):
 		# self.post_to_gsheet()
-		return render(request, 'pages/test.html')
-
-	def post_to_gsheet(self):
 		DIRNAME = os.path.dirname(__file__)
 		scope = ['https://spreadsheets.google.com/feeds','https://www.googleapis.com/auth/drive']
 		creds = ServiceAccountCredentials.from_json_keyfile_name(os.path.join(DIRNAME, 'client_secret.json'), scope)
 		client = gspread.authorize(creds)
-		now = datetime.datetime.now()
-		formatted_date = now.strftime("%Y-%m-%d %H:%M")
+
+		rev_tracking_sheet = client.open_by_key('1ERYM7LsO5MvswOyThNQYtVcTxUXThWXOcQU19AIblaM').sheet1
+
+		month = rev_tracking_sheet.cell(2, 5, value_render_option='FORMULA').value
+
+		row = ["lifetime_memerbship", "testingcode", "vien@elsanow.io", "10/21/2018", month, "", "PayPal", "80%", "", "influencer", "internal campaign", 59.99]
+		rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+
+		# print("sheet cell 2", rev_tracking_sheet.row(1))
+		return HttpResponse("vien is awesome")
+
+	def post_to_gsheet(self):
+		# DIRNAME = os.path.dirname(__file__)
+		# scope = ['https://spreadsheets.google.com/feeds','https://www.googleapis.com/auth/drive']
+		# creds = ServiceAccountCredentials.from_json_keyfile_name(os.path.join(DIRNAME, 'client_secret.json'), scope)
+		# client = gspread.authorize(creds)
+		# now = datetime.datetime.now()
+		# formatted_date = now.strftime("%Y-%m-%d %H:%M")
 
 		sheet = client.open_by_key('1b20UK8Az-8HrDvT1TXeozHLd-LlBjAAQnKtJZhJyDME').sheet1
 		month = sheet.cell(2, 5, value_render_option='FORMULA').value
