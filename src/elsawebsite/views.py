@@ -937,6 +937,23 @@ class ElsaVNPMax(View):
 													 "campaign": campaign,
 													 "lead_source": "PMAX"
 													 })
+
+class ElsaVNChinMedia(View):
+	def get(self, request):
+		try:
+			facebook_adset = request.GET.get('utm_medium')
+		except Exception as e:
+			logging.debug("try getting utm_medium failed: ", e)
+			facebook_adset = " "
+
+		source = request.GET.get('utm_source')
+		campaign = request.GET.get('utm_campaign')
+		return render(request, 'vn/vn_chin_media.html', {"facebook_adset": facebook_adset,
+													 "source": source,
+													 "campaign": campaign,
+													 "lead_source": "CHIN_MEDIA"
+													 })
+													 
 class ElsaVNSPECIAL(View):
 	def get(self, request):
 		try:

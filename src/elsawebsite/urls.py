@@ -39,6 +39,7 @@ urlpatterns = [
 	url(r"^payment1$", views.Payment.as_view(), name="payment1"),
 	url(r"^payment2$", views.Payment.as_view(), name="payment2"),
 	url(r"^payment_pmax$", views.Payment.as_view(), name="payment_pmax"),
+	url(r"^payment_chin$", views.Payment.as_view(), name="payment_chin"),
 	url(r"^paypal$", views.PayPal.as_view(), name="paypal"),
 	url(r"^privacy$", views.PrivacyView.as_view(), name="privacy"),
 	url(r"^redeem$", views.RedeemVoucherView.as_view(), name="redeem"),
@@ -172,6 +173,8 @@ urlpatterns = [
 	url(r"^(?i)vn-special$", views.ElsaVNSPECIAL.as_view(), name="vn-special"),
 	url(r"^(?i)fbinbox", views.FBInboxEN.as_view(), name="fbinbox"),
 	url(r"^(?i)vn-pmax$", views.ElsaVNPMax.as_view(), name="vn-pmax"),
+	url(r"^(?i)vn-chin$", views.ElsaVNChinMedia.as_view(), name="vn-chin"),
+
 
 	# Old links (redirected)
 	url(r"^(?i)appspecial-en$", views.AppSpecialEN.as_view(), name="appspecial-vn"),
