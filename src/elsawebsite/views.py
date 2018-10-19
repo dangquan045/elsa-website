@@ -1715,7 +1715,7 @@ class PayPal(View):
 		month = sheet.cell(2, 8, value_render_option='FORMULA').value
 		for voucher in voucher_list:
 			row = [tx, membership, discount_percent, discount_code, voucher, customer_email, formatted_date, month, "", amt]
-			sheet.insert_row(row, 2)
+			sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
 	def get_voucher_list(self, tx):
 		voucher_list = []
