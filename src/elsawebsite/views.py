@@ -1679,12 +1679,12 @@ class PayPal(View):
 				}
 			)
 
-	def post_to_rev_tracking(self, client, membership, voucher_list, customer_email, formatted_date, discount_code, amt):
+	def post_to_rev_tracking(self, client, membership, voucher_list, customer_email, formatted_date, discount_code, amt, discount_percent):
 		rev_tracking_sheet = client.open_by_key('1ERYM7LsO5MvswOyThNQYtVcTxUXThWXOcQU19AIblaM').sheet1
 		month = rev_tracking_sheet.cell(2, 5, value_render_option='FORMULA').value
 		# row = [membership, "testingcode", "vien@elsanow.io", "10/21/2018", month, "", "PayPal", "80%", "", "influencer", "internal campaign", amt]
 		for voucher in voucher_list:
-			row = [membership, voucher, customer_email, formatted_date, month, "", "PayPal", discount, "", discount_code, discount_code, amt]
+			row = [membership, voucher, customer_email, formatted_date, month, "", "PayPal", discount_percent, "", discount_code, discount_code, amt]
 			rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
 		if discount_code == 'KINYUUNIKKI':
@@ -1706,7 +1706,7 @@ class PayPal(View):
 		now = datetime.datetime.now()
 		formatted_date = now.strftime("%Y-%m-%d %H:%M")
 		try:
-			self.post_to_rev_tracking(client, membership, voucher_list, customer_email, formatted_date, discount_code, amt)
+			self.post_to_rev_tracking(client, membership, voucher_list, customer_email, formatted_date, discount_code, amt, discount_percent)
 		except Exception as e:
 			print("Post to g sheet Error: ", e)
 			print("post_to_rev_tracking failed: ", [membership, voucher_list, customer_email, formatted_date, discount_code])
