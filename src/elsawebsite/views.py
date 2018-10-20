@@ -70,7 +70,7 @@ class AppSpecialEN(View):
 			page_template = 'promo_campaigns/new_holiday_template.html'
 		return render(request, page_template, {
 		'deal_name': "App Special",
-		'discount_code': "APPSPECIAL",
+		'discount_code': "APPSPECIALEN",
 		'paypal_code': "PUCPFPHZ3PNSN",
 		'special_bogo_display': 'none !important;',
 		'facebook_ids': _facebookIds()
@@ -82,7 +82,7 @@ class AppSpecialVN(View):
 		page_template = 'promo_campaigns/new_holiday_vn_template.html'
 		return render(request, page_template, {
 		'deal_name': "App Special",
-		'discount_code': "APPSPECIAL",
+		'discount_code': "APPSPECIALVN",
 		'paypal_code': "PUCPFPHZ3PNSN",
 		'special_bogo_display': 'none !important;',
 		'facebook_ids': _facebookIds()
@@ -99,7 +99,7 @@ class CEOSpecialEN(View):
 			page_template = 'promo_campaigns/new_holiday_template.html'
 		return render(request, page_template, {
 		'deal_name': "VIP",
-		'discount_code': "CEO_GIFT",
+		'discount_code': "CEO_GIFTEN",
 		'paypal_code': "LEQW3MNX89J2U",
 		'facebook_ids': _facebookIds()
 		})
@@ -109,7 +109,7 @@ class CEOSpecialVN(View):
 		page_template = 'promo_campaigns/new_holiday_vn_template.html'
 		return render(request, page_template, {
 		'deal_name': "VIP",
-		'discount_code': "CEO_GIFT",
+		'discount_code': "CEO_GIFTVN",
 		'paypal_code': "LEQW3MNX89J2U",
 		'facebook_ids': _facebookIds()
 		})
@@ -125,7 +125,7 @@ class Day7SpecialEN(View):
 			page_template = 'promo_campaigns/new_holiday_template.html'
 		return render(request, page_template, {
 		'deal_name': "Day 7",
-		'discount_code': "Day7",
+		'discount_code': "DAY7EN",
 		'paypal_code': "D45K8Z8WEAZ3W",
 		'facebook_ids': _facebookIds()
 		})
@@ -135,7 +135,7 @@ class Day7SpecialVN(View):
 		page_template = 'promo_campaigns/new_holiday_vn_template.html'
 		return render(request, page_template, {
 		'deal_name': "Day 7",
-		'discount_code': "Day7",
+		'discount_code': "DAY7VN",
 		'paypal_code': "D45K8Z8WEAZ3W",
 		'facebook_ids': _facebookIds()
 		})
@@ -151,7 +151,7 @@ class EmailSpecialEN(View):
 			page_template = 'promo_campaigns/new_holiday_template.html'
 		return render(request, page_template, {
 		'deal_name': "Email Special",
-		'discount_code': "EMAILSPECIAL",
+		'discount_code': "EMAILSPECIALEN",
 		'paypal_code': "2W5EKE7QHVTJC",
 		'facebook_ids': _facebookIds()
 		})
@@ -161,7 +161,7 @@ class EmailSpecialVN(View):
 		page_template = 'promo_campaigns/new_holiday_vn_template.html'
 		return render(request, page_template, {
 		'deal_name': "Email Special",
-		'discount_code': "EMAILSPECIAL",
+		'discount_code': "EMAILSPECIALVN",
 		'paypal_code': "2W5EKE7QHVTJC",
 		'facebook_ids': _facebookIds()
 		})
@@ -177,7 +177,7 @@ class FBInboxEN(View):
 			page_template = 'promo_campaigns/new_holiday_template.html'
 		return render(request, page_template, {
 		'deal_name': "FB Inbox",
-		'discount_code': "FBINBOX",
+		'discount_code': "FBINBOXEN",
 		'paypal_code': "2W5EKE7QHVTJC",
 		'facebook_ids': _facebookIds()
 		})
@@ -202,7 +202,7 @@ class FacebookEN(View):
 			page_template = 'promo_campaigns/new_holiday_template.html'
 		return render(request, page_template, {
 			'deal_name': "Facebook",
-			'discount_code': "FacebookSpecial",
+			'discount_code': "FacebookSpecialEN",
 			'pixel_id': '212966222830033',
 			'paypal_code': "USREVDKDKHTP4",
 			'facebook_ids': _facebookIds()
@@ -213,7 +213,7 @@ class FacebookVN(View):
 		page_template = 'promo_campaigns/new_holiday_vn_template.html'
 		return render(request, page_template, {
 			'deal_name': "Facebook",
-			'discount_code': "FacebookSpecial",
+			'discount_code': "FacebookSpecialVN",
 			'pixel_id': '212966222830033',
 			'paypal_code': "USREVDKDKHTP4",
 			'facebook_ids': _facebookIds()
@@ -231,7 +231,7 @@ class HolidaySpecial(View):
 			page_template = 'promo_campaigns/new_holiday_template.html'
 		return render(request, page_template, {
 			'deal_name': "Holiday Special",
-			'discount_code': "HolidaySpecial",
+			'discount_code': "HolidaySpecialEN",
 			'paypal_code': "UYLT2LMLEB4XQ",
 			'facebook_ids': _facebookIds()
 			})
@@ -241,7 +241,7 @@ class HolidaySpecialVN(View):
 		page_template = 'promo_campaigns/new_holiday_vn_template.html'
 		return render(request, page_template, {
 			'deal_name': "Holiday Special",
-			'discount_code': "HolidaySpecial",
+			'discount_code': "HolidaySpecialVN",
 			'paypal_code': "UYLT2LMLEB4XQ",
 			'facebook_ids': _facebookIds()
 			})
@@ -298,7 +298,7 @@ class SuperSale(View):
 			page_template = 'promo_campaigns/new_holiday_template.html'
 		return render(request, page_template, {
 			'deal_name': "Elsa Super Sale",
-			'discount_code': "ElsaSuperSale",
+			'discount_code': "ElsaSuperSaleEN",
 			'paypal_code': "J7JHVNTAFY4YS",
 			'facebook_ids': _facebookIds()
 		})
@@ -308,7 +308,7 @@ class SuperSaleVN(View):
 		page_template = 'promo_campaigns/new_holiday_vn_template.html'
 		return render(request, page_template, {
 			'deal_name': "Elsa Super Sale",
-			'discount_code': "ElsaSuperSale",
+			'discount_code': "ElsaSuperSaleVN",
 			'paypal_code': "J7JHVNTAFY4YS",
 			'facebook_ids': _facebookIds()
 		})
@@ -324,7 +324,7 @@ class WelcomeSpecialEN(View):
 			page_template = 'promo_campaigns/new_holiday_template.html'
 		return render(request, page_template, {
 			'deal_name': "Welcome",
-			'discount_code': "WelcomeSpecial",
+			'discount_code': "WelcomeSpecialEN",
 			'paypal_code': "87BYPUDQQW4H2",
 			'facebook_ids': _facebookIds()
 		})
