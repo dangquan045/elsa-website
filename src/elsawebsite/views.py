@@ -64,14 +64,16 @@ class AppSpecialEN(View):
 		country = _getIP(request)
 		if(country == 'VN'):
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
+			paypal_code = 'VF6DFYDBH2M8Q'
 		elif(country == 'JP'):
 			page_template = 'promo_campaigns/new_holiday_template.html'
 		else:
 			page_template = 'promo_campaigns/new_holiday_template.html'
+			paypal_code = 'PUCPFPHZ3PNSN'
 		return render(request, page_template, {
 		'deal_name': "App Special",
 		'discount_code': "APPSPECIALEN",
-		'paypal_code': "PUCPFPHZ3PNSN",
+		'paypal_code': paypal_code,
 		'special_bogo_display': 'none !important;',
 		'facebook_ids': _facebookIds()
 		})
@@ -83,7 +85,7 @@ class AppSpecialVN(View):
 		return render(request, page_template, {
 		'deal_name': "App Special",
 		'discount_code': "APPSPECIALVN",
-		'paypal_code': "PUCPFPHZ3PNSN",
+		'paypal_code': "VF6DFYDBH2M8Q",
 		'special_bogo_display': 'none !important;',
 		'facebook_ids': _facebookIds()
 		})
@@ -136,7 +138,7 @@ class Day7SpecialVN(View):
 		return render(request, page_template, {
 		'deal_name': "Day 7",
 		'discount_code': "DAY7VN",
-		'paypal_code': "D45K8Z8WEAZ3W",
+		'paypal_code': "TB9CU9JZNR3PN",
 		'facebook_ids': _facebookIds()
 		})
 
@@ -162,7 +164,7 @@ class EmailSpecialVN(View):
 		return render(request, page_template, {
 		'deal_name': "Email Special",
 		'discount_code': "EMAILSPECIALVN",
-		'paypal_code': "2W5EKE7QHVTJC",
+		'paypal_code': "CL85RC8K2Y8X2",
 		'facebook_ids': _facebookIds()
 		})
 
@@ -215,7 +217,7 @@ class FacebookVN(View):
 			'deal_name': "Facebook",
 			'discount_code': "FacebookSpecialVN",
 			'pixel_id': '212966222830033',
-			'paypal_code': "USREVDKDKHTP4",
+			'paypal_code': "XJMSSCHS29P46",
 			'facebook_ids': _facebookIds()
 			})
 
@@ -242,7 +244,7 @@ class HolidaySpecialVN(View):
 		return render(request, page_template, {
 			'deal_name': "Holiday Special",
 			'discount_code': "HolidaySpecialVN",
-			'paypal_code': "UYLT2LMLEB4XQ",
+			'paypal_code': "V47VX83XVKDWN",
 			'facebook_ids': _facebookIds()
 			})
 
@@ -2087,6 +2089,7 @@ class SignUp(View):
 		if response.status_code == 201:
 			#sign users in after they have successfully signed up
 			login_response = requests.post(settings.LOGIN_URL, headers=headers, json=body)
+			print("login requests body: ", body)
 			print("login requests: ", login_response.text, login_response.status_code)
 			#get session token to pass to voucher
 			session_token = json.loads(login_response.text)['session']
@@ -2121,20 +2124,21 @@ class Test(View):
 
 	def get(self, request):
 		# self.post_to_gsheet()
-		DIRNAME = os.path.dirname(__file__)
-		scope = ['https://spreadsheets.google.com/feeds','https://www.googleapis.com/auth/drive']
-		creds = ServiceAccountCredentials.from_json_keyfile_name(os.path.join(DIRNAME, 'client_secret.json'), scope)
-		client = gspread.authorize(creds)
-
-		rev_tracking_sheet = client.open_by_key('1ERYM7LsO5MvswOyThNQYtVcTxUXThWXOcQU19AIblaM').sheet1
-
-		month = rev_tracking_sheet.cell(2, 5, value_render_option='FORMULA').value
-
-		row = ["lifetime_memerbship", "testingcode", "vien@elsanow.io", "10/21/2018", month, "", "PayPal", "80%", "", "influencer", "internal campaign", 59.99]
-		rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+		# DIRNAME = os.path.dirname(__file__)
+		# scope = ['https://spreadsheets.google.com/feeds','https://www.googleapis.com/auth/drive']
+		# creds = ServiceAccountCredentials.from_json_keyfile_name(os.path.join(DIRNAME, 'client_secret.json'), scope)
+		# client = gspread.authorize(creds)
+		#
+		# rev_tracking_sheet = client.open_by_key('1ERYM7LsO5MvswOyThNQYtVcTxUXThWXOcQU19AIblaM').sheet1
+		#
+		# month = rev_tracking_sheet.cell(2, 5, value_render_option='FORMULA').value
+		#
+		# row = ["lifetime_memerbship", "testingcode", "vien@elsanow.io", "10/21/2018", month, "", "PayPal", "80%", "", "influencer", "internal campaign", 59.99]
+		# rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
 		# print("sheet cell 2", rev_tracking_sheet.row(1))
-		return HttpResponse("vien is awesome")
+		# return HttpResponse("vien is awesome")
+		return render(request, 'promo_campaigns/special_jp_template.html')
 
 	def post_to_gsheet(self):
 		# DIRNAME = os.path.dirname(__file__)
