@@ -64,17 +64,14 @@ class AppSpecialEN(View):
 		country = _getIP(request)
 		if(country == 'VN'):
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
-			paypal_code = 'VF6DFYDBH2M8Q'
 		elif(country == 'JP'):
 			page_template = 'promo_campaigns/new_holiday_template.html'
-			paypal_code = 'PUCPFPHZ3PNSN'
 		else:
 			page_template = 'promo_campaigns/new_holiday_template.html'
-			paypal_code = 'PUCPFPHZ3PNSN'
 		return render(request, page_template, {
 		'deal_name': "App Special",
 		'discount_code': "APPSPECIALEN",
-		'paypal_code': paypal_code,
+		'paypal_code': "PUCPFPHZ3PNSN",
 		'special_bogo_display': 'none !important;',
 		'facebook_ids': _facebookIds()
 		})
@@ -86,7 +83,7 @@ class AppSpecialVN(View):
 		return render(request, page_template, {
 		'deal_name': "App Special",
 		'discount_code': "APPSPECIALVN",
-		'paypal_code': "VF6DFYDBH2M8Q",
+		'paypal_code': "PUCPFPHZ3PNSN",
 		'special_bogo_display': 'none !important;',
 		'facebook_ids': _facebookIds()
 		})
@@ -122,17 +119,14 @@ class Day7SpecialEN(View):
 		country = _getIP(request)
 		if(country == 'VN'):
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
-			paypal_code = "TB9CU9JZNR3PN"
 		elif(country == 'JP'):
 			page_template = 'promo_campaigns/new_holiday_template.html'
-			paypal_code = "D45K8Z8WEAZ3W"
 		else:
 			page_template = 'promo_campaigns/new_holiday_template.html'
-			paypal_code = "D45K8Z8WEAZ3W"
 		return render(request, page_template, {
 		'deal_name': "Day 7",
 		'discount_code': "DAY7EN",
-		'paypal_code': paypal_code,
+		'paypal_code': "D45K8Z8WEAZ3W",
 		'facebook_ids': _facebookIds()
 		})
 
@@ -142,7 +136,7 @@ class Day7SpecialVN(View):
 		return render(request, page_template, {
 		'deal_name': "Day 7",
 		'discount_code': "DAY7VN",
-		'paypal_code': "TB9CU9JZNR3PN",
+		'paypal_code': "D45K8Z8WEAZ3W",
 		'facebook_ids': _facebookIds()
 		})
 
@@ -151,17 +145,14 @@ class EmailSpecialEN(View):
 		country = _getIP(request)
 		if(country == 'VN'):
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
-			paypal_code = "CL85RC8K2Y8X2"
 		elif(country == 'JP'):
 			page_template = 'promo_campaigns/new_holiday_template.html'
-			paypal_code = "2W5EKE7QHVTJC"
 		else:
 			page_template = 'promo_campaigns/new_holiday_template.html'
-			paypal_code = "2W5EKE7QHVTJC"
 		return render(request, page_template, {
 		'deal_name': "Email Special",
 		'discount_code': "EMAILSPECIALEN",
-		'paypal_code': paypal_code,
+		'paypal_code': "2W5EKE7QHVTJC",
 		'facebook_ids': _facebookIds()
 		})
 
@@ -171,7 +162,7 @@ class EmailSpecialVN(View):
 		return render(request, page_template, {
 		'deal_name': "Email Special",
 		'discount_code': "EMAILSPECIALVN",
-		'paypal_code': "CL85RC8K2Y8X2",
+		'paypal_code': "2W5EKE7QHVTJC",
 		'facebook_ids': _facebookIds()
 		})
 
@@ -205,18 +196,15 @@ class FacebookEN(View):
 		country = _getIP(request)
 		if(country == 'VN'):
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
-			paypal_code = "XJMSSCHS29P46"
 		elif(country == 'JP'):
 			page_template = 'promo_campaigns/new_holiday_template.html'
-			paypal_code = "USREVDKDKHTP4"
 		else:
 			page_template = 'promo_campaigns/new_holiday_template.html'
-			paypal_code = "USREVDKDKHTP4"
 		return render(request, page_template, {
 			'deal_name': "Facebook",
 			'discount_code': "FacebookSpecialEN",
 			'pixel_id': '212966222830033',
-			'paypal_code': paypal_code,
+			'paypal_code': "USREVDKDKHTP4",
 			'facebook_ids': _facebookIds()
 			})
 
@@ -227,7 +215,7 @@ class FacebookVN(View):
 			'deal_name': "Facebook",
 			'discount_code': "FacebookSpecialVN",
 			'pixel_id': '212966222830033',
-			'paypal_code': "XJMSSCHS29P46",
+			'paypal_code': "USREVDKDKHTP4",
 			'facebook_ids': _facebookIds()
 			})
 
@@ -237,13 +225,10 @@ class HolidaySpecial(View):
 		country = _getIP(request)
 		if(country == 'VN'):
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
-			paypal_code = "V47VX83XVKDWN"
 		elif(country == 'JP'):
 			page_template = 'promo_campaigns/new_holiday_template.html'
-			paypal_code = "UYLT2LMLEB4XQ"
 		else:
 			page_template = 'promo_campaigns/new_holiday_template.html'
-			paypal_code = "UYLT2LMLEB4XQ"
 		return render(request, page_template, {
 			'deal_name': "Holiday Special",
 			'discount_code': "HolidaySpecialEN",
@@ -257,7 +242,7 @@ class HolidaySpecialVN(View):
 		return render(request, page_template, {
 			'deal_name': "Holiday Special",
 			'discount_code': "HolidaySpecialVN",
-			'paypal_code': "V47VX83XVKDWN",
+			'paypal_code': "UYLT2LMLEB4XQ",
 			'facebook_ids': _facebookIds()
 			})
 
@@ -1697,8 +1682,9 @@ class PayPal(View):
 	def post_to_rev_tracking(self, client, membership, voucher_list, customer_email, formatted_date, discount_code, amt, discount_percent):
 		rev_tracking_sheet = client.open_by_key('1ERYM7LsO5MvswOyThNQYtVcTxUXThWXOcQU19AIblaM').sheet1
 		month = rev_tracking_sheet.cell(2, 5, value_render_option='FORMULA').value
+		# row = [membership, "testingcode", "vien@elsanow.io", "10/21/2018", month, "", "PayPal", "80%", "", "influencer", "internal campaign", amt]
 		for voucher in voucher_list:
-			row = [membership, voucher, customer_email, formatted_date, month, "", "PayPal", (discount_percent * .01), "", discount_code, discount_code, amt]
+			row = [membership, voucher, customer_email, formatted_date, month, "", "PayPal", discount_percent, "", discount_code, discount_code, amt]
 			rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
 		if discount_code == 'KINYUUNIKKI':
@@ -2136,21 +2122,20 @@ class Test(View):
 
 	def get(self, request):
 		# self.post_to_gsheet()
-		# DIRNAME = os.path.dirname(__file__)
-		# scope = ['https://spreadsheets.google.com/feeds','https://www.googleapis.com/auth/drive']
-		# creds = ServiceAccountCredentials.from_json_keyfile_name(os.path.join(DIRNAME, 'client_secret.json'), scope)
-		# client = gspread.authorize(creds)
-		#
-		# rev_tracking_sheet = client.open_by_key('1ERYM7LsO5MvswOyThNQYtVcTxUXThWXOcQU19AIblaM').sheet1
-		#
-		# month = rev_tracking_sheet.cell(2, 5, value_render_option='FORMULA').value
-		#
-		# row = ["lifetime_memerbship", "testingcode", "vien@elsanow.io", "10/21/2018", month, "", "PayPal", "80%", "", "influencer", "internal campaign", 59.99]
-		# rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+		DIRNAME = os.path.dirname(__file__)
+		scope = ['https://spreadsheets.google.com/feeds','https://www.googleapis.com/auth/drive']
+		creds = ServiceAccountCredentials.from_json_keyfile_name(os.path.join(DIRNAME, 'client_secret.json'), scope)
+		client = gspread.authorize(creds)
+
+		rev_tracking_sheet = client.open_by_key('1ERYM7LsO5MvswOyThNQYtVcTxUXThWXOcQU19AIblaM').sheet1
+
+		month = rev_tracking_sheet.cell(2, 5, value_render_option='FORMULA').value
+
+		row = ["lifetime_memerbship", "testingcode", "vien@elsanow.io", "10/21/2018", month, "", "PayPal", "80%", "", "influencer", "internal campaign", 59.99]
+		rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
 		# print("sheet cell 2", rev_tracking_sheet.row(1))
-		# return HttpResponse("vien is awesome")
-		return render(request, 'promo_campaigns/special_jp_template.html')
+		return HttpResponse("vien is awesome")
 
 	def post_to_gsheet(self):
 		# DIRNAME = os.path.dirname(__file__)
