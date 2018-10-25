@@ -2122,20 +2122,21 @@ class Test(View):
 
 	def get(self, request):
 		# self.post_to_gsheet()
-		DIRNAME = os.path.dirname(__file__)
-		scope = ['https://spreadsheets.google.com/feeds','https://www.googleapis.com/auth/drive']
-		creds = ServiceAccountCredentials.from_json_keyfile_name(os.path.join(DIRNAME, 'client_secret.json'), scope)
-		client = gspread.authorize(creds)
-
-		rev_tracking_sheet = client.open_by_key('1ERYM7LsO5MvswOyThNQYtVcTxUXThWXOcQU19AIblaM').sheet1
-
-		month = rev_tracking_sheet.cell(2, 5, value_render_option='FORMULA').value
-
-		row = ["lifetime_memerbship", "testingcode", "vien@elsanow.io", "10/21/2018", month, "", "PayPal", "80%", "", "influencer", "internal campaign", 59.99]
-		rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+		# DIRNAME = os.path.dirname(__file__)
+		# scope = ['https://spreadsheets.google.com/feeds','https://www.googleapis.com/auth/drive']
+		# creds = ServiceAccountCredentials.from_json_keyfile_name(os.path.join(DIRNAME, 'client_secret.json'), scope)
+		# client = gspread.authorize(creds)
+		#
+		# rev_tracking_sheet = client.open_by_key('1ERYM7LsO5MvswOyThNQYtVcTxUXThWXOcQU19AIblaM').sheet1
+		#
+		# month = rev_tracking_sheet.cell(2, 5, value_render_option='FORMULA').value
+		#
+		# row = ["lifetime_memerbship", "testingcode", "vien@elsanow.io", "10/21/2018", month, "", "PayPal", "80%", "", "influencer", "internal campaign", 59.99]
+		# rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
 		# print("sheet cell 2", rev_tracking_sheet.row(1))
-		return HttpResponse("vien is awesome")
+		# return HttpResponse("vien is awesome")
+		return render(request, 'promo_campaigns/special_jp_template.html')
 
 	def post_to_gsheet(self):
 		# DIRNAME = os.path.dirname(__file__)
