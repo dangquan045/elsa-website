@@ -64,8 +64,10 @@ class AppSpecialEN(View):
 		country = _getIP(request)
 		if(country == 'VN'):
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
+			paypal_code = "VF6DFYDBH2M8Q"
 		elif(country == 'JP'):
 			page_template = 'promo_campaigns/new_holiday_template.html'
+			paypal_code = "PUCPFPHZ3PNSN"
 		else:
 			page_template = 'promo_campaigns/new_holiday_template.html'
 		return render(request, page_template, {
@@ -83,7 +85,7 @@ class AppSpecialVN(View):
 		return render(request, page_template, {
 		'deal_name': "App Special",
 		'discount_code': "APPSPECIALVN",
-		'paypal_code': "PUCPFPHZ3PNSN",
+		'paypal_code': "VF6DFYDBH2M8Q",
 		'special_bogo_display': 'none !important;',
 		'facebook_ids': _facebookIds()
 		})
@@ -119,8 +121,9 @@ class Day7SpecialEN(View):
 		country = _getIP(request)
 		if(country == 'VN'):
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
-		elif(country == 'JP'):
-			page_template = 'promo_campaigns/new_holiday_template.html'
+			paypal_code = "TB9CU9JZNR3PN"
+		# elif(country == 'JP'):
+		# 	page_template = 'promo_campaigns/new_holiday_template.html'
 		else:
 			page_template = 'promo_campaigns/new_holiday_template.html'
 		return render(request, page_template, {
@@ -136,7 +139,7 @@ class Day7SpecialVN(View):
 		return render(request, page_template, {
 		'deal_name': "Day 7",
 		'discount_code': "DAY7VN",
-		'paypal_code': "D45K8Z8WEAZ3W",
+		'paypal_code': "TB9CU9JZNR3PN",
 		'facebook_ids': _facebookIds()
 		})
 
@@ -145,8 +148,9 @@ class EmailSpecialEN(View):
 		country = _getIP(request)
 		if(country == 'VN'):
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
-		elif(country == 'JP'):
-			page_template = 'promo_campaigns/new_holiday_template.html'
+			paypal_code = "CL85RC8K2Y8X2"
+		# elif(country == 'JP'):
+		# 	page_template = 'promo_campaigns/new_holiday_template.html'
 		else:
 			page_template = 'promo_campaigns/new_holiday_template.html'
 		return render(request, page_template, {
@@ -162,7 +166,7 @@ class EmailSpecialVN(View):
 		return render(request, page_template, {
 		'deal_name': "Email Special",
 		'discount_code': "EMAILSPECIALVN",
-		'paypal_code': "2W5EKE7QHVTJC",
+		'paypal_code': "CL85RC8K2Y8X2",
 		'facebook_ids': _facebookIds()
 		})
 
@@ -196,8 +200,9 @@ class FacebookEN(View):
 		country = _getIP(request)
 		if(country == 'VN'):
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
-		elif(country == 'JP'):
-			page_template = 'promo_campaigns/new_holiday_template.html'
+			paypal_code = "XJMSSCHS29P46"
+		# elif(country == 'JP'):
+		# 	page_template = 'promo_campaigns/new_holiday_template.html'
 		else:
 			page_template = 'promo_campaigns/new_holiday_template.html'
 		return render(request, page_template, {
@@ -215,7 +220,7 @@ class FacebookVN(View):
 			'deal_name': "Facebook",
 			'discount_code': "FacebookSpecialVN",
 			'pixel_id': '212966222830033',
-			'paypal_code': "USREVDKDKHTP4",
+			'paypal_code': "XJMSSCHS29P46",
 			'facebook_ids': _facebookIds()
 			})
 
@@ -225,8 +230,9 @@ class HolidaySpecial(View):
 		country = _getIP(request)
 		if(country == 'VN'):
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
-		elif(country == 'JP'):
-			page_template = 'promo_campaigns/new_holiday_template.html'
+			paypal_code = "V47VX83XVKDWN"
+			# elif(country == 'JP'):
+			# 	page_template = 'promo_campaigns/new_holiday_template.html'
 		else:
 			page_template = 'promo_campaigns/new_holiday_template.html'
 		return render(request, page_template, {
@@ -242,7 +248,7 @@ class HolidaySpecialVN(View):
 		return render(request, page_template, {
 			'deal_name': "Holiday Special",
 			'discount_code': "HolidaySpecialVN",
-			'paypal_code': "UYLT2LMLEB4XQ",
+			'paypal_code': "V47VX83XVKDWN",
 			'facebook_ids': _facebookIds()
 			})
 
@@ -1720,7 +1726,7 @@ class PayPal(View):
 		month = rev_tracking_sheet.cell(2, 5, value_render_option='FORMULA').value
 		# row = [membership, "testingcode", "vien@elsanow.io", "10/21/2018", month, "", "PayPal", "80%", "", "influencer", "internal campaign", amt]
 		for voucher in voucher_list:
-			row = [membership, voucher, customer_email, formatted_date, month, "", "PayPal", discount_percent, "", discount_code, discount_code, amt]
+			row = [membership, voucher, customer_email, formatted_date, month, "", "PayPal", (discount_percent*.01), "", discount_code, discount_code, amt]
 			rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
 		if discount_code == 'KINYUUNIKKI':
@@ -2096,6 +2102,7 @@ class SignUp(View):
 
 	def post(self, request):
 		# form params
+		user_ip = _getIP(request)
 		username = request.POST.get('username')
 		email = request.POST.get('email')
 		password = request.POST.get('password')
@@ -2110,7 +2117,7 @@ class SignUp(View):
 		else:
 			SIGNUP_URL = settings.SIGNUP_URL
 			TOKEN = settings.PRODUCTION_TOKEN
-		headers = {"x-access-token": TOKEN}
+		headers = {"x-access-token": TOKEN, "HTTP_X_FORWARDED_FOR": user_ip}
 		# check if it is a fb signup
 		if request_type == "fb_signup":
 			body = {"facebook_token": facebook_token, "finish_onboard": finish_onboard}
