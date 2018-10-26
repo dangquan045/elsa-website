@@ -1727,6 +1727,7 @@ class PayPal(View):
 		# row = [membership, "testingcode", "vien@elsanow.io", "10/21/2018", month, "", "PayPal", "80%", "", "influencer", "internal campaign", amt]
 		for voucher in voucher_list:
 			row = [membership, voucher, customer_email, formatted_date, month, "", "PayPal", (discount_percent*.01), "", discount_code, discount_code, amt]
+			print("rev tracking row: ", row)
 			rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
 		if discount_code == 'KINYUUNIKKI':
