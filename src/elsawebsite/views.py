@@ -1729,7 +1729,7 @@ class PayPal(View):
 			row = [membership, voucher, customer_email, formatted_date, month, "", "PayPal", (discount_percent*.01), "", discount_code, discount_code, amt]
 			print("rev tracking row: ", row)
 			rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
-
+			print(rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED"))
 		if discount_code == 'KINYUUNIKKI':
 			sheet = client.open_by_key('1b20UK8Az-8HrDvT1TXeozHLd-LlBjAAQnKtJZhJyDME').sheet1
 			month = sheet.cell(2, 5, value_render_option='FORMULA').value
