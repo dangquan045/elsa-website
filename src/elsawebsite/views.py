@@ -1031,7 +1031,7 @@ class ElsaVNOneYear(View):
 		return render(request, 'vn/new_index_split_price.html', {"facebook_adset": facebook_adset,
 													 "source": source,
 													 "campaign": campaign,
-													 "lead_source": "LP4-1-year",
+													 "lead_source": "LP1",
 													 "is_one_year": True,
 													 })
 
@@ -1049,7 +1049,7 @@ class ElsaVNLifetime(View):
 		return render(request, 'vn/new_index_split_price.html', {"facebook_adset": facebook_adset,
 													 "source": source,
 													 "campaign": campaign,
-													 "lead_source": "LP3-Lifetime",
+													 "lead_source": "LP1",
 													 "is_one_year": False,
 													 })
 
@@ -2118,7 +2118,7 @@ class SignUp(View):
 		else:
 			SIGNUP_URL = settings.SIGNUP_URL
 			TOKEN = settings.PRODUCTION_TOKEN
-		headers = {"x-access-token": TOKEN, "HTTP_X_FORWARDED_FOR": user_ip}
+		headers = {"x-access-token": TOKEN, "X-Forwarded-For": user_ip}
 		# check if it is a fb signup
 		if request_type == "fb_signup":
 			body = {"facebook_token": facebook_token, "finish_onboard": finish_onboard}
