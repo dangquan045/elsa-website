@@ -2103,7 +2103,6 @@ class SignUp(View):
 
 	def post(self, request):
 		# form params
-		user_ip = _getIP(request)
 		username = request.POST.get('username')
 		email = request.POST.get('email')
 		password = request.POST.get('password')
@@ -2111,6 +2110,17 @@ class SignUp(View):
 		facebook_token = request.POST.get('facebook_token')
 		request_type = request.POST.get('type')
 		server = request.POST.get('server')
+		user_ip = ""
+		# print("x_forwarded_for", x_forwarded_for)
+		try:
+			x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
+			if x_forwarded_for:
+				user_ip = x_forwarded_for.split(',')[0]
+			else:
+				user_ip = request.META.get('REMOTE_ADDR')
+			# print("ip: ", user_ip)
+		except Exception as e:
+			print("sign up ip failed: ", e)
 		# change urls and tokens there's a server params in url
 		if server == 'staging':
 			SIGNUP_URL = settings.STAGING_SIGNUP_URL
@@ -2119,6 +2129,7 @@ class SignUp(View):
 			SIGNUP_URL = settings.SIGNUP_URL
 			TOKEN = settings.PRODUCTION_TOKEN
 		headers = {"x-access-token": TOKEN, "X-Forwarded-For": user_ip}
+		print("headers: ", headers)
 		# check if it is a fb signup
 		if request_type == "fb_signup":
 			body = {"facebook_token": facebook_token, "finish_onboard": finish_onboard}
