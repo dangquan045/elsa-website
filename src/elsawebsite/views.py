@@ -66,8 +66,8 @@ class AppSpecialEN(View):
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
 			paypal_code = "VF6DFYDBH2M8Q"
 		elif(country == 'JP'):
-			page_template = 'promo_campaigns/new_holiday_template.html'
-			paypal_code = "PUCPFPHZ3PNSN"
+			page_template = 'promo_campaigns/special_jp_template.html'
+			paypal_code = "8RMNU457L6Q8G"
 		else:
 			page_template = 'promo_campaigns/new_holiday_template.html'
 		return render(request, page_template, {
