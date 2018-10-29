@@ -19,7 +19,7 @@ from django.conf import settings
 from django.contrib.gis.geoip2 import GeoIP2
 from django.core.mail import EmailMultiAlternatives
 from django.core.mail import send_mail
-from django.shortcuts import render
+from django.shortcuts import (redirect, render)
 from django.template.loader import get_template
 from django.template import Context
 from django.views.generic import TemplateView
@@ -2161,6 +2161,27 @@ def resetPassword(request):
 			return render(request, 'pages/login.html', {"error": message})
 		else:
 			return render(request, 'pages/login.html', {"error": "Invalid Email Address"})
+
+class ResetPassView(View):
+	def get(self, request):
+		hash = request.GET.get('h')
+		if not hash:
+			return redirect('login')
+		return render(request, 'pages/reset-password.html', {"hash": hash})
+
+
+	def post(self, request):
+		hash = request.GET.get('h')
+		password = request.POST.get('password')
+		LOGIN_URL = settings.PRODUCTION_URL + "/api/v1/password/reset"
+		TOKEN = settings.PRODUCTION_TOKEN
+		headers = {"x-access-token": TOKEN}
+		data = {
+			"hash": hash,
+			"password": password
+		}
+		response = requests.post(LOGIN_URL, headers=headers, json=data)
+		return HttpResponse(json.dumps({'status' : response.status_code}), content_type='application/json', status=response.status_code)
 
 class Test(View):
 
