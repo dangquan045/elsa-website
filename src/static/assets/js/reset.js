@@ -29,7 +29,7 @@ resetPassword.submitReset = function () {
                     	resetPassword.showError(true, msg);
                 },
                 200: function () {
-                	$('#login-screen').html(new EJS({url: '/static/assets/v2/tpl/resetpass.ejs'}).render());
+                	$('#login-screen').html(new EJS({url: '/assets/v2/tpl/resetpass.ejs'}).render());
                 },
                 500: function (event) {
                     var newDoc = document.open("text/html", "replace");
