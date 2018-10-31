@@ -1204,31 +1204,49 @@ class UpdateShipment(View):
 			record_id = request.POST.get('partner_id')
 			print("Status_code: ", status_code, ". Record_id: ", record_id)
 			if status_code == -1:
-				status = "Cancelled Order"
+				status = "Huy don hang"
 			elif status_code == 1:
-				status = "Not Accepted"
+				status = "Chua tiep nhan"
 			elif status_code == 2:
-				status = "Accepted"
+				status = "Da tiep nhan"
 			elif status_code == 3:
-				status = "Picked/In store"
+				status = "Da lay hang / Da nhap kho"
 			elif status_code == 4:
-				status = "Delivering"
+				status = "Da dieu phoi giao hang / Dang giao hang"
 			elif status_code == 5:
-				status = "Delivered"
+				status = "Da giao hang / Chua doi soat"
+			elif status_code == 6:
+				status = "Da doi soat"
 			elif status_code == 7:
-				status = "Failed to pickup"
+				status = "Khong lay hang duoc"
 			elif status_code == 8:
-				status = "Delay Pickup"
+				status = "Hoan lay hang"
 			elif status_code == 9:
-				status = "Failed to Deliver"
+				status = "Khong giao duoc hang"
 			elif status_code == 10:
-				status = "Delay Deliver"
+				status = "Delay giao hang"
+			elif status_code == 11:
+				status = "Da doi soat cong no tra hang"
 			elif status_code == 12:
-				status = "Picking up"
+				status = "Da dieu phoi lay hang / dang lay hang"
+			elif status_code == 13:
+				status = "Don hang boi hoan"
 			elif status_code == 20:
-				status = "Returning"
+				status = "Dang tra hang (COD cam hang di tra)"
 			elif status_code == 21:
-				status = "Returned"
+				status = "Da tra hang (COD da tra xong hang)"
+			elif status_code == 123:
+				status = "Shipper bao da lay hang"
+			elif status_code == 127:
+				status = "Shipper bao khong lay duoc hang"
+			elif status_code == 128:
+				status = "Shipper bao delay lay hang"
+			elif status_code == 45:
+				status = "Shipper bao da giao hang"
+			elif status_code == 49:
+				status = "Shipper bao khong giao duoc hang"
+			elif status_code == 410:
+				status = "Shipper bao delay giao hang"
 			else:
 				status = "Undetermined"
 			url= "https://www.zohoapis.com/crm/v2/Deals/" + record_id
