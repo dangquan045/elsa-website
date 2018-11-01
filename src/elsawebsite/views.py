@@ -2326,7 +2326,7 @@ class AjaxPayment(View):
 				"Last_Name": name,
 				"Phone": phone,
 				"Email": email,
-				"Lead_Source": "Landing Page",
+				"Lead_Source": "AppSpecial",
 				"Package" : membership,
 				"FB_AD_SET": facebook_adset,
 				"UTM_Source": utm_source,
@@ -2338,7 +2338,6 @@ class AjaxPayment(View):
 		try:
 			response = requests.post(url, json=data, headers=headers)
 			json_data = json.loads(response.text)["data"][0]
-			print(json_data)
 			id = json_data['details']['id']
 		except Exception as e:
 			print("Post Payment failed: ", e)

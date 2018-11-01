@@ -847,100 +847,71 @@
 				<div class="form-holder col-md-10 col-md-offset-1 col-xs-12">
                          {% if is_one_year %}
                              <form action="/payment-vn-1-year" method="POST">
+                             <div class="row" style="margin-bottom: 10px;">
+                                    <div class="col-md-12 col-xs-12 pull-right text-center">
+                                        <center>
+                                            <h2><strong>ĐĂNG KÝ LIỀN TAY - HỌC NÓI SIÊU HAY</strong></h2>
+                                            <p style="color: red">Chỉ với <strong>689.000</strong> vnd/năm</p>
+                                        </center>
+                                    </div>
+                                </div>
                          {% else %}
                              <form action="/payment-vn-lifetime" method="POST">
+
+                             <div class="row" style="margin-bottom: 10px;">
+                                 <div class="col-md-12 col-xs-12 pull-right text-center">
+                                     <center>
+                                         <h2>
+                                             <strong> ĐĂNG KÝ LIỀN TAY<br/>
+                                             NHẬN NGAY ƯU ĐÃI
+                                                 <img width="70" height="70" src="{% static "assets/vn/images/80-off.png" %}"  style="position: absolute;top: 20px;margin-left: 10px;">
+                                             </strong>
+
+                                         </h2>
+
+                                     </center>
+                                 </div>
+                             </div>
                          {% endif %}
-						<div class="row" style="margin-bottom: 10px;">
-							<div class="col-md-12 col-xs-12 pull-right text-center">
-								<center>
-									<h2><strong>ĐĂNG KÝ NGAY</strong></h2>
-									<p><strong>Tiết kiệm học phí tới 20% trong tháng này</strong></p>
-								</center>
-							</div>
-						</div>
+
 						<div class="row">
 							<div class="col-md-12 col-xs-12 formbox">
 								<div class="col-md-4 col-xs-12">
 									<div class="row">
+                                    <div class="col-md-12 col-sm-6 col-xs-12">
                                         {% if is_one_year %}
-                                           <div class="col-md-12 col-sm-6 col-xs-12">
+
                                             <input type="hidden" name="membership" value="one_year_credit" id="one_year_credit" style="box-shadow: none;border:0;">
-											<div class=" text-center permission" style="padding-left: 0;">
-                                                <label for="membership">
-													<p class="desktop" style="font-size: 18px;">
-														<span>
-															<strong>689,000 VNĐ</strong>
-														</span>
-													</p>
-													<p class="mobile" style="font-size: 16px;">
-														Học phí 1 năm<br/>
-														<!-- <del>689,000</del> <br/> -->
-														<span style="color:red;">
-															<strong>689,000 VNĐ</strong>
-														</span>
-													</p>
+                                            <h4>Học cùng ELSA để trải nghiệm</h4>
 
-												</label>
-                                                <img src="{% static "assets/vn/images/giam20.png" %}" class="giam20" style="margin-left: 0px;margin-top: -70px;">
-
-                                                <ul class="list-styled text-left">
-														<li>
-																<i class="fa fa-check"></i>
-																800+ bài học, 22 chủ đề thực tiễn trong cuộc sống như Kinh Doanh, Tài Chính, Du Lịch, v.v..
-														</li>
-														<li>
-																<i class="fa fa-check"></i>
-                                                            Lộ trình học được thiết kế bài bản, thông minh dựa trên trình độ của từng người dùng.
-														</li>
-														<li>
-																<i class="fa fa-check"></i>
-																Từ điển phát âm với videos giúp bạn học phát âm những từ vựng yêu thích.
-														</li>
-												</ul>
-											</div>
-
-										</div>
                                         {% else %}
-                                            <div class="col-md-12 col-sm-6 col-xs-12">
-                                            <input type="hidden" name="membership" value="lifetime_membership" id="lifetime_membership">
-											<div class=" text-center permission" style="padding-left: 0;">
-                                                <label for="membership">
-													<p class="desktop" style="font-size: 18px;">
-														<del>9,129,000</del> <br/>
-                                                        <span style="color:red;">
-															<strong>1.825.000 VNĐ</strong>
-														</span>
-													</p>
-													<p class="mobile" style="font-size: 16px;">
-														Học phí 1 năm<br/>
-														<!-- <del>689,000</del> <br/> -->
-														<span style="color:red;">
-															<strong>689,000 VNĐ</strong>
-														</span>
-													</p>
-
-												</label>
-                                                <img src="{% static "assets/vn/images/giam80.png" %}" class="giam20" style="margin-left: 0px;margin-top: -70px;">
-
-                                                <ul class="list-styled text-left">
-														<li>
-																<i class="fa fa-check"></i>
-																800+ bài học, 22 chủ đề thực tiễn trong cuộc sống như Kinh Doanh, Tài Chính, Du Lịch, v.v..
-														</li>
-														<li>
-																<i class="fa fa-check"></i>
-                                                            Lộ trình học được thiết kế bài bản, thông minh dựa trên trình độ của từng người dùng.
-														</li>
-														<li>
-																<i class="fa fa-check"></i>
-																Từ điển phát âm với videos giúp bạn học phát âm những từ vựng yêu thích.
-														</li>
-												</ul>
-											</div>
-
-										</div>
+                                            <p style="color: red">
+                                             Học phí trọn đời chỉ còn <del>9.129.000</del>
+                                            <b>1.825.000 </b>vnd
+                                            </p>
                                         {% endif %}
-
+                                        <div class=" text-center permission" style="padding-left: 0;">
+                                            <ul class="list-unstyled text-left" style="font-size: 20px;">
+                                                <li>
+                                                    <i class="fa fa-check"></i>
+                                                    <strong>Lộ trình</strong> học chuyên biệt, bài bản
+                                                </li>
+                                                <li>
+                                                    <i class="fa fa-check"></i>
+                                                    <strong>800+</strong> bài học thực tiễn
+                                                </li>
+                                                <li>
+                                                    <i class="fa fa-check"></i>
+                                                    <strong>22+</strong> chủ đề đa dạng & thân thuộc, cập nhật thường
+                                                    xuyên
+                                                </li>
+                                                <li>
+                                                    <i class="fa fa-check"></i>
+                                                    <strong>Từ điển phát âm</strong> độc đáo
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
 									</div>
 								</div>
 								<div class="col-md-8 col-xs-12">
