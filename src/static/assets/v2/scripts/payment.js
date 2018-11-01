@@ -65,11 +65,42 @@ payment.getDataForm = function(id){
         });
     return data;
 }
-
+payment.isPhoneValid = function() {
+    var flag = false;
+    var phone = payment.information.phone;
+    phone = phone.replace('(+84)', '0');
+    phone = phone.replace('+84', '0');
+    phone = phone.replace('0084', '0');
+    phone = phone.replace(/ /g, '');
+    if (phone != '') {
+        if (phone.length == 10) {
+            if (phone.match(/^\d{10}/)) {
+                flag = true;
+            }
+        } else if (phone.length == 11) {
+            if (phone.match(/^\d{11}/)) {
+                flag = true;
+            }
+        }
+    }
+    return flag;
+}
+payment.isEmailValid = function() {
+    var reg = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,24}))$/
+    return (payment.information.email == "")? "" : (reg.test(payment.information.email)) ? true : false;
+}
 payment.step2 = function () {
     payment.information = payment.getDataForm('step-1');
     if(!payment.canNextToStep2()){
         alert('Vui lòng điền đầy đủ thông tin')
+        return
+    }
+    if(!payment.isEmailValid()){
+        alert('Sai định dạng email')
+        return
+    }
+    if(!payment.isPhoneValid()){
+        alert('Sai định dạng số điện thoại')
         return
     }
     popup.close('popup-step-1')
@@ -132,5 +163,5 @@ payment.step3 = function () {
 payment.finish = function () {
      var formAddress = payment.getDataForm('step-3');
      var address = 'Note: ' + formAddress['note'] + '. Address:' + formAddress['address'] + ',' +formAddress['ward'] + ',' +formAddress['district'] + ',' +formAddress['city'];
-     window.location = '/payment?record_id='+payment.record_id+'&Email='+payment.information.email+'&Last+Name='+payment.information.name+'&Phone='+payment.information.name+'&Street='+address
+     window.location = '/payment?record_id='+payment.record_id+'&Email='+payment.information.email+'&Last+Name='+payment.information.name+'&Phone='+payment.information.phone+'&Street='+address
 }

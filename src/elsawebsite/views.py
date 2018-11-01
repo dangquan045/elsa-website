@@ -2333,7 +2333,6 @@ class AjaxPayment(View):
 		try:
 			response = requests.post(url, json=data, headers=headers)
 			json_data = json.loads(response.text)["data"][0]
-			print(json_data)
 			id = json_data['details']['id']
 		except Exception as e:
 			print("Post Payment failed: ", e)
