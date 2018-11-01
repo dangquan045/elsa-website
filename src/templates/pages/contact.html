@@ -220,23 +220,33 @@
 			</div><!-- end of top content -->
 
 			<div class="container" style="width: 75%; text-align: left !important;">
-				<h1>We would love to hear from you!</h1>
-				<form method="POST" action="https://formspree.io/support@elsanow.io">
-					<div class="form-group">
-						<label for="name">Name:</label>
-						<input type="text" class="form-control" name="name" placeholder="First Last">
-					</div>
-					<div class="form-group">
-						<label for="_replyto">Email address:</label>
-						<input type="email" class="form-control" name="_replyto" placeholder="your@email.com">
-					</div>
-					<div class="form-group">
-						<label for="message">Message:</label><br>
-						<textarea style="padding: 10px; width: 100%;" name="message" id="message" placeholder="Leave a message!"></textarea>
-					</div>
-			</div>
-					<button type="submit" style="text-align: center !important;" class="btn btn-default">Submit</button>
-				</form>
+				{% if msg %}
+					<h1>Thank you for contacting us! Please make sure to check your spam and junk folder as well. We'll be in touch shortly. </h1>
+
+				{% else %}
+					<h1>We would love to hear from you!</h1>
+					<form method="POST" action="/contact">
+						<div class="form-group">
+							<label for="name">Name:</label>
+							<input type="text" class="form-control" name="name" placeholder="First Last">
+						</div>
+						<div class="form-group">
+							<label for="_replyto">Email address:</label>
+							<!-- <input type="email" class="form-control" name="_replyto" placeholder="your@email.com"> -->
+							<input type="email" class="form-control" name="email" placeholder="your@email.com">
+						</div>
+						<div class="form-group">
+							<label for="message">Message:</label><br>
+							<textarea style="padding: 10px; width: 100%;" name="message" id="message" placeholder="Leave a message!"></textarea>
+						</div>
+						<button type="submit" style="text-align: center !important;" class="btn btn-default">Submit</button>
+					</form>
+				{% endif %}
+				</div>
+
+
+
+
 
 
 				<!-- Footer -->
@@ -255,7 +265,7 @@
 							</div>
 							<div class="row">
 										<div class="col-sm-12 footer-copyright">
-											&copy; ELSA 2017 <br> 121 Day Street, San Francisco, CA 94131
+											&copy; ELSA 2018 <br> 121 Day Street, San Francisco, CA 94131
 										</div>
 							</div>
 							<div class="row">

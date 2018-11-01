@@ -676,7 +676,7 @@ class KevinKien(View):
 
 class Kinyuunikki(View):
 	def get(self, request):
-		return render(request, 'promo_campaigns/english_template.html', {
+		return render(request, 'promo_campaigns/english_template_newprice.html', {
 		"name": "Kinyuunikki",
 		"discount_code": "kinyuunikki",
 		# "paypal_ID": "6VRYBU24T8T62", #shopping cart
@@ -693,7 +693,7 @@ class MaiLam(View):
 
 class MikaringoJuice(View):
 	def get(self, request):
-		return render(request, 'promo_campaigns/english_template.html', {
+		return render(request, 'promo_campaigns/english_template_newprice.html', {
 		"name": "Mikaringo Juice",
 		"discount_code": "MIKARINGOJUICE",
 		"paypal_ID": "D9YK9T9JVD3VA", #buy now
@@ -853,7 +853,7 @@ class Choimirai(View):
 
 class MakeEasierYourLearning(View):
 	def get(self, request):
-		return render(request, 'promo_campaigns/english_template.html', {
+		return render(request, 'promo_campaigns/english_template_newprice.html', {
 		"name": "Make Easier Your Learning",
 		"discount_code": "makeeasieryourlearning",
 		# "paypal_ID": "XEQBKYSNMDYB4", #shopping cart
@@ -862,7 +862,7 @@ class MakeEasierYourLearning(View):
 
 class NikPeachey(View):
 	def get(self, request):
-		return render(request, 'promo_campaigns/english_template.html', {
+		return render(request, 'promo_campaigns/english_template_newprice.html', {
 		"name": "Nik Peachey",
 		"discount_code": "NikPeachey",
 		# "paypal_ID": "8U2ZCGL62A68E", #shopping cart
@@ -883,7 +883,7 @@ class Phil(View):
 
 class ToFluency(View):
 	def get(self, request):
-		return render(request, 'promo_campaigns/english_template.html', {
+		return render(request, 'promo_campaigns/english_template_newprice.html', {
 		"name": "To Fluency",
 		"discount_code": "TOFLUENCY",
 		# "paypal_ID": "TGU93G5JKFUGC", #shopping cart
@@ -989,7 +989,7 @@ class ElsaVNSPECIAL(View):
 
 class Son(View):
 	def get(self, request):
-		return render(request, 'promo_campaigns/english_template.html', {'paypal_ID': '36P4YHTQQY4XE'})
+		return render(request, 'promo_campaigns/english_template_newprice.html', {'paypal_ID': '36P4YHTQQY4XE'})
 
 class RegularPayment(View):
 	def get(self, request):
