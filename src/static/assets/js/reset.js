@@ -13,7 +13,6 @@ resetPassword.submitReset = function () {
        	resetPassword.showError(true, msg);
     } else {
 		resetPassword.showError();
-		console.log(passwordInput)
         $.ajax({
             type: "POST",
             data: {
