@@ -2321,7 +2321,7 @@ class AjaxPayment(View):
 				"Last_Name": name,
 				"Phone": phone,
 				"Email": email,
-				"Lead_Source": "Landing Page",
+				"Lead_Source": "AppSpecial",
 				"Package" : membership,
 				"FB_AD_SET": facebook_adset,
 				"UTM_Source": utm_source,
