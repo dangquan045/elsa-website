@@ -1031,7 +1031,7 @@ class ElsaVNOneYear(View):
 		return render(request, 'vn/new_index_split_price.html', {"facebook_adset": facebook_adset,
 													 "source": source,
 													 "campaign": campaign,
-													 "lead_source": "LP1",
+													 "lead_source": "LP4-1-year",
 													 "is_one_year": True,
 													 })
 
@@ -1049,7 +1049,7 @@ class ElsaVNLifetime(View):
 		return render(request, 'vn/new_index_split_price.html', {"facebook_adset": facebook_adset,
 													 "source": source,
 													 "campaign": campaign,
-													 "lead_source": "LP1",
+													 "lead_source": "LP3-lifetime",
 													 "is_one_year": False,
 													 })
 

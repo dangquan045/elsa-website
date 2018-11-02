@@ -92,7 +92,13 @@
 							<a href="#dangki" class="btn buttonred scrollToDangKy">
 								ĐĂNG KÝ NGAY
 							</a>
-							<p class="rednote"><strong>Tiết kiệm học phí tới 80% trong tháng này</strong></p>
+
+							<p class="rednote"><strong>
+                                {% if not is_one_year %}
+                                Tiết kiệm học phí tới 80% trong tháng này
+                                 {% endif %}
+                            </strong></p>
+
 						</div>
 					</div>
 					<div class="row">
@@ -200,7 +206,11 @@
 					<h3>
 						<strong>Đừng để bị bỏ lại phía sau, hãy thực hiện ước mơ của mình với ELSA Speak!</strong>
 					</h3>
-					<p class="greennote1"><strong>Tiết kiệm học phí tới 80% trong tháng này</strong></p>
+					<p class="greennote1"><strong>
+                         {% if not is_one_year %}
+                        Tiết kiệm học phí tới 80% trong tháng này
+                        {% endif %}
+                    </strong></p>
 					<a href="#dangki" class="btn buttonred scrollToDangKy">
 						ĐĂNG KÝ ngay
 					</a>
@@ -421,7 +431,9 @@
 			</div>
 			<div class="row text-center">
 				<div class="col-md-12 col-xs-12">
-					<p class="greennote1"><strong>Tiết kiệm học phí tới 80% trong tháng này</strong></p>
+					<p class="greennote1"><strong>{% if not is_one_year %}
+                        Tiết kiệm học phí tới 80% trong tháng này
+                        {% endif %}</strong></p>
 					<a href="#dangki" class="btn buttonred scrollToDangKy">
 						ĐĂNG KÝ NGAY
 					</a>
@@ -693,7 +705,11 @@
 					</div>
 					<div class="row text-center">
 						<div class="col-md-12 col-xs-12">
-							<p class="greennote1"><strong>Tiết kiệm học phí tới 80% trong tháng này</strong></p>
+							<p class="greennote1"><strong>
+                                {% if not is_one_year %}
+                        Tiết kiệm học phí tới 80% trong tháng này
+                        {% endif %}
+                            </strong></p>
 							<a href="#dangki" class="btn buttonred scrollToDangKy">
 								ĐĂNG KÝ ngay
 							</a>
@@ -851,7 +867,7 @@
                                     <div class="col-md-12 col-xs-12 pull-right text-center">
                                         <center>
                                             <h2><strong>ĐĂNG KÝ LIỀN TAY - HỌC NÓI SIÊU HAY</strong></h2>
-                                            <p style="color: red">Chỉ với <strong>689.000</strong> vnd/năm</p>
+                                            <p style="color: red; font-size: 36px">Chỉ với <strong>689.000</strong> vnd/năm</p>
                                         </center>
                                     </div>
                                 </div>
@@ -887,7 +903,7 @@
                                         {% else %}
                                             <p style="color: red">
                                              Học phí trọn đời chỉ còn <del>9.129.000</del>
-                                            <b>1.825.000 </b>vnd
+                                            <b style="font-size: 28px">1.825.000 </b>vnd
                                             </p>
                                         {% endif %}
                                         <div class=" text-center permission" style="padding-left: 0;">
