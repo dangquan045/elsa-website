@@ -70,10 +70,11 @@ class AppSpecialEN(View):
 			paypal_code = "8RMNU457L6Q8G"
 		else:
 			page_template = 'promo_campaigns/new_holiday_template.html'
+			paypal_code = "PUCPFPHZ3PNSN"
 		return render(request, page_template, {
 		'deal_name': "App Special",
 		'discount_code': "APPSPECIALEN",
-		'paypal_code': "PUCPFPHZ3PNSN",
+		'paypal_code': paypal_code,
 		'special_bogo_display': 'none !important;',
 		'facebook_ids': _facebookIds()
 		})
