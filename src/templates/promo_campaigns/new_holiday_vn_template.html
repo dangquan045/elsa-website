@@ -299,7 +299,35 @@
 				</div>
 		</div>
 </section>
+{% if show_teacher%}
+<section class="elsa-section section-guide">
+		<div class="container">
+				<div class="row">
 
+						<div class="col-12 col-md-7 col-lg-6 d-flex align-items-center order-1 order-md-1">
+								<div class="info w-100">
+										<h2 class="elsa-title-2 title font-weight-bold wow fadeInUp">
+												Ưu đãi lên đến <span class="text-danger">20%</span> hấp dẫn cho giáo viên khi đăng ký số lượng lớn.
+										</h2>
+										<div class="description text-secondary wow fadeInUp" data-wow-delay="0.25s">
+												<p>Giáo viên có thể quản lý học viên học với ELSA bằng Teacher Dashboard Liên hệ
+                                                    <a href="mailto:teacher@elsanow.io" target="_top" class="font-weight-semibold text-danger">teacher@elsanow.io</a>
+                                                </p>
+										</div>
+										<a target="_top" href="mailto:teacher@elsanow.io"
+											 class="btn btn-cta btn-info btn-lg font-weight-bold text-uppercase wow fadeInUp"
+											 data-wow-delay="0.5s">Liên hệ ngay</a>
+								</div>
+						</div>
+                    <div class="col-12 col-md-5 col-lg-6 d-flex align-items-center text-center order-2 order-md-2">
+								<div class="thumbnail w-100 wow fadeInLeft">
+										<img src="{% static "assets/v2/images/teacher.svg" %}" alt="Ưu đãi lên đến 20% hấp dẫn cho giáo viên khi đăng ký số lượng lớn." class="img-fluid">
+								</div>
+						</div>
+				</div>
+		</div>
+</section>
+{% endif %}
 <section class="elsa-section section-guide">
 		<div class="container">
 				<div class="row">
