@@ -201,6 +201,13 @@ urlpatterns = [
 
 	url(r"^ajax-payment", views.AjaxPayment.as_view(), name="ajax-payment"),
 
+	url(r"^v2/home", views.Homev2.as_view(), name="v2-home"),
+	url(r"^products", views.Products.as_view(), name="v2-product"),
+	url(r"^faqs", views.Faqs.as_view(), name="v2-faqs"),
+	url(r"^v2/about", views.Aboutv2.as_view(), name="v2-about"),
+	url(r"^v2/contact", views.Contactv2.as_view(), name="v2-contact"),
+	url(r"^v2/careers", views.Careersv2.as_view(), name="v2-careers"),
+
 
 	# url(r"^staging$", views.StagingView.as_view(), name="staging"),
 ]
