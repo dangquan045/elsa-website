@@ -171,6 +171,17 @@ class EmailSpecialVN(View):
 		'facebook_ids': _facebookIds()
 		})
 
+class PressVN(View):
+	def get(self, request):
+		page_template = 'promo_campaigns/new_holiday_vn_template.html'
+		return render(request, page_template, {
+		'deal_name': "Press",
+		'discount_code': "PRESS",
+		'paypal_code': "CL85RC8K2Y8X2",
+		'show_teacher': True,
+		'facebook_ids': _facebookIds()
+		})
+
 class FBInboxEN(View):
 	def get(self, request):
 		country = _getIP(request)

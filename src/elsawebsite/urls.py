@@ -153,6 +153,7 @@ urlpatterns = [
 	url(r"^(?i)emailspecial$", views.EmailSpecialEN.as_view(), name="emailspecial-en"),
 	url(r"^(?i)holidaySpecial$", views.HolidaySpecial.as_view(), name="holidaySpecial"),
 	url(r"^(?i)fbspecial$", views.FacebookEN.as_view(), name="fbspecial-en"),
+	url(r"^(?i)press$", views.PressVN.as_view(), name="press"),
 	# url(r"^(?i)onlinefriday$", views.OnlineFriday.as_view(), name="onlinefriday"),
 	# url(r"^lifetimediscount$", views.LifetimeDiscount.as_view(), name="lifetimediscount"),
 	# url(r"^(?i)promote$", views.Promote.as_view(), name="promote"),
