@@ -1753,10 +1753,10 @@ class PayPal(View):
 
 	def post_to_rev_tracking(self, client, membership, voucher_list, customer_email, formatted_date, discount_code, amt, discount_percent):
 		rev_tracking_sheet = client.open_by_key('1ERYM7LsO5MvswOyThNQYtVcTxUXThWXOcQU19AIblaM').get_worksheet(0)
-		month = rev_tracking_sheet.cell(2, 5, value_render_option='FORMULA').value
+		month = rev_tracking_sheet.cell(2, 6, value_render_option='FORMULA').value
 		# row = [membership, "testingcode", "vien@elsanow.io", "10/21/2018", month, "", "PayPal", "80%", "", "influencer", "internal campaign", amt]
 		for voucher in voucher_list:
-			row = [membership, voucher, customer_email, formatted_date, month, "", "PayPal", (discount_percent*.01), "", discount_code, discount_code, amt]
+			row = [membership, voucher, customer_email, formatted_date, "", month, "PayPal", (discount_percent*.01), "", discount_code, discount_code, amt]
 			print("rev tracking row: ", row)
 			rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 			print(rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED"))
@@ -2241,18 +2241,18 @@ class Test(View):
 		# rev_tracking_sheet = client.open_by_key('1ERYM7LsO5MvswOyThNQYtVcTxUXThWXOcQU19AIblaM').get_worksheet(0)
 		# # worksheet_list = rev_tracking_sheet.worksheets()
 		# # print("sheets: ", worksheet_list)
-		# # print("rev_tracking_sheet: ", rev_tracking_sheet)
+		# print("rev_tracking_sheet: ", rev_tracking_sheet)
 		# #
-		# month = rev_tracking_sheet.cell(2, 5, value_render_option='FORMULA').value
+		# month = rev_tracking_sheet.cell(2, 6, value_render_option='FORMULA').value
 		# print("month: ", month)
-		# #
-		# row = ["lifetime_memerbship", "testingcode", "vien@elsanow.io", "10/21/2018", month, "", "PayPal", "80%", "", "influencer", "internal campaign", 59.99]
+		# # #
+		# row = ["lifetime_memerbship", "testingcode", "vien@elsanow.io", "11/05/2018", "", month, "PayPal", "80%", "", "influencer", "internal campaign", 59.99]
 		# rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
-		# print("tracked", rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED"))
+		# # print("tracked", rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED"))
 
-		# print("sheet cell 2", rev_tracking_sheet.row(1))
-		# return HttpResponse("vien is awesome")
-		return render(request, 'promo_campaigns/special_jp_template.html')
+		# # print("sheet cell 2", rev_tracking_sheet.row(1))
+		return HttpResponse("vien is awesome")
+		# return render(request, 'promo_campaigns/special_jp_template.html')
 
 	def post_to_gsheet(self):
 		# DIRNAME = os.path.dirname(__file__)
