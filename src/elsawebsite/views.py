@@ -1752,11 +1752,17 @@ class PayPal(View):
 			)
 
 	def post_to_rev_tracking(self, client, membership, voucher_list, customer_email, formatted_date, discount_code, amt, discount_percent):
+		list_of_discount_codes = ['APPEN01', 'APPVI01', 'APPJA01', 'EMAVI01', 'EMAEN01']
 		rev_tracking_sheet = client.open_by_key('1ERYM7LsO5MvswOyThNQYtVcTxUXThWXOcQU19AIblaM').get_worksheet(0)
 		month = rev_tracking_sheet.cell(2, 6, value_render_option='FORMULA').value
+		gross_revenue = rev_tracking_sheet.cell(5, 15, value_render_option='FORMULA').value
 		# row = [membership, "testingcode", "vien@elsanow.io", "10/21/2018", month, "", "PayPal", "80%", "", "influencer", "internal campaign", amt]
 		for voucher in voucher_list:
-			row = [membership, voucher, customer_email, formatted_date, "", month, "PayPal", (discount_percent*.01), "", discount_code, discount_code, amt]
+			if discount_code in list_of_discount_codes:
+				influencer = 'Internal campaigns'
+			else: 
+				influencer = discount_code
+			row = [membership, voucher, customer_email, formatted_date, "", month, "PayPal", (discount_percent*.01), "", influencer, discount_code, amt, "", "", gross_revenue]
 			print("rev tracking row: ", row)
 			rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 			# print(rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED"))
