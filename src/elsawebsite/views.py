@@ -2361,3 +2361,28 @@ class AjaxPayment(View):
 			print("Post Payment failed: ", e)
 
 		return HttpResponse(json.dumps({'record_id' : id}), content_type='application/json')
+
+
+class Homev2(View):
+	def get(self, request):
+		return render(request, 'pages/v2/index.html')
+
+class Products(View):
+	def get(self, request):
+		return render(request, 'pages/v2/product.html')
+
+class Faqs(View):
+	def get(self, request):
+		return render(request, 'pages/v2/faq.html')
+
+class Aboutv2(View):
+	def get(self, request):
+		return render(request, 'pages/v2/about.html')
+
+class Contactv2(View):
+	def get(self, request):
+		return render(request, 'pages/v2/contact.html')
+
+class Careersv2(View):
+	def get(self, request):
+		return render(request, 'pages/v2/careers.html')
