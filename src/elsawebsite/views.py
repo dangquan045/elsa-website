@@ -966,6 +966,22 @@ class ElsaVNPMax(View):
 													 "lead_source": "PMAX"
 													 })
 
+class ElsaVNAT(View):
+	def get(self, request):
+		try:
+			facebook_adset = request.GET.get('utm_medium')
+		except Exception as e:
+			logging.debug("try getting utm_medium failed: ", e)
+			facebook_adset = " "
+
+		source = request.GET.get('utm_source')
+		campaign = request.GET.get('utm_campaign')
+		return render(request, 'vn/vn_at.html', {"facebook_adset": facebook_adset,
+													 "source": source,
+													 "campaign": campaign,
+													 "lead_source": "AT"
+													 })
+
 class ElsaVNChinMedia(View):
 	def get(self, request):
 		try:
@@ -1760,7 +1776,7 @@ class PayPal(View):
 		for voucher in voucher_list:
 			if discount_code in list_of_discount_codes:
 				influencer = 'Internal campaigns'
-			else: 
+			else:
 				influencer = discount_code
 			row = [membership, voucher, customer_email, formatted_date, "", month, "PayPal", (discount_percent*.01), "", influencer, discount_code, amt, "", "", gross_revenue]
 			print("rev tracking row: ", row)
