@@ -1015,6 +1015,40 @@ class ElsaVNSPECIAL(View):
 													 "lead_source": "LP2"
 													 })
 
+class ElsaVNSPECIALPMAX(View):
+	def get(self, request):
+		try:
+			facebook_adset = request.GET.get('utm_medium')
+			# print("facebook_adset/", type(facebook_adset), facebook_adset)
+		except Exception as e:
+			logging.debug("try getting utm_medium failed: ", e)
+			facebook_adset = " "
+
+		source = request.GET.get('utm_source')
+		campaign = request.GET.get('utm_campaign')
+		return render(request, 'vn/vn_pmax_special.html', {"facebook_adset": facebook_adset,
+													 "source": source,
+													 "campaign": campaign,
+													 "lead_source": "PMAX"
+													 })
+
+class ElsaVNSPECIALCHIN(View):
+	def get(self, request):
+		try:
+			facebook_adset = request.GET.get('utm_medium')
+			# print("facebook_adset/", type(facebook_adset), facebook_adset)
+		except Exception as e:
+			logging.debug("try getting utm_medium failed: ", e)
+			facebook_adset = " "
+
+		source = request.GET.get('utm_source')
+		campaign = request.GET.get('utm_campaign')
+		return render(request, 'vn/vn_chin_special.html', {"facebook_adset": facebook_adset,
+													 "source": source,
+													 "campaign": campaign,
+													 "lead_source": "CHIN_MEDIA"
+													 })
+
 class Son(View):
 	def get(self, request):
 		return render(request, 'promo_campaigns/english_template_newprice.html', {'paypal_ID': '36P4YHTQQY4XE'})
