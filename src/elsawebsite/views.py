@@ -1143,11 +1143,11 @@ class ElsaVNLifetime(View):
 
 class About(View):
 	def get(self, request):
-		return render(request, 'pages/about.html')
+		return render(request, 'pages/v2/about.html')
 
 class Contact(View):
 	def get(self, request):
-		return render(request, 'pages/contact.html')
+		return render(request, 'pages/v2/contact.html')
 
 	def post(self, request):
 		to_email = 'support@elsanow.io'
@@ -1166,7 +1166,7 @@ class Contact(View):
 			fail_silently=False,
 		)
 
-		return render(request, 'pages/contact.html', {'msg': 'Sent!'
+		return render(request, 'pages/v2/contact.html', {'msg': 'Sent!'
 		})
 
 class ContactVN(View):
@@ -2436,3 +2436,7 @@ class Contactv2(View):
 class Careersv2(View):
 	def get(self, request):
 		return render(request, 'pages/v2/careers.html')
+
+class Home(View):
+	def get(self, request):
+		return render(request, 'pages/v2/index.html')
