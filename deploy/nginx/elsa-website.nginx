@@ -53,10 +53,10 @@ server {
 		# Your favorite resolver may be used instead of the Google one below
 		#resolver 8.8.8.8;
 
-		location /home {
-				default_type "text/html";
-				alias /opt/elsa-website/src/static/index.html;
-		}
+		#location /home {
+		#		default_type "text/html";
+		#		alias /opt/elsa-website/src/static/index.html;
+		#}
 
 		#location /privacy {
 		#    default_type "text/html";
@@ -73,10 +73,10 @@ server {
 				alias /opt/elsa-website/src/static/media.html;
 		}
 
-		location /careers {
-				default_type "text/html";
-				alias /opt/elsa-website/src/static/careers.html;
-		}
+		#location /careers {
+		#		default_type "text/html";
+		#		alias /opt/elsa-website/src/static/careers.html;
+		#}
 
 
 		location /assets/ {
