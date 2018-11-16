@@ -97,9 +97,9 @@
 </head>
 
 <body class="">
- <nav class="elsa-navbar navbar navbar-expand-md navbar-light bg-white">
+<nav class="elsa-navbar navbar navbar-expand-md navbar-light bg-white">
     <div class="container-fluid">
-        <a class="navbar-brand mr-4" href="/v2/home">
+        <a class="navbar-brand mr-4" href="/home">
             <img src="{% static "assets/v2/assets/images/logo.svg" %}" height="41" alt="">
         </a>
         <button class="navbar-toggler border-0" type="button" data-toggle="collapse"
@@ -111,7 +111,7 @@
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
             <ul class="navbar-nav mr-auto">
                 <li class="nav-item ">
-                    <a class="nav-link" href="/v2/home">Home
+                    <a class="nav-link" href="/home">Home
                         <span class="sr-only">(current)</span></a>
                 </li>
                 <li class="nav-item">
@@ -127,15 +127,15 @@
                         Company
                     </a>
                     <div class="dropdown-menu" aria-labelledby="navbarCompanyDropdown">
-                        <a class="dropdown-item d-flex align-items-center" href="/v2/about">
+                        <a class="dropdown-item d-flex align-items-center" href="/about">
                             <i class="elsa-icon icon-info mr-3"></i>
                             About us
                         </a>
-                        <a class="dropdown-item d-flex align-items-center" href="/v2/contact">
+                        <a class="dropdown-item d-flex align-items-center" href="/contact">
                             <i class="elsa-icon icon-phone mr-3"></i>
                             Contact
                         </a>
-                        <a class="dropdown-item d-flex align-items-center" href="/v2/careers">
+                        <a class="dropdown-item d-flex align-items-center" href="/careers">
                             <i class="elsa-icon icon-job mr-3"></i>
                             Careers
                         </a>
@@ -165,82 +165,545 @@
 </nav>
 
 
-  
 <section class="elsa-section elsa-section--faq">
-  <div class="container">
-    <div class="row">
-      <div class="col-lg-12">
-        <div class="header">
-          <h2 class="elsa-section__title">What can we help you with?</h2>
-          <form method="" action="">
-            <input class="icon-search" type="text" name="Search" placeholder="Search here">
-          </form>
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="header">
+                    <h2 class="elsa-section__title">What can we help you with?</h2>
+                </div>
+                <div class="elsa-faq-content">
+                    <div class="elsa-categories">
+                        <h3>Categories</h3>
+                        <div class="category">
+                            <h4>Payment support</h4>
+                            <ul class="else-list-question">
+                                <li class="active" data-id="payment-support-1"><a href="javascript:void(0)">Can I try
+                                    using ELSA before I buy?</a></li>
+                                <li data-id="payment-support-2"><a href="javascript:void(0)">How to subscribe to ELSA
+                                    PRO? </a></li>
+                                <li data-id="payment-support-3"><a href="javascript:void(0)">Once I purchase ELSA PRO,
+                                    what access do I have?</a></li>
+                                <li data-id="payment-support-4"><a href="javascript:void(0)">Once I purchase ELSA PRO,
+                                    how long do I have access to the content for?</a></li>
+                                <li data-id="payment-support-5"><a href="javascript:void(0)"> How to redeem activation
+                                    code?</a></li>
+                                <li data-id="payment-support-6"><a href="javascript:void(0)">Can I use ELSA for
+                                    free?</a></li>
+                                <li data-id="payment-support-7"><a href="javascript:void(0)">I bought a new voucher on
+                                    Flash-sales event while having in-app subscription. Should I go ahead to redeem this
+                                    code? New days will be added to my current days?</a></li>
+                                <li data-id="payment-support-8"><a href="javascript:void(0)">Can I redeem more than 1
+                                    code at the same time?</a></li>
+                            </ul>
+                        </div>
+                        <div class="category">
+                            <h4>App support</h4>
+                            <ul class="else-list-question">
+                                <li data-id="app-support-1"><a href="javascript:void(0)">How to download ELSA on Google
+                                    Play/iTune?</a></li>
+                                <li data-id="app-support-2"><a href="javascript:void(0)">How to install ELSA on your
+                                    smartphone?</a></li>
+                                <li data-id="app-support-3"><a href="javascript:void(0)">When will new lessons and new
+                                    content be available on ELSA?</a></li>
+                                <li data-id="app-support-4"><a href="javascript:void(0)">How to update the newest
+                                    version of ELSA?</a></li>
+                                <li data-id="app-support-5"><a href="javascript:void(0)">Does ELSA have PC version?</a>
+                                </li>
+                                <li data-id="app-support-6"><a href="javascript:void(0)">Can I use ELSA on iPad or
+                                    Android Tablet?</a></li>
+                                <li data-id="app-support-7"><a href="javascript:void(0)">Can I use ELSA offline?</a>
+                                </li>
+                                <li data-id="app-support-8"><a href="javascript:void(0)">Tell me 3 pro-tips to use
+                                    ELSA?</a></li>
+                                <li data-id="app-support-9"><a href="javascript:void(0)">Can I continue using ELSA Pro
+                                    after changing new devices? If I uninstall the app, can I still have my purchased
+                                    content back?</a></li>
+                                <li data-id="app-support-10"><a href="javascript:void(0)">I’m an intermediate English
+                                    learners? Wondering if ELSA works for me or not.</a></li>
+                                <li data-id="app-support-11"><a href="javascript:void(0)">How to contact ELSA?</a></li>
+                                <li data-id="app-support-12"><a href="javascript:void(0)">How can I follow ELSA?</a>
+                                </li>
+                                <li data-id="app-support-13"><a href="javascript:void(0)"> Just login again after a
+                                    week, why does my account turn into Free instead of Quarterly membership as
+                                    always?</a></li>
+                            </ul>
+                        </div>
+                        <div class="category">
+                            <h4>OTHERS (Email us: <a href="mailto:support@elsanow.io">support@elsanow.io</a>)</h4>
+                            <ul>
+                                <li data-id="other-support-1"><a href="javascript:void(0)">Product issue
+                                    (content/feature bugs, etc)</a></li>
+                                <li data-id="other-support-2"><a href="javascript:void(0)">Payment/Subscription/Pro
+                                    account issue</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="elsa-answer">
+                        <div id="payment-support-1">
+                            <h4>Can I try using ELSA before I buy?</h4>
+                            <article>
+                                <p>
+                                    Welcome onboard! You sure can. You will have unlimited access to ELSA’s curriculum
+                                    completely free for 7 days. Please create an account with ELSA to activate. No
+                                    payment or credit card required.
+                                <p>For the next 7 days, you can access every lesson for free. The first 2 lesson of
+                                    every module are always free. Have fun!</p>
+                            </article>
+                        </div>
+                        <div id="payment-support-2">
+                            <h4>How to subscribe to ELSA PRO? </h4>
+                            <article>
+                                <h5 class="text-danger">FOR GLOBAL USERS:</h5>
+                                <h5>Payment Methods:</h5>
+                                <h6 class="text-success">IN - APP PURCHASE</h6>
+                                <ul class="mb-0">
+                                    <li>
+                                        <p>Go to <b>Profile</b></p>
+                                        <img src="{% static "assets/v2/assets/images/faq/1.png" %}" height="500" alt="">
+                                    </li>
+                                    <li><p>Tap on either <b>Get ELSA Pro</b> or <b>Earn free Elsa Pro</b></p></li>
+                                    <li>
+                                        <p>Select your preferred price package (for a Lifetime Subscription, please go
+                                            to <a href="https://www.elsaspeak.com/emailspecial">https://www.elsaspeak.com/emailspecial</a>
+                                        </p>
+                                        <img src="{% static "assets/v2/assets/images/faq/2.png" %}" height="500" alt="">
+                                    </li>
+                                </ul>
+                                <h6 class="text-success">PAYMENT VIA PAYPAL:</h6>
+                                <ul>
+                                    <li><p>Please go to <a href="https://www.elsaspeak.com/emailspecial">this link</a>
+                                    </p></li>
+                                    <li><p>Select your preferred package</p></li>
+                                    <li><p>Fill in your Name, Contact Number and Email Address</p></li>
+                                    <li><p>Select Paypal (Bank Transfer and Delivery of Account Code only available for
+                                        Vietnamese users)</p></li>
+                                    <li><p>Log into your Paypal account and confirm the purchase!</p></li>
+                                    <li><p>Check your email for your unique voucher code after 24 hours (remember to
+                                        check your spam and junk mail as well)</p></li>
+                                    <li><p>Follow the instructions in the email to redeem your code and you are now an
+                                        ELSA Pro member! </p></li>
+                                </ul>
+                                <p>
+                                    <b>Prices:</b><br/>
+                                    Lifetime (up to 80% off): $79.99 USD<br/>
+                                    1 Year: $29.99 USD<br/>
+                                    3 Months: $8.99 USD
+                                </p>
+
+
+                                <h5 class="text-danger">FOR VIETNAM USERS:</h5>
+                                <h5>CÁCH THỨC THANH TOÁN:</h5>
+
+                                <ul>
+                                    <li><b>THANH TOÁN TRỰC TIẾP QUA APP: (Chỉ khi có thẻ tín dụng)</b></li>
+                                </ul>
+                                <ul>
+                                    <li style="list-style-type: none;">
+                                        <ul>
+                                            <li><p>iPhone/iPad: Hồ sơ (Profile) =&gt; Mua ELSA Pro (Get ELSA PRO)  =&gt;
+                                                Chọn gói thanh toán và tiến hành thanh toán</p>
+                                            </li>
+                                            <li><p>Android (Samsung, Oppo, Huawei, Sony, Vivo, v.v): Hồ sơ (Profile)=&gt;
+                                                Mua ELSA Pro (Get ELSA Pro) =&gt; Chọn gói thanh toán và tiến hành thanh
+                                                toán</p>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                                <i><p>=&gt; Bạn đang cầm điện thoại? Mở ELSA để thanh toán ngay tại </p></i><a
+                                    href="https://nbp2.app.link/gYuaBVttOF"><i><p
+                            >ĐÂY</p></i></a><i><p> hoặc quét mã QR phía dưới</p></i>
+                                <ul>
+                                    <li><b>THANH TOÁN BẰNG CHUYỂN KHOẢN NGÂN HÀNG</b></li>
+                                </ul>
+                                <h6>CHUYỂN ĐẾN</h6>
+
+                                <h6>NGÂN HÀNG ACB</h6>
+                                <ul>
+                                    <li><p>Số tài khoản:  201768469</p>
+                                    </li>
+                                    <li><p>Ngân hàng: ACB</p>
+                                    </li>
+                                    <li><p>Chi nhánh: HCM hoặc sở giao dịch HCM</p>
+                                    </li>
+                                    <li><p>Người nhận: Công ty TNHH ELSA</p>
+                                    </li>
+                                </ul>
+                                <h6>NGÂN HÀNG VCB</h6>
+                                <ul>
+                                    <li><p>Số tài khoản: 0881000466690</p>
+                                    </li>
+                                    <li><p
+                                    >Ngân hàng: VIETCOMBANK</p></li>
+                                    <li><p>Chi nhánh: Chi nhánh Saigon Pearl</p>
+                                    </li>
+                                    <li><p>Người nhận: Công ty TNHH ELSA</p>
+                                    </li>
+                                </ul>
+                                <h6>NGÂN HÀNG AGRIBANK</h6>
+                                <ul>
+                                    <li><p>Số tài khoản: 1600201451735</p>
+                                    </li>
+                                    <li><p
+                                    >Ngân hàng: AGRIBANK</p></li>
+                                    <li><p>Chi nhánh: Chi nhánh Sài Gòn</p>
+                                    </li>
+                                    <li><p>Người nhận: Công ty TNHH ELSA</p>
+                                    </li>
+                                </ul>
+                                <h6>LỜI NHẮN KHI CHUYỂN *</h6>
+                                <ul>
+                                    <li><p>Email đăng ký ELSA Speak</p>
+                                    </li>
+                                    <li><p
+                                    >Số điện thoại của bạn</p></li>
+                                    <li><p>Mã khuyến mãi</p>
+                                    </li>
+                                </ul>
+                                <p>Nếu nội dung chuyển khoản không được gõ ký tự đặc biệt "@";"."Hãy thay thế theo
+                                    nguyên tắc:</p>
+                                <ul>
+                                    <li><p>@ =&gt; AT</p></li>
+                                    <li><p> Dấu chấm =&gt; khoảng cách</p>
+                                    </li>
+                                </ul>
+                                <p>Ví dụ: nguyenvanaATgmail.com 091231234 DISCOUNTCODE</p>
+                                <p>*Chú ý: Vì ngân hàng thường không thực hiện chuyển khoản vào cuối tuần (Chiều thứ 7
+                                    và chủ nhật), ELSA chỉ có thể nhận thanh toán và thực hiện gửi code cho bạn vào thứ
+                                    hai - thứ ba.</p>
+                                <ul>
+                                    <li><h6>THANH TOÁN GIAO TẠI NHÀ (COD): FREE SHIP. Có 2 cách </h6></li>
+                                </ul>
+                                <ul>
+                                    <li style="list-style-type: none;">
+                                        <ul>
+                                            <li><p>Cách 1: gọi đến 0904 065 063 để đặt hàng </p>
+                                            </li>
+                                            <li><p>Cách 2: Điền thông tin tại <a href="http://bit.ly/2DwbvMy">ĐÂY</a> và
+                                                nhận hàng trong vòng 2-5 ngày. </p>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                                <h6>HỌC PHÍ: </h6>
+                                <ul>
+                                    <li><p
+                                    >Trọn đời: 9.129.000VND </p><b>=&gt; ưu đãi 80%
+                                        chỉ còn 1.825.000VND </b></li>
+                                    <li><p
+                                    >1 năm: 689.000VND </p></li>
+                                    <li><p
+                                    >3 tháng: 209.000VND</p></li>
+                                    <li><p
+                                    >1 tháng: 92.000VND</p></li>
+                                </ul>
+                                <h6>NEED HELP?</h6>
+                                <p>Contact us at <a href="mailto:support@elsanow.io">support@elsanow.io</a>! (Mon - Fri
+                                    from 9am to 6pm, GMT +7)</p>
+
+                            </article>
+                        </div>
+                        <div id="payment-support-3">
+                            <h4> Once I purchase ELSA PRO, what access do I have?</h4>
+                            <article>
+                                <p>You will have access to all features and all contents on ELSA, with unlimited number
+                                    of lessons to practice</p>
+                                <p>You will also have access to ongoing new contents that we release on regular
+                                    basis. </p>
+                            </article>
+                        </div>
+                        <div id="payment-support-4">
+                            <h4>Once I purchase ELSA PRO, how long do I have access to the content for?</h4>
+                            <article>
+                                <p>It depends on the membership package that you choose. Your access to content will
+                                    expire when your membership is expired.</p>
+                                <p>If you purchase a Lifetime membership, you will always have lifetime access with
+                                    lifetime customer support.</p>
+                            </article>
+                        </div>
+                        <div id="payment-support-5">
+                            <h4>How to redeem activation code?</h4>
+                            <article>
+                                <p>Click <a target="_blank"
+                                            href="https://docs.google.com/document/d/1YsyjGgnYLvkfiz5rExa22YH_pHnWaUHF0nhvy9Z1I3k/edit">HERE</a>
+                                    for details or see below for summary:</p>
+                                <h6> TO REDEEM THE CODE:</h6>
+                                <p>1. On Android - redeem directly inside the app</p>
+                                <p>- Go to your Profile screen --> Edit Profile => Get ELSA PRO --> "Have a Promo code"
+                                    => Click and redeem code</p>
+                                <p>- Log out and log in again to the app and your code should be activated</p>
+
+                                <p>2. On iOS, redeem on this website: www.elsanow.io/redeem</p>
+                                <p>- Please log in to the Elsa account on this website. Or if you don't have an Elsa
+                                    account yet you can create an account directly here too</p>
+                                <p>- Please put in the code to redeem</p>
+                                <p>- After that you can open the app / log out and log in to the app --> your code
+                                    should be activated</p>
+                                <p class="text-danger">WARNING!!! Please note that if you are currently on subscription
+                                    membership (paid directly by Google/iTune), please wait till your membership expire,
+                                    remember to cancel your automatic subscription (<a href="https://goo.gl/o4abJE ">https://goo.gl/o4abJE </a>),
+                                    and then apply the voucher.
+                                </p>
+                            </article>
+                        </div>
+                        <div id="payment-support-6">
+                            <h4>Can I use ELSA for free?</h4>
+                            <article>
+                                <p>Thanks for trying out Elsa. We are having couple of ways for you as below: </p>
+                                <ul>
+                                    <li><p> Download ELSA and get 7-day free access: remember to take Assessment Test,
+                                        get the diagnosis of your pronunciation errors and having your own Curriculum
+                                        based on your skillset.</p></li>
+                                    <li><p>You do not need to pay to continue using the app. You’re on a free account,
+                                        which gives you access to over 25 lessons as well as the Dictionary which
+                                        teaches you to speak any word of your choice.
+                                    </p></li>
+                                </ul>
+                                <p>Also, feel free to let us know what price should be more reasonable for you via
+                                    <a href="mailto:support@elsanow.io">support@elsanow.io</a> and we’re happy to give
+                                    you more 7 days for free. Happy
+                                    learning!</p>
+                            </article>
+                        </div>
+                        <div id="payment-support-7">
+                            <h4>I bought a new voucher on Flash-sales event while having in-app subscription. Should I
+                                go ahead to redeem this code? New days will be added to my current days? </h4>
+                            <article>
+                                <p>No you shouldn’t. Please note that if you are currently on in-app subscription (paid
+                                    directly by Google/iTune), please wait till your membership expire, remember to
+                                    cancel your automatic subscription (<a href="https://goo.gl/o4abJE">https://goo.gl/o4abJE</a>)
+                                    , and then apply the voucher.</p>
+
+                                <p>If you redeem the code while you are still on membership, what will happen:</p>
+                                <p>- Your profile status will only show what type of membership you are on, but NOT the
+                                    new days you just bought from the voucher.</p>
+                                <p>- The voucher will start counting the days since the day you redeemed. So if you are
+                                    on membership, you will lose these days.</p>
+
+                                <p>If you inattentively redeemed the code while still on in-app purchase, please email
+                                    us at <a href="mailto:support@elsanow.io">support@elsanow.io</a></p>
+
+                            </article>
+                        </div>
+                        <div id="payment-support-8">
+                            <h4>I bought a new voucher on Flash-sales event while having in-app subscription. Should I
+                                go ahead to redeem this code? New days will be added to my current days? </h4>
+                            <article>
+                                <p> If you are NOT currently on IN-APP SUBSCRIPTION , you can redeem more than 1 code at
+                                    the same time. Your status will show the combined number of days remaining for all
+                                    the codes you bought. </p>
+                                <p>For example: if you have two 3-month codes, you can redeem both codes, and your
+                                    profile should say 6 months remaining. </p>
+
+                                <p>If you are currently on IN-APP SUBSCRIPTION: You should NOT redeem your code. You
+                                    should wait until your membership expired ⇒ cancel their membership first ⇒ and then
+                                    redeem the new code.</p>
+
+                                <p>If you redeem the code while you are still on membership, what will happen:</p>
+                                <p>- Your profile status will only show what type of membership you are on, but NOT the
+                                    new days you just bought from the voucher</p>
+                                <p>- the voucher will start counting the days since the day you redeemed. So if you are
+                                    on membership, you will lose these days. </p>
+
+                                <p>If you inattentively redeem new voucher while still on in-app subscription, please
+                                    contact us at <a href="mailto:support@elsanow.io">support@elsanow.io</a>
+
+                            </article>
+                        </div>
+                        <div id="app-support-1">
+                            <h4>How to download ELSA on Google Play/iTune?</h4>
+                            <article>
+                                <p> ELSA Speak is available on Google Play and App Store. Please search for the keywords
+                                    "ELSA Speak" on each store to download and install the app.</p>
+                                <img src="{% static "assets/v2/assets/images/faq/3.png" %}" height="200" alt="">
+                                <p>Scan to download ELSA</p>
+                            </article>
+                        </div>
+                        <div id="app-support-2">
+                            <h4>How to install ELSA on your smartphone?</h4>
+                            <article>
+                                <p>Click here: <a href="https://goo.gl/iKWkoL">https://goo.gl/iKWkoL</a></p>
+                            </article>
+                        </div>
+                        <div id="app-support-3">
+                            <h4>When will new lessons and new content be available on ELSA?</h4>
+                            <article>
+                                <p>
+                                    We release new content every two weeks, with about 10-15 new lessons per release,
+                                    across multiple topics.
+                                    If you have any topic you want to practice, please send us an email at <a
+                                        href="mailto:support@elsanow.io">support@elsanow.io</a> and we will do our best
+                                    to accommodate your request (if there's enough demand for the same topic).
+                                </p>
+                            </article>
+                        </div>
+                        <div id="app-support-4">
+                            <h4>How to update the newest version of ELSA?</h4>
+                            <article>
+                                <p>
+                                    Please update ELSA on biweekly basis on Google Play/App store to get the newest
+                                    content/features: There are 2 ways:
+                                </p>
+                                <ul>
+                                    <li>
+                                        <p> Turn on automatic updates: </p></li>
+                                    <li><p>Google: <a href="https://goo.gl/o69ZKa">https://goo.gl/o69ZKa</a></p></li>
+                                    <li><p>iOs: <a href="https://goo.gl/RNNzos">https://goo.gl/RNNzos</a></p></li>
+                                    <li><p>Update manually on biweekly basis</p></li>
+                                </ul>
+
+                            </article>
+                        </div>
+                        <div id="app-support-5">
+                            <h4> Does ELSA have PC version?</h4>
+                            <article>
+                                <p>
+                                    ELSA has only supported on Android/iOs for now.
+                                    We are not available on operation system as below:
+                                </p>
+                                <ul>
+                                    <li>
+                                        <p>PC/Laptop </p></li>
+                                    <li><p>Blackberry</p></li>
+                                    <li><p>Window phone</p></li>
+                                </ul>
+
+                            </article>
+                        </div>
+                        <div id="app-support-6">
+                            <h4> Can I use ELSA on iPad or Android Tablet?</h4>
+                            <article>
+                                <p>
+                                    Yes you can. However, Please note that for iPad, you still need to download on
+                                    iTunes store (as an iPhone app). ELSA might not be fully supported on large device
+                                    so some design element might be distorted. (Will update around 2018)
+
+                                </p>
+                                <p>We will keep you guys posted of new updates via email. </p>
+
+                                <p>To download ELSA: ELSA Speak is available on Google Play and App Store. Please search
+                                    for the keywords "ELSA Speak" on each store to download and install the app.
+                                </p>
+
+                            </article>
+                        </div>
+                        <div id="app-support-7">
+                            <h4> Can I use ELSA offline?</h4>
+                            <article>
+                                <p>
+                                    No for now.
+                                </p>
+
+                            </article>
+                        </div>
+                        <div id="app-support-8">
+                            <h4> Tell me 3 pro-tips to use ELSA?</h4>
+                            <article>
+                                <ul>
+                                    <li><p>Strong and stable internet connection.</p></li>
+                                    <li><p>Quiet environment</p></li>
+                                    <li><p>Wear headphone (Optional)</p></li>
+                                </ul>
+
+                            </article>
+                        </div>
+                        <div id="app-support-9">
+                            <h4> Can I continue using ELSA Pro after changing new devices? If I uninstall the app, can I
+                                still have my purchased content back?</h4>
+                            <article>
+                                <p>
+                                    Yes. Please install ELSA again, use your Pro account to login, hit the restore
+                                    button (Profile => Get ELSA Pro => Restore purchase) and follow the instructions.
+                                </p>
+                            </article>
+                        </div>
+                        <div id="app-support-10">
+                            <h4> I’m an intermediate English learners? Wondering if ELSA works for me or not. </h4>
+                            <article>
+                                <p>
+                                    ELSA is for everyone hoping to have a perfect pronunciation.
+
+                                    To download ELSA:
+                                </p>
+                                <ul>
+                                    <li><p>ELSA Speak is available on Google Play and App Store. Please search for the
+                                        keywords "ELSA Speak" on each store to download and install the app.</p></li>
+                                    <li><p>Then go ahead to take an Assessment Test to get your own curriculum based on
+                                        your skillset. Click <a
+                                                href="https://www.youtube.com/watch?v=sX92tXTWJZ8">here</a> for
+                                        instructions.</p></li>
+                                </ul>
+                            </article>
+                        </div>
+                        <div id="app-support-11">
+                            <h4> How to contact ELSA? </h4>
+                            <article>
+                                <p>
+                                    Please kindly email us at <a href="mailto:support@elsanow.io">support@elsanow.io</a>
+                                    for any support.
+
+                                </p>
+                            </article>
+                        </div>
+                        <div id="app-support-12">
+                            <h4> How can I follow ELSA?</h4>
+                            <article>
+                                <p>
+                                    Please kindly “Like” or “Follow” us at:
+                                </p>
+                                <ul>
+                                    <li><p>"Like us" at Facebook (https://www.facebook.com/elsaspeakvn)</p></li>
+                                    <li><p>"Follow us" at Twitter (https://twitter.com/elsspeak)</p></li>
+                                </ul>
+                            </article>
+                        </div>
+                        <div id="app-support-13">
+                            <h4> Just login again after a week, why does my account turn into Free instead of Quarterly
+                                membership as always?</h4>
+                            <article>
+                                <p>
+                                    You might use the wrong account to login (not the one you activate an activation
+                                    code). Please kindly try to remember the right one and re-login.. <b>Emergency</b>?
+                                    Contact us at <a href="mailto:support@elsanow.io">support@elsanow.io</a>
+                                </p>
+
+                            </article>
+                        </div>
+                        <div id="other-support-1">
+                            <h4> Product issue (content/feature bugs, etc)</h4>
+                            <article>
+
+                                <p>Please reach out to us at <a href="mailto:support@elsanow.io">support@elsanow.io</a>
+                                    and include the following in your request:
+                                </p>
+                                <ul>
+                                    <li><p>user ID: Open ELSA => Login (DO NOT click Get Started)(If you are already
+                                        logged in - please ignore this step) => Profile => Feedback & Sharing => copy
+                                        userID => paste here</p></li>
+                                    <li><p>Screenshot</p></li>
+                                    <li><p>Detailed description</p></li>
+                                </ul>
+                            </article>
+                        </div>
+                        <div id="other-support-2">
+                            <h4>  Payment/Subscription/Pro account issue</h4>
+                            <article>
+
+                                <p>Please reach out to us at <a href="mailto:support@elsanow.io">support@elsanow.io</a>
+                                    and include the following in your request:
+                                </p>
+                                <ul>
+                                    <li><p>userID: Open ELSA => Login (DO NOT click Get Started)(If you are already logged in - please ignore this step) => Profile => Feedback & Sharing => copy userID => paste here</p></li>
+                                    <li><p>The code that user used to activate his/her account. </p></li>
+                                </ul>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="elsa-faq-content">
-          <div class="elsa-categories">
-            <h3>Categories</h3>
-            <div class="category">
-              <h4>How It Works</h4>
-              <ul class="else-list-question">
-                <li class="active" data-id="answer1"><a href="javascript:void(0)">What is “Elsa Speak " and why would you use it?</a></li>
-                <li data-id="answer2"><a href="javascript:void(0)">How exactly does Elsa Speak use AI?</a></li>
-                <li data-id="answer3"><a href="javascript:void(0)">How do I become a PRO member of Elsa Speak?</a></li>
-              </ul>
-            </div>
-            <div class="category">
-              <h4>Pricing and Billing</h4>
-              <ul class="else-list-question">
-                <li data-id="answer4"><a href="javascript:void(0)">What is “Elsa Speak " and why would you use it?</a></li>
-                <li><a href="javascript:void(0)">How exactly does Elsa Speak use AI?</a></li>
-                <li><a href="javascript:void(0)">How do I become a PRO member of Elsa Speak?</a></li>
-              </ul>
-            </div>
-            <div class="category">
-              <h4>Pricing and Billing</h4>
-              <ul>
-                <li><a href="javascript:void(0)">What is “Elsa Speak " and why would you use it?</a></li>
-                <li><a href="javascript:void(0)">How exactly does Elsa Speak use AI?</a></li>
-                <li><a href="javascript:void(0)">How do I become a PRO member of Elsa Speak?</a></li>
-              </ul>
-            </div>
-          </div>
-          <div class="elsa-answer">
-            <div id="answer1">
-             <h4>What is “Elsa Speak " and why would you use it?</h4>
-             <article>
-               <p>Just a few clicks and couple of minutes is all that it takes to configure ACQUIRE Live Chat solution to your website.It all starts with a firm decision of making your website more user friendly and approachable.</p>
-               <p>Here we have imbibed few easy steps for installations of live chat software to your website:</p>
-               <p><span>1. Sign up</span>The foremost and first important step will be navigating to the home page of Acquire.io and navigating to the top right corner for trial.
-                 Once there on the page you will be able to see the “Try for Free” button, click on it!</p>
-               <p><span>2. Verification</span> Now Comes the interesting part of signing up and filling up the details to help us better analyze your need and help you onboard.</p>
-               <p>Here, it would request you to enter your Full Name, Company Name and would also ask for a Business Email here. Then, you can create your own Password and tell us your company size and your role in that company.</p>
-             </article>
-           </div>
-            <div id="answer2">
-              <h4>How exactly does Elsa Speak use AI?</h4>
-              <article>
-                <p>Just a few clicks and couple of minutes is all that it takes to configure ACQUIRE Live Chat solution to your website.It all starts with a firm decision of making your website more user friendly and approachable.</p>
-                <p>Here we have imbibed few easy steps for installations of live chat software to your website:</p>
-                <p>Here, it would request you to enter your Full Name, Company Name and would also ask for a Business Email here. Then, you can create your own Password and tell us your company size and your role in that company.</p>
-              </article>
-            </div>
-            <div id="answer3">
-              <h4>How do I become a PRO member of Elsa Speak?</h4>
-              <article>
-                <p>Just a few clicks and couple of minutes is all that it takes to configure ACQUIRE Live Chat solution to your website.It all starts with a firm decision of making your website more user friendly and approachable.</p>
-              </article>
-            </div>
-            <div id="answer4">
-              <h4>How do I become a PRO member of Elsa Speak?</h4>
-              <article>
-                <p>ACQUIRE Live Chat solution to your website.It all starts with a firm decision of making your website more user friendly and approachable.</p>
-              </article>
-            </div>
-          </div>
-        </div>
-      </div>
     </div>
-  </div>
 </section>
 
 
@@ -248,7 +711,8 @@
     <div class="container">
         <div class="row py-4 py-sm-5">
             <div class="col-12 col-md-6 col-lg-4 mb-4 elsa-footer__info">
-                <img src="{% static "assets/v2/assets/images/white-logo.svg" %}" height="34" alt="ELSA Speak" class="mb-3">
+                <img src="{% static "assets/v2/assets/images/white-logo.svg" %}" height="34" alt="ELSA Speak"
+                     class="mb-3">
                 <div class="mb-3">
                     <p class="mb-0">Email:&nbsp;<a class="text-white" href="mailto:support@elsanow.io">support@elsanow.io</a>
                     </p>
@@ -258,16 +722,16 @@
             </div>
             <div class="col-12 col-sm-6 col-md-3 col-lg-2">
                 <ul class="elsa-footer__links list-unstyled mb-0">
-                    <li><a href="/v2/home">Home</a></li>
+                    <li><a href="/home">Home</a></li>
                     <li><a href="/products">Product</a></li>
-                    <li><a href="/v2/home">Pro Memberships</a></li>
+                    <li><a href="/home">Pro Memberships</a></li>
                     <li><a href="/faqs">FAQs</a></li>
                 </ul>
             </div>
             <div class="col-12 col-sm-6 col-md-3 col-lg-2">
                 <ul class="elsa-footer__links list-unstyled mb-0">
-                    <li><a href="/v2/about">Company</a></li>
-                    <li><a href="/v2/careers">Careers</a></li>
+                    <li><a href="/about">Company</a></li>
+                    <li><a href="/careers">Careers</a></li>
                     <li><a href="/contact">Contact us</a></li>
                     <li><a href="https://blog.elsaspeak.com/">Blogs</a></li>
                 </ul>
