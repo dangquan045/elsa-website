@@ -15,7 +15,7 @@
     <meta name="google-site-verification" content="CV5TWcJpnpC1jod1KPy0Zcoh-Ew18Btf_vkw7GJrFjM"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
 
-    <title>Learn to speak English fluently like an American | ELSA Speak</title>
+    <title>ELSA - Speak English fluently, easily, confidently</title>
     <!-- Google Tag Manager -->
     <script>(function (w, d, s, l, i) {
         w[l] = w[l] || [];
@@ -142,10 +142,10 @@
                     </div>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="https://blog.elsaspeak.com/">Blogs</a>
+                    <a class="nav-link" href="https://blog.elsaspeak.com/" target="_blank">Blogs</a>
                 </li>
             </ul>
-            <div class="d-md-flex align-items-center ml-auto">
+            <div id="download-box" class="d-md-flex align-items-center ml-auto">
                 <ul class="navbar-nav elsa-navbar--app flex-row justify-content-center">
                     <li class="nav-item mr-3 mr-md-2 mr-lg-3">
                         <a class="nav-link py-2 px-md-0"
@@ -185,7 +185,7 @@
         <h2 class="elsa-section__title mb-md-5 text-white wow fadeInUp">We help people to improve your English
             pronunciation instantly with
             ELSA!</h2>
-        <div class="elsa-countup__block wow fadeInUp" data-type="counter-up" data-wow-delay="0.125s">
+        <div class="elsa-section__title text-white elsa-countup__block wow fadeInUp" data-type="counter-up" data-wow-delay="0.125s">
             <div class="row">
                 <div class="col-12 col-sm-6 col-lg-4 elsa-countup__item mb-4 mb-lg-0">
                     <div class="elsa-countup__value text-warning font-weight-bold mb-1 js-counter-up"
@@ -214,7 +214,7 @@
                 </div>
             </div>
         </div>
-        <a href="#" class="btn btn-info font-weight-bold px-5 py-3 lh-1">Downloads app</a>
+        <a href="javascript:;" onclick="downloadApp()" class="btn btn-info font-weight-bold px-5 py-3 lh-1">Downloads app</a>
     </div>
 </section>
 
@@ -358,7 +358,7 @@
                 <div class="text-secondary h6 mb-3">New Feature</div>
                 <h2 class="elsa-section__title mb-4">For Schools and Companies</h2>
                 <div class="elsa-section__description">
-                    Give your employees or your students the fluency to succeed. ELSA now available for your business.
+                    Give your emplo yees or your students the fluency to succeed. ELSA now available for your business.
                     Employees or
                     your students can learn anytime, anywhere. Track the learning progress of all your employees at any
                     time from
@@ -471,6 +471,9 @@
             <div class="col-6 col-md-4 col-lg-3 col-xl-2 d-flex align-items-center justify-content-center py-3 mb-3">
                 <img src="{% static "assets/v2/assets/images/logo/logo-5.png" %}" alt="" class="img-fluid">
             </div>
+            <div class="col-6 col-md-4 col-lg-3 col-xl-2 d-flex align-items-center justify-content-center py-3 mb-3">
+                <img src="{% static "assets/v2/assets/images/logo/logo-10.png" %}" alt="" class="img-fluid">
+            </div>
 
             <div class="col-6 col-md-4 col-lg-3 col-xl-2 d-flex align-items-center justify-content-center py-3 mb-3">
                 <img src="{% static "assets/v2/assets/images/logo/logo-7.png" %}" alt="" class="img-fluid">
@@ -489,9 +492,6 @@
                 <img src="{% static "assets/v2/assets/images/logo/logo-9.png" %}" alt="" class="img-fluid">
             </div>
 
-            <div class="col-6 col-md-4 col-lg-3 col-xl-2 d-flex align-items-center justify-content-center py-3 mb-3">
-                <img src="{% static "assets/v2/assets/images/logo/logo-10.png" %}" alt="" class="img-fluid">
-            </div>
 
             <div class="col-6 col-md-4 col-lg-3 col-xl-2 d-flex align-items-center justify-content-center py-3 mb-3">
                 <img src="{% static "assets/v2/assets/images/logo/logo-11.png" %}" alt="" class="img-fluid">
@@ -529,7 +529,7 @@
                     <li><a href="/about">Company</a></li>
                     <li><a href="/careers">Careers</a></li>
                     <li><a href="/contact">Contact us</a></li>
-                    <li><a href="https://blog.elsaspeak.com/">Blogs</a></li>
+                    <li><a href="https://blog.elsaspeak.com/" target="_blank">Blogs</a></li>
                 </ul>
             </div>
             <div class="col-12 col-lg-4 mt-4 mt-md-0">
@@ -575,6 +575,7 @@
 
 <script src="{% static "assets/v2/assets/scripts/vendor.js" %}"></script>
 <script src="{% static "assets/v2/assets/scripts/main.js" %}"></script>
+<script src="{% static "assets/v2/assets/scripts/home.js" %}"></script>
 <!-- endbuild -->
 
 </body>
