@@ -1205,6 +1205,8 @@ class GiaoHang(View):
 			tel = json_response["Phone_number"]
 			amount = json_response["Amount"]
 			address = json_response["Address"]
+			pick_name = json_response["Pick_Name"]
+			pick_tel = json_response["Pick_Tel"]
 
 			# post new order to giaohang
 			url="https://services.giaohangtietkiem.vn"
@@ -1215,12 +1217,12 @@ class GiaoHang(View):
 				"products": [{"name": membership, "quantity": 1, "weight": .01}],
 				"order": {
 					"id": record_id,
-					"pick_name": "Bui Duyen",
+					"pick_name": pick_name,
 					"pick_address": pick_address,
 					"pick_province": "TP. Ho Chi Minh",
 					"pick_district": "Quan Binh Thanh",
 					"pick_ward": "Phuong 22",
-					"pick_tel": "0961153460",
+					"pick_tel": pick_tel,
 					"name": client_name,
 					"province": client_city,
 					"district": client_district,
@@ -1265,6 +1267,7 @@ class UpdateShipment(View):
 			print("type_ status code", type(status_code))
 			record_id = request.POST.get('partner_id')
 			print("Status_code: ", status_code, ". Record_id: ", record_id)
+
 			if status_code == -1:
 				status = "Huy don hang"
 			elif status_code == 1:
@@ -1313,14 +1316,26 @@ class UpdateShipment(View):
 				status = "Undetermined"
 			url= "https://www.zohoapis.com/crm/v2/Deals/" + record_id
 			print("update status: ", status)
-			data= {
-				"data": [
-				{
-					"Delivery_Status": status,
+			try:
+				reason = request.POST.get('reason')
+				data= {
+					"data": [
+					{
+						"Delivery_Status": status,
+						"Reason": reason,
+					}
+					],
+					"wf_trigger": "true"
 				}
-				],
-				"wf_trigger": "true"
-			}
+			except:
+				data= {
+					"data": [
+					{
+						"Delivery_Status": status,
+					}
+					],
+					"wf_trigger": "true"
+				}
 
 			headers = {"Authorization": "Zoho-oauthtoken " + token}
 			response = requests.put(url, json=data, headers=headers)
