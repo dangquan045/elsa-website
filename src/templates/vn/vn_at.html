@@ -1122,6 +1122,112 @@
 	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
 	<script src="{% static "assets/vn/js/owl.carousel.min.js" %}"></script>
 	<script src="{% static "assets/vn/js/myscript.js" %}"></script>
+	<script>
+var AT = {
+		cookie_duration: 30, // 30 days
+		aff_sid_param: "aff_sid",
+		is_reoccur: 1,
+		init: function (options) {
+				this.cookie_duration = options['cookie_duration'] ? options['cookie_duration'] : 30;
+				this.aff_sid_param = options['aff_sid_param'] ? options['aff_sid_param'] : "aff_sid";
+				this.is_reoccur = options['is_reoccur'] == 0 ? 0 : 1;
+		},
+		track: function () {
+				var sid = this.get_param(this.aff_sid_param);
+				if (sid) {
+						this.set_cookie("_aff_sid", sid, this.cookie_duration);
+				}
+		},
+		get_param: function (name, url) {
+				if (!url) url = (window.location != window.parent.location) ? document.referrer : document.location.href;
+				name = name.replace(/[\[]/, "\\\[").replace(/[\]]/, "\\\]");
+				var regexS = "[\\?&]" + name + "=([^&#]*)";
+				var regex = new RegExp(regexS);
+				var results = regex.exec(url);
+				return results == null ? null : results[1];
+		},
+		set_cookie: function (n, v, e) {
+				var d = new Date();
+				d.setTime(d.getTime() + (e * 24 * 60 * 60 * 1000));
+				var ee = "expires=" + d.toUTCString();
+				cookie_domain = this.cookie_domain || window.location.hostname;
+				document.cookie = n + "=" + v + "; " + ee + ";domain=" + cookie_domain + "; path=/";
+		},
+		get_cookie: function (cname) {
+				var name = cname + "=";
+				var ca = document.cookie.split(';');
+				for (var i = 0; i < ca.length; i++) {
+						var c = ca[i];
+						while (c.charAt(0) == ' ') c = c.substring(1);
+						if (c.indexOf(name) == 0) return c.substring(name.length, c.length);
+				}
+				return "";
+		},
+
+
+track_order: function (order) {
+				var ORDER_ITEMS = order["order_items"] ? order["order_items"] : [];
+				var TRANSACTION_ID = order["order_id"] ? order["order_id"] : "";
+				var AMOUNT = order["amount"] ? order["amount"] : 0;
+				var DISCOUNT = order["discount"] ? order["discount"] : 0;
+				var PRODUCTS_INFO = "";
+				var AFF_SOURCE = "";
+				var AFF_SID = this.get_cookie('_aff_sid');
+				var EXTRAS = [];
+				var EXTRA_INFO = "";
+				var length_item = ORDER_ITEMS.length;
+				for (var i = 0; i < length_item; i++) {
+						var id = ORDER_ITEMS[i].itemid;
+						var quantity = ORDER_ITEMS[i].quantity;
+						var price = ORDER_ITEMS[i].price;
+						var category_id = ORDER_ITEMS[i].catid;
+						var category_name = ORDER_ITEMS[i].cat_name?ORDER_ITEMS[i].cat_name: "";
+						PRODUCTS_INFO += ("&product[]=$id:" + id + "$quantity:" + quantity + "$price:" + price + "$category_id:" + category_id + "$category_name:" + category_name);
+				}
+				if (order["extra__phone"]) {
+						EXTRAS.push("extra__phone=" + order["extra__phone"]);
+				}
+				if (order["extra__commission"]) {
+						EXTRAS.push("extra__commission=" + order["extra__commission"]);
+				}
+				if (order["extra__share_percent"]) {
+						EXTRAS.push("extra__share_percent=" + order["extra__share_percent"]);
+				}
+				if (EXTRAS.length > 0) {
+						EXTRA_INFO = "&" + EXTRAS.join("&");
+				}
+				var url_tracking = "https://track.accesstrade.vn/track/collector?transaction_id=" + TRANSACTION_ID;
+				url_tracking += "&tracking_id=" + AFF_SID + "&aff_source=accesstrade";
+				url_tracking += "&campaign_id=417&result_id=30";
+				url_tracking += "&amount=" + AMOUNT + "&discount=" + DISCOUNT + PRODUCTS_INFO + EXTRA_INFO;
+				if (!navigator.sendBeacon) {
+						var a = document.createElement("img");
+						a.width = 1;
+						a.height = 1;
+						a.border = 0;
+						a.src = url_tracking;
+						document.body.appendChild(a);
+						console.log("[AT] Pixel tracking url: " + a.src);
+				} else {
+						navigator.sendBeacon(url_tracking);
+						console.log("[AT] Postback tracking url: " + url_tracking);
+				}
+				if (!this.is_reoccur) {
+						this.set_cookie("_aff_sid", "", 0);
+				}
+		}
+};
+</script>
+<script type="text/javascript">
+			 AT.init({"campaign_id":417, "is_reoccur": 1,"is_lastclick": 0} );
+			 accesstrade_order_info={
+						 order_id: "{{ORDER_ID}}", //Elsa order ID
+						 amount: {{product_price}},
+						 discount: 0,
+						 order_items:[{itemid:"{{product_type}}", quantity: 1,  price: {{product_price}}, catid: "{{product_type}}"}] //product_type example: "elsa-1y", "elsa-life"
+						 };
+			 AT.track_order(accesstrade_order_info);
+</script>
 	<script type="text/javascript">
 		window._mfq = window._mfq || [];
 		(function() {
