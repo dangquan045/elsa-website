@@ -136,6 +136,7 @@ urlpatterns = [
 	url(r"^(?i)trucquynh$", views.TrucQuynh.as_view(), name="trucquynh"),
 	url(r"^(?i)triangleEnglish$", views.TriangleEnglish.as_view(), name="triangleEnglish"),
 	url(r"^(?i)tuhocIELTS9$", views.IELTS.as_view(), name="tuhocIELTS9"),
+	url(r"^(?i)clbsv$", views.Clbsv.as_view(), name="clbsv"),
 	url(r"^(?i)tu-hoc-noi-chuan-giong-my$", views.NoiChuan.as_view(), name="tu-hoc-noi-chuan-giong-my"),
 	url(r"^(?i)tuvungcotloi$", views.TuVung.as_view(), name="tuvungcotloi"),
 	url(r"^(?i)ucan$", views.UCAN.as_view(), name="ucan"),

@@ -510,6 +510,16 @@ class IELTS(View):
 		"vn_congrats_message": "none !important",
 		})
 
+class Clbsv(View):
+	def get(self ,request):
+		return render(request, 'pages/misslan_template.html', {
+		"name": "CLBSV",
+		"congrats_msg": "Congratulations!",
+		"discount_code": "CLBSV",
+		"paypal_ID": "MJ6GRNQ4RR6K6", #automated buy nowx at payment@elsanow.io
+		"vn_congrats_message": "none !important",
+		})
+
 class KennyN(View):
 	def get(self ,request):
 		return render(request, 'pages/misslan_template.html', {
