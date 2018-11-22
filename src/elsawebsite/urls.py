@@ -165,6 +165,7 @@ urlpatterns = [
 	# url(r"^(?i)student$", views.Student.as_view(), name="student"),
 	url(r"^(?i)welcomespecial$", views.WelcomeSpecialEN.as_view(), name="welcomespecial"),
 	url(r"^(?i)welcomespecial-en$", views.WelcomeSpecialEN.as_view(), name="welcomespecial-en"),
+	url(r"^(?i)lp5-bame", views.FamilyPromotion.as_view(), name="lp5-bame"),
 
 	# VN holiday promos
 	url(r"^(?i)appspecial-vn$", views.AppSpecialVN.as_view(), name="appspecial-vn"),

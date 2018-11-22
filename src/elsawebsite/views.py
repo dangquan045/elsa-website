@@ -1071,7 +1071,28 @@ class ElsaVN(View):
 		return render(request, 'vn/new_index.html', {"facebook_adset": facebook_adset,
 													 "source": source,
 													 "campaign": campaign,
-													 "lead_source": "LP1"
+													 "lead_source": "LP5-bame"
+													 })
+		# return render(request, 'vn/index.html', {
+		# 'paypal_ID': '2PJCQ3AV6RLFA',
+		# # 'membership': 'lifetime_membership'
+		# })
+
+class FamilyPromotion(View):
+	def get(self, request):
+		try:
+			facebook_adset = request.GET.get('utm_medium')
+			# print("facebook_adset/", type(facebook_adset), facebook_adset)
+		except Exception as e:
+			logging.debug("try getting utm_medium failed: ", e)
+			facebook_adset = " "
+
+		source = request.GET.get('utm_source')
+		campaign = request.GET.get('utm_campaign')
+		return render(request, 'vn/family_promotion.html', {"facebook_adset": facebook_adset,
+													 "source": source,
+													 "campaign": campaign,
+													 "lead_source": "FAMILY"
 													 })
 		# return render(request, 'vn/index.html', {
 		# 'paypal_ID': '2PJCQ3AV6RLFA',
