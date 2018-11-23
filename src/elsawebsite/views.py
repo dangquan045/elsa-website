@@ -1081,7 +1081,7 @@ class ElsaVN(View):
 		return render(request, 'vn/new_index.html', {"facebook_adset": facebook_adset,
 													 "source": source,
 													 "campaign": campaign,
-													 "lead_source": "LP5-bame"
+													 "lead_source": "LP1"
 													 })
 		# return render(request, 'vn/index.html', {
 		# 'paypal_ID': '2PJCQ3AV6RLFA',
@@ -1102,7 +1102,7 @@ class FamilyPromotion(View):
 		return render(request, 'vn/family_promotion.html', {"facebook_adset": facebook_adset,
 													 "source": source,
 													 "campaign": campaign,
-													 "lead_source": "FAMILY"
+													 "lead_source": "lp5-bame"
 													 })
 		# return render(request, 'vn/index.html', {
 		# 'paypal_ID': '2PJCQ3AV6RLFA',
