@@ -12,7 +12,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <!-- SITE TITLE -->
-    <title>ELSA - TRÍ TUỆ NHÂN TẠO</title>
+    <title>TIẾNG ANH NGAY HÔM NAY – TƯƠNG LAI CON CẤT BAY</title>
     <!-- FAVICON AND TOUCH ICONS  -->
     <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}" type="image/x-icon">
     <link rel="icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}" type="image/x-icon">
@@ -100,11 +100,11 @@
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
             <ul class="navbar-nav mr-auto">
                 <li class="nav-item">
-                    <a class="nav-link" target="_blank" href="https://www.elsaspeak.com/about">Giới thiệu
+                    <a class="nav-link" href="javascript:;" onclick="family.scrollTo('about')">Giới thiệu
                         <span class="sr-only">(current)</span></a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="javascript:;" onclick="family.scrollTo('about')">ELSA Speak là gì?</a>
+                    <a class="nav-link" href="javascript:;" onclick="family.scrollTo('elsa-speak')">ELSA Speak là gì?</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="javascript:;" onclick="family.scrollTo('testimonial')">Cảm nhận học viên</a>
@@ -181,7 +181,7 @@
         </div>
     </div>
 
-    <section class="elsa-section elsa-facts">
+    <section class="elsa-section elsa-facts" id="about">
         <div class="decor decor--blue"></div>
         <div class="container">
             <h2 class="text-center elsa-section__title wow fadeInDown">Các bậc cha mẹ có biết</h2>
@@ -268,7 +268,7 @@
         </div>
     </div>
 
-    <div class="group-bg-1" id="about">
+    <div class="group-bg-1" id="elsa-speak">
         <div class="decor decor--green"></div>
         <section class="elsa-section elsa-team text-center">
             <div class="container">
@@ -620,7 +620,7 @@
                     </a>
 
                     <a href="" class="testimonial__user testimonial__user--2" data-index="2">
-                        <img src="{% static "assets/family/images/user-2.png" %}" alt="" class="img-fluid">
+                        <img src="{% static "assets/family/images/user-4.png" %}" alt="" class="img-fluid">
                     </a>
 
                     <a href="" class="testimonial__user testimonial__user--3" data-index="3">
@@ -628,7 +628,7 @@
                     </a>
 
                     <a href="" class="testimonial__user testimonial__user--4" data-index="4">
-                        <img src="{% static "assets/family/images/user-4.png" %}" alt="" class="img-fluid">
+                        <img src="{% static "assets/family/images/user-2.png" %}" alt="" class="img-fluid">
                     </a>
 
                 </div>
@@ -641,7 +641,7 @@
     <div class="elsa-section elsa-register" id="register">
         <div class="container">
             <div class="register__block">
-                <form class="register__content" id="register-form" action="/payment1" method="POST">
+                <form class="register__content" id="register-form" action="/payment5" method="POST">
                     <h2 class="text-center elsa-section__title mb-2 text-center wow fadeInDown">Đầu tư cho tiếng Anh -
                         Tương lai
                         con tiến nhanh</h2>
@@ -741,17 +741,7 @@
                     </p>
                     <p class="mb-0">Hotline:&nbsp;<a class="text-white" href="tel:+84904065063">+84 904 065 063</a></p>
                 </div>
-                <div class="mb-2">Đăng ký nhận email</div>
-                <div class="text-secondary">Vui lòng để lại email để cập nhật những tin tức và thông tin khuyến mại mới
-                    nhất từ ELSA
-                </div>
-                <form action="#" class="elsa__newsletter mt-4">
-                    <i class="elsa-icon icon-email text-warning"></i>
-                    <input type="text" class="form-control" placeholder="Your Email">
-                    <button class="btn btn-submit text-success">
-                        <i class="elsa-icon icon-arrow-circle-right"></i>
-                    </button>
-                </form>
+
             </div>
             <div class="col-12 col-lg-7 offset-lg-1">
                 <div class="row text-center py-3 py-lg-4">
@@ -811,17 +801,17 @@
             <p class="m-0">ELSA © 2018 All rights reserved</p>
             <ul class="elsa-footer__social d-flex align-items-center list-unstyled mb-0 mt-4 mt-sm-0 mx-auto mx-sm-0 ml-sm-auto">
                 <li class="px-2">
-                    <a href="" class="px-1">
+                    <a href="https://www.facebook.com/elsaspeak" target="_blank" class="px-1">
                         <i class="elsa-icon icon-facebook float-left"></i>
                     </a>
                 </li>
                 <li class="px-2">
-                    <a href="" class="px-1">
+                    <a href="https://twitter.com/elsa_speak" target="_blank" class="px-1">
                         <i class="elsa-icon icon-twitter float-left"></i>
                     </a>
                 </li>
                 <li class="px-2">
-                    <a href="" class="px-1">
+                    <a href="https://www.instagram.com/elsa_speak" target="_blank" class="px-1">
                         <i class="elsa-icon icon-instagram float-left"></i>
                     </a>
                 </li>

@@ -39,6 +39,7 @@ urlpatterns = [
 	url(r"^payment$", views.Payment.as_view(), name="payment"),
 	url(r"^payment1$", views.Payment.as_view(), name="payment1"),
 	url(r"^payment2$", views.Payment.as_view(), name="payment2"),
+	url(r"^payment5$", views.Payment.as_view(), name="payment5"),
 	url(r"^payment-vn-1-year$", views.Payment.as_view(), name="payment-one-year"),
 	url(r"^payment-vn-lifetime$", views.Payment.as_view(), name="payment-lifetime"),
 	url(r"^payment_pmax$", views.Payment.as_view(), name="payment_pmax"),
