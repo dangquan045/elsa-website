@@ -1,6 +1,6 @@
 Elsa website
 ============
-Website deploy using python, django and guinicorn.
+Website deploy using python, django and gunicorn.
 
 Versions:
 > - python 3.5
