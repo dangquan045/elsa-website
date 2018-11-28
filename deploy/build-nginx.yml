@@ -24,7 +24,7 @@
       push: yes
 
   - debug:
-      msg: >-
+      msg: >
              Nginx image was build and tagged:
              - registry.gitlab.com/elsacorp/website/nginx:{{ gitresult.stdout }}
              - registry.gitlab.com/elsacorp/website/nginx:latest

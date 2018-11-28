@@ -23,3 +23,6 @@
   - name: Install Docker
     apt:
       name: docker-ce
+
+  - name: Create docker subnet
+    command: docker network create -d bridge --subnet 192.168.0.0/24 --gateway 192.168.0.1 dockernet
