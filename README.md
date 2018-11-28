@@ -2,34 +2,15 @@ Elsa website
 ============
 Website deploy using python, django and gunicorn.
 
-Versions:
-> - python 3.5
-> - django 1.10.1
-> - guinicorn 19.6
-
 Installation
 ------------
 
-###Install python
+###First steps
 
+Install ansible on you pc.
 ```bash
-sudo add-apt-repository ppa:fkrull/deadsnakes  # If python 3.5 is not in apt-get repo
-sudo apt-get update
-sudo apt-get install python3.5
+pip install --user --upgrade ansible docker
 ```
+Install docker-ce. You can follow [official documentation](https://www.docker.com/)
+or run `cd deploy && ansible-playbook -i local install-docker.yml`.
 
-###Install requirements
-```bash
-pip install -r requirements.txt
-```
-
-### Setting up locally
-
-In this directory, start a new venv
-```bash
-virtualenv venv
-pip install -r requirements.txt
-source venv/bin/activate
-cd src
-python manage.py runserver
-```
