@@ -10,7 +10,7 @@
     args:
       path: ..
       name: registry.gitlab.com/elsacorp/website/nginx
-      dockerfile: ../nginx/Dockerfile
+      dockerfile: nginx/Dockerfile
       tag: "{{ gitresult.stdout }}"
       push: yes
 
@@ -19,7 +19,7 @@
     args:
       path: ..
       name: registry.gitlab.com/elsacorp/website/nginx
-      dockerfile: ../nginx/Dockerfile
+      dockerfile: nginx/Dockerfile
       tag: latest
       push: yes
 

@@ -2,7 +2,6 @@
 - hosts: all
   become: yes
   tasks:
-    -
   - name: Install prerequisites
     apt:
       name:
@@ -10,7 +9,12 @@
         - ca-certificates
         - curl
         - software-properties-common
+        - python-pip
       update_cache: yes
+
+  - name: Install pip prerequisites
+    pip:
+      name: docker
 
   - name: Add Docker GPG key
     apt_key:
@@ -24,5 +28,14 @@
     apt:
       name: docker-ce
 
+  - name: Ensure group "docker" exists
+    group:
+      name: docker
+      state: present
+
+  - name: Change usermod
+    command: usermod -aG docker $USER
+
   - name: Create docker subnet
     command: docker network create -d bridge --subnet 192.168.0.0/24 --gateway 192.168.0.1 dockernet
+    ignore_errors: yes
