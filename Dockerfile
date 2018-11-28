@@ -1,5 +1,5 @@
 # Declare build stage
-FROM python:3.5-slim as build
+FROM python:3.7-slim as build
 
 WORKDIR /elsa/website
 
@@ -14,7 +14,7 @@ RUN apt-get update && \
     pip install -r requirements.txt
 
 # Declare runtime stage
-FROM python:3.5-slim
+FROM python:3.7-slim
 
 WORKDIR /elsa/website
 
@@ -43,10 +43,10 @@ USER elsa
 
 # Copy prepared sources directory from build stage
 
-COPY --from=build /usr/local/lib/python3.5/site-packages \
-     /usr/local/lib/python3.5/site-packages
+COPY --from=build /usr/local/lib/python3.7/site-packages \
+     /usr/local/lib/python3.7/site-packages
 COPY --from=build /usr/local/bin /usr/local/bin
-COPY src/elsawebsite /usr/local/lib/python3.5/site-packages/elsawebsite
+COPY src/elsawebsite /usr/local/lib/python3.7/site-packages/elsawebsite
 COPY src/GeoLite2-Country.mmdb .
 COPY src/templates ./templates
 
