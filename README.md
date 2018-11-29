@@ -5,7 +5,7 @@ Website deploy using python, django and gunicorn.
 Installation
 ------------
 
-*First steps*
+**First steps**
 
 Install ansible on you pc.
 ```bash
@@ -18,7 +18,7 @@ or run
 cd deploy && ansible-playbook --key-file private.key -i local install-docker.yml
 ```
 
-*Build Images*
+**Build Images**
 
 Build nginx.
 ```bash
