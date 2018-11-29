@@ -5,8 +5,7 @@ Website deploy using python, django and gunicorn.
 Installation
 ------------
 
-First steps
-___________
+*First steps*
 
 Install ansible on you pc.
 ```bash
@@ -19,8 +18,7 @@ or run
 cd deploy && ansible-playbook --key-file private.key -i local install-docker.yml
 ```
 
-Build Images
-____________
+*Build Images*
 
 Build nginx.
 ```bash
@@ -35,7 +33,7 @@ ansible-playbook -i local build-webapp.yml
 ```
 
 Run server
-__________
+----------
 
 Run nginx.
 ```bash
@@ -48,7 +46,7 @@ docker run -p 8000:8000 registry.gitlab.com/elsacorp/website/webapp:latest
 ```
 
 Push to production
-__________________
+------------------
 ```bash
 cd deploy
 ansible-playbook --key-file private.key -i production deploy.yml --ask-vault-pass
