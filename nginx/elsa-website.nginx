@@ -15,9 +15,6 @@ server {
     listen 80;
     server_name www.elsaspeak.com;
 
-    if ($http_x_forwarded_proto = 'http'){
-        return 301 https://$host$request_uri;
-    }
     root /elsa/website/static;
 
     add_header Referrer-Policy origin-when-cross-origin;
@@ -45,5 +42,5 @@ server {
 }
 
 server {
-    return 301 https://www.elsaspeak.com$request_uri;
+    return 301 http://www.elsaspeak.com$request_uri;
 }
