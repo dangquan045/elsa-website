@@ -51,5 +51,3 @@ Push to production
 cd deploy
 ansible-playbook --key-file private.key -i production deploy.yml --ask-vault-pass
 ```
-
-quick edit to test move to gitlab
