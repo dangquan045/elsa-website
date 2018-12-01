@@ -49,7 +49,8 @@ STAGING_LOGIN_URL = STAGING_URL + "/api/v1/account/login"
 STAGING_VOUCHER_URL = STAGING_URL + "/voucher/"
 STAGING_PASSWORD_RESET_URL = STAGING_URL + "/api/v1/password/reset?e="
 STAGING_SIGNUP_URL = STAGING_URL + "/api/v1/account"
-STAGING_DOWNLOAD_DATA_URL = STAGING_URL + "/api/v1/account/user-data?deliver_to="
+STAGING_DOWNLOAD_DATA_URL = STAGING_URL + "/api/v1/account/user-data?" \
+										  "deliver_to="
 
 # USER PRODUCTION URL
 PRODUCTION_URL = "https://pool.elsanow.io/user"
@@ -94,11 +95,14 @@ MIDDLEWARE_CLASSES = [
 
 ROOT_URLCONF = "elsawebsite.urls"
 
+TEMPLATE_PATH_DEFAULT = os.path.join(os.path.abspath(os.path.dirname(__file__)),
+						"../templates")
+TEMPLATE_PATH = os.environ.get("TEMPLATE_PATH", TEMPLATE_PATH_DEFAULT)
 TEMPLATES = [
 	{
 		"BACKEND": "django.template.backends.django.DjangoTemplates",
 		"DIRS": [
-			os.path.join(os.path.abspath(os.path.dirname(__file__)), "../templates")
+			TEMPLATE_PATH
 		],
 		"APP_DIRS": True,
 		"OPTIONS": {
@@ -125,23 +129,28 @@ DATABASES = {
 }
 
 #geoip2 database
-GEOIP_PATH = os.path.join(BASE_DIR, "GeoLite2-Country.mmdb")
+GEOIP_PATH_DEFAULT = os.path.join(BASE_DIR, "GeoLite2-Country.mmdb")
+GEOIP_PATH = os.environ.get("GEOIP_PATH", GEOIP_PATH_DEFAULT)
 
 # Password validation
 # https://docs.djangoproject.com/en/1.9/ref/settings/#auth-password-validators
 
 AUTH_PASSWORD_VALIDATORS = [
 	{
-		"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",
+		"NAME": "django.contrib.auth.password_validation."
+				"UserAttributeSimilarityValidator",
 	},
 	{
-		"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator",
+		"NAME": "django.contrib.auth.password_validation."
+				"MinimumLengthValidator",
 	},
 	{
-		"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator",
+		"NAME": "django.contrib.auth.password_validation."
+				"CommonPasswordValidator",
 	},
 	{
-		"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator",
+		"NAME": "django.contrib.auth.password_validation."
+				"NumericPasswordValidator",
 	},
 ]
 
