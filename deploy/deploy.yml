@@ -1,0 +1,47 @@
+---
+- hosts: all
+  vars:
+    gitlab:
+      token: !vault |
+        $ANSIBLE_VAULT;1.1;AES256
+        63363338333732316130656238623335623761316565376364616535316538336534666462306361
+        3861303632383935323863623431343533393764303934360a323762373134633162333536613037
+        35393736636338376633653533353065373166306563633735333765356430666532303362333833
+        3563616162303163380a386335623661386335343935646638663631616639633233623362653335
+        39633765646336313133666663393636613531663230306637353765633837353230
+
+  tasks:
+  - name: Get tag version
+    local_action: command git log --pretty=format:"%H" -n 1
+    register: gitresult
+
+  - name: Log into registry.gitlab.com/elsacorp
+    become: yes
+    docker_login:
+      registry: registry.gitlab.com/elsacorp
+      username: joaonrb
+      password: "{{ gitlab.token }}"
+      reauthorize: yes
+
+  - name: Start and update nginx image
+    become: yes
+    docker_container:
+      name: nginx
+      image: registry.gitlab.com/elsacorp/website/nginx:{{ gitresult.stdout }}
+      state: started
+      restart: yes
+      pull: yes
+      ports:
+        - "8080:80"
+
+  - name: Start and update webapp image
+    become: yes
+    docker_container:
+      name: webapp
+      image: registry.gitlab.com/elsacorp/website/webapp:{{ gitresult.stdout }}
+      state: started
+      restart: yes
+      pull: yes
+      ports:
+        - "8000:8000"
+

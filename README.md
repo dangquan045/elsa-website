@@ -1,35 +1,53 @@
 Elsa website
 ============
-Website deploy using python, django and guinicorn.
-
-Versions:
-> - python 3.5
-> - django 1.10.1
-> - guinicorn 19.6
+Website deploy using python, django and gunicorn.
 
 Installation
 ------------
 
-###Install python
+**First steps**
 
+Install ansible on you pc.
 ```bash
-sudo add-apt-repository ppa:fkrull/deadsnakes  # If python 3.5 is not in apt-get repo
-sudo apt-get update
-sudo apt-get install python3.5
+pip install --user --upgrade ansible docker
 ```
 
-###Install requirements
+Install docker-ce. You can follow [official documentation](https://www.docker.com/)
+or run 
 ```bash
-pip install -r requirements.txt
+cd deploy && ansible-playbook --key-file private.key -i local install-docker.yml
 ```
 
-### Setting up locally
+**Build Images**
 
-In this directory, start a new venv
+Build nginx.
 ```bash
-virtualenv venv
-pip install -r requirements.txt
-source venv/bin/activate
-cd src
-python manage.py runserver
+cd deploy
+ansible-playbook -i local build-nginx.yml
+```
+
+Build web app.
+```bash
+cd deploy
+ansible-playbook -i local build-webapp.yml
+```
+
+Run server
+----------
+
+Run nginx.
+```bash
+docker run -p 8080:80 registry.gitlab.com/elsacorp/website/nginx:latest
+```
+
+Run webapp.
+```bash
+docker run -p 8000:8000 registry.gitlab.com/elsacorp/website/webapp:latest
+```
+
+Push to production
+------------------
+```bash
+cd deploy
+ansible-playbook --key-file private.key -i production deploy.yml --ask-vault-pass
 ```
