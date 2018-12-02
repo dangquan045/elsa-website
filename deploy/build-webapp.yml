@@ -20,6 +20,7 @@
       name: registry.gitlab.com/elsacorp/website/webapp
       tag: latest
       push: yes
+      force: yes
 
   - debug:
       msg: >
