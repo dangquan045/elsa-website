@@ -1969,9 +1969,10 @@ class PayPal(View):
 			else:
 				membership = transaction_fields['option_selection1']
 			last_name = transaction_fields['last_name'].encode('utf-8')
-			unquoted  = urllib.unquote(last_name)
-			first_name = urllib.unquote(transaction_fields['first_name'].encode('utf-8'))
-			last_name = urllib.unquote(transaction_fields['last_name'].encode('utf-8'))
+			# unquoted  = urllib.parse.unquote(last_name)
+
+			first_name = urllib.parse.unquote(transaction_fields['first_name'].encode('utf-8'))
+			last_name = urllib.parse.unquote(transaction_fields['last_name'].encode('utf-8'))
 			name = (first_name + ' ' + last_name).replace('+', ' ')
 			customer_email = transaction_fields['payer_email'].replace('%40', '@')
 			customer_country = transaction_fields['residence_country']
