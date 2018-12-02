@@ -13,10 +13,12 @@ RUN apt-get update && \
                     gcc autoconf libc6-dev && \
     pip install -r requirements.txt
 
+COPY src/elsawebsite /usr/local/lib/python3.7/site-packages/elsawebsite
+COPY src/GeoLite2-Country.mmdb .
+COPY src/templates ./templates
+
 # Declare runtime stage
 FROM python:3.7-slim
-
-WORKDIR /elsa/website
 
 ARG VCS_REF
 
@@ -43,14 +45,11 @@ RUN adduser --shell /bin/bash -no-create-home --home /nonexistent --gecos "" \
 USER elsa
 
 # Copy prepared sources directory from build stage
+COPY --from=build /usr/local /usr/local
+COPY --from=build --chown=elsa  /elsa/website /elsa/website
 
-COPY --from=build /usr/local/lib/python3.7/site-packages \
-     /usr/local/lib/python3.7/site-packages
-COPY --from=build /usr/local/bin /usr/local/bin
-COPY src/elsawebsite /usr/local/lib/python3.7/site-packages/elsawebsite
-COPY src/GeoLite2-Country.mmdb .
-COPY src/templates ./templates
 
+WORKDIR /elsa/website
 EXPOSE 8000
 
 RUN django-admin migrate
