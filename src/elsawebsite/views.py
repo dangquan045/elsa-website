@@ -2357,7 +2357,7 @@ class Test(View):
 		return render(request, page_template, {
 			'deal_name': "Holiday Special",
 			'discount_code': "HolidaySpecialEN",
-			'paypal_code': ""
+			'paypal_code': "",
 			# 'paypal_code': "",
 			'facebook_ids': _facebookIds()
 			})
