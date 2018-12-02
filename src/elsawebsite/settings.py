@@ -118,15 +118,25 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "elsawebsite.wsgi.application"
 
+DEFAULT_SQLITE_PATH = os.path.join(BASE_DIR, "db.sqlite3")
 
 # Database
 # https://docs.djangoproject.com/en/1.9/ref/settings/#databases
 DATABASES = {
 	"default": {
 		"ENGINE": "django.db.backends.sqlite3",
-		"NAME": os.path.join(BASE_DIR, "db.sqlite3"),
+		"NAME": os.environ.get("SQLITE_PATH", DEFAULT_SQLITE_PATH),
 	}
 }
+
+# # Database
+# # https://docs.djangoproject.com/en/1.9/ref/settings/#databases
+# DATABASES = {
+# 	"default": {
+# 		"ENGINE": "django.db.backends.sqlite3",
+# 		"NAME": os.path.join(BASE_DIR, "db.sqlite3"),
+# 	}
+# }
 
 #geoip2 database
 GEOIP_PATH_DEFAULT = os.path.join(BASE_DIR, "GeoLite2-Country.mmdb")
