@@ -25,6 +25,7 @@ ENV DJANGO_SETTINGS_MODULE=elsawebsite.settings
 ENV ELSA_STAGE=production
 ENV GEOIP_PATH=/elsa/website/GeoLite2-Country.mmdb
 ENV TEMPLATE_PATH=/elsa/website/templates
+ENV SQLITE_PATH=/elsa/website/sqlite.db
 
 # Set env to ensure that pipenv always looks for the virtualenv in the current
 # working directory
@@ -52,6 +53,7 @@ COPY src/templates ./templates
 
 EXPOSE 8000
 
+RUN django-admin migrate
 CMD [ \
         "gunicorn", \
         "--name", "elsa-website", \
