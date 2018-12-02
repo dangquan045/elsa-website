@@ -22,6 +22,7 @@
       dockerfile: nginx/Dockerfile
       tag: latest
       push: yes
+      force: yes
 
   - debug:
       msg: >

@@ -1904,6 +1904,7 @@ class PayPal(View):
 		return voucher_list
 
 	def get(self, request):
+		print("inside get function paypal")
 		try:
 			country = _getIP(request)
 			if(country == 'VN'):
@@ -1918,7 +1919,7 @@ class PayPal(View):
 			page_template = 'pages/paypal.html'
 
 		url = "https://www.paypal.com/cgi-bin/webscr"
-		# sandbox_url = "https://www.sandbox.paypal.com/cgi-bin/webscr"
+		# url = "https://www.sandbox.paypal.com/cgi-bin/webscr"
 		try:
 			tx = request.GET.get('tx')
 			amt = request.GET.get('amt')
@@ -1928,7 +1929,7 @@ class PayPal(View):
 			print("get params failed: ", e)
 
 		identity_token = "nTrjlVA_ckSKqLWSpmbovM41zikLUhjzglf4m1naet9GAwauc8HNsTKCEeC"
-		# sandbox_identity_token = "4VqUtHzj2Y4EsXXnfy1y2QNfq0zmIjgEU8_kSzHAL24y94CJruPYKSiwJ8q"
+		# identity_token = "4VqUtHzj2Y4EsXXnfy1y2QNfq0zmIjgEU8_kSzHAL24y94CJruPYKSiwJ8q" #sandbox
 		cmd = "_notify-synch"
 		body = {"cmd": cmd, "tx": tx, "at": identity_token}
 		try:
@@ -1943,6 +1944,7 @@ class PayPal(View):
 			paypal_response = requests.post(url, body)
 		except Exeption as e:
 			logging.debug("Post to paypal failed: ", e)
+			print("Post to paypal fialed: ", e)
 
 		fields = paypal_response.text.split('\n')
 		transaction_status = fields[0]
@@ -1969,13 +1971,22 @@ class PayPal(View):
 			else:
 				membership = transaction_fields['option_selection1']
 			last_name = transaction_fields['last_name'].encode('utf-8')
+			# print("last_name: ", last_name)
 			# unquoted  = urllib.parse.unquote(last_name)
-
-			first_name = urllib.parse.unquote(transaction_fields['first_name'].encode('utf-8'))
-			last_name = urllib.parse.unquote(transaction_fields['last_name'].encode('utf-8'))
-			name = (first_name + ' ' + last_name).replace('+', ' ')
-			customer_email = transaction_fields['payer_email'].replace('%40', '@')
-			customer_country = transaction_fields['residence_country']
+			try:
+				first_name = urllib.parse.unquote(transaction_fields['first_name'])
+				# first_name = transaction_fields['first_name'].encode('utf-8')
+				last_name = urllib.parse.unquote(transaction_fields['last_name'])
+				name = (first_name + ' ' + last_name).replace('+', ' ')
+				print("Name: ", name)
+				customer_email = transaction_fields['payer_email'].replace('%40', '@')
+				customer_country = transaction_fields['residence_country']
+			except Exception as e:
+				print("parsing names failed: ", e)
+				first_name = transaction_fields['first_name']
+				last_name = transaction_fields['last_name']
+				customer_email = transaction_fields['payer_email'].replace('%40', '@')
+				customer_country = transaction_fields['residence_country']
 			if(customer_country == 'VN'):
 				page_template = 'pages/paypal-vn.html'
 			elif(customer_country == 'JP'):
@@ -2335,6 +2346,21 @@ class ResetPassView(View):
 class Test(View):
 
 	def get(self, request):
+		country = _getIP(request)
+		if(country == 'VN'):
+			page_template = 'promo_campaigns/new_holiday_vn_template.html'
+			paypal_code = "V47VX83XVKDWN"
+			# elif(country == 'JP'):
+			# 	page_template = 'promo_campaigns/new_holiday_template.html'
+		else:
+			page_template = 'promo_campaigns/new_holiday_template.html'
+		return render(request, page_template, {
+			'deal_name': "Holiday Special",
+			'discount_code': "HolidaySpecialEN",
+			'paypal_code': ""
+			# 'paypal_code': "",
+			'facebook_ids': _facebookIds()
+			})
 		# self.post_to_gsheet()
 		# DIRNAME = os.path.dirname(__file__)
 		# scope = ['https://spreadsheets.google.com/feeds','https://www.googleapis.com/auth/drive']
