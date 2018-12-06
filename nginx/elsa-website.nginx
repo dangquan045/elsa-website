@@ -20,10 +20,10 @@ server {
     add_header Referrer-Policy origin-when-cross-origin;
     add_header X-Header $host;
 
-    location /terms {
-        default_type "text/html";
-        alias static/terms.html;
-    }
+    #location /terms {
+    #    default_type "text/html";
+    #    alias static/terms.html;
+    #}
 
     location /media {
         default_type "text/html";
