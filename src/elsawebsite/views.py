@@ -1855,7 +1855,7 @@ class PayPal(View):
 		list_of_discount_codes = ['APPEN01', 'APPVI01', 'APPJA01', 'EMAVI01', 'EMAEN01', 'TEL01']
 		rev_tracking_sheet = client.open_by_key('1ERYM7LsO5MvswOyThNQYtVcTxUXThWXOcQU19AIblaM').get_worksheet(0)
 		month = rev_tracking_sheet.cell(2, 6, value_render_option='FORMULA').value
-		gross_revenue = rev_tracking_sheet.cell(5, 15, value_render_option='FORMULA').value
+		gross_revenue = rev_tracking_sheet.cell(2, 15, value_render_option='FORMULA').value
 		# row = [membership, "testingcode", "vien@elsanow.io", "10/21/2018", month, "", "PayPal", "80%", "", "influencer", "internal campaign", amt]
 		for voucher in voucher_list:
 			if discount_code in list_of_discount_codes:
