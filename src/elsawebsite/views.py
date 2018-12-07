@@ -383,10 +383,10 @@ class IntegrationBackend(View):
 	def get(self, request):
 		return render(request, 'jobs/integration_backend.html')
 
-class JPCountryManager(view):
+class JPCountryManager(View):
 	def get(self, request):
 		return render(request, 'jobs/japanese_country_manager.html')
-		
+
 class JuniorBackend(View):
 	def get(self, request):
 		return render(request, 'jobs/junior_backend.html')
