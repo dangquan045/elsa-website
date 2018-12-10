@@ -889,7 +889,7 @@ class MakeEasierYourLearning(View):
 class Mutsuo(View):
 	def get(self, request):
 		return render(request, 'promo_campaigns/special_jp_template.html', {
-		'deal_name': "EE LEARNING",
+		'deal_name': "E-E-LEARNING",
 		'discount_code': "EELEARNING",
 		'paypal_code': "2TUDGGLRH44YE",
 		'special_bogo_display': 'none !important;',
