@@ -886,6 +886,16 @@ class MakeEasierYourLearning(View):
 		"paypal_ID": "8XP2P3H4A6M2J", #buy now
 		})
 
+class Mutsuo(View):
+	def get(self, request):
+		return render(request, 'promo_campaigns/special_jp_template.html', {
+		'deal_name': "EE LEARNING",
+		'discount_code': "EELEARNING",
+		'paypal_code': "2TUDGGLRH44YE",
+		'special_bogo_display': 'none !important;',
+		'facebook_ids': _facebookIds()
+		})
+
 class NikPeachey(View):
 	def get(self, request):
 		return render(request, 'promo_campaigns/english_template_newprice.html', {
@@ -1852,7 +1862,7 @@ class PayPal(View):
 			)
 
 	def post_to_rev_tracking(self, client, membership, voucher_list, customer_email, formatted_date, discount_code, amt, discount_percent):
-		list_of_discount_codes = ['APPEN01', 'APPVI01', 'APPJA01', 'EMAVI01', 'EMAEN01', 'TEL01']
+		list_of_discount_codes = ['APPEN01', 'APPVI01', 'APPJA01', 'EMAVI01', 'EMAEN01', 'TELVI01', 'EMAENHO', 'EMAENEM', 'EMAVIHO', 'EMAVIEM', 'EMAEND7', 'EMAVID7', 'EMAVIWE', 'EMAENWE']
 		rev_tracking_sheet = client.open_by_key('1ERYM7LsO5MvswOyThNQYtVcTxUXThWXOcQU19AIblaM').get_worksheet(0)
 		month = rev_tracking_sheet.cell(2, 6, value_render_option='FORMULA').value
 		gross_revenue = rev_tracking_sheet.cell(2, 15, value_render_option='FORMULA').value
