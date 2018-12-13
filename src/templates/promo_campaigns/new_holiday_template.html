@@ -336,28 +336,7 @@
 </section>
 
 <section class="elsa-section section-member text-center">
-		<div class="container">
-				<h2 class="elsa-title-2 title font-weight-bold wow fadeInUp">
-						Join the Elsa Speak community for sharing learning <br/> experience with other <span class="text-danger">38.929</span> members.
-				</h2>
-		</div>
-		<div class="swiper-container elsa-members-swiper wow fadeIn" id="js-elsa-members" data-wow-delay="0.25s">
-		<div class="swiper-wrapper">
-			{% for facebook_id in facebook_ids %}
-						<div class="swiper-slide item">
-								 <a target="_blank" rel="nofollow" class="item-img" style="background-image: url('http://graph.facebook.com/{{ facebook_id }}/picture?type=large');" href="javascript:;"></a>
-						</div>
-			{% endfor %}
-		</div>
 
-		<div class="swiper-pagination"></div>
-	</div>
-		<div class="cta wow fadeInUp" data-wow-delay="0.5s">
-				<a  href="https://www.facebook.com/elsaspeak" target="_blank" rel="nofollow" class="btn btn-cta btn-info btn-lg text-uppercase font-weight-bold">
-						<i class="elsa-icon icon-facebook float-left mr-2"></i>
-						Join now
-				</a>
-		</div>
 </section>
 
 <section class="elsa-section section-mobile-app">
@@ -525,7 +504,7 @@
 								<div class="col-12 col-lg-2 col-xl-3 footer-block footer-logo-block">
 										<img src="{% static "assets/v2/images/logo.png" %}" alt="Elsa Speak AI" class="elsa-footer-logo">
 								</div>
-								<div class="col-12 col-sm-6 col-md-6 col-lg-3 footer-block">
+								<div class="col-12 col-sm-6 col-md-6 col-lg-4 footer-block">
 										<div class="title text-uppercase font-weight-semibold">
 												Elsa Speak
 										</div>
@@ -533,7 +512,7 @@
 												<p>121 Day Street, San Francisco, CA 94131</p>
 										</div>
 								</div>
-								<div class="col-12 col-sm-6 col-md-6 col-lg-3 footer-block">
+								<div class="col-12 col-sm-6 col-md-6 col-lg-4 footer-block">
 										<div class="title text-uppercase font-weight-semibold">
 												Support
 										</div>
@@ -545,20 +524,7 @@
 												</p>
 										</div>
 								</div>
-								<div class="col-12 col-md-12 col-lg-4 col-xl-3 footer-block">
-										<div class="title text-uppercase font-weight-semibold">
-												Register for Newsletter
-										</div>
-										<form class="elsa-newsletter" action="" method="post">
-												<div class="input-group">
-														<input type="text" class="form-control" placeholder="Email"
-																	 aria-label="Email" aria-describedby="elsa-newsletter-button">
-														<div class="input-group-append">
-																<button class="btn btn-info" type="button" id="elsa-newsletter-button">Send</button>
-														</div>
-												</div>
-										</form>
-								</div>
+
 						</div>
 				</div>
 		</div>
