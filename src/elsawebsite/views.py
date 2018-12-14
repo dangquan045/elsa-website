@@ -1487,6 +1487,12 @@ class Payment(View):
 			memberships = request.POST.get('memberships')
 			lead_source = request.POST.get('lead_source')
 			facebook_adset = request.POST.get('facebook_adset')
+			if facebook_adset[:3] == 'FA2':
+				account = "VN Account"
+				print("Account: ", account)
+			else:
+				account = "US Account"
+				print("Account: ", account)
 			utm_source = request.POST.get('source')
 			utm_campaign = request.POST.get('campaign')
 		except Exception as e:
@@ -1511,6 +1517,7 @@ class Payment(View):
 				"FB_AD_SET": facebook_adset,
 				"UTM_Source": utm_source,
 				"UTM_Campaign": utm_campaign,
+				"Account": account,
 			}
 			]
 		}
