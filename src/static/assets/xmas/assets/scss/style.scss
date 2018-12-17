@@ -1,0 +1,1329 @@
+html {
+    line-height: 1.15; /* 1 */
+    -webkit-text-size-adjust: 100%; /* 2 */
+}
+body {
+    margin: 0;
+}
+
+
+main {
+    display: block;
+}
+
+h1 {
+    font-size: 2em;
+    margin: 0.67em 0;
+}
+
+hr {
+    box-sizing: content-box; /* 1 */
+    height: 0; /* 1 */
+    overflow: visible; /* 2 */
+}
+
+
+pre {
+    font-family: monospace, monospace; /* 1 */
+    font-size: 1em; /* 2 */
+}
+
+a {
+    background-color: transparent;
+}
+
+
+abbr[title] {
+    border-bottom: none; /* 1 */
+    text-decoration: underline; /* 2 */
+    text-decoration: underline dotted; /* 2 */
+}
+
+b,
+strong {
+    font-weight: bolder;
+}
+
+code,
+kbd,
+samp {
+    font-family: monospace, monospace; /* 1 */
+    font-size: 1em; /* 2 */
+}
+
+small {
+    font-size: 80%;
+}
+
+sub,
+sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+}
+
+sub {
+    bottom: -0.25em;
+}
+
+sup {
+    top: -0.5em;
+}
+
+img {
+    border-style: none;
+}
+
+button,
+input,
+optgroup,
+select,
+textarea {
+    font-family: inherit; /* 1 */
+    font-size: 100%; /* 1 */
+    line-height: 1.15; /* 1 */
+    margin: 0; /* 2 */
+}
+
+button,
+input { /* 1 */
+    overflow: visible;
+}
+
+
+button,
+select { /* 1 */
+    text-transform: none;
+}
+
+
+button,
+[type="button"],
+[type="reset"],
+[type="submit"] {
+    -webkit-appearance: button;
+}
+
+button::-moz-focus-inner,
+[type="button"]::-moz-focus-inner,
+[type="reset"]::-moz-focus-inner,
+[type="submit"]::-moz-focus-inner {
+    border-style: none;
+    padding: 0;
+}
+
+button:-moz-focusring,
+[type="button"]:-moz-focusring,
+[type="reset"]:-moz-focusring,
+[type="submit"]:-moz-focusring {
+    outline: 1px dotted ButtonText;
+}
+
+fieldset {
+    padding: 0.35em 0.75em 0.625em;
+}
+
+legend {
+    box-sizing: border-box; /* 1 */
+    color: inherit; /* 2 */
+    display: table; /* 1 */
+    max-width: 100%; /* 1 */
+    padding: 0; /* 3 */
+    white-space: normal; /* 1 */
+}
+
+progress {
+    vertical-align: baseline;
+}
+
+textarea {
+    overflow: auto;
+}
+
+[type="checkbox"],
+[type="radio"] {
+    box-sizing: border-box; /* 1 */
+    padding: 0; /* 2 */
+}
+
+[type="number"]::-webkit-inner-spin-button,
+[type="number"]::-webkit-outer-spin-button {
+    height: auto;
+}
+
+[type="search"] {
+    -webkit-appearance: textfield; /* 1 */
+    outline-offset: -2px; /* 2 */
+}
+
+[type="search"]::-webkit-search-decoration {
+    -webkit-appearance: none;
+}
+
+::-webkit-file-upload-button {
+    -webkit-appearance: button; /* 1 */
+    font: inherit; /* 2 */
+}
+
+details {
+    display: block;
+}
+
+summary {
+    display: list-item;
+}
+
+template {
+    display: none;
+}
+[hidden] {
+    display: none;
+}
+ul{padding: 0; margin: 0;}
+li{list-style: none;}
+.pr{position: relative;}.pa{position: absolute;}
+a:hover,a:focus{text-decoration: none;}
+a{transition: .25s;}
+
+@function vw($target) {
+    $vw-context: (1920 * 0.01) * 1px;   @return ($target / $vw-context) * 1vw;
+}
+@function vwm($target) {
+    $vw-context: (1024 * 0.01) * 1px;   @return ($target / $vw-context) * 1vw;
+}
+
+
+@font-face {
+    font-family: SVN-GothamBold;
+    src: url(../font/SVN-GothamBold.ttf);
+}
+
+@font-face {
+    font-family: SourceSansPro-Bold;
+    src: url(../font/SourceSansPro-Bold.otf);
+}
+
+@font-face {
+    font-family: Gotham-Medium;
+    src: url(../font/Gotham-Medium.otf);
+}
+
+@font-face {
+    font-family: SFProText-Regular;
+    src: url(../font/SFProText-Regular.ttf);
+}
+
+@font-face {
+    font-family: SFProText-Bold;
+    src: url(../font/SFProText-Bold.ttf);
+}
+
+@font-face {
+    font-family: SFProDisplayHeavy;
+    src: url("../font/SFProDisplayHeavy.otf");
+}
+
+@font-face {
+    font-family: SFProText-Medium;
+    src: url("../font/SFProText-Medium.ttf");
+}
+
+@font-face {
+    font-family: "elsa-icon";
+    src: url('../font/elsa-icon.eot');
+    src: url('../font/elsa-icon.eot?#iefix') format('eot'),
+    url('../font/elsa-icon.woff2') format('woff2'),
+    url('../font/elsa-icon.woff') format('woff'),
+    url('../font/elsa-icon.ttf') format('truetype'),
+    url('../font/elsa-icon.svg#elsa-icon') format('svg');
+    font-weight: normal;
+    font-style: normal;
+}
+
+.elsa-icon{
+    display: inline-block;
+    font-family: "elsa-icon";
+    speak: none;
+    font-style: normal;
+    font-weight: normal;
+    font-variant: normal;
+    text-transform: none;
+    line-height: 1;
+
+    /* Better Font Rendering =========== */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-lg {
+    font-size: 1.3333333333333333em;
+    line-height: 0.75em;
+    vertical-align: -15%;
+}
+.icon-2x { font-size: 2em; }
+.icon-3x { font-size: 3em; }
+.icon-4x { font-size: 4em; }
+.icon-5x { font-size: 5em; }
+.icon-fw {
+    width: 1.2857142857142858em;
+    text-align: center;
+}
+.icon-user{color: #acbbd1;}
+.icon-user:before{
+    content: "";
+    width: 14px;
+    height: 16px;
+    display: block;
+    background: url("../images/icon-user.png") no-repeat;
+    color: #acbbd1;
+}
+.icon-arrow-left:before { content: "\EA01" }
+.icon-arrow-right:before { content: "\EA02" }
+.icon-chat:before { content: "\EA03" }
+.icon-check:before { content: "\EA04" }
+.icon-close-circle:before { content: "\EA05" }
+.icon-close:before { content: "\EA06" }
+.icon-arrow-circle-right:before { content: "\EA07" }
+.icon-email:before { content: "\EA08" }
+.icon-facebook-square:before { content: "\EA09" }
+.icon-facebook:before { content: "\EA0A" }
+.icon-heart:before { content: "\EA0B" }
+.icon-info:before { content: "\EA0C" }
+.icon-instagram:before { content: "\EA0D" }
+.icon-job:before { content: "\EA0E" }
+.icon-location:before { content: "\EA0F" }
+.icon-phone:before { content: "\EA10" }
+.icon-play:before { content: "\EA11" }
+.icon-search:before { content: "\EA12" }
+.icon-shuttle:before { content: "\EA13" }
+.icon-twitter:before { content: "\EA14" }
+.icon-voice:before { content: "\EA15" }
+.icon-volume:before { content: "\EA16" }
+.icon-warning:before { content: "\EA17" }
+.icon-check-circle:before { content: "\EA18" }
+.icon-chevron-right:before {
+    content: "\EA02";
+}
+
+
+body{
+    font-family: SVN-Gotham, sans-serif;
+    font-size: 14px;
+    background: #172045;
+}
+.wrapper{
+    width: 100%;
+    overflow: hidden;
+}
+.container{padding: 0; max-width: 1090px; width: 100%; margin: 0 auto; position: relative; z-index: 99;}
+header{
+    padding: 18px 50px;
+    position: relative;
+    .button,.brand{position: relative; z-index: 99;}
+    .button a{
+        width: 180px;
+        height: 40px;
+        border-radius: 4px;
+        background-image: linear-gradient(102deg, #ec6040, #e74b6b);
+        box-shadow: 0 2px 30px 0 rgba(255, 110, 128, 0.63), 5px 10px 60px 0 rgba(50, 51, 57, 0.09);
+        color: #fff;
+        font: 600 14px 'Source Sans Pro', sans-serif;;
+        text-transform: uppercase;
+        &:hover{ background-image: linear-gradient(102deg, #e74b6b, #ec6040);}
+    }
+    &:before,&:after{
+        content: ""; display: block; width: 360px; height: 251px;
+        background: url("../images/noel/dr3.png") no-repeat;
+        position: absolute; top: 0;
+    }
+    &:before{left: 0;}
+    &:after{
+        right: 17px;
+        transform: rotate(59deg);
+        top: -10px;
+    }
+}
+.elsa-package{
+    h1,h3{display: block; color: #fff; text-align: center; position: relative; z-index: 2;}
+    h1{
+        max-width: 553px;
+        margin: 18px auto 7px;
+        font: 48px SFProDisplayHeavy, sans-serif;
+        line-height: 64px;
+    }
+    h3{margin-bottom: 0; font: 24px SFProText-Medium, sans-serif;}
+    .img-effect{
+        img{position: absolute;}
+        .ef1{right: 0; top: 35px; animation: flash 1.5s infinite linear;}
+        .ef2{
+            top: 50px;
+            left: -120px;
+            animation: pulse 2.5s infinite linear;
+        }
+        .ef3{top: 20px; left: 110px; animation: flash1 1s infinite linear;}
+        .ef4{top: 0; right: 160px; animation: flash2 1s infinite linear;}
+        .ef5{left: -100px; bottom: -10px;}
+        .ef6{right: -160px; top: 0; animation: flash2 1.5s infinite linear;}
+        .ef7{top: 80px; left: -110px; z-index: 3;}
+        .ef8{right: -175px; top: 60px; animation: flash1 1s infinite linear;}
+    }
+}
+.list-package{
+    flex-wrap: nowrap;
+    margin-top: 92px;
+    align-items: flex-start;
+    position: relative; z-index: 2;
+}
+.package{
+    width: 370px;
+    padding: 47px 20px 56px;
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: 0 0 20px 0 rgba(50, 51, 57, 0.2);
+    position: relative;
+    h4{display: block; margin-bottom: 5px; color: #112e4e; font: 20px SVN-GothamBold, sans-serif;}
+    .button{
+        margin-top: 21px;
+        .btn-link:hover{text-decoration: none;}
+        .trial,.btn-link{
+            width: 280px; height: 64px; margin: 0 auto;
+            border-radius: 4px; font: 20px SVN-GothamBold, sans-serif; color: #112e4e; text-transform: uppercase;
+            &:focus{text-decoration: none;}
+        }
+        .trial{background: #f6f7f8; border: 1px solid #d1d8e0; color: #687582;}
+        .btn-year{
+            border: solid 1px transparent;
+            background-image: linear-gradient(#fff, #fff), linear-gradient(81deg, #ec6040, #e74b6b);
+            background-origin: border-box;
+            background-clip: content-box, border-box;
+            box-shadow: 0 0 20px 0 rgba(50, 51, 57, 0.2);
+            &:hover{background-image: linear-gradient(145deg, #ec6040, #e74b6b); color: #fff;}
+        }
+        .btn-lifelong{
+            font: 20px SourceSansPro-Bold, sans-serif;
+            color: #fff;
+            box-shadow: 0 2px 6px 0 rgba(0, 0, 0, 0.16);
+            background-color: #2cc980;
+            &:hover{background: #097744;}
+        }
+    }
+    .price{display: block; margin-top: 10px; font: 32px SVN-GothamBold, sans-serif; color: #112e4e;}
+    .price_year{margin-top: 14px; color: #ea5657;}
+    .time{display: block; margin-top: 8px; color: #687582; font: 20px Gotham-Medium, sans-serif;}
+    .head{text-align: center;}
+    .check-list{
+        margin-top: 40px;
+        li{display: flex; align-items: center; padding: 20px 18px;}
+        li:nth-child(odd){background: #f6f7f8;}
+        span{background: url("../images/icon-tick.png") no-repeat left center; padding-left: 35px; font: 16px Gotham-Medium, sans-serif; color: #112e4e; line-height: 22px;}
+        span.not{background: url("../images/icon-key.png") no-repeat left center;}
+    }
+}
+.package_sale{
+    padding: 32px 20px 76px;
+    box-shadow: 0 2px 30px 0 rgba(245, 94, 113, 0.53);
+    background-image: linear-gradient(145deg, #ec6040, #e74b6b);
+    margin: -30px -10px -20px;
+    color: #fff;
+    z-index: 2;
+    h4{margin-bottom: 20px; font: 20px SourceSansPro-Bold, sans-serif; color: #ffcb06; text-transform: uppercase;}
+    .des{margin-bottom: 10px; font: 600 20px 'Source Sans Pro', sans-serif;}
+    .price{font: 32px SourceSansPro-Bold, sans-serif; color: #fff;}
+    .price_old{display: block; font: 20px 'Source Sans Pro', sans-serif; text-decoration: line-through;}
+    .sale{
+        width: 88px;
+        height: 88px;
+        border-radius: 50%;
+        color: #fff;
+        box-shadow: 0 2px 6px 0 rgba(0, 0, 0, 0.16);
+        background-color: #2cc980;
+        text-align: center;
+        font: 16px/24px SVN-GothamBold, sans-serif;
+        position: absolute;
+        top: -35px; right: -15px;
+    }
+    .check-list{
+        li{ box-shadow: inset 0 -1px 0 0 rgba(255, 255, 255, 0.19);}
+        span{color: #fff;}
+        li:nth-child(odd){background: none;}
+    }
+}
+.family-pack{
+    width: 100%;
+    margin-top: 70px;
+    padding: 30px 0 40px;
+    text-align: center;
+    border-radius: 6px;
+    box-shadow: 0 2px 30px 0 rgba(245, 94, 113, 0.53);
+    background-color: #ffffff;
+    h4,h2{display: block; font-family: SVN-GothamBold, sans-serif;}
+    p{font-family: SFProText-Regular, sans-serif;}
+    p{font-size: 20px; color: #112e4e;}
+    h4{margin-bottom: 20px; font-size: 20px; color: #f06755;}
+    h2{margin-bottom: 6px; font-size: 32px; color: #112e4e;}
+    .content{position: relative; z-index: 4;}
+    .btn-buy{
+        margin: 0 auto;
+        border-radius: 32px;
+        background-color: #2cc980;
+        opacity: 0;
+        visibility: hidden;
+        transform: scale(0);
+        transition: 1s;
+        transition-delay: .25s;
+    }
+    .img-effect{
+        img{position: absolute; transition: 1s;}
+        .spaceship{top: -32px; left: 56px; transform: translateY(200px); opacity: 0; visibility: hidden;}
+        .earth{right: -170px; bottom: -90px; opacity: 0; visibility: hidden;}
+        .pine{top: -42px; left: -75px; animation: flash1 .5s infinite linear;}
+        .gift{right: 0; bottom: 0;}
+    }
+}
+.family-pack.active{
+    .img-effect{
+        .spaceship,.earth{opacity: 1; visibility: visible; transform: translateY(0);}
+    }
+    .btn-buy{opacity: 1; visibility: visible; transform: scale(1)}
+}
+.elsa-active{
+    margin-top: 150px;
+    padding: 150px 0 120px 0;
+    background: #fff;
+    position: relative;
+    &:before{
+        content: "";
+        width: 100%; height: 443px;
+        display: block;
+        background: url("../images/cloud.png") no-repeat top center;
+        background-size: cover;
+        position: absolute;
+        top: vw(-235px);
+        left: 0;
+        @media (max-width: 1366px) {
+            top: vw(-255px);
+        }
+    }
+    article{padding-top: 20px; margin-left: 40px; max-width: 490px;}
+    h2{
+        display: block;
+        margin: 15px 0 23px 0;
+        color: #112e4e; font: 40px SVN-GothamBold, sans-serif; text-transform: capitalize;
+    }
+    p{font: 16px/30px SFProText-Regular, sans-serif; color: #687582;}
+    strong,b{font-family: SFProText-Bold, sans-serif; font-weight: normal;}
+    span,strong{color: #fe5567;}
+    b{color: #687582;}
+    img{max-width: 100%;}
+    .elsa-pro{
+        margin-top: 34px;
+        background-color: #20af57;
+        border-radius: 4px;
+        box-shadow: 5px 10px 60px 0 rgba(50, 51, 57, 0.09);
+    }
+}
+
+//popup
+.elsa-modal{
+    font-family: Source Sans Pro,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif;
+    .modal-content{min-height: 540px; z-index: 99;}
+    .modal-body{position: relative;}
+    .effect{
+        .pine,.gift{position: absolute;}
+        .pine{left: -210px; top: 50%; transform: translateY(-50%);}
+        .gift{top: 65%; transform: translateY(-50%); right: -247px;}
+    }
+}
+.modal-backdrop.show {
+    opacity: .8;
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .elsa-modal .modal-dialog {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+}
+
+@media (min-width: 576px) and (max-width: 767.98px) {
+    .elsa-modal .modal-dialog {
+        margin: 1rem auto;
+        max-width: 510px;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .elsa-modal .modal-dialog {
+        max-width: 720px;
+    }
+}
+
+@media (min-width: 992px) {
+    .elsa-modal .modal-body {
+        padding: 3.125rem 6.25rem;
+    }
+}
+
+.elsa-modal .modal-body button.close {
+    position: absolute;
+    outline: none;
+    top: 1.25rem;
+    right: 1.25rem;
+}
+
+@media (min-width: 576px) {
+    .modal-dialog{
+        max-width:770px;
+        margin:1.75rem auto;
+        position: relative;
+    }
+}
+@media (max-width: 991.9px) and (min-width: 768px){
+    .elsa-modal .modal-dialog {
+        max-width: 720px;
+        padding-right: 1rem;
+        padding-left: 1rem;
+    }
+}
+
+.elsa-upgrade-container > .title {
+    margin: 0;
+    font-size: 1.125rem;
+    margin-bottom: 1.125rem;
+}
+
+.elsa-upgrade-container .subtitle {
+    font-size: 1rem;
+    margin: 0;
+}
+
+.elsa-upgrade-container .hint {
+    font-size: 0.875rem;
+    margin-top: 1.25rem;
+}
+
+@media (max-width: 767.98px) {
+    .elsa-upgrade-container .hint {
+        margin-top: 1rem;
+    }
+}
+
+.elsa-plan-chooser .item {
+    -webkit-border-radius: 0.5rem;
+    -moz-border-radius: 0.5rem;
+    border-radius: 0.5rem;
+    background-color: rgba(67, 99, 201, 0.05);
+    border: solid 1px #d1d8e0;
+    padding: 1rem 1.25rem;
+    position: relative;
+    cursor: pointer;
+    display: block;
+    color: inherit;
+    -webkit-transition: all 0.2s ease-in-out;
+    -o-transition: all 0.2s ease-in-out;
+    -moz-transition: all 0.2s ease-in-out;
+    transition: all 0.2s ease-in-out;
+}
+
+@media (max-width: 991.98px) {
+    .elsa-plan-chooser .item.item-success {
+        margin-bottom: 1rem;
+    }
+}
+
+.elsa-plan-chooser .item.active, .elsa-plan-chooser .item:hover {
+    -webkit-box-shadow: 5px 9px 54px 0 rgba(50, 51, 57, 0.09);
+    -moz-box-shadow: 5px 9px 54px 0 rgba(50, 51, 57, 0.09);
+    box-shadow: 5px 9px 54px 0 rgba(50, 51, 57, 0.09);
+}
+
+.elsa-plan-chooser .item .plan-checkbox {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 1.25rem;
+    height: 1.25rem;
+    background-color: #fff;
+    border: 1px solid #d1d8e0;
+    -webkit-border-radius: 0.25rem;
+    -moz-border-radius: 0.25rem;
+    border-radius: 0.25rem;
+}
+
+.elsa-plan-chooser .item .plan-checkbox .elsa-icon {
+    text-align: center;
+    font-size: 0.5rem;
+    float: left;
+    height: 100%;
+    width: 100%;
+    line-height: 1.25rem;
+    visibility: hidden;
+    opacity: 0;
+    -webkit-transition: all 0.2s ease-in-out;
+    -o-transition: all 0.2s ease-in-out;
+    -moz-transition: all 0.2s ease-in-out;
+    transition: all 0.2s ease-in-out;
+}
+
+.elsa-plan-chooser .item .text {
+    font-size: 0.875rem;
+}
+
+.elsa-plan-chooser .item .price {
+    line-height: 1.5625rem;
+    margin-top: 0.75rem;
+}
+
+.elsa-plan-chooser .item .sale-price {
+    font-size: 1.25rem;
+}
+
+.elsa-plan-chooser .item .original-price {
+    font-size: 0.875rem;
+}
+
+.elsa-plan-chooser .item.item-success.active {
+    border-color: #20af57;
+    background-color: rgba(32, 175, 87, 0.05);
+}
+
+.elsa-plan-chooser .item.item-info.active {
+    border-color: #4363c9;
+    background-color: rgba(67, 99, 201, 0.05);
+}
+
+.elsa-plan-chooser .item.active .plan-checkbox .elsa-icon {
+    visibility: visible;
+    opacity: 1;
+}
+
+.elsa-card .card-body {
+    background-color: #f5f7fc;
+    font-size: 0.845rem;
+}
+
+.elsa-card .card-header {
+    position: relative;
+}
+
+@media (max-width: 767.98px) {
+    .elsa-card .card-header {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+    }
+}
+
+.elsa-card .card-header.collapsed {
+    border: 0;
+}
+
+.elsa-card .card-header.collapsed .toggle-icon {
+    -webkit-transform: rotate(0);
+    -moz-transform: rotate(0);
+    -ms-transform: rotate(0);
+    -o-transform: rotate(0);
+    transform: rotate(0);
+}
+
+@media (max-width: 767.98px) {
+    .elsa-card .card-header .elsa-svg {
+        margin-right: 0.5rem !important;
+    }
+}
+
+.elsa-card .card-header > .name {
+    line-height: 1.5rem;
+    font-size: 1rem;
+}
+
+.elsa-card .card-header .toggle-icon {
+    position: absolute;
+    font-size: 1rem;
+    color: #20af57;
+    right: 0.75rem;
+    text-align: center;
+    -webkit-transform: rotate(90deg);
+    -moz-transform: rotate(90deg);
+    -ms-transform: rotate(90deg);
+    -o-transform: rotate(90deg);
+    transform: rotate(90deg);
+    -webkit-transition: all 0.3s ease-in-out;
+    -o-transition: all 0.3s ease-in-out;
+    -moz-transition: all 0.3s ease-in-out;
+    transition: all 0.3s ease-in-out;
+}
+
+@media (max-width: 767.98px) {
+    .elsa-card .card-header .toggle-icon {
+        right: 0.5rem;
+    }
+}
+
+.elsa-card .card-header .toggle-icon .elsa-icon {
+    float: left;
+    width: 1.5rem;
+    height: 1.5rem;
+    line-height: 1.5rem;
+}
+.elsa-svg {
+    background-position: center center;
+    background-repeat: no-repeat;
+    -moz-background-size: 100% auto;
+    background-size: 100% auto;
+    display: inline-block;
+}
+
+.elsa-svg.icon-paypal {
+    background-image: url("../images/paypal.svg");
+    width: 24px;
+    height: 24px;
+}
+
+.elsa-svg.icon-bank {
+    background-image: url("../images/bank.svg");
+    width: 24px;
+    height: 24px;
+}
+.font-weight-semibold {
+    font-weight: 600;
+}
+.text-body {
+    color: #112e4e!important;
+}
+.text-info {
+    color: #4363c9!important;
+}
+.text-line-through {
+    text-decoration: line-through;
+}
+.btn-white {
+    color: #212529;
+    background-color: #fff;
+    border-color: #d1d8e0;
+}
+.btn-sm {
+    padding: .125rem .5rem;
+    font-size: .875rem;
+    line-height: 1.5;
+    -webkit-border-radius: .2rem;
+    -moz-border-radius: .2rem;
+    border-radius: .2rem;
+}
+.bank-transfer-tabs .text-body {
+    font-size: 16px;
+    padding: 0 13px;
+    font-weight: 600;
+}
+
+.bank-transfer-tabs .active {
+    color: #20af57 !important;
+    border-bottom: 3px solid #20af57;
+}
+
+.bank-transfer-content {
+    padding-top: 14px;
+}
+.elsa-checklist>li {
+    line-height: 1.75rem;
+}
+
+.elsa-icon.icon-check {
+    color: #20af57;
+}
+
+.close{font-size: 1rem; color: #687582;}
+
+
+footer{
+    background: #f2f3f4;
+    padding-top: 75px;
+    color: #102d4d;
+    h4{display: block; font: 14px/30px SFProText-Bold, sans-serif; text-transform: uppercase;}
+    p{display: flex; margin-bottom: 8px; align-items: center; font: 13px/28px SFProText-Regular, sans-serif;}
+    p a{display: flex; align-items: center;}
+    strong{font-family: SFProText-Bold, sans-serif; color: #102d4d; font-weight: normal;}
+    a{color: #102d4d;}
+    .icon{display: block; margin-right: 15px;}
+    .icon-contact{width: 12px; height: 16px; background: url("../images/icon-contact.png") no-repeat;}
+    .icon-phone{width: 12px; height: 17px; background: url("../images/icon-phone.png") no-repeat;}
+    .icon-email{width: 18px; height: 15px; background: url("../images/icon-email.png") no-repeat;}
+    .form_register{
+        flex-wrap: nowrap;
+    }
+    form{
+        input[type="text"]{
+            width: calc(100% - 70px);
+            padding: 0 17px;
+            border: 1px solid #d1d8e0;
+            height: 40px;
+            border-radius: 4px;
+            background-color: #ffffff;
+        }
+        .btn-submit{
+            width: 70px;
+            height: 40px;
+            padding: 0 5px;
+            border: none;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px 0 rgba(245, 94, 113, 0.53);
+            background-image: linear-gradient(120deg, #ec6040, #e74b6b);
+            color: #fff;
+            font: 14px SFProText-Regular, sans-serif;
+            cursor: pointer;
+        }
+    }
+    .footer_bt{
+        margin-top: 65px;
+        box-shadow: inset 0 1px 0 0 rgba(40, 65, 92, 0.1);
+        padding: 12px 50px;
+        p{margin-bottom: 0;}
+        ul{align-items: center;}
+        li{margin: 0 10px;}
+        .icon{display: block; margin: 0;}
+        .icon-face{width: 8px; height: 16px; background: url("../images/icon-facebook.png") no-repeat;}
+        .icon-tw{width: 19px; height: 13px; background: url("../images/icon-tw.png") no-repeat;}
+        .icon-ins{width: 18px; height: 18px; background: url("../images/icon-ins.png") no-repeat;}
+    }
+}
+
+// general
+.btn{
+    width: 280px;
+    height: 64px;
+    font: 20px SFProText-Bold, sans-serif;
+    text-transform: uppercase;
+    color: #fff;
+    &:hover{background: #097744; color: #fff;}
+}
+.flex{
+    display: flex;
+    display: -webkit-flex;
+    flex-wrap: wrap;
+    -webkit-flex-wrap: wrap;
+}
+.flex_center{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+}
+.flex_beween{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+@media (min-width: 320px) and (max-width: 1023px) {
+    header{
+        padding: 15px;
+        .button a{
+            width: 150px;
+            height: 35px;
+            font-size: 13px;
+        }
+        &:before,&:after{
+            width: vwm(360px); height: vwm(251px);
+            background-size: contain;
+        }
+        &:after{
+            right: 7px;
+            transform: rotate(60deg);
+            top: -4px;
+        }
+    }
+    .elsa-package{
+        padding: 0 15px;
+        h1{font-size: 26px; line-height: inherit;}
+        h3{font-size: 18px;}
+        .img-effect{
+            .ef1{max-width: 25%; top: 2%; right: -5%;}
+            .ef2{
+                top: 4%;
+                left: -13%;
+                max-width: 48%;
+            }
+            .ef3{
+                top: 2%;
+                left: 5%;
+                max-width: 22%;
+            }
+            .ef7{max-width: 200px; top: 100px; left: -20px;}
+            .ef8{
+                max-width: 430px;
+                right: -135px;
+                top: 90px;
+            }
+        }
+    }
+    .list-package{
+        margin-top: 65px;
+    }
+    .package{
+        width: 100%;
+        padding: 35px 15px 35px;
+        h4,.time{font-size: 18px;}
+        .price{font-size: 28px;}
+        .button{
+            .trial,.btn-link{width: 100%; max-width: 280px; font-size: 16px; height: 55px;}
+        }
+        .check-list{
+            margin-top: 25px;
+            li{padding: 15px;}
+            span{font-size: 14px;}
+        }
+    }
+    .package_sale{margin: 60px 0 30px;}
+    .family-pack{
+        margin-top: 40px;
+        h4{
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        h2{font-size: 26px;}
+        p{font-size: 16px; padding: 0 30px;}
+        .img-effect{
+            height: 100%;
+            .earth{right: -20%; bottom: -25%; max-width: 40%;}
+            .spaceship{top: 0; left: -10%; max-width: 28%;}
+            .pine{
+                max-width: 240px;
+                bottom: -20px;
+                top: inherit;
+                left: -170px;
+            }
+            .gift{max-width: 140px;}
+        }
+    }
+    .elsa-active{
+        padding: 30px 15px;
+        margin-top: 12%;
+        padding-top: 60px;
+        article{margin-left: 0;}
+        h2{font-size: 30px;}
+    }
+    .elsa-active:before{
+        top: vw(-240px);
+        background-size: contain;
+    }
+
+    .elsa-modal{
+        .effect{display: none;}
+        .modal-content{min-height: 200px}
+    }
+
+
+    footer{
+        padding: 30px 0 0;
+        .container{padding: 0 15px;}
+        .footer_bt{margin-top: 30px; padding: 12px 15px;}
+        .row > div{margin-bottom: 15px;}
+    }
+    //
+    .btn{width: 240px; height: 50px; font-size: 18px;}
+}
+
+@media (min-width: 767px) and (max-width: 1023px){
+    .container{max-width: 700px;}
+}
+
+@media (min-width: 1023px) and (max-width: 1200px){
+    .container{padding: 0 20px;}
+    .list-package{
+        justify-content: center;
+    }
+    .package{width: 33.33%;}
+    .elsa-package{
+        .img-effect{
+            .ef7{max-width: 300px; top: 100px; left: -20px;}
+            .ef8{right: -145px; top: 120px;}
+        }
+    }
+    .elsa-active article{padding-top: 0;}
+}
+
+@media (max-width: 374px) {
+    .elsa-package{
+        h1{font-size: 25px;}
+        h3{font-size: 16px;}
+    }
+}
+
+@-webkit-keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        -webkit-transform: translate3d(0, 100%, 0);
+        transform: translate3d(0, 100%, 0);
+    }
+
+    100% {
+        opacity: 1;
+        -webkit-transform: none;
+        transform: none;
+    }
+}
+
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        -webkit-transform: translate3d(0, 100%, 0);
+        transform: translate3d(0, 100%, 0);
+    }
+
+    100% {
+        opacity: 1;
+        -webkit-transform: none;
+        transform: none;
+    }
+}
+
+.fadeInUp {
+    -webkit-animation-name: fadeInUp;
+    animation-name: fadeInUp;
+}
+
+@-webkit-keyframes fadeIn {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+.fadeIn {
+    -webkit-animation-name: fadeIn;
+    animation-name: fadeIn;
+}
+
+@keyframes flash {
+    0%{
+        -webkit-filter: saturate(1);
+        filter: saturate(1);
+
+    }
+    50%{
+        -webkit-filter: saturate(1.8);
+        filter: saturate(1.8);
+    }
+    100%{
+        -webkit-filter: saturate(1);
+        filter: saturate(1);
+    }
+}
+@-webkit-keyframes flash {
+    0%{
+        -webkit-filter: saturate(1);
+        filter: saturate(1);
+    }
+    50%{
+        -webkit-filter: saturate(1.8);
+        filter: saturate(1.8);
+    }
+    100%{
+        -webkit-filter: saturate(1);
+        filter: saturate(1);
+    }
+}
+.flash{
+    animation-name: flash;
+    -webkit-animation-name: flash;
+}
+
+@keyframes flash1 {
+    0%{
+        -webkit-filter: saturate(1);
+        filter: saturate(1);
+    }
+    50%{
+        -webkit-filter: saturate(2.7);
+        filter: saturate(2.7);
+    }
+    100%{
+        -webkit-filter: saturate(1);
+        filter: saturate(1);
+    }
+}
+@-webkit-keyframes flash1 {
+    0%{
+        -webkit-filter: saturate(1);
+        filter: saturate(1);
+    }
+    50%{
+        -webkit-filter: saturate(2.7);
+        filter: saturate(2.7);
+    }
+    100%{
+        -webkit-filter: saturate(1);
+        filter: saturate(1);
+    }
+}
+.flash1{
+    animation-name: flash1;
+    -webkit-animation-name: flash1;
+}
+
+@keyframes flash2 {
+    0%{
+        opacity: 0;
+    }
+    50%{
+        opacity: 1;
+    }
+    100%{
+        opacity: 0;
+    }
+}
+@-webkit-keyframes flash2 {
+    0%{
+        opacity: 0;
+    }
+    50%{
+        opacity: 1;
+    }
+    100%{
+        opacity: 0;
+    }
+}
+.flash2{
+    animation-name: flash2;
+    -webkit-animation-name: flash2;
+}
+
+@keyframes rotate {
+    to{
+        transform: rotate(0deg);
+    }
+    from{
+        transform: rotate(360deg);
+    }
+}
+@-webkit-keyframes rotate {
+    to{
+        transform: rotate(0deg);
+    }
+    from{
+        transform: rotate(360deg);
+    }
+}
+.rotate{
+    animation: rotate;
+    -webkit-animation-name: rotate;
+}
+
+@-webkit-keyframes pulse {
+    0% {
+        -webkit-transform: scale3d(1, 1, 1);
+        transform: scale3d(1, 1, 1);
+    }
+
+    50% {
+        -webkit-transform: scale3d(1.08, 1.08, 1.08);
+        transform: scale3d(1.08, 1.08, 1.08);
+    }
+
+    100% {
+        -webkit-transform: scale3d(1, 1, 1);
+        transform: scale3d(1, 1, 1);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        -webkit-transform: scale3d(1, 1, 1);
+        transform: scale3d(1, 1, 1);
+    }
+
+    50% {
+        -webkit-transform: scale3d(1.08, 1.08, 1.08);
+        transform: scale3d(1.08, 1.08, 1.08);
+    }
+
+    100% {
+        -webkit-transform: scale3d(1, 1, 1);
+        transform: scale3d(1, 1, 1);
+    }
+}
+
+.pulse {
+    -webkit-animation-name: pulse;
+    animation-name: pulse;
+}
+
+// animaton star
+.box-star{width: 100%; height: 100%; position: absolute; top: 0; left: 0; z-index: 9}
+
+.stars{
+    width: 1px;
+    height: 1px;
+    background: transparent;
+    box-shadow: 569px 4788px #FFF , 1165px 1255px #FFF , 299px 1044px #FFF , 680px 1080px #FFF , 286px 1134px #FFF , 227px 1699px #FFF , 644px 1487px #FFF , 1706px 1294px #FFF , 1580px 516px #FFF , 1299px 634px #FFF , 1766px 1067px #FFF , 1147px 822px #FFF , 644px 779px #FFF , 311px 1140px #FFF , 29px 1081px #FFF , 1829px 1101px #FFF , 1310px 731px #FFF , 564px 1161px #FFF , 1893px 87px #FFF , 1745px 211px #FFF , 1541px 820px #FFF , 940px 1660px #FFF , 286px 377px #FFF , 666px 338px #FFF , 823px 1111px #FFF , 1958px 940px #FFF , 407px 1693px #FFF , 1583px 48px #FFF , 224px 1423px #FFF , 835px 1929px #FFF , 719px 853px #FFF , 587px 1546px #FFF , 1503px 104px #FFF , 536px 1241px #FFF , 568px 1679px #FFF , 1286px 1398px #FFF , 206px 1360px #FFF , 343px 775px #FFF , 1182px 155px #FFF , 710px 1990px #FFF , 665px 1798px #FFF , 1028px 789px #FFF , 136px 518px #FFF , 1344px 1300px #FFF , 1946px 1738px #FFF , 1282px 1459px #FFF , 1280px 18px #FFF , 462px 1703px #FFF , 837px 86px #FFF , 1418px 1314px #FFF , 222px 1272px #FFF , 819px 386px #FFF , 1055px 208px #FFF , 69px 716px #FFF , 526px 695px #FFF , 1921px 806px #FFF , 271px 865px #FFF , 1947px 21px #FFF , 1476px 606px #FFF , 89px 505px #FFF , 683px 274px #FFF , 683px 1506px #FFF , 332px 163px #FFF , 1288px 1124px #FFF , 588px 1340px #FFF , 895px 85px #FFF , 1870px 1484px #FFF , 1668px 1718px #FFF , 648px 798px #FFF , 252px 28px #FFF , 910px 1586px #FFF , 1427px 1618px #FFF , 1848px 445px #FFF , 1210px 464px #FFF , 211px 506px #FFF , 1661px 1754px #FFF , 762px 1991px #FFF , 1649px 209px #FFF , 1702px 846px #FFF , 35px 533px #FFF , 1741px 1153px #FFF , 688px 848px #FFF , 919px 1749px #FFF , 1368px 1296px #FFF , 1149px 11px #FFF , 1868px 531px #FFF , 684px 458px #FFF , 71px 927px #FFF , 574px 26px #FFF , 1071px 1591px #FFF , 69px 1475px #FFF , 674px 422px #FFF , 543px 797px #FFF , 867px 1809px #FFF , 1458px 1924px #FFF , 1324px 1599px #FFF , 1037px 393px #FFF , 50px 390px #FFF , 1131px 1925px #FFF , 1741px 598px #FFF , 586px 1507px #FFF , 86px 611px #FFF , 1413px 1172px #FFF , 1836px 1371px #FFF , 29px 1962px #FFF , 1883px 1467px #FFF , 1118px 1961px #FFF , 1989px 304px #FFF , 1765px 1757px #FFF , 1104px 1242px #FFF , 88px 1621px #FFF , 807px 1432px #FFF , 1943px 662px #FFF , 1351px 1768px #FFF , 1955px 1093px #FFF , 1139px 1634px #FFF , 1184px 1127px #FFF , 1855px 1131px #FFF , 1198px 1084px #FFF , 1627px 375px #FFF , 1936px 254px #FFF , 525px 116px #FFF , 1977px 607px #FFF , 1039px 1145px #FFF , 1897px 1960px #FFF , 1737px 1207px #FFF , 428px 1332px #FFF , 95px 1963px #FFF , 305px 123px #FFF , 1644px 1480px #FFF , 620px 1948px #FFF , 1943px 23px #FFF , 112px 1325px #FFF , 329px 631px #FFF , 309px 1356px #FFF , 1187px 445px #FFF , 297px 968px #FFF , 750px 119px #FFF , 551px 1420px #FFF , 1739px 1847px #FFF , 659px 1576px #FFF , 777px 32px #FFF , 640px 1207px #FFF , 1108px 698px #FFF , 350px 700px #FFF , 1068px 507px #FFF , 1915px 1450px #FFF , 693px 578px #FFF , 1576px 1775px #FFF , 1009px 1360px #FFF , 1235px 1151px #FFF , 1007px 1145px #FFF , 545px 1088px #FFF , 1338px 1874px #FFF , 43px 1380px #FFF , 1128px 1419px #FFF , 1916px 195px #FFF , 1736px 1139px #FFF , 1180px 1310px #FFF , 1397px 891px #FFF , 1563px 821px #FFF , 289px 32px #FFF , 1202px 1581px #FFF , 1307px 48px #FFF , 1842px 870px #FFF , 215px 520px #FFF , 149px 1840px #FFF , 1065px 1991px #FFF , 1576px 692px #FFF , 1236px 1530px #FFF , 1977px 1132px #FFF , 543px 422px #FFF , 1178px 1080px #FFF , 1988px 1499px #FFF , 195px 712px #FFF , 823px 1052px #FFF , 277px 1738px #FFF , 1599px 1744px #FFF , 926px 670px #FFF , 1240px 1761px #FFF , 968px 1916px #FFF , 1108px 1388px #FFF , 498px 43px #FFF , 1618px 1722px #FFF , 759px 1154px #FFF , 1732px 414px #FFF , 1180px 19px #FFF , 1029px 1844px #FFF , 461px 742px #FFF , 951px 1483px #FFF , 1150px 1909px #FFF , 971px 1776px #FFF , 1039px 710px #FFF , 1333px 509px #FFF , 1889px 1496px #FFF , 853px 1787px #FFF , 1695px 1676px #FFF , 347px 17px #FFF , 1873px 387px #FFF , 1102px 891px #FFF , 802px 1319px #FFF , 169px 1771px #FFF , 1276px 1100px #FFF , 614px 1337px #FFF , 415px 738px #FFF , 1167px 1745px #FFF , 936px 1077px #FFF , 326px 59px #FFF , 259px 1747px #FFF , 1561px 196px #FFF , 741px 44px #FFF , 777px 898px #FFF , 1795px 1450px #FFF , 756px 1525px #FFF , 1562px 541px #FFF , 308px 872px #FFF , 199px 1573px #FFF , 1749px 1307px #FFF , 215px 294px #FFF , 554px 732px #FFF , 786px 1909px #FFF , 462px 1590px #FFF , 1117px 899px #FFF , 140px 377px #FFF , 1328px 378px #FFF , 1834px 1796px #FFF , 459px 1134px #FFF , 1857px 1597px #FFF , 441px 1249px #FFF , 1492px 737px #FFF , 507px 1996px #FFF , 1991px 1512px #FFF , 1024px 1586px #FFF , 1325px 114px #FFF , 159px 1207px #FFF , 538px 1661px #FFF , 1893px 123px #FFF , 1854px 589px #FFF , 1972px 923px #FFF , 1311px 440px #FFF , 1120px 407px #FFF , 1468px 47px #FFF , 972px 727px #FFF , 1885px 1069px #FFF , 1603px 898px #FFF , 128px 240px #FFF , 61px 1622px #FFF , 1108px 241px #FFF , 1638px 553px #FFF , 1940px 1879px #FFF , 1436px 394px #FFF , 1375px 241px #FFF , 411px 1697px #FFF , 1328px 1814px #FFF , 335px 1577px #FFF , 1855px 1926px #FFF , 1615px 271px #FFF , 692px 1978px #FFF , 365px 446px #FFF , 1061px 1883px #FFF , 657px 59px #FFF , 732px 1529px #FFF , 1803px 677px #FFF , 491px 613px #FFF , 511px 1706px #FFF , 1730px 242px #FFF , 343px 1129px #FFF , 1497px 927px #FFF , 110px 163px #FFF , 592px 1983px #FFF , 1246px 12px #FFF , 1993px 995px #FFF , 393px 1489px #FFF , 94px 1407px #FFF , 1282px 537px #FFF , 1891px 68px #FFF , 550px 765px #FFF , 1924px 868px #FFF , 1776px 426px #FFF , 310px 268px #FFF , 1316px 933px #FFF , 1764px 132px #FFF , 852px 1504px #FFF , 1477px 934px #FFF , 1396px 824px #FFF , 969px 1555px #FFF , 1218px 9px #FFF , 1184px 1115px #FFF , 1481px 1771px #FFF , 1032px 821px #FFF , 668px 1394px #FFF , 1013px 1364px #FFF , 1246px 297px #FFF , 1866px 1115px #FFF , 469px 1550px #FFF , 672px 1345px #FFF , 1247px 317px #FFF , 1001px 549px #FFF , 1955px 695px #FFF , 1781px 499px #FFF , 1457px 1319px #FFF , 233px 1831px #FFF , 255px 427px #FFF , 961px 1334px #FFF , 586px 1685px #FFF , 1070px 330px #FFF , 765px 876px #FFF , 508px 519px #FFF , 144px 1563px #FFF , 1814px 1777px #FFF , 657px 497px #FFF , 948px 380px #FFF , 1750px 863px #FFF , 1187px 1125px #FFF , 195px 1825px #FFF , 874px 47px #FFF , 1410px 646px #FFF , 1578px 376px #FFF , 658px 961px #FFF , 235px 898px #FFF , 1708px 1104px #FFF , 1179px 1156px #FFF , 1578px 507px #FFF , 1272px 604px #FFF , 404px 1744px #FFF , 415px 214px #FFF , 1054px 1300px #FFF , 922px 1391px #FFF , 33px 920px #FFF , 1972px 934px #FFF , 1116px 490px #FFF , 391px 1220px #FFF , 913px 1223px #FFF , 1351px 809px #FFF , 170px 1767px #FFF , 318px 1812px #FFF , 1135px 630px #FFF , 426px 343px #FFF , 488px 607px #FFF , 1920px 168px #FFF , 1379px 1896px #FFF , 1074px 1681px #FFF , 107px 924px #FFF , 318px 1267px #FFF , 1214px 1220px #FFF , 1961px 874px #FFF , 203px 1846px #FFF , 1651px 1335px #FFF , 1016px 996px #FFF , 42px 1737px #FFF , 895px 1927px #FFF , 676px 279px #FFF , 1619px 1064px #FFF , 238px 88px #FFF , 4px 785px #FFF , 514px 1790px #FFF , 25px 1444px #FFF , 328px 1924px #FFF , 1094px 742px #FFF , 783px 607px #FFF , 1836px 1918px #FFF , 1756px 834px #FFF , 657px 812px #FFF , 113px 1120px #FFF , 1831px 1878px #FFF , 603px 1150px #FFF , 1724px 325px #FFF , 570px 329px #FFF , 470px 208px #FFF , 1943px 469px #FFF , 1978px 648px #FFF , 242px 1693px #FFF , 1477px 185px #FFF , 1611px 344px #FFF , 630px 760px #FFF , 1346px 1734px #FFF , 60px 1370px #FFF , 519px 54px #FFF , 687px 271px #FFF , 717px 502px #FFF , 367px 114px #FFF , 1521px 1424px #FFF , 1398px 1617px #FFF , 626px 955px #FFF , 1672px 1963px #FFF , 1502px 555px #FFF , 457px 31px #FFF , 1332px 1411px #FFF , 955px 1508px #FFF , 1616px 588px #FFF , 72px 1929px #FFF , 362px 653px #FFF , 169px 1066px #FFF , 944px 340px #FFF , 1866px 67px #FFF , 305px 1803px #FFF , 1814px 1814px #FFF , 212px 1833px #FFF , 1684px 66px #FFF , 1398px 1273px #FFF , 1410px 85px #FFF , 1897px 1152px #FFF , 1015px 1014px #FFF , 1089px 1592px #FFF , 1526px 936px #FFF , 1586px 134px #FFF , 519px 522px #FFF , 1820px 755px #FFF , 1431px 1933px #FFF , 1816px 1786px #FFF , 349px 623px #FFF , 233px 1335px #FFF , 616px 1577px #FFF , 1462px 40px #FFF , 1413px 1479px #FFF , 323px 1449px #FFF , 1577px 275px #FFF , 443px 752px #FFF , 1349px 1218px #FFF , 420px 888px #FFF , 1810px 1445px #FFF , 56px 1890px #FFF , 975px 1122px #FFF , 567px 87px #FFF , 563px 1673px #FFF , 1445px 443px #FFF , 612px 1765px #FFF , 9px 1871px #FFF , 1028px 1608px #FFF , 1181px 551px #FFF , 1864px 331px #FFF , 1948px 123px #FFF , 1668px 424px #FFF , 1786px 49px #FFF , 1167px 1764px #FFF , 1691px 1153px #FFF , 1147px 1713px #FFF , 1743px 1166px #FFF , 1696px 1888px #FFF , 571px 59px #FFF , 137px 782px #FFF , 1278px 1454px #FFF , 1813px 1478px #FFF , 652px 1141px #FFF , 515px 211px #FFF , 1124px 146px #FFF , 409px 1722px #FFF , 857px 30px #FFF , 647px 1688px #FFF , 1210px 1379px #FFF , 1000px 26px #FFF , 1684px 391px #FFF , 1244px 589px #FFF , 682px 251px #FFF , 173px 86px #FFF , 754px 903px #FFF , 338px 125px #FFF , 1680px 188px #FFF , 665px 1660px #FFF , 1953px 343px #FFF , 404px 1671px #FFF , 399px 497px #FFF , 1916px 1191px #FFF , 136px 1084px #FFF , 1425px 1705px #FFF , 226px 1276px #FFF , 1770px 1826px #FFF , 1649px 1110px #FFF , 1495px 1710px #FFF , 1580px 713px #FFF , 1234px 1356px #FFF , 309px 1928px #FFF , 63px 1408px #FFF , 1668px 660px #FFF , 572px 441px #FFF , 559px 308px #FFF , 35px 1697px #FFF , 74px 444px #FFF , 128px 1595px #FFF , 1068px 363px #FFF , 407px 1335px #FFF , 1576px 1970px #FFF , 1052px 1811px #FFF , 1607px 1584px #FFF , 1209px 1798px #FFF , 1926px 692px #FFF , 1531px 1765px #FFF , 635px 314px #FFF , 1036px 707px #FFF , 929px 25px #FFF , 377px 341px #FFF , 1039px 1860px #FFF , 1034px 356px #FFF , 1624px 59px #FFF , 1145px 182px #FFF , 947px 1010px #FFF , 1643px 82px #FFF , 331px 1166px #FFF , 751px 1154px #FFF , 156px 992px #FFF , 1150px 796px #FFF , 465px 235px #FFF , 87px 1769px #FFF , 1125px 521px #FFF , 138px 1263px #FFF , 1101px 1328px #FFF , 568px 1957px #FFF , 178px 623px #FFF , 882px 945px #FFF , 597px 1930px #FFF , 241px 1725px #FFF , 392px 455px #FFF , 115px 1236px #FFF , 1566px 473px #FFF , 1712px 1716px #FFF , 1472px 1873px #FFF , 577px 278px #FFF , 998px 1007px #FFF , 214px 240px #FFF , 23px 490px #FFF , 1362px 1650px #FFF , 248px 1856px #FFF , 475px 655px #FFF , 82px 24px #FFF , 1267px 1435px #FFF , 1246px 1098px #FFF , 1020px 1180px #FFF , 1932px 1886px #FFF , 648px 496px #FFF , 1785px 1280px #FFF , 1846px 205px #FFF , 31px 1203px #FFF , 1090px 1546px #FFF , 1556px 785px #FFF , 97px 1613px #FFF , 318px 756px #FFF , 1575px 17px #FFF , 553px 168px #FFF , 1931px 18px #FFF , 14px 1259px #FFF , 1701px 1625px #FFF , 99px 1562px #FFF , 232px 1478px #FFF , 1672px 1210px #FFF , 1022px 1721px #FFF , 301px 1799px #FFF , 97px 1874px #FFF , 1925px 559px #FFF , 1479px 1281px #FFF , 214px 769px #FFF , 924px 233px #FFF , 1910px 266px #FFF , 195px 1887px #FFF , 1458px 431px #FFF , 353px 1824px #FFF , 239px 1400px #FFF , 1284px 1748px #FFF , 1744px 1776px #FFF , 206px 1640px #FFF , 1884px 255px #FFF , 1989px 260px #FFF , 1053px 595px #FFF , 579px 1495px #FFF , 1869px 1446px #FFF , 49px 1156px #FFF , 675px 1032px #FFF , 1620px 178px #FFF , 721px 506px #FFF , 1169px 961px #FFF , 1031px 1831px #FFF , 880px 1888px #FFF , 306px 1326px #FFF , 757px 146px #FFF , 1027px 1531px #FFF , 955px 1712px #FFF , 1613px 1231px #FFF , 254px 671px #FFF , 706px 657px #FFF , 1554px 553px #FFF , 306px 1568px #FFF , 1631px 1015px #FFF , 993px 960px #FFF , 1740px 737px #FFF , 323px 484px #FFF , 1165px 601px #FFF , 810px 967px #FFF , 29px 106px #FFF , 259px 29px #FFF , 438px 1856px #FFF , 403px 555px #FFF , 1476px 1232px #FFF , 820px 1361px #FFF , 249px 196px #FFF , 1877px 353px #FFF , 1050px 202px #FFF , 1985px 1437px #FFF , 505px 129px #FFF , 1710px 131px #FFF , 1889px 1982px #FFF , 1525px 1869px #FFF , 1865px 1790px #FFF , 417px 753px #FFF , 716px 150px #FFF , 1577px 956px #FFF , 184px 862px #FFF , 1430px 622px #FFF , 247px 679px #FFF , 724px 950px #FFF , 8px 985px #FFF , 130px 739px #FFF , 1370px 1928px #FFF , 657px 498px #FFF , 1897px 1074px #FFF , 301px 791px #FFF , 1163px 330px #FFF , 319px 488px #FFF , 1716px 80px #FFF , 1494px 1252px #FFF , 54px 1086px #FFF , 1062px 1397px #FFF , 1875px 1571px #FFF , 1442px 515px #FFF , 890px 604px #FFF , 1679px 1922px #FFF , 1332px 1894px #FFF , 1540px 1458px #FFF , 243px 510px #FFF , 768px 1689px #FFF , 585px 638px #FFF , 660px 1408px #FFF , 1508px 1546px #FFF , 338px 1222px #FFF , 173px 295px #FFF , 1144px 987px #FFF , 1859px 621px #FFF , 775px 1070px #FFF , 376px 747px #FFF , 540px 1592px #FFF , 1040px 813px #FFF , 726px 1474px #FFF , 1936px 647px #FFF , 1942px 483px #FFF , 1832px 665px #FFF , 1813px 155px #FFF , 1588px 1362px #FFF , 336px 1769px #FFF , 220px 1171px #FFF , 1424px 1000px #FFF , 1400px 528px #FFF , 1142px 228px #FFF , 1528px 755px #FFF , 720px 553px #FFF , 799px 228px #FFF , 486px 1031px #FFF , 687px 925px #FFF , 1628px 300px #FFF , 1456px 24px #FFF , 1397px 1235px #FFF , 1344px 1015px #FFF , 1628px 719px #FFF , 1452px 577px #FFF , 905px 703px #FFF , 829px 1794px #FFF , 1091px 873px #FFF , 1104px 1171px #FFF , 1430px 631px #FFF , 1644px 606px #FFF , 439px 1000px #FFF , 1622px 1030px #FFF , 924px 504px #FFF , 720px 602px #FFF , 1135px 71px #FFF , 544px 917px #FFF , 1551px 816px #FFF , 1774px 357px #FFF , 1520px 1656px #FFF , 1020px 377px #FFF , 931px 1396px #FFF , 181px 521px #FFF , 1125px 1829px #FFF , 1221px 165px #FFF , 1891px 55px #FFF , 591px 1861px #FFF , 1014px 1682px #FFF , 1532px 1209px #FFF , 133px 871px #FFF , 927px 381px #FFF , 299px 701px #FFF , 559px 1308px #FFF , 568px 1480px #FFF , 1588px 1183px #FFF , 259px 1342px #FFF , 1596px 251px #FFF , 1013px 151px #FFF , 560px 711px #FFF , 669px 183px #FFF , 273px 434px #FFF , 1927px 1006px #FFF , 884px 378px #FFF , 125px 198px #FFF;
+    animation: animStar 50s linear infinite;
+}
+.stars:after {
+    content: " ";
+    position: absolute;
+    top: 2000px;
+    width: 1px;
+    height: 1px;
+    background: transparent;
+    box-shadow: 569px 4788px #FFF , 1165px 1255px #FFF , 299px 1044px #FFF , 680px 1080px #FFF , 286px 1134px #FFF , 227px 1699px #FFF , 644px 1487px #FFF , 1706px 1294px #FFF , 1580px 516px #FFF , 1299px 634px #FFF , 1766px 1067px #FFF , 1147px 822px #FFF , 644px 779px #FFF , 311px 1140px #FFF , 29px 1081px #FFF , 1829px 1101px #FFF , 1310px 731px #FFF , 564px 1161px #FFF , 1893px 87px #FFF , 1745px 211px #FFF , 1541px 820px #FFF , 940px 1660px #FFF , 286px 377px #FFF , 666px 338px #FFF , 823px 1111px #FFF , 1958px 940px #FFF , 407px 1693px #FFF , 1583px 48px #FFF , 224px 1423px #FFF , 835px 1929px #FFF , 719px 853px #FFF , 587px 1546px #FFF , 1503px 104px #FFF , 536px 1241px #FFF , 568px 1679px #FFF , 1286px 1398px #FFF , 206px 1360px #FFF , 343px 775px #FFF , 1182px 155px #FFF , 710px 1990px #FFF , 665px 1798px #FFF , 1028px 789px #FFF , 136px 518px #FFF , 1344px 1300px #FFF , 1946px 1738px #FFF , 1282px 1459px #FFF , 1280px 18px #FFF , 462px 1703px #FFF , 837px 86px #FFF , 1418px 1314px #FFF , 222px 1272px #FFF , 819px 386px #FFF , 1055px 208px #FFF , 69px 716px #FFF , 526px 695px #FFF , 1921px 806px #FFF , 271px 865px #FFF , 1947px 21px #FFF , 1476px 606px #FFF , 89px 505px #FFF , 683px 274px #FFF , 683px 1506px #FFF , 332px 163px #FFF , 1288px 1124px #FFF , 588px 1340px #FFF , 895px 85px #FFF , 1870px 1484px #FFF , 1668px 1718px #FFF , 648px 798px #FFF , 252px 28px #FFF , 910px 1586px #FFF , 1427px 1618px #FFF , 1848px 445px #FFF , 1210px 464px #FFF , 211px 506px #FFF , 1661px 1754px #FFF , 762px 1991px #FFF , 1649px 209px #FFF , 1702px 846px #FFF , 35px 533px #FFF , 1741px 1153px #FFF , 688px 848px #FFF , 919px 1749px #FFF , 1368px 1296px #FFF , 1149px 11px #FFF , 1868px 531px #FFF , 684px 458px #FFF , 71px 927px #FFF , 574px 26px #FFF , 1071px 1591px #FFF , 69px 1475px #FFF , 674px 422px #FFF , 543px 797px #FFF , 867px 1809px #FFF , 1458px 1924px #FFF , 1324px 1599px #FFF , 1037px 393px #FFF , 50px 390px #FFF , 1131px 1925px #FFF , 1741px 598px #FFF , 586px 1507px #FFF , 86px 611px #FFF , 1413px 1172px #FFF , 1836px 1371px #FFF , 29px 1962px #FFF , 1883px 1467px #FFF , 1118px 1961px #FFF , 1989px 304px #FFF , 1765px 1757px #FFF , 1104px 1242px #FFF , 88px 1621px #FFF , 807px 1432px #FFF , 1943px 662px #FFF , 1351px 1768px #FFF , 1955px 1093px #FFF , 1139px 1634px #FFF , 1184px 1127px #FFF , 1855px 1131px #FFF , 1198px 1084px #FFF , 1627px 375px #FFF , 1936px 254px #FFF , 525px 116px #FFF , 1977px 607px #FFF , 1039px 1145px #FFF , 1897px 1960px #FFF , 1737px 1207px #FFF , 428px 1332px #FFF , 95px 1963px #FFF , 305px 123px #FFF , 1644px 1480px #FFF , 620px 1948px #FFF , 1943px 23px #FFF , 112px 1325px #FFF , 329px 631px #FFF , 309px 1356px #FFF , 1187px 445px #FFF , 297px 968px #FFF , 750px 119px #FFF , 551px 1420px #FFF , 1739px 1847px #FFF , 659px 1576px #FFF , 777px 32px #FFF , 640px 1207px #FFF , 1108px 698px #FFF , 350px 700px #FFF , 1068px 507px #FFF , 1915px 1450px #FFF , 693px 578px #FFF , 1576px 1775px #FFF , 1009px 1360px #FFF , 1235px 1151px #FFF , 1007px 1145px #FFF , 545px 1088px #FFF , 1338px 1874px #FFF , 43px 1380px #FFF , 1128px 1419px #FFF , 1916px 195px #FFF , 1736px 1139px #FFF , 1180px 1310px #FFF , 1397px 891px #FFF , 1563px 821px #FFF , 289px 32px #FFF , 1202px 1581px #FFF , 1307px 48px #FFF , 1842px 870px #FFF , 215px 520px #FFF , 149px 1840px #FFF , 1065px 1991px #FFF , 1576px 692px #FFF , 1236px 1530px #FFF , 1977px 1132px #FFF , 543px 422px #FFF , 1178px 1080px #FFF , 1988px 1499px #FFF , 195px 712px #FFF , 823px 1052px #FFF , 277px 1738px #FFF , 1599px 1744px #FFF , 926px 670px #FFF , 1240px 1761px #FFF , 968px 1916px #FFF , 1108px 1388px #FFF , 498px 43px #FFF , 1618px 1722px #FFF , 759px 1154px #FFF , 1732px 414px #FFF , 1180px 19px #FFF , 1029px 1844px #FFF , 461px 742px #FFF , 951px 1483px #FFF , 1150px 1909px #FFF , 971px 1776px #FFF , 1039px 710px #FFF , 1333px 509px #FFF , 1889px 1496px #FFF , 853px 1787px #FFF , 1695px 1676px #FFF , 347px 17px #FFF , 1873px 387px #FFF , 1102px 891px #FFF , 802px 1319px #FFF , 169px 1771px #FFF , 1276px 1100px #FFF , 614px 1337px #FFF , 415px 738px #FFF , 1167px 1745px #FFF , 936px 1077px #FFF , 326px 59px #FFF , 259px 1747px #FFF , 1561px 196px #FFF , 741px 44px #FFF , 777px 898px #FFF , 1795px 1450px #FFF , 756px 1525px #FFF , 1562px 541px #FFF , 308px 872px #FFF , 199px 1573px #FFF , 1749px 1307px #FFF , 215px 294px #FFF , 554px 732px #FFF , 786px 1909px #FFF , 462px 1590px #FFF , 1117px 899px #FFF , 140px 377px #FFF , 1328px 378px #FFF , 1834px 1796px #FFF , 459px 1134px #FFF , 1857px 1597px #FFF , 441px 1249px #FFF , 1492px 737px #FFF , 507px 1996px #FFF , 1991px 1512px #FFF , 1024px 1586px #FFF , 1325px 114px #FFF , 159px 1207px #FFF , 538px 1661px #FFF , 1893px 123px #FFF , 1854px 589px #FFF , 1972px 923px #FFF , 1311px 440px #FFF , 1120px 407px #FFF , 1468px 47px #FFF , 972px 727px #FFF , 1885px 1069px #FFF , 1603px 898px #FFF , 128px 240px #FFF , 61px 1622px #FFF , 1108px 241px #FFF , 1638px 553px #FFF , 1940px 1879px #FFF , 1436px 394px #FFF , 1375px 241px #FFF , 411px 1697px #FFF , 1328px 1814px #FFF , 335px 1577px #FFF , 1855px 1926px #FFF , 1615px 271px #FFF , 692px 1978px #FFF , 365px 446px #FFF , 1061px 1883px #FFF , 657px 59px #FFF , 732px 1529px #FFF , 1803px 677px #FFF , 491px 613px #FFF , 511px 1706px #FFF , 1730px 242px #FFF , 343px 1129px #FFF , 1497px 927px #FFF , 110px 163px #FFF , 592px 1983px #FFF , 1246px 12px #FFF , 1993px 995px #FFF , 393px 1489px #FFF , 94px 1407px #FFF , 1282px 537px #FFF , 1891px 68px #FFF , 550px 765px #FFF , 1924px 868px #FFF , 1776px 426px #FFF , 310px 268px #FFF , 1316px 933px #FFF , 1764px 132px #FFF , 852px 1504px #FFF , 1477px 934px #FFF , 1396px 824px #FFF , 969px 1555px #FFF , 1218px 9px #FFF , 1184px 1115px #FFF , 1481px 1771px #FFF , 1032px 821px #FFF , 668px 1394px #FFF , 1013px 1364px #FFF , 1246px 297px #FFF , 1866px 1115px #FFF , 469px 1550px #FFF , 672px 1345px #FFF , 1247px 317px #FFF , 1001px 549px #FFF , 1955px 695px #FFF , 1781px 499px #FFF , 1457px 1319px #FFF , 233px 1831px #FFF , 255px 427px #FFF , 961px 1334px #FFF , 586px 1685px #FFF , 1070px 330px #FFF , 765px 876px #FFF , 508px 519px #FFF , 144px 1563px #FFF , 1814px 1777px #FFF , 657px 497px #FFF , 948px 380px #FFF , 1750px 863px #FFF , 1187px 1125px #FFF , 195px 1825px #FFF , 874px 47px #FFF , 1410px 646px #FFF , 1578px 376px #FFF , 658px 961px #FFF , 235px 898px #FFF , 1708px 1104px #FFF , 1179px 1156px #FFF , 1578px 507px #FFF , 1272px 604px #FFF , 404px 1744px #FFF , 415px 214px #FFF , 1054px 1300px #FFF , 922px 1391px #FFF , 33px 920px #FFF , 1972px 934px #FFF , 1116px 490px #FFF , 391px 1220px #FFF , 913px 1223px #FFF , 1351px 809px #FFF , 170px 1767px #FFF , 318px 1812px #FFF , 1135px 630px #FFF , 426px 343px #FFF , 488px 607px #FFF , 1920px 168px #FFF , 1379px 1896px #FFF , 1074px 1681px #FFF , 107px 924px #FFF , 318px 1267px #FFF , 1214px 1220px #FFF , 1961px 874px #FFF , 203px 1846px #FFF , 1651px 1335px #FFF , 1016px 996px #FFF , 42px 1737px #FFF , 895px 1927px #FFF , 676px 279px #FFF , 1619px 1064px #FFF , 238px 88px #FFF , 4px 785px #FFF , 514px 1790px #FFF , 25px 1444px #FFF , 328px 1924px #FFF , 1094px 742px #FFF , 783px 607px #FFF , 1836px 1918px #FFF , 1756px 834px #FFF , 657px 812px #FFF , 113px 1120px #FFF , 1831px 1878px #FFF , 603px 1150px #FFF , 1724px 325px #FFF , 570px 329px #FFF , 470px 208px #FFF , 1943px 469px #FFF , 1978px 648px #FFF , 242px 1693px #FFF , 1477px 185px #FFF , 1611px 344px #FFF , 630px 760px #FFF , 1346px 1734px #FFF , 60px 1370px #FFF , 519px 54px #FFF , 687px 271px #FFF , 717px 502px #FFF , 367px 114px #FFF , 1521px 1424px #FFF , 1398px 1617px #FFF , 626px 955px #FFF , 1672px 1963px #FFF , 1502px 555px #FFF , 457px 31px #FFF , 1332px 1411px #FFF , 955px 1508px #FFF , 1616px 588px #FFF , 72px 1929px #FFF , 362px 653px #FFF , 169px 1066px #FFF , 944px 340px #FFF , 1866px 67px #FFF , 305px 1803px #FFF , 1814px 1814px #FFF , 212px 1833px #FFF , 1684px 66px #FFF , 1398px 1273px #FFF , 1410px 85px #FFF , 1897px 1152px #FFF , 1015px 1014px #FFF , 1089px 1592px #FFF , 1526px 936px #FFF , 1586px 134px #FFF , 519px 522px #FFF , 1820px 755px #FFF , 1431px 1933px #FFF , 1816px 1786px #FFF , 349px 623px #FFF , 233px 1335px #FFF , 616px 1577px #FFF , 1462px 40px #FFF , 1413px 1479px #FFF , 323px 1449px #FFF , 1577px 275px #FFF , 443px 752px #FFF , 1349px 1218px #FFF , 420px 888px #FFF , 1810px 1445px #FFF , 56px 1890px #FFF , 975px 1122px #FFF , 567px 87px #FFF , 563px 1673px #FFF , 1445px 443px #FFF , 612px 1765px #FFF , 9px 1871px #FFF , 1028px 1608px #FFF , 1181px 551px #FFF , 1864px 331px #FFF , 1948px 123px #FFF , 1668px 424px #FFF , 1786px 49px #FFF , 1167px 1764px #FFF , 1691px 1153px #FFF , 1147px 1713px #FFF , 1743px 1166px #FFF , 1696px 1888px #FFF , 571px 59px #FFF , 137px 782px #FFF , 1278px 1454px #FFF , 1813px 1478px #FFF , 652px 1141px #FFF , 515px 211px #FFF , 1124px 146px #FFF , 409px 1722px #FFF , 857px 30px #FFF , 647px 1688px #FFF , 1210px 1379px #FFF , 1000px 26px #FFF , 1684px 391px #FFF , 1244px 589px #FFF , 682px 251px #FFF , 173px 86px #FFF , 754px 903px #FFF , 338px 125px #FFF , 1680px 188px #FFF , 665px 1660px #FFF , 1953px 343px #FFF , 404px 1671px #FFF , 399px 497px #FFF , 1916px 1191px #FFF , 136px 1084px #FFF , 1425px 1705px #FFF , 226px 1276px #FFF , 1770px 1826px #FFF , 1649px 1110px #FFF , 1495px 1710px #FFF , 1580px 713px #FFF , 1234px 1356px #FFF , 309px 1928px #FFF , 63px 1408px #FFF , 1668px 660px #FFF , 572px 441px #FFF , 559px 308px #FFF , 35px 1697px #FFF , 74px 444px #FFF , 128px 1595px #FFF , 1068px 363px #FFF , 407px 1335px #FFF , 1576px 1970px #FFF , 1052px 1811px #FFF , 1607px 1584px #FFF , 1209px 1798px #FFF , 1926px 692px #FFF , 1531px 1765px #FFF , 635px 314px #FFF , 1036px 707px #FFF , 929px 25px #FFF , 377px 341px #FFF , 1039px 1860px #FFF , 1034px 356px #FFF , 1624px 59px #FFF , 1145px 182px #FFF , 947px 1010px #FFF , 1643px 82px #FFF , 331px 1166px #FFF , 751px 1154px #FFF , 156px 992px #FFF , 1150px 796px #FFF , 465px 235px #FFF , 87px 1769px #FFF , 1125px 521px #FFF , 138px 1263px #FFF , 1101px 1328px #FFF , 568px 1957px #FFF , 178px 623px #FFF , 882px 945px #FFF , 597px 1930px #FFF , 241px 1725px #FFF , 392px 455px #FFF , 115px 1236px #FFF , 1566px 473px #FFF , 1712px 1716px #FFF , 1472px 1873px #FFF , 577px 278px #FFF , 998px 1007px #FFF , 214px 240px #FFF , 23px 490px #FFF , 1362px 1650px #FFF , 248px 1856px #FFF , 475px 655px #FFF , 82px 24px #FFF , 1267px 1435px #FFF , 1246px 1098px #FFF , 1020px 1180px #FFF , 1932px 1886px #FFF , 648px 496px #FFF , 1785px 1280px #FFF , 1846px 205px #FFF , 31px 1203px #FFF , 1090px 1546px #FFF , 1556px 785px #FFF , 97px 1613px #FFF , 318px 756px #FFF , 1575px 17px #FFF , 553px 168px #FFF , 1931px 18px #FFF , 14px 1259px #FFF , 1701px 1625px #FFF , 99px 1562px #FFF , 232px 1478px #FFF , 1672px 1210px #FFF , 1022px 1721px #FFF , 301px 1799px #FFF , 97px 1874px #FFF , 1925px 559px #FFF , 1479px 1281px #FFF , 214px 769px #FFF , 924px 233px #FFF , 1910px 266px #FFF , 195px 1887px #FFF , 1458px 431px #FFF , 353px 1824px #FFF , 239px 1400px #FFF , 1284px 1748px #FFF , 1744px 1776px #FFF , 206px 1640px #FFF , 1884px 255px #FFF , 1989px 260px #FFF , 1053px 595px #FFF , 579px 1495px #FFF , 1869px 1446px #FFF , 49px 1156px #FFF , 675px 1032px #FFF , 1620px 178px #FFF , 721px 506px #FFF , 1169px 961px #FFF , 1031px 1831px #FFF , 880px 1888px #FFF , 306px 1326px #FFF , 757px 146px #FFF , 1027px 1531px #FFF , 955px 1712px #FFF , 1613px 1231px #FFF , 254px 671px #FFF , 706px 657px #FFF , 1554px 553px #FFF , 306px 1568px #FFF , 1631px 1015px #FFF , 993px 960px #FFF , 1740px 737px #FFF , 323px 484px #FFF , 1165px 601px #FFF , 810px 967px #FFF , 29px 106px #FFF , 259px 29px #FFF , 438px 1856px #FFF , 403px 555px #FFF , 1476px 1232px #FFF , 820px 1361px #FFF , 249px 196px #FFF , 1877px 353px #FFF , 1050px 202px #FFF , 1985px 1437px #FFF , 505px 129px #FFF , 1710px 131px #FFF , 1889px 1982px #FFF , 1525px 1869px #FFF , 1865px 1790px #FFF , 417px 753px #FFF , 716px 150px #FFF , 1577px 956px #FFF , 184px 862px #FFF , 1430px 622px #FFF , 247px 679px #FFF , 724px 950px #FFF , 8px 985px #FFF , 130px 739px #FFF , 1370px 1928px #FFF , 657px 498px #FFF , 1897px 1074px #FFF , 301px 791px #FFF , 1163px 330px #FFF , 319px 488px #FFF , 1716px 80px #FFF , 1494px 1252px #FFF , 54px 1086px #FFF , 1062px 1397px #FFF , 1875px 1571px #FFF , 1442px 515px #FFF , 890px 604px #FFF , 1679px 1922px #FFF , 1332px 1894px #FFF , 1540px 1458px #FFF , 243px 510px #FFF , 768px 1689px #FFF , 585px 638px #FFF , 660px 1408px #FFF , 1508px 1546px #FFF , 338px 1222px #FFF , 173px 295px #FFF , 1144px 987px #FFF , 1859px 621px #FFF , 775px 1070px #FFF , 376px 747px #FFF , 540px 1592px #FFF , 1040px 813px #FFF , 726px 1474px #FFF , 1936px 647px #FFF , 1942px 483px #FFF , 1832px 665px #FFF , 1813px 155px #FFF , 1588px 1362px #FFF , 336px 1769px #FFF , 220px 1171px #FFF , 1424px 1000px #FFF , 1400px 528px #FFF , 1142px 228px #FFF , 1528px 755px #FFF , 720px 553px #FFF , 799px 228px #FFF , 486px 1031px #FFF , 687px 925px #FFF , 1628px 300px #FFF , 1456px 24px #FFF , 1397px 1235px #FFF , 1344px 1015px #FFF , 1628px 719px #FFF , 1452px 577px #FFF , 905px 703px #FFF , 829px 1794px #FFF , 1091px 873px #FFF , 1104px 1171px #FFF , 1430px 631px #FFF , 1644px 606px #FFF , 439px 1000px #FFF , 1622px 1030px #FFF , 924px 504px #FFF , 720px 602px #FFF , 1135px 71px #FFF , 544px 917px #FFF , 1551px 816px #FFF , 1774px 357px #FFF , 1520px 1656px #FFF , 1020px 377px #FFF , 931px 1396px #FFF , 181px 521px #FFF , 1125px 1829px #FFF , 1221px 165px #FFF , 1891px 55px #FFF , 591px 1861px #FFF , 1014px 1682px #FFF , 1532px 1209px #FFF , 133px 871px #FFF , 927px 381px #FFF , 299px 701px #FFF , 559px 1308px #FFF , 568px 1480px #FFF , 1588px 1183px #FFF , 259px 1342px #FFF , 1596px 251px #FFF , 1013px 151px #FFF , 560px 711px #FFF , 669px 183px #FFF , 273px 434px #FFF , 1927px 1006px #FFF , 884px 378px #FFF , 125px 198px #FFF;
+}
+
+.stars2 {
+    width: 2px;
+    height: 2px;
+    background: transparent;
+    box-shadow: 541px 5204px #FFF , 1590px 202px #FFF , 389px 37px #FFF , 1803px 1595px #FFF , 391px 1935px #FFF , 887px 1486px #FFF , 151px 411px #FFF , 598px 1148px #FFF , 1569px 1363px #FFF , 508px 1976px #FFF , 1421px 1216px #FFF , 164px 744px #FFF , 420px 511px #FFF , 920px 1980px #FFF , 386px 639px #FFF , 1855px 1619px #FFF , 1272px 1743px #FFF , 563px 1845px #FFF , 425px 853px #FFF , 897px 153px #FFF , 401px 562px #FFF , 475px 1221px #FFF , 1144px 6px #FFF , 1142px 702px #FFF , 513px 1707px #FFF , 507px 863px #FFF , 596px 1835px #FFF , 131px 1358px #FFF , 1709px 103px #FFF , 1045px 1342px #FFF , 677px 1300px #FFF , 1814px 580px #FFF , 1792px 963px #FFF , 953px 872px #FFF , 1851px 857px #FFF , 1788px 608px #FFF , 1035px 1905px #FFF , 371px 1799px #FFF , 1551px 77px #FFF , 1684px 1392px #FFF , 1319px 651px #FFF , 1201px 205px #FFF , 475px 494px #FFF , 220px 1311px #FFF , 1202px 1849px #FFF , 15px 1067px #FFF , 594px 914px #FFF , 949px 1400px #FFF , 136px 257px #FFF , 731px 1662px #FFF , 1579px 345px #FFF , 234px 1705px #FFF , 1260px 413px #FFF , 1819px 646px #FFF , 895px 1439px #FFF , 128px 1667px #FFF , 1561px 1583px #FFF , 580px 672px #FFF , 116px 1848px #FFF , 1571px 1797px #FFF , 243px 366px #FFF , 796px 1548px #FFF , 1172px 1738px #FFF , 689px 1982px #FFF , 769px 120px #FFF , 1669px 1814px #FFF , 501px 1787px #FFF , 420px 10px #FFF , 1349px 291px #FFF , 1684px 582px #FFF , 252px 2000px #FFF , 1190px 730px #FFF , 1142px 1157px #FFF , 909px 1950px #FFF , 734px 72px #FFF , 473px 78px #FFF , 1138px 1670px #FFF , 271px 1407px #FFF , 1730px 622px #FFF , 1910px 1548px #FFF , 1785px 1494px #FFF , 287px 939px #FFF , 1279px 411px #FFF , 710px 1285px #FFF , 1731px 40px #FFF , 1387px 1211px #FFF , 324px 1060px #FFF , 544px 1295px #FFF , 1322px 1866px #FFF , 1760px 1835px #FFF , 1542px 304px #FFF , 425px 1627px #FFF , 1477px 358px #FFF , 45px 596px #FFF , 1675px 1151px #FFF , 73px 927px #FFF , 1720px 1540px #FFF , 1052px 827px #FFF , 139px 1094px #FFF , 1605px 881px #FFF , 1107px 834px #FFF , 1692px 1181px #FFF , 600px 1648px #FFF , 1526px 204px #FFF , 1757px 165px #FFF , 1204px 1950px #FFF , 1990px 1316px #FFF , 1265px 1614px #FFF , 521px 488px #FFF , 1123px 1676px #FFF , 400px 1124px #FFF , 816px 1460px #FFF , 1934px 235px #FFF , 505px 1777px #FFF , 919px 945px #FFF , 653px 1853px #FFF , 1713px 466px #FFF , 1283px 1441px #FFF , 1546px 486px #FFF , 558px 399px #FFF , 1031px 1574px #FFF , 1746px 1163px #FFF , 842px 955px #FFF , 331px 103px #FFF , 1307px 406px #FFF , 1375px 137px #FFF , 1737px 106px #FFF , 928px 924px #FFF , 1737px 1167px #FFF , 1610px 1513px #FFF , 319px 474px #FFF , 426px 1871px #FFF , 1305px 859px #FFF , 857px 1615px #FFF , 168px 94px #FFF , 1659px 756px #FFF , 1111px 96px #FFF , 1157px 444px #FFF , 1410px 531px #FFF , 1136px 939px #FFF , 350px 1096px #FFF , 633px 142px #FFF , 1570px 69px #FFF , 1302px 340px #FFF , 1650px 746px #FFF , 1871px 1021px #FFF , 1364px 1443px #FFF , 1214px 858px #FFF , 1912px 597px #FFF , 525px 1943px #FFF , 112px 792px #FFF , 1038px 843px #FFF , 1943px 360px #FFF , 1089px 1597px #FFF , 24px 1321px #FFF , 1374px 360px #FFF , 153px 1651px #FFF , 443px 1850px #FFF , 350px 1662px #FFF , 780px 264px #FFF , 1949px 895px #FFF , 1946px 764px #FFF , 139px 1714px #FFF , 381px 1154px #FFF , 1078px 907px #FFF , 1386px 1083px #FFF , 528px 502px #FFF , 1903px 567px #FFF , 1562px 440px #FFF , 1630px 1186px #FFF , 333px 610px #FFF , 91px 697px #FFF , 73px 917px #FFF , 1137px 1804px #FFF , 1676px 654px #FFF , 970px 1871px #FFF , 672px 530px #FFF , 877px 1077px #FFF , 1548px 557px #FFF , 1102px 1520px #FFF , 421px 344px #FFF , 1648px 1466px #FFF , 849px 27px #FFF , 1473px 299px #FFF , 1123px 1645px #FFF , 1702px 1316px #FFF , 291px 1315px #FFF , 1873px 461px #FFF , 712px 1329px #FFF , 561px 1375px #FFF , 83px 1471px #FFF , 961px 1495px #FFF , 593px 1189px #FFF , 1197px 186px #FFF , 1285px 184px #FFF , 365px 339px #FFF , 1885px 65px #FFF , 1805px 1668px #FFF , 444px 1491px #FFF , 1164px 333px #FFF;
+    animation: animStar 100s linear infinite;
+}
+.stars2:after {
+    content: " ";
+    position: absolute;
+    top: 2000px;
+    width: 2px;
+    height: 2px;
+    background: transparent;
+    box-shadow: 541px 5204px #FFF , 1590px 202px #FFF , 389px 37px #FFF , 1803px 1595px #FFF , 391px 1935px #FFF , 887px 1486px #FFF , 151px 411px #FFF , 598px 1148px #FFF , 1569px 1363px #FFF , 508px 1976px #FFF , 1421px 1216px #FFF , 164px 744px #FFF , 420px 511px #FFF , 920px 1980px #FFF , 386px 639px #FFF , 1855px 1619px #FFF , 1272px 1743px #FFF , 563px 1845px #FFF , 425px 853px #FFF , 897px 153px #FFF , 401px 562px #FFF , 475px 1221px #FFF , 1144px 6px #FFF , 1142px 702px #FFF , 513px 1707px #FFF , 507px 863px #FFF , 596px 1835px #FFF , 131px 1358px #FFF , 1709px 103px #FFF , 1045px 1342px #FFF , 677px 1300px #FFF , 1814px 580px #FFF , 1792px 963px #FFF , 953px 872px #FFF , 1851px 857px #FFF , 1788px 608px #FFF , 1035px 1905px #FFF , 371px 1799px #FFF , 1551px 77px #FFF , 1684px 1392px #FFF , 1319px 651px #FFF , 1201px 205px #FFF , 475px 494px #FFF , 220px 1311px #FFF , 1202px 1849px #FFF , 15px 1067px #FFF , 594px 914px #FFF , 949px 1400px #FFF , 136px 257px #FFF , 731px 1662px #FFF , 1579px 345px #FFF , 234px 1705px #FFF , 1260px 413px #FFF , 1819px 646px #FFF , 895px 1439px #FFF , 128px 1667px #FFF , 1561px 1583px #FFF , 580px 672px #FFF , 116px 1848px #FFF , 1571px 1797px #FFF , 243px 366px #FFF , 796px 1548px #FFF , 1172px 1738px #FFF , 689px 1982px #FFF , 769px 120px #FFF , 1669px 1814px #FFF , 501px 1787px #FFF , 420px 10px #FFF , 1349px 291px #FFF , 1684px 582px #FFF , 252px 2000px #FFF , 1190px 730px #FFF , 1142px 1157px #FFF , 909px 1950px #FFF , 734px 72px #FFF , 473px 78px #FFF , 1138px 1670px #FFF , 271px 1407px #FFF , 1730px 622px #FFF , 1910px 1548px #FFF , 1785px 1494px #FFF , 287px 939px #FFF , 1279px 411px #FFF , 710px 1285px #FFF , 1731px 40px #FFF , 1387px 1211px #FFF , 324px 1060px #FFF , 544px 1295px #FFF , 1322px 1866px #FFF , 1760px 1835px #FFF , 1542px 304px #FFF , 425px 1627px #FFF , 1477px 358px #FFF , 45px 596px #FFF , 1675px 1151px #FFF , 73px 927px #FFF , 1720px 1540px #FFF , 1052px 827px #FFF , 139px 1094px #FFF , 1605px 881px #FFF , 1107px 834px #FFF , 1692px 1181px #FFF , 600px 1648px #FFF , 1526px 204px #FFF , 1757px 165px #FFF , 1204px 1950px #FFF , 1990px 1316px #FFF , 1265px 1614px #FFF , 521px 488px #FFF , 1123px 1676px #FFF , 400px 1124px #FFF , 816px 1460px #FFF , 1934px 235px #FFF , 505px 1777px #FFF , 919px 945px #FFF , 653px 1853px #FFF , 1713px 466px #FFF , 1283px 1441px #FFF , 1546px 486px #FFF , 558px 399px #FFF , 1031px 1574px #FFF , 1746px 1163px #FFF , 842px 955px #FFF , 331px 103px #FFF , 1307px 406px #FFF , 1375px 137px #FFF , 1737px 106px #FFF , 928px 924px #FFF , 1737px 1167px #FFF , 1610px 1513px #FFF , 319px 474px #FFF , 426px 1871px #FFF , 1305px 859px #FFF , 857px 1615px #FFF , 168px 94px #FFF , 1659px 756px #FFF , 1111px 96px #FFF , 1157px 444px #FFF , 1410px 531px #FFF , 1136px 939px #FFF , 350px 1096px #FFF , 633px 142px #FFF , 1570px 69px #FFF , 1302px 340px #FFF , 1650px 746px #FFF , 1871px 1021px #FFF , 1364px 1443px #FFF , 1214px 858px #FFF , 1912px 597px #FFF , 525px 1943px #FFF , 112px 792px #FFF , 1038px 843px #FFF , 1943px 360px #FFF , 1089px 1597px #FFF , 24px 1321px #FFF , 1374px 360px #FFF , 153px 1651px #FFF , 443px 1850px #FFF , 350px 1662px #FFF , 780px 264px #FFF , 1949px 895px #FFF , 1946px 764px #FFF , 139px 1714px #FFF , 381px 1154px #FFF , 1078px 907px #FFF , 1386px 1083px #FFF , 528px 502px #FFF , 1903px 567px #FFF , 1562px 440px #FFF , 1630px 1186px #FFF , 333px 610px #FFF , 91px 697px #FFF , 73px 917px #FFF , 1137px 1804px #FFF , 1676px 654px #FFF , 970px 1871px #FFF , 672px 530px #FFF , 877px 1077px #FFF , 1548px 557px #FFF , 1102px 1520px #FFF , 421px 344px #FFF , 1648px 1466px #FFF , 849px 27px #FFF , 1473px 299px #FFF , 1123px 1645px #FFF , 1702px 1316px #FFF , 291px 1315px #FFF , 1873px 461px #FFF , 712px 1329px #FFF , 561px 1375px #FFF , 83px 1471px #FFF , 961px 1495px #FFF , 593px 1189px #FFF , 1197px 186px #FFF , 1285px 184px #FFF , 365px 339px #FFF , 1885px 65px #FFF , 1805px 1668px #FFF , 444px 1491px #FFF , 1164px 333px #FFF;
+}
+
+.stars3 {
+    width: 3px;
+    height: 3px;
+    background: transparent;
+    box-shadow: 1596px 1588px #FFF , 1571px 339px #FFF , 876px 697px #FFF , 324px 170px #FFF , 444px 421px #FFF , 403px 815px #FFF , 1898px 1486px #FFF , 1603px 1179px #FFF , 1934px 1722px #FFF , 1047px 1012px #FFF , 859px 1729px #FFF , 1258px 1467px #FFF , 1356px 1270px #FFF , 829px 171px #FFF , 1922px 942px #FFF , 951px 1389px #FFF , 49px 932px #FFF , 1170px 1739px #FFF , 1386px 1653px #FFF , 1049px 824px #FFF , 92px 244px #FFF , 894px 1855px #FFF , 842px 981px #FFF , 1914px 923px #FFF , 735px 1795px #FFF , 463px 308px #FFF , 196px 720px #FFF , 633px 234px #FFF , 1454px 1378px #FFF , 1524px 552px #FFF , 1916px 1634px #FFF , 831px 1629px #FFF , 442px 1832px #FFF , 947px 1317px #FFF , 413px 728px #FFF , 1747px 1899px #FFF , 1775px 1858px #FFF , 143px 1228px #FFF , 951px 1522px #FFF , 437px 553px #FFF , 671px 582px #FFF , 351px 258px #FFF , 1499px 1711px #FFF , 66px 1071px #FFF , 230px 568px #FFF , 1598px 715px #FFF , 59px 1303px #FFF , 42px 873px #FFF , 815px 507px #FFF , 1070px 352px #FFF , 1597px 1777px #FFF , 235px 1576px #FFF , 1236px 1618px #FFF , 168px 348px #FFF , 484px 1128px #FFF , 1591px 627px #FFF , 53px 9px #FFF , 49px 507px #FFF , 1152px 1623px #FFF , 1645px 287px #FFF , 12px 348px #FFF , 159px 1042px #FFF , 1175px 1058px #FFF , 1522px 1062px #FFF , 79px 1365px #FFF , 1531px 501px #FFF , 796px 45px #FFF , 950px 1944px #FFF , 209px 1259px #FFF , 275px 1618px #FFF , 244px 146px #FFF , 376px 1944px #FFF , 110px 538px #FFF , 650px 430px #FFF , 1220px 489px #FFF , 950px 1890px #FFF , 1481px 1581px #FFF , 1820px 1879px #FFF , 697px 123px #FFF , 1932px 1297px #FFF , 261px 247px #FFF , 720px 1202px #FFF , 974px 1042px #FFF , 526px 1945px #FFF , 1588px 982px #FFF , 910px 1975px #FFF , 60px 461px #FFF , 1983px 311px #FFF , 1565px 1280px #FFF , 80px 1607px #FFF , 1728px 339px #FFF , 902px 1129px #FFF , 774px 1305px #FFF , 594px 1599px #FFF , 841px 1637px #FFF , 1067px 1142px #FFF , 1896px 1481px #FFF , 1961px 918px #FFF , 944px 1386px #FFF , 180px 818px #FFF;
+    animation: animStar 150s linear infinite;
+}
+.stars3:after {
+    content: " ";
+    position: absolute;
+    top: 2000px;
+    width: 3px;
+    height: 3px;
+    background: transparent;
+    box-shadow: 1596px 1588px #FFF , 1571px 339px #FFF , 876px 697px #FFF , 324px 170px #FFF , 444px 421px #FFF , 403px 815px #FFF , 1898px 1486px #FFF , 1603px 1179px #FFF , 1934px 1722px #FFF , 1047px 1012px #FFF , 859px 1729px #FFF , 1258px 1467px #FFF , 1356px 1270px #FFF , 829px 171px #FFF , 1922px 942px #FFF , 951px 1389px #FFF , 49px 932px #FFF , 1170px 1739px #FFF , 1386px 1653px #FFF , 1049px 824px #FFF , 92px 244px #FFF , 894px 1855px #FFF , 842px 981px #FFF , 1914px 923px #FFF , 735px 1795px #FFF , 463px 308px #FFF , 196px 720px #FFF , 633px 234px #FFF , 1454px 1378px #FFF , 1524px 552px #FFF , 1916px 1634px #FFF , 831px 1629px #FFF , 442px 1832px #FFF , 947px 1317px #FFF , 413px 728px #FFF , 1747px 1899px #FFF , 1775px 1858px #FFF , 143px 1228px #FFF , 951px 1522px #FFF , 437px 553px #FFF , 671px 582px #FFF , 351px 258px #FFF , 1499px 1711px #FFF , 66px 1071px #FFF , 230px 568px #FFF , 1598px 715px #FFF , 59px 1303px #FFF , 42px 873px #FFF , 815px 507px #FFF , 1070px 352px #FFF , 1597px 1777px #FFF , 235px 1576px #FFF , 1236px 1618px #FFF , 168px 348px #FFF , 484px 1128px #FFF , 1591px 627px #FFF , 53px 9px #FFF , 49px 507px #FFF , 1152px 1623px #FFF , 1645px 287px #FFF , 12px 348px #FFF , 159px 1042px #FFF , 1175px 1058px #FFF , 1522px 1062px #FFF , 79px 1365px #FFF , 1531px 501px #FFF , 796px 45px #FFF , 950px 1944px #FFF , 209px 1259px #FFF , 275px 1618px #FFF , 244px 146px #FFF , 376px 1944px #FFF , 110px 538px #FFF , 650px 430px #FFF , 1220px 489px #FFF , 950px 1890px #FFF , 1481px 1581px #FFF , 1820px 1879px #FFF , 697px 123px #FFF , 1932px 1297px #FFF , 261px 247px #FFF , 720px 1202px #FFF , 974px 1042px #FFF , 526px 1945px #FFF , 1588px 982px #FFF , 910px 1975px #FFF , 60px 461px #FFF , 1983px 311px #FFF , 1565px 1280px #FFF , 80px 1607px #FFF , 1728px 339px #FFF , 902px 1129px #FFF , 774px 1305px #FFF , 594px 1599px #FFF , 841px 1637px #FFF , 1067px 1142px #FFF , 1896px 1481px #FFF , 1961px 918px #FFF , 944px 1386px #FFF , 180px 818px #FFF;
+}
+
+@keyframes animStar {
+    from {
+        transform: translateY(0px);
+        -moz-transform: translateY(0px);
+    }
+    to {
+        transform: translateY(-2000px);
+        -moz-transform: translateY(-2000px);
+    }
+}
+
