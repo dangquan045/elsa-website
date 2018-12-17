@@ -91,6 +91,17 @@ class AppSpecialVN(View):
 		'facebook_ids': _facebookIds()
 		})
 
+class XmasSpecial(View):
+	def get(self, request):
+		page_template = 'promo_campaigns/xmas_template_appspecial.html'
+		return render(request, page_template, {
+		'deal_name': "Xmas Special",
+		'discount_code': "EMAENXM",
+		'paypal_code': "VF6DFYDBH2M8Q",
+		'special_bogo_display': 'none !important;',
+		'facebook_ids': _facebookIds()
+		})
+
 class CEOSpecialEN(View):
 	def get(self, request):
 		country = _getIP(request)

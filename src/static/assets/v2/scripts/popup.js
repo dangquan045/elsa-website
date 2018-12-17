@@ -41,6 +41,50 @@
             });
         };
 
+        this.openXmas = function (id, title, content, cmd, type) {
+            if ($('#' + id).length > 0) {
+                $('#' + id).remove();
+            }
+            if (type === '') {
+                type = '';
+            }
+
+            $('body:first').append('<div aria-hidden="true" class="elsa-modal modal fade" id="' + id + '">\
+                <div class="modal-dialog modal-dialog-centered ' + type + '">\
+                    <div class="effect">\
+                        <img src="/assets/xmas/assets/images/noel/pine.png" alt="" class="pine">\
+                        <img src="/assets/xmas/assets/images/noel/gift-popup.png" class="gift" alt="">\
+                    </div>\
+                    <div class="modal-content">\
+                        <div class="modal-body">\
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">\
+                        <i class="elsa-icon icon-close"></i>\
+                        </button>\
+                        ' + content + '</div>\
+                    </div>\
+                </div>\
+            </div>');
+            $('#' + id + ' .close').click(function () {
+                popup.close(id);
+            });
+
+            if (cmd) {
+                for (var i = 0; i < cmd.length; i++) {
+                    $('#' + id + ' .modal-footer').append('<button type="button" class="btn ' + cmd[i].style + '" id="' + 'popup-cmd-' + id + '-' + i + '">' + cmd[i].title + '</button>');
+                    $('#' + 'popup-cmd-' + id + '-' + i).click(cmd[i].fn);
+                }
+            }
+
+            var option = {};
+            $('#' + id).modal(option);
+
+            $('body').keydown(function (e) {
+                if (e.keyCode === 27) {
+                    popup.close(id);
+                }
+            });
+        };
+
         this.close = function (id) {
             $('#' + id).modal('hide');
         };

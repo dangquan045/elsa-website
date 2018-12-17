@@ -1,0 +1,248 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" name="viewport">
+    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&amp;subset=vietnamese" rel="stylesheet">
+     <meta name="description"
+          content="ELSA's team of world class pronunciation coaches and artificial intelligence experts created a proven technology to teach you how to speak English fluently">
+    <meta name="keywords"
+          content="Learn English, improve pronunciation, ELSA speak, mobile, speak English, pronunciation, accent reduction, Elsa, Vietnam, soccer, football, U23, AFC, China, AFC U23 CHINA, Asian Football Confederation">
+    <meta name="author" content="ELSA Corporation">
+    <meta property="og:title" content="Elsa Super Sale!">
+    <meta property="og:image" content="assets/img/backgrounds/facebook_banner-01.png">
+    <meta name="google-site-verification" content="NVLqfTxnXh5Q-F2WGtNz3J_HiAvvdZaiDhk9bRfA-rM"/>
+
+    <title>Elsa {{ deal_name }} </title>
+    <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
+    <link rel="stylesheet" href="{% static "assets/xmas/assets/css/bootstrap.min.css" %}">
+    <link rel="stylesheet" href="{% static "assets/xmas/assets/css/style.css" %}?t=1">
+    <link rel="stylesheet" href="{% static "assets/xmas/assets/css/custom.css" %}?t=2">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <script>
+		! function (f, b, e, v, n, t, s) {
+			if (f.fbq) return;
+			n = f.fbq = function () {
+				n.callMethod ?
+					n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+			};
+			if (!f._fbq) f._fbq = n;
+			n.push = n;
+			n.loaded = !0;
+			n.version = '2.0';
+			n.queue = [];
+			t = b.createElement(e);
+			t.async = !0;
+			t.src = v;
+			s = b.getElementsByTagName(e)[0];
+			s.parentNode.insertBefore(t, s)
+		}(window, document, 'script',
+			'https://connect.facebook.net/en_US/fbevents.js');
+		fbq('init', '{{pixel_id}}');
+		fbq('track', 'PageView');
+	</script>
+	<noscript>
+		<img height="1" width="1" src="https://www.facebook.com/tr?id={{pixel_id}}&ev=PageView&noscript=1"/>
+	</noscript>
+		<!-- End Facebook Pixel Code -->
+		<!-- Global site tag (gtag.js) - Google Analytics -->
+		<script async src="https://www.googletagmanager.com/gtag/js?id=UA-122933283-1"></script>
+		<script>
+				window.dataLayer = window.dataLayer || [];
+
+				function gtag() {
+						dataLayer.push(arguments);
+				}
+
+				gtag('js', new Date());
+
+				gtag('config', 'UA-122933283-1');
+		</script>
+</head>
+<body>
+<div class="wrapper">
+    <header class="flex_beween">
+        <div class="brand">
+            <a href=""><img src="{% static "assets/xmas/assets/images/logo-elsa.png" %}" alt=""></a>
+        </div>
+        <div class="button">
+            <a class="flex_center" href="javascript:;" onclick="payment.step1()" title="NÂNG CẤP ELSA PRO">NÂNG CẤP ELSA PRO</a>
+        </div>
+    </header>
+    <main>
+        <section class="container elsa-package pr">
+            <h1>Ưu đãi cực lớn ngày <br>Giáng Sinh</h1>
+            <h3>Merry Christmas and Happy New Year !</h3>
+            <div class="list-package flex">
+                <div class="package">
+                   <div class="head">
+                       <h4>Bản Elsa dùng thử</h4>
+                       <span class="price">Miễn phí</span>
+                       <span class="time">7 ngày học</span>
+                   </div>
+                    <div class="button">
+                        <span class="trial flex_center">Hết hạn dùng thử</span>
+                    </div>
+                    <ul class="check-list">
+                        <li><span>Từ điển Elsa</span></li>
+                        <li><span class="not">Cập nhật nội dung bài học</span></li>
+                        <li><span>30 bài học</span></li>
+                    </ul>
+                </div>
+                <div class="package package_sale">
+                    <span class="sale flex_center">GIẢM <br> 80%</span>
+                    <div class="head">
+                        <h4>Gói phổ biến nhất</h4>
+                        <p class="des">Gói Elsa PRO/Trọn Đời</p>
+                        <span class="price">1.825.000VND</span>
+                        <span class="price_old">9.129.200 VND</span>
+                    </div>
+                    <div class="button">
+                        <a href="javascript:;" data-type="lifetime_membership" onclick="payment.step1(0)" class="btn-link btn-lifelong flex_center" title="MUA GÓI TRỌN ĐỜI">MUA GÓI TRỌN ĐỜI</a>
+                    </div>
+                    <ul class="check-list">
+                        <li><span>Từ điển Elsa</span></li>
+                        <li><span>Cập nhật nội dung bài học</span></li>
+                        <li><span>600 bài học</span></li>
+                    </ul>
+                </div>
+                <div class="package">
+                    <div class="head">
+                        <h4>Gói Elsa PRO/1 năm</h4>
+                        <span class="price price_year">689.000VND</span>
+                        <span class="time">1 năm học</span>
+                    </div>
+                    <div class="button">
+                        <a href="javascript:;" data-type="one_year_credit" onclick="payment.step1(1)"  class="btn-link btn-year flex_center" title="MUA GÓI 1 NĂM">MUA GÓI 1 NĂM</a>
+                    </div>
+                    <ul class="check-list">
+                        <li><span>Từ điển Elsa</span></li>
+                        <li><span>Cập nhật nội dung bài học</span></li>
+                        <li><span>600 bài học</span></li>
+                    </ul>
+                </div>
+            </div>
+{#            <div class="family-pack pr">#}
+{#                <div class="content">#}
+{#                    <h4>Family pack</h4>#}
+{#                    <h2>Mua 3 tặng 1</h2>#}
+{#                    <p>Áp dụng đối với gói ELSA PRO 1 năm</p>#}
+{#                    <a href="javascript:;" onclick="payment.step1()" class="btn btn-buy flex_center" title="Mua family pack ">Mua family pack </a>#}
+{#                </div>#}
+{#                <div class="img-effect">#}
+{#                    <img src="{% static "assets/xmas/assets/images/noel/pine1.png" %}" class="pine" alt="">#}
+{#                    <img src="{% static "assets/xmas/assets/images/noel/gift.png" %}" class="gift" alt="">#}
+{#                </div>#}
+{#            </div>#}
+            <div class="img-effect">
+                <img src="{% static "assets/xmas/assets/images/noel/dr2.png" %}" class="ef7" alt="">
+                <img src="{% static "assets/xmas/assets/images/noel/dr1.png" %}" class="ef8" alt="">
+            </div>
+        </section>
+        <section class="elsa-active">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-6 col-md-6">
+                        <div class="img-container">
+                            <img class="thumb_img" src="{% static "assets/xmas/assets/images/img-left.png" %}" alt="">
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-6">
+                        <article>
+                            <h2>Kích Hoạt Mã Code Elsa</h2>
+                            <p>Sau khi bạn hoàn tất chuyển khoản, đội ngũ ELSA sẽ email cho bạn
+                                <strong>trong vòng 24h</strong> <span>(Trừ cuối tuần/ngày lễ)</span> với một <b>“Mã kích hoạt”</b> để bạn có thể dùng tiếp app ELSA.</p>
+                            <p>Hãy chú ý check <b>HỘP THƯ/SPAM</b> thường xuyên nhé !</p>
+                            <a href="javascript:;" onclick="payment.step1()" class="btn elsa-pro flex_center" title="NÂNG CẤP ELSA PRO">NÂNG CẤP ELSA PRO</a>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="box-star">
+            <div class='stars'></div>
+            <div class='stars2'></div>
+            <div class='stars3'></div>
+        </div>
+    </main>
+
+    <input type="hidden" name="paypal_code" value="{{paypal_code}}">
+    <input type="hidden" name="discount_code" value="{{discount_code}}">
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-12 col-lg-4">
+                    <a href="/" title=""><img src="{% static "assets/xmas/assets/images/logo-footer.jpg" %}" width="150" alt=""></a>
+                </div>
+                <div class="col-12 col-lg-4">
+                    <h4>Elsa Speak</h4>
+                    <p>121 Day Street, San Francisco, CA 94131</p>
+                    <p>Working Hours (GMT+7): 09:00 AM - 18:00 PM (Monday - Friday)</p>
+                    <p><i class="icon icon-contact"></i><strong>Liên hệ:</strong> +84 90 246 5057 </p>
+                </div>
+                <div class="col-12 col-lg-4">
+                    <h4>Hỗ trợ</h4>
+                    <p>
+                        <a href="mailto:support@elsanow.io">
+                            <i class="icon icon-email"></i>
+                            <strong>Email:</strong> support@elsanow.io
+                        </a>
+                    </p>
+                    <p>
+                        <a href="tel:0904065063">
+                            <i class="icon icon-phone"></i>
+                            <strong>Hotline:</strong> 0904 065 063
+                        </a>
+                    </p>
+                </div>
+{#                <div class="col-12 col-lg-3">#}
+{#                    <h4>ĐĂNG KÝ NHẬN TIN</h4>#}
+{#                    <form action="" method="" class="form_register flex">#}
+{#                        <input type="text" placeholder="Email của bạn" required>#}
+{#                        <input type="submit" value="Gửi" class="btn-submit flex_center">#}
+{#                    </form>#}
+{#                </div>#}
+            </div>
+        </div>
+        <div class="footer_bt flex_beween">
+            <p class="copyright">Elsa Speak 2018 All rights reserved</p>
+            <ul class="social flex">
+                <li><a href="https://www.facebook.com/elsaspeak"><i class="icon icon-face"></i></a></li>
+                <li><a href="https://twitter.com/elsa_speak"><i class="icon icon-tw"></i></a></li>
+                <li><a href="https://www.instagram.com/elsa_speak"><i class="icon icon-ins"></i></a></li>
+            </ul>
+        </div>
+    </footer>
+</div>
+<script src="{% static "assets/xmas/assets/js/jquery-3.1.1.min.js" %}"></script>
+<script src="{% static "assets/xmas/assets/js/bootstrap.min.js" %}"></script>
+<script src="{% static "assets/v2/scripts/ejs.min.js" %}?t=1539184848"></script>
+<script src="{% static "assets/v2/scripts/popup.js" %}?t=15391848481"></script>
+<script src="{% static "assets/v2/scripts/payment_xmas.js" %}?t=1541065948"></script>
+<script type="text/javascript">
+    $('.btn-cta').click(function () {
+        var buttonText = jQuery(this).text();
+        gtag('event', 'click', {
+          'event_category': 'CTA click',
+          'event_label': $.trim(buttonText),
+          'value': $.trim(buttonText)
+        });
+    });
+</script>
+<script>
+    /*
+    $(document).ready(function () {
+        $(window).scroll(function () {
+            var scroll = $(window).scrollTop();
+            var page_current =$('.family-pack').offset().top + 200;
+            if(page_current < (window.innerHeight + scroll)){
+                $('.family-pack').addClass('active');
+            }
+        });
+    });
+    */
+</script>
+</body>
+</html>
