@@ -93,13 +93,21 @@ class AppSpecialVN(View):
 
 class XmasSpecial(View):
 	def get(self, request):
-		page_template = 'promo_campaigns/xmas_template_appspecial.html'
+		country = _getIP(request)
+		if (country == 'VN'):
+			page_template = 'promo_campaigns/xmas_template_appspecial.html'
+			paypal_code = "VF6DFYDBH2M8Q"
+		elif (country == 'JP'):
+			page_template = 'promo_campaigns/xmas_template_jp_appspecial.html'
+			paypal_code = "8RMNU457L6Q8G"
+		else:
+			page_template = 'promo_campaigns/xmas_template_en_appspecial.html'
+			paypal_code = "PUCPFPHZ3PNSN"
 		return render(request, page_template, {
 		'deal_name': "Xmas Special",
 		'discount_code': "EMAENXM",
-		'paypal_code': "VF6DFYDBH2M8Q",
+		'paypal_code': paypal_code,
 		'special_bogo_display': 'none !important;',
-		'facebook_ids': _facebookIds()
 		})
 
 class CEOSpecialEN(View):
