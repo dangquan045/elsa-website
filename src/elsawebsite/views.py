@@ -728,6 +728,15 @@ class Kinyuunikki(View):
 		"paypal_ID": "ZSM9E76D27FYS", #buy now
 		})
 
+
+class LearnWithTom(View):
+	def get(self, request):
+		return render(request, 'pages/misslan_template.html', {
+		"name": "Learn With Tom",
+		"discount_code": "LEARNWITHTOM" ,
+		"paypal_ID": "CQZADFVXWB4HU", #buy now
+		})
+
 class MaiLam(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {

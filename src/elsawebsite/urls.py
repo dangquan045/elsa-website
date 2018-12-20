@@ -52,6 +52,7 @@ urlpatterns = [
 	url(r"^redeem$", views.RedeemVoucherView.as_view(), name="redeem"),
 	url(r"^signup$", views.SignUp.as_view(), name="signUp"),
 	url(r"^sitemap.xml$", views.sitemap, name="sitemap"),
+
 	url(r"^terms$", views.TermsView.as_view(), name="terms"),
 	url(r"^test$", views.Test.as_view(), name="test"),
 	url(r"^thankyou$", views.RegularPayment.as_view(), name="thankyou"),
@@ -113,6 +114,7 @@ urlpatterns = [
 	url(r"^(?i)KhuyenHoc$", views.KhuyenHoc.as_view(), name="KhuyenHoc"),
 	url(r"^(?i)kinyuunikki$", views.Kinyuunikki.as_view(), name="kinyuunikki"),
 	url(r"^(?i)kevinkien$", views.KevinKien.as_view(), name="kevinkien"),
+	url(r"^(?i)learnwithtom$", views.LearnWithTom.as_view(), name="learnwithtom"),
 	url(r"^(?i)makeeasieryourlearning$", views.MakeEasierYourLearning.as_view(), name="makeeasieryourlearning"),
 	url(r"^(?i)mailam$", views.MaiLam.as_view(), name="mailam"),
 	url(r"^(?i)mikaringojuice$", views.MikaringoJuice.as_view(), name="mikaringojuice"),
