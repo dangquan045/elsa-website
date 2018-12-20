@@ -1448,7 +1448,7 @@ class Payment(View):
 			ACCESS_TOKEN = json.loads(response.text)["access_token"]
 			return ACCESS_TOKEN
 		except Exception as e:
-			logging.debug("post to get oauth token failed: ", e)
+			print("post to get oauth token failed: ", e)
 			print("response", json.loads(response.text))
 
 		# request.session["access_token"] =
