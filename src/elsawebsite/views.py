@@ -1243,76 +1243,94 @@ class GoogleVerify(View):
 
 #END STATIC PAGES
 class GiaoHang(View):
+
+	def get_client_info(self, record_id, token):
+		client_info = {}
+		url = "https://www.zohoapis.com/crm/v2/Deals/" + record_id
+		headers = {"Authorization": "Zoho-oauthtoken " + token}
+		try:
+			response = requests.get(url, headers=headers)
+			json_response = json.loads(response.text)['data'][0]
+			client_info["membership"] = json_response['Package_sold']
+			client_info["pick_address"] = json_response["Pick_up_address_N_i_l_y_h_ng"]
+			client_info["client_name"] = json_response['Contact_Name']['name']
+			client_info["client_city"] = json_response['City_Th_nh_Ph']
+			client_info["client_district"] = json_response['District_Qu_n_Huya_n']
+			client_info["client_ward"] = json_response['Ward_Ph_ng_X1']
+			client_info["tel"] = json_response["Phone_number"]
+			client_info["amount"] = json_response["Amount"]
+			client_info["address"] = json_response["Address"]
+			client_info["pick_name"] = json_response["Pick_Name"]
+			client_info["pick_tel"] = json_response["Pick_Tel"]
+		except Exception as e:
+			print("get_client_info(): getting record ID from zoho failed: ", response.text, e)
+		return client_info
+
+	def post_to_giaohang(self, client_info, record_id):
+		# post new order to giaohang
+		url="https://services.giaohangtietkiem.vn"
+		# endpoint = ""
+		endpoint = "/services/shipment/order/?ver=1.5"
+		headers={"Token": "500C963d485094512cB4365DD2BB829FAe488a5c", "Content-Type": "application/json"}
+		data = {
+			"products": [{"name": client_info["membership"], "quantity": 1, "weight": .01}],
+			"order": {
+				"id": record_id,
+				"pick_name": client_info["pick_name"],
+				"pick_address": client_info["pick_address"],
+				"pick_province": "TP. Ho Chi Minh",
+				"pick_district": "Quan Binh Thanh",
+				"pick_ward": "Phuong 22",
+				"pick_tel": client_info["pick_tel"],
+				"name": client_info["client_name"],
+				"province": client_info["client_city"],
+				"district": client_info["client_district"],
+				"address": client_info["address"],
+				"tel": client_info["tel"],
+				"is_freeship": "1",
+				"pick_money": client_info["amount"],
+			}
+		}
+		try:
+			giaohang_response = requests.post(url + endpoint, json=data, headers=headers)
+			# giaohang_status = json.loads(giaohang_response.text)['success']
+		except Exception as e:
+			print("Post to giaohang failed: " + e + " . Response:  " + giaohang_response)
+		return giaohang_response
+
 	def get(self, request):
 		return render(request, 'vn/giaohang.html')
 
 	def post(self, request):
 		CLIENT_ID = "1000.UPDDOD1KMBF0616706JNNYMXMTDGAX"
 		CLIENT_SECRET = "8c942460d344ba841ce49c33bcd4fdeeb8f9b45037"
+		data = request.POST.get('record_id')
+		record_ids = data.split(",")
+		# strip white space
+		record_ids = [id.strip() for id in record_ids]
+
 		try:
-			# get data from zoho
+			 # get data from zoho
 			token = Payment.get_oauth_token()
-			print("token", token)
-			record_id = request.POST.get('record_id')
-			url = "https://www.zohoapis.com/crm/v2/Deals/" + record_id
-			headers = {"Authorization": "Zoho-oauthtoken " + token}
-			response = requests.get(url, headers=headers)
-			print("json_response", response.text)
-			json_response = json.loads(response.text)['data'][0]
+			for record_id in record_ids:
+				if record_id != '':
+					print("record id: ", record_id)
+					client_info = self.get_client_info(record_id, token)
+					print("client_info: ", client_info)
+					giaohang_response = self.post_to_giaohang(client_info, record_id)
+					giaohang_status = json.loads(giaohang_response.text)['success']
 
-			membership = json_response['Package_sold']
-			pick_address = json_response["Pick_up_address_N_i_l_y_h_ng"]
-			client_name = json_response['Contact_Name']['name']
-			client_city = json_response['City_Th_nh_Ph']
-			client_district = json_response['District_Qu_n_Huya_n']
-			client_ward = json_response['Ward_Ph_ng_X1']
-			tel = json_response["Phone_number"]
-			amount = json_response["Amount"]
-			address = json_response["Address"]
-			pick_name = json_response["Pick_Name"]
-			pick_tel = json_response["Pick_Tel"]
-
-			# post new order to giaohang
-			url="https://services.giaohangtietkiem.vn"
-			# endpoint = ""
-			endpoint = "/services/shipment/order/?ver=1.5"
-			headers={"Token": "500C963d485094512cB4365DD2BB829FAe488a5c", "Content-Type": "application/json"}
-			data = {
-				"products": [{"name": membership, "quantity": 1, "weight": .01}],
-				"order": {
-					"id": record_id,
-					"pick_name": pick_name,
-					"pick_address": pick_address,
-					"pick_province": "TP. Ho Chi Minh",
-					"pick_district": "Quan Binh Thanh",
-					"pick_ward": "Phuong 22",
-					"pick_tel": pick_tel,
-					"name": client_name,
-					"province": client_city,
-					"district": client_district,
-					"address": address,
-					"tel": tel,
-					"is_freeship": "1",
-					"pick_money": amount,
-				}
-			}
-			giaohang_response = requests.post(url + endpoint, json=data, headers=headers)
-			print("Giao hang response: ", giaohang_response.text)
-			giaohang_status = json.loads(giaohang_response.text)['success']
-			if giaohang_status == False:
-				print("giaohang_status = false: ", giaohang_status)
-				try:
-					error = json.loads(giaohang_response.text)['error']['code']
-				except:
-					error = json.loads(giaohang_response.text)['message']
-
-				return render(request, 'vn/giaohang.html', {"status": "fail", "msg": error})
-
-			print("giao hang response", giaohang_response.text)
-			return render(request, 'vn/giaohang.html', {"status": "success", "msg": "Success!"})
-
+					# error posting to giaohang
+					if giaohang_status == False:
+						print("giaohang_status = false: ", giaohang_status)
+						try:
+							error = json.loads(giaohang_response.text)['error']['code']
+						except:
+							error = json.loads(giaohang_response.text)['message']
+						return render(request, 'vn/giaohang.html', {"status": "fail", "msg": error})
+					else:
+						return render(request, 'vn/giaohang.html', {"status": "success", "msg": "Success!"})
 		except Exception as e:
-			print("Giao hang error: ", e)
 			return render(request, 'vn/giaohang.html', {"status": "fail", "msg": e})
 
 class UpdateShipment(View):
