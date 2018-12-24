@@ -8,7 +8,7 @@ Installation
 **First steps**
 
 Install ansible on you pc.
-```bash
+```
 pip install --user --upgrade ansible docker
 ```
 

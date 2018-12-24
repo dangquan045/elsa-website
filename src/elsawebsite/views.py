@@ -96,13 +96,13 @@ class XmasSpecial(View):
 		country = _getIP(request)
 		if (country == 'VN'):
 			page_template = 'promo_campaigns/xmas_template_appspecial.html'
-			paypal_code = "VF6DFYDBH2M8Q"
+			paypal_code = "V47VX83XVKDWN"
 		elif (country == 'JP'):
 			page_template = 'promo_campaigns/xmas_template_jp_appspecial.html'
-			paypal_code = "8RMNU457L6Q8G"
+			paypal_code = "UYLT2LMLEB4XQ"
 		else:
 			page_template = 'promo_campaigns/xmas_template_en_appspecial.html'
-			paypal_code = "PUCPFPHZ3PNSN"
+			paypal_code = "UYLT2LMLEB4XQ"
 		return render(request, page_template, {
 		'deal_name': "Xmas Special",
 		'discount_code': "EMAENXM",
@@ -1485,6 +1485,7 @@ class Payment(View):
 		except Exception as e:
 			print("post to get oauth token failed: ", e)
 			print("response", json.loads(response.text))
+			return ""
 
 		# request.session["access_token"] =
 	def get(self, request):
