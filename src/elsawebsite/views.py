@@ -1498,6 +1498,7 @@ class Payment(View):
 			street = request.GET.get('Street')
 			date = request.GET.get('date')
 		except Exception as e:
+			print("Payment. Get params failed: ", e)
 			logging.debug("Get params failed: ", e)
 
 		# url = "https://www.zohoapis.com/crm/v2/Leads/upsert"
@@ -1508,23 +1509,25 @@ class Payment(View):
 			OAUTH_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
 		headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
 
-		try:
-			url="https://www.zohoapis.com/crm/v2/Leads/" + record_id
-			data = {
-				"data": [
-				{
-					"Street": street,
-					"Description": date,
-					"GCLID": "CMPjuu-Xx78CFRSTjgodPHsA3Q",
-				}
-				],
-				"wf_trigger": "true"
+
+		url="https://www.zohoapis.com/crm/v2/Leads/" + record_id
+		data = {
+			"data": [
+			{
+				"Street": street,
+				"Description": date,
+				"GCLID": "CMPjuu-Xx78CFRSTjgodPHsA3Q",
 			}
+			],
+			"wf_trigger": "true"
+		}
+		try:
 			# data = {"Last_Name": "Van", "Email": "test@testing.com"}
 			response = requests.put(url, json=data, headers=headers)
 			print("put response", response.text)
 			return render(request, 'vn/pay_now.html', {"submitted_msg": "Done"})
-		except:
+		except Exception as e:
+			print("Get Payment. requests .put failed. URL: " + url + " error: " + e)
 			return render(request, 'vn/pay_now.html')
 
 	def post(self, request):
@@ -1546,7 +1549,7 @@ class Payment(View):
 			utm_source = request.POST.get('source')
 			utm_campaign = request.POST.get('campaign')
 		except Exception as e:
-			print("error error", e)
+			print("Post Payment, get params failed. Error", e)
 			logging.debug("Get Post params failed: ", e)
 
 		paypal_ID = '2PJCQ3AV6RLFA'
@@ -1590,6 +1593,16 @@ class Payment(View):
 			})
 		except Exception as e:
 			print("Post Payment failed: ", e)
+			return render(request, 'vn/pay_now.html',
+			{
+				'paypal_ID' : paypal_ID,
+				'membership': membership,
+				'name': name,
+				'email': email,
+				'phone': phone,
+				'memberships': memberships,
+				'lead_source': lead_source
+			})
 
 		# print("fields", fields)
 
