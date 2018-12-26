@@ -74,7 +74,11 @@
 	src="https://www.facebook.com/tr?id=1932551870109661&ev=PageView
 	&noscript=1"/>
 	</noscript>
-	<script>fbq('track', 'CompleteRegistration')</script>
+	{% if submitted_msg %}
+		<script>fbq('track', 'Contact')</script>
+	{%else%}
+		<script>fbq('track', 'CompleteRegistration')</script>
+	{%endif%}
 
 	<!-- End Facebook Pixel Code -->
 	<style>
@@ -403,7 +407,7 @@
 																	</div>
 																	<div style="display: none;">
 																		<select name='Lead Source'>
-																			<option selected value='LP_LIFETIME'>LP_LIFETIME</option>
+																			<option selected value='{{lead_source}}'>{{lead_source}}</option>
 																		</select>
 																	</div>
 																	</form>
@@ -449,7 +453,7 @@
 																	</div>
 																	<div style="display: none;">
 																		<select name='Lead Source'>
-																			<option selected value='LP_LIFETIME'>LP_LIFETIME</option>
+																			<option selected value='{{lead_source}}'>{{lead_source}}</option>
 																		</select>
 																	</div>
 																	</form>
