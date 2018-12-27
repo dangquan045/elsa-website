@@ -74,8 +74,10 @@
 	src="https://www.facebook.com/tr?id=1932551870109661&ev=PageView
 	&noscript=1"/>
 	</noscript>
-	{% if submitted_msg %}
-		<script>fbq('track', 'Contact')</script>
+	{% if payment_method == 'CODPayment'%}
+		<script>fbq('trackCustom', 'CODPayment')</script>
+	{%elif payment_method == 'LaterPayment' %}
+		<script>fbq('trackCustom', 'LaterPayment')</script>
 	{%else%}
 		<script>fbq('track', 'CompleteRegistration')</script>
 	{%endif%}
@@ -387,6 +389,7 @@
 																	<input type="hidden" placeholder="Email *" class="form-control" id="email" name="Email" value={{email}}>
 																	<input type="hidden" placeholder="Tên *" class="form-control" id="name" name="Last Name" value={{name}}>
 																	<input type="hidden" placeholder="Số điện thoại *" class="form-control" id="mobile" name="Phone" value={{phone}}>
+																	<input type="hidden" class="form-control" id="payment_method" name="payment_method" value="CODPayment">
 																	<!-- Do not remove this code. -->
 
 																	<p>Xin điền địa chỉ vào dưới để ELSA có thể gửi mã ELSA PRO:</p>
@@ -433,6 +436,7 @@
 																	<input type="hidden" placeholder="Email *" class="form-control" id="email" name="email" value={{email}}>
 																	<input type="hidden" placeholder="Tên *" class="form-control" id="name" name="name" value={{name}}>
 																	<input type="hidden" placeholder="Số điện thoại *" class="form-control" id="mobile" name="phone" value={{phone}}>
+																	<input type="hidden" class="form-control" id="payment_method" name="payment_method" value="LaterPayment">
 																	<!-- Do not remove this code. -->
 
 																	<p>Xin bạn điền ngày bạn dự định thanh toán: </p>

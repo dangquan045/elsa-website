@@ -1484,8 +1484,10 @@ class Payment(View):
 		try:
 			response = requests.post(URL)
 			ACCESS_TOKEN = json.loads(response.text)["access_token"]
+			print("response", json.loads(response.text))
 			return ACCESS_TOKEN
 		except Exception as e:
+			print("failed: url.: ", URL)
 			print("post to get oauth token failed: ", e)
 			print("response", json.loads(response.text))
 			return ""
@@ -1497,6 +1499,8 @@ class Payment(View):
 			record_id = request.GET.get('record_id')
 			street = request.GET.get('Street')
 			date = request.GET.get('date')
+			payment_method = request.GET.get('payment_method')
+			print("payment_method", payment_method)
 		except Exception as e:
 			print("Payment. Get params failed: ", e)
 			logging.debug("Get params failed: ", e)
@@ -1525,9 +1529,9 @@ class Payment(View):
 			# data = {"Last_Name": "Van", "Email": "test@testing.com"}
 			response = requests.put(url, json=data, headers=headers)
 			print("put response", response.text)
-			return render(request, 'vn/pay_now.html', {"submitted_msg": "Done"})
+			return render(request, 'vn/pay_now.html', {"submitted_msg": "Done", "payment_method": payment_method})
 		except Exception as e:
-			print("Get Payment. requests .put failed. URL: " + url + " error: " + e)
+			print("Get Payment. requests.put failed. URL: " + url + " error: " + e)
 			return render(request, 'vn/pay_now.html')
 
 	def post(self, request):
@@ -1933,6 +1937,10 @@ class PayPal(View):
 
 	def post_to_rev_tracking(self, client, membership, voucher_list, customer_email, formatted_date, discount_code, amt, discount_percent):
 		list_of_discount_codes = ['APPEN01', 'APPVI01', 'APPJA01', 'EMAVI01', 'EMAEN01', 'TELVI01', 'EMAENHO', 'EMAENEM', 'EMAVIHO', 'EMAVIEM', 'EMAEND7', 'EMAVID7', 'EMAVIWE', 'EMAENWE']
+		# change to these below on 01/2019
+		# rev_tracking_sheet = client.open_by_key('1j0hSvPRHqLvdb76iyFigcCEMQGHyS_tK4GsCRoAN0Gw').get_worksheet(0)
+		# month = rev_tracking_sheet.cell(2, 5, value_render_option='FORMULA').value
+		# gross_revenue = rev_tracking_sheet.cell(2, 9, value_render_option='FORMULA').value
 		rev_tracking_sheet = client.open_by_key('1ERYM7LsO5MvswOyThNQYtVcTxUXThWXOcQU19AIblaM').get_worksheet(0)
 		month = rev_tracking_sheet.cell(2, 6, value_render_option='FORMULA').value
 		gross_revenue = rev_tracking_sheet.cell(2, 15, value_render_option='FORMULA').value
@@ -1942,6 +1950,7 @@ class PayPal(View):
 				influencer = 'Internal campaigns'
 			else:
 				influencer = discount_code
+			# row_2019 = [membership, voucher, customer_email, formatted_date, month, (discount_percent*.01), discount_code, amt, gross_revenue]
 			row = [membership, voucher, customer_email, formatted_date, "", month, "PayPal", (discount_percent*.01), "", influencer, discount_code, amt, "", "", gross_revenue]
 			print("rev tracking row: ", row)
 			rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
@@ -2408,7 +2417,6 @@ class ResetPassView(View):
 			return redirect('login')
 		return render(request, 'pages/reset-password.html', {"hash": hash})
 
-
 	def post(self, request):
 		hash = request.GET.get('h')
 		server = request.GET.get('server')
@@ -2430,21 +2438,35 @@ class ResetPassView(View):
 class Test(View):
 
 	def get(self, request):
-		country = _getIP(request)
-		if(country == 'VN'):
-			page_template = 'promo_campaigns/new_holiday_vn_template.html'
-			paypal_code = "V47VX83XVKDWN"
+		# token = Payment.get_oauth_token()
+		DIRNAME = os.path.dirname(__file__)
+		scope = ['https://spreadsheets.google.com/feeds','https://www.googleapis.com/auth/drive']
+		creds = ServiceAccountCredentials.from_json_keyfile_name(os.path.join(DIRNAME, 'client_secret.json'), scope)
+		client = gspread.authorize(creds)
+		rev_tracking_sheet = client.open_by_key('1j0hSvPRHqLvdb76iyFigcCEMQGHyS_tK4GsCRoAN0Gw').get_worksheet(0)
+		month = rev_tracking_sheet.cell(2, 5, value_render_option='FORMULA').value
+		gross_revenue = rev_tracking_sheet.cell(2, 9, value_render_option='FORMULA').value
+		now = datetime.datetime.now()
+		formatted_date = now.strftime("%Y-%m-%d %H:%M")
+		row_2019 = ["lifetime_membership", "test_voucher_code_2", "vien@elsanow.io", formatted_date, month, "20%", "IELTS9", "79.99", gross_revenue]
+		rev_tracking_sheet.insert_row(row_2019, index=2, value_input_option="USER_ENTERED")
+		# print("token: ", token)
+		return HttpResponse("Vien is awesome")
+		# country = _getIP(request)
+		# if(country == 'VN'):
+		# 	page_template = 'promo_campaigns/new_holiday_vn_template.html'
+		# 	paypal_code = "V47VX83XVKDWN"
 			# elif(country == 'JP'):
 			# 	page_template = 'promo_campaigns/new_holiday_template.html'
-		else:
-			page_template = 'promo_campaigns/new_holiday_template.html'
-		return render(request, page_template, {
-			'deal_name': "Holiday Special",
-			'discount_code': "HolidaySpecialEN",
-			'paypal_code': "",
-			# 'paypal_code': "",
-			'facebook_ids': _facebookIds()
-			})
+		# else:
+		# 	page_template = 'promo_campaigns/new_holiday_template.html'
+		# return render(request, page_template, {
+		# 	'deal_name': "Holiday Special",
+		# 	'discount_code': "HolidaySpecialEN",
+		# 	'paypal_code': "",
+		# 	# 'paypal_code': "",
+		# 	'facebook_ids': _facebookIds()
+		# 	})
 		# self.post_to_gsheet()
 		# DIRNAME = os.path.dirname(__file__)
 		# scope = ['https://spreadsheets.google.com/feeds','https://www.googleapis.com/auth/drive']
@@ -2464,7 +2486,7 @@ class Test(View):
 		# # print("tracked", rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED"))
 
 		# # print("sheet cell 2", rev_tracking_sheet.row(1))
-		return HttpResponse("vien is awesome")
+
 		# return render(request, 'promo_campaigns/special_jp_template.html')
 
 	def post_to_gsheet(self):
