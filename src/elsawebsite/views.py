@@ -1938,20 +1938,20 @@ class PayPal(View):
 	def post_to_rev_tracking(self, client, membership, voucher_list, customer_email, formatted_date, discount_code, amt, discount_percent):
 		list_of_discount_codes = ['APPEN01', 'APPVI01', 'APPJA01', 'EMAVI01', 'EMAEN01', 'TELVI01', 'EMAENHO', 'EMAENEM', 'EMAVIHO', 'EMAVIEM', 'EMAEND7', 'EMAVID7', 'EMAVIWE', 'EMAENWE']
 		# change to these below on 01/2019
-		# rev_tracking_sheet = client.open_by_key('1j0hSvPRHqLvdb76iyFigcCEMQGHyS_tK4GsCRoAN0Gw').get_worksheet(0)
-		# month = rev_tracking_sheet.cell(2, 5, value_render_option='FORMULA').value
-		# gross_revenue = rev_tracking_sheet.cell(2, 9, value_render_option='FORMULA').value
-		rev_tracking_sheet = client.open_by_key('1ERYM7LsO5MvswOyThNQYtVcTxUXThWXOcQU19AIblaM').get_worksheet(0)
-		month = rev_tracking_sheet.cell(2, 6, value_render_option='FORMULA').value
-		gross_revenue = rev_tracking_sheet.cell(2, 15, value_render_option='FORMULA').value
+		rev_tracking_sheet = client.open_by_key('1j0hSvPRHqLvdb76iyFigcCEMQGHyS_tK4GsCRoAN0Gw').get_worksheet(0)
+		month = rev_tracking_sheet.cell(2, 5, value_render_option='FORMULA').value
+		gross_revenue = rev_tracking_sheet.cell(2, 9, value_render_option='FORMULA').value
+		# rev_tracking_sheet = client.open_by_key('1ERYM7LsO5MvswOyThNQYtVcTxUXThWXOcQU19AIblaM').get_worksheet(0)
+		# month = rev_tracking_sheet.cell(2, 6, value_render_option='FORMULA').value
+		# gross_revenue = rev_tracking_sheet.cell(2, 15, value_render_option='FORMULA').value
 		# row = [membership, "testingcode", "vien@elsanow.io", "10/21/2018", month, "", "PayPal", "80%", "", "influencer", "internal campaign", amt]
 		for voucher in voucher_list:
 			if discount_code in list_of_discount_codes:
 				influencer = 'Internal campaigns'
 			else:
 				influencer = discount_code
-			# row_2019 = [membership, voucher, customer_email, formatted_date, month, (discount_percent*.01), discount_code, amt, gross_revenue]
-			row = [membership, voucher, customer_email, formatted_date, "", month, "PayPal", (discount_percent*.01), "", influencer, discount_code, amt, "", "", gross_revenue]
+			row = [membership, voucher, customer_email, formatted_date, month, (discount_percent*.01), discount_code, amt, gross_revenue]
+			# row = [membership, voucher, customer_email, formatted_date, "", month, "PayPal", (discount_percent*.01), "", influencer, discount_code, amt, "", "", gross_revenue]
 			print("rev tracking row: ", row)
 			rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 			# print(rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED"))
@@ -2028,8 +2028,7 @@ class PayPal(View):
 		try:
 			voucher_created = self.check_voucher_created(tx)
 		except Exception as e:
-			logging.debug("check if voucher created failed: ", e)
-			print("check if voucher created failed: ", e)
+			print("Voucher created failed: ", e)
 			print("Current Transaction ID", tx)
 
 		# post transaction ID to paypal url to get transaction details
