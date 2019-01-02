@@ -1920,7 +1920,7 @@ class PayPal(View):
 	def post_to_dynamodb(self, tx, discount_percent, voucher_list, customer_email, discount_code, membership):
 		table = self.get_dynamodb_table()
 		now = datetime.datetime.now()
-		formatted_date = now.strftime("%Y-%m-%d")
+		formatted_date = now.strftime("%Y-%m-%d %H:%M")
 
 		for voucher in voucher_list:
 			table.put_item(
@@ -1972,7 +1972,7 @@ class PayPal(View):
 		creds = ServiceAccountCredentials.from_json_keyfile_name(os.path.join(DIRNAME, 'client_secret.json'), scope)
 		client = gspread.authorize(creds)
 		now = datetime.datetime.now()
-		formatted_date = now.strftime("%Y-%m-%d %H:%M")
+		formatted_date = now.strftime("%Y-%m-%d")
 		try:
 			self.post_to_rev_tracking(client, membership, voucher_list, customer_email, formatted_date, discount_code, amt, discount_percent)
 		except Exception as e:

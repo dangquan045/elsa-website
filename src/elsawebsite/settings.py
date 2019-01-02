@@ -83,16 +83,16 @@ INSTALLED_APPS = [
 	# "axes",
 ]
 
-MIDDLEWARE_CLASSES = [
+# MIDDLEWARE_CLASSES = [
 	# "django.middleware.security.SecurityMiddleware",
-	"django.contrib.sessions.middleware.SessionMiddleware",
+	# "django.contrib.sessions.middleware.SessionMiddleware",
 	# "django.middleware.common.CommonMiddleware",
 	# "django.middleware.csrf.CsrfViewMiddleware",
 	# "django.contrib.auth.middleware.AuthenticationMiddleware",
 	# "django.contrib.auth.middleware.SessionAuthenticationMiddleware",
 	# "django.contrib.messages.middleware.MessageMiddleware",
 	# "django.middleware.clickjacking.XFrameOptionsMiddleware",
-]
+# ]
 MIDDLEWARE = [
    'django.contrib.sessions.middleware.SessionMiddleware',
    'django.middleware.locale.LocaleMiddleware',
@@ -185,8 +185,8 @@ USE_L10N = True
 USE_TZ = True
 
 LANGUAGES = (
-    ('en', _('English')),
-    ('vi', _('Tiếng Việt')),
+	('en', _('English')),
+	('vi', _('Tiếng Việt')),
 )
 # AXES_BEHIND_REVERSE_PROXY = True
 
@@ -200,5 +200,5 @@ STATICFILES_DIRS = [
 ]
 PROJECT_PATH = os.path.join(os.path.dirname(__file__))
 LOCALE_PATHS = [
-    PROJECT_PATH + '/locale'
+	PROJECT_PATH + '/locale'
 ]
