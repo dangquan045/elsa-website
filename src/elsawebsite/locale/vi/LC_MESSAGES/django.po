@@ -1,0 +1,597 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2018-12-31 03:34+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: templates/pages/v2/about.html:115 templates/pages/v2/about.html:502
+#: templates/pages/v2/careers.html:116 templates/pages/v2/careers.html:1163
+#: templates/pages/v2/contact.html:115 templates/pages/v2/contact.html:268
+#: templates/pages/v2/faq.html:115 templates/pages/v2/faq.html:744
+#: templates/pages/v2/index.html:115 templates/pages/v2/index.html:581
+#: templates/pages/v2/product.html:115 templates/pages/v2/product.html:520
+msgid "Home"
+msgstr "Trang chủ"
+
+#: templates/pages/v2/about.html:119 templates/pages/v2/about.html:505
+#: templates/pages/v2/careers.html:120 templates/pages/v2/careers.html:1166
+#: templates/pages/v2/contact.html:119 templates/pages/v2/contact.html:271
+#: templates/pages/v2/faq.html:119 templates/pages/v2/faq.html:747
+#: templates/pages/v2/index.html:119 templates/pages/v2/index.html:584
+#: templates/pages/v2/product.html:119 templates/pages/v2/product.html:523
+msgid "Product"
+msgstr "Sản phẩm"
+
+#: templates/pages/v2/about.html:122 templates/pages/v2/about.html:507
+#: templates/pages/v2/careers.html:123 templates/pages/v2/careers.html:1168
+#: templates/pages/v2/contact.html:122 templates/pages/v2/contact.html:273
+#: templates/pages/v2/faq.html:122 templates/pages/v2/faq.html:749
+#: templates/pages/v2/index.html:122 templates/pages/v2/index.html:586
+#: templates/pages/v2/product.html:122 templates/pages/v2/product.html:525
+msgid "FAQs"
+msgstr "Câu hỏi thường gặp"
+
+#: templates/pages/v2/about.html:128 templates/pages/v2/about.html:513
+#: templates/pages/v2/careers.html:129 templates/pages/v2/careers.html:1174
+#: templates/pages/v2/contact.html:128 templates/pages/v2/contact.html:279
+#: templates/pages/v2/faq.html:128 templates/pages/v2/faq.html:755
+#: templates/pages/v2/index.html:128 templates/pages/v2/index.html:592
+#: templates/pages/v2/product.html:128 templates/pages/v2/product.html:531
+msgid "Company"
+msgstr "Công ty"
+
+#: templates/pages/v2/about.html:133 templates/pages/v2/careers.html:134
+#: templates/pages/v2/contact.html:133 templates/pages/v2/faq.html:133
+#: templates/pages/v2/index.html:133 templates/pages/v2/product.html:133
+msgid "About us"
+msgstr "Về chúng tôi"
+
+#: templates/pages/v2/about.html:137 templates/pages/v2/careers.html:138
+#: templates/pages/v2/contact.html:137 templates/pages/v2/faq.html:137
+#: templates/pages/v2/index.html:137 templates/pages/v2/product.html:137
+msgid "Contact"
+msgstr "Liên hệ"
+
+#: templates/pages/v2/about.html:141 templates/pages/v2/about.html:514
+#: templates/pages/v2/careers.html:142 templates/pages/v2/careers.html:1175
+#: templates/pages/v2/contact.html:141 templates/pages/v2/contact.html:280
+#: templates/pages/v2/faq.html:141 templates/pages/v2/faq.html:756
+#: templates/pages/v2/index.html:141 templates/pages/v2/index.html:593
+#: templates/pages/v2/product.html:141 templates/pages/v2/product.html:532
+msgid "Careers"
+msgstr "Tuyển dụng"
+
+#: templates/pages/v2/about.html:146 templates/pages/v2/about.html:516
+#: templates/pages/v2/careers.html:147 templates/pages/v2/careers.html:1177
+#: templates/pages/v2/contact.html:146 templates/pages/v2/contact.html:282
+#: templates/pages/v2/faq.html:146 templates/pages/v2/faq.html:758
+#: templates/pages/v2/index.html:146 templates/pages/v2/index.html:595
+#: templates/pages/v2/product.html:146 templates/pages/v2/product.html:534
+msgid "Blogs"
+msgstr ""
+
+#: templates/pages/v2/about.html:155 templates/pages/v2/careers.html:156
+#: templates/pages/v2/contact.html:155 templates/pages/v2/faq.html:155
+#: templates/pages/v2/index.html:155 templates/pages/v2/product.html:155
+msgid "Languages:"
+msgstr "Ngôn ngữ"
+
+#: templates/pages/v2/about.html:190
+msgid "Who we are"
+msgstr "Về chúng tôi"
+
+#: templates/pages/v2/about.html:192 templates/pages/v2/careers.html:192
+msgid ""
+"ELSA Corp. is a rising star startup founded in San Francisco with "
+"engineering office in Lisbon. Our vision is to enable everyone to speak "
+"foreign languages with full confidence, which helps to reach a better life "
+"and career opportunities."
+msgstr ""
+"Công ty ELSA là một nhân tố tiềm năng trong cộng đồng khởi nghiệp, được "
+"thành lập tại San Francisco với văn phòng kỹ thuật tại Lisbon. Tầm nhìn của "
+"chúng tôi là giúp mọi người sử dụng ngoại ngữ với đủ sự tự tin, từ đó có "
+"được cuộc sống tốt đẹp hơn và nắm bắt nhiều cơ hội nghề nghiệp"
+
+#: templates/pages/v2/about.html:204
+msgid "Meet Our Team"
+msgstr "Đội ngũ của ELSA"
+
+#: templates/pages/v2/about.html:215
+msgid ""
+"MBA & M.Ed @ Stanford<br/> Co-founded an app outsourcing agency 8yrs "
+"experience in international ops Engagement Manager, Booz & Co"
+msgstr ""
+"MBA & M.Ed tại Stanford<br/> Đồng sáng lập công ty sản xuất phần mềm thuê "
+"ngoài 8 năm kinh nghiệm trong tổ chức quốc tế Quản lý Giao Thiệp, Booz & Co"
+
+#: templates/pages/v2/about.html:229
+msgid ""
+"PhD in Speech Processing, 15yrs experience/100+ papers.<br/> Previously a "
+"senior Speech Scientist at Telefonica research"
+msgstr ""
+"Tiến sĩ  Speech Processing, 15 năm kinh nghiệm/100+ luận án<br/> Từng là "
+"Senior Speech Scientist tại Telefonica research"
+
+#: templates/pages/v2/about.html:243
+msgid ""
+"MS Electrical Engineering @ Stanford.<br/> 30+ engineering publications. "
+"Former Google PM. YCombinator alum. Blogs about international cultures and "
+"startups."
+msgstr ""
+"MS Electrical Engineering tại  Stanford. <br/>30+ kinh nghiệm  engineering "
+"publications. Từng là Google PM. <br/>YCombinator alum. Blogs về văn hóa "
+"quốc tế và startups."
+
+#: templates/pages/v2/about.html:256
+msgid ""
+"PhD in Audio Processing<br/> Passionate about humane applications of machine "
+"learning. Book worm and devoted yoga practitioner"
+msgstr ""
+"Tiến sĩ PhD in Audio Processing<br/> Đam mê việc ứng dụng con người vào "
+"machine learning <br/>Thích đọc sách và tập yoga"
+
+#: templates/pages/v2/about.html:270
+msgid ""
+"PhD in Speech Processing / University of Coimbra. Interested in language "
+"learning and proficiency assessment. Has a mean slice serve, less mean at "
+"board games"
+msgstr ""
+"Tiến sĩ về Lập trình ngôn ngữ máy tính / Đại học Coimbra. Quan tâm đến việc "
+"học ngôn ngữ và kiểm tra chỉ số thành thạo. Khá xấu tính …, đỡ xấu tính khi "
+"chơi board games"
+
+#: templates/pages/v2/about.html:282
+msgid ""
+"Applied Statistics / University of Lisbon<br/> Co-Created the Frappe "
+"Recommendation engine used by Mozilla<br/> Can hold his breath for almost 2 "
+"minutes"
+msgstr ""
+"Applied Statistics / University of Lisbon<br/> Đồng sáng tạo công cụ the "
+"Frappe Recommendation được dùng bởi Mozilla<br/> Khả năng nhịn thở trong 2 "
+"phút"
+
+#: templates/pages/v2/about.html:294
+msgid ""
+"MSc in Software Engineering from the Technical University of Vienna.<br/> "
+"15yrs of experience in IT.<br/> Published a book on Python in 2002."
+msgstr ""
+"Thạc sĩ Kỹ sư phần mềm của Đại học Kỹ thuật Vienna.<br/> 15 năm kinh nghiệm "
+"trong lĩnh vực CNTT. Xuất bản một cuốn sách về Python năm 2002"
+
+#: templates/pages/v2/about.html:307
+msgid ""
+"BE Information Technology at Cochin University. 7+yrs experience in "
+"developing android apps. Love helping people | executive member of a charity "
+"organization"
+msgstr ""
+"BE Information Technology tại Cochin University 7 năm kinh nghiệm phát triển "
+"phần mềm Android Thích giúp đỡ người khác, là thành viên của tổ chức từ thiện"
+
+#: templates/pages/v2/about.html:319
+msgid ""
+"MSc Comp Sci @ Birkbeck, University of London. Software developer passionate "
+"about AI. Professional expat. Lived in 6 cities, 4 countries in 7 years"
+msgstr ""
+"MSc Comp Sci tại Birkbeck, University of London Nhà phát triển phần mềm "
+"chuyên về AI Từng sống ở 6 thành phố, 4 quốc gia trong vòng 7 năm"
+
+#: templates/pages/v2/about.html:333
+msgid ""
+"BE Computer Science @ Cochin University<br/> Passionate Android Developer "
+"with 5+yrs experience . Music Lover | Technology explorer"
+msgstr ""
+
+#: templates/pages/v2/about.html:345
+msgid ""
+"World-leading speech recognition expert<br/> PhD Speech Recognition "
+"(Cambridge)<br/> Prof @ Johns Hopkins University<br/> Creator of KALDI"
+msgstr ""
+"Chuyên gia Speech recognition hàng đầu thế giới<br/> Tiến sĩ Speech "
+"Recognition (Cambridge)<br/> Giáo sư tại Johns Hopkins University<br/> Sáng "
+"tạo ra KALDI"
+
+#: templates/pages/v2/about.html:359
+msgid ""
+"World-class accent reduction coach<br/> 35+ yrs training executives and "
+"Hollywood stars. Founder of International Dialects of English Archive"
+msgstr ""
+"Huấn luyện viên tầm cỡ về accent reduction<br/> 35+ năm kinh nghiệm giảng "
+"day, kể cả cho ngôi sao Hollywood Nhà sáng lập của International Dialects of "
+"English Archive"
+
+#: templates/pages/v2/about.html:372
+msgid "Our Culture"
+msgstr "Văn hoá của chúng tôi"
+
+#: templates/pages/v2/about.html:373
+msgid ""
+"Culture is notoriously difficult to define. But the collection of our "
+"values, people, actions, words, and even code and products add up to "
+"something greater than simply the sum of each part. It spills over and "
+"invigorates us."
+msgstr ""
+"Văn hoá làm việc vốn dĩ rất khó định nghĩa. Nhưng chính những giá trị, con "
+"người, hành vi, lời nói, và thậm chí các mã lập trình hay sản phẩm, góp phần "
+"tạo nên một tổng thể hài hoà, tốt hơn tất thảy các phần riêng lẻ. Giao điểm "
+"ấy, chảy tràn và tiếp thêm nguồn lực cho mỗi người trong chúng tôi."
+
+#: templates/pages/v2/about.html:494 templates/pages/v2/careers.html:1155
+#: templates/pages/v2/contact.html:260 templates/pages/v2/faq.html:736
+#: templates/pages/v2/index.html:573 templates/pages/v2/product.html:512
+msgid "Working Hours (GMT+7): 09:00 AM - 18:00 PM (Monday - Friday)"
+msgstr ""
+
+#: templates/pages/v2/about.html:495 templates/pages/v2/careers.html:1156
+#: templates/pages/v2/contact.html:261 templates/pages/v2/faq.html:737
+#: templates/pages/v2/index.html:574 templates/pages/v2/product.html:513
+msgid "Office in Vietnam:"
+msgstr "Văn phòng tại Việt Nam"
+
+#: templates/pages/v2/about.html:496 templates/pages/v2/careers.html:1157
+#: templates/pages/v2/contact.html:262 templates/pages/v2/faq.html:738
+#: templates/pages/v2/index.html:575 templates/pages/v2/product.html:514
+msgid "ELSA Co.Ltd, 453/123 Le Van Sy, Ward 12, District 3, HCMC"
+msgstr "453/123 Lê Văn Sỹ, Phường 12, Quận 3, TP.HCM"
+
+#: templates/pages/v2/about.html:506 templates/pages/v2/careers.html:1167
+#: templates/pages/v2/contact.html:272 templates/pages/v2/faq.html:748
+#: templates/pages/v2/index.html:585 templates/pages/v2/product.html:524
+msgid "Pro Memberships"
+msgstr "Gói tài khoản PRO"
+
+#: templates/pages/v2/about.html:508 templates/pages/v2/careers.html:1169
+#: templates/pages/v2/contact.html:274 templates/pages/v2/faq.html:750
+#: templates/pages/v2/index.html:587 templates/pages/v2/product.html:526
+msgid "Terms"
+msgstr "Điều khoản"
+
+#: templates/pages/v2/about.html:515 templates/pages/v2/careers.html:1176
+#: templates/pages/v2/contact.html:187 templates/pages/v2/contact.html:281
+#: templates/pages/v2/faq.html:757 templates/pages/v2/index.html:594
+#: templates/pages/v2/product.html:533
+msgid "Contact us"
+msgstr "Liên hệ"
+
+#: templates/pages/v2/about.html:517 templates/pages/v2/careers.html:1178
+#: templates/pages/v2/contact.html:283 templates/pages/v2/faq.html:759
+#: templates/pages/v2/index.html:596 templates/pages/v2/product.html:535
+msgid "Privacy"
+msgstr "Bảo mật"
+
+#: templates/pages/v2/about.html:521 templates/pages/v2/careers.html:1182
+#: templates/pages/v2/contact.html:287 templates/pages/v2/faq.html:763
+#: templates/pages/v2/index.html:600 templates/pages/v2/product.html:539
+msgid "Newsletter"
+msgstr "Thư điện tử"
+
+#: templates/pages/v2/about.html:523 templates/pages/v2/careers.html:1184
+#: templates/pages/v2/contact.html:289 templates/pages/v2/faq.html:765
+#: templates/pages/v2/index.html:602 templates/pages/v2/product.html:541
+msgid ""
+"Please enter your email if want to receive updates on our progress. We won't "
+"spam you, ever."
+msgstr ""
+"Vui lòng nhập email của bạn nếu bạn muốn nhận thông tin cập nhật về lộ trình "
+"của chúng tôi. Chắc chắn bạn sẽ không bị làm phiền, không bao giờ"
+
+#: templates/pages/v2/about.html:527 templates/pages/v2/careers.html:1188
+#: templates/pages/v2/contact.html:293 templates/pages/v2/faq.html:769
+#: templates/pages/v2/index.html:606 templates/pages/v2/product.html:545
+msgid "Your Email"
+msgstr ""
+
+#: templates/pages/v2/careers.html:190
+msgid "Join the Elsa team"
+msgstr "Gia nhập đội ngũ ELSA"
+
+#: templates/pages/v2/careers.html:207
+msgid "Open Positions"
+msgstr ""
+
+#: templates/pages/v2/careers.html:209 templates/pages/v2/index.html:192
+#: templates/pages/v2/product.html:190
+msgid ""
+"Speak English in short fun dialogues. Get instant feedback from proprietary "
+"artificial intelligence technology."
+msgstr ""
+"Nói tiếng Anh thông qua những mẩu hội thoại đơn giản thú vị.Nhận phản hồi "
+"tức thì nhờ công nghệ Trí Tuệ Nhân Tạo độc quyền"
+
+#: templates/pages/v2/careers.html:218
+msgid "JOB TITLE"
+msgstr ""
+
+#: templates/pages/v2/careers.html:219
+msgid "DEPARTMENT"
+msgstr ""
+
+#: templates/pages/v2/careers.html:220
+msgid "LOCATION"
+msgstr ""
+
+#: templates/pages/v2/contact.html:195
+msgid "Hotline:"
+msgstr ""
+
+#: templates/pages/v2/contact.html:215
+msgid "Your Full Name"
+msgstr "Họ tên"
+
+#: templates/pages/v2/contact.html:219
+msgid "Your Phone Number"
+msgstr "Số điện thoại"
+
+#: templates/pages/v2/contact.html:223
+msgid "Your email"
+msgstr "Email"
+
+#: templates/pages/v2/contact.html:227
+msgid "Message"
+msgstr "Lời nhắn"
+
+#: templates/pages/v2/contact.html:235
+msgid "I am a teacher or manager of a shool"
+msgstr "Tôi là giáo viên hoặc quản lý trường học"
+
+#: templates/pages/v2/faq.html:187
+msgid "What can we help you with?"
+msgstr ""
+
+#: templates/pages/v2/index.html:188 templates/pages/v2/product.html:187
+msgid "World's Best English<br/>Pronunciation App"
+msgstr "Ứng dụng học phát âm tiếng Anh<br/> tốt nhất thế giới"
+
+#: templates/pages/v2/index.html:198 templates/pages/v2/index.html:244
+msgid "Downloads app"
+msgstr "Tải ngay"
+
+#: templates/pages/v2/index.html:207
+msgid ""
+"We help people to improve your English pronunciation instantly with ELSA!"
+msgstr "Giúp mọi người cải thiện phát âm tiếng Anh ngay tức thì với ELSA"
+
+#: templates/pages/v2/index.html:218
+msgid "downloads app"
+msgstr "lượt tải"
+
+#: templates/pages/v2/index.html:227
+msgid "lessons covered"
+msgstr "bài học"
+
+#: templates/pages/v2/index.html:237
+msgid "ratings from 23k users"
+msgstr "xếp hạng bởi 23k người dùng"
+
+#: templates/pages/v2/index.html:259 templates/pages/v2/product.html:318
+msgid "Your Personal Virtual<br/> Pronunciation Coach"
+msgstr "Trợ lý cá nhân<br/> dạy phát âm chuyên biệt"
+
+#: templates/pages/v2/index.html:262
+msgid ""
+"Learn to speak English clearly, fluently, and confidently like your own "
+"mother tongue."
+msgstr ""
+"Học cách nói tiếng Anh rõ ràng, mạch lạc và tự tin như chính ngôn ngữ mẹ đẻ "
+"của mình"
+
+#: templates/pages/v2/index.html:273 templates/pages/v2/product.html:333
+msgid "Artificial Intelligence<br/>technology."
+msgstr "Công nghệ <br/>Trí Tuệ Nhân Tạo"
+
+#: templates/pages/v2/index.html:279 templates/pages/v2/product.html:337
+msgid ""
+"State-of-the-art speech recognition technology, ranked among Top 5 Best "
+"Artificial Intelligence Apps."
+msgstr ""
+"Tính năng nhận diện giọng nói bậc nhất, được đánh giá Top 5 Ứng dụng Trí Tuệ "
+"Nhân Tạo trên thế giới"
+
+#: templates/pages/v2/index.html:290 templates/pages/v2/product.html:349
+msgid "Over 3,656,000 users in<br/> 101 countries"
+msgstr "Hơn 3,656,000 người dùng tại<br/> 101 quốc gia"
+
+#: templates/pages/v2/index.html:294 templates/pages/v2/product.html:354
+msgid ""
+"Enabling 1.5 billion global English learners to increase language fluency."
+msgstr ""
+"Giúp 1.5 tỉ người học tiếng Anh toàn cầu sử dụng ngôn ngữ thành thạo hơn"
+
+#: templates/pages/v2/index.html:314 templates/pages/v2/product.html:206
+msgid "pronounced <br/> more clearly"
+msgstr "phát âm <br/> rõ hơn"
+
+#: templates/pages/v2/index.html:323 templates/pages/v2/product.html:215
+msgid "Instant and precise feedbacks on every sound you make"
+msgstr "Phản hồi tức thì và chính xác từng âm tiết"
+
+#: templates/pages/v2/index.html:331 templates/pages/v2/product.html:223
+msgid " Free interactive pronunciation dictionary"
+msgstr "Từ điển phát âm tương tác miễn phí"
+
+#: templates/pages/v2/index.html:346 templates/pages/v2/product.html:238
+msgid "speak <br/> more easily"
+msgstr "nói chuyện <br/> dễ hơn"
+
+#: templates/pages/v2/index.html:355 templates/pages/v2/product.html:247
+msgid "1200+ fun lessons"
+msgstr "1200+ bài học thú vị"
+
+#: templates/pages/v2/index.html:362 templates/pages/v2/product.html:254
+msgid "Learn common idioms in English"
+msgstr "Học thêm nhiều thành ngữ, cách dùng từ phổ biến trong tiếng Anh"
+
+#: templates/pages/v2/index.html:375 templates/pages/v2/product.html:267
+msgid "more <br/> confident"
+msgstr "<br/> tự tin hơn"
+
+#: templates/pages/v2/index.html:384 templates/pages/v2/product.html:276
+msgid "See instant improvement with 10 minute practice daily"
+msgstr "Cải thiện rõ rệt chỉ với 10 phút mỗi ngày"
+
+#: templates/pages/v2/index.html:391 templates/pages/v2/product.html:283
+msgid "Gain confidence to grab opportunities in life and career"
+msgstr "Thêm tự tin để nắm bắt mọi cơ hội công việc và cuộc sống"
+
+#: templates/pages/v2/index.html:409
+msgid "New Feature"
+msgstr "Tính năng mới"
+
+#: templates/pages/v2/index.html:412
+msgid "For Schools and Companies"
+msgstr "Dành cho Trường Học và Công Ty"
+
+#: templates/pages/v2/index.html:414
+msgid ""
+"Give your employees or your students the fluency to succeed. ELSA is now "
+"available for your businesses and schools. Your employees or students can "
+"learn anytime, anywhere. Track their learning progress in real-time from "
+"your organization’s dashboard."
+msgstr ""
+"Hãy giúp nhân viên hoặc học sinh của mình cải thiện chỉ số thành thạo tiếng "
+"Anh để thăng tiến.ELSA đã có tính năng hỗ trợ cho công ty và trường học của "
+"bạn, giúp nhân viên hoặc học sinh có thể học bất cứ lúc nào, bất cứ đâu. Bạn "
+"có thể theo dõi lộ trình học của từng nhân viên, học sinh thông qua Bảng "
+"Điều Khiển."
+
+#: templates/pages/v2/index.html:419
+msgid "Contact Us"
+msgstr "Liên hệ ngay"
+
+#: templates/pages/v2/index.html:435 templates/pages/v2/product.html:428
+msgid "What our users are saying"
+msgstr "Người dùng nói gì về ELSA?"
+
+#: templates/pages/v2/index.html:448 templates/pages/v2/product.html:441
+msgid "Amazing technology"
+msgstr "Công nghệ tuyệt vời"
+
+#: templates/pages/v2/index.html:450 templates/pages/v2/product.html:443
+msgid ""
+"Amazing technology recognizes your voice and compares that with the correct "
+"way to pronounce anything. This promises to revolutionize the way languages "
+"are taught."
+msgstr ""
+"Công nghệ nhận diện giọng nói người dùng và so sánh trực tiếp với giọng bản "
+"xứ. Đây sẽ là một bước tiến lớn so với cách học tiếng Anh truyền thống"
+
+#: templates/pages/v2/index.html:454 templates/pages/v2/product.html:447
+msgid "Vinh Pham"
+msgstr ""
+
+#: templates/pages/v2/index.html:455 templates/pages/v2/product.html:448
+msgid "Google Play Store"
+msgstr ""
+
+#: templates/pages/v2/index.html:466 templates/pages/v2/product.html:459
+msgid "Lovely, trendy and perfect partner."
+msgstr "Bạn đồng hành dễ thương, thời thượng và hoàn hảo"
+
+#: templates/pages/v2/index.html:470 templates/pages/v2/product.html:463
+msgid ""
+"This is the first time I use a mobile app that could help me practice "
+"English easily and effectively. Thank you, Elsa!"
+msgstr ""
+"Đây là lần đầu tiên tôi tin rằng một ứng dụng có thể giúp tôi cải thiện "
+"tiếng Anh một cách dễ dàng và hiệu quả như vậy. Cám ơn ELSA"
+
+#: templates/pages/v2/index.html:473 templates/pages/v2/product.html:466
+msgid "Bao Thinh"
+msgstr ""
+
+#: templates/pages/v2/index.html:474 templates/pages/v2/product.html:467
+msgid "Digital Media Specialist"
+msgstr ""
+
+#: templates/pages/v2/index.html:482 templates/pages/v2/product.html:475
+msgid "I love it!"
+msgstr ""
+
+#: templates/pages/v2/index.html:484 templates/pages/v2/product.html:477
+msgid ""
+"Elsa is truly a great app. My speaking skill improve day by day after "
+"practicing with Elsa!"
+msgstr ""
+"Nó thật sự rất tốt. Khả năng nói tiếng Anh của tôi dần được hoàn thiện mỗi "
+"ngày khi dùng ELSA"
+
+#: templates/pages/v2/index.html:487 templates/pages/v2/product.html:480
+msgid "Mai Nguyen"
+msgstr ""
+
+#: templates/pages/v2/index.html:488 templates/pages/v2/product.html:481
+msgid "Brand Manager, P&G"
+msgstr ""
+
+#: templates/pages/v2/product.html:300
+msgid "Learning English has never been<br/> this interesting."
+msgstr "Học tiếng Anh chưa bao giờ<br/> thú vị đến thế."
+
+#: templates/pages/v2/product.html:306
+msgid "Register now"
+msgstr "Đăng ký ngay"
+
+#: templates/pages/v2/product.html:321
+#, fuzzy
+#| msgid ""
+#| "Learn to speak English clearly, fluently, and confidently like your own "
+#| "mother tongue."
+msgid ""
+"Learn to English clearly, fluently, and confidently like your own mother "
+"tongue."
+msgstr ""
+"Học cách nói tiếng Anh rõ ràng, mạch lạc và tự tin như chính ngôn ngữ mẹ đẻ "
+"của mình"
+
+#: templates/pages/v2/product.html:377
+msgid "Neutral American English Pronunciation"
+msgstr "Phát âm chuẩn giọng Mỹ"
+
+#: templates/pages/v2/product.html:381
+msgid ""
+"ELSA is the world's best pronunciation coach that helps you speak English in "
+"a neutral and global American accent, using advanced speech recognition "
+"technology."
+msgstr ""
+"ELSA là huấn luyện viên phát âm tốt nhất thế giới giúp bạn nói tiếng Anh "
+"theo giọng chuẩn Mỹ toàn cầu, nhờ công nghệ nhận dạng giọng nói độc quyền và "
+"tiên tiến."
+
+#: templates/pages/v2/product.html:396
+msgid "Free Assessment Test"
+msgstr "Kiểm tra đầu vào miễn phí"
+
+#: templates/pages/v2/product.html:398
+msgid ""
+"The most accurate and useful test you can take to discover your English "
+"speaking proficiency level. Elsa identifies your top pronunciation "
+"challenges, like 'schwa' and 'dipthong'."
+msgstr ""
+"Bài kiểm tra hữu ích và chính xác nhất giúp bạn khám phá độ thành thạo trong "
+"giao tiếp tiếng Anh của mình. ELSA phân tích được các khó khăn lớn nhất "
+"trong phát âm của bạn, ví dụ như các âm 'shwa' hay 'dipthong'"
+
+#: templates/pages/v2/product.html:414
+msgid "22 Most Practical Topics and 800+ Fun Lessons"
+msgstr "22 Chủ Đề thiết thực nhất và 1200+ Bài Học thú vị"
+
+#: templates/pages/v2/product.html:416
+msgid ""
+"ELSA teaches you how to pronounce common idioms, expressions, daily "
+"conversation in English, and even cheesy pick up lines."
+msgstr ""
+"ELSA chỉ cho bạn cách phát âm các thành ngữ, các câu, mẩu hội thoại phổ biến "
+"trong tiếng Anh. Hay cả những câu 'cưa cẩm' sến sẩm."

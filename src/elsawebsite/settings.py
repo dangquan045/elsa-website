@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/1.9/ref/settings/
 """
 import os
 from .email_conf import *
+from django.utils.translation import ugettext_lazy as _
 
 
 # Send Email Config
@@ -92,7 +93,11 @@ MIDDLEWARE_CLASSES = [
 	# "django.contrib.messages.middleware.MessageMiddleware",
 	# "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
-
+MIDDLEWARE = [
+   'django.contrib.sessions.middleware.SessionMiddleware',
+   'django.middleware.locale.LocaleMiddleware',
+   'django.middleware.common.CommonMiddleware',
+]
 ROOT_URLCONF = "elsawebsite.urls"
 
 TEMPLATE_PATH_DEFAULT = os.path.join(os.path.abspath(os.path.dirname(__file__)),
@@ -109,6 +114,7 @@ TEMPLATES = [
 			"context_processors": [
 				"django.template.context_processors.debug",
 				"django.template.context_processors.request",
+				"django.template.context_processors.i18n",
 				# "django.contrib.auth.context_processors.auth",
 				# "django.contrib.messages.context_processors.messages",
 			],
@@ -172,12 +178,16 @@ LANGUAGE_CODE = "en-us"
 
 TIME_ZONE = "UTC"
 
-USE_I18N = False
+USE_I18N = True
 
-USE_L10N = False
+USE_L10N = True
 
-USE_TZ = False
+USE_TZ = True
 
+LANGUAGES = (
+    ('en', _('English')),
+    ('vi', _('Tiếng Việt')),
+)
 # AXES_BEHIND_REVERSE_PROXY = True
 
 
@@ -187,4 +197,8 @@ USE_TZ = False
 STATIC_URL = "/static/" if DEBUG else "/"
 STATICFILES_DIRS = [
 	os.path.join(BASE_DIR, "static"),
+]
+PROJECT_PATH = os.path.join(os.path.dirname(__file__))
+LOCALE_PATHS = [
+    PROJECT_PATH + '/locale'
 ]

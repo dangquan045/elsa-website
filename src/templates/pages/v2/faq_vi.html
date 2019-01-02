@@ -1,0 +1,759 @@
+{% load static %}
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description"
+          content="ELSA is the world's best way to improve your English speaking skills. Pronounce English like an American through real-world conversations on ELSA.">
+    <meta name="keywords"
+          content="Learn English, improve pronunciation, ELSA speak, mobile, speak English, pronunciation, accent reduction, Elsa">
+    <meta name="author" content="ELSA Corporation">
+    <meta property="og:image" content="assets/img/backgrounds/facebook_banner-01.png">
+    <meta name="google-site-verification" content="j2PnwBs_EA6cE0-wHWFHQv172AGGFNgE-gA4Z60812U"/>
+    <meta name="google-site-verification" content="CV5TWcJpnpC1jod1KPy0Zcoh-Ew18Btf_vkw7GJrFjM"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+
+    <title>ELSA - Faqs</title>
+    <!-- Google Tag Manager -->
+    <script>(function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({
+            'gtm.start':
+                new Date().getTime(), event: 'gtm.js'
+        });
+        var f = d.getElementsByTagName(s)[0],
+            j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
+        j.async = true;
+        j.src =
+            'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-5F2V9JL');</script>
+    <!-- End Google Tag Manager -->
+    <!-- build:css ./assets/styles/style.css -->
+
+    <!-- bower:css -->
+    <!-- endbower -->
+
+    <link href="{% static "assets/v2/assets/styles/bootstrap.css" %}" rel="stylesheet">
+    <link href="{% static "assets/v2/assets/styles/style.css" %}" rel="stylesheet">
+    <!-- endbuild -->
+    <!-- Google Analytics -->
+    <script>
+        (function (i, s, o, g, r, a, m) {
+            i['GoogleAnalyticsObject'] = r;
+            i[r] = i[r] || function () {
+                (i[r].q = i[r].q || []).push(arguments)
+            }, i[r].l = 1 * new Date();
+            a = s.createElement(o),
+                m = s.getElementsByTagName(o)[0];
+            a.async = 1;
+            a.src = g;
+            m.parentNode.insertBefore(a, m)
+        })(window, document, 'script', '//www.google-analytics.com/analytics.js', 'ga');
+
+        ga('create', 'UA-64202623-2', 'auto');
+        ga('send', 'pageview');
+    </script>
+    <!-- End Google Analytics -->
+
+    <script>
+        /**
+         * Function that tracks a click on an outbound link in Analytics
+         * This function takes a valid URL string as an argument, and uses that URL string
+         * as the event label. Setting the transport method to 'beacon' lets the hit be sent
+         * using 'navigator.sendBeacon' in browser that support it.
+         */
+        var trackOutboundLink = function (url) {
+            ga('send', 'event', 'outbound', 'click', url, {
+                'transport': 'beacon',
+                'hitCallback': function () {
+                    document.location = url;
+                }
+            });
+        }
+    </script>
+
+    <!-- Favicon and touch icons -->
+    <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon.ico" %}">
+    <link rel="apple-touch-icon" sizes="57x57" href="{% static "assets/ico.ico/apple-icon-57x57.png" %}">
+    <link rel="apple-touch-icon" sizes="60x60" href="{% static "assets/ico.ico/apple-icon-60x60.png" %}">
+    <link rel="apple-touch-icon" sizes="72x72" href="{% static "assets/ico.ico/apple-icon-72x72.png" %}">
+    <link rel="apple-touch-icon" sizes="76x76" href="{% static "assets/ico.ico/apple-icon-76x76.png" %}">
+    <link rel="apple-touch-icon" sizes="114x114" href="{% static "assets/ico.ico/apple-icon-114x114.png" %}">
+    <link rel="apple-touch-icon" sizes="120x120" href="{% static "assets/ico.ico/apple-icon-120x120.png" %}">
+    <link rel="apple-touch-icon" sizes="144x144" href="{% static "assets/ico.ico/apple-icon-144x144.png" %}">
+    <link rel="apple-touch-icon" sizes="152x152" href="{% static "assets/ico.ico/apple-icon-152x152.png" %}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{% static "assets/ico.ico/apple-icon-180x180.png" %}">
+    <link rel="icon" type="image/png" sizes="192x192" href="{% static "assets/ico.ico/android-icon-192x192.png" %}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
+    <link rel="icon" type="image/png" sizes="96x96" href="{% static "assets/ico.ico/favicon-96x96.png" %}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{% static "assets/ico.ico/favicon-16x16.png" %}">
+    <link rel="manifest" href="{% static "assets/ico.ico/manifest.json" %}">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="{% static "assets/ico.ico/ms-icon-144x144.png" %}">
+    <meta name="theme-color" content="#ffffff">
+</head>
+
+<body class="">
+<nav class="elsa-navbar navbar navbar-expand-md navbar-light bg-white">
+    <div class="container-fluid">
+        <a class="navbar-brand mr-4" href="/home">
+            <img src="{% static "assets/v2/assets/images/logo.svg" %}" height="41" alt="">
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-toggle="collapse"
+                data-target="#navbarSupportedContent"
+                aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav mr-auto">
+                <li class="nav-item ">
+                    <a class="nav-link" href="/home">{% trans 'Home' %}
+                        <span class="sr-only">(current)</span></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/products">{% trans 'Product' %}</a>
+                </li>
+                <li class="nav-item active">
+                    <a class="nav-link" href="/faqs">{% trans 'FAQs' %}</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link" href="#" id="navbarCompanyDropdown" role="button" data-toggle="dropdown"
+                       aria-haspopup="true"
+                       aria-expanded="false">
+                        {% trans 'Company' %}
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="navbarCompanyDropdown">
+                        <a class="dropdown-item d-flex align-items-center" href="/about">
+                            <i class="elsa-icon icon-info mr-3"></i>
+                            {% trans 'About us' %}
+                        </a>
+                        <a class="dropdown-item d-flex align-items-center" href="/contact">
+                            <i class="elsa-icon icon-phone mr-3"></i>
+                            {% trans 'Contact' %}
+                        </a>
+                        <a class="dropdown-item d-flex align-items-center" href="/careers">
+                            <i class="elsa-icon icon-job mr-3"></i>
+                            {% trans 'Careers' %}
+                        </a>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="https://blog.elsaspeak.com/" target="_blank">{% trans 'Blogs' %}</a>
+                </li>
+            </ul>
+           <div id="download-box" class="d-md-flex align-items-center ml-auto">
+                <form id="languageForm" action="{% url 'set_language' %}" method="post">
+                    {% csrf_token %}
+                    <input name="next" type="hidden" value="{{ redirect_to }}" />
+                    <input id="lang" name="language" type="hidden" value="en" />
+                </form>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarLanguage" role="button"
+                           data-toggle="dropdown"
+                           aria-haspopup="true" aria-expanded="false">
+                            {% trans 'Languages:' %}
+                            {% get_current_language as LANGUAGE_CODE %}
+                            <span class="text-body font-weight-bold">
+
+                                {% if LANGUAGE_CODE == 'vi' %}
+                                    VI
+                                    {% else %}
+                                    EN
+                                {% endif %}
+                            </span>
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="navbarLanguage">
+                            <a class="dropdown-item" href="javascript:;" onclick="changeLanguage('vi')">Tiếng việt</a>
+                            <a class="dropdown-item" href="javascript:;" onclick="changeLanguage('en')">English</a>
+                        </div>
+                    </li>
+                </ul>
+
+                <ul class="navbar-nav elsa-navbar--app flex-row justify-content-center">
+                    <li class="nav-item mr-3 mr-md-2 mr-lg-3">
+                        <a class="nav-link py-2 px-md-0"
+                           href="https://itunes.apple.com/us/app/elsa-speak/id1083804886">
+                            <img src="{% static "assets/v2/assets/images/app-store.svg" %}" alt="" height="44">
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link py-2 px-md-0"
+                           href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa">
+                            <img src="{% static "assets/v2/assets/images/play-store.svg" %}" alt="" height="44">
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</nav>
+<section class="elsa-section elsa-section--faq">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="header">
+                    <h2 class="elsa-section__title">CÂU HỎI THƯỜNG GẶP</h2>
+                </div>
+                <div class="elsa-faq-content">
+                    <div class="elsa-categories">
+                        <h3>Danh mục</h3>
+                        <div class="category">
+                            <h4>Hỗ trợ thanh toán</h4>
+                            <ul class="else-list-question">
+                                <li class="active" data-id="payment-support-1"><a href="javascript:void(0)">App này có phải miễn phí không?</a></li>
+                                <li data-id="payment-support-2"><a href="javascript:void(0)">Làm sao đăng ký thẻ thành viên</a></li>
+                                <li data-id="payment-support-3"><a href="javascript:void(0)">Sau khi tôi đăng ký thành viên, tôi có quyền truy cập bài học trong thời gian bao lâu?</a></li>
+                                <li data-id="payment-support-4"><a href="javascript:void(0)">Tôi đã đăng ký membership trực tiếp qua Google/iTune nhưng chưa hết hạn, giờ tôi lại mua thêm mã code thông qua chương trình khuyến mãi. Tôi nên làm sao?</a></li>
+                                <li data-id="payment-support-5"><a href="javascript:void(0)"> How to redeem activation
+                                    code?</a></li>
+                                <li data-id="payment-support-6"><a href="javascript:void(0)">Tôi có thể kích hoạt hơn 1 code trong một lần không?</a></li>
+                            </ul>
+                        </div>
+                        <div class="category">
+                            <h4> Hỗ trợ kĩ thuật/ứng dụng</h4>
+                            <ul class="else-list-question">
+                                <li data-id="app-support-1"><a href="javascript:void(0)">Cách tải ELSA trên Google Play/iTune?</a></li>
+                                <li data-id="app-support-2"><a href="javascript:void(0)">Cách cài đặt ELSA trên thiết bị di động</a></li>
+                                <li data-id="app-support-3"><a href="javascript:void(0)">Khi nào ELSA cập nhật bài học mới?</a></li>
+                                <li data-id="app-support-4"><a href="javascript:void(0)">Làm thế nào để cập nhật ELSA Speak khi có phiên bản mới?</a></li>
+                                <li data-id="app-support-5"><a href="javascript:void(0)">ELSA có sử dụng được trên PC/Laptop không?</a>
+                                </li>
+                                <li data-id="app-support-6"><a href="javascript:void(0)">Tôi có thể học ELSA khi thiết bị không kết nối internet được không?</a></li>
+                                <li data-id="app-support-7"><a href="javascript:void(0)">Điều kiện như thế nào là lý tưởng để học ELSA?</a>
+                                </li>
+                                <li data-id="app-support-8"><a href="javascript:void(0)">Tôi đã mua mã kích hoạt nhưng vô tình xóa ELSA ra khỏi máy. Liệu có tải lại và dùng tiếp không? Nếu tôi đổi máy mới thì có sử dụng ELSA tiếp được không?</a></li>
+                                <li data-id="app-support-9"><a href="javascript:void(0)">Tôi là người học Tiếng Anh khá, liệu ELSA có phù hợp với tôi?</a></li>
+                                <li data-id="app-support-10"><a href="javascript:void(0)">Tôi có thể liên lạc với công ty bằng cách nào?</a></li>
+                                <li data-id="app-support-11"><a href="javascript:void(0)"> Tôi có thể cập nhật những thông tin mới nhất của ELSA qua kênh nào?</a></li>
+                                <li data-id="app-support-12"><a href="javascript:void(0)">Tại sao tôi vừa đăng xuất => đăng nhập lại thì đã trở thánh tài khoản Free?</a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="category">
+                            <h4>KHÁC (Email đến  <a href="mailto:support@elsanow.io">support@elsanow.io</a>)</h4>
+                            <ul>
+                                <li data-id="other-support-1"><a href="javascript:void(0)">Về tất cả các vấn đề/ lỗi liên quan đến sản phẩm</a></li>
+                                <li data-id="other-support-2"><a href="javascript:void(0)">Về tất cả vấn đề/lỗi liên quan đến việc nâng cấp ELSA/Tài khoản Pro</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="elsa-answer">
+                        <div id="payment-support-1">
+                            <h4>App này có phải miễn phí không?</h4>
+                            <article>
+                                <p>
+                                   Đúng. Miễn phí tải ELSA và thử sử dụng với những bài học mẫu. Từ đó, bạn có thể hiểu rõ phương pháp học của ELSA. Tuy nhiên, toàn bộ khóa học có tính phí. Hãy xem biểu phí trong mục: Profile => Get ELSA Pro => Xem tai đây.</p>
+                            </article>
+                        </div>
+                        <div id="payment-support-2">
+                            <h4>Làm sao đăng ký thẻ thành viên</h4>
+                            <article>
+                                <h5>CÁCH THỨC THANH TOÁN:</h5>
+
+                                <ul>
+                                    <li><b>THANH TOÁN TRỰC TIẾP QUA APP: (Chỉ khi có thẻ tín dụng)</b></li>
+                                </ul>
+                                <ul>
+                                    <li style="list-style-type: none;">
+                                        <ul>
+                                            <li><p>iPhone/iPad: Hồ sơ (Profile) =&gt; Mua ELSA Pro (Get ELSA PRO)  =&gt;
+                                                Chọn gói thanh toán và tiến hành thanh toán</p>
+                                            </li>
+                                            <li><p>Android (Samsung, Oppo, Huawei, Sony, Vivo, v.v): Hồ sơ (Profile)=&gt;
+                                                Mua ELSA Pro (Get ELSA Pro) =&gt; Chọn gói thanh toán và tiến hành thanh
+                                                toán</p>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                                <i><p>=&gt; Bạn đang cầm điện thoại? Mở ELSA để thanh toán ngay tại </p></i><a
+                                    href="https://nbp2.app.link/gYuaBVttOF"><i><p
+                            >ĐÂY</p></i></a><i><p> hoặc quét mã QR phía dưới</p></i>
+                                <ul>
+                                    <li><b>THANH TOÁN BẰNG CHUYỂN KHOẢN NGÂN HÀNG</b></li>
+                                </ul>
+                                <h6>CHUYỂN ĐẾN</h6>
+
+                                <h6>NGÂN HÀNG ACB</h6>
+                                <ul>
+                                    <li><p>Số tài khoản:  201768469</p>
+                                    </li>
+                                    <li><p>Ngân hàng: ACB</p>
+                                    </li>
+                                    <li><p>Chi nhánh: HCM hoặc sở giao dịch HCM</p>
+                                    </li>
+                                    <li><p>Người nhận: Công ty TNHH ELSA</p>
+                                    </li>
+                                </ul>
+                                <h6>NGÂN HÀNG VCB</h6>
+                                <ul>
+                                    <li><p>Số tài khoản: 0881000466690</p>
+                                    </li>
+                                    <li><p
+                                    >Ngân hàng: VIETCOMBANK</p></li>
+                                    <li><p>Chi nhánh: Chi nhánh Saigon Pearl</p>
+                                    </li>
+                                    <li><p>Người nhận: Công ty TNHH ELSA</p>
+                                    </li>
+                                </ul>
+                                <h6>NGÂN HÀNG AGRIBANK</h6>
+                                <ul>
+                                    <li><p>Số tài khoản: 1600201451735</p>
+                                    </li>
+                                    <li><p
+                                    >Ngân hàng: AGRIBANK</p></li>
+                                    <li><p>Chi nhánh: Chi nhánh Sài Gòn</p>
+                                    </li>
+                                    <li><p>Người nhận: Công ty TNHH ELSA</p>
+                                    </li>
+                                </ul>
+                                <h6>LỜI NHẮN KHI CHUYỂN *</h6>
+                                <ul>
+                                    <li><p>Email đăng ký ELSA Speak</p>
+                                    </li>
+                                    <li><p
+                                    >Số điện thoại của bạn</p></li>
+                                    <li><p>Mã khuyến mãi</p>
+                                    </li>
+                                </ul>
+                                <p>Nếu nội dung chuyển khoản không được gõ ký tự đặc biệt "@";"."Hãy thay thế theo
+                                    nguyên tắc:</p>
+                                <ul>
+                                    <li><p>@ =&gt; AT</p></li>
+                                    <li><p> Dấu chấm =&gt; khoảng cách</p>
+                                    </li>
+                                </ul>
+                                <p>Ví dụ: nguyenvanaATgmail.com 091231234 DISCOUNTCODE</p>
+                                <p>*Chú ý: Vì ngân hàng thường không thực hiện chuyển khoản vào cuối tuần (Chiều thứ 7
+                                    và chủ nhật), ELSA chỉ có thể nhận thanh toán và thực hiện gửi code cho bạn vào thứ
+                                    hai - thứ ba.</p>
+                                <ul>
+                                    <li><h6>THANH TOÁN GIAO TẠI NHÀ (COD): FREE SHIP. Có 2 cách </h6></li>
+                                </ul>
+                                <ul>
+                                    <li style="list-style-type: none;">
+                                        <ul>
+                                            <li><p>Cách 1: gọi đến 0904 065 063 để đặt hàng </p>
+                                            </li>
+                                            <li><p>Cách 2: Điền thông tin tại <a href="http://bit.ly/2DwbvMy">ĐÂY</a> và
+                                                nhận hàng trong vòng 2-5 ngày. </p>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                                <h6>HỌC PHÍ: </h6>
+                                <ul>
+                                    <li><p
+                                    >Trọn đời: 9.129.000VND </p><b>=&gt; ưu đãi 80%
+                                        chỉ còn 1.825.000VND </b></li>
+                                    <li><p
+                                    >1 năm: 689.000VND </p></li>
+                                    <li><p
+                                    >3 tháng: 209.000VND</p></li>
+                                    <li><p
+                                    >1 tháng: 92.000VND</p></li>
+                                </ul>
+                                <h6>NEED HELP?</h6>
+                                <p>Contact us at <a href="mailto:support@elsanow.io">support@elsanow.io</a>! (Mon - Fri
+                                    from 9am to 6pm, GMT +7)</p>
+
+                            </article>
+                        </div>
+                        <div id="payment-support-3">
+                            <h4> Sau khi tôi đăng ký thành viên, tôi sẽ được truy cập những gì/bài học gì?</h4>
+                            <article>
+                                <p>Bạn sẽ có quyền truy cập tất cả chức năng và nội dung học của ELSA, không giới hạn số lượng bài học để luyện tập.</p>
+                                <p>Bạn sẽ có quyền cập nhật các nội dung/bài học/ chức năng mới mỗi 2 tuần</p>
+                            </article>
+                        </div>
+                        <div id="payment-support-4">
+                            <h4>Sau khi tôi đăng ký thành viên, tôi có quyền truy cập bài học trong thời gian bao lâu?</h4>
+                            <article>
+                                <p>Tùy thuộc vào gói thành viên bạn đăng ký: 1-3-6 tháng; 1 năm.  Quyền truy cập của bạn sẽ hết hạn ngay khi gói thành viên của bạn hết hạn.</p>
+                                <p>Nếu bạn đăng ký gói Trọn đời (Lifetime membership), bạn sẽ được truy cập ELSA và chính sách hỗ trợ khách hàng trọn đời.</p>
+                            </article>
+                        </div>
+                        <div id="payment-support-5">
+                            <h4> Tôi có mã kích hoạt. Làm sao để kích hoạt (redeem) mã?</h4>
+                            <article>
+                                <p>(Xem tại chi tiết có hình ảnh tại:  <a target="_blank" href="https://goo.gl/c2zFbU">https://goo.gl/c2zFbU</a> hoặc tóm tắt ở dưới)
+                                  </p>
+                                 <p class="text-danger">
+
+                                    Lưu ý rằng nếu bạn đã đăng ký ELSA PRO trực tiếp từ app (Tự động nâng cấp và không cần kích hoạt code)  và vẫn chưa hết hạn, bạn KHÔNG được kích hoạt mã (redeem code) ngay. Bạn phải chờ membership hết hạn => tắt chức năng đăng ký tự động (Cancel automatic subscription: <a href="https://goo.gl/o4abJE ">https://goo.gl/o4abJE </a> ) => sau đó mới kích hoạt mã (redeem code)
+                                </p>
+                                <h6> Dưới đây là hướng dẫn nhập mã:</h6>
+                                <p>1. Android - nhập mã trực tiếp qua app</p>
+                                <p>- Profile => Get ELSA Pro  => Have a Promo code? => Nhập mã đã nhận vào và nhấn “Redeem”.
+</p>
+                                <p>-Log out (Đăng xuất) => Log in (Đăng nhập)
+</p>
+                                <p>Nhập mã thành công => Kiểm tra tại màn hình Profile (phía dưới tên người dùng, bên trái)
+</p>
+
+                                <p>2.  iOS, nhập mã qua website: <a href=" www.elsanow.io/redeem"> www.elsanow.io/redeem</a></p>
+                                <p>- Đăng nhập tại địa chỉ trên. Hoặc nếu bạn chưa đăng ký, bạn có thể tạo tài khoản trực tiếp ở đây.
+</p>
+                                <p>- Sau đó, nhập mã code ở đây để kích hoạt</p>
+                                <p>- Cuối cùng bạn mở ứng dụng => logout (Đăng xuất) => login (Đăng nhập) => Nhập mã thành công
+</p>
+
+                            </article>
+                        </div>
+                        <div id="payment-support-6">
+                            <h4> Có cách nào để sử dụng ELSA miễn phí không?
+</h4>
+                            <article>
+                                <p>Về việc sử dụng ELSA miễn phí, bạn có 2 cách: </p>
+                                <ul>
+                                    <li><p> Tải ELSA và đăng ký tài khoản: bạn sẽ có 7 ngày sử dụng miễn phí kèm lộ trình học cá nhân được thiết kế riêng cho bạn dựa trên Bài Kiểm Tra đầu vào. (Click vào <a href="https://www.youtube.com/watch?v=sX92tXTWJZ8">đây</a> để xem hướng dẫn kiểm tra đầu vào)
+</p></li>
+
+                                </ul>
+                                <p>Trải nghiệm vui cùng ELSA bạn nhé.</p>
+                            </article>
+                        </div>
+                        <div id="payment-support-7">
+                            <h4>Tôi đã đăng ký membership trực tiếp qua Google/iTune nhưng chưa hết hạn, giờ tôi lại mua thêm mã code thông qua chương trình khuyến mãi. Tôi nên làm sao?</h4>
+                            <article>
+                                <p>
+                                    Nếu bạn đã đăng ký ELSA PRO trực tiếp từ app và vẫn chưa hết hạn, bạn KHÔNG được kích hoạt mã (redeem code) ngay. Bạn phải chờ membership hết hạn => tắt chức năng đăng ký tự động (Cancel automatic subscription: <a href="https://goo.gl/o4abJE">https://goo.gl/o4abJE</a>) => sau đó mới kích hoạt mã (redeem code)
+                                </p>
+
+                                <p>Nếu bạn redeem code ngay lúc tài khoản membership bạn vẫn còn hiệu lực thì:</p>
+                                <p>- Tài khoản của bạn chỉ hiển thị membership bạn đã đăng ký mà vẫn chưa hết hạn kia. KHÔNG hiển thị số ngày mới kích hoạt từ code/voucher.</p>
+                                <p>- Mã sau khi kích hoạt sẽ tự động trừ dần số ngày, tính từ thời điểm bạn kích hoạt (Redeem code). Vì vậy, bạn xem như mất số ngày đó cho đến khi membership cũ của bạn hết hạn.
+Nếu bạn vô tình trúng trường hợp này, hãy liên hệ ngay <a href="mailto:support@elsanow.io">support@elsanow.io</a> để được hỗ trợ.</p>
+
+                            </article>
+                        </div>
+                        <div id="payment-support-8">
+                            <h4>Tôi có thể kích hoạt hơn 1 code trong một lần không?
+ </h4>
+                            <article>
+                                <p>Nếu bạn CHƯA TỪNG đăng ký ELSA Pro trực tiếp qua APP (nghĩa là các gói 1-3-6 tháng; 1 năm): Bạn có thể kích hoạt nhiều code  một lần. Tài khoản của bạn sẽ được cộng dồn vào số ngày có sẵn.
+ </p>
+                                <p>Ví dụ: Nếu bạn có 2 mã code 3 tháng (bất kể code nào: free code hay Pro code), bạn có thể kích hoạt 2 code cùng lúc. Tình trạng tài khoản lúc này của bạn sẽ là 6 tháng.
+ </p>
+
+                                <p>Nếu bạn đã đăng ký ELSA Pro trực tiếp qua app: Lúc này, bạn KHÔNG được kích hoạt code. Bạn phải chờ đến khi thẻ thành viên của bạn hết hạn =>  tắt chức năng đăng ký tự động (Cancel automatic subscription:https://goo.gl/o4abJE ) => sau đó mới kích hoạt mã (redeem code)
+</p>
+
+                                <p>Nếu bạn kích hoạt code trong lúc tài khoản bạn đang là ELSA Pro (đã đăng ký thành viên):</p>
+                                <p>- Tài khoản của bạn vẫn chỉ loại thành viên bạn đăng ký, không phải số ngày mới mà bạn vừa kích hoạt.</p>
+                                <p>- Tuy nhiên, mã code sau khi được kích hoạt, vẫn sẽ được đếm ngược tính từ ngày bạn redeem code. Vì vậy, nếu bạn đang đăng ký thành viên, bạn sẽ mất số ngày đó.  </p>
+
+                            </article>
+                        </div>
+                        <div id="app-support-1">
+                            <h4>Cách tải ELSA trên Google Play/iTune?</h4>
+                            <article>
+                                <p>Hiện tại chương trình được chạy trên các thiết bị dùng hệ điều hành Android và iOS. Gõ “ELSA Speak” => tìm kiếm => tải về và cài đặt theo hướng dẫn (câu 2).</p>
+                               <p>
+                                   Link tải nhanh: <a href="https://nbp2.app.link/gYuaBVttOF">https://nbp2.app.link/gYuaBVttOF</a>
+
+                               </p>
+                            </article>
+                        </div>
+                        <div id="app-support-2">
+                            <h4>Cách cài đặt ELSA trên thiết bị di động
+</h4>
+                            <article>
+                                <p>Chi tiết tại: <a href="https://goo.gl/iKWkoL">https://goo.gl/iKWkoL</a></p>
+                            </article>
+                        </div>
+                        <div id="app-support-3">
+                            <h4>Khi nào ELSA cập nhật bài học mới?</h4>
+                            <article>
+                                <p>
+
+                                   ELSA cập nhật nội dung mới mỗi 2 tuần, bao gồm 10-15 bài học, xuyên suốt các chủ đề (Topics). Nếu bạn muốn đóng góp bài học/chủ đề mới cho ELSA, hãy gửi email đến <a href="mailto:support@elsanow.io">support@elsanow.io</a>, ELSA sẽ ghi nhận và sắp xếp chúng phù hợp cho từng đợt cập nhật bài học mới - sao cho sát với thực tế và nhu cầu của các bạn nhất.
+
+
+                                </p>
+                            </article>
+                        </div>
+                        <div id="app-support-4">
+                            <h4>Làm thế nào để cập nhật ELSA Speak khi có phiên bản mới?
+</h4>
+                            <article>
+                                <p>
+                                    Hay cập nhật ELSA thường xuyên (trung bình 2 tuần/ lần) trên Google Play/App store để cập nhật nội dụng bài học/ tính năng mới nhất từ ELSA. Có 2 cách:
+
+                                </p>
+                                <ul>
+                                    <li>
+                                        <p> Bật cập nhật tự động : </p></li>
+                                    <li><p>Google: <a href="https://goo.gl/o69ZKa">https://goo.gl/o69ZKa</a></p></li>
+                                    <li><p>iOs: <a href="https://goo.gl/RNNzos">https://goo.gl/RNNzos</a></p></li>
+                                    <li><p>Cập nhật mỗi 2 tuần một lần</p></li>
+                                </ul>
+
+                            </article>
+                        </div>
+                        <div id="app-support-5">
+                            <h4>  ELSA có sử dụng được trên PC/Laptop không?</h4>
+                            <article>
+                                <p>
+                                   Hiện tại, ELSA chỉ sử dụng được trên điện thoại Android/ iOS. Chưa thể sử dụng trên PC/Laptop và điện thoại hệ điều hành Blackberry, Window phone.
+
+Trong tương lai, ELSA sẽ cố gắng cải tiến để phục vụ người dùng tốt nhất.
+Theo dõi cập nhật tin tức từ ELSA tại: <a href="www.elsanow.io/blog">www.elsanow.io/blog</a>
+                                </p>
+
+                            </article>
+                        </div>
+                        <div id="app-support-6">
+                            <h4>  Tôi có thể sử dụng ELSA trên iPad hay máy tính bảng Android không?</h4>
+                            <article>
+                                <p>
+                                   Vâng tất nhiên rồi. Tuy nhiên, hãy lưu ý riêng với iPad, hãy tải ELSA từ iTune store (như iPhone vậy). ELSA chưa hỗ trợ tối đa cho các thiết bị màn hình lớn nên một số design có thể gặp lỗi. Vì vậy, để đạt chất lượng tốt nhất, hãy sử dụng ELSA với iPhone hay điện thoại Android.
+
+Chúng tôi sẽ cập nhật thông tin mới nhất đến bạn thông qua email.
+Tải ELSA tại:
+
+
+                                </p>
+                                 <ul>
+                                  <li><p>Android: <a href="https://goo.gl/o69ZKa">https://goo.gl/o69ZKa</a></p></li>
+                                    <li><p>iOs: <a href="https://goo.gl/RNNzos">https://goo.gl/RNNzos</a></p></li>
+
+                                </ul>
+
+                            </article>
+                        </div>
+                        <div id="app-support-7">
+                            <h4> Tôi có thể học ELSA khi thiết bị không kết nối internet được không?
+</h4>
+                            <article>
+                                <p>
+                                    Không. Vì số lượng dữ liệu rất lớn để ELSA có thể nhận diện giọng nói trực tuyến trên toàn cầu. Vì vậy, ELSA cần được kết nối wifi mạnh và liên tục.
+                                </p>
+
+                            </article>
+                        </div>
+                        <div id="app-support-8">
+                            <h4> Điều kiện như thế nào là lý tưởng để học ELSA?</h4>
+                            <article>
+                                <p>
+                                    Điều kiện lý tưởng nhất để học ELSA là:
+                                </p>
+                                <ul>
+                                    <li><p>Một không gian kín (không tiếng ồn)</p></li>
+                                    <li><p>Chất lượng wifi tốt và ỔN ĐỊNH</p></li>
+                                    <li><p>Đeo tai nghe (Khuyến khích nhưng không bắt buộc)</p></li>
+                                </ul>
+
+                            </article>
+                        </div>
+                        <div id="app-support-9">
+                            <h4> Tôi đã mua mã kích hoạt nhưng vô tình xóa ELSA ra khỏi máy. Liệu có tải lại và dùng tiếp không? Nếu tôi đổi máy mới thì có sử dụng ELSA tiếp được không?</h4>
+                            <article>
+                                <p>
+                                    Được. Bạn chỉ cần tải lại tại <a target="_blank" href="https://nbp2.app.link/gYuaBVttOF">đây</a> và đăng nhập bằng tài khoản Pro (Pro account), nhấn Khôi phục mua hàng - Restore purchase (Profile - Hồ Sơ => Get ELSA Pro => Khôi phục mua hàng - Restore purchase) và làm theo hướng dẫn. Tải khoản của bạn sẽ tự động cập nhật.
+
+                                </p>
+                            </article>
+                        </div>
+                        <div id="app-support-10">
+                            <h4>Tôi là người học Tiếng Anh khá, liệu ELSA có phù hợp với tôi? </h4>
+                            <article>
+                                <p>
+                                    ELSA is for everyone hoping to have a perfect pronunciation.
+
+                                    To download ELSA:
+                                </p>
+                                <ul>
+                                    <li><p>Để biết câu trả lời chính xác, hãy tải ELSA ngay tại <a target="_blank" href="https://nbp2.app.link/gYuaBVttOF">đây</a> và làm bài test để được ELSA đánh giá ngay (Click vào <a href="https://www.youtube.com/watch?v=sX92tXTWJZ8">đây</a> để xem hướng dẫn kiểm tra đầu vào)
+                                    </p></li>
+                                    <li><p>ELSA là công cụ đánh giá chính xác khả năng Phát âm của bạn so với người bản xứ, từ đó đưa lộ trình học phù hợp và chuyên biệt cho từng người.
+</li>
+                                </ul>
+                            </article>
+                        </div>
+                        <div id="app-support-11">
+                            <h4> Tôi có thể liên lạc với công ty bằng cách nào? </h4>
+                            <article>
+                                <p>
+                                    Xin vui lòng liên lạc với chúng tôi bằng cách email theo địa chỉ <a href="mailto:support@elsanow.io">support@elsanow.io</a> để được hổ trợ kịp thời.
+                                </p>
+                            </article>
+                        </div>
+                        <div id="app-support-12">
+                            <h4> Tôi có thể cập nhật những thông tin mới nhất của ELSA qua kênh nào?</h4>
+                            <article>
+                                <p>
+                                    Xin vui lòng
+                                </p>
+                                <ul>
+                                    <li><p>"Like us" trên Facebook (https://www.facebook.com/elsaspeakvn)</p></li>
+                                    <li><p>"Follow us" trên Twitter (https://twitter.com/elsspeak)</p></li>
+                                </ul>
+                            </article>
+                        </div>
+                        <div id="app-support-13">
+                            <h4> Tại sao tôi vừa đăng xuất => đăng nhập lại thì đã trở thánh tài khoản Free?</h4>
+                            <article>
+                                <p>
+                                    Vì bạn đã nhớ nhầm và đăng nhập tài khoản Free (không phải tài khoản bạn đã kích hoạt Code). Hãy nhớ lại và thử đăng nhập lại.
+                                    Nếu vẫn không được, liên hệ <a href="mailto:support@elsanow.io">support@elsanow.io</a>
+                                </p>
+
+                            </article>
+                        </div>
+                        <div id="app-support-14">
+                            <h4> Một tài khoản có sử dụng được trên nhiều thiết bị hay không?</h4>
+                            <article>
+                                <p>
+                                   Tài khoản của bạn có thể sử dụng trên các thiết bị Android, IOS và bạn có thể sử dụng được 1 lúc trên nhiều thiết bị mà mình đăng nhập. Người dùng có thể linh hoạt học khi đăng nhập trên nhiều thiết bị nhưng bạn hạn chế sử dụng 1 tài khoản cho nhiều người dùng thì điểm số sẽ bị chệch và không đánh giá chính xác được quá trình học của mình
+                                </p>
+
+                            </article>
+                        </div>
+                        <div id="other-support-1">
+                            <h4> Về tất cả các vấn đề/ lỗi liên quan đến sản phẩm</h4>
+                            <article>
+
+                                <p>Vui lòng email đến <a href="mailto:support@elsanow.io">support@elsanow.io</a> với các thông tin sau:
+                                </p>
+                                <ul>
+                                    <li><p>user ID: Bật ELSA => Đăng nhập (Login - không chọn Get started)(Nếu đã đăng ký thì bỏ qua bước này) => Hồ sơ => Phản hồi chia sẻ => Chép lại số nhận diện tài khoản => dán ở đây
+</p></li>
+                                    <li><p>Screenshot (chụp màn hình) lỗi/vấn đề
+</p></li>
+                                    <li><p>Mô tả chi tiết vấn đề
+</p></li>
+                                </ul>
+                            </article>
+                        </div>
+                        <div id="other-support-2">
+                            <h4>  Về tất cả vấn đề/lỗi liên quan đến việc nâng cấp ELSA/Tài khoản Pro
+</h4>
+                            <article>
+
+                               <p>Vui lòng email đến <a href="mailto:support@elsanow.io">support@elsanow.io</a> với các thông tin sau:
+
+                                <ul>
+                                    <li><p>userID: Bật ELSA => Đăng nhập (Login - không chọn Get started)(Nếu đã đăng ký thì bỏ qua bước này) => Hồ sơ => Phản hồi chia sẻ => Chép lại số nhận diện tài khoản => dán ở đây
+</p></li>
+                                    <li><p>Code đã sử dụng
+ </p></li>
+                                </ul>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<footer class="elsa-footer">
+        <div class="container">
+            <div class="row py-4 py-sm-5">
+                <div class="col-12 col-md-6 col-lg-4 mb-4 elsa-footer__info">
+                    <img src="{% static "assets/v2/assets/images/white-logo.svg" %}" height="34" alt="ELSA Speak"
+                         class="mb-3">
+                    <div class="mb-3">
+                        <p class="mb-0">Email:&nbsp;<a class="text-white" href="mailto:support@elsanow.io">support@elsanow.io</a>
+                        </p>
+                        <p class="mb-0">Hotline:&nbsp;<a class="text-white" href="tel:+84904065063">+84 904 065 063</a></p>
+                    </div>
+                    <p class="m-0">121 Day Street, San Francisco, CA 94131</p>
+                    <p class="m-0 mt-2">{% trans "Working Hours (GMT+7): 09:00 AM - 18:00 PM (Monday - Friday)" %}</p>
+                    <p class="m-0 mt-2">{% trans "Office in Vietnam:" %}</p>
+                    <p class="m-0 mt-2">{% trans "ELSA Co.Ltd, 453/123 Le Van Sy, Ward 12, District 3, HCMC" %}</p>
+                </div>
+                <div class="col-12 col-sm-6 col-md-3 col-lg-2">
+                    <ul class="elsa-footer__links list-unstyled mb-0">
+                        <li>
+                            <a href="/home">
+                             {% trans "Home" %}
+                        </a>
+                        </li>
+                        <li><a href="/products">{% trans "Product" %}</a></li>
+                        <li><a href="/home">{% trans "Pro Memberships" %}</a></li>
+                        <li><a href="/faqs">{% trans "FAQs" %}</a></li>
+                        <li>
+                                 {% if LANGUAGE_CODE == 'vi' %}
+                                    <a href="/terms-vn">
+                                    {% else %}
+                                     <a href="/terms">
+                            {% endif %}
+                                {% trans "Terms" %}
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-12 col-sm-6 col-md-3 col-lg-2">
+                    <ul class="elsa-footer__links list-unstyled mb-0">
+                        <li><a href="/about">{% trans "Company" %}</a></li>
+                        <li><a href="/careers">{% trans "Careers" %}</a></li>
+                        <li><a href="/contact">{% trans "Contact us" %}</a></li>
+                        <li><a href="https://blog.elsaspeak.com/" target="_blank">{% trans "Blogs" %}</a></li>
+                        <li>
+                            {% if LANGUAGE_CODE == 'vi' %}
+                                    <a href="/privacy-vn">
+                                    {% else %}
+                                     <a href="/privacy">
+                            {% endif %}
+
+                                {% trans "Privacy" %}</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-12 col-lg-4 mt-4 mt-md-0">
+                    <div class="mb-2">{% trans "Newsletter" %}</div>
+                    <div class="text-secondary">
+                        {% trans "Please enter your email if want to receive updates on our progress. We won't spam you, ever." %}
+                    </div>
+                    <form action="#" class="elsa__newsletter mt-4">
+                        <i class="elsa-icon icon-email text-warning"></i>
+                        <input type="text" class="form-control" placeholder="{% trans "Your Email" %}">
+                        <button class="btn btn-submit text-success">
+                            <i class="elsa-icon icon-arrow-circle-right"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <div class="elsa-footer__copyright d-flex flex-column flex-sm-row align-items-center py-3">
+                <p class="m-0">ELSA © 2018 All rights reserved</p>
+                <ul class="elsa-footer__social d-flex align-items-center list-unstyled mb-0 mt-4 mt-sm-0 mx-auto mx-sm-0 ml-sm-auto">
+                    <li class="px-2">
+                        <a href="https://www.facebook.com/elsaspeak" target="_blank" class="px-1">
+                            <i class="elsa-icon icon-facebook"></i>
+                        </a>
+                    </li>
+                    <li class="px-2">
+                        <a href="https://twitter.com/elsa_speak" target="_blank" class="px-1">
+                            <i class="elsa-icon icon-twitter"></i>
+                        </a>
+                    </li>
+                    <li class="px-2">
+                        <a href="https://www.instagram.com/elsa_speak" target="_blank" class="px-1">
+                            <i class="elsa-icon icon-instagram"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+<!-- build:js ./assets/scripts/vendor.js -->
+<!-- bower:js -->
+
+<script src="{% static "assets/v2/assets/scripts/vendor.js" %}"></script>
+<script src="{% static "assets/v2/assets/scripts/main.js" %}"></script>
+<script src="{% static "assets/v2/assets/scripts/home.js" %}?v=0.0.1"></script>
+<!-- endbuild -->
+
+</body>
+
+</html>

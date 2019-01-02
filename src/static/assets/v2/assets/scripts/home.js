@@ -22,3 +22,8 @@ function getMobileOperatingSystem() {
     }
     return "unknown";
 }
+
+function changeLanguage(lang) {
+    $('#lang').val(lang);
+    $('#languageForm').submit();
+}

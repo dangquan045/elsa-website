@@ -13,7 +13,7 @@ Including another URLconf
 	1. Import the include() function: from django.conf.urls import url, include
 	2. Add a URL to urlpatterns:  url(r'^blog/', include('blog.urls'))
 """
-from django.conf.urls import url
+from django.conf.urls import url, include
 # from django.contrib import admin
 from elsawebsite import views
 from django.shortcuts import redirect
@@ -49,11 +49,13 @@ urlpatterns = [
 	url(r"^payment_at$", views.Payment.as_view(), name="payment_at"),
 	url(r"^paypal1$", views.PayPal.as_view(), name="paypal1"),
 	url(r"^privacy$", views.PrivacyView.as_view(), name="privacy"),
+	url(r"^privacy-vn$", views.PrivacyViView.as_view(), name="privacy"),
 	url(r"^redeem$", views.RedeemVoucherView.as_view(), name="redeem"),
 	url(r"^signup$", views.SignUp.as_view(), name="signUp"),
 	url(r"^sitemap.xml$", views.sitemap, name="sitemap"),
 
 	url(r"^terms$", views.TermsView.as_view(), name="terms"),
+	url(r"^terms-vn$", views.TermsViView.as_view(), name="terms"),
 	url(r"^test$", views.Test.as_view(), name="test"),
 	url(r"^thankyou$", views.RegularPayment.as_view(), name="thankyou"),
 	url(r"^unsubscribe$", views.unsubscribe, name="unsubscribe"),
@@ -222,7 +224,7 @@ urlpatterns = [
 	url(r"^v2/contact", views.Contactv2.as_view(), name="v2-contact"),
 	url(r"^careers", views.Careersv2.as_view(), name="v2-careers"),
 	url(r"^home", views.Homev2.as_view(), name="home"),
-
+	url(r'^i18n/', include('django.conf.urls.i18n')),
 
 	# url(r"^staging$", views.StagingView.as_view(), name="staging"),
 ]

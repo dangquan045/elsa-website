@@ -1,4 +1,5 @@
 {% load static %}
+{% load i18n %}
 <!DOCTYPE html>
 <html lang="vi">
 
@@ -111,41 +112,69 @@
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
             <ul class="navbar-nav mr-auto">
                 <li class="nav-item ">
-                    <a class="nav-link" href="/home">Home
+                    <a class="nav-link" href="/home">{% trans 'Home' %}
                         <span class="sr-only">(current)</span></a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="/products">Product</a>
+                    <a class="nav-link" href="/products">{% trans 'Product' %}</a>
                 </li>
-                <li class="nav-item ">
-                    <a class="nav-link" href="/faqs">FAQs</a>
+                <li class="nav-item">
+                    <a class="nav-link" href="/faqs">{% trans 'FAQs' %}</a>
                 </li>
                 <li class="nav-item dropdown active">
                     <a class="nav-link" href="#" id="navbarCompanyDropdown" role="button" data-toggle="dropdown"
                        aria-haspopup="true"
                        aria-expanded="false">
-                        Company
+                        {% trans 'Company' %}
                     </a>
                     <div class="dropdown-menu" aria-labelledby="navbarCompanyDropdown">
                         <a class="dropdown-item d-flex align-items-center" href="/about">
                             <i class="elsa-icon icon-info mr-3"></i>
-                            About us
+                            {% trans 'About us' %}
                         </a>
                         <a class="dropdown-item d-flex align-items-center" href="/contact">
                             <i class="elsa-icon icon-phone mr-3"></i>
-                            Contact
+                            {% trans 'Contact' %}
                         </a>
                         <a class="dropdown-item d-flex align-items-center" href="/careers">
                             <i class="elsa-icon icon-job mr-3"></i>
-                            Careers
+                            {% trans 'Careers' %}
                         </a>
                     </div>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="https://blog.elsaspeak.com/" target="_blank">Blogs</a>
+                    <a class="nav-link" href="https://blog.elsaspeak.com/" target="_blank">{% trans 'Blogs' %}</a>
                 </li>
             </ul>
-            <div class="d-md-flex align-items-center ml-auto">
+            <div id="download-box" class="d-md-flex align-items-center ml-auto">
+                <form id="languageForm" action="{% url 'set_language' %}" method="post">
+                    {% csrf_token %}
+                    <input name="next" type="hidden" value="{{ redirect_to }}" />
+                    <input id="lang" name="language" type="hidden" value="en" />
+                </form>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarLanguage" role="button"
+                           data-toggle="dropdown"
+                           aria-haspopup="true" aria-expanded="false">
+                            {% trans 'Languages:' %}
+                            {% get_current_language as LANGUAGE_CODE %}
+                            <span class="text-body font-weight-bold">
+
+                                {% if LANGUAGE_CODE == 'vi' %}
+                                    VI
+                                    {% else %}
+                                    EN
+                                {% endif %}
+                            </span>
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="navbarLanguage">
+                            <a class="dropdown-item" href="javascript:;" onclick="changeLanguage('vi')">Tiếng việt</a>
+                            <a class="dropdown-item" href="javascript:;" onclick="changeLanguage('en')">English</a>
+                        </div>
+                    </li>
+                </ul>
+
                 <ul class="navbar-nav elsa-navbar--app flex-row justify-content-center">
                     <li class="nav-item mr-3 mr-md-2 mr-lg-3">
                         <a class="nav-link py-2 px-md-0"
@@ -154,7 +183,8 @@
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link py-2 px-md-0" href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa">
+                        <a class="nav-link py-2 px-md-0"
+                           href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa">
                             <img src="{% static "assets/v2/assets/images/play-store.svg" %}" alt="" height="44">
                         </a>
                     </li>
@@ -163,14 +193,12 @@
         </div>
     </div>
 </nav>
-
-
 <section class="elsa-section elsa-section-contact">
     <div class="container contact">
         <div class="row">
             <div class="col-lg-4">
                 <div class="contact__list">
-                    <h2>Contact us</h2>
+                    <h2>{% trans 'Contact us' %}</h2>
                     <ul>
                         <li>
                             <i class="elsa-icon icon-email"></i>
@@ -178,7 +206,7 @@
                         </li>
                         <li>
                             <i class="elsa-icon icon-phone"></i>
-                            <p>Hotline:
+                            <p>{% trans 'Hotline:' %}
                                 <a href="tel:+84904065063">+84 904 065 063</a>
                             </p>
                         </li>
@@ -198,26 +226,27 @@
                 {% else %}
                     <form method="POST" action="https://formspree.io/vien@elsanow.io" class="contact__form">
                         <div class="frm-group">
-                            <label>Your Full Name</label>
+                            <label>{% trans 'Your Full Name' %}</label>
                             <input type="text" name="name" required>
                         </div>
                         <div class="frm-group">
-                            <label>Your Phone Number</label>
+                            <label>{% trans 'Your Phone Number' %}</label>
                             <input type="number"  name="phone" required>
                         </div>
                         <div class="frm-group">
-                            <label>Your email</label>
+                            <label>{% trans 'Your email' %}</label>
                             <input type="email" name="_replyto" required>
                         </div>
                         <div class="frm-group">
-                            <label>Message</label>
+                            <label>{% trans 'Message' %}</label>
                             <textarea name="message"></textarea>
                         </div>
                         <div class="frm-group">
                             <label>
                                 <input name="teacher" class="check-input" type="checkbox" value="">
                                 <span class="check-item"><span class="check"></span></span>
-                                I am a teacher or manager of a shool
+
+                                {% trans 'I am a teacher or manager of a shool' %}
                             </label>
                         </div>
                         <div class="frm-group">
@@ -231,73 +260,95 @@
 </section>
 
 <footer class="elsa-footer">
-    <div class="container">
-        <div class="row py-4 py-sm-5">
-            <div class="col-12 col-md-6 col-lg-4 mb-4 elsa-footer__info">
-                <img src="{% static "assets/v2/assets/images/white-logo.svg" %}" height="34" alt="ELSA Speak"
-                     class="mb-3">
-                <div class="mb-3">
-                    <p class="mb-0">Email:&nbsp;<a class="text-white" href="mailto:support@elsanow.io">support@elsanow.io</a>
-                    </p>
-                    <p class="mb-0">Hotline:&nbsp;<a class="text-white" href="tel:+84904065063">+84 904 065 063</a></p>
+        <div class="container">
+            <div class="row py-4 py-sm-5">
+                <div class="col-12 col-md-6 col-lg-4 mb-4 elsa-footer__info">
+                    <img src="{% static "assets/v2/assets/images/white-logo.svg" %}" height="34" alt="ELSA Speak"
+                         class="mb-3">
+                    <div class="mb-3">
+                        <p class="mb-0">Email:&nbsp;<a class="text-white" href="mailto:support@elsanow.io">support@elsanow.io</a>
+                        </p>
+                        <p class="mb-0">Hotline:&nbsp;<a class="text-white" href="tel:+84904065063">+84 904 065 063</a></p>
+                    </div>
+                    <p class="m-0">121 Day Street, San Francisco, CA 94131</p>
+                    <p class="m-0 mt-2">{% trans "Working Hours (GMT+7): 09:00 AM - 18:00 PM (Monday - Friday)" %}</p>
+                    <p class="m-0 mt-2">{% trans "Office in Vietnam:" %}</p>
+                    <p class="m-0 mt-2">{% trans "ELSA Co.Ltd, 453/123 Le Van Sy, Ward 12, District 3, HCMC" %}</p>
                 </div>
-                <p class="m-0">121 Day Street, San Francisco, CA 94131</p>
-                <p class="m-0 mt-2">Working Hours (GMT+7): 09:00 AM - 18:00 PM (Monday - Friday)</p>
+                <div class="col-12 col-sm-6 col-md-3 col-lg-2">
+                    <ul class="elsa-footer__links list-unstyled mb-0">
+                        <li>
+                            <a href="/home">
+                             {% trans "Home" %}
+                        </a>
+                        </li>
+                        <li><a href="/products">{% trans "Product" %}</a></li>
+                        <li><a href="/home">{% trans "Pro Memberships" %}</a></li>
+                        <li><a href="/faqs">{% trans "FAQs" %}</a></li>
+                        <li>
+                                 {% if LANGUAGE_CODE == 'vi' %}
+                                    <a href="/terms-vn">
+                                    {% else %}
+                                     <a href="/terms">
+                            {% endif %}
+                                {% trans "Terms" %}
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-12 col-sm-6 col-md-3 col-lg-2">
+                    <ul class="elsa-footer__links list-unstyled mb-0">
+                        <li><a href="/about">{% trans "Company" %}</a></li>
+                        <li><a href="/careers">{% trans "Careers" %}</a></li>
+                        <li><a href="/contact">{% trans "Contact us" %}</a></li>
+                        <li><a href="https://blog.elsaspeak.com/" target="_blank">{% trans "Blogs" %}</a></li>
+                        <li>
+                            {% if LANGUAGE_CODE == 'vi' %}
+                                    <a href="/privacy-vn">
+                                    {% else %}
+                                     <a href="/privacy">
+                            {% endif %}
+
+                                {% trans "Privacy" %}</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-12 col-lg-4 mt-4 mt-md-0">
+                    <div class="mb-2">{% trans "Newsletter" %}</div>
+                    <div class="text-secondary">
+                        {% trans "Please enter your email if want to receive updates on our progress. We won't spam you, ever." %}
+                    </div>
+                    <form action="#" class="elsa__newsletter mt-4">
+                        <i class="elsa-icon icon-email text-warning"></i>
+                        <input type="text" class="form-control" placeholder="{% trans "Your Email" %}">
+                        <button class="btn btn-submit text-success">
+                            <i class="elsa-icon icon-arrow-circle-right"></i>
+                        </button>
+                    </form>
+                </div>
             </div>
-             <div class="col-12 col-sm-6 col-md-3 col-lg-2">
-                <ul class="elsa-footer__links list-unstyled mb-0">
-                    <li><a href="/home">Home</a></li>
-                    <li><a href="/products">Product</a></li>
-                    <li><a href="/home">Pro Memberships</a></li>
-                    <li><a href="/faqs">FAQs</a></li>
-                    <li><a href="/terms">Terms</a></li>
+            <div class="elsa-footer__copyright d-flex flex-column flex-sm-row align-items-center py-3">
+                <p class="m-0">ELSA © 2018 All rights reserved</p>
+                <ul class="elsa-footer__social d-flex align-items-center list-unstyled mb-0 mt-4 mt-sm-0 mx-auto mx-sm-0 ml-sm-auto">
+                    <li class="px-2">
+                        <a href="https://www.facebook.com/elsaspeak" target="_blank" class="px-1">
+                            <i class="elsa-icon icon-facebook"></i>
+                        </a>
+                    </li>
+                    <li class="px-2">
+                        <a href="https://twitter.com/elsa_speak" target="_blank" class="px-1">
+                            <i class="elsa-icon icon-twitter"></i>
+                        </a>
+                    </li>
+                    <li class="px-2">
+                        <a href="https://www.instagram.com/elsa_speak" target="_blank" class="px-1">
+                            <i class="elsa-icon icon-instagram"></i>
+                        </a>
+                    </li>
                 </ul>
             </div>
-            <div class="col-12 col-sm-6 col-md-3 col-lg-2">
-                <ul class="elsa-footer__links list-unstyled mb-0">
-                    <li><a href="/about">Company</a></li>
-                    <li><a href="/careers">Careers</a></li>
-                    <li><a href="/contact">Contact us</a></li>
-                    <li><a href="https://blog.elsaspeak.com/" target="_blank">Blogs</a></li>
-                    <li><a href="/privacy">Privacy</a></li>
-                </ul>
-            </div>
-            <div class="col-12 col-lg-4 mt-4 mt-md-0">
-                <div class="mb-2">Newsletter</div>
-                <div class="text-secondary">Please enter your email if want to receive updates on our progress. We won't
-                    spam you, ever.
-                </div>
-                <form action="#" class="elsa__newsletter mt-4">
-                    <i class="elsa-icon icon-email text-warning"></i>
-                    <input type="text" class="form-control" placeholder="Your Email">
-                    <button class="btn btn-submit text-success">
-                        <i class="elsa-icon icon-arrow-circle-right"></i>
-                    </button>
-                </form>
-            </div>
         </div>
-        <div class="elsa-footer__copyright d-flex flex-column flex-sm-row align-items-center py-3">
-            <p class="m-0">ELSA © 2018 All rights reserved</p>
-            <ul class="elsa-footer__social d-flex align-items-center list-unstyled mb-0 mt-4 mt-sm-0 mx-auto mx-sm-0 ml-sm-auto">
-                <li class="px-2">
-                    <a href="" class="px-1">
-                        <i class="elsa-icon icon-facebook"></i>
-                    </a>
-                </li>
-                <li class="px-2">
-                    <a href="" class="px-1">
-                        <i class="elsa-icon icon-twitter"></i>
-                    </a>
-                </li>
-                <li class="px-2">
-                    <a href="" class="px-1">
-                        <i class="elsa-icon icon-instagram"></i>
-                    </a>
-                </li>
-            </ul>
-        </div>
-    </div>
-</footer>
+    </footer>
 
 
 <!-- build:js ./assets/scripts/vendor.js -->
@@ -305,6 +356,7 @@
 
 <script src="{% static "assets/v2/assets/scripts/vendor.js" %}"></script>
 <script src="{% static "assets/v2/assets/scripts/main.js" %}"></script>
+<script src="{% static "assets/v2/assets/scripts/home.js" %}?v=0.0.1"></script>
 <!-- endbuild -->
 
 </body>

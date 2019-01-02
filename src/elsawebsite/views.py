@@ -2537,11 +2537,17 @@ class MarkdownView(TemplateView):
 		context["markdown"] = self.markdown
 		return context
 
+class PrivacyViView(MarkdownView):
+	markdown = markdown_template("privacy_vi.md")
+
 class PrivacyView(MarkdownView):
 	markdown = markdown_template("privacy.md")
 
 class TermsView(MarkdownView):
 	markdown = markdown_template("terms.md")
+
+class TermsViView(MarkdownView):
+	markdown = markdown_template("terms_vi.md")
 
 
 class AjaxPayment(View):
@@ -2601,7 +2607,11 @@ class Products(View):
 
 class Faqs(View):
 	def get(self, request):
-		return render(request, 'pages/v2/faq.html')
+		if(request.LANGUAGE_CODE == 'vi'):
+			template = 'pages/v2/faq_vi.html'
+		else:
+			template = 'pages/v2/faq.html'
+		return render(request, template)
 
 class Aboutv2(View):
 	def get(self, request):
