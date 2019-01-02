@@ -1416,7 +1416,7 @@ class UpdateShipment(View):
 					"data": [
 					{
 						"Delivery_Status": status,
-						"Reason": reason,
+						"Reason_1": reason,
 					}
 					],
 					"wf_trigger": "true"
@@ -1920,7 +1920,7 @@ class PayPal(View):
 	def post_to_dynamodb(self, tx, discount_percent, voucher_list, customer_email, discount_code, membership):
 		table = self.get_dynamodb_table()
 		now = datetime.datetime.now()
-		formatted_date = now.strftime("%Y-%m-%d %H:%M")
+		formatted_date = now.strftime("%Y-%m-%d")
 
 		for voucher in voucher_list:
 			table.put_item(
