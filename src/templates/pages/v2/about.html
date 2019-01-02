@@ -1,4 +1,5 @@
 {% load static %}
+{% load i18n %}
 <!DOCTYPE html>
 <html lang="vi">
 
@@ -111,41 +112,69 @@
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
             <ul class="navbar-nav mr-auto">
                 <li class="nav-item ">
-                    <a class="nav-link" href="/home">Home
+                    <a class="nav-link" href="/home">{% trans 'Home' %}
                         <span class="sr-only">(current)</span></a>
                 </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="/products">Product</a>
-                </li>
                 <li class="nav-item ">
-                    <a class="nav-link" href="/faqs">FAQs</a>
+                    <a class="nav-link" href="/products">{% trans 'Product' %}</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/faqs">{% trans 'FAQs' %}</a>
                 </li>
                 <li class="nav-item dropdown active">
                     <a class="nav-link" href="#" id="navbarCompanyDropdown" role="button" data-toggle="dropdown"
                        aria-haspopup="true"
                        aria-expanded="false">
-                        Company
+                        {% trans 'Company' %}
                     </a>
                     <div class="dropdown-menu" aria-labelledby="navbarCompanyDropdown">
                         <a class="dropdown-item d-flex align-items-center" href="/about">
                             <i class="elsa-icon icon-info mr-3"></i>
-                            About us
+                            {% trans 'About us' %}
                         </a>
                         <a class="dropdown-item d-flex align-items-center" href="/contact">
                             <i class="elsa-icon icon-phone mr-3"></i>
-                            Contact
+                            {% trans 'Contact' %}
                         </a>
                         <a class="dropdown-item d-flex align-items-center" href="/careers">
                             <i class="elsa-icon icon-job mr-3"></i>
-                            Careers
+                            {% trans 'Careers' %}
                         </a>
                     </div>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="https://blog.elsaspeak.com/" target="_blank">Blogs</a>
+                    <a class="nav-link" href="https://blog.elsaspeak.com/" target="_blank">{% trans 'Blogs' %}</a>
                 </li>
             </ul>
-            <div class="d-md-flex align-items-center ml-auto">
+            <div id="download-box" class="d-md-flex align-items-center ml-auto">
+                <form id="languageForm" action="{% url 'set_language' %}" method="post">
+                    {% csrf_token %}
+                    <input name="next" type="hidden" value="{{ redirect_to }}" />
+                    <input id="lang" name="language" type="hidden" value="en" />
+                </form>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarLanguage" role="button"
+                           data-toggle="dropdown"
+                           aria-haspopup="true" aria-expanded="false">
+                            {% trans 'Languages:' %}
+                            {% get_current_language as LANGUAGE_CODE %}
+                            <span class="text-body font-weight-bold">
+
+                                {% if LANGUAGE_CODE == 'vi' %}
+                                    VI
+                                    {% else %}
+                                    EN
+                                {% endif %}
+                            </span>
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="navbarLanguage">
+                            <a class="dropdown-item" href="javascript:;" onclick="changeLanguage('vi')">Tiếng việt</a>
+                            <a class="dropdown-item" href="javascript:;" onclick="changeLanguage('en')">English</a>
+                        </div>
+                    </li>
+                </ul>
+
                 <ul class="navbar-nav elsa-navbar--app flex-row justify-content-center">
                     <li class="nav-item mr-3 mr-md-2 mr-lg-3">
                         <a class="nav-link py-2 px-md-0"
@@ -154,7 +183,8 @@
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link py-2 px-md-0" href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa">
+                        <a class="nav-link py-2 px-md-0"
+                           href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa">
                             <img src="{% static "assets/v2/assets/images/play-store.svg" %}" alt="" height="44">
                         </a>
                     </li>
@@ -171,13 +201,10 @@
             <div class="row">
                 <div class="col-lg-6 col-xs-7">
                     <article class="intro">
-                        <h2 class="wow fadeInUp">Who we are</h2>
-                        <p class="wow fadeInUp" data-wow-delay="0.125s">ELSA Corp. is a rising star startup founded in
-                            San Francisco with engineering office in Lisbon. Our
-                            vision
-                            is to enable everyone to speak foreign languages with full confidence, which helps to reach
-                            a better life
-                            and career opportunities.</p>
+                        <h2 class="wow fadeInUp">  {% trans "Who we are" %}</h2>
+                        <p class="wow fadeInUp" data-wow-delay="0.125s">
+                            {% trans "ELSA Corp. is a rising star startup founded in San Francisco with engineering office in Lisbon. Our vision is to enable everyone to speak foreign languages with full confidence, which helps to reach a better life and career opportunities." %}
+                            </p>
                     </article>
                 </div>
             </div>
@@ -188,7 +215,7 @@
 
 <section class="elsa-section">
     <div class="container">
-        <h2 class="elsa-section__title h1 text-center mb-4 mb-lg-5 wow fadeInUp">Meet Our Team</h2>
+        <h2 class="elsa-section__title h1 text-center mb-4 mb-lg-5 wow fadeInUp">{% trans "Meet Our Team" %}</h2>
         <div class="elsa-team wow fadeInUp">
             <div class="row">
                 <div class="col-12 col-sm-6 col-lg-4">
@@ -199,9 +226,8 @@
                         <div class="h4 mb-1">Vu Van</div>
                         <div class="text-secondary mb-3">Co-Founder - CEO</div>
                         <div class="text-secondary">
-                            MBA & M.Ed @ Stanford<br/>
-                            Co-founded an app outsourcing agency 8yrs experience in international ops Engagement
-                            Manager, Booz & Co
+                            {% trans "MBA & M.Ed @ Stanford<br/> Co-founded an app outsourcing agency 8yrs experience in international ops Engagement Manager, Booz & Co" %}
+
                         </div>
                     </div>
                 </div>
@@ -214,9 +240,8 @@
                         <div class="h4 mb-1">Xavier Anguera</div>
                         <div class="text-secondary mb-3">Co-Founder - CTO</div>
                         <div class="text-secondary">
-                            PhD in Speech Processing, 15yrs experience/100+ papers.<br/>
-                            Previously a senior Speech Scientist at
-                            Telefonica research
+                            {% trans "PhD in Speech Processing, 15yrs experience/100+ papers.<br/> Previously a senior Speech Scientist at Telefonica research" %}
+
                         </div>
                     </div>
                 </div>
@@ -229,10 +254,7 @@
                         <div class="h4 mb-1">Tia Gao</div>
                         <div class="text-secondary mb-3">Product manager</div>
                         <div class="text-secondary">
-                            MS Electrical Engineering @ Stanford.<br/>
-                            30+ engineering publications. Former Google PM. YCombinator alum. Blogs about international
-                            cultures and
-                            startups.
+                            {% trans "MS Electrical Engineering @ Stanford.<br/> 30+ engineering publications. Former Google PM. YCombinator alum. Blogs about international cultures and startups." %}
                         </div>
                     </div>
                 </div>
@@ -245,9 +267,8 @@
                         <div class="h4 mb-1">Ganna Raboshchuk</div>
                         <div class="text-secondary mb-3">Speech scientist</div>
                         <div class="text-secondary">
-                            PhD in Audio Processing<br/>
-                            Passionate about humane applications of machine learning. Book worm and devoted yoga
-                            practitioner
+                            {% trans "PhD in Audio Processing<br/> Passionate about humane applications of machine learning. Book worm and devoted yoga practitioner" %}
+
                         </div>
                     </div>
                 </div>
@@ -260,9 +281,7 @@
                         <div class="h4 mb-1">Jorge Proença</div>
                         <div class="text-secondary mb-3">Speech scientist</div>
                         <div class="text-secondary">
-                            PhD in Speech Processing / University of Coimbra. Interested in language learning and
-                            proficiency
-                            assessment. Has a mean slice serve, less mean at board games
+                             {% trans "PhD in Speech Processing / University of Coimbra. Interested in language learning and proficiency assessment. Has a mean slice serve, less mean at board games" %}
                         </div>
                     </div>
                 </div>
@@ -274,10 +293,7 @@
                         <div class="h4 mb-1">João Nuno</div>
                         <div class="text-secondary mb-3">Full Stack</div>
                         <div class="text-secondary">
-                            Applied Statistics / University of Lisbon<br/>
-                            Co-Created the Frappe Recommendation
-                            engine used by Mozilla<br/>
-                            Can hold his breath for almost 2 minutes
+                            {% trans "Applied Statistics / University of Lisbon<br/> Co-Created the Frappe Recommendation engine used by Mozilla<br/> Can hold his breath for almost 2 minutes" %}
                         </div>
                     </div>
                 </div>
@@ -289,9 +305,8 @@
                         <div class="h4 mb-1">Martin Uzak</div>
                         <div class="text-secondary mb-3">Back end</div>
                         <div class="text-secondary">
-                            MSc in Software Engineering from the Technical University of Vienna.<br/>
-                            15yrs of experience in IT.<br/>
-                            Published a book on Python in 2002.
+                             {% trans "MSc in Software Engineering from the Technical University of Vienna.<br/> 15yrs of experience in IT.<br/> Published a book on Python in 2002." %}
+
                         </div>
                     </div>
                 </div>
@@ -303,9 +318,7 @@
                         <div class="h4 mb-1">Nabil Shabab</div>
                         <div class="text-secondary mb-3">Android</div>
                         <div class="text-secondary">
-                            BE Information Technology at Cochin University. 7+yrs experience in developing android apps
-                            . Love
-                            helping people | executive member of a charity organization
+                             {% trans "BE Information Technology at Cochin University. 7+yrs experience in developing android apps. Love helping people | executive member of a charity organization" %}
                         </div>
                     </div>
                 </div>
@@ -317,9 +330,9 @@
                         <div class="h4 mb-1">Bruno Morgado</div>
                         <div class="text-secondary mb-3">IOS</div>
                         <div class="text-secondary">
-                            MSc Comp Sci @ Birkbeck, University of London. Software developer passionate about AI.
-                            Professional
-                            expat. Lived in 6 cities, 4 countries in 7 years
+                            {% trans "MSc Comp Sci @ Birkbeck, University of London. Software developer passionate about AI. Professional expat. Lived in 6 cities, 4 countries in 7 years" %}
+
+
                         </div>
                     </div>
                 </div>
@@ -331,8 +344,7 @@
                         <div class="h4 mb-1">Sinan Shoukath</div>
                         <div class="text-secondary mb-3">Android</div>
                         <div class="text-secondary">
-                            BE Computer Science @ Cochin University<br/>
-                            Passionate Android Developer with 5+yrs experience . Music Lover | Technology explorer
+                             {% trans "BE Computer Science @ Cochin University<br/> Passionate Android Developer with 5+yrs experience . Music Lover | Technology explorer" %}
                         </div>
                     </div>
                 </div>
@@ -344,10 +356,9 @@
                         <div class="h4 mb-1">Daniel Povey</div>
                         <div class="text-secondary mb-3">Technical advisor</div>
                         <div class="text-secondary">
-                            World-leading speech recognition expert<br/>
-                            PhD Speech Recognition (Cambridge)<br/>
-                            Prof @ Johns Hopkins University<br/>
-                            Creator of KALDI
+                            {% trans "World-leading speech recognition expert<br/> PhD Speech Recognition (Cambridge)<br/> Prof @ Johns Hopkins University<br/> Creator of KALDI" %}
+
+
                         </div>
                     </div>
                 </div>
@@ -359,9 +370,9 @@
                         <div class="h4 mb-1">Paul Meier</div>
                         <div class="text-secondary mb-3">Speech advisor</div>
                         <div class="text-secondary">
-                            World-class accent reduction coach<br/>
-                            35+ yrs training executives and Hollywood stars. Founder of International Dialects of
-                            English Archive
+                            {% trans "World-class accent reduction coach<br/> 35+ yrs training executives and Hollywood stars. Founder of International Dialects of English Archive" %}
+
+
                         </div>
                     </div>
                 </div>
@@ -372,13 +383,10 @@
 
 <section class="elsa-section elsa-culture">
     <div class="container">
-        <h2 class="elsa-section__title h1 text-center wow fadeInUp">Our Culture</h2>
+        <h2 class="elsa-section__title h1 text-center wow fadeInUp">{% trans 'Our Culture' %}</h2>
+        {% trans 'Culture is notoriously difficult to define. But the collection of our values, people, actions, words, and even code and products add up to something greater than simply the sum of each part. It spills over and invigorates us.' %}
         <div class="elsa-section__description text-center mb-4 mb-lg-5 wow fadeInUp" data-wow-delay="0.125s">
-            Culture is notoriously difficult to define. But the collection of our values, people, actions, words, and
-            even
-            code and products add up to something greater than simply the sum of each part. It spills over and
-            invigorates
-            us.
+
         </div>
         <div class="elsa__gallery wow fadeInUp" data-wow-delay="0.25s">
             <div class="row">
@@ -486,73 +494,95 @@
 
 
 <footer class="elsa-footer">
-    <div class="container">
-        <div class="row py-4 py-sm-5">
-            <div class="col-12 col-md-6 col-lg-4 mb-4 elsa-footer__info">
-                <img src="{% static "assets/v2/assets/images/white-logo.svg" %}" height="34" alt="ELSA Speak"
-                     class="mb-3">
-                <div class="mb-3">
-                    <p class="mb-0">Email:&nbsp;<a class="text-white" href="mailto:support@elsanow.io">support@elsanow.io</a>
-                    </p>
-                    <p class="mb-0">Hotline:&nbsp;<a class="text-white" href="tel:+84904065063">+84 904 065 063</a></p>
+        <div class="container">
+            <div class="row py-4 py-sm-5">
+                <div class="col-12 col-md-6 col-lg-4 mb-4 elsa-footer__info">
+                    <img src="{% static "assets/v2/assets/images/white-logo.svg" %}" height="34" alt="ELSA Speak"
+                         class="mb-3">
+                    <div class="mb-3">
+                        <p class="mb-0">Email:&nbsp;<a class="text-white" href="mailto:support@elsanow.io">support@elsanow.io</a>
+                        </p>
+                        <p class="mb-0">Hotline:&nbsp;<a class="text-white" href="tel:+84904065063">+84 904 065 063</a></p>
+                    </div>
+                    <p class="m-0">121 Day Street, San Francisco, CA 94131</p>
+                    <p class="m-0 mt-2">{% trans "Working Hours (GMT+7): 09:00 AM - 18:00 PM (Monday - Friday)" %}</p>
+                    <p class="m-0 mt-2">{% trans "Office in Vietnam:" %}</p>
+                    <p class="m-0 mt-2">{% trans "ELSA Co.Ltd, 453/123 Le Van Sy, Ward 12, District 3, HCMC" %}</p>
                 </div>
-                <p class="m-0">121 Day Street, San Francisco, CA 94131</p>
-                <p class="m-0 mt-2">Working Hours (GMT+7): 09:00 AM - 18:00 PM (Monday - Friday)</p>
+                <div class="col-12 col-sm-6 col-md-3 col-lg-2">
+                    <ul class="elsa-footer__links list-unstyled mb-0">
+                        <li>
+                            <a href="/home">
+                             {% trans "Home" %}
+                        </a>
+                        </li>
+                        <li><a href="/products">{% trans "Product" %}</a></li>
+                        <li><a href="/home">{% trans "Pro Memberships" %}</a></li>
+                        <li><a href="/faqs">{% trans "FAQs" %}</a></li>
+                        <li>
+                                 {% if LANGUAGE_CODE == 'vi' %}
+                                    <a href="/terms-vn">
+                                    {% else %}
+                                     <a href="/terms">
+                            {% endif %}
+                                {% trans "Terms" %}
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-12 col-sm-6 col-md-3 col-lg-2">
+                    <ul class="elsa-footer__links list-unstyled mb-0">
+                        <li><a href="/about">{% trans "Company" %}</a></li>
+                        <li><a href="/careers">{% trans "Careers" %}</a></li>
+                        <li><a href="/contact">{% trans "Contact us" %}</a></li>
+                        <li><a href="https://blog.elsaspeak.com/" target="_blank">{% trans "Blogs" %}</a></li>
+                        <li>
+                            {% if LANGUAGE_CODE == 'vi' %}
+                                    <a href="/privacy-vn">
+                                    {% else %}
+                                     <a href="/privacy">
+                            {% endif %}
+
+                                {% trans "Privacy" %}</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-12 col-lg-4 mt-4 mt-md-0">
+                    <div class="mb-2">{% trans "Newsletter" %}</div>
+                    <div class="text-secondary">
+                        {% trans "Please enter your email if want to receive updates on our progress. We won't spam you, ever." %}
+                    </div>
+                    <form action="#" class="elsa__newsletter mt-4">
+                        <i class="elsa-icon icon-email text-warning"></i>
+                        <input type="text" class="form-control" placeholder="{% trans "Your Email" %}">
+                        <button class="btn btn-submit text-success">
+                            <i class="elsa-icon icon-arrow-circle-right"></i>
+                        </button>
+                    </form>
+                </div>
             </div>
-            <div class="col-12 col-sm-6 col-md-3 col-lg-2">
-                <ul class="elsa-footer__links list-unstyled mb-0">
-                    <li><a href="/home">Home</a></li>
-                    <li><a href="/products">Product</a></li>
-                    <li><a href="/home">Pro Memberships</a></li>
-                    <li><a href="/faqs">FAQs</a></li>
-                    <li><a href="/terms">Terms</a></li>
+            <div class="elsa-footer__copyright d-flex flex-column flex-sm-row align-items-center py-3">
+                <p class="m-0">ELSA © 2018 All rights reserved</p>
+                <ul class="elsa-footer__social d-flex align-items-center list-unstyled mb-0 mt-4 mt-sm-0 mx-auto mx-sm-0 ml-sm-auto">
+                    <li class="px-2">
+                        <a href="https://www.facebook.com/elsaspeak" target="_blank" class="px-1">
+                            <i class="elsa-icon icon-facebook"></i>
+                        </a>
+                    </li>
+                    <li class="px-2">
+                        <a href="https://twitter.com/elsa_speak" target="_blank" class="px-1">
+                            <i class="elsa-icon icon-twitter"></i>
+                        </a>
+                    </li>
+                    <li class="px-2">
+                        <a href="https://www.instagram.com/elsa_speak" target="_blank" class="px-1">
+                            <i class="elsa-icon icon-instagram"></i>
+                        </a>
+                    </li>
                 </ul>
             </div>
-            <div class="col-12 col-sm-6 col-md-3 col-lg-2">
-                <ul class="elsa-footer__links list-unstyled mb-0">
-                    <li><a href="/about">Company</a></li>
-                    <li><a href="/careers">Careers</a></li>
-                    <li><a href="/contact">Contact us</a></li>
-                    <li><a href="https://blog.elsaspeak.com/" target="_blank">Blogs</a></li>
-                    <li><a href="/privacy">Privacy</a></li>
-                </ul>
-            </div>
-            <div class="col-12 col-lg-4 mt-4 mt-md-0">
-                <div class="mb-2">Newsletter</div>
-                <div class="text-secondary">Please enter your email if want to receive updates on our progress. We won't
-                    spam you, ever.
-                </div>
-                <form action="#" class="elsa__newsletter mt-4">
-                    <i class="elsa-icon icon-email text-warning"></i>
-                    <input type="text" class="form-control" placeholder="Your Email">
-                    <button class="btn btn-submit text-success">
-                        <i class="elsa-icon icon-arrow-circle-right"></i>
-                    </button>
-                </form>
-            </div>
         </div>
-        <div class="elsa-footer__copyright d-flex flex-column flex-sm-row align-items-center py-3">
-            <p class="m-0">ELSA © 2018 All rights reserved</p>
-            <ul class="elsa-footer__social d-flex align-items-center list-unstyled mb-0 mt-4 mt-sm-0 mx-auto mx-sm-0 ml-sm-auto">
-                <li class="px-2">
-                    <a href="" class="px-1">
-                        <i class="elsa-icon icon-facebook"></i>
-                    </a>
-                </li>
-                <li class="px-2">
-                    <a href="" class="px-1">
-                        <i class="elsa-icon icon-twitter"></i>
-                    </a>
-                </li>
-                <li class="px-2">
-                    <a href="" class="px-1">
-                        <i class="elsa-icon icon-instagram"></i>
-                    </a>
-                </li>
-            </ul>
-        </div>
-    </div>
-</footer>
+    </footer>
 
 
 <!-- build:js ./assets/scripts/vendor.js -->
@@ -560,6 +590,7 @@
 
 <script src="{% static "assets/v2/assets/scripts/vendor.js" %}"></script>
 <script src="{% static "assets/v2/assets/scripts/main.js" %}"></script>
+<script src="{% static "assets/v2/assets/scripts/home.js" %}?v=0.0.1"></script>
 <!-- endbuild -->
 
 </body>
