@@ -239,7 +239,7 @@ msgstr ""
 #: templates/pages/v2/contact.html:261 templates/pages/v2/faq.html:737
 #: templates/pages/v2/index.html:574 templates/pages/v2/product.html:513
 msgid "Office in Vietnam:"
-msgstr "Văn phòng tại Việt Nam"
+msgstr "Văn phòng tại Việt Nam: <br/>CÔNG TY TNHH ELSA"
 
 #: templates/pages/v2/about.html:496 templates/pages/v2/careers.html:1157
 #: templates/pages/v2/contact.html:262 templates/pages/v2/faq.html:738
@@ -251,7 +251,7 @@ msgstr "453/123 Lê Văn Sỹ, Phường 12, Quận 3, TP.HCM"
 #: templates/pages/v2/contact.html:272 templates/pages/v2/faq.html:748
 #: templates/pages/v2/index.html:585 templates/pages/v2/product.html:524
 msgid "Pro Memberships"
-msgstr "Gói tài khoản PRO"
+msgstr "Gói ELSA PRO"
 
 #: templates/pages/v2/about.html:508 templates/pages/v2/careers.html:1169
 #: templates/pages/v2/contact.html:274 templates/pages/v2/faq.html:750

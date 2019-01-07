@@ -644,8 +644,10 @@
                         Tương lai
                         con tiến nhanh</h2>
                     <div class="elsa-section__description text-center text-center mx-auto mb-4 mb-lg-4 mb-xl-5 text-body wow fadeInUp"
-                         data-wow-delay="0.125s">Tiết kiệm <span class="text-danger font-weight-bold">80%</span>
-                        đăng ký trong tháng này
+                         data-wow-delay="0.125s">
+                        Đăng ký ngay để nhận ưu đãi <span class="text-danger font-weight-bold">80%</span><br/>
+                        THỜI GIAN CHỈ CÒN:
+                         <div id="countdown"></div>
                     </div>
                     <div class="alert alert-danger" id="error" style="display: none">
                         <ul>
@@ -823,7 +825,36 @@
 
 <script src="{% static "assets/family/scripts/main.js" %}"></script>
 <script src="{% static "assets/family/scripts/family.js" %}"></script>
+<script src="{% static "assets/js/moment.js" %}"></script>
+<script src="{% static "assets/vn/js/jquery.countdown.min.js" %}"></script>
+    <script type="text/javascript">
+     var today = moment();
+     var tomorrow = moment(today).add(1, 'days').format("YYYY/MM/DD");
+      $('#countdown').countdown(tomorrow, function(event) {
+            var html = '<div class="label-time">%D <div class="text">ngày</div></div>' +
+                '<div class="label-time">%H <div class="text">giờ</div></div>' +
+                '<div class="label-time">%M <div class="text">phút</div></div>' +
+                '<div class="label-time">%S <div class="text">giây</div></div>';
+            $(this).html(event.strftime(html));
+      });
+    </script>
+    <style>
+        .label-time{
+            display: inline-block;
+            position: relative;
+            width: 68px;
+            height: 85px;
+            background: #27405A;
+            color: #fff;
+            font-size: 30px;
+            border-radius: 5px;
+            margin: 5px;
+        }
+        .label-time .text{
+            font-size: 18px;
+        }
 
+    </style>
 </body>
 
 </html>
