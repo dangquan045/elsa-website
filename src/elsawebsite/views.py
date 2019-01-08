@@ -2625,6 +2625,10 @@ class Careersv2(View):
 	def get(self, request):
 		return render(request, 'pages/v2/careers.html')
 
+class Careersv3(View):
+	def get(self, request):
+		return render(request, 'pages/v3/careers.html')
+
 class Home(View):
 	def get(self, request):
 		return render(request, 'pages/v2/index.html')

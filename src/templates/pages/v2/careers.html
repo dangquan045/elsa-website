@@ -100,99 +100,99 @@
 
 <body class="">
 <nav class="elsa-navbar navbar navbar-expand-md navbar-light bg-white">
-    <div class="container-fluid">
-        <a class="navbar-brand mr-4" href="/home">
-            <img src="{% static "assets/v2/assets/images/logo.svg" %}" height="41" alt="">
-        </a>
-        <button class="navbar-toggler border-0" type="button" data-toggle="collapse"
-                data-target="#navbarSupportedContent"
-                aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
+		<div class="container-fluid">
+				<a class="navbar-brand mr-4" href="/home">
+						<img src="{% static "assets/v2/assets/images/logo.svg" %}" height="41" alt="">
+				</a>
+				<button class="navbar-toggler border-0" type="button" data-toggle="collapse"
+								data-target="#navbarSupportedContent"
+								aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+						<span class="navbar-toggler-icon"></span>
+				</button>
 
-        <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav mr-auto">
-                <li class="nav-item ">
-                    <a class="nav-link" href="/home">{% trans 'Home' %}
-                        <span class="sr-only">(current)</span></a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="/products">{% trans 'Product' %}</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="/faqs">{% trans 'FAQs' %}</a>
-                </li>
-                <li class="nav-item dropdown active">
-                    <a class="nav-link" href="#" id="navbarCompanyDropdown" role="button" data-toggle="dropdown"
-                       aria-haspopup="true"
-                       aria-expanded="false">
-                        {% trans 'Company' %}
-                    </a>
-                    <div class="dropdown-menu" aria-labelledby="navbarCompanyDropdown">
-                        <a class="dropdown-item d-flex align-items-center" href="/about">
-                            <i class="elsa-icon icon-info mr-3"></i>
-                            {% trans 'About us' %}
-                        </a>
-                        <a class="dropdown-item d-flex align-items-center" href="/contact">
-                            <i class="elsa-icon icon-phone mr-3"></i>
-                            {% trans 'Contact' %}
-                        </a>
-                        <a class="dropdown-item d-flex align-items-center" href="/careers">
-                            <i class="elsa-icon icon-job mr-3"></i>
-                            {% trans 'Careers' %}
-                        </a>
-                    </div>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="https://blog.elsaspeak.com/" target="_blank">{% trans 'Blogs' %}</a>
-                </li>
-            </ul>
-           <div id="download-box" class="d-md-flex align-items-center ml-auto">
-                <form id="languageForm" action="{% url 'set_language' %}" method="post">
-                    {% csrf_token %}
-                    <input name="next" type="hidden" value="{{ redirect_to }}" />
-                    <input id="lang" name="language" type="hidden" value="en" />
-                </form>
-                <ul class="navbar-nav">
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="navbarLanguage" role="button"
-                           data-toggle="dropdown"
-                           aria-haspopup="true" aria-expanded="false">
-                            {% trans 'Languages:' %}
-                            {% get_current_language as LANGUAGE_CODE %}
-                            <span class="text-body font-weight-bold">
+				<div class="collapse navbar-collapse" id="navbarSupportedContent">
+						<ul class="navbar-nav mr-auto">
+								<li class="nav-item ">
+										<a class="nav-link" href="/home">{% trans 'Home' %}
+												<span class="sr-only">(current)</span></a>
+								</li>
+								<li class="nav-item">
+										<a class="nav-link" href="/products">{% trans 'Product' %}</a>
+								</li>
+								<li class="nav-item">
+										<a class="nav-link" href="/faqs">{% trans 'FAQs' %}</a>
+								</li>
+								<li class="nav-item dropdown active">
+										<a class="nav-link" href="#" id="navbarCompanyDropdown" role="button" data-toggle="dropdown"
+											 aria-haspopup="true"
+											 aria-expanded="false">
+												{% trans 'Company' %}
+										</a>
+										<div class="dropdown-menu" aria-labelledby="navbarCompanyDropdown">
+												<a class="dropdown-item d-flex align-items-center" href="/about">
+														<i class="elsa-icon icon-info mr-3"></i>
+														{% trans 'About us' %}
+												</a>
+												<a class="dropdown-item d-flex align-items-center" href="/contact">
+														<i class="elsa-icon icon-phone mr-3"></i>
+														{% trans 'Contact' %}
+												</a>
+												<a class="dropdown-item d-flex align-items-center" href="/careers">
+														<i class="elsa-icon icon-job mr-3"></i>
+														{% trans 'Careers' %}
+												</a>
+										</div>
+								</li>
+								<li class="nav-item">
+										<a class="nav-link" href="https://blog.elsaspeak.com/" target="_blank">{% trans 'Blogs' %}</a>
+								</li>
+						</ul>
+					 <div id="download-box" class="d-md-flex align-items-center ml-auto">
+								<form id="languageForm" action="{% url 'set_language' %}" method="post">
+										{% csrf_token %}
+										<input name="next" type="hidden" value="{{ redirect_to }}" />
+										<input id="lang" name="language" type="hidden" value="en" />
+								</form>
+								<ul class="navbar-nav">
+										<li class="nav-item dropdown">
+												<a class="nav-link dropdown-toggle" href="#" id="navbarLanguage" role="button"
+													 data-toggle="dropdown"
+													 aria-haspopup="true" aria-expanded="false">
+														{% trans 'Languages:' %}
+														{% get_current_language as LANGUAGE_CODE %}
+														<span class="text-body font-weight-bold">
 
-                                {% if LANGUAGE_CODE == 'vi' %}
-                                    VI
-                                    {% else %}
-                                    EN
-                                {% endif %}
-                            </span>
-                        </a>
-                        <div class="dropdown-menu" aria-labelledby="navbarLanguage">
-                            <a class="dropdown-item" href="javascript:;" onclick="changeLanguage('vi')">Tiếng việt</a>
-                            <a class="dropdown-item" href="javascript:;" onclick="changeLanguage('en')">English</a>
-                        </div>
-                    </li>
-                </ul>
+																{% if LANGUAGE_CODE == 'vi' %}
+																		VI
+																		{% else %}
+																		EN
+																{% endif %}
+														</span>
+												</a>
+												<div class="dropdown-menu" aria-labelledby="navbarLanguage">
+														<a class="dropdown-item" href="javascript:;" onclick="changeLanguage('vi')">Tiếng việt</a>
+														<a class="dropdown-item" href="javascript:;" onclick="changeLanguage('en')">English</a>
+												</div>
+										</li>
+								</ul>
 
-                <ul class="navbar-nav elsa-navbar--app flex-row justify-content-center">
-                    <li class="nav-item mr-3 mr-md-2 mr-lg-3">
-                        <a class="nav-link py-2 px-md-0"
-                           href="https://itunes.apple.com/us/app/elsa-speak/id1083804886">
-                            <img src="{% static "assets/v2/assets/images/app-store.svg" %}" alt="" height="44">
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link py-2 px-md-0"
-                           href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa">
-                            <img src="{% static "assets/v2/assets/images/play-store.svg" %}" alt="" height="44">
-                        </a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </div>
+								<ul class="navbar-nav elsa-navbar--app flex-row justify-content-center">
+										<li class="nav-item mr-3 mr-md-2 mr-lg-3">
+												<a class="nav-link py-2 px-md-0"
+													 href="https://itunes.apple.com/us/app/elsa-speak/id1083804886">
+														<img src="{% static "assets/v2/assets/images/app-store.svg" %}" alt="" height="44">
+												</a>
+										</li>
+										<li class="nav-item">
+												<a class="nav-link py-2 px-md-0"
+													 href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa">
+														<img src="{% static "assets/v2/assets/images/play-store.svg" %}" alt="" height="44">
+												</a>
+										</li>
+								</ul>
+						</div>
+				</div>
+		</div>
 </nav>
 
 <section class="elsa-section elsa-top-banner">
@@ -203,8 +203,8 @@
 										<article class="intro">
 												<h2>{% trans 'Join the Elsa team' %}</h2>
 												<p>
-                                                    {% trans 'ELSA Corp. is a rising star startup founded in San Francisco with engineering office in Lisbon. Our vision is to enable everyone to speak foreign languages with full confidence, which helps to reach a better life and career opportunities.' %}
-                                                    </p>
+																										{% trans 'ELSA Corp. is a rising star startup founded in San Francisco with engineering office in Lisbon. Our vision is to enable everyone to speak foreign languages with full confidence, which helps to reach a better life and career opportunities.' %}
+																										</p>
 										</article>
 								</div>
 						</div>
@@ -220,8 +220,8 @@
 										<div class="head">
 												<h2>{% trans 'Open Positions' %}</h2>
 												<p>
-                                                    {% trans 'Speak English in short fun dialogues. Get instant feedback from proprietary artificial intelligence technology.' %}
-                                                    </p>
+																										{% trans 'Speak English in short fun dialogues. Get instant feedback from proprietary artificial intelligence technology.' %}
+																										</p>
 										</div>
 								</div>
 								<div class="col-lg-12">
@@ -236,6 +236,15 @@
 														</tr>
 														</thead>
 														<tbody>
+														<tr>
+																<td>Senior Product Manager (Social and Growth)
+																</td>
+																<td>Product</td>
+																<td>Flexible</td>
+																<td>
+																		<a class="btn-view-job" href="#senior-product-manager" data-id="senior-product-manager" data-title="senior-product-manager"></a>
+																</td>
+														</tr>
 														<tr>
 																<td>Senior Designer</td>
 																<td>Design</td>
@@ -378,6 +387,7 @@
 								<div class="elsa-list-career">
 										<h4>JOB TITLE</h4>
 										<ul class="list-job">
+												<li><a data-id="senior-product-manager" class="senior-product-manager" href="#senior-product-manager">Senior Product Manager (Social and Growth)</a></li>
 												<li><a data-id="senior-design" class="senior-design" href="#senior-design">Senior
 														Designer</a></li>
 												<li><a data-id="backend-engineer" class="backend-engineer" href="#backend-engineer">Backend
@@ -399,6 +409,70 @@
 										</ul>
 								</div>
 								<div class="elsa-section-form">
+									<div id="senior-product-manager" class="form_apply">
+											<h4>Job Description</h4>
+											<p class="des">
+												We are seeking a Senior Product Manager with a passion for educational games to help bring amazing machine learning technology to the palms of English learners across the world!
+
+												Want to design the ultimate solution for 1.5 Billion English learners around the world? Join Elsa, an artificial intelligence-powered app that teaches people to speak English.
+
+												We’re on a mission to help people to speak English with confidence, and empower them to reach their potential. Since launching in 2016, we grew organically to over 3 million users worldwide.
+
+
+												As the senior PM of Virality and Growth, you will have opportunities to lead a full-stack growth team (design and engineering) to launch growth initiatives in an agile product development environment.
+
+												Elsa has offices in Silicon Valley (USA), Lisbon (Portugal), and Saigon (Vietnam).
+											</p>
+											<h4 class="mt-4">Responsibilities</h4>
+
+											<ul>
+													<li><p class="des"> Focus on driving virality and monetization for the core product
+Run a full-stack growth team.</p></li>
+													<li><p class="des"> Develop overall growth strategy which comprises of new customer acquisitions, monetization and virality across all channels and platforms</p>
+													</li>
+													<li><p class="des">Adopt a user and data-driven approach to product development - by marrying both quantitative (AB testing) and qualitative (user research & usability testing) in order to drive compounding improvements across all funnel metrics </p>
+													</li>
+													<li><p class="des">Develop and execute on monetization strategy, including pricing and packaging, and funnel metrics across activation, conversion, upgrades, and retention. </p>
+													<li><p class="des">Launch and optimize customer communication channels; optimized email and push campaigns </p>
+													<li><p class="des">Segment users based on quantitative and qualitative data and advised on product roadmap, product positioning, product messaging, and partnership opportunities</p>
+													<li><p class="des">Work with a remote team (located in Silicon Valley, Portugal, and Vietnam)</p></li>
+													<li><p class="des">Provide strategic design thinking and leadership</p></li>
+											</ul>
+											<h4 class="mt-4">Requirements</h4>
+											<ul>
+													<li><p class="des">Demonstrated success with 5+ years as a Growth PM for mobile consumer apps or gaming apps</p></li>
+
+													<li><p class="des">Proven track record of achieving goals in virality and monetization </p></li>
+													<li><p class="des">Passion for growing an education product in an international audience</p></li>
+													<li><p class="des">Strong ability to lead a full stack growth team to rapidly iterate on new growth experiments</p>
+													</li>
+													<li><p class="des">Deep understanding of virality and social gaming techniques </p></li>
+													<li><p class="des"> Excellent understanding of Apple's interface design guidelines and
+															Android design guidelines</p></li>
+													<li><p class="des">Experience working with remote teams; experience working as a full-time member of a fast-paced product company</p></li>
+											</ul>
+											<h4 class="mt-4">What we offer</h4>
+											<ul>
+													<li><p class="des">Flexible hours (remote is OK)</p></li>
+													<li><p class="des">Room to grow professionally</p></li>
+													<li><p class="des">Silicon Valley startup experience</p></li>
+													<li><p class="des">Opportunities to travel</p></li>
+													<li><p class="des">Opportunity to work on a mission that can transform the lives of 1.5
+															billion language learners around the world</p></li>
+
+											</ul>
+
+											<h4 class="mt-4">To Apply</h4>
+											<p class="des">Email <a href="mailto:people@elsanow.io">people@elsanow.io</a> with:</p>
+											<ul>
+													<li><p class="des">Your portfolio of work</p></li>
+
+													<li><p class="des">Your LinkedIn profile or CV</p></li>
+													<li><p class="des">Your dream job when you were a child</p></li>
+
+											</ul>
+
+									</div>
 										<div id="senior-design" class="form_apply">
 												<h4>Job Description</h4>
 												<p class="des">
@@ -430,14 +504,14 @@
 														<li><p class="des">Break any design problem down into viable actionable chunks and solve
 																them with clarity</p>
 														</li>
-														<li><p class="des">BCreate and ensure a consistent Elsa brand across iOS, Android, and web
+														<li><p class="des">Create and ensure a consistent Elsa brand across iOS, Android, and web
 																platforms</p>
-														<li><p class="des">BExecute on all parts of the design process: design direction,
+														<li><p class="des">Execute on all parts of the design process: design direction,
 																user-research, ideation,
 																flows, mockups, visual design, spec & asset production, usability testing</p>
-														<li><p class="des">BWork with a remote team (located in Silicon Valley, Portugal, and
+														<li><p class="des">Work with a remote team (located in Silicon Valley, Portugal, and
 																Vietnam)</p>
-														<li><p class="des">BProvide strategic design thinking and leadership</p></li>
+														<li><p class="des">Provide strategic design thinking and leadership</p></li>
 												</ul>
 												<h4 class="mt-4">Requirements</h4>
 												<ul>
@@ -1155,95 +1229,95 @@
 
 
 <footer class="elsa-footer">
-        <div class="container">
-            <div class="row py-4 py-sm-5">
-                <div class="col-12 col-md-6 col-lg-4 mb-4 elsa-footer__info">
-                    <img src="{% static "assets/v2/assets/images/white-logo.svg" %}" height="34" alt="ELSA Speak"
-                         class="mb-3">
-                    <div class="mb-3">
-                        <p class="mb-0">Email:&nbsp;<a class="text-white" href="mailto:support@elsanow.io">support@elsanow.io</a>
-                        </p>
-                        <p class="mb-0">Hotline:&nbsp;<a class="text-white" href="tel:+84904065063">+84 904 065 063</a></p>
-                    </div>
-                    <p class="m-0">121 Day Street, San Francisco, CA 94131</p>
-                    <p class="m-0 mt-2">{% trans "Working Hours (GMT+7): 09:00 AM - 18:00 PM (Monday - Friday)" %}</p>
-                    <p class="m-0 mt-2">{% trans "Office in Vietnam:" %}</p>
-                    <p class="m-0 mt-2">{% trans "ELSA Co.Ltd, 453/123 Le Van Sy, Ward 12, District 3, HCMC" %}</p>
-                </div>
-                <div class="col-12 col-sm-6 col-md-3 col-lg-2">
-                    <ul class="elsa-footer__links list-unstyled mb-0">
-                        <li>
-                            <a href="/home">
-                             {% trans "Home" %}
-                        </a>
-                        </li>
-                        <li><a href="/products">{% trans "Product" %}</a></li>
-                        <li><a href="/promembership">{% trans "Pro Memberships" %}</a></li>
-                        <li><a href="/faqs">{% trans "FAQs" %}</a></li>
-                        <li>
-                                 {% if LANGUAGE_CODE == 'vi' %}
-                                    <a href="/terms-vn">
-                                    {% else %}
-                                     <a href="/terms">
-                            {% endif %}
-                                {% trans "Terms" %}
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-                <div class="col-12 col-sm-6 col-md-3 col-lg-2">
-                    <ul class="elsa-footer__links list-unstyled mb-0">
-                        <li><a href="/about">{% trans "Company" %}</a></li>
-                        <li><a href="/careers">{% trans "Careers" %}</a></li>
-                        <li><a href="/contact">{% trans "Contact us" %}</a></li>
-                        <li><a href="https://blog.elsaspeak.com/" target="_blank">{% trans "Blogs" %}</a></li>
-                        <li>
-                            {% if LANGUAGE_CODE == 'vi' %}
-                                    <a href="/privacy-vn">
-                                    {% else %}
-                                     <a href="/privacy">
-                            {% endif %}
+				<div class="container">
+						<div class="row py-4 py-sm-5">
+								<div class="col-12 col-md-6 col-lg-4 mb-4 elsa-footer__info">
+										<img src="{% static "assets/v2/assets/images/white-logo.svg" %}" height="34" alt="ELSA Speak"
+												 class="mb-3">
+										<div class="mb-3">
+												<p class="mb-0">Email:&nbsp;<a class="text-white" href="mailto:support@elsanow.io">support@elsanow.io</a>
+												</p>
+												<p class="mb-0">Hotline:&nbsp;<a class="text-white" href="tel:+84904065063">+84 904 065 063</a></p>
+										</div>
+										<p class="m-0">121 Day Street, San Francisco, CA 94131</p>
+										<p class="m-0 mt-2">{% trans "Working Hours (GMT+7): 09:00 AM - 18:00 PM (Monday - Friday)" %}</p>
+										<p class="m-0 mt-2">{% trans "Office in Vietnam:" %}</p>
+										<p class="m-0 mt-2">{% trans "ELSA Co.Ltd, 453/123 Le Van Sy, Ward 12, District 3, HCMC" %}</p>
+								</div>
+								<div class="col-12 col-sm-6 col-md-3 col-lg-2">
+										<ul class="elsa-footer__links list-unstyled mb-0">
+												<li>
+														<a href="/home">
+														 {% trans "Home" %}
+												</a>
+												</li>
+												<li><a href="/products">{% trans "Product" %}</a></li>
+												<li><a href="/promembership">{% trans "Pro Memberships" %}</a></li>
+												<li><a href="/faqs">{% trans "FAQs" %}</a></li>
+												<li>
+																 {% if LANGUAGE_CODE == 'vi' %}
+																		<a href="/terms-vn">
+																		{% else %}
+																		 <a href="/terms">
+														{% endif %}
+																{% trans "Terms" %}
+														</a>
+												</li>
+										</ul>
+								</div>
+								<div class="col-12 col-sm-6 col-md-3 col-lg-2">
+										<ul class="elsa-footer__links list-unstyled mb-0">
+												<li><a href="/about">{% trans "Company" %}</a></li>
+												<li><a href="/careers">{% trans "Careers" %}</a></li>
+												<li><a href="/contact">{% trans "Contact us" %}</a></li>
+												<li><a href="https://blog.elsaspeak.com/" target="_blank">{% trans "Blogs" %}</a></li>
+												<li>
+														{% if LANGUAGE_CODE == 'vi' %}
+																		<a href="/privacy-vn">
+																		{% else %}
+																		 <a href="/privacy">
+														{% endif %}
 
-                                {% trans "Privacy" %}</a>
-                        </li>
-                    </ul>
-                </div>
-                <div class="col-12 col-lg-4 mt-4 mt-md-0">
-                    <div class="mb-2">{% trans "Newsletter" %}</div>
-                    <div class="text-secondary">
-                        {% trans "Please enter your email if want to receive updates on our progress. We won't spam you, ever." %}
-                    </div>
-                    <form action="#" class="elsa__newsletter mt-4">
-                        <i class="elsa-icon icon-email text-warning"></i>
-                        <input type="text" class="form-control" placeholder="{% trans "Your Email" %}">
-                        <button class="btn btn-submit text-success">
-                            <i class="elsa-icon icon-arrow-circle-right"></i>
-                        </button>
-                    </form>
-                </div>
-            </div>
-            <div class="elsa-footer__copyright d-flex flex-column flex-sm-row align-items-center py-3">
-                <p class="m-0">ELSA © 2018 All rights reserved</p>
-                <ul class="elsa-footer__social d-flex align-items-center list-unstyled mb-0 mt-4 mt-sm-0 mx-auto mx-sm-0 ml-sm-auto">
-                    <li class="px-2">
-                        <a href="https://www.facebook.com/elsaspeak" target="_blank" class="px-1">
-                            <i class="elsa-icon icon-facebook"></i>
-                        </a>
-                    </li>
-                    <li class="px-2">
-                        <a href="https://twitter.com/elsa_speak" target="_blank" class="px-1">
-                            <i class="elsa-icon icon-twitter"></i>
-                        </a>
-                    </li>
-                    <li class="px-2">
-                        <a href="https://www.instagram.com/elsa_speak" target="_blank" class="px-1">
-                            <i class="elsa-icon icon-instagram"></i>
-                        </a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </footer>
+																{% trans "Privacy" %}</a>
+												</li>
+										</ul>
+								</div>
+								<div class="col-12 col-lg-4 mt-4 mt-md-0">
+										<div class="mb-2">{% trans "Newsletter" %}</div>
+										<div class="text-secondary">
+												{% trans "Please enter your email if want to receive updates on our progress. We won't spam you, ever." %}
+										</div>
+										<form action="#" class="elsa__newsletter mt-4">
+												<i class="elsa-icon icon-email text-warning"></i>
+												<input type="text" class="form-control" placeholder="{% trans "Your Email" %}">
+												<button class="btn btn-submit text-success">
+														<i class="elsa-icon icon-arrow-circle-right"></i>
+												</button>
+										</form>
+								</div>
+						</div>
+						<div class="elsa-footer__copyright d-flex flex-column flex-sm-row align-items-center py-3">
+								<p class="m-0">ELSA © 2018 All rights reserved</p>
+								<ul class="elsa-footer__social d-flex align-items-center list-unstyled mb-0 mt-4 mt-sm-0 mx-auto mx-sm-0 ml-sm-auto">
+										<li class="px-2">
+												<a href="https://www.facebook.com/elsaspeak" target="_blank" class="px-1">
+														<i class="elsa-icon icon-facebook"></i>
+												</a>
+										</li>
+										<li class="px-2">
+												<a href="https://twitter.com/elsa_speak" target="_blank" class="px-1">
+														<i class="elsa-icon icon-twitter"></i>
+												</a>
+										</li>
+										<li class="px-2">
+												<a href="https://www.instagram.com/elsa_speak" target="_blank" class="px-1">
+														<i class="elsa-icon icon-instagram"></i>
+												</a>
+										</li>
+								</ul>
+						</div>
+				</div>
+		</footer>
 
 
 <!-- build:js ./assets/scripts/vendor.js -->
