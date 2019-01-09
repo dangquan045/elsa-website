@@ -459,6 +459,14 @@ class VP(View):
 # 		'bogo_display': "none !important;"
 # 		})
 
+class ASEM(View):
+	def get(self, request):
+		return render(request, 'pages/misslan_template.html', {
+		"name": "ASEMLINK",
+		"discount_code": "ASEMLINK",
+		"paypal_ID": "Z7YXU5KKQ4MSQ", #shopping cart
+		})
+
 class BacDuong(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
