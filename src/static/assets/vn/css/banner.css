@@ -1,0 +1,50 @@
+.label-time {
+    display: inline-block;
+    position: relative;
+    width: 68px;
+    height: 85px;
+    background: #000000;
+    color: #fff;
+    font-size: 30px;
+    border-radius: 5px;
+    margin: 5px;
+    padding: 7px;
+}
+
+.label-time .text {
+    font-size: 18px;
+}
+
+.banner-tet {
+    position: relative;
+}
+
+#register-left {
+    position: absolute;
+    top: 58%;
+    left: 31%;
+    width: 166px;
+    height: 36px;
+}
+#register-mobile-left{
+    position: absolute;
+    top: 63%;
+    left: 13%;
+    width: 129px;
+    height: 40px;
+}
+#register-mobile-right{
+    position: absolute;
+    top: 63%;
+    right: 9%;
+    width: 129px;
+    height: 40px;
+}
+
+#register-right {
+    position: absolute;
+    top: 58%;
+    right: 31%;
+    width: 166px;
+    height: 36px;
+}

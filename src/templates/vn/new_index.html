@@ -29,7 +29,8 @@
 	<!-- Owl Stylesheets -->
 	<link href="{% static "assets/vn/css/owl.carousel.min.css" %}" rel="stylesheet">
 	<link href="{% static "assets/vn/css/owl.theme.default.min.css" %}" rel="stylesheet">
-	<link href="{% static "assets/vn/css/style.css" %}" rel="stylesheet">
+	<link href="{% static "assets/vn/css/style.css" %}?v=0.0.2" rel="stylesheet">
+	<link href="{% static "assets/vn/css/banner.css" %}" rel="stylesheet">
 
 	<!-- Global site tag (gtag.js) - Google Analytics -->
 	<script async src="https://www.googletagmanager.com/gtag/js?id=UA-123524315-1"></script>
@@ -77,16 +78,16 @@
 	<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PLTDG4D"
 	height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 	<!-- End Google Tag Manager (noscript) -->
-		 <div class="visible-xs visible-sm">
-				<a href="#dangki" class="scrollToDangKy">
-						 <img src="{% static "assets/vn/images/banner_tet_mobile.jpg" %}" class="img-responsive">
-				</a>
+		 <div class="visible-xs visible-sm banner-tet">
+             <img src="{% static "assets/vn/images/banner_tet_mobile.jpg" %}" class="img-responsive">
+				<a href="#dangki" class="scrollToDangKy" id="register-mobile-left"></a>
+				<a href="#dangki" class="scrollToDangKy" id="register-mobile-right"></a>
 
 		</div>
-		<div class="hidden-xs hidden-sm">
-				<a href="#dangki" class="scrollToDangKy">
-						<img src="{% static "assets/vn/images/banner-tet.jpg" %}" class="img-responsive center-block">
-				</a>
+		<div class="hidden-xs hidden-sm banner-tet">
+            <img src="{% static "assets/vn/images/banner-tet.jpg" %}" class="img-responsive center-block">
+				<a href="#dangki" class="scrollToDangKy" id="register-left"></a>
+				<a href="#dangki" class="scrollToDangKy" id="register-right"></a>
 		</div>
 	<section id="banner">
 
@@ -1159,23 +1160,6 @@
             $(this).html(event.strftime(html));
       });
     </script>
-    <style>
-        .label-time{
-            display: inline-block;
-            position: relative;
-            width: 68px;
-            height: 85px;
-            background: #000000;
-            color: #fff;
-            font-size: 30px;
-            border-radius: 5px;
-            margin: 5px;
-            padding: 7px;
-        }
-         .label-time .text{
-            font-size: 18px;
-        }
-    </style>
 	<script type="text/javascript" src="https://crm.zoho.com/crm/javascript/zcga.js"> </script>
 </body>
 </html>
