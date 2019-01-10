@@ -42,7 +42,7 @@ p{font-size: 20px;line-height: 1.4;font-weight:300;}
 .panel-default>.panel-heading+.panel-collapse>.panel-body{font-size: 20px;line-height: 1.4;font-weight:300;}
 footer{min-height: 795px;background: #F7F7F7 url('../images/footer.png') bottom center no-repeat;width:100%;background-size: contain;}
 footer form{
-	height: 659px;
+	height: 800px;
 	background: #FFFFFF;
 	box-shadow: 4px 3px 10px rgba(0, 0, 0, 0.25);
 	border-radius: 11px;
