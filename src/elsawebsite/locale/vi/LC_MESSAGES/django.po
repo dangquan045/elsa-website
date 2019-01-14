@@ -356,7 +356,7 @@ msgid "World's Best English<br/>Pronunciation App"
 msgstr "Ứng dụng học phát âm tiếng Anh<br/> tốt nhất thế giới"
 
 #: templates/pages/v2/index.html:198 templates/pages/v2/index.html:244
-msgid "Downloads app"
+msgid "Download app"
 msgstr "Tải ngay"
 
 #: templates/pages/v2/index.html:207
@@ -411,7 +411,7 @@ msgstr ""
 "Giúp 1.5 tỉ người học tiếng Anh toàn cầu sử dụng ngôn ngữ thành thạo hơn"
 
 #: templates/pages/v2/index.html:314 templates/pages/v2/product.html:206
-msgid "pronounced <br/> more clearly"
+msgid "pronounce <br/> more clearly"
 msgstr "phát âm <br/> rõ hơn"
 
 #: templates/pages/v2/index.html:323 templates/pages/v2/product.html:215
@@ -435,7 +435,7 @@ msgid "Learn common idioms in English"
 msgstr "Học thêm nhiều thành ngữ, cách dùng từ phổ biến trong tiếng Anh"
 
 #: templates/pages/v2/index.html:375 templates/pages/v2/product.html:267
-msgid "more <br/> confident"
+msgid "feel more <br/> confident"
 msgstr "<br/> tự tin hơn"
 
 #: templates/pages/v2/index.html:384 templates/pages/v2/product.html:276
