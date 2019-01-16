@@ -329,7 +329,7 @@ msgstr "Eメール"
 
 #: templates/pages/v2/careers.html:207
 msgid "Join the Elsa team"
-msgstr "Gia nhập đội ngũ ELSA"
+msgstr "Join the Elsa team"
 
 #: templates/pages/v2/careers.html:224
 msgid "Open Positions"
