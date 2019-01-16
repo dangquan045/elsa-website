@@ -2326,7 +2326,14 @@ class RedeemVoucherView(View):
 		session_token = request.POST.get('session_token')
 		server = request.POST.get('server')
 		voucher = request.POST.get('voucher')
-
+		user_ip = ""
+		# print("x_forwarded_for", x_forwarded_for)
+		try:
+			x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
+			if x_forwarded_for:
+				user_ip = x_forwarded_for.split(',')[0]
+			else:
+				user_ip = request.META.get('REMOTE_ADDR')
 		# Change token and url if server is staging
 		if server == 'staging':
 			TOKEN = settings.DEVELOPMENT_TOKEN
@@ -2334,7 +2341,7 @@ class RedeemVoucherView(View):
 		else:
 			TOKEN = settings.PRODUCTION_TOKEN
 			VOUCHER_BASE_URL = settings.VOUCHER_URL
-		headers = {"x-access-token": TOKEN, "x-session-token": session_token}
+		headers = {"x-access-token": TOKEN, "x-session-token": session_token, "X-Forwarded-For": user_ip}
 		VOUCHER_URL = VOUCHER_BASE_URL + voucher
 		# print("***********", headers)
 		# Make call to user server
