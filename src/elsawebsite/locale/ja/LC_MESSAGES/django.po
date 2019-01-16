@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2019-01-16 09:22+0000\n"
+"POT-Creation-Date: 2019-01-16 22:53+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -442,7 +442,7 @@ msgstr "世界各国1.5兆人の英語学習を可能に"
 
 #: templates/pages/v2/index.html:333
 msgid "pronounce <br/> more clearly"
-msgstr "以上のユーザがはっ<br/>きりと発音できるようになったと実感"
+msgstr "pronounce <br/> more clearly"
 
 #: templates/pages/v2/index.html:342 templates/pages/v2/product.html:232
 msgid "Instant and precise feedbacks on every sound you make"
@@ -572,7 +572,7 @@ msgstr ""
 #, fuzzy
 #| msgid "pronounced <br/> more clearly"
 msgid "pronounced <br/> more clearly"
-msgstr "%以上のユーザがはっき<br/>りと発音できるようになったと実感"
+msgstr "pronounced <br/> more clearly"
 
 #: templates/pages/v2/product.html:284
 #, fuzzy

@@ -2244,6 +2244,17 @@ class LoginView(View):
 		}
 		captcha_response = requests.post(CAPTCHA_URL, params=values)
 		result = json.loads(captcha_response.text)['success']
+		user_ip = ""
+		# print("x_forwarded_for", x_forwarded_for)
+		try:
+			x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
+			if x_forwarded_for:
+				user_ip = x_forwarded_for.split(',')[0]
+			else:
+				user_ip = request.META.get('REMOTE_ADDR')
+			# print("ip: ", user_ip)
+		except Exception as e:
+			print("sign up ip failed: ", e)
 
 		# change urls and tokens there's a server params in url
 		if server == 'staging':
@@ -2254,7 +2265,8 @@ class LoginView(View):
 			LOGIN_URL = settings.LOGIN_URL
 			BASE_VOUCHER_URL = settings.VOUCHER_URL
 			TOKEN = settings.PRODUCTION_TOKEN
-		headers = {"x-access-token": TOKEN}
+		headers = {"x-access-token": TOKEN, "X-Forwarded-For": user_ip}
+
 		#debug
 		print(LOGIN_URL, TOKEN)
 
