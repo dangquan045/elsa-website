@@ -2617,6 +2617,8 @@ class Faqs(View):
 	def get(self, request):
 		if(request.LANGUAGE_CODE == 'vi'):
 			template = 'pages/v2/faq_vi.html'
+		elif(request.LANGUAGE_CODE == 'ja'):
+			template = 'pages/v2/faq_ja.html'
 		else:
 			template = 'pages/v2/faq.html'
 		return render(request, template)

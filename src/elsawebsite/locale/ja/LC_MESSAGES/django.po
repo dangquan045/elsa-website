@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2019-01-16 08:27+0000\n"
+"POT-Creation-Date: 2019-01-16 09:22+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -34,6 +34,7 @@ msgstr ""
 #: templates/pages/v2/careers.html:116 templates/pages/v2/careers.html:1313
 #: templates/pages/v2/contact.html:115 templates/pages/v2/contact.html:285
 #: templates/pages/v2/faq.html:115 templates/pages/v2/faq.html:768
+#: templates/pages/v2/faq_ja.html:115 templates/pages/v2/faq_ja.html:569
 #: templates/pages/v2/faq_vi.html:115 templates/pages/v2/faq_vi.html:688
 #: templates/pages/v2/index.html:115 templates/pages/v2/index.html:600
 #: templates/pages/v2/product.html:115 templates/pages/v2/product.html:537
@@ -44,6 +45,7 @@ msgstr "HOME"
 #: templates/pages/v2/careers.html:120 templates/pages/v2/careers.html:1316
 #: templates/pages/v2/contact.html:119 templates/pages/v2/contact.html:288
 #: templates/pages/v2/faq.html:119 templates/pages/v2/faq.html:771
+#: templates/pages/v2/faq_ja.html:119 templates/pages/v2/faq_ja.html:572
 #: templates/pages/v2/faq_vi.html:119 templates/pages/v2/faq_vi.html:691
 #: templates/pages/v2/index.html:119 templates/pages/v2/index.html:603
 #: templates/pages/v2/product.html:119 templates/pages/v2/product.html:540
@@ -54,6 +56,7 @@ msgstr "製品"
 #: templates/pages/v2/careers.html:123 templates/pages/v2/careers.html:1318
 #: templates/pages/v2/contact.html:122 templates/pages/v2/contact.html:290
 #: templates/pages/v2/faq.html:122 templates/pages/v2/faq.html:773
+#: templates/pages/v2/faq_ja.html:122 templates/pages/v2/faq_ja.html:574
 #: templates/pages/v2/faq_vi.html:122 templates/pages/v2/faq_vi.html:693
 #: templates/pages/v2/index.html:122 templates/pages/v2/index.html:605
 #: templates/pages/v2/product.html:122 templates/pages/v2/product.html:542
@@ -64,6 +67,7 @@ msgstr "FAQs"
 #: templates/pages/v2/careers.html:129 templates/pages/v2/careers.html:1332
 #: templates/pages/v2/contact.html:128 templates/pages/v2/contact.html:304
 #: templates/pages/v2/faq.html:128 templates/pages/v2/faq.html:787
+#: templates/pages/v2/faq_ja.html:128 templates/pages/v2/faq_ja.html:588
 #: templates/pages/v2/faq_vi.html:128 templates/pages/v2/faq_vi.html:707
 #: templates/pages/v2/index.html:128 templates/pages/v2/index.html:619
 #: templates/pages/v2/product.html:128 templates/pages/v2/product.html:556
@@ -72,15 +76,15 @@ msgstr "企業情報"
 
 #: templates/pages/v2/about.html:133 templates/pages/v2/careers.html:134
 #: templates/pages/v2/contact.html:133 templates/pages/v2/faq.html:133
-#: templates/pages/v2/faq_vi.html:133 templates/pages/v2/index.html:133
-#: templates/pages/v2/product.html:133
+#: templates/pages/v2/faq_ja.html:133 templates/pages/v2/faq_vi.html:133
+#: templates/pages/v2/index.html:133 templates/pages/v2/product.html:133
 msgid "About us"
 msgstr "ELSAについて"
 
 #: templates/pages/v2/about.html:137 templates/pages/v2/careers.html:138
 #: templates/pages/v2/contact.html:137 templates/pages/v2/faq.html:137
-#: templates/pages/v2/faq_vi.html:137 templates/pages/v2/index.html:137
-#: templates/pages/v2/product.html:137
+#: templates/pages/v2/faq_ja.html:137 templates/pages/v2/faq_vi.html:137
+#: templates/pages/v2/index.html:137 templates/pages/v2/product.html:137
 msgid "Contact"
 msgstr "お問い合わせ"
 
@@ -88,6 +92,7 @@ msgstr "お問い合わせ"
 #: templates/pages/v2/careers.html:142 templates/pages/v2/careers.html:1333
 #: templates/pages/v2/contact.html:141 templates/pages/v2/contact.html:305
 #: templates/pages/v2/faq.html:141 templates/pages/v2/faq.html:788
+#: templates/pages/v2/faq_ja.html:141 templates/pages/v2/faq_ja.html:589
 #: templates/pages/v2/faq_vi.html:141 templates/pages/v2/faq_vi.html:708
 #: templates/pages/v2/index.html:141 templates/pages/v2/index.html:620
 #: templates/pages/v2/product.html:141 templates/pages/v2/product.html:557
@@ -98,6 +103,7 @@ msgstr "採用情報"
 #: templates/pages/v2/careers.html:147 templates/pages/v2/careers.html:1335
 #: templates/pages/v2/contact.html:146 templates/pages/v2/contact.html:307
 #: templates/pages/v2/faq.html:146 templates/pages/v2/faq.html:790
+#: templates/pages/v2/faq_ja.html:146 templates/pages/v2/faq_ja.html:591
 #: templates/pages/v2/faq_vi.html:146 templates/pages/v2/faq_vi.html:710
 #: templates/pages/v2/index.html:146 templates/pages/v2/index.html:622
 #: templates/pages/v2/product.html:146 templates/pages/v2/product.html:559
@@ -106,8 +112,8 @@ msgstr "ブログ"
 
 #: templates/pages/v2/about.html:160 templates/pages/v2/careers.html:161
 #: templates/pages/v2/contact.html:160 templates/pages/v2/faq.html:160
-#: templates/pages/v2/faq_vi.html:160 templates/pages/v2/index.html:162
-#: templates/pages/v2/product.html:160
+#: templates/pages/v2/faq_ja.html:160 templates/pages/v2/faq_vi.html:160
+#: templates/pages/v2/index.html:162 templates/pages/v2/product.html:160
 msgid "Languages:"
 msgstr "表示言語"
 
@@ -247,64 +253,66 @@ msgstr ""
 
 #: templates/pages/v2/about.html:511 templates/pages/v2/careers.html:1305
 #: templates/pages/v2/contact.html:277 templates/pages/v2/faq.html:760
-#: templates/pages/v2/faq_vi.html:680 templates/pages/v2/index.html:592
-#: templates/pages/v2/product.html:529
+#: templates/pages/v2/faq_ja.html:561 templates/pages/v2/faq_vi.html:680
+#: templates/pages/v2/index.html:592 templates/pages/v2/product.html:529
 msgid "Working Hours (GMT+7): 09:00 AM - 18:00 PM (Monday - Friday)"
 msgstr ""
 
 #: templates/pages/v2/about.html:512 templates/pages/v2/careers.html:1306
 #: templates/pages/v2/contact.html:278 templates/pages/v2/faq.html:761
-#: templates/pages/v2/faq_vi.html:681 templates/pages/v2/index.html:593
-#: templates/pages/v2/product.html:530
+#: templates/pages/v2/faq_ja.html:562 templates/pages/v2/faq_vi.html:681
+#: templates/pages/v2/index.html:593 templates/pages/v2/product.html:530
 msgid "Office in Vietnam:"
 msgstr "VNのオフィス"
 
 #: templates/pages/v2/about.html:513 templates/pages/v2/careers.html:1307
 #: templates/pages/v2/contact.html:279 templates/pages/v2/faq.html:762
-#: templates/pages/v2/faq_vi.html:682 templates/pages/v2/index.html:594
-#: templates/pages/v2/product.html:531
+#: templates/pages/v2/faq_ja.html:563 templates/pages/v2/faq_vi.html:682
+#: templates/pages/v2/index.html:594 templates/pages/v2/product.html:531
 msgid "ELSA Co.Ltd, 453/123 Le Van Sy, Ward 12, District 3, HCMC"
 msgstr "453/123 Lê Văn Sỹ, Phường 12, Quận 3, TP.HCM"
 
 #: templates/pages/v2/about.html:523 templates/pages/v2/careers.html:1317
 #: templates/pages/v2/contact.html:289 templates/pages/v2/faq.html:772
-#: templates/pages/v2/faq_vi.html:692 templates/pages/v2/index.html:148
-#: templates/pages/v2/index.html:604 templates/pages/v2/product.html:541
+#: templates/pages/v2/faq_ja.html:573 templates/pages/v2/faq_vi.html:692
+#: templates/pages/v2/index.html:148 templates/pages/v2/index.html:604
+#: templates/pages/v2/product.html:541
 msgid "Pro Memberships"
 msgstr "PRO会員"
 
 #: templates/pages/v2/about.html:531 templates/pages/v2/careers.html:1325
 #: templates/pages/v2/contact.html:297 templates/pages/v2/faq.html:780
-#: templates/pages/v2/faq_vi.html:700 templates/pages/v2/index.html:612
-#: templates/pages/v2/product.html:549
+#: templates/pages/v2/faq_ja.html:581 templates/pages/v2/faq_vi.html:700
+#: templates/pages/v2/index.html:612 templates/pages/v2/product.html:549
 msgid "Terms"
 msgstr "利用規約"
 
 #: templates/pages/v2/about.html:540 templates/pages/v2/careers.html:1334
 #: templates/pages/v2/contact.html:204 templates/pages/v2/contact.html:306
-#: templates/pages/v2/faq.html:789 templates/pages/v2/faq_vi.html:709
-#: templates/pages/v2/index.html:621 templates/pages/v2/product.html:558
+#: templates/pages/v2/faq.html:789 templates/pages/v2/faq_ja.html:590
+#: templates/pages/v2/faq_vi.html:709 templates/pages/v2/index.html:621
+#: templates/pages/v2/product.html:558
 msgid "Contact us"
 msgstr "お問い合わせ"
 
 #: templates/pages/v2/about.html:549 templates/pages/v2/careers.html:1343
 #: templates/pages/v2/contact.html:315 templates/pages/v2/faq.html:798
-#: templates/pages/v2/faq_vi.html:718 templates/pages/v2/index.html:630
-#: templates/pages/v2/product.html:567
+#: templates/pages/v2/faq_ja.html:599 templates/pages/v2/faq_vi.html:718
+#: templates/pages/v2/index.html:630 templates/pages/v2/product.html:567
 msgid "Privacy"
 msgstr "個人情報保護方針"
 
 #: templates/pages/v2/about.html:554 templates/pages/v2/careers.html:1348
 #: templates/pages/v2/contact.html:320 templates/pages/v2/faq.html:803
-#: templates/pages/v2/faq_vi.html:723 templates/pages/v2/index.html:635
-#: templates/pages/v2/product.html:572
+#: templates/pages/v2/faq_ja.html:604 templates/pages/v2/faq_vi.html:723
+#: templates/pages/v2/index.html:635 templates/pages/v2/product.html:572
 msgid "Newsletter"
 msgstr "ニュースレター"
 
 #: templates/pages/v2/about.html:556 templates/pages/v2/careers.html:1350
 #: templates/pages/v2/contact.html:322 templates/pages/v2/faq.html:805
-#: templates/pages/v2/faq_vi.html:725 templates/pages/v2/index.html:637
-#: templates/pages/v2/product.html:574
+#: templates/pages/v2/faq_ja.html:606 templates/pages/v2/faq_vi.html:725
+#: templates/pages/v2/index.html:637 templates/pages/v2/product.html:574
 msgid ""
 "Please enter your email if want to receive updates on our progress. We won't "
 "spam you, ever."
@@ -314,8 +322,8 @@ msgstr ""
 
 #: templates/pages/v2/about.html:560 templates/pages/v2/careers.html:1354
 #: templates/pages/v2/contact.html:326 templates/pages/v2/faq.html:809
-#: templates/pages/v2/faq_vi.html:729 templates/pages/v2/index.html:641
-#: templates/pages/v2/product.html:578
+#: templates/pages/v2/faq_ja.html:610 templates/pages/v2/faq_vi.html:729
+#: templates/pages/v2/index.html:641 templates/pages/v2/product.html:578
 msgid "Your Email"
 msgstr "Eメール"
 
@@ -372,7 +380,7 @@ msgstr "メッセージ"
 msgid "I am a teacher or manager of a shool"
 msgstr "私は学校の教師・職員です。"
 
-#: templates/pages/v2/faq.html:204
+#: templates/pages/v2/faq.html:204 templates/pages/v2/faq_ja.html:204
 msgid "What can we help you with?"
 msgstr "こんにちは。なにかお困りですか？"
 
@@ -433,10 +441,8 @@ msgid ""
 msgstr "世界各国1.5兆人の英語学習を可能に"
 
 #: templates/pages/v2/index.html:333
-#, fuzzy
-#| msgid "90% pronounce <br/> more clearly"
 msgid "pronounce <br/> more clearly"
-msgstr "90%以上のユーザがはっき<br/>りと発音できるようになったと実感"
+msgstr "以上のユーザがはっ<br/>きりと発音できるようになったと実感"
 
 #: templates/pages/v2/index.html:342 templates/pages/v2/product.html:232
 msgid "Instant and precise feedbacks on every sound you make"
@@ -448,9 +454,9 @@ msgstr "無料で使える対話型の発音辞書"
 
 #: templates/pages/v2/index.html:365 templates/pages/v2/product.html:255
 #, fuzzy
-#| msgid "68% speak <br/> more easily"
+#| msgid "speak <br/> more easily"
 msgid "speak <br/> more easily"
-msgstr "68%以上のユーザが<br/>気軽に話せるようになったと実感"
+msgstr "以上のユーザが<br/>気軽に話せるようになったと実感"
 
 #: templates/pages/v2/index.html:374 templates/pages/v2/product.html:264
 msgid "1200+ fun lessons"
@@ -564,15 +570,15 @@ msgstr ""
 
 #: templates/pages/v2/product.html:223
 #, fuzzy
-#| msgid "90% pronounce <br/> more clearly"
+#| msgid "pronounced <br/> more clearly"
 msgid "pronounced <br/> more clearly"
-msgstr "90%以上のユーザがはっき<br/>りと発音できるようになったと実感"
+msgstr "%以上のユーザがはっき<br/>りと発音できるようになったと実感"
 
 #: templates/pages/v2/product.html:284
 #, fuzzy
-#| msgid "100% feel more <br/> confident"
+#| msgid "feel more <br/> confident"
 msgid "more <br/> confident"
-msgstr "100%<br/>自信がつく"
+msgstr "自信<br/>がつく"
 
 #: templates/pages/v2/product.html:317
 msgid "Learning English has never been<br/> this interesting."
@@ -630,6 +636,3 @@ msgid ""
 "conversation in English, and even cheesy pick up lines."
 msgstr ""
 "よく使われる慣用句、表現、日常会話、さらには口説き文句までをELSAがレッスン。"
-
-#~ msgid "90% pronounced <br/> more clearly"
-#~ msgstr "90%以上のユーザがはっき<br/>りと発音できるようになったと実感"
