@@ -2254,7 +2254,7 @@ class LoginView(View):
 				user_ip = request.META.get('REMOTE_ADDR')
 			# print("ip: ", user_ip)
 		except Exception as e:
-			print("sign up ip failed: ", e)
+			print("get forwarded ip failed: ", e)
 
 		# change urls and tokens there's a server params in url
 		if server == 'staging':
@@ -2334,6 +2334,8 @@ class RedeemVoucherView(View):
 				user_ip = x_forwarded_for.split(',')[0]
 			else:
 				user_ip = request.META.get('REMOTE_ADDR')
+		except Exception as e:
+			print("get forwarded ip failed: ", e)
 		# Change token and url if server is staging
 		if server == 'staging':
 			TOKEN = settings.DEVELOPMENT_TOKEN
@@ -2383,7 +2385,7 @@ class SignUp(View):
 				user_ip = request.META.get('REMOTE_ADDR')
 			# print("ip: ", user_ip)
 		except Exception as e:
-			print("sign up ip failed: ", e)
+			print("get forwarded ip failed: ", e)
 		# change urls and tokens there's a server params in url
 		if server == 'staging':
 			SIGNUP_URL = settings.STAGING_SIGNUP_URL
