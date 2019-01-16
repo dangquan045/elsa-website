@@ -228,5 +228,7 @@ urlpatterns = [
 	url(r"^home", views.Homev2.as_view(), name="home"),
 	url(r'^i18n/', include('django.conf.urls.i18n')),
 
+	# jp-translated pages
+	# url(r"^(?i)jp$", views.Japan.as_view(), name="appspecial-vn"),
 	# url(r"^staging$", views.StagingView.as_view(), name="staging"),
 ]

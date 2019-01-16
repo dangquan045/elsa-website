@@ -186,6 +186,7 @@ USE_TZ = True
 
 LANGUAGES = (
 	('en', _('English')),
+	('ja', _('表示言語')),
 	('vi', _('Tiếng Việt')),
 )
 # AXES_BEHIND_REVERSE_PROXY = True
