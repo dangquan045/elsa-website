@@ -1138,6 +1138,7 @@
 					var sid = this.get_param(this.aff_sid_param);
 					if (sid) {
 							this.set_cookie("_aff_sid", sid, this.cookie_duration);
+
 					}
 			},
 
@@ -1169,10 +1170,13 @@
 					return "";
 			}
 	};
-	</script>
-	<script type="text/javascript">
 	AT.init({"campaign_id":417,"is_reoccur": 1,"is_lastclick": 0});
 	AT.track();
+	console.log("affsid: ", AT.get_cookie('_aff_sid'));
 	</script>
+	<!-- <script type="text/javascript">
+	AT.init({"campaign_id":417,"is_reoccur": 1,"is_lastclick": 0});
+	AT.track();
+	</script> -->
 </body>
 </html>
