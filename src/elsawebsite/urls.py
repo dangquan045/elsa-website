@@ -227,6 +227,7 @@ urlpatterns = [
 	url(r"^v2/contact", views.Contactv2.as_view(), name="v2-contact"),
 	url(r"^careers", views.Careersv2.as_view(), name="v2-careers"),
 	url(r"^home", views.Homev2.as_view(), name="home"),
+	# url(r"^wedding", views.Wedding.as_view(), name="wedding"),
 	# url(r"^jp", views.Homev2JA.as_view(), name="jp"),
 	url(r'^i18n/', include('django.conf.urls.i18n')),
 
@@ -238,4 +239,13 @@ urlpatterns = [
 urlpatterns += i18n_patterns(
 	url(r"^$", lambda _: redirect("/home")),
 	url(r"^home", views.Homev2.as_view(), name="home"),
+	url(r"^(?i)appspecial$", views.AppSpecialEN.as_view(), name="appspecial-en"),
+	url(r"^products", views.Products.as_view(), name="v2-product"),
+	url(r"^v2/about", views.Aboutv2.as_view(), name="v2-about"),
+	url(r"^v2/contact", views.Contactv2.as_view(), name="v2-contact"),
+	url(r"^careers", views.Careersv2.as_view(), name="v2-careers"),
+	url(r"^faqs", views.Faqs.as_view(), name="v2-faqs"),
+	url(r"^about$", views.About.as_view(), name="about"),
+	url(r"^contact$", views.Contact.as_view(), name="contact"),
+	url(r"^(?i)promembership", views.AppSpecialEN.as_view(), name="promembership"),
 )

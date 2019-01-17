@@ -111,15 +111,35 @@
 
 				<div class="collapse navbar-collapse" id="navbarSupportedContent">
 						<ul class="navbar-nav mr-auto">
-								<li class="nav-item ">
+								<li class="nav-item">
+										{% if LANGUAGE_CODE == 'vi' %}
+										<a class="nav-link" href="/vi/home">{% trans 'Home' %}
+										{%elif LANGUAGE_CODE == 'ja' %}
+										<a class="nav-link" href="/ja/home">{% trans 'Home' %}
+										{%else%}
 										<a class="nav-link" href="/home">{% trans 'Home' %}
+										{%endif%}
 												<span class="sr-only">(current)</span></a>
 								</li>
-								<li class="nav-item ">
+								<li class="nav-item">
+									{% if LANGUAGE_CODE == 'vi' %}
+										<a class="nav-link" href="/vi/products">{% trans 'Product' %}</a>
+									{% elif LANGUAGE_CODE == 'ja' %}
+										<a class="nav-link" href="/ja/products">{% trans 'Product' %}</a>
+									{% else %}
 										<a class="nav-link" href="/products">{% trans 'Product' %}</a>
+									{% endif %}
+
 								</li>
 								<li class="nav-item">
+									{% if LANGUAGE_CODE == 'vi' %}
+										<a class="nav-link" href="/vi/faqs">{% trans 'FAQs' %}</a>
+									{% elif LANGUAGE_CODE == 'ja' %}
+										<a class="nav-link" href="/ja/faqs">{% trans 'FAQs' %}</a>
+									{% else %}
 										<a class="nav-link" href="/faqs">{% trans 'FAQs' %}</a>
+									{% endif %}
+
 								</li>
 								<li class="nav-item dropdown active">
 										<a class="nav-link" href="#" id="navbarCompanyDropdown" role="button" data-toggle="dropdown"
@@ -128,6 +148,33 @@
 												{% trans 'Company' %}
 										</a>
 										<div class="dropdown-menu" aria-labelledby="navbarCompanyDropdown">
+											{% if LANGUAGE_CODE == 'vi' %}
+													<a class="dropdown-item d-flex align-items-center" href="/vi/about">
+															<i class="elsa-icon icon-info mr-3"></i>
+															{% trans 'About us' %}
+													</a>
+													<a class="dropdown-item d-flex align-items-center" href="/vi/contact">
+															<i class="elsa-icon icon-phone mr-3"></i>
+															{% trans 'Contact' %}
+													</a>
+													<a class="dropdown-item d-flex align-items-center" href="/vi/careers">
+															<i class="elsa-icon icon-job mr-3"></i>
+															{% trans 'Careers' %}
+													</a>
+											{% elif LANGUAGE_CODE == 'ja' %}
+												<a class="dropdown-item d-flex align-items-center" href="/ja/about">
+														<i class="elsa-icon icon-info mr-3"></i>
+														{% trans 'About us' %}
+												</a>
+												<a class="dropdown-item d-flex align-items-center" href="/ja/contact">
+														<i class="elsa-icon icon-phone mr-3"></i>
+														{% trans 'Contact' %}
+												</a>
+												<a class="dropdown-item d-flex align-items-center" href="/ja/careers">
+														<i class="elsa-icon icon-job mr-3"></i>
+														{% trans 'Careers' %}
+												</a>
+											{% else %}
 												<a class="dropdown-item d-flex align-items-center" href="/about">
 														<i class="elsa-icon icon-info mr-3"></i>
 														{% trans 'About us' %}
@@ -140,11 +187,22 @@
 														<i class="elsa-icon icon-job mr-3"></i>
 														{% trans 'Careers' %}
 												</a>
+											{% endif %}
+
+
+
 										</div>
 								</li>
 								<li class="nav-item">
 										<a class="nav-link" href="https://blog.elsaspeak.com/" target="_blank">{% trans 'Blogs' %}</a>
 								</li>
+								{% if LANGUAGE_CODE == 'vi' %}
+									<li class="nav-item"><a  class="nav-link" href="/vi/promembership">{% trans "Pro Memberships" %}</a></li>
+								{% elif LANGUAGE_CODE == 'ja' %}
+									<li class="nav-item"><a  class="nav-link" href="/ja/promembership">{% trans "Pro Memberships" %}</a></li>
+								{% else %}
+									<li class="nav-item"><a  class="nav-link" href="/promembership">{% trans "Pro Memberships" %}</a></li>
+								{% endif %}
 						</ul>
 						<div id="download-box" class="d-md-flex align-items-center ml-auto">
 								<form id="languageForm" action="{% url 'set_language' %}" method="post">
