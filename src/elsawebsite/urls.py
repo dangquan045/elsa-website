@@ -13,6 +13,7 @@ Including another URLconf
 	1. Import the include() function: from django.conf.urls import url, include
 	2. Add a URL to urlpatterns:  url(r'^blog/', include('blog.urls'))
 """
+from django.conf.urls.i18n import i18n_patterns
 from django.conf.urls import url, include
 # from django.contrib import admin
 from elsawebsite import views
@@ -226,9 +227,15 @@ urlpatterns = [
 	url(r"^v2/contact", views.Contactv2.as_view(), name="v2-contact"),
 	url(r"^careers", views.Careersv2.as_view(), name="v2-careers"),
 	url(r"^home", views.Homev2.as_view(), name="home"),
+	# url(r"^jp", views.Homev2JA.as_view(), name="jp"),
 	url(r'^i18n/', include('django.conf.urls.i18n')),
 
 	# jp-translated pages
 	# url(r"^(?i)jp$", views.Japan.as_view(), name="appspecial-vn"),
 	# url(r"^staging$", views.StagingView.as_view(), name="staging"),
 ]
+
+urlpatterns += i18n_patterns(
+	url(r"^$", lambda _: redirect("/home")),
+	url(r"^home", views.Homev2.as_view(), name="home"),
+)

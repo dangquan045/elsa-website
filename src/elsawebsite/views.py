@@ -2539,9 +2539,6 @@ class Test(View):
 		sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
 
-
-
-
 def sitemap(request):
 	if request.method == 'GET':
 		return render(request, 'pages/sitemap.xml')
@@ -2629,6 +2626,10 @@ class AjaxPayment(View):
 class Homev2(View):
 	def get(self, request):
 		return render(request, 'pages/v2/index.html')
+
+class Homev2JA(View):
+	def get(self, request):
+		return render(request, 'pages/v2/index.html', {"JA": "translate"})
 
 class Products(View):
 	def get(self, request):
