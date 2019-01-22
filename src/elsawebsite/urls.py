@@ -159,7 +159,7 @@ urlpatterns = [
 	# English holiday promos
 	url(r"^(?i)xmasSpecial$", views.XmasSpecial.as_view(), name="appspecial-new"),
 	url(r"^(?i)appspecial$", views.AppSpecialEN.as_view(), name="appspecial-en"),
-	url(r"^(?i)promembership", views.AppSpecialEN.as_view(), name="promembership"),
+	url(r"^(?i)promembership", views.Promembership.as_view(), name="promembership"),
 	# url(r"^(?i)discount$", views.Discount.as_view(), name="discount"),b
 	url(r"^(?i)ceospecial$", views.CEOSpecialEN.as_view(), name="ceospecial-en"),
 	# url(r"^childrenday$", views.DiscountWeek.as_view(), name="childrenday"),
@@ -247,5 +247,6 @@ urlpatterns += i18n_patterns(
 	url(r"^faqs", views.Faqs.as_view(), name="v2-faqs"),
 	url(r"^about$", views.About.as_view(), name="about"),
 	url(r"^contact$", views.Contact.as_view(), name="contact"),
-	url(r"^(?i)promembership", views.AppSpecialEN.as_view(), name="promembership"),
+	url(r"^(?i)promembership", views.Promembership.as_view(), name="promembership"),
+	url(r"^(?i)refund-guide", views.RefundGuide.as_view(), name="refund-guide"),
 )

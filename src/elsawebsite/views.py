@@ -25,6 +25,7 @@ from django.template import Context
 from django.views.generic import TemplateView
 from django.views import View
 from django.http import HttpResponse
+from django.utils import translation
 
 reader = GeoIP2(settings.GEOIP_PATH)
 
@@ -49,6 +50,20 @@ def _getIP(request):
 			logging.debug("reading country IP failed: ", e)
 			return('US')
 
+def _set_vi_language(request):
+	country = _getIP(request)
+	if (country == 'VN' or request.LANGUAGE_CODE == 'vi'):
+		user_language = 'vi'
+		translation.activate(user_language)
+		request.session[translation.LANGUAGE_SESSION_KEY] = user_language
+	elif (country == 'JP') or request.LANGUAGE_CODE == 'ja':
+		user_language = 'ja'
+		translation.activate(user_language)
+		request.session[translation.LANGUAGE_SESSION_KEY] = user_language
+	else:
+		user_language = 'en'
+		translation.activate(user_language)
+		request.session[translation.LANGUAGE_SESSION_KEY] = user_language
 
 def _facebookIds():
 	facebook_ids = [100008323924434, 100005908800395, 100004280800176,
@@ -85,6 +100,17 @@ class AppSpecialEN(View):
 class AppSpecialVN(View):
 	def get(self, request):
 		page_template = 'promo_campaigns/new_holiday_vn_template.html'
+		return render(request, page_template, {
+		'deal_name': "App Special",
+		'discount_code': "APPSPECIALVN",
+		'paypal_code': "VF6DFYDBH2M8Q",
+		'special_bogo_display': 'none !important;',
+		'facebook_ids': _facebookIds()
+		})
+
+class Promembership(View):
+	def get(self, request):
+		page_template = 'promo_campaigns/promembership_vn_template.html'
 		return render(request, page_template, {
 		'deal_name': "App Special",
 		'discount_code': "APPSPECIALVN",
@@ -2627,6 +2653,7 @@ class AjaxPayment(View):
 
 class Homev2(View):
 	def get(self, request):
+		_set_vi_language(request)
 		return render(request, 'pages/v2/index.html')
 
 class Homev2JA(View):
@@ -2635,10 +2662,16 @@ class Homev2JA(View):
 
 class Products(View):
 	def get(self, request):
+		_set_vi_language(request)
 		return render(request, 'pages/v2/product.html')
+
+class RefundGuide(MarkdownView):
+	markdown = markdown_template("refund.md")
+
 
 class Faqs(View):
 	def get(self, request):
+		_set_vi_language(request)
 		if(request.LANGUAGE_CODE == 'vi'):
 			template = 'pages/v2/faq_vi.html'
 		elif(request.LANGUAGE_CODE == 'ja'):
@@ -2649,20 +2682,25 @@ class Faqs(View):
 
 class Aboutv2(View):
 	def get(self, request):
+		_set_vi_language(request)
 		return render(request, 'pages/v2/about.html')
 
 class Contactv2(View):
 	def get(self, request):
+		_set_vi_language(request)
 		return render(request, 'pages/v2/contact.html')
 
 class Careersv2(View):
 	def get(self, request):
+		_set_vi_language(request)
 		return render(request, 'pages/v2/careers.html')
 
 class Careersv3(View):
 	def get(self, request):
+		_set_vi_language(request)
 		return render(request, 'pages/v3/careers.html')
 
 class Home(View):
 	def get(self, request):
+		_set_vi_language(request)
 		return render(request, 'pages/v2/index.html')
