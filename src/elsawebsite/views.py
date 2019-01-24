@@ -110,11 +110,19 @@ class AppSpecialVN(View):
 
 class Promembership(View):
 	def get(self, request):
-		page_template = 'promo_campaigns/promembership_vn_template.html'
+		if(request.LANGUAGE_CODE == 'vi'):
+			page_template = 'promo_campaigns/promembership_vn_template.html'
+			paypal_code = "VF6DFYDBH2M8Q"
+		elif(request.LANGUAGE_CODE=='ja'):
+			page_template = 'promo_campaigns/special_jp_template.html'
+			paypal_code = "8RMNU457L6Q8G"
+		else:
+			page_template = 'promo_campaigns/new_holiday_template.html'
+			paypal_code = "PUCPFPHZ3PNSN"
 		return render(request, page_template, {
 		'deal_name': "App Special",
 		'discount_code': "APPSPECIALVN",
-		'paypal_code': "VF6DFYDBH2M8Q",
+		'paypal_code': paypal_code,
 		'special_bogo_display': 'none !important;',
 		'facebook_ids': _facebookIds()
 		})
