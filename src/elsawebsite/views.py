@@ -147,7 +147,7 @@ class CEOSpecialEN(View):
 		if(country == 'VN'):
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
 		elif(country == 'JP'):
-			page_template = 'promo_campaigns/new_holiday_template.html'
+			page_template = 'promo_campaigns/special_jp_template.html'
 		else:
 			page_template = 'promo_campaigns/new_holiday_template.html'
 		return render(request, page_template, {
@@ -361,7 +361,7 @@ class SuperSale(View):
 		if(country == 'VN'):
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
 		elif(country == 'JP'):
-			page_template = 'promo_campaigns/new_holiday_template.html'
+			page_template = 'promo_campaigns/special_jp_template.html'
 		else:
 			page_template = 'promo_campaigns/new_holiday_template.html'
 		return render(request, page_template, {
@@ -387,7 +387,7 @@ class WelcomeSpecialEN(View):
 		if(country == 'VN'):
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
 		elif(country == 'JP'):
-			page_template = 'promo_campaigns/new_holiday_template.html'
+			page_template = 'promo_campaigns/special_jp_template.html'
 		else:
 			page_template = 'promo_campaigns/new_holiday_template.html'
 		return render(request, page_template, {
