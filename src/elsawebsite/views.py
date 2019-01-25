@@ -77,7 +77,6 @@ def _facebookIds():
 class AppSpecialEN(View):
 	def get(self, request):
 		country = _getIP(request)
-
 		if (country == 'VN') or request.LANGUAGE_CODE == 'vi':
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
 			paypal_code = "VF6DFYDBH2M8Q"
@@ -178,17 +177,19 @@ class CEOSpecialVN(View):
 class Day7SpecialEN(View):
 	def get(self, request):
 		country = _getIP(request)
-		if(country == 'VN'):
+		if(country == 'VN') or request.LANGUAGE_CODE == 'vi':
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
 			paypal_code = "TB9CU9JZNR3PN"
-		# elif(country == 'JP'):
-		# 	page_template = 'promo_campaigns/new_holiday_template.html'
+		elif(country == 'JP') or request.LANGUAGE_CODE == 'ja':
+			page_template = 'promo_campaigns/special_jp_template.html'
+			paypal_code = "V69SW9JZ92ZBC"
 		else:
 			page_template = 'promo_campaigns/new_holiday_template.html'
+			paypal_code = "D45K8Z8WEAZ3W"
 		return render(request, page_template, {
 		'deal_name': "Day 7",
-		'discount_code': "DAY7EN",
-		'paypal_code': "D45K8Z8WEAZ3W",
+		'discount_code': "DAY7",
+		'paypal_code': paypal_code,
 		'facebook_ids': _facebookIds()
 		})
 
@@ -198,24 +199,26 @@ class Day7SpecialVN(View):
 		return render(request, page_template, {
 		'deal_name': "Day 7",
 		'discount_code': "DAY7VN",
-		'paypal_code': "TB9CU9JZNR3PN",
+		'paypal_code': "V47VX83XVKDWN",
 		'facebook_ids': _facebookIds()
 		})
 
 class EmailSpecialEN(View):
 	def get(self, request):
 		country = _getIP(request)
-		if(country == 'VN'):
+		if(country == 'VN') or request.LANGUAGE_CODE == 'vi':
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
-			paypal_code = "CL85RC8K2Y8X2"
-		# elif(country == 'JP'):
-		# 	page_template = 'promo_campaigns/new_holiday_template.html'
+			paypal_code = "V47VX83XVKDWN"
+		elif(country == 'JP') or request.LANGUAGE_CODE == 'ja':
+			page_template = 'promo_campaigns/special_jp_template.html'
+			paypal_code = "KHGY4WWGH84LW"
 		else:
 			page_template = 'promo_campaigns/new_holiday_template.html'
+			paypal_code = "UYLT2LMLEB4XQ"
 		return render(request, page_template, {
 		'deal_name': "Email Special",
 		'discount_code': "EMAILSPECIALEN",
-		'paypal_code': "2W5EKE7QHVTJC",
+		'paypal_code': paypal_code,
 		'facebook_ids': _facebookIds()
 		})
 
@@ -225,7 +228,7 @@ class EmailSpecialVN(View):
 		return render(request, page_template, {
 		'deal_name': "Email Special",
 		'discount_code': "EMAILSPECIALVN",
-		'paypal_code': "CL85RC8K2Y8X2",
+		'paypal_code': "V47VX83XVKDWN",
 		'facebook_ids': _facebookIds()
 		})
 
@@ -298,17 +301,19 @@ class FacebookVN(View):
 class HolidaySpecial(View):
 	def get(self, request):
 		country = _getIP(request)
-		if(country == 'VN'):
+		if (country == 'VN') or request.LANGUAGE_CODE == 'vi':
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
 			paypal_code = "V47VX83XVKDWN"
-			# elif(country == 'JP'):
-			# 	page_template = 'promo_campaigns/new_holiday_template.html'
+		elif(country == 'JP') or request.LANGUAGE_CODE == 'ja':
+			page_template = 'promo_campaigns/special_jp_template.html'
+			paypal_code = "KHGY4WWGH84LW"
 		else:
 			page_template = 'promo_campaigns/new_holiday_template.html'
+			paypal_code = "UYLT2LMLEB4XQ"
 		return render(request, page_template, {
 			'deal_name': "Holiday Special",
-			'discount_code': "HolidaySpecialEN",
-			'paypal_code': "UYLT2LMLEB4XQ",
+			'discount_code': "HolidaySpecial",
+			'paypal_code': paypal_code,
 			'facebook_ids': _facebookIds()
 			})
 
