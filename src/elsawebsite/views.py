@@ -209,15 +209,15 @@ class EmailSpecialEN(View):
 		if(country == 'VN') or request.LANGUAGE_CODE == 'vi':
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
 			paypal_code = "V47VX83XVKDWN"
-			discount_code: "EMAILSPECIALVN"
+			discount_code= "EMAILSPECIALVN"
 		elif(country == 'JP') or request.LANGUAGE_CODE == 'ja':
 			page_template = 'promo_campaigns/special_jp_template.html'
 			paypal_code = "U3HPCSTJGDDPS"
-			discount_code: "EMAILSPECIALJP"
+			discount_code= "EMAILSPECIALJP"
 		else:
 			page_template = 'promo_campaigns/new_holiday_template.html'
 			paypal_code = "2W5EKE7QHVTJC"
-			discount_code: "EMAILSPECIALEN"
+			discount_code= "EMAILSPECIALEN"
 		return render(request, page_template, {
 		'deal_name': "Email Special",
 		'discount_code': discount_code,
@@ -307,15 +307,15 @@ class HolidaySpecial(View):
 		if (country == 'VN') or request.LANGUAGE_CODE == 'vi':
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
 			paypal_code = "V47VX83XVKDWN"
-			discount_code: "HolidaySpecialVN",
+			discount_code= "HolidaySpecialVN"
 		elif(country == 'JP') or request.LANGUAGE_CODE == 'ja':
 			page_template = 'promo_campaigns/special_jp_template.html'
 			paypal_code = "KHGY4WWGH84LW"
-			discount_code: "HolidaySpecialJP",
+			discount_code = "HolidaySpecialJP"
 		else:
 			page_template = 'promo_campaigns/new_holiday_template.html'
 			paypal_code = "UYLT2LMLEB4XQ"
-			discount_code: "HolidaySpecialEN",
+			discount_code = "HolidaySpecialEN"
 		return render(request, page_template, {
 			'deal_name': "Holiday Special",
 			'discount_code': discount_code,
