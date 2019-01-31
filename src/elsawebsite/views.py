@@ -2639,6 +2639,7 @@ class AjaxPayment(View):
 			facebook_adset = request.POST.get('facebook_adset')
 			utm_source = request.POST.get('source')
 			utm_campaign = request.POST.get('campaign')
+			discount_code = request.POST.get('discount_code')
 		except Exception as e:
 			print("error error", e)
 			logging.debug("Get Post params failed: ", e)
@@ -2655,7 +2656,7 @@ class AjaxPayment(View):
 				"Last_Name": name,
 				"Phone": phone,
 				"Email": email,
-				"Lead_Source": "AppSpecial",
+				"Lead_Source": discount_code,
 				"Package" : membership,
 				"FB_AD_SET": facebook_adset,
 				"UTM_Source": utm_source,

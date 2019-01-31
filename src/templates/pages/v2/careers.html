@@ -213,38 +213,38 @@
 					 </ul>
 					 <div id="download-box" class="d-md-flex align-items-center ml-auto">
 								{% if LANGUAGE_CODE != 'vi' %}
-                                    <form id="languageForm" action="{% url 'set_language' %}" method="post">
-                                                {% csrf_token %}
-                                                <input name="next" type="hidden" value="{{ redirect_to }}" />
-                                                <input id="lang" name="language" type="hidden" value="en" />
-                                        </form>
-                                        <ul class="navbar-nav">
+																		<form id="languageForm" action="{% url 'set_language' %}" method="post">
+																								{% csrf_token %}
+																								<input name="next" type="hidden" value="{{ redirect_to }}" />
+																								<input id="lang" name="language" type="hidden" value="en" />
+																				</form>
+																				<ul class="navbar-nav">
 
-                                                <li class="nav-item dropdown">
-                                                        <a class="nav-link dropdown-toggle" href="#" id="navbarLanguage" role="button"
-                                                             data-toggle="dropdown"
-                                                             aria-haspopup="true" aria-expanded="false">
-                                                                {% trans 'Languages:' %}
-                                                                {% get_current_language as LANGUAGE_CODE %}
-                                                                <span class="text-body font-weight-bold">
+																								<li class="nav-item dropdown">
+																												<a class="nav-link dropdown-toggle" href="#" id="navbarLanguage" role="button"
+																														 data-toggle="dropdown"
+																														 aria-haspopup="true" aria-expanded="false">
+																																{% trans 'Languages:' %}
+																																{% get_current_language as LANGUAGE_CODE %}
+																																<span class="text-body font-weight-bold">
 
-                                                                        {% if LANGUAGE_CODE == 'vi' %}
-                                                                                VI
-                                                                        {%elif LANGUAGE_CODE == 'ja' %}
-                                                                                JA
-                                                                        {% else %}
-                                                                                EN
-                                                                        {% endif %}
-                                                                </span>
-                                                        </a>
-                                                        <div class="dropdown-menu" aria-labelledby="navbarLanguage">
-                                                                <a class="dropdown-item" href="javascript:;" onclick="changeLanguage('vi')">Tiếng việt</a>
-                                                                <a class="dropdown-item" href="javascript:;" onclick="changeLanguage('en')">English</a>
-                                                                <a class="dropdown-item" href="javascript:;" onclick="changeLanguage('ja')">日本人</a>
-                                                        </div>
-                                                </li>
-                                        </ul>
-                                {% endif %}
+																																				{% if LANGUAGE_CODE == 'vi' %}
+																																								VI
+																																				{%elif LANGUAGE_CODE == 'ja' %}
+																																								JA
+																																				{% else %}
+																																								EN
+																																				{% endif %}
+																																</span>
+																												</a>
+																												<div class="dropdown-menu" aria-labelledby="navbarLanguage">
+																																<a class="dropdown-item" href="javascript:;" onclick="changeLanguage('vi')">Tiếng việt</a>
+																																<a class="dropdown-item" href="javascript:;" onclick="changeLanguage('en')">English</a>
+																																<a class="dropdown-item" href="javascript:;" onclick="changeLanguage('ja')">日本人</a>
+																												</div>
+																								</li>
+																				</ul>
+																{% endif %}
 
 								<ul class="navbar-nav elsa-navbar--app flex-row justify-content-center">
 										<li class="nav-item mr-3 mr-md-2 mr-lg-3">
@@ -306,6 +306,15 @@
 														</tr>
 														</thead>
 														<tbody>
+														<tr>
+																<td>Senior Product Manager (Mobile App) - Artificial Intelligence
+																</td>
+																<td>Product</td>
+																<td>Flexible</td>
+																<td>
+																		<a class="btn-view-job" href="#senior-product-manager-mobile-app" data-id="senior-product-manager-mobile-app" data-title="senior-product-manager-mobile-app"></a>
+																</td>
+														</tr>
 														<tr>
 																<td>Senior Product Manager (Social and Growth)
 																</td>
@@ -465,6 +474,7 @@
 								<div class="elsa-list-career">
 										<h4>JOB TITLE</h4>
 										<ul class="list-job">
+												<li><a data-id="senior-product-manager-mobile-app" class="senior-product-manager-mobile-app" href="#senior-product-manager-mobile-app">Senior Product Manager (Mobile App)</a></li>
 												<li><a data-id="senior-product-manager" class="senior-product-manager" href="#senior-product-manager">Senior Product Manager (Social and Growth)</a></li>
 												<li><a data-id="senior-design" class="senior-design" href="#senior-design">Senior
 														Designer</a></li>
@@ -488,6 +498,64 @@
 										</ul>
 								</div>
 								<div class="elsa-section-form">
+									<div id="senior-product-manager-mobile-app" class="form_apply">
+											<h4>Job Description</h4>
+											<p class="des">
+												Want to design the ultimate solution for 1.5 Billion English learners around the world? Join Elsa, a Silicon Valley based fast-growing startup with the most powerful artificial intelligence technology that detects pronunciation accents.
+
+												We’re on a mission to help people to speak English with confidence, and empower them to reach their potential. Since launching in 2016, we grew organically to over 3 million users worldwide.
+
+												We are seeking a Senior Product Manager with a passion for language education to help bring leading AI technology to the palms of English learners across the world!
+
+												As the senior PM, you will have opportunities to lead a team (designers and engineers) to launch new features in an agile product development environment.
+
+												Elsa has offices in Silicon Valley (USA), Lisbon (Portugal), and Saigon (Vietnam).
+											</p>
+											<h4 class="mt-4">Responsibilities</h4>
+
+											<ul>
+													<li><p class="des">Drive features from conceptualization to launch and post-release experimentation</p></li>
+													<li><p class="des">Work with both mobile and web (full stack) engineers to develop new features </p>
+													</li>
+													<li><p class="des">Adopt a user and data-driven approach to product development - by marrying both quantitative (AB testing) and qualitative (user research & usability testing) in order to drive compounding improvements across all funnel metrics </p>
+													</li>
+													<li><p class="des">Segment users based on quantitative and qualitative data and advised on product roadmap, product positioning, product messaging, and partnership opportunities </p>
+													<li><p class="des">Work with a remote team (teams located in Silicon Valley, Portugal, and Vietnam) </p>
+													<li><p class="des">Collaborate with a broader team from sales and marketing and champion new product ideas</p>
+
+											</ul>
+											<h4 class="mt-4">Requirements</h4>
+											<ul>
+													<li><p class="des">Demonstrated success with 5+ years as a PM for mobile apps </p></li>
+
+													<li><p class="des">Proven track record of working with engineering team to ship products on time  </p></li>
+													<li><p class="des">Experience with analytics tools (Google Analytics, Amplitude), and AB Testing frameworks (Optimizely, Firebase)</p></li>
+													<li><p class="des">Passion for growing an education product in an international audience </p>
+													</li>
+													<li><p class="des">Strong ability to lead a full stack growth team to rapidly iterate on experiments </p></li>
+													<li><p class="des">Deep understanding of user-centered design methods (UX wireframes, information architecture, swim lanes) </p></li>
+													<li><p class="des">Experience working with remote teams; experience working as a full-time member of a fast-paced product company</p></li>
+											</ul>
+											<h4 class="mt-4">What we offer</h4>
+											<ul>
+													<li><p class="des">Flexible hours (remote is OK)</p></li>
+													<li><p class="des">Room to grow professionally</p></li>
+													<li><p class="des">Silicon Valley startup experience</p></li>
+													<li><p class="des">Opportunities to travel</p></li>
+													<li><p class="des">Opportunity to work on a mission that can transform the lives of 1.5
+															billion language learners around the world</p></li>
+
+											</ul>
+
+											<h4 class="mt-4">To Apply</h4>
+											<p class="des">Email <a href="mailto:people@elsanow.io">people@elsanow.io</a> with:</p>
+											<ul>
+													<li><p class="des">Your portfolio, LinkedIn or CV </p></li>
+													<li><p class="des">Your dream job when you were a child </p></li>
+													<li><p class="des">Why you're interested in working at Elsa</p></li>
+											</ul>
+
+									</div>
 									<div id="senior-product-manager" class="form_apply">
 											<h4>Job Description</h4>
 											<p class="des">
@@ -1392,11 +1460,11 @@
 																{% trans "Terms" %}
 														</a>
 												</li>
-                                                {% if LANGUAGE_CODE == 'vi' %}
-                                                    <li><a href="/faqs#user-guide">Hướng dẫn sử dụng</a></li>
-                                                    <li><a href="/faqs#payment">Hướng dẫn thanh toán</a></li>
-                                                    <li><a href="/refund-guide">Chính sách chuyển đổi, hoàn huỷ</a></li>
-                                                {% endif %}
+																								{% if LANGUAGE_CODE == 'vi' %}
+																										<li><a href="/faqs#user-guide">Hướng dẫn sử dụng</a></li>
+																										<li><a href="/faqs#payment">Hướng dẫn thanh toán</a></li>
+																										<li><a href="/refund-guide">Chính sách chuyển đổi, hoàn huỷ</a></li>
+																								{% endif %}
 										</ul>
 								</div>
 								<div class="col-12 col-sm-6 col-md-3 col-lg-2">
