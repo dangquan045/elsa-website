@@ -89,7 +89,7 @@ class AppSpecialEN(View):
 
 		return render(request, page_template, {
 		'deal_name': "App Special",
-		'discount_code': "APPSPECIALEN",
+		'discount_code': "APPSPECIAL",
 		'paypal_code': paypal_code,
 		'special_bogo_display': 'none !important;',
 		'facebook_ids': _facebookIds()
@@ -159,7 +159,7 @@ class CEOSpecialEN(View):
 			page_template = 'promo_campaigns/new_holiday_template.html'
 		return render(request, page_template, {
 		'deal_name': "VIP",
-		'discount_code': "CEO_GIFTEN",
+		'discount_code': "CEO_GIFT",
 		'paypal_code': "LEQW3MNX89J2U",
 		'facebook_ids': _facebookIds()
 		})
@@ -414,7 +414,7 @@ class WelcomeSpecialEN(View):
 			paypal_code = "87BYPUDQQW4H2"
 		return render(request, page_template, {
 			'deal_name': "Welcome",
-			'discount_code': "WelcomeSpecialEN",
+			'discount_code': "WelcomeSpecial",
 			'paypal_code': paypal_code,
 			'facebook_ids': _facebookIds()
 		})
@@ -2630,6 +2630,7 @@ class TermsViView(MarkdownView):
 class AjaxPayment(View):
 
 	def post(self, request):
+		print("hit ajax payment")
 		try:
 			request.session["access_token"] = Payment.get_oauth_token()
 			email = request.POST.get('email')
@@ -2640,6 +2641,8 @@ class AjaxPayment(View):
 			utm_source = request.POST.get('source')
 			utm_campaign = request.POST.get('campaign')
 			discount_code = request.POST.get('discount_code')
+			print("discount_code: ", discount_code)
+			print("source: ", utm_source)
 		except Exception as e:
 			print("error error", e)
 			logging.debug("Get Post params failed: ", e)
