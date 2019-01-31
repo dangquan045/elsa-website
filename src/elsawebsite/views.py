@@ -1496,7 +1496,7 @@ class UpdateShipment(View):
 			return render(request, 'vn/giaohang.html')
 		except Exception as e:
 			print("Update Shipment error: ", e)
-			return render(request, 'vn/giaohang.html', {"fail": "Failed!"})
+			return HttpResponse(status=500)
 
 
 
