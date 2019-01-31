@@ -2346,6 +2346,7 @@ class LoginView(View):
 			# Make call to user server
 			if response.status_code == 200:
 				session_token = json.loads(response.text)['session']
+				print("session_token: ", session_token)
 				if result:
 					# check if voucher exists in hidden field
 					if voucher != "":
