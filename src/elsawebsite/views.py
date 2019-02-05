@@ -2184,7 +2184,7 @@ class Dashboard(View):
 		request_type = request.POST.get('type')
 		facebook_token = request.POST.get('facebook_token')
 		server = request.POST.get('server')
-		print("server:", server)
+		print("server: ", server)
 		# get google captcha
 		CAPTCHA_URL = settings.CAPTCHA_URL
 		values = {
@@ -2200,19 +2200,18 @@ class Dashboard(View):
 			LOGIN_URL = settings.STAGING_LOGIN_URL
 			DOWNLOAD_DATA_URL = settings.STAGING_DOWNLOAD_DATA_URL
 			TOKEN = settings.DEVELOPMENT_TOKEN
+			DELETE_URL = settings.STAGING_DELETE_URL
 		else:
 			LOGIN_URL = settings.LOGIN_URL
 			DOWNLOAD_DATA_URL = settings.DOWNLOAD_DATA_URL
 			TOKEN = settings.PRODUCTION_TOKEN
+			DELETE_URL = settings.DELETE_URL
 
 		headers = {"x-access-token": TOKEN}
 		# Check if it is a fb login
 		if request_type == 'fb_login':
 			body = {"facebook_token": facebook_token}
 			response = requests.post(LOGIN_URL, headers=headers, json=body)
-			print("response.status_code", response.status_code)
-			print("headers", headers)
-			print("LOGIN_URL", LOGIN_URL)
 			if response.status_code == 200:
 				session_token = json.loads(response.text)['session']
 				return render(request, 'pages/dashboard.html', {"session_token": session_token, "email": 'facebook', "facebook_token": facebook_token, "server": server})
@@ -2225,10 +2224,6 @@ class Dashboard(View):
 			session_token = request.POST.get('session-token')
 			download_data_headers = {"x-access-token": TOKEN,  "x-session-token": session_token}
 			response = requests.get(DOWNLOAD_DATA_URL + email, headers=download_data_headers)
-			print("response.status_code", response.status_code)
-			print("headers", headers)
-			print("DOWNLOAD_DATA_URL", DOWNLOAD_DATA_URL)
-
 
 			if response.status_code == 202:
 				return render(request, 'pages/dashboard.html', {"success_msg": "A link to download your data has been sent to your email.", "display": "none"})
@@ -2243,14 +2238,14 @@ class Dashboard(View):
 			# email = request.POST.get('email')
 			# print ('delete email', email)
 			delete_headers = {"x-access-token": TOKEN, "x-session-token": session_token}
+			print("delete_headers", delete_headers)
 			if(email=='facebook'):
 				body = {"type": "facebook", "facebook_token": facebook_token}
-				print("facebook body: ", body)
 			else:
-				body = {"password": password}
+				body = {"email": email,"password": password}
 			print("Delete Body: ", body)
-			response = requests.delete(settings.DELETE_URL, headers=delete_headers, json=body)
-			print("Response from delete: ", response.text)
+			response = requests.delete(DELETE_URL, headers=delete_headers, json=body)
+			print("Response from delete: ", response.text, response.status_code)
 			success_msg = "Your account was successfully deleted. If you changed your mind, please sign up again."
 			if(response.status_code == 200):
 				return render(request, 'pages/login.html', {"error": success_msg})

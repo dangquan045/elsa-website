@@ -52,6 +52,7 @@ STAGING_PASSWORD_RESET_URL = STAGING_URL + "/api/v1/password/reset?e="
 STAGING_SIGNUP_URL = STAGING_URL + "/api/v1/account"
 STAGING_DOWNLOAD_DATA_URL = STAGING_URL + "/api/v1/account/user-data?" \
 										  "deliver_to="
+STAGING_DELETE_URL = STAGING_URL + "/api/v1/account"
 
 # USER PRODUCTION URL
 PRODUCTION_URL = "https://pool.elsanow.io/user"

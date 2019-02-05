@@ -163,6 +163,7 @@
 										<input type="hidden" name="email" value={{email}}>
 										<input type="hidden" name="password" value={{password}}>
 										<input type="hidden" name="facebook_token" value={{facebook_token}}>
+										<input type="hidden" name="server" value = {{server}}>
 										<input type="hidden" name="type" value="delete">
 									</div>
 							</div>
@@ -203,7 +204,7 @@
 						{
 							console.log(document.getElementsByClassName("server"))
 							sessionStorage.setItem("server", window.location.search.split("=")[1]);
-							document.getElementsByClassName("server").value = sessionStorage.getItem("server");
+							document.getElementsByClassName("server").value = sessionStorage.getItem("server") || document.getElementsByClassName("server").value;
 							// document.getElementsByClassName("server")[2].value = sessionStorage.getItem("server");
 							// document.getElementsByClassName("server")[3].value = sessionStorage.getItem("server");
 							// document.getElementById("pw-server").value = sessionStorage.getItem("server");
