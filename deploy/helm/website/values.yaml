@@ -1,0 +1,66 @@
+# Default values for website.
+# This is a YAML-formatted file.
+# Declare variables to be passed into your templates.
+
+replicaCount: 1
+
+image:
+  secrets: gitlab-registry
+
+store:
+  image:
+    repository: registry.gitlab.com/elsacorp/website
+    tag: ""
+    pullPolicy: IfNotPresent
+
+access:
+  image:
+    repository: registry.gitlab.com/elsacorp/website/nginx
+    tag: ""
+    pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 8000
+
+application:
+  track: stable
+  debug: false
+  pythonoptimize: 0
+
+ingress:
+  create: false
+  annotations:
+    kubernetes.io/ingress.class: skipper
+    path: /
+  hosts:
+    - website-example.local
+  tls: []
+  #  - secretName: chart-example-tls
+  #    hosts:
+  #      - chart-example.local
+
+#resources: {}
+#  # We usually recommend not to specify default resources and to leave this as a conscious
+#  # choice for the user. This also increases chances charts run on environments with little
+#  # resources, such as Minikube. If you do want to specify resources, uncomment the following
+#  # lines, adjust them as necessary, and remove the curly braces after 'resources:'.
+#  # limits:
+#  #  cpu: 100m
+#  #  memory: 128Mi
+#  # requests:
+#  #  cpu: 100m
+#  #  memory: 128Mi
+#
+#nodeSelector: {}
+#
+#tolerations: []
+#
+#affinity: {}
+
+scaling:
+  create: true
+  minReplicas: 2
+  maxReplicas: 50
+
+ANSIBLE_VAULT: ''

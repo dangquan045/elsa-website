@@ -33,7 +33,7 @@ helm-wrapper upgrade --install \
     --tiller-namespace $K8S_TILLER_NAMESPACE \
     --wait \
     --timeout 1200 \
-    --set releaseOverride="stores" \
+    --set releaseOverride="website" \
     --set pipelineId="$CI_PIPELINE_IID" \
     --set store.image.repository="$CI_APPLICATION_REPOSITORY_WEBSITE" \
     --set store.image.tag="$CI_APPLICATION_TAG" \

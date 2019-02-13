@@ -1,0 +1,82 @@
+apiVersion: apps/v1beta2
+kind: Deployment
+metadata:
+  name: {{ template "trackableappname" . }}
+  labels:
+    app: {{ template "appname" . }}
+    chart: {{ template "chartname" . }}
+    component: website
+    release: {{ .Release.Name }}
+    heritage: {{ .Release.Service }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: {{ template "appname" . }}
+      release: {{ .Release.Name }}
+  template:
+    metadata:
+      labels:
+        app: {{ template "appname" . }}
+        release: {{ .Release.Name }}
+        track: "{{ .Values.application.track }}"
+    spec:
+      imagePullSecrets:
+        - name: {{ .Values.image.secrets }}
+      containers:
+        - name: {{ .Chart.Name }}
+          image: "{{ .Values.website.image.repository }}:{{ .Values.website.image.tag }}"
+          imagePullPolicy: {{ .Values.website.image.pullPolicy }}
+          ports:
+            - name: http
+              containerPort: 80
+              protocol: TCP
+#          livenessProbe:
+#            httpGet:
+#              path: /
+#              port: http
+#          readinessProbe:
+#            httpGet:
+#              path: /
+#              port: http
+          resources:
+            limits:
+              memory: {{ .Values.resources.website.limits.memory | quote }}
+              cpu: {{ .Values.resources.website.limits.cpu | quote }}
+            requests:
+              memory: {{ .Values.resources.website.requests.memory | quote }}
+              cpu: {{ .Values.resources.website.requests.cpu | quote }}
+            env:
+              - name: ANSIBLE_VAULT
+                ValueFrom:
+                  secretKeyRef:
+                    name: {{ template "appname" . -}}-secrets
+                    key: ANSILE_VAULT
+        - name: nginx
+            image: "{{ .Values.nginx.image.repository }}:{{ .Values.nginx.image.tag }}"
+            imagePullPolicy: {{ .Values.nginx.image.pullPolicy }}
+            ports:
+              - name: http
+                containerPort: 80
+                protocol: TCP
+            #          livenessProbe:
+            #            httpGet:
+            #              path: /
+            #              port: http
+            #          readinessProbe:
+            #            httpGet:
+            #              path: /
+            #              port: http
+            resources:
+              limits:
+                memory: {{ .Values.resources.nginx.limits.memory | quote }}
+                cpu: {{ .Values.resources.nginx.limits.cpu | quote }}
+              requests:
+                memory: {{ .Values.resources.nginx.requests.memory | quote }}
+                cpu: {{ .Values.resources.nginx.requests.cpu | quote }}
+              env:
+                - name: ANSIBLE_VAULT
+                  ValueFrom:
+                    secretKeyRef:
+                      name: {{ template "appname" . -}}-secrets
+                      key: ANSIBLE_VAULT
