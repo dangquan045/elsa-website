@@ -3,3 +3,5 @@ appVersion: "1.0"
 description: A Helm chart for Kubernetes
 name: website
 version: 0.1.0
+icon: https://www.elsaspeak.com/assets/img/topmenu/logo_topmenu.png
+
