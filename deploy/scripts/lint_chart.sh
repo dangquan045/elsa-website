@@ -6,5 +6,5 @@ helm lint \
     --strict \
     --debug \
     --set releaseOverride="$CI_ENVIRONMENT_SLUG" \
-    -f stable/values.yaml \
+    -f values.yaml \
     $HELM_CHART_NAME/
