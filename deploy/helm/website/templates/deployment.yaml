@@ -21,7 +21,6 @@ spec:
         release: {{ .Release.Name }}
         track: "{{ .Values.application.track }}"
     spec:
-      serviceAccountName: website-elsanow-developer
       imagePullSecrets:
         - name: {{ .Values.image.secrets }}
       containers:
