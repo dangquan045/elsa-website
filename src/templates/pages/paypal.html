@@ -55,12 +55,13 @@
 
 				<p>Below is your activation code to unlock your access:</p>
 				<div class="container">
-					{% for voucher in voucher_list %}
 					<ol>
+					{% for voucher in voucher_list %}
+
 						<li><h5 style="text-align: center;"><strong style="color: green;">{{voucher}}</strong></h5></li>
-					</ol>
 
 					{%endfor%}
+					</ol>
 				</div>
 
 				<p><small><em><strong>WARNING:</strong> One code can be redeemed once - in one account only. You can use that Pro account to login any devices you have (Android phone/iPhone/iPad). ELSA will NOT provide new code in case you forget your account.. (Emergency? Contact: <a href="mailto:support@elsanow.io">support@elsanow.io</a>)</small></em></p>

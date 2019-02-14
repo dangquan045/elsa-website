@@ -1873,16 +1873,16 @@ class BogoSpecial(View):
 			amt = float(transaction_fields['mc_gross'])
 			quantity = transaction_fields['quantity']
 			discount_percent = self.get_discount_percent(str(membership), float(amt))
-			prefix = str(membership).upper() + str(discount_code)
+			prefix = str(discount_code)
 			voucher_json_1 = self.get_voucher_json(membership, quantity, discount_percent, prefix, amt)
 			if ( str(membership) == 'lifetime_membership' or str(membership) == 'one_year_credit'):
 				print("membership lifetime or one year", membership)
 				if(str(membership) == 'lifetime_membership'):
-					prefix = str(discount_code) + "1YEAR"
-					voucher_json_2 = self.get_voucher_json("one_year_credit", 1, .01, prefix, 0)
-				elif(str(membership) == 'one_year_credit'):
 					prefix = str(discount_code) + "3MONTH"
 					voucher_json_2 = self.get_voucher_json("three_months_credit", 1, .01, prefix, 0)
+				elif(str(membership) == 'one_year_credit'):
+					prefix = str(discount_code) + "1MONTH"
+					voucher_json_2 = self.get_voucher_json("one_month_credit", 1, .01, prefix, 0)
 				if voucher_created == False:
 					session_token = self.get_session_token()
 					voucher_list_1 = self.get_voucher(session_token, voucher_json_1)
