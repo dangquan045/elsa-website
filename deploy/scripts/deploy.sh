@@ -35,10 +35,10 @@ helm-wrapper upgrade --install \
     --timeout 1200 \
     --set releaseOverride="website" \
     --set pipelineId="$CI_PIPELINE_IID" \
-    --set store.image.repository="$CI_APPLICATION_REPOSITORY_WEBSITE" \
-    --set store.image.tag="$CI_APPLICATION_TAG" \
-    --set access.image.repository="$CI_APPLICATION_REPOSITORY_NGINX" \
-    --set access.image.tag="$CI_APPLICATION_TAG" \
+    --set website.image.repository="$CI_APPLICATION_REPOSITORY_WEBSITE" \
+    --set website.image.tag="$CI_APPLICATION_TAG" \
+    --set nginx.image.repository="$CI_APPLICATION_REPOSITORY_NGINX" \
+    --set nginx.image.tag="$CI_APPLICATION_TAG" \
     --set image.secrets=$secret_name \
     --namespace="$KUBE_NAMESPACE" \
     --version="$CI_PIPELINE_ID-$CI_JOB_ID" \
