@@ -1731,10 +1731,12 @@ class BogoSpecial(View):
 		if(country == 'VN'):
 			plaintext = get_template('emails/voucher-vn.txt')
 			htmly = get_template('emails/voucher-vn.html')
+		elif(country == 'JP'):
+			plaintext = get_template('emails/voucher-jp.txt')
+			htmly = get_template('emails/voucher-jp.html')
 		else:
 			plaintext = get_template('emails/voucher-en.txt')
 			htmly = get_template('emails/voucher-en.html')
-
 		d = Context({ 'name': name, 'voucher_list': voucher_list, 'discount_code':discount_code, 'customer_email': to_email})
 		subject, from_email = 'Welcome to ELSA Pro', settings.EMAIL_HOST_USER
 		to_list = ['vien@elsanow.io', to_email]
@@ -1742,7 +1744,11 @@ class BogoSpecial(View):
 		html_content = htmly.render(d)
 		msg = EmailMultiAlternatives(subject, text_content, from_email, to_list)
 		msg.attach_alternative(html_content, "text/html")
-		msg.send()
+		try:
+			msg.send()
+		except Exception as e:
+			logging.debug("Send Email failed: ", e)
+			print("Send Email failed: ", e)
 
 	def post_to_dynamodb(self, tx, discount_percent, voucher_list, customer_email, discount_code, membership):
 		table = self.get_dynamodb_table()
@@ -1847,7 +1853,19 @@ class BogoSpecial(View):
 			# print("transaction_fields", transaction_fields)
 
 			#extract transaction fields
-			membership = transaction_fields['option_selection1'] #only works with buy now button, not with shopping cart
+			#extract transaction fields
+			amt = float(transaction_fields['mc_gross'])
+			if (amt == 79.99 or amt == 59.99 or amt == 64):
+				membership = 'lifetime_membership'
+			elif (amt == 23.99  or amt == 26.99 or amt == 29.99 or amt == 43.00):
+				membership = 'one_year_credit'
+			elif (amt == 17.52):
+				membership = 'six_months_credit'
+			elif (amt == 8.99):
+				membership = 'three_months_credit'
+			else:
+				membership = transaction_fields['option_selection1']
+			# membership = transaction_fields['option_selection1'] #only works with buy now button, not with shopping cart
 			first_name = transaction_fields['first_name']
 			last_name = transaction_fields['last_name']
 			name = (first_name + ' ' + last_name).replace('+', ' ')
@@ -1860,10 +1878,10 @@ class BogoSpecial(View):
 			if ( str(membership) == 'lifetime_membership' or str(membership) == 'one_year_credit'):
 				print("membership lifetime or one year", membership)
 				if(str(membership) == 'lifetime_membership'):
-					prefix = "1_YEAR_CREDIT" + str(discount_code)
+					prefix = str(discount_code) + "1YEAR"
 					voucher_json_2 = self.get_voucher_json("one_year_credit", 1, .01, prefix, 0)
 				elif(str(membership) == 'one_year_credit'):
-					prefix = "3_MONTH_CREDIT" + str(discount_code)
+					prefix = str(discount_code) + "3MONTH"
 					voucher_json_2 = self.get_voucher_json("three_months_credit", 1, .01, prefix, 0)
 				if voucher_created == False:
 					session_token = self.get_session_token()
@@ -1999,20 +2017,14 @@ class PayPal(View):
 		rev_tracking_sheet = client.open_by_key('1j0hSvPRHqLvdb76iyFigcCEMQGHyS_tK4GsCRoAN0Gw').get_worksheet(0)
 		month = rev_tracking_sheet.cell(2, 5, value_render_option='FORMULA').value
 		gross_revenue = rev_tracking_sheet.cell(2, 9, value_render_option='FORMULA').value
-		# rev_tracking_sheet = client.open_by_key('1ERYM7LsO5MvswOyThNQYtVcTxUXThWXOcQU19AIblaM').get_worksheet(0)
-		# month = rev_tracking_sheet.cell(2, 6, value_render_option='FORMULA').value
-		# gross_revenue = rev_tracking_sheet.cell(2, 15, value_render_option='FORMULA').value
-		# row = [membership, "testingcode", "vien@elsanow.io", "10/21/2018", month, "", "PayPal", "80%", "", "influencer", "internal campaign", amt]
 		for voucher in voucher_list:
 			if discount_code in list_of_discount_codes:
 				influencer = 'Internal campaigns'
 			else:
 				influencer = discount_code
 			row = [membership, voucher, customer_email, formatted_date, month, (discount_percent*.01), discount_code, amt, gross_revenue]
-			# row = [membership, voucher, customer_email, formatted_date, "", month, "PayPal", (discount_percent*.01), "", influencer, discount_code, amt, "", "", gross_revenue]
-			print("rev tracking row: ", row)
 			rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
-			# print(rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED"))
+
 		if discount_code == 'KINYUUNIKKI':
 			sheet = client.open_by_key('1b20UK8Az-8HrDvT1TXeozHLd-LlBjAAQnKtJZhJyDME').sheet1
 			month = sheet.cell(2, 5, value_render_option='FORMULA').value
@@ -2049,7 +2061,6 @@ class PayPal(View):
 		response = table.query(
 			KeyConditionExpression=Key('Transaction_ID').eq(tx)
 		)
-		print("Dynamo DB Query response", response)
 		for i in range (0, response['Count']):
 			voucher_list.append(response['Items'][0]['voucher'])
 		return voucher_list
@@ -2125,10 +2136,8 @@ class PayPal(View):
 			# unquoted  = urllib.parse.unquote(last_name)
 			try:
 				first_name = urllib.parse.unquote(transaction_fields['first_name'])
-				# first_name = transaction_fields['first_name'].encode('utf-8')
 				last_name = urllib.parse.unquote(transaction_fields['last_name'])
 				name = (first_name + ' ' + last_name).replace('+', ' ')
-				print("Name: ", name)
 				customer_email = transaction_fields['payer_email'].replace('%40', '@')
 				customer_country = transaction_fields['residence_country']
 			except Exception as e:

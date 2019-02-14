@@ -72,12 +72,18 @@
 		</a>
 		<ul class="navbar-nav flex-row ml-md-auto d-none d-md-flex"></ul>
 		<a class="btn btn-success text-uppercase font-weight-bold" href="#js-elsa-upgrade" data-toggle="modal">ELSA PRO にアップグレードする</a>
+
 </header>
-
-
+{%if discount_code == 'HolidaySpecialJP' %}
+<section class="elsa-section text-center" style="background: #fa646b; padding: 20px; color: white;">
+	<h2  class="elsa-title-1 title font-weight-bold wow fadeInDown" style="font-size: 2rem !important;">BUY LIFETIME GET ONE-YEAR FREE!</h2>
+	<p style="margin: 0 !important;">BUY ONE-YEAR GET THREE-MONTHS FREE!</p>
+</section>
+{%endif%}
 <section class="elsa-section section-pricing">
 		<div class="container">
 				<div class="elsa-banner text-center">
+
 						<h2 class="elsa-title-1 title font-weight-bold wow fadeInDown">
 								<span class="text-success">ELSA PRO </span>で
 								<br/>
@@ -111,6 +117,7 @@
 														<div class="original-price text-line-through text-secondary">
 																¥ 44000
 														</div>
+
 														<div class="cta">
 																<a href="javascript:;" data-type="lifetime_membership"
 																	 class="select-plan btn btn-cta btn-success btn-block btn-lg text-uppercase font-weight-bold">
