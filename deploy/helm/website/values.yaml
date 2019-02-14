@@ -29,7 +29,7 @@ application:
   pythonoptimize: 0
 
 ingress:
-  create: false
+  create: true
   annotations:
     kubernetes.io/ingress.class: skipper
     path: /

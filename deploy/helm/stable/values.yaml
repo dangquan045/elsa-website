@@ -5,3 +5,10 @@ resources:
   requests:
     cpu: 100m
     memory: 128Mi
+
+scaling:
+  create: true
+  minReplicas: 2
+  maxReplicas: 50
+  scaleByResource: cpu
+  targetAvgUtil: 75
