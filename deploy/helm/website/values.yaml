@@ -32,10 +32,10 @@ ingress:
   create: true
   annotations:
     kubernetes.io/ingress.class: skipper
-    path: /
+  path: /
   hosts:
     - website-example.local
-  tls: []
+#  tls: []
   #  - secretName: chart-example-tls
   #    hosts:
   #      - chart-example.local

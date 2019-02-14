@@ -10,15 +10,15 @@ variables:
   KUBE_NAMESPACE: website
 
 stages:
-  - test
+#  - test
   - build
   - staging
   - production
 
-helm_lint:
-  stage: test
-  script:
-    - ./deploy/scripts/lint_chart.sh
+#helm_lint:
+#  stage: test
+#  script:
+#    - ./deploy/scripts/lint_chart.sh
 
 build:
   stage: build
