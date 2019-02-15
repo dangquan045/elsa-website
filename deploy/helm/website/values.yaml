@@ -21,7 +21,7 @@ nginx:
 
 service:
   type: ClusterIP
-  port: 8000
+  port: 80
 
 application:
   track: stable
@@ -33,7 +33,7 @@ ingress:
     kubernetes.io/ingress.class: skipper
   path: /
   hosts:
-    - website-elsa-example.com
+    - website-staging.k8s.elsanow.co.
 #  tls: []
   #  - secretName: chart-example-tls
   #    hosts:
