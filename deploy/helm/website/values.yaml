@@ -26,7 +26,6 @@ service:
 application:
   track: stable
   debug: false
-  pythonoptimize: 0
 
 ingress:
   create: true
@@ -34,7 +33,7 @@ ingress:
     kubernetes.io/ingress.class: skipper
   path: /
   hosts:
-    - website-example.local
+    - website.foo.com
 #  tls: []
   #  - secretName: chart-example-tls
   #    hosts:
