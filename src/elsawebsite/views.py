@@ -84,15 +84,19 @@ class AppSpecialEN(View):
 			page_template = 'promo_campaigns/special_jp_template.html'
 			paypal_code = "8RMNU457L6Q8G"
 		else:
+			if(country=='US'):
+				paypal_code = "THVGEBS48992E"
+			else:
+				paypal_code = "PUCPFPHZ3PNSN"
 			page_template = 'promo_campaigns/new_holiday_template.html'
-			paypal_code = "PUCPFPHZ3PNSN"
 
 		return render(request, page_template, {
 		'deal_name': "App Special",
 		'discount_code': "APPSPECIAL",
 		'paypal_code': paypal_code,
 		'special_bogo_display': 'none !important;',
-		'facebook_ids': _facebookIds()
+		'facebook_ids': _facebookIds(),
+		'country': country
 		})
 
 
@@ -109,6 +113,7 @@ class AppSpecialVN(View):
 
 class Promembership(View):
 	def get(self, request):
+		country = _getIP(request)
 		if(request.LANGUAGE_CODE == 'vi'):
 			page_template = 'promo_campaigns/promembership_vn_template.html'
 			paypal_code = "VF6DFYDBH2M8Q"
@@ -116,14 +121,19 @@ class Promembership(View):
 			page_template = 'promo_campaigns/special_jp_template.html'
 			paypal_code = "8RMNU457L6Q8G"
 		else:
+			if(country=='US'):
+				paypal_code = "THVGEBS48992E"
+			else:
+				paypal_code = "PUCPFPHZ3PNSN"
 			page_template = 'promo_campaigns/new_holiday_template.html'
-			paypal_code = "PUCPFPHZ3PNSN"
+
 		return render(request, page_template, {
 		'deal_name': "App Special",
 		'discount_code': "APPSPECIALVN",
 		'paypal_code': paypal_code,
 		'special_bogo_display': 'none !important;',
-		'facebook_ids': _facebookIds()
+		'facebook_ids': _facebookIds(),
+		'country': country
 		})
 
 class XmasSpecial(View):
@@ -153,15 +163,23 @@ class CEOSpecialEN(View):
 		country = _getIP(request)
 		if(country == 'VN'):
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
+			paypal_code = "LEQW3MNX89J2U"
 		elif(country == 'JP'):
 			page_template = 'promo_campaigns/special_jp_template.html'
+			paypal_code = "U3HPCSTJGDDPS"
 		else:
+			if(country=='US'):
+				paypal_code = "4E5486RLH4Y9U"
+			else:
+				paypal_code = "2W5EKE7QHVTJC"
 			page_template = 'promo_campaigns/new_holiday_template.html'
+
 		return render(request, page_template, {
 		'deal_name': "VIP",
 		'discount_code': "CEO_GIFT",
-		'paypal_code': "LEQW3MNX89J2U",
-		'facebook_ids': _facebookIds()
+		'paypal_code': paypal_code,
+		'facebook_ids': _facebookIds(),
+		'country': country
 		})
 
 class CEOSpecialVN(View):
@@ -184,13 +202,18 @@ class Day7SpecialEN(View):
 			page_template = 'promo_campaigns/special_jp_template.html'
 			paypal_code = "V69SW9JZ92ZBC"
 		else:
+			if(country == 'US'):
+				paypal_code = "TXGEVJJ66WJVQ"
+			else:
+				paypal_code = "D45K8Z8WEAZ3W"
 			page_template = 'promo_campaigns/new_holiday_template.html'
-			paypal_code = "D45K8Z8WEAZ3W"
+
 		return render(request, page_template, {
 		'deal_name': "Day 7",
 		'discount_code': "DAY7",
 		'paypal_code': paypal_code,
-		'facebook_ids': _facebookIds()
+		'facebook_ids': _facebookIds(),
+		'country': country
 		})
 
 class Day7SpecialVN(View):
@@ -215,14 +238,19 @@ class EmailSpecialEN(View):
 			paypal_code = "U3HPCSTJGDDPS"
 			discount_code= "EMAILSPECIALJP"
 		else:
+			if(country=='US'):
+				paypal_code = '4E5486RLH4Y9U'
+				discount_code= "EMAILSPECIALUS"
+			else:
+				paypal_code = "2W5EKE7QHVTJC"
+				discount_code= "EMAILSPECIALEN"
 			page_template = 'promo_campaigns/new_holiday_template.html'
-			paypal_code = "2W5EKE7QHVTJC"
-			discount_code= "EMAILSPECIALEN"
 		return render(request, page_template, {
 		'deal_name': "Email Special",
 		'discount_code': discount_code,
 		'paypal_code': paypal_code,
-		'facebook_ids': _facebookIds()
+		'facebook_ids': _facebookIds(),
+		'country': country
 		})
 
 class EmailSpecialVN(View):
@@ -313,14 +341,20 @@ class HolidaySpecial(View):
 			paypal_code = "KHGY4WWGH84LW"
 			discount_code = "HolidaySpecialJP"
 		else:
+			if(country=='US'):
+				paypal_code = 'CGEZT46TV7V26'
+				discount_code = "HolidaySpecialUS"
+			else:
+				paypal_code = "UYLT2LMLEB4XQ"
+				discount_code = "HolidaySpecialEN"
 			page_template = 'promo_campaigns/new_holiday_template.html'
-			paypal_code = "UYLT2LMLEB4XQ"
-			discount_code = "HolidaySpecialEN"
+
 		return render(request, page_template, {
 			'deal_name': "Holiday Special",
 			'discount_code': discount_code,
 			'paypal_code': paypal_code,
-			'facebook_ids': _facebookIds()
+			'facebook_ids': _facebookIds(),
+			'country': country
 			})
 
 class HolidaySpecialVN(View):
@@ -1857,7 +1891,7 @@ class BogoSpecial(View):
 			amt = float(transaction_fields['mc_gross'])
 			if (amt == 79.99 or amt == 59.99 or amt == 64):
 				membership = 'lifetime_membership'
-			elif (amt == 23.99  or amt == 26.99 or amt == 29.99 or amt == 43.00):
+			elif (amt == 23.99  or amt == 26.99 or amt == 29.99 or amt == 43.00 or amt == 52.99):
 				membership = 'one_year_credit'
 			elif (amt == 17.52):
 				membership = 'six_months_credit'
@@ -1920,6 +1954,10 @@ class PayPal(View):
 		elif(membership == 'six_months_credit'):
 			return math.floor((1 - (amt / 18))*100)
 		elif(membership == 'one_year_credit'):
+			if(amt == 43):
+				return math.floor((1 - (amt / 54))*100)
+			elif(amt == 52.99):
+				return math.floor((1 - (amt / 65))*100)
 			return math.floor((1 - (amt / 30))*100)
 		elif(membership == 'one_month_credit'):
 			return math.floor((1 - (amt / 4))*100)
@@ -2123,7 +2161,7 @@ class PayPal(View):
 			amt = float(transaction_fields['mc_gross'])
 			if (amt == 79.99 or amt == 59.99 or amt == 64):
 				membership = 'lifetime_membership'
-			elif (amt == 23.99  or amt == 26.99 or amt == 29.99 or amt == 43.00):
+			elif (amt == 23.99  or amt == 26.99 or amt == 29.99 or amt == 43.00 or amt == 52.99):
 				membership = 'one_year_credit'
 			elif (amt == 17.52):
 				membership = 'six_months_credit'
