@@ -74,6 +74,32 @@ def _facebookIds():
 	return facebook_ids
 
 ###################### DISCOUNT CAMPAIGNS ######################################
+class AppSpecialnpl(View):
+	def get(self, request):
+		country = _getIP(request)
+		page_template = 'promo_campaigns/special_jp_template.html'
+		paypal_code = "JF4J2KWALZE8C" #9980 Yen
+		return render(request, page_template, {
+		'deal_name': "App Special",
+		'discount_code': "APPJAPL",
+		'paypal_code': paypal_code,
+		'special_bogo_display': 'none !important;',
+		'facebook_ids': _facebookIds()
+		})
+
+class AppSpecialnph(View):
+	def get(self, request):
+		country = _getIP(request)
+		page_template = 'promo_campaigns/special_jp_template.html'
+		paypal_code = "P7WQFG97GM7L4" #13480 Yen
+		return render(request, page_template, {
+		'deal_name': "App Special",
+		'discount_code': "APPJAPH",
+		'paypal_code': paypal_code,
+		'special_bogo_display': 'none !important;',
+		'facebook_ids': _facebookIds()
+		})
+
 class AppSpecialEN(View):
 	def get(self, request):
 		country = _getIP(request)
@@ -1948,7 +1974,13 @@ class PayPal(View):
 
 	def get_discount_percent(self, membership, amt):
 		if(membership == 'lifetime_membership'):
-			return math.floor((1 - (amt / 400))*100)
+			if(amt == 122.00):
+				full_price = 610
+			elif(amt == 90.26):
+				full_price = 451.28
+			else:
+				full_price = 400
+			return math.floor((1 - (amt / full_price))*100)
 		elif(membership == 'three_months_credit'):
 			return math.floor((1 - (amt / 9))*100)
 		elif(membership == 'six_months_credit'):
@@ -2159,7 +2191,7 @@ class PayPal(View):
 
 			#extract transaction fields
 			amt = float(transaction_fields['mc_gross'])
-			if (amt == 79.99 or amt == 59.99 or amt == 64):
+			if (amt == 79.99 or amt == 59.99 or amt == 64 or amt == 90.26 or amt == 122.00):
 				membership = 'lifetime_membership'
 			elif (amt == 23.99  or amt == 26.99 or amt == 29.99 or amt == 43.00 or amt == 52.99):
 				membership = 'one_year_credit'

@@ -117,12 +117,21 @@
 														<div class="name text-dark font-weight-semibold">
 																ELSA PRO ライフタイム会員
 														</div>
+														 {%if discount_code == 'APPJAPH' %}
 														<div class="sale-price text-success font-weight-bold">
-																¥ 8800
+																¥ 13480
 														</div>
 														<div class="original-price text-line-through text-secondary">
-																¥ 44000
+																¥ 67480
 														</div>
+														{%else%}
+														<div class="sale-price text-success font-weight-bold">
+																¥ 9980
+														</div>
+														<div class="original-price text-line-through text-secondary">
+																¥ 49900
+														</div>
+														{%endif%}
 
 														<div class="cta">
 																<a href="javascript:;" data-type="lifetime_membership"
@@ -369,9 +378,13 @@
 								</div>
 								<h4 class="subtitle font-weight-semibold mb-2">ELSA PRO ライフタイム会員</h4>
 								<div class="price clearfix">
-									<span class="sale-price text-success font-weight-bold float-left mr-2">¥ 8800</span>
-									<span class="original-price text-secondary text-line-through float-left">
-										¥ 44000</span>
+								 {%if discount_code == 'APPJAPH' %}
+									<span class="sale-price text-success font-weight-bold float-left mr-2">¥ 13480</span>
+									<span class="original-price text-secondary text-line-through float-left">¥ 67480</span>
+								 {%else%}
+								 <span class="sale-price text-success font-weight-bold float-left mr-2">¥ 9980</span>
+								 <span class="original-price text-secondary text-line-through float-left">¥ 49900</span>
+								 {%endif%}
 								</div>
 								<div class="text font-weight-semibold mt-1">
 									Saving
@@ -402,13 +415,13 @@
 						<div class="card elsa-card">
 							<a class="card-header collapsed" href="javascript:;" id="elsa-paypal">
 								<i class="elsa-svg icon-paypal mr-3 float-left"></i>
-								<span class="float-left text-body font-weight-semibold name">Pay with PayPal</span>
+								<span class="float-left text-body font-weight-semibold name">Pay with PayPal<span class="text-danger">*</span></span>
 								<span class="toggle-icon">
 									<i class="elsa-icon icon-chevron-right"></i>
 								</span>
 							</a>
 						</div>
-							<div class="card elsa-card mt-3">
+						<!-- <div class="card elsa-card mt-3">
 							<a class="card-header collapsed" id="elsa-transfer" data-toggle="collapse" href="#elsa-transfer-collapse" aria-expanded="false" aria-controls="elsa-transfer-collapse">
 								<i class="elsa-svg icon-bank mr-3 float-left"></i>
 								<span class="float-left text-body font-weight-semibold name">Bank transfer</span>
@@ -458,10 +471,10 @@
 												</div>
 										</div>
 								</div>
-						</div>
+						</div> -->
 					</div>
 						<div class="hint">
-						<span class="text-danger">*</span>Note: For payment transfer over the weekend, due to bank closure, Elsa can only receive the payment on Monday. Please expect to receive your activation code by 2pm Monday at the latest.
+						<span class="text-danger">*</span>&nbsp;購入後はページを更新しないでください
 					</div>
 					<form id="paypal-form" action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
 						<input type="hidden" name="cmd" value="_s-xclick">

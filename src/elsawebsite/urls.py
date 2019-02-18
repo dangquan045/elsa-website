@@ -156,6 +156,10 @@ urlpatterns = [
 	url(r"^(?i)willielts$", views.Willielts.as_view(), name="willielts"),
 	# url(r"^(?i)yolacamp$", views.YolaCamp.as_view(), name="yolacamp"),
 
+	# Japan holiday promos
+	url(r"^(?i)appspecialnpl$", views.AppSpecialnpl.as_view(), name="appspecialnpl"),
+	url(r"^(?i)appspecialnph$", views.AppSpecialnph.as_view(), name="appspecialnph"),
+
 	# English holiday promos
 	url(r"^(?i)xmasSpecial$", views.XmasSpecial.as_view(), name="appspecial-new"),
 	url(r"^(?i)appspecial$", views.AppSpecialEN.as_view(), name="appspecial-en"),
