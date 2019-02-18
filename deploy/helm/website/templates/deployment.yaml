@@ -24,34 +24,6 @@ spec:
       imagePullSecrets:
         - name: {{ .Values.image.secrets }}
       containers:
-        - name: {{ .Chart.Name }}
-          image: "{{ .Values.website.image.repository }}:{{ .Values.website.image.tag }}"
-          imagePullPolicy: {{ .Values.website.image.pullPolicy }}
-          ports:
-            - name: http
-              containerPort: 8000
-              protocol: TCP
-#          livenessProbe:
-#            httpGet:
-#              path: /
-#              port: http
-#          readinessProbe:
-#            httpGet:
-#              path: /
-#              port: http
-          resources:
-            limits:
-              memory: {{ .Values.resources.limits.memory | quote }}
-              cpu: {{ .Values.resources.limits.cpu | quote }}
-            requests:
-              memory: {{ .Values.resources.requests.memory | quote }}
-              cpu: {{ .Values.resources.requests.cpu | quote }}
-            env:
-              - name: ANSIBLE_VAULT
-                ValueFrom:
-                  secretKeyRef:
-                    name: {{ template "appname" . -}}-secrets
-                    key: ANSILE_VAULT
         - name: nginx
           image: "{{ .Values.nginx.image.repository }}:{{ .Values.nginx.image.tag }}"
           imagePullPolicy: {{ .Values.nginx.image.pullPolicy }}
@@ -80,3 +52,31 @@ spec:
                   secretKeyRef:
                     name: {{ template "appname" . -}}-secrets
                     key: ANSIBLE_VAULT
+        - name: {{ .Chart.Name }}
+          image: "{{ .Values.website.image.repository }}:{{ .Values.website.image.tag }}"
+          imagePullPolicy: {{ .Values.website.image.pullPolicy }}
+          ports:
+            - name: http
+              containerPort: 8000
+              protocol: TCP
+#          livenessProbe:
+#            httpGet:
+#              path: /
+#              port: http
+#          readinessProbe:
+#            httpGet:
+#              path: /
+#              port: http
+          resources:
+            limits:
+              memory: {{ .Values.resources.limits.memory | quote }}
+              cpu: {{ .Values.resources.limits.cpu | quote }}
+            requests:
+              memory: {{ .Values.resources.requests.memory | quote }}
+              cpu: {{ .Values.resources.requests.cpu | quote }}
+            env:
+              - name: ANSIBLE_VAULT
+                ValueFrom:
+                  secretKeyRef:
+                    name: {{ template "appname" . -}}-secrets
+                    key: ANSILE_VAULT
