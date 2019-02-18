@@ -34,6 +34,10 @@ ingress:
   path: /
   hosts:
     - website-staging.k8s.elsanow.co
+    - www.elsaspeak.com
+    - elsaspeak.com
+    - www.elsanow.io
+    - elsanow.io
 #  tls: []
   #  - secretName: chart-example-tls
   #    hosts:
