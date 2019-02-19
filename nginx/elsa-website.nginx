@@ -13,7 +13,7 @@ real_ip_recursive on;
 
 server {
     listen 80;
-    server_name www.elsaspeak.com;
+    #server_name www.elsaspeak.com;
 
     root /elsa/website/static;
 
