@@ -60,23 +60,3 @@ euro:
   when: manual
   only:
   - master
-
-usa:
-  <<: *production_template
-  variables:
-    DEPLOY_REGION: us
-  environment:
-    name: usa/production/website
-  when: manual
-  only:
-  - master
-
-asia:
-  <<: *production_template
-  variables:
-    DEPLOY_REGION: as
-  environment:
-    name: asia/production/website
-  when: manual
-  only:
-  - master
