@@ -2115,9 +2115,13 @@ class PayPal(View):
 				row = [membership, voucher, customer_email, formatted_date, month, discount, usd, note, rev_share]
 				sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
-		if discount_code == 'INFAYNIAU':
+		elif discount_code == 'INFAYNIAU':
 			sheet = client.open_by_key('1QRZq3dJ8BxVrBMOJxVC9wLLAswGMXRite2BOug6dHyo').sheet1
 			month = sheet.cell(2, 6, value_render_option='FORMULA').value
+			if(membership == 'lifetime_membership'):
+				usd = '90.26'
+			elif(membership =='one_year_credit'):
+				usd = '43.00'
 			for voucher in voucher_list:
 				row = [membership, voucher, customer_email, formatted_date, usd, month]
 				sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
