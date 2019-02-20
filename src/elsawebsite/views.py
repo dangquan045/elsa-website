@@ -577,6 +577,15 @@ class ASEM(View):
 		"paypal_ID": "Z7YXU5KKQ4MSQ", #shopping cart
 		})
 
+class Ayni(View):
+	def get(self, request):
+		return render(request, 'promo_campaigns/japan_template_newprice.html', {
+		"name": "AYNI",
+		"discount_code": "AYNI",
+		# "paypal_ID": "6VRYBU24T8T62", #shopping cart
+		"paypal_ID": "2F66Y5PC32RPY", #buy now
+		})
+
 class BacDuong(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
@@ -842,7 +851,7 @@ class KevinKien(View):
 
 class Kinyuunikki(View):
 	def get(self, request):
-		return render(request, 'promo_campaigns/english_template_newprice.html', {
+		return render(request, 'promo_campaigns/japan_template_newprice.html', {
 		"name": "Kinyuunikki",
 		"discount_code": "kinyuunikki",
 		# "paypal_ID": "6VRYBU24T8T62", #shopping cart
@@ -2095,7 +2104,7 @@ class PayPal(View):
 			row = [membership, voucher, customer_email, formatted_date, month, (discount_percent*.01), discount_code, amt, gross_revenue]
 			rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
-		if discount_code == 'KINYUUNIKKI':
+		if discount_code == 'INFKINYJA':
 			sheet = client.open_by_key('1b20UK8Az-8HrDvT1TXeozHLd-LlBjAAQnKtJZhJyDME').sheet1
 			month = sheet.cell(2, 5, value_render_option='FORMULA').value
 			discount = sheet.cell(2, 6, value_render_option='FORMULA').value
@@ -2104,6 +2113,13 @@ class PayPal(View):
 			rev_share = sheet.cell(2, 9, value_render_option='FORMULA').value
 			for voucher in voucher_list:
 				row = [membership, voucher, customer_email, formatted_date, month, discount, usd, note, rev_share]
+				sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+
+		if discount_code == 'INFAYNIAU':
+			sheet = client.open_by_key('1QRZq3dJ8BxVrBMOJxVC9wLLAswGMXRite2BOug6dHyo').sheet1
+			month = sheet.cell(2, 6, value_render_option='FORMULA').value
+			for voucher in voucher_list:
+				row = [membership, voucher, customer_email, formatted_date, usd, month]
 				sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
 	def post_to_gsheet(self, tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt):
@@ -2596,13 +2612,18 @@ class Test(View):
 		scope = ['https://spreadsheets.google.com/feeds','https://www.googleapis.com/auth/drive']
 		creds = ServiceAccountCredentials.from_json_keyfile_name(os.path.join(DIRNAME, 'client_secret.json'), scope)
 		client = gspread.authorize(creds)
-		rev_tracking_sheet = client.open_by_key('1j0hSvPRHqLvdb76iyFigcCEMQGHyS_tK4GsCRoAN0Gw').get_worksheet(0)
-		month = rev_tracking_sheet.cell(2, 5, value_render_option='FORMULA').value
-		gross_revenue = rev_tracking_sheet.cell(2, 9, value_render_option='FORMULA').value
+		# rev_tracking_sheet = client.open_by_key('1j0hSvPRHqLvdb76iyFigcCEMQGHyS_tK4GsCRoAN0Gw').get_worksheet(0)
+		sheet = client.open_by_key('1QRZq3dJ8BxVrBMOJxVC9wLLAswGMXRite2BOug6dHyo').sheet1
+		month = sheet.cell(2, 6, value_render_option='FORMULA').value
+		# for voucher in voucher_list:
 		now = datetime.datetime.now()
 		formatted_date = now.strftime("%Y-%m-%d %H:%M")
-		row_2019 = ["lifetime_membership", "test_voucher_code_2", "vien@elsanow.io", formatted_date, month, "20%", "IELTS9", "79.99", gross_revenue]
-		rev_tracking_sheet.insert_row(row_2019, index=2, value_input_option="USER_ENTERED")
+		row = ["testcodelifetime", "INFAYNITEST", "vienisdope", formatted_date, "79.99", month]
+		sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+		# month = rev_tracking_sheet.cell(2, 5, value_render_option='FORMULA').value
+		# gross_revenue = rev_tracking_sheet.cell(2, 9, value_render_option='FORMULA').value
+		# row_2019 = ["lifetime_membership", "test_voucher_code_2", "vien@elsanow.io", formatted_date, month, "20%", "IELTS9", "79.99", gross_revenue]
+		# rev_tracking_sheet.insert_row(row_2019, index=2, value_input_option="USER_ENTERED")
 		# print("token: ", token)
 		return HttpResponse("Vien is awesome")
 		# country = _getIP(request)

@@ -88,6 +88,7 @@ urlpatterns = [
 	url(r"^(?i)aesla$", views.Aesla.as_view(), name="aesla"),
 	url(r"^(?i)asemlink$", views.ASEM.as_view(), name="asemlink"),
 	url(r"^(?i)AmericanAccentCourse$", views.AmericanAccentCourse.as_view(), name="AmericanAccentCourse"),
+	url(r"^(?i)ayni$", views.Ayni.as_view(), name="ayni"),
 	url(r"^(?i)bacduong$", views.BacDuong.as_view(), name="bacduong"),
 	url(r"^(?i)brazil$", views.Brazil.as_view(), name="brazil"),
 	# url(r"^bancuaha$", views.BanCuaHa.as_view(), name="bancuaha"),
