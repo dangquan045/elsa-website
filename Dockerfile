@@ -56,7 +56,7 @@ RUN django-admin migrate
 CMD [ \
         "gunicorn", \
         "--name", "elsa-website", \
-        "--workers", "4", \
+        "--workers", "2", \
         "--worker-class", "gevent", \
         "--bind", "0.0.0.0:8000", \
         "--log-level", "info", \

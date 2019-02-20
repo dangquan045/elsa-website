@@ -1,0 +1,22 @@
+resources:
+  limits:
+    cpu: 100m
+    memory: 128Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
+
+scaling:
+  create: true
+  minReplicas: 2
+  maxReplicas: 50
+  scaleByResource: cpu
+  targetAvgUtil: 75
+
+ingress:
+  create: true
+  annotations:
+    kubernetes.io/ingress.class: skipper
+  path: /
+  hosts:
+    - website-example.local
