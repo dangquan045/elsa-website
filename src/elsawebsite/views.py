@@ -103,6 +103,11 @@ class AppSpecialnph(View):
 class AppSpecialEN(View):
 	def get(self, request):
 		country = _getIP(request)
+		try:
+			user_agent = request.META.get('HTTP_USER_AGENT', '')
+			print("user_agent: ", user_agent)
+		except:
+			print("error geting user agent")
 		if (country == 'VN') or request.LANGUAGE_CODE == 'vi':
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
 			paypal_code = "VF6DFYDBH2M8Q"
