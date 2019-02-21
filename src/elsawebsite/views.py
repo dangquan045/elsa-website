@@ -76,7 +76,13 @@ def _facebookIds():
 ###################### DISCOUNT CAMPAIGNS ######################################
 class AppSpecialnpl(View):
 	def get(self, request):
-		country = _getIP(request)
+		# country = _getIP(request)
+		# device = ""
+		# try:
+		# 	user_agent = request.META.get('HTTP_USER_AGENT', '').lower()
+		# 	print("user_agent: ", user_agent.lower())
+		# except:
+		# 	print("error geting user agent")
 		page_template = 'promo_campaigns/special_jp_template.html'
 		paypal_code = "JF4J2KWALZE8C" #9980 Yen
 		return render(request, page_template, {
@@ -84,26 +90,35 @@ class AppSpecialnpl(View):
 		'discount_code': "APPJAPL",
 		'paypal_code': paypal_code,
 		'special_bogo_display': 'none !important;',
-		'facebook_ids': _facebookIds()
+		'facebook_ids': _facebookIds(),
+		'device': 'iPhone'
 		})
 
 class AppSpecialnph(View):
 	def get(self, request):
 		country = _getIP(request)
+		device = ""
+		try:
+			user_agent = request.META.get('HTTP_USER_AGENT', '').lower()
+			print("user_agent: ", user_agent.lower())
+		except:
+			print("error geting user agent")
 		page_template = 'promo_campaigns/special_jp_template.html'
 		paypal_code = "P7WQFG97GM7L4" #13480 Yen
+
 		return render(request, page_template, {
 		'deal_name': "App Special",
 		'discount_code': "APPJAPH",
 		'paypal_code': paypal_code,
 		'special_bogo_display': 'none !important;',
-		'facebook_ids': _facebookIds()
+		'facebook_ids': _facebookIds(),
+		'device': 'iPhone'
 		})
 
 class AppSpecialEN(View):
 	def get(self, request):
-		device = ""
 		country = _getIP(request)
+		device = ""
 		try:
 			user_agent = request.META.get('HTTP_USER_AGENT', '').lower()
 			print("user_agent: ", user_agent.lower())
