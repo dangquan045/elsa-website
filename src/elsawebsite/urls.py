@@ -115,6 +115,7 @@ urlpatterns = [
 	# url(r"^(?i)huongmysheo$", views.Huongmysheo.as_view(), name="huongmysheo"),
 	url(r"^(?i)jaxtina$", views.JaxTina.as_view(), name="jaxtina"),
 	url(r"^(?i)ieltsphucnguyen$", views.PhucNguyen.as_view(), name="ieltsphucnguyen"),
+	url(r"^(?i)idp$", views.IDP.as_view(), name="idp"),
 	url(r"^(?i)KennyN$", views.KennyN.as_view(), name="KennyN"),
 	url(r"^(?i)KhuyenHoc$", views.KhuyenHoc.as_view(), name="KhuyenHoc"),
 	url(r"^(?i)kinyuunikki$", views.Kinyuunikki.as_view(), name="kinyuunikki"),
