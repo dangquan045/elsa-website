@@ -102,6 +102,12 @@ class AppSpecialnph(View):
 
 class AppSpecialEN(View):
 	def get(self, request):
+		try:
+			user_agent = request.META.get('HTTP_USER_AGENT', '')
+			print("APPSPECIAL USER AGENT:", user_agent.lower())
+		except Exception as e:
+			print("User agent failed: ", e)
+
 		country = _getIP(request)
 		if (country == 'VN') or request.LANGUAGE_CODE == 'vi':
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
