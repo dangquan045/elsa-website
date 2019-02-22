@@ -10,6 +10,7 @@ import os
 import requests
 import sys
 import urllib
+import random
 # from urllib.parse import unquote
 
 from boto3.dynamodb.conditions import Key, Attr
@@ -49,6 +50,22 @@ def _getIP(request):
 		except Exception as e:
 			logging.debug("reading country IP failed: ", e)
 			return('US')
+
+def _getIPSum(request):
+	x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
+	if x_forwarded_for:
+		ip = x_forwarded_for.split(',')[0]
+	else:
+		try:
+			ip = request.META.get('REMOTE_ADDR')
+		except Exception as e:
+			logging.debug("get remote_addr failed: ", e)
+			return('US')
+	ip_digits = ip.split('.')
+	sum = 0
+	for i in ip_digits:
+		sum += int(i)
+	return sum
 
 def _set_vi_language(request):
 	country = _getIP(request)
@@ -91,8 +108,7 @@ class AppSpecialnpl(View):
 		'paypal_code': paypal_code,
 		'special_bogo_display': 'none !important;',
 		'facebook_ids': _facebookIds(),
-		'device': 'iPhone',
-		'redirected': 'true'
+		'device': 'iPhone'
 		})
 
 class AppSpecialnph(View):
@@ -113,13 +129,14 @@ class AppSpecialnph(View):
 		'paypal_code': paypal_code,
 		'special_bogo_display': 'none !important;',
 		'facebook_ids': _facebookIds(),
-		'device': 'iPhone',
-		'redirected': 'true'
+		'device': 'iPhone'
 		})
 
 class AppSpecialEN(View):
 	def get(self, request):
 		country = _getIP(request)
+		ip_sum = _getIPSum(request)
+		print("ip_sum: ", ip_sum)
 		device = ""
 		try:
 			user_agent = request.META.get('HTTP_USER_AGENT', '').lower()
@@ -132,8 +149,12 @@ class AppSpecialEN(View):
 		elif(country == 'JP') or request.LANGUAGE_CODE == 'ja':
 			page_template = 'promo_campaigns/special_jp_template.html'
 			if "iphone" in user_agent.lower():
-				paypal_code = "8RMNU457L6Q8G"
 				device = "iPhone"
+				paypal_code = "8RMNU457L6Q8G"
+				if(ip_sum % 2 == 0):
+					return redirect('appspecialnpl')
+				else:
+					return redirect('appspecialnph')
 			else:
 				paypal_code = "VSM8WTHTL2UV2"
 				device = "!iPhone"
@@ -151,8 +172,7 @@ class AppSpecialEN(View):
 		'special_bogo_display': 'none !important;',
 		'facebook_ids': _facebookIds(),
 		'country': country,
-		'device': device,
-		'redirected': 'false'
+		'device': device
 		})
 
 
