@@ -2275,13 +2275,13 @@ class PayPal(View):
 
 			#extract transaction fields
 			amt = float(transaction_fields['mc_gross'])
-			if (amt == 79.99 or amt == 59.99 or amt == 64 or amt == 90.26 or amt == 122.00):
+			if (amt == 79.99 or amt == 59.99 or amt == 64 or amt == 90.26 or amt == 122.00 or amt == 72.00 or amt == 75.99):
 				membership = 'lifetime_membership'
 			elif (amt == 23.99  or amt == 26.99 or amt == 29.99 or amt == 43.00 or amt == 52.99):
 				membership = 'one_year_credit'
-			elif (amt == 17.52):
+			elif (amt == 17.52 or amt == 16.19 or amt == 17.99):
 				membership = 'six_months_credit'
-			elif (amt == 8.99):
+			elif (amt == 8.99 or amt == 8.09):
 				membership = 'three_months_credit'
 			else:
 				membership = transaction_fields['option_selection1']
