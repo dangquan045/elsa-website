@@ -577,6 +577,20 @@
 
 <script src="{% static "assets/v2/scripts/main.js" %}"></script>
 <script type="text/javascript">
+			var device = "{{device}}"
+			window.onload = function() {
+
+			console.log("redirected: ", {{redirected}})
+			console.log("device: ", device)
+			if ({{redirected}} === false && device == "iPhone") {
+				if (Math.random() > .5) {
+					window.location = "/appspecialnph"
+				} else {
+					window.location = "/appspecialnpl"
+				}
+			}
+
+		}
 		var button = document.getElementById('elsa-paypal');
 		button.addEventListener('click', function () {
 				gtag('event', 'click', {

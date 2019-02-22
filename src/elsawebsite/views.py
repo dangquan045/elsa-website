@@ -91,7 +91,8 @@ class AppSpecialnpl(View):
 		'paypal_code': paypal_code,
 		'special_bogo_display': 'none !important;',
 		'facebook_ids': _facebookIds(),
-		'device': 'iPhone'
+		'device': 'iPhone',
+		'redirected': 'true'
 		})
 
 class AppSpecialnph(View):
@@ -112,7 +113,8 @@ class AppSpecialnph(View):
 		'paypal_code': paypal_code,
 		'special_bogo_display': 'none !important;',
 		'facebook_ids': _facebookIds(),
-		'device': 'iPhone'
+		'device': 'iPhone',
+		'redirected': 'true'
 		})
 
 class AppSpecialEN(View):
@@ -149,7 +151,8 @@ class AppSpecialEN(View):
 		'special_bogo_display': 'none !important;',
 		'facebook_ids': _facebookIds(),
 		'country': country,
-		'device': device
+		'device': device,
+		'redirected': 'false'
 		})
 
 
@@ -2548,6 +2551,7 @@ class RedeemVoucherView(View):
 			return render(request, 'pages/redeem.html', {'error': error, 'session_token': session_token})
 
 		else:
+
 			return render(request, 'pages/redeem.html', {'error': "Invalid Code", 'session_token': session_token})
 
 class SignUp(View):
