@@ -10,6 +10,7 @@ import os
 import requests
 import sys
 import urllib
+import random
 # from urllib.parse import unquote
 
 from boto3.dynamodb.conditions import Key, Attr
@@ -50,6 +51,22 @@ def _getIP(request):
 			logging.debug("reading country IP failed: ", e)
 			return('US')
 
+def _getIPSum(request):
+	x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
+	if x_forwarded_for:
+		ip = x_forwarded_for.split(',')[0]
+	else:
+		try:
+			ip = request.META.get('REMOTE_ADDR')
+		except Exception as e:
+			logging.debug("get remote_addr failed: ", e)
+			return('US')
+	ip_digits = ip.split('.')
+	sum = 0
+	for i in ip_digits:
+		sum += int(i)
+	return sum
+
 def _set_vi_language(request):
 	country = _getIP(request)
 	if (country == 'VN' or request.LANGUAGE_CODE == 'vi'):
@@ -76,7 +93,13 @@ def _facebookIds():
 ###################### DISCOUNT CAMPAIGNS ######################################
 class AppSpecialnpl(View):
 	def get(self, request):
-		country = _getIP(request)
+		# country = _getIP(request)
+		# device = ""
+		# try:
+		# 	user_agent = request.META.get('HTTP_USER_AGENT', '').lower()
+		# 	print("user_agent: ", user_agent.lower())
+		# except:
+		# 	print("error geting user agent")
 		page_template = 'promo_campaigns/special_jp_template.html'
 		paypal_code = "JF4J2KWALZE8C" #9980 Yen
 		return render(request, page_template, {
@@ -84,31 +107,57 @@ class AppSpecialnpl(View):
 		'discount_code': "APPJAPL",
 		'paypal_code': paypal_code,
 		'special_bogo_display': 'none !important;',
-		'facebook_ids': _facebookIds()
+		'facebook_ids': _facebookIds(),
+		'device': 'iPhone'
 		})
 
 class AppSpecialnph(View):
 	def get(self, request):
 		country = _getIP(request)
+		device = ""
+		try:
+			user_agent = request.META.get('HTTP_USER_AGENT', '').lower()
+			print("user_agent: ", user_agent.lower())
+		except:
+			print("error geting user agent")
 		page_template = 'promo_campaigns/special_jp_template.html'
 		paypal_code = "P7WQFG97GM7L4" #13480 Yen
+
 		return render(request, page_template, {
 		'deal_name': "App Special",
 		'discount_code': "APPJAPH",
 		'paypal_code': paypal_code,
 		'special_bogo_display': 'none !important;',
-		'facebook_ids': _facebookIds()
+		'facebook_ids': _facebookIds(),
+		'device': 'iPhone'
 		})
 
 class AppSpecialEN(View):
 	def get(self, request):
 		country = _getIP(request)
+		ip_sum = _getIPSum(request)
+		print("ip_sum: ", ip_sum)
+		device = ""
+		try:
+			user_agent = request.META.get('HTTP_USER_AGENT', '').lower()
+			print("user_agent: ", user_agent.lower())
+		except:
+			print("error geting user agent")
 		if (country == 'VN') or request.LANGUAGE_CODE == 'vi':
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
 			paypal_code = "VF6DFYDBH2M8Q"
 		elif(country == 'JP') or request.LANGUAGE_CODE == 'ja':
 			page_template = 'promo_campaigns/special_jp_template.html'
-			paypal_code = "8RMNU457L6Q8G"
+			if "iphone" in user_agent.lower():
+				device = "iPhone"
+				paypal_code = "8RMNU457L6Q8G"
+				if(ip_sum % 2 == 0):
+					return redirect('appspecialnpl')
+				else:
+					return redirect('appspecialnph')
+			else:
+				paypal_code = "VSM8WTHTL2UV2"
+				device = "!iPhone"
 		else:
 			if(country=='US'):
 				paypal_code = "THVGEBS48992E"
@@ -122,7 +171,8 @@ class AppSpecialEN(View):
 		'paypal_code': paypal_code,
 		'special_bogo_display': 'none !important;',
 		'facebook_ids': _facebookIds(),
-		'country': country
+		'country': country,
+		'device': device
 		})
 
 
@@ -651,6 +701,16 @@ class Huongmysheo(View):
 		"deal_name": "Huong Mysheo",
 		"discount_code": "Huongmysheo",
 		"paypal_ID": "CVZHBBDYYJXLE", #old paypal account
+		})
+
+class IDP(View):
+	def get(self ,request):
+		return render(request, 'pages/misslan_template.html', {
+		"name": "IDP",
+		"congrats_msg": "Congratulations!",
+		"discount_code": "IDP",
+		"paypal_ID": "CUUN5TZGPQYU8", #automated buy nowx at payment@elsanow.io
+		"vn_congrats_message": "none !important",
 		})
 
 class IELTS(View):
@@ -2096,12 +2156,16 @@ class PayPal(View):
 		rev_tracking_sheet = client.open_by_key('1j0hSvPRHqLvdb76iyFigcCEMQGHyS_tK4GsCRoAN0Gw').get_worksheet(0)
 		month = rev_tracking_sheet.cell(2, 5, value_render_option='FORMULA').value
 		gross_revenue = rev_tracking_sheet.cell(2, 9, value_render_option='FORMULA').value
+		if discount_code == 'APPJAAN':
+			device = 'Android'
+		else:
+			device = 'iOS'
 		for voucher in voucher_list:
 			if discount_code in list_of_discount_codes:
 				influencer = 'Internal campaigns'
 			else:
 				influencer = discount_code
-			row = [membership, voucher, customer_email, formatted_date, month, (discount_percent*.01), discount_code, amt, gross_revenue]
+			row = [membership, voucher, customer_email, formatted_date, month, (discount_percent*.01), discount_code, amt, gross_revenue, device]
 			rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
 		if discount_code == 'INFKINYJA':
@@ -2211,13 +2275,13 @@ class PayPal(View):
 
 			#extract transaction fields
 			amt = float(transaction_fields['mc_gross'])
-			if (amt == 79.99 or amt == 59.99 or amt == 64 or amt == 90.26 or amt == 122.00):
+			if (amt == 79.99 or amt == 59.99 or amt == 64 or amt == 90.26 or amt == 122.00 or amt == 72.00 or amt == 75.99):
 				membership = 'lifetime_membership'
 			elif (amt == 23.99  or amt == 26.99 or amt == 29.99 or amt == 43.00 or amt == 52.99):
 				membership = 'one_year_credit'
-			elif (amt == 17.52):
+			elif (amt == 17.52 or amt == 16.19 or amt == 17.99):
 				membership = 'six_months_credit'
-			elif (amt == 8.99):
+			elif (amt == 8.99 or amt == 8.09):
 				membership = 'three_months_credit'
 			else:
 				membership = transaction_fields['option_selection1']
@@ -2507,6 +2571,7 @@ class RedeemVoucherView(View):
 			return render(request, 'pages/redeem.html', {'error': error, 'session_token': session_token})
 
 		else:
+
 			return render(request, 'pages/redeem.html', {'error': "Invalid Code", 'session_token': session_token})
 
 class SignUp(View):

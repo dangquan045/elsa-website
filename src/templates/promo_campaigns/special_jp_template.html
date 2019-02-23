@@ -169,12 +169,21 @@
 														<div class="name text-dark font-weight-semibold">
 																ELSA PRO 年間会員
 														</div>
+														{%if device == 'iPhone' %}
 														<div class="sale-price text-info font-weight-bold">
 																¥ 4720
 														</div>
 														<div class="original-price text-line-through text-secondary">
 																¥ 5900
 														</div>
+														{%else%}
+														<div class="sale-price text-info font-weight-bold">
+																¥ 2720
+														</div>
+														<div class="original-price text-line-through text-secondary">
+																¥ 3400
+														</div>
+														{%endif%}
 														<div class="cta">
 																<a href="javascript:;" data-type="one_year_credit"
 																	 class="select-plan btn btn-cta btn-info btn-block btn-lg text-uppercase font-weight-bold">
@@ -399,9 +408,16 @@
 								</div>
 								<h4 class="subtitle font-weight-semibold mb-2">ELSA PRO 年間会員</h4>
 								<div class="price clearfix">
+									{%if device == 'iPhone'%}
 									<span class="sale-price text-info font-weight-bold float-left mr-2">¥ 4720</span>
 									<span class="original-price text-secondary text-line-through float-left">
 										¥ 5900</span>
+									{%else%}
+									<span class="sale-price text-info font-weight-bold float-left mr-2">¥ 2720</span>
+									<span class="original-price text-secondary text-line-through float-left">
+										¥ 3400</span>
+									{%endif%}
+
 								</div>
 								<div class="text font-weight-semibold mt-1">
 									Saving
@@ -561,6 +577,7 @@
 
 <script src="{% static "assets/v2/scripts/main.js" %}"></script>
 <script type="text/javascript">
+
 		var button = document.getElementById('elsa-paypal');
 		button.addEventListener('click', function () {
 				gtag('event', 'click', {
