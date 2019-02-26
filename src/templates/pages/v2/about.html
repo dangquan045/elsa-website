@@ -39,6 +39,7 @@
 
 		<link href="{% static "assets/v2/assets/styles/bootstrap.css" %}" rel="stylesheet">
 		<link href="{% static "assets/v2/assets/styles/style.css" %}" rel="stylesheet">
+        <link href="{% static "assets/v2/assets/styles/custom.css" %}" rel="stylesheet">
 		<!-- endbuild -->
 		<!-- Google Analytics -->
 		<script>
@@ -98,6 +99,14 @@
 </head>
 
 <body class="">
+<div class="announces">
+    {% if LANGUAGE_CODE == 'vi' %}
+				<p class="text-white h6">ELSA gọi vốn thành công Vòng A với tổng số 7 triệu USD. <a class="text-white" href="https://elsaspeak.blog/2019/02/26/elsa-goi-von-thanh-cong-7-trieu-usd-vong-a-tiep-tuc-mang-giai-phap-a-i-tien-tien-nhat-cho-viec-hoc-phat-am-den-hang-trieu-nguoi-hoc-moi-tren-toan-cau/">Xem thêm <span class="announces-icon-arrow-right"></span></a> </p>
+			{% else %}
+			<p class="text-white h6">ELSA Raises $7 Million in Series A funding.<a class="text-white" href="https://elsaspeak.blog/2019/02/26/elsa-raises-7-million-in-series-a-funding-bringing-the-worlds-most-advanced-ai-for-pronunciation-to-more-language-learners-around-the-globe/"> Learn more <span class="announces-icon-arrow-right"></span></a> </p>
+	{%endif%}
+
+</div>
 <nav class="elsa-navbar navbar navbar-expand-md navbar-light bg-white">
 		<div class="container-fluid">
 				{% if LANGUAGE_CODE == 'vi' %}
@@ -562,6 +571,33 @@
 		</div>
 </section>
 
+<div class="modal fade" id="announces-modal" tabindex="-1" role="dialog" aria-labelledby="announces-modal" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+        <div class="modal-header">
+
+        </div>
+      <div class="modal-body">
+       <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+           {% if LANGUAGE_CODE == 'vi' %}
+				 <img src="{% static "assets/v2/assets/images/bg-annouces-vi.svg" %}"  alt="ELSA Speak" class="img-fluid">
+              <a href="https://elsaspeak.blog/2019/02/26/elsa-goi-von-thanh-cong-7-trieu-usd-vong-a-tiep-tuc-mang-giai-phap-a-i-tien-tien-nhat-cho-viec-hoc-phat-am-den-hang-trieu-nguoi-hoc-moi-tren-toan-cau/" class="btn btn-info font-weight-bold px-5 py-3 lh-1">
+                            Xem thêm
+              </a>
+                {% else %}
+                 <img src="{% static "assets/v2/assets/images/bg-announces.svg" %}"  alt="ELSA Speak" class="img-fluid">
+              <a href="https://elsaspeak.blog/2019/02/26/elsa-raises-7-million-in-series-a-funding-bringing-the-worlds-most-advanced-ai-for-pronunciation-to-more-language-learners-around-the-globe/" class="btn btn-info font-weight-bold px-5 py-3 lh-1">
+                            Learn more
+              </a>
+            {%endif%}
+
+      </div>
+    </div>
+  </div>
+</div>
+
 
 <footer class="elsa-footer">
 				<div class="container">
@@ -667,7 +703,20 @@
 <script src="{% static "assets/v2/assets/scripts/main.js" %}"></script>
 <script src="{% static "assets/v2/assets/scripts/home.js" %}?v=0.0.1"></script>
 <!-- endbuild -->
+<script type="text/javascript"
+        src="//cdnjs.cloudflare.com/ajax/libs/jquery-cookie/1.3.1/jquery.cookie.min.js"></script>
+<script type="text/javascript">
 
+ $(function() {
+     if ($.cookie('show_annouces') != '1') {
+            setTimeout(function()
+            {
+                $('#announces-modal').modal('show');
+                jQuery.cookie('show_annouces', '1', { expires: 31});
+            }, 1000);
+        }
+  });
+</script>
 </body>
 
 </html>
