@@ -213,7 +213,7 @@
 						</ul>
 						<div id="download-box" class="d-md-flex align-items-center ml-auto">
 							{% if LANGUAGE_CODE != 'vi' %}
-                            <form id="languageForm" action="{% url 'set_language' %}" method="post">
+														<form id="languageForm" action="{% url 'set_language' %}" method="post">
 										{% csrf_token %}
 										<input name="next" type="hidden" value="{{ redirect_to }}" />
 										<input id="lang" name="language" type="hidden" value="en" />
@@ -244,7 +244,7 @@
 												</div>
 										</li>
 								</ul>
-                        {% endif %}
+												{% endif %}
 								<ul class="navbar-nav elsa-navbar--app flex-row justify-content-center">
 										<li class="nav-item mr-3 mr-md-2 mr-lg-3">
 												<a class="nav-link py-2 px-md-0"
@@ -677,11 +677,11 @@
 																{% trans "Terms" %}
 														</a>
 												</li>
-                                                {% if LANGUAGE_CODE == 'vi' %}
-                                                    <li><a href="/faqs#user-guide">Hướng dẫn sử dụng</a></li>
-                                                    <li><a href="/faqs#payment">Hướng dẫn thanh toán</a></li>
-                                                    <li><a href="/refund-guide">Chính sách chuyển đổi, hoàn huỷ</a></li>
-                                                {% endif %}
+																								{% if LANGUAGE_CODE == 'vi' %}
+																										<li><a href="/faqs#user-guide">Hướng dẫn sử dụng</a></li>
+																										<li><a href="/faqs#payment">Hướng dẫn thanh toán</a></li>
+																										<li><a href="/refund-guide">Chính sách chuyển đổi, hoàn huỷ</a></li>
+																								{% endif %}
 										</ul>
 								</div>
 								<div class="col-12 col-sm-6 col-md-3 col-lg-2">

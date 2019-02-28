@@ -213,38 +213,38 @@
 					 </ul>
 						<div id="download-box" class="d-md-flex align-items-center ml-auto">
 								{% if LANGUAGE_CODE != 'vi' %}
-                                    <form id="languageForm" action="{% url 'set_language' %}" method="post">
-                                                {% csrf_token %}
-                                                <input name="next" type="hidden" value="{{ redirect_to }}" />
-                                                <input id="lang" name="language" type="hidden" value="en" />
-                                        </form>
-                                        <ul class="navbar-nav">
+																		<form id="languageForm" action="{% url 'set_language' %}" method="post">
+																								{% csrf_token %}
+																								<input name="next" type="hidden" value="{{ redirect_to }}" />
+																								<input id="lang" name="language" type="hidden" value="en" />
+																				</form>
+																				<ul class="navbar-nav">
 
-                                                <li class="nav-item dropdown">
-                                                        <a class="nav-link dropdown-toggle" href="#" id="navbarLanguage" role="button"
-                                                             data-toggle="dropdown"
-                                                             aria-haspopup="true" aria-expanded="false">
-                                                                {% trans 'Languages:' %}
-                                                                {% get_current_language as LANGUAGE_CODE %}
-                                                                <span class="text-body font-weight-bold">
+																								<li class="nav-item dropdown">
+																												<a class="nav-link dropdown-toggle" href="#" id="navbarLanguage" role="button"
+																														 data-toggle="dropdown"
+																														 aria-haspopup="true" aria-expanded="false">
+																																{% trans 'Languages:' %}
+																																{% get_current_language as LANGUAGE_CODE %}
+																																<span class="text-body font-weight-bold">
 
-                                                                        {% if LANGUAGE_CODE == 'vi' %}
-                                                                                VI
-                                                                        {%elif LANGUAGE_CODE == 'ja' %}
-                                                                                JA
-                                                                        {% else %}
-                                                                                EN
-                                                                        {% endif %}
-                                                                </span>
-                                                        </a>
-                                                        <div class="dropdown-menu" aria-labelledby="navbarLanguage">
-                                                                <a class="dropdown-item" href="javascript:;" onclick="changeLanguage('vi')">Tiếng việt</a>
-                                                                <a class="dropdown-item" href="javascript:;" onclick="changeLanguage('en')">English</a>
-                                                                <a class="dropdown-item" href="javascript:;" onclick="changeLanguage('ja')">日本人</a>
-                                                        </div>
-                                                </li>
-                                        </ul>
-                                {% endif %}
+																																				{% if LANGUAGE_CODE == 'vi' %}
+																																								VI
+																																				{%elif LANGUAGE_CODE == 'ja' %}
+																																								JA
+																																				{% else %}
+																																								EN
+																																				{% endif %}
+																																</span>
+																												</a>
+																												<div class="dropdown-menu" aria-labelledby="navbarLanguage">
+																																<a class="dropdown-item" href="javascript:;" onclick="changeLanguage('vi')">Tiếng việt</a>
+																																<a class="dropdown-item" href="javascript:;" onclick="changeLanguage('en')">English</a>
+																																<a class="dropdown-item" href="javascript:;" onclick="changeLanguage('ja')">日本人</a>
+																												</div>
+																								</li>
+																				</ul>
+																{% endif %}
 
 								<ul class="navbar-nav elsa-navbar--app flex-row justify-content-center">
 										<li class="nav-item mr-3 mr-md-2 mr-lg-3">
@@ -317,7 +317,7 @@
 																<input name="teacher" class="check-input" type="checkbox" value="">
 																<span class="check-item"><span class="check"></span></span>
 
-																{% trans 'I am a teacher or manager of a shool' %}
+																{% trans 'I am a teacher or manager of a school' %}
 														</label>
 												</div>
 												<div class="frm-group">
@@ -365,11 +365,11 @@
 																{% trans "Terms" %}
 														</a>
 												</li>
-                                                {% if LANGUAGE_CODE == 'vi' %}
-                                                    <li><a href="/faqs#user-guide">Hướng dẫn sử dụng</a></li>
-                                                    <li><a href="/faqs#payment">Hướng dẫn thanh toán</a></li>
-                                                    <li><a href="/refund-guide">Chính sách chuyển đổi, hoàn huỷ</a></li>
-                                                {% endif %}
+																								{% if LANGUAGE_CODE == 'vi' %}
+																										<li><a href="/faqs#user-guide">Hướng dẫn sử dụng</a></li>
+																										<li><a href="/faqs#payment">Hướng dẫn thanh toán</a></li>
+																										<li><a href="/refund-guide">Chính sách chuyển đổi, hoàn huỷ</a></li>
+																								{% endif %}
 										</ul>
 								</div>
 								<div class="col-12 col-sm-6 col-md-3 col-lg-2">
