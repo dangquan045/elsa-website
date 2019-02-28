@@ -1,0 +1,47 @@
+.announces{
+    background: #0D5CC9;
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    top: 0;
+    left: 0;
+    right: 0;
+}
+.announces p{
+    padding-top: 1rem;
+}
+
+.elsa-navbar{
+    top: 55px !important;
+}
+
+.announces-icon-arrow-right{
+    width: 16px;
+    height: 16px;
+    background: url(../images/icon-right.svg) no-repeat;
+    position: absolute;
+    margin-top: 5px;
+    margin-left: 10px;
+}
+@media (max-width: 767.98px) {
+    .elsa-section.elsa-hero {
+        padding-top: 5rem;
+    }
+   .elsa-navbar{
+        top: 65px !important;
+    }
+}
+#announces-modal .modal-content, #announces-modal .modal-header{
+    background: none;
+    border: none;
+}
+
+#announces-modal .modal-content a{
+    position: absolute;
+    bottom: 10%;
+    left: 30%;
+}
+
+.elsa-section--faq{
+  padding: 5rem 0;
+}
