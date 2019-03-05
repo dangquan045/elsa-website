@@ -66,7 +66,43 @@
 		<style>
 		.free-membership {
 			color: #ffd577 !important;
-		}</style>
+		}
+		.time-caption {
+			color: #20af57!important;
+		}
+		.time-divider {
+			position: absolute;
+			top: 20%;
+			right: 0;
+			font-size: 3rem;
+		}
+		.time-digit {
+			font-weight: bold;
+			font-size: 4rem !important;
+		}
+		.time-caption {
+			margin: -5%;
+			font-size: 1.5rem;
+		}
+		.elsa-sale-badge {
+			width: 100px !important;
+			height: 100px !important;
+		}
+		.elsa-sale-badge-left {
+			left: 0 !important;
+			transform: translate(-30%, -45%) !important;
+		}
+		@media (max-width: 450px) {
+			.count-down {
+				width: 100% !important;
+				padding-bottom: 20px;
+			}
+		}
+		.elsa-sale-badge-left {
+			left: 0 !important;
+			transform: translate(-10%, -45%) !important;
+		}
+		</style>
 </head>
 
 <body class="">
@@ -97,15 +133,38 @@
 								with
 								<span class="text-success">ELSA PRO</span>
 						</h2>
+
+
+						{% if discount_code == 'test'%}
+						<div class="subtitle font-weight-semibold wow fadeInDown" data-wow-delay="0.5s">
+								Hurry! Offer expires in:
+						</div>
+						<div class="row no-gutters count-down" style="width: 50%; margin: 0 auto; color: white;">
+							<div class="hour col-4 col-lg-4">
+								<h1 class="time-digit" id="hour">24</h1><span class="time-divider">:</span>
+								<h4 class="time-caption">Hours</h4>
+
+							</div>
+							<div class="minutes col-4 col-lg-4">
+								<h1 class="time-digit" id="minutes">0</h1><span class="time-divider">:</span>
+								<h4 class="time-caption">Minutes</h4>
+							</div>
+							<div class="seconds col-4 col-lg-4">
+								<h1 class="time-digit" id="seconds">0</h1>
+								<h4 class="time-caption">Seconds</h4>
+							</div>
+						</div>
+						{%else%}
 						<div class="subtitle font-weight-semibold wow fadeInDown" data-wow-delay="0.5s">
 								Extensive discount for you
 						</div>
+						{%endif%}
 				</div>
 				<div class="elsa-pricing text-center">
 						<div class="row no-gutters">
 								<div class="col-12 col-lg-6 order-lg-2 order-1">
 										<div class="item item-2 item-highlighted bg-white wow fadeInUp">
-												<div class="elsa-sale-badge font-weight-bold text-uppercase bg-success">
+												<div class="elsa-sale-badge elsa-sale-badge-left font-weight-bold text-uppercase bg-success">
 														Discount
 														<br/>
 														<span class="rate">80%</span>
@@ -552,6 +611,7 @@
 <script src="{% static "assets/v2/scripts/vendor.js" %}"></script>
 
 <script src="{% static "assets/v2/scripts/main.js" %}"></script>
+<script src="{% static "assets/v2/scripts/countdown.js" %}"></script>
 <script type="text/javascript">
 		var button = document.getElementById('elsa-paypal');
 		button.addEventListener('click', function () {

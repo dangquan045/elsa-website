@@ -2674,27 +2674,67 @@ class ResetPassView(View):
 		return HttpResponse(json.dumps({'status' : response.status_code}), content_type='application/json', status=response.status_code)
 
 class Test(View):
-
 	def get(self, request):
-		# token = Payment.get_oauth_token()
-		DIRNAME = os.path.dirname(__file__)
-		scope = ['https://spreadsheets.google.com/feeds','https://www.googleapis.com/auth/drive']
-		creds = ServiceAccountCredentials.from_json_keyfile_name(os.path.join(DIRNAME, 'client_secret.json'), scope)
-		client = gspread.authorize(creds)
-		# rev_tracking_sheet = client.open_by_key('1j0hSvPRHqLvdb76iyFigcCEMQGHyS_tK4GsCRoAN0Gw').get_worksheet(0)
-		sheet = client.open_by_key('1QRZq3dJ8BxVrBMOJxVC9wLLAswGMXRite2BOug6dHyo').sheet1
-		month = sheet.cell(2, 6, value_render_option='FORMULA').value
-		# for voucher in voucher_list:
-		now = datetime.datetime.now()
-		formatted_date = now.strftime("%Y-%m-%d %H:%M")
-		row = ["testcodelifetime", "INFAYNITEST", "vienisdope", formatted_date, "79.99", month]
-		sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
-		# month = rev_tracking_sheet.cell(2, 5, value_render_option='FORMULA').value
-		# gross_revenue = rev_tracking_sheet.cell(2, 9, value_render_option='FORMULA').value
-		# row_2019 = ["lifetime_membership", "test_voucher_code_2", "vien@elsanow.io", formatted_date, month, "20%", "IELTS9", "79.99", gross_revenue]
-		# rev_tracking_sheet.insert_row(row_2019, index=2, value_input_option="USER_ENTERED")
-		# print("token: ", token)
-		return HttpResponse("Vien is awesome")
+		country = _getIP(request)
+		ip_sum = _getIPSum(request)
+		print("ip_sum: ", ip_sum)
+		device = ""
+		try:
+			user_agent = request.META.get('HTTP_USER_AGENT', '').lower()
+			print("user_agent: ", user_agent.lower())
+		except:
+			print("error geting user agent")
+		if (country == 'VN') or request.LANGUAGE_CODE == 'vi':
+			page_template = 'promo_campaigns/new_holiday_vn_template.html'
+			paypal_code = "VF6DFYDBH2M8Q"
+		elif(country == 'JP') or request.LANGUAGE_CODE == 'ja':
+			page_template = 'promo_campaigns/special_jp_template.html'
+			if "iphone" in user_agent.lower():
+				device = "iPhone"
+				paypal_code = "8RMNU457L6Q8G"
+				if(ip_sum % 2 == 0):
+					return redirect('appspecialnpl')
+				else:
+					return redirect('appspecialnph')
+			else:
+				paypal_code = "VSM8WTHTL2UV2"
+				device = "!iPhone"
+		else:
+			if(country=='US'):
+				paypal_code = "THVGEBS48992E"
+			else:
+				paypal_code = "PUCPFPHZ3PNSN"
+			page_template = 'promo_campaigns/new_holiday_template.html'
+
+		return render(request, page_template, {
+		'deal_name': "App Special",
+		'discount_code': "test",
+		'paypal_code': paypal_code,
+		'special_bogo_display': 'none !important;',
+		'facebook_ids': _facebookIds(),
+		'country': country,
+		'device': device
+		})
+	# def get(self, request):
+		# # token = Payment.get_oauth_token()
+		# DIRNAME = os.path.dirname(__file__)
+		# scope = ['https://spreadsheets.google.com/feeds','https://www.googleapis.com/auth/drive']
+		# creds = ServiceAccountCredentials.from_json_keyfile_name(os.path.join(DIRNAME, 'client_secret.json'), scope)
+		# client = gspread.authorize(creds)
+		# # rev_tracking_sheet = client.open_by_key('1j0hSvPRHqLvdb76iyFigcCEMQGHyS_tK4GsCRoAN0Gw').get_worksheet(0)
+		# sheet = client.open_by_key('1QRZq3dJ8BxVrBMOJxVC9wLLAswGMXRite2BOug6dHyo').sheet1
+		# month = sheet.cell(2, 6, value_render_option='FORMULA').value
+		# # for voucher in voucher_list:
+		# now = datetime.datetime.now()
+		# formatted_date = now.strftime("%Y-%m-%d %H:%M")
+		# row = ["testcodelifetime", "INFAYNITEST", "vienisdope", formatted_date, "79.99", month]
+		# sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+		# # month = rev_tracking_sheet.cell(2, 5, value_render_option='FORMULA').value
+		# # gross_revenue = rev_tracking_sheet.cell(2, 9, value_render_option='FORMULA').value
+		# # row_2019 = ["lifetime_membership", "test_voucher_code_2", "vien@elsanow.io", formatted_date, month, "20%", "IELTS9", "79.99", gross_revenue]
+		# # rev_tracking_sheet.insert_row(row_2019, index=2, value_input_option="USER_ENTERED")
+		# # print("token: ", token)
+		# return HttpResponse("Vien is awesome")
 		# country = _getIP(request)
 		# if(country == 'VN'):
 		# 	page_template = 'promo_campaigns/new_holiday_vn_template.html'
