@@ -1,36 +1,36 @@
-Thân gửi {{name }},
 
-Chân thành cảm ơn bạn đã đăng kí thẻ thành viên ELSA PRO thông qua [Which influencer/ELSA campaign {{discount_code}}
+Thân gửi {{name}}
+
+Chân thành cảm ơn bạn đã đăng kí thẻ thành viên ELSA PRO thông qua {{discount_code}}
+Biên lai cho giao dịch của bạn đã được gửi qua email {{customer_email}}.
 
 Dưới đây là mã kích hoạt của bạn:
 
-	{% for voucher in voucher_list %}
+{% for voucher in voucher_list %}
+		{{voucher}}
+{%endfor%}
 
-	 {{ voucher }}
 
-	{%endfor%}
-
-LƯU Ý: Mã code chỉ có thể kích hoạt đúng MỘT lần trên MỘT tài khoản. bạn có thể dùng tài khoản pro đó để đăng nhập bất cứ thiết bị nào (Điện thoại Adnroid/iPhone/iPad) bạn có. ELSA sẽ KHÔNG cấp lại mã mới trường hợp bạn quên tài khoản của mình. (Khần cấp? Liên hệ: support@elsanow.io )
+LƯU Ý: Mã code chỉ có thể kích hoạt đúng MỘT lần trên MỘT tài khoản. bạn có thể dùng tài khoản pro đó để đăng nhập bất cứ thiết bị nào (Điện thoại Adnroid/iPhone/iPad) bạn có. ELSA sẽ KHÔNG cấp lại mã mới trường hợp bạn quên tài khoản của mình. (Khần cấp? Liên hệ: support@elsanow.io)
 
 Hướng dẫn nhập mã:
-(Xem tóm tắt phía dưới hoặc click vào đây xem chi tiết)
-Đối với Android: nhập mã trực tiếp qua app
-Profile (hồ sơ)=> Get ELSA Pro (Học cùng ELSA PRO) => Have a Promo code? (Có mã kích hoạt?) => Nhập mã đã nhận vào và nhấn “Redeem” (kích hoạt).
-Log out (Đăng xuất) => Log in (Đăng nhập)
-Nhập mã thành công => Kiểm tra tại màn hình Profile (phía dưới tên người dùng, bên trái).
 
-2. Đối với iOS, nhập mã qua website: www.elsanow.io/redeem
-Đăng nhập tại địa chỉ trên bằng tài khoản ELSA của bạn.( Hoặc nếu bạn chưa đăng ký, bạn có thể tạo tài khoản trực tiếp ở đây.)
+1. Đối với Android: nhập mã trực tiếp qua app
+- Profile (hồ sơ)=> Get ELSA Pro (Học cùng ELSA PRO) => Have a Promo code? (Có mã kích hoạt?) => Nhập mã đã nhận vào và nhấn “Redeem” (kích hoạt).
+- Log out (Đăng xuất) => Log in (Đăng nhập)
+- Nhập mã thành công => Kiểm tra tại màn hình Profile (phía dưới tên người dùng, bên trái).
 
-Lưu ý: hoàn thành phần: xác nhận không phải là người máy: http://prntscr.com/go2e1g
-Sau đó, nhập mã code vào khung để kích hoạt => Nhập mã thành công.
-Cuối cùng bạn mở ứng dụng => logout (Đăng xuất) => login (Đăng nhập).
 
-Lưu ý:  Nếu bạn đã đăng ký ELSA PRO trực tiếp từ app và vẫn chưa hết hạn, bạn KHÔNG được kích hoạt mã ngay. Bạn phải chờ thẻ thành viên hết hạn hết hạn => tắt chức năng đăng ký tự động (Cancel automatic subscription: https://goo.gl/o4abJE ) => sau đó mới kích hoạt mã.
+Để biết thêm hướng dẫn về cách đổi mã, vui lòng xem <a href="https://youtu.be/BXlVwYhdrdE">video hướng dẫn này</a>
 
-Một lần nữa chân thành cảm ơn bạn đã trở thành thành viên VIP của ELSA. Nếu bạn có bất kì câu hỏi hay cần hỗ trợ gì, vui lòng liên hệ với ELSA thông qua: support@elsanow.io. Vui lòng không trả lời/reply qua thư này.
+Nếu bạn đã đăng ký ELSA PRO trực tiếp từ app và vẫn chưa hết hạn, bạn KHÔNG được kích hoạt mã ngay. Bạn phải chờ thẻ thành viên hết hạn hết hạn => tắt chức năng đăng ký tự động (>Cancel automatic subscription: https://docs.google.com/document/d/13O_FuGKCCBDh4uvrzb3iuhcx5I_2r6no_aoUaOxL4lM/edit?usp=sharing) => sau đó mới kích hoạt mã.
 
-Chân thành cảm ơn.
-ELSA.
+Một lần nữa chân thành cảm ơn bạn đã trở thành thành viên VIP của ELSA. Nếu bạn có bất kì câu hỏi hay cần hỗ trợ gì, vui lòng liên hệ với ELSA thông qua: <a support@elsanow.io. Vui lòng không trả lời/reply qua thư này.
+
+
+
+Chân thành cảm ơn,
+ELSA
+
 
 Lưu ý: Bản sao mã và hướng dẫn cũng đã được gửi đến email của bạn tại {{customer_email}}
