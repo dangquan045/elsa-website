@@ -17,7 +17,7 @@
 
 	</head>
 		<body style="font-family: "Source Sans Pro", "Lucida Console", "sans-serif"; background: white;">
-		<div class="card" style="padding: 20px; margin: 0px; width: 100% !important;">
+		<div style="padding: 20px; margin: 0px; width: 100% !important;">
 			<img src="https://www.elsaspeak.com/assets/img/logo_grey_text.png" width="20%" alt="elsa logo">
 				<p>Thân gửi {{name}} </p>
 
@@ -25,8 +25,9 @@
 				<p>Biên lai cho giao dịch của bạn đã được gửi qua email {{customer_email}}.</p>
 
 				<p>Dưới đây là mã kích hoạt của bạn:</p>
-				<div class="container">
-					<ol style="text-align: center;">
+				<div class="container" style="text-align: center;">
+
+				<ol style="padding: 0 !important;">
 					{% for voucher in voucher_list %}
 							<li><h5><strong style="color: green;">{{voucher}}</strong></h5></li>
 					{%endfor%}

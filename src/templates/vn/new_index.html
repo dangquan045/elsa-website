@@ -864,7 +864,7 @@
 									<h2><strong>Đăng ký tài khoản học ngay <br/> để nhận tiết kiệm 80%</strong></h2>
 									<p><strong>NHANH TAY LÊN! THỜI GIAN CHỈ CÒN:</strong></p>
 								</center>
-                                <div id="countdown"></div>
+											<div id="countdown"></div>
 							</div>
 						</div>
 
@@ -881,19 +881,18 @@
 												<label for="membership">
 													<p class="desktop" style="font-size: 18px;margin-bottom: 40px;">
 														Học phí trọn đời<br/>
-														<del>9,129,000</del> <br/>
-
+														<del>9,970,000 VND</del> <br/>
 														<img src="{% static "assets/vn/images/phobien.png" %}" class="img-responsive" style="margin: 5px 0;" />
 														<span style="color:red;">
-															<strong>1.825.000 VNĐ</strong>
+															<strong>1,995,000 VNĐ</strong>
 														</span>
 													</p>
 													<p class="mobile" style="font-size: 16px;">
 														Học phí trọn đời<br/>
-														<del>9,129,000</del> <br/>
+														<del>9,970,000 VND</del> <br/>
 														<img src="{% static "assets/vn/images/phobien.png" %}" class="img-responsive" style="margin: 5px 0;" />
 														<span style="color:red;">
-															<strong>1.825.000 VNĐ</strong>
+															<strong>1,995,000 VNĐ</strong>
 														</span>
 													</p>
 												</label>
@@ -910,16 +909,16 @@
 												<label for="membership">
 													<p class="desktop" style="font-size: 18px;">
 														Học phí 1 năm<br/>
-														<!-- <del>689,000</del> <br/> -->
+														<del>989,000</del> <br/>
 														<span style="color:red;">
-															<strong>689,000 VNĐ</strong>
+															<strong>795,000 VNĐ</strong>
 														</span>
 													</p>
 													<p class="mobile" style="font-size: 16px;">
 														Học phí 1 năm<br/>
-														<!-- <del>689,000</del> <br/> -->
+														<del>989,000</del> <br/>
 														<span style="color:red;">
-															<strong>689,000 VNĐ</strong>
+															<strong>795,000 VNĐ</strong>
 														</span>
 													</p>
 												</label>
@@ -1137,7 +1136,7 @@
 	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
 	<script src="{% static "assets/vn/js/owl.carousel.min.js" %}"></script>
 	<script src="{% static "assets/vn/js/myscript.js" %}"></script>
-    <script src="{% static "assets/js/moment.js" %}"></script>
+		<script src="{% static "assets/js/moment.js" %}"></script>
 	<script src="{% static "assets/vn/js/jquery.countdown.min.js" %}"></script>
 	<script type="text/javascript">
 		window._mfq = window._mfq || [];
@@ -1149,17 +1148,17 @@
 		})();
 	</script>
 
-    <script type="text/javascript">
-     var today = moment();
-     var tomorrow = moment(today).add(1, 'days').format("YYYY/MM/DD");
-      $('#countdown').countdown(tomorrow, function(event) {
-            var html = '<div class="label-time">%D <div class="text">ngày</div></div>' +
-                '<div class="label-time">%H <div class="text">giờ</div></div>' +
-                '<div class="label-time">%M <div class="text">phút</div></div>' +
-                '<div class="label-time">%S <div class="text">giây</div></div>';
-            $(this).html(event.strftime(html));
-      });
-    </script>
+		<script type="text/javascript">
+		 var today = moment();
+		 var tomorrow = moment(today).add(1, 'days').format("YYYY/MM/DD");
+			$('#countdown').countdown(tomorrow, function(event) {
+						var html = '<div class="label-time">%D <div class="text">ngày</div></div>' +
+								'<div class="label-time">%H <div class="text">giờ</div></div>' +
+								'<div class="label-time">%M <div class="text">phút</div></div>' +
+								'<div class="label-time">%S <div class="text">giây</div></div>';
+						$(this).html(event.strftime(html));
+			});
+		</script>
 	<script type="text/javascript" src="https://crm.zoho.com/crm/javascript/zcga.js"> </script>
 </body>
 </html>

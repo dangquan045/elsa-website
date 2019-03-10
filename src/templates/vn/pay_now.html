@@ -161,9 +161,9 @@
 										</div>
 										<h4 class="subtitle font-weight-semibold mb-2 black-text">Gói Elsa PRO trọn đời</h4>
 										<div class="price clearfix">
-											<span class="sale-price text-success font-weight-bold float-left mr-2">1.825.000 VND</span>
+											<span class="sale-price text-info font-weight-bold float-left mr-2">1,995,000 VND</span>
 											<span class="original-price text-secondary text-line-through float-left">
-												9.129.200 VND</span>
+												9,970,000 VND</span>
 										</div>
 										<div class="text font-weight-semibold mt-1">
 											Tiết kiệm
@@ -182,14 +182,14 @@
 									</div>
 									<h4 class="subtitle font-weight-semibold mb-2 black-text">Gói Elsa Pro 1 năm</h4>
 									<div class="price clearfix">
-										<span class="sale-price text-info font-weight-bold float-left mr-2">689.000 VND</span>
-										<!-- <span class="original-price text-secondary text-line-through float-left">
-											689.000 VND</span> -->
+										<span class="sale-price text-info font-weight-bold float-left mr-2">795,000 VND</span>
+										<span class="original-price text-secondary text-line-through float-left">
+											989,000 VND</span>
 									</div>
 									<div class="text font-weight-semibold mt-1">
 										&nbsp;
-										<!-- Tiết kiệm đến -->
-										<!-- <span class="text-info">20%</span> -->
+										Tiết kiệm đến
+										<span class="text-info">20%</span>
 									</div>
 										</a>
 								</div>
@@ -206,13 +206,13 @@
 										</div>
 										<h4 class="subtitle font-weight-semibold mb-2 black-text">Gói Elsa PRO 1 năm</h4>
 										<div class="price clearfix">
-											<span class="sale-price text-success font-weight-bold float-left mr-2">689.000 VND</span>
-											<!-- <span class="original-price text-secondary text-line-through float-left">
-												9.129.200 VND</span> -->
+											<span class="sale-price text-info font-weight-bold float-left mr-2">795,000 VND</span>
+											<span class="original-price text-secondary text-line-through float-left">
+												989,000 VND</span>
 										</div>
 										<div class="text font-weight-semibold mt-1">
 											Tiết kiệm
-											<span class="text-success">18%</span>
+											<span class="text-success">20%</span>
 										</div>
 									</a>
 								</div>
@@ -227,7 +227,7 @@
 										</div>
 										<h4 class="subtitle font-weight-semibold mb-2 black-text">Gói Elsa Pro 6 tháng</h4>
 										<div class="price clearfix">
-											<span class="sale-price text-info font-weight-bold float-left mr-2">408.000 VND</span>
+											<span class="sale-price text-info font-weight-bold float-left mr-2">495,000 VND</span>
 											<!-- <span class="original-price text-secondary text-line-through float-left">
 												689.000 VND</span> -->
 										</div>
@@ -249,15 +249,15 @@
 										</div>
 										<h4 class="subtitle font-weight-semibold mb-2 black-text">Gói Elsa Pro 3 tháng</h4>
 										<div class="price clearfix">
-											<span class="sale-price text-info font-weight-bold float-left mr-2">209.000 VND</span>
+											<span class="sale-price text-info font-weight-bold float-left mr-2">289,000 VND</span>
 											<!-- <span class="original-price text-secondary text-line-through float-left">
 												689.000 VND</span> -->
 										</div>
-										<div class="text font-weight-semibold mt-1">
+										<!-- <div class="text font-weight-semibold mt-1">
 											&nbsp;
-											<!-- Tiết kiệm đến -->
-											<!-- <span class="text-info">20%</span> -->
-										</div>
+											Tiết kiệm đến
+											<span class="text-info">20%</span>
+										</div> -->
 									</a>
 								</div>
 							{%endif%}
@@ -265,7 +265,7 @@
 						<div class="clearfix mt-4"></div>
 						<h3 class="title font-weight-semibold black-text">Hình thức thanh toán</h3>
 						<div class="elsa-payment-method" id="elsa-payment-method">
-							<!-- <div class="card elsa-card">
+							<div class="card elsa-card">
 								<a class="card-header collapsed" href="javascript:;" id="elsa-paypal">
 									<i class="elsa-svg icon-paypal mr-3 float-left"></i>
 									<span class="float-left text-body font-weight-semibold name">Thanh toán qua tài khoản Paypal hoặc thẻ tín dụng</span>
@@ -273,7 +273,7 @@
 										<i class="elsa-icon icon-chevron-right"></i>
 									</span>
 								</a>
-							</div> -->
+							</div>
 							<div class="card elsa-card mt-3">
 											<a class="card-header collapsed" id="elsa-transfer" data-toggle="collapse" href="#elsa-transfer-collapse" aria-expanded="false" aria-controls="elsa-transfer-collapse">
 												<i class="elsa-svg icon-bank mr-3 float-left"></i>
@@ -315,7 +315,7 @@
 																																			<ul class="list-unstyled elsa-checklist m-0">
 																																				<li>• Email đăng ký Elsa Speak</li>
 																																				<li>• Số điện thoại của bạn</li>
-																																				<li>• {{ discount_code }}</li>
+																																				<!-- <li>• {{ campaign }}</li> -->
 																																			</ul>
 																																		</div>
 																																		<div class="col-12 col-md-12">
@@ -323,7 +323,8 @@
 																																							Hãy thay thế theo nguyên tắc:<br/>
 																																							"@ => AT"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Dấu chấm => khoảng cách"
 																																							<div class="font-weight-bold text-body mr-2 d-inline-block">
-																																									Ví dụ: nguyenvanaATgmail.com, 09123 1234, {{ discount_code }}
+																																									Ví dụ: nguyenvanaATgmail.com, 09123 1234
+																																									<!-- , {{ campaign }} -->
 																																							</div>
 																																		</div>
 																																	</div>
