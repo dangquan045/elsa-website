@@ -2047,6 +2047,8 @@ class PayPal(View):
 				full_price = 610
 			elif(amt == 90.26):
 				full_price = 451.28
+			elif(amt == 98.99):
+				full_price = 494.99
 			else:
 				full_price = 400
 			return math.floor((1 - (amt / full_price))*100)
@@ -2055,10 +2057,14 @@ class PayPal(View):
 		elif(membership == 'six_months_credit'):
 			return math.floor((1 - (amt / 18))*100)
 		elif(membership == 'one_year_credit'):
-			if(amt == 43):
+			if(amt == 31.35):
+				return math.floor((1 - (amt / 43))*100)
+			elif(amt == 43):
 				return math.floor((1 - (amt / 54))*100)
 			elif(amt == 52.99):
 				return math.floor((1 - (amt / 65))*100)
+			elif(amt == 59.99):
+				return math.floor((1 - (amt / 75))*100)
 			return math.floor((1 - (amt / 30))*100)
 		elif(membership == 'one_month_credit'):
 			return math.floor((1 - (amt / 4))*100)
@@ -2275,13 +2281,13 @@ class PayPal(View):
 
 			#extract transaction fields
 			amt = float(transaction_fields['mc_gross'])
-			if (amt == 79.99 or amt == 59.99 or amt == 64 or amt == 90.26 or amt == 122.00 or amt == 72.00 or amt == 75.99):
+			if (amt == 79.99 or amt == 98.99 or amt == 64 or amt == 90.26 or amt == 122.00 or amt == 72.00 or amt == 75.99 or amt == 85.81):
 				membership = 'lifetime_membership'
-			elif (amt == 23.99  or amt == 26.99 or amt == 29.99 or amt == 43.00 or amt == 52.99):
+			elif (amt == 23.99  or amt == 26.99 or amt == 29.99 or amt == 43.00 or amt == 52.99 or amt == 34.35 or amt == 59.99):
 				membership = 'one_year_credit'
-			elif (amt == 17.52 or amt == 16.19 or amt == 17.99):
+			elif (amt == 17.52 or amt == 16.19 or amt == 17.99 or amt == 21.34):
 				membership = 'six_months_credit'
-			elif (amt == 8.99 or amt == 8.09):
+			elif (amt == 8.99 or amt == 8.09 or amt == 12.46):
 				membership = 'three_months_credit'
 			else:
 				membership = transaction_fields['option_selection1']
@@ -2674,27 +2680,67 @@ class ResetPassView(View):
 		return HttpResponse(json.dumps({'status' : response.status_code}), content_type='application/json', status=response.status_code)
 
 class Test(View):
-
 	def get(self, request):
-		# token = Payment.get_oauth_token()
-		DIRNAME = os.path.dirname(__file__)
-		scope = ['https://spreadsheets.google.com/feeds','https://www.googleapis.com/auth/drive']
-		creds = ServiceAccountCredentials.from_json_keyfile_name(os.path.join(DIRNAME, 'client_secret.json'), scope)
-		client = gspread.authorize(creds)
-		# rev_tracking_sheet = client.open_by_key('1j0hSvPRHqLvdb76iyFigcCEMQGHyS_tK4GsCRoAN0Gw').get_worksheet(0)
-		sheet = client.open_by_key('1QRZq3dJ8BxVrBMOJxVC9wLLAswGMXRite2BOug6dHyo').sheet1
-		month = sheet.cell(2, 6, value_render_option='FORMULA').value
-		# for voucher in voucher_list:
-		now = datetime.datetime.now()
-		formatted_date = now.strftime("%Y-%m-%d %H:%M")
-		row = ["testcodelifetime", "INFAYNITEST", "vienisdope", formatted_date, "79.99", month]
-		sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
-		# month = rev_tracking_sheet.cell(2, 5, value_render_option='FORMULA').value
-		# gross_revenue = rev_tracking_sheet.cell(2, 9, value_render_option='FORMULA').value
-		# row_2019 = ["lifetime_membership", "test_voucher_code_2", "vien@elsanow.io", formatted_date, month, "20%", "IELTS9", "79.99", gross_revenue]
-		# rev_tracking_sheet.insert_row(row_2019, index=2, value_input_option="USER_ENTERED")
-		# print("token: ", token)
-		return HttpResponse("Vien is awesome")
+		country = _getIP(request)
+		ip_sum = _getIPSum(request)
+		print("ip_sum: ", ip_sum)
+		device = ""
+		try:
+			user_agent = request.META.get('HTTP_USER_AGENT', '').lower()
+			print("user_agent: ", user_agent.lower())
+		except:
+			print("error geting user agent")
+		if (country == 'VN') or request.LANGUAGE_CODE == 'vi':
+			page_template = 'promo_campaigns/new_holiday_vn_template.html'
+			paypal_code = "VF6DFYDBH2M8Q"
+		elif(country == 'JP') or request.LANGUAGE_CODE == 'ja':
+			page_template = 'promo_campaigns/special_jp_template.html'
+			if "iphone" in user_agent.lower():
+				device = "iPhone"
+				paypal_code = "8RMNU457L6Q8G"
+				if(ip_sum % 2 == 0):
+					return redirect('appspecialnpl')
+				else:
+					return redirect('appspecialnph')
+			else:
+				paypal_code = "VSM8WTHTL2UV2"
+				device = "!iPhone"
+		else:
+			if(country=='US'):
+				paypal_code = "THVGEBS48992E"
+			else:
+				paypal_code = "PUCPFPHZ3PNSN"
+			page_template = 'promo_campaigns/new_holiday_template.html'
+
+		return render(request, page_template, {
+		'deal_name': "App Special",
+		'discount_code': "test",
+		'paypal_code': paypal_code,
+		'special_bogo_display': 'none !important;',
+		'facebook_ids': _facebookIds(),
+		'country': country,
+		'device': device
+		})
+	# def get(self, request):
+		# # token = Payment.get_oauth_token()
+		# DIRNAME = os.path.dirname(__file__)
+		# scope = ['https://spreadsheets.google.com/feeds','https://www.googleapis.com/auth/drive']
+		# creds = ServiceAccountCredentials.from_json_keyfile_name(os.path.join(DIRNAME, 'client_secret.json'), scope)
+		# client = gspread.authorize(creds)
+		# # rev_tracking_sheet = client.open_by_key('1j0hSvPRHqLvdb76iyFigcCEMQGHyS_tK4GsCRoAN0Gw').get_worksheet(0)
+		# sheet = client.open_by_key('1QRZq3dJ8BxVrBMOJxVC9wLLAswGMXRite2BOug6dHyo').sheet1
+		# month = sheet.cell(2, 6, value_render_option='FORMULA').value
+		# # for voucher in voucher_list:
+		# now = datetime.datetime.now()
+		# formatted_date = now.strftime("%Y-%m-%d %H:%M")
+		# row = ["testcodelifetime", "INFAYNITEST", "vienisdope", formatted_date, "79.99", month]
+		# sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+		# # month = rev_tracking_sheet.cell(2, 5, value_render_option='FORMULA').value
+		# # gross_revenue = rev_tracking_sheet.cell(2, 9, value_render_option='FORMULA').value
+		# # row_2019 = ["lifetime_membership", "test_voucher_code_2", "vien@elsanow.io", formatted_date, month, "20%", "IELTS9", "79.99", gross_revenue]
+		# # rev_tracking_sheet.insert_row(row_2019, index=2, value_input_option="USER_ENTERED")
+		# # print("token: ", token)
+		# return HttpResponse("Vien is awesome")
 		# country = _getIP(request)
 		# if(country == 'VN'):
 		# 	page_template = 'promo_campaigns/new_holiday_vn_template.html'

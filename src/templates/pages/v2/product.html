@@ -588,33 +588,6 @@
 		</div>
 </section>
 
-<div class="modal fade" id="announces-modal" tabindex="-1" role="dialog" aria-labelledby="announces-modal" aria-hidden="true">
-  <div class="modal-dialog" role="document">
-    <div class="modal-content">
-        <div class="modal-header">
-
-        </div>
-      <div class="modal-body">
-       <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-          <span aria-hidden="true">&times;</span>
-        </button>
-           {% if LANGUAGE_CODE == 'vi' %}
-				 <img src="{% static "assets/v2/assets/images/bg-annouces-vi.svg" %}"  alt="ELSA Speak" class="img-fluid">
-              <a href="https://elsaspeak.blog/2019/02/26/elsa-goi-von-thanh-cong-7-trieu-usd-vong-a-tiep-tuc-mang-giai-phap-a-i-tien-tien-nhat-cho-viec-hoc-phat-am-den-hang-trieu-nguoi-hoc-moi-tren-toan-cau/" class="btn btn-info font-weight-bold px-5 py-3 lh-1">
-                            Xem thêm
-              </a>
-                {% else %}
-                 <img src="{% static "assets/v2/assets/images/bg-announces.svg" %}"  alt="ELSA Speak" class="img-fluid">
-              <a href="https://elsaspeak.blog/2019/02/26/elsa-raises-7-million-in-series-a-funding-bringing-the-worlds-most-advanced-ai-for-pronunciation-to-more-language-learners-around-the-globe/" class="btn btn-info font-weight-bold px-5 py-3 lh-1">
-                            Learn more
-              </a>
-            {%endif%}
-
-      </div>
-    </div>
-  </div>
-</div>
-
 <footer class="elsa-footer">
 				<div class="container">
 						<div class="row py-4 py-sm-5">
@@ -691,7 +664,14 @@
 						<div class="elsa-footer__copyright d-flex flex-column flex-sm-row align-items-center py-3">
 								<p class="m-0">{% trans "ELSA © 2018 All rights reserved" %}</p>
 								<ul class="elsa-footer__social d-flex align-items-center list-unstyled mb-0 mt-4 mt-sm-0 mx-auto mx-sm-0 ml-sm-auto">
-										<li class="px-2">
+									{% if LANGUAGE_CODE == 'vi' %}
+									 <li class="px-2">
+												<a target="_blank" href="http://online.gov.vn/HomePage/CustomWebsiteDisplay.aspx?DocId=50518">
+                                                    <img class="img-fluid" width="200px" src="{% static "assets/img/bo-cong-thuong.png" %}">
+                                                </a>
+										</li>
+									{% endif %}
+                                    <li class="px-2">
 												<a href="https://www.facebook.com/elsaspeak" target="_blank" class="px-1">
 														<i class="elsa-icon icon-facebook"></i>
 												</a>
@@ -718,20 +698,7 @@
 <script src="{% static "assets/v2/assets/scripts/main.js" %}"></script>
 <script src="{% static "assets/v2/assets/scripts/home.js" %}?v=0.0.1"></script>
 <!-- endbuild -->
-<script type="text/javascript"
-        src="//cdnjs.cloudflare.com/ajax/libs/jquery-cookie/1.3.1/jquery.cookie.min.js"></script>
-<script type="text/javascript">
 
- $(function() {
-     if ($.cookie('show_annouces') != '1') {
-            setTimeout(function()
-            {
-                $('#announces-modal').modal('show');
-                jQuery.cookie('show_annouces', '1', { expires: 31});
-            }, 1000);
-        }
-  });
-</script>
 </body>
 
 </html>

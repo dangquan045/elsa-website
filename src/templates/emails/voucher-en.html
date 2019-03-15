@@ -17,7 +17,7 @@
 
 	</head>
 		<body style="font-family: "Source Sans Pro", "Lucida Console", "sans-serif"; background: white;">
-		<div class="card" style="padding: 20px; margin: 5px; width: 100% !important;">
+		<div style="padding: 20px; margin: 0px; width: 100% !important; height: 100vh !important;">
 			<img src="https://www.elsaspeak.com/assets/img/logo_grey_text.png" width="20%" alt="elsa logo">
 
 				<p>Dear {{name}} </p>
@@ -27,34 +27,27 @@
 				<p>Thanks a lot for your subscription to ELSA Pro membership from <span style="color: #efbe04">{{discount_code}}</span></p>
 
 				<p>Below is your activation code to unlock your access:</p>
-				<ol style="text-align: center;">
+				<div class="container" style="text-align: center;">
+
+
+				<ol style="padding: 0 !important;">
 				{% for voucher in voucher_list %}
 					<li><h5 ><strong style="color: green;">{{voucher}}</strong></h5></li>
 				{%endfor%}
-				</ol>
-
+					</ol>
+				</div>
 				<p><small><em><strong>WARNING:</strong> One code can be redeemed once - in one account only. You can use that Pro account to login any devices you have (Android phone/iPhone/iPad). ELSA will NOT provide new code in case you forget your account.. (Emergency? Contact: <a href="mailto:support@elsanow.io">support@elsanow.io</a>)</small></em></p>
 
 				<p>To redeem the code:</p>
-				<p>
-				1. On Android -  redeem directly inside the app <br>
-				- Go to your Profile screen --> Edit Profile => Get ELSA PRO --> "Have a Promo code" => Click and redeem code <br>
-				- Log out and log in again to the app and your code should be activated <br>
-				</p>
+				<p>Redeem directly inside the app</p>
+				<p>Go to your Profile screen --> Edit Profile => Get ELSA PRO --> "Have a Promo code" => Click and redeem code</p>
+				<p>Log out and log in again to the app and your code should be activated </p>
 
-				<p>
-				2. On iOS, redeem on  this website: <a href="https://www.elsanow.io/redeem">www.elsanow.io/redeem</a><br>
-				- Please log in to the Elsa account on this website. Or if you don't have an Elsa account yet you can create an account directly here too <br>
-				- Please put in the code to redeem <br>
-				- After that you can open the app / log out and log in to the app --> your code should be activated <br>
-				</p>
+				<p>For more instructions on how to redeem a code, please watch <a href="https://youtu.be/BXlVwYhdrdE">this video tutorial</a>.</p>
 
-				<p>For more instructions on how to redeem a code, follow this <a href="http://bit.ly/2mz8v8Y">link</a></p>
-
-				<p>Please note that if you are currently on subscription membership (in-app purchase via Google/iTune), please wait till your membership expire, remember to cancel your automatic subscription (<a href="https://goo.gl/o4abJE">https://goo.gl/o4abJE</a>) , and then apply the voucher.</p>
+				<p>Please note that if you are currently on subscription membership (in-app purchase via Google/iTune), please wait till your membership expire, remember to <a href="https://docs.google.com/document/d/13O_FuGKCCBDh4uvrzb3iuhcx5I_2r6no_aoUaOxL4lM/edit?usp=sharing">cancel your automatic subscription</a>, and then apply the voucher.</p>
 
 				<p>Once again, thanks for becoming a VIP member of ELSA. Should you have any question or need additional support, don’t hesitate to contact us via <a href="mailto:support@elsanow.io">support@elsanow.io</a>. Please do not reply to this email.</p>
-
 
 				<p>
 				Best, <br>

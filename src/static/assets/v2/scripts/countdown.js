@@ -1,0 +1,16 @@
+
+var x = setInterval(function() {
+
+	// Get todays date and time
+	var now = new Date();
+
+	var hours = 23 - now.getHours();
+	var minutes = 59 - now.getMinutes();
+	var seconds = 60 - now.getSeconds();
+
+	// Display the result in the element with id="demo"
+	document.getElementById("hour").innerHTML = hours;
+	document.getElementById("minutes").innerHTML = minutes;
+	document.getElementById("seconds").innerHTML = seconds;
+
+}, 10);
