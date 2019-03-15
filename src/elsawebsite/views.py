@@ -2045,8 +2045,10 @@ class PayPal(View):
 		if(membership == 'lifetime_membership'):
 			if(amt == 122.00):
 				full_price = 610
-			elif(amt == 90.26 or 98.99):
+			elif(amt == 90.26):
 				full_price = 451.28
+			elif(amt == 98.99):
+				full_price = 494.99
 			else:
 				full_price = 400
 			return math.floor((1 - (amt / full_price))*100)
