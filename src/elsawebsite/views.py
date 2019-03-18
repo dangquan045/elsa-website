@@ -150,11 +150,11 @@ class AppSpecialEN(View):
 			page_template = 'promo_campaigns/special_jp_template.html'
 			if "iphone" in user_agent.lower():
 				device = "iPhone"
-				paypal_code = "8RMNU457L6Q8G"
-				if(ip_sum % 2 == 0):
-					return redirect('appspecialnpl')
-				else:
-					return redirect('appspecialnph')
+				paypal_code = "GHCUA848T8P6W" #APPJAIP
+				# if(ip_sum % 2 == 0):
+				# 	return redirect('appspecialnpl')
+				# else:
+				# 	return redirect('appspecialnph')
 			else:
 				paypal_code = "VSM8WTHTL2UV2"
 				device = "!iPhone"
@@ -209,7 +209,8 @@ class Promembership(View):
 		'paypal_code': paypal_code,
 		'special_bogo_display': 'none !important;',
 		'facebook_ids': _facebookIds(),
-		'country': country
+		'country': country,
+		'device': 'iPhone'
 		})
 
 class XmasSpecial(View):
@@ -1681,6 +1682,7 @@ class Payment(View):
 
 		# request.session["access_token"] =
 	def get(self, request):
+		print("Payment GET requesrt.GET: ". request.GET)
 		try:
 			request.session["access_token"] = self.get_oauth_token()
 			record_id = request.GET.get('record_id')
@@ -1722,6 +1724,7 @@ class Payment(View):
 			return render(request, 'vn/pay_now.html')
 
 	def post(self, request):
+		print("Payment Request.Post: ", request.POST)
 		try:
 			request.session["access_token"] = self.get_oauth_token()
 			email = request.POST.get('email')
@@ -1765,7 +1768,7 @@ class Payment(View):
 			}
 			]
 		}
-		# data = {"Last_Name": "Van", "Email": "test@testing.com"}
+
 		try:
 			response = requests.post(url, json=data, headers=headers)
 			print("response: ", response.text)
@@ -1780,7 +1783,8 @@ class Payment(View):
 				'phone': phone,
 				'record_id': id,
 				'memberships': memberships,
-				'lead_source': lead_source
+				'lead_source': lead_source,
+				'discount_code': lead_source
 			})
 		except Exception as e:
 			print("Post Payment failed: ", e)
@@ -1792,7 +1796,8 @@ class Payment(View):
 				'email': email,
 				'phone': phone,
 				'memberships': memberships,
-				'lead_source': lead_source
+				'lead_source': lead_source,
+				'discount_code': lead_source
 			})
 
 		# print("fields", fields)
