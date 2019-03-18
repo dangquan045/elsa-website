@@ -2052,6 +2052,8 @@ class PayPal(View):
 				full_price = 610
 			elif(amt == 90.26):
 				full_price = 451.28
+			elif(amt == 99.99):
+				full_price = 499.99
 			elif(amt == 98.99):
 				full_price = 494.99
 			else:
@@ -2286,9 +2288,9 @@ class PayPal(View):
 
 			#extract transaction fields
 			amt = float(transaction_fields['mc_gross'])
-			if (amt == 79.99 or amt == 98.99 or amt == 64 or amt == 90.26 or amt == 122.00 or amt == 72.00 or amt == 75.99 or amt == 85.81):
+			if (amt == 99.99 or amt == 98.99 or amt == 85.81 or amt == 90.26 or amt == 79.99 or amt == 64 or amt == 122.00 or amt == 72.00 or amt == 75.99):
 				membership = 'lifetime_membership'
-			elif (amt == 23.99  or amt == 26.99 or amt == 29.99 or amt == 43.00 or amt == 52.99 or amt == 34.35 or amt == 59.99):
+			elif (amt == 42.99 or amt == 43.00 or amt == 23.99 or amt == 34.35 or amt == 52.99 or amt == 26.99 or amt == 29.99 or amt == 59.99):
 				membership = 'one_year_credit'
 			elif (amt == 17.52 or amt == 16.19 or amt == 17.99 or amt == 21.34):
 				membership = 'six_months_credit'
