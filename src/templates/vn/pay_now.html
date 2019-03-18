@@ -253,11 +253,11 @@
 											<!-- <span class="original-price text-secondary text-line-through float-left">
 												689.000 VND</span> -->
 										</div>
-										<!-- <div class="text font-weight-semibold mt-1">
+										<div class="text font-weight-semibold mt-1">
 											&nbsp;
-											Tiết kiệm đến
-											<span class="text-info">20%</span>
-										</div> -->
+											<!-- Tiết kiệm đến
+											<span class="text-info">20%</span> -->
+										</div>
 									</a>
 								</div>
 							{%endif%}
@@ -472,7 +472,7 @@
 						</div>
 					</div>
 
-					<!-- <form id="paypal-form" action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+					<form id="paypal-form" action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
 						<input type="hidden" name="cmd" value="_s-xclick">
 						<input type="hidden" name="hosted_button_id" value="{{paypal_ID}}">
 						{% if membership == "one_year_credit"%}
@@ -485,7 +485,7 @@
 							<input type="hidden" name="os0" value="lifetime_membership">
 						{%endif%}
 						<input type="hidden" name="currency_code" value="USD">
-					</form> -->
+					</form>
 				</div>
 
 		</div>
@@ -559,7 +559,7 @@
 
 <script src="{% static "assets/v2/scripts/vendor.js" %}"></script>
 <script src="{% static "assets/v2/scripts/main.js" %}"></script>
-<script src="{% static "assets/v2/scripts/payment.js" %}"></script>
+<!-- <script src="{% static "assets/v2/scripts/payment.js" %}"></script> -->
 <script type="text/javascript">
 		var button = document.getElementById('elsa-paypal');
 		button.addEventListener('click', function () {
