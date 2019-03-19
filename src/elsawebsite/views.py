@@ -135,8 +135,8 @@ class AppSpecialnph(View):
 class AppSpecialEN(View):
 	def get(self, request):
 		country = _getIP(request)
-		ip_sum = _getIPSum(request)
-		print("ip_sum: ", ip_sum)
+		# ip_sum = _getIPSum(request)
+		# print("ip_sum: ", ip_sum)
 		device = ""
 		try:
 			user_agent = request.META.get('HTTP_USER_AGENT', '').lower()
@@ -150,7 +150,7 @@ class AppSpecialEN(View):
 			page_template = 'promo_campaigns/special_jp_template.html'
 			if "iphone" in user_agent.lower():
 				device = "iPhone"
-				paypal_code = "GHCUA848T8P6W" #APPJAIP
+				paypal_code = "8RMNU457L6Q8G"
 				# if(ip_sum % 2 == 0):
 				# 	return redirect('appspecialnpl')
 				# else:
@@ -1682,7 +1682,6 @@ class Payment(View):
 
 		# request.session["access_token"] =
 	def get(self, request):
-		print("Payment GET requesrt.GET: ". request.GET)
 		try:
 			request.session["access_token"] = self.get_oauth_token()
 			record_id = request.GET.get('record_id')
@@ -1724,7 +1723,6 @@ class Payment(View):
 			return render(request, 'vn/pay_now.html')
 
 	def post(self, request):
-		print("Payment Request.Post: ", request.POST)
 		try:
 			request.session["access_token"] = self.get_oauth_token()
 			email = request.POST.get('email')
@@ -2052,8 +2050,6 @@ class PayPal(View):
 				full_price = 610
 			elif(amt == 90.26):
 				full_price = 451.28
-			elif(amt == 99.99):
-				full_price = 499.99
 			elif(amt == 98.99):
 				full_price = 494.99
 			else:
@@ -2064,7 +2060,7 @@ class PayPal(View):
 		elif(membership == 'six_months_credit'):
 			return math.floor((1 - (amt / 18))*100)
 		elif(membership == 'one_year_credit'):
-			if(amt == 31.35):
+			if(amt == 34.35):
 				return math.floor((1 - (amt / 43))*100)
 			elif(amt == 43):
 				return math.floor((1 - (amt / 54))*100)
@@ -2288,9 +2284,9 @@ class PayPal(View):
 
 			#extract transaction fields
 			amt = float(transaction_fields['mc_gross'])
-			if (amt == 99.99 or amt == 98.99 or amt == 85.81 or amt == 90.26 or amt == 79.99 or amt == 64 or amt == 122.00 or amt == 72.00 or amt == 75.99):
+			if (amt == 79.99 or amt == 98.99 or amt == 64 or amt == 90.26 or amt == 122.00 or amt == 72.00 or amt == 75.99 or amt == 85.81):
 				membership = 'lifetime_membership'
-			elif (amt == 42.99 or amt == 43.00 or amt == 23.99 or amt == 34.35 or amt == 52.99 or amt == 26.99 or amt == 29.99 or amt == 59.99):
+			elif (amt == 23.99  or amt == 26.99 or amt == 29.99 or amt == 43.00 or amt == 52.99 or amt == 34.35 or amt == 59.99):
 				membership = 'one_year_credit'
 			elif (amt == 17.52 or amt == 16.19 or amt == 17.99 or amt == 21.34):
 				membership = 'six_months_credit'
