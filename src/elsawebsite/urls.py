@@ -87,6 +87,7 @@ urlpatterns = [
 
 	# Influencers
 	url(r"^(?i)aesla$", views.Aesla.as_view(), name="aesla"),
+	url(r"^(?i)apc$", views.APC.as_view(), name="apc"),
 	url(r"^(?i)asemlink$", views.ASEM.as_view(), name="asemlink"),
 	url(r"^(?i)AmericanAccentCourse$", views.AmericanAccentCourse.as_view(), name="AmericanAccentCourse"),
 	url(r"^(?i)ayni$", views.Ayni.as_view(), name="ayni"),
@@ -100,6 +101,7 @@ urlpatterns = [
 	url(r"^(?i)congbui$", views.CongBui.as_view(), name="congbui"),
 	url(r"^(?i)coQuynh$", views.CoQuynh.as_view(), name="coQuynh"),
 	# url(r"^danhauer$", views.DanHauer.as_view(), name="danhauer"),
+	url(r"^(?i)dreamplex$", views.DreamPlex.as_view(), name="dreamplex"),
 	url(r"^(?i)ee$", views.Phil.as_view(), name="ee"),
 	url(r"^(?i)e-e-learning$", views.Mutsuo.as_view(), name="e-e-learning"),
 	url(r"^(?i)eccyl$", views.ECCYL.as_view(), name="eccyl"),

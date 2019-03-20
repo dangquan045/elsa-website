@@ -619,6 +619,14 @@ class VP(View):
 # 		'buy_lifetime_get_3_month_display': 'none !important;',
 # 		'bogo_display': "none !important;"
 # 		})
+class APC(View):
+	def get(self, request):
+		return render(request, 'pages/misslan_template.html', {
+		"name": "APC",
+		"discount_code": "APC",
+		"paypal_ID": "JPYP47ZF8Z7CN", #shopping cart
+		"discount": "10%",
+		})
 
 class ASEM(View):
 	def get(self, request):
@@ -660,6 +668,15 @@ class CoQuynh(View):
 		"name": "Co Quynh",
 		"discount_code": "CoQuynh",
 		"paypal_ID": "SFAP8SWFGBNBG", #buy now
+		})
+
+class DreamPlex(View):
+	def get(self, request):
+		return render(request, 'pages/misslan_template.html', {
+		"name": "DreamPlex",
+		"discount_code": "DreamPlex",
+		"paypal_ID": "VDTJ9GDLPDLB8", #shopping cart
+		"discount": "10%",
 		})
 
 class ECCYL(View):
@@ -2046,9 +2063,7 @@ class PayPal(View):
 
 	def get_discount_percent(self, membership, amt):
 		if(membership == 'lifetime_membership'):
-			if(amt == 122.00):
-				full_price = 610
-			elif(amt == 90.26):
+			if(amt == 90.26):
 				full_price = 451.28
 			elif(amt == 98.99):
 				full_price = 494.99
@@ -2288,9 +2303,9 @@ class PayPal(View):
 				membership = 'lifetime_membership'
 			elif (amt == 23.99  or amt == 26.99 or amt == 29.99 or amt == 43.00 or amt == 52.99 or amt == 34.35 or amt == 59.99):
 				membership = 'one_year_credit'
-			elif (amt == 17.52 or amt == 16.19 or amt == 17.99 or amt == 21.34):
+			elif (amt == 17.52 or amt == 16.19 or amt == 17.99 or amt == 21.34 or amt == 18.99):
 				membership = 'six_months_credit'
-			elif (amt == 8.99 or amt == 8.09 or amt == 12.46):
+			elif (amt == 8.99 or amt == 8.09 or amt == 12.46 or amt == 11.49):
 				membership = 'three_months_credit'
 			else:
 				membership = transaction_fields['option_selection1']
