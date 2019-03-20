@@ -1682,7 +1682,6 @@ class Payment(View):
 
 		# request.session["access_token"] =
 	def get(self, request):
-		print("Payment GET requesrt.GET: ". request.GET)
 		try:
 			request.session["access_token"] = self.get_oauth_token()
 			record_id = request.GET.get('record_id')
