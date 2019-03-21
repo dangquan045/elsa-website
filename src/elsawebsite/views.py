@@ -625,7 +625,7 @@ class APC(View):
 		"name": "APC",
 		"discount_code": "APC",
 		"paypal_ID": "JPYP47ZF8Z7CN", #shopping cart
-		"discount": "10%",
+		"discount": "20%",
 		})
 
 class ASEM(View):
@@ -2214,6 +2214,7 @@ class PayPal(View):
 				row = [membership, voucher, customer_email, formatted_date, usd, month]
 				sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
+
 	def post_to_gsheet(self, tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt):
 		DIRNAME = os.path.dirname(__file__)
 		scope = ['https://spreadsheets.google.com/feeds','https://www.googleapis.com/auth/drive']
@@ -2303,9 +2304,9 @@ class PayPal(View):
 				membership = 'lifetime_membership'
 			elif (amt == 23.99  or amt == 26.99 or amt == 29.99 or amt == 43.00 or amt == 52.99 or amt == 34.35 or amt == 59.99):
 				membership = 'one_year_credit'
-			elif (amt == 17.52 or amt == 16.19 or amt == 17.99 or amt == 21.34 or amt == 18.99):
+			elif (amt == 17.52 or amt == 16.19 or amt == 17.99 or amt == 21.34 or amt == 18.99 or amt == 16.99):
 				membership = 'six_months_credit'
-			elif (amt == 8.99 or amt == 8.09 or amt == 12.46 or amt == 11.49):
+			elif (amt == 8.99 or amt == 8.09 or amt == 12.46 or amt == 11.49 or amt == 9.99):
 				membership = 'three_months_credit'
 			else:
 				membership = transaction_fields['option_selection1']
