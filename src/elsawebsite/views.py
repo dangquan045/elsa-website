@@ -42,7 +42,7 @@ def _getIP(request):
 			logging.debug("get remote_addr failed: ", e)
 			return('US')
 	if ip == '127.0.0.1':
-		return('US')
+		return('CN')
 	else:
 		try:
 			response = reader.country(ip)
@@ -141,6 +141,10 @@ class AppSpecialEN(View):
 		try:
 			user_agent = request.META.get('HTTP_USER_AGENT', '').lower()
 			print("user_agent: ", user_agent.lower())
+			if "iphone" in user_agent.lower():
+				device = "iPhone"
+			else:
+				device = "!iPhone"
 		except:
 			print("error geting user agent")
 		if (country == 'VN') or request.LANGUAGE_CODE == 'vi':
@@ -148,19 +152,21 @@ class AppSpecialEN(View):
 			paypal_code = "VF6DFYDBH2M8Q"
 		elif(country == 'JP') or request.LANGUAGE_CODE == 'ja':
 			page_template = 'promo_campaigns/special_jp_template.html'
-			if "iphone" in user_agent.lower():
-				device = "iPhone"
+			if device == "iPhone":
 				paypal_code = "8RMNU457L6Q8G"
+			else:
 				# if(ip_sum % 2 == 0):
 				# 	return redirect('appspecialnpl')
 				# else:
-				# 	return redirect('appspecialnph')
-			else:
+				# 	return redirect('appspecialnph'
 				paypal_code = "VSM8WTHTL2UV2"
-				device = "!iPhone"
+
 		else:
 			if(country=='US'):
-				paypal_code = "THVGEBS48992E"
+				if device == "iPhone":
+					paypal_code = "THVGEBS48992E"
+				else:
+					paypal_code = "XAEXLDNRL5XEC"
 			else:
 				paypal_code = "PUCPFPHZ3PNSN"
 			page_template = 'promo_campaigns/new_holiday_template.html'
@@ -2300,7 +2306,7 @@ class PayPal(View):
 
 			#extract transaction fields
 			amt = float(transaction_fields['mc_gross'])
-			if (amt == 79.99 or amt == 98.99 or amt == 64 or amt == 90.26 or amt == 122.00 or amt == 72.00 or amt == 75.99 or amt == 85.81):
+			if (amt == 79.99 or amt == 98.99 or amt == 64 or amt == 90.26 or amt == 122.00 or amt == 72.00 or amt == 75.99 or amt == 85.81 or amt == 99.99):
 				membership = 'lifetime_membership'
 			elif (amt == 23.99  or amt == 26.99 or amt == 29.99 or amt == 43.00 or amt == 52.99 or amt == 34.35 or amt == 59.99):
 				membership = 'one_year_credit'

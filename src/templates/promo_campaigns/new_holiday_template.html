@@ -142,12 +142,21 @@
 														<div class="name text-dark font-weight-semibold">
 																ELSA PRO pack for lifetime
 														</div>
+														{%if device == 'iPhone' and country == 'US' %}
 														<div class="sale-price text-success font-weight-bold">
 																$98.99
 														</div>
 														<div class="original-price text-line-through text-secondary">
 																$494.99
 														</div>
+														{%else %}
+														<div class="sale-price text-success font-weight-bold">
+																$79.99
+														</div>
+														<div class="original-price text-line-through text-secondary">
+																$399.99
+														</div>
+														{%endif%}
 														<div class="cta">
 																<a href="javascript:;" data-type="lifetime_membership"
 																	 class="select-plan btn btn-cta btn-success btn-block btn-lg text-uppercase font-weight-bold">
@@ -183,7 +192,7 @@
 														<div class="name text-dark font-weight-semibold">
 																ELSA PRO pack for 1-year
 														</div>
-														{%if country == 'US' %}
+														{%if device == 'iPhone' and country == 'US' %}
 															<div class="sale-price text-info font-weight-bold">
 																	$59.99
 															</div>
@@ -404,9 +413,15 @@
 								</div>
 								<h4 class="subtitle font-weight-semibold mb-2">ELSA PRO pack for lifetime</h4>
 								<div class="price clearfix">
+									{%if device == 'iPhone' and country == 'US' %}
 									<span class="sale-price text-success font-weight-bold float-left mr-2">$98.99</span>
 									<span class="original-price text-secondary text-line-through float-left">
 										$494.99</span>
+									{%else%}
+									<span class="sale-price text-success font-weight-bold float-left mr-2">$79.99</span>
+									<span class="original-price text-secondary text-line-through float-left">
+										$399.99</span>
+										{%endif%}
 								</div>
 								<div class="text font-weight-semibold mt-1">
 									Saving
@@ -421,7 +436,7 @@
 								</div>
 								<h4 class="subtitle font-weight-semibold mb-2">ELSA PRO pack for 1-year</h4>
 								<div class="price clearfix">
-									{%if country == 'US' %}
+									{%if country == 'US' and device == 'iPhone' %}
 									<span class="sale-price text-info font-weight-bold float-left mr-2">$59.99</span>
 									<span class="original-price text-secondary text-line-through float-left">
 										$74.99</span>
