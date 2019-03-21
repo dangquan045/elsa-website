@@ -14,8 +14,7 @@ payment.information = {
 		discount_code: '',
 };
 payment.init = function() {
-		// payment.discount_code = $('input[name=discount_code]').val();
-		// console.log(payment.discount_code)
+		payment.discount_code = $('input[name=discount_code]').val();
 		payment.paypal_code = $('input[name=paypal_code]').val();
 }
 payment.step1 = function (select_package, step2 = false) {
