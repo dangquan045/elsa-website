@@ -254,4 +254,5 @@ urlpatterns += i18n_patterns(
 	url(r"^(?i)holidaySpecial$", views.HolidaySpecial.as_view(), name="holidaySpecial"),
 	url(r"^(?i)day7special$", views.Day7SpecialEN.as_view(), name="day7special-en"),
 	url(r"^(?i)welcomespecial$", views.WelcomeSpecialEN.as_view(), name="welcomespecial"),
+	url(r"^(?i)invite-friend$", views.InviteFriend.as_view(), name="invite-friend"),
 )

@@ -2921,6 +2921,11 @@ class Products(View):
 		_set_vi_language(request)
 		return render(request, 'pages/v2/product.html')
 
+class InviteFriend(View):
+	def get(self, request):
+		_set_vi_language(request)
+		return render(request, 'pages/invite-friend.html')
+
 class RefundGuide(MarkdownView):
 	markdown = markdown_template("refund.md")
 
