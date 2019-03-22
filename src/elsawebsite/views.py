@@ -2081,9 +2081,19 @@ class PayPal(View):
 				full_price = 400
 			return math.ceil((1 - (amt / full_price))*100)
 		elif(membership == 'three_months_credit'):
-			return math.floor((1 - (amt / 9))*100)
+			if (amt == 11.49):
+				return 10
+			elif (amt == 9.99):
+				return 20
+			else:
+				return 0
 		elif(membership == 'six_months_credit'):
-			return math.floor((1 - (amt / 18))*100)
+			if (amt == 18.99):
+				return 10
+			elif (amt == 16.99):
+				return 20
+			else:
+				return 0
 		elif(membership == 'one_year_credit'):
 			if(amt == 34.35):
 				return math.floor((1 - (amt / 43))*100)
