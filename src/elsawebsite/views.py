@@ -2103,6 +2103,8 @@ class PayPal(View):
 				return math.floor((1 - (amt / 65))*100)
 			elif(amt == 59.99):
 				return math.floor((1 - (amt / 75))*100)
+			elif(amt == 29.99):
+				return 28
 			return math.floor((1 - (amt / 30))*100)
 		elif(membership == 'one_month_credit'):
 			return math.floor((1 - (amt / 4))*100)
@@ -2239,10 +2241,11 @@ class PayPal(View):
 
 		elif discount_code == 'BDVNDX': #Dreamplex
 			sheet = client.open_by_key('1bVuL0Mpa-VTZ-o7RoXkBcxnQSshHHpDnwJHu3kcqRaQ').sheet1
+			now = datetime.datetime.now()
 			month = now.strftime("%m")
 			# row = [membership, code, formatted_date, price, discount, month]
 			row = [membership, voucher, formatted_date, amt, discount_percent, month, "PayPal"]
-			sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+			sheet.insert_row(row, index=2)
 
 
 	def post_to_gsheet(self, tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt):
