@@ -117,7 +117,7 @@ class AppSpecialnph(View):
 		device = ""
 		try:
 			user_agent = request.META.get('HTTP_USER_AGENT', '').lower()
-			print("user_agent: ", user_agent.lower())
+			# print("user_agent: ", user_agent.lower())
 		except:
 			print("error geting user agent")
 		page_template = 'promo_campaigns/special_jp_template.html'
@@ -2065,17 +2065,21 @@ class BogoSpecial(View):
 		else:
 			return render(request, page_template, {"error_message": "Your payment did not go through. Please try again"})
 
+
+
 class PayPal(View):
 
 	def get_discount_percent(self, membership, amt):
 		if(membership == 'lifetime_membership'):
 			if(amt == 90.26):
-				full_price = 451.28
+				full_price = 452
 			elif(amt == 98.99):
 				full_price = 494.99
+			elif(amt == 85.81):
+				return 79
 			else:
 				full_price = 400
-			return math.floor((1 - (amt / full_price))*100)
+			return math.ceil((1 - (amt / full_price))*100)
 		elif(membership == 'three_months_credit'):
 			return math.floor((1 - (amt / 9))*100)
 		elif(membership == 'six_months_credit'):
@@ -2180,8 +2184,11 @@ class PayPal(View):
 				}
 			)
 
+
+
 	def post_to_rev_tracking(self, client, membership, voucher_list, customer_email, formatted_date, discount_code, amt, discount_percent):
 		list_of_discount_codes = ['APPEN01', 'APPVI01', 'APPJA01', 'EMAVI01', 'EMAEN01', 'TELVI01', 'EMAENHO', 'EMAENEM', 'EMAVIHO', 'EMAVIEM', 'EMAEND7', 'EMAVID7', 'EMAVIWE', 'EMAENWE']
+
 		# change to these below on 01/2019
 		rev_tracking_sheet = client.open_by_key('1j0hSvPRHqLvdb76iyFigcCEMQGHyS_tK4GsCRoAN0Gw').get_worksheet(0)
 		month = rev_tracking_sheet.cell(2, 5, value_render_option='FORMULA').value
@@ -2213,12 +2220,19 @@ class PayPal(View):
 			sheet = client.open_by_key('1QRZq3dJ8BxVrBMOJxVC9wLLAswGMXRite2BOug6dHyo').sheet1
 			month = sheet.cell(2, 6, value_render_option='FORMULA').value
 			if(membership == 'lifetime_membership'):
-				usd = '90.26'
+				price = '90.26'
 			elif(membership =='one_year_credit'):
-				usd = '43.00'
+				price = '43.00'
 			for voucher in voucher_list:
-				row = [membership, voucher, customer_email, formatted_date, usd, month]
+				row = [membership, voucher, customer_email, formatted_date, price, month]
 				sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+
+		elif discount_code == 'BDVNDX': #Dreamplex
+			sheet = client.open_by_key('1bVuL0Mpa-VTZ-o7RoXkBcxnQSshHHpDnwJHu3kcqRaQ').sheet1
+			month = now.strftime("%m")
+			# row = [membership, code, formatted_date, price, discount, month]
+			row = [membership, voucher, formatted_date, amt, discount_percent, month, "PayPal"]
+			sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
 
 	def post_to_gsheet(self, tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt):
@@ -2251,7 +2265,6 @@ class PayPal(View):
 		return voucher_list
 
 	def get(self, request):
-		print("inside get function paypal")
 		try:
 			country = _getIP(request)
 			if(country == 'VN'):
@@ -2290,7 +2303,7 @@ class PayPal(View):
 			paypal_response = requests.post(url, body)
 		except Exeption as e:
 			logging.debug("Post to paypal failed: ", e)
-			print("Post to paypal fialed: ", e)
+			print("Post to paypal failed: ", e)
 
 		fields = paypal_response.text.split('\n')
 		transaction_status = fields[0]
@@ -2302,7 +2315,6 @@ class PayPal(View):
 				details = field.split('=')
 				print("details", details)
 				transaction_fields[details[0]] = details[1]
-			print("transaction_fields", transaction_fields)
 
 			#extract transaction fields
 			amt = float(transaction_fields['mc_gross'])
@@ -2704,74 +2716,65 @@ class ResetPassView(View):
 		response = requests.post(LOGIN_URL, headers=headers, json=data)
 		return HttpResponse(json.dumps({'status' : response.status_code}), content_type='application/json', status=response.status_code)
 
-class Test(View):
+class TestAppSpecial(View):
 	def get(self, request):
 		country = _getIP(request)
-		ip_sum = _getIPSum(request)
-		print("ip_sum: ", ip_sum)
 		device = ""
 		try:
 			user_agent = request.META.get('HTTP_USER_AGENT', '').lower()
 			print("user_agent: ", user_agent.lower())
+			if "iphone" in user_agent.lower():
+				device = "iPhone"
+			else:
+				device = "!iPhone"
 		except:
 			print("error geting user agent")
 		if (country == 'VN') or request.LANGUAGE_CODE == 'vi':
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
-			paypal_code = "VF6DFYDBH2M8Q"
 		elif(country == 'JP') or request.LANGUAGE_CODE == 'ja':
 			page_template = 'promo_campaigns/special_jp_template.html'
-			if "iphone" in user_agent.lower():
-				device = "iPhone"
-				paypal_code = "8RMNU457L6Q8G"
-				if(ip_sum % 2 == 0):
-					return redirect('appspecialnpl')
-				else:
-					return redirect('appspecialnph')
-			else:
-				paypal_code = "VSM8WTHTL2UV2"
-				device = "!iPhone"
 		else:
-			if(country=='US'):
-				paypal_code = "THVGEBS48992E"
-			else:
-				paypal_code = "PUCPFPHZ3PNSN"
 			page_template = 'promo_campaigns/new_holiday_template.html'
 
 		return render(request, page_template, {
-		'deal_name': "App Special",
-		'discount_code': "test",
-		'paypal_code': paypal_code,
+		'deal_name': "Test App Special",
+		'discount_code': "Test APPSPEC`IAL",
+		'paypal_code': "EVGR8AZ6ELX2U",
 		'special_bogo_display': 'none !important;',
 		'facebook_ids': _facebookIds(),
 		'country': country,
 		'device': device
 		})
-	# def get(self, request):
-		# # token = Payment.get_oauth_token()
-		# DIRNAME = os.path.dirname(__file__)
-		# scope = ['https://spreadsheets.google.com/feeds','https://www.googleapis.com/auth/drive']
-		# creds = ServiceAccountCredentials.from_json_keyfile_name(os.path.join(DIRNAME, 'client_secret.json'), scope)
-		# client = gspread.authorize(creds)
-		# # rev_tracking_sheet = client.open_by_key('1j0hSvPRHqLvdb76iyFigcCEMQGHyS_tK4GsCRoAN0Gw').get_worksheet(0)
-		# sheet = client.open_by_key('1QRZq3dJ8BxVrBMOJxVC9wLLAswGMXRite2BOug6dHyo').sheet1
+
+class Test(View):
+	def get(self, request):
+		# token = Payment.get_oauth_token()
+		DIRNAME = os.path.dirname(__file__)
+		scope = ['https://spreadsheets.google.com/feeds','https://www.googleapis.com/auth/drive']
+		creds = ServiceAccountCredentials.from_json_keyfile_name(os.path.join(DIRNAME, 'client_secret.json'), scope)
+		client = gspread.authorize(creds)
+		# rev_tracking_sheet = client.open_by_key('1j0hSvPRHqLvdb76iyFigcCEMQGHyS_tK4GsCRoAN0Gw').get_worksheet(0)
+		sheet = client.open_by_key('1bVuL0Mpa-VTZ-o7RoXkBcxnQSshHHpDnwJHu3kcqRaQ').sheet1
 		# month = sheet.cell(2, 6, value_render_option='FORMULA').value
-		# # for voucher in voucher_list:
-		# now = datetime.datetime.now()
-		# formatted_date = now.strftime("%Y-%m-%d %H:%M")
-		# row = ["testcodelifetime", "INFAYNITEST", "vienisdope", formatted_date, "79.99", month]
-		# sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
-		# # month = rev_tracking_sheet.cell(2, 5, value_render_option='FORMULA').value
-		# # gross_revenue = rev_tracking_sheet.cell(2, 9, value_render_option='FORMULA').value
-		# # row_2019 = ["lifetime_membership", "test_voucher_code_2", "vien@elsanow.io", formatted_date, month, "20%", "IELTS9", "79.99", gross_revenue]
-		# # rev_tracking_sheet.insert_row(row_2019, index=2, value_input_option="USER_ENTERED")
-		# # print("token: ", token)
-		# return HttpResponse("Vien is awesome")
+		# for voucher in voucher_list:
+		now = datetime.datetime.now()
+		formatted_date = now.strftime("%Y-%m-%d")
+		month = now.strftime("%m")
+		# row = [membership, code, formatted_date, price, discount, month]
+		row = ["testcodelifetime", "INFAYNITEST", formatted_date, "79.99", "20%", month, "PayPal"]
+		sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+		# month = rev_tracking_sheet.cell(2, 5, value_render_option='FORMULA').value
+		# gross_revenue = rev_tracking_sheet.cell(2, 9, value_render_option='FORMULA').value
+		# row_2019 = ["lifetime_membership", "test_voucher_code_2", "vien@elsanow.io", formatted_date, month, "20%", "IELTS9", "79.99", gross_revenue]
+		# rev_tracking_sheet.insert_row(row_2019, index=2, value_input_option="USER_ENTERED")
+		# print("token: ", token)
+		return HttpResponse("Vien is awesome")
 		# country = _getIP(request)
 		# if(country == 'VN'):
 		# 	page_template = 'promo_campaigns/new_holiday_vn_template.html'
 		# 	paypal_code = "V47VX83XVKDWN"
-			# elif(country == 'JP'):
-			# 	page_template = 'promo_campaigns/new_holiday_template.html'
+		# 	elif(country == 'JP'):
+		# 		page_template = 'promo_campaigns/new_holiday_template.html'
 		# else:
 		# 	page_template = 'promo_campaigns/new_holiday_template.html'
 		# return render(request, page_template, {
@@ -2798,9 +2801,9 @@ class Test(View):
 		# row = ["lifetime_memerbship", "testingcode", "vien@elsanow.io", "11/05/2018", "", month, "PayPal", "80%", "", "influencer", "internal campaign", 59.99]
 		# rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 		# # print("tracked", rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED"))
-
+		#
 		# # print("sheet cell 2", rev_tracking_sheet.row(1))
-
+		#
 		# return render(request, 'promo_campaigns/special_jp_template.html')
 
 	def post_to_gsheet(self):

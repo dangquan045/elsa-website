@@ -164,6 +164,7 @@ urlpatterns = [
 	# Japan holiday promos
 	url(r"^(?i)appspecialnpl$", views.AppSpecialnpl.as_view(), name="appspecialnpl"),
 	url(r"^(?i)appspecialnph$", views.AppSpecialnph.as_view(), name="appspecialnph"),
+	url(r"^(?i)testappspecial$", views.TestAppSpecial.as_view(), name="TestAppSpecial"),
 
 	# English holiday promos
 	url(r"^(?i)xmasSpecial$", views.XmasSpecial.as_view(), name="appspecial-new"),
