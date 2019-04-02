@@ -153,7 +153,7 @@ class AppSpecialEN(View):
 		elif(country == 'JP') or request.LANGUAGE_CODE == 'ja':
 			page_template = 'promo_campaigns/special_jp_template.html'
 			if device == "iPhone":
-				paypal_code = "8RMNU457L6Q8G"
+				paypal_code = "GHCUA848T8P6W"
 			else:
 				# if(ip_sum % 2 == 0):
 				# 	return redirect('appspecialnpl')
@@ -2196,19 +2196,18 @@ class PayPal(View):
 				}
 			)
 
-
-
-	def post_to_rev_tracking(self, client, membership, voucher_list, customer_email, formatted_date, discount_code, amt, discount_percent):
+	def post_to_rev_tracking(self, client, membership, voucher_list, customer_email, formatted_date, discount_code, amt, discount_percent, device):
 		list_of_discount_codes = ['APPEN01', 'APPVI01', 'APPJA01', 'EMAVI01', 'EMAEN01', 'TELVI01', 'EMAENHO', 'EMAENEM', 'EMAVIHO', 'EMAVIEM', 'EMAEND7', 'EMAVID7', 'EMAVIWE', 'EMAENWE']
 
 		# change to these below on 01/2019
 		rev_tracking_sheet = client.open_by_key('1j0hSvPRHqLvdb76iyFigcCEMQGHyS_tK4GsCRoAN0Gw').get_worksheet(0)
 		month = rev_tracking_sheet.cell(2, 5, value_render_option='FORMULA').value
 		gross_revenue = rev_tracking_sheet.cell(2, 9, value_render_option='FORMULA').value
-		if discount_code == 'APPJAAN':
+		if device == '!iPhone':
 			device = 'Android'
 		else:
 			device = 'iOS'
+
 		for voucher in voucher_list:
 			if discount_code in list_of_discount_codes:
 				influencer = 'Internal campaigns'
@@ -2247,8 +2246,7 @@ class PayPal(View):
 			row = [membership, voucher, formatted_date, amt, discount_percent, month, "PayPal"]
 			sheet.insert_row(row, index=2)
 
-
-	def post_to_gsheet(self, tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt):
+	def post_to_gsheet(self, tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, device):
 		DIRNAME = os.path.dirname(__file__)
 		scope = ['https://spreadsheets.google.com/feeds','https://www.googleapis.com/auth/drive']
 		creds = ServiceAccountCredentials.from_json_keyfile_name(os.path.join(DIRNAME, 'client_secret.json'), scope)
@@ -2256,7 +2254,7 @@ class PayPal(View):
 		now = datetime.datetime.now()
 		formatted_date = now.strftime("%Y-%m-%d")
 		try:
-			self.post_to_rev_tracking(client, membership, voucher_list, customer_email, formatted_date, discount_code, amt, discount_percent)
+			self.post_to_rev_tracking(client, membership, voucher_list, customer_email, formatted_date, discount_code, amt, discount_percent, device)
 		except Exception as e:
 			print("Post to g sheet Error: ", e)
 			print("post_to_rev_tracking failed: ", [membership, voucher_list, customer_email, formatted_date, discount_code])
@@ -2278,6 +2276,12 @@ class PayPal(View):
 		return voucher_list
 
 	def get(self, request):
+		try:
+			device = get_device(request)
+			print("device: ", device)
+		except Exception as e:
+			logging.debug("get device failed")
+			device = "Unknown"
 		try:
 			country = _getIP(request)
 			if(country == 'VN'):
@@ -2382,7 +2386,7 @@ class PayPal(View):
 			if voucher_created == False:
 				session_token = self.get_session_token()
 				voucher_list = self.get_voucher(session_token, voucher_json)
-				self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code), str(membership), amt)
+				self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code), str(membership), amt, device)
 				self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
 				self.send_email(name, customer_email, voucher_list, discount_code, customer_country)
 				return render(request, page_template, {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
@@ -2751,7 +2755,7 @@ class TestAppSpecial(View):
 
 		return render(request, page_template, {
 		'deal_name': "Test App Special",
-		'discount_code': "Test APPSPEC`IAL",
+		'discount_code': "Test APPSPECIAL",
 		'paypal_code': "EVGR8AZ6ELX2U",
 		'special_bogo_display': 'none !important;',
 		'facebook_ids': _facebookIds(),
@@ -2987,3 +2991,12 @@ class Home(View):
 	def get(self, request):
 		_set_vi_language(request)
 		return render(request, 'pages/v2/index.html')
+
+def get_device(request):
+
+	user_agent = request.META.get('HTTP_USER_AGENT', '').lower()
+	print("user_agent: ", user_agent.lower())
+	if "iphone" in user_agent.lower():
+		return "iPhone"
+	else:
+		return "!iPhone"

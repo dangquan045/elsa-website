@@ -242,6 +242,7 @@ urlpatterns += i18n_patterns(
 	url(r"^$", lambda _: redirect("/home")),
 	url(r"^home", views.Homev2.as_view(), name="home"),
 	url(r"^(?i)appspecial$", views.AppSpecialEN.as_view(), name="appspecial-en"),
+	url(r"^(?i)testappspecial$", views.TestAppSpecial.as_view(), name="TestAppSpecial"),
 	url(r"^products", views.Products.as_view(), name="v2-product"),
 	url(r"^v2/about", views.Aboutv2.as_view(), name="v2-about"),
 	url(r"^v2/contact", views.Contactv2.as_view(), name="v2-contact"),
