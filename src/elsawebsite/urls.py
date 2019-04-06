@@ -17,13 +17,9 @@ from django.conf.urls.i18n import i18n_patterns
 from django.conf.urls import url, include
 # from django.contrib import admin
 from elsawebsite import views
+from elsawebsite import utilities_views
 from django.shortcuts import redirect
 from django.views.generic.base import RedirectView
-# from django.contrib.gis.geoip2 import GeoIP2
-
-# check IP Address
-# g = GeoIP2()
-# g.country
 
 urlpatterns = [
 	# url(r'^admin/', admin.site.urls),
@@ -38,17 +34,7 @@ urlpatterns = [
 	url(r"^login$", views.LoginView.as_view(), name="login"),
 	url(r"^passwordReset$", views.resetPassword, name="passwordReset"),
 	url(r"^reset-password$", views.ResetPassView.as_view(), name="reset-password"),
-	url(r"^payment$", views.Payment.as_view(), name="payment"),
-	url(r"^payment1$", views.Payment.as_view(), name="payment1"),
-	url(r"^payment2$", views.Payment.as_view(), name="payment2"),
-	url(r"^payment5$", views.Payment.as_view(), name="payment5"),
-	url(r"^payment-vn-1-year$", views.Payment.as_view(), name="payment-one-year"),
-	url(r"^payment-vn-lifetime$", views.Payment.as_view(), name="payment-lifetime"),
-	url(r"^payment_pmax$", views.Payment.as_view(), name="payment_pmax"),
-	url(r"^vn-special-payment-pmax$", views.Payment.as_view(), name="vn-special-payment-pmax"),
-	url(r"^payment_chin$", views.Payment.as_view(), name="payment_chin"),
-	url(r"^vn-special-payment-chin$", views.Payment.as_view(), name="vn-special-payment-pmax"),
-	url(r"^payment_at$", views.Payment.as_view(), name="payment_at"),
+
 	url(r"^paypal1$", views.PayPal.as_view(), name="paypal1"),
 	url(r"^privacy$", views.PrivacyView.as_view(), name="privacy"),
 	url(r"^privacy-vn$", views.PrivacyViView.as_view(), name="privacy"),
@@ -61,9 +47,22 @@ urlpatterns = [
 	url(r"^test$", views.Test.as_view(), name="test"),
 	url(r"^thankyou$", views.RegularPayment.as_view(), name="thankyou"),
 	url(r"^unsubscribe$", views.unsubscribe, name="unsubscribe"),
-	url(r"^zoho$", views.Zoho.as_view(), name="zoho"),
-	url(r"^giaohang$", views.GiaoHang.as_view(), name="giaohang"),
-	url(r"^updateshipment$", views.UpdateShipment.as_view(), name="updateshipment"),
+
+	# UTILITIES
+	url(r"^zoho$", utilities_views.Zoho.as_view(), name="zoho"),
+	url(r"^giaohang$", utilities_views.GiaoHang.as_view(), name="giaohang"),
+	url(r"^updateshipment$", utilities_views.UpdateShipment.as_view(), name="updateshipment"),
+	url(r"^payment$", utilities_views.Payment.as_view(), name="payment"),
+	url(r"^payment1$", utilities_views.Payment.as_view(), name="payment1"),
+	url(r"^payment2$", utilities_views.Payment.as_view(), name="payment2"),
+	url(r"^payment5$", utilities_views.Payment.as_view(), name="payment5"),
+	url(r"^payment-vn-1-year$", utilities_views.Payment.as_view(), name="payment-one-year"),
+	url(r"^payment-vn-lifetime$", utilities_views.Payment.as_view(), name="payment-lifetime"),
+	url(r"^payment_pmax$", utilities_views.Payment.as_view(), name="payment_pmax"),
+	url(r"^vn-special-payment-pmax$", utilities_views.Payment.as_view(), name="vn-special-payment-pmax"),
+	url(r"^payment_chin$", utilities_views.Payment.as_view(), name="payment_chin"),
+	url(r"^vn-special-payment-chin$", utilities_views.Payment.as_view(), name="vn-special-payment-pmax"),
+	url(r"^payment_at$", utilities_views.Payment.as_view(), name="payment_at"),
 
 	# JOB LISTINGS
 	url(r"^(?i)backend$", views.Backend.as_view(), name="backend"),
@@ -87,6 +86,7 @@ urlpatterns = [
 
 	# Influencers
 	url(r"^(?i)aesla$", views.Aesla.as_view(), name="aesla"),
+	url(r"^(?i)apc$", views.APC.as_view(), name="apc"),
 	url(r"^(?i)asemlink$", views.ASEM.as_view(), name="asemlink"),
 	url(r"^(?i)AmericanAccentCourse$", views.AmericanAccentCourse.as_view(), name="AmericanAccentCourse"),
 	url(r"^(?i)ayni$", views.Ayni.as_view(), name="ayni"),
@@ -100,6 +100,7 @@ urlpatterns = [
 	url(r"^(?i)congbui$", views.CongBui.as_view(), name="congbui"),
 	url(r"^(?i)coQuynh$", views.CoQuynh.as_view(), name="coQuynh"),
 	# url(r"^danhauer$", views.DanHauer.as_view(), name="danhauer"),
+	url(r"^(?i)dreamplex$", views.DreamPlex.as_view(), name="dreamplex"),
 	url(r"^(?i)ee$", views.Phil.as_view(), name="ee"),
 	url(r"^(?i)e-e-learning$", views.Mutsuo.as_view(), name="e-e-learning"),
 	url(r"^(?i)eccyl$", views.ECCYL.as_view(), name="eccyl"),
@@ -162,6 +163,7 @@ urlpatterns = [
 	# Japan holiday promos
 	url(r"^(?i)appspecialnpl$", views.AppSpecialnpl.as_view(), name="appspecialnpl"),
 	url(r"^(?i)appspecialnph$", views.AppSpecialnph.as_view(), name="appspecialnph"),
+	url(r"^(?i)testappspecial$", views.TestAppSpecial.as_view(), name="TestAppSpecial"),
 
 	# English holiday promos
 	url(r"^(?i)xmasSpecial$", views.XmasSpecial.as_view(), name="appspecial-new"),
@@ -239,6 +241,7 @@ urlpatterns += i18n_patterns(
 	url(r"^$", lambda _: redirect("/home")),
 	url(r"^home", views.Homev2.as_view(), name="home"),
 	url(r"^(?i)appspecial$", views.AppSpecialEN.as_view(), name="appspecial-en"),
+	url(r"^(?i)testappspecial$", views.TestAppSpecial.as_view(), name="TestAppSpecial"),
 	url(r"^products", views.Products.as_view(), name="v2-product"),
 	url(r"^v2/about", views.Aboutv2.as_view(), name="v2-about"),
 	url(r"^v2/contact", views.Contactv2.as_view(), name="v2-contact"),
@@ -252,4 +255,5 @@ urlpatterns += i18n_patterns(
 	url(r"^(?i)holidaySpecial$", views.HolidaySpecial.as_view(), name="holidaySpecial"),
 	url(r"^(?i)day7special$", views.Day7SpecialEN.as_view(), name="day7special-en"),
 	url(r"^(?i)welcomespecial$", views.WelcomeSpecialEN.as_view(), name="welcomespecial"),
+	url(r"^(?i)invite-friend$", views.InviteFriend.as_view(), name="invite-friend"),
 )

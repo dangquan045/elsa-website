@@ -293,9 +293,12 @@
 																															<div class="tab-content bank-transfer-content">
 																																<div class="tab-pane fade in active show" id="vcb">
 																																	<div class="row" >
-																																		<div class="col-12 col-md-6 " >
-																																			<div class="text-uppercase mb-2 font-weight-semibold">
-																																				Chuyển đến
+																																		<div class="col-12 col-md-12 " >
+																																			<div class="text-uppercase mb-2 font-weight-bold text-body">
+                                                                                                                                                Cú pháp chuyển khoản sau đây là <span class="text-danger">BẮT BUỘC</span>
+																																			</div>
+                                                                                                                                            <div class="text-uppercase mb-2 font-weight-semibold">
+																																				Chuyển đến:
 																																			</div>
 																																			<ul class="list-unstyled elsa-checklist">
 																																				<li>Số tài khoản:
@@ -307,33 +310,34 @@
 																																				<li>Người nhận: Công ty TNHH ELSA</li>
 																																			</ul>
 																																		</div>
-																																		<div class="col-12 col-md-6">
-																																			<div class="text-uppercase mb-2 font-weight-semibold">
-																																				Lời nhắn khi chuyển
-																																				<span class="text-danger">*</span>
+																																		<div class="col-12 col-md-12">
+                                                                                                                                            <div class="text-uppercase mt-5 mb-2 font-weight-semibold">
+																																				Nội dung chuyển khoản
+																																				<span class="text-danger">(bắt buộc)</span>
 																																			</div>
 																																			<ul class="list-unstyled elsa-checklist m-0">
 																																				<li>• Email đăng ký Elsa Speak</li>
 																																				<li>• Số điện thoại của bạn</li>
-																																				<!-- <li>• {{ campaign }}</li> -->
+																																				<li>• {{ lead_source }}</li>
 																																			</ul>
-																																		</div>
-																																		<div class="col-12 col-md-12">
 																																							Nếu nội dung chuyển khoản không được gõ ký tự đặc biệt "@";"."<br/>
 																																							Hãy thay thế theo nguyên tắc:<br/>
 																																							"@ => AT"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Dấu chấm => khoảng cách"
 																																							<div class="font-weight-bold text-body mr-2 d-inline-block">
-																																									Ví dụ: nguyenvanaATgmail.com, 09123 1234
-																																									<!-- , {{ campaign }} -->
+																																									Ví dụ: nguyenvanaATgmail.com, 09123 1234, {{ lead_source }}
 																																							</div>
 																																		</div>
+
 																																	</div>
 																																</div>
 																																<div class="tab-pane fade" id="acb">
 																																	<div class="row">
 																																		<div class="col-12 col-md-6 " >
-																																			<div class="text-uppercase mb-2 font-weight-semibold">
-																																				Chuyển đến
+																																			<div class="text-uppercase mb-2 font-weight-bold text-body">
+                                                                                                                                                Cú pháp chuyển khoản sau đây là <span class="text-danger">BẮT BUỘC</span>
+																																			</div>
+                                                                                                                                            <div class="text-uppercase mb-2 font-weight-semibold">
+																																				Chuyển đến:
 																																			</div>
 																																			<ul class="list-unstyled elsa-checklist">
 																																				<li>Số tài khoản:
@@ -345,25 +349,24 @@
 																																				<li>Người nhận: Công ty TNHH ELSA</li>
 																																			</ul>
 																																		</div>
-																																		<div class="col-12 col-md-6">
-																																			<div class="text-uppercase mb-2 font-weight-semibold">
-																																				Lời nhắn khi chuyển
-																																				<span class="text-danger">*</span>
+																																		<div class="col-12 col-md-12">
+																																			 <div class="text-uppercase mt-5 mb-2 font-weight-semibold">
+																																				Nội dung chuyển khoản
+																																				<span class="text-danger">(bắt buộc)</span>
 																																			</div>
 																																			<ul class="list-unstyled elsa-checklist m-0">
 																																				<li>• Email đăng ký Elsa Speak</li>
 																																				<li>• Số điện thoại của bạn</li>
 																																				<li>• {{ lead_source }}</li>
 																																			</ul>
-																																		</div>
-																																		<div class="col-12 col-md-12">
-																																							Nếu nội dung chuyển khoản không được gõ ký tự đặc biệt "@";"."<br/>
+                                                                                                                                            Nếu nội dung chuyển khoản không được gõ ký tự đặc biệt "@";"."<br/>
 																																							Hãy thay thế theo nguyên tắc:<br/>
 																																							"@ => AT"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Dấu chấm => khoảng cách"
 																																							<div class="font-weight-bold text-body mr-2 d-inline-block">
 																																									Ví dụ: nguyenvanaATgmail.com, 09123 1234, {{ lead_source }}
 																																							</div>
 																																		</div>
+
 																																	</div>
 																																</div>
 

@@ -17,6 +17,7 @@
 
 		<link rel="stylesheet" href="{% static "assets/v2/styles/bootstrap.css" %}">
 		<link rel="stylesheet" href="{% static "assets/v2/styles/style.css" %}">
+		<link rel="stylesheet" href="{% static "assets/v2/styles/countdown.css" %}">
 		<link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
 		<!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
 		<!--[if lt IE 9]> <script src="https://oss.mfloat-left text-body font-weight-semibold nameaxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script> <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script> <![endif]-->
@@ -66,41 +67,6 @@
 		<style>
 		.free-membership {
 			color: #ffd577 !important;
-		}
-		.time-caption {
-			color: #20af57!important;
-		}
-		.time-divider {
-			position: absolute;
-			top: 20%;
-			right: 0;
-			font-size: 3rem;
-		}
-		.time-digit {
-			font-weight: bold;
-			font-size: 4rem !important;
-		}
-		.time-caption {
-			margin: -5%;
-			font-size: 1.5rem;
-		}
-		.elsa-sale-badge {
-			width: 100px !important;
-			height: 100px !important;
-		}
-		.elsa-sale-badge-left {
-			left: 0 !important;
-			transform: translate(-30%, -45%) !important;
-		}
-		@media (max-width: 450px) {
-			.count-down {
-				width: 100% !important;
-				padding-bottom: 20px;
-			}
-		}
-		.elsa-sale-badge-left {
-			left: 0 !important;
-			transform: translate(-10%, -45%) !important;
 		}
 		</style>
 </head>
@@ -176,12 +142,21 @@
 														<div class="name text-dark font-weight-semibold">
 																ELSA PRO pack for lifetime
 														</div>
+														{%if device == 'iPhone' and country == 'US' %}
 														<div class="sale-price text-success font-weight-bold">
 																$98.99
 														</div>
 														<div class="original-price text-line-through text-secondary">
 																$494.99
 														</div>
+														{%else %}
+														<div class="sale-price text-success font-weight-bold">
+																$79.99
+														</div>
+														<div class="original-price text-line-through text-secondary">
+																$399.99
+														</div>
+														{%endif%}
 														<div class="cta">
 																<a href="javascript:;" data-type="lifetime_membership"
 																	 class="select-plan btn btn-cta btn-success btn-block btn-lg text-uppercase font-weight-bold">
@@ -217,7 +192,7 @@
 														<div class="name text-dark font-weight-semibold">
 																ELSA PRO pack for 1-year
 														</div>
-														{%if country == 'US' %}
+														{%if device == 'iPhone' and country == 'US' %}
 															<div class="sale-price text-info font-weight-bold">
 																	$59.99
 															</div>
@@ -438,9 +413,15 @@
 								</div>
 								<h4 class="subtitle font-weight-semibold mb-2">ELSA PRO pack for lifetime</h4>
 								<div class="price clearfix">
+									{%if device == 'iPhone' and country == 'US' %}
 									<span class="sale-price text-success font-weight-bold float-left mr-2">$98.99</span>
 									<span class="original-price text-secondary text-line-through float-left">
 										$494.99</span>
+									{%else%}
+									<span class="sale-price text-success font-weight-bold float-left mr-2">$79.99</span>
+									<span class="original-price text-secondary text-line-through float-left">
+										$399.99</span>
+										{%endif%}
 								</div>
 								<div class="text font-weight-semibold mt-1">
 									Saving
@@ -455,7 +436,7 @@
 								</div>
 								<h4 class="subtitle font-weight-semibold mb-2">ELSA PRO pack for 1-year</h4>
 								<div class="price clearfix">
-									{%if country == 'US' %}
+									{%if country == 'US' and device == 'iPhone' %}
 									<span class="sale-price text-info font-weight-bold float-left mr-2">$59.99</span>
 									<span class="original-price text-secondary text-line-through float-left">
 										$74.99</span>

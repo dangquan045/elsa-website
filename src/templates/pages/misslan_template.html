@@ -132,10 +132,14 @@
 				<div class="row">
 					<div class="col-sm-12 text wow fadeInUp">
 						<div class="screen" style="text-align: left !important; margin-top: 100px; box-shadow: 0px 0px 75px rgba(0, 0, 0, .16); padding: 20px; border-radius: 5px;">
+
 							<div style="margin-bottom: 25px; display: flex; justify-content: space-between;">
 								<img src="{% static '/assets/img/logo_grey_text.png' %}" alt="ELSA" width="25%;">
-								<button class="translate btn" style="height: 100px;">Translate</button>
+								{% if not discount %}
+									<button class="translate btn" style="height: 100px;">Translate</button>
+								{%endif%}
 							</div>
+
 
 
 							<!---Vietnamese Translation ------------------------------------>
@@ -145,7 +149,18 @@
 									<h4>Chỉ có học viên đăng ký thi các kì thi như IELTS, TOEIC, TOEFL, etc ở IDP mới được hưởng ưu đãi dưới đây</h4>
 									<!-- <p class="offer-valid red">Giới Hạn {{offer_valid}}</p> -->
 							 </div>
-								{%endif%}
+							 {%endif%}
+							 {% if discount_code == 'APC' %}
+							 <div class="banner" style="display: {{bogo_display}}">
+								 <h4>Ưu đãi dành riêng các sinh viên trường cao đẳng Việt Mỹ APC</h4>
+							</div>
+							{%endif%}
+							{% if discount_code == 'DreamPlex' %}
+							<div class="banner" style="display: {{bogo_display}}">
+								<h4>Ưu đãi dành riêng các các thành viên Dreamplex</h4>
+						 </div>
+						 {%endif%}
+
 								{% if bogo_display %}
 									<div class="banner" style="display: {{bogo_display}}">
 										<h4>MUA TRỌN ĐỜI, TẶNG 1 NĂM MIỄN PHÍ</h4>
@@ -169,30 +184,7 @@
 												<th>Giá thường</th>
 												</tr>
 										</thead>
-										{% if discount_code == 'IDP' %}
-										<tbody>
-												<tr style="color: green;">
-												<th scope="row">Trọn đời (tiết kiệm 82%)</th>
-												<td>VND 1.643.000</td>
-												<td> <strike>VND 9.129.000</strike></td>
-												</tr>
-											<tr style="color: blue;">
-												<th scope="row">1 Năm (tiết kiệm 10%)</th>
-												<td>VND 620.000</td>
-												<td><strike>VND 689.000</strike></td>
-											</tr>
-											<tr style="color: orange;">
-												<th scope="row" >6 Tháng (tiết kiệm 10%)</th>
-												<td>VND 360.000</td>
-												<td><strike>VND 430.000</strike></td>
-											</tr>
-											<tr style="color: red;">
-												<th scope="row" >3 Tháng (tiết kiệm 10%)</th>
-												<td>VND 180.000</td>
-												<td><strike>VND 200.000</strike></td>
-											</tr>
-										</tbody>
-										{%else%}
+
 										<tbody>
 												<tr style="color: green;">
 												<th scope="row">Trọn đời (tiết kiệm 80%)</th>
@@ -200,22 +192,46 @@
 												<td> <strike>VND 9,970,000</strike></td>
 												</tr>
 											<tr style="color: blue;">
-												<th scope="row">1 Năm (tiết kiệm 20%)</th>
-												<td>VND 795,000</td>
+												<th scope="row">1 Năm (tiết kiệm 28%)</th>
+												<td>VND 712,000</td>
 												<td><strike>VND 989,000</strike></td>
 											</tr>
+											{% if discount == '10%' %}
 											<tr style="color: orange;">
-												<th scope="row" >6 Tháng </th>
-												<td>VND 489,000</td>
-												<td>VND 489,000</td>
+												<th scope="row" >6 Tháng (tiết kiệm 10%) </th>
+												<td>VND 439,000</td>
+												<td><strike>VND 489,000</strike></td>
 											</tr>
 											<tr style="color: red;">
-												<th scope="row" >3 Tháng</th>
-												<td>VND 289,000</td>
-												<td>VND 289,000</td>
+												<th scope="row" >3 Tháng (tiết kiệm 10%)</th>
+												<td>VND 259,000</td>
+												<td><strike>VND 289,000</strike></td>
 											</tr>
+											{% elif discount == '20%' %}
+											<tr style="color: orange;">
+												<th scope="row" >6 Tháng (tiết kiệm 20%) </th>
+												<td>VND 391,000</td>
+												<td><strike>VND 489,000</strike></td>
+											</tr>
+											<tr style="color: red;">
+												<th scope="row" >3 Tháng (tiết kiệm 20%)</th>
+												<td>VND 231,000</td>
+												<td><strike>VND 289,000</strike></td>
+											</tr>
+											{% else %}
+												<tr style="color: orange;">
+													<th scope="row" >6 Tháng </th>
+													<td>VND 489,000</td>
+													<td>VND 489,000</td>
+												</tr>
+												<tr style="color: red;">
+													<th scope="row" >3 Tháng</th>
+													<td>VND 289,000</td>
+													<td>VND 289,000</td>
+												</tr>
+											{% endif %}
 										</tbody>
-										{%endif%}
+
 										</table>
 									<div class="box">
 										<small>

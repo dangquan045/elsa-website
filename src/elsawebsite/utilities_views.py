@@ -1,0 +1,338 @@
+import datetime
+import json
+import logging
+import requests
+import sys
+import urllib
+
+from django.views import View
+from django.shortcuts import (redirect, render)
+
+class GiaoHang(View):
+	def get_client_info(self, record_id, token):
+		client_info = {}
+		url = "https://www.zohoapis.com/crm/v2/Deals/" + record_id
+		headers = {"Authorization": "Zoho-oauthtoken " + token}
+		try:
+			response = requests.get(url, headers=headers)
+			json_response = json.loads(response.text)['data'][0]
+			client_info["membership"] = json_response['Package_sold']
+			client_info["pick_address"] = json_response["Pick_up_address_N_i_l_y_h_ng"]
+			client_info["client_name"] = json_response['Contact_Name']['name']
+			client_info["client_city"] = json_response['City_Th_nh_Ph']
+			client_info["client_district"] = json_response['District_Qu_n_Huya_n']
+			client_info["client_ward"] = json_response['Ward_Ph_ng_X1']
+			client_info["tel"] = json_response["Phone_number"]
+			client_info["amount"] = json_response["Amount"]
+			client_info["address"] = json_response["Address"]
+			client_info["pick_name"] = json_response["Pick_Name"]
+			client_info["pick_tel"] = json_response["Pick_Tel"]
+		except Exception as e:
+			logging.exception("get_client_info(): getting record ID from zoho failed: ", response.text, e)
+		return client_info
+
+	def post_to_giaohang(self, client_info, record_id):
+
+		# post new order to giaohang
+		url="https://services.giaohangtietkiem.vn"
+		endpoint = "/services/shipment/order/?ver=1.5"
+
+		headers={"Token": "500C963d485094512cB4365DD2BB829FAe488a5c", "Content-Type": "application/json"}
+		data = {
+			"products": [{"name": client_info["membership"], "quantity": 1, "weight": .01}],
+			"order": {
+				"id": record_id,
+				"pick_name": client_info["pick_name"],
+				"pick_address": client_info["pick_address"],
+				"pick_province": "TP. Ho Chi Minh",
+				"pick_district": "Quan Binh Thanh",
+				"pick_ward": "Phuong 22",
+				"pick_tel": client_info["pick_tel"],
+				"name": client_info["client_name"],
+				"province": client_info["client_city"],
+				"district": client_info["client_district"],
+				"address": client_info["address"],
+				"tel": client_info["tel"],
+				"is_freeship": "1",
+				"pick_money": client_info["amount"],
+			}
+		}
+		try:
+			giaohang_response = requests.post(url + endpoint, json=data, headers=headers)
+			# giaohang_status = json.loads(giaohang_response.text)['success']
+		except Exception as e:
+			logging.exception("Post to giaohang failed: " + e + " . Response:  " + giaohang_response)
+		return giaohang_response
+
+	def get(self, request):
+		return render(request, 'vn/giaohang.html')
+
+	def post(self, request):
+		# CLIENT_ID = "1000.UPDDOD1KMBF0616706JNNYMXMTDGAX"
+		# CLIENT_SECRET = "8c942460d344ba841ce49c33bcd4fdeeb8f9b45037"
+		records = request.POST.get('record_id')
+		record_ids = records.split(",")
+		# strip white space
+		record_ids = [id.strip() for id in record_ids]
+		fail_records = []
+		status = "Success"
+		error = ""
+		try:
+			 # get data from zoho
+			token = Payment.get_oauth_token()
+			logging.info(token)
+			for record_id in record_ids:
+				if record_id != '':
+					client_info = self.get_client_info(record_id, token)
+					giaohang_response = self.post_to_giaohang(client_info, record_id)
+					giaohang_status = json.loads(giaohang_response.text)['success']
+
+					# error posting to giaohang
+					if giaohang_status == False:
+						try:
+							error = json.loads(giaohang_response.text)['error']['code']
+						except:
+							error = json.loads(giaohang_response.text)['message']
+						fail_records.append(record_id)
+						status = "Fail"
+						# return render(request, 'vn/giaohang.html', {"status": "fail", "msg": error})
+					# else:
+			return render(request, 'vn/giaohang.html', {"status": status, "msg": fail_records, "error": error})
+		except Exception as e:
+			return render(request, 'vn/giaohang.html', {"status": "Fail", "msg": e})
+
+class UpdateShipment(View):
+	def get(self, request):
+		token = Payment.get_oauth_token()
+		print("token", token)
+		return render(request, 'vn/giaohang.html')
+
+	def post(self, request):
+		CLIENT_ID = "1000.UPDDOD1KMBF0616706JNNYMXMTDGAX"
+		CLIENT_SECRET = "8c942460d344ba841ce49c33bcd4fdeeb8f9b45037"
+		try:
+			# get data from zoho
+			token = Payment.get_oauth_token()
+			status_code = int(request.POST.get('status_id'))
+			record_id = request.POST.get('partner_id')
+			print("Status_code: ", status_code, ". Record_id: ", record_id)
+
+			if status_code == -1:
+				status = "Hủy đơn hàng"
+			elif status_code == 1:
+				status = "Chưa tiếp nhận"
+			elif status_code == 2:
+				status = "Đã tiếp nhận"
+			elif status_code == 3:
+				status = "Đã lấy hàng/Đã nhập kho"
+			elif status_code == 4:
+				status = "Đã điều phối giao hàng/Đang giao hàng"
+			elif status_code == 5:
+				status = "Đã giao hàng/Chưa đối soát"
+			elif status_code == 6:
+				status = "Đã đối soát"
+			elif status_code == 7:
+				status = "Không lấy được hàng"
+			elif status_code == 8:
+				status = "Hoãn lấy hàng"
+			elif status_code == 9:
+				status = "Không giao được hàng"
+			elif status_code == 10:
+				status = "Delay giao hàng"
+			elif status_code == 11:
+				status = "Đã đối soát công nợ trả hàng"
+			elif status_code == 12:
+				status = "Đã điều phối lấy hàng/Đang lấy hàng"
+			elif status_code == 13:
+				status = "Đơn hàng bồi hoàn"
+			elif status_code == 20:
+				status = "Đang trả hàng (COD cầm hàng đi trả)"
+			elif status_code == 21:
+				status = "Đã trả hàng (COD đã trả xong hàng)"
+			elif status_code == 123:
+				status = "Shipper báo đã lấy hàng"
+			elif status_code == 127:
+				status = "Shipper (nhân viên lấy/giao hàng) báo không lấy được hàng"
+			elif status_code == 128:
+				status = "Shipper báo delay lấy hàng"
+			elif status_code == 45:
+				status = "Shipper báo đã giao hàng"
+			elif status_code == 49:
+				status = "Shipper báo không giao được giao hàng"
+			elif status_code == 410:
+				status = "Shipper báo delay giao hàng"
+			else:
+				status = "Undetermined"
+			url= "https://www.zohoapis.com/crm/v2/Deals/" + record_id
+			print("update status: ", status)
+			try:
+				reason = request.POST.get('reason')
+				data= {
+					"data": [
+					{
+						"Delivery_Status": status,
+						"Reason_1": reason,
+					}
+					],
+					"wf_trigger": "true"
+				}
+			except Exception as e:
+				logging.exception(e)
+
+			headers = {"Authorization": "Zoho-oauthtoken " + token}
+			response = requests.put(url, json=data, headers=headers)
+			print("response", response)
+			logging.info("update shipment response", response.text)
+
+			return render(request, 'vn/giaohang.html')
+		except Exception as e:
+			logging.exception("Update Shipment error: ", e)
+			return HttpResponse(status=500)
+
+class Zoho(View):
+	def get(self, request):
+		CLIENT_ID = "1000.UPDDOD1KMBF0616706JNNYMXMTDGAX"
+		CLIENT_SECRET = "8c942460d344ba841ce49c33bcd4fdeeb8f9b45037"
+		try:
+			token = Payment.get_oauth_token(self)
+		except Exception as e:
+			logging.exception("Zoho error: ", e)
+
+		return render(request, 'vn/giaohang.html')
+
+	def post(self, request):
+		record_id = request.POST.get('record_id')
+		street = request.POST.get('Street')
+		url="https://www.zohoapis.com/crm/v2/Leads/" + record_id
+
+		# REFRESH_TOKEN = "1000.93033e47b0c262fd067fd8fffc20a7af.35b88068027ab1e96e1e4f8b923191c0"
+		OAUTH_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
+		headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
+		data = {
+			"data": [{"Street": street,}],
+			"wf_trigger": "true"
+		}
+		response = requests.put(url, json=data, headers=headers)
+		return render(request, 'vn/pay_now.html')
+
+class Payment(View):
+	@classmethod
+	def get_oauth_token(self):
+		CLIENT_ID = "1000.UPDDOD1KMBF0616706JNNYMXMTDGAX"
+		CLIENT_SECRET = "8c942460d344ba841ce49c33bcd4fdeeb8f9b45037"
+		REFRESH_TOKEN = "1000.93033e47b0c262fd067fd8fffc20a7af.35b88068027ab1e96e1e4f8b923191c0"
+		URL = "https://accounts.zoho.com/oauth/v2/token?refresh_token=" + REFRESH_TOKEN + "&client_id=" + CLIENT_ID + "&client_secret=" + CLIENT_SECRET + "&grant_type=refresh_token"
+		try:
+			response = requests.post(URL)
+			ACCESS_TOKEN = json.loads(response.text)["access_token"]
+			print("REQUEST ACCESS TOKEN RESPONSE: ", json.loads(response.text))
+			return ACCESS_TOKEN
+		except Exception as e:
+			logging.exception(e)
+			return ""
+
+	def get(self, request):
+		try:
+			request.session["access_token"] = self.get_oauth_token()
+			record_id = request.GET.get('record_id')
+			street = request.GET.get('Street')
+			date = request.GET.get('date')
+			payment_method = request.GET.get('payment_method')
+		except Exception as e:
+			logging.exception(e)
+
+		REFRESH_TOKEN = "1000.93033e47b0c262fd067fd8fffc20a7af.35b88068027ab1e96e1e4f8b923191c0"
+		try:
+			OAUTH_TOKEN = request.session["access_token"]
+		except:
+			OAUTH_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
+		headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
+
+		url="https://www.zohoapis.com/crm/v2/Leads/" + record_id
+		data = {
+			"data": [{
+				"Street": street,
+				"Description": date,
+				"GCLID": "CMPjuu-Xx78CFRSTjgodPHsA3Q",
+			}],
+			"wf_trigger": "true"
+		}
+		try:
+			response = requests.put(url, json=data, headers=headers)
+			return render(request, 'vn/pay_now.html', {"submitted_msg": "Done", "payment_method": payment_method})
+		except Exception as e:
+			logging.exception(e)
+			return render(request, 'vn/pay_now.html')
+
+	def post(self, request):
+		try:
+			request.session["access_token"] = self.get_oauth_token()
+			email = request.POST.get('email')
+			membership = request.POST.get('membership')
+			name = request.POST.get('name')
+			phone = request.POST.get('phone')
+			memberships = request.POST.get('memberships')
+			lead_source = request.POST.get('lead_source')
+			facebook_adset = request.POST.get('facebook_adset')
+			if facebook_adset[:3] == 'FA2':
+				account = "VN Account"
+			else:
+				account = "US Account"
+			utm_source = request.POST.get('source')
+			utm_campaign = request.POST.get('campaign')
+		except Exception as e:
+			logging.exception(e)
+
+		paypal_ID = '2PJCQ3AV6RLFA'
+		url = "https://www.zohoapis.com/crm/v2/Leads/upsert"
+		try:
+			OAUTH_TOKEN = request.session["access_token"]
+		except:
+			OAUTH_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
+		headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
+		data = {
+			"data": [
+			{
+				"Last_Name": name,
+				"Phone": phone,
+				"Email": email,
+				"Lead_Source": lead_source,
+				"Package" : membership,
+				"FB_AD_SET": facebook_adset,
+				"UTM_Source": utm_source,
+				"UTM_Campaign": utm_campaign,
+				"Account": account,
+			}
+			]
+		}
+
+		try:
+			response = requests.post(url, json=data, headers=headers)
+
+			json_data = json.loads(response.text)["data"][0]
+			id = json_data['details']['id']
+			return render(request, 'vn/pay_now.html',
+			{
+				'paypal_ID' : paypal_ID,
+				'membership': membership,
+				'name': name,
+				'email': email,
+				'phone': phone,
+				'record_id': id,
+				'memberships': memberships,
+				'lead_source': lead_source,
+				'discount_code': lead_source
+			})
+		except Exception as e:
+			logging.exception(e)
+			return render(request, 'vn/pay_now.html',
+			{
+				'paypal_ID' : paypal_ID,
+				'membership': membership,
+				'name': name,
+				'email': email,
+				'phone': phone,
+				'memberships': memberships,
+				'lead_source': lead_source,
+				'discount_code': lead_source
+			})

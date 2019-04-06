@@ -17,8 +17,10 @@
 
 		<link rel="stylesheet" href="{% static "assets/v2/styles/style.css" %}?t=1539184848">
 		<link rel="stylesheet" href="{% static "assets/v2/styles/custom.css" %}?t=1539767778">
-				<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 		<link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
+		<link rel="stylesheet" href="{% static "assets/v2/styles/countdown.css" %}">
+
 		<!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
 		<!--[if lt IE 9]> <script src="https://oss.mfloat-left text-body font-weight-semibold nameaxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script> <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script> <![endif]-->
 		<link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&amp;subset=latin-ext,vietnamese"
@@ -85,14 +87,31 @@
 								<span class="text-success">ELSA PRO</span>
 						</h2>
 						<div class="subtitle font-weight-semibold wow fadeInDown" data-wow-delay="0.5s">
-								Khuyến mãi cực lớn dành cho bạn
+								Ưu đãi đặc biệt hết hạn trong vòng:
 						</div>
+						<div class="row no-gutters count-down" style="width: 50%; margin: 0 auto; color: white;">
+							<div class="hour col-4 col-lg-4">
+								<h1 class="time-digit" id="hour">24</h1><span class="time-divider">:</span>
+								<h4 class="time-caption">Giờ</h4>
+							</div>
+							<div class="minutes col-4 col-lg-4">
+								<h1 class="time-digit" id="minutes">0</h1><span class="time-divider">:</span>
+								<h4 class="time-caption">Phút</h4>
+							</div>
+							<div class="seconds col-4 col-lg-4">
+								<h1 class="time-digit" id="seconds">0</h1>
+								<h4 class="time-caption">Giây</h4>
+							</div>
+						</div>
+						<!-- <div class="subtitle font-weight-semibold wow fadeInDown" data-wow-delay="0.5s">
+								Khuyến mãi cực lớn dành cho bạn
+						</div> -->
 				</div>
 				<div class="elsa-pricing text-center">
 						<div class="row no-gutters">
 								<div class="col-12 col-lg-6 order-lg-2 order-1">
 										<div class="item item-2 item-highlighted bg-white wow fadeInUp">
-												<div class="elsa-sale-badge font-weight-bold text-uppercase bg-success">
+												<div class="elsa-sale-badge elsa-sale-badge-left font-weight-bold text-uppercase bg-success">
 														GIẢM
 														<br/>
 														<span class="rate">79%</span>
@@ -453,7 +472,8 @@
 <script src="{% static "assets/v2/scripts/main.js" %}?t=1539184848"></script>
 <script src="{% static "assets/v2/scripts/ejs.min.js" %}?t=1539184848"></script>
 <script src="{% static "assets/v2/scripts/popup.js" %}?t=1539184848"></script>
-<script src="{% static "assets/v2/scripts/payment.js" %}?t=1541065948"></script>
+<script src="{% static "assets/v2/scripts/payment.js" %}?t=154106594"></script>
+<script src="{% static "assets/v2/scripts/countdown.js" %}?t=1541065949"></script>
 <script type="text/javascript">
 		$('.btn-cta').click(function () {
 				var buttonText = jQuery(this).text();

@@ -42,7 +42,7 @@ def _getIP(request):
 			logging.debug("get remote_addr failed: ", e)
 			return('US')
 	if ip == '127.0.0.1':
-		return('US')
+		return('CN')
 	else:
 		try:
 			response = reader.country(ip)
@@ -117,7 +117,7 @@ class AppSpecialnph(View):
 		device = ""
 		try:
 			user_agent = request.META.get('HTTP_USER_AGENT', '').lower()
-			print("user_agent: ", user_agent.lower())
+			# print("user_agent: ", user_agent.lower())
 		except:
 			print("error geting user agent")
 		page_template = 'promo_campaigns/special_jp_template.html'
@@ -135,12 +135,16 @@ class AppSpecialnph(View):
 class AppSpecialEN(View):
 	def get(self, request):
 		country = _getIP(request)
-		ip_sum = _getIPSum(request)
-		print("ip_sum: ", ip_sum)
+		# ip_sum = _getIPSum(request)
+		# print("ip_sum: ", ip_sum)
 		device = ""
 		try:
 			user_agent = request.META.get('HTTP_USER_AGENT', '').lower()
 			print("user_agent: ", user_agent.lower())
+			if "iphone" in user_agent.lower():
+				device = "iPhone"
+			else:
+				device = "!iPhone"
 		except:
 			print("error geting user agent")
 		if (country == 'VN') or request.LANGUAGE_CODE == 'vi':
@@ -148,19 +152,21 @@ class AppSpecialEN(View):
 			paypal_code = "VF6DFYDBH2M8Q"
 		elif(country == 'JP') or request.LANGUAGE_CODE == 'ja':
 			page_template = 'promo_campaigns/special_jp_template.html'
-			if "iphone" in user_agent.lower():
-				device = "iPhone"
-				paypal_code = "GHCUA848T8P6W" #APPJAIP
+			if device == "iPhone":
+				paypal_code = "GHCUA848T8P6W"
+			else:
 				# if(ip_sum % 2 == 0):
 				# 	return redirect('appspecialnpl')
 				# else:
-				# 	return redirect('appspecialnph')
-			else:
+				# 	return redirect('appspecialnph'
 				paypal_code = "VSM8WTHTL2UV2"
-				device = "!iPhone"
+
 		else:
 			if(country=='US'):
-				paypal_code = "THVGEBS48992E"
+				if device == "iPhone":
+					paypal_code = "THVGEBS48992E"
+				else:
+					paypal_code = "XAEXLDNRL5XEC"
 			else:
 				paypal_code = "PUCPFPHZ3PNSN"
 			page_template = 'promo_campaigns/new_holiday_template.html'
@@ -619,6 +625,14 @@ class VP(View):
 # 		'buy_lifetime_get_3_month_display': 'none !important;',
 # 		'bogo_display': "none !important;"
 # 		})
+class APC(View):
+	def get(self, request):
+		return render(request, 'pages/misslan_template.html', {
+		"name": "APC",
+		"discount_code": "APC",
+		"paypal_ID": "JPYP47ZF8Z7CN", #shopping cart
+		"discount": "20%",
+		})
 
 class ASEM(View):
 	def get(self, request):
@@ -660,6 +674,15 @@ class CoQuynh(View):
 		"name": "Co Quynh",
 		"discount_code": "CoQuynh",
 		"paypal_ID": "SFAP8SWFGBNBG", #buy now
+		})
+
+class DreamPlex(View):
+	def get(self, request):
+		return render(request, 'pages/misslan_template.html', {
+		"name": "DreamPlex",
+		"discount_code": "DreamPlex",
+		"paypal_ID": "VDTJ9GDLPDLB8", #shopping cart
+		"discount": "10%",
 		})
 
 class ECCYL(View):
@@ -1442,365 +1465,7 @@ class GoogleVerify(View):
 		return render(request, 'pages/googlec54ae7914c848522.html')
 
 #END STATIC PAGES
-class GiaoHang(View):
 
-	def get_client_info(self, record_id, token):
-		client_info = {}
-		url = "https://www.zohoapis.com/crm/v2/Deals/" + record_id
-		headers = {"Authorization": "Zoho-oauthtoken " + token}
-		try:
-			response = requests.get(url, headers=headers)
-			json_response = json.loads(response.text)['data'][0]
-			client_info["membership"] = json_response['Package_sold']
-			client_info["pick_address"] = json_response["Pick_up_address_N_i_l_y_h_ng"]
-			client_info["client_name"] = json_response['Contact_Name']['name']
-			client_info["client_city"] = json_response['City_Th_nh_Ph']
-			client_info["client_district"] = json_response['District_Qu_n_Huya_n']
-			client_info["client_ward"] = json_response['Ward_Ph_ng_X1']
-			client_info["tel"] = json_response["Phone_number"]
-			client_info["amount"] = json_response["Amount"]
-			client_info["address"] = json_response["Address"]
-			client_info["pick_name"] = json_response["Pick_Name"]
-			client_info["pick_tel"] = json_response["Pick_Tel"]
-		except Exception as e:
-			print("get_client_info(): getting record ID from zoho failed: ", response.text, e)
-		return client_info
-
-	def post_to_giaohang(self, client_info, record_id):
-		# post new order to giaohang
-		url="https://services.giaohangtietkiem.vn"
-		# endpoint = ""
-		endpoint = "/services/shipment/order/?ver=1.5"
-		headers={"Token": "500C963d485094512cB4365DD2BB829FAe488a5c", "Content-Type": "application/json"}
-		data = {
-			"products": [{"name": client_info["membership"], "quantity": 1, "weight": .01}],
-			"order": {
-				"id": record_id,
-				"pick_name": client_info["pick_name"],
-				"pick_address": client_info["pick_address"],
-				"pick_province": "TP. Ho Chi Minh",
-				"pick_district": "Quan Binh Thanh",
-				"pick_ward": "Phuong 22",
-				"pick_tel": client_info["pick_tel"],
-				"name": client_info["client_name"],
-				"province": client_info["client_city"],
-				"district": client_info["client_district"],
-				"address": client_info["address"],
-				"tel": client_info["tel"],
-				"is_freeship": "1",
-				"pick_money": client_info["amount"],
-			}
-		}
-		try:
-			giaohang_response = requests.post(url + endpoint, json=data, headers=headers)
-			# giaohang_status = json.loads(giaohang_response.text)['success']
-		except Exception as e:
-			print("Post to giaohang failed: " + e + " . Response:  " + giaohang_response)
-		return giaohang_response
-
-	def get(self, request):
-		return render(request, 'vn/giaohang.html')
-
-	def post(self, request):
-		CLIENT_ID = "1000.UPDDOD1KMBF0616706JNNYMXMTDGAX"
-		CLIENT_SECRET = "8c942460d344ba841ce49c33bcd4fdeeb8f9b45037"
-		data = request.POST.get('record_id')
-		record_ids = data.split(",")
-		# strip white space
-		record_ids = [id.strip() for id in record_ids]
-
-		try:
-			 # get data from zoho
-			token = Payment.get_oauth_token()
-			for record_id in record_ids:
-				if record_id != '':
-					print("record id: ", record_id)
-					client_info = self.get_client_info(record_id, token)
-					print("client_info: ", client_info)
-					giaohang_response = self.post_to_giaohang(client_info, record_id)
-					giaohang_status = json.loads(giaohang_response.text)['success']
-
-					# error posting to giaohang
-					if giaohang_status == False:
-						print("giaohang_status = false: ", giaohang_status)
-						try:
-							error = json.loads(giaohang_response.text)['error']['code']
-						except:
-							error = json.loads(giaohang_response.text)['message']
-						return render(request, 'vn/giaohang.html', {"status": "fail", "msg": error})
-					else:
-						return render(request, 'vn/giaohang.html', {"status": "success", "msg": "Success!"})
-		except Exception as e:
-			return render(request, 'vn/giaohang.html', {"status": "fail", "msg": e})
-
-class UpdateShipment(View):
-	def get(self, request):
-		token = Payment.get_oauth_token()
-		print("token", token)
-		return render(request, 'vn/giaohang.html')
-	def post(self, request):
-		CLIENT_ID = "1000.UPDDOD1KMBF0616706JNNYMXMTDGAX"
-		CLIENT_SECRET = "8c942460d344ba841ce49c33bcd4fdeeb8f9b45037"
-		try:
-			# get data from zoho
-			token = Payment.get_oauth_token()
-			print("request.POST", request.POST)
-			status_code = int(request.POST.get('status_id'))
-			print("type_ status code", type(status_code))
-			record_id = request.POST.get('partner_id')
-			print("Status_code: ", status_code, ". Record_id: ", record_id)
-
-			if status_code == -1:
-				status = "Huy don hang"
-			elif status_code == 1:
-				status = "Chua tiep nhan"
-			elif status_code == 2:
-				status = "Da tiep nhan"
-			elif status_code == 3:
-				status = "Da lay hang / Da nhap kho"
-			elif status_code == 4:
-				status = "Da dieu phoi giao hang / Dang giao hang"
-			elif status_code == 5:
-				status = "Da giao hang / Chua doi soat"
-			elif status_code == 6:
-				status = "Da doi soat"
-			elif status_code == 7:
-				status = "Khong lay hang duoc"
-			elif status_code == 8:
-				status = "Hoan lay hang"
-			elif status_code == 9:
-				status = "Khong giao duoc hang"
-			elif status_code == 10:
-				status = "Delay giao hang"
-			elif status_code == 11:
-				status = "Da doi soat cong no tra hang"
-			elif status_code == 12:
-				status = "Da dieu phoi lay hang / dang lay hang"
-			elif status_code == 13:
-				status = "Don hang boi hoan"
-			elif status_code == 20:
-				status = "Dang tra hang (COD cam hang di tra)"
-			elif status_code == 21:
-				status = "Da tra hang (COD da tra xong hang)"
-			elif status_code == 123:
-				status = "Shipper bao da lay hang"
-			elif status_code == 127:
-				status = "Shipper bao khong lay duoc hang"
-			elif status_code == 128:
-				status = "Shipper bao delay lay hang"
-			elif status_code == 45:
-				status = "Shipper bao da giao hang"
-			elif status_code == 49:
-				status = "Shipper bao khong giao duoc hang"
-			elif status_code == 410:
-				status = "Shipper bao delay giao hang"
-			else:
-				status = "Undetermined"
-			url= "https://www.zohoapis.com/crm/v2/Deals/" + record_id
-			print("update status: ", status)
-			try:
-				reason = request.POST.get('reason')
-				data= {
-					"data": [
-					{
-						"Delivery_Status": status,
-						"Reason_1": reason,
-					}
-					],
-					"wf_trigger": "true"
-				}
-			except:
-				data= {
-					"data": [
-					{
-						"Delivery_Status": status,
-					}
-					],
-					"wf_trigger": "true"
-				}
-
-			headers = {"Authorization": "Zoho-oauthtoken " + token}
-			response = requests.put(url, json=data, headers=headers)
-			print("update shipment response", response.text)
-
-			return render(request, 'vn/giaohang.html')
-		except Exception as e:
-			print("Update Shipment error: ", e)
-			return HttpResponse(status=500)
-
-
-
-class Zoho(View):
-	def get(self, request):
-		CLIENT_ID = "1000.UPDDOD1KMBF0616706JNNYMXMTDGAX"
-		CLIENT_SECRET = "8c942460d344ba841ce49c33bcd4fdeeb8f9b45037"
-		try:
-			token = Payment.get_oauth_token(self)
-		except Exception as e:
-			print("Zoho error: ", e)
-
-		return render(request, 'vn/giaohang.html')
-
-	def post(self, request):
-		record_id = request.POST.get('record_id')
-		street = request.POST.get('Street')
-		url="https://www.zohoapis.com/crm/v2/Leads/" + record_id
-		# url = "https://www.zohoapis.com/crm/v2/Leads/upsert"
-		REFRESH_TOKEN = "1000.93033e47b0c262fd067fd8fffc20a7af.35b88068027ab1e96e1e4f8b923191c0"
-		OAUTH_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
-		headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
-		data = {
-			"data": [
-			{
-				"Street": street,
-			}
-			],
-			"wf_trigger": "true"
-		}
-		# data = {"Last_Name": "Van", "Email": "test@testing.com"}
-		response = requests.put(url, json=data, headers=headers)
-		print("Zoho update street response", response.text)
-		return render(request, 'vn/pay_now.html')
-
-class Payment(View):
-	@classmethod
-	def get_oauth_token(self):
-		CLIENT_ID = "1000.UPDDOD1KMBF0616706JNNYMXMTDGAX"
-		CLIENT_SECRET = "8c942460d344ba841ce49c33bcd4fdeeb8f9b45037"
-		REFRESH_TOKEN = "1000.93033e47b0c262fd067fd8fffc20a7af.35b88068027ab1e96e1e4f8b923191c0"
-		URL = "https://accounts.zoho.com/oauth/v2/token?refresh_token=" + REFRESH_TOKEN + "&client_id=" + CLIENT_ID + "&client_secret=" + CLIENT_SECRET + "&grant_type=refresh_token"
-		try:
-			response = requests.post(URL)
-			ACCESS_TOKEN = json.loads(response.text)["access_token"]
-			print("response", json.loads(response.text))
-			return ACCESS_TOKEN
-		except Exception as e:
-			print("failed: url.: ", URL)
-			print("post to get oauth token failed: ", e)
-			print("response", json.loads(response.text))
-			return ""
-
-		# request.session["access_token"] =
-	def get(self, request):
-		print("Payment GET requesrt.GET: ". request.GET)
-		try:
-			request.session["access_token"] = self.get_oauth_token()
-			record_id = request.GET.get('record_id')
-			street = request.GET.get('Street')
-			date = request.GET.get('date')
-			payment_method = request.GET.get('payment_method')
-			print("payment_method", payment_method)
-		except Exception as e:
-			print("Payment. Get params failed: ", e)
-			logging.debug("Get params failed: ", e)
-
-		# url = "https://www.zohoapis.com/crm/v2/Leads/upsert"
-		REFRESH_TOKEN = "1000.93033e47b0c262fd067fd8fffc20a7af.35b88068027ab1e96e1e4f8b923191c0"
-		try:
-			OAUTH_TOKEN = request.session["access_token"]
-		except:
-			OAUTH_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
-		headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
-
-
-		url="https://www.zohoapis.com/crm/v2/Leads/" + record_id
-		data = {
-			"data": [
-			{
-				"Street": street,
-				"Description": date,
-				"GCLID": "CMPjuu-Xx78CFRSTjgodPHsA3Q",
-			}
-			],
-			"wf_trigger": "true"
-		}
-		try:
-			# data = {"Last_Name": "Van", "Email": "test@testing.com"}
-			response = requests.put(url, json=data, headers=headers)
-			print("put response", response.text)
-			return render(request, 'vn/pay_now.html', {"submitted_msg": "Done", "payment_method": payment_method})
-		except Exception as e:
-			print("Get Payment. requests.put failed. URL: " + url + " error: " + e)
-			return render(request, 'vn/pay_now.html')
-
-	def post(self, request):
-		print("Payment Request.Post: ", request.POST)
-		try:
-			request.session["access_token"] = self.get_oauth_token()
-			email = request.POST.get('email')
-			membership = request.POST.get('membership')
-			name = request.POST.get('name')
-			phone = request.POST.get('phone')
-			memberships = request.POST.get('memberships')
-			lead_source = request.POST.get('lead_source')
-			facebook_adset = request.POST.get('facebook_adset')
-			if facebook_adset[:3] == 'FA2':
-				account = "VN Account"
-				print("Account: ", account)
-			else:
-				account = "US Account"
-				print("Account: ", account)
-			utm_source = request.POST.get('source')
-			utm_campaign = request.POST.get('campaign')
-		except Exception as e:
-			print("Post Payment, get params failed. Error", e)
-			logging.debug("Get Post params failed: ", e)
-
-		paypal_ID = '2PJCQ3AV6RLFA'
-		url = "https://www.zohoapis.com/crm/v2/Leads/upsert"
-		try:
-			OAUTH_TOKEN = request.session["access_token"]
-		except:
-			OAUTH_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
-		headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
-		data = {
-			"data": [
-			{
-				"Last_Name": name,
-				"Phone": phone,
-				"Email": email,
-				"Lead_Source": lead_source,
-				"Package" : membership,
-				"FB_AD_SET": facebook_adset,
-				"UTM_Source": utm_source,
-				"UTM_Campaign": utm_campaign,
-				"Account": account,
-			}
-			]
-		}
-
-		try:
-			response = requests.post(url, json=data, headers=headers)
-			print("response: ", response.text)
-			json_data = json.loads(response.text)["data"][0]
-			id = json_data['details']['id']
-			return render(request, 'vn/pay_now.html',
-			{
-				'paypal_ID' : paypal_ID,
-				'membership': membership,
-				'name': name,
-				'email': email,
-				'phone': phone,
-				'record_id': id,
-				'memberships': memberships,
-				'lead_source': lead_source,
-				'discount_code': lead_source
-			})
-		except Exception as e:
-			print("Post Payment failed: ", e)
-			return render(request, 'vn/pay_now.html',
-			{
-				'paypal_ID' : paypal_ID,
-				'membership': membership,
-				'name': name,
-				'email': email,
-				'phone': phone,
-				'memberships': memberships,
-				'lead_source': lead_source,
-				'discount_code': lead_source
-			})
-
-		# print("fields", fields)
 
 
 class BogoSpecial(View):
@@ -2048,23 +1713,31 @@ class PayPal(View):
 
 	def get_discount_percent(self, membership, amt):
 		if(membership == 'lifetime_membership'):
-			if(amt == 122.00):
-				full_price = 610
-			elif(amt == 90.26):
-				full_price = 451.28
-			elif(amt == 99.99):
-				full_price = 499.99
+			if(amt == 90.26):
+				full_price = 452
 			elif(amt == 98.99):
 				full_price = 494.99
+			elif(amt == 85.81):
+				return 79
 			else:
 				full_price = 400
-			return math.floor((1 - (amt / full_price))*100)
+			return math.ceil((1 - (amt / full_price))*100)
 		elif(membership == 'three_months_credit'):
-			return math.floor((1 - (amt / 9))*100)
+			if (amt == 11.49):
+				return 10
+			elif (amt == 9.99):
+				return 20
+			else:
+				return 0
 		elif(membership == 'six_months_credit'):
-			return math.floor((1 - (amt / 18))*100)
+			if (amt == 18.99):
+				return 10
+			elif (amt == 16.99):
+				return 20
+			else:
+				return 0
 		elif(membership == 'one_year_credit'):
-			if(amt == 31.35):
+			if(amt == 34.35):
 				return math.floor((1 - (amt / 43))*100)
 			elif(amt == 43):
 				return math.floor((1 - (amt / 54))*100)
@@ -2072,6 +1745,8 @@ class PayPal(View):
 				return math.floor((1 - (amt / 65))*100)
 			elif(amt == 59.99):
 				return math.floor((1 - (amt / 75))*100)
+			elif(amt == 29.99):
+				return 28
 			return math.floor((1 - (amt / 30))*100)
 		elif(membership == 'one_month_credit'):
 			return math.floor((1 - (amt / 4))*100)
@@ -2163,16 +1838,18 @@ class PayPal(View):
 				}
 			)
 
-	def post_to_rev_tracking(self, client, membership, voucher_list, customer_email, formatted_date, discount_code, amt, discount_percent):
+	def post_to_rev_tracking(self, client, membership, voucher_list, customer_email, formatted_date, discount_code, amt, discount_percent, device):
 		list_of_discount_codes = ['APPEN01', 'APPVI01', 'APPJA01', 'EMAVI01', 'EMAEN01', 'TELVI01', 'EMAENHO', 'EMAENEM', 'EMAVIHO', 'EMAVIEM', 'EMAEND7', 'EMAVID7', 'EMAVIWE', 'EMAENWE']
+
 		# change to these below on 01/2019
 		rev_tracking_sheet = client.open_by_key('1j0hSvPRHqLvdb76iyFigcCEMQGHyS_tK4GsCRoAN0Gw').get_worksheet(0)
 		month = rev_tracking_sheet.cell(2, 5, value_render_option='FORMULA').value
 		gross_revenue = rev_tracking_sheet.cell(2, 9, value_render_option='FORMULA').value
-		if discount_code == 'APPJAAN':
+		if device == '!iPhone':
 			device = 'Android'
 		else:
 			device = 'iOS'
+
 		for voucher in voucher_list:
 			if discount_code in list_of_discount_codes:
 				influencer = 'Internal campaigns'
@@ -2196,14 +1873,22 @@ class PayPal(View):
 			sheet = client.open_by_key('1QRZq3dJ8BxVrBMOJxVC9wLLAswGMXRite2BOug6dHyo').sheet1
 			month = sheet.cell(2, 6, value_render_option='FORMULA').value
 			if(membership == 'lifetime_membership'):
-				usd = '90.26'
+				price = '90.26'
 			elif(membership =='one_year_credit'):
-				usd = '43.00'
+				price = '43.00'
 			for voucher in voucher_list:
-				row = [membership, voucher, customer_email, formatted_date, usd, month]
+				row = [membership, voucher, customer_email, formatted_date, price, month]
 				sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
-	def post_to_gsheet(self, tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt):
+		elif discount_code == 'BDVNDX': #Dreamplex
+			sheet = client.open_by_key('1bVuL0Mpa-VTZ-o7RoXkBcxnQSshHHpDnwJHu3kcqRaQ').sheet1
+			now = datetime.datetime.now()
+			month = now.strftime("%m")
+			# row = [membership, code, formatted_date, price, discount, month]
+			row = [membership, voucher, formatted_date, amt, discount_percent, month, "PayPal"]
+			sheet.insert_row(row, index=2)
+
+	def post_to_gsheet(self, tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, device):
 		DIRNAME = os.path.dirname(__file__)
 		scope = ['https://spreadsheets.google.com/feeds','https://www.googleapis.com/auth/drive']
 		creds = ServiceAccountCredentials.from_json_keyfile_name(os.path.join(DIRNAME, 'client_secret.json'), scope)
@@ -2211,7 +1896,7 @@ class PayPal(View):
 		now = datetime.datetime.now()
 		formatted_date = now.strftime("%Y-%m-%d")
 		try:
-			self.post_to_rev_tracking(client, membership, voucher_list, customer_email, formatted_date, discount_code, amt, discount_percent)
+			self.post_to_rev_tracking(client, membership, voucher_list, customer_email, formatted_date, discount_code, amt, discount_percent, device)
 		except Exception as e:
 			print("Post to g sheet Error: ", e)
 			print("post_to_rev_tracking failed: ", [membership, voucher_list, customer_email, formatted_date, discount_code])
@@ -2233,7 +1918,12 @@ class PayPal(View):
 		return voucher_list
 
 	def get(self, request):
-		print("inside get function paypal")
+		try:
+			device = get_device(request)
+			print("device: ", device)
+		except Exception as e:
+			logging.debug("get device failed")
+			device = "Unknown"
 		try:
 			country = _getIP(request)
 			if(country == 'VN'):
@@ -2272,7 +1962,7 @@ class PayPal(View):
 			paypal_response = requests.post(url, body)
 		except Exeption as e:
 			logging.debug("Post to paypal failed: ", e)
-			print("Post to paypal fialed: ", e)
+			print("Post to paypal failed: ", e)
 
 		fields = paypal_response.text.split('\n')
 		transaction_status = fields[0]
@@ -2284,17 +1974,16 @@ class PayPal(View):
 				details = field.split('=')
 				print("details", details)
 				transaction_fields[details[0]] = details[1]
-			print("transaction_fields", transaction_fields)
 
 			#extract transaction fields
 			amt = float(transaction_fields['mc_gross'])
-			if (amt == 99.99 or amt == 98.99 or amt == 85.81 or amt == 90.26 or amt == 79.99 or amt == 64 or amt == 122.00 or amt == 72.00 or amt == 75.99):
+			if (amt == 79.99 or amt == 98.99 or amt == 64 or amt == 90.26 or amt == 122.00 or amt == 72.00 or amt == 75.99 or amt == 85.81 or amt == 99.99):
 				membership = 'lifetime_membership'
-			elif (amt == 42.99 or amt == 43.00 or amt == 23.99 or amt == 34.35 or amt == 52.99 or amt == 26.99 or amt == 29.99 or amt == 59.99):
+			elif (amt == 23.99  or amt == 26.99 or amt == 29.99 or amt == 43.00 or amt == 52.99 or amt == 34.35 or amt == 59.99):
 				membership = 'one_year_credit'
-			elif (amt == 17.52 or amt == 16.19 or amt == 17.99 or amt == 21.34):
+			elif (amt == 17.52 or amt == 16.19 or amt == 17.99 or amt == 21.34 or amt == 18.99 or amt == 16.99):
 				membership = 'six_months_credit'
-			elif (amt == 8.99 or amt == 8.09 or amt == 12.46):
+			elif (amt == 8.99 or amt == 8.09 or amt == 12.46 or amt == 11.49 or amt == 9.99):
 				membership = 'three_months_credit'
 			else:
 				membership = transaction_fields['option_selection1']
@@ -2339,7 +2028,7 @@ class PayPal(View):
 			if voucher_created == False:
 				session_token = self.get_session_token()
 				voucher_list = self.get_voucher(session_token, voucher_json)
-				self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code), str(membership), amt)
+				self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code), str(membership), amt, device)
 				self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
 				self.send_email(name, customer_email, voucher_list, discount_code, customer_country)
 				return render(request, page_template, {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
@@ -2686,74 +2375,64 @@ class ResetPassView(View):
 		response = requests.post(LOGIN_URL, headers=headers, json=data)
 		return HttpResponse(json.dumps({'status' : response.status_code}), content_type='application/json', status=response.status_code)
 
-class Test(View):
+class TestAppSpecial(View):
 	def get(self, request):
 		country = _getIP(request)
-		ip_sum = _getIPSum(request)
-		print("ip_sum: ", ip_sum)
 		device = ""
 		try:
 			user_agent = request.META.get('HTTP_USER_AGENT', '').lower()
-			print("user_agent: ", user_agent.lower())
+			if "iphone" in user_agent.lower():
+				device = "iPhone"
+			else:
+				device = "!iPhone"
 		except:
 			print("error geting user agent")
 		if (country == 'VN') or request.LANGUAGE_CODE == 'vi':
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
-			paypal_code = "VF6DFYDBH2M8Q"
 		elif(country == 'JP') or request.LANGUAGE_CODE == 'ja':
 			page_template = 'promo_campaigns/special_jp_template.html'
-			if "iphone" in user_agent.lower():
-				device = "iPhone"
-				paypal_code = "8RMNU457L6Q8G"
-				if(ip_sum % 2 == 0):
-					return redirect('appspecialnpl')
-				else:
-					return redirect('appspecialnph')
-			else:
-				paypal_code = "VSM8WTHTL2UV2"
-				device = "!iPhone"
 		else:
-			if(country=='US'):
-				paypal_code = "THVGEBS48992E"
-			else:
-				paypal_code = "PUCPFPHZ3PNSN"
 			page_template = 'promo_campaigns/new_holiday_template.html'
 
 		return render(request, page_template, {
-		'deal_name': "App Special",
-		'discount_code': "test",
-		'paypal_code': paypal_code,
+		'deal_name': "Test App Special",
+		'discount_code': "Test APPSPECIAL",
+		'paypal_code': "EVGR8AZ6ELX2U",
 		'special_bogo_display': 'none !important;',
 		'facebook_ids': _facebookIds(),
 		'country': country,
 		'device': device
 		})
-	# def get(self, request):
-		# # token = Payment.get_oauth_token()
-		# DIRNAME = os.path.dirname(__file__)
-		# scope = ['https://spreadsheets.google.com/feeds','https://www.googleapis.com/auth/drive']
-		# creds = ServiceAccountCredentials.from_json_keyfile_name(os.path.join(DIRNAME, 'client_secret.json'), scope)
-		# client = gspread.authorize(creds)
-		# # rev_tracking_sheet = client.open_by_key('1j0hSvPRHqLvdb76iyFigcCEMQGHyS_tK4GsCRoAN0Gw').get_worksheet(0)
-		# sheet = client.open_by_key('1QRZq3dJ8BxVrBMOJxVC9wLLAswGMXRite2BOug6dHyo').sheet1
+
+class Test(View):
+	def get(self, request):
+		# token = Payment.get_oauth_token()
+		DIRNAME = os.path.dirname(__file__)
+		scope = ['https://spreadsheets.google.com/feeds','https://www.googleapis.com/auth/drive']
+		creds = ServiceAccountCredentials.from_json_keyfile_name(os.path.join(DIRNAME, 'client_secret.json'), scope)
+		client = gspread.authorize(creds)
+		# rev_tracking_sheet = client.open_by_key('1j0hSvPRHqLvdb76iyFigcCEMQGHyS_tK4GsCRoAN0Gw').get_worksheet(0)
+		sheet = client.open_by_key('1bVuL0Mpa-VTZ-o7RoXkBcxnQSshHHpDnwJHu3kcqRaQ').sheet1
 		# month = sheet.cell(2, 6, value_render_option='FORMULA').value
-		# # for voucher in voucher_list:
-		# now = datetime.datetime.now()
-		# formatted_date = now.strftime("%Y-%m-%d %H:%M")
-		# row = ["testcodelifetime", "INFAYNITEST", "vienisdope", formatted_date, "79.99", month]
-		# sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
-		# # month = rev_tracking_sheet.cell(2, 5, value_render_option='FORMULA').value
-		# # gross_revenue = rev_tracking_sheet.cell(2, 9, value_render_option='FORMULA').value
-		# # row_2019 = ["lifetime_membership", "test_voucher_code_2", "vien@elsanow.io", formatted_date, month, "20%", "IELTS9", "79.99", gross_revenue]
-		# # rev_tracking_sheet.insert_row(row_2019, index=2, value_input_option="USER_ENTERED")
-		# # print("token: ", token)
-		# return HttpResponse("Vien is awesome")
+		# for voucher in voucher_list:
+		now = datetime.datetime.now()
+		formatted_date = now.strftime("%Y-%m-%d")
+		month = now.strftime("%m")
+		# row = [membership, code, formatted_date, price, discount, month]
+		row = ["testcodelifetime", "INFAYNITEST", formatted_date, "79.99", "20%", month, "PayPal"]
+		sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+		# month = rev_tracking_sheet.cell(2, 5, value_render_option='FORMULA').value
+		# gross_revenue = rev_tracking_sheet.cell(2, 9, value_render_option='FORMULA').value
+		# row_2019 = ["lifetime_membership", "test_voucher_code_2", "vien@elsanow.io", formatted_date, month, "20%", "IELTS9", "79.99", gross_revenue]
+		# rev_tracking_sheet.insert_row(row_2019, index=2, value_input_option="USER_ENTERED")
+		# print("token: ", token)
+		return HttpResponse("Vien is awesome")
 		# country = _getIP(request)
 		# if(country == 'VN'):
 		# 	page_template = 'promo_campaigns/new_holiday_vn_template.html'
 		# 	paypal_code = "V47VX83XVKDWN"
-			# elif(country == 'JP'):
-			# 	page_template = 'promo_campaigns/new_holiday_template.html'
+		# 	elif(country == 'JP'):
+		# 		page_template = 'promo_campaigns/new_holiday_template.html'
 		# else:
 		# 	page_template = 'promo_campaigns/new_holiday_template.html'
 		# return render(request, page_template, {
@@ -2780,9 +2459,9 @@ class Test(View):
 		# row = ["lifetime_memerbship", "testingcode", "vien@elsanow.io", "11/05/2018", "", month, "PayPal", "80%", "", "influencer", "internal campaign", 59.99]
 		# rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 		# # print("tracked", rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED"))
-
+		#
 		# # print("sheet cell 2", rev_tracking_sheet.row(1))
-
+		#
 		# return render(request, 'promo_campaigns/special_jp_template.html')
 
 	def post_to_gsheet(self):
@@ -2909,6 +2588,11 @@ class Products(View):
 		_set_vi_language(request)
 		return render(request, 'pages/v2/product.html')
 
+class InviteFriend(View):
+	def get(self, request):
+		_set_vi_language(request)
+		return render(request, 'pages/invite-friend.html')
+
 class RefundGuide(MarkdownView):
 	markdown = markdown_template("refund.md")
 
@@ -2948,3 +2632,12 @@ class Home(View):
 	def get(self, request):
 		_set_vi_language(request)
 		return render(request, 'pages/v2/index.html')
+
+def get_device(request):
+
+	user_agent = request.META.get('HTTP_USER_AGENT', '').lower()
+	print("user_agent: ", user_agent.lower())
+	if "iphone" in user_agent.lower():
+		return "iPhone"
+	else:
+		return "!iPhone"

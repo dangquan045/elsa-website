@@ -1,0 +1,209 @@
+{% load static %}
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+    <meta name="description"
+          content="ELSA is the world's best way to improve your English speaking skills. Pronounce English like an American through real-world conversations on ELSA.">
+    <meta name="keywords"
+          content="Learn English, improve pronunciation, ELSA speak, mobile, speak English, pronunciation, accent reduction, Elsa">
+    <meta name="author" content="ELSA Corporation">
+    <meta property="og:image" content="assets/img/backgrounds/facebook_banner-01.png">
+    <link href="https://fonts.googleapis.com/css?family=Nunito:300,400,600,700" rel="stylesheet">
+    <meta name="google-site-verification" content="j2PnwBs_EA6cE0-wHWFHQv172AGGFNgE-gA4Z60812U"/>
+    <meta name="google-site-verification" content="CV5TWcJpnpC1jod1KPy0Zcoh-Ew18Btf_vkw7GJrFjM"/>
+    <title>ELSA - Speak English fluently, easily, confidently</title>
+    <!-- Google Tag Manager -->
+    <script>(function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({
+            'gtm.start':
+                new Date().getTime(), event: 'gtm.js'
+        });
+        var f = d.getElementsByTagName(s)[0],
+            j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
+        j.async = true;
+        j.src =
+            'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-5F2V9JL');</script>
+    <!-- End Google Tag Manager -->
+    <!-- build:css ./assets/styles/style.css -->
+
+    <!-- bower:css -->
+    <!-- endbower -->
+
+    <link href="{% static "assets/invite/assets/styles/style.css" %}" rel="stylesheet">
+    <!-- endbuild -->
+    <!-- Google Analytics -->
+    <script>
+        (function (i, s, o, g, r, a, m) {
+            i['GoogleAnalyticsObject'] = r;
+            i[r] = i[r] || function () {
+                (i[r].q = i[r].q || []).push(arguments)
+            }, i[r].l = 1 * new Date();
+            a = s.createElement(o),
+                m = s.getElementsByTagName(o)[0];
+            a.async = 1;
+            a.src = g;
+            m.parentNode.insertBefore(a, m)
+        })(window, document, 'script', '//www.google-analytics.com/analytics.js', 'ga');
+
+        ga('create', 'UA-64202623-2', 'auto');
+        ga('send', 'pageview');
+    </script>
+    <!-- End Google Analytics -->
+
+    <script>
+        /**
+         * Function that tracks a click on an outbound link in Analytics
+         * This function takes a valid URL string as an argument, and uses that URL string
+         * as the event label. Setting the transport method to 'beacon' lets the hit be sent
+         * using 'navigator.sendBeacon' in browser that support it.
+         */
+        var trackOutboundLink = function (url) {
+            ga('send', 'event', 'outbound', 'click', url, {
+                'transport': 'beacon',
+                'hitCallback': function () {
+                    document.location = url;
+                }
+            });
+        }
+    </script>
+
+    <!-- Favicon and touch icons -->
+    <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon.ico" %}">
+    <link rel="apple-touch-icon" sizes="57x57" href="{% static "assets/ico.ico/apple-icon-57x57.png" %}">
+    <link rel="apple-touch-icon" sizes="60x60" href="{% static "assets/ico.ico/apple-icon-60x60.png" %}">
+    <link rel="apple-touch-icon" sizes="72x72" href="{% static "assets/ico.ico/apple-icon-72x72.png" %}">
+    <link rel="apple-touch-icon" sizes="76x76" href="{% static "assets/ico.ico/apple-icon-76x76.png" %}">
+    <link rel="apple-touch-icon" sizes="114x114" href="{% static "assets/ico.ico/apple-icon-114x114.png" %}">
+    <link rel="apple-touch-icon" sizes="120x120" href="{% static "assets/ico.ico/apple-icon-120x120.png" %}">
+    <link rel="apple-touch-icon" sizes="144x144" href="{% static "assets/ico.ico/apple-icon-144x144.png" %}">
+    <link rel="apple-touch-icon" sizes="152x152" href="{% static "assets/ico.ico/apple-icon-152x152.png" %}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{% static "assets/ico.ico/apple-icon-180x180.png" %}">
+    <link rel="icon" type="image/png" sizes="192x192" href="{% static "assets/ico.ico/android-icon-192x192.png" %}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
+    <link rel="icon" type="image/png" sizes="96x96" href="{% static "assets/ico.ico/favicon-96x96.png" %}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{% static "assets/ico.ico/favicon-16x16.png" %}">
+    <link rel="manifest" href="{% static "assets/ico.ico/manifest.json" %}">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="{% static "assets/ico.ico/ms-icon-144x144.png" %}">
+    <meta name="theme-color" content="#ffffff">
+</head>
+
+<body class="elsa-invite">
+<section class="section-planet">
+    <img src="{% static "assets/invite/assets/images/planet/1.svg" %}" class="planet planet-1"/>
+</section>
+<section class="text-center d-flex align-items-center section--header">
+    <div class="elsa-section__logo wow fadeInUp" data-wow-delay="0.125s"
+         style="visibility: visible; animation-delay: 0.125s; animation-name: fadeInUp;">
+        <a class="navbar-brand mr-4" href="/">
+            <img src="{% static "assets/invite/assets/images/logo.svg" %}" alt="">
+        </a>
+    </div>
+</section>
+<section class="section-planet">
+    <img src="{% static "assets/invite/assets/images/planet/2.svg" %}" class="planet planet-2 "/>
+</section>
+<section class="section-planet">
+    <img src="{% static "assets/invite/assets/images/planet/3.svg" %}" class="planet planet-3"/>
+</section>
+<section class="section-planet">
+    <img src="{% static "assets/invite/assets/images/planet/5.svg" %}" class="planet planet-5"/>
+</section>
+
+<section class=" section-welcome text-center d-flex align-items-center">
+    <div class="container ">
+        {% if LANGUAGE_CODE == 'vi' %}
+				<div class="elsa-section__description_vi elsa-section__description wow fadeInUp " data-wow-delay="0.125s">
+			{% else %}
+				<div class="elsa-section__description wow fadeInUp " data-wow-delay="0.125s">
+			{%endif%}
+
+            {% trans "Welcome! Your friend loves practicing English with ELSA. Join them now." %}
+        </div>
+
+    </div>
+</section>
+
+<section class=" section--download text-center d-flex align-items-center">
+    <div class="container ">
+        <div class="elsa-section__description wow fadeInUp " data-wow-delay="0.125s">
+            <ul class="navbar-nav elsa-navbar--app flex-row justify-content-center">
+                <li class="nav-item mr-3 mr-md-2 mr-lg-5">
+                    <a target="_blank" class="nav-link py-2 px-md-0"
+                       href="https://itunes.apple.com/us/app/elsa-speak/id1083804886">
+                        <img src="{% static "assets/invite/assets/images/app-store.svg" %}" alt="" height="44">
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a target="_blank" class="nav-link py-2 px-md-0"
+                       href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa">
+                        <img src="{% static "assets/invite/assets/images/play-store.svg" %}" alt="" height="44">
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="elsa-section--decor elsa-section--countup text-center">
+    <div class="container">
+         {% if LANGUAGE_CODE == 'vi' %}
+				 <div class="elsa-section__title_vi text-white elsa-countup__block wow fadeInUp" data-type="counter-up"
+             data-wow-delay="0.125s">
+			{% else %}
+				 <div class="elsa-section__title text-white elsa-countup__block wow fadeInUp" data-type="counter-up"
+             data-wow-delay="0.125s">
+			{%endif%}
+
+            <div class="row">
+                <div class="col-12 col-sm-6 col-lg-4 elsa-countup__item mb-4 mb-lg-0">
+                    <div class="elsa-countup__value text-warning font-weight-bold mb-1 js-counter-up"
+                         data-value="4462000">0,000,000
+                    </div>
+                    <div class="elsa-countup__label">
+                        {% trans "downloads app" %}
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-4 elsa-countup__item mb-4 mb-lg-0">
+                    <div class="elsa-countup__value text-warning font-weight-bold mb-1 js-counter-up"
+                         data-value="2250000">0,000,000
+                    </div>
+                    <div class="elsa-countup__label">
+                         {% trans "lessons covered" %}
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-4 elsa-countup__item mb-4 mb-lg-0">
+                    <div class="elsa-countup__value text-warning font-weight-bold mb-1"><span class="js-counter-up"
+                                                                                              data-decimals="1"
+                                                                                              data-value="4.5">0.0</span>*
+                    </div>
+                    <div class="elsa-countup__label">
+                        {% trans "ratings from 23k users" %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="section-planet">
+    <img src="{% static "assets/invite/assets/images/planet/6.svg" %}" class="planet planet-6"/>
+</section>
+<section class="section-planet">
+    <img src="{% static "assets/invite/assets/images/planet/4.svg" %}" class="planet planet-4"/>
+</section>
+<script src="{% static "assets/invite/assets/scripts/vendor.js" %}"></script>
+<script src="{% static "assets/invite/assets/scripts/main.js" %}"></script>
+
+</body>
+
+</html>

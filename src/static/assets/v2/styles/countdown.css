@@ -1,0 +1,35 @@
+.time-caption {
+	color: #20af57!important;
+}
+.time-divider {
+	position: absolute;
+	top: 20%;
+	right: 0;
+	font-size: 3rem;
+}
+.time-digit {
+	font-weight: bold;
+	font-size: 4rem !important;
+}
+.time-caption {
+	margin: -5%;
+	font-size: 1.5rem;
+}
+.elsa-sale-badge {
+	width: 100px !important;
+	height: 100px !important;
+}
+.elsa-sale-badge-left {
+	left: 0 !important;
+	transform: translate(-30%, -45%) !important;
+}
+@media (max-width: 450px) {
+	.count-down {
+		width: 100% !important;
+		padding-bottom: 20px;
+	}
+}
+.elsa-sale-badge-left {
+	left: 0 !important;
+	transform: translate(-10%, -45%) !important;
+}

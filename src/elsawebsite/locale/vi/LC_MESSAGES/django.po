@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2019-01-21 04:01+0000\n"
+"POT-Creation-Date: 2019-03-20 09:47+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,177 +18,193 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: elsawebsite/settings.py:188
+#: elsawebsite/settings.py:189
 msgid "English"
 msgstr ""
 
-#: elsawebsite/settings.py:189
+#: elsawebsite/settings.py:190
 msgid "表示言語"
 msgstr ""
 
-#: elsawebsite/settings.py:190
+#: elsawebsite/settings.py:191
 msgid "Tiếng Việt"
 msgstr ""
 
-#: templates/pages/v2/about.html:122 templates/pages/v2/about.html:124
-#: templates/pages/v2/about.html:126 templates/pages/v2/about.html:586
-#: templates/pages/v2/careers.html:123 templates/pages/v2/careers.html:125
-#: templates/pages/v2/careers.html:127 templates/pages/v2/careers.html:1380
-#: templates/pages/v2/contact.html:122 templates/pages/v2/contact.html:124
-#: templates/pages/v2/contact.html:126 templates/pages/v2/contact.html:353
-#: templates/pages/v2/faq.html:122 templates/pages/v2/faq.html:124
-#: templates/pages/v2/faq.html:126 templates/pages/v2/faq.html:835
-#: templates/pages/v2/faq_ja.html:122 templates/pages/v2/faq_ja.html:124
-#: templates/pages/v2/faq_ja.html:126 templates/pages/v2/faq_ja.html:637
-#: templates/pages/v2/faq_vi.html:122 templates/pages/v2/faq_vi.html:124
-#: templates/pages/v2/faq_vi.html:126 templates/pages/v2/faq_vi.html:755
-#: templates/pages/v2/index.html:122 templates/pages/v2/index.html:124
-#: templates/pages/v2/index.html:126 templates/pages/v2/index.html:665
-#: templates/pages/v2/product.html:122 templates/pages/v2/product.html:124
-#: templates/pages/v2/product.html:126 templates/pages/v2/product.html:603
+#: templates/pages/invite-friend.html:124
+msgid "Welcome! Your friend loves practicing English with ELSA. Join them now."
+msgstr "Bạn của bạn rất thích luyện tập tiếng Anh cùng ELSA. Cùng tham gia với họ ngay nào."
+
+#: templates/pages/invite-friend.html:161 templates/pages/v2/index.html:311
+msgid "downloads app"
+msgstr "lượt tải"
+
+#: templates/pages/invite-friend.html:169 templates/pages/v2/index.html:320
+msgid "lessons covered"
+msgstr "bài học"
+
+#: templates/pages/invite-friend.html:178 templates/pages/v2/index.html:330
+msgid "ratings from 23k users"
+msgstr "xếp hạng bởi 23k người dùng"
+
+#: templates/pages/v2/about.html:131 templates/pages/v2/about.html:133
+#: templates/pages/v2/about.html:135 templates/pages/v2/about.html:596
+#: templates/pages/v2/careers.html:132 templates/pages/v2/careers.html:134
+#: templates/pages/v2/careers.html:136 templates/pages/v2/careers.html:1641
+#: templates/pages/v2/contact.html:131 templates/pages/v2/contact.html:133
+#: templates/pages/v2/contact.html:135 templates/pages/v2/contact.html:362
+#: templates/pages/v2/faq.html:131 templates/pages/v2/faq.html:133
+#: templates/pages/v2/faq.html:135 templates/pages/v2/faq.html:830
+#: templates/pages/v2/faq_ja.html:131 templates/pages/v2/faq_ja.html:133
+#: templates/pages/v2/faq_ja.html:135 templates/pages/v2/faq_ja.html:646
+#: templates/pages/v2/faq_vi.html:131 templates/pages/v2/faq_vi.html:133
+#: templates/pages/v2/faq_vi.html:135 templates/pages/v2/faq_vi.html:895
+#: templates/pages/v2/index.html:131 templates/pages/v2/index.html:133
+#: templates/pages/v2/index.html:135 templates/pages/v2/index.html:674
+#: templates/pages/v2/product.html:131 templates/pages/v2/product.html:133
+#: templates/pages/v2/product.html:135 templates/pages/v2/product.html:611
 msgid "Home"
 msgstr "Trang chủ"
 
-#: templates/pages/v2/about.html:132 templates/pages/v2/about.html:134
-#: templates/pages/v2/about.html:136 templates/pages/v2/about.html:589
-#: templates/pages/v2/careers.html:133 templates/pages/v2/careers.html:135
-#: templates/pages/v2/careers.html:137 templates/pages/v2/careers.html:1383
-#: templates/pages/v2/contact.html:132 templates/pages/v2/contact.html:134
-#: templates/pages/v2/contact.html:136 templates/pages/v2/contact.html:356
-#: templates/pages/v2/faq.html:132 templates/pages/v2/faq.html:134
-#: templates/pages/v2/faq.html:136 templates/pages/v2/faq.html:838
-#: templates/pages/v2/faq_ja.html:132 templates/pages/v2/faq_ja.html:134
-#: templates/pages/v2/faq_ja.html:136 templates/pages/v2/faq_ja.html:640
-#: templates/pages/v2/faq_vi.html:132 templates/pages/v2/faq_vi.html:134
-#: templates/pages/v2/faq_vi.html:136 templates/pages/v2/faq_vi.html:758
-#: templates/pages/v2/index.html:132 templates/pages/v2/index.html:134
-#: templates/pages/v2/index.html:136 templates/pages/v2/index.html:668
-#: templates/pages/v2/product.html:132 templates/pages/v2/product.html:134
-#: templates/pages/v2/product.html:136 templates/pages/v2/product.html:606
+#: templates/pages/v2/about.html:141 templates/pages/v2/about.html:143
+#: templates/pages/v2/about.html:145 templates/pages/v2/about.html:599
+#: templates/pages/v2/careers.html:142 templates/pages/v2/careers.html:144
+#: templates/pages/v2/careers.html:146 templates/pages/v2/careers.html:1644
+#: templates/pages/v2/contact.html:141 templates/pages/v2/contact.html:143
+#: templates/pages/v2/contact.html:145 templates/pages/v2/contact.html:365
+#: templates/pages/v2/faq.html:141 templates/pages/v2/faq.html:143
+#: templates/pages/v2/faq.html:145 templates/pages/v2/faq.html:833
+#: templates/pages/v2/faq_ja.html:141 templates/pages/v2/faq_ja.html:143
+#: templates/pages/v2/faq_ja.html:145 templates/pages/v2/faq_ja.html:649
+#: templates/pages/v2/faq_vi.html:141 templates/pages/v2/faq_vi.html:143
+#: templates/pages/v2/faq_vi.html:145 templates/pages/v2/faq_vi.html:898
+#: templates/pages/v2/index.html:141 templates/pages/v2/index.html:143
+#: templates/pages/v2/index.html:145 templates/pages/v2/index.html:677
+#: templates/pages/v2/product.html:141 templates/pages/v2/product.html:143
+#: templates/pages/v2/product.html:145 templates/pages/v2/product.html:614
 msgid "Product"
 msgstr "Sản phẩm"
 
-#: templates/pages/v2/about.html:142 templates/pages/v2/about.html:144
-#: templates/pages/v2/about.html:146 templates/pages/v2/about.html:591
-#: templates/pages/v2/careers.html:143 templates/pages/v2/careers.html:145
-#: templates/pages/v2/careers.html:147 templates/pages/v2/careers.html:1385
-#: templates/pages/v2/contact.html:142 templates/pages/v2/contact.html:144
-#: templates/pages/v2/contact.html:146 templates/pages/v2/contact.html:358
-#: templates/pages/v2/faq.html:142 templates/pages/v2/faq.html:144
-#: templates/pages/v2/faq.html:146 templates/pages/v2/faq.html:840
-#: templates/pages/v2/faq_ja.html:142 templates/pages/v2/faq_ja.html:144
-#: templates/pages/v2/faq_ja.html:146 templates/pages/v2/faq_ja.html:642
-#: templates/pages/v2/faq_vi.html:142 templates/pages/v2/faq_vi.html:144
-#: templates/pages/v2/faq_vi.html:146 templates/pages/v2/faq_vi.html:760
-#: templates/pages/v2/index.html:142 templates/pages/v2/index.html:144
-#: templates/pages/v2/index.html:146 templates/pages/v2/index.html:670
-#: templates/pages/v2/product.html:142 templates/pages/v2/product.html:144
-#: templates/pages/v2/product.html:146 templates/pages/v2/product.html:608
+#: templates/pages/v2/about.html:151 templates/pages/v2/about.html:153
+#: templates/pages/v2/about.html:155 templates/pages/v2/about.html:601
+#: templates/pages/v2/careers.html:152 templates/pages/v2/careers.html:154
+#: templates/pages/v2/careers.html:156 templates/pages/v2/careers.html:1646
+#: templates/pages/v2/contact.html:151 templates/pages/v2/contact.html:153
+#: templates/pages/v2/contact.html:155 templates/pages/v2/contact.html:367
+#: templates/pages/v2/faq.html:151 templates/pages/v2/faq.html:153
+#: templates/pages/v2/faq.html:155 templates/pages/v2/faq.html:835
+#: templates/pages/v2/faq_ja.html:151 templates/pages/v2/faq_ja.html:153
+#: templates/pages/v2/faq_ja.html:155 templates/pages/v2/faq_ja.html:651
+#: templates/pages/v2/faq_vi.html:151 templates/pages/v2/faq_vi.html:153
+#: templates/pages/v2/faq_vi.html:155 templates/pages/v2/faq_vi.html:900
+#: templates/pages/v2/index.html:151 templates/pages/v2/index.html:153
+#: templates/pages/v2/index.html:155 templates/pages/v2/index.html:679
+#: templates/pages/v2/product.html:151 templates/pages/v2/product.html:153
+#: templates/pages/v2/product.html:155 templates/pages/v2/product.html:616
 msgid "FAQs"
 msgstr "Câu hỏi thường gặp"
 
-#: templates/pages/v2/about.html:154 templates/pages/v2/about.html:605
-#: templates/pages/v2/careers.html:155 templates/pages/v2/careers.html:1399
-#: templates/pages/v2/contact.html:154 templates/pages/v2/contact.html:372
-#: templates/pages/v2/faq.html:154 templates/pages/v2/faq.html:854
-#: templates/pages/v2/faq_ja.html:154 templates/pages/v2/faq_ja.html:656
-#: templates/pages/v2/faq_vi.html:154 templates/pages/v2/faq_vi.html:774
-#: templates/pages/v2/index.html:154 templates/pages/v2/index.html:684
-#: templates/pages/v2/product.html:154 templates/pages/v2/product.html:622
+#: templates/pages/v2/about.html:163 templates/pages/v2/about.html:620
+#: templates/pages/v2/careers.html:164 templates/pages/v2/careers.html:1665
+#: templates/pages/v2/contact.html:163 templates/pages/v2/contact.html:386
+#: templates/pages/v2/faq.html:163 templates/pages/v2/faq.html:854
+#: templates/pages/v2/faq_ja.html:163 templates/pages/v2/faq_ja.html:670
+#: templates/pages/v2/faq_vi.html:163 templates/pages/v2/faq_vi.html:919
+#: templates/pages/v2/index.html:163 templates/pages/v2/index.html:698
+#: templates/pages/v2/product.html:163 templates/pages/v2/product.html:635
 msgid "Company"
 msgstr "Công ty"
 
-#: templates/pages/v2/about.html:160 templates/pages/v2/about.html:173
-#: templates/pages/v2/about.html:186 templates/pages/v2/careers.html:161
-#: templates/pages/v2/careers.html:174 templates/pages/v2/careers.html:187
-#: templates/pages/v2/contact.html:160 templates/pages/v2/contact.html:173
-#: templates/pages/v2/contact.html:186 templates/pages/v2/faq.html:160
-#: templates/pages/v2/faq.html:173 templates/pages/v2/faq.html:186
-#: templates/pages/v2/faq_ja.html:160 templates/pages/v2/faq_ja.html:173
-#: templates/pages/v2/faq_ja.html:186 templates/pages/v2/faq_vi.html:160
-#: templates/pages/v2/faq_vi.html:173 templates/pages/v2/faq_vi.html:186
-#: templates/pages/v2/index.html:160 templates/pages/v2/index.html:173
-#: templates/pages/v2/index.html:186 templates/pages/v2/product.html:160
-#: templates/pages/v2/product.html:173 templates/pages/v2/product.html:186
+#: templates/pages/v2/about.html:169 templates/pages/v2/about.html:182
+#: templates/pages/v2/about.html:195 templates/pages/v2/careers.html:170
+#: templates/pages/v2/careers.html:183 templates/pages/v2/careers.html:196
+#: templates/pages/v2/contact.html:169 templates/pages/v2/contact.html:182
+#: templates/pages/v2/contact.html:195 templates/pages/v2/faq.html:169
+#: templates/pages/v2/faq.html:182 templates/pages/v2/faq.html:195
+#: templates/pages/v2/faq_ja.html:169 templates/pages/v2/faq_ja.html:182
+#: templates/pages/v2/faq_ja.html:195 templates/pages/v2/faq_vi.html:169
+#: templates/pages/v2/faq_vi.html:182 templates/pages/v2/faq_vi.html:195
+#: templates/pages/v2/index.html:169 templates/pages/v2/index.html:182
+#: templates/pages/v2/index.html:195 templates/pages/v2/product.html:169
+#: templates/pages/v2/product.html:182 templates/pages/v2/product.html:195
 msgid "About us"
 msgstr "Về chúng tôi"
 
-#: templates/pages/v2/about.html:164 templates/pages/v2/about.html:177
-#: templates/pages/v2/about.html:190 templates/pages/v2/careers.html:165
-#: templates/pages/v2/careers.html:178 templates/pages/v2/careers.html:191
-#: templates/pages/v2/contact.html:164 templates/pages/v2/contact.html:177
-#: templates/pages/v2/contact.html:190 templates/pages/v2/faq.html:164
-#: templates/pages/v2/faq.html:177 templates/pages/v2/faq.html:190
-#: templates/pages/v2/faq_ja.html:164 templates/pages/v2/faq_ja.html:177
-#: templates/pages/v2/faq_ja.html:190 templates/pages/v2/faq_vi.html:164
-#: templates/pages/v2/faq_vi.html:177 templates/pages/v2/faq_vi.html:190
-#: templates/pages/v2/index.html:164 templates/pages/v2/index.html:177
-#: templates/pages/v2/index.html:190 templates/pages/v2/product.html:164
-#: templates/pages/v2/product.html:177 templates/pages/v2/product.html:190
+#: templates/pages/v2/about.html:173 templates/pages/v2/about.html:186
+#: templates/pages/v2/about.html:199 templates/pages/v2/careers.html:174
+#: templates/pages/v2/careers.html:187 templates/pages/v2/careers.html:200
+#: templates/pages/v2/contact.html:173 templates/pages/v2/contact.html:186
+#: templates/pages/v2/contact.html:199 templates/pages/v2/faq.html:173
+#: templates/pages/v2/faq.html:186 templates/pages/v2/faq.html:199
+#: templates/pages/v2/faq_ja.html:173 templates/pages/v2/faq_ja.html:186
+#: templates/pages/v2/faq_ja.html:199 templates/pages/v2/faq_vi.html:173
+#: templates/pages/v2/faq_vi.html:186 templates/pages/v2/faq_vi.html:199
+#: templates/pages/v2/index.html:173 templates/pages/v2/index.html:186
+#: templates/pages/v2/index.html:199 templates/pages/v2/product.html:173
+#: templates/pages/v2/product.html:186 templates/pages/v2/product.html:199
 msgid "Contact"
 msgstr "Liên hệ"
 
-#: templates/pages/v2/about.html:168 templates/pages/v2/about.html:181
-#: templates/pages/v2/about.html:194 templates/pages/v2/about.html:606
-#: templates/pages/v2/careers.html:169 templates/pages/v2/careers.html:182
-#: templates/pages/v2/careers.html:195 templates/pages/v2/careers.html:1400
-#: templates/pages/v2/contact.html:168 templates/pages/v2/contact.html:181
-#: templates/pages/v2/contact.html:194 templates/pages/v2/contact.html:373
-#: templates/pages/v2/faq.html:168 templates/pages/v2/faq.html:181
-#: templates/pages/v2/faq.html:194 templates/pages/v2/faq.html:855
-#: templates/pages/v2/faq_ja.html:168 templates/pages/v2/faq_ja.html:181
-#: templates/pages/v2/faq_ja.html:194 templates/pages/v2/faq_ja.html:657
-#: templates/pages/v2/faq_vi.html:168 templates/pages/v2/faq_vi.html:181
-#: templates/pages/v2/faq_vi.html:194 templates/pages/v2/faq_vi.html:775
-#: templates/pages/v2/index.html:168 templates/pages/v2/index.html:181
-#: templates/pages/v2/index.html:194 templates/pages/v2/index.html:685
-#: templates/pages/v2/product.html:168 templates/pages/v2/product.html:181
-#: templates/pages/v2/product.html:194 templates/pages/v2/product.html:623
+#: templates/pages/v2/about.html:177 templates/pages/v2/about.html:190
+#: templates/pages/v2/about.html:203 templates/pages/v2/about.html:621
+#: templates/pages/v2/careers.html:178 templates/pages/v2/careers.html:191
+#: templates/pages/v2/careers.html:204 templates/pages/v2/careers.html:1666
+#: templates/pages/v2/contact.html:177 templates/pages/v2/contact.html:190
+#: templates/pages/v2/contact.html:203 templates/pages/v2/contact.html:387
+#: templates/pages/v2/faq.html:177 templates/pages/v2/faq.html:190
+#: templates/pages/v2/faq.html:203 templates/pages/v2/faq.html:855
+#: templates/pages/v2/faq_ja.html:177 templates/pages/v2/faq_ja.html:190
+#: templates/pages/v2/faq_ja.html:203 templates/pages/v2/faq_ja.html:671
+#: templates/pages/v2/faq_vi.html:177 templates/pages/v2/faq_vi.html:190
+#: templates/pages/v2/faq_vi.html:203 templates/pages/v2/faq_vi.html:920
+#: templates/pages/v2/index.html:177 templates/pages/v2/index.html:190
+#: templates/pages/v2/index.html:203 templates/pages/v2/index.html:699
+#: templates/pages/v2/product.html:177 templates/pages/v2/product.html:190
+#: templates/pages/v2/product.html:203 templates/pages/v2/product.html:636
 msgid "Careers"
 msgstr "Tuyển dụng"
 
-#: templates/pages/v2/about.html:203 templates/pages/v2/about.html:608
-#: templates/pages/v2/careers.html:204 templates/pages/v2/careers.html:1402
-#: templates/pages/v2/contact.html:203 templates/pages/v2/contact.html:375
-#: templates/pages/v2/faq.html:203 templates/pages/v2/faq.html:857
-#: templates/pages/v2/faq_ja.html:203 templates/pages/v2/faq_ja.html:659
-#: templates/pages/v2/faq_vi.html:203 templates/pages/v2/faq_vi.html:777
-#: templates/pages/v2/index.html:203 templates/pages/v2/index.html:687
-#: templates/pages/v2/product.html:203 templates/pages/v2/product.html:625
+#: templates/pages/v2/about.html:212 templates/pages/v2/about.html:623
+#: templates/pages/v2/careers.html:213 templates/pages/v2/careers.html:1668
+#: templates/pages/v2/contact.html:212 templates/pages/v2/contact.html:389
+#: templates/pages/v2/faq.html:212 templates/pages/v2/faq.html:857
+#: templates/pages/v2/faq_ja.html:212 templates/pages/v2/faq_ja.html:673
+#: templates/pages/v2/faq_vi.html:212 templates/pages/v2/faq_vi.html:922
+#: templates/pages/v2/index.html:212 templates/pages/v2/index.html:701
+#: templates/pages/v2/product.html:212 templates/pages/v2/product.html:638
 msgid "Blogs"
 msgstr ""
 
-#: templates/pages/v2/about.html:206 templates/pages/v2/about.html:208
-#: templates/pages/v2/about.html:210 templates/pages/v2/about.html:590
-#: templates/pages/v2/careers.html:207 templates/pages/v2/careers.html:209
-#: templates/pages/v2/careers.html:211 templates/pages/v2/careers.html:1384
-#: templates/pages/v2/contact.html:207 templates/pages/v2/contact.html:209
-#: templates/pages/v2/contact.html:211 templates/pages/v2/contact.html:357
-#: templates/pages/v2/faq.html:206 templates/pages/v2/faq.html:208
-#: templates/pages/v2/faq.html:210 templates/pages/v2/faq.html:839
-#: templates/pages/v2/faq_ja.html:207 templates/pages/v2/faq_ja.html:209
-#: templates/pages/v2/faq_ja.html:211 templates/pages/v2/faq_ja.html:641
-#: templates/pages/v2/faq_vi.html:206 templates/pages/v2/faq_vi.html:208
-#: templates/pages/v2/faq_vi.html:210 templates/pages/v2/faq_vi.html:759
-#: templates/pages/v2/index.html:206 templates/pages/v2/index.html:208
-#: templates/pages/v2/index.html:210 templates/pages/v2/index.html:669
-#: templates/pages/v2/product.html:206 templates/pages/v2/product.html:208
-#: templates/pages/v2/product.html:210 templates/pages/v2/product.html:607
+#: templates/pages/v2/about.html:215 templates/pages/v2/about.html:217
+#: templates/pages/v2/about.html:219 templates/pages/v2/about.html:600
+#: templates/pages/v2/careers.html:216 templates/pages/v2/careers.html:218
+#: templates/pages/v2/careers.html:220 templates/pages/v2/careers.html:1645
+#: templates/pages/v2/contact.html:216 templates/pages/v2/contact.html:218
+#: templates/pages/v2/contact.html:220 templates/pages/v2/contact.html:366
+#: templates/pages/v2/faq.html:215 templates/pages/v2/faq.html:217
+#: templates/pages/v2/faq.html:219 templates/pages/v2/faq.html:834
+#: templates/pages/v2/faq_ja.html:216 templates/pages/v2/faq_ja.html:218
+#: templates/pages/v2/faq_ja.html:220 templates/pages/v2/faq_ja.html:650
+#: templates/pages/v2/faq_vi.html:215 templates/pages/v2/faq_vi.html:217
+#: templates/pages/v2/faq_vi.html:219 templates/pages/v2/faq_vi.html:899
+#: templates/pages/v2/index.html:215 templates/pages/v2/index.html:217
+#: templates/pages/v2/index.html:219 templates/pages/v2/index.html:678
+#: templates/pages/v2/product.html:215 templates/pages/v2/product.html:217
+#: templates/pages/v2/product.html:219 templates/pages/v2/product.html:615
 msgid "Pro Memberships"
 msgstr "Gói ELSA PRO"
 
-#: templates/pages/v2/about.html:226 templates/pages/v2/careers.html:227
-#: templates/pages/v2/contact.html:227 templates/pages/v2/faq.html:226
-#: templates/pages/v2/faq_ja.html:227 templates/pages/v2/faq_vi.html:226
-#: templates/pages/v2/index.html:227 templates/pages/v2/product.html:226
+#: templates/pages/v2/about.html:235 templates/pages/v2/careers.html:236
+#: templates/pages/v2/contact.html:236 templates/pages/v2/faq.html:235
+#: templates/pages/v2/faq_ja.html:236 templates/pages/v2/faq_vi.html:235
+#: templates/pages/v2/index.html:236 templates/pages/v2/product.html:235
 msgid "Languages:"
 msgstr "Ngôn ngữ"
 
-#: templates/pages/v2/about.html:274
+#: templates/pages/v2/about.html:283
 msgid "Who we are"
 msgstr "Về chúng tôi"
 
-#: templates/pages/v2/about.html:276 templates/pages/v2/careers.html:276
+#: templates/pages/v2/about.html:285 templates/pages/v2/careers.html:285
 msgid ""
 "ELSA Corp. is a rising star startup founded in San Francisco with "
 "engineering office in Lisbon. Our vision is to enable everyone to speak "
@@ -200,11 +216,11 @@ msgstr ""
 "chúng tôi là giúp mọi người sử dụng ngoại ngữ với đủ sự tự tin, từ đó có "
 "được cuộc sống tốt đẹp hơn và nắm bắt nhiều cơ hội nghề nghiệp"
 
-#: templates/pages/v2/about.html:288
+#: templates/pages/v2/about.html:297
 msgid "Meet Our Team"
 msgstr "Đội ngũ của ELSA"
 
-#: templates/pages/v2/about.html:299
+#: templates/pages/v2/about.html:308
 msgid ""
 "MBA & M.Ed @ Stanford<br/> Co-founded an app outsourcing agency 8yrs "
 "experience in international ops Engagement Manager, Booz & Co"
@@ -212,7 +228,7 @@ msgstr ""
 "MBA & M.Ed tại Stanford<br/> Đồng sáng lập công ty sản xuất phần mềm thuê "
 "ngoài 8 năm kinh nghiệm trong tổ chức quốc tế Quản lý Giao Thiệp, Booz & Co"
 
-#: templates/pages/v2/about.html:313
+#: templates/pages/v2/about.html:322
 msgid ""
 "PhD in Speech Processing, 15yrs experience/100+ papers.<br/> Previously a "
 "senior Speech Scientist at Telefonica research"
@@ -220,7 +236,7 @@ msgstr ""
 "Tiến sĩ  Speech Processing, 15 năm kinh nghiệm/100+ luận án<br/> Từng là "
 "Senior Speech Scientist tại Telefonica research"
 
-#: templates/pages/v2/about.html:327
+#: templates/pages/v2/about.html:336
 msgid ""
 "MS Electrical Engineering @ Stanford.<br/> 30+ engineering publications. "
 "Former Google PM. YCombinator alum. Blogs about international cultures and "
@@ -230,7 +246,7 @@ msgstr ""
 "publications. Từng là Google PM. <br/>YCombinator alum. Blogs về văn hóa "
 "quốc tế và startups."
 
-#: templates/pages/v2/about.html:340
+#: templates/pages/v2/about.html:349
 msgid ""
 "PhD in Audio Processing<br/> Passionate about humane applications of machine "
 "learning. Book worm and devoted yoga practitioner"
@@ -238,7 +254,7 @@ msgstr ""
 "Tiến sĩ PhD in Audio Processing<br/> Đam mê việc ứng dụng con người vào "
 "machine learning <br/>Thích đọc sách và tập yoga"
 
-#: templates/pages/v2/about.html:354
+#: templates/pages/v2/about.html:363
 msgid ""
 "PhD in Speech Processing / University of Coimbra. Interested in language "
 "learning and proficiency assessment. Has a mean slice serve, less mean at "
@@ -248,7 +264,7 @@ msgstr ""
 "học ngôn ngữ và kiểm tra chỉ số thành thạo. Khá xấu tính …, đỡ xấu tính khi "
 "chơi board games"
 
-#: templates/pages/v2/about.html:366
+#: templates/pages/v2/about.html:375
 msgid ""
 "Applied Statistics / University of Lisbon<br/> Co-Created the Frappe "
 "Recommendation engine used by Mozilla<br/> Can hold his breath for almost 2 "
@@ -258,7 +274,7 @@ msgstr ""
 "Frappe Recommendation được dùng bởi Mozilla<br/> Khả năng nhịn thở trong 2 "
 "phút"
 
-#: templates/pages/v2/about.html:378
+#: templates/pages/v2/about.html:387
 msgid ""
 "MSc in Software Engineering from the Technical University of Vienna.<br/> "
 "15yrs of experience in IT.<br/> Published a book on Python in 2002."
@@ -266,7 +282,7 @@ msgstr ""
 "Thạc sĩ Kỹ sư phần mềm của Đại học Kỹ thuật Vienna.<br/> 15 năm kinh nghiệm "
 "trong lĩnh vực CNTT. Xuất bản một cuốn sách về Python năm 2002"
 
-#: templates/pages/v2/about.html:391
+#: templates/pages/v2/about.html:400
 msgid ""
 "BE Information Technology at Cochin University. 7+yrs experience in "
 "developing android apps. Love helping people | executive member of a charity "
@@ -275,7 +291,7 @@ msgstr ""
 "BE Information Technology tại Cochin University 7 năm kinh nghiệm phát triển "
 "phần mềm Android Thích giúp đỡ người khác, là thành viên của tổ chức từ thiện"
 
-#: templates/pages/v2/about.html:403
+#: templates/pages/v2/about.html:412
 msgid ""
 "MSc Comp Sci @ Birkbeck, University of London. Software developer passionate "
 "about AI. Professional expat. Lived in 6 cities, 4 countries in 7 years"
@@ -283,13 +299,13 @@ msgstr ""
 "MSc Comp Sci tại Birkbeck, University of London Nhà phát triển phần mềm "
 "chuyên về AI Từng sống ở 6 thành phố, 4 quốc gia trong vòng 7 năm"
 
-#: templates/pages/v2/about.html:417
+#: templates/pages/v2/about.html:426
 msgid ""
 "BE Computer Science @ Cochin University<br/> Passionate Android Developer "
 "with 5+yrs experience . Music Lover | Technology explorer"
 msgstr ""
 
-#: templates/pages/v2/about.html:429
+#: templates/pages/v2/about.html:438
 msgid ""
 "World-leading speech recognition expert<br/> PhD Speech Recognition "
 "(Cambridge)<br/> Prof @ Johns Hopkins University<br/> Creator of KALDI"
@@ -298,7 +314,7 @@ msgstr ""
 "Recognition (Cambridge)<br/> Giáo sư tại Johns Hopkins University<br/> Sáng "
 "tạo ra KALDI"
 
-#: templates/pages/v2/about.html:443
+#: templates/pages/v2/about.html:452
 msgid ""
 "World-class accent reduction coach<br/> 35+ yrs training executives and "
 "Hollywood stars. Founder of International Dialects of English Archive"
@@ -307,11 +323,11 @@ msgstr ""
 "day, kể cả cho ngôi sao Hollywood Nhà sáng lập của International Dialects of "
 "English Archive"
 
-#: templates/pages/v2/about.html:456
+#: templates/pages/v2/about.html:465
 msgid "Our Culture"
 msgstr "Văn hoá của chúng tôi"
 
-#: templates/pages/v2/about.html:457
+#: templates/pages/v2/about.html:466
 msgid ""
 "Culture is notoriously difficult to define. But the collection of our "
 "values, people, actions, words, and even code and products add up to "
@@ -323,60 +339,60 @@ msgstr ""
 "tạo nên một tổng thể hài hoà, tốt hơn tất thảy các phần riêng lẻ. Giao điểm "
 "ấy, chảy tràn và tiếp thêm nguồn lực cho mỗi người trong chúng tôi."
 
-#: templates/pages/v2/about.html:578 templates/pages/v2/careers.html:1372
-#: templates/pages/v2/contact.html:345 templates/pages/v2/faq.html:827
-#: templates/pages/v2/faq_ja.html:629 templates/pages/v2/faq_vi.html:747
-#: templates/pages/v2/index.html:657 templates/pages/v2/product.html:595
+#: templates/pages/v2/about.html:588 templates/pages/v2/careers.html:1633
+#: templates/pages/v2/contact.html:354 templates/pages/v2/faq.html:822
+#: templates/pages/v2/faq_ja.html:638 templates/pages/v2/faq_vi.html:887
+#: templates/pages/v2/index.html:666 templates/pages/v2/product.html:603
 msgid "Working Hours (GMT+7): 09:00 AM - 18:00 PM (Monday - Friday)"
 msgstr ""
 
-#: templates/pages/v2/about.html:579 templates/pages/v2/careers.html:1373
-#: templates/pages/v2/contact.html:346 templates/pages/v2/faq.html:828
-#: templates/pages/v2/faq_ja.html:630 templates/pages/v2/faq_vi.html:748
-#: templates/pages/v2/index.html:658 templates/pages/v2/product.html:596
+#: templates/pages/v2/about.html:589 templates/pages/v2/careers.html:1634
+#: templates/pages/v2/contact.html:355 templates/pages/v2/faq.html:823
+#: templates/pages/v2/faq_ja.html:639 templates/pages/v2/faq_vi.html:888
+#: templates/pages/v2/index.html:667 templates/pages/v2/product.html:604
 msgid "Office in Vietnam:"
 msgstr "Tại Việt Nam: <br/>CÔNG TY TNHH ELSA"
 
-#: templates/pages/v2/about.html:580 templates/pages/v2/careers.html:1374
-#: templates/pages/v2/contact.html:347 templates/pages/v2/faq.html:829
-#: templates/pages/v2/faq_ja.html:631 templates/pages/v2/faq_vi.html:749
-#: templates/pages/v2/index.html:659 templates/pages/v2/product.html:597
+#: templates/pages/v2/about.html:590 templates/pages/v2/careers.html:1635
+#: templates/pages/v2/contact.html:356 templates/pages/v2/faq.html:824
+#: templates/pages/v2/faq_ja.html:640 templates/pages/v2/faq_vi.html:889
+#: templates/pages/v2/index.html:668 templates/pages/v2/product.html:605
 msgid "ELSA Co.Ltd, 453/123 Le Van Sy, Ward 12, District 3, HCMC"
 msgstr "453/123 Lê Văn Sỹ, Phường 12, Quận 3, TP.HCM"
 
-#: templates/pages/v2/about.html:598 templates/pages/v2/careers.html:1392
-#: templates/pages/v2/contact.html:365 templates/pages/v2/faq.html:847
-#: templates/pages/v2/faq_ja.html:649 templates/pages/v2/faq_vi.html:767
-#: templates/pages/v2/index.html:677 templates/pages/v2/product.html:615
+#: templates/pages/v2/about.html:608 templates/pages/v2/careers.html:1653
+#: templates/pages/v2/contact.html:374 templates/pages/v2/faq.html:842
+#: templates/pages/v2/faq_ja.html:658 templates/pages/v2/faq_vi.html:907
+#: templates/pages/v2/index.html:686 templates/pages/v2/product.html:623
 msgid "Terms"
 msgstr "Điều khoản"
 
-#: templates/pages/v2/about.html:607 templates/pages/v2/careers.html:1401
-#: templates/pages/v2/contact.html:272 templates/pages/v2/contact.html:374
-#: templates/pages/v2/faq.html:856 templates/pages/v2/faq_ja.html:658
-#: templates/pages/v2/faq_vi.html:776 templates/pages/v2/index.html:686
-#: templates/pages/v2/product.html:624
+#: templates/pages/v2/about.html:622 templates/pages/v2/careers.html:1667
+#: templates/pages/v2/contact.html:281 templates/pages/v2/contact.html:388
+#: templates/pages/v2/faq.html:856 templates/pages/v2/faq_ja.html:672
+#: templates/pages/v2/faq_vi.html:921 templates/pages/v2/index.html:700
+#: templates/pages/v2/product.html:637
 msgid "Contact us"
 msgstr "Liên hệ"
 
-#: templates/pages/v2/about.html:616 templates/pages/v2/careers.html:1410
-#: templates/pages/v2/contact.html:383 templates/pages/v2/faq.html:865
-#: templates/pages/v2/faq_ja.html:667 templates/pages/v2/faq_vi.html:785
-#: templates/pages/v2/index.html:695 templates/pages/v2/product.html:633
+#: templates/pages/v2/about.html:631 templates/pages/v2/careers.html:1676
+#: templates/pages/v2/contact.html:397 templates/pages/v2/faq.html:865
+#: templates/pages/v2/faq_ja.html:681 templates/pages/v2/faq_vi.html:930
+#: templates/pages/v2/index.html:709 templates/pages/v2/product.html:646
 msgid "Privacy"
 msgstr "Bảo mật"
 
-#: templates/pages/v2/about.html:621 templates/pages/v2/careers.html:1415
-#: templates/pages/v2/contact.html:388 templates/pages/v2/faq.html:870
-#: templates/pages/v2/faq_ja.html:672 templates/pages/v2/faq_vi.html:790
-#: templates/pages/v2/index.html:700 templates/pages/v2/product.html:638
+#: templates/pages/v2/about.html:636 templates/pages/v2/careers.html:1681
+#: templates/pages/v2/contact.html:402 templates/pages/v2/faq.html:870
+#: templates/pages/v2/faq_ja.html:686 templates/pages/v2/faq_vi.html:935
+#: templates/pages/v2/index.html:714 templates/pages/v2/product.html:651
 msgid "Newsletter"
 msgstr "Thư điện tử"
 
-#: templates/pages/v2/about.html:623 templates/pages/v2/careers.html:1417
-#: templates/pages/v2/contact.html:390 templates/pages/v2/faq.html:872
-#: templates/pages/v2/faq_ja.html:674 templates/pages/v2/faq_vi.html:792
-#: templates/pages/v2/index.html:702 templates/pages/v2/product.html:640
+#: templates/pages/v2/about.html:638 templates/pages/v2/careers.html:1683
+#: templates/pages/v2/contact.html:404 templates/pages/v2/faq.html:872
+#: templates/pages/v2/faq_ja.html:688 templates/pages/v2/faq_vi.html:937
+#: templates/pages/v2/index.html:716 templates/pages/v2/product.html:653
 msgid ""
 "Please enter your email if want to receive updates on our progress. We won't "
 "spam you, ever."
@@ -384,30 +400,32 @@ msgstr ""
 "Vui lòng nhập email của bạn nếu bạn muốn nhận thông tin cập nhật về lộ trình "
 "của chúng tôi. Chắc chắn bạn sẽ không bị làm phiền, không bao giờ"
 
-#: templates/pages/v2/about.html:627 templates/pages/v2/careers.html:1421
-#: templates/pages/v2/contact.html:394 templates/pages/v2/faq.html:876
-#: templates/pages/v2/faq_ja.html:678 templates/pages/v2/faq_vi.html:796
-#: templates/pages/v2/index.html:706 templates/pages/v2/product.html:644
+#: templates/pages/v2/about.html:642 templates/pages/v2/careers.html:1687
+#: templates/pages/v2/contact.html:408 templates/pages/v2/faq.html:876
+#: templates/pages/v2/faq_ja.html:692 templates/pages/v2/faq_vi.html:941
+#: templates/pages/v2/index.html:720 templates/pages/v2/product.html:657
 msgid "Your Email"
 msgstr ""
 
-#: templates/pages/v2/about.html:635 templates/pages/v2/careers.html:1429
-#: templates/pages/v2/contact.html:402 templates/pages/v2/faq.html:884
-#: templates/pages/v2/faq_ja.html:686 templates/pages/v2/faq_vi.html:804
-#: templates/pages/v2/index.html:714 templates/pages/v2/product.html:652
+#: templates/pages/v2/about.html:650 templates/pages/v2/careers.html:1695
+#: templates/pages/v2/contact.html:416 templates/pages/v2/faq.html:884
+#: templates/pages/v2/faq_ja.html:700 templates/pages/v2/faq_vi.html:949
+#: templates/pages/v2/index.html:728 templates/pages/v2/product.html:665
 msgid "ELSA © 2018 All rights reserved"
-msgstr "© 2018 - Bản quyền thuộc Công Ty TNHH ELSA <br/> Giấy phép ĐKKD số 0313358273, cấp bởi Sở Kế hoạch và Đầu tư TP.HCM <br/>Ngày cấp: 20/07/2015"
+msgstr ""
+"© 2018 - Bản quyền thuộc Công Ty TNHH ELSA <br/> Giấy phép ĐKKD số "
+"0313358273, cấp bởi Sở Kế hoạch và Đầu tư TP.HCM <br/>Ngày cấp: 20/07/2015"
 
-#: templates/pages/v2/careers.html:274
+#: templates/pages/v2/careers.html:283
 msgid "Join the Elsa team"
 msgstr "Gia nhập đội ngũ ELSA"
 
-#: templates/pages/v2/careers.html:291
+#: templates/pages/v2/careers.html:300
 msgid "Open Positions"
 msgstr ""
 
-#: templates/pages/v2/careers.html:293 templates/pages/v2/index.html:276
-#: templates/pages/v2/product.html:273
+#: templates/pages/v2/careers.html:302 templates/pages/v2/index.html:285
+#: templates/pages/v2/product.html:282
 msgid ""
 "Speak English in short fun dialogues. Get instant feedback from proprietary "
 "artificial intelligence technology."
@@ -415,76 +433,66 @@ msgstr ""
 "Nói tiếng Anh thông qua những mẩu hội thoại đơn giản thú vị.Nhận phản hồi "
 "tức thì nhờ công nghệ Trí Tuệ Nhân Tạo độc quyền"
 
-#: templates/pages/v2/careers.html:302
+#: templates/pages/v2/careers.html:311
 msgid "JOB TITLE"
 msgstr ""
 
-#: templates/pages/v2/careers.html:303
+#: templates/pages/v2/careers.html:312
 msgid "DEPARTMENT"
 msgstr ""
 
-#: templates/pages/v2/careers.html:304
+#: templates/pages/v2/careers.html:313
 msgid "LOCATION"
 msgstr ""
 
-#: templates/pages/v2/contact.html:280
+#: templates/pages/v2/contact.html:289
 msgid "Hotline:"
 msgstr ""
 
-#: templates/pages/v2/contact.html:300
+#: templates/pages/v2/contact.html:309
 msgid "Your Full Name"
 msgstr "Họ tên"
 
-#: templates/pages/v2/contact.html:304
+#: templates/pages/v2/contact.html:313
 msgid "Your Phone Number"
 msgstr "Số điện thoại"
 
-#: templates/pages/v2/contact.html:308
+#: templates/pages/v2/contact.html:317
 msgid "Your email"
 msgstr "Email"
 
-#: templates/pages/v2/contact.html:312
+#: templates/pages/v2/contact.html:321
 msgid "Message"
 msgstr "Lời nhắn"
 
-#: templates/pages/v2/contact.html:320
-msgid "I am a teacher or manager of a shool"
+#: templates/pages/v2/contact.html:329
+#, fuzzy
+#| msgid "I am a teacher or manager of a shool"
+msgid "I am a teacher or manager of a school"
 msgstr "Tôi là giáo viên hoặc quản lý trường học"
 
-#: templates/pages/v2/faq.html:271 templates/pages/v2/faq_ja.html:272
+#: templates/pages/v2/faq.html:280 templates/pages/v2/faq_ja.html:281
 msgid "What can we help you with?"
 msgstr ""
 
-#: templates/pages/v2/index.html:272 templates/pages/v2/product.html:270
+#: templates/pages/v2/index.html:281 templates/pages/v2/product.html:279
 msgid "World's Best English<br/>Pronunciation App"
 msgstr "Ứng dụng học phát âm tiếng Anh<br/> tốt nhất thế giới"
 
-#: templates/pages/v2/index.html:282 templates/pages/v2/index.html:328
+#: templates/pages/v2/index.html:291 templates/pages/v2/index.html:337
 msgid "Download app"
 msgstr "Tải ngay"
 
-#: templates/pages/v2/index.html:291
+#: templates/pages/v2/index.html:300
 msgid ""
 "We help people to improve your English pronunciation instantly with ELSA!"
 msgstr "Giúp mọi người cải thiện phát âm tiếng Anh ngay tức thì với ELSA"
 
-#: templates/pages/v2/index.html:302
-msgid "downloads app"
-msgstr "lượt tải"
-
-#: templates/pages/v2/index.html:311
-msgid "lessons covered"
-msgstr "bài học"
-
-#: templates/pages/v2/index.html:321
-msgid "ratings from 23k users"
-msgstr "xếp hạng bởi 23k người dùng"
-
-#: templates/pages/v2/index.html:343 templates/pages/v2/product.html:401
+#: templates/pages/v2/index.html:352 templates/pages/v2/product.html:410
 msgid "Your Personal Virtual<br/> Pronunciation Coach"
 msgstr "Trợ lý cá nhân<br/> dạy phát âm chuyên biệt"
 
-#: templates/pages/v2/index.html:346
+#: templates/pages/v2/index.html:355
 msgid ""
 "Learn to speak English clearly, fluently, and confidently like your own "
 "mother tongue."
@@ -492,11 +500,11 @@ msgstr ""
 "Học cách nói tiếng Anh rõ ràng, mạch lạc và tự tin như chính ngôn ngữ mẹ đẻ "
 "của mình"
 
-#: templates/pages/v2/index.html:357 templates/pages/v2/product.html:416
+#: templates/pages/v2/index.html:366 templates/pages/v2/product.html:425
 msgid "Artificial Intelligence<br/>technology."
 msgstr "Công nghệ <br/>Trí Tuệ Nhân Tạo"
 
-#: templates/pages/v2/index.html:363 templates/pages/v2/product.html:420
+#: templates/pages/v2/index.html:372 templates/pages/v2/product.html:429
 msgid ""
 "State-of-the-art speech recognition technology, ranked among Top 5 Best "
 "Artificial Intelligence Apps."
@@ -504,61 +512,61 @@ msgstr ""
 "Tính năng nhận diện giọng nói bậc nhất, được đánh giá Top 5 Ứng dụng Trí Tuệ "
 "Nhân Tạo trên thế giới"
 
-#: templates/pages/v2/index.html:374 templates/pages/v2/product.html:432
+#: templates/pages/v2/index.html:383 templates/pages/v2/product.html:441
 msgid "Over 3,656,000 users in<br/> 101 countries"
 msgstr "Hơn 3,656,000 người dùng tại<br/> 101 quốc gia"
 
-#: templates/pages/v2/index.html:378 templates/pages/v2/product.html:437
+#: templates/pages/v2/index.html:387 templates/pages/v2/product.html:446
 msgid ""
 "Enabling 1.5 billion global English learners to increase language fluency."
 msgstr ""
 "Giúp 1.5 tỉ người học tiếng Anh toàn cầu sử dụng ngôn ngữ thành thạo hơn"
 
-#: templates/pages/v2/index.html:398
+#: templates/pages/v2/index.html:407
 msgid "pronounce <br/> more clearly"
 msgstr "phát âm <br/> rõ hơn"
 
-#: templates/pages/v2/index.html:407 templates/pages/v2/product.html:298
+#: templates/pages/v2/index.html:416 templates/pages/v2/product.html:307
 msgid "Instant and precise feedbacks on every sound you make"
 msgstr "Phản hồi tức thì và chính xác từng âm tiết"
 
-#: templates/pages/v2/index.html:415 templates/pages/v2/product.html:306
+#: templates/pages/v2/index.html:424 templates/pages/v2/product.html:315
 msgid " Free interactive pronunciation dictionary"
 msgstr "Từ điển phát âm tương tác miễn phí"
 
-#: templates/pages/v2/index.html:430 templates/pages/v2/product.html:321
+#: templates/pages/v2/index.html:439 templates/pages/v2/product.html:330
 msgid "speak <br/> more easily"
 msgstr "nói chuyện <br/> dễ hơn"
 
-#: templates/pages/v2/index.html:439 templates/pages/v2/product.html:330
+#: templates/pages/v2/index.html:448 templates/pages/v2/product.html:339
 msgid "1200+ fun lessons"
 msgstr "1200+ bài học thú vị"
 
-#: templates/pages/v2/index.html:446 templates/pages/v2/product.html:337
+#: templates/pages/v2/index.html:455 templates/pages/v2/product.html:346
 msgid "Learn common idioms in English"
 msgstr "Học thêm nhiều thành ngữ, cách dùng từ phổ biến trong tiếng Anh"
 
-#: templates/pages/v2/index.html:459
+#: templates/pages/v2/index.html:468
 msgid "feel more <br/> confident"
 msgstr "<br/> tự tin hơn"
 
-#: templates/pages/v2/index.html:468 templates/pages/v2/product.html:359
+#: templates/pages/v2/index.html:477 templates/pages/v2/product.html:368
 msgid "See instant improvement with 10 minute practice daily"
 msgstr "Cải thiện rõ rệt chỉ với 10 phút mỗi ngày"
 
-#: templates/pages/v2/index.html:475 templates/pages/v2/product.html:366
+#: templates/pages/v2/index.html:484 templates/pages/v2/product.html:375
 msgid "Gain confidence to grab opportunities in life and career"
 msgstr "Thêm tự tin để nắm bắt mọi cơ hội công việc và cuộc sống"
 
-#: templates/pages/v2/index.html:493
+#: templates/pages/v2/index.html:502
 msgid "New Feature"
 msgstr "Tính năng mới"
 
-#: templates/pages/v2/index.html:496
+#: templates/pages/v2/index.html:505
 msgid "For Schools and Companies"
 msgstr "Dành cho Trường Học và Công Ty"
 
-#: templates/pages/v2/index.html:498
+#: templates/pages/v2/index.html:507
 msgid ""
 "Give your employees or your students the fluency to succeed. ELSA is now "
 "available for your businesses and schools. Your employees or students can "
@@ -571,19 +579,19 @@ msgstr ""
 "có thể theo dõi lộ trình học của từng nhân viên, học sinh thông qua Bảng "
 "Điều Khiển."
 
-#: templates/pages/v2/index.html:503
+#: templates/pages/v2/index.html:512
 msgid "Contact Us"
 msgstr "Liên hệ ngay"
 
-#: templates/pages/v2/index.html:519 templates/pages/v2/product.html:511
+#: templates/pages/v2/index.html:528 templates/pages/v2/product.html:520
 msgid "What our users are saying"
 msgstr "Người dùng nói gì về ELSA?"
 
-#: templates/pages/v2/index.html:532 templates/pages/v2/product.html:524
+#: templates/pages/v2/index.html:541 templates/pages/v2/product.html:533
 msgid "Amazing technology"
 msgstr "Công nghệ tuyệt vời"
 
-#: templates/pages/v2/index.html:534 templates/pages/v2/product.html:526
+#: templates/pages/v2/index.html:543 templates/pages/v2/product.html:535
 msgid ""
 "Amazing technology recognizes your voice and compares that with the correct "
 "way to pronounce anything. This promises to revolutionize the way languages "
@@ -592,19 +600,19 @@ msgstr ""
 "Công nghệ nhận diện giọng nói người dùng và so sánh trực tiếp với giọng bản "
 "xứ. Đây sẽ là một bước tiến lớn so với cách học tiếng Anh truyền thống"
 
-#: templates/pages/v2/index.html:538 templates/pages/v2/product.html:530
+#: templates/pages/v2/index.html:547 templates/pages/v2/product.html:539
 msgid "Vinh Pham"
 msgstr ""
 
-#: templates/pages/v2/index.html:539 templates/pages/v2/product.html:531
+#: templates/pages/v2/index.html:548 templates/pages/v2/product.html:540
 msgid "Google Play Store"
 msgstr ""
 
-#: templates/pages/v2/index.html:550 templates/pages/v2/product.html:542
+#: templates/pages/v2/index.html:559 templates/pages/v2/product.html:551
 msgid "Lovely, trendy and perfect partner."
 msgstr "Bạn đồng hành dễ thương, thời thượng và hoàn hảo"
 
-#: templates/pages/v2/index.html:554 templates/pages/v2/product.html:546
+#: templates/pages/v2/index.html:563 templates/pages/v2/product.html:555
 msgid ""
 "This is the first time I use a mobile app that could help me practice "
 "English easily and effectively. Thank you, Elsa!"
@@ -612,19 +620,19 @@ msgstr ""
 "Đây là lần đầu tiên tôi tin rằng một ứng dụng có thể giúp tôi cải thiện "
 "tiếng Anh một cách dễ dàng và hiệu quả như vậy. Cám ơn ELSA"
 
-#: templates/pages/v2/index.html:557 templates/pages/v2/product.html:549
+#: templates/pages/v2/index.html:566 templates/pages/v2/product.html:558
 msgid "Bao Thinh"
 msgstr ""
 
-#: templates/pages/v2/index.html:558 templates/pages/v2/product.html:550
+#: templates/pages/v2/index.html:567 templates/pages/v2/product.html:559
 msgid "Digital Media Specialist"
 msgstr ""
 
-#: templates/pages/v2/index.html:566 templates/pages/v2/product.html:558
+#: templates/pages/v2/index.html:575 templates/pages/v2/product.html:567
 msgid "I love it!"
 msgstr ""
 
-#: templates/pages/v2/index.html:568 templates/pages/v2/product.html:560
+#: templates/pages/v2/index.html:577 templates/pages/v2/product.html:569
 msgid ""
 "Elsa is truly a great app. My speaking skill improve day by day after "
 "practicing with Elsa!"
@@ -632,35 +640,35 @@ msgstr ""
 "Nó thật sự rất tốt. Khả năng nói tiếng Anh của tôi dần được hoàn thiện mỗi "
 "ngày khi dùng ELSA"
 
-#: templates/pages/v2/index.html:571 templates/pages/v2/product.html:563
+#: templates/pages/v2/index.html:580 templates/pages/v2/product.html:572
 msgid "Mai Nguyen"
 msgstr ""
 
-#: templates/pages/v2/index.html:572 templates/pages/v2/product.html:564
+#: templates/pages/v2/index.html:581 templates/pages/v2/product.html:573
 msgid "Brand Manager, P&G"
 msgstr ""
 
-#: templates/pages/v2/product.html:289
+#: templates/pages/v2/product.html:298
 #, fuzzy
 #| msgid "pronounce <br/> more clearly"
 msgid "pronounced <br/> more clearly"
 msgstr "phát âm <br/> rõ hơn"
 
-#: templates/pages/v2/product.html:350
+#: templates/pages/v2/product.html:359
 #, fuzzy
 #| msgid "feel more <br/> confident"
 msgid "more <br/> confident"
 msgstr "<br/> tự tin hơn"
 
-#: templates/pages/v2/product.html:383
+#: templates/pages/v2/product.html:392
 msgid "Learning English has never been<br/> this interesting."
 msgstr "Học tiếng Anh chưa bao giờ<br/> thú vị đến thế."
 
-#: templates/pages/v2/product.html:389
+#: templates/pages/v2/product.html:398
 msgid "Register now"
 msgstr "Đăng ký ngay"
 
-#: templates/pages/v2/product.html:404
+#: templates/pages/v2/product.html:413
 #, fuzzy
 #| msgid ""
 #| "Learn to speak English clearly, fluently, and confidently like your own "
@@ -672,11 +680,11 @@ msgstr ""
 "Học cách nói tiếng Anh rõ ràng, mạch lạc và tự tin như chính ngôn ngữ mẹ đẻ "
 "của mình"
 
-#: templates/pages/v2/product.html:460
+#: templates/pages/v2/product.html:469
 msgid "Neutral American English Pronunciation"
 msgstr "Phát âm chuẩn giọng Mỹ"
 
-#: templates/pages/v2/product.html:464
+#: templates/pages/v2/product.html:473
 msgid ""
 "ELSA is the world's best pronunciation coach that helps you speak English in "
 "a neutral and global American accent, using advanced speech recognition "
@@ -686,11 +694,11 @@ msgstr ""
 "theo giọng chuẩn Mỹ toàn cầu, nhờ công nghệ nhận dạng giọng nói độc quyền và "
 "tiên tiến."
 
-#: templates/pages/v2/product.html:479
+#: templates/pages/v2/product.html:488
 msgid "Free Assessment Test"
 msgstr "Kiểm tra đầu vào miễn phí"
 
-#: templates/pages/v2/product.html:481
+#: templates/pages/v2/product.html:490
 msgid ""
 "The most accurate and useful test you can take to discover your English "
 "speaking proficiency level. Elsa identifies your top pronunciation "
@@ -700,11 +708,11 @@ msgstr ""
 "giao tiếp tiếng Anh của mình. ELSA phân tích được các khó khăn lớn nhất "
 "trong phát âm của bạn, ví dụ như các âm 'shwa' hay 'dipthong'"
 
-#: templates/pages/v2/product.html:497
+#: templates/pages/v2/product.html:506
 msgid "22 Most Practical Topics and 800+ Fun Lessons"
 msgstr "22 Chủ Đề thiết thực nhất và 1200+ Bài Học thú vị"
 
-#: templates/pages/v2/product.html:499
+#: templates/pages/v2/product.html:508
 msgid ""
 "ELSA teaches you how to pronounce common idioms, expressions, daily "
 "conversation in English, and even cheesy pick up lines."
