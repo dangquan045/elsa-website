@@ -39,9 +39,9 @@
 				<input type="submit" value="submit" class="btn btn-success" style="width: 100%;">
 			</form>
 
-			{% if status == 'fail'%}
-				<p>Đăng đơn hàng không thành công: {{msg}}</p>
-			{% elif status == 'success'%}
+			{% if status == 'Fail'%}
+				<p>Đăng đơn hàng không thành công: {{error}}. Record ID bị lỗi: {{msg}}</p>
+			{% elif status == 'Success'%}
 				<p>Đăng đơn hàng thành công. <a href="https://khachhang.giaohangtietkiem.vn/khach-hang">Giao hàng tiết kiệm website</a></p>
 			{% endif %}
 		</section>

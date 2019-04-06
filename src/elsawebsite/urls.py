@@ -17,13 +17,9 @@ from django.conf.urls.i18n import i18n_patterns
 from django.conf.urls import url, include
 # from django.contrib import admin
 from elsawebsite import views
+from elsawebsite import utilities_views
 from django.shortcuts import redirect
 from django.views.generic.base import RedirectView
-# from django.contrib.gis.geoip2 import GeoIP2
-
-# check IP Address
-# g = GeoIP2()
-# g.country
 
 urlpatterns = [
 	# url(r'^admin/', admin.site.urls),
@@ -38,17 +34,7 @@ urlpatterns = [
 	url(r"^login$", views.LoginView.as_view(), name="login"),
 	url(r"^passwordReset$", views.resetPassword, name="passwordReset"),
 	url(r"^reset-password$", views.ResetPassView.as_view(), name="reset-password"),
-	url(r"^payment$", views.Payment.as_view(), name="payment"),
-	url(r"^payment1$", views.Payment.as_view(), name="payment1"),
-	url(r"^payment2$", views.Payment.as_view(), name="payment2"),
-	url(r"^payment5$", views.Payment.as_view(), name="payment5"),
-	url(r"^payment-vn-1-year$", views.Payment.as_view(), name="payment-one-year"),
-	url(r"^payment-vn-lifetime$", views.Payment.as_view(), name="payment-lifetime"),
-	url(r"^payment_pmax$", views.Payment.as_view(), name="payment_pmax"),
-	url(r"^vn-special-payment-pmax$", views.Payment.as_view(), name="vn-special-payment-pmax"),
-	url(r"^payment_chin$", views.Payment.as_view(), name="payment_chin"),
-	url(r"^vn-special-payment-chin$", views.Payment.as_view(), name="vn-special-payment-pmax"),
-	url(r"^payment_at$", views.Payment.as_view(), name="payment_at"),
+
 	url(r"^paypal1$", views.PayPal.as_view(), name="paypal1"),
 	url(r"^privacy$", views.PrivacyView.as_view(), name="privacy"),
 	url(r"^privacy-vn$", views.PrivacyViView.as_view(), name="privacy"),
@@ -61,9 +47,22 @@ urlpatterns = [
 	url(r"^test$", views.Test.as_view(), name="test"),
 	url(r"^thankyou$", views.RegularPayment.as_view(), name="thankyou"),
 	url(r"^unsubscribe$", views.unsubscribe, name="unsubscribe"),
-	url(r"^zoho$", views.Zoho.as_view(), name="zoho"),
-	url(r"^giaohang$", views.GiaoHang.as_view(), name="giaohang"),
-	url(r"^updateshipment$", views.UpdateShipment.as_view(), name="updateshipment"),
+
+	# UTILITIES
+	url(r"^zoho$", utilities_views.Zoho.as_view(), name="zoho"),
+	url(r"^giaohang$", utilities_views.GiaoHang.as_view(), name="giaohang"),
+	url(r"^updateshipment$", utilities_views.UpdateShipment.as_view(), name="updateshipment"),
+	url(r"^payment$", utilities_views.Payment.as_view(), name="payment"),
+	url(r"^payment1$", utilities_views.Payment.as_view(), name="payment1"),
+	url(r"^payment2$", utilities_views.Payment.as_view(), name="payment2"),
+	url(r"^payment5$", utilities_views.Payment.as_view(), name="payment5"),
+	url(r"^payment-vn-1-year$", utilities_views.Payment.as_view(), name="payment-one-year"),
+	url(r"^payment-vn-lifetime$", utilities_views.Payment.as_view(), name="payment-lifetime"),
+	url(r"^payment_pmax$", utilities_views.Payment.as_view(), name="payment_pmax"),
+	url(r"^vn-special-payment-pmax$", utilities_views.Payment.as_view(), name="vn-special-payment-pmax"),
+	url(r"^payment_chin$", utilities_views.Payment.as_view(), name="payment_chin"),
+	url(r"^vn-special-payment-chin$", utilities_views.Payment.as_view(), name="vn-special-payment-pmax"),
+	url(r"^payment_at$", utilities_views.Payment.as_view(), name="payment_at"),
 
 	# JOB LISTINGS
 	url(r"^(?i)backend$", views.Backend.as_view(), name="backend"),
