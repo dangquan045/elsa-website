@@ -219,7 +219,7 @@ urlpatterns = [
 	url(r"^googlec54ae7914c848522$", views.GoogleVerify.as_view(), name="googlec54ae7914c848522"),
 
 
-	url(r"^ajax-payment", views.AjaxPayment.as_view(), name="ajax-payment"),
+	url(r"^ajax-payment", utilities_views.AjaxPayment.as_view(), name="ajax-payment"),
 
 	url(r"^v2/home", views.Homev2.as_view(), name="v2-home"),
 	url(r"^products", views.Products.as_view(), name="v2-product"),
