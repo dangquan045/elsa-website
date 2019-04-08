@@ -136,7 +136,7 @@ usa:
 rollback-usa:
   stage: production
   variables:
-    DEPLOY_REGION: usa
+    DEPLOY_REGION: us
   environment:
     name: usa/production/landing_page
     url: https://website-main-us.$AUTO_DEVOPS_DOMAIN/
