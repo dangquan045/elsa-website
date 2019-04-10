@@ -9,6 +9,8 @@ from django.views import View
 from django.shortcuts import (redirect, render)
 from django.http import HttpResponse
 
+# from zoho.models import Token
+
 class GiaoHang(View):
 	def get_client_info(self, record_id, token):
 		client_info = {}
@@ -378,7 +380,7 @@ class AjaxPayment(View):
 			}
 			]
 		}
-		# data = {"Last_Name": "Van", "Email": "test@testing.com"}
+
 		try:
 			response = requests.post(url, json=data, headers=headers)
 			json_data = json.loads(response.text)["data"][0]
@@ -387,3 +389,16 @@ class AjaxPayment(View):
 			print("Post Payment failed: ", e)
 
 		return HttpResponse(json.dumps({'record_id' : id}), content_type='application/json')
+
+class TestZoho(View):
+	def get(self, request):
+		print("hit test zoho")
+		CLIENT_ID = "1000.UPDDOD1KMBF0616706JNNYMXMTDGAX"
+		CLIENT_SECRET = "8c942460d344ba841ce49c33bcd4fdeeb8f9b45037"
+		REFRESH_TOKEN = "1000.93033e47b0c262fd067fd8fffc20a7af.35b88068027ab1e96e1e4f8b923191c0"
+		URL = "https://accounts.zoho.com/oauth/v2/token?refresh_token=" + REFRESH_TOKEN + "&client_id=" + CLIENT_ID + "&client_secret=" + CLIENT_SECRET + "&grant_type=refresh_token"
+
+		response = requests.post(URL)
+		ACCESS_TOKEN = json.loads(response.text)["access_token"]
+		print("REQUEST ACCESS TOKEN RESPONSE: ", json.loads(response.text))
+		return render(request, 'vn/pay_now.html')
