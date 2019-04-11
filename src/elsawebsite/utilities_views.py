@@ -9,7 +9,7 @@ from django.views import View
 from django.shortcuts import (redirect, render)
 from django.http import HttpResponse
 
-from zoho.models import Token
+from zohoelsa.models import Token
 
 def _refreshToken():
 	CLIENT_ID = "1000.UPDDOD1KMBF0616706JNNYMXMTDGAX"

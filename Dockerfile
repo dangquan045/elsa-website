@@ -10,12 +10,14 @@ RUN apt-get update && \
     apt-get install -y \
                     --no-install-recommends \
                     --no-install-suggests \
-                    gcc autoconf libc6-dev && \
-    pip install -r requirements.txt
+                    gcc autoconf libc6-dev
+#   pip install --ignore-installed .
 
 COPY src/elsawebsite /usr/local/lib/python3.7/site-packages/elsawebsite
 COPY src/GeoLite2-Country.mmdb .
 COPY src/templates ./templates
+COPY src/zohoelsa ./zohoelsa
+
 
 # Declare runtime stage
 FROM python:3.7-slim
@@ -48,11 +50,10 @@ USER elsa
 COPY --from=build /usr/local /usr/local
 COPY --from=build --chown=elsa  /elsa/website /elsa/website
 
-
 WORKDIR /elsa/website
 EXPOSE 8000
 
-RUN django-admin migrate
+RUN manage.py migrate
 CMD [ \
         "gunicorn", \
         "--name", "elsa-website", \

@@ -81,7 +81,7 @@ INSTALLED_APPS = [
 	# "django.contrib.messages",
 	"django.contrib.staticfiles",
 	"django.contrib.gis.geoip2",
-        "zoho.apps.ZohoConfig",
+	"zohoelsa.apps.ZohoelsaConfig",
 	# "axes",
 ]
 
