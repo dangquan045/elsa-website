@@ -19,7 +19,7 @@ WORKDIR /elsa/website
 
 COPY src/GeoLite2-Country.mmdb .
 COPY src/templates ./templates
-COPY src/zohoelsa ./zohoelsa
+#COPY src/zohoelsa ./zohoelsa
 
 
 # Declare runtime stage
@@ -44,7 +44,7 @@ ENV PYTHONOPTIMIZE=2
 RUN adduser --shell /bin/bash -no-create-home --home /nonexistent --gecos "" \
     --disabled-password elsa && \
     mkdir /var/log/elsa && \
-    chown -R elsa:elsa /var/log/elsa
+    chown -R elsa:elsa /var/log/elsa 
 
 # Set current user
 USER elsa
@@ -56,6 +56,7 @@ COPY --from=build --chown=elsa  /elsa/website /elsa/website
 WORKDIR /elsa/website
 EXPOSE 8000
 
+#RUN manage.py makemigrations zohoelsa
 RUN manage.py migrate
 CMD [ \
         "gunicorn", \
