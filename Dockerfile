@@ -1,19 +1,20 @@
 # Declare build stage
 FROM python:3.7-slim as build
 
-WORKDIR /elsa/website
+WORKDIR /tmp/elsa
 
 # Copy sources into build stage to be able to fetch and compile dependencies
-COPY ./requirements.txt .
+COPY . .
 
 RUN apt-get update && \
     apt-get install -y \
                     --no-install-recommends \
                     --no-install-suggests \
-                    gcc autoconf libc6-dev
-#   pip install --ignore-installed .
+                    gcc autoconf libc6-dev \
+    pip install --upgrade .
 
-COPY src/elsawebsite /usr/local/lib/python3.7/site-packages/elsawebsite
+WORKDIR /elsa/website
+
 COPY src/GeoLite2-Country.mmdb .
 COPY src/templates ./templates
 COPY src/zohoelsa ./zohoelsa
