@@ -111,7 +111,12 @@ class GiaoHang(View):
 		error = ""
 		try:
 			 # get data from zoho
-			token = Payment.get_oauth_token()
+			try:
+				token = _getToken()
+			except:
+				logging.exception(e)
+				token = Payment.get_oauth_token()
+			print("token: ", token)
 			logging.info(token)
 			for record_id in record_ids:
 				if record_id != '':
