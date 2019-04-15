@@ -9,6 +9,37 @@ from django.views import View
 from django.shortcuts import (redirect, render)
 from django.http import HttpResponse
 
+from zohoelsa.models import Token
+
+def _refreshToken():
+	CLIENT_ID = "1000.UPDDOD1KMBF0616706JNNYMXMTDGAX"
+	CLIENT_SECRET = "8c942460d344ba841ce49c33bcd4fdeeb8f9b45037"
+	REFRESH_TOKEN = "1000.93033e47b0c262fd067fd8fffc20a7af.35b88068027ab1e96e1e4f8b923191c0"
+	URL = "https://accounts.zoho.com/oauth/v2/token?refresh_token=" + REFRESH_TOKEN + "&client_id=" + CLIENT_ID + "&client_secret=" + CLIENT_SECRET + "&grant_type=refresh_token"
+	response = requests.post(URL)
+	ACCESS_TOKEN = json.loads(response.text)["access_token"]
+	return ACCESS_TOKEN
+
+def _getToken():
+	try:
+		t = Token.objects.first()
+		print("Grabbing token from database. Before checking expiry", t)
+		if t.is_expired():
+			t.access_token = _refreshToken()
+			t.save()
+			print("t is expired, new token: ", t)
+	except Exception as e:
+		print(e)
+		t = Token(access_token=_refreshToken())
+		t.save()
+	print("final t: ", t)
+	return t
+
+class TestZoho(View):
+		def get(self, request):
+			token = _getToken()
+			return render(request, 'vn/pay_now.html')
+
 class GiaoHang(View):
 	def get_client_info(self, record_id, token):
 		client_info = {}
@@ -80,7 +111,12 @@ class GiaoHang(View):
 		error = ""
 		try:
 			 # get data from zoho
-			token = Payment.get_oauth_token()
+			try:
+				token = _getToken()
+			except:
+				logging.exception(e)
+				token = Payment.get_oauth_token()
+			print("token: ", token)
 			logging.info(token)
 			for record_id in record_ids:
 				if record_id != '':
@@ -104,7 +140,11 @@ class GiaoHang(View):
 
 class UpdateShipment(View):
 	def get(self, request):
-		token = Payment.get_oauth_token()
+		try:
+			token = _getToken()
+		except Exception as e:
+			logging.exception(e)
+			token = Payment.get_oauth_token()
 		print("token", token)
 		return render(request, 'vn/giaohang.html')
 
@@ -113,7 +153,12 @@ class UpdateShipment(View):
 		CLIENT_SECRET = "8c942460d344ba841ce49c33bcd4fdeeb8f9b45037"
 		try:
 			# get data from zoho
-			token = Payment.get_oauth_token()
+			try:
+				token = _getToken()
+			except Exception as e:
+				logging.exception(e)
+				token = Payment.get_oauth_token()
+
 			status_code = int(request.POST.get('status_id'))
 			record_id = request.POST.get('partner_id')
 			print("Status_code: ", status_code, ". Record_id: ", record_id)
@@ -378,7 +423,7 @@ class AjaxPayment(View):
 			}
 			]
 		}
-		# data = {"Last_Name": "Van", "Email": "test@testing.com"}
+
 		try:
 			response = requests.post(url, json=data, headers=headers)
 			json_data = json.loads(response.text)["data"][0]
