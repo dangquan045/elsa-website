@@ -332,9 +332,11 @@ class Payment(View):
 		paypal_ID = '2PJCQ3AV6RLFA'
 		url = "https://www.zohoapis.com/crm/v2/Leads/upsert"
 		try:
+			OAUTH_TOKEN = _getToken()
+		except Exception as e:
+			logging.exception(e)
 			OAUTH_TOKEN = request.session["access_token"]
-		except:
-			OAUTH_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
+			# OAUTH_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
 		headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
 		data = {
 			"data": [
@@ -405,9 +407,10 @@ class AjaxPayment(View):
 
 		url = "https://www.zohoapis.com/crm/v2/Leads/upsert"
 		try:
+			OAUTH_TOKEN = _getToken()
+		except Exception as e:
+			logging.exception(e)
 			OAUTH_TOKEN = request.session["access_token"]
-		except:
-			OAUTH_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
 		headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
 		data = {
 			"data": [
@@ -429,6 +432,6 @@ class AjaxPayment(View):
 			json_data = json.loads(response.text)["data"][0]
 			id = json_data['details']['id']
 		except Exception as e:
-			print("Post Payment failed: ", e)
+			logging.exception(e)
 
 		return HttpResponse(json.dumps({'record_id' : id}), content_type='application/json')
