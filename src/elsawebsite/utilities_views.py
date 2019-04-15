@@ -33,7 +33,7 @@ def _getToken():
 		t = Token(access_token=_refreshToken())
 		t.save()
 	print("final t: ", t)
-	return t
+	return t.access_token
 
 class TestZoho(View):
 		def get(self, request):
