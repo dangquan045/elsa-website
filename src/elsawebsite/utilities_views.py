@@ -410,7 +410,7 @@ class AjaxPayment(View):
 			print("error error", e)
 			logging.debug("Get Post params failed: ", e)
 
-		url = "https://www.zohoapis.com/crm/v2/Leads/upsert"
+		url = "https://www.zohoapis.com/crm/v2/Leads"
 		try:
 			OAUTH_TOKEN = _getToken()
 		except Exception as e:
