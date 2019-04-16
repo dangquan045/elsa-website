@@ -39,7 +39,7 @@
 
 		<link href="{% static "assets/v2/assets/styles/bootstrap.css" %}" rel="stylesheet">
 		<link href="{% static "assets/v2/assets/styles/style.css" %}" rel="stylesheet">
-    <link href="{% static "assets/v2/assets/styles/custom.css" %}" rel="stylesheet">
+		<link href="{% static "assets/v2/assets/styles/custom.css" %}" rel="stylesheet">
 		<!-- endbuild -->
 		<!-- Google Analytics -->
 		<script>
@@ -101,7 +101,7 @@
 
 <body class="">
 <div class="announces">
-    {% if LANGUAGE_CODE == 'vi' %}
+		{% if LANGUAGE_CODE == 'vi' %}
 				<p class="text-white h6">ELSA gọi vốn thành công Vòng A với tổng số 7 triệu USD. <a class="text-white" href="https://elsaspeak.blog/2019/02/26/elsa-goi-von-thanh-cong-7-trieu-usd-vong-a-tiep-tuc-mang-giai-phap-a-i-tien-tien-nhat-cho-viec-hoc-phat-am-den-hang-trieu-nguoi-hoc-moi-tren-toan-cau/">Xem thêm <span class="announces-icon-arrow-right"></span></a> </p>
 			{% else %}
 			<p class="text-white h6">ELSA Raises $7 Million in Series A funding.<a class="text-white" href="https://elsaspeak.blog/2019/02/26/elsa-raises-7-million-in-series-a-funding-bringing-the-worlds-most-advanced-ai-for-pronunciation-to-more-language-learners-around-the-globe/"> Learn more <span class="announces-icon-arrow-right"></span></a> </p>
@@ -483,7 +483,7 @@
 																			 data-title="indo-country-manager"></a>
 																</td>
 														</tr>
-                                                        <tr>
+																												<tr>
 																<td>General Accountant
 																</td>
 																<td>Accounting</td>
@@ -493,7 +493,7 @@
 																			 data-title="general-accountant"></a>
 																</td>
 														</tr>
-                                                        <tr>
+																												<tr>
 																<td>Senior Business Development Specialist
 																</td>
 																<td>Business Development</td>
@@ -857,46 +857,43 @@
 												</h4>
 
 												<ul>
-														<li><p class="des">Organize and analyze anonymized data from our customers to find patterns and predict behavior</p></li>
-														<li><p class="des">Build models to understand the user’s journey and predict important highlights. Come up with algorithms that can be used in production environments.</p></li>
-														<li><p class="des">Work with backend engineers to improve existing data pipelines.<p></li>
-														<li><p class="des">Work with backend and mobile developers to implement your algorithms in production and modify the apps to take the results into account.</p></li>
+														<li><p class="des">Organize and analyze anonymized data from our users to find patterns and explain their behavior.</p></li>
+														<li><p class="des">Predict what our users might do next based on behavior events and other contextual data collected from our different data sources.</p></li>
+														<li><p class="des">Propose changes in the app or our backend infrastructure to improve decision making and optimize the company’s OKRs<p></li>
+														<li><p class="des">Work with backend engineers to improve existing data acquisition and processing pipelines.</p></li>
+														<li><p class="des">Build data products around the information we currently have from users</p></li>
 														<li><p class="des">Present the key findings in a clear way (e.g. through interpretable visualizations) to both technical and non-technical team members</p></li>
 												</ul>
-												<p class="des">We are looking to fill this position in Portugal (Lisbon)</p>
+												<p class="des">We are looking to fill this position in Portugal (Lisbon) or remote</p>
 												<h4 class="mt-4">Requirements</h4>
 												<ul>
 
 														<li><p class="des">4+ years of experience in data science or related areas</p></li>
 
+														<li><p class="des">Relevant experience in doing data science at consumer startup in order to draw relevant insights</p></li>
+														<li><p class="des">Strong business sense in order to connect between data and products</p></li>
+														<li><p class="des">Able to work with non-engineer people (meaning PM and executives) to present their insights</p></li>
 														<li><p class="des">Strong experience using Python with numpy, scikit-learn, Pandas, etc.</p></li>
 														<li><p class="des">Be familiar with state-of-the-art methods for data analysis</p></li>
 														<li><p class="des">Some experience managing data at scale, optimally on a company setting</p></li>
-														<li><p class="des">Be able to devise and execute a research plan given the problem</p></li>
-														<li><p class="des">Be curious and eager to learn, be a team player and be ready to put a lot of effort in the project</p></li>
 														<li><p class="des">Good communication skills in English</p></li>
 
 												</ul>
-												<h4 class="mt-4">Bonus Skills
-												</h4>
-												<ul>
-														<li><p class="des">Some knowledge of how to setup a data science infrastructure. This is not going to be the main job, but you will help the backend engineers on the setup and improvement or current infrastructure</p></li>
 
-												</ul>
 												<h4 class="mt-4">What we offer</h4>
 												<ul>
 														<li><p class="des">Competitive salary according to seniority</p></li>
 														<li><p class="des">Stock options</p></li>
 														<li><p class="des">Flexible working hours</p></li>
 														<li><p class="des">Ample room to grow professionally</p></li>
-														<li><p class="des">Friendly work environment, no office politics</p></li>
+														<li><p class="des">Friendly and flexible work environment, no office politics</p></li>
 														<li><p class="des">Experience the true startup spirit of a fast growing and well funded Silicon Valley startup</p></li>
 														<li><p class="des">Opportunity to work on a mission that can transform the lives of 1.5 Billion language learners around the World</p></li>
 												</ul>
 
 												<h4 class="mt-4">To Apply</h4>
-												<p class="des">Send your GitHub handle and either your LinkedIn profile or your CV to <a
-																href="mailto:people@elsanow.io">people@elsanow.io</a> and we will get back to you.
+												<p class="des">Send your GitHub handle and your CV to <a
+																href="mailto:people@elsanow.io">people@elsanow.io</a>
 												</p>
 										</div>
 									<div id="devops-engineer" class="form_apply">
@@ -1143,44 +1140,39 @@
 												<h4>The role
 												</h4>
 												<p class="des">
-												We are looking for a rockstar Senior Speech Scientist to join our team at ELSA and help us in our mission to help every language learner speak a foreign language fluently and confidently.
+												We are looking for a Senior Speech Scientist with sound expertise in acoustic modeling to join our team at ELSA and help us in our mission to help every language learner speak a foreign language fluently and confidently.
 												<br>
-												As a Senior Scientist at ELSA you will be responsible for the evolution of the speech technology powering our language assessment services. Your efforts will translate directly to new voice-enabled features and better assessment quality for hundreds of thousands of language learners that use ELSA app. In addition, you will work directly with the CTO to define and drive the scientific roadmap of the company.
-												<br>
-												At ELSA you will not do your job alone. Solving a problem includes working with a team (backend, speech scientists, product managers, designers) to design solutions that would impact hundreds of thousands of users. We are an agile team. We are passionate engineers. We are highly collaborative. We value results. We go above and beyond to help our users and to deliver superb products, but we also value work-life balance - we are motorcycle riders, mountain climbers, food-enthusiasts, espresso lovers, yoga students, proud parents.
+												As a Senior Speech Scientist at ELSA you will be responsible for the evolution of the speech technology powering our language assessment services. Your efforts will translate directly to new voice-enabled features and better assessment quality for hundreds of thousands of language learners that use ELSA app. In addition, you will work directly with the CTO to define and drive the scientific roadmap of the company.
 												<br>
 												Join our world-class team and be one of the personalities that make the ELSA culture awesome.
 												</p>
 
 												<h4 class="mt-4">Requirements</h4>
 												<ul>
-
 														<li><p class="des">PhD in speech technology or very related area</p></li>
-														<li><p class="des">5+ years of experience post-PhD</p></li>
-														<li><p class="des">Expert in acoustic modeling in English</p></li>
-														<li><p class="des">Leadership experience leading junior researchers and students</p></li>
-
+														<li><p class="des">10+ years (post-PhD) of experience in speech research or building speech-related products</p></li>
+														<li><p class="des">Expert in acoustic modeling or some area closely related to core ASR</p></li>
 												</ul>
 												<h4 class="mt-4">Bonus skills</h4>
 												<ul>
+													<li><p class="des">Leadership experience leading junior researchers and students</p></li>
 													<li><p class="des">Experience bringing products to market</p></li>
-													<li><p class="des">Knowledge of Kaldi-ASR package at API level</p></li>
-													<li><p class="des">Experience in CALL (Computer Assisted Language Learning) technology</p></li>
-													<li><p class="des">Good programming skills in Python, C++ and shell hacking</p></li>
+													<li><p class="des">Knowledge of Kaldi-ASR at API level</p></li>
+													<li><p class="des">Good programming skills in Python, C++ and shell ‘hacking’</p></li>
 													<li><p class="des">Experience training multilingual ASR systems and working with languages other than English</p></li>
 												</ul>
 												<h4 class="mt-4">What we offer</h4>
 												<ul>
+														<li><p class="des">Flexible working location</p></li>
 														<li><p class="des">Competitive salary and stock options according to seniority</p></li>
 														<li><p class="des">Flexible working hours</p></li>
-														<li><p class="des">Flexible working location</p></li>
 														<li><p class="des">Ample room to grow professionally</p></li>
 														<li><p class="des">Experience the true startup spirit of a fast growing and well funded Silicon Valley startup</p></li>
 														<li><p class="des">Opportunity to work on a mission that can transform the lives of 1.5 Billion language learners around the World</p></li>
 												</ul>
 
 												<h4 class="mt-4">To Apply</h4>
-												<p class="des">Send your GitHub handle and either your LinkedIn profile or your CV to <a
+												<p class="des">Send your CV to <a
 																href="mailto:people@elsanow.io">people@elsanow.io</a> and we will get back to you.
 												</p>
 										</div>
@@ -1494,121 +1486,121 @@
 
 
 										</div>
-                                    <div id="general-accountant" class="form_apply">
+																		<div id="general-accountant" class="form_apply">
 												<h4 class="mt-4">SALARY & BENEFITS</h4>
 												<ul>
-                                                        <li><p class="des">Competitive compensation </p></li>
-                                                        <li><p class="des">Fun team; international working environment</p></li>
-                                                        <li><p class="des">Social insurance, health insurance, unemployment insurance according to Labor Laws</p></li>
-                                                        <li><p class="des">5 working-days per week (Mon-Fri) with flexible hours and work from home policies. </p></li>
-                                                        <li><p class="des">Opportunities to grow professionally and play a critical role to shape the next stage of our company’s growth</p></li>
-                                                        <li><p class="des">Experience the true spirit of a fast growing and well funded Silicon Valley startup</p></li>
+																												<li><p class="des">Competitive compensation </p></li>
+																												<li><p class="des">Fun team; international working environment</p></li>
+																												<li><p class="des">Social insurance, health insurance, unemployment insurance according to Labor Laws</p></li>
+																												<li><p class="des">5 working-days per week (Mon-Fri) with flexible hours and work from home policies. </p></li>
+																												<li><p class="des">Opportunities to grow professionally and play a critical role to shape the next stage of our company’s growth</p></li>
+																												<li><p class="des">Experience the true spirit of a fast growing and well funded Silicon Valley startup</p></li>
 
 												</ul>
 												<h4 class="mt-4">Responsibilities
 												</h4>
-                                                <h6>Financial reporting</h6>
+																								<h6>Financial reporting</h6>
 												<ul>
-                                                    <li><p class="des">Prepare & interpret monthly, quarterly and annual reports, including statutory & management reports</p></li>
-                                                    <li><p class="des">Reconcile chart of accounts with balance sheet, P&L</p></li>
+																										<li><p class="des">Prepare & interpret monthly, quarterly and annual reports, including statutory & management reports</p></li>
+																										<li><p class="des">Reconcile chart of accounts with balance sheet, P&L</p></li>
 												</ul>
-                                                <h6>Financial operation management</h6>
+																								<h6>Financial operation management</h6>
 												<ul>
-                                                    <li><p class="des">Monitor budgets: timely tracking & ensure spendings are within given budget set by management. </p></li>
-                                                    <li><p class="des">Monitor the collection & account receivable (AR).</p></li>
-                                                    <li><p class="des">Monitor the payment to supplier (AP).</p></li>
-                                                    <li><p class="des">Ensure all entries are complied with VAS, internal compliance and VAT/ taxation requirement</p></li>
-                                                    <li><p class="des">Banking</p></li>
-                                                    <li><p class="des">Petty cash management</p></li>
+																										<li><p class="des">Monitor budgets: timely tracking & ensure spendings are within given budget set by management. </p></li>
+																										<li><p class="des">Monitor the collection & account receivable (AR).</p></li>
+																										<li><p class="des">Monitor the payment to supplier (AP).</p></li>
+																										<li><p class="des">Ensure all entries are complied with VAS, internal compliance and VAT/ taxation requirement</p></li>
+																										<li><p class="des">Banking</p></li>
+																										<li><p class="des">Petty cash management</p></li>
 												</ul>
-                                                <h6>Tax & Legal compliance</h6>
+																								<h6>Tax & Legal compliance</h6>
 												<ul>
 
-                                                    <li><p class="des">All taxes report/ filing/ reconcile & settle all tax liabilities timely. </p></li>
-                                                    <li><p class="des">AUpdate & implement the changes of regulation/ legislation in relative with Industry & its operation.</p></li>
-                                                    <li><p class="des">AHandle all legal documents of Account.</p></li>
+																										<li><p class="des">All taxes report/ filing/ reconcile & settle all tax liabilities timely. </p></li>
+																										<li><p class="des">AUpdate & implement the changes of regulation/ legislation in relative with Industry & its operation.</p></li>
+																										<li><p class="des">AHandle all legal documents of Account.</p></li>
 												</ul>
-                                                <h6>Payroll Administration</h6>
+																								<h6>Payroll Administration</h6>
 												<ul>
 
-                                                    <li><p class="des">In charge of monthly payroll preparation and make other compensation & benefit payments to relative stakeholders</p></li>
+																										<li><p class="des">In charge of monthly payroll preparation and make other compensation & benefit payments to relative stakeholders</p></li>
 												</ul>
 												<h4 class="mt-4">REQUIREMENTS
 												</h4>
 												<h6>Professional Experience</h6>
 												<ul>
-                                                    <li><p class="des">University Degree in Financial Accounting.</p></li>
-                                                    <li><p class="des">Minimum 3 years full time working experience in similar positions, with good reference from former employers.</p></li>
-                                                    <li><p class="des">In-depth experience of accounting practices, including both cash accounting and accrual accounting. </p></li>
-                                                    <li><p class="des">Strong knowledge in legal compliances. </p></li>
-                                                    <li><p class="des">Strong analytical skills </p></li>
-                                                    <li><p class="des">Good command of spoken and written English.</p></li>
-                                                    <li><p class="des">Proficient in MS Office & Accounting system/software</p></li>
+																										<li><p class="des">University Degree in Financial Accounting.</p></li>
+																										<li><p class="des">Minimum 3 years full time working experience in similar positions, with good reference from former employers.</p></li>
+																										<li><p class="des">In-depth experience of accounting practices, including both cash accounting and accrual accounting. </p></li>
+																										<li><p class="des">Strong knowledge in legal compliances. </p></li>
+																										<li><p class="des">Strong analytical skills </p></li>
+																										<li><p class="des">Good command of spoken and written English.</p></li>
+																										<li><p class="des">Proficient in MS Office & Accounting system/software</p></li>
 												</ul>
-                                                <h6>Culture Fit</h6>
+																								<h6>Culture Fit</h6>
 												<ul>
-                                                    <li><p class="des">Familiarity or adaptability with fast-pace startup environment</p></li>
-                                                     <li><p class="des">High standards of work ethics and integrity: hardworking, extremely meticulous & organized, highly responsible.</p></li>
-                                                     <li><p class="des">Ability to work well both independently and collaboratively</p></li>
-                                                     <li><p class="des">Ability to build and optimize accounting processes</p></li>
-                                                     <li><p class="des">Excellent interpersonal skills, problem-solving skills</p></li>
-                                                     <li><p class="des">Flexible attitude and willing to take on ad-hoc duties outside of accounting scopes occasionally.</p></li>
+																										<li><p class="des">Familiarity or adaptability with fast-pace startup environment</p></li>
+																										 <li><p class="des">High standards of work ethics and integrity: hardworking, extremely meticulous & organized, highly responsible.</p></li>
+																										 <li><p class="des">Ability to work well both independently and collaboratively</p></li>
+																										 <li><p class="des">Ability to build and optimize accounting processes</p></li>
+																										 <li><p class="des">Excellent interpersonal skills, problem-solving skills</p></li>
+																										 <li><p class="des">Flexible attitude and willing to take on ad-hoc duties outside of accounting scopes occasionally.</p></li>
 												</ul>
 
 												<h4 class="mt-4">To Apply</h4>
 												<p class="des">Apply now to maximize your talents and make a real impact!
-                                                    Send your CV and a short introduction on why you want to join ELSA to  <a href="mailto:ruby@elsanow.io?subject=GENERAL%20ACCOUNTANT">ruby@elsanow.io</a>
+																										Send your CV and a short introduction on why you want to join ELSA to  <a href="mailto:ruby@elsanow.io?subject=GENERAL%20ACCOUNTANT">ruby@elsanow.io</a>
 												</p>
 
 
 										</div>
-                                    <div id="senior-business-development-specialist" class="form_apply">
+																		<div id="senior-business-development-specialist" class="form_apply">
 												<h4 class="mt-4">SALARY & BENEFITS</h4>
 												<ul>
-                                                        <li><p class="des">Competitive compensation </p></li>
-                                                        <li><p class="des">Fun team; international working environment</p></li>
-                                                        <li><p class="des">Social insurance, health insurance, unemployment insurance according to Labor Laws</p></li>
-                                                        <li><p class="des">5 working-days per week (Mon-Fri) with flexible hours and work from home policies. </p></li>
-                                                        <li><p class="des">Opportunities to grow professionally and play a critical role to shape the next stage of our company’s growth</p></li>
-                                                        <li><p class="des">Experience the true spirit of a fast growing and well funded Silicon Valley startup</p></li>
+																												<li><p class="des">Competitive compensation </p></li>
+																												<li><p class="des">Fun team; international working environment</p></li>
+																												<li><p class="des">Social insurance, health insurance, unemployment insurance according to Labor Laws</p></li>
+																												<li><p class="des">5 working-days per week (Mon-Fri) with flexible hours and work from home policies. </p></li>
+																												<li><p class="des">Opportunities to grow professionally and play a critical role to shape the next stage of our company’s growth</p></li>
+																												<li><p class="des">Experience the true spirit of a fast growing and well funded Silicon Valley startup</p></li>
 
 												</ul>
 												<h4 class="mt-4">Responsibilities
 												</h4>
 
 												<ul>
-                                                    <li><p class="des">Develop a robust pipeline of opportunities with potential B2B clients, influential individuals/affiliates, or communities through traditional approaches (such as cold/warm calls and emails, networking) and creative marketing campaigns (in collaboration with marketing team)</p></li>
-                                                    <li><p class="des">Present our company to potential clients, affiliates, partners </p></li>
-                                                    <li><p class="des">Identify client needs and suggest appropriate solutions</p></li>
-                                                    <li><p class="des">Collaborate with product team and customer support team to deliver customized product solutions and satisfactory services</p></li>
-                                                    <li><p class="des">Build long-term trusting relationships with clients, affiliates, partners</p></li>
-                                                    <li><p class="des">Proactively seek new business opportunities in the market to contribute to short-term, medium-term, long term growth. </p></li>
-                                                    <li><p class="des">Build and optimize in-house best practices for business development </p></li>
-                                                    <li><p class="des">Report weekly/monthly/quarterly results</p></li>
+																										<li><p class="des">Develop a robust pipeline of opportunities with potential B2B clients, influential individuals/affiliates, or communities through traditional approaches (such as cold/warm calls and emails, networking) and creative marketing campaigns (in collaboration with marketing team)</p></li>
+																										<li><p class="des">Present our company to potential clients, affiliates, partners </p></li>
+																										<li><p class="des">Identify client needs and suggest appropriate solutions</p></li>
+																										<li><p class="des">Collaborate with product team and customer support team to deliver customized product solutions and satisfactory services</p></li>
+																										<li><p class="des">Build long-term trusting relationships with clients, affiliates, partners</p></li>
+																										<li><p class="des">Proactively seek new business opportunities in the market to contribute to short-term, medium-term, long term growth. </p></li>
+																										<li><p class="des">Build and optimize in-house best practices for business development </p></li>
+																										<li><p class="des">Report weekly/monthly/quarterly results</p></li>
 												</ul>
 												<h4 class="mt-4">REQUIREMENTS
 												</h4>
 												<h6>Professional Experience</h6>
 												<ul>
-                                                    <li><p class="des">Proven work experience with track record in Business Development or similar roles</p></li>
-                                                     <li><p class="des">Hands-on experience with multiple sales techniques (including cold calls), deliver engaging presentations</p></li>
-                                                     <li><p class="des">Experience with CRM</p></li>
-                                                     <li><p class="des">Excellent communication and negotiation skills, networking skills</p></li>
-                                                     <li><p class="des">Native Vietnamese with English proficiency in listening, speaking, reading and writing.</p></li>
+																										<li><p class="des">Proven work experience with track record in Business Development or similar roles</p></li>
+																										 <li><p class="des">Hands-on experience with multiple sales techniques (including cold calls), deliver engaging presentations</p></li>
+																										 <li><p class="des">Experience with CRM</p></li>
+																										 <li><p class="des">Excellent communication and negotiation skills, networking skills</p></li>
+																										 <li><p class="des">Native Vietnamese with English proficiency in listening, speaking, reading and writing.</p></li>
 												</ul>
-                                                <h6>Culture Fit</h6>
+																								<h6>Culture Fit</h6>
 												<ul>
-                                                    <li><p class="des">Familiarity or adaptability with fast-pace startup environment</p></li>
-                                                    <li><p class="des">An “A-team” player: highly accountable, hardworking, able to work well both independently and collaboratively to deliver extraordinary results </p></li>
-                                                    <li><p class="des">Tech-savvy, strategic-minded, diligent action taker, lifelong learner</p></li>
-                                                    <li><p class="des">Passionate about Elsa’s mission</p></li>
-                                                    <li><p class="des">Driven by growth & productivity</p></li>
-                                                    <li><p class="des">Demonstrate excellent leadership, problem solving skills.</p></li>
+																										<li><p class="des">Familiarity or adaptability with fast-pace startup environment</p></li>
+																										<li><p class="des">An “A-team” player: highly accountable, hardworking, able to work well both independently and collaboratively to deliver extraordinary results </p></li>
+																										<li><p class="des">Tech-savvy, strategic-minded, diligent action taker, lifelong learner</p></li>
+																										<li><p class="des">Passionate about Elsa’s mission</p></li>
+																										<li><p class="des">Driven by growth & productivity</p></li>
+																										<li><p class="des">Demonstrate excellent leadership, problem solving skills.</p></li>
 												</ul>
 
 												<h4 class="mt-4">To Apply</h4>
 												<p class="des">Apply now to maximize your talents and make a real impact!
-                                                    Send your CV and a short introduction on why you want to join ELSA to  <a href="mailto:ruby@elsanow.io?subject=Senior%20Business%20Development%20Specialist">ruby@elsanow.io</a>
+																										Send your CV and a short introduction on why you want to join ELSA to  <a href="mailto:ruby@elsanow.io?subject=Senior%20Business%20Development%20Specialist">ruby@elsanow.io</a>
 												</p>
 										</div>
 								</div>
@@ -1697,11 +1689,11 @@
 									{% if LANGUAGE_CODE == 'vi' %}
 									 <li class="px-2">
 												<a target="_blank" href="http://online.gov.vn/HomePage/CustomWebsiteDisplay.aspx?DocId=50518">
-                                                    <img class="img-fluid" width="200px" src="{% static "assets/img/bo-cong-thuong.png" %}">
-                                                </a>
+																										<img class="img-fluid" width="200px" src="{% static "assets/img/bo-cong-thuong.png" %}">
+																								</a>
 										</li>
 									{% endif %}
-                                    <li class="px-2">
+																		<li class="px-2">
 												<a href="https://www.facebook.com/elsaspeak" target="_blank" class="px-1">
 														<i class="elsa-icon icon-facebook"></i>
 												</a>
@@ -1730,7 +1722,7 @@
 <script src="{% static "assets/v2/assets/scripts/home.js" %}?v=0.0.1"></script>
 <!-- endbuild -->
 <script type="text/javascript"
-        src="//cdnjs.cloudflare.com/ajax/libs/jquery-cookie/1.3.1/jquery.cookie.min.js"></script>
+				src="//cdnjs.cloudflare.com/ajax/libs/jquery-cookie/1.3.1/jquery.cookie.min.js"></script>
 
 </body>
 
