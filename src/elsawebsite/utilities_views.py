@@ -106,7 +106,7 @@ class GiaoHang(View):
 		record_ids = records.split(",")
 		# strip white space
 		record_ids = [id.strip() for id in record_ids]
-		fail_records = []
+		fail_records = {}
 		status = "Success"
 		error = ""
 		try:
@@ -120,21 +120,26 @@ class GiaoHang(View):
 			logging.info(token)
 			for record_id in record_ids:
 				if record_id != '':
-					client_info = self.get_client_info(record_id, token)
-					giaohang_response = self.post_to_giaohang(client_info, record_id)
-					giaohang_status = json.loads(giaohang_response.text)['success']
+					try:
+						client_info = self.get_client_info(record_id, token)
+						giaohang_response = self.post_to_giaohang(client_info, record_id)
+						giaohang_status = json.loads(giaohang_response.text)['success']
 
-					# error posting to giaohang
-					if giaohang_status == False:
-						try:
-							error = json.loads(giaohang_response.text)['error']['code']
-						except:
-							error = json.loads(giaohang_response.text)['message']
-						fail_records.append(record_id)
+						# error posting to giaohang
+						if giaohang_status == False:
+							try:
+								error = json.loads(giaohang_response.text)['error']['code']
+							except:
+								error = json.loads(giaohang_response.text)['message']
+							fail_records[record_id] = error
+							status = "Fail"
+					except Exception as e:
 						status = "Fail"
+						error = e
+						fail_records[record_id] = error
 						# return render(request, 'vn/giaohang.html', {"status": "fail", "msg": error})
 					# else:
-			return render(request, 'vn/giaohang.html', {"status": status, "msg": fail_records, "error": error})
+			return render(request, 'vn/giaohang.html', {"status": status, "msg": fail_records, "error": status})
 		except Exception as e:
 			return render(request, 'vn/giaohang.html', {"status": "Fail", "msg": e})
 
