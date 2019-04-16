@@ -17,6 +17,7 @@ RUN apt-get update && \
 
 WORKDIR /elsa/website
 
+COPY src/elsawebsite /usr/local/lib/python3.7/site-packages/elsawebsite
 COPY src/GeoLite2-Country.mmdb .
 COPY src/templates ./templates
 #COPY src/zohoelsa ./zohoelsa
