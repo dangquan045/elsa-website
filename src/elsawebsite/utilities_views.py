@@ -335,7 +335,7 @@ class Payment(View):
 			logging.exception(e)
 
 		paypal_ID = '2PJCQ3AV6RLFA'
-		url = "https://www.zohoapis.com/crm/v2/Leads/upsert"
+		url = "https://www.zohoapis.com/crm/v2/Leads"
 		try:
 			OAUTH_TOKEN = _getToken()
 		except Exception as e:
