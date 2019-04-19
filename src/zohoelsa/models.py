@@ -18,4 +18,4 @@ class Token(models.Model):
 	def is_expired(self):
 		now = timezone.now()
 		expiry = timedelta(seconds=3600)
-		return (now - self.created) >= expiry
+		return (now - self.updated) >= expiry

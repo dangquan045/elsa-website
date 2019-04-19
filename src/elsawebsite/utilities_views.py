@@ -22,7 +22,7 @@ def _refreshToken():
 
 def _getToken():
 	try:
-		t = Token.objects.first()
+		t = Token.objects.last()
 		print("Grabbing token from database. Before checking expiry", t)
 		if t.is_expired():
 			t.access_token = _refreshToken()
@@ -317,7 +317,12 @@ class Payment(View):
 
 	def post(self, request):
 		try:
+			OAUTH_TOKEN = _getToken()
+		except Exception as e:
+			logging.exception(e)
 			request.session["access_token"] = self.get_oauth_token()
+			OAUTH_TOKEN = request.session["access_token"]
+		try:
 			email = request.POST.get('email')
 			membership = request.POST.get('membership')
 			name = request.POST.get('name')
@@ -336,11 +341,7 @@ class Payment(View):
 
 		paypal_ID = '2PJCQ3AV6RLFA'
 		url = "https://www.zohoapis.com/crm/v2/Leads"
-		try:
-			OAUTH_TOKEN = _getToken()
-		except Exception as e:
-			logging.exception(e)
-			OAUTH_TOKEN = request.session["access_token"]
+
 			# OAUTH_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
 		headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
 		data = {
