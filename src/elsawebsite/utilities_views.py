@@ -232,7 +232,7 @@ class UpdateShipment(View):
 
 			headers = {"Authorization": "Zoho-oauthtoken " + token}
 			response = requests.put(url, json=data, headers=headers)
-			print("response", response)
+			print("response", response.text)
 			logging.info("update shipment response", response.text)
 
 			return render(request, 'vn/giaohang.html')
