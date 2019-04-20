@@ -86,6 +86,8 @@ urlpatterns = [
 
 	# Influencers
 	url(r"^(?i)aesla$", views.Aesla.as_view(), name="aesla"),
+	url(r"^(?i)hannah$", views.HannaH.as_view(), name="hannah"),
+	url(r"^(?i)cleversun$", views.CleverSun.as_view(), name="cleversun"),
 	url(r"^(?i)apc$", views.APC.as_view(), name="apc"),
 	url(r"^(?i)asemlink$", views.ASEM.as_view(), name="asemlink"),
 	url(r"^(?i)AmericanAccentCourse$", views.AmericanAccentCourse.as_view(), name="AmericanAccentCourse"),

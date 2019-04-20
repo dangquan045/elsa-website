@@ -747,6 +747,26 @@ class IELTS(View):
 		"vn_congrats_message": "none !important",
 		})
 
+class HannaH(View):
+	def get(self ,request):
+		return render(request, 'pages/misslan_template.html', {
+		"name": "HannaH",
+		"congrats_msg": "Congratulations!",
+		"discount_code": "HANNAH",
+		"paypal_ID": "3G2VBYDY9M7AG", #automated buy nowx at payment@elsanow.io
+		"vn_congrats_message": "none !important",
+		})
+
+class CleverSun(View):
+	def get(self ,request):
+		return render(request, 'pages/misslan_template.html', {
+		"name": "CLEVERSUN",
+		"congrats_msg": "Congratulations!",
+		"discount_code": "CLEVERSUN",
+		"paypal_ID": "EMPCCK7W34D5N", #automated buy nowx at payment@elsanow.io
+		"vn_congrats_message": "none !important",
+		})
+
 class Clbsv(View):
 	def get(self ,request):
 		return render(request, 'pages/misslan_template.html', {
@@ -1888,6 +1908,22 @@ class PayPal(View):
 			row = [membership, voucher, formatted_date, amt, discount_percent, month, "PayPal"]
 			sheet.insert_row(row, index=2)
 
+		elif discount_code == 'BDVNCLVS': #Dreamplex
+			sheet = client.open_by_key('1wQ3S4MU0kQ_vNEYd451f6nPCUd4Y18KrVUjuBzjwBZQ').sheet1
+			now = datetime.datetime.now()
+			month = now.strftime("%m")
+			# row = [membership, code, formatted_date, price, discount, month]
+			row = [membership, voucher, formatted_date, amt, discount_percent, month, "PayPal"]
+			sheet.insert_row(row, index=2)
+
+		elif discount_code == 'BDVNHANNAH': #Dreamplex
+			sheet = client.open_by_key('1XSbFA0HysIgnoGAILj6GQvon8ML_ORJtDqgMMRAJREA').sheet1
+			now = datetime.datetime.now()
+			month = now.strftime("%m")
+			# row = [membership, code, formatted_date, price, discount, month]
+			row = [membership, voucher, formatted_date, amt, discount_percent, month, "PayPal"]
+			sheet.insert_row(row, index=2)
+
 	def post_to_gsheet(self, tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, device):
 		DIRNAME = os.path.dirname(__file__)
 		scope = ['https://spreadsheets.google.com/feeds','https://www.googleapis.com/auth/drive']
@@ -2412,14 +2448,15 @@ class Test(View):
 		creds = ServiceAccountCredentials.from_json_keyfile_name(os.path.join(DIRNAME, 'client_secret.json'), scope)
 		client = gspread.authorize(creds)
 		# rev_tracking_sheet = client.open_by_key('1j0hSvPRHqLvdb76iyFigcCEMQGHyS_tK4GsCRoAN0Gw').get_worksheet(0)
-		sheet = client.open_by_key('1bVuL0Mpa-VTZ-o7RoXkBcxnQSshHHpDnwJHu3kcqRaQ').sheet1
+
+		sheet = client.open_by_key('1wQ3S4MU0kQ_vNEYd451f6nPCUd4Y18KrVUjuBzjwBZQ').sheet1
 		# month = sheet.cell(2, 6, value_render_option='FORMULA').value
 		# for voucher in voucher_list:
 		now = datetime.datetime.now()
 		formatted_date = now.strftime("%Y-%m-%d")
 		month = now.strftime("%m")
 		# row = [membership, code, formatted_date, price, discount, month]
-		row = ["testcodelifetime", "INFAYNITEST", formatted_date, "79.99", "20%", month, "PayPal"]
+		row = ["testcodelifetime", "CLEVRSUN", formatted_date, "79.99", "20%", month, "PayPal"]
 		sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 		# month = rev_tracking_sheet.cell(2, 5, value_render_option='FORMULA').value
 		# gross_revenue = rev_tracking_sheet.cell(2, 9, value_render_option='FORMULA').value
