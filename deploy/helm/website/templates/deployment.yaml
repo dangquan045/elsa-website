@@ -39,14 +39,14 @@ spec:
           #            httpGet:
           #              path: /
           #              port: http
-            env:
-              - name: ANSIBLE_VAULT
-                ValueFrom:
-                  secretKeyRef:
-                    name: {{ template "appname" . -}}-secrets
-                    key: ANSIBLE_VAULT
+          env:
+            - name: ANSIBLE_VAULT
+              ValueFrom:
+                secretKeyRef:
+                  name: {{ template "appname" . -}}-secrets
+                  key: ANSIBLE_VAULT
 {{- with .Values.resources }}
-            resources:
+          resources:
 {{ toYaml . | indent 12 }}
 {{- end }}
         - name: {{ .Chart.Name }}
@@ -64,13 +64,13 @@ spec:
 #            httpGet:
 #              path: /
 #              port: http
-            env:
-              - name: ANSIBLE_VAULT
-                ValueFrom:
-                  secretKeyRef:
-                    name: {{ template "appname" . -}}-secrets
-                    key: ANSILE_VAULT
+          env:
+            - name: ANSIBLE_VAULT
+              ValueFrom:
+                secretKeyRef:
+                  name: {{ template "appname" . -}}-secrets
+                  key: ANSILE_VAULT
 {{- with .Values.resources }}
-            resources:
+          resources:
 {{ toYaml . | indent 12 }}
 {{- end }}
