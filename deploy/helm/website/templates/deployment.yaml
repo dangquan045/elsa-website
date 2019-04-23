@@ -39,19 +39,16 @@ spec:
           #            httpGet:
           #              path: /
           #              port: http
+          env:
+            - name: ANSIBLE_VAULT
+              ValueFrom:
+                secretKeyRef:
+                  name: {{ template "appname" . -}}-secrets
+                  key: ANSIBLE_VAULT
+{{- with .Values.resources }}
           resources:
-            limits:
-              memory: {{ .Values.resources.limits.memory | quote }}
-              cpu: {{ .Values.resources.limits.cpu | quote }}
-            requests:
-              memory: {{ .Values.resources.requests.memory | quote }}
-              cpu: {{ .Values.resources.requests.cpu | quote }}
-            env:
-              - name: ANSIBLE_VAULT
-                ValueFrom:
-                  secretKeyRef:
-                    name: {{ template "appname" . -}}-secrets
-                    key: ANSIBLE_VAULT
+{{ toYaml . | indent 12 }}
+{{- end }}
         - name: {{ .Chart.Name }}
           image: "{{ .Values.website.image.repository }}:{{ .Values.website.image.tag }}"
           imagePullPolicy: {{ .Values.website.image.pullPolicy }}
@@ -67,16 +64,13 @@ spec:
 #            httpGet:
 #              path: /
 #              port: http
+          env:
+            - name: ANSIBLE_VAULT
+              ValueFrom:
+                secretKeyRef:
+                  name: {{ template "appname" . -}}-secrets
+                  key: ANSILE_VAULT
+{{- with .Values.resources }}
           resources:
-            limits:
-              memory: {{ .Values.resources.limits.memory | quote }}
-              cpu: {{ .Values.resources.limits.cpu | quote }}
-            requests:
-              memory: {{ .Values.resources.requests.memory | quote }}
-              cpu: {{ .Values.resources.requests.cpu | quote }}
-            env:
-              - name: ANSIBLE_VAULT
-                ValueFrom:
-                  secretKeyRef:
-                    name: {{ template "appname" . -}}-secrets
-                    key: ANSILE_VAULT
+{{ toYaml . | indent 12 }}
+{{- end }}
