@@ -17,6 +17,7 @@ def _refreshToken():
 	REFRESH_TOKEN = "1000.93033e47b0c262fd067fd8fffc20a7af.35b88068027ab1e96e1e4f8b923191c0"
 	URL = "https://accounts.zoho.com/oauth/v2/token?refresh_token=" + REFRESH_TOKEN + "&client_id=" + CLIENT_ID + "&client_secret=" + CLIENT_SECRET + "&grant_type=refresh_token"
 	response = requests.post(URL)
+	print("hit refresh token: ", response.text)
 	ACCESS_TOKEN = json.loads(response.text)["access_token"]
 	return ACCESS_TOKEN
 
@@ -149,7 +150,7 @@ class UpdateShipment(View):
 			token = _getToken()
 		except Exception as e:
 			logging.exception(e)
-			token = Payment.get_oauth_token()
+			token = _refreshToken()
 		print("token", token)
 		return render(request, 'vn/giaohang.html')
 
@@ -161,8 +162,8 @@ class UpdateShipment(View):
 			try:
 				token = _getToken()
 			except Exception as e:
-				logging.exception(e)
-				token = Payment.get_oauth_token()
+				logging.exception("update shipment failed to get token from database", e)
+				token = _refreshToken()
 
 			status_code = int(request.POST.get('status_id'))
 			record_id = request.POST.get('partner_id')
@@ -232,7 +233,7 @@ class UpdateShipment(View):
 
 			headers = {"Authorization": "Zoho-oauthtoken " + token}
 			response = requests.put(url, json=data, headers=headers)
-			print("response", response.text)
+			print("update shipment response", response.text)
 			logging.info("update shipment response", response.text)
 
 			return render(request, 'vn/giaohang.html')
@@ -284,19 +285,23 @@ class Payment(View):
 
 	def get(self, request):
 		try:
-			request.session["access_token"] = self.get_oauth_token()
-			record_id = request.GET.get('record_id')
-			street = request.GET.get('Street')
-			date = request.GET.get('date')
-			payment_method = request.GET.get('payment_method')
+			OAUTH_TOKEN = _getToken()
 		except Exception as e:
 			logging.exception(e)
-
-		REFRESH_TOKEN = "1000.93033e47b0c262fd067fd8fffc20a7af.35b88068027ab1e96e1e4f8b923191c0"
-		try:
+			request.session["access_token"] = self.get_oauth_token()
 			OAUTH_TOKEN = request.session["access_token"]
-		except:
-			OAUTH_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
+
+		record_id = request.GET.get('record_id')
+		street = request.GET.get('Street')
+		date = request.GET.get('date')
+		payment_method = request.GET.get('payment_method')
+
+
+		# REFRESH_TOKEN = "1000.93033e47b0c262fd067fd8fffc20a7af.35b88068027ab1e96e1e4f8b923191c0"
+		# try:
+		# 	OAUTH_TOKEN = request.session["access_token"]
+		# except:
+		# 	OAUTH_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
 		headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
 
 		url="https://www.zohoapis.com/crm/v2/Leads/" + record_id
