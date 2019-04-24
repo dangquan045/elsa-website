@@ -27,13 +27,16 @@ def _refreshToken():
 	return ACCESS_TOKEN
 
 def _getToken():
-
-	t = Token.objects.last()
-	print("t was last updated: ", t.updated)
-	if t.is_expired():
-		t.access_token = _refreshToken()
+	try:
+		t = Token.objects.last()
+		print("t was last updated: ", t.updated)
+		if t.is_expired():
+			t.access_token = _refreshToken()
+			t.save()
+			print("t is expired, t was updated: ", t.updated)
+	except Exception as e:
+		t = Token(access_token=_refreshToken())
 		t.save()
-		print("t is expired, t was updated: ", t.updated)
 
 	return t.access_token
 
