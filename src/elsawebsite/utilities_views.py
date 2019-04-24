@@ -18,22 +18,23 @@ def _refreshToken():
 	URL = "https://accounts.zoho.com/oauth/v2/token?refresh_token=" + REFRESH_TOKEN + "&client_id=" + CLIENT_ID + "&client_secret=" + CLIENT_SECRET + "&grant_type=refresh_token"
 	response = requests.post(URL)
 	print("hit refresh token: ", response.text)
-	ACCESS_TOKEN = json.loads(response.text)["access_token"]
+	try:
+		ACCESS_TOKEN = json.loads(response.text)["access_token"]
+	except Exception as e:
+		logging.exception(e)
+		ACCESS_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
+
 	return ACCESS_TOKEN
 
 def _getToken():
-	try:
-		t = Token.objects.last()
-		print("Grabbing token from database. Before checking expiry", t)
-		if t.is_expired():
-			t.access_token = _refreshToken()
-			t.save()
-			print("t is expired, new token: ", t)
-	except Exception as e:
-		print(e)
-		t = Token(access_token=_refreshToken())
+
+	t = Token.objects.last()
+	print("t was last updated: ", t.updated)
+	if t.is_expired():
+		t.access_token = _refreshToken()
 		t.save()
-	print("final t: ", t)
+		print("t is expired, t was updated: ", t.updated)
+
 	return t.access_token
 
 class TestZoho(View):
@@ -101,8 +102,7 @@ class GiaoHang(View):
 		return render(request, 'vn/giaohang.html')
 
 	def post(self, request):
-		# CLIENT_ID = "1000.UPDDOD1KMBF0616706JNNYMXMTDGAX"
-		# CLIENT_SECRET = "8c942460d344ba841ce49c33bcd4fdeeb8f9b45037"
+
 		records = request.POST.get('record_id')
 		record_ids = records.split(",")
 		# strip white space
@@ -111,14 +111,13 @@ class GiaoHang(View):
 		status = "Success"
 		error = ""
 		try:
-			 # get data from zoho
+			# get data from zoho
 			try:
 				token = _getToken()
 			except:
 				logging.exception(e)
-				token = Payment.get_oauth_token()
+				token = _refreshToken()
 			print("token: ", token)
-			logging.info(token)
 			for record_id in record_ids:
 				if record_id != '':
 					try:
