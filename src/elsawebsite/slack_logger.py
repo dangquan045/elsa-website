@@ -55,32 +55,9 @@ class SlackExceptionHandler(AdminEmailHandler):
 				"short": True,
 			},
 			{
-				"title": "Method",
-				"value": request.method if request else 'No Request',
-				"short": True,
-			},
-			{
-				"title": "Path",
-				"value": request.path if request else 'No Request',
-				"short": True,
-			},
-			{
-				"title": "User",
-				"value": ( (request.user.username + ' (' + str(request.user.pk) + ')'
-						 if request.user.is_authenticated else 'Anonymous' )
-						 if request else 'No Request' ),
-				"short": True,
-			},
-			{
 				"title": "Status Code",
 				"value": record.status_code,
 				"short": True,
-			},
-			{
-				"title": "UA",
-				"value": ( request.META['HTTP_USER_AGENT']
-						 if request and request.META else 'No Request' ),
-				"short": False,
 			},
 			{
 				"title": 'GET Params',
@@ -112,10 +89,10 @@ class SlackExceptionHandler(AdminEmailHandler):
 			# combine final text and prepend it with line breaks
 			# so the details in slack message will fully collapse
 			detail_text = '\r\n\r\n\r\n\r\n\r\n\r\n\r\n' + message[start:end]
-
+			#
 			attachments.append({
 				'color': 'danger',
-				'title': 'Details (Part {})'.format(part + 1),
+			# 	# 'title': 'Details (Part {})'.format(part + 1),
 				'text': detail_text,
 				'ts': time.time(),
 			})
@@ -128,7 +105,7 @@ class SlackExceptionHandler(AdminEmailHandler):
 			'payload': json.dumps({'main_text': main_text,'attachments': attachments}),
 		}
 
-		webhook_url = 'https://hooks.slack.com/services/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'
+		webhook_url = 'https://hooks.slack.com/services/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'
 
 		r = requests.post(webhook_url, data=data)
 		print("r: ", r.text)

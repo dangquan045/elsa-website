@@ -191,7 +191,7 @@ LOGGING = {
 		{
 			'handlers': ['mail_admins'],
 			'propagate': True,
-			'level': 'DEBUG',
+			# 'level': 'DEBUG',
 		},
 	}
 }
