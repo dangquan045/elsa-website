@@ -747,12 +747,12 @@ class IELTS(View):
 		"vn_congrats_message": "none !important",
 		})
 
-class HannaH(View):
+class MaxIP(View):
 	def get(self ,request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "HannaH",
+		"name": "MAXIP",
 		"congrats_msg": "Congratulations!",
-		"discount_code": "HANNAH",
+		"discount_code": "MAXIP",
 		"paypal_ID": "3G2VBYDY9M7AG", #automated buy nowx at payment@elsanow.io
 		"vn_congrats_message": "none !important",
 		})

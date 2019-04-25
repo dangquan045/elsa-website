@@ -16,6 +16,7 @@ class Token(models.Model):
 		return self.access_token
 
 	def is_expired(self):
-		now = timezone.now()
-		expiry = timedelta(seconds=3600)
-		return (now - self.updated) >= expiry
+
+		expiry = timedelta(seconds=3600).total_seconds()
+		print("current time: %s updated time: %s. expiry: %s" % (timezone.now(), self.updated, expiry))
+		return (timezone.now() - self.updated).total_seconds() >= expiry
