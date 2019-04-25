@@ -403,7 +403,12 @@ class AjaxPayment(View):
 	def post(self, request):
 		print("hit ajax payment")
 		try:
-			request.session["access_token"] = Payment.get_oauth_token()
+			OAUTH_TOKEN = _getToken()
+		except Exception as e:
+			logging.exception(e)
+			OAUTH_TOKEN = _refreshToken()
+		try:
+			# request.session["access_token"] = Payment.get_oauth_token()
 			email = request.POST.get('email')
 			membership = request.POST.get('membership')
 			name = request.POST.get('name')
@@ -419,11 +424,7 @@ class AjaxPayment(View):
 			logging.debug("Get Post params failed: ", e)
 
 		url = "https://www.zohoapis.com/crm/v2/Leads"
-		try:
-			OAUTH_TOKEN = _getToken()
-		except Exception as e:
-			logging.exception(e)
-			OAUTH_TOKEN = request.session["access_token"]
+
 		headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
 		data = {
 			"data": [
