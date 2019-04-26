@@ -86,6 +86,8 @@ urlpatterns = [
 
 	# Influencers
 	url(r"^(?i)aesla$", views.Aesla.as_view(), name="aesla"),
+	url(r"^(?i)maxip$", views.MaxIP.as_view(), name="maxip"),
+	url(r"^(?i)cleversun$", views.CleverSun.as_view(), name="cleversun"),
 	url(r"^(?i)apc$", views.APC.as_view(), name="apc"),
 	url(r"^(?i)asemlink$", views.ASEM.as_view(), name="asemlink"),
 	url(r"^(?i)AmericanAccentCourse$", views.AmericanAccentCourse.as_view(), name="AmericanAccentCourse"),
@@ -219,7 +221,7 @@ urlpatterns = [
 	url(r"^googlec54ae7914c848522$", views.GoogleVerify.as_view(), name="googlec54ae7914c848522"),
 
 
-	url(r"^ajax-payment", views.AjaxPayment.as_view(), name="ajax-payment"),
+	url(r"^ajax-payment", utilities_views.AjaxPayment.as_view(), name="ajax-payment"),
 
 	url(r"^v2/home", views.Homev2.as_view(), name="v2-home"),
 	url(r"^products", views.Products.as_view(), name="v2-product"),
@@ -227,6 +229,7 @@ urlpatterns = [
 	url(r"^v2/about", views.Aboutv2.as_view(), name="v2-about"),
 	url(r"^v2/contact", views.Contactv2.as_view(), name="v2-contact"),
 	url(r"^careers", views.Careersv2.as_view(), name="v2-careers"),
+	url(r"^testzoho", utilities_views.TestZoho.as_view(), name="testzoho"),
 	# url(r"^home", views.Homev2.as_view(), name="home"),
 	# url(r"^wedding", views.Wedding.as_view(), name="wedding"),
 	# url(r"^jp", views.Homev2JA.as_view(), name="jp"),

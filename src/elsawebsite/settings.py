@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/1.9/ref/settings/
 """
 import os
 from .email_conf import *
+from django.utils.log import DEFAULT_LOGGING
 from django.utils.translation import ugettext_lazy as _
 
 
@@ -41,6 +42,7 @@ REGION_NAME = "us-east-1" if DEBUG else "us-west-2"
 TABLE_NAME = "ghost-paypal-transactions" if DEBUG else "paypal-transactions"
 
 ALLOWED_HOSTS = ["*"]
+ADMINS = [("vien", "vien@elsanow.io")]
 # GOOGLE RECAPTCHA KEYS
 GOOGLE_RECAPTCHA_SITE_KEY = "YOUR-PUBLIC-KEY"
 GOOGLE_RECAPTCHA_SECRET_KEY = "6Ld8TwcUAAAAAGPbWQztE6Lj48TY1zZcIAFZLwSH"
@@ -81,6 +83,7 @@ INSTALLED_APPS = [
 	# "django.contrib.messages",
 	"django.contrib.staticfiles",
 	"django.contrib.gis.geoip2",
+	"zohoelsa.apps.ZohoelsaConfig",
 	# "axes",
 ]
 
@@ -171,6 +174,27 @@ AUTH_PASSWORD_VALIDATORS = [
 	},
 ]
 
+LOGGING = {
+	'version': 1,
+	'disable_existing_loggers': True,
+	'handlers':
+	{
+		'mail_admins':
+		{
+			'level': 'ERROR',
+			'class': 'elsawebsite.slack_logger.SlackExceptionHandler'
+		}
+	},
+	'loggers':
+	{
+		'django':
+		{
+			'handlers': ['mail_admins'],
+			'propagate': True,
+			# 'level': 'DEBUG',
+		},
+	}
+}
 
 # Internationalization
 # https://docs.djangoproject.com/en/1.9/topics/i18n/
