@@ -136,9 +136,9 @@ DATABASES = {
 	"default": {
 		"ENGINE": "django.db.backends.sqlite3",
 		"NAME": os.environ.get("SQLITE_PATH", DEFAULT_SQLITE_PATH),
-		'TEST': {
-			'MIRROR': 'default',
-		}
+		# 'TEST': {
+		# 	'MIRROR': 'default',
+		# }
 	},
 }
 

@@ -300,6 +300,7 @@ class Payment(View):
 
 		#update database
 		if(record_id != None):
+			print("record id: ", record_id)
 			try:
 				lead = Leads.objects.get(CRMID=record_id)
 				lead.address = street
@@ -331,7 +332,6 @@ class Payment(View):
 			return redirect('vn')
 
 	def post(self, request):
-		print(request.POST)
 		try:
 			OAUTH_TOKEN = _getToken()
 		except Exception as e:
