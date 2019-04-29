@@ -24,7 +24,7 @@ class TestVNOperations(unittest.TestCase):
 			"lead_source": self.lead_source
 		}
 
-		response = requests.post(self.url, json=body)
+		response = requests.post(test_url, data=body)
 		self.assertTrue(200, response.status_code)
 
 	def testCODPaymentMethod(self):
@@ -47,7 +47,7 @@ class TestVNOperations(unittest.TestCase):
 		response = requests.get(test_url, params = PARAMS)
 		self.assertTrue(200, response.status_code)
 
-	
+
 
 if __name__ == '__main__':
 	unittest.main()

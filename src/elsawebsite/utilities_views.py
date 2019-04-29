@@ -9,7 +9,7 @@ from django.views import View
 from django.shortcuts import (redirect, render)
 from django.http import HttpResponse
 
-from zohoelsa.models import Token
+from zohoelsa.models import Token, Leads
 
 def _refreshToken():
 	CLIENT_ID = "1000.UPDDOD1KMBF0616706JNNYMXMTDGAX"
@@ -298,6 +298,14 @@ class Payment(View):
 		date = request.GET.get('date')
 		payment_method = request.GET.get('payment_method')
 
+		#update database
+		if(record_id != None):
+			try:
+				lead = Leads.objects.get(CRMID=record_id)
+				lead.address = street
+				lead.save()
+			except Exception as e:
+				logging.exception(e)
 
 		# REFRESH_TOKEN = "1000.93033e47b0c262fd067fd8fffc20a7af.35b88068027ab1e96e1e4f8b923191c0"
 		# try:
@@ -323,6 +331,7 @@ class Payment(View):
 			return redirect('vn')
 
 	def post(self, request):
+		print(request.POST)
 		try:
 			OAUTH_TOKEN = _getToken()
 		except Exception as e:
@@ -343,6 +352,13 @@ class Payment(View):
 				account = "US Account"
 			utm_source = request.POST.get('source')
 			utm_campaign = request.POST.get('campaign')
+		except Exception as e:
+			logging.exception(e)
+
+		# save lead to database
+		try:
+			lead = Leads(email=email, name=name, phone=phone, membership=membership, lead_source=lead_source,utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign)
+			lead.save()
 		except Exception as e:
 			logging.exception(e)
 
@@ -372,6 +388,9 @@ class Payment(View):
 
 			json_data = json.loads(response.text)["data"][0]
 			id = json_data['details']['id']
+			#update CRM ID
+			lead.CRMID = id
+			lead.save()
 			return render(request, 'vn/pay_now.html',
 			{
 				'paypal_ID' : paypal_ID,
@@ -422,6 +441,11 @@ class AjaxPayment(View):
 		except Exception as e:
 			print("error error", e)
 			logging.debug("Get Post params failed: ", e)
+		try:
+			lead = Leads(email=email, name=name, phone=phone, membership=membership, lead_source=discount_code,utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign)
+			lead.save()
+		except Exception as e:
+			logging.exception(e)
 
 		url = "https://www.zohoapis.com/crm/v2/Leads"
 
@@ -445,6 +469,8 @@ class AjaxPayment(View):
 			response = requests.post(url, json=data, headers=headers)
 			json_data = json.loads(response.text)["data"][0]
 			id = json_data['details']['id']
+			lead.CRMID = id
+			lead.save()
 		except Exception as e:
 			logging.exception(e)
 

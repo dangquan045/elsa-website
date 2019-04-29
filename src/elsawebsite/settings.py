@@ -136,7 +136,10 @@ DATABASES = {
 	"default": {
 		"ENGINE": "django.db.backends.sqlite3",
 		"NAME": os.environ.get("SQLITE_PATH", DEFAULT_SQLITE_PATH),
-	}
+		'TEST': {
+			'MIRROR': 'default',
+		}
+	},
 }
 
 # # Database
@@ -173,6 +176,8 @@ AUTH_PASSWORD_VALIDATORS = [
 				"NumericPasswordValidator",
 	},
 ]
+
+# slack logs
 
 LOGGING = {
 	'version': 1,
