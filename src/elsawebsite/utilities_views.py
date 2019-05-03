@@ -474,3 +474,4 @@ class AjaxPayment(View):
 			return HttpResponse(json.dumps({'record_id' : id}), content_type='application/json')
 		except Exception as e:
 			logging.exception(e)
+			return HttpResponse(json.dumps({'record_id' : ''}), content_type='application/json')
