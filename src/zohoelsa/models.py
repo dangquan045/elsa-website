@@ -32,6 +32,7 @@ class Leads(models.Model):
 	utm_source = models.CharField(max_length=100, null=True)
 	utm_campaign = models.CharField(max_length=100, null=True)
 	facebook_adset = models.CharField(max_length=100, null=True)
+	created = models.DateTimeField(auto_now_add=True)
 
 	def __str__(self):
 		return self.email
