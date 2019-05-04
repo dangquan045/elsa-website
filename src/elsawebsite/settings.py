@@ -233,3 +233,7 @@ PROJECT_PATH = os.path.join(os.path.dirname(__file__))
 LOCALE_PATHS = [
 	PROJECT_PATH + '/locale'
 ]
+
+
+CRM_LOGIN_EMAIL = 'pm@elsanow.io'
+CRM_LOGIN_PASSWORD = '1C6dS-@*262x-OR'
