@@ -1,0 +1,106 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Filter Data</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css">
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css">
+    <link rel='stylesheet prefetch'
+          href='http://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.3.0/css/datepicker.css'>
+
+</head>
+<body>
+<div class="container">
+    <h2>Lọc dữ liệu</h2>
+    <form id="filter-form" role="form" class="form-horizontal">
+        <div class="form-group">
+            <div class="col-sm-3">
+                <label for="phone">Phone</label>
+                <input type="text" name="phone" class="form-control" id="phone" placeholder="Phone">
+            </div>
+            <div class="col-sm-3">
+                <label for="facebook_adset">Facebook adset</label>
+                <input type="text" name="facebook_adset" class="form-control" id="facebook_adset" placeholder="Facebook adset">
+            </div>
+            <div class="col-sm-3">
+                <label for="utm_source">Created Date</label>
+                <div id="datepicker"  class="input-group date" data-date-format="dd-mm-yyyy">
+                    <input class="form-control" name="created" id="created" readonly type="text"/>
+                    <span class="input-group-addon"><i class="glyphicon glyphicon-calendar"></i></span>
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="col-sm-9">
+                <input type="hidden" name="type_filter" id="type-filter" value="json">
+                <button onclick="statistics.resetForm()" type="button" class="btn btn-danger pull-right">Reset</button>
+
+                <button onclick="statistics.exportCSV()" style="margin-right: 5px;" type="button"
+                                        class="btn btn-warning pull-right">Export
+                                </button>
+                <button onclick="statistics.filterData()" style="margin-right: 5px;" type="button"
+                        class="btn btn-success pull-right">Filter
+                </button>
+
+            </div>
+        </div>
+    </form>
+    <hr>
+</div>
+<div class="container">
+    <table class="table table-bordered">
+        <thead>
+        <tr>
+            <th>Membership</th>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>Lead source</th>
+            <th>Address</th>
+            <th>CRM ID</th>
+            <th>Source</th>
+            <th>Campaign</th>
+            <th>Facebook adset</th>
+            <th>Created</th>
+        </tr>
+        </thead>
+        <tbody id="table-filters">
+
+
+        </tbody>
+    </table>
+    <div class="loader" style="display: none"></div>
+</div>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.0/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/js/bootstrap.min.js"></script>
+    <script src='http://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.3.0/js/bootstrap-datepicker.js'></script>
+<script src="{% static "assets/v2/scripts/ejs.min.js" %}?t=1539184848"></script>
+<script src="{% static "assets/v2/scripts/popup.js" %}?t=1539184848"></script>
+<script src="{% static "assets/crm/js/statistics.js" %}?t=1539184848"></script>
+
+<style>
+    .loader {
+        border: 16px solid #f3f3f3; /* Light grey */
+        border-top: 16px solid #3498db; /* Blue */
+        border-radius: 50%;
+        width: 120px;
+        height: 120px;
+        animation: spin 2s linear infinite;
+        margin: 0 auto;
+
+    }
+
+    @keyframes spin {
+        0% {
+            transform: rotate(0deg);
+        }
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+</style>
+</body>
+</html>
