@@ -4,10 +4,14 @@ import logging
 import requests
 import sys
 import urllib
+import csv
 
 from django.views import View
 from django.shortcuts import (redirect, render)
 from django.http import HttpResponse
+from django.core import serializers
+from django.utils import timezone
+from django.conf import settings
 
 from zohoelsa.models import Token, Leads
 
@@ -474,3 +478,57 @@ class AjaxPayment(View):
 			return HttpResponse(json.dumps({'record_id' : id}), content_type='application/json')
 		except Exception as e:
 			logging.exception(e)
+
+
+class Statistics(View):
+		def get(self, request):
+			return render(request, 'crm/login.html')
+
+		def post(self, request):
+			email = request.POST.get('email', '')
+			password = request.POST.get('password', '')
+			if email == settings.CRM_LOGIN_EMAIL and password == settings.CRM_LOGIN_PASSWORD:
+				return render(request, 'crm/statistics.html')
+			else:
+				return render(request, 'crm/login.html')
+
+
+def _export_csv(leads):
+	output = []
+	response = HttpResponse(content_type='text/csv')
+	writer = csv.writer(response)
+	writer.writerow(['Membership', 'Name', 'Phone', 'Email', 'Lead source',
+					 'Address', 'CRMID', 'UTM source', 'UTM campaign',
+					 'Facebook adset', 'Created'])
+	for lead in leads:
+
+		output.append([lead.membership,
+					   lead.name, lead.phone,
+					   lead.email, lead.lead_source,
+					   lead.address, lead.CRMID,
+					   lead.utm_source, lead.utm_campaign,
+					   lead.facebook_adset, lead.created])
+	writer.writerows(output)
+	return response
+
+
+class AjaxFilters(View):
+
+		def get(self, request):
+			phone = request.GET.get('phone', '')
+			facebook_adset = request.GET.get('facebook_adset', '')
+			created = request.GET.get('created')
+			type = request.GET.get('type_filter', 'json')
+			try:
+				date_time_obj = datetime.datetime.strptime(created, '%d-%m-%Y')
+				created = date_time_obj.date()
+			except Exception as e:
+				created = timezone.now()
+
+			leads = Leads.objects.filter(phone__contains=phone,
+										 facebook_adset__contains=facebook_adset,
+										 created__contains=created).order_by('-created').all()
+			if type == 'json':
+				return HttpResponse(serializers.serialize('json', leads), content_type='application/json')
+			else:
+				return _export_csv(leads)

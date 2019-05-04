@@ -1,0 +1,21 @@
+<% if(filters.length > 0){
+for(i=0;i<=filters.length;i++){
+if(filters[i]){ %>
+<tr>
+    <td><%= filters[i].fields.membership%></td>
+    <td><%= filters[i].fields.name%></td>
+    <td><%= filters[i].fields.phone%></td>
+    <td><%= filters[i].fields.email%></td>
+    <td><%= filters[i].fields.lead_source%></td>
+    <td><%= filters[i].fields.address%></td>
+    <td><%= filters[i].fields.CRMID%></td>
+    <td><%= filters[i].fields.utm_source%></td>
+    <td><%= filters[i].fields.utm_campaign%></td>
+    <td><%= filters[i].fields.facebook_adset%></td>
+    <td><%= filters[i].fields.created%></td>
+</tr>
+<% }}}else { %>
+<tr>
+    <td colspan="11" style="text-align: center;">NO DATA</td>
+</tr>
+<% } %>
