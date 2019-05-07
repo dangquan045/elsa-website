@@ -532,3 +532,18 @@ class AjaxFilters(View):
 				return HttpResponse(serializers.serialize('json', leads), content_type='application/json')
 			else:
 				return _export_csv(leads)
+
+
+class CheckPayment(View):
+		def get(self, request):
+			phone = request.GET.get('phone', '')
+			can_payment = True
+
+			check = Leads.objects.filter(phone=phone).last()
+			if check:
+				now = timezone.now()
+				time_check = now - check.created
+				if time_check.total_seconds() / 60 < 5:
+					can_payment = False
+
+			return HttpResponse(json.dumps({'can_payment': can_payment}), content_type='application/json')

@@ -873,7 +873,7 @@
 			<div class="row">
 				<div class="form-holder col-md-10 col-md-offset-1 col-xs-12">
                          {% if is_one_year %}
-                             <form action="/payment-vn-1-year" method="POST">
+                             <form  id="payment-form" action="/payment-vn-1-year" method="POST">
                             <div class="row" style="margin-bottom: 10px;">
                                  <div class="col-md-12 col-xs-12 pull-right text-center">
                                      <center>
@@ -890,7 +890,7 @@
                                  </div>
                              </div>
                          {% else %}
-                             <form action="/payment-vn-lifetime" method="POST">
+                             <form  id="payment-form" action="/payment-vn-lifetime" method="POST">
 
                              <div class="row" style="margin-bottom: 10px;">
                                  <div class="col-md-12 col-xs-12 pull-right text-center">
@@ -966,6 +966,11 @@
 												<input type="email" placeholder="Email *" class="form-control" id="email" name="email" required>
 											</div>
 									</div>
+                                    <div class="row" >
+										<div id="msg-err" class="col-md-12 ">
+
+											</div>
+									</div>
 								</div>
 								<input type="hidden" name="facebook_adset" value="{{facebook_adset}}">
 								<input type="hidden" name="source" value="{{source}}">
@@ -996,9 +1001,9 @@
 							</select>
 						</div> -->
 						<div class="row text-center">
-							<button type="submit" class="btn buttonred">
-								ĐĂNG KÝ NGAY
-							</button>
+                            <button type="button" class="btn buttonred " id="load" data-loading-text="<i class='fa fa-circle-o-notch fa-spin'></i> Đang xử lý">
+                                ĐĂNG KÝ NGAY
+                            </button>
 							<br/><br/><br/>
 							<p class="note">
 								Ước mơ nói tiếng Anh hay - trong tầm tay với ELSA mỗi ngày!

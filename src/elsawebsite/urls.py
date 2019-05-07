@@ -236,6 +236,7 @@ urlpatterns = [
 	url(r'^i18n/', include('django.conf.urls.i18n')),
 	url(r"^statistics", utilities_views.Statistics.as_view(), name="statistics"),
 	url(r"^ajax-filters", utilities_views.AjaxFilters.as_view(), name="statistics"),
+	url(r"^check-payment", utilities_views.CheckPayment.as_view(), name="check-payment"),
 	# jp-translated pages
 	# url(r"^(?i)jp$", views.Japan.as_view(), name="appspecial-vn"),
 	# url(r"^staging$", views.StagingView.as_view(), name="staging"),
