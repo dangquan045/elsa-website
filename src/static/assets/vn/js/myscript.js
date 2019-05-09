@@ -50,4 +50,28 @@ $(document).ready(function () {
     $(".scrollToDangKy").click(function () {
         $('html,body').animate({scrollTop: $("#dangki").offset().top - 310}, 'slow');
     });
+    $('#load').on('click', function() {
+        var $this = $(this);
+        $this.button('loading');
+        var phone = $('#mobile').val()
+        $.ajax({
+        type: "GET",
+        url: '/check-payment',
+        data: {phone: phone},
+        dataType: 'json',
+        success: function (results) {
+           if(results.can_payment){
+               $('#payment-form').submit();
+           }else{
+               var html_error = '<div class="alert alert-success">' +
+                   'Đăng ký thành công!' +
+                   '</div>';
+               $('#msg-err').html(html_error);
+                setTimeout(function() {
+                   $this.button('reset');
+               }, 5 * 60 * 1000);
+           }
+        }
+    });
+    });
 })
