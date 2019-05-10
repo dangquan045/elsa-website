@@ -18,7 +18,7 @@ statistics.filterData = function () {
         data: $('#filter-form').serialize(),
         dataType: 'json',
         success: function (results) {
-            $('#table-filters').html(new EJS({url: '/assets/crm/tpl/statistics.ejs?v=1'}).render({filters: results}));
+            $('#table-filters').html(new EJS({url: '/static/assets/crm/tpl/statistics.ejs?v=1'}).render({filters: results}));
             $('.loader').hide();
         }
     });
