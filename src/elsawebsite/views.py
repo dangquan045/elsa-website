@@ -2367,6 +2367,9 @@ class SignUp(View):
 			return render(request, 'pages/login.html', {"error": "Email already exists. Please sign in."})
 
 def resetPassword(request):
+	if request.method == 'GET':
+		return redirect('login')
+
 	if request.method == 'POST':
 		email = request.POST.get('email')
 		server = request.POST.get('pw-server')
