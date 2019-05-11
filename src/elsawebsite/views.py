@@ -1179,6 +1179,14 @@ class Phil(View):
 		"influencer_logo_img": "EE-Logo"
 		})
 
+class SantaBanta(View):
+	def get(self, request):
+		return render(request, 'promo_campaigns/english_template_newprice.html', {
+		"name": "Santabanta",
+		"discount_code": "SANTABANTA",
+		"paypal_ID": "88T7L55M3UPBY", #buy now
+		})
+
 class ToFluency(View):
 	def get(self, request):
 		return render(request, 'promo_campaigns/english_template_newprice.html', {
@@ -1880,6 +1888,17 @@ class PayPal(View):
 
 		if discount_code == 'INFKINYJA':
 			sheet = client.open_by_key('1b20UK8Az-8HrDvT1TXeozHLd-LlBjAAQnKtJZhJyDME').sheet1
+			month = sheet.cell(2, 5, value_render_option='FORMULA').value
+			discount = sheet.cell(2, 6, value_render_option='FORMULA').value
+			usd = sheet.cell(2, 7, value_render_option='FORMULA').value
+			note = ""
+			rev_share = sheet.cell(2, 9, value_render_option='FORMULA').value
+			for voucher in voucher_list:
+				row = [membership, voucher, customer_email, formatted_date, month, discount, usd, note, rev_share]
+				sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+
+		elif discount_code == 'INFSABA':
+			sheet = client.open_by_key('1mxcRZc1XUlHv5d9U11w_KBKustc53QM5svxit8o_pVk').sheet1
 			month = sheet.cell(2, 5, value_render_option='FORMULA').value
 			discount = sheet.cell(2, 6, value_render_option='FORMULA').value
 			usd = sheet.cell(2, 7, value_render_option='FORMULA').value
