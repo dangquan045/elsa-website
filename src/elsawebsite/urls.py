@@ -241,6 +241,8 @@ urlpatterns = [
 	# jp-translated pages
 	# url(r"^(?i)jp$", views.Japan.as_view(), name="appspecial-vn"),
 	# url(r"^staging$", views.StagingView.as_view(), name="staging"),
+
+	url(r"^dhl/", include('dhl.urls'))
 ]
 
 urlpatterns += i18n_patterns(
