@@ -757,6 +757,16 @@ class MaxIP(View):
 		"vn_congrats_message": "none !important",
 		})
 
+class NhatNgheTinh(View):
+	def get(self ,request):
+		return render(request, 'pages/misslan_template.html', {
+		"name": "Nhat Nghe Tinh",
+		"congrats_msg": "Congratulations!",
+		"discount_code": "NHATNGHETINH",
+		"paypal_ID": "RHK5MH5TPTLQS", #automated buy nowx at payment@elsanow.io
+		"vn_congrats_message": "none !important",
+		})
+
 class CleverSun(View):
 	def get(self ,request):
 		return render(request, 'pages/misslan_template.html', {
