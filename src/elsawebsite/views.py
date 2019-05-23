@@ -11,6 +11,7 @@ import requests
 import sys
 import urllib
 import random
+import hashlib
 # from urllib.parse import unquote
 
 from boto3.dynamodb.conditions import Key, Attr
@@ -1371,6 +1372,29 @@ class ElsaVN(View):
 		# 'paypal_ID': '2PJCQ3AV6RLFA',
 		# # 'membership': 'lifetime_membership'
 		# })
+	#
+	#
+
+class ElsaVNTest(View):
+	def get(self, request):
+		try:
+			facebook_adset = request.GET.get('utm_medium')
+			# print("facebook_adset/", type(facebook_adset), facebook_adset)
+		except Exception as e:
+			logging.debug("try getting utm_medium failed: ", e)
+			facebook_adset = " "
+
+		source = request.GET.get('utm_source')
+		campaign = request.GET.get('utm_campaign')
+		return render(request, 'vn/new_index_test.html', {"facebook_adset": facebook_adset,
+													 "source": source,
+													 "campaign": campaign,
+													 "lead_source": "LP1"
+													 })
+		# return render(request, 'vn/index.html', {
+		# 'paypal_ID': '2PJCQ3AV6RLFA',
+		# # 'membership': 'lifetime_membership'
+		# })
 
 class FamilyPromotion(View):
 	def get(self, request):
@@ -2093,6 +2117,552 @@ class PayPal(View):
 		else:
 			return render(request, page_template, {"error_message": "Your payment did not go through. Please try again"})
 
+class Payoo(View):
+
+	def get_discount_percent(self, membership, amt):
+		if(membership == 'lifetime_membership'):
+			if(amt == 90.26):
+				full_price = 452
+			elif(amt == 98.99):
+				full_price = 494.99
+			elif(amt == 85.81):
+				return 79
+			else:
+				full_price = 400
+			return math.ceil((1 - (amt / full_price))*100)
+		elif(membership == 'three_months_credit'):
+			if (amt == 11.49):
+				return 10
+			elif (amt == 9.99):
+				return 20
+			else:
+				return 0
+		elif(membership == 'six_months_credit'):
+			if (amt == 18.99):
+				return 10
+			elif (amt == 16.99):
+				return 20
+			else:
+				return 0
+		elif(membership == 'one_year_credit'):
+			if(amt == 34.35):
+				return math.floor((1 - (amt / 43))*100)
+			elif(amt == 43):
+				return math.floor((1 - (amt / 54))*100)
+			elif(amt == 52.99):
+				return math.floor((1 - (amt / 65))*100)
+			elif(amt == 59.99):
+				return math.floor((1 - (amt / 75))*100)
+			elif(amt == 29.99):
+				return 28
+			return math.floor((1 - (amt / 30))*100)
+		elif(membership == 'one_month_credit'):
+			return math.floor((1 - (amt / 4))*100)
+
+	def check_voucher_created(self, tx):
+		table = self.get_dynamodb_table()
+		response = table.query(
+			KeyConditionExpression=Key('Transaction_ID').eq(tx)
+		)
+		if response['Count'] == 0:
+			return False
+		return True
+
+	def get_dynamodb_table(self):
+		dynamodb = boto3.resource(
+			'dynamodb',
+			aws_access_key_id=settings.AWS_ACCESS_KEY_ID,
+			aws_secret_access_key=settings.AWS_SECRET_ACCESS_KEY,
+			region_name=settings.REGION_NAME
+		)
+		return dynamodb.Table(settings.TABLE_NAME)
+
+	def get_session_token(self):
+		LOGIN_URL = settings.VOUCHER_LOGIN_URL
+		TOKEN = settings.PRODUCTION_TOKEN
+		headers = {"x-access-token": TOKEN}
+		body = {"email":"voucher@elsanow.io","password":"vienvien2elsa"}
+		try:
+			response = requests.post(LOGIN_URL, headers=headers, json=body, verify=False)
+		except:
+			print("Body: ", body)
+			print("Headers: ", headers)
+			print("Response: ", response.status_code)
+		if response.status_code == 200:
+			session_token = json.loads(response.text)['session']
+			return session_token
+
+	def get_voucher(self, session_token, voucher_json):
+		VOUCHER_URL = settings.VOUCHER_CREATION_URL
+		TOKEN = settings.PRODUCTION_TOKEN
+		headers = {"x-access-token": TOKEN, "x-session-token": session_token}
+		body = voucher_json
+
+		try:
+			response = requests.post(VOUCHER_URL, headers=headers, json=body, verify=False)
+			obj = json.loads(response.text)
+			return obj["vouchers"]
+		except:
+			raise Exception('[500] Internal Server Error. Please contact support@elsanow.io')
+
+	def send_email(self, name, to_email, voucher_list, discount_code, country):
+		if(country == 'VN'):
+			plaintext = get_template('emails/voucher-payoo-vn.txt')
+			htmly = get_template('emails/voucher-payoo-vn.html')
+		elif(country == 'JP'):
+			plaintext = get_template('emails/voucher-payoo-jp.txt')
+			htmly = get_template('emails/voucher-payoo-jp.html')
+		else:
+			plaintext = get_template('emails/voucher-payoo-en.txt')
+			htmly = get_template('emails/voucher-payoo-en.html')
+
+		d = Context({ 'name': name, 'voucher_list': voucher_list, 'discount_code':discount_code, 'customer_email': to_email})
+		subject, from_email = 'Welcome to ELSA Pro', settings.EMAIL_HOST_USER
+		to_list = ['hung@elsanow.io', to_email]
+		text_content = plaintext.render(d.flatten())
+		html_content = htmly.render(d.flatten())
+		msg = EmailMultiAlternatives(subject, text_content, from_email, to_list)
+		msg.attach_alternative(html_content, "text/html")
+		try:
+			msg.send()
+		except Exception as e:
+			logging.debug("Send Email failed: ", e)
+			print("Send Email failed: ", e)
+
+	def login_to_fpt(self):
+		FPT_LOGIN_URL = 'http://elsa.cuachungta.com/api/v1/login'
+		body = {"email": 'admin@gmail.com', "password": '123456'}
+		response = requests.post(FPT_LOGIN_URL, json=body)
+		token = False
+		if (json.loads(response.text)['status'] == 'success'):
+			token = json.loads(response.text)['data']['token']
+		return token
+
+
+	def send_to_fpt(self, name, email, voucher_list, phone, membership):
+		token = self.login_to_fpt()
+		if token:
+			product_code = '3months'
+			if (membership == 'lifetime_membership'):
+				product_code = 'lifetime'
+			elif (membership == 'one_year_credit'):
+				product_code = '1year'
+			elif (membership == 'six_months_credit'):
+				product_code = '6months'
+			FPT_API_URL = 'http://elsa.cuachungta.com/api/v1/orders/create-order'
+			body = {"phone": phone, "email": email, "name": name, "payment_status": 1, "delivery_status_code": 0, "product_code": product_code}
+			headers = {"Authorization": 'Bearer %s' %token}
+			response = requests.post(FPT_API_URL, headers=headers, json=body)
+
+	def post_to_dynamodb(self, tx, discount_percent, voucher_list, customer_email, discount_code, membership):
+		table = self.get_dynamodb_table()
+		now = datetime.datetime.now()
+		formatted_date = now.strftime("%Y-%m-%d %H:%M")
+
+		for voucher in voucher_list:
+			table.put_item(
+				Item={
+					'Transaction_ID' : tx,
+					'membership_type': membership,
+					'discount_code': discount_code,
+					'voucher': voucher,
+					'discount_percent': str(discount_percent),
+					'customer_email': customer_email,
+					'date': formatted_date
+				}
+			)
+
+	def get_voucher_list(self, tx):
+		voucher_list = []
+		table = self.get_dynamodb_table()
+		response = table.query(
+			KeyConditionExpression=Key('Transaction_ID').eq(tx)
+		)
+		for i in range (0, response['Count']):
+			voucher_list.append(response['Items'][0]['voucher'])
+		return voucher_list
+
+
+	def post_to_gsheet(self, tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, device):
+		DIRNAME = os.path.dirname(__file__)
+		scope = ['https://spreadsheets.google.com/feeds','https://www.googleapis.com/auth/drive']
+		creds = ServiceAccountCredentials.from_json_keyfile_name(os.path.join(DIRNAME, 'client_secret.json'), scope)
+		client = gspread.authorize(creds)
+		now = datetime.datetime.now()
+		formatted_date = now.strftime("%Y-%m-%d")
+		sheet = client.open_by_key('1wPEdCJgHd4-o5mV3rcOkoF47AzXEVRYrGy44yvEjK78').sheet1
+		month = sheet.cell(2, 8, value_render_option='FORMULA').value
+		for voucher in voucher_list:
+			row = [tx, membership, discount_percent, discount_code, voucher, customer_email, formatted_date, month, "", amt]
+			sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+
+	def get(self, request):
+		try:
+			device = get_device(request)
+			print("device: ", device)
+		except Exception as e:
+			logging.debug("get device failed")
+			device = "Unknown"
+		try:
+			country = _getIP(request)
+			if(country == 'VN'):
+				page_template = 'pages/paypal-vn.html'
+			elif(country == 'JP'):
+				page_template = 'pages/paypal-jp.html'
+			else:
+				page_template = 'pages/paypal.html'
+		except Exception as e:
+			logging.debug("get IP failed: ", e)
+			print("get IP failed: ", e)
+			page_template = 'pages/paypal.html'
+
+		try:
+			tx = request.GET.get('order_no')
+			session = request.GET.get('session')
+			order_no = request.GET.get('order_no')
+			transaction_status = request.GET.get('status')
+			checksum = request.GET.get('checksum')
+			totalAmount = request.GET.get('totalAmount')
+		except Exception as e:
+			logging.debug("get params failed: ", e)
+			print("get params failed: ", e)
+
+		payoo_key = settings.PAYOO_KEY
+		string_check = '%s%s.%s.%s'%(payoo_key, session, order_no, transaction_status)
+		payoo_checksum = hashlib.sha512(string_check.encode()).hexdigest()
+
+		if checksum != payoo_checksum:
+			return render(request, page_template, {"error_message": "Your payment did not go through. Please try again"})
+
+
+		try:
+			voucher_created = self.check_voucher_created(tx)
+		except Exception as e:
+			print("Voucher created failed: ", e)
+			print("Current Transaction ID", tx)
+
+		if(transaction_status == '1'):
+			fields = session.split('__')
+			quantity = 1
+			membership = fields[0]
+			phone = fields[1]
+			name = fields[2]
+			customer_email = fields[2]
+			discount_code = fields[3]
+			customer_country = 'VN'
+
+			if(customer_country == 'VN'):
+				page_template = 'pages/paypal-vn.html'
+			elif(customer_country == 'JP'):
+				page_template = 'pages/paypal-jp.html'
+			else:
+				page_template = 'pages/paypal.html'
+			print("residence_country: ", customer_country, page_template)
+
+			quantity = 1
+			discount_percent = self.get_discount_percent(str(membership), float(totalAmount))
+
+			voucher_json = {
+				"name": "automated_voucher",
+				"type": "subscription",
+				"value": str(membership),
+				"quantity": int(quantity),
+				"expire_at": '30180914',
+				"number_of_uses": 1,
+				"allow_multiple": True,
+				"discount": str(discount_percent),
+				"prefix": str(discount_code).replace(" ", "_"),
+				"price": float(totalAmount)
+			}
+			customer_email = customer_email.replace('%2540', '@')
+			customer_email = customer_email.replace('%40', '@')
+
+			if voucher_created == False:
+				session_token = self.get_session_token()
+				voucher_list = self.get_voucher(session_token, voucher_json)
+				self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code),
+									str(membership), totalAmount, device)
+				self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
+				self.send_email(customer_email, customer_email, voucher_list, discount_code, customer_country)
+				self.send_to_fpt(name, customer_email, voucher_list, phone, str(membership))
+				return render(request, page_template, {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
+			else:
+				voucher_list = self.get_voucher_list(tx)
+				return render(request, page_template, {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
+		else:
+			return render(request, page_template, {"error_message": "Your payment did not go through. Please try again"})
+class Payment(View):
+	@classmethod
+	def get_oauth_token(self):
+		CLIENT_ID = "1000.UPDDOD1KMBF0616706JNNYMXMTDGAX"
+		CLIENT_SECRET = "8c942460d344ba841ce49c33bcd4fdeeb8f9b45037"
+		REFRESH_TOKEN = "1000.93033e47b0c262fd067fd8fffc20a7af.35b88068027ab1e96e1e4f8b923191c0"
+		URL = "https://accounts.zoho.com/oauth/v2/token?refresh_token=" + REFRESH_TOKEN + "&client_id=" + CLIENT_ID + "&client_secret=" + CLIENT_SECRET + "&grant_type=refresh_token"
+		try:
+			response = requests.post(URL)
+			ACCESS_TOKEN = json.loads(response.text)["access_token"]
+			print("REQUEST ACCESS TOKEN RESPONSE: ", json.loads(response.text))
+			return ACCESS_TOKEN
+		except Exception as e:
+			logging.exception(e)
+			return ""
+
+	def get(self, request):
+		try:
+			OAUTH_TOKEN = _getToken()
+		except Exception as e:
+			logging.exception(e)
+			request.session["access_token"] = self.get_oauth_token()
+			OAUTH_TOKEN = request.session["access_token"]
+
+		record_id = request.GET.get('record_id')
+		street = request.GET.get('Street')
+		date = request.GET.get('date')
+		payment_method = request.GET.get('payment_method')
+
+		#update database
+		if(record_id != None):
+			print("record id: ", record_id)
+			try:
+				lead = Leads.objects.get(CRMID=record_id)
+				lead.address = street
+				lead.save()
+			except Exception as e:
+				logging.exception(e)
+
+		# REFRESH_TOKEN = "1000.93033e47b0c262fd067fd8fffc20a7af.35b88068027ab1e96e1e4f8b923191c0"
+		# try:
+		# 	OAUTH_TOKEN = request.session["access_token"]
+		# except:
+		# 	OAUTH_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
+		headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
+
+		try:
+			url="https://www.zohoapis.com/crm/v2/Leads/" + record_id
+			data = {
+				"data": [{
+					"Street": street,
+					"Description": date,
+					"GCLID": "CMPjuu-Xx78CFRSTjgodPHsA3Q",
+				}],
+				"wf_trigger": "true"
+			}
+			response = requests.put(url, json=data, headers=headers)
+			return render(request, 'vn/pay_now.html', {"submitted_msg": "Done", "payment_method": payment_method})
+		except Exception as e:
+			logging.exception(e)
+			return redirect('vn')
+
+	@classmethod
+	def genarate_payoo_order(self, amount_order, order_description, membership, name, phone, email, order_no, lead_source):
+
+		order_description = urllib.parse.quote(order_description)
+		shop_back_url = urllib.parse.quote('http://localhost:8000/payoo')
+		notify_url = urllib.parse.quote('http://localhost:8000/notify_payoo')
+		today = timezone.now()
+		next_day = today + datetime.timedelta(days=2)
+		order_ship_date = next_day.strftime('%d/%m/%Y')
+		validity_time = next_day.strftime('%Y%m%d%H%M%S')
+		session = '%s__%s__%s__%s'%(membership, phone, email, lead_source)
+
+		customer_info = '<customer>' \
+							'<name>'+name+'</name>' \
+							'<phone>'+phone+'</phone>' \
+							'<address></address>' \
+							'<email>'+email+'</email>' \
+						'</customer>'
+
+		xml_order = '<shops>' \
+						'<shop>' \
+							'<username>'+settings.PAYOO_USERNAME+'</username>' \
+							'<shop_id>'+settings.PAYOO_SHOP_ID+'</shop_id>' \
+							'<session>'+session+'</session>' \
+							'<shop_title>'+settings.SHOP_TITLE+'</shop_title>' \
+							'<shop_domain>https://elsaspeak.com</shop_domain>' \
+							'<shop_back_url>'+shop_back_url+'</shop_back_url>' \
+							'<order_no>'+order_no+'</order_no>' \
+							'<order_cash_amount>'+amount_order+'</order_cash_amount>' \
+							'<order_ship_date>'+order_ship_date+'</order_ship_date>' \
+							'<order_ship_days>1</order_ship_days>' \
+							'<order_description>'+order_description+'</order_description>' \
+							'<notify_url>'+notify_url+'</notify_url>' \
+							'<validity_time>'+validity_time+'</validity_time>' \
+							+ customer_info +\
+						'</shop>' \
+					'</shops>'
+
+		return xml_order
+
+	def post(self, request):
+		try:
+			OAUTH_TOKEN = _getToken()
+		except Exception as e:
+			logging.exception(e)
+			request.session["access_token"] = self.get_oauth_token()
+			OAUTH_TOKEN = request.session["access_token"]
+		try:
+			email = request.POST.get('email')
+			membership = request.POST.get('membership')
+			name = request.POST.get('name')
+			phone = request.POST.get('phone')
+			memberships = request.POST.get('memberships')
+			lead_source = request.POST.get('lead_source')
+			facebook_adset = request.POST.get('facebook_adset')
+			if facebook_adset[:3] == 'FA2':
+				account = "VN Account"
+			else:
+				account = "US Account"
+			utm_source = request.POST.get('source')
+			utm_campaign = request.POST.get('campaign')
+		except Exception as e:
+			logging.exception(e)
+
+		# save lead to database
+		try:
+			lead = Leads(email=email, name=name, phone=phone, membership=membership, lead_source=lead_source,utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign)
+			lead.save()
+		except Exception as e:
+			logging.exception(e)
+
+		paypal_ID = '2PJCQ3AV6RLFA'
+		url = "https://www.zohoapis.com/crm/v2/Leads"
+
+			# OAUTH_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
+		headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
+		data = {
+			"data": [
+			{
+				"Last_Name": name,
+				"Phone": phone,
+				"Email": email,
+				"Lead_Source": lead_source,
+				"Package" : membership,
+				"FB_AD_SET": facebook_adset,
+				"UTM_Source": utm_source,
+				"UTM_Campaign": utm_campaign,
+				"Account": account,
+			}
+			]
+		}
+		amount_order = '1995000'
+		order_description = 'Khóa học nói tiếng anh elsa không giới hạn'
+		if membership == 'one_year_credit':
+			order_description = 'Khóa học nói tiếng anh elsa 1 năm'
+			amount_order = '795000'
+		if membership == 'six_months_credit':
+			order_description = 'Khóa học nói tiếng anh elsa 6 tháng'
+			amount_order = '489000'
+
+
+
+		try:
+			response = requests.post(url, json=data, headers=headers)
+
+			json_data = json.loads(response.text)["data"][0]
+			id = json_data['details']['id']
+			#update CRM ID
+			lead.CRMID = id
+			lead.save()
+			order_for_payoo = self.genarate_payoo_order(amount_order, order_description, membership, name, phone, email, id, lead_source)
+
+			payoo_key = settings.PAYOO_KEY.encode()
+
+			payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
+			return render(request, 'vn/pay_now.html',
+			{
+				'paypal_ID' : paypal_ID,
+				'membership': membership,
+				'name': name,
+				'email': email,
+				'phone': phone,
+				'record_id': id,
+				'memberships': memberships,
+				'lead_source': lead_source,
+				'discount_code': lead_source,
+				'payoo_checksum': payoo_checksum,
+				'order_for_payoo': order_for_payoo
+			})
+		except Exception as e:
+			logging.exception(e)
+
+			order_for_payoo = self.genarate_payoo_order(amount_order, order_description, membership, name, phone, email,
+														uuid.uuid4())
+
+			payoo_key = 'af0d3f7f30983b4a3799f48fdc5dcebf'.encode()
+
+			payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
+			return render(request, 'vn/pay_now.html',
+			{
+				'paypal_ID' : paypal_ID,
+				'membership': membership,
+				'name': name,
+				'email': email,
+				'phone': phone,
+				'memberships': memberships,
+				'lead_source': lead_source,
+				'order_for_payoo': order_for_payoo,
+				'payoo_checksum': payoo_checksum,
+				'discount_code': lead_source
+			})
+
+class AjaxPayment(View):
+
+	def post(self, request):
+		print("hit ajax payment")
+		try:
+			OAUTH_TOKEN = _getToken()
+		except Exception as e:
+			logging.exception(e)
+			OAUTH_TOKEN = _refreshToken()
+		try:
+			# request.session["access_token"] = Payment.get_oauth_token()
+			email = request.POST.get('email')
+			membership = request.POST.get('membership')
+			name = request.POST.get('name')
+			phone = request.POST.get('phone')
+			facebook_adset = request.POST.get('facebook_adset')
+			utm_source = request.POST.get('source')
+			utm_campaign = request.POST.get('campaign')
+			discount_code = request.POST.get('discount_code')
+			print("discount_code: ", discount_code)
+			print("source: ", utm_source)
+		except Exception as e:
+			print("error error", e)
+			logging.debug("Get Post params failed: ", e)
+		try:
+			lead = Leads(email=email, name=name, phone=phone, membership=membership, lead_source=discount_code,utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign)
+			lead.save()
+		except Exception as e:
+			logging.exception(e)
+
+		url = "https://www.zohoapis.com/crm/v2/Leads"
+
+		headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
+		data = {
+			"data": [
+			{
+				"Last_Name": name,
+				"Phone": phone,
+				"Email": email,
+				"Lead_Source": discount_code,
+				"Package" : membership,
+				"FB_AD_SET": facebook_adset,
+				"UTM_Source": utm_source,
+				"UTM_Campaign": utm_campaign,
+			}
+			]
+		}
+
+		try:
+			response = requests.post(url, json=data, headers=headers)
+			json_data = json.loads(response.text)["data"][0]
+			id = json_data['details']['id']
+			lead.CRMID = id
+			lead.save()
+			return HttpResponse(json.dumps({'record_id' : id}), content_type='application/json')
+		except Exception as e:
+			logging.exception(e)
+			return HttpResponse(json.dumps({'record_id' : ''}), content_type='application/json')
 class Dashboard(View):
 	def get(self, request):
 		return render(request, 'pages/user-dash.html', {'GOOGLE_RECAPTCHA_SECRET_KEY': settings.GOOGLE_RECAPTCHA_SITE_KEY})

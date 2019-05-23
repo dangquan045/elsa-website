@@ -1,0 +1,44 @@
+Dear {{name}}
+
+Thank you for your payment. Your transaction has been completed, and a receipt for your purchase has been emailed to you. You may log into your account at www.paypal.com to view details of this transaction.
+
+Thanks a lot for your subscription to ELSA Pro membership from {{discount_code}}
+
+Below is your activation code to unlock your access:
+
+{% for voucher in voucher_list %}
+	{{voucher}}
+{%endfor%}
+
+
+WARNING: One code can be redeemed once - in one account only. You can use that Pro account to login any devices you have (Android phone/iPhone/iPad). ELSA will NOT provide new code in case you forget your account.. (Emergency? Contact: support@elsanow.io)
+
+To redeem the code:
+
+1. For Android users:
+- Redeem directly inside the app
+- Go to your Profile screen --> Edit Profile => Get ELSA PRO --> "Have a Promo code" => Click and redeem code
+- Log out and log in again to the app and your code should be activated
+
+
+2. For iOS users:
+- Go to >www.elsanow.io/redeem
+- Log in using your correct ELSA account
+- Insert your code into the text box and click "Redeem"
+- You will see a confirmation page once your code has been successfully redeemed
+- Go to your app and check on your ELSA Pro status. It should show Account: X Days Remaining
+- If your profile does not display that status, try re-logging in and restoring your purchase
+
+
+For more instructions on how to redeem a code, please watch this video tutorial: https://youtu.be/BXlVwYhdrdE</a>.
+
+Please note that if you are currently on subscription membership (in-app purchase via Google/iTune), please wait till your membership expire, remember to cancel your automatic subscription: https://docs.google.com/document/d/13O_FuGKCCBDh4uvrzb3iuhcx5I_2r6no_aoUaOxL4lM/edit?usp=sharing, and then apply the voucher.
+
+Once again, thanks for becoming a VIP member of ELSA. Should you have any question or need additional support, don’t hesitate to contact us via support@elsanow.io. Please do not reply to this email.
+
+
+Best,
+ELSA
+
+
+Note: A copy of the code and the instruction has also been sent to your email at {{customer_email}}

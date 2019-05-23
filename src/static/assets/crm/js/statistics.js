@@ -1,9 +1,9 @@
 var statistics = {}
 jQuery(document).ready(function () {
-    $("#datepicker").datepicker({
-        autoclose: true,
-        todayHighlight: true
-    }).datepicker('update', new Date());
+     $('#start_date').datetimepicker(
+         {defaultDate: moment()}
+     );
+     $('#end_date').datetimepicker( {defaultDate: moment()});
     statistics.init()
 })
 statistics.init = function () {
@@ -18,7 +18,7 @@ statistics.filterData = function () {
         data: $('#filter-form').serialize(),
         dataType: 'json',
         success: function (results) {
-            $('#table-filters').html(new EJS({url: '/static/assets/crm/tpl/statistics.ejs?v=1'}).render({filters: results}));
+            $('#table-filters').html(new EJS({url: '/assets/crm/tpl/statistics.ejs?v=1'}).render({filters: results}));
             $('.loader').hide();
         }
     });
