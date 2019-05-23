@@ -6,7 +6,6 @@ import sys
 import urllib
 import csv
 import hashlib
-import pytz
 import uuid
 
 from datetime import datetime as dt
