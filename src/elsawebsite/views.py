@@ -693,6 +693,14 @@ class ECCYL(View):
 		"paypal_ID": "XUSW2C2HHRAYL", #buy now
 		})
 
+class EnglishVlog(View):
+	def get(self, request):
+		return render(request, 'pages/misslan_template.html', {
+		"name": "English VLOG",
+		"discount_code": "ENGLISH VLOG",
+		"paypal_ID": "MQPG37485YVKE", #buy now
+		})
+
 class FptDay(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {

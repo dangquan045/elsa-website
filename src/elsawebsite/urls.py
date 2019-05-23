@@ -107,6 +107,7 @@ urlpatterns = [
 	url(r"^(?i)ee$", views.Phil.as_view(), name="ee"),
 	url(r"^(?i)e-e-learning$", views.Mutsuo.as_view(), name="e-e-learning"),
 	url(r"^(?i)eccyl$", views.ECCYL.as_view(), name="eccyl"),
+	url(r"^(?i)englishvlog$", views.EnglishVlog.as_view(), name="englishvlog"),
 	# url(r"^(?i)EllieTrangNgo$", views.EllieTrangNgo.as_view(), name="EllieTrangNgo"),
 	# url(r"^(?i)epower$", views.EPower.as_view(), name="epower"),
 	url(r"^(?i)fptday$", views.FptDay.as_view(), name="fptday"),
