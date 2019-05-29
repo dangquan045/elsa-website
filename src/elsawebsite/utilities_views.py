@@ -7,6 +7,7 @@ import urllib
 import csv
 import hashlib
 import uuid
+import base64
 
 from datetime import datetime as dt
 from dateutil.relativedelta import relativedelta
@@ -351,6 +352,8 @@ class PaymentTest(View):
 		validity_time = next_day.strftime('%Y%m%d%H%M%S')
 		session = '%s__%s__%s__%s'%(membership, phone, email, lead_source)
 
+		session = base64.b64encode(session.encode('utf-8'))
+
 		customer_info = '<customer>' \
 							'<name>'+name+'</name>' \
 							'<phone>'+phone+'</phone>' \
@@ -362,7 +365,7 @@ class PaymentTest(View):
 						'<shop>' \
 							'<username>'+settings.PAYOO_USERNAME+'</username>' \
 							'<shop_id>'+settings.PAYOO_SHOP_ID+'</shop_id>' \
-							'<session>'+session+'</session>' \
+							'<session>'+session.decode("utf-8") +'</session>' \
 							'<shop_title>'+settings.SHOP_TITLE+'</shop_title>' \
 							'<shop_domain>https://elsaspeak.com</shop_domain>' \
 							'<shop_back_url>'+shop_back_url+'</shop_back_url>' \
@@ -470,7 +473,7 @@ class PaymentTest(View):
 			logging.exception(e)
 
 			order_for_payoo = self.genarate_payoo_order(amount_order, order_description, membership, name, phone, email,
-														uuid.uuid4())
+														uuid.uuid4(), lead_source)
 
 			payoo_key = settings.PAYOO_KEY.encode()
 

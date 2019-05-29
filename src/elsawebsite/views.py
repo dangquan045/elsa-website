@@ -12,6 +12,7 @@ import sys
 import urllib
 import random
 import hashlib
+import base64
 # from urllib.parse import unquote
 
 from boto3.dynamodb.conditions import Key, Attr
@@ -2301,7 +2302,7 @@ class Payoo(View):
 		return voucher_list
 
 
-	def post_to_gsheet(self, tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, device):
+	def post_to_gsheet(self, tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, device, phone):
 		DIRNAME = os.path.dirname(__file__)
 		scope = ['https://spreadsheets.google.com/feeds','https://www.googleapis.com/auth/drive']
 		creds = ServiceAccountCredentials.from_json_keyfile_name(os.path.join(DIRNAME, 'client_secret.json'), scope)
@@ -2311,7 +2312,7 @@ class Payoo(View):
 		sheet = client.open_by_key('1wPEdCJgHd4-o5mV3rcOkoF47AzXEVRYrGy44yvEjK78').sheet1
 		month = sheet.cell(2, 8, value_render_option='FORMULA').value
 		for voucher in voucher_list:
-			row = [tx, membership, discount_percent, discount_code, voucher, customer_email, formatted_date, month, "", amt]
+			row = [tx, membership, voucher, customer_email, formatted_date, phone, formatted_date, discount_percent, discount_code, amt]
 			sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
 	def get(self, request):
@@ -2345,6 +2346,7 @@ class Payoo(View):
 			logging.debug("get params failed: ", e)
 			print("get params failed: ", e)
 
+
 		payoo_key = settings.PAYOO_KEY
 		string_check = '%s%s.%s.%s'%(payoo_key, session, order_no, transaction_status)
 		payoo_checksum = hashlib.sha512(string_check.encode()).hexdigest()
@@ -2352,6 +2354,7 @@ class Payoo(View):
 		if checksum != payoo_checksum:
 			return render(request, page_template, {"error_message": "Your payment did not go through. Please try again"})
 
+		session = base64.b64decode(session).decode('utf-8')
 
 		try:
 			voucher_created = self.check_voucher_created(tx)
@@ -2392,14 +2395,13 @@ class Payoo(View):
 				"prefix": str(discount_code).replace(" ", "_"),
 				"price": float(totalAmount)
 			}
-			customer_email = customer_email.replace('%2540', '@')
-			customer_email = customer_email.replace('%40', '@')
+
 
 			if voucher_created == False:
 				session_token = self.get_session_token()
 				voucher_list = self.get_voucher(session_token, voucher_json)
 				self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code),
-									str(membership), totalAmount, device)
+									str(membership), totalAmount, device, phone)
 				self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
 				self.send_email(customer_email, customer_email, voucher_list, discount_code, customer_country)
 				self.send_to_fpt(name, customer_email, voucher_list, phone, str(membership))
