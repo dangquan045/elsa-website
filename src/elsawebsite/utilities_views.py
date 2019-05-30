@@ -920,7 +920,7 @@ class CheckPayment(View):
 			if check:
 				now = timezone.now()
 				time_check = now - check.created
-				if time_check.total_seconds() / 60 < 5:
+				if time_check.days <= 14:
 					can_payment = False
 
 			return HttpResponse(json.dumps({'can_payment': can_payment}), content_type='application/json')
