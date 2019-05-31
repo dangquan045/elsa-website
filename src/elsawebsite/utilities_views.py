@@ -15,7 +15,7 @@ from django.conf import settings
 
 from zohoelsa.models import Token, Leads
 
-def _refreshToken():
+def refresh_token():
 	CLIENT_ID = "1000.UPDDOD1KMBF0616706JNNYMXMTDGAX"
 	CLIENT_SECRET = "8c942460d344ba841ce49c33bcd4fdeeb8f9b45037"
 	REFRESH_TOKEN = "1000.93033e47b0c262fd067fd8fffc20a7af.35b88068027ab1e96e1e4f8b923191c0"
@@ -30,23 +30,23 @@ def _refreshToken():
 
 	return ACCESS_TOKEN
 
-def _getToken():
+def get_token():
 	try:
 		t = Token.objects.last()
 		print("t was last updated: ", t.updated)
 		if t.is_expired():
-			t.access_token = _refreshToken()
+			t.access_token = refresh_token()
 			t.save()
 			print("t is expired, t was updated: ", t.updated)
 	except Exception as e:
-		t = Token(access_token=_refreshToken())
+		t = Token(access_token=refresh_token())
 		t.save()
 
 	return t.access_token
 
 class TestZoho(View):
 		def get(self, request):
-			token = _getToken()
+			token = get_token()
 			return render(request, 'vn/pay_now.html')
 
 class GiaoHang(View):
@@ -120,10 +120,10 @@ class GiaoHang(View):
 		try:
 			# get data from zoho
 			try:
-				token = _getToken()
+				token = get_token()
 			except:
 				logging.exception(e)
-				token = _refreshToken()
+				token = refresh_token()
 			print("token: ", token)
 			for record_id in record_ids:
 				if record_id != '':
@@ -153,10 +153,10 @@ class GiaoHang(View):
 class UpdateShipment(View):
 	def get(self, request):
 		try:
-			token = _getToken()
+			token = get_token()
 		except Exception as e:
 			logging.exception(e)
-			token = _refreshToken()
+			token = refresh_token()
 		print("token", token)
 		return render(request, 'vn/giaohang.html')
 
@@ -166,10 +166,10 @@ class UpdateShipment(View):
 		try:
 			# get data from zoho
 			try:
-				token = _getToken()
+				token = get_token()
 			except Exception as e:
 				logging.exception("update shipment failed to get token from database", e)
-				token = _refreshToken()
+				token = refresh_token()
 
 			status_code = int(request.POST.get('status_id'))
 			record_id = request.POST.get('partner_id')
@@ -291,7 +291,7 @@ class Payment(View):
 
 	def get(self, request):
 		try:
-			OAUTH_TOKEN = _getToken()
+			OAUTH_TOKEN = get_token()
 		except Exception as e:
 			logging.exception(e)
 			request.session["access_token"] = self.get_oauth_token()
@@ -312,11 +312,6 @@ class Payment(View):
 			except Exception as e:
 				logging.exception(e)
 
-		# REFRESH_TOKEN = "1000.93033e47b0c262fd067fd8fffc20a7af.35b88068027ab1e96e1e4f8b923191c0"
-		# try:
-		# 	OAUTH_TOKEN = request.session["access_token"]
-		# except:
-		# 	OAUTH_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
 		headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
 
 		try:
@@ -337,7 +332,7 @@ class Payment(View):
 
 	def post(self, request):
 		try:
-			OAUTH_TOKEN = _getToken()
+			OAUTH_TOKEN = get_token()
 		except Exception as e:
 			logging.exception(e)
 			request.session["access_token"] = self.get_oauth_token()
@@ -426,10 +421,10 @@ class AjaxPayment(View):
 	def post(self, request):
 		print("hit ajax payment")
 		try:
-			OAUTH_TOKEN = _getToken()
+			OAUTH_TOKEN = get_token()
 		except Exception as e:
 			logging.exception(e)
-			OAUTH_TOKEN = _refreshToken()
+			OAUTH_TOKEN = refresh_token()
 		try:
 			# request.session["access_token"] = Payment.get_oauth_token()
 			email = request.POST.get('email')
