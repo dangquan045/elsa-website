@@ -16,17 +16,16 @@ dhl_request = {
 			"messageLanguage": "en"
 		},
 		"bd": {
-			"inlineLabelReturn": "U",
-			"customerAccountId": None,
+			"inlineLabelReturn": "Y",
+			# "customerAccountId": None,
 			"pickupAccountId": "5351119",
 			"soldToAccountId": "5000000003",
-			"handoverMethod": None,
+			"handoverMethod": 1,
 			"shipmentItems": [
 				{
 					"consigneeAddress": {
 					},
 					"shipmentID": None,#"2TH15107346524631", #crm_id
-					"deliveryConfirmationNo": None,#"238643",
 					"packageDesc": None,#"PKG_desc",
 					"totalWeight": 1,
 					"totalWeightUOM": "G",
@@ -34,26 +33,17 @@ dhl_request = {
 					"height": 120.0,
 					"length": 5.0,
 					"width": 0.0,
-					"customerReference1": None,
-					"customerReference2": None,
 					"productCode": "PDO",
-					"incoterm": None,
-					"contentIndicator": None,
 					"codValue": None, #client_info['amount']
-					"insuranceValue": None,
-					"freightCharge": None,
-					"totalValue": None,
 					"currency": "VND",
-					"remarks": "remarks to test",
+
 					"valueAddedServices": {
 						"valueAddedService": [
 							{
-								"vasCode": "PPOD"
+								"vasCode": "OBOX"
 							}
 						]
 					},
-					"isMult": "false",
-					"deliveryOption": "C",
 				}
 			],
 			"label": {
@@ -114,7 +104,7 @@ class TestDHL(View):
 	client_info["address"] = "92 Nguyễn Hữu Cảnh"
 
 	def get(self, request):
-		dhl_fields = fill_dhl_request(dhl_request, self.client_info, "1234123112")
+		dhl_fields = fill_dhl_request(dhl_request, self.client_info, "12345678")
 		print(dhl_fields)
 		post_to_dhl(dhl_fields)
 		return render(request, 'pages/about.html')
