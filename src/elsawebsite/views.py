@@ -700,7 +700,7 @@ class EnglishVlog(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
 		"name": "English VLOG",
-		"discount_code": "ENGLISH VLOG",
+		"discount_code": "EnglishVlog",
 		"paypal_ID": "MQPG37485YVKE", #buy now
 		})
 
