@@ -21,6 +21,7 @@
                 <label for="phone">Phone</label>
                 <input type="text" name="phone" class="form-control" id="phone" placeholder="Phone">
             </div>
+
             <div class="col-sm-3">
                 <label for="facebook_adset">Facebook adset</label>
                 <input type="text" name="facebook_adset" class="form-control" id="facebook_adset" placeholder="Facebook adset">
@@ -45,6 +46,13 @@
             </div>
         </div>
         <div class="form-group">
+            <div class="col-sm-3">
+                <label for="phone">Timezone</label>
+                <select class="form-control" name="time_zone">
+                    <option value="Asia/Ho_Chi_Minh">VN</option>
+                    <option value="US/Eastern">US</option>
+                </select>
+            </div>
             <div class="col-sm-9">
                 <input type="hidden" name="type_filter" id="type-filter" value="json">
                 <button onclick="statistics.resetForm()" type="button" class="btn btn-danger pull-right">Reset</button>

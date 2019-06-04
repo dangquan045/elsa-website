@@ -16,6 +16,7 @@ gspread = "*"
 "oauth2client" = "*"
 "boto3" = "*"
 botocore = "*"
+pytz = "*"
 
 [dev-packages]
 

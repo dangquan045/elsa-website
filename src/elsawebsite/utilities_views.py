@@ -8,6 +8,7 @@ import csv
 import hashlib
 import uuid
 import base64
+import pytz
 
 from datetime import datetime as dt
 from dateutil.relativedelta import relativedelta
@@ -344,7 +345,7 @@ class PaymentTest(View):
 	def genarate_payoo_order(self, amount_order, order_description, membership, name, phone, email, order_no, lead_source):
 
 		order_description = urllib.parse.quote(order_description)
-		shop_back_url = urllib.parse.quote('https://elsaspeak.com/payoo')
+		shop_back_url = urllib.parse.quote('http://elsaspeak.com/payoo')
 		notify_url = urllib.parse.quote('https://elsaspeak.com/notify_payoo')
 		today = timezone.now()
 		next_day = today + datetime.timedelta(days=2)
@@ -712,6 +713,7 @@ class PaymentNew(View):
 			request.session["access_token"] = self.get_oauth_token()
 			OAUTH_TOKEN = request.session["access_token"]
 		try:
+			tracking_instapage = request.GET.get('id')
 			email = request.POST.get('email')
 			membership = request.POST.get('membership')
 			name = request.POST.get('name')
@@ -726,6 +728,7 @@ class PaymentNew(View):
 			utm_source = request.POST.get('source')
 			utm_campaign = request.POST.get('campaign')
 		except Exception as e:
+			tracking_instapage = 15002536
 			logging.exception(e)
 
 		# save lead to database
@@ -766,6 +769,7 @@ class PaymentNew(View):
 			lead.save()
 			return render(request, 'vn/pay_now_new.html',
 			{
+				'tracking_instapage' : tracking_instapage,
 				'paypal_ID' : paypal_ID,
 				'membership': membership,
 				'name': name,
@@ -780,6 +784,7 @@ class PaymentNew(View):
 			logging.exception(e)
 			return render(request, 'vn/pay_now_new.html',
 			{
+				'tracking_instapage' : tracking_instapage,
 				'paypal_ID' : paypal_ID,
 				'membership': membership,
 				'name': name,
@@ -888,6 +893,7 @@ class AjaxFilters(View):
 			facebook_adset = request.GET.get('facebook_adset', '')
 			start_date = request.GET.get('start_date')
 			end_date = request.GET.get('end_date')
+			time_zone = request.GET.get('time_zone', 'Asia/Ho_Chi_Minh')
 			type = request.GET.get('type_filter', 'json')
 			try:
 				date_time_obj = datetime.datetime.strptime(start_date, '%m/%d/%Y %I:%M %p')
@@ -898,13 +904,15 @@ class AjaxFilters(View):
 				created = timezone.now()
 				end_date = timezone.now()
 
-			created = timezone.make_aware(created, timezone.get_current_timezone())
-			end_date = timezone.make_aware(end_date, timezone.get_current_timezone())
+			tz = pytz.timezone(time_zone)
+			created = timezone.make_aware(created, tz)
+			end_date = timezone.make_aware(end_date, tz)
 
 
 			leads = Leads.objects.filter(phone__contains=phone,
 										 facebook_adset__contains=facebook_adset,
 										 created__range=(created, end_date)).order_by('-created').all()
+
 			if type == 'json':
 				return HttpResponse(serializers.serialize('json', leads), content_type='application/json')
 			else:

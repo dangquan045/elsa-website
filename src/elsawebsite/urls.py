@@ -37,6 +37,7 @@ urlpatterns = [
 
 	url(r"^paypal1$", views.PayPal.as_view(), name="paypal1"),
 	url(r"^payoo$", views.Payoo.as_view(), name="payoo"),
+	url(r"^notify_payoo$", views.Payoo.as_view(), name="payoo"),
 	url(r"^privacy$", views.PrivacyView.as_view(), name="privacy"),
 	url(r"^privacy-vn$", views.PrivacyViView.as_view(), name="privacy"),
 	url(r"^redeem$", views.RedeemVoucherView.as_view(), name="redeem"),
@@ -61,6 +62,7 @@ urlpatterns = [
 	url(r"^payment-a", utilities_views.PaymentNew.as_view(), name="payment-a"),
 	url(r"^payment-b", utilities_views.PaymentNew.as_view(), name="payment-b"),
 	url(r"^payment-c", utilities_views.PaymentNew.as_view(), name="payment-c"),
+	url(r"^payment-instapage", utilities_views.PaymentNew.as_view(), name="payment-instapage"),
 	url(r"^payment-vn-1-year$", utilities_views.Payment.as_view(), name="payment-one-year"),
 	url(r"^payment-vn-lifetime$", utilities_views.Payment.as_view(), name="payment-lifetime"),
 	url(r"^payment_pmax$", utilities_views.Payment.as_view(), name="payment_pmax"),

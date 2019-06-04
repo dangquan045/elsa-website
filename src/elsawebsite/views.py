@@ -13,6 +13,7 @@ import urllib
 import random
 import hashlib
 import base64
+import xmltodict
 # from urllib.parse import unquote
 
 from boto3.dynamodb.conditions import Key, Attr
@@ -2315,6 +2316,88 @@ class Payoo(View):
 			row = [tx, membership, voucher, customer_email, formatted_date, phone, formatted_date, discount_percent, discount_code, amt]
 			sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
+
+	def post(self, request):
+
+		notify_data = request.POST.get('NotifyData')
+		result = xmltodict.parse(notify_data)
+		data = result['PayooConnectionPackage']['Data']
+		dataHash = data
+		signature = result['PayooConnectionPackage']['Signature']
+		payooSessionID = result['PayooConnectionPackage']['PayooSessionID']
+		data = base64.b64decode(data).decode('utf-8')
+		data = xmltodict.parse(data)
+		try:
+			tx = data['PaymentNotification']['shops']['shop']['order_no']
+			order_no = data['PaymentNotification']['shops']['shop']['order_no']
+			transaction_status = data['PaymentNotification']['State']
+			totalAmount = data['PaymentNotification']['shops']['shop']['order_cash_amount']
+			session = data['PaymentNotification']['shops']['shop']['session']
+			customer_name = data['PaymentNotification']['shops']['shop']['customer']['name']
+			session = base64.b64decode(session).decode('utf-8')
+		except Exception as e:
+			session = ''
+			customer_name = ''
+			tx = ''
+			order_no = ''
+			transaction_status = ''
+			totalAmount = ''
+
+
+
+		payoo_key = settings.PAYOO_KEY.encode()
+		payoo_checksum = hashlib.sha512(payoo_key + dataHash.encode()).hexdigest()
+		if payoo_checksum != signature:
+			print('Wrong checksum')
+			print('-----begin debug-----')
+			print(signature)
+			print(payoo_checksum)
+			print('-----end debug-------')
+			return render(request, 'pages/payoo.html', {'error_message': 'Invalid signature'})
+		try:
+			voucher_created = self.check_voucher_created(tx)
+		except Exception as e:
+			print("Voucher created failed: ", e)
+			print("Current Transaction ID", tx)
+		if(transaction_status == 'PAYMENT_RECEIVED'):
+			fields = session.split('__')
+			quantity = 1
+			membership = fields[0]
+			phone = fields[1]
+			customer_email = fields[2]
+			discount_code = fields[3]
+			customer_country = 'VN'
+
+
+			quantity = 1
+			discount_percent = self.get_discount_percent(str(membership), float(totalAmount))
+
+			voucher_json = {
+				"name": "automated_voucher",
+				"type": "subscription",
+				"value": str(membership),
+				"quantity": int(quantity),
+				"expire_at": '30180914',
+				"number_of_uses": 1,
+				"allow_multiple": True,
+				"discount": str(discount_percent),
+				"prefix": str(discount_code).replace(" ", "_"),
+				"price": float(totalAmount)
+			}
+
+			if voucher_created == False:
+				session_token = self.get_session_token()
+				voucher_list = self.get_voucher(session_token, voucher_json)
+				self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code),
+									str(membership), totalAmount, device, phone)
+				self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
+				self.send_email(customer_name, customer_email, voucher_list, discount_code, customer_country)
+				self.send_to_fpt(customer_name, customer_email, voucher_list, phone, str(membership))
+
+			return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
+		else:
+			return render(request, 'pages/payoo.html', {'error_message': 'Invalid signature'})
+
 	def get(self, request):
 		try:
 			device = get_device(request)
@@ -2411,219 +2494,6 @@ class Payoo(View):
 				return render(request, page_template, {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
 		else:
 			return render(request, page_template, {"error_message": "Your payment did not go through. Please try again"})
-class Payment(View):
-	@classmethod
-	def get_oauth_token(self):
-		CLIENT_ID = "1000.UPDDOD1KMBF0616706JNNYMXMTDGAX"
-		CLIENT_SECRET = "8c942460d344ba841ce49c33bcd4fdeeb8f9b45037"
-		REFRESH_TOKEN = "1000.93033e47b0c262fd067fd8fffc20a7af.35b88068027ab1e96e1e4f8b923191c0"
-		URL = "https://accounts.zoho.com/oauth/v2/token?refresh_token=" + REFRESH_TOKEN + "&client_id=" + CLIENT_ID + "&client_secret=" + CLIENT_SECRET + "&grant_type=refresh_token"
-		try:
-			response = requests.post(URL)
-			ACCESS_TOKEN = json.loads(response.text)["access_token"]
-			print("REQUEST ACCESS TOKEN RESPONSE: ", json.loads(response.text))
-			return ACCESS_TOKEN
-		except Exception as e:
-			logging.exception(e)
-			return ""
-
-	def get(self, request):
-		try:
-			OAUTH_TOKEN = _getToken()
-		except Exception as e:
-			logging.exception(e)
-			request.session["access_token"] = self.get_oauth_token()
-			OAUTH_TOKEN = request.session["access_token"]
-
-		record_id = request.GET.get('record_id')
-		street = request.GET.get('Street')
-		date = request.GET.get('date')
-		payment_method = request.GET.get('payment_method')
-
-		#update database
-		if(record_id != None):
-			print("record id: ", record_id)
-			try:
-				lead = Leads.objects.get(CRMID=record_id)
-				lead.address = street
-				lead.save()
-			except Exception as e:
-				logging.exception(e)
-
-		# REFRESH_TOKEN = "1000.93033e47b0c262fd067fd8fffc20a7af.35b88068027ab1e96e1e4f8b923191c0"
-		# try:
-		# 	OAUTH_TOKEN = request.session["access_token"]
-		# except:
-		# 	OAUTH_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
-		headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
-
-		try:
-			url="https://www.zohoapis.com/crm/v2/Leads/" + record_id
-			data = {
-				"data": [{
-					"Street": street,
-					"Description": date,
-					"GCLID": "CMPjuu-Xx78CFRSTjgodPHsA3Q",
-				}],
-				"wf_trigger": "true"
-			}
-			response = requests.put(url, json=data, headers=headers)
-			return render(request, 'vn/pay_now.html', {"submitted_msg": "Done", "payment_method": payment_method})
-		except Exception as e:
-			logging.exception(e)
-			return redirect('vn')
-
-	@classmethod
-	def genarate_payoo_order(self, amount_order, order_description, membership, name, phone, email, order_no, lead_source):
-
-		order_description = urllib.parse.quote(order_description)
-		shop_back_url = urllib.parse.quote('http://localhost:8000/payoo')
-		notify_url = urllib.parse.quote('http://localhost:8000/notify_payoo')
-		today = timezone.now()
-		next_day = today + datetime.timedelta(days=2)
-		order_ship_date = next_day.strftime('%d/%m/%Y')
-		validity_time = next_day.strftime('%Y%m%d%H%M%S')
-		session = '%s__%s__%s__%s'%(membership, phone, email, lead_source)
-
-		customer_info = '<customer>' \
-							'<name>'+name+'</name>' \
-							'<phone>'+phone+'</phone>' \
-							'<address></address>' \
-							'<email>'+email+'</email>' \
-						'</customer>'
-
-		xml_order = '<shops>' \
-						'<shop>' \
-							'<username>'+settings.PAYOO_USERNAME+'</username>' \
-							'<shop_id>'+settings.PAYOO_SHOP_ID+'</shop_id>' \
-							'<session>'+session+'</session>' \
-							'<shop_title>'+settings.SHOP_TITLE+'</shop_title>' \
-							'<shop_domain>https://elsaspeak.com</shop_domain>' \
-							'<shop_back_url>'+shop_back_url+'</shop_back_url>' \
-							'<order_no>'+order_no+'</order_no>' \
-							'<order_cash_amount>'+amount_order+'</order_cash_amount>' \
-							'<order_ship_date>'+order_ship_date+'</order_ship_date>' \
-							'<order_ship_days>1</order_ship_days>' \
-							'<order_description>'+order_description+'</order_description>' \
-							'<notify_url>'+notify_url+'</notify_url>' \
-							'<validity_time>'+validity_time+'</validity_time>' \
-							+ customer_info +\
-						'</shop>' \
-					'</shops>'
-
-		return xml_order
-
-	def post(self, request):
-		try:
-			OAUTH_TOKEN = _getToken()
-		except Exception as e:
-			logging.exception(e)
-			request.session["access_token"] = self.get_oauth_token()
-			OAUTH_TOKEN = request.session["access_token"]
-		try:
-			email = request.POST.get('email')
-			membership = request.POST.get('membership')
-			name = request.POST.get('name')
-			phone = request.POST.get('phone')
-			memberships = request.POST.get('memberships')
-			lead_source = request.POST.get('lead_source')
-			facebook_adset = request.POST.get('facebook_adset')
-			if facebook_adset[:3] == 'FA2':
-				account = "VN Account"
-			else:
-				account = "US Account"
-			utm_source = request.POST.get('source')
-			utm_campaign = request.POST.get('campaign')
-		except Exception as e:
-			logging.exception(e)
-
-		# save lead to database
-		try:
-			lead = Leads(email=email, name=name, phone=phone, membership=membership, lead_source=lead_source,utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign)
-			lead.save()
-		except Exception as e:
-			logging.exception(e)
-
-		paypal_ID = '2PJCQ3AV6RLFA'
-		url = "https://www.zohoapis.com/crm/v2/Leads"
-
-			# OAUTH_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
-		headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
-		data = {
-			"data": [
-			{
-				"Last_Name": name,
-				"Phone": phone,
-				"Email": email,
-				"Lead_Source": lead_source,
-				"Package" : membership,
-				"FB_AD_SET": facebook_adset,
-				"UTM_Source": utm_source,
-				"UTM_Campaign": utm_campaign,
-				"Account": account,
-			}
-			]
-		}
-		amount_order = '1995000'
-		order_description = 'Khóa học nói tiếng anh elsa không giới hạn'
-		if membership == 'one_year_credit':
-			order_description = 'Khóa học nói tiếng anh elsa 1 năm'
-			amount_order = '795000'
-		if membership == 'six_months_credit':
-			order_description = 'Khóa học nói tiếng anh elsa 6 tháng'
-			amount_order = '489000'
-
-
-
-		try:
-			response = requests.post(url, json=data, headers=headers)
-
-			json_data = json.loads(response.text)["data"][0]
-			id = json_data['details']['id']
-			#update CRM ID
-			lead.CRMID = id
-			lead.save()
-			order_for_payoo = self.genarate_payoo_order(amount_order, order_description, membership, name, phone, email, id, lead_source)
-
-			payoo_key = settings.PAYOO_KEY.encode()
-
-			payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
-			return render(request, 'vn/pay_now.html',
-			{
-				'paypal_ID' : paypal_ID,
-				'membership': membership,
-				'name': name,
-				'email': email,
-				'phone': phone,
-				'record_id': id,
-				'memberships': memberships,
-				'lead_source': lead_source,
-				'discount_code': lead_source,
-				'payoo_checksum': payoo_checksum,
-				'order_for_payoo': order_for_payoo
-			})
-		except Exception as e:
-			logging.exception(e)
-
-			order_for_payoo = self.genarate_payoo_order(amount_order, order_description, membership, name, phone, email,
-														uuid.uuid4())
-
-			payoo_key = 'af0d3f7f30983b4a3799f48fdc5dcebf'.encode()
-
-			payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
-			return render(request, 'vn/pay_now.html',
-			{
-				'paypal_ID' : paypal_ID,
-				'membership': membership,
-				'name': name,
-				'email': email,
-				'phone': phone,
-				'memberships': memberships,
-				'lead_source': lead_source,
-				'order_for_payoo': order_for_payoo,
-				'payoo_checksum': payoo_checksum,
-				'discount_code': lead_source
-			})
 
 class AjaxPayment(View):
 
