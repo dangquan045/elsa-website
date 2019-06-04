@@ -30,11 +30,13 @@ server {
         default_type "text/html";
         alias static/media.html;
     }
-
+    
     location /assets/ {
+        autoindex off;
+    }
+    location /assets/img/upload/ {
         autoindex on;
     }
-
     location / {
         # the localhost is the proxy pass for kubernetes
         #proxy_pass http://localhost:8000;

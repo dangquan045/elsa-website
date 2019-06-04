@@ -136,7 +136,10 @@ DATABASES = {
 	"default": {
 		"ENGINE": "django.db.backends.sqlite3",
 		"NAME": os.environ.get("SQLITE_PATH", DEFAULT_SQLITE_PATH),
-	}
+		# 'TEST': {
+		# 	'MIRROR': 'default',
+		# }
+	},
 }
 
 # # Database
@@ -173,6 +176,8 @@ AUTH_PASSWORD_VALIDATORS = [
 				"NumericPasswordValidator",
 	},
 ]
+
+# slack logs
 
 LOGGING = {
 	'version': 1,
@@ -228,3 +233,12 @@ PROJECT_PATH = os.path.join(os.path.dirname(__file__))
 LOCALE_PATHS = [
 	PROJECT_PATH + '/locale'
 ]
+
+
+CRM_LOGIN_EMAIL = 'pm@elsanow.io'
+CRM_LOGIN_PASSWORD = '1C6dS-@*262x-OR'
+
+PAYOO_USERNAME = 'iss_ELSA'
+PAYOO_SHOP_ID = '932'
+PAYOO_KEY = 'af0d3f7f30983b4a3799f48fdc5dcebf'
+SHOP_TITLE = 'ELSA'

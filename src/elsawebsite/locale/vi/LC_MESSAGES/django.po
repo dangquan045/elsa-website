@@ -430,7 +430,7 @@ msgid ""
 "Speak English in short fun dialogues. Get instant feedback from proprietary "
 "artificial intelligence technology."
 msgstr ""
-"Nói tiếng Anh thông qua những mẩu hội thoại đơn giản thú vị.Nhận phản hồi "
+"Nói tiếng Anh thông qua những mẩu hội thoại đơn giản thú vị. Nhận phản hồi "
 "tức thì nhờ công nghệ Trí Tuệ Nhân Tạo độc quyền"
 
 #: templates/pages/v2/careers.html:311

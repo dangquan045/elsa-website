@@ -16,7 +16,23 @@ class Token(models.Model):
 		return self.access_token
 
 	def is_expired(self):
-
 		expiry = timedelta(seconds=3600).total_seconds()
 		print("current time: %s updated time: %s. expiry: %s" % (timezone.now(), self.updated, expiry))
 		return (timezone.now() - self.updated).total_seconds() >= expiry
+
+
+class Leads(models.Model):
+	membership = models.CharField(max_length=30)
+	name = models.CharField(max_length=30)
+	email = models.CharField(max_length=50)
+	phone = models.CharField(max_length=11)
+	lead_source = models.CharField(max_length=30)
+	address = models.CharField(max_length=100)
+	CRMID = models.CharField(max_length=100)
+	utm_source = models.CharField(max_length=100, null=True)
+	utm_campaign = models.CharField(max_length=100, null=True)
+	facebook_adset = models.CharField(max_length=100, null=True)
+	created = models.DateTimeField(auto_now_add=True)
+
+	def __str__(self):
+		return self.email
