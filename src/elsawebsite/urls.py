@@ -37,7 +37,7 @@ urlpatterns = [
 
 	url(r"^paypal1$", views.PayPal.as_view(), name="paypal1"),
 	url(r"^payoo$", views.Payoo.as_view(), name="payoo"),
-	url(r"^notify_payoo$", views.Payoo.as_view(), name="payoo"),
+	url(r"^notify_payoo$", views.PayooNotify.as_view(), name="notify_payoo"),
 	url(r"^privacy$", views.PrivacyView.as_view(), name="privacy"),
 	url(r"^privacy-vn$", views.PrivacyViView.as_view(), name="privacy"),
 	url(r"^redeem$", views.RedeemVoucherView.as_view(), name="redeem"),
