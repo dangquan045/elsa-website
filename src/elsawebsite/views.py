@@ -699,7 +699,7 @@ class ECCYL(View):
 class EnglishVlog(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "English VLOG",
+		"name": "EnglishVlog",
 		"discount_code": "EnglishVlog",
 		"paypal_ID": "MQPG37485YVKE", #buy now
 		})
