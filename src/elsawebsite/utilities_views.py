@@ -114,10 +114,9 @@ class GiaoHang(View):
 
 	def post(self, request):
 		shipment_company = request.POST.get('shipping_company')
-		print("shipment_company: ", shipment_company)
 		records = request.POST.get('record_id')
 		record_ids = records.split(",")
-		# shipment_status = True
+
 		# strip white space
 		record_ids = [id.strip() for id in record_ids]
 		fail_records = {}
