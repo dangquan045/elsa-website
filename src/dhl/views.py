@@ -1,4 +1,5 @@
 from dhl import settings
+from dhl.models import Token
 from django.shortcuts import render
 from django.views import View
 import datetime
@@ -55,7 +56,7 @@ dhl_request = {
 	}
 }
 # get access token via a get request
-def get_access_token():
+def refresh_token():
 	PARAMS = {
 		"clientId": settings.DHL_TEST_CLIENT_ID,
 		"password": settings.DHL_TEST_API_PW,
@@ -64,11 +65,22 @@ def get_access_token():
 	response = requests.get(settings.DHL_URL + settings.AUTHENTICATION_ENDPOINT, params = PARAMS)
 	return json.loads(response.text)["accessTokenResponse"]["token"]
 
+def get_token():
+	try:
+		t = Token.objects.last()
+		if t.is_expired():
+			t.access_token = refresh_token()
+			t.save()
+	except Exception as e:
+		t = Token(access_token=refresh_token())
+		t.save()
+	return t.access_token
+
 def fill_dhl_request(dhl_fields, client_info, crm_id):
 	try:
 		ts = time.time()
 		date_time_string = datetime.datetime.fromtimestamp(ts).strftime('%Y-%m-%dT%H:%M:%S')
-		dhl_fields["labelRequest"]["hdr"]["accessToken"] = get_access_token()
+		dhl_fields["labelRequest"]["hdr"]["accessToken"] = get_token()
 		dhl_fields["labelRequest"]["hdr"]["messageDateTime"] = date_time_string
 		dhl_fields["labelRequest"]["bd"]["shipmentItems"][0]["shipmentID"] = "VNBWA" + crm_id
 		dhl_fields["labelRequest"]["bd"]["shipmentItems"][0]["codValue"] = client_info["amount"]
@@ -90,7 +102,12 @@ def fill_dhl_request(dhl_fields, client_info, crm_id):
 def post_to_dhl(dhl_fields):
 	headers = {"Content-Type": "application/json"}
 	response = requests.post(settings.DHL_URL + settings.LABEL_ENDPOINT, headers=headers, json=dhl_fields)
-	print(response.text)
+	return response
+
+def dhl_driver(client_info, crm_id):
+	dhl_fields = fill_dhl_request(dhl_request, client_info, crm_id)
+	return post_to_dhl(dhl_fields)
+
 # Create your views here.
 class TestDHL(View):
 	client_info = {}
@@ -104,6 +121,7 @@ class TestDHL(View):
 	client_info["address"] = "92 Nguyễn Hữu Cảnh"
 
 	def get(self, request):
+		print(get_token())
 		dhl_fields = fill_dhl_request(dhl_request, self.client_info, "12345678")
 		print(dhl_fields)
 		post_to_dhl(dhl_fields)

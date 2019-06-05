@@ -117,7 +117,6 @@ class AppSpecialnph(View):
 		device = ""
 		try:
 			user_agent = request.META.get('HTTP_USER_AGENT', '').lower()
-			# print("user_agent: ", user_agent.lower())
 		except:
 			print("error geting user agent")
 		page_template = 'promo_campaigns/special_jp_template.html'
@@ -140,7 +139,6 @@ class AppSpecialEN(View):
 		device = ""
 		try:
 			user_agent = request.META.get('HTTP_USER_AGENT', '').lower()
-			print("user_agent: ", user_agent.lower())
 			if "iphone" in user_agent.lower():
 				device = "iPhone"
 			else:
@@ -2642,9 +2640,7 @@ class Home(View):
 		return render(request, 'pages/v2/index.html')
 
 def get_device(request):
-
 	user_agent = request.META.get('HTTP_USER_AGENT', '').lower()
-	print("user_agent: ", user_agent.lower())
 	if "iphone" in user_agent.lower():
 		return "iPhone"
 	else:
