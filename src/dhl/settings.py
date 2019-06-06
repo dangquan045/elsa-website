@@ -7,6 +7,7 @@ DHL_PRODUCTION_URL = "https://api.dhlecommerce.dhl.com"
 
 LABEL_ENDPOINT = "/rest/v2/Label"
 AUTHENTICATION_ENDPOINT = "/rest/v1/OAuth/AccessToken"
+TRACKING_ENDPOINT = "/rest/v3/Tracking/"
 
 DHL_URL = DHL_TEST_URL if DEBUG else DHL_PRODUCTION_URL
 

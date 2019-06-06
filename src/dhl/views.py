@@ -1,5 +1,7 @@
 from dhl import settings
 from dhl.models import Token
+from dhl.config import dhl_request, tracking_request, delivery_status
+from django.http import HttpResponse
 from django.shortcuts import render
 from django.views import View
 import datetime
@@ -7,54 +9,7 @@ import logging
 import json
 import requests
 import time
-dhl_request = {
-	"labelRequest": {
-		"hdr": {
-			"messageType": "LABEL",
-			"accessToken": None,
-			"messageDateTime": None,
-			"messageVersion": "1.4",
-			"messageLanguage": "en"
-		},
-		"bd": {
-			"inlineLabelReturn": "Y",
-			# "customerAccountId": None,
-			"pickupAccountId": "5351119",
-			"soldToAccountId": "5000000003",
-			"handoverMethod": 1,
-			"shipmentItems": [
-				{
-					"consigneeAddress": {
-					},
-					"shipmentID": None,#"2TH15107346524631", #crm_id
-					"packageDesc": None,#"PKG_desc",
-					"totalWeight": 1,
-					"totalWeightUOM": "G",
-					"dimensionUOM": "cm",
-					"height": 120.0,
-					"length": 5.0,
-					"width": 0.0,
-					"productCode": "PDO",
-					"codValue": None, #client_info['amount']
-					"currency": "VND",
 
-					"valueAddedServices": {
-						"valueAddedService": [
-							{
-								"vasCode": "OBOX"
-							}
-						]
-					},
-				}
-			],
-			"label": {
-				"pageSize": "400x600",
-				"format": "PNG",
-				"layout": "1x1"
-			}
-		}
-	}
-}
 # get access token via a get request
 def refresh_token():
 	PARAMS = {
@@ -126,3 +81,20 @@ class TestDHL(View):
 		print(dhl_fields)
 		post_to_dhl(dhl_fields)
 		return render(request, 'pages/about.html')
+
+class Tracking(View):
+	def get_tracking_status(self, shipment_ids):
+		ts = time.time()
+		date_time_string = datetime.datetime.fromtimestamp(ts).strftime('%Y-%m-%dT%H:%M:%S')
+		tracking_request["trackItemRequest"]["hdr"]["accessToken"] = get_token()
+		tracking_request["trackItemRequest"]["hdr"]["messageDateTime"] = date_time_string
+		tracking_request["trackItemRequest"]["bd"]["trackingReferenceNumber"] = shipment_ids
+		headers = {"Content-Type": "application/json"}
+		print(tracking_request)
+		response = requests.post(settings.DHL_URL + settings.TRACKING_ENDPOINT, headers=headers, json=tracking_request)
+		print(response.text)
+
+	def get(self, request):
+		shipment_ids = ["VNBWA3360854000017880570", "VNBWA3360854000017877115", "VNBWA3360854000017875827"]
+		self.get_tracking_status(shipment_ids)
+		return HttpResponse(json.dumps({'status' : 200}), content_type='application/json', status=200)
