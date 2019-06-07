@@ -40,7 +40,7 @@
 		<link href="{% static "assets/v2/assets/styles/bootstrap.css" %}" rel="stylesheet">
 		<link href="{% static "assets/v2/assets/styles/style.css" %}" rel="stylesheet">
 		<link href="{% static "assets/v2/assets/styles/custom.css" %}" rel="stylesheet">
-     <link href="https://fonts.googleapis.com/css?family=Nunito:300,400,600,700&amp;subset=vietnamese" rel="stylesheet">
+		 <link href="https://fonts.googleapis.com/css?family=Nunito:300,400,600,700&amp;subset=vietnamese" rel="stylesheet">
 		<!-- endbuild -->
 		<!-- Google Analytics -->
 		<script>
@@ -222,7 +222,7 @@
 							{% endif %}
 					 </ul>
 					 <div id="download-box" class="d-md-flex align-items-center ml-auto">
-								{% if LANGUAGE_CODE != 'vi' %}
+
 																		<form id="languageForm" action="{% url 'set_language' %}" method="post">
 																								{% csrf_token %}
 																								<input name="next" type="hidden" value="{{ redirect_to }}" />
@@ -254,7 +254,7 @@
 																												</div>
 																								</li>
 																				</ul>
-																{% endif %}
+
 
 								<ul class="navbar-nav elsa-navbar--app flex-row justify-content-center">
 										<li class="nav-item mr-3 mr-md-2 mr-lg-3">
@@ -285,10 +285,14 @@
 												<p>
 																										{% trans 'ELSA Corp. is a rising star startup founded in San Francisco with engineering office in Lisbon. Our vision is to enable everyone to speak foreign languages with full confidence, which helps to reach a better life and career opportunities.' %}
 																										</p>
+
 										</article>
+
 								</div>
 						</div>
+						<div style="margin-top: 40px;"><img src="{% static "assets/v2/assets/images/careers.gif" %}" alt="" style="width: 70%;"></div>
 				</div>
+
 		</div>
 </section>
 
@@ -346,7 +350,7 @@
 														<tr>
 																<td>Senior iOS Developer</td>
 																<td>Engineering</td>
-																<td>Lisbon or HCM City</td>
+																<td>Lisbon or Ho Chi Minh CIty</td>
 																<td>
 																		<a class="btn-view-job" href="#senior-ios" data-id="senior-ios"
 																			 data-title="senior-ios"></a>
@@ -373,7 +377,7 @@
 														<tr>
 																<td>Devops Engineer</td>
 																<td>Engineering</td>
-																<td>Lisbon or HCM City</td>
+																<td>Lisbon or Ho Chi Minh CIty</td>
 																<td>
 																		<a class="btn-view-job" href="#devops-engineer" data-id="devops-engineer"
 																			 data-title="devops-engineer"></a>
@@ -400,7 +404,7 @@
 														<tr>
 																<td>Junior iOS Developer</td>
 																<td>Engineering</td>
-																<td>Lisbon or HCM City</td>
+																<td>Lisbon or Ho Chi Minh CIty</td>
 																<td>
 																		<a class="btn-view-job" href="#junior-ios-developer" data-id="junior-ios-developer"
 																			 data-title="junior-ios-developer"></a>
@@ -427,18 +431,18 @@
 														<tr>
 																<td>Telesales Executive
 																</td>
-																<td>Marketing</td>
-																<td>Ho Chi Minh City, Vietnam</td>
+																<td>Sale</td>
+																<td>Ho Chi Minh City</td>
 																<td>
 																		<a class="btn-view-job" href="#telesales-executive" data-id="telesales-executive"
 																			 data-title="telesales-executive"></a>
 																</td>
 														</tr>
 														<tr>
-																<td>Performance Marketing - Senior Specialist
+																<td>Senior Performance Marketing Specialist
 																</td>
 																<td>Marketing</td>
-																<td>Ho Chi Minh City, Vietnam</td>
+																<td>Ho Chi Minh City</td>
 																<td>
 																		<a class="btn-view-job" href="#performance-marketing" data-id="performance-marketing"
 																			 data-title="performance-marketing"></a>
@@ -457,7 +461,7 @@
 														<tr>
 																<td>Japan Country Manager
 																</td>
-																<td>Marketing</td>
+																<td>Business Management</td>
 																<td>Japan</td>
 																<td>
 																		<a class="btn-view-job" href="#jp-country-manager" data-id="jp-country-manager"
@@ -467,7 +471,7 @@
 														<tr>
 																<td>Indonesia Country Manager
 																</td>
-																<td>Marketing</td>
+																<td>Business Management</td>
 																<td>Indonesia</td>
 																<td>
 																		<a class="btn-view-job" href="#indo-country-manager" data-id="indo-country-manager"
@@ -478,7 +482,7 @@
 																<td>General Accountant
 																</td>
 																<td>Accounting</td>
-																<td>Ho Chi Minh, Vietnam</td>
+																<td>Ho Chi Minh City</td>
 																<td>
 																		<a class="btn-view-job" href="#general-accountant" data-id="general-accountant"
 																			 data-title="general-accountant"></a>
@@ -488,20 +492,50 @@
 																<td>Senior Business Development Specialist
 																</td>
 																<td>Business Development</td>
-																<td>Ho Chi Minh, Vietnam</td>
+																<td>Ho Chi Minh City</td>
 																<td>
 																		<a class="btn-view-job" href="#senior-business-development-specialist" data-id="senior-business-development-specialist"
 																			 data-title="senior-business-development-specialist"></a>
 																</td>
 														</tr>
-                                                        <tr>
-																<td>(Senior) Talent Acquisition Specialist
+																												<tr>
+																<td>Head of Performance Marketing
+																</td>
+																<td>Marketing</td>
+																<td>Ho Chi Minh City</td>
+																<td>
+																		<a class="btn-view-job" href="#head-of-performance-marketing" data-id="head-of-performance-marketing"
+																			 data-title="head-of-performance-marketing"></a>
+																</td>
+														</tr>
+																												<tr>
+																<td>Senior Talent Management Specialist
 																</td>
 																<td>Human Resource</td>
-																<td>Vietnam</td>
+																<td>Ho Chi Minh City</td>
 																<td>
-																		<a class="btn-view-job" href="#talent-acquisition-specialist" data-id="talent-acquisition-specialist"
-																			 data-title="talent-acquisition-specialist"></a>
+																		<a class="btn-view-job" href="#senior-talent-management-specialist" data-id="senior-talent-management-specialist"
+																			 data-title="senior-talent-management-specialist"></a>
+																</td>
+														</tr>
+                                                        <tr>
+																<td>Brand Marketing Executive
+																</td>
+																<td>Marketing</td>
+																<td>Ho Chi Minh City</td>
+																<td>
+																		<a class="btn-view-job" href="#brand-marketing-executive" data-id="brand-marketing-executive"
+																			 data-title="brand-marketing-executive"></a>
+																</td>
+														</tr>
+                                                        <tr>
+																<td>Logistics Specialist
+																</td>
+																<td>Operation</td>
+																<td>Ho Chi Minh City</td>
+																<td>
+																		<a class="btn-view-job" href="#logistics-specialist" data-id="logistics-specialist"
+																			 data-title="logistics-specialist"></a>
 																</td>
 														</tr>
 														</tbody>
@@ -531,14 +565,16 @@
 												<li><a data-id="senior-speech-scientist" class="senior-speech-scientist" href="#senior-speech-scientist">Senior Speech Scientist</a></li>
 												<li><a data-id="telesales-executive" class="telesales-executive" href="#telesales-executive">Telesales
 														Executive</a></li>
-												<li><a data-id="performance-marketing" class="performance-marketing" href="#performance-marketing">Performance Marketing - Senior Specialist</a></li>
+												<li><a data-id="performance-marketing" class="performance-marketing" href="#performance-marketing">Senior Performance Marketing Specialist</a></li>
 												<li><a data-id="growth-lead" class="growth-lead" href="#growth-lead">Growth Lead</a></li>
 												<li><a data-id="jp-country-manager" class="jp-country-manager" href="#jp-country-manager">Japan Country Manager</a></li>
 												<li><a data-id="indo-country-manager" class="indo-country-manager" href="#indo-country-manager">Indonesia Country Manager</a></li>
 												<li><a data-id="general-accountant" class="general-accountant" href="#general-accountant">General Accountant</a></li>
 												<li><a data-id="senior-business-development-specialist" class="senior-business-development-specialist" href="#senior-business-development-specialist">Senior Business Development Specialist</a></li>
 												<li><a data-id="head-of-performance-marketing" class="head-of-performance-marketing" href="#head-of-performance-marketing">Head of Performance Marketing</a></li>
-												<li><a data-id="talent-acquisition-specialist" class="talent-acquisition-specialist" href="#talent-acquisition-specialist">(Senior) Talent Acquisition Specialist</a></li>
+												<li><a data-id="senior-talent-management-specialist" class="senior-talent-management-specialist" href="#senior-talent-management-specialist">Senior Talent Management Specialist</a></li>
+												<li><a data-id="brand-marketing-executive" class="brand-marketing-executive" href="#brand-marketing-executive">Brand Marketing Executive</a></li>
+												<li><a data-id="logistics-specialist" class="logistics-specialist" href="#logistics-specialist">Logistics Specialist</a></li>
 										</ul>
 								</div>
 								<div class="elsa-section-form">
@@ -1227,58 +1263,58 @@
 												<p class="des">Apply now to maximize your talents and make a real impact!
 
 														Send your CV and a short introduction on why you want to join ELSA to <a
-																		href="mailto:ruby@elsanow.io">ruby@elsanow.io</a>
+																		href="mailto:hrvn@elsanow.io">hrvn@elsanow.io</a>
 												</p>
 
 
 										</div>
 
 									<div id="performance-marketing" class="form_apply">
-                                         <p class="des">
-                                             This position develops, executes, and optimizes the performance of digital marketing campaigns to meet our business objectives & quality benchmarks.
+																				 <p class="des">
+																						 This position develops, executes, and optimizes the performance of digital marketing campaigns to meet our business objectives & quality benchmarks.
 
 Join ELSA now and maximize your marketing talents to make a real impact!
 
-                                         </p>
-                                        <h4 class="mt-4">ABOUT THE COMPANY</h4>
-                                        <p class="des">
-                                - An established A.I. tech startup with HQ in Silicon Valley <br/>
-                                                    - Recently invested by Google AI’s fund<br/>
-                                                    - Recognized as Top 5 Best Artificial Intelligence Apps (by Research Sniper); and Top 4 Companies Using AI To Transform The World (by Forbes)<br/>
-                                                   - Proven mobile app product with a growing user base of 4 million people from 101 countries<br/>
-                                        </p>
-                                        <h4 class="mt-4">SALARY & BENEFITS
+																				 </p>
+																				<h4 class="mt-4">ABOUT THE COMPANY</h4>
+																				<p class="des">
+																- An established A.I. tech startup with HQ in Silicon Valley <br/>
+																										- Recently invested by Google AI’s fund<br/>
+																										- Recognized as Top 5 Best Artificial Intelligence Apps (by Research Sniper); and Top 4 Companies Using AI To Transform The World (by Forbes)<br/>
+																									 - Proven mobile app product with a growing user base of 4 million people from 101 countries<br/>
+																				</p>
+																				<h4 class="mt-4">SALARY & BENEFITS
 												</h4>
 												<ul>
 
 														<li><p class="des">Competitive compensation with performance bonuses </p></li>
-                                                    <li><p class="des">Flexible hours; fun team; creative working environment</p></li>
-                                                    <li><p class="des">Experience the true startup spirit of a fast growing and well funded Silicon Valley startup </p></li>
-                                                    <li><p class="des">Opportunities to grow professionally and play a critical role to shape the next stage of our company's growth etc.</p></li>
-                                                    <li><p class="des">Opportunity to create an impact on the lives of 1.5 billion language learners around the world</p></li>
+																										<li><p class="des">Flexible hours; fun team; creative working environment</p></li>
+																										<li><p class="des">Experience the true startup spirit of a fast growing and well funded Silicon Valley startup </p></li>
+																										<li><p class="des">Opportunities to grow professionally and play a critical role to shape the next stage of our company's growth etc.</p></li>
+																										<li><p class="des">Opportunity to create an impact on the lives of 1.5 billion language learners around the world</p></li>
 
 												</ul>
 												<h4 class="mt-4">RESPONSIBILITIES
 												</h4>
-                                                <h6>Performance Marketing </h6>
+																								<h6>Performance Marketing </h6>
 												<ul>
 														<li><p class="des">Employ an impeccable execution of online advertising, social media, SEO, SEM, ASO, email marketing, and content syndication. </p></li>
-                                                        <li><p class="des">Optimize targeting, segmentation, and allocation of budgets across multiple channels to generate cost effective user actions</p></li>
-                                                        <li><p class="des">Ensure that leads are converted into paid customers through well-crafted campaigns and close collaboration with the sales team</p></li>
-                                                        <li><p class="des"> Work with internal and external production professionals in the delivery of activity, from proposals, design, and actual build. </p></li>
-                                                        <li><p class="des">Report timely on the effectiveness of campaigns, conversion rates, online-generated sales. Conducts analyses on the performance against ROI and KPIs. Estimate profitability of those campaigns.</p></li>
-                                                        <li><p class="des">Develop in-house marketing automation </p></li>
-                                                        <li><p class="des">Identify growth opportunities, develop new and innovative growth strategies </p></li>
-                                                        <li><p class="des">Seek & develop marketing partnerships</p></li>
+																												<li><p class="des">Optimize targeting, segmentation, and allocation of budgets across multiple channels to generate cost effective user actions</p></li>
+																												<li><p class="des">Ensure that leads are converted into paid customers through well-crafted campaigns and close collaboration with the sales team</p></li>
+																												<li><p class="des"> Work with internal and external production professionals in the delivery of activity, from proposals, design, and actual build. </p></li>
+																												<li><p class="des">Report timely on the effectiveness of campaigns, conversion rates, online-generated sales. Conducts analyses on the performance against ROI and KPIs. Estimate profitability of those campaigns.</p></li>
+																												<li><p class="des">Develop in-house marketing automation </p></li>
+																												<li><p class="des">Identify growth opportunities, develop new and innovative growth strategies </p></li>
+																												<li><p class="des">Seek & develop marketing partnerships</p></li>
 
 												</ul>
-                                                <h6>Brand Marketing</h6>
+																								<h6>Brand Marketing</h6>
 												<ul>
 														<li><p class="des">Acquire a clear consumer perception and better understand their needs
-                                                    <li><p class="des">Collaborate closely with brand marketing function to co-plan and co-execute both brand marketing and performance marketing activities to create synchronization, optimization, and integration</p></li>
+																										<li><p class="des">Collaborate closely with brand marketing function to co-plan and co-execute both brand marketing and performance marketing activities to create synchronization, optimization, and integration</p></li>
 
 												</ul>
-                                        <h6>Collaboration</h6>
+																				<h6>Collaboration</h6>
 												<ul>
 														<li><p class="des">Collaborates with sales, customer support, product team in an effort to optimize programs, campaigns, landing pages, CRM, based on the real-time performance and ROI</p></li>
 
@@ -1287,19 +1323,19 @@ Join ELSA now and maximize your marketing talents to make a real impact!
 												<ul>
 
 														<li><p class="des">Minimum 2 years experience with a track record in digital/performance marketing positions</p></li>
-                                                                            <li><p class="des">Familiarity with the latest trends, technologies and methodologies in performance marketing</p></li>
-                                                                            <li><p class="des">An “A-team” player with excellent interpersonal skills</p></li>
-                                                                            <li><p class="des">Highly adaptable, collaborative, can learn quickly to come up with prompt solutions</p></li>
-                                                                            <li><p class="des">Demonstrate high standards of work ethics, driven by growth & productivity</p></li>
-                                                                            <li><p class="des">Have a positive can do attitude, have initiative and be proactive in problem-solving beyond the call of duty </p></li>
-                                                                            <li><p class="des">Native Vietnamese with English proficiency in listening, speaking, reading and writing.</p></li>
-                                                                            <li><p class="des">A flexible, positive attitude with the ability to manage, prioritize tasks and make decisions in a fast-moving environment</p></li>
+																																						<li><p class="des">Familiarity with the latest trends, technologies and methodologies in performance marketing</p></li>
+																																						<li><p class="des">An “A-team” player with excellent interpersonal skills</p></li>
+																																						<li><p class="des">Highly adaptable, collaborative, can learn quickly to come up with prompt solutions</p></li>
+																																						<li><p class="des">Demonstrate high standards of work ethics, driven by growth & productivity</p></li>
+																																						<li><p class="des">Have a positive can do attitude, have initiative and be proactive in problem-solving beyond the call of duty </p></li>
+																																						<li><p class="des">Native Vietnamese with English proficiency in listening, speaking, reading and writing.</p></li>
+																																						<li><p class="des">A flexible, positive attitude with the ability to manage, prioritize tasks and make decisions in a fast-moving environment</p></li>
 												</ul>
 
 
 												<h4 class="mt-4">To Apply</h4>
 												<p class="des">Send your LinkedIn profile or your resume to<a
-																		href="mailto:ruby@elsanow.io">ruby@elsanow.io</a>
+																		href="mailto:hrvn@elsanow.io">hrvn@elsanow.io</a>
 												</p>
 
 
@@ -1440,19 +1476,19 @@ Join ELSA now and maximize your marketing talents to make a real impact!
 												</ul>
 																								<h6>Financial operation management</h6>
 												<ul>
-																										<li><p class="des">Monitor budgets: timely tracking & ensure spendings are within given budget set by management. </p></li>
-																										<li><p class="des">Monitor the collection & account receivable (AR).</p></li>
-																										<li><p class="des">Monitor the payment to supplier (AP).</p></li>
+																										<li><p class="des">Monitor budgets: timely tracking & ensure spendings are within given budget set by management </p></li>
+																										<li><p class="des">Monitor the collection & account receivable (AR)</p></li>
+																										<li><p class="des">Monitor the payment to supplier (AP)</p></li>
 																										<li><p class="des">Ensure all entries are complied with VAS, internal compliance and VAT/ taxation requirement</p></li>
-																										<li><p class="des">Banking</p></li>
+																										<li><p class="des">Banking transaction management</p></li>
 																										<li><p class="des">Petty cash management</p></li>
 												</ul>
 																								<h6>Tax & Legal compliance</h6>
 												<ul>
 
-																										<li><p class="des">All taxes report/ filing/ reconcile & settle all tax liabilities timely. </p></li>
-																										<li><p class="des">AUpdate & implement the changes of regulation/ legislation in relative with Industry & its operation.</p></li>
-																										<li><p class="des">AHandle all legal documents of Account.</p></li>
+																										<li><p class="des">All taxes report/ filing/ reconcile & settle all tax liabilities timely</p></li>
+																										<li><p class="des">Update & implement the changes of regulation/ legislation in relative with Industry & its operation</p></li>
+																										<li><p class="des">Handle all legal documents of Account</p></li>
 												</ul>
 																								<h6>Payroll Administration</h6>
 												<ul>
@@ -1463,27 +1499,28 @@ Join ELSA now and maximize your marketing talents to make a real impact!
 												</h4>
 												<h6>Professional Experience</h6>
 												<ul>
-																										<li><p class="des">University Degree in Financial Accounting.</p></li>
-																										<li><p class="des">Minimum 3 years full time working experience in similar positions, with good reference from former employers.</p></li>
-																										<li><p class="des">In-depth experience of accounting practices, including both cash accounting and accrual accounting. </p></li>
-																										<li><p class="des">Strong knowledge in legal compliances. </p></li>
+																										<li><p class="des">University Degree in Financial Accounting</p></li>
+																										<li><p class="des">Be able to build an accounting system from scratch</p></li>
+																										<li><p class="des">Minimum 5 years full time working experience in similar positions, with good reference from former employers</p></li>
+																										<li><p class="des">In-depth experience of accounting practices, including both cash accounting and accrual accounting </p></li>
+																										<li><p class="des">Strong knowledge in legal compliances </p></li>
 																										<li><p class="des">Strong analytical skills </p></li>
-																										<li><p class="des">Good command of spoken and written English.</p></li>
+																										<li><p class="des">Good command of spoken and written English</p></li>
 																										<li><p class="des">Proficient in MS Office & Accounting system/software</p></li>
 												</ul>
 																								<h6>Culture Fit</h6>
 												<ul>
 																										<li><p class="des">Familiarity or adaptability with fast-pace startup environment</p></li>
-																										 <li><p class="des">High standards of work ethics and integrity: hardworking, extremely meticulous & organized, highly responsible.</p></li>
+																										 <li><p class="des">High standards of work ethics and integrity: hardworking, extremely meticulous & organized, highly responsible</p></li>
 																										 <li><p class="des">Ability to work well both independently and collaboratively</p></li>
 																										 <li><p class="des">Ability to build and optimize accounting processes</p></li>
 																										 <li><p class="des">Excellent interpersonal skills, problem-solving skills</p></li>
-																										 <li><p class="des">Flexible attitude and willing to take on ad-hoc duties outside of accounting scopes occasionally.</p></li>
+																										 <li><p class="des">Flexible attitude and willing to take on ad-hoc duties outside of accounting scopes occasionally</p></li>
 												</ul>
 
 												<h4 class="mt-4">To Apply</h4>
 												<p class="des">Apply now to maximize your talents and make a real impact!
-																										Send your CV and a short introduction on why you want to join ELSA to  <a href="mailto:ruby@elsanow.io?subject=GENERAL%20ACCOUNTANT">ruby@elsanow.io</a>
+																										Send your CV and a short introduction on why you want to join ELSA to  <a href="mailto:hrvn@elsanow.io?subject=GENERAL%20ACCOUNTANT">hrvn@elsanow.io</a>
 												</p>
 
 
@@ -1494,7 +1531,7 @@ Join ELSA now and maximize your marketing talents to make a real impact!
 																												<li><p class="des">Competitive compensation </p></li>
 																												<li><p class="des">Fun team; international working environment</p></li>
 																												<li><p class="des">Social insurance, health insurance, unemployment insurance according to Labor Laws</p></li>
-																												<li><p class="des">5 working-days per week (Mon-Fri) with flexible hours and work from home policies. </p></li>
+																												<li><p class="des">5 working-days per week (Mon-Fri) with flexible hours and work from home policies </p></li>
 																												<li><p class="des">Opportunities to grow professionally and play a critical role to shape the next stage of our company’s growth</p></li>
 																												<li><p class="des">Experience the true spirit of a fast growing and well funded Silicon Valley startup</p></li>
 
@@ -1534,18 +1571,18 @@ Join ELSA now and maximize your marketing talents to make a real impact!
 
 												<h4 class="mt-4">To Apply</h4>
 												<p class="des">Apply now to maximize your talents and make a real impact!
-																										Send your CV and a short introduction on why you want to join ELSA to  <a href="mailto:ruby@elsanow.io?subject=Senior%20Business%20Development%20Specialist">ruby@elsanow.io</a>
+																										Send your CV and a short introduction on why you want to join ELSA to  <a href="mailto:hrvn@elsanow.io?subject=Senior%20Business%20Development%20Specialist">hrvn@elsanow.io</a>
 												</p>
 										</div>
-                                    <div id="head-of-performance-marketing" class="form_apply">
+																		<div id="head-of-performance-marketing" class="form_apply">
 												<h4 class="mt-4">About the company</h4>
-                                        <p class="des">
-                                - An established A.I. tech startup with HQ in Silicon Valley <br/>
-                                                    - Recently invested by Google AI’s fund<br/>
-                                                    - Recognized as Top 5 Best Artificial Intelligence Apps (by Research Sniper); and Top 4 Companies Using AI To Transform The World (by Forbes)<br/>
-                                                   - Proven mobile app product with a growing user base of 4 million people from 101 countries<br/>
+																				<p class="des">
+																- An established A.I. tech startup with HQ in Silicon Valley <br/>
+																										- Recently invested by Google AI’s fund<br/>
+																										- Recognized as Top 5 Best Artificial Intelligence Apps (by Research Sniper); and Top 4 Companies Using AI To Transform The World (by Forbes)<br/>
+																									 - Proven mobile app product with a growing user base of 4 million people from 101 countries<br/>
 
-                                       We are looking for a strategic-minded, self-motivated individual to join the team as Head of Performance Marketing in HCMC, Vietnam. You will have the opportunity to build, manage and support key consumer-facing marketing programs that are designed to drive user acquisition, lead generation, activation, and engagement in Vietnam - a key market that is reaching 2 million users.
+																			 We are looking for a strategic-minded, self-motivated individual to join the team as Head of Performance Marketing in HCMC. You will have the opportunity to build, manage and support key consumer-facing marketing programs that are designed to drive user acquisition, lead generation, activation, and engagement in Vietnam - a key market that is reaching 2 million users.
 
 You’ll also be responsible for analysing and reporting the performance of these programs for the company’s leadership team. In this role, you will collaborate closely with the highly talented product and operations teams.
 </p>
@@ -1553,13 +1590,13 @@ You’ll also be responsible for analysing and reporting the performance of thes
 												</h4>
 
 												<ul>
-                                                    <li><p class="des">Set direction and execute plans to achieve growth goals</p></li>
-<li><p class="des">Drive and own all performance-marketing activities, including: paid search, keyword research, campaign management, landing page strategy, ad-group optimisation for reach and conversion to CPA targets</p></li>
-<li><p class="des">Optimize channels’ performance with analytic means to match the benchmark in the industry.</p></li>
-<li><p class="des">Focus on the ROI of all marketing activities and have the creative ability to constantly improve performance</p></li>
-<li><p class="des">Increase brand awareness via digital channels</p></li>
-<li><p class="des">Recruit, mentor, and manage an A team to meet business objectives</p></li>
-<li><p class="des">Develop in-house marketing automation</p></li>
+																										<li><p class="des">Set direction and execute plans to achieve highly competitive growth goals - short term and long term. </p></li>
+<li><p class="des">Drive and own all performance marketing activities, including both outbound and inbound marketing. </p></li>
+<li><p class="des">Optimize channels’ performance with analytic means to match and exceed the benchmark in the industry</p></li>
+<li><p class="des">Focus on the ROAS of all marketing activities and have the ability to constantly improve performance both creatively and technically</p></li>
+<li><p class="des">Increase brand awareness via digital channels </p></li>
+<li><p class="des">Recruit, mentor, and manage an A team</p></li>
+<li><p class="des">Develop in-house marketing automation and improve performance marketing productivity</p></li>
 <li><p class="des">Identify growth opportunities, develop new and innovative growth strategies</p></li>
 <li><p class="des">Seek & develop marketing partnerships</p></li>
 <li><p class="des">Create, manage and analyse performance marketing experiments</p></li>
@@ -1572,87 +1609,258 @@ You’ll also be responsible for analysing and reporting the performance of thes
 												</h4>
 
 												<ul>
-																										<li><p class="des">Bachelor’s degree with analytical or mathematics disciplines (E.g. Business, Statistics, Marketing or a related major)</p></li>
+<li><p class="des">Bachelor’s degree that include analytical or scientific disciplines (E.g. Business, Statistics, Marketing Science or a related major)</p></li>
+<li><p class="des">Minimum 5 years of experience in Performance Marketing with minimum 2 years in management or leadership roles from tech industry. </p></li>
+<li><p class="des">Strong track record in both performance marketing execution and management. Proven success of driving aggressive growth. </p></li>
 <li><p class="des">Tech-savvy, strategic-minded, diligent action taker, lifelong learner</p></li>
-<li><p class="des">5 years of experience in Digital Marketing, Performance Marketing and/or Data Analytics with 2 years in management or leadership role. </p></li>
-<li><p class="des">Quantitative background with strong analytical skills and data-driven approach.</p></li>
+<li><p class="des">Strong analytical skills, exceptional problem-solver who can solve unfamiliar problems </p></li>
 <li><p class="des">Advanced Knowledge of Facebook Analytics, and/or similar analytics tool (Google Analytics, Firebase, Google Data Studio, Mobile App Attribution Analytics).</p></li>
 <li><p class="des">An “A-team” player with excellent interpersonal skills & leadership skills</p></li>
 <li><p class="des">Native Vietnamese with English proficiency in listening, speaking, reading and writing.</p></li>
 <li><p class="des">A flexible, positive attitude with the ability to manage, prioritize tasks and make decisions in a fast-moving environment</p></li>
-<li><p class="des">Enjoy following of the latest social media trends, tech trends and customer behaviour.
-</p></li>
 												</ul>
-                                        <h4 class="mt-4">What we offer
+																				<h4 class="mt-4">What we offer
 												</h4>
 
 												<ul>
-<li><p class="des">
-    Competitive compensation with performance bonuses </p></li>
-<li><p class="des">Flexible working hours</p></li>
-<li><p class="des">Experience the true startup spirit of a fast growing and well funded Silicon Valley startup </p></li>
-<li><p class="des">Opportunities to grow professionally and play a critical role to shape the next stage of our company's growth etc.</p></li>
+<li><p class="des">Competitive compensation with attractive performance bonuses </p></li>
+<li><p class="des">Flexible working hours, work from home and remote work policy </p></li>
+<li><p class="des">Experience the true startup spirit of a fast growing and well funded Silicon Valley startup</p></li>
+<li><p class="des">Opportunities to grow professionally and play a critical role to shape the next stage of our company's growth - nationally, regionally, and globally </p></li>
 <li><p class="des">Opportunity to create an impact on the lives of 1.5 billion language learners around the world</p></li>
 
 												</ul>
 
 												<h4 class="mt-4">To Apply</h4>
-												<p class="des">Send your LinkedIn profile or your resume to <a href="mailto:ruby@elsanow.io?subject=Head of Performance Marketing">ruby@elsanow.io</a>
+												<p class="des">Send your LinkedIn profile or your resume to <a href="mailto:hrvn@elsanow.io?subject=Head of Performance Marketing">hrvn@elsanow.io</a>
 												</p>
 										</div>
-                                    <div id="talent-acquisition-specialist" class="form_apply">
+
+																		<div id="senior-talent-management-specialist" class="form_apply">
 												<h4 class="mt-4">About the company</h4>
-                                        <p class="des">
-                                            <b>ELSA - English Language Speech Assistant</b> is a mobile application currently helping millions of learners to perfect their English pronunciation through our state-of-the-art voice recognition technology and Artificial Intelligence digital pronunciation coach.
-                                        </p>
-                                        <p class="des">
-                                            We have built out our track records with high calibre teams: <br/>
-- "The Best Digital Learning App" at Reimagine Education 2016 <br/>
-- The 2016 winner of the world’s largest startup competition SXSWEdu Launch <br/>
-- Recently invested by Google AI’s fund <br/>
-- Recognized as Top 5 Best Artificial Intelligence Apps (by Research Sniper); and Top 4 Companies Using AI To Transform The World (by Forbes) <br/>
-- Proven mobile app product with a growing user base of 4 million people from 101 countries <br/>
+																				<p class="des">
+																						<b>ELSA - English Language Speech Assistant</b> is a mobile application currently helping millions of learners to perfect their English pronunciation through our state-of-the-art voice recognition technology and Artificial Intelligence digital pronunciation coach.
+																				</p>
+																				<p class="des">
+																						We have built out our track records with high calibre teams: <br/>
+																						- "The Best Digital Learning App" at Reimagine Education 2016 <br/>
+																						- The 2016 winner of the world’s largest startup competition SXSWEdu Launch
+																						<br/>
+																						- Recently invested by Google AI’s fund <br/>
+																						- Recognized as Top 5 Best Artificial Intelligence Apps (by Research
+																						Sniper); and Top 4 Companies Using AI To Transform The World (by Forbes)
+																						<br/>
+																						- Proven mobile app product with a growing user base of 4 million people
+																						from 101 countries <br/>
 
-We are looking for an experienced, self-motivated individual to join the team as Talent Acquisition Specialist in HCMC, Vietnam. You will have the opportunity to build, drive technical/engineering hiring for one of the hottest, fastest growing tech companies in Silicon Valley.
-                                        </p>
-												<h4 class="mt-4">Job Responsibilities
-												</h4>
-
-												<ul>
-                                                    <li><p class="des">Search and recruit top talents, including tech and non-tech positions</p></li>
-                                                     <li><p class="des">Source qualified candidates, review resumes, and pre-screen candidates while moving the interview process forward in a timely manner, drive offer negotiation and approval</p></li>
-                                                     <li><p class="des">Work closely with technical teams and hiring managers to understand hiring needs to identify candidates with best fit</p></li>
-                                                     <li><p class="des">Develop talent acquisition strategies and hiring plans</p></li>
-                                                     <li><p class="des">Build, innovate and develop the recruitment process in order to not only bring the brightest talents to our company, but also to deliver amazing experiences for our potential candidates</p></li>
-
-
-												</ul>
-												<h4 class="mt-4">Key Requirements
-												</h4>
-
-												<ul>
-<li><p class="des">2+ years of sourcing or recruiting top talents in tech industry</p></li>
-<li><p class="des">Proven track record in delivering on hiring goals, especially in hiring in-demand technical positions</p></li>
+																						We are looking for an experienced, self-motivated individual to join the
+																						team as Talent Acquisition Specialist in HCMC. You will have the opportunity
+																						to build, drive technical/engineering hiring for one of the hottest, fastest
+																						growing tech companies in Silicon Valley.
+																				</p>
+																				<h4 class="mt-4">JOB RESPONSIBILITIES
+																				</h4>
+                                                                                <p class="des">As a Senior Talent Management Specialist, you’ll play a key role in building the success of the company from the very foundation - our people! Your responsibilities include talent acquisition, talent retention, C&B, setting up and building effective HR processes that maximize the productivity and performance of our people. You’ll be a catalyst to build a sustainable culture. You are empowered, and given a lot of flexibility to be the leader in people matters.</p>
+																				<ul>
+																						<li><p class="des">Work closely with technical teams and hiring managers to understand hiring needs to identify candidates with best fit</p></li>
+                                                    <li><p class="des">Develop talent acquisition strategies and hiring plans
+                                                    <li><p class="des">Lead employer branding initiatives
+                                                    <li><p class="des">Build and maintain strong relationships with and work collaboratively across teams to identify and solve problems</p></li>
+                                                    <li><p class="des">Build, innovate and develop the recruitment process in order to not only bring the brightest talents to our company, but also to deliver amazing experiences for our potential candidates </p></li>
+                                                    <li><p class="des">Design and deliver HR processes and programs including performance management, employee compensation & benefits, employment contracts and records, career development and other processes</p></li>
+                                                    <li><p class="des">Oversee employee satisfaction and productivity</p></li>
+                                                    <li><p class="des">Build proper administrative procedures</p></li>
+                                                    <li><p class="des">Manage company assets and legal documents</p></li>
+                                <li><p class="des">Other ad-hoc tasks required by the nature of the business operation</p></li>
+																				</ul>
+																				<h4 class="mt-4">Key Requirements:</h4>
+																				<ul>
+																						<li><p class="des">5+ years of experience in HR in general and 3+ years of sourcing or recruiting top talents in tech industry in particular</p></li>
+<li><p class="des">Proven track record in delivering on hiring goals, especially in hiring in-demand technical positions (such as Developer, Data Scientist, Product Manager)</p></li>
+<li><p class="des">Experience working as HR generalist </p></li>
 <li><p class="des">Be able to work independently and effectively</p></li>
+<li><p class="des">Excellent interpersonal, communication and training skills</p></li>
 <li><p class="des">Native Vietnamese with English proficiency in listening, speaking, reading and writing</p></li>
 <li><p class="des">A flexible, positive attitude with the ability to manage, prioritize tasks and make decisions in a fast-moving environment</p></li>
 <li><p class="des">An “A-team” player with excellent interpersonal & communication skills </p></li>
 <li><p class="des">Enjoy working in a fast-paced edtech startup with global reach</p></li>
-												</ul>
-                                        <h4 class="mt-4">What we offer
+																				</ul>
+
+
+																				<h4 class="mt-4">What we offer
 												</h4>
 
 												<ul>
-                                            <li><p class="des">Competitive compensation with performance bonuses </p></li>
-                                            <li><p class="des">Flexible working hours</p></li>
-                                            <li><p class="des">Experience the true startup spirit of a fast growing and well funded Silicon Valley startup </p></li>
-                                            <li><p class="des">Opportunities to grow professionally and play a critical role to shape the next stage of our company's growth</p></li>
-                                            <li><p class="des">Opportunity to create an impact on the lives of 1.5 billion language learners around the world</p></li>
+																						<li><p class="des">Competitive compensation with performance bonuses </p></li>
+<li><p class="des">Career development opportunity to HRM </p></li>
+<li><p class="des">Flexible working hours</p></li>
+<li><p class="des">Experience the true startup spirit of a fast growing and well funded Silicon Valley startup </p></li>
+<li><p class="des">Opportunities to grow professionally and play a critical role to shape the next stage of our company's growth</p></li>
+<li><p class="des">Opportunity to create an impact on the lives of 1.5 billion language learners around the world</p></li>
 
 												</ul>
 
 												<h4 class="mt-4">To Apply</h4>
-												<p class="des">Apply now to maximize your talents and make a real impact! Send your CV to <a href="mailto:ruby@elsanow.io?subject=(Senior) Talent Acquisition Specialist">ruby@elsanow.io</a>
+												<p class="des">Apply now to maximize your talents and make a real impact! Send your CV to <a href="mailto:hrvn@elsanow.io?subject=Senior Talent Management Specialist">hrvn@elsanow.io</a>
+												</p>
+										</div>
+                                    <div id="brand-marketing-executive" class="form_apply">
+												<h4 class="mt-4">About the company</h4>
+																				<p class="des">
+																						<b>ELSA - English Language Speech Assistant</b> is a mobile application currently helping millions of learners to perfect their English pronunciation through our state-of-the-art voice recognition technology and Artificial Intelligence digital pronunciation coach.
+																				</p>
+																				<p class="des">
+																						We have built out our track records with high calibre teams: <br/>
+																						- "The Best Digital Learning App" at Reimagine Education 2016 <br/>
+																						- The 2016 winner of the world’s largest startup competition SXSWEdu Launch
+																						<br/>
+																						- Recently invested by Google AI’s fund <br/>
+																						- Recognized as Top 5 Best Artificial Intelligence Apps (by Research
+																						Sniper); and Top 4 Companies Using AI To Transform The World (by Forbes)
+																						<br/>
+																						- Proven mobile app product with a growing user base of 4 million people
+																						from 101 countries <br/>
+
+																						We are looking for an experienced, self-motivated individual to join the
+																						team as Talent Acquisition Specialist in HCMC. You will have the opportunity
+																						to build, drive technical/engineering hiring for one of the hottest, fastest
+																						growing tech companies in Silicon Valley.
+																				</p>
+																				<h4 class="mt-4">SALARY & BENEFITS
+																				</h4>
+																				<ul>
+																						<li><p class="des">Competitive salary with attractive performance bonus</p></li>
+                                                                                <li><p class="des">Work in a Silicon-Valley startup with exponential growth all around the world, hence a career growth opportunity beyond Vietnam</p></li>
+                                                                                <li><p class="des">Flexible hours; fun team; creative working environment</p></li>
+                                                                                <li><p class="des">Inspiring office with park, gym, swimming pool, BBQ facilities, and the best view in HCMC</p></li>
+                                                                                <li><p class="des">Maximize personal & professional growth and be rewarded for your talents & contribution</p></li>
+																				</ul>
+
+
+                                        <h4 class="mt-4">RESPONSIBILITIES
+
+                                        </h4>
+ <h6>Brand Marketing</h6>
+                                        <ul>
+                                            <li><p class="des">Work closely with direct supervisor to prepare and
+                                                implement brand marketing execution plans</p></li>
+                                            <li><p class="des">Work closely with in-house team, freelancers, and
+                                                agencies (advertising, market research, PR) to ensure impeccable
+                                                execution of all brand marketing activities</p></li>
+                                            <li><p class="des">Create creative content and marketing collaterals (i.e.
+                                                POS, scripts, blog posts, social posts, etc.)</p></li>
+                                            <li><p class="des">Assist direct supervisor to develop strong and good
+                                                working relationship with media journalists, KOLs, influencers</p></li>
+                                            <li><p class="des">Measure and report performance of all campaigns against
+                                                goals (KPIs)</p></li>
+                                            <li><p class="des">Monitor users reactions, market trends, and competitors’
+                                                activities to identify opportunities and key issues</p></li>
+                                            <li><p class="des">Propose initiatives to increase market share and brand’s
+                                                reputation</p></li>
+                                            <li><p class="des">Perform other relevant tasks assigned by direct
+                                                supervisor</p></li>
+
+                                        </ul>
+                                        <h6>Performance Marketing</h6>
+                                        <ul>
+                                            <li><p class="des">Collaborate closely with performance marketing function to co-plan and co-execute both brand marketing and performance marketing activities to create synchronization, optimization, and integration</p></li>
+
+                                        </ul>
+                                        <h6>Collaboration</h6>
+                                        <ul>
+                                            <li><p class="des">Partner with different functions (Product, Sales, Customer Support, Finance) for ongoing projects, budget phasing, media planning & tracking</p></li>
+
+                                        </ul>
+
+                                         <h4 class="mt-4">REQUIREMENTS</h4>
+                                        <ul>
+                                            <li><p class="des">Proficient track record with 1 – 2 year of in-depth experience in executing brand communication campaigns across a broad online and offline, free and paid media mix</p></li>
+<li><p class="des">Strong creative skills, familiar with creative contexts and ideas</p></li>
+<li><p class="des">Familiarity with the latest trends, technologies and methodologies in marketing (including, but not limited to, Photoshop, Illustrator, etc.)</p></li>
+<li><p class="des">Quick learner, passionate grower with work ethics</p></li>
+<li><p class="des">Sharp critical thinking and planning skill</p></li>
+<li><p class="des">Highly adaptable, collaborative, can learn quickly to come up with prompt solutions</p></li>
+<li><p class="des">Demonstrate leadership skills, high standards of work ethics, driven by quality & productivity</p></li>
+<li><p class="des">Have a positive can-do attitude, have a keen eye for detail, have initiative and be proactive going beyond the call of duty</p></li>
+<li><p class="des">Vietnamese with English proficiency in listening, speaking, reading and writing.</p></li>
+
+                                        </ul>
+
+												<h4 class="mt-4">To Apply</h4>
+												<p class="des">Apply now to maximize your talents and make a real impact! Send your CV to <a href="mailto:hrvn@elsanow.io?subject=Brand Marketing Executive">hrvn@elsanow.io</a>
+												</p>
+										</div>
+
+                                    <div id="logistics-specialist" class="form_apply">
+												<h4 class="mt-4">About the company</h4>
+																				<p class="des">
+																						<b>ELSA - English Language Speech Assistant</b> is a mobile application currently helping millions of learners to perfect their English pronunciation through our state-of-the-art voice recognition technology and Artificial Intelligence digital pronunciation coach.
+																				</p>
+																				<p class="des">
+																						We have built out our track records with high calibre teams: <br/>
+																						- "The Best Digital Learning App" at Reimagine Education 2016 <br/>
+																						- The 2016 winner of the world’s largest startup competition SXSWEdu Launch
+																						<br/>
+																						- Recently invested by Google AI’s fund <br/>
+																						- Recognized as Top 5 Best Artificial Intelligence Apps (by Research
+																						Sniper); and Top 4 Companies Using AI To Transform The World (by Forbes)
+																						<br/>
+																						- Proven mobile app product with a growing user base of 4 million people
+																						from 101 countries <br/>
+
+																						We are looking for an experienced, self-motivated individual to join the
+																						team as Talent Acquisition Specialist in HCMC. You will have the opportunity
+																						to build, drive technical/engineering hiring for one of the hottest, fastest
+																						growing tech companies in Silicon Valley.
+																				</p>
+																				<h4 class="mt-4">SALARY & BENEFITS
+																				</h4>
+																				<ul>
+																						<li><p class="des">Competitive salary with attractive performance bonus</p></li>
+                                                                                <li><p class="des">Work in a Silicon-Valley startup with exponential growth all around the world, hence a career growth opportunity beyond Vietnam</p></li>
+                                                                                <li><p class="des">Flexible hours; fun team; creative working environment</p></li>
+                                                                                <li><p class="des">Inspiring office with park, gym, swimming pool, BBQ facilities, and the best view in HCMC</p></li>
+                                                                                <li><p class="des">Maximize personal & professional growth and be rewarded for your talents & contribution</p></li>
+																				</ul>
+
+
+                                        <h4 class="mt-4">RESPONSIBILITIES
+
+                                        </h4>
+                                        <ul>
+                                            <li><p class="des">Coordinate and monitor supply chain operations</p></li>
+<li><p class="des">Ensure that premises, assets and communications are used effectively</p></li>
+<li><p class="des">Supervise orders and arrange stocking of raw materials and equipment to ensure they meet needs</p></li>
+<li><p class="des">Communicate with suppliers, retailers, customers etc. to achieve profitable deals and mutual satisfaction</p></li>
+<li><p class="des">Plan and track the shipment of final products according to customer requirements</p></li>
+<li><p class="des">Keep logs and records of warehouse stock, executed orders etc.</p></li>
+<li><p class="des">Prepare accurate reports for upper management</p></li>
+
+                                        </ul>
+
+
+                                         <h4 class="mt-4">REQUIREMENTS</h4>
+                                        <ul>
+                                            <li><p class="des">2 years of experience in a similar position in startup companies or fast moving environment</p></li>
+<li><p class="des">Proficient in using common computer / technology applications </p></li>
+<li><p class="des">Have a flexible, resilient, and positive can do attitude, have initiative and be proactive in problem-solving beyond the call of duty</p></li>
+<li><p class="des">Meticulous, excellent organizational skills, with an ability to prioritize important projects and handle high pressure</p></li>
+<li><p class="des">An “A-team” player who can deliver high quality outcomes both independently or in a team</p></li>
+<li><p class="des">Good command in English</p></li>
+
+                                        </ul>
+                                        <h4 class="mt-4">WHAT WE OFFER</h4>
+                                        <ul>
+                                            <li><p class="des">Competitive compensation </p></li>
+                    <li><p class="des">Flexible working hours</p></li>
+                    <li><p class="des">Experience the true startup spirit of a fast growing and well funded Silicon Valley startup </p></li>
+                    <li><p class="des">Opportunities to grow professionally and play a critical role to shape the next stage of our company's growth</p></li>
+                    <li><p class="des">Opportunity to create an impact on the lives of 1.5 billion language learners around the world</p></li>
+
+                                        </ul>
+
+												<h4 class="mt-4">To Apply</h4>
+												<p class="des">Apply now to maximize your talents and make a real impact! Send your CV to <a href="mailto:hrvn@elsanow.io?subject=Logistics Specialist">hrvn@elsanow.io</a>
 												</p>
 										</div>
 								</div>
@@ -1776,6 +1984,11 @@ We are looking for an experienced, self-motivated individual to join the team as
 <script type="text/javascript"
 				src="//cdnjs.cloudflare.com/ajax/libs/jquery-cookie/1.3.1/jquery.cookie.min.js"></script>
 
+<style>
+		.form_apply h4{
+				text-transform: uppercase;
+		}
+</style>
 </body>
 
 </html>

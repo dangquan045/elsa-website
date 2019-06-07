@@ -221,7 +221,7 @@
 								{% endif %}
 						</ul>
 						<div id="download-box" class="d-md-flex align-items-center ml-auto">
-								{% if LANGUAGE_CODE != 'vi' %}
+
                                     <form id="languageForm" action="{% url 'set_language' %}" method="post">
                                                 {% csrf_token %}
                                                 <input name="next" type="hidden" value="{{ redirect_to }}" />
@@ -253,7 +253,6 @@
                                                         </div>
                                                 </li>
                                         </ul>
-                                {% endif %}
 
 								<ul class="navbar-nav elsa-navbar--app flex-row justify-content-center">
 										<li class="nav-item mr-3 mr-md-2 mr-lg-3">

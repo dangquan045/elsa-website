@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+	<meta charset="UTF-8">
+	<meta name="description" content="ELSA is a mobile application that functions as a personal coach to help English learners around the world	speak English more correctly and confidently">
+	<meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile">
+	<meta name="author" content="ELSA Corporation">
+
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Welcome to ELSA PRO</title>
+	<!-- CSS -->
+	<link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro" rel="stylesheet">
+	<!-- Compiled and minified CSS -->
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0-rc.2/css/materialize.min.css">
+
+
+	</head>
+		<body style="font-family: "Source Sans Pro", "Lucida Console", "sans-serif"; background: white;">
+		<div style="padding: 20px; margin: 0px; width: 100% !important;">
+			<img src="https://www.elsaspeak.com/assets/img/logo_grey_text.png" width="20%" alt="elsa logo">
+				<p>Thân gửi {{name}} </p>
+
+				<p>Chân thành cảm ơn bạn đã đăng kí thẻ thành viên ELSA PRO thông qua <span style="color: #efbe04">{{discount_code}}</span></p>
+				<p>Biên lai cho giao dịch của bạn đã được gửi qua email {{customer_email}}.</p>
+
+				<p>Dưới đây là mã kích hoạt của bạn:</p>
+				<div class="container" style="text-align: center;">
+
+				<ol style="padding: 0 !important;">
+					{% for voucher in voucher_list %}
+							<li><h5><strong style="color: green;">{{voucher}}</strong></h5></li>
+					{%endfor%}
+					</ol>
+				</div>
+
+				<p><small><em><strong>LƯU Ý:</strong> Mã code chỉ có thể kích hoạt đúng <strong>MỘT</strong> lần trên <strong>MỘT</strong> tài khoản. bạn có thể dùng tài khoản pro đó để đăng nhập bất cứ thiết bị nào (Điện thoại Adnroid/iPhone/iPad) bạn có. ELSA sẽ KHÔNG cấp lại mã mới trường hợp bạn quên tài khoản của mình. (Khần cấp? Liên hệ: <a href="mailto:support@elsanow.io">support@elsanow.io</a>)</small></em></p>
+
+				<p style="font-weight: bolder; font-size: 125%;">Hướng dẫn nhập mã:</p>
+				<p>
+				<strong>1. Đối với Android: nhập mã trực tiếp qua app </strong><br>
+				- Profile (hồ sơ)=> Get ELSA Pro (Học cùng ELSA PRO) => Have a Promo code? (Có mã kích hoạt?) => Nhập mã đã nhận vào và nhấn “Redeem” (kích hoạt). <br>
+				- Log out (Đăng xuất) => Log in (Đăng nhập) <br>
+				- Nhập mã thành công => Kiểm tra tại màn hình Profile (phía dưới tên người dùng, bên trái).
+				</p>
+
+				<p>Để biết thêm hướng dẫn về cách đổi mã, vui lòng xem <a href="https://youtu.be/BXlVwYhdrdE">video hướng dẫn này</a></p>
+
+				<p>Nếu bạn đã đăng ký ELSA PRO trực tiếp từ app và vẫn chưa hết hạn, bạn KHÔNG được kích hoạt mã ngay. Bạn phải chờ thẻ thành viên hết hạn hết hạn => tắt chức năng đăng ký tự động ( <a href="https://docs.google.com/document/d/13O_FuGKCCBDh4uvrzb3iuhcx5I_2r6no_aoUaOxL4lM/edit?usp=sharing">Cancel automatic subscription </a>) => sau đó mới kích hoạt mã.</p>
+
+				<p>Một lần nữa chân thành cảm ơn bạn đã trở thành thành viên VIP của ELSA. Nếu bạn có bất kì câu hỏi hay cần hỗ trợ gì, vui lòng liên hệ với ELSA thông qua: <a href="mailto:support@elsanow.io">support@elsanow.io</a>. Vui lòng không trả lời/reply qua thư này.</p>
+
+
+				<p>
+				Chân thành cảm ơn, <br>
+				ELSA
+				</p>
+
+				<p><em>Lưu ý: Bản sao mã và hướng dẫn cũng đã được gửi đến email của bạn tại {{customer_email}}</em></p>
+				<h3></h3>
+
+
+		</div>
+
+		<!-- Compiled and minified JavaScript -->
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0-rc.2/js/materialize.min.js"></script>
+
+	</body>
+
+</html>

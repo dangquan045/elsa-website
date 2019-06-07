@@ -1,4 +1,3 @@
-import base64
 import datetime
 import json
 import logging
@@ -6,9 +5,15 @@ import requests
 import sys
 import urllib
 import csv
+import hashlib
+import uuid
+import base64
+import pytz
 
 from dhl import views as dhl
 from dhl.models import Token
+from datetime import datetime as dt
+from dateutil.relativedelta import relativedelta
 from django.views import View
 from django.shortcuts import (redirect, render)
 from django.http import HttpResponse
@@ -291,6 +296,221 @@ class Zoho(View):
 		response = requests.put(url, json=data, headers=headers)
 		return render(request, 'vn/pay_now.html')
 
+class PaymentTest(View):
+	@classmethod
+	def get_oauth_token(self):
+		CLIENT_ID = "1000.UPDDOD1KMBF0616706JNNYMXMTDGAX"
+		CLIENT_SECRET = "8c942460d344ba841ce49c33bcd4fdeeb8f9b45037"
+		REFRESH_TOKEN = "1000.93033e47b0c262fd067fd8fffc20a7af.35b88068027ab1e96e1e4f8b923191c0"
+		URL = "https://accounts.zoho.com/oauth/v2/token?refresh_token=" + REFRESH_TOKEN + "&client_id=" + CLIENT_ID + "&client_secret=" + CLIENT_SECRET + "&grant_type=refresh_token"
+		try:
+			response = requests.post(URL)
+			ACCESS_TOKEN = json.loads(response.text)["access_token"]
+			print("REQUEST ACCESS TOKEN RESPONSE: ", json.loads(response.text))
+			return ACCESS_TOKEN
+		except Exception as e:
+			logging.exception(e)
+			return ""
+
+	def get(self, request):
+		try:
+			OAUTH_TOKEN = _getToken()
+		except Exception as e:
+			logging.exception(e)
+			request.session["access_token"] = self.get_oauth_token()
+			OAUTH_TOKEN = request.session["access_token"]
+
+		record_id = request.GET.get('record_id')
+		street = request.GET.get('Street')
+		date = request.GET.get('date')
+		payment_method = request.GET.get('payment_method')
+
+		#update database
+		if(record_id != None):
+			print("record id: ", record_id)
+			try:
+				lead = Leads.objects.get(CRMID=record_id)
+				lead.address = street
+				lead.save()
+			except Exception as e:
+				logging.exception(e)
+
+		# REFRESH_TOKEN = "1000.93033e47b0c262fd067fd8fffc20a7af.35b88068027ab1e96e1e4f8b923191c0"
+		# try:
+		# 	OAUTH_TOKEN = request.session["access_token"]
+		# except:
+		# 	OAUTH_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
+		headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
+
+		try:
+			url="https://www.zohoapis.com/crm/v2/Leads/" + record_id
+			data = {
+				"data": [{
+					"Street": street,
+					"Description": date,
+					"GCLID": "CMPjuu-Xx78CFRSTjgodPHsA3Q",
+				}],
+				"wf_trigger": "true"
+			}
+			response = requests.put(url, json=data, headers=headers)
+			return render(request, 'vn/pay_now_test.html', {"submitted_msg": "Done", "payment_method": payment_method})
+		except Exception as e:
+			logging.exception(e)
+			return redirect('vn')
+
+	@classmethod
+	def genarate_payoo_order(self, amount_order, order_description, membership, name, phone, email, order_no, lead_source):
+
+		order_description = urllib.parse.quote(order_description)
+		shop_back_url = urllib.parse.quote('http://elsaspeak.com/payoo')
+		notify_url = urllib.parse.quote('https://elsaspeak.com/notify_payoo')
+		today = timezone.now()
+		next_day = today + datetime.timedelta(days=2)
+		order_ship_date = next_day.strftime('%d/%m/%Y')
+		validity_time = next_day.strftime('%Y%m%d%H%M%S')
+		session = '%s__%s__%s__%s'%(membership, phone, email, lead_source)
+
+		session = base64.b64encode(session.encode('utf-8'))
+
+		customer_info = '<customer>' \
+							'<name>'+name+'</name>' \
+							'<phone>'+phone+'</phone>' \
+							'<address></address>' \
+							'<email>'+email+'</email>' \
+						'</customer>'
+
+		xml_order = '<shops>' \
+						'<shop>' \
+							'<username>'+settings.PAYOO_USERNAME+'</username>' \
+							'<shop_id>'+settings.PAYOO_SHOP_ID+'</shop_id>' \
+							'<session>'+session.decode("utf-8") +'</session>' \
+							'<shop_title>'+settings.SHOP_TITLE+'</shop_title>' \
+							'<shop_domain>https://elsaspeak.com</shop_domain>' \
+							'<shop_back_url>'+shop_back_url+'</shop_back_url>' \
+							'<order_no>'+order_no+'</order_no>' \
+							'<order_cash_amount>'+amount_order+'</order_cash_amount>' \
+							'<order_ship_date>'+order_ship_date+'</order_ship_date>' \
+							'<order_ship_days>1</order_ship_days>' \
+							'<order_description>'+order_description+'</order_description>' \
+							'<notify_url>'+notify_url+'</notify_url>' \
+							'<validity_time>'+validity_time+'</validity_time>' \
+							+ customer_info +\
+						'</shop>' \
+					'</shops>'
+
+		return xml_order
+
+	def post(self, request):
+		try:
+			OAUTH_TOKEN = _getToken()
+		except Exception as e:
+			logging.exception(e)
+			request.session["access_token"] = self.get_oauth_token()
+			OAUTH_TOKEN = request.session["access_token"]
+		try:
+			email = request.POST.get('email')
+			membership = request.POST.get('membership')
+			name = request.POST.get('name')
+			phone = request.POST.get('phone')
+			memberships = request.POST.get('memberships')
+			lead_source = request.POST.get('lead_source')
+			facebook_adset = request.POST.get('facebook_adset')
+			if facebook_adset[:3] == 'FA2':
+				account = "VN Account"
+			else:
+				account = "US Account"
+			utm_source = request.POST.get('source')
+			utm_campaign = request.POST.get('campaign')
+		except Exception as e:
+			logging.exception(e)
+
+		# save lead to database
+		try:
+			lead = Leads(email=email, name=name, phone=phone, membership=membership, lead_source=lead_source,utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign)
+			lead.save()
+		except Exception as e:
+			logging.exception(e)
+
+		paypal_ID = '2PJCQ3AV6RLFA'
+		url = "https://www.zohoapis.com/crm/v2/Leads"
+
+			# OAUTH_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
+		headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
+		data = {
+			"data": [
+			{
+				"Last_Name": name,
+				"Phone": phone,
+				"Email": email,
+				"Lead_Source": lead_source,
+				"Package" : membership,
+				"FB_AD_SET": facebook_adset,
+				"UTM_Source": utm_source,
+				"UTM_Campaign": utm_campaign,
+				"Account": account,
+			}
+			]
+		}
+		amount_order = '1995000'
+		order_description = 'Khóa học nói tiếng anh elsa không giới hạn'
+		if membership == 'one_year_credit':
+			order_description = 'Khóa học nói tiếng anh elsa 1 năm'
+			amount_order = '795000'
+		if membership == 'six_months_credit':
+			order_description = 'Khóa học nói tiếng anh elsa 6 tháng'
+			amount_order = '489000'
+
+		try:
+			response = requests.post(url, json=data, headers=headers)
+
+			json_data = json.loads(response.text)["data"][0]
+			id = json_data['details']['id']
+			#update CRM ID
+			lead.CRMID = id
+			lead.save()
+			order_for_payoo = self.genarate_payoo_order(amount_order, order_description, membership, name, phone, email, id, lead_source)
+
+			payoo_key = settings.PAYOO_KEY.encode()
+
+			payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
+			return render(request, 'vn/pay_now_test.html',
+			{
+				'paypal_ID' : paypal_ID,
+				'membership': membership,
+				'name': name,
+				'email': email,
+				'phone': phone,
+				'record_id': id,
+				'memberships': memberships,
+				'lead_source': lead_source,
+				'discount_code': lead_source,
+				'payoo_checksum': payoo_checksum,
+				'order_for_payoo': order_for_payoo
+			})
+		except Exception as e:
+			logging.exception(e)
+
+			order_for_payoo = self.genarate_payoo_order(amount_order, order_description, membership, name, phone, email,
+														uuid.uuid4(), lead_source)
+
+			payoo_key = settings.PAYOO_KEY.encode()
+
+			payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
+			return render(request, 'vn/pay_now_test.html',
+			{
+				'paypal_ID' : paypal_ID,
+				'membership': membership,
+				'name': name,
+				'email': email,
+				'phone': phone,
+				'memberships': memberships,
+				'lead_source': lead_source,
+				'order_for_payoo': order_for_payoo,
+				'payoo_checksum': payoo_checksum,
+				'discount_code': lead_source
+			})
+
+
 class Payment(View):
 	@classmethod
 	def get_oauth_token(self):
@@ -434,6 +654,159 @@ class Payment(View):
 				'discount_code': lead_source
 			})
 
+
+class PaymentNew(View):
+	@classmethod
+	def get_oauth_token(self):
+		CLIENT_ID = "1000.UPDDOD1KMBF0616706JNNYMXMTDGAX"
+		CLIENT_SECRET = "8c942460d344ba841ce49c33bcd4fdeeb8f9b45037"
+		REFRESH_TOKEN = "1000.93033e47b0c262fd067fd8fffc20a7af.35b88068027ab1e96e1e4f8b923191c0"
+		URL = "https://accounts.zoho.com/oauth/v2/token?refresh_token=" + REFRESH_TOKEN + "&client_id=" + CLIENT_ID + "&client_secret=" + CLIENT_SECRET + "&grant_type=refresh_token"
+		try:
+			response = requests.post(URL)
+			ACCESS_TOKEN = json.loads(response.text)["access_token"]
+			print("REQUEST ACCESS TOKEN RESPONSE: ", json.loads(response.text))
+			return ACCESS_TOKEN
+		except Exception as e:
+			logging.exception(e)
+			return ""
+
+	def get(self, request):
+		try:
+			OAUTH_TOKEN = _getToken()
+		except Exception as e:
+			logging.exception(e)
+			request.session["access_token"] = self.get_oauth_token()
+			OAUTH_TOKEN = request.session["access_token"]
+
+		record_id = request.GET.get('record_id')
+		street = request.GET.get('Street')
+		date = request.GET.get('date')
+		payment_method = request.GET.get('payment_method')
+
+		#update database
+		if(record_id != None):
+			print("record id: ", record_id)
+			try:
+				lead = Leads.objects.get(CRMID=record_id)
+				lead.address = street
+				lead.save()
+			except Exception as e:
+				logging.exception(e)
+
+		# REFRESH_TOKEN = "1000.93033e47b0c262fd067fd8fffc20a7af.35b88068027ab1e96e1e4f8b923191c0"
+		# try:
+		# 	OAUTH_TOKEN = request.session["access_token"]
+		# except:
+		# 	OAUTH_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
+		headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
+
+		try:
+			url="https://www.zohoapis.com/crm/v2/Leads/" + record_id
+			data = {
+				"data": [{
+					"Street": street,
+					"Description": date,
+					"GCLID": "CMPjuu-Xx78CFRSTjgodPHsA3Q",
+				}],
+				"wf_trigger": "true"
+			}
+			response = requests.put(url, json=data, headers=headers)
+			return render(request, 'vn/pay_now_new.html', {"submitted_msg": "Done", "payment_method": payment_method})
+		except Exception as e:
+			logging.exception(e)
+			return redirect('vn')
+
+	def post(self, request):
+		try:
+			OAUTH_TOKEN = _getToken()
+		except Exception as e:
+			logging.exception(e)
+			request.session["access_token"] = self.get_oauth_token()
+			OAUTH_TOKEN = request.session["access_token"]
+		try:
+			tracking_instapage = request.GET.get('id')
+			email = request.POST.get('email')
+			membership = request.POST.get('membership')
+			name = request.POST.get('name')
+			phone = request.POST.get('phone')
+			memberships = request.POST.get('memberships')
+			lead_source = request.POST.get('lead_source')
+			facebook_adset = request.POST.get('facebook_adset')
+			if facebook_adset[:3] == 'FA2':
+				account = "VN Account"
+			else:
+				account = "US Account"
+			utm_source = request.POST.get('source')
+			utm_campaign = request.POST.get('campaign')
+		except Exception as e:
+			tracking_instapage = 15002536
+			logging.exception(e)
+
+		# save lead to database
+		try:
+			lead = Leads(email=email, name=name, phone=phone, membership=membership, lead_source=lead_source,utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign)
+			lead.save()
+		except Exception as e:
+			logging.exception(e)
+
+		paypal_ID = '2PJCQ3AV6RLFA'
+		url = "https://www.zohoapis.com/crm/v2/Leads"
+
+			# OAUTH_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
+		headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
+		data = {
+			"data": [
+			{
+				"Last_Name": name,
+				"Phone": phone,
+				"Email": email,
+				"Lead_Source": lead_source,
+				"Package" : membership,
+				"FB_AD_SET": facebook_adset,
+				"UTM_Source": utm_source,
+				"UTM_Campaign": utm_campaign,
+				"Account": account,
+			}
+			]
+		}
+
+		try:
+			response = requests.post(url, json=data, headers=headers)
+
+			json_data = json.loads(response.text)["data"][0]
+			id = json_data['details']['id']
+			#update CRM ID
+			lead.CRMID = id
+			lead.save()
+			return render(request, 'vn/pay_now_new.html',
+			{
+				'tracking_instapage' : tracking_instapage,
+				'paypal_ID' : paypal_ID,
+				'membership': membership,
+				'name': name,
+				'email': email,
+				'phone': phone,
+				'record_id': id,
+				'memberships': memberships,
+				'lead_source': lead_source,
+				'discount_code': lead_source
+			})
+		except Exception as e:
+			logging.exception(e)
+			return render(request, 'vn/pay_now_new.html',
+			{
+				'tracking_instapage' : tracking_instapage,
+				'paypal_ID' : paypal_ID,
+				'membership': membership,
+				'name': name,
+				'email': email,
+				'phone': phone,
+				'memberships': memberships,
+				'lead_source': lead_source,
+				'discount_code': lead_source
+			})
+
 class AjaxPayment(View):
 
 	def post(self, request):
@@ -530,17 +903,28 @@ class AjaxFilters(View):
 		def get(self, request):
 			phone = request.GET.get('phone', '')
 			facebook_adset = request.GET.get('facebook_adset', '')
-			created = request.GET.get('created')
+			start_date = request.GET.get('start_date')
+			end_date = request.GET.get('end_date')
+			time_zone = request.GET.get('time_zone', 'Asia/Ho_Chi_Minh')
 			type = request.GET.get('type_filter', 'json')
 			try:
-				date_time_obj = datetime.datetime.strptime(created, '%d-%m-%Y')
-				created = date_time_obj.date()
+				date_time_obj = datetime.datetime.strptime(start_date, '%m/%d/%Y %I:%M %p')
+				created = date_time_obj
+				end_date_time_obj = datetime.datetime.strptime(end_date, '%m/%d/%Y %I:%M %p')
+				end_date = end_date_time_obj
 			except Exception as e:
 				created = timezone.now()
+				end_date = timezone.now()
+
+			tz = pytz.timezone(time_zone)
+			created = timezone.make_aware(created, tz)
+			end_date = timezone.make_aware(end_date, tz)
+
 
 			leads = Leads.objects.filter(phone__contains=phone,
 										 facebook_adset__contains=facebook_adset,
-										 created__contains=created).order_by('-created').all()
+										 created__range=(created, end_date)).order_by('-created').all()
+
 			if type == 'json':
 				return HttpResponse(serializers.serialize('json', leads), content_type='application/json')
 			else:
@@ -556,7 +940,7 @@ class CheckPayment(View):
 			if check:
 				now = timezone.now()
 				time_check = now - check.created
-				if time_check.total_seconds() / 60 < 5:
+				if time_check.days <= 14:
 					can_payment = False
 
 			return HttpResponse(json.dumps({'can_payment': can_payment}), content_type='application/json')

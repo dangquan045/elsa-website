@@ -9,7 +9,7 @@
 
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css">
     <link rel='stylesheet prefetch'
-          href='//cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.3.0/css/datepicker.css'>
+          href='//cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.17.47/css/bootstrap-datetimepicker.css'>
 
 </head>
 <body>
@@ -21,19 +21,38 @@
                 <label for="phone">Phone</label>
                 <input type="text" name="phone" class="form-control" id="phone" placeholder="Phone">
             </div>
+
             <div class="col-sm-3">
                 <label for="facebook_adset">Facebook adset</label>
                 <input type="text" name="facebook_adset" class="form-control" id="facebook_adset" placeholder="Facebook adset">
             </div>
             <div class="col-sm-3">
-                <label for="utm_source">Created Date</label>
-                <div id="datepicker"  class="input-group date" data-date-format="dd-mm-yyyy">
-                    <input class="form-control" name="created" id="created" readonly type="text"/>
-                    <span class="input-group-addon"><i class="glyphicon glyphicon-calendar"></i></span>
+                <label for="utm_source">Start Date</label>
+               <div class='input-group date' id='start_date'>
+                    <input name="start_date" type='text' class="form-control" />
+                    <span class="input-group-addon">
+                        <span class="glyphicon glyphicon-calendar"></span>
+                    </span>
+                </div>
+            </div>
+            <div class="col-sm-3">
+                <label for="utm_source">End Date</label>
+               <div class='input-group date' id='end_date'>
+                    <input name="end_date" type='text' class="form-control" />
+                    <span class="input-group-addon">
+                        <span class="glyphicon glyphicon-calendar"></span>
+                    </span>
                 </div>
             </div>
         </div>
         <div class="form-group">
+            <div class="col-sm-3">
+                <label for="phone">Timezone</label>
+                <select class="form-control" name="time_zone">
+                    <option value="Asia/Ho_Chi_Minh">VN</option>
+                    <option value="US/Eastern">US</option>
+                </select>
+            </div>
             <div class="col-sm-9">
                 <input type="hidden" name="type_filter" id="type-filter" value="json">
                 <button onclick="statistics.resetForm()" type="button" class="btn btn-danger pull-right">Reset</button>
@@ -76,7 +95,8 @@
 </div>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.0/jquery.min.js"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/js/bootstrap.min.js"></script>
-    <script src='{% static "assets/crm/js/bootstrap-datepicker.js" %}'></script>
+    <script src='//cdnjs.cloudflare.com/ajax/libs/moment.js/2.24.0/moment.min.js'></script>
+    <script src='//cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.17.47/js/bootstrap-datetimepicker.min.js'></script>
 <script src="{% static "assets/v2/scripts/ejs.min.js" %}?t=1539184848"></script>
 <script src="{% static "assets/v2/scripts/popup.js" %}?t=1539184848"></script>
 <script src="{% static "assets/crm/js/statistics.js" %}?t=1539184848"></script>

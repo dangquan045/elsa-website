@@ -16,6 +16,8 @@ gspread = "*"
 "oauth2client" = "*"
 "boto3" = "*"
 botocore = "*"
+pytz = "*"
+xmltodict = "*"
 
 [dev-packages]
 
