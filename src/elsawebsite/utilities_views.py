@@ -144,7 +144,7 @@ class GiaoHang(View):
 						client_info = self.get_client_info(record_id, token)
 						if shipment_company == 'ghtk':
 							shipment_response = self.post_to_giaohang(client_info, record_id)
-							shipment_status = json.loads(giaohang_response.text)['success']
+							shipment_status = json.loads(shipment_response.text)['success']
 							# error posting to giaohang
 							if shipment_status == False:
 								try:
