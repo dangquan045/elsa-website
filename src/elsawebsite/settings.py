@@ -84,6 +84,7 @@ INSTALLED_APPS = [
 	"django.contrib.staticfiles",
 	"django.contrib.gis.geoip2",
 	"zohoelsa.apps.ZohoelsaConfig",
+	"dhl.apps.DhlConfig",
 	# "axes",
 ]
 
@@ -199,7 +200,7 @@ LOGGING = {
 			# 'level': 'DEBUG',
 		},
 	}
-}
+} if not DEBUG else {}
 
 # Internationalization
 # https://docs.djangoproject.com/en/1.9/topics/i18n/

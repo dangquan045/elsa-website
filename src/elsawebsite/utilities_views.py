@@ -10,6 +10,8 @@ import uuid
 import base64
 import pytz
 
+from dhl import views as dhl
+from dhl.models import Token
 from datetime import datetime as dt
 from dateutil.relativedelta import relativedelta
 from django.views import View
@@ -18,10 +20,11 @@ from django.http import HttpResponse
 from django.core import serializers
 from django.utils import timezone
 from django.conf import settings
-
 from zohoelsa.models import Token, Leads
 
-def _refreshToken():
+
+
+def refresh_token():
 	CLIENT_ID = "1000.UPDDOD1KMBF0616706JNNYMXMTDGAX"
 	CLIENT_SECRET = "8c942460d344ba841ce49c33bcd4fdeeb8f9b45037"
 	REFRESH_TOKEN = "1000.93033e47b0c262fd067fd8fffc20a7af.35b88068027ab1e96e1e4f8b923191c0"
@@ -36,23 +39,21 @@ def _refreshToken():
 
 	return ACCESS_TOKEN
 
-def _getToken():
+def get_token():
 	try:
 		t = Token.objects.last()
-		print("t was last updated: ", t.updated)
 		if t.is_expired():
-			t.access_token = _refreshToken()
+			t.access_token = refresh_token()
 			t.save()
-			print("t is expired, t was updated: ", t.updated)
 	except Exception as e:
-		t = Token(access_token=_refreshToken())
+		t = Token(access_token=refresh_token())
 		t.save()
 
 	return t.access_token
 
 class TestZoho(View):
 		def get(self, request):
-			token = _getToken()
+			token = get_token()
 			return render(request, 'vn/pay_now.html')
 
 class GiaoHang(View):
@@ -111,58 +112,74 @@ class GiaoHang(View):
 			logging.exception("Post to giaohang failed: " + e + " . Response:  " + giaohang_response)
 		return giaohang_response
 
+	def post_to_dhl(self, client_info, record_id):
+		dhl_response = dhl.dhl_driver(client_info, record_id)
+		return dhl_response
+
 	def get(self, request):
 		return render(request, 'vn/giaohang.html')
 
 	def post(self, request):
-
+		shipment_company = request.POST.get('shipping_company')
 		records = request.POST.get('record_id')
 		record_ids = records.split(",")
+
 		# strip white space
 		record_ids = [id.strip() for id in record_ids]
 		fail_records = {}
 		status = "Success"
 		error = ""
+		labels = []
 		try:
 			# get data from zoho
 			try:
-				token = _getToken()
+				token = get_token()
 			except:
 				logging.exception(e)
-				token = _refreshToken()
+				token = refresh_token()
 			print("token: ", token)
 			for record_id in record_ids:
 				if record_id != '':
 					try:
 						client_info = self.get_client_info(record_id, token)
-						giaohang_response = self.post_to_giaohang(client_info, record_id)
-						giaohang_status = json.loads(giaohang_response.text)['success']
+						if shipment_company == 'ghtk':
+							shipment_response = self.post_to_giaohang(client_info, record_id)
+							shipment_status = json.loads(giaohang_response.text)['success']
+							# error posting to giaohang
+							if shipment_status == False:
+								try:
+									error = json.loads(shipment_response.text)['error']['code']
+								except:
+									error = json.loads(shipment_response.text)['message']
+								fail_records[record_id] = error
+								status = "Fail"
+						elif shipment_company == 'dhl':
+							shipment_response = self.post_to_dhl(client_info, record_id)
+							shipment_status = json.loads(shipment_response.text)['labelResponse']['bd']['responseStatus']['code'] == '200'
+							label_content = json.loads(shipment_response.text)['labelResponse']['bd']['labels'][0]['content']
+							labels.append(label_content)
+							# print(base64.b64decode(label_content))
 
-						# error posting to giaohang
-						if giaohang_status == False:
-							try:
-								error = json.loads(giaohang_response.text)['error']['code']
-							except:
-								error = json.loads(giaohang_response.text)['message']
-							fail_records[record_id] = error
-							status = "Fail"
+							print(shipment_response.text)
+							if shipment_status == False:
+								error = json.loads(shipment_response.text)['labelResponse']['bd']['labels'][0]['responseStatus']['messageDetails']
+								fail_records[record_id] = error
+								status = "Fail"
 					except Exception as e:
 						status = "Fail"
 						error = e
 						fail_records[record_id] = error
-						# return render(request, 'vn/giaohang.html', {"status": "fail", "msg": error})
-					# else:
-			return render(request, 'vn/giaohang.html', {"status": status, "msg": fail_records, "error": status})
+			return render(request, 'vn/giaohang.html', {"status": status, "msg": fail_records, "error": status, "labels": labels})
 		except Exception as e:
 			return render(request, 'vn/giaohang.html', {"status": "Fail", "msg": e})
 
 class UpdateShipment(View):
 	def get(self, request):
 		try:
-			token = _getToken()
+			token = get_token()
 		except Exception as e:
 			logging.exception(e)
-			token = _refreshToken()
+			token = refresh_token()
 		print("token", token)
 		return render(request, 'vn/giaohang.html')
 
@@ -172,10 +189,10 @@ class UpdateShipment(View):
 		try:
 			# get data from zoho
 			try:
-				token = _getToken()
+				token = get_token()
 			except Exception as e:
 				logging.exception("update shipment failed to get token from database", e)
-				token = _refreshToken()
+				token = refresh_token()
 
 			status_code = int(request.POST.get('status_id'))
 			record_id = request.POST.get('partner_id')
@@ -512,7 +529,7 @@ class Payment(View):
 
 	def get(self, request):
 		try:
-			OAUTH_TOKEN = _getToken()
+			OAUTH_TOKEN = get_token()
 		except Exception as e:
 			logging.exception(e)
 			request.session["access_token"] = self.get_oauth_token()
@@ -533,11 +550,6 @@ class Payment(View):
 			except Exception as e:
 				logging.exception(e)
 
-		# REFRESH_TOKEN = "1000.93033e47b0c262fd067fd8fffc20a7af.35b88068027ab1e96e1e4f8b923191c0"
-		# try:
-		# 	OAUTH_TOKEN = request.session["access_token"]
-		# except:
-		# 	OAUTH_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
 		headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
 
 		try:
@@ -558,7 +570,7 @@ class Payment(View):
 
 	def post(self, request):
 		try:
-			OAUTH_TOKEN = _getToken()
+			OAUTH_TOKEN = get_token()
 		except Exception as e:
 			logging.exception(e)
 			request.session["access_token"] = self.get_oauth_token()
@@ -800,10 +812,10 @@ class AjaxPayment(View):
 	def post(self, request):
 		print("hit ajax payment")
 		try:
-			OAUTH_TOKEN = _getToken()
+			OAUTH_TOKEN = get_token()
 		except Exception as e:
 			logging.exception(e)
-			OAUTH_TOKEN = _refreshToken()
+			OAUTH_TOKEN = refresh_token()
 		try:
 			# request.session["access_token"] = Payment.get_oauth_token()
 			email = request.POST.get('email')
