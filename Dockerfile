@@ -21,6 +21,7 @@ COPY src/elsawebsite /usr/local/lib/python3.7/site-packages/elsawebsite
 COPY src/GeoLite2-Country.mmdb .
 COPY src/templates ./templates
 COPY src/zohoelsa /usr/local/lib/python3.7/site-packages/zohoelsa
+COPY src/dhl /usr/local/lib/python3.7/site-packages/dhl
 
 
 # Declare runtime stage
