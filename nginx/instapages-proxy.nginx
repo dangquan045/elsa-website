@@ -1,0 +1,10 @@
+##
+# This config file contains all the definitions regarding locations
+# that are served via nginx.
+##
+
+location /vn {
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_pass "http://noitienganhhay.elsaspeak.com/";
+}
