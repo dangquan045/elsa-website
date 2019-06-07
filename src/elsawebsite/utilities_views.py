@@ -1,3 +1,4 @@
+import base64
 import datetime
 import json
 import logging
@@ -15,6 +16,7 @@ from django.core import serializers
 from django.utils import timezone
 from django.conf import settings
 from zohoelsa.models import Token, Leads
+
 
 
 def refresh_token():
@@ -122,6 +124,7 @@ class GiaoHang(View):
 		fail_records = {}
 		status = "Success"
 		error = ""
+		labels = []
 		try:
 			# get data from zoho
 			try:
@@ -148,6 +151,10 @@ class GiaoHang(View):
 						elif shipment_company == 'dhl':
 							shipment_response = self.post_to_dhl(client_info, record_id)
 							shipment_status = json.loads(shipment_response.text)['labelResponse']['bd']['responseStatus']['code'] == '200'
+							label_content = json.loads(shipment_response.text)['labelResponse']['bd']['labels'][0]['content']
+							labels.append(label_content)
+							# print(base64.b64decode(label_content))
+
 							print(shipment_response.text)
 							if shipment_status == False:
 								error = json.loads(shipment_response.text)['labelResponse']['bd']['labels'][0]['responseStatus']['messageDetails']
@@ -157,7 +164,7 @@ class GiaoHang(View):
 						status = "Fail"
 						error = e
 						fail_records[record_id] = error
-			return render(request, 'vn/giaohang.html', {"status": status, "msg": fail_records, "error": status})
+			return render(request, 'vn/giaohang.html', {"status": status, "msg": fail_records, "error": status, "labels": labels})
 		except Exception as e:
 			return render(request, 'vn/giaohang.html', {"status": "Fail", "msg": e})
 

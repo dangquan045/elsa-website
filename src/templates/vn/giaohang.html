@@ -31,124 +31,54 @@
 	</head>
 	<body>
 		<section class="container" style="margin: 50px;">
+			{% if not labels %}
+			<div>
+				<p>Đăng đơn giao hàng</p>
 
-			<p>Đăng đơn giao hàng</p>
-			<form action="/giaohang" method="POST">
-				<p>DHL <input type="checkbox" name="shipping_company" value="dhl"/></p>
-				<p>GHTK <input type="checkbox" name="shipping_company" value="ghtk"/></p>
-				<textarea type="text" name="record_id" class="form-control" cols="20" rows="20" placeholder="ID1, ID2, ID3, etc..." autofocus></textarea>
-				<br>
-				<input type="submit" value="submit" class="btn btn-success" style="width: 100%;">
-			</form>
+				<form action="/giaohang" method="POST">
+					<p>DHL <input type="checkbox" name="shipping_company" value="dhl"/></p>
+					<p>GHTK <input type="checkbox" name="shipping_company" value="ghtk"/></p>
+					<textarea type="text" name="record_id" class="form-control" cols="20" rows="20" placeholder="ID1, ID2, ID3, etc..." autofocus></textarea>
+					<br>
+					<input type="submit" value="submit" class="btn btn-success" style="width: 100%;">
+				</form>
+			</div>
+			{% endif %}
 
 			{% if status == 'Fail'%}
 				<p>Đăng đơn hàng không thành công: {{error}}. Record ID bị lỗi: {{msg}}</p>
 			{% elif status == 'Success'%}
 				<p>Đăng đơn hàng thành công. <a href="https://khachhang.giaohangtietkiem.vn/khach-hang">Giao hàng tiết kiệm website</a></p>
 			{% endif %}
+			<p>Labels</p>
+
+			<div class="row">
+				{% for label in labels %}
+				<div class="col-md-4"><img class="labels" src="data:image/png;base64, {{label}}" alt="label" width="100%"/></div>
+				{% endfor %}
+			</div>
+
+				<br>
+
 		</section>
-
-		<!-- <section class="container">
-			<p></p>
-			<h4 class="center">Đăng đơn giao hàng</h4>
-			<hr>
-			<form action="/giaohang">
-			<p>	Thông tin điểm giao hàng</p>
-			<div class="form-group row">
-				<label for="name" class="col-2 col-form-label">Tên khách hàng</label>
-				<div class="col-10">
-					<input class="form-control" type="text" id="name" name="name" placeholder="Tên khách hàng">
-				</div>
-			</div>
-			<div class="form-group row">
-				<label for="tel" class="col-2 col-form-label">Số điện thoại</label>
-				<div class="col-10">
-					<input class="form-control" type="text" id="tel" name="tel" placeholder="Số điện thoại">
-				</div>
-			</div>
-			<div class="form-group row">
-				<label for="province" class="col-2 col-form-label">Thành Phố</label>
-				<div class="col-10">
-					<input class="form-control" type="text" placeholder="Thành Phố" id="province" name="province">
-				</div>
-			</div>
-			<div class="form-group row">
-				<label for="district" class="col-2 col-form-label">Quận/Huyện</label>
-				<div class="col-10">
-					<input class="form-control" type="text" placeholder="Quận/Huyện" id="district" name="district">
-				</div>
-			</div>
-			<div class="form-group row">
-				<label for="ward" class="col-2 col-form-label">Phường/Xã</label>
-				<div class="col-10">
-					<input class="form-control" type="text" placeholder="Phường/Xã" id="ward" name="ward">
-				</div>
-			</div>
-			<div class="form-group row">
-				<label for="address	" class="col-2 col-form-label">Địa chỉ chi tiết</label>
-				<div class="col-10">
-					<input class="form-control" type="text" placeholder="Địa chỉ chi tiết" id="address" name="address	">
-				</div>
-			</div>
-			<div class="form-group row">
-				<label for="email" class="col-2 col-form-label">Email người nhận hàng </label>
-				<div class="col-10">
-					<input class="form-control" type="text" placeholder="Email người nhận hàng" id="email" name="email">
-				</div>
-			</div>
-			<hr>
-			<p>Thông tin lấy hàng/hàng hoá</p>
-			<div class="form-group row">
-				<label for="pick_name" class="col-2 col-form-label">Tên người liên hệ lấy hàng hóa</label>
-				<div class="col-10">
-					<input class="form-control" type="text" value="Anh Nguyen" id="pick_name" name="pick_name">
-				</div>
-			</div>
-			<div class="form-group row">
-				<label for="pick_address" class="col-2 col-form-label">Địa chỉ lấy hàng</label>
-				<div class="col-10">
-					<select class="form-control" id="pick_address" name="pick_address">
-						<option>Landmark 2, 720A Điện Biên Phủ, Quận Bình Thạnh, TP Hồ Chí Minh</option>
-						<option>43-45 Nguyễn Chí Thanh, Quận 5, TP Hồ Chí Minh</option>
-					</select>
-				</div>
-			</div>
-			<div class="form-group row">
-				<label for="lifetime_membership" class="col-2 col-form-label">Membership</label>
-				<div class="col-8">
-					<input class="form-control" id="lifetime_membership" name="lifetime_membership" value="lifetime_membership">
-				</div>
-				<div class="col-2">
-					<input class="form-control" type="number" placeholder="0" name="lifetime_membership_qty">
-				</div>
-			</div>
-			<div class="form-group row">
-				<label for="one_year_credit" class="col-2 col-form-label">Membership</label>
-				<div class="col-8">
-					<input class="form-control" id="one_year_credit" name="one_year_credit" value="one_year_credit">
-				</div>
-				<div class="col-2">
-					<input class="form-control" type="number" placeholder="0" name="one_year_credit_qty">
-				</div>
-			</div>
-			<div class="form-group row">
-				<label for="pick_money" class="col-2 col-form-label">Tiền thu hộ</label>
-				<div class="col-10">
-					<input class="form-control" type="text" id="pick_money" name="pick_money" placeholder="Tiền thu hộ (VND)">
-				</div>
-			</div>
-			<div class="form-group row">
-				<label for="pick_date" class="col-2 col-form-label">Dự kiến lấy hàng</label>
-				<div class="col-10">
-					<select class="form-control" id="pick_date" name="pick_date">
-						<option>Chiều nay</option>
-						<option>Tối nay</option>
-						<option>Sáng mai</option>
-					</select>
-				</div>
-			</div>
-			</form>
-
-		</section> -->
+	<!-- <script type="text/javascript" src="//stuk.github.io/jszip/dist/jszip.js"></script>
+	<script type="text/javascript" src="//stuk.github.io/jszip-utils/dist/jszip-utils.js"></script>
+	<script type="text/javascript" src="//stuk.github.io/jszip/vendor/FileSaver.js"></script>
+	<script src="{% static "assets/vn/js/jquery-3.2.1.min.js" %}"></script>
+	<script>
+	$("#download").click(function() {
+				var img1 = getBase64Image(document.getElementById("google"));
+				var img2 = getBase64Image(document.getElementById("smile"));
+				var zip = new JSZip();
+				zip.file("Hello.html", "Hello World\n");
+				zip.folder("images");
+				var img = zip.folder("images");
+				img.file("google.png", img1, {base64: true});
+				img.file("smile.gif", img2, {base64: true});
+				zip.generateAsync({type:"blob"}).then(function(content) {
+						saveAs(content, "edm8.zip");
+				});
+	})
+	</script> -->
 	</body>
 </html>

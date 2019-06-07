@@ -43,6 +43,7 @@ def fill_dhl_request(dhl_fields, client_info, crm_id):
 			"name": client_info["client_name"],
 			"address1": client_info["address"],
 			"address2": client_info["client_ward"],
+			"address3": client_info["membership"],
 			"city": client_info["client_district"],
 			"state": client_info["client_city"],#"PICKUPstate",
 			# "district": client_info["client_district"],
@@ -62,6 +63,7 @@ def post_to_dhl(dhl_fields):
 def dhl_driver(client_info, crm_id):
 	dhl_fields = fill_dhl_request(dhl_request, client_info, crm_id)
 	return post_to_dhl(dhl_fields)
+
 
 # Create your views here.
 class TestDHL(View):
