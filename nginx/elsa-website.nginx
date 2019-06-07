@@ -1,8 +1,5 @@
 ##
-# Elsa
-#
-# Follow: https://www.digitalocean.com/community/tutorials
-#     /how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-14-04
+# ElsaSpeak.com Website nginx configuration
 ##
 
 # get real IP header to redirect templates based on ip address
@@ -10,21 +7,14 @@ real_ip_header    X-Forwarded-For;
 set_real_ip_from  0.0.0.0/0;
 real_ip_recursive on;
 
-
 server {
     listen 80;
-    #This was commented for kubernetes
-    #server_name www.elsaspeak.com;
 
+    server_name www.elsaspeak.com;
     root /elsa/website/static;
 
     add_header Referrer-Policy origin-when-cross-origin;
     add_header X-Header $host;
-
-    #location /terms {
-    #    default_type "text/html";
-    #    alias static/terms.html;
-    #}
 
     location /media {
         default_type "text/html";
@@ -38,15 +28,16 @@ server {
         autoindex on;
     }
     location / {
-        # the localhost is the proxy pass for kubernetes
-        #proxy_pass http://localhost:8000;
+        # proxy pass for kubernetes
         proxy_pass http://192.168.0.1:8000;
-        #proxy_pass http://0.0.0.0:8000;
         proxy_set_header Host $host;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
     }
+    
+    include conf.d/instapages-proxy.conf;
 }
 
 server {
+    server_name _;
     return 301 http://www.elsaspeak.com$request_uri;
 }
