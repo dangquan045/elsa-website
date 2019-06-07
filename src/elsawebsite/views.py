@@ -2689,13 +2689,26 @@ class PayooNotify(View):
 			row = [tx, membership, voucher, customer_email, formatted_date, phone, formatted_date, discount_percent, discount_code, amt]
 			sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
+	def make_payoo_hash(self, data):
+		try:
+			orderDetail = data['shops']['shop']
+			strData = '%s|%s|%s|%s' % (settings.PAYOO_KEY, data['PaymentMethod'], data['State'], orderDetail['session'])
+			del orderDetail['session']
+			del orderDetail['customer']
+			for k, v in orderDetail.items():
+				if k == 'order_description':
+					v = urllib.parse.unquote(v)
+				strData += '|%s' % v
+		except Exception as e:
+			strData = ''
+
+		return strData
 
 	def post(self, request):
 
 		notify_data = request.POST.get('NotifyData')
 		result = xmltodict.parse(notify_data)
 		data = result['PayooConnectionPackage']['Data']
-		dataHash = data
 		signature = result['PayooConnectionPackage']['Signature']
 		payooSessionID = result['PayooConnectionPackage']['PayooSessionID']
 		data = base64.b64decode(data).decode('utf-8')
@@ -2716,15 +2729,15 @@ class PayooNotify(View):
 			transaction_status = ''
 			totalAmount = ''
 
+		dataHash = self.make_payoo_hash(data['PaymentNotification'])
 
-
-		payoo_key = settings.PAYOO_KEY.encode()
-		payoo_checksum = hashlib.sha512(payoo_key + dataHash.encode()).hexdigest()
-		if payoo_checksum != signature:
+		payoo_checksum = hashlib.sha512(dataHash.encode()).hexdigest()
+		if payoo_checksum.upper() != signature:
 			print('Wrong checksum')
 			print('-----begin debug-----')
+			print(dataHash)
 			print(signature)
-			print(payoo_checksum)
+			print(payoo_checksum.upper())
 			print('-----end debug-------')
 			return render(request, 'pages/payoo.html', {'error_message': 'Invalid signature'})
 		try:
@@ -2762,7 +2775,7 @@ class PayooNotify(View):
 				session_token = self.get_session_token()
 				voucher_list = self.get_voucher(session_token, voucher_json)
 				self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code),
-									str(membership), totalAmount, device, phone)
+									str(membership), totalAmount, 'IPN', phone)
 				self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
 				self.send_email(customer_name, customer_email, voucher_list, discount_code, customer_country)
 				self.send_to_fpt(customer_name, customer_email, voucher_list, phone, str(membership))
@@ -2867,6 +2880,7 @@ class PayooNotify(View):
 				return render(request, page_template, {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
 		else:
 			return render(request, page_template, {"error_message": "Your payment did not go through. Please try again"})
+
 
 class AjaxPayment(View):
 

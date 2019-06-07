@@ -1,7 +1,8 @@
 var statistics = {}
 jQuery(document).ready(function () {
+    const start_date = moment().set({ hour: '00', minute: '00' } )
      $('#start_date').datetimepicker(
-         {defaultDate: moment()}
+         {defaultDate: start_date}
      );
      $('#end_date').datetimepicker( {defaultDate: moment()});
     statistics.init()
