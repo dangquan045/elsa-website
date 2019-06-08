@@ -68,6 +68,11 @@ class FPTGetCode(View):
 	def check_content_sms(self, content_sms):
 		return CodID.objects.filter(id=content_sms).exists()
 
+	def updateDatabase(self, codID, voucher):
+		c = CodID(id=codID)
+		c.voucher_code = voucher
+		c.save()
+
 	def post(self, request):
 		data = json.loads(request.body)
 		print(data)
@@ -88,9 +93,11 @@ class FPTGetCode(View):
 		if (not self.check_content_sms(content_sms)):
 			return HttpResponse(json.dumps({"msg" : "invalid content_sms"}), content_type='application/json', status = 404)
 
-		voucher_json["value"] = membership_param
-		voucher_json["amount"] = prices[membership_param]
-		voucher_json["discount"] = discount[membership_param]
-		session_token = self.get_session_token()
-		voucher = self.create_voucher(session_token, voucher_json)
-		return HttpResponse(json.dumps({'voucher' : voucher}), content_type='application/json', status=200)
+		# voucher_json["value"] = membership_param
+		# voucher_json["amount"] = prices[membership_param]
+		# voucher_json["discount"] = discount[membership_param]
+		# session_token = self.get_session_token()
+		# voucher = self.create_voucher(session_token, voucher_json)
+
+
+		return HttpResponse(json.dumps({'voucher' : "TESTFPTVOUCHERCODE"}), content_type='application/json', status=200)

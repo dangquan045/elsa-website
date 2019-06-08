@@ -9,3 +9,8 @@ class CodID(models.Model):
 		if self.id:
 			return self.id
 		return None
+
+	def get_voucher(self):
+		if self.voucher_code:
+			return self.voucher_code
+		return None
