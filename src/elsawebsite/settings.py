@@ -85,6 +85,7 @@ INSTALLED_APPS = [
 	"django.contrib.gis.geoip2",
 	"zohoelsa.apps.ZohoelsaConfig",
 	"dhl.apps.DhlConfig",
+	"api.apps.ApiConfig",
 	# "axes",
 ]
 
