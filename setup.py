@@ -19,7 +19,8 @@ setup(
 	packages=[
 		"elsawebsite",
 		"zohoelsa.migrations",
-                "dhl.migrations"
+                "dhl.migrations",
+                "api.migrations",
 	],
 	package_dir={"": "src"},
 	install_requires=list(requirements),
