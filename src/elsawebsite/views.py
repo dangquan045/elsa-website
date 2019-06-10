@@ -2237,11 +2237,11 @@ class Payoo(View):
 		d = { 'name': name, 'voucher_list': voucher_list, 'discount_code':discount_code, 'customer_email': to_email}
 		subject, from_email = 'Welcome to ELSA Pro', settings.EMAIL_HOST_USER
 		to_list = ['hung@elsanow.io', to_email]
-		text_content = plaintext.render(d.flatten())
-		html_content = htmly.render(d.flatten())
-		msg = EmailMultiAlternatives(subject, text_content, from_email, to_list)
-		msg.attach_alternative(html_content, "text/html")
 		try:
+			text_content = plaintext.render(d.flatten())
+			html_content = htmly.render(d.flatten())
+			msg = EmailMultiAlternatives(subject, text_content, from_email, to_list)
+			msg.attach_alternative(html_content, "text/html")
 			msg.send()
 		except Exception as e:
 			logging.debug("Send Email failed: ", e)
