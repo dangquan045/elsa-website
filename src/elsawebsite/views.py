@@ -14,6 +14,8 @@ import random
 import hashlib
 import base64
 import xmltodict
+import hmac
+import uuid
 # from urllib.parse import unquote
 
 from boto3.dynamodb.conditions import Key, Attr
@@ -30,7 +32,7 @@ from django.views.generic import TemplateView
 from django.views import View
 from django.http import HttpResponse
 from django.utils import translation
-
+from .payment import (send_to_fpt, send_email)
 reader = GeoIP2(settings.GEOIP_PATH)
 
 def _getIP(request):
@@ -2223,55 +2225,6 @@ class Payoo(View):
 		except:
 			raise Exception('[500] Internal Server Error. Please contact support@elsanow.io')
 
-	def send_email(self, name, to_email, voucher_list, discount_code, country):
-		if(country == 'VN'):
-			plaintext = get_template('emails/voucher-payoo-vn.txt')
-			htmly = get_template('emails/voucher-payoo-vn.html')
-		elif(country == 'JP'):
-			plaintext = get_template('emails/voucher-payoo-jp.txt')
-			htmly = get_template('emails/voucher-payoo-jp.html')
-		else:
-			plaintext = get_template('emails/voucher-payoo-en.txt')
-			htmly = get_template('emails/voucher-payoo-en.html')
-
-		d = { 'name': name, 'voucher_list': voucher_list, 'discount_code':discount_code, 'customer_email': to_email}
-		subject, from_email = 'Welcome to ELSA Pro', settings.EMAIL_HOST_USER
-		to_list = ['hung@elsanow.io', to_email]
-		try:
-			text_content = plaintext.render(d.flatten())
-			html_content = htmly.render(d.flatten())
-			msg = EmailMultiAlternatives(subject, text_content, from_email, to_list)
-			msg.attach_alternative(html_content, "text/html")
-			msg.send()
-		except Exception as e:
-			logging.debug("Send Email failed: ", e)
-			print("Send Email failed: ", e)
-
-	def login_to_fpt(self):
-		FPT_LOGIN_URL = 'http://elsa.cuachungta.com/api/v1/login'
-		body = {"email": 'admin@gmail.com', "password": '123456'}
-		response = requests.post(FPT_LOGIN_URL, json=body)
-		token = False
-		if (json.loads(response.text)['status'] == 'success'):
-			token = json.loads(response.text)['data']['token']
-		return token
-
-
-	def send_to_fpt(self, name, email, voucher_list, phone, membership):
-		token = self.login_to_fpt()
-		if token:
-			product_code = '3months'
-			if (membership == 'lifetime_membership'):
-				product_code = 'lifetime'
-			elif (membership == 'one_year_credit'):
-				product_code = '1year'
-			elif (membership == 'six_months_credit'):
-				product_code = '6months'
-			FPT_API_URL = 'http://elsa.cuachungta.com/api/v1/orders/create-order'
-			body = {"phone": phone, "email": email, "name": name, "payment_status": 1, "delivery_status_code": 0, "product_code": product_code}
-			headers = {"Authorization": 'Bearer %s' %token}
-			response = requests.post(FPT_API_URL, headers=headers, json=body)
-
 	def post_to_dynamodb(self, tx, discount_percent, voucher_list, customer_email, discount_code, membership):
 		table = self.get_dynamodb_table()
 		now = datetime.datetime.now()
@@ -2404,8 +2357,8 @@ class Payoo(View):
 				self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code),
 									str(membership), totalAmount, device, phone)
 				self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
-				self.send_email(customer_email, customer_email, voucher_list, discount_code, customer_country)
-				self.send_to_fpt(name, customer_email, voucher_list, phone, str(membership))
+				send_email(customer_email, customer_email, voucher_list, discount_code, customer_country)
+				send_to_fpt(name, customer_email, voucher_list, phone, str(membership), 'PAYOO')
 				return render(request, page_template, {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
 			else:
 				voucher_list = self.get_voucher_list(tx)
@@ -2501,8 +2454,8 @@ class Payoo(View):
 				self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code),
 									str(membership), totalAmount, device, phone)
 				self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
-				self.send_email(customer_email, customer_email, voucher_list, discount_code, customer_country)
-				self.send_to_fpt(name, customer_email, voucher_list, phone, str(membership))
+				send_email(customer_email, customer_email, voucher_list, discount_code, customer_country)
+				send_to_fpt(name, customer_email, voucher_list, phone, str(membership), 'PAYOO')
 				return render(request, page_template, {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
 			else:
 				voucher_list = self.get_voucher_list(tx)
@@ -2621,31 +2574,6 @@ class PayooNotify(View):
 		except Exception as e:
 			logging.debug("Send Email failed: ", e)
 			print("Send Email failed: ", e)
-
-	def login_to_fpt(self):
-		FPT_LOGIN_URL = 'http://elsa.cuachungta.com/api/v1/login'
-		body = {"email": 'admin@gmail.com', "password": '123456'}
-		response = requests.post(FPT_LOGIN_URL, json=body)
-		token = False
-		if (json.loads(response.text)['status'] == 'success'):
-			token = json.loads(response.text)['data']['token']
-		return token
-
-
-	def send_to_fpt(self, name, email, voucher_list, phone, membership):
-		token = self.login_to_fpt()
-		if token:
-			product_code = '3months'
-			if (membership == 'lifetime_membership'):
-				product_code = 'lifetime'
-			elif (membership == 'one_year_credit'):
-				product_code = '1year'
-			elif (membership == 'six_months_credit'):
-				product_code = '6months'
-			FPT_API_URL = 'http://elsa.cuachungta.com/api/v1/orders/create-order'
-			body = {"phone": phone, "email": email, "name": name, "payment_status": 1, "delivery_status_code": 0, "product_code": product_code}
-			headers = {"Authorization": 'Bearer %s' %token}
-			response = requests.post(FPT_API_URL, headers=headers, json=body)
 
 	def post_to_dynamodb(self, tx, discount_percent, voucher_list, customer_email, discount_code, membership):
 		table = self.get_dynamodb_table()
@@ -2778,7 +2706,7 @@ class PayooNotify(View):
 									str(membership), totalAmount, 'IPN', phone)
 				self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
 				self.send_email(customer_name, customer_email, voucher_list, discount_code, customer_country)
-				self.send_to_fpt(customer_name, customer_email, voucher_list, phone, str(membership))
+				send_to_fpt(customer_name, customer_email, voucher_list, phone, str(membership), 'PAYOO')
 
 			return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
 		else:
@@ -2873,7 +2801,7 @@ class PayooNotify(View):
 									str(membership), totalAmount, device, phone)
 				self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
 				self.send_email(customer_email, customer_email, voucher_list, discount_code, customer_country)
-				self.send_to_fpt(name, customer_email, voucher_list, phone, str(membership))
+				send_to_fpt(name, customer_email, voucher_list, phone, str(membership), 'PAYOO')
 				return render(request, page_template, {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
 			else:
 				voucher_list = self.get_voucher_list(tx)
@@ -3494,3 +3422,422 @@ def get_device(request):
 		return "iPhone"
 	else:
 		return "!iPhone"
+
+
+class MomoUrl(View):
+
+	@classmethod
+	def get_momo_pay_url(self, membership, email, phone, lead_source, record_id, name):
+		amount = '1995000'
+		order_description = 'Khóa học nói tiếng anh elsa không giới hạn'
+		if membership == 'one_year_credit':
+			order_description = 'Khóa học nói tiếng anh elsa 1 năm'
+			amount = '795000'
+		if membership == 'six_months_credit':
+			order_description = 'Khóa học nói tiếng anh elsa 6 tháng'
+			amount = '489000'
+		partnerCode = settings.MOMO_PARTNER_CODE
+		accessKey = settings.MOMO_ACCESS_KEY
+		serectkey = settings.MOMO_SECRET_KEY
+		orderInfo = order_description
+		returnUrl = "https://elsaspeak.com/return_momo"
+		notifyurl = "https://elsaspeak.com/notify_momo"
+		amount = amount
+		orderId = record_id
+		requestId = '%s__%s__%s__%s' % (membership, phone, email, lead_source)
+		requestId = base64.b64encode(requestId.encode('utf-8'))
+		requestType = "captureMoMoWallet"
+		extraData = name
+		rawSignature = "partnerCode=" + partnerCode + "&accessKey=" + accessKey + "&requestId=" + requestId.decode("utf-8") + "&amount=" + amount + "&orderId=" + orderId + "&orderInfo=" + orderInfo + "&returnUrl=" + returnUrl + "&notifyUrl=" + notifyurl + "&extraData=" + extraData
+		h = hmac.new(serectkey.encode(), rawSignature.encode(), hashlib.sha256)
+		signature = h.hexdigest()
+		body = {
+			'partnerCode': partnerCode,
+			'accessKey': accessKey,
+			'requestId': requestId.decode("utf-8"),
+			'amount': amount,
+			'orderId': orderId,
+			'orderInfo': orderInfo,
+			'returnUrl': returnUrl,
+			'notifyUrl': notifyurl,
+			'extraData': extraData,
+			'requestType': requestType,
+			'signature': signature
+		}
+		momo_endpoint = settings.MOMO_ENDPOINT
+		response = requests.post(momo_endpoint, json=body)
+		try:
+			return json.loads(response.text)['payUrl']
+		except Exception as e:
+			return 'https://elsaspeak.com'
+
+	def get(self, request):
+		membership = request.GET.get('membership', '')
+		email = request.GET.get('email', '')
+		record_id = request.GET.get('record_id', '')
+		name = request.GET.get('name', '')
+		phone = request.GET.get('phone', '')
+		lead_source = request.GET.get('lead_source', '')
+		pay_url = self.get_momo_pay_url(membership, email, phone, lead_source, record_id, name)
+
+		return HttpResponse(json.dumps({'pay_url': pay_url}), content_type='application/json')
+
+
+class MomoReturn(View):
+
+	def get_discount_percent(self, membership, amt):
+		if(membership == 'lifetime_membership'):
+			if(amt == 90.26):
+				full_price = 452
+			elif(amt == 98.99):
+				full_price = 494.99
+			elif(amt == 85.81):
+				return 79
+			else:
+				full_price = 400
+			return math.ceil((1 - (amt / full_price))*100)
+		elif(membership == 'three_months_credit'):
+			if (amt == 11.49):
+				return 10
+			elif (amt == 9.99):
+				return 20
+			else:
+				return 0
+		elif(membership == 'six_months_credit'):
+			if (amt == 18.99):
+				return 10
+			elif (amt == 16.99):
+				return 20
+			else:
+				return 0
+		elif(membership == 'one_year_credit'):
+			if(amt == 34.35):
+				return math.floor((1 - (amt / 43))*100)
+			elif(amt == 43):
+				return math.floor((1 - (amt / 54))*100)
+			elif(amt == 52.99):
+				return math.floor((1 - (amt / 65))*100)
+			elif(amt == 59.99):
+				return math.floor((1 - (amt / 75))*100)
+			elif(amt == 29.99):
+				return 28
+			return math.floor((1 - (amt / 30))*100)
+		elif(membership == 'one_month_credit'):
+			return math.floor((1 - (amt / 4))*100)
+
+	def check_voucher_created(self, tx):
+		table = self.get_dynamodb_table()
+		response = table.query(
+			KeyConditionExpression=Key('Transaction_ID').eq(tx)
+		)
+		if response['Count'] == 0:
+			return False
+		return True
+
+	def get_dynamodb_table(self):
+		dynamodb = boto3.resource(
+			'dynamodb',
+			aws_access_key_id=settings.AWS_ACCESS_KEY_ID,
+			aws_secret_access_key=settings.AWS_SECRET_ACCESS_KEY,
+			region_name=settings.REGION_NAME
+		)
+		return dynamodb.Table(settings.TABLE_NAME)
+
+	def get_session_token(self):
+		LOGIN_URL = settings.VOUCHER_LOGIN_URL
+		TOKEN = settings.PRODUCTION_TOKEN
+		headers = {"x-access-token": TOKEN}
+		body = {"email":"voucher@elsanow.io","password":"vienvien2elsa"}
+		try:
+			response = requests.post(LOGIN_URL, headers=headers, json=body, verify=False)
+		except:
+			print("Body: ", body)
+			print("Headers: ", headers)
+			print("Response: ", response.status_code)
+		if response.status_code == 200:
+			session_token = json.loads(response.text)['session']
+			return session_token
+
+	def get_voucher(self, session_token, voucher_json):
+		VOUCHER_URL = settings.VOUCHER_CREATION_URL
+		TOKEN = settings.PRODUCTION_TOKEN
+		headers = {"x-access-token": TOKEN, "x-session-token": session_token}
+		body = voucher_json
+
+		try:
+			response = requests.post(VOUCHER_URL, headers=headers, json=body, verify=False)
+			obj = json.loads(response.text)
+			return obj["vouchers"]
+		except:
+			raise Exception('[500] Internal Server Error. Please contact support@elsanow.io')
+
+
+	def post_to_dynamodb(self, tx, discount_percent, voucher_list, customer_email, discount_code, membership):
+		table = self.get_dynamodb_table()
+		now = datetime.datetime.now()
+		formatted_date = now.strftime("%Y-%m-%d %H:%M")
+
+		for voucher in voucher_list:
+			table.put_item(
+				Item={
+					'Transaction_ID' : tx,
+					'membership_type': membership,
+					'discount_code': discount_code,
+					'voucher': voucher,
+					'discount_percent': str(discount_percent),
+					'customer_email': customer_email,
+					'date': formatted_date
+				}
+			)
+
+	def get_voucher_list(self, tx):
+		voucher_list = []
+		table = self.get_dynamodb_table()
+		response = table.query(
+			KeyConditionExpression=Key('Transaction_ID').eq(tx)
+		)
+		for i in range (0, response['Count']):
+			voucher_list.append(response['Items'][0]['voucher'])
+		return voucher_list
+
+
+	def post_to_gsheet(self, tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, device, phone):
+		DIRNAME = os.path.dirname(__file__)
+		scope = ['https://spreadsheets.google.com/feeds','https://www.googleapis.com/auth/drive']
+		creds = ServiceAccountCredentials.from_json_keyfile_name(os.path.join(DIRNAME, 'client_secret.json'), scope)
+		client = gspread.authorize(creds)
+		now = datetime.datetime.now()
+		formatted_date = now.strftime("%Y-%m-%d")
+		sheet = client.open_by_key('1wPEdCJgHd4-o5mV3rcOkoF47AzXEVRYrGy44yvEjK78').sheet1
+		month = sheet.cell(2, 8, value_render_option='FORMULA').value
+		for voucher in voucher_list:
+			row = [tx, membership, voucher, customer_email, formatted_date, phone, formatted_date, discount_percent, discount_code, amt]
+			sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+
+	def convert_amount_to_usd(self, amount):
+		usd_amount = 0
+		if amount == '1995000':
+			usd_amount = 85.81
+		elif amount == '795000':
+			usd_amount = 34.3
+		return usd_amount
+
+	def post(self, request):
+		try:
+			device = get_device(request)
+			print("device: ", device)
+		except Exception as e:
+			logging.debug("get device failed")
+			device = "Unknown"
+		try:
+			country = _getIP(request)
+			if(country == 'VN'):
+				page_template = 'pages/paypal-vn.html'
+			elif(country == 'JP'):
+				page_template = 'pages/paypal-jp.html'
+			else:
+				page_template = 'pages/paypal.html'
+		except Exception as e:
+			logging.debug("get IP failed: ", e)
+			print("get IP failed: ", e)
+			page_template = 'pages/paypal.html'
+
+		try:
+			partnerCode = request.POST.get('partnerCode')
+			accessKey = request.POST.get('accessKey')
+			requestId = request.POST.get('requestId')
+			amount = request.POST.get('amount')
+			orderId = request.POST.get('orderId')
+			orderInfo = request.POST.get('orderInfo')
+			orderType = request.POST.get('orderType')
+			transId = request.POST.get('transId')
+			message = request.POST.get('message')
+			localMessage = request.POST.get('localMessage')
+			responseTime = request.POST.get('responseTime')
+			errorCode = request.POST.get('errorCode')
+			payType = request.POST.get('payType')
+			extraData = request.POST.get('extraData')
+			signature = request.POST.get('signature')
+		except Exception as e:
+			logging.debug("get params failed: ", e)
+			print("get params failed: ", e)
+
+
+		serectkey = settings.MOMO_SECRET_KEY
+		rawSignature = "partnerCode=" + partnerCode + "&accessKey=" + accessKey + "&requestId=" + requestId \
+					   + "&amount=" + amount + "&orderId=" + orderId + "&orderInfo=" + orderInfo \
+					   + "&orderType=" + orderType + "&transId=" + transId + "&message=" + message \
+					   + "&localMessage=" + localMessage + "&responseTime=" + responseTime\
+					   + "&errorCode=" + errorCode + "&payType=" + payType + "&extraData=" + extraData
+		h = hmac.new(serectkey.encode(), rawSignature.encode(), hashlib.sha256)
+		check_signature = h.hexdigest()
+
+		if signature != check_signature:
+			return render(request, page_template, {"error_message": "Your payment did not go through. Please try again"})
+
+		session = base64.b64decode(requestId).decode('utf-8')
+
+		try:
+			voucher_created = self.check_voucher_created(transId)
+		except Exception as e:
+			print("Voucher created failed: ", e)
+			print("Current Transaction ID", tx)
+
+		if(errorCode == '0'):
+			amount = self.convert_amount_to_usd(amount)
+			fields = session.split('__')
+			quantity = 1
+			membership = fields[0]
+			phone = fields[1]
+			name = extraData
+			customer_email = fields[2]
+			discount_code = fields[3]
+
+			if(country == 'VN'):
+				page_template = 'pages/paypal-vn.html'
+			elif(country == 'JP'):
+				page_template = 'pages/paypal-jp.html'
+			else:
+				page_template = 'pages/paypal.html'
+			print("residence_country: ", country, page_template)
+
+			quantity = 1
+			discount_percent = self.get_discount_percent(str(membership), float(amount))
+
+			voucher_json = {
+				"name": "automated_voucher",
+				"type": "subscription",
+				"value": str(membership),
+				"quantity": int(quantity),
+				"expire_at": '30180914',
+				"number_of_uses": 1,
+				"allow_multiple": True,
+				"discount": str(discount_percent),
+				"prefix": str(discount_code).replace(" ", "_"),
+				"price": float(amount)
+			}
+
+			if voucher_created == False:
+				session_token = self.get_session_token()
+				voucher_list = self.get_voucher(session_token, voucher_json)
+				self.post_to_gsheet(transId, discount_percent, voucher_list, customer_email, str(discount_code),
+									str(membership), amount, device, phone)
+				self.post_to_dynamodb(transId, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
+				send_email(name, customer_email, voucher_list, discount_code, country)
+				send_to_fpt(name, customer_email, voucher_list, phone, str(membership), 'MOMO')
+				return render(request, page_template, {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
+			else:
+				voucher_list = self.get_voucher_list(transId)
+				return render(request, page_template, {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
+		else:
+			return render(request, page_template, {"error_message": "Your payment did not go through. Please try again"})
+
+	def get(self, request):
+		try:
+			device = get_device(request)
+			print("device: ", device)
+		except Exception as e:
+			logging.debug("get device failed")
+			device = "Unknown"
+		try:
+			country = _getIP(request)
+			if(country == 'VN'):
+				page_template = 'pages/paypal-vn.html'
+			elif(country == 'JP'):
+				page_template = 'pages/paypal-jp.html'
+			else:
+				page_template = 'pages/paypal.html'
+		except Exception as e:
+			logging.debug("get IP failed: ", e)
+			print("get IP failed: ", e)
+			page_template = 'pages/paypal.html'
+
+		try:
+			partnerCode = request.GET.get('partnerCode')
+			accessKey = request.GET.get('accessKey')
+			requestId = request.GET.get('requestId')
+			amount = request.GET.get('amount')
+			orderId = request.GET.get('orderId')
+			orderInfo = request.GET.get('orderInfo')
+			orderType = request.GET.get('orderType')
+			transId = request.GET.get('transId')
+			message = request.GET.get('message')
+			localMessage = request.GET.get('localMessage')
+			responseTime = request.GET.get('responseTime')
+			errorCode = request.GET.get('errorCode')
+			payType = request.GET.get('payType')
+			extraData = request.GET.get('extraData')
+			signature = request.GET.get('signature')
+		except Exception as e:
+			logging.debug("get params failed: ", e)
+			print("get params failed: ", e)
+
+
+		serectkey = settings.MOMO_SECRET_KEY
+		rawSignature = "partnerCode=" + partnerCode + "&accessKey=" + accessKey + "&requestId=" + requestId \
+					   + "&amount=" + amount + "&orderId=" + orderId + "&orderInfo=" + orderInfo \
+					   + "&orderType=" + orderType + "&transId=" + transId + "&message=" + message \
+					   + "&localMessage=" + localMessage + "&responseTime=" + responseTime\
+					   + "&errorCode=" + errorCode + "&payType=" + payType + "&extraData=" + extraData
+		h = hmac.new(serectkey.encode(), rawSignature.encode(), hashlib.sha256)
+		check_signature = h.hexdigest()
+
+		if signature != check_signature:
+			return render(request, page_template, {"error_message": "Your payment did not go through. Please try again"})
+
+		session = base64.b64decode(requestId).decode('utf-8')
+
+		try:
+			voucher_created = self.check_voucher_created(transId)
+		except Exception as e:
+			print("Voucher created failed: ", e)
+			print("Current Transaction ID", tx)
+
+		if(errorCode == '0'):
+			amount = self.convert_amount_to_usd(amount)
+			fields = session.split('__')
+			quantity = 1
+			membership = fields[0]
+			phone = fields[1]
+			name = extraData
+			customer_email = fields[2]
+			discount_code = fields[3]
+
+			if(country == 'VN'):
+				page_template = 'pages/paypal-vn.html'
+			elif(country == 'JP'):
+				page_template = 'pages/paypal-jp.html'
+			else:
+				page_template = 'pages/paypal.html'
+			print("residence_country: ", country, page_template)
+
+			quantity = 1
+			discount_percent = self.get_discount_percent(str(membership), float(amount))
+
+			voucher_json = {
+				"name": "automated_voucher",
+				"type": "subscription",
+				"value": str(membership),
+				"quantity": int(quantity),
+				"expire_at": '30180914',
+				"number_of_uses": 1,
+				"allow_multiple": True,
+				"discount": str(discount_percent),
+				"prefix": str(discount_code).replace(" ", "_"),
+				"price": float(amount)
+			}
+
+			if voucher_created == False:
+				session_token = self.get_session_token()
+				voucher_list = self.get_voucher(session_token, voucher_json)
+				self.post_to_gsheet(transId, discount_percent, voucher_list, customer_email, str(discount_code),
+									str(membership), amount, device, phone)
+				self.post_to_dynamodb(transId, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
+				send_email(name, customer_email, voucher_list, discount_code, country)
+				send_to_fpt(name, customer_email, voucher_list, phone, str(membership), 'MOMO')
+				return render(request, page_template, {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
+			else:
+				voucher_list = self.get_voucher_list(transId)
+				return render(request, page_template, {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
+		else:
+			return render(request, page_template, {"error_message": "Your payment did not go through. Please try again"})
