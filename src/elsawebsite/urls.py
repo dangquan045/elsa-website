@@ -173,6 +173,7 @@ urlpatterns = [
 	url(r"^wao$", views.Wao.as_view(), name="wao"),
 	url(r"^welevn$", views.WeleVN.as_view(), name="welevn"),
 	url(r"^willielts$", views.Willielts.as_view(), name="willielts"),
+	url(r"^quynhanhvu$", views.QuynhAnh.as_view(), name="quynhanhvu"),
 	# url(r"^yolacamp$", views.YolaCamp.as_view(), name="yolacamp"),
 
 	# Japan holiday promos

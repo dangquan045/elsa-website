@@ -878,6 +878,14 @@ class WeleVN(View):
 		"paypal_ID": "WKFM9FY7GPBHY", #buy now
 		})
 
+class QuynhAnh(View):
+	def get(self, request):
+		return render(request, 'pages/misslan_template.html', {
+		"name": "Quynh Anh Vu",
+		"discount_code": "hoclieumo",
+		"paypal_ID": "DZKHJ7SD728H4", #buy now
+		})
+
 #different price
 class VanTran(View):
 	def get(self, request):
