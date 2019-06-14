@@ -67,6 +67,7 @@
 	s.parentNode.insertBefore(t,s)}(window,document,'script',
 	'https://connect.facebook.net/en_US/fbevents.js');
 	 fbq('init', '1932551870109661');
+	  fbq('init', '325175681738700');
 	fbq('track', 'PageView');
 	</script>
 	<noscript>
@@ -94,6 +95,21 @@
 	}
 
 	</style>
+    <script type="text/javascript">
+    _linkedin_partner_id = "628827";
+    window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+    window._linkedin_data_partner_ids.push(_linkedin_partner_id);
+    </script><script type="text/javascript">
+    (function(){var s = document.getElementsByTagName("script")[0];
+    var b = document.createElement("script");
+    b.type = "text/javascript";b.async = true;
+    b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js";
+    s.parentNode.insertBefore(b, s);})();
+    </script>
+    <noscript>
+    <img height="1" width="1" style="display:none;" alt="" src="https://dc.ads.linkedin.com/collect/?pid=628827&fmt=gif" />
+    </noscript>
+    <img height="1" width="1" style="display:none;" alt="" src="https://dc.ads.linkedin.com/collect/?pid=628827&conversionId=688907&fmt=gif" />
 
 </head>
 
@@ -266,6 +282,16 @@
 						<h3 class="title font-weight-semibold black-text">Hình thức thanh toán</h3>
 						<div class="elsa-payment-method" id="elsa-payment-method">
 							<div class="card elsa-card">
+								<a class="card-header collapsed" href="javascript:;" onclick="payment.payWithMomo()">
+
+                                    <i class="elsa-svg icon-momo mr-3 float-left"></i>
+									<span class="float-left text-body font-weight-semibold name">Thanh toán qua momo</span>
+									<span class="toggle-icon">
+										<i class="elsa-icon icon-chevron-right"></i>
+									</span>
+								</a>
+							</div>
+                            <div class="card elsa-card mt-3">
 								<a class="card-header collapsed" href="javascript:;" id="elsa-payoo">
 
                                     <i class="elsa-svg icon-payoo mr-3 float-left"></i>
@@ -574,10 +600,16 @@
 		</div>
 </footer>
 
-
+<script type="text/javascript">
+    var RECORD_ID = "{{record_id}}";
+    var RECORD_NAME = "{{name}}";
+    var RECORD_EMAIL = "{{email}}";
+    var RECORD_PHONE = "{{phone}}";
+    var LEAD_SOURCE = "{{lead_source}}";
+</script>
 <script src="{% static "assets/v2/scripts/vendor.js" %}"></script>
 <script src="{% static "assets/v2/scripts/main.js" %}"></script>
-<!-- <script src="{% static "assets/v2/scripts/payment.js" %}"></script> -->
+<script src="{% static "assets/v2/scripts/mservice_payment.js" %}"></script>
 <script type="text/javascript">
 		var button = document.getElementById('elsa-paypal');
 		button.addEventListener('click', function () {
@@ -730,6 +762,11 @@ var membershipPrice = $(".sale-price.text-success").html()
     background-image: url({% static "assets/v2/images/payoo-logo.png" %});
     width: 44px;
     height: 24px;
+}
+    .elsa-svg.icon-momo {
+    background-image: url({% static "assets/v2/images/momo-logo.png" %});
+    width: 30px;
+    height: 30px;
 }
 </style>
 </body>
