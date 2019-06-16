@@ -22,8 +22,6 @@ from django.utils import timezone
 from django.conf import settings
 from zohoelsa.models import Token, Leads
 
-
-
 def refresh_token():
 	CLIENT_ID = "1000.UPDDOD1KMBF0616706JNNYMXMTDGAX"
 	CLIENT_SECRET = "8c942460d344ba841ce49c33bcd4fdeeb8f9b45037"

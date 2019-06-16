@@ -1,14 +1,17 @@
 from dhl import settings
-from dhl.models import Token
+from dhl.models import Token, Shipment
 from dhl.config import dhl_request, tracking_request, delivery_status
 from django.http import HttpResponse
 from django.shortcuts import render
 from django.views import View
+from elsawebsite import utilities_views as utilities
 import datetime
 import logging
 import json
 import requests
 import time
+from django.core import serializers
+
 
 # get access token via a get request
 def refresh_token():
@@ -62,8 +65,9 @@ def post_to_dhl(dhl_fields):
 
 def dhl_driver(client_info, crm_id):
 	dhl_fields = fill_dhl_request(dhl_request, client_info, crm_id)
+	new_shipment = Shipment(id="VNBWA" + crm_id, delivery_status="71005")
+	new_shipment.save()
 	return post_to_dhl(dhl_fields)
-
 
 # Create your views here.
 class TestDHL(View):
@@ -85,6 +89,41 @@ class TestDHL(View):
 		return render(request, 'pages/about.html')
 
 class Tracking(View):
+	def get_tracking_status_helper(self, res):
+		shipment_status = {}
+		# print(res)
+		shipment_items = json.loads(res)["trackItemResponse"]["bd"]["shipmentItems"]
+		for item in shipment_items:
+			id = item["shipmentID"]
+			status = item["events"][0]["status"]
+			shipment_status[id] = status
+		return shipment_status
+
+	def update_zoho(self, shipment_status):
+		data = {}
+		zoho_access_token = utilities.get_token()
+		for id in shipment_status:
+
+			url= "https://www.zohoapis.com/crm/v2/Deals/" + id.replace("VNBWA", "")
+			try:
+				data= {
+					"data": [
+					{
+						"Delivery_Status": delivery_status[shipment_status[id]],
+					}
+					],
+					"wf_trigger": "true"
+				}
+				headers = {"Authorization": "Zoho-oauthtoken " + zoho_access_token}
+				response = requests.put(url, json=data, headers=headers)
+				print("DHL update shipment response", response.text)
+			except Exception as e:
+				logging.exception(e)
+
+
+			# logging.info("update shipment response", response.text)
+		# return 0
+
 	def get_tracking_status(self, shipment_ids):
 		ts = time.time()
 		date_time_string = datetime.datetime.fromtimestamp(ts).strftime('%Y-%m-%dT%H:%M:%S')
@@ -92,11 +131,21 @@ class Tracking(View):
 		tracking_request["trackItemRequest"]["hdr"]["messageDateTime"] = date_time_string
 		tracking_request["trackItemRequest"]["bd"]["trackingReferenceNumber"] = shipment_ids
 		headers = {"Content-Type": "application/json"}
-		print(tracking_request)
+
 		response = requests.post(settings.DHL_URL + settings.TRACKING_ENDPOINT, headers=headers, json=tracking_request)
-		print(response.text)
+		return self.get_tracking_status_helper(response.text)
 
 	def get(self, request):
-		shipment_ids = ["VNBWA3360854000017880570", "VNBWA3360854000017877115", "VNBWA3360854000017875827"]
-		self.get_tracking_status(shipment_ids)
+		# self.update_zoho()
+		shipment_ids = []
+		queryset = Shipment.objects.filter(remitted=False).values_list('id', flat=True)
+
+		for query in queryset:
+			shipment_ids.append(query)
+		print(shipment_ids)
+
+		shipment_status = self.get_tracking_status(shipment_ids)
+		self.update_zoho(shipment_status)
+
 		return HttpResponse(json.dumps({'status' : 200}), content_type='application/json', status=200)
+#
