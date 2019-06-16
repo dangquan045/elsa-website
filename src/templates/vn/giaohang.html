@@ -30,7 +30,7 @@
 		<title>ELSA - Giao Hang</title>
 	</head>
 	<body>
-		<section class="container" style="margin: 50px;">
+		<section class="container ignorePDF" style="margin: 50px;">
 			{% if not labels %}
 			<div>
 				<p>Đăng đơn giao hàng</p>
@@ -55,36 +55,52 @@
 				<p>Đăng đơn hàng thành công. <a href="https://khachhang.giaohangtietkiem.vn/khach-hang">Giao hàng tiết kiệm website</a></p>
 			{% endif %}
 			<p>Labels</p>
-
-			<div class="row">
-				{% for label in labels %}
-					{% if label %}
-						<div class="col-md-4" style="margin: 10px;"><img class="labels" src="data:image/png;base64, {{label}}" alt="label" width="100%"/></div>
-					{%endif%}
-				{% endfor %}
+			<button onclick="generate()">Generate PDF</button>
+		</section>
+		<section>
+			<div id="html-2-pdfwrapper">
+				<div class="row">
+					{% for label in labels %}
+						{% if label %}
+						<!-- <p>{{label}}</p> -->
+							<div class="col-md-4" style="margin: 10px;"><img class="labels" src="data:image/png;base64, {{label}}" alt="label" width="100%"/></div>
+						{%endif%}
+					{% endfor %}
+				</div>
 			</div>
 
 				<br>
 
 		</section>
-	<!-- <script type="text/javascript" src="//stuk.github.io/jszip/dist/jszip.js"></script>
-	<script type="text/javascript" src="//stuk.github.io/jszip-utils/dist/jszip-utils.js"></script>
-	<script type="text/javascript" src="//stuk.github.io/jszip/vendor/FileSaver.js"></script>
-	<script src="{% static "assets/vn/js/jquery-3.2.1.min.js" %}"></script>
-	<script>
-	$("#download").click(function() {
-				var img1 = getBase64Image(document.getElementById("google"));
-				var img2 = getBase64Image(document.getElementById("smile"));
-				var zip = new JSZip();
-				zip.file("Hello.html", "Hello World\n");
-				zip.folder("images");
-				var img = zip.folder("images");
-				img.file("google.png", img1, {base64: true});
-				img.file("smile.gif", img2, {base64: true});
-				zip.generateAsync({type:"blob"}).then(function(content) {
-						saveAs(content, "edm8.zip");
-				});
-	})
-	</script> -->
+		<script src="{% static "assets/vn/js/jquery-3.2.1.min.js" %}"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.debug.js" integrity="sha384-NaWTHo/8YCBYJ59830LTz/P4aQZK1sS0SneOgAvhsIl3zBu8r9RevNg5lHCHAuQ/" crossorigin="anonymous"></script>
+
+		<script>
+		generate = function() {
+		// get label data uri
+		var labels = $(".labels").map(function(){return $(this).attr("src");}).get();
+
+		doc = new jsPDF('p', 'mm', [280, 430]);
+
+		// add label to pdf
+		for (var i = 0; i < labels.length; i++) {
+			doc.addImage(labels[i], 'PNG', 0, 0, 101, 152)
+			if (i < labels.length - 1) {
+							doc.addPage();
+						}
+		}
+		var today = new Date();
+		var dd = String(today.getDate()).padStart(2, '0');
+		var mm = String(today.getMonth() + 1).padStart(2, '0'); //January is 0!
+		var yyyy = today.getFullYear();
+
+		today = mm + '_' + dd + '_' + yyyy;
+		fileName = today+"_labels.pdf"
+		// save as file
+		doc.save(fileName)
+		}
+		</script>
+
 	</body>
+
 </html>
