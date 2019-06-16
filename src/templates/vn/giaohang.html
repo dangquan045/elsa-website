@@ -30,7 +30,7 @@
 		<title>ELSA - Giao Hang</title>
 	</head>
 	<body>
-		<section class="container ignorePDF" style="margin: 50px;">
+		<section class="ignorePDF" style="margin: 50px;">
 			{% if not labels %}
 			<div>
 				<p>Đăng đơn giao hàng</p>
@@ -54,16 +54,27 @@
 			{% elif status == 'Success'%}
 				<p>Đăng đơn hàng thành công. <a href="https://khachhang.giaohangtietkiem.vn/khach-hang">Giao hàng tiết kiệm website</a></p>
 			{% endif %}
-			<p>Labels</p>
-			<button onclick="generate()">Generate PDF</button>
+
+
 		</section>
 		<section>
-			<div id="html-2-pdfwrapper">
+			<div id="html-2-pdfwrapper" style="margin: 50px;">
+				{% if labels %}
+
+				<!-- <div class="row"> -->
+					<p>Labels</p>
+					<button class = "btn-info" onclick="generate()">Generate PDF</button>
+					<br>
+				<!-- </div> -->
+				{%endif%}
+				<br>
 				<div class="row">
+
 					{% for label in labels %}
 						{% if label %}
+
 						<!-- <p>{{label}}</p> -->
-							<div class="col-md-4" style="margin: 10px;"><img class="labels" src="data:image/png;base64, {{label}}" alt="label" width="100%"/></div>
+							<div class="col-md-4"><img class="labels" src="data:image/png;base64, {{label}}" alt="label" width="100%"/></div>
 						{%endif%}
 					{% endfor %}
 				</div>
