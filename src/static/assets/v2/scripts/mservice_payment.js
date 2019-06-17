@@ -6,9 +6,10 @@ payment.orderInformation = {
     name: RECORD_NAME,
     phone: RECORD_PHONE,
     lead_source: LEAD_SOURCE,
-    membership: $('input[name=os0]').val()
+    membership: 'lifetime_membership'
 }
 payment.payWithMomo = function () {
+    payment.orderInformation.membership = $('input[name=os0]').val();
     $.ajax({
         type: "GET",
         url: '/get-momo-url',

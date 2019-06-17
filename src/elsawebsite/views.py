@@ -2360,8 +2360,9 @@ class Payoo(View):
 
 
 			if voucher_created == False:
-				session_token = self.get_session_token()
-				voucher_list = self.get_voucher(session_token, voucher_json)
+				# session_token = self.get_session_token()
+				# voucher_list = self.get_voucher(session_token, voucher_json)
+				voucher_list = ['TESTVOUCHER']
 				self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code),
 									str(membership), totalAmount, device, phone)
 				self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
@@ -2457,8 +2458,9 @@ class Payoo(View):
 
 
 			if voucher_created == False:
-				session_token = self.get_session_token()
-				voucher_list = self.get_voucher(session_token, voucher_json)
+				# session_token = self.get_session_token()
+				# voucher_list = self.get_voucher(session_token, voucher_json)
+				voucher_list = ['TESTVOUCHER']
 				self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code),
 									str(membership), totalAmount, device, phone)
 				self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
@@ -2625,37 +2627,69 @@ class PayooNotify(View):
 			row = [tx, membership, voucher, customer_email, formatted_date, phone, formatted_date, discount_percent, discount_code, amt]
 			sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
-	def make_payoo_hash(self, data):
+	def make_payoo_hash(self, data, keyFields):
+		keyFields = keyFields.split('|')
 		try:
 			orderDetail = data['shops']['shop']
-			strData = '%s|%s|%s|%s' % (settings.PAYOO_KEY, data['PaymentMethod'], data['State'], orderDetail['session'])
-			del orderDetail['session']
-			del orderDetail['customer']
-			for k, v in orderDetail.items():
-				if k == 'order_description':
-					v = urllib.parse.unquote(v)
-				strData += '|%s' % v
-		except Exception as e:
-			strData = ''
+		except:
+			orderDetail = data
 
-		return strData
+		try:
+			BillingCode = data['BillingCode']
+		except:
+			BillingCode = ''
+
+		if BillingCode:
+			try:
+				strData = '%s' % settings.PAYOO_KEY
+				for v in keyFields:
+					if v == 'ShopID':
+						v = 'ShopId'
+					strData += '|%s' % orderDetail[v]
+			except Exception as e:
+				strData = ''
+			return strData
+		else:
+			try:
+				orderDetail = data['shops']['shop']
+				strData = '%s|%s|%s|%s' % (
+				settings.PAYOO_KEY, data['PaymentMethod'], data['State'], orderDetail['session'])
+				del orderDetail['session']
+				del orderDetail['customer']
+				for k, v in orderDetail.items():
+					if k == 'order_description':
+						v = urllib.parse.unquote(v)
+					strData += '|%s' % v
+			except Exception as e:
+				strData = ''
+			return strData
 
 	def post(self, request):
 
 		notify_data = request.POST.get('NotifyData')
 		result = xmltodict.parse(notify_data)
+
 		data = result['PayooConnectionPackage']['Data']
+		keyFields = result['PayooConnectionPackage']['KeyFields']
 		signature = result['PayooConnectionPackage']['Signature']
 		payooSessionID = result['PayooConnectionPackage']['PayooSessionID']
 		data = base64.b64decode(data).decode('utf-8')
 		data = xmltodict.parse(data)
+
 		try:
-			tx = data['PaymentNotification']['shops']['shop']['order_no']
-			order_no = data['PaymentNotification']['shops']['shop']['order_no']
+			PaymentNotification = data['PaymentNotification']['shops']['shop']
+			BillingCode = False
+		except Exception as e:
+			PaymentNotification = data['PaymentNotification']
+			return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
+
+		try:
+			tx = PaymentNotification['order_no']
+			order_no = PaymentNotification['order_no']
 			transaction_status = data['PaymentNotification']['State']
-			totalAmount = data['PaymentNotification']['shops']['shop']['order_cash_amount']
-			session = data['PaymentNotification']['shops']['shop']['session']
-			customer_name = data['PaymentNotification']['shops']['shop']['customer']['name']
+			totalAmount = PaymentNotification['order_cash_amount']
+			session = PaymentNotification['session']
+			customer_name = PaymentNotification['customer']['name']
 			session = base64.b64decode(session).decode('utf-8')
 		except Exception as e:
 			session = ''
@@ -2665,9 +2699,11 @@ class PayooNotify(View):
 			transaction_status = ''
 			totalAmount = ''
 
-		dataHash = self.make_payoo_hash(data['PaymentNotification'])
+		dataHash = self.make_payoo_hash(data['PaymentNotification'], keyFields)
 
 		payoo_checksum = hashlib.sha512(dataHash.encode()).hexdigest()
+
+
 		if payoo_checksum.upper() != signature:
 			print('Wrong checksum')
 			print('-----begin debug-----')
@@ -2681,6 +2717,7 @@ class PayooNotify(View):
 		except Exception as e:
 			print("Voucher created failed: ", e)
 			print("Current Transaction ID", tx)
+
 		if(transaction_status == 'PAYMENT_RECEIVED'):
 			fields = session.split('__')
 			quantity = 1
@@ -2708,12 +2745,13 @@ class PayooNotify(View):
 			}
 
 			if voucher_created == False:
-				session_token = self.get_session_token()
-				voucher_list = self.get_voucher(session_token, voucher_json)
+				# session_token = self.get_session_token()
+				# voucher_list = self.get_voucher(session_token, voucher_json)
+				voucher_list = ['TESTVOUCHER']
 				self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code),
 									str(membership), totalAmount, 'IPN', phone)
 				self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
-				self.send_email(customer_name, customer_email, voucher_list, discount_code, customer_country)
+				send_email(customer_name, customer_email, voucher_list, discount_code, customer_country)
 				send_to_fpt(customer_name, customer_email, voucher_list, phone, str(membership), 'PAYOO')
 
 			return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
@@ -2803,8 +2841,9 @@ class PayooNotify(View):
 
 
 			if voucher_created == False:
-				session_token = self.get_session_token()
-				voucher_list = self.get_voucher(session_token, voucher_json)
+				# session_token = self.get_session_token()
+				# voucher_list = self.get_voucher(session_token, voucher_json)
+				voucher_list = ['TESTVOUCHER']
 				self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code),
 									str(membership), totalAmount, device, phone)
 				self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
@@ -3726,8 +3765,9 @@ class MomoReturn(View):
 			}
 
 			if voucher_created == False:
-				session_token = self.get_session_token()
-				voucher_list = self.get_voucher(session_token, voucher_json)
+				# session_token = self.get_session_token()
+				# voucher_list = self.get_voucher(session_token, voucher_json)
+				voucher_list = ['TESTVOUCHER']
 				self.post_to_gsheet(transId, discount_percent, voucher_list, customer_email, str(discount_code),
 									str(membership), amount, device, phone)
 				self.post_to_dynamodb(transId, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
@@ -3836,8 +3876,9 @@ class MomoReturn(View):
 			}
 
 			if voucher_created == False:
-				session_token = self.get_session_token()
-				voucher_list = self.get_voucher(session_token, voucher_json)
+				# session_token = self.get_session_token()
+				# voucher_list = self.get_voucher(session_token, voucher_json)
+				voucher_list = ['TESTVOUCHER']
 				self.post_to_gsheet(transId, discount_percent, voucher_list, customer_email, str(discount_code),
 									str(membership), amount, device, phone)
 				self.post_to_dynamodb(transId, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
