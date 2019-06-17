@@ -90,6 +90,7 @@ class TestDHL(View):
 
 class Tracking(View):
 	def get_tracking_status_helper(self, res):
+		print(res)
 		shipment_status = {}
 		# print(res)
 		shipment_items = json.loads(res)["trackItemResponse"]["bd"]["shipmentItems"]
@@ -103,7 +104,6 @@ class Tracking(View):
 		data = {}
 		zoho_access_token = utilities.get_token()
 		for id in shipment_status:
-
 			url= "https://www.zohoapis.com/crm/v2/Deals/" + id.replace("VNBWA", "")
 			try:
 				data= {
@@ -117,6 +117,10 @@ class Tracking(View):
 				headers = {"Authorization": "Zoho-oauthtoken " + zoho_access_token}
 				response = requests.put(url, json=data, headers=headers)
 				print("DHL update shipment response", response.text)
+				if shipment_status[id] == '7222':
+					t = Shipment(id=id)
+					t.remitted = True
+					t.save()
 			except Exception as e:
 				logging.exception(e)
 
