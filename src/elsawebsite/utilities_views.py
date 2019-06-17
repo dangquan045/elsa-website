@@ -312,7 +312,7 @@ class PaymentTest(View):
 
 	def get(self, request):
 		try:
-			OAUTH_TOKEN = _getToken()
+			OAUTH_TOKEN = get_token()
 		except Exception as e:
 			logging.exception(e)
 			request.session["access_token"] = self.get_oauth_token()
@@ -400,7 +400,7 @@ class PaymentTest(View):
 
 	def post(self, request):
 		try:
-			OAUTH_TOKEN = _getToken()
+			OAUTH_TOKEN = get_token()
 		except Exception as e:
 			logging.exception(e)
 			request.session["access_token"] = self.get_oauth_token()
@@ -671,7 +671,7 @@ class PaymentNew(View):
 
 	def get(self, request):
 		try:
-			OAUTH_TOKEN = _getToken()
+			OAUTH_TOKEN = get_token()
 		except Exception as e:
 			logging.exception(e)
 			request.session["access_token"] = self.get_oauth_token()
@@ -717,7 +717,7 @@ class PaymentNew(View):
 
 	def post(self, request):
 		try:
-			OAUTH_TOKEN = _getToken()
+			OAUTH_TOKEN = get_token()
 		except Exception as e:
 			logging.exception(e)
 			request.session["access_token"] = self.get_oauth_token()

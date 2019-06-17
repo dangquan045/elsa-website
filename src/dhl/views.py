@@ -16,8 +16,8 @@ from django.core import serializers
 # get access token via a get request
 def refresh_token():
 	PARAMS = {
-		"clientId": settings.DHL_TEST_CLIENT_ID,
-		"password": settings.DHL_TEST_API_PW,
+		"clientId": settings.DHL_CLIENT_ID,
+		"password": settings.DHL_API_PW,
 		"returnFormat": "JSON"
 	}
 	response = requests.get(settings.DHL_URL + settings.AUTHENTICATION_ENDPOINT, params = PARAMS)

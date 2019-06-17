@@ -9,8 +9,8 @@ dhl_request = {
 		},
 		"bd": {
 			"inlineLabelReturn": "Y",
-			"pickupAccountId": "5351119",
-			"soldToAccountId": "5000000003",
+			"pickupAccountId": "5350105",
+			"soldToAccountId": "5261719069",
 			"handoverMethod": 1,
 			"shipmentItems": [
 				{
