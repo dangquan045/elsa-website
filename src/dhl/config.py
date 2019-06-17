@@ -56,8 +56,8 @@ tracking_request = {
 			"messageLanguage": "en"
 		},
 		"bd": {
-			"pickupAccountId": "5351119",
-			"soldToAccountId": "5000000003",
+			"pickupAccountId": "5350105",
+			"soldToAccountId": "5261719069",
 			"ePODRequired": "Y",
 			"trackingReferenceNumber": []
 		}
