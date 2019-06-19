@@ -53,7 +53,11 @@
                     <option value="US/Eastern">US</option>
                 </select>
             </div>
-            <div class="col-sm-9">
+            <div class="col-sm-3">
+                <label for="lead_source">Lead source</label>
+                <input type="text" name="lead_source" class="form-control" id="lead_source" placeholder="Lead source">
+            </div>
+            <div class="col-sm-6">
                 <input type="hidden" name="type_filter" id="type-filter" value="json">
                 <button onclick="statistics.resetForm()" type="button" class="btn btn-danger pull-right">Reset</button>
 
@@ -67,9 +71,12 @@
             </div>
         </div>
     </form>
+
     <hr>
 </div>
 <div class="container">
+    <label class="col-sm-2">Total leads: <b id="total" class="text-danger">0</b></label>
+
     <table class="table table-bordered">
         <thead>
         <tr>

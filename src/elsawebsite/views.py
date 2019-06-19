@@ -2276,6 +2276,14 @@ class Payoo(View):
 			sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
 
+	def convert_amount_to_usd(self, amount):
+		usd_amount = 0
+		if amount == '1995000':
+			usd_amount = 85.81
+		elif amount == '795000':
+			usd_amount = 34.3
+		return usd_amount
+
 	def post(self, request):
 
 		try:
@@ -2287,11 +2295,11 @@ class Payoo(View):
 		try:
 			country = _getIP(request)
 			if(country == 'VN'):
-				page_template = 'pages/paypal-vn.html'
+				page_template = 'pages/payment/new-vn.html'
 			elif(country == 'JP'):
-				page_template = 'pages/paypal-jp.html'
+				page_template = 'pages/payment/new-jp.html'
 			else:
-				page_template = 'pages/paypal.html'
+				page_template = 'pages/payment/new-en.html'
 		except Exception as e:
 			logging.debug("get IP failed: ", e)
 			print("get IP failed: ", e)
@@ -2325,6 +2333,7 @@ class Payoo(View):
 			print("Current Transaction ID", tx)
 
 		if(transaction_status == '1'):
+			totalAmount = self.convert_amount_to_usd(totalAmount)
 			fields = session.split('__')
 			quantity = 1
 			membership = fields[0]
@@ -2335,11 +2344,11 @@ class Payoo(View):
 			customer_country = 'VN'
 
 			if(customer_country == 'VN'):
-				page_template = 'pages/paypal-vn.html'
+				page_template = 'pages/payment/new-vn.html'
 			elif(customer_country == 'JP'):
-				page_template = 'pages/paypal-jp.html'
+				page_template = 'pages/payment/new-jp.html'
 			else:
-				page_template = 'pages/paypal.html'
+				page_template = 'pages/payment/new-en.html'
 			print("residence_country: ", customer_country, page_template)
 
 			quantity = 1
@@ -2385,11 +2394,11 @@ class Payoo(View):
 		try:
 			country = _getIP(request)
 			if(country == 'VN'):
-				page_template = 'pages/paypal-vn.html'
+				page_template = 'pages/payment/new-vn.html'
 			elif(country == 'JP'):
-				page_template = 'pages/paypal-jp.html'
+				page_template = 'pages/payment/new-jp.html'
 			else:
-				page_template = 'pages/paypal.html'
+				page_template = 'pages/payment/new-en.html'
 		except Exception as e:
 			logging.debug("get IP failed: ", e)
 			print("get IP failed: ", e)
@@ -2423,6 +2432,7 @@ class Payoo(View):
 			print("Current Transaction ID", tx)
 
 		if(transaction_status == '1'):
+			totalAmount = self.convert_amount_to_usd(totalAmount)
 			fields = session.split('__')
 			quantity = 1
 			membership = fields[0]
@@ -2433,13 +2443,12 @@ class Payoo(View):
 			customer_country = 'VN'
 
 			if(customer_country == 'VN'):
-				page_template = 'pages/paypal-vn.html'
+				page_template = 'pages/payment/new-vn.html'
 			elif(customer_country == 'JP'):
-				page_template = 'pages/paypal-jp.html'
+				page_template = 'pages/payment/new-jp.html'
 			else:
-				page_template = 'pages/paypal.html'
+				page_template = 'pages/payment/new-en.html'
 			print("residence_country: ", customer_country, page_template)
-
 			quantity = 1
 			discount_percent = self.get_discount_percent(str(membership), float(totalAmount))
 
@@ -2561,29 +2570,6 @@ class PayooNotify(View):
 		except:
 			raise Exception('[500] Internal Server Error. Please contact support@elsanow.io')
 
-	def send_email(self, name, to_email, voucher_list, discount_code, country):
-		if(country == 'VN'):
-			plaintext = get_template('emails/voucher-payoo-vn.txt')
-			htmly = get_template('emails/voucher-payoo-vn.html')
-		elif(country == 'JP'):
-			plaintext = get_template('emails/voucher-payoo-jp.txt')
-			htmly = get_template('emails/voucher-payoo-jp.html')
-		else:
-			plaintext = get_template('emails/voucher-payoo-en.txt')
-			htmly = get_template('emails/voucher-payoo-en.html')
-
-		d = Context({ 'name': name, 'voucher_list': voucher_list, 'discount_code':discount_code, 'customer_email': to_email})
-		subject, from_email = 'Welcome to ELSA Pro', settings.EMAIL_HOST_USER
-		to_list = ['hung@elsanow.io', to_email]
-		text_content = plaintext.render(d.flatten())
-		html_content = htmly.render(d.flatten())
-		msg = EmailMultiAlternatives(subject, text_content, from_email, to_list)
-		msg.attach_alternative(html_content, "text/html")
-		try:
-			msg.send()
-		except Exception as e:
-			logging.debug("Send Email failed: ", e)
-			print("Send Email failed: ", e)
 
 	def post_to_dynamodb(self, tx, discount_percent, voucher_list, customer_email, discount_code, membership):
 		table = self.get_dynamodb_table()
@@ -2664,6 +2650,14 @@ class PayooNotify(View):
 				strData = ''
 			return strData
 
+	def convert_amount_to_usd(self, amount):
+		usd_amount = 0
+		if amount == '1995000':
+			usd_amount = 85.81
+		elif amount == '795000':
+			usd_amount = 34.3
+		return usd_amount
+
 	def post(self, request):
 
 		notify_data = request.POST.get('NotifyData')
@@ -2719,6 +2713,7 @@ class PayooNotify(View):
 			print("Current Transaction ID", tx)
 
 		if(transaction_status == 'PAYMENT_RECEIVED'):
+			totalAmount = self.convert_amount_to_usd(totalAmount)
 			fields = session.split('__')
 			quantity = 1
 			membership = fields[0]
@@ -2806,6 +2801,7 @@ class PayooNotify(View):
 			print("Current Transaction ID", tx)
 
 		if(transaction_status == '1'):
+			totalAmount = self.convert_amount_to_usd(totalAmount)
 			fields = session.split('__')
 			quantity = 1
 			membership = fields[0]
@@ -3679,15 +3675,15 @@ class MomoReturn(View):
 		try:
 			country = _getIP(request)
 			if(country == 'VN'):
-				page_template = 'pages/paypal-vn.html'
+				page_template = 'pages/payment/new-vn.html'
 			elif(country == 'JP'):
-				page_template = 'pages/paypal-jp.html'
+				page_template = 'pages/payment/new-jp.html'
 			else:
-				page_template = 'pages/paypal.html'
+				page_template = 'pages/payment/new-en.html'
 		except Exception as e:
 			logging.debug("get IP failed: ", e)
 			print("get IP failed: ", e)
-			page_template = 'pages/paypal.html'
+			page_template = 'pages/payment/new-vn.html'
 
 		try:
 			partnerCode = request.POST.get('partnerCode')
@@ -3741,11 +3737,11 @@ class MomoReturn(View):
 			discount_code = fields[3]
 
 			if(country == 'VN'):
-				page_template = 'pages/paypal-vn.html'
+				page_template = 'pages/payment/new-vn.html'
 			elif(country == 'JP'):
-				page_template = 'pages/paypal-jp.html'
+				page_template = 'pages/payment/new-jp.html'
 			else:
-				page_template = 'pages/paypal.html'
+				page_template ='pages/payment/new-en.html'
 			print("residence_country: ", country, page_template)
 
 			quantity = 1
@@ -3790,15 +3786,15 @@ class MomoReturn(View):
 		try:
 			country = _getIP(request)
 			if(country == 'VN'):
-				page_template = 'pages/paypal-vn.html'
+				page_template = 'pages/payment/new-vn.html'
 			elif(country == 'JP'):
-				page_template = 'pages/paypal-jp.html'
+				page_template = 'pages/payment/new-jp.html'
 			else:
-				page_template = 'pages/paypal.html'
+				page_template = 'pages/payment/new-en.html'
 		except Exception as e:
 			logging.debug("get IP failed: ", e)
 			print("get IP failed: ", e)
-			page_template = 'pages/paypal.html'
+			page_template = 'pages/payment/new-vn.html'
 
 		try:
 			partnerCode = request.GET.get('partnerCode')
@@ -3852,11 +3848,11 @@ class MomoReturn(View):
 			discount_code = fields[3]
 
 			if(country == 'VN'):
-				page_template = 'pages/paypal-vn.html'
+				page_template = 'pages/payment/new-vn.html'
 			elif(country == 'JP'):
-				page_template = 'pages/paypal-jp.html'
+				page_template = 'pages/payment/new-jp.html'
 			else:
-				page_template = 'pages/paypal.html'
+				page_template = 'pages/payment/new-en.html'
 			print("residence_country: ", country, page_template)
 
 			quantity = 1

@@ -901,6 +901,7 @@ class AjaxFilters(View):
 		def get(self, request):
 			phone = request.GET.get('phone', '')
 			facebook_adset = request.GET.get('facebook_adset', '')
+			lead_source = request.GET.get('lead_source', '')
 			start_date = request.GET.get('start_date')
 			end_date = request.GET.get('end_date')
 			time_zone = request.GET.get('time_zone', 'Asia/Ho_Chi_Minh')
@@ -921,6 +922,7 @@ class AjaxFilters(View):
 
 			leads = Leads.objects.filter(phone__contains=phone,
 										 facebook_adset__contains=facebook_adset,
+										 utm_source__contains=lead_source,
 										 created__range=(created, end_date)).order_by('-created').all()
 
 			if type == 'json':
