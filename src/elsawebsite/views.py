@@ -1216,6 +1216,14 @@ class SantaBanta(View):
 		"paypal_ID": "88T7L55M3UPBY", #buy now
 		})
 
+class TechboxHindi(View):
+	def get(self, request):
+		return render(request, 'promo_campaigns/english_template_newprice.html', {
+		"name": "Techbox Hindi",
+		"discount_code": "TECHBOXHINDI",
+		"paypal_ID": "WVRS44ZC6GJA2", #buy now
+		})
+
 class ToFluency(View):
 	def get(self, request):
 		return render(request, 'promo_campaigns/english_template_newprice.html', {
