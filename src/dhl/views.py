@@ -106,21 +106,22 @@ class Tracking(View):
 		for id in shipment_status:
 			url= "https://www.zohoapis.com/crm/v2/Deals/" + id.replace("VNBWA", "")
 			try:
-				data= {
-					"data": [
-					{
-						"Delivery_Status": delivery_status[shipment_status[id]],
+				if delivery_status[shipment_status[id]]:
+					data= {
+						"data": [
+						{
+							"Delivery_Status": delivery_status[shipment_status[id]],
+						}
+						],
+						"wf_trigger": "true"
 					}
-					],
-					"wf_trigger": "true"
-				}
-				headers = {"Authorization": "Zoho-oauthtoken " + zoho_access_token}
-				response = requests.put(url, json=data, headers=headers)
-				print("DHL update shipment response", response.text)
-				if shipment_status[id] == '7222':
-					t = Shipment(id=id)
-					t.remitted = True
-					t.save()
+					headers = {"Authorization": "Zoho-oauthtoken " + zoho_access_token}
+					response = requests.put(url, json=data, headers=headers)
+					print("DHL update shipment response", response.text)
+					if shipment_status[id] == '7222':
+						t = Shipment(id=id)
+						t.remitted = True
+						t.save()
 			except Exception as e:
 				logging.exception(e)
 

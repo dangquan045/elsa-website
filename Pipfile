@@ -18,6 +18,8 @@ gspread = "*"
 botocore = "*"
 pytz = "*"
 xmltodict = "*"
+psycopg2 ="==2.7.1"
+Pipfile = "*"
 
 [dev-packages]
 

@@ -24,7 +24,7 @@ dhl_request = {
 					"height": 120.0,
 					"length": 5.0,
 					"width": 0.0,
-					"productCode": "PDO",
+					"productCode": "PDE",
 					"codValue": None, #client_info['amount']
 					"currency": "VND",
 
@@ -73,5 +73,6 @@ delivery_status = {
 	"77098": "DELIVERY WAS REFUSED",
 	"77171": "DELIVERY WAS ATTEMPTED: NO ONE AT HOME",
 	"77093": "SUCCESSFULLY DELIVERED",
-	"77222": "COD AMOUNT HAS BEEN REMITTED"
+	"77222": "COD AMOUNT HAS BEEN REMITTED",
+	"77123": "SHIPMENT DATA RECEIVED"
 }
