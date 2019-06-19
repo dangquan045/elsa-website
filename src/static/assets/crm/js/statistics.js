@@ -1,30 +1,43 @@
 var statistics = {}
+statistics.dataTable = {};
 jQuery(document).ready(function () {
-    const start_date = moment().set({ hour: '00', minute: '00' } )
-    const end_date = moment(new Date()).add(1,'days').set({ hour: '00', minute: '00' } )
-     $('#start_date').datetimepicker(
-         {defaultDate: start_date}
-     );
-     $('#end_date').datetimepicker( {defaultDate: end_date});
+    const start_date = moment().set({hour: '00', minute: '00'})
+    const end_date = moment(new Date()).add(1, 'days').set({hour: '00', minute: '00'})
+    $('#start_date').datetimepicker(
+        {defaultDate: start_date}
+    );
+    $('#end_date').datetimepicker({defaultDate: end_date});
     statistics.init()
 })
 statistics.init = function () {
-    statistics.filterData()
+    statistics.dataTable = $('#statistics-table').DataTable({
+        "lengthChange": false,
+        "searching": false,
+        "ajax": {
+            "url": "/ajax-filters",
+            "type": "GET",
+            "data": function (d) {
+                return $('#filter-form').serialize();
+            },
+            "columns": [
+                {"data": "membership"},
+                {"data": "name"},
+                {"data": "phone"},
+                {"data": "email"},
+                {"data": "lead_source"},
+                {"data": "address"},
+                {"data": "CRMID"},
+                {"data": "utm_source"},
+                {"data": "utm_campaign"},
+                {"data": "facebook_adset"},
+                {"data": "created"}
+            ]
+        }
+    });
 }
 
 statistics.filterData = function () {
-    $('.loader').show();
-    $.ajax({
-        type: "GET",
-        url: '/ajax-filters',
-        data: $('#filter-form').serialize(),
-        dataType: 'json',
-        success: function (results) {
-            $('#total').html(results.length);
-            $('#table-filters').html(new EJS({url: '/assets/crm/tpl/statistics.ejs?v=1'}).render({filters: results}));
-            $('.loader').hide();
-        }
-    });
+    statistics.dataTable.ajax.reload();
 }
 
 statistics.exportCSV = function () {
@@ -39,10 +52,10 @@ statistics.exportCSV = function () {
             var csvURL = window.URL.createObjectURL(csvData);
             var tempLink = document.createElement('a');
             tempLink.href = csvURL;
-            tempLink.setAttribute('download', 'filter-data-'+$('#created').val()+'.csv');
+            tempLink.setAttribute('download', 'filter-data-' + $('#created').val() + '.csv');
             tempLink.click();
             $('.loader').hide();
-             $('#type-filter').val('json');
+            $('#type-filter').val('json');
         }
     });
 }

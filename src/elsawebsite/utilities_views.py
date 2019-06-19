@@ -924,9 +924,24 @@ class AjaxFilters(View):
 										 facebook_adset__contains=facebook_adset,
 										 utm_source__contains=lead_source,
 										 created__range=(created, end_date)).order_by('-created').all()
-
 			if type == 'json':
-				return HttpResponse(serializers.serialize('json', leads), content_type='application/json')
+				dataLists = []
+				for lead in leads:
+					row = {}
+					row[0] = lead.membership
+					row[1] = lead.name
+					row[2] = lead.phone
+					row[3] = lead.email
+					row[4] = lead.lead_source
+					row[5] = lead.address
+					row[6] = lead.CRMID
+					row[7] = lead.utm_source
+					row[8] = lead.utm_campaign
+					row[9] = lead.facebook_adset
+					row[10] = lead.created.strftime("%d/%m/%Y %H:%M %p")
+					dataLists.append(row)
+
+				return HttpResponse(json.dumps({'data' : dataLists}), content_type='application/json')
 			else:
 				return _export_csv(leads)
 
