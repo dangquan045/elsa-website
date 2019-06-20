@@ -24,7 +24,7 @@ dhl_request = {
 					"height": 120.0,
 					"length": 5.0,
 					"width": 0.0,
-					"productCode": "PDO",
+					"productCode": "PDE",
 					"codValue": None, #client_info['amount']
 					"currency": "VND",
 
