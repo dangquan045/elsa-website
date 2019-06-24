@@ -1216,6 +1216,14 @@ class SantaBanta(View):
 		"paypal_ID": "88T7L55M3UPBY", #buy now
 		})
 
+class TechboxHindi(View):
+	def get(self, request):
+		return render(request, 'promo_campaigns/english_template_newprice.html', {
+		"name": "Techbox Hindi",
+		"discount_code": "TECHBOXHINDI",
+		"paypal_ID": "WVRS44ZC6GJA2", #buy now
+		})
+
 class ToFluency(View):
 	def get(self, request):
 		return render(request, 'promo_campaigns/english_template_newprice.html', {
@@ -1994,6 +2002,15 @@ class PayPal(View):
 			# row = [membership, code, formatted_date, price, discount, month]
 			row = [membership, voucher, formatted_date, amt, discount_percent, month, "PayPal"]
 			sheet.insert_row(row, index=2)
+
+		elif discount_code == 'INFHOCLVN': #Dreamplex
+			sheet = client.open_by_key('1RDO13mQGmk6w7HdMFqozNnJ-lgp6eE5OSROVjXXaY3I').sheet1
+			now = datetime.datetime.now()
+			month = now.strftime("%m")
+			# row = [membership, code, formatted_date, price, discount, month]
+			row = [membership, voucher, formatted_date, amt, discount_percent, month, "PayPal"]
+			sheet.insert_row(row, index=2)
+
 
 	def post_to_gsheet(self, tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, device):
 		DIRNAME = os.path.dirname(__file__)

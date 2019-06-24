@@ -151,6 +151,7 @@ urlpatterns = [
 	url(r"^phil$",  RedirectView.as_view(pattern_name='ee', permanent=True)),
 	# url(r"^SamsungVN$", views.SamsungVN.as_view(), name="SamsungVN"),
 	url(r"^santabanta$", views.SantaBanta.as_view(), name="santabanta"),
+	url(r"^techboxhindi$", views.TechboxHindi.as_view(), name="TechboxHindi"),
 	url(r"^seanlaurence$", views.SeanLaurence.as_view(), name="seanlaurence"),
 	url(r"^son$", views.Son.as_view(), name="son"),
 	url(r"^speakenglishfluently$", views.EnglishFluently.as_view(), name="SpeakEnglishFluently"),
@@ -173,7 +174,7 @@ urlpatterns = [
 	url(r"^wao$", views.Wao.as_view(), name="wao"),
 	url(r"^welevn$", views.WeleVN.as_view(), name="welevn"),
 	url(r"^willielts$", views.Willielts.as_view(), name="willielts"),
-	url(r"^quynhanhvu$", views.QuynhAnh.as_view(), name="quynhanhvu"),
+	url(r"^hoclieumo$", views.QuynhAnh.as_view(), name="quynhanhvu"),
 	# url(r"^yolacamp$", views.YolaCamp.as_view(), name="yolacamp"),
 
 	# Japan holiday promos
