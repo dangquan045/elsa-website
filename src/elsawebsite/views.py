@@ -32,7 +32,7 @@ from django.views.generic import TemplateView
 from django.views import View
 from django.http import HttpResponse
 from django.utils import translation
-from .payment import (send_to_fpt, send_email)
+from .payment import (send_to_fpt, send_email, post_to_gsheet, convert_lead_to_deal)
 reader = GeoIP2(settings.GEOIP_PATH)
 
 def _getIP(request):
@@ -2270,27 +2270,9 @@ class Payoo(View):
 		return voucher_list
 
 
-	def post_to_gsheet(self, tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, device, phone):
-		DIRNAME = os.path.dirname(__file__)
-		scope = ['https://spreadsheets.google.com/feeds','https://www.googleapis.com/auth/drive']
-		creds = ServiceAccountCredentials.from_json_keyfile_name(os.path.join(DIRNAME, 'client_secret.json'), scope)
-		client = gspread.authorize(creds)
-		now = datetime.datetime.now()
-		formatted_date = now.strftime("%Y-%m-%d")
-		sheet = client.open_by_key('1wPEdCJgHd4-o5mV3rcOkoF47AzXEVRYrGy44yvEjK78').sheet1
-		month = sheet.cell(2, 8, value_render_option='FORMULA').value
-		for voucher in voucher_list:
-			row = [tx, membership, voucher, customer_email, formatted_date, phone, formatted_date, discount_percent, discount_code, amt]
-			sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
-
-
 	def convert_amount_to_usd(self, amount):
-		usd_amount = 0
-		if amount == '1995000':
-			usd_amount = 85.81
-		elif amount == '795000':
-			usd_amount = 34.3
-		return usd_amount
+		usd_amount = int(amount) / 23250
+		return round(usd_amount, 2)
 
 	def post(self, request):
 
@@ -2341,6 +2323,7 @@ class Payoo(View):
 			print("Current Transaction ID", tx)
 
 		if(transaction_status == '1'):
+			vnd_amount = totalAmount
 			totalAmount = self.convert_amount_to_usd(totalAmount)
 			fields = session.split('__')
 			quantity = 1
@@ -2377,14 +2360,14 @@ class Payoo(View):
 
 
 			if voucher_created == False:
-				# session_token = self.get_session_token()
-				# voucher_list = self.get_voucher(session_token, voucher_json)
-				voucher_list = ['TESTVOUCHER']
-				self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code),
-									str(membership), totalAmount, device, phone)
+				session_token = self.get_session_token()
+				voucher_list = self.get_voucher(session_token, voucher_json)
+				post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code),
+							   str(membership), totalAmount, device, phone, 'PAYOO')
 				self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
 				send_email(customer_email, customer_email, voucher_list, discount_code, customer_country)
 				send_to_fpt(name, customer_email, voucher_list, phone, str(membership), 'PAYOO')
+				convert_lead_to_deal(tx, 'Payoo', vnd_amount, name)
 				return render(request, page_template, {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
 			else:
 				voucher_list = self.get_voucher_list(tx)
@@ -2441,6 +2424,8 @@ class Payoo(View):
 
 		if(transaction_status == '1'):
 			totalAmount = self.convert_amount_to_usd(totalAmount)
+			vnd_amount = totalAmount
+
 			fields = session.split('__')
 			quantity = 1
 			membership = fields[0]
@@ -2472,17 +2457,15 @@ class Payoo(View):
 				"prefix": str(discount_code).replace(" ", "_"),
 				"price": float(totalAmount)
 			}
-
-
 			if voucher_created == False:
-				# session_token = self.get_session_token()
-				# voucher_list = self.get_voucher(session_token, voucher_json)
-				voucher_list = ['TESTVOUCHER']
-				self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code),
-									str(membership), totalAmount, device, phone)
+				session_token = self.get_session_token()
+				voucher_list = self.get_voucher(session_token, voucher_json)
+				post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code),
+							   str(membership), totalAmount, device, phone, 'PAYOO')
 				self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
 				send_email(customer_email, customer_email, voucher_list, discount_code, customer_country)
 				send_to_fpt(name, customer_email, voucher_list, phone, str(membership), 'PAYOO')
+				convert_lead_to_deal(tx, 'Payoo', vnd_amount, name)
 				return render(request, page_template, {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
 			else:
 				voucher_list = self.get_voucher_list(tx)
@@ -2608,19 +2591,6 @@ class PayooNotify(View):
 		return voucher_list
 
 
-	def post_to_gsheet(self, tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, device, phone):
-		DIRNAME = os.path.dirname(__file__)
-		scope = ['https://spreadsheets.google.com/feeds','https://www.googleapis.com/auth/drive']
-		creds = ServiceAccountCredentials.from_json_keyfile_name(os.path.join(DIRNAME, 'client_secret.json'), scope)
-		client = gspread.authorize(creds)
-		now = datetime.datetime.now()
-		formatted_date = now.strftime("%Y-%m-%d")
-		sheet = client.open_by_key('1wPEdCJgHd4-o5mV3rcOkoF47AzXEVRYrGy44yvEjK78').sheet1
-		month = sheet.cell(2, 8, value_render_option='FORMULA').value
-		for voucher in voucher_list:
-			row = [tx, membership, voucher, customer_email, formatted_date, phone, formatted_date, discount_percent, discount_code, amt]
-			sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
-
 	def make_payoo_hash(self, data, keyFields):
 		keyFields = keyFields.split('|')
 		try:
@@ -2659,12 +2629,8 @@ class PayooNotify(View):
 			return strData
 
 	def convert_amount_to_usd(self, amount):
-		usd_amount = 0
-		if amount == '1995000':
-			usd_amount = 85.81
-		elif amount == '795000':
-			usd_amount = 34.3
-		return usd_amount
+		usd_amount = int(amount) / 23250
+		return round(usd_amount, 2)
 
 	def post(self, request):
 
@@ -2721,6 +2687,7 @@ class PayooNotify(View):
 			print("Current Transaction ID", tx)
 
 		if(transaction_status == 'PAYMENT_RECEIVED'):
+			vnd_amount = totalAmount
 			totalAmount = self.convert_amount_to_usd(totalAmount)
 			fields = session.split('__')
 			quantity = 1
@@ -2748,14 +2715,14 @@ class PayooNotify(View):
 			}
 
 			if voucher_created == False:
-				# session_token = self.get_session_token()
-				# voucher_list = self.get_voucher(session_token, voucher_json)
-				voucher_list = ['TESTVOUCHER']
-				self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code),
-									str(membership), totalAmount, 'IPN', phone)
+				session_token = self.get_session_token()
+				voucher_list = self.get_voucher(session_token, voucher_json)
+				post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code),
+							   str(membership), totalAmount, 'IPN', phone, 'PAYOO')
 				self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
 				send_email(customer_name, customer_email, voucher_list, discount_code, customer_country)
 				send_to_fpt(customer_name, customer_email, voucher_list, phone, str(membership), 'PAYOO')
+				convert_lead_to_deal(tx, 'Payoo', vnd_amount, customer_name)
 
 			return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
 		else:
@@ -2809,6 +2776,7 @@ class PayooNotify(View):
 			print("Current Transaction ID", tx)
 
 		if(transaction_status == '1'):
+			vnd_amount = totalAmount
 			totalAmount = self.convert_amount_to_usd(totalAmount)
 			fields = session.split('__')
 			quantity = 1
@@ -2845,14 +2813,14 @@ class PayooNotify(View):
 
 
 			if voucher_created == False:
-				# session_token = self.get_session_token()
-				# voucher_list = self.get_voucher(session_token, voucher_json)
-				voucher_list = ['TESTVOUCHER']
-				self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code),
-									str(membership), totalAmount, device, phone)
+				session_token = self.get_session_token()
+				voucher_list = self.get_voucher(session_token, voucher_json)
+				post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code),
+							   str(membership), totalAmount, device, phone, 'PAYOO')
 				self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
 				self.send_email(customer_email, customer_email, voucher_list, discount_code, customer_country)
 				send_to_fpt(name, customer_email, voucher_list, phone, str(membership), 'PAYOO')
+				convert_lead_to_deal(tx, 'Payoo', vnd_amount, name)
 				return render(request, page_template, {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
 			else:
 				voucher_list = self.get_voucher_list(tx)
@@ -3652,26 +3620,9 @@ class MomoReturn(View):
 		return voucher_list
 
 
-	def post_to_gsheet(self, tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, device, phone):
-		DIRNAME = os.path.dirname(__file__)
-		scope = ['https://spreadsheets.google.com/feeds','https://www.googleapis.com/auth/drive']
-		creds = ServiceAccountCredentials.from_json_keyfile_name(os.path.join(DIRNAME, 'client_secret.json'), scope)
-		client = gspread.authorize(creds)
-		now = datetime.datetime.now()
-		formatted_date = now.strftime("%Y-%m-%d")
-		sheet = client.open_by_key('1wPEdCJgHd4-o5mV3rcOkoF47AzXEVRYrGy44yvEjK78').sheet1
-		month = sheet.cell(2, 8, value_render_option='FORMULA').value
-		for voucher in voucher_list:
-			row = [tx, membership, voucher, customer_email, formatted_date, phone, formatted_date, discount_percent, discount_code, amt]
-			sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
-
 	def convert_amount_to_usd(self, amount):
-		usd_amount = 0
-		if amount == '1995000':
-			usd_amount = 85.81
-		elif amount == '795000':
-			usd_amount = 34.3
-		return usd_amount
+		usd_amount = int(amount) / 23250
+		return round(usd_amount, 2)
 
 	def post(self, request):
 		try:
@@ -3729,12 +3680,13 @@ class MomoReturn(View):
 		session = base64.b64decode(requestId).decode('utf-8')
 
 		try:
-			voucher_created = self.check_voucher_created(transId)
+			voucher_created = self.check_voucher_created(orderId)
 		except Exception as e:
 			print("Voucher created failed: ", e)
 			print("Current Transaction ID", tx)
 
 		if(errorCode == '0'):
+			vnd_amount = amount
 			amount = self.convert_amount_to_usd(amount)
 			fields = session.split('__')
 			quantity = 1
@@ -3769,17 +3721,17 @@ class MomoReturn(View):
 			}
 
 			if voucher_created == False:
-				# session_token = self.get_session_token()
-				# voucher_list = self.get_voucher(session_token, voucher_json)
-				voucher_list = ['TESTVOUCHER']
-				self.post_to_gsheet(transId, discount_percent, voucher_list, customer_email, str(discount_code),
-									str(membership), amount, device, phone)
-				self.post_to_dynamodb(transId, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
+				session_token = self.get_session_token()
+				voucher_list = self.get_voucher(session_token, voucher_json)
+				post_to_gsheet(orderId, discount_percent, voucher_list, customer_email, str(discount_code),
+							   str(membership), amount, device, phone, 'MOMO')
+				self.post_to_dynamodb(orderId, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
 				send_email(name, customer_email, voucher_list, discount_code, country)
 				send_to_fpt(name, customer_email, voucher_list, phone, str(membership), 'MOMO')
+				convert_lead_to_deal(orderId, 'MoMo', vnd_amount, name)
 				return render(request, page_template, {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
 			else:
-				voucher_list = self.get_voucher_list(transId)
+				voucher_list = self.get_voucher_list(orderId)
 				return render(request, page_template, {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
 		else:
 			return render(request, page_template, {"error_message": "Your payment did not go through. Please try again"})
@@ -3840,12 +3792,13 @@ class MomoReturn(View):
 		session = base64.b64decode(requestId).decode('utf-8')
 
 		try:
-			voucher_created = self.check_voucher_created(transId)
+			voucher_created = self.check_voucher_created(orderId)
 		except Exception as e:
 			print("Voucher created failed: ", e)
 			print("Current Transaction ID", tx)
 
 		if(errorCode == '0'):
+			vnd_amount = amount
 			amount = self.convert_amount_to_usd(amount)
 			fields = session.split('__')
 			quantity = 1
@@ -3880,17 +3833,17 @@ class MomoReturn(View):
 			}
 
 			if voucher_created == False:
-				# session_token = self.get_session_token()
-				# voucher_list = self.get_voucher(session_token, voucher_json)
-				voucher_list = ['TESTVOUCHER']
-				self.post_to_gsheet(transId, discount_percent, voucher_list, customer_email, str(discount_code),
-									str(membership), amount, device, phone)
-				self.post_to_dynamodb(transId, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
+				session_token = self.get_session_token()
+				voucher_list = self.get_voucher(session_token, voucher_json)
+				post_to_gsheet(orderId, discount_percent, voucher_list, customer_email, str(discount_code),
+							   str(membership), amount, device, phone, 'MOMO')
+				self.post_to_dynamodb(orderId, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
 				send_email(name, customer_email, voucher_list, discount_code, country)
 				send_to_fpt(name, customer_email, voucher_list, phone, str(membership), 'MOMO')
+				convert_lead_to_deal(orderId, 'MoMo', vnd_amount, name)
 				return render(request, page_template, {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
 			else:
-				voucher_list = self.get_voucher_list(transId)
+				voucher_list = self.get_voucher_list(orderId)
 				return render(request, page_template, {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
 		else:
 			return render(request, page_template, {"error_message": "Your payment did not go through. Please try again"})
