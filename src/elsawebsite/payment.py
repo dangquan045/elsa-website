@@ -1,11 +1,17 @@
+import os
 import requests
 import json
 import logging
+import gspread
+import datetime
+
+from oauth2client.service_account import ServiceAccountCredentials
 
 from django.template.loader import get_template
 from django.conf import settings
 from django.core.mail import EmailMultiAlternatives
 from django.core.mail import send_mail
+from .utilities_views import get_token
 
 
 def send_email(name, to_email, voucher_list, discount_code, country):
@@ -52,3 +58,66 @@ def send_to_fpt(name, email, voucher_list, phone, membership, payment_method):
                     "delivery_status_code": 0, "product_code": membership, "voucher_code": voucher}
             headers = {"Authorization": 'Bearer %s' % token}
             response = requests.post(FPT_API_URL, headers=headers, json=body)
+
+
+def post_to_gsheet(tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, device,
+                   phone, method):
+    now = datetime.datetime.now()
+    formatted_date = now.strftime("%Y-%m-%d")
+    month = now.strftime("%m")
+    DIRNAME = os.path.dirname(__file__)
+    scope = ['https://spreadsheets.google.com/feeds', 'https://www.googleapis.com/auth/drive']
+    creds = ServiceAccountCredentials.from_json_keyfile_name(os.path.join(DIRNAME, 'client_secret.json'), scope)
+    client = gspread.authorize(creds)
+    try:
+        post_to_rev_tracking(client, membership, voucher_list, customer_email, formatted_date, discount_code, amt,
+                             discount_percent, month, method, phone)
+    except Exception as e:
+        print("Post to g sheet Error: ", e)
+        print(
+        "post_to_rev_tracking failed: ", [membership, voucher_list, customer_email, formatted_date, discount_code])
+        logging.debug("post_to_rev_tracking failed: ",
+                      [membership, voucher_list, customer_email, formatted_date, discount_code])
+
+    sheet = client.open_by_key('1wPEdCJgHd4-o5mV3rcOkoF47AzXEVRYrGy44yvEjK78').sheet1
+    for voucher in voucher_list:
+        row = [tx, membership, voucher, customer_email, formatted_date, str(phone), month, (discount_percent*.01), discount_code,
+               amt, amt, method]
+        sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+
+
+def post_to_rev_tracking(client, membership, voucher_list, customer_email, formatted_date, discount_code, amt,
+                         discount_percent, month, method, phone):
+    list_of_discount_codes = ['APPEN01', 'APPVI01', 'APPJA01', 'EMAVI01', 'EMAEN01', 'TELVI01', 'EMAENHO', 'EMAENEM',
+                              'EMAVIHO', 'EMAVIEM', 'EMAEND7', 'EMAVID7', 'EMAVIWE', 'EMAENWE']
+
+    rev_tracking_sheet = client.open_by_key('1j0hSvPRHqLvdb76iyFigcCEMQGHyS_tK4GsCRoAN0Gw').get_worksheet(1)
+
+    for voucher in voucher_list:
+        row = [membership, voucher, customer_email, formatted_date, phone, month, discount_percent, discount_code, amt,
+               amt, '', method]
+        rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+
+
+def convert_lead_to_deal(record_id, payment_method, amount, deal_name):
+    token = get_token()
+    url = "https://www.zohoapis.com/crm/v2/Leads/" + record_id + "/actions/convert"
+    now = datetime.datetime.now()
+    closing_date = now.strftime("%Y-%m-%d")
+    data = {
+        "data": [
+            {
+                "overwrite": True,
+                "notify_lead_owner": True,
+                "notify_new_entity_owner": True,
+                "Deals": {
+                    "Payment_method": payment_method,
+                    "Deal_Name": deal_name,
+                    "Closing_Date": closing_date,
+                    "Amount": int(amount)
+                }
+            }
+        ]
+    }
+    response = requests.post(url, json=data, headers=headers)
+    return True

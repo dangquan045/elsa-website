@@ -16,7 +16,7 @@ from datetime import datetime as dt
 from dateutil.relativedelta import relativedelta
 from django.views import View
 from django.shortcuts import (redirect, render)
-from django.http import HttpResponse
+from django.http import (HttpResponse, HttpResponseRedirect)
 from django.core import serializers
 from django.utils import timezone
 from django.conf import settings
@@ -567,6 +567,8 @@ class Payment(View):
 			return redirect('vn')
 
 	def post(self, request):
+
+
 		try:
 			OAUTH_TOKEN = get_token()
 		except Exception as e:
@@ -589,6 +591,13 @@ class Payment(View):
 			utm_campaign = request.POST.get('campaign')
 		except Exception as e:
 			logging.exception(e)
+
+		check = Leads.objects.filter(phone=phone).last()
+		if check:
+			now = timezone.now()
+			time_check = now - check.created
+			if time_check.days <= 14:
+				return HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'))
 
 		# save lead to database
 		try:
