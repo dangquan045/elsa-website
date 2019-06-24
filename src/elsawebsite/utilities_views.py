@@ -16,7 +16,7 @@ from datetime import datetime as dt
 from dateutil.relativedelta import relativedelta
 from django.views import View
 from django.shortcuts import (redirect, render)
-from django.http import HttpResponse
+from django.http import (HttpResponse, HttpResponseRedirect)
 from django.core import serializers
 from django.utils import timezone
 from django.conf import settings
@@ -567,6 +567,8 @@ class Payment(View):
 			return redirect('vn')
 
 	def post(self, request):
+
+
 		try:
 			OAUTH_TOKEN = get_token()
 		except Exception as e:
@@ -589,6 +591,13 @@ class Payment(View):
 			utm_campaign = request.POST.get('campaign')
 		except Exception as e:
 			logging.exception(e)
+
+		check = Leads.objects.filter(phone=phone).last()
+		if check:
+			now = timezone.now()
+			time_check = now - check.created
+			if time_check.days <= 14:
+				return HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'))
 
 		# save lead to database
 		try:
@@ -901,6 +910,7 @@ class AjaxFilters(View):
 		def get(self, request):
 			phone = request.GET.get('phone', '')
 			facebook_adset = request.GET.get('facebook_adset', '')
+			lead_source = request.GET.get('lead_source', '')
 			start_date = request.GET.get('start_date')
 			end_date = request.GET.get('end_date')
 			time_zone = request.GET.get('time_zone', 'Asia/Ho_Chi_Minh')
@@ -921,10 +931,26 @@ class AjaxFilters(View):
 
 			leads = Leads.objects.filter(phone__contains=phone,
 										 facebook_adset__contains=facebook_adset,
+										 utm_source__contains=lead_source,
 										 created__range=(created, end_date)).order_by('-created').all()
-
 			if type == 'json':
-				return HttpResponse(serializers.serialize('json', leads), content_type='application/json')
+				dataLists = []
+				for lead in leads:
+					row = {}
+					row[0] = lead.membership
+					row[1] = lead.name
+					row[2] = lead.phone
+					row[3] = lead.email
+					row[4] = lead.lead_source
+					row[5] = lead.address
+					row[6] = lead.CRMID
+					row[7] = lead.utm_source
+					row[8] = lead.utm_campaign
+					row[9] = lead.facebook_adset
+					row[10] = lead.created.strftime("%d/%m/%Y %H:%M %p")
+					dataLists.append(row)
+
+				return HttpResponse(json.dumps({'data' : dataLists}), content_type='application/json')
 			else:
 				return _export_csv(leads)
 

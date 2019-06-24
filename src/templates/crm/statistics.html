@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css">
     <link rel='stylesheet prefetch'
           href='//cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.17.47/css/bootstrap-datetimepicker.css'>
+<link rel="stylesheet" type="text/css" href="//cdn.datatables.net/v/bs/dt-1.10.18/datatables.min.css"/>
 
 </head>
 <body>
@@ -53,7 +54,11 @@
                     <option value="US/Eastern">US</option>
                 </select>
             </div>
-            <div class="col-sm-9">
+            <div class="col-sm-3">
+                <label for="lead_source">Lead source</label>
+                <input type="text" name="lead_source" class="form-control" id="lead_source" placeholder="Lead source">
+            </div>
+            <div class="col-sm-6">
                 <input type="hidden" name="type_filter" id="type-filter" value="json">
                 <button onclick="statistics.resetForm()" type="button" class="btn btn-danger pull-right">Reset</button>
 
@@ -67,39 +72,46 @@
             </div>
         </div>
     </form>
+
     <hr>
 </div>
 <div class="container">
-    <table class="table table-bordered">
+    <table id="statistics-table" class="table table-striped table-bordered" style="width:100%">
         <thead>
-        <tr>
-            <th>Membership</th>
-            <th>Name</th>
-            <th>Phone</th>
-            <th>Email</th>
-            <th>Lead source</th>
-            <th>Address</th>
-            <th>CRM ID</th>
-            <th>Source</th>
-            <th>Campaign</th>
-            <th>Facebook adset</th>
-            <th>Created</th>
-        </tr>
+            <tr>
+                <th>Membership</th>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Lead source</th>
+                <th>Address</th>
+                <th>CRM ID</th>
+                <th>Source</th>
+                <th>Campaign</th>
+                <th>Facebook adset</th>
+                <th>Created</th>
+            </tr>
         </thead>
         <tbody id="table-filters">
 
 
         </tbody>
     </table>
+
+
+
     <div class="loader" style="display: none"></div>
 </div>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.0/jquery.min.js"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/js/bootstrap.min.js"></script>
+
+<script type="text/javascript" src="https://cdn.datatables.net/v/bs/dt-1.10.18/datatables.min.js"></script>
+
     <script src='//cdnjs.cloudflare.com/ajax/libs/moment.js/2.24.0/moment.min.js'></script>
     <script src='//cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.17.47/js/bootstrap-datetimepicker.min.js'></script>
 <script src="{% static "assets/v2/scripts/ejs.min.js" %}?t=1539184848"></script>
 <script src="{% static "assets/v2/scripts/popup.js" %}?t=1539184848"></script>
-<script src="{% static "assets/crm/js/statistics.js" %}?t=1539184850"></script>
+<script src="{% static "assets/crm/js/statistics.js" %}?t=0.0.3"></script>
 
 <style>
     .loader {
