@@ -61,7 +61,7 @@ class FPTGetCode(View):
 		return False
 
 	def check_phone(self, phone_param):
-		if len(phone_param) == 10:
+		if len(phone_param) == 11:
 			return True
 		return False
 
