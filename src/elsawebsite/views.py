@@ -2200,6 +2200,8 @@ class Payoo(View):
 				return math.floor((1 - (amt / 75))*100)
 			elif(amt == 29.99):
 				return 28
+			elif(amt == 34.19):
+				return 20
 			return math.floor((1 - (amt / 30))*100)
 		elif(membership == 'one_month_credit'):
 			return math.floor((1 - (amt / 4))*100)
@@ -2432,8 +2434,8 @@ class Payoo(View):
 			print("Current Transaction ID", tx)
 
 		if(transaction_status == '1'):
-			totalAmount = self.convert_amount_to_usd(totalAmount)
 			vnd_amount = totalAmount
+			totalAmount = self.convert_amount_to_usd(totalAmount)
 
 			fields = session.split('__')
 			quantity = 1
@@ -2520,6 +2522,8 @@ class PayooNotify(View):
 				return math.floor((1 - (amt / 75))*100)
 			elif(amt == 29.99):
 				return 28
+			elif(amt == 34.19):
+				return 20
 			return math.floor((1 - (amt / 30))*100)
 		elif(membership == 'one_month_credit'):
 			return math.floor((1 - (amt / 4))*100)
@@ -3549,6 +3553,8 @@ class MomoReturn(View):
 				return math.floor((1 - (amt / 75))*100)
 			elif(amt == 29.99):
 				return 28
+			elif(amt == 34.19):
+				return 20
 			return math.floor((1 - (amt / 30))*100)
 		elif(membership == 'one_month_credit'):
 			return math.floor((1 - (amt / 4))*100)
@@ -3853,6 +3859,7 @@ class MomoReturn(View):
 				return render(request, page_template, {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
 			else:
 				voucher_list = self.get_voucher_list(orderId)
+				send_email(name, customer_email, voucher_list, discount_code, country)
 				return render(request, page_template, {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
 		else:
 			return render(request, page_template, {"error_message": "Your payment did not go through. Please try again"})

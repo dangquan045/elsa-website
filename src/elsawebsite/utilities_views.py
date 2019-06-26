@@ -885,6 +885,18 @@ class Statistics(View):
 			else:
 				return render(request, 'crm/login.html')
 
+class ChechLead(View):
+		def get(self, request):
+			return render(request, 'crm/login.html')
+
+		def post(self, request):
+			email = request.POST.get('email', '')
+			password = request.POST.get('password', '')
+			if email == settings.TELESALE_LOGIN_EMAIL and password == settings.TELESALE_LOGIN_PASSWORD:
+				return render(request, 'crm/check-lead.html')
+			else:
+				return render(request, 'crm/login.html')
+
 
 def _export_csv(leads):
 	output = []
@@ -953,6 +965,16 @@ class AjaxFilters(View):
 				return HttpResponse(json.dumps({'data' : dataLists}), content_type='application/json')
 			else:
 				return _export_csv(leads)
+
+class AjaxCheckLead(View):
+
+		def get(self, request):
+			phone = request.GET.get('phone', '')
+			lead = Leads.objects.filter(phone=phone).last()
+			issetsLead = False
+			if lead:
+				issetsLead = True
+			return HttpResponse(json.dumps({'status': issetsLead}), content_type='application/json')
 
 
 class CheckPayment(View):

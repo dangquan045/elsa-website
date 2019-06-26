@@ -27,7 +27,7 @@ def send_email(name, to_email, voucher_list, discount_code, country):
 
     d = {'name': name, 'voucher_list': voucher_list, 'discount_code': discount_code, 'customer_email': to_email}
     subject, from_email = 'Welcome to ELSA Pro', settings.EMAIL_HOST_USER
-    to_list = ['hung@elsanow.io', to_email]
+    to_list = ['cs@elsanow.io', to_email]
     try:
         text_content = plaintext.render(d)
         html_content = htmly.render(d)
@@ -94,7 +94,7 @@ def post_to_rev_tracking(client, membership, voucher_list, customer_email, forma
     rev_tracking_sheet = client.open_by_key('1j0hSvPRHqLvdb76iyFigcCEMQGHyS_tK4GsCRoAN0Gw').get_worksheet(1)
 
     for voucher in voucher_list:
-        row = [membership, voucher, customer_email, formatted_date, phone, month, discount_percent, discount_code, amt,
+        row = [membership, voucher, customer_email, formatted_date, phone, month, (discount_percent*.01), discount_code, amt,
                amt, '', method]
         rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
@@ -104,6 +104,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name):
     url = "https://www.zohoapis.com/crm/v2/Leads/" + record_id + "/actions/convert"
     now = datetime.datetime.now()
     closing_date = now.strftime("%Y-%m-%d")
+    headers = {"Authorization": "Zoho-oauthtoken " + token}
     data = {
         "data": [
             {
@@ -114,6 +115,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name):
                     "Payment_method": payment_method,
                     "Deal_Name": deal_name,
                     "Closing_Date": closing_date,
+                    "Stage": 'Closed Won',
                     "Amount": int(amount)
                 }
             }
