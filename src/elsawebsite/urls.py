@@ -136,6 +136,7 @@ urlpatterns = [
 	url(r"^khuyenhoc$", views.KhuyenHoc.as_view(), name="KhuyenHoc"),
 	url(r"^kinyuunikki$", views.Kinyuunikki.as_view(), name="kinyuunikki"),
 	url(r"^kevinkien$", views.KevinKien.as_view(), name="kevinkien"),
+	url(r"^lekhamart$", views.LeKha.as_view(), name="lekhamart"),
 	url(r"^learnwithtom$", views.LearnWithTom.as_view(), name="learnwithtom"),
 	url(r"^makeeasieryourlearning$", views.MakeEasierYourLearning.as_view(), name="makeeasieryourlearning"),
 	url(r"^mailam$", views.MaiLam.as_view(), name="mailam"),

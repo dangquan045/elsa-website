@@ -816,6 +816,14 @@ class KhuyenHoc(View):
 		"paypal_ID": "LFHPN2CHBDJT4", #buy now
 		})
 
+class LeKha(View):
+	def get(self ,request):
+		return render(request, 'pages/misslan_template.html', {
+		"name": "LEKHAMART",
+		"discount_code": "LEKHAMART",
+		"paypal_ID": "MMX6LFTV9S9FU", #buy now
+		})
+
 class MoonESL(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
@@ -2005,6 +2013,14 @@ class PayPal(View):
 
 		elif discount_code == 'INFHOCLVN': #Dreamplex
 			sheet = client.open_by_key('1RDO13mQGmk6w7HdMFqozNnJ-lgp6eE5OSROVjXXaY3I').sheet1
+			now = datetime.datetime.now()
+			month = now.strftime("%m")
+			# row = [membership, code, formatted_date, price, discount, month]
+			row = [membership, voucher, formatted_date, amt, discount_percent, month, "PayPal"]
+			sheet.insert_row(row, index=2)
+
+		elif discount_code == 'INFLEKHVN': #Dreamplex
+			sheet = client.open_by_key('1Y9kIC4_7X9Kiiqou3HKBB7Ki7A23KQp6SBw88zA4WUk').sheet1
 			now = datetime.datetime.now()
 			month = now.strftime("%m")
 			# row = [membership, code, formatted_date, price, discount, month]
