@@ -130,7 +130,7 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "elsawebsite.wsgi.application"
 
-# DEFAULT_SQLITE_PATH = os.path.join(BASE_DIR, "db.sqlite3")
+DEFAULT_SQLITE_PATH = os.path.join(BASE_DIR, "db.sqlite3")
 
 # DATABASES = {
 # 	'default': {
