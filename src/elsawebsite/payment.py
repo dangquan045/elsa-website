@@ -99,12 +99,13 @@ def post_to_rev_tracking(client, membership, voucher_list, customer_email, forma
         rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
 
-def convert_lead_to_deal(record_id, payment_method, amount, deal_name):
+def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_list):
     token = get_token()
     url = "https://www.zohoapis.com/crm/v2/Leads/" + record_id + "/actions/convert"
     now = datetime.datetime.now()
     closing_date = now.strftime("%Y-%m-%d")
     headers = {"Authorization": "Zoho-oauthtoken " + token}
+    code = ', '.join(voucher_list)
     data = {
         "data": [
             {
@@ -116,7 +117,8 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name):
                     "Deal_Name": deal_name,
                     "Closing_Date": closing_date,
                     "Stage": 'Closed Won',
-                    "Amount": int(amount)
+                    "Amount": int(amount),
+                    "Code": str(code)
                 }
             }
         ]

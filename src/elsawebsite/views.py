@@ -2182,45 +2182,9 @@ class Payoo(View):
 
 	def get_discount_percent(self, membership, amt):
 		if(membership == 'lifetime_membership'):
-			if(amt == 90.26):
-				full_price = 452
-			elif(amt == 98.99):
-				full_price = 494.99
-			elif(amt == 85.81):
-				return 79
-			else:
-				full_price = 400
-			return math.ceil((1 - (amt / full_price))*100)
-		elif(membership == 'three_months_credit'):
-			if (amt == 11.49):
-				return 10
-			elif (amt == 9.99):
-				return 20
-			else:
-				return 0
-		elif(membership == 'six_months_credit'):
-			if (amt == 18.99):
-				return 10
-			elif (amt == 16.99):
-				return 20
-			else:
-				return 0
+			return 78.47
 		elif(membership == 'one_year_credit'):
-			if(amt == 34.35):
-				return math.floor((1 - (amt / 43))*100)
-			elif(amt == 43):
-				return math.floor((1 - (amt / 54))*100)
-			elif(amt == 52.99):
-				return math.floor((1 - (amt / 65))*100)
-			elif(amt == 59.99):
-				return math.floor((1 - (amt / 75))*100)
-			elif(amt == 29.99):
-				return 28
-			elif(amt == 34.19):
-				return 20
-			return math.floor((1 - (amt / 30))*100)
-		elif(membership == 'one_month_credit'):
-			return math.floor((1 - (amt / 4))*100)
+			return 22.65
 
 	def check_voucher_created(self, tx):
 		table = self.get_dynamodb_table()
@@ -2349,7 +2313,7 @@ class Payoo(View):
 			print("Voucher created failed: ", e)
 			print("Current Transaction ID", tx)
 
-		if(transaction_status == '1'):
+		if transaction_status == '1':
 			vnd_amount = totalAmount
 			totalAmount = self.convert_amount_to_usd(totalAmount)
 			fields = session.split('__')
@@ -2394,7 +2358,7 @@ class Payoo(View):
 				self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
 				send_email(customer_email, customer_email, voucher_list, discount_code, customer_country)
 				send_to_fpt(name, customer_email, voucher_list, phone, str(membership), 'PAYOO')
-				convert_lead_to_deal(tx, 'Payoo', vnd_amount, name)
+				convert_lead_to_deal(tx, 'Payoo', vnd_amount, name, voucher_list)
 				return render(request, page_template, {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
 			else:
 				voucher_list = self.get_voucher_list(tx)
@@ -2492,7 +2456,7 @@ class Payoo(View):
 				self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
 				send_email(customer_email, customer_email, voucher_list, discount_code, customer_country)
 				send_to_fpt(name, customer_email, voucher_list, phone, str(membership), 'PAYOO')
-				convert_lead_to_deal(tx, 'Payoo', vnd_amount, name)
+				convert_lead_to_deal(tx, 'Payoo', vnd_amount, name, voucher_list)
 				return render(request, page_template, {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
 			else:
 				voucher_list = self.get_voucher_list(tx)
@@ -2503,46 +2467,10 @@ class Payoo(View):
 class PayooNotify(View):
 
 	def get_discount_percent(self, membership, amt):
-		if(membership == 'lifetime_membership'):
-			if(amt == 90.26):
-				full_price = 452
-			elif(amt == 98.99):
-				full_price = 494.99
-			elif(amt == 85.81):
-				return 79
-			else:
-				full_price = 400
-			return math.ceil((1 - (amt / full_price))*100)
-		elif(membership == 'three_months_credit'):
-			if (amt == 11.49):
-				return 10
-			elif (amt == 9.99):
-				return 20
-			else:
-				return 0
-		elif(membership == 'six_months_credit'):
-			if (amt == 18.99):
-				return 10
-			elif (amt == 16.99):
-				return 20
-			else:
-				return 0
-		elif(membership == 'one_year_credit'):
-			if(amt == 34.35):
-				return math.floor((1 - (amt / 43))*100)
-			elif(amt == 43):
-				return math.floor((1 - (amt / 54))*100)
-			elif(amt == 52.99):
-				return math.floor((1 - (amt / 65))*100)
-			elif(amt == 59.99):
-				return math.floor((1 - (amt / 75))*100)
-			elif(amt == 29.99):
-				return 28
-			elif(amt == 34.19):
-				return 20
-			return math.floor((1 - (amt / 30))*100)
-		elif(membership == 'one_month_credit'):
-			return math.floor((1 - (amt / 4))*100)
+		if (membership == 'lifetime_membership'):
+			return 78.47
+		elif (membership == 'one_year_credit'):
+			return 22.65
 
 	def check_voucher_created(self, tx):
 		table = self.get_dynamodb_table()
@@ -2751,7 +2679,7 @@ class PayooNotify(View):
 				self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
 				send_email(customer_name, customer_email, voucher_list, discount_code, customer_country)
 				send_to_fpt(customer_name, customer_email, voucher_list, phone, str(membership), 'PAYOO')
-				convert_lead_to_deal(tx, 'Payoo', vnd_amount, customer_name)
+				convert_lead_to_deal(tx, 'Payoo', vnd_amount, customer_name, voucher_list)
 
 			return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
 		else:
@@ -2849,7 +2777,7 @@ class PayooNotify(View):
 				self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
 				self.send_email(customer_email, customer_email, voucher_list, discount_code, customer_country)
 				send_to_fpt(name, customer_email, voucher_list, phone, str(membership), 'PAYOO')
-				convert_lead_to_deal(tx, 'Payoo', vnd_amount, name)
+				convert_lead_to_deal(tx, 'Payoo', vnd_amount, name, voucher_list)
 				return render(request, page_template, {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
 			else:
 				voucher_list = self.get_voucher_list(tx)
@@ -3476,14 +3404,14 @@ class MomoUrl(View):
 
 	@classmethod
 	def get_momo_pay_url(self, membership, email, phone, lead_source, record_id, name):
-		amount = '1995000'
-		order_description = 'Khóa học nói tiếng anh elsa không giới hạn'
+		amount = '1965000'
+		order_description = 'Khóa học nói tiếng Anh ELSA Speak Không giới hạn'
 		if membership == 'one_year_credit':
-			order_description = 'Khóa học nói tiếng anh elsa 1 năm'
-			amount = '795000'
+			order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 năm'
+			amount = '765000'
 		if membership == 'six_months_credit':
-			order_description = 'Khóa học nói tiếng anh elsa 6 tháng'
-			amount = '489000'
+			order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
+			amount = '459000'
 		partnerCode = settings.MOMO_PARTNER_CODE
 		accessKey = settings.MOMO_ACCESS_KEY
 		serectkey = settings.MOMO_SECRET_KEY
@@ -3534,46 +3462,10 @@ class MomoUrl(View):
 class MomoReturn(View):
 
 	def get_discount_percent(self, membership, amt):
-		if(membership == 'lifetime_membership'):
-			if(amt == 90.26):
-				full_price = 452
-			elif(amt == 98.99):
-				full_price = 494.99
-			elif(amt == 85.81):
-				return 79
-			else:
-				full_price = 400
-			return math.ceil((1 - (amt / full_price))*100)
-		elif(membership == 'three_months_credit'):
-			if (amt == 11.49):
-				return 10
-			elif (amt == 9.99):
-				return 20
-			else:
-				return 0
-		elif(membership == 'six_months_credit'):
-			if (amt == 18.99):
-				return 10
-			elif (amt == 16.99):
-				return 20
-			else:
-				return 0
-		elif(membership == 'one_year_credit'):
-			if(amt == 34.35):
-				return math.floor((1 - (amt / 43))*100)
-			elif(amt == 43):
-				return math.floor((1 - (amt / 54))*100)
-			elif(amt == 52.99):
-				return math.floor((1 - (amt / 65))*100)
-			elif(amt == 59.99):
-				return math.floor((1 - (amt / 75))*100)
-			elif(amt == 29.99):
-				return 28
-			elif(amt == 34.19):
-				return 20
-			return math.floor((1 - (amt / 30))*100)
-		elif(membership == 'one_month_credit'):
-			return math.floor((1 - (amt / 4))*100)
+		if (membership == 'lifetime_membership'):
+			return 78.47
+		elif (membership == 'one_year_credit'):
+			return 22.65
 
 	def check_voucher_created(self, tx):
 		table = self.get_dynamodb_table()
@@ -3759,7 +3651,7 @@ class MomoReturn(View):
 				self.post_to_dynamodb(orderId, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
 				send_email(name, customer_email, voucher_list, discount_code, country)
 				send_to_fpt(name, customer_email, voucher_list, phone, str(membership), 'MOMO')
-				convert_lead_to_deal(orderId, 'MoMo', vnd_amount, name)
+				convert_lead_to_deal(orderId, 'MoMo', vnd_amount, name, voucher_list)
 				return render(request, page_template, {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
 			else:
 				voucher_list = self.get_voucher_list(orderId)
@@ -3816,19 +3708,17 @@ class MomoReturn(View):
 					   + "&errorCode=" + errorCode + "&payType=" + payType + "&extraData=" + extraData
 		h = hmac.new(serectkey.encode(), rawSignature.encode(), hashlib.sha256)
 		check_signature = h.hexdigest()
-
 		if signature != check_signature:
-			return render(request, page_template, {"error_message": "Your payment did not go through. Please try again"})
+			return render(request, 'pages/paypal-vn.html', {"error_message": "Your payment did not go through. Please try again"})
 
 		session = base64.b64decode(requestId).decode('utf-8')
-
 		try:
 			voucher_created = self.check_voucher_created(orderId)
 		except Exception as e:
 			print("Voucher created failed: ", e)
 			print("Current Transaction ID", tx)
 
-		if(errorCode == '0'):
+		if errorCode == '0':
 			vnd_amount = amount
 			amount = self.convert_amount_to_usd(amount)
 			fields = session.split('__')
@@ -3871,11 +3761,11 @@ class MomoReturn(View):
 				self.post_to_dynamodb(orderId, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
 				send_email(name, customer_email, voucher_list, discount_code, country)
 				send_to_fpt(name, customer_email, voucher_list, phone, str(membership), 'MOMO')
-				convert_lead_to_deal(orderId, 'MoMo', vnd_amount, name)
+				convert_lead_to_deal(orderId, 'MoMo', vnd_amount, name, voucher_list)
 				return render(request, page_template, {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
 			else:
 				voucher_list = self.get_voucher_list(orderId)
 				send_email(name, customer_email, voucher_list, discount_code, country)
 				return render(request, page_template, {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
 		else:
-			return render(request, page_template, {"error_message": "Your payment did not go through. Please try again"})
+			return render(request, 'pages/paypal-vn.html', {"error_message": "Your payment did not go through. Please try again"})

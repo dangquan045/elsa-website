@@ -113,3 +113,15 @@ function isPhoneValid(phone) {
     }
     return flag;
 }
+
+
+function selectMembership(package) {
+    var membership = 'lifetime_membership';
+    if(package === 'one_year'){
+        membership = 'one_year_credit';
+    }
+     $('#membership').val(membership);
+    $('html,body').animate({
+        scrollTop: $("#register-form").offset().top + 300
+    }, 'slow');
+}

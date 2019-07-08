@@ -30,6 +30,7 @@
 	<link href="{% static "assets/vn/css/owl.carousel.min.css" %}" rel="stylesheet">
 	<link href="{% static "assets/vn/css/owl.theme.default.min.css" %}" rel="stylesheet">
 	<link href="{% static "assets/vn/css/style.css" %}?v=0.0.3" rel="stylesheet">
+	<link href="{% static "assets/vn/css/payment-form.css" %}?v=0.0.4" rel="stylesheet">
 	<link href="{% static "assets/vn/css/banner.css" %}" rel="stylesheet">
 
 	<!-- Global site tag (gtag.js) - Google Analytics -->
@@ -869,26 +870,132 @@
 		</div>
 	</section>
 	<footer id="dangki">
-		<div class="container">
-			<div class="row">
+		<div class="container" >
+			<div class="row justify-content-center">
 				<div class="form-holder col-md-10 col-md-offset-1 col-xs-12">
 						<form id="payment-form" action="/payment-test" method="POST">
 						<div class="row" style="margin-bottom: 10px;">
 							<div class="col-md-12 col-xs-12 pull-right text-center">
 								<center>
+
 									<h2><strong>Đăng ký tài khoản học ngay <br/> để nhận tiết kiệm 79%</strong></h2>
 									<p><strong>NHANH TAY LÊN! THỜI GIAN CHỈ CÒN:</strong></p>
 								</center>
 																<div id="countdown"></div>
 							</div>
 						</div>
-
-						<div class="row">
+						<!-- EDIT FROM HERE -->
+						<div class="row" >
 							<div class="col-md-12 col-xs-12 formbox">
-								<div class="col-md-4 col-xs-12">
+								<div class="col-md-12 col-xs-12">
+									<!-- mobile -->
+									<div class="row mobile">
+										<div class="col-md-12 col-sm-12 col-xs-12" >
+											<img src="{% static "assets/img/discount-campaigns/79-mobile.png" %}" />
+										</div>
+									</div>
+									<!-- lifetime -->
+									<div class="row mobile mobile-info">
+										<div class="col-md-8 col-sm-8 col-xs-9"  style="margin-left: -10px; margin-top: -30px; margin-bottom: 10px;">
+											<div class="top">
+												<p style="padding-top: 10px; color: #F69A2F; font-weight: bold; line-height: 30px;">
+													Gói phổ biến nhất
+												</p>
+												<p style="margin-top: -10px;line-height: 30px; font-size: 20px;">
+													Học phí gói Không giới hạn
+												</p>
+												<strong style="color: #D40C17; font-size: 18px;">1,995,000 Đ</strong>
+												<del>9,125,000</del><br />
+											</div>
+										</div>
+										<div class="col-md-4 col-sm-4 col-xs-3" style="height:100%;" >
+											<button onclick="selectMembership('life_time')" type="button" class="mobile-button red" style="font-size: 20px;">
+											CHỌN MUA
+											</button>
+										</div>
+									</div>
+									<!-- one-year -->
+									<div class="row mobile" style="position: relative; top: 10px; z-index: 9999999;">
+										<div class="col-md-12 col-sm-12 col-xs-12" >
+											<img src="../static/assets/img/discount-campaigns/20-mobile.png" />
+										</div>
+									</div>
+									<div class="row mobile mobile-info" style="position: relative; top: 10px;">
+										<div class="col-md-8 col-sm-8 col-xs-9"  style="margin-left: -10px; margin-top: -10px; margin-bottom: 20px;">
+											<div class="bottom">
+												<p style="line-height: 30px; font-size: 20px;">
+													Học phí gói 1 năm
+												</p>
+												<strong style="font-size: 18px;">795,000 Đ</strong>
+												<del>989,000</del><br />
+											</div>
+										</div>
+										<div class="col-md-4 col-sm-4 col-xs-3">
+											<button onclick="selectMembership('one_year')" type="button" class="mobile-button green" style="font-size: 20px;">
+											CHỌN MUA
+											</button>
+										</div>
+									</div>
+									<!-- desktop -->
+									<div class="row desktop" style="position: relative; z-index: 9999;">
+										<div class="col-md-6 col-sm-6 col-xs-6" >
+											<img src="{% static "assets/img/discount-campaigns/79-desktop.png" %}" style="width:20%;"/>
+										</div>
+										<div class="col-md-6 col-sm-6 col-xs-6">
+											<img src="{% static "assets/img/discount-campaigns/20-desktop.png" %}" style="width:20%; float: right;"/>
+										</div>
+									</div>
 									<div class="row">
 										<input type="hidden" name="memberships" id="memberships" value="two">
-										<div class="col-md-12 col-sm-6 col-xs-12">
+										<div class="desktop">
+											<!-- lifetime -->
+											<div class="col-md-6 col-sm-6 col-xs-6" style="margin-top: -30px;" >
+												<div class="pricing-info left" >
+													<p style="font-size: 14px; padding-top: 20px; color: #F69A2F; font-weight: bold;">
+														Gói phổ biến nhất
+													</p>
+													<p style="font-size: 20px;">
+														Học phí gói Không giới hạn
+													</p>
+													<strong style="font-size: 40px;">1,995,000 Đ</strong><br />
+													<del>9,125,000</del> <br />
+													<button onclick="selectMembership('life_time')" type="button" class="select-package">
+													MUA GÓI KHÔNG GIỚI HẠN
+													</button>
+													<section id="checklist" style="margin-left: -20px; margin-top: 20px; padding-bottom: 17px;">
+														<ul style="text-align:left;">
+															<li style="list-style: none; background-image: url(../static/assets/img/logos/prime-done.png); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">Từ điển ELSA</span></li>
+															<li style="list-style: none; background-image: url(../static/assets/img/logos/prime-done.png); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">Nội dung bài học cập nhật liên tục</li>
+															<li style="list-style: none; background-image: url(../static/assets/img/logos/prime-done.png); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">1500+ bài học</li>
+															<li style="list-style: none; background-image: url(../static/assets/img/logos/prime-done.png); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">Lộ trình học cá nhân hoá theo trình độ</li>
+														</ul>
+													</section>
+												</div>
+											</div>
+											<!-- one year -->
+											<div class="col-md-6 col-sm-6 col-xs-6" style="margin-top: -30px;">
+												<div class="pricing-info right">
+													<p style="font-size: 20px; padding-top: 50px;">
+														Học phí gói 1 năm
+													</p>
+													<strong style="font-size: 40px;">795,000 Đ</strong><br />
+													<del>989,000</del><br />
+													<button type="button" onclick="selectMembership('one_year')" class="select-package" style="background: #126E29;">
+													MUA GÓI 1 NĂM
+													</button>
+													<section id="checklist" style="margin-left: -20px; margin-top: 20px; padding-bottom: 16px;">
+														<ul style="text-align:left;">
+															<li style="list-style: none; background-image: url(../static/assets/img/logos/prime-done.png); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">Từ điển ELSA</span></li>
+															<li style="list-style: none; background-image: url(../static/assets/img/logos/prime-done.png); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">Nội dung bài học cập nhật liên tục</li>
+															<li style="list-style: none; background-image: url(../static/assets/img/logos/prime-done.png); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">1500+ bài học</li>
+															<li style="list-style: none; background-image: url(../static/assets/img/logos/prime-done.png); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">Lộ trình học cá nhân hoá theo trình độ</li>
+														</ul>
+													</section>
+												</div>
+											</div>
+										</div>
+										<!-- LIFETIME -->
+										<!-- <div class="col-md-12 col-sm-6 col-xs-12">
 											<div class="col-md-2 col-xs-3 text-center">
 													<input type="radio" name="membership" value="lifetime_membership" checked id="lifetime_membership" style="box-shadow: none;border:0;">
 											</div>
@@ -916,8 +1023,9 @@
 											<div class="col-md-3 col-xs-3">
 												<img src="{% static "assets/vn/images/giam-79-new.png" %}" class="giam80" width="80px">
 											</div>
-										</div>
-										<div class="col-md-12 col-sm-6 col-xs-12">
+										</div> -->
+										<!-- ONE-YEAR	-->
+										<!-- <div class="col-md-12 col-sm-6 col-xs-12">
 											<div class="col-md-2  col-xs-3 text-center">
 												<input type="radio" name="membership" value="one_year_credit" id="one_year_credit" style="box-shadow: none;border:0;">
 											</div>
@@ -938,35 +1046,53 @@
 														</span>
 													</p>
 												</label>
-											</div>
+											</div> -->
 											<!-- <div class="col-md-3 col-xs-3">
 												<img src="{% static "assets/vn/images/giam20.png" %}" class="giam20">
 											</div> -->
-										</div>
 									</div>
 								</div>
-								<div class="col-md-8 col-xs-12">
-									<div class="row" style="margin-bottom: 20px;">
-										<div class="col-md-12 col-xs-12" >
-												<input type="text" placeholder="Tên *" class="form-control" id="name" name="name" required>
-										</div>
-									</div>
-									<div class="row" style="margin-bottom: 20px;">
-										<div class="col-md-12">
-												<input type="tel" placeholder="Số điện thoại *" minlength="8" maxlength="15" class="form-control" id="mobile" name="phone" required>
-											</div>
-									</div>
-									<div class="row" style="margin-bottom: 20px;">
-										<div class="col-md-12">
-												<input type="email" placeholder="Email *" class="form-control" id="email" name="email" required>
-											</div>
-									</div>
-                                    <div class="row" >
-										<div id="msg-err" class="col-md-12 ">
+							</div>
+								<!-- NAME/NUMBER/EMAIL FORM -->
+							<div class="row" id="register-form">
+								<div class="col-md-12 col-xs-12">
 
-											</div>
+									<div id="info-form">
+										<p style="margin-bottom: 30px;"><strong>NHẬP THÔNG TIN ĐỂ ĐĂNG KÝ</strong></p>
+										<input type="text" placeholder="Tên *" class="form-control" id="name" name="name" required><br />
+										<input type="tel" placeholder="Số điện thoại *" minlength="8" maxlength="15" class="form-control" id="mobile" name="phone"  required><br />
+										<input type="email" placeholder="Email *" class="form-control" id="email" name="email" required>
 									</div>
 								</div>
+							</div>
+
+
+								<!-- <div class="row" style="margin: 0 auto; border: red 2px solid;">
+									<div class="col-md-8 col-xs-10" style="border: red 2px solid;">
+										<div class="row" style="margin-bottom: 20px;">
+											<div class="col-md-12 col-xs-12 "style="margin: 0 auto; width: 20%;">
+													<input type="text" placeholder="Tên *" class="form-control" id="name" name="name" required>
+											</div>
+										</div>
+										<div class="row" style="margin-bottom: 20px;">
+											<div class="col-md-12">
+													<input type="tel" placeholder="Số điện thoại *" minlength="8" maxlength="15" class="form-control" id="mobile" name="phone" required>
+												</div>
+										</div>
+										<div class="row" style="margin-bottom: 20px;">
+											<div class="col-md-12">
+													<input type="email" placeholder="Email *" class="form-control" id="email" name="email" required>
+												</div>
+										</div>
+	                                    <div class="row" >
+											<div id="msg-err" class="col-md-12 ">
+
+												</div>
+										</div>
+									</div>
+
+								</div> -->
+                            	<input type="hidden" name="membership" value="lifetime_membership" id="membership">
 								<input type="hidden" name="facebook_adset" value="{{facebook_adset}}">
 								<input type="hidden" name="source" value="{{source}}">
 								<input type="hidden" name="campaign" value="{{campaign}}">
@@ -995,9 +1121,9 @@
 								<option selected value='LP_LIFETIME'>LP_LIFETIME</option>
 							</select>
 						</div> -->
-						<div class="row text-center">
+						<div class="row text-center buttonfinal">
 
-                            <button type="submit" class="btn buttonred " id="load1" data-loading-text="<i class='fa fa-circle-o-notch fa-spin'></i> Đang xử lý">
+                            <button type="submit" class="btn buttonred final btn-register" id="load1" data-loading-text="<i class='fa fa-circle-o-notch fa-spin'></i> Đang xử lý">
                                 ĐĂNG KÝ NGAY
                             </button>
 							<br/><br/><br/>
@@ -1147,7 +1273,7 @@
 	<script src="{% static "assets/vn/js/owl.carousel.min.js" %}"></script>
     <script src="{% static "assets/js/moment.min.js" %}" ></script>
 	<script src="{% static "assets/vn/js/jquery.countdown.min.js" %}"></script>
-    <script src="{% static "assets/vn/js/myscript.js" %}?v=0.0.3" async></script>
+    <script src="{% static "assets/vn/js/myscript.js" %}?v=0.0.5" async></script>
 
 		<script type="text/javascript">
 		 var today = moment();
