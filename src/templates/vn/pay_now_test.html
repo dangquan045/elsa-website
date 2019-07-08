@@ -993,14 +993,12 @@
     {% endif %}
     <input type="hidden" name="currency_code" value="USD">
 </form>
-<form id="frmPayByPayoo" name="frmPayByPayoo" action="https://www.payoo.vn/v2/paynow/" method="POST">
-    <input type="hidden" name="bc" value="">
-    <input type="hidden" name="pm" value="">
-    <input type="hidden" name="OrdersForPayoo"
-           value="<shops><shop><username>ELSA_VN</username><shop_id>3312</shop_id><session>bGlmZXRpbWVfbWVtYmVyc2hpcF9fMDk3NDMzODE0MF9fbXIuZHAuaHVuZ0BnbWFpbC5jb21fX0xQMQ==</session><shop_title>Elsaspeak.vn</shop_title><shop_domain>https://elsaspeak.com</shop_domain><shop_back_url>http%3A//elsaspeak.com/payoo</shop_back_url><order_no>3360854000021007113</order_no><order_cash_amount>1995000</order_cash_amount><order_ship_date>06/07/2019</order_ship_date><order_ship_days>1</order_ship_days><order_description>Kh%C3%B3a%20h%E1%BB%8Dc%20n%C3%B3i%20ti%E1%BA%BFng%20anh%20elsa%20kh%C3%B4ng%20gi%E1%BB%9Bi%20h%E1%BA%A1n</order_description><notify_url>https%3A//elsaspeak.com/notify_payoo</notify_url><validity_time>20190706061841</validity_time><customer><name>hung dang</name><phone>0974338140</phone><address></address><email>mr.dp.hung@gmail.com</email></customer></shop></shops>">
-    <input type="hidden" name="CheckSum"
-           value="184054404257226fbc0804f2f73d68d067255618f5c46361a6ff74a865ee1d0b38d55bc6b62a1bb908f915ff8d9392932d8a18534c6a087c2ece61105277192d">
-</form>
+ <form id="frmPayByPayoo" name="frmPayByPayoo" action="https://www.payoo.vn/v2/paynow/" method="POST">
+                         <input type="hidden" name="bc" value="" />
+                         <input type="hidden" name="pm" value="" />
+                        <input type="hidden" name="OrdersForPayoo" value="{{ order_for_payoo }}">
+                         <input type="hidden" name="CheckSum" value="{{ payoo_checksum }}" />
+                    </form>
 <script type="text/javascript">
     var RECORD_ID = "{{record_id}}";
     var RECORD_NAME = "{{name}}";
