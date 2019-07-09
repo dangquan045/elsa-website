@@ -35,9 +35,9 @@ urlpatterns = [
 	url(r"^passwordReset$", views.resetPassword, name="passwordReset"),
 	url(r"^reset-password$", views.ResetPassView.as_view(), name="reset-password"),
 
-	url(r"^get-momo-url$", views.MomoUrl.as_view(), name="momo-url"),
-	url(r"^return_momo$", views.MomoReturn.as_view(), name="momo-url"),
-	url(r"^notify_momo$", views.MomoReturn.as_view(), name="momo-url"),
+	url(r"^get-momo-url$", views.MomoUrl.as_view(), name="get-momo-url"),
+	url(r"^return_momo$", views.MomoReturn.as_view(), name="return_momo"),
+	url(r"^notify_momo$", views.MomoReturn.as_view(), name="notify_momo"),
 	url(r"^paypal1$", views.PayPal.as_view(), name="paypal1"),
 	url(r"^payoo$", views.Payoo.as_view(), name="payoo"),
 	url(r"^notify_payoo$", views.PayooNotify.as_view(), name="notify_payoo"),

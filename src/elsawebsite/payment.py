@@ -40,7 +40,7 @@ def send_email(name, to_email, voucher_list, discount_code, country):
 
 
 def login_to_fpt():
-    FPT_LOGIN_URL = 'http://elsa.cuachungta.com/api/v1/login'
+    FPT_LOGIN_URL = 'http://sms.elsanow.co/api/v1/login'
     body = {"email": 'admin@gmail.com', "password": '123456'}
     response = requests.post(FPT_LOGIN_URL, json=body)
     token = False
@@ -53,7 +53,7 @@ def send_to_fpt(name, email, voucher_list, phone, membership, payment_method):
     token = login_to_fpt()
     if token:
         for voucher in voucher_list:
-            FPT_API_URL = 'http://elsa.cuachungta.com/api/v1/orders/create-order'
+            FPT_API_URL = 'http://sms.elsanow.co/api/v1/orders/create-order'
             body = {"phone": phone, "payment_method": payment_method, "email": email, "name": name, "payment_status": 1,
                     "delivery_status_code": 0, "product_code": membership, "voucher_code": voucher}
             headers = {"Authorization": 'Bearer %s' % token}

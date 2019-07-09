@@ -2450,34 +2450,19 @@ class Payoo(View):
 			else:
 				page_template = 'pages/payment/new-en.html'
 			print("residence_country: ", customer_country, page_template)
-			quantity = 1
-			discount_percent = self.get_discount_percent(str(membership), float(totalAmount))
 
-			voucher_json = {
-				"name": "automated_voucher",
-				"type": "subscription",
-				"value": str(membership),
-				"quantity": int(quantity),
-				"expire_at": '30180914',
-				"number_of_uses": 1,
-				"allow_multiple": True,
-				"discount": str(discount_percent),
-				"prefix": str(discount_code).replace(" ", "_"),
-				"price": float(totalAmount)
-			}
-			if voucher_created == False:
-				session_token = self.get_session_token()
-				voucher_list = self.get_voucher(session_token, voucher_json)
-				post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code),
-							   str(membership), totalAmount, device, phone, 'PAYOO')
-				self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
-				send_email(customer_email, customer_email, voucher_list, discount_code, customer_country)
-				send_to_fpt(name, customer_email, voucher_list, phone, str(membership), 'PAYOO')
-				convert_lead_to_deal(tx, 'Payoo', vnd_amount, name, voucher_list)
-				return render(request, page_template, {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
-			else:
-				voucher_list = self.get_voucher_list(tx)
-				return render(request, page_template, {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
+			while True:
+				try:
+					voucher_created = self.check_voucher_created(orderId)
+				except Exception as e:
+					voucher_created = False
+				if voucher_created:
+					break
+
+			voucher_list = self.get_voucher_list(tx)
+			return render(request, page_template,
+						  {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
+						   'discount_code': discount_code})
 		else:
 			return render(request, page_template, {"error_message": "Your payment did not go through. Please try again"})
 
@@ -3619,12 +3604,6 @@ class MomoReturn(View):
 
 		session = base64.b64decode(requestId).decode('utf-8')
 
-		try:
-			voucher_created = self.check_voucher_created(orderId)
-		except Exception as e:
-			print("Voucher created failed: ", e)
-			print("Current Transaction ID", tx)
-
 		if(errorCode == '0'):
 			vnd_amount = amount
 			amount = self.convert_amount_to_usd(amount)
@@ -3659,13 +3638,20 @@ class MomoReturn(View):
 				"prefix": str(discount_code).replace(" ", "_"),
 				"price": float(amount)
 			}
+			try:
+				voucher_created = self.check_voucher_created(orderId)
+			except Exception as e:
+				print("Voucher created failed: ", e)
+				print("Current Transaction ID", orderId)
+
 
 			if voucher_created == False:
 				session_token = self.get_session_token()
 				voucher_list = self.get_voucher(session_token, voucher_json)
+				self.post_to_dynamodb(orderId, discount_percent, voucher_list, customer_email, str(discount_code),
+									  str(membership))
 				post_to_gsheet(orderId, discount_percent, voucher_list, customer_email, str(discount_code),
 							   str(membership), amount, device, phone, 'MOMO')
-				self.post_to_dynamodb(orderId, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
 				send_email(name, customer_email, voucher_list, discount_code, country)
 				send_to_fpt(name, customer_email, voucher_list, phone, str(membership), 'MOMO')
 				convert_lead_to_deal(orderId, 'MoMo', vnd_amount, name, voucher_list)
@@ -3729,19 +3715,9 @@ class MomoReturn(View):
 			return render(request, 'pages/paypal-vn.html', {"error_message": "Your payment did not go through. Please try again"})
 
 		session = base64.b64decode(requestId).decode('utf-8')
-		try:
-			voucher_created = self.check_voucher_created(orderId)
-		except Exception as e:
-			print("Voucher created failed: ", e)
-			print("Current Transaction ID", tx)
 
 		if errorCode == '0':
-			vnd_amount = amount
-			amount = self.convert_amount_to_usd(amount)
 			fields = session.split('__')
-			quantity = 1
-			membership = fields[0]
-			phone = fields[1]
 			name = extraData
 			customer_email = fields[2]
 			discount_code = fields[3]
@@ -3754,35 +3730,18 @@ class MomoReturn(View):
 				page_template = 'pages/payment/new-en.html'
 			print("residence_country: ", country, page_template)
 
-			quantity = 1
-			discount_percent = self.get_discount_percent(str(membership), float(amount))
 
-			voucher_json = {
-				"name": "automated_voucher",
-				"type": "subscription",
-				"value": str(membership),
-				"quantity": int(quantity),
-				"expire_at": '30180914',
-				"number_of_uses": 1,
-				"allow_multiple": True,
-				"discount": str(discount_percent),
-				"prefix": str(discount_code).replace(" ", "_"),
-				"price": float(amount)
-			}
+			while True:
+				try:
+					voucher_created = self.check_voucher_created(orderId)
+				except Exception as e:
+					voucher_created = False
+				if voucher_created:
+					break
 
-			if voucher_created == False:
-				session_token = self.get_session_token()
-				voucher_list = self.get_voucher(session_token, voucher_json)
-				post_to_gsheet(orderId, discount_percent, voucher_list, customer_email, str(discount_code),
-							   str(membership), amount, device, phone, 'MOMO')
-				self.post_to_dynamodb(orderId, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
-				send_email(name, customer_email, voucher_list, discount_code, country)
-				send_to_fpt(name, customer_email, voucher_list, phone, str(membership), 'MOMO')
-				convert_lead_to_deal(orderId, 'MoMo', vnd_amount, name, voucher_list)
-				return render(request, page_template, {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
-			else:
-				voucher_list = self.get_voucher_list(orderId)
-				send_email(name, customer_email, voucher_list, discount_code, country)
-				return render(request, page_template, {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
+			voucher_list = self.get_voucher_list(orderId)
+			return render(request, page_template,
+						  {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
+						   'discount_code': discount_code})
 		else:
 			return render(request, 'pages/paypal-vn.html', {"error_message": "Your payment did not go through. Please try again"})
