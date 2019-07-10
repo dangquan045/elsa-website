@@ -3419,8 +3419,8 @@ class MomoUrl(View):
 		accessKey = settings.MOMO_ACCESS_KEY
 		serectkey = settings.MOMO_SECRET_KEY
 		orderInfo = order_description
-		returnUrl = "http://localhost:8000/return_momo"
-		notifyurl = "https://42a54abd.ngrok.io/notify_momo"
+		returnUrl = "https://elsaspeak.com/return_momo"
+		notifyurl = "https://elsaspeak.com/notify_momo"
 		amount = amount
 		orderId = record_id
 		requestId = '%s__%s__%s__%s' % (membership, phone, email, discount_code)
@@ -3609,9 +3609,6 @@ class MomoReturn(View):
 			vnd_amount = amount
 			amount = self.convert_amount_to_usd(amount)
 			fields = session.split('__')
-			print('---debug---')
-			print(fields)
-			print('---end debug---')
 			quantity = 1
 			membership = fields[0]
 			phone = fields[1]
