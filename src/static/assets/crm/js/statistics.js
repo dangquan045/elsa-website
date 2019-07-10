@@ -4,9 +4,9 @@ jQuery(document).ready(function () {
     const start_date = moment().set({hour: '00', minute: '00'})
     const end_date = moment(new Date()).add(1, 'days').set({hour: '00', minute: '00'})
     $('#start_date').datetimepicker(
-        {defaultDate: start_date}
+        {defaultDate: start_date, format: 'MM/DD/YYYY'}
     );
-    $('#end_date').datetimepicker({defaultDate: end_date});
+    $('#end_date').datetimepicker({defaultDate: end_date, format: 'MM/DD/YYYY'});
     statistics.init()
 })
 statistics.init = function () {

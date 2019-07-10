@@ -421,6 +421,7 @@ class NewPayment(View):
 			memberships = request.POST.get('memberships')
 			lead_source = request.POST.get('lead_source')
 			facebook_adset = request.POST.get('facebook_adset')
+			discount_code = request.POST.get('discount_code')
 			if facebook_adset[:3] == 'FA2':
 				account = "VN Account"
 			else:
@@ -484,7 +485,7 @@ class NewPayment(View):
 			#update CRM ID
 			lead.CRMID = id
 			lead.save()
-			order_for_payoo = self.genarate_payoo_order(amount_order, order_description, membership, name, phone, email, id, lead_source)
+			order_for_payoo = self.genarate_payoo_order(amount_order, order_description, membership, name, phone, email, id, discount_code)
 
 			payoo_key = settings.PAYOO_KEY.encode()
 
@@ -499,7 +500,7 @@ class NewPayment(View):
 				'record_id': id,
 				'memberships': memberships,
 				'lead_source': lead_source,
-				'discount_code': lead_source,
+				'discount_code': discount_code,
 				'payoo_checksum': payoo_checksum,
 				'order_for_payoo': order_for_payoo,
 				'is_mobile': is_mobile
@@ -524,7 +525,7 @@ class NewPayment(View):
 				'lead_source': lead_source,
 				'order_for_payoo': order_for_payoo,
 				'payoo_checksum': payoo_checksum,
-				'discount_code': lead_source,
+				'discount_code': discount_code,
 				'is_mobile': is_mobile
 			})
 
@@ -966,13 +967,14 @@ class AjaxFilters(View):
 			time_zone = request.GET.get('time_zone', 'Asia/Ho_Chi_Minh')
 			type = request.GET.get('type_filter', 'json')
 			try:
-				date_time_obj = datetime.datetime.strptime(start_date, '%m/%d/%Y %I:%M %p')
+				date_time_obj = datetime.datetime.strptime(start_date, '%m/%d/%Y')
 				created = date_time_obj
-				end_date_time_obj = datetime.datetime.strptime(end_date, '%m/%d/%Y %I:%M %p')
+				end_date_time_obj = datetime.datetime.strptime(end_date, '%m/%d/%Y')
 				end_date = end_date_time_obj
 			except Exception as e:
 				created = timezone.now()
 				end_date = timezone.now()
+
 
 			tz = pytz.timezone(time_zone)
 			created = timezone.make_aware(created, tz)

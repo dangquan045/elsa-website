@@ -1419,7 +1419,8 @@ class ElsaVN(View):
 		return render(request, 'vn/new_index.html', {"facebook_adset": facebook_adset,
 													 "source": source,
 													 "campaign": campaign,
-													 "lead_source": "LP1"
+													 "lead_source": "LP1",
+													 "discount_code": "TELVI01"
 													 })
 		# return render(request, 'vn/index.html', {
 		# 'paypal_ID': '2PJCQ3AV6RLFA',
@@ -3405,7 +3406,7 @@ def get_device(request):
 class MomoUrl(View):
 
 	@classmethod
-	def get_momo_pay_url(self, membership, email, phone, lead_source, record_id, name):
+	def get_momo_pay_url(self, membership, email, phone, discount_code, record_id, name):
 		amount = '1965000'
 		order_description = 'Khóa học nói tiếng Anh ELSA Speak Không giới hạn'
 		if membership == 'one_year_credit':
@@ -3418,11 +3419,11 @@ class MomoUrl(View):
 		accessKey = settings.MOMO_ACCESS_KEY
 		serectkey = settings.MOMO_SECRET_KEY
 		orderInfo = order_description
-		returnUrl = "https://elsaspeak.com/return_momo"
-		notifyurl = "https://elsaspeak.com/notify_momo"
+		returnUrl = "http://localhost:8000/return_momo"
+		notifyurl = "https://42a54abd.ngrok.io/notify_momo"
 		amount = amount
 		orderId = record_id
-		requestId = '%s__%s__%s__%s' % (membership, phone, email, lead_source)
+		requestId = '%s__%s__%s__%s' % (membership, phone, email, discount_code)
 		requestId = base64.b64encode(requestId.encode('utf-8'))
 		requestType = "captureMoMoWallet"
 		extraData = name
@@ -3455,8 +3456,8 @@ class MomoUrl(View):
 		record_id = request.GET.get('record_id', '')
 		name = request.GET.get('name', '')
 		phone = request.GET.get('phone', '')
-		lead_source = request.GET.get('lead_source', '')
-		pay_url = self.get_momo_pay_url(membership, email, phone, lead_source, record_id, name)
+		discount_code = request.GET.get('discount_code', '')
+		pay_url = self.get_momo_pay_url(membership, email, phone, discount_code, record_id, name)
 
 		return HttpResponse(json.dumps({'pay_url': pay_url}), content_type='application/json')
 
@@ -3608,6 +3609,9 @@ class MomoReturn(View):
 			vnd_amount = amount
 			amount = self.convert_amount_to_usd(amount)
 			fields = session.split('__')
+			print('---debug---')
+			print(fields)
+			print('---end debug---')
 			quantity = 1
 			membership = fields[0]
 			phone = fields[1]
