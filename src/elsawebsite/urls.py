@@ -211,6 +211,8 @@ urlpatterns = [
 	# url(r"^singles-vn$", views.SinglesVN.as_view(), name="singles-vn"),
 	# url(r"^vietnamstartup$", views.VnStartUp.as_view(), name="vietnamstartup"),
 	url(r"^vipdeal-vn$", RedirectView.as_view(pattern_name='ceospecial-vn', permanent=True)),
+	url(r"^hoctienganhvoiai$", views.LearnWithAI.as_view(), name="hoctienganhvoiai"),
+	url(r"^noitienganhvoiai$", views.SpeakWithAI.as_view(), name="noitienganhvoiai"),
 	url(r"^vn$", views.ElsaVN.as_view(), name="vn"),
 	url(r"^vn-test$", views.ElsaVNTest.as_view(), name="vn"),
 	url(r"^vn-special$", views.ElsaVNSPECIAL.as_view(), name="vn-special"),

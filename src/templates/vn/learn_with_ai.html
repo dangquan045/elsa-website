@@ -1,0 +1,955 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+    <meta name="dc.language" content="vi-VN">
+    <meta name="robots" content="index,follow">
+    <meta http-equiv="content-language" content="vi">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, minimal-ui">
+    <!--[if IE]><meta http-equiv="X-UA-Compatible" content="IE=edge, chrome=1"><![endif]-->
+    <title>Elsa</title>
+    <meta name="author" content="ELSA SPEAK"/>
+    <meta name="keywords"
+          content="Learn English, improve pronunciation, ELSA speak, mobile, speak English, pronunciation, accent reduction, Elsa, ngôn ngữ,khoá,bài học,phát âm,giọng chuẩn,ngữ điệu,phiên,phương pháp,luyện tập,dịch,từ điển,dạy, học tiếng anh, học anh văn, tự học tiếng anh, tự học anh văn, tiếng anh giao tiếp, tiếng anh hàng ngày, từ vụng tiếng anh, phương pháp học tiếng anh, từ điển tiếng anh, cách đọc tiếng anh, ngu pháp tiếng anh, bài học tiếng anh, khóa học anh văn, luyện thi ielts/toeic/toefl, dạy đọc tiếng anh">
+    <link rel="shortcut icon" href="{% static "assets/images/apple-icon-57x57.png" %}" type="image/x-icon">
+    <link rel="apple-touch-icon" href="{% static "assets/images/apple-icon-57x57.png" %}" type="image/x-icon">
+
+    <!-- FAVICON AND TOUCH ICONS  -->
+    <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}" type="image/x-icon">
+    <link rel="icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}" type="image/x-icon">
+    <link rel="apple-touch-icon" sizes="152x152" href="{% static "assets/ico.ico/apple-icon-152x152.png" %}">
+    <link rel="apple-touch-icon" sizes="120x120" href="{% static "assets/ico.ico/apple-icon-120x120.png" %}">
+    <link rel="apple-touch-icon" sizes="76x76" href="{% static "assets/ico.ico/apple-icon-76x76.png" %}">
+    <link rel="apple-touch-icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
+
+    <link rel="stylesheet" href="{% static "assets/vn/lp08/css/bootstrap-grid.css" %}">
+    <link rel="stylesheet" href="{% static "assets/vn/lp08/css/libs.css" %}">
+    <link rel="stylesheet" href="{% static "assets/vn/lp08/css/style.css" %}">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-123524315-1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+
+        gtag('js', new Date());
+
+        gtag('config', 'UA-123524315-1');
+    </script>
+
+    <!-- Google Tag Manager -->
+    <script>(function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({
+            'gtm.start':
+                new Date().getTime(), event: 'gtm.js'
+        });
+        var f = d.getElementsByTagName(s)[0],
+            j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
+        j.async = true;
+        j.src =
+            'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-PLTDG4D');</script>
+    <!-- End Google Tag Manager -->
+
+
+    <!-- Facebook Pixel Code -->
+    <script>
+        !function (f, b, e, v, n, t, s) {
+            if (f.fbq) return;
+            n = f.fbq = function () {
+                n.callMethod ?
+                    n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+            };
+            if (!f._fbq) f._fbq = n;
+            n.push = n;
+            n.loaded = !0;
+            n.version = '2.0';
+            n.queue = [];
+            t = b.createElement(e);
+            t.async = !0;
+            t.src = v;
+            s = b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t, s)
+        }(window, document, 'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '1932551870109661');
+        fbq('init', '325175681738700');
+        fbq('track', 'PageView');
+    </script>
+    <noscript>
+        <img height="1" width="1"
+             src="https://www.facebook.com/tr?id=1932551870109661&ev=PageView
+	&noscript=1"/>
+    </noscript>
+
+    <!-- End Facebook Pixel Code -->
+    <script type="text/javascript">
+        _linkedin_partner_id = "628827";
+        window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+        window._linkedin_data_partner_ids.push(_linkedin_partner_id);
+    </script>
+    <script type="text/javascript">
+        (function () {
+            var s = document.getElementsByTagName("script")[0];
+            var b = document.createElement("script");
+            b.type = "text/javascript";
+            b.async = true;
+            b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js";
+            s.parentNode.insertBefore(b, s);
+        })();
+    </script>
+    <noscript>
+        <img height="1" width="1" style="display:none;" alt=""
+             src="https://dc.ads.linkedin.com/collect/?pid=628827&fmt=gif"/>
+    </noscript>
+
+</head>
+<body>
+<noscript>
+    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PLTDG4D"
+            height="0" width="0" style="display:none;visibility:hidden"></iframe>
+</noscript>
+<div id="wrapper">
+    <header class="header">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 col-md-3 col-logo"><a href="#" class="btn-logo"><img class="lazy-img-loaded"
+                                                                                        src="{% static "assets/vn/lp08/images/logo-noi.png" %}"
+                                                                                        alt=""/></a></div>
+                <div class="col-12 col-md-9 col-nav">
+                    <a href="#section-01" class="btn-nav btn">Về sản phẩm</a>
+                    <a href="#section-02" class="btn-nav btn">Lợi ích</a>
+                    <a href="#section-03" class="btn-nav btn">Cách học</a>
+                    <a href="#section-06" class="btn-nav btn btn-primary">Đăng ký ngay</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="main">
+        <div class="section-banner">
+            <div class="img">
+                <img class="lazy-img-loaded" src="{% static "assets/vn/lp08/images/banner-02.jpg" %}" alt=""/>
+            </div>
+            <div class="container">
+                <div class="info">
+                    <h1>
+                        <b>NÓI TIẾNG ANH</b><br/>
+                        <span>THÀNH THẠO NHỜ</span><br/>
+                        <span>TRÍ TUỆ NHÂN TẠO</span>
+                    </h1>
+                    <div class="buttons">
+                        <a href="#section-06" class="btn-nav btn btn-primary">Đăng ký ngay</a>
+                        <a href="#section-00" class="btn-nav btn btn-secondary">Tìm hiểu thêm</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="section-00" class="section section-intro section-even">
+            <div class="container">
+                <div class="cont clr">
+                    <div class="title"><h3>TIẾNG ANH <span class="big">YẾU</span> <span
+                            class="small">KHIẾN CHO BẠN...</span></h3></div>
+                    <div class="list">
+                        <ul>
+                            <li><b>Nghe</b> người nước ngoài nói như... <b>"vịt nghe sấm"?</b></li>
+                            <li><b>Nói tiếng Anh như tiếng Việt</b>, khiến cho người nước ngoài nghe không hiểu nên cứ
+                                <b>bị hỏi đi hỏi lại nhiều lần</b>, diễn đạt mãi không được ý của mình?
+                            </li>
+                            <li><b>Mất 80% cơ hội nghề nghiệp và kinh doanh</b> với thu nhập mơ ước chỉ vì rào cản "Giao
+                                tiếp Tiếng Anh"?
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="section section-solution">
+            <div class="container">
+                <h3>ĐÂY LÀ GIẢI PHÁP "ĐỘT PHÁ" <br class="mobile"/>DÀNH CHO BẠN!</h3>
+                <h2>ELSA SPEAK</h2>
+                <p>ỨNG DỤNG HỌC NÓI VÀ GIAO TIẾP TIẾNG ANH <br/>CHUẨN MỸ BẢN XỨ <br/>SỬ DỤNG TRÍ TUỆ NHÂN TẠO TOP 5 TOÀN
+                    CẦU</p>
+                <div class="buttons">
+                    <a href="#section-06" class="btn-nav btn btn-primary">Đăng ký ngay</a>
+                </div>
+            </div>
+        </div>
+        <div id="section-01" class="section section-about-hoc">
+            <div class="container">
+                <div class="section-wrap">
+                    <h2>Elsa speak là gì?</h2>
+                    <div class="tmb">
+                        <img class="spr-lazy-img" data-img="{% static "assets/vn/lp08/images/img-about.png" %}"
+                             src="{% static "assets/vn/lp08/images/img-about-blank.gif" %}"/>
+                    </div>
+                    <div class="des">
+                        <p><b>Đây là ứng dụng tốt nhất trên thế giới giúp bạn học nói và giao tiếp tiếng Anh chuẩn bản
+                            xứ một cách hiệu quả hơn, dễ dàng hơn, tiết kiệm hơn.</b></p>
+                    </div>
+                    <div class="list">
+                        <div class="item clr">
+                            <div class="img"><img class="spr-lazy-img"
+                                                  data-img="{% static "assets/vn/lp08/images/img-about-01.png" %}"/>
+                            </div>
+                            <div class="text">
+                                <p><b>Ứng dụng duy nhất</b> hiện nay sử dụng <b>Trí Tuệ Nhân Tạo với Công nghệ Nhận diện
+                                    Giọng nói độc quyền?</b> để phát hiện điểm đúng sai của người nói tiếng Anh đến từng
+                                    âm tiết, với <b>độ chính xác trên 95%</b>.</p>
+                            </div>
+                        </div>
+                        <div class="item clr">
+                            <div class="img"><img class="spr-lazy-img"
+                                                  data-img="{% static "assets/vn/lp08/images/img-about-02.png" %}"/>
+                            </div>
+                            <div class="text">
+                                <p>Với lộ trình học được thiết kế cá nhân hóa, ELSA Speak như là <b>gia sư bản địa trực
+                                    tuyến 24/7</b> - mọi lúc, mọi nơi - của riêng bạn, sẵn sàng <b>phản hồi tức thì</b>
+                                    và <b>hướng dẫn chính xác tuyệt đối</b>.</p>
+                            </div>
+                        </div>
+                        <div class="item clr">
+                            <div class="img"><img class="spr-lazy-img"
+                                                  data-img="{% static "assets/vn/lp08/images/img-about-03.png" %}"/>
+                            </div>
+                            <div class="text">
+                                <p><b>6000+ đoạn hội thoại chuẩn bản xứ</b> và <b>32+ chủ đề</b> đa dạng từ thường nhật
+                                    đến chuyên nghiệp cho từng ngành nghề, được cập nhật liên tục.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="section-02" class="section section-benefit-hoc section-even">
+            <div class="container">
+                <h2>10 PHÚT MỖI NGÀY VỚI ELSA SPEAK, <br class="desktop"/>BẠN ĐƯỢC GÌ?</h2>
+                <div class="cont clr">
+                    <div class="img"><img class="spr-lazy-img"
+                                          data-img="{% static "assets/vn/lp08/images/img-benefit-hoc.png" %}"
+                                          src="{% static "assets/vn/lp08/images/img-benefit-hoc-blank.gif" %}"/></div>
+                    <div class="list">
+                        <div class="item">
+                            <img class="spr-lazy-img"
+                                 data-img="{% static "assets/vn/lp08/images/img-benefit-hoc-icon.png" %}"/>
+                            <p>Sau <b>3 tuần, bạn cải thiện 40%</b> khả năng phát âm</p>
+                        </div>
+                        <div class="item">
+                            <img class="spr-lazy-img"
+                                 data-img="{% static "assets/vn/lp08/images/img-benefit-hoc-icon.png" %}"/>
+                            <p>Sau <b>27 giờ</b> với ứng dụng, bạn có trình độ tương đương với du học sinh trải qua <b>1
+                                học kỳ Anh ngữ tại trường đại học ở Mỹ.</b></p>
+                        </div>
+                        <div class="item">
+                            <img class="spr-lazy-img"
+                                 data-img="{% static "assets/vn/lp08/images/img-benefit-hoc-icon.png" %}"/>
+                            <p>Sau <b>3 tháng</b>, bạn <b>nói chuyện dễ hiểu hơn tới 90%</b></p>
+                        </div>
+                        <div class="item">
+                            <img class="spr-lazy-img"
+                                 data-img="{% static "assets/vn/lp08/images/img-benefit-hoc-icon.png" %}"/>
+                            <p>Sau <b>6 tháng</b>, bạn <b>tự tin 100%</b> khi giao tiếp tiếng Anh với người nước ngoài
+                                với <b>mọi chủ đề trong cuộc sống</b></p>
+                        </div>
+                        <div class="item">
+                            <img class="spr-lazy-img"
+                                 data-img="{% static "assets/vn/lp08/images/img-benefit-hoc-icon.png" %}"/>
+                            <p>Sau <b>3-6 tháng</b>, bạn <b>cải thiện 70% điểm số trong các kì thi tiếng Anh</b></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="buttons">
+                    <a href="#section-06" class="btn-nav btn btn-primary">Đăng ký ngay</a>
+                </div>
+            </div>
+        </div>
+        <div id="section-03" class="section section-path">
+            <div class="container">
+                <div class="cont clr">
+                    <h2>LỘ TRÌNH HỌC VỚI ELSA</h2>
+                    <div class="img"><img class="spr-lazy-img"
+                                          data-img="{% static "assets/vn/lp08/images/img-path.png" %}"
+                                          src="{% static "assets/vn/lp08/images/img-path-blank.gif" %}"/></div>
+                    <div class="list">
+                        <div class="item">
+                            <div class="count">1</div>
+                            <div class="text">
+                                <h4>Kiểm tra đầu vào miễn phí</h4>
+                                <p>Thiết lập lộ trình trình học phù hợp riêng cho bạn</p>
+                            </div>
+                        </div>
+                        <div class="item">
+                            <div class="count">2</div>
+                            <div class="text">
+                                <h4>Lựa chọn chủ đề yêu thích</h4>
+                                <p>Luyện nói theo chỉ dẫn của ELSA</p>
+                            </div>
+                        </div>
+                        <div class="item">
+                            <div class="count">3</div>
+                            <div class="text">
+                                <h4>Mười phút mỗi ngày</h4>
+                                <p>Lặp lại bước 2, 10 phút mỗi ngày, vào khung giờ quen thuộc</p>
+                            </div>
+                        </div>
+                        <div class="item">
+                            <div class="count">3+</div>
+                            <div class="text">
+                                <h4>Cảm nhận sự tự tin hoàn toàn mới</h4>
+                                <p>Nắm bắt những cơ hội thành công hơn trong sự nghiệp!</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="buttons">
+                        <a href="#section-06" class="btn-nav btn btn-primary">Đăng ký ngay</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="section section-about section-even">
+            <div class="container">
+                <h2>ELSA được sáng chế bởi...</h2>
+                <div class="people-slider">
+                    <div class="slider-wrap">
+                        <ul>
+                            <li>
+                                <div class="item-wrap">
+                                    <div class="img"><img class="spr-lazy-img"
+                                                          data-img="{% static "assets/vn/lp08/images/people-01.png" %}"
+                                                          src="{% static "assets/vn/lp08/images/people-blank.gif" %}"
+                                                          alt=""/></div>
+                                    <div class="info">
+                                        <h5>Văn Đinh Hồng Vũ</h5>
+                                        <p>Thạc sỹ Giáo dục &amp; <br>Quản trị kinh doanh từ Đại học<br>Stanford</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="item-wrap">
+                                    <div class="img"><img class="spr-lazy-img"
+                                                          data-img="{% static "assets/vn/lp08/images/people-02.png" %}"
+                                                          src="{% static "assets/vn/lp08/images/people-blank.gif" %}"
+                                                          alt=""/></div>
+                                    <div class="info">
+                                        <h5>Xavier Anguera</h5>
+                                        <p>Tiến sỹ Công nghệ Xử lý giọng <br>nói; 15 năm kinh nghiệm đầu <br>ngành với
+                                            hơn 100+ công trình <br>nghiên cứu</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="item-wrap">
+                                    <div class="img"><img class="spr-lazy-img"
+                                                          data-img="{% static "assets/vn/lp08/images/people-03.png" %}"
+                                                          src="{% static "assets/vn/lp08/images/people-blank.gif" %}"
+                                                          alt=""/></div>
+                                    <div class="info">
+                                        <h5>Paul Meier</h5>
+                                        <p>Chuyên gia ngôn ngữ, 35+ năm <br>kinh nghiệm huấn luyện phát âm <br>cho các
+                                            nhà quản trị cấp cao &amp; <br>diễn viên Hollywood</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="item-wrap">
+                                    <div class="img"><img class="spr-lazy-img"
+                                                          data-img="{% static "assets/vn/images/tia.png" %}"
+                                                          src="{% static "assets/vn/lp10/images/people-blank.gif" %}"
+                                                          alt=""/></div>
+                                    <div class="info">
+                                        <h5>Tia Gao</h5>
+                                        <p>MS Electrical Engineering tại Stanford. <br/>
+                                            30+ kinh nghiệm engineering publications. Từng là Google PM.<br/>
+                                            YCombinator alum. Blogs về văn hóa quốc tế và startups.</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="item-wrap">
+                                    <div class="img"><img class="spr-lazy-img"
+                                                          data-img="{% static "assets/vn/lp08/images/people-01.png" %}"
+                                                          src="{% static "assets/vn/lp08/images/people-blank.gif" %}"
+                                                          alt=""/></div>
+                                    <div class="info">
+                                        <h5>Văn Đinh Hồng Vũ</h5>
+                                        <p>Thạc sỹ Giáo dục &amp; <br>Quản trị kinh doanh từ Đại học<br>Stanford</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="item-wrap">
+                                    <div class="img"><img class="spr-lazy-img"
+                                                          data-img="{% static "assets/vn/lp08/images/people-02.png" %}"
+                                                          src="{% static "assets/vn/lp08/images/people-blank.gif" %}"
+                                                          alt=""/></div>
+                                    <div class="info">
+                                        <h5>Xavier Anguera</h5>
+                                        <p>Tiến sỹ Công nghệ Xử lý giọng <br>nói; 15 năm kinh nghiệm đầu <br>ngành với
+                                            hơn 100+ công trình <br>nghiên cứu</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="item-wrap">
+                                    <div class="img"><img class="spr-lazy-img"
+                                                          data-img="{% static "assets/vn/lp08/images/people-03.png" %}"
+                                                          src="{% static "assets/vn/lp08/images/people-blank.gif" %}"
+                                                          alt=""/></div>
+                                    <div class="info">
+                                        <h5>Paul Meier</h5>
+                                        <p>Chuyên gia ngôn ngữ, 35+ năm <br>kinh nghiệm huấn luyện phát âm <br>cho các
+                                            nhà quản trị cấp cao &amp; <br>diễn viên Hollywood</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="item-wrap">
+                                    <div class="img"><img class="spr-lazy-img"
+                                                          data-img="{% static "assets/vn/images/tia.png" %}"
+                                                          src="{% static "assets/vn/lp10/images/people-blank.gif" %}"
+                                                          alt=""/></div>
+                                    <div class="info">
+                                        <h5>Tia Gao</h5>
+                                        <p>MS Electrical Engineering tại Stanford. <br/>
+                                            30+ kinh nghiệm engineering publications. Từng là Google PM.<br/>
+                                            YCombinator alum. Blogs về văn hóa quốc tế và startups.</p>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <p class="more">Và các chuyên gia hàng đầu đến từ Silicon Valley, Châu Âu & Châu Á</p>
+                </div>
+                <div class="buttons">
+                    <a href="#section-06" class="btn-nav btn btn-primary">Đăng ký ngay</a>
+                </div>
+            </div>
+        </div>
+        <div id="section-04" class="section section-kol">
+            <div class="container">
+                <h2>Người nổi tiếng nói gì về ELSA?</h2>
+                <div class="kol-list">
+                    <div class="slider-wrap">
+                        <ul>
+                            <li>
+                                <div class="kol-item">
+                                    <div class="item-wrap">
+                                        <div class="img">
+                                            <img class="spr-lazy-img"
+                                                 data-img="{% static "assets/vn/lp08/images/kol-01.jpg" %}"/>
+                                        </div>
+                                        <div class="info">
+                                            <h4>THÁI VÂN LINH</h4>
+                                            <h5>Nữ hoàng ghế nóng Shark Tank</h5>
+                                            <p>ELSA là một ứng dụng hỗ trợ phát âm, nói và giao tiếp tiếng Anh chuẩn Mỹ
+                                                bản xứ dành cho các bạn có nhu cầu học tiếng Anh giao tiếp nhưng lại
+                                                không đủ chi phí để thuê gia sư riêng. Ứng dụng này đoạt khá nhiều giải
+                                                thưởng uy tín về công nghệ giáo dục trên thế giới. Các bạn nên cài đặt
+                                                để sử dụng nha!</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="kol-item">
+                                    <div class="item-wrap">
+                                        <div class="img">
+                                            <img class="spr-lazy-img"
+                                                 data-img="{% static "assets/vn/lp08/images/kol-02.jpg" %}"/>
+                                        </div>
+                                        <div class="info">
+                                            <h4>TRẦN QUỐC KHÁNH</h4>
+                                            <h5>MC FBNC & The Quốc Khánh Show</h5>
+                                            <p>Mình vừa đăng ký tài khoản trọn đời của ứng dụng ELSA-luyện nói tiếng
+                                                Anh. Đây là một ứng dụng trí tuệ nhân tạo do Vu Van sáng lập cách đây 4
+                                                năm. Thực sự nó quá bổ ích. Bạn tự đọc các từ, cụm từ, mẫu câu tình
+                                                huống...rồi được nàng ELSA trí tuệ nhân tạo chấm điểm và sửa sai. Thử
+                                                xem bạn phát âm được chuẩn Mỹ bao nhiêu %. Tha hồ tự luyện tập mọi lúc
+                                                mọi nơi. Càng nhiều người xài, càng nhiều dữ liệu đọc thì ELSA sẽ "máy
+                                                học" được nhiều và trở nên ngày càng chính xác. <br/>
+                                                Cảm ơn Vũ về ứng dụng này. Quá tuyệt! Worth every penny!</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="kol-item">
+                                    <div class="item-wrap">
+                                        <div class="img">
+                                            <img class="spr-lazy-img"
+                                                 data-img="{% static "assets/vn/lp08/images/kol-03.jpg" %}"/>
+                                        </div>
+                                        <div class="info">
+                                            <h4>VŨ HOÀNG MY</h4>
+                                            <h5>Đại diện VN tại Miss Universe 2012 </h5>
+                                            <p>My rất thích Elsa, là một Startup của Việt Nam mà chinh phục được top 5
+                                                thế giới về công nghệ trí tuệ nhân tạo, lại vừa gọi vốn được 7 triệu đô
+                                                từ Google. My đang dùng, rất thích, và kịch liệt khuyên bạn sử dụng nếu
+                                                bạn muốn nghe thông nói thạo tiếng Anh như một công dân toàn cầu. Anh
+                                                ngữ là “sinh ngữ” nên My cũng vẫn chung sống với nó hằng ngày, luyện tập
+                                                với Elsa hàng ngày như một người bạn, và cùng Elsa đi vòng quanh thế
+                                                giới với niềm tự hào và yêu thích.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="kol-item">
+                                    <div class="item-wrap">
+                                        <div class="img">
+                                            <img class="spr-lazy-img"
+                                                 data-img="{% static "assets/vn/images/lan-phuong.jpg" %}"/>
+                                        </div>
+                                        <div class="info">
+                                            <h4>NGUYỄN LAN PHƯƠNG</h4>
+                                            <h5>Diễn viên điện ảnh</h5>
+                                            <p>Ứng dụng học nói & giao tiếp tiếng Anh ELSA Speak là một ứng dụng có Trí
+                                                Tuệ Nhân Tạo tuyệt vời ngay trên điện thoại. Phương thấy đây là một giải
+                                                pháp học nói tiếng Anh rất hữu ích, mà vui nữa là người sáng lập lại là
+                                                người bạn cùng lớp đại học Ngoại Thương của Phương - bạn Văn Đinh Hồng
+                                                Vũ. Đây sẽ là một “cứu cánh” tuyệt vời của các bạn đấy, để có thể tăng
+                                                trình nói tiếng Anh rồi lại có thêm nhiều cơ hội tốt, trong công việc,
+                                                cuộc sống hay cả trong tình yêu nữa này.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="kol-item">
+                                    <div class="item-wrap">
+                                        <div class="img">
+                                            <img class="spr-lazy-img"
+                                                 data-img="{% static "assets/vn/lp08/images/kol-01.jpg" %}"/>
+                                        </div>
+                                        <div class="info">
+                                            <h4>THÁI VÂN LINH</h4>
+                                            <h5>Nữ hoàng ghế nóng Shark Tank</h5>
+                                            <p>ELSA là một ứng dụng hỗ trợ phát âm, nói và giao tiếp tiếng Anh chuẩn Mỹ
+                                                bản xứ dành cho các bạn có nhu cầu học tiếng Anh giao tiếp nhưng lại
+                                                không đủ chi phí để thuê gia sư riêng. Ứng dụng này đoạt khá nhiều giải
+                                                thưởng uy tín về công nghệ giáo dục trên thế giới. Các bạn nên cài đặt
+                                                để sử dụng nha!</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="kol-item">
+                                    <div class="item-wrap">
+                                        <div class="img">
+                                            <img class="spr-lazy-img"
+                                                 data-img="{% static "assets/vn/lp08/images/kol-02.jpg" %}"/>
+                                        </div>
+                                        <div class="info">
+                                            <h4>TRẦN QUỐC KHÁNH</h4>
+                                            <h5>MC FBNC & The Quốc Khánh Show</h5>
+                                            <p>Mình vừa đăng ký tài khoản trọn đời của ứng dụng ELSA-luyện nói tiếng
+                                                Anh. Đây là một ứng dụng trí tuệ nhân tạo do Vu Van sáng lập cách đây 4
+                                                năm. Thực sự nó quá bổ ích. Bạn tự đọc các từ, cụm từ, mẫu câu tình
+                                                huống...rồi được nàng ELSA trí tuệ nhân tạo chấm điểm và sửa sai. Thử
+                                                xem bạn phát âm được chuẩn Mỹ bao nhiêu %. Tha hồ tự luyện tập mọi lúc
+                                                mọi nơi. Càng nhiều người xài, càng nhiều dữ liệu đọc thì ELSA sẽ "máy
+                                                học" được nhiều và trở nên ngày càng chính xác. <br/>
+                                                Cảm ơn Vũ về ứng dụng này. Quá tuyệt! Worth every penny!</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="kol-item">
+                                    <div class="item-wrap">
+                                        <div class="img">
+                                            <img class="spr-lazy-img"
+                                                 data-img="{% static "assets/vn/lp08/images/kol-03.jpg" %}"/>
+                                        </div>
+                                        <div class="info">
+                                            <h4>VŨ HOÀNG MY</h4>
+                                            <h5>Đại diện VN tại Miss Universe 2012 </h5>
+                                            <p>My rất thích Elsa, là một Startup của Việt Nam mà chinh phục được top 5
+                                                thế giới về công nghệ trí tuệ nhân tạo, lại vừa gọi vốn được 7 triệu đô
+                                                từ Google. My đang dùng, rất thích, và kịch liệt khuyên bạn sử dụng nếu
+                                                bạn muốn nghe thông nói thạo tiếng Anh như một công dân toàn cầu. Anh
+                                                ngữ là “sinh ngữ” nên My cũng vẫn chung sống với nó hằng ngày, luyện tập
+                                                với Elsa hàng ngày như một người bạn, và cùng Elsa đi vòng quanh thế
+                                                giới với niềm tự hào và yêu thích.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="kol-item">
+                                    <div class="item-wrap">
+                                        <div class="img">
+                                            <img class="spr-lazy-img"
+                                                 data-img="{% static "assets/vn/images/lan-phuong.jpg" %}"/>
+                                        </div>
+                                        <div class="info">
+                                            <h4>NGUYỄN LAN PHƯƠNG</h4>
+                                            <h5>Diễn viên điện ảnh</h5>
+                                            <p>Ứng dụng học nói & giao tiếp tiếng Anh ELSA Speak là một ứng dụng có Trí
+                                                Tuệ Nhân Tạo tuyệt vời ngay trên điện thoại. Phương thấy đây là một giải
+                                                pháp học nói tiếng Anh rất hữu ích, mà vui nữa là người sáng lập lại là
+                                                người bạn cùng lớp đại học Ngoại Thương của Phương - bạn Văn Đinh Hồng
+                                                Vũ. Đây sẽ là một “cứu cánh” tuyệt vời của các bạn đấy, để có thể tăng
+                                                trình nói tiếng Anh rồi lại có thêm nhiều cơ hội tốt, trong công việc,
+                                                cuộc sống hay cả trong tình yêu nữa này.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="buttons">
+                    <a href="#section-06" class="btn-nav btn btn-primary">Đăng ký ngay</a>
+                </div>
+            </div>
+        </div>
+        <div class="section section-student section-even">
+            <div class="container">
+                <h2>Học viên nói gì về Elsa?</h2>
+                <div class="des">
+                    <p>ELSA hiện đang được sử dùng hàng ngày bởi hơn 4,000,000 học viên, giáo viên, <br
+                            class="desktop"/>trường học, và các tổ chức từ 101 quốc gia trên toàn thế giới</p>
+                </div>
+                <div class="student-list">
+                    <div class="slider-wrap">
+                        <ul>
+                            <li>
+                                <div class="student-item">
+                                    <div class="item-wrap">
+                                        <div class="img">
+                                            <img class="spr-lazy-img"
+                                                 data-img="{% static "assets/vn/lp08/images/student-01.png" %}"/>
+                                        </div>
+                                        <div class="info">
+                                            <h4>Bảo Thịnh</h4>
+                                            <p><em>Chuyên gia Digital Marketing</em><br/>
+                                                "Đây là lần đầu tiên tôi sử dụng một ứng dụng điện thoại có thể giúp tôi
+                                                luyện tập và cải thiện tiếng Anh một cách nhanh chóng và dễ dàng. Cảm ơn
+                                                Elsa!"</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="student-item">
+                                    <div class="item-wrap">
+                                        <div class="img">
+                                            <img class="spr-lazy-img"
+                                                 data-img="{% static "assets/vn/lp08/images/student-02.png" %}"/>
+                                        </div>
+                                        <div class="info">
+                                            <h4>Anh Trần</h4>
+                                            <p><em>Founder DigiSuccess</em><br/>
+                                                "Trước giờ tôi cứ nghĩ tiếng Anh của mình ổn, nhưng khi học thử Elsa tôi
+                                                mới biết tiếng Anh của tôi tệ như thế nào. Tôi thích Elsa bởi vì nó giúp
+                                                tôi cải thiện kỹ năng một cách nhanh chóng và đầy thú vị."</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="student-item">
+                                    <div class="item-wrap">
+                                        <div class="img">
+                                            <img class="spr-lazy-img"
+                                                 data-img="{% static "assets/vn/lp08/images/student-03.png" %}"/>
+                                        </div>
+                                        <div class="info">
+                                            <h4>Mai Nguyễn</h4>
+                                            <p><em>Brand Manager P&G</em><br/>
+                                                "Elsa thật sự là một ứng dụng tuyệt vời. Kỹ năng nói của tôi đã được cải
+                                                thiện mỗi ngày thông qua luyện tập với Elsa."</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="buttons">
+                    <a href="#section-06" class="btn-nav btn btn-primary">Đăng ký ngay</a>
+                </div>
+            </div>
+        </div>
+        <div class="section section-about">
+            <div class="container">
+                <div class="people-said">
+                    <h2>Truyền thông nói gì về ELSA?</h2>
+                    <div class="des">
+                        <p><b>Giải nhất cuộc thi Công Nghệ Giáo Dục toàn cầu SXSWedu® năm 2016</b> tại Mỹ do Bill Gates
+                            Foundation tài trợ. <br/>
+                            Là <b>lựa chọn đầu tư đầu tiên tại châu Á</b> của Gradient Ventures - <b>Quỹ mạo hiểm chuyên
+                                đầu tư A.I của Google</b>. <br/>
+                            Đứng đầu <b>Top ứng dụng về giáo dục</b> trên App Store tháng 03/2019. <br/>
+                            <b>Lọt top 4 công ty sử dụng AI để thay đổi thế giới</b> của Forbes.</p>
+                    </div>
+                    <div class="video-list">
+                        <div class="slider-wrap clr">
+                            <ul>
+                                <li>
+                                    <div class="video-container">
+                                        <div class="video" data-id="Rd-KqXpO2o0"></div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="video-container">
+                                        <div class="video" data-id="xt9rUXEKa9w"></div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="video-container">
+                                        <div class="video" data-id="4YO6NPmhrQ8"></div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="video-container">
+                                        <div class="video" data-id="XP5b5aCS3wc"></div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="section-06" class="section section-register">
+            <div class="container">
+                <div class="packages-wrap">
+                    <div class="section-title">
+                        <h2>ĐĂNG KÝ TÀI KHOẢN HỌC LIỀN TAY <br/>NHẬN NGAY ƯU ĐÃI TỚI 79%</h2>
+                        <h3>THỜI GIAN ƯU ĐÃI CHỈ CÒN:</h3>
+                        <div class="countdown-wrap">
+                            <div id="countdown"></div>
+                        </div>
+                    </div>
+                    <div class="packages">
+                        <div class="package-list clr">
+                            <div class="package-box">
+                                <div class="box-header">
+                                    <h4>GÓI HỌC PRO 1 NĂM</h4>
+                                    <div class="old-price">&nbsp;&nbsp;989.000&nbsp;&nbsp;</div>
+                                    <div class="new-price">795.000đ</div>
+                                </div>
+                                <div class="box-content">
+                                    <ul>
+                                        <li>Giảm 25% học phí</li>
+                                        <li>Chi phí chỉ 2.200đ/ngày</li>
+                                        <li>Sử dụng đầy đủ các tính năng PRO trong vòng 1 năm</li>
+                                    </ul>
+                                    <div class="button">
+                                        <a href="#" class="btn btn-primary btn-select" data-select="1">Chọn gói 1
+                                            năm</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="package-box package-primary">
+                                <div class="box-header">
+                                    <h4>GÓI HỌC PRO KHÔNG GIỚI HẠN</h4>
+                                    <div class="old-price">&nbsp;&nbsp;9.125.000&nbsp;&nbsp;</div>
+                                    <div class="new-price">1.995.000đ</div>
+                                </div>
+                                <div class="box-content">
+                                    <ul>
+                                        <li>Gói <b>TIẾT KIỆM</b> nhất, giảm <b>79%</b> học phí</li>
+                                        <li>Đăng ký 1 lần, học trọn đời</li>
+                                        <li>Sử dụng đầy đủ các tính năng PRO <b>vĩnh viễn</b></li>
+                                        <li>Hơn 6000+ bài học và 32+ chủ đề được <b>cập nhật liên tục</b></li>
+                                    </ul>
+                                    <div class="button">
+                                        <a href="#" class="btn btn-primary btn-select" data-select="0">Chọn gói không
+                                            giới hạn</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <form id="elsa-form" action="/new-payment" method="POST" class="form">
+                        <div class="field-row">
+                            <div class="input-wrap">
+                                <input type="text" placeholder="Tên *" class="form-control" id="name" name="name"
+                                       required="">
+                            </div>
+                        </div>
+                        <div class="field-row">
+                            <div class="input-wrap">
+                                <input type="tel" placeholder="Số điện thoại *" minlength="8" maxlength="15"
+                                       class="form-control" id="mobile" name="phone" required="">
+                            </div>
+                        </div>
+                        <div class="field-row">
+                            <div class="input-wrap">
+                                <input type="email" placeholder="Email *" class="form-control" id="email" name="email"
+                                       required="">
+                            </div>
+                        </div>
+                        <div class="field-row">
+                            <div class="input-wrap">
+                                <select id="membership" class="form-control" name="membership">
+                                    <option value="lifetime_membership">Gói học không giới hạn (1.995.000đ)</option>
+                                    <option value="one_year_credit">Gói học 1 năm (795.000đ)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="field-row">
+                            <div class="input-wrap" id="msg-err">
+                            </div>
+                        </div>
+                        <input type="hidden" name="facebook_adset" value="{{ facebook_adset }}">
+                        <input type="hidden" name="source" value="{{ source }}">
+                        <input type="hidden" name="campaign" value="{{ campaign }}">
+                        <input type="hidden" name="lead_source" value="{{ lead_source }}">
+                        <input type="hidden" name="discount_code" value="{{ discount_code }}">
+                        <div class="buttons">
+                            <button type="submit" id="btn-submit" class="btn btn-primary">
+                                ĐĂNG KÝ NGAY
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="section section-partner">
+            <div class="container">
+                <h2>CÁC ĐỐI TÁC DOANH NGHIỆP CỦA ELSA</h2>
+                <div class="slider-wrap">
+                    <ul>
+                        <li><img class="spr-lazy-img" data-img="{% static "assets/vn/lp08/images/img-partner-01.png" %}"
+                                 src="{% static "assets/vn/lp08/images/img-partner-blank.gif" %}"/></li>
+                        <li><img class="spr-lazy-img" data-img="{% static "assets/vn/lp08/images/img-partner-02.png" %}"
+                                 src="{% static "assets/vn/lp08/images/img-partner-blank.gif" %}"/></li>
+                        <li><img class="spr-lazy-img" data-img="{% static "assets/vn/lp08/images/img-partner-03.png" %}"
+                                 src="{% static "assets/vn/lp08/images/img-partner-blank.gif" %}"/></li>
+                        <li><img class="spr-lazy-img" data-img="{% static "assets/vn/lp08/images/img-partner-04.png" %}"
+                                 src="{% static "assets/vn/lp08/images/img-partner-blank.gif" %}"/></li>
+                        <li><img class="spr-lazy-img" data-img="{% static "assets/vn/lp08/images/img-partner-05.png" %}"
+                                 src="{% static "assets/vn/lp08/images/img-partner-blank.gif" %}"/></li>
+                        <li><img class="spr-lazy-img" data-img="{% static "assets/vn/lp08/images/img-partner-06.png" %}"
+                                 src="{% static "assets/vn/lp08/images/img-partner-blank.gif" %}"/></li>
+                        <li><img class="spr-lazy-img" data-img="{% static "assets/vn/lp08/images/img-partner-01.png" %}"
+                                 src="{% static "assets/vn/lp08/images/img-partner-blank.gif" %}"/></li>
+                        <li><img class="spr-lazy-img" data-img="{% static "assets/vn/lp08/images/img-partner-02.png" %}"
+                                 src="{% static "assets/vn/lp08/images/img-partner-blank.gif" %}"/></li>
+                        <li><img class="spr-lazy-img" data-img="{% static "assets/vn/lp08/images/img-partner-03.png" %}"
+                                 src="{% static "assets/vn/lp08/images/img-partner-blank.gif" %}"/></li>
+                        <li><img class="spr-lazy-img" data-img="{% static "assets/vn/lp08/images/img-partner-04.png" %}"
+                                 src="{% static "assets/vn/lp08/images/img-partner-blank.gif" %}"/></li>
+                        <li><img class="spr-lazy-img" data-img="{% static "assets/vn/lp08/images/img-partner-05.png" %}"
+                                 src="{% static "assets/vn/lp08/images/img-partner-blank.gif" %}"/></li>
+                        <li><img class="spr-lazy-img" data-img="{% static "assets/vn/lp08/images/img-partner-06.png" %}"
+                                 src="{% static "assets/vn/lp08/images/img-partner-blank.gif" %}"/></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer clr">
+                <div class="footer-left">
+                    <div class="footer-logo">
+                        <img class="spr-lazy-img" data-img="{% static "assets/vn/lp08/images/logo-footer.png" %}"
+                             alt=""/>
+                    </div>
+                    <div class="footer-contact">
+                        <ul>
+                            <li><a href="tel:0904 065 063"><img class="spr-lazy-img"
+                                                                data-img="{% static "assets/vn/lp08/images/icon-phone.png" %}"/>
+                                <span class="text">0904 065 063</span></a></li>
+                            <li><a href="mailto:support@elsanow.io"><img class="spr-lazy-img"
+                                                                         data-img="{% static "assets/vn/lp08/images/icon-mail.png" %}"/>
+                                <span class="text">support@elsanow.io</span></a></li>
+                            <li><a href="https://www.facebook.com/elsaspeakvn" target="_blank"><img class="spr-lazy-img"
+                                                                                                    data-img="{% static "assets/vn/lp08/images/icon-fb.png" %}"/>
+                                <span class="text">elsaspeakvn</span></a></li>
+                            <li><img class="spr-lazy-img"
+                                     data-img="{% static "assets/vn/lp08/images/icon-address.png" %}"/> <span
+                                    class="text">453/123 Lê Văn Sỹ, Phường 12, Quận 3, <br/>TP.HCM (VP tại Việt Nam)</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-right">
+                    <div class="slider-wrap">
+                        <ul>
+                            <li>
+                                <span><img class="spr-lazy-img"
+                                           data-img="{% static "assets/vn/lp08/images/news-01.png" %}"/></span>
+                                <span><img class="spr-lazy-img"
+                                           data-img="{% static "assets/vn/lp08/images/news-02.png" %}"/></span>
+                                <span><img class="spr-lazy-img"
+                                           data-img="{% static "assets/vn/lp08/images/news-03.png" %}"/></span>
+                                <span><img class="spr-lazy-img"
+                                           data-img="{% static "assets/vn/lp08/images/news-04.png" %}"/></span>
+                            </li>
+                            <li>
+                                <span><img class="spr-lazy-img"
+                                           data-img="{% static "assets/vn/lp08/images/news-05.png" %}"/></span>
+                                <span><img class="spr-lazy-img"
+                                           data-img="{% static "assets/vn/lp08/images/news-06.png" %}"/></span>
+                                <span><img class="spr-lazy-img"
+                                           data-img="{% static "assets/vn/lp08/images/news-07.png" %}"/></span>
+                                <span><img class="spr-lazy-img"
+                                           data-img="{% static "assets/vn/lp08/images/news-08.png" %}"/></span>
+                            </li>
+                            <li>
+                                <span><img class="spr-lazy-img"
+                                           data-img="{% static "assets/vn/lp08/images/news-09.png" %}"/></span>
+                                <span><img class="spr-lazy-img"
+                                           data-img="{% static "assets/vn/lp08/images/news-10.png" %}"/></span>
+                                <span><img class="spr-lazy-img"
+                                           data-img="{% static "assets/vn/lp08/images/news-11.png" %}"/></span>
+                                <span><img class="spr-lazy-img"
+                                           data-img="{% static "assets/vn/lp08/images/news-12.png" %}"/></span>
+                            </li>
+                            <li>
+                                <span><img class="spr-lazy-img"
+                                           data-img="{% static "assets/vn/lp08/images/news-13.png" %}"/></span>
+                                <span><img class="spr-lazy-img"
+                                           data-img="{% static "assets/vn/lp08/images/news-14.png" %}"/></span>
+                                <span><img class="spr-lazy-img"
+                                           data-img="{% static "assets/vn/lp08/images/news-15.png" %}"/></span>
+                                <span><img class="spr-lazy-img"
+                                           data-img="{% static "assets/vn/lp08/images/news-16.png" %}"/></span>
+                            </li>
+                            <li>
+                                <span><img class="spr-lazy-img"
+                                           data-img="{% static "assets/vn/lp08/images/news-17.png" %}"/></span>
+                                <span><img class="spr-lazy-img"
+                                           data-img="{% static "assets/vn/lp08/images/news-18.png" %}"/></span>
+                                <span><img class="spr-lazy-img"
+                                           data-img="{% static "assets/vn/lp08/images/news-19.png" %}"/></span>
+                                <span><img class="spr-lazy-img"
+                                           data-img="{% static "assets/vn/lp08/images/news-20.png" %}"/></span>
+                            </li>
+                            <li>
+                                <span><img class="spr-lazy-img"
+                                           data-img="{% static "assets/vn/lp08/images/news-21.png" %}"/></span>
+                                <span><img class="spr-lazy-img"
+                                           data-img="{% static "assets/vn/lp08/images/news-22.png" %}"/></span>
+                                <span><img class="spr-lazy-img"
+                                           data-img="{% static "assets/vn/lp08/images/news-23.png" %}"/></span>
+                                <span><img class="spr-lazy-img"
+                                           data-img="{% static "assets/vn/lp08/images/news-24.png" %}"/></span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                <p>Copyright © 2019 ELSA. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</div>
+
+<script src="{% static "assets/vn/lp08/js/libs.js" %}"></script>
+<script src="{% static "assets/vn/lp08/js/common.js" %}?v=0.0.1"></script>
+</body>
+</html>
