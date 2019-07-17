@@ -128,6 +128,7 @@ urlpatterns = [
 	url(r"^hienho$", views.HienHo.as_view(), name="hienho"),
 	url(r"^hoavan$", views.HoaVan.as_view(), name="hoavan"),
 	url(r"^hoctienganhnhanh$", views.HocTiengAnhNhanh.as_view(), name="hoctienganhnhanh"),
+	url(r"^hoctienganhtrondoi$", views.HocTiengAnhTronDoi.as_view(), name="hoctienganhtrondoi"),
 	# url(r"^hoctuvungcotloi$", views.TuVung.as_view(), name="hoctuvungcotloi"),
 	# url(r"^huongmysheo$", views.Huongmysheo.as_view(), name="huongmysheo"),
 	url(r"^jaxtina$", views.JaxTina.as_view(), name="jaxtina"),

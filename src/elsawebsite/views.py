@@ -730,6 +730,14 @@ class HoaVan(View):
 		"paypal_ID": "6UWD9Y2KZGCEE", #buy now
 		})
 
+class HocTiengAnhTronDoi(View):
+	def get(self, request):
+		return render(request, 'pages/misslan_template.html', {
+		"name": "Hoctienganhtrondoi",
+		"discount_code": "Hoctienganhtrondoi",
+		"paypal_ID": "94DB85ZL4ECSN", #buy now
+		})
+
 class Huongmysheo(View):
 	def get(self, request):
 		return render(request, 'pages/huongmysheo.html', {
@@ -2076,6 +2084,15 @@ class PayPal(View):
 			# row = [membership, code, formatted_date, price, discount, month]
 			row = [membership, voucher, formatted_date, amt, discount_percent, month, "PayPal"]
 			sheet.insert_row(row, index=2)
+
+		elif discount_code == 'INFHTAVN': #Dreamplex
+			sheet = client.open_by_key('19C_6wyTt3yJ_jhCkQSdYortB3rcbAkklyauVqcTK5Ao').sheet1
+			now = datetime.datetime.now()
+			month = now.strftime("%m")
+			# row = [membership, code, formatted_date, price, discount, month]
+			row = [membership, voucher, formatted_date, amt, discount_percent, month, "PayPal"]
+			sheet.insert_row(row, index=2)
+
 
 
 	def post_to_gsheet(self, tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, device):
