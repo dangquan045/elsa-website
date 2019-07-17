@@ -1464,7 +1464,7 @@ class SpeakWithAI(View):
 		return render(request, 'vn/speak_with_ai.html', {"facebook_adset": facebook_adset,
 													 "source": source,
 													 "campaign": campaign,
-													 "lead_source": "LP08",
+													 "lead_source": "LP10",
 													 "discount_code": "TELVI01"
 													 })
 
