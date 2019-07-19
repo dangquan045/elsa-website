@@ -23,6 +23,12 @@ from django.utils import timezone
 from django.conf import settings
 from zohoelsa.models import Token, Leads
 
+def get_lead_by_lead_id(lead_id, token):
+    url = "https://www.zohoapis.com/crm/v2/Leads/" + lead_id
+    headers = {"Authorization": "Zoho-oauthtoken " + token}
+    response = requests.get(url, headers=headers)
+    return response.text
+
 def refresh_token():
 	CLIENT_ID = "1000.UPDDOD1KMBF0616706JNNYMXMTDGAX"
 	CLIENT_SECRET = "8c942460d344ba841ce49c33bcd4fdeeb8f9b45037"
@@ -435,7 +441,7 @@ class NewPayment(View):
 		if check:
 			now = timezone.now()
 			time_check = now - check.created
-			if time_check.days <= 14:
+			if time_check.total_seconds() / 60 < 840:
 				return HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'))
 
 		# save lead to database
@@ -528,6 +534,162 @@ class NewPayment(View):
 				'discount_code': discount_code,
 				'is_mobile': is_mobile
 			})
+
+
+class PaymentLead(View):
+	@classmethod
+	def get_oauth_token(self):
+		CLIENT_ID = "1000.UPDDOD1KMBF0616706JNNYMXMTDGAX"
+		CLIENT_SECRET = "8c942460d344ba841ce49c33bcd4fdeeb8f9b45037"
+		REFRESH_TOKEN = "1000.93033e47b0c262fd067fd8fffc20a7af.35b88068027ab1e96e1e4f8b923191c0"
+		URL = "https://accounts.zoho.com/oauth/v2/token?refresh_token=" + REFRESH_TOKEN + "&client_id=" + CLIENT_ID + "&client_secret=" + CLIENT_SECRET + "&grant_type=refresh_token"
+		try:
+			response = requests.post(URL)
+			ACCESS_TOKEN = json.loads(response.text)["access_token"]
+			print("REQUEST ACCESS TOKEN RESPONSE: ", json.loads(response.text))
+			return ACCESS_TOKEN
+		except Exception as e:
+			logging.exception(e)
+			return ""
+
+	def get(self, request, lead_id):
+		try:
+			OAUTH_TOKEN = get_token()
+		except Exception as e:
+			logging.exception(e)
+			request.session["access_token"] = self.get_oauth_token()
+			OAUTH_TOKEN = request.session["access_token"]
+
+		if not lead_id:
+			return HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'))
+		lead_info = get_lead_by_lead_id(lead_id, OAUTH_TOKEN)
+		if lead_info:
+			json_data = json.loads(lead_info)["data"][0]
+			discount_code = 'TELVI01'
+			try:
+				email = json_data['Email']
+				membership = json_data['Package']
+				name = json_data['Full_Name']
+				phone = json_data['Phone']
+				memberships = json_data['Package']
+				lead_source = json_data['Lead_Source']
+
+			except Exception as e:
+				logging.exception(e)
+
+
+			paypal_ID = '2PJCQ3AV6RLFA'
+
+
+			amount_order = '1965000'
+			order_description = 'Khóa học nói tiếng Anh ELSA Speak Không giới hạn'
+			if membership == 'one_year_credit':
+				order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 năm'
+				amount_order = '765000'
+			if membership == 'six_months_credit':
+				order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
+				amount_order = '459000'
+			is_mobile = False
+
+			if self.isMobile(request):
+				is_mobile = True
+			try:
+				order_for_payoo = self.genarate_payoo_order(amount_order, order_description, membership, name, phone, email,
+															lead_id, discount_code)
+
+				payoo_key = settings.PAYOO_KEY.encode()
+
+				payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
+				return render(request, 'vn/pay_now_test.html',
+							  {
+								  'paypal_ID': paypal_ID,
+								  'membership': membership,
+								  'name': name,
+								  'email': email,
+								  'phone': phone,
+								  'record_id': lead_id,
+								  'memberships': memberships,
+								  'lead_source': lead_source,
+								  'discount_code': discount_code,
+								  'payoo_checksum': payoo_checksum,
+								  'order_for_payoo': order_for_payoo,
+								  'is_mobile': is_mobile
+							  })
+			except Exception as e:
+				logging.exception(e)
+
+				order_for_payoo = self.genarate_payoo_order(amount_order, order_description, membership, name, phone, email,
+															lead_id, lead_source)
+
+				payoo_key = settings.PAYOO_KEY.encode()
+
+				payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
+				return render(request, 'vn/pay_now_test.html',
+							  {
+								  'paypal_ID': paypal_ID,
+								  'membership': membership,
+								  'record_id': lead_id,
+								  'name': name,
+								  'email': email,
+								  'phone': phone,
+								  'memberships': memberships,
+								  'lead_source': lead_source,
+								  'order_for_payoo': order_for_payoo,
+								  'payoo_checksum': payoo_checksum,
+								  'discount_code': discount_code,
+								  'is_mobile': is_mobile
+							  })
+		return HttpResponseRedirect('/')
+
+	@classmethod
+	def genarate_payoo_order(self, amount_order, order_description, membership, name, phone, email, order_no, lead_source):
+
+		order_description = urllib.parse.quote(order_description)
+		shop_back_url = urllib.parse.quote('http://elsaspeak.com/payoo')
+		notify_url = urllib.parse.quote('https://elsaspeak.com/notify_payoo')
+		today = timezone.now()
+		next_day = today + datetime.timedelta(days=2)
+		order_ship_date = next_day.strftime('%d/%m/%Y')
+		validity_time = next_day.strftime('%Y%m%d%H%M%S')
+		session = '%s__%s__%s__%s'%(membership, phone, email, lead_source)
+
+		session = base64.b64encode(session.encode('utf-8'))
+
+		customer_info = '<customer>' \
+							'<name>'+name+'</name>' \
+							'<phone>'+phone+'</phone>' \
+							'<address></address>' \
+							'<email>'+email+'</email>' \
+						'</customer>'
+
+		xml_order = '<shops>' \
+						'<shop>' \
+							'<username>'+settings.PAYOO_USERNAME+'</username>' \
+							'<shop_id>'+settings.PAYOO_SHOP_ID+'</shop_id>' \
+							'<session>'+session.decode("utf-8") +'</session>' \
+							'<shop_title>'+settings.SHOP_TITLE+'</shop_title>' \
+							'<shop_domain>https://elsaspeak.com</shop_domain>' \
+							'<shop_back_url>'+shop_back_url+'</shop_back_url>' \
+							'<order_no>'+str(order_no)+'</order_no>' \
+							'<order_cash_amount>'+amount_order+'</order_cash_amount>' \
+							'<order_ship_date>'+order_ship_date+'</order_ship_date>' \
+							'<order_ship_days>1</order_ship_days>' \
+							'<order_description>'+order_description+'</order_description>' \
+							'<notify_url>'+notify_url+'</notify_url>' \
+							'<validity_time>'+validity_time+'</validity_time>' \
+							+ customer_info +\
+						'</shop>' \
+					'</shops>'
+		return xml_order
+
+	def isMobile(self, request):
+		MOBILE_AGENT_RE = re.compile(r".*(iphone|mobile|androidtouch)", re.IGNORECASE)
+
+		if MOBILE_AGENT_RE.match(request.META['HTTP_USER_AGENT']):
+			return True
+		else:
+			return False
+
 
 
 class PaymentInstapage(View):
@@ -872,7 +1034,7 @@ class Payment(View):
 		if check:
 			now = timezone.now()
 			time_check = now - check.created
-			if time_check.days <= 14:
+			if time_check.total_seconds() / 60 < 840:
 				return HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'))
 
 		# save lead to database
@@ -1239,6 +1401,7 @@ class AjaxFilters(View):
 					row[8] = lead.utm_campaign
 					row[9] = lead.facebook_adset
 					row[10] = lead.created.strftime("%d/%m/%Y %H:%M %p")
+					row[11] = '<a href="/payment-lead/%s" target="_blank">Link Payment</a>'%lead.CRMID
 					dataLists.append(row)
 
 				return HttpResponse(json.dumps({'data' : dataLists}), content_type='application/json')
@@ -1265,7 +1428,7 @@ class CheckPayment(View):
 			if check:
 				now = timezone.now()
 				time_check = now - check.created
-				if time_check.days <= 14:
+				if time_check.total_seconds() / 60 < 840:
 					can_payment = False
 
 			return HttpResponse(json.dumps({'can_payment': can_payment}), content_type='application/json')
