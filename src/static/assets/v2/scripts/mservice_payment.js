@@ -59,7 +59,7 @@ payment.payWithMomo = function () {
 }
 payment.getPrice = function () {
     if (payment.membership === 'one_year_credit') {
-        payment.price = 795000;
+        payment.price = 895000;
     }
     var price = payment.price;
     var pay_price = payment.price;

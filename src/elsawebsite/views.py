@@ -1528,6 +1528,7 @@ class ElsaVNOneYear(View):
 													 "campaign": campaign,
 													 "lead_source": "LP4-1-year",
 													 "is_one_year": True,
+													 "discount_code": "TELVI01"
 													 })
 
 class ElsaVNLifetime(View):
@@ -2251,7 +2252,7 @@ class Payoo(View):
 		if(membership == 'lifetime_membership'):
 			return 78.47
 		elif(membership == 'one_year_credit'):
-			return 22.65
+			return 12.65
 
 	def check_voucher_created(self, tx):
 		table = self.get_dynamodb_table()
@@ -2522,7 +2523,7 @@ class PayooNotify(View):
 		if (membership == 'lifetime_membership'):
 			return 78.47
 		elif (membership == 'one_year_credit'):
-			return 22.65
+			return 12.65
 
 	def check_voucher_created(self, tx):
 		table = self.get_dynamodb_table()
@@ -3460,7 +3461,7 @@ class MomoUrl(View):
 		order_description = 'Khóa học nói tiếng Anh ELSA Speak Không giới hạn'
 		if membership == 'one_year_credit':
 			order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 năm'
-			amount = '765000'
+			amount = '865000'
 		if membership == 'six_months_credit':
 			order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
 			amount = '459000'
@@ -3517,7 +3518,7 @@ class MomoReturn(View):
 		if (membership == 'lifetime_membership'):
 			return 78.47
 		elif (membership == 'one_year_credit'):
-			return 22.65
+			return 12.65
 
 	def check_voucher_created(self, tx):
 		table = self.get_dynamodb_table()
