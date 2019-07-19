@@ -475,7 +475,7 @@ class NewPayment(View):
 		order_description = 'Khóa học nói tiếng Anh ELSA Speak Không giới hạn'
 		if membership == 'one_year_credit':
 			order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 năm'
-			amount_order = '765000'
+			amount_order = '865000'
 		if membership == 'six_months_credit':
 			order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
 			amount_order = '459000'
@@ -585,7 +585,7 @@ class PaymentLead(View):
 			order_description = 'Khóa học nói tiếng Anh ELSA Speak Không giới hạn'
 			if membership == 'one_year_credit':
 				order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 năm'
-				amount_order = '765000'
+				amount_order = '865000'
 			if membership == 'six_months_credit':
 				order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
 				amount_order = '459000'
@@ -868,7 +868,7 @@ class PaymentInstapage(View):
 		order_description = 'Khóa học nói tiếng Anh ELSA Speak Không giới hạn'
 		if membership == 'one_year_credit':
 			order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 năm'
-			amount_order = '765000'
+			amount_order = '865000'
 		if membership == 'six_months_credit':
 			order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
 			amount_order = '459000'

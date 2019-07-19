@@ -873,14 +873,14 @@
 			<div class="row">
 				<div class="form-holder col-md-10 col-md-offset-1 col-xs-12">
                          {% if is_one_year %}
-                             <form  id="payment-form" action="/payment-vn-1-year" method="POST">
+                             <form  id="payment-form" action="/new-payment" method="POST">
                             <div class="row" style="margin-bottom: 10px;">
                                  <div class="col-md-12 col-xs-12 pull-right text-center">
                                      <center>
                                          <h2>
                                              <strong> ĐĂNG KÝ LIỀN TAY<br/>
                                              NHẬN NGAY ƯU ĐÃI
-                                                 <img width="70" height="70" src="{% static "assets/vn/images/20.png" %}"  style="position: absolute;top: 20px;margin-left: 10px;">
+                                                 <img width="70" height="70" src="{% static "assets/vn/images/10.png" %}"  style="position: absolute;top: 20px;margin-left: 10px;">
                                              </strong>
 
                                          </h2>
@@ -890,7 +890,7 @@
                                  </div>
                              </div>
                          {% else %}
-                             <form  id="payment-form" action="/payment-vn-lifetime" method="POST">
+                             <form  id="payment-form" action="/new-payment" method="POST">
 
                              <div class="row" style="margin-bottom: 10px;">
                                  <div class="col-md-12 col-xs-12 pull-right text-center">
@@ -918,8 +918,8 @@
 
                                             <input type="hidden" name="membership" value="one_year_credit" id="one_year_credit" style="box-shadow: none;border:0;">
                                              <p style="color: red">
-                                             Học phí không giới hạn chỉ còn <del>989,000</del>
-                                            <b style="font-size: 28px">795,000 </b>vnd
+                                             Học phí 1 năm chỉ còn <del>989,000</del>
+                                            <b style="font-size: 28px">895,000 </b>vnd
                                             </p>
                                         {% else %}
                                             <p style="color: red">
@@ -976,6 +976,7 @@
 								<input type="hidden" name="source" value="{{source}}">
 								<input type="hidden" name="campaign" value="{{campaign}}">
 								<input type="hidden" name="lead_source" value="{{lead_source}}">
+                                 <input type="hidden" name="discount_code" value="{{discount_code}}">
 								<!-- <div class="col-md-8 col-xs-12 mobile">
 									<div class="row" style="margin-bottom: 10px;">
 										<div class="col-md-12 col-xs-12" >
