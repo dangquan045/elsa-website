@@ -1432,6 +1432,25 @@ class ElsaVN(View):
 													 })
 
 
+class ElsaEvent(View):
+	def get(self, request):
+		try:
+			facebook_adset = request.GET.get('utm_medium')
+			# print("facebook_adset/", type(facebook_adset), facebook_adset)
+		except Exception as e:
+			logging.debug("try getting utm_medium failed: ", e)
+			facebook_adset = " "
+
+		source = request.GET.get('utm_source')
+		campaign = request.GET.get('utm_campaign')
+		return render(request, 'vn/new_index_event.html', {"facebook_adset": facebook_adset,
+													 "source": source,
+													 "campaign": campaign,
+													 "lead_source": "EVEIVY",
+													 "discount_code": "EVEIVY"
+													 })
+
+
 class LearnWithAI(View):
 	def get(self, request):
 		try:
@@ -3461,6 +3480,65 @@ class MomoUrl(View):
 		if membership == 'one_year_credit':
 			order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 năm'
 			amount = '765000'
+		if membership == 'six_months_credit':
+			order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
+			amount = '459000'
+		partnerCode = settings.MOMO_PARTNER_CODE
+		accessKey = settings.MOMO_ACCESS_KEY
+		serectkey = settings.MOMO_SECRET_KEY
+		orderInfo = order_description
+		returnUrl = "https://elsaspeak.com/return_momo"
+		notifyurl = "https://elsaspeak.com/notify_momo"
+		amount = amount
+		orderId = record_id
+		requestId = '%s__%s__%s__%s' % (membership, phone, email, discount_code)
+		requestId = base64.b64encode(requestId.encode('utf-8'))
+		requestType = "captureMoMoWallet"
+		extraData = name
+		rawSignature = "partnerCode=" + partnerCode + "&accessKey=" + accessKey + "&requestId=" + requestId.decode("utf-8") + "&amount=" + amount + "&orderId=" + orderId + "&orderInfo=" + orderInfo + "&returnUrl=" + returnUrl + "&notifyUrl=" + notifyurl + "&extraData=" + extraData
+		h = hmac.new(serectkey.encode(), rawSignature.encode(), hashlib.sha256)
+		signature = h.hexdigest()
+		body = {
+			'partnerCode': partnerCode,
+			'accessKey': accessKey,
+			'requestId': requestId.decode("utf-8"),
+			'amount': amount,
+			'orderId': orderId,
+			'orderInfo': orderInfo,
+			'returnUrl': returnUrl,
+			'notifyUrl': notifyurl,
+			'extraData': extraData,
+			'requestType': requestType,
+			'signature': signature
+		}
+		momo_endpoint = settings.MOMO_ENDPOINT
+		response = requests.post(momo_endpoint, json=body)
+		try:
+			return json.loads(response.text)['payUrl']
+		except Exception as e:
+			return 'https://elsaspeak.com'
+
+	def get(self, request):
+		membership = request.GET.get('membership', '')
+		email = request.GET.get('email', '')
+		record_id = request.GET.get('record_id', '')
+		name = request.GET.get('name', '')
+		phone = request.GET.get('phone', '')
+		discount_code = request.GET.get('discount_code', '')
+		pay_url = self.get_momo_pay_url(membership, email, phone, discount_code, record_id, name)
+
+		return HttpResponse(json.dumps({'pay_url': pay_url}), content_type='application/json')
+
+
+class MomoUrlEvent(View):
+
+	@classmethod
+	def get_momo_pay_url(self, membership, email, phone, discount_code, record_id, name):
+		amount = '1795000'
+		order_description = 'Khóa học nói tiếng Anh ELSA Speak Không giới hạn'
+		if membership == 'one_year_credit':
+			order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 năm'
+			amount = '659000'
 		if membership == 'six_months_credit':
 			order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
 			amount = '459000'

@@ -1,0 +1,132 @@
+$(document).ready(function () {
+    $('#acb-info').hide();
+    $('#district').hide();
+    $('#ward').hide();
+    payment.getPrice();
+    $('input:radio[name=method]').change(function () {
+        if (is_mobile === 'True') {
+            $('.select-method').removeClass('active');
+            $(this).parent().parent().addClass('active');
+        } else {
+            $('.method').removeClass('active');
+            $(this).parent().addClass('active');
+        }
+
+        payment.method = parseInt(this.value);
+        payment.getPrice();
+    });
+    $('#city').keyup(function () {
+        if (this.value.length > 0) {
+            $('#district').show();
+        } else {
+            $('#district').hide();
+        }
+    });
+    $('#district').keyup(function () {
+        if (this.value.length > 0) {
+            $('#ward').show();
+        } else {
+            $('#ward').hide();
+        }
+    });
+});
+var payment = {};
+payment.membership = MEMBERSHIP;
+payment.method = 1;
+payment.price = 1825000;
+payment.discount = 30000;
+
+payment.orderInformation = {
+    record_id: RECORD_ID,
+    email: RECORD_EMAIL,
+    name: RECORD_NAME,
+    phone: RECORD_PHONE,
+    discount_code: DISCOUNT_CODE,
+    membership: 'lifetime_membership'
+}
+payment.payWithMomo = function () {
+    payment.orderInformation.membership = $('input[name=os0]').val();
+    $.ajax({
+        type: "GET",
+        url: '/get-momo-url-event',
+        data: payment.orderInformation,
+        dataType: 'json',
+        success: function (result) {
+            location.href = result.pay_url;
+        }
+    });
+
+}
+payment.getPrice = function () {
+    if (payment.membership === 'one_year_credit') {
+        payment.price = 689000;
+    }
+    var price = payment.price;
+    var pay_price = payment.price;
+    var discount = 0;
+
+    if (payment.method === 1 || payment.method === 2) {
+        pay_price = payment.price - payment.discount;
+        discount = payment.discount;
+    }
+    pay_price = pay_price.toLocaleString('it-IT', {style: 'currency', currency: 'VND'});
+    discount = discount.toLocaleString('it-IT', {style: 'currency', currency: 'VND'});
+    price = price.toLocaleString('it-IT', {style: 'currency', currency: 'VND'});
+    $('#price').html(price);
+    $('#total_pay').html(pay_price);
+    $('#discount').html(discount);
+}
+
+payment.Order = function () {
+    if (payment.method === 1) {
+        $('#frmPayByPayoo').submit();
+    } else if (payment.method === 2) {
+        payment.payWithMomo();
+    } else if (payment.method === 3) {
+        $('#paypal-form').submit();
+    } else if (payment.method === 5) {
+        if(!payment.validate('city')){
+            alert('Vui lòng điền Tỉnh / Thành Phố');
+            return
+        }
+        if(!payment.validate('district')){
+            alert('Vui lòng điền Quận / Huyện');
+            return
+        }
+        if(!payment.validate('ward')){
+            alert('Vui lòng điền Phường / Xã');
+            return
+        }
+        if(!payment.validate('Street')){
+            alert('Vui lòng điền Địa chỉ chi tiết');
+            return
+        }
+        $('#leadsForm').submit();
+    } else {
+        var alert_text = 'Cám ơn quý học viên đã tin dùng ELSA Speak!\n' +
+            'Sau khi chuyển khoản thành công mã kích hoạt thường sẽ được gửi đến quý học viên trong 24h kể từ lúc chuyển khoản (không bao gồm cuối tuần và các ngày lễ) qua email và tin nhắn.\n' +
+            'Hotline: 0904 065 063 (9:00 - 18:00 từ Thứ 2 - Thứ 6) \n' +
+            'Email: support@elsanow.io';
+        swal({
+          title: "Cám ơn quý học viên đã tin dùng ELSA Speak!",
+          text: alert_text,
+          icon: "success"
+        });
+    }
+}
+payment.validate = function (field) {
+    if($('#'+field).val() <= 0){
+        return false
+    }
+    return true;
+}
+
+payment.showBank = function (bank) {
+    if (bank === 'ACB') {
+        $('#acb-info').show();
+        $('#vcb-info').hide();
+    } else {
+        $('#vcb-info').show();
+        $('#acb-info').hide();
+    }
+}
