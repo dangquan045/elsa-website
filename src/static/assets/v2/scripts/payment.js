@@ -111,7 +111,7 @@ payment.step2 = function () {
 				paypal_package: payment.package,
 		}
 		setTimeout(function(){
-				 popup.open('popup-step-2', '',  new EJS({url: '/assets/v2/tpl/step2.ejs'}).render(data));
+				 popup.open('popup-step-2', '',  new EJS({url: '/assets/v2/tpl/step2.ejs?v=1'}).render(data));
 				 payment.changePlan(payment.package)
 		}, 500);
 }
