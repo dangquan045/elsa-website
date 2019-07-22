@@ -525,7 +525,7 @@ class WelcomeSpecialEN(View):
 		country = _getIP(request)
 		if(country == 'VN') or request.LANGUAGE_CODE == 'vi':
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
-			paypal_code = "87BYPUDQQW4H2"
+			paypal_code = "VGLGFYH7UBDLW"
 		elif(country == 'JP') or request.LANGUAGE_CODE == 'ja':
 			page_template = 'promo_campaigns/special_jp_template.html'
 			paypal_code = "V5P6ARL85JTXC"
