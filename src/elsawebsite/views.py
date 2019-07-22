@@ -1913,6 +1913,8 @@ class PayPal(View):
 				return math.floor((1 - (amt / 75))*100)
 			elif(amt == 29.99):
 				return 28
+			elif(amt == 38.56):
+				return 15
 			return math.floor((1 - (amt / 30))*100)
 		elif(membership == 'one_month_credit'):
 			return math.floor((1 - (amt / 4))*100)
@@ -2206,7 +2208,7 @@ class PayPal(View):
 			amt = float(transaction_fields['mc_gross'])
 			if (amt == 79.99 or amt == 98.99 or amt == 64 or amt == 90.26 or amt == 122.00 or amt == 72.00 or amt == 75.99 or amt == 85.81 or amt == 99.99):
 				membership = 'lifetime_membership'
-			elif (amt == 23.99  or amt == 26.99 or amt == 29.99 or amt == 43.00 or amt == 52.99 or amt == 34.35 or amt == 59.99):
+			elif (amt == 23.99  or amt == 26.99 or amt == 29.99 or amt == 43.00 or amt == 52.99 or amt == 34.35 or amt == 59.99 or amt == 38.56):
 				membership = 'one_year_credit'
 			elif (amt == 17.52 or amt == 16.19 or amt == 17.99 or amt == 21.34 or amt == 18.99 or amt == 16.99):
 				membership = 'six_months_credit'
