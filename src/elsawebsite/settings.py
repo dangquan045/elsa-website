@@ -251,3 +251,7 @@ MOMO_ENDPOINT = 'https://payment.momo.vn/gw_payment/transactionProcessor'
 MOMO_PARTNER_CODE = 'MOMOHTVH20190312'
 MOMO_ACCESS_KEY = 'FJt0NkSoJ7MMCibQ'
 MOMO_SECRET_KEY = 'KW9rrww43tojTlnr9ONb33tUZPEL3uN7'
+
+
+SMS_SERVICE_URL = 'http://sms.elsanow.co'
+WEBHOOK_ZOHO_TOKEN = 'ElsaZohoXXXXXXX'

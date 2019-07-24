@@ -4,100 +4,142 @@ from django.conf import settings
 from django.views import View
 from api.models import CodID
 from api.config import voucher_json, prices, discount
+from elsawebsite.payment import (send_to_fpt_cod, update_deal_on_zoho, send_email, post_to_gsheet, convert_lead_to_deal,
+                                 get_contact_id_from_deal_zoho, get_email_from_contact_zoho)
 import hashlib
 import json
 import logging
 import requests
 
+
 class Vouchers(View):
-	def create_voucher(self, session_token, voucher_json):
-		VOUCHER_URL = settings.VOUCHER_CREATION_URL
-		TOKEN = settings.PRODUCTION_TOKEN
-		headers = {"x-access-token": TOKEN, "x-session-token": session_token}
-		body = voucher_json
-		print(body)
-		try:
-			response = requests.post(VOUCHER_URL, headers=headers, json=body, verify=False)
-			print("response", response.text)
-			obj = json.loads(response.text)
+    def create_voucher(self, session_token, voucher_json):
+        VOUCHER_URL = settings.VOUCHER_CREATION_URL
+        TOKEN = settings.PRODUCTION_TOKEN
+        headers = {"x-access-token": TOKEN, "x-session-token": session_token}
+        body = voucher_json
+        print(body)
+        try:
+            response = requests.post(VOUCHER_URL, headers=headers, json=body, verify=False)
+            print("response", response.text)
+            obj = json.loads(response.text)
 
-			return obj["vouchers"]
-		except Exception as e:
-			logging.exception(e)
+            return obj["vouchers"]
+        except Exception as e:
+            logging.exception(e)
 
-	def get_session_token(self):
-		LOGIN_URL = settings.VOUCHER_LOGIN_URL
-		TOKEN = settings.PRODUCTION_TOKEN
-		headers = {"x-access-token": TOKEN}
-		body = {"email":"voucher@elsanow.io","password":"vienvien2elsa"}
-		try:
-			response = requests.post(LOGIN_URL, headers=headers, json=body, verify=False)
-			session_token = json.loads(response.text)['session']
-			return session_token
-		except Exception as e:
-			logging.exception(e)
+    def get_session_token(self):
+        LOGIN_URL = settings.VOUCHER_LOGIN_URL
+        TOKEN = settings.PRODUCTION_TOKEN
+        headers = {"x-access-token": TOKEN}
+        body = {"email": "voucher@elsanow.io", "password": "vienvien2elsa"}
+        try:
+            response = requests.post(LOGIN_URL, headers=headers, json=body, verify=False)
+            session_token = json.loads(response.text)['session']
+            return session_token
+        except Exception as e:
+            logging.exception(e)
 
 
 # Create your views here.
 class FPTGetCode(View):
-	get_session_token = Vouchers.get_session_token
-	create_voucher = Vouchers.create_voucher
+    get_session_token = Vouchers.get_session_token
+    create_voucher = Vouchers.create_voucher
 
-	def check_hash(self, hash_param, membership_param, phone_param, content_sms):
-		m = hashlib.sha256()
-		m.update(bytes(phone_param, 'utf-8'))
-		m.update(bytes(content_sms, 'utf-8'))
-		m.update(bytes(membership_param, 'utf-8'))
-		m.update(bytes("elsafpt", 'utf-8'))
-		print(m.hexdigest())
-		if hash_param == m.hexdigest():
-			return True
-		return False
+    def check_hash(self, hash_param, membership_param, phone_param, content_sms):
+        m = hashlib.sha256()
+        m.update(bytes(phone_param, 'utf-8'))
+        m.update(bytes(content_sms, 'utf-8'))
+        m.update(bytes(membership_param, 'utf-8'))
+        m.update(bytes("elsafpt", 'utf-8'))
+        print(m.hexdigest())
+        if hash_param == m.hexdigest():
+            return True
+        return False
 
-	def check_membership(self, membership_param):
-		memberships = prices.keys()
-		if membership_param in memberships:
-			return True
-		return False
+    def check_membership(self, membership_param):
+        memberships = prices.keys()
+        if membership_param in memberships:
+            return True
+        return False
 
-	def check_phone(self, phone_param):
-		if len(phone_param) == 11:
-			return True
-		return False
+    def check_phone(self, phone_param):
+        if len(phone_param) <= 11:
+            return True
+        return False
 
-	def check_content_sms(self, content_sms):
-		return CodID.objects.filter(id=content_sms).exists()
+    def check_content_sms(self, content_sms):
+        return CodID.objects.filter(id=content_sms).exists()
 
-	def updateDatabase(self, codID, voucher):
-		c = CodID(id=codID)
-		c.voucher_code = voucher
-		c.save()
+    def updateDatabase(self, codID, voucher):
+        c = CodID(id=codID)
+        c.voucher_code = voucher
+        c.save()
 
-	def post(self, request):
-		data = json.loads(request.body)
-		print(data)
-		content_sms = data["content_sms"]
-		hash_param = data["hash"]
-		phone_param = data["phone"]
-		membership_param = data["membership"]
+    def post(self, request):
 
-		if(not self.check_hash(hash_param, membership_param, phone_param, content_sms)):
-			return HttpResponse(json.dumps({"msg" : "invalid hash"}), content_type='application/json', status = 403)
+        data = json.loads(request.body.decode('utf-8'))
+        content_sms = data["content_sms"]
+        hash_param = data["hash"]
+        phone_param = data["phone"]
+        membership_param = data["membership"]
+        try:
+            deal_id = data["deal_id"]
+        except Exception as e:
+            deal_id = 0
 
-		if(not self.check_membership(membership_param)):
-			return HttpResponse(json.dumps({"msg" : "invalid membership"}), content_type='application/json', status = 400)
+        if not self.check_hash(hash_param, membership_param, phone_param, content_sms):
+            return HttpResponse(json.dumps({"msg": "invalid hash"}), content_type='application/json', status=403)
 
-		if (not self.check_phone(phone_param)):
-			return HttpResponse(json.dumps({"msg" : "phone must be 10 digits"}), content_type='application/json', status = 400)
+        if not self.check_membership(membership_param):
+            return HttpResponse(json.dumps({"msg": "invalid membership"}), content_type='application/json', status=400)
 
-		if (not self.check_content_sms(content_sms)):
-			return HttpResponse(json.dumps({"msg" : "invalid content_sms"}), content_type='application/json', status = 404)
+        if not self.check_phone(phone_param):
+            return HttpResponse(json.dumps({"msg": "phone must be 10 digits"}), content_type='application/json',
+                                status=400)
 
-		# voucher_json["value"] = membership_param
-		# voucher_json["amount"] = prices[membership_param]
-		# voucher_json["discount"] = discount[membership_param]
-		# session_token = self.get_session_token()
-		# voucher = self.create_voucher(session_token, voucher_json)
+        if (not self.check_content_sms(content_sms)):
+        	return HttpResponse(json.dumps({"msg" : "invalid content_sms"}), content_type='application/json', status = 404)
+
+        # voucher_json["value"] = membership_param
+        # voucher_json["amount"] = prices[membership_param]
+        # voucher_json["discount"] = discount[membership_param]
+        # session_token = self.get_session_token()
+        # voucher = self.create_voucher(session_token, voucher_json)
+        voucher = ["VOUCHER-%s" % membership_param]
+        contact_id = get_contact_id_from_deal_zoho(deal_id)
+        if contact_id:
+            customer_email = get_email_from_contact_zoho(contact_id)
+            if customer_email:
+                send_email(customer_email, customer_email, voucher, 'TELVI01', 'VN')
+
+        update_deal_on_zoho(deal_id, voucher)
+
+        return HttpResponse(json.dumps({'voucher': voucher}), content_type='application/json', status=200)
 
 
-		return HttpResponse(json.dumps({'voucher' : "TESTFPTVOUCHERCODE"}), content_type='application/json', status=200)
+class WebhookZoho(View):
+
+    def post(self, request):
+
+        token_hook = request.POST.get('Token-Hook', '')
+        amount = request.POST.get('amount', '')
+        deal_id = request.POST.get('deal_id', '')
+        package_sold = request.POST.get('package_sold', '')
+        payment_method = request.POST.get('payment_method', '')
+        phone = request.POST.get('phone', '')
+        deal_name = request.POST.get('deal_name', '')
+        email = request.POST.get('email', '')
+
+        if token_hook != settings.WEBHOOK_ZOHO_TOKEN:
+            return HttpResponse(json.dumps({'msg': "invalid hash"}), content_type='application/json',
+                                status=401)
+        if payment_method != 'COD':
+            return HttpResponse(json.dumps({'msg': "Payment method must be COD"}), content_type='application/json',
+                                status=400)
+        membership = 'lifetime_membership'
+        if package_sold == 'Khóa học nói tiếng Anh ELSA Speak 1 năm':
+            membership = 'one_year_credit'
+
+        send_to_fpt_cod(deal_name, email, phone, membership, deal_id)
+        return HttpResponse(json.dumps({'voucher': "TESTFPTVOUCHERCODE"}), content_type='application/json', status=200)

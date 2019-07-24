@@ -40,7 +40,7 @@ def send_email(name, to_email, voucher_list, discount_code, country):
 
 
 def login_to_fpt():
-    FPT_LOGIN_URL = 'http://sms.elsanow.co/api/v1/login'
+    FPT_LOGIN_URL = settings.SMS_SERVICE_URL + '/api/v1/login'
     body = {"email": 'admin@gmail.com', "password": '123456'}
     response = requests.post(FPT_LOGIN_URL, json=body)
     token = False
@@ -53,11 +53,31 @@ def send_to_fpt(name, email, voucher_list, phone, membership, payment_method):
     token = login_to_fpt()
     if token:
         for voucher in voucher_list:
-            FPT_API_URL = 'http://sms.elsanow.co/api/v1/orders/create-order'
+            FPT_API_URL = settings.SMS_SERVICE_URL + '/api/v1/orders/create-order'
             body = {"phone": phone, "payment_method": payment_method, "email": email, "name": name, "payment_status": 1,
                     "delivery_status_code": 0, "product_code": membership, "voucher_code": voucher}
             headers = {"Authorization": 'Bearer %s' % token}
             response = requests.post(FPT_API_URL, headers=headers, json=body)
+
+
+def send_to_fpt_cod(name, email, phone, membership, deal_id):
+    token = login_to_fpt()
+    if token:
+        FPT_API_URL = settings.SMS_SERVICE_URL + '/api/v1/orders/create-order'
+        body = {"phone": phone, "payment_method": 'COD', "email": email, "name": name, "payment_status": 0,
+                "delivery_status_code": 0, "product_code": membership, "deal_id": deal_id}
+        headers = {"Authorization": 'Bearer %s' % token}
+        response = requests.post(FPT_API_URL, headers=headers, json=body)
+
+
+def update_cod_success(voucher_list, fpt_id):
+    token = login_to_fpt()
+    if token:
+        FPT_API_URL = settings.SMS_SERVICE_URL + '/api/v1/orders/create-order'
+        body = {"phone": phone, "payment_method": 'COD', "email": email, "name": name, "payment_status": 0,
+                "delivery_status_code": 0, "product_code": membership, "deal_id": deal_id}
+        headers = {"Authorization": 'Bearer %s' % token}
+        response = requests.post(FPT_API_URL, headers=headers, json=body)
 
 
 def post_to_gsheet(tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, device,
@@ -125,3 +145,48 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
     }
     response = requests.post(url, json=data, headers=headers)
     return True
+
+
+def update_deal_on_zoho(record_id, voucher_list):
+    token = get_token()
+    url = "https://www.zohoapis.com/crm/v2/Deals/" + record_id
+    now = datetime.datetime.now()
+    closing_date = now.strftime("%Y-%m-%d")
+    headers = {"Authorization": "Zoho-oauthtoken " + token}
+    code = ', '.join(voucher_list)
+    data = {
+        "data": [
+            {
+                "Closing_Date": closing_date,
+                "Stage": 'Closed Won',
+                "Code": str(code)
+            }
+        ]
+    }
+    response = requests.put(url, json=data, headers=headers)
+    return True
+
+
+def get_contact_id_from_deal_zoho(record_id):
+    token = get_token()
+    url = "https://www.zohoapis.com/crm/v2/Deals/" + record_id + "?fields=Contact_Name"
+    headers = {"Authorization": "Zoho-oauthtoken " + token}
+    response = requests.get(url, headers=headers)
+    try:
+        contact_id = json.loads(response.text)['data'][0]['Contact_Name']['id']
+    except Exception as e:
+        contact_id = False
+    return contact_id
+
+
+def get_email_from_contact_zoho(contact_id):
+    token = get_token()
+    url = "https://www.zohoapis.com/crm/v2/Contacts/" + contact_id + "?fields=Email"
+    headers = {"Authorization": "Zoho-oauthtoken " + token}
+
+    response = requests.get(url, headers=headers)
+    try:
+        email = json.loads(response.text)['data'][0]['Email']
+    except Exception as e:
+        email = False
+    return email

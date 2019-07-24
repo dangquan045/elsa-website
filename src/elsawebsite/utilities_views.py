@@ -1377,11 +1377,15 @@ class AjaxFilters(View):
 				end_date = timezone.now()
 
 
+
 			tz = pytz.timezone(time_zone)
 			created = timezone.make_aware(created, tz)
 			end_date = timezone.make_aware(end_date, tz)
 
-
+			print('---debug---')
+			print(created)
+			print(end_date)
+			print('---end debug---')
 			leads = Leads.objects.filter(phone__contains=phone,
 										 facebook_adset__contains=facebook_adset,
 										 utm_source__contains=lead_source,
@@ -1390,6 +1394,7 @@ class AjaxFilters(View):
 				dataLists = []
 				for lead in leads:
 					row = {}
+					lead.created = timezone.make_aware(lead.created, tz)
 					row[0] = lead.membership
 					row[1] = lead.name
 					row[2] = lead.phone
