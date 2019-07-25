@@ -111,7 +111,7 @@ class FPTGetCode(View):
         if contact_id:
             customer_info = get_info_from_contact_zoho(contact_id)
             if customer_info['Email']:
-                send_email(customer_email, customer_email, voucher, 'TELVI01', 'VN')
+                send_email(customer_info['Email'], customer_info['Email'], voucher, 'TELVI01', 'VN')
 
         update_deal_on_zoho(deal_id, voucher)
 
