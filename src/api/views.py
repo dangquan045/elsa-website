@@ -5,7 +5,7 @@ from django.views import View
 from api.models import CodID
 from api.config import voucher_json, prices, discount
 from elsawebsite.payment import (send_to_fpt_cod, update_deal_on_zoho, send_email, post_to_gsheet, convert_lead_to_deal,
-                                 get_contact_id_from_deal_zoho, get_email_from_contact_zoho)
+                                 get_contact_id_from_deal_zoho, get_info_from_contact_zoho)
 import hashlib
 import json
 import logging
@@ -109,8 +109,8 @@ class FPTGetCode(View):
         voucher = ["VOUCHER-%s" % membership_param]
         contact_id = get_contact_id_from_deal_zoho(deal_id)
         if contact_id:
-            customer_email = get_email_from_contact_zoho(contact_id)
-            if customer_email:
+            customer_info = get_info_from_contact_zoho(contact_id)
+            if customer_info['Email']:
                 send_email(customer_email, customer_email, voucher, 'TELVI01', 'VN')
 
         update_deal_on_zoho(deal_id, voucher)
@@ -138,7 +138,7 @@ class WebhookZoho(View):
             return HttpResponse(json.dumps({'msg': "Payment method must be COD"}), content_type='application/json',
                                 status=400)
         membership = 'lifetime_membership'
-        if package_sold == 'Khóa học nói tiếng Anh ELSA Speak 1 năm':
+        if package_sold.lower() == 'khoá học nói tiếng anh elsa 1 năm':
             membership = 'one_year_credit'
 
         send_to_fpt_cod(deal_name, email, phone, membership, deal_id)

@@ -16,11 +16,12 @@ import base64
 import xmltodict
 import hmac
 import uuid
+import re
 # from urllib.parse import unquote
 
 from boto3.dynamodb.conditions import Key, Attr
 from oauth2client.service_account import ServiceAccountCredentials
-
+from django.utils import timezone
 from django.conf import settings
 from django.contrib.gis.geoip2 import GeoIP2
 from django.core.mail import EmailMultiAlternatives
@@ -30,9 +31,9 @@ from django.template.loader import get_template
 from django.template import Context
 from django.views.generic import TemplateView
 from django.views import View
-from django.http import HttpResponse
+from django.http import (HttpResponse, HttpResponseRedirect)
 from django.utils import translation
-from .payment import (send_to_fpt, send_email, post_to_gsheet, convert_lead_to_deal)
+from .payment import (send_to_fpt, send_email, post_to_gsheet, convert_lead_to_deal, get_deal_from_deal_zoho, get_info_from_contact_zoho, update_payment_deal_on_zoho)
 reader = GeoIP2(settings.GEOIP_PATH)
 
 def _getIP(request):
@@ -2412,6 +2413,7 @@ class Payoo(View):
 			name = fields[2]
 			customer_email = fields[2]
 			discount_code = fields[3]
+			type = fields[4]
 			customer_country = 'VN'
 
 			if(customer_country == 'VN'):
@@ -2442,12 +2444,15 @@ class Payoo(View):
 			if voucher_created == False:
 				session_token = self.get_session_token()
 				voucher_list = self.get_voucher(session_token, voucher_json)
-				post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code),
-							   str(membership), totalAmount, device, phone, 'PAYOO')
 				self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
 				send_email(customer_email, customer_email, voucher_list, discount_code, customer_country)
+				post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code),
+							   str(membership), totalAmount, device, phone, 'PAYOO')
 				send_to_fpt(name, customer_email, voucher_list, phone, str(membership), 'PAYOO')
-				convert_lead_to_deal(tx, 'Payoo', vnd_amount, name, voucher_list)
+				if type == 'DEAL':
+					update_payment_deal_on_zoho(orderId, voucher_list, 'PAYOO')
+				else:
+					convert_lead_to_deal(tx, 'Payoo', vnd_amount, name, voucher_list)
 				return render(request, page_template, {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
 			else:
 				voucher_list = self.get_voucher_list(tx)
@@ -2513,6 +2518,7 @@ class Payoo(View):
 			name = fields[2]
 			customer_email = fields[2]
 			discount_code = fields[3]
+			type = fields[4]
 			customer_country = 'VN'
 
 			if(customer_country == 'VN'):
@@ -2726,6 +2732,7 @@ class PayooNotify(View):
 			phone = fields[1]
 			customer_email = fields[2]
 			discount_code = fields[3]
+			type = fields[4]
 			customer_country = 'VN'
 
 
@@ -2748,12 +2755,16 @@ class PayooNotify(View):
 			if voucher_created == False:
 				session_token = self.get_session_token()
 				voucher_list = self.get_voucher(session_token, voucher_json)
+				self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code),
+									  str(membership))
+				send_email(customer_name, customer_email, voucher_list, discount_code, customer_country)
 				post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code),
 							   str(membership), totalAmount, 'IPN', phone, 'PAYOO')
-				self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
-				send_email(customer_name, customer_email, voucher_list, discount_code, customer_country)
 				send_to_fpt(customer_name, customer_email, voucher_list, phone, str(membership), 'PAYOO')
-				convert_lead_to_deal(tx, 'Payoo', vnd_amount, customer_name, voucher_list)
+				if type == 'DEAL':
+					update_payment_deal_on_zoho(orderId, voucher_list, 'PAYOO')
+				else:
+					convert_lead_to_deal(tx, 'Payoo', vnd_amount, customer_name, voucher_list)
 
 			return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
 		else:
@@ -2816,6 +2827,7 @@ class PayooNotify(View):
 			name = fields[2]
 			customer_email = fields[2]
 			discount_code = fields[3]
+			type = fields[4]
 			customer_country = 'VN'
 
 			if(customer_country == 'VN'):
@@ -2846,12 +2858,16 @@ class PayooNotify(View):
 			if voucher_created == False:
 				session_token = self.get_session_token()
 				voucher_list = self.get_voucher(session_token, voucher_json)
+				self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code),
+									  str(membership))
+				self.send_email(customer_email, customer_email, voucher_list, discount_code, customer_country)
 				post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code),
 							   str(membership), totalAmount, device, phone, 'PAYOO')
-				self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
-				self.send_email(customer_email, customer_email, voucher_list, discount_code, customer_country)
 				send_to_fpt(name, customer_email, voucher_list, phone, str(membership), 'PAYOO')
-				convert_lead_to_deal(tx, 'Payoo', vnd_amount, name, voucher_list)
+				if type == 'DEAL':
+					update_payment_deal_on_zoho(orderId, voucher_list, 'PAYOO')
+				else:
+					convert_lead_to_deal(tx, 'Payoo', vnd_amount, name, voucher_list)
 				return render(request, page_template, {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
 			else:
 				voucher_list = self.get_voucher_list(tx)
@@ -3477,7 +3493,7 @@ def get_device(request):
 class MomoUrl(View):
 
 	@classmethod
-	def get_momo_pay_url(self, membership, email, phone, discount_code, record_id, name):
+	def get_momo_pay_url(self, membership, email, phone, discount_code, record_id, name, type):
 		amount = '1965000'
 		order_description = 'Khóa học nói tiếng Anh ELSA Speak Không giới hạn'
 		if membership == 'one_year_credit':
@@ -3486,6 +3502,8 @@ class MomoUrl(View):
 		if membership == 'six_months_credit':
 			order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
 			amount = '459000'
+		if not type:
+			type = 'LEAD'
 		partnerCode = settings.MOMO_PARTNER_CODE
 		accessKey = settings.MOMO_ACCESS_KEY
 		serectkey = settings.MOMO_SECRET_KEY
@@ -3494,7 +3512,7 @@ class MomoUrl(View):
 		notifyurl = "https://elsaspeak.com/notify_momo"
 		amount = amount
 		orderId = record_id
-		requestId = '%s__%s__%s__%s' % (membership, phone, email, discount_code)
+		requestId = '%s__%s__%s__%s__%s' % (membership, phone, email, discount_code, type)
 		requestId = base64.b64encode(requestId.encode('utf-8'))
 		requestType = "captureMoMoWallet"
 		extraData = name
@@ -3528,7 +3546,8 @@ class MomoUrl(View):
 		name = request.GET.get('name', '')
 		phone = request.GET.get('phone', '')
 		discount_code = request.GET.get('discount_code', '')
-		pay_url = self.get_momo_pay_url(membership, email, phone, discount_code, record_id, name)
+		type = request.GET.get('type', 'LEAD')
+		pay_url = self.get_momo_pay_url(membership, email, phone, discount_code, record_id, name, type)
 
 		return HttpResponse(json.dumps({'pay_url': pay_url}), content_type='application/json')
 
@@ -3536,7 +3555,7 @@ class MomoUrl(View):
 class MomoUrlEvent(View):
 
 	@classmethod
-	def get_momo_pay_url(self, membership, email, phone, discount_code, record_id, name):
+	def get_momo_pay_url(self, membership, email, phone, discount_code, record_id, name, type):
 		amount = '1795000'
 		order_description = 'Khóa học nói tiếng Anh ELSA Speak Không giới hạn'
 		if membership == 'one_year_credit':
@@ -3545,6 +3564,9 @@ class MomoUrlEvent(View):
 		if membership == 'six_months_credit':
 			order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
 			amount = '459000'
+
+		if not type:
+			type = 'LEAD'
 		partnerCode = settings.MOMO_PARTNER_CODE
 		accessKey = settings.MOMO_ACCESS_KEY
 		serectkey = settings.MOMO_SECRET_KEY
@@ -3553,7 +3575,7 @@ class MomoUrlEvent(View):
 		notifyurl = "https://elsaspeak.com/notify_momo"
 		amount = amount
 		orderId = record_id
-		requestId = '%s__%s__%s__%s' % (membership, phone, email, discount_code)
+		requestId = '%s__%s__%s__%s__%s' % (membership, phone, email, discount_code, type)
 		requestId = base64.b64encode(requestId.encode('utf-8'))
 		requestType = "captureMoMoWallet"
 		extraData = name
@@ -3587,7 +3609,8 @@ class MomoUrlEvent(View):
 		name = request.GET.get('name', '')
 		phone = request.GET.get('phone', '')
 		discount_code = request.GET.get('discount_code', '')
-		pay_url = self.get_momo_pay_url(membership, email, phone, discount_code, record_id, name)
+		type = request.GET.get('type', '')
+		pay_url = self.get_momo_pay_url(membership, email, phone, discount_code, record_id, name, type)
 
 		return HttpResponse(json.dumps({'pay_url': pay_url}), content_type='application/json')
 
@@ -3745,6 +3768,7 @@ class MomoReturn(View):
 			name = extraData
 			customer_email = fields[2]
 			discount_code = fields[3]
+			type = fields[4]
 
 			if(country == 'VN'):
 				page_template = 'pages/payment/new-vn.html'
@@ -3781,11 +3805,15 @@ class MomoReturn(View):
 				voucher_list = self.get_voucher(session_token, voucher_json)
 				self.post_to_dynamodb(orderId, discount_percent, voucher_list, customer_email, str(discount_code),
 									  str(membership))
+				send_email(name, customer_email, voucher_list, discount_code, country)
 				post_to_gsheet(orderId, discount_percent, voucher_list, customer_email, str(discount_code),
 							   str(membership), amount, device, phone, 'MOMO')
-				send_email(name, customer_email, voucher_list, discount_code, country)
 				send_to_fpt(name, customer_email, voucher_list, phone, str(membership), 'MOMO')
-				convert_lead_to_deal(orderId, 'MoMo', vnd_amount, name, voucher_list)
+				if type == 'DEAL':
+					update_payment_deal_on_zoho(orderId, voucher_list, 'MOMO')
+				else:
+					convert_lead_to_deal(orderId, 'MoMo', vnd_amount, name, voucher_list)
+
 				return render(request, page_template, {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
 			else:
 				voucher_list = self.get_voucher_list(orderId)
@@ -3852,6 +3880,7 @@ class MomoReturn(View):
 			name = extraData
 			customer_email = fields[2]
 			discount_code = fields[3]
+			type = fields[4]
 
 			if(country == 'VN'):
 				page_template = 'pages/payment/new-vn.html'
@@ -3876,3 +3905,141 @@ class MomoReturn(View):
 						   'discount_code': discount_code})
 		else:
 			return render(request, 'pages/paypal-vn.html', {"error_message": "Your payment did not go through. Please try again"})
+
+
+class PaymentDeal(View):
+
+	def get(self, request, deal_id):
+		if not deal_id:
+			return HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'))
+		deal_info = get_deal_from_deal_zoho(deal_id)
+		if deal_info:
+
+			discount_code = 'TELVI01'
+			try:
+				customer_info = get_info_from_contact_zoho(deal_info['Contact_Name']['id'])
+				membership = 'lifetime_membership'
+				if deal_info['Package_sold'].lower() == 'khoá học nói tiếng anh elsa 1 năm':
+					membership = 'one_year_credit'
+				email = customer_info['Email']
+				name = customer_info['Full_Name']
+				phone = customer_info['Phone']
+				lead_source = ''
+
+			except Exception as e:
+				logging.exception(e)
+				return HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'))
+			if not email:
+				return HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'))
+			paypal_ID = '2PJCQ3AV6RLFA'
+
+			amount_order = '1965000'
+			order_description = 'Khóa học nói tiếng Anh ELSA Speak Không giới hạn'
+			if membership == 'one_year_credit':
+				order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 năm'
+				amount_order = '865000'
+			if membership == 'six_months_credit':
+				order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
+				amount_order = '459000'
+			is_mobile = False
+
+			if self.isMobile(request):
+				is_mobile = True
+
+			try:
+				order_for_payoo = self.genarate_payoo_order(amount_order, order_description, membership, name, phone, email,
+															deal_id, discount_code)
+
+				payoo_key = settings.PAYOO_KEY.encode()
+
+				payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
+				return render(request, 'vn/pay_now_test.html',
+							  {
+								  'paypal_ID': paypal_ID,
+								  'membership': membership,
+								  'name': name,
+								  'type': 'DEAL',
+								  'email': email,
+								  'phone': phone,
+								  'record_id': deal_id,
+								  'lead_source': lead_source,
+								  'discount_code': discount_code,
+								  'payoo_checksum': payoo_checksum,
+								  'order_for_payoo': order_for_payoo,
+								  'is_mobile': is_mobile
+							  })
+			except Exception as e:
+				logging.exception(e)
+
+				order_for_payoo = self.genarate_payoo_order(amount_order, order_description, membership, name, phone, email,
+															deal_id, lead_source)
+
+				payoo_key = settings.PAYOO_KEY.encode()
+
+				payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
+				return render(request, 'vn/pay_now_test.html',
+							  {
+								  'paypal_ID': paypal_ID,
+								  'membership': membership,
+								  'record_id': deal_id,
+								  'name': name,
+								  'email': email,
+								  'type': 'DEAL',
+								  'phone': phone,
+								  'memberships': memberships,
+								  'lead_source': lead_source,
+								  'order_for_payoo': order_for_payoo,
+								  'payoo_checksum': payoo_checksum,
+								  'discount_code': discount_code,
+								  'is_mobile': is_mobile
+							  })
+		return HttpResponseRedirect('/')
+
+	@classmethod
+	def genarate_payoo_order(self, amount_order, order_description, membership, name, phone, email, order_no, lead_source):
+
+		order_description = urllib.parse.quote(order_description)
+		shop_back_url = urllib.parse.quote('http://elsaspeak.com/payoo')
+		notify_url = urllib.parse.quote('https://elsaspeak.com/notify_payoo')
+		today = timezone.now()
+		next_day = today + datetime.timedelta(days=2)
+		order_ship_date = next_day.strftime('%d/%m/%Y')
+		validity_time = next_day.strftime('%Y%m%d%H%M%S')
+		session = '%s__%s__%s__%s__DEAL'%(membership, phone, email, lead_source)
+
+		session = base64.b64encode(session.encode('utf-8'))
+
+		customer_info = '<customer>' \
+							'<name>'+name+'</name>' \
+							'<phone>'+phone+'</phone>' \
+							'<address></address>' \
+							'<email>'+email+'</email>' \
+						'</customer>'
+
+		xml_order = '<shops>' \
+						'<shop>' \
+							'<username>'+settings.PAYOO_USERNAME+'</username>' \
+							'<shop_id>'+settings.PAYOO_SHOP_ID+'</shop_id>' \
+							'<session>'+session.decode("utf-8") +'</session>' \
+							'<shop_title>'+settings.SHOP_TITLE+'</shop_title>' \
+							'<shop_domain>https://elsaspeak.com</shop_domain>' \
+							'<shop_back_url>'+shop_back_url+'</shop_back_url>' \
+							'<order_no>'+str(order_no)+'</order_no>' \
+							'<order_cash_amount>'+amount_order+'</order_cash_amount>' \
+							'<order_ship_date>'+order_ship_date+'</order_ship_date>' \
+							'<order_ship_days>1</order_ship_days>' \
+							'<order_description>'+order_description+'</order_description>' \
+							'<notify_url>'+notify_url+'</notify_url>' \
+							'<validity_time>'+validity_time+'</validity_time>' \
+							+ customer_info +\
+						'</shop>' \
+					'</shops>'
+		return xml_order
+
+	def isMobile(self, request):
+		MOBILE_AGENT_RE = re.compile(r".*(iphone|mobile|androidtouch)", re.IGNORECASE)
+
+		if MOBILE_AGENT_RE.match(request.META['HTTP_USER_AGENT']):
+			return True
+		else:
+			return False

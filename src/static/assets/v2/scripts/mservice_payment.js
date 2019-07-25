@@ -42,6 +42,7 @@ payment.orderInformation = {
     name: RECORD_NAME,
     phone: RECORD_PHONE,
     discount_code: DISCOUNT_CODE,
+    type: type,
     membership: 'lifetime_membership'
 }
 payment.payWithMomo = function () {

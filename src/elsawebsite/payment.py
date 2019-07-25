@@ -131,7 +131,6 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
             {
                 "overwrite": True,
                 "notify_lead_owner": True,
-                "notify_new_entity_owner": True,
                 "Deals": {
                     "Payment_method": payment_method,
                     "Deal_Name": deal_name,
@@ -167,6 +166,27 @@ def update_deal_on_zoho(record_id, voucher_list):
     return True
 
 
+def update_payment_deal_on_zoho(record_id, voucher_list, method):
+    token = get_token()
+    url = "https://www.zohoapis.com/crm/v2/Deals/" + record_id
+    now = datetime.datetime.now()
+    closing_date = now.strftime("%Y-%m-%d")
+    headers = {"Authorization": "Zoho-oauthtoken " + token}
+    code = ', '.join(voucher_list)
+    data = {
+        "data": [
+            {
+                "Closing_Date": closing_date,
+                "Stage": 'Closed Won',
+                "Code": str(code),
+                "Payment_method": method,
+            }
+        ]
+    }
+    response = requests.put(url, json=data, headers=headers)
+    return True
+
+
 def get_contact_id_from_deal_zoho(record_id):
     token = get_token()
     url = "https://www.zohoapis.com/crm/v2/Deals/" + record_id + "?fields=Contact_Name"
@@ -179,14 +199,25 @@ def get_contact_id_from_deal_zoho(record_id):
     return contact_id
 
 
-def get_email_from_contact_zoho(contact_id):
+def get_deal_from_deal_zoho(record_id):
     token = get_token()
-    url = "https://www.zohoapis.com/crm/v2/Contacts/" + contact_id + "?fields=Email"
+    url = "https://www.zohoapis.com/crm/v2/Deals/" + record_id
     headers = {"Authorization": "Zoho-oauthtoken " + token}
-
     response = requests.get(url, headers=headers)
     try:
-        email = json.loads(response.text)['data'][0]['Email']
+        deal_info = json.loads(response.text)['data'][0]
     except Exception as e:
-        email = False
-    return email
+        deal_info = False
+    return deal_info
+
+
+def get_info_from_contact_zoho(contact_id):
+    token = get_token()
+    url = "https://www.zohoapis.com/crm/v2/Contacts/" + contact_id + "?fields=Email,Phone,Full_Name"
+    headers = {"Authorization": "Zoho-oauthtoken " + token}
+    response = requests.get(url, headers=headers)
+    try:
+        info = json.loads(response.text)['data'][0]
+    except Exception as e:
+        info = False
+    return info

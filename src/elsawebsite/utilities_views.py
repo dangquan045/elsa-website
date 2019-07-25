@@ -373,7 +373,7 @@ class NewPayment(View):
 		next_day = today + datetime.timedelta(days=2)
 		order_ship_date = next_day.strftime('%d/%m/%Y')
 		validity_time = next_day.strftime('%Y%m%d%H%M%S')
-		session = '%s__%s__%s__%s'%(membership, phone, email, lead_source)
+		session = '%s__%s__%s__%s__LEAD'%(membership, phone, email, lead_source)
 
 		session = base64.b64encode(session.encode('utf-8'))
 
@@ -502,6 +502,7 @@ class NewPayment(View):
 				'membership': membership,
 				'name': name,
 				'email': email,
+				'type': 'LEAD',
 				'phone': phone,
 				'record_id': id,
 				'memberships': memberships,
@@ -527,6 +528,7 @@ class NewPayment(View):
 				'name': name,
 				'email': email,
 				'phone': phone,
+				'type': 'LEAD',
 				'memberships': memberships,
 				'lead_source': lead_source,
 				'order_for_payoo': order_for_payoo,
@@ -564,9 +566,10 @@ class PaymentLead(View):
 			return HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'))
 		lead_info = get_lead_by_lead_id(lead_id, OAUTH_TOKEN)
 		if lead_info:
-			json_data = json.loads(lead_info)["data"][0]
+
 			discount_code = 'TELVI01'
 			try:
+				json_data = json.loads(lead_info)["data"][0]
 				email = json_data['Email']
 				membership = json_data['Package']
 				name = json_data['Full_Name']
@@ -576,8 +579,9 @@ class PaymentLead(View):
 
 			except Exception as e:
 				logging.exception(e)
-
-
+				return HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'))
+			if not email:
+				return HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'))
 			paypal_ID = '2PJCQ3AV6RLFA'
 
 
@@ -593,6 +597,7 @@ class PaymentLead(View):
 
 			if self.isMobile(request):
 				is_mobile = True
+
 			try:
 				order_for_payoo = self.genarate_payoo_order(amount_order, order_description, membership, name, phone, email,
 															lead_id, discount_code)
@@ -606,6 +611,7 @@ class PaymentLead(View):
 								  'membership': membership,
 								  'name': name,
 								  'email': email,
+								  'type': 'LEAD',
 								  'phone': phone,
 								  'record_id': lead_id,
 								  'memberships': memberships,
@@ -631,6 +637,7 @@ class PaymentLead(View):
 								  'record_id': lead_id,
 								  'name': name,
 								  'email': email,
+								  'type': 'LEAD',
 								  'phone': phone,
 								  'memberships': memberships,
 								  'lead_source': lead_source,
@@ -651,7 +658,7 @@ class PaymentLead(View):
 		next_day = today + datetime.timedelta(days=2)
 		order_ship_date = next_day.strftime('%d/%m/%Y')
 		validity_time = next_day.strftime('%Y%m%d%H%M%S')
-		session = '%s__%s__%s__%s'%(membership, phone, email, lead_source)
+		session = '%s__%s__%s__%s__LEAD'%(membership, phone, email, lead_source)
 
 		session = base64.b64encode(session.encode('utf-8'))
 
@@ -764,7 +771,7 @@ class PaymentInstapage(View):
 		next_day = today + datetime.timedelta(days=2)
 		order_ship_date = next_day.strftime('%d/%m/%Y')
 		validity_time = next_day.strftime('%Y%m%d%H%M%S')
-		session = '%s__%s__%s__%s'%(membership, phone, email, lead_source)
+		session = '%s__%s__%s__%s_LEAD'%(membership, phone, email, lead_source)
 
 		session = base64.b64encode(session.encode('utf-8'))
 
@@ -1505,7 +1512,7 @@ class NewPaymentEvent(View):
 		next_day = today + datetime.timedelta(days=2)
 		order_ship_date = next_day.strftime('%d/%m/%Y')
 		validity_time = next_day.strftime('%Y%m%d%H%M%S')
-		session = '%s__%s__%s__%s'%(membership, phone, email, lead_source)
+		session = '%s__%s__%s__%s__LEAD'%(membership, phone, email, lead_source)
 
 		session = base64.b64encode(session.encode('utf-8'))
 

@@ -70,6 +70,7 @@ urlpatterns = [
 	url(r"^payment-c", utilities_views.PaymentNew.as_view(), name="payment-c"),
 	url(r"^payment-instapage", utilities_views.PaymentInstapage.as_view(), name="payment-instapage"),
 	url(r"^payment-lead/(.*)$", utilities_views.PaymentLead.as_view(), name="payment-lead"),
+	url(r"^payment-deal/(.*)$", views.PaymentDeal.as_view(), name="payment-deal"),
 	url(r"^payment-vn-1-year$", utilities_views.Payment.as_view(), name="payment-one-year"),
 	url(r"^payment-vn-lifetime$", utilities_views.Payment.as_view(), name="payment-lifetime"),
 	url(r"^payment_pmax$", utilities_views.Payment.as_view(), name="payment_pmax"),
