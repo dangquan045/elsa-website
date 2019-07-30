@@ -1,17 +1,41 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset
-      xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-      xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
+        xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
             http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-<!-- created with Free Online Sitemap Generator www.xml-sitemaps.com -->
+    <!-- created with Free Online Sitemap Generator www.xml-sitemaps.com -->
 
-<url>
-  <loc>https://www.elsaspeak.com/home</loc>
-  <lastmod>2017-04-27T16:08:56+00:00</lastmod>
-</url>
-<url>
-  <loc>https://www.elsaspeak.com/about</loc>
-  <lastmod>2017-04-27T16:08:56+00:00</lastmod>
-</url>
+    <url>
+        <loc>https://www.elsaspeak.com/home</loc>
+        <lastmod>2017-04-27T16:08:56+00:00</lastmod>
+    </url>
+    <url>
+        <loc>https://www.elsaspeak.com/about</loc>
+        <lastmod>2017-04-27T16:08:56+00:00</lastmod>
+    </url>
+    <url>
+        <loc>https://elsaspeak.com/vn</loc>
+        <lastmod>2019-07-29T09:10:30+00:00</lastmod>
+    </url>
+    <url>
+        <loc>https://elsaspeak.com/vn-1-year</loc>
+        <lastmod>2019-07-29T09:10:30+00:00</lastmod>
+    </url>
+    <url>
+        <loc>https://elsaspeak.com/vn-special</loc>
+        <lastmod>2019-07-29T09:10:30+00:00</lastmod>
+    </url>
+    <url>
+        <loc>https://elsaspeak.com/lp5-bame</loc>
+        <lastmod>2019-07-29T09:10:30+00:00</lastmod>
+    </url>
+    <url>
+        <loc>https://elsaspeak.com/hoctienganhvoiai</loc>
+        <lastmod>2019-07-29T09:10:30+00:00</lastmod>
+    </url>
+    <url>
+        <loc>https://elsaspeak.com/noitienganhvoiai</loc>
+        <lastmod>2019-07-29T09:10:30+00:00</lastmod>
+    </url>
 </urlset>

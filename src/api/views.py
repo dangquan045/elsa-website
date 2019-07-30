@@ -114,8 +114,7 @@ class FPTGetCode(View):
                 send_email(customer_info['Email'], customer_info['Email'], voucher, 'TELVI01', 'VN')
 
         update_deal_on_zoho(deal_id, voucher)
-
-        return HttpResponse(json.dumps({'voucher': voucher}), content_type='application/json', status=200)
+        return HttpResponse(json.dumps({'voucher': voucher[0]}), content_type='application/json', status=200)
 
 
 class WebhookZoho(View):
