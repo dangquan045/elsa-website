@@ -158,6 +158,7 @@ urlpatterns = [
 	url(r"^phil$",  RedirectView.as_view(pattern_name='ee', permanent=True)),
 	# url(r"^SamsungVN$", views.SamsungVN.as_view(), name="SamsungVN"),
 	url(r"^santabanta$", views.SantaBanta.as_view(), name="santabanta"),
+	url(r"^tienganhcothuy$", views.TiengAnhCoThuy.as_view(), name="tienganhcothuy"),
 	url(r"^techboxhindi$", views.TechboxHindi.as_view(), name="TechboxHindi"),
 	url(r"^seanlaurence$", views.SeanLaurence.as_view(), name="seanlaurence"),
 	url(r"^sg$", views.Singapore.as_view(), name="singapore"),
