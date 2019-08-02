@@ -371,7 +371,7 @@ class NewPayment(View):
 		notify_url = urllib.parse.quote('https://elsaspeak.com/notify_payoo')
 		today = timezone.now()
 		next_day = today + datetime.timedelta(days=2)
-		order_ship_date = next_day.strftime('%d/%m/%Y')
+		order_ship_date = today.strftime('%d/%m/%Y')
 		validity_time = next_day.strftime('%Y%m%d%H%M%S')
 		session = '%s__%s__%s__%s__LEAD'%(membership, phone, email, lead_source)
 
@@ -395,7 +395,7 @@ class NewPayment(View):
 							'<order_no>'+str(order_no)+'</order_no>' \
 							'<order_cash_amount>'+amount_order+'</order_cash_amount>' \
 							'<order_ship_date>'+order_ship_date+'</order_ship_date>' \
-							'<order_ship_days>1</order_ship_days>' \
+							'<order_ship_days>0</order_ship_days>' \
 							'<order_description>'+order_description+'</order_description>' \
 							'<notify_url>'+notify_url+'</notify_url>' \
 							'<validity_time>'+validity_time+'</validity_time>' \
@@ -656,7 +656,7 @@ class PaymentLead(View):
 		notify_url = urllib.parse.quote('https://elsaspeak.com/notify_payoo')
 		today = timezone.now()
 		next_day = today + datetime.timedelta(days=2)
-		order_ship_date = next_day.strftime('%d/%m/%Y')
+		order_ship_date = today.strftime('%d/%m/%Y')
 		validity_time = next_day.strftime('%Y%m%d%H%M%S')
 		session = '%s__%s__%s__%s__LEAD'%(membership, phone, email, lead_source)
 
@@ -680,7 +680,7 @@ class PaymentLead(View):
 							'<order_no>'+str(order_no)+'</order_no>' \
 							'<order_cash_amount>'+amount_order+'</order_cash_amount>' \
 							'<order_ship_date>'+order_ship_date+'</order_ship_date>' \
-							'<order_ship_days>1</order_ship_days>' \
+							'<order_ship_days>0</order_ship_days>' \
 							'<order_description>'+order_description+'</order_description>' \
 							'<notify_url>'+notify_url+'</notify_url>' \
 							'<validity_time>'+validity_time+'</validity_time>' \
@@ -769,7 +769,7 @@ class PaymentInstapage(View):
 		notify_url = urllib.parse.quote('https://elsaspeak.com/notify_payoo')
 		today = timezone.now()
 		next_day = today + datetime.timedelta(days=2)
-		order_ship_date = next_day.strftime('%d/%m/%Y')
+		order_ship_date = today.strftime('%d/%m/%Y')
 		validity_time = next_day.strftime('%Y%m%d%H%M%S')
 		session = '%s__%s__%s__%s_LEAD'%(membership, phone, email, lead_source)
 
@@ -793,7 +793,7 @@ class PaymentInstapage(View):
 							'<order_no>'+str(order_no)+'</order_no>' \
 							'<order_cash_amount>'+amount_order+'</order_cash_amount>' \
 							'<order_ship_date>'+order_ship_date+'</order_ship_date>' \
-							'<order_ship_days>1</order_ship_days>' \
+							'<order_ship_days>0</order_ship_days>' \
 							'<order_description>'+order_description+'</order_description>' \
 							'<notify_url>'+notify_url+'</notify_url>' \
 							'<validity_time>'+validity_time+'</validity_time>' \
@@ -1510,7 +1510,7 @@ class NewPaymentEvent(View):
 		notify_url = urllib.parse.quote('https://elsaspeak.com/notify_payoo')
 		today = timezone.now()
 		next_day = today + datetime.timedelta(days=2)
-		order_ship_date = next_day.strftime('%d/%m/%Y')
+		order_ship_date = today.strftime('%d/%m/%Y')
 		validity_time = next_day.strftime('%Y%m%d%H%M%S')
 		session = '%s__%s__%s__%s__LEAD'%(membership, phone, email, lead_source)
 
@@ -1534,7 +1534,7 @@ class NewPaymentEvent(View):
 							'<order_no>'+str(order_no)+'</order_no>' \
 							'<order_cash_amount>'+amount_order+'</order_cash_amount>' \
 							'<order_ship_date>'+order_ship_date+'</order_ship_date>' \
-							'<order_ship_days>1</order_ship_days>' \
+							'<order_ship_days>0</order_ship_days>' \
 							'<order_description>'+order_description+'</order_description>' \
 							'<notify_url>'+notify_url+'</notify_url>' \
 							'<validity_time>'+validity_time+'</validity_time>' \
