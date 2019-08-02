@@ -739,6 +739,14 @@ class HocTiengAnhTronDoi(View):
 		"paypal_ID": "94DB85ZL4ECSN", #buy now
 		})
 
+class TiengAnhCoThuy(View):
+	def get(self, request):
+		return render(request, 'pages/misslan_template.html', {
+		"name": "Tieng anh Co Thuy with ELSA",
+		"discount_code": "tienganhcothuy",
+		"paypal_ID": "UXK6S843YC7BE", #buy now
+		})
+
 class Huongmysheo(View):
 	def get(self, request):
 		return render(request, 'pages/huongmysheo.html', {
@@ -2116,7 +2124,39 @@ class PayPal(View):
 			row = [membership, voucher, formatted_date, amt, discount_percent, month, "PayPal"]
 			sheet.insert_row(row, index=2)
 
+		elif discount_code == 'INFTHUYVN': #Dreamplex
+			sheet = client.open_by_key('1KXAXNamYEuWk6jY96iuJl6y_9tXSXgliGgrBqACrBSk').sheet1
+			now = datetime.datetime.now()
+			month = now.strftime("%m")
+			row = [membership, voucher, formatted_date, amt, discount_percent, month, "PayPal"]
+			sheet.insert_row(row, index=2)
 
+		# need to test this flow 08/01/2019
+		# influencer_rev_map = {
+		# 	'INFKINYJA': '1b20UK8Az-8HrDvT1TXeozHLd-LlBjAAQnKtJZhJyDME',
+		# 	'INFSABA': '1mxcRZc1XUlHv5d9U11w_KBKustc53QM5svxit8o_pVk',
+		# 	'INFAYNIAU': '1QRZq3dJ8BxVrBMOJxVC9wLLAswGMXRite2BOug6dHyo',
+		# 	'BDVNDX': '1bVuL0Mpa-VTZ-o7RoXkBcxnQSshHHpDnwJHu3kcqRaQ',
+		# 	'BDVNCLVS': '1wQ3S4MU0kQ_vNEYd451f6nPCUd4Y18KrVUjuBzjwBZQ',
+		# 	'BDVNHANNAH': '1XSbFA0HysIgnoGAILj6GQvon8ML_ORJtDqgMMRAJREA',
+		# 	'INFHOCLVN': '1RDO13mQGmk6w7HdMFqozNnJ-lgp6eE5OSROVjXXaY3I',
+		# 	'INFLEKHVN': '1Y9kIC4_7X9Kiiqou3HKBB7Ki7A23KQp6SBw88zA4WUk',
+		# 	'INFSINGEN': '1P_k9Yjxzem6mFnTG14c2TyO1AGA16VdFFrCcsvfriGk',
+		# 	'INFHTAVN': '19C_6wyTt3yJ_jhCkQSdYortB3rcbAkklyauVqcTK5Ao',
+		# 	'INFTHUYVN': '1KXAXNamYEuWk6jY96iuJl6y_9tXSXgliGgrBqACrBSk'
+		# }
+		#
+		# for influencer, gsheet_code in influencer_rev_map.iteritems():
+		# 	if str(discount_code) == str(influencer):
+		# 		sheet = client.open_by_key(str(gsheet_code)).sheet1
+		# 		month = sheet.cell(2, 5, value_render_option='FORMULA').value
+		# 		discount = sheet.cell(2, 6, value_render_option='FORMULA').value
+		# 		usd = sheet.cell(2, 7, value_render_option='FORMULA').value
+		# 		note = ""
+		# 		rev_share = sheet.cell(2, 9, value_render_option='FORMULA').value
+		# 		for voucher in voucher_list:
+		# 			row = [membership, voucher, customer_email, formatted_date, month, discount, usd, note, rev_share]
+		# 			sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
 	def post_to_gsheet(self, tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, device):
 		DIRNAME = os.path.dirname(__file__)
