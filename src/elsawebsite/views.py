@@ -48,7 +48,7 @@ def _getIP(request):
 			logging.debug("get remote_addr failed: ", e)
 			return('US')
 	if ip == '127.0.0.1':
-		return('CN')
+		return('VN')
 	else:
 		try:
 			response = reader.country(ip)
@@ -73,20 +73,25 @@ def _getIPSum(request):
 		sum += int(i)
 	return sum
 
+
 def _set_vi_language(request):
-	country = _getIP(request)
-	if (country == 'VN' or request.LANGUAGE_CODE == 'vi'):
-		user_language = 'vi'
-		translation.activate(user_language)
-		request.session[translation.LANGUAGE_SESSION_KEY] = user_language
-	elif (country == 'JP') or request.LANGUAGE_CODE == 'ja':
-		user_language = 'ja'
-		translation.activate(user_language)
-		request.session[translation.LANGUAGE_SESSION_KEY] = user_language
-	else:
-		user_language = 'en'
-		translation.activate(user_language)
-		request.session[translation.LANGUAGE_SESSION_KEY] = user_language
+	try:
+		if request.session[translation.LANGUAGE_SESSION_KEY]:
+			is_set_session_lang = True
+	except Exception as e:
+		is_set_session_lang = False
+	user_language = request.LANGUAGE_CODE
+
+	if not is_set_session_lang:
+		country = _getIP(request)
+		if country == 'VN':
+			user_language = 'vi'
+		elif country == 'JP':
+			user_language = 'ja'
+		else:
+			user_language = 'en'
+	translation.activate(user_language)
+	request.session[translation.LANGUAGE_SESSION_KEY] = user_language
 
 def _facebookIds():
 	facebook_ids = [100008323924434, 100005908800395, 100004280800176,
@@ -200,7 +205,7 @@ class AppSpecialVN(View):
 class Promembership(View):
 	def get(self, request):
 		country = _getIP(request)
-		if(request.LANGUAGE_CODE == 'vi'):
+		if(country == 'VN'):
 			page_template = 'promo_campaigns/promembership_vn_template.html'
 			paypal_code = "VF6DFYDBH2M8Q"
 		elif(request.LANGUAGE_CODE=='ja'):
