@@ -61,15 +61,25 @@ payment.payWithMomo = function () {
 payment.getPrice = function () {
     if (payment.membership === 'one_year_credit') {
         payment.price = 895000;
+    }else if (payment.membership === 'six_months_credit') {
+        payment.price = 489000;
+    }else if (payment.membership === 'three_months_credit') {
+        payment.price = 289000;
+    }else if (payment.membership === 'one_month_credit') {
+        payment.price = 99000;
     }
     var price = payment.price;
     var pay_price = payment.price;
     var discount = 0;
+    if(payment.membership === 'one_year_credit' || payment.membership === 'lifetime_membership'){
+        if (payment.method === 1 || payment.method === 2) {
 
-    if (payment.method === 1 || payment.method === 2) {
+        console.log(payment.membership)
         pay_price = payment.price - payment.discount;
         discount = payment.discount;
+        }
     }
+
     pay_price = pay_price.toLocaleString('it-IT', {style: 'currency', currency: 'VND'});
     discount = discount.toLocaleString('it-IT', {style: 'currency', currency: 'VND'});
     price = price.toLocaleString('it-IT', {style: 'currency', currency: 'VND'});

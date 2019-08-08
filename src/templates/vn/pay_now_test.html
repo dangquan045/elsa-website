@@ -254,17 +254,22 @@
                                 <input id="select-card" type="radio" name="method" checked="checked" value="1"
                                        style="margin-top: 25px;"/>
                                 <div class="circle">
-                                    <img src="{% static "assets/img/payment/card.png" %}"/>
+                                    <img style="width: 43px !important;" src="{% static "assets/v2/images/payoo-logo.png" %}"/>
                                 </div>
                                 <div class="description card-desc">
                                     <p>
 
                                         <strong>Thanh toán bằng thẻ ATM, Visa, Mastercard, JCB và tại cửa hàng tiện lợi</strong>
                                     </p>
-                                    <p>
+
+                                          <p>
                                         <span class="highlight-desc">Nhận mã ngay </span>khi thanh toán thành công. <br/>
+                                              {% if membership == "one_year_credit" or membership == 'lifetime_membership' %}
                                         Giảm thêm <span class="highlight-desc">30,000</span> vnd trên đơn hàng
+                                                   {% endif %}
                                     </p>
+
+
                                 </div>
                             </div>
                         </label>
@@ -278,10 +283,15 @@
                                     <p>
                                         <strong>Thanh toán qua MoMo</strong>
                                     </p>
-                                    <p>
+
+                                         <p>
                                         <span class="highlight-desc">Nhận mã ngay </span>khi thanh toán thành công. <br/>
+                                                {% if membership == "one_year_credit" or membership == 'lifetime_membership' %}
                                         Giảm thêm <span class="highlight-desc">30,000</span> vnd trên đơn hàng
+                                                     {% endif %}
                                     </p>
+
+
                                 </div>
                             </div>
                         </label>
@@ -291,10 +301,17 @@
                                 <div class="circle">
                                     <img src="{% static "assets/img/payment/paypal.png" %}"/>
                                 </div>
-                                <div class="description two paypal-desc">
-                                    <p style="padding-top: 14px;">
+                                <div class="description momo-desc">
+                                    <p>
                                         <strong>Thanh toán qua Paypal</strong>
                                     </p>
+
+                                         <p>
+                                        <span class="highlight-desc">Nhận mã ngay </span>khi thanh toán thành công. <br/>
+
+                                    </p>
+
+
                                 </div>
                             </div>
                         </label>
@@ -582,6 +599,12 @@
                                     <p>
                                         {% if membership == "one_year_credit" %}
                                             Gói Elsa PRO 1 năm
+                                        {% elif membership == "six_months_credit" %}
+                                            Gói Elsa PRO 6 tháng
+                                        {% elif membership == "three_months_credit" %}
+                                            Gói Elsa PRO 3 tháng
+                                        {% elif membership == "one_month_credit" %}
+                                            Gói Elsa PRO 1 tháng
                                         {% else %}
                                             Gói học Không giới hạn
                                         {% endif %}
@@ -687,7 +710,7 @@
                                 <input id="select-card" type="radio" name="method" checked="checked" value="1"
                                        style="margin: 29px 10px 0 -20px;">
                                 <div class="circle" style="margin: 15px 8px 0 3px;">
-                                    <img src="{% static "assets/img/payment/card.png" %}"/>
+                                    <img src="{% static "assets/v2/images/payoo-logo.png" %}"/>
                                 </div>
                                 <div class="description card-desc">
                                     <p style="font-size: 13px;">
@@ -696,9 +719,12 @@
                                     <p style="margin: -4px 0 3px 48px; font-size: 12px;">
                                         <span class="highlight-desc">Nhận mã ngay </span>khi thanh toán thành công. <br/>
                                     </p>
-                                    <p style="margin: -2px 0 3px 48px; font-size: 12px;">
+                                     {% if membership == "one_year_credit" or membership == 'lifetime_membership' %}
+                                           <p style="margin: -2px 0 3px 48px; font-size: 12px;">
                                         Giảm thêm <span class="highlight-desc">30,000</span> vnd trên đơn hàng
                                     </p>
+                                        {% endif %}
+
                                 </div>
                             </div>
                         </label>
@@ -716,9 +742,12 @@
                                     <p style="margin: -4px 0 3px 48px; font-size: 12px;">
                                         <span class="highlight-desc">Nhận mã ngay </span>khi thanh toán thành công. <br/>
                                     </p>
-                                    <p style="margin: -2px 0 3px 48px; font-size: 12px;">
+                                     {% if membership == "one_year_credit" or membership == 'lifetime_membership' %}
+                                          <p style="margin: -2px 0 3px 48px; font-size: 12px;">
                                         Giảm thêm <span class="highlight-desc">30,000</span> vnd trên đơn hàng
                                     </p>
+                                        {% endif %}
+
                                 </div>
                             </div>
                         </label>
@@ -729,11 +758,16 @@
                                 <div class="circle" style="margin: -2px 8px 0 3px;">
                                     <img src="{% static "assets/img/payment/paypal.png" %}" style="width:22px;">
                                 </div>
-                                <div class="description paypal-desc">
-                                    <p style="font-size: 13px; margin-top: 8px;">
+                                 <div class="description momo-desc">
+                                    <p style="font-size: 13px;">
                                         Thanh toán qua Paypal
                                     </p>
+                                    <p style="margin: -4px 0 3px 48px; font-size: 12px;">
+                                        <span class="highlight-desc">Nhận mã ngay </span>khi thanh toán thành công. <br/>
+                                    </p>
+
                                 </div>
+
                             </div>
                         </label>
                         <label for="select-bank" class="select-method row bank"
@@ -975,6 +1009,12 @@
                         <p style="float: left; margin-top: 5px; font-weight: bolder;">
                             {% if membership == "one_year_credit" %}
                                 Gói Elsa PRO 1 năm:  <span id="total_pay" style="color: #D40C17"></span>
+                             {% elif membership == "six_months_credit" %}
+                                             Gói Elsa PRO 6 tháng:  <span id="total_pay" style="color: #D40C17"></span>
+                                        {% elif membership == "three_months_credit" %}
+                                             Gói Elsa PRO 3 tháng:  <span id="total_pay" style="color: #D40C17"></span>
+                                        {% elif membership == "one_month_credit" %}
+                                             Gói Elsa PRO 1 tháng:  <span id="total_pay" style="color: #D40C17"></span>
                             {% else %}
                                 Gói học Không giới hạn:  <span id="total_pay" style="color: #D40C17"></span>
                             {% endif %}
@@ -1003,6 +1043,8 @@
         <input type="hidden" name="os0" value="six_months_credit">
     {% elif membership == "three_months_credit" %}
         <input type="hidden" name="os0" value="three_months_credit">
+    {% elif membership == "three_months_credit" %}
+        <input type="hidden" name="os0" value="one_month_credit">
     {% else %}
         <input type="hidden" name="os0" value="lifetime_membership">
     {% endif %}
@@ -1028,7 +1070,7 @@
 <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
 <script src="{% static "assets/v2/scripts/main.js" %}"></script>
 <script src="{% static "assets/js/moment.min.js" %}"></script>
-<script src="{% static "assets/v2/scripts/mservice_payment.js" %}?v=0.1.0"></script>
+<script src="{% static "assets/v2/scripts/mservice_payment.js" %}?v=0.1.2"></script>
 <script src="{% static "assets/vn/js/jquery.countdown.min.js" %}"></script>
 <script>
     $(document).ready(function () {

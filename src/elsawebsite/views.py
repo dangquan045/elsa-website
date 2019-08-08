@@ -148,6 +148,8 @@ class AppSpecialEN(View):
 		# ip_sum = _getIPSum(request)
 		# print("ip_sum: ", ip_sum)
 		device = ""
+		online_code = ""
+		discount_code = "APPSPECIAL"
 		try:
 			user_agent = request.META.get('HTTP_USER_AGENT', '').lower()
 			if "iphone" in user_agent.lower():
@@ -159,6 +161,8 @@ class AppSpecialEN(View):
 		if (country == 'VN') or request.LANGUAGE_CODE == 'vi':
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
 			paypal_code = "VF6DFYDBH2M8Q"
+			discount_code = "APPSPECIAL"
+			online_code = "APPVI"
 		elif(country == 'JP') or request.LANGUAGE_CODE == 'ja':
 			page_template = 'promo_campaigns/special_jp_template.html'
 			if device == "iPhone":
@@ -182,7 +186,8 @@ class AppSpecialEN(View):
 
 		return render(request, page_template, {
 		'deal_name': "App Special",
-		'discount_code': "APPSPECIAL",
+		'online_code': online_code,
+		'discount_code': discount_code,
 		'paypal_code': paypal_code,
 		'special_bogo_display': 'none !important;',
 		'facebook_ids': _facebookIds(),
@@ -196,7 +201,8 @@ class AppSpecialVN(View):
 		page_template = 'promo_campaigns/new_holiday_vn_template.html'
 		return render(request, page_template, {
 		'deal_name': "App Special",
-		'discount_code': "APPSPECIALVN",
+		'discount_code': "APPVI",
+		'online_code': "APPVI",
 		'paypal_code': "VF6DFYDBH2M8Q",
 		'special_bogo_display': 'none !important;',
 		'facebook_ids': _facebookIds()
@@ -253,9 +259,11 @@ class XmasSpecial(View):
 class CEOSpecialEN(View):
 	def get(self, request):
 		country = _getIP(request)
+		online_code = ""
 		if(country == 'VN'):
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
 			paypal_code = "LEQW3MNX89J2U"
+			online_code = "EMAVICE"
 		elif(country == 'JP'):
 			page_template = 'promo_campaigns/special_jp_template.html'
 			paypal_code = "U3HPCSTJGDDPS"
@@ -270,6 +278,7 @@ class CEOSpecialEN(View):
 		'deal_name': "VIP",
 		'discount_code': "CEO_GIFT",
 		'paypal_code': paypal_code,
+		'online_code': online_code,
 		'facebook_ids': _facebookIds(),
 		'country': country
 		})
@@ -280,6 +289,7 @@ class CEOSpecialVN(View):
 		return render(request, page_template, {
 		'deal_name': "VIP",
 		'discount_code': "CEO_GIFTVN",
+		'online_code': "EMAVICE",
 		'paypal_code': "LEQW3MNX89J2U",
 		'facebook_ids': _facebookIds()
 		})
@@ -287,9 +297,11 @@ class CEOSpecialVN(View):
 class Day7SpecialEN(View):
 	def get(self, request):
 		country = _getIP(request)
+		online_code = ""
 		if(country == 'VN') or request.LANGUAGE_CODE == 'vi':
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
 			paypal_code = "TB9CU9JZNR3PN"
+			online_code = "EMAVID7"
 		elif(country == 'JP') or request.LANGUAGE_CODE == 'ja':
 			page_template = 'promo_campaigns/special_jp_template.html'
 			paypal_code = "V69SW9JZ92ZBC"
@@ -304,6 +316,7 @@ class Day7SpecialEN(View):
 		'deal_name': "Day 7",
 		'discount_code': "DAY7",
 		'paypal_code': paypal_code,
+		'online_code': online_code,
 		'facebook_ids': _facebookIds(),
 		'country': country
 		})
@@ -321,10 +334,12 @@ class Day7SpecialVN(View):
 class EmailSpecialEN(View):
 	def get(self, request):
 		country = _getIP(request)
+		online_code = ""
 		if(country == 'VN') or request.LANGUAGE_CODE == 'vi':
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
 			paypal_code = "V47VX83XVKDWN"
 			discount_code= "EMAILSPECIALVN"
+			online_code = "EMAVIEM"
 		elif(country == 'JP') or request.LANGUAGE_CODE == 'ja':
 			page_template = 'promo_campaigns/special_jp_template.html'
 			paypal_code = "U3HPCSTJGDDPS"
@@ -340,6 +355,7 @@ class EmailSpecialEN(View):
 		return render(request, page_template, {
 		'deal_name': "Email Special",
 		'discount_code': discount_code,
+		'online_code': online_code,
 		'paypal_code': paypal_code,
 		'facebook_ids': _facebookIds(),
 		'country': country
@@ -351,6 +367,7 @@ class EmailSpecialVN(View):
 		return render(request, page_template, {
 		'deal_name': "Email Special",
 		'discount_code': "EMAILSPECIALVN",
+		'online_code': "EMAVIEM",
 		'paypal_code': "V47VX83XVKDWN",
 		'facebook_ids': _facebookIds()
 		})
@@ -424,10 +441,12 @@ class FacebookVN(View):
 class HolidaySpecial(View):
 	def get(self, request):
 		country = _getIP(request)
+		online_code = ""
 		if (country == 'VN') or request.LANGUAGE_CODE == 'vi':
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
 			paypal_code = "V47VX83XVKDWN"
 			discount_code= "HolidaySpecialVN"
+			online_code= "EMAVIHO"
 		elif(country == 'JP') or request.LANGUAGE_CODE == 'ja':
 			page_template = 'promo_campaigns/special_jp_template.html'
 			paypal_code = "KHGY4WWGH84LW"
@@ -443,6 +462,7 @@ class HolidaySpecial(View):
 
 		return render(request, page_template, {
 			'deal_name': "Holiday Special",
+			'online_code': online_code,
 			'discount_code': discount_code,
 			'paypal_code': paypal_code,
 			'facebook_ids': _facebookIds(),
@@ -455,6 +475,7 @@ class HolidaySpecialVN(View):
 		return render(request, page_template, {
 			'deal_name': "Holiday Special",
 			'discount_code': "HolidaySpecialVN",
+			'online_code': "EMAVIHO",
 			'paypal_code': "V47VX83XVKDWN",
 			'facebook_ids': _facebookIds()
 			})
@@ -529,9 +550,11 @@ class SuperSaleVN(View):
 class WelcomeSpecialEN(View):
 	def get(self, request):
 		country = _getIP(request)
+		online_code = ""
 		if(country == 'VN') or request.LANGUAGE_CODE == 'vi':
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
 			paypal_code = "VGLGFYH7UBDLW"
+			online_code = "EMAVIWE"
 		elif(country == 'JP') or request.LANGUAGE_CODE == 'ja':
 			page_template = 'promo_campaigns/special_jp_template.html'
 			paypal_code = "V5P6ARL85JTXC"
@@ -542,6 +565,7 @@ class WelcomeSpecialEN(View):
 			'deal_name': "Welcome",
 			'discount_code': "WelcomeSpecial",
 			'paypal_code': paypal_code,
+			'online_code': online_code,
 			'facebook_ids': _facebookIds()
 		})
 
@@ -1442,7 +1466,7 @@ class ElsaVN(View):
 													 "source": source,
 													 "campaign": campaign,
 													 "lead_source": "LP1",
-													 "discount_code": "TELVI01"
+													 "discount_code": "TELVI"
 													 })
 
 
@@ -1480,7 +1504,7 @@ class LearnWithAI(View):
 													 "source": source,
 													 "campaign": campaign,
 													 "lead_source": "LP08",
-													 "discount_code": "TELVI01"
+													 "discount_code": "TELVI"
 													 })
 
 class SpeakWithAI(View):
@@ -1498,7 +1522,25 @@ class SpeakWithAI(View):
 													 "source": source,
 													 "campaign": campaign,
 													 "lead_source": "LP10",
-													 "discount_code": "TELVI01"
+													 "discount_code": "TELVI"
+													 })
+
+class Adgo(View):
+	def get(self, request):
+		try:
+			facebook_adset = request.GET.get('utm_medium')
+			# print("facebook_adset/", type(facebook_adset), facebook_adset)
+		except Exception as e:
+			logging.debug("try getting utm_medium failed: ", e)
+			facebook_adset = " "
+
+		source = request.GET.get('utm_source')
+		campaign = request.GET.get('utm_campaign')
+		return render(request, 'vn/agency/adgo.html', {"facebook_adset": facebook_adset,
+													 "source": source,
+													 "campaign": campaign,
+													 "lead_source": "ADGO",
+													 "discount_code": "TELVI"
 													 })
 
 
@@ -1561,7 +1603,7 @@ class ElsaVNOneYear(View):
 													 "campaign": campaign,
 													 "lead_source": "LP4-1-year",
 													 "is_one_year": True,
-													 "discount_code": "TELVI01"
+													 "discount_code": "TELVI"
 													 })
 
 class ElsaVNLifetime(View):
@@ -2315,11 +2357,18 @@ class PayPal(View):
 
 class Payoo(View):
 
+
 	def get_discount_percent(self, membership, amt):
 		if(membership == 'lifetime_membership'):
 			return 78.47
 		elif(membership == 'one_year_credit'):
 			return 12.65
+		elif (membership == 'six_months_credit'):
+			return 10
+		elif (membership == 'three_months_credit'):
+			return 0
+		elif (membership == 'one_month_credit'):
+			return 0
 
 	def check_voucher_created(self, tx):
 		table = self.get_dynamodb_table()
@@ -2400,110 +2449,6 @@ class Payoo(View):
 		usd_amount = int(amount) / 23250
 		return round(usd_amount, 2)
 
-	def post(self, request):
-
-		try:
-			device = get_device(request)
-			print("device: ", device)
-		except Exception as e:
-			logging.debug("get device failed")
-			device = "Unknown"
-		try:
-			country = _getIP(request)
-			if(country == 'VN'):
-				page_template = 'pages/payment/new-vn.html'
-			elif(country == 'JP'):
-				page_template = 'pages/payment/new-jp.html'
-			else:
-				page_template = 'pages/payment/new-en.html'
-		except Exception as e:
-			logging.debug("get IP failed: ", e)
-			print("get IP failed: ", e)
-			page_template = 'pages/paypal.html'
-
-		try:
-			tx = request.GET.get('order_no')
-			session = request.GET.get('session')
-			order_no = request.GET.get('order_no')
-			transaction_status = request.GET.get('status')
-			checksum = request.GET.get('checksum')
-			totalAmount = request.GET.get('totalAmount')
-		except Exception as e:
-			logging.debug("get params failed: ", e)
-			print("get params failed: ", e)
-
-
-		payoo_key = settings.PAYOO_KEY
-		string_check = '%s%s.%s.%s'%(payoo_key, session, order_no, transaction_status)
-		payoo_checksum = hashlib.sha512(string_check.encode()).hexdigest()
-
-		if checksum != payoo_checksum:
-			return render(request, page_template, {"error_message": "Your payment did not go through. Please try again"})
-
-		session = base64.b64decode(session).decode('utf-8')
-
-		try:
-			voucher_created = self.check_voucher_created(tx)
-		except Exception as e:
-			print("Voucher created failed: ", e)
-			print("Current Transaction ID", tx)
-
-		if transaction_status == '1':
-			vnd_amount = totalAmount
-			totalAmount = self.convert_amount_to_usd(totalAmount)
-			fields = session.split('__')
-			quantity = 1
-			membership = fields[0]
-			phone = fields[1]
-			name = fields[2]
-			customer_email = fields[2]
-			discount_code = fields[3]
-			type = fields[4]
-			customer_country = 'VN'
-
-			if(customer_country == 'VN'):
-				page_template = 'pages/payment/new-vn.html'
-			elif(customer_country == 'JP'):
-				page_template = 'pages/payment/new-jp.html'
-			else:
-				page_template = 'pages/payment/new-en.html'
-			print("residence_country: ", customer_country, page_template)
-
-			quantity = 1
-			discount_percent = self.get_discount_percent(str(membership), float(totalAmount))
-
-			voucher_json = {
-				"name": "automated_voucher",
-				"type": "subscription",
-				"value": str(membership),
-				"quantity": int(quantity),
-				"expire_at": '30180914',
-				"number_of_uses": 1,
-				"allow_multiple": True,
-				"discount": str(discount_percent),
-				"prefix": str(discount_code).replace(" ", "_"),
-				"price": float(totalAmount)
-			}
-
-
-			if voucher_created == False:
-				session_token = self.get_session_token()
-				voucher_list = self.get_voucher(session_token, voucher_json)
-				self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code), str(membership))
-				send_email(customer_email, customer_email, voucher_list, discount_code, customer_country)
-				post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code),
-							   str(membership), totalAmount, device, phone, 'PAYOO')
-				send_to_fpt(name, customer_email, voucher_list, phone, str(membership), 'PAYOO')
-				if type == 'DEAL':
-					update_payment_deal_on_zoho(orderId, voucher_list, 'PAYOO')
-				else:
-					convert_lead_to_deal(tx, 'Payoo', vnd_amount, name, voucher_list)
-				return render(request, page_template, {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
-			else:
-				voucher_list = self.get_voucher_list(tx)
-				return render(request, page_template, {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
-		else:
-			return render(request, page_template, {"error_message": "Your payment did not go through. Please try again"})
 
 	def get(self, request):
 		try:
@@ -2596,6 +2541,12 @@ class PayooNotify(View):
 			return 78.47
 		elif (membership == 'one_year_credit'):
 			return 12.65
+		elif (membership == 'six_months_credit'):
+			return 10
+		elif (membership == 'three_months_credit'):
+			return 0
+		elif (membership == 'one_month_credit'):
+			return 0
 
 	def check_voucher_created(self, tx):
 		table = self.get_dynamodb_table()
@@ -2783,7 +2734,7 @@ class PayooNotify(View):
 
 			quantity = 1
 			discount_percent = self.get_discount_percent(str(membership), float(totalAmount))
-
+			discount_code = '%sPA' % discount_code
 			voucher_json = {
 				"name": "automated_voucher",
 				"type": "subscription",
@@ -2885,7 +2836,7 @@ class PayooNotify(View):
 
 			quantity = 1
 			discount_percent = self.get_discount_percent(str(membership), float(totalAmount))
-
+			discount_code = '%sPA' % discount_code
 			voucher_json = {
 				"name": "automated_voucher",
 				"type": "subscription",
@@ -3546,7 +3497,13 @@ class MomoUrl(View):
 			amount = '865000'
 		if membership == 'six_months_credit':
 			order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
-			amount = '459000'
+			amount = '489000'
+		if membership == 'three_months_credit':
+			order_description = 'Khóa học nói tiếng Anh ELSA Speak 3 tháng'
+			amount = '289000'
+		if membership == 'one_month_credit':
+			order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 tháng'
+			amount = '99000'
 		if not type:
 			type = 'LEAD'
 		partnerCode = settings.MOMO_PARTNER_CODE
@@ -3609,6 +3566,12 @@ class MomoUrlEvent(View):
 		if membership == 'six_months_credit':
 			order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
 			amount = '459000'
+		if membership == 'three_months_credit':
+			order_description = 'Khóa học nói tiếng Anh ELSA Speak 3 tháng'
+			amount = '259000'
+		if membership == 'one_month_credit':
+			order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 tháng'
+			amount = '99000'
 
 		if not type:
 			type = 'LEAD'
@@ -3667,6 +3630,12 @@ class MomoReturn(View):
 			return 78.47
 		elif (membership == 'one_year_credit'):
 			return 12.65
+		elif (membership == 'six_months_credit'):
+			return 10
+		elif (membership == 'three_months_credit'):
+			return 0
+		elif (membership == 'one_month_credit'):
+			return 0
 
 	def check_voucher_created(self, tx):
 		table = self.get_dynamodb_table()
@@ -3825,7 +3794,7 @@ class MomoReturn(View):
 
 			quantity = 1
 			discount_percent = self.get_discount_percent(str(membership), float(amount))
-
+			discount_code = '%sMO' % discount_code
 			voucher_json = {
 				"name": "automated_voucher",
 				"type": "subscription",
@@ -3960,12 +3929,21 @@ class PaymentDeal(View):
 		deal_info = get_deal_from_deal_zoho(deal_id)
 		if deal_info:
 
-			discount_code = 'TELVI01'
+			discount_code = 'TELVI'
 			try:
 				customer_info = get_info_from_contact_zoho(deal_info['Contact_Name']['id'])
 				membership = 'lifetime_membership'
 				if deal_info['Package_sold'].lower() == 'khoá học nói tiếng anh elsa 1 năm':
 					membership = 'one_year_credit'
+				if deal_info['Package_sold'].lower() == 'khoá học nói tiếng anh elsa 6 tháng':
+					membership = 'six_months_credit'
+
+				if deal_info['Package_sold'].lower() == 'khoá học nói tiếng anh elsa 3 tháng':
+					membership = 'three_months_credit'
+
+				if deal_info['Package_sold'].lower() == 'khoá học nói tiếng anh elsa 1 tháng':
+					membership = 'one_month_credit'
+
 				email = customer_info['Email']
 				name = customer_info['Full_Name']
 				phone = customer_info['Phone']
@@ -3986,6 +3964,12 @@ class PaymentDeal(View):
 			if membership == 'six_months_credit':
 				order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
 				amount_order = '459000'
+			if membership == 'three_months_credit':
+				order_description = 'Khóa học nói tiếng Anh ELSA Speak 3 tháng'
+				amount_order = '259000'
+			if membership == 'one_month_credit':
+				order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 tháng'
+				amount_order = '99000'
 			is_mobile = False
 
 			if self.isMobile(request):
@@ -4044,13 +4028,112 @@ class PaymentDeal(View):
 	def genarate_payoo_order(self, amount_order, order_description, membership, name, phone, email, order_no, lead_source):
 
 		order_description = urllib.parse.quote(order_description)
-		shop_back_url = urllib.parse.quote('http://elsaspeak.com/payoo')
+		shop_back_url = urllib.parse.quote('https://elsaspeak.com/payoo')
 		notify_url = urllib.parse.quote('https://elsaspeak.com/notify_payoo')
 		today = timezone.now()
 		next_day = today + datetime.timedelta(days=2)
 		order_ship_date = today.strftime('%d/%m/%Y')
 		validity_time = next_day.strftime('%Y%m%d%H%M%S')
 		session = '%s__%s__%s__%s__DEAL'%(membership, phone, email, lead_source)
+
+		session = base64.b64encode(session.encode('utf-8'))
+
+		customer_info = '<customer>' \
+							'<name>'+name+'</name>' \
+							'<phone>'+phone+'</phone>' \
+							'<address></address>' \
+							'<email>'+email+'</email>' \
+						'</customer>'
+
+		xml_order = '<shops>' \
+						'<shop>' \
+							'<username>'+settings.PAYOO_USERNAME+'</username>' \
+							'<shop_id>'+settings.PAYOO_SHOP_ID+'</shop_id>' \
+							'<session>'+session.decode("utf-8") +'</session>' \
+							'<shop_title>'+settings.SHOP_TITLE+'</shop_title>' \
+							'<shop_domain>https://elsaspeak.com</shop_domain>' \
+							'<shop_back_url>'+shop_back_url+'</shop_back_url>' \
+							'<order_no>'+str(order_no)+'</order_no>' \
+							'<order_cash_amount>'+amount_order+'</order_cash_amount>' \
+							'<order_ship_date>'+order_ship_date+'</order_ship_date>' \
+							'<order_ship_days>0</order_ship_days>' \
+							'<order_description>'+order_description+'</order_description>' \
+							'<notify_url>'+notify_url+'</notify_url>' \
+							'<validity_time>'+validity_time+'</validity_time>' \
+							+ customer_info +\
+						'</shop>' \
+					'</shops>'
+		return xml_order
+
+	def isMobile(self, request):
+		MOBILE_AGENT_RE = re.compile(r".*(iphone|mobile|androidtouch)", re.IGNORECASE)
+
+		if MOBILE_AGENT_RE.match(request.META['HTTP_USER_AGENT']):
+			return True
+		else:
+			return False
+
+
+class PayooForm(View):
+
+	def get(self, request):
+
+		membership = request.GET.get('membership', '')
+		email = request.GET.get('email', '')
+		record_id = request.GET.get('record_id', '')
+		name = request.GET.get('name', '')
+		phone = request.GET.get('phone', '')
+		discount_code = request.GET.get('discount_code', '')
+		type = request.GET.get('type', 'LEAD')
+
+
+		amount_order = '1965000'
+		order_description = 'Khóa học nói tiếng Anh ELSA Speak Không giới hạn'
+		if membership == 'one_year_credit':
+			order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 năm'
+			amount_order = '865000'
+		if membership == 'six_months_credit':
+			order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
+			amount_order = '459000'
+		if membership == 'three_months_credit':
+			order_description = 'Khóa học nói tiếng Anh ELSA Speak 3 tháng'
+			amount_order = '259000'
+		if membership == 'one_month_credit':
+			order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 tháng'
+			amount_order = '99000'
+
+		try:
+			order_for_payoo = self.genarate_payoo_order(amount_order, order_description, membership, name, phone, email,
+														record_id, discount_code)
+
+			payoo_key = settings.PAYOO_KEY.encode()
+
+			payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
+			return HttpResponse(json.dumps({'order_for_payoo': order_for_payoo, 'payoo_checksum': payoo_checksum}), content_type='application/json')
+		except Exception as e:
+			logging.exception(e)
+
+			order_for_payoo = self.genarate_payoo_order(amount_order, order_description, membership, name, phone, email,
+														deal_id, lead_source)
+
+			payoo_key = settings.PAYOO_KEY.encode()
+
+			payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
+			return HttpResponse(json.dumps({'order_for_payoo': order_for_payoo, 'payoo_checksum': payoo_checksum}),
+								content_type='application/json')
+
+
+	@classmethod
+	def genarate_payoo_order(self, amount_order, order_description, membership, name, phone, email, order_no, lead_source):
+
+		order_description = urllib.parse.quote(order_description)
+		shop_back_url = urllib.parse.quote('https://elsaspeak.com/payoo')
+		notify_url = urllib.parse.quote('https://elsaspeak.com/notify_payoo')
+		today = timezone.now()
+		next_day = today + datetime.timedelta(days=2)
+		order_ship_date = today.strftime('%d/%m/%Y')
+		validity_time = next_day.strftime('%Y%m%d%H%M%S')
+		session = '%s__%s__%s__%s__LEAD'%(membership, phone, email, lead_source)
 
 		session = base64.b64encode(session.encode('utf-8'))
 

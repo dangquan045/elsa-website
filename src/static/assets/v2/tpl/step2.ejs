@@ -1,189 +1,219 @@
 <div id="js-elsa-upgrade" class="elsa-upgrade-container">
-		<div class="stepwizard">
-				<div class="stepwizard-row setup-panel">
-						<div class="stepwizard-step col-xs-3 step-1">
-								<a onclick="payment.backToStep1()" href="javascrip:;" class="btn btn-primary btn-circle step-active">1</a>
-						</div>
-						<div class="stepwizard-step col-xs-3">
-								<a href="javascrip:;" class="btn btn-default btn-circle step-active">2</a>
-						</div>
-				</div>
-		</div>
-		<h3 class="title font-weight-semibold">Chọn gói ELSA PRO muốn đăng ký</h3>
-		<div class="elsa-plan-chooser row" id="js-elsa-plan">
-				<div class="col-12 col-md-6">
-						<a class="item item-success active" onclick="payment.changePlan('lifetime_membership')" href="#" data-type="lifetime_membership">
-								<div class="plan-checkbox">
-										<i class="elsa-icon icon-check"></i>
-								</div>
-								<h4 class="subtitle font-weight-semibold mb-2">Gói ELSA PRO trọn đời</h4>
-								<div class="price clearfix">
-										<span class="sale-price text-success font-weight-bold float-left mr-2">1,995,000 VND</span>
-										<span class="original-price text-secondary text-line-through float-left">
+    <div class="stepwizard">
+        <div class="stepwizard-row setup-panel">
+            <div class="stepwizard-step col-xs-3 step-1">
+                <a onclick="payment.backToStep1()" href="javascrip:;"
+                   class="btn btn-primary btn-circle step-active">1</a>
+            </div>
+            <div class="stepwizard-step col-xs-3">
+                <a href="javascrip:;" class="btn btn-default btn-circle step-active">2</a>
+            </div>
+        </div>
+    </div>
+    <h3 class="title font-weight-semibold">Chọn gói ELSA PRO muốn đăng ký</h3>
+    <div class="elsa-plan-chooser row" id="js-elsa-plan">
+        <div class="col-12 col-md-6">
+            <a class="item item-success active" onclick="payment.changePlan('lifetime_membership')" href="#"
+               data-type="lifetime_membership">
+                <div class="plan-checkbox">
+                    <i class="elsa-icon icon-check"></i>
+                </div>
+                <h4 class="subtitle font-weight-semibold mb-2">Gói ELSA PRO trọn đời</h4>
+                <div class="price clearfix">
+                    <span class="sale-price text-success font-weight-bold float-left mr-2">1,995,000 VND</span>
+                    <span class="original-price text-secondary text-line-through float-left">
 										9,997,000 VND</span>
-								</div>
-								<div class="text font-weight-semibold mt-1">
-										Tiết kiệm
-										<span class="text-success">80%</span>
-								</div>
-						</a>
-				</div>
-				<div class="col-12 col-md-6">
-						<a class="item item-info" onclick="payment.changePlan('one_year_credit')" href="#" data-type="one_year_credit">
-								<div class="plan-checkbox">
-										<i class="elsa-icon icon-check"></i>
-								</div>
-								<h4 class="subtitle font-weight-semibold mb-2">Gói ELSA PRO 1 năm</h4>
-								<div class="price clearfix">
-										<span class="sale-price text-info font-weight-bold float-left mr-2">895,000 VND</span>
-										<span class="original-price text-secondary text-line-through float-left">
+                </div>
+                <div class="text font-weight-semibold mt-1">
+                    Tiết kiệm
+                    <span class="text-success">80%</span>
+                </div>
+            </a>
+        </div>
+        <div class="col-12 col-md-6">
+            <a class="item item-info" onclick="payment.changePlan('one_year_credit')" href="#"
+               data-type="one_year_credit">
+                <div class="plan-checkbox">
+                    <i class="elsa-icon icon-check"></i>
+                </div>
+                <h4 class="subtitle font-weight-semibold mb-2">Gói ELSA PRO 1 năm</h4>
+                <div class="price clearfix">
+                    <span class="sale-price text-info font-weight-bold float-left mr-2">895,000 VND</span>
+                    <span class="original-price text-secondary text-line-through float-left">
 										989,000 VND</span>
-								</div>
-								<div class="text font-weight-semibold mt-1">
-										Tiết kiệm
-										<span class="text-info">10%</span>
-								</div>
-								<!-- <div class="text font-weight-semibold mt-1">
-										&nbsp;
-										<span class="text-info">&nbsp;</span>
-								</div> -->
-						</a>
-				</div>
-		</div>
-		<div class="clearfix mt-4"></div>
-		<h3 class="title font-weight-semibold">Hình thức thanh toán</h3>
-		<div class="elsa-payment-method" id="elsa-payment-method">
-				<div class="card elsa-card">
-						<a class="card-header collapsed" href="javascript:;" onclick="payment.submitPaypal()" id="elsa-paypal">
-								<i class="elsa-svg icon-paypal mr-3 float-left"></i>
-								<span class="float-left text-body font-weight-semibold name">Thanh toán qua tài khoản PayPal</span>
-								<span class="toggle-icon">
+                </div>
+                <div class="text font-weight-semibold mt-1">
+                    Tiết kiệm
+                    <span class="text-info">10%</span>
+                </div>
+                <!-- <div class="text font-weight-semibold mt-1">
+                        &nbsp;
+                        <span class="text-info">&nbsp;</span>
+                </div> -->
+            </a>
+        </div>
+    </div>
+    <div class="clearfix mt-4"></div>
+    <h3 class="title font-weight-semibold">Hình thức thanh toán</h3>
+    <div class="elsa-payment-method" id="elsa-payment-method">
+        <div class="card elsa-card ">
+            <a class="card-header collapsed" href="javascript:;" onclick="payment.payWithPayoo()" id="elsa-paypal">
+                <i class="elsa-svg icon-payoo mr-3 float-left"></i>
+                <span class="float-left text-body font-weight-semibold name">Thanh toán bằng thẻ ATM, Visa, Mastercard, JCB</span>
+                <span class="toggle-icon">
 									<i class="elsa-icon icon-chevron-right"></i>
 								</span>
-						</a>
-				</div>
-				<div class="card elsa-card mt-3">
-						<a class="card-header collapsed" id="elsa-transfer" data-toggle="collapse" href="#elsa-transfer-collapse"
-							 aria-expanded="false" aria-controls="elsa-transfer-collapse">
-								<i class="elsa-svg icon-bank mr-3 float-left"></i>
-								<span class="float-left text-body font-weight-semibold name">Chuyển khoản ngân hàng</span>
-								<span class="toggle-icon">
+            </a>
+        </div>
+        <div class="card elsa-card mt-3">
+            <a class="card-header collapsed" href="javascript:;" onclick="payment.payWithMomo()" id="elsa-paypal">
+                <i class="elsa-svg icon-momo mr-3 float-left"></i>
+                <span class="float-left text-body font-weight-semibold name">Thanh toán qua tài khoản momo</span>
+                <span class="toggle-icon">
 									<i class="elsa-icon icon-chevron-right"></i>
 								</span>
-						</a>
-						<div id="elsa-transfer-collapse" class="collapse" aria-labelledby="elsa-transfer"
-								 data-parent="#elsa-payment-method">
-
-
-								<div class="card-body p-3 text-secondary ">
-										<ul class="row bank-transfer-tabs nav nav-tabs">
-												<li><a class="active text-body" data-toggle="tab" href="#vcb">Vietcombank</a></li>
-												<li><a class="text-body" data-toggle="tab" href="#acb">ACB bank</a></li>
-										</ul>
-
-										<div class="tab-content bank-transfer-content">
-												<div class="tab-pane fade in active show" id="vcb">
-														<div class="row">
-																<div class="col-12 col-md-6 ">
-																		<div class="text-uppercase mb-2 font-weight-semibold">
-																				Chuyển đến
-																		</div>
-																		<ul class="list-unstyled elsa-checklist">
-																				<li>Số tài khoản:
-																						<span class="font-weight-bold text-body mr-2 d-inline-block"
-																									id="js-text-vcb">0881000466690</span>
-																						<button type="button" class="btn btn-sm btn-white btn-copy js-copy"
-																										data-target="#js-text-vcb" onclick="payment.bankCopy('0881000466690')">Sao chép
-																						</button>
-																				</li>
-																				<li>Ngân hàng: VIETCOMBANK</li>
-																				<li>Chi nhánh: Chi nhánh Saigon Pearl</li>
-																				<li>Người nhận: Công ty TNHH ELSA</li>
-																		</ul>
-																</div>
-																<div class="col-12 col-md-6">
-																		<div class="text-uppercase mb-2 font-weight-semibold">
-																				Lời nhắn khi chuyển
-																				<span class="text-danger">*</span>
-																		</div>
-																		<ul class="list-unstyled elsa-checklist m-0">
-																				<li>• Email đăng ký Elsa Speak</li>
-																				<li>• Số điện thoại của bạn</li>
-																				<li>• <%= discount_code%></li>
-																		</ul>
-																</div>
-																<div class="col-12 col-md-12">
-																		Nếu nội dung chuyển khoản không được gõ ký tự đặc biệt "@";"."<br/>
-																		Hãy thay thế theo nguyên tắc:<br/>
-																		"@ => AT"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Dấu chấm => khoảng cách"
-																		<div class="font-weight-bold text-body mr-2 d-inline-block">
-																				Ví dụ: nguyenvanaATgmail.com, 09123 1234, <%= discount_code%>
-																		</div>
-																</div>
-														</div>
-												</div>
-												<div class="tab-pane fade" id="acb">
-														<div class="row">
-																<div class="col-12 col-md-6 ">
-																		<div class="text-uppercase mb-2 font-weight-semibold">
-																				Chuyển đến
-																		</div>
-																		<ul class="list-unstyled elsa-checklist">
-																				<li>Số tài khoản:
-																						<span class="font-weight-bold text-body mr-2 d-inline-block" id="js-text">201768469</span>
-																						<button type="button" class="btn btn-sm btn-white btn-copy js-copy"
-																										data-target="#js-text" onclick="payment.bankCopy('201768469')">Sao chép
-																						</button>
-																				</li>
-																				<li>Ngân hàng: ACB</li>
-																				<li>Chi nhánh: HCM hoặc sở giao dịch HCM</li>
-																				<li>Người nhận: Công ty TNHH ELSA</li>
-																		</ul>
-																</div>
-																<div class="col-12 col-md-6">
-																		<div class="text-uppercase mb-2 font-weight-semibold">
-																				Lời nhắn khi chuyển
-																				<span class="text-danger">*</span>
-																		</div>
-																		<ul class="list-unstyled elsa-checklist m-0">
-																				<li>• Email đăng ký Elsa Speak</li>
-																				<li>• Số điện thoại của bạn</li>
-																				<li>• <%= discount_code%></li>
-																		</ul>
-																</div>
-																<div class="col-12 col-md-12">
-																		Nếu nội dung chuyển khoản không được gõ ký tự đặc biệt "@";"."<br/>
-																		Hãy thay thế theo nguyên tắc:<br/>
-																		"@ => AT"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Dấu chấm => khoảng cách"
-																		<div class="font-weight-bold text-body mr-2 d-inline-block">
-																				Ví dụ: nguyenvanaATgmail.com, 09123 1234, <%= discount_code%>
-																		</div>
-																</div>
-														</div>
-												</div>
-
-										</div>
-
-								</div>
-						</div>
-				</div>
-				<div class="card elsa-card mt-3">
-						<a class="card-header collapsed" href="javascript:;" onclick="payment.step3()">
-								<i style="color: #adbcd2; font-size: 24px;" class="fa fa-map-marker mr-3 float-left"></i>
-								<span class="float-left text-body font-weight-semibold name">Giao mã tài khoản tận nơi, miễn phí giao hàng</span>
-								<span class="toggle-icon">
+            </a>
+        </div>
+        <div class="card elsa-card mt-3">
+            <a class="card-header collapsed" href="javascript:;" onclick="payment.submitPaypal()" id="elsa-paypal">
+                <i class="elsa-svg icon-paypal mr-3 float-left"></i>
+                <span class="float-left text-body font-weight-semibold name">Thanh toán qua tài khoản PayPal</span>
+                <span class="toggle-icon">
 									<i class="elsa-icon icon-chevron-right"></i>
 								</span>
-						</a>
-				</div>
-		</div>
-		<div class="hint">
-				<span class="text-danger" style="font-size: 15px;">MÃ KÍCH HOẠT SẼ ĐƯỢC GỬI TRONG VÒNG 24H (KHÔNG TÍNH THỨ 7, CHỦ NHẬT VÀ LỄ). NẾU SAU 24H BẠN CHƯA NHẬN ĐƯỢC, RẤT CÓ THỂ ELSA CHƯA NHẬN ĐƯỢC CHUYỂN KHOẢN TỪ NGÂN HÀNG, BẠN CÓ THỂ GỬI HÓA ĐƠN VỀ SUPPORT@ELSANOW.IO, ELSA SẼ ƯU TIÊN GỬI MÃ CHO BẠN TRONG THỜI GIAN SỚM NHẤT VÀ LÀM VIỆC VỚI NGÂN HÀNG SAU</span>
-		</div>
-		<form id="paypal-form" action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
-				<input type="hidden" name="cmd" value="_s-xclick">
-				<input type="hidden" name="hosted_button_id" value="<%= paypal_code%>">
-				<input type="hidden" name="os0" value="<%= paypal_package%>">
-				<input type="hidden" name="currency_code" value="USD">
-		</form>
+            </a>
+        </div>
+
+        <div class="card elsa-card mt-3">
+            <a class="card-header collapsed" id="elsa-transfer" data-toggle="collapse" href="#elsa-transfer-collapse"
+               aria-expanded="false" aria-controls="elsa-transfer-collapse">
+                <i class="elsa-svg icon-bank mr-3 float-left"></i>
+                <span class="float-left text-body font-weight-semibold name">Chuyển khoản ngân hàng</span>
+                <span class="toggle-icon">
+									<i class="elsa-icon icon-chevron-right"></i>
+								</span>
+            </a>
+            <div id="elsa-transfer-collapse" class="collapse" aria-labelledby="elsa-transfer"
+                 data-parent="#elsa-payment-method">
+
+
+                <div class="card-body p-3 text-secondary ">
+                    <ul class="row bank-transfer-tabs nav nav-tabs">
+                        <li><a class="active text-body" data-toggle="tab" href="#vcb">Vietcombank</a></li>
+                        <li><a class="text-body" data-toggle="tab" href="#acb">ACB bank</a></li>
+                    </ul>
+
+                    <div class="tab-content bank-transfer-content">
+                        <div class="tab-pane fade in active show" id="vcb">
+                            <div class="row">
+                                <div class="col-12 col-md-6 ">
+                                    <div class="text-uppercase mb-2 font-weight-semibold">
+                                        Chuyển đến
+                                    </div>
+                                    <ul class="list-unstyled elsa-checklist">
+                                        <li>Số tài khoản:
+                                            <span class="font-weight-bold text-body mr-2 d-inline-block"
+                                                  id="js-text-vcb">0881000466690</span>
+                                            <button type="button" class="btn btn-sm btn-white btn-copy js-copy"
+                                                    data-target="#js-text-vcb"
+                                                    onclick="payment.bankCopy('0881000466690')">Sao chép
+                                            </button>
+                                        </li>
+                                        <li>Ngân hàng: VIETCOMBANK</li>
+                                        <li>Chi nhánh: Chi nhánh Saigon Pearl</li>
+                                        <li>Người nhận: Công ty TNHH ELSA</li>
+                                    </ul>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <div class="text-uppercase mb-2 font-weight-semibold">
+                                        Lời nhắn khi chuyển
+                                        <span class="text-danger">*</span>
+                                    </div>
+                                    <ul class="list-unstyled elsa-checklist m-0">
+                                        <li>• Email đăng ký Elsa Speak</li>
+                                        <li>• Số điện thoại của bạn</li>
+                                        <li>• <%= discount_code %></li>
+                                    </ul>
+                                </div>
+                                <div class="col-12 col-md-12">
+                                    Nếu nội dung chuyển khoản không được gõ ký tự đặc biệt "@";"."<br/>
+                                    Hãy thay thế theo nguyên tắc:<br/>
+                                    "@ => AT"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Dấu chấm => khoảng cách"
+                                    <div class="font-weight-bold text-body mr-2 d-inline-block">
+                                        Ví dụ: nguyenvanaATgmail.com, 09123 1234, <%= discount_code %>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="acb">
+                            <div class="row">
+                                <div class="col-12 col-md-6 ">
+                                    <div class="text-uppercase mb-2 font-weight-semibold">
+                                        Chuyển đến
+                                    </div>
+                                    <ul class="list-unstyled elsa-checklist">
+                                        <li>Số tài khoản:
+                                            <span class="font-weight-bold text-body mr-2 d-inline-block" id="js-text">201768469</span>
+                                            <button type="button" class="btn btn-sm btn-white btn-copy js-copy"
+                                                    data-target="#js-text" onclick="payment.bankCopy('201768469')">Sao
+                                                chép
+                                            </button>
+                                        </li>
+                                        <li>Ngân hàng: ACB</li>
+                                        <li>Chi nhánh: HCM hoặc sở giao dịch HCM</li>
+                                        <li>Người nhận: Công ty TNHH ELSA</li>
+                                    </ul>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <div class="text-uppercase mb-2 font-weight-semibold">
+                                        Lời nhắn khi chuyển
+                                        <span class="text-danger">*</span>
+                                    </div>
+                                    <ul class="list-unstyled elsa-checklist m-0">
+                                        <li>• Email đăng ký Elsa Speak</li>
+                                        <li>• Số điện thoại của bạn</li>
+                                        <li>• <%= discount_code %></li>
+                                    </ul>
+                                </div>
+                                <div class="col-12 col-md-12">
+                                    Nếu nội dung chuyển khoản không được gõ ký tự đặc biệt "@";"."<br/>
+                                    Hãy thay thế theo nguyên tắc:<br/>
+                                    "@ => AT"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Dấu chấm => khoảng cách"
+                                    <div class="font-weight-bold text-body mr-2 d-inline-block">
+                                        Ví dụ: nguyenvanaATgmail.com, 09123 1234, <%= discount_code %>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="card elsa-card mt-3">
+            <a class="card-header collapsed" href="javascript:;" onclick="payment.step3()">
+                <i style="color: #adbcd2; font-size: 24px;" class="fa fa-map-marker mr-3 float-left"></i>
+                <span class="float-left text-body font-weight-semibold name">Giao mã tài khoản tận nơi, miễn phí giao hàng</span>
+                <span class="toggle-icon">
+									<i class="elsa-icon icon-chevron-right"></i>
+								</span>
+            </a>
+        </div>
+    </div>
+    <div class="hint">
+        <span class="text-danger" style="font-size: 15px;">MÃ KÍCH HOẠT SẼ ĐƯỢC GỬI TRONG VÒNG 24H (KHÔNG TÍNH THỨ 7, CHỦ NHẬT VÀ LỄ). NẾU SAU 24H BẠN CHƯA NHẬN ĐƯỢC, RẤT CÓ THỂ ELSA CHƯA NHẬN ĐƯỢC CHUYỂN KHOẢN TỪ NGÂN HÀNG, BẠN CÓ THỂ GỬI HÓA ĐƠN VỀ SUPPORT@ELSANOW.IO, ELSA SẼ ƯU TIÊN GỬI MÃ CHO BẠN TRONG THỜI GIAN SỚM NHẤT VÀ LÀM VIỆC VỚI NGÂN HÀNG SAU</span>
+    </div>
+    <form id="paypal-form" action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+        <input type="hidden" name="cmd" value="_s-xclick">
+        <input type="hidden" name="hosted_button_id" value="<%= paypal_code %>">
+        <input type="hidden" name="os0" value="<%= paypal_package %>">
+        <input type="hidden" name="currency_code" value="USD">
+    </form>
+    <form id="frmPayByPayoo" name="frmPayByPayoo" action="https://www.payoo.vn/v2/paynow/" method="POST">
+        <input type="hidden" name="bc" value=""/>
+        <input type="hidden" name="pm" value=""/>
+        <input type="hidden" name="OrdersForPayoo" value="">
+        <input type="hidden" name="CheckSum" value=""/>
+    </form>
 </div>

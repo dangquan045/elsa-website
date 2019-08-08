@@ -16,7 +16,7 @@
 		<title>Elsa {{ deal_name }} </title>
 
 		<link rel="stylesheet" href="{% static "assets/v2/styles/style.css" %}?t=1539184848">
-		<link rel="stylesheet" href="{% static "assets/v2/styles/custom.css" %}?t=1539767778">
+		<link rel="stylesheet" href="{% static "assets/v2/styles/custom.css" %}?t=1539767779">
 		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 		<link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
 		<link rel="stylesheet" href="{% static "assets/v2/styles/countdown.css" %}">
@@ -399,6 +399,7 @@
 
 <input type="hidden" name="paypal_code" value="{{paypal_code}}">
 <input type="hidden" name="discount_code" value="{{discount_code}}">
+<input type="hidden" name="online_code" value="{{online_code}}">
 
 <footer class="elsa-footer">
 		<div class="footer-info">
@@ -466,15 +467,15 @@
 				</ul>
 		</div>
 </footer>
-
 <script src="{% static "assets/v2/scripts/vendor.js" %}?t=1539184848"></script>
 
 <script src="{% static "assets/v2/scripts/main.js" %}?t=1539184848"></script>
 <script src="{% static "assets/v2/scripts/ejs.min.js" %}?t=1539184848"></script>
 <script src="{% static "assets/v2/scripts/popup.js" %}?t=1539184848"></script>
-<script src="{% static "assets/v2/scripts/payment.js" %}?t=154106594"></script>
-<script src="{% static "assets/v2/scripts/countdown.js" %}?t=1541065950"></script>
+<script src="{% static "assets/v2/scripts/payment.js" %}?t=1565245238"></script>
+<script src="{% static "assets/v2/scripts/countdown.js" %}?t=154106591"></script>
 <script type="text/javascript">
+    var STATIC_LINK = '/';
 		$('.btn-cta').click(function () {
 				var buttonText = jQuery(this).text();
 				gtag('event', 'click', {

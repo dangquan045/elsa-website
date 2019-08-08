@@ -36,6 +36,7 @@ urlpatterns = [
 	url(r"^reset-password$", views.ResetPassView.as_view(), name="reset-password"),
 
 	url(r"^get-momo-url$", views.MomoUrl.as_view(), name="get-momo-url"),
+	url(r"^get-payoo-form", views.PayooForm.as_view(), name="get-payoo-form"),
 	url(r"^get-momo-url-event$", views.MomoUrlEvent.as_view(), name="get-momo-url-event"),
 	url(r"^return_momo$", views.MomoReturn.as_view(), name="return_momo"),
 	url(r"^notify_momo$", views.MomoReturn.as_view(), name="notify_momo"),
@@ -62,6 +63,7 @@ urlpatterns = [
 	url(r"^payment1$", utilities_views.Payment.as_view(), name="payment1"),
 	url(r"^payment-test$", utilities_views.NewPayment.as_view(), name="payment-test"),
 	url(r"^new-payment$", utilities_views.NewPayment.as_view(), name="new-payment"),
+	url(r"^payment-noncod$", utilities_views.PaymentNonCOD.as_view(), name="new-payment"),
 	url(r"^new-payment-event$", utilities_views.NewPaymentEvent.as_view(), name="new-payment-event"),
 	url(r"^payment2$", utilities_views.Payment.as_view(), name="payment2"),
 	url(r"^payment5$", utilities_views.Payment.as_view(), name="payment5"),
@@ -219,6 +221,7 @@ urlpatterns = [
 	url(r"^vipdeal-vn$", RedirectView.as_view(pattern_name='ceospecial-vn', permanent=True)),
 	url(r"^hoctienganhvoiai$", views.LearnWithAI.as_view(), name="hoctienganhvoiai"),
 	url(r"^noitienganhvoiai$", views.SpeakWithAI.as_view(), name="noitienganhvoiai"),
+	url(r"^adgo$", views.Adgo.as_view(), name="noitienganhvoiai"),
 	url(r"^vn$", views.ElsaVN.as_view(), name="vn"),
 	url(r"^event$", views.ElsaEvent.as_view(), name="vn"),
 	url(r"^vn-test$", views.ElsaVNTest.as_view(), name="vn"),

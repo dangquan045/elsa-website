@@ -98,8 +98,8 @@ class FPTGetCode(View):
             return HttpResponse(json.dumps({"msg": "phone must be 10 digits"}), content_type='application/json',
                                 status=400)
 
-        if (not self.check_content_sms(content_sms)):
-        	return HttpResponse(json.dumps({"msg" : "invalid content_sms"}), content_type='application/json', status = 404)
+        # if (not self.check_content_sms(content_sms)):
+        # 	return HttpResponse(json.dumps({"msg" : "invalid content_sms"}), content_type='application/json', status = 404)
 
         # voucher_json["value"] = membership_param
         # voucher_json["amount"] = prices[membership_param]
@@ -111,7 +111,7 @@ class FPTGetCode(View):
         if contact_id:
             customer_info = get_info_from_contact_zoho(contact_id)
             if customer_info['Email']:
-                send_email(customer_info['Email'], customer_info['Email'], voucher, 'TELVI01', 'VN')
+                send_email(customer_info['Email'], customer_info['Email'], voucher, 'TELVI', 'VN')
 
         update_deal_on_zoho(deal_id, voucher)
         return HttpResponse(json.dumps({'voucher': voucher[0]}), content_type='application/json', status=200)
@@ -140,5 +140,13 @@ class WebhookZoho(View):
         if package_sold.lower() == 'khoá học nói tiếng anh elsa 1 năm':
             membership = 'one_year_credit'
 
+        if package_sold.lower() == 'khoá học nói tiếng anh elsa 6 tháng':
+            membership = 'six_months_credit'
+
+        if package_sold.lower() == 'khoá học nói tiếng anh elsa 3 tháng':
+            membership = 'three_months_credit'
+
+        if package_sold.lower() == 'khoá học nói tiếng anh elsa 1 tháng':
+            membership = 'one_month_credit'
         send_to_fpt_cod(deal_name, email, phone, membership, deal_id)
         return HttpResponse(json.dumps({'voucher': "TESTFPTVOUCHERCODE"}), content_type='application/json', status=200)
