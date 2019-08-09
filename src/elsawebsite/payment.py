@@ -119,9 +119,23 @@ def post_to_rev_tracking(client, membership, voucher_list, customer_email, forma
         rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
 
+def get_lead_owner(record_id):
+    token = get_token()
+    url = "https://www.zohoapis.com/crm/v2/Leads/" + record_id +"?fields=Owner"
+    headers = {"Authorization": "Zoho-oauthtoken " + token}
+    response = requests.get(url, headers=headers)
+    try:
+        lead_owner_id = json.loads(response.text)['data'][0]['Owner']['id']
+    except Exception as e:
+        lead_owner_id = 3360854000000161021 # default Owner ELSA PM
+    return lead_owner_id
+
+
 def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_list):
+    lead_owner_id = get_lead_owner(record_id)
     token = get_token()
     url = "https://www.zohoapis.com/crm/v2/Leads/" + record_id + "/actions/convert"
+
     now = datetime.datetime.now()
     closing_date = now.strftime("%Y-%m-%d")
     headers = {"Authorization": "Zoho-oauthtoken " + token}
@@ -130,7 +144,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
         "data": [
             {
                 "overwrite": True,
-                "notify_lead_owner": True,
+                "assign_to": lead_owner_id,
                 "Deals": {
                     "Payment_method": payment_method,
                     "Deal_Name": deal_name,
