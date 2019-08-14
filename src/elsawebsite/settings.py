@@ -10,6 +10,8 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/1.9/ref/settings/
 """
 import os
+import logging
+
 from .email_conf import *
 from django.utils.log import DEFAULT_LOGGING
 from django.utils.translation import ugettext_lazy as _
@@ -183,24 +185,40 @@ AUTH_PASSWORD_VALIDATORS = [
 LOGGING = {
 	'version': 1,
 	'disable_existing_loggers': True,
+	"formatters": {
+		"verbose": {
+			"format": "%(asctime)s.%(msecs)03d (%(process)5d) %(levelname)-7s [%(name)s:%(lineno)d] %(message)s",
+			"datefmt": "%Y-%m-%dT%H:%M:%S"
+		}
+	},
 	'handlers':
 	{
 		'mail_admins':
 		{
 			'level': 'ERROR',
 			'class': 'elsawebsite.slack_logger.SlackExceptionHandler'
-		}
+		},
+		"console": {
+			"level": "DEBUG",
+			"formatter": "verbose",
+			"class": "logging.StreamHandler",
+		},
 	},
 	'loggers':
 	{
+		'': {
+			'handlers': ['console'],
+			'level': 'DEBUG'
+		},
 		'django':
 		{
 			'handlers': ['mail_admins'],
 			'propagate': True,
+			"level": "INFO",
 			# 'level': 'DEBUG',
 		},
-	}
-} if not DEBUG else {}
+	},
+}
 
 # Internationalization
 # https://docs.djangoproject.com/en/1.9/topics/i18n/

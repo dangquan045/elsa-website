@@ -358,7 +358,7 @@ class NewPayment(View):
 				"wf_trigger": "true"
 			}
 			response = requests.put(url, json=data, headers=headers)
-			return render(request, 'vn/pay_now_test.html', {"submitted_msg": "Done", "payment_method": payment_method})
+			return render(request, 'vn/pay_now.html', {"submitted_msg": "Done", "payment_method": payment_method})
 		except Exception as e:
 			logging.exception(e)
 			return redirect('vn')
@@ -502,7 +502,11 @@ class NewPayment(View):
 			payoo_key = settings.PAYOO_KEY.encode()
 
 			payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
-			return render(request, 'vn/pay_now_test.html',
+
+			logging.info("Sync lead to ZohoCRM")
+			logging.info("Sync lead to database")
+
+			return render(request, 'vn/pay_now.html',
 			{
 				'paypal_ID' : paypal_ID,
 				'membership': membership,
@@ -519,15 +523,16 @@ class NewPayment(View):
 				'is_mobile': is_mobile
 			})
 		except Exception as e:
-			logging.exception(e)
-
+			logging.error(e)
+			logging.error("Error when sync lead to ZohoCRM")
+			logging.error("Error when lead to database")
 			order_for_payoo = self.genarate_payoo_order(amount_order, order_description, membership, name, phone, email,
 														uuid.uuid4(), lead_source)
 
 			payoo_key = settings.PAYOO_KEY.encode()
 
 			payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
-			return render(request, 'vn/pay_now_test.html',
+			return render(request, 'vn/pay_now.html',
 			{
 				'paypal_ID' : paypal_ID,
 				'membership': membership,
@@ -617,7 +622,7 @@ class PaymentLead(View):
 				payoo_key = settings.PAYOO_KEY.encode()
 
 				payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
-				return render(request, 'vn/pay_now_test.html',
+				return render(request, 'vn/pay_now.html',
 							  {
 								  'paypal_ID': paypal_ID,
 								  'membership': membership,
@@ -642,7 +647,7 @@ class PaymentLead(View):
 				payoo_key = settings.PAYOO_KEY.encode()
 
 				payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
-				return render(request, 'vn/pay_now_test.html',
+				return render(request, 'vn/pay_now.html',
 							  {
 								  'paypal_ID': paypal_ID,
 								  'membership': membership,
@@ -768,7 +773,7 @@ class PaymentInstapage(View):
 				"wf_trigger": "true"
 			}
 			response = requests.put(url, json=data, headers=headers)
-			return render(request, 'vn/pay_now_test.html', {"submitted_msg": "Done", "payment_method": payment_method})
+			return render(request, 'vn/pay_now.html', {"submitted_msg": "Done", "payment_method": payment_method})
 		except Exception as e:
 			logging.exception(e)
 			return redirect('vn')
@@ -902,6 +907,7 @@ class PaymentInstapage(View):
 		if self.isMobile(request):
 			is_mobile = True
 		try:
+			#sync lead to CRM
 			response = requests.post(url, json=data, headers=headers)
 
 			json_data = json.loads(response.text)["data"][0]
@@ -914,6 +920,8 @@ class PaymentInstapage(View):
 			payoo_key = settings.PAYOO_KEY.encode()
 
 			payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
+			logging.info("Sync lead to ZohoCRM")
+			logging.info("Sync lead to database")
 			return render(request, 'vn/pay_now_instapage.html',
 			{
 				'paypal_ID' : paypal_ID,
@@ -939,6 +947,8 @@ class PaymentInstapage(View):
 			payoo_key = settings.PAYOO_KEY.encode()
 
 			payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
+			logging.error("Error when sync lead to ZohoCRM")
+			logging.error("Error when lead to database")
 			return render(request, 'vn/pay_now_instapage.html',
 			{
 				'paypal_ID' : paypal_ID,
@@ -1515,7 +1525,7 @@ class NewPaymentEvent(View):
 				"wf_trigger": "true"
 			}
 			response = requests.put(url, json=data, headers=headers)
-			return render(request, 'vn/pay_now_test.html', {"submitted_msg": "Done", "payment_method": payment_method})
+			return render(request, 'vn/pay_now.html', {"submitted_msg": "Done", "payment_method": payment_method})
 		except Exception as e:
 			logging.exception(e)
 			return redirect('vn')
@@ -1750,7 +1760,7 @@ class PaymentNonCOD(View):
 				"wf_trigger": "true"
 			}
 			response = requests.put(url, json=data, headers=headers)
-			return render(request, 'vn/pay_now_test.html', {"submitted_msg": "Done", "payment_method": payment_method})
+			return render(request, 'vn/pay_now.html', {"submitted_msg": "Done", "payment_method": payment_method})
 		except Exception as e:
 			logging.exception(e)
 			return redirect('vn')

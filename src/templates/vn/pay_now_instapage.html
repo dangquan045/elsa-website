@@ -1030,9 +1030,11 @@
 <script src="{% static "assets/js/moment.min.js" %}"></script>
 <script src="{% static "assets/v2/scripts/mservice_payment.js" %}?v=0.0.9"></script>
 <script src="{% static "assets/vn/js/jquery.countdown.min.js" %}"></script>
+<script src="{% static "assets/vn/js/logs.js" %}"></script>
 <script>
     $(document).ready(function () {
         $("input[name$='method']").click(function () {
+            logs.send('Sync CompleteRegistration to facebook pixel');
             var test = $(this).val();
 
             $("div.none").hide();

@@ -275,7 +275,8 @@ urlpatterns = [
 	# url(r"^staging$", views.StagingView.as_view(), name="staging"),
 
 	url(r"^dhl/", include('dhl.urls')),
-	url(r"^api/", include('api.urls'))
+	url(r"^api/", include('api.urls')),
+	url(r"^logit", views.Logit.as_view(), name="logit")
 ]
 
 urlpatterns += i18n_patterns(
