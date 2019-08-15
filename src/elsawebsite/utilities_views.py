@@ -427,7 +427,7 @@ class NewPayment(View):
 			memberships = request.POST.get('memberships')
 			lead_source = request.POST.get('lead_source')
 			facebook_adset = request.POST.get('facebook_adset')
-			discount_code = request.POST.get('discount_code')
+			discount_code = request.POST.get('discount_code', 'TELVI')
 			if facebook_adset[:3] == 'FA2':
 				account = "VN Account"
 			else:

@@ -2758,7 +2758,7 @@ class PayooNotify(View):
 							   str(membership), totalAmount, 'IPN', phone, 'PAYOO')
 				send_to_fpt(customer_name, customer_email, voucher_list, phone, str(membership), 'PAYOO')
 				if type == 'DEAL':
-					update_payment_deal_on_zoho(orderId, voucher_list, 'PAYOO')
+					update_payment_deal_on_zoho(tx, voucher_list, 'PAYOO')
 				else:
 					convert_lead_to_deal(tx, 'Payoo', vnd_amount, customer_name, voucher_list)
 
@@ -2861,7 +2861,7 @@ class PayooNotify(View):
 							   str(membership), totalAmount, device, phone, 'PAYOO')
 				send_to_fpt(name, customer_email, voucher_list, phone, str(membership), 'PAYOO')
 				if type == 'DEAL':
-					update_payment_deal_on_zoho(orderId, voucher_list, 'PAYOO')
+					update_payment_deal_on_zoho(tx, voucher_list, 'PAYOO')
 				else:
 					convert_lead_to_deal(tx, 'Payoo', vnd_amount, name, voucher_list)
 				return render(request, page_template, {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
@@ -3565,10 +3565,10 @@ class MomoUrlEvent(View):
 			amount = '659000'
 		if membership == 'six_months_credit':
 			order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
-			amount = '459000'
+			amount = '489000'
 		if membership == 'three_months_credit':
 			order_description = 'Khóa học nói tiếng Anh ELSA Speak 3 tháng'
-			amount = '259000'
+			amount = '289000'
 		if membership == 'one_month_credit':
 			order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 tháng'
 			amount = '99000'
@@ -3963,10 +3963,10 @@ class PaymentDeal(View):
 				amount_order = '865000'
 			if membership == 'six_months_credit':
 				order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
-				amount_order = '459000'
+				amount_order = '489000'
 			if membership == 'three_months_credit':
 				order_description = 'Khóa học nói tiếng Anh ELSA Speak 3 tháng'
-				amount_order = '259000'
+				amount_order = '289000'
 			if membership == 'one_month_credit':
 				order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 tháng'
 				amount_order = '99000'
@@ -4094,10 +4094,10 @@ class PayooForm(View):
 			amount_order = '865000'
 		if membership == 'six_months_credit':
 			order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
-			amount_order = '459000'
+			amount_order = '489000'
 		if membership == 'three_months_credit':
 			order_description = 'Khóa học nói tiếng Anh ELSA Speak 3 tháng'
-			amount_order = '259000'
+			amount_order = '289000'
 		if membership == 'one_month_credit':
 			order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 tháng'
 			amount_order = '99000'
