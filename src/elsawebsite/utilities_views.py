@@ -448,6 +448,7 @@ class NewPayment(View):
 		try:
 			lead = Leads(email=email, name=name, phone=phone, membership=membership, lead_source=lead_source,utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign)
 			lead.save()
+			logging.info("Sync lead to database")
 		except Exception as e:
 			logging.exception(e)
 
@@ -491,20 +492,21 @@ class NewPayment(View):
 			is_mobile = True
 		try:
 			response = requests.post(url, json=data, headers=headers)
+			logging.info("Sync lead to ZohoCRM")
 
 			json_data = json.loads(response.text)["data"][0]
 			id = json_data['details']['id']
 			#update CRM ID
 			lead.CRMID = id
 			lead.save()
+			logging.info('Update CRM ID to database')
 			order_for_payoo = self.genarate_payoo_order(amount_order, order_description, membership, name, phone, email, id, discount_code)
 
 			payoo_key = settings.PAYOO_KEY.encode()
 
 			payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
 
-			logging.info("Sync lead to ZohoCRM")
-			logging.info("Sync lead to database")
+
 
 			return render(request, 'vn/pay_now.html',
 			{
@@ -523,9 +525,8 @@ class NewPayment(View):
 				'is_mobile': is_mobile
 			})
 		except Exception as e:
-			logging.error(e)
 			logging.error("Error when sync lead to ZohoCRM")
-			logging.error("Error when lead to database")
+			logging.error(e)
 			order_for_payoo = self.genarate_payoo_order(amount_order, order_description, membership, name, phone, email,
 														uuid.uuid4(), lead_source)
 
@@ -865,7 +866,9 @@ class PaymentInstapage(View):
 		try:
 			lead = Leads(email=email, name=name, phone=phone, membership=membership, lead_source=lead_source,utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign)
 			lead.save()
+			logging.info("Sync lead from payment via Instapage to database")
 		except Exception as e:
+			logging.error("Error when lead to database")
 			logging.exception(e)
 
 		paypal_ID = '2PJCQ3AV6RLFA'
@@ -909,19 +912,20 @@ class PaymentInstapage(View):
 		try:
 			#sync lead to CRM
 			response = requests.post(url, json=data, headers=headers)
-
+			logging.info("Sync lead from payment via Instapage to ZohoCRM")
 			json_data = json.loads(response.text)["data"][0]
 			id = json_data['details']['id']
 			#update CRM ID
 			lead.CRMID = id
 			lead.save()
+			logging.info("Update CRM ID from payment via Instapage to database")
 			order_for_payoo = self.genarate_payoo_order(amount_order, order_description, membership, name, phone, email, id, discount_code)
 
 			payoo_key = settings.PAYOO_KEY.encode()
 
 			payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
-			logging.info("Sync lead to ZohoCRM")
-			logging.info("Sync lead to database")
+
+
 			return render(request, 'vn/pay_now_instapage.html',
 			{
 				'paypal_ID' : paypal_ID,
@@ -939,6 +943,7 @@ class PaymentInstapage(View):
 				'is_mobile': is_mobile
 			})
 		except Exception as e:
+			logging.error("Error when sync lead from payment via Instapage to ZohoCRM")
 			logging.exception(e)
 
 			order_for_payoo = self.genarate_payoo_order(amount_order, order_description, membership, name, phone, email,
@@ -947,8 +952,6 @@ class PaymentInstapage(View):
 			payoo_key = settings.PAYOO_KEY.encode()
 
 			payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
-			logging.error("Error when sync lead to ZohoCRM")
-			logging.error("Error when lead to database")
 			return render(request, 'vn/pay_now_instapage.html',
 			{
 				'paypal_ID' : paypal_ID,

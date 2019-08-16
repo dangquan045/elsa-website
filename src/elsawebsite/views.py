@@ -183,7 +183,7 @@ class AppSpecialEN(View):
 			else:
 				paypal_code = "PUCPFPHZ3PNSN"
 			page_template = 'promo_campaigns/new_holiday_template.html'
-		logging.info("User visit landing page appspecial from country {}".format(country))
+		logging.info("User visit landing page appspecial from country {}, Paypal code: {}".format(country, paypal_code))
 		return render(request, page_template, {
 		'deal_name': "App Special",
 		'online_code': online_code,
@@ -273,7 +273,7 @@ class CEOSpecialEN(View):
 			else:
 				paypal_code = "2W5EKE7QHVTJC"
 			page_template = 'promo_campaigns/new_holiday_template.html'
-		logging.info("User visit landing page CEO special from country {}".format(country))
+		logging.info("User visit landing page CEO special from country {}, Paypal code: {}".format(country, paypal_code))
 		return render(request, page_template, {
 		'deal_name': "VIP",
 		'discount_code': "CEO_GIFT",
@@ -311,7 +311,7 @@ class Day7SpecialEN(View):
 			else:
 				paypal_code = "D45K8Z8WEAZ3W"
 			page_template = 'promo_campaigns/new_holiday_template.html'
-		logging.info("User visit landing page Day 7 special from country {}".format(country))
+		logging.info("User visit landing page Day 7 special from country {}, Paypal code: {}".format(country, paypal_code))
 		return render(request, page_template, {
 		'deal_name': "Day 7",
 		'discount_code': "DAY7",
@@ -352,7 +352,7 @@ class EmailSpecialEN(View):
 				paypal_code = "2W5EKE7QHVTJC"
 				discount_code= "EMAILSPECIALEN"
 			page_template = 'promo_campaigns/new_holiday_template.html'
-		logging.info("User visit landing page Email special from country {}".format(country))
+		logging.info("User visit landing page Email special from country {}, Paypal code: {}".format(country, paypal_code))
 		return render(request, page_template, {
 		'deal_name': "Email Special",
 		'discount_code': discount_code,
@@ -393,7 +393,7 @@ class FBInboxEN(View):
 			page_template = 'promo_campaigns/new_holiday_template.html'
 		else:
 			page_template = 'promo_campaigns/new_holiday_template.html'
-		logging.info("User visit landing page FB Inbox from country {}".format(country))
+		logging.info("User visit landing page FB Inbox from country {}, Paypal code: {}".format(country, paypal_code))
 		return render(request, page_template, {
 		'deal_name': "FB Inbox",
 		'discount_code': "FBINBOXEN",
@@ -461,7 +461,7 @@ class HolidaySpecial(View):
 				paypal_code = "UYLT2LMLEB4XQ"
 				discount_code = "HolidaySpecialEN"
 			page_template = 'promo_campaigns/new_holiday_template.html'
-		logging.info("User visit landing page Holiday special from country {}".format(country))
+		logging.info("User visit landing page Holiday special from country {}, Paypal code: {}".format(country, paypal_code))
 		return render(request, page_template, {
 			'deal_name': "Holiday Special",
 			'online_code': online_code,
@@ -1397,15 +1397,16 @@ class ElsaVNChinMedia(View):
 class ElsaVNSPECIAL(View):
 	def get(self, request):
 		try:
-			facebook_adset = request.GET.get('utm_medium')
+			facebook_adset = request.GET.get('utm_medium', '')
 			# print("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
 			logging.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
 
-		source = request.GET.get('utm_source')
-		campaign = request.GET.get('utm_campaign')
-		logging.info("User visit landing page vn-special from adset {}".format(facebook_adset))
+		source = request.GET.get('utm_source', '')
+		campaign = request.GET.get('utm_campaign', '')
+		logging.info("User visit landing page vn-special from adset: {} - source: {} - campaign: {}".format(facebook_adset, source,
+																						   campaign))
 		return render(request, 'vn/vn_alternate_options.html', {"facebook_adset": facebook_adset,
 													 "source": source,
 													 "campaign": campaign,
@@ -1457,15 +1458,15 @@ class RegularPayment(View):
 class ElsaVN(View):
 	def get(self, request):
 		try:
-			facebook_adset = request.GET.get('utm_medium')
+			facebook_adset = request.GET.get('utm_medium', '')
 			# print("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
 			logging.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
-		logging.info("User visit landing page VN from adset {}".format(facebook_adset))
 
-		source = request.GET.get('utm_source')
-		campaign = request.GET.get('utm_campaign')
+		source = request.GET.get('utm_source', '')
+		campaign = request.GET.get('utm_campaign', '')
+		logging.info("User visit landing page VN from adset: {} - source: {} - campaign: {}".format(facebook_adset, source, campaign))
 		return render(request, 'vn/new_index.html', {"facebook_adset": facebook_adset,
 													 "source": source,
 													 "campaign": campaign,
@@ -1496,15 +1497,16 @@ class ElsaEvent(View):
 class LearnWithAI(View):
 	def get(self, request):
 		try:
-			facebook_adset = request.GET.get('utm_medium')
+			facebook_adset = request.GET.get('utm_medium', '')
 			# print("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
 			logging.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
 
-		source = request.GET.get('utm_source')
-		campaign = request.GET.get('utm_campaign')
-		logging.info("User visit landing page Learn with AI from adset {}".format(facebook_adset))
+		source = request.GET.get('utm_source', '')
+		campaign = request.GET.get('utm_campaign', '')
+		logging.info("User visit landing page Learn with AI from adset: {} - source: {} - campaign: {}".format(facebook_adset, source,
+																						   campaign))
 		return render(request, 'vn/learn_with_ai.html', {"facebook_adset": facebook_adset,
 													 "source": source,
 													 "campaign": campaign,
@@ -1515,15 +1517,16 @@ class LearnWithAI(View):
 class SpeakWithAI(View):
 	def get(self, request):
 		try:
-			facebook_adset = request.GET.get('utm_medium')
+			facebook_adset = request.GET.get('utm_medium', '')
 			# print("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
 			logging.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
 
-		source = request.GET.get('utm_source')
-		campaign = request.GET.get('utm_campaign')
-		logging.info("User visit landing page Speak with AI from adset {}".format(facebook_adset))
+		source = request.GET.get('utm_source', '')
+		campaign = request.GET.get('utm_campaign', '')
+		logging.info("User visit landing page Speak with AI from adset: {} - source: {} - campaign: {}".format(facebook_adset, source,
+																						   campaign))
 		return render(request, 'vn/speak_with_ai.html', {"facebook_adset": facebook_adset,
 													 "source": source,
 													 "campaign": campaign,
@@ -1574,15 +1577,16 @@ class ElsaVNTest(View):
 class FamilyPromotion(View):
 	def get(self, request):
 		try:
-			facebook_adset = request.GET.get('utm_medium')
+			facebook_adset = request.GET.get('utm_medium', '')
 			# print("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
 			logging.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
 
-		source = request.GET.get('utm_source')
-		campaign = request.GET.get('utm_campaign')
-		logging.info("User visit landing page LP5-Bame from adset {}".format(facebook_adset))
+		source = request.GET.get('utm_source', '')
+		campaign = request.GET.get('utm_campaign', '')
+		logging.info("User visit landing page LP5-Bame from adset: {} - source: {} - campaign: {}".format(facebook_adset, source,
+																						   campaign))
 		return render(request, 'vn/family_promotion.html', {"facebook_adset": facebook_adset,
 													 "source": source,
 													 "campaign": campaign,
@@ -1597,15 +1601,16 @@ class FamilyPromotion(View):
 class ElsaVNOneYear(View):
 	def get(self, request):
 		try:
-			facebook_adset = request.GET.get('utm_medium')
+			facebook_adset = request.GET.get('utm_medium', '')
 			# print("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
 			logging.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
 
-		source = request.GET.get('utm_source')
-		campaign = request.GET.get('utm_campaign')
-		logging.info("User visit landing page vn-1-year from adset {}".format(facebook_adset))
+		source = request.GET.get('utm_source', '')
+		campaign = request.GET.get('utm_campaign', '')
+		logging.info("User visit landing page vn-1-year from adset: {} - source: {} - campaign: {}".format(facebook_adset, source,
+																						   campaign))
 		return render(request, 'vn/new_index_split_price.html', {"facebook_adset": facebook_adset,
 													 "source": source,
 													 "campaign": campaign,
