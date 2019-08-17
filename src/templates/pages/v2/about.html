@@ -42,24 +42,14 @@
         <link href="{% static "assets/v2/assets/styles/custom.css" %}" rel="stylesheet">
         <link href="https://fonts.googleapis.com/css?family=Nunito:300,400,600,700&amp;subset=vietnamese" rel="stylesheet">
 		<!-- endbuild -->
-		<!-- Google Analytics -->
-		<script>
-				(function (i, s, o, g, r, a, m) {
-						i['GoogleAnalyticsObject'] = r;
-						i[r] = i[r] || function () {
-								(i[r].q = i[r].q || []).push(arguments)
-						}, i[r].l = 1 * new Date();
-						a = s.createElement(o),
-								m = s.getElementsByTagName(o)[0];
-						a.async = 1;
-						a.src = g;
-						m.parentNode.insertBefore(a, m)
-				})(window, document, 'script', '//www.google-analytics.com/analytics.js', 'ga');
-
-				ga('create', 'UA-64202623-2', 'auto');
-				ga('send', 'pageview');
-		</script>
-		<!-- End Google Analytics -->
+			<!-- Global site tag (gtag.js) - Google Analytics -->
+            <script async src="https://www.googletagmanager.com/gtag/js?id=UA-123524315-9"></script>
+            <script>
+             window.dataLayer = window.dataLayer || [];
+             function gtag(){dataLayer.push(arguments);}
+             gtag('js', new Date());
+             gtag('config', 'UA-123524315-9');
+            </script>
 
 		<script>
 				/**
@@ -401,20 +391,20 @@
 												</div>
 										</div>
 								</div>
-								<div class="col-12 col-sm-6 col-lg-4">
-										<div class="team__item text-center">
-												<div class="elsa-avatar rounded-circle mb-3 mb-md-4">
-														<img src="{% static "assets/v2/assets/images/teams/bruno.png" %}" alt=""/>
-												</div>
-												<div class="h4 mb-1">Bruno Morgado</div>
-												<div class="text-secondary mb-3">IOS</div>
-												<div class="text-secondary">
-														{% trans "MSc Comp Sci @ Birkbeck, University of London. Software developer passionate about AI. Professional expat. Lived in 6 cities, 4 countries in 7 years" %}
-
-
-												</div>
-										</div>
-								</div>
+{#								<div class="col-12 col-sm-6 col-lg-4">#}
+{#										<div class="team__item text-center">#}
+{#												<div class="elsa-avatar rounded-circle mb-3 mb-md-4">#}
+{#														<img src="{% static "assets/v2/assets/images/teams/bruno.png" %}" alt=""/>#}
+{#												</div>#}
+{#												<div class="h4 mb-1">Bruno Morgado</div>#}
+{#												<div class="text-secondary mb-3">IOS</div>#}
+{#												<div class="text-secondary">#}
+{#														{% trans "MSc Comp Sci @ Birkbeck, University of London. Software developer passionate about AI. Professional expat. Lived in 6 cities, 4 countries in 7 years" %}#}
+{##}
+{##}
+{#												</div>#}
+{#										</div>#}
+{#								</div>#}
 								<div class="col-12 col-sm-6 col-lg-4">
 										<div class="team__item text-center">
 												<div class="elsa-avatar rounded-circle mb-3 mb-md-4">

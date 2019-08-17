@@ -1,6 +1,7 @@
 jQuery(document).ready(function () {
     payment.init()
 })
+var STATIC_LINK = '/';
 var payment = {};
 payment.discount_code = '';
 payment.paypal_code = '';
