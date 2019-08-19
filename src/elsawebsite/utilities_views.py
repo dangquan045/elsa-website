@@ -35,6 +35,7 @@ def refresh_token():
 	REFRESH_TOKEN = "1000.93033e47b0c262fd067fd8fffc20a7af.35b88068027ab1e96e1e4f8b923191c0"
 	URL = "https://accounts.zoho.com/oauth/v2/token?refresh_token=" + REFRESH_TOKEN + "&client_id=" + CLIENT_ID + "&client_secret=" + CLIENT_SECRET + "&grant_type=refresh_token"
 	response = requests.post(URL)
+	logging.info('Hit refresh token: %s' %response.text)
 	print("hit refresh token: ", response.text)
 	try:
 		ACCESS_TOKEN = json.loads(response.text)["access_token"]
@@ -577,8 +578,9 @@ class PaymentLead(View):
 		if not lead_id:
 			return HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'))
 		lead_info = get_lead_by_lead_id(lead_id, OAUTH_TOKEN)
+		logging.info("User payment by Lead with lead_id %s" %lead_id)
 		if lead_info:
-
+			logging.info("User payment by Lead, lead info: %s" %lead_info)
 			discount_code = 'TELVI'
 			try:
 				json_data = json.loads(lead_info)["data"][0]
@@ -664,6 +666,8 @@ class PaymentLead(View):
 								  'discount_code': discount_code,
 								  'is_mobile': is_mobile
 							  })
+
+		logging.info("can't get lead by id %s" % lead_id)
 		return HttpResponseRedirect('/')
 
 	@classmethod

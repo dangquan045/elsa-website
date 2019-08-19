@@ -3947,8 +3947,9 @@ class PaymentDeal(View):
 		if not deal_id:
 			return HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'))
 		deal_info = get_deal_from_deal_zoho(deal_id)
+		logging.info("User payment by Deal with deal_id: %s" %deal_id)
 		if deal_info:
-
+			logging.info("User payment by Deal, deal info: %s" %deal_info)
 			discount_code = 'TELVI'
 			try:
 				customer_info = get_info_from_contact_zoho(deal_info['Contact_Name']['id'])
@@ -4042,6 +4043,8 @@ class PaymentDeal(View):
 								  'discount_code': discount_code,
 								  'is_mobile': is_mobile
 							  })
+
+		logging.info("Can't get deal by deal_id: %s" % deal_id)
 		return HttpResponseRedirect('/')
 
 	@classmethod
