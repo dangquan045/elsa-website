@@ -653,7 +653,7 @@
 		<div class="elsa-section elsa-register" id="register">
 				<div class="container">
 						<div class="register__block">
-								<form class="register__content" id="register-form" action="/payment5" method="POST">
+								<form class="register__content" id="register-form" action="/new-payment" method="POST">
 										<h2 class="text-center elsa-section__title mb-2 text-center wow fadeInDown">Đầu tư cho tiếng Anh -
 												Tương lai
 												con tiến nhanh</h2>
@@ -848,7 +848,9 @@
 <script src="{% static "assets/family/scripts/family.js" %}"></script>
 <script src="{% static "assets/js/moment.js" %}"></script>
 <script src="{% static "assets/vn/js/jquery.countdown.min.js" %}"></script>
+<script src="{% static "assets/vn/js/logs.js" %}"></script>
 		<script type="text/javascript">
+            logs.send('Sync PageViews to facebook pixel from landing page LP5-Bame FB adset {{ facebook_adset }}');
 		 var today = moment();
 		 var tomorrow = moment(today).add(1, 'days').format("YYYY/MM/DD");
 			$('#countdown').countdown(tomorrow, function(event) {

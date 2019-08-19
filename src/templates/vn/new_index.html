@@ -1289,8 +1289,10 @@
     <script src="{% static "assets/js/moment.min.js" %}" ></script>
 	<script src="{% static "assets/vn/js/jquery.countdown.min.js" %}"></script>
     <script src="{% static "assets/vn/js/myscript.js" %}?v=0.0.5" async></script>
+    <script src="{% static "assets/vn/js/logs.js" %}"></script>
 
 		<script type="text/javascript">
+		 logs.send('Sync PageViews to facebook pixel');
 		 var today = moment();
 		 var tomorrow = moment(today).add(1, 'days').format("YYYY/MM/DD");
 			$('#countdown').countdown(tomorrow, function(event) {

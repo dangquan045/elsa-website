@@ -183,9 +183,10 @@ class AppSpecialEN(View):
 			else:
 				paypal_code = "PUCPFPHZ3PNSN"
 			page_template = 'promo_campaigns/new_holiday_template.html'
-
+		logging.info("User visit landing page appspecial from country {}, Paypal code: {}".format(country, paypal_code))
 		return render(request, page_template, {
 		'deal_name': "App Special",
+		'pixel_id': "1932551870109661",
 		'online_code': online_code,
 		'discount_code': discount_code,
 		'paypal_code': paypal_code,
@@ -200,6 +201,7 @@ class AppSpecialVN(View):
 	def get(self, request):
 		page_template = 'promo_campaigns/new_holiday_vn_template.html'
 		return render(request, page_template, {
+		'pixel_id': "1932551870109661",
 		'deal_name': "App Special",
 		'discount_code': "APPVI",
 		'online_code': "APPVI",
@@ -273,9 +275,10 @@ class CEOSpecialEN(View):
 			else:
 				paypal_code = "2W5EKE7QHVTJC"
 			page_template = 'promo_campaigns/new_holiday_template.html'
-
+		logging.info("User visit landing page CEO special from country {}, Paypal code: {}".format(country, paypal_code))
 		return render(request, page_template, {
 		'deal_name': "VIP",
+		'pixel_id': "1932551870109661",
 		'discount_code': "CEO_GIFT",
 		'paypal_code': paypal_code,
 		'online_code': online_code,
@@ -287,6 +290,7 @@ class CEOSpecialVN(View):
 	def get(self, request):
 		page_template = 'promo_campaigns/new_holiday_vn_template.html'
 		return render(request, page_template, {
+		'pixel_id': "1932551870109661",
 		'deal_name': "VIP",
 		'discount_code': "CEO_GIFTVN",
 		'online_code': "EMAVICE",
@@ -311,8 +315,9 @@ class Day7SpecialEN(View):
 			else:
 				paypal_code = "D45K8Z8WEAZ3W"
 			page_template = 'promo_campaigns/new_holiday_template.html'
-
+		logging.info("User visit landing page Day 7 special from country {}, Paypal code: {}".format(country, paypal_code))
 		return render(request, page_template, {
+		'pixel_id': "1932551870109661",
 		'deal_name': "Day 7",
 		'discount_code': "DAY7",
 		'paypal_code': paypal_code,
@@ -325,6 +330,7 @@ class Day7SpecialVN(View):
 	def get(self, request):
 		page_template = 'promo_campaigns/new_holiday_vn_template.html'
 		return render(request, page_template, {
+		'pixel_id': "1932551870109661",
 		'deal_name': "Day 7",
 		'discount_code': "DAY7VN",
 		'paypal_code': "V47VX83XVKDWN",
@@ -352,7 +358,9 @@ class EmailSpecialEN(View):
 				paypal_code = "2W5EKE7QHVTJC"
 				discount_code= "EMAILSPECIALEN"
 			page_template = 'promo_campaigns/new_holiday_template.html'
+		logging.info("User visit landing page Email special from country {}, Paypal code: {}".format(country, paypal_code))
 		return render(request, page_template, {
+		'pixel_id': "1932551870109661",
 		'deal_name': "Email Special",
 		'discount_code': discount_code,
 		'online_code': online_code,
@@ -365,6 +373,7 @@ class EmailSpecialVN(View):
 	def get(self, request):
 		page_template = 'promo_campaigns/new_holiday_vn_template.html'
 		return render(request, page_template, {
+		'pixel_id': "1932551870109661",
 		'deal_name': "Email Special",
 		'discount_code': "EMAILSPECIALVN",
 		'online_code': "EMAVIEM",
@@ -376,6 +385,7 @@ class PressVN(View):
 	def get(self, request):
 		page_template = 'promo_campaigns/new_holiday_vn_template.html'
 		return render(request, page_template, {
+		'pixel_id': "1932551870109661",
 		'deal_name': "Press",
 		'discount_code': "PRESS",
 		'paypal_code': "CL85RC8K2Y8X2",
@@ -392,7 +402,9 @@ class FBInboxEN(View):
 			page_template = 'promo_campaigns/new_holiday_template.html'
 		else:
 			page_template = 'promo_campaigns/new_holiday_template.html'
+		logging.info("User visit landing page FB Inbox from country {}, Paypal code: {}".format(country, paypal_code))
 		return render(request, page_template, {
+		'pixel_id': "1932551870109661",
 		'deal_name': "FB Inbox",
 		'discount_code': "FBINBOXEN",
 		'paypal_code': "2W5EKE7QHVTJC",
@@ -459,8 +471,9 @@ class HolidaySpecial(View):
 				paypal_code = "UYLT2LMLEB4XQ"
 				discount_code = "HolidaySpecialEN"
 			page_template = 'promo_campaigns/new_holiday_template.html'
-
+		logging.info("User visit landing page Holiday special from country {}, Paypal code: {}".format(country, paypal_code))
 		return render(request, page_template, {
+			'pixel_id': "1932551870109661",
 			'deal_name': "Holiday Special",
 			'online_code': online_code,
 			'discount_code': discount_code,
@@ -473,6 +486,7 @@ class HolidaySpecialVN(View):
 	def get(self, request):
 		page_template = 'promo_campaigns/new_holiday_vn_template.html'
 		return render(request, page_template, {
+			'pixel_id': "1932551870109661",
 			'deal_name': "Holiday Special",
 			'discount_code': "HolidaySpecialVN",
 			'online_code': "EMAVIHO",
@@ -531,6 +545,7 @@ class SuperSale(View):
 		else:
 			page_template = 'promo_campaigns/new_holiday_template.html'
 		return render(request, page_template, {
+			'pixel_id': "1932551870109661",
 			'deal_name': "Elsa Super Sale",
 			'discount_code': "ElsaSuperSaleEN",
 			'paypal_code': "J7JHVNTAFY4YS",
@@ -541,6 +556,7 @@ class SuperSaleVN(View):
 	def get(self, request):
 		page_template = 'promo_campaigns/new_holiday_vn_template.html'
 		return render(request, page_template, {
+			'pixel_id': "1932551870109661",
 			'deal_name': "Elsa Super Sale",
 			'discount_code': "ElsaSuperSaleVN",
 			'paypal_code': "J7JHVNTAFY4YS",
@@ -561,7 +577,9 @@ class WelcomeSpecialEN(View):
 		else:
 			page_template = 'promo_campaigns/new_holiday_template.html'
 			paypal_code = "87BYPUDQQW4H2"
+		logging.info("User visit landing page Welcome special from country {}".format(country))
 		return render(request, page_template, {
+			'pixel_id': "1932551870109661",
 			'deal_name': "Welcome",
 			'discount_code': "WelcomeSpecial",
 			'paypal_code': paypal_code,
@@ -1351,7 +1369,6 @@ class ElsaVNPMax(View):
 		except Exception as e:
 			logging.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
-
 		source = request.GET.get('utm_source')
 		campaign = request.GET.get('utm_campaign')
 		return render(request, 'vn/vn_pmax.html', {"facebook_adset": facebook_adset,
@@ -1395,14 +1412,16 @@ class ElsaVNChinMedia(View):
 class ElsaVNSPECIAL(View):
 	def get(self, request):
 		try:
-			facebook_adset = request.GET.get('utm_medium')
+			facebook_adset = request.GET.get('utm_medium', '')
 			# print("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
 			logging.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
 
-		source = request.GET.get('utm_source')
-		campaign = request.GET.get('utm_campaign')
+		source = request.GET.get('utm_source', '')
+		campaign = request.GET.get('utm_campaign', '')
+		logging.info("User visit landing page vn-special from adset: {} - source: {} - campaign: {}".format(facebook_adset, source,
+																						   campaign))
 		return render(request, 'vn/vn_alternate_options.html', {"facebook_adset": facebook_adset,
 													 "source": source,
 													 "campaign": campaign,
@@ -1454,14 +1473,15 @@ class RegularPayment(View):
 class ElsaVN(View):
 	def get(self, request):
 		try:
-			facebook_adset = request.GET.get('utm_medium')
+			facebook_adset = request.GET.get('utm_medium', '')
 			# print("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
 			logging.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
 
-		source = request.GET.get('utm_source')
-		campaign = request.GET.get('utm_campaign')
+		source = request.GET.get('utm_source', '')
+		campaign = request.GET.get('utm_campaign', '')
+		logging.info("User visit landing page VN from adset: {} - source: {} - campaign: {}".format(facebook_adset, source, campaign))
 		return render(request, 'vn/new_index.html', {"facebook_adset": facebook_adset,
 													 "source": source,
 													 "campaign": campaign,
@@ -1492,14 +1512,16 @@ class ElsaEvent(View):
 class LearnWithAI(View):
 	def get(self, request):
 		try:
-			facebook_adset = request.GET.get('utm_medium')
+			facebook_adset = request.GET.get('utm_medium', '')
 			# print("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
 			logging.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
 
-		source = request.GET.get('utm_source')
-		campaign = request.GET.get('utm_campaign')
+		source = request.GET.get('utm_source', '')
+		campaign = request.GET.get('utm_campaign', '')
+		logging.info("User visit landing page Learn with AI from adset: {} - source: {} - campaign: {}".format(facebook_adset, source,
+																						   campaign))
 		return render(request, 'vn/learn_with_ai.html', {"facebook_adset": facebook_adset,
 													 "source": source,
 													 "campaign": campaign,
@@ -1510,14 +1532,16 @@ class LearnWithAI(View):
 class SpeakWithAI(View):
 	def get(self, request):
 		try:
-			facebook_adset = request.GET.get('utm_medium')
+			facebook_adset = request.GET.get('utm_medium', '')
 			# print("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
 			logging.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
 
-		source = request.GET.get('utm_source')
-		campaign = request.GET.get('utm_campaign')
+		source = request.GET.get('utm_source', '')
+		campaign = request.GET.get('utm_campaign', '')
+		logging.info("User visit landing page Speak with AI from adset: {} - source: {} - campaign: {}".format(facebook_adset, source,
+																						   campaign))
 		return render(request, 'vn/speak_with_ai.html', {"facebook_adset": facebook_adset,
 													 "source": source,
 													 "campaign": campaign,
@@ -1568,14 +1592,16 @@ class ElsaVNTest(View):
 class FamilyPromotion(View):
 	def get(self, request):
 		try:
-			facebook_adset = request.GET.get('utm_medium')
+			facebook_adset = request.GET.get('utm_medium', '')
 			# print("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
 			logging.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
 
-		source = request.GET.get('utm_source')
-		campaign = request.GET.get('utm_campaign')
+		source = request.GET.get('utm_source', '')
+		campaign = request.GET.get('utm_campaign', '')
+		logging.info("User visit landing page LP5-Bame from adset: {} - source: {} - campaign: {}".format(facebook_adset, source,
+																						   campaign))
 		return render(request, 'vn/family_promotion.html', {"facebook_adset": facebook_adset,
 													 "source": source,
 													 "campaign": campaign,
@@ -1590,14 +1616,16 @@ class FamilyPromotion(View):
 class ElsaVNOneYear(View):
 	def get(self, request):
 		try:
-			facebook_adset = request.GET.get('utm_medium')
+			facebook_adset = request.GET.get('utm_medium', '')
 			# print("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
 			logging.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
 
-		source = request.GET.get('utm_source')
-		campaign = request.GET.get('utm_campaign')
+		source = request.GET.get('utm_source', '')
+		campaign = request.GET.get('utm_campaign', '')
+		logging.info("User visit landing page vn-1-year from adset: {} - source: {} - campaign: {}".format(facebook_adset, source,
+																						   campaign))
 		return render(request, 'vn/new_index_split_price.html', {"facebook_adset": facebook_adset,
 													 "source": source,
 													 "campaign": campaign,
@@ -2286,6 +2314,7 @@ class PayPal(View):
 
 		if(transaction_status == 'SUCCESS'):
 			#convert response string to dict to extract fields
+			logging.info('Payment by Paypal success, country {}').format(country)
 			transaction_fields = dict()
 			for field in fields[1:(len(fields)-1)]:
 				details = field.split('=')
@@ -2852,6 +2881,7 @@ class PayooNotify(View):
 
 
 			if voucher_created == False:
+				logging.info('Payment {} by Payoo success').format(type)
 				session_token = self.get_session_token()
 				voucher_list = self.get_voucher(session_token, voucher_json)
 				self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code),
@@ -3290,6 +3320,7 @@ class TestAppSpecial(View):
 			page_template = 'promo_campaigns/new_holiday_template.html'
 
 		return render(request, page_template, {
+			'pixel_id': "1932551870109661",
 		'deal_name': "Test App Special",
 		'discount_code': "Test APPSPECIAL",
 		'paypal_code': "EVGR8AZ6ELX2U",
@@ -3681,6 +3712,7 @@ class MomoReturn(View):
 			obj = json.loads(response.text)
 			return obj["vouchers"]
 		except:
+			logging.error('cant get voucher from server')
 			raise Exception('[500] Internal Server Error. Please contact support@elsanow.io')
 
 
@@ -3815,6 +3847,7 @@ class MomoReturn(View):
 
 
 			if voucher_created == False:
+				logging.info('Payment {} by Momo success').format(type)
 				session_token = self.get_session_token()
 				voucher_list = self.get_voucher(session_token, voucher_json)
 				self.post_to_dynamodb(orderId, discount_percent, voucher_list, customer_email, str(discount_code),
@@ -3833,6 +3866,7 @@ class MomoReturn(View):
 				voucher_list = self.get_voucher_list(orderId)
 				return render(request, page_template, {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
 		else:
+			logging.info('Payment by Momo unsuccess')
 			return render(request, page_template, {"error_message": "Your payment did not go through. Please try again"})
 
 	def get(self, request):
@@ -3856,24 +3890,26 @@ class MomoReturn(View):
 			page_template = 'pages/payment/new-vn.html'
 
 		try:
-			partnerCode = request.GET.get('partnerCode')
-			accessKey = request.GET.get('accessKey')
-			requestId = request.GET.get('requestId')
-			amount = request.GET.get('amount')
-			orderId = request.GET.get('orderId')
-			orderInfo = request.GET.get('orderInfo')
-			orderType = request.GET.get('orderType')
-			transId = request.GET.get('transId')
-			message = request.GET.get('message')
-			localMessage = request.GET.get('localMessage')
-			responseTime = request.GET.get('responseTime')
-			errorCode = request.GET.get('errorCode')
-			payType = request.GET.get('payType')
-			extraData = request.GET.get('extraData')
-			signature = request.GET.get('signature')
+			partnerCode = request.GET.get('partnerCode', '')
+			accessKey = request.GET.get('accessKey', '')
+			requestId = request.GET.get('requestId', '')
+			amount = request.GET.get('amount', '')
+			orderId = request.GET.get('orderId', '')
+			orderInfo = request.GET.get('orderInfo', '')
+			orderType = request.GET.get('orderType', '')
+			transId = request.GET.get('transId', '')
+			message = request.GET.get('message', '')
+			localMessage = request.GET.get('localMessage', '')
+			responseTime = request.GET.get('responseTime', '')
+			errorCode = request.GET.get('errorCode', '')
+			payType = request.GET.get('payType', '')
+			extraData = request.GET.get('extraData', '')
+			signature = request.GET.get('signature', '')
 		except Exception as e:
 			logging.debug("get params failed: ", e)
 			print("get params failed: ", e)
+			return HttpResponseRedirect('/')
+
 
 
 		serectkey = settings.MOMO_SECRET_KEY
@@ -3927,8 +3963,9 @@ class PaymentDeal(View):
 		if not deal_id:
 			return HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'))
 		deal_info = get_deal_from_deal_zoho(deal_id)
+		logging.info("User payment by Deal with deal_id: %s" %deal_id)
 		if deal_info:
-
+			logging.info("User payment by Deal, deal info: %s" %deal_info)
 			discount_code = 'TELVI'
 			try:
 				customer_info = get_info_from_contact_zoho(deal_info['Contact_Name']['id'])
@@ -4022,6 +4059,8 @@ class PaymentDeal(View):
 								  'discount_code': discount_code,
 								  'is_mobile': is_mobile
 							  })
+
+		logging.info("Can't get deal by deal_id: %s" % deal_id)
 		return HttpResponseRedirect('/')
 
 	@classmethod
@@ -4171,3 +4210,22 @@ class PayooForm(View):
 			return True
 		else:
 			return False
+
+
+class Logit(View):
+		def post(self, request):
+			message = request.POST.get('message', '')
+			level = request.POST.get('level', 'info')
+			if level == "critical":
+				logging.critical(message)
+			elif level == "error":
+				logging.error(message)
+			elif level == "warn":
+				logging.warn(message)
+			elif level == "info":
+				logging.info(message)
+			elif level == "debug":
+				logging.debug(message)
+			else:
+				print("No valid combination passed in")
+			return HttpResponse(json.dumps({'message': message}), content_type='application/json')

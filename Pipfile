@@ -19,6 +19,7 @@ botocore = "*"
 pytz = "*"
 xmltodict = "*"
 Pipfile = "*"
+logdna = "*"
 
 [dev-packages]
 

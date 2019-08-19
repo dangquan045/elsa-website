@@ -35,6 +35,7 @@ def refresh_token():
 	REFRESH_TOKEN = "1000.93033e47b0c262fd067fd8fffc20a7af.35b88068027ab1e96e1e4f8b923191c0"
 	URL = "https://accounts.zoho.com/oauth/v2/token?refresh_token=" + REFRESH_TOKEN + "&client_id=" + CLIENT_ID + "&client_secret=" + CLIENT_SECRET + "&grant_type=refresh_token"
 	response = requests.post(URL)
+	logging.info('Hit refresh token: %s' %response.text)
 	print("hit refresh token: ", response.text)
 	try:
 		ACCESS_TOKEN = json.loads(response.text)["access_token"]
@@ -358,7 +359,7 @@ class NewPayment(View):
 				"wf_trigger": "true"
 			}
 			response = requests.put(url, json=data, headers=headers)
-			return render(request, 'vn/pay_now_test.html', {"submitted_msg": "Done", "payment_method": payment_method})
+			return render(request, 'vn/pay_now.html', {"submitted_msg": "Done", "payment_method": payment_method})
 		except Exception as e:
 			logging.exception(e)
 			return redirect('vn')
@@ -448,6 +449,7 @@ class NewPayment(View):
 		try:
 			lead = Leads(email=email, name=name, phone=phone, membership=membership, lead_source=lead_source,utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign)
 			lead.save()
+			logging.info("Sync lead to database")
 		except Exception as e:
 			logging.exception(e)
 
@@ -491,18 +493,23 @@ class NewPayment(View):
 			is_mobile = True
 		try:
 			response = requests.post(url, json=data, headers=headers)
+			logging.info("Sync lead to ZohoCRM")
 
 			json_data = json.loads(response.text)["data"][0]
 			id = json_data['details']['id']
 			#update CRM ID
 			lead.CRMID = id
 			lead.save()
+			logging.info('Update CRM ID to database')
 			order_for_payoo = self.genarate_payoo_order(amount_order, order_description, membership, name, phone, email, id, discount_code)
 
 			payoo_key = settings.PAYOO_KEY.encode()
 
 			payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
-			return render(request, 'vn/pay_now_test.html',
+
+
+
+			return render(request, 'vn/pay_now.html',
 			{
 				'paypal_ID' : paypal_ID,
 				'membership': membership,
@@ -519,15 +526,15 @@ class NewPayment(View):
 				'is_mobile': is_mobile
 			})
 		except Exception as e:
-			logging.exception(e)
-
+			logging.error("Error when sync lead to ZohoCRM")
+			logging.error(e)
 			order_for_payoo = self.genarate_payoo_order(amount_order, order_description, membership, name, phone, email,
 														uuid.uuid4(), lead_source)
 
 			payoo_key = settings.PAYOO_KEY.encode()
 
 			payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
-			return render(request, 'vn/pay_now_test.html',
+			return render(request, 'vn/pay_now.html',
 			{
 				'paypal_ID' : paypal_ID,
 				'membership': membership,
@@ -571,8 +578,9 @@ class PaymentLead(View):
 		if not lead_id:
 			return HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'))
 		lead_info = get_lead_by_lead_id(lead_id, OAUTH_TOKEN)
+		logging.info("User payment by Lead with lead_id %s" %lead_id)
 		if lead_info:
-
+			logging.info("User payment by Lead, lead info: %s" %lead_info)
 			discount_code = 'TELVI'
 			try:
 				json_data = json.loads(lead_info)["data"][0]
@@ -617,7 +625,7 @@ class PaymentLead(View):
 				payoo_key = settings.PAYOO_KEY.encode()
 
 				payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
-				return render(request, 'vn/pay_now_test.html',
+				return render(request, 'vn/pay_now.html',
 							  {
 								  'paypal_ID': paypal_ID,
 								  'membership': membership,
@@ -642,7 +650,7 @@ class PaymentLead(View):
 				payoo_key = settings.PAYOO_KEY.encode()
 
 				payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
-				return render(request, 'vn/pay_now_test.html',
+				return render(request, 'vn/pay_now.html',
 							  {
 								  'paypal_ID': paypal_ID,
 								  'membership': membership,
@@ -658,6 +666,8 @@ class PaymentLead(View):
 								  'discount_code': discount_code,
 								  'is_mobile': is_mobile
 							  })
+
+		logging.info("can't get lead by id %s" % lead_id)
 		return HttpResponseRedirect('/')
 
 	@classmethod
@@ -768,7 +778,7 @@ class PaymentInstapage(View):
 				"wf_trigger": "true"
 			}
 			response = requests.put(url, json=data, headers=headers)
-			return render(request, 'vn/pay_now_test.html', {"submitted_msg": "Done", "payment_method": payment_method})
+			return render(request, 'vn/pay_now.html', {"submitted_msg": "Done", "payment_method": payment_method})
 		except Exception as e:
 			logging.exception(e)
 			return redirect('vn')
@@ -860,7 +870,9 @@ class PaymentInstapage(View):
 		try:
 			lead = Leads(email=email, name=name, phone=phone, membership=membership, lead_source=lead_source,utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign)
 			lead.save()
+			logging.info("Sync lead from payment via Instapage to database")
 		except Exception as e:
+			logging.error("Error when lead to database")
 			logging.exception(e)
 
 		paypal_ID = '2PJCQ3AV6RLFA'
@@ -902,18 +914,22 @@ class PaymentInstapage(View):
 		if self.isMobile(request):
 			is_mobile = True
 		try:
+			#sync lead to CRM
 			response = requests.post(url, json=data, headers=headers)
-
+			logging.info("Sync lead from payment via Instapage to ZohoCRM")
 			json_data = json.loads(response.text)["data"][0]
 			id = json_data['details']['id']
 			#update CRM ID
 			lead.CRMID = id
 			lead.save()
+			logging.info("Update CRM ID from payment via Instapage to database")
 			order_for_payoo = self.genarate_payoo_order(amount_order, order_description, membership, name, phone, email, id, discount_code)
 
 			payoo_key = settings.PAYOO_KEY.encode()
 
 			payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
+
+
 			return render(request, 'vn/pay_now_instapage.html',
 			{
 				'paypal_ID' : paypal_ID,
@@ -931,6 +947,7 @@ class PaymentInstapage(View):
 				'is_mobile': is_mobile
 			})
 		except Exception as e:
+			logging.error("Error when sync lead from payment via Instapage to ZohoCRM")
 			logging.exception(e)
 
 			order_for_payoo = self.genarate_payoo_order(amount_order, order_description, membership, name, phone, email,
@@ -1515,7 +1532,7 @@ class NewPaymentEvent(View):
 				"wf_trigger": "true"
 			}
 			response = requests.put(url, json=data, headers=headers)
-			return render(request, 'vn/pay_now_test.html', {"submitted_msg": "Done", "payment_method": payment_method})
+			return render(request, 'vn/pay_now.html', {"submitted_msg": "Done", "payment_method": payment_method})
 		except Exception as e:
 			logging.exception(e)
 			return redirect('vn')
@@ -1750,7 +1767,7 @@ class PaymentNonCOD(View):
 				"wf_trigger": "true"
 			}
 			response = requests.put(url, json=data, headers=headers)
-			return render(request, 'vn/pay_now_test.html', {"submitted_msg": "Done", "payment_method": payment_method})
+			return render(request, 'vn/pay_now.html', {"submitted_msg": "Done", "payment_method": payment_method})
 		except Exception as e:
 			logging.exception(e)
 			return redirect('vn')
