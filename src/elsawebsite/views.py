@@ -186,6 +186,7 @@ class AppSpecialEN(View):
 		logging.info("User visit landing page appspecial from country {}, Paypal code: {}".format(country, paypal_code))
 		return render(request, page_template, {
 		'deal_name': "App Special",
+		'pixel_id': "1932551870109661",
 		'online_code': online_code,
 		'discount_code': discount_code,
 		'paypal_code': paypal_code,
@@ -200,6 +201,7 @@ class AppSpecialVN(View):
 	def get(self, request):
 		page_template = 'promo_campaigns/new_holiday_vn_template.html'
 		return render(request, page_template, {
+		'pixel_id': "1932551870109661",
 		'deal_name': "App Special",
 		'discount_code': "APPVI",
 		'online_code': "APPVI",
@@ -276,6 +278,7 @@ class CEOSpecialEN(View):
 		logging.info("User visit landing page CEO special from country {}, Paypal code: {}".format(country, paypal_code))
 		return render(request, page_template, {
 		'deal_name': "VIP",
+		'pixel_id': "1932551870109661",
 		'discount_code': "CEO_GIFT",
 		'paypal_code': paypal_code,
 		'online_code': online_code,
@@ -287,6 +290,7 @@ class CEOSpecialVN(View):
 	def get(self, request):
 		page_template = 'promo_campaigns/new_holiday_vn_template.html'
 		return render(request, page_template, {
+		'pixel_id': "1932551870109661",
 		'deal_name': "VIP",
 		'discount_code': "CEO_GIFTVN",
 		'online_code': "EMAVICE",
@@ -313,6 +317,7 @@ class Day7SpecialEN(View):
 			page_template = 'promo_campaigns/new_holiday_template.html'
 		logging.info("User visit landing page Day 7 special from country {}, Paypal code: {}".format(country, paypal_code))
 		return render(request, page_template, {
+		'pixel_id': "1932551870109661",
 		'deal_name': "Day 7",
 		'discount_code': "DAY7",
 		'paypal_code': paypal_code,
@@ -325,6 +330,7 @@ class Day7SpecialVN(View):
 	def get(self, request):
 		page_template = 'promo_campaigns/new_holiday_vn_template.html'
 		return render(request, page_template, {
+		'pixel_id': "1932551870109661",
 		'deal_name': "Day 7",
 		'discount_code': "DAY7VN",
 		'paypal_code': "V47VX83XVKDWN",
@@ -354,6 +360,7 @@ class EmailSpecialEN(View):
 			page_template = 'promo_campaigns/new_holiday_template.html'
 		logging.info("User visit landing page Email special from country {}, Paypal code: {}".format(country, paypal_code))
 		return render(request, page_template, {
+		'pixel_id': "1932551870109661",
 		'deal_name': "Email Special",
 		'discount_code': discount_code,
 		'online_code': online_code,
@@ -366,6 +373,7 @@ class EmailSpecialVN(View):
 	def get(self, request):
 		page_template = 'promo_campaigns/new_holiday_vn_template.html'
 		return render(request, page_template, {
+		'pixel_id': "1932551870109661",
 		'deal_name': "Email Special",
 		'discount_code': "EMAILSPECIALVN",
 		'online_code': "EMAVIEM",
@@ -377,6 +385,7 @@ class PressVN(View):
 	def get(self, request):
 		page_template = 'promo_campaigns/new_holiday_vn_template.html'
 		return render(request, page_template, {
+		'pixel_id': "1932551870109661",
 		'deal_name': "Press",
 		'discount_code': "PRESS",
 		'paypal_code': "CL85RC8K2Y8X2",
@@ -395,6 +404,7 @@ class FBInboxEN(View):
 			page_template = 'promo_campaigns/new_holiday_template.html'
 		logging.info("User visit landing page FB Inbox from country {}, Paypal code: {}".format(country, paypal_code))
 		return render(request, page_template, {
+		'pixel_id': "1932551870109661",
 		'deal_name': "FB Inbox",
 		'discount_code': "FBINBOXEN",
 		'paypal_code': "2W5EKE7QHVTJC",
@@ -463,6 +473,7 @@ class HolidaySpecial(View):
 			page_template = 'promo_campaigns/new_holiday_template.html'
 		logging.info("User visit landing page Holiday special from country {}, Paypal code: {}".format(country, paypal_code))
 		return render(request, page_template, {
+			'pixel_id': "1932551870109661",
 			'deal_name': "Holiday Special",
 			'online_code': online_code,
 			'discount_code': discount_code,
@@ -475,6 +486,7 @@ class HolidaySpecialVN(View):
 	def get(self, request):
 		page_template = 'promo_campaigns/new_holiday_vn_template.html'
 		return render(request, page_template, {
+			'pixel_id': "1932551870109661",
 			'deal_name': "Holiday Special",
 			'discount_code': "HolidaySpecialVN",
 			'online_code': "EMAVIHO",
@@ -533,6 +545,7 @@ class SuperSale(View):
 		else:
 			page_template = 'promo_campaigns/new_holiday_template.html'
 		return render(request, page_template, {
+			'pixel_id': "1932551870109661",
 			'deal_name': "Elsa Super Sale",
 			'discount_code': "ElsaSuperSaleEN",
 			'paypal_code': "J7JHVNTAFY4YS",
@@ -543,6 +556,7 @@ class SuperSaleVN(View):
 	def get(self, request):
 		page_template = 'promo_campaigns/new_holiday_vn_template.html'
 		return render(request, page_template, {
+			'pixel_id': "1932551870109661",
 			'deal_name': "Elsa Super Sale",
 			'discount_code': "ElsaSuperSaleVN",
 			'paypal_code': "J7JHVNTAFY4YS",
@@ -565,6 +579,7 @@ class WelcomeSpecialEN(View):
 			paypal_code = "87BYPUDQQW4H2"
 		logging.info("User visit landing page Welcome special from country {}".format(country))
 		return render(request, page_template, {
+			'pixel_id': "1932551870109661",
 			'deal_name': "Welcome",
 			'discount_code': "WelcomeSpecial",
 			'paypal_code': paypal_code,
@@ -3305,6 +3320,7 @@ class TestAppSpecial(View):
 			page_template = 'promo_campaigns/new_holiday_template.html'
 
 		return render(request, page_template, {
+			'pixel_id': "1932551870109661",
 		'deal_name': "Test App Special",
 		'discount_code': "Test APPSPECIAL",
 		'paypal_code': "EVGR8AZ6ELX2U",
