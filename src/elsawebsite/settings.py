@@ -15,6 +15,7 @@ import logging
 from .email_conf import *
 from django.utils.log import DEFAULT_LOGGING
 from django.utils.translation import ugettext_lazy as _
+from logdna import LogDNAHandler
 
 
 # Send Email Config
@@ -198,16 +199,25 @@ LOGGING = {
 			'level': 'ERROR',
 			'class': 'elsawebsite.slack_logger.SlackExceptionHandler'
 		},
+		'logdna': {
+			'level': logging.DEBUG,
+			'class': 'logging.handlers.LogDNAHandler',
+			'key': '1a1a5dc71b30082a25f9ed4dc3a565d5',
+			'options': {
+				'app': 'website',
+				'index_meta': True,
+			},
+		},
 		"console": {
 			"level": "DEBUG",
-			"formatter": "verbose",
 			"class": "logging.StreamHandler",
+			"formatter": "verbose",
 		},
 	},
 	'loggers':
 	{
 		'': {
-			'handlers': ['console'],
+			'handlers': ['logdna', 'console'],
 			'level': 'DEBUG'
 		},
 		'django':
