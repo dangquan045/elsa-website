@@ -183,7 +183,7 @@ class AppSpecialEN(View):
 			else:
 				paypal_code = "PUCPFPHZ3PNSN"
 			page_template = 'promo_campaigns/new_holiday_template.html'
-		logging.info("User visit landing page appspecial from country {}, Paypal code: {}".format(country, paypal_code))
+		logging.info("User visit landing page appspecial from country %s, Paypal code: %s" %(country, paypal_code))
 		return render(request, page_template, {
 		'deal_name': "App Special",
 		'pixel_id': "1932551870109661",
@@ -275,7 +275,7 @@ class CEOSpecialEN(View):
 			else:
 				paypal_code = "2W5EKE7QHVTJC"
 			page_template = 'promo_campaigns/new_holiday_template.html'
-		logging.info("User visit landing page CEO special from country {}, Paypal code: {}".format(country, paypal_code))
+		logging.info("User visit landing page CEO special from country %s, Paypal code: %s" %(country, paypal_code))
 		return render(request, page_template, {
 		'deal_name': "VIP",
 		'pixel_id': "1932551870109661",
@@ -315,7 +315,7 @@ class Day7SpecialEN(View):
 			else:
 				paypal_code = "D45K8Z8WEAZ3W"
 			page_template = 'promo_campaigns/new_holiday_template.html'
-		logging.info("User visit landing page Day 7 special from country {}, Paypal code: {}".format(country, paypal_code))
+		logging.info("User visit landing page Day 7 special from country %s, Paypal code: %s" % (country, paypal_code))
 		return render(request, page_template, {
 		'pixel_id': "1932551870109661",
 		'deal_name': "Day 7",
@@ -358,7 +358,7 @@ class EmailSpecialEN(View):
 				paypal_code = "2W5EKE7QHVTJC"
 				discount_code= "EMAILSPECIALEN"
 			page_template = 'promo_campaigns/new_holiday_template.html'
-		logging.info("User visit landing page Email special from country {}, Paypal code: {}".format(country, paypal_code))
+		logging.info("User visit landing page Email special from country %s, Paypal code: %s" % (country, paypal_code))
 		return render(request, page_template, {
 		'pixel_id': "1932551870109661",
 		'deal_name': "Email Special",
@@ -2314,7 +2314,7 @@ class PayPal(View):
 
 		if(transaction_status == 'SUCCESS'):
 			#convert response string to dict to extract fields
-			logging.info('Payment by Paypal success, country {}').format(country)
+			logging.info('Payment by Paypal success, country %s' % country)
 			transaction_fields = dict()
 			for field in fields[1:(len(fields)-1)]:
 				details = field.split('=')
@@ -2881,7 +2881,7 @@ class PayooNotify(View):
 
 
 			if voucher_created == False:
-				logging.info('Payment {} by Payoo success').format(type)
+				logging.info('Payment %s by Payoo success' % type)
 				session_token = self.get_session_token()
 				voucher_list = self.get_voucher(session_token, voucher_json)
 				self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code),
@@ -3847,7 +3847,7 @@ class MomoReturn(View):
 
 
 			if voucher_created == False:
-				logging.info('Payment {} by Momo success').format(type)
+				logging.info('Payment %s by Momo success' %type)
 				session_token = self.get_session_token()
 				voucher_list = self.get_voucher(session_token, voucher_json)
 				self.post_to_dynamodb(orderId, discount_percent, voucher_list, customer_email, str(discount_code),

@@ -268,8 +268,7 @@ class UpdateShipment(View):
 
 			headers = {"Authorization": "Zoho-oauthtoken " + token}
 			response = requests.put(url, json=data, headers=headers)
-			print("update shipment response", response.text)
-			logging.info("update shipment response", response.text)
+			logging.info("update shipment response {}".format(response.text))
 
 			return render(request, 'vn/giaohang.html')
 		except Exception as e:
