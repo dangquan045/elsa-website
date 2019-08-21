@@ -2682,6 +2682,8 @@ class PayooNotify(View):
 				settings.PAYOO_KEY, data['PaymentMethod'], data['State'], orderDetail['session'])
 				del orderDetail['session']
 				del orderDetail['customer']
+				if 'ShippingDays' not in keyFields:
+					del orderDetail['order_ship_days']
 				for k, v in orderDetail.items():
 					if k == 'order_description':
 						v = urllib.parse.unquote(v)

@@ -228,7 +228,7 @@ LOGGING = {
 			# 'level': 'DEBUG',
 		},
 	},
-}
+} if not DEBUG else {}
 
 # Internationalization
 # https://docs.djangoproject.com/en/1.9/topics/i18n/
