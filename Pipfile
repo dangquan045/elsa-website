@@ -20,6 +20,7 @@ pytz = "*"
 xmltodict = "*"
 Pipfile = "*"
 logdna = "*"
+psycopg2 ="==2.7.1"
 
 [dev-packages]
 

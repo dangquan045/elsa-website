@@ -440,7 +440,7 @@ class NewPayment(View):
 		check = Leads.objects.filter(phone=phone).last()
 		if check:
 			now = timezone.now()
-			time_check = now - check.created
+			time_check = now.replace(tzinfo=None) - check.created
 			if time_check.total_seconds() / 60 < 840:
 				return HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'))
 
@@ -1074,7 +1074,7 @@ class Payment(View):
 		check = Leads.objects.filter(phone=phone).last()
 		if check:
 			now = timezone.now()
-			time_check = now - check.created
+			time_check = now.replace(tzinfo=None) - check.created
 			if time_check.total_seconds() / 60 < 840:
 				return HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'))
 
@@ -1467,7 +1467,7 @@ class CheckPayment(View):
 			check = Leads.objects.filter(phone=phone).last()
 			if check:
 				now = timezone.now()
-				time_check = now - check.created
+				time_check = now.replace(tzinfo=None) - check.created
 				if time_check.total_seconds() / 60 < 840:
 					can_payment = False
 
