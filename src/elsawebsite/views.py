@@ -1115,6 +1115,14 @@ class NgocBach(View):
 		"paypal_ID": "ZT74EVXT8JB22", #buy now
 		})
 
+class NgoDat(View):
+	def get(self, request):
+		return render(request, 'pages/misslan_template.html', {
+		"name": "Dat Ngo with ELSA",
+		"discount_code": "ngotongminhdat",
+		"paypal_ID": "MJG42MHQ9Q3KG", #buy now
+		})
+
 class NhiTran(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
@@ -1227,6 +1235,14 @@ class Vacc(View):
 		"discount_code": "VACC2017",
 		# "paypal_ID": "6LKUCWGRJFHUU", #shopping cart
 		"paypal_ID": "KTN2WAY2AKUSQ", #buy now
+		})
+
+class VietLuan(View):
+	def get(self,request):
+		return render(request, 'pages/misslan_template.html', {
+		"name": "Hotrovietluan with ELSA",
+		"discount_code": "HOTROVIETLUAN",
+		"paypal_ID": "VCHWCFV6Y89B4", #buy now
 		})
 
 class UCAN(View):
@@ -2206,6 +2222,19 @@ class PayPal(View):
 			row = [membership, voucher, formatted_date, amt, discount_percent, month, "PayPal"]
 			sheet.insert_row(row, index=2)
 
+		elif discount_code == 'INFNTMDVN': #Dreamplex
+			sheet = client.open_by_key('1EkQ-zRQn8kv9rjigLyBDOE_OIG4qKktpkDRqSIdZSnk').sheet1
+			now = datetime.datetime.now()
+			month = now.strftime("%m")
+			row = [membership, voucher, formatted_date, amt, discount_percent, month, "PayPal"]
+			sheet.insert_row(row, index=2)
+
+		elif discount_code == 'INFHTVLVN': #Dreamplex
+			sheet = client.open_by_key('1AigCqu0Y-7-RoawfwyNpNHdjWH4Vxrrd1JAy87Szw1s').sheet1
+			now = datetime.datetime.now()
+			month = now.strftime("%m")
+			row = [membership, voucher, formatted_date, amt, discount_percent, month, "PayPal"]
+			sheet.insert_row(row, index=2)
 		# need to test this flow 08/01/2019
 		# influencer_rev_map = {
 		# 	'INFKINYJA': '1b20UK8Az-8HrDvT1TXeozHLd-LlBjAAQnKtJZhJyDME',
