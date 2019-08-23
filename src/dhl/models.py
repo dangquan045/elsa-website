@@ -19,9 +19,9 @@ class Token(models.Model):
 
 class Shipment(models.Model):
 
-	id = models.CharField(max_length=200, primary_key=True)
+	dhl_id = models.CharField(max_length=200, unique=True, default=None, null=True)
 	delivery_status = models.CharField(max_length=5)
 	remitted = models.BooleanField(db_index=True, default=False)
 
 	def __str__(self):
-		return self.id
+		return self.dhl_id
