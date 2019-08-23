@@ -24,10 +24,10 @@ from django.conf import settings
 from zohoelsa.models import Token, Leads
 
 def get_lead_by_lead_id(lead_id, token):
-    url = "https://www.zohoapis.com/crm/v2/Leads/" + lead_id
-    headers = {"Authorization": "Zoho-oauthtoken " + token}
-    response = requests.get(url, headers=headers)
-    return response.text
+	url = "https://www.zohoapis.com/crm/v2/Leads/" + lead_id
+	headers = {"Authorization": "Zoho-oauthtoken " + token}
+	response = requests.get(url, headers=headers)
+	return response.text
 
 def refresh_token():
 	CLIENT_ID = "1000.UPDDOD1KMBF0616706JNNYMXMTDGAX"
@@ -82,6 +82,7 @@ class GiaoHang(View):
 			client_info["pick_name"] = json_response["Pick_Name"]
 			client_info["pick_tel"] = json_response["Pick_Tel"]
 		except Exception as e:
+			print("exception %s" %e)
 			logging.exception("get_client_info(): getting record ID from zoho failed: ", response.text, e)
 		return client_info
 
@@ -115,6 +116,7 @@ class GiaoHang(View):
 			giaohang_response = requests.post(url + endpoint, json=data, headers=headers)
 			# giaohang_status = json.loads(giaohang_response.text)['success']
 		except Exception as e:
+			print("Post to giaohang failed: %s Response: %s " %(e, giaohang_response))
 			logging.exception("Post to giaohang failed: " + e + " . Response:  " + giaohang_response)
 		return giaohang_response
 
@@ -141,10 +143,10 @@ class GiaoHang(View):
 			try:
 				token = get_token()
 			except:
-				logging.exception(e)
 				token = refresh_token()
 			print("token: ", token)
 			for record_id in record_ids:
+				print("record_id %s" %record_id)
 				if record_id != '':
 					try:
 						client_info = self.get_client_info(record_id, token)
@@ -177,6 +179,7 @@ class GiaoHang(View):
 						fail_records[record_id] = error
 			return render(request, 'vn/giaohang.html', {"status": status, "msg": fail_records, "error": status, "labels": labels})
 		except Exception as e:
+			print("==== error %s" %e)
 			return render(request, 'vn/giaohang.html', {"status": "Fail", "msg": e})
 
 class UpdateShipment(View):
@@ -440,7 +443,7 @@ class NewPayment(View):
 		check = Leads.objects.filter(phone=phone).last()
 		if check:
 			now = timezone.now()
-			time_check = now - check.created
+			time_check = now.replace(tzinfo=None) - check.created
 			if time_check.total_seconds() / 60 < 840:
 				return HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'))
 
@@ -1074,7 +1077,7 @@ class Payment(View):
 		check = Leads.objects.filter(phone=phone).last()
 		if check:
 			now = timezone.now()
-			time_check = now - check.created
+			time_check = now.replace(tzinfo=None) - check.created
 			if time_check.total_seconds() / 60 < 840:
 				return HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'))
 
@@ -1467,7 +1470,7 @@ class CheckPayment(View):
 			check = Leads.objects.filter(phone=phone).last()
 			if check:
 				now = timezone.now()
-				time_check = now - check.created
+				time_check = now.replace(tzinfo=None) - check.created
 				if time_check.total_seconds() / 60 < 840:
 					can_payment = False
 

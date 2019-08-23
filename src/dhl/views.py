@@ -61,11 +61,12 @@ def fill_dhl_request(dhl_fields, client_info, crm_id):
 def post_to_dhl(dhl_fields):
 	headers = {"Content-Type": "application/json"}
 	response = requests.post(settings.DHL_URL + settings.LABEL_ENDPOINT, headers=headers, json=dhl_fields)
+	print("==== response: %s" %response.text)
 	return response
 
 def dhl_driver(client_info, crm_id):
 	dhl_fields = fill_dhl_request(dhl_request, client_info, crm_id)
-	new_shipment = Shipment(id="VNBWA" + crm_id, delivery_status="71005")
+	new_shipment = Shipment(dhl_id="VNBWA" + crm_id, delivery_status="71005")
 	new_shipment.save()
 	return post_to_dhl(dhl_fields)
 
@@ -119,7 +120,7 @@ class Tracking(View):
 					response = requests.put(url, json=data, headers=headers)
 					print("DHL update shipment response", response.text)
 					if shipment_status[id] == '7222':
-						t = Shipment(id=id)
+						t = Shipment(dhl_id=id)
 						t.remitted = True
 						t.save()
 			except Exception as e:
@@ -143,7 +144,7 @@ class Tracking(View):
 	def get(self, request):
 		# self.update_zoho()
 		shipment_ids = []
-		queryset = Shipment.objects.filter(remitted=False).values_list('id', flat=True)
+		queryset = Shipment.objects.filter(remitted=False).values_list('dhl_id', flat=True)
 
 		for query in queryset:
 			shipment_ids.append(query)
