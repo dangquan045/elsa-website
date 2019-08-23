@@ -1070,7 +1070,7 @@
 <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
 <script src="{% static "assets/v2/scripts/main.js" %}"></script>
 <script src="{% static "assets/js/moment.min.js" %}"></script>
-<script src="{% static "assets/v2/scripts/mservice_payment.js" %}?v=0.1.2"></script>
+<script src="{% static "assets/v2/scripts/mservice_payment.js" %}?v=0.1.3"></script>
 <script src="{% static "assets/vn/js/jquery.countdown.min.js" %}"></script>
 <script src="{% static "assets/vn/js/logs.js" %}"></script>
 <script>
@@ -1171,9 +1171,8 @@
                     var price = ORDER_ITEMS[i].price;
                     var category_id = ORDER_ITEMS[i].catid;
                     var category_name = ORDER_ITEMS[i].cat_name ? ORDER_ITEMS[i].cat_name : "";
-                    PRODUCTS_INFO += ("&product[]=$id:" + id + "$quantity:" + quantity + "$price:" + price.replace(" VND", "").replace(".", "") + "$category_id:" + category_id);
+                    PRODUCTS_INFO += ("&product[]=$id:" + id + "$quantity:" + quantity + "$price:" + price + "$category_id:" + category_id + "$category_name:" + category_name);
                 }
-
                 if (order["extra__phone"]) {
                     EXTRAS.push("extra__phone=" + order["extra__phone"]);
                 }
@@ -1190,11 +1189,11 @@
                 var url_tracking = "https://track.accesstrade.vn/track/collector?transaction_id=" + TRANSACTION_ID;
                 url_tracking += "&tracking_id=" + AFF_SID + "&aff_source=accesstrade";
                 url_tracking += "&campaign_id=417&result_id=30";
-                url_tracking += "&amount=" + AMOUNT.replace(" VND", "").replace(".", "") + "&discount=" + DISCOUNT + PRODUCTS_INFO + EXTRA_INFO;
+                url_tracking += "&amount=" + AMOUNT + "&discount=" + DISCOUNT + PRODUCTS_INFO + EXTRA_INFO;
                 console.log("PRODUCTS_INFO", PRODUCTS_INFO)
                 console.log("TRANSACTION_ID: ", TRANSACTION_ID
                     , " AFF_SID: ", AFF_SID
-                    , " AMOUNT: ", AMOUNT.replace(" VND", "")
+                    , " AMOUNT: ", AMOUNT
                     , " DISCOUNT: ", DISCOUNT
                     , " PRODUCTS_INFO: ", PRODUCTS_INFO
                     , " EXTRA INFO: ", EXTRA_INFO);
@@ -1216,13 +1215,13 @@
                 }
             }
         };
-        var membershipPrice = $(".sale-price.text-success").html()
+        var membershipPrice = payment.pay_price
         AT.init({"campaign_id": 417, "is_reoccur": 1, "is_lastclick": 0});
         accesstrade_order_info = {
             order_id: "{{record_id}}", //Elsa order ID
-            amount: membershipPrice,
+            amount: payment.pay_price,
             discount: 0,
-            order_items: [{itemid: "{{membership}}", quantity: 1, price: membershipPrice, catid: "{{membership}}"}] //product_type example: "elsa-1y", "elsa-life"
+            order_items: [{itemid: "{{membership}}", quantity: 1, price: payment.pay_price, catid: "{{membership}}"}] //product_type example: "elsa-1y", "elsa-life"
         };
         AT.track_order(accesstrade_order_info);
     </script>

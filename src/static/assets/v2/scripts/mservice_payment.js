@@ -35,6 +35,7 @@ payment.membership = MEMBERSHIP;
 payment.method = 1;
 payment.price = 1995000;
 payment.discount = 30000;
+payment.pay_price = 1995000;
 
 payment.orderInformation = {
     record_id: RECORD_ID,
@@ -79,7 +80,7 @@ payment.getPrice = function () {
         discount = payment.discount;
         }
     }
-
+    payment.pay_price = pay_price
     pay_price = pay_price.toLocaleString('it-IT', {style: 'currency', currency: 'VND'});
     discount = discount.toLocaleString('it-IT', {style: 'currency', currency: 'VND'});
     price = price.toLocaleString('it-IT', {style: 'currency', currency: 'VND'});

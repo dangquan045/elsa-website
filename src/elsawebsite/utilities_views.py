@@ -428,7 +428,7 @@ class NewPayment(View):
 			name = request.POST.get('name')
 			phone = request.POST.get('phone')
 			memberships = request.POST.get('memberships')
-			lead_source = request.POST.get('lead_source')
+			lead_source = request.POST.get('lead_source', '')
 			facebook_adset = request.POST.get('facebook_adset')
 			discount_code = request.POST.get('discount_code', 'TELVI')
 			if facebook_adset[:3] == 'FA2':
@@ -440,8 +440,9 @@ class NewPayment(View):
 		except Exception as e:
 			logging.exception(e)
 
+
 		check = Leads.objects.filter(phone=phone).last()
-		if check:
+		if check and lead_source != 'AT':
 			now = timezone.now()
 			time_check = now.replace(tzinfo=None) - check.created
 			if time_check.total_seconds() / 60 < 840:

@@ -157,6 +157,11 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
         ]
     }
     response = requests.post(url, json=data, headers=headers)
+    try:
+        deal_id = json.loads(response.text)['data'][0]['Deals']
+        update_deal_on_zoho(deal_id, voucher_list)
+    except Exception as e:
+        logging.error(e)
     return True
 
 
