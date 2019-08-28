@@ -137,7 +137,6 @@ class Tracking(View):
 		tracking_request["trackItemRequest"]["hdr"]["messageDateTime"] = date_time_string
 		tracking_request["trackItemRequest"]["bd"]["trackingReferenceNumber"] = shipment_ids
 		headers = {"Content-Type": "application/json"}
-
 		response = requests.post(settings.DHL_URL + settings.TRACKING_ENDPOINT, headers=headers, json=tracking_request)
 		return self.get_tracking_status_helper(response.text)
 
@@ -149,9 +148,11 @@ class Tracking(View):
 		for query in queryset:
 			shipment_ids.append(query)
 		print(shipment_ids)
+		chunks = [shipment_ids[x:x+100] for x in range(0, len(shipment_ids), 99)]
 
-		shipment_status = self.get_tracking_status(shipment_ids)
-		self.update_zoho(shipment_status)
+		for chunk in chunks:
+			shipment_status = self.get_tracking_status(chunk)
+			self.update_zoho(shipment_status)
 
 		return HttpResponse(json.dumps({'status' : 200}), content_type='application/json', status=200)
 #
