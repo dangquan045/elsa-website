@@ -35,6 +35,9 @@ from django.http import (HttpResponse, HttpResponseRedirect)
 from django.utils import translation
 from .payment import (send_to_fpt, send_email, post_to_gsheet, convert_lead_to_deal, get_deal_from_deal_zoho, get_info_from_contact_zoho, update_payment_deal_on_zoho)
 reader = GeoIP2(settings.GEOIP_PATH)
+from influencers.models import Influencer
+
+logger = logging.getLogger(__name__)
 
 def _getIP(request):
 	x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
@@ -45,7 +48,7 @@ def _getIP(request):
 		try:
 			ip = request.META.get('REMOTE_ADDR')
 		except Exception as e:
-			logging.debug("get remote_addr failed: ", e)
+			logger.debug("get remote_addr failed: ", e)
 			return('US')
 	if ip == '127.0.0.1':
 		return('VN')
@@ -54,7 +57,7 @@ def _getIP(request):
 			response = reader.country(ip)
 			return(response['country_code'])
 		except Exception as e:
-			logging.debug("reading country IP failed: ", e)
+			logger.debug("reading country IP failed: ", e)
 			return('US')
 
 def _getIPSum(request):
@@ -65,7 +68,7 @@ def _getIPSum(request):
 		try:
 			ip = request.META.get('REMOTE_ADDR')
 		except Exception as e:
-			logging.debug("get remote_addr failed: ", e)
+			logger.debug("get remote_addr failed: ", e)
 			return('US')
 	ip_digits = ip.split('.')
 	sum = 0
@@ -1383,7 +1386,7 @@ class ElsaVNPMax(View):
 		try:
 			facebook_adset = request.GET.get('utm_medium')
 		except Exception as e:
-			logging.debug("try getting utm_medium failed: ", e)
+			logger.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
 		source = request.GET.get('utm_source')
 		campaign = request.GET.get('utm_campaign')
@@ -1398,7 +1401,7 @@ class ElsaVNAT(View):
 		try:
 			facebook_adset = request.GET.get('utm_medium')
 		except Exception as e:
-			logging.debug("try getting utm_medium failed: ", e)
+			logger.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
 
 		source = request.GET.get('utm_source')
@@ -1414,7 +1417,7 @@ class ElsaVNChinMedia(View):
 		try:
 			facebook_adset = request.GET.get('utm_medium')
 		except Exception as e:
-			logging.debug("try getting utm_medium failed: ", e)
+			logger.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
 
 		source = request.GET.get('utm_source')
@@ -1431,7 +1434,7 @@ class ElsaVNSPECIAL(View):
 			facebook_adset = request.GET.get('utm_medium', '')
 			# print("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
-			logging.debug("try getting utm_medium failed: ", e)
+			logger.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
 
 		source = request.GET.get('utm_source', '')
@@ -1450,7 +1453,7 @@ class ElsaVNSPECIALPMAX(View):
 			facebook_adset = request.GET.get('utm_medium')
 			# print("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
-			logging.debug("try getting utm_medium failed: ", e)
+			logger.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
 
 		source = request.GET.get('utm_source')
@@ -1467,7 +1470,7 @@ class ElsaVNSPECIALCHIN(View):
 			facebook_adset = request.GET.get('utm_medium')
 			# print("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
-			logging.debug("try getting utm_medium failed: ", e)
+			logger.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
 
 		source = request.GET.get('utm_source')
@@ -1492,7 +1495,7 @@ class ElsaVN(View):
 			facebook_adset = request.GET.get('utm_medium', '')
 			# print("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
-			logging.debug("try getting utm_medium failed: ", e)
+			logger.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
 
 		source = request.GET.get('utm_source', '')
@@ -1512,7 +1515,7 @@ class ElsaEvent(View):
 			facebook_adset = request.GET.get('utm_medium')
 			# print("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
-			logging.debug("try getting utm_medium failed: ", e)
+			logger.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
 
 		source = request.GET.get('utm_source')
@@ -1531,7 +1534,7 @@ class LearnWithAI(View):
 			facebook_adset = request.GET.get('utm_medium', '')
 			# print("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
-			logging.debug("try getting utm_medium failed: ", e)
+			logger.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
 
 		source = request.GET.get('utm_source', '')
@@ -1551,7 +1554,7 @@ class SpeakWithAI(View):
 			facebook_adset = request.GET.get('utm_medium', '')
 			# print("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
-			logging.debug("try getting utm_medium failed: ", e)
+			logger.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
 
 		source = request.GET.get('utm_source', '')
@@ -1571,7 +1574,7 @@ class Adgo(View):
 			facebook_adset = request.GET.get('utm_medium')
 			# print("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
-			logging.debug("try getting utm_medium failed: ", e)
+			logger.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
 
 		source = request.GET.get('utm_source')
@@ -1590,7 +1593,7 @@ class ElsaVNTest(View):
 			facebook_adset = request.GET.get('utm_medium')
 			# print("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
-			logging.debug("try getting utm_medium failed: ", e)
+			logger.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
 
 		source = request.GET.get('utm_source')
@@ -1611,7 +1614,7 @@ class FamilyPromotion(View):
 			facebook_adset = request.GET.get('utm_medium', '')
 			# print("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
-			logging.debug("try getting utm_medium failed: ", e)
+			logger.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
 
 		source = request.GET.get('utm_source', '')
@@ -1635,7 +1638,7 @@ class ElsaVNOneYear(View):
 			facebook_adset = request.GET.get('utm_medium', '')
 			# print("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
-			logging.debug("try getting utm_medium failed: ", e)
+			logger.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
 
 		source = request.GET.get('utm_source', '')
@@ -1656,7 +1659,7 @@ class ElsaVNLifetime(View):
 			facebook_adset = request.GET.get('utm_medium')
 			# print("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
-			logging.debug("try getting utm_medium failed: ", e)
+			logger.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
 
 		source = request.GET.get('utm_source')
@@ -1812,7 +1815,7 @@ class BogoSpecial(View):
 		try:
 			msg.send()
 		except Exception as e:
-			logging.debug("Send Email failed: ", e)
+			logger.debug("Send Email failed: ", e)
 			print("Send Email failed: ", e)
 
 	def post_to_dynamodb(self, tx, discount_percent, voucher_list, customer_email, discount_code, membership):
@@ -2085,7 +2088,7 @@ class PayPal(View):
 		try:
 			msg.send()
 		except Exception as e:
-			logging.debug("Send Email failed: ", e)
+			logger.debug("Send Email failed: ", e)
 			print("Send Email failed: ", e)
 
 	def post_to_dynamodb(self, tx, discount_percent, voucher_list, customer_email, discount_code, membership):
@@ -2235,6 +2238,17 @@ class PayPal(View):
 			month = now.strftime("%m")
 			row = [membership, voucher, formatted_date, amt, discount_percent, month, "PayPal"]
 			sheet.insert_row(row, index=2)
+
+		else:
+			try:
+				influencer = Influencer.get(discount_code=discount_code)
+				sheet = client.open_by_key(influencer.gsheet_id).sheet1
+				now = datetime.datetime.now()
+				month = now.strftime("%m")
+				row = [membership, voucher, formatted_date, amt, discount_percent, month, "PayPal"]
+				sheet.insert_row(row, index=2)
+			except Exception as e:
+				logger.exception("Failed to post to gsheet for prefix %s, voucher %s, amt %s on %s" %(discount_code, voucher, amt, formatted_date))
 		# need to test this flow 08/01/2019
 		# influencer_rev_map = {
 		# 	'INFKINYJA': '1b20UK8Az-8HrDvT1TXeozHLd-LlBjAAQnKtJZhJyDME',
@@ -2274,7 +2288,7 @@ class PayPal(View):
 		except Exception as e:
 			print("Post to g sheet Error: ", e)
 			print("post_to_rev_tracking failed: ", [membership, voucher_list, customer_email, formatted_date, discount_code])
-			logging.debug("post_to_rev_tracking failed: ", [membership, voucher_list, customer_email, formatted_date, discount_code])
+			logger.debug("post_to_rev_tracking failed: ", [membership, voucher_list, customer_email, formatted_date, discount_code])
 		sheet = client.open('Automated Voucher Record').sheet1
 		month = sheet.cell(2, 8, value_render_option='FORMULA').value
 		for voucher in voucher_list:
@@ -2296,7 +2310,7 @@ class PayPal(View):
 			device = get_device(request)
 			print("device: ", device)
 		except Exception as e:
-			logging.debug("get device failed")
+			logger.debug("get device failed")
 			device = "Unknown"
 		try:
 			country = _getIP(request)
@@ -2307,7 +2321,7 @@ class PayPal(View):
 			else:
 				page_template = 'pages/paypal.html'
 		except Exception as e:
-			logging.debug("get IP failed: ", e)
+			logger.debug("get IP failed: ", e)
 			print("get IP failed: ", e)
 			page_template = 'pages/paypal.html'
 
@@ -2318,7 +2332,7 @@ class PayPal(View):
 			amt = request.GET.get('amt')
 			discount_code = request.GET.get('item_number')
 		except Exception as e:
-			logging.debug("get params failed: ", e)
+			logger.debug("get params failed: ", e)
 			print("get params failed: ", e)
 
 		identity_token = "nTrjlVA_ckSKqLWSpmbovM41zikLUhjzglf4m1naet9GAwauc8HNsTKCEeC"
@@ -2335,7 +2349,7 @@ class PayPal(View):
 		try:
 			paypal_response = requests.post(url, body)
 		except Exeption as e:
-			logging.debug("Post to paypal failed: ", e)
+			logger.debug("Post to paypal failed: ", e)
 			print("Post to paypal failed: ", e)
 
 		fields = paypal_response.text.split('\n')
@@ -2513,7 +2527,7 @@ class Payoo(View):
 			device = get_device(request)
 			print("device: ", device)
 		except Exception as e:
-			logging.debug("get device failed")
+			logger.debug("get device failed")
 			device = "Unknown"
 		try:
 			country = _getIP(request)
@@ -2524,7 +2538,7 @@ class Payoo(View):
 			else:
 				page_template = 'pages/payment/new-en.html'
 		except Exception as e:
-			logging.debug("get IP failed: ", e)
+			logger.debug("get IP failed: ", e)
 			print("get IP failed: ", e)
 			page_template = 'pages/paypal.html'
 
@@ -2536,7 +2550,7 @@ class Payoo(View):
 			checksum = request.GET.get('checksum')
 			totalAmount = request.GET.get('totalAmount')
 		except Exception as e:
-			logging.debug("get params failed: ", e)
+			logger.debug("get params failed: ", e)
 			print("get params failed: ", e)
 
 
@@ -2831,7 +2845,7 @@ class PayooNotify(View):
 			device = get_device(request)
 			print("device: ", device)
 		except Exception as e:
-			logging.debug("get device failed")
+			logger.debug("get device failed")
 			device = "Unknown"
 		try:
 			country = _getIP(request)
@@ -2842,7 +2856,7 @@ class PayooNotify(View):
 			else:
 				page_template = 'pages/paypal.html'
 		except Exception as e:
-			logging.debug("get IP failed: ", e)
+			logger.debug("get IP failed: ", e)
 			print("get IP failed: ", e)
 			page_template = 'pages/paypal.html'
 
@@ -2854,7 +2868,7 @@ class PayooNotify(View):
 			checksum = request.GET.get('checksum')
 			totalAmount = request.GET.get('totalAmount')
 		except Exception as e:
-			logging.debug("get params failed: ", e)
+			logger.debug("get params failed: ", e)
 			print("get params failed: ", e)
 
 
@@ -2956,7 +2970,7 @@ class AjaxPayment(View):
 			print("source: ", utm_source)
 		except Exception as e:
 			print("error error", e)
-			logging.debug("Get Post params failed: ", e)
+			logger.debug("Get Post params failed: ", e)
 		try:
 			lead = Leads(email=email, name=name, phone=phone, membership=membership, lead_source=discount_code,utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign)
 			lead.save()
@@ -3785,7 +3799,7 @@ class MomoReturn(View):
 			device = get_device(request)
 			print("device: ", device)
 		except Exception as e:
-			logging.debug("get device failed")
+			logger.debug("get device failed")
 			device = "Unknown"
 		try:
 			country = _getIP(request)
@@ -3796,7 +3810,7 @@ class MomoReturn(View):
 			else:
 				page_template = 'pages/payment/new-en.html'
 		except Exception as e:
-			logging.debug("get IP failed: ", e)
+			logger.debug("get IP failed: ", e)
 			print("get IP failed: ", e)
 			page_template = 'pages/payment/new-vn.html'
 
@@ -3817,7 +3831,7 @@ class MomoReturn(View):
 			extraData = request.POST.get('extraData')
 			signature = request.POST.get('signature')
 		except Exception as e:
-			logging.debug("get params failed: ", e)
+			logger.debug("get params failed: ", e)
 			print("get params failed: ", e)
 
 
@@ -3905,7 +3919,7 @@ class MomoReturn(View):
 			device = get_device(request)
 			print("device: ", device)
 		except Exception as e:
-			logging.debug("get device failed")
+			logger.debug("get device failed")
 			device = "Unknown"
 		try:
 			country = _getIP(request)
@@ -3916,7 +3930,7 @@ class MomoReturn(View):
 			else:
 				page_template = 'pages/payment/new-en.html'
 		except Exception as e:
-			logging.debug("get IP failed: ", e)
+			logger.debug("get IP failed: ", e)
 			print("get IP failed: ", e)
 			page_template = 'pages/payment/new-vn.html'
 
@@ -3937,7 +3951,7 @@ class MomoReturn(View):
 			extraData = request.GET.get('extraData', '')
 			signature = request.GET.get('signature', '')
 		except Exception as e:
-			logging.debug("get params failed: ", e)
+			logger.debug("get params failed: ", e)
 			print("get params failed: ", e)
 			return HttpResponseRedirect('/')
 
@@ -4256,7 +4270,7 @@ class Logit(View):
 			elif level == "info":
 				logging.info(message)
 			elif level == "debug":
-				logging.debug(message)
+				logger.debug(message)
 			else:
 				print("No valid combination passed in")
 			return HttpResponse(json.dumps({'message': message}), content_type='application/json')

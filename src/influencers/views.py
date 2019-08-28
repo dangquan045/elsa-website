@@ -1,15 +1,13 @@
 from django.shortcuts import render
-from django.views.generic import TemplateView
 from django.views import View
-from django.http import (HttpResponse, HttpResponseRedirect)
-from django.utils import translation
+from django.http import HttpResponseNotFound
 from influencers.models import Influencer
-from django.http import HttpResponse, HttpResponseNotFound
 import logging
 
 logger = logging.getLogger(__name__)
 
-class Influencer(View):
+
+class InfluencerView(View):
 	def get(self, request, influencer_id):
 		try:
 			influencer = Influencer.objects.get(influencer_id=influencer_id)
@@ -17,8 +15,10 @@ class Influencer(View):
 				template = 'pages/misslan_template.html'
 			elif influencer.country == 'JA':
 				template = 'promo_campaigns/japan_template_newprice.html'
-			elif infleuncer.country == 'EN':
-				templatre = 'promo_campaigns/english_template_newprice.html'
+			elif influencer.country == 'IN':
+				template = 'promo_campaigns/india_template.html'
+			else:
+				template = 'promo_campaigns/english_template_newprice.html'
 
 			context = {
 				"name": influencer.name,
@@ -28,6 +28,6 @@ class Influencer(View):
 
 			return render(request, template, context)
 
-		except Exception as e:
-			logger.debug("Failed to retrieve influencer with id %s" % influencer_id)
+		except:
+			logger.exception("Failed to retrieve influencer with id %s" % influencer_id)
 			return HttpResponseNotFound('<h1>Page not found</h1>')
