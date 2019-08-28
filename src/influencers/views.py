@@ -10,7 +10,7 @@ logger = logging.getLogger(__name__)
 class InfluencerView(View):
 	def get(self, request, influencer_id):
 		try:
-			influencer = Influencer.objects.get(influencer_id=influencer_id)
+			influencer = Influencer.objects.get(influencer_id=str(influencer_id))
 			if influencer.country == 'VI':
 				template = 'pages/misslan_template.html'
 			elif influencer.country == 'JA':
@@ -21,13 +21,14 @@ class InfluencerView(View):
 				template = 'promo_campaigns/english_template_newprice.html'
 
 			context = {
-				"name": influencer.name,
+				"name": influencer.influencer_name,
 				"discount_code": influencer.discount_code,
 				"paypal_ID": influencer.paypal_id
 			}
 
 			return render(request, template, context)
 
-		except:
+		except Exception as e:
+			print("Failed to retrieve influencer. Error: %s" %e)
 			logger.exception("Failed to retrieve influencer with id %s" % influencer_id)
 			return HttpResponseNotFound('<h1>Page not found</h1>')
