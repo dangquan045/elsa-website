@@ -21,6 +21,7 @@ setup(
 		"zohoelsa.migrations",
                 "dhl.migrations",
                 "api.migrations",
+                "influencers.migrations",
 	],
 	package_dir={"": "src"},
 	install_requires=list(requirements),

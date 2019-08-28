@@ -15,14 +15,15 @@ Including another URLconf
 """
 from django.conf.urls.i18n import i18n_patterns
 from django.conf.urls import url, include
-# from django.contrib import admin
+from django.contrib import admin
 from elsawebsite import views
 from elsawebsite import utilities_views
 from django.shortcuts import redirect
 from django.views.generic.base import RedirectView
+from django.contrib.auth import views as auth_views
 
 urlpatterns = [
-	# url(r'^admin/', admin.site.urls),
+	url(r'^admin/', admin.site.urls),
 	# elsa website pages
 	url(r"^home", views.Homev2.as_view(), name="home"),
 	url(r"^$", lambda _: redirect("/home")),
@@ -34,7 +35,7 @@ urlpatterns = [
 	url(r"^login$", views.LoginView.as_view(), name="login"),
 	url(r"^passwordReset$", views.resetPassword, name="passwordReset"),
 	url(r"^reset-password$", views.ResetPassView.as_view(), name="reset-password"),
-
+	url(r'^influencers/', include('influencers.urls')),
 	url(r"^get-momo-url$", views.MomoUrl.as_view(), name="get-momo-url"),
 	url(r"^get-payoo-form", views.PayooForm.as_view(), name="get-payoo-form"),
 	url(r"^get-momo-url-event$", views.MomoUrlEvent.as_view(), name="get-momo-url-event"),
@@ -300,3 +301,11 @@ urlpatterns += i18n_patterns(
 	url(r"^welcomespecial$", views.WelcomeSpecialEN.as_view(), name="welcomespecial"),
 	url(r"^invite-friend$", views.InviteFriend.as_view(), name="invite-friend"),
 )
+
+# admin reset password
+urlpatterns += [
+	url(r"^admin/password_reset/$", auth_views.PasswordResetView.as_view(), name="admin_password_reset"),
+	url(r"^admin/password_reset/done/$", auth_views.PasswordResetDoneView.as_view(), name="password_reset_done"),
+	url(r"^reset/<uidb64>/<token>/$", auth_views.PasswordResetConfirmView.as_view(), name="password_reset_confirm"),
+	url(r"^reset/done/$", auth_views.PasswordResetCompleteView.as_view(), name="password_reset_complete"),
+]

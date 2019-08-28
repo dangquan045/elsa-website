@@ -23,6 +23,7 @@ COPY src/templates ./templates
 COPY src/zohoelsa /usr/local/lib/python3.7/site-packages/zohoelsa
 COPY src/dhl /usr/local/lib/python3.7/site-packages/dhl
 COPY src/api /usr/local/lib/python3.7/site-packages/api
+COPY src/influencers /usr/local/lib/python3.7/site-packages/influencers
 
 
 # Declare runtime stage

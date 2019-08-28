@@ -79,16 +79,17 @@ DEVELOPMENT_TOKEN = "development-token"
 # Application definition
 
 INSTALLED_APPS = [
-	# "django.contrib.admin",
-	# "django.contrib.auth",
-	# "django.contrib.contenttypes",
+	"django.contrib.admin",
+	"django.contrib.auth",
+	"django.contrib.contenttypes",
 	"django.contrib.sessions",
-	# "django.contrib.messages",
+	"django.contrib.messages",
 	"django.contrib.staticfiles",
 	"django.contrib.gis.geoip2",
 	"zohoelsa.apps.ZohoelsaConfig",
 	"dhl.apps.DhlConfig",
 	"api.apps.ApiConfig",
+	"influencers.apps.InfluencersConfig"
 	# "axes",
 ]
 
@@ -106,7 +107,10 @@ MIDDLEWARE = [
    'django.contrib.sessions.middleware.SessionMiddleware',
    'django.middleware.locale.LocaleMiddleware',
    'django.middleware.common.CommonMiddleware',
+   'django.contrib.auth.middleware.AuthenticationMiddleware',
+   'django.contrib.messages.middleware.MessageMiddleware'
 ]
+
 ROOT_URLCONF = "elsawebsite.urls"
 
 TEMPLATE_PATH_DEFAULT = os.path.join(os.path.abspath(os.path.dirname(__file__)),
@@ -124,8 +128,8 @@ TEMPLATES = [
 				"django.template.context_processors.debug",
 				"django.template.context_processors.request",
 				"django.template.context_processors.i18n",
-				# "django.contrib.auth.context_processors.auth",
-				# "django.contrib.messages.context_processors.messages",
+				"django.contrib.auth.context_processors.auth",
+				"django.contrib.messages.context_processors.messages",
 			],
 		},
 	},
@@ -227,8 +231,10 @@ LOGGING = {
 			'propagate': True,
 			# 'level': 'DEBUG',
 		},
+
 	},
-} if not DEBUG else {}
+}
+# if not DEBUG else {}
 
 # Internationalization
 # https://docs.djangoproject.com/en/1.9/topics/i18n/
