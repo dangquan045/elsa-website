@@ -130,6 +130,7 @@ class WebhookZoho(View):
         phone = request.POST.get('phone', '')
         deal_name = request.POST.get('deal_name', '')
         email = request.POST.get('email', '')
+        stage = request.POST.get('stage', '')
 
         if token_hook != settings.WEBHOOK_ZOHO_TOKEN:
             return HttpResponse(json.dumps({'msg': "invalid hash"}), content_type='application/json',
@@ -149,5 +150,5 @@ class WebhookZoho(View):
 
         if package_sold.lower() == 'khoá học nói tiếng anh elsa 1 tháng':
             membership = 'one_month_credit'
-        send_to_fpt_cod(deal_name, email, phone, membership, deal_id)
+        send_to_fpt_cod(deal_name, email, phone, membership, deal_id, stage)
         return HttpResponse(json.dumps({'voucher': "TESTFPTVOUCHERCODE"}), content_type='application/json', status=200)

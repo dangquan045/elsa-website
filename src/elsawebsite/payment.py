@@ -44,8 +44,12 @@ def login_to_fpt():
     body = {"email": 'admin@gmail.com', "password": '123456'}
     response = requests.post(FPT_LOGIN_URL, json=body)
     token = False
-    if (json.loads(response.text)['status'] == 'success'):
-        token = json.loads(response.text)['data']['token']
+    try:
+        if json.loads(response.text)['status'] == 'success':
+            token = json.loads(response.text)['data']['token']
+    except Exception as e:
+        token = ''
+
     return token
 
 
@@ -60,12 +64,12 @@ def send_to_fpt(name, email, voucher_list, phone, membership, payment_method):
             response = requests.post(FPT_API_URL, headers=headers, json=body)
 
 
-def send_to_fpt_cod(name, email, phone, membership, deal_id):
+def send_to_fpt_cod(name, email, phone, membership, deal_id, stage):
     token = login_to_fpt()
     if token:
         FPT_API_URL = settings.SMS_SERVICE_URL + '/api/v1/orders/create-order'
         body = {"phone": phone, "payment_method": 'COD', "email": email, "name": name, "payment_status": 0,
-                "delivery_status_code": 0, "product_code": membership, "deal_id": deal_id}
+                "delivery_status_code": 0, "product_code": membership, "deal_id": deal_id, "stage": stage}
         headers = {"Authorization": 'Bearer %s' % token}
         response = requests.post(FPT_API_URL, headers=headers, json=body)
 

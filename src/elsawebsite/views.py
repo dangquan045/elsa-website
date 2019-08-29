@@ -837,13 +837,24 @@ class MaxIP(View):
 
 class NhatNgheTinh(View):
 	def get(self ,request):
-		return render(request, 'pages/misslan_template.html', {
-		"name": "Nhat Nghe Tinh",
-		"congrats_msg": "Congratulations!",
-		"discount_code": "NHATNGHETINH",
-		"paypal_ID": "RHK5MH5TPTLQS", #automated buy nowx at payment@elsanow.io
-		"vn_congrats_message": "none !important",
-		})
+		try:
+			facebook_adset = request.GET.get('utm_medium', '')
+		# print("facebook_adset/", type(facebook_adset), facebook_adset)
+		except Exception as e:
+			logger.debug("try getting utm_medium failed: ", e)
+			facebook_adset = " "
+
+		source = request.GET.get('utm_source', '')
+		campaign = request.GET.get('utm_campaign', '')
+		logging.info(
+			"User visit affiliate page NhatNgheTinh from adset: {} - source: {} - campaign: {}".format(facebook_adset, source,
+																						   campaign))
+		return render(request, 'vn/new_index.html', {"facebook_adset": facebook_adset,
+													 "source": source,
+													 "campaign": campaign,
+													 "lead_source": "thaygiaoThuong",
+													 "discount_code": "TELVI"
+													 })
 
 class CleverSun(View):
 	def get(self ,request):
@@ -1582,7 +1593,25 @@ class Adgo(View):
 		return render(request, 'vn/agency/adgo.html', {"facebook_adset": facebook_adset,
 													 "source": source,
 													 "campaign": campaign,
-													 "lead_source": "ADGO",
+													 "lead_source": "OP",
+													 "discount_code": "TELVI"
+													 })
+
+
+class OnlinePayment(View):
+	def get(self, request):
+		try:
+			facebook_adset = request.GET.get('utm_medium')
+		except Exception as e:
+			logger.debug("try getting utm_medium failed: ", e)
+			facebook_adset = " "
+
+		source = request.GET.get('utm_source')
+		campaign = request.GET.get('utm_campaign')
+		return render(request, 'vn/online_payment.html', {"facebook_adset": facebook_adset,
+													 "source": source,
+													 "campaign": campaign,
+													 "lead_source": "OP1",
 													 "discount_code": "TELVI"
 													 })
 

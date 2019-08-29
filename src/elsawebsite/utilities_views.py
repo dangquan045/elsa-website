@@ -499,6 +499,7 @@ class NewPayment(View):
 			logging.info("Sync lead to ZohoCRM")
 
 			json_data = json.loads(response.text)["data"][0]
+			logging.info('json_data from Zoho CRM %s' % json_data)
 			id = json_data['details']['id']
 			#update CRM ID
 			lead.CRMID = id
@@ -1323,6 +1324,14 @@ class AjaxPayment(View):
 		except Exception as e:
 			print("error error", e)
 			logging.debug("Get Post params failed: ", e)
+
+		check = Leads.objects.filter(phone=phone).last()
+		if check:
+			now = timezone.now()
+			time_check = now.replace(tzinfo=None) - check.created
+			if time_check.total_seconds() / 60 < 840:
+				return HttpResponse(json.dumps({'record_id': check.CRMID}), content_type='application/json')
+
 		try:
 			lead = Leads(email=email, name=name, phone=phone, membership=membership, lead_source=discount_code,utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign)
 			lead.save()
