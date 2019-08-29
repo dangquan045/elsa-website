@@ -100,8 +100,21 @@ class FPTGetCode(View):
 
         # if (not self.check_content_sms(content_sms)):
         # 	return HttpResponse(json.dumps({"msg" : "invalid content_sms"}), content_type='application/json', status = 404)
+        subprefix = 'LI'
+        if membership_param == 'one_year_credit':
+            subprefix = '1Y'
 
-        voucher_json["prefix"] = 'TELVI'
+        if membership_param == 'six_months_credit':
+            subprefix = '6M'
+
+        if membership_param == 'three_months_credit':
+            subprefix = '3M'
+
+        if membership_param == 'one_month_credit':
+            subprefix = '1M'
+
+        prefix = 'TELVI01%s' % subprefix
+        voucher_json["prefix"] = prefix
         voucher_json["value"] = membership_param
         voucher_json["amount"] = prices[membership_param]
         voucher_json["price"] = prices[membership_param]
@@ -139,16 +152,16 @@ class WebhookZoho(View):
             return HttpResponse(json.dumps({'msg': "Payment method must be COD"}), content_type='application/json',
                                 status=400)
         membership = 'lifetime_membership'
-        if package_sold.lower() == 'khoá học nói tiếng anh elsa 1 năm':
+        if package_sold.lower() == 'khoá học nói tiếng anh elsa 1 năm' or package_sold.lower() == 'one_year_credit':
             membership = 'one_year_credit'
 
-        if package_sold.lower() == 'khoá học nói tiếng anh elsa 6 tháng':
+        if package_sold.lower() == 'khoá học nói tiếng anh elsa 6 tháng' or package_sold.lower() == 'six_months_credit':
             membership = 'six_months_credit'
 
-        if package_sold.lower() == 'khoá học nói tiếng anh elsa 3 tháng':
+        if package_sold.lower() == 'khoá học nói tiếng anh elsa 3 tháng' or package_sold.lower() == 'three_months_credit':
             membership = 'three_months_credit'
 
-        if package_sold.lower() == 'khoá học nói tiếng anh elsa 1 tháng':
+        if package_sold.lower() == 'khoá học nói tiếng anh elsa 1 tháng' or package_sold.lower() == 'one_month_credit':
             membership = 'one_month_credit'
         send_to_fpt_cod(deal_name, email, phone, membership, deal_id, stage)
         return HttpResponse(json.dumps({'voucher': "TESTFPTVOUCHERCODE"}), content_type='application/json', status=200)
