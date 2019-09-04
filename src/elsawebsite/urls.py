@@ -35,7 +35,7 @@ urlpatterns = [
 	url(r"^login$", views.LoginView.as_view(), name="login"),
 	url(r"^passwordReset$", views.resetPassword, name="passwordReset"),
 	url(r"^reset-password$", views.ResetPassView.as_view(), name="reset-password"),
-	url(r'^influencers/', include('influencers.urls')),
+	url(r'^inf/', include('influencers.urls')),
 	url(r"^get-momo-url$", views.MomoUrl.as_view(), name="get-momo-url"),
 	url(r"^get-payoo-form", views.PayooForm.as_view(), name="get-payoo-form"),
 	url(r"^get-momo-url-event$", views.MomoUrlEvent.as_view(), name="get-momo-url-event"),
