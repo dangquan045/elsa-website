@@ -370,7 +370,7 @@ class NewPayment(View):
 	def genarate_payoo_order(self, amount_order, order_description, membership, name, phone, email, order_no, lead_source):
 
 		order_description = urllib.parse.quote(order_description)
-		shop_back_url = urllib.parse.quote('http://elsaspeak.com/payoo')
+		shop_back_url = urllib.parse.quote('http://elsaspeak.com/new-payment/thank-you/payoo')
 		notify_url = urllib.parse.quote('https://elsaspeak.com/notify_payoo')
 		today = timezone.now()
 		next_day = today + datetime.timedelta(days=2)
@@ -431,6 +431,7 @@ class NewPayment(View):
 			lead_source = request.POST.get('lead_source', '')
 			facebook_adset = request.POST.get('facebook_adset')
 			discount_code = request.POST.get('discount_code', 'TELVI')
+			gclid_field = request.POST.get('gclid_field', '')
 			if facebook_adset[:3] == 'FA2':
 				account = "VN Account"
 			else:
@@ -472,7 +473,7 @@ class NewPayment(View):
 				"FB_AD_SET": facebook_adset,
 				"UTM_Source": utm_source,
 				"UTM_Campaign": utm_campaign,
-				"Account": account,
+				"GCLID_Field": gclid_field,
 			}
 			]
 		}
@@ -678,7 +679,7 @@ class PaymentLead(View):
 	def genarate_payoo_order(self, amount_order, order_description, membership, name, phone, email, order_no, lead_source):
 
 		order_description = urllib.parse.quote(order_description)
-		shop_back_url = urllib.parse.quote('http://elsaspeak.com/payoo')
+		shop_back_url = urllib.parse.quote('http://elsaspeak.com/new-payment/thank-you/payoo')
 		notify_url = urllib.parse.quote('https://elsaspeak.com/notify_payoo')
 		today = timezone.now()
 		next_day = today + datetime.timedelta(days=2)
@@ -791,7 +792,7 @@ class PaymentInstapage(View):
 	def genarate_payoo_order(self, amount_order, order_description, membership, name, phone, email, order_no, lead_source):
 
 		order_description = urllib.parse.quote(order_description)
-		shop_back_url = urllib.parse.quote('http://elsaspeak.com/payoo')
+		shop_back_url = urllib.parse.quote('http://elsaspeak.com/new-payment/thank-you/payoo')
 		notify_url = urllib.parse.quote('https://elsaspeak.com/notify_payoo')
 		today = timezone.now()
 		next_day = today + datetime.timedelta(days=2)
@@ -1553,7 +1554,7 @@ class NewPaymentEvent(View):
 	def genarate_payoo_order(self, amount_order, order_description, membership, name, phone, email, order_no, lead_source):
 
 		order_description = urllib.parse.quote(order_description)
-		shop_back_url = urllib.parse.quote('http://elsaspeak.com/payoo')
+		shop_back_url = urllib.parse.quote('http://elsaspeak.com/new-payment/thank-you/payoo')
 		notify_url = urllib.parse.quote('https://elsaspeak.com/notify_payoo')
 		today = timezone.now()
 		next_day = today + datetime.timedelta(days=2)
@@ -1788,7 +1789,7 @@ class PaymentNonCOD(View):
 	def genarate_payoo_order(self, amount_order, order_description, membership, name, phone, email, order_no, lead_source):
 
 		order_description = urllib.parse.quote(order_description)
-		shop_back_url = urllib.parse.quote('http://elsaspeak.com/payoo')
+		shop_back_url = urllib.parse.quote('http://elsaspeak.com/new-payment/thank-you/payoo')
 		notify_url = urllib.parse.quote('https://elsaspeak.com/notify_payoo')
 		today = timezone.now()
 		next_day = today + datetime.timedelta(days=2)

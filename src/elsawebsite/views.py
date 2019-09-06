@@ -1420,7 +1420,8 @@ class ElsaVNAT(View):
 		return render(request, 'vn/vn_at.html', {"facebook_adset": facebook_adset,
 													 "source": source,
 													 "campaign": campaign,
-													 "lead_source": "AT"
+													 "lead_source": "AT",
+												 	"discount_code": "TELVI"
 													 })
 
 class ElsaVNChinMedia(View):
@@ -3615,7 +3616,7 @@ class MomoUrl(View):
 		accessKey = settings.MOMO_ACCESS_KEY
 		serectkey = settings.MOMO_SECRET_KEY
 		orderInfo = order_description
-		returnUrl = "https://elsaspeak.com/return_momo"
+		returnUrl = "https://elsaspeak.com/new-payment/thank-you/momo"
 		notifyurl = "https://elsaspeak.com/notify_momo"
 		amount = amount
 		orderId = record_id
@@ -3684,7 +3685,7 @@ class MomoUrlEvent(View):
 		accessKey = settings.MOMO_ACCESS_KEY
 		serectkey = settings.MOMO_SECRET_KEY
 		orderInfo = order_description
-		returnUrl = "https://elsaspeak.com/return_momo"
+		returnUrl = "https://elsaspeak.com/new-payment/thank-you/momo"
 		notifyurl = "https://elsaspeak.com/notify_momo"
 		amount = amount
 		orderId = record_id

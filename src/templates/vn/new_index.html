@@ -1071,6 +1071,8 @@
 										<input type="text" placeholder="Tên *" class="form-control" id="name" name="name" required><br />
 										<input type="tel" placeholder="Số điện thoại *" minlength="8" maxlength="15" class="form-control" id="mobile" name="phone"  required><br />
 										<input type="email" placeholder="Email *" class="form-control" id="email" name="email" required>
+                                        <input type="hidden" id="gclid_field" name="gclid_field" value="">
+
 									</div>
 								</div>
 							</div>
@@ -1308,5 +1310,56 @@
 						margin-top: 20px;
 				}
 		</style>
+    <script>
+
+
+    function getParam(p) {
+      var match = RegExp('[?&]' + p + '=([^&]*)').exec(window.location.search);
+      return match && decodeURIComponent(match[1].replace(/\+/g, ' '));
+    }
+
+    function getExpiryRecord(value) {
+      var expiryPeriod = 90 * 24 * 60 * 60 * 1000; // 90 day expiry in milliseconds
+
+      var expiryDate = new Date().getTime() + expiryPeriod;
+      return {
+        value: value,
+        expiryDate: expiryDate
+      };
+    }
+
+    function addGclid() {
+      var gclidParam = getParam('gclid');
+      var gclidFormFields = ['gclid_field', 'foobar']; // all possible gclid form field ids here
+      var gclidRecord = null;
+      var currGclidFormField;
+
+      var gclsrcParam = getParam('gclsrc');
+      var isGclsrcValid = !gclsrcParam || gclsrcParam.indexOf('aw') !== -1;
+
+      gclidFormFields.forEach(function (field) {
+        if (document.getElementById(field)) {
+          currGclidFormField = document.getElementById(field);
+        }
+      });
+
+      if (gclidParam && isGclsrcValid) {
+        gclidRecord = getExpiryRecord(gclidParam);
+        localStorage.setItem('gclid', JSON.stringify(gclidRecord));
+      }
+
+      var gclid = gclidRecord || JSON.parse(localStorage.getItem('gclid'));
+      var isGclidValid = gclid && new Date().getTime() < gclid.expiryDate;
+
+      if (currGclidFormField && isGclidValid) {
+        currGclidFormField.value = gclid.value;
+      }
+    }
+
+    window.addEventListener('load', addGclid);
+
+     </script>
+
+
 </body>
 </html>
