@@ -233,8 +233,7 @@ LOGGING = {
 		},
 
 	},
-}
-# if not DEBUG else {}
+} if not DEBUG else {}
 
 # Internationalization
 # https://docs.djangoproject.com/en/1.9/topics/i18n/

@@ -109,6 +109,7 @@ urlpatterns = [
 	url(r"^aesla$", views.Aesla.as_view(), name="aesla"),
 	url(r"^maxip$", views.MaxIP.as_view(), name="maxip"),
 	url(r"^nhatnghetinh$", views.NhatNgheTinh.as_view(), name="nhatnghetinh"),
+	url(r"^thaygiaothuan$", views.ThayGiaoThuan.as_view(), name="thaygiaothuan"),
 	url(r"^cleversun$", views.CleverSun.as_view(), name="cleversun"),
 	url(r"^apc$", views.APC.as_view(), name="apc"),
 	url(r"^asemlink$", views.ASEM.as_view(), name="asemlink"),
