@@ -2743,7 +2743,7 @@ var SEMICOLON = SEMICOLON || {};
 							id: flickrFeedID
 						},
 						itemTemplate: '<a href="{{image_b}}" title="{{title}}" data-lightbox="gallery-item">' +
-											'<img src="{{image_s}}" alt="{{title}}" />' +
+											'<img alt src="{{image_s}}" alt="{{title}}" />' +
 									  '</a>'
 					}, function(data) {
 						SEMICOLON.initialize.lightbox();
@@ -2870,7 +2870,7 @@ var SEMICOLON = SEMICOLON || {};
 							var html = [];
 							res.forEach( function(shot) {
 								html.push('<a href="' + shot.html_url + '" target="_blank">');
-								html.push('<img src="' + shot.images.teaser + '" ');
+								html.push('<img alt src="' + shot.images.teaser + '" ');
 								html.push('alt="' + shot.title + '"></a>');
 							});
 							element.html(html.join(''));
@@ -2891,7 +2891,7 @@ var SEMICOLON = SEMICOLON || {};
 							var html = [];
 							res.forEach( function(shot) {
 								html.push('<a href="' + shot.html_url + '" target="_blank">');
-								html.push('<img src="' + shot.images.teaser + '" ');
+								html.push('<img alt src="' + shot.images.teaser + '" ');
 								html.push('alt="' + shot.title + '"></a>');
 							});
 							element.html(html.join(''));
@@ -3478,8 +3478,8 @@ var SEMICOLON = SEMICOLON || {};
 				$body.addClass('device-touch');
 			}
 			// var el = {
-			//     darkLogo : $("<img>", {src: defaultDarkLogo}),
-			//     darkRetinaLogo : $("<img>", {src: retinaDarkLogo})
+			//     darkLogo : $("<img alt>", {src: defaultDarkLogo}),
+			//     darkRetinaLogo : $("<img alt>", {src: retinaDarkLogo})
 			// };
 			// el.darkLogo.prependTo("body");
 			// el.darkRetinaLogo.prependTo("body");

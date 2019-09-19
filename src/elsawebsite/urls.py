@@ -18,7 +18,9 @@ from django.conf.urls import url, include
 # from django.contrib import admin
 from elsawebsite import views
 from elsawebsite import utilities_views
+from django.conf.urls.static import static
 from django.shortcuts import redirect
+from django.conf import settings
 from django.views.generic.base import RedirectView
 
 urlpatterns = [
@@ -272,4 +274,4 @@ urlpatterns += i18n_patterns(
 	url(r"^day7special$", views.Day7SpecialEN.as_view(), name="day7special-en"),
 	url(r"^welcomespecial$", views.WelcomeSpecialEN.as_view(), name="welcomespecial"),
 	url(r"^invite-friend$", views.InviteFriend.as_view(), name="invite-friend"),
-)
+) + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)

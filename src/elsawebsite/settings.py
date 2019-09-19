@@ -107,6 +107,7 @@ ROOT_URLCONF = "elsawebsite.urls"
 TEMPLATE_PATH_DEFAULT = os.path.join(os.path.abspath(os.path.dirname(__file__)),
 						"../templates")
 TEMPLATE_PATH = os.environ.get("TEMPLATE_PATH", TEMPLATE_PATH_DEFAULT)
+print('!@#!@',TEMPLATE_PATH)
 TEMPLATES = [
 	{
 		"BACKEND": "django.template.backends.django.DjangoTemplates",
@@ -119,6 +120,7 @@ TEMPLATES = [
 				"django.template.context_processors.debug",
 				"django.template.context_processors.request",
 				"django.template.context_processors.i18n",
+				"django.template.context_processors.request"
 				# "django.contrib.auth.context_processors.auth",
 				# "django.contrib.messages.context_processors.messages",
 			],
@@ -179,27 +181,27 @@ AUTH_PASSWORD_VALIDATORS = [
 
 # slack logs
 
-LOGGING = {
-	'version': 1,
-	'disable_existing_loggers': True,
-	'handlers':
-	{
-		'mail_admins':
-		{
-			'level': 'ERROR',
-			'class': 'elsawebsite.slack_logger.SlackExceptionHandler'
-		}
-	},
-	'loggers':
-	{
-		'django':
-		{
-			'handlers': ['mail_admins'],
-			'propagate': True,
-			# 'level': 'DEBUG',
-		},
-	}
-}
+# LOGGING = {
+# 	'version': 1,
+# 	'disable_existing_loggers': True,
+# 	'handlers':
+# 	{
+# 		'mail_admins':
+# 		{
+# 			'level': 'ERROR',
+# 			'class': 'elsawebsite.slack_logger.SlackExceptionHandler'
+# 		}
+# 	},
+# 	'loggers':
+# 	{
+# 		'django':
+# 		{
+# 			'handlers': ['mail_admins'],
+# 			'propagate': True,
+# 			# 'level': 'DEBUG',
+# 		},
+# 	}
+# }
 
 # Internationalization
 # https://docs.djangoproject.com/en/1.9/topics/i18n/
