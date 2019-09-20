@@ -107,7 +107,6 @@ ROOT_URLCONF = "elsawebsite.urls"
 TEMPLATE_PATH_DEFAULT = os.path.join(os.path.abspath(os.path.dirname(__file__)),
 						"../templates")
 TEMPLATE_PATH = os.environ.get("TEMPLATE_PATH", TEMPLATE_PATH_DEFAULT)
-print('!@#!@',TEMPLATE_PATH)
 TEMPLATES = [
 	{
 		"BACKEND": "django.template.backends.django.DjangoTemplates",
