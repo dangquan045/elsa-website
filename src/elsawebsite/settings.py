@@ -180,27 +180,27 @@ AUTH_PASSWORD_VALIDATORS = [
 
 # slack logs
 
-LOGGING = {
-	'version': 1,
-	'disable_existing_loggers': True,
-	'handlers':
-	{
-		'mail_admins':
-		{
-			'level': 'ERROR',
-			'class': 'elsawebsite.slack_logger.SlackExceptionHandler'
-		}
-	},
-	'loggers':
-	{
-		'django':
-		{
-			'handlers': ['mail_admins'],
-			'propagate': True,
-			# 'level': 'DEBUG',
-		},
-	}
-}
+# LOGGING = {
+# 	'version': 1,
+# 	'disable_existing_loggers': True,
+# 	'handlers':
+# 	{
+# 		'mail_admins':
+# 		{
+# 			'level': 'ERROR',
+# 			'class': 'elsawebsite.slack_logger.SlackExceptionHandler'
+# 		}
+# 	},
+# 	'loggers':
+# 	{
+# 		'django':
+# 		{
+# 			'handlers': ['mail_admins'],
+# 			'propagate': True,
+# 			# 'level': 'DEBUG',
+# 		},
+# 	}
+# }
 
 # Internationalization
 # https://docs.djangoproject.com/en/1.9/topics/i18n/
