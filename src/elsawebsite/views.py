@@ -2459,7 +2459,6 @@ class PayPal(View):
 
 class Payoo(View):
 
-
 	def get_discount_percent(self, membership, amt):
 		if(membership == 'lifetime_membership'):
 			return 78.47
