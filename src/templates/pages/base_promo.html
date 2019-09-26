@@ -1,0 +1,178 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="{% if LANGUAGE_CODE == 'vi' %}vi-vn{% elif LANGUAGE_CODE == 'ja' %}ja-jp{% else %}en-vn{% endif %}">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0,
+      maximum-scale=1.0, user-scalable=no" />
+    <meta name="description" content="ELSA's team of world class pronunciation coaches and artificial
+      intelligence experts created a proven technology to teach you how to speak
+      English fluently">
+    <meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile, speak
+      English, pronunciation, accent reduction, Elsa, Vietnam, soccer, football,
+      U23, AFC, China, AFC U23 CHINA, Asian Football Confederation">
+    <meta name="author" content="ELSA Corporation">
+    <meta propery="og:title" content="Elsa Super Sale!">
+    <meta property="og:image" content="assets/img/backgrounds/facebook_banner-01.png">
+    <meta name="google-site-verification" content="NVLqfTxnXh5Q-F2WGtNz3J_HiAvvdZaiDhk9bRfA-rM" />
+    <meta name="robots" content="INDEX,FOLLOW" />
+    <meta name="revisit-after" content="1 days" />
+    
+    <title>Elsa {{deal_name}} </title>
+
+    <link rel="canonical" href="https://elsaspeak.com/" />
+    <link rel="stylesheet" href="{% static 'assets/v2/styles/style.css' %}?t=1539184848">
+    <link rel="stylesheet" href="{% static 'assets/v2/styles/custom.css' %}?t=1539767778">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="shortcut icon" href="{% static 'assets/ico.ico/favicon-32x32.png' %}">
+
+    {% block style %}
+    {% endblock %}
+    <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]> <script src="https://oss.mfloat-left text-body font-weight-semibold nameaxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script> <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script> <![endif]-->
+    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&amp;subset=latin-ext,vietnamese" rel="stylesheet">
+    <!-- Facebook Pixel Code -->
+    <script>
+        ! function(f, b, e, v, n, t, s) {
+            if (f.fbq) return;
+            n = f.fbq = function() {
+                n.callMethod ?
+                    n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+            };
+            if (!f._fbq) f._fbq = n;
+            n.push = n;
+            n.loaded = !0;
+            n.version = '2.0';
+            n.queue = [];
+            t = b.createElement(e);
+            t.async = !0;
+            t.src = v;
+            s = b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t, s)
+        }(window, document, 'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '{{pixel_id}}');
+        fbq('track', 'PageView');
+    </script>
+    <noscript>
+        <img alt height="1" width="1" src="https://www.facebook.com/tr?id={{pixel_id}}&ev=PageView&noscript=1" />
+    </noscript>
+    <!-- End Facebook Pixel Code -->
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-122933283-1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+
+        gtag('js', new Date());
+
+        gtag('config', 'UA-122933283-1');
+    </script>
+    <!-- optimize hreflang -->
+    {% if request and request.path %}
+        {% if LANGUAGE_CODE == 'vi' %}
+            <link rel="alternate" hreflang="vi-vn" href="https://elsaspeak.com{{request.path}}" />
+        {% elif LANGUAGE_CODE == 'ja' %}
+            <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com{{request.path}}" />
+        {% else %}
+            <link rel="alternate" hreflang="en-vn" href="https://elsaspeak.com{{request.path}}" />
+        {% endif %}
+    {% endif %}
+</head>
+
+<body class="">
+    <header class="navbar elsa-navbar bg-white">
+        <a class="navbar-brand m-0 p-0" href="/" aria-label="Elsa Speak AI">
+            <img alt src="{% static 'assets/v2/images/logo.png' %}" alt="Elsa Speak
+          AI" class="navbar-logo">
+        </a>
+        <ul class="navbar-nav flex-row ml-md-auto d-none d-md-flex"></ul>
+        <a class="btn btn-success text-uppercase font-weight-bold" href="javascript:;" onclick="payment.step1()" data-toggle="modal">Nâng
+        cấp ELSA PRO</a>
+    </header>
+
+    {% block content %}
+    {% endblock %}
+
+    <!-- Modal -->
+
+    <input type="hidden" name="paypal_code" value="{{paypal_code}}">
+    <input type="hidden" name="discount_code" value="{{discount_code}}">
+
+    <footer class="elsa-footer">
+        <div class="footer-info">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12 col-lg-2 col-xl-4
+                                    footer-block footer-logo-block">
+                        <img src="{% static 'assets/v2/images/logo.png' %}" alt="Elsa Speak AI" class="elsa-footer-logo">
+                    </div>
+                    <div class="col-12 col-sm-6 col-md-6 col-lg-4
+                                    footer-block">
+                        <div class="title text-uppercase
+                                      font-weight-semibold">
+                            Elsa Speak
+                        </div>
+                        <div class="content">
+                            <p>121 Day Street, San Francisco, CA 94131</p>
+                            <p class="mt-2">Working Hours (GMT+7): 09:00 AM - 18:00 PM (Monday - Friday)</p>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-md-6 col-lg-4
+                                    footer-block">
+                        <div class="title text-uppercase
+                                      font-weight-semibold">
+                            Hỗ trợ
+                        </div>
+                        <div class="content">
+                            <p class="has-icon">
+                                <i class="elsa-icon icon-email"></i>
+                                <span class="font-weight-semibold">Email:</span>
+                                <a href="mailto:support@elsanow.io" class="text-body">support@elsanow.io</a>
+                            </p>
+                            <p class="has-icon">
+                                <i class="elsa-icon icon-phone"></i>
+                                <span class="font-weight-semibold">Hotline:</span>
+                                <a href="tel:+84904065063" class="text-body">0904 065 063</a>
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="footer-copyright d-flex">
+            <p class="copyright">
+                Elsa Speak 2018 All rights reserved
+            </p>
+            <ul class="footer-social list-unstyled d-flex
+                                mb-0">
+                <li>
+                    <a href="https://www.facebook.com/elsaspeak" target="_blank" rel="noopener">
+                        <i class="elsa-icon icon-facebook"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://twitter.com/elsa_speak" target="_blank" rel="noopener">
+                        <i class="elsa-icon icon-twitter"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.instagram.com/elsa_speak" target="_blank" rel="noopener">
+                        <i class="elsa-icon icon-instagram"></i>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </footer>
+    {% block script %}
+    {% endblock %}
+    
+</body>
+
+</html>

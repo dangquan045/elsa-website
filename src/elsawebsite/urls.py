@@ -18,7 +18,9 @@ from django.conf.urls import url, include
 from django.contrib import admin
 from elsawebsite import views
 from elsawebsite import utilities_views
+from django.conf.urls.static import static
 from django.shortcuts import redirect
+from django.conf import settings
 from django.views.generic.base import RedirectView
 from django.contrib.auth import views as auth_views
 
@@ -51,7 +53,13 @@ urlpatterns = [
 	url(r"^privacy-vn$", views.PrivacyViView.as_view(), name="privacy"),
 	url(r"^redeem$", views.RedeemVoucherView.as_view(), name="redeem"),
 	url(r"^signup$", views.SignUp.as_view(), name="signUp"),
-	url(r"^sitemap.xml$", views.sitemap, name="sitemap"),
+	url(r"^sitemap.xml$", views.sitemap, name = "sitemap"),
+	
+	#site map lang
+	url(r"^sitemap-vi.xml$", views.sitemap_vi, name = "sitemap-vi"),
+	url(r"^sitemap-en.xml$", views.sitemap_en, name = "sitemap-en"),
+	url(r"^sitemap-ja.xml$", views.sitemap_ja, name="sitemap-ja"),
+
 
 	url(r"^terms$", views.TermsView.as_view(), name="terms"),
 	url(r"^terms-vn$", views.TermsViView.as_view(), name="terms"),
@@ -305,7 +313,7 @@ urlpatterns += i18n_patterns(
 	url(r"^day7special$", views.Day7SpecialEN.as_view(), name="day7special-en"),
 	url(r"^welcomespecial$", views.WelcomeSpecialEN.as_view(), name="welcomespecial"),
 	url(r"^invite-friend$", views.InviteFriend.as_view(), name="invite-friend"),
-)
+) + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
 
 # admin reset password
 urlpatterns += [
@@ -314,3 +322,4 @@ urlpatterns += [
 	url(r"^reset/<uidb64>/<token>/$", auth_views.PasswordResetConfirmView.as_view(), name="password_reset_confirm"),
 	url(r"^reset/done/$", auth_views.PasswordResetCompleteView.as_view(), name="password_reset_complete"),
 ]
+

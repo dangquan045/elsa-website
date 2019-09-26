@@ -3490,8 +3490,20 @@ class Test(View):
 
 def sitemap(request):
 	if request.method == 'GET':
-		return render(request, 'pages/sitemap.xml')
+		return render(request, 'pages/sitemap/sitemap.xml')
 
+#site map lang
+def sitemap_vi(request):
+	if request.method == 'GET':
+		return render(request, 'pages/sitemap/sitemap_vi.xml')
+
+def sitemap_en(request):
+	if request.method == 'GET':
+		return render(request, 'pages/sitemap/sitemap_en.xml')
+
+def sitemap_ja(request):
+	if request.method == 'GET':
+		return render(request, 'pages/sitemap/sitemap_ja.xml')
 
 def unsubscribe(request):
 	if request.method == 'GET':

@@ -42,7 +42,30 @@ staging:
   variables:
     DEPLOY_REGION: eu
   environment:
-    name: staging/website
+    name: staging/landing_page
+    url: https://website-staging.$AUTO_DEVOPS_DOMAIN/
+  when: manual
+
+rollback:
+  stage: staging
+  variables:
+    DEPLOY_REGION: eu
+  environment:
+    name: staging/landing_page
+    url: https://website-staging.$AUTO_DEVOPS_DOMAIN/
+  script:
+    - ./deploy/scripts/rollback_deployment.sh $DEPLOY_REGION staging
+  when: manual
+
+undeploy:
+  stage: staging
+  variables:
+    DEPLOY_REGION: eu
+  environment:
+    name: staging/landing_page
+    url: https://website-staging.$AUTO_DEVOPS_DOMAIN/
+  script:
+    - ./deploy/scripts/undeploy.sh $DEPLOY_REGION
   when: manual
 
 .production: &production_template
@@ -56,7 +79,69 @@ euro:
   variables:
     DEPLOY_REGION: eu
   environment:
-    name: euro/production/website
+    name: euro/production/landing_page
+    url: https://website-main-eu.$AUTO_DEVOPS_DOMAIN/
   when: manual
   only:
   - master
+
+rollback-euro:
+  stage: staging
+  variables:
+    DEPLOY_REGION: eu
+  environment:
+    name: euro/production/landing_page
+    url: https://website-main-eu.$AUTO_DEVOPS_DOMAIN/
+  script:
+    - ./deploy/scripts/rollback_deployment.sh $DEPLOY_REGION
+  when: manual
+  only:
+    - master
+
+asia:
+  <<: *production_template
+  variables:
+    DEPLOY_REGION: as
+  environment:
+    name: asia/production/landing_page
+    url: https://website-main-as.$AUTO_DEVOPS_DOMAIN/
+  when: manual
+  only:
+  - master
+
+rollback-asia:
+  stage: production
+  variables:
+    DEPLOY_REGION: as
+  environment:
+    name: asia/production/landing_page
+    url: https://website-main-as.$AUTO_DEVOPS_DOMAIN/
+  script:
+    - ./deploy/scripts/rollback_deployment.sh $DEPLOY_REGION
+  when: manual
+  only:
+    - master
+
+usa:
+  <<: *production_template
+  variables:
+    DEPLOY_REGION: us
+  environment:
+    name: usa/production/landing_page
+    url: https://website-main-us.$AUTO_DEVOPS_DOMAIN/
+  when: manual
+  only:
+  - master
+
+rollback-usa:
+  stage: production
+  variables:
+    DEPLOY_REGION: us
+  environment:
+    name: usa/production/landing_page
+    url: https://website-main-us.$AUTO_DEVOPS_DOMAIN/
+  script:
+    - ./deploy/scripts/rollback_deployment.sh $DEPLOY_REGION
+  when: manual
+  only:
+    - master

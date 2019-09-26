@@ -1,349 +1,291 @@
+{% extends "pages/base_promo.html" %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-		<meta charset="utf-8">
-		<meta http-equiv="X-UA-Compatible" content="IE=edge">
-		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
-		<meta name="description"
-					content="ELSA's team of world class pronunciation coaches and artificial intelligence experts created a proven technology to teach you how to speak English fluently">
-		<meta name="keywords"
-					content="Learn English, improve pronunciation, ELSA speak, mobile, speak English, pronunciation, accent reduction, Elsa, Vietnam, soccer, football, U23, AFC, China, AFC U23 CHINA, Asian Football Confederation">
-		<meta name="author" content="ELSA Corporation">
-		<meta propery="og:title" content="Elsa Super Sale!">
-		<meta property="og:image" content="assets/img/backgrounds/facebook_banner-01.png">
-		<meta name="google-site-verification" content="NVLqfTxnXh5Q-F2WGtNz3J_HiAvvdZaiDhk9bRfA-rM"/>
-		<title>Elsa {{ deal_name }} </title>
-
-		<link rel="stylesheet" href="{% static "assets/v2/styles/style.css" %}?t=1539184848">
-		<link rel="stylesheet" href="{% static "assets/v2/styles/custom.css" %}?t=1539767778">
-				<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-		<link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
-		<!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
-		<!--[if lt IE 9]> <script src="https://oss.mfloat-left text-body font-weight-semibold nameaxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script> <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script> <![endif]-->
-		<link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&amp;subset=latin-ext,vietnamese"
-					rel="stylesheet">
-		<!-- Facebook Pixel Code -->
-		<script>
-		! function (f, b, e, v, n, t, s) {
-			if (f.fbq) return;
-			n = f.fbq = function () {
-				n.callMethod ?
-					n.callMethod.apply(n, arguments) : n.queue.push(arguments)
-			};
-			if (!f._fbq) f._fbq = n;
-			n.push = n;
-			n.loaded = !0;
-			n.version = '2.0';
-			n.queue = [];
-			t = b.createElement(e);
-			t.async = !0;
-			t.src = v;
-			s = b.getElementsByTagName(e)[0];
-			s.parentNode.insertBefore(t, s)
-		}(window, document, 'script',
-			'https://connect.facebook.net/en_US/fbevents.js');
-		fbq('init', '{{pixel_id}}');
-		fbq('track', 'PageView');
-	</script>
-	<noscript>
-		<img height="1" width="1" src="https://www.facebook.com/tr?id={{pixel_id}}&ev=PageView&noscript=1"/>
-	</noscript>
-		<!-- End Facebook Pixel Code -->
-		<!-- Global site tag (gtag.js) - Google Analytics -->
-		<script async src="https://www.googletagmanager.com/gtag/js?id=UA-122933283-1"></script>
-		<script>
-				window.dataLayer = window.dataLayer || [];
-
-				function gtag() {
-						dataLayer.push(arguments);
-				}
-
-				gtag('js', new Date());
-
-				gtag('config', 'UA-122933283-1');
-		</script>
-</head>
-
-<body class="">
-<header class="navbar elsa-navbar bg-white">
-		<a class="navbar-brand m-0 p-0" href="/" aria-label="Elsa Speak AI">
-				<img src="{% static "assets/v2/images/logo.png" %}" alt="Elsa Speak AI" class="navbar-logo">
-		</a>
-		<ul class="navbar-nav flex-row ml-md-auto d-none d-md-flex"></ul>
-		<a class="btn btn-success text-uppercase font-weight-bold" href="javascript:;" onclick="payment.step1()" data-toggle="modal">Nâng cấp ELSA PRO</a>
-</header>
-
-
+{% load i18n %}
+{% block content %}
 <section class="elsa-section section-pricing">
-		<div class="container">
-				<div class="elsa-banner text-center">
-						<h2 class="elsa-title-1 title font-weight-bold wow fadeInDown">
-								Nói tiếng Anh hay hơn
-								<br/>
-								với
-								<span class="text-success">ELSA PRO</span>
-						</h2>
-						<div class="subtitle font-weight-semibold wow fadeInDown" data-wow-delay="0.5s">
-								Khuyến mãi cực lớn dành cho bạn
-						</div>
-				</div>
-				<div class="elsa-pricing text-center">
-						<div class="row no-gutters">
-								<div class="col-12 col-lg-6 order-lg-2 order-1">
-										<div class="item item-2 item-highlighted bg-white wow fadeInUp">
-												<div class="elsa-sale-badge font-weight-bold text-uppercase bg-success">
-														GIẢM
-														<br/>
-														<span class="rate">79%</span>
-												</div>
-												<div class="elsa-pricing-info">
-														<div class="tagline text-warning font-weight-bold text-uppercase flash animated infinite slow">
-																Gói phổ biến nhất
-														</div>
-														<div class="name text-dark font-weight-semibold">
-																Gói ELSA PRO/Không giới hạn
-														</div>
-														<div class="sale-price text-success font-weight-bold">
-																1,995,000 VND
-														</div>
-														<div class="original-price text-line-through text-secondary">
-																9,129,000 VND<br/>
+    <div class="container">
+        <div class="elsa-banner text-center">
+            <h2 class="elsa-title-1 title font-weight-bold wow fadeInDown">
+				Nói tiếng Anh hay hơn
+				<br/>
+					với
+					<span class="text-success">ELSA PRO</span>
+				</h2>
+            <div class="subtitle font-weight-semibold wow fadeInDown" data-wow-delay="0.5s">
+                Khuyến mãi cực lớn dành cho bạn
+            </div>
+        </div>
+        <div class="elsa-pricing text-center">
+            <div class="row no-gutters">
+                <div class="col-12 col-lg-6 order-lg-2 order-1">
+                    <div class="item item-2 item-highlighted bg-white wow fadeInUp">
+                        <div class="elsa-sale-badge font-weight-bold text-uppercase
+								bg-success">
+                            GIẢM
+                            <br/>
+                            <span class="rate">79%</span>
+                        </div>
+                        <div class="elsa-pricing-info">
+                            <div class="tagline text-warning font-weight-bold
+										text-uppercase flash animated infinite slow">
+                                Gói phổ biến nhất
+                            </div>
+                            <div class="name text-dark font-weight-semibold">
+                                Gói ELSA PRO/Không giới hạn
+                            </div>
+                            <div class="sale-price text-success font-weight-bold">
+                                1,995,000 VND
+                            </div>
+                            <div class="original-price text-line-through
+										text-secondary">
+                                9,129,000 VND
+                                <br/>
 
-														</div>
-																										(đã bao gồm VAT)
-														<div class="cta">
-																<a href="javascript:;" data-type="lifetime_membership" onclick="payment.step1(0)"
-																	 class="select-plan btn btn-cta btn-success btn-block btn-lg text-uppercase font-weight-bold">
-																		Mua gói trọn đời
-																</a>
-														</div>
+                            </div>
+                            (đã bao gồm VAT)
+                            <div class="cta">
+                                <a href="javascript:;" data-type="lifetime_membership" onclick="payment.step1(0)" class="select-plan btn btn-cta btn-success btn-block
+												btn-lg text-uppercase font-weight-bold">
+												Mua gói trọn đời
+											</a>
+                            </div>
 
-												</div>
-												<ul class="elsa-plan-features list-unstyled text-left">
-														<li>
-																<i class="elsa-icon icon-check"></i>
-																Từ điển Elsa
-														</li>
-														<li>
-																<i class="elsa-icon icon-check"></i>
-																Nội dung bài học cập nhật liên tục
-														</li>
-														<li>
-																<i class="elsa-icon icon-check"></i>
-																1200 bài học, 27 chủ đề
-														</li>
-																										<li>
-																<i class="elsa-icon icon-check"></i>
-																Thời gian học KHÔNG GIỚI HẠN
-														</li>
-												</ul>
-										</div>
-								</div>
-								<div class="col-12 col-lg-6 order-lg-3 order-2">
-										<div class="item item-3 bg-white wow fadeInRight" data-wow-delay="0.5s">
-												<div class="elsa-sale-badge font-weight-bold text-uppercase bg-info">
-														GIẢM
-														<br/>
-														<span class="rate">10%</span>
-												</div>
-												<div class="elsa-pricing-info">
-														<div class="name text-dark font-weight-semibold">
-																Gói ELSA PRO/1 năm
-														</div>
-														<div class="sale-price text-info font-weight-bold">
-																895,000VND
-														</div>
-														<div class="original-price text-line-through text-secondary">
-																989,000 VND<br/>
-															(đã bao gồm VAT)
-														</div>
-																										<!-- <div class="original-price text-secondary"></div><br/> -->
-														<div class="cta">
-																<a data-type="one_year_credit" onclick="payment.step1(1)" href="javascript:;"
-																	 class="select-plan btn btn-cta btn-info btn-block btn-lg text-uppercase font-weight-bold">
-																		Mua gói 1 năm
-																</a>
-														</div>
-												</div>
-												<ul class="elsa-plan-features list-unstyled text-left">
-														<li>
-																<i class="elsa-icon icon-check"></i>
-																Từ điển Elsa
-														</li>
-														<li>
-																<i class="elsa-icon icon-check"></i>
-																Nội dung bài học cập nhật liên tục
-														</li>
-														<li>
-																<i class="elsa-icon icon-check"></i>
-																1200 bài học, 27 chủ đề
-														</li>
-																										<li>
-																<i class="elsa-icon icon-check"></i>
-																Thời gian học 365 NGÀY
-														</li>
-												</ul>
-										</div>
-								</div>
-						</div>
-				</div>
-		</div>
+                        </div>
+                        <ul class="elsa-plan-features list-unstyled text-left">
+                            <li>
+                                <i class="elsa-icon icon-check"></i> Từ điển Elsa
+                            </li>
+                            <li>
+                                <i class="elsa-icon icon-check"></i> Nội dung bài học cập nhật liên tục
+                            </li>
+                            <li>
+                                <i class="elsa-icon icon-check"></i> 1200 bài học, 27 chủ đề
+                            </li>
+                            <li>
+                                <i class="elsa-icon icon-check"></i> Thời gian học KHÔNG GIỚI HẠN
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-6 order-lg-3 order-2">
+                    <div class="item item-3 bg-white wow fadeInRight" data-wow-delay="0.5s">
+                        <div class="elsa-sale-badge font-weight-bold
+										text-uppercase bg-info">
+                            GIẢM
+                            <br/>
+                            <span class="rate">20%</span>
+                        </div>
+                        <div class="elsa-pricing-info">
+                            <div class="name text-dark font-weight-semibold">
+                                Gói ELSA PRO/1 năm
+                            </div>
+                            <div class="sale-price text-info font-weight-bold">
+                                795,000VND
+                            </div>
+                            <div class="original-price text-line-through
+												text-secondary">
+                                989,000 VND
+                                <br/> (đã bao gồm VAT)
+                            </div>
+                            <!-- <div class="original-price text-secondary"></div><br/> -->
+                            <div class="cta">
+                                <a data-type="one_year_credit" onclick="payment.step1(1)" href="javascript:;" class="select-plan btn btn-cta btn-info
+														btn-block btn-lg text-uppercase
+														font-weight-bold">
+														Mua gói 1 năm
+													</a>
+                            </div>
+                        </div>
+                        <ul class="elsa-plan-features list-unstyled
+												text-left">
+                            <li>
+                                <i class="elsa-icon icon-check"></i> Từ điển Elsa
+                            </li>
+                            <li>
+                                <i class="elsa-icon icon-check"></i> Nội dung bài học cập nhật liên tục
+                            </li>
+                            <li>
+                                <i class="elsa-icon icon-check"></i> 1200 bài học, 27 chủ đề
+                            </li>
+                            <li>
+                                <i class="elsa-icon icon-check"></i> Thời gian học 365 NGÀY
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </section>
 
 <section class="elsa-section section-plan">
-		<div class="container">
-				<h2 class="elsa-title-2 title font-weight-bold">
-						Học tiếng Anh nhanh hơn đến 100% với ELSA PRO
-				</h2>
-				<div class="description text-secondary">
-						Với ELSA PRO, chúng tôi giúp bạn
-						<span class="font-weight-semibold">Phát âm</span>
-						các từ rõ hơn, mọi người
-						<span class="font-weight-semibold">Hiểu bạn</span>
-						tốt hơn, cảm thấy
-						<span class="font-weight-semibold">Tự tin</span>
-						hơn…
-				</div>
-				<a href="javascript:;" onclick="payment.step1()" data-toggle="modal"
-					 class="btn btn-success btn-block btn-lg btn-cta text-uppercase font-weight-bold">
-						Nâng cấp ngay
-				</a>
-				<table class="table elsa-plans-table">
-						<thead>
-						<tr>
-								<th>Chức năng sử dụng</th>
-								<th class="text-center">Miễn phí</th>
-								<th class="text-center">PRO</th>
-						</tr>
-						</thead>
-						<tbody>
-						<tr>
-								<td class="text-secondary">Từ điển Elsa</td>
-								<td class="text-center">
-										<i class="elsa-icon icon-check"></i>
-								</td>
-								<td class="text-center">
-										<i class="elsa-icon icon-check"></i>
-								</td>
-						</tr>
-						<tr>
-								<td class="text-secondary">
-										Cập nhật bài học liên tục
-								</td>
-								<td class="text-center">
-										<i class="elsa-icon icon-lock"></i>
-								</td>
-								<td class="text-center">
-										<i class="elsa-icon icon-check"></i>
-								</td>
-						</tr>
-						<tr>
-								<td class="text-secondary">Số lượng bài học</td>
-								<td class="text-center font-weight-bold">
-										30
-								</td>
-								<td class="text-center font-weight-bold">
-										600
-								</td>
-						</tr>
-						</tbody>
-				</table>
-				<div class="elsa-benefits">
-						<div class="row">
-								<div class="col-4">
-										<div class="item bg-info h-100 text-white font-weight-bold">
-												<i class="elsa-icon icon-mic"></i>
-												<div class="text">
-														90%<br/>
-														Phát âm<br/>
-														rõ hơn
-												</div>
-										</div>
-								</div>
-								<div class="col-4">
-										<div class="item bg-warning h-100 text-white font-weight-bold">
-												<i class="elsa-icon icon-chat"></i>
-												<div class="text">
-														68%<br/>
-														Nói chuyện<br/>
-														dễ hiểu hơn
-												</div>
-										</div>
-								</div>
-								<div class="col-4">
-										<div class="item bg-danger h-100 text-white font-weight-bold">
-												<i class="elsa-icon icon-love"></i>
-												<div class="text">
-														100%<br/>
-														Tự tin hơn
-												</div>
-										</div>
-								</div>
-						</div>
-				</div>
-		</div>
+    <div class="container">
+        <h2 class="elsa-title-2 title font-weight-bold">
+								Học tiếng Anh nhanh hơn đến 100% với ELSA PRO
+							</h2>
+        <div class="description text-secondary">
+            Với ELSA PRO, chúng tôi giúp bạn
+            <span class="font-weight-semibold">Phát âm</span> các từ rõ hơn, mọi người
+            <span class="font-weight-semibold">Hiểu bạn</span> tốt hơn, cảm thấy
+            <span class="font-weight-semibold">Tự tin</span> hơn…
+        </div>
+        <a href="javascript:;" onclick="payment.step1()" data-toggle="modal" class="btn btn-success btn-block btn-lg btn-cta
+								text-uppercase font-weight-bold">
+								Nâng cấp ngay
+							</a>
+        <table class="table elsa-plans-table">
+            <thead>
+                <tr>
+                    <th>Chức năng sử dụng</th>
+                    <th class="text-center">Miễn phí</th>
+                    <th class="text-center">PRO</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="text-secondary">Từ điển Elsa</td>
+                    <td class="text-center">
+                        <i class="elsa-icon icon-check"></i>
+                    </td>
+                    <td class="text-center">
+                        <i class="elsa-icon icon-check"></i>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="text-secondary">
+                        Cập nhật bài học liên tục
+                    </td>
+                    <td class="text-center">
+                        <i class="elsa-icon icon-lock"></i>
+                    </td>
+                    <td class="text-center">
+                        <i class="elsa-icon icon-check"></i>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="text-secondary">Số lượng bài học</td>
+                    <td class="text-center font-weight-bold">
+                        30
+                    </td>
+                    <td class="text-center font-weight-bold">
+                        600
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="elsa-benefits">
+            <div class="row">
+                <div class="col-4">
+                    <div class="item bg-info h-100 text-white
+											font-weight-bold">
+                        <i class="elsa-icon icon-mic"></i>
+                        <div class="text">
+                            90%
+                            <br/> Phát âm
+                            <br/> rõ hơn
+                        </div>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div class="item bg-warning h-100 text-white
+													font-weight-bold">
+                        <i class="elsa-icon icon-chat"></i>
+                        <div class="text">
+                            68%
+                            <br/> Nói chuyện
+                            <br/> dễ hiểu hơn
+                        </div>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div class="item bg-danger h-100 text-white
+															font-weight-bold">
+                        <i class="elsa-icon icon-love"></i>
+                        <div class="text">
+                            100%
+                            <br/> Tự tin hơn
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </section>
 {% if show_teacher%}
 <section class="elsa-section section-guide">
-		<div class="container">
-				<div class="row">
+    <div class="container">
+        <div class="row">
 
-						<div class="col-12 col-md-7 col-lg-6 d-flex align-items-center order-1 order-md-1">
-								<div class="info w-100">
-										<h2 class="elsa-title-2 title font-weight-bold wow fadeInUp">
-												Ưu đãi lên đến <span class="text-danger">20%</span> hấp dẫn cho giáo viên khi đăng ký số lượng lớn.
-										</h2>
-										<div class="description text-secondary wow fadeInUp" data-wow-delay="0.25s">
-												<p>Giáo viên có thể quản lý học viên học với ELSA bằng Teacher Dashboard Liên hệ
-																										<a href="mailto:teacher@elsanow.io" target="_top" class="font-weight-semibold text-danger">teacher@elsanow.io</a>
-																								</p>
-										</div>
-										<a target="_top" href="mailto:teacher@elsanow.io"
-											 class="btn btn-cta btn-info btn-lg font-weight-bold text-uppercase wow fadeInUp"
-											 data-wow-delay="0.5s">Liên hệ ngay</a>
-								</div>
-						</div>
-										<div class="col-12 col-md-5 col-lg-6 d-flex align-items-center text-center order-2 order-md-2">
-								<div class="thumbnail w-100 wow fadeInLeft">
-										<img src="{% static "assets/v2/images/teacher.svg" %}" alt="Ưu đãi lên đến 20% hấp dẫn cho giáo viên khi đăng ký số lượng lớn." class="img-fluid">
-								</div>
-						</div>
-				</div>
-		</div>
+            <div class="col-12 col-md-7 col-lg-6 d-flex
+														align-items-center order-1 order-md-1">
+                <div class="info w-100">
+                    <h2 class="elsa-title-2 title font-weight-bold
+																wow fadeInUp">
+																Ưu đãi lên đến <span class="text-danger">20%</span>
+																hấp dẫn cho giáo viên khi đăng ký số lượng
+																lớn.
+															</h2>
+                    <div class="description text-secondary wow
+																fadeInUp" data-wow-delay="0.25s">
+                        <p>Giáo viên có thể quản lý học viên học với ELSA bằng Teacher Dashboard Liên hệ
+                            <a href="mailto:teacher@elsanow.io" target="_top" class="font-weight-semibold
+																		text-danger">teacher@elsanow.io</a>
+                        </p>
+                    </div>
+                    <a target="_top" href="mailto:teacher@elsanow.io" class="btn btn-cta btn-info btn-lg
+																font-weight-bold text-uppercase wow
+																fadeInUp" data-wow-delay="0.5s">Liên hệ ngay</a>
+                </div>
+            </div>
+            <div class="col-12 col-md-5 col-lg-6 d-flex
+														align-items-center text-center order-2
+														order-md-2">
+                <div class="thumbnail w-100 wow fadeInLeft">
+                    <img alt src="{% static 'assets/v2/images/teacher.svg'%}" alt="Ưu đãi lên đến 20% hấp dẫn cho giáo
+																viên khi đăng ký số lượng lớn." class="img-fluid">
+                </div>
+            </div>
+        </div>
+    </div>
 </section>
 {% endif %}
 <section class="elsa-section section-guide">
-		<div class="container">
-				<div class="row">
-						<div class="col-12 col-md-5 col-lg-6 d-flex align-items-center text-center order-2 order-md-1">
-								<div class="thumbnail w-100 wow fadeInLeft">
-										<img src="{% static "assets/v2/images/guide.svg" %}" alt="Kích Hoạt Mã Code Elsa" class="img-fluid">
-								</div>
-						</div>
-						<div class="col-12 col-md-7 col-lg-6 d-flex align-items-center order-1 order-md-2">
-								<div class="info w-100">
-										<h2 class="elsa-title-2 title font-weight-bold wow fadeInUp">
-												Kích Hoạt Mã Code Elsa
-										</h2>
-										<div class="description text-secondary wow fadeInUp" data-wow-delay="0.25s">
-												<p>Sau khi bạn hoàn tất chuyển khoản, đội ngũ ELSA sẽ email cho bạn
-														<span class="text-danger"><span class="font-weight-semibold">trong vòng 24h</span>
-								(Trừ cuối tuần/ngày lễ)</span>
-														với một
-														<span class="font-weight-semibold">“Mã kích hoạt”</span>
-														để bạn có thể dùng tiếp app ELSA.</p>
-												<p>Hãy chú ý check
-														<span class="font-weight-semibold">HỘP THƯ/SPAM</span>
-														thường xuyên nhé!</p>
-										</div>
-										<a href="javascript:;" onclick="payment.step1()" data-toggle="modal"
-											 class="btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp"
-											 data-wow-delay="0.5s">Nâng cấp ELSA PRO</a>
-								</div>
-						</div>
-				</div>
-		</div>
+    <div class="container">
+        <div class="row">
+            <div class="col-12 col-md-5 col-lg-6 d-flex
+														align-items-center text-center order-2
+														order-md-1">
+                <div class="thumbnail w-100 wow fadeInLeft">
+                    <img src="{% static 'assets/v2/images/guide.svg'%}" alt="Kích Hoạt Mã Code Elsa" class="img-fluid">
+                </div>
+            </div>
+            <div class="col-12 col-md-7 col-lg-6 d-flex
+														align-items-center order-1 order-md-2">
+                <div class="info w-100">
+                    <h2 class="elsa-title-2 title font-weight-bold
+																wow fadeInUp">
+																Kích Hoạt Mã Code Elsa
+															</h2>
+                    <div class="description text-secondary wow
+																fadeInUp" data-wow-delay="0.25s">
+                        <p>Sau khi bạn hoàn tất chuyển khoản, đội ngũ ELSA sẽ email cho bạn
+                            <span class="text-danger"><span
+																			class="font-weight-semibold">trong
+																			vòng 24h</span> (Trừ cuối tuần/ngày lễ)</span>
+                            với một
+                            <span class="font-weight-semibold">“Mã
+																		kích hoạt”</span> để bạn có thể dùng tiếp app ELSA.</p>
+                        <p>Hãy chú ý check
+                            <span class="font-weight-semibold">HỘP
+																		THƯ/SPAM</span> thường xuyên nhé!</p>
+                    </div>
+                    <a href="javascript:;" onclick="payment.step1()" data-toggle="modal" class="btn btn-cta btn-success btn-lg
+																font-weight-bold text-uppercase wow
+																fadeInUp" data-wow-delay="0.5s">Nâng cấp ELSA PRO</a>
+                </div>
+            </div>
+        </div>
+    </div>
 </section>
 
 <section class="elsa-section section-member text-center">
@@ -351,125 +293,61 @@
 </section>
 
 <section class="elsa-section section-mobile-app">
-		<div class="container">
-				<div class="row">
-						<div class="col-12 col-md-6 d-flex align-items-center">
-								<div class="info w-100">
-										<h2 class="elsa-title-2 title font-weight-bold wow fadeInUp">
-												Luyện phát âm dễ dàng,
-												<br/>
-												chính xác hơn 100% với Elsa Speak
-										</h2>
-										<div class="cta">
-												<div class="row">
-														<div class="col-12 col-sm-6">
-																<a href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa" class="btn btn-black btn-block wow fadeInUp" data-wow-delay="0.25s">
-																		<img src="{% static "assets/v2/images/play-store.svg" %}" alt="Google play" class="img-fluid">
-																</a>
-														</div>
-														<div class="col-12 col-sm-6">
-																<a href="https://itunes.apple.com/us/app/elsa-speak/id1083804886" class="btn btn-black btn-block wow fadeInUp" data-wow-delay="0.5s">
-																		<img src="{% static "assets/v2/images/app-store.svg" %}" alt="App Store" class="img-fluid">
-																</a>
-														</div>
-												</div>
-										</div>
-								</div>
-						</div>
-						<div class="col-12 col-md-6">
-								<div class="thumbnail w-100 wow fadeInRight">
-										<img src="{% static "assets/v2/images/phone.png" %}" alt="Luyện phát âm dễ dàng, chính xác hơn 100% với Elsa Speak"
-												 class="img-fluid">
-								</div>
-						</div>
-				</div>
-		</div>
+    <div class="container">
+        <div class="row">
+            <div class="col-12 col-md-6 d-flex
+														align-items-center">
+                <div class="info w-100">
+                    <h2 class="elsa-title-2 title font-weight-bold
+																wow fadeInUp">
+																Luyện phát âm dễ dàng,
+																<br/>
+																	chính xác hơn 100% với Elsa Speak
+																</h2>
+                    <div class="cta">
+                        <div class="row">
+                            <div class="col-12 col-sm-6">
+                                <a href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa" class="btn btn-black btn-block wow
+																				fadeInUp" data-wow-delay="0.25s">
+                                    <img alt src="{% static 'assets/v2/images/play-store.svg'%}" alt="Google play" class="img-fluid">
+                                </a>
+                            </div>
+                            <div class="col-12 col-sm-6">
+                                <a href="https://itunes.apple.com/us/app/elsa-speak/id1083804886" class="btn btn-black btn-block wow
+																				fadeInUp" data-wow-delay="0.5s">
+                                    <img alt src="{% static 'assets/v2/images/app-store.svg'%}" alt="App Store" class="img-fluid">
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-md-6">
+                <div class="thumbnail w-100 wow fadeInRight">
+                    <img alt src="{% static 'assets/v2/images/phone.png'%}" alt="Luyện phát âm dễ dàng, chính xác
+																	hơn 100% với Elsa Speak" class="img-fluid">
+                </div>
+            </div>
+        </div>
+    </div>
 </section>
+{% endblock %}
 
-<!-- Modal -->
+{% block script %}
+<script src="{% static 'assets/v2/scripts/vendor.js'%}?t=1539184848"></script>
 
-<input type="hidden" name="paypal_code" value="{{paypal_code}}">
-<input type="hidden" name="discount_code" value="{{discount_code}}">
-
-<footer class="elsa-footer">
-		<div class="footer-info">
-				<div class="container">
-						<div class="row">
-								<div class="col-12 col-lg-2 col-xl-4 footer-block footer-logo-block">
-										<img src="{% static "assets/v2/images/logo.png" %}" alt="Elsa Speak AI" class="elsa-footer-logo">
-								</div>
-								<div class="col-12 col-sm-6 col-md-6 col-lg-4 footer-block">
-										<div class="title text-uppercase font-weight-semibold">
-												Elsa Speak
-										</div>
-										<div class="content">
-												<p>121 Day Street, San Francisco, CA 94131</p>
-																								<p class="mt-2">Working Hours (GMT+7): 09:00 AM - 18:00 PM (Monday - Friday)</p>
-										</div>
-								</div>
-								<div class="col-12 col-sm-6 col-md-6 col-lg-4 footer-block">
-										<div class="title text-uppercase font-weight-semibold">
-												Hỗ trợ
-										</div>
-										<div class="content">
-												<p class="has-icon">
-														<i class="elsa-icon icon-email"></i>
-														<span class="font-weight-semibold">Email:</span>
-														<a href="mailto:support@elsanow.io" class="text-body">support@elsanow.io</a>
-												</p>
-												<p class="has-icon">
-														<i class="elsa-icon icon-phone"></i>
-														<span class="font-weight-semibold">Hotline:</span>
-																										<a href="tel:+84904065063" class="text-body">0904 065 063</a>
-
-												</p>
-										</div>
-								</div>
-
-						</div>
-				</div>
-		</div>
-		<div class="footer-copyright d-flex">
-				<p class="copyright">
-						Elsa Speak 2018 All rights reserved
-				</p>
-				<ul class="footer-social list-unstyled d-flex mb-0">
-						<li>
-								<a href="https://www.facebook.com/elsaspeak" target="_blank" rel="noopener">
-										<i class="elsa-icon icon-facebook"></i>
-								</a>
-						</li>
-						<li>
-								<a href="https://twitter.com/elsa_speak" target="_blank" rel="noopener">
-										<i class="elsa-icon icon-twitter"></i>
-								</a>
-						</li>
-						<li>
-								<a href="https://www.instagram.com/elsa_speak" target="_blank" rel="noopener">
-										<i class="elsa-icon icon-instagram"></i>
-								</a>
-						</li>
-				</ul>
-		</div>
-</footer>
-
-<script src="{% static "assets/v2/scripts/vendor.js" %}?t=1539184848"></script>
-
-<script src="{% static "assets/v2/scripts/main.js" %}?t=1539184848"></script>
-<script src="{% static "assets/v2/scripts/ejs.min.js" %}?t=1539184848"></script>
-<script src="{% static "assets/v2/scripts/popup.js" %}?t=1539184848"></script>
-<script src="{% static "assets/v2/scripts/payment.js" %}?t=1541065950"></script>
+<script src="{% static 'assets/v2/scripts/main.js'%}?t=1539184848"></script>
+<script src="{% static 'assets/v2/scripts/ejs.min.js'%}?t=1539184848"></script>
+<script src="{% static 'assets/v2/scripts/popup.js'%}?t=1539184848"></script>
+<script src="{% static 'assets/v2/scripts/payment.js'%}?t=1541065949"></script>
 <script type="text/javascript">
-     var STATIC_LINK = '/';
-		$('.btn-cta').click(function () {
-				var buttonText = jQuery(this).text();
-				gtag('event', 'click', {
-					'event_category': 'CTA click',
-					'event_label': $.trim(buttonText),
-					'value': $.trim(buttonText)
-				});
-		});
+    $('.btn-cta').click(function() {
+        var buttonText = jQuery(this).text();
+        gtag('event', 'click', {
+            'event_category': 'CTA click',
+            'event_label': $.trim(buttonText),
+            'value': $.trim(buttonText)
+        });
+    });
 </script>
-</body>
-
-</html>
+{% endblock%}
