@@ -117,7 +117,7 @@
 
     // Preload images
     $.each(this.images, function () {
-      $('<img alt />')[0].src = this;
+      $('<img />')[0].src = this;
     });
 
     // Convenience reference to know if the container is body.
@@ -233,7 +233,7 @@
         clearInterval(self.interval);
 
         // New image
-        self.$img = $('<img alt />')
+        self.$img = $('<img />')
                       .css(styles.img)
                       .bind('load', function (e) {
                         var imgWidth = this.width || $(e.target).width()

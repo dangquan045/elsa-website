@@ -154,7 +154,7 @@ if ( typeof Object.create !== "function" ) {
 									$( "<span>" ).text( results.data[i].caption.text ).html() :
 									this.messages.defaultImageAltText;
 
-					$image = $( "<img alt>", {
+					$image = $( "<img>", {
 						alt: imageCaption,
 						attr: {
 							height: imageHeight,

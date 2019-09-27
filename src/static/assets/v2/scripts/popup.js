@@ -52,8 +52,8 @@
             $('body:first').append('<div aria-hidden="true" class="elsa-modal modal fade" id="' + id + '">\
                 <div class="modal-dialog modal-dialog-centered ' + type + '">\
                     <div class="effect">\
-                        <img alt src="/assets/xmas/assets/images/noel/pine.png" alt="" class="pine">\
-                        <img alt src="/assets/xmas/assets/images/noel/gift-popup.png" class="gift" alt="">\
+                        <img src="/assets/xmas/assets/images/noel/pine.png" alt="" class="pine">\
+                        <img src="/assets/xmas/assets/images/noel/gift-popup.png" class="gift" alt="">\
                     </div>\
                     <div class="modal-content">\
                         <div class="modal-body">\
