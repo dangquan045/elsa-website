@@ -185,6 +185,7 @@ AUTH_PASSWORD_VALIDATORS = [
 	},
 ]
 
+
 # slack logs
 LOGGING = {
 	'version': 1,
