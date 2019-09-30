@@ -1,696 +1,310 @@
+{% extends "pages/base.html" %}
 {% load static %}
 {% load i18n %}
-<!DOCTYPE html>
-<html lang="vi">
 
-<head>
-		<meta charset="utf-8">
-		<meta http-equiv="X-UA-Compatible" content="IE=edge">
-		<meta name="description"
-					content="ELSA is the world's best way to improve your English speaking skills. Pronounce English like an American through real-world conversations on ELSA.">
-		<meta name="keywords"
-					content="Learn English, improve pronunciation, ELSA speak, mobile, speak English, pronunciation, accent reduction, Elsa">
-		<meta name="author" content="ELSA Corporation">
-		<meta property="og:image" content="assets/img/backgrounds/facebook_banner-01.png">
-		<meta name="google-site-verification" content="j2PnwBs_EA6cE0-wHWFHQv172AGGFNgE-gA4Z60812U"/>
-		<meta name="google-site-verification" content="CV5TWcJpnpC1jod1KPy0Zcoh-Ew18Btf_vkw7GJrFjM"/>
-		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+{% block title %} ELSA - Products {% endblock %}
+{% block content %}
+	<section class="elsa-section elsa-hero-banner elsa-section--decor text-center d-flex align-items-center">
+			<div class="container ">
+				{% block nav_title %}
+					{% include 'pages/shared/nav_title.html' %}
+				{% endblock %}
+			</div>
+	</section>
 
-		<title>ELSA - Products</title>
-		<!-- Google Tag Manager -->
-		<script>(function (w, d, s, l, i) {
-				w[l] = w[l] || [];
-				w[l].push({
-						'gtm.start':
-								new Date().getTime(), event: 'gtm.js'
-				});
-				var f = d.getElementsByTagName(s)[0],
-						j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
-				j.async = true;
-				j.src =
-						'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
-				f.parentNode.insertBefore(j, f);
-		})(window, document, 'script', 'dataLayer', 'GTM-5F2V9JL');</script>
-		<!-- End Google Tag Manager -->
-		<!-- build:css ./assets/styles/style.css -->
+	<section class="elsa-section">
+			<div class="container">
+					<div class="row">
+							<div class="col-12 col-lg-4 mb-3 mb-sm-4 mb-lg-0">
+									<div class="media align-items-center mb-3 mb-md-4 wow fadeInDown">
+											<div class="feature__icon bg-info d-inline-flex align-items-center justify-content-center rounded-circle mr-4">
+													<i class="elsa-icon icon-voice"></i>
+											</div>
+											<div class="media-body">
+													<h3 class="feature__title h4 m-0">
 
-		<!-- bower:css -->
-		<!-- endbower -->
+															90% {% trans "pronounced <br/> more clearly" %}
 
-		<link href="{% static "assets/v2/assets/styles/bootstrap.css" %}" rel="stylesheet">
-		<link href="{% static "assets/v2/assets/styles/style.css" %}" rel="stylesheet">
-		<link href="{% static "assets/v2/assets/styles/custom.css" %}" rel="stylesheet">
-		 <link href="https://fonts.googleapis.com/css?family=Nunito:300,400,600,700&amp;subset=vietnamese" rel="stylesheet">
-		<!-- endbuild -->
-		<!-- Google Analytics -->
-		  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-123524315-9"></script>
-            <script>
-             window.dataLayer = window.dataLayer || [];
-             function gtag(){dataLayer.push(arguments);}
-             gtag('js', new Date());
-             gtag('config', 'UA-123524315-9');
-            </script>
-		<!-- End Google Analytics -->
+													</h3>
+											</div>
+									</div>
+									<ul class="feature__list list-unstyled m-0 px-3">
+											<li class="media mb-3 wow fadeInUp" data-wow-delay="0.125s">
+													<i class="elsa-icon icon-check text-success mt-1 mr-4"></i>
+													<div class="media-body">
+															{% trans "Instant and precise feedbacks on every sound you make" %}
 
-		<script>
-				/**
-				 * Function that tracks a click on an outbound link in Analytics
-				 * This function takes a valid URL string as an argument, and uses that URL string
-				 * as the event label. Setting the transport method to 'beacon' lets the hit be sent
-				 * using 'navigator.sendBeacon' in browser that support it.
-				 */
-				var trackOutboundLink = function (url) {
-						ga('send', 'event', 'outbound', 'click', url, {
-								'transport': 'beacon',
-								'hitCallback': function () {
-										document.location = url;
-								}
-						});
-				}
-		</script>
+													</div>
+											</li>
+											<li class="media mb-3 wow fadeInUp" data-wow-delay="0.25s">
+													<i class="elsa-icon icon-check text-success mt-1 mr-4"></i>
+													<div class="media-body">
+															{% trans " Free interactive pronunciation dictionary" %}
 
-		<!-- Favicon and touch icons -->
-		<link rel="shortcut icon" href="{% static "assets/ico.ico/favicon.ico" %}">
-		<link rel="apple-touch-icon" sizes="57x57" href="{% static "assets/ico.ico/apple-icon-57x57.png" %}">
-		<link rel="apple-touch-icon" sizes="60x60" href="{% static "assets/ico.ico/apple-icon-60x60.png" %}">
-		<link rel="apple-touch-icon" sizes="72x72" href="{% static "assets/ico.ico/apple-icon-72x72.png" %}">
-		<link rel="apple-touch-icon" sizes="76x76" href="{% static "assets/ico.ico/apple-icon-76x76.png" %}">
-		<link rel="apple-touch-icon" sizes="114x114" href="{% static "assets/ico.ico/apple-icon-114x114.png" %}">
-		<link rel="apple-touch-icon" sizes="120x120" href="{% static "assets/ico.ico/apple-icon-120x120.png" %}">
-		<link rel="apple-touch-icon" sizes="144x144" href="{% static "assets/ico.ico/apple-icon-144x144.png" %}">
-		<link rel="apple-touch-icon" sizes="152x152" href="{% static "assets/ico.ico/apple-icon-152x152.png" %}">
-		<link rel="apple-touch-icon" sizes="180x180" href="{% static "assets/ico.ico/apple-icon-180x180.png" %}">
-		<link rel="icon" type="image/png" sizes="192x192" href="{% static "assets/ico.ico/android-icon-192x192.png" %}">
-		<link rel="icon" type="image/png" sizes="32x32" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
-		<link rel="icon" type="image/png" sizes="96x96" href="{% static "assets/ico.ico/favicon-96x96.png" %}">
-		<link rel="icon" type="image/png" sizes="16x16" href="{% static "assets/ico.ico/favicon-16x16.png" %}">
-		<link rel="manifest" href="{% static "assets/ico.ico/manifest.json" %}">
-		<meta name="msapplication-TileColor" content="#ffffff">
-		<meta name="msapplication-TileImage" content="{% static "assets/ico.ico/ms-icon-144x144.png" %}">
-		<meta name="theme-color" content="#ffffff">
-</head>
+													</div>
+											</li>
+									</ul>
+							</div>
+							<div class="col-12 col-lg-4 mb-3 mb-sm-4 mb-lg-0">
+									<div class="media align-items-center mb-3 mb-md-4 wow fadeInDown">
+											<div class="feature__icon bg-success d-inline-flex align-items-center justify-content-center rounded-circle mr-4">
+													<i class="elsa-icon icon-chat"></i>
+											</div>
+											<div class="media-body">
+													<h3 class="feature__title h4 m-0">
 
-<body class="">
-<div class="announces">
-		{% if LANGUAGE_CODE == 'vi' %}
-				<p class="text-white h6">ELSA gọi vốn thành công Vòng A với tổng số 7 triệu USD. <a class="text-white" href="https://elsaspeak.blog/2019/02/26/elsa-goi-von-thanh-cong-7-trieu-usd-vong-a-tiep-tuc-mang-giai-phap-a-i-tien-tien-nhat-cho-viec-hoc-phat-am-den-hang-trieu-nguoi-hoc-moi-tren-toan-cau/">Xem thêm <span class="announces-icon-arrow-right"></span></a> </p>
-			{% else %}
-			<p class="text-white h6">ELSA Raises $7 Million in Series A funding.<a class="text-white" href="https://elsaspeak.blog/2019/02/26/elsa-raises-7-million-in-series-a-funding-bringing-the-worlds-most-advanced-ai-for-pronunciation-to-more-language-learners-around-the-globe/"> Learn more <span class="announces-icon-arrow-right"></span></a> </p>
-	{%endif%}
+															68% {% trans "speak <br/> more easily" %}
+													</h3>
+											</div>
+									</div>
+									<ul class="feature__list list-unstyled m-0 px-3">
+											<li class="media mb-3 wow fadeInUp" data-wow-delay="0.125s">
+													<i class="elsa-icon icon-check text-success mt-1 mr-4"></i>
+													<div class="media-body">
 
-</div>
-<nav class="elsa-navbar navbar navbar-expand-md navbar-light bg-white">
-		<div class="container-fluid">
-				{% if LANGUAGE_CODE == 'vi' %}
-					<a class="navbar-brand mr-4" href="/vi/home" hreflang="vi-vn">
-				{% elif LANGUAGE_CODE == 'ja' %}
-					<a class="navbar-brand mr-4" href="/ja/home" hreflang="ja">
-				{% else %}
-					<a class="navbar-brand mr-4" href="/home" hreflang="en">
-				{%endif%}
-						<img src="{% static "assets/v2/assets/images/logo.svg" %}" height="41" alt="">
-				</a>
-				<button class="navbar-toggler border-0" type="button" data-toggle="collapse"
-								data-target="#navbarSupportedContent"
-								aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-						<span class="navbar-toggler-icon"></span>
-				</button>
+															{% trans "1200+ fun lessons" %}
 
-				<div class="collapse navbar-collapse" id="navbarSupportedContent">
-						<ul class="navbar-nav mr-auto">
-								<li class="nav-item">
-										{% if LANGUAGE_CODE == 'vi' %}
-										<a class="nav-link" href="/vi/home" hreflang="vi-vn">{% trans 'Home' %}
-										{%elif LANGUAGE_CODE == 'ja' %}
-										<a class="nav-link" href="/ja/home" hreflang="ja">{% trans 'Home' %}
-										{%else%}
-										<a class="nav-link" href="/home" hreflang="en">{% trans 'Home' %}
-										{%endif%}
-												<span class="sr-only">(current)</span></a>
-								</li>
-								<li class="nav-item active">
-									{% if LANGUAGE_CODE == 'vi' %}
-										<a class="nav-link" href="/vi/products" href="vi-vn">{% trans 'Product' %}</a>
-									{% elif LANGUAGE_CODE == 'ja' %}
-										<a class="nav-link" href="/ja/products" href="ja">{% trans 'Product' %}</a>
-									{% else %}
-										<a class="nav-link" href="/products" href="en">{% trans 'Product' %}</a>
-									{% endif %}
+													</div>
+											</li>
+											<li class="media mb-3 wow fadeInUp" data-wow-delay="0.25s">
+													<i class="elsa-icon icon-check text-success mt-1 mr-4"></i>
+													<div class="media-body">
+															{% trans "Learn common idioms in English" %}
 
-								</li>
-								<li class="nav-item">
-									{% if LANGUAGE_CODE == 'vi' %}
-										<a class="nav-link" href="/vi/faqs" hreflang="vi-vn">{% trans 'FAQs' %}</a>
-									{% elif LANGUAGE_CODE == 'ja' %}
-										<a class="nav-link" href="/ja/faqs" hreflang="ja">{% trans 'FAQs' %}</a>
-									{% else %}
-										<a class="nav-link" href="/faqs" hreflang="en">{% trans 'FAQs' %}</a>
-									{% endif %}
+													</div>
+											</li>
+									</ul>
+							</div>
+							<div class="col-12 col-lg-4">
+									<div class="media align-items-center mb-3 mb-md-4 wow fadeInDown">
+											<div class="feature__icon bg-danger d-inline-flex align-items-center justify-content-center rounded-circle mr-4">
+													<i class="elsa-icon icon-heart"></i>
+											</div>
+											<div class="media-body">
+													<h3 class="feature__title h4 m-0">
+															100% {% trans "more <br/> confident" %}
 
-								</li>
-								<li class="nav-item dropdown">
-										<a class="nav-link" href="#" id="navbarCompanyDropdown" role="button" data-toggle="dropdown"
-											 aria-haspopup="true"
-											 aria-expanded="false">
-												{% trans 'Company' %}
-										</a>
-										<div class="dropdown-menu" aria-labelledby="navbarCompanyDropdown">
-											{% if LANGUAGE_CODE == 'vi' %}
-													<a class="dropdown-item d-flex align-items-center" href="/vi/about" hreflang="vi-vn">
-															<i class="elsa-icon icon-info mr-3"></i>
-															{% trans 'About us' %}
-													</a>
-													<a class="dropdown-item d-flex align-items-center" href="/vi/contact" hreflang="vi-vn">
-															<i class="elsa-icon icon-phone mr-3"></i>
-															{% trans 'Contact' %}
-													</a>
-													<a class="dropdown-item d-flex align-items-center" href="/vi/careers" hreflang="vi-vn">
-															<i class="elsa-icon icon-job mr-3"></i>
-															{% trans 'Careers' %}
-													</a>
-											{% elif LANGUAGE_CODE == 'ja' %}
-												<a class="dropdown-item d-flex align-items-center" href="/ja/about" hreflang="ja">
-														<i class="elsa-icon icon-info mr-3"></i>
-														{% trans 'About us' %}
-												</a>
-												<a class="dropdown-item d-flex align-items-center" href="/ja/contact" hreflang="ja">
-														<i class="elsa-icon icon-phone mr-3"></i>
-														{% trans 'Contact' %}
-												</a>
-												<a class="dropdown-item d-flex align-items-center" href="/ja/careers" hreflang="ja">
-														<i class="elsa-icon icon-job mr-3"></i>
-														{% trans 'Careers' %}
-												</a>
-											{% else %}
-												<a class="dropdown-item d-flex align-items-center" href="/about" hreflang="en">
-														<i class="elsa-icon icon-info mr-3"></i>
-														{% trans 'About us' %}
-												</a>
-												<a class="dropdown-item d-flex align-items-center" href="/contact" hreflang="en">
-														<i class="elsa-icon icon-phone mr-3"></i>
-														{% trans 'Contact' %}
-												</a>
-												<a class="dropdown-item d-flex align-items-center" href="/careers" hreflang="en">
-														<i class="elsa-icon icon-job mr-3"></i>
-														{% trans 'Careers' %}
-												</a>
-											{% endif %}
+													</h3>
+											</div>
+									</div>
+									<ul class="feature__list list-unstyled m-0 px-3">
+											<li class="media mb-3 wow fadeInUp" data-wow-delay="0.125s">
+													<i class="elsa-icon icon-check text-success mt-1 mr-4"></i>
+													<div class="media-body">
+															{% trans "See instant improvement with 10 minute practice daily" %}
 
+													</div>
+											</li>
+											<li class="media mb-3 wow fadeInUp" data-wow-delay="0.25s">
+													<i class="elsa-icon icon-check text-success mt-1 mr-4"></i>
+													<div class="media-body">
+															{% trans "Gain confidence to grab opportunities in life and career" %}
+													</div>
+											</li>
+									</ul>
+							</div>
+					</div>
 
+					<div class="elsa-countup__image text-center wow fadeInUp">
+							<img alt class="img-fluid" src="{% static 'assets/v2/assets/images/mockup.png' %}" alt="" width="769" />
+					</div>
+			</div>
+	</section>
 
-										</div>
-								</li>
-								<li class="nav-item">
-										<a class="nav-link" href="https://blog.elsaspeak.com/" target="_blank">{% trans 'Blogs' %}</a>
-								</li>
-								{% if LANGUAGE_CODE == 'vi' %}
-									<li class="nav-item"><a  class="nav-link" href="/vi/promembership" hreflang="vi-vn">{% trans "Pro Memberships" %}</a></li>
-								{% elif LANGUAGE_CODE == 'ja' %}
-									<li class="nav-item"><a  class="nav-link" href="/ja/promembership" hreflang="ja">{% trans "Pro Memberships" %}</a></li>
-								{% else %}
-									<li class="nav-item"><a  class="nav-link" href="/promembership" hreflang="en">{% trans "Pro Memberships" %}</a></li>
-								{% endif %}
-						</ul>
-						<div id="download-box" class="d-md-flex align-items-center ml-auto">
+	<section class="elsa-section elsa-section--benefits">
+			<div class="container">
+					<div class="text-center">
+							<h2 class="elsa-section__title wow fadeInUp">
+									{% trans "Learning English has never been<br/> this interesting." %}
 
-																		<form id="languageForm" action="{% url 'set_language' %}" method="post">
-																								{% csrf_token %}
-																								<input name="next" type="hidden" value="{{ redirect_to }}" />
-																								<input id="lang" name="language" type="hidden" value="en" />
-																				</form>
-																				<ul class="navbar-nav">
+							</h2>
+							<a href="/login" class="btn btn-info font-weight-bold px-5 py-3 lh-1 mt-3 mt-lg-4 mb-4 mb-lg-5 wow fadeInUp" data-wow-delay="0.125s">
 
-																								<li class="nav-item dropdown">
-																												<a class="nav-link dropdown-toggle" href="#" id="navbarLanguage" role="button"
-																														 data-toggle="dropdown"
-																														 aria-haspopup="true" aria-expanded="false">
-																																{% trans 'Languages:' %}
-																																{% get_current_language as LANGUAGE_CODE %}
-																																<span class="text-body font-weight-bold">
+									{% trans "Register now" %}
 
-																																				{% if LANGUAGE_CODE == 'vi' %}
-																																								VI
-																																				{%elif LANGUAGE_CODE == 'ja' %}
-																																								JA
-																																				{% else %}
-																																								EN
-																																				{% endif %}
-																																</span>
-																												</a>
-																												<div class="dropdown-menu" aria-labelledby="navbarLanguage">
-																																<a class="dropdown-item" href="javascript:;" onclick="changeLanguage('vi')">Tiếng việt</a>
-																																<a class="dropdown-item" href="javascript:;" onclick="changeLanguage('en')">English</a>
-																																<a class="dropdown-item" href="javascript:;" onclick="changeLanguage('ja')">日本人</a>
-																												</div>
-																								</li>
-																				</ul>
+							</a>
+					</div>
+					<div class="elsa-benefits text-center row">
+							<div class="col-12 col-lg-4 mb-3 mb-sm-4 mb-lg-0">
+									<div class="benefit__item benefit__item--pink wow fadeInUp">
+											<div class="benefit_thumbnail mb-4">
+													<img alt src="{% static 'assets/v2/assets/images/benefit-1.png' %}" alt="">
+											</div>
+											<h3 class="benefit__title h4 mb-3">
 
-								<ul class="navbar-nav elsa-navbar--app flex-row justify-content-center">
-										<li class="nav-item mr-3 mr-md-2 mr-lg-3">
-												<a class="nav-link py-2 px-md-0"
-													 href="https://itunes.apple.com/us/app/elsa-speak/id1083804886">
-														<img src="{% static "assets/v2/assets/images/app-store.svg" %}" alt="ELSA app store icon" height="44">
-												</a>
-										</li>
-										<li class="nav-item">
-												<a class="nav-link py-2 px-md-0"
-													 href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa">
-														<img src="{% static "assets/v2/assets/images/play-store.svg" %}" alt="ELSA play store icon" height="44">
-												</a>
-										</li>
-								</ul>
-						</div>
-				</div>
-		</div>
-</nav>
-
-
-<section class="elsa-section elsa-hero-banner elsa-section--decor text-center d-flex align-items-center">
-		<div class="container ">
-				<h2 class="elsa-section__title wow fadeInUp">
-						 {% trans "World's Best English<br/>Pronunciation App" %}
-				</h2>
-				<div class="elsa-section__description wow fadeInUp" data-wow-delay="0.125s">
-						{% trans "Speak English in short fun dialogues. Get instant feedback from proprietary artificial intelligence technology." %}
-				</div>
-		</div>
-</section>
-
-<section class="elsa-section">
-		<div class="container">
-				<div class="row">
-						<div class="col-12 col-lg-4 mb-3 mb-sm-4 mb-lg-0">
-								<div class="media align-items-center mb-3 mb-md-4 wow fadeInDown">
-										<div class="feature__icon bg-info d-inline-flex align-items-center justify-content-center rounded-circle mr-4">
-												<i class="elsa-icon icon-voice"></i>
-										</div>
-										<div class="media-body">
-												<h3 class="feature__title h4 m-0">
-
-														 90% {% trans "pronounced <br/> more clearly" %}
-
-												</h3>
-										</div>
-								</div>
-								<ul class="feature__list list-unstyled m-0 px-3">
-										<li class="media mb-3 wow fadeInUp" data-wow-delay="0.125s">
-												<i class="elsa-icon icon-check text-success mt-1 mr-4"></i>
-												<div class="media-body">
-														{% trans "Instant and precise feedbacks on every sound you make" %}
-
-
-												</div>
-										</li>
-										<li class="media mb-3 wow fadeInUp" data-wow-delay="0.25s">
-												<i class="elsa-icon icon-check text-success mt-1 mr-4"></i>
-												<div class="media-body">
-														{% trans " Free interactive pronunciation dictionary" %}
-
-
-												</div>
-										</li>
-								</ul>
-						</div>
-						<div class="col-12 col-lg-4 mb-3 mb-sm-4 mb-lg-0">
-								<div class="media align-items-center mb-3 mb-md-4 wow fadeInDown">
-										<div class="feature__icon bg-success d-inline-flex align-items-center justify-content-center rounded-circle mr-4">
-												<i class="elsa-icon icon-chat"></i>
-										</div>
-										<div class="media-body">
-												<h3 class="feature__title h4 m-0">
-
-														 68% {% trans "speak <br/> more easily" %}
-												</h3>
-										</div>
-								</div>
-								<ul class="feature__list list-unstyled m-0 px-3">
-										<li class="media mb-3 wow fadeInUp" data-wow-delay="0.125s">
-												<i class="elsa-icon icon-check text-success mt-1 mr-4"></i>
-												<div class="media-body">
-
-														{% trans "1200+ fun lessons" %}
-
-												</div>
-										</li>
-										<li class="media mb-3 wow fadeInUp" data-wow-delay="0.25s">
-												<i class="elsa-icon icon-check text-success mt-1 mr-4"></i>
-												<div class="media-body">
-														{% trans "Learn common idioms in English" %}
-
-												</div>
-										</li>
-								</ul>
-						</div>
-						<div class="col-12 col-lg-4">
-								<div class="media align-items-center mb-3 mb-md-4 wow fadeInDown">
-										<div class="feature__icon bg-danger d-inline-flex align-items-center justify-content-center rounded-circle mr-4">
-												<i class="elsa-icon icon-heart"></i>
-										</div>
-										<div class="media-body">
-												<h3 class="feature__title h4 m-0">
-														100% {% trans "more <br/> confident" %}
-
-												</h3>
-										</div>
-								</div>
-								<ul class="feature__list list-unstyled m-0 px-3">
-										<li class="media mb-3 wow fadeInUp" data-wow-delay="0.125s">
-												<i class="elsa-icon icon-check text-success mt-1 mr-4"></i>
-												<div class="media-body">
-														{% trans "See instant improvement with 10 minute practice daily" %}
-
-												</div>
-										</li>
-										<li class="media mb-3 wow fadeInUp" data-wow-delay="0.25s">
-												<i class="elsa-icon icon-check text-success mt-1 mr-4"></i>
-												<div class="media-body">
-														{% trans "Gain confidence to grab opportunities in life and career" %}
-												</div>
-										</li>
-								</ul>
-						</div>
-				</div>
-
-				<div class="elsa-countup__image text-center wow fadeInUp">
-						<img class="img-fluid" src="{% static "assets/v2/assets/images/mockup.png" %}" alt="" width="769"/>
-				</div>
-		</div>
-</section>
-
-<section class="elsa-section elsa-section--benefits">
-		<div class="container">
-				<div class="text-center">
-						<h2 class="elsa-section__title wow fadeInUp">
-								{% trans "Learning English has never been<br/> this interesting." %}
-
-						</h2>
-						<a href="/login" class="btn btn-info font-weight-bold px-5 py-3 lh-1 mt-3 mt-lg-4 mb-4 mb-lg-5 wow fadeInUp"
-							 data-wow-delay="0.125s">
-
-								 {% trans "Register now" %}
-
-						</a>
-				</div>
-				<div class="elsa-benefits text-center row">
-						<div class="col-12 col-lg-4 mb-3 mb-sm-4 mb-lg-0">
-								<div class="benefit__item benefit__item--pink wow fadeInUp">
-										<div class="benefit_thumbnail mb-4">
-												<img src="{% static "assets/v2/assets/images/benefit-1.png" %}" alt="">
-										</div>
-										<h3 class="benefit__title h4 mb-3">
-
-												{% trans "Your Personal Virtual<br/> Pronunciation Coach" %}
-										</h3>
-										<div class="benefit__description">
+													{% trans "Your Personal Virtual<br/> Pronunciation Coach" %}
+											</h3>
+											<div class="benefit__description">
 													{% trans "Learn to English clearly, fluently, and confidently like your own mother tongue." %}
 
-										</div>
-								</div>
-						</div>
-						<div class="col-12 col-lg-4 mb-3 mb-sm-4 mb-lg-0">
-								<div class="benefit__item benefit__item--violet wow fadeInUp">
-										<div class="benefit_thumbnail mb-4">
-												<img src="{% static "assets/v2/assets/images/benefit-2.png" %}" alt="">
-										</div>
-										<h3 class="benefit__title h4 mb-3">
+											</div>
+									</div>
+							</div>
+							<div class="col-12 col-lg-4 mb-3 mb-sm-4 mb-lg-0">
+									<div class="benefit__item benefit__item--violet wow fadeInUp">
+											<div class="benefit_thumbnail mb-4">
+													<img alt src="{% static 'assets/v2/assets/images/benefit-2.png' %}" alt="">
+											</div>
+											<h3 class="benefit__title h4 mb-3">
 
-												{% trans "Artificial Intelligence<br/>technology." %}
+													{% trans "Artificial Intelligence<br/>technology." %}
 
-										</h3>
-										<div class="benefit__description">
-												{% trans "State-of-the-art speech recognition technology, ranked among Top 5 Best Artificial Intelligence Apps." %}
+											</h3>
+											<div class="benefit__description">
+													{% trans "State-of-the-art speech recognition technology, ranked among Top 5 Best Artificial Intelligence Apps." %}
 
+											</div>
+									</div>
+							</div>
+							<div class="col-12 col-lg-4">
+									<div class="benefit__item benefit__item--blue wow fadeInUp">
+											<div class="benefit_thumbnail mb-4">
+													<img alt src="{% static 'assets/v2/assets/images/benefit-3.png' %}" alt="">
+											</div>
+											<h3 class="benefit__title h4 mb-3">
+													{% trans "Over 3,656,000 users in<br/> 101 countries" %}
 
-										</div>
-								</div>
-						</div>
-						<div class="col-12 col-lg-4">
-								<div class="benefit__item benefit__item--blue wow fadeInUp">
-										<div class="benefit_thumbnail mb-4">
-												<img src="{% static "assets/v2/assets/images/benefit-3.png" %}" alt="">
-										</div>
-										<h3 class="benefit__title h4 mb-3">
-												{% trans "Over 3,656,000 users in<br/> 101 countries" %}
+											</h3>
+											<div class="benefit__description">
+													{% trans "Enabling 1.5 billion global English learners to increase language fluency." %}
 
+											</div>
+									</div>
+							</div>
+					</div>
+			</div>
+	</section>
 
-										</h3>
-										<div class="benefit__description">
-												{% trans "Enabling 1.5 billion global English learners to increase language fluency." %}
+	<section class="elsa-section">
+			<div class="container">
+					<div class="row py-4 py-lg-5 justify-content-center">
+							<div class="col-12 col-sm-6 col-xl-5">
+									<div class="elsa-screenshot text-center wow fadeInLeft">
+											<img alt src="{% static 'assets/v2/assets/images/screen-shot-1.png' %}" width="269" alt="" class="img-fluid">
+									</div>
+							</div>
+							<div class="col-12 col-sm-6 col-xl-5 mt-3 mt-md-5">
+									<div class="feature-list__item wow fadeInRight">
+											<i class="h2 mb-2 elsa-icon icon-check-circle text-success"></i>
+											<h4 class="feature-list__title mb-3">
 
-										</div>
-								</div>
-						</div>
-				</div>
-		</div>
-</section>
+													{% trans "Neutral American English Pronunciation" %}
 
-<section class="elsa-section">
-		<div class="container">
-				<div class="row py-4 py-lg-5 justify-content-center">
-						<div class="col-12 col-sm-6 col-xl-5">
-								<div class="elsa-screenshot text-center wow fadeInLeft">
-										<img src="{% static "assets/v2/assets/images/screen-shot-1.png" %}" width="269" alt=""
-												 class="img-fluid">
-								</div>
-						</div>
-						<div class="col-12 col-sm-6 col-xl-5 mt-3 mt-md-5">
-								<div class="feature-list__item wow fadeInRight">
-										<i class="h2 mb-2 elsa-icon icon-check-circle text-success"></i>
-										<h4 class="feature-list__title mb-3">
+											</h4>
+											<div class="feature-list__description text-secondary">
+													{% trans "ELSA is the world's best pronunciation coach that helps you speak English in a neutral and global American accent, using advanced speech recognition technology." %}
+											</div>
+									</div>
+							</div>
+					</div>
+					<div class="row py-4 py-lg-5 justify-content-center">
+							<div class="col-12 col-sm-6 col-xl-5 order-sm-2">
+									<div class="elsa-screenshot text-center wow fadeInRight">
+											<img alt src="{% static 'assets/v2/assets/images/screen-shot-2.png' %}" width="269" alt="" class="img-fluid">
+									</div>
+							</div>
+							<div class="col-12 col-sm-6 col-xl-5 mt-3 mt-md-5 order-sm-1 feature-list__item--right">
+									<div class="feature-list__item wow fadeInLeft">
+											<i class="h2 mb-2 elsa-icon icon-check-circle text-success"></i>
+											<h4 class="feature-list__title mb-3">{% trans "Free Assessment Test" %}</h4>
+											<div class="feature-list__description text-secondary">
+													{% trans "The most accurate and useful test you can take to discover your English speaking proficiency level. Elsa identifies your top pronunciation challenges, like 'schwa' and 'dipthong'." %}
 
-												{% trans "Neutral American English Pronunciation" %}
+											</div>
+									</div>
+							</div>
+					</div>
+					<div class="row py-4 py-lg-5 justify-content-center">
+							<div class="col-12 col-sm-6 col-xl-5 wow fadeInLeft">
+									<div class="elsa-screenshot text-center ">
+											<img alt src="{% static 'assets/v2/assets/images/screen-shot-3.png' %}" width="300" alt="" class="img-fluid">
+									</div>
+							</div>
+							<div class="col-12 col-sm-6 col-xl-5 mt-3 mt-md-5">
+									<div class="feature-list__item wow fadeInRight">
+											<i class="h2 mb-2 elsa-icon icon-check-circle text-success"></i>
+											<h4 class="feature-list__title mb-3">{% trans "22 Most Practical Topics and 800+ Fun Lessons" %}</h4>
+											<div class="feature-list__description text-secondary">
+													{% trans "ELSA teaches you how to pronounce common idioms, expressions, daily conversation in English, and even cheesy pick up lines." %}
+											</div>
+									</div>
+							</div>
+					</div>
+			</div>
+	</section>
 
-										</h4>
-										<div class="feature-list__description text-secondary">
-												 {% trans "ELSA is the world's best pronunciation coach that helps you speak English in a neutral and global American accent, using advanced speech recognition technology." %}
-										</div>
-								</div>
-						</div>
-				</div>
-				<div class="row py-4 py-lg-5 justify-content-center">
-						<div class="col-12 col-sm-6 col-xl-5 order-sm-2">
-								<div class="elsa-screenshot text-center wow fadeInRight">
-										<img src="{% static "assets/v2/assets/images/screen-shot-2.png" %}" width="269" alt=""
-												 class="img-fluid">
-								</div>
-						</div>
-						<div class="col-12 col-sm-6 col-xl-5 mt-3 mt-md-5 order-sm-1 feature-list__item--right">
-								<div class="feature-list__item wow fadeInLeft">
-										<i class="h2 mb-2 elsa-icon icon-check-circle text-success"></i>
-										<h4 class="feature-list__title mb-3">{% trans "Free Assessment Test" %}</h4>
-										<div class="feature-list__description text-secondary">
-												{% trans "The most accurate and useful test you can take to discover your English speaking proficiency level. Elsa identifies your top pronunciation challenges, like 'schwa' and 'dipthong'." %}
+	<section class="elsa-section">
+			<div class="container">
+					<h2 class="elsa-section__title wow fadeInUp">
 
-										</div>
-								</div>
-						</div>
-				</div>
-				<div class="row py-4 py-lg-5 justify-content-center">
-						<div class="col-12 col-sm-6 col-xl-5 wow fadeInLeft">
-								<div class="elsa-screenshot text-center ">
-										<img src="{% static "assets/v2/assets/images/screen-shot-3.png" %}" width="300" alt=""
-												 class="img-fluid">
-								</div>
-						</div>
-						<div class="col-12 col-sm-6 col-xl-5 mt-3 mt-md-5">
-								<div class="feature-list__item wow fadeInRight">
-										<i class="h2 mb-2 elsa-icon icon-check-circle text-success"></i>
-										<h4 class="feature-list__title mb-3">{% trans "22 Most Practical Topics and 800+ Fun Lessons" %}</h4>
-										<div class="feature-list__description text-secondary">
-												{% trans "ELSA teaches you how to pronounce common idioms, expressions, daily conversation in English, and even cheesy pick up lines." %}
-										</div>
-								</div>
-						</div>
-				</div>
-		</div>
-</section>
+							{% trans "What our users are saying" %}
+					</h2>
+					<div class="elsa-testimonial wow fadeInUp" data-wow-delay="0.25s" id="js-testimonial">
+							<div class="swiper-container">
+									<!-- Additional required wrapper -->
+									<div class="swiper-wrapper">
+											<!-- Slides -->
 
-<section class="elsa-section">
-		<div class="container">
-				<h2 class="elsa-section__title wow fadeInUp">
+											<div class="swiper-slide text-center py-4 px-3">
+													<div class="testimonial__item">
+															<div class="elsa-avatar testimonial__thumbnail rounded-circle mx-auto mb-4">
+																	<img alt src="{% static 'assets/img/testimonials/vinh.JPG' %}" alt="">
+															</div>
+															<div class="h4 font-weight-normal lh-1 mb-3">{% trans "Amazing technology" %}</div>
+															<div class="testtimonial__description text-secondary mb-3">
+																	{% trans "Amazing technology recognizes your voice and compares that with the correct way to pronounce anything. This promises to revolutionize the way languages are taught." %}
 
-						{% trans "What our users are saying" %}
-				</h2>
-				<div class="elsa-testimonial wow fadeInUp" data-wow-delay="0.25s" id="js-testimonial">
-						<div class="swiper-container">
-								<!-- Additional required wrapper -->
-								<div class="swiper-wrapper">
-										<!-- Slides -->
+															</div>
+													</div>
+													<div class="h6 mt-3 mb-1">{% trans "Vinh Pham" %}</div>
+													<div class="text-secondary"><span class="text-info">{% trans "Google Play Store" %}</span></div>
+											</div>
 
-										<div class="swiper-slide text-center py-4 px-3">
-												<div class="testimonial__item">
-														<div class="elsa-avatar testimonial__thumbnail rounded-circle mx-auto mb-4">
-																<img src="{% static "assets/img/testimonials/vinh.JPG" %}" alt="">
-														</div>
-														<div class="h4 font-weight-normal lh-1 mb-3">{% trans "Amazing technology" %}</div>
-														<div class="testtimonial__description text-secondary mb-3">
-																{% trans "Amazing technology recognizes your voice and compares that with the correct way to pronounce anything. This promises to revolutionize the way languages are taught." %}
+											<div class="swiper-slide text-center py-4 px-3">
+													<div class="testimonial__item">
+															<div class="elsa-avatar testimonial__thumbnail rounded-circle mx-auto mb-4">
+																	<img alt src="{% static 'assets/img/testimonials/thinh.JPG' %}" alt="">
 
-														</div>
-												</div>
-												<div class="h6 mt-3 mb-1">{% trans "Vinh Pham" %}</div>
-												<div class="text-secondary"><span class="text-info">{% trans "Google Play Store" %}</span></div>
-										</div>
+															</div>
+															<div class="h4 font-weight-normal lh-1 mb-3">
 
-										<div class="swiper-slide text-center py-4 px-3">
-												<div class="testimonial__item">
-														<div class="elsa-avatar testimonial__thumbnail rounded-circle mx-auto mb-4">
-																<img src="{% static "assets/img/testimonials/thinh.jpg" %}" alt="">
+																	{% trans "Lovely, trendy and perfect partner." %}
+															</div>
+															<div class="testtimonial__description text-secondary mb-3">
 
-														</div>
-														<div class="h4 font-weight-normal lh-1 mb-3">
+																	{% trans "This is the first time I use a mobile app that could help me practice English easily and effectively. Thank you, Elsa!" %}
+															</div>
+													</div>
+													<div class="h6 mt-3 mb-1">{% trans "Bao Thinh" %}</div>
+													<div class="text-secondary"><span class="text-info">{% trans "Digital Media Specialist" %}</span></div>
+											</div>
 
-																{% trans "Lovely, trendy and perfect partner." %}
-														</div>
-														<div class="testtimonial__description text-secondary mb-3">
+											<div class="swiper-slide text-center py-4 px-3">
+													<div class="testimonial__item">
+															<div class="elsa-avatar testimonial__thumbnail rounded-circle mx-auto mb-4">
+																	<img alt src="{% static 'assets/img/testimonials/mai.JPG' %}" alt="">
+															</div>
+															<div class="h4 font-weight-normal lh-1 mb-3">{% trans "I love it!" %}</div>
+															<div class="testtimonial__description text-secondary mb-3">
+																	{% trans "Elsa is truly a great app. My speaking skill improve day by day after practicing with Elsa!" %}
+															</div>
+													</div>
+													<div class="h6 mt-3 mb-1">{% trans "Mai Nguyen" %}</div>
+													<div class="text-secondary"><span class="text-info">{% trans "Brand Manager, P&G" %}</span></div>
+											</div>
 
-																{% trans "This is the first time I use a mobile app that could help me practice English easily and effectively. Thank you, Elsa!" %}
-														</div>
-												</div>
-												<div class="h6 mt-3 mb-1">{% trans "Bao Thinh" %}</div>
-												<div class="text-secondary"><span class="text-info">{% trans "Digital Media Specialist" %}</span></div>
-										</div>
+									</div>
 
-										<div class="swiper-slide text-center py-4 px-3">
-												<div class="testimonial__item">
-														<div class="elsa-avatar testimonial__thumbnail rounded-circle mx-auto mb-4">
-																<img src="{% static "assets/img/testimonials/mai.jpg" %}" alt="">
-														</div>
-														<div class="h4 font-weight-normal lh-1 mb-3">{% trans "I love it!" %}</div>
-														<div class="testtimonial__description text-secondary mb-3">
-																{% trans "Elsa is truly a great app. My speaking skill improve day by day after practicing with Elsa!" %}
-														</div>
-												</div>
-												<div class="h6 mt-3 mb-1">{% trans "Mai Nguyen" %}</div>
-												<div class="text-secondary"><span class="text-info">{% trans "Brand Manager, P&G" %}</span></div>
-										</div>
-
-								</div>
-
-								<!-- If we need navigation buttons -->
-						</div>
-						<div class="swiper-pagination d-block d-md-none"></div>
-						<div class="swiper-button-prev d-none d-sm-block">
-								<i class="elsa-icon icon-arrow-left"></i>
-						</div>
-						<div class="swiper-button-next d-none d-sm-block">
-								<i class="elsa-icon icon-arrow-right"></i>
-						</div>
-				</div>
-		</div>
-</section>
-
-<footer class="elsa-footer">
-				<div class="container">
-						<div class="row py-4 py-sm-5">
-								<div class="col-12 col-md-6 col-lg-4 mb-4 elsa-footer__info">
-										<img src="{% static "assets/v2/assets/images/white-logo.svg" %}" height="34" alt="ELSA Speak"
-												 class="mb-3">
-										<div class="mb-3">
-												<p class="mb-0">Email:&nbsp;<a class="text-white" href="mailto:support@elsanow.io">support@elsanow.io</a>
-												</p>
-												<p class="mb-0">Hotline:&nbsp;<a class="text-white" href="tel:+84904065063">+84 904 065 063</a></p>
-										</div>
-										<p class="m-0">121 Day Street, San Francisco, CA 94131</p>
-										<p class="m-0 mt-2">{% trans "Working Hours (GMT+7): 09:00 AM - 18:00 PM (Monday - Friday)" %}</p>
-										<p class="m-0 mt-2">{% trans "Office in Vietnam:" %}</p>
-										<p class="m-0 mt-2">{% trans "ELSA Co.Ltd, 453/123 Le Van Sy, Ward 12, District 3, HCMC" %}</p>
-								</div>
-								<div class="col-12 col-sm-6 col-md-3 col-lg-2">
-										<ul class="elsa-footer__links list-unstyled mb-0">
-												<li>
-														<a href="/home" hreflang="en">
-														 {% trans "Home" %}
-												</a>
-												</li>
-												<li><a href="/products" href="en">{% trans "Product" %}</a></li>
-												<li><a href="/promembership" hreflang="en">{% trans "Pro Memberships" %}</a></li>
-												<li><a href="/faqs" hreflang="en">{% trans "FAQs" %}</a></li>
-												<li>
-																 {% if LANGUAGE_CODE == 'vi' %}
-																		<a href="/terms-vn">
-																		{% else %}
-																		 <a href="/terms">
-														{% endif %}
-																{% trans "Terms" %}
-														</a>
-												</li>
-																								{% if LANGUAGE_CODE == 'vi' %}
-																										<li><a href="/faqs#user-guide">Hướng dẫn sử dụng</a></li>
-																										<li><a href="/faqs#payment">Hướng dẫn thanh toán</a></li>
-																										<li><a href="/refund-guide">Chính sách chuyển đổi, hoàn huỷ</a></li>
-																								{% endif %}
-										</ul>
-								</div>
-								<div class="col-12 col-sm-6 col-md-3 col-lg-2">
-										<ul class="elsa-footer__links list-unstyled mb-0">
-												<li><a href="/about" hreflang="en">{% trans "Company" %}</a></li>
-												<li><a href="/careers" hreflang="en">{% trans "Careers" %}</a></li>
-												<li><a href="/contact" hreflang="en">{% trans "Contact us" %}</a></li>
-												<li><a href="https://blog.elsaspeak.com/" target="_blank">{% trans "Blogs" %}</a></li>
-												<li>
-														{% if LANGUAGE_CODE == 'vi' %}
-																		<a href="/privacy-vn">
-																		{% else %}
-																		 <a href="/privacy">
-														{% endif %}
-
-																{% trans "Privacy" %}</a>
-												</li>
-										</ul>
-								</div>
-								<div class="col-12 col-lg-4 mt-4 mt-md-0">
-										<div class="mb-2">{% trans "Newsletter" %}</div>
-										<div class="text-secondary">
-												{% trans "Please enter your email if want to receive updates on our progress. We won't spam you, ever." %}
-										</div>
-										<form action="#" class="elsa__newsletter mt-4">
-												<i class="elsa-icon icon-email text-warning"></i>
-												<input type="text" class="form-control" placeholder="{% trans "Your Email" %}">
-												<button class="btn btn-submit text-success">
-														<i class="elsa-icon icon-arrow-circle-right"></i>
-												</button>
-										</form>
-								</div>
-						</div>
-						<div class="elsa-footer__copyright d-flex flex-column flex-sm-row align-items-center py-3">
-								<p class="m-0">{% trans "ELSA © 2018 All rights reserved" %}</p>
-								<ul class="elsa-footer__social d-flex align-items-center list-unstyled mb-0 mt-4 mt-sm-0 mx-auto mx-sm-0 ml-sm-auto">
-									{% if LANGUAGE_CODE == 'vi' %}
-									 <li class="px-2">
-												<a target="_blank" href="http://online.gov.vn/HomePage/CustomWebsiteDisplay.aspx?DocId=50518" rel="nofollow">
-																										<img class="img-fluid" width="200px" src="{% static "assets/img/bo-cong-thuong.png" %}">
-																								</a>
-										</li>
-									{% endif %}
-																		<li class="px-2">
-												<a href="https://www.facebook.com/elsaspeak" target="_blank" class="px-1" rel="noffolow">
-														<i class="elsa-icon icon-facebook"></i>
-												</a>
-										</li>
-										<li class="px-2">
-												<a href="https://twitter.com/elsa_speak" target="_blank" class="px-1" rel="nofollow">
-														<i class="elsa-icon icon-twitter"></i>
-												</a>
-										</li>
-										<li class="px-2">
-												<a href="https://www.instagram.com/elsa_speak" target="_blank" class="px-1" rel="nofollow">
-														<i class="elsa-icon icon-instagram"></i>
-												</a>
-										</li>
-								</ul>
-						</div>
-				</div>
-		</footer>
-
-<!-- build:js ./assets/scripts/vendor.js -->
-<!-- bower:js -->
-
-<script src="{% static "assets/v2/assets/scripts/vendor.js" %}"></script>
-<script src="{% static "assets/v2/assets/scripts/main.js" %}"></script>
-<script src="{% static "assets/v2/assets/scripts/home.js" %}?v=0.0.1"></script>
-<!-- endbuild -->
-
-</body>
-
-</html>
+									<!-- If we need navigation buttons -->
+							</div>
+							<div class="swiper-pagination d-block d-md-none"></div>
+							<div class="swiper-button-prev d-none d-sm-block">
+									<i class="elsa-icon icon-arrow-left"></i>
+							</div>
+							<div class="swiper-button-next d-none d-sm-block">
+									<i class="elsa-icon icon-arrow-right"></i>
+							</div>
+					</div>
+			</div>
+	</section>
+{% endblock %}
