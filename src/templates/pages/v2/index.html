@@ -5,20 +5,15 @@
 {% block content %}
 <section class="elsa-section elsa-hero text-center d-flex align-items-center">
 	<div class="container ">
-			<h2 class="elsa-section__title wow fadeInUp">
-
-			{% trans "World's Best English<br/>Pronunciation App" %}
-	</h2>
-			<div class="elsa-section__description wow fadeInUp" data-wow-delay="0.125s">
-
-					{% trans "Speak English in short fun dialogues. Get instant feedback from proprietary artificial intelligence technology." %}
-			</div>
-			<div class="elsa-btn-voice  d-inline-flex align-items-center justify-content-center justify-content-center">
-					<a href="javascript:;" onclick="downloadApp()" class="btn btn-info font-weight-bold px-5 py-3 lh-1 wow fadeInUp" data-wow-delay="0.25s">
+		{% block nav_title %}
+			{% include 'pages/shared/nav_title.html' %}
+		{% endblock %}
+		<div class="elsa-btn-voice  d-inline-flex align-items-center justify-content-center justify-content-center">
+			<a href="javascript:;" onclick="downloadApp()" class="btn btn-info font-weight-bold px-5 py-3 lh-1 wow fadeInUp" data-wow-delay="0.25s">
 
 					{% trans "Download app" %}
 			</a>
-			</div>
+		</div>
 	</div>
 </section>
 
