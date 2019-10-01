@@ -139,25 +139,25 @@ WSGI_APPLICATION = "elsawebsite.wsgi.application"
 
 DEFAULT_SQLITE_PATH = os.path.join(BASE_DIR, "db.sqlite3")
 
-# DATABASES = {
-# 	'default': {
-# 		'ENGINE': 'django.db.backends.postgresql',
-# 		'NAME': 'website',
-# 		'USER': 'website',
-# 		'PASSWORD': '47NKy5Xe7wXrhqpH',
-# 		'HOST': 'website-db.k8s.elsanow.co',
-# 		'PORT': '5432',
-# 	}
-# }
+DATABASES = {
+	'default': {
+		'ENGINE': 'django.db.backends.postgresql',
+		'NAME': 'website',
+		'USER': 'website',
+		'PASSWORD': '47NKy5Xe7wXrhqpH',
+		'HOST': 'website-db.k8s.elsanow.co',
+		'PORT': '5432',
+	}
+}
 
 # Database
 # https://docs.djangoproject.com/en/1.9/ref/settings/#databases
-DATABASES = {
-	"default": {
-		"ENGINE": "django.db.backends.sqlite3",
-		"NAME": os.environ.get("SQLITE_PATH", DEFAULT_SQLITE_PATH)
-	}
-}
+# DATABASES = {
+# 	"default": {
+# 		"ENGINE": "django.db.backends.sqlite3",
+# 		"NAME": os.environ.get("SQLITE_PATH", DEFAULT_SQLITE_PATH)
+# 	}
+# }
 
 #geoip2 database
 GEOIP_PATH_DEFAULT = os.path.join(BASE_DIR, "GeoLite2-Country.mmdb")
@@ -187,27 +187,27 @@ AUTH_PASSWORD_VALIDATORS = [
 
 
 # slack logs
-# LOGGING = {
-# 	'version': 1,
-# 	'disable_existing_loggers': True,
-# 	'handlers':
-# 	{
-# 		'mail_admins':
-# 		{
-# 			'level': 'ERROR',
-# 			'class': 'elsawebsite.slack_logger.SlackExceptionHandler'
-# 		}
-# 	},
-# 	'loggers':
-# 	{
-# 		'django':
-# 		{
-# 			'handlers': ['mail_admins'],
-# 			'propagate': True,
-# 			# 'level': 'DEBUG',
-# 		},
-# 	}
-# }
+LOGGING = {
+	'version': 1,
+	'disable_existing_loggers': True,
+	'handlers':
+	{
+		'mail_admins':
+		{
+			'level': 'ERROR',
+			'class': 'elsawebsite.slack_logger.SlackExceptionHandler'
+		}
+	},
+	'loggers':
+	{
+		'django':
+		{
+			'handlers': ['mail_admins'],
+			'propagate': True,
+			# 'level': 'DEBUG',
+		},
+	}
+}
 
 # Internationalization
 # https://docs.djangoproject.com/en/1.9/topics/i18n/
