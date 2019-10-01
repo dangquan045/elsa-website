@@ -340,6 +340,22 @@ class Day7SpecialVN(View):
 		'facebook_ids': _facebookIds()
 		})
 
+class ERG(View):
+	def get(self, request):
+
+		paypal_code = "5CX42RTF7MW34"
+		discount_code= "ERGUS01"
+		page_template = 'promo_campaigns/custom_discount_template.html'
+		return render(request, page_template, {
+		'pixel_id': "1932551870109661",
+		'deal_name': "ERG",
+		'discount_code': discount_code,
+		'online_code': "ERG",
+		'paypal_code': paypal_code,
+		'facebook_ids': _facebookIds(),
+		'country': "US"
+		})
+
 class EmailSpecialEN(View):
 	def get(self, request):
 		country = _getIP(request)
@@ -1421,7 +1437,7 @@ class ElsaVNAT(View):
 													 "source": source,
 													 "campaign": campaign,
 													 "lead_source": "AT",
-												 	"discount_code": "TELVI"
+													 "discount_code": "TELVI"
 													 })
 
 class ElsaVNChinMedia(View):
@@ -1953,9 +1969,9 @@ class BogoSpecial(View):
 			#extract transaction fields
 			#extract transaction fields
 			amt = float(transaction_fields['mc_gross'])
-			if (amt == 79.99 or amt == 59.99 or amt == 64):
+			if (amt == 79.99 or amt == 64):
 				membership = 'lifetime_membership'
-			elif (amt == 23.99  or amt == 26.99 or amt == 29.99 or amt == 43.00 or amt == 52.99):
+			elif (amt == 23.99  or amt == 26.99 or amt == 29.99 or amt == 43.00 or amt == 52.99 or amt == 55.99 or amt == 59.99):
 				membership = 'one_year_credit'
 			elif (amt == 17.52):
 				membership = 'six_months_credit'
@@ -2042,7 +2058,7 @@ class PayPal(View):
 				return math.floor((1 - (amt / 54))*100)
 			elif(amt == 52.99):
 				return math.floor((1 - (amt / 65))*100)
-			elif(amt == 59.99):
+			elif(amt == 59.99 or amt == 55.99):
 				return math.floor((1 - (amt / 75))*100)
 			elif(amt == 29.99):
 				return 28
@@ -2398,7 +2414,7 @@ class PayPal(View):
 			amt = float(transaction_fields['mc_gross'])
 			if (amt == 79.99 or amt == 98.99 or amt == 64 or amt == 90.26 or amt == 122.00 or amt == 72.00 or amt == 75.99 or amt == 85.81 or amt == 99.99):
 				membership = 'lifetime_membership'
-			elif (amt == 23.99  or amt == 26.99 or amt == 29.99 or amt == 43.00 or amt == 52.99 or amt == 34.35 or amt == 59.99 or amt == 38.56):
+			elif (amt == 23.99  or amt == 26.99 or amt == 29.99 or amt == 43.00 or amt == 52.99 or amt == 34.35 or amt == 59.99 or amt == 38.56 or amt == 55.99):
 				membership = 'one_year_credit'
 			elif (amt == 17.52 or amt == 16.19 or amt == 17.99 or amt == 21.34 or amt == 18.99 or amt == 16.99):
 				membership = 'six_months_credit'

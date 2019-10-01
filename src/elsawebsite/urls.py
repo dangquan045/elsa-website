@@ -54,7 +54,7 @@ urlpatterns = [
 	url(r"^redeem$", views.RedeemVoucherView.as_view(), name="redeem"),
 	url(r"^signup$", views.SignUp.as_view(), name="signUp"),
 	url(r"^sitemap.xml$", views.sitemap, name = "sitemap"),
-	
+
 	#site map lang
 	url(r"^sitemap-vi.xml$", views.sitemap_vi, name = "sitemap-vi"),
 	url(r"^sitemap-en.xml$", views.sitemap_en, name = "sitemap-en"),
@@ -215,6 +215,7 @@ urlpatterns = [
 	url(r"^day7special$", views.Day7SpecialEN.as_view(), name="day7special-en"),
 	# url(r"^elsasupersale$", views.SuperSale.as_view(), name="elsasupersale"),
 	url(r"^emailspecial$", views.EmailSpecialEN.as_view(), name="emailspecial-en"),
+	url(r"^erg$", views.ERG.as_view(), name="erg"),
 	url(r"^holidayspecial$", views.HolidaySpecial.as_view(), name="holidayspecial"),
 	url(r"^fbspecial$", views.FacebookEN.as_view(), name="fbspecial-en"),
 	url(r"^press$", views.PressVN.as_view(), name="press"),
@@ -322,4 +323,3 @@ urlpatterns += [
 	url(r"^reset/<uidb64>/<token>/$", auth_views.PasswordResetConfirmView.as_view(), name="password_reset_confirm"),
 	url(r"^reset/done/$", auth_views.PasswordResetCompleteView.as_view(), name="password_reset_complete"),
 ]
-
