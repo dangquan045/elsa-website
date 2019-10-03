@@ -86,6 +86,7 @@ INSTALLED_APPS = [
 	"django.contrib.messages",
 	"django.contrib.staticfiles",
 	"django.contrib.gis.geoip2",
+	# "elsawebsite",
 	"zohoelsa.apps.ZohoelsaConfig",
 	"dhl.apps.DhlConfig",
 	"api.apps.ApiConfig",
@@ -204,7 +205,7 @@ LOGGING = {
 		{
 			'handlers': ['mail_admins'],
 			'propagate': True,
-			# 'level': 'DEBUG',
+			'level': 'DEBUG',
 		},
 	}
 }

@@ -1,4 +1,5 @@
 {% load static %}
+{% load ui_filters %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -142,7 +143,7 @@
 														<div class="name text-dark font-weight-semibold">
 																ELSA PRO pack for lifetime
 														</div>
-														{%if device == 'iPhone' and country == 'US' %}
+														{%if country != 'IN'%}
 														<div class="sale-price text-success font-weight-bold">
 																$98.99
 														</div>
@@ -151,10 +152,10 @@
 														</div>
 														{%else %}
 														<div class="sale-price text-success font-weight-bold">
-																$79.99
+																{{"$79.99"| convert_discount_price:country}}
 														</div>
 														<div class="original-price text-line-through text-secondary">
-																$399.99
+																{{"$399.99" | convert_original_price:country}}
 														</div>
 														{%endif%}
 														<div class="cta">
@@ -192,7 +193,7 @@
 														<div class="name text-dark font-weight-semibold">
 																ELSA PRO pack for 1-year
 														</div>
-														{%if device == 'iPhone' and country == 'US' %}
+														{%if country != 'IN'%}
 															<div class="sale-price text-info font-weight-bold">
 																	$59.99
 															</div>
@@ -201,10 +202,10 @@
 															</div>
 														{%else%}
 															<div class="sale-price text-info font-weight-bold">
-																	$23.99
+																	{{"$23.99"| convert_discount_price:country}}
 															</div>
 															<div class="original-price text-line-through text-secondary">
-																	$29.99
+																	{{"$29.99"| convert_original_price:country}}
 															</div>
 														{%endif%}
 														<div class="cta">
@@ -413,14 +414,16 @@
 								</div>
 								<h4 class="subtitle font-weight-semibold mb-2">ELSA PRO pack for lifetime</h4>
 								<div class="price clearfix">
-									{%if device == 'iPhone' and country == 'US' %}
+									{%if country != 'IN'%}
 									<span class="sale-price text-success font-weight-bold float-left mr-2">$98.99</span>
 									<span class="original-price text-secondary text-line-through float-left">
 										$494.99</span>
 									{%else%}
-									<span class="sale-price text-success font-weight-bold float-left mr-2">$79.99</span>
+									<span class="sale-price text-success font-weight-bold float-left mr-2">
+										{{"$79.99"| convert_discount_price:country}}
+									</span>
 									<span class="original-price text-secondary text-line-through float-left">
-										$399.99</span>
+										{{"$399.99" | convert_original_price:country}}</span>
 										{%endif%}
 								</div>
 								<div class="text font-weight-semibold mt-1">
@@ -436,14 +439,17 @@
 								</div>
 								<h4 class="subtitle font-weight-semibold mb-2">ELSA PRO pack for 1-year</h4>
 								<div class="price clearfix">
-									{%if country == 'US' and device == 'iPhone' %}
+									{%if country != 'IN'%}
 									<span class="sale-price text-info font-weight-bold float-left mr-2">$59.99</span>
 									<span class="original-price text-secondary text-line-through float-left">
 										$74.99</span>
 									{%else%}
-									<span class="sale-price text-info font-weight-bold float-left mr-2">$23.99</span>
+									<span class="sale-price text-info font-weight-bold float-left mr-2">
+										{{"$23.99"| convert_discount_price:country}}
+									</span>
 									<span class="original-price text-secondary text-line-through float-left">
-										$29.99</span>
+										{{"$29.99"| convert_original_price:country}}
+									</span>
 									{%endif%}
 								</div>
 								<div class="text font-weight-semibold mt-1">

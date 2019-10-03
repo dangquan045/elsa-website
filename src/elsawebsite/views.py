@@ -51,7 +51,7 @@ def _getIP(request):
 			logger.debug("get remote_addr failed: ", e)
 			return('US')
 	if ip == '127.0.0.1':
-		return('VN')
+		return('IN')
 	else:
 		try:
 			response = reader.country(ip)
@@ -176,7 +176,9 @@ class AppSpecialEN(View):
 				# else:
 				# 	return redirect('appspecialnph'
 				paypal_code = "VSM8WTHTL2UV2"
-
+		elif(country == 'IN'):
+			page_template = 'promo_campaigns/new_holiday_template.html'
+			paypal_code = "MSHWPYTWTD57C"
 		else:
 			if(country=='US'):
 				if device == "iPhone":
@@ -222,6 +224,9 @@ class Promembership(View):
 		elif(request.LANGUAGE_CODE=='ja'):
 			page_template = 'promo_campaigns/special_jp_template.html'
 			paypal_code = "8RMNU457L6Q8G"
+		elif(country == 'IN'):
+			page_template = 'promo_campaigns/new_holiday_template.html'
+			paypal_code = "285VUTEEEC7HY"
 		else:
 			if(country=='US'):
 				paypal_code = "THVGEBS48992E"
@@ -312,6 +317,9 @@ class Day7SpecialEN(View):
 		elif(country == 'JP') or request.LANGUAGE_CODE == 'ja':
 			page_template = 'promo_campaigns/special_jp_template.html'
 			paypal_code = "V69SW9JZ92ZBC"
+		elif(country == 'IN'):
+			page_template = 'promo_campaigns/new_holiday_template.html'
+			paypal_code = "2NW9RUD95XQVC"
 		else:
 			if(country == 'US'):
 				paypal_code = "TXGEVJJ66WJVQ"
@@ -369,6 +377,9 @@ class EmailSpecialEN(View):
 			page_template = 'promo_campaigns/special_jp_template.html'
 			paypal_code = "U3HPCSTJGDDPS"
 			discount_code= "EMAILSPECIALJP"
+		elif(country == 'IN'):
+			page_template = 'promo_campaigns/new_holiday_template.html'
+			paypal_code = "RL83BSD4VJQZU"
 		else:
 			if(country=='US'):
 				paypal_code = '4E5486RLH4Y9U'
@@ -417,8 +428,6 @@ class FBInboxEN(View):
 		country = _getIP(request)
 		if(country == 'VN'):
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
-		elif(country == 'JP'):
-			page_template = 'promo_campaigns/new_holiday_template.html'
 		else:
 			page_template = 'promo_campaigns/new_holiday_template.html'
 		logging.info("User visit landing page FB Inbox from country {}, Paypal code: {}".format(country, paypal_code))
@@ -482,6 +491,10 @@ class HolidaySpecial(View):
 			page_template = 'promo_campaigns/special_jp_template.html'
 			paypal_code = "KHGY4WWGH84LW"
 			discount_code = "HolidaySpecialJP"
+		elif(country == 'IN'):
+			page_template = 'promo_campaigns/new_holiday_template.html'
+			paypal_code = "RL83BSD4VJQZU"
+			discount_code = "HolidaySpecialIN"
 		else:
 			if(country=='US'):
 				paypal_code = 'CGEZT46TV7V26'
@@ -593,6 +606,9 @@ class WelcomeSpecialEN(View):
 		elif(country == 'JP') or request.LANGUAGE_CODE == 'ja':
 			page_template = 'promo_campaigns/special_jp_template.html'
 			paypal_code = "V5P6ARL85JTXC"
+		elif(country == 'IN'):
+			page_template = 'promo_campaigns/new_holiday_template.html'
+			paypal_code = "SPMCT5SJFDGKN"
 		else:
 			page_template = 'promo_campaigns/new_holiday_template.html'
 			paypal_code = "87BYPUDQQW4H2"
@@ -603,6 +619,7 @@ class WelcomeSpecialEN(View):
 			'discount_code': "WelcomeSpecial",
 			'paypal_code': paypal_code,
 			'online_code': online_code,
+			'country': country,
 			'facebook_ids': _facebookIds()
 		})
 
