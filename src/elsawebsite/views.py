@@ -380,6 +380,7 @@ class EmailSpecialEN(View):
 		elif(country == 'IN'):
 			page_template = 'promo_campaigns/new_holiday_template.html'
 			paypal_code = "RL83BSD4VJQZU"
+			discount_code= "EMAILSPECIALIN"
 		else:
 			if(country=='US'):
 				paypal_code = '4E5486RLH4Y9U'
