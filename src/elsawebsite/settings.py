@@ -186,13 +186,24 @@ AUTH_PASSWORD_VALIDATORS = [
 	},
 ]
 
+# LOGDNA
+LOGDNA_ENABLED = True
+LOGDNA_INGESTION_KEY = '1a1a5dc71b30082a25f9ed4dc3a565d5'
 
-# slack logs
 LOGGING = {
 	'version': 1,
 	'disable_existing_loggers': True,
 	'handlers':
 	{
+		'logdna': {
+			'level': logging.DEBUG,
+			'class': 'logging.handlers.LogDNAHandler',
+			'key': LOGDNA_INGESTION_KEY,
+			'options': {
+				'app': 'elsa-website',
+				'index_meta': True
+			}
+		},
 		'mail_admins':
 		{
 			'level': 'ERROR',
@@ -203,12 +214,22 @@ LOGGING = {
 	{
 		'django':
 		{
-			'handlers': ['mail_admins'],
+			'handlers': ['mail_admins', 'logdna'],
 			'propagate': True,
 			'level': 'DEBUG',
 		},
+		'':
+		{
+			'handlers': ['logdna'],
+			'level': logging.DEBUG
+		}
 	}
 }
+
+if not LOGDNA_ENABLED:
+	LOGGING['handlers'].pop('logdna')
+	LOGGING['loggers'].pop('')
+
 
 # Internationalization
 # https://docs.djangoproject.com/en/1.9/topics/i18n/
