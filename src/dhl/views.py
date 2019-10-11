@@ -19,7 +19,10 @@ def refresh_token():
         "password": settings.DHL_API_PW,
         "returnFormat": "JSON"
     }
-    response = requests.get(settings.DHL_URL + settings.AUTHENTICATION_ENDPOINT, params=PARAMS)
+    try:
+        response = requests.get(settings.DHL_URL + settings.AUTHENTICATION_ENDPOINT, params=PARAMS)
+    except Exception as e:
+        logging.exception(e)
     return json.loads(response.text)["accessTokenResponse"]["token"]
 
 
@@ -32,6 +35,7 @@ def get_token():
     except:
         t = Token(access_token=refresh_token())
         t.save()
+        logging.exception(e)
     return t.access_token
 
 
@@ -98,7 +102,10 @@ class TestDHL(View):
 class Tracking(View):
     def get_tracking_status_helper(self, res):
         shipment_status = {}
-        shipment_items = json.loads(res)["trackItemResponse"]["bd"]["shipmentItems"]
+        try:
+            shipment_items = json.loads(res)["trackItemResponse"]["bd"]["shipmentItems"]
+        except Exception as e:
+            logging.warning(e)
         for item in shipment_items:
             id = item["shipmentID"]
             status = item["events"][0]["status"]
@@ -137,10 +144,13 @@ class Tracking(View):
         tracking_request["trackItemRequest"]["hdr"]["messageDateTime"] = date_time_string
         tracking_request["trackItemRequest"]["bd"]["trackingReferenceNumber"] = shipment_ids
         headers = {"Content-Type": "application/json"}
-        response = requests.post(settings.DHL_URL + settings.TRACKING_ENDPOINT,
-                                 headers=headers,
-                                 json=tracking_request
-                                 )
+        try:
+            response = requests.post(settings.DHL_URL + settings.TRACKING_ENDPOINT,
+                                    headers=headers,
+                                    json=tracking_request
+                                    )
+        except Exception as e:                            
+            logging.exception(e)
         return self.get_tracking_status_helper(response.text)
 
     def get(self, request):
