@@ -23,12 +23,6 @@ from django.utils import timezone
 from django.conf import settings
 from zohoelsa.models import Token, Leads
 
-def get_lead_by_lead_id(lead_id, token):
-	url = "https://www.zohoapis.com/crm/v2/Leads/" + lead_id
-	headers = {"Authorization": "Zoho-oauthtoken " + token}
-	response = requests.get(url, headers=headers)
-	return response.text
-
 def refresh_token():
 	CLIENT_ID = "1000.UPDDOD1KMBF0616706JNNYMXMTDGAX"
 	CLIENT_SECRET = "8c942460d344ba841ce49c33bcd4fdeeb8f9b45037"
@@ -56,6 +50,23 @@ def get_token():
 		t.save()
 
 	return t.access_token
+
+def updateTempLeadId(record_id, headers, date):
+	try:
+		url="https://www.zohoapis.com/crm/v2/Leads/" + record_id
+		data = {
+			"data": [{
+					"TempLeadId": record_id,
+					"Description": date,
+					"GCLID": "CMPjuu-Xx78CFRSTjgodPHsA3Q",
+				}],
+		}
+		response = requests.put(url, json=data, headers=headers)
+		print('=response==', response.json())
+	except Exception as e:
+		logging.exception(e)
+
+		
 
 class TestZoho(View):
 		def get(self, request):
@@ -335,7 +346,7 @@ class NewPayment(View):
 
 		#update database
 		if(record_id != None):
-			print("record id: ", record_id)
+			print("record id4: ", record_id)
 			try:
 				lead = Leads.objects.get(CRMID=record_id)
 				lead.address = street
@@ -349,7 +360,7 @@ class NewPayment(View):
 		# except:
 		# 	OAUTH_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
 		headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
-
+		updateTempLeadId(record_id, headers, date)
 		try:
 			url="https://www.zohoapis.com/crm/v2/Leads/" + record_id
 			data = {
@@ -757,7 +768,7 @@ class PaymentInstapage(View):
 
 		#update database
 		if(record_id != None):
-			print("record id: ", record_id)
+			print("record id5: ", record_id)
 			try:
 				lead = Leads.objects.get(CRMID=record_id)
 				lead.address = street
@@ -771,6 +782,7 @@ class PaymentInstapage(View):
 		# except:
 		# 	OAUTH_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
 		headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
+		updateTempLeadId(record_id, headers, date)
 
 		try:
 			url="https://www.zohoapis.com/crm/v2/Leads/" + record_id
@@ -1013,7 +1025,7 @@ class Payment(View):
 
 		#update database
 		if(record_id != None):
-			print("record id: ", record_id)
+			print("record id6: ", record_id)
 			try:
 				lead = Leads.objects.get(CRMID=record_id)
 				lead.address = street
@@ -1022,6 +1034,7 @@ class Payment(View):
 				logging.exception(e)
 
 		headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
+		updateTempLeadId(record_id, headers, date)
 		if payment_method == 'CODPayment':
 			payment_method = 'COD'
 		try:
@@ -1180,7 +1193,7 @@ class PaymentNew(View):
 
 		#update database
 		if(record_id != None):
-			print("record id: ", record_id)
+			print("record id1: ", record_id)
 			try:
 				lead = Leads.objects.get(CRMID=record_id)
 				lead.address = street
@@ -1194,6 +1207,7 @@ class PaymentNew(View):
 		# except:
 		# 	OAUTH_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
 		headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
+		updateTempLeadId(record_id, headers, date)
 
 		try:
 			url="https://www.zohoapis.com/crm/v2/Leads/" + record_id
@@ -1519,7 +1533,7 @@ class NewPaymentEvent(View):
 
 		#update database
 		if(record_id != None):
-			print("record id: ", record_id)
+			print("record id2: ", record_id)
 			try:
 				lead = Leads.objects.get(CRMID=record_id)
 				lead.address = street
@@ -1533,9 +1547,10 @@ class NewPaymentEvent(View):
 		# except:
 		# 	OAUTH_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
 		headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
+		url = "https://www.zohoapis.com/crm/v2/Leads/" + record_id
+		updateTempLeadId(record_id, headers, date)
 
 		try:
-			url="https://www.zohoapis.com/crm/v2/Leads/" + record_id
 			data = {
 				"data": [{
 					"Street": street,
@@ -1754,7 +1769,7 @@ class PaymentNonCOD(View):
 
 		#update database
 		if(record_id != None):
-			print("record id: ", record_id)
+			print("record id3: ", record_id)
 			try:
 				lead = Leads.objects.get(CRMID=record_id)
 				lead.address = street
@@ -1768,6 +1783,7 @@ class PaymentNonCOD(View):
 		# except:
 		# 	OAUTH_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
 		headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
+		updateTempLeadId(record_id, headers, date)
 
 		try:
 			url="https://www.zohoapis.com/crm/v2/Leads/" + record_id
