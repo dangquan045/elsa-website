@@ -3175,15 +3175,7 @@ class LoginView(View):
 		request_type = request.POST.get('type')
 		server = request.POST.get('server')
 		facebook_token = request.POST.get('facebook_token')
-		# test the google recaptcha
-		CAPTCHA_URL = settings.CAPTCHA_URL
-		values = {
-			'secret': settings.GOOGLE_RECAPTCHA_SECRET_KEY,
-			'response': request.POST.get(u'g-recaptcha-response', None),
-			'remoteip': request.META.get("REMOTE_ADDR", None),
-		}
-		captcha_response = requests.post(CAPTCHA_URL, params=values)
-		result = json.loads(captcha_response.text)['success']
+
 		user_ip = ""
 		# print("x_forwarded_for", x_forwarded_for)
 		try:
@@ -3232,28 +3224,27 @@ class LoginView(View):
 
 		else:
 			body = {"email": email, "password": password}
-			response = requests.post(LOGIN_URL, headers=headers, json=body)
+			response = requests.post(LOGIN_URL, headers=headers, params=body)
 			# Make call to user server
 			if response.status_code == 200:
 				session_token = json.loads(response.text)['session']
 				print("session_token: ", session_token)
-				if result:
-					# check if voucher exists in hidden field
-					if voucher != "":
-						print("voucher is not null", voucher)
-						voucher_headers = {"x-access-token": TOKEN, "x-session-token": session_token}
-						VOUCHER_URL = BASE_VOUCHER_URL + voucher
-						# activate voucher with voucher in url
-						response = requests.post(VOUCHER_URL, headers=voucher_headers)
-						return render(request, 'pages/results.html')
-					# render redeem form after login
-					return render(request, 'pages/redeem.html', {"session_token": session_token, "server": server})
-				else:
-					return render(request, 'pages/login.html', {"error": "Only humans allowed!"})
+				# check if voucher exists in hidden field
+				if voucher != "":
+					print("voucher is not null", voucher)
+					voucher_headers = {"x-access-token": TOKEN, "x-session-token": session_token}
+					VOUCHER_URL = BASE_VOUCHER_URL + voucher
+					# activate voucher with voucher in url
+					response = requests.post(VOUCHER_URL, headers=voucher_headers)
+					return render(request, 'pages/results.html')
+				# render redeem form after login
+				return render(request, 'pages/redeem.html', {"session_token": session_token, "server": server})
+
 			else:
 				print("error", response.status_code, response.text, body)
 				error = 'Invalid email/password'
-				return render(request, 'pages/login.html', {'error': error})
+				return render(request, 'pages/login.html', {'error': 'error'})
+
 
 class RedeemVoucherView(View):
 
@@ -3343,12 +3334,12 @@ class SignUp(View):
 		else:
 			body = {"email": email, "password": password, "finish_onboard": finish_onboard, "username": username}
 		# make call to user server
-		response = requests.post(SIGNUP_URL, headers=headers, json=body)
+		response = requests.post(SIGNUP_URL, headers=headers, params=body)
 		print("sign_up resquests: ", response.text, response.status_code)
 
 		if response.status_code == 201:
 			#sign users in after they have successfully signed up
-			login_response = requests.post(settings.LOGIN_URL, headers=headers, json=body)
+			login_response = requests.post(settings.LOGIN_URL, headers=headers, params=body)
 			print("login requests body: ", body)
 			print("login requests: ", login_response.text, login_response.status_code)
 			#get session token to pass to voucher
