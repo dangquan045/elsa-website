@@ -41,7 +41,7 @@ logger = logging.getLogger(__name__)
 
 def _getIP(request):
 	x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
-	# print("x_forwarded_for", x_forwarded_for)
+	# logger.debug("x_forwarded_for", x_forwarded_for)
 	if x_forwarded_for:
 		ip = x_forwarded_for.split(',')[0]
 	else:
@@ -111,9 +111,9 @@ class AppSpecialnpl(View):
 		# device = ""
 		# try:
 		# 	user_agent = request.META.get('HTTP_USER_AGENT', '').lower()
-		# 	print("user_agent: ", user_agent.lower())
+		# 	logger.debug("user_agent: ", user_agent.lower())
 		# except:
-		# 	print("error geting user agent")
+		# 	logger.debug("error geting user agent")
 		page_template = 'promo_campaigns/special_jp_template.html'
 		paypal_code = "JF4J2KWALZE8C" #9980 Yen
 		return render(request, page_template, {
@@ -132,7 +132,7 @@ class AppSpecialnph(View):
 		try:
 			user_agent = request.META.get('HTTP_USER_AGENT', '').lower()
 		except:
-			print("error geting user agent")
+			logger.debug("error geting user agent")
 		page_template = 'promo_campaigns/special_jp_template.html'
 		paypal_code = "P7WQFG97GM7L4" #13480 Yen
 
@@ -149,7 +149,7 @@ class AppSpecialEN(View):
 	def get(self, request):
 		country = _getIP(request)
 		# ip_sum = _getIPSum(request)
-		# print("ip_sum: ", ip_sum)
+		# logger.debug("ip_sum: ", ip_sum)
 		device = ""
 		online_code = ""
 		discount_code = "APPSPECIAL"
@@ -160,7 +160,7 @@ class AppSpecialEN(View):
 			else:
 				device = "!iPhone"
 		except:
-			print("error geting user agent")
+			logger.debug("error geting user agent")
 		if (country == 'VN') or request.LANGUAGE_CODE == 'vi':
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
 			paypal_code = "VF6DFYDBH2M8Q"
@@ -873,7 +873,7 @@ class NhatNgheTinh(View):
 	def get(self ,request):
 		try:
 			facebook_adset = request.GET.get('utm_medium', '')
-		# print("facebook_adset/", type(facebook_adset), facebook_adset)
+		# logger.debug("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
 			logger.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
@@ -1478,7 +1478,7 @@ class ElsaVNSPECIAL(View):
 	def get(self, request):
 		try:
 			facebook_adset = request.GET.get('utm_medium', '')
-			# print("facebook_adset/", type(facebook_adset), facebook_adset)
+			# logger.debug("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
 			logger.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
@@ -1497,7 +1497,7 @@ class ElsaVNSPECIALPMAX(View):
 	def get(self, request):
 		try:
 			facebook_adset = request.GET.get('utm_medium')
-			# print("facebook_adset/", type(facebook_adset), facebook_adset)
+			# logger.debug("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
 			logger.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
@@ -1514,7 +1514,7 @@ class ElsaVNSPECIALCHIN(View):
 	def get(self, request):
 		try:
 			facebook_adset = request.GET.get('utm_medium')
-			# print("facebook_adset/", type(facebook_adset), facebook_adset)
+			# logger.debug("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
 			logger.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
@@ -1539,7 +1539,7 @@ class ElsaVN(View):
 	def get(self, request):
 		try:
 			facebook_adset = request.GET.get('utm_medium', '')
-			# print("facebook_adset/", type(facebook_adset), facebook_adset)
+			# logger.debug("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
 			logger.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
@@ -1559,7 +1559,7 @@ class ElsaEvent(View):
 	def get(self, request):
 		try:
 			facebook_adset = request.GET.get('utm_medium')
-			# print("facebook_adset/", type(facebook_adset), facebook_adset)
+			# logger.debug("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
 			logger.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
@@ -1578,7 +1578,7 @@ class LearnWithAI(View):
 	def get(self, request):
 		try:
 			facebook_adset = request.GET.get('utm_medium', '')
-			# print("facebook_adset/", type(facebook_adset), facebook_adset)
+			# logger.debug("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
 			logger.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
@@ -1598,7 +1598,7 @@ class SpeakWithAI(View):
 	def get(self, request):
 		try:
 			facebook_adset = request.GET.get('utm_medium', '')
-			# print("facebook_adset/", type(facebook_adset), facebook_adset)
+			# logger.debug("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
 			logger.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
@@ -1618,7 +1618,7 @@ class Adgo(View):
 	def get(self, request):
 		try:
 			facebook_adset = request.GET.get('utm_medium')
-			# print("facebook_adset/", type(facebook_adset), facebook_adset)
+			# logger.debug("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
 			logger.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
@@ -1655,7 +1655,7 @@ class ElsaVNTest(View):
 	def get(self, request):
 		try:
 			facebook_adset = request.GET.get('utm_medium')
-			# print("facebook_adset/", type(facebook_adset), facebook_adset)
+			# logger.debug("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
 			logger.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
@@ -1676,7 +1676,7 @@ class FamilyPromotion(View):
 	def get(self, request):
 		try:
 			facebook_adset = request.GET.get('utm_medium', '')
-			# print("facebook_adset/", type(facebook_adset), facebook_adset)
+			# logger.debug("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
 			logger.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
@@ -1700,7 +1700,7 @@ class ElsaVNOneYear(View):
 	def get(self, request):
 		try:
 			facebook_adset = request.GET.get('utm_medium', '')
-			# print("facebook_adset/", type(facebook_adset), facebook_adset)
+			# logger.debug("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
 			logger.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
@@ -1721,7 +1721,7 @@ class ElsaVNLifetime(View):
 	def get(self, request):
 		try:
 			facebook_adset = request.GET.get('utm_medium')
-			# print("facebook_adset/", type(facebook_adset), facebook_adset)
+			# logger.debug("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
 			logger.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
@@ -1839,9 +1839,9 @@ class BogoSpecial(View):
 		headers = {"x-access-token": TOKEN}
 		body = {"email":"voucher@elsanow.io","password":"vienvien2elsa"}
 		response = requests.post(LOGIN_URL, headers=headers, json=body, verify=False)
-		print("Body: ", body)
-		print("Headers: ", headers)
-		print("Response: ", response.status_code)
+		logger.debug("Body: ", body)
+		logger.debug("Headers: ", headers)
+		logger.debug("Response: ", response.status_code)
 		if response.status_code == 200:
 			session_token = json.loads(response.text)['session']
 			return session_token
@@ -1880,7 +1880,7 @@ class BogoSpecial(View):
 			msg.send()
 		except Exception as e:
 			logger.debug("Send Email failed: ", e)
-			print("Send Email failed: ", e)
+			logger.debug("Send Email failed: ", e)
 
 	def post_to_dynamodb(self, tx, discount_percent, voucher_list, customer_email, discount_code, membership):
 		table = self.get_dynamodb_table()
@@ -1919,7 +1919,7 @@ class BogoSpecial(View):
 		response = table.query(
 			KeyConditionExpression=Key('Transaction_ID').eq(tx)
 		)
-		print("Dynamo DB Query response", response)
+		logger.debug("Dynamo DB Query response", response)
 		for i in range (0, response['Count']):
 			voucher_list.append(response['Items'][0]['voucher'])
 
@@ -1946,7 +1946,7 @@ class BogoSpecial(View):
 			page_template = 'pages/paypal-vn.html'
 		else:
 			page_template = 'pages/paypal.html'
-		print("country code / page template used: ", country, page_template)
+		logger.debug("country code / page template used: ", country, page_template)
 
 		sandbox_url = "https://www.sandbox.paypal.com/cgi-bin/webscr"
 		url = "https://www.paypal.com/cgi-bin/webscr"
@@ -1961,8 +1961,8 @@ class BogoSpecial(View):
 			voucher_created = self.check_voucher_created(tx)
 		except:
 			voucher_created = False
-			print("Voucher Created?", voucher_created)
-			print("Current Transaction ID", tx)
+			logger.debug("Voucher Created?", voucher_created)
+			logger.debug("Current Transaction ID", tx)
 
 		# post transaction ID to paypal url to get transaction details
 		paypal_response = requests.post(url, body)
@@ -1970,19 +1970,19 @@ class BogoSpecial(View):
 		#split response line by line
 		fields = paypal_response.text.split('\n')
 
-		print("paypal_response status code", paypal_response.status_code)
+		logger.debug("paypal_response status code", paypal_response.status_code)
 		transaction_status = fields[0]
-		print("Get Transaction Status", transaction_status)
+		logger.debug("Get Transaction Status", transaction_status)
 
 		if(transaction_status == 'SUCCESS'):
 			#convert response string to dict to extract fields
 			transaction_fields = dict()
 			for field in fields[1:(len(fields)-1)]:
 				details = field.split('=')
-				print("details", details)
+				logger.debug("details", details)
 				transaction_fields[details[0]] = details[1]
-			print("transaction_fields", transaction_fields)
-			# print("transaction_fields", transaction_fields)
+			logger.debug("transaction_fields", transaction_fields)
+			# logger.debug("transaction_fields", transaction_fields)
 
 			#extract transaction fields
 			#extract transaction fields
@@ -2008,7 +2008,7 @@ class BogoSpecial(View):
 			prefix = str(discount_code)
 			voucher_json_1 = self.get_voucher_json(membership, quantity, discount_percent, prefix, amt)
 			if ( str(membership) == 'lifetime_membership' or str(membership) == 'one_year_credit'):
-				print("membership lifetime or one year", membership)
+				logger.debug("membership lifetime or one year", membership)
 				if(str(membership) == 'lifetime_membership'):
 					prefix = str(discount_code) + "3MONTH"
 					voucher_json_2 = self.get_voucher_json("three_months_credit", 1, .01, prefix, 0)
@@ -2028,7 +2028,7 @@ class BogoSpecial(View):
 					voucher_list = self.get_voucher_list(tx)
 					return render(request, page_template, {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
 			else:
-				print("membership 6month or 3 month", membership)
+				logger.debug("membership 6month or 3 month", membership)
 				if voucher_created == False:
 					session_token = self.get_session_token()
 					voucher_list = self.get_voucher(session_token, voucher_json_1)
@@ -2112,9 +2112,9 @@ class PayPal(View):
 		try:
 			response = requests.post(LOGIN_URL, headers=headers, json=body, verify=False)
 		except:
-			print("Body: ", body)
-			print("Headers: ", headers)
-			print("Response: ", response.status_code)
+			logger.debug("Body: ", body)
+			logger.debug("Headers: ", headers)
+			logger.debug("Response: ", response.status_code)
 		if response.status_code == 200:
 			session_token = json.loads(response.text)['session']
 			return session_token
@@ -2153,7 +2153,7 @@ class PayPal(View):
 			msg.send()
 		except Exception as e:
 			logger.debug("Send Email failed: ", e)
-			print("Send Email failed: ", e)
+			logger.debug("Send Email failed: ", e)
 
 	def post_to_dynamodb(self, tx, discount_percent, voucher_list, customer_email, discount_code, membership):
 		table = self.get_dynamodb_table()
@@ -2350,8 +2350,8 @@ class PayPal(View):
 		try:
 			self.post_to_rev_tracking(client, membership, voucher_list, customer_email, formatted_date, discount_code, amt, discount_percent, device)
 		except Exception as e:
-			print("Post to g sheet Error: ", e)
-			print("post_to_rev_tracking failed: ", [membership, voucher_list, customer_email, formatted_date, discount_code])
+			logger.debug("Post to g sheet Error: ", e)
+			logger.debug("post_to_rev_tracking failed: ", [membership, voucher_list, customer_email, formatted_date, discount_code])
 			logger.debug("post_to_rev_tracking failed: ", [membership, voucher_list, customer_email, formatted_date, discount_code])
 		sheet = client.open('Automated Voucher Record').sheet1
 		month = sheet.cell(2, 8, value_render_option='FORMULA').value
@@ -2372,7 +2372,7 @@ class PayPal(View):
 	def get(self, request):
 		try:
 			device = get_device(request)
-			print("device: ", device)
+			logger.debug("device: ", device)
 		except Exception as e:
 			logger.debug("get device failed")
 			device = "Unknown"
@@ -2386,7 +2386,7 @@ class PayPal(View):
 				page_template = 'pages/paypal.html'
 		except Exception as e:
 			logger.debug("get IP failed: ", e)
-			print("get IP failed: ", e)
+			logger.debug("get IP failed: ", e)
 			page_template = 'pages/paypal.html'
 
 		url = "https://www.paypal.com/cgi-bin/webscr"
@@ -2397,7 +2397,7 @@ class PayPal(View):
 			discount_code = request.GET.get('item_number')
 		except Exception as e:
 			logger.debug("get params failed: ", e)
-			print("get params failed: ", e)
+			logger.debug("get params failed: ", e)
 
 		identity_token = "nTrjlVA_ckSKqLWSpmbovM41zikLUhjzglf4m1naet9GAwauc8HNsTKCEeC"
 		# identity_token = "4VqUtHzj2Y4EsXXnfy1y2QNfq0zmIjgEU8_kSzHAL24y94CJruPYKSiwJ8q" #sandbox
@@ -2406,15 +2406,15 @@ class PayPal(View):
 		try:
 			voucher_created = self.check_voucher_created(tx)
 		except Exception as e:
-			print("Voucher created failed: ", e)
-			print("Current Transaction ID", tx)
+			logger.debug("Voucher created failed: ", e)
+			logger.debug("Current Transaction ID", tx)
 
 		# post transaction ID to paypal url to get transaction details
 		try:
 			paypal_response = requests.post(url, body)
 		except Exeption as e:
 			logger.debug("Post to paypal failed: ", e)
-			print("Post to paypal failed: ", e)
+			logger.debug("Post to paypal failed: ", e)
 
 		fields = paypal_response.text.split('\n')
 		transaction_status = fields[0]
@@ -2425,7 +2425,7 @@ class PayPal(View):
 			transaction_fields = dict()
 			for field in fields[1:(len(fields)-1)]:
 				details = field.split('=')
-				print("details", details)
+				logger.debug("details", details)
 				transaction_fields[details[0]] = details[1]
 
 			#extract transaction fields
@@ -2441,7 +2441,7 @@ class PayPal(View):
 			else:
 				membership = transaction_fields['option_selection1']
 			last_name = transaction_fields['last_name'].encode('utf-8')
-			# print("last_name: ", last_name)
+			# logger.debug("last_name: ", last_name)
 			# unquoted  = urllib.parse.unquote(last_name)
 			try:
 				first_name = urllib.parse.unquote(transaction_fields['first_name'])
@@ -2450,7 +2450,7 @@ class PayPal(View):
 				customer_email = transaction_fields['payer_email'].replace('%40', '@')
 				customer_country = transaction_fields['residence_country']
 			except Exception as e:
-				print("parsing names failed: ", e)
+				logger.debug("parsing names failed: ", e)
 				first_name = transaction_fields['first_name']
 				last_name = transaction_fields['last_name']
 				customer_email = transaction_fields['payer_email'].replace('%40', '@')
@@ -2461,7 +2461,7 @@ class PayPal(View):
 				page_template = 'pages/paypal-jp.html'
 			else:
 				page_template = 'pages/paypal.html'
-			print("residence_country: ", customer_country, page_template)
+			logger.debug("residence_country: ", customer_country, page_template)
 
 			quantity = transaction_fields['quantity']
 			discount_percent = self.get_discount_percent(str(membership), float(amt))
@@ -2531,9 +2531,9 @@ class Payoo(View):
 		try:
 			response = requests.post(LOGIN_URL, headers=headers, json=body, verify=False)
 		except:
-			print("Body: ", body)
-			print("Headers: ", headers)
-			print("Response: ", response.status_code)
+			logger.debug("Body: ", body)
+			logger.debug("Headers: ", headers)
+			logger.debug("Response: ", response.status_code)
 		if response.status_code == 200:
 			session_token = json.loads(response.text)['session']
 			return session_token
@@ -2588,7 +2588,7 @@ class Payoo(View):
 	def get(self, request):
 		try:
 			device = get_device(request)
-			print("device: ", device)
+			logger.debug("device: ", device)
 		except Exception as e:
 			logger.debug("get device failed")
 			device = "Unknown"
@@ -2602,7 +2602,7 @@ class Payoo(View):
 				page_template = 'pages/payment/new-en.html'
 		except Exception as e:
 			logger.debug("get IP failed: ", e)
-			print("get IP failed: ", e)
+			logger.debug("get IP failed: ", e)
 			page_template = 'pages/paypal.html'
 
 		try:
@@ -2614,7 +2614,7 @@ class Payoo(View):
 			totalAmount = request.GET.get('totalAmount')
 		except Exception as e:
 			logger.debug("get params failed: ", e)
-			print("get params failed: ", e)
+			logger.debug("get params failed: ", e)
 
 
 		payoo_key = settings.PAYOO_KEY
@@ -2629,8 +2629,8 @@ class Payoo(View):
 		try:
 			voucher_created = self.check_voucher_created(tx)
 		except Exception as e:
-			print("Voucher created failed: ", e)
-			print("Current Transaction ID", tx)
+			logger.debug("Voucher created failed: ", e)
+			logger.debug("Current Transaction ID", tx)
 
 		if(transaction_status == '1'):
 			vnd_amount = totalAmount
@@ -2652,7 +2652,7 @@ class Payoo(View):
 				page_template = 'pages/payment/new-jp.html'
 			else:
 				page_template = 'pages/payment/new-en.html'
-			print("residence_country: ", customer_country, page_template)
+			logger.debug("residence_country: ", customer_country, page_template)
 
 			while True:
 				try:
@@ -2709,9 +2709,9 @@ class PayooNotify(View):
 		try:
 			response = requests.post(LOGIN_URL, headers=headers, json=body, verify=False)
 		except:
-			print("Body: ", body)
-			print("Headers: ", headers)
-			print("Response: ", response.status_code)
+			logger.debug("Body: ", body)
+			logger.debug("Headers: ", headers)
+			logger.debug("Response: ", response.status_code)
 		if response.status_code == 200:
 			session_token = json.loads(response.text)['session']
 			return session_token
@@ -2843,18 +2843,18 @@ class PayooNotify(View):
 
 
 		if payoo_checksum.upper() != signature:
-			print('Wrong checksum')
-			print('-----begin debug-----')
-			print(dataHash)
-			print(signature)
-			print(payoo_checksum.upper())
-			print('-----end debug-------')
+			logger.debug('Wrong checksum')
+			logger.debug('-----begin debug-----')
+			logger.debug(dataHash)
+			logger.debug(signature)
+			logger.debug(payoo_checksum.upper())
+			logger.debug('-----end debug-------')
 			return render(request, 'pages/payoo.html', {'error_message': 'Invalid signature'})
 		try:
 			voucher_created = self.check_voucher_created(tx)
 		except Exception as e:
-			print("Voucher created failed: ", e)
-			print("Current Transaction ID", tx)
+			logger.debug("Voucher created failed: ", e)
+			logger.debug("Current Transaction ID", tx)
 
 		if(transaction_status == 'PAYMENT_RECEIVED'):
 			vnd_amount = totalAmount
@@ -2906,7 +2906,7 @@ class PayooNotify(View):
 	def get(self, request):
 		try:
 			device = get_device(request)
-			print("device: ", device)
+			logger.debug("device: ", device)
 		except Exception as e:
 			logger.debug("get device failed")
 			device = "Unknown"
@@ -2920,7 +2920,7 @@ class PayooNotify(View):
 				page_template = 'pages/paypal.html'
 		except Exception as e:
 			logger.debug("get IP failed: ", e)
-			print("get IP failed: ", e)
+			logger.debug("get IP failed: ", e)
 			page_template = 'pages/paypal.html'
 
 		try:
@@ -2932,7 +2932,7 @@ class PayooNotify(View):
 			totalAmount = request.GET.get('totalAmount')
 		except Exception as e:
 			logger.debug("get params failed: ", e)
-			print("get params failed: ", e)
+			logger.debug("get params failed: ", e)
 
 
 		payoo_key = settings.PAYOO_KEY
@@ -2947,8 +2947,8 @@ class PayooNotify(View):
 		try:
 			voucher_created = self.check_voucher_created(tx)
 		except Exception as e:
-			print("Voucher created failed: ", e)
-			print("Current Transaction ID", tx)
+			logger.debug("Voucher created failed: ", e)
+			logger.debug("Current Transaction ID", tx)
 
 		if(transaction_status == '1'):
 			vnd_amount = totalAmount
@@ -2969,7 +2969,7 @@ class PayooNotify(View):
 				page_template = 'pages/paypal-jp.html'
 			else:
 				page_template = 'pages/paypal.html'
-			print("residence_country: ", customer_country, page_template)
+			logger.debug("residence_country: ", customer_country, page_template)
 
 			quantity = 1
 			discount_percent = self.get_discount_percent(str(membership), float(totalAmount))
@@ -3013,7 +3013,7 @@ class PayooNotify(View):
 class AjaxPayment(View):
 
 	def post(self, request):
-		print("hit ajax payment")
+		logger.debug("hit ajax payment")
 		try:
 			OAUTH_TOKEN = _getToken()
 		except Exception as e:
@@ -3029,10 +3029,10 @@ class AjaxPayment(View):
 			utm_source = request.POST.get('source')
 			utm_campaign = request.POST.get('campaign')
 			discount_code = request.POST.get('discount_code')
-			print("discount_code: ", discount_code)
-			print("source: ", utm_source)
+			logger.debug("discount_code: ", discount_code)
+			logger.debug("source: ", utm_source)
 		except Exception as e:
-			print("error error", e)
+			logger.debug("error error", e)
 			logger.debug("Get Post params failed: ", e)
 		try:
 			lead = Leads(email=email, name=name, phone=phone, membership=membership, lead_source=discount_code,utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign)
@@ -3079,7 +3079,7 @@ class Dashboard(View):
 		request_type = request.POST.get('type')
 		facebook_token = request.POST.get('facebook_token')
 		server = request.POST.get('server')
-		print("server: ", server)
+		logger.debug("server: ", server)
 		# get google captcha
 		CAPTCHA_URL = settings.CAPTCHA_URL
 		values = {
@@ -3133,14 +3133,14 @@ class Dashboard(View):
 			# email = request.POST.get('email')
 			# print ('delete email', email)
 			delete_headers = {"x-access-token": TOKEN, "x-session-token": session_token}
-			print("delete_headers", delete_headers)
+			logger.debug("delete_headers", delete_headers)
 			if(email=='facebook'):
 				body = {"type": "facebook", "facebook_token": facebook_token}
 			else:
 				body = {"email": email,"password": password}
-			print("Delete Body: ", body)
+			logger.debug("Delete Body: ", body)
 			response = requests.delete(DELETE_URL, headers=delete_headers, json=body)
-			print("Response from delete: ", response.text, response.status_code)
+			logger.debug("Response from delete: ", response.text, response.status_code)
 			success_msg = "Your account was successfully deleted. If you changed your mind, please sign up again."
 			if(response.status_code == 200):
 				return render(request, 'pages/login.html', {"error": success_msg})
@@ -3177,16 +3177,16 @@ class LoginView(View):
 		facebook_token = request.POST.get('facebook_token')
 
 		user_ip = ""
-		# print("x_forwarded_for", x_forwarded_for)
+		# logger.debug("x_forwarded_for", x_forwarded_for)
 		try:
 			x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
 			if x_forwarded_for:
 				user_ip = x_forwarded_for.split(',')[0]
 			else:
 				user_ip = request.META.get('REMOTE_ADDR')
-			# print("ip: ", user_ip)
+			# logger.debug("ip: ", user_ip)
 		except Exception as e:
-			print("get forwarded ip failed: ", e)
+			logger.debug("get forwarded ip failed: ", e)
 
 		# change urls and tokens there's a server params in url
 		if server == 'staging':
@@ -3199,9 +3199,6 @@ class LoginView(View):
 			TOKEN = settings.PRODUCTION_TOKEN
 		headers = {"x-access-token": TOKEN, "X-Forwarded-For": user_ip}
 
-		#debug
-		print(LOGIN_URL, TOKEN)
-
 		# Check if it is a fb login
 		if request_type == 'fb_login':
 			body = {"facebook_token": facebook_token}
@@ -3210,7 +3207,7 @@ class LoginView(View):
 				session_token = json.loads(response.text)['session']
 				# check if voucher exists in hidden field
 				if voucher != "":
-					print("voucher is not null", voucher)
+					logger.debug("voucher is not null", voucher)
 					voucher_headers = {"x-access-token": TOKEN, "x-session-token": session_token}
 					VOUCHER_URL = BASE_VOUCHER_URL + voucher
 					# activate voucher with voucher in url
@@ -3228,10 +3225,10 @@ class LoginView(View):
 			# Make call to user server
 			if response.status_code == 200:
 				session_token = json.loads(response.text)['session']
-				print("session_token: ", session_token)
+				logger.debug("session_token: ", session_token)
 				# check if voucher exists in hidden field
 				if voucher != "":
-					print("voucher is not null", voucher)
+					logger.debug("voucher is not null", voucher)
 					voucher_headers = {"x-access-token": TOKEN, "x-session-token": session_token}
 					VOUCHER_URL = BASE_VOUCHER_URL + voucher
 					# activate voucher with voucher in url
@@ -3241,7 +3238,7 @@ class LoginView(View):
 				return render(request, 'pages/redeem.html', {"session_token": session_token, "server": server})
 
 			else:
-				print("error", response.status_code, response.text, body)
+				logger.debug("error", response.status_code, response.text, body)
 				error = 'Invalid email/password'
 				return render(request, 'pages/login.html', {'error': 'error'})
 
@@ -3253,13 +3250,13 @@ class RedeemVoucherView(View):
 
 	def post(self, request):
 
-		print("Form params: %s", request.body)
+		logger.debug("Form params: %s", request.body)
 		# Params to post to user server
 		session_token = request.POST.get('session_token')
 		server = request.POST.get('server')
 		voucher = request.POST.get('voucher')
 		user_ip = ""
-		# print("x_forwarded_for", x_forwarded_for)
+		# logger.debug("x_forwarded_for", x_forwarded_for)
 		try:
 			x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
 			if x_forwarded_for:
@@ -3267,7 +3264,7 @@ class RedeemVoucherView(View):
 			else:
 				user_ip = request.META.get('REMOTE_ADDR')
 		except Exception as e:
-			print("get forwarded ip failed: ", e)
+			logger.debug("get forwarded ip failed: ", e)
 		# Change token and url if server is staging
 		if server == 'staging':
 			TOKEN = settings.DEVELOPMENT_TOKEN
@@ -3277,10 +3274,10 @@ class RedeemVoucherView(View):
 			VOUCHER_BASE_URL = settings.VOUCHER_URL
 		headers = {"x-access-token": TOKEN, "x-session-token": session_token, "X-Forwarded-For": user_ip}
 		VOUCHER_URL = VOUCHER_BASE_URL + voucher
-		# print("***********", headers)
+		# logger.debug("***********", headers)
 		# Make call to user server
 		response = requests.post(VOUCHER_URL, headers=headers)
-		print(response.status_code, response.text)
+		logger.debug(response.status_code, response.text)
 		if response.status_code == 202:
 			return render(request, 'pages/results.html')
 		#check if user already adds voucher to account
@@ -3309,16 +3306,16 @@ class SignUp(View):
 		request_type = request.POST.get('type')
 		server = request.POST.get('server')
 		user_ip = ""
-		# print("x_forwarded_for", x_forwarded_for)
+		# logger.debug("x_forwarded_for", x_forwarded_for)
 		try:
 			x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
 			if x_forwarded_for:
 				user_ip = x_forwarded_for.split(',')[0]
 			else:
 				user_ip = request.META.get('REMOTE_ADDR')
-			# print("ip: ", user_ip)
+			# logger.debug("ip: ", user_ip)
 		except Exception as e:
-			print("get forwarded ip failed: ", e)
+			logger.debug("get forwarded ip failed: ", e)
 		# change urls and tokens there's a server params in url
 		if server == 'staging':
 			SIGNUP_URL = settings.STAGING_SIGNUP_URL
@@ -3327,21 +3324,19 @@ class SignUp(View):
 			SIGNUP_URL = settings.SIGNUP_URL
 			TOKEN = settings.PRODUCTION_TOKEN
 		headers = {"x-access-token": TOKEN, "X-Forwarded-For": user_ip}
-		print("headers: ", headers)
+		logger.debug("headers: ", headers)
 		# check if it is a fb signup
 		if request_type == "fb_signup":
 			body = {"facebook_token": facebook_token, "finish_onboard": finish_onboard}
 		else:
 			body = {"email": email, "password": password, "finish_onboard": finish_onboard, "username": username}
 		# make call to user server
-		response = requests.post(SIGNUP_URL, headers=headers, params=body)
-		print("sign_up resquests: ", response.text, response.status_code)
-
+		response = requests.post(SIGNUP_URL, headers=headers, json=body)
 		if response.status_code == 201:
 			#sign users in after they have successfully signed up
 			login_response = requests.post(settings.LOGIN_URL, headers=headers, params=body)
-			print("login requests body: ", body)
-			print("login requests: ", login_response.text, login_response.status_code)
+			logger.debug("login requests body: ", body)
+			logger.debug("login requests: ", login_response.text, login_response.status_code)
 			#get session token to pass to voucher
 			session_token = json.loads(login_response.text)['session']
 			return render(request, 'pages/redeem.html', {"welcome_message": "Welcome to Elsa!", "server": server, "session_token": session_token})
@@ -3349,7 +3344,7 @@ class SignUp(View):
 			return render(request, 'pages/login.html', {"error": "Email already exists. Please sign in."})
 
 		else:
-			return render(request, 'pages/login.html', {"error": "Email already exists. Please sign in."})
+			return render(request, 'pages/login.html', {"error": "Please try again without special characters in your password"})
 
 def resetPassword(request):
 	if request.method == 'GET':
@@ -3366,7 +3361,7 @@ def resetPassword(request):
 			TOKEN = settings.PRODUCTION_TOKEN
 		headers = {"x-access-token": TOKEN}
 		response = requests.get(PASSWORD_RESET_URL, headers=headers)
-		print(response.status_code, response.text)
+		logger.debug(response.status_code, response.text)
 		# message = json.loads(response.text)['message'] + ""
 		message = "A link was sent to " + email + " to change your password. Please check your email and the Spam folder."
 		if response.status_code == 200:
@@ -3410,7 +3405,7 @@ class TestAppSpecial(View):
 			else:
 				device = "!iPhone"
 		except:
-			print("error geting user agent")
+			logger.debug("error geting user agent")
 		if (country == 'VN') or request.LANGUAGE_CODE == 'vi':
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
 		elif(country == 'JP') or request.LANGUAGE_CODE == 'ja':
@@ -3451,7 +3446,7 @@ class Test(View):
 		# gross_revenue = rev_tracking_sheet.cell(2, 9, value_render_option='FORMULA').value
 		# row_2019 = ["lifetime_membership", "test_voucher_code_2", "vien@elsanow.io", formatted_date, month, "20%", "IELTS9", "79.99", gross_revenue]
 		# rev_tracking_sheet.insert_row(row_2019, index=2, value_input_option="USER_ENTERED")
-		# print("token: ", token)
+		# logger.debug("token: ", token)
 		return HttpResponse("Vien is awesome")
 		# country = _getIP(request)
 		# if(country == 'VN'):
@@ -3476,17 +3471,17 @@ class Test(View):
 		# #
 		# rev_tracking_sheet = client.open_by_key('1ERYM7LsO5MvswOyThNQYtVcTxUXThWXOcQU19AIblaM').get_worksheet(0)
 		# # worksheet_list = rev_tracking_sheet.worksheets()
-		# # print("sheets: ", worksheet_list)
-		# print("rev_tracking_sheet: ", rev_tracking_sheet)
+		# # logger.debug("sheets: ", worksheet_list)
+		# logger.debug("rev_tracking_sheet: ", rev_tracking_sheet)
 		# #
 		# month = rev_tracking_sheet.cell(2, 6, value_render_option='FORMULA').value
-		# print("month: ", month)
+		# logger.debug("month: ", month)
 		# # #
 		# row = ["lifetime_memerbship", "testingcode", "vien@elsanow.io", "11/05/2018", "", month, "PayPal", "80%", "", "influencer", "internal campaign", 59.99]
 		# rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
-		# # print("tracked", rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED"))
+		# # logger.debug("tracked", rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED"))
 		#
-		# # print("sheet cell 2", rev_tracking_sheet.row(1))
+		# # logger.debug("sheet cell 2", rev_tracking_sheet.row(1))
 		#
 		# return render(request, 'promo_campaigns/special_jp_template.html')
 
@@ -3506,9 +3501,9 @@ class Test(View):
 		rev_share = sheet.cell(2, 9, value_render_option='FORMULA').value
 
 		row = ["lifetime_membership", "kinyuunikkiiNWYUI7", "nodachihiro@gmail.com", "2018-08-06 16:58", month, discount, usd, note, rev_share]
-		# print("cell value", sheet.cell(2, 5, value_render_option='FORMULA').value)
-		# print("type cell value", type(sheet.cell(2, 5, value_render_option='FORMULA').value))
-		# print("sheet", sheet)
+		# logger.debug("cell value", sheet.cell(2, 5, value_render_option='FORMULA').value)
+		# logger.debug("type cell value", type(sheet.cell(2, 5, value_render_option='FORMULA').value))
+		# logger.debug("sheet", sheet)
 		sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
 
@@ -3805,9 +3800,9 @@ class MomoReturn(View):
 		try:
 			response = requests.post(LOGIN_URL, headers=headers, json=body, verify=False)
 		except:
-			print("Body: ", body)
-			print("Headers: ", headers)
-			print("Response: ", response.status_code)
+			logger.debug("Body: ", body)
+			logger.debug("Headers: ", headers)
+			logger.debug("Response: ", response.status_code)
 		if response.status_code == 200:
 			session_token = json.loads(response.text)['session']
 			return session_token
@@ -3863,7 +3858,7 @@ class MomoReturn(View):
 	def post(self, request):
 		try:
 			device = get_device(request)
-			print("device: ", device)
+			logger.debug("device: ", device)
 		except Exception as e:
 			logger.debug("get device failed")
 			device = "Unknown"
@@ -3877,7 +3872,7 @@ class MomoReturn(View):
 				page_template = 'pages/payment/new-en.html'
 		except Exception as e:
 			logger.debug("get IP failed: ", e)
-			print("get IP failed: ", e)
+			logger.debug("get IP failed: ", e)
 			page_template = 'pages/payment/new-vn.html'
 
 		try:
@@ -3898,7 +3893,7 @@ class MomoReturn(View):
 			signature = request.POST.get('signature')
 		except Exception as e:
 			logger.debug("get params failed: ", e)
-			print("get params failed: ", e)
+			logger.debug("get params failed: ", e)
 
 
 		serectkey = settings.MOMO_SECRET_KEY
@@ -3933,7 +3928,7 @@ class MomoReturn(View):
 				page_template = 'pages/payment/new-jp.html'
 			else:
 				page_template ='pages/payment/new-en.html'
-			print("residence_country: ", country, page_template)
+			logger.debug("residence_country: ", country, page_template)
 
 			quantity = 1
 			discount_percent = self.get_discount_percent(str(membership), float(amount))
@@ -3953,8 +3948,8 @@ class MomoReturn(View):
 			try:
 				voucher_created = self.check_voucher_created(orderId)
 			except Exception as e:
-				print("Voucher created failed: ", e)
-				print("Current Transaction ID", orderId)
+				logger.debug("Voucher created failed: ", e)
+				logger.debug("Current Transaction ID", orderId)
 
 
 			if voucher_created == False:
@@ -3983,7 +3978,7 @@ class MomoReturn(View):
 	def get(self, request):
 		try:
 			device = get_device(request)
-			print("device: ", device)
+			logger.debug("device: ", device)
 		except Exception as e:
 			logger.debug("get device failed")
 			device = "Unknown"
@@ -3997,7 +3992,7 @@ class MomoReturn(View):
 				page_template = 'pages/payment/new-en.html'
 		except Exception as e:
 			logger.debug("get IP failed: ", e)
-			print("get IP failed: ", e)
+			logger.debug("get IP failed: ", e)
 			page_template = 'pages/payment/new-vn.html'
 
 		try:
@@ -4018,7 +4013,7 @@ class MomoReturn(View):
 			signature = request.GET.get('signature', '')
 		except Exception as e:
 			logger.debug("get params failed: ", e)
-			print("get params failed: ", e)
+			logger.debug("get params failed: ", e)
 			return HttpResponseRedirect('/')
 
 
@@ -4049,7 +4044,7 @@ class MomoReturn(View):
 				page_template = 'pages/payment/new-jp.html'
 			else:
 				page_template = 'pages/payment/new-en.html'
-			print("residence_country: ", country, page_template)
+			logger.debug("residence_country: ", country, page_template)
 
 
 			while True:
@@ -4338,7 +4333,7 @@ class Logit(View):
 			elif level == "debug":
 				logger.debug(message)
 			else:
-				print("No valid combination passed in")
+				logger.debug("No valid combination passed in")
 			return HttpResponse(json.dumps({'message': message}), content_type='application/json')
 
 
@@ -4346,7 +4341,7 @@ class ThayGiaoThuan(View):
 	def get(self ,request):
 		try:
 			facebook_adset = request.GET.get('utm_medium', '')
-		# print("facebook_adset/", type(facebook_adset), facebook_adset)
+		# logger.debug("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
 			logger.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
