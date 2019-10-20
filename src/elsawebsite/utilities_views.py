@@ -438,6 +438,8 @@ class NewPayment(View):
 				account = "US Account"
 			utm_source = request.POST.get('source')
 			utm_campaign = request.POST.get('campaign')
+			utm_content = request.POST.get('content')
+			utm_term = request.POST.get('term')
 		except Exception as e:
 			logging.exception(e)
 
@@ -451,7 +453,11 @@ class NewPayment(View):
 
 		# save lead to database
 		try:
-			lead = Leads(email=email, name=name, phone=phone, membership=membership, lead_source=lead_source,utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign)
+			lead = Leads(email=email, name=name, phone=phone,
+				membership=membership, lead_source=lead_source, utm_source=utm_source,
+				facebook_adset=facebook_adset, utm_campaign=utm_campaign,
+				utm_content=utm_content, utm_term=utm_term
+			)
 			lead.save()
 			logging.info("Sync lead to database")
 		except Exception as e:
@@ -473,6 +479,8 @@ class NewPayment(View):
 				"FB_AD_SET": facebook_adset,
 				"UTM_Source": utm_source,
 				"UTM_Campaign": utm_campaign,
+				"UTM_Content": utm_content,
+				"UTM_Term": utm_term,
 				"GCLID_Field": gclid_field,
 			}
 			]
@@ -860,6 +868,8 @@ class PaymentInstapage(View):
 				account = "US Account"
 			utm_source = request.POST.get('source')
 			utm_campaign = request.POST.get('campaign')
+			utm_content = request.POST.get('content')
+			utm_term = request.POST.get('term')
 		except Exception as e:
 			tracking_instapage = 15002536
 			logging.exception(e)
@@ -873,7 +883,11 @@ class PaymentInstapage(View):
 
 		# save lead to database
 		try:
-			lead = Leads(email=email, name=name, phone=phone, membership=membership, lead_source=lead_source,utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign)
+			lead = Leads(email=email, name=name, phone=phone, membership=membership,
+				lead_source=lead_source, utm_source=utm_source,
+				facebook_adset=facebook_adset, utm_campaign=utm_campaign,
+				utm_content=utm_content, utm_term=utm_term
+			)
 			lead.save()
 			logging.info("Sync lead from payment via Instapage to database")
 		except Exception as e:
@@ -896,6 +910,8 @@ class PaymentInstapage(View):
 				"FB_AD_SET": facebook_adset,
 				"UTM_Source": utm_source,
 				"UTM_Campaign": utm_campaign,
+				"UTM_Content": utm_content,
+				"UTM_Term": utm_term,
 				"Account": account,
 			}
 			]
@@ -1071,6 +1087,9 @@ class Payment(View):
 				account = "US Account"
 			utm_source = request.POST.get('source')
 			utm_campaign = request.POST.get('campaign')
+			utm_term = request.POST.get('term')
+			utm_content = request.POST.get('content')
+
 		except Exception as e:
 			logging.exception(e)
 			city = ''
@@ -1086,7 +1105,15 @@ class Payment(View):
 
 		# save lead to database
 		try:
-			lead = Leads(email=email, name=name, phone=phone, membership=membership, lead_source=lead_source,utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign)
+			lead = Leads(
+				email=email, name=name,
+				phone=phone, membership=membership,
+				lead_source=lead_source, utm_source=utm_source,
+				facebook_adset=facebook_adset,
+				utm_campaign=utm_campaign,
+				utm_term=utm_term,
+				utm_content=utm_content
+			)
 			lead.save()
 		except Exception as e:
 			logging.exception(e)
@@ -1107,6 +1134,8 @@ class Payment(View):
 				"FB_AD_SET": facebook_adset,
 				"UTM_Source": utm_source,
 				"UTM_Campaign": utm_campaign,
+				"UTM_Content": utm_content,
+				"UTM_Term": utm_term,
 				"Account": account,
 				"City": city,
 				"District": district,
@@ -1233,13 +1262,22 @@ class PaymentNew(View):
 				account = "US Account"
 			utm_source = request.POST.get('source')
 			utm_campaign = request.POST.get('campaign')
+			utm_term = request.POST.get('term')
+			utm_content = request.POST.get('content')
 		except Exception as e:
 			tracking_instapage = 15002536
 			logging.exception(e)
 
 		# save lead to database
 		try:
-			lead = Leads(email=email, name=name, phone=phone, membership=membership, lead_source=lead_source,utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign)
+			lead = Leads(
+				email=email, name=name, phone=phone,
+				membership=membership, lead_source=lead_source,
+				utm_source=utm_source, facebook_adset=facebook_adset,
+				utm_campaign=utm_campaign,
+				utm_term=utm_term,
+				utm_content=utm_content
+			)
 			lead.save()
 		except Exception as e:
 			logging.exception(e)
@@ -1260,6 +1298,8 @@ class PaymentNew(View):
 				"FB_AD_SET": facebook_adset,
 				"UTM_Source": utm_source,
 				"UTM_Campaign": utm_campaign,
+				"UTM_Term": utm_term,
+				"UTM_Content": utm_content,
 				"Account": account,
 			}
 			]
@@ -1319,6 +1359,8 @@ class AjaxPayment(View):
 			facebook_adset = request.POST.get('facebook_adset')
 			utm_source = request.POST.get('source')
 			utm_campaign = request.POST.get('campaign')
+			utm_content = request.POST.get('content')
+			utm_term = request.POST.get('term')
 			discount_code = request.POST.get('discount_code')
 			print("discount_code: ", discount_code)
 			print("source: ", utm_source)
@@ -1334,7 +1376,14 @@ class AjaxPayment(View):
 				return HttpResponse(json.dumps({'record_id': check.CRMID}), content_type='application/json')
 
 		try:
-			lead = Leads(email=email, name=name, phone=phone, membership=membership, lead_source=discount_code,utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign)
+			lead = Leads(
+				email=email, name=name, phone=phone,
+				membership=membership, lead_source=discount_code,
+				utm_source=utm_source, facebook_adset=facebook_adset,
+				utm_campaign=utm_campaign,
+				utm_content=utm_content,
+				utm_term=utm_term
+			)
 			lead.save()
 		except Exception as e:
 			logging.exception(e)
@@ -1353,6 +1402,8 @@ class AjaxPayment(View):
 				"FB_AD_SET": facebook_adset,
 				"UTM_Source": utm_source,
 				"UTM_Campaign": utm_campaign,
+				"UTM_Content": utm_content,
+				"UTM_Term": utm_term
 			}
 			]
 		}
@@ -1621,13 +1672,19 @@ class NewPaymentEvent(View):
 				account = "US Account"
 			utm_source = request.POST.get('source')
 			utm_campaign = request.POST.get('campaign')
+			utm_content = request.POST.get('content')
+			utm_term = request.POST.get('term')
 		except Exception as e:
 			logging.exception(e)
 
 
 		# save lead to database
 		try:
-			lead = Leads(email=email, name=name, phone=phone, membership=membership, lead_source=lead_source,utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign)
+			lead = Leads(email=email, name=name, phone=phone,
+				membership=membership, lead_source=lead_source, utm_source=utm_source,
+				facebook_adset=facebook_adset, utm_campaign=utm_campaign,
+				utm_content=utm_content, utm_term=utm_term
+			)
 			lead.save()
 		except Exception as e:
 			logging.exception(e)
@@ -1648,6 +1705,8 @@ class NewPaymentEvent(View):
 				"FB_AD_SET": facebook_adset,
 				"UTM_Source": utm_source,
 				"UTM_Campaign": utm_campaign,
+				"UTM_Term": utm_term,
+				"UTM_Content": utm_content,
 				"Account": account,
 			}
 			]
@@ -1856,6 +1915,8 @@ class PaymentNonCOD(View):
 				account = "US Account"
 			utm_source = request.POST.get('source')
 			utm_campaign = request.POST.get('campaign')
+			utm_term = request.POST.get('term')
+			utm_content = request.POST.get('content')
 		except Exception as e:
 			logging.exception(e)
 
@@ -1868,7 +1929,11 @@ class PaymentNonCOD(View):
 
 		# save lead to database
 		try:
-			lead = Leads(email=email, name=name, phone=phone, membership=membership, lead_source=lead_source,utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign)
+			lead = Leads(email=email, name=name, phone=phone,
+				membership=membership, lead_source=lead_source, utm_source=utm_source,
+				facebook_adset=facebook_adset, utm_campaign=utm_campaign,
+				utm_term=utm_term,utm_content=utm_content
+			)
 			lead.save()
 		except Exception as e:
 			logging.exception(e)
@@ -1889,6 +1954,8 @@ class PaymentNonCOD(View):
 				"FB_AD_SET": facebook_adset,
 				"UTM_Source": utm_source,
 				"UTM_Campaign": utm_campaign,
+				"UTM_Term": utm_term,
+				"UTM_Content": utm_content,
 				"Account": account,
 			}
 			]
