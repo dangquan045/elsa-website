@@ -230,7 +230,6 @@ if not LOGDNA_ENABLED:
 	LOGGING['handlers'].pop('logdna')
 	LOGGING['loggers'].pop('')
 
-
 # Internationalization
 # https://docs.djangoproject.com/en/1.9/topics/i18n/
 
