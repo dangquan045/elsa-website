@@ -56,6 +56,20 @@ def get_token():
 		t.save()
 
 	return t.access_token
+    
+def updateTempLeadId(record_id, headers, date):
+	try:
+		url="https://www.zohoapis.com/crm/v2/Leads/" + record_id
+		data = {
+			"data": [{
+					"TempLeadId": record_id,
+					"Description": date,
+					"GCLID": "CMPjuu-Xx78CFRSTjgodPHsA3Q",
+				}],
+		}
+		response = requests.put(url, json=data, headers=headers)
+	except Exception as e:
+		logging.exception(e)
 
 class TestZoho(View):
 		def get(self, request):
@@ -779,6 +793,7 @@ class PaymentInstapage(View):
 		# except:
 		# 	OAUTH_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
 		headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
+        updateTempLeadId(record_id, headers, date)
 
 		try:
 			url="https://www.zohoapis.com/crm/v2/Leads/" + record_id
@@ -1038,6 +1053,7 @@ class Payment(View):
 				logging.exception(e)
 
 		headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
+        updateTempLeadId(record_id, headers, date)
 		if payment_method == 'CODPayment':
 			payment_method = 'COD'
 		try:
@@ -1223,6 +1239,7 @@ class PaymentNew(View):
 		# except:
 		# 	OAUTH_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
 		headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
+        updateTempLeadId(record_id, headers, date)
 
 		try:
 			url="https://www.zohoapis.com/crm/v2/Leads/" + record_id
@@ -1584,6 +1601,7 @@ class NewPaymentEvent(View):
 		# except:
 		# 	OAUTH_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
 		headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
+        updateTempLeadId(record_id, headers, date)
 
 		try:
 			url="https://www.zohoapis.com/crm/v2/Leads/" + record_id
@@ -1827,6 +1845,7 @@ class PaymentNonCOD(View):
 		# except:
 		# 	OAUTH_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
 		headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
+        updateTempLeadId(record_id, headers, date)
 
 		try:
 			url="https://www.zohoapis.com/crm/v2/Leads/" + record_id
