@@ -3361,7 +3361,7 @@ class LoginView(View):
 
 		else:
 			body = {"email": email, "password": password}
-			response = requests.post(LOGIN_URL, headers=headers, params=body)
+			response = requests.post(LOGIN_URL, headers=headers, json=body)
 			# Make call to user server
 			if response.status_code == 200:
 				session_token = json.loads(response.text)['session']
@@ -3474,7 +3474,7 @@ class SignUp(View):
 		response = requests.post(SIGNUP_URL, headers=headers, json=body)
 		if response.status_code == 201:
 			#sign users in after they have successfully signed up
-			login_response = requests.post(settings.LOGIN_URL, headers=headers, params=body)
+			login_response = requests.post(settings.LOGIN_URL, headers=headers, json=body)
 			logger.debug("login requests body: ", body)
 			logger.debug("login requests: ", login_response.text, login_response.status_code)
 			#get session token to pass to voucher
