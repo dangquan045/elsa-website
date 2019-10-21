@@ -1,3 +1,4 @@
+from influencers.models import Influencer
 import boto3
 import botocore
 import datetime
@@ -33,15 +34,16 @@ from django.views.generic import TemplateView
 from django.views import View
 from django.http import (HttpResponse, HttpResponseRedirect)
 from django.utils import translation
-from .payment import (send_to_fpt, send_email, post_to_gsheet, convert_lead_to_deal, get_deal_from_deal_zoho, get_info_from_contact_zoho, update_payment_deal_on_zoho)
+from .payment import (send_to_fpt, send_email, post_to_gsheet, convert_lead_to_deal,
+					  get_deal_from_deal_zoho, get_info_from_contact_zoho, update_payment_deal_on_zoho)
 reader = GeoIP2(settings.GEOIP_PATH)
-from influencers.models import Influencer
 
-logger = logging.getLogger(__name__)
+logger = logging.getLogger('logdna')
+
 
 def _getIP(request):
 	x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
-	# print("x_forwarded_for", x_forwarded_for)
+	# logger.debug("x_forwarded_for", x_forwarded_for)
 	if x_forwarded_for:
 		ip = x_forwarded_for.split(',')[0]
 	else:
@@ -96,6 +98,7 @@ def _set_vi_language(request):
 	translation.activate(user_language)
 	request.session[translation.LANGUAGE_SESSION_KEY] = user_language
 
+
 def _facebookIds():
 	facebook_ids = [100008323924434, 100005908800395, 100004280800176,
 					100022093450858, 100020255105112, 100008096014534,
@@ -105,25 +108,28 @@ def _facebookIds():
 	return facebook_ids
 
 ###################### DISCOUNT CAMPAIGNS ######################################
+
+
 class AppSpecialnpl(View):
 	def get(self, request):
 		# country = _getIP(request)
 		# device = ""
 		# try:
 		# 	user_agent = request.META.get('HTTP_USER_AGENT', '').lower()
-		# 	print("user_agent: ", user_agent.lower())
+		# 	logger.debug("user_agent: ", user_agent.lower())
 		# except:
-		# 	print("error geting user agent")
+		# 	logger.debug("error geting user agent")
 		page_template = 'promo_campaigns/special_jp_template.html'
-		paypal_code = "JF4J2KWALZE8C" #9980 Yen
+		paypal_code = "JF4J2KWALZE8C"  # 9980 Yen
 		return render(request, page_template, {
-		'deal_name': "App Special",
-		'discount_code': "APPJAPL",
-		'paypal_code': paypal_code,
-		'special_bogo_display': 'none !important;',
-		'facebook_ids': _facebookIds(),
-		'device': 'iPhone'
+			'deal_name': "App Special",
+			'discount_code': "APPJAPL",
+			'paypal_code': paypal_code,
+			'special_bogo_display': 'none !important;',
+			'facebook_ids': _facebookIds(),
+			'device': 'iPhone'
 		})
+
 
 class AppSpecialnph(View):
 	def get(self, request):
@@ -132,24 +138,25 @@ class AppSpecialnph(View):
 		try:
 			user_agent = request.META.get('HTTP_USER_AGENT', '').lower()
 		except:
-			print("error geting user agent")
+			logger.debug("error geting user agent")
 		page_template = 'promo_campaigns/special_jp_template.html'
-		paypal_code = "P7WQFG97GM7L4" #13480 Yen
+		paypal_code = "P7WQFG97GM7L4"  # 13480 Yen
 
 		return render(request, page_template, {
-		'deal_name': "App Special",
-		'discount_code': "APPJAPH",
-		'paypal_code': paypal_code,
-		'special_bogo_display': 'none !important;',
-		'facebook_ids': _facebookIds(),
-		'device': 'iPhone'
+			'deal_name': "App Special",
+			'discount_code': "APPJAPH",
+			'paypal_code': paypal_code,
+			'special_bogo_display': 'none !important;',
+			'facebook_ids': _facebookIds(),
+			'device': 'iPhone'
 		})
+
 
 class AppSpecialEN(View):
 	def get(self, request):
 		country = _getIP(request)
 		# ip_sum = _getIPSum(request)
-		# print("ip_sum: ", ip_sum)
+		# logger.debug("ip_sum: ", ip_sum)
 		device = ""
 		online_code = ""
 		discount_code = "APPSPECIAL"
@@ -160,7 +167,7 @@ class AppSpecialEN(View):
 			else:
 				device = "!iPhone"
 		except:
-			print("error geting user agent")
+			logger.debug("error geting user agent")
 		if (country == 'VN') or request.LANGUAGE_CODE == 'vi':
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
 			paypal_code = "VF6DFYDBH2M8Q"
@@ -180,7 +187,7 @@ class AppSpecialEN(View):
 			page_template = 'promo_campaigns/new_holiday_template.html'
 			paypal_code = "MSHWPYTWTD57C"
 		else:
-			if(country=='US'):
+			if(country == 'US'):
 				if device == "iPhone":
 					paypal_code = "THVGEBS48992E"
 				else:
@@ -188,17 +195,18 @@ class AppSpecialEN(View):
 			else:
 				paypal_code = "PUCPFPHZ3PNSN"
 			page_template = 'promo_campaigns/new_holiday_template.html'
-		logging.info("User visit landing page appspecial from country %s, Paypal code: %s" %(country, paypal_code))
+		logger.info("User visit landing page appspecial from country %s, Paypal code: %s" %
+					 (country, paypal_code))
 		return render(request, page_template, {
-		'deal_name': "App Special",
-		'pixel_id': "1932551870109661",
-		'online_code': online_code,
-		'discount_code': discount_code,
-		'paypal_code': paypal_code,
-		'special_bogo_display': 'none !important;',
-		'facebook_ids': _facebookIds(),
-		'country': country,
-		'device': device
+			'deal_name': "App Special",
+			'pixel_id': "1932551870109661",
+			'online_code': online_code,
+			'discount_code': discount_code,
+			'paypal_code': paypal_code,
+			'special_bogo_display': 'none !important;',
+			'facebook_ids': _facebookIds(),
+			'country': country,
+			'device': device
 		})
 
 
@@ -206,14 +214,15 @@ class AppSpecialVN(View):
 	def get(self, request):
 		page_template = 'promo_campaigns/new_holiday_vn_template.html'
 		return render(request, page_template, {
-		'pixel_id': "1932551870109661",
-		'deal_name': "App Special",
-		'discount_code': "APPVI",
-		'online_code': "APPVI",
-		'paypal_code': "VF6DFYDBH2M8Q",
-		'special_bogo_display': 'none !important;',
-		'facebook_ids': _facebookIds()
+			'pixel_id': "1932551870109661",
+			'deal_name': "App Special",
+			'discount_code': "APPVI",
+			'online_code': "APPVI",
+			'paypal_code': "VF6DFYDBH2M8Q",
+			'special_bogo_display': 'none !important;',
+			'facebook_ids': _facebookIds()
 		})
+
 
 class Promembership(View):
 	def get(self, request):
@@ -221,28 +230,29 @@ class Promembership(View):
 		if(country == 'VN'):
 			page_template = 'promo_campaigns/promembership_vn_template.html'
 			paypal_code = "VF6DFYDBH2M8Q"
-		elif(request.LANGUAGE_CODE=='ja'):
+		elif(request.LANGUAGE_CODE == 'ja'):
 			page_template = 'promo_campaigns/special_jp_template.html'
 			paypal_code = "8RMNU457L6Q8G"
 		elif(country == 'IN'):
 			page_template = 'promo_campaigns/new_holiday_template.html'
 			paypal_code = "285VUTEEEC7HY"
 		else:
-			if(country=='US'):
+			if(country == 'US'):
 				paypal_code = "THVGEBS48992E"
 			else:
 				paypal_code = "PUCPFPHZ3PNSN"
 			page_template = 'promo_campaigns/new_holiday_template.html'
 
 		return render(request, page_template, {
-		'deal_name': "App Special",
-		'discount_code': "APPSPECIALVN",
-		'paypal_code': paypal_code,
-		'special_bogo_display': 'none !important;',
-		'facebook_ids': _facebookIds(),
-		'country': country,
-		'device': 'iPhone'
+			'deal_name': "App Special",
+			'discount_code': "APPSPECIALVN",
+			'paypal_code': paypal_code,
+			'special_bogo_display': 'none !important;',
+			'facebook_ids': _facebookIds(),
+			'country': country,
+			'device': 'iPhone'
 		})
+
 
 class XmasSpecial(View):
 	def get(self, request):
@@ -260,11 +270,12 @@ class XmasSpecial(View):
 			paypal_code = "PUCPFPHZ3PNSN"
 			discount_code = "EMAENXM"
 		return render(request, page_template, {
-		'deal_name': "Xmas Special",
-		'discount_code': discount_code,
-		'paypal_code': paypal_code,
-		'special_bogo_display': 'none !important;',
+			'deal_name': "Xmas Special",
+			'discount_code': discount_code,
+			'paypal_code': paypal_code,
+			'special_bogo_display': 'none !important;',
 		})
+
 
 class CEOSpecialEN(View):
 	def get(self, request):
@@ -278,33 +289,36 @@ class CEOSpecialEN(View):
 			page_template = 'promo_campaigns/special_jp_template.html'
 			paypal_code = "U3HPCSTJGDDPS"
 		else:
-			if(country=='US'):
+			if(country == 'US'):
 				paypal_code = "4E5486RLH4Y9U"
 			else:
 				paypal_code = "2W5EKE7QHVTJC"
 			page_template = 'promo_campaigns/new_holiday_template.html'
-		logging.info("User visit landing page CEO special from country %s, Paypal code: %s" %(country, paypal_code))
+		logger.info("User visit landing page CEO special from country %s, Paypal code: %s" %
+					 (country, paypal_code))
 		return render(request, page_template, {
-		'deal_name': "VIP",
-		'pixel_id': "1932551870109661",
-		'discount_code': "CEO_GIFT",
-		'paypal_code': paypal_code,
-		'online_code': online_code,
-		'facebook_ids': _facebookIds(),
-		'country': country
+			'deal_name': "VIP",
+			'pixel_id': "1932551870109661",
+			'discount_code': "CEO_GIFT",
+			'paypal_code': paypal_code,
+			'online_code': online_code,
+			'facebook_ids': _facebookIds(),
+			'country': country
 		})
+
 
 class CEOSpecialVN(View):
 	def get(self, request):
 		page_template = 'promo_campaigns/new_holiday_vn_template.html'
 		return render(request, page_template, {
-		'pixel_id': "1932551870109661",
-		'deal_name': "VIP",
-		'discount_code': "CEO_GIFTVN",
-		'online_code': "EMAVICE",
-		'paypal_code': "LEQW3MNX89J2U",
-		'facebook_ids': _facebookIds()
+			'pixel_id': "1932551870109661",
+			'deal_name': "VIP",
+			'discount_code': "CEO_GIFTVN",
+			'online_code': "EMAVICE",
+			'paypal_code': "LEQW3MNX89J2U",
+			'facebook_ids': _facebookIds()
 		})
+
 
 class Day7SpecialEN(View):
 	def get(self, request):
@@ -326,43 +340,47 @@ class Day7SpecialEN(View):
 			else:
 				paypal_code = "D45K8Z8WEAZ3W"
 			page_template = 'promo_campaigns/new_holiday_template.html'
-		logging.info("User visit landing page Day 7 special from country %s, Paypal code: %s" % (country, paypal_code))
+		logger.info("User visit landing page Day 7 special from country %s, Paypal code: %s" %
+					 (country, paypal_code))
 		return render(request, page_template, {
-		'pixel_id': "1932551870109661",
-		'deal_name': "Day 7",
-		'discount_code': "DAY7",
-		'paypal_code': paypal_code,
-		'online_code': online_code,
-		'facebook_ids': _facebookIds(),
-		'country': country
+			'pixel_id': "1932551870109661",
+			'deal_name': "Day 7",
+			'discount_code': "DAY7",
+			'paypal_code': paypal_code,
+			'online_code': online_code,
+			'facebook_ids': _facebookIds(),
+			'country': country
 		})
+
 
 class Day7SpecialVN(View):
 	def get(self, request):
 		page_template = 'promo_campaigns/new_holiday_vn_template.html'
 		return render(request, page_template, {
-		'pixel_id': "1932551870109661",
-		'deal_name': "Day 7",
-		'discount_code': "DAY7VN",
-		'paypal_code': "V47VX83XVKDWN",
-		'facebook_ids': _facebookIds()
+			'pixel_id': "1932551870109661",
+			'deal_name': "Day 7",
+			'discount_code': "DAY7VN",
+			'paypal_code': "V47VX83XVKDWN",
+			'facebook_ids': _facebookIds()
 		})
+
 
 class ERG(View):
 	def get(self, request):
 
 		paypal_code = "5CX42RTF7MW34"
-		discount_code= "ERGUS01"
+		discount_code = "ERGUS01"
 		page_template = 'promo_campaigns/custom_discount_template.html'
 		return render(request, page_template, {
-		'pixel_id': "1932551870109661",
-		'deal_name': "ERG",
-		'discount_code': discount_code,
-		'online_code': "ERG",
-		'paypal_code': paypal_code,
-		'facebook_ids': _facebookIds(),
-		'country': "US"
+			'pixel_id': "1932551870109661",
+			'deal_name': "ERG",
+			'discount_code': discount_code,
+			'online_code': "ERG",
+			'paypal_code': paypal_code,
+			'facebook_ids': _facebookIds(),
+			'country': "US"
 		})
+
 
 class EmailSpecialEN(View):
 	def get(self, request):
@@ -371,58 +389,62 @@ class EmailSpecialEN(View):
 		if(country == 'VN') or request.LANGUAGE_CODE == 'vi':
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
 			paypal_code = "V47VX83XVKDWN"
-			discount_code= "EMAILSPECIALVN"
+			discount_code = "EMAILSPECIALVN"
 			online_code = "EMAVIEM"
 		elif(country == 'JP') or request.LANGUAGE_CODE == 'ja':
 			page_template = 'promo_campaigns/special_jp_template.html'
 			paypal_code = "U3HPCSTJGDDPS"
-			discount_code= "EMAILSPECIALJP"
+			discount_code = "EMAILSPECIALJP"
 		elif(country == 'IN'):
 			page_template = 'promo_campaigns/new_holiday_template.html'
 			paypal_code = "RL83BSD4VJQZU"
-			discount_code= "EMAILSPECIALIN"
+			discount_code = "EMAILSPECIALIN"
 		else:
-			if(country=='US'):
+			if(country == 'US'):
 				paypal_code = '4E5486RLH4Y9U'
-				discount_code= "EMAILSPECIALUS"
+				discount_code = "EMAILSPECIALUS"
 			else:
 				paypal_code = "2W5EKE7QHVTJC"
-				discount_code= "EMAILSPECIALEN"
+				discount_code = "EMAILSPECIALEN"
 			page_template = 'promo_campaigns/new_holiday_template.html'
-		logging.info("User visit landing page Email special from country %s, Paypal code: %s" % (country, paypal_code))
+		logger.info("User visit landing page Email special from country %s, Paypal code: %s" %
+					 (country, paypal_code))
 		return render(request, page_template, {
-		'pixel_id': "1932551870109661",
-		'deal_name': "Email Special",
-		'discount_code': discount_code,
-		'online_code': online_code,
-		'paypal_code': paypal_code,
-		'facebook_ids': _facebookIds(),
-		'country': country
+			'pixel_id': "1932551870109661",
+			'deal_name': "Email Special",
+			'discount_code': discount_code,
+			'online_code': online_code,
+			'paypal_code': paypal_code,
+			'facebook_ids': _facebookIds(),
+			'country': country
 		})
+
 
 class EmailSpecialVN(View):
 	def get(self, request):
 		page_template = 'promo_campaigns/new_holiday_vn_template.html'
 		return render(request, page_template, {
-		'pixel_id': "1932551870109661",
-		'deal_name': "Email Special",
-		'discount_code': "EMAILSPECIALVN",
-		'online_code': "EMAVIEM",
-		'paypal_code': "V47VX83XVKDWN",
-		'facebook_ids': _facebookIds()
+			'pixel_id': "1932551870109661",
+			'deal_name': "Email Special",
+			'discount_code': "EMAILSPECIALVN",
+			'online_code': "EMAVIEM",
+			'paypal_code': "V47VX83XVKDWN",
+			'facebook_ids': _facebookIds()
 		})
+
 
 class PressVN(View):
 	def get(self, request):
 		page_template = 'promo_campaigns/new_holiday_vn_template.html'
 		return render(request, page_template, {
-		'pixel_id': "1932551870109661",
-		'deal_name': "Press",
-		'discount_code': "PRESS",
-		'paypal_code': "CL85RC8K2Y8X2",
-		'show_teacher': True,
-		'facebook_ids': _facebookIds()
+			'pixel_id': "1932551870109661",
+			'deal_name': "Press",
+			'discount_code': "PRESS",
+			'paypal_code': "CL85RC8K2Y8X2",
+			'show_teacher': True,
+			'facebook_ids': _facebookIds()
 		})
+
 
 class FBInboxEN(View):
 	def get(self, request):
@@ -431,23 +453,25 @@ class FBInboxEN(View):
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
 		else:
 			page_template = 'promo_campaigns/new_holiday_template.html'
-		logging.info("User visit landing page FB Inbox from country {}, Paypal code: {}".format(country, paypal_code))
+		logger.info("User visit landing page FB Inbox from country {}, Paypal code: {}".format(
+			country, paypal_code))
 		return render(request, page_template, {
-		'pixel_id': "1932551870109661",
-		'deal_name': "FB Inbox",
-		'discount_code': "FBINBOXEN",
-		'paypal_code': "2W5EKE7QHVTJC",
-		'facebook_ids': _facebookIds()
+			'pixel_id': "1932551870109661",
+			'deal_name': "FB Inbox",
+			'discount_code': "FBINBOXEN",
+			'paypal_code': "2W5EKE7QHVTJC",
+			'facebook_ids': _facebookIds()
 		})
 
 
 class EPower(View):
 	def get(self, request):
 		return render(request, 'pages/epower.html', {
-		'deal_name': "E-Power",
-		'discount_code': "E-Power",
-		'paypal_ID': "WN65U5JL597G2"
-	})
+			'deal_name': "E-Power",
+			'discount_code': "E-Power",
+			'paypal_ID': "WN65U5JL597G2"
+		})
+
 
 class FacebookEN(View):
 	def get(self, request):
@@ -465,7 +489,8 @@ class FacebookEN(View):
 			'pixel_id': '212966222830033',
 			'paypal_code': "USREVDKDKHTP4",
 			'facebook_ids': _facebookIds()
-			})
+		})
+
 
 class FacebookVN(View):
 	def get(self, request):
@@ -476,7 +501,7 @@ class FacebookVN(View):
 			'pixel_id': '212966222830033',
 			'paypal_code': "XJMSSCHS29P46",
 			'facebook_ids': _facebookIds()
-			})
+		})
 
 
 class HolidaySpecial(View):
@@ -486,8 +511,8 @@ class HolidaySpecial(View):
 		if (country == 'VN') or request.LANGUAGE_CODE == 'vi':
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
 			paypal_code = "V47VX83XVKDWN"
-			discount_code= "HolidaySpecialVN"
-			online_code= "EMAVIHO"
+			discount_code = "HolidaySpecialVN"
+			online_code = "EMAVIHO"
 		elif(country == 'JP') or request.LANGUAGE_CODE == 'ja':
 			page_template = 'promo_campaigns/special_jp_template.html'
 			paypal_code = "KHGY4WWGH84LW"
@@ -497,14 +522,15 @@ class HolidaySpecial(View):
 			paypal_code = "RL83BSD4VJQZU"
 			discount_code = "HolidaySpecialIN"
 		else:
-			if(country=='US'):
+			if(country == 'US'):
 				paypal_code = 'CGEZT46TV7V26'
 				discount_code = "HolidaySpecialUS"
 			else:
 				paypal_code = "UYLT2LMLEB4XQ"
 				discount_code = "HolidaySpecialEN"
 			page_template = 'promo_campaigns/new_holiday_template.html'
-		logging.info("User visit landing page Holiday special from country {}, Paypal code: {}".format(country, paypal_code))
+		logger.info("User visit landing page Holiday special from country {}, Paypal code: {}".format(
+			country, paypal_code))
 		return render(request, page_template, {
 			'pixel_id': "1932551870109661",
 			'deal_name': "Holiday Special",
@@ -513,7 +539,8 @@ class HolidaySpecial(View):
 			'paypal_code': paypal_code,
 			'facebook_ids': _facebookIds(),
 			'country': country
-			})
+		})
+
 
 class HolidaySpecialVN(View):
 	def get(self, request):
@@ -525,48 +552,51 @@ class HolidaySpecialVN(View):
 			'online_code': "EMAVIHO",
 			'paypal_code': "V47VX83XVKDWN",
 			'facebook_ids': _facebookIds()
-			})
+		})
+
 
 class Singles(View):
 	def get(self, request):
 		return render(request, 'promo_campaigns/single_special_template.html', {
-		'deal_name': "Just For You",
-		'discount_code': "SINGLES",
-		'paypal_code': "ZJS66949GZRGS",
-		'offer_valid': "OFFER VALID FOR 11/11",
-		'special_bogo_display': 'none !important;',
-		'buy_lifetime_get_3_month_display': 'none !important;',
-		'bogo_display': 'none !important;',
-		'campaign_img': 'block !important'
+			'deal_name': "Just For You",
+			'discount_code': "SINGLES",
+			'paypal_code': "ZJS66949GZRGS",
+			'offer_valid': "OFFER VALID FOR 11/11",
+			'special_bogo_display': 'none !important;',
+			'buy_lifetime_get_3_month_display': 'none !important;',
+			'bogo_display': 'none !important;',
+			'campaign_img': 'block !important'
 		})
+
 
 class SinglesVN(View):
 	def get(self, request):
 		return render(request, 'promo_campaigns/single_special_vn_template.html', {
-		'deal_name': "Just For You",
-		'discount_code': "SINGLES",
-		'paypal_code': "ZJS66949GZRGS",
-		'special_bogo_display': 'none !important;',
-		'buy_lifetime_get_3_month_display': 'none !important;',
-		'bogo_display': 'none !important;',
-		'campaign_img': 'block !important',
-		'offer_valid_vn': "11/11",
+			'deal_name': "Just For You",
+			'discount_code': "SINGLES",
+			'paypal_code': "ZJS66949GZRGS",
+			'special_bogo_display': 'none !important;',
+			'buy_lifetime_get_3_month_display': 'none !important;',
+			'bogo_display': 'none !important;',
+			'campaign_img': 'block !important',
+			'offer_valid_vn': "11/11",
 		})
 
 
 class SpecialOffer(View):
 	def get(self, request):
 		return render(request, 'promo_campaigns/holidayspecial_template.html', {
-		'deal_name': "Just For You",
-		'discount_code': "SPECIALOFFER",
-		'congrats_msg': "Congratulations!",
-		'paypal_code': "ZHG5GCLX5CG54",
-		'offer_valid': "OFFER VALID FOR 48 HOURS",
-		'special_bogo_display': 'none !important;',
-		'buy_lifetime_get_3_month_display': 'none !important;',
-		'bogo_display': 'none !important;',
-		'campaign_img': 'none !important'
+			'deal_name': "Just For You",
+			'discount_code': "SPECIALOFFER",
+			'congrats_msg': "Congratulations!",
+			'paypal_code': "ZHG5GCLX5CG54",
+			'offer_valid': "OFFER VALID FOR 48 HOURS",
+			'special_bogo_display': 'none !important;',
+			'buy_lifetime_get_3_month_display': 'none !important;',
+			'bogo_display': 'none !important;',
+			'campaign_img': 'none !important'
 		})
+
 
 class SuperSale(View):
 	def get(self, request):
@@ -585,6 +615,7 @@ class SuperSale(View):
 			'facebook_ids': _facebookIds()
 		})
 
+
 class SuperSaleVN(View):
 	def get(self, request):
 		page_template = 'promo_campaigns/new_holiday_vn_template.html'
@@ -595,6 +626,7 @@ class SuperSaleVN(View):
 			'paypal_code': "J7JHVNTAFY4YS",
 			'facebook_ids': _facebookIds()
 		})
+
 
 class WelcomeSpecialEN(View):
 	def get(self, request):
@@ -613,7 +645,7 @@ class WelcomeSpecialEN(View):
 		else:
 			page_template = 'promo_campaigns/new_holiday_template.html'
 			paypal_code = "87BYPUDQQW4H2"
-		logging.info("User visit landing page Welcome special from country {}".format(country))
+		logger.info("User visit landing page Welcome special from country {}".format(country))
 		return render(request, page_template, {
 			'pixel_id': "1932551870109661",
 			'deal_name': "Welcome",
@@ -632,69 +664,86 @@ class Backend(View):
 	def get(self, request):
 		return render(request, 'jobs/backend.html')
 
+
 class DevOps(View):
 	def get(self, request):
 		return render(request, 'jobs/devops.html')
+
 
 class QAEngineer(View):
 	def get(self, request):
 		return render(request, 'jobs/qa.html')
 
+
 class BrandCommunication(View):
 	def get(self, request):
 		return render(request, 'jobs/brand_communication.html')
+
 
 class FullStack(View):
 	def get(self, request):
 		return render(request, 'jobs/fullstack.html')
 
+
 class IOS(View):
 	def get(self, request):
 		return render(request, 'jobs/ios.html')
+
 
 class IntegrationAndroid(View):
 	def get(self, request):
 		return render(request, 'jobs/integration_android.html')
 
+
 class IntegrationBackend(View):
 	def get(self, request):
 		return render(request, 'jobs/integration_backend.html')
+
 
 class JPCountryManager(View):
 	def get(self, request):
 		return render(request, 'jobs/japanese_country_manager.html')
 
+
 class JuniorBackend(View):
 	def get(self, request):
 		return render(request, 'jobs/junior_backend.html')
+
 
 class JuniorFrontend(View):
 	def get(self, request):
 		return render(request, 'jobs/junior_frontend.html')
 
+
 class PerformanceMarketing(View):
 	def get(self, request):
 		return render(request, 'jobs/performance_marketing.html')
+
 
 class SeniorDesigner(View):
 	def get(self, request):
 		return render(request, 'jobs/senior_designer.html')
 
+
 class SeniorIOS(View):
 	def get(self, request):
 		return render(request, 'jobs/senior-ios.html')
+
 
 class SP(View):
 	def get(self, request):
 		return render(request, 'jobs/sp.html')
 
+
 class SSP(View):
 	def get(self, request):
 		return render(request, 'jobs/ssp.html')
 
+
 class TelesalesExec(View):
 	def get(self, request):
 		return render(request, 'jobs/telesales_exec.html')
+
 
 class VP(View):
 	def get(self, request):
@@ -716,171 +765,189 @@ class VP(View):
 class APC(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "APC",
-		"discount_code": "APC",
-		"paypal_ID": "JPYP47ZF8Z7CN", #shopping cart
-		"discount": "20%",
+			"name": "APC",
+			"discount_code": "APC",
+			"paypal_ID": "JPYP47ZF8Z7CN",  # shopping cart
+			"discount": "20%",
 		})
+
 
 class ASEM(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "ASEMLINK",
-		"discount_code": "ASEMLINK",
-		"paypal_ID": "Z7YXU5KKQ4MSQ", #shopping cart
+			"name": "ASEMLINK",
+			"discount_code": "ASEMLINK",
+			"paypal_ID": "Z7YXU5KKQ4MSQ",  # shopping cart
 		})
+
 
 class Ayni(View):
 	def get(self, request):
 		return render(request, 'promo_campaigns/japan_template_newprice.html', {
-		"name": "AYNI",
-		"discount_code": "AYNI",
-		# "paypal_ID": "6VRYBU24T8T62", #shopping cart
-		"paypal_ID": "2F66Y5PC32RPY", #buy now
+			"name": "AYNI",
+			"discount_code": "AYNI",
+			# "paypal_ID": "6VRYBU24T8T62", #shopping cart
+			"paypal_ID": "2F66Y5PC32RPY",  # buy now
 		})
+
 
 class BacDuong(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "Bac Duong",
-		"discount_code": "BacDuong",
-		"paypal_ID": "F6G98ETB3NW66", #shopping cart
-		"paypal_ID": "AH83J62JZMZHQ", #buy now
+			"name": "Bac Duong",
+			"discount_code": "BacDuong",
+			"paypal_ID": "F6G98ETB3NW66",  # shopping cart
+			"paypal_ID": "AH83J62JZMZHQ",  # buy now
 		})
+
 
 class Brazil(View):
 	def get(self, request):
 		return render(request, 'promo_campaigns/english_template_newprice.html', {
-		"name": "Hilas Costas",
-		"discount_code": "BRAZIL",
-		"paypal_ID": "BY3YB7WZ5WL5G", #buy noww
+			"name": "Hilas Costas",
+			"discount_code": "BRAZIL",
+			"paypal_ID": "BY3YB7WZ5WL5G",  # buy noww
 		})
+
 
 class CoQuynh(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "Co Quynh",
-		"discount_code": "CoQuynh",
-		"paypal_ID": "SFAP8SWFGBNBG", #buy now
+			"name": "Co Quynh",
+			"discount_code": "CoQuynh",
+			"paypal_ID": "SFAP8SWFGBNBG",  # buy now
 		})
+
 
 class DreamPlex(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "DreamPlex",
-		"discount_code": "DreamPlex",
-		"paypal_ID": "VDTJ9GDLPDLB8", #shopping cart
-		"discount": "10%",
+			"name": "DreamPlex",
+			"discount_code": "DreamPlex",
+			"paypal_ID": "VDTJ9GDLPDLB8",  # shopping cart
+			"discount": "10%",
 		})
+
 
 class ECCYL(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "ECCYL",
-		"discount_code": "ECCYL",
-		"paypal_ID": "XUSW2C2HHRAYL", #buy now
+			"name": "ECCYL",
+			"discount_code": "ECCYL",
+			"paypal_ID": "XUSW2C2HHRAYL",  # buy now
 		})
+
 
 class EnglishVlog(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "EnglishVlog",
-		"discount_code": "EnglishVlog",
-		"paypal_ID": "MQPG37485YVKE", #buy now
+			"name": "EnglishVlog",
+			"discount_code": "EnglishVlog",
+			"paypal_ID": "MQPG37485YVKE",  # buy now
 		})
+
 
 class FptDay(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "Elsa",
-		"discount_code": "FPTDAY",
-		# "paypal_ID": "EWHE95J5VH9NY", #shopping cart
-		"paypal_ID": "7R5YZNCS796RL", #buy now
+			"name": "Elsa",
+			"discount_code": "FPTDAY",
+			# "paypal_ID": "EWHE95J5VH9NY", #shopping cart
+			"paypal_ID": "7R5YZNCS796RL",  # buy now
 		})
+
 
 class FreeShare(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "Free Share",
-		"discount_code": "FREESHARE",
-		"paypal_ID": "JEUL2KKQTHXUU", #buy now
+			"name": "Free Share",
+			"discount_code": "FREESHARE",
+			"paypal_ID": "JEUL2KKQTHXUU",  # buy now
 		})
+
 
 class HoaVan(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "Hoa Van",
-		"discount_code": "HoaVan",
-		# "paypal_ID": "WDNRXMJ47U4T2", #shopping cart
-		"paypal_ID": "6UWD9Y2KZGCEE", #buy now
+			"name": "Hoa Van",
+			"discount_code": "HoaVan",
+			# "paypal_ID": "WDNRXMJ47U4T2", #shopping cart
+			"paypal_ID": "6UWD9Y2KZGCEE",  # buy now
 		})
+
 
 class HocTiengAnhTronDoi(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "Hoctienganhtrondoi",
-		"discount_code": "Hoctienganhtrondoi",
-		"paypal_ID": "94DB85ZL4ECSN", #buy now
+			"name": "Hoctienganhtrondoi",
+			"discount_code": "Hoctienganhtrondoi",
+			"paypal_ID": "94DB85ZL4ECSN",  # buy now
 		})
+
 
 class TiengAnhCoThuy(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "Tieng anh Co Thuy with ELSA",
-		"discount_code": "tienganhcothuy",
-		"paypal_ID": "UXK6S843YC7BE", #buy now
+			"name": "Tieng anh Co Thuy with ELSA",
+			"discount_code": "tienganhcothuy",
+			"paypal_ID": "UXK6S843YC7BE",  # buy now
 		})
+
 
 class Huongmysheo(View):
 	def get(self, request):
 		return render(request, 'pages/huongmysheo.html', {
-		"deal_name": "Huong Mysheo",
-		"discount_code": "Huongmysheo",
-		"paypal_ID": "CVZHBBDYYJXLE", #old paypal account
+			"deal_name": "Huong Mysheo",
+			"discount_code": "Huongmysheo",
+			"paypal_ID": "CVZHBBDYYJXLE",  # old paypal account
 		})
+
 
 class IDP(View):
-	def get(self ,request):
+	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "IDP",
-		"congrats_msg": "Congratulations!",
-		"discount_code": "IDP",
-		"paypal_ID": "CUUN5TZGPQYU8", #automated buy nowx at payment@elsanow.io
-		"vn_congrats_message": "none !important",
+			"name": "IDP",
+			"congrats_msg": "Congratulations!",
+			"discount_code": "IDP",
+			"paypal_ID": "CUUN5TZGPQYU8",  # automated buy nowx at payment@elsanow.io
+			"vn_congrats_message": "none !important",
 		})
+
 
 class IELTS(View):
-	def get(self ,request):
+	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "TU HOC IELTS 9.0",
-		"congrats_msg": "Congratulations!",
-		"discount_code": "IELTS",
-		"paypal_ID": "MJ6GRNQ4RR6K6", #automated buy nowx at payment@elsanow.io
-		"vn_congrats_message": "none !important",
+			"name": "TU HOC IELTS 9.0",
+			"congrats_msg": "Congratulations!",
+			"discount_code": "IELTS",
+			"paypal_ID": "MJ6GRNQ4RR6K6",  # automated buy nowx at payment@elsanow.io
+			"vn_congrats_message": "none !important",
 		})
 
+
 class MaxIP(View):
-	def get(self ,request):
+	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "MAXIP",
-		"congrats_msg": "Congratulations!",
-		"discount_code": "MAXIP",
-		"paypal_ID": "3G2VBYDY9M7AG", #automated buy nowx at payment@elsanow.io
-		"vn_congrats_message": "none !important",
+			"name": "MAXIP",
+			"congrats_msg": "Congratulations!",
+			"discount_code": "MAXIP",
+			"paypal_ID": "3G2VBYDY9M7AG",  # automated buy nowx at payment@elsanow.io
+			"vn_congrats_message": "none !important",
 		})
+
 
 class NhatNgheTinh(View):
 	def get(self ,request):
 		try:
 			facebook_adset = request.GET.get('utm_medium', '')
-		# print("facebook_adset/", type(facebook_adset), facebook_adset)
+		# logger.debug("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
 			logger.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
 
 		source = request.GET.get('utm_source', '')
 		campaign = request.GET.get('utm_campaign', '')
-		logging.info(
+		logger.info(
 			"User visit affiliate page NhatNgheTinh from adset: {} - source: {} - campaign: {}".format(facebook_adset, source,
 																						   campaign))
 		return render(request, 'vn/new_index.html', {"facebook_adset": facebook_adset,
@@ -891,496 +958,554 @@ class NhatNgheTinh(View):
 													 })
 
 class CleverSun(View):
-	def get(self ,request):
+	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "CLEVERSUN",
-		"congrats_msg": "Congratulations!",
-		"discount_code": "CLEVERSUN",
-		"paypal_ID": "EMPCCK7W34D5N", #automated buy nowx at payment@elsanow.io
-		"vn_congrats_message": "none !important",
+			"name": "CLEVERSUN",
+			"congrats_msg": "Congratulations!",
+			"discount_code": "CLEVERSUN",
+			"paypal_ID": "EMPCCK7W34D5N",  # automated buy nowx at payment@elsanow.io
+			"vn_congrats_message": "none !important",
 		})
+
 
 class Clbsv(View):
-	def get(self ,request):
+	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "CLBSV",
-		"congrats_msg": "Congratulations!",
-		"discount_code": "CLBSV",
-		"paypal_ID": "MJ6GRNQ4RR6K6", #automated buy nowx at payment@elsanow.io
-		"vn_congrats_message": "none !important",
+			"name": "CLBSV",
+			"congrats_msg": "Congratulations!",
+			"discount_code": "CLBSV",
+			"paypal_ID": "MJ6GRNQ4RR6K6",  # automated buy nowx at payment@elsanow.io
+			"vn_congrats_message": "none !important",
 		})
+
 
 class KennyN(View):
-	def get(self ,request):
+	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "Kenny N",
-		"discount_code": "KennyN",
-		# "paypal_ID": "2V2ZDD2XR6EPN", #shopping cart
-		"paypal_ID": "NGSTJXJTHSLQC", #buy now
+			"name": "Kenny N",
+			"discount_code": "KennyN",
+			# "paypal_ID": "2V2ZDD2XR6EPN", #shopping cart
+			"paypal_ID": "NGSTJXJTHSLQC",  # buy now
 		})
+
 
 class KhuyenHoc(View):
-	def get(self ,request):
+	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "IELTS - HP ACADEMY",
-		"discount_code": "KHUYENHOC",
-		# "paypal_ID": "2V2ZDD2XR6EPN", #shopping cart
-		"paypal_ID": "LFHPN2CHBDJT4", #buy now
+			"name": "IELTS - HP ACADEMY",
+			"discount_code": "KHUYENHOC",
+			# "paypal_ID": "2V2ZDD2XR6EPN", #shopping cart
+			"paypal_ID": "LFHPN2CHBDJT4",  # buy now
 		})
 
+
 class LeKha(View):
-	def get(self ,request):
+	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "LEKHAMART",
-		"discount_code": "LEKHAMART",
-		"paypal_ID": "MMX6LFTV9S9FU", #buy now
+			"name": "LEKHAMART",
+			"discount_code": "LEKHAMART",
+			"paypal_ID": "MMX6LFTV9S9FU",  # buy now
 		})
+
 
 class MoonESL(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "Moon ESL",
-		"discount_code": "MoonESL",
-		# "paypal_ID": "EHSNW95MCPGG2", #shopping cart
-		"paypal_ID": "7TXDFAHVWWN3S", #buy now
+			"name": "Moon ESL",
+			"discount_code": "MoonESL",
+			# "paypal_ID": "EHSNW95MCPGG2", #shopping cart
+			"paypal_ID": "7TXDFAHVWWN3S",  # buy now
 		})
+
 
 class SieuToc(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "Hoc Tieng Anh Sieu Toc",
-		"discount_code": "SieuToc",
-		# "paypal_ID": "BLAE96TWP7Z3G",
-		"paypal_ID": "RFYJHXD4HRQWY", #buy now
+			"name": "Hoc Tieng Anh Sieu Toc",
+			"discount_code": "SieuToc",
+			# "paypal_ID": "BLAE96TWP7Z3G",
+			"paypal_ID": "RFYJHXD4HRQWY",  # buy now
 		})
+
 
 class ThayNam(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "Thay Nam Tieng Anh",
-		"discount_code": "ThayNam",
-		# "paypal_ID": "LK6R64STJARBS", #shopping cart
-		"paypal_ID": "2V3RFXTJELSMC", #buy now
-		# 'bogo_display': "none !important;"
+			"name": "Thay Nam Tieng Anh",
+			"discount_code": "ThayNam",
+			# "paypal_ID": "LK6R64STJARBS", #shopping cart
+			"paypal_ID": "2V3RFXTJELSMC",  # buy now
+			# 'bogo_display': "none !important;"
 		})
+
 
 class TriangleEnglish(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "Triangle English",
-		"discount_code": "TriangleEnglish",
-		# "paypal_ID": "SBF69NPFGWCYY", #shopping cart
-		"paypal_ID": "E3BF2TBL98D74", #buy now
+			"name": "Triangle English",
+			"discount_code": "TriangleEnglish",
+			# "paypal_ID": "SBF69NPFGWCYY", #shopping cart
+			"paypal_ID": "E3BF2TBL98D74",  # buy now
 		})
+
 
 class TuVung(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "Tu Vung Cot Loi",
-		"discount_code": "TVCL",
-		"paypal_ID": "J9H3E9G6UHN9U", #buy now
+			"name": "Tu Vung Cot Loi",
+			"discount_code": "TVCL",
+			"paypal_ID": "J9H3E9G6UHN9U",  # buy now
 		})
 
+
 class Wao(View):
-	def get(self ,request):
+	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "WAO",
-		"discount_code": "WAO",
-		# "paypal_ID": "2V2ZDD2XR6EPN", #shopping cart
-		"paypal_ID": "RARHG84AYKU68", #buy now
+			"name": "WAO",
+			"discount_code": "WAO",
+			# "paypal_ID": "2V2ZDD2XR6EPN", #shopping cart
+			"paypal_ID": "RARHG84AYKU68",  # buy now
 		})
+
 
 class WeleVN(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "WELEVN",
-		"discount_code": "WELEVN",
-		"paypal_ID": "WKFM9FY7GPBHY", #buy now
+			"name": "WELEVN",
+			"discount_code": "WELEVN",
+			"paypal_ID": "WKFM9FY7GPBHY",  # buy now
 		})
+
 
 class QuynhAnh(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "Quynh Anh Vu",
-		"discount_code": "hoclieumo",
-		"paypal_ID": "DZKHJ7SD728H4", #buy now
+			"name": "Quynh Anh Vu",
+			"discount_code": "hoclieumo",
+			"paypal_ID": "DZKHJ7SD728H4",  # buy now
 		})
 
-#different price
+# different price
+
+
 class VanTran(View):
 	def get(self, request):
 		return render(request, 'pages/vantran.html')
 
-#MISS LAN Templates (with 6-month, no 1-month
+# MISS LAN Templates (with 6-month, no 1-month
+
+
 class BetterYou(View):
-	def get(self,request):
+	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "BETTERYOU",
-		# "bogo_display": "block !important",
-		"discount_code": "BETTERYOU",
-		# "offer_valid" : "14/07 - 23/07",
-		# "offer_valid_en": "07/14 - 07/23",
-		"paypal_ID": "WBKSMJGGJX8CA", #automated payment@elsanow.io
-		# "paypal_ID": "Z8NMNFZQK3K2L", #vu@elsanow.io, buynow
+			"name": "BETTERYOU",
+			# "bogo_display": "block !important",
+			"discount_code": "BETTERYOU",
+			# "offer_valid" : "14/07 - 23/07",
+			# "offer_valid_en": "07/14 - 07/23",
+			"paypal_ID": "WBKSMJGGJX8CA",  # automated payment@elsanow.io
+			# "paypal_ID": "Z8NMNFZQK3K2L", #vu@elsanow.io, buynow
 		})
+
 
 class ChiNguyen(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "Chi Nguyen",
-		"discount_code": "ChiNguyen",
-		# "paypal_ID": "H8S7UUJ67WH38",
-		"paypal_ID": "EWYQ2FANK8MVQ", #buy now
+			"name": "Chi Nguyen",
+			"discount_code": "ChiNguyen",
+			# "paypal_ID": "H8S7UUJ67WH38",
+			"paypal_ID": "EWYQ2FANK8MVQ",  # buy now
 		})
+
 
 class Cindy(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "Cindy",
-		"discount_code": "Cindy",
-		# "paypal_ID": "3HZE5MVAYUPYN", #shopping cart
-		"paypal_ID": "4SU3RQB97PNL8"
+			"name": "Cindy",
+			"discount_code": "Cindy",
+			# "paypal_ID": "3HZE5MVAYUPYN", #shopping cart
+			"paypal_ID": "4SU3RQB97PNL8"
 		})
+
 
 class CongBui(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "Cong Bui",
-		"discount_code": "CongBui",
-		# "paypal_ID": "9NMD73X335EPA", #shopping cart
-		"paypal_ID": "CNZDNR9KSWM22", #buy now
+			"name": "Cong Bui",
+			"discount_code": "CongBui",
+			# "paypal_ID": "9NMD73X335EPA", #shopping cart
+			"paypal_ID": "CNZDNR9KSWM22",  # buy now
 		})
+
 
 class HaBac(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "Ha Bac",
-		"discount_code": "HABAC",
-		"paypal_ID": "G8B84TLX97HS2", #buy now
+			"name": "Ha Bac",
+			"discount_code": "HABAC",
+			"paypal_ID": "G8B84TLX97HS2",  # buy now
 		})
+
 
 class HaoTruong(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "Hao Truong",
-		"discount_code": "HaoTruong",
-		# "paypal_ID": "K5QS4J2SZMZCJ",
-		"paypal_ID": "6FW5PN42RY5PS", #buy now
+			"name": "Hao Truong",
+			"discount_code": "HaoTruong",
+			# "paypal_ID": "K5QS4J2SZMZCJ",
+			"paypal_ID": "6FW5PN42RY5PS",  # buy now
 		})
+
 
 class HienHo(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "Hien Ho",
-		"discount_code": "HienHo",
-		"paypal_ID": "D63H7PGX5CWP", #old account
+			"name": "Hien Ho",
+			"discount_code": "HienHo",
+			"paypal_ID": "D63H7PGX5CWP",  # old account
 		})
+
 
 class HocTiengAnhNhanh(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "Hoc Tieng Anh Nhanh",
-		"discount_code": "dosuong",
-		"paypal_ID": "AWKGQ3ELQR75A", #old account
+			"name": "Hoc Tieng Anh Nhanh",
+			"discount_code": "dosuong",
+			"paypal_ID": "AWKGQ3ELQR75A",  # old account
 		})
+
 
 class JaxTina(View):
 	def get(self, request):
 		return render(request, 'pages/jaxtina.html', {
-		"name": "Jaxtina",
-		"discount_code": "jaxtina",
-		# "paypal_ID": "ES6A8745HCP46" #shopping cart
-		"paypal_ID": "SN8QHXS9SJRPS" #buy now
+			"name": "Jaxtina",
+			"discount_code": "jaxtina",
+			# "paypal_ID": "ES6A8745HCP46" #shopping cart
+			"paypal_ID": "SN8QHXS9SJRPS"  # buy now
 		})
+
 
 class KevinKien(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "Kevin Kien",
-		"discount_code": "KevinKien",
-		# "paypal_ID": "6VRYBU24T8T62", #shopping cart
-		"paypal_ID": "TPVM4FVNN2KHE", #buy now
+			"name": "Kevin Kien",
+			"discount_code": "KevinKien",
+			# "paypal_ID": "6VRYBU24T8T62", #shopping cart
+			"paypal_ID": "TPVM4FVNN2KHE",  # buy now
 		})
+
 
 class Kinyuunikki(View):
 	def get(self, request):
 		return render(request, 'promo_campaigns/japan_template_newprice.html', {
-		"name": "Kinyuunikki",
-		"discount_code": "kinyuunikki",
-		# "paypal_ID": "6VRYBU24T8T62", #shopping cart
-		"paypal_ID": "ZSM9E76D27FYS", #buy now
+			"name": "Kinyuunikki",
+			"discount_code": "kinyuunikki",
+			# "paypal_ID": "6VRYBU24T8T62", #shopping cart
+			"paypal_ID": "ZSM9E76D27FYS",  # buy now
 		})
 
 
 class LearnWithTom(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "Learn With Tom",
-		"discount_code": "LEARNWITHTOM" ,
-		"paypal_ID": "CQZADFVXWB4HU", #buy now
+			"name": "Learn With Tom",
+			"discount_code": "LEARNWITHTOM",
+			"paypal_ID": "CQZADFVXWB4HU",  # buy now
 		})
+
 
 class MaiLam(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "Mai Lam",
-		"discount_code": "mailam_bestforyou" ,
-		"paypal_ID": "BSXRQ2WQ6G83L", #buy now
+			"name": "Mai Lam",
+			"discount_code": "mailam_bestforyou",
+			"paypal_ID": "BSXRQ2WQ6G83L",  # buy now
 		})
+
 
 class MikaringoJuice(View):
 	def get(self, request):
 		return render(request, 'promo_campaigns/english_template_newprice.html', {
-		"name": "Mikaringo Juice",
-		"discount_code": "MIKARINGOJUICE",
-		"paypal_ID": "D9YK9T9JVD3VA", #buy now
+			"name": "Mikaringo Juice",
+			"discount_code": "MIKARINGOJUICE",
+			"paypal_ID": "D9YK9T9JVD3VA",  # buy now
 		})
 
+
 class MissLan(View):
-	def get(self ,request):
+	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "Miss Lan",
-		"discount_code": "talk2misslan",
-		# "paypal_ID": "QSWC72MNENPWA", #shopping cart
-		"paypal_ID": "8JUX86JK3X932", #buy now
+			"name": "Miss Lan",
+			"discount_code": "talk2misslan",
+			# "paypal_ID": "QSWC72MNENPWA", #shopping cart
+			"paypal_ID": "8JUX86JK3X932",  # buy now
 		})
+
 
 class MyNguyen(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "My Nguyen",
-		"discount_code": "MyNguyen",
-		# "paypal_ID": "J7A77H2MD7ZZ8",
-		"paypal_ID": "XWUEBGJYU8DYQ", #buy now
+			"name": "My Nguyen",
+			"discount_code": "MyNguyen",
+			# "paypal_ID": "J7A77H2MD7ZZ8",
+			"paypal_ID": "XWUEBGJYU8DYQ",  # buy now
 		})
+
 
 class NgocBach(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "Ngoc Bach",
-		"discount_code": "NGOCBACH",
-		# "paypal_ID": "KZJBS9LPKUFUG", #add to cart
-		"paypal_ID": "ZT74EVXT8JB22", #buy now
+			"name": "Ngoc Bach",
+			"discount_code": "NGOCBACH",
+			# "paypal_ID": "KZJBS9LPKUFUG", #add to cart
+			"paypal_ID": "ZT74EVXT8JB22",  # buy now
 		})
+
 
 class NgoDat(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "Dat Ngo with ELSA",
-		"discount_code": "ngotongminhdat",
-		"paypal_ID": "MJG42MHQ9Q3KG", #buy now
+			"name": "Dat Ngo with ELSA",
+			"discount_code": "ngotongminhdat",
+			"paypal_ID": "MJG42MHQ9Q3KG",  # buy now
 		})
+
 
 class NhiTran(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "Nhi Tran",
-		"discount_code": "NhiTran",
-		# "paypal_ID": "5X7984NERRZ22", #shopping cart
-		"paypal_ID": "ARB3H3KWRXW9E", #buy now
+			"name": "Nhi Tran",
+			"discount_code": "NhiTran",
+			# "paypal_ID": "5X7984NERRZ22", #shopping cart
+			"paypal_ID": "ARB3H3KWRXW9E",  # buy now
 		})
+
 
 class NoiChuan(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "Tu Hoc Noi Chuan Giong My",
-		"discount_code": "tu-hoc-noi-chuan-giong-my",
-		# "paypal_ID": "3G9PT3J9N53DU", #shopping cart
-		"paypal_ID": "TBULNHTDUBQ92", #buy now
+			"name": "Tu Hoc Noi Chuan Giong My",
+			"discount_code": "tu-hoc-noi-chuan-giong-my",
+			# "paypal_ID": "3G9PT3J9N53DU", #shopping cart
+			"paypal_ID": "TBULNHTDUBQ92",  # buy now
 		})
+
 
 class OpenM(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "OPENM",
-		"discount_code": "OPENM",
-		"paypal_ID": "D8FZJ5KRZ98QG", #vu@elsanow.io
+			"name": "OPENM",
+			"discount_code": "OPENM",
+			"paypal_ID": "D8FZJ5KRZ98QG",  # vu@elsanow.io
 		})
+
 
 class PhatNguyen(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "PHAT NGUYEN",
-		"discount_code": "PHATNGUYEN",
-		"paypal_ID": "R2Y3J8N27DCDC",
+			"name": "PHAT NGUYEN",
+			"discount_code": "PHATNGUYEN",
+			"paypal_ID": "R2Y3J8N27DCDC",
 		})
+
 
 class PhucNguyen(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "PHUC NGUYEN",
-		"discount_code": "PHUCNGUYEN",
-		"paypal_ID": "7QVQZTDGU4HH4",
+			"name": "PHUC NGUYEN",
+			"discount_code": "PHUCNGUYEN",
+			"paypal_ID": "7QVQZTDGU4HH4",
 		})
+
 
 class SeanLaurence(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "Sean Laurence",
-		"discount_code": "laurence.sean",
-		# "paypal_ID": "TVE9U9UGTAMUU", #shopping cart
-		"paypal_ID": "F89UBURUPW9B8", #buy now
+			"name": "Sean Laurence",
+			"discount_code": "laurence.sean",
+			# "paypal_ID": "TVE9U9UGTAMUU", #shopping cart
+			"paypal_ID": "F89UBURUPW9B8",  # buy now
 		})
+
 
 class Singapore(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "Singapore",
-		"discount_code": "ELSASINGAPORE",
-		# "paypal_ID": "TVE9U9UGTAMUU", #shopping cart
-		"paypal_ID": "JAREFM6GFTG62", #buy now
+			"name": "Singapore",
+			"discount_code": "ELSASINGAPORE",
+			# "paypal_ID": "TVE9U9UGTAMUU", #shopping cart
+			"paypal_ID": "JAREFM6GFTG62",  # buy now
 		})
+
 
 class ThaiDinh(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "Thai Dinh",
-		"discount_code": "ThaiDinh",
-		# "paypal_ID": "AQB7CJK99ANPL", #shopping cart
-		"paypal_ID": "9GUGN5LFR93GA", #buy now
+			"name": "Thai Dinh",
+			"discount_code": "ThaiDinh",
+			# "paypal_ID": "AQB7CJK99ANPL", #shopping cart
+			"paypal_ID": "9GUGN5LFR93GA",  # buy now
 
 		})
+
 
 class ThanhLam(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "Thanh Lam",
-		"discount_code": "ThanhLam",
-		# "paypal_ID": "MT78WZU2Z63C8", #shopping cart
-		"paypal_ID": "ARB3H3KWRXW9E", #buy now
+			"name": "Thanh Lam",
+			"discount_code": "ThanhLam",
+			# "paypal_ID": "MT78WZU2Z63C8", #shopping cart
+			"paypal_ID": "ARB3H3KWRXW9E",  # buy now
 		})
+
 
 class TrangDang(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "Trang Dang",
-		"discount_code": "TrangDang",
-		# "paypal_ID": "KZJBS9LPKUFUG", #add to cart
-		"paypal_ID": "AHWZNSJZM7EY8", #buy now
+			"name": "Trang Dang",
+			"discount_code": "TrangDang",
+			# "paypal_ID": "KZJBS9LPKUFUG", #add to cart
+			"paypal_ID": "AHWZNSJZM7EY8",  # buy now
 		})
+
 
 class TrucQuynh(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "Truc Quynh",
-		"discount_code": "TRUCQUYNH",
-		"paypal_ID": "EN8D48XKH3JH2", #buy now
+			"name": "Truc Quynh",
+			"discount_code": "TRUCQUYNH",
+			"paypal_ID": "EN8D48XKH3JH2",  # buy now
 		})
+
 
 class Willielts(View):
 	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "Will IELTS",
-		"discount_code": "willielts",
-		# "paypal_ID": "HFPSGEK5XCTG2", #shopping cart
-		"paypal_ID": "SAL9TQAE98Y4J", #buy now
+			"name": "Will IELTS",
+			"discount_code": "willielts",
+			# "paypal_ID": "HFPSGEK5XCTG2", #shopping cart
+			"paypal_ID": "SAL9TQAE98Y4J",  # buy now
 		})
+
 
 class Vacc(View):
-	def get(self,request):
+	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "VACC2017",
-		"discount_code": "VACC2017",
-		# "paypal_ID": "6LKUCWGRJFHUU", #shopping cart
-		"paypal_ID": "KTN2WAY2AKUSQ", #buy now
+			"name": "VACC2017",
+			"discount_code": "VACC2017",
+			# "paypal_ID": "6LKUCWGRJFHUU", #shopping cart
+			"paypal_ID": "KTN2WAY2AKUSQ",  # buy now
 		})
+
 
 class VietLuan(View):
-	def get(self,request):
+	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "Hotrovietluan with ELSA",
-		"discount_code": "HOTROVIETLUAN",
-		"paypal_ID": "VCHWCFV6Y89B4", #buy now
+			"name": "Hotrovietluan with ELSA",
+			"discount_code": "HOTROVIETLUAN",
+			"paypal_ID": "VCHWCFV6Y89B4",  # buy now
 		})
 
+
 class UCAN(View):
-	def get(self ,request):
+	def get(self, request):
 		return render(request, 'pages/misslan_template.html', {
-		"name": "UCAN",
-		"discount_code": "UCAN",
-		# "paypal_ID": "8D7XNDNMAZGNY", #shopping cart
-		"paypal_ID": "KG4ANL29YBQSU", #buy now
+			"name": "UCAN",
+			"discount_code": "UCAN",
+			# "paypal_ID": "8D7XNDNMAZGNY", #shopping cart
+			"paypal_ID": "KG4ANL29YBQSU",  # buy now
 		})
 
 # English Templates
+
+
 class Choimirai(View):
 	def get(self, request):
 		return render(request, 'pages/choimirai.html', {
-		"name": "The Choimirai Company",
-		"discount_code": "Choimirai",
-		# "paypal_ID": "VJGDJ9NH66Y76", # 10off button, shopping cart
-		# "paypal_ID": "HM5EG6FMMJEU8" 	# regular button, shopping cart, payment@elanow.io
-		"paypal_ID": "5F99H7SZ9EEJA", #regular button, shopping cart, vu@elsanow.io
+			"name": "The Choimirai Company",
+			"discount_code": "Choimirai",
+			# "paypal_ID": "VJGDJ9NH66Y76", # 10off button, shopping cart
+			# "paypal_ID": "HM5EG6FMMJEU8" 	# regular button, shopping cart, payment@elanow.io
+			"paypal_ID": "5F99H7SZ9EEJA",  # regular button, shopping cart, vu@elsanow.io
 		})
+
 
 class MakeEasierYourLearning(View):
 	def get(self, request):
 		return render(request, 'promo_campaigns/english_template_newprice.html', {
-		"name": "Make Easier Your Learning",
-		"discount_code": "makeeasieryourlearning",
-		# "paypal_ID": "XEQBKYSNMDYB4", #shopping cart
-		"paypal_ID": "8XP2P3H4A6M2J", #buy now
+			"name": "Make Easier Your Learning",
+			"discount_code": "makeeasieryourlearning",
+			# "paypal_ID": "XEQBKYSNMDYB4", #shopping cart
+			"paypal_ID": "8XP2P3H4A6M2J",  # buy now
 		})
+
 
 class Mutsuo(View):
 	def get(self, request):
 		return render(request, 'promo_campaigns/special_jp_template.html', {
-		'deal_name': "E-E-LEARNING",
-		'discount_code': "EELEARNING",
-		'paypal_code': "2TUDGGLRH44YE",
-		'special_bogo_display': 'none !important;',
-		'facebook_ids': _facebookIds()
+			'deal_name': "E-E-LEARNING",
+			'discount_code': "EELEARNING",
+			'paypal_code': "2TUDGGLRH44YE",
+			'special_bogo_display': 'none !important;',
+			'facebook_ids': _facebookIds()
 		})
+
 
 class NikPeachey(View):
 	def get(self, request):
 		return render(request, 'promo_campaigns/english_template_newprice.html', {
-		"name": "Nik Peachey",
-		"discount_code": "NikPeachey",
-		# "paypal_ID": "8U2ZCGL62A68E", #shopping cart
-		"paypal_ID": "Q272QVEGQ8SB8", #buy now
+			"name": "Nik Peachey",
+			"discount_code": "NikPeachey",
+			# "paypal_ID": "8U2ZCGL62A68E", #shopping cart
+			"paypal_ID": "Q272QVEGQ8SB8",  # buy now
 		})
+
 
 class Phil(View):
 	def get(self, request):
 		return render(request, 'promo_campaigns/english_chinese_template.html', {
-		"name": "English Excellence",
-		"buy_one_year_get_three_month": "none !important",
-		"offer_valid": "5/28 - 06/03",
-		"discount_code": "EE",
-		# "paypal_ID": "ZYHCD4FJEUXUA", #shopping cart
-		"paypal_ID": "Z8TNPR8APNG9G", #buy now
-		"influencer_logo_img": "EE-Logo"
+			"name": "English Excellence",
+			"buy_one_year_get_three_month": "none !important",
+			"offer_valid": "5/28 - 06/03",
+			"discount_code": "EE",
+			# "paypal_ID": "ZYHCD4FJEUXUA", #shopping cart
+			"paypal_ID": "Z8TNPR8APNG9G",  # buy now
+			"influencer_logo_img": "EE-Logo"
 		})
+
 
 class SantaBanta(View):
 	def get(self, request):
 		return render(request, 'promo_campaigns/english_template_newprice.html', {
-		"name": "Santabanta",
-		"discount_code": "SANTABANTA",
-		"paypal_ID": "88T7L55M3UPBY", #buy now
+			"name": "Santabanta",
+			"discount_code": "SANTABANTA",
+			"paypal_ID": "88T7L55M3UPBY",  # buy now
 		})
+
 
 class TechboxHindi(View):
 	def get(self, request):
 		return render(request, 'promo_campaigns/english_template_newprice.html', {
-		"name": "Techbox Hindi",
-		"discount_code": "TECHBOXHINDI",
-		"paypal_ID": "WVRS44ZC6GJA2", #buy now
+			"name": "Techbox Hindi",
+			"discount_code": "TECHBOXHINDI",
+			"paypal_ID": "WVRS44ZC6GJA2",  # buy now
 		})
+
 
 class ToFluency(View):
 	def get(self, request):
 		return render(request, 'promo_campaigns/english_template_newprice.html', {
-		"name": "To Fluency",
-		"discount_code": "TOFLUENCY",
-		# "paypal_ID": "TGU93G5JKFUGC", #shopping cart
-		"paypal_ID": "453CPF69MB5WS", #buy now
+			"name": "To Fluency",
+			"discount_code": "TOFLUENCY",
+			# "paypal_ID": "TGU93G5JKFUGC", #shopping cart
+			"paypal_ID": "453CPF69MB5WS",  # buy now
 		})
+
 
 class Aesla(View):
 	def get(self, request):
 		return render(request, 'pages/aesla.html')
+
 
 class BanCuaHa(View):
 	def get(self, request):
@@ -1396,35 +1521,40 @@ class BanCuaHa(View):
 # 		})
 
 class YolaCamp(View):
-	def get(self,request):
+	def get(self, request):
 		return render(request, 'pages/yola.html')
 
 # class MSLiveStream(View):
 # 	def get(self, request):
 # 		return render(request, 'pages/livestream.html')
 
+
 class AmericanAccentCourse(View):
 	def get(self, request):
 		return render(request, 'pages/AmericanAccentCourse.html')
+
 
 class EnglishFluently(View):
 	def get(self, request):
 		return render(request, 'pages/speakEnglishFluently.html')
 
+
 class GoogleSearch(View):
 	def get(self, request):
 		return render(request, 'pages/googlec7e62fe3a5ce64c9.html')
 
+
 class VnStartUp(View):
 	def get(self, request):
 		return render(request, 'promo_campaigns/single_special_template.html', {
-		'paypal_ID': 'DPRBABWD5EP5U',
-		'offer_valid': "OFFER VALID FOR 11/11",
-		'special_bogo_display': 'none !important;',
-		'buy_lifetime_get_3_month_display': 'none !important;',
-		'bogo_display': 'none !important;',
-		'campaign_img': 'block !important'
+			'paypal_ID': 'DPRBABWD5EP5U',
+			'offer_valid': "OFFER VALID FOR 11/11",
+			'special_bogo_display': 'none !important;',
+			'buy_lifetime_get_3_month_display': 'none !important;',
+			'bogo_display': 'none !important;',
+			'campaign_img': 'block !important'
 		})
+
 
 class ElsaVNPMax(View):
 	def get(self, request):
@@ -1436,10 +1566,11 @@ class ElsaVNPMax(View):
 		source = request.GET.get('utm_source')
 		campaign = request.GET.get('utm_campaign')
 		return render(request, 'vn/vn_pmax.html', {"facebook_adset": facebook_adset,
-													 "source": source,
-													 "campaign": campaign,
-													 "lead_source": "PMAX"
-													 })
+												   "source": source,
+												   "campaign": campaign,
+												   "lead_source": "PMAX"
+												   })
+
 
 class ElsaVNAT(View):
 	def get(self, request):
@@ -1452,11 +1583,12 @@ class ElsaVNAT(View):
 		source = request.GET.get('utm_source')
 		campaign = request.GET.get('utm_campaign')
 		return render(request, 'vn/vn_at.html', {"facebook_adset": facebook_adset,
-													 "source": source,
-													 "campaign": campaign,
-													 "lead_source": "AT",
-													 "discount_code": "TELVI"
-													 })
+												 "source": source,
+												 "campaign": campaign,
+												 "lead_source": "AT",
+												 "discount_code": "TELVI"
+												 })
+
 
 class ElsaVNChinMedia(View):
 	def get(self, request):
@@ -1469,23 +1601,24 @@ class ElsaVNChinMedia(View):
 		source = request.GET.get('utm_source')
 		campaign = request.GET.get('utm_campaign')
 		return render(request, 'vn/vn_chin_media.html', {"facebook_adset": facebook_adset,
-													 "source": source,
-													 "campaign": campaign,
-													 "lead_source": "CHIN_MEDIA"
-													 })
+														 "source": source,
+														 "campaign": campaign,
+														 "lead_source": "CHIN_MEDIA"
+														 })
+
 
 class ElsaVNSPECIAL(View):
 	def get(self, request):
 		try:
 			facebook_adset = request.GET.get('utm_medium', '')
-			# print("facebook_adset/", type(facebook_adset), facebook_adset)
+			# logger.debug("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
 			logger.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
 
 		source = request.GET.get('utm_source', '')
 		campaign = request.GET.get('utm_campaign', '')
-		logging.info("User visit landing page vn-special from adset: {} - source: {} - campaign: {}".format(facebook_adset, source,
+		logger.info("User visit landing page vn-special from adset: {} - source: {} - campaign: {}".format(facebook_adset, source,
 																						   campaign))
 		return render(request, 'vn/vn_alternate_options.html', {"facebook_adset": facebook_adset,
 													 "source": source,
@@ -1497,7 +1630,7 @@ class ElsaVNSPECIALPMAX(View):
 	def get(self, request):
 		try:
 			facebook_adset = request.GET.get('utm_medium')
-			# print("facebook_adset/", type(facebook_adset), facebook_adset)
+			# logger.debug("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
 			logger.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
@@ -1514,7 +1647,7 @@ class ElsaVNSPECIALCHIN(View):
 	def get(self, request):
 		try:
 			facebook_adset = request.GET.get('utm_medium')
-			# print("facebook_adset/", type(facebook_adset), facebook_adset)
+			# logger.debug("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
 			logger.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
@@ -1531,22 +1664,24 @@ class Son(View):
 	def get(self, request):
 		return render(request, 'promo_campaigns/english_template_newprice.html', {'paypal_ID': '36P4YHTQQY4XE'})
 
+
 class RegularPayment(View):
 	def get(self, request):
 		return render(request, 'pages/thankyou.html')
+
 
 class ElsaVN(View):
 	def get(self, request):
 		try:
 			facebook_adset = request.GET.get('utm_medium', '')
-			# print("facebook_adset/", type(facebook_adset), facebook_adset)
+			# logger.debug("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
 			logger.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
 
 		source = request.GET.get('utm_source', '')
 		campaign = request.GET.get('utm_campaign', '')
-		logging.info("User visit landing page VN from adset: {} - source: {} - campaign: {}".format(facebook_adset, source, campaign))
+		logger.info("User visit landing page VN from adset: {} - source: {} - campaign: {}".format(facebook_adset, source, campaign))
 		return render(request, 'vn/new_index.html', {"facebook_adset": facebook_adset,
 													 "source": source,
 													 "campaign": campaign,
@@ -1559,7 +1694,7 @@ class ElsaEvent(View):
 	def get(self, request):
 		try:
 			facebook_adset = request.GET.get('utm_medium')
-			# print("facebook_adset/", type(facebook_adset), facebook_adset)
+			# logger.debug("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
 			logger.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
@@ -1578,47 +1713,48 @@ class LearnWithAI(View):
 	def get(self, request):
 		try:
 			facebook_adset = request.GET.get('utm_medium', '')
-			# print("facebook_adset/", type(facebook_adset), facebook_adset)
+			# logger.debug("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
-			logger.debug("try getting utm_medium failed: ", e)
+			logger.error("Error getting facebook_adset: %s" % e)
 			facebook_adset = " "
 
 		source = request.GET.get('utm_source', '')
 		campaign = request.GET.get('utm_campaign', '')
-		logging.info("User visit landing page Learn with AI from adset: {} - source: {} - campaign: {}".format(facebook_adset, source,
-																						   campaign))
+		logger.info("User visit landing page Learn with AI from adset: {} - source: {} - campaign: {}".format(facebook_adset, source,
+																											  campaign))
 		return render(request, 'vn/learn_with_ai.html', {"facebook_adset": facebook_adset,
-													 "source": source,
-													 "campaign": campaign,
-													 "lead_source": "LP08",
-													 "discount_code": "TELVI"
-													 })
+														 "source": source,
+														 "campaign": campaign,
+														 "lead_source": "LP08",
+														 "discount_code": "TELVI"
+														 })
+
 
 class SpeakWithAI(View):
 	def get(self, request):
 		try:
 			facebook_adset = request.GET.get('utm_medium', '')
-			# print("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
-			logger.debug("try getting utm_medium failed: ", e)
+			logger.error("Error getting facebook_adset: %s" % e)
 			facebook_adset = " "
 
 		source = request.GET.get('utm_source', '')
 		campaign = request.GET.get('utm_campaign', '')
-		logging.info("User visit landing page Speak with AI from adset: {} - source: {} - campaign: {}".format(facebook_adset, source,
-																						   campaign))
+		logger.info("User visit landing page Speak  with AI from adset: {} - source: {} - campaign: {}".format(facebook_adset, source,
+																											   campaign))
 		return render(request, 'vn/speak_with_ai.html', {"facebook_adset": facebook_adset,
-													 "source": source,
-													 "campaign": campaign,
-													 "lead_source": "LP10",
-													 "discount_code": "TELVI"
-													 })
+														 "source": source,
+														 "campaign": campaign,
+														 "lead_source": "LP10",
+														 "discount_code": "TELVI"
+														 })
+
 
 class Adgo(View):
 	def get(self, request):
 		try:
 			facebook_adset = request.GET.get('utm_medium')
-			# print("facebook_adset/", type(facebook_adset), facebook_adset)
+			# logger.debug("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
 			logger.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
@@ -1644,18 +1780,18 @@ class OnlinePayment(View):
 		source = request.GET.get('utm_source')
 		campaign = request.GET.get('utm_campaign')
 		return render(request, 'vn/online_payment.html', {"facebook_adset": facebook_adset,
-													 "source": source,
-													 "campaign": campaign,
-													 "lead_source": "OP1",
-													 "discount_code": "TELVI"
-													 })
+														  "source": source,
+														  "campaign": campaign,
+														  "lead_source": "OP1",
+														  "discount_code": "TELVI"
+														  })
 
 
 class ElsaVNTest(View):
 	def get(self, request):
 		try:
 			facebook_adset = request.GET.get('utm_medium')
-			# print("facebook_adset/", type(facebook_adset), facebook_adset)
+			# logger.debug("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
 			logger.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
@@ -1676,14 +1812,14 @@ class FamilyPromotion(View):
 	def get(self, request):
 		try:
 			facebook_adset = request.GET.get('utm_medium', '')
-			# print("facebook_adset/", type(facebook_adset), facebook_adset)
+			# logger.debug("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
 			logger.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
 
 		source = request.GET.get('utm_source', '')
 		campaign = request.GET.get('utm_campaign', '')
-		logging.info("User visit landing page LP5-Bame from adset: {} - source: {} - campaign: {}".format(facebook_adset, source,
+		logger.info("User visit landing page LP5-Bame from adset: {} - source: {} - campaign: {}".format(facebook_adset, source,
 																						   campaign))
 		return render(request, 'vn/family_promotion.html', {"facebook_adset": facebook_adset,
 													 "source": source,
@@ -1700,14 +1836,14 @@ class ElsaVNOneYear(View):
 	def get(self, request):
 		try:
 			facebook_adset = request.GET.get('utm_medium', '')
-			# print("facebook_adset/", type(facebook_adset), facebook_adset)
+			# logger.debug("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
 			logger.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
 
 		source = request.GET.get('utm_source', '')
 		campaign = request.GET.get('utm_campaign', '')
-		logging.info("User visit landing page vn-1-year from adset: {} - source: {} - campaign: {}".format(facebook_adset, source,
+		logger.info("User visit landing page vn-1-year from adset: {} - source: {} - campaign: {}".format(facebook_adset, source,
 																						   campaign))
 		return render(request, 'vn/new_index_split_price.html', {"facebook_adset": facebook_adset,
 													 "source": source,
@@ -1721,7 +1857,7 @@ class ElsaVNLifetime(View):
 	def get(self, request):
 		try:
 			facebook_adset = request.GET.get('utm_medium')
-			# print("facebook_adset/", type(facebook_adset), facebook_adset)
+			# logger.debug("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
 			logger.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
@@ -1761,9 +1897,11 @@ class ElsaVNLifetime(View):
 # 	def get(self, request):
 # 		return render(request, 'pages/EllieTrangNgo.html')
 
+
 class About(View):
 	def get(self, request):
 		return render(request, 'pages/v2/about.html')
+
 
 class Contact(View):
 	def get(self, request):
@@ -1787,18 +1925,19 @@ class Contact(View):
 		)
 
 		return render(request, 'pages/v2/contact.html', {'msg': 'Sent!'
-		})
+														 })
+
 
 class ContactVN(View):
 	def get(self, request):
 		return render(request, 'pages/contact-vn.html')
 
+
 class GoogleVerify(View):
 	def get(self, request):
 		return render(request, 'pages/googlec54ae7914c848522.html')
 
-#END STATIC PAGES
-
+# END STATIC PAGES
 
 
 class BogoSpecial(View):
@@ -1839,9 +1978,9 @@ class BogoSpecial(View):
 		headers = {"x-access-token": TOKEN}
 		body = {"email":"voucher@elsanow.io","password":"vienvien2elsa"}
 		response = requests.post(LOGIN_URL, headers=headers, json=body, verify=False)
-		print("Body: ", body)
-		print("Headers: ", headers)
-		print("Response: ", response.status_code)
+		logger.debug("Body: ", body)
+		logger.debug("Headers: ", headers)
+		logger.debug("Response: ", response.status_code)
 		if response.status_code == 200:
 			session_token = json.loads(response.text)['session']
 			return session_token
@@ -1880,7 +2019,7 @@ class BogoSpecial(View):
 			msg.send()
 		except Exception as e:
 			logger.debug("Send Email failed: ", e)
-			print("Send Email failed: ", e)
+			logger.debug("Send Email failed: ", e)
 
 	def post_to_dynamodb(self, tx, discount_percent, voucher_list, customer_email, discount_code, membership):
 		table = self.get_dynamodb_table()
@@ -1919,7 +2058,7 @@ class BogoSpecial(View):
 		response = table.query(
 			KeyConditionExpression=Key('Transaction_ID').eq(tx)
 		)
-		print("Dynamo DB Query response", response)
+		logger.debug("Dynamo DB Query response", response)
 		for i in range (0, response['Count']):
 			voucher_list.append(response['Items'][0]['voucher'])
 
@@ -1946,7 +2085,7 @@ class BogoSpecial(View):
 			page_template = 'pages/paypal-vn.html'
 		else:
 			page_template = 'pages/paypal.html'
-		print("country code / page template used: ", country, page_template)
+		logger.debug("country code / page template used: ", country, page_template)
 
 		sandbox_url = "https://www.sandbox.paypal.com/cgi-bin/webscr"
 		url = "https://www.paypal.com/cgi-bin/webscr"
@@ -1961,8 +2100,8 @@ class BogoSpecial(View):
 			voucher_created = self.check_voucher_created(tx)
 		except:
 			voucher_created = False
-			print("Voucher Created?", voucher_created)
-			print("Current Transaction ID", tx)
+			logger.debug("Voucher Created?", voucher_created)
+			logger.debug("Current Transaction ID", tx)
 
 		# post transaction ID to paypal url to get transaction details
 		paypal_response = requests.post(url, body)
@@ -1970,19 +2109,19 @@ class BogoSpecial(View):
 		#split response line by line
 		fields = paypal_response.text.split('\n')
 
-		print("paypal_response status code", paypal_response.status_code)
+		logger.debug("paypal_response status code", paypal_response.status_code)
 		transaction_status = fields[0]
-		print("Get Transaction Status", transaction_status)
+		logger.debug("Get Transaction Status", transaction_status)
 
 		if(transaction_status == 'SUCCESS'):
 			#convert response string to dict to extract fields
 			transaction_fields = dict()
 			for field in fields[1:(len(fields)-1)]:
 				details = field.split('=')
-				print("details", details)
+				logger.debug("details", details)
 				transaction_fields[details[0]] = details[1]
-			print("transaction_fields", transaction_fields)
-			# print("transaction_fields", transaction_fields)
+			logger.debug("transaction_fields", transaction_fields)
+			# logger.debug("transaction_fields", transaction_fields)
 
 			#extract transaction fields
 			#extract transaction fields
@@ -2008,7 +2147,7 @@ class BogoSpecial(View):
 			prefix = str(discount_code)
 			voucher_json_1 = self.get_voucher_json(membership, quantity, discount_percent, prefix, amt)
 			if ( str(membership) == 'lifetime_membership' or str(membership) == 'one_year_credit'):
-				print("membership lifetime or one year", membership)
+				logger.debug("membership lifetime or one year", membership)
 				if(str(membership) == 'lifetime_membership'):
 					prefix = str(discount_code) + "3MONTH"
 					voucher_json_2 = self.get_voucher_json("three_months_credit", 1, .01, prefix, 0)
@@ -2028,7 +2167,7 @@ class BogoSpecial(View):
 					voucher_list = self.get_voucher_list(tx)
 					return render(request, page_template, {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
 			else:
-				print("membership 6month or 3 month", membership)
+				logger.debug("membership 6month or 3 month", membership)
 				if voucher_created == False:
 					session_token = self.get_session_token()
 					voucher_list = self.get_voucher(session_token, voucher_json_1)
@@ -2112,9 +2251,9 @@ class PayPal(View):
 		try:
 			response = requests.post(LOGIN_URL, headers=headers, json=body, verify=False)
 		except:
-			print("Body: ", body)
-			print("Headers: ", headers)
-			print("Response: ", response.status_code)
+			logger.debug("Body: ", body)
+			logger.debug("Headers: ", headers)
+			logger.debug("Response: ", response.status_code)
 		if response.status_code == 200:
 			session_token = json.loads(response.text)['session']
 			return session_token
@@ -2153,7 +2292,7 @@ class PayPal(View):
 			msg.send()
 		except Exception as e:
 			logger.debug("Send Email failed: ", e)
-			print("Send Email failed: ", e)
+			logger.debug("Send Email failed: ", e)
 
 	def post_to_dynamodb(self, tx, discount_percent, voucher_list, customer_email, discount_code, membership):
 		table = self.get_dynamodb_table()
@@ -2350,8 +2489,8 @@ class PayPal(View):
 		try:
 			self.post_to_rev_tracking(client, membership, voucher_list, customer_email, formatted_date, discount_code, amt, discount_percent, device)
 		except Exception as e:
-			print("Post to g sheet Error: ", e)
-			print("post_to_rev_tracking failed: ", [membership, voucher_list, customer_email, formatted_date, discount_code])
+			logger.debug("Post to g sheet Error: ", e)
+			logger.debug("post_to_rev_tracking failed: ", [membership, voucher_list, customer_email, formatted_date, discount_code])
 			logger.debug("post_to_rev_tracking failed: ", [membership, voucher_list, customer_email, formatted_date, discount_code])
 		sheet = client.open('Automated Voucher Record').sheet1
 		month = sheet.cell(2, 8, value_render_option='FORMULA').value
@@ -2372,7 +2511,7 @@ class PayPal(View):
 	def get(self, request):
 		try:
 			device = get_device(request)
-			print("device: ", device)
+			logger.debug("device: ", device)
 		except Exception as e:
 			logger.debug("get device failed")
 			device = "Unknown"
@@ -2386,7 +2525,7 @@ class PayPal(View):
 				page_template = 'pages/paypal.html'
 		except Exception as e:
 			logger.debug("get IP failed: ", e)
-			print("get IP failed: ", e)
+			logger.debug("get IP failed: ", e)
 			page_template = 'pages/paypal.html'
 
 		url = "https://www.paypal.com/cgi-bin/webscr"
@@ -2397,7 +2536,7 @@ class PayPal(View):
 			discount_code = request.GET.get('item_number')
 		except Exception as e:
 			logger.debug("get params failed: ", e)
-			print("get params failed: ", e)
+			logger.debug("get params failed: ", e)
 
 		identity_token = "nTrjlVA_ckSKqLWSpmbovM41zikLUhjzglf4m1naet9GAwauc8HNsTKCEeC"
 		# identity_token = "4VqUtHzj2Y4EsXXnfy1y2QNfq0zmIjgEU8_kSzHAL24y94CJruPYKSiwJ8q" #sandbox
@@ -2406,26 +2545,26 @@ class PayPal(View):
 		try:
 			voucher_created = self.check_voucher_created(tx)
 		except Exception as e:
-			print("Voucher created failed: ", e)
-			print("Current Transaction ID", tx)
+			logger.debug("Voucher created failed: ", e)
+			logger.debug("Current Transaction ID", tx)
 
 		# post transaction ID to paypal url to get transaction details
 		try:
 			paypal_response = requests.post(url, body)
 		except Exeption as e:
 			logger.debug("Post to paypal failed: ", e)
-			print("Post to paypal failed: ", e)
+			logger.debug("Post to paypal failed: ", e)
 
 		fields = paypal_response.text.split('\n')
 		transaction_status = fields[0]
 
 		if(transaction_status == 'SUCCESS'):
 			#convert response string to dict to extract fields
-			logging.info('Payment by Paypal success, country %s' % country)
+			logger.info('Payment by Paypal success, country %s' % country)
 			transaction_fields = dict()
 			for field in fields[1:(len(fields)-1)]:
 				details = field.split('=')
-				print("details", details)
+				logger.debug("details", details)
 				transaction_fields[details[0]] = details[1]
 
 			#extract transaction fields
@@ -2441,7 +2580,7 @@ class PayPal(View):
 			else:
 				membership = transaction_fields['option_selection1']
 			last_name = transaction_fields['last_name'].encode('utf-8')
-			# print("last_name: ", last_name)
+			# logger.debug("last_name: ", last_name)
 			# unquoted  = urllib.parse.unquote(last_name)
 			try:
 				first_name = urllib.parse.unquote(transaction_fields['first_name'])
@@ -2450,7 +2589,7 @@ class PayPal(View):
 				customer_email = transaction_fields['payer_email'].replace('%40', '@')
 				customer_country = transaction_fields['residence_country']
 			except Exception as e:
-				print("parsing names failed: ", e)
+				logger.debug("parsing names failed: ", e)
 				first_name = transaction_fields['first_name']
 				last_name = transaction_fields['last_name']
 				customer_email = transaction_fields['payer_email'].replace('%40', '@')
@@ -2461,7 +2600,7 @@ class PayPal(View):
 				page_template = 'pages/paypal-jp.html'
 			else:
 				page_template = 'pages/paypal.html'
-			print("residence_country: ", customer_country, page_template)
+			logger.debug("residence_country: ", customer_country, page_template)
 
 			quantity = transaction_fields['quantity']
 			discount_percent = self.get_discount_percent(str(membership), float(amt))
@@ -2492,6 +2631,7 @@ class PayPal(View):
 			return render(request, page_template, {"error_message": "Your payment did not go through. Please try again"})
 
 class Payoo(View):
+
 
 	def get_discount_percent(self, membership, amt):
 		if(membership == 'lifetime_membership'):
@@ -2531,9 +2671,9 @@ class Payoo(View):
 		try:
 			response = requests.post(LOGIN_URL, headers=headers, json=body, verify=False)
 		except:
-			print("Body: ", body)
-			print("Headers: ", headers)
-			print("Response: ", response.status_code)
+			logger.debug("Body: ", body)
+			logger.debug("Headers: ", headers)
+			logger.debug("Response: ", response.status_code)
 		if response.status_code == 200:
 			session_token = json.loads(response.text)['session']
 			return session_token
@@ -2588,7 +2728,7 @@ class Payoo(View):
 	def get(self, request):
 		try:
 			device = get_device(request)
-			print("device: ", device)
+			logger.debug("device: ", device)
 		except Exception as e:
 			logger.debug("get device failed")
 			device = "Unknown"
@@ -2602,7 +2742,7 @@ class Payoo(View):
 				page_template = 'pages/payment/new-en.html'
 		except Exception as e:
 			logger.debug("get IP failed: ", e)
-			print("get IP failed: ", e)
+			logger.debug("get IP failed: ", e)
 			page_template = 'pages/paypal.html'
 
 		try:
@@ -2614,7 +2754,7 @@ class Payoo(View):
 			totalAmount = request.GET.get('totalAmount')
 		except Exception as e:
 			logger.debug("get params failed: ", e)
-			print("get params failed: ", e)
+			logger.debug("get params failed: ", e)
 
 
 		payoo_key = settings.PAYOO_KEY
@@ -2629,8 +2769,8 @@ class Payoo(View):
 		try:
 			voucher_created = self.check_voucher_created(tx)
 		except Exception as e:
-			print("Voucher created failed: ", e)
-			print("Current Transaction ID", tx)
+			logger.debug("Voucher created failed: ", e)
+			logger.debug("Current Transaction ID", tx)
 
 		if(transaction_status == '1'):
 			vnd_amount = totalAmount
@@ -2652,7 +2792,7 @@ class Payoo(View):
 				page_template = 'pages/payment/new-jp.html'
 			else:
 				page_template = 'pages/payment/new-en.html'
-			print("residence_country: ", customer_country, page_template)
+			logger.debug("residence_country: ", customer_country, page_template)
 
 			while True:
 				try:
@@ -2709,9 +2849,9 @@ class PayooNotify(View):
 		try:
 			response = requests.post(LOGIN_URL, headers=headers, json=body, verify=False)
 		except:
-			print("Body: ", body)
-			print("Headers: ", headers)
-			print("Response: ", response.status_code)
+			logger.debug("Body: ", body)
+			logger.debug("Headers: ", headers)
+			logger.debug("Response: ", response.status_code)
 		if response.status_code == 200:
 			session_token = json.loads(response.text)['session']
 			return session_token
@@ -2843,18 +2983,18 @@ class PayooNotify(View):
 
 
 		if payoo_checksum.upper() != signature:
-			print('Wrong checksum')
-			print('-----begin debug-----')
-			print(dataHash)
-			print(signature)
-			print(payoo_checksum.upper())
-			print('-----end debug-------')
+			logger.debug('Wrong checksum')
+			logger.debug('-----begin debug-----')
+			logger.debug(dataHash)
+			logger.debug(signature)
+			logger.debug(payoo_checksum.upper())
+			logger.debug('-----end debug-------')
 			return render(request, 'pages/payoo.html', {'error_message': 'Invalid signature'})
 		try:
 			voucher_created = self.check_voucher_created(tx)
 		except Exception as e:
-			print("Voucher created failed: ", e)
-			print("Current Transaction ID", tx)
+			logger.debug("Voucher created failed: ", e)
+			logger.debug("Current Transaction ID", tx)
 
 		if(transaction_status == 'PAYMENT_RECEIVED'):
 			vnd_amount = totalAmount
@@ -2906,7 +3046,7 @@ class PayooNotify(View):
 	def get(self, request):
 		try:
 			device = get_device(request)
-			print("device: ", device)
+			logger.debug("device: ", device)
 		except Exception as e:
 			logger.debug("get device failed")
 			device = "Unknown"
@@ -2920,7 +3060,7 @@ class PayooNotify(View):
 				page_template = 'pages/paypal.html'
 		except Exception as e:
 			logger.debug("get IP failed: ", e)
-			print("get IP failed: ", e)
+			logger.debug("get IP failed: ", e)
 			page_template = 'pages/paypal.html'
 
 		try:
@@ -2932,7 +3072,7 @@ class PayooNotify(View):
 			totalAmount = request.GET.get('totalAmount')
 		except Exception as e:
 			logger.debug("get params failed: ", e)
-			print("get params failed: ", e)
+			logger.debug("get params failed: ", e)
 
 
 		payoo_key = settings.PAYOO_KEY
@@ -2947,8 +3087,8 @@ class PayooNotify(View):
 		try:
 			voucher_created = self.check_voucher_created(tx)
 		except Exception as e:
-			print("Voucher created failed: ", e)
-			print("Current Transaction ID", tx)
+			logger.debug("Voucher created failed: ", e)
+			logger.debug("Current Transaction ID", tx)
 
 		if(transaction_status == '1'):
 			vnd_amount = totalAmount
@@ -2969,7 +3109,7 @@ class PayooNotify(View):
 				page_template = 'pages/paypal-jp.html'
 			else:
 				page_template = 'pages/paypal.html'
-			print("residence_country: ", customer_country, page_template)
+			logger.debug("residence_country: ", customer_country, page_template)
 
 			quantity = 1
 			discount_percent = self.get_discount_percent(str(membership), float(totalAmount))
@@ -2989,7 +3129,7 @@ class PayooNotify(View):
 
 
 			if voucher_created == False:
-				logging.info('Payment %s by Payoo success' % type)
+				logger.info('Payment %s by Payoo success' % type)
 				session_token = self.get_session_token()
 				voucher_list = self.get_voucher(session_token, voucher_json)
 				self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code),
@@ -3013,7 +3153,7 @@ class PayooNotify(View):
 class AjaxPayment(View):
 
 	def post(self, request):
-		print("hit ajax payment")
+		logger.debug("hit ajax payment")
 		try:
 			OAUTH_TOKEN = _getToken()
 		except Exception as e:
@@ -3029,10 +3169,10 @@ class AjaxPayment(View):
 			utm_source = request.POST.get('source')
 			utm_campaign = request.POST.get('campaign')
 			discount_code = request.POST.get('discount_code')
-			print("discount_code: ", discount_code)
-			print("source: ", utm_source)
+			logger.debug("discount_code: ", discount_code)
+			logger.debug("source: ", utm_source)
 		except Exception as e:
-			print("error error", e)
+			logger.debug("error error", e)
 			logger.debug("Get Post params failed: ", e)
 		try:
 			lead = Leads(email=email, name=name, phone=phone, membership=membership, lead_source=discount_code,utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign)
@@ -3079,7 +3219,7 @@ class Dashboard(View):
 		request_type = request.POST.get('type')
 		facebook_token = request.POST.get('facebook_token')
 		server = request.POST.get('server')
-		print("server: ", server)
+		logger.debug("server: ", server)
 		# get google captcha
 		CAPTCHA_URL = settings.CAPTCHA_URL
 		values = {
@@ -3133,14 +3273,14 @@ class Dashboard(View):
 			# email = request.POST.get('email')
 			# print ('delete email', email)
 			delete_headers = {"x-access-token": TOKEN, "x-session-token": session_token}
-			print("delete_headers", delete_headers)
+			logger.debug("delete_headers", delete_headers)
 			if(email=='facebook'):
 				body = {"type": "facebook", "facebook_token": facebook_token}
 			else:
 				body = {"email": email,"password": password}
-			print("Delete Body: ", body)
+			logger.debug("Delete Body: ", body)
 			response = requests.delete(DELETE_URL, headers=delete_headers, json=body)
-			print("Response from delete: ", response.text, response.status_code)
+			logger.debug("Response from delete: ", response.text, response.status_code)
 			success_msg = "Your account was successfully deleted. If you changed your mind, please sign up again."
 			if(response.status_code == 200):
 				return render(request, 'pages/login.html', {"error": success_msg})
@@ -3175,26 +3315,18 @@ class LoginView(View):
 		request_type = request.POST.get('type')
 		server = request.POST.get('server')
 		facebook_token = request.POST.get('facebook_token')
-		# test the google recaptcha
-		CAPTCHA_URL = settings.CAPTCHA_URL
-		values = {
-			'secret': settings.GOOGLE_RECAPTCHA_SECRET_KEY,
-			'response': request.POST.get(u'g-recaptcha-response', None),
-			'remoteip': request.META.get("REMOTE_ADDR", None),
-		}
-		captcha_response = requests.post(CAPTCHA_URL, params=values)
-		result = json.loads(captcha_response.text)['success']
+
 		user_ip = ""
-		# print("x_forwarded_for", x_forwarded_for)
+		# logger.debug("x_forwarded_for", x_forwarded_for)
 		try:
 			x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
 			if x_forwarded_for:
 				user_ip = x_forwarded_for.split(',')[0]
 			else:
 				user_ip = request.META.get('REMOTE_ADDR')
-			# print("ip: ", user_ip)
+			# logger.debug("ip: ", user_ip)
 		except Exception as e:
-			print("get forwarded ip failed: ", e)
+			logger.debug("get forwarded ip failed: ", e)
 
 		# change urls and tokens there's a server params in url
 		if server == 'staging':
@@ -3207,9 +3339,6 @@ class LoginView(View):
 			TOKEN = settings.PRODUCTION_TOKEN
 		headers = {"x-access-token": TOKEN, "X-Forwarded-For": user_ip}
 
-		#debug
-		print(LOGIN_URL, TOKEN)
-
 		# Check if it is a fb login
 		if request_type == 'fb_login':
 			body = {"facebook_token": facebook_token}
@@ -3218,7 +3347,7 @@ class LoginView(View):
 				session_token = json.loads(response.text)['session']
 				# check if voucher exists in hidden field
 				if voucher != "":
-					print("voucher is not null", voucher)
+					logger.debug("voucher is not null", voucher)
 					voucher_headers = {"x-access-token": TOKEN, "x-session-token": session_token}
 					VOUCHER_URL = BASE_VOUCHER_URL + voucher
 					# activate voucher with voucher in url
@@ -3232,28 +3361,27 @@ class LoginView(View):
 
 		else:
 			body = {"email": email, "password": password}
-			response = requests.post(LOGIN_URL, headers=headers, json=body)
+			response = requests.post(LOGIN_URL, headers=headers, params=body)
 			# Make call to user server
 			if response.status_code == 200:
 				session_token = json.loads(response.text)['session']
-				print("session_token: ", session_token)
-				if result:
-					# check if voucher exists in hidden field
-					if voucher != "":
-						print("voucher is not null", voucher)
-						voucher_headers = {"x-access-token": TOKEN, "x-session-token": session_token}
-						VOUCHER_URL = BASE_VOUCHER_URL + voucher
-						# activate voucher with voucher in url
-						response = requests.post(VOUCHER_URL, headers=voucher_headers)
-						return render(request, 'pages/results.html')
-					# render redeem form after login
-					return render(request, 'pages/redeem.html', {"session_token": session_token, "server": server})
-				else:
-					return render(request, 'pages/login.html', {"error": "Only humans allowed!"})
+				logger.debug("session_token: ", session_token)
+				# check if voucher exists in hidden field
+				if voucher != "":
+					logger.debug("voucher is not null", voucher)
+					voucher_headers = {"x-access-token": TOKEN, "x-session-token": session_token}
+					VOUCHER_URL = BASE_VOUCHER_URL + voucher
+					# activate voucher with voucher in url
+					response = requests.post(VOUCHER_URL, headers=voucher_headers)
+					return render(request, 'pages/results.html')
+				# render redeem form after login
+				return render(request, 'pages/redeem.html', {"session_token": session_token, "server": server})
+
 			else:
-				print("error", response.status_code, response.text, body)
+				logger.debug("error", response.status_code, response.text, body)
 				error = 'Invalid email/password'
-				return render(request, 'pages/login.html', {'error': error})
+				return render(request, 'pages/login.html', {'error': 'error'})
+
 
 class RedeemVoucherView(View):
 
@@ -3262,13 +3390,13 @@ class RedeemVoucherView(View):
 
 	def post(self, request):
 
-		print("Form params: %s", request.body)
+		logger.debug("Form params: %s", request.body)
 		# Params to post to user server
 		session_token = request.POST.get('session_token')
 		server = request.POST.get('server')
 		voucher = request.POST.get('voucher')
 		user_ip = ""
-		# print("x_forwarded_for", x_forwarded_for)
+		# logger.debug("x_forwarded_for", x_forwarded_for)
 		try:
 			x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
 			if x_forwarded_for:
@@ -3276,7 +3404,7 @@ class RedeemVoucherView(View):
 			else:
 				user_ip = request.META.get('REMOTE_ADDR')
 		except Exception as e:
-			print("get forwarded ip failed: ", e)
+			logger.debug("get forwarded ip failed: ", e)
 		# Change token and url if server is staging
 		if server == 'staging':
 			TOKEN = settings.DEVELOPMENT_TOKEN
@@ -3286,10 +3414,10 @@ class RedeemVoucherView(View):
 			VOUCHER_BASE_URL = settings.VOUCHER_URL
 		headers = {"x-access-token": TOKEN, "x-session-token": session_token, "X-Forwarded-For": user_ip}
 		VOUCHER_URL = VOUCHER_BASE_URL + voucher
-		# print("***********", headers)
+		# logger.debug("***********", headers)
 		# Make call to user server
 		response = requests.post(VOUCHER_URL, headers=headers)
-		print(response.status_code, response.text)
+		logger.debug(response.status_code, response.text)
 		if response.status_code == 202:
 			return render(request, 'pages/results.html')
 		#check if user already adds voucher to account
@@ -3318,16 +3446,16 @@ class SignUp(View):
 		request_type = request.POST.get('type')
 		server = request.POST.get('server')
 		user_ip = ""
-		# print("x_forwarded_for", x_forwarded_for)
+		# logger.debug("x_forwarded_for", x_forwarded_for)
 		try:
 			x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
 			if x_forwarded_for:
 				user_ip = x_forwarded_for.split(',')[0]
 			else:
 				user_ip = request.META.get('REMOTE_ADDR')
-			# print("ip: ", user_ip)
+			# logger.debug("ip: ", user_ip)
 		except Exception as e:
-			print("get forwarded ip failed: ", e)
+			logger.debug("get forwarded ip failed: ", e)
 		# change urls and tokens there's a server params in url
 		if server == 'staging':
 			SIGNUP_URL = settings.STAGING_SIGNUP_URL
@@ -3336,7 +3464,7 @@ class SignUp(View):
 			SIGNUP_URL = settings.SIGNUP_URL
 			TOKEN = settings.PRODUCTION_TOKEN
 		headers = {"x-access-token": TOKEN, "X-Forwarded-For": user_ip}
-		print("headers: ", headers)
+		logger.debug("headers: ", headers)
 		# check if it is a fb signup
 		if request_type == "fb_signup":
 			body = {"facebook_token": facebook_token, "finish_onboard": finish_onboard}
@@ -3344,13 +3472,11 @@ class SignUp(View):
 			body = {"email": email, "password": password, "finish_onboard": finish_onboard, "username": username}
 		# make call to user server
 		response = requests.post(SIGNUP_URL, headers=headers, json=body)
-		print("sign_up resquests: ", response.text, response.status_code)
-
 		if response.status_code == 201:
 			#sign users in after they have successfully signed up
-			login_response = requests.post(settings.LOGIN_URL, headers=headers, json=body)
-			print("login requests body: ", body)
-			print("login requests: ", login_response.text, login_response.status_code)
+			login_response = requests.post(settings.LOGIN_URL, headers=headers, params=body)
+			logger.debug("login requests body: ", body)
+			logger.debug("login requests: ", login_response.text, login_response.status_code)
 			#get session token to pass to voucher
 			session_token = json.loads(login_response.text)['session']
 			return render(request, 'pages/redeem.html', {"welcome_message": "Welcome to Elsa!", "server": server, "session_token": session_token})
@@ -3358,7 +3484,7 @@ class SignUp(View):
 			return render(request, 'pages/login.html', {"error": "Email already exists. Please sign in."})
 
 		else:
-			return render(request, 'pages/login.html', {"error": "Email already exists. Please sign in."})
+			return render(request, 'pages/login.html', {"error": "Please try again without special characters in your password"})
 
 def resetPassword(request):
 	if request.method == 'GET':
@@ -3375,7 +3501,7 @@ def resetPassword(request):
 			TOKEN = settings.PRODUCTION_TOKEN
 		headers = {"x-access-token": TOKEN}
 		response = requests.get(PASSWORD_RESET_URL, headers=headers)
-		print(response.status_code, response.text)
+		logger.debug(response.status_code, response.text)
 		# message = json.loads(response.text)['message'] + ""
 		message = "A link was sent to " + email + " to change your password. Please check your email and the Spam folder."
 		if response.status_code == 200:
@@ -3406,7 +3532,8 @@ class ResetPassView(View):
 			"password": password
 		}
 		response = requests.post(LOGIN_URL, headers=headers, json=data)
-		return HttpResponse(json.dumps({'status' : response.status_code}), content_type='application/json', status=response.status_code)
+		return HttpResponse(json.dumps({'status': response.status_code}), content_type='application/json', status=response.status_code)
+
 
 class TestAppSpecial(View):
 	def get(self, request):
@@ -3419,7 +3546,7 @@ class TestAppSpecial(View):
 			else:
 				device = "!iPhone"
 		except:
-			print("error geting user agent")
+			logger.debug("error geting user agent")
 		if (country == 'VN') or request.LANGUAGE_CODE == 'vi':
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
 		elif(country == 'JP') or request.LANGUAGE_CODE == 'ja':
@@ -3460,7 +3587,7 @@ class Test(View):
 		# gross_revenue = rev_tracking_sheet.cell(2, 9, value_render_option='FORMULA').value
 		# row_2019 = ["lifetime_membership", "test_voucher_code_2", "vien@elsanow.io", formatted_date, month, "20%", "IELTS9", "79.99", gross_revenue]
 		# rev_tracking_sheet.insert_row(row_2019, index=2, value_input_option="USER_ENTERED")
-		# print("token: ", token)
+		# logger.debug("token: ", token)
 		return HttpResponse("Vien is awesome")
 		# country = _getIP(request)
 		# if(country == 'VN'):
@@ -3485,17 +3612,17 @@ class Test(View):
 		# #
 		# rev_tracking_sheet = client.open_by_key('1ERYM7LsO5MvswOyThNQYtVcTxUXThWXOcQU19AIblaM').get_worksheet(0)
 		# # worksheet_list = rev_tracking_sheet.worksheets()
-		# # print("sheets: ", worksheet_list)
-		# print("rev_tracking_sheet: ", rev_tracking_sheet)
+		# # logger.debug("sheets: ", worksheet_list)
+		# logger.debug("rev_tracking_sheet: ", rev_tracking_sheet)
 		# #
 		# month = rev_tracking_sheet.cell(2, 6, value_render_option='FORMULA').value
-		# print("month: ", month)
+		# logger.debug("month: ", month)
 		# # #
 		# row = ["lifetime_memerbship", "testingcode", "vien@elsanow.io", "11/05/2018", "", month, "PayPal", "80%", "", "influencer", "internal campaign", 59.99]
 		# rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
-		# # print("tracked", rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED"))
+		# # logger.debug("tracked", rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED"))
 		#
-		# # print("sheet cell 2", rev_tracking_sheet.row(1))
+		# # logger.debug("sheet cell 2", rev_tracking_sheet.row(1))
 		#
 		# return render(request, 'promo_campaigns/special_jp_template.html')
 
@@ -3515,9 +3642,9 @@ class Test(View):
 		rev_share = sheet.cell(2, 9, value_render_option='FORMULA').value
 
 		row = ["lifetime_membership", "kinyuunikkiiNWYUI7", "nodachihiro@gmail.com", "2018-08-06 16:58", month, discount, usd, note, rev_share]
-		# print("cell value", sheet.cell(2, 5, value_render_option='FORMULA').value)
-		# print("type cell value", type(sheet.cell(2, 5, value_render_option='FORMULA').value))
-		# print("sheet", sheet)
+		# logger.debug("cell value", sheet.cell(2, 5, value_render_option='FORMULA').value)
+		# logger.debug("type cell value", type(sheet.cell(2, 5, value_render_option='FORMULA').value))
+		# logger.debug("sheet", sheet)
 		sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
 
@@ -3525,28 +3652,35 @@ def sitemap(request):
 	if request.method == 'GET':
 		return render(request, 'pages/sitemap/sitemap.xml')
 
-#site map lang
+# site map lang
+
+
 def sitemap_vi(request):
 	if request.method == 'GET':
 		return render(request, 'pages/sitemap/sitemap_vi.xml')
+
 
 def sitemap_en(request):
 	if request.method == 'GET':
 		return render(request, 'pages/sitemap/sitemap_en.xml')
 
+
 def sitemap_ja(request):
 	if request.method == 'GET':
 		return render(request, 'pages/sitemap/sitemap_ja.xml')
+
 
 def unsubscribe(request):
 	if request.method == 'GET':
 		return render(request, 'pages/unsubscribe.html')
 
+
 def markdown_template(name):
 	path = os.path.join(settings.TEMPLATE_PATH, name)
-	logging.info("Markdown template at %s", path)
+	logger.info("Markdown template at %s", path)
 	with open(path) as f:
 		return mistune.markdown(f.read())
+
 
 class MarkdownView(TemplateView):
 	template_name = "markdown.html"
@@ -3557,14 +3691,18 @@ class MarkdownView(TemplateView):
 		context["markdown"] = self.markdown
 		return context
 
+
 class PrivacyViView(MarkdownView):
 	markdown = markdown_template("privacy_vi.md")
+
 
 class PrivacyView(MarkdownView):
 	markdown = markdown_template("privacy.md")
 
+
 class TermsView(MarkdownView):
 	markdown = markdown_template("terms.md")
+
 
 class TermsViView(MarkdownView):
 	markdown = markdown_template("terms_vi.md")
@@ -3575,19 +3713,23 @@ class Homev2(View):
 		_set_vi_language(request)
 		return render(request, 'pages/v2/index.html')
 
+
 class Homev2JA(View):
 	def get(self, request):
 		return render(request, 'pages/v2/index.html', {"JA": "translate"})
+
 
 class Products(View):
 	def get(self, request):
 		_set_vi_language(request)
 		return render(request, 'pages/v2/product.html')
 
+
 class InviteFriend(View):
 	def get(self, request):
 		_set_vi_language(request)
 		return render(request, 'pages/invite-friend.html')
+
 
 class RefundGuide(MarkdownView):
 	markdown = markdown_template("refund.md")
@@ -3604,30 +3746,36 @@ class Faqs(View):
 			template = 'pages/v2/faq.html'
 		return render(request, template)
 
+
 class Aboutv2(View):
 	def get(self, request):
 		_set_vi_language(request)
 		return render(request, 'pages/v2/about.html')
+
 
 class Contactv2(View):
 	def get(self, request):
 		_set_vi_language(request)
 		return render(request, 'pages/v2/contact.html')
 
+
 class Careersv2(View):
 	def get(self, request):
 		_set_vi_language(request)
 		return render(request, 'pages/v2/careers.html')
+
 
 class Careersv3(View):
 	def get(self, request):
 		_set_vi_language(request)
 		return render(request, 'pages/v3/careers.html')
 
+
 class Home(View):
 	def get(self, request):
 		_set_vi_language(request)
 		return render(request, 'pages/v2/index.html')
+
 
 def get_device(request):
 	user_agent = request.META.get('HTTP_USER_AGENT', '').lower()
@@ -3669,7 +3817,8 @@ class MomoUrl(View):
 		requestId = base64.b64encode(requestId.encode('utf-8'))
 		requestType = "captureMoMoWallet"
 		extraData = name
-		rawSignature = "partnerCode=" + partnerCode + "&accessKey=" + accessKey + "&requestId=" + requestId.decode("utf-8") + "&amount=" + amount + "&orderId=" + orderId + "&orderInfo=" + orderInfo + "&returnUrl=" + returnUrl + "&notifyUrl=" + notifyurl + "&extraData=" + extraData
+		rawSignature = "partnerCode=" + partnerCode + "&accessKey=" + accessKey + "&requestId=" + requestId.decode(
+			"utf-8") + "&amount=" + amount + "&orderId=" + orderId + "&orderInfo=" + orderInfo + "&returnUrl=" + returnUrl + "&notifyUrl=" + notifyurl + "&extraData=" + extraData
 		h = hmac.new(serectkey.encode(), rawSignature.encode(), hashlib.sha256)
 		signature = h.hexdigest()
 		body = {
@@ -3700,7 +3849,8 @@ class MomoUrl(View):
 		phone = request.GET.get('phone', '')
 		discount_code = request.GET.get('discount_code', '')
 		type = request.GET.get('type', 'LEAD')
-		pay_url = self.get_momo_pay_url(membership, email, phone, discount_code, record_id, name, type)
+		pay_url = self.get_momo_pay_url(membership, email, phone,
+										discount_code, record_id, name, type)
 
 		return HttpResponse(json.dumps({'pay_url': pay_url}), content_type='application/json')
 
@@ -3738,7 +3888,8 @@ class MomoUrlEvent(View):
 		requestId = base64.b64encode(requestId.encode('utf-8'))
 		requestType = "captureMoMoWallet"
 		extraData = name
-		rawSignature = "partnerCode=" + partnerCode + "&accessKey=" + accessKey + "&requestId=" + requestId.decode("utf-8") + "&amount=" + amount + "&orderId=" + orderId + "&orderInfo=" + orderInfo + "&returnUrl=" + returnUrl + "&notifyUrl=" + notifyurl + "&extraData=" + extraData
+		rawSignature = "partnerCode=" + partnerCode + "&accessKey=" + accessKey + "&requestId=" + requestId.decode(
+			"utf-8") + "&amount=" + amount + "&orderId=" + orderId + "&orderInfo=" + orderInfo + "&returnUrl=" + returnUrl + "&notifyUrl=" + notifyurl + "&extraData=" + extraData
 		h = hmac.new(serectkey.encode(), rawSignature.encode(), hashlib.sha256)
 		signature = h.hexdigest()
 		body = {
@@ -3769,7 +3920,8 @@ class MomoUrlEvent(View):
 		phone = request.GET.get('phone', '')
 		discount_code = request.GET.get('discount_code', '')
 		type = request.GET.get('type', '')
-		pay_url = self.get_momo_pay_url(membership, email, phone, discount_code, record_id, name, type)
+		pay_url = self.get_momo_pay_url(membership, email, phone,
+										discount_code, record_id, name, type)
 
 		return HttpResponse(json.dumps({'pay_url': pay_url}), content_type='application/json')
 
@@ -3814,9 +3966,9 @@ class MomoReturn(View):
 		try:
 			response = requests.post(LOGIN_URL, headers=headers, json=body, verify=False)
 		except:
-			print("Body: ", body)
-			print("Headers: ", headers)
-			print("Response: ", response.status_code)
+			logger.debug("Body: ", body)
+			logger.debug("Headers: ", headers)
+			logger.debug("Response: ", response.status_code)
 		if response.status_code == 200:
 			session_token = json.loads(response.text)['session']
 			return session_token
@@ -3872,7 +4024,7 @@ class MomoReturn(View):
 	def post(self, request):
 		try:
 			device = get_device(request)
-			print("device: ", device)
+			logger.debug("device: ", device)
 		except Exception as e:
 			logger.debug("get device failed")
 			device = "Unknown"
@@ -3886,7 +4038,7 @@ class MomoReturn(View):
 				page_template = 'pages/payment/new-en.html'
 		except Exception as e:
 			logger.debug("get IP failed: ", e)
-			print("get IP failed: ", e)
+			logger.debug("get IP failed: ", e)
 			page_template = 'pages/payment/new-vn.html'
 
 		try:
@@ -3907,7 +4059,7 @@ class MomoReturn(View):
 			signature = request.POST.get('signature')
 		except Exception as e:
 			logger.debug("get params failed: ", e)
-			print("get params failed: ", e)
+			logger.debug("get params failed: ", e)
 
 
 		serectkey = settings.MOMO_SECRET_KEY
@@ -3942,7 +4094,7 @@ class MomoReturn(View):
 				page_template = 'pages/payment/new-jp.html'
 			else:
 				page_template ='pages/payment/new-en.html'
-			print("residence_country: ", country, page_template)
+			logger.debug("residence_country: ", country, page_template)
 
 			quantity = 1
 			discount_percent = self.get_discount_percent(str(membership), float(amount))
@@ -3962,12 +4114,12 @@ class MomoReturn(View):
 			try:
 				voucher_created = self.check_voucher_created(orderId)
 			except Exception as e:
-				print("Voucher created failed: ", e)
-				print("Current Transaction ID", orderId)
+				logger.debug("Voucher created failed: ", e)
+				logger.debug("Current Transaction ID", orderId)
 
 
 			if voucher_created == False:
-				logging.info('Payment %s by Momo success' %type)
+				logger.info('Payment %s by Momo success' %type)
 				session_token = self.get_session_token()
 				voucher_list = self.get_voucher(session_token, voucher_json)
 				self.post_to_dynamodb(orderId, discount_percent, voucher_list, customer_email, str(discount_code),
@@ -3986,13 +4138,13 @@ class MomoReturn(View):
 				voucher_list = self.get_voucher_list(orderId)
 				return render(request, page_template, {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
 		else:
-			logging.info('Payment by Momo unsuccess')
+			logger.info('Payment by Momo unsuccess')
 			return render(request, page_template, {"error_message": "Your payment did not go through. Please try again"})
 
 	def get(self, request):
 		try:
 			device = get_device(request)
-			print("device: ", device)
+			logger.debug("device: ", device)
 		except Exception as e:
 			logger.debug("get device failed")
 			device = "Unknown"
@@ -4006,7 +4158,7 @@ class MomoReturn(View):
 				page_template = 'pages/payment/new-en.html'
 		except Exception as e:
 			logger.debug("get IP failed: ", e)
-			print("get IP failed: ", e)
+			logger.debug("get IP failed: ", e)
 			page_template = 'pages/payment/new-vn.html'
 
 		try:
@@ -4027,7 +4179,7 @@ class MomoReturn(View):
 			signature = request.GET.get('signature', '')
 		except Exception as e:
 			logger.debug("get params failed: ", e)
-			print("get params failed: ", e)
+			logger.debug("get params failed: ", e)
 			return HttpResponseRedirect('/')
 
 
@@ -4058,7 +4210,7 @@ class MomoReturn(View):
 				page_template = 'pages/payment/new-jp.html'
 			else:
 				page_template = 'pages/payment/new-en.html'
-			print("residence_country: ", country, page_template)
+			logger.debug("residence_country: ", country, page_template)
 
 
 			while True:
@@ -4083,9 +4235,9 @@ class PaymentDeal(View):
 		if not deal_id:
 			return HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'))
 		deal_info = get_deal_from_deal_zoho(deal_id)
-		logging.info("User payment by Deal with deal_id: %s" %deal_id)
+		logger.info("User payment by Deal with deal_id: %s" % deal_id)
 		if deal_info:
-			logging.info("User payment by Deal, deal info: %s" %deal_info)
+			logger.info("User payment by Deal, deal info: %s" % deal_info)
 			discount_code = 'TELVI'
 			try:
 				customer_info = get_info_from_contact_zoho(deal_info['Contact_Name']['id'])
@@ -4180,7 +4332,7 @@ class PaymentDeal(View):
 								  'is_mobile': is_mobile
 							  })
 
-		logging.info("Can't get deal by deal_id: %s" % deal_id)
+		logger.info("Can't get deal by deal_id: %s" % deal_id)
 		return HttpResponseRedirect('/')
 
 	@classmethod
@@ -4193,35 +4345,35 @@ class PaymentDeal(View):
 		next_day = today + datetime.timedelta(days=2)
 		order_ship_date = today.strftime('%d/%m/%Y')
 		validity_time = next_day.strftime('%Y%m%d%H%M%S')
-		session = '%s__%s__%s__%s__DEAL'%(membership, phone, email, lead_source)
+		session = '%s__%s__%s__%s__DEAL' % (membership, phone, email, lead_source)
 
 		session = base64.b64encode(session.encode('utf-8'))
 
 		customer_info = '<customer>' \
-							'<name>'+name+'</name>' \
-							'<phone>'+phone+'</phone>' \
-							'<address></address>' \
-							'<email>'+email+'</email>' \
-						'</customer>'
+			'<name>'+name+'</name>' \
+			'<phone>'+phone+'</phone>' \
+			'<address></address>' \
+			'<email>'+email+'</email>' \
+			'</customer>'
 
 		xml_order = '<shops>' \
-						'<shop>' \
-							'<username>'+settings.PAYOO_USERNAME+'</username>' \
-							'<shop_id>'+settings.PAYOO_SHOP_ID+'</shop_id>' \
-							'<session>'+session.decode("utf-8") +'</session>' \
-							'<shop_title>'+settings.SHOP_TITLE+'</shop_title>' \
-							'<shop_domain>https://elsaspeak.com</shop_domain>' \
-							'<shop_back_url>'+shop_back_url+'</shop_back_url>' \
-							'<order_no>'+str(order_no)+'</order_no>' \
-							'<order_cash_amount>'+amount_order+'</order_cash_amount>' \
-							'<order_ship_date>'+order_ship_date+'</order_ship_date>' \
-							'<order_ship_days>0</order_ship_days>' \
-							'<order_description>'+order_description+'</order_description>' \
-							'<notify_url>'+notify_url+'</notify_url>' \
-							'<validity_time>'+validity_time+'</validity_time>' \
-							+ customer_info +\
-						'</shop>' \
-					'</shops>'
+			'<shop>' \
+			'<username>'+settings.PAYOO_USERNAME+'</username>' \
+			'<shop_id>'+settings.PAYOO_SHOP_ID+'</shop_id>' \
+			'<session>'+session.decode("utf-8") + '</session>' \
+			'<shop_title>'+settings.SHOP_TITLE+'</shop_title>' \
+			'<shop_domain>https://elsaspeak.com</shop_domain>' \
+			'<shop_back_url>'+shop_back_url+'</shop_back_url>' \
+			'<order_no>'+str(order_no)+'</order_no>' \
+			'<order_cash_amount>'+amount_order+'</order_cash_amount>' \
+			'<order_ship_date>'+order_ship_date+'</order_ship_date>' \
+			'<order_ship_days>0</order_ship_days>' \
+			'<order_description>'+order_description+'</order_description>' \
+			'<notify_url>'+notify_url+'</notify_url>' \
+			'<validity_time>'+validity_time+'</validity_time>' \
+			+ customer_info +\
+			'</shop>' \
+			'</shops>'
 		return xml_order
 
 	def isMobile(self, request):
@@ -4244,7 +4396,6 @@ class PayooForm(View):
 		phone = request.GET.get('phone', '')
 		discount_code = request.GET.get('discount_code', '')
 		type = request.GET.get('type', 'LEAD')
-
 
 		amount_order = '1965000'
 		order_description = 'Khóa học nói tiếng Anh ELSA Speak Không giới hạn'
@@ -4281,7 +4432,6 @@ class PayooForm(View):
 			return HttpResponse(json.dumps({'order_for_payoo': order_for_payoo, 'payoo_checksum': payoo_checksum}),
 								content_type='application/json')
 
-
 	@classmethod
 	def genarate_payoo_order(self, amount_order, order_description, membership, name, phone, email, order_no, lead_source):
 
@@ -4292,35 +4442,35 @@ class PayooForm(View):
 		next_day = today + datetime.timedelta(days=2)
 		order_ship_date = today.strftime('%d/%m/%Y')
 		validity_time = next_day.strftime('%Y%m%d%H%M%S')
-		session = '%s__%s__%s__%s__LEAD'%(membership, phone, email, lead_source)
+		session = '%s__%s__%s__%s__LEAD' % (membership, phone, email, lead_source)
 
 		session = base64.b64encode(session.encode('utf-8'))
 
 		customer_info = '<customer>' \
-							'<name>'+name+'</name>' \
-							'<phone>'+phone+'</phone>' \
-							'<address></address>' \
-							'<email>'+email+'</email>' \
-						'</customer>'
+			'<name>'+name+'</name>' \
+			'<phone>'+phone+'</phone>' \
+			'<address></address>' \
+			'<email>'+email+'</email>' \
+			'</customer>'
 
 		xml_order = '<shops>' \
-						'<shop>' \
-							'<username>'+settings.PAYOO_USERNAME+'</username>' \
-							'<shop_id>'+settings.PAYOO_SHOP_ID+'</shop_id>' \
-							'<session>'+session.decode("utf-8") +'</session>' \
-							'<shop_title>'+settings.SHOP_TITLE+'</shop_title>' \
-							'<shop_domain>https://elsaspeak.com</shop_domain>' \
-							'<shop_back_url>'+shop_back_url+'</shop_back_url>' \
-							'<order_no>'+str(order_no)+'</order_no>' \
-							'<order_cash_amount>'+amount_order+'</order_cash_amount>' \
-							'<order_ship_date>'+order_ship_date+'</order_ship_date>' \
-							'<order_ship_days>0</order_ship_days>' \
-							'<order_description>'+order_description+'</order_description>' \
-							'<notify_url>'+notify_url+'</notify_url>' \
-							'<validity_time>'+validity_time+'</validity_time>' \
-							+ customer_info +\
-						'</shop>' \
-					'</shops>'
+			'<shop>' \
+			'<username>'+settings.PAYOO_USERNAME+'</username>' \
+			'<shop_id>'+settings.PAYOO_SHOP_ID+'</shop_id>' \
+			'<session>'+session.decode("utf-8") + '</session>' \
+			'<shop_title>'+settings.SHOP_TITLE+'</shop_title>' \
+			'<shop_domain>https://elsaspeak.com</shop_domain>' \
+			'<shop_back_url>'+shop_back_url+'</shop_back_url>' \
+			'<order_no>'+str(order_no)+'</order_no>' \
+			'<order_cash_amount>'+amount_order+'</order_cash_amount>' \
+			'<order_ship_date>'+order_ship_date+'</order_ship_date>' \
+			'<order_ship_days>0</order_ship_days>' \
+			'<order_description>'+order_description+'</order_description>' \
+			'<notify_url>'+notify_url+'</notify_url>' \
+			'<validity_time>'+validity_time+'</validity_time>' \
+			+ customer_info +\
+			'</shop>' \
+			'</shops>'
 		return xml_order
 
 	def isMobile(self, request):
@@ -4343,11 +4493,11 @@ class Logit(View):
 			elif level == "warn":
 				logging.warn(message)
 			elif level == "info":
-				logging.info(message)
+				logger.info(message)
 			elif level == "debug":
 				logger.debug(message)
 			else:
-				print("No valid combination passed in")
+				logger.debug("No valid combination passed in")
 			return HttpResponse(json.dumps({'message': message}), content_type='application/json')
 
 
@@ -4355,14 +4505,14 @@ class ThayGiaoThuan(View):
 	def get(self ,request):
 		try:
 			facebook_adset = request.GET.get('utm_medium', '')
-		# print("facebook_adset/", type(facebook_adset), facebook_adset)
+		# logger.debug("facebook_adset/", type(facebook_adset), facebook_adset)
 		except Exception as e:
 			logger.debug("try getting utm_medium failed: ", e)
 			facebook_adset = " "
 
 		source = request.GET.get('utm_source', '')
 		campaign = request.GET.get('utm_campaign', '')
-		logging.info(
+		logger.info(
 			"User visit affiliate page thaygiaothuan from adset: {} - source: {} - campaign: {}".format(facebook_adset, source,
 																						   campaign))
 		return render(request, 'vn/new_index.html', {"facebook_adset": facebook_adset,
