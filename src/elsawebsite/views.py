@@ -1565,12 +1565,16 @@ class ElsaVNPMax(View):
 			facebook_adset = " "
 		source = request.GET.get('utm_source')
 		campaign = request.GET.get('utm_campaign')
-		return render(request, 'vn/vn_pmax.html', {"facebook_adset": facebook_adset,
-												   "source": source,
-												   "campaign": campaign,
-												   "lead_source": "PMAX"
-												   })
+		term = request.GET.get('utm_term')
+		content = request.GET.get('utm_content')
 
+		return render(request, 'vn/vn_pmax.html', {"facebook_adset": facebook_adset,
+													 "source": source,
+													 "campaign": campaign,
+													 "lead_source": "PMAX",
+													 "term": term,
+													 "content": content
+													 })
 
 class ElsaVNAT(View):
 	def get(self, request):
@@ -1582,13 +1586,16 @@ class ElsaVNAT(View):
 
 		source = request.GET.get('utm_source')
 		campaign = request.GET.get('utm_campaign')
+		term = request.GET.get('utm_term')
+		content = request.GET.get('utm_content')
 		return render(request, 'vn/vn_at.html', {"facebook_adset": facebook_adset,
-												 "source": source,
-												 "campaign": campaign,
-												 "lead_source": "AT",
-												 "discount_code": "TELVI"
-												 })
-
+													 "source": source,
+													 "campaign": campaign,
+													 "lead_source": "AT",
+													 "discount_code": "TELVI",
+													 "term": term,
+													 "content": content
+													 })
 
 class ElsaVNChinMedia(View):
 	def get(self, request):
@@ -1600,12 +1607,15 @@ class ElsaVNChinMedia(View):
 
 		source = request.GET.get('utm_source')
 		campaign = request.GET.get('utm_campaign')
+		term = request.GET.get('utm_term')
+		content = request.GET.get('utm_content')
 		return render(request, 'vn/vn_chin_media.html', {"facebook_adset": facebook_adset,
-														 "source": source,
-														 "campaign": campaign,
-														 "lead_source": "CHIN_MEDIA"
-														 })
-
+													 "source": source,
+													 "campaign": campaign,
+													 "term": term,
+													 "content": content,
+													 "lead_source": "CHIN_MEDIA"
+													 })
 
 class ElsaVNSPECIAL(View):
 	def get(self, request):
@@ -1618,11 +1628,15 @@ class ElsaVNSPECIAL(View):
 
 		source = request.GET.get('utm_source', '')
 		campaign = request.GET.get('utm_campaign', '')
-		logger.info("User visit landing page vn-special from adset: {} - source: {} - campaign: {}".format(facebook_adset, source,
-																						   campaign))
+		term = request.GET.get('utm_term')
+		content = request.GET.get('utm_content')
+		logging.info("User visit landing page vn-special from adset: {} - source: {} - campaign: {} - term: {} - content: {}".format(facebook_adset, source,
+																						   campaign, term, content))
 		return render(request, 'vn/vn_alternate_options.html', {"facebook_adset": facebook_adset,
 													 "source": source,
 													 "campaign": campaign,
+													 "content": content,
+													 "term": term,
 													 "lead_source": "LP2"
 													 })
 
@@ -1637,9 +1651,13 @@ class ElsaVNSPECIALPMAX(View):
 
 		source = request.GET.get('utm_source')
 		campaign = request.GET.get('utm_campaign')
+		term = request.GET.get('utm_term')
+		content = request.GET.get('utm_content')
 		return render(request, 'vn/vn_pmax_special.html', {"facebook_adset": facebook_adset,
 													 "source": source,
 													 "campaign": campaign,
+													 "content": content,
+													 "term": term,
 													 "lead_source": "PMAX"
 													 })
 
@@ -1654,9 +1672,13 @@ class ElsaVNSPECIALCHIN(View):
 
 		source = request.GET.get('utm_source')
 		campaign = request.GET.get('utm_campaign')
+		term = request.GET.get('utm_term')
+		content = request.GET.get('utm_content')
 		return render(request, 'vn/vn_chin_special.html', {"facebook_adset": facebook_adset,
 													 "source": source,
 													 "campaign": campaign,
+													 "content": content,
+													 "term": term,
 													 "lead_source": "CHIN_MEDIA"
 													 })
 
@@ -1681,10 +1703,16 @@ class ElsaVN(View):
 
 		source = request.GET.get('utm_source', '')
 		campaign = request.GET.get('utm_campaign', '')
-		logger.info("User visit landing page VN from adset: {} - source: {} - campaign: {}".format(facebook_adset, source, campaign))
+		term = request.GET.get('utm_term')
+		content = request.GET.get('utm_content')
+		logging.info("User visit landing page VN from adset: {} - source: {} - campaign: {} - term: {} - content: {}".format(
+			facebook_adset, source, campaign, term, content)
+		)
 		return render(request, 'vn/new_index.html', {"facebook_adset": facebook_adset,
 													 "source": source,
 													 "campaign": campaign,
+													 "content": content,
+													 "term": term,
 													 "lead_source": "LP1",
 													 "discount_code": "TELVI"
 													 })
@@ -1701,9 +1729,13 @@ class ElsaEvent(View):
 
 		source = request.GET.get('utm_source')
 		campaign = request.GET.get('utm_campaign')
+		term = request.GET.get('utm_term')
+		content = request.GET.get('utm_content')
 		return render(request, 'vn/new_index_event.html', {"facebook_adset": facebook_adset,
 													 "source": source,
 													 "campaign": campaign,
+													 "term": term,
+													 "content": content,
 													 "lead_source": "EVEIVY",
 													 "discount_code": "EVEIVY"
 													 })
@@ -1720,15 +1752,18 @@ class LearnWithAI(View):
 
 		source = request.GET.get('utm_source', '')
 		campaign = request.GET.get('utm_campaign', '')
-		logger.info("User visit landing page Learn with AI from adset: {} - source: {} - campaign: {}".format(facebook_adset, source,
-																											  campaign))
+		term = request.GET.get('utm_term')
+		content = request.GET.get('utm_content')
+		logging.info("User visit landing page Learn with AI from adset: {} - source: {} - campaign: {} - term: {} - content: {}".format(facebook_adset, source,
+																						   campaign, term, content))
 		return render(request, 'vn/learn_with_ai.html', {"facebook_adset": facebook_adset,
-														 "source": source,
-														 "campaign": campaign,
-														 "lead_source": "LP08",
-														 "discount_code": "TELVI"
-														 })
-
+													 "source": source,
+													 "campaign": campaign,
+													 "term": term,
+													 "content": content,
+													 "lead_source": "LP08",
+													 "discount_code": "TELVI"
+													 })
 
 class SpeakWithAI(View):
 	def get(self, request):
@@ -1740,15 +1775,19 @@ class SpeakWithAI(View):
 
 		source = request.GET.get('utm_source', '')
 		campaign = request.GET.get('utm_campaign', '')
-		logger.info("User visit landing page Speak  with AI from adset: {} - source: {} - campaign: {}".format(facebook_adset, source,
-																											   campaign))
-		return render(request, 'vn/speak_with_ai.html', {"facebook_adset": facebook_adset,
-														 "source": source,
-														 "campaign": campaign,
-														 "lead_source": "LP10",
-														 "discount_code": "TELVI"
-														 })
+		term = request.GET.get('utm_term')
+		content = request.GET.get('utm_content')
 
+		logging.info("User visit landing page Speak with AI from adset: {} - source: {} - campaign: {} - term: {} - content: {}".format(facebook_adset, source,
+																						   campaign, term, content))
+		return render(request, 'vn/speak_with_ai.html', {"facebook_adset": facebook_adset,
+													 "source": source,
+													 "campaign": campaign,
+													 "term": term,
+													 "content": content,
+													 "lead_source": "LP10",
+													 "discount_code": "TELVI"
+													 })
 
 class Adgo(View):
 	def get(self, request):
@@ -1761,9 +1800,13 @@ class Adgo(View):
 
 		source = request.GET.get('utm_source')
 		campaign = request.GET.get('utm_campaign')
+		term = request.GET.get('utm_term')
+		content = request.GET.get('utm_content')
 		return render(request, 'vn/agency/adgo.html', {"facebook_adset": facebook_adset,
 													 "source": source,
 													 "campaign": campaign,
+													 "term": term,
+													 "content": content,
 													 "lead_source": "OP",
 													 "discount_code": "TELVI"
 													 })
@@ -1779,12 +1822,16 @@ class OnlinePayment(View):
 
 		source = request.GET.get('utm_source')
 		campaign = request.GET.get('utm_campaign')
+		term = request.GET.get('utm_term')
+		content = request.GET.get('utm_content')
 		return render(request, 'vn/online_payment.html', {"facebook_adset": facebook_adset,
-														  "source": source,
-														  "campaign": campaign,
-														  "lead_source": "OP1",
-														  "discount_code": "TELVI"
-														  })
+													 "source": source,
+													 "campaign": campaign,
+													 "term": term,
+													 "content": content,
+													 "lead_source": "OP1",
+													 "discount_code": "TELVI"
+													 })
 
 
 class ElsaVNTest(View):
@@ -1798,9 +1845,13 @@ class ElsaVNTest(View):
 
 		source = request.GET.get('utm_source')
 		campaign = request.GET.get('utm_campaign')
+		term = request.GET.get('utm_term')
+		content = request.GET.get('utm_content')
 		return render(request, 'vn/new_index_test.html', {"facebook_adset": facebook_adset,
 													 "source": source,
 													 "campaign": campaign,
+													 "term": term,
+													 "content": content,
 													 "lead_source": "LP1"
 													 })
 		# return render(request, 'vn/index.html', {
@@ -1819,11 +1870,15 @@ class FamilyPromotion(View):
 
 		source = request.GET.get('utm_source', '')
 		campaign = request.GET.get('utm_campaign', '')
-		logger.info("User visit landing page LP5-Bame from adset: {} - source: {} - campaign: {}".format(facebook_adset, source,
-																						   campaign))
+		term = request.GET.get('utm_term')
+		content = request.GET.get('utm_content')
+		logging.info("User visit landing page LP5-Bame from adset: {} - source: {} - campaign: {} - term: {} - content: {}".format(facebook_adset, source,
+																						   campaign, term, content))
 		return render(request, 'vn/family_promotion.html', {"facebook_adset": facebook_adset,
 													 "source": source,
 													 "campaign": campaign,
+													 "term": term,
+													 "content": content,
 													 "lead_source": "lp5-bame"
 													 })
 		# return render(request, 'vn/index.html', {
@@ -1843,11 +1898,15 @@ class ElsaVNOneYear(View):
 
 		source = request.GET.get('utm_source', '')
 		campaign = request.GET.get('utm_campaign', '')
-		logger.info("User visit landing page vn-1-year from adset: {} - source: {} - campaign: {}".format(facebook_adset, source,
-																						   campaign))
+		term = request.GET.get('utm_term')
+		content = request.GET.get('utm_content')
+		logging.info("User visit landing page vn-1-year from adset: {} - source: {} - campaign: {} - term: {} - content: {}".format(facebook_adset, source,
+																						   campaign, term, content))
 		return render(request, 'vn/new_index_split_price.html', {"facebook_adset": facebook_adset,
 													 "source": source,
 													 "campaign": campaign,
+													 "term": term,
+													 "content": content,
 													 "lead_source": "LP4-1-year",
 													 "is_one_year": True,
 													 "discount_code": "TELVI"
@@ -1864,9 +1923,13 @@ class ElsaVNLifetime(View):
 
 		source = request.GET.get('utm_source')
 		campaign = request.GET.get('utm_campaign')
+		term = request.GET.get('utm_term')
+		content = request.GET.get('utm_content')
 		return render(request, 'vn/new_index_split_price.html', {"facebook_adset": facebook_adset,
 													 "source": source,
 													 "campaign": campaign,
+													 "term": term,
+													 "content": content,
 													 "lead_source": "LP3-lifetime",
 													 "is_one_year": False,
 													 })
@@ -3168,6 +3231,8 @@ class AjaxPayment(View):
 			facebook_adset = request.POST.get('facebook_adset')
 			utm_source = request.POST.get('source')
 			utm_campaign = request.POST.get('campaign')
+			utm_content = request.POST.get('content')
+			utm_term = request.POST.get('term')
 			discount_code = request.POST.get('discount_code')
 			logger.debug("discount_code: ", discount_code)
 			logger.debug("source: ", utm_source)
@@ -3175,7 +3240,13 @@ class AjaxPayment(View):
 			logger.debug("error error", e)
 			logger.debug("Get Post params failed: ", e)
 		try:
-			lead = Leads(email=email, name=name, phone=phone, membership=membership, lead_source=discount_code,utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign)
+			lead = Leads(
+				email=email, name=name, phone=phone,
+				membership=membership, lead_source=discount_code,
+				utm_source=utm_source, facebook_adset=facebook_adset,
+				utm_campaign=utm_campaign, utm_content=utm_content,
+				utm_term=utm_term
+			)
 			lead.save()
 		except Exception as e:
 			logging.exception(e)
@@ -3194,6 +3265,8 @@ class AjaxPayment(View):
 				"FB_AD_SET": facebook_adset,
 				"UTM_Source": utm_source,
 				"UTM_Campaign": utm_campaign,
+				"UTM_Content": utm_content,
+				"UTM_Term": utm_term,
 			}
 			]
 		}
