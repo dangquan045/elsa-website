@@ -3,14 +3,23 @@ from django.shortcuts import render
 from django.conf import settings
 from django.views import View
 from api.models import CodID
+from zohoelsa.models import Leads
 from api.config import voucher_json, prices, discount
-from elsawebsite.payment import (send_to_fpt_cod, update_deal_on_zoho, send_email, post_to_gsheet, convert_lead_to_deal,
-                                 get_contact_id_from_deal_zoho, get_info_from_contact_zoho)
+from elsawebsite.payment import (
+    send_to_fpt_cod,
+    update_deal_on_zoho,
+    send_email,
+    post_to_gsheet,
+    convert_lead_to_deal,
+    get_contact_id_from_deal_zoho,
+    get_info_from_contact_zoho)
 import hashlib
 import json
 import logging
 import requests
-
+from elsawebsite.utilities_views import (
+    refresh_token, get_token
+)
 
 class Vouchers(View):
     def create_voucher(self, session_token, voucher_json):
@@ -20,7 +29,11 @@ class Vouchers(View):
         body = voucher_json
         print(body)
         try:
-            response = requests.post(VOUCHER_URL, headers=headers, json=body, verify=False)
+            response = requests.post(
+                VOUCHER_URL,
+                headers=headers,
+                json=body,
+                verify=False)
             print("response", response.text)
             obj = json.loads(response.text)
 
@@ -34,7 +47,8 @@ class Vouchers(View):
         headers = {"x-access-token": TOKEN}
         body = {"email": "voucher@elsanow.io", "password": "vienvien2elsa"}
         try:
-            response = requests.post(LOGIN_URL, headers=headers, json=body, verify=False)
+            response = requests.post(
+                LOGIN_URL, headers=headers, json=body, verify=False)
             session_token = json.loads(response.text)['session']
             return session_token
         except Exception as e:
@@ -46,7 +60,12 @@ class FPTGetCode(View):
     get_session_token = Vouchers.get_session_token
     create_voucher = Vouchers.create_voucher
 
-    def check_hash(self, hash_param, membership_param, phone_param, content_sms):
+    def check_hash(
+            self,
+            hash_param,
+            membership_param,
+            phone_param,
+            content_sms):
         m = hashlib.sha256()
         m.update(bytes(phone_param, 'utf-8'))
         m.update(bytes(content_sms, 'utf-8'))
@@ -88,18 +107,25 @@ class FPTGetCode(View):
         except Exception as e:
             deal_id = 0
 
-        if not self.check_hash(hash_param, membership_param, phone_param, content_sms):
-            return HttpResponse(json.dumps({"msg": "invalid hash"}), content_type='application/json', status=403)
+        if not self.check_hash(
+                hash_param,
+                membership_param,
+                phone_param,
+                content_sms):
+            return HttpResponse(json.dumps(
+                {"msg": "invalid hash"}), content_type='application/json', status=403)
 
         if not self.check_membership(membership_param):
-            return HttpResponse(json.dumps({"msg": "invalid membership"}), content_type='application/json', status=400)
+            return HttpResponse(json.dumps(
+                {"msg": "invalid membership"}), content_type='application/json', status=400)
 
         if not self.check_phone(phone_param):
-            return HttpResponse(json.dumps({"msg": "phone must be 10 digits"}), content_type='application/json',
-                                status=400)
+            return HttpResponse(json.dumps(
+                {"msg": "phone must be 10 digits"}), content_type='application/json', status=400)
 
         # if (not self.check_content_sms(content_sms)):
-        # 	return HttpResponse(json.dumps({"msg" : "invalid content_sms"}), content_type='application/json', status = 404)
+        # return HttpResponse(json.dumps({"msg" : "invalid content_sms"}),
+        # content_type='application/json', status = 404)
         subprefix = 'LI'
         if membership_param == 'one_year_credit':
             subprefix = '1Y'
@@ -125,10 +151,16 @@ class FPTGetCode(View):
         if contact_id:
             customer_info = get_info_from_contact_zoho(contact_id)
             if customer_info['Email']:
-                send_email(customer_info['Email'], customer_info['Email'], voucher, 'TELVI', 'VN')
+                send_email(
+                    customer_info['Email'],
+                    customer_info['Email'],
+                    voucher,
+                    'TELVI',
+                    'VN')
 
         update_deal_on_zoho(deal_id, voucher)
-        return HttpResponse(json.dumps({'voucher': voucher[0]}), content_type='application/json', status=200)
+        return HttpResponse(json.dumps(
+            {'voucher': voucher[0]}), content_type='application/json', status=200)
 
 
 class WebhookZoho(View):
@@ -146,22 +178,65 @@ class WebhookZoho(View):
         stage = request.POST.get('stage', '')
 
         if token_hook != settings.WEBHOOK_ZOHO_TOKEN:
-            return HttpResponse(json.dumps({'msg': "invalid hash"}), content_type='application/json',
-                                status=401)
+            return HttpResponse(json.dumps(
+                {'msg': "invalid hash"}), content_type='application/json', status=401)
         if payment_method != 'COD':
-            return HttpResponse(json.dumps({'msg': "Payment method must be COD"}), content_type='application/json',
-                                status=400)
+            return HttpResponse(json.dumps(
+                {'msg': "Payment method must be COD"}), content_type='application/json', status=400)
         membership = 'lifetime_membership'
-        if package_sold.lower() == 'khoá học nói tiếng anh elsa 1 năm' or package_sold.lower() == 'one_year_credit':
+        if package_sold.lower() == 'khoá học nói tiếng anh elsa 1 năm' or package_sold.lower(
+        ) == 'one_year_credit':
             membership = 'one_year_credit'
 
-        if package_sold.lower() == 'khoá học nói tiếng anh elsa 6 tháng' or package_sold.lower() == 'six_months_credit':
+        if package_sold.lower() == 'khoá học nói tiếng anh elsa 6 tháng' or package_sold.lower(
+        ) == 'six_months_credit':
             membership = 'six_months_credit'
 
-        if package_sold.lower() == 'khoá học nói tiếng anh elsa 3 tháng' or package_sold.lower() == 'three_months_credit':
+        if package_sold.lower() == 'khoá học nói tiếng anh elsa 3 tháng' or package_sold.lower(
+        ) == 'three_months_credit':
             membership = 'three_months_credit'
 
-        if package_sold.lower() == 'khoá học nói tiếng anh elsa 1 tháng' or package_sold.lower() == 'one_month_credit':
+        if package_sold.lower() == 'khoá học nói tiếng anh elsa 1 tháng' or package_sold.lower(
+        ) == 'one_month_credit':
             membership = 'one_month_credit'
         send_to_fpt_cod(deal_name, email, phone, membership, deal_id, stage)
-        return HttpResponse(json.dumps({'voucher': "TESTFPTVOUCHERCODE"}), content_type='application/json', status=200)
+        return HttpResponse(json.dumps(
+            {'voucher': "TESTFPTVOUCHERCODE"}), content_type='application/json', status=200)
+
+
+class LeadToDealView(View):
+
+    def post(self, request):
+       
+        token_hook = request.POST.get('Token-Hook', '')
+        lead_id = request.POST.get('lead_id', '')
+        deal_id = request.POST.get('deal_id', '')
+        if token_hook != settings.WEBHOOK_ZOHO_TOKEN:
+            logging.warning('Token hook is not exist')
+            return HttpResponse(json.dumps(
+                {'msg': "invalid hash"}), content_type='application/json', status=401)
+    
+        if (
+            lead_id != ''
+            or deal_id != ''
+        ):
+            logging.warning('Lead id or Deal id is not exist')
+            return HttpResponse(json.dumps(
+                {'msg': "lead id or deal id is not exist"}), content_type='application/json', status=400)
+
+        lead_obj = Leads.objects.filter(
+            CRMID=lead_id
+        ).first()
+        if not lead_obj:
+            logging.warning('Data is not exist with lead_id: {}'.format(lead_id))
+            return HttpResponse(json.dumps(
+                {'msg': "Data is not exist "}), content_type='application/json', status=404)
+        try:
+            Leads.objects.filter(id=lead_obj.id).update(deal_id=deal_id)
+        except Exception as e:
+            logging.exception(e)
+            return HttpResponse(json.dumps(
+                {'msg': str(e)}), content_type='application/json', status=500)
+        logging.info('Update deal id into Leads successfully')
+        return HttpResponse(json.dumps(
+            {'msg': 'Update dead_id successfully'}), content_type='application/json', status=200)

@@ -42,13 +42,17 @@ def send_email(name, to_email, voucher_list, discount_code, country):
 def login_to_fpt():
     FPT_LOGIN_URL = settings.SMS_SERVICE_URL + '/api/v1/login'
     body = {"email": 'admin@gmail.com', "password": '123456'}
-    response = requests.post(FPT_LOGIN_URL, json=body)
+    try:
+        response = requests.post(FPT_LOGIN_URL, json=body)
+    except Exception as e:
+        logging.exception(e)
     token = False
     try:
         if json.loads(response.text)['status'] == 'success':
             token = json.loads(response.text)['data']['token']
     except Exception as e:
         token = ''
+        logging.exception(e)
 
     return token
 
@@ -61,7 +65,10 @@ def send_to_fpt(name, email, voucher_list, phone, membership, payment_method):
             body = {"phone": phone, "payment_method": payment_method, "email": email, "name": name, "payment_status": 1,
                     "delivery_status_code": 0, "product_code": membership, "voucher_code": voucher}
             headers = {"Authorization": 'Bearer %s' % token}
-            response = requests.post(FPT_API_URL, headers=headers, json=body)
+            try:
+                response = requests.post(FPT_API_URL, headers=headers, json=body)
+            except Exception as e:
+                logging.exception(e)
 
 
 def send_to_fpt_cod(name, email, phone, membership, deal_id, stage):
@@ -71,7 +78,10 @@ def send_to_fpt_cod(name, email, phone, membership, deal_id, stage):
         body = {"phone": phone, "payment_method": 'COD', "email": email, "name": name, "payment_status": 0,
                 "delivery_status_code": 0, "product_code": membership, "deal_id": deal_id, "stage": stage}
         headers = {"Authorization": 'Bearer %s' % token}
-        response = requests.post(FPT_API_URL, headers=headers, json=body)
+        try:
+            response = requests.post(FPT_API_URL, headers=headers, json=body)
+        except Exception as e:
+            logging.exception(e)
 
 
 def update_cod_success(voucher_list, fpt_id):
@@ -81,7 +91,10 @@ def update_cod_success(voucher_list, fpt_id):
         body = {"phone": phone, "payment_method": 'COD', "email": email, "name": name, "payment_status": 0,
                 "delivery_status_code": 0, "product_code": membership, "deal_id": deal_id}
         headers = {"Authorization": 'Bearer %s' % token}
-        response = requests.post(FPT_API_URL, headers=headers, json=body)
+        try:
+            response = requests.post(FPT_API_URL, headers=headers, json=body)
+        except Exception as e:
+                logging.exception(e)
 
 
 def post_to_gsheet(tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, device,
@@ -160,12 +173,15 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
             }
         ]
     }
-    response = requests.post(url, json=data, headers=headers)
+    try:
+        response = requests.post(url, json=data, headers=headers)
+    except Exception as e:
+        logging.exception(e)
     try:
         deal_id = json.loads(response.text)['data'][0]['Deals']
         update_deal_on_zoho(deal_id, voucher_list)
     except Exception as e:
-        logging.error(e)
+        logging.exception(e)
     return True
 
 
@@ -185,7 +201,10 @@ def update_deal_on_zoho(record_id, voucher_list):
             }
         ]
     }
-    response = requests.put(url, json=data, headers=headers)
+    try:
+        response = requests.put(url, json=data, headers=headers)
+    except Exception as e:
+        logging.exception(e)
     return True
 
 
@@ -206,7 +225,10 @@ def update_payment_deal_on_zoho(record_id, voucher_list, method):
             }
         ]
     }
-    response = requests.put(url, json=data, headers=headers)
+    try:
+        response = requests.put(url, json=data, headers=headers)
+    except Exception as e:
+        logging.exception(e)
     return True
 
 
@@ -214,7 +236,10 @@ def get_contact_id_from_deal_zoho(record_id):
     token = get_token()
     url = "https://www.zohoapis.com/crm/v2/Deals/" + record_id + "?fields=Contact_Name"
     headers = {"Authorization": "Zoho-oauthtoken " + token}
-    response = requests.get(url, headers=headers)
+    try:
+        response = requests.get(url, headers=headers)
+    except Exception as e:
+        logging.exception(e)
     try:
         contact_id = json.loads(response.text)['data'][0]['Contact_Name']['id']
     except Exception as e:
@@ -226,7 +251,10 @@ def get_deal_from_deal_zoho(record_id):
     token = get_token()
     url = "https://www.zohoapis.com/crm/v2/Deals/" + record_id
     headers = {"Authorization": "Zoho-oauthtoken " + token}
-    response = requests.get(url, headers=headers)
+    try:
+        response = requests.get(url, headers=headers)
+    except Exception as e:
+        logging.exception(e)
     try:
         deal_info = json.loads(response.text)['data'][0]
     except Exception as e:
@@ -238,7 +266,10 @@ def get_info_from_contact_zoho(contact_id):
     token = get_token()
     url = "https://www.zohoapis.com/crm/v2/Contacts/" + contact_id + "?fields=Email,Phone,Full_Name"
     headers = {"Authorization": "Zoho-oauthtoken " + token}
-    response = requests.get(url, headers=headers)
+    try:
+        response = requests.get(url, headers=headers)
+    except Exception as e:
+        logging.exception(e)
     try:
         info = json.loads(response.text)['data'][0]
     except Exception as e:

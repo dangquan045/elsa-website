@@ -186,7 +186,7 @@ AUTH_PASSWORD_VALIDATORS = [
 	},
 ]
 
-# LOGDNA
+# add LOGDNA
 LOGDNA_ENABLED = True
 LOGDNA_INGESTION_KEY = '1a1a5dc71b30082a25f9ed4dc3a565d5'
 
@@ -229,7 +229,6 @@ LOGGING = {
 if not LOGDNA_ENABLED:
 	LOGGING['handlers'].pop('logdna')
 	LOGGING['loggers'].pop('')
-
 
 # Internationalization
 # https://docs.djangoproject.com/en/1.9/topics/i18n/

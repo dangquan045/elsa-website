@@ -25,6 +25,7 @@ class Leads(models.Model):
 	lead_source = models.CharField(max_length=30)
 	address = models.CharField(max_length=100)
 	CRMID = models.CharField(max_length=100)
+	deal_id = models.CharField(max_length=100, blank=True, null=True)
 	utm_source = models.CharField(max_length=100, null=True)
 	utm_campaign = models.CharField(max_length=100, null=True)
 	utm_term = models.CharField(max_length=100, null=True)

@@ -1,6 +1,12 @@
 {% extends "pages/base_payment.html" %}
 {% load static %}
 {% load i18n %}
+{%block scriptFB%}
+<script>
+    fbq('init', '325175681738700');
+    fbq('track', 'CompleteOnlinePayment')
+</script>
+{%endblock%}
 {%block style%}
 <style type="text/css"> body,
     p,
