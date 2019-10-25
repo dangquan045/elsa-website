@@ -313,7 +313,8 @@ urlpatterns += i18n_patterns(
 	url(r"^holidaySpecial$", views.HolidaySpecial.as_view(), name="holidaySpecial"),
 	url(r"^day7special$", views.Day7SpecialEN.as_view(), name="day7special-en"),
 	url(r"^welcomespecial$", views.WelcomeSpecialEN.as_view(), name="welcomespecial"),
-	url(r"^invite-friend$", views.InviteFriend.as_view(), name="invite-friend"),
+	url(r"^invite-friend$", views.InviteFriend.as_view(), name = "invite-friend"),
+	url(r"^elsab2bsolution$", views.LandingPageB2BView.as_view(), name = "elsab2bsolution"),
 ) + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
 
 # admin reset password
