@@ -1324,8 +1324,8 @@ class AjaxPayment(View):
 			utm_source = request.POST.get('source')
 			utm_campaign = request.POST.get('campaign')
 			discount_code = request.POST.get('discount_code')
-			logger.info("{} purchased {} for {} from {} through facebook_adset {} with discount_code {}. Campaign: {}".format(email,
-																															  memberships, utm_source, facebook_adset, discount_code, utm_campaign)
+			logger.info("{} purchased {} from {} through facebook_adset {} with discount_code {}. Campaign: {}".format(email,
+				membership, utm_source, facebook_adset, discount_code, utm_campaign)
 						)
 		except Exception as e:
 			logger.error("Get Post params failed: ", e)
