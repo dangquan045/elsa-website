@@ -1630,7 +1630,7 @@ class ElsaVNSPECIAL(View):
 		campaign = request.GET.get('utm_campaign', '')
 		term = request.GET.get('utm_term')
 		content = request.GET.get('utm_content')
-		logging.info("User visit landing page vn-special from adset: {} - source: {} - campaign: {} - term: {} - content: {}".format(facebook_adset, source,
+		logger.info("User visit landing page vn-special from adset: {} - source: {} - campaign: {} - term: {} - content: {}".format(facebook_adset, source,
 																						   campaign, term, content))
 		return render(request, 'vn/vn_alternate_options.html', {"facebook_adset": facebook_adset,
 													 "source": source,
@@ -1705,7 +1705,7 @@ class ElsaVN(View):
 		campaign = request.GET.get('utm_campaign', '')
 		term = request.GET.get('utm_term')
 		content = request.GET.get('utm_content')
-		logging.info("User visit landing page VN from adset: {} - source: {} - campaign: {} - term: {} - content: {}".format(
+		logger.info("User visit landing page VN from adset: {} - source: {} - campaign: {} - term: {} - content: {}".format(
 			facebook_adset, source, campaign, term, content)
 		)
 		return render(request, 'vn/new_index.html', {"facebook_adset": facebook_adset,
@@ -1754,8 +1754,8 @@ class LearnWithAI(View):
 		campaign = request.GET.get('utm_campaign', '')
 		term = request.GET.get('utm_term')
 		content = request.GET.get('utm_content')
-		logging.info("User visit landing page Learn with AI from adset: {} - source: {} - campaign: {} - term: {} - content: {}".format(facebook_adset, source,
-																						   campaign, term, content))
+		logger.info("User visit landing page Learn with AI from adset: {} - source: {} - campaign: {} - term: {} - content: {}".format(facebook_adset, source, campaign, term, content))
+
 		return render(request, 'vn/learn_with_ai.html', {"facebook_adset": facebook_adset,
 													 "source": source,
 													 "campaign": campaign,
@@ -1778,8 +1778,8 @@ class SpeakWithAI(View):
 		term = request.GET.get('utm_term')
 		content = request.GET.get('utm_content')
 
-		logging.info("User visit landing page Speak with AI from adset: {} - source: {} - campaign: {} - term: {} - content: {}".format(facebook_adset, source,
-																						   campaign, term, content))
+		logger.info("User visit landing page Speak with AI from adset: {} - source: {} - campaign: {} - term: {} - content: {}".format(facebook_adset, source, campaign, term, content))
+
 		return render(request, 'vn/speak_with_ai.html', {"facebook_adset": facebook_adset,
 													 "source": source,
 													 "campaign": campaign,
@@ -1788,6 +1788,7 @@ class SpeakWithAI(View):
 													 "lead_source": "LP10",
 													 "discount_code": "TELVI"
 													 })
+
 
 class Adgo(View):
 	def get(self, request):
@@ -1872,8 +1873,7 @@ class FamilyPromotion(View):
 		campaign = request.GET.get('utm_campaign', '')
 		term = request.GET.get('utm_term')
 		content = request.GET.get('utm_content')
-		logging.info("User visit landing page LP5-Bame from adset: {} - source: {} - campaign: {} - term: {} - content: {}".format(facebook_adset, source,
-																						   campaign, term, content))
+		logger.info("User visit landing page LP5-Bame from adset: {} - source: {} - campaign: {} - term: {} - content: {}".format(facebook_adset, source, campaign, term, content))
 		return render(request, 'vn/family_promotion.html', {"facebook_adset": facebook_adset,
 													 "source": source,
 													 "campaign": campaign,
@@ -1881,10 +1881,6 @@ class FamilyPromotion(View):
 													 "content": content,
 													 "lead_source": "lp5-bame"
 													 })
-		# return render(request, 'vn/index.html', {
-		# 'paypal_ID': '2PJCQ3AV6RLFA',
-		# # 'membership': 'lifetime_membership'
-		# })
 
 
 class ElsaVNOneYear(View):
@@ -1900,8 +1896,8 @@ class ElsaVNOneYear(View):
 		campaign = request.GET.get('utm_campaign', '')
 		term = request.GET.get('utm_term')
 		content = request.GET.get('utm_content')
-		logging.info("User visit landing page vn-1-year from adset: {} - source: {} - campaign: {} - term: {} - content: {}".format(facebook_adset, source,
-																						   campaign, term, content))
+		logger.info("User visit landing page vn-1-year from adset: {} - source: {} - campaign: {} - term: {} - content: {}".format(facebook_adset, source, campaign, term, content))
+
 		return render(request, 'vn/new_index_split_price.html', {"facebook_adset": facebook_adset,
 													 "source": source,
 													 "campaign": campaign,
@@ -3220,7 +3216,7 @@ class AjaxPayment(View):
 		try:
 			OAUTH_TOKEN = _getToken()
 		except Exception as e:
-			logging.exception(e)
+			logger.exception(e)
 			OAUTH_TOKEN = _refreshToken()
 		try:
 			# request.session["access_token"] = Payment.get_oauth_token()
@@ -3249,7 +3245,7 @@ class AjaxPayment(View):
 			)
 			lead.save()
 		except Exception as e:
-			logging.exception(e)
+			logger.exception(e)
 
 		url = "https://www.zohoapis.com/crm/v2/Leads"
 
@@ -3279,7 +3275,7 @@ class AjaxPayment(View):
 			lead.save()
 			return HttpResponse(json.dumps({'record_id' : id}), content_type='application/json')
 		except Exception as e:
-			logging.exception(e)
+			logger.exception(e)
 			return HttpResponse(json.dumps({'record_id' : ''}), content_type='application/json')
 class Dashboard(View):
 	def get(self, request):
@@ -4057,7 +4053,7 @@ class MomoReturn(View):
 			obj = json.loads(response.text)
 			return obj["vouchers"]
 		except:
-			logging.error('cant get voucher from server')
+			logger.error('cant get voucher from server')
 			raise Exception('[500] Internal Server Error. Please contact support@elsanow.io')
 
 
@@ -4332,7 +4328,7 @@ class PaymentDeal(View):
 				lead_source = ''
 
 			except Exception as e:
-				logging.exception(e)
+				logger.exception(e)
 				return HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'))
 			if not email:
 				return HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'))
@@ -4380,7 +4376,7 @@ class PaymentDeal(View):
 								  'is_mobile': is_mobile
 							  })
 			except Exception as e:
-				logging.exception(e)
+				logger.exception(e)
 
 				order_for_payoo = self.genarate_payoo_order(amount_order, order_description, membership, name, phone, email,
 															deal_id, lead_source)
@@ -4494,7 +4490,7 @@ class PayooForm(View):
 			payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
 			return HttpResponse(json.dumps({'order_for_payoo': order_for_payoo, 'payoo_checksum': payoo_checksum}), content_type='application/json')
 		except Exception as e:
-			logging.exception(e)
+			logger.exception(e)
 
 			order_for_payoo = self.genarate_payoo_order(amount_order, order_description, membership, name, phone, email,
 														deal_id, lead_source)
@@ -4560,11 +4556,11 @@ class Logit(View):
 			message = request.POST.get('message', '')
 			level = request.POST.get('level', 'info')
 			if level == "critical":
-				logging.critical(message)
+				logger.critical(message)
 			elif level == "error":
-				logging.error(message)
+				logger.error(message)
 			elif level == "warn":
-				logging.warn(message)
+				logger.warn(message)
 			elif level == "info":
 				logger.info(message)
 			elif level == "debug":
