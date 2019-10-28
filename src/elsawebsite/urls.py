@@ -265,9 +265,9 @@ urlpatterns = [
 
 	# google verification
 	url(r"^googlec7e62fe3a5ce64c9.html$", views.GoogleSearch.as_view(), name="googlec7e62fe3a5ce64c9"),
-	url(r"^googlec54ae7914c848522$", views.GoogleVerify.as_view(), name="googlec54ae7914c848522"),
-
-
+	url(r"^googlec54ae7914c848522$", views.GoogleVerify.as_view(), name = "googlec54ae7914c848522"),
+    url(r"^google2a9ad405b71d4177$", views.GoogleVerifyView.as_view(), name = "google2a9ad405b71d4177"),
+    
 	url(r"^ajax-payment", utilities_views.AjaxPayment.as_view(), name="ajax-payment"),
 
 	url(r"^v2/home", views.Homev2.as_view(), name="v2-home"),
