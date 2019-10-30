@@ -450,9 +450,14 @@ class NewPayment(View):
 				account = "US Account"
 			utm_source = request.POST.get('source')
 			utm_campaign = request.POST.get('campaign')
-			logger.info("{} purchased {} for {} from {} through facebook_adset {} with discount_code {}. gclid_field {}".format(email, memberships,
-																																lead_source, facebook_adset, discount_code, gclid_field)
-						)
+
+			utm_content = request.POST.get('content')
+			utm_term = request.POST.get('term')
+
+			logger.info("{} purchased {} for {} from {} through facebook_adset {} with discount_code {}. gclid_field {} utm_content {} utm_term {}".format(
+				email, memberships,
+				lead_source, facebook_adset, discount_code, gclid_field, utm_content, utm_term
+				))
 		except Exception as e:
 			logger.error("Failed to parse request.POST: %s" % e)
 
@@ -466,8 +471,11 @@ class NewPayment(View):
 
 		# save lead to database
 		try:
-			lead = Leads(email=email, name=name, phone=phone, membership=membership, lead_source=lead_source,
-						 utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign)
+			lead = Leads(
+				email=email, name=name, phone=phone, membership=membership, lead_source=lead_source,
+				utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign,
+				utm_content=utm_content, utm_term=utm_term
+			)
 			lead.save()
 			logger.info("Sync lead to database %s" % lead)
 		except Exception as e:
@@ -489,6 +497,8 @@ class NewPayment(View):
 					"FB_AD_SET": facebook_adset,
 					"UTM_Source": utm_source,
 					"UTM_Campaign": utm_campaign,
+					"UTM_Content": utm_content,
+					"UTM_Term": utm_term,
 					"GCLID_Field": gclid_field,
 				}
 			]
