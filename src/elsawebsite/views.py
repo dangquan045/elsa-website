@@ -2510,7 +2510,7 @@ class PayPal(View):
 
 		else:
 			try:
-				influencer = Influencer.objects.get(discount_code=discount_code)
+				influencer = Influencer.get(discount_code=discount_code)
 				sheet = client.open_by_key(influencer.gsheet_id).sheet1
 				now = datetime.datetime.now()
 				month = now.strftime("%m")

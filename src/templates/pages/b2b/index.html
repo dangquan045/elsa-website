@@ -5,8 +5,7 @@
     <meta charset="utf-8">
     <!--[if IE]><meta http-equiv="X-UA-Compatible" content="IE=edge, chrome=1"><![endif]-->
     <title>
-        {% block title %}
-        {% endblock %}
+        {{title}}
     </title>
     <meta name="description" content="">
     <meta name="keywords" content="">
@@ -15,7 +14,16 @@
     <meta name="keywords" content="nói Tiếng Anh, học Tiếng Anh, phần mềm học Tiếng Anh, ứng dụng học nói Tiếng Anh, ứng dụng học Tiếng Anh, trí tuệ nhân tạo" />
     <meta name="author" content="">
     <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, minimal-ui">
-
+    <meta name="robots" content="INDEX,FOLLOW" />
+    <meta name="revisit-after" content="1 days" />
+    <!-- FAVICON AND TOUCH ICONS  -->
+	<link rel="shortcut icon" href="{% static 'assets/ico.ico/favicon-32x32.png' %}" type="image/x-icon">
+	<link rel="icon" href="{% static 'assets/ico.ico/favicon-32x32.png' %}" type="image/x-icon">
+	<link rel="apple-touch-icon" sizes="152x152" href="{% static 'assets/ico.ico/apple-icon-152x152.png' %}">
+	<link rel="apple-touch-icon" sizes="120x120" href="{% static 'assets/ico.ico/apple-icon-120x120.png' %}">
+	<link rel="apple-touch-icon" sizes="76x76" href="{% static 'assets/ico.ico/apple-icon-76x76.png' %}">
+    <link rel="apple-touch-icon" href="{% static 'assets/ico.ico/favicon-32x32.png'%}">
+    
     <link href="{% static 'assets/vn/lp10/css/bootstrap-grid.css' %}" rel="stylesheet">
     <link href="{% static 'assets/vn/lp10/css/libs.css' %}" rel="stylesheet">
     <link href="{% static 'assets/css/b2b/style.css' %}" rel="stylesheet">
@@ -36,6 +44,16 @@
 
     </style>
     <link rel="canonical" href="https://elsaspeak.com/" />
+    <!-- optimize hreflang -->
+    {% if request and request.path %}
+        {% if LANGUAGE_CODE == 'vi' %}
+            <link rel="alternate" hreflang="vi-vn" href="https://elsaspeak.com{{request.path}}" />
+        {% elif LANGUAGE_CODE == 'ja' %}
+            <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com{{request.path}}" />
+        {% else %}
+            <link rel="alternate" hreflang="en-vn" href="https://elsaspeak.com{{request.path}}" />
+        {% endif %}
+    {% endif %}
 </head>
 <body>
 <div id="wrapper">
