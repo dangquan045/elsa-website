@@ -2505,8 +2505,8 @@ class PayPal(View):
 			sheet = client.open_by_key('1G9WToxOG0DnW80GsyeHkljVXBDIFX69sQjuH9D5fvAM').sheet1
 			now = datetime.datetime.now()
 			month = now.strftime("%m")
-			row = [membership, voucher, formatted_date, amt, discount_percent, month, "PayPal"]
-			sheet.insert_row(row, index=2)
+			row = [membership, voucher, customer_email, formatted_date, month, (discount_percent*.01), discount_code, amt, gross_revenue, device]
+			rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
 		else:
 			try:
@@ -2557,7 +2557,6 @@ class PayPal(View):
 		except Exception as e:
 			logger.debug("Post to g sheet Error: ", e)
 			logger.debug("post_to_rev_tracking failed: ", [membership, voucher_list, customer_email, formatted_date, discount_code])
-			logger.debug("post_to_rev_tracking failed: ", [membership, voucher_list, customer_email, formatted_date, discount_code])
 		sheet = client.open('Automated Voucher Record').sheet1
 		month = sheet.cell(2, 8, value_render_option='FORMULA').value
 		for voucher in voucher_list:
@@ -2591,7 +2590,6 @@ class PayPal(View):
 				page_template = 'pages/paypal.html'
 		except Exception as e:
 			logger.debug("get IP failed: ", e)
-			logger.debug("get IP failed: ", e)
 			page_template = 'pages/paypal.html'
 
 		url = "https://www.paypal.com/cgi-bin/webscr"
@@ -2601,7 +2599,6 @@ class PayPal(View):
 			amt = request.GET.get('amt')
 			discount_code = request.GET.get('item_number')
 		except Exception as e:
-			logger.debug("get params failed: ", e)
 			logger.debug("get params failed: ", e)
 
 		identity_token = "nTrjlVA_ckSKqLWSpmbovM41zikLUhjzglf4m1naet9GAwauc8HNsTKCEeC"
@@ -2618,7 +2615,6 @@ class PayPal(View):
 		try:
 			paypal_response = requests.post(url, body)
 		except Exeption as e:
-			logger.debug("Post to paypal failed: ", e)
 			logger.debug("Post to paypal failed: ", e)
 
 		fields = paypal_response.text.split('\n')
@@ -2644,12 +2640,12 @@ class PayPal(View):
 				amt == 59.99 or amt == 38.56 or amt == 55.99 or amt == 53.02):
 				membership = 'one_year_credit'
 			elif (amt == 17.52 or amt == 16.19 or amt == 17.99 or
-				amt == 21.34 or amt == 18.99 or amt == 16.99):
+				amt == 21.34 or amt == 18.99 or amt == 16.99 or amt == 1599): #1599 THB
 				membership = 'six_months_credit'
 			elif (amt == 8.99 or amt == 8.09 or amt == 12.46 or
-				amt == 11.49 or amt == 9.99 or amt == 17.21):
+				amt == 11.49 or amt == 9.99 or amt == 17.21 or amt == 519): #519 THB
 				membership = 'three_months_credit'
-			elif (amt == 3.95):
+			elif (amt == 199): # 199THB
 				membership = 'one_month_credit'
 			else:
 				membership = transaction_fields['option_selection1']
