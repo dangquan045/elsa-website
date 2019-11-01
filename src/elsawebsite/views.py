@@ -3718,25 +3718,28 @@ class Test(View):
 
 
 def sitemap(request):
-	if request.method == 'GET':
-		return render(request, 'pages/sitemap/sitemap.xml')
+    if request.method == 'GET':
+        with open(os.path.join(settings.SITEMAP_PATH_DEFAUT, 'sitemap.xml')) as sitemap:
+            return HttpResponse(sitemap.read(), content_type='text/xml')
 
 # site map lang
 
 
 def sitemap_vi(request):
-	if request.method == 'GET':
-		return render(request, 'pages/sitemap/sitemap_vi.xml')
+    if request.method == 'GET':
+        with open(os.path.join(settings.SITEMAP_PATH_DEFAUT, 'sitemap_vi.xml')) as sitemap_vi:
+            return HttpResponse(sitemap_vi.read(), content_type='text/xml')
 
 
 def sitemap_en(request):
-	if request.method == 'GET':
-		return render(request, 'pages/sitemap/sitemap_en.xml')
-
+    if request.method == 'GET':
+        with open(os.path.join(settings.SITEMAP_PATH_DEFAUT, 'sitemap_en.xml')) as sitemap_en:
+            return HttpResponse(sitemap_en.read(), content_type='text/xml')
 
 def sitemap_ja(request):
-	if request.method == 'GET':
-		return render(request, 'pages/sitemap/sitemap_ja.xml')
+    if request.method == 'GET':
+        with open(os.path.join(settings.SITEMAP_PATH_DEFAUT, 'sitemap_ja.xml')) as sitemap_ja:
+            return HttpResponse(sitemap_ja.read(), content_type='text/xml')
 
 
 def unsubscribe(request):

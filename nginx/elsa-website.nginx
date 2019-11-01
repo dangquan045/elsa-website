@@ -37,6 +37,19 @@ server {
     location /assets/img/upload/ {
         autoindex on;
     }
+    #sitemap
+    location ~ ^/(sitemap.xml) {
+       root /elsa/website/static/sitemap;
+    }
+    location ~ ^/(sitemap-vi.xml) {
+       root /elsa/website/static/sitemap;
+    }
+    location ~ ^/(sitemap-en.xml) {
+       root /elsa/website/static/sitemap;
+    }
+    location ~ ^/(sitemap-ja.xml) {
+       root /elsa/website/static/sitemap;
+    }
     location / {
         # the localhost is the proxy pass for kubernetes
         #proxy_pass http://localhost:8000;
