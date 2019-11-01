@@ -2501,6 +2501,13 @@ class PayPal(View):
 			row = [membership, voucher, formatted_date, amt, discount_percent, month, "PayPal"]
 			sheet.insert_row(row, index=2)
 
+		elif discount_code == 'BDSEACTH':
+			sheet = client.open_by_key('1G9WToxOG0DnW80GsyeHkljVXBDIFX69sQjuH9D5fvAM').sheet1
+			now = datetime.datetime.now()
+			month = now.strftime("%m")
+			row = [membership, voucher, formatted_date, amt, discount_percent, month, "PayPal"]
+			sheet.insert_row(row, index=2)
+
 		else:
 			try:
 				influencer = Influencer.objects.get(discount_code=discount_code)
@@ -2628,14 +2635,22 @@ class PayPal(View):
 
 			#extract transaction fields
 			amt = float(transaction_fields['mc_gross'])
-			if (amt == 79.99 or amt == 98.99 or amt == 64 or amt == 90.26 or amt == 122.00 or amt == 72.00 or amt == 75.99 or amt == 85.81 or amt == 99.99):
+			if (amt == 79.99 or amt == 98.99 or amt == 64 or
+				amt == 90.26 or amt == 122.00 or amt == 72.00 or
+				amt == 75.99 or amt == 85.81 or amt == 99.99):
 				membership = 'lifetime_membership'
-			elif (amt == 23.99  or amt == 26.99 or amt == 29.99 or amt == 43.00 or amt == 52.99 or amt == 34.35 or amt == 59.99 or amt == 38.56 or amt == 55.99):
+			elif (amt == 23.99  or amt == 26.99 or amt == 29.99 or
+				amt == 43.00 or amt == 52.99 or amt == 34.35 or
+				amt == 59.99 or amt == 38.56 or amt == 55.99 or amt == 53.02):
 				membership = 'one_year_credit'
-			elif (amt == 17.52 or amt == 16.19 or amt == 17.99 or amt == 21.34 or amt == 18.99 or amt == 16.99):
+			elif (amt == 17.52 or amt == 16.19 or amt == 17.99 or
+				amt == 21.34 or amt == 18.99 or amt == 16.99):
 				membership = 'six_months_credit'
-			elif (amt == 8.99 or amt == 8.09 or amt == 12.46 or amt == 11.49 or amt == 9.99):
+			elif (amt == 8.99 or amt == 8.09 or amt == 12.46 or
+				amt == 11.49 or amt == 9.99 or amt == 17.21):
 				membership = 'three_months_credit'
+			elif (amt == 3.95):
+				membership = 'one_month_credit'
 			else:
 				membership = transaction_fields['option_selection1']
 			last_name = transaction_fields['last_name'].encode('utf-8')
@@ -3718,28 +3733,28 @@ class Test(View):
 
 
 def sitemap(request):
-    if request.method == 'GET':
-        with open(os.path.join(settings.SITEMAP_PATH_DEFAUT, 'sitemap.xml')) as sitemap:
-            return HttpResponse(sitemap.read(), content_type='text/xml')
+	if request.method == 'GET':
+		with open(os.path.join(settings.SITEMAP_PATH_DEFAUT, 'sitemap.xml')) as sitemap:
+			return HttpResponse(sitemap.read(), content_type='text/xml')
 
 # site map lang
 
 
 def sitemap_vi(request):
-    if request.method == 'GET':
-        with open(os.path.join(settings.SITEMAP_PATH_DEFAUT, 'sitemap_vi.xml')) as sitemap_vi:
-            return HttpResponse(sitemap_vi.read(), content_type='text/xml')
+	if request.method == 'GET':
+		with open(os.path.join(settings.SITEMAP_PATH_DEFAUT, 'sitemap_vi.xml')) as sitemap_vi:
+			return HttpResponse(sitemap_vi.read(), content_type='text/xml')
 
 
 def sitemap_en(request):
-    if request.method == 'GET':
-        with open(os.path.join(settings.SITEMAP_PATH_DEFAUT, 'sitemap_en.xml')) as sitemap_en:
-            return HttpResponse(sitemap_en.read(), content_type='text/xml')
+	if request.method == 'GET':
+		with open(os.path.join(settings.SITEMAP_PATH_DEFAUT, 'sitemap_en.xml')) as sitemap_en:
+			return HttpResponse(sitemap_en.read(), content_type='text/xml')
 
 def sitemap_ja(request):
-    if request.method == 'GET':
-        with open(os.path.join(settings.SITEMAP_PATH_DEFAUT, 'sitemap_ja.xml')) as sitemap_ja:
-            return HttpResponse(sitemap_ja.read(), content_type='text/xml')
+	if request.method == 'GET':
+		with open(os.path.join(settings.SITEMAP_PATH_DEFAUT, 'sitemap_ja.xml')) as sitemap_ja:
+			return HttpResponse(sitemap_ja.read(), content_type='text/xml')
 
 
 def unsubscribe(request):
@@ -4595,14 +4610,13 @@ class ThayGiaoThuan(View):
 													 })
 
 class LandingPageB2BView(View):
-    def get(self, request):
-        _set_vi_language(request)
-        title = ''
-        if (request.LANGUAGE_CODE == 'vi'):
-            title = "ELSA Speak - Gia Sư Trí Tuệ Nhân Tạo, Giúp Bạn Thành Thạo Tiếng Anh"
-        else:
-            title = ""
-        return render(request, 'pages/b2b/index.html', {
+	def get(self, request):
+		_set_vi_language(request)
+		title = ''
+		if (request.LANGUAGE_CODE == 'vi'):
+			title = "ELSA Speak - Gia Sư Trí Tuệ Nhân Tạo, Giúp Bạn Thành Thạo Tiếng Anh"
+		else:
+			title = ""
+		return render(request, 'pages/b2b/index.html', {
 			"title": title
 		})
-
