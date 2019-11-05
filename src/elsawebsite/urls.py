@@ -52,15 +52,8 @@ urlpatterns = [
 	url(r"^privacy$", views.PrivacyView.as_view(), name="privacy"),
 	url(r"^privacy-vn$", views.PrivacyViView.as_view(), name="privacy"),
 	url(r"^redeem$", views.RedeemVoucherView.as_view(), name="redeem"),
-	url(r"^signup$", views.SignUp.as_view(), name="signUp"),
-	url(r"^sitemap.xml$", views.sitemap, name = "sitemap"),
-
-	#site map lang
-	url(r"^sitemap-vi.xml$", views.sitemap_vi, name = "sitemap-vi"),
-	url(r"^sitemap-en.xml$", views.sitemap_en, name = "sitemap-en"),
-	url(r"^sitemap-ja.xml$", views.sitemap_ja, name="sitemap-ja"),
-
-
+	url(r"^signup$", views.SignUp.as_view(), name = "signUp"),
+	
 	url(r"^terms$", views.TermsView.as_view(), name="terms"),
 	url(r"^terms-vn$", views.TermsViView.as_view(), name="terms"),
 	url(r"^test$", views.Test.as_view(), name="test"),

@@ -17,6 +17,7 @@ server {
     #server_name www.elsaspeak.com;
 
     root /elsa/website/static;
+    set $rootstatic /var/www/elsa/static;
 
     add_header Referrer-Policy origin-when-cross-origin;
     add_header X-Header $host;
@@ -36,6 +37,10 @@ server {
     }
     location /assets/img/upload/ {
         autoindex on;
+    }
+    #sitemap
+    location ~ ^/(sitemap.*.xml)$ {
+       alias $rootstatic/sitemap/$1;
     }
     location / {
         # the localhost is the proxy pass for kubernetes

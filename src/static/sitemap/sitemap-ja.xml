@@ -1,109 +1,73 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
   <url>
-    <loc>https://elsaspeak.com/en</loc>
+    <loc>https://elsaspeak.com/ja/</loc>
     <lastmod>2019-09-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://elsaspeak.com/en/home</loc>
+    <loc>https://elsaspeak.com/ja/product-learn-english-elsa/</loc>
     <lastmod>2019-09-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://elsaspeak.com/en/products</loc>
+    <loc>https://elsaspeak.com/ja/product-learn-english-elsa-speak/</loc>
     <lastmod>2019-09-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://elsaspeak.com/en/faqs</loc>
+    <loc>https://elsaspeak.com/ja/product-b2b/</loc>
     <lastmod>2019-09-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://elsaspeak.com/en/about</loc>
+    <loc>https://elsaspeak.com/ja/about-us/</loc>
     <lastmod>2019-09-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://elsaspeak.com/en/contact</loc>
+    <loc>https://elsaspeak.com/ja/introduce/</loc>
     <lastmod>2019-09-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://elsaspeak.com/en/careers</loc>
+    <loc>https://elsaspeak.com/ja/success-stories/</loc>
     <lastmod>2019-09-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://elsaspeak.com/en/welcomespecial</loc>
+    <loc>https://elsaspeak.com/ja/faq/</loc>
     <lastmod>2019-09-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://elsaspeak.com/en/invite-friend</loc>
+    <loc>https://elsaspeak.com/ja/career/</loc>
     <lastmod>2019-09-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://elsaspeak.com/en/day7special</loc>
+    <loc>https://elsaspeak.com/ja/learn-english/</loc>
     <lastmod>2019-09-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://elsaspeak.com/en/holidaySpecial</loc>
+    <loc>https://elsaspeak.com/ja/promembership/</loc>
     <lastmod>2019-09-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://elsaspeak.com/en/emailspecial</loc>
-    <lastmod>2019-09-18</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://elsaspeak.com/en/refund-guide</loc>
-    <lastmod>2019-09-18</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://elsaspeak.com/en/promembership</loc>
-    <lastmod>2019-09-18</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://elsaspeak.com/en/testappspecial</loc>
-    <lastmod>2019-09-18</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://elsaspeak.com/en/appspecial</loc>
-    <lastmod>2019-09-18</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://elsaspeak.com/en/v2/about</loc>
-    <lastmod>2019-09-18</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://elsaspeak.com/en/v2/contact</loc>
+    <loc>https://elsaspeak.com/ja/contact/</loc>
     <lastmod>2019-09-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
