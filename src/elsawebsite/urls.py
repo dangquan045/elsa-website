@@ -53,7 +53,6 @@ urlpatterns = [
 	url(r"^privacy-vn$", views.PrivacyViView.as_view(), name="privacy"),
 	url(r"^redeem$", views.RedeemVoucherView.as_view(), name="redeem"),
 	url(r"^signup$", views.SignUp.as_view(), name = "signUp"),
-	
 	url(r"^terms$", views.TermsView.as_view(), name="terms"),
 	url(r"^terms-vn$", views.TermsViView.as_view(), name="terms"),
 	url(r"^test$", views.Test.as_view(), name="test"),
@@ -306,7 +305,8 @@ urlpatterns += i18n_patterns(
 	url(r"^holidaySpecial$", views.HolidaySpecial.as_view(), name="holidaySpecial"),
 	url(r"^day7special$", views.Day7SpecialEN.as_view(), name="day7special-en"),
 	url(r"^welcomespecial$", views.WelcomeSpecialEN.as_view(), name="welcomespecial"),
-	url(r"^invite-friend$", views.InviteFriend.as_view(), name="invite-friend"),
+	url(r"^invite-friend$", views.InviteFriend.as_view(), name = "invite-friend"),
+	url(r"^elsab2bsolution$", views.LandingPageB2BView.as_view(), name = "elsab2bsolution"),
 ) + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
 
 # admin reset password

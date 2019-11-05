@@ -1630,7 +1630,7 @@ class ElsaVNSPECIAL(View):
 		campaign = request.GET.get('utm_campaign', '')
 		term = request.GET.get('utm_term')
 		content = request.GET.get('utm_content')
-		logging.info("User visit landing page vn-special from adset: {} - source: {} - campaign: {} - term: {} - content: {}".format(facebook_adset, source,
+		logger.info("User visit landing page vn-special from adset: {} - source: {} - campaign: {} - term: {} - content: {}".format(facebook_adset, source,
 																						   campaign, term, content))
 		return render(request, 'vn/vn_alternate_options.html', {"facebook_adset": facebook_adset,
 													 "source": source,
@@ -1705,7 +1705,7 @@ class ElsaVN(View):
 		campaign = request.GET.get('utm_campaign', '')
 		term = request.GET.get('utm_term')
 		content = request.GET.get('utm_content')
-		logging.info("User visit landing page VN from adset: {} - source: {} - campaign: {} - term: {} - content: {}".format(
+		logger.info("User visit landing page VN from adset: {} - source: {} - campaign: {} - term: {} - content: {}".format(
 			facebook_adset, source, campaign, term, content)
 		)
 		return render(request, 'vn/new_index.html', {"facebook_adset": facebook_adset,
@@ -1754,8 +1754,8 @@ class LearnWithAI(View):
 		campaign = request.GET.get('utm_campaign', '')
 		term = request.GET.get('utm_term')
 		content = request.GET.get('utm_content')
-		logging.info("User visit landing page Learn with AI from adset: {} - source: {} - campaign: {} - term: {} - content: {}".format(facebook_adset, source,
-																						   campaign, term, content))
+		logger.info("User visit landing page Learn with AI from adset: {} - source: {} - campaign: {} - term: {} - content: {}".format(facebook_adset, source, campaign, term, content))
+
 		return render(request, 'vn/learn_with_ai.html', {"facebook_adset": facebook_adset,
 													 "source": source,
 													 "campaign": campaign,
@@ -1778,8 +1778,8 @@ class SpeakWithAI(View):
 		term = request.GET.get('utm_term')
 		content = request.GET.get('utm_content')
 
-		logging.info("User visit landing page Speak with AI from adset: {} - source: {} - campaign: {} - term: {} - content: {}".format(facebook_adset, source,
-																						   campaign, term, content))
+		logger.info("User visit landing page Speak with AI from adset: {} - source: {} - campaign: {} - term: {} - content: {}".format(facebook_adset, source, campaign, term, content))
+
 		return render(request, 'vn/speak_with_ai.html', {"facebook_adset": facebook_adset,
 													 "source": source,
 													 "campaign": campaign,
@@ -1788,6 +1788,7 @@ class SpeakWithAI(View):
 													 "lead_source": "LP10",
 													 "discount_code": "TELVI"
 													 })
+
 
 class Adgo(View):
 	def get(self, request):
@@ -1872,8 +1873,7 @@ class FamilyPromotion(View):
 		campaign = request.GET.get('utm_campaign', '')
 		term = request.GET.get('utm_term')
 		content = request.GET.get('utm_content')
-		logging.info("User visit landing page LP5-Bame from adset: {} - source: {} - campaign: {} - term: {} - content: {}".format(facebook_adset, source,
-																						   campaign, term, content))
+		logger.info("User visit landing page LP5-Bame from adset: {} - source: {} - campaign: {} - term: {} - content: {}".format(facebook_adset, source, campaign, term, content))
 		return render(request, 'vn/family_promotion.html', {"facebook_adset": facebook_adset,
 													 "source": source,
 													 "campaign": campaign,
@@ -1881,10 +1881,6 @@ class FamilyPromotion(View):
 													 "content": content,
 													 "lead_source": "lp5-bame"
 													 })
-		# return render(request, 'vn/index.html', {
-		# 'paypal_ID': '2PJCQ3AV6RLFA',
-		# # 'membership': 'lifetime_membership'
-		# })
 
 
 class ElsaVNOneYear(View):
@@ -1900,8 +1896,8 @@ class ElsaVNOneYear(View):
 		campaign = request.GET.get('utm_campaign', '')
 		term = request.GET.get('utm_term')
 		content = request.GET.get('utm_content')
-		logging.info("User visit landing page vn-1-year from adset: {} - source: {} - campaign: {} - term: {} - content: {}".format(facebook_adset, source,
-																						   campaign, term, content))
+		logger.info("User visit landing page vn-1-year from adset: {} - source: {} - campaign: {} - term: {} - content: {}".format(facebook_adset, source, campaign, term, content))
+
 		return render(request, 'vn/new_index_split_price.html', {"facebook_adset": facebook_adset,
 													 "source": source,
 													 "campaign": campaign,
@@ -2505,6 +2501,13 @@ class PayPal(View):
 			row = [membership, voucher, formatted_date, amt, discount_percent, month, "PayPal"]
 			sheet.insert_row(row, index=2)
 
+		elif discount_code == 'BDSEACTH':
+			sheet = client.open_by_key('1j0hSvPRHqLvdb76iyFigcCEMQGHyS_tK4GsCRoAN0Gw').sheet1
+			now = datetime.datetime.now()
+			month = now.strftime("%m")
+			row = [membership, voucher, customer_email, formatted_date, month, (discount_percent*.01), discount_code, amt, gross_revenue, device]
+			rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+
 		else:
 			try:
 				influencer = Influencer.get(discount_code=discount_code)
@@ -2554,7 +2557,6 @@ class PayPal(View):
 		except Exception as e:
 			logger.debug("Post to g sheet Error: ", e)
 			logger.debug("post_to_rev_tracking failed: ", [membership, voucher_list, customer_email, formatted_date, discount_code])
-			logger.debug("post_to_rev_tracking failed: ", [membership, voucher_list, customer_email, formatted_date, discount_code])
 		sheet = client.open('Automated Voucher Record').sheet1
 		month = sheet.cell(2, 8, value_render_option='FORMULA').value
 		for voucher in voucher_list:
@@ -2588,7 +2590,6 @@ class PayPal(View):
 				page_template = 'pages/paypal.html'
 		except Exception as e:
 			logger.debug("get IP failed: ", e)
-			logger.debug("get IP failed: ", e)
 			page_template = 'pages/paypal.html'
 
 		url = "https://www.paypal.com/cgi-bin/webscr"
@@ -2598,7 +2599,6 @@ class PayPal(View):
 			amt = request.GET.get('amt')
 			discount_code = request.GET.get('item_number')
 		except Exception as e:
-			logger.debug("get params failed: ", e)
 			logger.debug("get params failed: ", e)
 
 		identity_token = "nTrjlVA_ckSKqLWSpmbovM41zikLUhjzglf4m1naet9GAwauc8HNsTKCEeC"
@@ -2616,7 +2616,6 @@ class PayPal(View):
 			paypal_response = requests.post(url, body)
 		except Exeption as e:
 			logger.debug("Post to paypal failed: ", e)
-			logger.debug("Post to paypal failed: ", e)
 
 		fields = paypal_response.text.split('\n')
 		transaction_status = fields[0]
@@ -2632,14 +2631,22 @@ class PayPal(View):
 
 			#extract transaction fields
 			amt = float(transaction_fields['mc_gross'])
-			if (amt == 79.99 or amt == 98.99 or amt == 64 or amt == 90.26 or amt == 122.00 or amt == 72.00 or amt == 75.99 or amt == 85.81 or amt == 99.99):
+			if (amt == 79.99 or amt == 98.99 or amt == 64 or
+				amt == 90.26 or amt == 122.00 or amt == 72.00 or
+				amt == 75.99 or amt == 85.81 or amt == 99.99):
 				membership = 'lifetime_membership'
-			elif (amt == 23.99  or amt == 26.99 or amt == 29.99 or amt == 43.00 or amt == 52.99 or amt == 34.35 or amt == 59.99 or amt == 38.56 or amt == 55.99):
+			elif (amt == 23.99  or amt == 26.99 or amt == 29.99 or
+				amt == 43.00 or amt == 52.99 or amt == 34.35 or
+				amt == 59.99 or amt == 38.56 or amt == 55.99 or amt == 53.02):
 				membership = 'one_year_credit'
-			elif (amt == 17.52 or amt == 16.19 or amt == 17.99 or amt == 21.34 or amt == 18.99 or amt == 16.99):
+			elif (amt == 17.52 or amt == 16.19 or amt == 17.99 or
+				amt == 21.34 or amt == 18.99 or amt == 16.99 or amt == 1599): #1599 THB
 				membership = 'six_months_credit'
-			elif (amt == 8.99 or amt == 8.09 or amt == 12.46 or amt == 11.49 or amt == 9.99):
+			elif (amt == 8.99 or amt == 8.09 or amt == 12.46 or
+				amt == 11.49 or amt == 9.99 or amt == 17.21 or amt == 519): #519 THB
 				membership = 'three_months_credit'
+			elif (amt == 199): # 199THB
+				membership = 'one_month_credit'
 			else:
 				membership = transaction_fields['option_selection1']
 			last_name = transaction_fields['last_name'].encode('utf-8')
@@ -3220,7 +3227,7 @@ class AjaxPayment(View):
 		try:
 			OAUTH_TOKEN = _getToken()
 		except Exception as e:
-			logging.exception(e)
+			logger.exception(e)
 			OAUTH_TOKEN = _refreshToken()
 		try:
 			# request.session["access_token"] = Payment.get_oauth_token()
@@ -3249,7 +3256,7 @@ class AjaxPayment(View):
 			)
 			lead.save()
 		except Exception as e:
-			logging.exception(e)
+			logger.exception(e)
 
 		url = "https://www.zohoapis.com/crm/v2/Leads"
 
@@ -3279,7 +3286,7 @@ class AjaxPayment(View):
 			lead.save()
 			return HttpResponse(json.dumps({'record_id' : id}), content_type='application/json')
 		except Exception as e:
-			logging.exception(e)
+			logger.exception(e)
 			return HttpResponse(json.dumps({'record_id' : ''}), content_type='application/json')
 class Dashboard(View):
 	def get(self, request):
@@ -3720,6 +3727,27 @@ class Test(View):
 		# logger.debug("sheet", sheet)
 		sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
+def sitemap(request):
+	if request.method == 'GET':
+		with open(os.path.join(settings.SITEMAP_PATH_DEFAUT, 'sitemap.xml')) as sitemap:
+			return HttpResponse(sitemap.read(), content_type='text/xml')
+
+def sitemap_vi(request):
+	if request.method == 'GET':
+		with open(os.path.join(settings.SITEMAP_PATH_DEFAUT, 'sitemap_vi.xml')) as sitemap_vi:
+			return HttpResponse(sitemap_vi.read(), content_type='text/xml')
+
+
+def sitemap_en(request):
+	if request.method == 'GET':
+		with open(os.path.join(settings.SITEMAP_PATH_DEFAUT, 'sitemap_en.xml')) as sitemap_en:
+			return HttpResponse(sitemap_en.read(), content_type='text/xml')
+
+def sitemap_ja(request):
+	if request.method == 'GET':
+		with open(os.path.join(settings.SITEMAP_PATH_DEFAUT, 'sitemap_ja.xml')) as sitemap_ja:
+			return HttpResponse(sitemap_ja.read(), content_type='text/xml')
+
 def unsubscribe(request):
 	if request.method == 'GET':
 		return render(request, 'pages/unsubscribe.html')
@@ -4034,7 +4062,7 @@ class MomoReturn(View):
 			obj = json.loads(response.text)
 			return obj["vouchers"]
 		except:
-			logging.error('cant get voucher from server')
+			logger.error('cant get voucher from server')
 			raise Exception('[500] Internal Server Error. Please contact support@elsanow.io')
 
 
@@ -4309,7 +4337,7 @@ class PaymentDeal(View):
 				lead_source = ''
 
 			except Exception as e:
-				logging.exception(e)
+				logger.exception(e)
 				return HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'))
 			if not email:
 				return HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'))
@@ -4357,7 +4385,7 @@ class PaymentDeal(View):
 								  'is_mobile': is_mobile
 							  })
 			except Exception as e:
-				logging.exception(e)
+				logger.exception(e)
 
 				order_for_payoo = self.genarate_payoo_order(amount_order, order_description, membership, name, phone, email,
 															deal_id, lead_source)
@@ -4471,7 +4499,7 @@ class PayooForm(View):
 			payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
 			return HttpResponse(json.dumps({'order_for_payoo': order_for_payoo, 'payoo_checksum': payoo_checksum}), content_type='application/json')
 		except Exception as e:
-			logging.exception(e)
+			logger.exception(e)
 
 			order_for_payoo = self.genarate_payoo_order(amount_order, order_description, membership, name, phone, email,
 														deal_id, lead_source)
@@ -4537,11 +4565,11 @@ class Logit(View):
 			message = request.POST.get('message', '')
 			level = request.POST.get('level', 'info')
 			if level == "critical":
-				logging.critical(message)
+				logger.critical(message)
 			elif level == "error":
-				logging.error(message)
+				logger.error(message)
 			elif level == "warn":
-				logging.warn(message)
+				logger.warn(message)
 			elif level == "info":
 				logger.info(message)
 			elif level == "debug":
@@ -4571,3 +4599,15 @@ class ThayGiaoThuan(View):
 													 "lead_source": "thaygiaothuan",
 													 "discount_code": "TELVI"
 													 })
+
+class LandingPageB2BView(View):
+	def get(self, request):
+		_set_vi_language(request)
+		title = ''
+		if (request.LANGUAGE_CODE == 'vi'):
+			title = "ELSA Speak - Gia Sư Trí Tuệ Nhân Tạo, Giúp Bạn Thành Thạo Tiếng Anh"
+		else:
+			title = ""
+		return render(request, 'pages/b2b/index.html', {
+			"title": title
+		})

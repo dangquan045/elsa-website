@@ -23,17 +23,6 @@
       password: "{{ gitlab.token }}"
       reauthorize: yes
 
-  - name: Start and update nginx image
-    become: yes
-    docker_container:
-      name: nginx
-      image: registry.gitlab.com/elsacorp/website/nginx:{{ gitresult.stdout }}
-      state: started
-      restart: yes
-      pull: yes
-      ports:
-        - "8080:80"
-
   - name: Start and update webapp image
     become: yes
     docker_container:
