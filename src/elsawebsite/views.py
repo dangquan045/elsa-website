@@ -3753,14 +3753,10 @@ class Test(View):
 		# logger.debug("sheet", sheet)
 		sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
-
 def sitemap(request):
 	if request.method == 'GET':
 		with open(os.path.join(settings.SITEMAP_PATH_DEFAUT, 'sitemap.xml')) as sitemap:
 			return HttpResponse(sitemap.read(), content_type='text/xml')
-
-# site map lang
-
 
 def sitemap_vi(request):
 	if request.method == 'GET':
@@ -3777,7 +3773,6 @@ def sitemap_ja(request):
 	if request.method == 'GET':
 		with open(os.path.join(settings.SITEMAP_PATH_DEFAUT, 'sitemap_ja.xml')) as sitemap_ja:
 			return HttpResponse(sitemap_ja.read(), content_type='text/xml')
-
 
 def unsubscribe(request):
 	if request.method == 'GET':
