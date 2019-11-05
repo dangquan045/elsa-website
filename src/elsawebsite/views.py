@@ -210,6 +210,32 @@ class AppSpecialEN(View):
 		})
 
 
+class SeacTH(View):
+	def get(self, request):
+		country = _getIP(request)
+		device = "!iPhone"
+		try:
+			user_agent = request.META.get('HTTP_USER_AGENT', '').lower()
+			print("user_agent: ", user_agent.lower())
+			if "iphone" in user_agent.lower():
+				device = "iPhone"
+		except:
+			print("error getting user agent")
+
+		paypal_code = "AW8HVUM8ZBRHG"
+		page_template = 'promo_campaigns/seac_tl_template.html'
+
+		return render(request, page_template, {
+			'title': "ELSA-SEACThailand",
+			'discount_code': "",
+			'paypal_code': paypal_code,
+			'special_bogo_display': 'none !important;',
+			'facebook_ids': _facebookIds(),
+			'country': country,
+			'device': device
+		})
+
+
 class AppSpecialVN(View):
 	def get(self, request):
 		page_template = 'promo_campaigns/new_holiday_vn_template.html'
@@ -2614,7 +2640,7 @@ class PayPal(View):
 		# post transaction ID to paypal url to get transaction details
 		try:
 			paypal_response = requests.post(url, body)
-		except Exeption as e:
+		except Exception as e:
 			logger.debug("Post to paypal failed: ", e)
 
 		fields = paypal_response.text.split('\n')
