@@ -32,7 +32,7 @@ from django.template.loader import get_template
 from django.template import Context
 from django.views.generic import TemplateView
 from django.views import View
-from django.http import (HttpResponse, HttpResponseRedirect)
+from django.http import (HttpResponse, HttpResponseRedirect, HttpResponseNotFound)
 from django.utils import translation
 from .payment import (send_to_fpt, send_email, post_to_gsheet, convert_lead_to_deal,
 					  get_deal_from_deal_zoho, get_info_from_contact_zoho, update_payment_deal_on_zoho)
@@ -1990,6 +1990,10 @@ class About(View):
 
 class Contact(View):
 	def get(self, request):
+		_set_vi_language(request)
+		if (request.LANGUAGE_CODE == 'vi') and 'vi' in request.path:
+			return render(request, 'pages/v2/contact.html')
+
 		return render(request, 'pages/v2/contact.html')
 
 	def post(self, request):
@@ -3817,6 +3821,16 @@ class Homev2(View):
 		_set_vi_language(request)
 		return render(request, 'pages/v2/index.html')
 
+class HomeRedirect(View):
+	def get(self, request):
+		_set_vi_language(request)
+		if request.LANGUAGE_CODE == 'vi':
+			return redirect('/vi')
+		if request.LANGUAGE_CODE == 'en':
+			return redirect('/en')
+		if request.LANGUAGE_CODE == 'ja':
+			return redirect('/ja')
+
 
 class Homev2JA(View):
 	def get(self, request):
@@ -3827,6 +3841,14 @@ class Products(View):
 	def get(self, request):
 		_set_vi_language(request)
 		return render(request, 'pages/v2/product.html')
+
+class SuccessStories(View):
+	def get(self, request):
+		return HttpResponseNotFound(status=404)
+
+class AboutUs(View):
+	def get(self, request):
+		return HttpResponseNotFound(status=404)
 
 
 class InviteFriend(View):
