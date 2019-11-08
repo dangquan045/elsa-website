@@ -257,6 +257,7 @@
                         {% csrf_token %}
                         <input name="next" type="hidden" value="{{ redirect_to }}" />
                         <input id="lang" name="language" type="hidden" value="en" />
+                        <input name="request_path" type="hidden" value="{{ request.path }}" />
                     </form>
                     <ul class="navbar-nav">
 
