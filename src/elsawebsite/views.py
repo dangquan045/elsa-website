@@ -2540,7 +2540,7 @@ class PayPal(View):
 
 		else:
 			try:
-				influencer = Influencer.get(discount_code=discount_code)
+				influencer = Influencer.objects.get(discount_code=discount_code)
 				sheet = client.open_by_key(influencer.gsheet_id).sheet1
 				now = datetime.datetime.now()
 				month = now.strftime("%m")
@@ -3965,6 +3965,7 @@ class MomoUrl(View):
 		try:
 			return json.loads(response.text)['payUrl']
 		except Exception as e:
+			logger.error('Exception call momo url {}'.format(e))
 			return 'https://elsaspeak.com'
 
 	def get(self, request):
@@ -4194,6 +4195,8 @@ class MomoReturn(View):
 					   + "&orderType=" + orderType + "&transId=" + transId + "&message=" + message \
 					   + "&localMessage=" + localMessage + "&responseTime=" + responseTime\
 					   + "&errorCode=" + errorCode + "&payType=" + payType + "&extraData=" + extraData
+
+		logger.info('Body momo return {}'.format(rawSignature))
 		h = hmac.new(serectkey.encode(), rawSignature.encode(), hashlib.sha256)
 		check_signature = h.hexdigest()
 
