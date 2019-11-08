@@ -1987,3 +1987,83 @@ class PaymentNonCOD(View):
 							  'discount_code': discount_code,
 							  'is_mobile': is_mobile
 						  })
+
+
+class RedirectWebView(View):
+
+	def switch_url(self, type_lang, path):
+		if 'vi' in path:
+			if type_lang in ['ja', 'en']:
+				redirect_url = self.get_url_en(type_lang, path)
+			else:
+				redirect_url = self.get_url_vi(type_lang, path)
+		else:
+			if type_lang in ['ja', 'en']:
+				if 'en' in path:
+					redirect_url = path.replace('en', 'ja')
+				else:
+					redirect_url = path.replace('ja', 'en')
+			if type_lang == 'vi':
+				redirect_url = self.get_url_vi(type_lang, path)
+				
+		return redirect_url
+
+	def get_url_vi(self, type_lang, path):
+	
+		url_new = ''
+		if 'promembership' in path:
+			url_new = 'dang-ky-elsa-pro'
+		elif 'product-b2b' in path:
+			url_new = 'san-pham-danh-cho-doanh-nghiep'
+		elif 'about-us' in path:
+			url_new = 've-elsa'
+		elif 'introduce' in path:
+			url_new = 'gioi-thieu'
+		elif 'success-stories' in path:
+			url_new = 'cau-chuyen-thanh-cong'
+		elif 'faq' in path:
+			url_new = 'cau-hoi-thuong-gap'
+		elif 'career' in path:
+			url_new = 'tuyen-dung'
+		elif 'contact' in path:
+			url_new = 'lien-he'
+		elif 'product-learn-english-elsa-speak' in path:
+			url_new = 'san-pham-hoc-tieng-anh-elsa-speak'
+		else:
+			url_new = ''
+		
+		return '/{}/{}'.format(type_lang, url_new)
+
+	def get_url_en(self, type_lang, path):
+	
+		url_new = ''
+		if 'dang-ky-elsa-pro' in path:
+			url_new = 'promembership'
+		elif 'san-pham-danh-cho-doanh-nghiep' in path:
+			url_new = 'product-b2b'
+		elif 've-elsa' in path:
+			url_new = 'about-us'
+		elif 'gioi-thieu' in path:
+			url_new = 'introduce'
+		elif 'cau-chuyen-thanh-cong' in path:
+			url_new = 'success-stories'
+		elif 'cau-hoi-thuong-gap' in path:
+			url_new = 'faq'
+		elif 'tuyen-dung' in path:
+			url_new = 'career'
+		elif 'lien-he' in path:
+			url_new = 'contact'
+		elif 'san-pham-hoc-tieng-anh-elsa-speak' in path:
+			url_new = 'product-learn-english-elsa-speak'
+		else:
+			url_new = ''
+		
+		return '/{}/{}'.format(type_lang, url_new)
+		
+
+	def post(self, request):
+		request_path = request.POST.get('request_path')
+		language_select = request.POST.get('language')
+
+		get_method = self.switch_url(language_select, request_path)
+		return redirect(get_method)
