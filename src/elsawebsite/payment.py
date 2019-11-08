@@ -228,7 +228,8 @@ def update_payment_deal_on_zoho(record_id, voucher_list, method):
     try:
         response = requests.put(url, json=data, headers=headers)
     except Exception as e:
-        logging.exception(e)
+        logging.error('Exception into update payment deal on zoho'.format(e))
+        return False
     return True
 
 
