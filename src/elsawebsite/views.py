@@ -4420,7 +4420,7 @@ class PaymentDeal(View):
 				payoo_key = settings.PAYOO_KEY.encode()
 
 				payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
-				return render(request, 'vn/pay_now_test.html',
+				return render(request, 'vn/pay_now_payment_deal_GET.html',
 							  {
 								  'paypal_ID': paypal_ID,
 								  'membership': membership,
@@ -4444,7 +4444,7 @@ class PaymentDeal(View):
 				payoo_key = settings.PAYOO_KEY.encode()
 
 				payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
-				return render(request, 'vn/pay_now_test.html',
+				return render(request, 'vn/pay_now_payment_deal_GET.html',
 							  {
 								  'paypal_ID': paypal_ID,
 								  'membership': membership,
@@ -4453,7 +4453,7 @@ class PaymentDeal(View):
 								  'email': email,
 								  'type': 'DEAL',
 								  'phone': phone,
-								  'memberships': memberships,
+								  # 'memberships': memberships,
 								  'lead_source': lead_source,
 								  'order_for_payoo': order_for_payoo,
 								  'payoo_checksum': payoo_checksum,
