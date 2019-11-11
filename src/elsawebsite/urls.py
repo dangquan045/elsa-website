@@ -288,9 +288,9 @@ urlpatterns = [
 	url(r"^logit", views.Logit.as_view(), name="logit"),
 
 	#==============ADD MORE URL SEO AUDIT===============
-	url(r"^vi/lien-he/$", views.Contact.as_view(), name = "contact-vi"),
-	url(r"^en/contact/$", views.Contact.as_view(), name = "contact-en"),
-	url(r"^ja/contact/$", views.Contact.as_view(), name = "contact-ja"),
+	url(r"^vi/lien-he/", views.Contact.as_view(), name = "contact-vi"),
+	url(r"^en/contact/", views.Contact.as_view(), name = "contact-en"),
+	url(r"^ja/contact/", views.Contact.as_view(), name = "contact-ja"),
 
 	url(r"^vi/tuyen-dung/", views.Careersv2.as_view(), name = "v2-careers-vi"),
 	url(r"^en/career/", views.Careersv2.as_view(), name = "v2-careers-en"),
@@ -300,21 +300,21 @@ urlpatterns = [
 	url(r"^en/faq/", views.Faqs.as_view(), name = "v2-faqs-en"),
 	url(r"^ja/faq/", views.Faqs.as_view(), name = "v2-faqs-ja"),
 
-	url(r"^vi/cau-chuyen-thanh-cong/$", views.SuccessStories.as_view(), name = "success-stories-vi"),
-	url(r"^en/success-stories/$", views.SuccessStories.as_view(), name = "success-stories-en"),
-	url(r"^ja/success-stories/$", views.SuccessStories.as_view(), name = "success-stories-ja"),
+	url(r"^vi/cau-chuyen-thanh-cong/", views.SuccessStories.as_view(), name = "success-stories-vi"),
+	url(r"^en/success-stories/", views.SuccessStories.as_view(), name = "success-stories-en"),
+	url(r"^ja/success-stories/", views.SuccessStories.as_view(), name = "success-stories-ja"),
 	
-	url(r"^vi/gioi-thieu$", views.About.as_view(), name = "about-vi"),
-	url(r"^en/introduce/$", views.About.as_view(), name = "about-en"),
-	url(r"^ja/introduce/$", views.About.as_view(), name = "about-ja"),
+	url(r"^vi/gioi-thieu", views.About.as_view(), name = "about-vi"),
+	url(r"^en/introduce/", views.About.as_view(), name = "about-en"),
+	url(r"^ja/introduce/", views.About.as_view(), name = "about-ja"),
 
-	url(r"^vi/ve-elsa$", views.AboutUs.as_view(), name = "about-us-vi"),
-	url(r"^en/about-us/$", views.AboutUs.as_view(), name = "about-us-en"),
-	url(r"^ja/about-us/$", views.AboutUs.as_view(), name = "about-us-ja"),
+	url(r"^vi/ve-elsa", views.AboutUs.as_view(), name = "about-us-vi"),
+	url(r"^en/about-us/", views.AboutUs.as_view(), name = "about-us-en"),
+	url(r"^ja/about-us/", views.AboutUs.as_view(), name = "about-us-ja"),
 
-	url(r"^vi/san-pham-danh-cho-doanh-nghiep/$", views.LandingPageB2BView.as_view(), name = "elsab2bsolution-vi"),
-	url(r"^en/product-b2b/$", views.LandingPageB2BView.as_view(), name = "elsab2bsolution-en"),
-	url(r"^ja/product-b2b/$", views.LandingPageB2BView.as_view(), name = "elsab2bsolution-ja"),
+	url(r"^vi/san-pham-danh-cho-doanh-nghiep/", views.LandingPageB2BView.as_view(), name = "elsab2bsolution-vi"),
+	url(r"^en/product-b2b/", views.LandingPageB2BView.as_view(), name = "elsab2bsolution-en"),
+	url(r"^ja/product-b2b/", views.LandingPageB2BView.as_view(), name = "elsab2bsolution-ja"),
 
 	url(r"^vi/dang-ky-elsa-pro/", views.Promembership.as_view(), name = "promembership-vi"),
 	url(r"^en/promembership/", views.Promembership.as_view(), name = "promembership-en"),

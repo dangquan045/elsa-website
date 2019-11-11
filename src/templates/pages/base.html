@@ -124,11 +124,104 @@
     <!-- optimize hreflang -->
     {% if request and request.path %}
         {% if LANGUAGE_CODE == 'vi' %}
-            <link rel="alternate" hreflang="vi-vn" href="https://elsaspeak.com{{request.path}}" />
+            {% if 'tuyen-dung' in request.path %}
+                <link rel="alternate" hreflang="en-vn" href="https://elsaspeak.com/en/career/" />
+                <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com/ja/career/">
+            {% elif 'lien-he' in request.path %}
+                <link rel="alternate" hreflang="en-vn" href="https://elsaspeak.com/en/contact/" />
+                <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com/ja/contact/">
+            {% elif 'cau-hoi-thuong-gap' in request.path %}
+                <link rel="alternate" hreflang="en-vn" href="https://elsaspeak.com/en/faq/" />
+                <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com/ja/faq/">
+            {% elif 'cau-chuyen-thanh-cong' in request.path %}
+                <link rel="alternate" hreflang="en-vn" href="https://elsaspeak.com/en/success-stories/" />
+                <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com/ja/success-stories/">
+            {% elif 'gioi-thieu' in request.path %}
+                <link rel="alternate" hreflang="en-vn" href="https://elsaspeak.com/en/introduce/" />
+                <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com/ja/introduce/">
+            {% elif 've-elsa' in request.path %}
+                <link rel="alternate" hreflang="en-vn" href="https://elsaspeak.com/en/about-us/" />
+                <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com/ja/about-us/">
+            {% elif 'san-pham-danh-cho-doanh-nghiep' in request.path %}
+                <link rel="alternate" hreflang="en-vn" href="https://elsaspeak.com/en/product-b2b/" />
+                <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com/ja/product-b2b/">
+            {% elif 'dang-ky-elsa-pro' in request.path %}
+                <link rel="alternate" hreflang="en-vn" href="https://elsaspeak.com/en/promembership/" />
+                <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com/ja/promembership/">
+            {% elif 'san-pham-hoc-tieng-anh-elsa-speak' in request.path %}
+                <link rel="alternate" hreflang="en-vn" href="https://elsaspeak.com/en/product-learn-english-elsa-speak/" />
+                <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com/ja/product-learn-english-elsa-speak/">
+            {% elif request.path == 'vi/' %}
+                <link rel="alternate" hreflang="en-vn" href="https://elsaspeak.com/en/" />
+                <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com/ja/">
+            {%endif%}
+                
         {% elif LANGUAGE_CODE == 'ja' %}
-            <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com{{request.path}}" />
+
+            {% if 'career' in request.path %}
+                <link rel="alternate" hreflang="en-vn" href="https://elsaspeak.com/en/career/" />
+                <link rel="alternate" hreflang="vi-vn" href="https://elsaspeak.com/vi/tuyen-dung/">
+            {% elif 'contact' in request.path %}
+                <link rel="alternate" hreflang="en-vn" href="https://elsaspeak.com/en/contact/" />
+                <link rel="alternate" hreflang="vi-vn" href="https://elsaspeak.com/vi/lien-he/">
+            {% elif 'faq' in request.path %}
+                <link rel="alternate" hreflang="en-vn" href="https://elsaspeak.com/en/faq/" />
+                <link rel="alternate" hreflang="vi-vn" href="https://elsaspeak.com/vi/cau-hoi-thuong-gap/">
+            {% elif 'success-stories' in request.path %}
+                <link rel="alternate" hreflang="en-vn" href="https://elsaspeak.com/en/success-stories/" />
+                <link rel="alternate" hreflang="vi-vn" href="https://elsaspeak.com/vi/cau-chuyen-thanh-cong/">
+            {% elif 'introduce' in request.path %}
+                <link rel="alternate" hreflang="en-vn" href="https://elsaspeak.com/en/introduce/" />
+                <link rel="alternate" hreflang="vi-vn" href="https://elsaspeak.com/vi/gioi-thieu">
+            {% elif 'about-us' in request.path %}
+                <link rel="alternate" hreflang="en-vn" href="https://elsaspeak.com/en/about-us/" />
+                <link rel="alternate" hreflang="vi-vn" href="https://elsaspeak.com/vi/ve-elsa/">
+            {% elif 'product-b2b' in request.path %}
+                <link rel="alternate" hreflang="en-vn" href="https://elsaspeak.com/en/product-b2b/" />
+                <link rel="alternate" hreflang="vi-vn" href="https://elsaspeak.com/vi/san-pham-danh-cho-doanh-nghiep/">
+            {% elif 'promembership' in request.path %}
+                <link rel="alternate" hreflang="en-vn" href="https://elsaspeak.com/en/promembership/" />
+                <link rel="alternate" hreflang="vi-vn" href="https://elsaspeak.com/vi/dang-ky-elsa-pro/">
+            {% elif 'product-learn-english-elsa-speak' in request.path %}
+                <link rel="alternate" hreflang="en-vn" href="https://elsaspeak.com/en/product-learn-english-elsa-speak/" />
+                <link rel="alternate" hreflang="vi-vn" href="https://elsaspeak.com/vi/san-pham-hoc-tieng-anh-elsa-speak/">
+            {% elif request.path == 'ja/' %}
+                <link rel="alternate" hreflang="en-vn" href="https://elsaspeak.com/en/" />
+                <link rel="alternate" hreflang="vi-vn" href="https://elsaspeak.com/vi/">
+            {%endif%}
+
         {% else %}
-            <link rel="alternate" hreflang="en-vn" href="https://elsaspeak.com{{request.path}}" />
+            {% if 'career' in request.path %}
+                <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com/ja/career/" />
+                <link rel="alternate" hreflang="vi-vn" href="https://elsaspeak.com/vi/tuyen-dung/">
+            {% elif 'contact' in request.path %}
+                <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com/ja/contact/" />
+                <link rel="alternate" hreflang="vi-vn" href="https://elsaspeak.com/vi/lien-he/">
+            {% elif 'faq' in request.path %}
+                <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com/ja/faq/" />
+                <link rel="alternate" hreflang="vi-vn" href="https://elsaspeak.com/vi/cau-hoi-thuong-gap/">
+            {% elif 'success-stories' in request.path %}
+                <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com/ja/success-stories/" />
+                <link rel="alternate" hreflang="vi-vn" href="https://elsaspeak.com/vi/cau-chuyen-thanh-cong/">
+            {% elif 'introduce' in request.path %}
+                <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com/ja/introduce/" />
+                <link rel="alternate" hreflang="vi-vn" href="https://elsaspeak.com/vi/gioi-thieu">
+            {% elif 'about-us' in request.path %}
+                <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com/ja/about-us/" />
+                <link rel="alternate" hreflang="vi-vn" href="https://elsaspeak.com/vi/ve-elsa/">
+            {% elif 'product-b2b' in request.path %}
+                <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com/ja/product-b2b/" />
+                <link rel="alternate" hreflang="vi-vn" href="https://elsaspeak.com/vi/san-pham-danh-cho-doanh-nghiep/">
+            {% elif 'promembership' in request.path %}
+                <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com/ja/promembership/" />
+                <link rel="alternate" hreflang="vi-vn" href="https://elsaspeak.com/vi/dang-ky-elsa-pro/">
+            {% elif 'product-learn-english-elsa-speak' in request.path %}
+                <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com/ja/product-learn-english-elsa-speak/" />
+                <link rel="alternate" hreflang="vi-vn" href="https://elsaspeak.com/vi/san-pham-hoc-tieng-anh-elsa-speak/">
+            {% elif request.path == 'en/' %}
+                <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com/ja/" />
+                <link rel="alternate" hreflang="vi-vn" href="https://elsaspeak.com/vi/">
+            {%endif%}
         {% endif %}
     {% endif %}
 </head>
