@@ -83,13 +83,15 @@
 	src="https://www.facebook.com/tr?id=1932551870109661&ev=PageView
 	&noscript=1"/>
 	</noscript>
-	{% if payment_method == 'CODPayment'%}
+	{% if payment_method == 'CODPayment' %}
 		<script>fbq('trackCustom', 'CODPayment')</script>
-	{%elif payment_method == 'LaterPayment' %}
+	{% elif payment_method == 'COD' %}
+		<script>fbq('trackCustom', 'CODPayment')</script>
+	{% elif payment_method == 'LaterPayment' %}
 		<script>fbq('trackCustom', 'LaterPayment')</script>
-	{%else%}
+	{% else %}
 		<script>fbq('track', 'CompleteRegistration')</script>
-	{%endif%}
+	{% endif %}
     <!-- Event snippet for Complete Registration conversion page
     In your html page, add the snippet and call gtag_report_conversion when someone clicks on the chosen link or button. -->
    <!-- Event snippet for Complete Registration conversion page -->
