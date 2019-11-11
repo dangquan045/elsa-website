@@ -657,7 +657,7 @@ class PaymentLead(View):
 				payoo_key = settings.PAYOO_KEY.encode()
 
 				payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
-				return render(request, 'vn/pay_now.html',
+				return render(request, 'vn/pay_now_payment_lead_GET.html',
 							  {
 								  'paypal_ID': paypal_ID,
 								  'membership': membership,
@@ -682,7 +682,7 @@ class PaymentLead(View):
 				payoo_key = settings.PAYOO_KEY.encode()
 
 				payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
-				return render(request, 'vn/pay_now.html',
+				return render(request, 'vn/pay_now_payment_lead_GET.html',
 							  {
 								  'paypal_ID': paypal_ID,
 								  'membership': membership,
@@ -1998,7 +1998,6 @@ class RedirectWebView(View):
 		if 'vi' in path:
 			if type_lang in ['ja', 'en']:
 				redirect_url = MappingURLWeb(type_lang, path).get_url_en()
-				print('--sdasd', redirect_url)
 			else:
 				redirect_url = MappingURLWeb(type_lang, path).get_url_vi()
 		else:

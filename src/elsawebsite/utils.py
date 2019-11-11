@@ -30,7 +30,7 @@ class MappingURLWeb():
         else:
             url_new = ''
         
-        return '/{}/{}'.format(self.type_lang, url_new)
+        return '/{}/{}/'.format(self.type_lang, url_new)
 
     def get_url_en(self):
         url_new = ''
@@ -55,4 +55,4 @@ class MappingURLWeb():
         else:
             url_new = ''
         
-        return '/{}/{}'.format(self.type_lang, url_new)
+        return '/{}/{}/'.format(self.type_lang, url_new)

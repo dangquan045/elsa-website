@@ -140,25 +140,25 @@ WSGI_APPLICATION = "elsawebsite.wsgi.application"
 
 DEFAULT_SQLITE_PATH = os.path.join(BASE_DIR, "db.sqlite3")
 
-DATABASES = {
-	'default': {
-		'ENGINE': 'django.db.backends.postgresql',
-		'NAME': 'website',
-		'USER': 'website',
-		'PASSWORD': '47NKy5Xe7wXrhqpH',
-		'HOST': 'website-db.k8s.elsanow.co',
-		'PORT': '5432',
-	}
-}
+# DATABASES = {
+# 	'default': {
+# 		'ENGINE': 'django.db.backends.postgresql',
+# 		'NAME': 'website',
+# 		'USER': 'website',
+# 		'PASSWORD': '47NKy5Xe7wXrhqpH',
+# 		'HOST': 'website-db.k8s.elsanow.co',
+# 		'PORT': '5432',
+# 	}
+# }
 
 # Database
 # https://docs.djangoproject.com/en/1.9/ref/settings/#databases
-# DATABASES = {
-# 	"default": {
-# 		"ENGINE": "django.db.backends.sqlite3",
-# 		"NAME": os.environ.get("SQLITE_PATH", DEFAULT_SQLITE_PATH)
-# 	}
-# }
+DATABASES = {
+	"default": {
+		"ENGINE": "django.db.backends.sqlite3",
+		"NAME": os.environ.get("SQLITE_PATH", DEFAULT_SQLITE_PATH)
+	}
+}
 
 #geoip2 database
 GEOIP_PATH_DEFAULT = os.path.join(BASE_DIR, "GeoLite2-Country.mmdb")
@@ -190,56 +190,56 @@ AUTH_PASSWORD_VALIDATORS = [
 LOGDNA_ENABLED = True
 LOGDNA_INGESTION_KEY = '1a1a5dc71b30082a25f9ed4dc3a565d5'
 
-LOGGING = {
-	'version': 1,
-	'disable_existing_loggers': True,
-	"formatters": {
-		"verbose": {
-			"format": "%(asctime)s.%(msecs)03d (%(process)5d) %(levelname)-7s [%(name)s:%(lineno)d] %(message)s",
-			"datefmt": "%Y-%m-%dT%H:%M:%S"
-		}
-	},
-	'handlers':
-	{
-		'mail_admins':
-		{
-			'level': 'ERROR',
-			'class': 'elsawebsite.slack_logger.SlackExceptionHandler'
-		},
-		'logdna': {
-			'level': logging.DEBUG,
-			'class': 'logging.handlers.LogDNAHandler',
-			'key': '1a1a5dc71b30082a25f9ed4dc3a565d5',
-			'options': {
-				'app': 'website',
-				'index_meta': True,
-			},
-		},
-		"console": {
-			"level": "DEBUG",
-			"class": "logging.StreamHandler",
-			"formatter": "verbose",
-		},
-	},
-	'loggers':
-	{
-		'': {
-			'handlers': ['logdna', 'console'],
-			'level': 'INFO'
-		},
-		'django':
-		{
-			'handlers': ['mail_admins'],
-			'propagate': True,
-			# 'level': 'DEBUG',
-		},
+# LOGGING = {
+# 	'version': 1,
+# 	'disable_existing_loggers': True,
+# 	"formatters": {
+# 		"verbose": {
+# 			"format": "%(asctime)s.%(msecs)03d (%(process)5d) %(levelname)-7s [%(name)s:%(lineno)d] %(message)s",
+# 			"datefmt": "%Y-%m-%dT%H:%M:%S"
+# 		}
+# 	},
+# 	'handlers':
+# 	{
+# 		'mail_admins':
+# 		{
+# 			'level': 'ERROR',
+# 			'class': 'elsawebsite.slack_logger.SlackExceptionHandler'
+# 		},
+# 		'logdna': {
+# 			'level': logging.DEBUG,
+# 			'class': 'logging.handlers.LogDNAHandler',
+# 			'key': '1a1a5dc71b30082a25f9ed4dc3a565d5',
+# 			'options': {
+# 				'app': 'website',
+# 				'index_meta': True,
+# 			},
+# 		},
+# 		"console": {
+# 			"level": "DEBUG",
+# 			"class": "logging.StreamHandler",
+# 			"formatter": "verbose",
+# 		},
+# 	},
+# 	'loggers':
+# 	{
+# 		'': {
+# 			'handlers': ['logdna', 'console'],
+# 			'level': 'INFO'
+# 		},
+# 		'django':
+# 		{
+# 			'handlers': ['mail_admins'],
+# 			'propagate': True,
+# 			# 'level': 'DEBUG',
+# 		},
 
-	},
-} if not DEBUG else {}
+# 	},
+# } if not DEBUG else {}
 
-if not LOGDNA_ENABLED:
-	LOGGING['handlers'].pop('logdna')
-	LOGGING['loggers'].pop('')
+# if not LOGDNA_ENABLED:
+# 	LOGGING['handlers'].pop('logdna')
+# 	LOGGING['loggers'].pop('')
 
 # Internationalization
 # https://docs.djangoproject.com/en/1.9/topics/i18n/
