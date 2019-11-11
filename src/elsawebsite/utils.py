@@ -29,6 +29,7 @@ class MappingURLWeb():
             url_new = 'san-pham-hoc-tieng-anh-elsa-speak'
         else:
             url_new = ''
+            return '/{}/{}'.format(self.type_lang, url_new)
         
         return '/{}/{}/'.format(self.type_lang, url_new)
 
@@ -54,5 +55,6 @@ class MappingURLWeb():
             url_new = 'product-learn-english-elsa-speak'
         else:
             url_new = ''
+            return '/{}/{}'.format(self.type_lang, url_new)
         
         return '/{}/{}/'.format(self.type_lang, url_new)
