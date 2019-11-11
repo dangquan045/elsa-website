@@ -3888,6 +3888,7 @@ class Contactv2(View):
 class Careersv2(View):
 	def get(self, request):
 		_set_vi_language(request)
+		request.session['link'] = "TEST"
 		return render(request, 'pages/v2/careers.html')
 
 
