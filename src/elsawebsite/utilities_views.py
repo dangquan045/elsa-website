@@ -77,7 +77,7 @@ def updateTempLeadId(record_id, headers, date):
 class TestZoho(View):
 
 	def get(self, request):
-		return render(request, 'vn/pay_now.html')
+		return render(request, 'vn/pay_now_payment_GET.html')
 
 
 class GiaoHang(View):
@@ -314,7 +314,7 @@ class Zoho(View):
 		}
 		response = requests.put(url, json=data, headers=headers)
 		logger.info("Zoho update response.text: %s" % response.text)
-		return render(request, 'vn/pay_now.html')
+		return render(request, 'vn/pay_now_payment_GET.html')
 
 
 class NewPayment(View):
@@ -374,7 +374,7 @@ class NewPayment(View):
 			response = requests.put(url, json=data, headers=headers)
 			logger.info("Zoho update info. Url: {}. Data: {}. headers: {}. response.text: {}".format(
 				url, data, headers, response.text))
-			return render(request, 'vn/pay_now.html', {"submitted_msg": "Done", "payment_method": payment_method})
+			return render(request, 'vn/pay_now_payment_GET.html', {"submitted_msg": "Done", "payment_method": payment_method})
 		except Exception as e:
 			logger.error("Failed updating zoho: %s" % e)
 			return redirect('vn')
@@ -543,7 +543,7 @@ class NewPayment(View):
 
 			payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
 
-			return render(request, 'vn/pay_now.html',
+			return render(request, 'vn/pay_now_payment_POST.html',
 						  {
 							  'paypal_ID': paypal_ID,
 							  'membership': membership,
@@ -567,7 +567,7 @@ class NewPayment(View):
 			payoo_key = settings.PAYOO_KEY.encode()
 
 			payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
-			return render(request, 'vn/pay_now.html',
+			return render(request, 'vn/pay_now_payment_POST.html',
 						  {
 							  'paypal_ID': paypal_ID,
 							  'membership': membership,
@@ -808,7 +808,7 @@ class PaymentInstapage(View):
 				"wf_trigger": "true"
 			}
 			response = requests.put(url, json=data, headers=headers)
-			return render(request, 'vn/pay_now.html', {"submitted_msg": "Done", "payment_method": payment_method})
+			return render(request, 'vn/pay_now_payment_GET.html', {"submitted_msg": "Done", "payment_method": payment_method})
 		except Exception as e:
 			logger.error(e)
 			return redirect('vn')
@@ -954,7 +954,7 @@ class PaymentInstapage(View):
 
 			payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
 
-			return render(request, 'vn/pay_now_instapage.html',
+			return render(request, 'vn/pay_now_instapage_payment_POST.html',
 						  {
 							  'paypal_ID': paypal_ID,
 							  'membership': membership,
@@ -980,7 +980,7 @@ class PaymentInstapage(View):
 			payoo_key = settings.PAYOO_KEY.encode()
 
 			payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
-			return render(request, 'vn/pay_now_instapage.html',
+			return render(request, 'vn/pay_now_instapage_payment_POST.html',
 						  {
 							  'paypal_ID': paypal_ID,
 							  'membership': membership,
@@ -1058,7 +1058,7 @@ class Payment(View):
 			}
 
 			response = requests.put(url, json=data, headers=headers)
-			return render(request, 'vn/thank_pay_now.html', {"submitted_msg": "Done", "payment_method": payment_method})
+			return render(request, 'vn/thank_pay_now_payment_GET.html', {"submitted_msg": "Done", "payment_method": payment_method})
 		except Exception as e:
 			logger.error(e)
 			return redirect('vn')
@@ -1140,7 +1140,7 @@ class Payment(View):
 			# update CRM ID
 			lead.CRMID = id
 			lead.save()
-			return render(request, 'vn/thank_pay_now.html',
+			return render(request, 'vn/thank_pay_now_payment_POST.html',
 						  {
 							  'paypal_ID': paypal_ID,
 							  'membership': membership,
@@ -1154,7 +1154,7 @@ class Payment(View):
 						  })
 		except Exception as e:
 			logger.error(e)
-			return render(request, 'vn/thank_pay_now.html',
+			return render(request, 'vn/thank_pay_now_payment_POST.html',
 						  {
 							  'paypal_ID': paypal_ID,
 							  'membership': membership,
@@ -1223,7 +1223,7 @@ class PaymentNew(View):
 				"wf_trigger": "true"
 			}
 			response = requests.put(url, json=data, headers=headers)
-			return render(request, 'vn/pay_now_new.html', {"submitted_msg": "Done", "payment_method": payment_method})
+			return render(request, 'vn/pay_now_new_payment_GET.html', {"submitted_msg": "Done", "payment_method": payment_method})
 		except Exception as e:
 			logger.error(e)
 			return redirect('vn')
@@ -1291,7 +1291,7 @@ class PaymentNew(View):
 			# update CRM ID
 			lead.CRMID = id
 			lead.save()
-			return render(request, 'vn/pay_now_new.html',
+			return render(request, 'vn/pay_now_new_payment_POST.html',
 						  {
 							  'tracking_instapage': tracking_instapage,
 							  'paypal_ID': paypal_ID,
@@ -1306,7 +1306,7 @@ class PaymentNew(View):
 						  })
 		except Exception as e:
 			logger.error(e)
-			return render(request, 'vn/pay_now_new.html',
+			return render(request, 'vn/pay_now_new_payment_POST.html',
 						  {
 							  'tracking_instapage': tracking_instapage,
 							  'paypal_ID': paypal_ID,
@@ -1568,7 +1568,7 @@ class NewPaymentEvent(View):
 				"wf_trigger": "true"
 			}
 			response = requests.put(url, json=data, headers=headers)
-			return render(request, 'vn/pay_now.html', {"submitted_msg": "Done", "payment_method": payment_method})
+			return render(request, 'vn/pay_now_payment_GET.html', {"submitted_msg": "Done", "payment_method": payment_method})
 		except Exception as e:
 			logger.error(e)
 			return redirect('vn')
@@ -1706,7 +1706,7 @@ class NewPaymentEvent(View):
 			payoo_key = settings.PAYOO_KEY.encode()
 
 			payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
-			return render(request, 'vn/pay_now_event.html',
+			return render(request, 'vn/pay_now_event_payment_POST.html',
 						  {
 							  'paypal_ID': paypal_ID,
 							  'membership': membership,
@@ -1730,7 +1730,7 @@ class NewPaymentEvent(View):
 			payoo_key = settings.PAYOO_KEY.encode()
 
 			payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
-			return render(request, 'vn/pay_now_event.html',
+			return render(request, 'vn/pay_now_event_payment_POST.html',
 						  {
 							  'paypal_ID': paypal_ID,
 							  'membership': membership,
@@ -1804,7 +1804,7 @@ class PaymentNonCOD(View):
 				"wf_trigger": "true"
 			}
 			response = requests.put(url, json=data, headers=headers)
-			return render(request, 'vn/pay_now.html', {"submitted_msg": "Done", "payment_method": payment_method})
+			return render(request, 'vn/pay_now_payment_GET.html', {"submitted_msg": "Done", "payment_method": payment_method})
 		except Exception as e:
 			logger.error(e)
 			return redirect('vn')
@@ -1950,7 +1950,7 @@ class PaymentNonCOD(View):
 			payoo_key = settings.PAYOO_KEY.encode()
 
 			payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
-			return render(request, 'vn/pay_now_non_cod.html',
+			return render(request, 'vn/pay_now_non_cod_payment_POST.html',
 						  {
 							  'paypal_ID': paypal_ID,
 							  'membership': membership,
@@ -1975,7 +1975,7 @@ class PaymentNonCOD(View):
 			payoo_key = settings.PAYOO_KEY.encode()
 
 			payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
-			return render(request, 'vn/pay_now_non_cod.html',
+			return render(request, 'vn/pay_now_non_cod_payment_POST.html',
 						  {
 							  'paypal_ID': paypal_ID,
 							  'membership': membership,
