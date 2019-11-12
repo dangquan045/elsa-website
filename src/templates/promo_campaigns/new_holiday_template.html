@@ -189,7 +189,12 @@
 																						<div class="elsa-sale-badge font-weight-bold text-uppercase bg-info">
 														Discount
 														<br/>
-														<span class="rate">20%</span>
+														{%if country == 'TH' %}
+															<span class="rate">10%</span>
+														{%else%}
+															<span class="rate">20%</span>
+														{%endif%}
+
 												</div>
 												<div class="elsa-pricing-info">
 														<div class="name text-dark font-weight-semibold">
@@ -457,7 +462,11 @@
 								</div>
 								<div class="text font-weight-semibold mt-1">
 									Saving
-									<span class="text-info">20%</span>
+									{%if country == 'TH' %}
+										<span class="text-info">10%</span>
+									{%else%}
+										<span class="text-info">20%</span>
+									{%endif%}
 								</div>
 							</a>
 						</div>
