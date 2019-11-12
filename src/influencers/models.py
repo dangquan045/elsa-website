@@ -1,0 +1,25 @@
+from django.db import models
+import datetime
+
+# Create your models here.
+class Influencer(models.Model):
+	country = models.CharField(max_length=2, default='EN')
+	influencer_id = models.CharField(max_length=100, unique=True)
+	paypal_id = models.CharField(max_length=100)
+	gsheet_id = models.CharField(max_length=200)
+	voucher_prefix = models.CharField(max_length=25)
+	discount_code = models.CharField(max_length=30)
+	influencer_name=models.CharField(max_length=100)
+	created = models.DateTimeField(auto_now_add=True)
+	updated = models.DateTimeField(auto_now=True)
+
+
+class MembershipPrice(models.Model):
+	country = models.CharField(max_length=25)
+	one_month = models.DecimalField(max_digits=5, decimal_places=2)
+	three_month = models.DecimalField(max_digits=5, decimal_places=2)
+	six_months = models.DecimalField(max_digits=5, decimal_places=2)
+	one_year = models.DecimalField(max_digits=5, decimal_places=2)
+	lifetime = models.DecimalField(max_digits=5, decimal_places=2)
+	created = models.DecimalField(max_digits=5, decimal_places=2)
+	updated = models.DecimalField(max_digits=5, decimal_places=2)

@@ -1,7 +1,9 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
-docker build -t registry.gitlab.com/elsacorp/website/nginx:$(git log --pretty=format:"%H" -n 1) -t registry.gitlab.com/elsacorp/website/nginx:latest -f nginx/Dockerfile . && docker push registry.gitlab.com/elsacorp/website/nginx:$(git log --pretty=format:"%H" -n 1)
+_GIT_COMMIT_SHA=$(git log --pretty=format:"%H" -n 1)
+_DOCKER_TAG="${_GIT_COMMIT_SHA}"
+_DOCKER_BINARY=$(which docker)
+_DOCKER_REGISTRY_PATH="registry.gitlab.com/elsacorp/website/webapp"
 
-docker push registry.gitlab.com/elsacorp/website/nginx:latest
-
-docker build -t registry.gitlab.com/elsacorp/website/webapp:$(git log --pretty=format:"%H" -n 1) -t registry.gitlab.com/elsacorp/website/webapp:latest . && docker push registry.gitlab.com/elsacorp/website/webapp:$(git log --pretty=format:"%H" -n 1) && docker push registry.gitlab.com/elsacorp/website/webapp:latest 
+${_DOCKER_BINARY} build -t ${_DOCKER_REGISTRY_PATH}:${_DOCKER_TAG} .
+${_DOCKER_BINARY} push ${_DOCKER_REGISTRY_PATH}:${_DOCKER_TAG}

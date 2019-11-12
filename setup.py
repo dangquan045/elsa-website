@@ -18,7 +18,10 @@ setup(
 	url="https://gitlab.com/elsacorp/website.git",
 	packages=[
 		"elsawebsite",
-		"zohoelsa.migrations"
+		"zohoelsa.migrations",
+                "dhl.migrations",
+                "api.migrations",
+                "influencers.migrations",
 	],
 	package_dir={"": "src"},
 	install_requires=list(requirements),

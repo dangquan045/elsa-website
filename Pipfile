@@ -18,7 +18,9 @@ gspread = "*"
 botocore = "*"
 pytz = "*"
 xmltodict = "*"
-
+Pipfile = "*"
+logdna = "*"
+psycopg2-binary="*"
 [dev-packages]
 
 [requires]

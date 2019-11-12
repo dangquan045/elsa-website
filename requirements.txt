@@ -10,3 +10,4 @@ gspread
 oauth2client
 boto3
 botocore
+logdna

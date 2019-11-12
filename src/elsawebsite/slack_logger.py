@@ -10,7 +10,6 @@ from django.views.debug import ExceptionReporter
 class SlackExceptionHandler(AdminEmailHandler):
 	# replacing default django emit (https://github.com/django/django/blob/master/django/utils/log.py)
 	def emit(self, record, *args, **kwargs):
-		print("hit emit")
 
 		# original AdminEmailHandler "emit" method code (but without actually sending email)
 		try:
@@ -59,16 +58,6 @@ class SlackExceptionHandler(AdminEmailHandler):
 				"value": record.status_code,
 				"short": True,
 			},
-			{
-				"title": 'GET Params',
-				"value": json.dumps(request.GET) if request else 'No Request',
-				"short": False,
-			},
-			{
-				"title": "POST Data",
-				"value": json.dumps(request.POST) if request else 'No Request',
-				"short": False,
-			},
 			],
 		},
 
@@ -80,8 +69,7 @@ class SlackExceptionHandler(AdminEmailHandler):
 		# lets split it up into 7900 bytes long chunks to be on the safe side
 
 		split = 7900
-		parts = range( math.ceil( len( message.encode('utf8') ) / split ) )
-
+		parts = range( math.ceil( len( message.encode('utf8') ) / split ) - 1)
 		for part in parts:
 			start = 0   if part == 0 else split * part
 			end = split if part == 0 else split * part + split
@@ -89,10 +77,10 @@ class SlackExceptionHandler(AdminEmailHandler):
 			# combine final text and prepend it with line breaks
 			# so the details in slack message will fully collapse
 			detail_text = '\r\n\r\n\r\n\r\n\r\n\r\n\r\n' + message[start:end]
+			detail_text = detail_text[:detail_text.find("Setting")]
 			#
 			attachments.append({
 				'color': 'danger',
-			# 	# 'title': 'Details (Part {})'.format(part + 1),
 				'text': detail_text,
 				'ts': time.time(),
 			})
@@ -108,4 +96,3 @@ class SlackExceptionHandler(AdminEmailHandler):
 		webhook_url = 'https://hooks.slack.com/services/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'
 
 		r = requests.post(webhook_url, data=data)
-		print("r: ", r.text)

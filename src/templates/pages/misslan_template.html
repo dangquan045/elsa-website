@@ -1,131 +1,7 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="en">
-
-	<head>
-
-		<meta charset="UTF-8">
-		<meta name="description" content="ELSA is a mobile application that functions as a personal coach to help English learners around the world	speak English more correctly and confidently">
-		<meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile">
-		<meta name="author" content="ELSA Corporation">
-		<meta http-equiv="X-UA-Compatible" content="IE=edge">
-		<meta name="viewport" content="width=device-width, initial-scale=1">
-		<title>{{ name }} with ELSA!</title>
-
-		<!-- CSS -->
-		<link href="https://fonts.googleapis.com/css?family=Quicksand:300, 430, 700|Source+Sans+Pro|Nunito|Nunito+Sans" rel="stylesheet">
-		<link rel="stylesheet" href="{% static "assets/bootstrap/css/bootstrap.min.css" %}">
-		<link rel="stylesheet" href="{% static "assets/typicons/typicons.min.css" %}">
-		<link rel="stylesheet" href="{% static "assets/css/animate.css" %}">
-		<link rel="stylesheet" href="{% static "assets/css/magnific-popup.css" %}">
-		<link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
-		<link rel="stylesheet" href="{% static "assets/css/style.css" %}">
-		<link rel="stylesheet" href="{% static "assets/css/login.css" %}">
-		<link rel="stylesheet" href="{% static "assets/css/campaigns.css" %}">
-		<link rel="stylesheet" href="{% static "assets/css/media-queries.css" %}">
-		<link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
-
-		<style>
-
-			.footnote {
-				color: black !important;
-			}
-			.red-text {
-				color: red !important;
-			}
-			.green-text {
-				color: #3ba856 !important;
-			}
-			.bigger-text {
-				font-size: 150%;
-			}
-			.highlighted {
-				background-color: yellow !important;
-			}
-			a.underline:hover {
-				color: blue !important;
-			}
-			.red {
-				color: red;
-			}
-			.translate {
-				/*text-align:center;*/
-				background: rgb(44, 143, 154);
-				box-shadow: 1px 1px 5px rgba(0, 0, 0 ,.25);
-				font-size: 1.5em;
-				/*text-shadow: 0 0 20px rgba(0, 0, 0 , .5);*/
-			}
-			.special-promo {
-				border-radius: 5px;
-				background: #e9bb2d;
-				color: white !important;
-				margin-top: 5%;
-				font-weight: bolder;
-				padding: 5px;
-			}
-			div#english {
-				display: none;
-			}
-			div#vietnamese {
-				font-family: "Nunito Sans", sans-serif;
-			}
-			p {
-				color: black;
-			}
-			h2 {
-				color: black !important;
-			}
-			.container {
-				width: 70%;
-			}
-			#fine-print {
-				font-size: 60%;
-			}
-			p {
-				color: black !important;
-			}
-
-			@media (max-width: 720px)
-			{
-				.container {
-					width: 100%;
-				}
-				.special-promo {
-					font-size: 80%;
-				}
-
-			/*#paypal-button {
-				width: 50% !important;
-				margin-left: 20% !important;
-			}*/
-
-			}
-			@media (max-width: 415px) {
-				img {
-					margin: 0 10px;
-				}
-			}
-
-		</style>
-		<!-- Global site tag (gtag.js) - Google Analytics -->
-		<script async src="https://www.googletagmanager.com/gtag/js?id=UA-65272551-2"></script>
-		<script>
-			window.dataLayer = window.dataLayer || [];
-			function gtag(){dataLayer.push(arguments);}
-			gtag('js', new Date());
-
-			gtag('config', 'UA-65272551-2');
-		</script>
-		<!-- User Heat Tag -->
-		<script type="text/javascript">
-		(function(add, cla){window['UserHeatTag']=cla;window[cla]=window[cla]||function(){(window[cla].q=window[cla].q||[]).push(arguments)},window[cla].l=1*new Date();var ul=document.createElement('script');var tag = document.getElementsByTagName('script')[0];ul.async=1;ul.src=add;tag.parentNode.insertBefore(ul,tag);})('//uh.nakanohito.jp/uhj2/uh.js', '_uhtracker');_uhtracker({id:'uhZejFj0IK'});
-		</script>
-		<!-- End User Heat Tag -->
-
-	</head>
-
-	<body style="background: white; color: black; text-align: left !important;">
-
+{% extends "pages/base_infurence.html" %} 
+{% load static %} 
+{% load i18n %} 
+{% block content%}
 		<!-- Top content -->
 		<div class="top-content">
 			<div class="container">
@@ -134,7 +10,7 @@
 						<div class="screen" style="text-align: left !important; margin-top: 100px; box-shadow: 0px 0px 75px rgba(0, 0, 0, .16); padding: 20px; border-radius: 5px;">
 
 							<div style="margin-bottom: 25px; display: flex; justify-content: space-between;">
-								<img src="{% static '/assets/img/logo_grey_text.png' %}" alt="ELSA" width="25%;">
+								<img alt src="{% static '/assets/img/logo_grey_text.png' %}" alt="ELSA" width="25%;">
 								{% if not discount %}
 									<button class="translate btn" style="height: 100px;">Translate</button>
 								{%endif%}
@@ -192,8 +68,8 @@
 												<td> <strike>VND 9,970,000</strike></td>
 												</tr>
 											<tr style="color: blue;">
-												<th scope="row">1 Năm (tiết kiệm 20%)</th>
-												<td>VND 795,000</td>
+												<th scope="row">1 Năm (tiết kiệm 10%)</th>
+												<td>VND 895,000</td>
 												<td><strike>VND 989,000</strike></td>
 											</tr>
 											{% if discount == '10%' %}
@@ -414,34 +290,4 @@
 
 			</div> <!-- end container -->
 		</div><!-- end of top content -->
-
-	</body>
-	<!-- Javascript -->
-	<script src="{% static "assets/js/jquery-1.11.1.min.js" %}"></script>
-	<script src="https://cdn.rawgit.com/nnattawat/flip/master/dist/jquery.flip.min.js"></script>
-	<script src="{% static "assets/bootstrap/js/bootstrap.min.js" %}"></script>
-	<!-- <script src={% "static /js/jquery.backstretch.min.js"></script> -->
-	<script src="{% static "assets/js/wow.min.js" %}"></script>
-	<!--<script src={% "static /js/retina-1.1.0.min.js"></script>-->
-	<script src="{% static "assets/js/jquery.magnific-popup.min.js" %}"></script>
-	<script src="//cdnjs.cloudflare.com/ajax/libs/Readmore.js/2.1.0/readmore.min.js"></script>
-	<script src="{% static "assets/js/scripts.js" %}"></script>
-	<script src="{% static "assets/js/login.js" %}"></script>
-	<script>
-		$(".translate").click(function(){
-			$("#vietnamese").toggle();
-			$("#english").toggle();
-		});
-	</script>
-	<!-- <script type="text/javascript">
-		window._mfq = window._mfq || [];
-		(function() {
-		var mf = document.createElement("script");
-		mf.type = "text/javascript"; mf.async = true;
-		mf.src = "//cdn.mouseflow.com/projects/d50708cf-f66e-4a59-ace1-aa17c6c30936.js";
-		document.getElementsByTagName("head")[0].appendChild(mf);
-		})();
-	</script> -->
-
-
-</html>
+{%endblock%}
