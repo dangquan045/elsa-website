@@ -1,101 +1,57 @@
+{% extends "pages/base_payment.html" %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-	<head>
-	<meta charset="UTF-8">
-	<meta name="description" content="ELSA is a mobile application that functions as a personal coach to help English learners around the world	speak English more correctly and confidently">
-	<meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile">
-	<meta name="author" content="ELSA Corporation">
-
-	<meta http-equiv="X-UA-Compatible" content="IE=edge">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Welcome to ELSA PRO</title>
-	<!-- CSS -->
-	<link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro" rel="stylesheet">
-	<!-- Compiled and minified CSS -->
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0-rc.2/css/materialize.min.css">
-	<link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}" type="image/x-icon">
-	<link rel="icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}" type="image/x-icon">
-
-	<script>
-	!function(f,b,e,v,n,t,s)
-	{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-	n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-	if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-	n.queue=[];t=b.createElement(e);t.async=!0;
-	t.src=v;s=b.getElementsByTagName(e)[0];
-	s.parentNode.insertBefore(t,s)}(window,document,'script',
-	'https://connect.facebook.net/en_US/fbevents.js');
-	 fbq('init', '1932551870109661');
-	fbq('track', 'PageView');
-	</script>
-	<noscript>
-	 <img height="1" width="1"
-	src="https://www.facebook.com/tr?id=1932551870109661&ev=PageView
-	&noscript=1"/>
-	</noscript>
-	<script>fbq('track', 'CompletePayment')</script>
-	</head>
-		<body class="container" style="font-family: 'Source Sans Pro', 'Lucida Console', 'sans-serif'; background: linear-gradient(rgba(0, 0, 0, .2), rgba(0, 0, 0, .2)), url(https://www.elsaspeak.com/assets/img/backgrounds/profile-bg.jpg); background-attachment: fixed; background-size: cover;">
-		<div class="card" style="padding: 20px; margin: 20px;">
-			<img src="https://www.elsaspeak.com/assets/img/logo_grey_text.png" width="20%" alt="elsa logo">
-			{% if error_message %}
-				<h5 style="color: red;">Thanh toán của bạn không được thực hiện. Vui lòng thử lại</h5>
-				<p>Nếu có câu hỏi nào, xin vui lòng liên hệ với chúng tôi tại <a href="mailto:support@elsanow.io">support@elsanow.io</a></p>
-			{% else  %}
-
-				<p>Thân gửi <strong>{{name}}</strong>, </p>
-
-				<p>Chân thành cảm ơn bạn đã đăng kí thẻ thành viên ELSA PRO thông qua <span style="color: #efbe04">{{discount_code}}</span></p>
-				<p>Biên lai cho giao dịch của bạn đã được gửi qua email {{customer_email}}.</p>
-
-				<p>Dưới đây là mã kích hoạt của bạn:</p>
-				<div class="container">
-					<ol>
-					{% for voucher in voucher_list %}
-							<li style="text-align: center;"><h5 ><strong style="color: green;">{{voucher}}</strong></h5></li>
-					{%endfor%}
-					</ol>
-				</div>
-
-				<p><small><em><strong>LƯU Ý:</strong> Mã code chỉ có thể kích hoạt đúng <strong>MỘT</strong> lần trên <strong>MỘT</strong> tài khoản. bạn có thể dùng tài khoản pro đó để đăng nhập bất cứ thiết bị nào (Điện thoại Adnroid/iPhone/iPad) bạn có. ELSA sẽ KHÔNG cấp lại mã mới trường hợp bạn quên tài khoản của mình. (Khần cấp? Liên hệ: <a href="mailto:support@elsanow.io">support@elsanow.io</a>)</small></em></p>
-
-				<p style="font-weight: bolder; font-size: 125%;">Hướng dẫn nhập mã:</p>
-				<p>
-				<strong>1. Đối với Android: nhập mã trực tiếp qua app </strong><br>
-				- Profile (hồ sơ)=> Get ELSA Pro (Học cùng ELSA PRO) => Have a Promo code? (Có mã kích hoạt?) => Nhập mã đã nhận vào và nhấn “Redeem” (kích hoạt). <br>
-				- Log out (Đăng xuất) => Log in (Đăng nhập) <br>
-				- Nhập mã thành công => Kiểm tra tại màn hình Profile (phía dưới tên người dùng, bên trái).
-				</p>
-
-				<p>
-				<strong>2. Đối với iOS, nhập mã qua website: </strong> <a href="https://www.elsanow.io/redeem">www.elsanow.io/redeem</a><br>
-				- Đăng nhập tại địa chỉ trên bằng tài khoản ELSA của bạn.( Hoặc nếu bạn chưa đăng ký, bạn có thể tạo tài khoản trực tiếp ở đây.) <br>
-				<em>Lưu ý: hoàn thành phần: xác nhận không phải là người máy <a href="http://prntscr.com/go2e1g">http://prntscr.com/go2e1g</a></em> <br>
-				- Sau đó, nhập mã code vào khung để kích hoạt => Nhập mã thành công. <br>
-				- Cuối cùng bạn mở ứng dụng => logout (Đăng xuất) => login (Đăng nhập).<br>
-				</p>
-
-				<p>Nếu bạn đã đăng ký ELSA PRO trực tiếp từ app và vẫn chưa hết hạn, bạn KHÔNG được kích hoạt mã ngay. Bạn phải chờ thẻ thành viên hết hạn hết hạn => tắt chức năng đăng ký tự động ( Cancel automatic subscription: <a href="https://goo.gl/o4abJE">https://goo.gl/o4abJE</a>) => sau đó mới kích hoạt mã.</p>
-
-				<p>Một lần nữa chân thành cảm ơn bạn đã trở thành thành viên VIP của ELSA. Nếu bạn có bất kì câu hỏi hay cần hỗ trợ gì, vui lòng liên hệ với ELSA thông qua: <a href="mailto:support@elsanow.io">support@elsanow.io</a>. Vui lòng không trả lời/reply qua thư này.</p>
-
-
-				<p>
-				Chân thành cảm ơn, <br>
-				ELSA
-				</p>
-
-				<p><em>Lưu ý: Bản sao mã và hướng dẫn cũng đã được gửi đến email của bạn tại {{customer_email}}</em></p>
-				<h3></h3>
-			{% endif %}
-
-
-		</div>
-
-		<!-- Compiled and minified JavaScript -->
-		<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0-rc.2/js/materialize.min.js"></script>
-
-	</body>
-
-</html>
+{% load i18n %}
+{%block style%}
+<link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0-rc.2/css/materialize.min.css">
+{%endblock%}
+{%block content%}
+<body class="container" style="font-family: 'Source Sans Pro', 'Lucida Console', 'sans-serif'; background: linear-gradient(rgba(0, 0, 0, .2), rgba(0, 0, 0, .2)), url(https://www.elsaspeak.com/assets/img/backgrounds/profile-bg.jpg); background-attachment: fixed; background-size: cover;">
+   <div class="card" style="padding: 20px; margin: 20px;">
+      <img alt src="https://www.elsaspeak.com/assets/img/logo_grey_text.png" width="20%" alt="elsa logo">
+      {% if error_message %}
+      <h5 style="color: red;">Thanh toán của bạn không được thực hiện. Vui lòng thử lại</h5>
+      <p>Nếu có câu hỏi nào, xin vui lòng liên hệ với chúng tôi tại <a href="mailto:support@elsanow.io">support@elsanow.io</a></p>
+      {% else  %}
+      <p>Thân gửi <strong>{{name}}</strong>, </p>
+      <p>Chân thành cảm ơn bạn đã đăng kí thẻ thành viên ELSA PRO thông qua <span style="color: #efbe04">{{discount_code}}</span></p>
+      <p>Biên lai cho giao dịch của bạn đã được gửi qua email {{customer_email}}.</p>
+      <p>Dưới đây là mã kích hoạt của bạn:</p>
+      <div class="container">
+         <ol>
+            {% for voucher in voucher_list %}
+            <li style="text-align: center;">
+               <h5 ><strong style="color: green;">{{voucher}}</strong></h5>
+            </li>
+            {%endfor%}
+         </ol>
+      </div>
+      <p><small><em><strong>LƯU Ý:</strong> Mã code chỉ có thể kích hoạt đúng <strong>MỘT</strong> lần trên <strong>MỘT</strong> tài khoản. bạn có thể dùng tài khoản pro đó để đăng nhập bất cứ thiết bị nào (Điện thoại Adnroid/iPhone/iPad) bạn có. ELSA sẽ KHÔNG cấp lại mã mới trường hợp bạn quên tài khoản của mình. (Khần cấp? Liên hệ: <a href="mailto:support@elsanow.io">support@elsanow.io</a>)</small></em></p>
+      <p style="font-weight: bolder; font-size: 125%;">Hướng dẫn nhập mã:</p>
+      <p>
+         <strong>1. Đối với Android: nhập mã trực tiếp qua app </strong><br>
+         - Profile (hồ sơ)=> Get ELSA Pro (Học cùng ELSA PRO) => Have a Promo code? (Có mã kích hoạt?) => Nhập mã đã nhận vào và nhấn “Redeem” (kích hoạt). <br>
+         - Log out (Đăng xuất) => Log in (Đăng nhập) <br>
+         - Nhập mã thành công => Kiểm tra tại màn hình Profile (phía dưới tên người dùng, bên trái).
+      </p>
+      <p>
+         <strong>2. Đối với iOS, nhập mã qua website: </strong> <a href="https://www.elsanow.io/redeem">www.elsanow.io/redeem</a><br>
+         - Đăng nhập tại địa chỉ trên bằng tài khoản ELSA của bạn.( Hoặc nếu bạn chưa đăng ký, bạn có thể tạo tài khoản trực tiếp ở đây.) <br>
+         <em>Lưu ý: hoàn thành phần: xác nhận không phải là người máy <a href="http://prntscr.com/go2e1g">http://prntscr.com/go2e1g</a></em> <br>
+         - Sau đó, nhập mã code vào khung để kích hoạt => Nhập mã thành công. <br>
+         - Cuối cùng bạn mở ứng dụng => logout (Đăng xuất) => login (Đăng nhập).<br>
+      </p>
+      <p>Nếu bạn đã đăng ký ELSA PRO trực tiếp từ app và vẫn chưa hết hạn, bạn KHÔNG được kích hoạt mã ngay. Bạn phải chờ thẻ thành viên hết hạn hết hạn => tắt chức năng đăng ký tự động ( Cancel automatic subscription: <a href="https://goo.gl/o4abJE">https://goo.gl/o4abJE</a>) => sau đó mới kích hoạt mã.</p>
+      <p>Một lần nữa chân thành cảm ơn bạn đã trở thành thành viên VIP của ELSA. Nếu bạn có bất kì câu hỏi hay cần hỗ trợ gì, vui lòng liên hệ với ELSA thông qua: <a href="mailto:support@elsanow.io">support@elsanow.io</a>. Vui lòng không trả lời/reply qua thư này.</p>
+      <p>
+         Chân thành cảm ơn, <br>
+         ELSA
+      </p>
+      <p><em>Lưu ý: Bản sao mã và hướng dẫn cũng đã được gửi đến email của bạn tại {{customer_email}}</em></p>
+      <h3></h3>
+      {% endif %}
+   </div>
+   <!-- Compiled and minified JavaScript -->
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0-rc.2/js/materialize.min.js"></script>
+</body>
+{%endblock%}

@@ -10,9 +10,12 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/1.9/ref/settings/
 """
 import os
+import logging
+
 from .email_conf import *
 from django.utils.log import DEFAULT_LOGGING
 from django.utils.translation import ugettext_lazy as _
+from logdna import LogDNAHandler
 
 
 # Send Email Config
@@ -76,14 +79,18 @@ DEVELOPMENT_TOKEN = "development-token"
 # Application definition
 
 INSTALLED_APPS = [
-	# "django.contrib.admin",
-	# "django.contrib.auth",
-	# "django.contrib.contenttypes",
+	"django.contrib.admin",
+	"django.contrib.auth",
+	"django.contrib.contenttypes",
 	"django.contrib.sessions",
-	# "django.contrib.messages",
+	"django.contrib.messages",
 	"django.contrib.staticfiles",
 	"django.contrib.gis.geoip2",
+	"elsawebsite",
 	"zohoelsa.apps.ZohoelsaConfig",
+	"dhl.apps.DhlConfig",
+	"api.apps.ApiConfig",
+	"influencers.apps.InfluencersConfig"
 	# "axes",
 ]
 
@@ -101,7 +108,10 @@ MIDDLEWARE = [
    'django.contrib.sessions.middleware.SessionMiddleware',
    'django.middleware.locale.LocaleMiddleware',
    'django.middleware.common.CommonMiddleware',
+   'django.contrib.auth.middleware.AuthenticationMiddleware',
+   'django.contrib.messages.middleware.MessageMiddleware'
 ]
+
 ROOT_URLCONF = "elsawebsite.urls"
 
 TEMPLATE_PATH_DEFAULT = os.path.join(os.path.abspath(os.path.dirname(__file__)),
@@ -119,8 +129,8 @@ TEMPLATES = [
 				"django.template.context_processors.debug",
 				"django.template.context_processors.request",
 				"django.template.context_processors.i18n",
-				# "django.contrib.auth.context_processors.auth",
-				# "django.contrib.messages.context_processors.messages",
+				"django.contrib.auth.context_processors.auth",
+				"django.contrib.messages.context_processors.messages",
 			],
 		},
 	},
@@ -130,24 +140,23 @@ WSGI_APPLICATION = "elsawebsite.wsgi.application"
 
 DEFAULT_SQLITE_PATH = os.path.join(BASE_DIR, "db.sqlite3")
 
-# Database
-# https://docs.djangoproject.com/en/1.9/ref/settings/#databases
 DATABASES = {
-	"default": {
-		"ENGINE": "django.db.backends.sqlite3",
-		"NAME": os.environ.get("SQLITE_PATH", DEFAULT_SQLITE_PATH),
-		# 'TEST': {
-		# 	'MIRROR': 'default',
-		# }
-	},
+	'default': {
+		'ENGINE': 'django.db.backends.postgresql',
+		'NAME': 'website',
+		'USER': 'website',
+		'PASSWORD': '47NKy5Xe7wXrhqpH',
+		'HOST': 'website-db.k8s.elsanow.co',
+		'PORT': '5432',
+	}
 }
 
-# # Database
-# # https://docs.djangoproject.com/en/1.9/ref/settings/#databases
+# Database
+# https://docs.djangoproject.com/en/1.9/ref/settings/#databases
 # DATABASES = {
 # 	"default": {
 # 		"ENGINE": "django.db.backends.sqlite3",
-# 		"NAME": os.path.join(BASE_DIR, "db.sqlite3"),
+# 		"NAME": os.environ.get("SQLITE_PATH", DEFAULT_SQLITE_PATH)
 # 	}
 # }
 
@@ -177,29 +186,60 @@ AUTH_PASSWORD_VALIDATORS = [
 	},
 ]
 
-# slack logs
+# add LOGDNA
+LOGDNA_ENABLED = True
+LOGDNA_INGESTION_KEY = '1a1a5dc71b30082a25f9ed4dc3a565d5'
 
 LOGGING = {
 	'version': 1,
 	'disable_existing_loggers': True,
+	"formatters": {
+		"verbose": {
+			"format": "%(asctime)s.%(msecs)03d (%(process)5d) %(levelname)-7s [%(name)s:%(lineno)d] %(message)s",
+			"datefmt": "%Y-%m-%dT%H:%M:%S"
+		}
+	},
 	'handlers':
 	{
 		'mail_admins':
 		{
 			'level': 'ERROR',
 			'class': 'elsawebsite.slack_logger.SlackExceptionHandler'
-		}
+		},
+		'logdna': {
+			'level': logging.DEBUG,
+			'class': 'logging.handlers.LogDNAHandler',
+			'key': '1a1a5dc71b30082a25f9ed4dc3a565d5',
+			'options': {
+				'app': 'website',
+				'index_meta': True,
+			},
+		},
+		"console": {
+			"level": "DEBUG",
+			"class": "logging.StreamHandler",
+			"formatter": "verbose",
+		},
 	},
 	'loggers':
 	{
+		'': {
+			'handlers': ['logdna', 'console'],
+			'level': 'INFO'
+		},
 		'django':
 		{
 			'handlers': ['mail_admins'],
 			'propagate': True,
 			# 'level': 'DEBUG',
 		},
-	}
-}
+
+	},
+} if not DEBUG else {}
+
+if not LOGDNA_ENABLED:
+	LOGGING['handlers'].pop('logdna')
+	LOGGING['loggers'].pop('')
 
 # Internationalization
 # https://docs.djangoproject.com/en/1.9/topics/i18n/
@@ -238,7 +278,22 @@ LOCALE_PATHS = [
 CRM_LOGIN_EMAIL = 'pm@elsanow.io'
 CRM_LOGIN_PASSWORD = '1C6dS-@*262x-OR'
 
-PAYOO_USERNAME = 'iss_ELSA'
-PAYOO_SHOP_ID = '932'
-PAYOO_KEY = 'af0d3f7f30983b4a3799f48fdc5dcebf'
-SHOP_TITLE = 'ELSA'
+TELESALE_LOGIN_EMAIL = 'telesale@elsanow.io'
+TELESALE_LOGIN_PASSWORD = 'K+A!k!~GuL7yGfAs'
+
+PAYOO_USERNAME = 'ELSA_VN'
+PAYOO_SHOP_ID = '3312'
+PAYOO_KEY = '0004a1c8eb4f54e498a5566a7b2c72c5'
+SHOP_TITLE = 'Elsaspeak.vn'
+
+MOMO_ENDPOINT = 'https://payment.momo.vn/gw_payment/transactionProcessor'
+MOMO_PARTNER_CODE = 'MOMOHTVH20190312'
+MOMO_ACCESS_KEY = 'FJt0NkSoJ7MMCibQ'
+MOMO_SECRET_KEY = 'KW9rrww43tojTlnr9ONb33tUZPEL3uN7'
+
+
+SMS_SERVICE_URL = 'http://sms.elsanow.co'
+WEBHOOK_ZOHO_TOKEN = 'ElsaZohoXXXXXXX'
+
+SITEMAP_PATH_DEFAUT = os.path.join(os.path.abspath(os.path.dirname(__file__)),
+						"../templates/pages/sitemap")

@@ -9,6 +9,9 @@
         35393736636338376633653533353065373166306563633735333765356430666532303362333833
         3563616162303163380a386335623661386335343935646638663631616639633233623362653335
         39633765646336313133666663393636613531663230306637353765633837353230
+    nginx:
+      elsa:
+        static: /var/www/elsa/static/
 
   tasks:
   - name: Get tag version
@@ -23,17 +26,6 @@
       password: "{{ gitlab.token }}"
       reauthorize: yes
 
-  - name: Start and update nginx image
-    become: yes
-    docker_container:
-      name: nginx
-      image: registry.gitlab.com/elsacorp/website/nginx:{{ gitresult.stdout }}
-      state: started
-      restart: yes
-      pull: yes
-      ports:
-        - "8080:80"
-
   - name: Start and update webapp image
     become: yes
     docker_container:
@@ -44,3 +36,19 @@
       pull: yes
       ports:
         - "8000:8000"
+
+  - name: Sync static to nginx host
+    become: yes
+    become_user: www-data
+    synchronize:
+      src: ../src/static/
+      dest: "{{ nginx.elsa.static }}"
+
+  - name: Update permission for static
+    become: yes
+    file:
+      path: "{{ nginx.elsa.static }}"
+      state: directory
+      recurse: yes
+      owner: www-data
+      group: www-data

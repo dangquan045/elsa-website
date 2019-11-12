@@ -15,14 +15,17 @@ Including another URLconf
 """
 from django.conf.urls.i18n import i18n_patterns
 from django.conf.urls import url, include
-# from django.contrib import admin
+from django.contrib import admin
 from elsawebsite import views
 from elsawebsite import utilities_views
+from django.conf.urls.static import static
 from django.shortcuts import redirect
+from django.conf import settings
 from django.views.generic.base import RedirectView
+from django.contrib.auth import views as auth_views
 
 urlpatterns = [
-	# url(r'^admin/', admin.site.urls),
+	url(r'^admin/', admin.site.urls),
 	# elsa website pages
 	url(r"^home", views.Homev2.as_view(), name="home"),
 	url(r"^$", lambda _: redirect("/home")),
@@ -34,16 +37,22 @@ urlpatterns = [
 	url(r"^login$", views.LoginView.as_view(), name="login"),
 	url(r"^passwordReset$", views.resetPassword, name="passwordReset"),
 	url(r"^reset-password$", views.ResetPassView.as_view(), name="reset-password"),
-
+	url(r'^inf/', include('influencers.urls')),
+	url(r"^get-momo-url$", views.MomoUrl.as_view(), name="get-momo-url"),
+	url(r"^get-payoo-form", views.PayooForm.as_view(), name="get-payoo-form"),
+	url(r"^get-momo-url-event$", views.MomoUrlEvent.as_view(), name="get-momo-url-event"),
+	url(r"^return_momo$", views.MomoReturn.as_view(), name="return_momo"),
+	url(r"^new-payment/thank-you/momo", views.MomoReturn.as_view(), name="return_momo"),
+	url(r"^notify_momo$", views.MomoReturn.as_view(), name="notify_momo"),
 	url(r"^paypal1$", views.PayPal.as_view(), name="paypal1"),
+	url(r"^new-payment/thank-you/paypal", views.PayPal.as_view(), name="paypal1"),
+	url(r"^new-payment/thank-you/payoo", views.Payoo.as_view(), name="payoo"),
 	url(r"^payoo$", views.Payoo.as_view(), name="payoo"),
-	url(r"^notify_payoo$", views.Payoo.as_view(), name="payoo"),
+	url(r"^notify_payoo$", views.PayooNotify.as_view(), name="notify_payoo"),
 	url(r"^privacy$", views.PrivacyView.as_view(), name="privacy"),
 	url(r"^privacy-vn$", views.PrivacyViView.as_view(), name="privacy"),
 	url(r"^redeem$", views.RedeemVoucherView.as_view(), name="redeem"),
-	url(r"^signup$", views.SignUp.as_view(), name="signUp"),
-	url(r"^sitemap.xml$", views.sitemap, name="sitemap"),
-
+	url(r"^signup$", views.SignUp.as_view(), name = "signUp"),
 	url(r"^terms$", views.TermsView.as_view(), name="terms"),
 	url(r"^terms-vn$", views.TermsViView.as_view(), name="terms"),
 	url(r"^test$", views.Test.as_view(), name="test"),
@@ -56,13 +65,18 @@ urlpatterns = [
 	url(r"^updateshipment$", utilities_views.UpdateShipment.as_view(), name="updateshipment"),
 	url(r"^payment$", utilities_views.Payment.as_view(), name="payment"),
 	url(r"^payment1$", utilities_views.Payment.as_view(), name="payment1"),
-	url(r"^payment-test$", utilities_views.PaymentTest.as_view(), name="payment-test"),
+	url(r"^payment-test$", utilities_views.NewPayment.as_view(), name="payment-test"),
+	url(r"^new-payment$", utilities_views.NewPayment.as_view(), name="new-payment"),
+	url(r"^payment-noncod$", utilities_views.PaymentNonCOD.as_view(), name="new-payment"),
+	url(r"^new-payment-event$", utilities_views.NewPaymentEvent.as_view(), name="new-payment-event"),
 	url(r"^payment2$", utilities_views.Payment.as_view(), name="payment2"),
 	url(r"^payment5$", utilities_views.Payment.as_view(), name="payment5"),
 	url(r"^payment-a", utilities_views.PaymentNew.as_view(), name="payment-a"),
 	url(r"^payment-b", utilities_views.PaymentNew.as_view(), name="payment-b"),
 	url(r"^payment-c", utilities_views.PaymentNew.as_view(), name="payment-c"),
-	url(r"^payment-instapage", utilities_views.PaymentNew.as_view(), name="payment-instapage"),
+	url(r"^payment-instapage", utilities_views.PaymentInstapage.as_view(), name="payment-instapage"),
+	url(r"^payment-lead/(.*)$", utilities_views.PaymentLead.as_view(), name="payment-lead"),
+	url(r"^payment-deal/(.*)$", views.PaymentDeal.as_view(), name="payment-deal"),
 	url(r"^payment-vn-1-year$", utilities_views.Payment.as_view(), name="payment-one-year"),
 	url(r"^payment-vn-lifetime$", utilities_views.Payment.as_view(), name="payment-lifetime"),
 	url(r"^payment_pmax$", utilities_views.Payment.as_view(), name="payment_pmax"),
@@ -95,10 +109,11 @@ urlpatterns = [
 	url(r"^aesla$", views.Aesla.as_view(), name="aesla"),
 	url(r"^maxip$", views.MaxIP.as_view(), name="maxip"),
 	url(r"^nhatnghetinh$", views.NhatNgheTinh.as_view(), name="nhatnghetinh"),
+	url(r"^thaygiaothuan$", views.ThayGiaoThuan.as_view(), name="thaygiaothuan"),
 	url(r"^cleversun$", views.CleverSun.as_view(), name="cleversun"),
 	url(r"^apc$", views.APC.as_view(), name="apc"),
 	url(r"^asemlink$", views.ASEM.as_view(), name="asemlink"),
-	url(r"^AmericanAccentCourse$", views.AmericanAccentCourse.as_view(), name="AmericanAccentCourse"),
+	url(r"^americanaccentcourse$", views.AmericanAccentCourse.as_view(), name="AmericanAccentCourse"),
 	url(r"^ayni$", views.Ayni.as_view(), name="ayni"),
 	url(r"^bacduong$", views.BacDuong.as_view(), name="bacduong"),
 	url(r"^brazil$", views.Brazil.as_view(), name="brazil"),
@@ -108,7 +123,7 @@ urlpatterns = [
 	url(r"^choimirai$", views.Choimirai.as_view(), name="choimirai"),
 	url(r"^cindy$", views.Cindy.as_view(), name="cindy"),
 	url(r"^congbui$", views.CongBui.as_view(), name="congbui"),
-	url(r"^coQuynh$", views.CoQuynh.as_view(), name="coQuynh"),
+	url(r"^coquynh$", views.CoQuynh.as_view(), name="coQuynh"),
 	# url(r"^danhauer$", views.DanHauer.as_view(), name="danhauer"),
 	url(r"^dreamplex$", views.DreamPlex.as_view(), name="dreamplex"),
 	url(r"^ee$", views.Phil.as_view(), name="ee"),
@@ -118,21 +133,23 @@ urlpatterns = [
 	# url(r"^EllieTrangNgo$", views.EllieTrangNgo.as_view(), name="EllieTrangNgo"),
 	# url(r"^epower$", views.EPower.as_view(), name="epower"),
 	url(r"^fptday$", views.FptDay.as_view(), name="fptday"),
-	url(r"^freeshare$", views.FreeShare.as_view(), name="freeshare"),
+	# url(r"^freeshare$", views.FreeShare.as_view(), name="freeshare"),
 	url(r"^habac$", views.HaBac.as_view(), name="habac"),
 	url(r"^haotruong$", views.HaoTruong.as_view(), name="haotruong"),
 	url(r"^hienho$", views.HienHo.as_view(), name="hienho"),
 	url(r"^hoavan$", views.HoaVan.as_view(), name="hoavan"),
 	url(r"^hoctienganhnhanh$", views.HocTiengAnhNhanh.as_view(), name="hoctienganhnhanh"),
-	# url(r"^hoctuvungcotloi$", views.TuVung.as_view(), name="hoctuvungcotloi"),
+	url(r"^hoctienganhtrondoi$", views.HocTiengAnhTronDoi.as_view(), name="hoctienganhtrondoi"),
+	url(r"^hotrovietluan$", views.VietLuan.as_view(), name="hotrovietluan"),
 	# url(r"^huongmysheo$", views.Huongmysheo.as_view(), name="huongmysheo"),
 	url(r"^jaxtina$", views.JaxTina.as_view(), name="jaxtina"),
 	url(r"^ieltsphucnguyen$", views.PhucNguyen.as_view(), name="ieltsphucnguyen"),
 	url(r"^idp$", views.IDP.as_view(), name="idp"),
-	url(r"^KennyN$", views.KennyN.as_view(), name="KennyN"),
-	url(r"^KhuyenHoc$", views.KhuyenHoc.as_view(), name="KhuyenHoc"),
+	url(r"^kennyn$", views.KennyN.as_view(), name="KennyN"),
+	url(r"^khuyenhoc$", views.KhuyenHoc.as_view(), name="KhuyenHoc"),
 	url(r"^kinyuunikki$", views.Kinyuunikki.as_view(), name="kinyuunikki"),
 	url(r"^kevinkien$", views.KevinKien.as_view(), name="kevinkien"),
+	url(r"^lekhamart$", views.LeKha.as_view(), name="lekhamart"),
 	url(r"^learnwithtom$", views.LearnWithTom.as_view(), name="learnwithtom"),
 	url(r"^makeeasieryourlearning$", views.MakeEasierYourLearning.as_view(), name="makeeasieryourlearning"),
 	url(r"^mailam$", views.MaiLam.as_view(), name="mailam"),
@@ -141,18 +158,22 @@ urlpatterns = [
 	url(r"^mynguyen$", views.MyNguyen.as_view(), name="mynguyen"),
 	# url(r"^mysheolivestream$", views.MSLiveStream.as_view(), name="mysheolivestream"),
 	url(r"^ngocbach$", views.NgocBach.as_view(), name="ngocbach"),
+	url(r"^ngotongminhdat$", views.NgoDat.as_view(), name="ngotongminhdat"),
 	url(r"^nhitran$", views.NhiTran.as_view(), name="nhitran"),
-	url(r"^NikPeachey$", views.NikPeachey.as_view(), name="NikPeachey"),
+	url(r"^nikpeachey$", views.NikPeachey.as_view(), name="NikPeachey"),
 	url(r"^openm$", views.OpenM.as_view(), name="openm"),
 	url(r"^phatnguyen$", views.PhatNguyen.as_view(), name="phatnguyen"),
 	url(r"^phil$",  RedirectView.as_view(pattern_name='ee', permanent=True)),
 	# url(r"^SamsungVN$", views.SamsungVN.as_view(), name="SamsungVN"),
 	url(r"^santabanta$", views.SantaBanta.as_view(), name="santabanta"),
+	url(r"^tienganhcothuy$", views.TiengAnhCoThuy.as_view(), name="tienganhcothuy"),
+	url(r"^techboxhindi$", views.TechboxHindi.as_view(), name="TechboxHindi"),
 	url(r"^seanlaurence$", views.SeanLaurence.as_view(), name="seanlaurence"),
+	url(r"^sg$", views.Singapore.as_view(), name="singapore"),
 	url(r"^son$", views.Son.as_view(), name="son"),
-	url(r"^SpeakEnglishFluently$", views.EnglishFluently.as_view(), name="SpeakEnglishFluently"),
+	url(r"^speakenglishfluently$", views.EnglishFluently.as_view(), name="SpeakEnglishFluently"),
 	url(r"^talk2misslan$", views.MissLan.as_view(), name="talk2misslan"),
-	url(r"^tiengAnhSieuToc$", views.SieuToc.as_view(), name="tiengAnhSieuToc"),
+	url(r"^tienganhsieutoc$", views.SieuToc.as_view(), name="tiengAnhSieuToc"),
 	url(r"^thaidinh$", views.ThaiDinh.as_view(), name="thaidinh"),
 	url(r"^thanhlam$", views.ThanhLam.as_view(), name="thanhlam"),
 	url(r"^thaynamtienganh$", views.ThayNam.as_view(), name="thaynamtienganh"),
@@ -170,6 +191,7 @@ urlpatterns = [
 	url(r"^wao$", views.Wao.as_view(), name="wao"),
 	url(r"^welevn$", views.WeleVN.as_view(), name="welevn"),
 	url(r"^willielts$", views.Willielts.as_view(), name="willielts"),
+	url(r"^hoclieumo$", views.QuynhAnh.as_view(), name="quynhanhvu"),
 	# url(r"^yolacamp$", views.YolaCamp.as_view(), name="yolacamp"),
 
 	# Japan holiday promos
@@ -178,14 +200,16 @@ urlpatterns = [
 	url(r"^testappspecial$", views.TestAppSpecial.as_view(), name="TestAppSpecial"),
 
 	# English holiday promos
-	url(r"^xmasSpecial$", views.XmasSpecial.as_view(), name="appspecial-new"),
+	url(r"^xmasspecial$", views.XmasSpecial.as_view(), name="appspecial-new"),
 	url(r"^appspecial$", views.AppSpecialEN.as_view(), name="appspecial-en"),
+	url(r"^seac$", views.SeacTH.as_view(), name="seacthailand-en"),
 	url(r"^promembership", views.Promembership.as_view(), name="promembership"),
 	url(r"^ceospecial$", views.CEOSpecialEN.as_view(), name="ceospecial-en"),
 	url(r"^day7special$", views.Day7SpecialEN.as_view(), name="day7special-en"),
 	# url(r"^elsasupersale$", views.SuperSale.as_view(), name="elsasupersale"),
 	url(r"^emailspecial$", views.EmailSpecialEN.as_view(), name="emailspecial-en"),
-	url(r"^holidaySpecial$", views.HolidaySpecial.as_view(), name="holidaySpecial"),
+	url(r"^erg$", views.ERG.as_view(), name="erg"),
+	url(r"^holidayspecial$", views.HolidaySpecial.as_view(), name="holidayspecial"),
 	url(r"^fbspecial$", views.FacebookEN.as_view(), name="fbspecial-en"),
 	url(r"^press$", views.PressVN.as_view(), name="press"),
 	url(r"^welcomespecial$", views.WelcomeSpecialEN.as_view(), name="welcomespecial"),
@@ -203,7 +227,12 @@ urlpatterns = [
 	# url(r"^singles-vn$", views.SinglesVN.as_view(), name="singles-vn"),
 	# url(r"^vietnamstartup$", views.VnStartUp.as_view(), name="vietnamstartup"),
 	url(r"^vipdeal-vn$", RedirectView.as_view(pattern_name='ceospecial-vn', permanent=True)),
+	url(r"^hoctienganhvoiai$", views.LearnWithAI.as_view(), name="hoctienganhvoiai"),
+	url(r"^noitienganhvoiai$", views.SpeakWithAI.as_view(), name="noitienganhvoiai"),
+	url(r"^op$", views.Adgo.as_view(), name="op"),
+	url(r"^op1$", views.OnlinePayment.as_view(), name="onlinepayment1"),
 	url(r"^vn$", views.ElsaVN.as_view(), name="vn"),
+	url(r"^event$", views.ElsaEvent.as_view(), name="vn"),
 	url(r"^vn-test$", views.ElsaVNTest.as_view(), name="vn"),
 	url(r"^vn-special$", views.ElsaVNSPECIAL.as_view(), name="vn-special"),
 	url(r"^vn-special-pmax$", views.ElsaVNSPECIALPMAX.as_view(), name="vn-special-pmax"),
@@ -246,11 +275,61 @@ urlpatterns = [
 	# url(r"^jp", views.Homev2JA.as_view(), name="jp"),
 	url(r'^i18n/', include('django.conf.urls.i18n')),
 	url(r"^statistics", utilities_views.Statistics.as_view(), name="statistics"),
+	url(r"^check-lead", utilities_views.ChechLead.as_view(), name="check-lead"),
 	url(r"^ajax-filters", utilities_views.AjaxFilters.as_view(), name="statistics"),
+	url(r"^ajax-check-lead", utilities_views.AjaxCheckLead.as_view(), name="ajax-check-lead"),
 	url(r"^check-payment", utilities_views.CheckPayment.as_view(), name="check-payment"),
 	# jp-translated pages
 	# url(r"^jp$", views.Japan.as_view(), name="appspecial-vn"),
 	# url(r"^staging$", views.StagingView.as_view(), name="staging"),
+
+	url(r"^dhl/", include('dhl.urls')),
+	url(r"^api/", include('api.urls')),
+	url(r"^logit", views.Logit.as_view(), name="logit"),
+
+	#==============ADD MORE URL SEO AUDIT===============
+	url(r"^vi/lien-he/", views.Contact.as_view(), name = "contact-vi"),
+	url(r"^en/contact/", views.Contact.as_view(), name = "contact-en"),
+	url(r"^ja/contact/", views.Contact.as_view(), name = "contact-ja"),
+
+	url(r"^vi/tuyen-dung/", views.Careersv2.as_view(), name = "v2-careers-vi"),
+	url(r"^en/career/", views.Careersv2.as_view(), name = "v2-careers-en"),
+	url(r"^ja/career/", views.Careersv2.as_view(), name = "v2-careers-ja"),
+
+	url(r"^vi/cau-hoi-thuong-gap/", views.Faqs.as_view(), name = "v2-faqs-vi"),
+	url(r"^en/faq/", views.Faqs.as_view(), name = "v2-faqs-en"),
+	url(r"^ja/faq/", views.Faqs.as_view(), name = "v2-faqs-ja"),
+
+	url(r"^vi/cau-chuyen-thanh-cong/", views.SuccessStories.as_view(), name = "success-stories-vi"),
+	url(r"^en/success-stories/", views.SuccessStories.as_view(), name = "success-stories-en"),
+	url(r"^ja/success-stories/", views.SuccessStories.as_view(), name = "success-stories-ja"),
+	
+	url(r"^vi/gioi-thieu", views.About.as_view(), name = "about-vi"),
+	url(r"^en/introduce/", views.About.as_view(), name = "about-en"),
+	url(r"^ja/introduce/", views.About.as_view(), name = "about-ja"),
+
+	url(r"^vi/ve-elsa", views.AboutUs.as_view(), name = "about-us-vi"),
+	url(r"^en/about-us/", views.AboutUs.as_view(), name = "about-us-en"),
+	url(r"^ja/about-us/", views.AboutUs.as_view(), name = "about-us-ja"),
+
+	url(r"^vi/san-pham-danh-cho-doanh-nghiep/", views.LandingPageB2BView.as_view(), name = "elsab2bsolution-vi"),
+	url(r"^en/product-b2b/", views.LandingPageB2BView.as_view(), name = "elsab2bsolution-en"),
+	url(r"^ja/product-b2b/", views.LandingPageB2BView.as_view(), name = "elsab2bsolution-ja"),
+
+	url(r"^vi/dang-ky-elsa-pro/", views.Promembership.as_view(), name = "promembership-vi"),
+	url(r"^en/promembership/", views.Promembership.as_view(), name = "promembership-en"),
+	url(r"^ja/promembership/", views.Promembership.as_view(), name = "promembership-ja"),
+
+	url(r"^vi/san-pham-hoc-tieng-anh-elsa-speak/", views.Products.as_view(), name = "product-vi"),
+	url(r"^en/product-learn-english-elsa-speak/", views.Products.as_view(), name = "product-en"),
+	url(r"^ja/product-learn-english-elsa-speak/", views.Products.as_view(), name = "product-ja"),
+
+	url(r"^vi/", views.Homev2.as_view(), name = "home-vi"),
+	url(r"^en/", views.Homev2.as_view(), name="home-en"),
+	url(r"^ja/", views.Homev2.as_view(), name = "home-ja"),
+	
+	url(r"^redirect-view", utilities_views.RedirectWebView.as_view(), name="redirect-view"),
+	#==============END==================================
 ]
 
 urlpatterns += i18n_patterns(
@@ -271,5 +350,14 @@ urlpatterns += i18n_patterns(
 	url(r"^holidaySpecial$", views.HolidaySpecial.as_view(), name="holidaySpecial"),
 	url(r"^day7special$", views.Day7SpecialEN.as_view(), name="day7special-en"),
 	url(r"^welcomespecial$", views.WelcomeSpecialEN.as_view(), name="welcomespecial"),
-	url(r"^invite-friend$", views.InviteFriend.as_view(), name="invite-friend"),
-)
+	url(r"^invite-friend$", views.InviteFriend.as_view(), name = "invite-friend"),
+	url(r"^elsab2bsolution$", views.LandingPageB2BView.as_view(), name = "elsab2bsolution"),
+) + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
+
+# admin reset password
+urlpatterns += [
+	url(r"^admin/password_reset/$", auth_views.PasswordResetView.as_view(), name="admin_password_reset"),
+	url(r"^admin/password_reset/done/$", auth_views.PasswordResetDoneView.as_view(), name="password_reset_done"),
+	url(r"^reset/<uidb64>/<token>/$", auth_views.PasswordResetConfirmView.as_view(), name="password_reset_confirm"),
+	url(r"^reset/done/$", auth_views.PasswordResetCompleteView.as_view(), name="password_reset_complete"),
+]
