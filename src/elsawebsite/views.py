@@ -2670,12 +2670,12 @@ class PayPal(View):
 				amt == 59.99 or amt == 38.56 or amt == 55.99 or amt == 53.02):
 				membership = 'one_year_credit'
 			elif (amt == 17.52 or amt == 16.19 or amt == 17.99 or
-				amt == 21.34 or amt == 18.99 or amt == 16.99 or amt == 1599): #1599 THB
+				amt == 21.34 or amt == 18.99 or amt == 16.99 or amt == 1599 or amt == 1399): #1599 THB
 				membership = 'six_months_credit'
 			elif (amt == 8.99 or amt == 8.09 or amt == 12.46 or
-				amt == 11.49 or amt == 9.99 or amt == 17.21 or amt == 519): #519 THB
+				amt == 11.49 or amt == 9.99 or amt == 17.21 or amt == 519 or amt == 439): #519 THB
 				membership = 'three_months_credit'
-			elif (amt == 199): # 199THB
+			elif (amt == 199 or amt == 169): # 199THB
 				membership = 'one_month_credit'
 			else:
 				membership = transaction_fields['option_selection1']
