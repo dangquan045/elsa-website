@@ -53,7 +53,7 @@ def _getIP(request):
 			logger.debug("get remote_addr failed: ", e)
 			return('US')
 	if ip == '127.0.0.1':
-		return('IN')
+		return('TH')
 	else:
 		try:
 			response = reader.country(ip)
@@ -155,8 +155,6 @@ class AppSpecialnph(View):
 class AppSpecialEN(View):
 	def get(self, request):
 		country = _getIP(request)
-		# ip_sum = _getIPSum(request)
-		# logger.debug("ip_sum: ", ip_sum)
 		device = ""
 		online_code = ""
 		discount_code = "APPSPECIAL"
@@ -178,14 +176,13 @@ class AppSpecialEN(View):
 			if device == "iPhone":
 				paypal_code = "GHCUA848T8P6W"
 			else:
-				# if(ip_sum % 2 == 0):
-				# 	return redirect('appspecialnpl')
-				# else:
-				# 	return redirect('appspecialnph'
 				paypal_code = "VSM8WTHTL2UV2"
 		elif(country == 'IN'):
 			page_template = 'promo_campaigns/new_holiday_template.html'
 			paypal_code = "MSHWPYTWTD57C"
+		elif(country == "TH"):
+			page_template = 'promo_campaigns/new_holiday_template.html'
+			paypal_code = "Z65DUWK3TE4JC"
 		else:
 			if(country == 'US'):
 				if device == "iPhone":
@@ -197,6 +194,7 @@ class AppSpecialEN(View):
 			page_template = 'promo_campaigns/new_holiday_template.html'
 		logger.info("User visit landing page appspecial from country %s, Paypal code: %s" %
 					 (country, paypal_code))
+		print("landing_page: %s" %page_template)
 		return render(request, page_template, {
 			'deal_name': "App Special",
 			'pixel_id': "1932551870109661",
@@ -262,6 +260,9 @@ class Promembership(View):
 		elif(country == 'IN'):
 			page_template = 'promo_campaigns/new_holiday_template.html'
 			paypal_code = "285VUTEEEC7HY"
+		elif(country == "TH"):
+			page_template = 'promo_campaigns/new_holiday_template.html'
+			paypal_code = "TPE9YY5TLN9WA"
 		else:
 			if(country == 'US'):
 				paypal_code = "THVGEBS48992E"
@@ -547,6 +548,10 @@ class HolidaySpecial(View):
 			page_template = 'promo_campaigns/new_holiday_template.html'
 			paypal_code = "RL83BSD4VJQZU"
 			discount_code = "HolidaySpecialIN"
+		elif(country == "TH"):
+			page_template = "promo_campaigns/new_holiday_template.html"
+			paypal_code =  "XRHWN6VJJQ448"
+			discount_code = "HolidaySpecialTH"
 		else:
 			if(country == 'US'):
 				paypal_code = 'CGEZT46TV7V26'
@@ -668,6 +673,9 @@ class WelcomeSpecialEN(View):
 		elif(country == 'IN'):
 			page_template = 'promo_campaigns/new_holiday_template.html'
 			paypal_code = "SPMCT5SJFDGKN"
+		elif(country == "TH"):
+			page_template = 'promo_campaigns/new_holiday_template.html'
+			paypal_code = "VXCNXYXD6Q36L"
 		else:
 			page_template = 'promo_campaigns/new_holiday_template.html'
 			paypal_code = "87BYPUDQQW4H2"
@@ -2531,13 +2539,6 @@ class PayPal(View):
 			row = [membership, voucher, formatted_date, amt, discount_percent, month, "PayPal"]
 			sheet.insert_row(row, index=2)
 
-		elif discount_code == 'BDSEACTH':
-			sheet = client.open_by_key('1j0hSvPRHqLvdb76iyFigcCEMQGHyS_tK4GsCRoAN0Gw').sheet1
-			now = datetime.datetime.now()
-			month = now.strftime("%m")
-			row = [membership, voucher, customer_email, formatted_date, month, (discount_percent*.01), discount_code, amt, gross_revenue, device]
-			rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
-
 		else:
 			try:
 				influencer = Influencer.objects.get(discount_code=discount_code)
@@ -2663,14 +2664,14 @@ class PayPal(View):
 			amt = float(transaction_fields['mc_gross'])
 			if (amt == 79.99 or amt == 98.99 or amt == 64 or
 				amt == 90.26 or amt == 122.00 or amt == 72.00 or
-				amt == 75.99 or amt == 85.81 or amt == 99.99):
+				amt == 75.99 or amt == 85.81 or amt == 99.99 or amt == 2973):
 				membership = 'lifetime_membership'
 			elif (amt == 23.99  or amt == 26.99 or amt == 29.99 or
 				amt == 43.00 or amt == 52.99 or amt == 34.35 or
 				amt == 59.99 or amt == 38.56 or amt == 55.99 or amt == 53.02):
 				membership = 'one_year_credit'
 			elif (amt == 17.52 or amt == 16.19 or amt == 17.99 or
-				amt == 21.34 or amt == 18.99 or amt == 16.99 or amt == 1599 or amt == 1399): #1599 THB
+				amt == 21.34 or amt == 18.99 or amt == 16.99 or amt == 1599 or amt == 1399 or amt == 1439): #1599 THB
 				membership = 'six_months_credit'
 			elif (amt == 8.99 or amt == 8.09 or amt == 12.46 or
 				amt == 11.49 or amt == 9.99 or amt == 17.21 or amt == 519 or amt == 439): #519 THB
