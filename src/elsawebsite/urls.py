@@ -18,6 +18,7 @@ from django.conf.urls import url, include
 from django.contrib import admin
 from elsawebsite import views
 from elsawebsite import utilities_views
+from django.utils.translation import ugettext_lazy as _
 from django.conf.urls.static import static
 from django.shortcuts import redirect
 from django.conf import settings
@@ -27,8 +28,8 @@ from django.contrib.auth import views as auth_views
 urlpatterns = [
 	url(r'^admin/', admin.site.urls),
 	# elsa website pages
-	url(r"^home", views.Homev2.as_view(), name="home"),
-	url(r"^$", lambda _: redirect("/home")),
+	url(r"^$", views.Homev2.as_view(), name="home"),
+	# url(r"^$", lambda _: redirect("/home")),
 	url(r"^about$", views.About.as_view(), name="about"),
 	url(r"^bogo-special$", views.BogoSpecial.as_view(), name="bogo-special"),
 	url(r"^contact$", views.Contact.as_view(), name="contact"),
@@ -287,54 +288,14 @@ urlpatterns = [
 	url(r"^api/", include('api.urls')),
 	url(r"^logit", views.Logit.as_view(), name="logit"),
 
-	#==============ADD MORE URL SEO AUDIT===============
-	url(r"^vi/lien-he/", views.Contact.as_view(), name = "contact-vi"),
-	url(r"^en/contact/", views.Contact.as_view(), name = "contact-en"),
-	url(r"^ja/contact/", views.Contact.as_view(), name = "contact-ja"),
-
-	url(r"^vi/tuyen-dung/", views.Careersv2.as_view(), name = "v2-careers-vi"),
-	url(r"^en/career/", views.Careersv2.as_view(), name = "v2-careers-en"),
-	url(r"^ja/career/", views.Careersv2.as_view(), name = "v2-careers-ja"),
-
-	url(r"^vi/cau-hoi-thuong-gap/", views.Faqs.as_view(), name = "v2-faqs-vi"),
-	url(r"^en/faq/", views.Faqs.as_view(), name = "v2-faqs-en"),
-	url(r"^ja/faq/", views.Faqs.as_view(), name = "v2-faqs-ja"),
-
-	url(r"^vi/cau-chuyen-thanh-cong/", views.SuccessStories.as_view(), name = "success-stories-vi"),
-	url(r"^en/success-stories/", views.SuccessStories.as_view(), name = "success-stories-en"),
-	url(r"^ja/success-stories/", views.SuccessStories.as_view(), name = "success-stories-ja"),
-	
-	url(r"^vi/gioi-thieu", views.About.as_view(), name = "about-vi"),
-	url(r"^en/introduce/", views.About.as_view(), name = "about-en"),
-	url(r"^ja/introduce/", views.About.as_view(), name = "about-ja"),
-
-	url(r"^vi/ve-elsa", views.AboutUs.as_view(), name = "about-us-vi"),
-	url(r"^en/about-us/", views.AboutUs.as_view(), name = "about-us-en"),
-	url(r"^ja/about-us/", views.AboutUs.as_view(), name = "about-us-ja"),
-
-	url(r"^vi/san-pham-danh-cho-doanh-nghiep/", views.LandingPageB2BView.as_view(), name = "elsab2bsolution-vi"),
-	url(r"^en/product-b2b/", views.LandingPageB2BView.as_view(), name = "elsab2bsolution-en"),
-	url(r"^ja/product-b2b/", views.LandingPageB2BView.as_view(), name = "elsab2bsolution-ja"),
-
-	url(r"^vi/dang-ky-elsa-pro/", views.Promembership.as_view(), name = "promembership-vi"),
-	url(r"^en/promembership/", views.Promembership.as_view(), name = "promembership-en"),
-	url(r"^ja/promembership/", views.Promembership.as_view(), name = "promembership-ja"),
-
-	url(r"^vi/san-pham-hoc-tieng-anh-elsa-speak/", views.Products.as_view(), name = "product-vi"),
-	url(r"^en/product-learn-english-elsa-speak/", views.Products.as_view(), name = "product-en"),
-	url(r"^ja/product-learn-english-elsa-speak/", views.Products.as_view(), name = "product-ja"),
-
-	url(r"^vi/", views.Homev2.as_view(), name = "home-vi"),
-	url(r"^en/", views.Homev2.as_view(), name="home-en"),
-	url(r"^ja/", views.Homev2.as_view(), name = "home-ja"),
-	
+	#==============ADD MORE URL SEO AUDIT===============	
 	url(r"^redirect-view", utilities_views.RedirectWebView.as_view(), name="redirect-view"),
 	#==============END==================================
 ]
 
 urlpatterns += i18n_patterns(
-	url(r"^$", lambda _: redirect("/home")),
-	url(r"^home", views.Homev2.as_view(), name="home"),
+	# url(r"^$", lambda _: redirect("/home")),
+	url(r"^$", views.Homev2.as_view(), name="home"),
 	url(r"^appspecial$", views.AppSpecialEN.as_view(), name="appspecial-en"),
 	url(r"^testappspecial$", views.TestAppSpecial.as_view(), name="TestAppSpecial"),
 	url(r"^products", views.Products.as_view(), name="v2-product"),
@@ -343,8 +304,8 @@ urlpatterns += i18n_patterns(
 	url(r"^careers", views.Careersv2.as_view(), name="v2-careers"),
 	url(r"^faqs", views.Faqs.as_view(), name="v2-faqs"),
 	url(r"^about$", views.About.as_view(), name="about"),
-	url(r"^contact$", views.Contact.as_view(), name="contact"),
-	url(r"^promembership", views.Promembership.as_view(), name="promembership"),
+	url(_(r"^contact/"), views.Contact.as_view(), name = "contact"),
+	url(_(r"^promembership/"), views.Promembership.as_view(), name="promembership"),
 	url(r"^refund-guide", views.RefundGuide.as_view(), name="refund-guide"),
 	url(r"^emailspecial$", views.EmailSpecialEN.as_view(), name="emailspecial-en"),
 	url(r"^holidaySpecial$", views.HolidaySpecial.as_view(), name="holidaySpecial"),
@@ -352,6 +313,13 @@ urlpatterns += i18n_patterns(
 	url(r"^welcomespecial$", views.WelcomeSpecialEN.as_view(), name="welcomespecial"),
 	url(r"^invite-friend$", views.InviteFriend.as_view(), name = "invite-friend"),
 	url(r"^elsab2bsolution$", views.LandingPageB2BView.as_view(), name = "elsab2bsolution"),
+	url(_(r"^product-b2b/"), views.LandingPageB2BView.as_view(), name = "product-b2b"),
+	url(_(r"^success-stories/"), views.SuccessStories.as_view(), name = "success-stories"),
+	url(_(r"^about-us/"), views.AboutUs.as_view(), name = "about-us"),
+	url(_(r"^introduce/"), views.About.as_view(), name = "introduce"),
+	url(_(r"^career/"), views.Careersv2.as_view(), name = "careers"),
+	url(_(r"^product-learn-english-elsa-speak/"), views.Products.as_view(), name = "product"),
+	url(_(r"^faq/"), views.Faqs.as_view(), name = "faqs"),
 ) + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
 
 # admin reset password

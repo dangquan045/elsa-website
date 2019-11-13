@@ -3865,6 +3865,7 @@ class RefundGuide(MarkdownView):
 class Faqs(View):
 	def get(self, request):
 		_set_vi_language(request)
+		print('=1231231312')
 		if(request.LANGUAGE_CODE == 'vi'):
 			template = 'pages/v2/faq_vi.html'
 		elif(request.LANGUAGE_CODE == 'ja'):
