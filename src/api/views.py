@@ -209,6 +209,10 @@ class LeadToDealView(View):
     def post(self, request):
         logging.info(
             '/api/lead-to-deal :: POST {}'.format(dict(request.POST)))
+        return HttpResponse(json.dumps(
+            {'msg': 'Get deal information'}), content_type='application/json', status=200)
+
+    def process(self, request):
         try:
             token_hook = request.POST.get('Token-Hook', '')
             lead_id = request.POST.get('lead_id', '')
