@@ -207,6 +207,8 @@ class WebhookZoho(View):
 class LeadToDealView(View):
 
     def post(self, request):
+        logging.info(
+            '/api/lead-to-deal :: POST {}'.format(dict(request.POST)))
         try:
             token_hook = request.POST.get('Token-Hook', '')
             lead_id = request.POST.get('lead_id', '')
