@@ -53,7 +53,7 @@ def _getIP(request):
             logger.debug("get remote_addr failed: ", e)
             return('US')
     if ip == '127.0.0.1':
-        return('TH')
+        return('VN')
     else:
         try:
             response = reader.country(ip)
@@ -3425,7 +3425,10 @@ class Dashboard(View):
 class LoginView(View):
 
     def get(self, request):
-        return render(request, 'pages/login.html', {'GOOGLE_RECAPTCHA_SITE_KEY': settings.GOOGLE_RECAPTCHA_SITE_KEY})
+        country = _getIP(request)
+        print('-=--_getIP', country)
+        template_login = 'pages/login_vn.html' if country == 'VN' else 'pages/login.html'
+        return render(request, template_login, {'GOOGLE_RECAPTCHA_SITE_KEY': settings.GOOGLE_RECAPTCHA_SITE_KEY})
 
     def post(self, request):
         # Form Params
@@ -3435,6 +3438,9 @@ class LoginView(View):
         request_type = request.POST.get('type')
         server = request.POST.get('server')
         facebook_token = request.POST.get('facebook_token')
+        country = _getIP(request)
+        template_login = 'pages/login_vn.html' if country == 'VN' else 'pages/login.html'
+        template_redeem = 'pages/redeem_vn.html' if country == 'VN' else 'pages/redeem.html'
 
         user_ip = ""
         # logger.debug("x_forwarded_for", x_forwarded_for)
@@ -3471,17 +3477,35 @@ class LoginView(View):
                     voucher_headers = {"x-access-token": TOKEN, "x-session-token": session_token}
                     VOUCHER_URL = BASE_VOUCHER_URL + voucher
                     # activate voucher with voucher in url
-                    response = requests.post(VOUCHER_URL, headers=voucher_headers)
+                    try:
+                        response = requests.post(VOUCHER_URL, headers=voucher_headers)
+                    except Exception as e:
+                        error = 'Kích hoạt voucher xảy ra lỗi' if country == 'VN' else 'Redeem voucher fail'
+                        logger.error('The exception when call API active voucher {}'.format(e))
+                        return render(request, template_redeem, {'error': error, 'session_token': session_token})
+                        
                     return render(request, 'pages/results.html')
                 # render redeem form after login
-                return render(request, 'pages/redeem.html', {"session_token": session_token, "server": server})
+                return render(request, template_redeem, {"session_token": session_token, "server": server})
             else:
-                error = 'Invalid email/password'
-                return render(request, 'pages/login.html', {'error': error})
+                if country == 'VN':
+                    error = 'Không đúng email/mật khẩu đăng nhập'
+                else:
+                    error = 'Invalid email/password'
+                return render(request, template_login, {'error': error})
 
         else:
             body = {"email": email, "password": password}
-            response = requests.post(LOGIN_URL, headers=headers, json=body)
+            try:
+                response = requests.post(LOGIN_URL, headers=headers, json=body)
+            except Exception as e:
+                logger.error('The exception when call API authentication {}'.format(e))
+                _msg = ''
+                if country == 'VN':
+                    _msg = 'Không đúng email hoặc mật khẩu đăng nhập'
+                else:
+                    _msg = 'Invalid email/password'
+                return render(request, template_login, {'error': _msg})
             # Make call to user server
             if response.status_code == 200:
                 session_token = json.loads(response.text)['session']
@@ -3492,20 +3516,32 @@ class LoginView(View):
                     voucher_headers = {"x-access-token": TOKEN, "x-session-token": session_token}
                     VOUCHER_URL = BASE_VOUCHER_URL + voucher
                     # activate voucher with voucher in url
-                    response = requests.post(VOUCHER_URL, headers=voucher_headers)
+                    try:
+                        response = requests.post(VOUCHER_URL, headers=voucher_headers)
+                    except Exception as e:
+                        logger.error('The exception when call API active voucher {}'.format(e))
+                        _msg = 'Không đúng email hoặc mật khẩu đăng nhập' if country == 'VN' else 'Invalid email/password'
+                        return render(request, template_login, {'error': _msg})
+
                     return render(request, 'pages/results.html')
                 # render redeem form after login
-                return render(request, 'pages/redeem.html', {"session_token": session_token, "server": server})
+                return render(request, template_redeem, {"session_token": session_token, "server": server})
 
             else:
                 logger.debug("error", response.status_code, response.text, body)
-                error = 'Invalid email/password'
-                return render(request, 'pages/login.html', {'error': 'error'})
+                if country == 'VN':
+                    error = 'Không đúng email hoặc mật khẩu đăng nhập'
+                else:
+                    error = 'Invalid email/password'
+                return render(request, template_login, {'error': error})
 
 
 class RedeemVoucherView(View):
 
     def get(self, request):
+        country = _getIP(request)
+        if country == 'VN':
+            return render(request, 'pages/login_vn.html')
         return render(request, 'pages/login.html')
 
     def post(self, request):
@@ -3516,6 +3552,9 @@ class RedeemVoucherView(View):
         server = request.POST.get('server')
         voucher = request.POST.get('voucher')
         user_ip = ""
+        country = _getIP(request)
+        context = {}
+        template_redeem = 'pages/redeem_vn.html' if country == 'VN' else 'pages/redeem.html'
         # logger.debug("x_forwarded_for", x_forwarded_for)
         try:
             x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
@@ -3545,14 +3584,21 @@ class RedeemVoucherView(View):
             error = json.loads(response.text)['message']
             #customize message
             if 'depleted' in error:
-                error = "Voucher " + voucher + " has been redeemed and cannot be used again"
+                error = 'Mã khoá học {} đã được kích hoạt và không thể sử dụng lại'.format(voucher) if country == 'VN' else "Voucher {} has been redeemed and cannot be used again".format(voucher)
             elif 'already' in error:
-                error = "You have already redeemed this type of voucher and cannot redeem another voucher. If you think this is a mistake, please contact support@elsanow.io"
-            return render(request, 'pages/redeem.html', {'error': error, 'session_token': session_token})
+                if country == 'VN':
+                    error = "Bạn đã đổi loại phiếu này và không thể đổi một phiếu khác. Nếu bạn nghĩ rằng đây là một sai lầm, xin vui lòng liên hệ với support@elsanow.io"
+                else:
+                    error = "You have already redeemed this type of voucher and cannot redeem another voucher. If you think this is a mistake, please contact support@elsanow.io"
+
+            return render(request, template_redeem, {'error': error, 'session_token': session_token})
 
         else:
-
-            return render(request, 'pages/redeem.html', {'error': "Invalid Code", 'session_token': session_token})
+            if country == 'VN':
+                context = {'error': "Mã kích hoạt không chính xác", 'session_token': session_token}
+            else:
+                context = {'error': "Invalid Code", 'session_token': session_token}
+            return render(request, template_redeem, context)
 
 class SignUp(View):
 
@@ -3566,6 +3612,9 @@ class SignUp(View):
         request_type = request.POST.get('type')
         server = request.POST.get('server')
         user_ip = ""
+        country = _getIP(request)
+        template_login = 'pages/login_vn.html' if country == 'VN' else 'pages/login.html'
+        template_redeem = 'pages/redeem_vn.html' if country == 'VN' else 'pages/redeem.html'
         # logger.debug("x_forwarded_for", x_forwarded_for)
         try:
             x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
@@ -3591,20 +3640,37 @@ class SignUp(View):
         else:
             body = {"email": email, "password": password, "finish_onboard": finish_onboard, "username": username}
         # make call to user server
-        response = requests.post(SIGNUP_URL, headers=headers, json=body)
+        try:
+            response = requests.post(SIGNUP_URL, headers=headers, json=body)
+        except Exception as e:
+            _error = 'Đăng ký thất bại' if country == 'VN' else 'Sign up fail'
+            return render(request, template_login, {"error": _error})
+            
         if response.status_code == 201:
             #sign users in after they have successfully signed up
-            login_response = requests.post(settings.LOGIN_URL, headers=headers, json=body)
-            logger.debug("login requests body: ", body)
+            logger.info("login requests body: {}".format(body))
+            try:
+                login_response = requests.post(settings.LOGIN_URL, headers=headers, json=body)
+            except Exception as e:
+                _error = 'Đăng nhập thất bại' if country == 'VN' else 'Login fail'
+                return render(request, template_login, {"error": _error})
+            
             logger.debug("login requests: ", login_response.text, login_response.status_code)
             #get session token to pass to voucher
             session_token = json.loads(login_response.text)['session']
-            return render(request, 'pages/redeem.html', {"welcome_message": "Welcome to Elsa!", "server": server, "session_token": session_token})
+            context = {}
+            if country == 'VN':
+                context = {"welcome_message": "Chào mừng đã đến với Elsa!", "server": server, "session_token": session_token}
+            else:
+                context = {"welcome_message": "Welcome to Elsa!", "server": server, "session_token": session_token}
+            return render(request, template_redeem, context)
         elif response.status_code == 409:
-            return render(request, 'pages/login.html', {"error": "Email already exists. Please sign in."})
+            _error = 'Tài khoản email đã được sử dụng trước đây, vui lòng đăng nhập' if country == 'VN' else 'Email already exists. Please sign in.'
+            return render(request, template_login, {"error": _error})
 
         else:
-            return render(request, 'pages/login.html', {"error": "Please try again without special characters in your password"})
+            _error = 'Vui lòng thử lại mà không có ký tự đặc biệt trong mật khẩu của bạn' if country == 'VN' else 'Please try again without special characters in your password'
+            return render(request, template_login, {"error": _error})
 
 def resetPassword(request):
     if request.method == 'GET':
@@ -3613,6 +3679,8 @@ def resetPassword(request):
     if request.method == 'POST':
         email = request.POST.get('email')
         server = request.POST.get('pw-server')
+        country = _getIP(request)
+        template_login = 'pages/login_vn.html' if country == 'VN' else 'pages/login.html'
         if server == "staging":
             PASSWORD_RESET_URL = settings.STAGING_PASSWORD_RESET_URL + email
             TOKEN = settings.DEVELOPMENT_TOKEN
@@ -3623,11 +3691,12 @@ def resetPassword(request):
         response = requests.get(PASSWORD_RESET_URL, headers=headers)
         logger.debug(response.status_code, response.text)
         # message = json.loads(response.text)['message'] + ""
-        message = "A link was sent to " + email + " to change your password. Please check your email and the Spam folder."
+        message = "Một liên kết đã được gửi tới {} để thay đổi mật khẩu của bạn. Vui lòng kiểm tra email của bạn và thư mục Spam".format(email) if country == 'VN' else "A link was sent to {} to change your password. Please check your email and the Spam folder.".format(email)
         if response.status_code == 200:
-            return render(request, 'pages/login.html', {"error": message})
+            return render(request, template_login, {"error": message})
         else:
-            return render(request, 'pages/login.html', {"error": "Invalid Email Address"})
+            error = 'Địa chỉ email không chính xác' if country == 'VN' else 'Invalid Email Address'
+            return render(request, template_login, {"error": error})
 
 class ResetPassView(View):
     def get(self, request):
@@ -3874,7 +3943,6 @@ class RefundGuide(MarkdownView):
 class Faqs(View):
     def get(self, request):
         _set_vi_language(request)
-        print('=1231231312')
         if(request.LANGUAGE_CODE == 'vi'):
             template = 'pages/v2/faq_vi.html'
         elif(request.LANGUAGE_CODE == 'ja'):
