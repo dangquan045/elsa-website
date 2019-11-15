@@ -447,10 +447,12 @@ class NewPayment(View):
 			facebook_adset = request.POST.get('facebook_adset')
 			discount_code = request.POST.get('discount_code', 'TELVI')
 			gclid_field = request.POST.get('gclid_field', '')
-			if facebook_adset[:3] == 'FA2':
-				account = "VN Account"
-			else:
-				account = "US Account"
+			# if len(facebook_adset) < 3:
+			# 	account = ''
+			# elif facebook_adset[:3] == 'FA_':
+			# 	account = "US Account"
+			# else:
+			# 	account = "VN Account"
 			utm_source = request.POST.get('source')
 			utm_campaign = request.POST.get('campaign')
 
