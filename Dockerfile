@@ -6,8 +6,6 @@ WORKDIR /tmp/elsa
 # Copy sources into build stage to be able to fetch and compile dependencies
 COPY . .
 
-RUN ls -ltrah
-
 RUN apt-get update && \
     apt-get install -y \
                     --no-install-recommends \
