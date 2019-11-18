@@ -1,0 +1,268 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+	<head>
+
+			<meta charset="UTF-8">
+			<meta name="description" content="ELSA is a mobile application that functions as a personal coach to help English learners around the world	speak English more correctly and confidently">
+			<meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile">
+			<meta name="author" content="ELSA Corporation">
+
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>ELSA - Ứng dụng học tiếng anh giao tiếp hoàn hảo</title>
+
+		<!-- CSS -->
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Quicksand:400,700,300' rel='stylesheet' type='text/css">
+		<link rel="stylesheet" href="{% static "assets/bootstrap/css/bootstrap.min.css" %}">
+		<link rel="stylesheet" href="{% static "assets/typicons/typicons.min.css" %}">
+		<link rel="stylesheet" href="{% static "assets/css/animate.css" %}">
+		<link rel="stylesheet" href="{% static "assets/css/magnific-popup.css" %}">
+				<!-- <link rel="stylesheet" href={% "static /css/form-elements.css"> -->
+		<link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
+		<link rel="stylesheet" href="{% static "assets/css/style.css" %}">
+		<link rel="stylesheet" href="{% static "assets/css/login.css" %}">
+		<link rel="stylesheet" href="{% static "assets/css/media-queries.css" %}">
+		  <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
+
+		<!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+		<!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+		<!--[if lt IE 9]>
+			<script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+			<script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+		<![endif]-->
+
+		<!-- Google Analytics -->
+		<script>
+			(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+						(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+					m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+			})(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+			ga('create', 'UA-64202623-2', 'auto');
+			ga('send', 'pageview');
+		</script>
+		<!-- End Google Analytics -->
+
+		<script>
+			/**
+			 * Function that tracks a click on an outbound link in Analytics
+			 * This function takes a valid URL string as an argument, and uses that URL string
+			 * as the event label. Setting the transport method to 'beacon' lets the hit be sent
+			 * using 'navigator.sendBeacon' in browser that support it.
+			 */
+			var trackOutboundLink = function(url) {
+				ga('send', 'event', 'outbound', 'click', url, {
+					'transport': 'beacon',
+					'hitCallback': function(){document.location = url;}
+				});
+			}
+		</script>
+	<!-- <script src="https://www.google.com/recaptcha/api.js"></script> -->
+	</head>
+
+	<body>
+	  <!-- facebook oauth -->
+	  <script>
+		window.fbAsyncInit = function() {
+		  FB.init({
+			appId      : '817185751731429',
+			cookie     : true,  // enable cookies to allow the server to access
+								// the session
+			xfbml      : true,  // parse social plugins on this page
+			version    : 'v2.4' // use graph api version 2.5
+		  });
+		};
+		function checkLoginState(type){
+		  // prompt user to login via facebook
+		  FB.login(function(response) {
+			  if (response.authResponse) {
+				  processResponse(response, type);
+			  } else {
+				  console.log('User cancelled login or did not fully authorize.');
+			  }
+		  },
+		  {
+			  scope: 'email'
+		  }
+		);
+	  }
+		// Load the SDK asynchronously
+		(function(d, s, id) {
+		  var js, fjs = d.getElementsByTagName(s)[0];
+		  if (d.getElementById(id)) return;
+		  js = d.createElement(s); js.id = id;
+		  js.src = "//connect.facebook.net/en_US/sdk.js";
+		  fjs.parentNode.insertBefore(js, fjs);
+		}(document, 'script', 'facebook-jssdk'));
+
+		// Add access token as hidden fields, submit forms to backend
+		function processResponse(response,type) {
+
+		  document.getElementById('fb_login_token').value = response.authResponse.accessToken;
+		  document.getElementById('fb_signup_token').value = response.authResponse.accessToken;
+
+		  FB.api('/me', function(response) {
+			if (type === "login") {
+			  document.getElementById("fb_login").submit();
+			}
+			else if(type === "signup") {
+			  document.getElementById("fb_signup").submit();
+			}
+		  });
+		}
+	  </script> <!-- end facebook oauth -->
+
+
+	<!-- Top content -->
+	<div class="top-content">
+		<div class="container">
+		  <div class="row">
+			<div class="col-sm-12 text wow fadeInUp">
+				<div class="screen">
+
+				  <!-- login screen   -->
+				  <div id="login-screen">
+					<h1 style="margin-bottom: 50px; font-weight: bolder; text-shadow: 0 0 5px black;">Đăng nhập</h1>
+
+					<!-- facebook login -->
+					<form action="/login" method="post" id="fb_login">
+					  <input type="hidden" id="fb_voucher" name="voucher">
+					  <input type="hidden" class="server" name="server">
+					  <input type="hidden" id="fb_login_token" name="facebook_token">
+					  <input type="hidden" name="type" value="fb_login">
+					</form>
+					<button class="screen-btn facebook-btn" onclick="checkLoginState('login');">Đăng nhập với tài khoản Facebook</button><br>
+					<!-- facebook login -->
+
+					<img alt src="{% static "assets/img/backgrounds/or-line-01.png" %}" alt="OR" width="60%;" class="or-line"></img><br>
+					<p>{{error}}</p>
+
+					<!-- email login -->
+					<div class="input-group" style="display: block; margin: auto;">
+					  <form action="/login" method="post">
+						<input type="hidden" name="voucher" id="voucher">
+						<input type="hidden" class="server" name="server">
+						<input type="email" placeholder="Email" name="email" autofocus autocomplete="off" required="required"><br>
+						<input type="password" placeholder="Mật khẩu" name="password" required="required"><br>
+						<a href="#" data-toggle="modal" data-target="#myModal" id="forgot-password">Quên mật khẩu?</a><br>
+						<!-- <div class="g-recaptcha" data-sitekey="6Ld8TwcUAAAAALFGykjpmmSayRog-OpT3PdbzVo0" data-theme="dark"></div> -->
+						<button class="screen-btn" id="login-btn">Đăng nhập</button>
+					  </form>
+					</div>
+					<!-- email login -->
+
+					<a href="javascript:showSignUp();" style="font-weight: bold;">Đăng ký</a>
+				  </div> <!-- end login screen !-->
+
+				  <!-- signup screen -->
+				  <div id="sign-up-screen" style="display:none">
+					<img alt src="{% static "assets/img/backgrounds/elsa-logo-01.png" %}" alt="ELSA Talk Bubble" width="30%;">
+					<p style="margin-top: 20px;">Xin chào! Đăng ký ngay để bắt đầu học!</p>
+
+					<!-- facebook signup -->
+					<form action="/signup" method="post" id="fb_signup">
+					  <input type="hidden" id="fb_signup_token" name="facebook_token">
+					  <input type="hidden" name="type" value="fb_signup">
+					  <input type="hidden" class="server" name="server">
+					  <input type="hidden" name="finish_onboard" value="false">
+					</form>
+					<button class="screen-btn facebook-btn" onclick="checkLoginState('signup');">Đăng ký với tài khoản Facebook</button><br>
+					<!-- facebook signup -->
+
+					<img alt src="{% static "assets/img/backgrounds/or-line-01.png" %}" alt="OR" width="60%;" class="or-line"></img>
+					<!-- email signup -->
+					<div class="input-group" style="display: block; margin: auto;">
+					  <p id="pw-error"></p>
+					  <form action="/signup" id="signup-form" method="POST" >
+						<input type="hidden" name="finish_onboard" value="false">
+						<input type="hidden" class="server" name="server">
+						<input type="text" placeholder="Tên của bạn" name="username" autofocus><br>
+						<input type="email" placeholder="Email của bạn" name="email" required="required"><br>
+						<input type="password" placeholder="Mật khẩu của bạn" required="required" class="password" name="password" minlength="6"><br>
+						<button class="screen-btn" id="login-btn">Đăng ký</button>
+					  </form>
+					  <a href="javascript:showLogIn();" style="font-weight: bold;">Đăng nhập</a>
+					  <p style="width: 60%; margin:auto; font-size: 80%;">Đồng ý với <a href="/terms">điều khoản của chúng tôi.</a></p>
+					</div>
+					<!-- email signup -->
+
+				  </div><!-- end signup screen -->
+
+			</div>
+			</div>
+
+		  </div>
+		</div>
+
+	  <!-- Modal -->
+	  <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+		<div class="modal-dialog" role="document" style="transform: translateY(50%);">
+		  <div class="modal-content" style="background: rgba(50, 50, 50, .95); color: white;">
+			<div class="modal-header">
+			  <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+			  <h3 style="color: white;">Quên mật khẩu?</h3>
+			</div>
+			<div class="modal-body">
+			  <div class="input-group" style="display: block; margin: auto;">
+				<form action="/passwordReset" method="post">
+				  <input type="hidden" name="pw-server" id="pw-server">
+				  <input type="email" placeholder="Email" name="email" autofocus style="width: 100%;"><br>
+			  </div>
+			</div>
+			<div class="modal-footer">
+			  <button type="submit" class="btn btn-primary" style="width: 100%;background: linear-gradient(to left, #34c3e8, #30c774); color: white;">Gửi yêu cầu</button>
+			</div>
+		  </form>
+		  </div>
+		</div>
+	  </div> <!-- end modal -->
+
+	</div><!-- end of top content -->
+
+		<!-- Javascript -->
+		<script src={% static "assets/js/jquery-1.11.1.min.js" %}></script>
+		<script src="https://cdn.rawgit.com/nnattawat/flip/master/dist/jquery.flip.min.js"></script>
+		<script src={% static "assets/bootstrap/js/bootstrap.min.js" %}></script>
+		<!-- <script src={% "static /js/jquery.backstretch.min.js"></script> -->
+		<script src={% static "assets/js/wow.min.js" %}></script>
+		<!--<script src={% "static /js/retina-1.1.0.min.js"></script>-->
+		<script src={% static "assets/js/jquery.magnific-popup.min.js" %}></script>
+		<script src="//cdnjs.cloudflare.com/ajax/libs/Readmore.js/2.1.0/readmore.min.js"></script>
+		<script src={% static "assets/js/signup.js" %}></script>
+		<!-- <script src={% static "assets/js/scripts.js" %}></script> -->
+		<script type="text/javascript">
+
+
+		function checkUrl() {
+
+		  var url = window.location.href;
+		  // var field = "voucher";
+		  if(url.indexOf('?') != -1) {
+			if(window.location.search.split("=")[0] == "?voucher")
+			{
+			  sessionStorage.setItem("voucher-code", window.location.search.split("=")[1]);
+			  document.getElementById("voucher").value = sessionStorage.getItem("voucher-code");
+			  document.getElementById("fb_voucher").value = sessionStorage.getItem("voucher-code");
+			}
+			else if(window.location.search.split("=")[0] == "?server")
+			{
+			  sessionStorage.setItem("server", window.location.search.split("=")[1]);
+			  document.getElementsByClassName("server")[0].value = sessionStorage.getItem("server");
+			  document.getElementsByClassName("server")[1].value = sessionStorage.getItem("server");
+			  document.getElementsByClassName("server")[2].value = sessionStorage.getItem("server");
+			  document.getElementsByClassName("server")[3].value = sessionStorage.getItem("server");
+			  document.getElementById("pw-server").value = sessionStorage.getItem("server");
+			}
+		  }
+		  else {
+			sessionStorage.clear();
+		  }
+		}
+		window.onload = checkUrl;
+		</script>
+
+	</body>
+
+</html>

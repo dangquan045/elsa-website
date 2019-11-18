@@ -7,11 +7,15 @@
     <title>
         {{title}}
     </title>
-    <meta name="description" content="">
     <meta name="keywords" content="">
     <meta name="robots" content="index, follow">
+    {% if LANGUAGE_CODE == 'vi' %}
     <meta name="description" content="Phương pháp học nói Tiếng Anh tốt nhất thế giới. Được tin dùng bởi hơn 4 triệu học viên toàn cầu. Nói Tiếng Anh cùng Trí Tuệ Nhân Tạo top 5 thế giới được Google đầu tư, bạn sẽ không còn nỗi sợ Tiếng Anh chỉ trong vòng 3 tháng." />
-    <meta name="keywords" content="nói Tiếng Anh, học Tiếng Anh, phần mềm học Tiếng Anh, ứng dụng học nói Tiếng Anh, ứng dụng học Tiếng Anh, trí tuệ nhân tạo" />
+    <meta name="keywords" content="Nói Tiếng Anh, học Tiếng Anh, phần mềm học Tiếng Anh, ứng dụng học nói Tiếng Anh, ứng dụng học Tiếng Anh, trí tuệ nhân tạo" />
+    {%else%}
+    <meta name="description" content="ELSA is the world's best way to improve your English speaking skills. Pronounce English like an American through real-world conversations on ELSA.">
+    <meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile, speak English, pronunciation, accent reduction, Elsa">
+    {%endif%}
     <meta name="author" content="">
     <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, minimal-ui">
     <meta name="robots" content="INDEX,FOLLOW" />
@@ -23,37 +27,24 @@
 	<link rel="apple-touch-icon" sizes="120x120" href="{% static 'assets/ico.ico/apple-icon-120x120.png' %}">
 	<link rel="apple-touch-icon" sizes="76x76" href="{% static 'assets/ico.ico/apple-icon-76x76.png' %}">
     <link rel="apple-touch-icon" href="{% static 'assets/ico.ico/favicon-32x32.png'%}">
-    
+
     <link href="{% static 'assets/vn/lp10/css/bootstrap-grid.css' %}" rel="stylesheet">
     <link href="{% static 'assets/vn/lp10/css/libs.css' %}" rel="stylesheet">
     <link href="{% static 'assets/css/b2b/style.css' %}" rel="stylesheet">
     <!-- optimize hreflang -->
     {% if request and request.path %}
-        {% if LANGUAGE_CODE == 'vi' %}
-            <link rel="alternate" hreflang="vi-vn" href="https://elsaspeak.com{{request.path}}" />
-        {% elif LANGUAGE_CODE == 'ja' %}
-            <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com{{request.path}}" />
-        {% else %}
-            <link rel="alternate" hreflang="en-vn" href="https://elsaspeak.com{{request.path}}" />
-        {% endif %}
+    <link rel="alternate" hreflang="en-vn" href="https://elsaspeak.com/en/product-b2b/" />
+    <link rel="alternate" hreflang="vi-vn" href="https://elsaspeak.com/vi/san-pham-danh-cho-doanh-nghiep/">
+    <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com/ja/product-b2b/" />
+    <link rel="canonical" href="https://elsaspeak.com{{request.path}}" />
     {% endif %}
     <style>
         #elsaForm div iframe body {
             background-color: #ffffff!important;
         }
+        
 
     </style>
-    <link rel="canonical" href="https://elsaspeak.com/" />
-    <!-- optimize hreflang -->
-    {% if request and request.path %}
-        {% if LANGUAGE_CODE == 'vi' %}
-            <link rel="alternate" hreflang="vi-vn" href="https://elsaspeak.com{{request.path}}" />
-        {% elif LANGUAGE_CODE == 'ja' %}
-            <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com{{request.path}}" />
-        {% else %}
-            <link rel="alternate" hreflang="en-vn" href="https://elsaspeak.com{{request.path}}" />
-        {% endif %}
-    {% endif %}
 </head>
 <body>
 <div id="wrapper">
@@ -67,20 +58,48 @@
                 <div class="wrap-nav">
                     <ul>
                         <li><a href="#section-01" class="btn-nav">{% trans 'B2B Solution' %}</a></li>
-                        <li><a href="#section-02" class="btn-nav">{% trans 'About us'%}</a></li>
+                        <li><a href="#section-02" class="btn-nav">
+                            {%if LANGUAGE_CODE == 'vi'%}
+                            {% trans 'About us'%}
+                            {%else%}
+                            About us
+                            {%endif%}
+                        </a></li>
                         <li class="button-request"><a href="#section-06" class="btn-nav btn btn-primary"><span>{% trans 'REQUEST A DEMO'%}</span></a></li>
                         <li>
-                            <form id="languageForm" action="{% url 'set_language' %}" method="post">
-                                {% csrf_token %}
-                                <input name="next" type="hidden" value="{{ redirect_to }}" />
-                                <input id="lang" name="language" type="hidden" value="en" />
-                            </form>
-                            <a class="dropdown-item" href="javascript:;" 
-                                {% if LANGUAGE_CODE == 'vi'%}onclick="changeLanguage('en')"{%else %}onclick="changeLanguage('vi')"{%endif%}
-                            >{% if LANGUAGE_CODE == 'vi'%} Tiếng Việt{%else %}English{%endif%}
-                            
-                                <i class="icon-angle-right"></i>
-                            </a>
+                           <div id="download-box">
+                                <form id="languageForm" action="{% url 'redirect-view' %}" method="post">
+                                        {% csrf_token %}
+                                        <input name="next" type="hidden" value="{{ redirect_to }}" />
+                                        <input name="request_path" type="hidden" value="{{request.path}}" />
+                                        <input id="lang" name="language" type="hidden" value="en" />
+                                </form>
+                                <div class="dropdown">
+                                    
+                                    <a class="nav-link dropdown-toggle" href="javascript:;" id="navbarLanguage" role="button"
+                                
+                                        onclick="selectLang()"
+                                    >
+                                        {% trans 'Languages:' %}
+                                        {% get_current_language as LANGUAGE_CODE %}
+                                        <b class="text-body font-weight-bold">
+
+                                            {% if LANGUAGE_CODE == 'vi' %}
+                                                            VI
+                                            {% else %}
+                                                            EN
+                                            {% endif %}
+                                        </b>
+                                        <i class="icon-angle-right"></i>
+                                    </a>
+
+                                    <div id="setLang" class="dropdown-content">
+                                        <a href="javascript:;" onclick="changeLanguage('vi')">Tiếng việt</a>
+                                        <a href="javascript:;" onclick="changeLanguage('en')">English</a>
+                                    </div>
+                                </div>
+
+                           </div>
                         </li>
                     </ul>
                 </div>
@@ -120,7 +139,7 @@
                             <div class="cont lazy-load-box trigger fade-up">
                                 <h2 class="title">{% trans 'Did you know'%}</h2>
                                 <div class="des">
-                                    {% if LANGUAGE_CODE == 'en'%}
+                                    {% if LANGUAGE_CODE == 'en' or LANGUAGE_CODE == 'ja'%}
                                     <p>Companies can <b>lose 32% of international business opportunities</b> due to the lack of English proficiency?</p>
                                     {%else%}
                                     <p>Doanh nghiệp <b>đánh mất 32% cơ hội kinh doanh</b> với đối tác toàn cầu do Tiếng Anh hạn chế?</p>
@@ -496,9 +515,13 @@
         </div>		
     </div>
 </div>
-
     <script src="{% static 'assets/js/b2b/libs.js' %}"></script>
     <script src="{% static 'assets/js/b2b/common.js' %}"></script>
     <script src="{% static 'assets/v2/assets/scripts/home.js' %}?v=0.0.1"></script>
+    <script>
+        function selectLang() {
+            $('#setLang').toggleClass('show')
+        }
+    </script>
 </body>
 </html>

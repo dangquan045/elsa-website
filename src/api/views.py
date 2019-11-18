@@ -207,36 +207,48 @@ class WebhookZoho(View):
 class LeadToDealView(View):
 
     def post(self, request):
-       
-        token_hook = request.POST.get('Token-Hook', '')
-        lead_id = request.POST.get('lead_id', '')
-        deal_id = request.POST.get('deal_id', '')
-        if token_hook != settings.WEBHOOK_ZOHO_TOKEN:
-            logging.warning('Token hook is not exist')
-            return HttpResponse(json.dumps(
-                {'msg': "invalid hash"}), content_type='application/json', status=401)
-    
-        if (
-            lead_id != ''
-            or deal_id != ''
-        ):
-            logging.warning('Lead id or Deal id is not exist')
-            return HttpResponse(json.dumps(
-                {'msg': "lead id or deal id is not exist"}), content_type='application/json', status=400)
+        logging.info(
+            '/api/lead-to-deal :: POST {}'.format(dict(request.POST)))
+        return HttpResponse(json.dumps(
+            {'msg': 'Get deal information'}), content_type='application/json', status=200)
 
-        lead_obj = Leads.objects.filter(
-            CRMID=lead_id
-        ).first()
-        if not lead_obj:
-            logging.warning('Data is not exist with lead_id: {}'.format(lead_id))
-            return HttpResponse(json.dumps(
-                {'msg': "Data is not exist "}), content_type='application/json', status=404)
+    def process(self, request):
         try:
-            Leads.objects.filter(id=lead_obj.id).update(deal_id=deal_id)
+            token_hook = request.POST.get('Token-Hook', '')
+            lead_id = request.POST.get('lead_id', '')
+            deal_id = request.POST.get('deal_id', '')
+            logging.info(
+                f'/api/lead-to-deal :: Lead id: "{lead_id}" and  Deal id: "{deal_id}" and token_hook: "{token_hook}"')
+            if token_hook != settings.WEBHOOK_ZOHO_TOKEN:
+                logging.warning('/api/lead-to-deal :: Token hook is not exist')
+                return HttpResponse(json.dumps(
+                    {'msg': "invalid hash"}), content_type='application/json', status=401)
+
+            if (
+                    lead_id == ''
+                    or deal_id == ''
+            ):
+                logging.warning('/api/lead-to-deal :: Lead id or Deal id is not exist')
+                return HttpResponse(json.dumps(
+                    {'msg': "lead id or deal id is not exist"}), content_type='application/json', status=400)
+
+            lead_obj = Leads.objects.filter(
+                CRMID=lead_id
+            ).first()
+            if not lead_obj:
+                logging.warning(f'/api/lead-to-deal :: Data is not exist with lead_id: "{lead_id}"')
+                return HttpResponse(json.dumps(
+                    {'msg': "Data is not exist "}), content_type='application/json', status=404)
+            try:
+                Leads.objects.filter(id=lead_obj.id).update(deal_id=deal_id)
+            except Exception as e:
+                logging.exception('/api/lead-to-deal :: Update deal id into Leads Fail')
+                return HttpResponse(json.dumps(
+                    {'msg': str(e)}), content_type='application/json', status=500)
+            logging.info('/api/lead-to-deal :: Update deal id into Leads successfully')
+            return HttpResponse(json.dumps(
+                {'msg': 'Update dead_id successfully'}), content_type='application/json', status=200)
         except Exception as e:
-            logging.exception(e)
+            logging.exception('/api/lead-to-deal :: Server Error')
             return HttpResponse(json.dumps(
                 {'msg': str(e)}), content_type='application/json', status=500)
-        logging.info('Update deal id into Leads successfully')
-        return HttpResponse(json.dumps(
-            {'msg': 'Update dead_id successfully'}), content_type='application/json', status=200)
