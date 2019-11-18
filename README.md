@@ -4,55 +4,23 @@ Website deploy using python, django and gunicorn.
 
 Workflow
 ------------
-Developer create PR to dev branch.
-Approver will create PR from dev to master, wait for build step pass and click to step production.
+Developer creates new branch from dev following Engineering Rule book:
+
+https://elsacorp.atlassian.net/wiki/spaces/ENG/pages/267682123/Development+workflow+-+Backend+Web
+
+Developer creates PR to dev branch.
+
+Approver will create PR from dev to master, wait for build step pass and click to step production to deploy (in CI/CD pipelines):
+
+https://gitlab.com/elsacorp/website/pipelines
 
 Installation
 ------------
 
-**First steps**
 
-Install ansible on you pc.
-```
-pip install --user --upgrade ansible docker
-```
-
-Install docker-ce. You can follow [official documentation](https://www.docker.com/)
-or run 
-```bash
-cd deploy && ansible-playbook --key-file private.key -i local install-docker.yml
-```
-
-**Build Images**
-
-Build nginx.
-```bash
-cd deploy
-ansible-playbook -i local build-nginx.yml
-```
-
-Build web app.
-```bash
-cd deploy
-ansible-playbook -i local build-webapp.yml
-```
-
-Run server
-----------
-
-Run nginx.
-```bash
-docker run -p 8080:80 registry.gitlab.com/elsacorp/website/nginx:latest
-```
-
-Run webapp.
-```bash
-docker run -p 8000:8000 registry.gitlab.com/elsacorp/website/webapp:latest
-```
-
-Push to production
+Deploy from local
 ------------------
 ```bash
-cd deploy
-ansible-playbook --key-file private.key -i production deploy.yml --ask-vault-pass
+./deploy.sh
+cd deploy && ansible-playbook --key-file private.key -i production deploy.yml --ask-vault-pass
 ```
