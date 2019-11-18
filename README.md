@@ -2,6 +2,11 @@ Elsa website
 ============
 Website deploy using python, django and gunicorn.
 
+Workflow
+------------
+Developer create PR to dev branch.
+Approver will create PR from dev to master, wait for build step pass and click to step production.
+
 Installation
 ------------
 
