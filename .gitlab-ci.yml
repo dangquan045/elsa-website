@@ -12,13 +12,7 @@ variables:
 stages:
   - test
   - build
-  - staging
   - production
-
-helm_lint:
-  stage: test
-  script:
-    - ./deploy/scripts/lint_chart.sh
 
 build:
   stage: build
@@ -27,121 +21,21 @@ build:
   - docker:dind
   variables:
     DOCKER_DRIVER: overlay2
+    DOCKER_TLS_CERTDIR: ""
   script:
   - ./deploy/scripts/setup_docker.sh
-  - ./deploy/scripts/build.sh
+  - apk add bash
+  - ./deploy/scripts/build.sh -h "$CI_REGISTRY" -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" -i "$CI_REGISTRY_IMAGE/webapp" -t "$CI_COMMIT_SHA" 
 
-.staging: &staging_template
-  stage: staging
-  script:
-  - ./deploy/scripts/setup_gpg.sh
-  - ./deploy/scripts/deploy.sh $DEPLOY_REGION staging
-
-staging:
-  <<: *staging_template
-  variables:
-    DEPLOY_REGION: eu
-  environment:
-    name: staging/landing_page
-    url: https://website-staging.$AUTO_DEVOPS_DOMAIN/
-  when: manual
-
-rollback:
-  stage: staging
-  variables:
-    DEPLOY_REGION: eu
-  environment:
-    name: staging/landing_page
-    url: https://website-staging.$AUTO_DEVOPS_DOMAIN/
-  script:
-    - ./deploy/scripts/rollback_deployment.sh $DEPLOY_REGION staging
-  when: manual
-
-undeploy:
-  stage: staging
-  variables:
-    DEPLOY_REGION: eu
-  environment:
-    name: staging/landing_page
-    url: https://website-staging.$AUTO_DEVOPS_DOMAIN/
-  script:
-    - ./deploy/scripts/undeploy.sh $DEPLOY_REGION
-  when: manual
-
-.production: &production_template
+production:
   stage: production
+  image: ubuntu:bionic
+  variables:
+    DOCKER_DRIVER: overlay2
+    DOCKER_TLS_CERTDIR: ""
   script:
-  - ./deploy/scripts/setup_gpg.sh
-  - ./deploy/scripts/deploy.sh $DEPLOY_REGION
-
-euro:
-  <<: *production_template
-  variables:
-    DEPLOY_REGION: eu
-  environment:
-    name: euro/production/landing_page
-    url: https://website-main-eu.$AUTO_DEVOPS_DOMAIN/
-  when: manual
-  only:
-  - master
-
-rollback-euro:
-  stage: staging
-  variables:
-    DEPLOY_REGION: eu
-  environment:
-    name: euro/production/landing_page
-    url: https://website-main-eu.$AUTO_DEVOPS_DOMAIN/
-  script:
-    - ./deploy/scripts/rollback_deployment.sh $DEPLOY_REGION
-  when: manual
-  only:
-    - master
-
-asia:
-  <<: *production_template
-  variables:
-    DEPLOY_REGION: as
-  environment:
-    name: asia/production/landing_page
-    url: https://website-main-as.$AUTO_DEVOPS_DOMAIN/
-  when: manual
-  only:
-  - master
-
-rollback-asia:
-  stage: production
-  variables:
-    DEPLOY_REGION: as
-  environment:
-    name: asia/production/landing_page
-    url: https://website-main-as.$AUTO_DEVOPS_DOMAIN/
-  script:
-    - ./deploy/scripts/rollback_deployment.sh $DEPLOY_REGION
-  when: manual
-  only:
-    - master
-
-usa:
-  <<: *production_template
-  variables:
-    DEPLOY_REGION: us
-  environment:
-    name: usa/production/landing_page
-    url: https://website-main-us.$AUTO_DEVOPS_DOMAIN/
-  when: manual
-  only:
-  - master
-
-rollback-usa:
-  stage: production
-  variables:
-    DEPLOY_REGION: us
-  environment:
-    name: usa/production/landing_page
-    url: https://website-main-us.$AUTO_DEVOPS_DOMAIN/
-  script:
-    - ./deploy/scripts/rollback_deployment.sh $DEPLOY_REGION
+  - ./deploy/scripts/ubuntu_install_deployment_tools.bash
+  - ./deploy/scripts/ansible_deployment.bash
   when: manual
   only:
     - master
