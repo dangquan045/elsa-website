@@ -4742,3 +4742,7 @@ class LandingPageB2BView(View):
 		return render(request, 'pages/b2b/index.html', {
 			"title": title
 		})
+
+class ElsaInstantView(View):
+    def get(self, request):
+        return render(request, 'pages/elsa-instant/index.html')

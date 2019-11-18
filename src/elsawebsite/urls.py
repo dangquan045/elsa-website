@@ -292,6 +292,9 @@ urlpatterns = [
 	#==============ADD MORE URL SEO AUDIT===============	
 	url(r"^redirect-view", utilities_views.RedirectWebView.as_view(), name="redirect-view"),
 	#==============END==================================
+	#==============ELSA INSTANT===============	
+	url(r"^elsa-instant", views.ElsaInstantView.as_view(), name="elsa-instant"),
+	#==============END==================================
 ]
 
 urlpatterns += i18n_patterns(
