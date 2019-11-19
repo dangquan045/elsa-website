@@ -209,6 +209,10 @@ class AppSpecialEN(View):
 
 
 class SeacTH(View):
+    page_template = 'promo_campaigns/seac_tl_template.html'
+    paypal_code = "AW8HVUM8ZBRHG"
+    title = 'ELSA-SEACThailand'
+
     def get(self, request):
         country = _getIP(request)
         device = "!iPhone"
@@ -220,18 +224,21 @@ class SeacTH(View):
         except:
             print("error getting user agent")
 
-        paypal_code = "AW8HVUM8ZBRHG"
-        page_template = 'promo_campaigns/seac_tl_template.html'
-
-        return render(request, page_template, {
-            'title': "ELSA-SEACThailand",
+        return render(request, self.page_template, {
+            'title': self.title,
             'discount_code': "",
-            'paypal_code': paypal_code,
+            'paypal_code': self.paypal_code,
             'special_bogo_display': 'none !important;',
             'facebook_ids': _facebookIds(),
             'country': country,
             'device': device
         })
+
+
+class SeacYournextu(SeacTH):
+    page_template = 'promo_campaigns/seac_yournextu_template.html'
+    paypal_code = "AW8HVUM8ZBRHG"
+    title = 'ELSA-SEACThailand-Yournextu'
 
 
 class AppSpecialVN(View):
