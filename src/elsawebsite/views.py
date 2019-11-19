@@ -2667,7 +2667,7 @@ class PayPal(View):
                 amt == 75.99 or amt == 85.81 or amt == 99.99 or amt == 2973):
                 membership = 'lifetime_membership'
             elif (amt == 23.99  or amt == 26.99 or amt == 29.99 or
-                amt == 43.00 or amt == 52.99 or amt == 34.35 or
+                amt == 43.00 or amt == 52.99 or amt == 34.35 or amt == 35.99 or
                 amt == 59.99 or amt == 38.56 or amt == 55.99 or amt == 53.02 or
                   amt == 1599 or amt == 1399 or amt == 1439):  # 1599 THB
                 membership = 'one_year_credit'
