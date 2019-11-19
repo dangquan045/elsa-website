@@ -10,7 +10,12 @@ ORIGINAL_PRICE_MAP = {
 	},
 	'TH': {
 		'$494.99': '฿ 14,989',
-		'$74.99': '฿ 1599'
+		'$74.99': '฿ 1,599',
+		'$44.99': '฿ 1,599' # lower global price, map to same thai price
+	},
+	'US': {
+		'$494.99': '$494.99',
+		'$44.99': '$74.99'
 	}
 }
 
@@ -21,16 +26,20 @@ DISCOUNT_PRICE_MAP = {
 	},
 	'TH': {
 		'$98.99': '฿ 2,973',
-		'$59.99': '฿ 1,439'
+		'$59.99': '฿ 1,439',
+		'$35.99': '฿ 1,439' #lower global price, map to same thai price
+	},
+	'US': {
+		'$98.99': '$98.99',
+		'$35.99': '$59.99'
 	}
 }
-CUSTOM_COUNTRY_LIST = ['IN', 'TH']
+CUSTOM_COUNTRY_LIST = ['IN', 'TH', 'US']
 
 
 @register.filter
 @stringfilter
 def convert_original_price(value, country):
-
 	if country in CUSTOM_COUNTRY_LIST:
 		return ORIGINAL_PRICE_MAP[country][value]
 	return value
