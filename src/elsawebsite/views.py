@@ -4736,9 +4736,9 @@ class LandingPageB2BView(View):
 		_set_vi_language(request)
 		title = ''
 		if (request.LANGUAGE_CODE == 'vi'):
-			title = "ELSA Speak - Gia Sư Trí Tuệ Nhân Tạo, Giúp Bạn Thành Thạo Tiếng Anh"
+			title = "ELSA 3-trong-1 - Giải pháp đào tạo tiếng Anh cho doanh nghiệp"
 		else:
-			title = "ELSA Speak"
+			title = "ELSA 3-in-1 - English learning solution for your business"
 		return render(request, 'pages/b2b/index.html', {
 			"title": title
 		})

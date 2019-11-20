@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2019-11-13 04:13+0000\n"
+"POT-Creation-Date: 2019-11-19 14:48+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -30,65 +30,65 @@ msgstr ""
 msgid "Tiếng Việt"
 msgstr ""
 
-#: elsawebsite/urls.py:333
-msgid "^faq-dev/"
-msgstr ""
-
-#: elsawebsite/urls.py:350
+#: elsawebsite/urls.py:311
 msgid "^contact/"
 msgstr "^lien-he/"
 
-#: elsawebsite/urls.py:351
+#: elsawebsite/urls.py:312
 msgid "^promembership/"
 msgstr "^dang-ky-elsa-pro/"
 
-#: elsawebsite/urls.py:359
+#: elsawebsite/urls.py:320
 msgid "^product-b2b/"
 msgstr "^san-pham-danh-cho-doanh-nghiep/"
 
-#: elsawebsite/urls.py:360
+#: elsawebsite/urls.py:321
 msgid "^success-stories/"
 msgstr "^cau-chuyen-thanh-cong/"
 
-#: elsawebsite/urls.py:361
+#: elsawebsite/urls.py:322
 msgid "^about-us/"
 msgstr "^ve-elsa"
 
-#: elsawebsite/urls.py:362
+#: elsawebsite/urls.py:323
 msgid "^introduce/"
 msgstr "^gioi-thieu"
 
-#: elsawebsite/urls.py:363
+#: elsawebsite/urls.py:324
 msgid "^career/"
 msgstr "^tuyen-dung/"
 
-#: elsawebsite/urls.py:364
+#: elsawebsite/urls.py:325
 msgid "^product-learn-english-elsa-speak/"
 msgstr "^san-pham-hoc-tieng-anh-elsa-speak/"
 
-#: elsawebsite/urls.py:365
+#: elsawebsite/urls.py:326
 msgid "^faq/"
 msgstr "^cau-hoi-thuong-gap/"
 
-#: templates/pages/b2b/index.html:69
+#: templates/pages/b2b/index.html:60
 msgid "B2B Solution"
 msgstr "Giải pháp B2B"
 
-#: templates/pages/b2b/index.html:70 templates/pages/base.html:283
+#: templates/pages/b2b/index.html:63 templates/pages/base.html:283
 #: templates/pages/base.html:296 templates/pages/base.html:309
 msgid "About us"
 msgstr "Về chúng tôi"
 
-#: templates/pages/b2b/index.html:71
+#: templates/pages/b2b/index.html:68
 msgid "REQUEST A DEMO"
 msgstr "ĐĂNG KÝ DEMO"
 
-#: templates/pages/b2b/index.html:100
+#: templates/pages/b2b/index.html:83 templates/pages/base.html:347
+msgid "Languages:"
+msgstr "Ngôn ngữ"
+
+#: templates/pages/b2b/index.html:124
 msgid "DON’T LET ENGLISH HINDER <br/>YOUR BUSINESS GROWTH!"
 msgstr ""
 "ĐỪNG ĐỂ TIẾNG ANH <br/>LÀ RÀO CẢN TĂNG TRƯỞNG <br/>DOANH NGHIỆP CỦA BẠN!"
 
-#: templates/pages/b2b/index.html:101
+#: templates/pages/b2b/index.html:125
 msgid ""
 "Increase revenue, productivity, and people capability <br/>with ELSA’s 3-"
 "in-1 English training solution."
@@ -96,107 +96,113 @@ msgstr ""
 "Nâng cao doanh thu, cải thiện năng suất <br/>và năng lực nhân sự với giải "
 "pháp B2B 3-trong-1 cùng ELSA"
 
-#: templates/pages/b2b/index.html:103 templates/pages/b2b/index.html:495
+#: templates/pages/b2b/index.html:127 templates/pages/b2b/index.html:519
 msgid "Request A Demo"
 msgstr "đăng ký demo"
 
-#: templates/pages/b2b/index.html:121
+#: templates/pages/b2b/index.html:145
 msgid "Did you know"
 msgstr "bạn có biết"
 
-#: templates/pages/b2b/index.html:132
+#: templates/pages/b2b/index.html:156
 msgid ""
 "English training is a smart investment in career development and business "
 "growth!"
 msgstr ""
-"Đào tạo Tiếng Anh là một khoản đầu tư chiến lược cho việc phát triển nhân sự "
-"cũng như tăng trưởng doanh nghiệp</b> của bạn"
+"Đào tạo Tiếng Anh là <br> một khoản đầu tư chiến lược cho <br> việc phát "
+"triển nhân sự cũng như <br> tăng trưởng doanh nghiệp</b> của bạn"
 
-#: templates/pages/b2b/index.html:142
+#: templates/pages/b2b/index.html:166
 msgid "ENGLISH TRAINING IS NOT EASY!"
 msgstr "ĐÀO TẠO TIẾNG ANH KHÔNG DỄ!"
 
-#: templates/pages/b2b/index.html:144
+#: templates/pages/b2b/index.html:168
 msgid "Is your company facing any of these challenges?"
 msgstr "Doanh nghiệp của bạn có gặp phải một số thử thách dưới đây?"
 
-#: templates/pages/b2b/index.html:154
+#: templates/pages/b2b/index.html:178
+#, fuzzy
+#| msgid ""
+#| "Do your employees write and <br>read English acceptably but <br>struggle "
+#| "with oral <br>communication in English?"
 msgid ""
-"Does your employees write and <br>read English acceptably but <br>struggle "
+"Doe your employees write and <br>read English acceptably but <br>struggle "
 "with oral <br>communication in English?"
 msgstr ""
 "Nhân viên đọc được, viết được, <br >có thể nghe được, nhưng không <br>nói "
 "được Tiếng Anh - ngay cả khi <br>có bằng cấp, chứng chỉ"
 
-#: templates/pages/b2b/index.html:156
+#: templates/pages/b2b/index.html:180
 msgid ""
-"Resulting to lower productivity, <br>ineffective communication, and <br>loss "
-"of business opportunities."
+"Resulting in to lower productivity, <br>ineffective communication, and "
+"<br>loss of business opportunities."
 msgstr ""
 "Năng suất làm việc và hiệu quả giao tiếp giảm sút, doanh nghiệp mất một số "
 "cơ hội kinh doanh"
 
-#: templates/pages/b2b/index.html:165
+#: templates/pages/b2b/index.html:189
 msgid ""
 "Is there a large number of <br>employees that requires <br>English training?"
 "<br><br>"
 msgstr "Số lượng nhân sự cần cải thiện trình độ ngoại ngữ rất nhiều<br><br>"
 
-#: templates/pages/b2b/index.html:167
+#: templates/pages/b2b/index.html:191
 msgid ""
 "Resulting in high Training & <br>Development costs or leaving <br>many "
 "employees untrained."
 msgstr "Chi phí đào tạo cao, hoặc có nhiều nhân viên không được đào tạo"
 
-#: templates/pages/b2b/index.html:176
+#: templates/pages/b2b/index.html:200
 msgid ""
 "Is it hard to evaluate how much <br>your employees have learned or "
-"<br>improved on their English skills, <br>especially in work-related context?"
+"<br>improved on their English skills, <br>especially in a work-related "
+"context?"
 msgstr ""
 "Không thấy rõ sự tiến bộ của <br>nhân viên trong bối cảnh thực tế <br>liên "
 "quan đến công việc, ngay cả <br>sau khi đã được đào tạo"
 
-#: templates/pages/b2b/index.html:178
-msgid "Resulting to difficulty in measuring <br>ROI on Training & Development."
+#: templates/pages/b2b/index.html:202
+msgid "Resulting in <br>ROI on Training & Development."
 msgstr ""
 "Khó đo lường được hiệu quả <br>hoạt động Đào tạo và Phát triển <br>nguồn "
 "lực, và ROI từ khoản đầu tư"
 
-#: templates/pages/b2b/index.html:187
+#: templates/pages/b2b/index.html:211
 msgid "EXPERIENCE A UNIQUE"
-msgstr "Trải nghiệm giải pháp"
+msgstr "Trải nghiệm giải pháp <br>"
 
-#: templates/pages/b2b/index.html:187
+#: templates/pages/b2b/index.html:211
 msgid "ENGLISH TRAINING METHOD <br/>WITH ELSA’S 3-IN-1 B2B SOLUTION"
 msgstr "Đào tạo Tiếng Anh doanh nghiệp elsa 3-trong-1"
 
-#: templates/pages/b2b/index.html:192
+#: templates/pages/b2b/index.html:216
 msgid "1. Elsa Pro"
 msgstr ""
 
-#: templates/pages/b2b/index.html:193
+#: templates/pages/b2b/index.html:217
 msgid "Mobile learning. Anytime, anywhere"
 msgstr "NHÂN VIÊN TỰ HỌC. MỌI LÚC, MỌI NƠI"
 
-#: templates/pages/b2b/index.html:195
+#: templates/pages/b2b/index.html:219
 msgid ""
-"Personalized learning curriculum, enabling learners to improve faster with "
-"only 10 minutes a day!"
+"Personalized learning curriculum, enabling learners to improve with only 10 "
+"minute of practice a day!"
 msgstr ""
 "Lộ trình học hoàn toàn cá nhân hoá để tiến bộ nhanh hơn, với chỉ 10 phút mỗi "
 "ngày!"
 
-#: templates/pages/b2b/index.html:196
+#: templates/pages/b2b/index.html:220
 msgid ""
 "Proprietary voice recognition technology, ranked among the top 5 Artificial "
 "Intelligence App that can pinpoint exactly where you need to improve at "
-"individual sound level, intonation, rhythm, and pitch."
+"individual sound level, intonation, rhythm, and pitch improve at the "
+"individual level."
 msgstr ""
 "Công nghệ nhận diện giọng nói độc quyền, xếp hạng top 5 thế giới về Trí Tuệ "
 "Nhân Tạo (A.I.) với khả năng phát hiện và hướng dẫn sửa lỗi phát âm, trọng "
 "âm, ngữ điệu - chính xác đến từng âm tiết, từng từ, từng câu."
 
-#: templates/pages/b2b/index.html:197
+#: templates/pages/b2b/index.html:221
 msgid ""
 "6,000+ engaging exercises to practise, ranging across 40 <br >popular "
 "topics, including work & business. All lessons are gamified for a fun "
@@ -205,54 +211,52 @@ msgstr ""
 "6.000+ bài tập với 40 chủ đề phong phú, bao gồm các chủ đề liên quan tới "
 "công việc. Thiết kế trải nghiệm học mà như chơi."
 
-#: templates/pages/b2b/index.html:198
+#: templates/pages/b2b/index.html:222
 msgid ""
-"It’s effective! 27 hours with ELSA is equivalent to a semester of a "
-"university course in the U.S. to build excellent pronunciation<br >and "
-"speaking skills!"
+"It’s effective! 27 hours with ELSA are equivalent to a semester of a "
+"university Speaking and Pronunciation course in the U.S. to build excellent "
+"pronunciation<br >and speaking skills!"
 msgstr ""
 "Hiệu quả bất ngờ! 27 giờ học cùng ELSA tương đương với một học kỳ học ngữ âm "
 "và nói Tiếng Anh tại một trường đại học ở Mỹ!"
 
-#: templates/pages/b2b/index.html:203
+#: templates/pages/b2b/index.html:227
 msgid "2. Company Dashboard"
 msgstr ""
 
-#: templates/pages/b2b/index.html:204
+#: templates/pages/b2b/index.html:228
 msgid "Live progress updates of each employee,"
 msgstr "Theo dõi tự động tiến độ từng nhân viên"
 
-#: templates/pages/b2b/index.html:204
+#: templates/pages/b2b/index.html:228
 msgid "each department, and the whole company"
 msgstr "& toàn bộ công ty"
 
-#: templates/pages/b2b/index.html:206
+#: templates/pages/b2b/index.html:230
 msgid "It’s easy to track the learning progress of your employees."
 msgstr "Đo lường hiệu quả học tập dễ dàng, chính xác."
 
-#: templates/pages/b2b/index.html:207
+#: templates/pages/b2b/index.html:231
 msgid ""
 "Significant improvement in pronunciation skills and confidence after 3-6 "
 "months."
 msgstr "Nói Tiếng Anh mạch lạc hơn, tự tin hơn sau 3-6 tháng"
 
-#: templates/pages/b2b/index.html:208
+#: templates/pages/b2b/index.html:232
 msgid ""
 "Significant improvement in speaking fluency and communication proficiency "
 "after 9-12 months."
 msgstr "Thành thạo giao tiếp sau 9-12 tháng."
 
-#: templates/pages/b2b/index.html:214
+#: templates/pages/b2b/index.html:238
 msgid "3. Customized Content"
 msgstr ""
 
-#: templates/pages/b2b/index.html:215
-#, fuzzy
-#| msgid "Vocabularies and speaking lessons"
-msgid "Vocabularies and speaking lessons <br >tailored to your business needs"
+#: templates/pages/b2b/index.html:239
+msgid "Vocabulary and speaking lessons <br >tailored to your business needs"
 msgstr "Nội dung riêng biệt cho doanh nghiệp"
 
-#: templates/pages/b2b/index.html:217
+#: templates/pages/b2b/index.html:241
 msgid ""
 "Co-create learning modules for your company with our <br>world class "
 "linguists."
@@ -260,138 +264,160 @@ msgstr ""
 "Đồng thiết kế chương trình học với đội ngũ chuyên gia ngôn ngữ hàng đầu thế "
 "giới của ELSA."
 
-#: templates/pages/b2b/index.html:218
+#: templates/pages/b2b/index.html:242
 msgid ""
 "Give your employees that extra advantage by learning <br >the vocabulary and "
-"expressions that are applicable in <br>their daily work context."
+"expressions that are applicable to <br>their daily work context."
 msgstr ""
 "Nội dung thực tiễn, ứng dụng được ngay vào bối cảnh công việc trong doanh "
 "nghiệp của bạn."
 
-#: templates/pages/b2b/index.html:226
+#: templates/pages/b2b/index.html:250
 msgid ""
-"ELSA IS PROUD TO HELP 5 MILLION <br >LEARNERS FROM 101 COUNTRIES <br>AROUND "
-"THE WORLD IMPROVE <br>THEIR SPOKEN ENGLISH"
+"ELSA IS PROUD TO HELP 5 MILLION LEARNERS FROM 101 COUNTRIES <br>AROUND THE "
+"WORLD IMPROVE THEIR SPOKEN ENGLISH"
 msgstr "Elsa là sự lựa chọn của <br/>5 triệu học viên trên 101 quốc gia"
 
-#: templates/pages/b2b/index.html:234
+#: templates/pages/b2b/index.html:258
 msgid ""
 "Winner of “The Best Digital <br>Learning App” <br>by Reimagine Education 2016"
 msgstr ""
 "Chiến thắng danh hiệu <br/>“Ứng dụng kỹ thuật số tốt nhất <br/>cho việc học” "
 "bởi Reimagine <br/>Education 2016"
 
-#: templates/pages/b2b/index.html:242
+#: templates/pages/b2b/index.html:266
 msgid "Top 5 <br>Best Artificial Intelligence Apps <br>(by Research Snipers)"
 msgstr ""
 "Top 5 Ứng dụng Trí Tuệ <br/>Nhân Tạo hàng đầu thế giới <br/>(bởi Research "
 "Snipers)"
 
-#: templates/pages/b2b/index.html:250
+#: templates/pages/b2b/index.html:274
 msgid "Featured app on <br>Apple’s App Store <br>in 30+ countries"
 msgstr "Ứng dụng tiêu biểu trên <br/>App Store tại 30+ quốc gia"
 
-#: templates/pages/b2b/index.html:258
+#: templates/pages/b2b/index.html:282
 msgid "Winner of <br>SXSWEdu Launch 2016"
 msgstr ""
 "Chiến thắng tại cuộc thi <br/>Triển lãm Công nghệ giáo dục SXSW Edu Launch "
 "năm 2016"
 
-#: templates/pages/b2b/index.html:266
+#: templates/pages/b2b/index.html:290
 msgid "Invested by Gradient Ventures - <br>Google’s AI fund"
 msgstr ""
 "Được đầu tư bởi Gradient Ventures - Quỹ đầu tư Trí Tuệ Nhân Tạo của Google"
 
-#: templates/pages/b2b/index.html:274
+#: templates/pages/b2b/index.html:298
 msgid "#1 Education App <br>on ProductHunt"
 msgstr "#1 Ứng dụng giáo dục bởi <br/>ProductHunt"
 
-#: templates/pages/b2b/index.html:284
+#: templates/pages/b2b/index.html:308
 msgid "HEAR FROM"
 msgstr "Đối tác và học viên"
 
-#: templates/pages/b2b/index.html:284
+#: templates/pages/b2b/index.html:308
 msgid "OUR CLIENTS AND USERS"
 msgstr "nói gì về elsa"
 
-#: templates/pages/b2b/index.html:291
-msgid "ELSA not only makes the student excited"
+#: templates/pages/b2b/index.html:315
+#, fuzzy
+#| msgid "ELSA not only makes the student excited"
+msgid "ELSA not only makes the student's pronunciation"
 msgstr "ELSA không chỉ khiến cho các học viên có thêm"
 
-#: templates/pages/b2b/index.html:291
+#: templates/pages/b2b/index.html:315
 msgid "about learning pronunciation but also saves"
 msgstr "hứng thú cho việc học phát âm mà còn giúp cho"
 
-#: templates/pages/b2b/index.html:291
+#: templates/pages/b2b/index.html:315
 msgid "teacher's time on correcting the students"
 msgstr "giáo viên tiết kiệm rất nhiều thời gian cho việc"
 
-#: templates/pages/b2b/index.html:291
+#: templates/pages/b2b/index.html:315
 msgid "pronunciation homework."
 msgstr "sửa bài tập phát âm ở nhà của học viên."
 
-#: templates/pages/b2b/index.html:303
+#: templates/pages/b2b/index.html:318
+msgid "Le Thi Ngoc Diem"
+msgstr "Lê Thị Ngọc Diễm"
+
+#: templates/pages/b2b/index.html:327
 msgid "Probably the most useful application of"
 msgstr "Đây có lẽ là ứng dụng sử dụng Công nghệ máy học"
 
-#: templates/pages/b2b/index.html:303
-msgid "machine learning that I have seen apart"
+#: templates/pages/b2b/index.html:327
+#, fuzzy
+#| msgid "machine learning that I have seen apart"
+msgid "machine learning that I have ever seen apart from the ones"
 msgstr "hữu ích nhất cho việc học tập mà tôi được biết."
 
-#: templates/pages/b2b/index.html:303
+#: templates/pages/b2b/index.html:327
 msgid "related to learning. People can now practice"
 msgstr "Người học bây giờ có thể tự luyện tập phát âm"
 
-#: templates/pages/b2b/index.html:303
-msgid "their pronunciation at home and having"
+#: templates/pages/b2b/index.html:327
+#, fuzzy
+#| msgid "their pronunciation at home and having"
+msgid "their pronunciation at home and receive"
 msgstr "ở nhà và được chỉ dẫn chi tiết nhất cách để"
 
-#: templates/pages/b2b/index.html:303
-msgid "a detailed report of what they need to improve."
+#: templates/pages/b2b/index.html:327
+#, fuzzy
+#| msgid "a detailed report of what they need to improve."
+msgid "a detailed feedback on what they need to improve."
 msgstr "cải thiện khả năng nói Tiếng Anh."
 
-#: templates/pages/b2b/index.html:328 templates/pages/v2/index.html:272
+#: templates/pages/b2b/index.html:352 templates/pages/v2/index.html:272
 #: templates/pages/v2/product.html:271
 msgid "Lovely, trendy and perfect partner."
-msgstr "Bạn đồng hành dễ thương, thời thượng và hoàn hảo"
+msgstr "Bạn đồng hành <br> dễ thương, thời thượng và hoàn hảo"
 
-#: templates/pages/b2b/index.html:329
+#: templates/pages/b2b/index.html:353
+#, fuzzy
+#| msgid ""
+#| "This is the first time I use a mobile app that could help me practice "
+#| "English easily and effectively. Thank you, ELSA!"
 msgid ""
-"This is the first time I use a mobile app that could help me practice "
-"English easily and effectively. Thank you, ELSA!"
+"This is the first time I use a mobile app that helps me practice English "
+"easily and effectively. Thank you, ELSA!"
 msgstr ""
-"Đây là lần đầu tiên tôi tin rằng có một ứng dụng có thể giúp tôi cải thiện "
-"Tiếng Anh một cách dễ dàng và hiệu quả như vậy! Cảm ơn ELSA"
+"Đây là lần đầu tiên tôi tin rằng <br> có một ứng dụng có thể giúp tôi <br> "
+"cải thiện Tiếng Anh một cách <br> dễ dàng và hiệu quả như vậy.<br> Cảm ơn "
+"ELSA."
 
-#: templates/pages/b2b/index.html:341
+#: templates/pages/b2b/index.html:356 templates/pages/v2/index.html:279
+#: templates/pages/v2/product.html:278
+msgid "Bao Thinh"
+msgstr "Bảo Thịnh"
+
+#: templates/pages/b2b/index.html:365
 msgid "I LOVE IT!"
 msgstr "Tôi yêu ELSA"
 
-#: templates/pages/b2b/index.html:358 templates/pages/v2/index.html:254
+#: templates/pages/b2b/index.html:382 templates/pages/v2/index.html:254
 #: templates/pages/v2/product.html:253
 msgid "Amazing technology"
 msgstr "Công nghệ tuyệt vời"
 
-#: templates/pages/b2b/index.html:359
+#: templates/pages/b2b/index.html:383
 msgid ""
-"I always thought my English was good, but when I tried ELSA, I realized how "
-"bad my English was. I like ELSA as it helps me improve my English "
-"significantly in an enjoyable way."
+"I always thought my English <br> was good, but when I tried ELSA,<br> I "
+"realized how bad my English was.<br> I like ELSA as it helps me improve <br> "
+"my English significantly <br> in an enjoyable way."
 msgstr ""
 "Trước giờ tôi cứ nghĩ Tiếng Anh <br>của mình ổn, nhưng khi học thử <br "
 ">ELSA, tôi mới biết Tiếng Anh <br>của mình tệ như thế nào. <br>Tôi thích "
 "ELSA vì nó giúp tôi <br>cải thiện Tiếng Anh một cách <br >nhanh chóng và thú "
 "vị."
 
-#: templates/pages/b2b/index.html:373
+#: templates/pages/b2b/index.html:397
 msgid "OUR TRUSTED"
 msgstr "elsa là đối tác tin"
 
-#: templates/pages/b2b/index.html:373
+#: templates/pages/b2b/index.html:397
 msgid "PARTNERS & CLIENTS"
 msgstr " cậy của"
 
-#: templates/pages/b2b/index.html:403
+#: templates/pages/b2b/index.html:427
 msgid ""
 "Ready to grow your business outcomes and make a breakthrough in English "
 "language training?"
@@ -399,27 +425,27 @@ msgstr ""
 "Bạn đã sẵn sàng để tăng trưởng <br>kinh doanh & tạo đột phá trong <br>hoạt "
 "động đào tạo Tiếng Anh cho <br>công ty mình?"
 
-#: templates/pages/b2b/index.html:422
+#: templates/pages/b2b/index.html:446
 msgid "Anyone can speak English!"
 msgstr "Ai cũng có thể nói Tiếng Anh hay!"
 
-#: templates/pages/b2b/index.html:437
+#: templates/pages/b2b/index.html:461
 msgid "Follow us"
 msgstr "Kết nối với chúng tôi"
 
-#: templates/pages/b2b/index.html:451
+#: templates/pages/b2b/index.html:475
 msgid "US"
 msgstr "Mỹ"
 
-#: templates/pages/b2b/index.html:457
+#: templates/pages/b2b/index.html:481
 msgid "Vietnam"
 msgstr "Việt Nam"
 
-#: templates/pages/b2b/index.html:463
+#: templates/pages/b2b/index.html:487
 msgid "Portugal"
 msgstr "Bồ Đào Nha"
 
-#: templates/pages/b2b/index.html:469
+#: templates/pages/b2b/index.html:493
 msgid "India"
 msgstr "Ấn Độ"
 
@@ -460,10 +486,6 @@ msgstr ""
 #: templates/pages/base.html:330 templates/pages/base.html:412
 msgid "Pro Memberships"
 msgstr "Gói ELSA PRO"
-
-#: templates/pages/base.html:347
-msgid "Languages:"
-msgstr "Ngôn ngữ"
 
 #: templates/pages/base.html:400
 msgid "Working Hours (GMT+7): 09:00 AM - 18:00 PM (Monday - Friday)"
@@ -864,10 +886,6 @@ msgid ""
 msgstr ""
 "Đây là lần đầu tiên tôi tin rằng một ứng dụng có thể giúp tôi cải thiện "
 "tiếng Anh một cách dễ dàng và hiệu quả như vậy. Cám ơn ELSA"
-
-#: templates/pages/v2/index.html:279 templates/pages/v2/product.html:278
-msgid "Bao Thinh"
-msgstr ""
 
 #: templates/pages/v2/index.html:280 templates/pages/v2/product.html:279
 msgid "Digital Media Specialist"
