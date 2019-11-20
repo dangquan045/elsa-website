@@ -1,0 +1,2 @@
+class PostToGoogleSheetError(Exception):
+    pass

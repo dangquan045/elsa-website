@@ -1,3 +1,5 @@
+from .exception import *
+from helper import profile as pf
 from influencers.models import Influencer
 import boto3
 import botocore
@@ -2136,6 +2138,13 @@ class BogoSpecial(View):
                 }
             )
 
+    @pf.run_async_in_thread  # to avoid customers have to wait to long
+    @pf.exception_catch  # to stop raising exception
+    @pf.create_exception_email_notify_decorator(from_email=settings.EMAIL_HOST_USER, to_emails=('vien@elsanow.io',))
+    @pf.create_exception_log_decorator(logger=logger,
+                                       pre_message='Exception while working with gsheet',
+                                       pos_message='TODO: manual re-run the below function')
+    @pf.create_exception_catch_decorator(custom_exception=PostToGoogleSheetError)
     def post_to_gsheet(self, tx, discount_percent, voucher_list, customer_email, discount_code, membership):
         DIRNAME = os.path.dirname(__file__)
         scope = ['https://spreadsheets.google.com/feeds','https://www.googleapis.com/auth/drive']
@@ -2576,6 +2585,13 @@ class PayPal(View):
         # 			row = [membership, voucher, customer_email, formatted_date, month, discount, usd, note, rev_share]
         # 			sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
+    @pf.run_async_in_thread  # to avoid customers have to wait to long
+    @pf.exception_catch  # to stop raising exception
+    @pf.create_exception_email_notify_decorator(from_email=settings.EMAIL_HOST_USER,to_emails=('vien@elsanow.io',))
+    @pf.create_exception_log_decorator(logger=logger,
+                                       pre_message='Exception while working with gsheet',
+                                       pos_message='TODO: manual re-run the below function')
+    @pf.create_exception_catch_decorator(custom_exception=PostToGoogleSheetError)
     def post_to_gsheet(self, tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, device):
         DIRNAME = os.path.dirname(__file__)
         scope = ['https://spreadsheets.google.com/feeds','https://www.googleapis.com/auth/drive']
@@ -3815,6 +3831,13 @@ class Test(View):
         #
         # return render(request, 'promo_campaigns/special_jp_template.html')
 
+    @pf.run_async_in_thread  # to avoid customers have to wait to long
+    @pf.exception_catch  # to stop raising exception
+    @pf.create_exception_email_notify_decorator(from_email=settings.EMAIL_HOST_USER, to_emails=('vien@elsanow.io',))
+    @pf.create_exception_log_decorator(logger=logger,
+                                       pre_message='Exception while working with gsheet',
+                                       pos_message='TODO: manual re-run the below function')
+    @pf.create_exception_catch_decorator(custom_exception=PostToGoogleSheetError)
     def post_to_gsheet(self):
         # DIRNAME = os.path.dirname(__file__)
         # scope = ['https://spreadsheets.google.com/feeds','https://www.googleapis.com/auth/drive']
