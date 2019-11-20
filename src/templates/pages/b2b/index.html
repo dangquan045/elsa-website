@@ -74,44 +74,13 @@
                                         <input name="request_path" type="hidden" value="{{request.path}}" />
                                         <input id="lang" name="language" type="hidden" value="en" />
                                 </form>
-                                <div class="dropdown">
-                                    
-                                    <a class="nav-link dropdown-toggle" href="javascript:;" id="navbarLanguage" role="button"
+                                <a class="dropdown-item" href="javascript:;" 
+                                    {% if LANGUAGE_CODE == 'vi'%}onclick="changeLanguage('en')"{%else %}onclick="changeLanguage('vi')"{%endif%}
+                                >{% if LANGUAGE_CODE == 'vi'%} English {%else %}Tiếng Việt {%endif%}
                                 
-                                        onclick="selectLang()"
-                                    >
-                                        <!-- {% trans 'Languages:' %}
-                                        {% get_current_language as LANGUAGE_CODE %} -->
-                                        {% if LANGUAGE_CODE == 'vi' %}
-                                        Languages: <b>EN</b>
-                                        {% else %}
-                                        Ngôn ngữ: <b>VI</b>
-                                        {%endif%}
-                                        <!-- <b class="text-body font-weight-bold">
+                                    <i class="icon-angle-right"></i>
+                                </a>
 
-                                            {% if LANGUAGE_CODE == 'vi' %}
-                                                            VI
-                                            {% else %}
-                                                            EN
-                                            {% endif %}
-                                        </b> -->
-                                        <i class="icon-angle-right"></i>
-                                    </a>
-
-                                    <div id="setLang" class="dropdown-content">
-                                        {% if LANGUAGE_CODE == 'vi'%}
-                                        <a href="/vi/san-pham-danh-cho-doanh-nghiep/">Tiếng việt</a>
-                                        {%else%}
-                                        <a href="javascript:;" onclick="changeLanguage('vi')">Tiếng việt</a>
-                                        {%endif%}
-                                        {% if LANGUAGE_CODE == 'en'%}
-                                        <a href="/en/product-b2b/">English</a>
-                                        {%else%}
-                                        <a href="javascript:;" onclick="changeLanguage('en')">English</a>
-                                        {%endif%}
-                                        
-                                    </div>
-                                </div>
 
                            </div>
                         </li>
@@ -184,9 +153,9 @@
                                         <div class="icon">
                                             <img src="{% static 'assets/img/b2b/static/blank-100-square.gif' %}" class="spr-lazy-img" data-img="{% static 'assets/img/b2b/static/section-02-01.png' %}" data-title=""/>
                                         </div>
-                                        <div class="text"><p>{% trans 'Doe your employees write and <br>read English acceptably but <br>struggle with oral <br>communication in English?'%}</p></div>
+                                        <div class="text"><p>{% trans 'Do your employees write and <br>read English acceptably but <br>struggle with oral <br>communication in English?'%}</p></div>
                                     </div>
-                                    <div class="result"><p>{% trans 'Resulting in to lower productivity, <br>ineffective communication, and <br>loss of business opportunities.'%}</p></div>
+                                    <div class="result"><p>{% trans 'Resulting in lower productivity, <br>ineffective communication, and <br>loss of business opportunities.'%}</p></div>
                                 </div>
                             </li>
                             <li class="item">
@@ -208,7 +177,7 @@
                                         </div>
                                         <div class="text"><p>{% trans 'Is it hard to evaluate how much <br>your employees have learned or <br>improved on their English skills, <br>especially in a work-related context?'%}</p></div>
                                     </div>
-                                    <div class="result"><p>{% trans 'Resulting in <br>ROI on Training & Development.'%}</p></div>
+                                    <div class="result"><p>{% trans 'Resulting in difficulty in measuring <br>ROI of Training & Development.'%}</p></div>
                                 </div>
                             </li>
                         </ul>
@@ -225,10 +194,10 @@
                                     <h2 class="section-title">{% trans '1. Elsa Pro'%}</h2>
                                     <h3>{% trans 'Mobile learning. Anytime, anywhere'%}</h3>
                                     <div class="img"><img src="{% static 'assets/img/b2b/static/section-03-01-blank.gif' %}" class="spr-lazy-img" data-img="{% static 'assets/img/b2b/static/section-03-01.png' %}" data-title=""/></div>
-                                    <p>- {% trans 'Personalized learning curriculum, enabling learners to improve with only 10 minute of practice a day!'%}</p>
+                                    <p>- {% trans 'Personalized learning curriculum, enabling learners to improve with only 10 minutes of practice a day!'%}</p>
                                     <p>- {% trans 'Proprietary voice recognition technology, ranked among the top 5 Artificial Intelligence App that can pinpoint exactly where you need to improve at individual sound level, intonation, rhythm, and pitch improve at the individual level.'%}</p>
-                                    <p>- {% trans '6,000+ engaging exercises to practise, ranging across 40 <br >popular topics, including work & business. All lessons are gamified for a fun learning experience.'%}</p>
-                                    <p>- {% trans 'It’s effective! 27 hours with ELSA are equivalent to a semester of a university Speaking and Pronunciation course in the U.S. to build excellent pronunciation<br >and speaking skills!'%}</p>
+                                    <p>- {% trans '6,000+ engaging exercises to practice, ranging across 40 <br >popular topics, including work & business. All lessons are gamified for a fun learning experience.'%}</p>
+                                    <p>- {% trans 'It’s effective! 27 hours with ELSA are equivalent to a semester of a university Speaking and Pronunciation course in the U.S.'%}</p>
                                 </div>
                             </li>
                             <li class="item item-2">
@@ -247,7 +216,7 @@
                                     <h2 class="section-title">{% trans '3. Customized Content'%}</h2>
                                     <h3>{% trans 'Vocabulary and speaking lessons <br >tailored to your business needs'%}</h3>
                                     <div class="img"><img src="{% static 'assets/img/b2b/static/section-03-03-blank.gif' %}" class="spr-lazy-img" data-img="{% static 'assets/img/b2b/static/section-03-03.png' %}" data-title=""/></div>
-                                    <p>- {% trans 'Co-create learning modules for your company with our <br>world class linguists.'%}</p>
+                                    <p>- {% trans 'Co-create learning modules for your company with our <br>world-class linguists.'%}</p>
                                     <p>- {% trans 'Give your employees that extra advantage by learning <br >the vocabulary and expressions that are applicable to <br>their daily work context.'%}</p>
                                 </div>
                             </li>
@@ -321,7 +290,7 @@
                                 <div class="item-wrap lazy-load-box trigger fade-up">
                                     <div class="tmb"><img src="{% static 'assets/img/b2b/static/blank-100.gif' %}" class="spr-lazy-img" data-img="{% static 'assets/img/b2b/static/client-01.jpg' %}" data-title=""/></div>
                                     <div class="text balance-item-left">
-                                        <p>{% trans "ELSA not only makes the student's pronunciation"%} <br class="desktop">{% trans 'about learning pronunciation but also saves'%} <br class="desktop">{% trans "teacher's time on correcting the students"%} <br class="desktop">{% trans 'pronunciation homework.'%}</p>
+                                        <p>{% trans "ELSA not only makes the students' pronunciation"%} <br class="desktop">{% trans 'about learning pronunciation but also saves'%} <br class="desktop">{% trans "teacher's time on correcting the students"%} <br class="desktop">{% trans 'pronunciation homework.'%}</p>
                                     </div>
                                     <div class="name">
                                         <h4>{% trans 'Le Thi Ngoc Diem'%}</h4>
