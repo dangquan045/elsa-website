@@ -2143,7 +2143,7 @@ class BogoSpecial(View):
     @pf.create_exception_email_notify_decorator(from_email=settings.EMAIL_HOST_USER, to_emails=('vien@elsanow.io', 'hung.vu@elsanow.io'))
     @pf.create_exception_log_decorator(logger=logger,
                                        pre_message='Exception while working with gsheet',
-                                       pos_message='TODO: manual re-run the below function')
+                                       pos_message='TODO: manual re-run the above function')
     @pf.create_exception_catch_decorator(custom_exception=PostToGoogleSheetError)
     def post_to_gsheet(self, tx, discount_percent, voucher_list, customer_email, discount_code, membership):
         DIRNAME = os.path.dirname(__file__)
@@ -2590,7 +2590,7 @@ class PayPal(View):
     @pf.create_exception_email_notify_decorator(from_email=settings.EMAIL_HOST_USER,to_emails=('vien@elsanow.io', 'hung.vu@elsanow.io'))
     @pf.create_exception_log_decorator(logger=logger,
                                        pre_message='Exception while working with gsheet',
-                                       pos_message='TODO: manual re-run the below function')
+                                       pos_message='TODO: manual re-run the above function')
     @pf.create_exception_catch_decorator(custom_exception=PostToGoogleSheetError)
     def post_to_gsheet(self, tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, device):
         DIRNAME = os.path.dirname(__file__)
@@ -3836,7 +3836,7 @@ class Test(View):
     @pf.create_exception_email_notify_decorator(from_email=settings.EMAIL_HOST_USER, to_emails=('vien@elsanow.io', 'hung.vu@elsanow.io'))
     @pf.create_exception_log_decorator(logger=logger,
                                        pre_message='Exception while working with gsheet',
-                                       pos_message='TODO: manual re-run the below function')
+                                       pos_message='TODO: manual re-run the above function')
     @pf.create_exception_catch_decorator(custom_exception=PostToGoogleSheetError)
     def post_to_gsheet(self):
         # DIRNAME = os.path.dirname(__file__)
