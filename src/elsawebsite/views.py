@@ -237,7 +237,7 @@ class SeacTH(View):
 
 class SeacYournextu(SeacTH):
     page_template = 'promo_campaigns/seac_yournextu_template.html'
-    paypal_code = "AW8HVUM8ZBRHG"
+    paypal_code = "SC7NU47SY597E"
     title = 'ELSA-SEACThailand-Yournextu'
 
 
