@@ -199,12 +199,7 @@ class PayPal(BasePaymentView):
             return math.floor((1 - (amt / 4)) * 100)
 
     def get(self, request):
-        try:
-            device = get_device(request)
-            logger.debug("device: ", device)
-        except Exception as e:
-            logger.debug("get device failed")
-            device = "Unknown"
+        device = get_device(request)
         try:
             country = _getIP(request)
             if country == 'VN':

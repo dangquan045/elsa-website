@@ -102,11 +102,6 @@ def create_exception_catch_decorator(exception_cls=Exception, custom_exception=N
     :param exception_cls: Exception to catch
     :param custom_exception: Exception to raise
     :param exception_return: Value to return if exception
-    :param mail_notify: Send email notify exception
-    :param mail_subject: email notification subject
-    :param mail_content: email notification content
-    :param from_email: email send notification
-    :param to_emails: emails to send notification to
     :return: decorator function
     """
     def catch_decorator(func):
@@ -138,10 +133,10 @@ def create_run_async_decorator(thread_or_process='thread'):
         @wraps(func)
         def wrapper(*args, **kwargs):
             if thread_or_process != 'thread':
-                print(f'Function {func.__name__} is call in a separated process')
+                print(f'Function {func.__name__} is called in a separated process')
                 func_ = Process(target=func, args=args, kwargs=kwargs)
             else:
-                print(f'Function {func.__name__} is call in a separated thread')
+                print(f'Function {func.__name__} is called in a separated thread')
                 func_ = Thread(target=func, args=args, kwargs=kwargs)
             func_.start()
             return func_
