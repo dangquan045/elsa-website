@@ -438,13 +438,13 @@ class NewPayment(View):
 			logger.error("Failed to get OAUTH_TOKEN. Getting token from session. Error: %s. OAUTH_TOKEN: %s" % (
 				e, OAUTH_TOKEN))
 		try:
-			email = request.POST.get('email')
-			membership = request.POST.get('membership')
-			name = request.POST.get('name')
-			phone = request.POST.get('phone')
-			memberships = request.POST.get('memberships')
+			email = request.POST.get('email', '')
+			membership = request.POST.get('membership', '')
+			name = request.POST.get('name', '')
+			phone = request.POST.get('phone', '')
+			memberships = request.POST.get('memberships', '')
 			lead_source = request.POST.get('lead_source', '')
-			facebook_adset = request.POST.get('facebook_adset')
+			facebook_adset = request.POST.get('facebook_adset', '')
 			discount_code = request.POST.get('discount_code', 'TELVI')
 			gclid_field = request.POST.get('gclid_field', '')
 			# if len(facebook_adset) < 3:
@@ -453,16 +453,17 @@ class NewPayment(View):
 			# 	account = "US Account"
 			# else:
 			# 	account = "VN Account"
-			utm_source = request.POST.get('source')
-			utm_campaign = request.POST.get('campaign')
+			utm_source = request.POST.get('source', '')
+			utm_campaign = request.POST.get('campaign', '')
 
-			utm_content = request.POST.get('content')
-			utm_term = request.POST.get('term')
+			utm_content = request.POST.get('content', '')
+			utm_term = request.POST.get('term', '')
 
-			logger.info("{} purchased {} for {} from {} through facebook_adset {} with discount_code {}. gclid_field {} utm_content {} utm_term {}".format(
-				email, memberships,
-				lead_source, facebook_adset, discount_code, gclid_field, utm_content, utm_term
-				))
+			logger.info(
+				"email: {} membership: {} name: {} phone: {} memberships: {} lead_source: {} facebook_adset: {} discount_code: {} gclid_field: {} utm_source: {} utm_campaign: {} utm_content: {} utm_term: {}".format(
+				email, memberships, name, phone, memberships,
+				lead_source, facebook_adset, discount_code, gclid_field, utm_source, utm_campaign, utm_content, utm_term
+			))
 		except Exception as e:
 			logger.error("Failed to parse request.POST: %s" % e)
 
