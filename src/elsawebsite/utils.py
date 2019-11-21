@@ -1,3 +1,88 @@
+import logging
+from django.conf import settings
+from django.contrib.gis.geoip2 import GeoIP2
+from django.utils import translation
+
+reader = GeoIP2(settings.GEOIP_PATH)
+logger = logging.getLogger('logdna')
+
+
+def get_device(request):
+    user_agent = request.META.get('HTTP_USER_AGENT', '').lower()
+    if "iphone" in user_agent.lower():
+        return "iPhone"
+    else:
+        return "!iPhone"
+
+
+def _getIP(request):
+    x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
+    # logger.debug("x_forwarded_for", x_forwarded_for)
+    if x_forwarded_for:
+        ip = x_forwarded_for.split(',')[0]
+    else:
+        try:
+            ip = request.META.get('REMOTE_ADDR')
+        except Exception as e:
+            logger.debug("get remote_addr failed: ", e)
+            return('US')
+    if ip == '127.0.0.1':
+        return('VN')
+    else:
+        try:
+            response = reader.country(ip)
+            return(response['country_code'])
+        except Exception as e:
+            logger.debug("reading country IP failed: ", e)
+            return('US')
+
+
+def _getIPSum(request):
+    x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
+    if x_forwarded_for:
+        ip = x_forwarded_for.split(',')[0]
+    else:
+        try:
+            ip = request.META.get('REMOTE_ADDR')
+        except Exception as e:
+            logger.debug("get remote_addr failed: ", e)
+            return('US')
+    ip_digits = ip.split('.')
+    sum = 0
+    for i in ip_digits:
+        sum += int(i)
+    return sum
+
+
+def _set_vi_language(request):
+    try:
+        if request.session[translation.LANGUAGE_SESSION_KEY]:
+            is_set_session_lang = True
+    except Exception as e:
+        is_set_session_lang = False
+    user_language = request.LANGUAGE_CODE
+
+    if not is_set_session_lang:
+        country = _getIP(request)
+        if country == 'VN':
+            user_language = 'vi'
+        elif country == 'JP':
+            user_language = 'ja'
+        else:
+            user_language = 'en'
+    translation.activate(user_language)
+    request.session[translation.LANGUAGE_SESSION_KEY] = user_language
+
+
+def _facebookIds():
+    facebook_ids = [100008323924434, 100005908800395, 100004280800176,
+                    100022093450858, 100020255105112, 100008096014534,
+                    100004996901005, 100010559449021, 100006702398079,
+                    100011655035871, 100014677876531, 100008961349328
+                    ]
+    return facebook_ids
+
+
 class MappingURLWeb():
 
     type_lang = ''
