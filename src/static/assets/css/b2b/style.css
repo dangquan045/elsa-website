@@ -833,6 +833,7 @@ button.btn-primary {
 }
 .section-challenge .card {
   position: relative;
+  min-height: 290px;
 }
 .section-challenge .card:before {
   content: "";

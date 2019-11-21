@@ -1188,6 +1188,7 @@
         AT.init({"campaign_id": 417, "is_reoccur": 1, "is_lastclick": 0});
         accesstrade_order_info = {
             order_id: "{{record_id}}", //Elsa order ID
+            extra__phone: "{{phone}}",
             amount: payment.pay_price,
             discount: 0,
             order_items: [{itemid: "{{membership}}", quantity: 1, price: payment.pay_price, catid: "{{membership}}"}] //product_type example: "elsa-1y", "elsa-life"
