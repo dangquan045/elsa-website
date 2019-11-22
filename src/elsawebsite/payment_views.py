@@ -17,12 +17,23 @@ from .baseviews import BasePaymentView
 from .payment import (send_to_fpt, send_email, post_to_gsheet, convert_lead_to_deal,
 					  update_payment_deal_on_zoho)
 from .utils import _getIP, get_device
-
+from helper import profile as pf
 reader = GeoIP2(settings.GEOIP_PATH)
 
 logger = logging.getLogger('logdna')
 
 
+log_all_view_function = pf.create_exception_log_decorator_for_class(logger=logging,
+																	pre_message='Exception on Payment view',
+																	pos_message='Please review the code', group='all')
+
+
+log_api_method = pf.create_exception_log_decorator_for_class(logger=logging,
+															 pre_message='Exception on Payment view',
+															 pos_message='Please review the code', group='get post')
+
+
+@log_api_method
 class BogoSpecial(BasePaymentView):
 
 	def get_discount_percent(self, membership, amt):
@@ -154,6 +165,7 @@ class BogoSpecial(BasePaymentView):
 						  {"error_message": "Your payment did not go through. Please try again"})
 
 
+@log_api_method
 class PayPal(BasePaymentView):
 
 	def get_discount_percent(self, membership, amt):
@@ -321,6 +333,7 @@ class PayPal(BasePaymentView):
 						  {"error_message": "Your payment did not go through. Please try again"})
 
 
+@log_api_method
 class Payoo(BasePaymentView):
 
 	def get(self, request):
@@ -403,6 +416,7 @@ class Payoo(BasePaymentView):
 						  {"error_message": "Your payment did not go through. Please try again"})
 
 
+@log_api_method
 class PayooNotify(BasePaymentView):
 
 	def make_payoo_hash(self, data, keyFields):
@@ -640,6 +654,7 @@ class PayooNotify(BasePaymentView):
 						  {"error_message": "Your payment did not go through. Please try again"})
 
 
+@log_api_method
 class MomoReturn(BasePaymentView):
 
 	def post(self, request):
