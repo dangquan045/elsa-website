@@ -147,6 +147,30 @@ def create_run_async_decorator(thread_or_process='thread'):
 run_async_in_thread = create_run_async_decorator(thread_or_process='thread')
 run_async_in_process = create_run_async_decorator(thread_or_process='process')
 
+
+def create_exception_log_decorator_for_class(logger=logging, pre_message='', pos_message='', group='all'):
+    def log_all_class_methods(cls):
+        class WrapperClass(cls):
+            def __getattribute__(self, s):
+                """
+                This is called whenever any attribute of a WrapperClass object is accessed.
+                """
+                x = super(WrapperClass, self).__getattribute__(s)
+                groups = group.split(' ')
+                if (group != 'all' and s not in groups) or not callable(x):
+                    return x
+                else:
+                    _pre_message = f'{pre_message} \n Where: {cls.__name__}.{s}'
+                    d = create_exception_log_decorator(logger=logger, pre_message=_pre_message, pos_message=pos_message)
+                    return d(x)
+        return WrapperClass
+    return log_all_class_methods
+
+
+def instance(cls):
+    return cls()
+
+
 if __name__ == '__main__':
     def test_async():
         from time import sleep
@@ -192,6 +216,31 @@ if __name__ == '__main__':
 
         print(raise_error())
 
+    # @create_exception_log_decorator_for_class(logger=logging, pre_message='Hi', pos_message='Bye', group='all')
+    class Test:
+
+        def __init__(self, x):
+            self.var = x
+
+        def raise_error(self, x):
+            raise ValueError(x)
+
+        def raise_another_error(self, x):
+            pass  # prototype only
+
+
+    @create_exception_log_decorator_for_class(logger=logging, pre_message='Hi', pos_message='Bye', group='get post')
+    class ChildTest(Test):
+        def raise_another_error(self, x):
+            raise ValueError(x)
+
+        def get(self):
+            raise ValueError(self.var)
+
     # test_async()
     # test_exception_catch()
-    test_exception_log()
+    # test_exception_log()
+    # Test().raise_error('test')
+    # ChildTest().raise_error('child test')
+    # ChildTest().raise_another_error('child test')
+    ChildTest('he he').get()
