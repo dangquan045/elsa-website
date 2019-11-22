@@ -37,7 +37,7 @@ from django.utils import translation
 from .payment import (send_to_fpt, send_email, post_to_gsheet, convert_lead_to_deal,
 					  get_deal_from_deal_zoho, get_info_from_contact_zoho, update_payment_deal_on_zoho)
 from .utils import _getIP, _getIPSum, _set_vi_language, _facebookIds, \
-	get_device, sitemap, sitemap_en, sitemap_ja, sitemap_vi, unsubscribe
+	get_device, sitemap, sitemap_en, sitemap_ja, sitemap_vi, unsubscribe, markdown_template
 reader = GeoIP2(settings.GEOIP_PATH)
 
 logger = logging.getLogger('logdna')
