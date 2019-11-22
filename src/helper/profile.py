@@ -1,0 +1,197 @@
+import logging
+from time import time
+from functools import wraps
+from threading import Thread
+from multiprocessing import Process
+from django.core.mail import EmailMultiAlternatives
+
+
+def how_long(func):
+    """
+    Decorator to print a function's execution time
+    Time taken for the most recent call to the decorated function can be accessed via the `last_run` attribute
+    :param func: function to measure execute time
+    :return: last executed time of function
+    """
+    @wraps(func)
+    def timed_func(*args, **kwargs):
+        start_time = time()
+        result = func(*args, **kwargs)
+        stop_time = time()
+        timed_func.last_run = stop_time - start_time
+        print(f'Calling {func.__name__} took {timed_func.last_run}')
+        return result
+
+    return timed_func
+
+
+def send_email(subject, content, from_email, to_emails=()):
+    try:
+        if not to_emails:
+            to_emails = ('vien@elsanow.io',)
+        msg = EmailMultiAlternatives(subject, content, from_email, to_emails)
+        msg.send()
+    except Exception:
+        pass
+
+
+def create_exception_log_decorator(logger=logging, pre_message='', pos_message=''):
+    """
+    Passing a logger to create a decorator using that logger to log exception of decorated function
+    :param logger: a logging instance
+    :param pre_message: a message to be log before logging exception
+    :param pos_message: a message to be log after logging exception
+    :return: decorator function
+    """
+    def log_decorator(func):
+        @wraps(func)
+        def wrapper(*args, **kwargs):
+            try:
+                result = func(*args, **kwargs)
+                return result
+            except Exception as ex:
+                if pre_message:
+                    logger.error('-' * len(pre_message))
+                    logger.error(pre_message)
+                    logger.error('-' * len(pre_message))
+                logger.exception('Calling {} with args={}, kwargs={}'.format(func.__name__, args, kwargs))
+                if pos_message:
+                    logger.warning('-' * len(pos_message))
+                    logger.warning(pos_message)
+                    logger.warning('-' * len(pos_message))
+                raise ex
+        return wrapper
+    return log_decorator
+
+
+class CustomException(Exception):
+    pass
+
+
+def create_exception_email_notify_decorator(mail_subject='', mail_content='', from_email='', to_emails=()):
+    """
+    create a decorator using that catch exception of decorated function
+    :param mail_notify: Send email notify exception
+    :param mail_subject: email notification subject
+    :param mail_content: email notification content
+    :param from_email: email send notification
+    :param to_emails: emails to send notification to
+    :return: decorator function
+    """
+    def catch_decorator(func):
+        @wraps(func)
+        def wrapper(*args, **kwargs):
+            try:
+                result = func(*args, **kwargs)
+                return result
+            except Exception as ex:
+                mail_subject_ = 'Exception Notification'
+                mail_content_ = f'''
+                Error on calling {func.__name__} with args={args}, kwargs={kwargs}.
+                Check log for more information.
+                '''
+                send_email(mail_subject or mail_subject_, mail_content or mail_content_, from_email, to_emails)
+                raise ex
+        return wrapper
+    return catch_decorator
+
+
+def create_exception_catch_decorator(exception_cls=Exception, custom_exception=None, exception_return=None):
+    """
+    create a decorator using that catch exception of decorated function
+    :param exception_cls: Exception to catch
+    :param custom_exception: Exception to raise
+    :param exception_return: Value to return if exception
+    :return: decorator function
+    """
+    def catch_decorator(func):
+        @wraps(func)
+        def wrapper(*args, **kwargs):
+            try:
+                result = func(*args, **kwargs)
+                return result
+            except exception_cls:
+                if custom_exception:
+                    raise custom_exception
+                return exception_return
+        return wrapper
+    return catch_decorator
+
+
+exception_catch = create_exception_catch_decorator()
+
+
+def create_run_async_decorator(thread_or_process='thread'):
+    def run_async(func):
+        """
+        Make function run in a separate thread/process (asynchronously).
+        :param func: decorated function to run in new thread. Make sure that the function can run in thread/process
+        and be thread-safe/process-safe
+        :return: function that start a new thread/process and call decorated function in that thread/process
+        """
+
+        @wraps(func)
+        def wrapper(*args, **kwargs):
+            if thread_or_process != 'thread':
+                print(f'Function {func.__name__} is called in a separated process')
+                func_ = Process(target=func, args=args, kwargs=kwargs)
+            else:
+                print(f'Function {func.__name__} is called in a separated thread')
+                func_ = Thread(target=func, args=args, kwargs=kwargs)
+            func_.start()
+            return func_
+        return wrapper
+    return run_async
+
+
+run_async_in_thread = create_run_async_decorator(thread_or_process='thread')
+run_async_in_process = create_run_async_decorator(thread_or_process='process')
+
+if __name__ == '__main__':
+    def test_async():
+        from time import sleep
+        run_async = run_async_in_process
+        @run_async
+        def print_somedata():
+            print('starting print_somedata')
+            sleep(2)
+            print('print_somedata: 2 sec passed')
+            sleep(2)
+            print('print_somedata: 2 sec passed')
+            sleep(2)
+            print('finished print_somedata')
+
+        def main():
+            print_somedata()
+            print('back in main')
+            print_somedata()
+            print('back in main')
+            print_somedata()
+            print('back in main')
+
+        main()
+
+    def test_exception_catch():
+
+        @create_exception_catch_decorator(ValueError, CustomException)
+        # @create_exception_catch_decorator(ValueError, exception_return='It is me')
+        # @exception_catch
+        def raise_error():
+            raise ValueError
+
+        print(raise_error())
+
+
+    def test_exception_log():
+        @run_async_in_thread
+        @exception_catch
+        @create_exception_log_decorator(pre_message='It is me!', pos_message='Cheer!')
+        # @create_exception_log_decorator(pre_message='It is me!')
+        def raise_error():
+            raise ValueError
+
+        print(raise_error())
+
+    # test_async()
+    # test_exception_catch()
+    test_exception_log()
