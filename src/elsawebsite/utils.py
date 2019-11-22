@@ -1,3 +1,7 @@
+import mistune
+import os
+from django.shortcuts import (redirect, render)
+from django.http import (HttpResponse, HttpResponseRedirect, HttpResponseNotFound)
 import logging
 from django.conf import settings
 from django.contrib.gis.geoip2 import GeoIP2
@@ -81,6 +85,42 @@ def _facebookIds():
                     100011655035871, 100014677876531, 100008961349328
                     ]
     return facebook_ids
+
+
+def sitemap(request):
+	if request.method == 'GET':
+		with open(os.path.join(settings.SITEMAP_PATH_DEFAUT, 'sitemap.xml')) as sitemap:
+			return HttpResponse(sitemap.read(), content_type='text/xml')
+
+
+def sitemap_vi(request):
+	if request.method == 'GET':
+		with open(os.path.join(settings.SITEMAP_PATH_DEFAUT, 'sitemap_vi.xml')) as sitemap_vi:
+			return HttpResponse(sitemap_vi.read(), content_type='text/xml')
+
+
+def sitemap_en(request):
+	if request.method == 'GET':
+		with open(os.path.join(settings.SITEMAP_PATH_DEFAUT, 'sitemap_en.xml')) as sitemap_en:
+			return HttpResponse(sitemap_en.read(), content_type='text/xml')
+
+
+def sitemap_ja(request):
+	if request.method == 'GET':
+		with open(os.path.join(settings.SITEMAP_PATH_DEFAUT, 'sitemap_ja.xml')) as sitemap_ja:
+			return HttpResponse(sitemap_ja.read(), content_type='text/xml')
+
+
+def unsubscribe(request):
+	if request.method == 'GET':
+		return render(request, 'pages/unsubscribe.html')
+
+
+def markdown_template(name):
+	path = os.path.join(settings.TEMPLATE_PATH, name)
+	logger.info("Markdown template at %s", path)
+	with open(path) as f:
+		return mistune.markdown(f.read())
 
 
 class MappingURLWeb():
