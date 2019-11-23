@@ -17,6 +17,7 @@ from django.conf.urls.i18n import i18n_patterns
 from django.conf.urls import url, include
 from django.contrib import admin
 from elsawebsite import views
+from elsawebsite import payment_views
 from elsawebsite import utilities_views
 from django.utils.translation import ugettext_lazy as _
 from django.conf.urls.static import static
@@ -31,7 +32,7 @@ urlpatterns = [
 	url(r"^$", views.Homev2.as_view(), name="home"),
 	# url(r"^$", lambda _: redirect("/home")),
 	url(r"^about$", views.About.as_view(), name="about"),
-	url(r"^bogo-special$", views.BogoSpecial.as_view(), name="bogo-special"),
+	url(r"^bogo-special$", payment_views.BogoSpecial.as_view(), name="bogo-special"),
 	url(r"^contact$", views.Contact.as_view(), name="contact"),
 	url(r"^contact-vn$", views.ContactVN.as_view(), name="contact-vn"),
 	url(r"^dashboard$", views.Dashboard.as_view(), name="dashboard"),
@@ -42,14 +43,14 @@ urlpatterns = [
 	url(r"^get-momo-url$", views.MomoUrl.as_view(), name="get-momo-url"),
 	url(r"^get-payoo-form", views.PayooForm.as_view(), name="get-payoo-form"),
 	url(r"^get-momo-url-event$", views.MomoUrlEvent.as_view(), name="get-momo-url-event"),
-	url(r"^return_momo$", views.MomoReturn.as_view(), name="return_momo"),
-	url(r"^new-payment/thank-you/momo", views.MomoReturn.as_view(), name="return_momo"),
-	url(r"^notify_momo$", views.MomoReturn.as_view(), name="notify_momo"),
-	url(r"^paypal1$", views.PayPal.as_view(), name="paypal1"),
-	url(r"^new-payment/thank-you/paypal", views.PayPal.as_view(), name="paypal1"),
-	url(r"^new-payment/thank-you/payoo", views.Payoo.as_view(), name="payoo"),
-	url(r"^payoo$", views.Payoo.as_view(), name="payoo"),
-	url(r"^notify_payoo$", views.PayooNotify.as_view(), name="notify_payoo"),
+	url(r"^return_momo$", payment_views.MomoReturn.as_view(), name="return_momo"),
+	url(r"^new-payment/thank-you/momo", payment_views.MomoReturn.as_view(), name="return_momo"),
+	url(r"^notify_momo$", payment_views.MomoReturn.as_view(), name="notify_momo"),
+	url(r"^paypal1$", payment_views.PayPal.as_view(), name="paypal1"),
+	url(r"^new-payment/thank-you/paypal", payment_views.PayPal.as_view(), name="paypal1"),
+	url(r"^new-payment/thank-you/payoo", payment_views.Payoo.as_view(), name="payoo"),
+	url(r"^payoo$", payment_views.Payoo.as_view(), name="payoo"),
+	url(r"^notify_payoo$", payment_views.PayooNotify.as_view(), name="notify_payoo"),
 	url(r"^privacy$", views.PrivacyView.as_view(), name="privacy"),
 	url(r"^privacy-vn$", views.PrivacyViView.as_view(), name="privacy"),
 	url(r"^redeem$", views.RedeemVoucherView.as_view(), name = "redeem"),
@@ -205,6 +206,7 @@ urlpatterns = [
 	url(r"^xmasspecial$", views.XmasSpecial.as_view(), name="appspecial-new"),
 	url(r"^appspecial$", views.AppSpecialEN.as_view(), name="appspecial-en"),
 	url(r"^seac$", views.SeacTH.as_view(), name="seacthailand-en"),
+	url(r"^yournextu$", views.SeacYournextu.as_view(), name="yournextu-en"),
 	url(r"^promembership", views.Promembership.as_view(), name="promembership"),
 	url(r"^ceospecial$", views.CEOSpecialEN.as_view(), name="ceospecial-en"),
 	url(r"^day7special$", views.Day7SpecialEN.as_view(), name="day7special-en"),
