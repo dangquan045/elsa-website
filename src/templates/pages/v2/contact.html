@@ -15,15 +15,32 @@
 															<i class="elsa-icon icon-email"></i>
 															<p>Email: <a href="mailto:support@elsanow.io">support@elsanow.io</a></p>
 													</li>
-													<li>
+													{% if LANGUAGE_CODE == 'vi' %}
+														<li>
+																<i class="elsa-icon icon-phone"></i>
+																<p>Tổng đài CSKH:
+																		<a href="tel:1900633413">1900 633 413</a>
+																</p>
+														</li>
+														<li>
 															<i class="elsa-icon icon-phone"></i>
+															<p>Tư vấn chương trình học:
+																<a href="tel:+84904065063">+84 904 065 0633</a>
+															</p>
+														</li>
+													{% else%}
+														<li>
+															<i class="elsa-icon icon-phone3"></i>
 															<p>{% trans 'Hotline:' %}
 																	<a href="tel:+84904065063">+84 904 065 063</a>
 															</p>
-													</li>
+														</li>
+													{%endif%}
 													<li>
 															<i class="elsa-icon icon-location"></i>
-															<p>Address: <span>121 Day Street, San Francisco, CA 94131, USA</span></p>
+															<p>{% if LANGUAGE_CODE == 'vi' %}Địa chỉ {%else%}Address{%endif%}: <span>
+																{%if LANGUAGE_CODE == 'vi' %}
+																CÔNG TY TNHH ELSA 453/123 Lê Văn Sỹ, Phường 12, Quận 3, TP.HCM{%else%}121 Day Street, San Francisco, CA 94131, USA{%endif%}</span></p>
 													</li>
 											</ul>
 									</div>
