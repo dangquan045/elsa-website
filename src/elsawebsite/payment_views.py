@@ -18,19 +18,21 @@ from .payment import (send_to_fpt, send_email, post_to_gsheet, convert_lead_to_d
 					  update_payment_deal_on_zoho)
 from .utils import _getIP, get_device
 from helper import profile as pf
+
 reader = GeoIP2(settings.GEOIP_PATH)
 
 logger = logging.getLogger('logdna')
-
 
 log_all_view_function = pf.create_exception_log_decorator_for_class(logger=logging,
 																	pre_message='Exception on Payment view',
 																	pos_message='Please review the code', group='all')
 
-
 log_api_method = pf.create_exception_log_decorator_for_class(logger=logging,
 															 pre_message='Exception on Payment view',
-															 pos_message='Please review the code', group='get post')
+															 pos_message='Please review the code', group='get post',
+															 from_email=settings.EMAIL_HOST_USER,
+															 to_emails=('hung.vu@elsanow.io',)
+															 )
 
 
 @log_api_method
@@ -337,23 +339,16 @@ class PayPal(BasePaymentView):
 class Payoo(BasePaymentView):
 
 	def get(self, request):
-		try:
-			device = get_device(request)
-			logger.debug("device: ", device)
-		except Exception as e:
-			logger.debug("get device failed")
-			device = "Unknown"
-		try:
-			country = _getIP(request)
-			if country == 'VN':
-				page_template = 'pages/payment/new-vn.html'
-			elif country == 'JP':
-				page_template = 'pages/payment/new-jp.html'
-			else:
-				page_template = 'pages/payment/new-en.html'
-		except Exception as e:
-			logger.debug("get IP failed: ", e)
-			page_template = 'pages/paypal.html'
+		device = get_device(request)
+		logger.debug("device: ", device)
+
+		country = _getIP(request)
+		if country == 'VN':
+			page_template = 'pages/payment/new-vn.html'
+		elif country == 'JP':
+			page_template = 'pages/payment/new-jp.html'
+		else:
+			page_template = 'pages/payment/new-en.html'
 
 		tx = request.GET.get('order_no')
 		session = request.GET.get('session')
@@ -375,8 +370,8 @@ class Payoo(BasePaymentView):
 		try:
 			voucher_created = self.check_voucher_created(tx)
 		except Exception as e:
-			logger.debug("Voucher created failed: ", e)
-			logger.debug("Current Transaction ID", tx)
+			logger.exception(f"Voucher created failed with order Id: {tx}")
+			voucher_created = False
 
 		if transaction_status == '1':
 			vnd_amount = totalAmount
@@ -390,14 +385,6 @@ class Payoo(BasePaymentView):
 			customer_email = fields[2]
 			discount_code = fields[3]
 			type = fields[4]
-			customer_country = 'VN'
-
-			if customer_country == 'VN':
-				page_template = 'pages/payment/new-vn.html'
-			elif customer_country == 'JP':
-				page_template = 'pages/payment/new-jp.html'
-			else:
-				page_template = 'pages/payment/new-en.html'
 
 			while True:
 				try:
@@ -555,35 +542,25 @@ class PayooNotify(BasePaymentView):
 			logger.exception("/notify_payoo: POST {}".format(dict(request.POST)))
 
 	def get(self, request):
-		try:
-			device = get_device(request)
-			logger.debug("device: ", device)
-		except Exception as e:
-			logger.debug("get device failed")
-			device = "Unknown"
-		try:
-			country = _getIP(request)
-			if country == 'VN':
-				page_template = 'pages/paypal-vn.html'
-			elif country == 'JP':
-				page_template = 'pages/paypal-jp.html'
-			else:
-				page_template = 'pages/paypal.html'
-		except Exception as e:
-			logger.debug("get IP failed: ", e)
-			logger.debug("get IP failed: ", e)
+
+		device = get_device(request)
+		logger.debug("device: ", device)
+
+		# country = _getIP(request)
+		country = 'VN'
+		if country == 'VN':
+			page_template = 'pages/paypal-vn.html'
+		elif country == 'JP':
+			page_template = 'pages/paypal-jp.html'
+		else:
 			page_template = 'pages/paypal.html'
 
-		try:
-			tx = request.GET.get('order_no')
-			session = request.GET.get('session')
-			order_no = request.GET.get('order_no')
-			transaction_status = request.GET.get('status')
-			checksum = request.GET.get('checksum')
-			totalAmount = request.GET.get('totalAmount')
-		except Exception as e:
-			logger.debug("get params failed: ", e)
-			logger.debug("get params failed: ", e)
+		tx = request.GET.get('order_no')
+		session = request.GET.get('session')
+		order_no = request.GET.get('order_no')
+		transaction_status = request.GET.get('status')
+		checksum = request.GET.get('checksum')
+		totalAmount = request.GET.get('totalAmount')
 
 		payoo_key = settings.PAYOO_KEY
 		string_check = '%s%s.%s.%s' % (payoo_key, session, order_no, transaction_status)
@@ -598,8 +575,8 @@ class PayooNotify(BasePaymentView):
 		try:
 			voucher_created = self.check_voucher_created(tx)
 		except Exception as e:
-			logger.debug("Voucher created failed: ", e)
-			logger.debug("Current Transaction ID", tx)
+			logger.exception(f"Voucher created failed with order Id: {tx}")
+			voucher_created = False
 
 		if transaction_status == '1':
 			vnd_amount = totalAmount
@@ -612,15 +589,7 @@ class PayooNotify(BasePaymentView):
 			customer_email = fields[2]
 			discount_code = fields[3]
 			type = fields[4]
-			customer_country = 'VN'
 
-			if customer_country == 'VN':
-				page_template = 'pages/paypal-vn.html'
-			elif customer_country == 'JP':
-				page_template = 'pages/paypal-jp.html'
-			else:
-				page_template = 'pages/paypal.html'
-			logger.debug("residence_country: ", customer_country, page_template)
 
 			quantity = 1
 			discount_percent = self.get_discount_percent(str(membership), float(totalAmount))
@@ -633,7 +602,7 @@ class PayooNotify(BasePaymentView):
 				voucher_list = self.get_voucher(session_token, voucher_json)
 				self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code),
 									  str(membership))
-				self.send_email(customer_email, customer_email, voucher_list, discount_code, customer_country)
+				self.send_email(customer_email, customer_email, voucher_list, discount_code, country)
 				post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code),
 							   str(membership), totalAmount, device, phone, 'PAYOO')
 				send_to_fpt(name, customer_email, voucher_list, phone, str(membership), 'PAYOO')
@@ -658,44 +627,33 @@ class PayooNotify(BasePaymentView):
 class MomoReturn(BasePaymentView):
 
 	def post(self, request):
-		try:
-			device = get_device(request)
-			logger.debug("device: ", device)
-		except Exception as e:
-			logger.debug("get device failed")
-			device = "Unknown"
-		try:
-			country = _getIP(request)
-			if country == 'VN':
-				page_template = 'pages/payment/new-vn.html'
-			elif country == 'JP':
-				page_template = 'pages/payment/new-jp.html'
-			else:
-				page_template = 'pages/payment/new-en.html'
-		except Exception as e:
-			logger.debug("get IP failed: ", e)
-			logger.debug("get IP failed: ", e)
-			page_template = 'pages/payment/new-vn.html'
 
-		try:
-			partnerCode = request.POST.get('partnerCode')
-			accessKey = request.POST.get('accessKey')
-			requestId = request.POST.get('requestId')
-			amount = request.POST.get('amount')
-			orderId = request.POST.get('orderId')
-			orderInfo = request.POST.get('orderInfo')
-			orderType = request.POST.get('orderType')
-			transId = request.POST.get('transId')
-			message = request.POST.get('message')
-			localMessage = request.POST.get('localMessage')
-			responseTime = request.POST.get('responseTime')
-			errorCode = request.POST.get('errorCode')
-			payType = request.POST.get('payType')
-			extraData = request.POST.get('extraData')
-			signature = request.POST.get('signature')
-		except Exception as e:
-			logger.debug("get params failed: ", e)
-			logger.debug("get params failed: ", e)
+		device = get_device(request)
+		logger.debug("device: ", device)
+
+		country = _getIP(request)
+		if country == 'VN':
+			page_template = 'pages/payment/new-vn.html'
+		elif country == 'JP':
+			page_template = 'pages/payment/new-jp.html'
+		else:
+			page_template = 'pages/payment/new-en.html'
+
+		partnerCode = request.POST.get('partnerCode')
+		accessKey = request.POST.get('accessKey')
+		requestId = request.POST.get('requestId')
+		amount = request.POST.get('amount')
+		orderId = request.POST.get('orderId')
+		orderInfo = request.POST.get('orderInfo')
+		orderType = request.POST.get('orderType')
+		transId = request.POST.get('transId')
+		message = request.POST.get('message')
+		localMessage = request.POST.get('localMessage')
+		responseTime = request.POST.get('responseTime')
+		errorCode = request.POST.get('errorCode')
+		payType = request.POST.get('payType')
+		extraData = request.POST.get('extraData')
+		signature = request.POST.get('signature')
 
 		serectkey = settings.MOMO_SECRET_KEY
 		rawSignature = "partnerCode=" + partnerCode + "&accessKey=" + accessKey + "&requestId=" + requestId \
@@ -726,14 +684,6 @@ class MomoReturn(BasePaymentView):
 			discount_code = fields[3]
 			type = fields[4]
 
-			if country == 'VN':
-				page_template = 'pages/payment/new-vn.html'
-			elif country == 'JP':
-				page_template = 'pages/payment/new-jp.html'
-			else:
-				page_template = 'pages/payment/new-en.html'
-			logger.debug("residence_country: ", country, page_template)
-
 			quantity = 1
 			discount_percent = self.get_discount_percent(str(membership), float(amount))
 			discount_code = '%sMO' % discount_code
@@ -742,8 +692,8 @@ class MomoReturn(BasePaymentView):
 			try:
 				voucher_created = self.check_voucher_created(orderId)
 			except Exception as e:
-				logger.debug("Voucher created failed: ", e)
-				logger.debug("Current Transaction ID", orderId)
+				logger.exception(f"Voucher created failed with order Id: {orderId}")
+				voucher_created = False
 
 			if not voucher_created:
 				logger.info('Payment %s by Momo success' % type)
@@ -774,45 +724,32 @@ class MomoReturn(BasePaymentView):
 						  {"error_message": "Your payment did not go through. Please try again"})
 
 	def get(self, request):
-		try:
-			device = get_device(request)
-			logger.debug("device: ", device)
-		except Exception as e:
-			logger.debug("get device failed")
-			device = "Unknown"
-		try:
-			country = _getIP(request)
-			if country == 'VN':
-				page_template = 'pages/payment/new-vn.html'
-			elif country == 'JP':
-				page_template = 'pages/payment/new-jp.html'
-			else:
-				page_template = 'pages/payment/new-en.html'
-		except Exception as e:
-			logger.debug("get IP failed: ", e)
-			logger.debug("get IP failed: ", e)
-			page_template = 'pages/payment/new-vn.html'
+		device = get_device(request)
+		logger.debug("device: ", device)
 
-		try:
-			partnerCode = request.GET.get('partnerCode', '')
-			accessKey = request.GET.get('accessKey', '')
-			requestId = request.GET.get('requestId', '')
-			amount = request.GET.get('amount', '')
-			orderId = request.GET.get('orderId', '')
-			orderInfo = request.GET.get('orderInfo', '')
-			orderType = request.GET.get('orderType', '')
-			transId = request.GET.get('transId', '')
-			message = request.GET.get('message', '')
-			localMessage = request.GET.get('localMessage', '')
-			responseTime = request.GET.get('responseTime', '')
-			errorCode = request.GET.get('errorCode', '')
-			payType = request.GET.get('payType', '')
-			extraData = request.GET.get('extraData', '')
-			signature = request.GET.get('signature', '')
-		except Exception as e:
-			logger.debug("get params failed: ", e)
-			logger.debug("get params failed: ", e)
-			return HttpResponseRedirect('/')
+		country = _getIP(request)
+		if country == 'VN':
+			page_template = 'pages/payment/new-vn.html'
+		elif country == 'JP':
+			page_template = 'pages/payment/new-jp.html'
+		else:
+			page_template = 'pages/payment/new-en.html'
+
+		partnerCode = request.GET.get('partnerCode', '')
+		accessKey = request.GET.get('accessKey', '')
+		requestId = request.GET.get('requestId', '')
+		amount = request.GET.get('amount', '')
+		orderId = request.GET.get('orderId', '')
+		orderInfo = request.GET.get('orderInfo', '')
+		orderType = request.GET.get('orderType', '')
+		transId = request.GET.get('transId', '')
+		message = request.GET.get('message', '')
+		localMessage = request.GET.get('localMessage', '')
+		responseTime = request.GET.get('responseTime', '')
+		errorCode = request.GET.get('errorCode', '')
+		payType = request.GET.get('payType', '')
+		extraData = request.GET.get('extraData', '')
+		signature = request.GET.get('signature', '')
 
 		serectkey = settings.MOMO_SECRET_KEY
 		rawSignature = "partnerCode=" + partnerCode + "&accessKey=" + accessKey + "&requestId=" + requestId \
@@ -834,14 +771,6 @@ class MomoReturn(BasePaymentView):
 			customer_email = fields[2]
 			discount_code = fields[3]
 			type = fields[4]
-
-			if country == 'VN':
-				page_template = 'pages/payment/new-vn.html'
-			elif country == 'JP':
-				page_template = 'pages/payment/new-jp.html'
-			else:
-				page_template = 'pages/payment/new-en.html'
-			logger.debug("residence_country: ", country, page_template)
 
 			while True:
 				try:

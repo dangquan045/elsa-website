@@ -148,7 +148,8 @@ run_async_in_thread = create_run_async_decorator(thread_or_process='thread')
 run_async_in_process = create_run_async_decorator(thread_or_process='process')
 
 
-def create_exception_log_decorator_for_class(logger=logging, pre_message='', pos_message='', group='all'):
+def create_exception_log_decorator_for_class(logger=logging, pre_message='', pos_message='', group='all',
+                                             mail_subject='', mail_content='', from_email='', to_emails=()):
     def log_all_class_methods(cls):
         class WrapperClass(cls):
             def __getattribute__(self, s):
@@ -161,8 +162,13 @@ def create_exception_log_decorator_for_class(logger=logging, pre_message='', pos
                     return x
                 else:
                     _pre_message = f'{pre_message} \n Where: {cls.__name__}.{s}'
-                    d = create_exception_log_decorator(logger=logger, pre_message=_pre_message, pos_message=pos_message)
-                    return d(x)
+                    d1 = create_exception_log_decorator(logger=logger, pre_message=_pre_message, pos_message=pos_message)
+                    if from_email and to_emails:
+                        d2 = create_exception_email_notify_decorator(mail_subject=mail_subject, mail_content=mail_content,
+                                                                     from_email=from_email, to_emails=to_emails)
+                        return d2(d1(x))
+                    else:
+                        return d1(x)
         return WrapperClass
     return log_all_class_methods
 
