@@ -2227,7 +2227,8 @@ class RedeemVoucherView(View):
 		# Make call to user server
 		response = requests.post(VOUCHER_URL, headers=headers)
 		logger.debug(response.status_code, response.text)
-		if response.status_code == 202:
+		if 200 <= response.status_code < 300:
+		# if response.status_code == 202:
 			return render(request, 'pages/results.html')
 		#check if user already adds voucher to account
 		elif response.status_code == 400:
