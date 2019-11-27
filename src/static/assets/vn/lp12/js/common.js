@@ -47,6 +47,7 @@ $win.on("load",function(){
 let spr = {
 	packagePrice: function(){
 		$('.input-option').on("change",function(){
+			console.log('change');
 			if ($(this).prop("checked") === true) {
 				let $index = $(this).data("index");
 				let $price = $(".package-"+$index+" .price").clone();
@@ -195,6 +196,7 @@ let spr = {
 			let $self = $(this);
 			let $index = $self.data("index");
 			$("#bot-option-"+$index).prop('checked', true);
+			$('.input-option').change();
 			let offset = $(".form-bottom").offset().top - $(".header").outerHeight();
 			if (!$("body").is(":animated")) {
 				$("body,html").animate({
