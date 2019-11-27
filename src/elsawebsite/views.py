@@ -176,6 +176,19 @@ class SeacYournextu(SeacTH):
 	title = 'ELSA-SEACThailand-Yournextu'
 
 
+class LearningEnglish(View):
+	def get(self, request):
+		page_template = 'vn/lp12_chuantienganh.html'
+		return render(request, page_template, {
+			'lead_source': 'LP12',
+			'deal_name': '',
+			'discount_code': '',
+			'online_code': '',
+			'paypal_code': '',
+			'facebook_ids': _facebookIds()
+		})
+
+
 class AppSpecialVN(View):
 	def get(self, request):
 		page_template = 'promo_campaigns/new_holiday_vn_template.html'
@@ -2518,6 +2531,7 @@ class Homev2(View):
 	def get(self, request):
 		_set_vi_language(request)
 		return render(request, 'pages/v2/index.html')
+
 
 class HomeRedirect(View):
 	def get(self, request):
