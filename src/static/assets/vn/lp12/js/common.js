@@ -1,5 +1,5 @@
 $.extend($.validator.messages, { // Validation message
-    required: "Thông tin bắt buộc",
+	required: "Thông tin bắt buộc",
     email: "Vui lòng điền đúng định dạng email.",
     digits: "Vui lòng chỉ nhập số.",
     maxlength: $.validator.format( "Quá {0} kí tự." ),
@@ -104,7 +104,7 @@ let spr = {
 				$form.validate({
 		            errorElement: "div",
 		            errorPlacement: function(error, element) {
-		            	element.closest(".input-wrap").after( error );
+		            	element.closest(".input-wrap").after( error);
 		            },
 		            rules: {
 		                "name": {
@@ -122,6 +122,20 @@ let spr = {
 		                	required: true
 		                }
 		            },
+					messages: {
+						"name": {
+		                    required: "Vui lòng cho chúng tôi biết tên của bạn"
+		                },
+		                "phone": {
+		                    required: "Vui lòng cho chúng tôi sdt của bạn để tiện liên lạc"
+		                },
+		                "email": {
+							required: "Vui lòng cho chúng tôi email của bạn để tiện liên lạc",
+		                },
+		                "membership": {
+							required: "Vui lòng cho chúng tôi biết gói học bạn quan tâm",
+		                }
+					},
 		            submitHandler: function(form){
 		            	$form.find(".btn-submit").prop("disabled",true);
 						$(form)[0].submit();
