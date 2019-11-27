@@ -119,7 +119,7 @@ let spr = {
 		                    email: true
 		                },
 		                "membership": {
-							required: true
+		                	required: true
 		                }
 		            },
 					messages: {
