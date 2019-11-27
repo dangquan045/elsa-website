@@ -47,7 +47,6 @@ $win.on("load",function(){
 let spr = {
 	packagePrice: function(){
 		$('.input-option').on("change",function(){
-			console.log('change');
 			if ($(this).prop("checked") === true) {
 				let $index = $(this).data("index");
 				let $price = $(".package-"+$index+" .price").clone();
@@ -119,7 +118,7 @@ let spr = {
 		                    required: true,
 		                    email: true
 		                },
-		                "option": {
+		                "membership": {
 		                	required: true
 		                }
 		            },
