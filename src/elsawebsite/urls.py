@@ -221,6 +221,7 @@ urlpatterns = [
 	url(r"^lp5-bame", views.FamilyPromotion.as_view(), name="lp5-bame"),
 
 	# VN holiday promos
+	url(r"^chuantienganh$", views.LearningEnglish.as_view(), name="chuantienganh"),
 	url(r"^appspecial-vn$", views.AppSpecialVN.as_view(), name="appspecial-vn"),
 	url(r"^ceospecial-vn$", views.CEOSpecialVN.as_view(), name="ceospecial-vn"),
 	url(r"^day7special-vn$", views.Day7SpecialVN.as_view(), name="day7special-vn"),
