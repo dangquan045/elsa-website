@@ -1683,6 +1683,7 @@ class RegularPayment(View):
 
 class ElsaVN(View):
 	template = 'vn/new_index.html'
+	lead_source = "LP1"
 
 	def get(self, request):
 		try:
@@ -1704,13 +1705,14 @@ class ElsaVN(View):
 													 "campaign": campaign,
 													 "content": content,
 													 "term": term,
-													 "lead_source": "LP1",
+													 "lead_source": self.lead_source,
 													 "discount_code": "TELVI"
 													 })
 
 
 class ElsaVNCOD(ElsaVN):
 	template = 'vn/new_index_cod.html'
+	lead_source = "Promo-BlackFri"
 
 
 class ElsaEvent(View):
