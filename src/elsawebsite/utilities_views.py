@@ -318,6 +318,8 @@ class Zoho(View):
 
 
 class NewPayment(View):
+	get_template = 'vn/pay_now_payment_GET.html'
+	post_template = 'vn/pay_now_payment_POST.html'
 	@classmethod
 	def get_oauth_token(self):
 		CLIENT_ID = "1000.UPDDOD1KMBF0616706JNNYMXMTDGAX"
@@ -374,7 +376,7 @@ class NewPayment(View):
 			response = requests.put(url, json=data, headers=headers)
 			logger.info("Zoho update info. Url: {}. Data: {}. headers: {}. response.text: {}".format(
 				url, data, headers, response.text))
-			return render(request, 'vn/pay_now_payment_GET.html', {"submitted_msg": "Done", "payment_method": payment_method})
+			return render(request, self.get_template, {"submitted_msg": "Done", "payment_method": payment_method})
 		except Exception as e:
 			logger.error("Failed updating zoho: %s" % e)
 			return redirect('vn')
@@ -428,6 +430,23 @@ class NewPayment(View):
 		else:
 			return False
 
+	def get_amount(self, membership):
+		amount_order = '1965000'
+		order_description = 'Khóa học nói tiếng Anh ELSA Speak Không giới hạn'
+		if membership == 'one_year_credit':
+			order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 năm'
+			amount_order = '865000'
+		if membership == 'six_months_credit':
+			order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
+			amount_order = '489000'
+		if membership == 'three_months_credit':
+			order_description = 'Khóa học nói tiếng Anh ELSA Speak 3 tháng'
+			amount_order = '289000'
+		if membership == 'one_month_credit':
+			order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 tháng'
+			amount_order = '99000'
+		return order_description, amount_order
+
 	def post(self, request):
 		try:
 			OAUTH_TOKEN = get_token()
@@ -437,35 +456,36 @@ class NewPayment(View):
 			OAUTH_TOKEN = request.session["access_token"]
 			logger.error("Failed to get OAUTH_TOKEN. Getting token from session. Error: %s. OAUTH_TOKEN: %s" % (
 				e, OAUTH_TOKEN))
+
+		email = request.POST.get('email', '')
+		membership = request.POST.get('membership', '')
+		name = request.POST.get('name', '')
+		phone = request.POST.get('phone', '')
+		memberships = request.POST.get('memberships', '')
+		lead_source = request.POST.get('lead_source', '')
+		facebook_adset = request.POST.get('facebook_adset', '')
+		discount_code = request.POST.get('discount_code', 'TELVI')
+		gclid_field = request.POST.get('gclid_field', '')
+
+		utm_source = request.POST.get('source', '')
+		utm_campaign = request.POST.get('campaign', '')
+
+		utm_content = request.POST.get('content', '')
+		utm_term = request.POST.get('term', '')
 		try:
-			email = request.POST.get('email', '')
-			membership = request.POST.get('membership', '')
-			name = request.POST.get('name', '')
-			phone = request.POST.get('phone', '')
-			memberships = request.POST.get('memberships', '')
-			lead_source = request.POST.get('lead_source', '')
-			facebook_adset = request.POST.get('facebook_adset', '')
-			discount_code = request.POST.get('discount_code', 'TELVI')
-			gclid_field = request.POST.get('gclid_field', '')
 			# if len(facebook_adset) < 3:
 			# 	account = ''
 			# elif facebook_adset[:3] == 'FA_':
 			# 	account = "US Account"
 			# else:
 			# 	account = "VN Account"
-			utm_source = request.POST.get('source', '')
-			utm_campaign = request.POST.get('campaign', '')
-
-			utm_content = request.POST.get('content', '')
-			utm_term = request.POST.get('term', '')
-
 			logger.info(
 				"email: {} membership: {} name: {} phone: {} memberships: {} lead_source: {} facebook_adset: {} discount_code: {} gclid_field: {} utm_source: {} utm_campaign: {} utm_content: {} utm_term: {}".format(
 				email, memberships, name, phone, memberships,
 				lead_source, facebook_adset, discount_code, gclid_field, utm_source, utm_campaign, utm_content, utm_term
 			))
 		except Exception as e:
-			logger.error("Failed to parse request.POST: %s" % e)
+			logger.error("Failed to log: %s" % e)
 
 		check = Leads.objects.filter(phone=phone).last()
 		logger.info("Leads.objects.filter(phone=phone).last(): %s" % check)
@@ -509,20 +529,7 @@ class NewPayment(View):
 				}
 			]
 		}
-		amount_order = '1965000'
-		order_description = 'Khóa học nói tiếng Anh ELSA Speak Không giới hạn'
-		if membership == 'one_year_credit':
-			order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 năm'
-			amount_order = '865000'
-		if membership == 'six_months_credit':
-			order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
-			amount_order = '489000'
-		if membership == 'three_months_credit':
-			order_description = 'Khóa học nói tiếng Anh ELSA Speak 3 tháng'
-			amount_order = '289000'
-		if membership == 'one_month_credit':
-			order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 tháng'
-			amount_order = '99000'
+		order_description, amount_order = self.get_amount(membership)
 		is_mobile = False
 
 		if self.isMobile(request):
@@ -546,7 +553,7 @@ class NewPayment(View):
 
 			payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
 
-			return render(request, 'vn/pay_now_payment_POST.html',
+			return render(request, self.post_template,
 						  {
 							  'paypal_ID': paypal_ID,
 							  'membership': membership,
@@ -560,7 +567,8 @@ class NewPayment(View):
 							  'discount_code': discount_code,
 							  'payoo_checksum': payoo_checksum,
 							  'order_for_payoo': order_for_payoo,
-							  'is_mobile': is_mobile
+							  'is_mobile': is_mobile,
+							  'price': int(amount_order)
 						  })
 		except Exception as e:
 			logger.error("Error when sync lead to ZohoCRM: %s" % e)
@@ -570,7 +578,7 @@ class NewPayment(View):
 			payoo_key = settings.PAYOO_KEY.encode()
 
 			payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
-			return render(request, 'vn/pay_now_payment_POST.html',
+			return render(request, self.post_template,
 						  {
 							  'paypal_ID': paypal_ID,
 							  'membership': membership,
@@ -583,8 +591,31 @@ class NewPayment(View):
 							  'order_for_payoo': order_for_payoo,
 							  'payoo_checksum': payoo_checksum,
 							  'discount_code': discount_code,
-							  'is_mobile': is_mobile
+							  'is_mobile': is_mobile,
+							  'price': int(amount_order)
 						  })
+
+
+class NewPaymentCOD(NewPayment):
+	get_template = 'vn/pay_now_payment_GET.html'
+	post_template = 'vn/pay_now_no_online_payment_POST.html'
+
+	def get_amount(self, membership):
+		amount_order = '1965000'
+		order_description = 'Khóa học nói tiếng Anh ELSA Speak Không giới hạn'
+		if membership == 'one_year_credit':
+			order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 năm'
+			amount_order = '537000'
+		if membership == 'six_months_credit':
+			order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
+			amount_order = '489000'
+		if membership == 'three_months_credit':
+			order_description = 'Khóa học nói tiếng Anh ELSA Speak 3 tháng'
+			amount_order = '289000'
+		if membership == 'one_month_credit':
+			order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 tháng'
+			amount_order = '99000'
+		return order_description, amount_order
 
 
 class PaymentLead(View):

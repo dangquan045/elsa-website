@@ -1682,6 +1682,8 @@ class RegularPayment(View):
 
 
 class ElsaVN(View):
+	template = 'vn/new_index.html'
+
 	def get(self, request):
 		try:
 			facebook_adset = request.GET.get('utm_medium', '')
@@ -1697,7 +1699,7 @@ class ElsaVN(View):
 		logger.info("User visit landing page VN from adset: {} - source: {} - campaign: {} - term: {} - content: {}".format(
 			facebook_adset, source, campaign, term, content)
 		)
-		return render(request, 'vn/new_index.html', {"facebook_adset": facebook_adset,
+		return render(request, self.template, {"facebook_adset": facebook_adset,
 													 "source": source,
 													 "campaign": campaign,
 													 "content": content,
@@ -1705,6 +1707,10 @@ class ElsaVN(View):
 													 "lead_source": "LP1",
 													 "discount_code": "TELVI"
 													 })
+
+
+class ElsaVNCOD(ElsaVN):
+	template = 'vn/new_index_cod.html'
 
 
 class ElsaEvent(View):
