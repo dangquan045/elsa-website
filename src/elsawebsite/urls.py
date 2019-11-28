@@ -70,7 +70,8 @@ urlpatterns = [
 	url(r"^payment1$", utilities_views.Payment.as_view(), name="payment1"),
 	url(r"^payment-test$", utilities_views.NewPayment.as_view(), name="payment-test"),
 	url(r"^new-payment$", utilities_views.NewPayment.as_view(), name="new-payment"),
-	url(r"^payment-noncod$", utilities_views.PaymentNonCOD.as_view(), name="new-payment"),
+	url(r"^new-payment-no-online$", utilities_views.NewPaymentCOD.as_view(), name="new-payment-no-online"),
+	url(r"^payment-noncod$", utilities_views.PaymentNonCOD.as_view(), name="new-payment-noncod"),
 	url(r"^new-payment-event$", utilities_views.NewPaymentEvent.as_view(), name="new-payment-event"),
 	url(r"^payment2$", utilities_views.Payment.as_view(), name="payment2"),
 	url(r"^payment5$", utilities_views.Payment.as_view(), name="payment5"),
@@ -85,7 +86,7 @@ urlpatterns = [
 	url(r"^payment_pmax$", utilities_views.Payment.as_view(), name="payment_pmax"),
 	url(r"^vn-special-payment-pmax$", utilities_views.Payment.as_view(), name="vn-special-payment-pmax"),
 	url(r"^payment_chin$", utilities_views.Payment.as_view(), name="payment_chin"),
-	url(r"^vn-special-payment-chin$", utilities_views.Payment.as_view(), name="vn-special-payment-pmax"),
+	url(r"^vn-special-payment-chin$", utilities_views.Payment.as_view(), name="vn-special-payment-chin"),
 	url(r"^payment_at$", utilities_views.Payment.as_view(), name="payment_at"),
 
 	# JOB LISTINGS
@@ -237,6 +238,7 @@ urlpatterns = [
 	url(r"^op$", views.Adgo.as_view(), name="op"),
 	url(r"^op1$", views.OnlinePayment.as_view(), name="onlinepayment1"),
 	url(r"^vn$", views.ElsaVN.as_view(), name="vn"),
+	url(r"^vn-blackfriday$", views.ElsaVNCOD.as_view(), name="vn-cod"),
 	url(r"^event$", views.ElsaEvent.as_view(), name="vn"),
 	url(r"^vn-test$", views.ElsaVNTest.as_view(), name="vn"),
 	url(r"^vn-special$", views.ElsaVNSPECIAL.as_view(), name="vn-special"),
