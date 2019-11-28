@@ -20,6 +20,11 @@
 	<link rel="stylesheet" href="{% static "assets/vn/lp12/css/bootstrap-grid.css" %}">
 	<link rel="stylesheet" href="{% static "assets/vn/lp12/css/libs.css" %}">
 	<link rel="stylesheet" href="{% static "assets/vn/lp12/css/style.css" %}">
+
+	<style>
+	
+
+	</style>
 	{% include "vn/ad_channel_tracking/google_tag_part_1.html" %}
 
 	{% include "vn/ad_channel_tracking/facebook_pixel_page_view.html" %}
@@ -90,6 +95,7 @@
 							<div class="input-row buttons">
 								<input type="hidden" name="lead_source" value="{{lead_source}}">
 								<button type="submit" class="btn btn-primary btn-submit Header btn-register">Gửi đăng ký</button>
+								<p class="submit-message" style="display: none; margin-top: 10px; font-size: 12px; color: rgba(0,178,127,1);">Bạn đã đăng ký thành công, chúng tôi sẽ gọi cho bạn sớm nhất.</p>
 							</div>
 						</form>
 					</div>
@@ -496,6 +502,7 @@
 								<div class="input-row buttons">
 									<input type="hidden" name="lead_source" value="{{lead_source}}">
 									<button type="submit" class="btn btn-primary btn-submit final btn-register">Gửi đăng ký</button>
+									<p class="submit-message" style="display: none; margin-top: 10px; font-size: 12px; color: rgba(0,178,127,1);">Bạn đã đăng ký thành công, chúng tôi sẽ gọi cho bạn sớm nhất.</p>
 								</div>
 							</form>
 						</div>
@@ -553,6 +560,8 @@
 	</footer>
 </div>
 	<script src="{% static "assets/vn/lp12/js/libs.js" %}"></script>
+	<script src="{% static "assets/vn/js/one_submit_perday.js" %}"></script>
 	<script src="{% static "assets/vn/lp12/js/common.js" %}"></script>
+	
 </body>
 </html>
