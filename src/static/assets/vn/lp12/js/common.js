@@ -80,6 +80,18 @@ let spr = {
 				$(".section-04 .img img").eq($index).addClass("active");
 			}
 		});
+		$(".section-04 .btn-img").hover(function(e){
+			e.preventDefault();
+			let $self = $(this);
+			let $index = $self.data("index") - 1;
+			$(".section-04 .img img").removeClass("active");
+			if ($index === 2) {
+				$(".section-04 .img img").eq($index).removeClass("hide").addClass("active");
+			} else {
+				$(".section-04 .img img").eq(2).addClass("hide");
+				$(".section-04 .img img").eq($index).addClass("active");
+			}
+		});
 	},
 	selectPackage: function(){
 		$(".btn-select").on("click",function(e){
@@ -137,8 +149,15 @@ let spr = {
 		                }
 					},
 		            submitHandler: function(form){
-		            	$form.find(".btn-submit").prop("disabled",true);
-						$(form)[0].submit();
+						console.log($(form))
+						$(form).find('p.submit-message').hide();
+						$form.find(".btn-submit").prop("disabled",true);
+						let phone = $(form).find('input[name=phone].input-text').value;
+						check_payment(
+							phone,
+							() => {$(form).submit();},
+							() => {$(form).find('p.submit-message').show();}
+						);
 		            }
 		        });
 			});
