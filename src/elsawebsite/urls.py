@@ -18,6 +18,7 @@ from django.conf.urls import url, include
 from django.contrib import admin
 from elsawebsite import views
 from elsawebsite import payment_views
+from elsawebsite import lead_views
 from elsawebsite import utilities_views
 from django.utils.translation import ugettext_lazy as _
 from django.conf.urls.static import static
@@ -66,28 +67,28 @@ urlpatterns = [
 	url(r"^zoho$", utilities_views.Zoho.as_view(), name="zoho"),
 	url(r"^giaohang$", utilities_views.GiaoHang.as_view(), name="giaohang"),
 	url(r"^updateshipment$", utilities_views.UpdateShipment.as_view(), name="updateshipment"),
-	url(r"^payment$", utilities_views.Payment.as_view(), name="payment"),
-	url(r"^payment1$", utilities_views.Payment.as_view(), name="payment1"),
-	url(r"^payment-test$", utilities_views.NewPayment.as_view(), name="payment-test"),
-	url(r"^new-payment$", utilities_views.NewPayment.as_view(), name="new-payment"),
-	url(r"^new-payment-no-online$", utilities_views.NewPaymentCOD.as_view(), name="new-payment-no-online"),
-	url(r"^payment-noncod$", utilities_views.PaymentNonCOD.as_view(), name="new-payment-noncod"),
-	url(r"^new-payment-event$", utilities_views.NewPaymentEvent.as_view(), name="new-payment-event"),
-	url(r"^payment2$", utilities_views.Payment.as_view(), name="payment2"),
-	url(r"^payment5$", utilities_views.Payment.as_view(), name="payment5"),
-	url(r"^payment-a", utilities_views.PaymentNew.as_view(), name="payment-a"),
-	url(r"^payment-b", utilities_views.PaymentNew.as_view(), name="payment-b"),
-	url(r"^payment-c", utilities_views.PaymentNew.as_view(), name="payment-c"),
-	url(r"^payment-instapage", utilities_views.PaymentInstapage.as_view(), name="payment-instapage"),
+	url(r"^payment$", lead_views.Payment.as_view(), name="payment"),
+	url(r"^payment1$", lead_views.Payment.as_view(), name="payment1"),
+	url(r"^payment-test$", lead_views.NewPayment.as_view(), name="payment-test"),
+	url(r"^new-payment$", lead_views.NewPayment.as_view(), name="new-payment"),
+	url(r"^new-payment-no-online$", lead_views.NewPaymentCOD.as_view(), name="new-payment-no-online"),
+	url(r"^payment-noncod$", lead_views.PaymentNonCOD.as_view(), name="new-payment-noncod"),
+	url(r"^new-payment-event$", lead_views.NewPaymentEvent.as_view(), name="new-payment-event"),
+	url(r"^payment2$", lead_views.Payment.as_view(), name="payment2"),
+	url(r"^payment5$", lead_views.Payment.as_view(), name="payment5"),
+	url(r"^payment-a", lead_views.PaymentNew.as_view(), name="payment-a"),
+	url(r"^payment-b", lead_views.PaymentNew.as_view(), name="payment-b"),
+	url(r"^payment-c", lead_views.PaymentNew.as_view(), name="payment-c"),
+	url(r"^payment-instapage", lead_views.PaymentInstapage.as_view(), name="payment-instapage"),
 	url(r"^payment-lead/(.*)$", utilities_views.PaymentLead.as_view(), name="payment-lead"),
 	url(r"^payment-deal/(.*)$", views.PaymentDeal.as_view(), name="payment-deal"),
-	url(r"^payment-vn-1-year$", utilities_views.Payment.as_view(), name="payment-one-year"),
-	url(r"^payment-vn-lifetime$", utilities_views.Payment.as_view(), name="payment-lifetime"),
-	url(r"^payment_pmax$", utilities_views.Payment.as_view(), name="payment_pmax"),
-	url(r"^vn-special-payment-pmax$", utilities_views.Payment.as_view(), name="vn-special-payment-pmax"),
-	url(r"^payment_chin$", utilities_views.Payment.as_view(), name="payment_chin"),
-	url(r"^vn-special-payment-chin$", utilities_views.Payment.as_view(), name="vn-special-payment-chin"),
-	url(r"^payment_at$", utilities_views.Payment.as_view(), name="payment_at"),
+	url(r"^payment-vn-1-year$", lead_views.Payment.as_view(), name="payment-one-year"),
+	url(r"^payment-vn-lifetime$", lead_views.Payment.as_view(), name="payment-lifetime"),
+	url(r"^payment_pmax$", lead_views.Payment.as_view(), name="payment_pmax"),
+	url(r"^vn-special-payment-pmax$", lead_views.Payment.as_view(), name="vn-special-payment-pmax"),
+	url(r"^payment_chin$", lead_views.Payment.as_view(), name="payment_chin"),
+	url(r"^vn-special-payment-chin$", lead_views.Payment.as_view(), name="vn-special-payment-chin"),
+	url(r"^payment_at$", lead_views.Payment.as_view(), name="payment_at"),
 
 	# JOB LISTINGS
 	url(r"^backend$", views.Backend.as_view(), name="backend"),

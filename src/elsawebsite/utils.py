@@ -1,11 +1,14 @@
-import mistune
 import os
+import json
+import requests
+import mistune
 from django.shortcuts import (redirect, render)
 from django.http import (HttpResponse, HttpResponseRedirect, HttpResponseNotFound)
 import logging
 from django.conf import settings
 from django.contrib.gis.geoip2 import GeoIP2
 from django.utils import translation
+from zohoelsa.models import Token, Leads
 
 reader = GeoIP2(settings.GEOIP_PATH)
 logger = logging.getLogger('logdna')
@@ -121,6 +124,58 @@ def markdown_template(name):
 	logger.info("Markdown template at %s", path)
 	with open(path) as f:
 		return mistune.markdown(f.read())
+
+
+def get_lead_by_lead_id(lead_id, token):
+	url = "https://www.zohoapis.com/crm/v2/Leads/" + lead_id
+	headers = {"Authorization": "Zoho-oauthtoken " + token}
+	response = requests.get(url, headers=headers)
+	return response.text
+
+
+def refresh_token():
+	CLIENT_ID = "1000.UPDDOD1KMBF0616706JNNYMXMTDGAX"
+	CLIENT_SECRET = "8c942460d344ba841ce49c33bcd4fdeeb8f9b45037"
+	REFRESH_TOKEN = "1000.93033e47b0c262fd067fd8fffc20a7af.35b88068027ab1e96e1e4f8b923191c0"
+	URL = "https://accounts.zoho.com/oauth/v2/token?refresh_token=" + REFRESH_TOKEN + \
+		"&client_id=" + CLIENT_ID + "&client_secret=" + CLIENT_SECRET + "&grant_type=refresh_token"
+	response = requests.post(URL)
+	logger.info('Hit refresh token: %s' % response.text)
+	try:
+		ACCESS_TOKEN = json.loads(response.text)["access_token"]
+	except Exception as e:
+		logger.error(e)
+		ACCESS_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
+
+	return ACCESS_TOKEN
+
+
+def get_token():
+	try:
+		t = Token.objects.last()
+		if t.is_expired():
+			t.access_token = refresh_token()
+			t.save()
+	except Exception as e:
+		t = Token(access_token=refresh_token())
+		t.save()
+
+	return t.access_token
+
+
+def updateTempLeadId(record_id, headers, date):
+	try:
+		t = Token.objects.last()
+		if t.is_expired():
+			t.access_token = refresh_token()
+			t.save()
+		logger.info("Zoho Access Token: %s" % t)
+	except Exception as e:
+		t = Token(access_token=refresh_token())
+		t.save()
+		logger.error("Error getting token from db: %s. New token: %s" % (e, t))
+
+	return t.access_token
 
 
 class MappingURLWeb():
