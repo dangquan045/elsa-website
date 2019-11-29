@@ -32,9 +32,8 @@ $(document).ready(function () {
 });
 var payment = {};
 payment.membership = MEMBERSHIP;
-payment.price = PRICE;
 payment.method = 1;
-// payment.price = 1995000;
+payment.price = 1995000;
 payment.discount = 30000;
 payment.pay_price = 1995000;
 
@@ -62,13 +61,13 @@ payment.payWithMomo = function () {
 }
 payment.getPrice = function () {
     if (payment.membership === 'one_year_credit') {
-        payment.price = payment.price || 895000;
+        payment.price = 895000;
     }else if (payment.membership === 'six_months_credit') {
-        payment.price = payment.price || 489000;
+        payment.price = 489000;
     }else if (payment.membership === 'three_months_credit') {
-        payment.price = payment.price || 289000;
+        payment.price = 289000;
     }else if (payment.membership === 'one_month_credit') {
-        payment.price = payment.price || 99000;
+        payment.price = 99000;
     }
     var price = payment.price;
     var pay_price = payment.price;
