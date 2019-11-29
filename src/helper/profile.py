@@ -1,9 +1,11 @@
 import logging
+import uuid
 from time import time
 from functools import wraps
 from threading import Thread
 from multiprocessing import Process
 from django.core.mail import EmailMultiAlternatives
+from django.urls import resolve
 
 
 def how_long(func):
@@ -175,6 +177,52 @@ def create_exception_log_decorator_for_class(logger=logging, pre_message='', pos
 
 def instance(cls):
     return cls()
+
+
+def create_log_cookie_decorator_for_class(logger=logging, pre_message='', pos_message=''):
+    def log_cookie(cls):
+        class WrapperClass(cls):
+            max_age = 60 * 60 * 24 * 30  # one month
+
+            def set_cookie(self, request, response):
+                visits, browser_id = self.get_cookie(request)
+
+                logger.info('-' * len(pre_message))
+                logger.info(pre_message)
+                logger.info('-' * len(pre_message))
+                current_url = resolve(request.path_info).url_name
+                logger.info(f'COOKIE :::: URL: {current_url}, \nbrowser_id: {browser_id}, visits time: {visits}, \n'
+                            f'GET params: {dict(request.GET)}, \nPOST params: {dict(request.POST)}')
+                logger.info('-' * len(pos_message))
+                logger.info(pos_message)
+                logger.info('-' * len(pos_message))
+
+                response.set_cookie('visits', visits + 1, max_age=self.max_age)
+                response.set_cookie('browser_id', browser_id, max_age=self.max_age)
+                return response
+
+            def get_cookie(self, request):
+                if request.COOKIES.get('browser_id'):
+                    browser_id = request.COOKIES.get('browser_id')
+                else:
+                    browser_id = str(uuid.uuid4())
+                if request.COOKIES.get('visits'):
+                    visits = int(request.COOKIES.get('visits'))
+                    return visits, browser_id
+                return 0, browser_id
+
+            def get(self, request):
+                response = super(WrapperClass, self).get(request)
+                response = self.set_cookie(request, response)
+                return response
+
+            def post(self, request):
+                response = super(WrapperClass, self).post(request)
+                response = self.set_cookie(request, response)
+                return response
+
+        return WrapperClass
+    return log_cookie
 
 
 if __name__ == '__main__':

@@ -23,11 +23,11 @@ reader = GeoIP2(settings.GEOIP_PATH)
 
 logger = logging.getLogger('logdna')
 
-log_all_view_function = pf.create_exception_log_decorator_for_class(logger=logging,
+log_all_view_function = pf.create_exception_log_decorator_for_class(logger=logger,
 																	pre_message='Exception on Payment view',
 																	pos_message='Please review the code', group='all')
 
-log_api_method = pf.create_exception_log_decorator_for_class(logger=logging,
+log_api_method = pf.create_exception_log_decorator_for_class(logger=logger,
 															 pre_message='Exception on Payment view',
 															 pos_message='Please review the code', group='get post',
 															 from_email=settings.EMAIL_HOST_USER,

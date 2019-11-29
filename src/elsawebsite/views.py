@@ -2426,8 +2426,29 @@ class TestAppSpecial(View):
 		'device': device
 		})
 
+
 class Test(View):
+	def set_cookie(self, request, response):
+		print(dict(request.GET))
+		value = self.get_cookie(request)
+		response.set_cookie('visits', value + 1)
+		return response
+
+	def get_cookie(self, request):
+		if request.COOKIES.get('visits'):
+			value = int(request.COOKIES.get('visits'))
+			return value
+		return 0
+
+	def hung_test(self, request):
+		response = render(request, 'test.html', {'visits': self.get_cookie(request) + 1})
+		return self.set_cookie(request, response)
+
 	def get(self, request):
+		# return self.vien_test(request)
+		return self.hung_test(request)
+
+	def vien_test(self, request):
 		# token = Payment.get_oauth_token()
 		DIRNAME = os.path.dirname(__file__)
 		scope = ['https://spreadsheets.google.com/feeds','https://www.googleapis.com/auth/drive']
