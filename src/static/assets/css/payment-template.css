@@ -293,3 +293,14 @@ label{
 .mobile .active .description{
   color: #fff;
 }
+
+.notePayment {
+  margin: 5px 0 0 30px;
+  font-size: 12px;
+}
+.notePayment .col-md-12 {
+  padding: 0!important;
+}
+.isPaddingMobile{
+  padding: 0 15px!important;
+}
