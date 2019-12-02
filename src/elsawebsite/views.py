@@ -2254,14 +2254,16 @@ class RedeemVoucherView(View):
 		#check if user already adds voucher to account
 		elif response.status_code == 400:
 			error = json.loads(response.text)['message']
+			print('--error', error)
 			#customize message
 			if 'depleted' in error:
-				error = 'Mã khoá học {} đã được kích hoạt và không thể sử dụng lại'.format(voucher) if country == 'VN' else "Voucher {} has been redeemed and cannot be used again".format(voucher)
+				# error = 'Mã khoá học {} đã được kích hoạt và không thể sử dụng lại'.format(voucher) if country == 'VN' else "Voucher {} has been redeemed and cannot be used again".format(voucher)
+				error = 'Mã kích hoạt {} không chính xác hoặc đã hết hạn'.format(voucher) if country == 'VN' else "Invalid Code or expired {}".format(voucher)
 			elif 'already' in error:
 				if country == 'VN':
-					error = "Bạn đã đổi loại phiếu này và không thể đổi một phiếu khác. Nếu bạn nghĩ rằng đây là một sai lầm, xin vui lòng liên hệ với support@elsanow.io"
+					error = "Mã kích hoạt {} đã được sử dụng. Nếu bạn cần hỗ trợ, xin vui lòng liên hệ với, xin vui lòng liên hệ với support@elsanow.io".format(voucher)
 				else:
-					error = "You have already redeemed this type of voucher and cannot redeem another voucher. If you think this is a mistake, please contact support@elsanow.io"
+					error = "Voucher {} has been redeemed. If you need support, please contact support@elsanow.io".format(voucher)
 
 			return render(request, template_redeem, {'error': error, 'session_token': session_token})
 
