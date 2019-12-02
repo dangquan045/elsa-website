@@ -15,6 +15,7 @@ from django.views import View
 from django.shortcuts import (redirect, render)
 from django.http import (HttpResponse, HttpResponseRedirect)
 from django.utils import timezone
+from django.utils.http import is_safe_url
 from django.conf import settings
 from zohoelsa.models import Token, Leads
 from elsawebsite.utils import (
@@ -285,6 +286,11 @@ class PaymentLead(View):
 			return ""
 
 	def get(self, request, lead_id):
+		redirect_url = request.META.get('HTTP_REFERER', '/')
+		if not is_safe_url(redirect_url, allowed_hosts={'elsaspeak.com'}, require_https=True):
+			logger.warning(f'redirect url {redirect_url} is not safe')
+			redirect_url = '/'
+
 		try:
 			OAUTH_TOKEN = get_token()
 		except Exception as e:
@@ -293,7 +299,7 @@ class PaymentLead(View):
 			OAUTH_TOKEN = request.session["access_token"]
 
 		if not lead_id:
-			return HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'))
+			return HttpResponseRedirect(redirect_url)
 		lead_info = get_lead_by_lead_id(lead_id, OAUTH_TOKEN)
 		logger.info("User payment by Lead with lead_id %s" % lead_id)
 		if lead_info:
@@ -310,9 +316,9 @@ class PaymentLead(View):
 
 			except Exception as e:
 				logger.error(e)
-				return HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'))
+				return HttpResponseRedirect(redirect_url)
 			if not email:
-				return HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'))
+				return HttpResponseRedirect(redirect_url)
 			paypal_ID = '2PJCQ3AV6RLFA'
 
 			amount_order = '1965000'
@@ -384,7 +390,7 @@ class PaymentLead(View):
 							  })
 
 		logger.info("can't get lead by id %s" % lead_id)
-		return HttpResponseRedirect('/')
+		return HttpResponseRedirect(redirect_url)
 
 	@classmethod
 	def genarate_payoo_order(self, amount_order, order_description, membership, name, phone, email, order_no, lead_source):
