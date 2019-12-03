@@ -168,7 +168,7 @@ class BogoSpecial(BasePaymentView):
 
 
 @log_api_method
-class PayPal():
+class PayPal(BasePaymentView):
 	_currencies_ = ['usd', 'thb']
 	_all_prefix_ = {
 		'usd': (),
