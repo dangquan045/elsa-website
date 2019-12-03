@@ -151,8 +151,20 @@ class BasePaymentView(View):
         }
         return voucher_json
 
+    def convert_to_usd(self, amount, currency='usd'):
+        if currency == 'vnd':
+            return self.convert_vnd_to_usd(amount)
+        elif currency == 'thb':
+            return self.convert_thb_to_usd(amount)
+        else:
+            return amount
+
     def convert_vnd_to_usd(self, amount):
         usd_amount = int(amount) / 23250
+        return round(usd_amount, 2)
+
+    def convert_thb_to_usd(self, amount):
+        usd_amount = int(amount) / 30.26
         return round(usd_amount, 2)
 
     def get_gsheet_client(self):
