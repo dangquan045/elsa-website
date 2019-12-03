@@ -23,25 +23,20 @@ def get_device(request):
 
 
 def _getIP(request):
-    x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
-    # logger.debug("x_forwarded_for", x_forwarded_for)
-    if x_forwarded_for:
-        ip = x_forwarded_for.split(',')[0]
-    else:
-        try:
+    try:
+        x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
+        if x_forwarded_for:
+            ip = x_forwarded_for.split(',')[0]
+        else:
             ip = request.META.get('REMOTE_ADDR')
-        except Exception as e:
-            logger.debug("get remote_addr failed: ", e)
-            return('US')
-    if ip == '127.0.0.1':
-        return('VN')
-    else:
-        try:
+        if ip == '127.0.0.1':
+            return 'VN'
+        else:
             response = reader.country(ip)
-            return(response['country_code'])
-        except Exception as e:
-            logger.debug("reading country IP failed: ", e)
-            return('US')
+            return response['country_code']
+    except Exception as e:
+        logger.exception("_getIP")
+        return 'US'
 
 
 def _getIPSum(request):

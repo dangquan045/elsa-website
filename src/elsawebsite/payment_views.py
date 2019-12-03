@@ -18,7 +18,7 @@ from .payment import (send_to_fpt, send_email, post_to_gsheet, convert_lead_to_d
 					  update_payment_deal_on_zoho)
 from .utils import _getIP, get_device
 from helper import profile as pf
-
+from .exception import UnimplementedPrice
 reader = GeoIP2(settings.GEOIP_PATH)
 
 logger = logging.getLogger('logdna')
@@ -168,9 +168,78 @@ class BogoSpecial(BasePaymentView):
 
 
 @log_api_method
-class PayPal(BasePaymentView):
+class PayPal():
+	_currencies_ = ['usd', 'thb']
+	_all_prefix_ = {
+		'usd': (),
+		'thb': ('BDSEACTH', 'WEBTHPRO', 'BDUNYTH', 'APPTH01', 'EMATHHO', 'EMATHWE'),
+	}
 
-	def get_discount_percent(self, membership, amt):
+	_price_ = {
+		'lifetime_membership': {
+			'usd': {
+				'ALL_PREFIX': (494.99, 79.99, 98.99, 64, 90.26, 122.00, 72.00, 75.99, 85.81, 99.99)
+			},
+			'thb': {
+				'ALL_PREFIX': (14865, 2973,)
+			},
+		},
+		'one_year_credit': {
+			'usd': {
+				'ALL_PREFIX': (75, 23.99, 26.99, 29.99, 43.00, 52.99, 34.35, 35.99, 59.99, 38.56, 55.99, 53.02)
+			},
+			'thb': {
+				'ALL_PREFIX': (1599, 1439, 1399, 1289,),
+				'BDSEACTH': (1599, 1399),
+				'BDUNYTH': (1599, 1289),
+			},
+		},
+		'six_months_credit': {
+			'usd': {
+				'ALL_PREFIX': (20, 17.52, 16.19, 17.99, 21.34, 18.99, 16.99),
+			},
+			'thb': {
+				'ALL_PREFIX': ()
+			},
+		},
+		'three_months_credit': {
+			'usd': {
+				'ALL_PREFIX': (8.99, 8.09, 12.46, 11.49, 9.99),
+			},
+			'thb': {
+				'ALL_PREFIX': (519, 439, 389,),
+				'BDSEACTH': (519, 439),
+				'BDUNYTH': (519, 389),
+			},
+		},
+		'one_month_credit': {
+			'usd': {
+				'ALL_PREFIX': (),
+			},
+			'thb': {
+				'ALL_PREFIX': (199, 169, 149),
+				'BDSEACTH': (199, 169),
+				'BDUNYTH': (199, 149),
+			},
+		}
+	}
+
+	def check_prefix(self, prefix):
+		for currency, prefix_list in self._all_prefix_.items():
+			if prefix in prefix_list:
+				return currency
+		return 'usd'
+
+	def get_price_list(self, membership, currency, prefix):
+		return self._price_.get(membership, {}).get(currency, {}).get(prefix, ())
+
+	def get_discount_percent(self, membership, amt, currency='usd', prefix='ALL_PREFIX'):
+		prices = self.get_price_list(membership, currency, prefix)
+		assert len(prices) > 0
+		full_price = max(prices)
+		return math.ceil((1 - (float(amt) / full_price)) * 100)
+
+	def old_get_discount_percent(self, membership, amt):
 		if membership == 'lifetime_membership':
 			if amt == 90.26:
 				full_price = 452
@@ -212,31 +281,38 @@ class PayPal(BasePaymentView):
 		elif membership == 'one_month_credit':
 			return math.floor((1 - (amt / 4)) * 100)
 
+	def get_membership_currency(self, amount, prefix):
+		for membership, _currencies in self._price_.items():
+			for currency, _prefixes in _currencies.items():
+				if prefix in _prefixes:
+					prices = _prefixes[prefix]
+				else:
+					prices = _prefixes.get('ALL_PREFIX', ())
+				if amount in prices:
+					return membership, currency
+		currency = self.check_prefix(prefix)
+		return None, currency
+
 	def get(self, request):
 		device = get_device(request)
-		try:
-			country = _getIP(request)
-			if country == 'VN':
-				page_template = 'pages/paypal-vn.html'
-			elif country == 'JP':
-				page_template = 'pages/paypal-jp.html'
-			else:
-				page_template = 'pages/paypal.html'
-		except Exception as e:
-			logger.debug("get IP failed: ", e)
+
+		country = _getIP(request)
+		if country == 'VN':
+			page_template = 'pages/paypal-vn.html'
+		elif country == 'JP':
+			page_template = 'pages/paypal-jp.html'
+		else:
 			page_template = 'pages/paypal.html'
 
 		url = "https://www.paypal.com/cgi-bin/webscr"
 		# url = "https://www.sandbox.paypal.com/cgi-bin/webscr"
-		try:
-			tx = request.GET.get('tx')
-			amt = request.GET.get('amt')
-			discount_code = request.GET.get('item_number')
-		except Exception as e:
-			logger.debug("get params failed: ", e)
 
-		identity_token = "nTrjlVA_ckSKqLWSpmbovM41zikLUhjzglf4m1naet9GAwauc8HNsTKCEeC"
-		# identity_token = "4VqUtHzj2Y4EsXXnfy1y2QNfq0zmIjgEU8_kSzHAL24y94CJruPYKSiwJ8q" #sandbox
+		tx = request.GET.get('tx')
+		amt = request.GET.get('amt')
+		discount_code = request.GET.get('item_number')
+
+		# identity_token = "nTrjlVA_ckSKqLWSpmbovM41zikLUhjzglf4m1naet9GAwauc8HNsTKCEeC"
+		identity_token = "4VqUtHzj2Y4EsXXnfy1y2QNfq0zmIjgEU8_kSzHAL24y94CJruPYKSiwJ8q" #sandbox
 		cmd = "_notify-synch"
 		body = {"cmd": cmd, "tx": tx, "at": identity_token}
 		try:
@@ -244,13 +320,10 @@ class PayPal(BasePaymentView):
 		except Exception as e:
 			logger.debug("Voucher created failed: ", e)
 			logger.debug("Current Transaction ID", tx)
+			voucher_created = False
 
 		# post transaction ID to paypal url to get transaction details
-		try:
-			paypal_response = requests.post(url, body)
-		except Exception as e:
-			logger.debug("Post to paypal failed: ", e)
-
+		paypal_response = requests.post(url, body)
 		fields = paypal_response.text.split('\n')
 		transaction_status = fields[0]
 
@@ -265,62 +338,48 @@ class PayPal(BasePaymentView):
 
 			# extract transaction fields
 			amt = float(transaction_fields['mc_gross'])
-			if (amt == 79.99 or amt == 98.99 or amt == 64 or
-					amt == 90.26 or amt == 122.00 or amt == 72.00 or
-					amt == 75.99 or amt == 85.81 or amt == 99.99 or amt == 2973):
-				membership = 'lifetime_membership'
-			elif (amt == 23.99 or amt == 26.99 or amt == 29.99 or
-				  amt == 43.00 or amt == 52.99 or amt == 34.35 or amt == 35.99 or
-				  amt == 59.99 or amt == 38.56 or amt == 55.99 or amt == 53.02 or
-				  amt == 1599 or amt == 1399 or amt == 1439 or amt == 1289):  # 1599 THB
-				membership = 'one_year_credit'
-			elif (amt == 17.52 or amt == 16.19 or amt == 17.99 or
-				  amt == 21.34 or amt == 18.99 or amt == 16.99):
-				membership = 'six_months_credit'
-			elif (amt == 8.99 or amt == 8.09 or amt == 12.46 or
-				  amt == 11.49 or amt == 9.99 or amt == 17.21 or amt == 519 or amt == 439 or amt == 389):  # 519 THB
-				membership = 'three_months_credit'
-			elif (amt == 199 or amt == 169 or amt == 149):  # 199THB
-				membership = 'one_month_credit'
-			else:
-				membership = transaction_fields['option_selection1']
-			last_name = transaction_fields['last_name'].encode('utf-8')
-			# logger.debug("last_name: ", last_name)
-			# unquoted  = urllib.parse.unquote(last_name)
+			membership, currency = self.get_membership_currency(amt, discount_code)
+			if not membership:
+				if 'option_selection1' in transaction_fields:
+					membership = transaction_fields['option_selection1']
+				else:
+					# TODO: compare (<>) money to set membership
+					raise UnimplementedPrice(f'price {amt} is not set')
+
+			first_name = transaction_fields['first_name']
+			last_name = transaction_fields['last_name']
+			customer_email = transaction_fields['payer_email'].replace('%40', '@')
+			customer_country = transaction_fields['residence_country']
+
 			try:
-				first_name = urllib.parse.unquote(transaction_fields['first_name'])
-				last_name = urllib.parse.unquote(transaction_fields['last_name'])
-				name = (first_name + ' ' + last_name).replace('+', ' ')
-				customer_email = transaction_fields['payer_email'].replace('%40', '@')
-				customer_country = transaction_fields['residence_country']
+				first_name = urllib.parse.unquote(first_name)
+				last_name = urllib.parse.unquote(last_name)
 			except Exception as e:
-				logger.debug("parsing names failed: ", e)
-				first_name = transaction_fields['first_name']
-				last_name = transaction_fields['last_name']
-				customer_email = transaction_fields['payer_email'].replace('%40', '@')
-				customer_country = transaction_fields['residence_country']
+				logger.debug("unquote names failed: ", e)
+
+			name = (first_name + ' ' + last_name).replace('+', ' ')
+
 			if customer_country == 'VN':
 				page_template = 'pages/paypal-vn.html'
 			elif customer_country == 'JP':
 				page_template = 'pages/paypal-jp.html'
 			else:
 				page_template = 'pages/paypal.html'
-			logger.debug("residence_country: ", customer_country, page_template)
 
 			quantity = transaction_fields['quantity']
-			discount_percent = self.get_discount_percent(str(membership), float(amt))
-
-			voucher_json = self.get_voucher_json(membership, quantity, discount_percent, discount_code, amt)
+			usd_amount = self.convert_to_usd(amt, currency)
+			discount_percent = self.get_discount_percent(membership, amt, currency, discount_code)
+			voucher_json = self.get_voucher_json(membership, quantity, discount_percent, discount_code, usd_amount)
 			if not voucher_created:
 				session_token = self.get_session_token()
 				voucher_list = self.get_voucher(session_token, voucher_json)
 				formatted_date = datetime.datetime.now().strftime("%Y-%m-%d")
-				self.post_to_rev_tracking(str(membership), voucher_list, customer_email, formatted_date,
-										  str(discount_code), amt, discount_percent, device)
-				self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code),
-									str(membership), amt, formatted_date=formatted_date)
-				self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code),
-									  str(membership))
+				self.post_to_rev_tracking(membership, voucher_list, customer_email, formatted_date,
+										  discount_code, amt, discount_percent, device)
+				self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, discount_code,
+									membership, amt, formatted_date=formatted_date)
+				self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, discount_code,
+									  membership)
 				self.send_email(name, customer_email, voucher_list, discount_code, customer_country)
 				return render(request, page_template,
 							  {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
