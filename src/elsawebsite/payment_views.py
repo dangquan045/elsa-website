@@ -368,7 +368,8 @@ class PayPal(BasePaymentView):
 
 			quantity = transaction_fields['quantity']
 			usd_amount = self.convert_to_usd(amt, currency)
-			discount_percent = self.get_discount_percent(membership, amt, currency, discount_code)
+			#discount_percent = self.get_discount_percent(membership, amt, currency, discount_code)
+			discount_percent = self.old_get_discount_percent(membership, amt)
 			voucher_json = self.get_voucher_json(membership, quantity, discount_percent, discount_code, usd_amount)
 			if not voucher_created:
 				session_token = self.get_session_token()
