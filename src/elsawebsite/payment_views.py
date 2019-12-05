@@ -311,8 +311,8 @@ class PayPal(BasePaymentView):
 		amt = request.GET.get('amt')
 		discount_code = request.GET.get('item_number')
 
-		# identity_token = "nTrjlVA_ckSKqLWSpmbovM41zikLUhjzglf4m1naet9GAwauc8HNsTKCEeC"
-		identity_token = "4VqUtHzj2Y4EsXXnfy1y2QNfq0zmIjgEU8_kSzHAL24y94CJruPYKSiwJ8q" #sandbox
+		identity_token = "nTrjlVA_ckSKqLWSpmbovM41zikLUhjzglf4m1naet9GAwauc8HNsTKCEeC"
+		#identity_token = "4VqUtHzj2Y4EsXXnfy1y2QNfq0zmIjgEU8_kSzHAL24y94CJruPYKSiwJ8q" #sandbox
 		cmd = "_notify-synch"
 		body = {"cmd": cmd, "tx": tx, "at": identity_token}
 		try:
