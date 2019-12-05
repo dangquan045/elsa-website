@@ -686,7 +686,7 @@ class PayooNotify(BasePaymentView):
 class MomoReturn(BasePaymentView):
 
 	def post(self, request):
-
+		logger.info(f'MomoReturn Post :: {dict(request.POST)}')
 		device = get_device(request)
 		logger.debug("device: ", device)
 
@@ -721,11 +721,12 @@ class MomoReturn(BasePaymentView):
 					   + "&localMessage=" + localMessage + "&responseTime=" + responseTime \
 					   + "&errorCode=" + errorCode + "&payType=" + payType + "&extraData=" + extraData
 
-		logger.info('Body momo return {}'.format(rawSignature))
+		logger.info('MomoReturn rawSignature {}'.format(rawSignature))
 		h = hmac.new(serectkey.encode(), rawSignature.encode(), hashlib.sha256)
 		check_signature = h.hexdigest()
 
 		if signature != check_signature:
+			logger.debug(f'MomoReturn Post :: signature {signature} != check_signature {check_signature}')
 			return render(request, page_template,
 						  {"error_message": "Your payment did not go through. Please try again"})
 
@@ -778,7 +779,7 @@ class MomoReturn(BasePaymentView):
 							  {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
 							   'discount_code': discount_code})
 		else:
-			logger.info('Payment by Momo unsuccess')
+			logger.info(f'Payment by Momo unsuccess with errorCode {errorCode}')
 			return render(request, page_template,
 						  {"error_message": "Your payment did not go through. Please try again"})
 
