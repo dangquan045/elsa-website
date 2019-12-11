@@ -21,6 +21,7 @@ xmltodict = "*"
 Pipfile = "*"
 logdna = "*"
 psycopg2-binary="*"
+django-cors-headers="*"
 [dev-packages]
 
 [requires]
