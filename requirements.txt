@@ -11,3 +11,4 @@ oauth2client
 boto3
 botocore
 logdna
+django-cors-headers
