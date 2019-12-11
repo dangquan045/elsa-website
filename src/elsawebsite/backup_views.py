@@ -1714,3 +1714,2047 @@ class MomoReturn(View):
 						   'discount_code': discount_code})
 		else:
 			return render(request, 'pages/paypal-vn.html', {"error_message": "Your payment did not go through. Please try again"})
+
+
+import datetime
+import json
+import logging
+import requests
+import urllib
+import hashlib
+import uuid
+import base64
+import re
+from django.views import View
+from django.shortcuts import (redirect, render)
+from django.http import (HttpResponse, HttpResponseRedirect, JsonResponse)
+
+from django.utils import timezone
+from django.conf import settings
+from zohoelsa.models import Leads
+from discount.models import DiscountCode, BadDiscountReducePercent, BadDiscountReduceAmount
+from .baseviews import BaseLeadView
+from elsawebsite.utils import (
+    get_token
+)
+from helper import profile as pf
+
+
+class TestLog:
+    def info(self, msg):
+        print(msg)
+
+
+logger = logging.getLogger('logdna')
+log_cookie_all_view_function = pf.create_log_cookie_decorator_for_class(logger=logger,
+                                                                        pre_message='Visiting cookie log on pre-payment view',
+                                                                        pos_message='Useful for tracking user')
+
+
+@log_cookie_all_view_function
+class NewPayment(View):
+    get_template = 'vn/pay_now_payment_GET.html'
+    post_template = 'vn/pay_now_payment_POST.html'
+
+    @classmethod
+    def get_oauth_token(self):
+        CLIENT_ID = "1000.UPDDOD1KMBF0616706JNNYMXMTDGAX"
+        CLIENT_SECRET = "8c942460d344ba841ce49c33bcd4fdeeb8f9b45037"
+        REFRESH_TOKEN = "1000.93033e47b0c262fd067fd8fffc20a7af.35b88068027ab1e96e1e4f8b923191c0"
+        URL = "https://accounts.zoho.com/oauth/v2/token?refresh_token=" + REFRESH_TOKEN + \
+              "&client_id=" + CLIENT_ID + "&client_secret=" + CLIENT_SECRET + "&grant_type=refresh_token"
+        try:
+            response = requests.post(URL)
+            ACCESS_TOKEN = json.loads(response.text)["access_token"]
+            logger.info("REQUEST ACCESS TOKEN RESPONSE: ", json.loads(response.text))
+            return ACCESS_TOKEN
+        except Exception as e:
+            logger.error(e)
+            return ""
+
+    def get(self, request):
+        try:
+            OAUTH_TOKEN = get_token()
+            logger.info("OAUTH_TOKEN: %s" % OAUTH_TOKEN)
+        except Exception as e:
+            request.session["access_token"] = self.get_oauth_token()
+            OAUTH_TOKEN = request.session["access_token"]
+            logger.error("Failed to get OAUTH_TOKEN. Getting token from session. Error: %s. OAUTH_TOKEN: %s" % (
+                e, OAUTH_TOKEN))
+
+        record_id = request.GET.get('record_id')
+        street = request.GET.get('Street')
+        date = request.GET.get('date')
+        payment_method = request.GET.get('payment_method')
+        logger.info("Record_id: {}, Street: {}, data: {}, payment_method: {}".format(
+            record_id, street, date, payment_method))
+        # update database
+        if (record_id != None):
+            try:
+                lead = Leads.objects.get(CRMID=record_id)
+                lead.address = street
+                lead.save()
+            except Exception as e:
+                logger.error("Failed saving lead: %s" % error)
+
+        headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
+
+        try:
+            url = "https://www.zohoapis.com/crm/v2/Leads/" + record_id
+            data = {
+                "data": [{
+                    "Street": street,
+                    "Description": date,
+                    "GCLID": "CMPjuu-Xx78CFRSTjgodPHsA3Q",
+                }],
+                "wf_trigger": "true"
+            }
+            response = requests.put(url, json=data, headers=headers)
+            logger.info("Zoho update info. Url: {}. Data: {}. headers: {}. response.text: {}".format(
+                url, data, headers, response.text))
+            return render(request, self.get_template, {"submitted_msg": "Done", "payment_method": payment_method})
+        except Exception as e:
+            logger.error("Failed updating zoho: %s" % e)
+            return redirect('vn')
+
+    @classmethod
+    def genarate_payoo_order(self, amount_order, order_description, membership, name, phone, email, order_no,
+                             lead_source):
+
+        order_description = urllib.parse.quote(order_description)
+        shop_back_url = urllib.parse.quote('http://elsaspeak.com/new-payment/thank-you/payoo')
+        notify_url = urllib.parse.quote('https://elsaspeak.com/notify_payoo')
+        today = timezone.now()
+        next_day = today + datetime.timedelta(days=2)
+        order_ship_date = today.strftime('%d/%m/%Y')
+        validity_time = next_day.strftime('%Y%m%d%H%M%S')
+        session = '%s__%s__%s__%s__LEAD' % (membership, phone, email, lead_source)
+
+        session = base64.b64encode(session.encode('utf-8'))
+
+        customer_info = '<customer>' \
+                        '<name>' + name + '</name>' \
+                                          '<phone>' + phone + '</phone>' \
+                                                              '<address></address>' \
+                                                              '<email>' + email + '</email>' \
+                                                                                  '</customer>'
+
+        xml_order = '<shops>' \
+                    '<shop>' \
+                    '<username>' + settings.PAYOO_USERNAME + '</username>' \
+                                                             '<shop_id>' + settings.PAYOO_SHOP_ID + '</shop_id>' \
+                                                                                                    '<session>' + session.decode(
+            "utf-8") + '</session>' \
+                       '<shop_title>' + settings.SHOP_TITLE + '</shop_title>' \
+                                                              '<shop_domain>https://elsaspeak.com</shop_domain>' \
+                                                              '<shop_back_url>' + shop_back_url + '</shop_back_url>' \
+                                                                                                  '<order_no>' + str(
+            order_no) + '</order_no>' \
+                        '<order_cash_amount>' + amount_order + '</order_cash_amount>' \
+                                                               '<order_ship_date>' + order_ship_date + '</order_ship_date>' \
+                                                                                                       '<order_ship_days>0</order_ship_days>' \
+                                                                                                       '<order_description>' + order_description + '</order_description>' \
+                                                                                                                                                   '<notify_url>' + notify_url + '</notify_url>' \
+                                                                                                                                                                                 '<validity_time>' + validity_time + '</validity_time>' \
+                    + customer_info + \
+                    '</shop>' \
+                    '</shops>'
+        return xml_order
+
+    def isMobile(self, request):
+        MOBILE_AGENT_RE = re.compile(r".*(iphone|mobile|androidtouch)", re.IGNORECASE)
+
+        if MOBILE_AGENT_RE.match(request.META['HTTP_USER_AGENT']):
+            return True
+        else:
+            return False
+
+    def get_amount(self, membership):
+        amount_order = '1965000'
+        order_description = 'Khóa học nói tiếng Anh ELSA Speak Không giới hạn'
+        if membership == 'one_year_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 năm'
+            amount_order = '865000'
+        if membership == 'six_months_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
+            amount_order = '489000'
+        if membership == 'three_months_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 3 tháng'
+            amount_order = '289000'
+        if membership == 'one_month_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 tháng'
+            amount_order = '99000'
+        return order_description, amount_order
+
+    def post(self, request):
+        try:
+            OAUTH_TOKEN = get_token()
+            logger.info("OAUTH_TOKEN: %s" % OAUTH_TOKEN)
+        except Exception as e:
+            request.session["access_token"] = self.get_oauth_token()
+            OAUTH_TOKEN = request.session["access_token"]
+            logger.error("Failed to get OAUTH_TOKEN. Getting token from session. Error: %s. OAUTH_TOKEN: %s" % (
+                e, OAUTH_TOKEN))
+
+        email = request.POST.get('email', '')
+        membership = request.POST.get('membership', '')
+        name = request.POST.get('name', '')
+        phone = request.POST.get('phone', '')
+        memberships = request.POST.get('memberships', '')
+        lead_source = request.POST.get('lead_source', '')
+        facebook_adset = request.POST.get('facebook_adset', '')
+        discount_code = request.POST.get('discount_code', 'TELVI')
+        gclid_field = request.POST.get('gclid_field', '')
+
+        utm_source = request.POST.get('source', '')
+        utm_campaign = request.POST.get('campaign', '')
+
+        utm_content = request.POST.get('content', '')
+        utm_term = request.POST.get('term', '')
+        try:
+            # if len(facebook_adset) < 3:
+            # 	account = ''
+            # elif facebook_adset[:3] == 'FA_':
+            # 	account = "US Account"
+            # else:
+            # 	account = "VN Account"
+            logger.info(
+                "email: {} membership: {} name: {} phone: {} memberships: {} lead_source: {} facebook_adset: {} discount_code: {} gclid_field: {} utm_source: {} utm_campaign: {} utm_content: {} utm_term: {}".format(
+                    email, memberships, name, phone, memberships,
+                    lead_source, facebook_adset, discount_code, gclid_field, utm_source, utm_campaign, utm_content,
+                    utm_term
+                ))
+        except Exception as e:
+            logger.error("Failed to log: %s" % e)
+
+        check = Leads.objects.filter(phone=phone).last()
+        logger.info("Leads.objects.filter(phone=phone).last(): %s" % check)
+        if check and lead_source != 'AT':
+            now = timezone.now()
+            time_check = now.replace(tzinfo=None) - check.created
+            if time_check.total_seconds() / 60 < 840:
+                return HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'))
+
+        # save lead to database
+        try:
+            lead = Leads(
+                email=email, name=name, phone=phone, membership=membership, lead_source=lead_source,
+                utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign,
+                utm_content=utm_content, utm_term=utm_term
+            )
+            lead.save()
+            logger.info("Sync lead to database %s" % lead)
+        except Exception as e:
+            logger.error("Failed to save lead: %s" % e)
+
+        paypal_ID = '2PJCQ3AV6RLFA'
+        url = "https://www.zohoapis.com/crm/v2/Leads"
+
+        # OAUTH_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
+        headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
+        data = {
+            "data": [
+                {
+                    "Last_Name": name,
+                    "Phone": phone,
+                    "Email": email,
+                    "Lead_Source": lead_source,
+                    "Package": membership,
+                    "FB_AD_SET": facebook_adset,
+                    "UTM_Source": utm_source,
+                    "UTM_Campaign": utm_campaign,
+                    "UTM_Content": utm_content,
+                    "UTM_Term": utm_term,
+                    "GCLID_Field": gclid_field,
+                }
+            ]
+        }
+        order_description, amount_order = self.get_amount(membership)
+        is_mobile = False
+
+        if self.isMobile(request):
+            is_mobile = True
+        try:
+            response = requests.post(url, json=data, headers=headers)
+            logger.info("Sync lead to ZohoCRM. URL: {} Data: {} headers: {} response.text: {}".format(
+                url, data, headers, response.text))
+
+            json_data = json.loads(response.text)["data"][0]
+            logger.info('json_data from Zoho CRM %s' % json_data)
+            id = json_data['details']['id']
+            # update CRM ID
+            lead.CRMID = id
+            lead.save()
+            logger.info('Update CRM ID to database')
+            order_for_payoo = self.genarate_payoo_order(
+                amount_order, order_description, membership, name, phone, email, id, discount_code)
+
+            payoo_key = settings.PAYOO_KEY.encode()
+
+            payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
+
+            return render(request, self.post_template,
+                          {
+                              'paypal_ID': paypal_ID,
+                              'membership': membership,
+                              'name': name,
+                              'email': email,
+                              'type': 'LEAD',
+                              'phone': phone,
+                              'record_id': id,
+                              'memberships': memberships,
+                              'lead_source': lead_source,
+                              'discount_code': discount_code,
+                              'payoo_checksum': payoo_checksum,
+                              'order_for_payoo': order_for_payoo,
+                              'is_mobile': is_mobile,
+                              'price': int(amount_order)
+                          })
+        except Exception as e:
+            logger.error("Error when sync lead to ZohoCRM: %s" % e)
+            order_for_payoo = self.genarate_payoo_order(amount_order, order_description, membership, name, phone, email,
+                                                        uuid.uuid4(), lead_source)
+
+            payoo_key = settings.PAYOO_KEY.encode()
+
+            payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
+            return render(request, self.post_template,
+                          {
+                              'paypal_ID': paypal_ID,
+                              'membership': membership,
+                              'name': name,
+                              'email': email,
+                              'phone': phone,
+                              'type': 'LEAD',
+                              'memberships': memberships,
+                              'lead_source': lead_source,
+                              'order_for_payoo': order_for_payoo,
+                              'payoo_checksum': payoo_checksum,
+                              'discount_code': discount_code,
+                              'is_mobile': is_mobile,
+                              'price': int(amount_order)
+                          })
+
+
+@log_cookie_all_view_function
+class NewPaymentCOD(NewPayment):
+    get_template = 'vn/pay_now_payment_GET.html'
+    post_template = 'vn/pay_now_no_online_payment_POST.html'
+
+    def get_amount(self, membership):
+        amount_order = '1965000'
+        order_description = 'Khóa học nói tiếng Anh ELSA Speak Không giới hạn'
+        if membership == 'one_year_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 năm'
+            amount_order = '537000'
+        if membership == 'six_months_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
+            amount_order = '489000'
+        if membership == 'three_months_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 3 tháng'
+            amount_order = '289000'
+        if membership == 'one_month_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 tháng'
+            amount_order = '99000'
+        return order_description, amount_order
+
+
+@log_cookie_all_view_function
+class PaymentInstapage(View):
+    @classmethod
+    def get_oauth_token(self):
+        CLIENT_ID = "1000.UPDDOD1KMBF0616706JNNYMXMTDGAX"
+        CLIENT_SECRET = "8c942460d344ba841ce49c33bcd4fdeeb8f9b45037"
+        REFRESH_TOKEN = "1000.93033e47b0c262fd067fd8fffc20a7af.35b88068027ab1e96e1e4f8b923191c0"
+        URL = "https://accounts.zoho.com/oauth/v2/token?refresh_token=" + REFRESH_TOKEN + \
+              "&client_id=" + CLIENT_ID + "&client_secret=" + CLIENT_SECRET + "&grant_type=refresh_token"
+        try:
+            response = requests.post(URL)
+            ACCESS_TOKEN = json.loads(response.text)["access_token"]
+            return ACCESS_TOKEN
+        except Exception as e:
+            logger.error(e)
+            return ""
+
+    def get(self, request):
+        try:
+            OAUTH_TOKEN = get_token()
+        except Exception as e:
+            logger.error(e)
+            request.session["access_token"] = self.get_oauth_token()
+            OAUTH_TOKEN = request.session["access_token"]
+
+        record_id = request.GET.get('record_id')
+        street = request.GET.get('Street')
+        date = request.GET.get('date')
+        payment_method = request.GET.get('payment_method')
+
+        # update database
+        if (record_id != None):
+            try:
+                lead = Leads.objects.get(CRMID=record_id)
+                lead.address = street
+                lead.save()
+            except Exception as e:
+                logger.error(e)
+
+        # REFRESH_TOKEN = "1000.93033e47b0c262fd067fd8fffc20a7af.35b88068027ab1e96e1e4f8b923191c0"
+        # try:
+        # 	OAUTH_TOKEN = request.session["access_token"]
+        # except:
+        # 	OAUTH_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
+        headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
+
+        try:
+            url = "https://www.zohoapis.com/crm/v2/Leads/" + record_id
+            data = {
+                "data": [{
+                    "Street": street,
+                    "Description": date,
+                    "GCLID": "CMPjuu-Xx78CFRSTjgodPHsA3Q",
+                }],
+                "wf_trigger": "true"
+            }
+            response = requests.put(url, json=data, headers=headers)
+            return render(request, 'vn/pay_now_payment_GET.html',
+                          {"submitted_msg": "Done", "payment_method": payment_method})
+        except Exception as e:
+            logger.error(e)
+            return redirect('vn')
+
+    @classmethod
+    def genarate_payoo_order(self, amount_order, order_description, membership, name, phone, email, order_no,
+                             lead_source):
+
+        order_description = urllib.parse.quote(order_description)
+        shop_back_url = urllib.parse.quote('http://elsaspeak.com/new-payment/thank-you/payoo')
+        notify_url = urllib.parse.quote('https://elsaspeak.com/notify_payoo')
+        today = timezone.now()
+        next_day = today + datetime.timedelta(days=2)
+        order_ship_date = today.strftime('%d/%m/%Y')
+        validity_time = next_day.strftime('%Y%m%d%H%M%S')
+        session = '%s__%s__%s__%s_LEAD' % (membership, phone, email, lead_source)
+
+        session = base64.b64encode(session.encode('utf-8'))
+
+        customer_info = '<customer>' \
+                        '<name>' + name + '</name>' \
+                                          '<phone>' + phone + '</phone>' \
+                                                              '<address></address>' \
+                                                              '<email>' + email + '</email>' \
+                                                                                  '</customer>'
+
+        xml_order = '<shops>' \
+                    '<shop>' \
+                    '<username>' + settings.PAYOO_USERNAME + '</username>' \
+                                                             '<shop_id>' + settings.PAYOO_SHOP_ID + '</shop_id>' \
+                                                                                                    '<session>' + session.decode(
+            "utf-8") + '</session>' \
+                       '<shop_title>' + settings.SHOP_TITLE + '</shop_title>' \
+                                                              '<shop_domain>https://elsaspeak.com</shop_domain>' \
+                                                              '<shop_back_url>' + shop_back_url + '</shop_back_url>' \
+                                                                                                  '<order_no>' + str(
+            order_no) + '</order_no>' \
+                        '<order_cash_amount>' + amount_order + '</order_cash_amount>' \
+                                                               '<order_ship_date>' + order_ship_date + '</order_ship_date>' \
+                                                                                                       '<order_ship_days>0</order_ship_days>' \
+                                                                                                       '<order_description>' + order_description + '</order_description>' \
+                                                                                                                                                   '<notify_url>' + notify_url + '</notify_url>' \
+                                                                                                                                                                                 '<validity_time>' + validity_time + '</validity_time>' \
+                    + customer_info + \
+                    '</shop>' \
+                    '</shops>'
+        return xml_order
+
+    def isMobile(self, request):
+        MOBILE_AGENT_RE = re.compile(r".*(iphone|mobile|androidtouch)", re.IGNORECASE)
+
+        if MOBILE_AGENT_RE.match(request.META['HTTP_USER_AGENT']):
+            return True
+        else:
+            return False
+
+    def post(self, request):
+        try:
+            OAUTH_TOKEN = get_token()
+        except Exception as e:
+            logger.error(e)
+            request.session["access_token"] = self.get_oauth_token()
+            OAUTH_TOKEN = request.session["access_token"]
+        try:
+            tracking_instapage = request.GET.get('id')
+            email = request.POST.get('email')
+            membership = request.POST.get('membership')
+            name = request.POST.get('name')
+            phone = request.POST.get('phone')
+            memberships = request.POST.get('memberships')
+            lead_source = request.POST.get('lead_source')
+            facebook_adset = request.POST.get('facebook_adset')
+            discount_code = request.POST.get('discount_code')
+            if facebook_adset[:3] == 'FA2':
+                account = "VN Account"
+            else:
+                account = "US Account"
+            utm_source = request.POST.get('source')
+            utm_campaign = request.POST.get('campaign')
+        except Exception as e:
+            tracking_instapage = 15002536
+            logger.error(e)
+
+        # save lead to database
+        try:
+            lead = Leads(email=email, name=name, phone=phone, membership=membership, lead_source=lead_source,
+                         utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign)
+            lead.save()
+            logger.info("Sync lead from payment via Instapage to database")
+        except Exception as e:
+            logger.error("Error when lead to database")
+            logger.error(e)
+
+        paypal_ID = '2PJCQ3AV6RLFA'
+        url = "https://www.zohoapis.com/crm/v2/Leads"
+
+        # OAUTH_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
+        headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
+        data = {
+            "data": [
+                {
+                    "Last_Name": name,
+                    "Phone": phone,
+                    "Email": email,
+                    "Lead_Source": lead_source,
+                    "Package": membership,
+                    "FB_AD_SET": facebook_adset,
+                    "UTM_Source": utm_source,
+                    "UTM_Campaign": utm_campaign,
+                    "Account": account,
+                }
+            ]
+        }
+        amount_order = '1965000'
+        order_description = 'Khóa học nói tiếng Anh ELSA Speak Không giới hạn'
+        if membership == 'one_year_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 năm'
+            amount_order = '865000'
+        if membership == 'six_months_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
+            amount_order = '489000'
+        if membership == 'three_months_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 3 tháng'
+            amount_order = '289000'
+        if membership == 'one_month_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 tháng'
+            amount_order = '99000'
+        is_mobile = False
+
+        if self.isMobile(request):
+            is_mobile = True
+        try:
+            # sync lead to CRM
+            response = requests.post(url, json=data, headers=headers)
+            logger.info("Sync lead from payment via Instapage to ZohoCRM")
+            json_data = json.loads(response.text)["data"][0]
+            id = json_data['details']['id']
+            # update CRM ID
+            lead.CRMID = id
+            lead.save()
+            logger.info("Update CRM ID from payment via Instapage to database")
+            order_for_payoo = self.genarate_payoo_order(
+                amount_order, order_description, membership, name, phone, email, id, discount_code)
+
+            payoo_key = settings.PAYOO_KEY.encode()
+
+            payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
+
+            return render(request, 'vn/pay_now_instapage_payment_POST.html',
+                          {
+                              'paypal_ID': paypal_ID,
+                              'membership': membership,
+                              'name': name,
+                              'email': email,
+                              'phone': phone,
+                              'record_id': id,
+                              'tracking_instapage': tracking_instapage,
+                              'memberships': memberships,
+                              'lead_source': lead_source,
+                              'discount_code': discount_code,
+                              'payoo_checksum': payoo_checksum,
+                              'order_for_payoo': order_for_payoo,
+                              'is_mobile': is_mobile
+                          })
+        except Exception as e:
+            logger.error("Error when sync lead from payment via Instapage to ZohoCRM")
+            logger.error(e)
+
+            order_for_payoo = self.genarate_payoo_order(amount_order, order_description, membership, name, phone, email,
+                                                        uuid.uuid4(), lead_source)
+
+            payoo_key = settings.PAYOO_KEY.encode()
+
+            payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
+            return render(request, 'vn/pay_now_instapage_payment_POST.html',
+                          {
+                              'paypal_ID': paypal_ID,
+                              'membership': membership,
+                              'name': name,
+                              'email': email,
+                              'tracking_instapage': tracking_instapage,
+                              'phone': phone,
+                              'memberships': memberships,
+                              'lead_source': lead_source,
+                              'order_for_payoo': order_for_payoo,
+                              'payoo_checksum': payoo_checksum,
+                              'discount_code': discount_code,
+                              'is_mobile': is_mobile
+                          })
+
+
+@log_cookie_all_view_function
+class Payment(View):
+    @classmethod
+    def get_oauth_token(self):
+        CLIENT_ID = "1000.UPDDOD1KMBF0616706JNNYMXMTDGAX"
+        CLIENT_SECRET = "8c942460d344ba841ce49c33bcd4fdeeb8f9b45037"
+        REFRESH_TOKEN = "1000.93033e47b0c262fd067fd8fffc20a7af.35b88068027ab1e96e1e4f8b923191c0"
+        URL = "https://accounts.zoho.com/oauth/v2/token?refresh_token=" + REFRESH_TOKEN + \
+              "&client_id=" + CLIENT_ID + "&client_secret=" + CLIENT_SECRET + "&grant_type=refresh_token"
+        try:
+            response = requests.post(URL)
+            ACCESS_TOKEN = json.loads(response.text)["access_token"]
+            return ACCESS_TOKEN
+        except Exception as e:
+            logger.error(e)
+            return ""
+
+    def get(self, request):
+        try:
+            OAUTH_TOKEN = get_token()
+        except Exception as e:
+            logger.error(e)
+            request.session["access_token"] = self.get_oauth_token()
+            OAUTH_TOKEN = request.session["access_token"]
+
+        record_id = request.GET.get('record_id')
+        street = request.GET.get('Street')
+        date = request.GET.get('date')
+        payment_method = request.GET.get('payment_method', '')
+        city = request.GET.get('city', '')
+        district = request.GET.get('district', '')
+        ward = request.GET.get('ward', '')
+        note = request.GET.get('note', '')
+
+        # update database
+        if (record_id != None):
+            try:
+                lead = Leads.objects.get(CRMID=record_id)
+                lead.address = street
+                lead.save()
+            except Exception as e:
+                logger.error(e)
+
+        headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
+        if payment_method == 'CODPayment':
+            payment_method = 'COD'
+        try:
+            url = "https://www.zohoapis.com/crm/v2/Leads/" + record_id
+            data = {
+                "data": [{
+                    "Street": street,
+                    "Payment_method": payment_method,
+                    "Description": date,
+                    "GCLID": "CMPjuu-Xx78CFRSTjgodPHsA3Q",
+                    "City": city,
+                    "District": district,
+                    "Ward": ward,
+                }],
+                "wf_trigger": "true"
+            }
+
+            response = requests.put(url, json=data, headers=headers)
+            return render(request, 'vn/thank_pay_now_payment_GET.html',
+                          {"submitted_msg": "Done", "payment_method": payment_method})
+        except Exception as e:
+            logger.error(e)
+            return redirect('vn')
+
+    def post(self, request):
+
+        try:
+            OAUTH_TOKEN = get_token()
+        except Exception as e:
+            logger.error(e)
+            request.session["access_token"] = self.get_oauth_token()
+            OAUTH_TOKEN = request.session["access_token"]
+        try:
+            email = request.POST.get('email')
+            membership = request.POST.get('membership')
+            name = request.POST.get('name')
+            city = request.POST.get('city', '')
+            district = request.POST.get('district', '')
+            ward = request.POST.get('ward', '')
+            phone = request.POST.get('phone')
+            memberships = request.POST.get('memberships')
+            lead_source = request.POST.get('lead_source')
+            facebook_adset = request.POST.get('facebook_adset')
+            if facebook_adset[:3] == 'FA2':
+                account = "VN Account"
+            else:
+                account = "US Account"
+            utm_source = request.POST.get('source')
+            utm_campaign = request.POST.get('campaign')
+        except Exception as e:
+            logger.error(e)
+            city = ''
+            district = ''
+            ward = ''
+
+        check = Leads.objects.filter(phone=phone).last()
+        if check:
+            now = timezone.now()
+            time_check = now.replace(tzinfo=None) - check.created
+            if time_check.total_seconds() / 60 < 840:
+                return HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'))
+
+        # save lead to database
+        try:
+            lead = Leads(email=email, name=name, phone=phone, membership=membership, lead_source=lead_source,
+                         utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign)
+            lead.save()
+        except Exception as e:
+            logger.error(e)
+
+        paypal_ID = '2PJCQ3AV6RLFA'
+        url = "https://www.zohoapis.com/crm/v2/Leads"
+
+        # OAUTH_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
+        headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
+        data = {
+            "data": [
+                {
+                    "Last_Name": name,
+                    "Phone": phone,
+                    "Email": email,
+                    "Lead_Source": lead_source,
+                    "Package": membership,
+                    "FB_AD_SET": facebook_adset,
+                    "UTM_Source": utm_source,
+                    "UTM_Campaign": utm_campaign,
+                    "Account": account,
+                    "City": city,
+                    "District": district,
+                    "Ward": ward,
+                }
+            ]
+        }
+        try:
+            response = requests.post(url, json=data, headers=headers)
+
+            json_data = json.loads(response.text)["data"][0]
+            id = json_data['details']['id']
+            # update CRM ID
+            lead.CRMID = id
+            lead.save()
+            return render(request, 'vn/thank_pay_now_payment_POST.html',
+                          {
+                              'paypal_ID': paypal_ID,
+                              'membership': membership,
+                              'name': name,
+                              'email': email,
+                              'phone': phone,
+                              'record_id': id,
+                              'memberships': memberships,
+                              'lead_source': lead_source,
+                              'discount_code': lead_source
+                          })
+        except Exception as e:
+            logger.error(e)
+            return render(request, 'vn/thank_pay_now_payment_POST.html',
+                          {
+                              'paypal_ID': paypal_ID,
+                              'membership': membership,
+                              'name': name,
+                              'email': email,
+                              'phone': phone,
+                              'memberships': memberships,
+                              'lead_source': lead_source,
+                              'discount_code': lead_source
+                          })
+
+
+@log_cookie_all_view_function
+class PaymentNew(View):
+    @classmethod
+    def get_oauth_token(self):
+        CLIENT_ID = "1000.UPDDOD1KMBF0616706JNNYMXMTDGAX"
+        CLIENT_SECRET = "8c942460d344ba841ce49c33bcd4fdeeb8f9b45037"
+        REFRESH_TOKEN = "1000.93033e47b0c262fd067fd8fffc20a7af.35b88068027ab1e96e1e4f8b923191c0"
+        URL = "https://accounts.zoho.com/oauth/v2/token?refresh_token=" + REFRESH_TOKEN + \
+              "&client_id=" + CLIENT_ID + "&client_secret=" + CLIENT_SECRET + "&grant_type=refresh_token"
+        try:
+            response = requests.post(URL)
+            ACCESS_TOKEN = json.loads(response.text)["access_token"]
+            return ACCESS_TOKEN
+        except Exception as e:
+            logger.error(e)
+            return ""
+
+    def get(self, request):
+        try:
+            OAUTH_TOKEN = get_token()
+        except Exception as e:
+            logger.error(e)
+            request.session["access_token"] = self.get_oauth_token()
+            OAUTH_TOKEN = request.session["access_token"]
+
+        record_id = request.GET.get('record_id')
+        street = request.GET.get('Street')
+        date = request.GET.get('date')
+        payment_method = request.GET.get('payment_method')
+
+        # update database
+        if (record_id != None):
+            try:
+                lead = Leads.objects.get(CRMID=record_id)
+                lead.address = street
+                lead.save()
+            except Exception as e:
+                logger.error(e)
+
+        # REFRESH_TOKEN = "1000.93033e47b0c262fd067fd8fffc20a7af.35b88068027ab1e96e1e4f8b923191c0"
+        # try:
+        # 	OAUTH_TOKEN = request.session["access_token"]
+        # except:
+        # 	OAUTH_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
+        headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
+
+        try:
+            url = "https://www.zohoapis.com/crm/v2/Leads/" + record_id
+            data = {
+                "data": [{
+                    "Street": street,
+                    "Description": date,
+                    "GCLID": "CMPjuu-Xx78CFRSTjgodPHsA3Q",
+                }],
+                "wf_trigger": "true"
+            }
+            response = requests.put(url, json=data, headers=headers)
+            return render(request, 'vn/pay_now_new_payment_GET.html',
+                          {"submitted_msg": "Done", "payment_method": payment_method})
+        except Exception as e:
+            logger.error(e)
+            return redirect('vn')
+
+    def post(self, request):
+        try:
+            OAUTH_TOKEN = get_token()
+        except Exception as e:
+            logger.error(e)
+            request.session["access_token"] = self.get_oauth_token()
+            OAUTH_TOKEN = request.session["access_token"]
+        try:
+            tracking_instapage = request.GET.get('id')
+            email = request.POST.get('email')
+            membership = request.POST.get('membership')
+            name = request.POST.get('name')
+            phone = request.POST.get('phone')
+            memberships = request.POST.get('memberships')
+            lead_source = request.POST.get('lead_source')
+            facebook_adset = request.POST.get('facebook_adset')
+            if facebook_adset[:3] == 'FA2':
+                account = "VN Account"
+            else:
+                account = "US Account"
+            utm_source = request.POST.get('source')
+            utm_campaign = request.POST.get('campaign')
+        except Exception as e:
+            tracking_instapage = 15002536
+            logger.error(e)
+
+        # save lead to database
+        try:
+            lead = Leads(email=email, name=name, phone=phone, membership=membership, lead_source=lead_source,
+                         utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign)
+            lead.save()
+        except Exception as e:
+            logger.error(e)
+
+        paypal_ID = '2PJCQ3AV6RLFA'
+        url = "https://www.zohoapis.com/crm/v2/Leads"
+
+        # OAUTH_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
+        headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
+        data = {
+            "data": [
+                {
+                    "Last_Name": name,
+                    "Phone": phone,
+                    "Email": email,
+                    "Lead_Source": lead_source,
+                    "Package": membership,
+                    "FB_AD_SET": facebook_adset,
+                    "UTM_Source": utm_source,
+                    "UTM_Campaign": utm_campaign,
+                    "Account": account,
+                }
+            ]
+        }
+
+        try:
+            response = requests.post(url, json=data, headers=headers)
+
+            json_data = json.loads(response.text)["data"][0]
+            id = json_data['details']['id']
+            # update CRM ID
+            lead.CRMID = id
+            lead.save()
+            return render(request, 'vn/pay_now_new_payment_POST.html',
+                          {
+                              'tracking_instapage': tracking_instapage,
+                              'paypal_ID': paypal_ID,
+                              'membership': membership,
+                              'name': name,
+                              'email': email,
+                              'phone': phone,
+                              'record_id': id,
+                              'memberships': memberships,
+                              'lead_source': lead_source,
+                              'discount_code': lead_source
+                          })
+        except Exception as e:
+            logger.error(e)
+            return render(request, 'vn/pay_now_new_payment_POST.html',
+                          {
+                              'tracking_instapage': tracking_instapage,
+                              'paypal_ID': paypal_ID,
+                              'membership': membership,
+                              'name': name,
+                              'email': email,
+                              'phone': phone,
+                              'memberships': memberships,
+                              'lead_source': lead_source,
+                              'discount_code': lead_source
+                          })
+
+
+@log_cookie_all_view_function
+class NewPaymentEvent(View):
+    @classmethod
+    def get_oauth_token(self):
+        CLIENT_ID = "1000.UPDDOD1KMBF0616706JNNYMXMTDGAX"
+        CLIENT_SECRET = "8c942460d344ba841ce49c33bcd4fdeeb8f9b45037"
+        REFRESH_TOKEN = "1000.93033e47b0c262fd067fd8fffc20a7af.35b88068027ab1e96e1e4f8b923191c0"
+        URL = "https://accounts.zoho.com/oauth/v2/token?refresh_token=" + REFRESH_TOKEN + \
+              "&client_id=" + CLIENT_ID + "&client_secret=" + CLIENT_SECRET + "&grant_type=refresh_token"
+        try:
+            response = requests.post(URL)
+            ACCESS_TOKEN = json.loads(response.text)["access_token"]
+            return ACCESS_TOKEN
+        except Exception as e:
+            logger.error(e)
+            return ""
+
+    def get(self, request):
+        try:
+            OAUTH_TOKEN = get_token()
+        except Exception as e:
+            logger.error(e)
+            request.session["access_token"] = self.get_oauth_token()
+            OAUTH_TOKEN = request.session["access_token"]
+
+        record_id = request.GET.get('record_id')
+        street = request.GET.get('Street')
+        date = request.GET.get('date')
+        payment_method = request.GET.get('payment_method')
+
+        # update database
+        if (record_id != None):
+            try:
+                lead = Leads.objects.get(CRMID=record_id)
+                lead.address = street
+                lead.save()
+            except Exception as e:
+                logger.error(e)
+
+        # REFRESH_TOKEN = "1000.93033e47b0c262fd067fd8fffc20a7af.35b88068027ab1e96e1e4f8b923191c0"
+        # try:
+        # 	OAUTH_TOKEN = request.session["access_token"]
+        # except:
+        # 	OAUTH_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
+        headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
+
+        try:
+            url = "https://www.zohoapis.com/crm/v2/Leads/" + record_id
+            data = {
+                "data": [{
+                    "Street": street,
+                    "Description": date,
+                    "GCLID": "CMPjuu-Xx78CFRSTjgodPHsA3Q",
+                }],
+                "wf_trigger": "true"
+            }
+            response = requests.put(url, json=data, headers=headers)
+            return render(request, 'vn/pay_now_payment_GET.html',
+                          {"submitted_msg": "Done", "payment_method": payment_method})
+        except Exception as e:
+            logger.error(e)
+            return redirect('vn')
+
+    @classmethod
+    def genarate_payoo_order(self, amount_order, order_description, membership, name, phone, email, order_no,
+                             lead_source):
+
+        order_description = urllib.parse.quote(order_description)
+        shop_back_url = urllib.parse.quote('http://elsaspeak.com/new-payment/thank-you/payoo')
+        notify_url = urllib.parse.quote('https://elsaspeak.com/notify_payoo')
+        today = timezone.now()
+        next_day = today + datetime.timedelta(days=2)
+        order_ship_date = today.strftime('%d/%m/%Y')
+        validity_time = next_day.strftime('%Y%m%d%H%M%S')
+        session = '%s__%s__%s__%s__LEAD' % (membership, phone, email, lead_source)
+
+        session = base64.b64encode(session.encode('utf-8'))
+
+        customer_info = '<customer>' \
+                        '<name>' + name + '</name>' \
+                                          '<phone>' + phone + '</phone>' \
+                                                              '<address></address>' \
+                                                              '<email>' + email + '</email>' \
+                                                                                  '</customer>'
+
+        xml_order = '<shops>' \
+                    '<shop>' \
+                    '<username>' + settings.PAYOO_USERNAME + '</username>' \
+                                                             '<shop_id>' + settings.PAYOO_SHOP_ID + '</shop_id>' \
+                                                                                                    '<session>' + session.decode(
+            "utf-8") + '</session>' \
+                       '<shop_title>' + settings.SHOP_TITLE + '</shop_title>' \
+                                                              '<shop_domain>https://elsaspeak.com</shop_domain>' \
+                                                              '<shop_back_url>' + shop_back_url + '</shop_back_url>' \
+                                                                                                  '<order_no>' + str(
+            order_no) + '</order_no>' \
+                        '<order_cash_amount>' + amount_order + '</order_cash_amount>' \
+                                                               '<order_ship_date>' + order_ship_date + '</order_ship_date>' \
+                                                                                                       '<order_ship_days>0</order_ship_days>' \
+                                                                                                       '<order_description>' + order_description + '</order_description>' \
+                                                                                                                                                   '<notify_url>' + notify_url + '</notify_url>' \
+                                                                                                                                                                                 '<validity_time>' + validity_time + '</validity_time>' \
+                    + customer_info + \
+                    '</shop>' \
+                    '</shops>'
+        return xml_order
+
+    def isMobile(self, request):
+        MOBILE_AGENT_RE = re.compile(r".*(iphone|mobile|androidtouch)", re.IGNORECASE)
+
+        if MOBILE_AGENT_RE.match(request.META['HTTP_USER_AGENT']):
+            return True
+        else:
+            return False
+
+    def post(self, request):
+        try:
+            OAUTH_TOKEN = get_token()
+        except Exception as e:
+            logger.error(e)
+            request.session["access_token"] = self.get_oauth_token()
+            OAUTH_TOKEN = request.session["access_token"]
+        try:
+            email = request.POST.get('email')
+            membership = request.POST.get('membership')
+            name = request.POST.get('name')
+            phone = request.POST.get('phone')
+            memberships = request.POST.get('memberships')
+            lead_source = request.POST.get('lead_source')
+            facebook_adset = request.POST.get('facebook_adset')
+            discount_code = request.POST.get('discount_code')
+            if facebook_adset[:3] == 'FA2':
+                account = "VN Account"
+            else:
+                account = "US Account"
+            utm_source = request.POST.get('source')
+            utm_campaign = request.POST.get('campaign')
+        except Exception as e:
+            logger.error(e)
+
+        # save lead to database
+        try:
+            lead = Leads(email=email, name=name, phone=phone, membership=membership, lead_source=lead_source,
+                         utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign)
+            lead.save()
+        except Exception as e:
+            logger.error(e)
+
+        paypal_ID = '2PJCQ3AV6RLFA'
+        url = "https://www.zohoapis.com/crm/v2/Leads"
+
+        headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
+        data = {
+            "data": [
+                {
+                    "Last_Name": name,
+                    "Phone": phone,
+                    "Email": email,
+                    "Lead_Source": lead_source,
+                    "Package": membership,
+                    "FB_AD_SET": facebook_adset,
+                    "UTM_Source": utm_source,
+                    "UTM_Campaign": utm_campaign,
+                    "Account": account,
+                }
+            ]
+        }
+        amount_order = '1795000'
+        order_description = 'Khóa học nói tiếng Anh ELSA Speak Không giới hạn'
+        if membership == 'one_year_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 năm'
+            amount_order = '659000'
+        if membership == 'six_months_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
+            amount_order = '489000'
+        if membership == 'three_months_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 3 tháng'
+            amount_order = '289000'
+        if membership == 'one_month_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 tháng'
+            amount_order = '99000'
+        is_mobile = False
+
+        if self.isMobile(request):
+            is_mobile = True
+        try:
+            response = requests.post(url, json=data, headers=headers)
+
+            json_data = json.loads(response.text)["data"][0]
+            id = json_data['details']['id']
+            # update CRM ID
+            lead.CRMID = id
+            lead.save()
+            order_for_payoo = self.genarate_payoo_order(
+                amount_order, order_description, membership, name, phone, email, id, discount_code)
+
+            payoo_key = settings.PAYOO_KEY.encode()
+
+            payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
+            return render(request, 'vn/pay_now_event_payment_POST.html',
+                          {
+                              'paypal_ID': paypal_ID,
+                              'membership': membership,
+                              'name': name,
+                              'email': email,
+                              'phone': phone,
+                              'record_id': id,
+                              'memberships': memberships,
+                              'lead_source': lead_source,
+                              'discount_code': discount_code,
+                              'payoo_checksum': payoo_checksum,
+                              'order_for_payoo': order_for_payoo,
+                              'is_mobile': is_mobile
+                          })
+        except Exception as e:
+            logger.error(e)
+
+            order_for_payoo = self.genarate_payoo_order(amount_order, order_description, membership, name, phone, email,
+                                                        uuid.uuid4(), lead_source)
+
+            payoo_key = settings.PAYOO_KEY.encode()
+
+            payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
+            return render(request, 'vn/pay_now_event_payment_POST.html',
+                          {
+                              'paypal_ID': paypal_ID,
+                              'membership': membership,
+                              'name': name,
+                              'email': email,
+                              'phone': phone,
+                              'memberships': memberships,
+                              'lead_source': lead_source,
+                              'order_for_payoo': order_for_payoo,
+                              'payoo_checksum': payoo_checksum,
+                              'discount_code': discount_code,
+                              'is_mobile': is_mobile
+                          })
+
+
+@log_cookie_all_view_function
+class PaymentNonCOD(View):
+    @classmethod
+    def get_oauth_token(self):
+        CLIENT_ID = "1000.UPDDOD1KMBF0616706JNNYMXMTDGAX"
+        CLIENT_SECRET = "8c942460d344ba841ce49c33bcd4fdeeb8f9b45037"
+        REFRESH_TOKEN = "1000.93033e47b0c262fd067fd8fffc20a7af.35b88068027ab1e96e1e4f8b923191c0"
+        URL = "https://accounts.zoho.com/oauth/v2/token?refresh_token=" + REFRESH_TOKEN + \
+              "&client_id=" + CLIENT_ID + "&client_secret=" + CLIENT_SECRET + "&grant_type=refresh_token"
+        try:
+            response = requests.post(URL)
+            ACCESS_TOKEN = json.loads(response.text)["access_token"]
+            return ACCESS_TOKEN
+        except Exception as e:
+            logger.error(e)
+            return ""
+
+    def get(self, request):
+        try:
+            OAUTH_TOKEN = get_token()
+        except Exception as e:
+            logger.error(e)
+            request.session["access_token"] = self.get_oauth_token()
+            OAUTH_TOKEN = request.session["access_token"]
+
+        record_id = request.GET.get('record_id')
+        street = request.GET.get('Street')
+        date = request.GET.get('date')
+        payment_method = request.GET.get('payment_method')
+
+        # update database
+        if (record_id != None):
+            logger.info("record id: ", record_id)
+            try:
+                lead = Leads.objects.get(CRMID=record_id)
+                lead.address = street
+                lead.save()
+                logger.info('Payment NonCod Lead saved successfully: %s' % lead)
+            except Exception as e:
+                logger.error(e)
+
+        # REFRESH_TOKEN = "1000.93033e47b0c262fd067fd8fffc20a7af.35b88068027ab1e96e1e4f8b923191c0"
+        # try:
+        # 	OAUTH_TOKEN = request.session["access_token"]
+        # except:
+        # 	OAUTH_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
+        headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
+
+        try:
+            url = "https://www.zohoapis.com/crm/v2/Leads/" + record_id
+            data = {
+                "data": [{
+                    "Street": street,
+                    "Description": date,
+                    "GCLID": "CMPjuu-Xx78CFRSTjgodPHsA3Q",
+                }],
+                "wf_trigger": "true"
+            }
+            response = requests.put(url, json=data, headers=headers)
+            return render(request, 'vn/pay_now_payment_GET.html',
+                          {"submitted_msg": "Done", "payment_method": payment_method})
+        except Exception as e:
+            logger.error(e)
+            return redirect('vn')
+
+    @classmethod
+    def genarate_payoo_order(self, amount_order, order_description, membership, name, phone, email, order_no,
+                             lead_source):
+
+        order_description = urllib.parse.quote(order_description)
+        shop_back_url = urllib.parse.quote('http://elsaspeak.com/new-payment/thank-you/payoo')
+        notify_url = urllib.parse.quote('https://elsaspeak.com/notify_payoo')
+        today = timezone.now()
+        next_day = today + datetime.timedelta(days=2)
+        order_ship_date = today.strftime('%d/%m/%Y')
+        validity_time = next_day.strftime('%Y%m%d%H%M%S')
+        session = '%s__%s__%s__%s__LEAD' % (membership, phone, email, lead_source)
+
+        session = base64.b64encode(session.encode('utf-8'))
+
+        customer_info = '<customer>' \
+                        '<name>' + name + '</name>' \
+                                          '<phone>' + phone + '</phone>' \
+                                                              '<address></address>' \
+                                                              '<email>' + email + '</email>' \
+                                                                                  '</customer>'
+
+        xml_order = '<shops>' \
+                    '<shop>' \
+                    '<username>' + settings.PAYOO_USERNAME + '</username>' \
+                                                             '<shop_id>' + settings.PAYOO_SHOP_ID + '</shop_id>' \
+                                                                                                    '<session>' + session.decode(
+            "utf-8") + '</session>' \
+                       '<shop_title>' + settings.SHOP_TITLE + '</shop_title>' \
+                                                              '<shop_domain>https://elsaspeak.com</shop_domain>' \
+                                                              '<shop_back_url>' + shop_back_url + '</shop_back_url>' \
+                                                                                                  '<order_no>' + str(
+            order_no) + '</order_no>' \
+                        '<order_cash_amount>' + amount_order + '</order_cash_amount>' \
+                                                               '<order_ship_date>' + order_ship_date + '</order_ship_date>' \
+                                                                                                       '<order_ship_days>0</order_ship_days>' \
+                                                                                                       '<order_description>' + order_description + '</order_description>' \
+                                                                                                                                                   '<notify_url>' + notify_url + '</notify_url>' \
+                                                                                                                                                                                 '<validity_time>' + validity_time + '</validity_time>' \
+                    + customer_info + \
+                    '</shop>' \
+                    '</shops>'
+        return xml_order
+
+    def isMobile(self, request):
+        MOBILE_AGENT_RE = re.compile(r".*(iphone|mobile|androidtouch)", re.IGNORECASE)
+
+        if MOBILE_AGENT_RE.match(request.META['HTTP_USER_AGENT']):
+            return True
+        else:
+            return False
+
+    def post(self, request):
+        try:
+            OAUTH_TOKEN = get_token()
+        except Exception as e:
+            logger.error(e)
+            request.session["access_token"] = self.get_oauth_token()
+            OAUTH_TOKEN = request.session["access_token"]
+        try:
+            email = request.POST.get('email')
+            membership = request.POST.get('membership')
+            name = request.POST.get('name')
+            phone = request.POST.get('phone')
+            memberships = request.POST.get('memberships')
+            lead_source = request.POST.get('lead_source')
+            facebook_adset = request.POST.get('facebook_adset')
+            discount_code = request.POST.get('discount_code')
+            if facebook_adset[:3] == 'FA2':
+                account = "VN Account"
+            else:
+                account = "US Account"
+            utm_source = request.POST.get('source')
+            utm_campaign = request.POST.get('campaign')
+        except Exception as e:
+            logger.error(e)
+
+        # check = Leads.objects.filter(phone=phone).last()
+        # if check:
+        # 	now = timezone.now()
+        # 	time_check = now - check.created
+        # 	if time_check.total_seconds() / 60 < 840:
+        # 		return HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'))
+
+        # save lead to database
+        try:
+            lead = Leads(email=email, name=name, phone=phone, membership=membership, lead_source=lead_source,
+                         utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign)
+            lead.save()
+        except Exception as e:
+            logger.error(e)
+
+        paypal_ID = '2PJCQ3AV6RLFA'
+        url = "https://www.zohoapis.com/crm/v2/Leads"
+
+        # OAUTH_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
+        headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
+        data = {
+            "data": [
+                {
+                    "Last_Name": name,
+                    "Phone": phone,
+                    "Email": email,
+                    "Lead_Source": lead_source,
+                    "Package": membership,
+                    "FB_AD_SET": facebook_adset,
+                    "UTM_Source": utm_source,
+                    "UTM_Campaign": utm_campaign,
+                    "Account": account,
+                }
+            ]
+        }
+        amount_order = '1965000'
+        order_description = 'Khóa học nói tiếng Anh ELSA Speak Không giới hạn'
+        if membership == 'one_year_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 năm'
+            amount_order = '865000'
+        if membership == 'six_months_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
+            amount_order = '489000'
+        if membership == 'three_months_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 3 tháng'
+            amount_order = '289000'
+        if membership == 'one_month_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 tháng'
+            amount_order = '99000'
+        is_mobile = False
+
+        if self.isMobile(request):
+            is_mobile = True
+        try:
+            response = requests.post(url, json=data, headers=headers)
+
+            json_data = json.loads(response.text)["data"][0]
+            id = json_data['details']['id']
+            # update CRM ID
+            lead.CRMID = id
+            lead.save()
+            order_for_payoo = self.genarate_payoo_order(
+                amount_order, order_description, membership, name, phone, email, id, discount_code)
+
+            payoo_key = settings.PAYOO_KEY.encode()
+
+            payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
+            return render(request, 'vn/pay_now_non_cod_payment_POST.html',
+                          {
+                              'paypal_ID': paypal_ID,
+                              'membership': membership,
+                              'name': name,
+                              'email': email,
+                              'type': 'LEAD',
+                              'phone': phone,
+                              'record_id': id,
+                              'memberships': memberships,
+                              'lead_source': lead_source,
+                              'discount_code': discount_code,
+                              'payoo_checksum': payoo_checksum,
+                              'order_for_payoo': order_for_payoo,
+                              'is_mobile': is_mobile
+                          })
+        except Exception as e:
+            logger.error(e)
+
+            order_for_payoo = self.genarate_payoo_order(amount_order, order_description, membership, name, phone, email,
+                                                        uuid.uuid4(), lead_source)
+
+            payoo_key = settings.PAYOO_KEY.encode()
+
+            payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
+            return render(request, 'vn/pay_now_non_cod_payment_POST.html',
+                          {
+                              'paypal_ID': paypal_ID,
+                              'membership': membership,
+                              'name': name,
+                              'email': email,
+                              'phone': phone,
+                              'type': 'LEAD',
+                              'memberships': memberships,
+                              'lead_source': lead_source,
+                              'order_for_payoo': order_for_payoo,
+                              'payoo_checksum': payoo_checksum,
+                              'discount_code': discount_code,
+                              'is_mobile': is_mobile
+                          })
+
+class PaymentDeal(View):
+
+	def get(self, request, deal_id):
+		if not deal_id:
+			return HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'))
+		deal_info = get_deal_from_deal_zoho(deal_id)
+		logger.info("User payment by Deal with deal_id: %s" % deal_id)
+		if deal_info:
+			logger.info("User payment by Deal, deal info: %s" % deal_info)
+			discount_code = 'TELVI'
+			try:
+				customer_info = get_info_from_contact_zoho(deal_info['Contact_Name']['id'])
+				membership = 'lifetime_membership'
+				if deal_info['Package_sold'].lower() == 'khoá học nói tiếng anh elsa 1 năm':
+					membership = 'one_year_credit'
+				if deal_info['Package_sold'].lower() == 'khoá học nói tiếng anh elsa 6 tháng':
+					membership = 'six_months_credit'
+
+				if deal_info['Package_sold'].lower() == 'khoá học nói tiếng anh elsa 3 tháng':
+					membership = 'three_months_credit'
+
+				if deal_info['Package_sold'].lower() == 'khoá học nói tiếng anh elsa 1 tháng':
+					membership = 'one_month_credit'
+
+				email = customer_info['Email']
+				name = customer_info['Full_Name']
+				phone = customer_info['Phone']
+				lead_source = ''
+
+			except Exception as e:
+				logger.exception(e)
+				return HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'))
+			if not email:
+				return HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'))
+			paypal_ID = '2PJCQ3AV6RLFA'
+
+			amount_order = '1965000'
+			order_description = 'Khóa học nói tiếng Anh ELSA Speak Không giới hạn'
+			if membership == 'one_year_credit':
+				order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 năm'
+				amount_order = '865000'
+			if membership == 'six_months_credit':
+				order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
+				amount_order = '489000'
+			if membership == 'three_months_credit':
+				order_description = 'Khóa học nói tiếng Anh ELSA Speak 3 tháng'
+				amount_order = '289000'
+			if membership == 'one_month_credit':
+				order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 tháng'
+				amount_order = '99000'
+			is_mobile = False
+
+			if self.isMobile(request):
+				is_mobile = True
+
+			try:
+				order_for_payoo = self.genarate_payoo_order(amount_order, order_description, membership, name, phone, email,
+															deal_id, discount_code)
+
+				payoo_key = settings.PAYOO_KEY.encode()
+
+				payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
+				return render(request, 'vn/pay_now_payment_deal_GET.html',
+							  {
+								  'paypal_ID': paypal_ID,
+								  'membership': membership,
+								  'name': name,
+								  'type': 'DEAL',
+								  'email': email,
+								  'phone': phone,
+								  'record_id': deal_id,
+								  'lead_source': lead_source,
+								  'discount_code': discount_code,
+								  'payoo_checksum': payoo_checksum,
+								  'order_for_payoo': order_for_payoo,
+								  'is_mobile': is_mobile
+							  })
+			except Exception as e:
+				logger.exception(e)
+
+				order_for_payoo = self.genarate_payoo_order(amount_order, order_description, membership, name, phone, email,
+															deal_id, lead_source)
+
+				payoo_key = settings.PAYOO_KEY.encode()
+
+				payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
+				return render(request, 'vn/pay_now_payment_deal_GET.html',
+							  {
+								  'paypal_ID': paypal_ID,
+								  'membership': membership,
+								  'record_id': deal_id,
+								  'name': name,
+								  'email': email,
+								  'type': 'DEAL',
+								  'phone': phone,
+								  # 'memberships': memberships,
+								  'lead_source': lead_source,
+								  'order_for_payoo': order_for_payoo,
+								  'payoo_checksum': payoo_checksum,
+								  'discount_code': discount_code,
+								  'is_mobile': is_mobile
+							  })
+
+		logger.info("Can't get deal by deal_id: %s" % deal_id)
+		return HttpResponseRedirect('/')
+
+	@classmethod
+	def genarate_payoo_order(self, amount_order, order_description, membership, name, phone, email, order_no, lead_source):
+
+		order_description = urllib.parse.quote(order_description)
+		shop_back_url = urllib.parse.quote('https://elsaspeak.com/payoo')
+		notify_url = urllib.parse.quote('https://elsaspeak.com/notify_payoo')
+		today = timezone.now()
+		next_day = today + datetime.timedelta(days=2)
+		order_ship_date = today.strftime('%d/%m/%Y')
+		validity_time = next_day.strftime('%Y%m%d%H%M%S')
+		session = '%s__%s__%s__%s__DEAL' % (membership, phone, email, lead_source)
+
+		session = base64.b64encode(session.encode('utf-8'))
+
+		customer_info = '<customer>' \
+			'<name>'+name+'</name>' \
+			'<phone>'+phone+'</phone>' \
+			'<address></address>' \
+			'<email>'+email+'</email>' \
+			'</customer>'
+
+		xml_order = '<shops>' \
+			'<shop>' \
+			'<username>'+settings.PAYOO_USERNAME+'</username>' \
+			'<shop_id>'+settings.PAYOO_SHOP_ID+'</shop_id>' \
+			'<session>'+session.decode("utf-8") + '</session>' \
+			'<shop_title>'+settings.SHOP_TITLE+'</shop_title>' \
+			'<shop_domain>https://elsaspeak.com</shop_domain>' \
+			'<shop_back_url>'+shop_back_url+'</shop_back_url>' \
+			'<order_no>'+str(order_no)+'</order_no>' \
+			'<order_cash_amount>'+amount_order+'</order_cash_amount>' \
+			'<order_ship_date>'+order_ship_date+'</order_ship_date>' \
+			'<order_ship_days>0</order_ship_days>' \
+			'<order_description>'+order_description+'</order_description>' \
+			'<notify_url>'+notify_url+'</notify_url>' \
+			'<validity_time>'+validity_time+'</validity_time>' \
+			+ customer_info +\
+			'</shop>' \
+			'</shops>'
+		return xml_order
+
+	def isMobile(self, request):
+		MOBILE_AGENT_RE = re.compile(r".*(iphone|mobile|androidtouch)", re.IGNORECASE)
+
+		if MOBILE_AGENT_RE.match(request.META['HTTP_USER_AGENT']):
+			return True
+		else:
+			return False
+
+
+class PayooForm(View):
+
+	def get(self, request):
+
+		membership = request.GET.get('membership', '')
+		email = request.GET.get('email', '')
+		record_id = request.GET.get('record_id', '')
+		name = request.GET.get('name', '')
+		phone = request.GET.get('phone', '')
+		discount_code = request.GET.get('discount_code', '')
+		type = request.GET.get('type', 'LEAD')
+
+		amount_order = '1965000'
+		order_description = 'Khóa học nói tiếng Anh ELSA Speak Không giới hạn'
+		if membership == 'one_year_credit':
+			order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 năm'
+			amount_order = '865000'
+		if membership == 'six_months_credit':
+			order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
+			amount_order = '489000'
+		if membership == 'three_months_credit':
+			order_description = 'Khóa học nói tiếng Anh ELSA Speak 3 tháng'
+			amount_order = '289000'
+		if membership == 'one_month_credit':
+			order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 tháng'
+			amount_order = '99000'
+
+		try:
+			order_for_payoo = self.genarate_payoo_order(amount_order, order_description, membership, name, phone, email,
+														record_id, discount_code)
+
+			payoo_key = settings.PAYOO_KEY.encode()
+
+			payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
+			return HttpResponse(json.dumps({'order_for_payoo': order_for_payoo, 'payoo_checksum': payoo_checksum}), content_type='application/json')
+		except Exception as e:
+			logger.exception(e)
+
+			order_for_payoo = self.genarate_payoo_order(amount_order, order_description, membership, name, phone, email,
+														deal_id, lead_source)
+
+			payoo_key = settings.PAYOO_KEY.encode()
+
+			payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
+			return HttpResponse(json.dumps({'order_for_payoo': order_for_payoo, 'payoo_checksum': payoo_checksum}),
+								content_type='application/json')
+
+	@classmethod
+	def genarate_payoo_order(self, amount_order, order_description, membership, name, phone, email, order_no, lead_source):
+
+		order_description = urllib.parse.quote(order_description)
+		shop_back_url = urllib.parse.quote('https://elsaspeak.com/payoo')
+		notify_url = urllib.parse.quote('https://elsaspeak.com/notify_payoo')
+		today = timezone.now()
+		next_day = today + datetime.timedelta(days=2)
+		order_ship_date = today.strftime('%d/%m/%Y')
+		validity_time = next_day.strftime('%Y%m%d%H%M%S')
+		session = '%s__%s__%s__%s__LEAD' % (membership, phone, email, lead_source)
+
+		session = base64.b64encode(session.encode('utf-8'))
+
+		customer_info = '<customer>' \
+			'<name>'+name+'</name>' \
+			'<phone>'+phone+'</phone>' \
+			'<address></address>' \
+			'<email>'+email+'</email>' \
+			'</customer>'
+
+		xml_order = '<shops>' \
+			'<shop>' \
+			'<username>'+settings.PAYOO_USERNAME+'</username>' \
+			'<shop_id>'+settings.PAYOO_SHOP_ID+'</shop_id>' \
+			'<session>'+session.decode("utf-8") + '</session>' \
+			'<shop_title>'+settings.SHOP_TITLE+'</shop_title>' \
+			'<shop_domain>https://elsaspeak.com</shop_domain>' \
+			'<shop_back_url>'+shop_back_url+'</shop_back_url>' \
+			'<order_no>'+str(order_no)+'</order_no>' \
+			'<order_cash_amount>'+amount_order+'</order_cash_amount>' \
+			'<order_ship_date>'+order_ship_date+'</order_ship_date>' \
+			'<order_ship_days>0</order_ship_days>' \
+			'<order_description>'+order_description+'</order_description>' \
+			'<notify_url>'+notify_url+'</notify_url>' \
+			'<validity_time>'+validity_time+'</validity_time>' \
+			+ customer_info +\
+			'</shop>' \
+			'</shops>'
+		return xml_order
+
+	def isMobile(self, request):
+		MOBILE_AGENT_RE = re.compile(r".*(iphone|mobile|androidtouch)", re.IGNORECASE)
+
+		if MOBILE_AGENT_RE.match(request.META['HTTP_USER_AGENT']):
+			return True
+		else:
+			return False
+
+
+class MomoUrl(View):
+
+	@classmethod
+	def get_momo_pay_url(self, membership, email, phone, discount_code, record_id, name, type):
+		amount = '1965000'
+		order_description = 'Khóa học nói tiếng Anh ELSA Speak Không giới hạn'
+		if membership == 'one_year_credit':
+			order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 năm'
+			amount = '865000'
+		if membership == 'six_months_credit':
+			order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
+			amount = '489000'
+		if membership == 'three_months_credit':
+			order_description = 'Khóa học nói tiếng Anh ELSA Speak 3 tháng'
+			amount = '289000'
+		if membership == 'one_month_credit':
+			order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 tháng'
+			amount = '99000'
+		if not type:
+			type = 'LEAD'
+		partnerCode = settings.MOMO_PARTNER_CODE
+		accessKey = settings.MOMO_ACCESS_KEY
+		serectkey = settings.MOMO_SECRET_KEY
+		orderInfo = order_description
+		returnUrl = "https://elsaspeak.com/new-payment/thank-you/momo"
+		notifyurl = "https://elsaspeak.com/notify_momo"
+		amount = amount
+		orderId = record_id
+		requestId = '%s__%s__%s__%s__%s' % (membership, phone, email, discount_code, type)
+		requestId = base64.b64encode(requestId.encode('utf-8'))
+		requestType = "captureMoMoWallet"
+		extraData = name
+		rawSignature = "partnerCode=" + partnerCode + "&accessKey=" + accessKey + "&requestId=" + requestId.decode(
+			"utf-8") + "&amount=" + amount + "&orderId=" + orderId + "&orderInfo=" + orderInfo + "&returnUrl=" + returnUrl + "&notifyUrl=" + notifyurl + "&extraData=" + extraData
+		h = hmac.new(serectkey.encode(), rawSignature.encode(), hashlib.sha256)
+		signature = h.hexdigest()
+		body = {
+			'partnerCode': partnerCode,
+			'accessKey': accessKey,
+			'requestId': requestId.decode("utf-8"),
+			'amount': amount,
+			'orderId': orderId,
+			'orderInfo': orderInfo,
+			'returnUrl': returnUrl,
+			'notifyUrl': notifyurl,
+			'extraData': extraData,
+			'requestType': requestType,
+			'signature': signature
+		}
+		momo_endpoint = settings.MOMO_ENDPOINT
+		response = requests.post(momo_endpoint, json=body)
+		try:
+			return json.loads(response.text)['payUrl']
+		except Exception as e:
+			logger.error('Exception call momo url {}'.format(e))
+			return 'https://elsaspeak.com'
+
+	def get(self, request):
+		membership = request.GET.get('membership', '')
+		email = request.GET.get('email', '')
+		record_id = request.GET.get('record_id', '')
+		name = request.GET.get('name', '')
+		phone = request.GET.get('phone', '')
+		discount_code = request.GET.get('discount_code', '')
+		type = request.GET.get('type', 'LEAD')
+		pay_url = self.get_momo_pay_url(membership, email, phone,
+										discount_code, record_id, name, type)
+
+		return HttpResponse(json.dumps({'pay_url': pay_url}), content_type='application/json')
+
+
+class MomoUrlEvent(View):
+
+	@classmethod
+	def get_momo_pay_url(self, membership, email, phone, discount_code, record_id, name, type):
+		amount = '1795000'
+		order_description = 'Khóa học nói tiếng Anh ELSA Speak Không giới hạn'
+		if membership == 'one_year_credit':
+			order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 năm'
+			amount = '659000'
+		if membership == 'six_months_credit':
+			order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
+			amount = '489000'
+		if membership == 'three_months_credit':
+			order_description = 'Khóa học nói tiếng Anh ELSA Speak 3 tháng'
+			amount = '289000'
+		if membership == 'one_month_credit':
+			order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 tháng'
+			amount = '99000'
+
+		if not type:
+			type = 'LEAD'
+		partnerCode = settings.MOMO_PARTNER_CODE
+		accessKey = settings.MOMO_ACCESS_KEY
+		serectkey = settings.MOMO_SECRET_KEY
+		orderInfo = order_description
+		returnUrl = "https://elsaspeak.com/new-payment/thank-you/momo"
+		notifyurl = "https://elsaspeak.com/notify_momo"
+		amount = amount
+		orderId = record_id
+		requestId = '%s__%s__%s__%s__%s' % (membership, phone, email, discount_code, type)
+		requestId = base64.b64encode(requestId.encode('utf-8'))
+		requestType = "captureMoMoWallet"
+		extraData = name
+		rawSignature = "partnerCode=" + partnerCode + "&accessKey=" + accessKey + "&requestId=" + requestId.decode(
+			"utf-8") + "&amount=" + amount + "&orderId=" + orderId + "&orderInfo=" + orderInfo + "&returnUrl=" + returnUrl + "&notifyUrl=" + notifyurl + "&extraData=" + extraData
+		h = hmac.new(serectkey.encode(), rawSignature.encode(), hashlib.sha256)
+		signature = h.hexdigest()
+		body = {
+			'partnerCode': partnerCode,
+			'accessKey': accessKey,
+			'requestId': requestId.decode("utf-8"),
+			'amount': amount,
+			'orderId': orderId,
+			'orderInfo': orderInfo,
+			'returnUrl': returnUrl,
+			'notifyUrl': notifyurl,
+			'extraData': extraData,
+			'requestType': requestType,
+			'signature': signature
+		}
+		momo_endpoint = settings.MOMO_ENDPOINT
+		response = requests.post(momo_endpoint, json=body)
+		try:
+			return json.loads(response.text)['payUrl']
+		except Exception as e:
+			return 'https://elsaspeak.com'
+
+	def get(self, request):
+		membership = request.GET.get('membership', '')
+		email = request.GET.get('email', '')
+		record_id = request.GET.get('record_id', '')
+		name = request.GET.get('name', '')
+		phone = request.GET.get('phone', '')
+		discount_code = request.GET.get('discount_code', '')
+		type = request.GET.get('type', '')
+		pay_url = self.get_momo_pay_url(membership, email, phone,
+										discount_code, record_id, name, type)
+
+		return HttpResponse(json.dumps({'pay_url': pay_url}), content_type='application/json')
+
+
+class PaymentLead(View):
+	@classmethod
+	def get_oauth_token(self):
+		CLIENT_ID = "1000.UPDDOD1KMBF0616706JNNYMXMTDGAX"
+		CLIENT_SECRET = "8c942460d344ba841ce49c33bcd4fdeeb8f9b45037"
+		REFRESH_TOKEN = "1000.93033e47b0c262fd067fd8fffc20a7af.35b88068027ab1e96e1e4f8b923191c0"
+		URL = "https://accounts.zoho.com/oauth/v2/token?refresh_token=" + REFRESH_TOKEN + \
+			"&client_id=" + CLIENT_ID + "&client_secret=" + CLIENT_SECRET + "&grant_type=refresh_token"
+		try:
+			response = requests.post(URL)
+			ACCESS_TOKEN = json.loads(response.text)["access_token"]
+			return ACCESS_TOKEN
+		except Exception as e:
+			logger.error(e)
+			return ""
+
+	def get(self, request, lead_id):
+		redirect_url = request.META.get('HTTP_REFERER', '/')
+		if not is_safe_url(redirect_url, allowed_hosts={'elsaspeak.com'}, require_https=True):
+			logger.warning(f'redirect url {redirect_url} is not safe')
+			redirect_url = '/'
+
+		try:
+			OAUTH_TOKEN = get_token()
+		except Exception as e:
+			logger.error(e)
+			request.session["access_token"] = self.get_oauth_token()
+			OAUTH_TOKEN = request.session["access_token"]
+
+		if not lead_id:
+			return HttpResponseRedirect(redirect_url)
+		lead_info = get_lead_by_lead_id(lead_id, OAUTH_TOKEN)
+		logger.info("User payment by Lead with lead_id %s" % lead_id)
+		if lead_info:
+			logger.info("User payment by Lead, lead info: %s" % lead_info)
+			discount_code = 'TELVI'
+			try:
+				json_data = json.loads(lead_info)["data"][0]
+				email = json_data['Email']
+				membership = json_data['Package']
+				name = json_data['Full_Name']
+				phone = json_data['Phone']
+				memberships = json_data['Package']
+				lead_source = json_data['Lead_Source']
+
+			except Exception as e:
+				logger.error(e)
+				return HttpResponseRedirect(redirect_url)
+			if not email:
+				return HttpResponseRedirect(redirect_url)
+			paypal_ID = '2PJCQ3AV6RLFA'
+
+			amount_order = '1965000'
+			order_description = 'Khóa học nói tiếng Anh ELSA Speak Không giới hạn'
+			if membership == 'one_year_credit':
+				order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 năm'
+				amount_order = '865000'
+			if membership == 'six_months_credit':
+				order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
+				amount_order = '489000'
+			if membership == 'three_months_credit':
+				order_description = 'Khóa học nói tiếng Anh ELSA Speak 3 tháng'
+				amount_order = '289000'
+			if membership == 'one_month_credit':
+				order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 tháng'
+				amount_order = '99000'
+			is_mobile = False
+
+			if self.isMobile(request):
+				is_mobile = True
+
+			try:
+				order_for_payoo = self.genarate_payoo_order(amount_order, order_description, membership, name, phone, email,
+															lead_id, discount_code)
+
+				payoo_key = settings.PAYOO_KEY.encode()
+
+				payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
+				return render(request, 'vn/pay_now_payment_lead_GET.html',
+							  {
+								  'paypal_ID': paypal_ID,
+								  'membership': membership,
+								  'name': name,
+								  'email': email,
+								  'type': 'LEAD',
+								  'phone': phone,
+								  'record_id': lead_id,
+								  'memberships': memberships,
+								  'lead_source': lead_source,
+								  'discount_code': discount_code,
+								  'payoo_checksum': payoo_checksum,
+								  'order_for_payoo': order_for_payoo,
+								  'is_mobile': is_mobile
+							  })
+			except Exception as e:
+				logger.error(e)
+
+				order_for_payoo = self.genarate_payoo_order(amount_order, order_description, membership, name, phone, email,
+															lead_id, lead_source)
+
+				payoo_key = settings.PAYOO_KEY.encode()
+
+				payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
+				return render(request, 'vn/pay_now_payment_lead_GET.html',
+							  {
+								  'paypal_ID': paypal_ID,
+								  'membership': membership,
+								  'record_id': lead_id,
+								  'name': name,
+								  'email': email,
+								  'type': 'LEAD',
+								  'phone': phone,
+								  'memberships': memberships,
+								  'lead_source': lead_source,
+								  'order_for_payoo': order_for_payoo,
+								  'payoo_checksum': payoo_checksum,
+								  'discount_code': discount_code,
+								  'is_mobile': is_mobile
+							  })
+
+		logger.info("can't get lead by id %s" % lead_id)
+		return HttpResponseRedirect(redirect_url)
+
+	@classmethod
+	def genarate_payoo_order(self, amount_order, order_description, membership, name, phone, email, order_no, lead_source):
+
+		order_description = urllib.parse.quote(order_description)
+		shop_back_url = urllib.parse.quote('http://elsaspeak.com/new-payment/thank-you/payoo')
+		notify_url = urllib.parse.quote('https://elsaspeak.com/notify_payoo')
+		today = timezone.now()
+		next_day = today + datetime.timedelta(days=2)
+		order_ship_date = today.strftime('%d/%m/%Y')
+		validity_time = next_day.strftime('%Y%m%d%H%M%S')
+		session = '%s__%s__%s__%s__LEAD' % (membership, phone, email, lead_source)
+
+		session = base64.b64encode(session.encode('utf-8'))
+
+		customer_info = '<customer>' \
+			'<name>'+name+'</name>' \
+			'<phone>'+phone+'</phone>' \
+			'<address></address>' \
+			'<email>'+email+'</email>' \
+			'</customer>'
+
+		xml_order = '<shops>' \
+			'<shop>' \
+			'<username>'+settings.PAYOO_USERNAME+'</username>' \
+			'<shop_id>'+settings.PAYOO_SHOP_ID+'</shop_id>' \
+			'<session>'+session.decode("utf-8") + '</session>' \
+			'<shop_title>'+settings.SHOP_TITLE+'</shop_title>' \
+			'<shop_domain>https://elsaspeak.com</shop_domain>' \
+			'<shop_back_url>'+shop_back_url+'</shop_back_url>' \
+			'<order_no>'+str(order_no)+'</order_no>' \
+			'<order_cash_amount>'+amount_order+'</order_cash_amount>' \
+			'<order_ship_date>'+order_ship_date+'</order_ship_date>' \
+			'<order_ship_days>0</order_ship_days>' \
+			'<order_description>'+order_description+'</order_description>' \
+			'<notify_url>'+notify_url+'</notify_url>' \
+			'<validity_time>'+validity_time+'</validity_time>' \
+			+ customer_info +\
+			'</shop>' \
+			'</shops>'
+		return xml_order
+
+	def isMobile(self, request):
+		MOBILE_AGENT_RE = re.compile(r".*(iphone|mobile|androidtouch)", re.IGNORECASE)
+
+		if MOBILE_AGENT_RE.match(request.META['HTTP_USER_AGENT']):
+			return True
+		else:
+			return False
+
+
+class AjaxPayment(View):
+
+	def post(self, request):
+		try:
+			OAUTH_TOKEN = get_token()
+		except Exception as e:
+			logger.error(e)
+			OAUTH_TOKEN = refresh_token()
+		try:
+			email = request.POST.get('email')
+			membership = request.POST.get('membership')
+			name = request.POST.get('name')
+			phone = request.POST.get('phone')
+			facebook_adset = request.POST.get('facebook_adset')
+			utm_source = request.POST.get('source')
+			utm_campaign = request.POST.get('campaign')
+			discount_code = request.POST.get('discount_code')
+			logger.info("{} purchased {} from {} through facebook_adset {} with discount_code {}. Campaign: {}".format(email,
+				membership, utm_source, facebook_adset, discount_code, utm_campaign)
+						)
+		except Exception as e:
+			logger.error("Get Post params failed: ", e)
+
+		check = Leads.objects.filter(phone=phone).last()
+		if check:
+			now = timezone.now()
+			time_check = now.replace(tzinfo=None) - check.created
+			if time_check.total_seconds() / 60 < 840:
+				return HttpResponse(json.dumps({'record_id': check.CRMID}), content_type='application/json')
+
+		try:
+			lead = Leads(email=email, name=name, phone=phone, membership=membership, lead_source=discount_code,
+						 utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign)
+			lead.save()
+		except Exception as e:
+			logger.error(e)
+
+		url = "https://www.zohoapis.com/crm/v2/Leads"
+
+		headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
+		data = {
+			"data": [
+				{
+					"Last_Name": name,
+					"Phone": phone,
+					"Email": email,
+					"Lead_Source": discount_code,
+					"Package": membership,
+					"FB_AD_SET": facebook_adset,
+					"UTM_Source": utm_source,
+					"UTM_Campaign": utm_campaign,
+				}
+			]
+		}
+
+		try:
+			response = requests.post(url, json=data, headers=headers)
+			json_data = json.loads(response.text)["data"][0]
+			id = json_data['details']['id']
+			lead.CRMID = id
+			lead.save()
+			return HttpResponse(json.dumps({'record_id': id}), content_type='application/json')
+		except Exception as e:
+			logger.error(e)
+			return HttpResponse(json.dumps({'record_id': ''}), content_type='application/json')

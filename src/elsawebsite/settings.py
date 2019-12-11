@@ -92,6 +92,7 @@ INSTALLED_APPS = [
 	"api.apps.ApiConfig",
 	"influencers.apps.InfluencersConfig",
 	"corsheaders",
+	"discount.apps.DiscountConfig",
 	# "axes",
 ]
 

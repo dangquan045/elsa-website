@@ -32,10 +32,11 @@ $(document).ready(function () {
 });
 var payment = {};
 payment.membership = MEMBERSHIP;
-payment.price = PRICE;
+payment.price = parseInt(PRICE);
 payment.method = 1;
 // payment.price = 1995000;
 payment.discount = 30000;
+payment.price += payment.discount;
 payment.pay_price = 1995000;
 
 payment.orderInformation = {
@@ -48,27 +49,67 @@ payment.orderInformation = {
     membership: 'lifetime_membership'
 }
 payment.payWithMomo = function () {
-    payment.orderInformation.membership = $('input[name=os0]').val();
-    $.ajax({
-        type: "GET",
-        url: '/get-momo-url',
-        data: payment.orderInformation,
-        dataType: 'json',
-        success: function (result) {
-            location.href = result.pay_url;
-        }
-    });
+    if (payment.orderInformation.momo_url) {
+        location.href = payment.orderInformation.momo_url;
+    } else {
+        payment.orderInformation.membership = $('input[name=os0]').val();
+        $.ajax({
+            type: "GET",
+            url: '/get-momo-url',
+            data: payment.orderInformation,
+            dataType: 'json',
+            success: function (result) {
+                location.href = result.pay_url;
+            }
+        });
+    }
+    
+    
 
 }
+
+payment.payWithPayoo = function () {
+    $('#frmPayByPayoo').submit();
+}
+payment.getPayooForm = function (orderInformation) {
+    $.ajax({
+        type: "GET",
+        url: '/get-payoo-form',
+        data: orderInformation,
+        dataType: 'json',
+        success: function (result) {
+            $('form#frmPayByPayoo input[name=OrdersForPayoo]').val(result.order_for_payoo);
+            $('form#frmPayByPayoo input[name=CheckSum]').val(result.payoo_checksum);
+            $('#frmPayByPayoo').submit();
+        }
+    });
+}
+payment.payWithPaypal = function () {
+    $('#paypal-form').submit();
+    // $.ajax({
+    //     type: "GET",
+    //     url: '/get-paypal-form',
+    //     data: payment.orderInformation,
+    //     dataType: 'json',
+    //     success: function (result) {
+    //         //update payal form
+    //         $('form#paypal-form input[name="hosted_button_id"]').val(result.button_id);
+    //         $('#paypal-form').submit();
+    //     }
+    // });
+}
+
 payment.getPrice = function () {
     if (payment.membership === 'one_year_credit') {
         payment.price = payment.price || 895000;
     }else if (payment.membership === 'six_months_credit') {
-        payment.price = payment.price || 489000;
+        payment.price = payment.price || 519000;
     }else if (payment.membership === 'three_months_credit') {
-        payment.price = payment.price || 289000;
+        payment.price = payment.price || 319000;
     }else if (payment.membership === 'one_month_credit') {
-        payment.price = payment.price || 99000;
+        payment.price = payment.price || 129000;
+    } else {
+        payment.price = payment.price || 1995000;
     }
     var price = payment.price;
     var pay_price = payment.price;
@@ -92,11 +133,11 @@ payment.getPrice = function () {
 
 payment.Order = function () {
     if (payment.method === 1) {
-        $('#frmPayByPayoo').submit();
+        payment.payWithPayoo();
     } else if (payment.method === 2) {
         payment.payWithMomo();
     } else if (payment.method === 3) {
-        $('#paypal-form').submit();
+        payment.payWithPaypal();
     } else if (payment.method === 5) {
         if(!payment.validate('city')){
             alert('Vui lòng điền Tỉnh / Thành Phố');

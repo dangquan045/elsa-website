@@ -1,0 +1,23 @@
+{% load static %}
+<label class="row" for="select-momo">
+    <div class="method momo">
+        <input id="select-momo" type="radio" name="method" value="2" style="margin-top: 26px;"/>
+        <div class="circle">
+            <img src="{% static "assets/img/payment/momo.png" %}"/>
+        </div>
+        <div class="description momo-desc">
+            <p>
+                <strong>Thanh toán qua MoMo</strong>
+            </p>
+
+                 <p>
+                <span class="highlight-desc">Nhận mã ngay </span>khi thanh toán thành công. <br/>
+                        {% if membership == "one_year_credit" or membership == 'lifetime_membership' %}
+                Giảm thêm <span class="highlight-desc">30,000</span> vnd trên đơn hàng
+                             {% endif %}
+            </p>
+
+
+        </div>
+    </div>
+</label>

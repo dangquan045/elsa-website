@@ -1,0 +1,14 @@
+{% load static %}
+<nav class="navbar fixed-top" style="background-color: white; text-align: center;">
+    <div class="desktop">
+        <img src="{% static "assets/vn/images/logo.png" %}"/>
+    </div>
+    <div class="mobile" style="padding-top: 10px;">
+        <img src="{% static "assets/vn/images/logo.png" %}" style="width: 150px; margin-left: -10px;"/>
+        <p style="font-size: 19px;">Thanh toán khoá học</p>
+        <div class="countdown">
+            Thời gian còn :
+            <span id="countdown"></span>
+        </div>
+    </div>
+</nav>

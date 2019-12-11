@@ -1,0 +1,92 @@
+{% load static %}
+<div class="mobile" style="width:100%;">
+    <div class="row">
+        <div class="col-md-12" style="margin-top: -8px;">
+            <p style="margin-left: 10px;">Thông tin đơn hàng</p>
+        </div>
+    </div>
+    <div class="row customer-info" style="margin-bottom: 20px;">
+        <div class="row">
+            <div class="col-xs-4">
+                <p>
+                    Họ và tên:
+                </p>
+            </div>
+            <div class="col-xs-8">
+                <p id="name">
+                    {{ name }}
+                </p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-4" style="top: -5px;">
+                <p>
+                    Số điện thoại:
+                </p>
+            </div>
+            <div class="col-xs-8" style="top: -5px;">
+                <p id="number">
+                    {{ phone }}
+                </p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-4" style="top: -10px;">
+                <p>
+                    Email:
+                </p>
+            </div>
+            <div class="col-xs-8" style="top: -10px;">
+                <p id="email">{{ email }}</p>
+            </div>
+        </div>
+        <div class="row notePayment isPaddingMobile">
+            <div class="col-md-12">
+                <b><i>*Ưu đãi giảm 30,000 vnd chỉ áp dụng với Payoo và MoMo</i></b>
+                <br>
+                <b><i>*Mã giảm giá không áp dụng cho học viên thanh toán với Paypal</i></b>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12" style="margin-top: -8px;">
+            <p style="margin-left: 10px;">CHỌN HÌNH THỨC THANH TOÁN</p>
+        </div>
+    </div>
+    <div class="row payment-method" style="margin-bottom: 150px;">
+        <div class="col-md-12">
+            {% include "vn/payment/section/mobile/payoo.html" %}
+            {% include "vn/payment/section/mobile/momo.html" %}
+            {% include "vn/payment/section/mobile/paypal.html" %}
+            {% include "vn/payment/section/mobile/bank_transfer.html" %}
+            {% include "vn/payment/section/mobile/cod.html" %}
+        </div>
+    </div>
+
+    <div class="row footer">
+        <div class="col-md-12">
+            <div class="row" style="float: left; margin: 15px;">
+                <div class="col-xs-8">
+                    <input id="discount-input" class="form-control" type="text" placeholder="Nhập mã giảm giá">
+                </div>
+                <div class="col-xs-4">
+                    <button id="discount-button" class="btn btn-info">ÁP DỤNG</button>
+                </div>
+            </div>
+            <p style="float: left; margin-top: 5px; font-weight: bolder;">
+                    {% include "vn/payment/section/membership_name.html" %}:  <span id="total_pay" style="color: #D40C17"></span>
+            </p>
+            <button type="button" onclick="payment.Order()"
+                    style="width: 100%; font-size: 15px; color: white; height: 44px;background: rgb(64,164,237); background: linear-gradient(16deg, rgba(64,164,237,1) 0%, rgba(35,189,82,1) 100%); margin-top: -3px;">
+                ĐẶT MUA
+            </button>
+
+        </div>
+
+    </div>
+</div>
+<style>
+.footer {
+    height: 150px!important;
+}
+</style>

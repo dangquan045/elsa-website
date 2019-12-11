@@ -128,6 +128,36 @@ def get_lead_by_lead_id(lead_id, token):
 	return response.text
 
 
+def get_deal_from_deal_zoho(record_id):
+    token = get_token()
+    url = "https://www.zohoapis.com/crm/v2/Deals/" + record_id
+    headers = {"Authorization": "Zoho-oauthtoken " + token}
+    try:
+        response = requests.get(url, headers=headers)
+    except Exception as e:
+        logging.exception(e)
+    try:
+        deal_info = json.loads(response.text)['data'][0]
+    except Exception as e:
+        deal_info = False
+    return deal_info
+
+
+def get_info_from_contact_zoho(contact_id):
+    token = get_token()
+    url = "https://www.zohoapis.com/crm/v2/Contacts/" + contact_id + "?fields=Email,Phone,Full_Name"
+    headers = {"Authorization": "Zoho-oauthtoken " + token}
+    try:
+        response = requests.get(url, headers=headers)
+    except Exception as e:
+        logging.exception(e)
+    try:
+        info = json.loads(response.text)['data'][0]
+    except Exception as e:
+        info = False
+    return info
+
+
 def refresh_token():
 	CLIENT_ID = "1000.UPDDOD1KMBF0616706JNNYMXMTDGAX"
 	CLIENT_SECRET = "8c942460d344ba841ce49c33bcd4fdeeb8f9b45037"
