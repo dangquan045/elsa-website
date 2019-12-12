@@ -1,0 +1,18 @@
+class BadDiscountReduceAmount(ValueError):
+    pass
+
+
+class BadDiscountReducePercent(ValueError):
+    pass
+
+
+class BadPrefix(ValueError):
+    pass
+
+
+class BadCurrency(ValueError):
+    pass
+
+
+class BadTiming(ValueError):
+    pass

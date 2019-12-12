@@ -1,0 +1,12 @@
+<!-- seem that this is outdate -->
+<form id="frmPayByPayoo" name="frmPayByPayoo" action="https://www.payoo.vn/v2/paynow/" method="POST">
+    <input type="hidden" name="bc" value="" />
+    <input type="hidden" name="pm" value="" />
+    <input type="hidden" name="OrdersForPayoo" value="{{ order_for_payoo }}">
+    <input type="hidden" name="CheckSum" value="{{ payoo_checksum }}" />
+</form>
+<script type="text/javascript">
+    $('#elsa-payoo').click(function () {
+        $('#frmPayByPayoo').submit();
+    })
+</script>

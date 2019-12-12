@@ -1,0 +1,15 @@
+{% load static %}
+<script src="{% static "assets/js/moment.min.js" %}"></script>
+<script src="{% static "assets/vn/js/jquery.countdown.min.js" %}"></script>
+<script type="text/javascript">
+    var today = moment();
+    var tomorrow = moment(today).add(1, 'days').format("YYYY/MM/DD");
+    $('#countdown-payment').countdown(tomorrow, function (event) {
+        var html = '%D:%H:%M:%S';
+        $(this).html(event.strftime(html));
+    });
+    $('#countdown').countdown(tomorrow, function (event) {
+        var html = '%D:%H:%M:%S';
+        $(this).html(event.strftime(html));
+    });
+</script>

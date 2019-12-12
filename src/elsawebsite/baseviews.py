@@ -1,3 +1,10 @@
+import re
+import uuid
+
+from django.http import HttpResponseRedirect
+from django.shortcuts import render, redirect
+from django.utils.http import is_safe_url
+
 from .exception import *
 from helper import profile as pf
 from influencers.models import Influencer
@@ -18,12 +25,193 @@ from django.contrib.gis.geoip2 import GeoIP2
 from django.core.mail import EmailMultiAlternatives
 from django.template.loader import get_template
 from django.views import View
+from .payment_portal_util import generate_momo_url, generate_payoo_order, generate_payoo_params
+from elsawebsite.utils import (
+    get_token, refresh_token
+)
+from zohoelsa.models import Leads
 reader = GeoIP2(settings.GEOIP_PATH)
 
 logger = logging.getLogger('logdna')
+log_cookie_all_view_function = pf.create_log_cookie_decorator_for_class(logger=logger,
+                                                                        pre_message='Visiting cookie log on pre-payment view',
+                                                                        pos_message='Useful for tracking user')
 
 
-class BasePaymentView(View):
+class BaseView(View):
+    @staticmethod
+    def redirect_url(request):
+        redirect_url = request.META.get('HTTP_REFERER', '/')
+        if not is_safe_url(redirect_url, allowed_hosts={'elsaspeak.com'}, require_https=True):
+            logger.warning(f'redirect url {redirect_url} is not safe')
+            redirect_url = '/'
+        return redirect_url
+
+    @staticmethod
+    def get_oauth_token():
+        try:
+            return get_token()
+        except:
+            return refresh_token()
+
+    @staticmethod
+    def get_amount(membership, *args, **kwargs):
+        amount_order = '1965000'
+        order_description = 'Khóa học nói tiếng Anh ELSA Speak không giới hạn'
+        if membership == 'one_year_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 năm'
+            amount_order = '865000'
+        if membership == 'six_months_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
+            amount_order = '489000'
+        if membership == 'three_months_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 3 tháng'
+            amount_order = '289000'
+        if membership == 'one_month_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 tháng'
+            amount_order = '99000'
+        return order_description, amount_order
+
+    @staticmethod
+    def generate_momo_url(*args, **kwargs):
+        return generate_momo_url(*args, **kwargs)
+
+    @staticmethod
+    def generate_payoo_params(*args, **kwargs):
+        return generate_payoo_params(*args, **kwargs)
+
+    @staticmethod
+    def generate_payoo_order(*args):
+        return generate_payoo_order(*args)
+
+    @staticmethod
+    def is_mobile(request):
+        mobile_agent_re = re.compile(r".*(iphone|mobile|androidtouch)", re.IGNORECASE)
+
+        if mobile_agent_re.match(request.META['HTTP_USER_AGENT']):
+            return True
+        else:
+            return False
+
+    @staticmethod
+    def update_lead_database(record_id, address):
+        try:
+            lead = Leads.objects.get(CRMID=record_id)
+            lead.address = address
+            lead.save()
+        except Exception as e:
+            logger.exception("Failed saving lead (id {record_id})")
+
+    def update_lead_crm(self, record_id, street, date, city='', district='', ward=''):
+        try:
+            oauth_token = self.get_oauth_token()
+            headers = {"Authorization": "Zoho-oauthtoken " + oauth_token}
+            url = "https://www.zohoapis.com/crm/v2/Leads/" + record_id
+            data = {
+                "data": [{
+                    "Street": street,
+                    "Description": date,
+                    "GCLID": "CMPjuu-Xx78CFRSTjgodPHsA3Q",
+                    "City": city,
+                    "District": district,
+                    "Ward": ward,
+                }],
+                "wf_trigger": "true"
+            }
+            requests.put(url, json=data, headers=headers)
+        except:
+            logger.exception("Failed saving lead (id {record_id})")
+
+    def create_lead_crm(self, name, phone, email, lead_source, membership,
+                        facebook_adset='', utm_source='', utm_campaign='', utm_content='', utm_term='', gclid_field='',
+                        city='', district='', ward=''):
+        url = "https://www.zohoapis.com/crm/v2/Leads"
+        headers = {"Authorization": "Zoho-oauthtoken " + self.get_oauth_token()}
+        if len(facebook_adset) < 3:
+            account = ''
+        elif facebook_adset[:3] == 'FA_':
+            account = "US Account"
+        else:
+            account = "VN Account"
+        data = {
+            "data": [
+                {
+                    "Last_Name": name,
+                    "Phone": phone,
+                    "Email": email,
+                    "Lead_Source": lead_source,
+                    "Package": membership,
+                    "FB_AD_SET": facebook_adset,
+                    "UTM_Source": utm_source,
+                    "UTM_Campaign": utm_campaign,
+                    "UTM_Content": utm_content,
+                    "UTM_Term": utm_term,
+                    "GCLID_Field": gclid_field,
+                    "Account": account,
+                    "City": city,
+                    "District": district,
+                    "Ward": ward,
+                }
+            ]
+        }
+        response = requests.post(url, json=data, headers=headers)
+        logger.info("Sync lead to ZohoCRM. URL: {} Data: {} headers: {} response.text: {}".format(
+            url, data, headers, response.text))
+
+        json_data = json.loads(response.text)["data"][0]
+        return json_data['details']['id']
+
+    def create_lead_database(self, name, phone, email, lead_source, membership,
+                             facebook_adset='', utm_source='', utm_campaign='', utm_content='', utm_term='',
+                             gclid_field=''):
+        lead = Leads(
+            email=email, name=name, phone=phone, membership=membership, lead_source=lead_source,
+            utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign,
+            utm_content=utm_content, utm_term=utm_term
+        )
+        try:
+            logger.info(f"Sync lead to database {lead.id}")
+            lead.save()
+        except:
+            logger.error(f"Fail sync lead to database {lead.id}")
+
+        return lead
+
+    def check_phone_submit(self, phone, lead_source=''):
+        """
+        Check if this phone has submit today
+        """
+        check = Leads.objects.filter(phone=phone).last()
+        logger.info("Leads.objects.filter(phone=phone).last(): %s" % check)
+        if check and lead_source != 'AT':
+            now = timezone.now()
+            time_check = now.replace(tzinfo=None) - check.created
+            if time_check.total_seconds() / 60 < 840:
+                return check.CRMID
+        return False
+
+    def update(self, request):
+        record_id = request.GET.get('record_id')
+        street = request.GET.get('Street')
+        date = request.GET.get('date')
+        city = request.GET.get('city', '')
+        district = request.GET.get('district', '')
+        ward = request.GET.get('ward', '')
+        note = request.GET.get('note', '')
+        payment_method = request.GET.get('payment_method')
+
+        if record_id:
+            self.update_lead_database(record_id, street)
+            self.update_lead_crm(record_id, street, date, city, district, ward)
+            return payment_method
+        else:
+            raise ValueError('no record id')
+
+    def get_discount_code(self, request):
+        return request.POST.get('discount_code', 'TELVI')
+
+
+class BasePaymentView(BaseView):
 
     gsheet_client = None
 
@@ -371,3 +559,84 @@ class BasePaymentView(View):
         for voucher in voucher_list:
             row = [tx, membership, discount_percent, discount_code, voucher, customer_email, formatted_date, month, "", amt]
             sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+
+
+@log_cookie_all_view_function
+class BaseLeadView(BaseView):
+    get_template = 'vn/pay_now_payment_GET.html'
+    post_template = 'vn/pay_now_payment_POST.html'
+    paypal_ID = '2PJCQ3AV6RLFA'
+    add_payoo_param = True
+
+    def generate_payoo_params(self, *args, **kwargs):
+        if self.add_payoo_param:
+            return generate_payoo_params(*args, **kwargs)
+        else:
+            return {}
+
+    def handle_registration_form(self, request):
+        email = request.POST.get('email', '')
+        membership = request.POST.get('membership', '')
+        name = request.POST.get('name', '')
+        phone = request.POST.get('phone', '')
+        memberships = request.POST.get('memberships', '')
+        lead_source = request.POST.get('lead_source', '')
+        facebook_adset = request.POST.get('facebook_adset', '')
+        discount_code = self.get_discount_code(request)
+        gclid_field = request.POST.get('gclid_field', '')
+
+        utm_source = request.POST.get('source', '')
+        utm_campaign = request.POST.get('campaign', '')
+        utm_content = request.POST.get('content', '')
+        utm_term = request.POST.get('term', '')
+
+        if self.check_phone_submit(phone, lead_source):
+            return HttpResponseRedirect('/')
+
+        # save lead to database
+        lead = self.create_lead_database(name, phone, email, lead_source, membership,
+                    facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field)
+        try:
+            crm_id = self.create_lead_crm(name, phone, email, lead_source, membership,
+                        facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field)
+            lead.CRMID = crm_id
+            try:
+                lead.save()
+            except:
+                pass
+        except:
+            logger.exception('Add new lead to crm fail')
+            crm_id = uuid.uuid4()
+
+        order_description, amount_order = self.get_amount(membership)
+        return render(request, self.post_template,
+                      {
+                          'paypal_ID': self.paypal_ID,
+                          'membership': membership,
+                          'name': name,
+                          'email': email,
+                          'type': 'LEAD',
+                          'phone': phone,
+                          'record_id': crm_id,
+                          'memberships': memberships,
+                          'lead_source': lead_source,
+                          'discount_code': discount_code,
+                          'is_mobile': self.is_mobile(request),
+                          'price': int(amount_order),
+                          **self.generate_payoo_params(amount_order, order_description, membership, name, phone, email, crm_id,
+                                                  discount_code),
+                          **self.extra_params(request)
+                      })
+
+    def extra_params(self, request):
+        return {}
+
+    def get(self, request):
+        try:
+            payment_method = self.update(request)
+            return render(request, self.get_template, {"submitted_msg": "Done", "payment_method": payment_method})
+        except:
+            return HttpResponseRedirect('/')
+
+    def post(self, request):
+        return self.handle_registration_form(request)

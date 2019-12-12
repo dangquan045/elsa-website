@@ -2,6 +2,7 @@ import unittest
 import requests
 import hashlib
 import json
+
 class TestVNOperations(unittest.TestCase):
 	url = "http://127.0.0.1:8080"
 	email = "testemail@gmail.com"
@@ -50,30 +51,30 @@ class TestVNOperations(unittest.TestCase):
 	# 	response = requests.get(test_url, params = PARAMS)
 	# 	self.assertTrue(200, response.status_code)
 
-	def testFPT(self):
-		m = hashlib.sha256()
-		phone = "0974338140"
-		content_sms = "z9Q6Dgtwry"
-		membership = "lifetime_membership"
-		m.update(bytes(phone, 'utf-8'))
-		m.update(bytes(content_sms, 'utf-8'))
-		m.update(bytes(membership, 'utf-8'))
-		m.update(bytes("elsafpt", 'utf-8'))
-
-		request_json = {
-			"hash": m.hexdigest(), #(sha256(phone+content_sms+product_name +constant_string))
-			"phone": phone,
-			"content_sms": content_sms,
-			"membership": membership
-		}
-		print(request_json)
-		#url = "http://localhost:8080/api/getcode"
-		url = "https://elsaspeak.com/api/getcode"
-		headers = {"Content-Type": "Application/JSON"}
-		response = requests.post(url, json=request_json, headers=headers)
-		print("response.text", response.text)
-		self.assertEqual(response.status_code,200)
-		self.assertTrue(json.loads(response.text)["voucher"])
+	# def testFPT(self):
+	# 	m = hashlib.sha256()
+	# 	phone = "0974338140"
+	# 	content_sms = "z9Q6Dgtwry"
+	# 	membership = "lifetime_membership"
+	# 	m.update(bytes(phone, 'utf-8'))
+	# 	m.update(bytes(content_sms, 'utf-8'))
+	# 	m.update(bytes(membership, 'utf-8'))
+	# 	m.update(bytes("elsafpt", 'utf-8'))
+	#
+	# 	request_json = {
+	# 		"hash": m.hexdigest(), #(sha256(phone+content_sms+product_name +constant_string))
+	# 		"phone": phone,
+	# 		"content_sms": content_sms,
+	# 		"membership": membership
+	# 	}
+	# 	print(request_json)
+	# 	#url = "http://localhost:8080/api/getcode"
+	# 	url = "https://elsaspeak.com/api/getcode"
+	# 	headers = {"Content-Type": "Application/JSON"}
+	# 	response = requests.post(url, json=request_json, headers=headers)
+	# 	print("response.text", response.text)
+	# 	self.assertEqual(response.status_code,200)
+	# 	self.assertTrue(json.loads(response.text)["voucher"])
 
 
 
