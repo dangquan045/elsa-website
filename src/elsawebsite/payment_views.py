@@ -235,6 +235,8 @@ class PayPal(BasePaymentView):
 
 	def get_discount_percent(self, membership, amt, currency='usd', prefix='ALL_PREFIX'):
 		prices = self.get_price_list(membership, currency, prefix)
+		if len(prices) == 0:
+			prices = self.get_price_list(membership, currency, 'ALL_PREFIX')
 		assert len(prices) > 0
 		full_price = max(prices)
 		return math.ceil((1 - (float(amt) / full_price)) * 100)
