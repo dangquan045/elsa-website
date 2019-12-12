@@ -299,7 +299,8 @@ urlpatterns = [
 	url(r"^redirect-view", utilities_views.RedirectWebView.as_view(), name="redirect-view"),
 	#==============END==================================
 	#==============ELSA INSTANT===============	
-	url(r"^elsa-instant", views.ElsaInstantView.as_view(), name="elsa-instant"),
+	url(r"^elsa-instant", views.ElsaInstantView.as_view(), name = "elsa-instant"),
+	url(r"^decemberevent2019", views.WordEventView.as_view(), name = "word-event"),
 	#==============END==================================
 ]
 
