@@ -299,13 +299,13 @@ urlpatterns = [
     url(r"^discount/", include('discount.urls')),
     url(r"^api/", include('api.urls')),
     url(r"^logit", views.Logit.as_view(), name="logit"),
-
     # ==============ADD MORE URL SEO AUDIT===============
     url(r"^redirect-view", utilities_views.RedirectWebView.as_view(), name="redirect-view"),
     # ==============END==================================
     # ==============ELSA INSTANT===============
     url(r"^elsa-instant", views.ElsaInstantView.as_view(), name="elsa-instant"),
     # ==============END==================================
+    url(r"^decemberevent2019", views.WordEventView.as_view(), name = "word-event")
 ]
 
 urlpatterns += i18n_patterns(

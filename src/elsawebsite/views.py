@@ -2706,3 +2706,7 @@ class LandingPageB2BView(View):
 class ElsaInstantView(View):
 	def get(self, request):
 		return render(request, 'pages/elsa-instant/index.html')
+
+class WordEventView(View):
+	def get(self, request):
+		return render(request, 'pages/word-event/index.html')

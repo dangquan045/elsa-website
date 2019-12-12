@@ -1,0 +1,258 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Elsa wordevents</title>
+    <link rel="shortcut icon" href="{% static 'assets/img/word-event/favicon.ico">
+    <link href="{% static 'assets/css/word-event/app.css'%}" rel="stylesheet">
+</head>
+
+<body>
+    <div class="loader">
+        <img src="{% static 'assets/img/word-event/logo.svg'%}" alt="">
+    </div>
+    <header class="header">
+        <div class="container">
+            <div class="logo"></div>
+        </div>
+    </header>
+    <main>
+        <img src="{% static 'assets/img/word-event/elipse.svg'%}" alt="" class="elipse">
+        <img src="{% static 'assets/img/word-event/rounded.svg'%}" alt="" class="rounded">
+        <img src="{% static 'assets/img/word-event/rectangle.svg'%}" alt="" class="rectangle">
+        <img src="{% static 'assets/img/word-event/ex.svg'%}" alt="" class="ex">
+        <div class="hero-section">
+            <div class="container">
+                <div class="left">
+                    <img src="{% static 'assets/img/word-event/elsa-ielts.png'%}" alt="" class="elsa-ielts">
+                    <h1 class="t">IELTS FACE OFF <br> Season 4 CONTEST!</h1>
+                    <div>
+                        <button class="button"><span>See Prizes!</span> </button>
+                        <a href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa"
+                            class="google-play"><img src="{% static 'assets/img/word-event/google-play.svg'%}" alt=""></a>
+                    </div>
+                </div>
+            </div>
+            <div class="hero">
+                <div class="hero-wrapper">
+                    <img src="{% static 'assets/img/word-event/planets/p1.svg'%}" alt="planet1" class="p1">
+                    <img src="{% static 'assets/img/word-event/planets/p2.svg'%}" alt="planet2" class="p2">
+                    <img src="{% static 'assets/img/word-event/planets/p3.svg'%}" alt="planet3" class="p3">
+                    <img src="{% static 'assets/img/word-event/planets/p4.svg'%}" alt="planet4" class="p4">
+                    <img src="{% static 'assets/img/word-event/planets/p5.svg'%}" alt="planet5" class="p5">
+                    <img src="{% static 'assets/img/word-event/planets/phone.png'%}" alt="phone" class="phone">
+                </div>
+            </div>
+        </div>
+        <section id="prizes">
+            <div class="container">
+                <br><br><br><br>
+                <h2 class="text-center">Top Prizes</h2>
+
+                <br><br><br><br>
+                <div class="row mt-4 slider justify-content-center d-flex">
+                    <div class="col-md-4 col-sm-12">
+                        <div class="card">
+                            <div class="card-image">
+                                <img src="{% static 'assets/img/word-event/prizes/1.png'%}" alt="" class="w-100">
+                                <img src="{% static 'assets/img/word-event/grant-prize.svg'%}" alt="" class="prize">
+                            </div>
+                            <div class="card-content text-center">
+                                <h5 class="mb-2">Grand Prize:</h5>
+
+                                <h5>
+                                    10,000,000 VND
+                                </h5>
+                                <br>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-12">
+                        <div class="card">
+                            <div class="card-image">
+                                <img src="{% static 'assets/img/word-event/prizes/2.png'%}" alt="" class="w-100">
+                                <img src="{% static 'assets/img/word-event/diamont-p.svg'%}" alt="" class="prize">
+                            </div>
+                            <div class="card-content text-center">
+                                <h5 class="mb-2">Diamond Prize:</h5>
+                                <h5>
+                                    Seats for you and two friends to attend IELTS FACE OFF's 
+                                    dinner party
+                                </h5>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-12">
+                        <div class="card">
+                            <div class="card-image">
+                                <img src="{% static 'assets/img/word-event/prizes/6.png'%}" alt="" class="w-100">
+                                <img src="{% static 'assets/img/word-event/gold-p.svg'%}" alt="" class="prize">
+                            </div>
+                            <div class="card-content text-center">
+                                <h5 class="mb-2">Gold Prize:</h5>
+                                <h5>Tickets for you and two friends to meet IELTS FACE OFF Producers</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <br><br><br><br><br><br><br>
+        <section>
+            <div class="container">
+                <ul class="list-prizes">
+                    <li>
+                        <div class="d-flex">
+                            <img src="{% static 'assets/img/word-event/prize.svg'%}" alt="">
+                            <h4>Winners 4 - 6:</h4>
+                        </div>
+                        <span>Private Accent Reduction Class with Professional Therapist</span>
+                    </li>
+                    <li>
+                        <div class="d-flex">
+                            <img src="{% static 'assets/img/word-event/prize.svg'%}" alt="">
+                            <h4>Winners 7 - 10:</h4>
+                        </div>
+                        <span>ELSA PRO 3-Month Account Gift </span>
+                    </li>
+                    <li>
+                        <div class="d-flex">
+                            <img src="{% static 'assets/img/word-event/prize.svg'%}" alt="">
+                            <h4>Winners 11 - 100: </h4>
+                        </div>
+                        <span>ELSA Tote Bag, T-shirt and a ticket to IELTS FACE OFF Season 5 Show</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+        <br><br><br><br><br><br><br>
+        <section>
+            <div class="container">
+                <h2 class="text-center">How to Play</h2>
+                <br><br><br><br>
+                <div class="row slider steps">
+                    <div class="col-md-4 col-sm-12">
+                        <div class="the-steps text-center">
+                            <img src="{% static 'assets/img/word-event/how_to_play/2.png'%}" alt="" class="w-100 mb-4">
+                            <div class="number">1</div>
+                            <h3 class="mb-3">Practice</h3>
+                            <p class="text-modified">Practice IELTS FACE OFF’s 
+                                chosen words and find 
+                                out how close you sound to a 
+                                native American speaker!</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-12">
+                        <div class="the-steps text-center">
+                            <img src="{% static 'assets/img/word-event/how_to_play/3.png'%}" alt="" class="w-100 mb-4">
+                            <div class="number">2</div>
+                            <h3 class="mb-3">Share</h3>
+                            <p class="text-modified">Post your score and #IFOS4CHALLENGE to enter the raffle drawing. Tag your friends to double your chances of winning!</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-12">
+                        <div class="the-steps text-center">
+                            <img src="{% static 'assets/img/word-event/how_to_play/1.png'%}" alt="" class="w-100 mb-4">
+                            <div class="number">3</div>
+                            <h3 class="mb-3">Win</h3>
+                            <p class="text-modified">Watch the live stream to find out if you won the grand prize!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <br><br><br><br><br><br><br>
+        <section>
+            <div class="container">
+                <h2 class="text-center">Terms & Conditions</h2>
+                <br><br><br><br>
+                <p style="line-height: 28px; color: #767676;">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+                    labore
+                    et dolore magna aliqua. Scelerisque mauris pellentesque pulvinar pellentesque habitant.
+                    Curabitur
+                    vitae nunc sed velit dignissim sodales ut eu sem. Quis viverra nibh cras pulvinar mattis nunc.
+                    Commodo odio aenean sed adipiscing diam. Mi bibendum neque egestas congue quisque egestas diam
+                    in.
+                    Quam nulla porttitor massa id neque aliquam vestibulum. Consequat id porta nibh venenatis cras
+                    sed
+                    felis. Pellentesque elit ullamcorper dignissim cras tincidunt. Eget velit aliquet sagittis id
+                    consectetur purus. Ut tellus elementum sagittis vitae.
+                    <br><br>
+                    Est ultricies integer quis auctor elit sed vulputate. Orci nulla pellentesque dignissim enim sit
+                    amet venenatis. Pretium nibh ipsum consequat nisl vel pretium lectus quam id. Ac turpis egestas
+                    sed
+                    tempus urna et pharetra pharetra massa. Congue eu consequat ac felis. Libero id faucibus nisl
+                    tincidunt. Donec et odio pellentesque diam volutpat commodo sed egestas. Scelerisque felis
+                    imperdiet
+                    proin fermentum leo vel orci porta non. Facilisi cras fermentum odio eu feugiat. Sem et tortor
+                    consequat id porta.
+                    <br><br>
+                    Et malesuada fames ac turpis egestas integer eget aliquet nibh. Scelerisque felis imperdiet
+                    proin
+                    fermentum leo vel orci porta. Feugiat scelerisque varius morbi enim nunc. Vitae aliquet nec
+                    ullamcorper sit amet risus nullam eget. Pellentesque habitant morbi tristique senectus et netus
+                    et.
+                    Metus dictum at tempor commodo ullamcorper. Sem integer vitae justo eget magna fermentum iaculis
+                    eu
+                    non. Arcu bibendum at varius vel pharetra vel turpis. Faucibus vitae aliquet nec ullamcorper sit
+                    amet risus. Neque laoreet suspendisse interdum consectetur libero id faucibus nisl tincidunt.
+                    Sagittis purus sit amet volutpat. Aenean et tortor at risus viverra adipiscing at. Faucibus nisl
+                    tincidunt eget nullam.
+                    <br><br>
+                    Lectus quam id leo in vitae turpis. Leo a diam sollicitudin tempor id eu nisl nunc. Nisl nisi
+                    scelerisque eu ultrices vitae. Fringilla urna porttitor rhoncus dolor. Nulla aliquet porttitor
+                    lacus
+                    luctus accumsan tortor. Proin libero nunc consequat interdum. Rhoncus est pellentesque elit
+                    ullamcorper dignissim cras tincidunt lobortis feugiat. Enim ut tellus elementum sagittis vitae
+                    et
+                    leo duis ut. Tempus quam pellentesque nec nam aliquam sem et tortor. Risus in hendrerit gravida
+                    rutrum quisque. Congue eu consequat ac felis donec et odio pellentesque diam
+                </p>
+            </div>
+        </section>
+    </main>
+    <br><br><br><br><br><br><br>
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-2 mb-4">
+                    <img src="{% static 'assets/img/word-event/logo-w.svg'%}" alt="" style="width: 140px;">
+                </div>
+                <div class="col-md-5">
+                    <h5>Hỗ trợ</h5>
+                    <ul>
+                        <li>
+                            <span>Email:</span> support@elsanow.io
+                        </li>
+                        <li>
+                            <span>Hotline:</span> 0904 065 063
+                        </li>
+                        <li>
+                            <span>Giờ làm việc:</span> (GMT+7) 9:00 - 18:00 Thứ 2 - Thứ 6
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-md-5">
+                    <h5>ELSA Corp. USA</h5>
+                    <p>121 Day Street, San Francisco, CA 94131</p>
+                    <br><br>
+                    <h5>ELSA Corp. Vietnam</h5>
+                    <p>453/123 Lê Văn Sỹ, Phường 12, Quận 3, TP.HCM</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="{% static 'assets/js/word-event/jquery.js'%}"></script>
+    <script src="{% static 'assets/js/word-event/slick.js'%}"></script>
+    <script src="{% static 'assets/js/word-event/app.js'%}"></script>
+
+</body>
+
+</html>
