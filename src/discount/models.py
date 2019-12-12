@@ -1,0 +1,96 @@
+from datetime import datetime
+from django.utils import timezone
+from django.db import models
+from django.core.exceptions import ValidationError
+from django.utils.translation import gettext_lazy as _
+from .exception import *
+
+
+def validate_percent(value):
+    if value < 0 or value > 100:
+        raise ValidationError(
+            f'{value} is not a valid percent number',
+            params={'value': value},
+        )
+
+
+class DiscountCode(models.Model):
+    code = models.CharField(max_length=20, unique=True)
+    currency = models.CharField(max_length=100)
+    prefix = models.CharField(max_length=200)
+
+    one_month_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
+    three_month_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
+    six_months_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
+    one_year_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
+    lifetime_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
+
+    one_month_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    three_month_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    six_months_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    one_year_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    lifetime_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+
+    effective = models.DateTimeField(default=timezone.now)
+    expire = models.DateTimeField(default=timezone.now)
+
+    created = models.DateTimeField(auto_now_add=True)
+    last_modified = models.DateTimeField(auto_now=True)
+
+    def __repr__(self):
+        return self.code
+
+    def is_valid(self, prefix, currency):
+        if self.prefix != 'all' and prefix not in self.prefix:
+            raise BadPrefix(f'The discount code {self.code} not work for the prefix {prefix}')
+        print(currency, self.currency)
+        if self.currency != 'all' and currency not in self.currency:
+            raise BadCurrency(f'The discount code {self.code} not work for the prefix {currency}')
+        if timezone.now() < self.effective or timezone.now() > self.expire:
+            raise BadTiming(f'The discount code {self.code} not work for now')
+        return True
+
+    @staticmethod
+    def reduce_money(price, reduce_amount):
+        try:
+            assert price >= reduce_amount >= 0
+        except AssertionError:
+            raise BadDiscountReduceAmount(f'{reduce_amount} not in [0, {price}]')
+        return price - float(reduce_amount)
+
+    @staticmethod
+    def reduce_percent(price, percent):
+        try:
+            assert 100.0 >= percent >= 0
+        except AssertionError:
+            raise BadDiscountReducePercent(f'{percent} not in [0, 100]')
+        return (100.0 - percent) * price / 100
+
+    def apply_discount(self, price, memberships):
+        mapping = {
+            'one_year_credit': [self.one_year_percent, self.one_year_money],
+            'six_months_credit': [self.six_months_percent, self.six_months_money],
+            'three_months_credit': [self.three_month_percent, self.three_month_money],
+            'one_month_credit': [self.one_month_percent, self.one_month_money],
+            'lifetime_membership': [self.lifetime_percent, self.lifetime_money],
+        }
+        if type(memberships) is str:
+            _memberships = [memberships]
+        else:
+            _memberships = memberships
+        return {
+            key: min(self.reduce_percent(float(price), float(str(mapping[key][0]))), self.reduce_money(float(price), mapping[key][1]))
+            for key in _memberships
+        }
+
+    @classmethod
+    def get(cls, code):
+        try:
+            return cls.objects.get(code=code)
+        except cls.DoesNotExist:
+            return None
+
+
+if __name__ == '__main__':
+    new = DiscountCode()
+    assert new.is_valid('', '')[0]

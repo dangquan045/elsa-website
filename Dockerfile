@@ -23,6 +23,7 @@ COPY src/dhl /usr/local/lib/python3.7/site-packages/dhl
 COPY src/api /usr/local/lib/python3.7/site-packages/api
 COPY src/influencers /usr/local/lib/python3.7/site-packages/influencers
 COPY src/helper /usr/local/lib/python3.7/site-packages/helper
+COPY src/discount /usr/local/lib/python3.7/site-packages/discount
 
 # Declare runtime stage
 FROM python:3.7-slim
