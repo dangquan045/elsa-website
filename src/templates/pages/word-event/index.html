@@ -8,7 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Elsa wordevents</title>
-    <link rel="shortcut icon" href="{% static 'assets/img/word-event/favicon.ico">
+    <link rel="shortcut icon" href="{% static 'assets/img/word-event/favicon.ico'%}">
     <link href="{% static 'assets/css/word-event/app.css'%}" rel="stylesheet">
 </head>
 
@@ -30,9 +30,9 @@
             <div class="container">
                 <div class="left">
                     <img src="{% static 'assets/img/word-event/elsa-ielts.png'%}" alt="" class="elsa-ielts">
-                    <h1 class="t">IELTS FACE OFF <br> Season 4 CONTEST!</h1>
+                    <h1 class="t">Vừa học vừa nhận thưởng <br> cùng ELSA và IELTS FACE OFF!</h1>
                     <div>
-                        <button class="button"><span>See Prizes!</span> </button>
+                        <button class="button"><span>Xem Giải Thưởng!</span> </button>
                         <a href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa"
                             class="google-play"><img src="{% static 'assets/img/word-event/google-play.svg'%}" alt=""></a>
                     </div>
@@ -52,7 +52,16 @@
         <section id="prizes">
             <div class="container">
                 <br><br><br><br>
-                <h2 class="text-center">Top Prizes</h2>
+                <h2 class="text-center">Giải Thưởng</h2>
+                <br><br>
+                <h5 class="text-center m-auto" style="line-height: 30px;">ELSA sẽ thông báo danh sách người thắng cuộc
+                    trên trang Facebook của
+                    ELSA
+                    vào ngày 6
+                    tháng 1, 2020.
+                    <br>
+                    Chúng tôi sẽ thường xuyên cập nhật thông tin của buổi Livestream trên trang Facebook.
+                </h5>
 
                 <br><br><br><br>
                 <div class="row mt-4 slider justify-content-center d-flex">
@@ -63,11 +72,11 @@
                                 <img src="{% static 'assets/img/word-event/grant-prize.svg'%}" alt="" class="prize">
                             </div>
                             <div class="card-content text-center">
-                                <h5 class="mb-2">Grand Prize:</h5>
+                                <h5 class="mb-2">1 giải thưởng:</h5>
 
-                                <h5>
-                                    10,000,000 VND
-                                </h5>
+                                <h4>
+                                    Giải thưởng Lớn: <br>
+                                    10,000,000 VND</h4>
                                 <br>
                             </div>
                         </div>
@@ -79,11 +88,10 @@
                                 <img src="{% static 'assets/img/word-event/diamont-p.svg'%}" alt="" class="prize">
                             </div>
                             <div class="card-content text-center">
-                                <h5 class="mb-2">Diamond Prize:</h5>
-                                <h5>
-                                    Seats for you and two friends to attend IELTS FACE OFF's 
-                                    dinner party
-                                </h5>
+                                <h5 class="mb-2">1 giải thưởng</h5>
+                                <h4>Giải Kim cương: <br>
+                                    Suất mời tham dự tiệc ăn tối của IELTS FACE OFF dành cho bạn và 2 người bạn
+                                </h4>
                             </div>
                         </div>
                     </div>
@@ -94,8 +102,10 @@
                                 <img src="{% static 'assets/img/word-event/gold-p.svg'%}" alt="" class="prize">
                             </div>
                             <div class="card-content text-center">
-                                <h5 class="mb-2">Gold Prize:</h5>
-                                <h5>Tickets for you and two friends to meet IELTS FACE OFF Producers</h5>
+                                <h5 class="mb-2">1 giải thưởng</h5>
+                                <h4>Giải Bạch Kim: <br>
+                                    Vé mời gặp nhà sản xuất IELTS FACE OFF dành chọ bạn và 2 người bạn 
+                                </h4>
                             </div>
                         </div>
                     </div>
@@ -109,23 +119,23 @@
                     <li>
                         <div class="d-flex">
                             <img src="{% static 'assets/img/word-event/prize.svg'%}" alt="">
-                            <h4>Winners 4 - 6:</h4>
+                            <h4>Giải vàng: 3 giải thưởng </h4>
                         </div>
-                        <span>Private Accent Reduction Class with Professional Therapist</span>
+                        <span>1 buổi học 1 kèm 1 với chuyên gia dạy phát âm hàng đầu từ Mỹ</span>
                     </li>
                     <li>
                         <div class="d-flex">
                             <img src="{% static 'assets/img/word-event/prize.svg'%}" alt="">
-                            <h4>Winners 7 - 10:</h4>
+                            <h4>Giải bạc: 3 giải thưởng </h4>
                         </div>
-                        <span>ELSA PRO 3-Month Account Gift </span>
+                        <span>Quà tặng Tài khoản ELSA PRO 3 tháng </span>
                     </li>
                     <li>
                         <div class="d-flex">
                             <img src="{% static 'assets/img/word-event/prize.svg'%}" alt="">
-                            <h4>Winners 11 - 100: </h4>
+                            <h4>Giải đồng: 89 giải thưởng </h4>
                         </div>
-                        <span>ELSA Tote Bag, T-shirt and a ticket to IELTS FACE OFF Season 5 Show</span>
+                        <span>Túi vải, áo thun ELSA và 1 vé mời đến buổi ghi hình IELTS FACE OFF Mùa 5</span>
                     </li>
                 </ul>
             </div>
@@ -134,33 +144,39 @@
         <section>
             <div class="container">
                 <h2 class="text-center">How to Play</h2>
+                <br>
+                <h5 class="text-center" style="line-height: 30px;">December 19, 2019 - December 30, 2019
+                    <br>
+                    Cuộc chơi chỉ dành cho các bạn đang sử dụng ứng dụng Android và hiện đang ở Việt Nam.
+                </h5>
                 <br><br><br><br>
                 <div class="row slider steps">
                     <div class="col-md-4 col-sm-12">
                         <div class="the-steps text-center">
                             <img src="{% static 'assets/img/word-event/how_to_play/2.png'%}" alt="" class="w-100 mb-4">
                             <div class="number">1</div>
-                            <h3 class="mb-3">Practice</h3>
-                            <p class="text-modified">Practice IELTS FACE OFF’s 
-                                chosen words and find 
-                                out how close you sound to a 
-                                native American speaker!</p>
+                            <h3 class="mb-3">Thực Tập</h3>
+                            <p class="text-modified">Sử dụng ELSA app để luyện nói những từ được chọn của IELTS FACE
+                                OFF và khám phá điểm phát âm của bạn
+                            </p>
                         </div>
                     </div>
                     <div class="col-md-4 col-sm-12">
                         <div class="the-steps text-center">
                             <img src="{% static 'assets/img/word-event/how_to_play/3.png'%}" alt="" class="w-100 mb-4">
                             <div class="number">2</div>
-                            <h3 class="mb-3">Share</h3>
-                            <p class="text-modified">Post your score and #IFOS4CHALLENGE to enter the raffle drawing. Tag your friends to double your chances of winning!</p>
+                            <h3 class="mb-3">Chia Sẻ</h3>
+                            <p class="text-modified">Đăng tải điểm phát âm của bạn trên Facebook và hashtag
+                                #IFOS4CHALLENGE để tham gia rút thăm trúng thưởng với ELSA.</p>
                         </div>
                     </div>
                     <div class="col-md-4 col-sm-12">
                         <div class="the-steps text-center">
                             <img src="{% static 'assets/img/word-event/how_to_play/1.png'%}" alt="" class="w-100 mb-4">
                             <div class="number">3</div>
-                            <h3 class="mb-3">Win</h3>
-                            <p class="text-modified">Watch the live stream to find out if you won the grand prize!
+                            <h3 class="mb-3">Trúng Thưởng</h3>
+                            <p class="text-modified">Theo dõi buổi livestream Rút thăm trên trang ELSA facebook để
+                                khám phá xem bạn thắng giải thưởng nào.
                             </p>
                         </div>
                     </div>
