@@ -14,6 +14,8 @@ payment.information = {
     email: '',
     membership: '',
     discount_code: '',
+    lead_source: '',
+    source: '',
 };
 
 payment.init = function () {
@@ -145,6 +147,10 @@ payment.step3 = function () {
     loading.show()
     payment.information.membership = payment.package
     payment.information.discount_code = payment.discount_code
+
+    payment.information.lead_source = $('input[name=lead_source]').val();
+    payment.information.source = $('input[name=utm_source]').val();
+
     if (payment.record_id) {
         setTimeout(function () {
             popup.open('popup-step-3', '', new EJS({url: STATIC_LINK + 'assets/v2/tpl/step3.ejs?v=1'}).render());
@@ -175,6 +181,10 @@ payment.payWithMomo = function () {
     loading.show()
     payment.information.membership = payment.package
     payment.information.discount_code = payment.online_code
+
+    payment.information.lead_source = $('input[name=lead_source]').val();
+    payment.information.source = $('input[name=utm_source]').val();
+
     $.ajax({
         type: "POST",
         url: '/ajax-payment',
@@ -202,6 +212,10 @@ payment.payWithPayoo = function () {
  loading.show()
     payment.information.membership = payment.package
     payment.information.discount_code = payment.online_code
+
+    payment.information.lead_source = $('input[name=lead_source]').val();
+    payment.information.source = $('input[name=utm_source]').val();
+
     $.ajax({
         type: "POST",
         url: '/ajax-payment',
