@@ -13,15 +13,15 @@ setTimeout(() => {
     loadPlanets();
 }, 1000);
 
-var loadSliderMobile = (function () {
-    var width = $(window).width();
-    if (width <= 640) {
-        $('.slider').slick({
-            dots: true,
-            arrows: false
-        });
-    }
-})();
+// var loadSliderMobile = (function () {
+//     var width = $(window).width();
+//     if (width <= 640) {
+//         $('.slider').slick({
+//             dots: true,
+//             arrows: false
+//         });
+//     }
+// })();
 
 var scrollTo = (function () {
     var btn = $('.button');
