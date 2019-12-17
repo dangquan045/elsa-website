@@ -3162,7 +3162,9 @@ header {
   top: 0;
   left: 0;
   width: 100%;
-  padding: 24px 0; }
+  padding: 24px 0;
+  z-index: 1;
+}
   header .logo {
     width: 140px;
     height: 42px;
@@ -3239,6 +3241,13 @@ h5 {
   font-family: "SF Display";
   font-weight: 400;
   color: #171F48; }
+
+.show_pc {
+  display: block;
+}
+.show_mobile{
+  display: none;
+}
 
 .hero-section {
   margin-bottom: 20vh; }
@@ -3492,7 +3501,8 @@ h5 {
       height: 50vh; }
       .hero-section .hero .hero-wrapper .phone {
         width: 110%;
-        bottom: -10%; }
+        /* bottom: -10%;  */
+      }
       .hero-section .hero .hero-wrapper .p1 {
         width: 31vw;
         height: auto; }
@@ -3603,7 +3613,41 @@ h5 {
   color: #fff;
   margin: 36px auto; }
   @media (max-width: 640px) {
+    .hero-section{
+      margin-bottom: 5vh
+    }
+    .header .container {
+      width: 100%;
+      text-align: center;
+    }
+    .header .logo{
+      display: inline-block;
+    }
+    .header {
+      background: #fff;
+      position: unset;
+      padding: 15px 0;
+    }
+    .show_pc {
+      display: none;
+    }
+    .show_mobile{
+      display: block;
+    }
     .number {
-      margin-top: 56px; } }
+      margin-top: 10px;
+    }
+    .text-modified {
+      margin: 0 0 40px 0;
+    }
+  }
 
 /*# sourceMappingURL=css/app.css.map */
+
+#link_facebook{
+  text-decoration: none;
+  color: #33d0ff;
+}
+#link_facebook:hover{
+  color: #151436;
+}
