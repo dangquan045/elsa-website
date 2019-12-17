@@ -1,45 +1,18 @@
-from elsawebsite.baseviews import BaseView
-from influencers.models import Influencer
-import boto3
-import botocore
 import datetime
 import json
 import logging
 import gspread
-import math
-import mistune
 import os
 import requests
-import sys
-import urllib
-import random
-import hashlib
-import base64
-import xmltodict
-import hmac
-import uuid
-import re
-# from urllib.parse import unquote
-
-from boto3.dynamodb.conditions import Key, Attr
 from oauth2client.service_account import ServiceAccountCredentials
-from django.utils import timezone
 from django.conf import settings
 from django.contrib.gis.geoip2 import GeoIP2
-from django.core.mail import EmailMultiAlternatives
 from django.core.mail import send_mail
 from django.shortcuts import (redirect, render)
-from django.template.loader import get_template
-from django.template import Context
 from django.views.generic import TemplateView
 from django.views import View
 from django.http import (HttpResponse, HttpResponseRedirect, HttpResponseNotFound)
-from django.utils import translation
-from .payment import (send_to_fpt, send_email, post_to_gsheet, convert_lead_to_deal,
-					  get_deal_from_deal_zoho, get_info_from_contact_zoho, update_payment_deal_on_zoho)
-from .utils import _getIP, _getIPSum, _set_vi_language, _facebookIds, \
-	get_device, sitemap, sitemap_en, sitemap_ja, sitemap_vi, unsubscribe, markdown_template
-from .payment_portal_util import generate_momo_url
+from .utils import *
 reader = GeoIP2(settings.GEOIP_PATH)
 
 logger = logging.getLogger('logdna')
@@ -47,10 +20,9 @@ logger = logging.getLogger('logdna')
 
 ###################### DISCOUNT CAMPAIGNS ######################################
 
-
 class AppSpecialnpl(View):
 	def get(self, request):
-		# country = _getIP(request)
+		# country = get_ip(request)
 		# device = ""
 		# try:
 		# 	user_agent = request.META.get('HTTP_USER_AGENT', '').lower()
@@ -64,14 +36,14 @@ class AppSpecialnpl(View):
 			'discount_code': "APPJAPL",
 			'paypal_code': paypal_code,
 			'special_bogo_display': 'none !important;',
-			'facebook_ids': _facebookIds(),
+			'facebook_ids': facebook_ids(),
 			'device': 'iPhone'
 		})
 
 
 class AppSpecialnph(View):
 	def get(self, request):
-		country = _getIP(request)
+		country = get_ip(request)
 		device = ""
 		try:
 			user_agent = request.META.get('HTTP_USER_AGENT', '').lower()
@@ -85,14 +57,14 @@ class AppSpecialnph(View):
 			'discount_code': "APPJAPH",
 			'paypal_code': paypal_code,
 			'special_bogo_display': 'none !important;',
-			'facebook_ids': _facebookIds(),
+			'facebook_ids': facebook_ids(),
 			'device': 'iPhone'
 		})
 
 
 class AppSpecialEN(View):
 	def get(self, request):
-		country = _getIP(request)
+		country = get_ip(request)
 		device = ""
 		online_code = ""
 		discount_code = "APPSPECIAL"
@@ -140,7 +112,7 @@ class AppSpecialEN(View):
 			'discount_code': discount_code,
 			'paypal_code': paypal_code,
 			'special_bogo_display': 'none !important;',
-			'facebook_ids': _facebookIds(),
+			'facebook_ids': facebook_ids(),
 			'country': country,
 			'device': device
 		})
@@ -152,7 +124,7 @@ class SeacTH(View):
 	title = 'ELSA-SEACThailand'
 
 	def get(self, request):
-		country = _getIP(request)
+		country = get_ip(request)
 		device = "!iPhone"
 		try:
 			user_agent = request.META.get('HTTP_USER_AGENT', '').lower()
@@ -166,7 +138,7 @@ class SeacTH(View):
 			'discount_code': "",
 			'paypal_code': self.paypal_code,
 			'special_bogo_display': 'none !important;',
-			'facebook_ids': _facebookIds(),
+			'facebook_ids': facebook_ids(),
 			'country': country,
 			'device': device
 		})
@@ -187,7 +159,7 @@ class LearningEnglish(View):
 			'discount_code': '',
 			'online_code': '',
 			'paypal_code': '',
-			'facebook_ids': _facebookIds()
+			'facebook_ids': facebook_ids()
 		})
 
 
@@ -201,13 +173,13 @@ class AppSpecialVN(View):
 			'online_code': "APPVI",
 			'paypal_code': "VF6DFYDBH2M8Q",
 			'special_bogo_display': 'none !important;',
-			'facebook_ids': _facebookIds()
+			'facebook_ids': facebook_ids()
 		})
 
 
 class Promembership(View):
 	def get(self, request):
-		country = _getIP(request)
+		country = get_ip(request)
 		if(country == 'VN'):
 			page_template = 'promo_campaigns/promembership_vn_template.html'
 			paypal_code = "VF6DFYDBH2M8Q"
@@ -232,7 +204,7 @@ class Promembership(View):
 			'discount_code': "APPSPECIALVN",
 			'paypal_code': paypal_code,
 			'special_bogo_display': 'none !important;',
-			'facebook_ids': _facebookIds(),
+			'facebook_ids': facebook_ids(),
 			'country': country,
 			'device': 'iPhone'
 		})
@@ -240,7 +212,7 @@ class Promembership(View):
 
 class XmasSpecial(View):
 	def get(self, request):
-		country = _getIP(request)
+		country = get_ip(request)
 		if (country == 'VN'):
 			page_template = 'promo_campaigns/xmas_template_appspecial.html'
 			paypal_code = "VF6DFYDBH2M8Q"
@@ -263,7 +235,7 @@ class XmasSpecial(View):
 
 class CEOSpecialEN(View):
 	def get(self, request):
-		country = _getIP(request)
+		country = get_ip(request)
 		online_code = ""
 		if(country == 'VN'):
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
@@ -286,7 +258,7 @@ class CEOSpecialEN(View):
 			'discount_code': "CEO_GIFT",
 			'paypal_code': paypal_code,
 			'online_code': online_code,
-			'facebook_ids': _facebookIds(),
+			'facebook_ids': facebook_ids(),
 			'country': country
 		})
 
@@ -300,13 +272,13 @@ class CEOSpecialVN(View):
 			'discount_code': "CEO_GIFTVN",
 			'online_code': "EMAVICE",
 			'paypal_code': "LEQW3MNX89J2U",
-			'facebook_ids': _facebookIds()
+			'facebook_ids': facebook_ids()
 		})
 
 
 class Day7SpecialEN(View):
 	def get(self, request):
-		country = _getIP(request)
+		country = get_ip(request)
 		online_code = ""
 		if(country == 'VN') or request.LANGUAGE_CODE == 'vi':
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
@@ -332,7 +304,7 @@ class Day7SpecialEN(View):
 			'discount_code': "DAY7",
 			'paypal_code': paypal_code,
 			'online_code': online_code,
-			'facebook_ids': _facebookIds(),
+			'facebook_ids': facebook_ids(),
 			'country': country
 		})
 
@@ -345,7 +317,7 @@ class Day7SpecialVN(View):
 			'deal_name': "Day 7",
 			'discount_code': "DAY7VN",
 			'paypal_code': "V47VX83XVKDWN",
-			'facebook_ids': _facebookIds()
+			'facebook_ids': facebook_ids()
 		})
 
 
@@ -361,14 +333,14 @@ class ERG(View):
 			'discount_code': discount_code,
 			'online_code': "ERG",
 			'paypal_code': paypal_code,
-			'facebook_ids': _facebookIds(),
+			'facebook_ids': facebook_ids(),
 			'country': "US"
 		})
 
 
 class EmailSpecialEN(View):
 	def get(self, request):
-		country = _getIP(request)
+		country = get_ip(request)
 		online_code = ""
 		if(country == 'VN') or request.LANGUAGE_CODE == 'vi':
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
@@ -399,7 +371,7 @@ class EmailSpecialEN(View):
 			'discount_code': discount_code,
 			'online_code': online_code,
 			'paypal_code': paypal_code,
-			'facebook_ids': _facebookIds(),
+			'facebook_ids': facebook_ids(),
 			'country': country
 		})
 
@@ -413,7 +385,7 @@ class EmailSpecialVN(View):
 			'discount_code': "EMAILSPECIALVN",
 			'online_code': "EMAVIEM",
 			'paypal_code': "V47VX83XVKDWN",
-			'facebook_ids': _facebookIds()
+			'facebook_ids': facebook_ids()
 		})
 
 
@@ -426,25 +398,25 @@ class PressVN(View):
 			'discount_code': "PRESS",
 			'paypal_code': "CL85RC8K2Y8X2",
 			'show_teacher': True,
-			'facebook_ids': _facebookIds()
+			'facebook_ids': facebook_ids()
 		})
 
 
 class FBInboxEN(View):
 	def get(self, request):
-		country = _getIP(request)
+		country = get_ip(request)
 		if(country == 'VN'):
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
 		else:
 			page_template = 'promo_campaigns/new_holiday_template.html'
-		logger.info("User visit landing page FB Inbox from country {}, Paypal code: {}".format(
-			country, paypal_code))
+		# logger.info("User visit landing page FB Inbox from country {}, Paypal code: {}".format(
+		# 	country, paypal_code))
 		return render(request, page_template, {
 			'pixel_id': "1932551870109661",
 			'deal_name': "FB Inbox",
 			'discount_code': "FBINBOXEN",
 			'paypal_code': "2W5EKE7QHVTJC",
-			'facebook_ids': _facebookIds()
+			'facebook_ids': facebook_ids()
 		})
 
 
@@ -459,7 +431,7 @@ class EPower(View):
 
 class FacebookEN(View):
 	def get(self, request):
-		country = _getIP(request)
+		country = get_ip(request)
 		if(country == 'VN'):
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
 			paypal_code = "XJMSSCHS29P46"
@@ -472,7 +444,7 @@ class FacebookEN(View):
 			'discount_code': "FacebookSpecialEN",
 			'pixel_id': '212966222830033',
 			'paypal_code': "USREVDKDKHTP4",
-			'facebook_ids': _facebookIds()
+			'facebook_ids': facebook_ids()
 		})
 
 
@@ -484,13 +456,13 @@ class FacebookVN(View):
 			'discount_code': "FacebookSpecialVN",
 			'pixel_id': '212966222830033',
 			'paypal_code': "XJMSSCHS29P46",
-			'facebook_ids': _facebookIds()
+			'facebook_ids': facebook_ids()
 		})
 
 
 class HolidaySpecial(View):
 	def get(self, request):
-		country = _getIP(request)
+		country = get_ip(request)
 		online_code = ""
 		if (country == 'VN') or request.LANGUAGE_CODE == 'vi':
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
@@ -525,7 +497,7 @@ class HolidaySpecial(View):
 			'online_code': online_code,
 			'discount_code': discount_code,
 			'paypal_code': paypal_code,
-			'facebook_ids': _facebookIds(),
+			'facebook_ids': facebook_ids(),
 			'country': country
 		})
 
@@ -539,7 +511,7 @@ class HolidaySpecialVN(View):
 			'discount_code': "HolidaySpecialVN",
 			'online_code': "EMAVIHO",
 			'paypal_code': "V47VX83XVKDWN",
-			'facebook_ids': _facebookIds()
+			'facebook_ids': facebook_ids()
 		})
 
 
@@ -588,7 +560,7 @@ class SpecialOffer(View):
 
 class SuperSale(View):
 	def get(self, request):
-		country = _getIP(request)
+		country = get_ip(request)
 		if(country == 'VN'):
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
 		elif(country == 'JP'):
@@ -600,7 +572,7 @@ class SuperSale(View):
 			'deal_name': "Elsa Super Sale",
 			'discount_code': "ElsaSuperSaleEN",
 			'paypal_code': "J7JHVNTAFY4YS",
-			'facebook_ids': _facebookIds()
+			'facebook_ids': facebook_ids()
 		})
 
 
@@ -612,13 +584,13 @@ class SuperSaleVN(View):
 			'deal_name': "Elsa Super Sale",
 			'discount_code': "ElsaSuperSaleVN",
 			'paypal_code': "J7JHVNTAFY4YS",
-			'facebook_ids': _facebookIds()
+			'facebook_ids': facebook_ids()
 		})
 
 
 class WelcomeSpecialEN(View):
 	def get(self, request):
-		country = _getIP(request)
+		country = get_ip(request)
 		online_code = ""
 		if(country == 'VN') or request.LANGUAGE_CODE == 'vi':
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
@@ -644,7 +616,7 @@ class WelcomeSpecialEN(View):
 			'paypal_code': paypal_code,
 			'online_code': online_code,
 			'country': country,
-			'facebook_ids': _facebookIds()
+			'facebook_ids': facebook_ids()
 		})
 
 ###################### END DISCOUNT CAMPAIGNS ############g##########################
@@ -1438,7 +1410,7 @@ class Mutsuo(View):
 			'discount_code': "EELEARNING",
 			'paypal_code': "2TUDGGLRH44YE",
 			'special_bogo_display': 'none !important;',
-			'facebook_ids': _facebookIds()
+			'facebook_ids': facebook_ids()
 		})
 
 
@@ -1963,7 +1935,7 @@ class About(View):
 
 class Contact(View):
 	def get(self, request):
-		_set_vi_language(request)
+		set_vi_language(request)
 		if (request.LANGUAGE_CODE == 'vi') and 'vi' in request.path:
 			return render(request, 'pages/v2/contact.html')
 
@@ -2098,8 +2070,8 @@ class Dashboard(View):
 class LoginView(View):
 
 	def get(self, request):
-		country = _getIP(request)
-		print('-=--_getIP', country)
+		country = get_ip(request)
+		print('-=--get_ip', country)
 		template_login = 'pages/login_vn.html' if country == 'VN' else 'pages/login.html'
 		return render(request, template_login, {'GOOGLE_RECAPTCHA_SITE_KEY': settings.GOOGLE_RECAPTCHA_SITE_KEY})
 
@@ -2111,7 +2083,7 @@ class LoginView(View):
 		request_type = request.POST.get('type')
 		server = request.POST.get('server')
 		facebook_token = request.POST.get('facebook_token')
-		country = _getIP(request)
+		country = get_ip(request)
 		template_login = 'pages/login_vn.html' if country == 'VN' else 'pages/login.html'
 		template_redeem = 'pages/redeem_vn.html' if country == 'VN' else 'pages/redeem.html'
 
@@ -2212,7 +2184,7 @@ class LoginView(View):
 class RedeemVoucherView(View):
 
 	def get(self, request):
-		country = _getIP(request)
+		country = get_ip(request)
 		if country == 'VN':
 			return render(request, 'pages/login_vn.html')
 		return render(request, 'pages/login.html')
@@ -2225,7 +2197,7 @@ class RedeemVoucherView(View):
 		server = request.POST.get('server')
 		voucher = request.POST.get('voucher')
 		user_ip = ""
-		country = _getIP(request)
+		country = get_ip(request)
 		context = {}
 		template_redeem = 'pages/redeem_vn.html' if country == 'VN' else 'pages/redeem.html'
 		# logger.debug("x_forwarded_for", x_forwarded_for)
@@ -2288,7 +2260,7 @@ class SignUp(View):
 		request_type = request.POST.get('type')
 		server = request.POST.get('server')
 		user_ip = ""
-		country = _getIP(request)
+		country = get_ip(request)
 		template_login = 'pages/login_vn.html' if country == 'VN' else 'pages/login.html'
 		template_redeem = 'pages/redeem_vn.html' if country == 'VN' else 'pages/redeem.html'
 		# logger.debug("x_forwarded_for", x_forwarded_for)
@@ -2355,7 +2327,7 @@ def resetPassword(request):
 	if request.method == 'POST':
 		email = request.POST.get('email')
 		server = request.POST.get('pw-server')
-		country = _getIP(request)
+		country = get_ip(request)
 		template_login = 'pages/login_vn.html' if country == 'VN' else 'pages/login.html'
 		if server == "staging":
 			PASSWORD_RESET_URL = settings.STAGING_PASSWORD_RESET_URL + email
@@ -2402,7 +2374,7 @@ class ResetPassView(View):
 
 class TestAppSpecial(View):
 	def get(self, request):
-		country = _getIP(request)
+		country = get_ip(request)
 		device = ""
 		try:
 			user_agent = request.META.get('HTTP_USER_AGENT', '').lower()
@@ -2425,7 +2397,7 @@ class TestAppSpecial(View):
 		'discount_code': "Test APPSPECIAL",
 		'paypal_code': "EVGR8AZ6ELX2U",
 		'special_bogo_display': 'none !important;',
-		'facebook_ids': _facebookIds(),
+		'facebook_ids': facebook_ids(),
 		'country': country,
 		'device': device
 		})
@@ -2475,7 +2447,7 @@ class Test(View):
 		# rev_tracking_sheet.insert_row(row_2019, index=2, value_input_option="USER_ENTERED")
 		# logger.debug("token: ", token)
 		return HttpResponse("Vien is awesome")
-		# country = _getIP(request)
+		# country = get_ip(request)
 		# if(country == 'VN'):
 		# 	page_template = 'promo_campaigns/new_holiday_vn_template.html'
 		# 	paypal_code = "V47VX83XVKDWN"
@@ -2488,7 +2460,7 @@ class Test(View):
 		# 	'discount_code': "HolidaySpecialEN",
 		# 	'paypal_code': "",
 		# 	# 'paypal_code': "",
-		# 	'facebook_ids': _facebookIds()
+		# 	'facebook_ids': facebook_ids()
 		# 	})
 		# self.post_to_gsheet()
 		# DIRNAME = os.path.dirname(__file__)
@@ -2513,10 +2485,10 @@ class Test(View):
 		# return render(request, 'promo_campaigns/special_jp_template.html')
 
 	def post_to_gsheet(self):
-		# DIRNAME = os.path.dirname(__file__)
-		# scope = ['https://spreadsheets.google.com/feeds','https://www.googleapis.com/auth/drive']
-		# creds = ServiceAccountCredentials.from_json_keyfile_name(os.path.join(DIRNAME, 'client_secret.json'), scope)
-		# client = gspread.authorize(creds)
+		DIRNAME = os.path.dirname(__file__)
+		scope = ['https://spreadsheets.google.com/feeds','https://www.googleapis.com/auth/drive']
+		creds = ServiceAccountCredentials.from_json_keyfile_name(os.path.join(DIRNAME, 'client_secret.json'), scope)
+		client = gspread.authorize(creds)
 		# now = datetime.datetime.now()
 		# formatted_date = now.strftime("%Y-%m-%d %H:%M")
 
@@ -2562,13 +2534,13 @@ class TermsViView(MarkdownView):
 
 class Homev2(View):
 	def get(self, request):
-		_set_vi_language(request)
+		set_vi_language(request)
 		return render(request, 'pages/v2/index.html')
 
 
 class HomeRedirect(View):
 	def get(self, request):
-		_set_vi_language(request)
+		set_vi_language(request)
 		if request.LANGUAGE_CODE == 'vi':
 			return redirect('/vi')
 		if request.LANGUAGE_CODE == 'en':
@@ -2584,7 +2556,7 @@ class Homev2JA(View):
 
 class Products(View):
 	def get(self, request):
-		_set_vi_language(request)
+		set_vi_language(request)
 		return render(request, 'pages/v2/product.html')
 
 class SuccessStories(View):
@@ -2598,7 +2570,7 @@ class AboutUs(View):
 
 class InviteFriend(View):
 	def get(self, request):
-		_set_vi_language(request)
+		set_vi_language(request)
 		return render(request, 'pages/invite-friend.html')
 
 
@@ -2608,7 +2580,7 @@ class RefundGuide(MarkdownView):
 
 class Faqs(View):
 	def get(self, request):
-		_set_vi_language(request)
+		set_vi_language(request)
 		if(request.LANGUAGE_CODE == 'vi'):
 			template = 'pages/v2/faq_vi.html'
 		elif(request.LANGUAGE_CODE == 'ja'):
@@ -2620,32 +2592,32 @@ class Faqs(View):
 
 class Aboutv2(View):
 	def get(self, request):
-		_set_vi_language(request)
+		set_vi_language(request)
 		return render(request, 'pages/v2/about.html')
 
 
 class Contactv2(View):
 	def get(self, request):
-		_set_vi_language(request)
+		set_vi_language(request)
 		return render(request, 'pages/v2/contact.html')
 
 
 class Careersv2(View):
 	def get(self, request):
-		_set_vi_language(request)
+		set_vi_language(request)
 		request.session['link'] = "TEST"
 		return render(request, 'pages/v2/careers.html')
 
 
 class Careersv3(View):
 	def get(self, request):
-		_set_vi_language(request)
+		set_vi_language(request)
 		return render(request, 'pages/v3/careers.html')
 
 
 class Home(View):
 	def get(self, request):
-		_set_vi_language(request)
+		set_vi_language(request)
 		return render(request, 'pages/v2/index.html')
 
 
@@ -2692,7 +2664,7 @@ class ThayGiaoThuan(View):
 
 class LandingPageB2BView(View):
 	def get(self, request):
-		_set_vi_language(request)
+		set_vi_language(request)
 		title = ''
 		if (request.LANGUAGE_CODE == 'vi'):
 			title = "ELSA 3-trong-1 - Giải pháp đào tạo tiếng Anh cho doanh nghiệp"

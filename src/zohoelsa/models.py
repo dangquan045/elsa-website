@@ -3,7 +3,7 @@ from django.utils import timezone
 from django.db import models
 import datetime
 
-# Create your models here.
+
 class Token(models.Model):
 
 	access_token = models.CharField(max_length=200)
@@ -16,6 +16,7 @@ class Token(models.Model):
 	def is_expired(self):
 		expiry = timedelta(seconds=3600).total_seconds()
 		return (timezone.now() - self.updated).total_seconds() >= expiry
+
 
 class Leads(models.Model):
 	membership = models.CharField(max_length=30)

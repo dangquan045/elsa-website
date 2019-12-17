@@ -1,0 +1,182 @@
+import os
+import mistune
+from django.shortcuts import (redirect, render)
+from django.http import (HttpResponse, HttpResponseRedirect, HttpResponseNotFound)
+import logging
+from django.conf import settings
+from django.contrib.gis.geoip2 import GeoIP2
+from django.utils import translation
+
+reader = GeoIP2(settings.GEOIP_PATH)
+logger = logging.getLogger('logdna')
+
+__all__ = ['MappingURLWeb', 'get_ip', 'get_ip_sum', 'set_vi_language', 'facebook_ids', 'get_device',
+           'sitemap', 'sitemap_en', 'sitemap_ja', 'sitemap_vi', 'unsubscribe', 'markdown_template']
+
+
+def markdown_template(name):
+    path = os.path.join(settings.TEMPLATE_PATH, name)
+    logger.info("Markdown template at %s", path)
+    with open(path) as f:
+        return mistune.markdown(f.read())
+
+
+def facebook_ids():
+    _facebook_ids = [100008323924434, 100005908800395, 100004280800176,
+                    100022093450858, 100020255105112, 100008096014534,
+                    100004996901005, 100010559449021, 100006702398079,
+                    100011655035871, 100014677876531, 100008961349328
+                    ]
+    return _facebook_ids
+
+
+def unsubscribe(request):
+    if request.method == 'GET':
+        return render(request, 'pages/unsubscribe.html')
+
+
+def get_device(request):
+    user_agent = request.META.get('HTTP_USER_AGENT', '').lower()
+    if "iphone" in user_agent.lower():
+        return "iPhone"
+    else:
+        return "!iPhone"
+
+
+def get_ip(request):
+    try:
+        x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
+        if x_forwarded_for:
+            ip = x_forwarded_for.split(',')[0]
+        else:
+            ip = request.META.get('REMOTE_ADDR')
+        if ip == '127.0.0.1':
+            return 'VN'
+        else:
+            response = reader.country(ip)
+            return response['country_code']
+    except Exception as e:
+        logger.exception("get_ip")
+        return 'US'
+
+
+def get_ip_sum(request):
+    x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
+    if x_forwarded_for:
+        ip = x_forwarded_for.split(',')[0]
+    else:
+        try:
+            ip = request.META.get('REMOTE_ADDR')
+        except Exception as e:
+            logger.debug("get remote_addr failed: ", e)
+            return ('US')
+    ip_digits = ip.split('.')
+    sum = 0
+    for i in ip_digits:
+        sum += int(i)
+    return sum
+
+
+def set_vi_language(request):
+    try:
+        if request.session[translation.LANGUAGE_SESSION_KEY]:
+            is_set_session_lang = True
+    except Exception as e:
+        is_set_session_lang = False
+    user_language = request.LANGUAGE_CODE
+
+    if not is_set_session_lang:
+        country = get_ip(request)
+        if country == 'VN':
+            user_language = 'vi'
+        elif country == 'JP':
+            user_language = 'ja'
+        else:
+            user_language = 'en'
+    translation.activate(user_language)
+    request.session[translation.LANGUAGE_SESSION_KEY] = user_language
+
+
+def sitemap(request):
+    if request.method == 'GET':
+        with open(os.path.join(settings.SITEMAP_PATH_DEFAUT, 'sitemap.xml')) as sitemap:
+            return HttpResponse(sitemap.read(), content_type='text/xml')
+
+
+def sitemap_vi(request):
+    if request.method == 'GET':
+        with open(os.path.join(settings.SITEMAP_PATH_DEFAUT, 'sitemap_vi.xml')) as sitemap_vi:
+            return HttpResponse(sitemap_vi.read(), content_type='text/xml')
+
+
+def sitemap_en(request):
+    if request.method == 'GET':
+        with open(os.path.join(settings.SITEMAP_PATH_DEFAUT, 'sitemap_en.xml')) as sitemap_en:
+            return HttpResponse(sitemap_en.read(), content_type='text/xml')
+
+
+def sitemap_ja(request):
+    if request.method == 'GET':
+        with open(os.path.join(settings.SITEMAP_PATH_DEFAUT, 'sitemap_ja.xml')) as sitemap_ja:
+            return HttpResponse(sitemap_ja.read(), content_type='text/xml')
+
+
+class MappingURLWeb:
+    type_lang = ''
+    path = ''
+
+    def __init__(self, type_lang, path):
+        self.type_lang = type_lang
+        self.path = path
+
+    def get_url_vi(self):
+        url_new = ''
+        if 'promembership' in self.path:
+            url_new = 'dang-ky-elsa-pro'
+        elif 'product-b2b' in self.path:
+            url_new = 'san-pham-danh-cho-doanh-nghiep'
+        elif 'about-us' in self.path:
+            url_new = 've-elsa'
+        elif 'introduce' in self.path:
+            url_new = 'gioi-thieu'
+        elif 'success-stories' in self.path:
+            url_new = 'cau-chuyen-thanh-cong'
+        elif 'faq' in self.path:
+            url_new = 'cau-hoi-thuong-gap'
+        elif 'career' in self.path:
+            url_new = 'tuyen-dung'
+        elif 'contact' in self.path:
+            url_new = 'lien-he'
+        elif 'product-learn-english-elsa-speak' in self.path:
+            url_new = 'san-pham-hoc-tieng-anh-elsa-speak'
+        else:
+            url_new = ''
+            return '/{}/{}'.format(self.type_lang, url_new)
+
+        return '/{}/{}/'.format(self.type_lang, url_new)
+
+    def get_url_en(self):
+        url_new = ''
+        if 'dang-ky-elsa-pro' in self.path:
+            url_new = 'promembership'
+        elif 'san-pham-danh-cho-doanh-nghiep' in self.path:
+            url_new = 'product-b2b'
+        elif 've-elsa' in self.path:
+            url_new = 'about-us'
+        elif 'gioi-thieu' in self.path:
+            url_new = 'introduce'
+        elif 'cau-chuyen-thanh-cong' in self.path:
+            url_new = 'success-stories'
+        elif 'cau-hoi-thuong-gap' in self.path:
+            url_new = 'faq'
+        elif 'tuyen-dung' in self.path:
+            url_new = 'career'
+        elif 'lien-he' in self.path:
+            url_new = 'contact'
+        elif 'san-pham-hoc-tieng-anh-elsa-speak' in self.path:
+            url_new = 'product-learn-english-elsa-speak'
+        else:
+            url_new = ''
+            return '/{}/{}'.format(self.type_lang, url_new)
+
+        return '/{}/{}/'.format(self.type_lang, url_new)

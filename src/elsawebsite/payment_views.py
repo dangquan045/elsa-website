@@ -14,9 +14,9 @@ from django.http import (HttpResponseRedirect)
 from django.shortcuts import (render)
 
 from .baseviews import BasePaymentView
-from .payment import (send_to_fpt, send_email, post_to_gsheet, convert_lead_to_deal,
+from .payment import (send_email, post_to_gsheet, convert_lead_to_deal,
                       update_payment_deal_on_zoho)
-from .utils import _getIP, get_device
+from .utils import send_to_fpt, get_ip, get_device
 from helper import profile as pf
 from .exception import UnimplementedPrice
 
@@ -52,7 +52,7 @@ class BogoSpecial(BasePaymentView):
             return math.floor((1 - (amt / 4)) * 100)
 
     def get(self, request):
-        country = _getIP(request)
+        country = get_ip(request)
         if country == 'VN':
             page_template = 'pages/paypal-vn.html'
         else:
@@ -299,7 +299,7 @@ class PayPal(BasePaymentView):
     def get(self, request):
         device = get_device(request)
 
-        country = _getIP(request)
+        country = get_ip(request)
         if country == 'VN':
             page_template = 'pages/paypal-vn.html'
         elif country == 'JP':
@@ -405,7 +405,7 @@ class Payoo(BasePaymentView):
         device = get_device(request)
         logger.debug("device: ", device)
 
-        country = _getIP(request)
+        country = get_ip(request)
         if country == 'VN':
             page_template = 'pages/payment/new-vn.html'
         elif country == 'JP':
@@ -609,7 +609,7 @@ class PayooNotify(BasePaymentView):
         device = get_device(request)
         logger.debug("device: ", device)
 
-        # country = _getIP(request)
+        # country = get_ip(request)
         country = 'VN'
         if country == 'VN':
             page_template = 'pages/paypal-vn.html'
@@ -693,7 +693,7 @@ class MomoReturn(BasePaymentView):
         device = get_device(request)
         logger.debug("device: ", device)
 
-        country = _getIP(request)
+        country = get_ip(request)
         if country == 'VN':
             page_template = 'pages/payment/new-vn.html'
         elif country == 'JP':
@@ -790,7 +790,7 @@ class MomoReturn(BasePaymentView):
         device = get_device(request)
         logger.debug("device: ", device)
 
-        country = _getIP(request)
+        country = get_ip(request)
         if country == 'VN':
             page_template = 'pages/payment/new-vn.html'
         elif country == 'JP':
