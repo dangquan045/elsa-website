@@ -103,10 +103,8 @@ def get_token():
             return refresh_token()
 
 
-def update_shipment_status(crm_id, delivery_status, reason='', zoho_access_token=None):
+def update_shipment_status(crm_id, delivery_status, reason='', zoho_access_token=get_token()):
     if delivery_status:
-        if not zoho_access_token:
-            zoho_access_token = get_token()
         url = "https://www.zohoapis.com/crm/v2/Deals/" + crm_id
         data = {
             "data": [
