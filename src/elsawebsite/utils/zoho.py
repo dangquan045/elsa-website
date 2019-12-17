@@ -94,6 +94,7 @@ def get_token():
         if t.is_expired():
             t.access_token = refresh_token()
             t.save()
+        return t.access_token
     except:
         try:
             t = Token(access_token=refresh_token())
