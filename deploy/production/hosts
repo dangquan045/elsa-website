@@ -1,1 +1,1 @@
-aws-singapore-01 ansible_ssh_host=ec2-54-255-223-48.ap-southeast-1.compute.amazonaws.com
+aws-singapore-01 ansible_ssh_host=website-host.elsanow.io
