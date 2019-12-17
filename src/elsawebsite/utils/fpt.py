@@ -64,7 +64,7 @@ def update_sms_delivery_status(crm_id, delivery_status, delivery_message):
         token = login_to_fpt()
         if order_id and delivery_message != t.delivery_message:
             if token:
-                fpt_api_url = f'{settings.SMS_SERVICE_URL}{order_id}/update-delivery-status'
+                fpt_api_url = f'{settings.SMS_SERVICE_URL}/{order_id}/update-delivery-status'
                 body = {"delivery_status": delivery_message}
                 headers = {"Authorization": 'Bearer %s' % token}
                 response = requests.post(fpt_api_url, headers=headers, json=body)
