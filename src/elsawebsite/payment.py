@@ -10,7 +10,6 @@ from oauth2client.service_account import ServiceAccountCredentials
 from django.template.loader import get_template
 from django.conf import settings
 from django.core.mail import EmailMultiAlternatives
-from django.core.mail import send_mail
 from .utilities_views import get_token
 
 
@@ -37,64 +36,6 @@ def send_email(name, to_email, voucher_list, discount_code, country):
     except Exception as e:
         logging.debug("Send Email failed: ", e)
         print("Send Email failed: ", e)
-
-
-def login_to_fpt():
-    FPT_LOGIN_URL = settings.SMS_SERVICE_URL + '/api/v1/login'
-    body = {"email": 'admin@gmail.com', "password": '123456'}
-    try:
-        response = requests.post(FPT_LOGIN_URL, json=body)
-    except Exception as e:
-        logging.exception(e)
-    token = False
-    try:
-        if json.loads(response.text)['status'] == 'success':
-            token = json.loads(response.text)['data']['token']
-    except Exception as e:
-        token = ''
-        logging.exception(e)
-
-    return token
-
-
-def send_to_fpt(name, email, voucher_list, phone, membership, payment_method):
-    token = login_to_fpt()
-    if token:
-        for voucher in voucher_list:
-            FPT_API_URL = settings.SMS_SERVICE_URL + '/api/v1/orders/create-order'
-            body = {"phone": phone, "payment_method": payment_method, "email": email, "name": name, "payment_status": 1,
-                    "delivery_status_code": 0, "product_code": membership, "voucher_code": voucher}
-            headers = {"Authorization": 'Bearer %s' % token}
-            try:
-                response = requests.post(FPT_API_URL, headers=headers, json=body)
-            except Exception as e:
-                logging.exception(e)
-
-
-def send_to_fpt_cod(name, email, phone, membership, deal_id, stage):
-    token = login_to_fpt()
-    if token:
-        FPT_API_URL = settings.SMS_SERVICE_URL + '/api/v1/orders/create-order'
-        body = {"phone": phone, "payment_method": 'COD', "email": email, "name": name, "payment_status": 0,
-                "delivery_status_code": 0, "product_code": membership, "deal_id": deal_id, "stage": stage}
-        headers = {"Authorization": 'Bearer %s' % token}
-        try:
-            response = requests.post(FPT_API_URL, headers=headers, json=body)
-        except Exception as e:
-            logging.exception(e)
-
-
-def update_cod_success(voucher_list, fpt_id):
-    token = login_to_fpt()
-    if token:
-        FPT_API_URL = settings.SMS_SERVICE_URL + '/api/v1/orders/create-order'
-        body = {"phone": phone, "payment_method": 'COD', "email": email, "name": name, "payment_status": 0,
-                "delivery_status_code": 0, "product_code": membership, "deal_id": deal_id}
-        headers = {"Authorization": 'Bearer %s' % token}
-        try:
-            response = requests.post(FPT_API_URL, headers=headers, json=body)
-        except Exception as e:
-                logging.exception(e)
 
 
 def post_to_gsheet(tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, device,

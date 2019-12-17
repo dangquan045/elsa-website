@@ -5,21 +5,17 @@ from django.views import View
 from api.models import CodID
 from zohoelsa.models import Leads
 from api.config import voucher_json, prices, discount
+from elsawebsite.utils import send_to_fpt_cod
 from elsawebsite.payment import (
-    send_to_fpt_cod,
     update_deal_on_zoho,
     send_email,
-    post_to_gsheet,
-    convert_lead_to_deal,
     get_contact_id_from_deal_zoho,
     get_info_from_contact_zoho)
 import hashlib
 import json
 import logging
 import requests
-from elsawebsite.utilities_views import (
-    refresh_token, get_token
-)
+
 
 class Vouchers(View):
     def create_voucher(self, session_token, voucher_json):
