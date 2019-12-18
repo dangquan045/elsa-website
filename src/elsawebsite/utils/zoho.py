@@ -10,12 +10,12 @@ reader = GeoIP2(settings.GEOIP_PATH)
 logger = logging.getLogger('logdna')
 
 
-__all__ = ['get_token', 'refresh_token', 'get_lead_by_lead_id', 'get_deal_from_deal_zoho', 'get_info_from_contact_zoho',
+__all__ = ['get_zoho_token', 'refresh_token', 'get_lead_by_lead_id', 'get_deal_from_deal_zoho', 'get_info_from_contact_zoho',
            'get_client_info']
 
 
 def get_client_info(record_id):
-    token = get_token()
+    token = get_zoho_token()
     client_info = {}
     url = "https://www.zohoapis.com/crm/v2/Deals/" + record_id
     headers = {"Authorization": "Zoho-oauthtoken " + token}
@@ -46,7 +46,7 @@ def get_lead_by_lead_id(lead_id, token):
 
 
 def get_deal_from_deal_zoho(record_id):
-    token = get_token()
+    token = get_zoho_token()
     url = "https://www.zohoapis.com/crm/v2/Deals/" + record_id
     headers = {"Authorization": "Zoho-oauthtoken " + token}
     try:
@@ -59,7 +59,7 @@ def get_deal_from_deal_zoho(record_id):
 
 
 def get_info_from_contact_zoho(contact_id):
-    token = get_token()
+    token = get_zoho_token()
     url = "https://www.zohoapis.com/crm/v2/Contacts/" + contact_id + "?fields=Email,Phone,Full_Name"
     headers = {"Authorization": "Zoho-oauthtoken " + token}
     try:
@@ -88,7 +88,7 @@ def refresh_token():
     return ACCESS_TOKEN
 
 
-def get_token():
+def get_zoho_token():
     try:
         t = Token.objects.last()
         if t.is_expired():
@@ -104,7 +104,7 @@ def get_token():
             return refresh_token()
 
 
-def update_shipment_status(crm_id, delivery_status, reason='', zoho_access_token=get_token()):
+def update_shipment_status(crm_id, delivery_status, reason='', zoho_access_token=get_zoho_token()):
     if delivery_status:
         url = "https://www.zohoapis.com/crm/v2/Deals/" + crm_id
         data = {

@@ -25,6 +25,18 @@
             };
             voucher = $('#discount-input').val();
             console.log(voucher);
+            let method = '';
+            if (payment.method === 1) {
+                method = 'payoo';
+            } else if (payment.method === 2) {
+                method = 'momo';
+            } else if (payment.method === 3) {
+                method = 'paypal';
+            } else if (payment.method === 5) {
+                method = 'cod'
+            } else {
+                method = 'bank'
+            }
             $.post(
                 '/check-discount',
                 {
@@ -38,6 +50,7 @@
                     'crm_id': "{{record_id}}",
                     'name': "{{name}}",
                     'type': "{{type}}",
+                    'method': method
                 },
                 function(data, status, xhr) {
                     // alert(data);
@@ -49,7 +62,16 @@
                         $('form#frmPayByPayoo input[name=OrdersForPayoo]').val(data.order_for_payoo);
                         $('form#frmPayByPayoo input[name=CheckSum]').val(data.payoo_checksum);
                     } else {
-                        $('#apply-discount-message').text(data['message']);
+                        let message = data['message'];
+                        message = message.replace('Non-existed code', 'Mã giảm giá không tồn tại')
+                        message = message.replace('The discount code', 'Mã giảm giá')
+                        message = message.replace(' not work for', ' không áp dụng cho')
+                        message = message.replace(' the prefix', ' chương trình')
+                        message = message.replace(' the currency', ' đồng tiền')
+                        message = message.replace(' the method', ' phương thức')
+                        message = message.replace(' now', ' hiện tại')
+                        message = message.replace(' cod', ' thanh toán khi nhận hàng')
+                        $('#apply-discount-message').text(message);
                         $('#apply-discount-message').show();
                     }
                 }
