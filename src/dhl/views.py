@@ -37,6 +37,7 @@ class Tracking(View):
 
     @staticmethod
     def update_sms_delivery_status(shipment_status):
+        # TODO: add throttling here to prevent crashing sms server
         fpt_access_token = fpt.login_to_fpt()
         for _id in shipment_status:
             crm_id = _id.replace("VNBWA", "")

@@ -10,6 +10,7 @@ __all__ = ['send_to_fpt', 'send_to_fpt_cod']
 
 
 def login_to_fpt():
+    # TODO: add fpt token table to save token an reused
     FPT_LOGIN_URL = settings.SMS_SERVICE_URL + '/api/v1/login'
     body = {"email": 'admin@gmail.com', "password": '123456'}
     token = ''
@@ -49,10 +50,13 @@ def send_to_fpt_cod(name, email, phone, membership, deal_id, stage):
         try:
             response = requests.post(FPT_API_URL, headers=headers, json=body)
             logger.info(f'send_to_fpt_cod: body {body} and {response.json()}')
-            order_id = response.json()['data']['id']
-            t = Shipment.objects.get(dhl_id="VNBWA" + deal_id)
-            t.fpt_sms_order_id = order_id
-            t.save()
+            if response.json()['data'] is not None:
+                order_id = response.json()['data']['id']
+                t = Shipment.objects.get(dhl_id="VNBWA" + deal_id)
+                t.fpt_sms_order_id = order_id
+                t.save()
+        except Shipment.DoesNotExist:
+            logger.warning(f'send_to_fpt_cod: dhl_id VNBWA{deal_id} not in Shipment table')
         except Exception as e:
             logger.exception('send_to_fpt_cod')
 
@@ -74,5 +78,7 @@ def update_sms_delivery_status(crm_id, delivery_status, delivery_message, token=
                     t.delivery_status = delivery_status
                     t.delivery_message = delivery_message
                     t.save()
+    except Shipment.DoesNotExist:
+        logger.warning(f'update_sms_delivery_status: dhl_id VNBWA{crm_id} not in Shipment table')
     except Exception as e:
         logger.exception('update_sms_delivery_status')
