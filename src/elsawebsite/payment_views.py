@@ -137,7 +137,7 @@ class BogoSpecial(BasePaymentView):
                                         str(membership))
                     self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code),
                                           str(membership))
-                    self.send_email(name, customer_email, voucher_list, discount_code, country)
+                    send_email(name, customer_email, voucher_list, discount_code, country)
                     return render(request, page_template,
                                   {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
                                    'discount_code': discount_code})
@@ -365,11 +365,11 @@ class PayPal(BasePaymentView):
             name = (first_name + ' ' + last_name).replace('+', ' ')
 
             if customer_country == 'VN':
-                page_template = 'pages/paypal-vn.html'
+                page_template = 'pages/payment/new-vn.html'
             elif customer_country == 'JP':
-                page_template = 'pages/paypal-jp.html'
+                page_template = 'pages/payment/new-jp.html'
             else:
-                page_template = 'pages/paypal.html'
+                page_template = 'pages/payment/new-en.html'
 
             quantity = transaction_fields['quantity']
             usd_amount = self.convert_to_usd(amt, currency)
@@ -381,9 +381,15 @@ class PayPal(BasePaymentView):
                 membership = "one_year_credit"
             voucher_json = self.get_voucher_json(
                 membership, quantity, discount_percent, discount_code, usd_amount)
+            if discount_code == 'INFKINYJA':
+                voucher_json2 = self.get_voucher_json(
+                    "three_months_credit", 1, 100, discount_code + "3MFREE", 0
+                )
             if not voucher_created:
                 session_token = self.get_session_token()
                 voucher_list = self.get_voucher(session_token, voucher_json)
+                if voucher_json2:
+                    voucher_list += self.get_voucher(session_token, voucher_json_2)
                 formatted_date = datetime.datetime.now().strftime("%Y-%m-%d")
                 self.post_to_rev_tracking(membership, voucher_list, customer_email, formatted_date,
                                           discount_code, amt, discount_percent, device)
@@ -391,7 +397,7 @@ class PayPal(BasePaymentView):
                                     membership, amt, formatted_date=formatted_date)
                 self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, discount_code,
                                       membership)
-                self.send_email(name, customer_email, voucher_list, discount_code, customer_country)
+                send_email(name, customer_email, voucher_list, discount_code, customer_country)
                 return render(request, page_template,
                               {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
                                'discount_code': discount_code})
