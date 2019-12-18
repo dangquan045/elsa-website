@@ -118,7 +118,8 @@ class BogoSpecial(BasePaymentView):
             quantity = transaction_fields['quantity']
             discount_percent = self.get_discount_percent(str(membership), float(amt))
             prefix = str(discount_code)
-            voucher_json_1 = self.get_voucher_json(membership, quantity, discount_percent, prefix, amt)
+            voucher_json_1 = self.get_voucher_json(
+                membership, quantity, discount_percent, prefix, amt)
             if str(membership) == 'lifetime_membership' or str(membership) == 'one_year_credit':
                 logger.debug("membership lifetime or one year", membership)
                 if str(membership) == 'lifetime_membership':
@@ -187,7 +188,7 @@ class PayPal(BasePaymentView):
         },
         'one_year_credit': {
             'usd': {
-                'ALL_PREFIX': (75, 23.99, 26.99, 29.99, 43.00, 52.99, 34.35, 35.99, 59.99, 38.56, 55.99, 53.02)
+                'ALL_PREFIX': (75, 23.99, 26.99, 29.99, 43.00, 52.99, 34.35, 35.99, 59.99, 38.56, 55.99, 53.02, 128.12)
             },
             'thb': {
                 'ALL_PREFIX': (1599, 1439, 1399, 1289,),
@@ -342,6 +343,7 @@ class PayPal(BasePaymentView):
             # extract transaction fields
             amt = float(transaction_fields['mc_gross'])
             membership, currency = self.get_membership_currency(amt, discount_code)
+            logger.debug("membership: %s currency %s" % (membership, currency))
             if not membership:
                 if 'option_selection1' in transaction_fields:
                     membership = transaction_fields['option_selection1']
@@ -373,7 +375,12 @@ class PayPal(BasePaymentView):
             usd_amount = self.convert_to_usd(amt, currency)
             # discount_percent = self.get_discount_percent(membership, amt, currency, discount_code)
             discount_percent = self.old_get_discount_percent(membership, amt)
-            voucher_json = self.get_voucher_json(membership, quantity, discount_percent, discount_code, usd_amount)
+            # group discount
+            if discount_code == 'APPVI03' and amt == 128.12:
+                quantity = 5
+                membership = "one_year_credit"
+            voucher_json = self.get_voucher_json(
+                membership, quantity, discount_percent, discount_code, usd_amount)
             if not voucher_created:
                 session_token = self.get_session_token()
                 voucher_list = self.get_voucher(session_token, voucher_json)
@@ -538,7 +545,8 @@ class PayooNotify(BasePaymentView):
                 customer_name = PaymentNotification['customer']['name']
                 session = base64.b64decode(session).decode('utf-8')
             except Exception as e:
-                logger.exception("/notify_payoo: Get detail from PaymentNotification {}".format(PaymentNotification))
+                logger.exception(
+                    "/notify_payoo: Get detail from PaymentNotification {}".format(PaymentNotification))
                 session = ''
                 customer_name = ''
                 tx = ''
@@ -582,16 +590,19 @@ class PayooNotify(BasePaymentView):
                 quantity = 1
                 discount_percent = self.get_discount_percent(str(membership), float(totalAmount))
                 discount_code = '%sPA' % discount_code
-                voucher_json = self.get_voucher_json(membership, quantity, discount_percent, discount_code, totalAmount)
+                voucher_json = self.get_voucher_json(
+                    membership, quantity, discount_percent, discount_code, totalAmount)
                 if not voucher_created:
                     session_token = self.get_session_token()
                     voucher_list = self.get_voucher(session_token, voucher_json)
                     self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code),
                                           str(membership))
-                    send_email(customer_name, customer_email, voucher_list, discount_code, customer_country)
+                    send_email(customer_name, customer_email, voucher_list,
+                               discount_code, customer_country)
                     post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code),
                                    str(membership), totalAmount, 'IPN', phone, 'PAYOO')
-                    send_to_fpt(customer_name, customer_email, voucher_list, phone, str(membership), 'PAYOO')
+                    send_to_fpt(customer_name, customer_email, voucher_list,
+                                phone, str(membership), 'PAYOO')
                     if type == 'DEAL':
                         update_payment_deal_on_zoho(tx, voucher_list, 'PAYOO')
                     else:
@@ -656,7 +667,8 @@ class PayooNotify(BasePaymentView):
             quantity = 1
             discount_percent = self.get_discount_percent(str(membership), float(totalAmount))
             discount_code = '%sPA' % discount_code
-            voucher_json = self.get_voucher_json(membership, quantity, discount_percent, discount_code, totalAmount)
+            voucher_json = self.get_voucher_json(
+                membership, quantity, discount_percent, discount_code, totalAmount)
 
             if not voucher_created:
                 logger.info('Payment %s by Payoo success' % type)
@@ -664,7 +676,8 @@ class PayooNotify(BasePaymentView):
                 voucher_list = self.get_voucher(session_token, voucher_json)
                 self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code),
                                       str(membership))
-                self.send_email(customer_email, customer_email, voucher_list, discount_code, country)
+                self.send_email(customer_email, customer_email,
+                                voucher_list, discount_code, country)
                 post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code),
                                str(membership), totalAmount, device, phone, 'PAYOO')
                 send_to_fpt(name, customer_email, voucher_list, phone, str(membership), 'PAYOO')
@@ -719,17 +732,18 @@ class MomoReturn(BasePaymentView):
 
         serectkey = settings.MOMO_SECRET_KEY
         rawSignature = "partnerCode=" + partnerCode + "&accessKey=" + accessKey + "&requestId=" + requestId \
-                       + "&amount=" + amount + "&orderId=" + orderId + "&orderInfo=" + orderInfo \
-                       + "&orderType=" + orderType + "&transId=" + transId + "&message=" + message \
-                       + "&localMessage=" + localMessage + "&responseTime=" + responseTime \
-                       + "&errorCode=" + errorCode + "&payType=" + payType + "&extraData=" + extraData
+            + "&amount=" + amount + "&orderId=" + orderId + "&orderInfo=" + orderInfo \
+            + "&orderType=" + orderType + "&transId=" + transId + "&message=" + message \
+            + "&localMessage=" + localMessage + "&responseTime=" + responseTime \
+            + "&errorCode=" + errorCode + "&payType=" + payType + "&extraData=" + extraData
 
         logger.info('MomoReturn rawSignature {}'.format(rawSignature))
         h = hmac.new(serectkey.encode(), rawSignature.encode(), hashlib.sha256)
         check_signature = h.hexdigest()
 
         if signature != check_signature:
-            logger.debug(f'MomoReturn Post :: signature {signature} != check_signature {check_signature}')
+            logger.debug(
+                f'MomoReturn Post :: signature {signature} != check_signature {check_signature}')
             return render(request, page_template,
                           {"error_message": "Your payment did not go through. Please try again"})
 
@@ -751,7 +765,8 @@ class MomoReturn(BasePaymentView):
             discount_percent = self.get_discount_percent(str(membership), float(amount))
             discount_code = '%sMO' % discount_code
 
-            voucher_json = self.get_voucher_json(membership, quantity, discount_percent, discount_code, amount)
+            voucher_json = self.get_voucher_json(
+                membership, quantity, discount_percent, discount_code, amount)
             try:
                 voucher_created = self.check_voucher_created(orderId)
             except Exception as e:
@@ -816,10 +831,10 @@ class MomoReturn(BasePaymentView):
 
         serectkey = settings.MOMO_SECRET_KEY
         rawSignature = "partnerCode=" + partnerCode + "&accessKey=" + accessKey + "&requestId=" + requestId \
-                       + "&amount=" + amount + "&orderId=" + orderId + "&orderInfo=" + orderInfo \
-                       + "&orderType=" + orderType + "&transId=" + transId + "&message=" + message \
-                       + "&localMessage=" + localMessage + "&responseTime=" + responseTime \
-                       + "&errorCode=" + errorCode + "&payType=" + payType + "&extraData=" + extraData
+            + "&amount=" + amount + "&orderId=" + orderId + "&orderInfo=" + orderInfo \
+            + "&orderType=" + orderType + "&transId=" + transId + "&message=" + message \
+            + "&localMessage=" + localMessage + "&responseTime=" + responseTime \
+            + "&errorCode=" + errorCode + "&payType=" + payType + "&extraData=" + extraData
         h = hmac.new(serectkey.encode(), rawSignature.encode(), hashlib.sha256)
         check_signature = h.hexdigest()
         if signature != check_signature:
