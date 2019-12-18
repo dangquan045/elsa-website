@@ -2,14 +2,13 @@ import re
 import uuid
 
 from django.http import HttpResponseRedirect
-from django.shortcuts import render, redirect
+from django.shortcuts import render
 from django.utils.http import is_safe_url
 
 from .exception import *
 from helper import profile as pf
 from influencers.models import Influencer
 import boto3
-import botocore
 import datetime
 import json
 import logging
@@ -17,7 +16,7 @@ import gspread
 import os
 import requests
 
-from boto3.dynamodb.conditions import Key, Attr
+from boto3.dynamodb.conditions import Key
 from oauth2client.service_account import ServiceAccountCredentials
 from django.utils import timezone
 from django.conf import settings
@@ -25,10 +24,7 @@ from django.contrib.gis.geoip2 import GeoIP2
 from django.core.mail import EmailMultiAlternatives
 from django.template.loader import get_template
 from django.views import View
-from .payment_portal_util import generate_momo_url, generate_payoo_order, generate_payoo_params
-from elsawebsite.utils import (
-    get_token, refresh_token
-)
+from elsawebsite.utils import generate_momo_url, generate_payoo_order, generate_payoo_params, get_zoho_token
 from zohoelsa.models import Leads
 reader = GeoIP2(settings.GEOIP_PATH)
 
@@ -48,11 +44,8 @@ class BaseView(View):
         return redirect_url
 
     @staticmethod
-    def get_oauth_token():
-        try:
-            return get_token()
-        except:
-            return refresh_token()
+    def get_zoho_token():
+        return get_zoho_token()
 
     @staticmethod
     def get_amount(membership, *args, **kwargs):
@@ -104,7 +97,7 @@ class BaseView(View):
 
     def update_lead_crm(self, record_id, street, date, city='', district='', ward=''):
         try:
-            oauth_token = self.get_oauth_token()
+            oauth_token = self.get_zoho_token()
             headers = {"Authorization": "Zoho-oauthtoken " + oauth_token}
             url = "https://www.zohoapis.com/crm/v2/Leads/" + record_id
             data = {
@@ -126,7 +119,7 @@ class BaseView(View):
                         facebook_adset='', utm_source='', utm_campaign='', utm_content='', utm_term='', gclid_field='',
                         city='', district='', ward=''):
         url = "https://www.zohoapis.com/crm/v2/Leads"
-        headers = {"Authorization": "Zoho-oauthtoken " + self.get_oauth_token()}
+        headers = {"Authorization": "Zoho-oauthtoken " + self.get_zoho_token()}
         if len(facebook_adset) < 3:
             account = ''
         elif facebook_adset[:3] == 'FA_':

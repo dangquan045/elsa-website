@@ -57,11 +57,11 @@ def send_to_fpt_cod(name, email, phone, membership, deal_id, stage):
             logger.exception('send_to_fpt_cod')
 
 
-def update_sms_delivery_status(crm_id, delivery_status, delivery_message):
+def update_sms_delivery_status(crm_id, delivery_status, delivery_message, token=login_to_fpt()):
     try:
         t = Shipment.objects.get(dhl_id="VNBWA" + crm_id)
         order_id = t.fpt_sms_order_id
-        token = login_to_fpt()
+        # token = login_to_fpt()
         if order_id and delivery_message != t.delivery_message:
             if token:
                 fpt_api_url = f'{settings.SMS_SERVICE_URL}/{order_id}/update-delivery-status'

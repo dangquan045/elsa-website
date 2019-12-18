@@ -37,13 +37,14 @@ class Tracking(View):
 
     @staticmethod
     def update_sms_delivery_status(shipment_status):
+        fpt_access_token = fpt.login_to_fpt()
         for _id in shipment_status:
             crm_id = _id.replace("VNBWA", "")
-            fpt.update_sms_delivery_status(crm_id, shipment_status[_id], delivery_status.get(shipment_status[_id]))
+            fpt.update_sms_delivery_status(crm_id, shipment_status[_id], delivery_status.get(shipment_status[_id]), token=fpt_access_token)
 
     @staticmethod
     def update_zoho(shipment_status):
-        zoho_access_token = zoho.get_token()
+        zoho_access_token = zoho.get_zoho_token()
         for _id in shipment_status:
             crm_id = _id.replace("VNBWA", "")
             response = zoho.update_shipment_status(crm_id, delivery_status.get(shipment_status[_id]),

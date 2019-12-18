@@ -31,6 +31,9 @@ class DiscountCode(models.Model):
     one_year_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     lifetime_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
 
+    allow_methods = models.CharField(max_length=100, default=None, null=True, blank=True)
+    not_allow_methods = models.CharField(max_length=100, default=None, null=True, blank=True)
+
     effective = models.DateTimeField(default=timezone.now)
     expire = models.DateTimeField(default=timezone.now)
 
@@ -40,12 +43,19 @@ class DiscountCode(models.Model):
     def __repr__(self):
         return self.code
 
+    def can_apply(self, method):
+        if self.allow_methods is not None and method not in self.allow_methods:
+            raise NotAllowMethod(f'The discount code {self.code} not work for the method {method}')
+        if self.not_allow_methods is not None and method and method in self.not_allow_methods:
+            raise NotAllowMethod(f'The discount code {self.code} not work for the method {method}')
+        return True
+
     def is_valid(self, prefix, currency):
         if self.prefix != 'all' and prefix not in self.prefix:
             raise BadPrefix(f'The discount code {self.code} not work for the prefix {prefix}')
         print(currency, self.currency)
         if self.currency != 'all' and currency not in self.currency:
-            raise BadCurrency(f'The discount code {self.code} not work for the prefix {currency}')
+            raise BadCurrency(f'The discount code {self.code} not work for the currency {currency}')
         if timezone.now() < self.effective or timezone.now() > self.expire:
             raise BadTiming(f'The discount code {self.code} not work for now')
         return True

@@ -2425,7 +2425,7 @@ class Test(View):
 		return self.hung_test(request)
 
 	def vien_test(self, request):
-		# token = Payment.get_oauth_token()
+		# token = Payment.get_zoho_token()
 		DIRNAME = os.path.dirname(__file__)
 		scope = ['https://spreadsheets.google.com/feeds','https://www.googleapis.com/auth/drive']
 		creds = ServiceAccountCredentials.from_json_keyfile_name(os.path.join(DIRNAME, 'client_secret.json'), scope)

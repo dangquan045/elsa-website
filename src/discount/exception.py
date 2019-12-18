@@ -16,3 +16,7 @@ class BadCurrency(ValueError):
 
 class BadTiming(ValueError):
     pass
+
+
+class NotAllowMethod(ValueError):
+    pass
