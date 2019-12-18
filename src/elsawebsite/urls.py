@@ -78,7 +78,8 @@ urlpatterns = [
     url(r"^new-payment-discount$", lead_views.NewPaymentDiscount.as_view(), name="new-payment-discount$"),
     url(r"^check-discount$", lead_views.DiscountAPI.as_view(), name="check-discount$"),
     url(r"^vn_louis$", landing_views.LandingPageDiscount.as_view(), name="vn_louis"),
-    url(r"^new-payment-no-online$", lead_views.NewPaymentCODBlackFriday.as_view(), name="new-payment-no-online"),
+    url(r"^new-payment-no-online$", lead_views.NewPaymentCODBlackFriday.as_view(),
+        name="new-payment-no-online"),
     url(r"^payment-noncod$", lead_views.PaymentNonCOD.as_view(), name="new-payment-noncod"),
     url(r"^new-payment-event$", lead_views.NewPaymentEvent.as_view(), name="new-payment-event"),
     url(r"^payment2$", lead_views.Payment.as_view(), name="payment2"),
@@ -166,7 +167,8 @@ urlpatterns = [
     url(r"^kevinkien$", views.KevinKien.as_view(), name="kevinkien"),
     url(r"^lekhamart$", views.LeKha.as_view(), name="lekhamart"),
     url(r"^learnwithtom$", views.LearnWithTom.as_view(), name="learnwithtom"),
-    url(r"^makeeasieryourlearning$", views.MakeEasierYourLearning.as_view(), name="makeeasieryourlearning"),
+    url(r"^makeeasieryourlearning$", views.MakeEasierYourLearning.as_view(),
+        name="makeeasieryourlearning"),
     url(r"^mailam$", views.MaiLam.as_view(), name="mailam"),
     url(r"^mikaringojuice$", views.MikaringoJuice.as_view(), name="mikaringojuice"),
     url(r"^moonesl$", views.MoonESL.as_view(), name="moonesl"),
@@ -217,6 +219,8 @@ urlpatterns = [
     # English holiday promos
     url(r"^xmasspecial$", views.XmasSpecial.as_view(), name="appspecial-new"),
     url(r"^appspecial$", views.AppSpecialEN.as_view(), name="appspecial-en"),
+    url(r"^appspecial-cd3$", views.AppSpecialCd3.as_view(), name="appspecial-cd3"),
+    url(r"^appspecial-cd4$", views.AppSpecialCd4.as_view(), name="appspecial-cd4"),
     url(r"^seac$", views.SeacTH.as_view(), name="seacthailand-en"),
     url(r"^yournextu$", views.SeacYournextu.as_view(), name="yournextu-en"),
     url(r"^promembership", views.Promembership.as_view(), name="promembership"),
@@ -306,7 +310,7 @@ urlpatterns = [
     # ==============ELSA INSTANT===============
     url(r"^elsa-instant", views.ElsaInstantView.as_view(), name="elsa-instant"),
     # ==============END==================================
-    url(r"^decemberevent2019", views.WordEventView.as_view(), name = "word-event")
+    url(r"^decemberevent2019", views.WordEventView.as_view(), name="word-event")
 ]
 
 urlpatterns += i18n_patterns(
@@ -339,9 +343,11 @@ urlpatterns += i18n_patterns(
 ) + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
 
 # admin reset password
-urlpatterns += [
-    url(r"^admin/password_reset/$", auth_views.PasswordResetView.as_view(), name="admin_password_reset"),
-    url(r"^admin/password_reset/done/$", auth_views.PasswordResetDoneView.as_view(), name="password_reset_done"),
-    url(r"^reset/<uidb64>/<token>/$", auth_views.PasswordResetConfirmView.as_view(), name="password_reset_confirm"),
-    url(r"^reset/done/$", auth_views.PasswordResetCompleteView.as_view(), name="password_reset_complete"),
-]
+# urlpatterns += [
+#     url(r"^admin/password_reset/$", auth_views.PasswordResetView.as_view(), name="admin_password_reset"),
+#     url(r"^admin/password_reset/done/$",
+#         auth_views.PasswordResetDoneView.as_view(), name="password_reset_done"),
+#     url(r"^reset/<uidb64>/<token>/$", auth_views.PasswordResetConfirmView.as_view(),
+#         name="password_reset_confirm"),
+#     url(r"^reset/done/$", auth_views.PasswordResetCompleteView.as_view(), name="password_reset_complete"),
+# ]

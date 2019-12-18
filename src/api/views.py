@@ -23,14 +23,12 @@ class Vouchers(View):
         TOKEN = settings.PRODUCTION_TOKEN
         headers = {"x-access-token": TOKEN, "x-session-token": session_token}
         body = voucher_json
-        print(body)
         try:
             response = requests.post(
                 VOUCHER_URL,
                 headers=headers,
                 json=body,
                 verify=False)
-            print("response", response.text)
             obj = json.loads(response.text)
 
             return obj["vouchers"]
@@ -221,8 +219,8 @@ class LeadToDealView(View):
                     {'msg': "invalid hash"}), content_type='application/json', status=401)
 
             if (
-                    lead_id == ''
-                    or deal_id == ''
+                lead_id == ''
+                or deal_id == ''
             ):
                 logging.warning('/api/lead-to-deal :: Lead id or Deal id is not exist')
                 return HttpResponse(json.dumps(

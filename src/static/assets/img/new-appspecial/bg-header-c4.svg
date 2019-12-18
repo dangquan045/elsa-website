@@ -1,0 +1,24 @@
+<svg width="1440" height="743" viewBox="0 0 1440 743" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 0H1440V688.766C1440 688.766 998.5 743 720 743C441.5 743 0 688.766 0 688.766V0Z" fill="url(#paint0_linear)"/>
+<mask id="mask0" mask-type="alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="743">
+<path d="M0 0H1440V688.766C1440 688.766 998.5 743 720 743C441.5 743 0 688.766 0 688.766V0Z" fill="url(#paint1_linear)"/>
+</mask>
+<g mask="url(#mask0)">
+<circle opacity="0.4" cx="1321.5" cy="666.5" r="191.5" fill="#8C5CFF"/>
+<circle opacity="0.4" cx="1295.5" cy="509.5" r="188" stroke="#8C5CFF" stroke-width="7"/>
+<circle opacity="0.2" r="61.5" transform="matrix(1 0 0 -1 1346.5 315.5)" fill="#8C5CFF"/>
+<circle opacity="0.4" cx="23.7653" cy="673.765" r="159.011" transform="rotate(39.9375 23.7653 673.765)" fill="#0072FF"/>
+<circle opacity="0.4" cx="-24.2349" cy="493.765" r="188" transform="rotate(39.9375 -24.2349 493.765)" stroke="#0072FF" stroke-width="7"/>
+</g>
+<rect opacity="0.3" x="116.196" y="274" width="112" height="112" rx="30" transform="rotate(45 116.196 274)" fill="#0072FF"/>
+<defs>
+<linearGradient id="paint0_linear" x1="720" y1="218.19" x2="720" y2="896.309" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="#FFE4E7"/>
+</linearGradient>
+<linearGradient id="paint1_linear" x1="720" y1="133.426" x2="720" y2="896.309" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="#FFE4E7"/>
+</linearGradient>
+</defs>
+</svg>
