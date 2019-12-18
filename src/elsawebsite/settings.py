@@ -307,6 +307,7 @@ MOMO_SECRET_KEY = 'KW9rrww43tojTlnr9ONb33tUZPEL3uN7'
 
 SMS_SERVICE_URL = 'http://sms.elsanow.co'
 WEBHOOK_ZOHO_TOKEN = 'ElsaZohoXXXXXXX'
+WEBHOOK_CHATFUEL_TOKEN = 'ElsaChatfuelXXXXXXX'
 
 SITEMAP_PATH_DEFAUT = os.path.join(os.path.abspath(os.path.dirname(__file__)),
 						"../templates/pages/sitemap")

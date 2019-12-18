@@ -256,7 +256,9 @@ class IntegrationChatBotView(View):
     def post(self, request):
         try:
             logger.info(
-                '/api/integration-chatbot :: request POST {}'.format(request.body))
+                '/api/integration-chatbot :: HEADER {} - BODY {}'.format(request.headers, request.body))
+            token_hook = request.headers['Token-Hook']
+            
             data = json.loads(request.body.decode('utf-8'))
         except Exception as e:
             logger.exception(
@@ -266,7 +268,12 @@ class IntegrationChatBotView(View):
                     'msg': str(e),
                     'data': {}
                 }), content_type='application/json', status=500) 
-            
+        
+        if token_hook != settings.WEBHOOK_CHATFUEL_TOKEN:
+            logger.warning('/api/integration-chatbotl :: Token hook is not exist')
+            return HttpResponse(json.dumps(
+                {'msg': "invalid hash"}), content_type='application/json', status=401)
+
         logger.info(
             '/api/integration-chatbot :: DATA {}'.format(data))
 
