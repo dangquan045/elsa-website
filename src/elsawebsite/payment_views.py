@@ -367,7 +367,7 @@ class PayPal(BasePaymentView):
             if customer_country == 'VN':
                 page_template = 'pages/payment/new-vn.html'
             elif customer_country == 'JP':
-                page_template = 'pages/payment/new-jp.html'
+                page_template = 'pages/paypal-jp.html'
             else:
                 page_template = 'pages/payment/new-en.html'
 
@@ -382,13 +382,13 @@ class PayPal(BasePaymentView):
             voucher_json = self.get_voucher_json(
                 membership, quantity, discount_percent, discount_code, usd_amount)
             if discount_code == 'INFKINYJA':
-                voucher_json2 = self.get_voucher_json(
-                    "three_months_credit", 1, 100, discount_code + "3MFREE", 0
+                voucher_json_2 = self.get_voucher_json(
+                    "three_months_credit", 1, 100, "3MFREE", 0
                 )
             if not voucher_created:
                 session_token = self.get_session_token()
                 voucher_list = self.get_voucher(session_token, voucher_json)
-                if voucher_json2:
+                if voucher_json_2:
                     voucher_list += self.get_voucher(session_token, voucher_json_2)
                 formatted_date = datetime.datetime.now().strftime("%Y-%m-%d")
                 self.post_to_rev_tracking(tx, discount_percent, voucher_list, customer_email, discount_code,
