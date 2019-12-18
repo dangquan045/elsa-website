@@ -15,6 +15,7 @@ import hashlib
 import json
 import logging
 import requests
+logger = logging.getLogger('logdna')
 
 
 class Vouchers(View):
@@ -203,7 +204,7 @@ class WebhookZoho(View):
 class LeadToDealView(View):
 
     def post(self, request):
-        logging.info(
+        logger.info(
             '/api/lead-to-deal :: POST {}'.format(dict(request.POST)))
         return HttpResponse(json.dumps(
             {'msg': 'Get deal information'}), content_type='application/json', status=200)
@@ -213,10 +214,10 @@ class LeadToDealView(View):
             token_hook = request.POST.get('Token-Hook', '')
             lead_id = request.POST.get('lead_id', '')
             deal_id = request.POST.get('deal_id', '')
-            logging.info(
+            logger.info(
                 f'/api/lead-to-deal :: Lead id: "{lead_id}" and  Deal id: "{deal_id}" and token_hook: "{token_hook}"')
             if token_hook != settings.WEBHOOK_ZOHO_TOKEN:
-                logging.warning('/api/lead-to-deal :: Token hook is not exist')
+                logger.warning('/api/lead-to-deal :: Token hook is not exist')
                 return HttpResponse(json.dumps(
                     {'msg': "invalid hash"}), content_type='application/json', status=401)
 
@@ -224,7 +225,7 @@ class LeadToDealView(View):
                     lead_id == ''
                     or deal_id == ''
             ):
-                logging.warning('/api/lead-to-deal :: Lead id or Deal id is not exist')
+                logger.warning('/api/lead-to-deal :: Lead id or Deal id is not exist')
                 return HttpResponse(json.dumps(
                     {'msg': "lead id or deal id is not exist"}), content_type='application/json', status=400)
 
@@ -232,19 +233,45 @@ class LeadToDealView(View):
                 CRMID=lead_id
             ).first()
             if not lead_obj:
-                logging.warning(f'/api/lead-to-deal :: Data is not exist with lead_id: "{lead_id}"')
+                logger.warning(f'/api/lead-to-deal :: Data is not exist with lead_id: "{lead_id}"')
                 return HttpResponse(json.dumps(
                     {'msg': "Data is not exist "}), content_type='application/json', status=404)
             try:
                 Leads.objects.filter(id=lead_obj.id).update(deal_id=deal_id)
             except Exception as e:
-                logging.exception('/api/lead-to-deal :: Update deal id into Leads Fail')
+                logger.exception('/api/lead-to-deal :: Update deal id into Leads Fail')
                 return HttpResponse(json.dumps(
                     {'msg': str(e)}), content_type='application/json', status=500)
-            logging.info('/api/lead-to-deal :: Update deal id into Leads successfully')
+            logger.info('/api/lead-to-deal :: Update deal id into Leads successfully')
             return HttpResponse(json.dumps(
                 {'msg': 'Update dead_id successfully'}), content_type='application/json', status=200)
         except Exception as e:
-            logging.exception('/api/lead-to-deal :: Server Error')
+            logger.exception('/api/lead-to-deal :: Server Error')
             return HttpResponse(json.dumps(
                 {'msg': str(e)}), content_type='application/json', status=500)
+
+
+class IntegrationChatBotView(View):
+
+    def post(self, request):
+        try:
+            logger.info(
+                '/api/integration-chatbot :: request POST {}'.format(request.body))
+            data = json.loads(request.body.decode('utf-8'))
+        except Exception as e:
+            logger.exception(
+                '/api/integration-chatbot :: Server Error {}'.format(e))
+            return HttpResponse(json.dumps(
+                {
+                    'msg': str(e),
+                    'data': {}
+                }), content_type='application/json', status=500) 
+            
+        logger.info(
+            '/api/integration-chatbot :: DATA {}'.format(data))
+
+        return HttpResponse(json.dumps(
+            {
+                'msg': 'Get information chatfuel',
+                'data': data
+            }), content_type='application/json', status=200)
