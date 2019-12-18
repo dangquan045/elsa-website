@@ -33,6 +33,7 @@ ghtk_delivery_status = {
 
 def giaohang_driver(client_info, crm_id):
     shipment_status, status, error = post_to_giaohang(client_info, crm_id)
+    logger.info(f'giaohang_driver: crm_id {crm_id} with info {client_info}')
     if shipment_status:
         new_shipment = Shipment(dhl_id="VNBWA" + crm_id,
                                 delivery_status="1",
