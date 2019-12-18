@@ -48,7 +48,7 @@ def send_to_fpt_cod(name, email, phone, membership, deal_id, stage):
         headers = {"Authorization": 'Bearer %s' % token}
         try:
             response = requests.post(FPT_API_URL, headers=headers, json=body)
-            logger.info(f'FPT_API_URL {response.json()}')
+            logger.info(f'send_to_fpt_cod: body {body} and {response.json()}')
             order_id = response.json()['data']['id']
             t = Shipment.objects.get(dhl_id="VNBWA" + deal_id)
             t.fpt_sms_order_id = order_id
@@ -62,13 +62,14 @@ def update_sms_delivery_status(crm_id, delivery_status, delivery_message, token=
         t = Shipment.objects.get(dhl_id="VNBWA" + crm_id)
         order_id = t.fpt_sms_order_id
         # token = login_to_fpt()
+        logger.info(f'update_sms_delivery_status: crm_id {crm_id} - sms_order_id {order_id}')
         if order_id and delivery_message != t.delivery_message:
             if token:
                 fpt_api_url = f'{settings.SMS_SERVICE_URL}/{order_id}/update-delivery-status'
                 body = {"delivery_status": delivery_message}
                 headers = {"Authorization": 'Bearer %s' % token}
                 response = requests.post(fpt_api_url, headers=headers, json=body)
-                logger.info(f'FPT_API_URL {response.text}')
+                logger.info(f'update_sms_delivery_status: {response.text}')
                 if response:
                     t.delivery_status = delivery_status
                     t.delivery_message = delivery_message
