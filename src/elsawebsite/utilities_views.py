@@ -20,7 +20,7 @@ from django.utils.http import is_safe_url
 from django.conf import settings
 from zohoelsa.models import Token, Leads
 from elsawebsite.utils import (
-	MappingURLWeb, get_token, refresh_token, get_lead_by_lead_id
+	MappingURLWeb, get_zoho_token, refresh_token, get_lead_by_lead_id
 )
 
 logger = logging.getLogger('logdna')

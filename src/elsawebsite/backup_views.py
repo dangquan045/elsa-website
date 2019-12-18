@@ -1352,7 +1352,7 @@ class AjaxPayment(View):
 			logger.exception(e)
 			OAUTH_TOKEN = _refreshToken()
 		try:
-			# request.session["access_token"] = Payment.get_oauth_token()
+			# request.session["access_token"] = Payment.get_zoho_token()
 			email = request.POST.get('email')
 			membership = request.POST.get('membership')
 			name = request.POST.get('name')
@@ -1735,7 +1735,7 @@ from zohoelsa.models import Leads
 from discount.models import DiscountCode, BadDiscountReducePercent, BadDiscountReduceAmount
 from .baseviews import BaseLeadView
 from elsawebsite.utils import (
-    get_token
+    get_zoho_token
 )
 from helper import profile as pf
 
@@ -1774,7 +1774,7 @@ class NewPayment(View):
 
     def get(self, request):
         try:
-            OAUTH_TOKEN = get_token()
+            OAUTH_TOKEN = get_zoho_token()
             logger.info("OAUTH_TOKEN: %s" % OAUTH_TOKEN)
         except Exception as e:
             request.session["access_token"] = self.get_oauth_token()
@@ -1888,7 +1888,7 @@ class NewPayment(View):
 
     def post(self, request):
         try:
-            OAUTH_TOKEN = get_token()
+            OAUTH_TOKEN = get_zoho_token()
             logger.info("OAUTH_TOKEN: %s" % OAUTH_TOKEN)
         except Exception as e:
             request.session["access_token"] = self.get_oauth_token()
@@ -2078,7 +2078,7 @@ class PaymentInstapage(View):
 
     def get(self, request):
         try:
-            OAUTH_TOKEN = get_token()
+            OAUTH_TOKEN = get_zoho_token()
         except Exception as e:
             logger.error(e)
             request.session["access_token"] = self.get_oauth_token()
@@ -2176,7 +2176,7 @@ class PaymentInstapage(View):
 
     def post(self, request):
         try:
-            OAUTH_TOKEN = get_token()
+            OAUTH_TOKEN = get_zoho_token()
         except Exception as e:
             logger.error(e)
             request.session["access_token"] = self.get_oauth_token()
@@ -2328,7 +2328,7 @@ class Payment(View):
 
     def get(self, request):
         try:
-            OAUTH_TOKEN = get_token()
+            OAUTH_TOKEN = get_zoho_token()
         except Exception as e:
             logger.error(e)
             request.session["access_token"] = self.get_oauth_token()
@@ -2380,7 +2380,7 @@ class Payment(View):
     def post(self, request):
 
         try:
-            OAUTH_TOKEN = get_token()
+            OAUTH_TOKEN = get_zoho_token()
         except Exception as e:
             logger.error(e)
             request.session["access_token"] = self.get_oauth_token()
@@ -2500,7 +2500,7 @@ class PaymentNew(View):
 
     def get(self, request):
         try:
-            OAUTH_TOKEN = get_token()
+            OAUTH_TOKEN = get_zoho_token()
         except Exception as e:
             logger.error(e)
             request.session["access_token"] = self.get_oauth_token()
@@ -2546,7 +2546,7 @@ class PaymentNew(View):
 
     def post(self, request):
         try:
-            OAUTH_TOKEN = get_token()
+            OAUTH_TOKEN = get_zoho_token()
         except Exception as e:
             logger.error(e)
             request.session["access_token"] = self.get_oauth_token()
@@ -2655,7 +2655,7 @@ class NewPaymentEvent(View):
 
     def get(self, request):
         try:
-            OAUTH_TOKEN = get_token()
+            OAUTH_TOKEN = get_zoho_token()
         except Exception as e:
             logger.error(e)
             request.session["access_token"] = self.get_oauth_token()
@@ -2753,7 +2753,7 @@ class NewPaymentEvent(View):
 
     def post(self, request):
         try:
-            OAUTH_TOKEN = get_token()
+            OAUTH_TOKEN = get_zoho_token()
         except Exception as e:
             logger.error(e)
             request.session["access_token"] = self.get_oauth_token()
@@ -2894,7 +2894,7 @@ class PaymentNonCOD(View):
 
     def get(self, request):
         try:
-            OAUTH_TOKEN = get_token()
+            OAUTH_TOKEN = get_zoho_token()
         except Exception as e:
             logger.error(e)
             request.session["access_token"] = self.get_oauth_token()
@@ -2994,7 +2994,7 @@ class PaymentNonCOD(View):
 
     def post(self, request):
         try:
-            OAUTH_TOKEN = get_token()
+            OAUTH_TOKEN = get_zoho_token()
         except Exception as e:
             logger.error(e)
             request.session["access_token"] = self.get_oauth_token()
@@ -3543,7 +3543,7 @@ class PaymentLead(View):
 			redirect_url = '/'
 
 		try:
-			OAUTH_TOKEN = get_token()
+			OAUTH_TOKEN = get_zoho_token()
 		except Exception as e:
 			logger.error(e)
 			request.session["access_token"] = self.get_oauth_token()
@@ -3697,7 +3697,7 @@ class AjaxPayment(View):
 
 	def post(self, request):
 		try:
-			OAUTH_TOKEN = get_token()
+			OAUTH_TOKEN = get_zoho_token()
 		except Exception as e:
 			logger.error(e)
 			OAUTH_TOKEN = refresh_token()

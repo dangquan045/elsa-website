@@ -19,7 +19,7 @@ from zohoelsa.models import Leads
 from discount.models import DiscountCode
 from .baseviews import BaseLeadView, BaseView
 from elsawebsite.utils import (
-    get_token, get_deal_from_deal_zoho, get_info_from_contact_zoho,
+    get_zoho_token, get_deal_from_deal_zoho, get_info_from_contact_zoho,
     get_lead_by_lead_id)
 
 from helper import profile as pf
@@ -92,7 +92,8 @@ class DiscountAPI(BaseView):
             'phone': request.POST.get('phone'),
             'currency': request.POST.get('currency'),
             'crm_id': request.POST.get('crm_id'),
-            'type': request.POST.get('type', 'LEAD')
+            'type': request.POST.get('type', 'LEAD'),
+            'method': request.POST.get('method', ''),
         }
         if not self.check_price(data):
             logger.debug(f'Discount Post :: Bad price')
@@ -111,6 +112,7 @@ class DiscountAPI(BaseView):
                 'message': 'Non-existed code'
             })
         try:
+            can_apply = code.can_apply(data['method'])
             is_valid = code.is_valid(data['discount_code'], data['currency'])
             new_price = str(round(code.apply_discount(float(data['price']), data['membership'])[data['membership']]))
             if is_valid:
@@ -128,6 +130,7 @@ class DiscountAPI(BaseView):
                 momo_url = {}
             return JsonResponse({
                 'status_code': 'OK',
+                'can_apply': can_apply,
                 'is_valid': is_valid,
                 'new_price': new_price,
                 **payoo_params,
@@ -379,7 +382,7 @@ class PaymentLead(BaseView):
         if not lead_id:
             return HttpResponseRedirect(redirect_url)
 
-        OAUTH_TOKEN = self.get_oauth_token()
+        OAUTH_TOKEN = self.get_zoho_token()
         lead_info = get_lead_by_lead_id(lead_id, OAUTH_TOKEN)
         logger.info("User payment by Lead with lead_id %s" % lead_id)
         if lead_info:

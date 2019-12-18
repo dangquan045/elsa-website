@@ -74,6 +74,7 @@ urlpatterns = [
     url(r"^payment1$", lead_views.Payment.as_view(), name="payment1"),
     url(r"^payment-test$", lead_views.NewPayment.as_view(), name="payment-test"),
     url(r"^new-payment$", lead_views.NewPayment.as_view(), name="new-payment"),
+    # url(r"^new-payment$", lead_views.NewPaymentDiscount.as_view(), name="new-payment"),
     url(r"^new-payment-discount$", lead_views.NewPaymentDiscount.as_view(), name="new-payment-discount$"),
     url(r"^check-discount$", lead_views.DiscountAPI.as_view(), name="check-discount$"),
     url(r"^vn_louis$", landing_views.LandingPageDiscount.as_view(), name="vn_louis"),
