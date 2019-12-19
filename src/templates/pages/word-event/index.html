@@ -146,44 +146,61 @@
             <div class="container">
                 <h2 class="text-center">Làm sao để Chơi</h2>
                 <br>
-                <h5 class="text-center fw-100" style="line-height: 30px;">19/12/2019 - 30/12/2019
-                    <br>
-                    Cuộc chơi chỉ dành cho các bạn đang sử dụng ứng dụng Android và hiện đang ở Việt Nam.
+                <h5 class="text-center fw-100" style="line-height: 30px;">
+                    Từ ngày 19/12/2019 đến 30/12/2019, hoàn tất 20 từ trong thử thách với điểm số trên 70% để có cơ hội trúng giải!
                 </h5>
                 <br><br><br><br>
-                <div class="row slider steps">
-                    <div class="col-md-4 col-sm-12">
-                        <div class="the-steps text-center">
-                            <img src="{% static 'assets/img/word-event/how_to_play/2.png'%}" alt="" class="w-100 mb-4 show_pc">
-                            <div class="number">1</div>
-                            <h3 class="mb-3">Thực Tập</h3>
-                            <p class="text-modified">Sử dụng ELSA app để luyện nói những từ được chọn của IELTS FACE
-                                OFF và khám phá điểm phát âm của bạn
-                            </p>
-                            <img src="{% static 'assets/img/word-event/how_to_play/2.png'%}" alt="" class="w-100 mb-4 show_mobile">
-                        </div>
+                
+                    
+                <div class="text-center row the-steps mb-3">
+                    <div class="col-md-4 offset-md-1">
+                        <img src="{% static 'assets/img/word-event/how_to_play/2.png'%}" alt="" class="w-100 mb-4 show_pc">
                     </div>
-                    <div class="col-md-4 col-sm-12">
-                        <div class="the-steps text-center">
-                            <img src="{% static 'assets/img/word-event/how_to_play/3.png'%}" alt="" class="w-100 mb-4 show_pc">
-                            <div class="number">2</div>
-                            <h3 class="mb-3">Chia Sẻ</h3>
-                            <p class="text-modified">Đăng tải điểm phát âm của bạn trên Facebook và hashtag
-                                #IFOS4CHALLENGE để tham gia rút thăm trúng thưởng với ELSA.</p>
-                            <img src="{% static 'assets/img/word-event/how_to_play/3.png'%}" alt="" class="w-100 mb-4 show_mobile">
-                        </div>
+                    <div class="col-md-4 offset-md-1 pt-100-hide-mob">
+                        <div class="number">1</div>
+                        <h3 class="mb-3">Thực Tập</h3>
+                        <p class="text-modified">
+                            Sử dụng ELSA app để luyện nói những từ được chọn của IELTS FACE OFF và khám phá điểm phát âm của bạn
+                        </p>
+                        <img src="{% static 'assets/img/word-event/how_to_play/2.png'%}" alt="" class="w-100 mb-4 show_mobile">
                     </div>
-                    <div class="col-md-4 col-sm-12">
-                        <div class="the-steps text-center">
-                            <img src="{% static 'assets/img/word-event/how_to_play/1.png'%}" alt="" class="w-100 mb-4 show_pc">
-                            <div class="number">3</div>
-                            <h3 class="mb-3">Trúng Thưởng</h3>
-                            <p class="text-modified">Theo dõi buổi livestream Rút thăm trên trang ELSA facebook để
-                                khám phá xem bạn thắng giải thưởng nào.
-                            </p>
-                            <img src="{% static 'assets/img/word-event/how_to_play/1.png'%}" alt="" class="w-100 mb-4 show_mobile">
-                        </div>
+                    
+                </div>
+                <div class="text-center row the-steps mb-3">
+                    <div class="col-md-5 offset-md-1">
+                        <div class="number">2</div>
+                        <h3 class="mb-3">Chia Sẻ</h3>
+                        <p class="text-modified">
+                            - Sau khi đọc hết các từ, nhấn vào nút “Chia sẻ” để đăng tải kết quả trên Facebook, ở chế độ công khai
+                            <br>
+                            - Tag fanpage @elsaspeak Việt Nam (lưu ý chọn đúng fanpage chính thức với tên “ELSA Speak Vietnam”, có dấu tick xanh & logo ELSA trên nền trắng)
+                        </p>
+                        <br>
+                        <img src="{% static 'assets/img/word-event/how_to_play/elsa-page.png'%}" alt="" class="img-w80 mb-4">
+                        <br>
+                        <p class="text-modified">
+                            *Người chơi cần hoàn thành đủ & đúng 2 điều kiện trên để tham dự bốc thăm trúng thưởng
+                        </p>
+                        <img src="{% static 'assets/img/word-event/how_to_play/3.png'%}" alt="" class="w-100 mb-4 show_mobile">
                     </div>
+                    <div class="col-md-4 offset-md-1">
+                        <img src="{% static 'assets/img/word-event/how_to_play/3.png'%}" alt="" class="w-100 mb-4 show_pc">
+                    </div>
+
+                    
+                </div>
+                <div class="row text-center the-steps">
+                    <div class="col-md-4 offset-md-1">
+                        <img src="{% static 'assets/img/word-event/how_to_play/1.png'%}" alt="" class="w-100 mb-4 show_pc">
+                    </div>
+                    <div class="col-md-5 offset-md-1 pt-100-hide-mob">
+                        <div class="number">3</div>
+                        <h3 class="mb-3">Trúng Thưởng</h3>
+                        <p class="text-modified">Theo dõi buổi livestream Rút thăm trên trang ELSA facebook để khám phá xem bạn thắng giải thưởng nào
+                        </p>
+                        <img src="{% static 'assets/img/word-event/how_to_play/1.png'%}" alt="" class="w-100 mb-4 show_mobile">
+                    </div>
+                    
                 </div>
             </div>
         </section>
