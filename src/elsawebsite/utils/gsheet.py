@@ -4,7 +4,7 @@ import gspread
 import datetime
 
 from oauth2client.service_account import ServiceAccountCredentials
-from influencers.models import Influencer
+# from influencers.models import Influencer
 logger = logging.getLogger('logdna')
 
 list_of_discount_codes = ['APPEN01', 'APPVI01', 'APPJA01', 'EMAVI01', 'EMAEN01', 'TELVI01', 'EMAENHO',
@@ -55,15 +55,7 @@ def open_sheet_by_key_v0(key='1wPEdCJgHd4-o5mV3rcOkoF47AzXEVRYrGy44yvEjK78'):
     return client.open_by_key(key)
 
 
-def post_to_gsheet_paypal(tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt='', formatted_date=''):
-    sheet = open_sheet('Automated Voucher Record').sheet1
-    month = sheet.cell(2, 8, value_render_option='FORMULA').value
-    for voucher in voucher_list:
-        row = [tx, membership, discount_percent, discount_code, voucher, customer_email, formatted_date, month, "", amt]
-        sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
-
-
-def post_to_gsheet_payoo(tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, phone,
+def post_to_gsheet_payoo(tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, device, phone,
                          method, formatted_date='', month='', price_reducing_code=''):
     sheet = open_sheet_by_key('1wPEdCJgHd4-o5mV3rcOkoF47AzXEVRYrGy44yvEjK78').sheet1
     for voucher in voucher_list:
@@ -72,8 +64,8 @@ def post_to_gsheet_payoo(tx, discount_percent, voucher_list, customer_email, dis
         sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
 
-def post_to_rev_tracking_payoo(membership, voucher_list, customer_email, discount_code, amt,
-                               discount_percent, method, phone, formatted_date='', month='', price_reducing_code=''):
+def post_to_rev_tracking_payoo(tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, device, phone,
+                         method, formatted_date='', month='', price_reducing_code=''):
 
     rev_tracking_sheet = open_sheet_by_key('1j0hSvPRHqLvdb76iyFigcCEMQGHyS_tK4GsCRoAN0Gw').get_worksheet(1)
     for voucher in voucher_list:
@@ -82,8 +74,18 @@ def post_to_rev_tracking_payoo(membership, voucher_list, customer_email, discoun
         rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
 
-def post_to_rev_tracking_paypal(membership, voucher_list, customer_email,
-                                discount_code, amt, discount_percent, device, formatted_date=''):
+def post_to_gsheet_paypal(tx, discount_percent, voucher_list, customer_email, discount_code, membership,
+                          amt='', formatted_date=''):
+    sheet = open_sheet('Automated Voucher Record').sheet1
+    month = sheet.cell(2, 8, value_render_option='FORMULA').value
+    for voucher in voucher_list:
+        row = [tx, membership, discount_percent, discount_code, voucher, customer_email, formatted_date, month, "", amt]
+        sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+
+
+def post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, customer_email, discount_code, membership,
+                                amt='', formatted_date='',
+                                device=''):
     rev_tracking_sheet = open_sheet_by_key('1j0hSvPRHqLvdb76iyFigcCEMQGHyS_tK4GsCRoAN0Gw').get_worksheet(0)
     month = rev_tracking_sheet.cell(2, 5, value_render_option='FORMULA').value
     gross_revenue = rev_tracking_sheet.cell(2, 9, value_render_option='FORMULA').value
@@ -157,3 +159,9 @@ def special_sheets(membership, voucher_list, customer_email, discount_code, amt,
                     sheet.insert_row(row, index=2)
             except Influencer.DoesNotExist:
                 logger.warning(f'Influencer not exist with discount_code {discount_code}')
+
+
+if __name__=="__main__":
+    args = ('3360854000045233547', 78.47, ['PACL63L2'], 'binhlebk08@gmail.com', 'PA', 'lifetime_membership', 84.52, '!iPhone', '0933777770', 'PAYOO')
+    kwargs = {'formatted_date': '2019-12-19', 'month': '12', 'price_reducing_code': ''}
+    post_to_gsheet_payoo(*args, **kwargs)
