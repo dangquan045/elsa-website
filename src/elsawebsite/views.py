@@ -2610,6 +2610,11 @@ class Homev2JA(View):
     def get(self, request):
         return render(request, 'pages/v2/index.html', {"JA": "translate"})
 
+class Page404View(View):
+    def get(self, request):
+        set_vi_language(request)
+        return render(request, 'pages/v2/404.html')
+
 
 class Products(View):
     def get(self, request):
