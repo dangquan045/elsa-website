@@ -114,7 +114,8 @@ payment.getPrice = function () {
     var price = payment.price;
     var pay_price = payment.price;
     var discount = 0;
-    if(payment.membership === 'one_year_credit' || payment.membership === 'lifetime_membership'){
+    // if(payment.membership === 'one_year_credit' || payment.membership === 'lifetime_membership'){
+    if(1){
         if (payment.method === 1 || payment.method === 2) {
 
         console.log(payment.membership)
