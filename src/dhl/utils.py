@@ -98,9 +98,8 @@ def post_to_dhl(dhl_fields):
     headers = {"Content-Type": "application/json"}
     response = requests.post(settings.DHL_URL + settings.LABEL_ENDPOINT,
                              headers=headers, json=dhl_fields)
-    print("==== response: %s" % response.text)
     shipment_status = json.loads(response.text)[
-                          'labelResponse']['bd']['responseStatus']['code'] == '200'
+        'labelResponse']['bd']['responseStatus']['code'] == '200'
     label_content = json.loads(response.text)[
         'labelResponse']['bd']['labels'][0]['content']
 

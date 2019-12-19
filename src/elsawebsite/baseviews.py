@@ -216,9 +216,7 @@ class BasePaymentView(BaseView):
             return 12.65
         elif membership == 'six_months_credit':
             return 10
-        elif membership == 'three_months_credit':
-            return 0
-        elif membership == 'one_month_credit':
+        elif membership == 'three_months_credit' or membershop == 'one_month_credit':
             return 0
 
     def check_voucher_created(self, tx):
@@ -245,7 +243,7 @@ class BasePaymentView(BaseView):
         LOGIN_URL = settings.VOUCHER_LOGIN_URL
         TOKEN = settings.PRODUCTION_TOKEN
         headers = {"x-access-token": TOKEN}
-        body = {"email":"voucher@elsanow.io","password":"vienvien2elsa"}
+        body = {"email": "voucher@elsanow.io", "password": "vienvien2elsa"}
         response = requests.post(LOGIN_URL, headers=headers, json=body, verify=False)
         if response.status_code == 200:
             session_token = json.loads(response.text)['session']
@@ -276,7 +274,8 @@ class BasePaymentView(BaseView):
         else:
             plaintext = get_template('emails/voucher-en.txt')
             htmly = get_template('emails/voucher-en.html')
-        d = {'name': name, 'voucher_list': voucher_list, 'discount_code':discount_code, 'customer_email': to_email}
+        d = {'name': name, 'voucher_list': voucher_list,
+             'discount_code': discount_code, 'customer_email': to_email}
         subject, from_email = 'Welcome to ELSA Pro', settings.EMAIL_HOST_USER
         to_list = ['vien@elsanow.io', to_email]
         text_content = plaintext.render(d)
@@ -287,25 +286,23 @@ class BasePaymentView(BaseView):
             msg.send()
         except Exception as e:
             logger.debug("Send Email failed: ", e)
-            logger.debug("Send Email failed: ", e)
 
     def post_to_dynamodb(self, tx, discount_percent, voucher_list, customer_email, discount_code, membership):
         table = self.get_dynamodb_table()
         now = datetime.datetime.now()
         formatted_date = now.strftime("%Y-%m-%d %H:%M")
 
-        for voucher in voucher_list:
-            table.put_item(
-                Item={
-                    'Transaction_ID' : tx,
-                    'membership_type': membership,
-                    'discount_code': discount_code,
-                    'voucher': voucher,
-                    'discount_percent': str(discount_percent),
-                    'customer_email': customer_email,
-                    'date': formatted_date
-                }
-            )
+        table.put_item(
+            Item={
+                'Transaction_ID': tx,
+                'membership_type': membership,
+                'discount_code': discount_code,
+                'voucher': voucher_list,
+                'discount_percent': str(discount_percent),
+                'customer_email': customer_email,
+                'date': formatted_date
+            }
+        )
 
     def get_voucher_list(self, tx):
         voucher_list = []
@@ -313,8 +310,9 @@ class BasePaymentView(BaseView):
         response = table.query(
             KeyConditionExpression=Key('Transaction_ID').eq(tx)
         )
-        for i in range (0, response['Count']):
-            voucher_list.append(response['Items'][0]['voucher'])
+
+        voucher_list = response['Items'][0]['voucher']
+
         return voucher_list
 
     def get_voucher_json(self, membership, quantity, discount_percent, discount_code, amt):
@@ -351,15 +349,17 @@ class BasePaymentView(BaseView):
     def get_gsheet_client(self):
         if not self.gsheet_client:
             DIRNAME = os.path.dirname(__file__)
-            scope = ['https://spreadsheets.google.com/feeds','https://www.googleapis.com/auth/drive']
-            creds = ServiceAccountCredentials.from_json_keyfile_name(os.path.join(DIRNAME, 'client_secret.json'), scope)
+            scope = ['https://spreadsheets.google.com/feeds',
+                     'https://www.googleapis.com/auth/drive']
+            creds = ServiceAccountCredentials.from_json_keyfile_name(
+                os.path.join(DIRNAME, 'client_secret.json'), scope)
             self.gsheet_client = gspread.authorize(creds)
         return self.gsheet_client
 
     @pf.run_async_in_thread  # to avoid customers have to wait to long
     @pf.exception_catch  # to stop raising exception
-    @pf.create_exception_email_notify_decorator(from_email=settings.EMAIL_HOST_USER,to_emails=('vien@elsanow.io',
-                                                                                               'hung.vu@elsanow.io'))
+    @pf.create_exception_email_notify_decorator(from_email=settings.EMAIL_HOST_USER, to_emails=('vien@elsanow.io',
+                                                                                                'hung.vu@elsanow.io'))
     @pf.create_exception_log_decorator(logger=logger,
                                        pre_message='Exception while working with gsheet',
                                        pos_message='TODO: manual re-run the above function')
@@ -371,7 +371,8 @@ class BasePaymentView(BaseView):
                                   'EMAENEM', 'EMAVIHO', 'EMAVIEM', 'EMAEND7', 'EMAVID7', 'EMAVIWE', 'EMAENWE']
 
         # change to these below on 01/2019
-        rev_tracking_sheet = client.open_by_key('1j0hSvPRHqLvdb76iyFigcCEMQGHyS_tK4GsCRoAN0Gw').get_worksheet(0)
+        rev_tracking_sheet = client.open_by_key(
+            '1j0hSvPRHqLvdb76iyFigcCEMQGHyS_tK4GsCRoAN0Gw').get_worksheet(0)
         month = rev_tracking_sheet.cell(2, 5, value_render_option='FORMULA').value
         gross_revenue = rev_tracking_sheet.cell(2, 9, value_render_option='FORMULA').value
         if device == '!iPhone':
@@ -396,7 +397,8 @@ class BasePaymentView(BaseView):
             note = ""
             rev_share = sheet.cell(2, 9, value_render_option='FORMULA').value
             for voucher in voucher_list:
-                row = [membership, voucher, customer_email, formatted_date, month, discount, usd, note, rev_share]
+                row = [membership, voucher, customer_email,
+                       formatted_date, month, discount, usd, note, rev_share]
                 sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
         elif discount_code == 'INFSABA':
@@ -407,7 +409,8 @@ class BasePaymentView(BaseView):
             note = ""
             rev_share = sheet.cell(2, 9, value_render_option='FORMULA').value
             for voucher in voucher_list:
-                row = [membership, voucher, customer_email, formatted_date, month, discount, usd, note, rev_share]
+                row = [membership, voucher, customer_email,
+                       formatted_date, month, discount, usd, note, rev_share]
                 sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
         elif discount_code == 'INFAYNIAU':
@@ -415,13 +418,13 @@ class BasePaymentView(BaseView):
             month = sheet.cell(2, 6, value_render_option='FORMULA').value
             if(membership == 'lifetime_membership'):
                 price = '90.26'
-            elif(membership =='one_year_credit'):
+            elif(membership == 'one_year_credit'):
                 price = '43.00'
             for voucher in voucher_list:
                 row = [membership, voucher, customer_email, formatted_date, price, month]
                 sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
-        elif discount_code == 'BDVNDX': #Dreamplex
+        elif discount_code == 'BDVNDX':  # Dreamplex
             sheet = client.open_by_key('1bVuL0Mpa-VTZ-o7RoXkBcxnQSshHHpDnwJHu3kcqRaQ').sheet1
             now = datetime.datetime.now()
             month = now.strftime("%m")
@@ -429,7 +432,7 @@ class BasePaymentView(BaseView):
             row = [membership, voucher, formatted_date, amt, discount_percent, month, "PayPal"]
             sheet.insert_row(row, index=2)
 
-        elif discount_code == 'BDVNCLVS': #Dreamplex
+        elif discount_code == 'BDVNCLVS':  # Dreamplex
             sheet = client.open_by_key('1wQ3S4MU0kQ_vNEYd451f6nPCUd4Y18KrVUjuBzjwBZQ').sheet1
             now = datetime.datetime.now()
             month = now.strftime("%m")
@@ -437,7 +440,7 @@ class BasePaymentView(BaseView):
             row = [membership, voucher, formatted_date, amt, discount_percent, month, "PayPal"]
             sheet.insert_row(row, index=2)
 
-        elif discount_code == 'BDVNHANNAH': #Dreamplex
+        elif discount_code == 'BDVNHANNAH':  # Dreamplex
             sheet = client.open_by_key('1XSbFA0HysIgnoGAILj6GQvon8ML_ORJtDqgMMRAJREA').sheet1
             now = datetime.datetime.now()
             month = now.strftime("%m")
@@ -445,7 +448,7 @@ class BasePaymentView(BaseView):
             row = [membership, voucher, formatted_date, amt, discount_percent, month, "PayPal"]
             sheet.insert_row(row, index=2)
 
-        elif discount_code == 'INFHOCLVN': #Dreamplex
+        elif discount_code == 'INFHOCLVN':  # Dreamplex
             sheet = client.open_by_key('1RDO13mQGmk6w7HdMFqozNnJ-lgp6eE5OSROVjXXaY3I').sheet1
             now = datetime.datetime.now()
             month = now.strftime("%m")
@@ -453,7 +456,7 @@ class BasePaymentView(BaseView):
             row = [membership, voucher, formatted_date, amt, discount_percent, month, "PayPal"]
             sheet.insert_row(row, index=2)
 
-        elif discount_code == 'INFLEKHVN': #Dreamplex
+        elif discount_code == 'INFLEKHVN':  # Dreamplex
             sheet = client.open_by_key('1Y9kIC4_7X9Kiiqou3HKBB7Ki7A23KQp6SBw88zA4WUk').sheet1
             now = datetime.datetime.now()
             month = now.strftime("%m")
@@ -461,7 +464,7 @@ class BasePaymentView(BaseView):
             row = [membership, voucher, formatted_date, amt, discount_percent, month, "PayPal"]
             sheet.insert_row(row, index=2)
 
-        elif discount_code == 'INFSINGEN': #Dreamplex
+        elif discount_code == 'INFSINGEN':  # Dreamplex
             sheet = client.open_by_key('1P_k9Yjxzem6mFnTG14c2TyO1AGA16VdFFrCcsvfriGk').sheet1
             now = datetime.datetime.now()
             month = now.strftime("%m")
@@ -469,7 +472,7 @@ class BasePaymentView(BaseView):
             row = [membership, voucher, formatted_date, amt, discount_percent, month, "PayPal"]
             sheet.insert_row(row, index=2)
 
-        elif discount_code == 'INFHTAVN': #Dreamplex
+        elif discount_code == 'INFHTAVN':  # Dreamplex
             sheet = client.open_by_key('19C_6wyTt3yJ_jhCkQSdYortB3rcbAkklyauVqcTK5Ao').sheet1
             now = datetime.datetime.now()
             month = now.strftime("%m")
@@ -477,21 +480,21 @@ class BasePaymentView(BaseView):
             row = [membership, voucher, formatted_date, amt, discount_percent, month, "PayPal"]
             sheet.insert_row(row, index=2)
 
-        elif discount_code == 'INFTHUYVN': #Dreamplex
+        elif discount_code == 'INFTHUYVN':  # Dreamplex
             sheet = client.open_by_key('1KXAXNamYEuWk6jY96iuJl6y_9tXSXgliGgrBqACrBSk').sheet1
             now = datetime.datetime.now()
             month = now.strftime("%m")
             row = [membership, voucher, formatted_date, amt, discount_percent, month, "PayPal"]
             sheet.insert_row(row, index=2)
 
-        elif discount_code == 'INFNTMDVN': #Dreamplex
+        elif discount_code == 'INFNTMDVN':  # Dreamplex
             sheet = client.open_by_key('1EkQ-zRQn8kv9rjigLyBDOE_OIG4qKktpkDRqSIdZSnk').sheet1
             now = datetime.datetime.now()
             month = now.strftime("%m")
             row = [membership, voucher, formatted_date, amt, discount_percent, month, "PayPal"]
             sheet.insert_row(row, index=2)
 
-        elif discount_code == 'INFHTVLVN': #Dreamplex
+        elif discount_code == 'INFHTVLVN':  # Dreamplex
             sheet = client.open_by_key('1AigCqu0Y-7-RoawfwyNpNHdjWH4Vxrrd1JAy87Szw1s').sheet1
             now = datetime.datetime.now()
             month = now.strftime("%m")
@@ -507,7 +510,8 @@ class BasePaymentView(BaseView):
                 row = [membership, voucher, formatted_date, amt, discount_percent, month, "PayPal"]
                 sheet.insert_row(row, index=2)
             except Exception as e:
-                logger.exception("Failed to post to gsheet for prefix %s, voucher %s, amt %s on %s" %(discount_code, voucher, amt, formatted_date))
+                logger.exception("Failed to post to gsheet for prefix %s, voucher %s, amt %s on %s" % (
+                    discount_code, voucher, amt, formatted_date))
         # need to test this flow 08/01/2019
         # influencer_rev_map = {
         #   'INFKINYJA': '1b20UK8Az-8HrDvT1TXeozHLd-LlBjAAQnKtJZhJyDME',
@@ -537,8 +541,8 @@ class BasePaymentView(BaseView):
 
     @pf.run_async_in_thread  # to avoid customers have to wait to long
     @pf.exception_catch  # to stop raising exception
-    @pf.create_exception_email_notify_decorator(from_email=settings.EMAIL_HOST_USER,to_emails=('vien@elsanow.io',
-                                                                                               'hung.vu@elsanow.io'))
+    @pf.create_exception_email_notify_decorator(from_email=settings.EMAIL_HOST_USER, to_emails=('vien@elsanow.io',
+                                                                                                'hung.vu@elsanow.io'))
     @pf.create_exception_log_decorator(logger=logger,
                                        pre_message='Exception while working with gsheet',
                                        pos_message='TODO: manual re-run the above function')
@@ -550,7 +554,8 @@ class BasePaymentView(BaseView):
         sheet = client.open('Automated Voucher Record').sheet1
         month = sheet.cell(2, 8, value_render_option='FORMULA').value
         for voucher in voucher_list:
-            row = [tx, membership, discount_percent, discount_code, voucher, customer_email, formatted_date, month, "", amt]
+            row = [tx, membership, discount_percent, discount_code,
+                   voucher, customer_email, formatted_date, month, "", amt]
             sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
 
@@ -588,10 +593,10 @@ class BaseLeadView(BaseView):
 
         # save lead to database
         lead = self.create_lead_database(name, phone, email, lead_source, membership,
-                    facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field)
+                                         facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field)
         try:
             crm_id = self.create_lead_crm(name, phone, email, lead_source, membership,
-                        facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field)
+                                          facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field)
             lead.CRMID = crm_id
             try:
                 lead.save()
@@ -617,7 +622,7 @@ class BaseLeadView(BaseView):
                           'is_mobile': self.is_mobile(request),
                           'price': int(amount_order),
                           **self.generate_payoo_params(amount_order, order_description, membership, name, phone, email, crm_id,
-                                                  discount_code),
+                                                       discount_code),
                           **self.extra_params(request)
                       })
 
