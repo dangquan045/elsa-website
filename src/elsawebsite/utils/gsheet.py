@@ -4,7 +4,7 @@ import gspread
 import datetime
 
 from oauth2client.service_account import ServiceAccountCredentials
-# from influencers.models import Influencer
+from influencers.models import Influencer
 logger = logging.getLogger('logdna')
 
 list_of_discount_codes = ['APPEN01', 'APPVI01', 'APPJA01', 'EMAVI01', 'EMAEN01', 'TELVI01', 'EMAENHO',
