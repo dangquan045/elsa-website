@@ -288,7 +288,7 @@ urlpatterns = [
     url(r"^v2/contact", views.Contactv2.as_view(), name="v2-contact"),
     url(r"^careers", views.Careersv2.as_view(), name="v2-careers"),
     url(r"^testzoho", utilities_views.TestZoho.as_view(), name="testzoho"),
-    # url(r"^home", views.Homev2.as_view(), name="home"),
+    url(r"^not-found", views.Page404View.as_view(), name="not-found"),
     # url(r"^wedding", views.Wedding.as_view(), name="wedding"),
     # url(r"^jp", views.Homev2JA.as_view(), name="jp"),
     url(r'^i18n/', include('django.conf.urls.i18n')),
