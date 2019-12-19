@@ -72,8 +72,8 @@ def post_to_gsheet_payoo(tx, discount_percent, voucher_list, customer_email, dis
         sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
 
-def post_to_rev_tracking_payoo(membership, voucher_list, customer_email, formatted_date, discount_code, amt,
-                               discount_percent, month, method, phone, price_reducing_code=''):
+def post_to_rev_tracking_payoo(membership, voucher_list, customer_email, discount_code, amt,
+                               discount_percent, method, phone, formatted_date='', month='', price_reducing_code=''):
 
     rev_tracking_sheet = open_sheet_by_key('1j0hSvPRHqLvdb76iyFigcCEMQGHyS_tK4GsCRoAN0Gw').get_worksheet(1)
     for voucher in voucher_list:
@@ -83,7 +83,7 @@ def post_to_rev_tracking_payoo(membership, voucher_list, customer_email, formatt
 
 
 def post_to_rev_tracking_paypal(membership, voucher_list, customer_email,
-                                formatted_date, discount_code, amt, discount_percent, device):
+                                discount_code, amt, discount_percent, device, formatted_date=''):
     rev_tracking_sheet = open_sheet_by_key('1j0hSvPRHqLvdb76iyFigcCEMQGHyS_tK4GsCRoAN0Gw').get_worksheet(0)
     month = rev_tracking_sheet.cell(2, 5, value_render_option='FORMULA').value
     gross_revenue = rev_tracking_sheet.cell(2, 9, value_render_option='FORMULA').value
@@ -96,10 +96,10 @@ def post_to_rev_tracking_paypal(membership, voucher_list, customer_email,
         row = [membership, voucher, customer_email, formatted_date, month,
                (discount_percent*.01), discount_code, amt, gross_revenue, device]
         rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
-    special_sheets(membership, voucher_list, customer_email, formatted_date, discount_code, amt, discount_percent)
+    special_sheets(membership, voucher_list, customer_email, discount_code, amt, discount_percent, formatted_date=formatted_date)
 
 
-def special_sheets(membership, voucher_list, customer_email, formatted_date, discount_code, amt, discount_percent):
+def special_sheets(membership, voucher_list, customer_email, discount_code, amt, discount_percent, formatted_date=''):
     influencer_rev_map_inf = {
         'INFKINYJA': '1b20UK8Az-8HrDvT1TXeozHLd-LlBjAAQnKtJZhJyDME',
         'INFSABA': '1mxcRZc1XUlHv5d9U11w_KBKustc53QM5svxit8o_pVk',
