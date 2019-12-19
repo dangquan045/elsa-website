@@ -8,7 +8,7 @@ logger = logging.getLogger('logdna')
 
 class LandingPageDiscount(View):
     template = 'vn/new_index_to_discount.html'
-    lead_source = "LP_Test_Discount"
+    lead_source = "Affiliate"
 
     def get(self, request):
         try:
@@ -32,6 +32,6 @@ class LandingPageDiscount(View):
                                                "content": content,
                                                "term": term,
                                                "lead_source": self.lead_source,
-                                               "discount_code": "TELVI",
+                                               "discount_code": "INFVN",
                                                'payment_url': '/new-payment-discount'
                                                })
