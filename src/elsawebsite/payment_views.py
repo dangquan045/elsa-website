@@ -385,8 +385,8 @@ class PayPal(BasePaymentView):
                 session_token = self.get_session_token()
                 voucher_list = self.get_voucher(session_token, voucher_json)
                 formatted_date = datetime.datetime.now().strftime("%Y-%m-%d")
-                self.post_to_rev_tracking(membership, voucher_list, customer_email, formatted_date,
-                                          discount_code, amt, discount_percent, device)
+                self.post_to_rev_tracking(tx, discount_percent, voucher_list, customer_email, discount_code,
+                                    membership, amt, formatted_date=formatted_date, device=device)
                 self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, discount_code,
                                     membership, amt, formatted_date=formatted_date)
                 self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, discount_code,
