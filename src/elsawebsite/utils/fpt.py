@@ -53,8 +53,9 @@ def send_to_fpt_cod(name, email, phone, membership, deal_id, stage):
             if response.json()['data'] is not None:
                 order_id = response.json()['data']['id']
                 t = Shipment.objects.get(dhl_id="VNBWA" + deal_id)
-                t.fpt_sms_order_id = order_id
-                t.save()
+                if not t.fpt_sms_order_id:
+                    t.fpt_sms_order_id = order_id
+                    t.save()
         except Shipment.DoesNotExist:
             logger.warning(f'send_to_fpt_cod: dhl_id VNBWA{deal_id} not in Shipment table')
         except Exception as e:

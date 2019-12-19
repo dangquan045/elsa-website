@@ -1,0 +1,159 @@
+import os
+import logging
+import gspread
+import datetime
+
+from oauth2client.service_account import ServiceAccountCredentials
+from influencers.models import Influencer
+logger = logging.getLogger('logdna')
+
+list_of_discount_codes = ['APPEN01', 'APPVI01', 'APPJA01', 'EMAVI01', 'EMAEN01', 'TELVI01', 'EMAENHO',
+                          'EMAENEM', 'EMAVIHO', 'EMAVIEM', 'EMAEND7', 'EMAVID7', 'EMAVIWE', 'EMAENWE']
+
+
+def create_new_client():
+    DIRNAME = os.path.dirname(os.path.dirname(__file__))
+    scope = ['https://spreadsheets.google.com/feeds', 'https://www.googleapis.com/auth/drive']
+    creds = ServiceAccountCredentials.from_json_keyfile_name(os.path.join(DIRNAME, 'client_secret.json'), scope)
+    return gspread.authorize(creds)
+
+
+_client = create_new_client()
+
+
+def open_sheet(sheet='Automated Voucher Record'):
+    global _client
+    if not _client:
+        _client = create_new_client()
+    else:
+        try:
+            return _client.open(sheet)
+        except gspread.exceptions.APIError:
+            _client.login()
+    return _client.open(sheet)
+
+
+def open_sheet_by_key(key='1wPEdCJgHd4-o5mV3rcOkoF47AzXEVRYrGy44yvEjK78'):
+    global _client
+    if not _client:
+        _client = create_new_client()
+    else:
+        try:
+            return _client.open_by_key(key)
+        except gspread.exceptions.APIError:
+            _client.login()
+    return _client.open_by_key(key)
+
+
+def open_sheet_v0(sheet='Automated Voucher Record'):
+    client = create_new_client()
+    return client.open(sheet)
+
+
+def open_sheet_by_key_v0(key='1wPEdCJgHd4-o5mV3rcOkoF47AzXEVRYrGy44yvEjK78'):
+    client = create_new_client()
+    return client.open_by_key(key)
+
+
+def post_to_gsheet_paypal(tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt='', formatted_date=''):
+    sheet = open_sheet('Automated Voucher Record').sheet1
+    month = sheet.cell(2, 8, value_render_option='FORMULA').value
+    for voucher in voucher_list:
+        row = [tx, membership, discount_percent, discount_code, voucher, customer_email, formatted_date, month, "", amt]
+        sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+
+
+def post_to_gsheet_payoo(tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, phone,
+                         method, formatted_date='', month='', price_reducing_code=''):
+    sheet = open_sheet_by_key('1wPEdCJgHd4-o5mV3rcOkoF47AzXEVRYrGy44yvEjK78').sheet1
+    for voucher in voucher_list:
+        row = [tx, membership, voucher, customer_email, formatted_date, str(phone), month, (discount_percent*.01), discount_code,
+               amt, amt, method, price_reducing_code]
+        sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+
+
+def post_to_rev_tracking_payoo(membership, voucher_list, customer_email, formatted_date, discount_code, amt,
+                               discount_percent, month, method, phone, price_reducing_code=''):
+
+    rev_tracking_sheet = open_sheet_by_key('1j0hSvPRHqLvdb76iyFigcCEMQGHyS_tK4GsCRoAN0Gw').get_worksheet(1)
+    for voucher in voucher_list:
+        row = [membership, voucher, customer_email, formatted_date, phone, month, (discount_percent*.01), discount_code, amt,
+               amt, '', method, price_reducing_code]
+        rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+
+
+def post_to_rev_tracking_paypal(membership, voucher_list, customer_email,
+                                formatted_date, discount_code, amt, discount_percent, device):
+    rev_tracking_sheet = open_sheet_by_key('1j0hSvPRHqLvdb76iyFigcCEMQGHyS_tK4GsCRoAN0Gw').get_worksheet(0)
+    month = rev_tracking_sheet.cell(2, 5, value_render_option='FORMULA').value
+    gross_revenue = rev_tracking_sheet.cell(2, 9, value_render_option='FORMULA').value
+    if device == '!iPhone':
+        device = 'Android'
+    else:
+        device = 'iOS'
+
+    for voucher in voucher_list:
+        row = [membership, voucher, customer_email, formatted_date, month,
+               (discount_percent*.01), discount_code, amt, gross_revenue, device]
+        rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+    special_sheets(membership, voucher_list, customer_email, formatted_date, discount_code, amt, discount_percent)
+
+
+def special_sheets(membership, voucher_list, customer_email, formatted_date, discount_code, amt, discount_percent):
+    influencer_rev_map_inf = {
+        'INFKINYJA': '1b20UK8Az-8HrDvT1TXeozHLd-LlBjAAQnKtJZhJyDME',
+        'INFSABA': '1mxcRZc1XUlHv5d9U11w_KBKustc53QM5svxit8o_pVk',
+    }
+    influencer_rev_map = {
+        'INFAYNIAU': '1QRZq3dJ8BxVrBMOJxVC9wLLAswGMXRite2BOug6dHyo',
+        'BDVNDX': '1bVuL0Mpa-VTZ-o7RoXkBcxnQSshHHpDnwJHu3kcqRaQ',
+        'BDVNCLVS': '1wQ3S4MU0kQ_vNEYd451f6nPCUd4Y18KrVUjuBzjwBZQ',
+        'BDVNHANNAH': '1XSbFA0HysIgnoGAILj6GQvon8ML_ORJtDqgMMRAJREA',
+        'INFHOCLVN': '1RDO13mQGmk6w7HdMFqozNnJ-lgp6eE5OSROVjXXaY3I',
+        'INFLEKHVN': '1Y9kIC4_7X9Kiiqou3HKBB7Ki7A23KQp6SBw88zA4WUk',
+        'INFSINGEN': '1P_k9Yjxzem6mFnTG14c2TyO1AGA16VdFFrCcsvfriGk',
+        'INFHTAVN': '19C_6wyTt3yJ_jhCkQSdYortB3rcbAkklyauVqcTK5Ao',
+        'INFTHUYVN': '1KXAXNamYEuWk6jY96iuJl6y_9tXSXgliGgrBqACrBSk',
+        'INFNTMDVN': '1EkQ-zRQn8kv9rjigLyBDOE_OIG4qKktpkDRqSIdZSnk',
+        'INFHTVLVN': '1AigCqu0Y-7-RoawfwyNpNHdjWH4Vxrrd1JAy87Szw1s',
+    }
+
+    if discount_code in influencer_rev_map_inf:
+        sheet = open_sheet_by_key(influencer_rev_map_inf[discount_code]).sheet1
+        month = sheet.cell(2, 5, value_render_option='FORMULA').value
+        discount = sheet.cell(2, 6, value_render_option='FORMULA').value
+        usd = sheet.cell(2, 7, value_render_option='FORMULA').value
+        note = ""
+        rev_share = sheet.cell(2, 9, value_render_option='FORMULA').value
+        for voucher in voucher_list:
+            row = [membership, voucher, customer_email, formatted_date, month, discount, usd, note, rev_share]
+            sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+    elif discount_code == 'INFAYNIAU':
+        sheet = open_sheet_by_key('1QRZq3dJ8BxVrBMOJxVC9wLLAswGMXRite2BOug6dHyo').sheet1
+        month = sheet.cell(2, 6, value_render_option='FORMULA').value
+        if membership == 'lifetime_membership':
+            price = '90.26'
+        elif membership == 'one_year_credit':
+            price = '43.00'
+        else:
+            price = membership
+        for voucher in voucher_list:
+            row = [membership, voucher, customer_email, formatted_date, price, month]
+            sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+    else:
+        now = datetime.datetime.now()
+        month = now.strftime("%m")
+        if discount_code in influencer_rev_map:
+            sheet = open_sheet_by_key(influencer_rev_map[discount_code]).sheet1
+            for voucher in voucher_list:
+                row = [membership, voucher, formatted_date, amt, discount_percent, month, "PayPal"]
+                sheet.insert_row(row, index=2)
+        else:
+            try:
+                influencer = Influencer.objects.get(discount_code=discount_code)
+                sheet = open_sheet_by_key(influencer.gsheet_id).sheet1
+                for voucher in voucher_list:
+                    row = [membership, voucher, formatted_date, amt, discount_percent, month, "PayPal"]
+                    sheet.insert_row(row, index=2)
+            except Influencer.DoesNotExist:
+                logger.warning(f'Influencer not exist with discount_code {discount_code}')
