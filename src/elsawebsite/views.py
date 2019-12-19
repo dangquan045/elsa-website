@@ -13,6 +13,7 @@ from django.views.generic import TemplateView
 from django.views import View
 from django.http import (HttpResponse, HttpResponseRedirect, HttpResponseNotFound)
 from .utils import *
+from .landing_views import BaseLandingView
 reader = GeoIP2(settings.GEOIP_PATH)
 
 logger = logging.getLogger('logdna')
@@ -1612,32 +1613,20 @@ class ElsaVNChinMedia(View):
                                                          })
 
 
-class ElsaVNSPECIAL(View):
+class ElsaVNSPECIAL(BaseLandingView):
     get_template = 'vn/vn_alternate_options.html'
     lead_source = 'LP2'
     url = 'vn-special'
-
-    def get(self, request):
-        facebook_adset = request.GET.get('utm_medium', '')
-        source = request.GET.get('utm_source', '')
-        campaign = request.GET.get('utm_campaign', '')
-        term = request.GET.get('utm_term')
-        content = request.GET.get('utm_content')
-        logger.info(f"User visit landing page {self.url} from adset: {facebook_adset} - "
-                    f"source: {source} - campaign: {campaign} - term: {term} - content: {content}")
-        return render(request, self.get_template , {"facebook_adset": facebook_adset,
-                                                    "source": source,
-                                                    "campaign": campaign,
-                                                    "content": content,
-                                                    "term": term,
-                                                    "lead_source": self.lead_source
-                                                    })
+    payment_url = '/new-payment'
+    prefix = 'TELVI'
 
 
 class ElsaVNSPECIALGOOGLE(ElsaVNSPECIAL):
-    get_template = 'vn/vn_alternate_options.html'
+    get_template = 'vn/vn_alternate_options_google.html'
     lead_source = 'LP02-google'
     url = 'vn-google'
+    payment_url = '/new-payment-google'
+    prefix = 'TELVI'
 
 
 class ElsaVNSPECIALPMAX(View):
@@ -1694,38 +1683,18 @@ class RegularPayment(View):
         return render(request, 'pages/thankyou.html')
 
 
-class ElsaVN(View):
+class ElsaVN(BaseLandingView):
     template = 'vn/new_index.html'
     lead_source = "LP1"
-
-    def get(self, request):
-        try:
-            facebook_adset = request.GET.get('utm_medium', '')
-            # logger.debug("facebook_adset/", type(facebook_adset), facebook_adset)
-        except Exception as e:
-            logger.debug("try getting utm_medium failed: ", e)
-            facebook_adset = " "
-
-        source = request.GET.get('utm_source', '')
-        campaign = request.GET.get('utm_campaign', '')
-        term = request.GET.get('utm_term')
-        content = request.GET.get('utm_content')
-        logger.info("User visit landing page VN from adset: {} - source: {} - campaign: {} - term: {} - content: {}".format(
-            facebook_adset, source, campaign, term, content)
-        )
-        return render(request, self.template, {"facebook_adset": facebook_adset,
-                                               "source": source,
-                                               "campaign": campaign,
-                                               "content": content,
-                                               "term": term,
-                                               "lead_source": self.lead_source,
-                                               "discount_code": "TELVI"
-                                               })
+    payment_url = '/new-payment'
+    prefix = 'TELVI'
+    url = '/vn'
 
 
 class ElsaVNCOD(ElsaVN):
     template = 'vn/new_index_cod.html'
     lead_source = "Promo-BlackFri"
+    url = '/vn-blackfriday'
 
 
 class ElsaEvent(View):
