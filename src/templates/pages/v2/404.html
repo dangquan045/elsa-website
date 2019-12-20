@@ -1,0 +1,208 @@
+{% load static %} {% load i18n %}
+<!DOCTYPE html>
+<html lang="{% if LANGUAGE_CODE == 'vi' %}vi-vn{% elif LANGUAGE_CODE == 'ja' %}ja-jp{% else %}en-vn{% endif %}">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="ELSA is the world's best way to improve your English speaking skills. Pronounce English like an American through real-world conversations on ELSA.">
+    <meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile, speak English, pronunciation, accent reduction, Elsa">
+    <meta name="author" content="ELSA Corporation">
+    <meta property="og:image" content="assets/img/backgrounds/facebook_banner-01.png">
+    <meta name="google-site-verification" content="j2PnwBs_EA6cE0-wHWFHQv172AGGFNgE-gA4Z60812U" />
+    <meta name="google-site-verification" content="CV5TWcJpnpC1jod1KPy0Zcoh-Ew18Btf_vkw7GJrFjM" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="robots" content="INDEX,FOLLOW" />
+    <meta name="revisit-after" content="1 days" />
+    <title>
+        ELSA - Not found
+    </title>
+    <link href="{% static 'assets/v2/assets/styles/bootstrap.css' %}" rel="stylesheet">
+    <link href="{% static 'assets/v2/assets/styles/style.css' %}" rel="stylesheet">
+    <link href="{% static 'assets/v2/assets/styles/custom.css' %}" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Nunito:300,400,600,700&amp;subset=vietnamese" rel="stylesheet">
+
+    <link rel="shortcut icon" href="{% static 'assets/ico.ico/favicon.ico' %}">
+</head>
+
+<body style="padding-top: 0;">
+    <nav class="elsa-navbar navbar navbar-expand-md navbar-light bg-white" style="top: 0!important;">
+		<div class="container-fluid">
+            {% if LANGUAGE_CODE == 'vi' %}
+                <a class="navbar-brand mr-4" href="/vi/" hreflang="vi-vn">
+            {% elif LANGUAGE_CODE == 'ja' %}
+                <a class="navbar-brand mr-4" href="/ja/" hreflang="ja">
+            {% else %}
+                <a class="navbar-brand mr-4" href="/en/" hreflang="en">
+            {%endif%}
+                <img src="{% static "assets/v2/assets/images/logo.svg" %}" height="41" alt="">
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-toggle="collapse"
+                data-target="#navbarSupportedContent"
+                aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav mr-auto">
+                        <li class="nav-item {%if  request.path == '/vi/' or request.path == '/en/' or request.path == '/ja/' %} active {%endif%}">
+                            {% if LANGUAGE_CODE == 'vi' %}
+                            <a class="nav-link" href="/vi" hreflang="vi-vn">{% trans 'Home' %}
+                            {%elif LANGUAGE_CODE == 'ja' %}
+                            <a class="nav-link" href="/ja" hreflang="ja">{% trans 'Home' %}
+                            {%else%}
+                            <a class="nav-link" href="/en" hreflang="en">{% trans 'Home' %}
+                            {%endif%}
+                            <span class="sr-only">(current)</span></a>
+                        </li>
+                        <li class="nav-item {%if  'san-pham-hoc-tieng-anh-elsa-speak' in request.path or 'product-learn-english-elsa-speak' in request.path %} active {%endif%}">
+                            {% if LANGUAGE_CODE == 'vi' %}
+                                <a class="nav-link" href="/vi/san-pham-hoc-tieng-anh-elsa-speak" href="vi-vn">{% trans 'Product' %}</a>
+                            {% elif LANGUAGE_CODE == 'ja' %}
+                                <a class="nav-link" href="/ja/product-learn-english-elsa-speak" href="ja">{% trans 'Product' %}</a>
+                            {% else %}
+                                <a class="nav-link" href="/en/product-learn-english-elsa-speak" href="en">{% trans 'Product' %}</a>
+                            {% endif %}
+
+                        </li>
+                        <li class="nav-item {%if  'cau-hoi-thuong-gap' in request.path or 'faq' in request.path %} active {%endif%}">
+                            {% if LANGUAGE_CODE == 'vi' %}
+                                <a class="nav-link" href="/vi/cau-hoi-thuong-gap/" hreflang="vi-vn">{% trans 'FAQs' %}</a>
+                            {% elif LANGUAGE_CODE == 'ja' %}
+                                <a class="nav-link" href="/ja/faq/" hreflang="ja">{% trans 'FAQs' %}</a>
+                            {% else %}
+                                <a class="nav-link" href="/en/faq/" hreflang="en">{% trans 'FAQs' %}</a>
+                            {% endif %}
+
+                        </li>
+                        <li 
+                            class="nav-item dropdown 
+                            {%if  'gioi-thieu' in request.path or 'lien-he' in request.path or 'tuyen-dung' in request.path or 'introduce' in request.path or 'contact' in request.path or 'career' in request.path %} active {%endif%}">
+                            <a class="nav-link" href="#" id="navbarCompanyDropdown" role="button" data-toggle="dropdown"
+                                aria-haspopup="true"
+                                aria-expanded="false">
+                                {% trans 'Company' %}
+                            </a>
+                            <div class="dropdown-menu" aria-labelledby="navbarCompanyDropdown">
+                                {% if LANGUAGE_CODE == 'vi' %}
+                                    <a class="dropdown-item d-flex align-items-center" href="/vi/gioi-thieu" hreflang="vi-vn">
+                                        <i class="elsa-icon icon-info mr-3"></i>
+                                        {% trans 'About us' %}
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center" href="/vi/lien-he/" hreflang="vi-vn">
+                                        <i class="elsa-icon icon-phone mr-3"></i>
+                                        {% trans 'Contact' %}
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center" href="/vi/tuyen-dung/" hreflang="vi-vn">
+                                        <i class="elsa-icon icon-job mr-3"></i>
+                                        {% trans 'Careers' %}
+                                    </a>
+                                {% elif LANGUAGE_CODE == 'ja' %}
+                                    <a class="dropdown-item d-flex align-items-center" href="/ja/introduce/" hreflang="ja">
+                                        <i class="elsa-icon icon-info mr-3"></i>
+                                        {% trans 'About us' %}
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center" href="/ja/contact" hreflang="ja">
+                                        <i class="elsa-icon icon-phone mr-3"></i>
+                                        {% trans 'Contact' %}
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center" href="/ja/career/" hreflang="ja">
+                                        <i class="elsa-icon icon-job mr-3"></i>
+                                        {% trans 'Careers' %}
+                                    </a>
+                                {% else %}
+                                    <a class="dropdown-item d-flex align-items-center" href="/en/introduce/" hreflang="en">
+                                        <i class="elsa-icon icon-info mr-3"></i>
+                                        {% trans 'About us' %}
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center" href="/en/contact" hreflang="en">
+                                        <i class="elsa-icon icon-phone mr-3"></i>
+                                        {% trans 'Contact' %}
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center" href="/en/career/" hreflang="en">
+                                        <i class="elsa-icon icon-job mr-3"></i>
+                                        {% trans 'Careers' %}
+                                    </a>
+                                {% endif %}
+                            </div>
+                        </li>
+                        <li class="nav-item {%if  'promembership' in request.path or 'dang-ky-elsa-pro' in request.path %} active {%endif%}" >
+                                <a class="nav-link" href="https://blog.elsaspeak.com/" target="_blank">{% trans 'Blogs' %}</a>
+                        </li>
+                        {% if LANGUAGE_CODE == 'vi' %}
+                            <li class="nav-item"><a  class="nav-link" href="/vi/dang-ky-elsa-pro/" hreflang="vi-vn">{% trans "Pro Memberships" %}</a></li>
+                        {% elif LANGUAGE_CODE == 'ja' %}
+                            <li class="nav-item"><a  class="nav-link" href="/ja/promembership/" hreflang="ja">{% trans "Pro Memberships" %}</a></li>
+                        {% else %}
+                            <li class="nav-item"><a  class="nav-link" href="/en/promembership/" hreflang="en">{% trans "Pro Memberships" %}</a></li>
+                        {% endif %}
+                </ul>
+                <div id="download-box" class="d-md-flex align-items-center ml-auto">
+
+                    <form id="languageForm" action="{% url 'set_language' %}" method="post">
+                        {% csrf_token %}
+                        <input name="next" type="hidden" value="{{ redirect_to }}" />
+                        <input name="request_path" type="hidden" value="{{request.path}}" />
+                        <input id="lang" name="language" type="hidden" value="en" />
+                    </form>
+                    <ul class="navbar-nav">
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarLanguage" role="button"
+                                        data-toggle="dropdown"
+                                        aria-haspopup="true" aria-expanded="false">
+                                            {% trans 'Languages:' %}
+                                            {% get_current_language as LANGUAGE_CODE %}
+                                            <span class="text-body font-weight-bold">
+
+                                                            {% if LANGUAGE_CODE == 'vi' %}
+                                                                            VI
+                                                            {%elif LANGUAGE_CODE == 'ja' %}
+                                                                            JA
+                                                            {% else %}
+                                                                            EN
+                                                            {% endif %}
+                                            </span>
+                            </a>
+                            <div class="dropdown-menu" aria-labelledby="navbarLanguage">
+                                <a class="dropdown-item" href="javascript:;" onclick="changeLanguage('vi')">Tiếng việt</a>
+                                <a class="dropdown-item" href="javascript:;" onclick="changeLanguage('en')">English</a>
+                                <a class="dropdown-item" href="javascript:;" onclick="changeLanguage('ja')">日本人</a>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <ul class="navbar-nav elsa-navbar--app flex-row justify-content-center">
+                        <li class="nav-item mr-3 mr-md-2 mr-lg-3">
+                            <a class="nav-link py-2 px-md-0" href="https://itunes.apple.com/us/app/elsa-speak/id1083804886">
+                                <img src="{% static "assets/v2/assets/images/app-store.svg" %}" alt="ELSA app store icon" height="44">
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link py-2 px-md-0" href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa">
+                                <img src="{% static "assets/v2/assets/images/play-store.svg" %}" alt="ELSA play store icon" height="44">
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <section class="elsa-section elsa-error text-center d-flex align-items-center">
+        <div class="container">
+            <div class="col-md-6 offset-md-1 col-xs-6 offset-xs-3 block-error">
+                <h1>Ooops....</h1>
+                <h3>We can’t seem to find the page you’re looking for.</h3>
+                <h5><b>Error code: 404</b></h5>
+            </div>
+        </div>
+    </section>
+    <script src="{% static 'assets/v2/assets/scripts/vendor.js' %}"></script>
+    <script src="{% static 'assets/v2/assets/scripts/main.js' %}"></script>
+    <script src="{% static 'assets/v2/assets/scripts/home.js' %}?v=0.0.1"></script>
+    <script src="{% static 'assets/v2/assets/scripts/faq.js' %}?v=0.0.1"></script>
+
+
+</body>
+
+</html>

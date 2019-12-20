@@ -6,54 +6,15 @@ from api.models import CodID
 from zohoelsa.models import Leads
 from api.config import voucher_json, prices, discount
 from elsawebsite.utils import send_to_fpt_cod
-from elsawebsite.payment import (
-    update_deal_on_zoho,
-    send_email,
-    get_contact_id_from_deal_zoho,
-    get_info_from_contact_zoho)
+from elsawebsite.utils import zoho
+from elsawebsite.baseviews import BasePaymentViewVN
 import hashlib
 import json
 import logging
-import requests
-
-
-class Vouchers(View):
-    def create_voucher(self, session_token, voucher_json):
-        VOUCHER_URL = settings.VOUCHER_CREATION_URL
-        TOKEN = settings.PRODUCTION_TOKEN
-        headers = {"x-access-token": TOKEN, "x-session-token": session_token}
-        body = voucher_json
-        try:
-            response = requests.post(
-                VOUCHER_URL,
-                headers=headers,
-                json=body,
-                verify=False)
-            obj = json.loads(response.text)
-
-            return obj["vouchers"]
-        except Exception as e:
-            logging.exception(e)
-
-    def get_session_token(self):
-        LOGIN_URL = settings.VOUCHER_LOGIN_URL
-        TOKEN = settings.PRODUCTION_TOKEN
-        headers = {"x-access-token": TOKEN}
-        body = {"email": "voucher@elsanow.io", "password": "vienvien2elsa"}
-        try:
-            response = requests.post(
-                LOGIN_URL, headers=headers, json=body, verify=False)
-            session_token = json.loads(response.text)['session']
-            return session_token
-        except Exception as e:
-            logging.exception(e)
-
+logger = logging.getLogger('logdna')
 
 # Create your views here.
-class FPTGetCode(View):
-    get_session_token = Vouchers.get_session_token
-    create_voucher = Vouchers.create_voucher
-
+class FPTGetCode(BasePaymentViewVN):
     def check_hash(
             self,
             hash_param,
@@ -140,19 +101,19 @@ class FPTGetCode(View):
         voucher_json["price"] = prices[membership_param]
         voucher_json["discount"] = discount[membership_param]
         session_token = self.get_session_token()
-        voucher = self.create_voucher(session_token, voucher_json)
-        contact_id = get_contact_id_from_deal_zoho(deal_id)
+        voucher = self.get_voucher(session_token, voucher_json)
+        contact_id = zoho.get_contact_id_from_deal_zoho(deal_id)
         if contact_id:
-            customer_info = get_info_from_contact_zoho(contact_id)
+            customer_info = zoho.get_info_from_contact_zoho(contact_id)
             if customer_info['Email']:
-                send_email(
+                self.send_email(
                     customer_info['Email'],
                     customer_info['Email'],
                     voucher,
                     'TELVI',
                     'VN')
 
-        update_deal_on_zoho(deal_id, voucher)
+        zoho.update_deal_on_zoho(deal_id, voucher)
         return HttpResponse(json.dumps(
             {'voucher': voucher[0]}), content_type='application/json', status=200)
 
@@ -201,7 +162,7 @@ class WebhookZoho(View):
 class LeadToDealView(View):
 
     def post(self, request):
-        logging.info(
+        logger.info(
             '/api/lead-to-deal :: POST {}'.format(dict(request.POST)))
         return HttpResponse(json.dumps(
             {'msg': 'Get deal information'}), content_type='application/json', status=200)
@@ -211,10 +172,10 @@ class LeadToDealView(View):
             token_hook = request.POST.get('Token-Hook', '')
             lead_id = request.POST.get('lead_id', '')
             deal_id = request.POST.get('deal_id', '')
-            logging.info(
+            logger.info(
                 f'/api/lead-to-deal :: Lead id: "{lead_id}" and  Deal id: "{deal_id}" and token_hook: "{token_hook}"')
             if token_hook != settings.WEBHOOK_ZOHO_TOKEN:
-                logging.warning('/api/lead-to-deal :: Token hook is not exist')
+                logger.warning('/api/lead-to-deal :: Token hook is not exist')
                 return HttpResponse(json.dumps(
                     {'msg': "invalid hash"}), content_type='application/json', status=401)
 
@@ -222,7 +183,7 @@ class LeadToDealView(View):
                 lead_id == ''
                 or deal_id == ''
             ):
-                logging.warning('/api/lead-to-deal :: Lead id or Deal id is not exist')
+                logger.warning('/api/lead-to-deal :: Lead id or Deal id is not exist')
                 return HttpResponse(json.dumps(
                     {'msg': "lead id or deal id is not exist"}), content_type='application/json', status=400)
 
@@ -230,19 +191,52 @@ class LeadToDealView(View):
                 CRMID=lead_id
             ).first()
             if not lead_obj:
-                logging.warning(f'/api/lead-to-deal :: Data is not exist with lead_id: "{lead_id}"')
+                logger.warning(f'/api/lead-to-deal :: Data is not exist with lead_id: "{lead_id}"')
                 return HttpResponse(json.dumps(
                     {'msg': "Data is not exist "}), content_type='application/json', status=404)
             try:
                 Leads.objects.filter(id=lead_obj.id).update(deal_id=deal_id)
             except Exception as e:
-                logging.exception('/api/lead-to-deal :: Update deal id into Leads Fail')
+                logger.exception('/api/lead-to-deal :: Update deal id into Leads Fail')
                 return HttpResponse(json.dumps(
                     {'msg': str(e)}), content_type='application/json', status=500)
-            logging.info('/api/lead-to-deal :: Update deal id into Leads successfully')
+            logger.info('/api/lead-to-deal :: Update deal id into Leads successfully')
             return HttpResponse(json.dumps(
                 {'msg': 'Update dead_id successfully'}), content_type='application/json', status=200)
         except Exception as e:
-            logging.exception('/api/lead-to-deal :: Server Error')
+            logger.exception('/api/lead-to-deal :: Server Error')
             return HttpResponse(json.dumps(
                 {'msg': str(e)}), content_type='application/json', status=500)
+
+
+class IntegrationChatBotView(View):
+
+    def post(self, request):
+        try:
+            logger.info(
+                '/api/integration-chatbot :: HEADER {} - BODY {}'.format(request.headers, request.body))
+            token_hook = request.headers['Token-Hook']
+
+            data = json.loads(request.body.decode('utf-8'))
+        except Exception as e:
+            logger.exception(
+                '/api/integration-chatbot :: Server Error {}'.format(e))
+            return HttpResponse(json.dumps(
+                {
+                    'msg': str(e),
+                    'data': {}
+                }), content_type='application/json', status=500)
+
+        if token_hook != settings.WEBHOOK_CHATFUEL_TOKEN:
+            logger.warning('/api/integration-chatbotl :: Token hook is not exist')
+            return HttpResponse(json.dumps(
+                {'msg': "invalid hash"}), content_type='application/json', status=401)
+
+        logger.info(
+            '/api/integration-chatbot :: DATA {}'.format(data))
+
+        return HttpResponse(json.dumps(
+            {
+                'msg': 'Get information chatfuel',
+                'data': data
+            }), content_type='application/json', status=200)

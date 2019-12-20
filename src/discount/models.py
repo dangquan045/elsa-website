@@ -16,7 +16,9 @@ def validate_percent(value):
 
 class DiscountCode(models.Model):
     code = models.CharField(max_length=20, unique=True)
+    # YOU CAN SET ALLOW CURRENCIES (USING SPACE FOR MULTIPLE VALUES), FOR ALL CURRENCY, SET currency='all'
     currency = models.CharField(max_length=100)
+    # YOU CAN SET ALLOW PREFIX (USING SPACE FOR MULTIPLE VALUES), FOR ALL PREFIX, SET prefix='all'
     prefix = models.CharField(max_length=200)
 
     one_month_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
@@ -31,6 +33,9 @@ class DiscountCode(models.Model):
     one_year_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     lifetime_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
 
+    # IF YOU WANT TO SET ALLOW METHODS (USING SPACE FOR MULTIPLE VALUES): USING FIELD allow_methods
+    # IF YOU WANT TO SET NOT ALLOW METHODS (USING SPACE FOR MULTIPLE VALUES): USING FIELD not_allow_methods
+    # SEE can_apply FUNCTION FOR LOGIC
     allow_methods = models.CharField(max_length=100, default=None, null=True, blank=True)
     not_allow_methods = models.CharField(max_length=100, default=None, null=True, blank=True)
 

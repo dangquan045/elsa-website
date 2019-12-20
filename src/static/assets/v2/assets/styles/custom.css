@@ -45,3 +45,44 @@
 .elsa-section--faq{
   padding: 5rem 0;
 }
+@media (min-width: 768px) {
+    .elsa-section.elsa-error {
+        padding-top: 6.125rem;
+        padding-bottom: 6.125rem;
+    }
+}
+@media (min-width: 992px){
+    .elsa-section.elsa-error {
+        min-height: 100%;
+    }
+}
+@media (max-width: 992px){
+    .elsa-section.elsa-error {
+        padding: 10rem 0!important;
+    }
+    .block-error h1{
+        font-size: 3rem!important;
+    }
+    .block-error h3{
+        font-size: 1.5rem!important;
+    }
+}
+.elsa-section.elsa-error {
+    background: url(../images/hero-error.png) no-repeat bottom;
+    -webkit-background-size: 100% auto;
+    -moz-background-size: 100% auto;
+    -o-background-size: 100% auto;
+    background-size: 100% auto;
+}
+.block-error{
+    text-align: left;
+}
+.block-error h1{
+    font-size: 4rem;
+    font-weight: 200;
+}
+.block-error h3{
+    font-size: 2rem;
+    font-weight: 100;
+}
+

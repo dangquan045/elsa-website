@@ -66,6 +66,15 @@ urlpatterns = [
     url(r"^thankyou$", views.RegularPayment.as_view(), name="thankyou"),
     url(r"^unsubscribe$", views.unsubscribe, name="unsubscribe"),
 
+
+    # Pair campaign - payment custom price
+    # ---------------------
+    # url(r"^vn-blackfriday$", views.ElsaVNCOD.as_view(), name="vn-cod"),
+    # url(r"^new-payment-no-online$", lead_views.NewPaymentCODBlackFriday.as_view(), name="new-payment-no-online"),
+    # ---------------------
+    url(r"^vn-google$", views.ElsaVNSPECIALGOOGLE.as_view(), name="vn-google$"),
+    url(r"^new-payment-google$", lead_views.NewPaymentGoogle.as_view(), name="new-payment-google"),
+
     # UTILITIES
     url(r"^zoho$", utilities_views.Zoho.as_view(), name="zoho"),
     url(r"^giaohang$", utilities_views.GiaoHang.as_view(), name="giaohang"),
@@ -77,9 +86,7 @@ urlpatterns = [
     # url(r"^new-payment$", lead_views.NewPaymentDiscount.as_view(), name="new-payment"),
     url(r"^new-payment-discount$", lead_views.NewPaymentDiscount.as_view(), name="new-payment-discount$"),
     url(r"^check-discount$", lead_views.DiscountAPI.as_view(), name="check-discount$"),
-    url(r"^vn_louis$", landing_views.LandingPageDiscount.as_view(), name="vn_louis"),
-    url(r"^new-payment-no-online$", lead_views.NewPaymentCODBlackFriday.as_view(),
-        name="new-payment-no-online"),
+    url(r"^inf$", landing_views.LandingPageDiscount.as_view(), name="inf"),
     url(r"^payment-noncod$", lead_views.PaymentNonCOD.as_view(), name="new-payment-noncod"),
     url(r"^new-payment-event$", lead_views.NewPaymentEvent.as_view(), name="new-payment-event"),
     url(r"^payment2$", lead_views.Payment.as_view(), name="payment2"),
@@ -253,7 +260,6 @@ urlpatterns = [
     url(r"^op$", views.Adgo.as_view(), name="op"),
     url(r"^op1$", views.OnlinePayment.as_view(), name="onlinepayment1"),
     url(r"^vn$", views.ElsaVN.as_view(), name="vn"),
-    url(r"^vn-blackfriday$", views.ElsaVNCOD.as_view(), name="vn-cod"),
     url(r"^event$", views.ElsaEvent.as_view(), name="vn"),
     url(r"^vn-test$", views.ElsaVNTest.as_view(), name="vn"),
     url(r"^vn-special$", views.ElsaVNSPECIAL.as_view(), name="vn-special"),
@@ -288,7 +294,7 @@ urlpatterns = [
     url(r"^v2/contact", views.Contactv2.as_view(), name="v2-contact"),
     url(r"^careers", views.Careersv2.as_view(), name="v2-careers"),
     url(r"^testzoho", utilities_views.TestZoho.as_view(), name="testzoho"),
-    # url(r"^home", views.Homev2.as_view(), name="home"),
+    url(r"^not-found", views.Page404View.as_view(), name="not-found"),
     # url(r"^wedding", views.Wedding.as_view(), name="wedding"),
     # url(r"^jp", views.Homev2JA.as_view(), name="jp"),
     url(r'^i18n/', include('django.conf.urls.i18n')),

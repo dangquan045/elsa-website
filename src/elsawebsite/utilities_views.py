@@ -107,16 +107,7 @@ class Zoho(View):
 	def post(self, request):
 		record_id = request.POST.get('record_id')
 		street = request.POST.get('Street')
-		url = "https://www.zohoapis.com/crm/v2/Leads/" + record_id
-
-		OAUTH_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
-		headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
-		data = {
-			"data": [{"Street": street, }],
-			"wf_trigger": "true"
-		}
-		response = requests.put(url, json=data, headers=headers)
-		logger.info("Zoho update response.text: %s" % response.text)
+		zoho.update_lead_street(record_id, street)
 		return render(request, 'vn/pay_now_payment_GET.html')
 
 

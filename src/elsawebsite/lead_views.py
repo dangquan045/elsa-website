@@ -1,3 +1,7 @@
+"""
+This is dedicated for providing payment pages for submitted user
+It is expected to using only NewPayment views (and its child views) and remove others views
+"""
 import datetime
 import json
 import logging
@@ -18,10 +22,7 @@ from django.conf import settings
 from zohoelsa.models import Leads
 from discount.models import DiscountCode
 from .baseviews import BaseLeadView, BaseView
-from elsawebsite.utils import (
-    get_zoho_token, get_deal_from_deal_zoho, get_info_from_contact_zoho,
-    get_lead_by_lead_id)
-
+from .utils import zoho
 from helper import profile as pf
 
 
@@ -40,7 +41,28 @@ log_cookie_all_view_function = pf.create_log_cookie_decorator_for_class(logger=l
 class NewPayment(BaseLeadView):
     get_template = 'vn/pay_now_payment_GET.html'
     post_template = 'vn/pay_now_payment_POST.html'
+    # post_template = 'vn/payment/pay_now_discount_template.html'
     paypal_ID = '2PJCQ3AV6RLFA'
+
+
+@log_cookie_all_view_function
+class NewPaymentGoogle(NewPayment):
+    def get_amount(self, membership, *args, **kwargs):
+        amount_order = '1965000'  # reduced 30k
+        order_description = 'Khóa học nói tiếng Anh ELSA Speak Không giới hạn'
+        if membership == 'one_year_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 năm'
+            amount_order = '765000'  # reduced 30k
+        if membership == 'six_months_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
+            amount_order = '439000'
+        if membership == 'three_months_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 3 tháng'
+            amount_order = '289000'
+        if membership == 'one_month_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 tháng'
+            amount_order = '99000'
+        return order_description, amount_order
 
 
 @log_cookie_all_view_function
@@ -80,7 +102,19 @@ class DiscountAPI(BaseView):
             return False
         return True
 
+    @staticmethod
+    def update_utm_source(data):
+        # update lead to database
+        try:
+            lead = Leads.objects.get(CRMID=data['crm_id'])
+            lead.utm_source = data['voucher']
+            lead.save()
+        except Exception as e:
+            logger.exception('update lead utm_source database fail')
+        zoho.update_utm_source_lead(data['crm_id'], data['voucher'])
+
     def post(self, request):
+
         logger.info(f'Discount Post :: {dict(request.POST)}')
         data = {
             'voucher': request.POST.get('voucher'),
@@ -125,6 +159,7 @@ class DiscountAPI(BaseView):
                 momo_url = {'momo_url': self.generate_momo_url(data['crm_id'], data['membership'], new_price, order_description,
                                                   data['discount_code'], data['email'], data['phone'], data['name'],
                                                   data['type'])}
+                self.update_utm_source(data)
             else:
                 payoo_params = {}
                 momo_url = {}
@@ -147,10 +182,19 @@ class DiscountAPI(BaseView):
 
 @log_cookie_all_view_function
 class NewPaymentDiscount(NewPayment):
+    """
+    This view is used for Influencers to promote their fan with discount code
+    For Tracking, need to set `lead_source_default`, `prefix_default`
+    utm_source need to be update to database and crm when user using discount code
+    """
     get_template = 'vn/pay_now_payment_GET.html'
     post_template = 'vn/payment/pay_now_discount_template.html'
+    utm_source_default = 'HANASLEIXS'  # this is first Affiliate using discount code feature
+    lead_source_default = 'Affiliate'
+    prefix_default = 'INFVN'
 
     # def get(self, request):
+    # # To test
     #     return render(request, self.post_template,
     #           {
     #               'paypal_ID': 'paypal_ID',
@@ -184,9 +228,10 @@ class Payment(BaseLeadView):
     post_template = 'vn/thank_pay_now_payment_POST.html'
     paypal_ID = '2PJCQ3AV6RLFA'
     add_payoo_param = False
+    prefix_default = ''
 
-    def get_discount_code(self, request):
-        return request.POST.get('lead_source')
+    def get_discount_code(self, request, prefix_default=''):
+        return request.POST.get('lead_source', prefix_default)
 
 
 @log_cookie_all_view_function
@@ -195,12 +240,13 @@ class PaymentNew(BaseLeadView):
     post_template = 'vn/pay_now_new_payment_POST.html'
     paypal_ID = '2PJCQ3AV6RLFA'
     add_payoo_param = False
+    prefix_default = ''
 
     def extra_params(self, request):
         return {'tracking_instapage': request.GET.get('id', 15002536)}
 
-    def get_discount_code(self, request):
-        return request.POST.get('lead_source')
+    def get_discount_code(self, request, prefix_default=''):
+        return request.POST.get('lead_source', prefix_default)
 
 
 class MomoUrl(BaseView):
@@ -314,13 +360,13 @@ class PaymentDeal(BaseView):
         redirect_url = self.redirect_url(request)
         if not deal_id:
             return HttpResponseRedirect(redirect_url)
-        deal_info = get_deal_from_deal_zoho(deal_id)
+        deal_info = zoho.get_deal_from_deal_zoho(deal_id)
         logger.info("User payment by Deal with deal_id: %s" % deal_id)
         if deal_info:
             logger.info("User payment by Deal, deal info: %s" % deal_info)
             discount_code = 'TELVI'
             try:
-                customer_info = get_info_from_contact_zoho(deal_info['Contact_Name']['id'])
+                customer_info = zoho.get_info_from_contact_zoho(deal_info['Contact_Name']['id'])
                 membership = 'lifetime_membership'
                 if deal_info['Package_sold'].lower() == 'khoá học nói tiếng anh elsa 1 năm':
                     membership = 'one_year_credit'
@@ -383,7 +429,7 @@ class PaymentLead(BaseView):
             return HttpResponseRedirect(redirect_url)
 
         OAUTH_TOKEN = self.get_zoho_token()
-        lead_info = get_lead_by_lead_id(lead_id, OAUTH_TOKEN)
+        lead_info = zoho.get_lead_by_lead_id(lead_id, OAUTH_TOKEN)
         logger.info("User payment by Lead with lead_id %s" % lead_id)
         if lead_info:
             logger.info("User payment by Lead, lead info: %s" % lead_info)
