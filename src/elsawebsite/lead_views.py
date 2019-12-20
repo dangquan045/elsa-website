@@ -40,8 +40,8 @@ log_cookie_all_view_function = pf.create_log_cookie_decorator_for_class(logger=l
 @log_cookie_all_view_function
 class NewPayment(BaseLeadView):
     get_template = 'vn/pay_now_payment_GET.html'
-    # post_template = 'vn/pay_now_payment_POST.html'
-    post_template = 'vn/payment/pay_now_discount_template.html'
+    post_template = 'vn/pay_now_payment_POST.html'
+    # post_template = 'vn/payment/pay_now_discount_template.html'
     paypal_ID = '2PJCQ3AV6RLFA'
 
 
