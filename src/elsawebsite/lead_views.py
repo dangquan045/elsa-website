@@ -48,14 +48,14 @@ class NewPayment(BaseLeadView):
 @log_cookie_all_view_function
 class NewPaymentGoogle(NewPayment):
     def get_amount(self, membership, *args, **kwargs):
-        amount_order = '1965000'
+        amount_order = '1965000'  # reduced 30k
         order_description = 'Khóa học nói tiếng Anh ELSA Speak Không giới hạn'
         if membership == 'one_year_credit':
             order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 năm'
-            amount_order = '765000'
+            amount_order = '765000'  # reduced 30k
         if membership == 'six_months_credit':
             order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
-            amount_order = '409000'
+            amount_order = '439000'
         if membership == 'three_months_credit':
             order_description = 'Khóa học nói tiếng Anh ELSA Speak 3 tháng'
             amount_order = '289000'
