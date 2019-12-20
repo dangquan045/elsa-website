@@ -388,7 +388,7 @@ class PayPal(BasePaymentView):
                 self.post_to_rev_tracking(tx, discount_percent, voucher_list, customer_email, discount_code,
                                     membership, amt, formatted_date=formatted_date, device=device)
                 self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, discount_code,
-                                    membership, amt, formatted_date=formatted_date)
+                                    membership, amt, formatted_date=formatted_date, device=device)
                 self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, discount_code,
                                       membership)
                 self.send_email(name, customer_email, voucher_list, discount_code, customer_country)

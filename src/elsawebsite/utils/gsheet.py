@@ -11,6 +11,11 @@ list_of_discount_codes = ['APPEN01', 'APPVI01', 'APPJA01', 'EMAVI01', 'EMAEN01',
                           'EMAENEM', 'EMAVIHO', 'EMAVIEM', 'EMAEND7', 'EMAVID7', 'EMAVIWE', 'EMAENWE']
 
 
+AUTOMATED_VOUCHER_RECORD_PAYPAL_NAME = 'Automated Voucher Record'
+AUTOMATED_VOUCHER_RECORD_PAYOO_ID = '1wPEdCJgHd4-o5mV3rcOkoF47AzXEVRYrGy44yvEjK78'
+REV_TRACKING_ID = '1j0hSvPRHqLvdb76iyFigcCEMQGHyS_tK4GsCRoAN0Gw'
+
+
 def create_new_client():
     DIRNAME = os.path.dirname(os.path.dirname(__file__))
     scope = ['https://spreadsheets.google.com/feeds', 'https://www.googleapis.com/auth/drive']
@@ -21,7 +26,7 @@ def create_new_client():
 _client = create_new_client()
 
 
-def open_sheet(sheet='Automated Voucher Record', worksheet=0):
+def open_sheet(sheet, worksheet=0):
     global _client
     if not _client:
         _client = create_new_client()
@@ -33,7 +38,7 @@ def open_sheet(sheet='Automated Voucher Record', worksheet=0):
     return _client.open(sheet).get_worksheet(worksheet)
 
 
-def open_sheet_by_key(key='1wPEdCJgHd4-o5mV3rcOkoF47AzXEVRYrGy44yvEjK78', worksheet=0):
+def open_sheet_by_key(key, worksheet=0):
     global _client
     if not _client:
         _client = create_new_client()
@@ -45,19 +50,19 @@ def open_sheet_by_key(key='1wPEdCJgHd4-o5mV3rcOkoF47AzXEVRYrGy44yvEjK78', worksh
     return _client.open_by_key(key).get_worksheet(worksheet)
 
 
-def open_sheet_v0(sheet='Automated Voucher Record', worksheet=0):
+def open_sheet_v0(sheet, worksheet=0):
     client = create_new_client()
     return client.open(sheet).get_worksheet(worksheet)
 
 
-def open_sheet_by_key_v0(key='1wPEdCJgHd4-o5mV3rcOkoF47AzXEVRYrGy44yvEjK78', worksheet=0):
+def open_sheet_by_key_v0(key, worksheet=0):
     client = create_new_client()
     return client.open_by_key(key).get_worksheet(worksheet)
 
 
 def post_to_gsheet_payoo(tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, device, phone,
                          method, formatted_date='', month='', price_reducing_code=''):
-    sheet = open_sheet_by_key('1wPEdCJgHd4-o5mV3rcOkoF47AzXEVRYrGy44yvEjK78', worksheet=0)
+    sheet = open_sheet_by_key(AUTOMATED_VOUCHER_RECORD_PAYOO_ID, worksheet=0)
     for voucher in voucher_list:
         row = [tx, membership, voucher, customer_email, formatted_date, str(phone), month, (discount_percent*.01), discount_code,
                amt, amt, method, price_reducing_code]
@@ -67,7 +72,7 @@ def post_to_gsheet_payoo(tx, discount_percent, voucher_list, customer_email, dis
 def post_to_rev_tracking_payoo(tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, device, phone,
                          method, formatted_date='', month='', price_reducing_code=''):
 
-    rev_tracking_sheet = open_sheet_by_key('1j0hSvPRHqLvdb76iyFigcCEMQGHyS_tK4GsCRoAN0Gw', worksheet=1)
+    rev_tracking_sheet = open_sheet_by_key(REV_TRACKING_ID, worksheet=1)
     for voucher in voucher_list:
         row = [membership, voucher, customer_email, formatted_date, phone, month, (discount_percent*.01), discount_code, amt,
                amt, '', method, price_reducing_code]
@@ -75,8 +80,9 @@ def post_to_rev_tracking_payoo(tx, discount_percent, voucher_list, customer_emai
 
 
 def post_to_gsheet_paypal(tx, discount_percent, voucher_list, customer_email, discount_code, membership,
-                          amt='', formatted_date=''):
-    sheet = open_sheet('Automated Voucher Record', worksheet=0)
+                          amt='', formatted_date=''
+                          , device=''):
+    sheet = open_sheet(AUTOMATED_VOUCHER_RECORD_PAYPAL_NAME, worksheet=0)
     month = sheet.cell(2, 8, value_render_option='FORMULA').value
     for voucher in voucher_list:
         row = [tx, membership, discount_percent, discount_code, voucher, customer_email, formatted_date, month, "", amt]
@@ -86,7 +92,7 @@ def post_to_gsheet_paypal(tx, discount_percent, voucher_list, customer_email, di
 def post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, customer_email, discount_code, membership,
                                 amt='', formatted_date='',
                                 device=''):
-    rev_tracking_sheet = open_sheet_by_key('1j0hSvPRHqLvdb76iyFigcCEMQGHyS_tK4GsCRoAN0Gw', worksheet=0)
+    rev_tracking_sheet = open_sheet_by_key(REV_TRACKING_ID, worksheet=0)
     month = rev_tracking_sheet.cell(2, 5, value_render_option='FORMULA').value
     gross_revenue = rev_tracking_sheet.cell(2, 9, value_render_option='FORMULA').value
     if device == '!iPhone':
@@ -162,6 +168,6 @@ def special_sheets(membership, voucher_list, customer_email, discount_code, amt,
 
 
 if __name__=="__main__":
-    args = ('3360854000045233547', 78.47, ['PACL63L2'], 'binhlebk08@gmail.com', 'PA', 'lifetime_membership', 84.52, '!iPhone', '0933777770', 'PAYOO')
-    kwargs = {'formatted_date': '2019-12-19', 'month': '12', 'price_reducing_code': ''}
-    post_to_gsheet_payoo(*args, **kwargs)
+    args = ('77556530X4211025X', -20, ['APPEN01CIWFDA'], 'fordmarcos@gmail.com', 'APPEN01', 'one_year_credit', 35.99)
+    kwargs={'formatted_date': '2019-12-20', 'device': '!iPhone'}
+    post_to_rev_tracking_paypal(*args, **kwargs)
