@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2019-12-02 08:52+0000\n"
+"POT-Creation-Date: 2019-12-20 01:59+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,51 +18,51 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: elsawebsite/settings.py:258
+#: elsawebsite/settings.py:271
 msgid "English"
 msgstr ""
 
-#: elsawebsite/settings.py:259
+#: elsawebsite/settings.py:272
 msgid "表示言語"
 msgstr ""
 
-#: elsawebsite/settings.py:260
+#: elsawebsite/settings.py:273
 msgid "Tiếng Việt"
 msgstr ""
 
-#: elsawebsite/urls.py:317
+#: elsawebsite/urls.py:327
 msgid "^contact/"
 msgstr "^lien-he/"
 
-#: elsawebsite/urls.py:318
+#: elsawebsite/urls.py:328
 msgid "^promembership/"
 msgstr "^dang-ky-elsa-pro/"
 
-#: elsawebsite/urls.py:326
+#: elsawebsite/urls.py:336
 msgid "^product-b2b/"
 msgstr "^san-pham-danh-cho-doanh-nghiep/"
 
-#: elsawebsite/urls.py:327
+#: elsawebsite/urls.py:337
 msgid "^success-stories/"
 msgstr "^cau-chuyen-thanh-cong/"
 
-#: elsawebsite/urls.py:328
+#: elsawebsite/urls.py:338
 msgid "^about-us/"
 msgstr "^ve-elsa"
 
-#: elsawebsite/urls.py:329
+#: elsawebsite/urls.py:339
 msgid "^introduce/"
 msgstr "^gioi-thieu"
 
-#: elsawebsite/urls.py:330
+#: elsawebsite/urls.py:340
 msgid "^career/"
 msgstr "^tuyen-dung/"
 
-#: elsawebsite/urls.py:331
+#: elsawebsite/urls.py:341
 msgid "^product-learn-english-elsa-speak/"
 msgstr "^san-pham-hoc-tieng-anh-elsa-speak/"
 
-#: elsawebsite/urls.py:332
+#: elsawebsite/urls.py:342
 msgid "^faq/"
 msgstr "^cau-hoi-thuong-gap/"
 
@@ -70,8 +70,10 @@ msgstr "^cau-hoi-thuong-gap/"
 msgid "B2B Solution"
 msgstr "Giải pháp B2B"
 
-#: templates/pages/b2b/index.html:63 templates/pages/base.html:283
-#: templates/pages/base.html:296 templates/pages/base.html:309
+#: templates/pages/b2b/index.html:63 templates/pages/base.html:263
+#: templates/pages/base.html:280 templates/pages/base.html:297
+#: templates/pages/v2/404.html:89 templates/pages/v2/404.html:102
+#: templates/pages/v2/404.html:115
 msgid "About us"
 msgstr "Về chúng tôi"
 
@@ -428,76 +430,134 @@ msgid "India"
 msgstr "Ấn Độ"
 
 #: templates/pages/base.html:243 templates/pages/base.html:245
-#: templates/pages/base.html:247 templates/pages/base.html:413
-msgid "Home"
-msgstr "Trang chủ"
-
-#: templates/pages/base.html:253 templates/pages/base.html:255
-#: templates/pages/base.html:257 templates/pages/base.html:416
+#: templates/pages/base.html:247 templates/pages/base.html:525
+#: templates/pages/v2/404.html:59 templates/pages/v2/404.html:61
+#: templates/pages/v2/404.html:63
 msgid "Product"
 msgstr "Sản phẩm"
 
-#: templates/pages/base.html:263 templates/pages/base.html:265
-#: templates/pages/base.html:267 templates/pages/base.html:418
-msgid "FAQs"
-msgstr "Câu hỏi thường gặp"
-
-#: templates/pages/base.html:277 templates/pages/base.html:437
+#: templates/pages/base.html:257 templates/pages/base.html:546
+#: templates/pages/v2/404.html:83
 msgid "Company"
 msgstr "Công ty"
 
-#: templates/pages/base.html:287 templates/pages/base.html:300
-#: templates/pages/base.html:313
+#: templates/pages/base.html:267 templates/pages/base.html:284
+#: templates/pages/base.html:301 templates/pages/v2/404.html:93
+#: templates/pages/v2/404.html:106 templates/pages/v2/404.html:119
 msgid "Contact"
 msgstr "Liên hệ"
 
-#: templates/pages/base.html:291 templates/pages/base.html:304
-#: templates/pages/base.html:317 templates/pages/base.html:438
+#: templates/pages/base.html:271 templates/pages/base.html:288
+#: templates/pages/base.html:305 templates/pages/base.html:527
+#: templates/pages/v2/404.html:69 templates/pages/v2/404.html:71
+#: templates/pages/v2/404.html:73
+msgid "FAQs"
+msgstr "Câu hỏi thường gặp"
+
+#: templates/pages/base.html:275 templates/pages/base.html:292
+#: templates/pages/base.html:309 templates/pages/base.html:547
+#: templates/pages/v2/404.html:97 templates/pages/v2/404.html:110
+#: templates/pages/v2/404.html:123
 msgid "Careers"
 msgstr "Tuyển dụng"
 
-#: templates/pages/base.html:323 templates/pages/base.html:440
-msgid "Blogs"
-msgstr ""
+#: templates/pages/base.html:319
+msgid "English Learning"
+msgstr "Học Tiếng Anh"
 
-#: templates/pages/base.html:326 templates/pages/base.html:328
-#: templates/pages/base.html:330 templates/pages/base.html:417
+#: templates/pages/base.html:325 templates/pages/base.html:342
+#: templates/pages/base.html:359
+msgid "Daily Conversations"
+msgstr "Học Tiếng Anh giao tiếp"
+
+#: templates/pages/base.html:329 templates/pages/base.html:346
+#: templates/pages/base.html:363
+msgid "Listening"
+msgstr "Luyện nghe Tiếng Anh"
+
+#: templates/pages/base.html:333 templates/pages/base.html:350
+#: templates/pages/base.html:367
+msgid "Speaking"
+msgstr "Luyện nói Tiếng Anh"
+
+#: templates/pages/base.html:337 templates/pages/base.html:354
+#: templates/pages/base.html:371
+msgid "ELSA Speak"
+msgstr "Học Tiếng Anh cùng ELSA"
+
+#: templates/pages/base.html:381
+msgid "News - promotion"
+msgstr "Tin tức - Khuyến mãi"
+
+#: templates/pages/base.html:387 templates/pages/base.html:400
+#: templates/pages/base.html:413
+msgid "News"
+msgstr "Bản tin ELSA"
+
+#: templates/pages/base.html:391 templates/pages/base.html:404
+#: templates/pages/base.html:417
+msgid "Promotion"
+msgstr "Khuyến mãi"
+
+#: templates/pages/base.html:395 templates/pages/base.html:408
+#: templates/pages/base.html:421
+msgid "Features and New Updates"
+msgstr "Tính năng và cập nhật"
+
+#: templates/pages/base.html:427 templates/pages/base.html:429
+#: templates/pages/base.html:431 templates/pages/base.html:526
+#: templates/pages/v2/404.html:132 templates/pages/v2/404.html:134
+#: templates/pages/v2/404.html:136
 msgid "Pro Memberships"
 msgstr "Gói ELSA PRO"
 
-#: templates/pages/base.html:347
+#: templates/pages/base.html:435 templates/pages/base.html:437
+#: templates/pages/base.html:439
+msgid "For Business"
+msgstr "Dành cho doanh nghiệp"
+
+#: templates/pages/base.html:456 templates/pages/v2/404.html:153
 msgid "Languages:"
 msgstr ""
 
-#: templates/pages/base.html:405
+#: templates/pages/base.html:514
 msgid "Working Hours (GMT+7): 09:00 AM - 18:00 PM (Monday - Friday)"
 msgstr ""
 
-#: templates/pages/base.html:406
+#: templates/pages/base.html:515
 msgid "Office in Vietnam:"
 msgstr "Tại Việt Nam: <br/>CÔNG TY TNHH ELSA"
 
-#: templates/pages/base.html:407
+#: templates/pages/base.html:516
 msgid "ELSA Co.Ltd, 453/123 Le Van Sy, Ward 12, District 3, HCMC"
 msgstr "453/123 Lê Văn Sỹ, Phường 12, Quận 3, TP.HCM"
 
-#: templates/pages/base.html:425
+#: templates/pages/base.html:522 templates/pages/v2/404.html:49
+#: templates/pages/v2/404.html:51 templates/pages/v2/404.html:53
+msgid "Home"
+msgstr "Trang chủ"
+
+#: templates/pages/base.html:534
 msgid "Terms"
 msgstr "Điều khoản"
 
-#: templates/pages/base.html:439 templates/pages/v2/contact.html:12
+#: templates/pages/base.html:548 templates/pages/v2/contact.html:12
 msgid "Contact us"
 msgstr "Liên hệ"
 
-#: templates/pages/base.html:448
+#: templates/pages/base.html:549 templates/pages/v2/404.html:129
+msgid "Blogs"
+msgstr ""
+
+#: templates/pages/base.html:557
 msgid "Privacy"
 msgstr "Bảo mật"
 
-#: templates/pages/base.html:453
+#: templates/pages/base.html:562
 msgid "Newsletter"
 msgstr "Thư điện tử"
 
-#: templates/pages/base.html:455
+#: templates/pages/base.html:564
 msgid ""
 "Please enter your email if want to receive updates on our progress. We won't "
 "spam you, ever."
@@ -505,13 +565,13 @@ msgstr ""
 "Vui lòng nhập email của bạn nếu bạn muốn nhận thông tin cập nhật về lộ trình "
 "của chúng tôi. Chắc chắn bạn sẽ không bị làm phiền, không bao giờ"
 
-#: templates/pages/base.html:459
+#: templates/pages/base.html:568
 #, fuzzy
 #| msgid "Your email"
 msgid " Your Email "
 msgstr "Email"
 
-#: templates/pages/base.html:467
+#: templates/pages/base.html:576
 msgid "ELSA © 2018 All rights reserved"
 msgstr ""
 "© 2018 - Bản quyền thuộc Công Ty TNHH ELSA <br/> Giấy phép ĐKKD số "
@@ -839,6 +899,7 @@ msgstr ""
 "Điều Khiển."
 
 #: templates/pages/v2/index.html:227
+#: templates/promo_campaigns/appspecial-cd3.html:427
 msgid "Contact Us"
 msgstr "Liên hệ ngay"
 
@@ -966,6 +1027,26 @@ msgid ""
 msgstr ""
 "ELSA chỉ cho bạn cách phát âm các thành ngữ, các câu, mẩu hội thoại phổ biến "
 "trong tiếng Anh. Hay cả những câu 'cưa cẩm' sến sẩm."
+
+#: templates/promo_campaigns/appspecial-cd3.html:443
+msgid "Working Hours:"
+msgstr ""
+
+#: templates/promo_campaigns/appspecial-cd3.html:444
+msgid "(GMT+7) 9:00 - 18:00 Monday to Friday"
+msgstr ""
+
+#~ msgid "Learn English Communication"
+#~ msgstr "Phát âm chuẩn giọng Mỹ"
+
+#~ msgid "Learn English Listening"
+#~ msgstr "Luyện nghe Tiếng Anh"
+
+#~ msgid "Learn English Speaking"
+#~ msgstr "Luyện nói Tiếng Anh"
+
+#~ msgid "Learn English with ELSA"
+#~ msgstr "Học Tiếng Anh với ELSA"
 
 #, fuzzy
 #~| msgid ""

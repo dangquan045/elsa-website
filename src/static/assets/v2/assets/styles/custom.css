@@ -85,4 +85,6 @@
     font-size: 2rem;
     font-weight: 100;
 }
-
+.icon-question:before { content: "\EA17" }
+.icon-listen:before { content: "\EA16"}
+.icon-speak:before { content: "\EA15"}
