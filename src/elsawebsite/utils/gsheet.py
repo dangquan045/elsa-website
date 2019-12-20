@@ -21,43 +21,43 @@ def create_new_client():
 _client = create_new_client()
 
 
-def open_sheet(sheet='Automated Voucher Record'):
+def open_sheet(sheet='Automated Voucher Record', worksheet=0):
     global _client
     if not _client:
         _client = create_new_client()
     else:
         try:
-            return _client.open(sheet)
+            return _client.open(sheet).get_worksheet(worksheet)
         except gspread.exceptions.APIError:
             _client.login()
-    return _client.open(sheet)
+    return _client.open(sheet).get_worksheet(worksheet)
 
 
-def open_sheet_by_key(key='1wPEdCJgHd4-o5mV3rcOkoF47AzXEVRYrGy44yvEjK78'):
+def open_sheet_by_key(key='1wPEdCJgHd4-o5mV3rcOkoF47AzXEVRYrGy44yvEjK78', worksheet=0):
     global _client
     if not _client:
         _client = create_new_client()
     else:
         try:
-            return _client.open_by_key(key)
+            return _client.open_by_key(key).get_worksheet(worksheet)
         except gspread.exceptions.APIError:
             _client.login()
-    return _client.open_by_key(key)
+    return _client.open_by_key(key).get_worksheet(worksheet)
 
 
-def open_sheet_v0(sheet='Automated Voucher Record'):
+def open_sheet_v0(sheet='Automated Voucher Record', worksheet=0):
     client = create_new_client()
-    return client.open(sheet)
+    return client.open(sheet).get_worksheet(worksheet)
 
 
-def open_sheet_by_key_v0(key='1wPEdCJgHd4-o5mV3rcOkoF47AzXEVRYrGy44yvEjK78'):
+def open_sheet_by_key_v0(key='1wPEdCJgHd4-o5mV3rcOkoF47AzXEVRYrGy44yvEjK78', worksheet=0):
     client = create_new_client()
-    return client.open_by_key(key)
+    return client.open_by_key(key).get_worksheet(worksheet)
 
 
 def post_to_gsheet_payoo(tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, device, phone,
                          method, formatted_date='', month='', price_reducing_code=''):
-    sheet = open_sheet_by_key('1wPEdCJgHd4-o5mV3rcOkoF47AzXEVRYrGy44yvEjK78').sheet1
+    sheet = open_sheet_by_key('1wPEdCJgHd4-o5mV3rcOkoF47AzXEVRYrGy44yvEjK78', worksheet=0)
     for voucher in voucher_list:
         row = [tx, membership, voucher, customer_email, formatted_date, str(phone), month, (discount_percent*.01), discount_code,
                amt, amt, method, price_reducing_code]
@@ -67,7 +67,7 @@ def post_to_gsheet_payoo(tx, discount_percent, voucher_list, customer_email, dis
 def post_to_rev_tracking_payoo(tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, device, phone,
                          method, formatted_date='', month='', price_reducing_code=''):
 
-    rev_tracking_sheet = open_sheet_by_key('1j0hSvPRHqLvdb76iyFigcCEMQGHyS_tK4GsCRoAN0Gw').get_worksheet(1)
+    rev_tracking_sheet = open_sheet_by_key('1j0hSvPRHqLvdb76iyFigcCEMQGHyS_tK4GsCRoAN0Gw', worksheet=1)
     for voucher in voucher_list:
         row = [membership, voucher, customer_email, formatted_date, phone, month, (discount_percent*.01), discount_code, amt,
                amt, '', method, price_reducing_code]
@@ -76,7 +76,7 @@ def post_to_rev_tracking_payoo(tx, discount_percent, voucher_list, customer_emai
 
 def post_to_gsheet_paypal(tx, discount_percent, voucher_list, customer_email, discount_code, membership,
                           amt='', formatted_date=''):
-    sheet = open_sheet('Automated Voucher Record').sheet1
+    sheet = open_sheet('Automated Voucher Record', worksheet=0)
     month = sheet.cell(2, 8, value_render_option='FORMULA').value
     for voucher in voucher_list:
         row = [tx, membership, discount_percent, discount_code, voucher, customer_email, formatted_date, month, "", amt]
@@ -86,7 +86,7 @@ def post_to_gsheet_paypal(tx, discount_percent, voucher_list, customer_email, di
 def post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, customer_email, discount_code, membership,
                                 amt='', formatted_date='',
                                 device=''):
-    rev_tracking_sheet = open_sheet_by_key('1j0hSvPRHqLvdb76iyFigcCEMQGHyS_tK4GsCRoAN0Gw').get_worksheet(0)
+    rev_tracking_sheet = open_sheet_by_key('1j0hSvPRHqLvdb76iyFigcCEMQGHyS_tK4GsCRoAN0Gw', worksheet=0)
     month = rev_tracking_sheet.cell(2, 5, value_render_option='FORMULA').value
     gross_revenue = rev_tracking_sheet.cell(2, 9, value_render_option='FORMULA').value
     if device == '!iPhone':
@@ -121,7 +121,7 @@ def special_sheets(membership, voucher_list, customer_email, discount_code, amt,
     }
 
     if discount_code in influencer_rev_map_inf:
-        sheet = open_sheet_by_key(influencer_rev_map_inf[discount_code]).sheet1
+        sheet = open_sheet_by_key(influencer_rev_map_inf[discount_code], worksheet=0)
         month = sheet.cell(2, 5, value_render_option='FORMULA').value
         discount = sheet.cell(2, 6, value_render_option='FORMULA').value
         usd = sheet.cell(2, 7, value_render_option='FORMULA').value
@@ -131,7 +131,7 @@ def special_sheets(membership, voucher_list, customer_email, discount_code, amt,
             row = [membership, voucher, customer_email, formatted_date, month, discount, usd, note, rev_share]
             sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
     elif discount_code == 'INFAYNIAU':
-        sheet = open_sheet_by_key('1QRZq3dJ8BxVrBMOJxVC9wLLAswGMXRite2BOug6dHyo').sheet1
+        sheet = open_sheet_by_key('1QRZq3dJ8BxVrBMOJxVC9wLLAswGMXRite2BOug6dHyo', worksheet=0)
         month = sheet.cell(2, 6, value_render_option='FORMULA').value
         if membership == 'lifetime_membership':
             price = '90.26'
@@ -146,14 +146,14 @@ def special_sheets(membership, voucher_list, customer_email, discount_code, amt,
         now = datetime.datetime.now()
         month = now.strftime("%m")
         if discount_code in influencer_rev_map:
-            sheet = open_sheet_by_key(influencer_rev_map[discount_code]).sheet1
+            sheet = open_sheet_by_key(influencer_rev_map[discount_code], worksheet=0)
             for voucher in voucher_list:
                 row = [membership, voucher, formatted_date, amt, discount_percent, month, "PayPal"]
                 sheet.insert_row(row, index=2)
         else:
             try:
                 influencer = Influencer.objects.get(discount_code=discount_code)
-                sheet = open_sheet_by_key(influencer.gsheet_id).sheet1
+                sheet = open_sheet_by_key(influencer.gsheet_id, worksheet=0)
                 for voucher in voucher_list:
                     row = [membership, voucher, formatted_date, amt, discount_percent, month, "PayPal"]
                     sheet.insert_row(row, index=2)
