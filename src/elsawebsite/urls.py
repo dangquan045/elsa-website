@@ -34,7 +34,6 @@ urlpatterns = [
     url(r"^$", views.Homev2.as_view(), name="home"),
     # url(r"^$", lambda _: redirect("/home")),
     url(r"^about$", views.About.as_view(), name="about"),
-    url(r"^bogo-special$", payment_views.BogoSpecial.as_view(), name="bogo-special"),
     url(r"^contact$", views.Contact.as_view(), name="contact"),
     url(r"^contact-vn$", views.ContactVN.as_view(), name="contact-vn"),
     url(r"^dashboard$", views.Dashboard.as_view(), name="dashboard"),
