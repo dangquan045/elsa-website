@@ -3,8 +3,10 @@
 <html lang="en">
 {% include "vn/payment/section/head.html" %}
 <!-- Google Tag Manager -->
-{% block gtag_code %}
-    {% include "vn/payment/section/gtag_part_1.html" %}
+{% block gtag_code_1 %}
+    <!-- {%  -->
+        <!-- include "vn/payment/section/gtag_part_1.html"  -->
+    <!-- %} -->
 {% endblock %}
 <!-- End Google Tag Manager -->
 <!-- Facebook Pixel Code -->
@@ -14,15 +16,20 @@
 <!-- End Facebook Pixel Code -->
 
 {% block linkedin_code %}
-    {% include "vn/ad_channel_tracking/linkedin.html" %}
-    <img height="1" width="1" style="display:none;" alt=""
-        src="https://dc.ads.linkedin.com/collect/?pid=628827&conversionId=688907&fmt=gif"/>
+    <!-- {%  -->
+        <!-- include "vn/ad_channel_tracking/linkedin.html"  -->
+    <!-- %} -->
+    <!-- <img height="1" width="1" style="display:none;" alt=""
+        src="https://dc.ads.linkedin.com/collect/?pid=628827&conversionId=688907&fmt=gif"/> -->
 {% endblock %}
 
 <body class="">
-
-{% include "vn/payment/section/gtag_part_2.html" %}
-
+{% block gtag_code_2 %}
+<!-- {%  -->
+    <!-- include "vn/payment/section/gtag_part_2.html"  -->
+    
+<!-- %} -->
+{% endblock %}
 {% include "vn/payment/section/nav_header.html" %}
 
 {% if submitted_msg %}
