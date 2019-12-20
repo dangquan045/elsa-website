@@ -238,16 +238,6 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
                 <ul class="navbar-nav mr-auto">
-                        <li class="nav-item {%if  request.path == '/vi/' or request.path == '/en/' or request.path == '/ja/' %} active {%endif%}">
-                            {% if LANGUAGE_CODE == 'vi' %}
-                            <a class="nav-link" href="/vi" hreflang="vi-vn">{% trans 'Home' %}
-                            {%elif LANGUAGE_CODE == 'ja' %}
-                            <a class="nav-link" href="/ja" hreflang="ja">{% trans 'Home' %}
-                            {%else%}
-                            <a class="nav-link" href="/en" hreflang="en">{% trans 'Home' %}
-                            {%endif%}
-                            <span class="sr-only">(current)</span></a>
-                        </li>
                         <li class="nav-item {%if  'san-pham-hoc-tieng-anh-elsa-speak' in request.path or 'product-learn-english-elsa-speak' in request.path %} active {%endif%}">
                             {% if LANGUAGE_CODE == 'vi' %}
                                 <a class="nav-link" href="/vi/san-pham-hoc-tieng-anh-elsa-speak" href="vi-vn">{% trans 'Product' %}</a>
@@ -255,16 +245,6 @@
                                 <a class="nav-link" href="/ja/product-learn-english-elsa-speak" href="ja">{% trans 'Product' %}</a>
                             {% else %}
                                 <a class="nav-link" href="/en/product-learn-english-elsa-speak" href="en">{% trans 'Product' %}</a>
-                            {% endif %}
-
-                        </li>
-                        <li class="nav-item {%if  'cau-hoi-thuong-gap' in request.path or 'faq' in request.path %} active {%endif%}">
-                            {% if LANGUAGE_CODE == 'vi' %}
-                                <a class="nav-link" href="/vi/cau-hoi-thuong-gap/" hreflang="vi-vn">{% trans 'FAQs' %}</a>
-                            {% elif LANGUAGE_CODE == 'ja' %}
-                                <a class="nav-link" href="/ja/faq/" hreflang="ja">{% trans 'FAQs' %}</a>
-                            {% else %}
-                                <a class="nav-link" href="/en/faq/" hreflang="en">{% trans 'FAQs' %}</a>
                             {% endif %}
 
                         </li>
@@ -286,6 +266,10 @@
                                         <i class="elsa-icon icon-phone mr-3"></i>
                                         {% trans 'Contact' %}
                                     </a>
+                                    <a class="dropdown-item d-flex align-items-center" href="/vi/cau-hoi-thuong-gap/" hreflang="vi-vn">
+                                        <i class="elsa-icon icon-search mr-3"></i>
+                                        {% trans 'FAQs' %}
+                                    </a>
                                     <a class="dropdown-item d-flex align-items-center" href="/vi/tuyen-dung/" hreflang="vi-vn">
                                         <i class="elsa-icon icon-job mr-3"></i>
                                         {% trans 'Careers' %}
@@ -298,6 +282,10 @@
                                     <a class="dropdown-item d-flex align-items-center" href="/ja/contact" hreflang="ja">
                                         <i class="elsa-icon icon-phone mr-3"></i>
                                         {% trans 'Contact' %}
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center" href="/ja/faq/" hreflang="ja">
+                                        <i class="elsa-icon icon-search mr-3"></i>
+                                        {% trans 'FAQs' %}
                                     </a>
                                     <a class="dropdown-item d-flex align-items-center" href="/ja/career/" hreflang="ja">
                                         <i class="elsa-icon icon-job mr-3"></i>
@@ -312,6 +300,10 @@
                                         <i class="elsa-icon icon-phone mr-3"></i>
                                         {% trans 'Contact' %}
                                     </a>
+                                    <a class="dropdown-item d-flex align-items-center" href="/en/faq/" hreflang="en">
+                                        <i class="elsa-icon icon-question mr-3"></i>
+                                        {% trans 'FAQs' %}
+                                    </a>
                                     <a class="dropdown-item d-flex align-items-center" href="/en/career/" hreflang="en">
                                         <i class="elsa-icon icon-job mr-3"></i>
                                         {% trans 'Careers' %}
@@ -319,15 +311,132 @@
                                 {% endif %}
                             </div>
                         </li>
-                        <li class="nav-item {%if  'promembership' in request.path or 'dang-ky-elsa-pro' in request.path %} active {%endif%}" >
-                                <a class="nav-link" href="https://blog.elsaspeak.com/" target="_blank">{% trans 'Blogs' %}</a>
+                        <li 
+                            class="nav-item dropdown">
+                            <a class="nav-link" href="#" id="navbarCompanyDropdown" role="button" data-toggle="dropdown"
+                                aria-haspopup="true"
+                                aria-expanded="false">
+                                {% trans 'English Learning' %}
+                            </a>
+                            <div class="dropdown-menu" aria-labelledby="navbarCompanyDropdown">
+                                {% if LANGUAGE_CODE == 'vi' %}
+                                    <a class="dropdown-item d-flex align-items-center" href="https://blog.elsaspeak.com/" hreflang="vi-vn">
+                                        <i class="elsa-icon icon-info mr-3"></i>
+                                        {% trans 'Daily Conversations' %}
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center" href="https://blog.elsaspeak.com/" hreflang="vi-vn">
+                                        <i class="elsa-icon icon-listen mr-3"></i>
+                                        {% trans 'Listening' %}
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center" href="https://blog.elsaspeak.com/" hreflang="vi-vn">
+                                        <i class="elsa-icon icon-speak mr-3"></i>
+                                        {% trans 'Speaking' %}
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center" href="https://blog.elsaspeak.com/" hreflang="vi-vn">
+                                        <i class="elsa-icon icon-info mr-3"></i>
+                                        {% trans 'ELSA Speak' %}
+                                    </a>
+                                {% elif LANGUAGE_CODE == 'ja' %}
+                                    <a class="dropdown-item d-flex align-items-center" href="https://blog.elsaspeak.com/" hreflang="ja">
+                                        <i class="elsa-icon icon-info mr-3"></i>
+                                        {% trans 'Daily Conversations' %}
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center" href="https://blog.elsaspeak.com/" hreflang="ja">
+                                        <i class="elsa-icon icon-listen mr-3"></i>
+                                        {% trans 'Listening' %}
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center" href="https://blog.elsaspeak.com/" hreflang="ja">
+                                        <i class="elsa-icon icon-speak mr-3"></i>
+                                        {% trans 'Speaking' %}
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center" href="https://blog.elsaspeak.com/" hreflang="ja">
+                                        <i class="elsa-icon icon-info mr-3"></i>
+                                        {% trans 'ELSA Speak' %}
+                                    </a>
+                                {% else %}
+                                    <a class="dropdown-item d-flex align-items-center" href="https://blog.elsaspeak.com/" hreflang="en">
+                                        <i class="elsa-icon icon-info mr-3"></i>
+                                        {% trans 'Daily Conversations' %}
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center" href="https://blog.elsaspeak.com/" hreflang="en">
+                                        <i class="elsa-icon icon-listen mr-3"></i>
+                                        {% trans 'Listening' %}
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center" href="https://blog.elsaspeak.com/" hreflang="en">
+                                        <i class="elsa-icon icon-speak mr-3"></i>
+                                        {% trans 'Speaking' %}
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center" href="https://blog.elsaspeak.com/" hreflang="en">
+                                        <i class="elsa-icon icon-info mr-3"></i>
+                                        {% trans 'ELSA Speak' %}
+                                    </a>
+                                {% endif %}
+                            </div>
                         </li>
+                        <li 
+                            class="nav-item dropdown">
+                            <a class="nav-link" href="#" id="navbarCompanyDropdown" role="button" data-toggle="dropdown"
+                                aria-haspopup="true"
+                                aria-expanded="false">
+                                {% trans 'News - promotion' %}
+                            </a>
+                            <div class="dropdown-menu" aria-labelledby="navbarCompanyDropdown">
+                                {% if LANGUAGE_CODE == 'vi' %}
+                                    <a class="dropdown-item d-flex align-items-center" href="https://blog.elsaspeak.com/" hreflang="vi-vn">
+                                        <i class="elsa-icon icon-info mr-3"></i>
+                                        {% trans 'News' %}
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center" href="/vn" hreflang="vi-vn">
+                                        <i class="elsa-icon icon-info mr-3"></i>
+                                        {% trans 'Promotion' %}
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center" href="https://blog.elsaspeak.com/" hreflang="vi-vn">
+                                        <i class="elsa-icon icon-info mr-3"></i>
+                                        {% trans 'Features and New Updates' %}
+                                    </a>
+                                {% elif LANGUAGE_CODE == 'ja' %}
+                                    <a class="dropdown-item d-flex align-items-center" href="https://blog.elsaspeak.com/" hreflang="ja">
+                                        <i class="elsa-icon icon-info mr-3"></i>
+                                        {% trans 'News' %}
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center" href="/vn" hreflang="ja">
+                                        <i class="elsa-icon icon-info mr-3"></i>
+                                        {% trans 'Promotion' %}
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center" href="https://blog.elsaspeak.com/" hreflang="ja">
+                                        <i class="elsa-icon icon-info mr-3"></i>
+                                        {% trans 'Features and New Updates' %}
+                                    </a>
+                                {% else %}
+                                    <a class="dropdown-item d-flex align-items-center" href="https://blog.elsaspeak.com/" hreflang="en">
+                                        <i class="elsa-icon icon-info mr-3"></i>
+                                        {% trans 'News' %}
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center" href="/vn" hreflang="en">
+                                        <i class="elsa-icon icon-info mr-3"></i>
+                                        {% trans 'Promotion' %}
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center" href="https://blog.elsaspeak.com/" hreflang="en">
+                                        <i class="elsa-icon icon-info mr-3"></i>
+                                        {% trans 'Features and New Updates' %}
+                                    </a>
+                                {% endif %}
+                            </div>
+                        </li>    
                         {% if LANGUAGE_CODE == 'vi' %}
                             <li class="nav-item"><a  class="nav-link" href="/vi/dang-ky-elsa-pro/" hreflang="vi-vn">{% trans "Pro Memberships" %}</a></li>
                         {% elif LANGUAGE_CODE == 'ja' %}
                             <li class="nav-item"><a  class="nav-link" href="/ja/promembership/" hreflang="ja">{% trans "Pro Memberships" %}</a></li>
                         {% else %}
                             <li class="nav-item"><a  class="nav-link" href="/en/promembership/" hreflang="en">{% trans "Pro Memberships" %}</a></li>
+                        {% endif %}
+
+                        {% if LANGUAGE_CODE == 'vi' %}
+                        <li class="nav-item"><a  class="nav-link" href="vi/san-pham-danh-cho-doanh-nghiep/" hreflang="vi-vn">{% trans "For Business" %}</a></li>
+                        {% elif LANGUAGE_CODE == 'ja' %}
+                            <li class="nav-item"><a  class="nav-link" href="/ja/elsab2bsolution/" hreflang="ja">{% trans "For Business" %}</a></li>
+                        {% else %}
+                            <li class="nav-item"><a  class="nav-link" href="/en/elsab2bsolution/" hreflang="en">{% trans "For Business" %}</a></li>
                         {% endif %}
                 </ul>
                 <div id="download-box" class="d-md-flex align-items-center ml-auto">
