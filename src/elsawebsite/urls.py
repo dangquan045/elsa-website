@@ -44,6 +44,7 @@ urlpatterns = [
     url(r"^momo-fix$", payment_views.MomoFix.as_view(), name="momo-fix"),
     url(r"^payoo-fix$", payment_views.PayooFix.as_view(), name="payoo-fix"),
     url(r"^get-momo-url$", lead_views.MomoUrl.as_view(), name="get-momo-url"),
+    url(r"^get-momo-url-custom-price$", lead_views.MomoUrlCustomPrice.as_view(), name="get-momo-url-custom-price"),
     url(r"^get-payoo-form", lead_views.PayooForm.as_view(), name="get-payoo-form"),
     url(r"^get-momo-url-event$", lead_views.MomoUrlEvent.as_view(), name="get-momo-url-event"),
     url(r"^return_momo$", payment_views.MomoReturn.as_view(), name="return_momo"),
