@@ -62,9 +62,10 @@ payment.orderInformation = {
 }
 payment.payWithMomo = function () {
     payment.orderInformation.membership = $('input[name=os0]').val();
+    payment.orderInformation.price = payment.pay_price
     $.ajax({
         type: "GET",
-        url: '/get-momo-url',
+        url: '/get-momo-url-custom-price',
         data: payment.orderInformation,
         dataType: 'json',
         success: function (result) {
