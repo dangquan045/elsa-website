@@ -1193,6 +1193,8 @@ class Kinyuunikki(View):
         return render(request, 'promo_campaigns/japan_template_newprice.html', {
             "name": "Kinyuunikki",
             "discount_code": "kinyuunikki",
+            "bogo_display": "block",
+            "offer_valid_en": "20/12/2019 - 05/01/2019",
             # "paypal_ID": "6VRYBU24T8T62", #shopping cart
             "paypal_ID": "ZSM9E76D27FYS",  # buy now
         })
@@ -2250,14 +2252,14 @@ class RedeemVoucherView(View):
             if 'depleted' in error:
                 # error = 'Mã khoá học {} đã được kích hoạt và không thể sử dụng lại'.format(voucher) if country == 'VN' else "Voucher {} has been redeemed and cannot be used again".format(voucher)
                 error = 'Mã kích hoạt {} không chính xác hoặc đã hết hạn'.format(
-                    voucher) if country == 'VN' else "Invalid Code or expired {}".format(voucher)
+                        voucher) if country == 'VN' else "Invalid Code or expired {}".format(voucher)
             elif 'already' in error:
                 if country == 'VN':
                     error = "Mã kích hoạt {} đã được sử dụng. Nếu bạn cần hỗ trợ, xin vui lòng liên hệ với, xin vui lòng liên hệ với support@elsanow.io".format(
-                        voucher)
+                            voucher)
                 else:
                     error = "Voucher {} has been redeemed. If you need support, please contact support@elsanow.io".format(
-                        voucher)
+                            voucher)
 
             return render(request, template_redeem, {'error': error, 'session_token': session_token})
 

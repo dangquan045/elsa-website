@@ -19,11 +19,15 @@ class InfluencerView(View):
 				template = 'promo_campaigns/india_template.html'
 			else:
 				template = 'promo_campaigns/english_template_newprice.html'
-
+			if influencer.discount_code == "HANASLEXIS":
+				discount = "20%"
+			else:
+				discount = "0%"
 			context = {
 				"name": influencer.influencer_name,
 				"discount_code": influencer.discount_code,
-				"paypal_ID": influencer.paypal_id
+				"paypal_ID": influencer.paypal_id,
+				"discount": discount
 			}
 
 			return render(request, template, context)

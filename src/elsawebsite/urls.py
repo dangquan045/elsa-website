@@ -349,11 +349,11 @@ urlpatterns += i18n_patterns(
 ) + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
 
 # admin reset password
-# urlpatterns += [
-#     url(r"^admin/password_reset/$", auth_views.PasswordResetView.as_view(), name="admin_password_reset"),
-#     url(r"^admin/password_reset/done/$",
-#         auth_views.PasswordResetDoneView.as_view(), name="password_reset_done"),
-#     url(r"^reset/<uidb64>/<token>/$", auth_views.PasswordResetConfirmView.as_view(),
-#         name="password_reset_confirm"),
-#     url(r"^reset/done/$", auth_views.PasswordResetCompleteView.as_view(), name="password_reset_complete"),
-# ]
+urlpatterns += [
+    url(r"^admin/password_reset/$", auth_views.PasswordResetView.as_view(), name="admin_password_reset"),
+    url(r"^admin/password_reset/done/$",
+        auth_views.PasswordResetDoneView.as_view(), name="password_reset_done"),
+    url(r"^reset/<uidb64>/<token>/$", auth_views.PasswordResetConfirmView.as_view(),
+        name="password_reset_confirm"),
+    url(r"^reset/done/$", auth_views.PasswordResetCompleteView.as_view(), name="password_reset_complete"),
+]
