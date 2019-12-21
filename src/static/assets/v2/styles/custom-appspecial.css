@@ -37,10 +37,10 @@ body {
 	padding: 10px 0;
 }
 .time-digit {
-	font-size: 4rem !important;
+	font-size: 3.5rem !important;
 }
 .time-digit6r {
-	font-size: 6rem !important;
+	font-size: 3.5rem !important;
 }
 .s-header {
 	background-image: url(../../img/new-appspecial/bg-header.png);
@@ -91,6 +91,7 @@ body {
 }
 .package li div p {
 	font-size: 16px;
+	font-family: 'sfui-bold';
 	line-height: 22px;
 	font-weight: 700;
 	margin-bottom: 40px;
@@ -165,6 +166,7 @@ body {
 	border-radius: 4px;
 	width: 100%;
 	color: #2E74E6;
+	font-size: 18px;
 	padding: 12px 0;
 	font-family: 'sfui-bold';
 }
@@ -193,9 +195,9 @@ body {
 }
 .structure .custom-border{
 	position: absolute;
-	top: -10px;
-	right: 10px;
-	width: 200px
+    top: -10px;
+    right: 40px;
+    width: 170px;
 }
 .s-table {
 	margin-bottom: 50px;
@@ -301,7 +303,7 @@ body {
 }
 .elsa-app img{
 	position: absolute;
-	top: -115px;
+	top: -148px;
 }
 .elsa-footer .content{
 	font-size: 15px;
@@ -329,8 +331,8 @@ body {
 }
 .package-most{
 	position: absolute;
-	top: -15px;
-	right: 79px;
+    top: -14px;
+    right: 78px;
 }
 
 .s-header-cd4 {
@@ -382,6 +384,9 @@ body {
 	.isMobile {
 		display: block;
 	}
+	.package .btn{
+		font-size: 16px;
+	}
 	.isDesktop {
 		display: none;
 	}
@@ -391,12 +396,16 @@ body {
 	.intro{
 		padding: 0;
 	}
-	.time-digit6r {
-		font-size: 4rem!important
+	.time-digit6r, .time-digit {
+		font-size: 2.5rem!important
+	}
+	.time-divider{
+		font-size: 2rem!important;
+		top: 0!important
 	}
 	.text-intro{
 		font-size: 26px;
-		padding-bottom: 5px;
+		padding: 35px 10px 5px 10px;
 	}
 	.intro p {
 		font-size: 20px;
@@ -404,6 +413,9 @@ body {
 	.package{
 		padding: 0;
 		margin: 0 auto;
+	}
+	.s-description .col-md-4{
+		margin-top: 40px;
 	}
 	.package li {
 		width: 100%!important;
@@ -426,7 +438,9 @@ body {
 		display: block;
 	}
 	.structure .custom-border{
-		width: initial;
+		right: 23px;
+		width: 125px;
+		height: 525px;
 	}
 	.s-description .text{
 		font-size: 16px;
@@ -440,12 +454,27 @@ body {
 	.s-description .pictrue div {
 		height: 25px;
 		line-height: 25px;
-		width: 125px;
+		width: 150px;
 		text-align: center;
 		margin: 1em 0;
 	}
+	.s-question .col-md-5.offset-md-1{
+		padding-right: 0!important;
+	}
+	.s-question .col-md-5{
+		padding-left: 0!important;
+	}
+	.info .elsa-title-2 {
+		padding-left: 0!important;
+	}
+	.info .stick{
+		padding: 0 10px!important;
+	}
+	.download .stick img{
+		height: inherit;
+	}
 	.s-description .pictrue {
-		margin: 25px 0;
+		margin: 10px 0;
 	}
 	.s-download .download {
 		background-size: cover;
@@ -454,11 +483,13 @@ body {
 	}
 	.s-header-cd4 {
 		background-image: url(../../img/new-appspecial/bg-header-mb.png);
-		background-attachment: fixed;
+		background-size: contain;
+		background-position-y: inherit;
 	}
 	.s-header {
 		background-image: url(../../img/new-appspecial/bg-header-mb.png);
-		background-attachment: fixed;
+		background-size: contain;
+		background-position-y: inherit;
 	}
 
 	.package-most {
@@ -483,13 +514,19 @@ body {
 		float: left;
 	}
 	.elsa-app img {
-		top: 92px
+		top: 104px
 	}
 	.footer-logo-block {
 		text-align: left;
 	}
 	.s-download {
 		margin-top: 80px;
+	}
+	.pl-20{
+		padding-left: 10px!important;
+	}
+	.s-question .list-question{
+		padding-right: 10px;
 	}
 }
 @media only screen and (max-width: 425px){
@@ -510,23 +547,46 @@ body {
 
 
 @media only screen and (max-width: 414px){
+	.s-description .pictrue div {
+		width: 120px;
+	}
 	.package-most {
-		right: 98px;
+		right: 85px;
 	}
 	.s-download .download {
 		min-height: 648px;
 	}
 	.elsa-app img {
-		top: 44px
-	}
-}
-@media only screen and (max-width: 375px){
-	.package-most {
-		right: 78px;
+		top: 56px
 	}
 	.structure .custom-border {
 		width: 118px;
-		height: 633px;
+    	height: 550px;
+	}
+	.structure .custom-border {
+		right: 16px;
+	}
+	.s-description .col-md-4 {
+		margin-top: 20px;
+	}
+	.text-intro {
+		font-size: 26px;
+		padding: 25px 10px 5px 10px;
+	}
+}
+@media only screen and (max-width: 375px){
+	.time-digit6r, .time-digit {
+		font-size: 2rem!important;
+	}
+	.package-most {
+		right: 64px;
+	}
+	.structure .custom-border {
+		width: 118px;
+    	height: 615px;
+	}
+	.structure .custom-border {
+		right: 13px;
 	}
 	.s-description .pictrue div {
 		width: 110px;
@@ -535,7 +595,22 @@ body {
 		min-height: 582px;
 	}
 	.elsa-app img {
-		top: 16px;
+		top: 28px;
+	}
+}
+@media only screen and (max-width: 360px){
+	.structure .custom-border {
+		right: 9px;
+	}
+	.s-download .download {
+		min-height: 569px;
+		background-size: contain;
+	}
+	.elsa-app img {
+		top: 18px;
+	}
+	.package-most {
+		right: 57px;
 	}
 }
 
@@ -551,7 +626,7 @@ body {
 	}
 	.structure .custom-border {
 		width: 103px;
-		height: 733px;
+		height: 625px;
 	}
 	.text-intro {
 		font-size: 23px;
@@ -559,11 +634,11 @@ body {
 	.intro p {
 		font-size: 18px;
 	}
-	.time-digit6r {
-		font-size: 3rem!important;
+	.time-digit6r, .time-digit {
+		font-size: 2rem!important;
 	}
 	.package-most {
-		right: 52px;
+		right: 40px;
 	}
 	.s-download .download .info h2 {
 		font-size: 23px;
@@ -591,7 +666,7 @@ body {
 		line-height: 28px;
 	}
 	.elsa-app img {
-		top: 25px;
+		top: 24px;
 	}
 	.download .stick img {
 		height: 3.5rem;
@@ -599,4 +674,31 @@ body {
 	.s-download {
 		margin-top: 40px;
 	}
+
+}
+
+.navbar-appspecial {
+	height: 50px;
+}
+.custom-table tbody tr td:first-child{
+	font-family: 'sfui-light';
+}
+.bg-f6f6{
+	background: #F6F6F6;
+}
+.s-description .text{
+	font-family: 'sfui-light';
+	font-size: 18px;
+}
+.s-question .col-md-5.offset-md-1{
+	padding-right: 40px;
+}
+.s-question .col-md-5{
+	padding-left: 40px;
+}
+.info .elsa-title-2, .info .stick{
+	padding-left: 2.5rem;
+}
+.pl-20{
+	padding-left: 20px;
 }
