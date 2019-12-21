@@ -21,12 +21,7 @@
 	<link rel="stylesheet" href="{% static "assets/v2/styles/custom-appspecial.css" %}?t=1539767779">
 	<link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
 	<link rel="stylesheet" href="{% static "assets/v2/styles/countdown.css" %}">
-	<style>
-		.time-digit {
-			font-size: 4rem !important;
-		}
-	</style>
-
+	
 	<!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
 	<!--[if lt IE 9]> <script src="https://oss.mfloat-left text-body font-weight-semibold nameaxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script> <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script> <![endif]-->
 	<link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&amp;subset=latin-ext,vietnamese" rel="stylesheet">
@@ -195,20 +190,29 @@
 						<table class="table table-borderless table-striped custom-table">
 							<thead>
 								<tr>
-									<th scope="col">Tính năng</th>
+									<th class="pl-20" scope="col">Tính năng</th>
 									<th class="text-center" width="25%">Miễn phí</th>
 									<th class="text-center" width="25%"><span class="text-green">ELSA PRO</span></th>
 								</tr>
 							</thead>
 							<tbody>
-								<tr>
-									<td>Truy cập hơn 6,000+ bài học</td>
+								<tr class="bg-f6f6">
+									<td class="pl-20">Truy cập hơn 6,000+ bài học</td>
 									<td class="text-center text-pink text-bold"><span>25</span></td>
 									<td class="text-center text-green text-bold">6000+</td>
 
 								</tr>
 								<tr>
-									<td>37+ chủ đề giao tiếp thực tiễn được cập nhật liên tục</td>
+									<td class="pl-20">37+ chủ đề giao tiếp thực tiễn được cập nhật liên tục</td>
+									<td class="text-center">
+										<img src="{% static 'assets/img/new-appspecial/error.svg' %}" width="20" alt="error">
+									</td>
+									<td class="text-center">
+										<img src="{% static 'assets/img/new-appspecial/tick.svg' %}" width="20" alt="tick">
+									</td>
+								</tr>
+								<tr class="bg-f6f6">
+									<td class="pl-20">Lộ trình học cá nhân hóa được thiết kế riêng cho bạn</td>
 									<td class="text-center">
 										<img src="{% static 'assets/img/new-appspecial/error.svg' %}" width="20" alt="error">
 									</td>
@@ -217,7 +221,7 @@
 									</td>
 								</tr>
 								<tr>
-									<td>Lộ trình học cá nhân hóa được thiết kế riêng cho bạn</td>
+									<td class="pl-20">Lưu và ôn lại từ vựng đã học bất cứ lúc nào</td>
 									<td class="text-center">
 										<img src="{% static 'assets/img/new-appspecial/error.svg' %}" width="20" alt="error">
 									</td>
@@ -225,17 +229,8 @@
 										<img src="{% static 'assets/img/new-appspecial/tick.svg' %}" width="20" alt="tick">
 									</td>
 								</tr>
-								<tr>
-									<td>Lưu và ôn lại từ vựng đã học bất cứ lúc nào</td>
-									<td class="text-center">
-										<img src="{% static 'assets/img/new-appspecial/error.svg' %}" width="20" alt="error">
-									</td>
-									<td class="text-center">
-										<img src="{% static 'assets/img/new-appspecial/tick.svg' %}" width="20" alt="tick">
-									</td>
-								</tr>
-								<tr>
-									<td>Truy cập hơn 6,000+ bài học</td>
+								<tr class="bg-f6f6">
+									<td class="pl-20">Truy cập hơn 6,000+ bài học</td>
 									<td class="text-center">
 										<img src="{% static 'assets/img/new-appspecial/error.svg' %}" width="20" alt="error">
 									</td>
@@ -289,43 +284,43 @@
 
 				</div>
 				<div class="row pictrue mt-20">
-					<div class="col-md-2">
-						<img src="{% static 'assets/img/new-appspecial/mashable.svg' %}" alt="mashable">
+					<div class="col-md-2 col-sm-4">
+						<img src="{% static 'assets/v2/assets/images/logo/logo-1.png' %}" alt="mashable">
 					</div>
-					<div class="col-md-2">
-						<img src="{% static 'assets/img/new-appspecial/lifehacker.svg' %}" alt="lifehacker">
+					<div class="col-md-2 col-sm-4">
+						<img src="{% static 'assets/v2/assets/images/logo/logo-2.png' %}" alt="lifehacker">
 					</div>
-					<div class="col-md-2">
-						<img src="{% static 'assets/img/new-appspecial/venture.svg' %}" alt="venture">
+					<div class="col-md-2 col-sm-4">
+						<img src="{% static 'assets/v2/assets/images/logo/logo-3.png' %}" alt="venture">
 					</div>
-					<div class="col-md-2">
-						<img src="{% static 'assets/img/new-appspecial/zing.svg' %}" alt="zing">
+					<div class="col-md-2 col-sm-4">
+						<img src="{% static 'assets/v2/assets/images/logo/logo-4.png' %}" alt="zing">
 					</div>
-					<div class="col-md-2">
-						<img src="{% static 'assets/img/new-appspecial/forbes.svg' %}" alt="forbes">
+					<div class="col-md-2 col-sm-4">
+						<img src="{% static 'assets/v2/assets/images/logo/logo-5.png' %}" alt="forbes">
 					</div>
-					<div class="col-md-2">
-						<img src="{% static 'assets/img/new-appspecial/tuoitre.svg' %}" alt="tuoitre">
+					<div class="col-md-2 col-sm-4">
+						<img src="{% static 'assets/v2/assets/images/logo/logo-6.png' %}" alt="tuoitre">
 					</div>
 				</div>
 				<div class="row pictrue">
 					<div class="col-md-2">
-						<img src="{% static 'assets/img/new-appspecial/tc.svg' %}" alt="tc">
+						<img src="{% static 'assets/v2/assets/images/logo/logo-7.png' %}" alt="tc">
 					</div>
 					<div class="col-md-2">
-						<img src="{% static 'assets/img/new-appspecial/500.svg' %}" alt="500">
+						<img src="{% static 'assets/v2/assets/images/logo/logo-8.png' %}" alt="500">
 					</div>
 					<div class="col-md-2">
-						<img src="{% static 'assets/img/new-appspecial/vnexpress.svg' %}" alt="vnexpress">
+						<img src="{% static 'assets/v2/assets/images/logo/logo-9.png' %}" alt="vnexpress">
 					</div>
 					<div class="col-md-2">
-						<img src="{% static 'assets/img/new-appspecial/yahoo.svg' %}" alt="yahoo">
+						<img src="{% static 'assets/v2/assets/images/logo/logo-10.png' %}" alt="yahoo">
 					</div>
 					<div class="col-md-2">
-						<img src="{% static 'assets/img/new-appspecial/itcnews.svg' %}" alt="itcnews">
+						<img src="{% static 'assets/v2/assets/images/logo/logo-11.png' %}" alt="itcnews">
 					</div>
 					<div class="col-md-2">
-						<img src="{% static 'assets/img/new-appspecial/southchina.svg' %}" alt="southchina">
+						<img src="{% static 'assets/v2/assets/images/logo/logo-12.png' %}" alt="southchina">
 					</div>
 				</div>
 			</div>
@@ -337,7 +332,7 @@
 					<h4 class="title fs-24">Các câu hỏi thường gặp</h4>
 				</div>
 				<div class="row">
-					<div class="col-md-4 offset-md-2">
+					<div class="col-md-5 offset-md-1">
 						<ul class="list-question">
 							<li>
 								<h5>Cách kích hoạt tài khoản ELSA Speak?</h5>
@@ -355,7 +350,7 @@
 							</li>
 						</ul>
 					</div>
-					<div class="col-md-4">
+					<div class="col-md-5">
 						<ul class="list-question">
 							<li>
 								<h5>Tôi có thể học thử ELSA trước khi mua không?</h5>
