@@ -249,6 +249,31 @@ class PaymentNew(BaseLeadView):
         return request.POST.get('lead_source', prefix_default)
 
 
+class MomoUrlCustomPrice(BaseView):
+    @classmethod
+    def get_momo_pay_url(self, request):
+        membership = request.GET.get('membership', '')
+        email = request.GET.get('email', '')
+        record_id = request.GET.get('record_id', '')
+        name = request.GET.get('name', '')
+        phone = request.GET.get('phone', '')
+        discount_code = request.GET.get('discount_code', '')
+        _type = request.GET.get('type', 'LEAD')
+
+        order_description, amount = self.get_amount(membership)
+        amount = str(request.GET.get('price', amount))
+        try:
+            return self.generate_momo_url(record_id, membership, amount, order_description,
+                                          discount_code, email, phone, name, _type)
+        except Exception as e:
+            logger.error('Exception call momo url {}'.format(e))
+            return 'https://elsaspeak.com'
+
+    def get(self, request):
+        pay_url = self.get_momo_pay_url(request)
+        return HttpResponse(json.dumps({'pay_url': pay_url}), content_type='application/json')
+
+
 class MomoUrl(BaseView):
     @classmethod
     def get_momo_pay_url(self, request):

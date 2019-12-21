@@ -33,8 +33,22 @@ $(document).ready(function () {
 var payment = {};
 payment.membership = MEMBERSHIP;
 payment.method = 1;
-payment.price = 1995000;
+// payment.price = 1995000;
+payment.price = parseInt(PRICE);
 payment.discount = 30000;
+if (payment.membership === 'one_year_credit') {
+    payment.price = payment.price || 865000;
+    payment.price += payment.discount;
+}else if (payment.membership === 'six_months_credit') {
+    payment.price = payment.price || 489000;
+}else if (payment.membership === 'three_months_credit') {
+    payment.price = payment.price || 289000;
+}else if (payment.membership === 'one_month_credit') {
+    payment.price = payment.price || 99000;
+} else {
+    payment.price = payment.price || 1965000;
+    payment.price += payment.discount;
+}
 payment.pay_price = 1995000;
 
 payment.orderInformation = {
@@ -48,9 +62,10 @@ payment.orderInformation = {
 }
 payment.payWithMomo = function () {
     payment.orderInformation.membership = $('input[name=os0]').val();
+    payment.orderInformation.price = payment.pay_price
     $.ajax({
         type: "GET",
-        url: '/get-momo-url',
+        url: '/get-momo-url-custom-price',
         data: payment.orderInformation,
         dataType: 'json',
         success: function (result) {
@@ -61,13 +76,17 @@ payment.payWithMomo = function () {
 }
 payment.getPrice = function () {
     if (payment.membership === 'one_year_credit') {
-        payment.price = 895000;
+        payment.price = payment.price || 865000;
+        // payment.price += payment.discount;
     }else if (payment.membership === 'six_months_credit') {
-        payment.price = 489000;
+        payment.price = payment.price || 489000;
     }else if (payment.membership === 'three_months_credit') {
-        payment.price = 289000;
+        payment.price = payment.price || 289000;
     }else if (payment.membership === 'one_month_credit') {
-        payment.price = 99000;
+        payment.price = payment.price || 99000;
+    } else {
+        payment.price = payment.price || 1965000;
+        // payment.price += payment.discount;
     }
     var price = payment.price;
     var pay_price = payment.price;
