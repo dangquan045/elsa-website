@@ -34,6 +34,7 @@ var payment = {};
 payment.membership = MEMBERSHIP;
 payment.method = 1;
 // payment.price = 1995000;
+var PRICE = PRICE || 1995000;
 payment.price = parseInt(PRICE);
 payment.discount = 30000;
 if (payment.membership === 'one_year_credit') {
@@ -50,6 +51,7 @@ if (payment.membership === 'one_year_credit') {
     payment.price += payment.discount;
 }
 payment.pay_price = 1995000;
+var momo_url = momo_url || '';
 
 payment.orderInformation = {
     record_id: RECORD_ID,
@@ -58,21 +60,25 @@ payment.orderInformation = {
     phone: RECORD_PHONE,
     discount_code: DISCOUNT_CODE,
     type: type,
-    membership: 'lifetime_membership'
+    membership: 'lifetime_membership',
+    momo_url: ''
 }
 payment.payWithMomo = function () {
-    payment.orderInformation.membership = $('input[name=os0]').val();
-    payment.orderInformation.price = payment.pay_price
-    $.ajax({
-        type: "GET",
-        url: '/get-momo-url-custom-price',
-        data: payment.orderInformation,
-        dataType: 'json',
-        success: function (result) {
-            location.href = result.pay_url;
-        }
-    });
-
+    if (payment.orderInformation.momo_url) {
+        location.href = payment.orderInformation.momo_url;
+    } else {
+        payment.orderInformation.membership = $('input[name=os0]').val();
+        payment.orderInformation.price = payment.pay_price;
+        $.ajax({
+            type: "GET",
+            url: '/get-momo-url-custom-price',
+            data: payment.orderInformation,
+            dataType: 'json',
+            success: function (result) {
+                location.href = result.pay_url;
+            }
+        });
+    }
 }
 payment.getPrice = function () {
     if (payment.membership === 'one_year_credit') {

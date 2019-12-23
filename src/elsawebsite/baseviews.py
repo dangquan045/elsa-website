@@ -406,6 +406,11 @@ class BaseLeadView(BaseView):
                           'price': int(amount_order),
                           **self.generate_payoo_params(amount_order, order_description, membership, name, phone, email, crm_id,
                                                   discount_code),
+                          'momo_url': self.generate_momo_url(crm_id, membership, amount_order,
+                                                             order_description,
+                                                             discount_code, email, phone,
+                                                             name,
+                                                             'LEAD'),
                           **self.extra_params(request)
                       })
 
@@ -418,6 +423,9 @@ class BaseLeadView(BaseView):
             return render(request, self.get_template, {"submitted_msg": "Done", "payment_method": payment_method})
         except:
             return HttpResponseRedirect('/')
+
+    def custom_price(self):
+        pass
 
     def post(self, request):
         return self.handle_registration_form(request)
