@@ -1,7 +1,7 @@
 import re
 import uuid
 
-from django.http import HttpResponseRedirect
+from django.http import HttpResponseRedirect, HttpResponse
 from django.shortcuts import render
 from django.utils.http import is_safe_url
 
@@ -348,6 +348,7 @@ class BaseLeadView(BaseView):
     utm_source_default = ''
     lead_source_default = ''
     prefix_default = 'TELVI'
+    get_api = 'momo_url'
 
     def generate_payoo_params(self, *args, **kwargs):
         if self.add_payoo_param:
@@ -406,11 +407,11 @@ class BaseLeadView(BaseView):
                           'price': int(amount_order),
                           **self.generate_payoo_params(amount_order, order_description, membership, name, phone, email, crm_id,
                                                   discount_code),
-                          'momo_url': self.generate_momo_url(crm_id, membership, amount_order,
-                                                             order_description,
-                                                             discount_code, email, phone,
-                                                             name,
-                                                             'LEAD'),
+                          # 'momo_url': self.generate_momo_url(crm_id, membership, amount_order,
+                          #                                    order_description,
+                          #                                    discount_code, email, phone,
+                          #                                    name,
+                          #                                    'LEAD'),  # can use crm_id as record_id only one time
                           **self.extra_params(request)
                       })
 
@@ -418,14 +419,35 @@ class BaseLeadView(BaseView):
         return {}
 
     def get(self, request):
+        if self.get_api == 'momo_url':
+            pay_url = self.get_momo_pay_url(request)
+            return HttpResponse(json.dumps({'pay_url': pay_url}), content_type='application/json')
+        else:
+            return self.save_cod_submit(request)
+
+    def get_momo_pay_url(self, request):
+        membership = request.GET.get('membership', '')
+        email = request.GET.get('email', '')
+        record_id = request.GET.get('record_id', '')
+        name = request.GET.get('name', '')
+        phone = request.GET.get('phone', '')
+        discount_code = request.GET.get('discount_code', '')
+        _type = request.GET.get('type', 'LEAD')
+
+        order_description, amount = self.get_amount(membership)
+        try:
+            return self.generate_momo_url(record_id, membership, amount, order_description,
+                                          discount_code, email, phone, name, _type)
+        except Exception as e:
+            logger.error('Exception call momo url {}'.format(e))
+            return 'https://elsaspeak.com'
+
+    def save_cod_submit(self, request):
         try:
             payment_method = self.update(request)
             return render(request, self.get_template, {"submitted_msg": "Done", "payment_method": payment_method})
         except:
             return HttpResponseRedirect('/')
-
-    def custom_price(self):
-        pass
 
     def post(self, request):
         return self.handle_registration_form(request)
