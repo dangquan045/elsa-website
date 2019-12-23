@@ -261,7 +261,11 @@ class MomoUrlCustomPrice(BaseView):
         _type = request.GET.get('type', 'LEAD')
 
         order_description, amount = self.get_amount(membership)
-        amount = str(request.GET.get('price', amount))
+        _amount = str(request.GET.get('price', amount))
+        # if _amount < amount:  # only allow bigger custom price
+        #     return 'https://elsaspeak.com'
+        # else:
+        #     amount = _amount
         try:
             return self.generate_momo_url(record_id, membership, amount, order_description,
                                           discount_code, email, phone, name, _type)

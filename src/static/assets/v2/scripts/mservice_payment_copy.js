@@ -59,16 +59,18 @@ payment.orderInformation = {
     phone: RECORD_PHONE,
     discount_code: DISCOUNT_CODE,
     type: type,
-    membership: 'lifetime_membership'
+    membership: 'lifetime_membership',
+    momo_url: ''
 }
 payment.payWithMomo = function () {
     if (payment.orderInformation.momo_url) {
         location.href = payment.orderInformation.momo_url;
     } else {
         payment.orderInformation.membership = $('input[name=os0]').val();
+        payment.orderInformation.price = payment.pay_price;
         $.ajax({
             type: "GET",
-            url: '/get-momo-url',
+            url: '/get-momo-url-custom-price',
             data: payment.orderInformation,
             dataType: 'json',
             success: function (result) {
@@ -76,9 +78,6 @@ payment.payWithMomo = function () {
             }
         });
     }
-    
-    
-
 }
 
 payment.payWithPayoo = function () {
