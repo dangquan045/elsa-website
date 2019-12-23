@@ -32,6 +32,7 @@ $(document).ready(function () {
 });
 var payment = {};
 payment.membership = MEMBERSHIP;
+var PRICE = PRICE || '0';
 payment.price = parseInt(PRICE);
 payment.method = 1;
 // payment.price = 1995000;
@@ -71,7 +72,7 @@ payment.payWithMomo = function () {
         $.ajax({
             type: "GET",
             // url: '/get-momo-url-custom-price',
-            url: location.pathname,
+            url: momo_url_api,
             data: payment.orderInformation,
             dataType: 'json',
             success: function (result) {

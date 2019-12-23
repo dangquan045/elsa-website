@@ -65,14 +65,17 @@
 
     <div class="row footer">
         <div class="col-md-12">
-            <div class="row" style="float: left; margin: 15px;">
+            {% if allow_discount %}
+                    {% include "vn/payment/section/mobile/discount.html" %}
+            {% endif %}
+            <!-- <div class="row" style="float: left; margin: 15px;">
                 <div class="col-xs-8">
                     <input id="discount-input" class="form-control" type="text" placeholder="Nhập mã giảm giá">
                 </div>
                 <div class="col-xs-4">
                     <button id="discount-button" class="btn btn-info">ÁP DỤNG</button>
                 </div>
-            </div>
+            </div> -->
             <p style="float: left; margin-top: 5px; font-weight: bolder;">
                     {% include "vn/payment/section/membership_name.html" %}:  <span id="total_pay" style="color: #D40C17"></span>
             </p>

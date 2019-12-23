@@ -19,6 +19,8 @@ from django.http import (HttpResponse, HttpResponseRedirect, JsonResponse)
 
 from django.utils import timezone
 from django.conf import settings
+from django.views.decorators.http import require_GET
+
 from zohoelsa.models import Leads
 from discount.models import DiscountCode
 from .baseviews import BaseLeadView, BaseView
@@ -39,7 +41,6 @@ log_cookie_all_view_function = pf.create_log_cookie_decorator_for_class(logger=l
 
 @log_cookie_all_view_function
 class NewPayment(BaseLeadView):
-    get_template = 'vn/pay_now_payment_GET.html'
     post_template = 'vn/pay_now_payment_POST.html'
     # post_template = 'vn/payment/pay_now_discount_template.html'
     paypal_ID = '2PJCQ3AV6RLFA'
@@ -71,7 +72,6 @@ class NewPaymentCODBlackFriday(NewPayment):
     Black Friday special prices
     For COD only
     """
-    get_template = 'vn/pay_now_payment_GET.html'
     post_template = 'vn/pay_now_no_online_payment_POST.html'
 
     def get_amount(self, membership, *args, **kwargs):
@@ -187,9 +187,8 @@ class NewPaymentDiscount(NewPayment):
     For Tracking, need to set `lead_source_default`, `prefix_default`
     utm_source need to be update to database and crm when user using discount code
     """
-    get_template = 'vn/pay_now_payment_GET.html'
     post_template = 'vn/payment/pay_now_discount_template.html'
-    utm_source_default = 'HANASLEIXS'  # this is first Affiliate using discount code feature
+    utm_source_default = 'HANASLEXIS'  # this is first Affiliate using discount code feature
     lead_source_default = 'Affiliate'
     prefix_default = 'INFVN'
 
@@ -214,7 +213,6 @@ class NewPaymentDiscount(NewPayment):
 
 @log_cookie_all_view_function
 class PaymentInstapage(BaseLeadView):
-    get_template = 'vn/pay_now_payment_GET.html'
     post_template = 'vn/pay_now_instapage_payment_POST.html'
     paypal_ID = '2PJCQ3AV6RLFA'
 
@@ -223,28 +221,26 @@ class PaymentInstapage(BaseLeadView):
 
 
 @log_cookie_all_view_function
-class Payment(BaseLeadView):
+class PaymentCOD(BaseView):
+    http_method_names = ['get']
+    get_api = 'save_cod_info'
     get_template = 'vn/thank_pay_now_payment_GET.html'
+
+    def get(self, request):
+        try:
+            payment_method = self.update_lead_cod(request)
+            return render(request, self.get_template, {"submitted_msg": "Done", "payment_method": payment_method})
+        except:
+            logger.exception('/payment GET save_cod_info ')
+            return HttpResponseRedirect('/')
+
+
+@log_cookie_all_view_function
+class Payment(BaseLeadView):
     post_template = 'vn/thank_pay_now_payment_POST.html'
     paypal_ID = '2PJCQ3AV6RLFA'
     add_payoo_param = False
     prefix_default = ''
-    get_api = 'save_cod_info'
-
-    def get_discount_code(self, request, prefix_default=''):
-        return request.POST.get('lead_source', prefix_default)
-
-
-@log_cookie_all_view_function
-class PaymentNew(BaseLeadView):
-    get_template = 'vn/pay_now_new_payment_GET.html'
-    post_template = 'vn/pay_now_new_payment_POST.html'
-    paypal_ID = '2PJCQ3AV6RLFA'
-    add_payoo_param = False
-    prefix_default = ''
-
-    def extra_params(self, request):
-        return {'tracking_instapage': request.GET.get('id', 15002536)}
 
     def get_discount_code(self, request, prefix_default=''):
         return request.POST.get('lead_source', prefix_default)
@@ -334,7 +330,6 @@ class NewPaymentEvent(BaseLeadView):
     """
     Special prices
     """
-    get_template = 'vn/pay_now_payment_GET.html'
     post_template = 'vn/pay_now_event_payment_POST.html'
     paypal_ID = '2PJCQ3AV6RLFA'
     add_payoo_param = True
@@ -360,14 +355,14 @@ class NewPaymentEvent(BaseLeadView):
 
 @log_cookie_all_view_function
 class PaymentNonCOD(BaseLeadView):
-    get_template = 'vn/pay_now_payment_GET.html'
     post_template = 'vn/pay_now_non_cod_payment_POST.html'
     paypal_ID = '2PJCQ3AV6RLFA'
     add_payoo_param = True
 
 
 class PaymentDeal(BaseView):
-    get_template = 'vn/pay_now_payment_deal_GET.html'
+    http_method_names = ['get']
+    get_template = 'vn/pay_now_payment_GET.html'
     paypal_ID = '2PJCQ3AV6RLFA'
 
     def get(self, request, deal_id):
@@ -433,7 +428,8 @@ class PaymentDeal(BaseView):
 
 
 class PaymentLead(BaseView):
-    get_template = 'vn/pay_now_payment_lead_GET.html'
+    http_method_names = ['get']
+    get_template = 'vn/pay_now_payment_GET.html'
     paypal_ID = '2PJCQ3AV6RLFA'
 
     def get(self, request, lead_id):

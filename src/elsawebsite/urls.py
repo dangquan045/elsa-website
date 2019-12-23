@@ -92,8 +92,10 @@ urlpatterns = [
     url(r"^updateshipment$", utilities_views.UpdateShipment.as_view(), name="updateshipment"),
 
     # LEAD VIEWS
-    url(r"^payment$", lead_views.Payment.as_view(), name="payment"),  # (only) api (GET) save the COD info (leadsForm)
-    url(r"^payment_pmax$", lead_views.Payment.as_view(), name="payment_pmax"), # (only) api (POST) (payment-form)
+    url(r"^payment$", lead_views.PaymentCOD.as_view(), name="payment"),  # (only) api (GET) save COD info (leadsForm)
+
+
+    url(r"^payment_pmax$", lead_views.Payment.as_view(), name="payment_pmax"),  # (only) api (POST) (payment-form)
     url(r"^vn-special-payment-pmax$", lead_views.Payment.as_view(), name="vn-special-payment-pmax"),
     url(r"^payment_chin$", lead_views.Payment.as_view(), name="payment_chin"),
     url(r"^vn-special-payment-chin$", lead_views.Payment.as_view(), name="vn-special-payment-chin"),
