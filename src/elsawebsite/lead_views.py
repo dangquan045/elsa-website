@@ -229,6 +229,7 @@ class Payment(BaseLeadView):
     paypal_ID = '2PJCQ3AV6RLFA'
     add_payoo_param = False
     prefix_default = ''
+    get_api = 'save_cod_info'
 
     def get_discount_code(self, request, prefix_default=''):
         return request.POST.get('lead_source', prefix_default)
@@ -249,8 +250,17 @@ class PaymentNew(BaseLeadView):
         return request.POST.get('lead_source', prefix_default)
 
 
-class MomoUrlCustomPrice(BaseView):
-    @classmethod
+class MomoUrl(BaseLeadView):
+    """
+    GET: api to get momo_url
+    """
+    pass
+
+
+class MomoUrlCustomPrice(MomoUrl):
+    """
+    GET: api to get momo_url with custom price
+    """
     def get_momo_pay_url(self, request):
         membership = request.GET.get('membership', '')
         email = request.GET.get('email', '')
@@ -262,47 +272,22 @@ class MomoUrlCustomPrice(BaseView):
 
         order_description, amount = self.get_amount(membership)
         _amount = str(request.GET.get('price', amount))
-        # if _amount < amount:  # only allow bigger custom price
-        #     return 'https://elsaspeak.com'
-        # else:
-        #     amount = _amount
+        if _amount < amount:  # only allow bigger custom price
+            return 'https://elsaspeak.com'
+        else:
+            amount = _amount
         try:
             return self.generate_momo_url(record_id, membership, amount, order_description,
                                           discount_code, email, phone, name, _type)
         except Exception as e:
             logger.error('Exception call momo url {}'.format(e))
             return 'https://elsaspeak.com'
-
-    def get(self, request):
-        pay_url = self.get_momo_pay_url(request)
-        return HttpResponse(json.dumps({'pay_url': pay_url}), content_type='application/json')
-
-
-class MomoUrl(BaseView):
-    @classmethod
-    def get_momo_pay_url(self, request):
-        membership = request.GET.get('membership', '')
-        email = request.GET.get('email', '')
-        record_id = request.GET.get('record_id', '')
-        name = request.GET.get('name', '')
-        phone = request.GET.get('phone', '')
-        discount_code = request.GET.get('discount_code', '')
-        _type = request.GET.get('type', 'LEAD')
-
-        order_description, amount = self.get_amount(membership)
-        try:
-            return self.generate_momo_url(record_id, membership, amount, order_description,
-                                          discount_code, email, phone, name, _type)
-        except Exception as e:
-            logger.error('Exception call momo url {}'.format(e))
-            return 'https://elsaspeak.com'
-
-    def get(self, request):
-        pay_url = self.get_momo_pay_url(request)
-        return HttpResponse(json.dumps({'pay_url': pay_url}), content_type='application/json')
 
 
 class MomoUrlEvent(MomoUrl):
+    """
+    GET: api to get momo_url with special price
+    """
     @staticmethod
     def get_amount(membership, *args, **kwargs):
         amount = '1795000'

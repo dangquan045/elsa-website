@@ -71,7 +71,8 @@ payment.payWithMomo = function () {
         payment.orderInformation.price = payment.pay_price;
         $.ajax({
             type: "GET",
-            url: '/get-momo-url-custom-price',
+            // url: '/get-momo-url-custom-price',
+            url: location.pathname,
             data: payment.orderInformation,
             dataType: 'json',
             success: function (result) {
