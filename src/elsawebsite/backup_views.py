@@ -4108,3 +4108,16 @@ class BasePaymentView(BaseView):
             row = [tx, membership, discount_percent, discount_code, voucher, customer_email, formatted_date, month, "", amt]
             sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
+@log_cookie_all_view_function
+class PaymentNew(BaseLeadView):
+    get_template = 'vn/pay_now_new_payment_GET.html'
+    post_template = 'vn/pay_now_new_payment_POST.html'
+    paypal_ID = '2PJCQ3AV6RLFA'
+    add_payoo_param = False
+    prefix_default = ''
+
+    def extra_params(self, request):
+        return {'tracking_instapage': request.GET.get('id', 15002536)}
+
+    def get_discount_code(self, request, prefix_default=''):
+        return request.POST.get('lead_source', prefix_default)

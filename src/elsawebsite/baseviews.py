@@ -130,7 +130,7 @@ class BaseView(View):
                 return check.CRMID
         return False
 
-    def update(self, request):
+    def update_lead_cod(self, request):
         record_id = request.GET.get('record_id')
         street = request.GET.get('Street')
         date = request.GET.get('date')
@@ -341,7 +341,6 @@ class BasePaymentViewVN(BasePaymentView):
 
 @log_cookie_all_view_function
 class BaseLeadView(BaseView):
-    get_template = 'vn/pay_now_payment_GET.html'
     post_template = 'vn/pay_now_payment_POST.html'
     paypal_ID = '2PJCQ3AV6RLFA'
     add_payoo_param = True
@@ -407,7 +406,7 @@ class BaseLeadView(BaseView):
                           'price': int(amount_order),
                           **self.generate_payoo_params(amount_order, order_description, membership, name, phone, email, crm_id,
                                                   discount_code),
-                          # 'momo_url': self.generate_momo_url(crm_id, membership, amount_order,
+                          # 'momo_url': self.generate_momo_url(crm_id, membership, amount_order,  # error! why?
                           #                                    order_description,
                           #                                    discount_code, email, phone,
                           #                                    name,
@@ -423,7 +422,7 @@ class BaseLeadView(BaseView):
             pay_url = self.get_momo_pay_url(request)
             return HttpResponse(json.dumps({'pay_url': pay_url}), content_type='application/json')
         else:
-            return self.save_cod_submit(request)
+            return HttpResponseRedirect('/')
 
     def get_momo_pay_url(self, request):
         membership = request.GET.get('membership', '')
@@ -441,13 +440,6 @@ class BaseLeadView(BaseView):
         except Exception as e:
             logger.error('Exception call momo url {}'.format(e))
             return 'https://elsaspeak.com'
-
-    def save_cod_submit(self, request):
-        try:
-            payment_method = self.update(request)
-            return render(request, self.get_template, {"submitted_msg": "Done", "payment_method": payment_method})
-        except:
-            return HttpResponseRedirect('/')
 
     def post(self, request):
         return self.handle_registration_form(request)

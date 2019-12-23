@@ -10,9 +10,18 @@
     var is_mobile = "{{is_mobile}}";
     var type = "{{type}}";
     var momo_url = "{{momo_url|default:''}}";
+    // for lead views with POST method (payment-form submition), the GET method is intended for get momo url (that helps solving custom price issues)
+    // 2 exceptions are PaymentLead and PaymentDeal that use GET method for Customer Care to instruct user purchasing, 
+    // so can not use GET method on same view again -> using default get-momo-url api
+    {% if request.method == 'GET' %}
+        var momo_url_api = '/get-momo-url';
+    {% else %}
+        var momo_url_api = location.pathname;
+    {% endif %}
+    
 </script>
 
-<script src="{% static "assets/v2/scripts/mservice_payment_copy.js" %}?v=0.1.3"></script>
+<script src="{% static "assets/v2/scripts/mservice_payment_copy.js" %}?v=0.1.4"></script>
 
 <script>
     $(document).ready(function () {

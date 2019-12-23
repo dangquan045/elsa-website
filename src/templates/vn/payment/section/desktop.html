@@ -107,14 +107,17 @@
                         <p>Miễn phí</p>
                     </div>
                 </div>
-                <div class="row">
+                {% if allow_discount %}
+                    {% include "vn/payment/section/desktop/discount.html" %}
+                {% endif %}
+                <!-- <div class="row">
                     <div class="col-xs-8">
                         <input id="discount-input" class="form-control" type="text" placeholder="Nhập mã giảm giá">
                     </div>
                     <div class="col-xs-4">
                         <button id="discount-button" class="btn btn-info">ÁP DỤNG</button>
                     </div>
-                </div>
+                </div> -->
                 <div class="row">
                     <div class="col-xs-12">
                         <p id="apply-discount-message" style="display: none;color: red;"></p>
