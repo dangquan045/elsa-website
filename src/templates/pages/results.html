@@ -35,6 +35,40 @@
         <![endif]-->
 
         <!-- Google Analytics -->
+        <style>
+          .screen {
+            width: 100%;
+            text-align: center;
+          }
+          .top-content .text {
+            padding: 20px;
+          }
+          
+          .box_download {
+            display: inline-block;
+            padding: 15px;
+            -webkit-box-shadow: 10px 7px 16px -12px rgba(187,189,189,1);
+            -moz-box-shadow: 10px 7px 16px -12px rgba(187,189,189,1);
+            box-shadow: 10px 7px 16px -12px rgba(187,189,189,1);
+          }
+          .box_download .ios, .box_download .android {
+            float: left;
+            width: 80px;
+            height: 80px;
+            margin: 5px;
+            background: #00AFD8;
+            padding: 5px;
+            border-radius: 10px;
+          }
+          .box_download .ios a, .box_download .android a {
+            margin:  0 10px;
+          }
+          .box_download p {
+            margin-bottom: 0;
+            font-size: 14px;
+            padding: 0 5px;
+          }
+        </style>
         <script>
             (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
                         (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
@@ -74,18 +108,57 @@
                 <div class="screen">
                   <img alt src="{% static '/assets/img/backgrounds/elsa-logo-01.png' %}" alt="ELSA" width="30%;">
                   <div id="results-message" style="transform: translateY(-5%);">
-                    <h1 style="color: black;"><strong>Congratulations!</strong></h1>
-                    <h3>You have successfully redeemed your code.</h3>
-                    <h3>Select your device below and start learning!</h3>
-                    <h3><small>(It may take a few moments for the credit to reflect in your account.)</small></h3>
-                    <a href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa" class="download-links">
-                      <i class="fa fa-android fa-4x" aria-hidden="true" style="color: #8bc34a;"></i>
-                    </a>
+                    <h1 style="color: black;"><strong>{%if country == 'VN'%}Chúc mừng!{%else%}Congratulations!{% endif %}</strong></h1>
+                    <h3>
+                      {%if country == 'VN'%}Bạn đã kích hoạt mã thành công.{%else%}You have successfully redeemed your code.{% endif %}
+                      
+                    </h3>
+                    <h3 style="color:black">
+                      {%if country == 'VN'%}
+                      Hãy bắt đầu học trên ứng dụng ELSA Speak
+                      {%else%}
+                      Let's go back to the app and start learning!
+                      {%endif%}
+                    </h3>
+                    <h3><small>
+                      {%if country == 'VN'%}
+                      (Có thể sẽ mất một lúc để số ngày sử dụng Pro hiển thị trong tài khoản của bạn)
+                      {%else%}
+                      (It may take a few moments for the credit to reflect in your account)
+                      {%endif%}
+                    </small></h3>
+                    <br>
+                    <div class="box_download">
+                      <p style="color: black; text-align: left;"><i class="fa fa-arrow-down"></i> 
+                        {%if country == 'VN'%}
+                        Tải ứng dụng ngay!
+                        {%else%}
+                        DOWNLOAD NOW
+                        {%endif%}
+                      </p>
+                      <p style="color: blue; text-align: left; text-decoration: underline;">
+                        {%if country == 'VN'%}
+                        Hướng dẫn tải ứng dụng
+                        {%else%}
+                        App Installation Steps
+                        {%endif%}
+                      </p>
+                      <div class="ios">
+                        <a href="https://itunes.apple.com/us/app/elsa-speak/id1083804886" class="">
+                          <i class="fa fa-apple fa-3x" aria-hidden="true" style="color: #fff;"></i>
+                        </a>
+                        <p>iOS</p>
+                      </div>
+                      <div class="android">
+                        <a href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa" class="">
+                          <i class="fa fa-android fa-3x" aria-hidden="true" style="color: #fff;"></i>
+                        </a>
+              
+                        <p>Android</p>
+                      </div>
 
-                    <a href="https://itunes.apple.com/us/app/elsa-speak/id1083804886" class="download-links">
-                      <i class="fa fa-apple fa-4x" aria-hidden="true" style="color: rgba(75, 75, 75, 1);"></i>
+                    </div>
 
-                    </a>
 
                   </div>
                 </div>
