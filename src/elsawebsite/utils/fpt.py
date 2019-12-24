@@ -32,11 +32,11 @@ def cal_fpt_sms_api(api_path, body):
     global _fpt_token
     headers = {"Authorization": 'Bearer %s' % _fpt_token}
     url = f'{settings.SMS_SERVICE_URL}/{api_path}'
-    response = requests.post(url, headers=headers, body=body)
+    response = requests.post(url, headers=headers, json=body)
     if response.status_code == 401:
         _fpt_token = login_to_fpt()
         headers = {"Authorization": 'Bearer %s' % _fpt_token}
-        return requests.post(url, headers=headers, body=body)
+        return requests.post(url, headers=headers, json=body)
     else:
         return response
 
