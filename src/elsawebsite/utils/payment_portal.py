@@ -13,7 +13,7 @@ __all__ = ['generate_momo_url', 'generate_payoo_order', 'generate_payoo_params']
 
 
 def generate_momo_url(order_id, membership, amount, order_info, discount_code, email, phone, name,
-                      price_reducing_code='', data_type='LEAD'):
+                      data_type='LEAD', price_reducing_code=''):
     partner_code = settings.MOMO_PARTNER_CODE
     access_key = settings.MOMO_ACCESS_KEY
     serect_key = settings.MOMO_SECRET_KEY

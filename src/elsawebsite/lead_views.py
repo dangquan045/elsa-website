@@ -154,11 +154,12 @@ class DiscountAPI(BaseView):
                 payoo_params = self.generate_payoo_params(new_price, order_description, data['membership'],
                                                           data['name'], data['phone'], data['email'], data['crm_id'],
                                                           data['discount_code'],
+                                                          price_reducing_code=data['voucher'],
                                                           # domain='http://127.0.0.1:5000'
                                                           )
                 momo_url = {'momo_url': self.generate_momo_url(data['crm_id'], data['membership'], new_price, order_description,
                                                   data['discount_code'], data['email'], data['phone'], data['name'],
-                                                  data['type'])}
+                                                  data['type'], price_reducing_code=data['voucher'])}
                 self.update_utm_source(data)
             else:
                 payoo_params = {}
@@ -401,12 +402,12 @@ class PaymentDeal(BaseView):
                 return HttpResponseRedirect(redirect_url)
 
             order_description, amount_order = self.get_amount(membership)
-            order_for_payoo = self.generate_payoo_order(amount_order, order_description, membership, name, phone, email,
-                                                        deal_id, discount_code)
-
-            payoo_key = settings.PAYOO_KEY.encode()
-
-            payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
+            # order_for_payoo = self.generate_payoo_order(amount_order, order_description, membership, name, phone, email,
+            #                                             deal_id, discount_code)
+            #
+            # payoo_key = settings.PAYOO_KEY.encode()
+            #
+            # payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
             return render(request, self.get_template,
                           {
                               'paypal_ID': self.paypal_ID,
@@ -418,8 +419,11 @@ class PaymentDeal(BaseView):
                               'record_id': deal_id,
                               'lead_source': lead_source,
                               'discount_code': discount_code,
-                              'payoo_checksum': payoo_checksum,
-                              'order_for_payoo': order_for_payoo,
+                              # 'payoo_checksum': payoo_checksum,
+                              # 'order_for_payoo': order_for_payoo,
+                              **self.generate_payoo_params(amount_order, order_description, membership, name, phone,
+                                                           email, deal_id,
+                                                           discount_code),
                               'is_mobile': self.is_mobile(request)
                           })
         else:
@@ -460,12 +464,12 @@ class PaymentLead(BaseView):
                 return HttpResponseRedirect(redirect_url)
 
             order_description, amount_order = self.get_amount(membership)
-            order_for_payoo = self.generate_payoo_order(amount_order, order_description, membership, name, phone, email,
-                                                        lead_id, discount_code)
-
-            payoo_key = settings.PAYOO_KEY.encode()
-
-            payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
+            # order_for_payoo = self.generate_payoo_order(amount_order, order_description, membership, name, phone, email,
+            #                                             lead_id, discount_code)
+            #
+            # payoo_key = settings.PAYOO_KEY.encode()
+            #
+            # payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
             return render(request, self.get_template,
                           {
                               'paypal_ID': self.paypal_ID,
@@ -478,8 +482,11 @@ class PaymentLead(BaseView):
                               'memberships': memberships,
                               'lead_source': lead_source,
                               'discount_code': discount_code,
-                              'payoo_checksum': payoo_checksum,
-                              'order_for_payoo': order_for_payoo,
+                              # 'payoo_checksum': payoo_checksum,
+                              # 'order_for_payoo': order_for_payoo,
+                              **self.generate_payoo_params(amount_order, order_description, membership, name, phone,
+                                                           email, lead_id,
+                                                           discount_code),
                               'is_mobile': self.is_mobile(request)
                           })
 
