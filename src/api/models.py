@@ -14,3 +14,23 @@ class CodID(models.Model):
 		if self.voucher_code:
 			return self.voucher_code
 		return None
+
+
+class ChatFuelModel(models.Model):
+	messenger_user_id = models.CharField(max_length=200, null=True)
+	first_name = models.CharField(max_length=200, null=True)
+	last_name = models.CharField(max_length=200, null=True)
+	gender = models.CharField(max_length=200, null=True)
+	profile_pic_url = models.CharField(max_length=200, null=True)
+	timezone = models.CharField(max_length=200, null=True)
+	locale = models.CharField(max_length=200, null=True)
+	source = models.CharField(max_length=200, null=True)
+	last_seen = models.CharField(max_length=200, null=True)
+	signed_up = models.CharField(max_length=200, null=True)
+	sessions = models.IntegerField()
+	last_visited_block_name = models.CharField(max_length=200, null=True)
+	last_visited_block_id = models.CharField(max_length=200, null=True)
+	last_clicked_button_name = models.CharField(max_length=200, null=True)
+
+	def __str__(self):
+		return self.messenger_user_id
