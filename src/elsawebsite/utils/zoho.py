@@ -164,7 +164,7 @@ def update_utm_source_lead(crm_id, utm_source, zoho_access_token=get_zoho_token(
             return response.text
         except Exception as e:
             # raise e
-            logger.debug(f'update_utm_source crm_id {crm_id}, utm_source {utm_source}')
+            logger.exception(f'update_utm_source crm_id {crm_id}, utm_source {utm_source}')
             return None
 
 
@@ -185,6 +185,7 @@ def update_shipment_status(crm_id, delivery_status, reason='', zoho_access_token
             response = requests.put(url, json=data, headers=headers)
             return response.text
         except:
+            logger.exception(f'update_shipment_status crm_id {crm_id}, delivery_status {delivery_status}')
             return None
 
 
@@ -201,6 +202,9 @@ def get_lead_owner(record_id):
 
 
 def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_list):
+    """
+    Close Won a lead
+    """
     lead_owner_id = get_lead_owner(record_id)
     token = get_zoho_token()
     url = "https://www.zohoapis.com/crm/v2/Leads/" + record_id + "/actions/convert"
@@ -227,13 +231,10 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
     }
     try:
         response = requests.post(url, json=data, headers=headers)
-    except Exception as e:
-        logging.exception(e)
-    try:
         deal_id = json.loads(response.text)['data'][0]['Deals']
         update_deal_on_zoho(deal_id, voucher_list)
     except Exception as e:
-        logging.exception(e)
+        logger.exception(f'convert_lead_to_deal lead_id {record_id}, deal_name {deal_name}')
     return True
 
 
@@ -255,7 +256,7 @@ def update_lead_address(record_id, street, date, city='', district='', ward=''):
         }
         requests.put(url, json=data, headers=headers)
     except:
-        logger.exception("Failed saving lead (id {record_id})")
+        logger.exception(f"Failed saving lead (id {record_id})")
 
 
 def update_lead_street(record_id, street):
@@ -273,6 +274,9 @@ def update_lead_street(record_id, street):
 
 
 def update_deal_on_zoho(record_id, voucher_list):
+    """
+    Close Won a deal
+    """
     token = get_zoho_token()
     url = "https://www.zohoapis.com/crm/v2/Deals/" + record_id
     now = datetime.datetime.now()
@@ -291,11 +295,14 @@ def update_deal_on_zoho(record_id, voucher_list):
     try:
         response = requests.put(url, json=data, headers=headers)
     except Exception as e:
-        logging.exception(e)
+        logger.exception(f'update_deal_on_zoho deal_id {record_id} voucher_list {voucher_list}')
     return True
 
 
 def update_payment_deal_on_zoho(record_id, voucher_list, method):
+    """
+    Close Won a deal
+    """
     token = get_zoho_token()
     url = "https://www.zohoapis.com/crm/v2/Deals/" + record_id
     now = datetime.datetime.now()
@@ -315,7 +322,7 @@ def update_payment_deal_on_zoho(record_id, voucher_list, method):
     try:
         response = requests.put(url, json=data, headers=headers)
     except Exception as e:
-        logging.error('Exception into update payment deal on zoho'.format(e))
+        logger.exception(f'update_payment_deal_on_zoho deal_id {record_id} voucher_list {voucher_list}')
         return False
     return True
 
@@ -326,11 +333,9 @@ def get_contact_id_from_deal_zoho(record_id):
     headers = {"Authorization": "Zoho-oauthtoken " + token}
     try:
         response = requests.get(url, headers=headers)
-    except Exception as e:
-        logging.exception(e)
-    try:
         contact_id = json.loads(response.text)['data'][0]['Contact_Name']['id']
     except Exception as e:
+        logger.exception(f'get_contact_id_from_deal_zoho deal_id {record_id}')
         contact_id = False
     return contact_id
 
