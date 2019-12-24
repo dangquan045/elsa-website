@@ -7,6 +7,7 @@ from zohoelsa.models import Leads
 from api.config import voucher_json, prices, discount
 from elsawebsite.utils import send_to_fpt_cod
 from elsawebsite.utils import zoho
+from api.models import ChatFuelModel
 from elsawebsite.baseviews import BasePaymentViewVN
 import hashlib
 import json
@@ -234,6 +235,32 @@ class IntegrationChatBotView(View):
 
         logger.info(
             '/api/integration-chatbot :: DATA {}'.format(data))
+        
+        try:
+            ChatFuelModel.objects.create(
+                messenger_user_id=data['messenger_user_id'],
+                first_name=data['first_name'],
+                last_name=data['last_name'],
+                gender=data['gender'],
+                profile_pic_url=data['profile_pic_url'],
+                timezone=data['timezone'],
+                locale=data['locale'],
+                source=data['source'],
+                last_seen=data['last_seen'],
+                signed_up=data['signed_up'],
+                sessions=data['sessions'],
+                last_visited_block_name=data['last_visited_block_name'],
+                last_visited_block_id=data['last_visited_block_id'],
+                last_clicked_button_name = data['last_clicked_button_name']
+            )
+        except Exception as e:
+            logger.exception(
+                '/api/integration-chatbot :: Can not save to database {}'.format(e))
+            return HttpResponse(json.dumps(
+                {
+                    'msg': 'Can not save to database {}'.format(e),
+                    'data': {}
+                }), content_type='application/json', status=500)
 
         return HttpResponse(json.dumps(
             {
