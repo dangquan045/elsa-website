@@ -420,7 +420,7 @@ class BaseLeadView(BaseView):
         return {}
 
     def get(self, request):
-        if self.get_api == 'momo_url':
+        if self.get_api == 'momo_url' and request.GET.get('record_id'):
             pay_url = self.get_momo_pay_url(request)
             return HttpResponse(json.dumps({'pay_url': pay_url}), content_type='application/json')
         else:
