@@ -348,6 +348,7 @@ class BaseLeadView(BaseView):
     lead_source_default = ''
     prefix_default = 'TELVI'
     get_api = 'momo_url'
+    allow_discount = True
 
     def generate_payoo_params(self, *args, **kwargs):
         if self.add_payoo_param:
@@ -411,7 +412,8 @@ class BaseLeadView(BaseView):
                           #                                    discount_code, email, phone,
                           #                                    name,
                           #                                    'LEAD'),  # can use crm_id as record_id only one time
-                          **self.extra_params(request)
+                          **self.extra_params(request),
+                          'allow_discount': self.allow_discount
                       })
 
     def extra_params(self, request):
