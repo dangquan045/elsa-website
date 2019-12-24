@@ -2148,7 +2148,9 @@ class LoginView(View):
                         logger.error('The exception when call API active voucher {}'.format(e))
                         return render(request, template_redeem, {'error': error, 'session_token': session_token})
 
-                    return render(request, 'pages/results.html')
+                    return render(request, 'pages/results.html', {
+                        'country': country
+                    })
                 # render redeem form after login
                 return render(request, template_redeem, {"session_token": session_token, "server": server})
             else:
@@ -2187,7 +2189,9 @@ class LoginView(View):
                         _msg = 'Không đúng email hoặc mật khẩu đăng nhập' if country == 'VN' else 'Invalid email/password'
                         return render(request, template_login, {'error': _msg})
 
-                    return render(request, 'pages/results.html')
+                    return render(request, 'pages/results.html', {
+                        'country': country
+                    })
                 # render redeem form after login
                 return render(request, template_redeem, {"session_token": session_token, "server": server})
 
@@ -2244,7 +2248,9 @@ class RedeemVoucherView(View):
         logger.debug(response.status_code, response.text)
         if 200 <= response.status_code < 300:
             # if response.status_code == 202:
-            return render(request, 'pages/results.html')
+            return render(request, 'pages/results.html', {
+                'country': country
+            })
         # check if user already adds voucher to account
         elif response.status_code == 400:
             error = json.loads(response.text)['message']
