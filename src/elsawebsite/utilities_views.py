@@ -78,8 +78,8 @@ class UpdateShipment(View):
 		return render(request, 'vn/giaohang.html')
 
 	@staticmethod
-	def update_sms_delivery_status(order_id, shipment_status, shipment_message):
-		fpt.update_sms_delivery_status(order_id, shipment_status, shipment_message)
+	def update_sms_delivery_status(order_id, shipment_status, shipment_status_sms_code):
+		fpt.update_sms_delivery_status(order_id, shipment_status, shipment_status_sms_code)
 
 	def update_zoho(self, record_id, status, reason=''):
 		zoho.update_shipment_status(record_id, status, reason=reason)
@@ -93,7 +93,8 @@ class UpdateShipment(View):
 			status = giaohang.ghtk_delivery_status.get(status_code, "Undetermined")
 			logger.info("GHTK update status: %s" % status)
 			self.update_zoho(record_id, status, reason=request.POST.get('reason'))
-			self.update_sms_delivery_status(record_id, status_code, status)
+			self.update_sms_delivery_status(record_id, status_code,
+											giaohang.ghtk_delivery_status_sms_code.get(status_code, status))
 			return render(request, 'vn/giaohang.html')
 		except Exception as e:
 			logger.error("Update Shipment error: ", e)
