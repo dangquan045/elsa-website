@@ -41,7 +41,11 @@
     <div id="js-elsa-upgrade"></div>
 {% endif %}
 
-{% include "vn/payment/section/paypal_portal_form.html" %}
+<!-- xxxxx -->
+{% if allow_paypal %} 
+<!-- yyyyy -->
+    {% include "vn/payment/section/paypal_portal_form.html" %}
+{% endif %}
 
 {% include "vn/payment/section/payoo_portal_form.html" %}
 
