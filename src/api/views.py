@@ -15,37 +15,6 @@ import logging
 import requests
 logger = logging.getLogger('logdna')
 
-class Vouchers(View):
-    def create_voucher(self, session_token, voucher_json):
-        VOUCHER_URL = settings.VOUCHER_CREATION_URL
-        TOKEN = settings.PRODUCTION_TOKEN
-        headers = {"x-access-token": TOKEN, "x-session-token": session_token}
-        body = voucher_json
-        try:
-            response = requests.post(
-                VOUCHER_URL,
-                headers=headers,
-                json=body,
-                verify=False)
-            obj = json.loads(response.text)
-
-            return obj["vouchers"]
-        except Exception as e:
-            logging.exception(e)
-
-    def get_session_token(self):
-        LOGIN_URL = settings.VOUCHER_LOGIN_URL
-        TOKEN = settings.PRODUCTION_TOKEN
-        headers = {"x-access-token": TOKEN}
-        body = {"email": "voucher@elsanow.io", "password": "vienvien2elsa"}
-        try:
-            response = requests.post(
-                LOGIN_URL, headers=headers, json=body, verify=False)
-            session_token = json.loads(response.text)['session']
-            return session_token
-        except Exception as e:
-            logging.exception(e)
-
 # Create your views here.
 class FPTGetCode(BasePaymentViewVN):
     def check_hash(
