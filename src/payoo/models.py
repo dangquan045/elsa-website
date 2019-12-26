@@ -1,0 +1,18 @@
+from django.db import models
+
+
+class PayooOrder(models.Model):
+    order_no = models.CharField(max_length=200, unique=True)
+    session = models.CharField(max_length=500, unique=True)
+    created = models.DateTimeField(auto_now_add=True)
+    last_modified = models.DateTimeField(auto_now=True)
+
+    def __repr__(self):
+        return self.order_no
+
+    @classmethod
+    def get(cls, order_no):
+        try:
+            return cls.objects.get(order_no=order_no)
+        except cls.DoesNotExist:
+            return None
