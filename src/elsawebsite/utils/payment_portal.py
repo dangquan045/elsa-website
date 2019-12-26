@@ -6,10 +6,10 @@ import urllib.parse
 import datetime
 from django.utils import timezone
 import requests
-
+from payoo.models import PayooOrder
 from elsawebsite import settings
 
-__all__ = ['generate_momo_url', 'generate_payoo_order', 'generate_payoo_params']
+__all__ = ['generate_momo_url', 'generate_payoo_order', 'generate_payoo_params', 'get_order_session']
 
 
 def generate_momo_url(order_id, membership, amount, order_info, discount_code, email, phone, name,
@@ -49,8 +49,16 @@ def generate_momo_url(order_id, membership, amount, order_info, discount_code, e
     return json.loads(response.text)['payUrl']
 
 
+def get_order_session(order_no):
+    try:
+        payoo_order = PayooOrder.get(order_no)
+        return payoo_order.session
+    except:
+        return ''
+
+
 def generate_payoo_order(amount_order, order_description, membership, name, phone, email, order_no,
-                             lead_source, price_reducing_code='', domain='https://elsaspeak.com'):
+                             lead_source, price_reducing_code='', data_type='LEAD', domain='https://elsaspeak.com'):
 
         order_description = urllib.parse.quote(order_description)
         shop_back_url = urllib.parse.quote(f'http://elsaspeak.com/new-payment/thank-you/payoo')
@@ -59,10 +67,21 @@ def generate_payoo_order(amount_order, order_description, membership, name, phon
         next_day = today + datetime.timedelta(days=2)
         order_ship_date = today.strftime('%d/%m/%Y')
         validity_time = next_day.strftime('%Y%m%d%H%M%S')
-        session = '%s__%s__%s__%s__%s__LEAD' % (membership, phone, email, lead_source, price_reducing_code)
+        session = f'{membership}__{phone}__{email}__{lead_source}__{price_reducing_code}__{data_type}__{name}'
 
         session = base64.b64encode(session.encode('utf-8'))
-
+        try:
+            payoo_order = PayooOrder.get(order_no)
+            if not payoo_order:
+                payoo_order = PayooOrder(order_no=order_no,
+                                         session=session)
+                payoo_order.save()
+            else:
+                payoo_order.session = session
+                payoo_order.save()
+        except:
+            pass
+        order_no = f'{order_no}_END_ORDER_NO_{session}'
         customer_info = '<customer>' \
                         '<name>' + name + '</name>' \
                                           '<phone>' + phone + '</phone>' \

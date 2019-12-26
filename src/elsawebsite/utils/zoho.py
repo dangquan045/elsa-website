@@ -3,11 +3,8 @@ import os
 import json
 import requests
 import logging
-from django.conf import settings
-from django.contrib.gis.geoip2 import GeoIP2
 from zohoelsa.models import Token, Leads
 
-reader = GeoIP2(settings.GEOIP_PATH)
 logger = logging.getLogger('logdna')
 
 
@@ -338,18 +335,3 @@ def get_contact_id_from_deal_zoho(record_id):
         logger.exception(f'get_contact_id_from_deal_zoho deal_id {record_id}')
         contact_id = False
     return contact_id
-
-
-# def updateTempLeadId(record_id, headers, date):
-#     try:
-#         t = Token.objects.last()
-#         if t.is_expired():
-#             t.access_token = refresh_token()
-#             t.save()
-#         logger.info("Zoho Access Token: %s" % t)
-#     except Exception as e:
-#         t = Token(access_token=refresh_token())
-#         t.save()
-#         logger.error("Error getting token from db: %s. New token: %s" % (e, t))
-#
-#     return t.access_token

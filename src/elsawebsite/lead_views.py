@@ -316,14 +316,16 @@ class PayooForm(BaseView):
 
         order_description, amount_order = self.get_amount(membership)
 
-        order_for_payoo = self.generate_payoo_order(amount_order, order_description, membership, name, phone, email,
-                                                    record_id, discount_code)
-
-        payoo_key = settings.PAYOO_KEY.encode()
-
-        payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
-        return HttpResponse(json.dumps({'order_for_payoo': order_for_payoo, 'payoo_checksum': payoo_checksum}),
-                            content_type='application/json')
+        # order_for_payoo = self.generate_payoo_order(amount_order, order_description, membership, name, phone, email,
+        #                                             record_id, discount_code)
+        #
+        # payoo_key = settings.PAYOO_KEY.encode()
+        #
+        # payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
+        return HttpResponse(json.dumps(self.generate_payoo_params(amount_order,
+                                                                  order_description, membership, name, phone,
+                                                                  email, record_id, discount_code, data_type='LEAD')
+                                       ), content_type='application/json')
 
 
 @log_cookie_all_view_function
@@ -423,7 +425,7 @@ class PaymentDeal(BaseView):
                               # 'order_for_payoo': order_for_payoo,
                               **self.generate_payoo_params(amount_order, order_description, membership, name, phone,
                                                            email, deal_id,
-                                                           discount_code),
+                                                           discount_code, data_type='DEAL'),
                               'is_mobile': self.is_mobile(request)
                           })
         else:

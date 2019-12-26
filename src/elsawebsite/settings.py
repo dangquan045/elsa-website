@@ -93,6 +93,7 @@ INSTALLED_APPS = [
 	"influencers.apps.InfluencersConfig",
 	"corsheaders",
 	"discount.apps.DiscountConfig",
+	"payoo.apps.PayooConfig",
 	# "axes",
 ]
 
