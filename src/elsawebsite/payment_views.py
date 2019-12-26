@@ -280,6 +280,11 @@ class PayPal(BasePaymentView):
 @log_api_method
 class PayooNotify(BasePaymentViewVN):
 	def get(self, request):
+		"""
+		Wait for voucher being created and show customer
+		:param request: from payoo portal
+		:return:
+		"""
 		country = get_ip(request)
 		if country == 'VN':
 			page_template = 'pages/payment/new-vn.html'
@@ -287,8 +292,47 @@ class PayooNotify(BasePaymentViewVN):
 			page_template = 'pages/payment/new-jp.html'
 		else:
 			page_template = 'pages/payment/new-en.html'
-		logger.warning('GET request on PayooNotify ')
-		return render(request, page_template, {"error_message": "Thank you!"})
+
+		order_no = request.GET.get('order_no')
+		_ = order_no.split('_END_ORDER_NO_')
+		tx = _[0]
+		session = request.GET.get('session')
+		order_no = request.GET.get('order_no')
+		transaction_status = request.GET.get('status')
+		checksum = request.GET.get('checksum')
+		total_amount = request.GET.get('totalAmount')
+
+		payoo_key = settings.PAYOO_KEY
+		string_check = '%s%s.%s.%s' % (payoo_key, session, order_no, transaction_status)
+		payoo_checksum = hashlib.sha512(string_check.encode()).hexdigest()
+
+		if checksum != payoo_checksum:
+			return render(request, page_template,
+						  {"error_message": "Your payment did not go through. Please try again"})
+
+		session = base64.b64decode(session).decode('utf-8')
+
+		if transaction_status == '1':
+			fields = session.split('__')
+			quantity = 1
+			membership = fields[0]
+			phone = fields[1]
+			name = fields[2]
+			customer_email = fields[2]
+			discount_code = fields[3]
+			try:
+				self.wait_for_voucher(tx)
+			except:
+				logger.exception('wait_for_voucher on payoo thankyou api')
+				return render(request, page_template,
+							  {"error_message": "Sorry, sytem timeout. Please contact us if you need support!"})
+			voucher_list = self.get_voucher_list(tx)
+			return render(request, page_template,
+						  {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
+						   'discount_code': discount_code})
+		else:
+			return render(request, page_template,
+						  {"error_message": "Your payment did not go through. Please try again"})
 
 	def make_payoo_hash(self, data, keyFields):
 		keyFields = keyFields.split('|')
@@ -450,9 +494,11 @@ class PayooNotify(BasePaymentViewVN):
 @log_api_method
 class MomoReturn(BasePaymentViewVN):
 	def get(self, request):
-		device = get_device(request)
-		logger.debug("device: ", device)
-
+		"""
+		Wait for voucher being created and show customer
+		:param request: from momo portal
+		:return:
+		"""
 		country = get_ip(request)
 		if country == 'VN':
 			page_template = 'pages/payment/new-vn.html'
@@ -460,8 +506,57 @@ class MomoReturn(BasePaymentViewVN):
 			page_template = 'pages/payment/new-jp.html'
 		else:
 			page_template = 'pages/payment/new-en.html'
+		partnerCode = request.GET.get('partnerCode', '')
+		accessKey = request.GET.get('accessKey', '')
+		requestId = request.GET.get('requestId', '')
+		amount = request.GET.get('amount', '')
+		orderId = request.GET.get('orderId', '')
+		orderInfo = request.GET.get('orderInfo', '')
+		orderType = request.GET.get('orderType', '')
+		transId = request.GET.get('transId', '')
+		message = request.GET.get('message', '')
+		localMessage = request.GET.get('localMessage', '')
+		responseTime = request.GET.get('responseTime', '')
+		errorCode = request.GET.get('errorCode', '')
+		payType = request.GET.get('payType', '')
+		extraData = request.GET.get('extraData', '')
+		signature = request.GET.get('signature', '')
 
-		return render(request, page_template, {"error_message": "Thank you!"})
+		serectkey = settings.MOMO_SECRET_KEY
+		rawSignature = "partnerCode=" + partnerCode + "&accessKey=" + accessKey + "&requestId=" + requestId \
+					   + "&amount=" + amount + "&orderId=" + orderId + "&orderInfo=" + orderInfo \
+					   + "&orderType=" + orderType + "&transId=" + transId + "&message=" + message \
+					   + "&localMessage=" + localMessage + "&responseTime=" + responseTime \
+					   + "&errorCode=" + errorCode + "&payType=" + payType + "&extraData=" + extraData
+		h = hmac.new(serectkey.encode(), rawSignature.encode(), hashlib.sha256)
+		check_signature = h.hexdigest()
+		if signature != check_signature:
+			return render(request, 'pages/paypal-vn.html',
+						  {"error_message": "Your payment did not go through. Please try again"})
+
+		session = base64.b64decode(requestId).decode('utf-8')
+
+		if errorCode == '0':
+			fields = session.split('__')
+			name = extraData
+			customer_email = fields[2]
+			discount_code = fields[3]
+
+			try:
+				self.wait_for_voucher(orderId)
+			except:
+				logger.exception('wait_for_voucher on momo thankyou api')
+				return render(request, page_template,
+							  {"error_message": "Sorry, sytem timeout. Please contact us if you need support!"})
+
+
+			voucher_list = self.get_voucher_list(orderId)
+			return render(request, page_template,
+						  {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
+						   'discount_code': discount_code})
+		else:
+			return render(request, 'pages/paypal-vn.html',
+						  {"error_message": "Your payment did not go through. Please try again"})
 	
 	def post(self, request):
 		logger.info(f'MomoReturn Post :: {dict(request.POST)}')
@@ -651,7 +746,7 @@ class PayooFix(BasePaymentViewVN):
 		#     'phone': '',
 		#     'membership': 'lifetime_membership'
 		# }
-		tx = data.get('id')
+		tx = data.get('id').split('_END_ORDER_NO_')[0]
 		customer_name = data.get('customer_name')
 		customer_email = data.get('customer_email')
 		phone = data.get('phone')
