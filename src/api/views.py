@@ -6,17 +6,14 @@ from api.models import CodID
 from zohoelsa.models import Leads
 from api.config import voucher_json, prices, discount
 from elsawebsite.utils import send_to_fpt_cod
-from elsawebsite.payment import (
-    update_deal_on_zoho,
-    send_email,
-    get_contact_id_from_deal_zoho,
-    get_info_from_contact_zoho)
+from elsawebsite.utils import zoho
+from api.models import ChatFuelModel
+from elsawebsite.baseviews import BasePaymentViewVN
 import hashlib
 import json
 import logging
 import requests
 logger = logging.getLogger('logdna')
-
 
 class Vouchers(View):
     def create_voucher(self, session_token, voucher_json):
@@ -49,12 +46,8 @@ class Vouchers(View):
         except Exception as e:
             logging.exception(e)
 
-
 # Create your views here.
-class FPTGetCode(View):
-    get_session_token = Vouchers.get_session_token
-    create_voucher = Vouchers.create_voucher
-
+class FPTGetCode(BasePaymentViewVN):
     def check_hash(
             self,
             hash_param,
@@ -141,19 +134,19 @@ class FPTGetCode(View):
         voucher_json["price"] = prices[membership_param]
         voucher_json["discount"] = discount[membership_param]
         session_token = self.get_session_token()
-        voucher = self.create_voucher(session_token, voucher_json)
-        contact_id = get_contact_id_from_deal_zoho(deal_id)
+        voucher = self.get_voucher(session_token, voucher_json)
+        contact_id = zoho.get_contact_id_from_deal_zoho(deal_id)
         if contact_id:
-            customer_info = get_info_from_contact_zoho(contact_id)
+            customer_info = zoho.get_info_from_contact_zoho(contact_id)
             if customer_info['Email']:
-                send_email(
+                self.send_email(
                     customer_info['Email'],
                     customer_info['Email'],
                     voucher,
                     'TELVI',
                     'VN')
 
-        update_deal_on_zoho(deal_id, voucher)
+        zoho.update_deal_on_zoho(deal_id, voucher)
         return HttpResponse(json.dumps(
             {'voucher': voucher[0]}), content_type='application/json', status=200)
 
@@ -256,27 +249,48 @@ class IntegrationChatBotView(View):
             logger.info(
                 '/api/integration-chatbot :: HEADER {} - BODY {}'.format(request.headers, request.body))
             token_hook = request.headers['Token-Hook']
-            
             data = json.loads(request.body.decode('utf-8'))
-        except Exception as e:
-            logger.exception(
-                '/api/integration-chatbot :: Server Error {}'.format(e))
+            
+        
+            if token_hook != settings.WEBHOOK_CHATFUEL_TOKEN:
+                logger.warning('/api/integration-chatbotl :: Token hook is not exist')
+                return HttpResponse(json.dumps(
+                    {'msg': "invalid hash"}), content_type='application/json', status=401)
+
+            logger.info(
+                '/api/integration-chatbot :: DATA {}'.format(data))
+            try:
+                ChatFuelModel.objects.create(
+                    messenger_user_id=data['messenger_user_id'],
+                    first_name=data['first_name'],
+                    last_name=data['last_name'],
+                    gender=data['gender'],
+                    profile_pic_url=data['profile_pic_url'],
+                    timezone=data['timezone'],
+                    locale=data['locale'],
+                    source=data['source'],
+                    last_seen=data['last_seen'],
+                    signed_up=data['signed_up'],
+                    sessions=data['sessions'],
+                    last_visited_block_name=data['last_visited_block_name'],
+                    last_visited_block_id=data['last_visited_block_id'],
+                    last_clicked_button_name = data['last_clicked_button_name']
+                )
+            except Exception as e:
+                logger.exception(
+                    '/api/integration-chatbot :: Can not save to database {}'.format(e))
+                return HttpResponse(json.dumps(
+                    {
+                        'msg': 'Can not save to database {}'.format(e),
+                        'data': {}
+                    }), content_type='application/json', status=500)
+
             return HttpResponse(json.dumps(
                 {
-                    'msg': str(e),
-                    'data': {}
-                }), content_type='application/json', status=500) 
-        
-        if token_hook != settings.WEBHOOK_CHATFUEL_TOKEN:
-            logger.warning('/api/integration-chatbotl :: Token hook is not exist')
+                    'msg': 'Get information chatfuel',
+                    'data': data
+                }), content_type='application/json', status=200)
+        except Exception as e:
+            logger.exception('/api/integration-chatbot :: Server Error')
             return HttpResponse(json.dumps(
-                {'msg': "invalid hash"}), content_type='application/json', status=401)
-
-        logger.info(
-            '/api/integration-chatbot :: DATA {}'.format(data))
-
-        return HttpResponse(json.dumps(
-            {
-                'msg': 'Get information chatfuel',
-                'data': data
-            }), content_type='application/json', status=200)
+                {'msg': str(e)}), content_type='application/json', status=500)

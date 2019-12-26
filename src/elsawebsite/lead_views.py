@@ -1,3 +1,7 @@
+"""
+This is dedicated for providing payment pages for submitted user
+It is expected to using only NewPayment views (and its child views) and remove others views
+"""
 import datetime
 import json
 import logging
@@ -15,13 +19,12 @@ from django.http import (HttpResponse, HttpResponseRedirect, JsonResponse)
 
 from django.utils import timezone
 from django.conf import settings
+from django.views.decorators.http import require_GET
+
 from zohoelsa.models import Leads
 from discount.models import DiscountCode
 from .baseviews import BaseLeadView, BaseView
-from elsawebsite.utils import (
-    get_zoho_token, get_deal_from_deal_zoho, get_info_from_contact_zoho,
-    get_lead_by_lead_id)
-
+from .utils import zoho
 from helper import profile as pf
 
 
@@ -38,9 +41,29 @@ log_cookie_all_view_function = pf.create_log_cookie_decorator_for_class(logger=l
 
 @log_cookie_all_view_function
 class NewPayment(BaseLeadView):
-    get_template = 'vn/pay_now_payment_GET.html'
     post_template = 'vn/pay_now_payment_POST.html'
+    # post_template = 'vn/payment/pay_now_discount_template.html'
     paypal_ID = '2PJCQ3AV6RLFA'
+
+
+@log_cookie_all_view_function
+class NewPaymentGoogle(NewPayment):
+    def get_amount(self, membership, *args, **kwargs):
+        amount_order = '1965000'  # reduced 30k
+        order_description = 'Khóa học nói tiếng Anh ELSA Speak Không giới hạn'
+        if membership == 'one_year_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 năm'
+            amount_order = '765000'  # reduced 30k
+        if membership == 'six_months_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
+            amount_order = '439000'
+        if membership == 'three_months_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 3 tháng'
+            amount_order = '289000'
+        if membership == 'one_month_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 tháng'
+            amount_order = '99000'
+        return order_description, amount_order
 
 
 @log_cookie_all_view_function
@@ -49,7 +72,6 @@ class NewPaymentCODBlackFriday(NewPayment):
     Black Friday special prices
     For COD only
     """
-    get_template = 'vn/pay_now_payment_GET.html'
     post_template = 'vn/pay_now_no_online_payment_POST.html'
 
     def get_amount(self, membership, *args, **kwargs):
@@ -80,7 +102,19 @@ class DiscountAPI(BaseView):
             return False
         return True
 
+    @staticmethod
+    def update_utm_source(data):
+        # update lead to database
+        try:
+            lead = Leads.objects.get(CRMID=data['crm_id'])
+            lead.utm_source = data['voucher']
+            lead.save()
+        except Exception as e:
+            logger.exception('update lead utm_source database fail')
+        zoho.update_utm_source_lead(data['crm_id'], data['voucher'])
+
     def post(self, request):
+
         logger.info(f'Discount Post :: {dict(request.POST)}')
         data = {
             'voucher': request.POST.get('voucher'),
@@ -120,11 +154,13 @@ class DiscountAPI(BaseView):
                 payoo_params = self.generate_payoo_params(new_price, order_description, data['membership'],
                                                           data['name'], data['phone'], data['email'], data['crm_id'],
                                                           data['discount_code'],
+                                                          price_reducing_code=data['voucher'],
                                                           # domain='http://127.0.0.1:5000'
                                                           )
                 momo_url = {'momo_url': self.generate_momo_url(data['crm_id'], data['membership'], new_price, order_description,
                                                   data['discount_code'], data['email'], data['phone'], data['name'],
-                                                  data['type'])}
+                                                  data['type'], price_reducing_code=data['voucher'])}
+                self.update_utm_source(data)
             else:
                 payoo_params = {}
                 momo_url = {}
@@ -147,10 +183,18 @@ class DiscountAPI(BaseView):
 
 @log_cookie_all_view_function
 class NewPaymentDiscount(NewPayment):
-    get_template = 'vn/pay_now_payment_GET.html'
+    """
+    This view is used for Influencers to promote their fan with discount code
+    For Tracking, need to set `lead_source_default`, `prefix_default`
+    utm_source need to be update to database and crm when user using discount code
+    """
     post_template = 'vn/payment/pay_now_discount_template.html'
+    utm_source_default = 'HANASLEXIS'  # this is first Affiliate using discount code feature
+    lead_source_default = 'Affiliate'
+    prefix_default = 'INFVN'
 
     # def get(self, request):
+    # # To test
     #     return render(request, self.post_template,
     #           {
     #               'paypal_ID': 'paypal_ID',
@@ -170,7 +214,6 @@ class NewPaymentDiscount(NewPayment):
 
 @log_cookie_all_view_function
 class PaymentInstapage(BaseLeadView):
-    get_template = 'vn/pay_now_payment_GET.html'
     post_template = 'vn/pay_now_instapage_payment_POST.html'
     paypal_ID = '2PJCQ3AV6RLFA'
 
@@ -179,32 +222,42 @@ class PaymentInstapage(BaseLeadView):
 
 
 @log_cookie_all_view_function
-class Payment(BaseLeadView):
+class PaymentCOD(BaseView):
+    http_method_names = ['get']
+    get_api = 'save_cod_info'
     get_template = 'vn/thank_pay_now_payment_GET.html'
-    post_template = 'vn/thank_pay_now_payment_POST.html'
-    paypal_ID = '2PJCQ3AV6RLFA'
-    add_payoo_param = False
 
-    def get_discount_code(self, request):
-        return request.POST.get('lead_source')
+    def get(self, request):
+        try:
+            payment_method = self.update_lead_cod(request)
+            return render(request, self.get_template, {"submitted_msg": "Done", "payment_method": payment_method})
+        except:
+            logger.exception('/payment GET save_cod_info ')
+            return HttpResponseRedirect('/')
 
 
 @log_cookie_all_view_function
-class PaymentNew(BaseLeadView):
-    get_template = 'vn/pay_now_new_payment_GET.html'
-    post_template = 'vn/pay_now_new_payment_POST.html'
+class Payment(BaseLeadView):
+    post_template = 'vn/thank_pay_now_payment_POST.html'
     paypal_ID = '2PJCQ3AV6RLFA'
     add_payoo_param = False
+    prefix_default = ''
 
-    def extra_params(self, request):
-        return {'tracking_instapage': request.GET.get('id', 15002536)}
-
-    def get_discount_code(self, request):
-        return request.POST.get('lead_source')
+    def get_discount_code(self, request, prefix_default=''):
+        return request.POST.get('lead_source', prefix_default)
 
 
-class MomoUrl(BaseView):
-    @classmethod
+class MomoUrl(BaseLeadView):
+    """
+    GET: api to get momo_url
+    """
+    pass
+
+
+class MomoUrlCustomPrice(MomoUrl):
+    """
+    GET: api to get momo_url with custom price
+    """
     def get_momo_pay_url(self, request):
         membership = request.GET.get('membership', '')
         email = request.GET.get('email', '')
@@ -215,6 +268,11 @@ class MomoUrl(BaseView):
         _type = request.GET.get('type', 'LEAD')
 
         order_description, amount = self.get_amount(membership)
+        _amount = str(request.GET.get('price', amount))
+        if _amount < amount:  # only allow bigger custom price
+            return 'https://elsaspeak.com'
+        else:
+            amount = _amount
         try:
             return self.generate_momo_url(record_id, membership, amount, order_description,
                                           discount_code, email, phone, name, _type)
@@ -222,12 +280,11 @@ class MomoUrl(BaseView):
             logger.error('Exception call momo url {}'.format(e))
             return 'https://elsaspeak.com'
 
-    def get(self, request):
-        pay_url = self.get_momo_pay_url(request)
-        return HttpResponse(json.dumps({'pay_url': pay_url}), content_type='application/json')
-
 
 class MomoUrlEvent(MomoUrl):
+    """
+    GET: api to get momo_url with special price
+    """
     @staticmethod
     def get_amount(membership, *args, **kwargs):
         amount = '1795000'
@@ -274,7 +331,6 @@ class NewPaymentEvent(BaseLeadView):
     """
     Special prices
     """
-    get_template = 'vn/pay_now_payment_GET.html'
     post_template = 'vn/pay_now_event_payment_POST.html'
     paypal_ID = '2PJCQ3AV6RLFA'
     add_payoo_param = True
@@ -300,27 +356,27 @@ class NewPaymentEvent(BaseLeadView):
 
 @log_cookie_all_view_function
 class PaymentNonCOD(BaseLeadView):
-    get_template = 'vn/pay_now_payment_GET.html'
     post_template = 'vn/pay_now_non_cod_payment_POST.html'
     paypal_ID = '2PJCQ3AV6RLFA'
     add_payoo_param = True
 
 
 class PaymentDeal(BaseView):
-    get_template = 'vn/pay_now_payment_deal_GET.html'
+    http_method_names = ['get']
+    get_template = 'vn/pay_now_payment_GET.html'
     paypal_ID = '2PJCQ3AV6RLFA'
 
     def get(self, request, deal_id):
         redirect_url = self.redirect_url(request)
         if not deal_id:
             return HttpResponseRedirect(redirect_url)
-        deal_info = get_deal_from_deal_zoho(deal_id)
+        deal_info = zoho.get_deal_from_deal_zoho(deal_id)
         logger.info("User payment by Deal with deal_id: %s" % deal_id)
         if deal_info:
             logger.info("User payment by Deal, deal info: %s" % deal_info)
             discount_code = 'TELVI'
             try:
-                customer_info = get_info_from_contact_zoho(deal_info['Contact_Name']['id'])
+                customer_info = zoho.get_info_from_contact_zoho(deal_info['Contact_Name']['id'])
                 membership = 'lifetime_membership'
                 if deal_info['Package_sold'].lower() == 'khoá học nói tiếng anh elsa 1 năm':
                     membership = 'one_year_credit'
@@ -346,12 +402,12 @@ class PaymentDeal(BaseView):
                 return HttpResponseRedirect(redirect_url)
 
             order_description, amount_order = self.get_amount(membership)
-            order_for_payoo = self.generate_payoo_order(amount_order, order_description, membership, name, phone, email,
-                                                        deal_id, discount_code)
-
-            payoo_key = settings.PAYOO_KEY.encode()
-
-            payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
+            # order_for_payoo = self.generate_payoo_order(amount_order, order_description, membership, name, phone, email,
+            #                                             deal_id, discount_code)
+            #
+            # payoo_key = settings.PAYOO_KEY.encode()
+            #
+            # payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
             return render(request, self.get_template,
                           {
                               'paypal_ID': self.paypal_ID,
@@ -363,8 +419,11 @@ class PaymentDeal(BaseView):
                               'record_id': deal_id,
                               'lead_source': lead_source,
                               'discount_code': discount_code,
-                              'payoo_checksum': payoo_checksum,
-                              'order_for_payoo': order_for_payoo,
+                              # 'payoo_checksum': payoo_checksum,
+                              # 'order_for_payoo': order_for_payoo,
+                              **self.generate_payoo_params(amount_order, order_description, membership, name, phone,
+                                                           email, deal_id,
+                                                           discount_code),
                               'is_mobile': self.is_mobile(request)
                           })
         else:
@@ -373,7 +432,8 @@ class PaymentDeal(BaseView):
 
 
 class PaymentLead(BaseView):
-    get_template = 'vn/pay_now_payment_lead_GET.html'
+    http_method_names = ['get']
+    get_template = 'vn/pay_now_payment_GET.html'
     paypal_ID = '2PJCQ3AV6RLFA'
 
     def get(self, request, lead_id):
@@ -383,7 +443,7 @@ class PaymentLead(BaseView):
             return HttpResponseRedirect(redirect_url)
 
         OAUTH_TOKEN = self.get_zoho_token()
-        lead_info = get_lead_by_lead_id(lead_id, OAUTH_TOKEN)
+        lead_info = zoho.get_lead_by_lead_id(lead_id, OAUTH_TOKEN)
         logger.info("User payment by Lead with lead_id %s" % lead_id)
         if lead_info:
             logger.info("User payment by Lead, lead info: %s" % lead_info)
@@ -404,12 +464,12 @@ class PaymentLead(BaseView):
                 return HttpResponseRedirect(redirect_url)
 
             order_description, amount_order = self.get_amount(membership)
-            order_for_payoo = self.generate_payoo_order(amount_order, order_description, membership, name, phone, email,
-                                                        lead_id, discount_code)
-
-            payoo_key = settings.PAYOO_KEY.encode()
-
-            payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
+            # order_for_payoo = self.generate_payoo_order(amount_order, order_description, membership, name, phone, email,
+            #                                             lead_id, discount_code)
+            #
+            # payoo_key = settings.PAYOO_KEY.encode()
+            #
+            # payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
             return render(request, self.get_template,
                           {
                               'paypal_ID': self.paypal_ID,
@@ -422,8 +482,11 @@ class PaymentLead(BaseView):
                               'memberships': memberships,
                               'lead_source': lead_source,
                               'discount_code': discount_code,
-                              'payoo_checksum': payoo_checksum,
-                              'order_for_payoo': order_for_payoo,
+                              # 'payoo_checksum': payoo_checksum,
+                              # 'order_for_payoo': order_for_payoo,
+                              **self.generate_payoo_params(amount_order, order_description, membership, name, phone,
+                                                           email, lead_id,
+                                                           discount_code),
                               'is_mobile': self.is_mobile(request)
                           })
 

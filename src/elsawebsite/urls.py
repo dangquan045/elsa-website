@@ -21,6 +21,7 @@ from elsawebsite import payment_views
 from elsawebsite import lead_views
 from elsawebsite import utilities_views
 from elsawebsite import landing_views
+from elsawebsite import partner_views
 from django.utils.translation import ugettext_lazy as _
 from django.conf.urls.static import static
 from django.shortcuts import redirect
@@ -34,7 +35,6 @@ urlpatterns = [
     url(r"^$", views.Homev2.as_view(), name="home"),
     # url(r"^$", lambda _: redirect("/home")),
     url(r"^about$", views.About.as_view(), name="about"),
-    url(r"^bogo-special$", payment_views.BogoSpecial.as_view(), name="bogo-special"),
     url(r"^contact$", views.Contact.as_view(), name="contact"),
     url(r"^contact-vn$", views.ContactVN.as_view(), name="contact-vn"),
     url(r"^dashboard$", views.Dashboard.as_view(), name="dashboard"),
@@ -45,6 +45,7 @@ urlpatterns = [
     url(r"^momo-fix$", payment_views.MomoFix.as_view(), name="momo-fix"),
     url(r"^payoo-fix$", payment_views.PayooFix.as_view(), name="payoo-fix"),
     url(r"^get-momo-url$", lead_views.MomoUrl.as_view(), name="get-momo-url"),
+    url(r"^get-momo-url-custom-price$", lead_views.MomoUrlCustomPrice.as_view(), name="get-momo-url-custom-price"),
     url(r"^get-payoo-form", lead_views.PayooForm.as_view(), name="get-payoo-form"),
     url(r"^get-momo-url-event$", lead_views.MomoUrlEvent.as_view(), name="get-momo-url-event"),
     url(r"^return_momo$", payment_views.MomoReturn.as_view(), name="return_momo"),
@@ -66,37 +67,55 @@ urlpatterns = [
     url(r"^thankyou$", views.RegularPayment.as_view(), name="thankyou"),
     url(r"^unsubscribe$", views.unsubscribe, name="unsubscribe"),
 
+
+    # Pair campaign - payment custom price
+    # ---------------------
+    # url(r"^vn-blackfriday$", views.ElsaVNCOD.as_view(), name="vn-cod"),
+    # url(r"^new-payment-no-online$", lead_views.NewPaymentCODBlackFriday.as_view(), name="new-payment-no-online"),
+    # ---------------------
+    url(r"^vn-google$", views.ElsaVNSPECIALGOOGLE.as_view(), name="vn-google$"),
+    url(r"^new-payment-google$", lead_views.NewPaymentGoogle.as_view(), name="new-payment-google"),
+    # ---------------------
+    url(r"^vn-test$", views.ElsaVNTest.as_view(), name="vn"),  # to be removed?
+    url(r"^payment-test$", lead_views.NewPayment.as_view(), name="payment-test"),
+    # ---------------------
+    url(r"^inf$", landing_views.LandingPageDiscount.as_view(), name="inf"),
+    url(r"^new-payment-discount$", lead_views.NewPaymentDiscount.as_view(), name="new-payment-discount$"),
+    url(r"^check-discount$", lead_views.DiscountAPI.as_view(), name="check-discount$"),
+    # ---------------------
+    # Influencers/partner
+    url(r"^testseac$", partner_views.SeacTH.as_view(), name="testseac"),
+
     # UTILITIES
     url(r"^zoho$", utilities_views.Zoho.as_view(), name="zoho"),
     url(r"^giaohang$", utilities_views.GiaoHang.as_view(), name="giaohang"),
     url(r"^updateshipment$", utilities_views.UpdateShipment.as_view(), name="updateshipment"),
-    url(r"^payment$", lead_views.Payment.as_view(), name="payment"),
-    url(r"^payment1$", lead_views.Payment.as_view(), name="payment1"),
-    url(r"^payment-test$", lead_views.NewPayment.as_view(), name="payment-test"),
-    url(r"^new-payment$", lead_views.NewPayment.as_view(), name="new-payment"),
-    # url(r"^new-payment$", lead_views.NewPaymentDiscount.as_view(), name="new-payment"),
-    url(r"^new-payment-discount$", lead_views.NewPaymentDiscount.as_view(), name="new-payment-discount$"),
-    url(r"^check-discount$", lead_views.DiscountAPI.as_view(), name="check-discount$"),
-    url(r"^vn_louis$", landing_views.LandingPageDiscount.as_view(), name="vn_louis"),
-    url(r"^new-payment-no-online$", lead_views.NewPaymentCODBlackFriday.as_view(),
-        name="new-payment-no-online"),
-    url(r"^payment-noncod$", lead_views.PaymentNonCOD.as_view(), name="new-payment-noncod"),
-    url(r"^new-payment-event$", lead_views.NewPaymentEvent.as_view(), name="new-payment-event"),
-    url(r"^payment2$", lead_views.Payment.as_view(), name="payment2"),
-    url(r"^payment5$", lead_views.Payment.as_view(), name="payment5"),
-    url(r"^payment-a", lead_views.PaymentNew.as_view(), name="payment-a"),
-    url(r"^payment-b", lead_views.PaymentNew.as_view(), name="payment-b"),
-    url(r"^payment-c", lead_views.PaymentNew.as_view(), name="payment-c"),
-    url(r"^payment-instapage", lead_views.PaymentInstapage.as_view(), name="payment-instapage"),
-    url(r"^payment-lead/(.*)$", lead_views.PaymentLead.as_view(), name="payment-lead"),
-    url(r"^payment-deal/(.*)$", lead_views.PaymentDeal.as_view(), name="payment-deal"),
-    url(r"^payment-vn-1-year$", lead_views.Payment.as_view(), name="payment-one-year"),
-    url(r"^payment-vn-lifetime$", lead_views.Payment.as_view(), name="payment-lifetime"),
-    url(r"^payment_pmax$", lead_views.Payment.as_view(), name="payment_pmax"),
+
+    # LEAD VIEWS
+    url(r"^payment$", lead_views.PaymentCOD.as_view(), name="payment"),  # (only) api (GET) save COD info (leadsForm)
+
+
+    url(r"^payment_pmax$", lead_views.Payment.as_view(), name="payment_pmax"),  # (only) api (POST) (payment-form)
     url(r"^vn-special-payment-pmax$", lead_views.Payment.as_view(), name="vn-special-payment-pmax"),
     url(r"^payment_chin$", lead_views.Payment.as_view(), name="payment_chin"),
     url(r"^vn-special-payment-chin$", lead_views.Payment.as_view(), name="vn-special-payment-chin"),
-    url(r"^payment_at$", lead_views.Payment.as_view(), name="payment_at"),
+    # url(r"^payment1$", lead_views.Payment.as_view(), name="payment1"),
+    # url(r"^payment-vn-1-year$", lead_views.Payment.as_view(), name="payment-one-year"),
+    # url(r"^payment-vn-lifetime$", lead_views.Payment.as_view(), name="payment-lifetime"),
+    # url(r"^payment_at$", lead_views.Payment.as_view(), name="payment_at"),
+
+    url(r"^new-payment$", lead_views.NewPayment.as_view(), name="new-payment"),
+    url(r"^payment-noncod$", lead_views.PaymentNonCOD.as_view(), name="new-payment-noncod"),
+    url(r"^new-payment-event$", lead_views.NewPaymentEvent.as_view(), name="new-payment-event"),
+    # url(r"^payment2$", lead_views.Payment.as_view(), name="payment2"),
+    # url(r"^payment5$", lead_views.Payment.as_view(), name="payment5"),
+    # url(r"^payment-a", lead_views.PaymentNew.as_view(), name="payment-a"),
+    # url(r"^payment-b", lead_views.PaymentNew.as_view(), name="payment-b"),
+    # url(r"^payment-c", lead_views.PaymentNew.as_view(), name="payment-c"),
+    url(r"^payment-instapage", lead_views.PaymentInstapage.as_view(), name="payment-instapage"),
+    url(r"^payment-lead/(.*)$", lead_views.PaymentLead.as_view(), name="payment-lead"),
+    url(r"^payment-deal/(.*)$", lead_views.PaymentDeal.as_view(), name="payment-deal"),
+
     url(r"^ajax-payment", lead_views.AjaxPayment.as_view(), name="ajax-payment"),
     url(r"^ajax-check-lead", lead_views.AjaxCheckLead.as_view(), name="ajax-check-lead"),
     url(r"^check-payment", lead_views.CheckPayment.as_view(), name="check-payment"),
@@ -253,9 +272,7 @@ urlpatterns = [
     url(r"^op$", views.Adgo.as_view(), name="op"),
     url(r"^op1$", views.OnlinePayment.as_view(), name="onlinepayment1"),
     url(r"^vn$", views.ElsaVN.as_view(), name="vn"),
-    url(r"^vn-blackfriday$", views.ElsaVNCOD.as_view(), name="vn-cod"),
     url(r"^event$", views.ElsaEvent.as_view(), name="vn"),
-    url(r"^vn-test$", views.ElsaVNTest.as_view(), name="vn"),
     url(r"^vn-special$", views.ElsaVNSPECIAL.as_view(), name="vn-special"),
     url(r"^vn-special-pmax$", views.ElsaVNSPECIALPMAX.as_view(), name="vn-special-pmax"),
     url(r"^vn-special-chin$", views.ElsaVNSPECIALCHIN.as_view(), name="vn-special-chin"),
@@ -288,7 +305,7 @@ urlpatterns = [
     url(r"^v2/contact", views.Contactv2.as_view(), name="v2-contact"),
     url(r"^careers", views.Careersv2.as_view(), name="v2-careers"),
     url(r"^testzoho", utilities_views.TestZoho.as_view(), name="testzoho"),
-    # url(r"^home", views.Homev2.as_view(), name="home"),
+    url(r"^not-found", views.Page404View.as_view(), name="not-found"),
     # url(r"^wedding", views.Wedding.as_view(), name="wedding"),
     # url(r"^jp", views.Homev2JA.as_view(), name="jp"),
     url(r'^i18n/', include('django.conf.urls.i18n')),
@@ -343,11 +360,11 @@ urlpatterns += i18n_patterns(
 ) + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
 
 # admin reset password
-# urlpatterns += [
-#     url(r"^admin/password_reset/$", auth_views.PasswordResetView.as_view(), name="admin_password_reset"),
-#     url(r"^admin/password_reset/done/$",
-#         auth_views.PasswordResetDoneView.as_view(), name="password_reset_done"),
-#     url(r"^reset/<uidb64>/<token>/$", auth_views.PasswordResetConfirmView.as_view(),
-#         name="password_reset_confirm"),
-#     url(r"^reset/done/$", auth_views.PasswordResetCompleteView.as_view(), name="password_reset_complete"),
-# ]
+urlpatterns += [
+    url(r"^admin/password_reset/$", auth_views.PasswordResetView.as_view(), name="admin_password_reset"),
+    url(r"^admin/password_reset/done/$",
+        auth_views.PasswordResetDoneView.as_view(), name="password_reset_done"),
+    url(r"^reset/<uidb64>/<token>/$", auth_views.PasswordResetConfirmView.as_view(),
+        name="password_reset_confirm"),
+    url(r"^reset/done/$", auth_views.PasswordResetCompleteView.as_view(), name="password_reset_complete"),
+]

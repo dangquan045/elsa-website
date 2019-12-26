@@ -1,4 +1,6 @@
 {% load static %}
+<!DOCTYPE html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="description"
@@ -25,22 +27,9 @@
     <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
     <script src="{% static "assets/v2/scripts/main.js" %}"></script>
     <script src="{% static "assets/vn/js/logs.js" %}"></script>
-    <!-- Google Tag Manager -->
-    {% block gtag_code %}
+    {% block pm_tracking_head %}
 
     {% endblock %}
-    <!-- End Google Tag Manager -->
-
-    <!-- Facebook Pixel Code -->
-    {% block facebook_pixel_code %}
-
-    {% endblock %}
-    <!-- End Facebook Pixel Code -->
-
-    {% block linkedin_code %}
-
-    {% endblock %}
-
     <style>
         .black-text {
             color: black !important;
@@ -95,3 +84,7 @@
         });
     </script>
 </head>
+{% block body_block %}
+
+{% endblock %}
+</html>

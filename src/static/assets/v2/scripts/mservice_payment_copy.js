@@ -32,11 +32,25 @@ $(document).ready(function () {
 });
 var payment = {};
 payment.membership = MEMBERSHIP;
+var PRICE = PRICE || '0';
 payment.price = parseInt(PRICE);
 payment.method = 1;
 // payment.price = 1995000;
 payment.discount = 30000;
-payment.price += payment.discount;
+// payment.price += payment.discount;
+if (payment.membership === 'one_year_credit') {
+    payment.price = payment.price || 865000;
+    payment.price += payment.discount;
+}else if (payment.membership === 'six_months_credit') {
+    payment.price = payment.price || 489000;
+}else if (payment.membership === 'three_months_credit') {
+    payment.price = payment.price || 289000;
+}else if (payment.membership === 'one_month_credit') {
+    payment.price = payment.price || 99000;
+} else {
+    payment.price = payment.price || 1965000;
+    payment.price += payment.discount;
+}
 payment.pay_price = 1995000;
 
 payment.orderInformation = {
@@ -46,16 +60,19 @@ payment.orderInformation = {
     phone: RECORD_PHONE,
     discount_code: DISCOUNT_CODE,
     type: type,
-    membership: 'lifetime_membership'
+    membership: 'lifetime_membership',
+    momo_url: ''
 }
 payment.payWithMomo = function () {
     if (payment.orderInformation.momo_url) {
         location.href = payment.orderInformation.momo_url;
     } else {
         payment.orderInformation.membership = $('input[name=os0]').val();
+        payment.orderInformation.price = payment.pay_price;
         $.ajax({
             type: "GET",
-            url: '/get-momo-url',
+            // url: '/get-momo-url-custom-price',
+            url: momo_url_api,
             data: payment.orderInformation,
             dataType: 'json',
             success: function (result) {
@@ -63,9 +80,6 @@ payment.payWithMomo = function () {
             }
         });
     }
-    
-    
-
 }
 
 payment.payWithPayoo = function () {
@@ -101,15 +115,15 @@ payment.payWithPaypal = function () {
 
 payment.getPrice = function () {
     if (payment.membership === 'one_year_credit') {
-        payment.price = payment.price || 895000;
+        payment.price = payment.price || 865000;
     }else if (payment.membership === 'six_months_credit') {
-        payment.price = payment.price || 519000;
+        payment.price = payment.price || 489000;
     }else if (payment.membership === 'three_months_credit') {
-        payment.price = payment.price || 319000;
+        payment.price = payment.price || 289000;
     }else if (payment.membership === 'one_month_credit') {
-        payment.price = payment.price || 129000;
+        payment.price = payment.price || 99000;
     } else {
-        payment.price = payment.price || 1995000;
+        payment.price = payment.price || 1965000;
     }
     var price = payment.price;
     var pay_price = payment.price;

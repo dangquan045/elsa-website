@@ -1,3 +1,4 @@
+import datetime
 import os
 import json
 import requests
@@ -11,7 +12,81 @@ logger = logging.getLogger('logdna')
 
 
 __all__ = ['get_zoho_token', 'refresh_token', 'get_lead_by_lead_id', 'get_deal_from_deal_zoho', 'get_info_from_contact_zoho',
-           'get_client_info']
+           'get_client_info', 'convert_lead_to_deal', 'update_payment_deal_on_zoho', 'get_contact_id_from_deal_zoho',
+           'update_deal_on_zoho']
+
+
+def refresh_token():
+    CLIENT_ID = "1000.UPDDOD1KMBF0616706JNNYMXMTDGAX"
+    CLIENT_SECRET = "8c942460d344ba841ce49c33bcd4fdeeb8f9b45037"
+    REFRESH_TOKEN = "1000.93033e47b0c262fd067fd8fffc20a7af.35b88068027ab1e96e1e4f8b923191c0"
+    URL = "https://accounts.zoho.com/oauth/v2/token?refresh_token=" + REFRESH_TOKEN + \
+          "&client_id=" + CLIENT_ID + "&client_secret=" + CLIENT_SECRET + "&grant_type=refresh_token"
+    response = requests.post(URL)
+    logger.info('Hit refresh token: %s' % response.text)
+    try:
+        ACCESS_TOKEN = json.loads(response.text)["access_token"]
+    except Exception as e:
+        logger.exception('refresh_token')
+        ACCESS_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
+
+    return ACCESS_TOKEN
+
+
+def get_zoho_token():
+    try:
+        t = Token.objects.last()
+        if t.is_expired():
+            t.access_token = refresh_token()
+            t.save()
+        return t.access_token
+    except:
+        try:
+            t = Token(access_token=refresh_token())
+            t.save()
+            return t.access_token
+        except:
+            return refresh_token()
+
+
+def create_lead_crm(name, phone, email, lead_source, membership,
+                    facebook_adset='', utm_source='', utm_campaign='', utm_content='', utm_term='', gclid_field='',
+                    city='', district='', ward=''):
+    url = "https://www.zohoapis.com/crm/v2/Leads"
+    headers = {"Authorization": "Zoho-oauthtoken " + get_zoho_token()}
+    if len(facebook_adset) < 3:
+        account = ''
+    elif facebook_adset[:3] == 'FA_':
+        account = "US Account"
+    else:
+        account = "VN Account"
+    data = {
+        "data": [
+            {
+                "Last_Name": name,
+                "Phone": phone,
+                "Email": email,
+                "Lead_Source": lead_source,
+                "Package": membership,
+                "FB_AD_SET": facebook_adset,
+                "UTM_Source": utm_source,
+                "UTM_Campaign": utm_campaign,
+                "UTM_Content": utm_content,
+                "UTM_Term": utm_term,
+                "GCLID_Field": gclid_field,
+                "Account": account,
+                "City": city,
+                "District": district,
+                "Ward": ward,
+            }
+        ]
+    }
+    response = requests.post(url, json=data, headers=headers)
+    logger.info("Sync lead to ZohoCRM. URL: {} Data: {} headers: {} response.text: {}".format(
+        url, data, headers, response.text))
+
+    json_data = json.loads(response.text)["data"][0]
+    return json_data['details']['id']
 
 
 def get_client_info(record_id):
@@ -71,37 +146,26 @@ def get_info_from_contact_zoho(contact_id):
     return info
 
 
-def refresh_token():
-    CLIENT_ID = "1000.UPDDOD1KMBF0616706JNNYMXMTDGAX"
-    CLIENT_SECRET = "8c942460d344ba841ce49c33bcd4fdeeb8f9b45037"
-    REFRESH_TOKEN = "1000.93033e47b0c262fd067fd8fffc20a7af.35b88068027ab1e96e1e4f8b923191c0"
-    URL = "https://accounts.zoho.com/oauth/v2/token?refresh_token=" + REFRESH_TOKEN + \
-          "&client_id=" + CLIENT_ID + "&client_secret=" + CLIENT_SECRET + "&grant_type=refresh_token"
-    response = requests.post(URL)
-    logger.info('Hit refresh token: %s' % response.text)
-    try:
-        ACCESS_TOKEN = json.loads(response.text)["access_token"]
-    except Exception as e:
-        logger.exception('refresh_token')
-        ACCESS_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
-
-    return ACCESS_TOKEN
-
-
-def get_zoho_token():
-    try:
-        t = Token.objects.last()
-        if t.is_expired():
-            t.access_token = refresh_token()
-            t.save()
-        return t.access_token
-    except:
+def update_utm_source_lead(crm_id, utm_source, zoho_access_token=get_zoho_token()):
+    if utm_source:
+        url = "https://www.zohoapis.com/crm/v2/Leads/" + crm_id
+        data = {
+            "data": [
+                {
+                    "UTM_Source": utm_source,
+                }
+            ],
+            "wf_trigger": "true"
+        }
+        headers = {"Authorization": "Zoho-oauthtoken " + zoho_access_token}
         try:
-            t = Token(access_token=refresh_token())
-            t.save()
-            return t.access_token
-        except:
-            return refresh_token()
+            response = requests.put(url, json=data, headers=headers)
+            logger.debug(f'update_utm_source crm_id {crm_id}, utm_source {utm_source}: {response.text}')
+            return response.text
+        except Exception as e:
+            # raise e
+            logger.exception(f'update_utm_source crm_id {crm_id}, utm_source {utm_source}')
+            return None
 
 
 def update_shipment_status(crm_id, delivery_status, reason='', zoho_access_token=get_zoho_token()):
@@ -121,7 +185,159 @@ def update_shipment_status(crm_id, delivery_status, reason='', zoho_access_token
             response = requests.put(url, json=data, headers=headers)
             return response.text
         except:
+            logger.exception(f'update_shipment_status crm_id {crm_id}, delivery_status {delivery_status}')
             return None
+
+
+def get_lead_owner(record_id):
+    token = get_zoho_token()
+    url = "https://www.zohoapis.com/crm/v2/Leads/" + record_id +"?fields=Owner"
+    headers = {"Authorization": "Zoho-oauthtoken " + token}
+    response = requests.get(url, headers=headers)
+    try:
+        lead_owner_id = json.loads(response.text)['data'][0]['Owner']['id']
+    except Exception as e:
+        lead_owner_id = 3360854000000161021 # default Owner ELSA PM
+    return lead_owner_id
+
+
+def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_list):
+    """
+    Close Won a lead
+    """
+    lead_owner_id = get_lead_owner(record_id)
+    token = get_zoho_token()
+    url = "https://www.zohoapis.com/crm/v2/Leads/" + record_id + "/actions/convert"
+
+    now = datetime.datetime.now()
+    closing_date = now.strftime("%Y-%m-%d")
+    headers = {"Authorization": "Zoho-oauthtoken " + token}
+    code = ', '.join(voucher_list)
+    data = {
+        "data": [
+            {
+                "overwrite": True,
+                "assign_to": lead_owner_id,
+                "Deals": {
+                    "Payment_method": payment_method,
+                    "Deal_Name": deal_name,
+                    "Closing_Date": closing_date,
+                    "Stage": 'Closed Won',
+                    "Amount": int(amount),
+                    "Code": str(code)
+                }
+            }
+        ]
+    }
+    try:
+        response = requests.post(url, json=data, headers=headers)
+        deal_id = json.loads(response.text)['data'][0]['Deals']
+        update_deal_on_zoho(deal_id, voucher_list)
+    except Exception as e:
+        logger.exception(f'convert_lead_to_deal lead_id {record_id}, deal_name {deal_name}')
+    return True
+
+
+def update_lead_address(record_id, street, date, city='', district='', ward=''):
+    try:
+        oauth_token = get_zoho_token()
+        headers = {"Authorization": "Zoho-oauthtoken " + oauth_token}
+        url = "https://www.zohoapis.com/crm/v2/Leads/" + record_id
+        data = {
+            "data": [{
+                "Street": street,
+                "Description": date,
+                "GCLID": "CMPjuu-Xx78CFRSTjgodPHsA3Q",
+                "City": city,
+                "District": district,
+                "Ward": ward,
+            }],
+            "wf_trigger": "true"
+        }
+        requests.put(url, json=data, headers=headers)
+    except:
+        logger.exception(f"Failed saving lead (id {record_id})")
+
+
+def update_lead_street(record_id, street):
+    url = "https://www.zohoapis.com/crm/v2/Leads/" + record_id
+
+    oauth_token = get_zoho_token()
+    headers = {"Authorization": "Zoho-oauthtoken " + oauth_token}
+    data = {
+        "data": [{"Street": street, }],
+        "wf_trigger": "true"
+    }
+    response = requests.put(url, json=data, headers=headers)
+    logger.info("Zoho update_lead_street response.text: %s" % response.text)
+    return response.text
+
+
+def update_deal_on_zoho(record_id, voucher_list):
+    """
+    Close Won a deal
+    """
+    token = get_zoho_token()
+    url = "https://www.zohoapis.com/crm/v2/Deals/" + record_id
+    now = datetime.datetime.now()
+    closing_date = now.strftime("%Y-%m-%d")
+    headers = {"Authorization": "Zoho-oauthtoken " + token}
+    code = ', '.join(voucher_list)
+    data = {
+        "data": [
+            {
+                "Closing_Date": closing_date,
+                "Stage": 'Closed Won',
+                "Code": str(code)
+            }
+        ]
+    }
+    try:
+        response = requests.put(url, json=data, headers=headers)
+    except Exception as e:
+        logger.exception(f'update_deal_on_zoho deal_id {record_id} voucher_list {voucher_list}')
+    return True
+
+
+def update_payment_deal_on_zoho(record_id, voucher_list, method):
+    """
+    Close Won a deal
+    """
+    token = get_zoho_token()
+    url = "https://www.zohoapis.com/crm/v2/Deals/" + record_id
+    now = datetime.datetime.now()
+    closing_date = now.strftime("%Y-%m-%d")
+    headers = {"Authorization": "Zoho-oauthtoken " + token}
+    code = ', '.join(voucher_list)
+    data = {
+        "data": [
+            {
+                "Closing_Date": closing_date,
+                "Stage": 'Closed Won',
+                "Code": str(code),
+                "Payment_method": method,
+            }
+        ]
+    }
+    try:
+        response = requests.put(url, json=data, headers=headers)
+    except Exception as e:
+        logger.exception(f'update_payment_deal_on_zoho deal_id {record_id} voucher_list {voucher_list}')
+        return False
+    return True
+
+
+def get_contact_id_from_deal_zoho(record_id):
+    token = get_zoho_token()
+    url = "https://www.zohoapis.com/crm/v2/Deals/" + record_id + "?fields=Contact_Name"
+    headers = {"Authorization": "Zoho-oauthtoken " + token}
+    try:
+        response = requests.get(url, headers=headers)
+        contact_id = json.loads(response.text)['data'][0]['Contact_Name']['id']
+    except Exception as e:
+        logger.exception(f'get_contact_id_from_deal_zoho deal_id {record_id}')
+        contact_id = False
+    return contact_id
 
 
 # def updateTempLeadId(record_id, headers, date):

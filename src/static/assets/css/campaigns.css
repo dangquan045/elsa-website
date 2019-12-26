@@ -23,8 +23,10 @@ body {
 	text-align: center;
 	padding: 10px;
 	border-radius: 5px;
-	background: linear-gradient(rgba(253, 97, 97, 0.91), rgba(242, 174, 114, 1));
+	/* background: linear-gradient(rgba(253, 97, 97, 0.91), rgba(242, 174, 114, 1)); */
+	background: #e51521;
 	font-weight: 700;
+	margin-top: 10px;
 }
 
 .banner > h3 {

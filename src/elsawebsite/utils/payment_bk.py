@@ -10,7 +10,7 @@ from oauth2client.service_account import ServiceAccountCredentials
 from django.template.loader import get_template
 from django.conf import settings
 from django.core.mail import EmailMultiAlternatives
-from .utilities_views import get_zoho_token
+from .utilities_views import get_token
 
 
 def send_email(name, to_email, voucher_list, discount_code, country):
@@ -78,7 +78,7 @@ def post_to_rev_tracking(client, membership, voucher_list, customer_email, forma
 
 
 def get_lead_owner(record_id):
-    token = get_zoho_token()
+    token = get_token()
     url = "https://www.zohoapis.com/crm/v2/Leads/" + record_id +"?fields=Owner"
     headers = {"Authorization": "Zoho-oauthtoken " + token}
     response = requests.get(url, headers=headers)
@@ -91,7 +91,7 @@ def get_lead_owner(record_id):
 
 def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_list):
     lead_owner_id = get_lead_owner(record_id)
-    token = get_zoho_token()
+    token = get_token()
     url = "https://www.zohoapis.com/crm/v2/Leads/" + record_id + "/actions/convert"
 
     now = datetime.datetime.now()
@@ -127,7 +127,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
 
 
 def update_deal_on_zoho(record_id, voucher_list):
-    token = get_zoho_token()
+    token = get_token()
     url = "https://www.zohoapis.com/crm/v2/Deals/" + record_id
     now = datetime.datetime.now()
     closing_date = now.strftime("%Y-%m-%d")
@@ -150,7 +150,7 @@ def update_deal_on_zoho(record_id, voucher_list):
 
 
 def update_payment_deal_on_zoho(record_id, voucher_list, method):
-    token = get_zoho_token()
+    token = get_token()
     url = "https://www.zohoapis.com/crm/v2/Deals/" + record_id
     now = datetime.datetime.now()
     closing_date = now.strftime("%Y-%m-%d")
@@ -175,7 +175,7 @@ def update_payment_deal_on_zoho(record_id, voucher_list, method):
 
 
 def get_contact_id_from_deal_zoho(record_id):
-    token = get_zoho_token()
+    token = get_token()
     url = "https://www.zohoapis.com/crm/v2/Deals/" + record_id + "?fields=Contact_Name"
     headers = {"Authorization": "Zoho-oauthtoken " + token}
     try:
@@ -190,7 +190,7 @@ def get_contact_id_from_deal_zoho(record_id):
 
 
 def get_deal_from_deal_zoho(record_id):
-    token = get_zoho_token()
+    token = get_token()
     url = "https://www.zohoapis.com/crm/v2/Deals/" + record_id
     headers = {"Authorization": "Zoho-oauthtoken " + token}
     try:
@@ -205,7 +205,7 @@ def get_deal_from_deal_zoho(record_id):
 
 
 def get_info_from_contact_zoho(contact_id):
-    token = get_zoho_token()
+    token = get_token()
     url = "https://www.zohoapis.com/crm/v2/Contacts/" + contact_id + "?fields=Email,Phone,Full_Name"
     headers = {"Authorization": "Zoho-oauthtoken " + token}
     try:

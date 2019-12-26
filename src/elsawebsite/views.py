@@ -13,6 +13,7 @@ from django.views.generic import TemplateView
 from django.views import View
 from django.http import (HttpResponse, HttpResponseRedirect, HttpResponseNotFound)
 from .utils import *
+from .landing_views import BaseLandingView
 reader = GeoIP2(settings.GEOIP_PATH)
 
 logger = logging.getLogger('logdna')
@@ -1192,6 +1193,8 @@ class Kinyuunikki(View):
         return render(request, 'promo_campaigns/japan_template_newprice.html', {
             "name": "Kinyuunikki",
             "discount_code": "kinyuunikki",
+            "bogo_display": "block",
+            "offer_valid_en": "20/12/2019 - 05/01/2019",
             # "paypal_ID": "6VRYBU24T8T62", #shopping cart
             "paypal_ID": "ZSM9E76D27FYS",  # buy now
         })
@@ -1612,28 +1615,20 @@ class ElsaVNChinMedia(View):
                                                          })
 
 
-class ElsaVNSPECIAL(View):
-    def get(self, request):
-        try:
-            facebook_adset = request.GET.get('utm_medium', '')
-            # logger.debug("facebook_adset/", type(facebook_adset), facebook_adset)
-        except Exception as e:
-            logger.debug("try getting utm_medium failed: ", e)
-            facebook_adset = " "
+class ElsaVNSPECIAL(BaseLandingView):
+    get_template = 'vn/vn_alternate_options.html'
+    lead_source = 'LP2'
+    url = 'vn-special'
+    payment_url = '/new-payment'
+    prefix = 'TELVI'
 
-        source = request.GET.get('utm_source', '')
-        campaign = request.GET.get('utm_campaign', '')
-        term = request.GET.get('utm_term')
-        content = request.GET.get('utm_content')
-        logger.info("User visit landing page vn-special from adset: {} - source: {} - campaign: {} - term: {} - content: {}".format(facebook_adset, source,
-                                                                                                                                    campaign, term, content))
-        return render(request, 'vn/vn_alternate_options.html', {"facebook_adset": facebook_adset,
-                                                                "source": source,
-                                                                "campaign": campaign,
-                                                                "content": content,
-                                                                "term": term,
-                                                                "lead_source": "LP2"
-                                                                })
+
+class ElsaVNSPECIALGOOGLE(ElsaVNSPECIAL):
+    get_template = 'vn/vn_alternate_options_google.html'
+    lead_source = 'LP02-google'
+    url = 'vn-google'
+    payment_url = '/new-payment-google'
+    prefix = 'TELVI'
 
 
 class ElsaVNSPECIALPMAX(View):
@@ -1690,38 +1685,18 @@ class RegularPayment(View):
         return render(request, 'pages/thankyou.html')
 
 
-class ElsaVN(View):
+class ElsaVN(BaseLandingView):
     template = 'vn/new_index.html'
     lead_source = "LP1"
-
-    def get(self, request):
-        try:
-            facebook_adset = request.GET.get('utm_medium', '')
-            # logger.debug("facebook_adset/", type(facebook_adset), facebook_adset)
-        except Exception as e:
-            logger.debug("try getting utm_medium failed: ", e)
-            facebook_adset = " "
-
-        source = request.GET.get('utm_source', '')
-        campaign = request.GET.get('utm_campaign', '')
-        term = request.GET.get('utm_term')
-        content = request.GET.get('utm_content')
-        logger.info("User visit landing page VN from adset: {} - source: {} - campaign: {} - term: {} - content: {}".format(
-            facebook_adset, source, campaign, term, content)
-        )
-        return render(request, self.template, {"facebook_adset": facebook_adset,
-                                               "source": source,
-                                               "campaign": campaign,
-                                               "content": content,
-                                               "term": term,
-                                               "lead_source": self.lead_source,
-                                               "discount_code": "TELVI"
-                                               })
+    payment_url = '/new-payment'
+    prefix = 'TELVI'
+    url = '/vn'
 
 
 class ElsaVNCOD(ElsaVN):
     template = 'vn/new_index_cod.html'
     lead_source = "Promo-BlackFri"
+    url = '/vn-blackfriday'
 
 
 class ElsaEvent(View):
@@ -2173,7 +2148,9 @@ class LoginView(View):
                         logger.error('The exception when call API active voucher {}'.format(e))
                         return render(request, template_redeem, {'error': error, 'session_token': session_token})
 
-                    return render(request, 'pages/results.html')
+                    return render(request, 'pages/results.html', {
+                        'country': country
+                    })
                 # render redeem form after login
                 return render(request, template_redeem, {"session_token": session_token, "server": server})
             else:
@@ -2212,7 +2189,9 @@ class LoginView(View):
                         _msg = 'Không đúng email hoặc mật khẩu đăng nhập' if country == 'VN' else 'Invalid email/password'
                         return render(request, template_login, {'error': _msg})
 
-                    return render(request, 'pages/results.html')
+                    return render(request, 'pages/results.html', {
+                        'country': country
+                    })
                 # render redeem form after login
                 return render(request, template_redeem, {"session_token": session_token, "server": server})
 
@@ -2269,7 +2248,9 @@ class RedeemVoucherView(View):
         logger.debug(response.status_code, response.text)
         if 200 <= response.status_code < 300:
             # if response.status_code == 202:
-            return render(request, 'pages/results.html')
+            return render(request, 'pages/results.html', {
+                'country': country
+            })
         # check if user already adds voucher to account
         elif response.status_code == 400:
             error = json.loads(response.text)['message']
@@ -2277,14 +2258,14 @@ class RedeemVoucherView(View):
             if 'depleted' in error:
                 # error = 'Mã khoá học {} đã được kích hoạt và không thể sử dụng lại'.format(voucher) if country == 'VN' else "Voucher {} has been redeemed and cannot be used again".format(voucher)
                 error = 'Mã kích hoạt {} không chính xác hoặc đã hết hạn'.format(
-                    voucher) if country == 'VN' else "Invalid Code or expired {}".format(voucher)
+                        voucher) if country == 'VN' else "Invalid Code or expired {}".format(voucher)
             elif 'already' in error:
                 if country == 'VN':
                     error = "Mã kích hoạt {} đã được sử dụng. Nếu bạn cần hỗ trợ, xin vui lòng liên hệ với, xin vui lòng liên hệ với support@elsanow.io".format(
-                        voucher)
+                            voucher)
                 else:
                     error = "Voucher {} has been redeemed. If you need support, please contact support@elsanow.io".format(
-                        voucher)
+                            voucher)
 
             return render(request, template_redeem, {'error': error, 'session_token': session_token})
 
@@ -2609,6 +2590,11 @@ class HomeRedirect(View):
 class Homev2JA(View):
     def get(self, request):
         return render(request, 'pages/v2/index.html', {"JA": "translate"})
+
+class Page404View(View):
+    def get(self, request):
+        set_vi_language(request)
+        return render(request, 'pages/v2/404.html')
 
 
 class Products(View):

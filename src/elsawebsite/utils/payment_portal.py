@@ -12,7 +12,8 @@ from elsawebsite import settings
 __all__ = ['generate_momo_url', 'generate_payoo_order', 'generate_payoo_params']
 
 
-def generate_momo_url(order_id, membership, amount, order_info, discount_code, email, phone, name, data_type='LEAD'):
+def generate_momo_url(order_id, membership, amount, order_info, discount_code, email, phone, name,
+                      data_type='LEAD', price_reducing_code=''):
     partner_code = settings.MOMO_PARTNER_CODE
     access_key = settings.MOMO_ACCESS_KEY
     serect_key = settings.MOMO_SECRET_KEY
@@ -20,7 +21,7 @@ def generate_momo_url(order_id, membership, amount, order_info, discount_code, e
     return_url = "https://elsaspeak.com/new-payment/thank-you/momo"
     notify_url = "https://elsaspeak.com/notify_momo"
 
-    request_id = '%s__%s__%s__%s__%s' % (membership, phone, email, discount_code, data_type)
+    request_id = '%s__%s__%s__%s__%s__%s' % (membership, phone, email, discount_code, price_reducing_code, data_type)
     request_id = base64.b64encode(request_id.encode('utf-8')).decode("utf-8")
     request_type = "captureMoMoWallet"
     extra_data = name
@@ -29,7 +30,6 @@ def generate_momo_url(order_id, membership, amount, order_info, discount_code, e
                    + return_url + "&notifyUrl=" + notify_url + "&extraData=" + extra_data
     h = hmac.new(serect_key.encode(), raw_signature.encode(), hashlib.sha256)
     signature = h.hexdigest()
-    print(amount)
     body = {
         'partnerCode': partner_code,
         'accessKey': access_key,
@@ -45,12 +45,12 @@ def generate_momo_url(order_id, membership, amount, order_info, discount_code, e
     }
     momo_endpoint = settings.MOMO_ENDPOINT
     response = requests.post(momo_endpoint, json=body)
-    print(response.text)
+    # print(response.text)
     return json.loads(response.text)['payUrl']
 
 
 def generate_payoo_order(amount_order, order_description, membership, name, phone, email, order_no,
-                             lead_source, domain='https://elsaspeak.com'):
+                             lead_source, price_reducing_code='', domain='https://elsaspeak.com'):
 
         order_description = urllib.parse.quote(order_description)
         shop_back_url = urllib.parse.quote(f'http://elsaspeak.com/new-payment/thank-you/payoo')
@@ -59,7 +59,7 @@ def generate_payoo_order(amount_order, order_description, membership, name, phon
         next_day = today + datetime.timedelta(days=2)
         order_ship_date = today.strftime('%d/%m/%Y')
         validity_time = next_day.strftime('%Y%m%d%H%M%S')
-        session = '%s__%s__%s__%s__LEAD' % (membership, phone, email, lead_source)
+        session = '%s__%s__%s__%s__%s__LEAD' % (membership, phone, email, lead_source, price_reducing_code)
 
         session = base64.b64encode(session.encode('utf-8'))
 
@@ -135,9 +135,11 @@ def generate_payoo_order(amount_order, order_description, membership, name, phon
 
 
 def generate_payoo_params(amount_order, order_description, membership, name, phone, email, user_id, discount_code,
+                          price_reducing_code='',
                           domain='https://elsaspeak.com'):
     order_for_payoo = generate_payoo_order(amount_order, order_description, membership,
-                                           name, phone, email, user_id, discount_code, domain=domain)
+                                           name, phone, email, user_id, discount_code,
+                                           price_reducing_code=price_reducing_code, domain=domain)
 
     payoo_key = settings.PAYOO_KEY.encode()
     payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()

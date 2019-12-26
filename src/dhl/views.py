@@ -1,10 +1,11 @@
 from dhl.models import Shipment
-from dhl.config import dhl_request, delivery_status
+from dhl.config import dhl_request, delivery_status, delivery_status_sms_code
 from django.http import HttpResponse
 from django.shortcuts import render
 from django.views import View
 from elsawebsite.utils import zoho, fpt
 from dhl.utils import *
+import time
 import logging
 import json
 
@@ -37,11 +38,15 @@ class Tracking(View):
 
     @staticmethod
     def update_sms_delivery_status(shipment_status):
-        # TODO: add throttling here to prevent crashing sms server
-        fpt_access_token = fpt.login_to_fpt()
+        _count = 0
         for _id in shipment_status:
             crm_id = _id.replace("VNBWA", "")
-            fpt.update_sms_delivery_status(crm_id, shipment_status[_id], delivery_status.get(shipment_status[_id]), token=fpt_access_token)
+            status = delivery_status.get(shipment_status[_id])
+            _count += fpt.update_sms_delivery_status(crm_id, shipment_status[_id],
+                                                     delivery_status_sms_code.get(shipment_status[_id], status))
+            if _count > 5:  # throttling here to prevent crashing sms server
+                time.sleep(1)
+                _count = 0
 
     @staticmethod
     def update_zoho(shipment_status):

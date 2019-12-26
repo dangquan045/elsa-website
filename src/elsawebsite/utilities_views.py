@@ -78,8 +78,8 @@ class UpdateShipment(View):
 		return render(request, 'vn/giaohang.html')
 
 	@staticmethod
-	def update_sms_delivery_status(order_id, shipment_status, shipment_message):
-		fpt.update_sms_delivery_status(order_id, shipment_status, shipment_message)
+	def update_sms_delivery_status(order_id, shipment_status, shipment_status_sms_code):
+		fpt.update_sms_delivery_status(order_id, shipment_status, shipment_status_sms_code)
 
 	def update_zoho(self, record_id, status, reason=''):
 		zoho.update_shipment_status(record_id, status, reason=reason)
@@ -93,7 +93,8 @@ class UpdateShipment(View):
 			status = giaohang.ghtk_delivery_status.get(status_code, "Undetermined")
 			logger.info("GHTK update status: %s" % status)
 			self.update_zoho(record_id, status, reason=request.POST.get('reason'))
-			self.update_sms_delivery_status(record_id, status_code, status)
+			self.update_sms_delivery_status(record_id, status_code,
+											giaohang.ghtk_delivery_status_sms_code.get(status_code, status))
 			return render(request, 'vn/giaohang.html')
 		except Exception as e:
 			logger.error("Update Shipment error: ", e)
@@ -107,16 +108,7 @@ class Zoho(View):
 	def post(self, request):
 		record_id = request.POST.get('record_id')
 		street = request.POST.get('Street')
-		url = "https://www.zohoapis.com/crm/v2/Leads/" + record_id
-
-		OAUTH_TOKEN = "1000.b0c1fe68924ac0498a10855404b9f70d.d68425c5932f95d1745b8f939e01dc88"
-		headers = {"Authorization": "Zoho-oauthtoken " + OAUTH_TOKEN}
-		data = {
-			"data": [{"Street": street, }],
-			"wf_trigger": "true"
-		}
-		response = requests.put(url, json=data, headers=headers)
-		logger.info("Zoho update response.text: %s" % response.text)
+		zoho.update_lead_street(record_id, street)
 		return render(request, 'vn/pay_now_payment_GET.html')
 
 

@@ -39,4 +39,5 @@ class DiscountCodeTestCase(TestCase):
         try:
             code.is_valid('', 'thb')
         except ValueError as e:
-            assert str(e) == f'The discount code xxx not work for the prefix thb'
+            print(str(e))
+            assert str(e) == 'The discount code xxx not work for the currency thb'
