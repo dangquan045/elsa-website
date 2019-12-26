@@ -67,6 +67,31 @@ class NewPaymentGoogle(NewPayment):
 
 
 @log_cookie_all_view_function
+class NewPaymentNEWYEAREVE(NewPayment):
+    """
+        For boosting revenue
+    """
+    allow_paypal = False
+
+    def get_amount(self, membership, *args, **kwargs):
+        amount_order = '1965000'
+        order_description = 'Khóa học nói tiếng Anh ELSA Speak Không giới hạn'
+        if membership == 'one_year_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 năm'
+            amount_order = '619000'
+        if membership == 'six_months_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
+            amount_order = '489000'
+        if membership == 'three_months_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 3 tháng'
+            amount_order = '289000'
+        if membership == 'one_month_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 tháng'
+            amount_order = '99000'
+        return order_description, amount_order
+
+
+@log_cookie_all_view_function
 class NewPaymentCODBlackFriday(NewPayment):
     """
     Black Friday special prices

@@ -72,6 +72,8 @@ urlpatterns = [
     # ---------------------
     # url(r"^vn-blackfriday$", views.ElsaVNCOD.as_view(), name="vn-cod"),
     # url(r"^new-payment-no-online$", lead_views.NewPaymentCODBlackFriday.as_view(), name="new-payment-no-online"),
+    url(r"^vn-newyeareve$", views.ElsaVNNewYear.as_view(), name="vn-newyeareve$"),
+    url(r"^new-payment-newyeareve$$", lead_views.NewPaymentNEWYEAREVE.as_view(), name="new-payment-newyeareve$"),
     # ---------------------
     url(r"^vn-google$", views.ElsaVNSPECIALGOOGLE.as_view(), name="vn-google$"),
     url(r"^new-payment-google$", lead_views.NewPaymentGoogle.as_view(), name="new-payment-google"),
