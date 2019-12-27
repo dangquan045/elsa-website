@@ -464,7 +464,6 @@ class PayooNotify(BasePaymentViewVN):
 			logger.exception("/notify_payoo: POST {}".format(dict(request.POST)))
 
 
-
 @log_api_method
 class MomoReturn(BasePaymentViewVN):
 	def get(self, request):

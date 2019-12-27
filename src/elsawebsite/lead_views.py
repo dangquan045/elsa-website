@@ -128,15 +128,20 @@ class DiscountAPI(BaseView):
         return True
 
     @staticmethod
-    def update_utm_source(data):
+    def update_crm_deal(data):
+        # update lead to database
+        zoho.update_crm_field_deal(data['crm_id'], 'Discount Code', data['voucher'])
+
+    @staticmethod
+    def update_crm_lead(data):
         # update lead to database
         try:
             lead = Leads.objects.get(CRMID=data['crm_id'])
-            lead.utm_source = data['voucher']
+            lead.discount_code = data['voucher']
             lead.save()
         except Exception as e:
             logger.exception('update lead utm_source database fail')
-        zoho.update_utm_source_lead(data['crm_id'], data['voucher'])
+        zoho.update_crm_field_lead(data['crm_id'], 'Discount Code', data['voucher'])
 
     def post(self, request):
 
@@ -185,7 +190,10 @@ class DiscountAPI(BaseView):
                 momo_url = {'momo_url': self.generate_momo_url(data['crm_id'], data['membership'], new_price, order_description,
                                                   data['discount_code'], data['email'], data['phone'], data['name'],
                                                   data['type'], price_reducing_code=data['voucher'])}
-                self.update_utm_source(data)
+                if data['type'] == 'LEAD':
+                    self.update_crm_lead(data)
+                else:
+                    self.update_crm_deal(data)
             else:
                 payoo_params = {}
                 momo_url = {}
