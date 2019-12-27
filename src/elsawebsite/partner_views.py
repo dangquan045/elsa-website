@@ -43,3 +43,9 @@ class SeacTH(View):
             'country': country,
             'device': device
         })
+
+
+class SeacYournextu(SeacTH):
+    page_template = 'promo_campaigns/seac_yournextu_new_template.html'
+    paypal_code = 'SC7NU47SY597E'
+    title = 'ELSA-SEACThailand-Yournextu'

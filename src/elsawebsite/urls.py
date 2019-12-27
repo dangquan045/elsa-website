@@ -86,8 +86,9 @@ urlpatterns = [
     url(r"^check-discount$", lead_views.DiscountAPI.as_view(), name="check-discount$"),
     # ---------------------
     # Influencers/partner
-    url(r"^testseac$", partner_views.SeacTH.as_view(), name="testseac"),
-
+    # url(r"^testseac$", partner_views.SeacTH.as_view(), name="testseac"),
+    url(r"^seac$", partner_views.SeacTH.as_view(), name="seacthailand-en"),
+    url(r"^yournextu$", partner_views.SeacYournextu.as_view(), name="yournextu-en"),
     # UTILITIES
     url(r"^zoho$", utilities_views.Zoho.as_view(), name="zoho"),
     url(r"^giaohang$", utilities_views.GiaoHang.as_view(), name="giaohang"),
@@ -242,8 +243,6 @@ urlpatterns = [
     url(r"^appspecial$", views.AppSpecialEN.as_view(), name="appspecial-en"),
     url(r"^appspecial-cd3$", views.AppSpecialCd3.as_view(), name="appspecial-cd3"),
     url(r"^appspecial-cd4$", views.AppSpecialCd4.as_view(), name="appspecial-cd4"),
-    url(r"^seac$", views.SeacTH.as_view(), name="seacthailand-en"),
-    url(r"^yournextu$", views.SeacYournextu.as_view(), name="yournextu-en"),
     url(r"^promembership", views.Promembership.as_view(), name="promembership"),
     url(r"^ceospecial$", views.CEOSpecialEN.as_view(), name="ceospecial-en"),
     url(r"^day7special$", views.Day7SpecialEN.as_view(), name="day7special-en"),
