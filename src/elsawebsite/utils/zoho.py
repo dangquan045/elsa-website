@@ -143,13 +143,18 @@ def get_info_from_contact_zoho(contact_id):
     return info
 
 
-def update_utm_source_lead(crm_id, utm_source, zoho_access_token=get_zoho_token()):
-    if utm_source:
-        url = "https://www.zohoapis.com/crm/v2/Leads/" + crm_id
+def update_crm_field(crm_id, field, value, _type="LEAD", zoho_access_token=get_zoho_token()):
+    if value:
+        if _type == "LEAD":
+            url = "https://www.zohoapis.com/crm/v2/Leads/" + crm_id
+        elif _type == "DEAL":
+            url = "https://www.zohoapis.com/crm/v2/Deals/" + crm_id
+        else:
+            raise ValueError('UNIMPLEMENTED')
         data = {
             "data": [
                 {
-                    "UTM_Source": utm_source,
+                    field: value,
                 }
             ],
             "wf_trigger": "true"
@@ -157,12 +162,20 @@ def update_utm_source_lead(crm_id, utm_source, zoho_access_token=get_zoho_token(
         headers = {"Authorization": "Zoho-oauthtoken " + zoho_access_token}
         try:
             response = requests.put(url, json=data, headers=headers)
-            logger.debug(f'update_utm_source crm_id {crm_id}, utm_source {utm_source}: {response.text}')
+            logger.debug(f'update_crm_field {_type} crm_id {crm_id}, {field} {value}: {response.text}')
             return response.text
         except Exception as e:
             # raise e
-            logger.exception(f'update_utm_source crm_id {crm_id}, utm_source {utm_source}')
+            logger.exception(f'update_crm_field {_type} crm_id {crm_id}, {field} {value}')
             return None
+
+
+def update_crm_field_lead(crm_id, field, value, zoho_access_token=get_zoho_token()):
+    return update_crm_field(crm_id, field, value, _type="LEAD", zoho_access_token=zoho_access_token)
+
+
+def update_crm_field_deal(crm_id, field, value, zoho_access_token=get_zoho_token()):
+    return update_crm_field(crm_id, field, value, _type="DEAL", zoho_access_token=zoho_access_token)
 
 
 def update_shipment_status(crm_id, delivery_status, reason='', zoho_access_token=get_zoho_token()):
