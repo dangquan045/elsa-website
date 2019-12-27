@@ -67,7 +67,9 @@ payment.payWithMomo = function () {
     if (payment.orderInformation.momo_url) {
         location.href = payment.orderInformation.momo_url;
     } else {
-        payment.orderInformation.membership = $('input[name=os0]').val();
+        // if ($('input[name=os0]').val()) {
+        //     payment.orderInformation.membership = $('input[name=os0]').val();
+        // }
         payment.orderInformation.price = payment.pay_price;
         $.ajax({
             type: "GET",

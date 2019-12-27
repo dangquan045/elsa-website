@@ -42,10 +42,12 @@ payment.orderInformation = {
     name: RECORD_NAME,
     phone: RECORD_PHONE,
     discount_code: DISCOUNT_CODE,
-    membership: 'lifetime_membership'
+    membership: MEMBERSHIP
 }
 payment.payWithMomo = function () {
-    payment.orderInformation.membership = $('input[name=os0]').val();
+    // if ($('input[name=os0]').val()) {
+    //     payment.orderInformation.membership = $('input[name=os0]').val();
+    // }
     $.ajax({
         type: "GET",
         url: '/get-momo-url-event',
