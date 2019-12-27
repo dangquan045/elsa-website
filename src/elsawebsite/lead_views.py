@@ -392,6 +392,8 @@ class PaymentDeal(BaseView):
     http_method_names = ['get']
     get_template = 'vn/pay_now_payment_GET.html'
     paypal_ID = '2PJCQ3AV6RLFA'
+    allow_paypal = True
+    allow_discount = True
 
     def get(self, request, deal_id):
         redirect_url = self.redirect_url(request)
@@ -451,7 +453,9 @@ class PaymentDeal(BaseView):
                               **self.generate_payoo_params(amount_order, order_description, membership, name, phone,
                                                            email, deal_id,
                                                            discount_code, data_type='DEAL'),
-                              'is_mobile': self.is_mobile(request)
+                              'is_mobile': self.is_mobile(request),
+                              'allow_discount': self.allow_discount,
+                              'allow_paypal': self.allow_paypal,
                           })
         else:
             logger.warning("Can't get deal by deal_id: %s" % deal_id)
@@ -462,6 +466,8 @@ class PaymentLead(BaseView):
     http_method_names = ['get']
     get_template = 'vn/pay_now_payment_GET.html'
     paypal_ID = '2PJCQ3AV6RLFA'
+    allow_paypal = True
+    allow_discount = True
 
     def get(self, request, lead_id):
         redirect_url = self.redirect_url(request)
@@ -514,7 +520,9 @@ class PaymentLead(BaseView):
                               **self.generate_payoo_params(amount_order, order_description, membership, name, phone,
                                                            email, lead_id,
                                                            discount_code),
-                              'is_mobile': self.is_mobile(request)
+                              'is_mobile': self.is_mobile(request),
+                              'allow_discount': self.allow_discount,
+                              'allow_paypal': self.allow_paypal,
                           })
 
         else:
