@@ -154,11 +154,11 @@ def generate_payoo_order(amount_order, order_description, membership, name, phon
 
 
 def generate_payoo_params(amount_order, order_description, membership, name, phone, email, user_id, discount_code,
-                          price_reducing_code='',
+                          price_reducing_code='', data_type='LEAD',
                           domain='https://elsaspeak.com'):
     order_for_payoo = generate_payoo_order(amount_order, order_description, membership,
                                            name, phone, email, user_id, discount_code,
-                                           price_reducing_code=price_reducing_code, domain=domain)
+                                           price_reducing_code=price_reducing_code, data_type=data_type, domain=domain)
 
     payoo_key = settings.PAYOO_KEY.encode()
     payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
