@@ -136,8 +136,7 @@ def generate_payoo_order(amount_order, order_description, membership, name, phon
                     '<shop>' \
                     '<username>' + settings.PAYOO_USERNAME + '</username>' \
                                                              '<shop_id>' + settings.PAYOO_SHOP_ID + '</shop_id>' \
-                                                                                                    '<session>' + session.decode(
-            "utf-8") + '</session>' \
+                                                                                                    '<session>' + session + '</session>' \
                        '<shop_title>' + settings.SHOP_TITLE + '</shop_title>' \
                                                               '<shop_domain>' + domain + '</shop_domain>' \
                                                               '<shop_back_url>' + shop_back_url + '</shop_back_url>' \
