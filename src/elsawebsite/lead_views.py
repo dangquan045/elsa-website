@@ -78,7 +78,7 @@ class NewPaymentNEWYEAREVE(NewPayment):
         order_description = 'Khóa học nói tiếng Anh ELSA Speak Không giới hạn'
         if membership == 'one_year_credit':
             order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 năm'
-            amount_order = '619000'
+            amount_order = '597000'
         if membership == 'six_months_credit':
             order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
             amount_order = '489000'
