@@ -46,15 +46,15 @@
           
           .box_download {
             display: inline-block;
-            padding: 15px;
+            padding: 15px 20px;
             -webkit-box-shadow: 10px 7px 16px -12px rgba(187,189,189,1);
             -moz-box-shadow: 10px 7px 16px -12px rgba(187,189,189,1);
             box-shadow: 10px 7px 16px -12px rgba(187,189,189,1);
           }
           .box_download .ios, .box_download .android {
             float: left;
-            width: 80px;
-            height: 80px;
+            width: 120px;
+            height: 120px;
             margin: 5px;
             background: #00AFD8;
             padding: 5px;
@@ -65,8 +65,21 @@
           }
           .box_download p {
             margin-bottom: 0;
-            font-size: 14px;
+            font-size: 17px;
             padding: 0 5px;
+          }
+          @media (max-width: 415px) {
+            .top-content .text h1 {
+              padding-bottom: 15px!important;
+          }
+            h3 {
+              font-size: 16px!important;
+              line-height: 15px!important;
+            }
+            .box_download p {
+              font-size: 14px;
+            }            
+
           }
         </style>
         <script>
@@ -109,7 +122,7 @@
                   <img alt src="{% static '/assets/img/backgrounds/elsa-logo-01.png' %}" alt="ELSA" width="30%;">
                   <div id="results-message" style="transform: translateY(-5%);">
                     <h1 style="color: black;"><strong>{%if country == 'VN'%}Chúc mừng!{%else%}Congratulations!{% endif %}</strong></h1>
-                    <h3>
+                    <h3  style="color:black">
                       {%if country == 'VN'%}Bạn đã kích hoạt mã thành công.{%else%}You have successfully redeemed your code.{% endif %}
                       
                     </h3>
@@ -120,7 +133,7 @@
                       Let's go back to the app and start learning!
                       {%endif%}
                     </h3>
-                    <h3><small>
+                    <h3><small style="color: black;">
                       {%if country == 'VN'%}
                       (Có thể sẽ mất một lúc để số ngày sử dụng Pro hiển thị trong tài khoản của bạn)
                       {%else%}
@@ -129,14 +142,14 @@
                     </small></h3>
                     <br>
                     <div class="box_download">
-                      <p style="color: black; text-align: left;"><i class="fa fa-arrow-down"></i> 
+                      <p style="color: black; text-align: left; margin-bottom: 7px"><i class="fa fa-arrow-down"></i> 
                         {%if country == 'VN'%}
                         Tải ứng dụng ngay!
                         {%else%}
                         DOWNLOAD NOW
                         {%endif%}
                       </p>
-                      <p style="color: blue; text-align: left; text-decoration: underline;">
+                      <p style="color: blue; text-align: left; text-decoration: underline;margin-bottom: 7px">
                         {%if country == 'VN'%}
                         Hướng dẫn tải ứng dụng
                         {%else%}
@@ -145,16 +158,16 @@
                       </p>
                       <div class="ios">
                         <a href="https://itunes.apple.com/us/app/elsa-speak/id1083804886" class="">
-                          <i class="fa fa-apple fa-3x" aria-hidden="true" style="color: #fff;"></i>
+                          <i class="fa fa-apple fa-4x" aria-hidden="true" style="color: #fff; padding-top: 8px"></i>
                         </a>
-                        <p>iOS</p>
+                        <p style="font-size: 20px; padding-top: 5px">iOS</p>
                       </div>
                       <div class="android">
                         <a href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa" class="">
-                          <i class="fa fa-android fa-3x" aria-hidden="true" style="color: #fff;"></i>
+                          <i class="fa fa-android fa-4x" aria-hidden="true" style="color: #fff; padding-top: 8px"></i>
                         </a>
               
-                        <p>Android</p>
+                        <p style="font-size: 20px; padding-top: 5px">Android</p>
                       </div>
 
                     </div>
@@ -174,14 +187,8 @@
       <script src="{% static "assets/js/jquery-1.11.1.min.js" %}"></script>
       <script src="https://cdn.rawgit.com/nnattawat/flip/master/dist/jquery.flip.min.js"></script>
       <script src="{% static "assets/bootstrap/js/bootstrap.min.js" %}"></script>
-      <!-- <script src={% "static /js/jquery.backstretch.min.js"></script> -->
-      <script src="{% static "assets/js/wow.min.js" %}"></script>
-      <!--<script src={% "static /js/retina-1.1.0.min.js"></script>-->
       <script src="{% static "assets/js/jquery.magnific-popup.min.js" %}"></script>
       <script src="//cdnjs.cloudflare.com/ajax/libs/Readmore.js/2.1.0/readmore.min.js"></script>
-      <script src="{% static "assets/js/scripts.js" %}"></script>
-      <script src="{% static "assets/js/login.js" %}"></script>
-
     </body>
 
 </html>
