@@ -60,7 +60,7 @@ payment.orderInformation = {
     phone: RECORD_PHONE,
     discount_code: DISCOUNT_CODE,
     type: type,
-    membership: 'lifetime_membership',
+    membership: MEMBERSHIP,
     momo_url: ''
 }
 payment.payWithMomo = function () {
