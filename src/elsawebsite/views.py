@@ -469,6 +469,7 @@ class FacebookEN(View):
         else:
             page_template = 'promo_campaigns/new_holiday_template.html'
         return render(request, page_template, {
+            'country': country,
             'deal_name': "Facebook",
             'discount_code': "FacebookSpecialEN",
             'pixel_id': '212966222830033',
