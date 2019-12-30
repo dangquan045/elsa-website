@@ -483,7 +483,7 @@ class MomoReturn(BasePaymentViewVN):
 		accessKey = request.GET.get('accessKey', '')
 		requestId = request.GET.get('requestId', '')
 		amount = request.GET.get('amount', '')
-		orderId = request.GET.get('orderId', '')
+		order_id = request.GET.get('orderId', '')
 		orderInfo = request.GET.get('orderInfo', '')
 		orderType = request.GET.get('orderType', '')
 		transId = request.GET.get('transId', '')
@@ -510,16 +510,15 @@ class MomoReturn(BasePaymentViewVN):
 		if errorCode == '0':
 			_, _, customer_email, discount_code, _, _ = payment_portal.MomoTweak.break_info(requestId)
 			name = extraData
-
+			crm_id = payment_portal.MomoTweak.get_user_info(order_id)
 			try:
-				self.wait_for_voucher(orderId)
+				self.wait_for_voucher(crm_id)
 			except:
 				logger.exception('wait_for_voucher on momo thankyou api')
 				return render(request, page_template,
 							  {"error_message": "Sorry, sytem timeout. Please contact us if you need support!"})
 
-
-			voucher_list = self.get_voucher_list(orderId)
+			voucher_list = self.get_voucher_list(crm_id)
 			return render(request, page_template,
 						  {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
 						   'discount_code': discount_code})
