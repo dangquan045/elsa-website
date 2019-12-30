@@ -43,12 +43,12 @@ def get_tracking_status_helper(res):
     shipment_status = {}
     try:
         shipment_items = json.loads(res)["trackItemResponse"]["bd"]["shipmentItems"]
+        for item in shipment_items:
+            _id = item["shipmentID"]
+            status = item["events"][0]["status"]
+            shipment_status[_id] = status
     except Exception as e:
         logging.warning(e)
-    for item in shipment_items:
-        id = item["shipmentID"]
-        status = item["events"][0]["status"]
-        shipment_status[id] = status
     return shipment_status
 
 
