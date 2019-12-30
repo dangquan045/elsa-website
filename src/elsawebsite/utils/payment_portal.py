@@ -4,6 +4,7 @@ import hmac
 import json
 import urllib.parse
 import datetime
+import uuid
 from django.utils import timezone
 import requests
 from payoo.models import PayooOrder
@@ -33,7 +34,16 @@ class Tweak:
 
 
 class MomoTweak(Tweak):
-    pass
+    @staticmethod
+    def create_order_no(crm_id):
+        return f'{crm_id}_END_ORDER_NO_{uuid.uuid4()}'
+
+    @staticmethod
+    def get_user_info(order_no):
+        _ = order_no.split('_END_ORDER_NO_')
+        crm_id = _[0]
+        return crm_id
+
 
 class PayooTweak(Tweak):
     """
