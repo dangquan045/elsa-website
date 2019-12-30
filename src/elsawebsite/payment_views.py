@@ -497,7 +497,7 @@ class MomoReturn(BasePaymentViewVN):
 
 		serectkey = settings.MOMO_SECRET_KEY
 		rawSignature = "partnerCode=" + partnerCode + "&accessKey=" + accessKey + "&requestId=" + requestId \
-					   + "&amount=" + amount + "&orderId=" + orderId + "&orderInfo=" + orderInfo \
+					   + "&amount=" + amount + "&orderId=" + order_id + "&orderInfo=" + orderInfo \
 					   + "&orderType=" + orderType + "&transId=" + transId + "&message=" + message \
 					   + "&localMessage=" + localMessage + "&responseTime=" + responseTime \
 					   + "&errorCode=" + errorCode + "&payType=" + payType + "&extraData=" + extraData
