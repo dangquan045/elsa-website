@@ -9,18 +9,15 @@ import urllib
 import requests
 import xmltodict
 from django.conf import settings
-from django.contrib.gis.geoip2 import GeoIP2
 from django.shortcuts import render
 
 from .baseviews import BasePaymentView, BasePaymentViewVN
 from .utils import get_ip, get_device
-from .utils import gsheet
 from .utils import fpt
 from .utils import zoho
+from .utils import payment_portal
 from helper import profile as pf
 from .exception import UnimplementedPrice
-
-reader = GeoIP2(settings.GEOIP_PATH)
 
 logger = logging.getLogger('logdna')
 
@@ -281,12 +278,13 @@ class PayPal(BasePaymentView):
 
 
 @log_api_method
-class Payoo(BasePaymentViewVN):
-
+class PayooNotify(BasePaymentViewVN):
 	def get(self, request):
-		device = get_device(request)
-		logger.debug("device: ", device)
-
+		"""
+		Wait for voucher being created and show customer
+		:param request: from payoo portal
+		:return:
+		"""
 		country = get_ip(request)
 		if country == 'VN':
 			page_template = 'pages/payment/new-vn.html'
@@ -295,50 +293,32 @@ class Payoo(BasePaymentViewVN):
 		else:
 			page_template = 'pages/payment/new-en.html'
 
-		tx = request.GET.get('order_no')
-		session = request.GET.get('session')
 		order_no = request.GET.get('order_no')
+		tx, session = payment_portal.PayooTweak.get_user_info(order_no)
+		session = request.GET.get('session', session)
 		transaction_status = request.GET.get('status')
 		checksum = request.GET.get('checksum')
-		totalAmount = request.GET.get('totalAmount')
+		total_amount = request.GET.get('totalAmount')
 
 		payoo_key = settings.PAYOO_KEY
 		string_check = '%s%s.%s.%s' % (payoo_key, session, order_no, transaction_status)
 		payoo_checksum = hashlib.sha512(string_check.encode()).hexdigest()
 
 		if checksum != payoo_checksum:
+			logger.warning('Thankyou payoo wrong checksum {checksum} compare with {payoo_checksum} generated from {string_check}')
 			return render(request, page_template,
 						  {"error_message": "Your payment did not go through. Please try again"})
 
-		session = base64.b64decode(session).decode('utf-8')
-
-		try:
-			voucher_created = self.check_voucher_created(tx)
-		except Exception as e:
-			logger.exception(f"Voucher created failed with order Id: {tx}")
-			voucher_created = False
 
 		if transaction_status == '1':
-			vnd_amount = totalAmount
-			totalAmount = self.convert_vnd_to_usd(totalAmount)
-
-			fields = session.split('__')
-			quantity = 1
-			membership = fields[0]
-			phone = fields[1]
-			name = fields[2]
-			customer_email = fields[2]
-			discount_code = fields[3]
-			type = fields[4]
-
-			while True:
-				try:
-					voucher_created = self.check_voucher_created(tx)
-				except Exception as e:
-					voucher_created = False
-				if voucher_created:
-					break
-
+			membership, phone, customer_email, discount_code, price_reducing_code, data_type, name = payment_portal.PayooTweak.break_info(
+				session)
+			try:
+				self.wait_for_voucher(tx)
+			except:
+				logger.exception('wait_for_voucher on payoo thankyou api')
+				return render(request, page_template,
+							  {"error_message": "Sorry, sytem timeout. Please contact us if you need support!"})
 			voucher_list = self.get_voucher_list(tx)
 			return render(request, page_template,
 						  {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
@@ -346,10 +326,6 @@ class Payoo(BasePaymentViewVN):
 		else:
 			return render(request, page_template,
 						  {"error_message": "Your payment did not go through. Please try again"})
-
-
-@log_api_method
-class PayooNotify(BasePaymentViewVN):
 
 	def make_payoo_hash(self, data, keyFields):
 		keyFields = keyFields.split('|')
@@ -400,75 +376,59 @@ class PayooNotify(BasePaymentViewVN):
 			data = result['PayooConnectionPackage']['Data']
 			keyFields = result['PayooConnectionPackage']['KeyFields']
 			signature = result['PayooConnectionPackage']['Signature']
-			payooSessionID = result['PayooConnectionPackage']['PayooSessionID']
+			# payooSessionID = result['PayooConnectionPackage']['PayooSessionID']
 			data = base64.b64decode(data).decode('utf-8')
 			data = xmltodict.parse(data)
 
 			try:
-				PaymentNotification = data['PaymentNotification']['shops']['shop']
-				BillingCode = False
+				if 'shops' in data['PaymentNotification']:  # pay online
+					PaymentNotification = data['PaymentNotification']['shops']['shop']
+
+					order_no = PaymentNotification['order_no']
+					tx, session = payment_portal.PayooTweak.get_user_info(order_no)
+					transaction_status = data['PaymentNotification']['State']
+					total_amount = PaymentNotification['order_cash_amount']
+					session = PaymentNotification.get('session', session)
+					customer_name = PaymentNotification['customer']['name']
+				else:  # pay at store
+					PaymentNotification = data['PaymentNotification']
+
+					order_no = PaymentNotification['OrderNo']
+					tx, session = payment_portal.PayooTweak.get_user_info(order_no)
+					transaction_status = data['PaymentNotification']['State']
+					total_amount = PaymentNotification['OrderCashAmount']
+					customer_name = ''
 			except Exception as e:
 				logger.exception("/notify_payoo: Get PaymentNotification from {}".format(data))
-				# PaymentNotification = data['PaymentNotification']
 				return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
-
-			try:
-				tx = PaymentNotification['order_no']
-				order_no = PaymentNotification['order_no']
-				transaction_status = data['PaymentNotification']['State']
-				totalAmount = PaymentNotification['order_cash_amount']
-				session = PaymentNotification['session']
-				customer_name = PaymentNotification['customer']['name']
-				session = base64.b64decode(session).decode('utf-8')
-			except Exception as e:
-				logger.exception(
-					"/notify_payoo: Get detail from PaymentNotification {}".format(PaymentNotification))
-				session = ''
-				customer_name = ''
-				tx = ''
-				order_no = ''
-				transaction_status = ''
-				totalAmount = ''
 
 			dataHash = self.make_payoo_hash(data['PaymentNotification'], keyFields)
 
 			payoo_checksum = hashlib.sha512(dataHash.encode()).hexdigest()
 
 			if payoo_checksum.upper() != signature:
-				logger.debug('Wrong checksum')
-				logger.debug('-----begin debug-----')
-				logger.debug(dataHash)
-				logger.debug(signature)
-				logger.debug(payoo_checksum.upper())
-				logger.debug('-----end debug-------')
-				logger.warning("/notify_payoo: Invalid signature")
+				logger.warning("/notify_payoo: Invalid signature {payoo_checksum.upper()}, correct is {signature}")
 				return render(request, 'pages/payoo.html', {'error_message': 'Invalid signature'})
 			try:
 				voucher_created = self.check_voucher_created(tx)
 			except Exception as e:
 				logger.exception("/notify_payoo: check_voucher_created {}".format(tx))
-				# logger.debug("Voucher created failed: ", e)
-				# logger.debug("Current Transaction ID", tx)
 				voucher_created = False
 
 			if transaction_status == 'PAYMENT_RECEIVED':
-				vnd_amount = totalAmount
-				totalAmount = self.convert_vnd_to_usd(totalAmount)
-				fields = session.split('__')
-				quantity = 1
-				membership = fields[0]
-				phone = fields[1]
-				customer_email = fields[2]
-				discount_code = fields[3]
-				price_reducing_code = fields[4]
-				_type = fields[5]
+				vnd_amount = total_amount
+				total_amount = self.convert_vnd_to_usd(total_amount)
+				membership, phone, customer_email, discount_code, price_reducing_code, _type, name = payment_portal.PayooTweak.break_info(
+					session)
+				if not customer_name:
+					customer_name = name
 				customer_country = 'VN'
 
 				quantity = 1
-				discount_percent = self.get_discount_percent(str(membership), float(totalAmount))
+				discount_percent = self.get_discount_percent(str(membership), float(total_amount))
 				discount_code = '%sPA' % discount_code
 				voucher_json = self.get_voucher_json(
-					membership, quantity, discount_percent, discount_code, totalAmount)
+					membership, quantity, discount_percent, discount_code, total_amount)
 
 				if not voucher_created:
 					session_token = self.get_session_token()
@@ -481,11 +441,11 @@ class PayooNotify(BasePaymentViewVN):
 					formatted_date = now.strftime("%Y-%m-%d")
 					month = now.strftime("%m")
 					self.post_to_rev_tracking(tx, discount_percent, voucher_list, customer_email, str(discount_code),
-											  str(membership), totalAmount, device, phone, 'PAYOO',
+											  str(membership), total_amount, device, phone, 'PAYOO',
 											  formatted_date=formatted_date, month=month,
 											  price_reducing_code=price_reducing_code)
 					self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code),
-										str(membership), totalAmount, device, phone, 'PAYOO',
+										str(membership), total_amount, device, phone, 'PAYOO',
 										formatted_date=formatted_date, month=month,
 										price_reducing_code=price_reducing_code)
 					fpt.send_to_fpt(customer_name, customer_email, voucher_list,
@@ -503,216 +463,15 @@ class PayooNotify(BasePaymentViewVN):
 		except:
 			logger.exception("/notify_payoo: POST {}".format(dict(request.POST)))
 
-	def get(self, request):
-
-		device = get_device(request)
-		logger.debug("device: ", device)
-
-		# country = get_ip(request)
-		country = 'VN'
-		if country == 'VN':
-			page_template = 'pages/paypal-vn.html'
-		elif country == 'JP':
-			page_template = 'pages/paypal-jp.html'
-		else:
-			page_template = 'pages/paypal.html'
-
-		tx = request.GET.get('order_no')
-		session = request.GET.get('session')
-		order_no = request.GET.get('order_no')
-		transaction_status = request.GET.get('status')
-		checksum = request.GET.get('checksum')
-		totalAmount = request.GET.get('totalAmount')
-
-		payoo_key = settings.PAYOO_KEY
-		string_check = '%s%s.%s.%s' % (payoo_key, session, order_no, transaction_status)
-		payoo_checksum = hashlib.sha512(string_check.encode()).hexdigest()
-
-		if checksum != payoo_checksum:
-			return render(request, page_template,
-						  {"error_message": "Your payment did not go through. Please try again"})
-
-		session = base64.b64decode(session).decode('utf-8')
-
-		try:
-			voucher_created = self.check_voucher_created(tx)
-		except Exception as e:
-			logger.exception(f"Voucher created failed with order Id: {tx}")
-			voucher_created = False
-
-		if transaction_status == '1':
-			vnd_amount = totalAmount
-			totalAmount = self.convert_vnd_to_usd(totalAmount)
-			fields = session.split('__')
-			quantity = 1
-			membership = fields[0]
-			phone = fields[1]
-			name = fields[2]
-			customer_email = fields[2]
-			discount_code = fields[3]
-			price_reducing_code = fields[4]
-			_type = fields[5]
-
-			quantity = 1
-			discount_percent = self.get_discount_percent(str(membership), float(totalAmount))
-			discount_code = '%sPA' % discount_code
-			voucher_json = self.get_voucher_json(
-				membership, quantity, discount_percent, discount_code, totalAmount)
-
-			if not voucher_created:
-				logger.info('Payment %s by Payoo success' % type)
-				session_token = self.get_session_token()
-				voucher_list = self.get_voucher(session_token, voucher_json)
-				self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code),
-									  str(membership))
-				self.send_email(customer_email, customer_email,
-								voucher_list, discount_code, country)
-				now = datetime.datetime.now()
-				formatted_date = now.strftime("%Y-%m-%d")
-				month = now.strftime("%m")
-				self.post_to_rev_tracking(tx, discount_percent, voucher_list, customer_email, str(discount_code),
-										  str(membership), totalAmount, device, phone, 'PAYOO',
-										  formatted_date=formatted_date, month=month,
-										  price_reducing_code=price_reducing_code)
-				self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code),
-									str(membership), totalAmount, device, phone, 'PAYOO',
-									formatted_date=formatted_date, month=month,
-									price_reducing_code=price_reducing_code)
-				fpt.send_to_fpt(name, customer_email, voucher_list, phone, str(membership), 'PAYOO')
-				if _type == 'DEAL':
-					zoho.update_payment_deal_on_zoho(tx, voucher_list, 'PAYOO')
-				else:
-					zoho.convert_lead_to_deal(tx, 'Payoo', vnd_amount, name, voucher_list)
-				return render(request, page_template,
-							  {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
-							   'discount_code': discount_code})
-			else:
-				voucher_list = self.get_voucher_list(tx)
-				return render(request, page_template,
-							  {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
-							   'discount_code': discount_code})
-		else:
-			return render(request, page_template,
-						  {"error_message": "Your payment did not go through. Please try again"})
-
 
 @log_api_method
 class MomoReturn(BasePaymentViewVN):
-
-	def post(self, request):
-		logger.info(f'MomoReturn Post :: {dict(request.POST)}')
-		device = get_device(request)
-		logger.debug("device: ", device)
-
-		country = get_ip(request)
-		if country == 'VN':
-			page_template = 'pages/payment/new-vn.html'
-		elif country == 'JP':
-			page_template = 'pages/payment/new-jp.html'
-		else:
-			page_template = 'pages/payment/new-en.html'
-
-		partnerCode = request.POST.get('partnerCode')
-		accessKey = request.POST.get('accessKey')
-		requestId = request.POST.get('requestId')
-		amount = request.POST.get('amount')
-		orderId = request.POST.get('orderId')
-		orderInfo = request.POST.get('orderInfo')
-		orderType = request.POST.get('orderType')
-		transId = request.POST.get('transId')
-		message = request.POST.get('message')
-		localMessage = request.POST.get('localMessage')
-		responseTime = request.POST.get('responseTime')
-		errorCode = request.POST.get('errorCode')
-		payType = request.POST.get('payType')
-		extraData = request.POST.get('extraData')
-		signature = request.POST.get('signature')
-
-		serectkey = settings.MOMO_SECRET_KEY
-		rawSignature = "partnerCode=" + partnerCode + "&accessKey=" + accessKey + "&requestId=" + requestId \
-			+ "&amount=" + amount + "&orderId=" + orderId + "&orderInfo=" + orderInfo \
-			+ "&orderType=" + orderType + "&transId=" + transId + "&message=" + message \
-			+ "&localMessage=" + localMessage + "&responseTime=" + responseTime \
-			+ "&errorCode=" + errorCode + "&payType=" + payType + "&extraData=" + extraData
-
-		logger.info('MomoReturn rawSignature {}'.format(rawSignature))
-		h = hmac.new(serectkey.encode(), rawSignature.encode(), hashlib.sha256)
-		check_signature = h.hexdigest()
-
-		if signature != check_signature:
-			logger.debug(
-				f'MomoReturn Post :: signature {signature} != check_signature {check_signature}')
-			return render(request, page_template,
-						  {"error_message": "Your payment did not go through. Please try again"})
-
-		session = base64.b64decode(requestId).decode('utf-8')
-
-		if errorCode == '0':
-			vnd_amount = amount
-			amount = self.convert_vnd_to_usd(amount)
-			fields = session.split('__')
-			quantity = 1
-			membership = fields[0]
-			phone = fields[1]
-			name = extraData
-			customer_email = fields[2]
-			discount_code = fields[3]
-			price_reducing_code = fields[4]
-			_type = fields[5]
-
-			quantity = 1
-			discount_percent = self.get_discount_percent(str(membership), float(amount))
-			discount_code = '%sMO' % discount_code
-
-			voucher_json = self.get_voucher_json(
-				membership, quantity, discount_percent, discount_code, amount)
-			try:
-				voucher_created = self.check_voucher_created(orderId)
-			except Exception as e:
-				logger.exception(f"Voucher created failed with order Id: {orderId}")
-				voucher_created = False
-
-			if not voucher_created:
-				logger.info('Payment %s by Momo success' % type)
-				session_token = self.get_session_token()
-				voucher_list = self.get_voucher(session_token, voucher_json)
-				self.post_to_dynamodb(orderId, discount_percent, voucher_list, customer_email, str(discount_code),
-									  str(membership))
-				self.send_email(name, customer_email, voucher_list, discount_code, country)
-				now = datetime.datetime.now()
-				formatted_date = now.strftime("%Y-%m-%d")
-				month = now.strftime("%m")
-				self.post_to_rev_tracking(orderId, discount_percent, voucher_list, customer_email, str(discount_code),
-										  str(membership), amount, device, phone, 'MOMO',
-										  formatted_date=formatted_date, month=month,
-										  price_reducing_code=price_reducing_code)
-				self.post_to_gsheet(orderId, discount_percent, voucher_list, customer_email, str(discount_code),
-									str(membership), amount, device, phone, 'MOMO',
-									formatted_date=formatted_date, month=month,
-									price_reducing_code=price_reducing_code)
-				fpt.send_to_fpt(name, customer_email, voucher_list, phone, str(membership), 'MOMO')
-				if _type == 'DEAL':
-					zoho.update_payment_deal_on_zoho(orderId, voucher_list, 'MOMO')
-				else:
-					zoho.convert_lead_to_deal(orderId, 'MoMo', vnd_amount, name, voucher_list)
-
-				return render(request, page_template,
-							  {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
-							   'discount_code': discount_code})
-			else:
-				voucher_list = self.get_voucher_list(orderId)
-				return render(request, page_template,
-							  {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
-							   'discount_code': discount_code})
-		else:
-			logger.info(f'Payment by Momo unsuccess with errorCode {errorCode}')
-			return render(request, page_template,
-						  {"error_message": "Your payment did not go through. Please try again"})
-
 	def get(self, request):
-		device = get_device(request)
-		logger.debug("device: ", device)
-
+		"""
+		Wait for voucher being created and show customer
+		:param request: from momo portal
+		:return:
+		"""
 		country = get_ip(request)
 		if country == 'VN':
 			page_template = 'pages/payment/new-vn.html'
@@ -720,7 +479,6 @@ class MomoReturn(BasePaymentViewVN):
 			page_template = 'pages/payment/new-jp.html'
 		else:
 			page_template = 'pages/payment/new-en.html'
-
 		partnerCode = request.GET.get('partnerCode', '')
 		accessKey = request.GET.get('accessKey', '')
 		requestId = request.GET.get('requestId', '')
@@ -739,33 +497,27 @@ class MomoReturn(BasePaymentViewVN):
 
 		serectkey = settings.MOMO_SECRET_KEY
 		rawSignature = "partnerCode=" + partnerCode + "&accessKey=" + accessKey + "&requestId=" + requestId \
-			+ "&amount=" + amount + "&orderId=" + orderId + "&orderInfo=" + orderInfo \
-			+ "&orderType=" + orderType + "&transId=" + transId + "&message=" + message \
-			+ "&localMessage=" + localMessage + "&responseTime=" + responseTime \
-			+ "&errorCode=" + errorCode + "&payType=" + payType + "&extraData=" + extraData
+					   + "&amount=" + amount + "&orderId=" + orderId + "&orderInfo=" + orderInfo \
+					   + "&orderType=" + orderType + "&transId=" + transId + "&message=" + message \
+					   + "&localMessage=" + localMessage + "&responseTime=" + responseTime \
+					   + "&errorCode=" + errorCode + "&payType=" + payType + "&extraData=" + extraData
 		h = hmac.new(serectkey.encode(), rawSignature.encode(), hashlib.sha256)
 		check_signature = h.hexdigest()
 		if signature != check_signature:
 			return render(request, 'pages/paypal-vn.html',
 						  {"error_message": "Your payment did not go through. Please try again"})
 
-		session = base64.b64decode(requestId).decode('utf-8')
-
 		if errorCode == '0':
-			fields = session.split('__')
+			_, _, customer_email, discount_code, _, _ = payment_portal.MomoTweak.break_info(requestId)
 			name = extraData
-			customer_email = fields[2]
-			discount_code = fields[3]
-			price_reducing_code = fields[4]
-			_type = fields[5]
 
-			while True:
-				try:
-					voucher_created = self.check_voucher_created(orderId)
-				except Exception as e:
-					voucher_created = False
-				if voucher_created:
-					break
+			try:
+				self.wait_for_voucher(orderId)
+			except:
+				logger.exception('wait_for_voucher on momo thankyou api')
+				return render(request, page_template,
+							  {"error_message": "Sorry, sytem timeout. Please contact us if you need support!"})
+
 
 			voucher_list = self.get_voucher_list(orderId)
 			return render(request, page_template,
@@ -774,8 +526,111 @@ class MomoReturn(BasePaymentViewVN):
 		else:
 			return render(request, 'pages/paypal-vn.html',
 						  {"error_message": "Your payment did not go through. Please try again"})
+	
+	def post(self, request):
+		logger.info(f'MomoReturn Post :: {dict(request.POST)}')
+		device = get_device(request)
+		logger.debug("device: ", device)
 
+		country = get_ip(request)
+		if country == 'VN':
+			page_template = 'pages/payment/new-vn.html'
+		elif country == 'JP':
+			page_template = 'pages/payment/new-jp.html'
+		else:
+			page_template = 'pages/payment/new-en.html'
 
+		partnerCode = request.POST.get('partnerCode')
+		accessKey = request.POST.get('accessKey')
+		requestId = request.POST.get('requestId')
+		amount = request.POST.get('amount')
+		order_id = request.POST.get('orderId')
+		orderInfo = request.POST.get('orderInfo')
+		orderType = request.POST.get('orderType')
+		transId = request.POST.get('transId')
+		message = request.POST.get('message')
+		localMessage = request.POST.get('localMessage')
+		responseTime = request.POST.get('responseTime')
+		errorCode = request.POST.get('errorCode')
+		payType = request.POST.get('payType')
+		extraData = request.POST.get('extraData')
+		signature = request.POST.get('signature')
+
+		serectkey = settings.MOMO_SECRET_KEY
+		rawSignature = "partnerCode=" + partnerCode + "&accessKey=" + accessKey + "&requestId=" + requestId \
+			+ "&amount=" + amount + "&orderId=" + order_id + "&orderInfo=" + orderInfo \
+			+ "&orderType=" + orderType + "&transId=" + transId + "&message=" + message \
+			+ "&localMessage=" + localMessage + "&responseTime=" + responseTime \
+			+ "&errorCode=" + errorCode + "&payType=" + payType + "&extraData=" + extraData
+
+		logger.info('MomoReturn rawSignature {}'.format(rawSignature))
+		h = hmac.new(serectkey.encode(), rawSignature.encode(), hashlib.sha256)
+		check_signature = h.hexdigest()
+
+		if signature != check_signature:
+			logger.debug(
+				f'MomoReturn Post :: signature {signature} != check_signature {check_signature}')
+			return render(request, page_template,
+						  {"error_message": "Your payment did not go through. Please try again"})
+
+		if errorCode == '0':
+			vnd_amount = amount
+			amount = self.convert_vnd_to_usd(amount)
+			name = extraData
+			membership, phone, customer_email, discount_code, price_reducing_code, _type = payment_portal.MomoTweak.break_info(
+				requestId)
+
+			quantity = 1
+			discount_percent = self.get_discount_percent(str(membership), float(amount))
+			discount_code = '%sMO' % discount_code
+
+			voucher_json = self.get_voucher_json(
+				membership, quantity, discount_percent, discount_code, amount)
+			crm_id = payment_portal.MomoTweak.get_user_info(order_id)
+			try:
+				voucher_created = self.check_voucher_created(crm_id)
+			except Exception as e:
+				logger.exception(f"Voucher created failed with order Id: {crm_id}")
+				voucher_created = False
+
+			if not voucher_created:
+				logger.info('Payment %s by Momo success' % type)
+				session_token = self.get_session_token()
+				voucher_list = self.get_voucher(session_token, voucher_json)
+				self.post_to_dynamodb(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
+									  str(membership))
+				self.send_email(name, customer_email, voucher_list, discount_code, country)
+				now = datetime.datetime.now()
+				formatted_date = now.strftime("%Y-%m-%d")
+				month = now.strftime("%m")
+				self.post_to_rev_tracking(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
+										  str(membership), amount, device, phone, 'MOMO',
+										  formatted_date=formatted_date, month=month,
+										  price_reducing_code=price_reducing_code)
+				self.post_to_gsheet(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
+									str(membership), amount, device, phone, 'MOMO',
+									formatted_date=formatted_date, month=month,
+									price_reducing_code=price_reducing_code)
+				fpt.send_to_fpt(name, customer_email, voucher_list, phone, str(membership), 'MOMO')
+				if _type == 'DEAL':
+					zoho.update_payment_deal_on_zoho(crm_id, voucher_list, 'MOMO')
+				else:
+					zoho.convert_lead_to_deal(crm_id, 'MoMo', vnd_amount, name, voucher_list)
+
+				return render(request, page_template,
+							  {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
+							   'discount_code': discount_code})
+			else:
+				voucher_list = self.get_voucher_list(crm_id)
+				return render(request, page_template,
+							  {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
+							   'discount_code': discount_code})
+		else:
+			logger.info(f'Payment by Momo unsuccess with errorCode {errorCode}')
+			return render(request, page_template,
+						  {"error_message": "Your payment did not go through. Please try again"})
+
+	
 class MomoFix(BasePaymentViewVN):
 	def get(self, request):
 		data = request.GET
@@ -786,7 +641,7 @@ class MomoFix(BasePaymentViewVN):
 		#     'phone': '',
 		#     'membership': 'lifetime_membership'
 		# }
-		tx = data.get('id')
+		tx = payment_portal.MomoTweak.get_user_info(data.get('id'))
 		customer_name = data.get('customer_name')
 		customer_email = data.get('customer_email')
 		phone = data.get('phone')
@@ -837,6 +692,7 @@ class MomoFix(BasePaymentViewVN):
 class PayooFix(BasePaymentViewVN):
 	def get(self, request):
 		_type = 'DEAL'
+		rev_sheet_record = False
 		country = 'VN'
 		if country == 'VN':
 			page_template = 'pages/paypal-vn.html'
@@ -852,7 +708,7 @@ class PayooFix(BasePaymentViewVN):
 		#     'phone': '',
 		#     'membership': 'lifetime_membership'
 		# }
-		tx = data.get('id')
+		tx, _ = payment_portal.PayooTweak.get_user_info(data.get('id'))
 		customer_name = data.get('customer_name')
 		customer_email = data.get('customer_email')
 		phone = data.get('phone')
@@ -862,7 +718,7 @@ class PayooFix(BasePaymentViewVN):
 		total_amount = self.convert_to_usd(amount_order, currency='vnd')
 		discount_percent = self.get_discount_percent(membership, amount_order)
 		price_reducing_code = ''
-		discount_code = 'TELVIPO'
+		discount_code = 'TELVIPA'
 		voucher_json = {
 			"name": "automated_voucher",
 			"type": "subscription",
@@ -883,6 +739,20 @@ class PayooFix(BasePaymentViewVN):
 						phone, str(membership), 'PAYOO')
 		if _type == 'DEAL':
 			zoho.update_payment_deal_on_zoho(tx, voucher_list, 'PAYOO')
+			if rev_sheet_record:
+				self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code),
+									  str(membership))
+				now = datetime.datetime.now()
+				formatted_date = now.strftime("%Y-%m-%d")
+				month = now.strftime("%m")
+				self.post_to_rev_tracking(tx, discount_percent, voucher_list, customer_email, str(discount_code),
+										  str(membership), total_amount, 'IPN', phone, 'PAYOO',
+										  formatted_date=formatted_date, month=month,
+										  price_reducing_code=price_reducing_code)
+				self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code),
+									str(membership), total_amount, 'IPN', phone, 'PAYOO',
+									formatted_date=formatted_date, month=month,
+									price_reducing_code=price_reducing_code)
 		else:
 			self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code),
 								  str(membership))

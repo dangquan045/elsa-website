@@ -49,13 +49,13 @@ urlpatterns = [
     url(r"^get-payoo-form", lead_views.PayooForm.as_view(), name="get-payoo-form"),
     url(r"^get-momo-url-event$", lead_views.MomoUrlEvent.as_view(), name="get-momo-url-event"),
     url(r"^return_momo$", payment_views.MomoReturn.as_view(), name="return_momo"),
-    url(r"^new-payment/thank-you/momo", payment_views.MomoReturn.as_view(), name="return_momo"),
-    url(r"^notify_momo$", payment_views.MomoReturn.as_view(), name="notify_momo"),
+    url(r"^new-payment/thank-you/momo", payment_views.MomoReturn.as_view(), name="return_momo_get"),
+    url(r"^notify_momo$", payment_views.MomoReturn.as_view(), name="notify_momo_post"),
     url(r"^paypal1$", payment_views.PayPal.as_view(), name="paypal1"),
     url(r"^new-payment/thank-you/paypal", payment_views.PayPal.as_view(), name="paypal1"),
-    url(r"^new-payment/thank-you/payoo", payment_views.Payoo.as_view(), name="payoo"),
-    url(r"^payoo$", payment_views.Payoo.as_view(), name="payoo"),
-    url(r"^notify_payoo$", payment_views.PayooNotify.as_view(), name="notify_payoo"),
+    url(r"^new-payment/thank-you/payoo", payment_views.PayooNotify.as_view(), name="payoo_get"),
+    # url(r"^payoo$", payment_views.Payoo.as_view(), name="payoo"),
+    url(r"^notify_payoo$", payment_views.PayooNotify.as_view(), name="notify_payoo_post"),
     url(r"^privacy$", views.PrivacyView.as_view(), name="privacy"),
     url(r"^privacy-vn$", views.PrivacyViView.as_view(), name="privacy"),
     url(r"^redeem$", views.RedeemVoucherView.as_view(), name="redeem"),
@@ -72,6 +72,8 @@ urlpatterns = [
     # ---------------------
     # url(r"^vn-blackfriday$", views.ElsaVNCOD.as_view(), name="vn-cod"),
     # url(r"^new-payment-no-online$", lead_views.NewPaymentCODBlackFriday.as_view(), name="new-payment-no-online"),
+    url(r"^vn-newyeareve$", views.ElsaVNNewYear.as_view(), name="vn-newyeareve$"),
+    url(r"^new-payment-newyeareve$$", lead_views.NewPaymentNEWYEAREVE.as_view(), name="new-payment-newyeareve$"),
     # ---------------------
     url(r"^vn-google$", views.ElsaVNSPECIALGOOGLE.as_view(), name="vn-google$"),
     url(r"^new-payment-google$", lead_views.NewPaymentGoogle.as_view(), name="new-payment-google"),
@@ -84,8 +86,9 @@ urlpatterns = [
     url(r"^check-discount$", lead_views.DiscountAPI.as_view(), name="check-discount$"),
     # ---------------------
     # Influencers/partner
-    url(r"^testseac$", partner_views.SeacTH.as_view(), name="testseac"),
-
+    # url(r"^testseac$", partner_views.SeacTH.as_view(), name="testseac"),
+    url(r"^seac$", partner_views.SeacTH.as_view(), name="seacthailand-en"),
+    url(r"^yournextu$", partner_views.SeacYournextu.as_view(), name="yournextu-en"),
     # UTILITIES
     url(r"^zoho$", utilities_views.Zoho.as_view(), name="zoho"),
     url(r"^giaohang$", utilities_views.GiaoHang.as_view(), name="giaohang"),
@@ -240,8 +243,6 @@ urlpatterns = [
     url(r"^appspecial$", views.AppSpecialEN.as_view(), name="appspecial-en"),
     url(r"^appspecial-cd3$", views.AppSpecialCd3.as_view(), name="appspecial-cd3"),
     url(r"^appspecial-cd4$", views.AppSpecialCd4.as_view(), name="appspecial-cd4"),
-    url(r"^seac$", views.SeacTH.as_view(), name="seacthailand-en"),
-    url(r"^yournextu$", views.SeacYournextu.as_view(), name="yournextu-en"),
     url(r"^promembership", views.Promembership.as_view(), name="promembership"),
     url(r"^ceospecial$", views.CEOSpecialEN.as_view(), name="ceospecial-en"),
     url(r"^day7special$", views.Day7SpecialEN.as_view(), name="day7special-en"),

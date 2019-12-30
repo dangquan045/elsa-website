@@ -4121,3 +4121,240 @@ class PaymentNew(BaseLeadView):
 
     def get_discount_code(self, request, prefix_default=''):
         return request.POST.get('lead_source', prefix_default)
+
+
+@log_api_method
+class Payoo(BasePaymentViewVN):
+
+	def get(self, request):
+		device = get_device(request)
+		logger.debug("device: ", device)
+
+		country = get_ip(request)
+		if country == 'VN':
+			page_template = 'pages/payment/new-vn.html'
+		elif country == 'JP':
+			page_template = 'pages/payment/new-jp.html'
+		else:
+			page_template = 'pages/payment/new-en.html'
+
+		tx = request.GET.get('order_no')
+		session = request.GET.get('session')
+		order_no = request.GET.get('order_no')
+		transaction_status = request.GET.get('status')
+		checksum = request.GET.get('checksum')
+		totalAmount = request.GET.get('totalAmount')
+
+		payoo_key = settings.PAYOO_KEY
+		string_check = '%s%s.%s.%s' % (payoo_key, session, order_no, transaction_status)
+		payoo_checksum = hashlib.sha512(string_check.encode()).hexdigest()
+
+		if checksum != payoo_checksum:
+			return render(request, page_template,
+						  {"error_message": "Your payment did not go through. Please try again"})
+
+		session = base64.b64decode(session).decode('utf-8')
+
+		try:
+			voucher_created = self.check_voucher_created(tx)
+		except Exception as e:
+			logger.exception(f"Voucher created failed with order Id: {tx}")
+			voucher_created = False
+
+		if transaction_status == '1':
+			vnd_amount = totalAmount
+			totalAmount = self.convert_vnd_to_usd(totalAmount)
+
+			fields = session.split('__')
+			quantity = 1
+			membership = fields[0]
+			phone = fields[1]
+			name = fields[2]
+			customer_email = fields[2]
+			discount_code = fields[3]
+			type = fields[4]
+
+			while True:
+				try:
+					voucher_created = self.check_voucher_created(tx)
+				except Exception as e:
+					voucher_created = False
+				if voucher_created:
+					break
+
+			voucher_list = self.get_voucher_list(tx)
+			return render(request, page_template,
+						  {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
+						   'discount_code': discount_code})
+		else:
+			return render(request, page_template,
+						  {"error_message": "Your payment did not go through. Please try again"})
+
+
+@log_api_method
+class MomoReturn(BasePaymentViewVN):
+
+	def post(self, request):
+		logger.info(f'MomoReturn Post :: {dict(request.POST)}')
+		device = get_device(request)
+		logger.debug("device: ", device)
+
+		country = get_ip(request)
+		if country == 'VN':
+			page_template = 'pages/payment/new-vn.html'
+		elif country == 'JP':
+			page_template = 'pages/payment/new-jp.html'
+		else:
+			page_template = 'pages/payment/new-en.html'
+
+		partnerCode = request.POST.get('partnerCode')
+		accessKey = request.POST.get('accessKey')
+		requestId = request.POST.get('requestId')
+		amount = request.POST.get('amount')
+		orderId = request.POST.get('orderId')
+		orderInfo = request.POST.get('orderInfo')
+		orderType = request.POST.get('orderType')
+		transId = request.POST.get('transId')
+		message = request.POST.get('message')
+		localMessage = request.POST.get('localMessage')
+		responseTime = request.POST.get('responseTime')
+		errorCode = request.POST.get('errorCode')
+		payType = request.POST.get('payType')
+		extraData = request.POST.get('extraData')
+		signature = request.POST.get('signature')
+
+		serectkey = settings.MOMO_SECRET_KEY
+		rawSignature = "partnerCode=" + partnerCode + "&accessKey=" + accessKey + "&requestId=" + requestId \
+			+ "&amount=" + amount + "&orderId=" + orderId + "&orderInfo=" + orderInfo \
+			+ "&orderType=" + orderType + "&transId=" + transId + "&message=" + message \
+			+ "&localMessage=" + localMessage + "&responseTime=" + responseTime \
+			+ "&errorCode=" + errorCode + "&payType=" + payType + "&extraData=" + extraData
+
+		logger.info('MomoReturn rawSignature {}'.format(rawSignature))
+		h = hmac.new(serectkey.encode(), rawSignature.encode(), hashlib.sha256)
+		check_signature = h.hexdigest()
+
+		if signature != check_signature:
+			logger.debug(
+				f'MomoReturn Post :: signature {signature} != check_signature {check_signature}')
+			return render(request, page_template,
+						  {"error_message": "Your payment did not go through. Please try again"})
+
+		session = base64.b64decode(requestId).decode('utf-8')
+
+		if errorCode == '0':
+			vnd_amount = amount
+			amount = self.convert_vnd_to_usd(amount)
+			fields = session.split('__')
+			quantity = 1
+			membership = fields[0]
+			phone = fields[1]
+			name = extraData
+			customer_email = fields[2]
+			discount_code = fields[3]
+			price_reducing_code = fields[4]
+			_type = fields[5]
+
+			quantity = 1
+			discount_percent = self.get_discount_percent(str(membership), float(amount))
+			discount_code = '%sMO' % discount_code
+
+			voucher_json = self.get_voucher_json(
+				membership, quantity, discount_percent, discount_code, amount)
+			try:
+				voucher_created = self.check_voucher_created(orderId)
+			except Exception as e:
+				logger.exception(f"Voucher created failed with order Id: {orderId}")
+				voucher_created = False
+
+			if not voucher_created:
+				logger.info('Payment %s by Momo success' % type)
+				session_token = self.get_session_token()
+				voucher_list = self.get_voucher(session_token, voucher_json)
+				self.post_to_dynamodb(orderId, discount_percent, voucher_list, customer_email, str(discount_code),
+									  str(membership))
+				self.send_email(name, customer_email, voucher_list, discount_code, country)
+				now = datetime.datetime.now()
+				formatted_date = now.strftime("%Y-%m-%d")
+				month = now.strftime("%m")
+				self.post_to_rev_tracking(orderId, discount_percent, voucher_list, customer_email, str(discount_code),
+										  str(membership), amount, device, phone, 'MOMO',
+										  formatted_date=formatted_date, month=month,
+										  price_reducing_code=price_reducing_code)
+				self.post_to_gsheet(orderId, discount_percent, voucher_list, customer_email, str(discount_code),
+									str(membership), amount, device, phone, 'MOMO',
+									formatted_date=formatted_date, month=month,
+									price_reducing_code=price_reducing_code)
+				fpt.send_to_fpt(name, customer_email, voucher_list, phone, str(membership), 'MOMO')
+				if _type == 'DEAL':
+					zoho.update_payment_deal_on_zoho(orderId, voucher_list, 'MOMO')
+				else:
+					zoho.convert_lead_to_deal(orderId, 'MoMo', vnd_amount, name, voucher_list)
+
+				return render(request, page_template,
+							  {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
+							   'discount_code': discount_code})
+			else:
+				voucher_list = self.get_voucher_list(orderId)
+				return render(request, page_template,
+							  {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
+							   'discount_code': discount_code})
+		else:
+			logger.info(f'Payment by Momo unsuccess with errorCode {errorCode}')
+			return render(request, page_template,
+						  {"error_message": "Your payment did not go through. Please try again"})
+
+	def get(self, request):
+		partnerCode = request.GET.get('partnerCode', '')
+		accessKey = request.GET.get('accessKey', '')
+		requestId = request.GET.get('requestId', '')
+		amount = request.GET.get('amount', '')
+		orderId = request.GET.get('orderId', '')
+		orderInfo = request.GET.get('orderInfo', '')
+		orderType = request.GET.get('orderType', '')
+		transId = request.GET.get('transId', '')
+		message = request.GET.get('message', '')
+		localMessage = request.GET.get('localMessage', '')
+		responseTime = request.GET.get('responseTime', '')
+		errorCode = request.GET.get('errorCode', '')
+		payType = request.GET.get('payType', '')
+		extraData = request.GET.get('extraData', '')
+		signature = request.GET.get('signature', '')
+
+		serectkey = settings.MOMO_SECRET_KEY
+		rawSignature = "partnerCode=" + partnerCode + "&accessKey=" + accessKey + "&requestId=" + requestId \
+			+ "&amount=" + amount + "&orderId=" + orderId + "&orderInfo=" + orderInfo \
+			+ "&orderType=" + orderType + "&transId=" + transId + "&message=" + message \
+			+ "&localMessage=" + localMessage + "&responseTime=" + responseTime \
+			+ "&errorCode=" + errorCode + "&payType=" + payType + "&extraData=" + extraData
+		h = hmac.new(serectkey.encode(), rawSignature.encode(), hashlib.sha256)
+		check_signature = h.hexdigest()
+		if signature != check_signature:
+			return render(request, 'pages/paypal-vn.html',
+						  {"error_message": "Your payment did not go through. Please try again"})
+
+		session = base64.b64decode(requestId).decode('utf-8')
+
+		if errorCode == '0':
+			fields = session.split('__')
+			name = extraData
+			customer_email = fields[2]
+			discount_code = fields[3]
+			price_reducing_code = fields[4]
+			_type = fields[5]
+
+			while True:
+				try:
+					voucher_created = self.check_voucher_created(orderId)
+				except Exception as e:
+					voucher_created = False
+				if voucher_created:
+					break
+
+			voucher_list = self.get_voucher_list(orderId)
+			return render(request, page_template,
+						  {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
+						   'discount_code': discount_code})
+		else:
+			return render(request, 'pages/paypal-vn.html',
+						  {"error_message": "Your payment did not go through. Please try again"})

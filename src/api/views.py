@@ -15,7 +15,7 @@ import logging
 import requests
 logger = logging.getLogger('logdna')
 
-# Create your views here.
+
 class FPTGetCode(BasePaymentViewVN):
     def check_hash(
             self,
@@ -215,19 +215,22 @@ class IntegrationChatBotView(View):
 
     def post(self, request):
         try:
-            logger.info(
-                '/api/integration-chatbot :: HEADER {} - BODY {}'.format(request.headers, request.body))
-            token_hook = request.headers['Token-Hook']
-            data = json.loads(request.body.decode('utf-8'))
-            
-        
+            logger.info('/api/integration-chatbot :: HEADER {} - BODY {}'.format(request.headers, request.body))
+
+            token_hook = request.headers.get('Token-Hook')
             if token_hook != settings.WEBHOOK_CHATFUEL_TOKEN:
                 logger.warning('/api/integration-chatbotl :: Token hook is not exist')
                 return HttpResponse(json.dumps(
                     {'msg': "invalid hash"}), content_type='application/json', status=401)
+            try:
+                data = json.loads(request.body.decode('utf-8'))
+            except:
+                data = request.POST.dict()
 
-            logger.info(
-                '/api/integration-chatbot :: DATA {}'.format(data))
+            if not data:
+                logger.warning('/api/integration-chatbotl :: No data found')
+                return HttpResponse(json.dumps(
+                    {'msg': "invalid data"}), content_type='application/json', status=401)
             try:
                 ChatFuelModel.objects.create(
                     messenger_user_id=data['messenger_user_id'],
@@ -243,11 +246,13 @@ class IntegrationChatBotView(View):
                     sessions=data['sessions'],
                     last_visited_block_name=data['last_visited_block_name'],
                     last_visited_block_id=data['last_visited_block_id'],
-                    last_clicked_button_name = data['last_clicked_button_name']
+                    last_clicked_button_name=data['last_clicked_button_name']
                 )
+            except KeyError:
+                return HttpResponse(json.dumps(
+                    {'msg': "invalid"}), content_type='application/json', status=401)
             except Exception as e:
-                logger.exception(
-                    '/api/integration-chatbot :: Can not save to database {}'.format(e))
+                logger.exception('/api/integration-chatbot :: Can not save to database {}'.format(e))
                 return HttpResponse(json.dumps(
                     {
                         'msg': 'Can not save to database {}'.format(e),

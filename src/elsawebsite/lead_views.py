@@ -67,6 +67,31 @@ class NewPaymentGoogle(NewPayment):
 
 
 @log_cookie_all_view_function
+class NewPaymentNEWYEAREVE(NewPayment):
+    """
+        For boosting revenue
+    """
+    allow_paypal = False
+
+    def get_amount(self, membership, *args, **kwargs):
+        amount_order = '1965000'
+        order_description = 'Khóa học nói tiếng Anh ELSA Speak Không giới hạn'
+        if membership == 'one_year_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 năm'
+            amount_order = '597000'
+        if membership == 'six_months_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
+            amount_order = '489000'
+        if membership == 'three_months_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 3 tháng'
+            amount_order = '289000'
+        if membership == 'one_month_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 tháng'
+            amount_order = '99000'
+        return order_description, amount_order
+
+
+@log_cookie_all_view_function
 class NewPaymentCODBlackFriday(NewPayment):
     """
     Black Friday special prices
@@ -103,15 +128,20 @@ class DiscountAPI(BaseView):
         return True
 
     @staticmethod
-    def update_utm_source(data):
+    def update_crm_deal(data):
+        # update lead to database
+        zoho.update_crm_field_deal(data['crm_id'], 'Discount Code', data['voucher'])
+
+    @staticmethod
+    def update_crm_lead(data):
         # update lead to database
         try:
             lead = Leads.objects.get(CRMID=data['crm_id'])
-            lead.utm_source = data['voucher']
+            lead.discount_code = data['voucher']
             lead.save()
         except Exception as e:
             logger.exception('update lead utm_source database fail')
-        zoho.update_utm_source_lead(data['crm_id'], data['voucher'])
+        zoho.update_crm_field_lead(data['crm_id'], 'Discount Code', data['voucher'])
 
     def post(self, request):
 
@@ -160,7 +190,10 @@ class DiscountAPI(BaseView):
                 momo_url = {'momo_url': self.generate_momo_url(data['crm_id'], data['membership'], new_price, order_description,
                                                   data['discount_code'], data['email'], data['phone'], data['name'],
                                                   data['type'], price_reducing_code=data['voucher'])}
-                self.update_utm_source(data)
+                if data['type'] == 'LEAD':
+                    self.update_crm_lead(data)
+                else:
+                    self.update_crm_deal(data)
             else:
                 payoo_params = {}
                 momo_url = {}
@@ -316,14 +349,16 @@ class PayooForm(BaseView):
 
         order_description, amount_order = self.get_amount(membership)
 
-        order_for_payoo = self.generate_payoo_order(amount_order, order_description, membership, name, phone, email,
-                                                    record_id, discount_code)
-
-        payoo_key = settings.PAYOO_KEY.encode()
-
-        payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
-        return HttpResponse(json.dumps({'order_for_payoo': order_for_payoo, 'payoo_checksum': payoo_checksum}),
-                            content_type='application/json')
+        # order_for_payoo = self.generate_payoo_order(amount_order, order_description, membership, name, phone, email,
+        #                                             record_id, discount_code)
+        #
+        # payoo_key = settings.PAYOO_KEY.encode()
+        #
+        # payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
+        return HttpResponse(json.dumps(self.generate_payoo_params(amount_order,
+                                                                  order_description, membership, name, phone,
+                                                                  email, record_id, discount_code, data_type='LEAD')
+                                       ), content_type='application/json')
 
 
 @log_cookie_all_view_function
@@ -365,6 +400,8 @@ class PaymentDeal(BaseView):
     http_method_names = ['get']
     get_template = 'vn/pay_now_payment_GET.html'
     paypal_ID = '2PJCQ3AV6RLFA'
+    allow_paypal = True
+    allow_discount = True
 
     def get(self, request, deal_id):
         redirect_url = self.redirect_url(request)
@@ -423,8 +460,10 @@ class PaymentDeal(BaseView):
                               # 'order_for_payoo': order_for_payoo,
                               **self.generate_payoo_params(amount_order, order_description, membership, name, phone,
                                                            email, deal_id,
-                                                           discount_code),
-                              'is_mobile': self.is_mobile(request)
+                                                           discount_code, data_type='DEAL'),
+                              'is_mobile': self.is_mobile(request),
+                              'allow_discount': self.allow_discount,
+                              'allow_paypal': self.allow_paypal,
                           })
         else:
             logger.warning("Can't get deal by deal_id: %s" % deal_id)
@@ -435,6 +474,8 @@ class PaymentLead(BaseView):
     http_method_names = ['get']
     get_template = 'vn/pay_now_payment_GET.html'
     paypal_ID = '2PJCQ3AV6RLFA'
+    allow_paypal = True
+    allow_discount = True
 
     def get(self, request, lead_id):
         redirect_url = self.redirect_url(request)
@@ -487,7 +528,9 @@ class PaymentLead(BaseView):
                               **self.generate_payoo_params(amount_order, order_description, membership, name, phone,
                                                            email, lead_id,
                                                            discount_code),
-                              'is_mobile': self.is_mobile(request)
+                              'is_mobile': self.is_mobile(request),
+                              'allow_discount': self.allow_discount,
+                              'allow_paypal': self.allow_paypal,
                           })
 
         else:

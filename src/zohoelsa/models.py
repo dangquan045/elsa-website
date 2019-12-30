@@ -32,6 +32,7 @@ class Leads(models.Model):
 	utm_term = models.CharField(max_length=100, null=True)
 	utm_content = models.CharField(max_length=100, null=True)
 	facebook_adset = models.CharField(max_length=100, null=True)
+	discount_code = models.CharField(max_length=20, null=True)
 	created = models.DateTimeField(auto_now_add=True)
 
 	def __str__(self):

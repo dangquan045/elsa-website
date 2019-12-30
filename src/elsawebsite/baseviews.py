@@ -15,6 +15,7 @@ import logging
 import gspread
 import os
 import requests
+import time
 
 from boto3.dynamodb.conditions import Key
 from oauth2client.service_account import ServiceAccountCredentials
@@ -171,15 +172,6 @@ class BasePaymentView(BaseView):
         elif membership == 'one_month_credit':
             return 0
 
-    def check_voucher_created(self, tx):
-        table = self.get_dynamodb_table()
-        response = table.query(
-            KeyConditionExpression=Key('Transaction_ID').eq(tx)
-        )
-        if response['Count'] == 0:
-            return False
-        return True
-
     @staticmethod
     def get_dynamodb_table():
         dynamodb = boto3.resource(
@@ -265,6 +257,31 @@ class BasePaymentView(BaseView):
             voucher_list.append(response['Items'][0]['voucher'])
         return voucher_list
 
+    def check_voucher_created(self, tx):
+        table = self.get_dynamodb_table()
+        response = table.query(
+            KeyConditionExpression=Key('Transaction_ID').eq(tx)
+        )
+        if response['Count'] == 0:
+            return False
+        return True
+
+    def wait_for_voucher(self, tx):
+        count = 0
+        while True:
+            try:
+                voucher_created = self.check_voucher_created(tx)
+            except:
+                voucher_created = False
+            if voucher_created:
+                break
+            else:
+                count += 1
+                if count > 30:
+                    raise ValueError('Timeout')
+                time.sleep(1)
+
+
     def get_voucher_json(self, membership, quantity, discount_percent, discount_code, amt):
         voucher_json = {
             "name": "automated_voucher",
@@ -349,6 +366,7 @@ class BaseLeadView(BaseView):
     prefix_default = 'TELVI'
     get_api = 'momo_url'
     allow_discount = True
+    allow_paypal = True
 
     def generate_payoo_params(self, *args, **kwargs):
         if self.add_payoo_param:
@@ -413,7 +431,8 @@ class BaseLeadView(BaseView):
                           #                                    name,
                           #                                    'LEAD'),  # can use crm_id as record_id only one time
                           **self.extra_params(request),
-                          'allow_discount': self.allow_discount
+                          'allow_discount': self.allow_discount,
+                          'allow_paypal': self.allow_paypal,
                       })
 
     def extra_params(self, request):

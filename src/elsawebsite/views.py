@@ -1686,17 +1686,25 @@ class RegularPayment(View):
 
 
 class ElsaVN(BaseLandingView):
-    template = 'vn/new_index.html'
+    get_template = 'vn/new_index.html'
     lead_source = "LP1"
     payment_url = '/new-payment'
     prefix = 'TELVI'
     url = '/vn'
 
 
-class ElsaVNCOD(ElsaVN):
-    template = 'vn/new_index_cod.html'
-    lead_source = "Promo-BlackFri"
-    url = '/vn-blackfriday'
+# class ElsaVNCOD(ElsaVN):
+#     get_template = 'vn/new_index_cod.html'
+#     lead_source = "Promo-BlackFri"
+#     url = '/vn-blackfriday'
+#     payment_url = '/new-payment-no-online'
+
+
+class ElsaVNNewYear(ElsaVN):
+    get_template = 'vn/new_index_newyeareve.html'
+    lead_source = "newyeareve"
+    url = '/vn-newyeareve'
+    payment_url = '/new-payment-newyeareve'
 
 
 class ElsaEvent(View):

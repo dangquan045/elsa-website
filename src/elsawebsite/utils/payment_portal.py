@@ -6,13 +6,76 @@ import urllib.parse
 import datetime
 from django.utils import timezone
 import requests
-
+from payoo.models import PayooOrder
 from elsawebsite import settings
 
-__all__ = ['generate_momo_url', 'generate_payoo_order', 'generate_payoo_params']
+__all__ = ['generate_momo_url', 'generate_payoo_order', 'generate_payoo_params', 'PayooTweak', 'MomoTweak']
 
 
-def generate_momo_url(order_id, membership, amount, order_info, discount_code, email, phone, name,
+class Tweak:
+    @staticmethod
+    def combine_info(*args):
+        _ = '__'.join(args)
+        return base64.b64encode(_.encode('utf-8')).decode("utf-8")
+
+    @staticmethod
+    def break_info(combine):
+        _ = base64.b64decode(combine.encode('utf-8')).decode('utf-8')
+        return _.split('__')
+
+    @staticmethod
+    def create_order_no(crm_id):
+        return crm_id
+
+    @staticmethod
+    def get_user_info(order_no):
+        return order_no
+
+
+class MomoTweak(Tweak):
+    pass
+
+class PayooTweak(Tweak):
+    """
+    manage the pair of `create_order_no - get_user_info`
+    the past simple-version is  order_no = crm_id
+    new version bind session into order_no
+    """
+    @staticmethod
+    def create_order_no(crm_id, session=''):
+        try:
+            payoo_order = PayooOrder.get(crm_id)
+            if not payoo_order:
+                payoo_order = PayooOrder(order_no=crm_id,
+                                         session=session)
+                payoo_order.save()
+            else:
+                payoo_order.session = session
+                payoo_order.save()
+        except:
+            pass
+        return f'{crm_id}_END_ORDER_NO_{session}'
+
+    @staticmethod
+    def get_user_info(order_no):
+        _ = order_no.split('_END_ORDER_NO_')
+        crm_id = _[0]
+        if len(_) > 1:
+            session = _[1]
+        else:
+            session = PayooTweak.get_order_session(crm_id)
+        return crm_id, session
+
+    @staticmethod
+    def get_order_session(crm_id):
+        try:
+            payoo_order = PayooOrder.get(crm_id)
+            return payoo_order.session
+        except:
+            return ''
+
+
+def generate_momo_url(crm_id, membership, amount, order_info, discount_code, email, phone, name,
                       data_type='LEAD', price_reducing_code=''):
     partner_code = settings.MOMO_PARTNER_CODE
     access_key = settings.MOMO_ACCESS_KEY
@@ -20,9 +83,9 @@ def generate_momo_url(order_id, membership, amount, order_info, discount_code, e
 
     return_url = "https://elsaspeak.com/new-payment/thank-you/momo"
     notify_url = "https://elsaspeak.com/notify_momo"
+    order_id = MomoTweak.create_order_no(crm_id)
+    request_id = MomoTweak.combine_info(membership, phone, email, discount_code, price_reducing_code, data_type)
 
-    request_id = '%s__%s__%s__%s__%s__%s' % (membership, phone, email, discount_code, price_reducing_code, data_type)
-    request_id = base64.b64encode(request_id.encode('utf-8')).decode("utf-8")
     request_type = "captureMoMoWallet"
     extra_data = name
     raw_signature = "partnerCode=" + partner_code + "&accessKey=" + access_key + "&requestId=" + request_id + "&amount="\
@@ -49,8 +112,8 @@ def generate_momo_url(order_id, membership, amount, order_info, discount_code, e
     return json.loads(response.text)['payUrl']
 
 
-def generate_payoo_order(amount_order, order_description, membership, name, phone, email, order_no,
-                             lead_source, price_reducing_code='', domain='https://elsaspeak.com'):
+def generate_payoo_order(amount_order, order_description, membership, name, phone, email, crm_id,
+                             lead_source, price_reducing_code='', data_type='LEAD', domain='https://elsaspeak.com'):
 
         order_description = urllib.parse.quote(order_description)
         shop_back_url = urllib.parse.quote(f'http://elsaspeak.com/new-payment/thank-you/payoo')
@@ -59,9 +122,8 @@ def generate_payoo_order(amount_order, order_description, membership, name, phon
         next_day = today + datetime.timedelta(days=2)
         order_ship_date = today.strftime('%d/%m/%Y')
         validity_time = next_day.strftime('%Y%m%d%H%M%S')
-        session = '%s__%s__%s__%s__%s__LEAD' % (membership, phone, email, lead_source, price_reducing_code)
-
-        session = base64.b64encode(session.encode('utf-8'))
+        session = PayooTweak.combine_info(membership, phone, email, lead_source, price_reducing_code, data_type, name)
+        order_no = PayooTweak.create_order_no(crm_id, session)
 
         customer_info = '<customer>' \
                         '<name>' + name + '</name>' \
@@ -74,8 +136,7 @@ def generate_payoo_order(amount_order, order_description, membership, name, phon
                     '<shop>' \
                     '<username>' + settings.PAYOO_USERNAME + '</username>' \
                                                              '<shop_id>' + settings.PAYOO_SHOP_ID + '</shop_id>' \
-                                                                                                    '<session>' + session.decode(
-            "utf-8") + '</session>' \
+                                                                                                    '<session>' + session + '</session>' \
                        '<shop_title>' + settings.SHOP_TITLE + '</shop_title>' \
                                                               '<shop_domain>' + domain + '</shop_domain>' \
                                                               '<shop_back_url>' + shop_back_url + '</shop_back_url>' \
@@ -135,11 +196,11 @@ def generate_payoo_order(amount_order, order_description, membership, name, phon
 
 
 def generate_payoo_params(amount_order, order_description, membership, name, phone, email, user_id, discount_code,
-                          price_reducing_code='',
+                          price_reducing_code='', data_type='LEAD',
                           domain='https://elsaspeak.com'):
     order_for_payoo = generate_payoo_order(amount_order, order_description, membership,
                                            name, phone, email, user_id, discount_code,
-                                           price_reducing_code=price_reducing_code, domain=domain)
+                                           price_reducing_code=price_reducing_code, data_type=data_type, domain=domain)
 
     payoo_key = settings.PAYOO_KEY.encode()
     payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
