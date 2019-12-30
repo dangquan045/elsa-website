@@ -469,6 +469,7 @@ class FacebookEN(View):
         else:
             page_template = 'promo_campaigns/new_holiday_template.html'
         return render(request, page_template, {
+            'country': country,
             'deal_name': "Facebook",
             'discount_code': "FacebookSpecialEN",
             'pixel_id': '212966222830033',
@@ -2274,7 +2275,12 @@ class RedeemVoucherView(View):
                 else:
                     error = "Voucher {} has been redeemed. If you need support, please contact support@elsanow.io".format(
                             voucher)
-
+            elif 'do not exist' in error:
+                if country == 'VN':
+                    error = "Mã kích hoạt {} không tồn tại.".format(
+                        voucher
+                    )
+        
             return render(request, template_redeem, {'error': error, 'session_token': session_token})
 
         else:

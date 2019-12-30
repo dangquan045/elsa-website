@@ -230,27 +230,28 @@ class IntegrationChatBotView(View):
             if not data:
                 logger.warning('/api/integration-chatbotl :: No data found')
                 return HttpResponse(json.dumps(
-                    {'msg': "invalid data"}), content_type='application/json', status=401)
+                    {'msg': "invalid data"}), content_type='application/json', status=400)
             try:
                 ChatFuelModel.objects.create(
-                    messenger_user_id=data['messenger_user_id'],
-                    first_name=data['first_name'],
-                    last_name=data['last_name'],
+                    messenger_user_id=data['messenger user id'],
+                    first_name=data['first name'],
+                    last_name=data['last name'],
                     gender=data['gender'],
-                    profile_pic_url=data['profile_pic_url'],
+                    profile_pic_url=data['profile pic url'],
                     timezone=data['timezone'],
                     locale=data['locale'],
                     source=data['source'],
-                    last_seen=data['last_seen'],
-                    signed_up=data['signed_up'],
+                    last_seen=data['last seen'],
+                    signed_up=data['signed up'],
                     sessions=data['sessions'],
-                    last_visited_block_name=data['last_visited_block_name'],
-                    last_visited_block_id=data['last_visited_block_id'],
-                    last_clicked_button_name=data['last_clicked_button_name']
+                    last_visited_block_name=data['last visited block name'],
+                    last_visited_block_id=data['last visited block id'],
+                    last_clicked_button_name=data['last clicked button name']
                 )
-            except KeyError:
+            except KeyError as e:
+                logger.error(f'Wrong key!!!!!!!! {e}')
                 return HttpResponse(json.dumps(
-                    {'msg': "invalid"}), content_type='application/json', status=401)
+                    {'msg': "invalid"}), content_type='application/json', status=400)
             except Exception as e:
                 logger.exception('/api/integration-chatbot :: Can not save to database {}'.format(e))
                 return HttpResponse(json.dumps(
