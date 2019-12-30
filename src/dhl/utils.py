@@ -48,7 +48,7 @@ def get_tracking_status_helper(res):
             status = item["events"][0]["status"]
             shipment_status[_id] = status
     except Exception as e:
-        logging.warning(e)
+        logging.error(f'{e}')
     return shipment_status
 
 
