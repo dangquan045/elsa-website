@@ -2274,7 +2274,12 @@ class RedeemVoucherView(View):
                 else:
                     error = "Voucher {} has been redeemed. If you need support, please contact support@elsanow.io".format(
                             voucher)
-
+            elif 'do not exist' in error:
+                if country == 'VN':
+                    error = "Mã kích hoạt {} không tồn tại.".format(
+                        voucher
+                    )
+        
             return render(request, template_redeem, {'error': error, 'session_token': session_token})
 
         else:
