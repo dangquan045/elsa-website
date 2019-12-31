@@ -19,7 +19,9 @@
                 {% include "vn/payment/section/desktop/paypal.html" %}
             {% endif %}
             {% include "vn/payment/section/desktop/bank_transfer.html" %}
-            {% include "vn/payment/section/desktop/cod.html" %}
+            {% if not not_allow_cod %} 
+                {% include "vn/payment/section/desktop/cod.html" %}
+            {% endif %}
             <div class="row">
                 <div class="col-md-6 col-sm-6">
                     <button onclick="payment.Order()"
