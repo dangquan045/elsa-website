@@ -213,7 +213,7 @@ class BasePaymentView(BaseView):
         except:
             raise Exception('[500] Internal Server Error. Please contact support@elsanow.io')
 
-    def send_email(self, name, to_email, voucher_list, discount_code, country):
+    def send_email(self, name, to_email, voucher_list, discount_code, country, **kwargs):
         try:
             if country == 'VN':
                 plaintext = get_template(f'{self.email_template_folder}/voucher-vn.txt')
@@ -224,9 +224,11 @@ class BasePaymentView(BaseView):
             else:
                 plaintext = get_template(f'{self.email_template_folder}/voucher-en.txt')
                 htmly = get_template(f'{self.email_template_folder}/voucher-en.html')
-            d = {'name': name, 'voucher_list': voucher_list, 'discount_code': discount_code, 'customer_email': to_email}
+            d = {'name': name, 'voucher_list': voucher_list, 'discount_code': discount_code, 'customer_email': to_email, **kwargs}
+            print(d)
             subject, from_email = 'Welcome to ELSA Pro', settings.EMAIL_HOST_USER
-            to_list = ['vien@elsanow.io', to_email]
+            # to_list = ['vien@elsanow.io', to_email]
+            to_list = [to_email]
             text_content = plaintext.render(d)
             html_content = htmly.render(d)
             msg = EmailMultiAlternatives(subject, text_content, from_email, to_list)
@@ -355,15 +357,34 @@ class BasePaymentView(BaseView):
         else:
             gsheet.post_to_gsheet_payoo(*args, **kwargs)
 
+    def bonus(self, price_reducing_code, membership=''):
+        bonus_vouchers = {
+            '1': {
+                'ma_qua_tang': 'ELSAPHIM',
+                'link_ap_dung': 'https://go.sendo.vn/ELSAPHIM',
+            },
+            '2': {
+                'ma_qua_tang': 'PHIMSENDO',
+                'link_ap_dung': 'https://go.sendo.vn/PHIMSENDO',
+            },
+        }
+        extra_kwargs = {}
+        if price_reducing_code == 'SENDO1':
+            if membership in ['six_months_credit', 'three_months_credit']:
+                extra_kwargs = bonus_vouchers['1']
+            elif membership in ['one_month_credit']:
+                extra_kwargs = bonus_vouchers['2']
+        return extra_kwargs
+
 
 class BasePaymentViewVN(BasePaymentView):
     email_template_folder = 'emails/payment-new'
     to_email = 'cs@elsanow.io'
-    method = 'paypoo'
+    method = 'payoo'
 
 
 @log_cookie_all_view_function
-class BaseLeadView(BaseView):
+class BaseLead(BaseView):
     post_template = 'vn/pay_now_payment_POST.html'
     paypal_ID = '2PJCQ3AV6RLFA'
     add_payoo_param = True
@@ -373,6 +394,7 @@ class BaseLeadView(BaseView):
     get_api = 'momo_url'
     allow_discount = True
     allow_paypal = True
+    not_allow_cod = False
 
     def generate_payoo_params(self, *args, **kwargs):
         if self.add_payoo_param:
@@ -439,17 +461,11 @@ class BaseLeadView(BaseView):
                           **self.extra_params(request),
                           'allow_discount': self.allow_discount,
                           'allow_paypal': self.allow_paypal,
+                          'not_allow_cod': self.not_allow_cod,
                       })
 
     def extra_params(self, request):
         return {}
-
-    def get(self, request):
-        if self.get_api == 'momo_url' and request.GET.get('record_id'):
-            pay_url = self.get_momo_pay_url(request)
-            return HttpResponse(json.dumps({'pay_url': pay_url}), content_type='application/json')
-        else:
-            return HttpResponseRedirect('/')
 
     def get_momo_pay_url(self, request):
         membership = request.GET.get('membership', '')
@@ -467,6 +483,16 @@ class BaseLeadView(BaseView):
         except Exception as e:
             logger.error('Exception call momo url {}'.format(e))
             return 'https://elsaspeak.com'
+
+
+@log_cookie_all_view_function
+class BaseLeadView(BaseLead):
+    def get(self, request):
+        if self.get_api == 'momo_url' and request.GET.get('record_id'):
+            pay_url = self.get_momo_pay_url(request)
+            return HttpResponse(json.dumps({'pay_url': pay_url}), content_type='application/json')
+        else:
+            return HttpResponseRedirect('/')
 
     def post(self, request):
         return self.handle_registration_form(request)

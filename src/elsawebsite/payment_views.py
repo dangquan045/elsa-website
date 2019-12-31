@@ -437,7 +437,7 @@ class PayooNotify(BasePaymentViewVN):
 					self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code),
 										  str(membership))
 					self.send_email(customer_name, customer_email, voucher_list,
-									discount_code, customer_country)
+									discount_code, customer_country, **self.bonus(price_reducing_code, membership=membership))
 					now = datetime.datetime.now()
 					formatted_date = now.strftime("%Y-%m-%d")
 					month = now.strftime("%m")
@@ -600,7 +600,8 @@ class MomoReturn(BasePaymentViewVN):
 				voucher_list = self.get_voucher(session_token, voucher_json)
 				self.post_to_dynamodb(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
 									  str(membership))
-				self.send_email(name, customer_email, voucher_list, discount_code, country)
+
+				self.send_email(name, customer_email, voucher_list, discount_code, country, **self.bonus(price_reducing_code, membership=membership))
 				now = datetime.datetime.now()
 				formatted_date = now.strftime("%Y-%m-%d")
 				month = now.strftime("%m")
