@@ -20,3 +20,7 @@ class BadTiming(ValueError):
 
 class NotAllowMethod(ValueError):
     pass
+
+
+class OutOfNumber(ValueError):
+    pass
