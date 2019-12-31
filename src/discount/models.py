@@ -39,6 +39,10 @@ class DiscountCode(models.Model):
     allow_methods = models.CharField(max_length=100, default=None, null=True, blank=True)
     not_allow_methods = models.CharField(max_length=100, default=None, null=True, blank=True)
 
+    # Available number of code
+    applied = models.IntegerField(default=0, null=True, blank=True)
+    quantity = models.IntegerField(default=None, null=True, blank=True)
+
     effective = models.DateTimeField(default=timezone.now)
     expire = models.DateTimeField(default=timezone.now)
 
@@ -47,6 +51,16 @@ class DiscountCode(models.Model):
 
     def __repr__(self):
         return self.code
+
+    def applying(self):
+        self.applied += 1
+        self.save()
+
+    def is_available(self):
+        if self.quantity is not None:
+            if self.applied >= self.quantity:
+                return False
+        return True
 
     def can_apply(self, method):
         if self.allow_methods is not None and method not in self.allow_methods:
@@ -63,6 +77,8 @@ class DiscountCode(models.Model):
             raise BadCurrency(f'The discount code {self.code} not work for the currency {currency}')
         if timezone.now() < self.effective or timezone.now() > self.expire:
             raise BadTiming(f'The discount code {self.code} not work for now')
+        if not self.is_available():
+            raise OutOfNumber(f'The discount code {self.code} is out of number')
         return True
 
     @staticmethod
@@ -102,6 +118,15 @@ class DiscountCode(models.Model):
     def get(cls, code):
         try:
             return cls.objects.get(code=code)
+        except cls.DoesNotExist:
+            return None
+
+    @classmethod
+    def count_apply(cls, code):
+        try:
+            obj = cls.objects.get(code=code)
+            obj.applying()
+            return obj
         except cls.DoesNotExist:
             return None
 

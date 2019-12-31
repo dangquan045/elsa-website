@@ -27,6 +27,7 @@ from django.template.loader import get_template
 from django.views import View
 from .utils import gsheet, zoho, payment_portal
 from zohoelsa.models import Leads
+from discount.models import DiscountCode
 reader = GeoIP2(settings.GEOIP_PATH)
 
 logger = logging.getLogger('logdna')
@@ -36,6 +37,11 @@ log_cookie_all_view_function = pf.create_log_cookie_decorator_for_class(logger=l
 
 
 class BaseView(View):
+    @staticmethod
+    def code_applied(price_reducing_code):
+        if price_reducing_code:
+            DiscountCode.count_apply(price_reducing_code)
+
     @staticmethod
     def redirect_url(request):
         redirect_url = request.META.get('HTTP_REFERER', '/')
