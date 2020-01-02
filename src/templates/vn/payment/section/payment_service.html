@@ -73,6 +73,10 @@
                         }
                         $('form#frmPayByPayoo input[name=OrdersForPayoo]').val(data.order_for_payoo);
                         $('form#frmPayByPayoo input[name=CheckSum]').val(data.payoo_checksum);
+                        let message = data['is_valid'];
+                        message = message.replace('Applied', 'Áp dụng thành công!')
+                        $('#apply-discount-message').text(message);
+                        $('#apply-discount-message').show();
                     } else {
                         let message = data['message'];
                         message = message.replace('Non-existed code', 'Mã giảm giá không tồn tại')
