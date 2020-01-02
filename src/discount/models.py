@@ -43,6 +43,9 @@ class DiscountCode(models.Model):
     applied = models.IntegerField(default=0, null=True, blank=True)
     quantity = models.IntegerField(default=None, null=True, blank=True)
 
+    # Successful applying message
+    message = models.CharField(max_length=300, default='Applied', null=True, blank=True)
+
     effective = models.DateTimeField(default=timezone.now)
     expire = models.DateTimeField(default=timezone.now)
 
@@ -72,14 +75,13 @@ class DiscountCode(models.Model):
     def is_valid(self, prefix, currency):
         if self.prefix != 'all' and prefix not in self.prefix:
             raise BadPrefix(f'The discount code {self.code} not work for the prefix {prefix}')
-        print(currency, self.currency)
         if self.currency != 'all' and currency not in self.currency:
             raise BadCurrency(f'The discount code {self.code} not work for the currency {currency}')
         if timezone.now() < self.effective or timezone.now() > self.expire:
             raise BadTiming(f'The discount code {self.code} not work for now')
         if not self.is_available():
             raise OutOfNumber(f'The discount code {self.code} is out of number')
-        return True
+        return self.message
 
     @staticmethod
     def reduce_money(price, reduce_amount):
