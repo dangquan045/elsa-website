@@ -256,15 +256,6 @@ class NewPaymentDiscount(NewPayment):
 
 
 @log_cookie_all_view_function
-class PaymentInstapage(BaseLeadView):
-    post_template = 'vn/pay_now_instapage_payment_POST.html'
-    paypal_ID = '2PJCQ3AV6RLFA'
-
-    def extra_params(self, request):
-        return {'tracking_instapage': request.GET.get('id', 15002536)}
-
-
-@log_cookie_all_view_function
 class PaymentCOD(BaseView):
     http_method_names = ['get']
     get_api = 'save_cod_info'
@@ -358,34 +349,6 @@ class PayooForm(BaseView):
                                                                   order_description, membership, name, phone,
                                                                   email, record_id, discount_code, data_type='LEAD')
                                        ), content_type='application/json')
-
-
-@log_cookie_all_view_function
-class NewPaymentEvent(BaseLeadView):
-    """
-    Special prices
-    """
-    post_template = 'vn/pay_now_event_payment_POST.html'
-    paypal_ID = '2PJCQ3AV6RLFA'
-    add_payoo_param = True
-
-    @staticmethod
-    def get_amount(membership, *args, **kwargs):
-        amount_order = '1795000'
-        order_description = 'Khóa học nói tiếng Anh ELSA Speak Không giới hạn'
-        if membership == 'one_year_credit':
-            order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 năm'
-            amount_order = '659000'
-        if membership == 'six_months_credit':
-            order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
-            amount_order = '489000'
-        if membership == 'three_months_credit':
-            order_description = 'Khóa học nói tiếng Anh ELSA Speak 3 tháng'
-            amount_order = '289000'
-        if membership == 'one_month_credit':
-            order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 tháng'
-            amount_order = '99000'
-        return order_description, amount_order
 
 
 @log_cookie_all_view_function

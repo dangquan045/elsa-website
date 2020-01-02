@@ -67,19 +67,31 @@ urlpatterns = [
     url(r"^thankyou$", views.RegularPayment.as_view(), name="thankyou"),
     url(r"^unsubscribe$", views.unsubscribe, name="unsubscribe"),
 
+    # LANDING PAGE
+    url(r"^lp5-bame", landing_views.FamilyPromotion.as_view(), name="lp5-bame"),
+    url(r"^hoctienganhvoiai$", landing_views.LearnWithAI.as_view(), name="hoctienganhvoiai"),
+    url(r"^noitienganhvoiai$", landing_views.SpeakWithAI.as_view(), name="noitienganhvoiai"),
+    url(r"^vn$", landing_views.ElsaVN.as_view(), name="vn"),
+    url(r"^vn-special$", landing_views.ElsaVNSPECIAL.as_view(), name="vn-special"),
+    url(r"^vn-at$", landing_views.ElsaVNAT.as_view(), name="vn-at"),
+    url(r"^chuantienganh$", landing_views.LearningEnglish.as_view(), name="chuantienganh"),
+    # ---------------------
+    url(r"^op$", landing_views.Adgo.as_view(), name="op"),
+    url(r"^op1$", landing_views.OnlinePayment.as_view(), name="onlinepayment1"),
+    url(r"^payment-noncod$", lead_views.PaymentNonCOD.as_view(), name="new-payment-noncod"),
 
-    # Pair campaign - payment custom price
+    # Pair campaign (LP) - payment custom price
     # ---------------------
     # url(r"^vn-blackfriday$", views.ElsaVNCOD.as_view(), name="vn-cod"),
     # url(r"^new-payment-no-online$", lead_views.NewPaymentCODBlackFriday.as_view(), name="new-payment-no-online"),
-    url(r"^vn-newyeareve$", views.ElsaVNNewYear.as_view(), name="vn-newyeareve$"),
-    url(r"^new-payment-newyeareve$$", lead_views.NewPaymentNEWYEAREVE.as_view(), name="new-payment-newyeareve$"),
+    # url(r"^vn-newyeareve$", views.ElsaVNNewYear.as_view(), name="vn-newyeareve$"),
+    # url(r"^new-payment-newyeareve$$", lead_views.NewPaymentNEWYEAREVE.as_view(), name="new-payment-newyeareve$"),
     # ---------------------
-    url(r"^vn-google$", views.ElsaVNSPECIALGOOGLE.as_view(), name="vn-google$"),
+    url(r"^vn-google$", landing_views.ElsaVNSPECIALGOOGLE.as_view(), name="vn-google$"),
     url(r"^new-payment-google$", lead_views.NewPaymentGoogle.as_view(), name="new-payment-google"),
     # ---------------------
-    url(r"^vn-test$", views.ElsaVNTest.as_view(), name="vn"),  # to be removed?
-    url(r"^payment-test$", lead_views.NewPayment.as_view(), name="payment-test"),
+    # url(r"^vn-test$", views.ElsaVNTest.as_view(), name="vn"),  # to be removed?
+    # url(r"^payment-test$", lead_views.NewPayment.as_view(), name="payment-test"),
     # ---------------------
     url(r"^inf$", landing_views.LandingPageDiscount.as_view(), name="inf"),
     url(r"^new-payment-discount$", lead_views.NewPaymentDiscount.as_view(), name="new-payment-discount$"),
@@ -98,11 +110,8 @@ urlpatterns = [
     url(r"^payment$", lead_views.PaymentCOD.as_view(), name="payment"),  # (only) api (GET) save COD info (leadsForm)
 
     url(r"^new-payment$", lead_views.NewPayment.as_view(), name="new-payment"),
-    url(r"^payment-noncod$", lead_views.PaymentNonCOD.as_view(), name="new-payment-noncod"),
-    url(r"^new-payment-event$", lead_views.NewPaymentEvent.as_view(), name="new-payment-event"),
-    url(r"^new-payment-sendo$", lead_views.NewPaymentSendo.as_view(), name="new-payment-sendo"),
+    url(r"^new-payment-sendo$", lead_views.NewPaymentSendo.as_view(), name="new-payment-sendo"),  # just no paypal and cod
 
-    url(r"^payment-instapage", lead_views.PaymentInstapage.as_view(), name="payment-instapage"),
     url(r"^payment-lead/(.*)$", lead_views.PaymentLead.as_view(), name="payment-lead"),
     url(r"^payment-deal/(.*)$", lead_views.PaymentDeal.as_view(), name="payment-deal"),
 
@@ -134,7 +143,6 @@ urlpatterns = [
     url(r"^aesla$", views.Aesla.as_view(), name="aesla"),
     url(r"^maxip$", views.MaxIP.as_view(), name="maxip"),
     url(r"^nhatnghetinh$", views.NhatNgheTinh.as_view(), name="nhatnghetinh"),
-    url(r"^thaygiaothuan$", views.ThayGiaoThuan.as_view(), name="thaygiaothuan"),
     url(r"^cleversun$", views.CleverSun.as_view(), name="cleversun"),
     url(r"^apc$", views.APC.as_view(), name="apc"),
     url(r"^asemlink$", views.ASEM.as_view(), name="asemlink"),
@@ -241,10 +249,9 @@ urlpatterns = [
     url(r"^press$", views.PressVN.as_view(), name="press"),
     url(r"^welcomespecial$", views.WelcomeSpecialEN.as_view(), name="welcomespecial"),
     url(r"^welcomespecial-en$", views.WelcomeSpecialEN.as_view(), name="welcomespecial-en"),
-    url(r"^lp5-bame", views.FamilyPromotion.as_view(), name="lp5-bame"),
 
     # VN holiday promos
-    url(r"^chuantienganh$", views.LearningEnglish.as_view(), name="chuantienganh"),
+    url(r"^fbinbox", views.FBInboxEN.as_view(), name="fbinbox"),
     url(r"^appspecial-vn$", views.AppSpecialVN.as_view(), name="appspecial-vn"),
     url(r"^ceospecial-vn$", views.CEOSpecialVN.as_view(), name="ceospecial-vn"),
     url(r"^day7special-vn$", views.Day7SpecialVN.as_view(), name="day7special-vn"),
@@ -255,21 +262,7 @@ urlpatterns = [
     # url(r"^singles-vn$", views.SinglesVN.as_view(), name="singles-vn"),
     # url(r"^vietnamstartup$", views.VnStartUp.as_view(), name="vietnamstartup"),
     url(r"^vipdeal-vn$", RedirectView.as_view(pattern_name='ceospecial-vn', permanent=True)),
-    url(r"^hoctienganhvoiai$", views.LearnWithAI.as_view(), name="hoctienganhvoiai"),
-    url(r"^noitienganhvoiai$", views.SpeakWithAI.as_view(), name="noitienganhvoiai"),
-    url(r"^op$", views.Adgo.as_view(), name="op"),
-    url(r"^op1$", views.OnlinePayment.as_view(), name="onlinepayment1"),
-    url(r"^vn$", views.ElsaVN.as_view(), name="vn"),
-    url(r"^event$", views.ElsaEvent.as_view(), name="vn"),
-    url(r"^vn-special$", views.ElsaVNSPECIAL.as_view(), name="vn-special"),
-    url(r"^vn-special-pmax$", views.ElsaVNSPECIALPMAX.as_view(), name="vn-special-pmax"),
-    url(r"^vn-special-chin$", views.ElsaVNSPECIALCHIN.as_view(), name="vn-special-chin"),
-    url(r"^fbinbox", views.FBInboxEN.as_view(), name="fbinbox"),
-    url(r"^vn-pmax$", views.ElsaVNPMax.as_view(), name="vn-pmax"),
-    url(r"^vn-at$", views.ElsaVNAT.as_view(), name="vn-at"),
-    url(r"^vn-chin$", views.ElsaVNChinMedia.as_view(), name="vn-chin"),
-    url(r"^vn-1-year$", views.ElsaVNOneYear.as_view(), name="vn-one-year"),
-    url(r"^vn-lifetime$", views.ElsaVNLifetime.as_view(), name="vn-lifetime$"),
+
 
     # Old links (redirected)
     url(r"^appspecial-en$", views.AppSpecialEN.as_view(), name="appspecial-vn"),
