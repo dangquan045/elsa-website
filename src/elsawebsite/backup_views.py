@@ -4373,7 +4373,7 @@ class MomoReturn(BasePaymentViewVN):
 # url(r"^payment-a", lead_views.PaymentNew.as_view(), name="payment-a"),
 # url(r"^payment-b", lead_views.PaymentNew.as_view(), name="payment-b"),
 # url(r"^payment-c", lead_views.PaymentNew.as_view(), name="payment-c"),
-
+url(r"^payment-instapage", lead_views.PaymentInstapage.as_view(), name="payment-instapage"),
 
 @log_cookie_all_view_function
 class Payment(BaseLeadView):
@@ -4384,3 +4384,453 @@ class Payment(BaseLeadView):
 
     def get_discount_code(self, request, prefix_default=''):
         return request.POST.get('lead_source', prefix_default)
+
+
+class ElsaVNChinMedia(View):
+    def get(self, request):
+        try:
+            facebook_adset = request.GET.get('utm_medium')
+        except Exception as e:
+            logger.debug("try getting utm_medium failed: ", e)
+            facebook_adset = " "
+
+        source = request.GET.get('utm_source')
+        campaign = request.GET.get('utm_campaign')
+        term = request.GET.get('utm_term')
+        content = request.GET.get('utm_content')
+        return render(request, 'vn/vn_chin_media.html', {"facebook_adset": facebook_adset,
+                                                         "source": source,
+                                                         "campaign": campaign,
+                                                         "term": term,
+                                                         "content": content,
+                                                         "lead_source": "CHIN_MEDIA"
+                                                         })
+
+class ElsaVNPMax(View):
+    def get(self, request):
+        try:
+            facebook_adset = request.GET.get('utm_medium')
+        except Exception as e:
+            logger.debug("try getting utm_medium failed: ", e)
+            facebook_adset = " "
+        source = request.GET.get('utm_source')
+        campaign = request.GET.get('utm_campaign')
+        term = request.GET.get('utm_term')
+        content = request.GET.get('utm_content')
+
+        return render(request, 'vn/vn_pmax.html', {"facebook_adset": facebook_adset,
+                                                   "source": source,
+                                                   "campaign": campaign,
+                                                   "lead_source": "PMAX",
+                                                   "term": term,
+                                                   "content": content
+                                                   })
+
+
+
+class ElsaVNOneYear(View):
+    def get(self, request):
+        try:
+            facebook_adset = request.GET.get('utm_medium', '')
+            # logger.debug("facebook_adset/", type(facebook_adset), facebook_adset)
+        except Exception as e:
+            logger.debug("try getting utm_medium failed: ", e)
+            facebook_adset = " "
+
+        source = request.GET.get('utm_source', '')
+        campaign = request.GET.get('utm_campaign', '')
+        term = request.GET.get('utm_term')
+        content = request.GET.get('utm_content')
+        logger.info("User visit landing page vn-1-year from adset: {} - source: {} - campaign: {} - term: {} - content: {}".format(
+            facebook_adset, source, campaign, term, content))
+
+        return render(request, 'vn/new_index_split_price.html', {"facebook_adset": facebook_adset,
+                                                                 "source": source,
+                                                                 "campaign": campaign,
+                                                                 "term": term,
+                                                                 "content": content,
+                                                                 "lead_source": "LP4-1-year",
+                                                                 "is_one_year": True,
+                                                                 "discount_code": "TELVI"
+                                                                 })
+
+
+
+
+class ElsaVNLifetime(View):
+    def get(self, request):
+        try:
+            facebook_adset = request.GET.get('utm_medium')
+            # logger.debug("facebook_adset/", type(facebook_adset), facebook_adset)
+        except Exception as e:
+            logger.debug("try getting utm_medium failed: ", e)
+            facebook_adset = " "
+
+        source = request.GET.get('utm_source')
+        campaign = request.GET.get('utm_campaign')
+        term = request.GET.get('utm_term')
+        content = request.GET.get('utm_content')
+        return render(request, 'vn/new_index_split_price.html', {"facebook_adset": facebook_adset,
+                                                                 "source": source,
+                                                                 "campaign": campaign,
+                                                                 "term": term,
+                                                                 "content": content,
+                                                                 "lead_source": "LP3-lifetime",
+                                                                 "is_one_year": False,
+                                                                 })
+
+
+
+
+class ElsaVNTest(View):
+    def get(self, request):
+        try:
+            facebook_adset = request.GET.get('utm_medium')
+            # logger.debug("facebook_adset/", type(facebook_adset), facebook_adset)
+        except Exception as e:
+            logger.debug("try getting utm_medium failed: ", e)
+            facebook_adset = " "
+
+        source = request.GET.get('utm_source')
+        campaign = request.GET.get('utm_campaign')
+        term = request.GET.get('utm_term')
+        content = request.GET.get('utm_content')
+        return render(request, 'vn/new_index_test.html', {"facebook_adset": facebook_adset,
+                                                          "source": source,
+                                                          "campaign": campaign,
+                                                          "term": term,
+                                                          "content": content,
+                                                          "lead_source": "LP1"
+                                                          })
+        # return render(request, 'vn/index.html', {
+        # 'paypal_ID': '2PJCQ3AV6RLFA',
+        # # 'membership': 'lifetime_membership'
+        # })
+
+
+class ElsaVNSPECIALPMAX(View):
+    def get(self, request):
+        try:
+            facebook_adset = request.GET.get('utm_medium')
+            # logger.debug("facebook_adset/", type(facebook_adset), facebook_adset)
+        except Exception as e:
+            logger.debug("try getting utm_medium failed: ", e)
+            facebook_adset = " "
+
+        source = request.GET.get('utm_source')
+        campaign = request.GET.get('utm_campaign')
+        term = request.GET.get('utm_term')
+        content = request.GET.get('utm_content')
+        return render(request, 'vn/vn_pmax_special.html', {"facebook_adset": facebook_adset,
+                                                           "source": source,
+                                                           "campaign": campaign,
+                                                           "content": content,
+                                                           "term": term,
+                                                           "lead_source": "PMAX"
+                                                           })
+
+class ElsaEvent(View):
+    def get(self, request):
+        try:
+            facebook_adset = request.GET.get('utm_medium')
+            # logger.debug("facebook_adset/", type(facebook_adset), facebook_adset)
+        except Exception as e:
+            logger.debug("try getting utm_medium failed: ", e)
+            facebook_adset = " "
+
+        source = request.GET.get('utm_source')
+        campaign = request.GET.get('utm_campaign')
+        term = request.GET.get('utm_term')
+        content = request.GET.get('utm_content')
+        return render(request, 'vn/new_index_event.html', {"facebook_adset": facebook_adset,
+                                                           "source": source,
+                                                           "campaign": campaign,
+                                                           "term": term,
+                                                           "content": content,
+                                                           "lead_source": "EVEIVY",
+                                                           "discount_code": "EVEIVY"
+                                                           })
+
+
+# url(r"^vn-pmax$", views.ElsaVNPMax.as_view(), name="vn-pmax"),
+# url(r"^vn-chin$", views.ElsaVNChinMedia.as_view(), name="vn-chin"),
+# url(r"^vn-1-year$", views.ElsaVNOneYear.as_view(), name="vn-one-year"),
+# url(r"^vn-lifetime$", views.ElsaVNLifetime.as_view(), name="vn-lifetime$"),
+# url(r"^vn-special-pmax$", views.ElsaVNSPECIALPMAX.as_view(), name="vn-special-pmax"),
+# url(r"^vn-special-chin$", views.ElsaVNSPECIALCHIN.as_view(), name="vn-special-chin"),
+# url(r"^event$", views.ElsaEvent.as_view(), name="vn"),
+url(r"^new-payment-event$", lead_views.NewPaymentEvent.as_view(), name="new-payment-event"),
+# url(r"^thaygiaothuan$", views.ThayGiaoThuan.as_view(), name="thaygiaothuan"),
+
+class ThayGiaoThuan(View):
+    def get(self, request):
+        try:
+            facebook_adset = request.GET.get('utm_medium', '')
+        # logger.debug("facebook_adset/", type(facebook_adset), facebook_adset)
+        except Exception as e:
+            logger.debug("try getting utm_medium failed: ", e)
+            facebook_adset = " "
+
+        source = request.GET.get('utm_source', '')
+        campaign = request.GET.get('utm_campaign', '')
+        logger.info(
+            "User visit affiliate page thaygiaothuan from adset: {} - source: {} - campaign: {}".format(facebook_adset, source,
+                                                                                                        campaign))
+        return render(request, 'vn/new_index.html', {"facebook_adset": facebook_adset,
+                                                     "source": source,
+                                                     "campaign": campaign,
+                                                     "lead_source": "thaygiaothuan",
+                                                     "discount_code": "TELVI"
+                                                     })
+
+class ElsaVNSPECIALCHIN(View):
+    def get(self, request):
+        try:
+            facebook_adset = request.GET.get('utm_medium')
+            # logger.debug("facebook_adset/", type(facebook_adset), facebook_adset)
+        except Exception as e:
+            logger.debug("try getting utm_medium failed: ", e)
+            facebook_adset = " "
+
+        source = request.GET.get('utm_source')
+        campaign = request.GET.get('utm_campaign')
+        term = request.GET.get('utm_term')
+        content = request.GET.get('utm_content')
+        return render(request, 'vn/vn_chin_special.html', {"facebook_adset": facebook_adset,
+                                                           "source": source,
+                                                           "campaign": campaign,
+                                                           "content": content,
+                                                           "term": term,
+                                                           "lead_source": "CHIN_MEDIA"
+                                                           })
+
+class FamilyPromotion(View):
+    def get(self, request):
+        try:
+            facebook_adset = request.GET.get('utm_medium', '')
+            # logger.debug("facebook_adset/", type(facebook_adset), facebook_adset)
+        except Exception as e:
+            logger.debug("try getting utm_medium failed: ", e)
+            facebook_adset = " "
+
+        source = request.GET.get('utm_source', '')
+        campaign = request.GET.get('utm_campaign', '')
+        term = request.GET.get('utm_term')
+        content = request.GET.get('utm_content')
+        logger.info("User visit landing page LP5-Bame from adset: {} - source: {} - campaign: {} - term: {} - content: {}".format(
+            facebook_adset, source, campaign, term, content))
+        return render(request, 'vn/family_promotion.html', {"facebook_adset": facebook_adset,
+                                                            "source": source,
+                                                            "campaign": campaign,
+                                                            "term": term,
+                                                            "content": content,
+                                                            "lead_source": "lp5-bame"
+                                                            })
+
+class ElsaVN(BaseLandingView):
+    get_template = 'vn/new_index.html'
+    lead_source = "LP1"
+    payment_url = '/new-payment'
+    prefix = 'TELVI'
+    url = '/vn'
+
+
+# class ElsaVNCOD(ElsaVN):
+#     get_template = 'vn/new_index_cod.html'
+#     lead_source = "Promo-BlackFri"
+#     url = '/vn-blackfriday'
+#     payment_url = '/new-payment-no-online'
+
+
+class ElsaVNNewYear(ElsaVN):
+    get_template = 'vn/new_index_newyeareve.html'
+    lead_source = "newyeareve"
+    url = '/vn-newyeareve'
+    payment_url = '/new-payment-newyeareve'
+
+
+
+class LearnWithAI(View):
+    def get(self, request):
+        try:
+            facebook_adset = request.GET.get('utm_medium', '')
+            # logger.debug("facebook_adset/", type(facebook_adset), facebook_adset)
+        except Exception as e:
+            logger.error("Error getting facebook_adset: %s" % e)
+            facebook_adset = " "
+
+        source = request.GET.get('utm_source', '')
+        campaign = request.GET.get('utm_campaign', '')
+        term = request.GET.get('utm_term')
+        content = request.GET.get('utm_content')
+        logger.info("User visit landing page Learn with AI from adset: {} - source: {} - campaign: {} - term: {} - content: {}".format(
+            facebook_adset, source, campaign, term, content))
+
+        return render(request, 'vn/learn_with_ai.html', {"facebook_adset": facebook_adset,
+                                                         "source": source,
+                                                         "campaign": campaign,
+                                                         "term": term,
+                                                         "content": content,
+                                                         "lead_source": "LP08",
+                                                         "discount_code": "TELVI"
+                                                         })
+
+
+
+class SpeakWithAI(View):
+    def get(self, request):
+        try:
+            facebook_adset = request.GET.get('utm_medium', '')
+        except Exception as e:
+            logger.error("Error getting facebook_adset: %s" % e)
+            facebook_adset = " "
+
+        source = request.GET.get('utm_source', '')
+        campaign = request.GET.get('utm_campaign', '')
+        term = request.GET.get('utm_term')
+        content = request.GET.get('utm_content')
+
+        logger.info("User visit landing page Speak with AI from adset: {} - source: {} - campaign: {} - term: {} - content: {}".format(
+            facebook_adset, source, campaign, term, content))
+
+        return render(request, 'vn/speak_with_ai.html', {"facebook_adset": facebook_adset,
+                                                         "source": source,
+                                                         "campaign": campaign,
+                                                         "term": term,
+                                                         "content": content,
+                                                         "lead_source": "LP10",
+                                                         "discount_code": "TELVI"
+                                                         })
+
+
+class Adgo(View):
+    def get(self, request):
+        try:
+            facebook_adset = request.GET.get('utm_medium')
+            # logger.debug("facebook_adset/", type(facebook_adset), facebook_adset)
+        except Exception as e:
+            logger.debug("try getting utm_medium failed: ", e)
+            facebook_adset = " "
+
+        source = request.GET.get('utm_source')
+        campaign = request.GET.get('utm_campaign')
+        term = request.GET.get('utm_term')
+        content = request.GET.get('utm_content')
+        return render(request, 'vn/agency/adgo.html', {"facebook_adset": facebook_adset,
+                                                       "source": source,
+                                                       "campaign": campaign,
+                                                       "term": term,
+                                                       "content": content,
+                                                       "lead_source": "OP",
+                                                       "discount_code": "TELVI"
+                                                       })
+
+
+class OnlinePayment(View):
+    def get(self, request):
+        try:
+            facebook_adset = request.GET.get('utm_medium')
+        except Exception as e:
+            logger.debug("try getting utm_medium failed: ", e)
+            facebook_adset = " "
+
+        source = request.GET.get('utm_source')
+        campaign = request.GET.get('utm_campaign')
+        term = request.GET.get('utm_term')
+        content = request.GET.get('utm_content')
+        return render(request, 'vn/online_payment.html', {"facebook_adset": facebook_adset,
+                                                          "source": source,
+                                                          "campaign": campaign,
+                                                          "term": term,
+                                                          "content": content,
+                                                          "lead_source": "OP1",
+                                                          "discount_code": "TELVI"
+                                                          })
+	
+
+
+
+class ElsaVNAT(View):
+    def get(self, request):
+        try:
+            facebook_adset = request.GET.get('utm_medium')
+        except Exception as e:
+            logger.debug("try getting utm_medium failed: ", e)
+            facebook_adset = " "
+
+        source = request.GET.get('utm_source')
+        campaign = request.GET.get('utm_campaign')
+        term = request.GET.get('utm_term')
+        content = request.GET.get('utm_content')
+        return render(request, 'vn/vn_at.html', {"facebook_adset": facebook_adset,
+                                                 "source": source,
+                                                 "campaign": campaign,
+                                                 "lead_source": "AT",
+                                                 "discount_code": "TELVI",
+                                                 "term": term,
+                                                 "content": content
+                                                 })
+
+class ElsaVNSPECIAL(BaseLandingView):
+    get_template = 'vn/vn_alternate_options.html'
+    lead_source = 'LP2'
+    url = 'vn-special'
+    payment_url = '/new-payment'
+    prefix = 'TELVI'
+
+
+class ElsaVNSPECIALGOOGLE(ElsaVNSPECIAL):
+    get_template = 'vn/vn_alternate_options_google.html'
+    lead_source = 'LP02-google'
+    url = 'vn-google'
+    payment_url = '/new-payment-google'
+    prefix = 'TELVI'
+	
+	
+class LearningEnglish(View):
+    def get(self, request):
+        page_template = 'vn/lp12_chuantienganh.html'
+        return render(request, page_template, {
+            'lead_source': 'LP12',
+            'deal_name': '',
+            'discount_code': '',
+            'online_code': '',
+            'paypal_code': '',
+            'facebook_ids': facebook_ids()
+        })
+
+@log_cookie_all_view_function
+class NewPaymentEvent(BaseLeadView):
+    """
+    Special prices
+    """
+    post_template = 'vn/pay_now_event_payment_POST.html'
+    paypal_ID = '2PJCQ3AV6RLFA'
+    add_payoo_param = True
+
+    @staticmethod
+    def get_amount(membership, *args, **kwargs):
+        amount_order = '1795000'
+        order_description = 'Khóa học nói tiếng Anh ELSA Speak Không giới hạn'
+        if membership == 'one_year_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 năm'
+            amount_order = '659000'
+        if membership == 'six_months_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
+            amount_order = '489000'
+        if membership == 'three_months_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 3 tháng'
+            amount_order = '289000'
+        if membership == 'one_month_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 tháng'
+            amount_order = '99000'
+        return order_description, amount_order
+
+
+@log_cookie_all_view_function
+class PaymentInstapage(BaseLeadView):
+    post_template = 'vn/pay_now_instapage_payment_POST.html'
+    paypal_ID = '2PJCQ3AV6RLFA'
+
+    def extra_params(self, request):
+        return {'tracking_instapage': request.GET.get('id', 15002536)}
