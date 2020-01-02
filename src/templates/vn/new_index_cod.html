@@ -632,7 +632,7 @@
 		<div class="container" >
 			<div class="row justify-content-center">
 				<div class="form-holder col-md-10 col-md-offset-1 col-xs-12">
-						<form id="payment-form" action="/new-payment-no-online" method="POST">
+						<form id="payment-form" action="{{payment_url|default:'/new-payment'}}" method="POST">
 						<div class="row" style="margin-bottom: 10px;">
 							<div class="col-md-12 col-xs-12 pull-right text-center">
 								<center>

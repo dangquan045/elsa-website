@@ -794,7 +794,7 @@
                     </div>
                 </div>
                 -->
-                <form id="elsa-form" action="/payment-noncod" method="POST" class="form">
+                <form id="elsa-form" action="{{payment_url|default:'/new-payment'}}" method="POST" class="form">
                     <div class="field-row">
                         <div class="input-wrap">
                             <input type="text" placeholder="Tên *" class="form-control" id="name" name="name"
