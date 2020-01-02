@@ -10,6 +10,10 @@ class BadPrefix(ValueError):
     pass
 
 
+class BadLeadSource(ValueError):
+    pass
+
+
 class BadCurrency(ValueError):
     pass
 

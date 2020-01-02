@@ -5,6 +5,7 @@
     var RECORD_EMAIL = "{{email}}";
     var RECORD_PHONE = "{{phone}}";
     var DISCOUNT_CODE = "{{discount_code}}";
+    var LEAD_SOURCE = "{{lead_source|default:''}}";
     var MEMBERSHIP = "{{membership}}";
     var PRICE = "{{price|default:''}}";
     var is_mobile = "{{is_mobile}}";
@@ -53,6 +54,7 @@
                     'voucher': voucher,
                     'currency': 'vnd',
                     'discount_code': "{{discount_code}}",
+                    'lead_source': "{{lead_source|default:''}}",
                     'membership': "{{membership}}",
                     'price': payment.pay_price,
                     'email': "{{email}}",
@@ -76,6 +78,7 @@
                         let message = data['is_valid'];
                         message = message.replace('Applied', 'Áp dụng thành công!')
                         $('#apply-discount-message').text(message);
+                        $('#apply-discount-message').css("color", "green");
                         $('#apply-discount-message').show();
                     } else {
                         let message = data['message'];
@@ -88,6 +91,7 @@
                         message = message.replace(' now', ' hiện tại')
                         message = message.replace(' cod', ' thanh toán khi nhận hàng')
                         $('#apply-discount-message').text(message);
+                        $('#apply-discount-message').css("color", "red");
                         $('#apply-discount-message').show();
                     }
                 }

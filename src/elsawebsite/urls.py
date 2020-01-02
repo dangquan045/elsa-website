@@ -97,25 +97,11 @@ urlpatterns = [
     # LEAD VIEWS
     url(r"^payment$", lead_views.PaymentCOD.as_view(), name="payment"),  # (only) api (GET) save COD info (leadsForm)
 
-
-    url(r"^payment_pmax$", lead_views.Payment.as_view(), name="payment_pmax"),  # (only) api (POST) (payment-form)
-    url(r"^vn-special-payment-pmax$", lead_views.Payment.as_view(), name="vn-special-payment-pmax"),
-    url(r"^payment_chin$", lead_views.Payment.as_view(), name="payment_chin"),
-    url(r"^vn-special-payment-chin$", lead_views.Payment.as_view(), name="vn-special-payment-chin"),
-    # url(r"^payment1$", lead_views.Payment.as_view(), name="payment1"),
-    # url(r"^payment-vn-1-year$", lead_views.Payment.as_view(), name="payment-one-year"),
-    # url(r"^payment-vn-lifetime$", lead_views.Payment.as_view(), name="payment-lifetime"),
-    # url(r"^payment_at$", lead_views.Payment.as_view(), name="payment_at"),
-
     url(r"^new-payment$", lead_views.NewPayment.as_view(), name="new-payment"),
     url(r"^payment-noncod$", lead_views.PaymentNonCOD.as_view(), name="new-payment-noncod"),
     url(r"^new-payment-event$", lead_views.NewPaymentEvent.as_view(), name="new-payment-event"),
     url(r"^new-payment-sendo$", lead_views.NewPaymentSendo.as_view(), name="new-payment-sendo"),
-    # url(r"^payment2$", lead_views.Payment.as_view(), name="payment2"),
-    # url(r"^payment5$", lead_views.Payment.as_view(), name="payment5"),
-    # url(r"^payment-a", lead_views.PaymentNew.as_view(), name="payment-a"),
-    # url(r"^payment-b", lead_views.PaymentNew.as_view(), name="payment-b"),
-    # url(r"^payment-c", lead_views.PaymentNew.as_view(), name="payment-c"),
+
     url(r"^payment-instapage", lead_views.PaymentInstapage.as_view(), name="payment-instapage"),
     url(r"^payment-lead/(.*)$", lead_views.PaymentLead.as_view(), name="payment-lead"),
     url(r"^payment-deal/(.*)$", lead_views.PaymentDeal.as_view(), name="payment-deal"),
