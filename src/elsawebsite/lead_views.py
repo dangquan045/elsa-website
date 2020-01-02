@@ -158,6 +158,7 @@ class DiscountAPI(BaseView):
         data = {
             'voucher': request.POST.get('voucher'),
             'discount_code': request.POST.get('discount_code'),
+            'lead_source': request.POST.get('lead_source'),
             'membership': request.POST.get('membership'),
             'price': request.POST.get('price'),
             'name': request.POST.get('name'),
@@ -186,7 +187,7 @@ class DiscountAPI(BaseView):
             })
         try:
             can_apply = code.can_apply(data['method'])
-            is_valid = code.is_valid(data['discount_code'], data['currency'])
+            is_valid = code.is_valid(data['discount_code'], data['currency'], data['lead_source'])
             new_price = str(round(code.apply_discount(float(data['price']), data['membership'])[data['membership']]))
             if is_valid:
                 order_description, amount_order = self.get_amount(data['membership'])
@@ -276,17 +277,6 @@ class PaymentCOD(BaseView):
         except:
             logger.exception('/payment GET save_cod_info ')
             return HttpResponseRedirect('/')
-
-
-@log_cookie_all_view_function
-class Payment(BaseLeadView):
-    post_template = 'vn/thank_pay_now_payment_POST.html'
-    paypal_ID = '2PJCQ3AV6RLFA'
-    add_payoo_param = False
-    prefix_default = ''
-
-    def get_discount_code(self, request, prefix_default=''):
-        return request.POST.get('lead_source', prefix_default)
 
 
 class MomoUrl(BaseLeadView):
@@ -547,16 +537,15 @@ class PaymentLead(BaseLead):
             return HttpResponseRedirect(redirect_url)
 
 
-class AjaxPayment(BaseView):
+class AjaxPayment(BaseLead):
     def post(self, request):
         email = request.POST.get('email', '')
         membership = request.POST.get('membership', '')
         name = request.POST.get('name', '')
         phone = request.POST.get('phone', '')
-        memberships = request.POST.get('memberships', '')
         lead_source = request.POST.get('lead_source', '')
         facebook_adset = request.POST.get('facebook_adset', '')
-        discount_code = self.get_discount_code(request)
+        discount_code = request.POST.get('discount_code', self.prefix_default)
         gclid_field = request.POST.get('gclid_field', '')
 
         utm_source = request.POST.get('source', '')
@@ -598,7 +587,9 @@ class AjaxCheckLead(View):
 
 
 class CheckPayment(BaseView):
-
+    """
+    API to check if a phone is already submitted
+    """
     def get(self, request):
         phone = request.GET.get('phone', '')
         can_payment = True

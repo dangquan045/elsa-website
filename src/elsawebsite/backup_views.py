@@ -4358,3 +4358,29 @@ class MomoReturn(BasePaymentViewVN):
 		else:
 			return render(request, 'pages/paypal-vn.html',
 						  {"error_message": "Your payment did not go through. Please try again"})
+
+# url(r"^payment_pmax$", lead_views.Payment.as_view(), name="payment_pmax"),  # (only) api (POST) (payment-form)
+# url(r"^vn-special-payment-pmax$", lead_views.Payment.as_view(), name="vn-special-payment-pmax"),
+# url(r"^payment_chin$", lead_views.Payment.as_view(), name="payment_chin"),
+# url(r"^vn-special-payment-chin$", lead_views.Payment.as_view(), name="vn-special-payment-chin"),
+# url(r"^payment1$", lead_views.Payment.as_view(), name="payment1"),
+# url(r"^payment-vn-1-year$", lead_views.Payment.as_view(), name="payment-one-year"),
+# url(r"^payment-vn-lifetime$", lead_views.Payment.as_view(), name="payment-lifetime"),
+# url(r"^payment_at$", lead_views.Payment.as_view(), name="payment_at"),
+
+# url(r"^payment2$", lead_views.Payment.as_view(), name="payment2"),
+# url(r"^payment5$", lead_views.Payment.as_view(), name="payment5"),
+# url(r"^payment-a", lead_views.PaymentNew.as_view(), name="payment-a"),
+# url(r"^payment-b", lead_views.PaymentNew.as_view(), name="payment-b"),
+# url(r"^payment-c", lead_views.PaymentNew.as_view(), name="payment-c"),
+
+
+@log_cookie_all_view_function
+class Payment(BaseLeadView):
+    post_template = 'vn/thank_pay_now_payment_POST.html'
+    paypal_ID = '2PJCQ3AV6RLFA'
+    add_payoo_param = False
+    prefix_default = ''
+
+    def get_discount_code(self, request, prefix_default=''):
+        return request.POST.get('lead_source', prefix_default)

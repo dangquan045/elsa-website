@@ -154,9 +154,6 @@ class BaseView(View):
         else:
             raise ValueError('no record id')
 
-    def get_discount_code(self, request, prefix_default=''):
-        return request.POST.get('discount_code', prefix_default)
-
 
 class BasePaymentView(BaseView):
 
@@ -289,7 +286,6 @@ class BasePaymentView(BaseView):
                     raise ValueError('Timeout')
                 time.sleep(1)
 
-
     def get_voucher_json(self, membership, quantity, discount_percent, discount_code, amt):
         voucher_json = {
             "name": "automated_voucher",
@@ -410,7 +406,7 @@ class BaseLead(BaseView):
         memberships = request.POST.get('memberships', '')
         lead_source = request.POST.get('lead_source', self.lead_source_default)
         facebook_adset = request.POST.get('facebook_adset', '')
-        discount_code = self.get_discount_code(request, prefix_default=self.prefix_default)
+        discount_code = request.POST.get('discount_code', self.prefix_default)
         gclid_field = request.POST.get('gclid_field', '')
 
         utm_source = request.POST.get('source', self.utm_source_default)
