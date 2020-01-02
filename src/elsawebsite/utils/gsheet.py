@@ -10,10 +10,36 @@ logger = logging.getLogger('logdna')
 list_of_discount_codes = ['APPEN01', 'APPVI01', 'APPJA01', 'EMAVI01', 'EMAEN01', 'TELVI01', 'EMAENHO',
                           'EMAENEM', 'EMAVIHO', 'EMAVIEM', 'EMAEND7', 'EMAVID7', 'EMAVIWE', 'EMAENWE']
 
+CURRENT_YEAR = datetime.datetime.now().year
+if CURRENT_YEAR < 2019:
+    CURRENT_YEAR = 2019
 
 AUTOMATED_VOUCHER_RECORD_PAYPAL_NAME = 'Automated Voucher Record'
+AUTOMATED_VOUCHER_RECORD_PAYPAL_YEAR_SHEETs = {
+    2019: 0,
+    2020: 1,
+    2018: 2,
+}
+AUTOMATED_VOUCHER_RECORD_PAYPAL_YEAR_SHEET = AUTOMATED_VOUCHER_RECORD_PAYPAL_YEAR_SHEETs[CURRENT_YEAR]
+
 AUTOMATED_VOUCHER_RECORD_PAYOO_ID = '1wPEdCJgHd4-o5mV3rcOkoF47AzXEVRYrGy44yvEjK78'
-REV_TRACKING_ID = '1j0hSvPRHqLvdb76iyFigcCEMQGHyS_tK4GsCRoAN0Gw'
+AUTOMATED_VOUCHER_RECORD_PAYOO_YEAR_SHEETs = {
+    2019: 0,
+    2020: 1,
+}
+AUTOMATED_VOUCHER_RECORD_PAYOO_YEAR_SHEET = AUTOMATED_VOUCHER_RECORD_PAYOO_YEAR_SHEETs[CURRENT_YEAR]
+
+REV_TRACKING_YEAR_IDs = {
+    2019: '1j0hSvPRHqLvdb76iyFigcCEMQGHyS_tK4GsCRoAN0Gw',
+    2020: '1jxxmb4TdN_hB75CcQmMZxz6sCaOLe9hiNH1Ag5c5RPE',
+}
+REV_TRACKING_ID = REV_TRACKING_YEAR_IDs[CURRENT_YEAR]
+
+logger.info(f'''USING GSHEET FOR YEAR {CURRENT_YEAR}: 
+AUTOMATED_VOUCHER_RECORD_PAYPAL_YEAR_SHEET: {AUTOMATED_VOUCHER_RECORD_PAYPAL_YEAR_SHEET}
+AUTOMATED_VOUCHER_RECORD_PAYOO_YEAR_SHEET : {AUTOMATED_VOUCHER_RECORD_PAYOO_YEAR_SHEET}
+REV_TRACKING_ID: {REV_TRACKING_ID}
+''')
 
 
 def create_new_client():
@@ -62,7 +88,7 @@ def open_sheet_by_key_v0(key, worksheet=0):
 
 def post_to_gsheet_payoo(tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, device, phone,
                          method, formatted_date='', month='', price_reducing_code=''):
-    sheet = open_sheet_by_key(AUTOMATED_VOUCHER_RECORD_PAYOO_ID, worksheet=0)
+    sheet = open_sheet_by_key(AUTOMATED_VOUCHER_RECORD_PAYOO_ID, worksheet=AUTOMATED_VOUCHER_RECORD_PAYOO_YEAR_SHEET)
     for voucher in voucher_list:
         row = [tx, membership, voucher, customer_email, formatted_date, str(phone), month, (discount_percent*.01), discount_code,
                amt, amt, method, price_reducing_code]
@@ -82,7 +108,7 @@ def post_to_rev_tracking_payoo(tx, discount_percent, voucher_list, customer_emai
 def post_to_gsheet_paypal(tx, discount_percent, voucher_list, customer_email, discount_code, membership,
                           amt='', formatted_date=''
                           , device=''):
-    sheet = open_sheet(AUTOMATED_VOUCHER_RECORD_PAYPAL_NAME, worksheet=0)
+    sheet = open_sheet(AUTOMATED_VOUCHER_RECORD_PAYPAL_NAME, worksheet=AUTOMATED_VOUCHER_RECORD_PAYPAL_YEAR_SHEET)
     month = sheet.cell(2, 8, value_render_option='FORMULA').value
     for voucher in voucher_list:
         row = [tx, membership, discount_percent, discount_code, voucher, customer_email, formatted_date, month, "", amt]

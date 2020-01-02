@@ -110,6 +110,7 @@ urlpatterns = [
     url(r"^new-payment$", lead_views.NewPayment.as_view(), name="new-payment"),
     url(r"^payment-noncod$", lead_views.PaymentNonCOD.as_view(), name="new-payment-noncod"),
     url(r"^new-payment-event$", lead_views.NewPaymentEvent.as_view(), name="new-payment-event"),
+    url(r"^new-payment-sendo$", lead_views.NewPaymentSendo.as_view(), name="new-payment-sendo"),
     # url(r"^payment2$", lead_views.Payment.as_view(), name="payment2"),
     # url(r"^payment5$", lead_views.Payment.as_view(), name="payment5"),
     # url(r"^payment-a", lead_views.PaymentNew.as_view(), name="payment-a"),

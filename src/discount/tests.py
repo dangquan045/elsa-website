@@ -15,6 +15,15 @@ class DiscountCodeTestCase(TestCase):
             one_month_money=11,
             expire=timezone.now() + timezone.timedelta(days=1)
         )
+        DiscountCode.objects.create(
+            code="vvv", currency="vnd usd", prefix='all',
+            expire=timezone.now() + timezone.timedelta(days=1)
+        )
+        DiscountCode.objects.create(
+            code="zzz", currency="vnd usd", prefix='all',
+            quantity=2, applied=1,
+            expire=timezone.now() + timezone.timedelta(days=1)
+        )
 
     def test_query(self):
         code = DiscountCode.get(code="xyz")
@@ -22,7 +31,6 @@ class DiscountCodeTestCase(TestCase):
 
     def test_is_valid_function(self):
         code = DiscountCode.get(code="xxx")
-        print('hihi' , code.id)
         code2 = DiscountCode.get(code="yyy")
         # assert not code.is_valid('', '')
         assert code2.is_valid('', 'vnd')
@@ -39,5 +47,23 @@ class DiscountCodeTestCase(TestCase):
         try:
             code.is_valid('', 'thb')
         except ValueError as e:
-            print(str(e))
             assert str(e) == 'The discount code xxx not work for the currency thb'
+
+    def test_quantity(self):
+        code = DiscountCode.get('vvv')
+        assert code.is_valid('', 'vnd')
+
+        code.applying()
+        assert code.applied == 1
+
+        code = DiscountCode.count_apply('vvv')
+        assert code.applied == 2
+
+        code = DiscountCode.get('zzz')
+        assert code.is_valid('', 'vnd')
+
+        try:
+            code.applying()
+            code.is_valid('', 'vnd')
+        except ValueError as e:
+            assert str(e) == 'The discount code zzz is out of number'

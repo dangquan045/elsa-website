@@ -23,7 +23,7 @@ from django.views.decorators.http import require_GET
 
 from zohoelsa.models import Leads
 from discount.models import DiscountCode
-from .baseviews import BaseLeadView, BaseView
+from .baseviews import BaseLeadView, BaseView, BaseLead
 from .utils import zoho
 from helper import profile as pf
 
@@ -89,6 +89,15 @@ class NewPaymentNEWYEAREVE(NewPayment):
             order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 tháng'
             amount_order = '99000'
         return order_description, amount_order
+
+
+@log_cookie_all_view_function
+class NewPaymentSendo(NewPayment):
+    """
+        For boosting revenue
+    """
+    allow_paypal = False
+    not_allow_cod = True
 
 
 @log_cookie_all_view_function
@@ -396,7 +405,7 @@ class PaymentNonCOD(BaseLeadView):
     add_payoo_param = True
 
 
-class PaymentDeal(BaseView):
+class PaymentDeal(BaseLead):
     http_method_names = ['get']
     get_template = 'vn/pay_now_payment_GET.html'
     paypal_ID = '2PJCQ3AV6RLFA'
@@ -470,7 +479,7 @@ class PaymentDeal(BaseView):
             return HttpResponseRedirect(redirect_url)
 
 
-class PaymentLead(BaseView):
+class PaymentLead(BaseLead):
     http_method_names = ['get']
     get_template = 'vn/pay_now_payment_GET.html'
     paypal_ID = '2PJCQ3AV6RLFA'
