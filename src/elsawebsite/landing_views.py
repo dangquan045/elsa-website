@@ -6,7 +6,7 @@ logger = logging.getLogger('logdna')
 
 DEFAULT_PAYMENT = '/new-payment'
 NON_COD_PAYMENT = '/payment-noncod'
-NO_ONLINE_PAYMENT = '/new-payment-no-online'
+# NO_ONLINE_PAYMENT = '/new-payment-no-online'
 NO_TRACKING_PAYMENT = '/new-payment-discount'
 DEFAULT_PREFIX = 'TELVI'
 
@@ -43,10 +43,15 @@ class ElsaVN(BaseLandingView):
     url = '/vn'
 
 
+class NhatNgheTinh(ElsaVN):
+    lead_source = "thaygiaoThuong"
+    url = '/NhatNgheTinh'
+
+
 # class ElsaVNCOD(BaseLandingView):
 #     template = 'vn/new_index_cod.html'
 #     lead_source = "Promo-BlackFri"
-#     payment_url = NO_ONLINE_PAYMENT
+#     payment_url = '/new-payment-cod-blackfriday'
 #     url = '/vn-blackfriday'
 
 
