@@ -368,7 +368,7 @@ class PayooNotify(BasePaymentViewVN):
 
 	def post(self, request):
 		device = get_device(request)
-		logger.info("/notify_payoo: POST {}".format(dict(request.POST)))
+		logger.info("/notify_payoo: POST {}".format(dict(request.POST.dict())))
 		try:
 			notify_data = request.POST.get('NotifyData')
 			result = xmltodict.parse(notify_data)
@@ -526,9 +526,8 @@ class MomoReturn(BasePaymentViewVN):
 		else:
 			return render(request, 'pages/paypal-vn.html',
 						  {"error_message": "Your payment did not go through. Please try again"})
-	
-	def post(self, request):
-		logger.info(f'MomoReturn Post :: {dict(request.POST)}')
+
+	def process(self, request, data_post):
 		device = get_device(request)
 		logger.debug("device: ", device)
 
@@ -540,38 +539,45 @@ class MomoReturn(BasePaymentViewVN):
 		else:
 			page_template = 'pages/payment/new-en.html'
 
-		partnerCode = request.POST.get('partnerCode')
-		accessKey = request.POST.get('accessKey')
-		requestId = request.POST.get('requestId')
-		amount = request.POST.get('amount')
-		order_id = request.POST.get('orderId')
-		orderInfo = request.POST.get('orderInfo')
-		orderType = request.POST.get('orderType')
-		transId = request.POST.get('transId')
-		message = request.POST.get('message')
-		localMessage = request.POST.get('localMessage')
-		responseTime = request.POST.get('responseTime')
-		errorCode = request.POST.get('errorCode')
-		payType = request.POST.get('payType')
-		extraData = request.POST.get('extraData')
-		signature = request.POST.get('signature')
+		partnerCode = data_post.get('partnerCode')
+		accessKey = data_post.get('accessKey')
+		requestId = data_post.get('requestId')
+		amount = data_post.get('amount')
+		order_id = data_post.get('orderId')
+		orderInfo = data_post.get('orderInfo')
+		orderType = data_post.get('orderType')
+		transId = data_post.get('transId')
+		message = data_post.get('message')
+		localMessage = data_post.get('localMessage')
+		responseTime = data_post.get('responseTime')
+		errorCode = data_post.get('errorCode')
+		payType = data_post.get('payType')
+		extraData = data_post.get('extraData')
+		signature = data_post.get('signature')
 
 		serectkey = settings.MOMO_SECRET_KEY
 		rawSignature = "partnerCode=" + partnerCode + "&accessKey=" + accessKey + "&requestId=" + requestId \
-			+ "&amount=" + amount + "&orderId=" + order_id + "&orderInfo=" + orderInfo \
-			+ "&orderType=" + orderType + "&transId=" + transId + "&message=" + message \
-			+ "&localMessage=" + localMessage + "&responseTime=" + responseTime \
-			+ "&errorCode=" + errorCode + "&payType=" + payType + "&extraData=" + extraData
+					   + "&amount=" + amount + "&orderId=" + order_id + "&orderInfo=" + orderInfo \
+					   + "&orderType=" + orderType + "&transId=" + transId + "&message=" + message \
+					   + "&localMessage=" + localMessage + "&responseTime=" + responseTime \
+					   + "&errorCode=" + errorCode + "&payType=" + payType + "&extraData=" + extraData
 
 		logger.info('MomoReturn rawSignature {}'.format(rawSignature))
 		h = hmac.new(serectkey.encode(), rawSignature.encode(), hashlib.sha256)
 		check_signature = h.hexdigest()
 
 		if signature != check_signature:
-			logger.debug(
-				f'MomoReturn Post :: signature {signature} != check_signature {check_signature}')
-			return render(request, page_template,
-						  {"error_message": "Your payment did not go through. Please try again"})
+			logger.warning(
+				f'MomoReturn Post :: signature {signature} != check_signature {check_signature} -> Try to remove space.')
+			# Try remove space:
+			rawSignature = rawSignature.strip()
+			h = hmac.new(serectkey.encode(), rawSignature.encode(), hashlib.sha256)
+			check_signature = h.hexdigest()
+			if signature != check_signature:
+				logger.warning(
+					f'MomoReturn Post :: signature {signature} != check_signature {check_signature}')
+				return render(request, page_template,
+							  {"error_message": "Your payment did not go through. Please try again"})
 
 		if errorCode == '0':
 			vnd_amount = amount
@@ -601,7 +607,8 @@ class MomoReturn(BasePaymentViewVN):
 				self.post_to_dynamodb(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
 									  str(membership))
 
-				self.send_email(name, customer_email, voucher_list, discount_code, country, **self.bonus(price_reducing_code, membership=membership))
+				self.send_email(name, customer_email, voucher_list, discount_code, country,
+								**self.bonus(price_reducing_code, membership=membership))
 				now = datetime.datetime.now()
 				formatted_date = now.strftime("%Y-%m-%d")
 				month = now.strftime("%m")
@@ -632,9 +639,19 @@ class MomoReturn(BasePaymentViewVN):
 			return render(request, page_template,
 						  {"error_message": "Your payment did not go through. Please try again"})
 
+	def post(self, request):
+		logger.info(f'MomoReturn Post :: {dict(request.POST.dict())}')
+		return self.process(request, request.POST.dict())
+
 	
 class MomoFix(BasePaymentViewVN):
+	def rerun_post(self, request):
+		# Put data_post here to rerun
+		data_post = {}
+		return MomoReturn().process(request, data_post)
+
 	def get(self, request):
+		# return self.rerun_post(request, )
 		data = request.GET
 		_type = 'LEAD'
 		rev_sheet_record = False

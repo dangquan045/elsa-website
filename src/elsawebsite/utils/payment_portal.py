@@ -2,6 +2,7 @@ import base64
 import hashlib
 import hmac
 import json
+import logging
 import urllib.parse
 import datetime
 import uuid
@@ -9,6 +10,7 @@ from django.utils import timezone
 import requests
 from payoo.models import PayooOrder
 from elsawebsite import settings
+logger = logging.getLogger('logdna')
 
 __all__ = ['generate_momo_url', 'generate_payoo_order', 'generate_payoo_params', 'PayooTweak', 'MomoTweak']
 
@@ -101,6 +103,7 @@ def generate_momo_url(crm_id, membership, amount, order_info, discount_code, ema
     raw_signature = "partnerCode=" + partner_code + "&accessKey=" + access_key + "&requestId=" + request_id + "&amount="\
                    + amount + "&orderId=" + order_id + "&orderInfo=" + order_info + "&returnUrl=" \
                    + return_url + "&notifyUrl=" + notify_url + "&extraData=" + extra_data
+    logger.info(f'To debug name has ending space character :: crm_id: {crm_id} name: {extra_data}, raw_signature: {raw_signature}')
     h = hmac.new(serect_key.encode(), raw_signature.encode(), hashlib.sha256)
     signature = h.hexdigest()
     body = {

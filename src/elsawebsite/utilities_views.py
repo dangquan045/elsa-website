@@ -26,6 +26,25 @@ from elsawebsite.utils import (
 logger = logging.getLogger('logdna')
 
 
+class Logit(View):
+    def post(self, request):
+        message = request.POST.get('message', '')
+        level = request.POST.get('level', 'info')
+        if level == "critical":
+            logger.critical(message)
+        elif level == "error":
+            logger.error(message)
+        elif level == "warn":
+            logger.warn(message)
+        elif level == "info":
+            logger.info(message)
+        elif level == "debug":
+            logger.debug(message)
+        else:
+            logger.debug("No valid combination passed in")
+        return HttpResponse(json.dumps({'message': message}), content_type='application/json')
+
+
 class TestZoho(View):
 
 	def get(self, request):
