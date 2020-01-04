@@ -112,19 +112,33 @@ payment.step2 = function () {
 		return
 	}
 	popup.close('popup-step-1')
+	
 	var data = {
 		paypal_code: payment.paypal_code,
 		discount_code: payment.discount_code,
 		paypal_package: payment.package,
 	}
 	let step2Template = 'assets/v2/tpl/step2.ejs?v=1.3';
+
 	if (payment.discount_code === "APPVI03") {
 		step2Template = 'assets/v2/tpl/step2-group.ejs?v=1.3'
 	}
-	setTimeout(function () {
-		popup.open('popup-step-2', '', new EJS({url: STATIC_LINK + step2Template}).render(data));
-		payment.changePlan(payment.package)
-	}, 500);
+
+	$.ajax({
+		type: "POST",
+		url: '/ajax-payment',
+		data: payment.information,
+		dataType: 'json',
+		success: function (result) {
+			loading.hide()
+			setTimeout(function () {
+				popup.open('popup-step-2', '', new EJS({url: STATIC_LINK + step2Template}).render(data));
+				payment.changePlan(payment.package)
+			}, 500);
+			payment.record_id = result.record_id
+		}
+	});
+
 }
 
 payment.changePlan = function (plan) {
