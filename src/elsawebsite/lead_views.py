@@ -457,6 +457,8 @@ class PaymentLead(BaseLead):
                 if not email:
                     return HttpResponseRedirect(redirect_url)
                 membership = json_data['Package']
+                if not membership:
+                    membership = 'lifetime_membership'
                 name = json_data['Full_Name']
                 phone = json_data['Phone']
                 memberships = json_data['Package']
@@ -467,12 +469,6 @@ class PaymentLead(BaseLead):
                 return HttpResponseRedirect(redirect_url)
 
             order_description, amount_order = self.get_amount(membership)
-            # order_for_payoo = self.generate_payoo_order(amount_order, order_description, membership, name, phone, email,
-            #                                             lead_id, discount_code)
-            #
-            # payoo_key = settings.PAYOO_KEY.encode()
-            #
-            # payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
             return render(request, self.get_template,
                           {
                               'paypal_ID': self.paypal_ID,
@@ -485,8 +481,6 @@ class PaymentLead(BaseLead):
                               'memberships': memberships,
                               'lead_source': lead_source,
                               'discount_code': discount_code,
-                              # 'payoo_checksum': payoo_checksum,
-                              # 'order_for_payoo': order_for_payoo,
                               **self.generate_payoo_params(amount_order, order_description, membership, name, phone,
                                                            email, lead_id,
                                                            discount_code),
