@@ -191,9 +191,16 @@ urlpatterns = [
     url(r"^decemberevent2019", views.WordEventView.as_view(), name="word-event"),
 
     # ELSA WEBSITE PAGES -----------------------------------------------------------------------------------------------
-    url(r"^$", views.Homev2.as_view(), name="home"),
-    url(r"^about$", views.About.as_view(), name="about"),
-    url(r"^contact$", views.Contact.as_view(), name="contact"),
+    # url(r"^$", views.Homev2.as_view(), name="home"),
+    # url(r"^products", views.Products.as_view(), name="v2-product"),
+    # url(r"^v2/about", views.Aboutv2.as_view(), name="v2-about"),
+    # url(r"^v2/contact", views.Contactv2.as_view(), name="v2-contact"),
+    # url(r"^careers", views.Careersv2.as_view(), name="v2-careers"),
+    # url(r"^faqs", views.Faqs.as_view(), name="v2-faqs"),
+    # url(r"^about$", views.About.as_view(), name="about"),
+    # url(r"^contact$", views.Contact.as_view(), name="contact"),
+
+
     url(r"^contact-vn$", views.ContactVN.as_view(), name="contact-vn"),
     url(r"^dashboard$", views.Dashboard.as_view(), name="dashboard"),
     url(r"^login$", views.LoginView.as_view(), name="login"),
@@ -209,12 +216,11 @@ urlpatterns = [
     url(r"^test$", views.Test.as_view(), name="test"),
     url(r"^thankyou$", views.RegularPayment.as_view(), name="thankyou"),
     url(r"^unsubscribe$", views.unsubscribe, name="unsubscribe"),
-    url(r"^v2/home", views.Homev2.as_view(), name="v2-home"),
-    url(r"^products", views.Products.as_view(), name="v2-product"),
-    url(r"^faqs", views.Faqs.as_view(), name="v2-faqs"),
-    url(r"^v2/about", views.Aboutv2.as_view(), name="v2-about"),
-    url(r"^v2/contact", views.Contactv2.as_view(), name="v2-contact"),
-    url(r"^careers", views.Careersv2.as_view(), name="v2-careers"),
+
+
+
+    # url(r"^v2/home", views.Homev2.as_view(), name="v2-home"),
+
     url(r"^not-found", views.Page404View.as_view(), name="not-found"),
 ]
 
@@ -226,19 +232,20 @@ urlpatterns += i18n_patterns(
     url(r"^v2/about", views.Aboutv2.as_view(), name="v2-about"),
     url(r"^v2/contact", views.Contactv2.as_view(), name="v2-contact"),
     url(r"^careers", views.Careersv2.as_view(), name="v2-careers"),
+    url(_(r"^career/"), views.Careersv2.as_view(), name="careers"),
     url(r"^faqs", views.Faqs.as_view(), name="v2-faqs"),
+    url(_(r"^faq/"), views.Faqs.as_view(), name="faqs"),
     url(r"^about$", views.About.as_view(), name="about"),
+    url(_(r"^introduce/"), views.About.as_view(), name="introduce"),
+    url(_(r"^about-us/"), views.AboutUs.as_view(), name="about-us"),
+    url(_(r"^contact"), views.Contact.as_view(), name="contact"),
     url(_(r"^contact/"), views.Contact.as_view(), name="contact"),
     url(r"^refund-guide", views.RefundGuide.as_view(), name="refund-guide"),
     url(r"^invite-friend$", views.InviteFriend.as_view(), name="invite-friend"),
     url(r"^elsab2bsolution$", views.LandingPageB2BView.as_view(), name="elsab2bsolution"),
     url(_(r"^product-b2b/"), views.LandingPageB2BView.as_view(), name="product-b2b"),
     url(_(r"^success-stories/"), views.SuccessStories.as_view(), name="success-stories"),
-    url(_(r"^about-us/"), views.AboutUs.as_view(), name="about-us"),
-    url(_(r"^introduce/"), views.About.as_view(), name="introduce"),
-    url(_(r"^career/"), views.Careersv2.as_view(), name="careers"),
     url(_(r"^product-learn-english-elsa-speak/"), views.Products.as_view(), name="product"),
-    url(_(r"^faq/"), views.Faqs.as_view(), name="faqs"),
     # ----------------------------------------------------------------------------------------
     url(r"^appspecial$", promotion_views.AppSpecialEN.as_view(), name="appspecial-en"),
     url(r"^testappspecial$", promotion_views.TestAppSpecial.as_view(), name="TestAppSpecial"),
@@ -262,14 +269,14 @@ urlpatterns += [
 
 class InfluencerRedirectView(RedirectView):
     def get_redirect_url(self, *args, **kwargs):
+        # TODO: add / when merging to general view
         return f'inf{self.request.get_full_path()}'
 
 
+all_current_fluencer = r"^aesla|maxip|cleversun|apc|asemlink|americanaccentcourse|ayni|bacduong|brazil|betteryou|chinguyen|choimirai|cindy|congbui|coquynh|dreamplex|ee|phil|eccyl|englishvlog|fptday|habac|haotruong|hienho|hoavan|hoctienganhnhanh|hoctienganhtrondoi|hotrovietluan|ieltsphucnguyen|idp|kennyn|khuyenhoc|kinyuunikki|kevinkien|lekhamart|learnwithtom|makeeasieryourlearning|mailam|mikaringojuice|moonesl|mynguyen|ngocbach|ngotongminhdat|nhitran|nikpeachey|openm|phatnguyen|santabanta|tienganhcothuy|techboxhindi|seanlaurence|sg|son|speakenglishfluently|talk2misslan|tienganhsieutoc|thaidinh|thanhlam|thaynamtienganh|tofluency|trangdang|trucquynh|triangleEnglish|tuhocIELTS9|clbsv|tu-hoc-noi-chuan-giong-my|tuvungcotloi|ucan|vacc2017|wao|welevn|willielts|hoclieumo$"
 urlpatterns += [
     # INFLUENCERS  -----------------------------------------------------------------------------------------------------
-    # This need to be in the end of urlpatterns,
-    url(r"^[a-zA-Z0-9]*$", InfluencerRedirectView.as_view()),  # redirect all the rest to inf/... (not ending with / ) (TODO: add / when merging to general view)
-    # so above pattern will not be overwritten
+    url(all_current_fluencer, InfluencerRedirectView.as_view()),  # redirect all the rest to inf/... (not ending with /)
 
     # url(r"^aesla$", influencer_views.Aesla.as_view(), name="aesla"),
     # url(r"^maxip$", influencer_views.MaxIP.as_view(), name="maxip"),
