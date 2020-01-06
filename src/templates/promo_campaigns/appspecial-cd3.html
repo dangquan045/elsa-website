@@ -81,107 +81,68 @@
 		</div>
 	</header>
 
-	<section class="s-header">
-		<div class="container">
-			<div class="row">
-				<div class="col-md-12 intro">
-					<h1 class="text-intro">
-							Nói Tiếng Anh chuẩn bản xứ với gói họ <span>elsa pro</span>
-						</h1>
-					<p>Nhanh tay, đón ngay ưu đãi:</p>
-					<div class="row no-gutters count-down" style="width: 50%; margin: 0 auto; color: #000000;">
-						<div class="hour col-4 col-lg-4">
-							<h1 class="time-digit" id="hour">24</h1><span class="time-divider">:</span>
-							<h4 id="time-caption">Giờ</h4>
-						</div>
-						<div class="minutes col-4 col-lg-4">
-							<h1 class="time-digit" id="minutes">0</h1><span class="time-divider">:</span>
-							<h4 id="time-caption">Phút</h4>
-						</div>
-						<div class="seconds col-4 col-lg-4">
-							<h1 class="time-digit" id="seconds">0</h1>
-							<h4 id="time-caption">Giây</h4>
+		<section class="s-header-cd4">
+			<div class="container">
+				<div class="row">
+					<div class="col-md-12 intro">
+						<h1 class="text-intro">
+								Nói Tiếng Anh chuẩn bản xứ với gói họ <span>elsa pro</span>
+							</h1>
+						<p>Nhanh tay, đón ngay ưu đãi:</p>
+						<div class="row no-gutters count-down" style="width: 50%; margin: 0 auto; color: #000000;">
+							<div class="hour col-4 col-lg-4">
+								<h1 class="time-digit6r" id="hour">24</h1><span class="time-divider">:</span>
+								<h4 id="time-caption">Giờ</h4>
+							</div>
+							<div class="minutes col-4 col-lg-4">
+								<h1 class="time-digit6r" id="minutes">0</h1><span class="time-divider">:</span>
+								<h4 id="time-caption">Phút</h4>
+							</div>
+							<div class="seconds col-4 col-lg-4">
+								<h1 class="time-digit6r" id="seconds">0</h1>
+								<h4 id="time-caption">Giây</h4>
+							</div>
 						</div>
 					</div>
 				</div>
-			</div>
-			<div class="row s-package isMobile">
-				<div class="col-md-12 text-center">
-					<ul class="package cd4 row">
-						<li class="col">
-							<div class="border-white">
-								<p>GÓI HỌC PRO 1 NĂM </p>
-								<span class="price">895,000 <b>đ</b></span>
-								<span class="price-discount">
-									<span class="text">989,000 <b>đ</b></span>
-									<span class="percent">-10%</span>
+				<div class="row s-package">
+					<div class="col-md-8 offset-md-2 text-center">
+						<ul class="package row">
+							<li class="col">
+								<div class="border-white">
+									<p>GÓI HỌC PRO 1 NĂM </p>
+									<span class="price">895,000 <b>đ</b></span>
+									<span class="price-discount">
+										<span class="text">989,000 <b>đ</b></span>
+										<span class="percent">-10%</span>
+									</span>
+									<span class="description">Cho tài khoản 1 năm</span>
+									<a href="javascript:;" class="select-plan btn btn-default btn-cta" onclick="payment.step1(0)">SỞ HỮU NGAY</a>
+								</div>
+							</li>
+							<li class="relative col">
+								<span class="package-most">
+									<img src="{% static 'assets/img/new-appspecial/package-most.svg' %}" alt="package-most">
 								</span>
-								<span class="description">Cho tài khoản 1 năm</span>
-								<a href="javascript:;" onclick="payment.step1(1)" class="select-plan btn btn-default btn-cta" data-toggle="modal" data-type="one_year_credit">SỞ HỮU NGAY</a>
-							</div>
-						</li>
-						<li class="relative col">
-							<span class="package-most">
-								<img src="{% static 'assets/img/new-appspecial/package-most.svg' %}" alt="package-most">
-							</span>
-							<div class="border-blue">
-								<p>GÓI HỌC PRO KHÔNG GIỚI HẠN </p>
-								<span class="price">1,995,000 <b>đ</b></span>
-								<span class="price-discount">
-									<span class="text">9,129,000 <b>đ</b></span>
-									<span class="percent">-79%</span>
-								</span>
-								<span class="description">Cho 1 tài khoản trọn đời</span>
-								<a href="javascript:;" onclick="payment.step1(0)" class="select-plan btn btn-default btn-cta" data-toggle="modal" data-type="lifetime_membership">SỞ HỮU NGAY</a>
+								<div class="border-blue">
+									<p>GÓI HỌC PRO KHÔNG GIỚI HẠN </p>
+									<span class="price">1,995,000 <b>đ</b></span>
+									<span class="price-discount">
+										<span class="text">9,129,000 <b>đ</b></span>
+										<span class="percent">-79%</span>
+									</span>
+									<span class="description">Cho 1 tài khoản trọn đời</span>
+									<a href="javascript:;" class="select-plan btn btn-default btn-cta" onclick="payment.step1(0)">SỞ HỮU NGAY</a>
 
-							</div>
+								</div>
 
-						</li>
-					</ul>
-				</div>
-			</div>
-
-		</div>
-	</section>
-
-	<section class="s-package isDesktop">
-		<div class="container">
-			<div class="row">
-				<div class="col-md-8 offset-md-2 text-center">
-					<ul class="package row">
-						<li class="col">
-							<div class="border-white">
-								<p>GÓI HỌC PRO 1 NĂM </p>
-								<span class="price">895,000 <b>đ</b></span>
-								<span class="price-discount">
-									<span class="text">989,000 <b>đ</b></span>
-									<span class="percent">-10%</span>
-								</span>
-								<span class="description">Cho tài khoản 1 năm</span>
-								<a href="javascript:;" class="select-plan btn btn-default btn-cta" onclick="payment.step1(0)">SỞ HỮU NGAY</a>
-							</div>
-						</li>
-						<li class="relative col">
-							<span class="package-most">
-								<img src="{% static 'assets/img/new-appspecial/package-most.svg' %}" alt="package-most">
-							</span>
-							<div class="border-blue">
-								<p>GÓI HỌC PRO KHÔNG GIỚI HẠN </p>
-								<span class="price">1,995,000 <b>đ</b></span>
-								<span class="price-discount">
-									<span class="text">9,129,000 <b>đ</b></span>
-									<span class="percent">-79%</span>
-								</span>
-								<span class="description">Cho 1 tài khoản trọn đời</span>
-								<a href="javascript:;" class="select-plan btn btn-default btn-cta" onclick="payment.step1(0)">SỞ HỮU NGAY</a>
-
-							</div>
-
-						</li>
-					</ul>
+							</li>
+						</ul>
+					</div>
 				</div>
 			</div>
 		</section>
+
 
 		<section class="s-table">
 			<div class="container">
