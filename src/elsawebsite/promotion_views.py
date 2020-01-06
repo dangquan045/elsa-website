@@ -1,5 +1,6 @@
 ###################### DISCOUNT CAMPAIGNS ######################################
 from django.shortcuts import render
+from django.utils import translation
 from django.views import View
 from .utils import *
 logger = logging.getLogger('logdna')
@@ -221,21 +222,29 @@ class AppSpecialCd4(View):
 
 class Promembership(View):
 	def get(self, request):
-		country = get_ip(request)
-		if(country == 'VN'):
+		language = translation.get_language()
+		if language == 'vi':
+			country = 'VN'
+		elif language == 'ja':
+			country = 'JA'
+		elif language == 'en':
+			country = 'US'
+		else:
+			country = get_ip(request)
+		if country == 'VN':
 			page_template = 'promo_campaigns/promembership_vn_template.html'
 			paypal_code = "VF6DFYDBH2M8Q"
-		elif(request.LANGUAGE_CODE == 'ja'):
+		elif country == 'JA':
 			page_template = 'promo_campaigns/special_jp_template.html'
 			paypal_code = "8RMNU457L6Q8G"
-		elif(country == 'IN'):
+		elif country == 'IN':
 			page_template = 'promo_campaigns/new_holiday_template.html'
 			paypal_code = "285VUTEEEC7HY"
-		elif(country == "TH"):
+		elif country == "TH":
 			page_template = 'promo_campaigns/new_holiday_template.html'
 			paypal_code = "TPE9YY5TLN9WA"
 		else:
-			if(country == 'US'):
+			if country == 'US':
 				paypal_code = "THVGEBS48992E"
 			else:
 				paypal_code = "PUCPFPHZ3PNSN"

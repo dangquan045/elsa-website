@@ -67,7 +67,7 @@ urlpatterns = [
     url(r"^appspecial$", promotion_views.AppSpecialEN.as_view(), name="appspecial-en"),
     url(r"^appspecial-cd3$", promotion_views.AppSpecialCd3.as_view(), name="appspecial-cd3"),
     url(r"^appspecial-cd4$", promotion_views.AppSpecialCd4.as_view(), name="appspecial-cd4"),
-    url(r"^promembership", promotion_views.Promembership.as_view(), name="promembership"),
+    # url(r"^promembership", promotion_views.Promembership.as_view(), name="promembership"),  # go to i18n
     url(r"^ceospecial$", promotion_views.CEOSpecialEN.as_view(), name="ceospecial-en"),
     url(r"^day7special$", promotion_views.Day7SpecialEN.as_view(), name="day7special-en"),
     url(r"^emailspecial$", promotion_views.EmailSpecialEN.as_view(), name="emailspecial-en"),
@@ -246,9 +246,10 @@ urlpatterns += i18n_patterns(
     url(_(r"^success-stories/"), views.SuccessStories.as_view(), name="success-stories"),
     url(_(r"^product-learn-english-elsa-speak/"), views.Products.as_view(), name="product"),
     # ----------------------------------------------------------------------------------------
-    url(r"^appspecial$", promotion_views.AppSpecialEN.as_view(), name="appspecial-en"),
+    url(_(r"^promembership/"), promotion_views.Promembership.as_view(), name="promembership"), # a link on home page
+    # ----------------------------------------------------------------------------------------
+    url(r"^appspecial$", promotion_views.AppSpecialEN.as_view(), name="appspecial-en"),  # just translate
     url(r"^testappspecial$", promotion_views.TestAppSpecial.as_view(), name="TestAppSpecial"),
-    url(_(r"^promembership/"), promotion_views.Promembership.as_view(), name="promembership"),
     url(r"^emailspecial$", promotion_views.EmailSpecialEN.as_view(), name="emailspecial-en"),
     url(r"^holidaySpecial$", promotion_views.HolidaySpecial.as_view(), name="holidaySpecial"),
     url(r"^day7special$", promotion_views.Day7SpecialEN.as_view(), name="day7special-en"),
