@@ -72,10 +72,6 @@ class GoogleVerify(View):
     def get(self, request):
         return render(request, 'pages/googlec54ae7914c848522.html')
 
-class GoogleVerifyView(View):
-	def get(self, request):
-		return render(request, 'pages/google2a9ad405b71d4177.html')
-
 # END STATIC PAGES
 
 
