@@ -1,3 +1,4 @@
+{% extends "pages/base_promo.html" %}
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
@@ -68,58 +69,52 @@
 		<style>
 		.free-membership {
 			color: #ffd577 !important;
-		}
-		.time-caption {
+	}
+	
+	.time-caption {
 			color: #20af57!important;
-		}
-		.time-divider {
+	}
+	
+	.time-divider {
 			position: absolute;
 			top: 20%;
 			right: 0;
 			font-size: 3rem;
-		}
-		.time-digit {
+	}
+	
+	.time-digit {
 			font-weight: bold;
 			font-size: 4rem !important;
-		}
-		.time-caption {
+	}
+	
+	.time-caption {
 			margin: -5%;
 			font-size: 1.5rem;
-		}
-		.elsa-sale-badge {
+	}
+	
+	.elsa-sale-badge {
 			width: 100px !important;
 			height: 100px !important;
-		}
-		.elsa-sale-badge-left {
+	}
+	
+	.elsa-sale-badge-left {
 			left: 0 !important;
 			transform: translate(-30%, -45%) !important;
-		}
-		@media (max-width: 450px) {
+	}
+	
+	@media (max-width: 450px) {
 			.count-down {
-				width: 100% !important;
-				padding-bottom: 20px;
+					width: 100% !important;
+					padding-bottom: 20px;
 			}
-		}
-		.elsa-sale-badge-left {
+	}
+	
+	.elsa-sale-badge-left {
 			left: 0 !important;
 			transform: translate(-10%, -45%) !important;
-		}
-		</style>
-		<!-- <style>
-		.free-membership {
-			color: #ffd577 !important;
-		}</style> -->
-</head>
-
-<body class="">
-<header class="navbar elsa-navbar bg-white">
-		<a class="navbar-brand m-0 p-0" href="/" aria-label="Elsa Speak AI">
-				<img src="{% static "assets/v2/images/logo.png" %}" alt="Elsa Speak AI" class="navbar-logo">
-		</a>
-		<ul class="navbar-nav flex-row ml-md-auto d-none d-md-flex"></ul>
-		<a class="btn btn-success text-uppercase font-weight-bold" href="#js-elsa-upgrade" data-toggle="modal">ELSA PRO にアップグレードする</a>
-
-</header>
+	}
+</style>
+{%endblock%} {% block content %}
 <!-- {%if discount_code == 'HolidaySpecialJP' %}
 <section class="elsa-section text-center" style="background: #fa646b; padding: 20px; color: white;">
 	<h2  class="elsa-title-1 title font-weight-bold wow fadeInDown" style="font-size: 2rem !important;">HAPPY VALENTINE'S! BUY ONE GET ONE FREE*!</h2>
@@ -564,98 +559,28 @@
 	</div>
 </div>
 
-<footer class="elsa-footer">
-		<div class="footer-info">
-				<div class="container">
-						<div class="row">
-								<div class="col-12 col-lg-2 col-xl-4 footer-block footer-logo-block">
-										<img src="{% static "assets/v2/images/logo.png" %}" alt="Elsa Speak AI" class="elsa-footer-logo">
-								</div>
-								<div class="col-12 col-sm-6 col-md-6 col-lg-4 footer-block">
-										<div class="title text-uppercase font-weight-semibold">
-												Elsa Speak
-										</div>
-										<div class="content">
-												<p>住所 <br>
-													121 Day Street, San Francisco, CA 94131</p>
-										</div>
-								</div>
-								<div class="col-12 col-sm-6 col-md-6 col-lg-4 footer-block">
-										<div class="title text-uppercase font-weight-semibold">
-												お問い合わせ
-										</div>
-										<div class="content">
-												<p class="has-icon">
-														<i class="elsa-icon icon-email"></i>
-														<span class="font-weight-semibold">Email:</span>
-														<a href="mailto:support@elsanow.io" class="text-body">support@elsanow.io</a>
-												</p>
-										</div>
-								</div>
-								<!-- <div class="col-12 col-md-12 col-lg-4 col-xl-3 footer-block">
-										<div class="title text-uppercase font-weight-semibold">
-												Register for Newsletter
-										</div>
-										<form class="elsa-newsletter" action="" method="post">
-												<div class="input-group">
-														<input type="text" class="form-control" placeholder="Email"
-																	 aria-label="Email" aria-describedby="elsa-newsletter-button">
-														<div class="input-group-append">
-																<button class="btn btn-info" type="button" id="elsa-newsletter-button">Send</button>
-														</div>
-												</div>
-										</form>
-								</div> -->
-						</div>
-				</div>
-		</div>
-		<div class="footer-copyright d-flex">
-				<p class="copyright">
-						Elsa Speak 2018 All rights reserved
-				</p>
-				<ul class="footer-social list-unstyled d-flex mb-0">
-						<li>
-								<a href="https://www.facebook.com/elsaspeak" target="_blank" rel="noopener">
-										<i class="elsa-icon icon-facebook"></i>
-								</a>
-						</li>
-						<li>
-								<a href="https://twitter.com/elsa_speak" target="_blank" rel="noopener">
-										<i class="elsa-icon icon-twitter"></i>
-								</a>
-						</li>
-						<li>
-								<a href="https://www.instagram.com/elsa_speak" target="_blank" rel="noopener">
-										<i class="elsa-icon icon-instagram"></i>
-								</a>
-						</li>
-				</ul>
-		</div>
-</footer>
+{% endblock %}
+{% block script %}
+<script src="{% static 'assets/v2/scripts/vendor.js' %}"></script>
 
-<script src="{% static "assets/v2/scripts/vendor.js" %}"></script>
-
-<script src="{% static "assets/v2/scripts/main.js" %}"></script>
-<script src="{% static "assets/v2/scripts/countdown.js" %}"></script>
+<script src="{% static 'assets/v2/scripts/main.js' %}"></script>
+<script src="{% static 'assets/v2/scripts/countdown.js' %}"></script>
 <script type="text/javascript">
-
-		var button = document.getElementById('elsa-paypal');
-		button.addEventListener('click', function () {
-				gtag('event', 'click', {
+	var button = document.getElementById('elsa-paypal');
+	button.addEventListener('click', function() {
+			gtag('event', 'click', {
 					'event_category': 'CTA click',
 					'event_label': 'Pay with PayPal',
 					'value': 'Pay with PayPal'
-				});
-		}, false);
-		$('.btn-cta').click(function () {
-				var buttonText = jQuery(this).text();
-				gtag('event', 'click', {
+			});
+	}, false);
+	$('.btn-cta').click(function() {
+			var buttonText = jQuery(this).text();
+			gtag('event', 'click', {
 					'event_category': 'CTA click',
 					'event_label': $.trim(buttonText),
 					'value': $.trim(buttonText)
-				});
-		});
+			});
+	});
 </script>
-</body>
-
-</html>
+{% endblock %}

@@ -1,0 +1,91 @@
+{% load static %}
+<label for="select-bank" class="row">
+    <div class="method bank" style="height:73px;">
+        <input id="select-bank" type="radio" name="method" value="4" style="margin-top: 19px;">
+        <div class="circle">
+            <img src="{% static "assets/img/payment/bank.png" %}"/>
+        </div>
+        <div class="description two bank-desc">
+            <p style="padding-top: 14px;">
+                <strong>Chuyển khoản ngân hàng</strong>
+            </p>
+        </div>
+    </div>
+</label>
+<div class="row">
+    <div class="none option4">
+        <div>
+            <div class="col-xs-3 branch">
+                <button onclick="payment.showBank('VCB')">Vietcombank</button>
+            </div>
+            <div class="col-xs-3 branch">
+                <button onclick="payment.showBank('ACB')">ACB Bank</button>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 col-sm-12">
+                <p>
+                    Chuyển khoản đến
+                </p>
+            </div>
+        </div>
+        <div class="row" id="vcb-info">
+            <div class="col-md-6 col-sm-6">
+                <ul>
+                    <li>Số tài khoản: <span id="js-text-vcb">0881000466690</span></li>
+                    <li>Ngân hàng: <span>VIETCOMBANK</span></li>
+                    <li>Chi nhánh: Chi nhánh Saigon Pearl</li>
+                    <li>Người nhận: Công ty TNHH ELSA</li>
+                </ul>
+            </div>
+            <div class="col-md-4 col-sm-4">
+                <button class="js-copy" id="js-copy" data-target="#js-text-vcb"
+                        style="background: white; border: 1px solid #EEE; color:#20B1F2; margin-left:-40px; margin-top: -25px;">
+                    Sao chép
+                </button>
+            </div>
+        </div>
+        <div class="row" id="acb-info">
+            <div class="col-md-6 col-sm-6">
+                <ul>
+                    <li>Số tài khoản: <span id="js-text">201768469</span></li>
+                    <li>Ngân hàng: <span>ACB</span></li>
+                    <li>Chi nhánh: HCM hoặc sở giao dịch HCM</li>
+                    <li>Người nhận: Công ty TNHH ELSA</li>
+                </ul>
+            </div>
+            <div class="col-md-4 col-sm-4">
+                <button class="js-copy" id="js-copy" data-target="#js-text"
+                        style="background: white; border: 1px solid #EEE; color:#20B1F2; margin-left:-40px; margin-top: -25px;">
+                    Sao chép
+                </button>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 col-sm-12">
+                <p>
+                    Lời nhắn khi chuyển
+                </p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-6">
+                <ul>
+                    <li>Email của bạn</li>
+                    <li>Số điện thoại của bạn</li>
+                    <li><span>{{ lead_source }}</span> (Mã giảm giá)</li>
+                </ul>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 col-sm-12">
+                <p style="font-size: 13px; font-weight: 400; color: #737881; line-height: 27px;">
+                    Nếu nội dung chuyển khoản không được gõ ký tự đặc biệt "@";". "Hãy thay thế
+                    theo
+                    nguyên tắc: "@ => AT" "Dấu chấm => khoảng cách" <br/>
+                    Ví dụ: nguyenvanaATgmail.com, 09123 1234, <span>{{ lead_source }}</span>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

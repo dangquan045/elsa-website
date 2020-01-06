@@ -1,0 +1,1041 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="dc.language" content="vi-VN">
+    <meta name="robots" content="index,follow">
+    <meta http-equiv="content-language" content="vi">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <title>Elsa</title>
+    <meta name="author" content="ELSA SPEAK" />
+    <meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile, speak English, pronunciation, accent reduction, Elsa, ngôn ngữ,khoá,bài học,phát âm,giọng chuẩn,ngữ điệu,phiên,phương pháp,luyện tập,dịch,từ điển,dạy, học tiếng anh, học anh văn, tự học tiếng anh, tự học anh văn, tiếng anh giao tiếp, tiếng anh hàng ngày, từ vụng tiếng anh, phương pháp học tiếng anh, từ điển tiếng anh, cách đọc tiếng anh, ngu pháp tiếng anh, bài học tiếng anh, khóa học anh văn, luyện thi ielts/toeic/toefl, dạy đọc tiếng anh">
+    <meta name="keywords" content="Elsa">
+    <link rel="shortcut icon" href="{% static " assets/images/apple-icon-57x57.png " %}" type="image/x-icon">
+    <link rel="apple-touch-icon" href="{% static " assets/images/apple-icon-57x57.png " %}" type="image/x-icon">
+
+    <!-- FAVICON AND TOUCH ICONS  -->
+    <link rel="shortcut icon" href="{% static " assets/ico.ico/favicon-32x32.png " %}" type="image/x-icon">
+    <link rel="icon" href="{% static " assets/ico.ico/favicon-32x32.png " %}" type="image/x-icon">
+    <link rel="apple-touch-icon" sizes="152x152" href="{% static " assets/ico.ico/apple-icon-152x152.png " %}">
+    <link rel="apple-touch-icon" sizes="120x120" href="{% static " assets/ico.ico/apple-icon-120x120.png " %}">
+    <link rel="apple-touch-icon" sizes="76x76" href="{% static " assets/ico.ico/apple-icon-76x76.png " %}">
+    <link rel="apple-touch-icon" href="{% static " assets/ico.ico/favicon-32x32.png "%}">
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
+    <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,700&amp;subset=vietnamese" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    <!-- Owl Stylesheets -->
+    <link href="{% static " assets/vn/css/owl.carousel.min.css " %}" rel="stylesheet">
+    <link href="{% static " assets/vn/css/owl.theme.default.min.css " %}" rel="stylesheet">
+    <link href="{% static " assets/vn/css/style.css " %}?v=0.0.2" rel="stylesheet">
+    <link href="{% static " assets/vn/css/banner.css " %}" rel="stylesheet">
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-123524315-1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+        gtag('js', new Date());
+
+        gtag('config', 'UA-123524315-1');
+    </script>
+
+    <!-- Google Tag Manager -->
+    <script>
+        (function(w, d, s, l, i) {
+            w[l] = w[l] || [];
+            w[l].push({
+                'gtm.start': new Date().getTime(),
+                event: 'gtm.js'
+            });
+            var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s),
+                dl = l != 'dataLayer' ? '&l=' + l : '';
+            j.async = true;
+            j.src =
+                'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+            f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-PLTDG4D');
+    </script>
+    <!-- End Google Tag Manager -->
+    <!-- Google Tag Manager -->
+    <script>
+        (function(w, d, s, l, i) {
+            w[l] = w[l] || [];
+            w[l].push({
+                'gtm.start': new Date().getTime(),
+                event: 'gtm.js'
+            });
+            var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s),
+                dl = l != 'dataLayer' ? '&l=' + l : '';
+            j.async = true;
+            j.src =
+                'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+            f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-KRJZVD3');
+    </script>
+    <!-- End Google Tag Manager -->
+
+    <!-- Facebook Pixel Code -->
+    <script>
+        ! function(f, b, e, v, n, t, s) {
+            if (f.fbq) return;
+            n = f.fbq = function() {
+                n.callMethod ?
+                    n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+            };
+            if (!f._fbq) f._fbq = n;
+            n.push = n;
+            n.loaded = !0;
+            n.version = '2.0';
+            n.queue = [];
+            t = b.createElement(e);
+            t.async = !0;
+            t.src = v;
+            s = b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t, s)
+        }(window, document, 'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '1932551870109661');
+        fbq('track', 'PageView');
+    </script>
+    <noscript>
+        <img alt height="1" width="1" src="https://www.facebook.com/tr?id=1932551870109661&ev=PageView
+	&noscript=1" />
+    </noscript>
+
+    <!-- End Facebook Pixel Code -->
+
+</head>
+
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+        <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PLTDG4D" height="0" width="0" style="display:none;visibility:hidden"></iframe>
+    </noscript>
+    <noscript>
+        <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KRJZVD3" height="0" width="0" style="display:none;visibility:hidden"></iframe>
+    </noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    {#
+    <div class="visible-xs visible-sm banner-tet">#} {# <img alt src="{% static " assets/vn/images/banner_tet_mobile.jpg " %}" class="img-responsive">#} {#
+        <a href="#dangki" class="scrollToDangKy" id="register-mobile-left"></a>#} {#
+        <a href="#dangki" class="scrollToDangKy" id="register-mobile-right"></a>#} {##} {# </div>#} {#
+    <div class="hidden-xs hidden-sm banner-tet">#} {# <img alt src="{% static " assets/vn/images/banner-tet.jpg " %}" class="img-responsive center-block">#} {#
+        <a href="#dangki" class="scrollToDangKy" id="register-left"></a>#} {#
+        <a href="#dangki" class="scrollToDangKy" id="register-right"></a>#} {# </div>#}
+    <section id="banner">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-8 text-center">
+                    <div class="row">
+                        <div class="col-md-12 col-xs-12">
+                            <a href="#">
+                                <img alt src="{% static " assets/vn/images/logo.png " %}" class="logo">
+                            </a>
+                            <h2 class="slogann">Ai cũng có thể</h2>
+                            <h2 class="slogan">nói tiếng Anh hay</h2>
+                            <a href="#dangki" class="btn buttonred scrollToDangKy">
+								ĐĂNG KÝ NGAY
+							</a>
+
+                            <p class="rednote"><strong>
+                                {% if not is_one_year %}
+                                Tiết kiệm học phí tới 79% trong hôm nay
+                                 {% endif %}
+                            </strong></p>
+
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 col-xs-12">
+                            <div class="col-md-4 col-sm-6 col-xs-12 text-center">
+                                <center>
+                                    <img alt src="{% static " assets/vn/images/icon1.png " %}" style="height: 102px;" class="img-responsive">
+                                </center>
+                                <p class="icontext">
+                                    Ứng dụng học nói tiếng Anh tốt nhất
+                                </p>
+                            </div>
+                            <div class="col-md-4 col-sm-6 col-xs-12 text-center">
+                                <center>
+                                    <img alt src="{% static " assets/vn/images/icon2.png " %}" style="height: 102px;" class="img-responsive">
+                                </center>
+                                <p class="icontext">
+                                    Top 5 Công Nghệ AI (Trí Tuệ Nhân Tạo) Toàn Cầu
+                                </p>
+                            </div>
+                            <div class="col-md-4 col-sm-12 col-xs-12 text-center">
+                                <center>
+                                    <img alt src="{% static " assets/vn/images/icon3.png " %}" style="height: 102px;" class="img-responsive">
+                                </center>
+                                <p class="icontext">
+                                    Hơn 4,000,000 người dùng trên 101 quốc gia
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="section1">
+        <div class="container">
+            <div class="col-md-10 col-md-offset-1 col-xs-12">
+                <div class="row">
+                    <div class="col-md-12 col-xs-12 text-center">
+                        <h2 class="bancobiet"><strong>BẠN CÓ BIẾT?</strong></h2>
+                        <p class="desktop">
+                            Nhân sự với trình độ giao tiếp tiếng Anh cao cấp có thu nhập
+                            <br/>nhiều hơn 48% so với những người với trình độ tiếng Anh cơ bản?
+                            <br/>
+                            <br/> Chỉ có 22% nhân sự ở Việt Nam có năng lực tiếng Anh cao cấp?
+                        </p>
+                        <p class="mobile">
+                            Nhân sự với trình độ giao tiếp tiếng Anh cao cấp có thu nhập nhiều hơn 48% so với những người với trình độ tiếng Anh cơ bản?
+                            <br/>
+                            <br/> Chỉ có 22% nhân sự ở Việt Nam có năng lực tiếng Anh cao cấp?
+                        </p>
+                        <p class="greennote"><strong>Bạn nằm trong nhóm 22%, hay trong nhóm 78% còn lại?</strong></p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <center>
+                            <img alt src="{% static " assets/vn/images/icon4.png " %}" class="img-responsive">
+                            <h3>THƯỜNG XUYÊN</h3>
+                        </center>
+                        <br/>
+                        <div class="row ">
+                            <div class="col-md-12 col-xs-12 notpermission">
+                                <p style="min-height: 80px;">
+                                    <i class="fa fa-times"></i>&nbsp;Tự ti, hồi hộp, hay xấu hổ khi phải giao tiếp bằng tiếng Anh?
+                                </p>
+                                <p style="min-height: 109px;">
+                                    <i class="fa fa-times"></i>&nbsp;Quá bận rộn để cam kết thời gian cố định và học phí để học tiếng Anh theo phương pháp truyền thống?
+                                </p>
+                                <p style="min-height: 167px;">
+                                    <i class="fa fa-times"></i>&nbsp;Bị bỏ lại phía sau trong xu hướng toàn cầu hoá, đánh mất một số cơ hội nghề nghiệp hoặc kinh doanh do khả năng giao tiếp tiếng Anh còn hạn chế?
+                                </p>
+                                <p style="min-height: 80px;">
+                                    <i class="fa fa-times"></i>&nbsp;Muốn “xách ba-lô lên và đi” nhưng sợ không giao tiếp được khi ở nước ngoài?
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <center>
+                            <img alt src="{% static " assets/vn/images/icon5.png " %}" class="img-responsive">
+                            <h3> VÀ BẠN MUỐN ...</h3>
+                        </center>
+                        <br/>
+                        <div class="row">
+                            <div class="col-md-12 col-xs-12 permission">
+                                <p style="min-height: 80px;">
+                                    <i class="fa fa-check"></i>&nbsp;Tự tin nói tiếng Anh “như gió” – vừa rõ vừa hay
+                                </p>
+                                <p style="min-height: 109px;">
+                                    <i class="fa fa-check"></i>&nbsp;Học lúc mình rảnh, tại bất kể nơi nào mình muốn, với học phí tối ưu nhất.
+                                </p>
+                                <p style="min-height: 167px;">
+                                    <i class="fa fa-check"></i>&nbsp;Nắm bắt những cơ hội thăng tiến trong sự nghiệp; làm việc cho những công ty lớn hoặc những tập đoàn đa quốc gia; tăng thu nhập từ 48% - 100%; bán hàng hay kêu gọi đầu tư trên toàn cầu.
+                                </p>
+                                <p style="min-height: 80px;">
+                                    <i class="fa fa-check"></i>&nbsp;Vi vu vòng quanh thế giới, tự do khám phá những miền đất mới trên khắp năm châu
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row text-center">
+                    <h3>
+						<strong>Đừng để bị bỏ lại phía sau, hãy thực hiện ước mơ của mình với ELSA Speak!</strong>
+					</h3>
+                    <p class="greennote1"><strong>
+                         {% if not is_one_year %}
+                        Tiết kiệm học phí tới 79% trong hôm nay
+                        {% endif %}
+                    </strong></p>
+                    <a href="#dangki" class="btn buttonred scrollToDangKy">
+						ĐĂNG KÝ ngay
+					</a>
+                    <p class="slogan1">Nói tiếng Anh hay – thành công hơn mỗi ngày</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="section2">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-6 col-xs-12">
+                    <img alt src="{% static " assets/vn/images/phone1.png " %}" class="phoneimage">
+                </div>
+                <div class="col-md-4 col-xs-12 textbox desktop">
+                    <div class="row">
+                        <div class="col-md-12 col-xs-12">
+                            <center>
+                                <h2><strong>ELSA SPEAK LÀ GÌ?</strong></h2>
+                            </center>
+                            <p>ELSA là ứng dụng tốt nhất trên thế giới giúp bạn học nói tiếng Anh thành thạo như người bản xứ một cách hiệu quả hơn, dễ dàng hơn, tiết kiệm hơn.</p>
+                            <br/>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 col-xs-12">
+                            <div class="col-md-2 col-sm-3 col-xs-4">
+                                <center>
+                                    <img alt src="{% static " assets/vn/images/icon2.png " %}" style="height: 75px;width:auto;">
+                                </center>
+                            </div>
+                            <div class="col-md-10 col-sm-9 col-xs-8">
+                                <p style="text-align: justify;">
+                                    ​​Công nghệ Trí Tuệ Nhân Tạo (AI) của ELSA là độc quyền được phát triển riêng cho mục đích hướng dẫn người dùng phát âm tiếng Anh.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <br/>
+                    <div class="row">
+                        <div class="col-md-12 col-xs-12">
+                            <div class="col-md-2 col-sm-3 col-xs-4">
+                                <center>
+                                    <img alt src="{% static " assets/vn/images/icon6.png " %}" style="height: 55px;">
+                                </center>
+                            </div>
+                            <div class="col-md-10 col-sm-9 col-xs-8">
+                                <p style="text-align: justify;">
+                                    ​​ELSA như là gia sư bản địa trực tuyến của riêng bạn, luôn sẵn sàng giúp bạn luyện tập 24/7 với phản hồi tức thì và hướng dẫn chính xác tuyệt dối.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xs-12 textbox mobile">
+                    <div class="row">
+                        <div class="col-md-12 col-xs-12">
+                            <center>
+                                <h2><strong>ELSA SPEAK LÀ GÌ?</strong></h2>
+                            </center>
+                            <p>ELSA là ứng dụng tốt nhất trên thế giới giúp bạn học nói tiếng Anh thành thạo như người bản xứ một cách hiệu quả hơn, dễ dàng hơn, tiết kiệm hơn.</p>
+                            <br/>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 col-xs-12">
+                            <div class="col-md-2 col-sm-3 col-xs-4">
+                                <center>
+                                    <img alt src="{% static " assets/vn/images/icon2.png " %}" style="height: 75px;width:auto;">
+                                </center>
+                            </div>
+                            <div class="col-md-10 col-sm-9 col-xs-8">
+                                <p style="text-align: justify;">
+                                    ​​Công nghệ Trí Tuệ Nhân Tạo (AI) của ELSA là độc quyền được phát triển riêng cho mục đích hướng dẫn người dùng phát âm tiếng Anh.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <br/>
+                    <div class="row">
+                        <div class="col-md-12 col-xs-12">
+                            <div class="col-md-2 col-sm-3 col-xs-4">
+                                <center>
+                                    <img alt src="{% static " assets/vn/images/icon6.png " %}" style="height: 55px;">
+                                </center>
+                            </div>
+                            <div class="col-md-10 col-sm-9 col-xs-8">
+                                <p style="text-align: justify;">
+                                    ​​ELSA như là gia sư bản địa trực tuyến của riêng bạn, luôn sẵn sàng giúp bạn luyện tập 24/7 với phản hồi tức thì và hướng dẫn chính xác tuyệt dối.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="section3">
+        <div class="container">
+            <div class="row">
+                <center>
+                    <h2><strong>ELSA ĐƯỢC SÁNG CHẾ BỞI</strong></h2>
+                </center>
+                <div class="col-md-12 col-xs-12">
+                    <div class="loop owl-carousel owl-theme">
+                        <div class="item">
+                            <div class="text-center">
+                                <center>
+                                    <img alt src="{% static " assets/vn/images/ppl1.png " %}">
+                                    <h3><strong>Văn Đinh Hồng Vũ</strong></h3>
+                                </center>
+                                <p>
+                                    Thạc sỹ Giáo dục &
+                                    <br/>Quản trị kinh doanh từ Đại học
+                                    <br/>Stanford
+                                </p>
+                            </div>
+                        </div>
+                        <div class="item">
+                            <div class="text-center">
+                                <center>
+                                    <img alt src="{% static " assets/vn/images/ppl2.png " %}">
+                                    <h3><strong>Xavier Anguera</strong></h3>
+                                </center>
+                                <p>
+                                    Tiến sỹ Công nghệ Xử lý giọng
+                                    <br/> nói; 15 năm kinh nghiệm đầu
+                                    <br/> ngành với hơn 100+ công trình
+                                    <br/> nghiên cứu
+                                </p>
+                            </div>
+                        </div>
+                        <div class="item">
+                            <div class="text-center">
+                                <center>
+                                    <img alt src="{% static " assets/vn/images/ppl3.png " %}">
+                                    <h3><strong>Paul Meier</strong></h3>
+                                </center>
+                                <p>
+                                    Chuyên gia ngôn ngữ, 35+ năm
+                                    <br/> kinh nghiệm huấn luyện phát âm
+                                    <br/> cho các nhà quản trị cấp cao &
+                                    <br/> diễn viên Hollywood
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12 col-xs-12 text-center" style="margin-top: 40px;">
+                    <p><strong>Và các chuyên gia hàng đầu đến từ Silicon Valley, Châu Âu &  Châu Á</strong></p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="section4">
+        <div class="container">
+            <div class="row">
+                <center>
+                    <h2><strong>LỘ TRÌNH HỌC VỚI ELSA</strong></h2>
+                </center>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-xs-12">
+                    <div class="timeline-centered">
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">
+                                    1
+                                </div>
+
+                                <div class="timeline-label">
+                                    <h3><strong>Kiểm tra đầu vào miễn phí</strong></h3>
+                                    <p>Thiết lập lộ trình học phù hợp riêng của bạn</p>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">
+                                    2
+                                </div>
+
+                                <div class="timeline-label">
+                                    <h3><strong>Lựa chọn chủ đề yêu thích</strong></h3>
+                                    <p>Luyện nói theo chỉ dẫn của ELSA</p>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">
+                                    3
+                                </div>
+
+                                <div class="timeline-label">
+                                    <h3><strong>Mười phút mỗi ngày</strong></h3>
+                                    <p>Lặp lại bước 2, mười phút mỗi ngày, vào khung giờ quen thuộc</p>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="timeline-entry">
+                            <div class="timeline-entry-inner">
+                                <div class="timeline-icon bg-success">
+                                    3+
+                                </div>
+
+                                <div class="timeline-label">
+                                    <h3><strong>Cảm nhận sự tự tin hoàn toàn mới</strong></h3>
+                                    <p>Nắm bắt những cơ hội thành công hơn trong sự nghiệp! </p>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xs-12">
+                    <center>
+                        <img alt src="{% static " assets/vn/images/phone1.png " %}" class="img-responsive">
+                    </center>
+                </div>
+            </div>
+            <div class="row text-center">
+                <div class="col-md-12 col-xs-12">
+                    <p class="greennote1"><strong>{% if not is_one_year %}
+                        Tiết kiệm học phí tới 79% trong hôm nay
+                        {% endif %}</strong></p>
+                    <a href="#dangki" class="btn buttonred scrollToDangKy">
+						ĐĂNG KÝ NGAY
+					</a>
+                    <p class="slogan1">Ước mơ nói tiếng Anh hay - trong tầm tay với ELSA mỗi ngày!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    {% include "vn/sections/section5.html" %}
+    <section id="section6">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="row">
+                        <div class="col-md-12 col-xs-12">
+                            <center>
+                                <h2><strong>HỌC VIÊN ELSA NÓI GÌ? </strong></h2>
+                                <p class="desktop">
+                                    ELSA hiện đang được sử dùng hàng ngày bởi hơn 4,000,000 học viên,
+                                    <br/> giáo viên, trường học, và các tổ chức từ 101 quốc gia trên toàn thế giới
+                                </p>
+                                <p class="mobile">
+                                    ELSA hiện đang được sử dùng hàng ngày bởi hơn 4,000,000 học viên, giáo viên, trường học, và các tổ chức từ 101 quốc gia trên toàn thế giới
+                                </p>
+                            </center>
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top: 20px;">
+                        <div class="col-md-12 col-xs-12">
+                            <div class="customer owl-carousel owl-theme">
+                                <div class="item">
+                                    <div class="text-center">
+                                        <center>
+                                            <img alt src="{% static " assets/vn/images/ppl4.png " %}" class="img-responsive" style="max-width:171px;">
+                                            <h3><strong>Mai Nguyen</strong></h3>
+                                            <p>Brand Manager P&G</p>
+                                        </center>
+                                        <br/>
+                                        <div class="col-md-8 col-md-offset-2 col-xs-12">
+                                            <p style="text-align: justify;">
+                                                "Elsa thật sự là một ứng dụng tuyệt vời. Kỹ năng nói của tôi đã được cải thiện mỗi ngày thông qua luyện tập với Elsa."
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="item">
+                                    <div class="text-center">
+                                        <center>
+                                            <img alt src="{% static " assets/vn/images/ppl5.png " %}" class="img-responsive" style="max-width:171px;">
+                                            <h3><strong>Anh Tran</strong></h3>
+                                            <p>Founder DigiSuccess</p>
+                                        </center>
+                                        <br/>
+                                        <div class="col-md-8 col-md-offset-2 col-xs-12">
+                                            <p style="text-align: justify;">
+                                                "Trước giờ tôi cứ nghĩ tiếng Anh của mình ổn, nhưng khi học thử Elsa tôi mới biết tiếng Anh của tôi tệ như thế nào. Tôi thích Elsa bởi vì nó giúp tôi cải thiện kỹ năng một cách nhanh chóng và đầy thú vị."
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="item">
+                                    <div class="text-center">
+                                        <center>
+                                            <img alt src="{% static " assets/vn/images/ppl6.png " %}" class="img-responsive" style="max-width:171px;">
+                                            <h3><strong>Bao Thinh</strong></h3>
+                                            <p>Chuyên gia Digital Marketing</p>
+                                        </center>
+                                        <br/>
+                                        <div class="col-md-8 col-md-offset-2 col-xs-12">
+                                            <p style="text-align: justify;">
+                                                "Đây là lần đầu tiên tôi sử dụng một ứng dụng điện thoại có thể giúp tôi luyện tập và cải thiện tiếng Anh một cách nhanh chóng và dễ dàng. Cảm ơn Elsa!"
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row text-center">
+                        <div class="col-md-12 col-xs-12">
+                            <p class="greennote1"><strong>
+                                {% if not is_one_year %}
+                        Tiết kiệm học phí tới 79% trong hôm nay
+                        {% endif %}
+                            </strong></p>
+                            <a href="#dangki" class="btn buttonred scrollToDangKy">
+								ĐĂNG KÝ ngay
+							</a>
+                            <p class="slogan1">Nói tiếng Anh hay – thành công hơn mỗi ngày</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="section7">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-7 col-xs-12 pull-right text-center">
+                    <center>
+                        <h2><strong>NHỮNG CÂU HỎI THƯỜNG GẶP</strong></h2>
+                    </center>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-5 col-xs-12 desktop">
+                    <center>
+                        <img alt src="{% static " assets/vn/images/phone3.png " %}" class="img-responsive phone3">
+                    </center>
+                </div>
+                <div class="col-md-5 col-xs-12 mobile">
+                    <center>
+                        <img alt src="{% static " assets/vn/images/phone3.png " %}" class="img-responsive phone3" style="max-width:250px;">
+                    </center>
+                </div>
+                <div class="col-md-7 col-xs-12">
+                    <div class="panel-group">
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                                <h4 class="panel-title">
+												<a data-toggle="collapse" href="#collapse1">Sau khi tôi đăng ký thành viên, tôi sẽ được truy cập những gì/bài học gì?</a>
+										</h4>
+                            </div>
+                            <div id="collapse1" class="panel-collapse collapse">
+                                <div class="panel-body">
+                                    Bạn sẽ có quyền truy cập tất cả chức năng và nội dung học của ELSA, không giới hạn số lượng bài học để luyện tập. Bạn sẽ có quyền cập nhật các nội dung/bài học/ chức năng mới mỗi 2 tuần.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel-group">
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                                <h4 class="panel-title">
+												<a data-toggle="collapse" href="#collapse2">Sau khi tôi đăng ký thành viên, tôi có quyền truy cập bài học trong thời gian bao lâu?</a>
+										</h4>
+                            </div>
+                            <div id="collapse2" class="panel-collapse collapse">
+                                <div class="panel-body">
+                                    Tùy thuộc vào gói thành viên bạn đăng ký: 1-3-6 tháng; 1 năm. Quyền truy cập của bạn sẽ hết hạn ngay khi gói thành viên của bạn hết hạn. Nếu bạn đăng ký gói Trọn đời (Lifetime membership), bạn sẽ được truy cập ELSA và chính sách hỗ trợ khách hàng trọn đời.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel-group">
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                                <h4 class="panel-title">
+												<a data-toggle="collapse" href="#collapse3">Khi nào ELSA cập nhật bài học mới?</a>
+										</h4>
+                            </div>
+                            <div id="collapse3" class="panel-collapse collapse">
+                                <div class="panel-body">
+                                    ELSA cập nhật nội dung mới mỗi 2 tuần, bao gồm 10-15 bài học, xuyên suốt các chủ đề (Topics). Nếu bạn muốn đóng góp bài học/chủ đề mới cho ELSA, hãy gửi email cho chúng tôi, ELSA sẽ ghi nhận và sắp xếp chúng phù hợp cho từng đợt cập nhật bài học mới - sao cho sát với thực tế và nhu cầu của các bạn nhất
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel-group">
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                                <h4 class="panel-title">
+												<a data-toggle="collapse" href="#collapse4">ELSA có sử dụng được trên PC/Laptop không?</a>
+										</h4>
+                            </div>
+                            <div id="collapse4" class="panel-collapse collapse">
+                                <div class="panel-body">
+                                    Hiện tại, ELSA chỉ sử dụng được trên điện thoại Android/ iOS. Chưa thể sử dụng trên PC/Laptop và điện thoại hệ điều hành Blackberry, Window phone. Trong tương lai, ELSA sẽ cố gắng cải tiến để phục vụ người dùng tốt nhất. Theo dõi cập nhật tin tức từ ELSA tại blog
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel-group">
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                                <h4 class="panel-title">
+												<a data-toggle="collapse" href="#collapse5">Làm sao để biết các chương trình ưu đãi của ELSA?</a>
+										</h4>
+                            </div>
+                            <div id="collapse5" class="panel-collapse collapse">
+                                <div class="panel-body">
+                                    Về các chương trình ưu đãi của ELSA, ELSA thường xuyên chạy các chương trình ưu đãi/ khuyến mãi vào những dịp đặc biệt trong năm như Ngày lễ của Mẹ, ngày quốc tế Thiếu Nhi,..v.v. Bạn có thể theo dõi trên các kênh truyền thông của ELSA như: ELSA Speak Facebook page, ELSA Speak Vietnam Facebook page, Email (tài khoản đăng ký với ELSA app)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel-group">
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                                <h4 class="panel-title">
+												<a data-toggle="collapse" href="#collapse6">Tôi đã mua mã kích hoạt nhưng vô tình xóa ELSA ra khỏi máy. Liệu có tải lại và dùng tiếp không? Nếu tôi đổi máy mới thì có sử dụng ELSA tiếp được không?</a>
+										</h4>
+                            </div>
+                            <div id="collapse6" class="panel-collapse collapse">
+                                <div class="panel-body">
+                                    Được. Bạn chỉ cần tải lại ( Android, iOS) và đăng nhập bằng tài khoản Pro (Pro account), nhấn Khôi phục mua hàng - Restore purchase (Profile - Hồ Sơ => Get ELSA Pro => Khôi phục mua hàng - Restore purchase) và làm theo hướng dẫn. Tải khoản của bạn sẽ tự động cập nhật.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel-group">
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                                <h4 class="panel-title">
+												<a data-toggle="collapse" href="#collapse7">Có phải khi tôi thanh toán thì app sẽ tự động cập nhật thành tài khoản PRO không? Sau khi thanh toán tôi sẽ nhận được gì ?</a>
+										</h4>
+                            </div>
+                            <div id="collapse7" class="panel-collapse collapse">
+                                <div class="panel-body">
+                                    Về thắc mắc của bạn: Nếu bạn thanh toán trực tiếp qua app (Trường hợp bạn có thẻ tín dụng kết nối trực tiếp với Google/iTune) thì app sẽ tự động cập nhật trực tiếp. Nếu bạn thanh toán qua Paypal hoặc chuyển khoản qua ngân hàng (trong trường hợp bạn thanh toán thông qua Discount link của một giáo viên nào đó). ELSA sẽ gửi mã kích hoạt và hướng dẫn qua email của bạn. Bạn chỉ cần làm theo hướng dẫn và ELSA app sẽ cập nhật qua PRO ngay.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel-group">
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                                <h4 class="panel-title">
+												<a data-toggle="collapse" href="#collapse8">Tôi có thể sử dụng ELSA trên iPad hay máy tính bảng Android không?</a>
+										</h4>
+                            </div>
+                            <div id="collapse8" class="panel-collapse collapse">
+                                <div class="panel-body">
+                                    Vâng tất nhiên rồi. Tuy nhiên, hãy lưu ý riêng với iPad, hãy tải ELSA từ iTune store (như iPhone vậy). ELSA chưa hỗ trợ tối đa cho các thiết bị màn hình lớn nên một số design có thể gặp lỗi. Vì vậy, để đạt chất lượng tốt nhất, hãy sử dụng ELSA với iPhone hay điện thoại Android.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer id="dangki">
+        <div class="container">
+            <div class="row">
+                <div class="form-holder col-md-10 col-md-offset-1 col-xs-12">
+                    {% if is_one_year %}
+                    <form id="payment-form" action="/new-payment" method="POST">
+                        <div class="row" style="margin-bottom: 10px;">
+                            <div class="col-md-12 col-xs-12 pull-right text-center">
+                                <center>
+                                    <h2>
+                                             <strong> ĐĂNG KÝ LIỀN TAY<br/>
+                                             NHẬN NGAY ƯU ĐÃI
+                                                 <img alt width="70" height="70" src="{% static "assets/vn/images/20.png" %}"  style="position: absolute;top: 20px;margin-left: 10px;">
+                                             </strong>
+
+                                         </h2>
+                                    <p><strong>NHANH TAY LÊN! THỜI GIAN CHỈ CÒN:</strong></p>
+                                </center>
+                                <div id="countdown"></div>
+                            </div>
+                        </div>
+                        {% else %}
+                        <form id="payment-form" action="/new-payment" method="POST">
+
+                            <div class="row" style="margin-bottom: 10px;">
+                                <div class="col-md-12 col-xs-12 pull-right text-center">
+                                    <center>
+                                        <h2>
+                                             <strong> ĐĂNG KÝ LIỀN TAY<br/>
+                                             NHẬN NGAY ƯU ĐÃI
+                                                 <img alt width="70" height="70" src="{% static "assets/vn/images/79.png" %}"  style="position: absolute;top: 20px;margin-left: 10px;">
+                                             </strong>
+
+                                         </h2>
+                                        <p><strong>NHANH TAY LÊN! THỜI GIAN CHỈ CÒN:</strong></p>
+                                    </center>
+                                    <div id="countdown"></div>
+                                </div>
+                            </div>
+                            {% endif %}
+
+                            <div class="row">
+                                <div class="col-md-12 col-xs-12 formbox">
+                                    <div class="col-md-4 col-xs-12">
+                                        <div class="row">
+                                            <div class="col-md-12 col-sm-6 col-xs-12">
+                                                {% if is_one_year %}
+
+                                                <input type="hidden" name="membership" value="one_year_credit" id="one_year_credit" style="box-shadow: none;border:0;">
+                                                <p style="color: red">
+                                                    Học phí 1 năm chỉ còn <del>989,000</del>
+                                                    <b style="font-size: 28px">895,000 </b>vnd
+                                                </p>
+                                                {% else %}
+                                                <p style="color: red">
+                                                    Học phí không giới hạn chỉ còn <del>9,125,000</del>
+                                                    <b style="font-size: 28px">1,995,000 </b>vnd
+                                                </p>
+                                                {% endif %}
+                                                <div class=" text-center permission" style="padding-left: 0;">
+                                                    <ul class="list-unstyled text-left" style="font-size: 20px;">
+                                                        <li>
+                                                            <i class="fa fa-check"></i>
+                                                            <strong>Lộ trình</strong> học chuyên biệt, bài bản
+                                                        </li>
+                                                        <li>
+                                                            <i class="fa fa-check"></i>
+                                                            <strong>6000+</strong> bài tập phát âm
+                                                        </li>
+                                                        <li>
+                                                            <i class="fa fa-check"></i>
+                                                            <strong>29+</strong> chủ đề đa dạng & thân thuộc, cập nhật thường xuyên
+                                                        </li>
+                                                        <li>
+                                                            <i class="fa fa-check"></i>
+                                                            <strong>Từ điển phát âm</strong> độc đáo
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-8 col-xs-12">
+                                        <div class="row" style="margin-bottom: 20px;">
+                                            <div class="col-md-12 col-xs-12">
+                                                <input type="text" placeholder="Tên *" class="form-control" id="name" name="name" required>
+                                            </div>
+                                        </div>
+                                        <div class="row" style="margin-bottom: 20px;">
+                                            <div class="col-md-12">
+                                                <input type="tel" placeholder="Số điện thoại *" minlength="8" maxlength="15" class="form-control" id="mobile" name="phone" required>
+                                            </div>
+                                        </div>
+                                        <div class="row" style="margin-bottom: 20px;">
+                                            <div class="col-md-12">
+                                                <input type="email" placeholder="Email *" class="form-control" id="email" name="email" required>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div id="msg-err" class="col-md-12 ">
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <input type="hidden" name="facebook_adset" value="{{facebook_adset}}">
+                                    <input type="hidden" name="source" value="{{source}}">
+                                    <input type="hidden" name="campaign" value="{{campaign}}">
+                                    <input type="hidden" name="term" value="{{term}}">
+									<input type="hidden" name="content" value="{{content}}">
+                                    <input type="hidden" name="lead_source" value="{{lead_source}}">
+                                    <input type="hidden" name="discount_code" value="{{discount_code}}">
+                                    <!-- <div class="col-md-8 col-xs-12 mobile">
+									<div class="row" style="margin-bottom: 10px;">
+										<div class="col-md-12 col-xs-12" >
+												<input type="text" placeholder="Tên *" class="form-control" name="First Name" required>
+											</div>
+									</div>
+									<div class="row" style="margin-bottom: 10px;">
+										<div class="col-md-12">
+												<input type="tel" placeholder="Số điện thoại *" class="form-control" id="mobile" name="Phone" required>
+											</div>
+									</div>
+									<div class="row" style="margin-bottom: 10px;">
+										<div class="col-md-12">
+												<input type="email" placeholder="Email *" class="form-control" id="email" name="Email" required>
+											</div>
+									</div>
+								</div> -->
+                                </div>
+                            </div>
+                            <!-- <div style="display: none;">
+							<select name='Lead Source'>
+								<option selected value='LP_LIFETIME'>LP_LIFETIME</option>
+							</select>
+						</div> -->
+                            <div class="row text-center">
+                                <button type="button" class="btn buttonred " id="load" data-loading-text="<i class='fa fa-circle-o-notch fa-spin'></i> Đang xử lý">
+                                    ĐĂNG KÝ NGAY
+                                </button>
+                                <br/>
+                                <br/>
+                                <br/>
+                                <p class="note">
+                                    Ước mơ nói tiếng Anh hay - trong tầm tay với ELSA mỗi ngày!
+                                </p>
+                            </div>
+                        </form>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3 col-xs-12 desktop" style="margin-top: 40px;">
+                    <center>
+                        <img alt src="{% static " assets/vn/images/logo.png " %}" class="img-responsive" style="max-height: 93px;">
+                    </center>
+                </div>
+                <div class="col-md-3 col-sm-12 col-xs-12 mobile" style="margin:20px 0;">
+                    <center>
+                        <img alt src="{% static " assets/vn/images/logo.png " %}" class="img-responsive" style="max-height: 93px;">
+                    </center>
+                </div>
+                <div class="col-md-3 col-sm-12 col-xs-12 mobile" style="margin:20px 0;">
+                    <div class="row">
+                        <div class="col-xs-9 col-xs-offset-2 col-sm-12">
+                            <div class="col-md-12 col-sm-6 col-xs-12 text-left" style="margin-bottom: 20px;">
+                                <img alt src="{% static " assets/vn/images/icon13.png " %}" class="img-responsive" style="display: inline;">&nbsp; 0904 065 063
+                            </div>
+                            <div class="col-md-12 col-sm-6 col-xs-12 text-left" style="margin-bottom: 20px;">
+                                <img alt src="{% static " assets/vn/images/icon13.png " %}" class="img-responsive" style="display: inline;"> support@elsanow.io
+                            </div>
+                            <div class="col-md-12 col-sm-6 col-xs-12 text-left">
+                                <img alt src="{% static " assets/vn/images/icon14.png " %}" class="img-responsive" style="display: inline;"> elsaspeakvn
+                            </div>
+                        </div>
+                    </div>
+                    <br/>
+                </div>
+
+                <div class="col-md-3 col-xs-12 desktop" style="margin-top: 50px;">
+                    <ul class="footercontact">
+                        <li style="margin-bottom: 20px;">
+							<a href="tel:1900 633 413">
+								<img alt src="{% static "assets/vn/images/icon13.png" %}" class="img-responsive" style="display: inline;">&nbsp;
+								Tổng đài CSKH: 1900 633 413
+							</a>
+						</li>
+						<li style="margin-bottom: 20px;">
+							<a href="tel:0904065063">
+								<img alt src="{% static "assets/vn/images/icon13.png" %}" class="img-responsive" style="display: inline;">&nbsp;
+								Tư vấn chương trình học: +84 904 065 063
+							</a>
+						</li>
+                        <li style="margin-bottom: 20px;">
+                            <img alt src="{% static " assets/vn/images/icon13.png " %}" class="img-responsive" style="display: inline;">&nbsp; support@elsanow.io
+                        </li>
+                        <li>
+                            <img alt src="{% static " assets/vn/images/icon14.png " %}" class="img-responsive" style="display: inline;">&nbsp; elsaspeakvn
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-md-6 col-xs-12">
+                    <div class="partner owl-carousel owl-theme">
+                        <div class="item">
+                            <center>
+                                <!-- <a href="https://news.zing.vn/ung-dung-tieng-anh-cua-nguoi-viet-duoc-forbes-ca-ngoi-post678162.html "><img alt src="{% static "assets/vn/images/zingofficial.png" %}" class="img-responsive" style="max-height:39px;width: auto;"></a> -->
+                                <img alt src="{% static " assets/vn/images/zingofficial.png " %}" class="img-responsive" style="max-height:39px;width: auto;">
+                            </center>
+                            <br/>
+                            <center>
+                                <!-- <a href="http://500.co/"><img alt src="{% static "assets/vn/images/500black.png" %}" class="img-responsive" style="max-height:37px;width: auto;"></a> -->
+                                <img alt src="{% static " assets/vn/images/500black.png " %}" class="img-responsive" style="max-height:37px;width: auto;">
+                            </center>
+                            <br/>
+                            <center>
+                                <!-- <a href="http://ictnews.vn/khoi-nghiep/phan-mem-tieng-anh-cua-viet-nam-chinuen-thang-tai-cuoc-thi-khoi-nghiep-o-my-136166.ict"><img alt src="{% static "assets/vn/images/ictnews.png" %}" class="img-responsive" style="max-height:32px;width: auto;margin-top: 10px;"></a> -->
+                                <img alt src="{% static " assets/vn/images/ictnews.png " %}" class="img-responsive" style="max-height:32px;width: auto;margin-top: 10px;">
+                            </center>
+                            <br/>
+                            <center>
+                                <!-- <a href="http://kenh14.vn/bao-my-het-loi-ca-ngoi-ung-dung-hoc-tieng-anh-cua-co-gai-nguoi-viet-20160901125935953.chn"><img alt src="{% static "assets/vn/images/kenh14.png" %}" class="img-responsive" style="max-height:53px;width: auto;"></a> -->
+                                <img alt src="{% static " assets/vn/images/kenh14.png " %}" class="img-responsive" style="max-height:53px;width: auto;">
+                            </center>
+                        </div>
+                        <div class="item">
+                            <center>
+                                <!-- <a href="http://venturebeat.com/2016/06/25/this-app-teaches-people-a-midwestern-accent/"><img alt src="{% static "assets/vn/images/vb.png" %}" class="img-responsive" style="max-height: 28px;width: auto;"></a> -->
+                                <img alt src="{% static " assets/vn/images/vb.png " %}" class="img-responsive" style="max-height: 28px;width: auto;">
+                            </center>
+                            <br/>
+                            <center>
+                                <!-- <a href="https://www.forbes.com/sites/chynes/2016/08/30/the-app-using-artificial-intelligence-to-improve-english-speaking-skills/"><img alt src="{% static "assets/vn/images/forbes.png" %}" class="img-responsive" style="max-height: 47px;width: auto;margin-top: 10px;"></a> -->
+                                <img alt src="{% static " assets/vn/images/forbes.png " %}" class="img-responsive" style="max-height: 47px;width: auto;margin-top: 10px;">
+                            </center>
+                            <br/>
+                            <center>
+                                <!-- <a href="https://tinhte.vn/threads/android-beta-elsa-choi-game-de-noi-tieng-anh-tot-hon.2539225/ "><img alt src="{% static "assets/vn/images/tinhte.png" %}" class="img-responsive" style="max-height: 42px;width: auto;"></a> -->
+                                <img alt src="{% static " assets/vn/images/tinhte.png " %}" class="img-responsive" style="max-height: 42px;width: auto;">
+                            </center>
+                            <br/>
+                            <center>
+                                <!-- <a href="https://ybox.vn/hoc-tap/elsa-speak-ung-dung-giup-ban-ban-tieng-anh-chuan-nhu-nguoi-ban-ngu-300168"><img alt src="{% static "assets/vn/images/yboxvn.png" %}" class="img-responsive" style="max-height:26px;width: auto;margin-top: 5px;"></a> -->
+                                <img alt src="{% static " assets/vn/images/yboxvn.png " %}" class="img-responsive" style="max-height:26px;width: auto;margin-top: 5px;">
+                            </center>
+                        </div>
+                        <div class="item">
+                            <center>
+                                <!-- <a href="http://sxswedu.com/news/2016/elsa-announced-winner-sxswedu-2016-launch-competition"><img alt src="{% static "assets/vn/images/sxsw.png" %}" class="img-responsive" style="max-height:25px;width: auto;"></a> -->
+                                <img alt src="{% static " assets/vn/images/sxsw.png " %}" class="img-responsive" style="max-height:25px;width: auto;">
+                            </center>
+                            <br/>
+                            <center>
+                                <!-- <a href="http://lifehacker.com/elsa-is-a-pronunciation-coach-for-non-english-speakers-1782308051"><img alt src="{% static "assets/vn/images/lifehacker.png" %}" class="img-responsive" style="max-height:24px;width: auto;margin-top: 20px;"></a> -->
+                                <img alt src="{% static " assets/vn/images/lifehacker.png " %}" class="img-responsive" style="max-height:24px;width: auto;margin-top: 20px;">
+                            </center>
+                            <br/>
+                            <center>
+                                <!-- <a href="https://vnexpress.net/tin-tuc/giao-duc/hoc-tieng-anh/forbes-danh-gia-cao-phan-mem-hoc-tieng-anh-made-in-vietnam-3461685.html"><img alt src="{% static "assets/vn/images/vnexpress.png" %}" class="img-responsive" style="margin-top: 15px;"></a> -->
+                                <img alt src="{% static " assets/vn/images/vnexpress.png " %}" class="img-responsive" style="margin-top: 15px;">
+                            </center>
+                            <br/>
+                            <center>
+                                <!-- <a href="https://tuoitrenews.vn/business/33688/two-vietnamese-app-developers-crowned-champions-at-us-eduinnovation-contest"><img alt src="{% static "assets/vn/images/tt.png" %}" class="img-responsive" style="max-height:30px;width: auto;margin-top: 15px;"></a> -->
+                                <img alt src="{% static " assets/vn/images/tt.png " %}" class="img-responsive" style="max-height:30px;width: auto;margin-top: 15px;">
+                            </center>
+                        </div>
+                        <div class="item">
+                            <center>
+                                <!-- <a href="https://www.yahoo.com/tech/adopt-accent-downloading-app-115541175.html"><img alt src="{% static "assets/vn/images/yf.png" %}" class="img-responsive" style="max-height:82px;width: auto;margin-top: -30px;"></a> -->
+                                <img alt src="{% static " assets/vn/images/yf.png " %}" class="img-responsive" style="max-height:82px;width: auto;margin-top: -30px;">
+                            </center>
+                            <br/>
+                            <center>
+                                <!-- <a href="http://mashable.com/2016/06/25/7-cant-miss-apps-bittorrent-now/#hPtbUdWkqmqr"><img alt src="{% static "assets/vn/images/mashable.png" %}" class="img-responsive" style="max-height:21px;width: auto;margin-top: -5px;"></a> -->
+                                <img alt src="{% static " assets/vn/images/mashable.png " %}" class="img-responsive" style="max-height:21px;width: auto;margin-top: -5px;">
+                            </center>
+                            <br/>
+                            <center>
+                                <!-- <a href="http://nghenhinvietnam.vn/tin-tuc/ung-dung-ren-tieng-anh-cua-2-co-gai-viet-tao-ky-tich-tren-dat-my-10281.html"><img alt src="{% static "assets/vn/images/nghenhin.png" %}" class="img-responsive" style="max-height:21px;width: auto;margin-top: 20px;"></a> -->
+                                <img alt src="{% static " assets/vn/images/nghenhin.png " %}" class="img-responsive" style="max-height:21px;width: auto;margin-top: 20px;">
+                            </center>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="{% static " assets/vn/js/jquery.min.js " %}"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <script src="{% static " assets/vn/js/owl.carousel.min.js " %}"></script>
+    <script src="{% static " assets/vn/js/myscript.js " %}"></script>
+    <script src="{% static " assets/js/moment.js " %}"></script>
+    <script src="{% static " assets/vn/js/jquery.countdown.min.js " %}"></script>
+    <script src="{% static " assets/vn/js/logs.js " %}"></script>
+    <script type="text/javascript">
+        logs.send('Sync PageViews to facebook pixel');
+        window._mfq = window._mfq || [];
+        (function() {
+            var mf = document.createElement("script");
+            mf.type = "text/javascript";
+            mf.async = true;
+            mf.src = "//cdn.mouseflow.com/projects/d50708cf-f66e-4a59-ace1-aa17c6c30936.js";
+            document.getElementsByTagName("head")[0].appendChild(mf);
+        })();
+    </script>
+    <script type="text/javascript">
+        var today = moment();
+        var tomorrow = moment(today).add(1, 'days').format("YYYY/MM/DD");
+        $('#countdown').countdown(tomorrow, function(event) {
+            var html = '<div class="label-time">%D <div class="text">ngày</div></div>' +
+                '<div class="label-time">%H <div class="text">giờ</div></div>' +
+                '<div class="label-time">%M <div class="text">phút</div></div>' +
+                '<div class="label-time">%S <div class="text">giây</div></div>';
+            $(this).html(event.strftime(html));
+        });
+    </script>
+    <script type="text/javascript" src="https://crm.zoho.com/crm/javascript/zcga.js">
+    </script>
+</body>
+
+</html>

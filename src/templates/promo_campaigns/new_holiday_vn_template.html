@@ -47,6 +47,7 @@
 		}(window, document, 'script',
 			'https://connect.facebook.net/en_US/fbevents.js');
 		fbq('init', '{{pixel_id}}');
+		fbq('init', '325175681738700');
 		fbq('track', 'PageView');
 	</script>
 	<noscript>
@@ -109,6 +110,7 @@
 						</div> -->
 				</div>
 				<div class="elsa-pricing text-center">
+						<input type="hidden" name="lead_source" value="{{lead_source}}">
 						<div class="row no-gutters">
 								<div class="col-12 col-lg-6 order-lg-2 order-1">
 										<div class="item item-2 item-highlighted bg-white wow fadeInUp">
@@ -435,8 +437,14 @@
 												</p>
 												<p class="has-icon">
 														<i class="elsa-icon icon-phone"></i>
-														<span class="font-weight-semibold">Hotline:</span>
-																										<a href="tel:+84904065063" class="text-body">0904 065 063</a>
+														<span class="font-weight-semibold">Tổng đài CSKH:</span>
+														<a href="tel:1900633413" class="text-body">1900 633 413</a>
+
+												</p>
+												<p class="has-icon">
+														<i class="elsa-icon icon-phone"></i>
+														<span class="font-weight-semibold">Tư vấn chương trình học:</span>
+														<a href="tel:+84904065063" class="text-body">+84 904 065 063</a>
 
 												</p>
 										</div>
@@ -477,8 +485,8 @@
 <script src="{% static "assets/v2/scripts/countdown.js" %}?t=154106591"></script>
 <script src="{% static "assets/vn/js/logs.js" %}"></script>
 <script type="text/javascript">
-            logs.send('Sync PageViews to facebook pixel from landing page {{ discount_code }}');
-    var STATIC_LINK = '/';
+			logs.send('Sync PageViews to facebook pixel from landing page {{ discount_code }}');
+	var STATIC_LINK = '/';
 		$('.btn-cta').click(function () {
 				var buttonText = jQuery(this).text();
 				gtag('event', 'click', {

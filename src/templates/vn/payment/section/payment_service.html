@@ -1,0 +1,103 @@
+{% load static %}
+<script type="text/javascript">
+    var RECORD_ID = "{{record_id}}";
+    var RECORD_NAME = "{{name}}";
+    var RECORD_EMAIL = "{{email}}";
+    var RECORD_PHONE = "{{phone}}";
+    var DISCOUNT_CODE = "{{discount_code}}";
+    var LEAD_SOURCE = "{{lead_source|default:''}}";
+    var MEMBERSHIP = "{{membership}}";
+    var PRICE = "{{price|default:''}}";
+    var is_mobile = "{{is_mobile}}";
+    var type = "{{type}}";
+    var momo_url = "{{momo_url|default:''}}";
+    // for lead views with POST method (payment-form submition), the GET method is intended for get momo url (that helps solving custom price issues)
+    // 2 exceptions are PaymentLead and PaymentDeal that use GET method for Customer Care to instruct user purchasing, 
+    // so can not use GET method on same view again -> using default get-momo-url api
+    {% if request.method == 'GET' %}
+        var momo_url_api = '/get-momo-url';
+    {% else %}
+        var momo_url_api = location.pathname;
+    {% endif %}
+    
+</script>
+
+<script src="{% static "assets/v2/scripts/mservice_payment_copy.js" %}?v=0.1.4"></script>
+
+<script>
+    $(document).ready(function () {
+        $("#discount-button").click(function () {
+            $('#apply-discount-message').text('');
+            $('#apply-discount-message').hide();
+            if (payment.method === 3) {
+                $('#apply-discount-message').text('Mã giảm giá không áp dụng cho Paypal');
+                $('#apply-discount-message').show();
+                return;
+            };
+            voucher = $('#discount-input').val();
+            console.log(voucher);
+            let method = '';
+            if (payment.method === 1) {
+                method = 'payoo';
+            } else if (payment.method === 2) {
+                method = 'momo';
+            } else if (payment.method === 3) {
+                method = 'paypal';
+            } else if (payment.method === 5) {
+                method = 'cod'
+            } else {
+                method = 'bank'
+            }
+            $.post(
+                '/check-discount',
+                {
+                    'voucher': voucher,
+                    'currency': 'vnd',
+                    'discount_code': "{{discount_code}}",
+                    'lead_source': "{{lead_source|default:''}}",
+                    'membership': "{{membership}}",
+                    'price': payment.pay_price,
+                    'email': "{{email}}",
+                    'phone': "{{phone}}",
+                    'crm_id': "{{record_id}}",
+                    'name': "{{name}}",
+                    'type': "{{type}}",
+                    'method': method
+                },
+                function(data, status, xhr) {
+                    // alert(data);
+                    if (data['is_valid']) {
+                        payment.orderInformation['voucher'] = voucher;
+                        payment.orderInformation['voucher_apply_price'] = data['new_price'];
+                        $('#total_pay').text(parseInt(data['new_price']).toLocaleString('it-IT', {style: 'currency', currency: 'VND'}));
+                        if (data['momo_url'] != ""){
+                            payment.orderInformation['momo_url'] = data['momo_url']
+                        }
+                        $('form#frmPayByPayoo input[name=OrdersForPayoo]').val(data.order_for_payoo);
+                        $('form#frmPayByPayoo input[name=CheckSum]').val(data.payoo_checksum);
+                        let message = data['is_valid'];
+                        message = message.replace('Applied', 'Áp dụng thành công!')
+                        $('#apply-discount-message').text(message);
+                        $('#apply-discount-message').css("color", "green");
+                        $('#apply-discount-message').show();
+                    } else {
+                        let message = data['message'];
+                        message = message.replace('Non-existed code', 'Mã giảm giá không tồn tại')
+                        message = message.replace('The discount code', 'Mã giảm giá')
+                        message = message.replace(' not work for', ' không áp dụng cho')
+                        message = message.replace(' the lead_source', ' chương trình')
+                        message = message.replace(' the prefix', ' chương trình')
+                        message = message.replace(' the currency', ' đồng tiền')
+                        message = message.replace(' the method', ' phương thức')
+                        message = message.replace(' now', ' hiện tại')
+                        message = message.replace(' cod', ' thanh toán khi nhận hàng')
+                        $('#apply-discount-message').text(message);
+                        $('#apply-discount-message').css("color", "red");
+                        $('#apply-discount-message').show();
+                    }
+                }
+            );
+        });
+    });
+
+</script>

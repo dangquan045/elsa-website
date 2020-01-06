@@ -45,8 +45,10 @@
 			s.parentNode.insertBefore(t, s)
 		}(window, document, 'script',
 			'https://connect.facebook.net/en_US/fbevents.js');
-		 fbq('init', '198696830756566');
-		fbq('track', 'PageView');
+			 fbq('init', '198696830756566');
+			fbq('init', '1932551870109661');
+			fbq('init', '325175681738700');
+			fbq('track', 'PageView');
 		 // fbq('track', 'AddToCart');
 	</script>
 	<noscript>
@@ -146,10 +148,10 @@
 														</div>
 														{%if country != 'IN'%}
 														<div class="sale-price text-success font-weight-bold">
-																$98.99
+																{{"$98.99"| convert_discount_price:country}}
 														</div>
 														<div class="original-price text-line-through text-secondary">
-																$494.99
+																{{"$494.99" | convert_original_price:country}}
 														</div>
 														{%else %}
 														<div class="sale-price text-success font-weight-bold">
@@ -188,7 +190,12 @@
 																						<div class="elsa-sale-badge font-weight-bold text-uppercase bg-info">
 														Discount
 														<br/>
-														<span class="rate">20%</span>
+														{%if country == 'TH' %}
+															<span class="rate">10%</span>
+														{%else%}
+															<span class="rate">20%</span>
+														{%endif%}
+
 												</div>
 												<div class="elsa-pricing-info">
 														<div class="name text-dark font-weight-semibold">
@@ -196,10 +203,11 @@
 														</div>
 														{%if country != 'IN'%}
 															<div class="sale-price text-info font-weight-bold">
-																	$59.99
+																	{{"$35.99"| convert_discount_price:country}}
 															</div>
 															<div class="original-price text-line-through text-secondary">
-																	$74.99
+																	{{"$44.99" | convert_original_price:country}}
+
 															</div>
 														{%else%}
 															<div class="sale-price text-info font-weight-bold">
@@ -416,9 +424,9 @@
 								<h4 class="subtitle font-weight-semibold mb-2">ELSA PRO pack for lifetime</h4>
 								<div class="price clearfix">
 									{%if country != 'IN'%}
-									<span class="sale-price text-success font-weight-bold float-left mr-2">$98.99</span>
+									<span class="sale-price text-success font-weight-bold float-left mr-2">{{"$98.99"| convert_discount_price:country}}</span>
 									<span class="original-price text-secondary text-line-through float-left">
-										$494.99</span>
+										{{"$494.99" | convert_original_price:country}}</span>
 									{%else%}
 									<span class="sale-price text-success font-weight-bold float-left mr-2">
 										{{"$79.99"| convert_discount_price:country}}
@@ -441,9 +449,9 @@
 								<h4 class="subtitle font-weight-semibold mb-2">ELSA PRO pack for 1-year</h4>
 								<div class="price clearfix">
 									{%if country != 'IN'%}
-									<span class="sale-price text-info font-weight-bold float-left mr-2">$59.99</span>
+									<span class="sale-price text-info font-weight-bold float-left mr-2">{{"$35.99"| convert_discount_price:country}}</span>
 									<span class="original-price text-secondary text-line-through float-left">
-										$74.99</span>
+										{{"$44.99" | convert_original_price:country}}</span>
 									{%else%}
 									<span class="sale-price text-info font-weight-bold float-left mr-2">
 										{{"$23.99"| convert_discount_price:country}}
@@ -455,7 +463,11 @@
 								</div>
 								<div class="text font-weight-semibold mt-1">
 									Saving
-									<span class="text-info">20%</span>
+									{%if country == 'TH' %}
+										<span class="text-info">10%</span>
+									{%else%}
+										<span class="text-info">20%</span>
+									{%endif%}
 								</div>
 							</a>
 						</div>

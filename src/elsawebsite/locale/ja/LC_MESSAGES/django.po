@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2019-10-25 09:13+0000\n"
+"POT-Creation-Date: 2019-12-20 01:59+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,417 +18,510 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: elsawebsite/settings.py:258
+#: elsawebsite/settings.py:271
 msgid "English"
 msgstr ""
 
-#: elsawebsite/settings.py:259
+#: elsawebsite/settings.py:272
 msgid "表示言語"
 msgstr ""
 
-#: elsawebsite/settings.py:260
+#: elsawebsite/settings.py:273
 msgid "Tiếng Việt"
 msgstr ""
 
-#: templates/pages/b2b/index.html:51
+#: elsawebsite/urls.py:327
+msgid "^contact/"
+msgstr "^contact/"
+
+#: elsawebsite/urls.py:328
+msgid "^promembership/"
+msgstr "^promembership/"
+
+#: elsawebsite/urls.py:336
+msgid "^product-b2b/"
+msgstr "^product-b2b/"
+
+#: elsawebsite/urls.py:337
+msgid "^success-stories/"
+msgstr "^success-stories/"
+
+#: elsawebsite/urls.py:338
+msgid "^about-us/"
+msgstr "^about-us/"
+
+#: elsawebsite/urls.py:339
+msgid "^introduce/"
+msgstr "introduce/"
+
+#: elsawebsite/urls.py:340
+msgid "^career/"
+msgstr "^career/"
+
+#: elsawebsite/urls.py:341
+msgid "^product-learn-english-elsa-speak/"
+msgstr "^product-learn-english-elsa-speak/"
+
+#: elsawebsite/urls.py:342
+msgid "^faq/"
+msgstr "^faq/"
+
+#: templates/pages/b2b/index.html:60
 msgid "B2B Solution"
 msgstr ""
 
-#: templates/pages/b2b/index.html:52 templates/pages/base.html:184
-#: templates/pages/base.html:197 templates/pages/base.html:210
+#: templates/pages/b2b/index.html:63 templates/pages/base.html:263
+#: templates/pages/base.html:280 templates/pages/base.html:297
+#: templates/pages/v2/404.html:89 templates/pages/v2/404.html:102
+#: templates/pages/v2/404.html:115
 msgid "About us"
 msgstr "ELSAについて"
 
-#: templates/pages/b2b/index.html:53
+#: templates/pages/b2b/index.html:68
 msgid "REQUEST A DEMO"
 msgstr ""
 
-#: templates/pages/b2b/index.html:82
+#: templates/pages/b2b/index.html:102
 msgid "DON’T LET ENGLISH HINDER <br/>YOUR BUSINESS GROWTH!"
 msgstr ""
 
-#: templates/pages/b2b/index.html:83
+#: templates/pages/b2b/index.html:103
 msgid ""
 "Increase revenue, productivity, and people capability <br/>with ELSA’s 3-"
 "in-1 English training solution."
 msgstr ""
 
-#: templates/pages/b2b/index.html:85 templates/pages/b2b/index.html:473
+#: templates/pages/b2b/index.html:105 templates/pages/b2b/index.html:497
 msgid "Request A Demo"
 msgstr ""
 
-#: templates/pages/b2b/index.html:103
+#: templates/pages/b2b/index.html:123
 msgid "Did you know"
 msgstr ""
 
-#: templates/pages/b2b/index.html:114
+#: templates/pages/b2b/index.html:134
 msgid ""
 "English training is a smart investment in career development and business "
 "growth!"
 msgstr ""
 
-#: templates/pages/b2b/index.html:124
+#: templates/pages/b2b/index.html:144
 msgid "ENGLISH TRAINING IS NOT EASY!"
 msgstr ""
 
-#: templates/pages/b2b/index.html:126
+#: templates/pages/b2b/index.html:146
 msgid "Is your company facing any of these challenges?"
 msgstr ""
 
-#: templates/pages/b2b/index.html:136
+#: templates/pages/b2b/index.html:156
 msgid ""
-"Does your employees write and <br>read English acceptably but <br>struggle "
+"Do your employees write and <br>read English acceptably but <br>struggle "
 "with oral <br>communication in English?"
 msgstr ""
 
-#: templates/pages/b2b/index.html:138
+#: templates/pages/b2b/index.html:158
 msgid ""
-"Resulting to lower productivity, <br>ineffective communication, and <br>loss "
+"Resulting in lower productivity, <br>ineffective communication, and <br>loss "
 "of business opportunities."
 msgstr ""
 
-#: templates/pages/b2b/index.html:147
+#: templates/pages/b2b/index.html:167
 msgid ""
-"Is there a large number of <br>employees that requires <br>English training?"
+"Is there a large number of <br>employees that require <br>English training?"
 "<br><br>"
 msgstr ""
 
-#: templates/pages/b2b/index.html:149
+#: templates/pages/b2b/index.html:169
 msgid ""
 "Resulting in high Training & <br>Development costs or leaving <br>many "
 "employees untrained."
 msgstr ""
 
-#: templates/pages/b2b/index.html:158
+#: templates/pages/b2b/index.html:178
 msgid ""
 "Is it hard to evaluate how much <br>your employees have learned or "
-"<br>improved on their English skills, <br>especially in work-related context?"
+"<br>improved on their English skills, <br>especially in a work-related "
+"context?"
 msgstr ""
 
-#: templates/pages/b2b/index.html:160
-msgid "Resulting to difficulty in measuring <br>ROI on Training & Development."
+#: templates/pages/b2b/index.html:180
+msgid "Resulting in difficulty in measuring <br>ROI of Training & Development."
 msgstr ""
 
-#: templates/pages/b2b/index.html:169
+#: templates/pages/b2b/index.html:189
 msgid "EXPERIENCE A UNIQUE"
 msgstr ""
 
-#: templates/pages/b2b/index.html:169
+#: templates/pages/b2b/index.html:189
 msgid "ENGLISH TRAINING METHOD <br/>WITH ELSA’S 3-IN-1 B2B SOLUTION"
 msgstr ""
 
-#: templates/pages/b2b/index.html:174
+#: templates/pages/b2b/index.html:194
 msgid "1. Elsa Pro"
 msgstr ""
 
-#: templates/pages/b2b/index.html:175
+#: templates/pages/b2b/index.html:195
 msgid "Mobile learning. Anytime, anywhere"
 msgstr ""
 
-#: templates/pages/b2b/index.html:177
+#: templates/pages/b2b/index.html:197
 msgid ""
-"Personalized learning curriculum, enabling learners to improve faster with "
-"only 10 minutes a day!"
+"Personalized learning curriculum, enabling learners to improve with only 10 "
+"minutes of practice a day!"
 msgstr ""
 
-#: templates/pages/b2b/index.html:178
+#: templates/pages/b2b/index.html:198
 msgid ""
 "Proprietary voice recognition technology, ranked among the top 5 Artificial "
-"Intelligence App that can pinpoint exactly where you need to improve at "
+"Intelligence App that can pinpoint exactly where you need to improve at the "
 "individual sound level, intonation, rhythm, and pitch."
 msgstr ""
 
-#: templates/pages/b2b/index.html:179
+#: templates/pages/b2b/index.html:199
 msgid ""
-"6,000+ engaging exercises to practise, ranging across 40 <br >popular "
+"6,000+ engaging exercises to practice, ranging across 40 <br >popular "
 "topics, including work & business. All lessons are gamified for a fun "
 "learning experience."
 msgstr ""
 
-#: templates/pages/b2b/index.html:180
+#: templates/pages/b2b/index.html:200
 msgid ""
-"It’s effective! 27 hours with ELSA is equivalent to a semester of a "
-"university course in the U.S. to build excellent pronunciation<br >and "
-"speaking skills!"
+"It’s effective! 27 hours with ELSA are equivalent to a semester of a "
+"university Speaking and Pronunciation course in the U.S."
 msgstr ""
 
-#: templates/pages/b2b/index.html:185
+#: templates/pages/b2b/index.html:205
 msgid "2. Company Dashboard"
 msgstr ""
 
-#: templates/pages/b2b/index.html:186
+#: templates/pages/b2b/index.html:206
 msgid "Live progress updates of each employee,"
 msgstr ""
 
-#: templates/pages/b2b/index.html:186
+#: templates/pages/b2b/index.html:206
 msgid "each department, and the whole company"
 msgstr ""
 
-#: templates/pages/b2b/index.html:188
+#: templates/pages/b2b/index.html:208
 msgid "It’s easy to track the learning progress of your employees."
 msgstr ""
 
-#: templates/pages/b2b/index.html:189
+#: templates/pages/b2b/index.html:209
 msgid ""
 "Significant improvement in pronunciation skills and confidence after 3-6 "
 "months."
 msgstr ""
 
-#: templates/pages/b2b/index.html:190
+#: templates/pages/b2b/index.html:210
 msgid ""
 "Significant improvement in speaking fluency and communication proficiency "
 "after 9-12 months."
 msgstr ""
 
-#: templates/pages/b2b/index.html:196
+#: templates/pages/b2b/index.html:216
 msgid "3. Customized Content"
 msgstr ""
 
-#: templates/pages/b2b/index.html:197
-msgid "Vocabularies and speaking lessons <br >tailored to your business needs"
+#: templates/pages/b2b/index.html:217
+msgid "Vocabulary and speaking lessons <br >tailored to your business needs"
 msgstr ""
 
-#: templates/pages/b2b/index.html:199
+#: templates/pages/b2b/index.html:219
 msgid ""
-"Co-create learning modules for your company with our <br>world class "
+"Co-create learning modules for your company with our <br>world-class "
 "linguists."
 msgstr ""
 
-#: templates/pages/b2b/index.html:200
+#: templates/pages/b2b/index.html:220
 msgid ""
 "Give your employees that extra advantage by learning <br >the vocabulary and "
-"expressions that are applicable in <br>their daily work context."
+"expressions that are applicable to <br>their daily work context."
 msgstr ""
 
-#: templates/pages/b2b/index.html:208
+#: templates/pages/b2b/index.html:228
 msgid ""
-"ELSA IS PROUD TO HELP 5 MILLION <br >LEARNERS FROM 101 COUNTRIES <br>AROUND "
-"THE WORLD IMPROVE <br>THEIR SPOKEN ENGLISH"
+"ELSA IS PROUD TO HELP 5 MILLION LEARNERS FROM 101 COUNTRIES <br>AROUND THE "
+"WORLD IMPROVE THEIR SPOKEN ENGLISH"
 msgstr ""
 
-#: templates/pages/b2b/index.html:216
+#: templates/pages/b2b/index.html:236
 msgid ""
 "Winner of “The Best Digital <br>Learning App” <br>by Reimagine Education 2016"
 msgstr ""
 
-#: templates/pages/b2b/index.html:224
+#: templates/pages/b2b/index.html:244
 msgid "Top 5 <br>Best Artificial Intelligence Apps <br>(by Research Snipers)"
 msgstr ""
 
-#: templates/pages/b2b/index.html:232
+#: templates/pages/b2b/index.html:252
 msgid "Featured app on <br>Apple’s App Store <br>in 30+ countries"
 msgstr ""
 
-#: templates/pages/b2b/index.html:240
+#: templates/pages/b2b/index.html:260
 msgid "Winner of <br>SXSWEdu Launch 2016"
 msgstr ""
 
-#: templates/pages/b2b/index.html:248
+#: templates/pages/b2b/index.html:268
 msgid "Invested by Gradient Ventures - <br>Google’s AI fund"
 msgstr ""
 
-#: templates/pages/b2b/index.html:256
+#: templates/pages/b2b/index.html:276
 msgid "#1 Education App <br>on ProductHunt"
 msgstr ""
 
-#: templates/pages/b2b/index.html:266
+#: templates/pages/b2b/index.html:286
 msgid "HEAR FROM"
 msgstr ""
 
-#: templates/pages/b2b/index.html:266
+#: templates/pages/b2b/index.html:286
 msgid "OUR CLIENTS AND USERS"
 msgstr ""
 
-#: templates/pages/b2b/index.html:273
-msgid "ELSA not only makes the student excited"
+#: templates/pages/b2b/index.html:293
+msgid "ELSA not only makes the students' pronunciation"
 msgstr ""
 
-#: templates/pages/b2b/index.html:273
+#: templates/pages/b2b/index.html:293
 msgid "about learning pronunciation but also saves"
 msgstr ""
 
-#: templates/pages/b2b/index.html:273
+#: templates/pages/b2b/index.html:293
 msgid "teacher's time on correcting the students"
 msgstr ""
 
-#: templates/pages/b2b/index.html:273
+#: templates/pages/b2b/index.html:293
 msgid "pronunciation homework."
 msgstr ""
 
-#: templates/pages/b2b/index.html:285
+#: templates/pages/b2b/index.html:296
+msgid "Le Thi Ngoc Diem"
+msgstr ""
+
+#: templates/pages/b2b/index.html:305
 msgid "Probably the most useful application of"
 msgstr ""
 
-#: templates/pages/b2b/index.html:285
-msgid "machine learning that I have seen apart"
+#: templates/pages/b2b/index.html:305
+msgid "machine learning that I have ever seen apart from the ones"
 msgstr ""
 
-#: templates/pages/b2b/index.html:285
+#: templates/pages/b2b/index.html:305
 msgid "related to learning. People can now practice"
 msgstr ""
 
-#: templates/pages/b2b/index.html:285
-msgid "their pronunciation at home and having"
+#: templates/pages/b2b/index.html:305
+msgid "their pronunciation at home and receive"
 msgstr ""
 
-#: templates/pages/b2b/index.html:285
-msgid "a detailed report of what they need to improve."
+#: templates/pages/b2b/index.html:305
+msgid "a detailed feedback on what they need to improve."
 msgstr ""
 
-#: templates/pages/b2b/index.html:310 templates/pages/v2/index.html:272
+#: templates/pages/b2b/index.html:330 templates/pages/v2/index.html:272
 #: templates/pages/v2/product.html:271
 msgid "Lovely, trendy and perfect partner."
 msgstr "頼もしい完璧なパートナー"
 
-#: templates/pages/b2b/index.html:311
+#: templates/pages/b2b/index.html:331
 #, fuzzy
 #| msgid ""
 #| "This is the first time I use a mobile app that could help me practice "
 #| "English easily and effectively. Thank you, Elsa!"
 msgid ""
-"This is the first time I use a mobile app that could help me practice "
-"English easily and effectively. Thank you, ELSA!"
+"This is the first time I use a mobile app that helps me practice English "
+"easily and effectively. Thank you, ELSA!"
 msgstr ""
 "モバイルアプリでもここまで手軽に効率よく英会話を学べたのは今回が初めてです。"
 "ありがとう、ELSA!"
 
-#: templates/pages/b2b/index.html:323
+#: templates/pages/b2b/index.html:334 templates/pages/v2/index.html:279
+#: templates/pages/v2/product.html:278
+msgid "Bao Thinh"
+msgstr ""
+
+#: templates/pages/b2b/index.html:343
 msgid "I LOVE IT!"
 msgstr ""
 
-#: templates/pages/b2b/index.html:324
-#, fuzzy
-#| msgid ""
-#| "Elsa is truly a great app. My speaking skill improve day by day after "
-#| "practicing with Elsa!"
-msgid ""
-"Elsa is truly a great app. <br>My speaking skill improve <br>day by day "
-"after practicing <br>with Elsa!"
-msgstr ""
-"ELSAは本当に最高のアプリです。ELSAのレッスンで英会話スキルが日々上達するのが"
-"実感できます！"
-
-#: templates/pages/b2b/index.html:336 templates/pages/v2/index.html:254
+#: templates/pages/b2b/index.html:360 templates/pages/v2/index.html:254
 #: templates/pages/v2/product.html:253
 msgid "Amazing technology"
 msgstr "卓越した技術"
 
-#: templates/pages/b2b/index.html:337
+#: templates/pages/b2b/index.html:361
 msgid ""
-"I always thought my English was good, but when I tried ELSA, I realized how "
-"bad my English was. I like ELSA as it helps me improve my English "
-"significantly in an enjoyable way."
+"I always thought my English <br> was good, but when I tried ELSA,<br> I "
+"realized how bad my English was.<br> I like ELSA as it helps me improve <br> "
+"my English significantly <br> in an enjoyable way."
 msgstr ""
 
-#: templates/pages/b2b/index.html:351
+#: templates/pages/b2b/index.html:375
 msgid "OUR TRUSTED"
 msgstr ""
 
-#: templates/pages/b2b/index.html:351
+#: templates/pages/b2b/index.html:375
 msgid "PARTNERS & CLIENTS"
 msgstr ""
 
-#: templates/pages/b2b/index.html:381
+#: templates/pages/b2b/index.html:405
 msgid ""
 "Ready to grow your business outcomes and make a breakthrough in English "
 "language training?"
 msgstr ""
 
-#: templates/pages/b2b/index.html:400
+#: templates/pages/b2b/index.html:424
 msgid "Anyone can speak English!"
 msgstr ""
 
-#: templates/pages/b2b/index.html:415
+#: templates/pages/b2b/index.html:439
 msgid "Follow us"
 msgstr ""
 
-#: templates/pages/b2b/index.html:429
+#: templates/pages/b2b/index.html:453
 msgid "US"
 msgstr ""
 
-#: templates/pages/b2b/index.html:435
+#: templates/pages/b2b/index.html:459
 msgid "Vietnam"
 msgstr ""
 
-#: templates/pages/b2b/index.html:441
+#: templates/pages/b2b/index.html:465
 msgid "Portugal"
 msgstr ""
 
-#: templates/pages/b2b/index.html:447
+#: templates/pages/b2b/index.html:471
 msgid "India"
 msgstr ""
 
-#: templates/pages/base.html:146 templates/pages/base.html:148
-#: templates/pages/base.html:150 templates/pages/base.html:308
-msgid "Home"
-msgstr "HOME"
-
-#: templates/pages/base.html:156 templates/pages/base.html:158
-#: templates/pages/base.html:160 templates/pages/base.html:311
+#: templates/pages/base.html:243 templates/pages/base.html:245
+#: templates/pages/base.html:247 templates/pages/base.html:525
+#: templates/pages/v2/404.html:59 templates/pages/v2/404.html:61
+#: templates/pages/v2/404.html:63
 msgid "Product"
 msgstr "製品"
 
-#: templates/pages/base.html:166 templates/pages/base.html:168
-#: templates/pages/base.html:170 templates/pages/base.html:313
-msgid "FAQs"
-msgstr "FAQs"
-
-#: templates/pages/base.html:178 templates/pages/base.html:332
+#: templates/pages/base.html:257 templates/pages/base.html:546
+#: templates/pages/v2/404.html:83
 msgid "Company"
 msgstr "企業情報"
 
-#: templates/pages/base.html:188 templates/pages/base.html:201
-#: templates/pages/base.html:214
+#: templates/pages/base.html:267 templates/pages/base.html:284
+#: templates/pages/base.html:301 templates/pages/v2/404.html:93
+#: templates/pages/v2/404.html:106 templates/pages/v2/404.html:119
 msgid "Contact"
 msgstr "お問い合わせ"
 
-#: templates/pages/base.html:192 templates/pages/base.html:205
-#: templates/pages/base.html:218 templates/pages/base.html:333
+#: templates/pages/base.html:271 templates/pages/base.html:288
+#: templates/pages/base.html:305 templates/pages/base.html:527
+#: templates/pages/v2/404.html:69 templates/pages/v2/404.html:71
+#: templates/pages/v2/404.html:73
+msgid "FAQs"
+msgstr "FAQs"
+
+#: templates/pages/base.html:275 templates/pages/base.html:292
+#: templates/pages/base.html:309 templates/pages/base.html:547
+#: templates/pages/v2/404.html:97 templates/pages/v2/404.html:110
+#: templates/pages/v2/404.html:123
 msgid "Careers"
 msgstr "採用情報"
 
-#: templates/pages/base.html:224 templates/pages/base.html:335
-msgid "Blogs"
-msgstr "ブログ"
+#: templates/pages/base.html:319
+msgid "English Learning"
+msgstr "英語学習"
 
-#: templates/pages/base.html:227 templates/pages/base.html:229
-#: templates/pages/base.html:231 templates/pages/base.html:312
+#: templates/pages/base.html:325 templates/pages/base.html:342
+#: templates/pages/base.html:359
+msgid "Daily Conversations"
+msgstr "日常会話"
+
+#: templates/pages/base.html:329 templates/pages/base.html:346
+#: templates/pages/base.html:363
+msgid "Listening"
+msgstr "聞いている"
+
+#: templates/pages/base.html:333 templates/pages/base.html:350
+#: templates/pages/base.html:367
+msgid "Speaking"
+msgstr "話し中"
+
+#: templates/pages/base.html:337 templates/pages/base.html:354
+#: templates/pages/base.html:371
+msgid "ELSA Speak"
+msgstr "ELSAスピーク"
+
+#: templates/pages/base.html:381
+msgid "News - promotion"
+msgstr "ニュース-プロモーション"
+
+#: templates/pages/base.html:387 templates/pages/base.html:400
+#: templates/pages/base.html:413
+msgid "News"
+msgstr "ニュース"
+
+#: templates/pages/base.html:391 templates/pages/base.html:404
+#: templates/pages/base.html:417
+msgid "Promotion"
+msgstr "昇進"
+
+#: templates/pages/base.html:395 templates/pages/base.html:408
+#: templates/pages/base.html:421
+msgid "Features and New Updates"
+msgstr "機能と新しいアップデート"
+
+#: templates/pages/base.html:427 templates/pages/base.html:429
+#: templates/pages/base.html:431 templates/pages/base.html:526
+#: templates/pages/v2/404.html:132 templates/pages/v2/404.html:134
+#: templates/pages/v2/404.html:136
 msgid "Pro Memberships"
 msgstr "PRO会員"
 
-#: templates/pages/base.html:247
+#: templates/pages/base.html:435 templates/pages/base.html:437
+#: templates/pages/base.html:439
+msgid "For Business"
+msgstr "ビジネス用"
+
+#: templates/pages/base.html:456 templates/pages/v2/404.html:153
 msgid "Languages:"
 msgstr "表示言語"
 
-#: templates/pages/base.html:300
+#: templates/pages/base.html:514
 msgid "Working Hours (GMT+7): 09:00 AM - 18:00 PM (Monday - Friday)"
 msgstr ""
 
-#: templates/pages/base.html:301
+#: templates/pages/base.html:515
 msgid "Office in Vietnam:"
 msgstr "VNのオフィス"
 
-#: templates/pages/base.html:302
+#: templates/pages/base.html:516
 msgid "ELSA Co.Ltd, 453/123 Le Van Sy, Ward 12, District 3, HCMC"
 msgstr "453/123 Lê Văn Sỹ, Phường 12, Quận 3, TP.HCM"
 
-#: templates/pages/base.html:320
+#: templates/pages/base.html:522 templates/pages/v2/404.html:49
+#: templates/pages/v2/404.html:51 templates/pages/v2/404.html:53
+msgid "Home"
+msgstr "HOME"
+
+#: templates/pages/base.html:534
 msgid "Terms"
 msgstr "利用規約"
 
-#: templates/pages/base.html:334 templates/pages/v2/contact.html:12
+#: templates/pages/base.html:548 templates/pages/v2/contact.html:12
 msgid "Contact us"
 msgstr "お問い合わせ"
 
-#: templates/pages/base.html:343
+#: templates/pages/base.html:549 templates/pages/v2/404.html:129
+msgid "Blogs"
+msgstr "ブログ"
+
+#: templates/pages/base.html:557
 msgid "Privacy"
 msgstr "個人情報保護方針"
 
-#: templates/pages/base.html:348
+#: templates/pages/base.html:562
 msgid "Newsletter"
 msgstr "ニュースレター"
 
-#: templates/pages/base.html:350
+#: templates/pages/base.html:564
 msgid ""
 "Please enter your email if want to receive updates on our progress. We won't "
 "spam you, ever."
@@ -436,13 +529,13 @@ msgstr ""
 "ELSAのこれからの展開についてご興味がある方はEメールを記入してください。新しい"
 "機能や英語学習について役立つ情報をお届けします。"
 
-#: templates/pages/base.html:354
+#: templates/pages/base.html:568
 #, fuzzy
 #| msgid "Your Email"
 msgid " Your Email "
 msgstr "Eメール"
 
-#: templates/pages/base.html:362
+#: templates/pages/base.html:576
 msgid "ELSA © 2018 All rights reserved"
 msgstr ""
 
@@ -628,27 +721,27 @@ msgstr ""
 msgid "LOCATION"
 msgstr ""
 
-#: templates/pages/v2/contact.html:20
+#: templates/pages/v2/contact.html:34
 msgid "Hotline:"
 msgstr ""
 
-#: templates/pages/v2/contact.html:40
+#: templates/pages/v2/contact.html:57
 msgid "Your Full Name"
 msgstr "氏名"
 
-#: templates/pages/v2/contact.html:44
+#: templates/pages/v2/contact.html:61
 msgid "Your Phone Number"
 msgstr "電話番号"
 
-#: templates/pages/v2/contact.html:48
+#: templates/pages/v2/contact.html:65
 msgid "Your email"
 msgstr "Eメール"
 
-#: templates/pages/v2/contact.html:52
+#: templates/pages/v2/contact.html:69
 msgid "Message"
 msgstr "メッセージ"
 
-#: templates/pages/v2/contact.html:60
+#: templates/pages/v2/contact.html:77
 #, fuzzy
 #| msgid "I am a teacher or manager of a shool"
 msgid "I am a teacher or manager of a school"
@@ -754,6 +847,7 @@ msgstr ""
 "ダッシュボードからは進歩状況もリアルタイムで確認することができます。"
 
 #: templates/pages/v2/index.html:227
+#: templates/promo_campaigns/appspecial-cd3.html:427
 msgid "Contact Us"
 msgstr "お問い合わせ"
 
@@ -785,10 +879,6 @@ msgid ""
 msgstr ""
 "モバイルアプリでもここまで手軽に効率よく英会話を学べたのは今回が初めてです。"
 "ありがとう、ELSA!"
-
-#: templates/pages/v2/index.html:279 templates/pages/v2/product.html:278
-msgid "Bao Thinh"
-msgstr ""
 
 #: templates/pages/v2/index.html:280 templates/pages/v2/product.html:279
 msgid "Digital Media Specialist"
@@ -878,6 +968,30 @@ msgid ""
 "conversation in English, and even cheesy pick up lines."
 msgstr ""
 "よく使われる慣用句、表現、日常会話、さらには口説き文句までをELSAがレッスン。"
+
+#: templates/promo_campaigns/appspecial-cd3.html:443
+msgid "Working Hours:"
+msgstr ""
+
+#: templates/promo_campaigns/appspecial-cd3.html:444
+msgid "(GMT+7) 9:00 - 18:00 Monday to Friday"
+msgstr ""
+
+#, fuzzy
+#~| msgid "Neutral American English Pronunciation"
+#~ msgid "Learn English Communication"
+#~ msgstr "一般アメリカ英語の発音"
+
+#, fuzzy
+#~| msgid ""
+#~| "Elsa is truly a great app. My speaking skill improve day by day after "
+#~| "practicing with Elsa!"
+#~ msgid ""
+#~ "Elsa is truly a great app. <br>My speaking skill improve <br>day by day "
+#~ "after practicing <br>with Elsa!"
+#~ msgstr ""
+#~ "ELSAは本当に最高のアプリです。ELSAのレッスンで英会話スキルが日々上達するの"
+#~ "が実感できます！"
 
 #, fuzzy
 #~| msgid "Company"

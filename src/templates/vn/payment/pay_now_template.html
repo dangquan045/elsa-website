@@ -1,0 +1,23 @@
+{% extends "vn/payment/payment_template.html" %}
+<!-- Google Tag Manager -->
+{% block gtag_code_1 %}
+    {% include "vn/payment/section/gtag_part_1.html" %}
+{% endblock %}
+<!-- End Google Tag Manager -->
+<!-- Facebook Pixel Code -->
+
+{% block facebook_pixel_code %}
+
+{% endblock %}
+<!-- End Facebook Pixel Code -->
+
+{% block linkedin_code %}
+    {% include "vn/ad_channel_tracking/linkedin.html" %}
+
+{% endblock %}
+
+{% block gtag_code_2 %}
+    {% include "vn/payment/section/gtag_part_2.html"  %}
+    <script type="text/javascript" src="//storage.googleapis.com/instapage-assets/conversion-external.js"></script><iframe class="instapage-noscrap" src="//d3mwhxgzltpnyp.cloudfront.net/local-storage/index.html" name="instapage-local-storage" height="0px" width="0px" onload="(function() { InstapageExternalConversion({{ tracking_instapage }}); })();" style="display: block;"></iframe>
+{% endblock %}
+

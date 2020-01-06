@@ -1,6 +1,6 @@
-{% extends "pages/base_infurence.html" %} 
-{% load static %} 
-{% load i18n %} 
+{% extends "pages/base_infurence.html" %}
+{% load static %}
+{% load i18n %}
 {% block content%}
 		<!-- Top content -->
 		<div class="top-content">
@@ -62,16 +62,33 @@
 										</thead>
 
 										<tbody>
-												<tr style="color: green;">
+											{% if discount == '20%' %}
+											<tr style="color: green;">
+												<th scope="row">Trọn đời (tiết kiệm 84%)</th>
+												<td>VND 1,596,000</td>
+												<td> <strike>VND 9,970,000</strike></td>
+											</tr>
+											{%else%}
+											<tr style="color: green;">
 												<th scope="row">Trọn đời (tiết kiệm 80%)</th>
 												<td>VND 1,995,000</td>
 												<td> <strike>VND 9,970,000</strike></td>
-												</tr>
+											</tr>
+											{%endif%}
+											{% if discount == '20%' %}
+											<tr style="color: blue;">
+												<th scope="row">1 Năm (tiết kiệm 20%)</th>
+												<td>VND 791,200</td>
+												<td><strike>VND 989,000</strike></td>
+											</tr>
+											{%else%}
 											<tr style="color: blue;">
 												<th scope="row">1 Năm (tiết kiệm 10%)</th>
 												<td>VND 895,000</td>
 												<td><strike>VND 989,000</strike></td>
 											</tr>
+											{%endif%}
+
 											{% if discount == '10%' %}
 											<tr style="color: orange;">
 												<th scope="row" >6 Tháng (tiết kiệm 10%) </th>
@@ -86,12 +103,12 @@
 											{% elif discount == '20%' %}
 											<tr style="color: orange;">
 												<th scope="row" >6 Tháng (tiết kiệm 20%) </th>
-												<td>VND 391,000</td>
+												<td>VND 391,200</td>
 												<td><strike>VND 489,000</strike></td>
 											</tr>
 											<tr style="color: red;">
 												<th scope="row" >3 Tháng (tiết kiệm 20%)</th>
-												<td>VND 231,000</td>
+												<td>VND 231,200</td>
 												<td><strike>VND 289,000</strike></td>
 											</tr>
 											{% else %}
@@ -171,7 +188,8 @@
 									<p>Sau khi bạn hoàn tất chuyển khoản, đội ngũ ELSA sẽ email cho bạn MỘT MÃ CODE kèm HƯỚNG DẪN kích hoạt trong vòng <span class="underline bigger-text highlighted">24h</span> (Không tính lễ/cuối tuần). Hãy chú ý check mail thường xuyên nhé!</p>
 									<hr>
 									<p>Nếu có thắc mắc, hãy email tới <a class="underline" href="mailto:support@elsanow.io">support@elsanow.io</a></p>
-									<p>Liên hệ cộng tác/đối tác <a href="callto:+84 904 065 063">(+84 904 065 063)</a></p>
+									<p>Tổng đài CSKH: <a href="callto:1900 633 413">(1900 633 413)</a></p>
+									<p>Tư vấn chương trình học: <a href="callto:+84 904 065 063">(+84 904 065 063)</a></p>
 									<h3 class="bigger-text">Email: <a class="underline" href="mailto:support@elsanow.io">support@elsanow.io</a></h3>
 
 									</div> <!--- End result message ------------------------------------>

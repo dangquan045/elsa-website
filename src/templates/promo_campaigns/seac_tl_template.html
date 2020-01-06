@@ -1,0 +1,591 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+		<meta charset="utf-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+		<meta name="description"
+					content="ELSA's team of world class pronunciation coaches and artificial intelligence experts created a proven technology to teach you how to speak English fluently">
+		<meta name="keywords"
+					content="Learn English, improve pronunciation, ELSA speak, mobile, speak English, pronunciation, accent reduction, Elsa, Vietnam, soccer, football, World Cup">
+		<meta name="author" content="ELSA Corporation">
+		<meta propery="og:title" content="Elsa Super Sale!">
+		<meta property="og:image" content="assets/img/backgrounds/facebook_banner-01.png">
+		<meta name="google-site-verification" content="NVLqfTxnXh5Q-F2WGtNz3J_HiAvvdZaiDhk9bRfA-rM"/>
+		<title>{{ title }} </title>
+
+		<link rel="stylesheet" href="{% static "assets/v2/styles/bootstrap.css" %}">
+		<link rel="stylesheet" href="{% static "assets/v2/styles/style.css" %}">
+		<link rel="stylesheet" href="{% static "assets/v2/styles/countdown.css" %}">
+		<link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
+		
+		<style>
+		    .free-membership {
+			    color: #ffd577 !important;
+		    }
+            .smaller_logo {
+                width: auto;
+                height: 30px;
+            }
+            .smaller_btn_font {
+                font-size: 0.75rem;
+            }
+            .elsa-title-3-rem {
+                font-size: 1.5rem;
+            }
+
+            .section-mobile-app .btn img {
+                height: 3rem;
+            }
+            .section-mobile-app .cta>.row>div {
+                padding-left: .375rem;
+                padding-right: 2.375rem;
+			}
+			.btn-lg-smaller {
+				padding: 1rem 3rem;
+				font-size: 0.9rem;
+				line-height: 1.5;
+				-webkit-border-radius: .25rem;
+				-moz-border-radius: .25rem;
+				border-radius: .25rem;
+				padding-left: 0.5rem;
+    			padding-right: 0.5rem;
+			}
+			.elsa-plan-chooser .item.item-info.need-bottom-margin {
+				margin-bottom: 1rem;
+			}
+			.elsa-pricing-info .tagline {
+				margin-bottom: .75rem;
+				font-size: 1.25rem;
+				line-height: 1.25rem;
+			}
+		</style>
+</head>
+
+<body class="">
+<header class="navbar elsa-navbar bg-white">
+		<a class="navbar-brand m-0 p-0" href="/" aria-label="Elsa Speak AI">
+            <img src="{% static "assets/v2/images/logo.png" %}" alt="Elsa Speak AI" class="navbar-logo smaller_logo">
+            <img style="padding: 2px">
+            <img src="{% static "assets/third-party/logo/SEAC logo_RGB_Red.png" %}" alt="SEAC" class="navbar-logo smaller_logo">
+		</a>
+		<ul class="navbar-nav flex-row ml-md-auto d-none d-md-flex"></ul>
+		<a class="btn btn-success text-uppercase font-weight-bold smaller_btn_font" href="#js-elsa-upgrade" data-toggle="modal">Buy ELSA PRO</a>
+</header>
+<!--
+{%if discount_code == 'HolidaySpecialEN' %}
+<section class="elsa-section text-center" style="background: #fa646b; padding: 20px; color: white;">
+	<h2  class="elsa-title-1 title font-weight-bold wow fadeInDown" style="font-size: 2rem !important;">HAPPY VALENTINE'S! BUY ONE GET ONE FREE*!</h2>
+	<p style="margin: 0 !important;">*BUY LIFETIME GET <strong class="free-membership">3-MONTH CODE FREE!</strong> BUY ONE-YEAR GET <strong class="free-membership">1-MONTH CODE FREE!</strong></p>
+	<p style="margin: 0 !important;font-size: 75%">OFFER ENDS 2/16/2019</p>
+
+</section>
+{%endif%} -->
+
+
+<section class="elsa-section section-pricing">
+		<div class="container">
+				<div class="elsa-banner text-center">
+						<h2 class="elsa-title-1 title font-weight-bold wow fadeInDown">
+							 EXCLUSIVE DEALS!
+								<br/>
+								<span class="text-success elsa-title-2">Buy ELSA PRO through SEAC to get Special Early-Bird Discounts <br/> during the Soft Launch</span>
+						</h2>
+
+
+
+						<!-- <div class="subtitle font-weight-semibold wow fadeInDown" data-wow-delay="0.5s">
+								Hurry! The offer expires in:
+						</div>
+						<div class="row no-gutters count-down" style="width: 50%; margin: 0 auto; color: white;">
+							<div class="hour col-4 col-lg-4">
+								<h1 class="time-digit" id="hour">24</h1><span class="time-divider">:</span>
+								<h4 class="time-caption">Hours</h4>
+
+							</div>
+							<div class="minutes col-4 col-lg-4">
+								<h1 class="time-digit" id="minutes">0</h1><span class="time-divider">:</span>
+								<h4 class="time-caption">Minutes</h4>
+							</div>
+							<div class="seconds col-4 col-lg-4">
+								<h1 class="time-digit" id="seconds">0</h1>
+								<h4 class="time-caption">Seconds</h4>
+							</div>
+						</div> -->
+
+						<!-- <div class="subtitle font-weight-semibold wow fadeInDown" data-wow-delay="0.5s">
+								Extensive discount for you
+						</div> -->
+
+				</div>
+				<div class="elsa-pricing text-center">
+						<div class="row no-gutters">
+								<div class="col-12 col-lg-4 order-lg-1 order-4">
+										<div class="item item-1 bg-white wow fadeInLeft" data-wow-delay="0.5s">
+												<!-- <div class="elsa-sale-badge font-weight-bold text-uppercase bg-info">
+														Discount
+														<br/>
+														<span class="rate">10%</span>
+												</div> -->
+												<div class="elsa-pricing-info">
+														<div class="name text-dark font-weight-semibold">
+															ELSA PRO 1-month membership
+														</div>
+														<div class="sale-price text-info font-weight-bold">
+															169 BAHT
+														</div>
+														<div class="original-price text-line-through text-secondary">
+															199 BAHT
+														</div>
+														<div class="cta">
+																<a href="javascript:;" data-type="one_month_credit"
+																 class="select-plan btn btn-cta btn-info btn-block btn-lg-smaller text-uppercase font-weight-bold">
+																	Purchase 1-month ELSA PRO
+																</a>
+														</div>
+												</div>
+												<ul class="elsa-plan-features list-unstyled text-left">
+														<li>
+																<i class="elsa-icon icon-check"></i>
+																Personalized learning path
+														</li>
+														<li>
+																<i class="elsa-icon icon-check"></i>
+																6000+ lessons and 37 topics
+														</li>
+														<li>
+																<i class="elsa-icon icon-check"></i>
+																12 pronunciation skills
+														</li>
+														<li>
+																<i class="elsa-icon icon-check"></i>
+																Lessons are updated frequently
+														</li>
+												</ul>
+										</div>
+								</div>
+								<div class="col-12 col-lg-4 order-lg-2 order-2">
+										<div class="item item-2 item-highlighted bg-white wow fadeInUp">
+												<div class="elsa-sale-badge elsa-sale-badge-left font-weight-bold text-uppercase bg-success">
+														Discount
+														<br/>
+														<span class="rate">12.5%</span>
+												</div>
+												<div class="elsa-pricing-info">
+														<div class="tagline text-warning font-weight-bold text-uppercase flash animated infinite slow">
+																Super saving!
+														</div>
+														<div class="name text-dark font-weight-semibold">
+																ELSA PRO 1-year membership
+														</div>
+														<div class="sale-price text-success font-weight-bold">
+																1399 BAHT
+														</div>
+														<div class="original-price text-line-through text-secondary">
+																1599 BAHT
+														</div>
+														<div class="cta">
+																<a href="javascript:;" data-type="one_year_credit"
+																	 class="select-plan btn btn-cta btn-success btn-block btn-lg-smaller text-uppercase font-weight-bold">
+																		Purchase 1-year ELSA PRO
+																</a>
+														</div>
+
+												</div>
+												<ul class="elsa-plan-features list-unstyled text-left">
+                                                        <li>
+																<i class="elsa-icon icon-check"></i>
+																Personalized learning path
+														</li>
+														<li>
+																<i class="elsa-icon icon-check"></i>
+																6000+ lessons and 37 topics
+														</li>
+														<li>
+																<i class="elsa-icon icon-check"></i>
+																12 pronunciation skills
+														</li>
+														<li>
+																<i class="elsa-icon icon-check"></i>
+																Lessons are updated frequently
+														</li>
+												</ul>
+										</div>
+								</div>
+								<div class="col-12 col-lg-4 order-lg-3 order-3">
+										<div class="item item-3 bg-white wow fadeInRight" data-wow-delay="0.5s">
+                                                <!-- <div class="elsa-sale-badge font-weight-bold text-uppercase bg-info">
+														Discount
+														<br/>
+														<span class="rate">10%</span>
+                                                </div> -->
+                                                <div class="elsa-pricing-info">
+                                                        <div class="name text-dark font-weight-semibold">
+                                                            ELSA PRO 3-month membership
+                                                        </div>
+                                                        <div class="sale-price text-info font-weight-bold">
+                                                            439 BAHT
+                                                        </div>
+                                                        <div class="original-price text-line-through text-secondary">
+                                                            519 BAHT
+                                                        </div>
+                                                        <div class="cta">
+                                                                <a href="javascript:;" data-type="three_months_credit"
+                                                                 class="select-plan btn btn-cta btn-info btn-block btn-lg-smaller text-uppercase font-weight-bold">
+                                                                    Purchase 3-month ELSA PRO
+                                                                </a>
+                                                        </div>
+                                                </div>
+                                                <ul class="elsa-plan-features list-unstyled text-left">
+                                                        <li>
+																<i class="elsa-icon icon-check"></i>
+																Personalized learning path
+														</li>
+														<li>
+																<i class="elsa-icon icon-check"></i>
+																6000+ lessons and 37 topics
+														</li>
+														<li>
+																<i class="elsa-icon icon-check"></i>
+																12 pronunciation skills
+														</li>
+														<li>
+																<i class="elsa-icon icon-check"></i>
+																Lessons are updated frequently
+														</li>
+												</ul>
+										</div>
+								</div>
+								
+						</div>
+				</div>
+		</div>
+</section>
+
+<section class="elsa-section section-plan">
+		<div class="container">
+				<h2 class="elsa-title-2 title font-weight-bold">
+						Speak English 100% more effectively with ELSA PRO.
+				</h2>
+				<div class="description text-secondary">
+						ELSA can pinpoint your mistakes in every sound you make, compare to a native speaker and give you feedback precisely.
+				</div>
+				<a href="#js-elsa-upgrade" data-toggle="modal"
+					 class="btn btn-success btn-block btn-lg btn-cta text-uppercase font-weight-bold">
+						Upgrade now
+				</a>
+				<table class="table elsa-plans-table">
+						<thead>
+						<tr>
+								<th>Functions</th>
+								<th class="text-center">Free</th>
+								<th class="text-center">PRO</th>
+						</tr>
+						</thead>
+						<tbody>
+						<tr>
+								<td class="text-secondary">Personalized learning path</td>
+								<td class="text-center">
+										<i class="elsa-icon icon-lock"></i>
+								</td>
+								<td class="text-center">
+										<i class="elsa-icon icon-check"></i>
+								</td>
+						</tr>
+						<tr>
+								<td class="text-secondary">
+										6000+ lessons and 37 topics
+								</td>
+								<td class="text-center">
+										<i class="elsa-icon icon-lock"></i>
+								</td>
+								<td class="text-center">
+										<i class="elsa-icon icon-check"></i>
+								</td>
+						</tr>
+						<tr>
+								<td class="text-secondary">12 pronunciation skills</td>
+								<td class="text-center font-weight-bold">
+										<i class="elsa-icon icon-check"></i>
+								</td>
+								<td class="text-center font-weight-bold">
+										<i class="elsa-icon icon-check"></i>
+								</td>
+						</tr>
+                        <tr>
+								<td class="text-secondary">Lessons are updated frequently</td>
+								<td class="text-center font-weight-bold">
+										<i class="elsa-icon icon-check"></i>
+								</td>
+								<td class="text-center font-weight-bold">
+										<i class="elsa-icon icon-check"></i>
+								</td>
+						</tr>
+						</tbody>
+				</table>
+				<div class="elsa-benefits">
+						<div class="row">
+								<div class="col-4">
+										<div class="item bg-info h-100 text-white font-weight-bold">
+												<i class="elsa-icon icon-mic"></i>
+												<div class="text">
+														90%<br/>
+														Pronounce<br/>
+														more clearly
+												</div>
+										</div>
+								</div>
+								<div class="col-4">
+										<div class="item bg-warning h-100 text-white font-weight-bold">
+												<i class="elsa-icon icon-chat"></i>
+												<div class="text">
+														68%<br/>
+														Easier<br/>
+														to talk
+												</div>
+										</div>
+								</div>
+								<div class="col-4">
+										<div class="item bg-danger h-100 text-white font-weight-bold">
+												<i class="elsa-icon icon-love"></i>
+												<div class="text">
+														98%<br/>
+														More confident
+												</div>
+										</div>
+								</div>
+						</div>
+				</div>
+		</div>
+</section>
+
+<section class="elsa-section section-guide">
+		<div class="container">
+				<div class="row">
+						<div class="col-12 col-md-5 col-lg-6 d-flex align-items-center text-center order-2 order-md-1">
+								<div class="thumbnail w-100 wow fadeInLeft">
+										<img src="{% static "assets/v2/images/guide.svg" %}" alt="Activate Elsa code" class="img-fluid">
+								</div>
+						</div>
+						<div class="col-12 col-md-7 col-lg-6 d-flex align-items-center order-1 order-md-2">
+								<div class="info w-100">
+										<h2 class="elsa-title-2 title font-weight-bold wow fadeInUp">
+												Activate ELSA code
+										</h2>
+
+										<div class="description text-secondary wow fadeInUp" data-wow-delay="0.25s">
+												<p>
+														After completing the payment transaction, the ELSA team will send you
+														a confirmation email with  <span class="font-weight-semibold">"an activation code"</span> <span class="text-danger">
+														<span class="font-weight-semibold">within 24 hours (except weekends/ holidays)</span></span>. The email includes the instructions for upgrading your account to ELSA PRO.
+												</p>
+												<p>
+														Please kindly check your  <span class="font-weight-semibold">MAILBOX/ SPAM</span>.
+												</p>
+										</div>
+										<a href="#js-elsa-upgrade" data-toggle="modal"
+											 class="btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp"
+											 data-wow-delay="0.5s">Buy ELSA PRO</a>
+								</div>
+						</div>
+				</div>
+		</div>
+</section>
+
+<section class="elsa-section section-member text-center">
+
+</section>
+
+<section class="elsa-section section-mobile-app">
+		<div class="container">
+				<div class="row">
+						<div class="col-12 col-md-6 d-flex align-items-center">
+								<div class="info w-100">
+										<h2 class="elsa-title-3-rem title font-weight-bold wow fadeInUp">
+                                            Anyone can speak English!<br/> ELSA - The World’s Smartest A.I. English Speaking Coach
+										</h2>
+										<div class="cta">
+												<div class="row">
+														<div class="col-12 col-sm-6">
+																<a href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa" class="btn btn-black btn-block wow fadeInUp" data-wow-delay="0.25s">
+																		<img src="{% static "assets/v2/images/play-store.svg" %}" alt="Google play" class="img-fluid smaller_store_image">
+																</a>
+														</div>
+														<div class="col-12 col-sm-6">
+																<a href="https://itunes.apple.com/us/app/elsa-speak/id1083804886" class="btn btn-black btn-block wow fadeInUp" data-wow-delay="0.5s">
+																		<img src="{% static "assets/v2/images/app-store.svg" %}" alt="App Store" class="img-fluid smaller_store_image">
+																</a>
+														</div>
+												</div>
+										</div>
+								</div>
+						</div>
+						<div class="col-12 col-md-6">
+								<div class="thumbnail w-100 wow fadeInRight">
+										<img src="{% static "assets/v2/images/phone.png" %}"
+												 class="img-fluid">
+								</div>
+						</div>
+				</div>
+		</div>
+</section>
+
+<!-- Modal -->
+<div class="elsa-modal modal fade" id="js-elsa-upgrade" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">
+	<div class="modal-dialog modal-dialog-centered" role="document">
+		<div class="modal-content">
+			<div class="modal-body">
+				<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+					<i class="elsa-icon icon-close"></i>
+				</button>
+				<div class="elsa-upgrade-container">
+					<h3 class="title font-weight-semibold">Select ELSA PRO Membership</h3>
+					<div class="elsa-plan-chooser row" id="js-elsa-plan">
+						<div class="col-12 col-md-4">
+							<a class="item item-success active" href="#" data-type="one_year_credit">
+								<div class="plan-checkbox">
+									<i class="elsa-icon icon-check"></i>
+								</div>
+								<h4 class="subtitle font-weight-semibold mb-2">1 year membership</h4>
+								<div class="price clearfix">
+									<span class="sale-price text-success font-weight-bold float-left mr-2">1399 BAHT</span>
+									<span class="original-price text-secondary text-line-through float-left">
+										1599 BAHT</span>
+								</div>
+								<!-- <div class="text font-weight-semibold mt-1">
+									Saving
+									<span class="text-success">30%</span>
+								</div> -->
+							</a>
+						</div>
+						<div class="col-12 col-md-4">
+							<a class="item item-info need-bottom-margin" href="#" data-type="three_months_credit">
+								<div class="plan-checkbox">
+									<i class="elsa-icon icon-check"></i>
+								</div>
+								<h4 class="subtitle font-weight-semibold mb-2">3 month membership</h4>
+								<div class="price clearfix">
+									<span class="sale-price text-info font-weight-bold float-left mr-2">439 BAHT</span>
+									<span class="original-price text-secondary text-line-through float-left">
+										519 BAHT</span>
+								</div>
+								<!-- <div class="text font-weight-semibold mt-1">
+									Saving
+									<span class="text-info">10%</span>
+								</div> -->
+							</a>
+						</div>
+						<div class="col-12 col-md-4">
+								<a class="item item-info" href="#" data-type="one_month_credit">
+									<div class="plan-checkbox">
+										<i class="elsa-icon icon-check"></i>
+									</div>
+									<h4 class="subtitle font-weight-semibold mb-2">1 month membership</h4>
+									<div class="price clearfix">
+										<span class="sale-price text-info font-weight-bold float-left mr-2">169 BAHT</span>
+										<span class="original-price text-secondary text-line-through float-left">
+											199 BAHT</span>
+									</div>
+									<!-- <div class="text font-weight-semibold mt-1">
+										Saving
+										<span class="text-info">10%</span>
+									</div> -->
+								</a>
+							</div>
+					</div>
+					<div class="clearfix mt-4"></div>
+					<div class="elsa-payment-method" id="elsa-payment-method">
+						<div class="card elsa-card">
+							<a class="card-header collapsed" href="javascript:;" id="elsa-paypal">
+								<i class="elsa-svg icon-paypal mr-3 float-left"></i>
+								<span class="float-left text-body font-weight-semibold name">Pay with credit card or debit card via PayPal*</span>
+								<span class="toggle-icon">
+									<i class="elsa-icon icon-chevron-right"></i>
+								</span>
+							</a>
+						</div>
+						<div class="hint">
+						<span class="text-danger">*</span>Please don't refresh the page after you make your purchase
+					</div>
+					</div>
+					<form id="paypal-form" action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+						<input type="hidden" name="cmd" value="_s-xclick">
+						<input type="hidden" name="hosted_button_id" value="{{paypal_code}}">
+						<input type="hidden" name="os0" value="lifetime_membership">
+						<input type="hidden" name="currency_code" value="USD">
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<footer class="elsa-footer">
+		<div class="footer-info">
+				<div class="container">
+						<div class="row">
+								<div class="col-12 col-lg-2 col-xl-3 footer-block footer-logo-block">
+										<img src="{% static "assets/third-party/logo/SEAC logo_RGB_Red.png" %}" alt="SEAC" class="elsa-footer-logo">
+								</div>
+								<div class="col-12 col-sm-6 col-md-6 col-lg-4 footer-block">
+										<div class="title text-uppercase font-weight-semibold">
+                                                SEAC (Southeast Asia Center)
+										</div>
+										<div class="content">
+												<p>2525 Building 2 FYI Center,Room No. 2/301-2/310, 3rd floor,<br/>
+                                                    Rama 4 Road, Klongtoey, Klongtoey, Bangkok 10110, Thailand
+                                                </p>
+
+										</div>
+								</div>
+                                <div class="col-12 col-sm-6 col-md-6 col-lg-4 footer-block">
+										<div class="title text-uppercase font-weight-semibold">
+                                                Support
+										</div>
+										<div class="content">
+                                                <p class="has-icon">
+														<!-- <i class="elsa-icon icon-email"></i> -->
+														<span class="font-weight-semibold">Email:</span>
+														<a href="mailto:elsasupport@seasiacenter.com" class="text-body">elsasupport@seasiacenter.com</a>
+												</p>
+                                                <p class="has-icon">
+														<!-- <i class="elsa-icon icon-phone"></i> -->
+														<span class="font-weight-semibold">Hotline:</span>
+														<a href="tel:+660870585099" class="text-body">+66 0870585099</a>
+												</p>
+										</div>
+								</div>
+						</div>
+				</div>
+		</div>
+		<div class="footer-copyright d-flex">
+				<p class="copyright">
+						Elsa Speak 2018 All rights reserved
+				</p>
+				<ul class="footer-social list-unstyled d-flex mb-0">
+						<li>
+								<a href="https://www.facebook.com/elsaspeak" target="_blank" rel="noopener">
+										<i class="elsa-icon icon-facebook"></i>
+								</a>
+						</li>
+						<li>
+								<a href="https://twitter.com/elsa_speak" target="_blank" rel="noopener">
+										<i class="elsa-icon icon-twitter"></i>
+								</a>
+						</li>
+						<li>
+								<a href="https://www.instagram.com/elsa_speak" target="_blank" rel="noopener">
+										<i class="elsa-icon icon-instagram"></i>
+								</a>
+						</li>
+				</ul>
+		</div>
+</footer>
+
+<script src="{% static "assets/v2/scripts/vendor.js" %}"></script>
+<script src="{% static "assets/v2/scripts/main.js" %}"></script>
+<!-- <script src="{% static "assets/v2/scripts/countdown.js" %}"></script> -->
+</body>
+
+</html>

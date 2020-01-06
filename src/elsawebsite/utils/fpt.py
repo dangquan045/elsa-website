@@ -1,0 +1,116 @@
+import os
+import requests
+import json
+import logging
+from django.conf import settings
+from dhl.models import Shipment
+logger = logging.getLogger('logdna')
+
+__all__ = ['send_to_fpt', 'send_to_fpt_cod']
+
+
+def login_to_fpt():
+    fpt_login_url = settings.SMS_SERVICE_URL + '/api/v1/login'
+    body = {"email": 'admin@gmail.com', "password": '123456'}
+    token = ''
+    try:
+        response = requests.post(fpt_login_url, json=body)
+        res = response.json()
+        if res['status'] == 'success':
+            token = res['data']['token']
+    except Exception as e:
+        token = ''
+        logger.exception('login_to_fpt')
+
+    return token
+
+
+_fpt_token = login_to_fpt()
+
+
+def cal_fpt_sms_api(api_path, body):
+    global _fpt_token
+    headers = {"Authorization": 'Bearer %s' % _fpt_token}
+    url = f'{settings.SMS_SERVICE_URL}/{api_path}'
+    response = requests.post(url, headers=headers, json=body)
+    if response.status_code == 401:
+        _fpt_token = login_to_fpt()
+        headers = {"Authorization": 'Bearer %s' % _fpt_token}
+        return requests.post(url, headers=headers, json=body)
+    else:
+        return response
+
+
+def send_to_fpt(name, email, voucher_list, phone, membership, payment_method):
+    token = login_to_fpt()
+    if token:
+        for voucher in voucher_list:
+            fpt_api_url = 'api/v1/orders/create-order'
+            body = {"phone": phone, "payment_method": payment_method, "email": email, "name": name, "payment_status": 1,
+                    "delivery_status_code": 0, "product_code": membership, "voucher_code": voucher}
+            try:
+                response = cal_fpt_sms_api(fpt_api_url, body)
+            except Exception as e:
+                logging.exception(e)
+
+
+def send_to_fpt_cod(name, email, phone, membership, deal_id, stage):
+    token = login_to_fpt()
+    if token:
+        fpt_api_url = 'api/v1/orders/create-order'
+        body = {"phone": phone, "payment_method": 'COD', "email": email, "name": name, "payment_status": 0,
+                "delivery_status_code": 0, "product_code": membership, "deal_id": deal_id, "stage": stage}
+        try:
+            response = cal_fpt_sms_api(fpt_api_url, body)
+            logger.info(f'send_to_fpt_cod: body {body} and {response.text}')
+            if response.json()['data'] is not None:
+                order_id = response.json()['data']['id']
+                t = Shipment.objects.get(dhl_id="VNBWA" + deal_id)
+                if not t.fpt_sms_order_id:
+                    t.fpt_sms_order_id = order_id
+                    t.save()
+        except Shipment.DoesNotExist:
+            logger.warning(f'send_to_fpt_cod: dhl_id VNBWA{deal_id} not in Shipment table')
+        except Exception as e:
+            logger.exception('send_to_fpt_cod')
+
+
+def update_sms_delivery_status(crm_id, delivery_status, delivery_status_sms_code, token=_fpt_token):
+    if delivery_status_sms_code not in ('out_for_delivery', 'delivering'):
+        return 0
+    try:
+        t = Shipment.objects.get(dhl_id="VNBWA" + crm_id)
+        order_id = t.fpt_sms_order_id
+        logger.info(f'update_sms_delivery_status: crm_id {crm_id} - sms_order_id {order_id}')
+        if order_id and delivery_status_sms_code != t.delivery_message:
+            fpt_api_url = f'api/v1/orders/{order_id}/update-delivery-status'
+            body = {"delivery_status": delivery_status_sms_code}
+            response = cal_fpt_sms_api(fpt_api_url, body)
+            logger.info(f'update_sms_delivery_status: {response.text}')
+            if response.status_code == 200:
+                t.delivery_status = delivery_status
+                t.delivery_message = delivery_status_sms_code
+                t.save()
+            return 1
+    except Shipment.DoesNotExist:
+        logger.warning(f'update_sms_delivery_status: dhl_id VNBWA{crm_id} not in Shipment table')
+    except Exception as e:
+        logger.exception('update_sms_delivery_status')
+    return 0
+
+
+if __name__=="__main__":
+    # FPT_LOGIN_URL = 'http://sms.elsanow.co' + '/api/v1/login'
+    # body = {"email": 'admin@gmail.com', "password": '123456'}
+    # token = ''
+    #
+    # response = requests.post(FPT_LOGIN_URL, json=body)
+    # res = response.json()
+    # if res['status'] == 'success':
+    #     token = res['data']['token']
+    #     print(token)
+    _fpt_api_url = 'http://sms.elsanow.co/api/v1/orders/41575/update-delivery-status'
+    _body = {"delivery_status": 'test'}
+    _headers = {"Authorization": 'Bearer %s' % 'token'}
+    _response = requests.post(_fpt_api_url, headers=_headers, json=_body)
+    print(_response.status_code == 401)

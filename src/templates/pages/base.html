@@ -5,7 +5,57 @@
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="description" content="ELSA is the world's best way to improve your English speaking skills. Pronounce English like an American through real-world conversations on ELSA.">
+    {% if LANGUAGE_CODE == 'vi' %}
+        {% if 'san-pham-hoc-tieng-anh-elsa-speak' in request.path %}
+            <title>Phần mềm học tiếng anh Elsa Speak tốt nhất Việt Nam</title>
+            <meta name="description" content="Phần mềm nói Tiếng Anh thông qua những mẩu hội thoại đơn giản thú vị. Nhận phản hồi tức thì nhờ công nghệ Trí Tuệ Nhân Tạo độc quyền.">
+        {% elif 'san-pham-danh-cho-doanh-nghiep' in request.path%}
+            <title>Cung cấp phần mềm, sản phẩm học tiếng anh cho doanh nghiệp</title>
+            <meta name="description" content="ELSA is the world's best way to improve your English speaking skills. Pronounce English like an American through real-world conversations on ELSA.">
+        {% elif 've-elsa' in request.path%}
+            <title>Công ty Elsa : thông tin, đội ngũ và tầm nhìn</title>
+            <meta name="description" content="Công ty ELSA là một nhân tố tiềm năng trong cộng đồng khởi nghiệp, được thành lập tại San Francisco với văn phòng kỹ thuật tại Lisbon.">
+        {% elif 'gioi-thieu' in request.path%}
+            <title>Giới thiệu về công ty Elsa : thông tin chi tiết</title>
+            <meta name="description" content="Công ty ELSA là một nhân tố tiềm năng trong cộng đồng khởi nghiệp, được thành lập tại San Francisco với văn phòng kỹ thuật tại Lisbon.">
+        {% elif 'cau-chuyen-thanh-cong' in request.path%}
+            <title>Câu chuyện thành công của khách hàng Elsa</title>
+            <meta name="description" content="Câu chuyện thành công của những khách hàng khi sử dụng phần mềm Elsa vào việc học tiếng anh.">
+        {% elif 'cau-hoi-thuong-gap' in request.path%}
+            <title>Câu hỏi thường gặp về học tiếng anh với Elsa Speak</title>
+            <meta name="description" content="Liệt kê các câu hỏi của khách hàng về sản phẩm, dịch vụ học tiếng anh Elsa Speak.">
+        {% elif 'tuyen-dung' in request.path%}
+            <title>Vị trí đang tuyển tại công ty Elsa</title>
+            <meta name="description" content="Danh sách các vị trí đang tuyển tại công ty Elsa, ứng tuyển ngay.">
+        {% elif 'tin-tuc-khuyen-mai-elsa' in request.path%} 
+            <title>Tin tức và khuyến mãi mới nhất - ElsaSpeak.com</title>
+            <meta name="description" content="Tổng hợp các tin tức mới nhất, các thông tin cùng nhiều chương trình khuyến mãi khác nhau được chúng tôi cập nhật mỗi ngày.">
+        {% elif 'ban-tin-elsa' in request.path%}
+            <title>Bản tin Elsa - ElsaSpeak.com</title>
+            <meta name="description" content="Bản tin Elsa mang đến nhiều tin tức mới được cập nhật liên tục, nhiều chủ đề khác nhau được chúng tôi tổng hợp và đăng tải mỗi ngày.">
+        {% elif 'khuyen-mai' in request.path%}
+            <title>Cá́c tin tức khuyến mãi mới nhất - ElsaSpeak.com</title>
+            <meta name="description" content="Tổng hợp các tin tức khuyến mãi mới nhất từ ElsaSpeak giúp bạn có cơ hội nhận được nhiều ưu đãi cùng những chương trình khuyến mãi khác nhau.">
+        {% elif 'tinh-nang-cap-nhat' in request.path%}    
+            <title>Các tính năng mới cập nhật - ElsaSpeak.com</title>
+            <meta name="description" content="Tổng hợp các tính năng mới nhất của Elsaspeak được cập nhật liên tục để bạn không bỏ lỡ những điều thú vị và hữu ích mà chúng tôi mang lại.">
+        {% elif 'dang-ky-elsa-pro' in request.path%}
+            <title>Đăng ký gói Elsa Pro ngay hôm nay - Ưu đãi bất ngờ | ElsaSpeak.com</title>
+            <meta name="description" content="Đăng ký gói Elsa Pro ngay để nhận nhiều ưu đãi hấp dẫn. Với hơn 6.000 bài giảng, hơn 29 chuỗi chủ đề thú vị giúp bạn tiến bộ chỉ sau vài tháng.">
+        {% elif 'lien-he' in request.path%}
+            <title>Thông tin liên hệ - ElsaSpeak.com</title>
+            <meta name="description" content="Nếu bạn có bất cứ thắc mắc hay cần tư vấn về các gói dịch vụ vui lòng liên hệ với chúng tôi theo các thông tin được đề cập trong trang.">
+        {%elif request.path == '/vi/'%}
+            <title>Elsa Speak | Phần Mềm Học Tiếng Anh Số 1 Việt Nam</title>
+            <meta name="description" content="Phần Mềm Học Phát Âm Tiếng Anh Elsa Với Công Nghệ AI. Giúp Bạn Tiến Bộ Mỗi Ngày. Giảm 79% Học Phí Khi Đăng Ký Ngay Hôm Nay. Cải Thiện 84% Phát Âm. 68% Khả Năng Giao Tiếp. Chuẩn Bản Xứ.">
+        {%endif%}
+    {%else%}
+        <title>
+            {% block title %}
+            {% endblock %}
+        </title>
+        <meta name="description" content="ELSA is the world's best way to improve your English speaking skills. Pronounce English like an American through real-world conversations on ELSA.">
+    {%endif%}
     <meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile, speak English, pronunciation, accent reduction, Elsa">
     <meta name="author" content="ELSA Corporation">
     <meta property="og:image" content="assets/img/backgrounds/facebook_banner-01.png">
@@ -15,10 +65,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <meta name="robots" content="INDEX,FOLLOW" />
     <meta name="revisit-after" content="1 days" />
-    <title>
-        {% block title %}
-        {% endblock %}
-    </title>
+    <!-- Facebook Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window,document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '1932551870109661');
+        fbq('init', '325175681738700');
+        fbq('track', 'PageView');
+    </script>
+    <noscript>
+        <img alt height="1" width="1"
+    src="https://www.facebook.com/tr?id=1932551870109661&ev=PageView
+    &noscript=1"/>
+    </noscript>
+	<!-- End Facebook Pixel Code -->
     <!-- Google Tag Manager -->
     <script>
         (function(w, d, s, l, i) {
@@ -34,14 +100,13 @@
             j.src =
                 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
             f.parentNode.insertBefore(j, f);
-        })(window, document, 'script', 'dataLayer', 'GTM-5F2V9JL');
+        })(window, document, 'script', 'dataLayer', 'GTM-PLTDG4D');
     </script>
     <!-- End Google Tag Manager -->
     <!-- build:css ./assets/styles/style.css -->
 
     <!-- bower:css -->
     <!-- endbower -->
-    <link rel="canonical" href="https://elsaspeak.com/" />
     <link href="{% static 'assets/v2/assets/styles/bootstrap.css' %}" rel="stylesheet">
     <link href="{% static 'assets/v2/assets/styles/style.css' %}" rel="stylesheet">
     <link href="{% static 'assets/v2/assets/styles/custom.css' %}" rel="stylesheet">
@@ -61,7 +126,7 @@
             m.parentNode.insertBefore(a, m)
         })(window, document, 'script', '//www.google-analytics.com/analytics.js', 'ga');
 
-        ga('create', 'UA-64202623-2', 'auto');
+        ga('create', 'UA-123524315-1', 'auto');
         ga('send', 'pageview');
     </script>
     <!-- End Google Analytics -->
@@ -102,35 +167,114 @@
     <meta name="msapplication-TileColor" content="#ffffff">
     <meta name="msapplication-TileImage" content="{% static 'assets/ico.ico/ms-icon-144x144.png' %}">
     <meta name="theme-color" content="#ffffff">
-    <!-- optimize hreflang -->
     {% if request and request.path %}
-        {% if LANGUAGE_CODE == 'vi' %}
-            <link rel="alternate" hreflang="vi-vn" href="https://elsaspeak.com{{request.path}}" />
-        {% elif LANGUAGE_CODE == 'ja' %}
-            <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com{{request.path}}" />
-        {% else %}
-            <link rel="alternate" hreflang="en-vn" href="https://elsaspeak.com{{request.path}}" />
-        {% endif %}
+    {% if LANGUAGE_CODE == 'vi' %}
+    {% if 'tuyen-dung' in request.path %}
+    <link rel="alternate" hreflang="en-vn" href="https://elsaspeak.com/en/career/" />
+    <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com/ja/career/">
+    <link rel="alternate" hreflang="vi-vn" href="https://elsaspeak.com/ja/tuyen-dung/">
+    {% elif 'lien-he' in request.path %}
+    <link rel="alternate" hreflang="en-vn" href="https://elsaspeak.com/en/contact/" />
+    <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com/ja/contact/">
+    <link rel="alternate" hreflang="vi-vn" href="https://elsaspeak.com/ja/lien-he/">
+    {% elif 'cau-hoi-thuong-gap' in request.path %}
+    <link rel="alternate" hreflang="en-vn" href="https://elsaspeak.com/en/faq/" />
+    <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com/ja/faq/">
+    <link rel="alternate" hreflang="vi-vn" href="https://elsaspeak.com/ja/cau-hoi-thuong-gap/">
+    {% elif 'cau-chuyen-thanh-cong' in request.path %}
+    <link rel="alternate" hreflang="en-vn" href="https://elsaspeak.com/en/success-stories/" />
+    <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com/ja/success-stories/">
+    <link rel="alternate" hreflang="vi-vn" href="https://elsaspeak.com/ja/cau-chuyen-thanh-cong/">
+    {% elif 'gioi-thieu' in request.path %}
+    <link rel="alternate" hreflang="en-vn" href="https://elsaspeak.com/en/introduce/" />
+    <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com/ja/introduce/">
+    <link rel="alternate" hreflang="vi-vn" href="https://elsaspeak.com/vi/gioi-thieu">
+    {% elif 've-elsa' in request.path %}
+    <link rel="alternate" hreflang="en-vn" href="https://elsaspeak.com/en/about-us/" />
+    <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com/ja/about-us/">
+    <link rel="alternate" hreflang="vi-vn" href="https://elsaspeak.com/vi/ve-elsa/">
+    {% elif 'san-pham-danh-cho-doanh-nghiep' in request.path %}
+    <link rel="alternate" hreflang="en-vn" href="https://elsaspeak.com/en/product-b2b/" />
+    <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com/ja/product-b2b/">
+    <link rel="alternate" hreflang="vi-vn" href="https://elsaspeak.com/vi/san-pham-danh-cho-doanh-nghiep/">
+    {% elif 'dang-ky-elsa-pro' in request.path %}
+    <link rel="alternate" hreflang="en-vn" href="https://elsaspeak.com/en/promembership/" />
+    <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com/ja/promembership/">
+    <link rel="alternate" hreflang="vi-vn" href="https://elsaspeak.com/vi/dang-ky-elsa-pro/">
+    {% elif 'san-pham-hoc-tieng-anh-elsa-speak' in request.path %}
+    <link rel="alternate" hreflang="en-vn" href="https://elsaspeak.com/en/product-learn-english-elsa-speak/" />
+    <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com/ja/product-learn-english-elsa-speak/">
+    <link rel="alternate" hreflang="vi-vn" href="https://elsaspeak.com/vi/san-pham-hoc-tieng-anh-elsa-speak/">
+    {% elif request.path == '/vi/' or request.path == '/en/' or request.path == '/ja/' or request.path == '/'  %}
+    <link rel="alternate" hreflang="en-vn" href="https://elsaspeak.com/en/" />
+    <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com/ja/">
+    <link rel="alternate" hreflang="vi-vn" href="https://elsaspeak.com/vi/">
+    {%endif%}
+    {%else%}
+    {% if 'career' in request.path %}
+    <link rel="alternate" hreflang="en-vn" href="https://elsaspeak.com/en/career/" />
+    <link rel="alternate" hreflang="vi-vn" href="https://elsaspeak.com/vi/tuyen-dung/">
+    <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com/ja/career/" />
+    {% elif 'contact' in request.path %}
+    <link rel="alternate" hreflang="en-vn" href="https://elsaspeak.com/en/contact/" />
+    <link rel="alternate" hreflang="vi-vn" href="https://elsaspeak.com/vi/lien-he/">
+    <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com/ja/contact/" />
+    {% elif 'faq' in request.path %}
+    <link rel="alternate" hreflang="en-vn" href="https://elsaspeak.com/en/faq/" />
+    <link rel="alternate" hreflang="vi-vn" href="https://elsaspeak.com/vi/cau-hoi-thuong-gap/">
+    <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com/ja/faq/" />
+    {% elif 'success-stories' in request.path %}
+    <link rel="alternate" hreflang="en-vn" href="https://elsaspeak.com/en/success-stories/" />
+    <link rel="alternate" hreflang="vi-vn" href="https://elsaspeak.com/vi/cau-chuyen-thanh-cong/">
+    <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com/ja/success-stories/" />
+    {% elif 'introduce' in request.path %}
+    <link rel="alternate" hreflang="en-vn" href="https://elsaspeak.com/en/introduce/" />
+    <link rel="alternate" hreflang="vi-vn" href="https://elsaspeak.com/vi/gioi-thieu">
+    <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com/ja/introduce/" />
+    {% elif 'about-us' in request.path %}
+    <link rel="alternate" hreflang="en-vn" href="https://elsaspeak.com/en/about-us/" />
+    <link rel="alternate" hreflang="vi-vn" href="https://elsaspeak.com/vi/ve-elsa/">
+    <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com/ja/about-us/" />
+    {% elif 'product-b2b' in request.path %}
+    <link rel="alternate" hreflang="en-vn" href="https://elsaspeak.com/en/product-b2b/" />
+    <link rel="alternate" hreflang="vi-vn" href="https://elsaspeak.com/vi/san-pham-danh-cho-doanh-nghiep/">
+    <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com/ja/product-b2b/" />
+    {% elif 'promembership' in request.path %}
+    <link rel="alternate" hreflang="en-vn" href="https://elsaspeak.com/en/promembership/" />
+    <link rel="alternate" hreflang="vi-vn" href="https://elsaspeak.com/vi/dang-ky-elsa-pro/">
+    <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com/ja/promembership/" />
+    {% elif 'product-learn-english-elsa-speak' in request.path %}
+    <link rel="alternate" hreflang="en-vn" href="https://elsaspeak.com/en/product-learn-english-elsa-speak/" />
+    <link rel="alternate" hreflang="vi-vn" href="https://elsaspeak.com/vi/san-pham-hoc-tieng-anh-elsa-speak/">
+    <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com/ja/product-learn-english-elsa-speak/" />
+    {% elif request.path == '/ja/' or request.path == '/en/'  or request.path == '/' %}
+    <link rel="alternate" hreflang="en-vn" href="https://elsaspeak.com/en/" />
+    <link rel="alternate" hreflang="vi-vn" href="https://elsaspeak.com/vi/">
+    <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com/ja/" />
+    {%endif%}
+    {%endif%}
+    <link rel="canonical" href="https://elsaspeak.com{{request.path}}" />
     {% endif %}
+    
 </head>
 
 <body class="">
     <div class="announces">
         {% if LANGUAGE_CODE == 'vi' %}
-        <p class="text-white h6">ELSA gọi vốn thành công Vòng A với tổng số 7 triệu USD. <a class="text-white" href="https://elsaspeak.blog/2019/02/26/elsa-goi-von-thanh-cong-7-trieu-usd-vong-a-tiep-tuc-mang-giai-phap-a-i-tien-tien-nhat-cho-viec-hoc-phat-am-den-hang-trieu-nguoi-hoc-moi-tren-toan-cau/">Xem thêm <span class="announces-icon-arrow-right"></span></a> </p>
+        <p class="text-white h6">ELSA Instant – Luyện Nói Tiếng Anh Chỉ Với Một Cú Nhấp Chuột.<a class="text-white" href="https://elsaspeak.blog/vi/elsa-instant-luyen-noi-tieng-anh-chi-voi-mot-cu-nhap-chuot/"> Xem thêm <span class="announces-icon-arrow-right"></span></a> </p>
         {% else %}
-        <p class="text-white h6">ELSA Raises $7 Million in Series A funding.<a class="text-white" href="https://elsaspeak.blog/2019/02/26/elsa-raises-7-million-in-series-a-funding-bringing-the-worlds-most-advanced-ai-for-pronunciation-to-more-language-learners-around-the-globe/"> Learn more <span class="announces-icon-arrow-right"></span></a> </p>
+        <p class="text-white h6">ELSA Instant – Puts The English Language One Click Away.<a class="text-white" href="https://elsaspeak.blog/elsa-instant-puts-the-english-language-one-click-away/"> Learn more <span class="announces-icon-arrow-right"></span></a> </p>
         {%endif%}
 
     </div>
     <nav class="elsa-navbar navbar navbar-expand-md navbar-light bg-white">
 		<div class="container-fluid">
             {% if LANGUAGE_CODE == 'vi' %}
-                <a class="navbar-brand mr-4" href="/vi/home" hreflang="vi-vn">
+                <a class="navbar-brand mr-4" href="/vi/" hreflang="vi-vn">
             {% elif LANGUAGE_CODE == 'ja' %}
-                <a class="navbar-brand mr-4" href="/ja/home" hreflang="ja">
+                <a class="navbar-brand mr-4" href="/ja/" hreflang="ja">
             {% else %}
-                <a class="navbar-brand mr-4" href="/home" hreflang="en">
+                <a class="navbar-brand mr-4" href="/en/" hreflang="en">
             {%endif%}
                 <img src="{% static "assets/v2/assets/images/logo.svg" %}" height="41" alt="">
             </a>
@@ -139,40 +283,21 @@
                 aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
-
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
                 <ul class="navbar-nav mr-auto">
-                        <li class="nav-item {%if  'home' in request.path %} active {%endif%}">
+                        <li class="nav-item {%if  'san-pham-hoc-tieng-anh-elsa-speak' in request.path or 'product-learn-english-elsa-speak' in request.path %} active {%endif%}">
                             {% if LANGUAGE_CODE == 'vi' %}
-                            <a class="nav-link" href="/vi/home" hreflang="vi-vn">{% trans 'Home' %}
-                            {%elif LANGUAGE_CODE == 'ja' %}
-                            <a class="nav-link" href="/ja/home" hreflang="ja">{% trans 'Home' %}
-                            {%else%}
-                            <a class="nav-link" href="/home" hreflang="en">{% trans 'Home' %}
-                            {%endif%}
-                            <span class="sr-only">(current)</span></a>
-                        </li>
-                        <li class="nav-item {%if  'products' in request.path %} active {%endif%}">
-                            {% if LANGUAGE_CODE == 'vi' %}
-                                <a class="nav-link" href="/vi/products" href="vi-vn">{% trans 'Product' %}</a>
+                                <a class="nav-link" href="/vi/san-pham-hoc-tieng-anh-elsa-speak" href="vi-vn">{% trans 'Product' %}</a>
                             {% elif LANGUAGE_CODE == 'ja' %}
-                                <a class="nav-link" href="/ja/products" href="ja">{% trans 'Product' %}</a>
+                                <a class="nav-link" href="/ja/product-learn-english-elsa-speak" href="ja">{% trans 'Product' %}</a>
                             {% else %}
-                                <a class="nav-link" href="/products" href="en">{% trans 'Product' %}</a>
+                                <a class="nav-link" href="/en/product-learn-english-elsa-speak" href="en">{% trans 'Product' %}</a>
                             {% endif %}
 
                         </li>
-                        <li class="nav-item {%if  'faqs' in request.path %} active {%endif%}">
-                            {% if LANGUAGE_CODE == 'vi' %}
-                                <a class="nav-link" href="/vi/faqs" hreflang="vi-vn">{% trans 'FAQs' %}</a>
-                            {% elif LANGUAGE_CODE == 'ja' %}
-                                <a class="nav-link" href="/ja/faqs" hreflang="ja">{% trans 'FAQs' %}</a>
-                            {% else %}
-                                <a class="nav-link" href="/faqs" hreflang="en">{% trans 'FAQs' %}</a>
-                            {% endif %}
-
-                        </li>
-                        <li class="nav-item dropdown {%if  'about' in request.path or 'contact' in request.path or 'careers' in request.path %} active {%endif%}">
+                        <li 
+                            class="nav-item dropdown 
+                            {%if  'gioi-thieu' in request.path or 'lien-he' in request.path or 'tuyen-dung' in request.path or 'introduce' in request.path or 'contact' in request.path or 'career' in request.path %} active {%endif%}">
                             <a class="nav-link" href="#" id="navbarCompanyDropdown" role="button" data-toggle="dropdown"
                                 aria-haspopup="true"
                                 aria-expanded="false">
@@ -180,20 +305,24 @@
                             </a>
                             <div class="dropdown-menu" aria-labelledby="navbarCompanyDropdown">
                                 {% if LANGUAGE_CODE == 'vi' %}
-                                    <a class="dropdown-item d-flex align-items-center" href="/vi/about" hreflang="vi-vn">
+                                    <a class="dropdown-item d-flex align-items-center" href="/vi/gioi-thieu" hreflang="vi-vn">
                                         <i class="elsa-icon icon-info mr-3"></i>
                                         {% trans 'About us' %}
                                     </a>
-                                    <a class="dropdown-item d-flex align-items-center" href="/vi/contact" hreflang="vi-vn">
+                                    <a class="dropdown-item d-flex align-items-center" href="/vi/lien-he/" hreflang="vi-vn">
                                         <i class="elsa-icon icon-phone mr-3"></i>
                                         {% trans 'Contact' %}
                                     </a>
-                                    <a class="dropdown-item d-flex align-items-center" href="/vi/careers" hreflang="vi-vn">
+                                    <a class="dropdown-item d-flex align-items-center" href="/vi/cau-hoi-thuong-gap/" hreflang="vi-vn">
+                                        <i class="elsa-icon icon-search mr-3"></i>
+                                        {% trans 'FAQs' %}
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center" href="/vi/tuyen-dung/" hreflang="vi-vn">
                                         <i class="elsa-icon icon-job mr-3"></i>
                                         {% trans 'Careers' %}
                                     </a>
                                 {% elif LANGUAGE_CODE == 'ja' %}
-                                    <a class="dropdown-item d-flex align-items-center" href="/ja/about" hreflang="ja">
+                                    <a class="dropdown-item d-flex align-items-center" href="/ja/introduce/" hreflang="ja">
                                         <i class="elsa-icon icon-info mr-3"></i>
                                         {% trans 'About us' %}
                                     </a>
@@ -201,35 +330,160 @@
                                         <i class="elsa-icon icon-phone mr-3"></i>
                                         {% trans 'Contact' %}
                                     </a>
-                                    <a class="dropdown-item d-flex align-items-center" href="/ja/careers" hreflang="ja">
+                                    <a class="dropdown-item d-flex align-items-center" href="/ja/faq/" hreflang="ja">
+                                        <i class="elsa-icon icon-search mr-3"></i>
+                                        {% trans 'FAQs' %}
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center" href="/ja/career/" hreflang="ja">
                                         <i class="elsa-icon icon-job mr-3"></i>
                                         {% trans 'Careers' %}
                                     </a>
                                 {% else %}
-                                    <a class="dropdown-item d-flex align-items-center" href="/about" hreflang="en">
+                                    <a class="dropdown-item d-flex align-items-center" href="/en/introduce/" hreflang="en">
                                         <i class="elsa-icon icon-info mr-3"></i>
                                         {% trans 'About us' %}
                                     </a>
-                                    <a class="dropdown-item d-flex align-items-center" href="/contact" hreflang="en">
+                                    <a class="dropdown-item d-flex align-items-center" href="/en/contact" hreflang="en">
                                         <i class="elsa-icon icon-phone mr-3"></i>
                                         {% trans 'Contact' %}
                                     </a>
-                                    <a class="dropdown-item d-flex align-items-center" href="/careers" hreflang="en">
+                                    <a class="dropdown-item d-flex align-items-center" href="/en/faq/" hreflang="en">
+                                        <i class="elsa-icon icon-question mr-3"></i>
+                                        {% trans 'FAQs' %}
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center" href="/en/career/" hreflang="en">
                                         <i class="elsa-icon icon-job mr-3"></i>
                                         {% trans 'Careers' %}
                                     </a>
                                 {% endif %}
                             </div>
                         </li>
-                        <li class="nav-item {%if  'promembership' in request.path %} active {%endif%}" >
-                                <a class="nav-link" href="https://blog.elsaspeak.com/" target="_blank">{% trans 'Blogs' %}</a>
+                        <li 
+                            class="nav-item dropdown">
+                            <a class="nav-link" href="#" id="navbarCompanyDropdown" role="button" data-toggle="dropdown"
+                                aria-haspopup="true"
+                                aria-expanded="false">
+                                {% trans 'English Learning' %}
+                            </a>
+                            <div class="dropdown-menu" aria-labelledby="navbarCompanyDropdown">
+                                {% if LANGUAGE_CODE == 'vi' %}
+                                    <a class="dropdown-item d-flex align-items-center" href="https://blog.elsaspeak.com/" hreflang="vi-vn">
+                                        <i class="elsa-icon icon-info mr-3"></i>
+                                        {% trans 'Daily Conversations' %}
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center" href="https://blog.elsaspeak.com/" hreflang="vi-vn">
+                                        <i class="elsa-icon icon-listen mr-3"></i>
+                                        {% trans 'Listening' %}
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center" href="https://blog.elsaspeak.com/" hreflang="vi-vn">
+                                        <i class="elsa-icon icon-speak mr-3"></i>
+                                        {% trans 'Speaking' %}
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center" href="https://blog.elsaspeak.com/" hreflang="vi-vn">
+                                        <i class="elsa-icon icon-info mr-3"></i>
+                                        {% trans 'ELSA Speak' %}
+                                    </a>
+                                {% elif LANGUAGE_CODE == 'ja' %}
+                                    <a class="dropdown-item d-flex align-items-center" href="https://blog.elsaspeak.com/" hreflang="ja">
+                                        <i class="elsa-icon icon-info mr-3"></i>
+                                        {% trans 'Daily Conversations' %}
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center" href="https://blog.elsaspeak.com/" hreflang="ja">
+                                        <i class="elsa-icon icon-listen mr-3"></i>
+                                        {% trans 'Listening' %}
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center" href="https://blog.elsaspeak.com/" hreflang="ja">
+                                        <i class="elsa-icon icon-speak mr-3"></i>
+                                        {% trans 'Speaking' %}
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center" href="https://blog.elsaspeak.com/" hreflang="ja">
+                                        <i class="elsa-icon icon-info mr-3"></i>
+                                        {% trans 'ELSA Speak' %}
+                                    </a>
+                                {% else %}
+                                    <a class="dropdown-item d-flex align-items-center" href="https://blog.elsaspeak.com/" hreflang="en">
+                                        <i class="elsa-icon icon-info mr-3"></i>
+                                        {% trans 'Daily Conversations' %}
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center" href="https://blog.elsaspeak.com/" hreflang="en">
+                                        <i class="elsa-icon icon-listen mr-3"></i>
+                                        {% trans 'Listening' %}
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center" href="https://blog.elsaspeak.com/" hreflang="en">
+                                        <i class="elsa-icon icon-speak mr-3"></i>
+                                        {% trans 'Speaking' %}
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center" href="https://blog.elsaspeak.com/" hreflang="en">
+                                        <i class="elsa-icon icon-info mr-3"></i>
+                                        {% trans 'ELSA Speak' %}
+                                    </a>
+                                {% endif %}
+                            </div>
                         </li>
+                        <li 
+                            class="nav-item dropdown">
+                            <a class="nav-link" href="#" id="navbarCompanyDropdown" role="button" data-toggle="dropdown"
+                                aria-haspopup="true"
+                                aria-expanded="false">
+                                {% trans 'News - promotion' %}
+                            </a>
+                            <div class="dropdown-menu" aria-labelledby="navbarCompanyDropdown">
+                                {% if LANGUAGE_CODE == 'vi' %}
+                                    <a class="dropdown-item d-flex align-items-center" href="https://blog.elsaspeak.com/" hreflang="vi-vn">
+                                        <i class="elsa-icon icon-info mr-3"></i>
+                                        {% trans 'News' %}
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center" href="/vn" hreflang="vi-vn">
+                                        <i class="elsa-icon icon-info mr-3"></i>
+                                        {% trans 'Promotion' %}
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center" href="https://blog.elsaspeak.com/" hreflang="vi-vn">
+                                        <i class="elsa-icon icon-info mr-3"></i>
+                                        {% trans 'Features and New Updates' %}
+                                    </a>
+                                {% elif LANGUAGE_CODE == 'ja' %}
+                                    <a class="dropdown-item d-flex align-items-center" href="https://blog.elsaspeak.com/" hreflang="ja">
+                                        <i class="elsa-icon icon-info mr-3"></i>
+                                        {% trans 'News' %}
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center" href="/vn" hreflang="ja">
+                                        <i class="elsa-icon icon-info mr-3"></i>
+                                        {% trans 'Promotion' %}
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center" href="https://blog.elsaspeak.com/" hreflang="ja">
+                                        <i class="elsa-icon icon-info mr-3"></i>
+                                        {% trans 'Features and New Updates' %}
+                                    </a>
+                                {% else %}
+                                    <a class="dropdown-item d-flex align-items-center" href="https://blog.elsaspeak.com/" hreflang="en">
+                                        <i class="elsa-icon icon-info mr-3"></i>
+                                        {% trans 'News' %}
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center" href="/vn" hreflang="en">
+                                        <i class="elsa-icon icon-info mr-3"></i>
+                                        {% trans 'Promotion' %}
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center" href="https://blog.elsaspeak.com/" hreflang="en">
+                                        <i class="elsa-icon icon-info mr-3"></i>
+                                        {% trans 'Features and New Updates' %}
+                                    </a>
+                                {% endif %}
+                            </div>
+                        </li>    
                         {% if LANGUAGE_CODE == 'vi' %}
-                            <li class="nav-item"><a  class="nav-link" href="/vi/promembership" hreflang="vi-vn">{% trans "Pro Memberships" %}</a></li>
+                            <li class="nav-item"><a  class="nav-link" href="/vi/dang-ky-elsa-pro/" hreflang="vi-vn">{% trans "Pro Memberships" %}</a></li>
                         {% elif LANGUAGE_CODE == 'ja' %}
-                            <li class="nav-item"><a  class="nav-link" href="/ja/promembership" hreflang="ja">{% trans "Pro Memberships" %}</a></li>
+                            <li class="nav-item"><a  class="nav-link" href="/ja/promembership/" hreflang="ja">{% trans "Pro Memberships" %}</a></li>
                         {% else %}
-                            <li class="nav-item"><a  class="nav-link" href="/promembership" hreflang="en">{% trans "Pro Memberships" %}</a></li>
+                            <li class="nav-item"><a  class="nav-link" href="/en/promembership/" hreflang="en">{% trans "Pro Memberships" %}</a></li>
+                        {% endif %}
+
+                        {% if LANGUAGE_CODE == 'vi' %}
+                        <li class="nav-item"><a  class="nav-link" href="vi/san-pham-danh-cho-doanh-nghiep" hreflang="vi-vn">{% trans "For Business" %}</a></li>
+                        {% elif LANGUAGE_CODE == 'ja' %}
+                            <li class="nav-item"><a  class="nav-link" href="/ja/elsab2bsolution" hreflang="ja">{% trans "For Business" %}</a></li>
+                        {% else %}
+                            <li class="nav-item"><a  class="nav-link" href="/en/elsab2bsolution" hreflang="en">{% trans "For Business" %}</a></li>
                         {% endif %}
                 </ul>
                 <div id="download-box" class="d-md-flex align-items-center ml-auto">
@@ -237,6 +491,7 @@
                     <form id="languageForm" action="{% url 'set_language' %}" method="post">
                         {% csrf_token %}
                         <input name="next" type="hidden" value="{{ redirect_to }}" />
+                        <input name="request_path" type="hidden" value="{{request.path}}" />
                         <input id="lang" name="language" type="hidden" value="en" />
                     </form>
                     <ul class="navbar-nav">
@@ -295,7 +550,12 @@
                     <div class="mb-3">
                         <p class="mb-0">Email:&nbsp;<a class="text-white" href="mailto:support@elsanow.io">support@elsanow.io</a>
                         </p>
+                        {% if LANGUAGE_CODE == 'vi'%}
+                        <p class="mb-0">Tổng đài CSKH:&nbsp;<a class="text-white" href="tel:1900 633 413">1900 633 413</a></p>
+                        <p class="mb-0">Tư vấn chương trình học:&nbsp;<a class="text-white" href="tel:+84 904 065 063">+84 904 065 063</a></p>
+                        {%else%}
                         <p class="mb-0">Hotline:&nbsp;<a class="text-white" href="tel:+84904065063">+84 904 065 063</a></p>
+                        {%endif%}
                     </div>
                     <p class="m-0">121 Day Street, San Francisco, CA 94131</p>
                     <p class="m-0 mt-2">{% trans "Working Hours (GMT+7): 09:00 AM - 18:00 PM (Monday - Friday)" %}</p>
@@ -305,13 +565,13 @@
                 <div class="col-12 col-sm-6 col-md-3 col-lg-2">
                     <ul class="elsa-footer__links list-unstyled mb-0">
                         <li>
-                            <a href="/home">
+                            <a href="{% if LANGUAGE_CODE == 'vi'%}/vi/{%elif LANGUAGE_CODE == 'en'%}/en/{%else%}/ja/{%endif%}">
                                 {% trans "Home" %}
                             </a>
                         </li>
-                        <li><a href="/products">{% trans "Product" %}</a></li>
-                        <li><a href="/promembership">{% trans "Pro Memberships" %}</a></li>
-                        <li><a href="/faqs">{% trans "FAQs" %}</a></li>
+                        <li><a href="{% if LANGUAGE_CODE == 'vi'%}/vi/san-pham-hoc-tieng-anh-elsa-speak/{%elif LANGUAGE_CODE == 'en'%}/en/product-learn-english-elsa-speak/{%else%}/ja/product-learn-english-elsa-speak/{%endif%}">{% trans "Product" %}</a></li>
+                        <li><a href="{% if LANGUAGE_CODE == 'vi'%}/vi/dang-ky-elsa-pro/{%elif LANGUAGE_CODE == 'en'%}/en/promembership/{%else%}/ja/promembership/{%endif%}">{% trans "Pro Memberships" %}</a></li>
+                        <li><a href="{% if LANGUAGE_CODE == 'vi'%}/vi/cau-hoi-thuong-gap/{%elif LANGUAGE_CODE == 'en'%}/en/faq/{%else%}/ja/faq/{%endif%}">{% trans "FAQs" %}</a></li>
                         <li>
                             {% if LANGUAGE_CODE == 'vi' %}
                                 <a href="/terms-vn">
@@ -322,26 +582,26 @@
 						    </a>
                         </li>
                         {% if LANGUAGE_CODE == 'vi' %}
-                        <li><a href="/faqs#user-guide">Hướng dẫn sử dụng</a></li>
-                        <li><a href="/faqs#payment">Hướng dẫn thanh toán</a></li>
+                        <li><a href="/vi/cau-hoi-thuong-gap/#user-guide">Hướng dẫn sử dụng</a></li>
+                        <li><a href="/vi/cau-hoi-thuong-gap/#payment">Hướng dẫn thanh toán</a></li>
                         <li><a href="/refund-guide">Chính sách chuyển đổi, hoàn huỷ</a></li>
                         {% endif %}
                     </ul>
                 </div>
                 <div class="col-12 col-sm-6 col-md-3 col-lg-2">
                     <ul class="elsa-footer__links list-unstyled mb-0">
-                        <li><a href="/about">{% trans "Company" %}</a></li>
-                        <li><a href="/careers">{% trans "Careers" %}</a></li>
-                        <li><a href="/contact">{% trans "Contact us" %}</a></li>
+                        <li><a href="{% if LANGUAGE_CODE == 'vi'%}/vi/gioi-thieu{%elif LANGUAGE_CODE == 'en'%}/en/introduce/{%else%}/ja/introduce/{%endif%}">{% trans "Company" %}</a></li>
+                        <li><a href="{% if LANGUAGE_CODE == 'vi'%}/vi/tuyen-dung/{%elif LANGUAGE_CODE == 'en'%}/en/career/{%else%}/ja/career/{%endif%}">{% trans "Careers" %}</a></li>
+                        <li><a href="{% if LANGUAGE_CODE == 'vi'%}/vi/lien-he/{%elif LANGUAGE_CODE == 'en'%}/en/contact/{%else%}/ja/contact/{%endif%}">{% trans "Contact us" %}</a></li>
                         <li><a href="https://blog.elsaspeak.com/" target="_blank">{% trans "Blogs" %}</a></li>
                         <li>
                             {% if LANGUAGE_CODE == 'vi' %}
-                            <a href="/privacy-vn">
-							    {% else %}
-																		 <a href="/privacy">
-														{% endif %}
+                                <a href="/privacy-vn">
+                            {% else %}
+                                <a href="/privacy">
+                            {% endif %}
 
-																{% trans "Privacy" %}</a>
+							{% trans "Privacy" %}</a>
                         </li>
                     </ul>
                 </div>

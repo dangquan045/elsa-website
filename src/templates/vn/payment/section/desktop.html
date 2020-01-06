@@ -1,0 +1,150 @@
+{% load static %}
+<div class="desktop">
+    <div class="row" style="padding-top: 20px;">
+        <div class="col-md-7 col-sm-7">
+            <h1 style="float:left; margin: 0 auto;">Thanh toán khoá học</h1>
+            <div class="countdown">
+                Thời gian còn :
+                <span id="countdown-payment"></span>
+            </div>
+
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-7 col-sm-7 payment-method">
+            <p>Chọn hình thức thanh toán</p>
+            {% include "vn/payment/section/desktop/payoo.html" %}
+            {% include "vn/payment/section/desktop/momo.html" %}
+            {% if allow_paypal %} 
+                {% include "vn/payment/section/desktop/paypal.html" %}
+            {% endif %}
+            {% include "vn/payment/section/desktop/bank_transfer.html" %}
+            {% if not not_allow_cod %} 
+                {% include "vn/payment/section/desktop/cod.html" %}
+            {% endif %}
+            <div class="row">
+                <div class="col-md-6 col-sm-6">
+                    <button onclick="payment.Order()"
+                            style="width: 280px; font-size: 35px; color: white; background: rgb(64,164,237); background: linear-gradient(16deg, rgba(64,164,237,1) 0%, rgba(35,189,82,1) 100%); margin:20px 0 20px 10px;">
+                        ĐẶT MUA
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-5 col-sm-5">
+            <div class="row customer-info">
+                <p style="border-bottom: 1px solid #EEE; padding: 10px;">
+                    Thông tin khách hàng
+                </p>
+                <div class="row">
+                    <div class="col-xs-4">
+                        <p>
+                            Họ và tên:
+                        </p>
+                    </div>
+                    <div class="col-xs-8">
+                        <p id="name">
+                            {{ name }}
+                        </p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-4" style="top: -5px;">
+                        <p>
+                            Số điện thoại:
+                        </p>
+                    </div>
+                    <div class="col-xs-8" style="top: -5px;">
+                        <p id="number">
+                            {{ phone }}
+                        </p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-4" style="top: -10px;">
+                        <p>
+                            Email:
+                        </p>
+                    </div>
+                    <div class="col-xs-8" style="top: -10px;">
+                        <p id="email">{{ email }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row total-summary" style="margin-top: 20px;">
+                <p style="border-bottom: 1px solid #EEE; padding: 10px;">
+                    Thông tin đơn hàng
+                </p>
+                <div class="row">
+                    <div class="col-xs-8">
+                        <p>
+                            {% include "vn/payment/section/membership_name.html" %}
+                        </p>
+                    </div>
+                    <div class="col-xs-4">
+                        <p id="price">
+
+
+                        </p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-8">
+                        <p>
+                            Giảm giá khuyến mại
+                        </p>
+                    </div>
+                    <div class="col-xs-4">
+                        <p id="discount">
+
+                        </p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-8">
+                        <p>
+                            Phí vận chuyển
+                        </p>
+                    </div>
+                    <div class="col-xs-4">
+                        <p>Miễn phí</p>
+                    </div>
+                </div>
+                {% if allow_discount %}
+                    {% include "vn/payment/section/desktop/discount.html" %}
+                {% endif %}
+                <!-- <div class="row">
+                    <div class="col-xs-8">
+                        <input id="discount-input" class="form-control" type="text" placeholder="Nhập mã giảm giá">
+                    </div>
+                    <div class="col-xs-4">
+                        <button id="discount-button" class="btn btn-info">ÁP DỤNG</button>
+                    </div>
+                </div> -->
+                <div class="row">
+                    <div class="col-xs-12">
+                        <p id="apply-discount-message" style="display: none;color: red;"></p>
+                    </div>
+                </div>
+                <div class="row" style="border-top: 1px solid #EEE; padding-top: 20px;margin-top: 10px;">
+                    <div class="col-xs-8">
+                        <p style="font-size: 15px;">
+                            Tổng tiền thanh toán
+                        </p>
+                    </div>
+                    <div class="col-xs-4">
+                        <p style="color: #D40C17; font-size: 15px;" id="total_pay"></p>
+                    </div>
+                </div>
+            </div>
+            <div class="row notePayment">
+                <div class="col-md-12">
+                    <b><i>*Ưu đãi giảm 30,000 vnd chỉ áp dụng với Payoo và MoMo</i></b>
+                    <br>
+                    <b><i>*Mã giảm giá không áp dụng cho học viên thanh toán với Paypal</i></b>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

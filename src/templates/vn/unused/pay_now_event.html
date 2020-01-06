@@ -1,0 +1,923 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="description"
+          content="ELSA is a mobile application that functions as a personal coach to help English learners around the world	speak English more correctly and confidently">
+    <meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile">
+    <meta name="author" content="ELSA Corporation">
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ELSA - THANH TOÁN NGAY!</title>
+
+    <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}" type="image/x-icon">
+    <link rel="icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}" type="image/x-icon">
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
+    <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,700&amp;subset=vietnamese" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Gloria+Hallelujah&display=swap" rel="stylesheet">
+    <link href="{% static "assets/css/payment-template.css" %}?v=0.0.10" rel="stylesheet">
+
+    <!-- Global site tag (gtag.js) - Google Ads: 736215711 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-736215711"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+
+        gtag('js', new Date());
+
+        gtag('config', 'AW-736215711');
+    </script>
+
+
+    <!-- Google Tag Manager -->
+    <script>(function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({
+            'gtm.start':
+                new Date().getTime(), event: 'gtm.js'
+        });
+        var f = d.getElementsByTagName(s)[0],
+            j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
+        j.async = true;
+        j.src =
+            'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-PLTDG4D');</script>
+    <!-- End Google Tag Manager -->
+    <!-- Google Tag Manager -->
+    <script>(function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({
+            'gtm.start':
+                new Date().getTime(), event: 'gtm.js'
+        });
+        var f = d.getElementsByTagName(s)[0],
+            j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
+        j.async = true;
+        j.src =
+            'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-KRJZVD3');</script>
+    <!-- End Google Tag Manager -->
+
+    {% if lead_source == 'PMAX' %}
+        <!-- PMAX Google Tag Manager added 10/10/2018 requested by Anh for Telesales-->
+        <!-- Google Tag Manager -->
+        <script>(function (w, d, s, l, i) {
+            w[l] = w[l] || [];
+            w[l].push({
+                'gtm.start':
+                    new Date().getTime(), event: 'gtm.js'
+            });
+            var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
+            j.async = true;
+            j.src =
+                'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+            f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-5F6BRR2');</script>
+        <!-- End Google Tag Manager -->
+
+    {% elif lead_source == 'CHIN_MEDIA' %}
+        <!-- CHIN MEDIA added 10/18/ requested by Anh for telesales Google Tag Manager -->
+        <script>(function (w, d, s, l, i) {
+            w[l] = w[l] || [];
+            w[l].push({
+                'gtm.start':
+                    new Date().getTime(), event: 'gtm.js'
+            });
+            var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
+            j.async = true;
+            j.src =
+                'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+            f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-N4BZ9RB');</script>
+        <!-- End Google Tag Manager -->
+    {% endif %}
+
+    <!-- Facebook Pixel Code -->
+    <script>
+        !function (f, b, e, v, n, t, s) {
+            if (f.fbq) return;
+            n = f.fbq = function () {
+                n.callMethod ?
+                    n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+            };
+            if (!f._fbq) f._fbq = n;
+            n.push = n;
+            n.loaded = !0;
+            n.version = '2.0';
+            n.queue = [];
+            t = b.createElement(e);
+            t.async = !0;
+            t.src = v;
+            s = b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t, s)
+        }(window, document, 'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '1932551870109661');
+        fbq('init', '325175681738700');
+        fbq('track', 'PageView');
+    </script>
+    <noscript>
+        <img height="1" width="1"
+             src="https://www.facebook.com/tr?id=1932551870109661&ev=PageView
+	&noscript=1"/>
+    </noscript>
+    {% if payment_method == 'CODPayment' %}
+        <script>fbq('trackCustom', 'CODPayment')</script>
+    {% elif payment_method == 'LaterPayment' %}
+        <script>fbq('trackCustom', 'LaterPayment')</script>
+    {% else %}
+        <script>fbq('track', 'CompleteRegistration')</script>
+    {% endif %}
+    <!-- Event snippet for Complete Registration conversion page
+    In your html page, add the snippet and call gtag_report_conversion when someone clicks on the chosen link or button. -->
+    <!-- Event snippet for Complete Registration conversion page -->
+    <script>
+        gtag('event', 'conversion', {'send_to': 'AW-736215711/rwnDCM-BoKIBEJ-Fh98C'});
+    </script>
+
+    <!-- End Facebook Pixel Code -->
+    <style>
+        .black-text {
+            color: black !important;
+        }
+
+        @media (max-width: 991.98px) {
+            .elsa-title-1 {
+                font-size: 1.75rem;
+            }
+        }
+
+    </style>
+    <script type="text/javascript">
+        _linkedin_partner_id = "628827";
+        window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+        window._linkedin_data_partner_ids.push(_linkedin_partner_id);
+    </script>
+    <script type="text/javascript">
+        (function () {
+            var s = document.getElementsByTagName("script")[0];
+            var b = document.createElement("script");
+            b.type = "text/javascript";
+            b.async = true;
+            b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js";
+            s.parentNode.insertBefore(b, s);
+        })();
+    </script>
+    <noscript>
+        <img height="1" width="1" style="display:none;" alt=""
+             src="https://dc.ads.linkedin.com/collect/?pid=628827&fmt=gif"/>
+    </noscript>
+    <img height="1" width="1" style="display:none;" alt=""
+         src="https://dc.ads.linkedin.com/collect/?pid=628827&conversionId=688907&fmt=gif"/>
+
+</head>
+
+<body class="">
+{% if lead_source == 'PMAX' %}
+    <!-- PMAX Google Tag Manager added 10/10/2018 requested by Ancardh for Telesales-->
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+        <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5F6BRR2"
+                height="0" width="0" style="display:none;visibility:hidden"></iframe>
+    </noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+{% elif lead_source == 'CHIN_MEDIA' %}
+    <!-- CHIN MEDIA Google Tag Manager (noscript) -->
+    <noscript>
+        <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N4BZ9RB"
+                height="0" width="0" style="display:none;visibility:hidden"></iframe>
+    </noscript>
+    <!-- End Google Tag Manager (noscript) -->
+{% endif %}
+<nav class="navbar fixed-top" style="background-color: white; text-align: center;">
+    <div class="desktop">
+        <img src="{% static "assets/vn/images/logo.png" %}"/>
+    </div>
+    <div class="mobile" style="padding-top: 10px;">
+        <img src="{% static "assets/vn/images/logo.png" %}" style="width: 150px; margin-left: -10px;"/>
+        <p style="font-size: 19px;">Thanh toán khoá học</p>
+        <div class="countdown">
+            Thời gian còn :
+            <span id="countdown"></span>
+        </div>
+    </div>
+</nav>
+{% if submitted_msg %}
+    <section class="elsa-section"
+             style="position: relative; background:#112e4e url({% static "assets/v2/images/bg.svg" %}) no-repeat top; min-height: 20rem; padding: 0px;">
+        <div class="elsa-banner text-center"
+             style="padding: 10px; position: absolute; top: 50%; left:0; right:0; transform: perspective(1px) translateY(-50%);">
+            <h2 class="elsa-title-1 title font-weight-bold wow fadeInDown" style="color: white;">
+                CHÚC MỪNG BẠN ĐÃ ĐĂNG KÝ <span class="text-success">THÀNH CÔNG</span>.
+            </h2>
+            <div class="subtitle font-weight-semibold wow fadeInDown" data-wow-delay="0.5s" style="color: white;">
+                Bạn vui lòng để ý điện thoại, bộ phận tư vấn học viên sẽ liên lạc lại với bạn ngay để xác nhận thông
+                tin.
+            </div>
+        </div>
+    </section>
+{% else %}
+
+    <div class="container">
+        {% if not is_mobile %}
+            <div class="desktop">
+                <div class="row" style="padding-top: 20px;">
+                    <div class="col-md-7 col-sm-7">
+                        <h1 style="float:left; margin: 0 auto;">Thanh toán khoá học</h1>
+                        <div class="countdown">
+                            Thời gian còn :
+                            <span id="countdown-payment"></span>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-7 col-sm-7 payment-method">
+                        <p>Chọn hình thức thanh toán</p>
+                        <label class="row" for="select-card">
+                            <div class="method card active">
+                                <input id="select-card" type="radio" name="method" checked="checked" value="1"
+                                       style="margin-top: 25px;"/>
+                                <div class="circle">
+                                    <img src="{% static "assets/img/payment/card.png" %}"/>
+                                </div>
+                                <div class="description card-desc">
+                                    <p>
+
+                                        <strong>Thanh toán bằng thẻ ATM, Visa, Mastercard, JCB và tại cửa hàng tiện lợi</strong>
+                                    </p>
+                                    <p>
+                                        <span class="highlight-desc">Nhận mã ngay </span>khi thanh toán thành công. <br/>
+                                        Giảm thêm <span class="highlight-desc">30,000</span> vnd trên đơn hàng
+                                    </p>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="row" for="select-momo">
+                            <div class="method momo">
+                                <input id="select-momo" type="radio" name="method" value="2" style="margin-top: 26px;"/>
+                                <div class="circle">
+                                    <img src="{% static "assets/img/payment/momo.png" %}"/>
+                                </div>
+                                <div class="description momo-desc">
+                                    <p>
+                                        <strong>Thanh toán qua MoMo</strong>
+                                    </p>
+                                    <p>
+                                        <span class="highlight-desc">Nhận mã ngay </span>khi thanh toán thành công. <br/>
+                                        Giảm thêm <span class="highlight-desc">30,000</span> vnd trên đơn hàng
+                                    </p>
+                                </div>
+                            </div>
+                        </label>
+
+                        <label for="select-bank" class="row">
+                            <div class="method bank" style="height:73px;">
+                                <input id="select-bank" type="radio" name="method" value="4" style="margin-top: 19px;">
+                                <div class="circle">
+                                    <img src="{% static "assets/img/payment/bank.png" %}"/>
+                                </div>
+                                <div class="description two bank-desc">
+                                    <p style="padding-top: 14px;">
+                                        <strong>Chuyển khoản ngân hàng</strong>
+                                    </p>
+                                </div>
+                            </div>
+                        </label>
+                        <div class="row">
+                            <div class="none option4">
+                                <div>
+                                    <div class="col-xs-3 branch">
+                                        <button onclick="payment.showBank('VCB')">Vietcombank</button>
+                                    </div>
+                                    <div class="col-xs-3 branch">
+                                        <button onclick="payment.showBank('ACB')">ACB Bank</button>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12 col-sm-12">
+                                        <p>
+                                            Chuyển khoản đến
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="row" id="vcb-info">
+                                    <div class="col-md-6 col-sm-6">
+                                        <ul>
+                                            <li>Số tài khoản: <span id="js-text-vcb">0881000466690</span></li>
+                                            <li>Ngân hàng: <span>VIETCOMBANK</span></li>
+                                            <li>Chi nhánh: Chi nhánh Saigon Pearl</li>
+                                            <li>Người nhận: Công ty TNHH ELSA</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-4 col-sm-4">
+                                        <button class="js-copy" id="js-copy" data-target="#js-text-vcb"
+                                                style="background: white; border: 1px solid #EEE; color:#20B1F2; margin-left:-40px; margin-top: -25px;">
+                                            Sao chép
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="row" id="acb-info">
+                                    <div class="col-md-6 col-sm-6">
+                                        <ul>
+                                            <li>Số tài khoản: <span id="js-text">201768469</span></li>
+                                            <li>Ngân hàng: <span>ACB</span></li>
+                                            <li>Chi nhánh: HCM hoặc sở giao dịch HCM</li>
+                                            <li>Người nhận: Công ty TNHH ELSA</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-4 col-sm-4">
+                                        <button class="js-copy" id="js-copy" data-target="#js-text"
+                                                style="background: white; border: 1px solid #EEE; color:#20B1F2; margin-left:-40px; margin-top: -25px;">
+                                            Sao chép
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12 col-sm-12">
+                                        <p>
+                                            Lời nhắn khi chuyển
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 col-sm-6">
+                                        <ul>
+                                            <li>Email của bạn</li>
+                                            <li>Số điện thoại của bạn</li>
+                                            <li><span>{{ lead_source }}</span> (Mã giảm giá)</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12 col-sm-12">
+                                        <p style="font-size: 13px; font-weight: 400; color: #737881; line-height: 27px;">
+                                            Nếu nội dung chuyển khoản không được gõ ký tự đặc biệt "@";". "Hãy thay thế
+                                            theo
+                                            nguyên tắc: "@ => AT" "Dấu chấm => khoảng cách" <br/>
+                                            Ví dụ: nguyenvanaATgmail.com, 09123 1234, <span>{{ lead_source }}</span>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 col-sm-6">
+                                <button onclick="payment.Order()"
+                                        style="width: 280px; font-size: 35px; color: white; background: rgb(64,164,237); background: linear-gradient(16deg, rgba(64,164,237,1) 0%, rgba(35,189,82,1) 100%); margin:20px 0 20px 10px;">
+                                    ĐẶT MUA
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-5 col-sm-5">
+                        <div class="row customer-info">
+                            <p style="border-bottom: 1px solid #EEE; padding: 10px;">
+                                Thông tin khách hàng
+                            </p>
+                            <div class="row">
+                                <div class="col-xs-4">
+                                    <p>
+                                        Họ và tên:
+                                    </p>
+                                </div>
+                                <div class="col-xs-8">
+                                    <p id="name">
+                                        {{ name }}
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-4" style="top: -5px;">
+                                    <p>
+                                        Số điện thoại:
+                                    </p>
+                                </div>
+                                <div class="col-xs-8" style="top: -5px;">
+                                    <p id="number">
+                                        {{ phone }}
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-4" style="top: -10px;">
+                                    <p>
+                                        Email:
+                                    </p>
+                                </div>
+                                <div class="col-xs-8" style="top: -10px;">
+                                    <p id="email">{{ email }}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row total-summary" style="margin-top: 20px;">
+                            <p style="border-bottom: 1px solid #EEE; padding: 10px;">
+                                Thông tin đơn hàng
+                            </p>
+                            <div class="row">
+                                <div class="col-xs-8">
+                                    <p>
+                                        {% if membership == "one_year_credit" %}
+                                            Gói Elsa PRO 1 năm
+                                        {% else %}
+                                            Gói học Không giới hạn
+                                        {% endif %}
+
+                                    </p>
+                                </div>
+                                <div class="col-xs-4">
+                                    <p id="price">
+
+
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-8">
+                                    <p>
+                                        Giảm giá khuyến mại
+                                    </p>
+                                </div>
+                                <div class="col-xs-4">
+                                    <p id="discount">
+
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-8">
+                                    <p>
+                                        Phí vận chuyển
+                                    </p>
+                                </div>
+                                <div class="col-xs-4">
+                                    <p>Miễn phí</p>
+                                </div>
+                            </div>
+                            <div class="row" style="border-top: 1px solid #EEE; padding-top: 20px;">
+                                <div class="col-xs-8">
+                                    <p style="font-size: 15px;">
+                                        Tổng tiền thanh toán
+                                    </p>
+                                </div>
+                                <div class="col-xs-4">
+                                    <p style="color: #D40C17; font-size: 15px;" id="total_pay"></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row notePayment">
+                            <div class="col-md-12">
+                                <b><i>*Ưu đãi giảm 30,000 vnd chỉ áp dụng cho học viên thanh toán với Payoo và MoMo</i></b>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="mobile" style="width:100%;">
+                <div class="row">
+                    <div class="col-md-12" style="margin-top: -8px;">
+                        <p style="margin-left: 10px;">Thông tin đơn hàng</p>
+                    </div>
+                </div>
+                <div class="row customer-info" style="margin-bottom: 20px;">
+                    <div class="row">
+                        <div class="col-xs-4">
+                            <p>
+                                Họ và tên:
+                            </p>
+                        </div>
+                        <div class="col-xs-8">
+                            <p id="name">
+                                {{ name }}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-4" style="top: -5px;">
+                            <p>
+                                Số điện thoại:
+                            </p>
+                        </div>
+                        <div class="col-xs-8" style="top: -5px;">
+                            <p id="number">
+                                {{ phone }}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-4" style="top: -10px;">
+                            <p>
+                                Email:
+                            </p>
+                        </div>
+                        <div class="col-xs-8" style="top: -10px;">
+                            <p id="email">{{ email }}</p>
+                        </div>
+                    </div>
+                    <div class="row notePayment isPaddingMobile">
+                        <div class="col-md-12">
+                            <b><i>*Ưu đãi giảm 30,000 vnd chỉ áp dụng cho học viên thanh toán với Payoo và MoMo</i></b>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12" style="margin-top: -8px;">
+                        <p style="margin-left: 10px;">CHỌN HÌNH THỨC THANH TOÁN</p>
+                    </div>
+                </div>
+                <div class="row payment-method" style="margin-bottom: 100px;">
+                    <div class="col-md-12">
+                        <label for="select-card" class="select-method row card active"
+                             style="border-bottom: 1px solid #EEE; margin: 0 -16px 0 -16px;">
+                            <div class="method" style="height: 80px;">
+                                <input id="select-card" type="radio" name="method" checked="checked" value="1"
+                                       style="margin: 29px 10px 0 -20px;">
+                                <div class="circle" style="margin: 15px 8px 0 3px;">
+                                    <img src="{% static "assets/img/payment/card.png" %}"/>
+                                </div>
+                                <div class="description card-desc">
+                                    <p style="font-size: 13px;">
+                                        Thanh toán bằng thẻ ATM, Visa, Mastercard, JCB và tại cửa hàng tiện lợi
+                                    </p>
+                                    <p style="margin: -4px 0 3px 48px; font-size: 12px;">
+                                        <span class="highlight-desc">Nhận mã ngay </span>khi thanh toán thành công. <br/>
+                                    </p>
+                                    <p style="margin: -2px 0 3px 48px; font-size: 12px;">
+                                        Giảm thêm <span class="highlight-desc">30,000</span> vnd trên đơn hàng
+                                    </p>
+                                </div>
+                            </div>
+                        </label>
+                        <label for="select-momo" class="select-method row momo"
+                             style="border-bottom: 1px solid #EEE; margin: 0 -16px 0 -16px;">
+                            <div class="method" style="height: 75px;">
+                                <input id="select-momo" type="radio" name="method" value="2" style="margin: 29px 10px 0 -20px;">
+                                <div class="circle" style="margin: 15px 8px 0 3px;">
+                                    <img src="{% static "assets/img/payment/momo.png" %}" style="width:22px;">
+                                </div>
+                                <div class="description momo-desc">
+                                    <p style="font-size: 13px;">
+                                        Thanh toán qua MoMo
+                                    </p>
+                                    <p style="margin: -4px 0 3px 48px; font-size: 12px;">
+                                        <span class="highlight-desc">Nhận mã ngay </span>khi thanh toán thành công. <br/>
+                                    </p>
+                                    <p style="margin: -2px 0 3px 48px; font-size: 12px;">
+                                        Giảm thêm <span class="highlight-desc">30,000</span> vnd trên đơn hàng
+                                    </p>
+                                </div>
+                            </div>
+                        </label>
+                        <label for="select-bank" class="select-method row bank"
+                             style="border-bottom: 1px solid #EEE; margin: 0 -16px 0 -16px;">
+                            <div class="method" style="height: 40px;">
+                                <input id="select-bank" type="radio" name="method" value="4" style="margin: 10px 10px 0 -20px;">
+                                <div class="circle" style="margin: -2px 8px 0 3px;">
+                                    <img src="{% static "assets/img/payment/bank.png" %}" style="width:22px;">
+                                </div>
+                                <div class="description bank-desc">
+                                    <p style="font-size: 13px; margin-top: 8px;">
+                                        Chuyển khoản ngân hàng
+                                    </p>
+                                </div>
+                            </div>
+                        </label>
+                        <div class="select-method row none option4" style="margin: 0 -16px 0 -16px; padding-left: 3px;">
+                            <div class="col-md-12">
+                                <div class="row" style="margin-left: 32px;">
+                                    <div class="col-xs-6 branch">
+                                        <button onclick="payment.showBank('VCB')">Vietcombank</button>
+                                    </div>
+                                    <div class="col-xs-6 branch">
+                                        <button onclick="payment.showBank('ACB')">ACB Bank</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12 col-sm-12">
+                                    <p style="margin: 0 0 -2px -10px; font-size: 16px;">
+                                        Chuyển khoản đến
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class=row id="vcb-info">
+                                <div class="col-xs-10">
+                                    <ul>
+                                        <li>Số tài khoản: <span id="js-text-vcb">0881000466690</span></li>
+                                        <li>Ngân hàng: <span>VIETCOMBANK</span></li>
+                                        <li>Chi nhánh: Chi nhánh Saigon Pearl</li>
+                                        <li>Người nhận: Công ty TNHH ELSA</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-2">
+                                    <button class="js-copy" id="js-copy" data-target="#js-text-vcb"
+                                            style="background: white; border: 1px solid #EEE; color:#20B1F2; margin-left:-40px; margin-top: -25px;">
+                                        Sao chép
+                                    </button>
+                                </div>
+                            </div>
+                            <div class=row id="acb-info">
+                                <div class="col-xs-10">
+                                    <ul>
+                                        <li>Số tài khoản: <span id="js-text">201768469</span></li>
+                                        <li>Ngân hàng: <span>ACB</span></li>
+                                        <li>Chi nhánh: HCM hoặc sở giao dịch HCM</li>
+                                        <li>Người nhận: Công ty TNHH ELSA</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-2">
+                                    <button class="js-copy" id="js-copy" data-target="#js-text"
+                                            style="background: white; border: 1px solid #EEE; color:#20B1F2; margin-left:-40px; margin-top: -25px;">
+                                        Sao chép
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12 col-sm-12">
+                                    <p style="margin: 0 0 -2px -10px; font-size: 16px;">
+                                        Lời nhắn khi chuyển
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-10">
+                                    <ul>
+                                        <li>Email của bạn</li>
+                                        <li>Số điện thoại của bạn</li>
+                                        <li><span>{{ lead_source }}</span> (Mã giảm giá)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12 col-sm-12">
+                                    <p style="font-size: 13px; font-weight: 380; color: #737881; line-height: 27px;">
+                                        Nếu nội dung chuyển khoản không được gõ ký tự đặc biệt "@";". "Hãy thay thế theo
+                                        nguyên tắc: "@ => AT" "Dấu chấm => khoảng cách" <br/>
+                                        Ví dụ: nguyenvanaATgmail.com, 09123 1234, <span>{{ lead_source }}</span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="row footer">
+                    <div class="col-md-12">
+                        <p style="float: left; margin-top: 5px; font-weight: bolder;">
+                            {% if membership == "one_year_credit" %}
+                                Gói Elsa PRO 1 năm:  <span id="total_pay" style="color: #D40C17"></span>
+                            {% else %}
+                                Gói học Không giới hạn:  <span id="total_pay" style="color: #D40C17"></span>
+                            {% endif %}
+
+                        </p>
+                        <button type="button" onclick="payment.Order()"
+                                style="width: 100%; font-size: 15px; color: white; height: 44px;background: rgb(64,164,237); background: linear-gradient(16deg, rgba(64,164,237,1) 0%, rgba(35,189,82,1) 100%); margin-top: -3px;">
+                            ĐẶT MUA
+                        </button>
+
+                    </div>
+
+                </div>
+            </div>
+        {% endif %}
+    </div>
+    <div id="js-elsa-upgrade"></div>
+{% endif %}
+ <form id="frmPayByPayoo" name="frmPayByPayoo" action="https://www.payoo.vn/v2/paynow/" method="POST">
+                         <input type="hidden" name="bc" value="" />
+                         <input type="hidden" name="pm" value="" />
+                        <input type="hidden" name="OrdersForPayoo" value="{{ order_for_payoo }}">
+                         <input type="hidden" name="CheckSum" value="{{ payoo_checksum }}" />
+                    </form>
+ {% if membership == "one_year_credit" %}
+        <input type="hidden" name="os0" value="one_year_credit">
+    {% elif membership == "six_months_credit" %}
+        <input type="hidden" name="os0" value="six_months_credit">
+    {% elif membership == "three_months_credit" %}
+        <input type="hidden" name="os0" value="three_months_credit">
+    {% else %}
+        <input type="hidden" name="os0" value="lifetime_membership">
+    {% endif %}
+<script type="text/javascript">
+    var RECORD_ID = "{{record_id}}";
+    var RECORD_NAME = "{{name}}";
+    var RECORD_EMAIL = "{{email}}";
+    var RECORD_PHONE = "{{phone}}";
+    var DISCOUNT_CODE = "{{discount_code}}";
+    var MEMBERSHIP = "{{membership}}";
+    var is_mobile = "{{is_mobile}}";
+    var momo_url = "{{momo_url|default:''}}";
+</script>
+<script src="{% static "assets/v2/scripts/vendor.js" %}"></script>
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+<script src="{% static "assets/v2/scripts/main.js" %}"></script>
+<script src="{% static "assets/js/moment.min.js" %}"></script>
+<script src="{% static "assets/v2/scripts/mservice_payment_event.js" %}?v=0.1.0"></script>
+<script src="{% static "assets/vn/js/jquery.countdown.min.js" %}"></script>
+<script>
+    $(document).ready(function () {
+        $("input[name$='method']").click(function () {
+            var test = $(this).val();
+
+            $("div.none").hide();
+            $("div.option" + test).show();
+        });
+    });
+</script>
+<script type="text/javascript">
+    var today = moment();
+    var tomorrow = moment(today).add(1, 'days').format("YYYY/MM/DD");
+    $('#countdown-payment').countdown(tomorrow, function (event) {
+        var html = '%D:%H:%M:%S';
+        $(this).html(event.strftime(html));
+    });
+    $('#countdown').countdown(tomorrow, function (event) {
+        var html = '%D:%H:%M:%S';
+        $(this).html(event.strftime(html));
+    });
+</script>
+<script type="text/javascript">
+    $('#elsa-payoo').click(function () {
+        $('#frmPayByPayoo').submit();
+    })
+</script>
+{% if lead_source == 'AT' %}
+    <!-- <script>
+
+    </script> -->
+
+    <script type="text/javascript">
+        var AT = {
+            cookie_duration: 30, // 30 days
+            aff_sid_param: "aff_sid",
+            is_reoccur: 1,
+
+            init: function (options) {
+                this.cookie_duration = options['cookie_duration'] ? options['cookie_duration'] : 30;
+                this.aff_sid_param = options['aff_sid_param'] ? options['aff_sid_param'] : "aff_sid";
+                this.is_reoccur = options['is_reoccur'] == 0 ? 0 : 1;
+            },
+
+            track: function () {
+                var sid = this.get_param(this.aff_sid_param);
+                if (sid) {
+                    this.set_cookie("_aff_sid", sid, this.cookie_duration);
+                }
+            },
+
+            get_param: function (name, url) {
+                if (!url) url = (window.location != window.parent.location) ? document.referrer : document.location.href;
+                name = name.replace(/[\[]/, "\\\[").replace(/[\]]/, "\\\]");
+                var regexS = "[\\?&]" + name + "=([^&#]*)";
+                var regex = new RegExp(regexS);
+                var results = regex.exec(url);
+                return results == null ? null : results[1];
+            },
+
+            set_cookie: function (n, v, e) {
+                var d = new Date();
+                d.setTime(d.getTime() + (e * 24 * 60 * 60 * 1000));
+                var ee = "expires=" + d.toUTCString();
+                cookie_domain = this.cookie_domain || window.location.hostname;
+                document.cookie = n + "=" + v + "; " + ee + ";domain=" + cookie_domain + "; path=/";
+            },
+
+            get_cookie: function (cname) {
+                var name = cname + "=";
+                var ca = document.cookie.split(';');
+                for (var i = 0; i < ca.length; i++) {
+                    var c = ca[i];
+                    while (c.charAt(0) == ' ') c = c.substring(1);
+                    if (c.indexOf(name) == 0) return c.substring(name.length, c.length);
+                }
+                return "";
+            },
+
+            track_order: function (order) {
+                var ORDER_ITEMS = order["order_items"] ? order["order_items"] : [];
+                var TRANSACTION_ID = order["order_id"] ? order["order_id"] : "";
+                var AMOUNT = order["amount"] ? order["amount"] : 0;
+                var DISCOUNT = order["discount"] ? order["discount"] : 0;
+                var PRODUCTS_INFO = "";
+                var AFF_SOURCE = "";
+                var AFF_SID = this.get_cookie('_aff_sid');
+                var EXTRAS = [];
+                var EXTRA_INFO = "";
+
+                var length_item = ORDER_ITEMS.length;
+                for (var i = 0; i < length_item; i++) {
+                    var id = ORDER_ITEMS[i].itemid;
+                    var quantity = ORDER_ITEMS[i].quantity;
+                    var price = ORDER_ITEMS[i].price;
+                    var category_id = ORDER_ITEMS[i].catid;
+                    var category_name = ORDER_ITEMS[i].cat_name ? ORDER_ITEMS[i].cat_name : "";
+                    PRODUCTS_INFO += ("&product[]=$id:" + id + "$quantity:" + quantity + "$price:" + price.replace(" VND", "").replace(".", "") + "$category_id:" + category_id);
+                }
+
+                if (order["extra__phone"]) {
+                    EXTRAS.push("extra__phone=" + order["extra__phone"]);
+                }
+                if (order["extra__commission"]) {
+                    EXTRAS.push("extra__commission=" + order["extra__commission"]);
+                }
+                if (order["extra__share_percent"]) {
+                    EXTRAS.push("extra__share_percent=" + order["extra__share_percent"]);
+                }
+                if (EXTRAS.length > 0) {
+                    EXTRA_INFO = "&" + EXTRAS.join("&");
+                }
+
+                var url_tracking = "https://track.accesstrade.vn/track/collector?transaction_id=" + TRANSACTION_ID;
+                url_tracking += "&tracking_id=" + AFF_SID + "&aff_source=accesstrade";
+                url_tracking += "&campaign_id=417&result_id=30";
+                url_tracking += "&amount=" + AMOUNT.replace(" VND", "").replace(".", "") + "&discount=" + DISCOUNT + PRODUCTS_INFO + EXTRA_INFO;
+                console.log("PRODUCTS_INFO", PRODUCTS_INFO)
+                console.log("TRANSACTION_ID: ", TRANSACTION_ID
+                    , " AFF_SID: ", AFF_SID
+                    , " AMOUNT: ", AMOUNT.replace(" VND", "")
+                    , " DISCOUNT: ", DISCOUNT
+                    , " PRODUCTS_INFO: ", PRODUCTS_INFO
+                    , " EXTRA INFO: ", EXTRA_INFO);
+                if (!navigator.sendBeacon) {
+                    var a = document.createElement("img");
+                    a.width = 1;
+                    a.height = 1;
+                    a.border = 0;
+                    a.src = url_tracking;
+                    document.body.appendChild(a);
+                    console.log("[AT] Pixel tracking url: " + a.src);
+                } else {
+                    navigator.sendBeacon(url_tracking);
+                    console.log("[AT] Postback tracking url: " + url_tracking);
+                }
+
+                if (!this.is_reoccur) {
+                    this.set_cookie("_aff_sid", "", 0);
+                }
+            }
+        };
+        var membershipPrice = $(".sale-price.text-success").html()
+        AT.init({"campaign_id": 417, "is_reoccur": 1, "is_lastclick": 0});
+        accesstrade_order_info = {
+            order_id: "{{record_id}}", //Elsa order ID
+            amount: membershipPrice,
+            discount: 0,
+            order_items: [{itemid: "{{membership}}", quantity: 1, price: membershipPrice, catid: "{{membership}}"}] //product_type example: "elsa-1y", "elsa-life"
+        };
+        AT.track_order(accesstrade_order_info);
+    </script>
+{% endif %}
+<style>
+    .elsa-svg.icon-payoo {
+        background-image: url({% static "assets/v2/images/payoo-logo.png" %});
+        width: 44px;
+        height: 24px;
+    }
+
+    .elsa-svg.icon-momo {
+        background-image: url({% static "assets/v2/images/momo-logo.png" %});
+        width: 30px;
+        height: 30px;
+    }
+</style>
+<style>
+    .label-time {
+        display: inline-block;
+        position: relative;
+        width: 68px;
+        height: 85px;
+        background: #27405A;
+        color: #fff;
+        font-size: 30px;
+        border-radius: 5px;
+        margin: 5px;
+    }
+
+    .label-time .text {
+        font-size: 18px;
+    }
+
+</style>
+</body>
+
+</html>

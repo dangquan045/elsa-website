@@ -10,6 +10,7 @@ Dưới đây là mã kích hoạt của bạn:
 		{{voucher}}
 {%endfor%}
 
+{% include "emails/adhoc/bonus_voucher.txt" %}
 
 LƯU Ý: Mã code chỉ có thể kích hoạt đúng MỘT lần trên MỘT tài khoản. bạn có thể dùng tài khoản pro đó để đăng nhập bất cứ thiết bị nào (Điện thoại Adnroid/iPhone/iPad) bạn có. ELSA sẽ KHÔNG cấp lại mã mới trường hợp bạn quên tài khoản của mình. (Khần cấp? Liên hệ: support@elsanow.io)
 

@@ -1,0 +1,90 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description"
+            content="ELSA is a mobile application that functions as a personal coach to help English learners around the world	speak English more correctly and confidently">
+    <meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile">
+    <meta name="author" content="ELSA Corporation">
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ELSA - THANH TOÁN NGAY!</title>
+
+    <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}" type="image/x-icon">
+    <link rel="icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}" type="image/x-icon">
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
+    <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,700&amp;subset=vietnamese" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Gloria+Hallelujah&display=swap" rel="stylesheet">
+    <link href="{% static "assets/css/payment-template.css" %}?v=0.0.10" rel="stylesheet">
+
+    <script src="{% static "assets/v2/scripts/vendor.js" %}"></script>
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+    <script src="{% static "assets/v2/scripts/main.js" %}"></script>
+    <script src="{% static "assets/vn/js/logs.js" %}"></script>
+    {% block pm_tracking_head %}
+
+    {% endblock %}
+    <style>
+        .black-text {
+            color: black !important;
+        }
+
+        @media (max-width: 991.98px) {
+            .elsa-title-1 {
+                font-size: 1.75rem;
+            }
+        }
+
+    </style>
+    <style>
+        .elsa-svg.icon-payoo {
+            background-image: url({% static "assets/v2/images/payoo-logo.png" %});
+            width: 44px;
+            height: 24px;
+        }
+    
+        .elsa-svg.icon-momo {
+            background-image: url({% static "assets/v2/images/momo-logo.png" %});
+            width: 30px;
+            height: 30px;
+        }
+    </style>
+    <style>
+        .label-time {
+            display: inline-block;
+            position: relative;
+            width: 68px;
+            height: 85px;
+            background: #27405A;
+            color: #fff;
+            font-size: 30px;
+            border-radius: 5px;
+            margin: 5px;
+        }
+    
+        .label-time .text {
+            font-size: 18px;
+        }
+    
+    </style>
+    <script>
+        $(document).ready(function () {
+            $("input[name$='method']").click(function () {
+                var test = $(this).val();
+    
+                $("div.none").hide();
+                $("div.option" + test).show();
+            });
+        });
+    </script>
+</head>
+{% block body_block %}
+
+{% endblock %}
+</html>

@@ -90,7 +90,10 @@ INSTALLED_APPS = [
 	"zohoelsa.apps.ZohoelsaConfig",
 	"dhl.apps.DhlConfig",
 	"api.apps.ApiConfig",
-	"influencers.apps.InfluencersConfig"
+	"influencers.apps.InfluencersConfig",
+	"corsheaders",
+	"discount.apps.DiscountConfig",
+	"payoo.apps.PayooConfig",
 	# "axes",
 ]
 
@@ -107,9 +110,20 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
    'django.contrib.sessions.middleware.SessionMiddleware',
    'django.middleware.locale.LocaleMiddleware',
+	'corsheaders.middleware.CorsMiddleware',
    'django.middleware.common.CommonMiddleware',
    'django.contrib.auth.middleware.AuthenticationMiddleware',
    'django.contrib.messages.middleware.MessageMiddleware'
+]
+
+CORS_ORIGIN_WHITELIST = [
+    "https://elsaspeak.blog",
+    # "http://localhost:8000",
+    # "http://127.0.0.1:5000"
+]
+
+CORS_ORIGIN_REGEX_WHITELIST = [
+    r"^https://\w+\.elsaspeak\.com$",
 ]
 
 ROOT_URLCONF = "elsawebsite.urls"
@@ -150,7 +164,6 @@ DATABASES = {
 		'PORT': '5432',
 	}
 }
-
 # Database
 # https://docs.djangoproject.com/en/1.9/ref/settings/#databases
 # DATABASES = {
@@ -190,56 +203,56 @@ AUTH_PASSWORD_VALIDATORS = [
 LOGDNA_ENABLED = True
 LOGDNA_INGESTION_KEY = '1a1a5dc71b30082a25f9ed4dc3a565d5'
 
-# LOGGING = {
-# 	'version': 1,
-# 	'disable_existing_loggers': True,
-# 	"formatters": {
-# 		"verbose": {
-# 			"format": "%(asctime)s.%(msecs)03d (%(process)5d) %(levelname)-7s [%(name)s:%(lineno)d] %(message)s",
-# 			"datefmt": "%Y-%m-%dT%H:%M:%S"
-# 		}
-# 	},
-# 	'handlers':
-# 	{
-# 		'mail_admins':
-# 		{
-# 			'level': 'ERROR',
-# 			'class': 'elsawebsite.slack_logger.SlackExceptionHandler'
-# 		},
-# 		'logdna': {
-# 			'level': logging.DEBUG,
-# 			'class': 'logging.handlers.LogDNAHandler',
-# 			'key': '1a1a5dc71b30082a25f9ed4dc3a565d5',
-# 			'options': {
-# 				'app': 'website',
-# 				'index_meta': True,
-# 			},
-# 		},
-# 		"console": {
-# 			"level": "DEBUG",
-# 			"class": "logging.StreamHandler",
-# 			"formatter": "verbose",
-# 		},
-# 	},
-# 	'loggers':
-# 	{
-# 		'': {
-# 			'handlers': ['logdna', 'console'],
-# 			'level': 'INFO'
-# 		},
-# 		'django':
-# 		{
-# 			'handlers': ['mail_admins'],
-# 			'propagate': True,
-# 			# 'level': 'DEBUG',
-# 		},
+LOGGING = {
+	'version': 1,
+	'disable_existing_loggers': True,
+	"formatters": {
+		"verbose": {
+			"format": "%(asctime)s.%(msecs)03d (%(process)5d) %(levelname)-7s [%(name)s:%(lineno)d] %(message)s",
+			"datefmt": "%Y-%m-%dT%H:%M:%S"
+		}
+	},
+	'handlers':
+	{
+		'mail_admins':
+		{
+			'level': 'ERROR',
+			'class': 'elsawebsite.slack_logger.SlackExceptionHandler'
+		},
+		'logdna': {
+			'level': logging.DEBUG,
+			'class': 'logging.handlers.LogDNAHandler',
+			'key': '1a1a5dc71b30082a25f9ed4dc3a565d5',
+			'options': {
+				'app': 'website',
+				'index_meta': True,
+			},
+		},
+		"console": {
+			"level": "DEBUG",
+			"class": "logging.StreamHandler",
+			"formatter": "verbose",
+		},
+	},
+	'loggers':
+	{
+		'': {
+			'handlers': ['logdna', 'console'],
+			'level': 'INFO'
+		},
+		'django':
+		{
+			'handlers': ['mail_admins'],
+			'propagate': True,
+			# 'level': 'DEBUG',
+		},
 
-# 	},
-# } if not DEBUG else {}
+	},
+} if not DEBUG else {}
 
-# if not LOGDNA_ENABLED:
-# 	LOGGING['handlers'].pop('logdna')
-# 	LOGGING['loggers'].pop('')
+if not LOGDNA_ENABLED:
+	LOGGING['handlers'].pop('logdna')
+	LOGGING['loggers'].pop('')
 
 # Internationalization
 # https://docs.djangoproject.com/en/1.9/topics/i18n/
@@ -294,3 +307,7 @@ MOMO_SECRET_KEY = 'KW9rrww43tojTlnr9ONb33tUZPEL3uN7'
 
 SMS_SERVICE_URL = 'http://sms.elsanow.co'
 WEBHOOK_ZOHO_TOKEN = 'ElsaZohoXXXXXXX'
+WEBHOOK_CHATFUEL_TOKEN = 'ElsaChatfuelXXXXXXX'
+
+SITEMAP_PATH_DEFAUT = os.path.join(os.path.abspath(os.path.dirname(__file__)),
+						"../templates/pages/sitemap")

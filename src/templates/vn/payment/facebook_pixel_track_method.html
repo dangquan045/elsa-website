@@ -1,0 +1,14 @@
+{% extends "vn/ad_channel_tracking/facebook_pixel_page_view.html" %}
+{% block fp_extra_tracking %}
+    {% if payment_method == 'CODPayment' %}
+        <script>fbq('trackCustom', 'CODPayment')</script>
+    {% elif payment_method == 'COD' %}
+        <script>fbq('trackCustom', 'CODPayment')</script>
+    {% elif payment_method == 'LaterPayment' %}
+        <script>fbq('trackCustom', 'LaterPayment')</script>
+    {% else %}
+        <script>
+
+        </script>
+    {% endif %}
+{% endblock %}

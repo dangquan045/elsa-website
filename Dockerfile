@@ -6,8 +6,6 @@ WORKDIR /tmp/elsa
 # Copy sources into build stage to be able to fetch and compile dependencies
 COPY . .
 
-RUN ls -ltrah
-
 RUN apt-get update && \
     apt-get install -y \
                     --no-install-recommends \
@@ -24,7 +22,9 @@ COPY src/zohoelsa /usr/local/lib/python3.7/site-packages/zohoelsa
 COPY src/dhl /usr/local/lib/python3.7/site-packages/dhl
 COPY src/api /usr/local/lib/python3.7/site-packages/api
 COPY src/influencers /usr/local/lib/python3.7/site-packages/influencers
-
+COPY src/helper /usr/local/lib/python3.7/site-packages/helper
+COPY src/discount /usr/local/lib/python3.7/site-packages/discount
+COPY src/payoo /usr/local/lib/python3.7/site-packages/payoo
 
 # Declare runtime stage
 FROM python:3.7-slim

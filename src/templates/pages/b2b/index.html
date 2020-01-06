@@ -5,37 +5,46 @@
     <meta charset="utf-8">
     <!--[if IE]><meta http-equiv="X-UA-Compatible" content="IE=edge, chrome=1"><![endif]-->
     <title>
-        {% block title %}
-        {% endblock %}
+        {{title}}
     </title>
-    <meta name="description" content="">
     <meta name="keywords" content="">
     <meta name="robots" content="index, follow">
-    <meta name="description" content="Phương pháp học nói Tiếng Anh tốt nhất thế giới. Được tin dùng bởi hơn 4 triệu học viên toàn cầu. Nói Tiếng Anh cùng Trí Tuệ Nhân Tạo top 5 thế giới được Google đầu tư, bạn sẽ không còn nỗi sợ Tiếng Anh chỉ trong vòng 3 tháng." />
-    <meta name="keywords" content="nói Tiếng Anh, học Tiếng Anh, phần mềm học Tiếng Anh, ứng dụng học nói Tiếng Anh, ứng dụng học Tiếng Anh, trí tuệ nhân tạo" />
+    {% if LANGUAGE_CODE == 'vi' %}
+    <meta name="description" content="ELSA là một trong những công cụ phát âm tốt nhất và dễ sử dụng nhất cho hơn 1.5 tỉ người học ngôn ngữ trên toàn cầu, giúp nhân viên của bạn tự tin nói tiếng Anh một cách trôi chảy, từ đó mở ra nhiều cơ hội phát triển doanh nghiệp." />
+    <meta name="keywords" content="Nói Tiếng Anh, học Tiếng Anh, phần mềm học Tiếng Anh, ứng dụng học nói Tiếng Anh, ứng dụng học Tiếng Anh, trí tuệ nhân tạo" />
+    {%else%}
+    <meta name="description" content="ELSA is one of the world’s best and most accessible pronunciation training tool for more than 1.5 billion English language learners around the world, enabling your employees to speak English confidently and fluently, in order to unlock new business opportunities.">
+    <meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile, speak English, pronunciation, accent reduction, Elsa">
+    {%endif%}
     <meta name="author" content="">
     <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, minimal-ui">
+    <meta name="robots" content="INDEX,FOLLOW" />
+    <meta name="revisit-after" content="1 days" />
+    <!-- FAVICON AND TOUCH ICONS  -->
+	<link rel="shortcut icon" href="{% static 'assets/ico.ico/favicon-32x32.png' %}" type="image/x-icon">
+	<link rel="icon" href="{% static 'assets/ico.ico/favicon-32x32.png' %}" type="image/x-icon">
+	<link rel="apple-touch-icon" sizes="152x152" href="{% static 'assets/ico.ico/apple-icon-152x152.png' %}">
+	<link rel="apple-touch-icon" sizes="120x120" href="{% static 'assets/ico.ico/apple-icon-120x120.png' %}">
+	<link rel="apple-touch-icon" sizes="76x76" href="{% static 'assets/ico.ico/apple-icon-76x76.png' %}">
+    <link rel="apple-touch-icon" href="{% static 'assets/ico.ico/favicon-32x32.png'%}">
 
     <link href="{% static 'assets/vn/lp10/css/bootstrap-grid.css' %}" rel="stylesheet">
     <link href="{% static 'assets/vn/lp10/css/libs.css' %}" rel="stylesheet">
     <link href="{% static 'assets/css/b2b/style.css' %}" rel="stylesheet">
     <!-- optimize hreflang -->
     {% if request and request.path %}
-        {% if LANGUAGE_CODE == 'vi' %}
-            <link rel="alternate" hreflang="vi-vn" href="https://elsaspeak.com{{request.path}}" />
-        {% elif LANGUAGE_CODE == 'ja' %}
-            <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com{{request.path}}" />
-        {% else %}
-            <link rel="alternate" hreflang="en-vn" href="https://elsaspeak.com{{request.path}}" />
-        {% endif %}
+    <link rel="alternate" hreflang="en-vn" href="https://elsaspeak.com/en/product-b2b/" />
+    <link rel="alternate" hreflang="vi-vn" href="https://elsaspeak.com/vi/san-pham-danh-cho-doanh-nghiep/">
+    <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com/ja/product-b2b/" />
+    <link rel="canonical" href="https://elsaspeak.com{{request.path}}" />
     {% endif %}
     <style>
         #elsaForm div iframe body {
             background-color: #ffffff!important;
         }
+        
 
     </style>
-    <link rel="canonical" href="https://elsaspeak.com/" />
 </head>
 <body>
 <div id="wrapper">
@@ -49,20 +58,31 @@
                 <div class="wrap-nav">
                     <ul>
                         <li><a href="#section-01" class="btn-nav">{% trans 'B2B Solution' %}</a></li>
-                        <li><a href="#section-02" class="btn-nav">{% trans 'About us'%}</a></li>
+                        <li><a href="#section-02" class="btn-nav">
+                            {%if LANGUAGE_CODE == 'vi'%}
+                            {% trans 'About us'%}
+                            {%else%}
+                            About us
+                            {%endif%}
+                        </a></li>
                         <li class="button-request"><a href="#section-06" class="btn-nav btn btn-primary"><span>{% trans 'REQUEST A DEMO'%}</span></a></li>
                         <li>
-                            <form id="languageForm" action="{% url 'set_language' %}" method="post">
-                                {% csrf_token %}
-                                <input name="next" type="hidden" value="{{ redirect_to }}" />
-                                <input id="lang" name="language" type="hidden" value="en" />
-                            </form>
-                            <a class="dropdown-item" href="javascript:;" 
-                                {% if LANGUAGE_CODE == 'vi'%}onclick="changeLanguage('en')"{%else %}onclick="changeLanguage('vi')"{%endif%}
-                            >{% if LANGUAGE_CODE == 'vi'%} Tiếng Việt{%else %}English{%endif%}
-                            
-                                <i class="icon-angle-right"></i>
-                            </a>
+                           <div id="download-box">
+                                <form id="languageForm" action="{% url 'redirect-view' %}" method="post">
+                                        {% csrf_token %}
+                                        <input name="next" type="hidden" value="{{ redirect_to }}" />
+                                        <input name="request_path" type="hidden" value="{{request.path}}" />
+                                        <input id="lang" name="language" type="hidden" value="en" />
+                                </form>
+                                <a class="dropdown-item" href="javascript:;" 
+                                    {% if LANGUAGE_CODE == 'vi'%}onclick="changeLanguage('en')"{%else %}onclick="changeLanguage('vi')"{%endif%}
+                                >{% if LANGUAGE_CODE == 'vi'%} English {%else %}Tiếng Việt {%endif%}
+                                
+                                    <i class="icon-angle-right"></i>
+                                </a>
+
+
+                           </div>
                         </li>
                     </ul>
                 </div>
@@ -102,7 +122,7 @@
                             <div class="cont lazy-load-box trigger fade-up">
                                 <h2 class="title">{% trans 'Did you know'%}</h2>
                                 <div class="des">
-                                    {% if LANGUAGE_CODE == 'en'%}
+                                    {% if LANGUAGE_CODE == 'en' or LANGUAGE_CODE == 'ja'%}
                                     <p>Companies can <b>lose 32% of international business opportunities</b> due to the lack of English proficiency?</p>
                                     {%else%}
                                     <p>Doanh nghiệp <b>đánh mất 32% cơ hội kinh doanh</b> với đối tác toàn cầu do Tiếng Anh hạn chế?</p>
@@ -133,9 +153,9 @@
                                         <div class="icon">
                                             <img src="{% static 'assets/img/b2b/static/blank-100-square.gif' %}" class="spr-lazy-img" data-img="{% static 'assets/img/b2b/static/section-02-01.png' %}" data-title=""/>
                                         </div>
-                                        <div class="text"><p>{% trans 'Does your employees write and <br>read English acceptably but <br>struggle with oral <br>communication in English?'%}</p></div>
+                                        <div class="text"><p>{% trans 'Do your employees write and <br>read English acceptably but <br>struggle with oral <br>communication in English?'%}</p></div>
                                     </div>
-                                    <div class="result"><p>{% trans 'Resulting to lower productivity, <br>ineffective communication, and <br>loss of business opportunities.'%}</p></div>
+                                    <div class="result"><p>{% trans 'Resulting in lower productivity, <br>ineffective communication, and <br>loss of business opportunities.'%}</p></div>
                                 </div>
                             </li>
                             <li class="item">
@@ -144,7 +164,7 @@
                                         <div class="icon">
                                             <img src="{% static 'assets/img/b2b/static/blank-100-square.gif' %}" class="spr-lazy-img" data-img="{% static 'assets/img/b2b/static/section-02-02.png' %}" data-title=""/>
                                         </div>
-                                        <div class="text"><p>{% trans 'Is there a large number of <br>employees that requires <br>English training?<br><br>'%}</p></div>
+                                        <div class="text"><p>{% trans 'Is there a large number of <br>employees that require <br>English training?<br><br>'%}</p></div>
                                     </div>
                                     <div class="result"><p>{% trans 'Resulting in high Training & <br>Development costs or leaving <br>many employees untrained.'%}</p></div>
                                 </div>
@@ -155,9 +175,9 @@
                                         <div class="icon">
                                             <img src="{% static 'assets/img/b2b/static/blank-100-square.gif' %}" class="spr-lazy-img" data-img="{% static 'assets/img/b2b/static/section-02-03.png' %}" data-title=""/>
                                         </div>
-                                        <div class="text"><p>{% trans 'Is it hard to evaluate how much <br>your employees have learned or <br>improved on their English skills, <br>especially in work-related context?'%}</p></div>
+                                        <div class="text"><p>{% trans 'Is it hard to evaluate how much <br>your employees have learned or <br>improved on their English skills, <br>especially in a work-related context?'%}</p></div>
                                     </div>
-                                    <div class="result"><p>{% trans 'Resulting to difficulty in measuring <br>ROI on Training & Development.'%}</p></div>
+                                    <div class="result"><p>{% trans 'Resulting in difficulty in measuring <br>ROI of Training & Development.'%}</p></div>
                                 </div>
                             </li>
                         </ul>
@@ -174,10 +194,10 @@
                                     <h2 class="section-title">{% trans '1. Elsa Pro'%}</h2>
                                     <h3>{% trans 'Mobile learning. Anytime, anywhere'%}</h3>
                                     <div class="img"><img src="{% static 'assets/img/b2b/static/section-03-01-blank.gif' %}" class="spr-lazy-img" data-img="{% static 'assets/img/b2b/static/section-03-01.png' %}" data-title=""/></div>
-                                    <p>- {% trans 'Personalized learning curriculum, enabling learners to improve faster with only 10 minutes a day!'%}</p>
-                                    <p>- {% trans 'Proprietary voice recognition technology, ranked among the top 5 Artificial Intelligence App that can pinpoint exactly where you need to improve at individual sound level, intonation, rhythm, and pitch.'%}</p>
-                                    <p>- {% trans '6,000+ engaging exercises to practise, ranging across 40 <br >popular topics, including work & business. All lessons are gamified for a fun learning experience.'%}</p>
-                                    <p>- {% trans 'It’s effective! 27 hours with ELSA is equivalent to a semester of a university course in the U.S. to build excellent pronunciation<br >and speaking skills!'%}</p>
+                                    <p>- {% trans 'Personalized learning curriculum, enabling learners to improve with only 10 minutes of practice a day!'%}</p>
+                                    <p>- {% trans 'Proprietary voice recognition technology, ranked among the top 5 Artificial Intelligence App that can pinpoint exactly where you need to improve at the individual sound level, intonation, rhythm, and pitch.'%}</p>
+                                    <p>- {% trans '6,000+ engaging exercises to practice, ranging across 40 <br >popular topics, including work & business. All lessons are gamified for a fun learning experience.'%}</p>
+                                    <!-- <p>- {% trans 'It’s effective! 27 hours with ELSA are equivalent to a semester of a university Speaking and Pronunciation course in the U.S.'%}</p> -->
                                 </div>
                             </li>
                             <li class="item item-2">
@@ -194,10 +214,10 @@
                             <li class="item item-3">
                                 <div class="item-wrap lazy-load-box trigger fade-up">
                                     <h2 class="section-title">{% trans '3. Customized Content'%}</h2>
-                                    <h3>{% trans 'Vocabularies and speaking lessons <br >tailored to your business needs'%}</h3>
+                                    <h3>{% trans 'Vocabulary and speaking lessons <br >tailored to your business needs'%}</h3>
                                     <div class="img"><img src="{% static 'assets/img/b2b/static/section-03-03-blank.gif' %}" class="spr-lazy-img" data-img="{% static 'assets/img/b2b/static/section-03-03.png' %}" data-title=""/></div>
-                                    <p>- {% trans 'Co-create learning modules for your company with our <br>world class linguists.'%}</p>
-                                    <p>- {% trans 'Give your employees that extra advantage by learning <br >the vocabulary and expressions that are applicable in <br>their daily work context.'%}</p>
+                                    <p>- {% trans 'Co-create learning modules for your company with our <br>world-class linguists.'%}</p>
+                                    <p>- {% trans 'Give your employees that extra advantage by learning <br >the vocabulary and expressions that are applicable to <br>their daily work context.'%}</p>
                                 </div>
                             </li>
                         </ul>
@@ -205,7 +225,7 @@
                 </div>
             </div>
             <div id="section-02" class="section section-about">
-                <h2 class="title lazy-load-box trigger">{% trans 'ELSA IS PROUD TO HELP 5 MILLION <br >LEARNERS FROM 101 COUNTRIES <br>AROUND THE WORLD IMPROVE <br>THEIR SPOKEN ENGLISH'%}</h2>
+                <h2 class="title lazy-load-box trigger">{% trans 'ELSA IS PROUD TO HELP 5 MILLION LEARNERS FROM 101 COUNTRIES <br>AROUND THE WORLD IMPROVE THEIR SPOKEN ENGLISH'%}</h2>
                 <div class="container clr">
                     <div class="list-wrap">
                         <div class="list">
@@ -270,10 +290,10 @@
                                 <div class="item-wrap lazy-load-box trigger fade-up">
                                     <div class="tmb"><img src="{% static 'assets/img/b2b/static/blank-100.gif' %}" class="spr-lazy-img" data-img="{% static 'assets/img/b2b/static/client-01.jpg' %}" data-title=""/></div>
                                     <div class="text balance-item-left">
-                                        <p>{% trans 'ELSA not only makes the student excited'%} <br class="desktop">{% trans 'about learning pronunciation but also saves'%} <br class="desktop">{% trans "teacher's time on correcting the students"%} <br class="desktop">{% trans 'pronunciation homework.'%}</p>
+                                        <p>{% trans "ELSA not only makes the students' pronunciation"%} <br class="desktop">{% trans 'about learning pronunciation but also saves'%} <br class="desktop">{% trans "teacher's time on correcting the students"%} <br class="desktop">{% trans 'pronunciation homework.'%}</p>
                                     </div>
                                     <div class="name">
-                                        <h4>Le Thi Ngoc Diem</h4>
+                                        <h4>{% trans 'Le Thi Ngoc Diem'%}</h4>
                                         <p>Founder <br>Phát Âm Hay</p>
                                     </div>
                                 </div>
@@ -282,7 +302,7 @@
                                 <div class="item-wrap lazy-load-box trigger fade-up">
                                     <div class="tmb"><img src="{% static 'assets/img/b2b/static/blank-100.gif' %}" class="spr-lazy-img" data-img="{% static 'assets/img/b2b/static/client-02.jpg' %}" data-title=""/></div>
                                     <div class="text balance-item-right">
-                                        <p>{% trans 'Probably the most useful application of'%} <br class="desktop">{% trans 'machine learning that I have seen apart'%} <br class="desktop">{% trans 'related to learning. People can now practice'%} <br class="desktop">{% trans 'their pronunciation at home and having'%} <br class="desktop">{% trans 'a detailed report of what they need to improve.'%}</p>
+                                        <p>{% trans 'Probably the most useful application of'%} <br class="desktop">{% trans 'machine learning that I have ever seen apart from the ones'%} {% trans 'related to learning. People can now practice'%} <br class="desktop">{% trans 'their pronunciation at home and receive'%} <br class="desktop">{% trans 'a detailed feedback on what they need to improve.'%}</p>
                                     </div>
                                     <div class="name">
                                         <h4>Didier Joomun</h4>
@@ -308,10 +328,10 @@
                                     <div class="tmb"><img src="{% static 'assets/img/b2b/static/blank-120.gif' %}" class="spr-lazy-img" data-img="{% static 'assets/img/b2b/static/client-04.jpg' %}" data-title=""/></div>
                                     <div class="text">
                                         <h3>{% trans 'Lovely, trendy and perfect partner.'%}</h3>
-                                        <p>{% trans "This is the first time I use a mobile app that could help me practice English easily and effectively. Thank you, ELSA!"%}</p>
+                                        <p>{% trans "This is the first time I use a mobile app that helps me practice English easily and effectively. Thank you, ELSA!"%}</p>
                                     </div>
                                     <div class="name">
-                                        <h4>Bao Thinh</h4>
+                                        <h4>{% trans 'Bao Thinh'%}</h4>
                                         <p>Digital Media Specialist, Nestlé</p>
                                     </div>
                                 </div>
@@ -322,7 +342,7 @@
                                     <div class="text">
                                         <h3>{% trans 'I LOVE IT!'%}</h3>
                                         {% if LANGUAGE_CODE == 'en'%}
-                                            <p>Elsa is truly a great app. <br class="desktop">My speaking skill improve <br class="desktop">day by day after practicing with Elsa!</p>
+                                            <p>ELSA is truly a great app. <br class="desktop">My speaking skills improve <br class="desktop">day by day after practicing with ELSA!</p>
                                         {%else%}
                                             <p>Nó thật sự rất tốt. <br class="desktop"/>Khả năng nói tiếng Anh của tôi <br class="desktop"/>dần được hoàn thiện mỗi ngày <br class="desktop"/>khi dùng ELSA!</p>
                                         {%endif%}
@@ -338,7 +358,7 @@
                                     <div class="tmb"><img src="{% static 'assets/img/b2b/static/blank-120.gif' %}" class="spr-lazy-img" data-img="{% static 'assets/img/b2b/static/client-06.jpg' %}" data-title=""/></div>
                                     <div class="text">
                                         <h3>{% trans 'Amazing technology'%}</h3>
-                                        <p>{% trans 'I always thought my English was good, but when I tried ELSA, I realized how bad my English was. I like ELSA as it helps me improve my English significantly in an enjoyable way.'%}</p>
+                                        <p>{% trans 'I always thought my English <br> was good, but when I tried ELSA,<br> I realized how bad my English was.<br> I like ELSA as it helps me improve <br> my English significantly <br> in an enjoyable way.'%}</p>
                                     </div>
                                     <div class="name">
                                         <h4>Anh Tran</h4>
@@ -359,7 +379,7 @@
                             <li class="item lazy-load-box trigger"><img src="{% static 'assets/img/b2b/static/blank-140.gif' %}" class="spr-lazy-img" data-img="{% static 'assets/img/b2b/static/partner-02.png' %}" data-title=""/></li>
                             <li class="item lazy-load-box trigger"><img src="{% static 'assets/img/b2b/static/blank-140.gif' %}" class="spr-lazy-img" data-img="{% static 'assets/img/b2b/static/partner-03.png' %}" data-title=""/></li>
                             <li class="item lazy-load-box trigger"><img src="{% static 'assets/img/b2b/static/blank-140.gif' %}" class="spr-lazy-img" data-img="{% static 'assets/img/b2b/static/partner-04.png' %}" data-title=""/></li>
-                            <li class="item lazy-load-box trigger"><img src="{% static 'assets/img/b2b/static/blank-140.gif' %}" class="spr-lazy-img" data-img="{% static 'assets/img/b2b/static/partner-05.png' %}" data-title=""/></li>
+                            <li class="item lazy-load-box trigger"><img src="{% static 'assets/img/b2b/static/blank-140.gif' %}" class="spr-lazy-img" data-img="{% static 'assets/img/b2b/static/partner-05.svg' %}" data-title=""/></li>
                             <li class="item lazy-load-box trigger"><img src="{% static 'assets/img/b2b/static/blank-140.gif' %}" class="spr-lazy-img" data-img="{% static 'assets/img/b2b/static/partner-06.png' %}" data-title=""/></li>
                             <li class="item lazy-load-box trigger"><img src="{% static 'assets/img/b2b/static/blank-140.gif' %}" class="spr-lazy-img" data-img="{% static 'assets/img/b2b/static/partner-07.png' %}" data-title=""/></li>
                             <li class="item lazy-load-box trigger"><img src="{% static 'assets/img/b2b/static/blank-140.gif' %}" class="spr-lazy-img" data-img="{% static 'assets/img/b2b/static/partner-08.png' %}" data-title=""/></li>
@@ -478,9 +498,13 @@
         </div>		
     </div>
 </div>
-
     <script src="{% static 'assets/js/b2b/libs.js' %}"></script>
     <script src="{% static 'assets/js/b2b/common.js' %}"></script>
     <script src="{% static 'assets/v2/assets/scripts/home.js' %}?v=0.0.1"></script>
+    <script>
+        function selectLang() {
+            $('#setLang').toggleClass('show')
+        }
+    </script>
 </body>
 </html>

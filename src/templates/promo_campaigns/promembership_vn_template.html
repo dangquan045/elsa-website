@@ -44,8 +44,11 @@
 			s.parentNode.insertBefore(t, s)
 		}(window, document, 'script',
 			'https://connect.facebook.net/en_US/fbevents.js');
-		fbq('init', '{{pixel_id}}');
-		fbq('track', 'PageView');
+			fbq('init', '{{pixel_id}}');
+			fbq('track', 'PageView');
+			fbq('init', '1932551870109661');
+			fbq('init', '325175681738700');
+			fbq('init', '198696830756566');
 	</script>
 	<noscript>
 		<img height="1" width="1" src="https://www.facebook.com/tr?id={{pixel_id}}&ev=PageView&noscript=1"/>
@@ -391,6 +394,8 @@
 
 <input type="hidden" name="paypal_code" value="{{paypal_code}}">
 <input type="hidden" name="discount_code" value="{{discount_code}}">
+<input type="hidden" name="lead_source" value="HomePage">
+<input type="hidden" name="utm_source" value="Pro-membership">
 
 <footer class="elsa-footer">
 		<div class="footer-info">
@@ -419,9 +424,15 @@
 														<a href="mailto:support@elsanow.io" class="text-body">support@elsanow.io</a>
 												</p>
 												<p class="has-icon">
+													<i class="elsa-icon icon-phone"></i>
+													<span class="font-weight-semibold">Tư vấn chương trình học:</span>
+													<a href="tel:+84904065063" class="text-body">+84 904 065 063</a>
+
+												</p>
+												<p class="has-icon">
 														<i class="elsa-icon icon-phone"></i>
-														<span class="font-weight-semibold">Hotline:</span>
-																										<a href="tel:+84904065063" class="text-body">0904 065 063</a>
+														<span class="font-weight-semibold">Tổng đài CSKH:</span>
+														<a href="tel:1900 633 413" class="text-body">1900 633 413</a>
 
 												</p>
 										</div>
