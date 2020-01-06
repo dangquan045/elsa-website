@@ -52,7 +52,9 @@ class TestZoho(View):
 
 
 class GiaoHang(View):
-
+	"""
+	To request logistic party
+	"""
 	def get_client_info(self, record_id):
 		return zoho.get_client_info(record_id)
 
@@ -93,6 +95,9 @@ class GiaoHang(View):
 
 
 class UpdateShipment(View):
+	"""
+	Receive status update from giaohangtietkiem
+	"""
 	def get(self, request):
 		return render(request, 'vn/giaohang.html')
 
@@ -102,6 +107,15 @@ class UpdateShipment(View):
 
 	def update_zoho(self, record_id, status, reason=''):
 		zoho.update_shipment_status(record_id, status, reason=reason)
+
+	# def test(self):
+	# 	status_code = str(21)
+	# 	record_id = '3360854000046929627'
+	# 	print("GHTK status code: %s record_id: %s" % (status_code, record_id))
+	#
+	# 	status = giaohang.ghtk_delivery_status.get(status_code, "Undetermined")
+	# 	print("GHTK update status: %s" % status)
+	# 	zoho.update_shipment_status(record_id, status, reason='Hoc vien khong nhan hang')
 
 	def post(self, request):
 		try:
