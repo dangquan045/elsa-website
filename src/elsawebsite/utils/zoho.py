@@ -192,6 +192,7 @@ def update_shipment_status(crm_id, delivery_status, reason='', zoho_access_token
         }
         headers = {"Authorization": "Zoho-oauthtoken " + zoho_access_token}
         try:
+            logger.info(f'update_shipment_status {crm_id}')
             response = requests.put(url, json=data, headers=headers)
             logger.info(f'update_shipment_status {crm_id}: {response.text}')
             return response.text
