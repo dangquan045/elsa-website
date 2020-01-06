@@ -111,8 +111,11 @@ payment.step2 = function () {
 		alert('Sai định dạng số điện thoại')
 		return
 	}
-	popup.close('popup-step-1')
+
+	payment.information.lead_source = $('input[name=lead_source]').val();
 	
+	popup.close('popup-step-1')
+
 	var data = {
 		paypal_code: payment.paypal_code,
 		discount_code: payment.discount_code,
