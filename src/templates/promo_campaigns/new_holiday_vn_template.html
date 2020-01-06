@@ -109,6 +109,7 @@
 						</div> -->
 				</div>
 				<div class="elsa-pricing text-center">
+						<input type="hidden" name="lead_source" value="{{lead_source}}">
 						<div class="row no-gutters">
 								<div class="col-12 col-lg-6 order-lg-2 order-1">
 										<div class="item item-2 item-highlighted bg-white wow fadeInUp">
@@ -483,8 +484,8 @@
 <script src="{% static "assets/v2/scripts/countdown.js" %}?t=154106591"></script>
 <script src="{% static "assets/vn/js/logs.js" %}"></script>
 <script type="text/javascript">
-            logs.send('Sync PageViews to facebook pixel from landing page {{ discount_code }}');
-    var STATIC_LINK = '/';
+			logs.send('Sync PageViews to facebook pixel from landing page {{ discount_code }}');
+	var STATIC_LINK = '/';
 		$('.btn-cta').click(function () {
 				var buttonText = jQuery(this).text();
 				gtag('event', 'click', {

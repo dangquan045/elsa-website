@@ -245,12 +245,12 @@ class PayPal(BasePaymentView):
 				membership = "one_year_credit"
 			voucher_json = self.get_voucher_json(
 				membership, quantity, discount_percent, discount_code, usd_amount)
-			if discount_code == 'INFKINYJA':
-				voucher_json_2 = self.get_voucher_json(
-					"three_months_credit", 1, 100, "3MFREE", 0
-				)
-			else:
-				voucher_json_2 = None
+			# if discount_code == 'INFKINYJA':
+			# 	voucher_json_2 = self.get_voucher_json(
+			# 		"three_months_credit", 1, 100, "3MFREE", 0
+			# 	)
+			# else:
+			voucher_json_2 = None
 			if not voucher_created:
 				session_token = self.get_session_token()
 				voucher_list = self.get_voucher(session_token, voucher_json)
@@ -643,7 +643,7 @@ class MomoReturn(BasePaymentViewVN):
 		logger.info(f'MomoReturn Post :: {dict(request.POST.dict())}')
 		return self.process(request, request.POST.dict())
 
-	
+
 class MomoFix(BasePaymentViewVN):
 	def rerun_post(self, request):
 		# Put data_post here to rerun
