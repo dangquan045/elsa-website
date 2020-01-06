@@ -10,6 +10,10 @@ class BadPrefix(ValueError):
     pass
 
 
+class BadLeadSource(ValueError):
+    pass
+
+
 class BadCurrency(ValueError):
     pass
 
@@ -19,4 +23,8 @@ class BadTiming(ValueError):
 
 
 class NotAllowMethod(ValueError):
+    pass
+
+
+class OutOfNumber(ValueError):
     pass

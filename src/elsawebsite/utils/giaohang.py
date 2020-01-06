@@ -30,6 +30,10 @@ ghtk_delivery_status = {
     '410': "Shipper báo delay giao hàng"
 }
 
+ghtk_delivery_status_sms_code = {
+    '4': 'delivering'
+}
+
 
 def giaohang_driver(client_info, crm_id):
     shipment_status, status, error = post_to_giaohang(client_info, crm_id)

@@ -32,6 +32,7 @@ $(document).ready(function () {
 });
 var payment = {};
 payment.membership = MEMBERSHIP;
+var PRICE = PRICE || '0';
 payment.price = parseInt(PRICE);
 payment.method = 1;
 // payment.price = 1995000;
@@ -59,16 +60,21 @@ payment.orderInformation = {
     phone: RECORD_PHONE,
     discount_code: DISCOUNT_CODE,
     type: type,
-    membership: 'lifetime_membership'
+    membership: MEMBERSHIP,
+    momo_url: ''
 }
 payment.payWithMomo = function () {
     if (payment.orderInformation.momo_url) {
         location.href = payment.orderInformation.momo_url;
     } else {
-        payment.orderInformation.membership = $('input[name=os0]').val();
+        // if ($('input[name=os0]').val()) {
+        //     payment.orderInformation.membership = $('input[name=os0]').val();
+        // }
+        payment.orderInformation.price = payment.pay_price;
         $.ajax({
             type: "GET",
-            url: '/get-momo-url',
+            // url: '/get-momo-url-custom-price',
+            url: momo_url_api,
             data: payment.orderInformation,
             dataType: 'json',
             success: function (result) {
@@ -76,9 +82,6 @@ payment.payWithMomo = function () {
             }
         });
     }
-    
-    
-
 }
 
 payment.payWithPayoo = function () {

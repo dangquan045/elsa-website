@@ -15,9 +15,13 @@
             <p>Chọn hình thức thanh toán</p>
             {% include "vn/payment/section/desktop/payoo.html" %}
             {% include "vn/payment/section/desktop/momo.html" %}
-            {% include "vn/payment/section/desktop/paypal.html" %}
+            {% if allow_paypal %} 
+                {% include "vn/payment/section/desktop/paypal.html" %}
+            {% endif %}
             {% include "vn/payment/section/desktop/bank_transfer.html" %}
-            {% include "vn/payment/section/desktop/cod.html" %}
+            {% if not not_allow_cod %} 
+                {% include "vn/payment/section/desktop/cod.html" %}
+            {% endif %}
             <div class="row">
                 <div class="col-md-6 col-sm-6">
                     <button onclick="payment.Order()"
@@ -107,14 +111,17 @@
                         <p>Miễn phí</p>
                     </div>
                 </div>
-                <div class="row">
+                {% if allow_discount %}
+                    {% include "vn/payment/section/desktop/discount.html" %}
+                {% endif %}
+                <!-- <div class="row">
                     <div class="col-xs-8">
                         <input id="discount-input" class="form-control" type="text" placeholder="Nhập mã giảm giá">
                     </div>
                     <div class="col-xs-4">
                         <button id="discount-button" class="btn btn-info">ÁP DỤNG</button>
                     </div>
-                </div>
+                </div> -->
                 <div class="row">
                     <div class="col-xs-12">
                         <p id="apply-discount-message" style="display: none;color: red;"></p>

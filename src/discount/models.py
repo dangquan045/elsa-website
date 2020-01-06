@@ -16,10 +16,13 @@ def validate_percent(value):
 
 class DiscountCode(models.Model):
     code = models.CharField(max_length=20, unique=True)
-    # YOU CAN SET ALLOW CURRENCIES (USING SPACE FOR MULTIPLE VALUES), FOR ALL CURRENCY, SET currency='all'
-    currency = models.CharField(max_length=100)
-    # YOU CAN SET ALLOW PREFIX (USING SPACE FOR MULTIPLE VALUES), FOR ALL PREFIX, SET prefix='all'
-    prefix = models.CharField(max_length=200)
+    # YOU CAN SET ALLOW CURRENCIES (USING SPACE FOR MULTIPLE VALUES), FOR ALL CURRENCY, LEAVE IT NULL
+    currency = models.CharField(max_length=100, default=None, null=True, blank=True)
+    # YOU CAN SET ALLOW PREFIX (USING SPACE FOR MULTIPLE VALUES), FOR ALL PREFIX, LEAVE IT NULL
+    prefix = models.CharField(max_length=200, default=None, null=True, blank=True)
+
+    # YOU CAN SET ALLOW LEAD_SOURCE (USING SPACE FOR MULTIPLE VALUES), FOR ALL LEAD_SOURCE, LEAVE IT NULL
+    lead_source = models.CharField(max_length=200, default=None, null=True, blank=True)
 
     one_month_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
     three_month_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
@@ -39,6 +42,13 @@ class DiscountCode(models.Model):
     allow_methods = models.CharField(max_length=100, default=None, null=True, blank=True)
     not_allow_methods = models.CharField(max_length=100, default=None, null=True, blank=True)
 
+    # Available number of code
+    applied = models.IntegerField(default=0, null=True, blank=True)
+    quantity = models.IntegerField(default=None, null=True, blank=True)
+
+    # Successful applying message
+    message = models.CharField(max_length=300, default='Applied', null=True, blank=True)
+
     effective = models.DateTimeField(default=timezone.now)
     expire = models.DateTimeField(default=timezone.now)
 
@@ -48,6 +58,16 @@ class DiscountCode(models.Model):
     def __repr__(self):
         return self.code
 
+    def applying(self):
+        self.applied += 1
+        self.save()
+
+    def is_available(self):
+        if self.quantity is not None:
+            if self.applied >= self.quantity:
+                return False
+        return True
+
     def can_apply(self, method):
         if self.allow_methods is not None and method not in self.allow_methods:
             raise NotAllowMethod(f'The discount code {self.code} not work for the method {method}')
@@ -55,15 +75,18 @@ class DiscountCode(models.Model):
             raise NotAllowMethod(f'The discount code {self.code} not work for the method {method}')
         return True
 
-    def is_valid(self, prefix, currency):
-        if self.prefix != 'all' and prefix not in self.prefix:
+    def is_valid(self, prefix, currency, lead_source):
+        if self.lead_source and lead_source not in self.lead_source:
+            raise BadLeadSource(f'The discount code {self.code} not work for the lead_source {lead_source}')
+        if self.prefix and prefix not in self.prefix:
             raise BadPrefix(f'The discount code {self.code} not work for the prefix {prefix}')
-        print(currency, self.currency)
-        if self.currency != 'all' and currency not in self.currency:
+        if self.currency and currency not in self.currency:
             raise BadCurrency(f'The discount code {self.code} not work for the currency {currency}')
         if timezone.now() < self.effective or timezone.now() > self.expire:
             raise BadTiming(f'The discount code {self.code} not work for now')
-        return True
+        if not self.is_available():
+            raise OutOfNumber(f'The discount code {self.code} is out of number')
+        return self.message
 
     @staticmethod
     def reduce_money(price, reduce_amount):
@@ -102,6 +125,15 @@ class DiscountCode(models.Model):
     def get(cls, code):
         try:
             return cls.objects.get(code=code)
+        except cls.DoesNotExist:
+            return None
+
+    @classmethod
+    def count_apply(cls, code):
+        try:
+            obj = cls.objects.get(code=code)
+            obj.applying()
+            return obj
         except cls.DoesNotExist:
             return None
 

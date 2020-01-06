@@ -19,51 +19,7 @@
 		<link rel="stylesheet" href="{% static "assets/v2/styles/style.css" %}">
 		<link rel="stylesheet" href="{% static "assets/v2/styles/countdown.css" %}">
 		<link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
-		<!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
-		<!--[if lt IE 9]> <script src="https://oss.mfloat-left text-body font-weight-semibold nameaxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script> <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script> <![endif]-->
-		<link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&amp;subset=latin-ext,vietnamese"
-					rel="stylesheet">
-		<!-- Facebook Pixel Code -->
-		<!-- <script>
-		! function (f, b, e, v, n, t, s) {
-			if (f.fbq) return;
-			n = f.fbq = function () {
-				n.callMethod ?
-					n.callMethod.apply(n, arguments) : n.queue.push(arguments)
-			};
-			if (!f._fbq) f._fbq = n;
-			n.push = n;
-			n.loaded = !0;
-			n.version = '2.0';
-			n.queue = [];
-			t = b.createElement(e);
-			t.async = !0;
-			t.src = v;
-			s = b.getElementsByTagName(e)[0];
-			s.parentNode.insertBefore(t, s)
-		}(window, document, 'script',
-			'https://connect.facebook.net/en_US/fbevents.js');
-		 fbq('init', '198696830756566');
-		fbq('track', 'PageView');
-		 // fbq('track', 'AddToCart');
-	</script>
-        <noscript>
-            <img height="1" width="1" src="https://www.facebook.com/tr?id=198696830756566&ev=PageView&noscript=1" />
-        </noscript> -->
-		<!-- End Facebook Pixel Code -->
-		<!-- Global site tag (gtag.js) - Google Analytics -->
-		<script async src="https://www.googletagmanager.com/gtag/js?id=UA-122933283-1"></script>
-		<script>
-				window.dataLayer = window.dataLayer || [];
-
-				function gtag() {
-						dataLayer.push(arguments);
-				}
-
-				gtag('js', new Date());
-
-				gtag('config', 'UA-122933283-1');
-		</script>
+		
 		<style>
 		    .free-membership {
 			    color: #ffd577 !important;
@@ -629,25 +585,7 @@
 
 <script src="{% static "assets/v2/scripts/vendor.js" %}"></script>
 <script src="{% static "assets/v2/scripts/main.js" %}"></script>
-<script src="{% static "assets/v2/scripts/countdown.js" %}"></script>
-<script type="text/javascript">
-		var button = document.getElementById('elsa-paypal');
-		button.addEventListener('click', function () {
-				gtag('event', 'click', {
-					'event_category': 'CTA click',
-					'event_label': 'Pay with PayPal',
-					'value': 'Pay with PayPal'
-				});
-		}, false);
-		$('.btn-cta').click(function () {
-				var buttonText = jQuery(this).text();
-				gtag('event', 'click', {
-					'event_category': 'CTA click',
-					'event_label': $.trim(buttonText),
-					'value': $.trim(buttonText)
-				});
-		});
-</script>
+<!-- <script src="{% static "assets/v2/scripts/countdown.js" %}"></script> -->
 </body>
 
 </html>

@@ -467,7 +467,7 @@
 					</div>
 					<div class="container">
 						<div class="form-wrap">
-							<form id="elsa-bottom" action="/new-payment" method="POST" class="form-elsa">
+							<form id="elsa-bottom" action="{{payment_url|default:'/new-payment'}}" method="POST" class="form-elsa">
 								<div class="input-row">
 									<label for="bot-name" class="label"><span class="spr-lazy-img" data-img="{% static "assets/vn/lp12/images/icon-name.png" %}" data-title=""></span>Họ tên *</label>
 									<div class="input-wrap">

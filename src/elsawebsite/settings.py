@@ -93,6 +93,7 @@ INSTALLED_APPS = [
 	"influencers.apps.InfluencersConfig",
 	"corsheaders",
 	"discount.apps.DiscountConfig",
+	"payoo.apps.PayooConfig",
 	# "axes",
 ]
 
@@ -163,7 +164,6 @@ DATABASES = {
 		'PORT': '5432',
 	}
 }
-
 # Database
 # https://docs.djangoproject.com/en/1.9/ref/settings/#databases
 # DATABASES = {

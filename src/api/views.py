@@ -7,13 +7,14 @@ from zohoelsa.models import Leads
 from api.config import voucher_json, prices, discount
 from elsawebsite.utils import send_to_fpt_cod
 from elsawebsite.utils import zoho
+from api.models import ChatFuelModel
 from elsawebsite.baseviews import BasePaymentViewVN
 import hashlib
 import json
 import logging
 logger = logging.getLogger('logdna')
 
-# Create your views here.
+
 class FPTGetCode(BasePaymentViewVN):
     def check_hash(
             self,
@@ -213,30 +214,57 @@ class IntegrationChatBotView(View):
 
     def post(self, request):
         try:
-            logger.info(
-                '/api/integration-chatbot :: HEADER {} - BODY {}'.format(request.headers, request.body))
-            token_hook = request.headers['Token-Hook']
+            logger.info('/api/integration-chatbot :: HEADER {} - BODY {}'.format(request.headers, request.body))
 
-            data = json.loads(request.body.decode('utf-8'))
-        except Exception as e:
-            logger.exception(
-                '/api/integration-chatbot :: Server Error {}'.format(e))
+            token_hook = request.headers.get('Token-Hook')
+            if token_hook != settings.WEBHOOK_CHATFUEL_TOKEN:
+                logger.warning('/api/integration-chatbotl :: Token hook is not exist')
+                return HttpResponse(json.dumps(
+                    {'msg': "invalid hash"}), content_type='application/json', status=401)
+            try:
+                data = json.loads(request.body.decode('utf-8'))
+            except:
+                data = request.POST.dict()
+
+            if not data:
+                logger.warning('/api/integration-chatbotl :: No data found')
+                return HttpResponse(json.dumps(
+                    {'msg': "invalid data"}), content_type='application/json', status=400)
+            try:
+                ChatFuelModel.objects.create(
+                    messenger_user_id=data['messenger user id'],
+                    first_name=data['first name'],
+                    last_name=data['last name'],
+                    gender=data['gender'],
+                    profile_pic_url=data['profile pic url'],
+                    timezone=data['timezone'],
+                    locale=data['locale'],
+                    source=data['source'],
+                    last_seen=data['last seen'],
+                    signed_up=data['signed up'],
+                    sessions=data['sessions'],
+                    last_visited_block_name=data['last visited block name'],
+                    last_visited_block_id=data['last visited block id'],
+                    last_clicked_button_name=data['last clicked button name']
+                )
+            except KeyError as e:
+                logger.error(f'Wrong key!!!!!!!! {e}')
+                return HttpResponse(json.dumps(
+                    {'msg': "invalid"}), content_type='application/json', status=400)
+            except Exception as e:
+                logger.exception('/api/integration-chatbot :: Can not save to database {}'.format(e))
+                return HttpResponse(json.dumps(
+                    {
+                        'msg': 'Can not save to database {}'.format(e),
+                        'data': {}
+                    }), content_type='application/json', status=500)
+
             return HttpResponse(json.dumps(
                 {
-                    'msg': str(e),
-                    'data': {}
-                }), content_type='application/json', status=500)
-
-        if token_hook != settings.WEBHOOK_CHATFUEL_TOKEN:
-            logger.warning('/api/integration-chatbotl :: Token hook is not exist')
+                    'msg': 'Get information chatfuel',
+                    'data': data
+                }), content_type='application/json', status=200)
+        except Exception as e:
+            logger.exception('/api/integration-chatbot :: Server Error')
             return HttpResponse(json.dumps(
-                {'msg': "invalid hash"}), content_type='application/json', status=401)
-
-        logger.info(
-            '/api/integration-chatbot :: DATA {}'.format(data))
-
-        return HttpResponse(json.dumps(
-            {
-                'msg': 'Get information chatfuel',
-                'data': data
-            }), content_type='application/json', status=200)
+                {'msg': str(e)}), content_type='application/json', status=500)

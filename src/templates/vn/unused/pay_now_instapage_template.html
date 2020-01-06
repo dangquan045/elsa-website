@@ -111,7 +111,6 @@
 
     {% endblock %}
     <!-- End Facebook Pixel Code -->
-
     <!-- Event snippet for Complete Registration conversion page
     In your html page, add the snippet and call gtag_report_conversion when someone clicks on the chosen link or button. -->
     <!-- Event snippet for Complete Registration conversion page -->
@@ -153,6 +152,7 @@
     </noscript>
     <img height="1" width="1" style="display:none;" alt=""
          src="https://dc.ads.linkedin.com/collect/?pid=628827&conversionId=688907&fmt=gif"/>
+    <script type="text/javascript" src="//storage.googleapis.com/instapage-assets/conversion-external.js"></script><iframe class="instapage-noscrap" src="//d3mwhxgzltpnyp.cloudfront.net/local-storage/index.html" name="instapage-local-storage" height="0px" width="0px" onload="(function() { InstapageExternalConversion({{ tracking_instapage }}); })();" style="display: block;"></iframe>
 
 </head>
 
@@ -255,7 +255,19 @@
                                 </div>
                             </div>
                         </label>
-
+                        <label for="select-paypal" class="row">
+                            <div class="method paypal" style="height:73px;">
+                                <input id="select-paypal" type="radio" name="method" value="3" style="margin-top: 19px;">
+                                <div class="circle">
+                                    <img src="{% static "assets/img/payment/paypal.png" %}"/>
+                                </div>
+                                <div class="description two paypal-desc">
+                                    <p style="padding-top: 14px;">
+                                        <strong>Thanh toán qua Paypal</strong>
+                                    </p>
+                                </div>
+                            </div>
+                        </label>
                         <label for="select-bank" class="row">
                             <div class="method bank" style="height:73px;">
                                 <input id="select-bank" type="radio" name="method" value="4" style="margin-top: 19px;">
@@ -344,6 +356,141 @@
                                         </p>
                                     </div>
                                 </div>
+                            </div>
+                        </div>
+                        <label id="select-cod" class="row">
+                            <div class="method cash" style="height:73px;">
+                                <input id="select-cod" type="radio" name="method" value="5" style="margin-top: 19px;">
+                                <div class="circle">
+                                    <img src="{% static "assets/img/payment/cod.png" %}"/>
+                                </div>
+                                <div class="description cod-desc">
+                                    <p style="padding-top: 14px;">
+                                        <strong>Thanh toán khi nhận hàng</strong>
+                                    </p>
+                                </div>
+                            </div>
+                        </label>
+                        <div class="row">
+                            <div class="option5 none" style="padding:0 4px 0 4px;">
+                                <div class=row>
+                                    <div class="col-md-12 col-sm-12 ">
+                                        <p style="margin-bottom: -20px;">
+                                            Thông tin người nhận
+                                        </p>
+                                    </div>
+                                </div>
+                                <form action='/payment' id="leadsForm" method='GET' accept-charset='UTF-8'
+                                      style="width: 100%;">
+                                    <input type="hidden" placeholder="Email *" class="form-control" id="email"
+                                           name="record_id" value={{ record_id }}>
+                                    <input type="hidden" class="form-control" id="payment_method" name="payment_method"
+                                           value="CODPayment">
+                                    <div class="row">
+                                        <div class="col-md-6 col-sm-6">
+                                            <p>
+                                                Họ và tên*
+                                            </p>
+                                        </div>
+                                        <div class="col-md-6 col-sm-6">
+                                            <p>
+                                                Số điện thoại*
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 col-sm-6">
+                                            <input type="text" id="fname" name="name" value="{{ name }}"
+                                                   placeholder="{{ name }}"
+                                                   style="border: 0px; box-shadow: inset 0px 1px 0px #E6E6E6;border-radius: 4px;">
+                                        </div>
+                                        <div class="col-md-6 col-sm-6">
+                                            <input type="text" id="number" name="Phone" value="{{ phone }}"
+                                                   placeholder="{{ phone }}"
+                                                   style="border: 0px; box-shadow: inset 0px 1px 0px #E6E6E6;border-radius: 4px;">
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 col-sm-6">
+                                            <p>
+                                                Email*
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 col-sm-6">
+                                            <input type="text" id="email" name="Email" value="{{ email }}"
+                                                   placeholder="{{ email }}"
+                                                   style="border: 0px; box-shadow: inset 0px 1px 0px #E6E6E6;border-radius: 4px;">
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <p style="margin-bottom: -20px; margin-top:20px;">
+                                                Địa chỉ nhận hàng
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 col-sm-6">
+                                            <p>
+                                                Tỉnh/ Thành phố*
+                                            </p>
+                                        </div>
+                                        <div class="col-md-6 col-sm-6">
+                                            <p>
+                                                Quận/ Huyện*
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 col-sm-6">
+                                            <input type="text" id="city" name="city" placeholder="Tỉnh/ Thành phố"
+                                                   style="border: 0px; box-shadow: inset 0px 1px 0px #E6E6E6;border-radius: 4px;" required/>
+                                        </div>
+                                        <div class="col-md-6 col-sm-6">
+                                            <input type="text" id="district" name="district" placeholder="Quận/ Huyện"
+                                                   style="border: 0px; box-shadow: inset 0px 1px 0px #E6E6E6;border-radius: 4px;" required/>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 col-sm-6">
+                                            <p>
+                                                Phường/ Xã*
+                                            </p>
+                                        </div>
+                                        <div class="col-md-6 col-sm-6">
+                                            <p>
+                                                Địa chỉ chi tiết*
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 col-sm-6">
+                                            <input type="text" id="ward" name="ward" placeholder="Phường/ Xã"
+                                                   style="border: 0px; box-shadow: inset 0px 1px 0px #E6E6E6;border-radius: 4px;" required />
+                                        </div>
+                                        <div class="col-md-6 col-sm-6">
+                                            <input type="text" id="Street" name="Street"
+                                                   placeholder="Ví dụ: 142 đường XYZ"
+                                                   style="border: 0px; box-shadow: inset 0px 1px 0px #E6E6E6;border-radius: 4px;" required />
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 col-sm-6">
+                                            <p>
+                                                Ghi chú khi giao hàng ( không bắt buộc )
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12 col-sm-12">
+                                            <input type="text" id="note" name="note" placeholder="Ví dụ: 142 đường XYZ"
+                                                   style="width: 95.3%; border: 0px; box-shadow: inset 0px 1px 0px #E6E6E6;border-radius: 4px;">
+                                        </div>
+                                    </div>
+                                </form>
+
                             </div>
                         </div>
                         <div class="row">
@@ -555,6 +702,20 @@
                                 </div>
                             </div>
                         </label>
+                        <label for="select-paypal" class="select-method row paypal"
+                             style="border-bottom: 1px solid #EEE; margin: 0 -16px 0 -16px;">
+                            <div class="method" style="height: 40px;">
+                                <input id="select-paypal" type="radio" name="method" value="3" style="margin: 10px 10px 0 -20px;">
+                                <div class="circle" style="margin: -2px 8px 0 3px;">
+                                    <img src="{% static "assets/img/payment/paypal.png" %}" style="width:22px;">
+                                </div>
+                                <div class="description paypal-desc">
+                                    <p style="font-size: 13px; margin-top: 8px;">
+                                        Thanh toán qua Paypal
+                                    </p>
+                                </div>
+                            </div>
+                        </label>
                         <label for="select-bank" class="select-method row bank"
                              style="border-bottom: 1px solid #EEE; margin: 0 -16px 0 -16px;">
                             <div class="method" style="height: 40px;">
@@ -646,6 +807,145 @@
                                 </div>
                             </div>
                         </div>
+                        <label for="select-cod" class="select-method row cash"
+                             style="border-bottom: 1px solid #EEE; margin: 0 -16px 0 -16px;">
+                            <div class="method" style="height: 40px;">
+                                <input id="select-cod" type="radio" name="method" value="5" style="margin: 10px 10px 0 -20px;">
+                                <div class="circle" style="margin: -2px 8px 0 3px;">
+                                    <img src="{% static "assets/img/payment/cod.png" %}" style="width:22px;">
+                                </div>
+                                <div class="description cod-desc">
+                                    <p style="font-size: 13px; margin-top: 8px;">
+                                        Thanh toán khi nhận hàng
+                                    </p>
+                                </div>
+                            </div>
+                        </label>
+                        <div class="row">
+                            <div class="option5 none"
+                                 style="margin: 0 -16px 0 -16px; padding-left: 3px;     min-height: 550px;">
+                                <form action='/payment' id="leadsForm" method='GET' accept-charset='UTF-8'
+                                      style="width: 100%;">
+                                    <input type="hidden" placeholder="Email *" class="form-control" id="email"
+                                           name="record_id" value={{ record_id }}>
+                                    <input type="hidden" class="form-control" id="payment_method" name="payment_method"
+                                           value="CODPayment">
+                                    <div class=row>
+                                        <div class="col-md-12 col-sm-12">
+                                            <p>
+                                                Thông tin người nhận
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 col-sm-6">
+                                            <p>
+                                                Họ và tên*
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 col-sm-6">
+                                            <input type="text" id="fname" name="name" value="{{ name }}"
+                                                   placeholder="{{ name }}">
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 col-sm-6">
+                                            <p>
+                                                Số điện thoại*
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 col-sm-6">
+                                            <input type="text" id="number" name="phone" value="{{ phone }}"
+                                                   placeholder="{{ phone }}">
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 col-sm-6">
+                                            <p>
+                                                Email*
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 col-sm-6">
+                                            <input type="text" id="email" name="Email" value="{{ email }}"
+                                                   placeholder="{{ email }}">
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <p>
+                                                Địa chỉ nhận hàng
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 col-sm-6">
+                                            <p>
+                                                Tỉnh/ Thành phố*
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 col-sm-6">
+                                             <input type="text" id="city" name="city" placeholder="Tỉnh/ Thành phố" required/>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 col-sm-6">
+                                            <p>
+                                                Quận/ Huyện*
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 col-sm-6">
+                                            <input type="text" id="district" name="district" placeholder="Quận/ Huyện" required/>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 col-sm-6">
+                                            <p>
+                                                Phường/ Xã*
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 col-sm-6">
+                                             <input type="text" id="ward" name="ward" placeholder="Phường/ Xã" required />
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 col-sm-6">
+                                            <p>
+                                                Địa chỉ chi tiết*
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 col-sm-6">
+                                            <input type="text" id="Street" name="Street" placeholder="Ví dụ: 142 đường XYZ" required />
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 col-sm-6">
+                                            <p>
+                                                Ghi chú khi giao hàng ( không bắt buộc )
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 col-sm-6">
+                                            <input type="text" id="note" name="note" placeholder="Ví dụ: 142 đường XYZ">
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
 
                     </div>
                 </div>
@@ -673,13 +973,11 @@
     </div>
     <div id="js-elsa-upgrade"></div>
 {% endif %}
- <form id="frmPayByPayoo" name="frmPayByPayoo" action="https://www.payoo.vn/v2/paynow/" method="POST">
-                         <input type="hidden" name="bc" value="" />
-                         <input type="hidden" name="pm" value="" />
-                        <input type="hidden" name="OrdersForPayoo" value="{{ order_for_payoo }}">
-                         <input type="hidden" name="CheckSum" value="{{ payoo_checksum }}" />
-                    </form>
- {% if membership == "one_year_credit" %}
+
+<form id="paypal-form" action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+    <input type="hidden" name="cmd" value="_s-xclick">
+    <input type="hidden" name="hosted_button_id" value="{{ paypal_ID }}">
+    {% if membership == "one_year_credit" %}
         <input type="hidden" name="os0" value="one_year_credit">
     {% elif membership == "six_months_credit" %}
         <input type="hidden" name="os0" value="six_months_credit">
@@ -688,6 +986,14 @@
     {% else %}
         <input type="hidden" name="os0" value="lifetime_membership">
     {% endif %}
+    <input type="hidden" name="currency_code" value="USD">
+</form>
+ <form id="frmPayByPayoo" name="frmPayByPayoo" action="https://www.payoo.vn/v2/paynow/" method="POST">
+                         <input type="hidden" name="bc" value="" />
+                         <input type="hidden" name="pm" value="" />
+                        <input type="hidden" name="OrdersForPayoo" value="{{ order_for_payoo }}">
+                         <input type="hidden" name="CheckSum" value="{{ payoo_checksum }}" />
+                    </form>
 <script type="text/javascript">
     var RECORD_ID = "{{record_id}}";
     var RECORD_NAME = "{{name}}";
@@ -696,16 +1002,19 @@
     var DISCOUNT_CODE = "{{discount_code}}";
     var MEMBERSHIP = "{{membership}}";
     var is_mobile = "{{is_mobile}}";
+    var momo_url = "{{momo_url|default:''}}";
 </script>
 <script src="{% static "assets/v2/scripts/vendor.js" %}"></script>
 <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
 <script src="{% static "assets/v2/scripts/main.js" %}"></script>
 <script src="{% static "assets/js/moment.min.js" %}"></script>
-<script src="{% static "assets/v2/scripts/mservice_payment_event.js" %}?v=0.1.0"></script>
+<script src="{% static "assets/v2/scripts/mservice_payment.js" %}?v=0.0.9"></script>
 <script src="{% static "assets/vn/js/jquery.countdown.min.js" %}"></script>
+<script src="{% static "assets/vn/js/logs.js" %}"></script>
 <script>
     $(document).ready(function () {
         $("input[name$='method']").click(function () {
+            logs.send('Sync CompleteRegistration to facebook pixel');
             var test = $(this).val();
 
             $("div.none").hide();

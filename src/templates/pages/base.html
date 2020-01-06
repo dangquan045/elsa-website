@@ -5,7 +5,57 @@
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="description" content="ELSA is the world's best way to improve your English speaking skills. Pronounce English like an American through real-world conversations on ELSA.">
+    {% if LANGUAGE_CODE == 'vi' %}
+        {% if 'san-pham-hoc-tieng-anh-elsa-speak' in request.path %}
+            <title>Phần mềm học tiếng anh Elsa Speak tốt nhất Việt Nam</title>
+            <meta name="description" content="Phần mềm nói Tiếng Anh thông qua những mẩu hội thoại đơn giản thú vị. Nhận phản hồi tức thì nhờ công nghệ Trí Tuệ Nhân Tạo độc quyền.">
+        {% elif 'san-pham-danh-cho-doanh-nghiep' in request.path%}
+            <title>Cung cấp phần mềm, sản phẩm học tiếng anh cho doanh nghiệp</title>
+            <meta name="description" content="ELSA is the world's best way to improve your English speaking skills. Pronounce English like an American through real-world conversations on ELSA.">
+        {% elif 've-elsa' in request.path%}
+            <title>Công ty Elsa : thông tin, đội ngũ và tầm nhìn</title>
+            <meta name="description" content="Công ty ELSA là một nhân tố tiềm năng trong cộng đồng khởi nghiệp, được thành lập tại San Francisco với văn phòng kỹ thuật tại Lisbon.">
+        {% elif 'gioi-thieu' in request.path%}
+            <title>Giới thiệu về công ty Elsa : thông tin chi tiết</title>
+            <meta name="description" content="Công ty ELSA là một nhân tố tiềm năng trong cộng đồng khởi nghiệp, được thành lập tại San Francisco với văn phòng kỹ thuật tại Lisbon.">
+        {% elif 'cau-chuyen-thanh-cong' in request.path%}
+            <title>Câu chuyện thành công của khách hàng Elsa</title>
+            <meta name="description" content="Câu chuyện thành công của những khách hàng khi sử dụng phần mềm Elsa vào việc học tiếng anh.">
+        {% elif 'cau-hoi-thuong-gap' in request.path%}
+            <title>Câu hỏi thường gặp về học tiếng anh với Elsa Speak</title>
+            <meta name="description" content="Liệt kê các câu hỏi của khách hàng về sản phẩm, dịch vụ học tiếng anh Elsa Speak.">
+        {% elif 'tuyen-dung' in request.path%}
+            <title>Vị trí đang tuyển tại công ty Elsa</title>
+            <meta name="description" content="Danh sách các vị trí đang tuyển tại công ty Elsa, ứng tuyển ngay.">
+        {% elif 'tin-tuc-khuyen-mai-elsa' in request.path%} 
+            <title>Tin tức và khuyến mãi mới nhất - ElsaSpeak.com</title>
+            <meta name="description" content="Tổng hợp các tin tức mới nhất, các thông tin cùng nhiều chương trình khuyến mãi khác nhau được chúng tôi cập nhật mỗi ngày.">
+        {% elif 'ban-tin-elsa' in request.path%}
+            <title>Bản tin Elsa - ElsaSpeak.com</title>
+            <meta name="description" content="Bản tin Elsa mang đến nhiều tin tức mới được cập nhật liên tục, nhiều chủ đề khác nhau được chúng tôi tổng hợp và đăng tải mỗi ngày.">
+        {% elif 'khuyen-mai' in request.path%}
+            <title>Cá́c tin tức khuyến mãi mới nhất - ElsaSpeak.com</title>
+            <meta name="description" content="Tổng hợp các tin tức khuyến mãi mới nhất từ ElsaSpeak giúp bạn có cơ hội nhận được nhiều ưu đãi cùng những chương trình khuyến mãi khác nhau.">
+        {% elif 'tinh-nang-cap-nhat' in request.path%}    
+            <title>Các tính năng mới cập nhật - ElsaSpeak.com</title>
+            <meta name="description" content="Tổng hợp các tính năng mới nhất của Elsaspeak được cập nhật liên tục để bạn không bỏ lỡ những điều thú vị và hữu ích mà chúng tôi mang lại.">
+        {% elif 'dang-ky-elsa-pro' in request.path%}
+            <title>Đăng ký gói Elsa Pro ngay hôm nay - Ưu đãi bất ngờ | ElsaSpeak.com</title>
+            <meta name="description" content="Đăng ký gói Elsa Pro ngay để nhận nhiều ưu đãi hấp dẫn. Với hơn 6.000 bài giảng, hơn 29 chuỗi chủ đề thú vị giúp bạn tiến bộ chỉ sau vài tháng.">
+        {% elif 'lien-he' in request.path%}
+            <title>Thông tin liên hệ - ElsaSpeak.com</title>
+            <meta name="description" content="Nếu bạn có bất cứ thắc mắc hay cần tư vấn về các gói dịch vụ vui lòng liên hệ với chúng tôi theo các thông tin được đề cập trong trang.">
+        {%elif request.path == '/vi/'%}
+            <title>Elsa Speak | Phần Mềm Học Tiếng Anh Số 1 Việt Nam</title>
+            <meta name="description" content="Phần Mềm Học Phát Âm Tiếng Anh Elsa Với Công Nghệ AI. Giúp Bạn Tiến Bộ Mỗi Ngày. Giảm 79% Học Phí Khi Đăng Ký Ngay Hôm Nay. Cải Thiện 84% Phát Âm. 68% Khả Năng Giao Tiếp. Chuẩn Bản Xứ.">
+        {%endif%}
+    {%else%}
+        <title>
+            {% block title %}
+            {% endblock %}
+        </title>
+        <meta name="description" content="ELSA is the world's best way to improve your English speaking skills. Pronounce English like an American through real-world conversations on ELSA.">
+    {%endif%}
     <meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile, speak English, pronunciation, accent reduction, Elsa">
     <meta name="author" content="ELSA Corporation">
     <meta property="og:image" content="assets/img/backgrounds/facebook_banner-01.png">
@@ -14,10 +64,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <meta name="robots" content="INDEX,FOLLOW" />
     <meta name="revisit-after" content="1 days" />
-    <title>
-        {% block title %}
-        {% endblock %}
-    </title>
     <!-- Facebook Pixel Code -->
     <script>
     !function(f,b,e,v,n,t,s)
@@ -53,7 +99,7 @@
             j.src =
                 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
             f.parentNode.insertBefore(j, f);
-        })(window, document, 'script', 'dataLayer', 'GTM-5F2V9JL');
+        })(window, document, 'script', 'dataLayer', 'GTM-PLTDG4D');
     </script>
     <!-- End Google Tag Manager -->
     <!-- build:css ./assets/styles/style.css -->
@@ -79,7 +125,7 @@
             m.parentNode.insertBefore(a, m)
         })(window, document, 'script', '//www.google-analytics.com/analytics.js', 'ga');
 
-        ga('create', 'UA-64202623-2', 'auto');
+        ga('create', 'UA-123524315-1', 'auto');
         ga('send', 'pageview');
     </script>
     <!-- End Google Analytics -->
@@ -432,11 +478,11 @@
                         {% endif %}
 
                         {% if LANGUAGE_CODE == 'vi' %}
-                        <li class="nav-item"><a  class="nav-link" href="vi/san-pham-danh-cho-doanh-nghiep/" hreflang="vi-vn">{% trans "For Business" %}</a></li>
+                        <li class="nav-item"><a  class="nav-link" href="vi/san-pham-danh-cho-doanh-nghiep" hreflang="vi-vn">{% trans "For Business" %}</a></li>
                         {% elif LANGUAGE_CODE == 'ja' %}
-                            <li class="nav-item"><a  class="nav-link" href="/ja/elsab2bsolution/" hreflang="ja">{% trans "For Business" %}</a></li>
+                            <li class="nav-item"><a  class="nav-link" href="/ja/elsab2bsolution" hreflang="ja">{% trans "For Business" %}</a></li>
                         {% else %}
-                            <li class="nav-item"><a  class="nav-link" href="/en/elsab2bsolution/" hreflang="en">{% trans "For Business" %}</a></li>
+                            <li class="nav-item"><a  class="nav-link" href="/en/elsab2bsolution" hreflang="en">{% trans "For Business" %}</a></li>
                         {% endif %}
                 </ul>
                 <div id="download-box" class="d-md-flex align-items-center ml-auto">

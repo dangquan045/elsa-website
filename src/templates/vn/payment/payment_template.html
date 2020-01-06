@@ -1,0 +1,61 @@
+{% extends "vn/payment/section/head.html" %}
+{% load static %}
+{% block pm_tracking_head %}
+    <!-- Google Tag Manager -->
+    {% block gtag_code_1 %}
+    {% endblock %}
+    <!-- End Google Tag Manager -->
+
+    <!-- Facebook Pixel Code -->
+    {% block facebook_pixel_code %}
+    {% endblock %}
+    <!-- End Facebook Pixel Code -->
+
+    {% block linkedin_code %}
+    {% endblock %}
+{% endblock %}
+
+{% block body_block %}
+<body class="">
+{% block pm_tracking_body %}
+    <!-- Google Tag Manager -->
+    {% block gtag_code_2 %}
+    {% endblock %}
+     <!-- End Google Tag Manager -->
+{% endblock %}
+
+{% include "vn/payment/section/nav_header.html" %}
+
+{% if submitted_msg %}
+    <!-- {%  -->
+        <!-- include "vn/payment/section/congratulation.html"  -->
+    <!-- %} -->
+{% else %}
+    <div class="container">
+        {% if not is_mobile %}
+            {% include "vn/payment/section/desktop.html" %}
+        {% else %}
+            {% include "vn/payment/section/mobile.html" %}
+        {% endif %}
+    </div>
+    <div id="js-elsa-upgrade"></div>
+{% endif %}
+
+<!-- xxxxx -->
+{% if allow_paypal %} 
+<!-- yyyyy -->
+    {% include "vn/payment/section/paypal_portal_form.html" %}
+{% endif %}
+
+{% include "vn/payment/section/payoo_portal_form.html" %}
+
+{% include "vn/payment/section/countdown.html" %}
+
+{% include "vn/payment/section/payment_service.html" %}
+
+{% if lead_source == 'AT' %}
+    {% include "vn/payment/section/AT_integration.html" %}
+{% endif %}
+
+</body>
+{% endblock %}

@@ -203,11 +203,11 @@
                             <h4>10 phút/ngày với chủ đề yêu thích</h4>
                             <p>Luyện nói 10 phút mỗi ngày, vào khung giờ quen thuộc cùng chủ đề yêu thích.</p>
                         </div>
-                        <div class="about-app-item app-04">
+                        <!-- <div class="about-app-item app-04">
                             <h4>Cải thiện trình độ một cách nhanh chóng</h4>
                             <p>Một nghiên cứu cho thấy 27 giờ học trên ELSA Speak tương đương với một học kỳ Anh ngữ tại
                                 trường đại học Mỹ.</p>
-                        </div>
+                        </div> -->
                     </div>
                 </div>
                 <div class="buttons">
@@ -793,7 +793,7 @@
                         </div>
                     </div>
                 </div>
-                <form id="elsa-form" action="/new-payment" method="POST" class="form">
+                <form id="elsa-form" action="{{payment_url|default:'/new-payment'}}" method="POST" class="form">
                     <div class="field-row">
                         <div class="input-wrap">
                             <input type="text" placeholder="Tên *" class="form-control" id="name" name="name"

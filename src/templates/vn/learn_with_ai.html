@@ -255,12 +255,12 @@
                                  data-img="{% static "assets/vn/lp08/images/img-benefit-hoc-icon.png" %}"/>
                             <p>Sau <b>3 tuần, bạn cải thiện 40%</b> khả năng phát âm</p>
                         </div>
-                        <div class="item">
+                        <!-- <div class="item">
                             <img class="spr-lazy-img"
                                  data-img="{% static "assets/vn/lp08/images/img-benefit-hoc-icon.png" %}"/>
                             <p>Sau <b>27 giờ</b> với ứng dụng, bạn có trình độ tương đương với du học sinh trải qua <b>1
                                 học kỳ Anh ngữ tại trường đại học ở Mỹ.</b></p>
-                        </div>
+                        </div> -->
                         <div class="item">
                             <img class="spr-lazy-img"
                                  data-img="{% static "assets/vn/lp08/images/img-benefit-hoc-icon.png" %}"/>
@@ -786,7 +786,7 @@
                             </div>
                         </div>
                     </div>
-                    <form id="elsa-form" action="/new-payment" method="POST" class="form">
+                    <form id="elsa-form" action="{{payment_url|default:'/new-payment'}}" method="POST" class="form">
                         <div class="field-row">
                             <div class="input-wrap">
                                 <input type="text" placeholder="Tên *" class="form-control" id="name" name="name"

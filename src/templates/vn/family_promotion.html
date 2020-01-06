@@ -653,7 +653,7 @@
 		<div class="elsa-section elsa-register" id="register">
 				<div class="container">
 						<div class="register__block">
-								<form class="register__content" id="register-form" action="/new-payment" method="POST">
+								<form class="register__content" id="register-form" action="{{payment_url|default:'/new-payment'}}" method="POST">
 										<h2 class="text-center elsa-section__title mb-2 text-center wow fadeInDown">Đầu tư cho tiếng Anh -
 												Tương lai
 												con tiến nhanh</h2>

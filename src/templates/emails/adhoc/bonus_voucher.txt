@@ -1,0 +1,12 @@
+{% if ma_qua_tang %}
+Bạn nhận được mã quà tặng: {{ma_qua_tang}}
+{%endif%}
+{% if chinh_sach_ap_dung %}
+KM: {{chinh_sach_ap_dung}}
+{%endif%}
+{% if link_ap_dung %}
+Áp dụng tại: {{link_ap_dung}}
+{%endif%}
+{% if han_ap_dung %}
+Thời hạn: {{han_ap_dung}}
+{%endif%}

@@ -3,11 +3,8 @@ import os
 import json
 import requests
 import logging
-from django.conf import settings
-from django.contrib.gis.geoip2 import GeoIP2
 from zohoelsa.models import Token, Leads
 
-reader = GeoIP2(settings.GEOIP_PATH)
 logger = logging.getLogger('logdna')
 
 
@@ -146,13 +143,18 @@ def get_info_from_contact_zoho(contact_id):
     return info
 
 
-def update_utm_source_lead(crm_id, utm_source, zoho_access_token=get_zoho_token()):
-    if utm_source:
-        url = "https://www.zohoapis.com/crm/v2/Leads/" + crm_id
+def update_crm_field(crm_id, field, value, _type="LEAD", zoho_access_token=get_zoho_token()):
+    if value:
+        if _type == "LEAD":
+            url = "https://www.zohoapis.com/crm/v2/Leads/" + crm_id
+        elif _type == "DEAL":
+            url = "https://www.zohoapis.com/crm/v2/Deals/" + crm_id
+        else:
+            raise ValueError('UNIMPLEMENTED')
         data = {
             "data": [
                 {
-                    "UTM_Source": utm_source,
+                    field: value,
                 }
             ],
             "wf_trigger": "true"
@@ -160,12 +162,20 @@ def update_utm_source_lead(crm_id, utm_source, zoho_access_token=get_zoho_token(
         headers = {"Authorization": "Zoho-oauthtoken " + zoho_access_token}
         try:
             response = requests.put(url, json=data, headers=headers)
-            logger.debug(f'update_utm_source crm_id {crm_id}, utm_source {utm_source}: {response.text}')
+            logger.debug(f'update_crm_field {_type} crm_id {crm_id}, {field} {value}: {response.text}')
             return response.text
         except Exception as e:
             # raise e
-            logger.debug(f'update_utm_source crm_id {crm_id}, utm_source {utm_source}')
+            logger.exception(f'update_crm_field {_type} crm_id {crm_id}, {field} {value}')
             return None
+
+
+def update_crm_field_lead(crm_id, field, value, zoho_access_token=get_zoho_token()):
+    return update_crm_field(crm_id, field, value, _type="LEAD", zoho_access_token=zoho_access_token)
+
+
+def update_crm_field_deal(crm_id, field, value, zoho_access_token=get_zoho_token()):
+    return update_crm_field(crm_id, field, value, _type="DEAL", zoho_access_token=zoho_access_token)
 
 
 def update_shipment_status(crm_id, delivery_status, reason='', zoho_access_token=get_zoho_token()):
@@ -185,6 +195,7 @@ def update_shipment_status(crm_id, delivery_status, reason='', zoho_access_token
             response = requests.put(url, json=data, headers=headers)
             return response.text
         except:
+            logger.exception(f'update_shipment_status crm_id {crm_id}, delivery_status {delivery_status}')
             return None
 
 
@@ -201,6 +212,9 @@ def get_lead_owner(record_id):
 
 
 def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_list):
+    """
+    Close Won a lead
+    """
     lead_owner_id = get_lead_owner(record_id)
     token = get_zoho_token()
     url = "https://www.zohoapis.com/crm/v2/Leads/" + record_id + "/actions/convert"
@@ -227,13 +241,10 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
     }
     try:
         response = requests.post(url, json=data, headers=headers)
-    except Exception as e:
-        logging.exception(e)
-    try:
         deal_id = json.loads(response.text)['data'][0]['Deals']
         update_deal_on_zoho(deal_id, voucher_list)
     except Exception as e:
-        logging.exception(e)
+        logger.exception(f'convert_lead_to_deal lead_id {record_id}, deal_name {deal_name}')
     return True
 
 
@@ -255,7 +266,7 @@ def update_lead_address(record_id, street, date, city='', district='', ward=''):
         }
         requests.put(url, json=data, headers=headers)
     except:
-        logger.exception("Failed saving lead (id {record_id})")
+        logger.exception(f"Failed saving lead (id {record_id})")
 
 
 def update_lead_street(record_id, street):
@@ -273,6 +284,9 @@ def update_lead_street(record_id, street):
 
 
 def update_deal_on_zoho(record_id, voucher_list):
+    """
+    Close Won a deal
+    """
     token = get_zoho_token()
     url = "https://www.zohoapis.com/crm/v2/Deals/" + record_id
     now = datetime.datetime.now()
@@ -291,11 +305,14 @@ def update_deal_on_zoho(record_id, voucher_list):
     try:
         response = requests.put(url, json=data, headers=headers)
     except Exception as e:
-        logging.exception(e)
+        logger.exception(f'update_deal_on_zoho deal_id {record_id} voucher_list {voucher_list}')
     return True
 
 
 def update_payment_deal_on_zoho(record_id, voucher_list, method):
+    """
+    Close Won a deal
+    """
     token = get_zoho_token()
     url = "https://www.zohoapis.com/crm/v2/Deals/" + record_id
     now = datetime.datetime.now()
@@ -315,7 +332,7 @@ def update_payment_deal_on_zoho(record_id, voucher_list, method):
     try:
         response = requests.put(url, json=data, headers=headers)
     except Exception as e:
-        logging.error('Exception into update payment deal on zoho'.format(e))
+        logger.exception(f'update_payment_deal_on_zoho deal_id {record_id} voucher_list {voucher_list}')
         return False
     return True
 
@@ -326,25 +343,8 @@ def get_contact_id_from_deal_zoho(record_id):
     headers = {"Authorization": "Zoho-oauthtoken " + token}
     try:
         response = requests.get(url, headers=headers)
-    except Exception as e:
-        logging.exception(e)
-    try:
         contact_id = json.loads(response.text)['data'][0]['Contact_Name']['id']
     except Exception as e:
+        logger.exception(f'get_contact_id_from_deal_zoho deal_id {record_id}')
         contact_id = False
     return contact_id
-
-
-# def updateTempLeadId(record_id, headers, date):
-#     try:
-#         t = Token.objects.last()
-#         if t.is_expired():
-#             t.access_token = refresh_token()
-#             t.save()
-#         logger.info("Zoho Access Token: %s" % t)
-#     except Exception as e:
-#         t = Token(access_token=refresh_token())
-#         t.save()
-#         logger.error("Error getting token from db: %s. New token: %s" % (e, t))
-#
-#     return t.access_token

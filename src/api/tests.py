@@ -1,7 +1,8 @@
 import unittest
 import hashlib
 import requests
-
+from django.test import TestCase
+from .models import ChatFuelModel
 # Create your tests here.
 
 class FPTTest(unittest.TestCase):
@@ -31,7 +32,30 @@ class FPTTest(unittest.TestCase):
 		self.assertEqual(response.status_code,200)
 
 
-# FPTTest.should_return_voucher_code(self)
+class DiscountCodeTestCase(TestCase):
+		def setUp(self):
+			x = {
+				"messenger_user_id": "3141753589232075",
+				"first_name": "Phạm",
+				"last_name": "Minh",
+				"gender": "male",
+				"profile_pic_url": "https://platform-lookaside.fbsbx.com/platform/profilepic/?psid=3141753589232075&width=1024&ext=1578111836&hash=AeRHPrb0bOeopLlA",
+				"timezone": "7",
+				"locale": "en_US",
+				"source": "Preview button",
+				"last_seen": "2019-12-05 04:28:19",
+				"signed_up": "2019-12-05 04:23:55",
+				"sessions": 1,
+				"last_visited_block_name": "LEAD FORM",
+				"last_visited_block_id": "5dda402e137ee50001003285",
+				"last_clicked_button_name": "Gói Học 1 Năm"
+			}
+			ChatFuelModel.objects.create(**x)
+
+		def test_query(self):
+			code = ChatFuelModel.objects.get(messenger_user_id="3141753589232075")
+			assert code.first_name == "Phạm"
+
 
 if __name__ == '__main__':
 	unittest.main()
