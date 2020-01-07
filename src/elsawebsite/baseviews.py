@@ -94,7 +94,7 @@ class BaseView(View):
             return False
 
     @staticmethod
-    def update_lead_database(record_id, address):
+    def update_lead_address_database(record_id, address):
         try:
             lead = Leads.objects.get(CRMID=record_id)
             lead.address = address
@@ -102,7 +102,7 @@ class BaseView(View):
         except Exception as e:
             logger.exception("Failed saving lead (id {record_id})")
 
-    def update_lead_crm(self, *args, **kwargs):
+    def update_lead_address_crm(self, *args, **kwargs):
         return zoho.update_lead_address(*args, **kwargs)
 
     def create_lead_crm(self, *args, **kwargs):
@@ -134,7 +134,7 @@ class BaseView(View):
             now = timezone.now()
             time_check = now.replace(tzinfo=None) - check.created
             if time_check.total_seconds() / 60 < 840:
-                return check.CRMID
+                return check
         return False
 
     def update_lead_cod(self, request):
@@ -148,11 +148,22 @@ class BaseView(View):
         payment_method = request.GET.get('payment_method')
 
         if record_id:
-            self.update_lead_database(record_id, street)
-            self.update_lead_crm(record_id, street, date, city, district, ward)
+            self.update_lead_address_database(record_id, street)
+            self.update_lead_address_crm(record_id, street, date, city, district, ward)
             return payment_method
         else:
             raise ValueError('no record id')
+
+    def update_lead_package(self, lead, membership):
+        try:
+            if lead.membership != membership:
+                zoho.update_crm_field_lead(lead.CRMID, 'Package', membership)
+                lead.membership = membership
+                lead.save()
+        except:
+            pass
+
+
 
 
 class BasePaymentView(BaseView):

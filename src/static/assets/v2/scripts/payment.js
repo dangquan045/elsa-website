@@ -1,7 +1,11 @@
 jQuery(document).ready(function () {
 	payment.init()
 })
+env = 'prod';  // change to dev when you want to test it local
 var STATIC_LINK = '/';
+if (env == 'dev') {
+	STATIC_LINK = '/static/';
+}
 var payment = {};
 payment.discount_code = '';
 payment.paypal_code = '';
@@ -114,6 +118,9 @@ payment.step2 = function () {
 
 	payment.information.lead_source = $('input[name=lead_source]').val();
 	payment.information.membership = payment.package
+	payment.information.discount_code = payment.discount_code
+	payment.information.source = $('input[name=utm_source]').val();
+
 	popup.close('popup-step-1')
 
 	var data = {
@@ -148,6 +155,7 @@ payment.changePlan = function (plan) {
 	$('#js-elsa-plan').find('.item.active').removeClass('active');
 	$('a[data-type=' + plan + ']').addClass('active');
 	$('#paypal-form input[name="os0"]').val(plan);
+	payment.package = plan;
 }
 
 payment.submitPaypal = function () {

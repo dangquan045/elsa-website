@@ -512,9 +512,10 @@ class AjaxPayment(BaseLead):
         logger.info("{} purchased {} from {} through facebook_adset {} with discount_code {}. Campaign: {}".format(email,
                     membership, utm_source, facebook_adset, discount_code, utm_campaign))
 
-        CRMID = self.check_phone_submit(phone, lead_source)
-        if CRMID:
-            return HttpResponse(json.dumps({'record_id': CRMID}), content_type='application/json')
+        lead = self.check_phone_submit(phone, lead_source)
+        if lead:
+            self.update_lead_package(lead, membership)
+            return HttpResponse(json.dumps({'record_id': lead.CRMID}), content_type='application/json')
             # save lead to database
         lead = self.create_lead_database(name, phone, email, lead_source, membership,
                                          facebook_adset, utm_source, utm_campaign, utm_content, utm_term,
