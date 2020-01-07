@@ -1,7 +1,11 @@
 jQuery(document).ready(function () {
 	payment.init()
 })
+env = 'prod';  // change to dev when you want to test it local
 var STATIC_LINK = '/';
+if (env == 'dev') {
+	STATIC_LINK = '/static/';
+}
 var payment = {};
 payment.discount_code = '';
 payment.paypal_code = '';
@@ -113,7 +117,10 @@ payment.step2 = function () {
 	}
 
 	payment.information.lead_source = $('input[name=lead_source]').val();
-	
+	payment.information.membership = payment.package
+	payment.information.discount_code = payment.discount_code
+	payment.information.source = $('input[name=utm_source]').val();
+
 	popup.close('popup-step-1')
 
 	var data = {
@@ -126,7 +133,7 @@ payment.step2 = function () {
 	if (payment.discount_code === "APPVI03") {
 		step2Template = 'assets/v2/tpl/step2-group.ejs?v=1.3'
 	}
-
+	console.log('1111111111');
 	$.ajax({
 		type: "POST",
 		url: '/ajax-payment',
@@ -148,6 +155,7 @@ payment.changePlan = function (plan) {
 	$('#js-elsa-plan').find('.item.active').removeClass('active');
 	$('a[data-type=' + plan + ']').addClass('active');
 	$('#paypal-form input[name="os0"]').val(plan);
+	payment.package = plan;
 }
 
 payment.submitPaypal = function () {
@@ -179,6 +187,7 @@ payment.step3 = function () {
 			popup.open('popup-step-3', '', new EJS({url: STATIC_LINK + 'assets/v2/tpl/step3.ejs?v=1'}).render());
 		}, 500);
 	} else {
+		console.log('22222222');
 		$.ajax({
 			type: "POST",
 			url: '/ajax-payment',
@@ -207,7 +216,7 @@ payment.payWithMomo = function () {
 
 	payment.information.lead_source = $('input[name=lead_source]').val();
 	payment.information.source = $('input[name=utm_source]').val();
-
+	console.log('33333333333');
 	$.ajax({
 		type: "POST",
 		url: '/ajax-payment',
@@ -238,7 +247,7 @@ payment.payWithPayoo = function () {
 
 	payment.information.lead_source = $('input[name=lead_source]').val();
 	payment.information.source = $('input[name=utm_source]').val();
-
+	console.log('44444444444');
 	$.ajax({
 		type: "POST",
 		url: '/ajax-payment',
