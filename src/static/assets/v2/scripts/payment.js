@@ -1,7 +1,7 @@
 jQuery(document).ready(function () {
 	payment.init()
 })
-env = 'prod';  // change to dev when you want to test it local
+env = 'dev';  // change to dev when you want to test it local
 var STATIC_LINK = '/';
 if (env == 'dev') {
 	STATIC_LINK = '/static/';
