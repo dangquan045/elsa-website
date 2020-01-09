@@ -80,6 +80,7 @@ class Tracking(View):
 
         for chunk in chunks:
             shipment_status = self.get_tracking_status(chunk)
+            # TODO: only update order with status changed
             self.update(shipment_status)
 
         return HttpResponse(json.dumps({'status': 200}),
