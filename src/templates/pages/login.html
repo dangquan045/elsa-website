@@ -175,13 +175,14 @@
 					<!-- email signup -->
 					<div class="input-group" style="display: block; margin: auto;">
 					  <p id="pw-error"></p>
-					  <form action="/signup" id="signup-form" method="POST" >
+					  <form id="signup-form" method="POST" >
 						<input type="hidden" name="finish_onboard" value="false">
 						<input type="hidden" class="server" name="server">
 						<input type="text" placeholder="Your name" name="username" autofocus><br>
-						<input type="email" placeholder="Your email" name="email" required="required"><br>
+						<input type="email" placeholder="Your email" name="email" id="signup_email" required="required"><br>
+						<input type="email" placeholder="Confirm your email" id="signup_conf_email" name="confirm_email" required="required"><br>
 						<input type="password" placeholder="Your password" required="required" class="password" name="password" minlength="6"><br>
-						<button class="screen-btn" id="login-btn">Sign Up</button>
+						<button class="screen-btn" type="submit" id="login-btn" onclick="registerForm()">Sign Up</button>
 					  </form>
 					  <a href="javascript:showLogIn();" style="font-weight: bold;">Log In</a>
 					  <p style="width: 60%; margin:auto; font-size: 80%;">By signing up, you agree to our <a href="/terms">terms of service.</a></p>
@@ -233,8 +234,18 @@
 		<script src={% static "assets/js/signup.js" %}></script>
 		<!-- <script src={% static "assets/js/scripts.js" %}></script> -->
 		<script type="text/javascript">
-
-
+		function registerForm() {
+			event.preventDefault();
+			const email = document.getElementById('signup_email').value;
+			const conf_email = document.getElementById('signup_conf_email').value;
+			if (email != conf_email) {
+				alert('Email của bạn không khớp! Vui lòng nhập lại.')
+				return;
+			}
+			const form = document.getElementById('signup-form');
+			form.action = '/signup';
+			form.submit();
+		}
 		function checkUrl() {
 
 		  var url = window.location.href;
