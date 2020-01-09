@@ -1,0 +1,64 @@
+{% with product_name='Gói trọn đời' product_price='1.965.000' %}
+    {% include "vn/quantity_payment/cart_item.html" %}
+{% endwith %}
+{% with product_name='Gói một năm' product_price='895.000' %}
+    {% include "vn/quantity_payment/cart_item.html" %}
+{% endwith %}
+<style>  
+    .quantity > div {
+        display: inline-block;
+        
+    }
+    .quantity input {
+        width: 20px;
+    }
+  /* ------------------------- */
+    .cart-item {
+        width: 100%;
+        max-width: 400px;
+    }
+    .cart-item > div {
+        display: inline-block;
+    }
+    .cart-item-right > div {
+        display: inline-block;
+        
+    }
+    .cart-item-left {
+        width: 53%;
+    }
+    
+    .cart-item-middle {
+        display: none!important;
+        width: 25%;
+        text-align: right;
+    }
+    .cart-item-right {
+        width: 18%;
+        text-align: right;
+    }
+    .cart-item-end {
+        width: 25%;
+        text-align: right;
+    }
+</style>
+<script>
+	var tmp;
+	$('.quantity > div > a').on('click', function () {
+		tmp = $(this);
+		// console.log(tmp);
+		if (tmp.hasClass('plus')) {
+			var count = tmp.parent().prev().children().children();
+            count.val(Math.min(10, parseInt(count.val()) + 1));
+            var quantity_part = tmp.parent().parent().parent();
+		} else {
+			var count = tmp.parent().next().children().children();
+            count.val(Math.max(0, parseInt(count.val()) - 1));
+            var quantity_part = tmp.parent().parent().parent();
+        }
+        
+        var price = parseInt(quantity_part.prev().text().replace('.', '').replace('.', '').replace(' ₫', ''));
+        
+        quantity_part.next().text((parseInt(count.val()) * price).toLocaleString('it-IT', {style: 'currency', currency: 'VND'}));
+	})
+</script>

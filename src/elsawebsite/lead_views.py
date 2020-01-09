@@ -555,3 +555,8 @@ class CheckPayment(BaseView):
             can_payment = False
 
         return HttpResponse(json.dumps({'can_payment': can_payment}), content_type='application/json')
+
+
+class QuantityPayment(BaseView):
+    def get(self, request):
+        return render(request, template_name='vn/quantity_payment/option-1.html', context={})
