@@ -176,7 +176,7 @@ def wait_for_other_zoho_request_v0(url, data, headers, fun_name='zoho request'):
     while is_updating:
         _ = random.random()
         count += _
-        if count > 5:
+        if round(count) % 5 == 1:
             logger.info(f'waiting {count} for other {fun_name}')
         time.sleep(_)
 
