@@ -2,8 +2,9 @@ import unittest
 import hashlib
 import requests
 from django.test import TestCase
-from .models import ChatFuelModel
+from .models import ChatFuelModel, Raffle
 # Create your tests here.
+
 
 class FPTTest(unittest.TestCase):
 	m = hashlib.sha256()
@@ -21,18 +22,19 @@ class FPTTest(unittest.TestCase):
 		"membership": membership
 	}
 	url = "localhost:8000/api/getcode"
+
 	def setUp(self):
 		pass
 
 	def should_return_voucher_code(self):
 		print("running this test")
 		headers = {"Content-Type": "Application/JSON"}
-		response = requests.post(self.url, json=json, headers=headers)
+		response = requests.post(self.url, json=self.json, headers=headers)
 		print(response.text)
 		self.assertEqual(response.status_code,200)
 
 
-class DiscountCodeTestCase(TestCase):
+class ChatTestCase(TestCase):
 		def setUp(self):
 			x = {
 				"messenger_user_id": "3141753589232075",
@@ -55,6 +57,17 @@ class DiscountCodeTestCase(TestCase):
 		def test_query(self):
 			code = ChatFuelModel.objects.get(messenger_user_id="3141753589232075")
 			assert code.first_name == "Phạm"
+
+
+class TestRaffle(TestCase):
+	def setUp(self):
+		pass
+
+	def test_id(self):
+		hung = Raffle.new('hung.vu@elasnow.io')
+		vu = Raffle.new('hung.vu@elasnow.io')
+		assert hung.id == 1
+		assert vu.id == 2
 
 
 if __name__ == '__main__':
