@@ -25,7 +25,7 @@ let changeTabSection = function(){
 	customerInfo.removeClass('hidden');
 	mainContainer.addClass('pd-134');
 };
-
+var payment = {'method':'payoo'};
 //Collapse Payment Type
 let collapsePaymentType = function(){
 	let paymentType = $('.payment-gr > ul > li');
@@ -33,7 +33,7 @@ let collapsePaymentType = function(){
 	paymentType.on('click', function(e){
 		e.preventDefault();
 		let $self = $(this);
-
+		payment.method = $self.attr('data-type');
 		paymentType.removeClass('active');
 		$self.addClass('active');
 		$('body,html').animate({
@@ -87,30 +87,42 @@ let clipBoartCopyBtn = function(){
 		document.execCommand("copy");
 	})
 }
+let getMembership = function () {
+	return buildMembership();
+}
 
-let saveLead = function(name, phone, email) {
+let saveLead = function(name, phone, email, callback) {
 	if (validate(name, phone, email)) {
 		//next step
-		// $.ajax({
-		// 	type: "GET",
-		// 	url: '/check-payment',
-		// 	data: {phone: phone},
-		// 	dataType: 'json',
-		// 	success: function (results) {
-		// 		if (results.can_payment) {
-		// 			$('#payment-form').submit();
-		// 		} else {
-		// 			var html_error = '<div class="alert alert-success">' +
-		// 				'Đăng ký thành công!' +
-		// 				'</div>';
-		// 			$('#msg-err').html(html_error);
-		// 			setTimeout(function () {
-		// 				$this.button('reset');
-		// 			}, 5 * 60 * 1000);
-		// 		}
-		// 	}
-		// });
-		changeTabSection();
+		payment.information = {
+			name: name,
+			phone: phone,
+			email: email,
+			membership: getMembership(),
+			discount_code: 'TELVI',
+			lead_source: 'QUANTITY',
+			source: '',
+		};
+		$.ajax({
+			type: "POST",
+			url: '/ajax-payment',
+			data: payment.information,
+			dataType: 'json',
+			success: function (result) {
+				// loading.hide()
+				payment.record_id = result.record_id
+				payment.orderInformation = {
+					record_id: result.record_id,
+					email: payment.information.email,
+					name: payment.information.name,
+					phone: payment.information.phone,
+					discount_code: payment.information.discount_code,
+					type: 'LEAD',
+					membership: payment.information.membership,
+				}
+				callback();
+			}
+		});
 	}
 }
 
@@ -122,15 +134,25 @@ let handleCustomerInfo = function(){
 		fNameCustomerInfo = $('input[name="fNameCsi"]'),
 		lNameCustomerInfo = $('input[name="lNameCsi"]'),
 		emailCustomerInfo = $('input[name="emailCsi"]'),
+
+		fNameCustomerCOD = $('input[name="name"]'),
+		lNameCustomerCOD = $('input[name="phone"]'),
+		emailCustomerCOD = $('input[name="Email"]'),
 		btnNextStep = $('.btn-next-step');
 	//Process to next step - payment and update customer info cart
 	btnNextStep.on('click', function(e){
 		e.preventDefault();
+		let name = fNameCustomerForm.val(),
+			phone = lNameCustomerForm.val(),
+			email = emailCustomerForm.val();
+		fNameCustomerInfo.val(name);
+		lNameCustomerInfo.val(phone);
+		emailCustomerInfo.val(email);
 
-		fNameCustomerInfo.val(fNameCustomerForm.val());
-		lNameCustomerInfo.val(lNameCustomerForm.val());
-		emailCustomerInfo.val(emailCustomerForm.val());
-		saveLead(fNameCustomerInfo.val(), lNameCustomerInfo.val(), emailCustomerInfo.val());
+		fNameCustomerCOD.val(name);
+		lNameCustomerCOD.val(phone);
+		emailCustomerCOD.val(email);
+		saveLead(name, phone, email, changeTabSection);
 		
 	});
 

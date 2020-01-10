@@ -14,9 +14,8 @@
 <link rel="stylesheet" type="text/css" href="{% static "assets/pay/css/style.css" %}">
 <link rel="stylesheet" type="text/css" href="{% static "assets/pay/css/selectric.css" %}">
 <script type="text/javascript" src="{% static "assets/pay/js/libs/jquery-3.2.0.min.js" %}"></script>
-<script type="text/javascript" src="{% static "assets/pay/js/libs/jquery.selectric.js" %}"></script>
-<script type="text/javascript" src="{% static "assets/js/validate_form.js" %}"></script>
-<script type="text/javascript" src="{% static "assets/pay/js/common.js" %}"></script>
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+<!-- <script type="text/javascript" src="{% static "assets/pay/js/libs/jquery.selectric.js" %}"></script> -->
 <!--[if lt IE 9]>
 <![endif]-->
 
@@ -89,17 +88,17 @@
 							<div class="wrap-form">
 								<div class="field-wrap">
 									<label for="">Họ và tên</label>
-									<input type="text" name="fNameCsi" disabled value="Test">
+									<input type="text" name="fNameCsi" disabled value="">
 									<i class="icon-edit"></i>
 								</div>
 								<div class="field-wrap">
 									<label for="">Số điện thoại</label>
-									<input type="text" name="lNameCsi" disabled value="Test">
+									<input type="text" name="lNameCsi" disabled value="">
 									<i class="icon-edit"></i>
 								</div>
 								<div class="field-wrap">
 									<label for="">Email của bạn</label>
-									<input type="text" name="emailCsi" disabled value="Test">
+									<input type="text" name="emailCsi" disabled value="">
 									<i class="icon-edit"></i>
 								</div>
 							</div>
@@ -179,7 +178,7 @@
 						<h2 class="section-title">Chọn hình thức thanh toán</h2>
 						<div class="payment-gr">
 							<ul>
-								<li data-type="visa" class="active">
+								<li data-type="payoo" class="active">
 									<div class="payment-type">
 										<h4>Thẻ ATM, Visa, Mastercard<br/>tại cửa hàng tiện lợi</h4>
 										<p>Nhận mã ngay khi thanh toán thành công. <br/>Giảm thêm <b>30,000 vnd</b>  trên đơn hàng</p>
@@ -195,14 +194,14 @@
 									</div>
 									<!--<div class="payment-info"></div>-->
 								</li>
-								<li data-type="paypal">
+								<!-- <li data-type="paypal">
 									<div class="payment-type">
 										<h4>Thanh toán qua Paypal</h4>
 										<p class="payment-icon"><img src="{% static "assets/pay/images/paypal.png" %}" /></p>
 									</div>
-									<!--<div class="payment-info"></div>-->
-								</li>
-								<li data-type="credit">
+									<div class="payment-info"></div>
+								</li> -->
+								<li data-type="bank">
 									<div class="payment-type">
 										<h4>Chuyển khoản ngân hàng</h4>
 										<p class="payment-icon"><img src="{% static "assets/pay/images/bank-icon.png" %}" /></p>
@@ -297,11 +296,56 @@
 												</div>
 											</div>
 										</form>
+										<script>
+											$('#acb-info').hide();
+											$('#cod_district').prop('disabled', true);
+											$('#cod_ward').prop('disabled', true);
+											
+											$('#cod_city').keyup(function () {
+												if (this.value.length > 0) {
+													$('#cod_district').prop('disabled', false);
+												} else {
+													$('#cod_district').prop('disabled', true);
+												}
+											});
+											$('#cod_district').keyup(function () {
+												if (this.value.length > 0) {
+													$('#cod_ward').prop('disabled', false);
+												} else {
+													$('#cod_ward').prop('disabled', true);
+												}
+											});
+											codValidate = function (field) {
+												if($('#'+field).val() <= 0){
+													return false
+												}
+												return true;
+											}
+											submitCod = function () {
+												if(!codValidate('cod_city')){
+													alert('Vui lòng điền Tỉnh / Thành Phố');
+													return
+												}
+												if(!codValidate('cod_district')){
+													alert('Vui lòng điền Quận / Huyện');
+													return
+												}
+												if(!codValidate('cod_ward')){
+													alert('Vui lòng điền Phường / Xã');
+													return
+												}
+												if(!codValidate('cod_street')){
+													alert('Vui lòng điền Địa chỉ chi tiết');
+													return
+												}
+												$('#leadsForm').submit();
+											}
+										</script>
 									</div>
 								</li>
 							</ul>
 							<div class="btn-next">
-								<a href="">Tiếp tục</a>
+								<a id="pay-btn">Tiếp tục</a>
 							</div>
 						</div>
 					</section><!--End section-->
@@ -309,8 +353,12 @@
 			</div><!--End colums-->
 		</div><!--End Container-->
 	</main>
+	{% include "vn/quantity_payment/payoo_form.html" %}
+	{% include "vn/quantity_payment/momo_url.html" %}
 </body>
 <!-- End-body -->
+<script type="text/javascript" src="{% static "assets/js/validate_form.js" %}"></script>
+<script type="text/javascript" src="{% static "assets/pay/js/common.js" %}"></script>
 <script>
 	var coll = document.getElementsByClassName("collapsible");
 	var i;
@@ -338,6 +386,50 @@
 		}
 	  });
 	}
+	payment.paypal = function () {console.error('Unimplemented')};
+	payment.getPayooForm = getPayooForm;
+	payment.getMomoUrl = getMomoUrl;
+	payment.submitCod = submitCod;
+	payment.showBank = function (bank) {
+		if (bank === 'ACB') {
+			$('#acb-info').show();
+			$('#vcb-info').hide();
+		} else {
+			$('#vcb-info').show();
+			$('#acb-info').hide();
+		}
+	}
+	payment.process = function () {
+		let name = fNameCustomerForm.val(),
+			phone = lNameCustomerForm.val(),
+			email = emailCustomerForm.val();
+		saveLead(name, phone, email, payment.Order);
+	}
+	payment.Order = function () {
+		if (payment.method === 'payoo') {
+			payment.getPayooForm(payment.orderInformation);
+		} else if (payment.method === 'momo') {
+			payment.getMomoUrl(payment.orderInformation);
+		} else if (payment.method === 'paypal') {
+			payment.paypal();
+		} else if (payment.method === 'cod') {
+			payment.submitCod()
+		} else {
+			var alert_text = 'Cám ơn quý học viên đã tin dùng ELSA Speak!\n' +
+				'Sau khi chuyển khoản thành công mã kích hoạt thường sẽ được gửi đến quý học viên trong 24h kể từ lúc chuyển khoản (không bao gồm cuối tuần và các ngày lễ) qua email và tin nhắn.\n' +
+				'Hotline: 0904 065 063 (9:00 - 18:00 từ Thứ 2 - Thứ 6) \n' +
+				'Email: support@elsanow.io';
+			swal({
+			title: "Cám ơn quý học viên đã tin dùng ELSA Speak!",
+			text: alert_text,
+			icon: "success"
+			});
+		}
+	}
+	
+	$('#pay-btn').on('click', payment.process);
+
+	$(document).ready(function () {});
 </script>
 	
 </html>

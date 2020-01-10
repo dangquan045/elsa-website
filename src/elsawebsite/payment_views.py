@@ -427,6 +427,7 @@ class PayooNotify(BasePaymentViewVN):
 				quantity = 1
 				discount_percent = self.get_discount_percent(str(membership), float(total_amount))
 				discount_code = '%sPA' % discount_code
+				# TODO: handle bunch of products
 				voucher_json = self.get_voucher_json(
 					membership, quantity, discount_percent, discount_code, total_amount)
 
@@ -589,7 +590,7 @@ class MomoReturn(BasePaymentViewVN):
 			quantity = 1
 			discount_percent = self.get_discount_percent(str(membership), float(amount))
 			discount_code = '%sMO' % discount_code
-
+			# TODO: handle bunch of products
 			voucher_json = self.get_voucher_json(
 				membership, quantity, discount_percent, discount_code, amount)
 			crm_id = payment_portal.MomoTweak.get_user_info(order_id)
