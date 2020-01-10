@@ -1,17 +1,22 @@
 import logging
-
-from django.contrib.auth.models import User
 from django.shortcuts import render
 from django.views import View
+
 logger = logging.getLogger('logdna')
+
+DEFAULT_PAYMENT = '/new-payment'
+NON_COD_PAYMENT = '/payment-noncod'
+# NO_ONLINE_PAYMENT = '/new-payment-no-online'
+NO_TRACKING_PAYMENT = '/new-payment-discount'
+DEFAULT_PREFIX = 'TELVI'
 
 
 class BaseLandingView(View):
-    get_template = 'vn/new_index.html'
-    lead_source = "LP1"
-    payment_url = '/new-payment'
-    prefix = 'TELVI'
-    url = '/vn'
+    get_template = ''
+    lead_source = ''
+    payment_url = DEFAULT_PAYMENT
+    prefix = DEFAULT_PREFIX
+    url = ''
 
     def get(self, request):
         facebook_adset = request.GET.get('utm_medium', '')
@@ -32,9 +37,84 @@ class BaseLandingView(View):
                                                     })
 
 
+class ElsaVN(BaseLandingView):
+    get_template = 'vn/new_index.html'
+    lead_source = "LP1"
+    url = '/vn'
+
+
+class NhatNgheTinh(ElsaVN):
+    lead_source = "thaygiaoThuong"
+    url = '/NhatNgheTinh'
+
+
+# class ElsaVNCOD(BaseLandingView):
+#     template = 'vn/new_index_cod.html'
+#     lead_source = "Promo-BlackFri"
+#     payment_url = '/new-payment-cod-blackfriday'
+#     url = '/vn-blackfriday'
+
+
 class LandingPageDiscount(BaseLandingView):
     get_template = 'vn/new_index_to_discount.html'
     lead_source = "Affiliate"
-    payment_url = '/new-payment-discount'
+    payment_url = NO_TRACKING_PAYMENT
     prefix = 'INFVN'
     url = '/inf'
+
+
+class ElsaVNAT(BaseLandingView):
+    get_template = 'vn/vn_at.html'
+    lead_source = "AT"
+    url = '/vn-at'
+
+
+class ElsaVNSPECIAL(BaseLandingView):
+    get_template = 'vn/vn_alternate_options.html'
+    lead_source = 'LP2'
+    url = '/vn-special'
+
+
+class ElsaVNSPECIALGOOGLE(BaseLandingView):
+    get_template = 'vn/vn_alternate_options_google.html'
+    lead_source = 'LP02-google'
+    url = '/vn-google'
+    payment_url = '/new-payment-google'
+
+
+class Adgo(BaseLandingView):
+    get_template = 'vn/agency/adgo.html'
+    lead_source = "OP"
+    url = '/op'
+    payment_url = NON_COD_PAYMENT
+
+
+class OnlinePayment(BaseLandingView):
+    get_template = 'vn/online_payment.html'
+    lead_source = "OP1"
+    url = '/op1'
+    payment_url = NON_COD_PAYMENT
+
+
+class FamilyPromotion(BaseLandingView):
+    get_template = 'vn/family_promotion.html'
+    lead_source = "lp5-bame"
+    url = '/lp5-bame'
+
+
+class LearnWithAI(BaseLandingView):
+    get_template = 'vn/learn_with_ai.html'
+    lead_source = "LP08"
+    url = '/hoctienganhvoiai'
+
+
+class SpeakWithAI(BaseLandingView):
+    get_template = 'vn/speak_with_ai.html'
+    lead_source = "LP10"
+    url = '/noitienganhvoiai'
+
+
+class LearningEnglish(BaseLandingView):
+    get_template = 'vn/lp12_chuantienganh.html'
+    lead_source = "LP12"
+    url = '/chuantienganh'

@@ -1,0 +1,103 @@
+{% with product_name='Gói trọn đời' product_price='1.965.000' %}
+    {% include "vn/quantity_payment/cart_item.html" %}
+{% endwith %}
+{% with product_name='Gói một năm' product_price='895.000' %}
+    {% include "vn/quantity_payment/cart_item.html" %}
+{% endwith %}
+<style>  
+    .quantity > div {
+        display: inline-block;
+        
+    }
+    .quantity div a {
+        text-align: center;
+        cursor: pointer;
+        line-height: 0;
+        box-sizing: border-box;
+        border: 4px solid transparent;
+        color: #9e9e9e;
+        background-color: #eff0f5;
+        width: 32px;
+        height: 32px;
+        border-radius: 0;
+        margin: 0;
+    }
+    .quantity input {
+        width: 20px;
+        border: none;
+        outline: none;
+        font-weight: 400;
+        vertical-align: baseline;
+        background-color: transparent;
+        margin: 0;
+        padding: 0;
+        font-size: 14px;
+        text-align: center;
+        line-height: 22px;
+        height: 30px;
+    }
+  /* ------------------------- */
+    .cart-item {
+        width: 100%;
+        max-width: 400px;
+        font-weight: 500;
+    }
+    .cart-item > div {
+        display: inline-block;
+    }
+    .cart-item-right > div {
+        display: inline-block;
+        
+    }
+    .cart-item-left {
+        width: 42%;
+    }
+    
+    .cart-item-middle {
+        display: none!important;
+        width: 25%;
+        text-align: right;
+    }
+    .cart-item-right {
+        width: 25%;
+        text-align: right;
+    }
+    .cart-item-end {
+        width: 30%;
+        text-align: right;
+        position: relative;
+        right: -2px;
+    }
+</style>
+<script>
+    var tmp;
+    var total_money = 0;
+	$('.quantity > div > a').on('click', function () {
+		tmp = $(this);
+		// console.log(tmp);
+		if (tmp.hasClass('plus')) {
+			var count = tmp.parent().prev().children().children();
+            count.val(Math.min(10, parseInt(count.val()) + 1));
+            var quantity_part = tmp.parent().parent().parent();
+		} else {
+			var count = tmp.parent().next().children().children();
+            count.val(Math.max(0, parseInt(count.val()) - 1));
+            var quantity_part = tmp.parent().parent().parent();
+        }
+        
+        var price = parseInt(quantity_part.prev().text().replace(/./g, '').replace(' ₫', ''));
+        var money = parseInt(count.val()) * price;
+        var old_money = parseInt(quantity_part.next().text().replace(/./g, '').replace(' ₫', ''));
+        quantity_part.next().text(money.toLocaleString('it-IT', {style: 'currency', currency: 'VND'}));
+        
+        var discount_money = parseInt($('#discount-30').text().replace(/./g, '').replace(' ₫', ''));
+        total_money = total_money + money - old_money;
+        if (total_money > 0) {
+            total_money = total_money + money - old_money + discount_money;
+        } else {
+            total_money = money - discount_money;
+        }
+        
+        $('#total-money').text(total_money.toLocaleString('it-IT', {style: 'currency', currency: 'VND'}))
+	})
+</script>

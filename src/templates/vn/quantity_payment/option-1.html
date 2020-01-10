@@ -1,0 +1,293 @@
+{% load static %}
+<!DOCTYPE html>
+<html dir="ltr" lang="en">
+<head>
+	<title>ELSA</title>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+<meta name="Description" content="">
+<meta name="Keywords" content="">
+<meta name="robots" content="index, follow" />
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+<meta http-equiv="X-UA-Compatible" content="IE=9; IE=8; IE=7; IE=EDGE" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" type="text/css" href="{% static "assets/pay/css/style.css" %}">
+<link rel="stylesheet" type="text/css" href="{% static "assets/pay/css/selectric.css" %}">
+<script type="text/javascript" src="{% static "assets/pay/js/libs/jquery-3.2.0.min.js" %}"></script>
+<script type="text/javascript" src="{% static "assets/pay/js/libs/jquery.selectric.js" %}"></script>
+<script type="text/javascript" src="{% static "assets/pay/js/common.js" %}"></script>
+<!--[if lt IE 9]>
+<![endif]-->
+</head>
+
+<body class="">
+	<header>
+		<div class="container">
+			<p class="logo"><a href=""><img src="{% static "assets/pay/images/logo.png" %}"></a></p>
+		</div>
+	</header>
+	<main>
+		
+		<div class="container clr">
+			<ul class="tab-bar">
+				<li class="active" data-section="1">1. Đăng ký Elsa Pro</li>
+				<li data-section="2">2.Thanh toán</li>
+			</ul>
+			<div class="columns col-4 col-right">
+				<div class="wrap-col wrap-col wrap-col-right">
+					<div class="cart-info">
+						<h3 class="section-title">Giỏ hàng của bạn</h3>
+						<!-- <div class="package-list">
+							<select>
+								<option value="package-1">Gói Elsa Pro/6 tháng 489,000 Đ</option>
+								<option value="package-2">Gói Elsa Pro/3 tháng 289,000 Đ</option>
+								<option value="package-3">Gói Elsa Pro/1 tháng 99,000 Đ</option>
+							</select>
+						</div> -->
+						{% include "vn/quantity_payment/cart_items.html" %}
+						<div class="package-list">
+							<div class="lifetime">
+
+							</div>
+							<div class="oneyear">
+
+							</div>
+						</div>
+						<div class="price-info">
+							<table width="100%" collapse="collapse">
+								<tbody>
+									<tr>
+										<td>Giảm giá khuyến mãi</td>
+										<td><span class="discount" id="discount-30">-30.000 ₫</span></td>
+									</tr>
+									<tr>
+										<td>Phí vận chuyển</td>
+										<td><span class="shipping-fee">Miễn Phí</span></td>
+									</tr>
+									<tr>
+										<td>Tổng tiền</td>
+										<td><span class="total" id="total-money">0 ₫</span></td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+						<div class="btn-next mb-version">
+							<a href="">Tiếp tục</a>
+						</div>
+					</div>
+					<div class="customer-info hidden">
+						<h3 class="form-title">Thông tin mua hàng</h3>
+						<form id="customerSubmitInfo">
+							<div class="wrap-form">
+								<div class="field-wrap">
+									<label for="">Họ và tên</label>
+									<input type="text" name="fNameCsi" disabled value="Test">
+									<i class="icon-edit"></i>
+								</div>
+								<div class="field-wrap">
+									<label for="">Số điện thoại</label>
+									<input type="text" name="lNameCsi" disabled value="Test">
+									<i class="icon-edit"></i>
+								</div>
+								<div class="field-wrap">
+									<label for="">Email của bạn</label>
+									<input type="text" name="emailCsi" disabled value="Test">
+									<i class="icon-edit"></i>
+								</div>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div><!--End colums-->
+			<div class="columns col-8 col-left">
+				<div class="wrap-col wrap-col-left">
+					<section class="section-1">
+						<div class="wrap-section">
+							<h2 class="section-title">Chọn gói Elsa Pro</h2>
+							<div class="card-layout layout-2">
+							<div class="inner">
+								<div class="item green-bg">
+									<input type="radio" name="price-select" id="price-1" value="1">
+									<label for="price-1">
+										<span class="discount-rate">-79%</span>
+										<span class="card-decor decor-1"><img src="{% static "assets/pay/images/decor-1.png" %}"/></span>
+										<span class="name-package">Gói Elsa Pro/không giới hạn</span>
+										<span class="price-package">
+											<span class="discount-price">1,995,000 Đ</span>
+											<span class="full-price">9,125,000 Đ</span>
+										</span>
+										<a class="btn-select">
+											<span class="select">Chọn</span>
+											<span class="selected">Đã chọn</span>
+										</a>
+									</label>
+								</div>
+								<div class="item purple-bg">
+									<input type="radio" name="price-select" id="price-2" value="2">
+									<label for="price-2">
+										<span class="discount-rate">10%</span>
+										<span class="card-decor"><img src="{% static "assets/pay/images/decor-2.png" %}"/></span>
+										<span class="name-package">Gói Elsa Pro/1 năm</span>
+										<span class="price-package">
+											<span class="discount-price">895,000 Đ</span>
+											<span class="full-price">989,000 Đ</span>
+										</span>
+										<a class="btn-select">
+											<span class="select">Chọn</span>
+											<span class="selected">Đã chọn</span>
+										</a>
+									</label>
+								</div>
+							</div>
+						</div>
+							<div class="customer-form hidden">
+								<form id="cusForm">
+									<h3 class="form-title">Thông tin mua hàng</h3>
+									<div class="wrap-form">
+										<div class="field-wrap">
+											<label for="">Họ và tên</label>
+											<input type="text" name="fNameCsf">
+										</div>
+										<div class="field-wrap">
+											<label for="">Số điện thoại</label>
+											<input type="text" name="lNameCsf">
+										</div>
+										<div class="field-wrap">
+											<label for="">Email của bạn</label>
+											<input type="text" name="emailCsf">
+										</div>
+									</div>
+									<div class="btn-next btn-next-step">
+										<a href="">Tiếp tục</a>
+									</div>
+								</form>
+							</div>
+						</div>
+					</section><!--End section-->
+					<section class="section-2 hidden">
+						<h2 class="section-title">Chọn hình thức thanh toán</h2>
+						<div class="payment-gr">
+							<ul>
+								<li data-type="visa" class="active">
+									<div class="payment-type">
+										<h4>Thẻ ATM ngân hàng nội địa, <br/>thẻ Master card, thẻ Visa</h4>
+										<p>Nhận mã ngay khi thanh toán thành công. <br/>Giảm thêm <b>30,000 vnd</b>  trên đơn hàng</p>
+										<p class="payment-icon"><img src="{% static "assets/pay/images/gr-payment.png" %}" /></p>
+									</div>
+									<!--<div class="payment-info"></div>-->
+								</li>
+								<li data-type="momo">
+									<div class="payment-type">
+										<h4>Thanh toán qua Momo</h4>
+										<p>Nhận mã ngay khi thanh toán thành công. <br/>Giảm thêm <b>30,000 vnd</b>  trên đơn hàng</p>
+										<p class="payment-icon"><img src="{% static "assets/pay/images/momo.png" %}" /></p>
+									</div>
+									<!--<div class="payment-info"></div>-->
+								</li>
+								<li data-type="paypal">
+									<div class="payment-type">
+										<h4>Thanh toán qua Paypal</h4>
+										<p class="payment-icon"><img src="{% static "assets/pay/images/paypal.png" %}" /></p>
+									</div>
+									<!--<div class="payment-info"></div>-->
+								</li>
+								<li data-type="credit">
+									<div class="payment-type">
+										<h4>Chuyển khoản ngân hàng</h4>
+										<p class="payment-icon"><img src="{% static "assets/pay/images/bank-icon.png" %}" /></p>
+									</div>
+									<div class="payment-info">
+										<div class="bank-list">
+											<div class="tab">
+												<a href="" class="active" data-tab="1">Vietcombank</a>	
+												<a href="" data-tab="2">ACB bank</a>
+											</div>
+											<div class="content tab-content tab-1 active">
+												<h4>Chuyển khoản đến</h4>
+												<ul>
+													<li>Số tài khoản: <input class="bank-id" type="text" value="0881000466690"/> <a class="clipboart" href="">Sao Chép</a></li>
+													<li>Ngân hàng: VIETCOMBANK</li>
+													<li>Chi nhánh: Chi nhánh Saigon Pearl</li>
+													<li>Người nhận: Công ty TNHH ELSA</li>
+												</ul>
+												<h4>Lời nhắn khi chuyển</h4>
+												<ul>
+													<li>Email của bạn</li>
+													<li>Số điện thoại của bạn</li>
+													<li><b>IELTS</b> (Mã giảm giá)</li>
+												</ul>
+												<p>Nếu nội dung chuyển khoản không được gõ ký tự đặc biệt "@";". "Hãy thay thế theo nguyên tắc: "@ => AT" "Dấu chấm => khoảng cách"</p>
+												<p>Ví dụ: nguyenvanaATgmail.com, 09123 1234, <b>IELTS</b></p>
+											</div>
+											<div class="content tab-content tab-2">
+												<h4>Chuyển khoản đến</h4>
+												<ul>
+													<li>Số tài khoản: <b>0881000466690</b> <a>Sao Chép</a></li>
+													<li>Ngân hàng: VIETCOMBANK</li>
+													<li>Chi nhánh: Chi nhánh Saigon Pearl</li>
+													<li>Người nhận: Công ty TNHH ELSA</li>
+												</ul>
+												<h4>Lời nhắn khi chuyển</h4>
+												<ul>
+													<li>Email của bạn</li>
+													<li>Số điện thoại của bạn</li>
+													<li><b>IELTS</b> (Mã giảm giá)</li>
+												</ul>
+												<p>Nếu nội dung chuyển khoản không được gõ ký tự đặc biệt "@";". "Hãy thay thế theo nguyên tắc: "@ => AT" "Dấu chấm => khoảng cách"</p>
+												<p>Ví dụ: nguyenvanaATgmail.com, 09123 1234, <b>IELTS</b></p>
+											</div>
+										</div>
+									</div>
+								</li>
+								<li data-type="cod">
+									<div class="payment-type">
+										<h4>Thanh toán khi nhận hàng</h4>
+										<p class="payment-icon"><img src="{% static "assets/pay/images/cod-icon.png" %}" /></p>
+									</div>
+									<div class="payment-info">
+										<h3>Địa chỉ nhận hàng</h3>
+										<form id="codForm">
+											<div class="wrap-form">
+												<div class="field-wrap">
+													<label for="">Tỉnh/Thành phố</label>
+													<input type="" name="">
+												</div>
+												<div class="field-wrap">
+													<label for="">Quận/Huyện</label>
+													<select>
+														<option>Quận 1</option>
+														<option>Quận 2</option>
+														<option>Quận 3</option>
+														<option>Quận 4</option>
+														<option>Quận 5</option>
+													</select>
+												</div>
+												<div class="field-wrap">
+													<label for="">Phường/Xã</label>
+													<input type="" name="">
+												</div>
+												<div class="field-wrap">
+													<label for="">Địa chỉ chi tiết</label>
+													<input type="" name="">
+												</div>
+												<div class="field-wrap full-width">
+													<label for="">Ghi chú khi nhận hàng (Không bắt buộc)</label>
+													<textarea></textarea>
+												</div>
+											</div>
+										</form>
+									</div>
+								</li>
+							</ul>
+							<div class="btn-next">
+								<a href="">Tiếp tục</a>
+							</div>
+						</div>
+					</section><!--End section-->
+				</div>
+			</div><!--End colums-->
+		</div><!--End Container-->
+	</main>
+</body>
+<!-- End-body -->
+</html>

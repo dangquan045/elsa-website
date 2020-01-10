@@ -1,6 +1,10 @@
 import datetime
-import os
+import time
+import random
+import uuid
 import json
+from contextlib import contextmanager
+
 import requests
 import logging
 from zohoelsa.models import Token, Leads
@@ -30,10 +34,10 @@ def refresh_token():
     return ACCESS_TOKEN
 
 
-def get_zoho_token():
+def get_zoho_token(refresh=False):
     try:
         t = Token.objects.last()
-        if t.is_expired():
+        if refresh or t.is_expired():
             t.access_token = refresh_token()
             t.save()
         return t.access_token
@@ -143,6 +147,60 @@ def get_info_from_contact_zoho(contact_id):
     return info
 
 
+updating = []
+@contextmanager
+def wait_for_other_zoho_request_v1(fun_name='zoho request'):
+    global updating
+    count = 0
+    while len(updating) > 4:  # allow 5 request at once
+        _ = random.random()
+        count += _
+        if count > 5:
+            logger.info(f'waiting {count} for other {fun_name}')
+        time.sleep(_)
+
+    new_id = str(uuid.uuid4())
+    updating.append(new_id)
+    try:
+        yield
+    finally:
+        updating.remove(new_id)
+
+
+is_updating = False
+
+
+def wait_for_other_zoho_request_v0(url, data, headers, fun_name='zoho request'):
+    global is_updating
+    count = 0
+    while is_updating:
+        _ = random.random()
+        count += _
+        if round(count) % 5 == 1:
+            logger.info(f'waiting {count} for other {fun_name}')
+        time.sleep(_)
+
+    is_updating = True
+    try:
+        return requests.put(url, json=data, headers=headers)
+    finally:
+        is_updating = False
+
+
+def retry_put_zoho_with_new_token(response, url, data):
+    try:
+        if response.json()['code'] == 'INVALID_TOKEN':
+            logger.debug('ZOHO INVALID_TOKEN')
+            headers = {"Authorization": "Zoho-oauthtoken " + get_zoho_token(refresh=True)}
+            # return wait_for_other_zoho_request_v0(url, data, headers, fun_name='retry_put_zoho_with_new_token')
+            # ----- using context manager
+            with wait_for_other_zoho_request_v1(fun_name='retry_put_zoho_with_new_token'):
+                return requests.put(url, json=data, headers=headers)
+    except:
+        pass
+    return response
+
+
 def update_crm_field(crm_id, field, value, _type="LEAD", zoho_access_token=get_zoho_token()):
     if value:
         if _type == "LEAD":
@@ -162,7 +220,8 @@ def update_crm_field(crm_id, field, value, _type="LEAD", zoho_access_token=get_z
         headers = {"Authorization": "Zoho-oauthtoken " + zoho_access_token}
         try:
             response = requests.put(url, json=data, headers=headers)
-            logger.debug(f'update_crm_field {_type} crm_id {crm_id}, {field} {value}: {response.text}')
+            logger.info(f'update_crm_field {_type} crm_id {crm_id}, {field} {value}: {response.text}')
+            response = retry_put_zoho_with_new_token(response, url, data)
             return response.text
         except Exception as e:
             # raise e
@@ -179,6 +238,7 @@ def update_crm_field_deal(crm_id, field, value, zoho_access_token=get_zoho_token
 
 
 def update_shipment_status(crm_id, delivery_status, reason='', zoho_access_token=get_zoho_token()):
+
     if delivery_status:
         url = "https://www.zohoapis.com/crm/v2/Deals/" + crm_id
         data = {
@@ -192,8 +252,11 @@ def update_shipment_status(crm_id, delivery_status, reason='', zoho_access_token
         }
         headers = {"Authorization": "Zoho-oauthtoken " + zoho_access_token}
         try:
-            response = requests.put(url, json=data, headers=headers)
-            return response.text
+            logger.info(f'update_shipment_status {crm_id}')
+            with wait_for_other_zoho_request_v1(fun_name='update_shipment_status'):
+                response = requests.put(url, json=data, headers=headers)
+                response = retry_put_zoho_with_new_token(response, url, data)
+                return response.text
         except:
             logger.exception(f'update_shipment_status crm_id {crm_id}, delivery_status {delivery_status}')
             return None
@@ -264,7 +327,8 @@ def update_lead_address(record_id, street, date, city='', district='', ward=''):
             }],
             "wf_trigger": "true"
         }
-        requests.put(url, json=data, headers=headers)
+        response = requests.put(url, json=data, headers=headers)
+        response = retry_put_zoho_with_new_token(response, url, data)
     except:
         logger.exception(f"Failed saving lead (id {record_id})")
 
@@ -279,6 +343,7 @@ def update_lead_street(record_id, street):
         "wf_trigger": "true"
     }
     response = requests.put(url, json=data, headers=headers)
+    response = retry_put_zoho_with_new_token(response, url, data)
     logger.info("Zoho update_lead_street response.text: %s" % response.text)
     return response.text
 
@@ -304,6 +369,7 @@ def update_deal_on_zoho(record_id, voucher_list):
     }
     try:
         response = requests.put(url, json=data, headers=headers)
+        response = retry_put_zoho_with_new_token(response, url, data)
     except Exception as e:
         logger.exception(f'update_deal_on_zoho deal_id {record_id} voucher_list {voucher_list}')
     return True
@@ -331,6 +397,7 @@ def update_payment_deal_on_zoho(record_id, voucher_list, method):
     }
     try:
         response = requests.put(url, json=data, headers=headers)
+        response = retry_put_zoho_with_new_token(response, url, data)
     except Exception as e:
         logger.exception(f'update_payment_deal_on_zoho deal_id {record_id} voucher_list {voucher_list}')
         return False

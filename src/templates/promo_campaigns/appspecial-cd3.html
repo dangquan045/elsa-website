@@ -21,7 +21,7 @@
 	<link rel="stylesheet" href="{% static "assets/v2/styles/custom-appspecial.css" %}?t=1539767779">
 	<link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
 	<link rel="stylesheet" href="{% static "assets/v2/styles/countdown.css" %}">
-	
+
 	<!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
 	<!--[if lt IE 9]> <script src="https://oss.mfloat-left text-body font-weight-semibold nameaxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script> <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script> <![endif]-->
 	<link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&amp;subset=latin-ext,vietnamese" rel="stylesheet">
@@ -81,107 +81,68 @@
 		</div>
 	</header>
 
-	<section class="s-header">
-		<div class="container">
-			<div class="row">
-				<div class="col-md-12 intro">
-					<h1 class="text-intro">
-							Nói Tiếng Anh chuẩn bản xứ với gói họ <span>elsa pro</span>
-						</h1>
-					<p>Nhanh tay, đón ngay ưu đãi:</p>
-					<div class="row no-gutters count-down" style="width: 50%; margin: 0 auto; color: #000000;">
-						<div class="hour col-4 col-lg-4">
-							<h1 class="time-digit" id="hour">24</h1><span class="time-divider">:</span>
-							<h4 id="time-caption">Giờ</h4>
-						</div>
-						<div class="minutes col-4 col-lg-4">
-							<h1 class="time-digit" id="minutes">0</h1><span class="time-divider">:</span>
-							<h4 id="time-caption">Phút</h4>
-						</div>
-						<div class="seconds col-4 col-lg-4">
-							<h1 class="time-digit" id="seconds">0</h1>
-							<h4 id="time-caption">Giây</h4>
+		<section class="s-header-cd4">
+			<div class="container">
+				<div class="row">
+					<div class="col-md-12 intro">
+						<h1 class="text-intro">
+								Nói Tiếng Anh chuẩn bản xứ với gói học <span>elsa pro</span>
+							</h1>
+						<p>Nhanh tay, đón ngay ưu đãi:</p>
+						<div class="row no-gutters count-down" style="width: 50%; margin: 0 auto; color: #000000;">
+							<div class="hour col-4 col-lg-4">
+								<h1 class="time-digit6r" id="hour">24</h1><span class="time-divider">:</span>
+								<h4 id="time-caption">Giờ</h4>
+							</div>
+							<div class="minutes col-4 col-lg-4">
+								<h1 class="time-digit6r" id="minutes">0</h1><span class="time-divider">:</span>
+								<h4 id="time-caption">Phút</h4>
+							</div>
+							<div class="seconds col-4 col-lg-4">
+								<h1 class="time-digit6r" id="seconds">0</h1>
+								<h4 id="time-caption">Giây</h4>
+							</div>
 						</div>
 					</div>
 				</div>
-			</div>
-			<div class="row s-package isMobile">
-				<div class="col-md-12 text-center">
-					<ul class="package cd4 row">
-						<li class="col">
-							<div class="border-white">
-								<p>GÓI HỌC PRO 1 NĂM </p>
-								<span class="price">895,000 <b>đ</b></span>
-								<span class="price-discount">
-									<span class="text">989,000 <b>đ</b></span>
-									<span class="percent">-10%</span>
+				<div class="row s-package">
+					<div class="col-md-8 offset-md-2 text-center">
+						<ul class="package row">
+							<li class="col">
+								<div class="border-white">
+									<p>GÓI HỌC PRO 1 NĂM </p>
+									<span class="price">895,000 <b>đ</b></span>
+									<span class="price-discount">
+										<span class="text">989,000 <b>đ</b></span>
+										<span class="percent">-10%</span>
+									</span>
+									<span class="description">Cho tài khoản 1 năm</span>
+									<a href="javascript:;" class="select-plan btn btn-default btn-cta" onclick="payment.step1(0)">SỞ HỮU NGAY</a>
+								</div>
+							</li>
+							<li class="relative col">
+								<span class="package-most">
+									<img src="{% static 'assets/img/new-appspecial/package-most.svg' %}" alt="package-most">
 								</span>
-								<span class="description">Cho tài khoản 1 năm</span>
-								<a href="javascript:;" onclick="payment.step1(1)" class="select-plan btn btn-default btn-cta" data-toggle="modal" data-type="one_year_credit">SỞ HỮU NGAY</a>
-							</div>
-						</li>
-						<li class="relative col">
-							<span class="package-most">
-								<img src="{% static 'assets/img/new-appspecial/package-most.svg' %}" alt="package-most">
-							</span>
-							<div class="border-blue">
-								<p>GÓI HỌC PRO KHÔNG GIỚI HẠN </p>
-								<span class="price">1,995,000 <b>đ</b></span>
-								<span class="price-discount">
-									<span class="text">9,129,000 <b>đ</b></span>
-									<span class="percent">-79%</span>
-								</span>
-								<span class="description">Cho 1 tài khoản trọn đời</span>
-								<a href="javascript:;" onclick="payment.step1(0)" class="select-plan btn btn-default btn-cta" data-toggle="modal" data-type="lifetime_membership">SỞ HỮU NGAY</a>
+								<div class="border-blue">
+									<p>GÓI HỌC PRO KHÔNG GIỚI HẠN </p>
+									<span class="price">1,995,000 <b>đ</b></span>
+									<span class="price-discount">
+										<span class="text">9,129,000 <b>đ</b></span>
+										<span class="percent">-79%</span>
+									</span>
+									<span class="description">Cho 1 tài khoản trọn đời</span>
+									<a href="javascript:;" class="select-plan btn btn-default btn-cta" onclick="payment.step1(0)">SỞ HỮU NGAY</a>
 
-							</div>
+								</div>
 
-						</li>
-					</ul>
-				</div>
-			</div>
-
-		</div>
-	</section>
-
-	<section class="s-package isDesktop">
-		<div class="container">
-			<div class="row">
-				<div class="col-md-8 offset-md-2 text-center">
-					<ul class="package row">
-						<li class="col">
-							<div class="border-white">
-								<p>GÓI HỌC PRO 1 NĂM </p>
-								<span class="price">895,000 <b>đ</b></span>
-								<span class="price-discount">
-									<span class="text">989,000 <b>đ</b></span>
-									<span class="percent">-10%</span>
-								</span>
-								<span class="description">Cho tài khoản 1 năm</span>
-								<a href="javascript:;" class="select-plan btn btn-default btn-cta" onclick="payment.step1(0)">SỞ HỮU NGAY</a>
-							</div>
-						</li>
-						<li class="relative col">
-							<span class="package-most">
-								<img src="{% static 'assets/img/new-appspecial/package-most.svg' %}" alt="package-most">
-							</span>
-							<div class="border-blue">
-								<p>GÓI HỌC PRO KHÔNG GIỚI HẠN </p>
-								<span class="price">1,995,000 <b>đ</b></span>
-								<span class="price-discount">
-									<span class="text">9,129,000 <b>đ</b></span>
-									<span class="percent">-79%</span>
-								</span>
-								<span class="description">Cho 1 tài khoản trọn đời</span>
-								<a href="javascript:;" class="select-plan btn btn-default btn-cta" onclick="payment.step1(0)">SỞ HỮU NGAY</a>
-
-							</div>
-
-						</li>
-					</ul>
+							</li>
+						</ul>
+					</div>
 				</div>
 			</div>
 		</section>
+
 
 		<section class="s-table">
 			<div class="container">
@@ -197,9 +158,9 @@
 							</thead>
 							<tbody>
 								<tr class="bg-f6f6">
-									<td class="pl-20">Truy cập hơn 6,000+ bài học</td>
+									<td class="pl-20">Truy cập hơn 5,000+ từ vựng</td>
 									<td class="text-center text-pink text-bold"><span>25</span></td>
-									<td class="text-center text-green text-bold">6000+</td>
+									<td class="text-center text-green text-bold">5000+</td>
 
 								</tr>
 								<tr>
@@ -222,15 +183,6 @@
 								</tr>
 								<tr>
 									<td class="pl-20">Lưu và ôn lại từ vựng đã học bất cứ lúc nào</td>
-									<td class="text-center">
-										<img src="{% static 'assets/img/new-appspecial/error.svg' %}" width="20" alt="error">
-									</td>
-									<td class="text-center">
-										<img src="{% static 'assets/img/new-appspecial/tick.svg' %}" width="20" alt="tick">
-									</td>
-								</tr>
-								<tr class="bg-f6f6">
-									<td class="pl-20">Truy cập hơn 6,000+ bài học</td>
 									<td class="text-center">
 										<img src="{% static 'assets/img/new-appspecial/error.svg' %}" width="20" alt="error">
 									</td>
@@ -270,7 +222,7 @@
 						<img width="100"  src="{% static 'assets/img/new-appspecial/earth.png' %}" alt="earth"/>
 						<div class="row">
 							<div class="text mt-20 col-8 offset-2">
-								Trải nghiệm ngay! Cùng 5 triệu người dùng từ hơn 101 quốc gia nói tiếng Anh chuẩn xác hơn mỗi ngày nhờ ELSA
+								Trải nghiệm ngay! Cùng 6 triệu người dùng từ hơn 101 quốc gia nói tiếng Anh chuẩn xác hơn mỗi ngày nhờ ELSA
 							</div>
 						</div>
 					</div>
@@ -278,7 +230,7 @@
 				<div class="row">
 					<div class="col-md-12 text-center">
 						<span class="desc">
-							Trải nghiệm ngay! Cùng 5 triệu người dùng từ hơn 101 quốc gia nói tiếng Anh chuẩn xác hơn mỗi ngày nhờ ELSA!
+							Trải nghiệm ngay! Cùng 6 triệu người dùng từ hơn 101 quốc gia nói tiếng Anh chuẩn xác hơn mỗi ngày nhờ ELSA!
 						</span>
 					</div>
 

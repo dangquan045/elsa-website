@@ -158,6 +158,7 @@ class DiscountAPI(BaseView):
         data = {
             'voucher': request.POST.get('voucher'),
             'discount_code': request.POST.get('discount_code'),
+            'lead_source': request.POST.get('lead_source'),
             'membership': request.POST.get('membership'),
             'price': request.POST.get('price'),
             'name': request.POST.get('name'),
@@ -186,7 +187,7 @@ class DiscountAPI(BaseView):
             })
         try:
             can_apply = code.can_apply(data['method'])
-            is_valid = code.is_valid(data['discount_code'], data['currency'])
+            is_valid = code.is_valid(data['discount_code'], data['currency'], data['lead_source'])
             new_price = str(round(code.apply_discount(float(data['price']), data['membership'])[data['membership']]))
             if is_valid:
                 order_description, amount_order = self.get_amount(data['membership'])
@@ -255,15 +256,6 @@ class NewPaymentDiscount(NewPayment):
 
 
 @log_cookie_all_view_function
-class PaymentInstapage(BaseLeadView):
-    post_template = 'vn/pay_now_instapage_payment_POST.html'
-    paypal_ID = '2PJCQ3AV6RLFA'
-
-    def extra_params(self, request):
-        return {'tracking_instapage': request.GET.get('id', 15002536)}
-
-
-@log_cookie_all_view_function
 class PaymentCOD(BaseView):
     http_method_names = ['get']
     get_api = 'save_cod_info'
@@ -276,17 +268,6 @@ class PaymentCOD(BaseView):
         except:
             logger.exception('/payment GET save_cod_info ')
             return HttpResponseRedirect('/')
-
-
-@log_cookie_all_view_function
-class Payment(BaseLeadView):
-    post_template = 'vn/thank_pay_now_payment_POST.html'
-    paypal_ID = '2PJCQ3AV6RLFA'
-    add_payoo_param = False
-    prefix_default = ''
-
-    def get_discount_code(self, request, prefix_default=''):
-        return request.POST.get('lead_source', prefix_default)
 
 
 class MomoUrl(BaseLeadView):
@@ -368,34 +349,6 @@ class PayooForm(BaseView):
                                                                   order_description, membership, name, phone,
                                                                   email, record_id, discount_code, data_type='LEAD')
                                        ), content_type='application/json')
-
-
-@log_cookie_all_view_function
-class NewPaymentEvent(BaseLeadView):
-    """
-    Special prices
-    """
-    post_template = 'vn/pay_now_event_payment_POST.html'
-    paypal_ID = '2PJCQ3AV6RLFA'
-    add_payoo_param = True
-
-    @staticmethod
-    def get_amount(membership, *args, **kwargs):
-        amount_order = '1795000'
-        order_description = 'Khóa học nói tiếng Anh ELSA Speak Không giới hạn'
-        if membership == 'one_year_credit':
-            order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 năm'
-            amount_order = '659000'
-        if membership == 'six_months_credit':
-            order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
-            amount_order = '489000'
-        if membership == 'three_months_credit':
-            order_description = 'Khóa học nói tiếng Anh ELSA Speak 3 tháng'
-            amount_order = '289000'
-        if membership == 'one_month_credit':
-            order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 tháng'
-            amount_order = '99000'
-        return order_description, amount_order
 
 
 @log_cookie_all_view_function
@@ -504,6 +457,8 @@ class PaymentLead(BaseLead):
                 if not email:
                     return HttpResponseRedirect(redirect_url)
                 membership = json_data['Package']
+                if not membership:
+                    membership = 'lifetime_membership'
                 name = json_data['Full_Name']
                 phone = json_data['Phone']
                 memberships = json_data['Package']
@@ -514,12 +469,6 @@ class PaymentLead(BaseLead):
                 return HttpResponseRedirect(redirect_url)
 
             order_description, amount_order = self.get_amount(membership)
-            # order_for_payoo = self.generate_payoo_order(amount_order, order_description, membership, name, phone, email,
-            #                                             lead_id, discount_code)
-            #
-            # payoo_key = settings.PAYOO_KEY.encode()
-            #
-            # payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
             return render(request, self.get_template,
                           {
                               'paypal_ID': self.paypal_ID,
@@ -532,8 +481,6 @@ class PaymentLead(BaseLead):
                               'memberships': memberships,
                               'lead_source': lead_source,
                               'discount_code': discount_code,
-                              # 'payoo_checksum': payoo_checksum,
-                              # 'order_for_payoo': order_for_payoo,
                               **self.generate_payoo_params(amount_order, order_description, membership, name, phone,
                                                            email, lead_id,
                                                            discount_code),
@@ -547,16 +494,15 @@ class PaymentLead(BaseLead):
             return HttpResponseRedirect(redirect_url)
 
 
-class AjaxPayment(BaseView):
+class AjaxPayment(BaseLead):
     def post(self, request):
         email = request.POST.get('email', '')
         membership = request.POST.get('membership', '')
         name = request.POST.get('name', '')
         phone = request.POST.get('phone', '')
-        memberships = request.POST.get('memberships', '')
         lead_source = request.POST.get('lead_source', '')
         facebook_adset = request.POST.get('facebook_adset', '')
-        discount_code = self.get_discount_code(request)
+        discount_code = request.POST.get('discount_code', self.prefix_default)
         gclid_field = request.POST.get('gclid_field', '')
 
         utm_source = request.POST.get('source', '')
@@ -566,9 +512,10 @@ class AjaxPayment(BaseView):
         logger.info("{} purchased {} from {} through facebook_adset {} with discount_code {}. Campaign: {}".format(email,
                     membership, utm_source, facebook_adset, discount_code, utm_campaign))
 
-        CRMID = self.check_phone_submit(phone, lead_source)
-        if CRMID:
-            return HttpResponse(json.dumps({'record_id': CRMID}), content_type='application/json')
+        lead = self.check_phone_submit(phone, lead_source)
+        if lead:
+            self.update_lead_package(lead, membership)
+            return HttpResponse(json.dumps({'record_id': lead.CRMID}), content_type='application/json')
             # save lead to database
         lead = self.create_lead_database(name, phone, email, lead_source, membership,
                                          facebook_adset, utm_source, utm_campaign, utm_content, utm_term,
@@ -598,7 +545,9 @@ class AjaxCheckLead(View):
 
 
 class CheckPayment(BaseView):
-
+    """
+    API to check if a phone is already submitted
+    """
     def get(self, request):
         phone = request.GET.get('phone', '')
         can_payment = True
@@ -606,3 +555,8 @@ class CheckPayment(BaseView):
             can_payment = False
 
         return HttpResponse(json.dumps({'can_payment': can_payment}), content_type='application/json')
+
+
+class QuantityPayment(BaseView):
+    def get(self, request):
+        return render(request, template_name='vn/quantity_payment/option-1.html', context={})

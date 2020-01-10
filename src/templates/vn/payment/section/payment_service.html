@@ -5,6 +5,7 @@
     var RECORD_EMAIL = "{{email}}";
     var RECORD_PHONE = "{{phone}}";
     var DISCOUNT_CODE = "{{discount_code}}";
+    var LEAD_SOURCE = "{{lead_source|default:''}}";
     var MEMBERSHIP = "{{membership}}";
     var PRICE = "{{price|default:''}}";
     var is_mobile = "{{is_mobile}}";
@@ -53,6 +54,7 @@
                     'voucher': voucher,
                     'currency': 'vnd',
                     'discount_code': "{{discount_code}}",
+                    'lead_source': "{{lead_source|default:''}}",
                     'membership': "{{membership}}",
                     'price': payment.pay_price,
                     'email': "{{email}}",
@@ -73,17 +75,24 @@
                         }
                         $('form#frmPayByPayoo input[name=OrdersForPayoo]').val(data.order_for_payoo);
                         $('form#frmPayByPayoo input[name=CheckSum]').val(data.payoo_checksum);
+                        let message = data['is_valid'];
+                        message = message.replace('Applied', 'Áp dụng thành công!')
+                        $('#apply-discount-message').text(message);
+                        $('#apply-discount-message').css("color", "green");
+                        $('#apply-discount-message').show();
                     } else {
                         let message = data['message'];
                         message = message.replace('Non-existed code', 'Mã giảm giá không tồn tại')
                         message = message.replace('The discount code', 'Mã giảm giá')
                         message = message.replace(' not work for', ' không áp dụng cho')
+                        message = message.replace(' the lead_source', ' chương trình')
                         message = message.replace(' the prefix', ' chương trình')
                         message = message.replace(' the currency', ' đồng tiền')
                         message = message.replace(' the method', ' phương thức')
                         message = message.replace(' now', ' hiện tại')
                         message = message.replace(' cod', ' thanh toán khi nhận hàng')
                         $('#apply-discount-message').text(message);
+                        $('#apply-discount-message').css("color", "red");
                         $('#apply-discount-message').show();
                     }
                 }
