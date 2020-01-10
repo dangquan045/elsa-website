@@ -11,8 +11,6 @@
 <meta http-equiv="X-UA-Compatible" content="IE=9; IE=8; IE=7; IE=EDGE" />
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
-<link href="{% static "assets/css/payment-template.css" %}?v=0.0.10" rel="stylesheet">
 <link rel="stylesheet" type="text/css" href="{% static "assets/pay/css/style.css" %}">
 <link rel="stylesheet" type="text/css" href="{% static "assets/pay/css/selectric.css" %}">
 <script type="text/javascript" src="{% static "assets/pay/js/libs/jquery-3.2.0.min.js" %}"></script>
@@ -21,14 +19,7 @@
 <script type="text/javascript" src="{% static "assets/pay/js/common.js" %}"></script>
 <!--[if lt IE 9]>
 <![endif]-->
-<style>
-.method {
-    margin: 10px 25px 10px 25px;
-}
-.customer-info {
-  margin-left: 0;
-}
-</style>
+
 </head>
 
 <body class="">
@@ -187,38 +178,137 @@
 					<section class="section-2 hidden">
 						<h2 class="section-title">Chọn hình thức thanh toán</h2>
 						<div class="payment-gr">
-							<div class="payment-method">
-								{% include "vn/payment/section/desktop/payoo.html" %}
-								{% include "vn/payment/section/desktop/momo.html" %}
-								{% if allow_paypal %} 
-									{% include "vn/payment/section/desktop/paypal.html" %}
-								{% endif %}
-								{% include "vn/payment/section/desktop/bank_transfer.html" %}
-								{% if not not_allow_cod %} 
-									{% include "vn/payment/section/desktop/cod.html" %}
-								{% endif %}
-							</div>
+							<ul>
+								<li data-type="visa" class="active">
+									<div class="payment-type">
+										<h4>Thẻ ATM, Visa, Mastercard<br/>tại cửa hàng tiện lợi</h4>
+										<p>Nhận mã ngay khi thanh toán thành công. <br/>Giảm thêm <b>30,000 vnd</b>  trên đơn hàng</p>
+										<p class="payment-icon"><img src="{% static "assets/v2/images/payoo-logo.png" %}" /></p>
+									</div>
+									<!--<div class="payment-info"></div>-->
+								</li>
+								<li data-type="momo">
+									<div class="payment-type">
+										<h4>Thanh toán qua Momo</h4>
+										<p>Nhận mã ngay khi thanh toán thành công. <br/>Giảm thêm <b>30,000 vnd</b>  trên đơn hàng</p>
+										<p class="payment-icon"><img src="{% static "assets/pay/images/momo.png" %}" /></p>
+									</div>
+									<!--<div class="payment-info"></div>-->
+								</li>
+								<li data-type="paypal">
+									<div class="payment-type">
+										<h4>Thanh toán qua Paypal</h4>
+										<p class="payment-icon"><img src="{% static "assets/pay/images/paypal.png" %}" /></p>
+									</div>
+									<!--<div class="payment-info"></div>-->
+								</li>
+								<li data-type="credit">
+									<div class="payment-type">
+										<h4>Chuyển khoản ngân hàng</h4>
+										<p class="payment-icon"><img src="{% static "assets/pay/images/bank-icon.png" %}" /></p>
+									</div>
+									<div class="payment-info">
+										<div class="bank-list">
+											<div class="tab">
+												<a href="" class="active" data-tab="1">Vietcombank</a>	
+												<a href="" data-tab="2">ACB bank</a>
+											</div>
+											<div class="content tab-content tab-1 active">
+												<h4>Chuyển khoản đến</h4>
+												<ul>
+													<li>Số tài khoản: <input class="bank-id" type="text" value="0881000466690"/> <a class="clipboart" href="">Sao Chép</a></li>
+													<li>Ngân hàng: VIETCOMBANK</li>
+													<li>Chi nhánh: Chi nhánh Saigon Pearl</li>
+													<li>Người nhận: Công ty TNHH ELSA</li>
+												</ul>
+												<h4>Lời nhắn khi chuyển</h4>
+												<ul>
+													<li>Email của bạn</li>
+													<li>Số điện thoại của bạn</li>
+													<li><b>IELTS</b> (Mã giảm giá)</li>
+												</ul>
+												<p>Nếu nội dung chuyển khoản không được gõ ký tự đặc biệt "@";". "Hãy thay thế theo nguyên tắc: "@ => AT" "Dấu chấm => khoảng cách"</p>
+												<p>Ví dụ: nguyenvanaATgmail.com, 09123 1234, <b>IELTS</b></p>
+											</div>
+											<div class="content tab-content tab-2">
+												<h4>Chuyển khoản đến</h4>
+												<ul>
+													<li>Số tài khoản: <b>0881000466690</b> <a>Sao Chép</a></li>
+													<li>Ngân hàng: VIETCOMBANK</li>
+													<li>Chi nhánh: Chi nhánh Saigon Pearl</li>
+													<li>Người nhận: Công ty TNHH ELSA</li>
+												</ul>
+												<h4>Lời nhắn khi chuyển</h4>
+												<ul>
+													<li>Email của bạn</li>
+													<li>Số điện thoại của bạn</li>
+													<li><b>IELTS</b> (Mã giảm giá)</li>
+												</ul>
+												<p>Nếu nội dung chuyển khoản không được gõ ký tự đặc biệt "@";". "Hãy thay thế theo nguyên tắc: "@ => AT" "Dấu chấm => khoảng cách"</p>
+												<p>Ví dụ: nguyenvanaATgmail.com, 09123 1234, <b>IELTS</b></p>
+											</div>
+										</div>
+									</div>
+								</li>
+								<li data-type="cod">
+									<div class="payment-type">
+										<h4>Thanh toán khi nhận hàng</h4>
+										<p class="payment-icon"><img src="{% static "assets/pay/images/cod-icon.png" %}" /></p>
+									</div>
+									<div class="payment-info">
+										<h3>Địa chỉ nhận hàng</h3>
+										<form action='/payment' id="leadsForm" method='GET' accept-charset='UTF-8'>
+											<input type="hidden" id="cod_record_id" name="record_id" value="">
+											<input type="hidden" id="cod_payment_method" name="payment_method" value="CODPayment">
+											<input type="hidden" id="cod_fname" name="name" value="" placeholder="">
+											<input type="hidden" id="cod_number" name="phone" value="" placeholder="">
+											<input type="hidden" id="cod_email" name="Email" value="" placeholder="">
+											<div class="wrap-form">
+												<div class="field-wrap">
+													<label for="">Tỉnh/Thành phố</label>
+													<!-- <input type="" name=""> -->
+													<input type="text" id="cod_city" name="city" placeholder="Tỉnh/ Thành phố" required/>
+												</div>
+												<div class="field-wrap">
+													<label for="">Quận/Huyện</label>
+													<!-- <select>
+														<option>Quận 1</option>
+														<option>Quận 2</option>
+														<option>Quận 3</option>
+														<option>Quận 4</option>
+														<option>Quận 5</option>
+													</select> -->
+													<input type="text" id="cod_district" name="district" placeholder="Quận/ Huyện" required/>
+												</div>
+												<div class="field-wrap">
+													<label for="">Phường/Xã</label>
+													<!-- <input type="" name=""> -->
+													<input type="text" id="cod_ward" name="ward" placeholder="Phường/ Xã" required />
+												</div>
+												<div class="field-wrap">
+													<label for="">Địa chỉ chi tiết</label>
+													<!-- <input type="" name=""> -->
+													<input type="text" id="cod_street" name="Street" placeholder="Ví dụ: 142 đường XYZ" required />
+												</div>
+												<div class="field-wrap full-width">
+													<label for="">Ghi chú khi nhận hàng (Không bắt buộc)</label>
+													<!-- <textarea></textarea> -->
+													<input type="text" id="cod_note" name="note" placeholder="Ví dụ: 142 đường XYZ">
+												</div>
+											</div>
+										</form>
+									</div>
+								</li>
+							</ul>
 							<div class="btn-next">
 								<a href="">Tiếp tục</a>
 							</div>
 						</div>
-						
 					</section><!--End section-->
 				</div>
 			</div><!--End colums-->
 		</div><!--End Container-->
 	</main>
-	<!-- xxxxx -->
-	{% if allow_paypal %} 
-	<!-- yyyyy -->
-		{% include "vn/payment/section/paypal_portal_form.html" %}
-	{% endif %}
-
-	{% include "vn/payment/section/payoo_portal_form.html" %}
-
-	<!-- {% include "vn/payment/section/countdown.html" %} -->
-
-	{% include "vn/payment/section/payment_service.html" %}
 </body>
 <!-- End-body -->
 <script>
@@ -248,29 +338,6 @@
 		}
 	  });
 	}
-	$(document).ready(function () {
-		$('#acb-info').hide();
-		$('#district').hide();
-		$('#ward').hide();
-		$('input:radio[name=method]').change(function () {
-			$('.method').removeClass('active');
-			$(this).parent().addClass('active');
-		});
-		$('#city').keyup(function () {
-			if (this.value.length > 0) {
-				$('#district').show();
-			} else {
-				$('#district').hide();
-			}
-		});
-		$('#district').keyup(function () {
-			if (this.value.length > 0) {
-				$('#ward').show();
-			} else {
-				$('#ward').hide();
-			}
-		});
-	});
 </script>
 	
 </html>

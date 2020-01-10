@@ -66,7 +66,7 @@
         width: 30%;
         text-align: right;
         position: relative;
-        right: -2px;
+        right: -8px;
     }
 </style>
 <script>
@@ -94,7 +94,7 @@
         if (total_money > 0) {
             total_money = Math.max(0, total_money + money - old_money)
         } else {
-            total_money = money + discount_money;
+            total_money = Math.max(0, money + discount_money);
         }
         $('.total').text(total_money.toLocaleString('it-IT', {style: 'currency', currency: 'VND'}))
 	})

@@ -48,7 +48,7 @@ Số tài khoản: 0881000466690
 
 Ngân hàng: VIETCOMBANK
 
-Chi nhánh: Chi nhánh Saigon Pearl
+Chi nhánh: Chi nhánh Hồ Chí Minh
 
 Người nhận: Công ty TNHH ELSA
 
