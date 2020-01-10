@@ -50,7 +50,7 @@
         
     }
     .cart-item-left {
-        width: 42%;
+        width: 38%;
     }
     
     .cart-item-middle {
@@ -59,7 +59,7 @@
         text-align: right;
     }
     .cart-item-right {
-        width: 25%;
+        width: 28%;
         text-align: right;
     }
     .cart-item-end {
@@ -85,19 +85,17 @@
             var quantity_part = tmp.parent().parent().parent();
         }
         
-        var price = parseInt(quantity_part.prev().text().replace(/./g, '').replace(' ₫', ''));
+        var price = parseInt(quantity_part.prev().text().replace(/\./g, '').replace(' ₫', ''));
         var money = parseInt(count.val()) * price;
-        var old_money = parseInt(quantity_part.next().text().replace(/./g, '').replace(' ₫', ''));
+        var old_money = parseInt(quantity_part.next().text().replace(/\./g, '').replace(' ₫', ''));
         quantity_part.next().text(money.toLocaleString('it-IT', {style: 'currency', currency: 'VND'}));
         
-        var discount_money = parseInt($('#discount-30').text().replace(/./g, '').replace(' ₫', ''));
-        total_money = total_money + money - old_money;
+        var discount_money = parseInt($('#discount-30').text().replace(/\./g, '').replace(' ₫', ''));
         if (total_money > 0) {
-            total_money = total_money + money - old_money + discount_money;
+            total_money = Math.max(0, total_money + money - old_money)
         } else {
-            total_money = money - discount_money;
+            total_money = money + discount_money;
         }
-        
-        $('#total-money').text(total_money.toLocaleString('it-IT', {style: 'currency', currency: 'VND'}))
+        $('.total').text(total_money.toLocaleString('it-IT', {style: 'currency', currency: 'VND'}))
 	})
 </script>

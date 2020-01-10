@@ -10,6 +10,7 @@ let initSelectric = function(){
 
 //Collapse content tab
 let changeTabSection = function(){
+	console.log('xxxxx')
 	let registerSection = $('.section-1'),
 		paymentSection = $('.section-2'),
 		tabBarSection1 = $('.tab-bar li[data-section="1"]'),
@@ -88,18 +89,40 @@ let clipBoartCopyBtn = function(){
 }
 
 let saveLead = function(name, phone, email) {
-
+	if (validate(name, phone, email)) {
+		//next step
+		// $.ajax({
+		// 	type: "GET",
+		// 	url: '/check-payment',
+		// 	data: {phone: phone},
+		// 	dataType: 'json',
+		// 	success: function (results) {
+		// 		if (results.can_payment) {
+		// 			$('#payment-form').submit();
+		// 		} else {
+		// 			var html_error = '<div class="alert alert-success">' +
+		// 				'Đăng ký thành công!' +
+		// 				'</div>';
+		// 			$('#msg-err').html(html_error);
+		// 			setTimeout(function () {
+		// 				$this.button('reset');
+		// 			}, 5 * 60 * 1000);
+		// 		}
+		// 	}
+		// });
+		changeTabSection();
+	}
 }
+
 //Update customer info
 let handleCustomerInfo = function(){
 	let fNameCustomerForm = $('input[name="fNameCsf"]'),
-		lNameCustomerForm = $('input[name="phoneCsf"]'),
+		lNameCustomerForm = $('input[name="lNameCsf"]'),
 		emailCustomerForm = $('input[name="emailCsf"]'),
 		fNameCustomerInfo = $('input[name="fNameCsi"]'),
 		lNameCustomerInfo = $('input[name="lNameCsi"]'),
 		emailCustomerInfo = $('input[name="emailCsi"]'),
 		btnNextStep = $('.btn-next-step');
-
 	//Process to next step - payment and update customer info cart
 	btnNextStep.on('click', function(e){
 		e.preventDefault();
@@ -108,8 +131,7 @@ let handleCustomerInfo = function(){
 		lNameCustomerInfo.val(lNameCustomerForm.val());
 		emailCustomerInfo.val(emailCustomerForm.val());
 		saveLead(fNameCustomerInfo.val(), lNameCustomerInfo.val(), emailCustomerInfo.val());
-		//next step
-		changeTabSection();
+		
 	});
 
 	//Edit customer info cart Event
@@ -137,7 +159,7 @@ let handleCustomerInfo = function(){
 };
 
 $(document).ready(function(){
-	initSelectric();
+	// initSelectric();
 	displayCustomerForm();
 	handleCustomerInfo();
 	collapsePaymentType();

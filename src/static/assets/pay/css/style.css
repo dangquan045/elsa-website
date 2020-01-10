@@ -770,6 +770,7 @@ section {
   top: 16px;
   right: 16px;
   line-height: 1em;
+  z-index: 1;
 }
 .card-layout.layout-2 .item .card-decor {
   position: absolute;
@@ -1141,14 +1142,19 @@ section {
     bottom: 0;
     right: 0;
     z-index: 10;
-    display: none;
+    /* display: none; */
   }
-  .cart-info h3,
-  .cart-info table {
+  /* .cart-info h3,
+  .cart-info .price-info {
     display: none;
-  }
+  } */
   .cart-info.showup {
     display: block;
+  }
+  .cart-info .content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.2s ease-out;
   }
 }
 @media (min-width: 768px) {
