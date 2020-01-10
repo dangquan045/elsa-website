@@ -25,7 +25,7 @@ from django.contrib.gis.geoip2 import GeoIP2
 from django.core.mail import EmailMultiAlternatives
 from django.template.loader import get_template
 from django.views import View
-from .utils import gsheet, zoho, payment_portal
+from .utils import gsheet, zoho, payment_portal, discount, interval
 from zohoelsa.models import Leads
 from discount.models import DiscountCode
 reader = GeoIP2(settings.GEOIP_PATH)
@@ -164,10 +164,7 @@ class BaseView(View):
             pass
 
 
-
-
 class BasePaymentView(BaseView):
-
     gsheet_client = None
     email_template_folder = 'emails'
     to_email = 'vien@elsanow.io'
@@ -232,11 +229,12 @@ class BasePaymentView(BaseView):
             else:
                 plaintext = get_template(f'{self.email_template_folder}/voucher-en.txt')
                 htmly = get_template(f'{self.email_template_folder}/voucher-en.html')
-            d = {'name': name, 'voucher_list': voucher_list, 'discount_code': discount_code, 'customer_email': to_email, **kwargs}
+            d = {'name': name, 'voucher_list': voucher_list, 'discount_code': discount_code, 'customer_email': to_email,
+                 **kwargs, **self.conditions(), **self.raffle(to_email)}
             print(d)
             subject, from_email = 'Welcome to ELSA Pro', settings.EMAIL_HOST_USER
             # to_list = ['vien@elsanow.io', to_email]
-            to_list = [to_email]
+            to_list = [to_email, self.to_email]
             text_content = plaintext.render(d)
             html_content = htmly.render(d)
             msg = EmailMultiAlternatives(subject, text_content, from_email, to_list)
@@ -364,24 +362,17 @@ class BasePaymentView(BaseView):
         else:
             gsheet.post_to_gsheet_payoo(*args, **kwargs)
 
-    def bonus(self, price_reducing_code, membership=''):
-        bonus_vouchers = {
-            '1': {
-                'ma_qua_tang': 'ELSAPHIM',
-                'link_ap_dung': 'https://go.sendo.vn/ELSAPHIM',
-            },
-            '2': {
-                'ma_qua_tang': 'PHIMSENDO',
-                'link_ap_dung': 'https://go.sendo.vn/PHIMSENDO',
-            },
-        }
-        extra_kwargs = {}
-        if price_reducing_code == 'SENDO1':
-            if membership in ['six_months_credit', 'three_months_credit']:
-                extra_kwargs = bonus_vouchers['1']
-            elif membership in ['one_month_credit']:
-                extra_kwargs = bonus_vouchers['2']
-        return extra_kwargs
+    @staticmethod
+    def bonus(price_reducing_code, membership=''):
+        return discount.bonus(price_reducing_code, membership)
+
+    @staticmethod
+    def conditions():
+        return interval.conditions.generate_condition()
+
+    @staticmethod
+    def raffle(email):
+        return interval.conditions.raffle(email)
 
 
 class BasePaymentViewVN(BasePaymentView):

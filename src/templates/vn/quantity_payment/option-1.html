@@ -14,10 +14,11 @@
 <link rel="stylesheet" type="text/css" href="{% static "assets/pay/css/style.css" %}">
 <link rel="stylesheet" type="text/css" href="{% static "assets/pay/css/selectric.css" %}">
 <script type="text/javascript" src="{% static "assets/pay/js/libs/jquery-3.2.0.min.js" %}"></script>
-<script type="text/javascript" src="{% static "assets/pay/js/libs/jquery.selectric.js" %}"></script>
-<script type="text/javascript" src="{% static "assets/pay/js/common.js" %}"></script>
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+<!-- <script type="text/javascript" src="{% static "assets/pay/js/libs/jquery.selectric.js" %}"></script> -->
 <!--[if lt IE 9]>
 <![endif]-->
+
 </head>
 
 <body class="">
@@ -26,7 +27,7 @@
 			<p class="logo"><a href=""><img src="{% static "assets/pay/images/logo.png" %}"></a></p>
 		</div>
 	</header>
-	<main>
+	<main class="pd-134">
 		
 		<div class="container clr">
 			<ul class="tab-bar">
@@ -36,7 +37,12 @@
 			<div class="columns col-4 col-right">
 				<div class="wrap-col wrap-col wrap-col-right">
 					<div class="cart-info">
-						<h3 class="section-title">Giỏ hàng của bạn</h3>
+						
+						<div>
+							<h3 class="section-title">Giỏ hàng của bạn</h3>
+							<button class="collapsible" style="right: 10px; position: absolute;top: 23px;"><i class="fa fa-chevron-up" aria-hidden="true"></i></button>
+						</div>
+						
 						<!-- <div class="package-list">
 							<select>
 								<option value="package-1">Gói Elsa Pro/6 tháng 489,000 Đ</option>
@@ -44,16 +50,17 @@
 								<option value="package-3">Gói Elsa Pro/1 tháng 99,000 Đ</option>
 							</select>
 						</div> -->
-						{% include "vn/quantity_payment/cart_items.html" %}
-						<div class="package-list">
-							<div class="lifetime">
-
-							</div>
-							<div class="oneyear">
-
-							</div>
-						</div>
-						<div class="price-info">
+						
+						<table width="100%" collapse="collapse" style="margin-bottom: 15px; border-collapse: initial;">
+							<tbody>
+								<tr>
+									<td style="padding-top: 0px;">Tổng tiền</td>
+									<td style="padding-top: 0px;"><span class="total">0 ₫</span></td style="padding-top: 0px;">
+								</tr>
+							</tbody>
+						</table>
+						<div class="price-info content">
+							{% include "vn/quantity_payment/cart_items.html" %}
 							<table width="100%" collapse="collapse">
 								<tbody>
 									<tr>
@@ -66,12 +73,12 @@
 									</tr>
 									<tr>
 										<td>Tổng tiền</td>
-										<td><span class="total" id="total-money">0 ₫</span></td>
+										<td><span class="total">0 ₫</span></td>
 									</tr>
 								</tbody>
 							</table>
 						</div>
-						<div class="btn-next mb-version">
+						<div class="btn-next mb-version btn-next-step content">
 							<a href="">Tiếp tục</a>
 						</div>
 					</div>
@@ -81,17 +88,17 @@
 							<div class="wrap-form">
 								<div class="field-wrap">
 									<label for="">Họ và tên</label>
-									<input type="text" name="fNameCsi" disabled value="Test">
+									<input type="text" name="fNameCsi" disabled value="">
 									<i class="icon-edit"></i>
 								</div>
 								<div class="field-wrap">
 									<label for="">Số điện thoại</label>
-									<input type="text" name="lNameCsi" disabled value="Test">
+									<input type="text" name="lNameCsi" disabled value="">
 									<i class="icon-edit"></i>
 								</div>
 								<div class="field-wrap">
 									<label for="">Email của bạn</label>
-									<input type="text" name="emailCsi" disabled value="Test">
+									<input type="text" name="emailCsi" disabled value="">
 									<i class="icon-edit"></i>
 								</div>
 							</div>
@@ -103,7 +110,7 @@
 				<div class="wrap-col wrap-col-left">
 					<section class="section-1">
 						<div class="wrap-section">
-							<h2 class="section-title">Chọn gói Elsa Pro</h2>
+							<!-- <h2 class="section-title">Chọn gói Elsa Pro</h2> -->
 							<div class="card-layout layout-2">
 							<div class="inner">
 								<div class="item green-bg">
@@ -116,10 +123,10 @@
 											<span class="discount-price">1,995,000 Đ</span>
 											<span class="full-price">9,125,000 Đ</span>
 										</span>
-										<a class="btn-select">
+										<!-- <a class="btn-select">
 											<span class="select">Chọn</span>
 											<span class="selected">Đã chọn</span>
-										</a>
+										</a> -->
 									</label>
 								</div>
 								<div class="item purple-bg">
@@ -132,15 +139,15 @@
 											<span class="discount-price">895,000 Đ</span>
 											<span class="full-price">989,000 Đ</span>
 										</span>
-										<a class="btn-select">
+										<!-- <a class="btn-select">
 											<span class="select">Chọn</span>
 											<span class="selected">Đã chọn</span>
-										</a>
+										</a> -->
 									</label>
 								</div>
 							</div>
 						</div>
-							<div class="customer-form hidden">
+							<div class="customer-form">
 								<form id="cusForm">
 									<h3 class="form-title">Thông tin mua hàng</h3>
 									<div class="wrap-form">
@@ -156,6 +163,9 @@
 											<label for="">Email của bạn</label>
 											<input type="text" name="emailCsf">
 										</div>
+										<div id="msg-err" class="field-wrap">
+
+										</div>
 									</div>
 									<div class="btn-next btn-next-step">
 										<a href="">Tiếp tục</a>
@@ -168,11 +178,11 @@
 						<h2 class="section-title">Chọn hình thức thanh toán</h2>
 						<div class="payment-gr">
 							<ul>
-								<li data-type="visa" class="active">
+								<li data-type="payoo" class="active">
 									<div class="payment-type">
-										<h4>Thẻ ATM ngân hàng nội địa, <br/>thẻ Master card, thẻ Visa</h4>
+										<h4>Thẻ ATM, Visa, Mastercard<br/>tại cửa hàng tiện lợi</h4>
 										<p>Nhận mã ngay khi thanh toán thành công. <br/>Giảm thêm <b>30,000 vnd</b>  trên đơn hàng</p>
-										<p class="payment-icon"><img src="{% static "assets/pay/images/gr-payment.png" %}" /></p>
+										<p class="payment-icon"><img src="{% static "assets/v2/images/payoo-logo.png" %}" /></p>
 									</div>
 									<!--<div class="payment-info"></div>-->
 								</li>
@@ -184,14 +194,14 @@
 									</div>
 									<!--<div class="payment-info"></div>-->
 								</li>
-								<li data-type="paypal">
+								<!-- <li data-type="paypal">
 									<div class="payment-type">
 										<h4>Thanh toán qua Paypal</h4>
 										<p class="payment-icon"><img src="{% static "assets/pay/images/paypal.png" %}" /></p>
 									</div>
-									<!--<div class="payment-info"></div>-->
-								</li>
-								<li data-type="credit">
+									<div class="payment-info"></div>
+								</li> -->
+								<li data-type="bank">
 									<div class="payment-type">
 										<h4>Chuyển khoản ngân hàng</h4>
 										<p class="payment-icon"><img src="{% static "assets/pay/images/bank-icon.png" %}" /></p>
@@ -246,41 +256,96 @@
 									</div>
 									<div class="payment-info">
 										<h3>Địa chỉ nhận hàng</h3>
-										<form id="codForm">
+										<form action='/payment' id="leadsForm" method='GET' accept-charset='UTF-8'>
+											<input type="hidden" id="cod_record_id" name="record_id" value="">
+											<input type="hidden" id="cod_payment_method" name="payment_method" value="CODPayment">
+											<input type="hidden" id="cod_fname" name="name" value="" placeholder="">
+											<input type="hidden" id="cod_number" name="phone" value="" placeholder="">
+											<input type="hidden" id="cod_email" name="Email" value="" placeholder="">
 											<div class="wrap-form">
 												<div class="field-wrap">
 													<label for="">Tỉnh/Thành phố</label>
-													<input type="" name="">
+													<!-- <input type="" name=""> -->
+													<input type="text" id="cod_city" name="city" placeholder="Tỉnh/ Thành phố" required/>
 												</div>
 												<div class="field-wrap">
 													<label for="">Quận/Huyện</label>
-													<select>
+													<!-- <select>
 														<option>Quận 1</option>
 														<option>Quận 2</option>
 														<option>Quận 3</option>
 														<option>Quận 4</option>
 														<option>Quận 5</option>
-													</select>
+													</select> -->
+													<input type="text" id="cod_district" name="district" placeholder="Quận/ Huyện" required/>
 												</div>
 												<div class="field-wrap">
 													<label for="">Phường/Xã</label>
-													<input type="" name="">
+													<!-- <input type="" name=""> -->
+													<input type="text" id="cod_ward" name="ward" placeholder="Phường/ Xã" required />
 												</div>
 												<div class="field-wrap">
 													<label for="">Địa chỉ chi tiết</label>
-													<input type="" name="">
+													<!-- <input type="" name=""> -->
+													<input type="text" id="cod_street" name="Street" placeholder="Ví dụ: 142 đường XYZ" required />
 												</div>
 												<div class="field-wrap full-width">
 													<label for="">Ghi chú khi nhận hàng (Không bắt buộc)</label>
-													<textarea></textarea>
+													<!-- <textarea></textarea> -->
+													<input type="text" id="cod_note" name="note" placeholder="Ví dụ: 142 đường XYZ">
 												</div>
 											</div>
 										</form>
+										<script>
+											$('#acb-info').hide();
+											$('#cod_district').prop('disabled', true);
+											$('#cod_ward').prop('disabled', true);
+											
+											$('#cod_city').keyup(function () {
+												if (this.value.length > 0) {
+													$('#cod_district').prop('disabled', false);
+												} else {
+													$('#cod_district').prop('disabled', true);
+												}
+											});
+											$('#cod_district').keyup(function () {
+												if (this.value.length > 0) {
+													$('#cod_ward').prop('disabled', false);
+												} else {
+													$('#cod_ward').prop('disabled', true);
+												}
+											});
+											codValidate = function (field) {
+												if($('#'+field).val() <= 0){
+													return false
+												}
+												return true;
+											}
+											submitCod = function () {
+												if(!codValidate('cod_city')){
+													alert('Vui lòng điền Tỉnh / Thành Phố');
+													return
+												}
+												if(!codValidate('cod_district')){
+													alert('Vui lòng điền Quận / Huyện');
+													return
+												}
+												if(!codValidate('cod_ward')){
+													alert('Vui lòng điền Phường / Xã');
+													return
+												}
+												if(!codValidate('cod_street')){
+													alert('Vui lòng điền Địa chỉ chi tiết');
+													return
+												}
+												$('#leadsForm').submit();
+											}
+										</script>
 									</div>
 								</li>
 							</ul>
 							<div class="btn-next">
-								<a href="">Tiếp tục</a>
+								<a id="pay-btn">Tiếp tục</a>
 							</div>
 						</div>
 					</section><!--End section-->
@@ -288,6 +353,83 @@
 			</div><!--End colums-->
 		</div><!--End Container-->
 	</main>
+	{% include "vn/quantity_payment/payoo_form.html" %}
+	{% include "vn/quantity_payment/momo_url.html" %}
 </body>
 <!-- End-body -->
+<script type="text/javascript" src="{% static "assets/js/validate_form.js" %}"></script>
+<script type="text/javascript" src="{% static "assets/pay/js/common.js" %}"></script>
+<script>
+	var coll = document.getElementsByClassName("collapsible");
+	var i;
+	// var icon;
+	for (i = 0; i < coll.length; i++) {
+	  coll[i].addEventListener("click", function() {
+		this.classList.toggle("active");
+		var icon = $(this).children();
+		if (icon.hasClass('fa-chevron-down')) {
+			icon.removeClass('fa-chevron-down');
+			icon.addClass('fa-chevron-up');
+		} else {
+			icon.removeClass('fa-chevron-up');
+			icon.addClass('fa-chevron-down');
+		}
+		var contents = $('.content')
+		// console.log(contents);
+		for (let i = 0; i < contents.length; i++) {
+			const content = contents[i];
+			if (content.style.maxHeight){
+				content.style.maxHeight = null;
+			} else {
+				content.style.maxHeight = content.scrollHeight + "px";
+			} 
+		}
+	  });
+	}
+	payment.paypal = function () {console.error('Unimplemented')};
+	payment.getPayooForm = getPayooForm;
+	payment.getMomoUrl = getMomoUrl;
+	payment.submitCod = submitCod;
+	payment.showBank = function (bank) {
+		if (bank === 'ACB') {
+			$('#acb-info').show();
+			$('#vcb-info').hide();
+		} else {
+			$('#vcb-info').show();
+			$('#acb-info').hide();
+		}
+	}
+	payment.process = function () {
+		let name = fNameCustomerForm.val(),
+			phone = lNameCustomerForm.val(),
+			email = emailCustomerForm.val();
+		saveLead(name, phone, email, payment.Order);
+	}
+	payment.Order = function () {
+		if (payment.method === 'payoo') {
+			payment.getPayooForm(payment.orderInformation);
+		} else if (payment.method === 'momo') {
+			payment.getMomoUrl(payment.orderInformation);
+		} else if (payment.method === 'paypal') {
+			payment.paypal();
+		} else if (payment.method === 'cod') {
+			payment.submitCod()
+		} else {
+			var alert_text = 'Cám ơn quý học viên đã tin dùng ELSA Speak!\n' +
+				'Sau khi chuyển khoản thành công mã kích hoạt thường sẽ được gửi đến quý học viên trong 24h kể từ lúc chuyển khoản (không bao gồm cuối tuần và các ngày lễ) qua email và tin nhắn.\n' +
+				'Hotline: 0904 065 063 (9:00 - 18:00 từ Thứ 2 - Thứ 6) \n' +
+				'Email: support@elsanow.io';
+			swal({
+			title: "Cám ơn quý học viên đã tin dùng ELSA Speak!",
+			text: alert_text,
+			icon: "success"
+			});
+		}
+	}
+	
+	$('#pay-btn').on('click', payment.process);
+
+	$(document).ready(function () {});
+</script>
+	
 </html>

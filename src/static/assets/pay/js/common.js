@@ -10,6 +10,7 @@ let initSelectric = function(){
 
 //Collapse content tab
 let changeTabSection = function(){
+	console.log('xxxxx')
 	let registerSection = $('.section-1'),
 		paymentSection = $('.section-2'),
 		tabBarSection1 = $('.tab-bar li[data-section="1"]'),
@@ -24,7 +25,7 @@ let changeTabSection = function(){
 	customerInfo.removeClass('hidden');
 	mainContainer.addClass('pd-134');
 };
-
+var payment = {'method':'payoo'};
 //Collapse Payment Type
 let collapsePaymentType = function(){
 	let paymentType = $('.payment-gr > ul > li');
@@ -32,7 +33,7 @@ let collapsePaymentType = function(){
 	paymentType.on('click', function(e){
 		e.preventDefault();
 		let $self = $(this);
-
+		payment.method = $self.attr('data-type');
 		paymentType.removeClass('active');
 		$self.addClass('active');
 		$('body,html').animate({
@@ -86,30 +87,73 @@ let clipBoartCopyBtn = function(){
 		document.execCommand("copy");
 	})
 }
-
-let saveLead = function(name, phone, email) {
-
+let getMembership = function () {
+	return buildMembership();
 }
+
+let saveLead = function(name, phone, email, callback) {
+	if (validate(name, phone, email)) {
+		//next step
+		payment.information = {
+			name: name,
+			phone: phone,
+			email: email,
+			membership: getMembership(),
+			discount_code: 'TELVI',
+			lead_source: 'QUANTITY',
+			source: '',
+		};
+		$.ajax({
+			type: "POST",
+			url: '/ajax-payment',
+			data: payment.information,
+			dataType: 'json',
+			success: function (result) {
+				// loading.hide()
+				payment.record_id = result.record_id
+				payment.orderInformation = {
+					record_id: result.record_id,
+					email: payment.information.email,
+					name: payment.information.name,
+					phone: payment.information.phone,
+					discount_code: payment.information.discount_code,
+					type: 'LEAD',
+					membership: payment.information.membership,
+				}
+				callback();
+			}
+		});
+	}
+}
+
 //Update customer info
 let handleCustomerInfo = function(){
 	let fNameCustomerForm = $('input[name="fNameCsf"]'),
-		lNameCustomerForm = $('input[name="phoneCsf"]'),
+		lNameCustomerForm = $('input[name="lNameCsf"]'),
 		emailCustomerForm = $('input[name="emailCsf"]'),
 		fNameCustomerInfo = $('input[name="fNameCsi"]'),
 		lNameCustomerInfo = $('input[name="lNameCsi"]'),
 		emailCustomerInfo = $('input[name="emailCsi"]'),
-		btnNextStep = $('.btn-next-step');
 
+		fNameCustomerCOD = $('input[name="name"]'),
+		lNameCustomerCOD = $('input[name="phone"]'),
+		emailCustomerCOD = $('input[name="Email"]'),
+		btnNextStep = $('.btn-next-step');
 	//Process to next step - payment and update customer info cart
 	btnNextStep.on('click', function(e){
 		e.preventDefault();
+		let name = fNameCustomerForm.val(),
+			phone = lNameCustomerForm.val(),
+			email = emailCustomerForm.val();
+		fNameCustomerInfo.val(name);
+		lNameCustomerInfo.val(phone);
+		emailCustomerInfo.val(email);
 
-		fNameCustomerInfo.val(fNameCustomerForm.val());
-		lNameCustomerInfo.val(lNameCustomerForm.val());
-		emailCustomerInfo.val(emailCustomerForm.val());
-		saveLead(fNameCustomerInfo.val(), lNameCustomerInfo.val(), emailCustomerInfo.val());
-		//next step
-		changeTabSection();
+		fNameCustomerCOD.val(name);
+		lNameCustomerCOD.val(phone);
+		emailCustomerCOD.val(email);
+		saveLead(name, phone, email, changeTabSection);
+		
 	});
 
 	//Edit customer info cart Event
@@ -137,7 +181,7 @@ let handleCustomerInfo = function(){
 };
 
 $(document).ready(function(){
-	initSelectric();
+	// initSelectric();
 	displayCustomerForm();
 	handleCustomerInfo();
 	collapsePaymentType();

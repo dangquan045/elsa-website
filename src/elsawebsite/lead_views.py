@@ -270,7 +270,26 @@ class PaymentCOD(BaseView):
             return HttpResponseRedirect('/')
 
 
-class MomoUrl(BaseLeadView):
+class BunchPriceView(BaseLeadView):
+    @staticmethod
+    def get_amount(membership, *args, **kwargs):
+        _memberships = membership.split(' and ')
+        memberships = {}
+        for _ in _memberships:
+            info = _.split(' x ')
+            number, name = info if len(info) > 1 else (1, info[0])
+            memberships[name] = int(number)
+        result = {}
+        for name in memberships:
+            order_description, amount_order = BaseLeadView.get_amount(name)
+            result[name] = order_description, amount_order
+
+        order_description = ' and '.join([f'{memberships[name]} x {result[name][0]}' for name in memberships if memberships[name]])
+        amount_order = sum([int(result[name][1]) * memberships[name] for name in memberships])
+        return order_description, amount_order
+
+
+class MomoUrl(BunchPriceView):
     """
     GET: api to get momo_url
     """
@@ -327,7 +346,7 @@ class MomoUrlEvent(MomoUrl):
         return order_description, amount
 
 
-class PayooForm(BaseView):
+class PayooForm(BunchPriceView):
     def get(self, request):
         membership = request.GET.get('membership', '')
         email = request.GET.get('email', '')
