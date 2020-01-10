@@ -242,13 +242,11 @@ class IntegrationChatBotView(View):
                     label=data['label'],
                     ref=data['ref'],
                     original_ref= data['original_ref'],
-                    profile_pic_url=data['profile_pic_url'],
                     timezone=data['timezone'],
                     locale=data['locale'],
                     source=data['source'],
                     last_seen=data['last_seen'],
                     signed_up=data['signed_up'],
-                    sessions=data['sessions'],
                     last_visited_block_name=data['last_visited_block_name'],
                     last_visited_block_id=data['last_visited_block_id'],
                     last_clicked_button_name=data['last_clicked_button_name']
