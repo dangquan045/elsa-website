@@ -70,7 +70,7 @@ class PayPal(BasePaymentView):
 		},
 		'three_months_credit': {
 			'usd': {
-				'ALL_PREFIX': (8.99, 8.09, 12.46, 11.49, 9.99),
+				'ALL_PREFIX': (8.99, 8.09, 12.46, 11.49, 9.99, 12.99),
 			},
 			'thb': {
 				'ALL_PREFIX': (519, 439, 389,),
@@ -80,7 +80,7 @@ class PayPal(BasePaymentView):
 		},
 		'one_month_credit': {
 			'usd': {
-				'ALL_PREFIX': (),
+				'ALL_PREFIX': (5.56),
 			},
 			'thb': {
 				'ALL_PREFIX': (199, 169, 149),

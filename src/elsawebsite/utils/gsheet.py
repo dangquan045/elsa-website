@@ -35,7 +35,7 @@ REV_TRACKING_YEAR_IDs = {
 }
 REV_TRACKING_ID = REV_TRACKING_YEAR_IDs[CURRENT_YEAR]
 
-logger.info(f'''USING GSHEET FOR YEAR {CURRENT_YEAR}: 
+logger.info(f'''USING GSHEET FOR YEAR {CURRENT_YEAR}:
 AUTOMATED_VOUCHER_RECORD_PAYPAL_YEAR_SHEET: {AUTOMATED_VOUCHER_RECORD_PAYPAL_YEAR_SHEET}
 AUTOMATED_VOUCHER_RECORD_PAYOO_YEAR_SHEET : {AUTOMATED_VOUCHER_RECORD_PAYOO_YEAR_SHEET}
 REV_TRACKING_ID: {REV_TRACKING_ID}
@@ -45,7 +45,8 @@ REV_TRACKING_ID: {REV_TRACKING_ID}
 def create_new_client():
     DIRNAME = os.path.dirname(os.path.dirname(__file__))
     scope = ['https://spreadsheets.google.com/feeds', 'https://www.googleapis.com/auth/drive']
-    creds = ServiceAccountCredentials.from_json_keyfile_name(os.path.join(DIRNAME, 'client_secret.json'), scope)
+    creds = ServiceAccountCredentials.from_json_keyfile_name(
+        os.path.join(DIRNAME, 'client_secret.json'), scope)
     return gspread.authorize(creds)
 
 
@@ -88,7 +89,8 @@ def open_sheet_by_key_v0(key, worksheet=0):
 
 def post_to_gsheet_payoo(tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, device, phone,
                          method, formatted_date='', month='', price_reducing_code=''):
-    sheet = open_sheet_by_key(AUTOMATED_VOUCHER_RECORD_PAYOO_ID, worksheet=AUTOMATED_VOUCHER_RECORD_PAYOO_YEAR_SHEET)
+    sheet = open_sheet_by_key(AUTOMATED_VOUCHER_RECORD_PAYOO_ID,
+                              worksheet=AUTOMATED_VOUCHER_RECORD_PAYOO_YEAR_SHEET)
     for voucher in voucher_list:
         row = [tx, membership, voucher, customer_email, formatted_date, str(phone), month, (discount_percent*.01), discount_code,
                amt, amt, method, price_reducing_code]
@@ -96,7 +98,7 @@ def post_to_gsheet_payoo(tx, discount_percent, voucher_list, customer_email, dis
 
 
 def post_to_rev_tracking_payoo(tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, device, phone,
-                         method, formatted_date='', month='', price_reducing_code=''):
+                               method, formatted_date='', month='', price_reducing_code=''):
 
     rev_tracking_sheet = open_sheet_by_key(REV_TRACKING_ID, worksheet=1)
     for voucher in voucher_list:
@@ -106,12 +108,13 @@ def post_to_rev_tracking_payoo(tx, discount_percent, voucher_list, customer_emai
 
 
 def post_to_gsheet_paypal(tx, discount_percent, voucher_list, customer_email, discount_code, membership,
-                          amt='', formatted_date=''
-                          , device=''):
-    sheet = open_sheet(AUTOMATED_VOUCHER_RECORD_PAYPAL_NAME, worksheet=AUTOMATED_VOUCHER_RECORD_PAYPAL_YEAR_SHEET)
+                          amt='', formatted_date='', device=''):
+    sheet = open_sheet(AUTOMATED_VOUCHER_RECORD_PAYPAL_NAME,
+                       worksheet=AUTOMATED_VOUCHER_RECORD_PAYPAL_YEAR_SHEET)
     month = sheet.cell(2, 8, value_render_option='FORMULA').value
     for voucher in voucher_list:
-        row = [tx, membership, discount_percent, discount_code, voucher, customer_email, formatted_date, month, "", amt]
+        row = [tx, membership, discount_percent, discount_code,
+               voucher, customer_email, formatted_date, month, "", amt]
         sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
 
@@ -130,7 +133,8 @@ def post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, customer_ema
         row = [membership, voucher, customer_email, formatted_date, month,
                (discount_percent*.01), discount_code, amt, gross_revenue, device]
         rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
-    special_sheets(membership, voucher_list, customer_email, discount_code, amt, discount_percent, formatted_date=formatted_date)
+    special_sheets(membership, voucher_list, customer_email, discount_code,
+                   amt, discount_percent, formatted_date=formatted_date)
 
 
 def special_sheets(membership, voucher_list, customer_email, discount_code, amt, discount_percent, formatted_date=''):
@@ -157,10 +161,12 @@ def special_sheets(membership, voucher_list, customer_email, discount_code, amt,
         month = sheet.cell(2, 5, value_render_option='FORMULA').value
         discount = sheet.cell(2, 6, value_render_option='FORMULA').value
         usd = sheet.cell(2, 7, value_render_option='FORMULA').value
+        year = sheet.cell(2, 8, value_render_option='FORMULA').value
         note = ""
-        rev_share = sheet.cell(2, 9, value_render_option='FORMULA').value
+        rev_share = sheet.cell(2, 10, value_render_option='FORMULA').value
         for voucher in voucher_list:
-            row = [membership, voucher, customer_email, formatted_date, month, discount, usd, note, rev_share]
+            row = [membership, voucher, customer_email,
+                   formatted_date, month, discount, usd, year, note, rev_share]
             sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
     elif discount_code == 'INFAYNIAU':
         sheet = open_sheet_by_key('1QRZq3dJ8BxVrBMOJxVC9wLLAswGMXRite2BOug6dHyo', worksheet=0)
@@ -187,13 +193,15 @@ def special_sheets(membership, voucher_list, customer_email, discount_code, amt,
                 influencer = Influencer.objects.get(discount_code=discount_code)
                 sheet = open_sheet_by_key(influencer.gsheet_id, worksheet=0)
                 for voucher in voucher_list:
-                    row = [membership, voucher, formatted_date, amt, discount_percent, month, "PayPal"]
+                    row = [membership, voucher, formatted_date,
+                           amt, discount_percent, month, "PayPal"]
                     sheet.insert_row(row, index=2)
             except Influencer.DoesNotExist:
                 logger.warning(f'Influencer not exist with discount_code {discount_code}')
 
 
-if __name__=="__main__":
-    args = ('77556530X4211025X', -20, ['APPEN01CIWFDA'], 'fordmarcos@gmail.com', 'APPEN01', 'one_year_credit', 35.99)
-    kwargs={'formatted_date': '2019-12-20', 'device': '!iPhone'}
+if __name__ == "__main__":
+    args = ('77556530X4211025X', -20, ['APPEN01CIWFDA'],
+            'fordmarcos@gmail.com', 'APPEN01', 'one_year_credit', 35.99)
+    kwargs = {'formatted_date': '2019-12-20', 'device': '!iPhone'}
     post_to_rev_tracking_paypal(*args, **kwargs)
