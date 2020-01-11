@@ -286,7 +286,7 @@ class BunchPriceView(BaseLeadView):
 
         order_description = ' and '.join([f'{memberships[name]} x {result[name][0]}' for name in memberships if memberships[name]])
         amount_order = sum([int(result[name][1]) * memberships[name] for name in memberships])
-        return order_description, amount_order
+        return order_description, str(amount_order)
 
 
 class MomoUrl(BunchPriceView):
