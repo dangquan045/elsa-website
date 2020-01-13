@@ -156,7 +156,7 @@ def wait_for_other_zoho_request_v1(fun_name='zoho request'):
         _ = random.random()
         count += _
         if round(count) % 60 == 1:
-            logger.info(f'waiting {count} for other {fun_name}')
+            logger.info(f'waiting {count} for other {fun_name}, list ids: {updating}')
         time.sleep(_)
 
     new_id = str(uuid.uuid4())
@@ -255,8 +255,8 @@ def update_shipment_status(crm_id, delivery_status, reason='', zoho_access_token
             logger.info(f'update_shipment_status {crm_id}')
             with wait_for_other_zoho_request_v1(fun_name='update_shipment_status'):
                 response = requests.put(url, json=data, headers=headers)
-                response = retry_put_zoho_with_new_token(response, url, data)
-                return response.text
+            response = retry_put_zoho_with_new_token(response, url, data)
+            return response.text
         except:
             logger.exception(f'update_shipment_status crm_id {crm_id}, delivery_status {delivery_status}')
             return None
