@@ -374,6 +374,13 @@ class BasePaymentView(BaseView):
     def raffle(email):
         return interval.conditions.raffle(email)
 
+    def gen_voucher_list(self, membership, quantity, discount_percent, discount_code, amt):
+        voucher_json = self.get_voucher_json(
+            membership, quantity, discount_percent, discount_code, amt)
+        session_token = self.get_session_token()
+        voucher_list = self.get_voucher(session_token, voucher_json)
+        return voucher_list
+
 
 class BasePaymentViewVN(BasePaymentView):
     email_template_folder = 'emails/payment-new'
