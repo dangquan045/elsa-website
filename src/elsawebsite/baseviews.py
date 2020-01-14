@@ -412,7 +412,10 @@ class BasePaymentView(BaseView):
             else:
                 data_new = []
                 for key, value in data.items():
-                    data_new.extend([f'{v} ({BasePaymentView.translate(key, lang)})' for v in value])
+                    if type(value) in (list, tuple):
+                        data_new.extend([f'{v} ({BasePaymentView.translate(key, lang)})' for v in value])
+                    else:
+                        data_new.extend([f'{value} ({BasePaymentView.translate(key, lang)})'])
                 return data_new
         else:
             return data
