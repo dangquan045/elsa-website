@@ -11,13 +11,19 @@ logger = logging.getLogger('logdna')
 __all__ = ['send_to_fpt', 'send_to_fpt_cod']
 
 
-def login_to_fpt():
+def get_token(retry=0):
     fpt_login_url = settings.SMS_SERVICE_URL + '/api/v1/login'
     body = {"email": 'admin@gmail.com', "password": '123456'}
     token = ''
     try:
         response = requests.post(fpt_login_url, json=body)
         logger.info(f'sms server response header {response.headers} text {response.text}')
+        if response.status_code == 429:
+            logger.warning(f'Too many login to sms server {response.headers}, could be lockout')
+            if retry < 3:
+                retry_after = int(response.headers.get('retry-after', 1))
+                time.sleep(retry_after)  # sleep for headers['Retry-After']
+                return get_token(retry=retry + 1)
         res = response.json()
         if res['status'] == 'success':
             token = res['data']['token']
@@ -31,6 +37,27 @@ def login_to_fpt():
         raise e
 
     return token
+
+
+login_attempts = []
+
+
+def login_to_fpt():
+    global login_attempts
+    if len(login_attempts) > 0:
+        while len(login_attempts) > 0:
+            logger.info('waiting for loging in sms server')
+            time.sleep(1)
+        logger.info('finish waiting')
+        return _fpt_token
+
+    login_attempts.append(1)
+    logger.info('attempt login to sms server')
+    try:
+        return get_token()
+    finally:
+        login_attempts.clear()
+        logger.info('login finish')
 
 
 _fpt_token = login_to_fpt()
@@ -50,7 +77,7 @@ def cal_fpt_sms_api(api_path, body, retry=0):
     elif response.status_code == 429:
         logger.warning(f'Too many requests to sms server {response.headers}')
         if retry < 3:
-            retry_after = int(response.headers.get('Retry-After', 1))
+            retry_after = int(response.headers.get('retry-after', 1))
             time.sleep(retry_after)  # sleep for headers['Retry-After']
             return cal_fpt_sms_api(api_path, body, retry=retry + 1)
     else:
