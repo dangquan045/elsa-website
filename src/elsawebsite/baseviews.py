@@ -1,6 +1,7 @@
 import re
 import uuid
 
+from django.contrib.admin.utils import flatten
 from django.http import HttpResponseRedirect, HttpResponse
 from django.shortcuts import render
 from django.utils.http import is_safe_url
@@ -267,8 +268,23 @@ class BasePaymentView(BaseView):
         response = table.query(
             KeyConditionExpression=Key('Transaction_ID').eq(tx)
         )
-        for i in range (0, response['Count']):
+        for i in range(0, response['Count']):
             voucher_list.append(response['Items'][0]['voucher'])
+        return voucher_list
+
+    def get_voucher_dict(self, tx):
+        voucher_list = {}
+        table = self.get_dynamodb_table()
+        response = table.query(
+            KeyConditionExpression=Key('Transaction_ID').eq(tx)
+        )
+        print(response['Items'], response['Count'])
+        for item in response['Items']:
+            key = item['membership_type']
+            if key in voucher_list:
+                voucher_list[key].append(item['voucher'])
+            else:
+                voucher_list[key] = [item['voucher']]
         return voucher_list
 
     def check_voucher_created(self, tx):
@@ -379,13 +395,72 @@ class BasePaymentView(BaseView):
             membership, quantity, discount_percent, discount_code, amt)
         session_token = self.get_session_token()
         voucher_list = self.get_voucher(session_token, voucher_json)
-        return voucher_list
+        return {membership: voucher_list}
+
+    @staticmethod
+    def translate(membership, lang):
+        if lang == 'vi':
+            return BasePaymentView.get_amount(membership)[0]
+        else:
+            return membership.replace('_', ' ')
+
+    @staticmethod
+    def list_from_dict(data, add_membership_info=False, lang='en'):
+        if type(data) is dict:
+            if not add_membership_info:
+                return list(flatten(data.values()))
+            else:
+                data_new = []
+                for key, value in data:
+                    data_new.extend([f'{v} ({BasePaymentView.translate(key, lang)})' for v in value])
+                return data_new
+        else:
+            return data
 
 
-class BasePaymentViewVN(BasePaymentView):
+class MultiMembership:
+    @staticmethod
+    def get_base_amount(membership, *args, **kwargs):
+        return BaseView.get_amount(membership)
+
+    @staticmethod
+    def break_memberships(membership):
+        _memberships = membership.split(' and ')
+        memberships = {}
+        for _ in _memberships:
+            info = _.split(' x ')
+            number, name = info if len(info) > 1 else (1, info[0])
+            memberships[name] = int(number)
+        return memberships
+
+    def get_amount(self, membership, *args, **kwargs):
+        memberships = self.break_memberships(membership)
+        result = {}
+        for name in memberships:
+            order_description, amount_order = self.get_base_amount(name)
+            result[name] = (order_description, amount_order)
+
+        order_description = ' and '.join(
+            [f'{memberships[name]} x {result[name][0]}' for name in memberships if memberships[name]])
+        amount_order = sum([int(result[name][1]) * memberships[name] for name in memberships])
+        return order_description, str(amount_order)
+
+
+class BasePaymentViewVN(MultiMembership, BasePaymentView):
     email_template_folder = 'emails/payment-new'
     to_email = 'cs@elsanow.io'
     method = 'payoo'
+
+    def gen_voucher_list(self, membership, quantity, discount_percent, discount_code, amt):
+        session_token = self.get_session_token()
+        memberships = self.break_memberships(membership)
+        voucher_list = {}
+        for name in memberships:
+            order_description, amount_order = self.get_base_amount(name)
+            voucher_json = self.get_voucher_json(
+                membership, quantity, discount_percent, discount_code, amount_order)
+            voucher_list[name] = self.get_voucher(session_token, voucher_json)
+            return voucher_list
 
 
 @log_cookie_all_view_function
@@ -396,7 +471,6 @@ class BaseLead(BaseView):
     utm_source_default = ''
     lead_source_default = ''
     prefix_default = 'TELVI'
-    get_api = 'momo_url'
     allow_discount = True
     allow_paypal = True
     not_allow_cod = False
@@ -491,7 +565,9 @@ class BaseLead(BaseView):
 
 
 @log_cookie_all_view_function
-class BaseLeadView(BaseLead):
+class BaseLeadView(MultiMembership, BaseLead):
+    get_api = 'momo_url'  # (default) lead view can update momo url when price change (discount)
+
     def get(self, request):
         if self.get_api == 'momo_url' and request.GET.get('record_id'):
             pay_url = self.get_momo_pay_url(request)
