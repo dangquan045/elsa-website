@@ -101,7 +101,7 @@ class BaseView(View):
             lead.address = address
             lead.save()
         except Exception as e:
-            logger.exception("Failed saving lead (id {record_id})")
+            logger.exception(f"Failed saving lead (id {record_id})")
 
     def update_lead_address_crm(self, *args, **kwargs):
         return zoho.update_lead_address(*args, **kwargs)
@@ -421,7 +421,22 @@ class BasePaymentView(BaseView):
 class MultiMembership:
     @staticmethod
     def get_base_amount(membership, *args, **kwargs):
-        return BaseView.get_amount(membership)
+        # return BaseView.get_amount(membership)
+        amount_order = '1995000'
+        order_description = 'Khóa học nói tiếng Anh ELSA Speak không giới hạn'
+        if membership == 'one_year_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 năm'
+            amount_order = '895000'
+        if membership == 'six_months_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
+            amount_order = '489000'
+        if membership == 'three_months_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 3 tháng'
+            amount_order = '289000'
+        if membership == 'one_month_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 tháng'
+            amount_order = '99000'
+        return order_description, amount_order
 
     @staticmethod
     def break_memberships(membership):
@@ -436,13 +451,16 @@ class MultiMembership:
     def get_amount(self, membership, *args, **kwargs):
         memberships = self.break_memberships(membership)
         result = {}
+        discount_payoo_momo = 0
         for name in memberships:
             order_description, amount_order = self.get_base_amount(name)
             result[name] = (order_description, amount_order)
+            if name in ('one_year_credit', 'lifetime_membership'):
+                discount_payoo_momo = -30000
 
         order_description = ' and '.join(
             [f'{memberships[name]} x {result[name][0]}' for name in memberships if memberships[name]])
-        amount_order = sum([int(result[name][1]) * memberships[name] for name in memberships])
+        amount_order = sum([int(result[name][1]) * memberships[name] for name in memberships]) + discount_payoo_momo
         return order_description, str(amount_order)
 
 
