@@ -183,6 +183,7 @@ def special_sheets(membership, voucher_list, customer_email, discount_code, amt,
     else:
         now = datetime.datetime.now()
         month = now.strftime("%m")
+        year = now.strftime("%y")
         if discount_code in influencer_rev_map:
             sheet = open_sheet_by_key(influencer_rev_map[discount_code], worksheet=0)
             for voucher in voucher_list:
@@ -192,9 +193,10 @@ def special_sheets(membership, voucher_list, customer_email, discount_code, amt,
             try:
                 influencer = Influencer.objects.get(discount_code=discount_code)
                 sheet = open_sheet_by_key(influencer.gsheet_id, worksheet=0)
+                rev_share = sheet.cell(2, 10, value_render_option='FORMULA').value
                 for voucher in voucher_list:
-                    row = [membership, voucher, formatted_date,
-                           amt, discount_percent, month, "PayPal"]
+                    row = [membership, voucher, "", formatted_date,
+                           month, "", amt, year, "", rev_share]
                     sheet.insert_row(row, index=2)
             except Influencer.DoesNotExist:
                 logger.warning(f'Influencer not exist with discount_code {discount_code}')
