@@ -97,6 +97,7 @@ def get_client_info(record_id):
     headers = {"Authorization": "Zoho-oauthtoken " + token}
     try:
         response = requests.get(url, headers=headers)
+        logger.info(f"get_client_info(): getting record ID {record_id} - response {json.loads(response.text)}")
         json_response = json.loads(response.text)['data'][0]
         client_info["membership"] = json_response['Package_sold']
         client_info["pick_address"] = json_response["Pick_up_address_N_i_l_y_h_ng"]
@@ -110,7 +111,8 @@ def get_client_info(record_id):
         client_info["pick_name"] = json_response["Pick_Name"]
         client_info["pick_tel"] = json_response["Pick_Tel"]
     except Exception as e:
-        logger.exception(f"get_client_info(): getting record ID {record_id} from zoho failed: ")
+        logger.exception(f"get_client_info(): getting record ID {record_id} from zoho failed: {str(e)}")
+        return None
     return client_info
 
 
