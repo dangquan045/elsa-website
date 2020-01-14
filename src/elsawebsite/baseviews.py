@@ -101,7 +101,7 @@ class BaseView(View):
             lead.address = address
             lead.save()
         except Exception as e:
-            logger.exception("Failed saving lead (id {record_id})")
+            logger.exception(f"Failed saving lead (id {record_id})")
 
     def update_lead_address_crm(self, *args, **kwargs):
         return zoho.update_lead_address(*args, **kwargs)

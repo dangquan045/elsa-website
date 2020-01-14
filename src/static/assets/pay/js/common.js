@@ -121,6 +121,7 @@ let saveLead = function(name, phone, email, callback) {
 						type: 'LEAD',
 						membership: payment.information.membership,
 					}
+					$('input[name=record_id]').val(result.record_id);
 					callback();
 				}
 			}

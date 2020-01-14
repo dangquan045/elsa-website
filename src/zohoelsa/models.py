@@ -19,7 +19,7 @@ class Token(models.Model):
 
 
 class Leads(models.Model):
-	membership = models.CharField(max_length=30)
+	membership = models.CharField(max_length=300)
 	name = models.CharField(max_length=30)
 	email = models.CharField(max_length=50)
 	phone = models.CharField(max_length=11)
