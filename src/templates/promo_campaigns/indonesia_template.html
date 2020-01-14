@@ -135,14 +135,11 @@
 							<img src="{% static '/assets/img/logo_grey_text.png' %}" alt="ELSA" width="30%;">
 
 					<div id="results-message">
-					{% if bogo_display %}
-					<div class="banner" style="display: {{bogo_display}}">
-							<h4>BUY LIFETIME, GET 1 YEAR FREE</h4>
-							<h6>BUY 1 YEAR, GET 3 MONTHS FREE</h6>
-							<p class="offer-valid">OFFER VALID {{offer_valid_en}}</p>
-					 </div>
 
-					{% endif %}
+					<div class="banner" style="display: {{bogo_display}}">
+							<h4>LIMITED TIME OFFER! 50% OFF ONE YEAR AND THREE MONTHS MEMBERSHIP</h4>
+							<p class="offer-valid">OFFER VALID FOR 72 HOURS ONLY!!</p>
+					 </div>
 
 					<h3 style="font-family: Source Sans Pro; color: #ff7373 !important" class="attention">Activation code will be sent within <span class="underline bigger-text">24H</span> (Excludes weekends and holidays)</h3>
 					<h3>Congratulations! You are receiving a special discount from {{ name }} for an <strong>ELSA PRO membership</strong></h3>
@@ -159,30 +156,20 @@
 							</tr>
 						</thead>
 						<tbody style="font-weight: 700;">
-							<!-- <tr style="color: green;">
-							<th scope="row">Lifetime (81% off)</th>
-							<td>INR 5329.99</td>
-							<td> <strike>INR 28052</strike></td>
-							</tr> -->
-							<!-- <tr style="color: blue;">
-							<th scope="row">1 Year</th>
-							<td>INR 2103</td>
-							<td>INR 2103</td>
-							</tr> -->
-							<!-- <tr style="color: orange;">
-							<th scope="row" >6-Month</th>
-							<td>INR 1261.65</td>
-							<td>INR 1261.65</td>
-							</tr> -->
-							<tr style="color: green;">
-							<th scope="row" >1-Month (10% off)</th>
-								<td>Rp 75,600</td>
-								<td><strike>Rp 84,000</strike></td>
-							</tr>
 							<tr style="color: red;">
-							<th scope="row" >3-Month</th>
-								<td>Rp 179100</td>
-								<td>Rp 199,000</td>
+									<th scope="row" >3-Month (50% off)</th>
+									<td>Rp 88,774.99</td>
+									<td><strike>Rp 177,412.99</strike></td>
+							</tr>
+							<tr style="color: blue;">
+								<th scope="row">1 Year (50% off)</th>
+								<td>Rp 293,639.99</td>
+								<td><strike>Rp 587,280.99</strike></td>
+							</tr>
+							<tr style="color: green;">
+								<th scope="row">Lifetime (80% off)</th>
+								<td>Rp 1,171,967.99</td>
+								<td> <strike>Rp 5,463,080.00</strike></td>
 							</tr>
 						</tbody>
 						</table>
@@ -193,10 +180,9 @@
 						<input type="hidden" name="hosted_button_id" value="{{paypal_ID}}">
 						<table id="paypal-table" style="color: black !important; width: 100%; text-align: center !important;">
 						<tr><td><input type="hidden" name="on0" value="Elsa Pro Membership">Elsa Pro Membership</td></tr><tr><td><select name="os0" id="paypal-select" style="width: 40%;">
-							<!-- <option value="lifetime_membership">Lifetime</option> -->
-							<!-- <option value="one_year_credit">1 Year</option> -->
+							<option value="lifetime_membership">Lifetime</option>
+							<option value="one_year_credit">1 Year</option>
 							<option value="three_months_credit">3 Months</option>
-							<option value="one_month_credit">1 Month</option>
 						</select> </td></tr>
 						</table>
 						<input type="hidden" name="currency_code" value="INR">
