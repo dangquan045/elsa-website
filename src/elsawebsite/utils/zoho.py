@@ -203,7 +203,9 @@ def retry_put_zoho_with_new_token(response, url, data):
     return response
 
 
-def update_crm_field(crm_id, field, value, _type="LEAD", zoho_access_token=get_zoho_token()):
+def update_crm_field(crm_id, field, value, _type="LEAD", zoho_access_token=''):
+    if not zoho_access_token:
+        zoho_access_token = get_zoho_token()
     if value:
         if _type == "LEAD":
             url = "https://www.zohoapis.com/crm/v2/Leads/" + crm_id
@@ -231,16 +233,17 @@ def update_crm_field(crm_id, field, value, _type="LEAD", zoho_access_token=get_z
             return None
 
 
-def update_crm_field_lead(crm_id, field, value, zoho_access_token=get_zoho_token()):
+def update_crm_field_lead(crm_id, field, value, zoho_access_token=''):
     return update_crm_field(crm_id, field, value, _type="LEAD", zoho_access_token=zoho_access_token)
 
 
-def update_crm_field_deal(crm_id, field, value, zoho_access_token=get_zoho_token()):
+def update_crm_field_deal(crm_id, field, value, zoho_access_token=''):
     return update_crm_field(crm_id, field, value, _type="DEAL", zoho_access_token=zoho_access_token)
 
 
-def update_shipment_status(crm_id, delivery_status, reason='', zoho_access_token=get_zoho_token()):
-
+def update_shipment_status(crm_id, delivery_status, reason='', zoho_access_token=''):
+    if not zoho_access_token:
+        zoho_access_token = get_zoho_token()
     if delivery_status:
         url = "https://www.zohoapis.com/crm/v2/Deals/" + crm_id
         data = {

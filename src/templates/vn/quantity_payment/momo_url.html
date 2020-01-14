@@ -1,0 +1,13 @@
+<script>
+getMomoUrl = function (orderInformation) {
+	$.ajax({
+		type: "GET",
+		url: '/get-momo-url',
+		data: orderInformation,
+		dataType: 'json',
+		success: function (result) {
+			location.href = result.pay_url;
+		}
+	});
+}
+</script>

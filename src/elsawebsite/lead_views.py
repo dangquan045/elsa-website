@@ -270,29 +270,11 @@ class PaymentCOD(BaseView):
             return HttpResponseRedirect('/')
 
 
-class BunchPriceView(BaseLeadView):
-    @staticmethod
-    def get_amount(membership, *args, **kwargs):
-        _memberships = membership.split(' and ')
-        memberships = {}
-        for _ in _memberships:
-            info = _.split(' x ')
-            number, name = info if len(info) > 1 else (1, info[0])
-            memberships[name] = int(number)
-        result = {}
-        for name in memberships:
-            order_description, amount_order = BaseLeadView.get_amount(name)
-            result[name] = order_description, amount_order
-
-        order_description = ' and '.join([f'{memberships[name]} x {result[name][0]}' for name in memberships if memberships[name]])
-        amount_order = sum([int(result[name][1]) * memberships[name] for name in memberships])
-        return order_description, str(amount_order)
-
-
-class MomoUrl(BunchPriceView):
+class MomoUrl(BaseLeadView):
     """
     GET: api to get momo_url
     """
+    http_method_names = ['get']
     pass
 
 
@@ -346,7 +328,10 @@ class MomoUrlEvent(MomoUrl):
         return order_description, amount
 
 
-class PayooForm(BunchPriceView):
+class PayooForm(BaseLeadView):
+    http_method_names = ['get']
+    get_api = 'gen payoo params form'
+
     def get(self, request):
         membership = request.GET.get('membership', '')
         email = request.GET.get('email', '')
@@ -354,19 +339,12 @@ class PayooForm(BunchPriceView):
         name = request.GET.get('name', '')
         phone = request.GET.get('phone', '')
         discount_code = request.GET.get('discount_code', '')
-        # type = request.GET.get('type', 'LEAD')
+        _type = request.GET.get('type', 'LEAD')
 
         order_description, amount_order = self.get_amount(membership)
-
-        # order_for_payoo = self.generate_payoo_order(amount_order, order_description, membership, name, phone, email,
-        #                                             record_id, discount_code)
-        #
-        # payoo_key = settings.PAYOO_KEY.encode()
-        #
-        # payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
         return HttpResponse(json.dumps(self.generate_payoo_params(amount_order,
                                                                   order_description, membership, name, phone,
-                                                                  email, record_id, discount_code, data_type='LEAD')
+                                                                  email, record_id, discount_code, data_type=_type)
                                        ), content_type='application/json')
 
 
