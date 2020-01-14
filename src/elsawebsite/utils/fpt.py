@@ -15,9 +15,12 @@ def login_to_fpt():
     token = ''
     try:
         response = requests.post(fpt_login_url, json=body)
+        logger.info(f'sms server response header {response.headers} text {response.text}')
         res = response.json()
         if res['status'] == 'success':
             token = res['data']['token']
+    except json.decoder.JSONDecodeError:
+        logger.warning('login fail, response can not be serialize')
     except Exception as e:
         token = ''
         logger.exception('login_to_fpt')
@@ -62,7 +65,7 @@ def send_to_fpt_cod(name, email, phone, membership, deal_id, stage):
                 "delivery_status_code": 0, "product_code": membership, "deal_id": deal_id, "stage": stage}
         try:
             response = cal_fpt_sms_api(fpt_api_url, body)
-            logger.info(f'send_to_fpt_cod: body {body} and {response.text}')
+            logger.info(f'send_to_fpt_cod: body {body} and header {response.headers} and {response.text}')
             if response.json()['data'] is not None:
                 order_id = response.json()['data']['id']
                 t = Shipment.objects.get(dhl_id="VNBWA" + deal_id)
