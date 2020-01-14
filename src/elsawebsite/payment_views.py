@@ -245,33 +245,25 @@ class PayPal(BasePaymentView):
 				membership = "one_year_credit"
 
 			if not voucher_created:
-				# voucher_json = self.get_voucher_json(
-				# 	membership, quantity, discount_percent, discount_code, usd_amount)
+				voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, usd_amount)
 				# if discount_code == 'INFKINYJA':
-				# 	voucher_json_2 = self.get_voucher_json(
-				# 		"three_months_credit", 1, 100, "3MFREE", 0
-				# 	)
-				# else:
-				# voucher_json_2 = None
-				# session_token = self.get_session_token()
-				# voucher_list = self.get_voucher(session_token, voucher_json)
-				voucher_list = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, usd_amount)
-				# if discount_code == 'INFKINYJA':
-				# 	# voucher_list += self.get_voucher(session_token, voucher_json_2)
 				# 	voucher_list += self.gen_voucher_list("three_months_credit", 1, 100, "3MFREE", 0)
-				formatted_date = datetime.datetime.now().strftime("%Y-%m-%d")
-				self.post_to_rev_tracking(tx, discount_percent, voucher_list, customer_email, discount_code,
-										  membership, amt, formatted_date=formatted_date, device=device)
-				self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, discount_code,
-									membership, amt, formatted_date=formatted_date, device=device)
-				self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, discount_code,
-									  membership)
-				self.send_email(name, customer_email, voucher_list, discount_code, customer_country)
+				for membership, voucher_list in voucher_dict.items():
+					formatted_date = datetime.datetime.now().strftime("%Y-%m-%d")
+					self.post_to_rev_tracking(tx, discount_percent, voucher_list, customer_email, discount_code,
+											  membership, amt, formatted_date=formatted_date, device=device)
+					self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, discount_code,
+										membership, amt, formatted_date=formatted_date, device=device)
+					self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, discount_code,
+										  membership)
+
+				self.send_email(name, customer_email, self.list_from_dict(voucher_dict), discount_code, customer_country)
 				return render(request, page_template,
-							  {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
-							   'discount_code': discount_code})
+							  {"voucher_list": self.list_from_dict(voucher_dict),  # can add membership in language specified
+							   "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
 			else:
-				voucher_list = self.get_voucher_list(tx)
+				# voucher_list = self.get_voucher_list(tx)
+				voucher_list = self.list_from_dict(self.get_voucher_dict(tx))
 				return render(request, page_template,
 							  {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
 							   'discount_code': discount_code})
@@ -321,7 +313,8 @@ class PayooNotify(BasePaymentViewVN):
 				logger.exception('wait_for_voucher on payoo thankyou api')
 				return render(request, page_template,
 							  {"error_message": "Sorry, sytem timeout. Please contact us if you need support!"})
-			voucher_list = self.get_voucher_list(tx)
+			# voucher_list = self.get_voucher_list(tx)
+			voucher_list = self.list_from_dict(self.get_voucher_dict(tx), True, 'vi')
 			return render(request, page_template,
 						  {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
 						   'discount_code': discount_code})
@@ -432,34 +425,33 @@ class PayooNotify(BasePaymentViewVN):
 
 				if not voucher_created:
 					self.code_applied(price_reducing_code)
-					# TODO: handle bunch of products
-					# voucher_json = self.get_voucher_json(
-					# 	membership, quantity, discount_percent, discount_code, total_amount)
-					# session_token = self.get_session_token()
-					# voucher_list = self.get_voucher(session_token, voucher_json)
-					voucher_list = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, total_amount)
-					self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code),
-										  str(membership))
-					self.send_email(customer_name, customer_email, voucher_list,
-									discount_code, customer_country, **self.bonus(price_reducing_code, membership=membership))
+					voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, total_amount)
 					now = datetime.datetime.now()
 					formatted_date = now.strftime("%Y-%m-%d")
 					month = now.strftime("%m")
-					self.post_to_rev_tracking(tx, discount_percent, voucher_list, customer_email, str(discount_code),
-											  str(membership), total_amount, device, phone, 'PAYOO',
-											  formatted_date=formatted_date, month=month,
-											  price_reducing_code=price_reducing_code)
-					self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code),
-										str(membership), total_amount, device, phone, 'PAYOO',
-										formatted_date=formatted_date, month=month,
-										price_reducing_code=price_reducing_code)
-					fpt.send_to_fpt(customer_name, customer_email, voucher_list,
+					for membership, voucher_list in voucher_dict.items():
+						self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code),
+											  str(membership))
+
+						self.post_to_rev_tracking(tx, discount_percent, voucher_list, customer_email, str(discount_code),
+												  str(membership), total_amount, device, phone, 'PAYOO',
+												  formatted_date=formatted_date, month=month,
+												  price_reducing_code=price_reducing_code)
+						self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code),
+											str(membership), total_amount, device, phone, 'PAYOO',
+											formatted_date=formatted_date, month=month,
+											price_reducing_code=price_reducing_code)
+						fpt.send_to_fpt(customer_name, customer_email, voucher_list,
 									phone, str(membership), 'PAYOO')
+
+					self.send_email(customer_name, customer_email, self.list_from_dict(voucher_dict, True, 'vi'),
+									discount_code, customer_country,
+									**self.bonus(price_reducing_code, membership=membership))
 					if _type == 'DEAL':
-						zoho.update_payment_deal_on_zoho(tx, voucher_list, 'PAYOO')
+						zoho.update_payment_deal_on_zoho(tx, self.list_from_dict(voucher_dict), 'PAYOO')
 					else:
 						zoho.convert_lead_to_deal(tx, 'Payoo', vnd_amount,
-												  customer_name, voucher_list)
+												  customer_name, self.list_from_dict(voucher_dict))
 
 				return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
 			else:
@@ -523,7 +515,8 @@ class MomoReturn(BasePaymentViewVN):
 				return render(request, page_template,
 							  {"error_message": "Sorry, sytem timeout. Please contact us if you need support!"})
 
-			voucher_list = self.get_voucher_list(crm_id)
+			# voucher_list = self.get_voucher_list(crm_id)
+			voucher_list = self.list_from_dict(self.get_voucher_dict(crm_id), True, 'vi')
 			return render(request, page_template,
 						  {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
 						   'discount_code': discount_code})
@@ -604,39 +597,37 @@ class MomoReturn(BasePaymentViewVN):
 			if not voucher_created:
 				logger.info('Payment %s by Momo success' % _type)
 				self.code_applied(price_reducing_code)
-				# TODO: handle bunch of products
-				# voucher_json = self.get_voucher_json(
-				# 	membership, quantity, discount_percent, discount_code, amount)
-				# session_token = self.get_session_token()
-				# voucher_list = self.get_voucher(session_token, voucher_json)
-				voucher_list = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, amount)
-				self.post_to_dynamodb(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
-									  str(membership))
 
-				self.send_email(name, customer_email, voucher_list, discount_code, country,
-								**self.bonus(price_reducing_code, membership=membership))
+				voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, amount)
 				now = datetime.datetime.now()
 				formatted_date = now.strftime("%Y-%m-%d")
 				month = now.strftime("%m")
-				self.post_to_rev_tracking(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
-										  str(membership), amount, device, phone, 'MOMO',
-										  formatted_date=formatted_date, month=month,
-										  price_reducing_code=price_reducing_code)
-				self.post_to_gsheet(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
-									str(membership), amount, device, phone, 'MOMO',
-									formatted_date=formatted_date, month=month,
-									price_reducing_code=price_reducing_code)
-				fpt.send_to_fpt(name, customer_email, voucher_list, phone, str(membership), 'MOMO')
+				for membership, voucher_list in voucher_dict.items():
+					self.post_to_dynamodb(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
+										  str(membership))
+					self.post_to_rev_tracking(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
+											  str(membership), amount, device, phone, 'MOMO',
+											  formatted_date=formatted_date, month=month,
+											  price_reducing_code=price_reducing_code)
+					self.post_to_gsheet(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
+										str(membership), amount, device, phone, 'MOMO',
+										formatted_date=formatted_date, month=month,
+										price_reducing_code=price_reducing_code)
+					fpt.send_to_fpt(name, customer_email, voucher_list, phone, str(membership), 'MOMO')
+
+				self.send_email(name, customer_email, self.list_from_dict(voucher_dict, True, 'vi'), discount_code, country,
+								**self.bonus(price_reducing_code, membership=membership))
 				if _type == 'DEAL':
-					zoho.update_payment_deal_on_zoho(crm_id, voucher_list, 'MOMO')
+					zoho.update_payment_deal_on_zoho(crm_id, self.list_from_dict(voucher_dict), 'MOMO')
 				else:
-					zoho.convert_lead_to_deal(crm_id, 'MoMo', vnd_amount, name, voucher_list)
+					zoho.convert_lead_to_deal(crm_id, 'MoMo', vnd_amount, name, self.list_from_dict(voucher_dict))
 
 				return render(request, page_template,
-							  {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
+							  {"voucher_list": self.list_from_dict(voucher_dict, True, 'vi'), "customer_email": customer_email, 'name': name,
 							   'discount_code': discount_code})
 			else:
-				voucher_list = self.get_voucher_list(crm_id)
+				# voucher_list = self.get_voucher_list(crm_id)
+				voucher_list = self.list_from_dict(self.get_voucher_dict(crm_id), True, 'vi')
 				return render(request, page_template,
 							  {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
 							   'discount_code': discount_code})
@@ -688,28 +679,34 @@ class MomoFix(BasePaymentViewVN):
 		if count_discount_code_applied:
 			self.code_applied(price_reducing_code)
 		discount_code = 'TELVIMO'
-		# voucher_json = {
-		# 	"name": "automated_voucher",
-		# 	"type": "subscription",
-		# 	"value": membership,
-		# 	"quantity": 1,
-		# 	"expire_at": '30180914',
-		# 	"number_of_uses": 1,
-		# 	"allow_multiple": True,
-		# 	"discount": str(discount_percent),
-		# 	"prefix": str(discount_code).replace(" ", "_"),
-		# 	"price": float(total_amount)
-		# }
-		# session_token = self.get_session_token()
-		# voucher_list = self.get_voucher(session_token, voucher_json)
-		voucher_list = self.gen_voucher_list(membership, 1, discount_percent, discount_code, total_amount)
-		print(voucher_list)
+
+		voucher_dict = self.gen_voucher_list(membership, 1, discount_percent, discount_code, total_amount)
+		print(voucher_dict)
 		now = datetime.datetime.now()
 		formatted_date = now.strftime("%Y-%m-%d")
 		month = now.strftime("%m")
+
+		self.send_email(customer_name, customer_email, self.list_from_dict(voucher_dict, True, 'vi'), discount_code,'VN')
+		for membership, voucher_list in voucher_dict.items():
+			fpt.send_to_fpt(customer_name, customer_email, voucher_list, phone, str(membership), 'MOMO')
+
 		if _type == 'DEAL':
-			zoho.update_payment_deal_on_zoho(tx, voucher_list, 'MOMO')
+			zoho.update_payment_deal_on_zoho(tx, self.list_from_dict(voucher_dict), 'MOMO')
 			if rev_sheet_record:
+				for membership, voucher_list in voucher_dict.items():
+					self.post_to_rev_tracking(tx, discount_percent, voucher_list, customer_email, str(discount_code),
+											  str(membership), total_amount, 'IPN', phone, 'MOMO',
+											  formatted_date=formatted_date, month=month,
+											  price_reducing_code=price_reducing_code)
+					self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code),
+										str(membership), total_amount, 'IPN', phone, 'MOMO',
+										formatted_date=formatted_date, month=month,
+										price_reducing_code=price_reducing_code)
+					self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code),
+										  str(membership))
+		else:
+			zoho.convert_lead_to_deal(tx, 'Momo', vnd_amount, customer_name, self.list_from_dict(voucher_dict))
+			for membership, voucher_list in voucher_dict.items():
 				self.post_to_rev_tracking(tx, discount_percent, voucher_list, customer_email, str(discount_code),
 										  str(membership), total_amount, 'IPN', phone, 'MOMO',
 										  formatted_date=formatted_date, month=month,
@@ -719,24 +716,10 @@ class MomoFix(BasePaymentViewVN):
 									formatted_date=formatted_date, month=month,
 									price_reducing_code=price_reducing_code)
 				self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code),
-									  str(membership))
-		else:
-			self.post_to_rev_tracking(tx, discount_percent, voucher_list, customer_email, str(discount_code),
-									  str(membership), total_amount, 'IPN', phone, 'MOMO',
-									  formatted_date=formatted_date, month=month,
-									  price_reducing_code=price_reducing_code)
-			self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code),
-								str(membership), total_amount, 'IPN', phone, 'MOMO',
-								formatted_date=formatted_date, month=month,
-								price_reducing_code=price_reducing_code)
-			self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code),
-							  str(membership))
-			zoho.convert_lead_to_deal(tx, 'Momo', vnd_amount, customer_name, voucher_list)
-		self.send_email(customer_name, customer_email, voucher_list, discount_code, 'VN')
-		fpt.send_to_fpt(customer_name, customer_email, voucher_list, phone, str(membership), 'MOMO')
+								  str(membership))
 
 		return render(request, 'pages/paypal-vn.html',
-					  {"voucher_list": voucher_list, "customer_email": customer_email, 'name': customer_name,
+					  {"voucher_list": self.list_from_dict(voucher_dict, True, 'vi'), "customer_email": customer_email, 'name': customer_name,
 					   'discount_code': discount_code})
 
 
@@ -778,33 +761,35 @@ class PayooFix(BasePaymentViewVN):
 		if count_discount_code_applied:
 			self.code_applied(price_reducing_code)
 		discount_code = 'TELVIPA'
-		# voucher_json = {
-		# 	"name": "automated_voucher",
-		# 	"type": "subscription",
-		# 	"value": membership,
-		# 	"quantity": 1,
-		# 	"expire_at": '30180914',
-		# 	"number_of_uses": 1,
-		# 	"allow_multiple": True,
-		# 	"discount": str(discount_percent),
-		# 	"prefix": str(discount_code).replace(" ", "_"),
-		# 	"price": float(total_amount)
-		# }
-		# session_token = self.get_session_token()
-		# voucher_list = self.get_voucher(session_token, voucher_json)
-		voucher_list = self.gen_voucher_list(membership, 1, discount_percent, discount_code, total_amount)
-		print(voucher_list)
-		self.send_email(customer_email, customer_email, voucher_list, discount_code, country)
-		fpt.send_to_fpt(customer_name, customer_email, voucher_list,
-						phone, str(membership), 'PAYOO')
+
+		voucher_dict = self.gen_voucher_list(membership, 1, discount_percent, discount_code, total_amount)
+		print(voucher_dict)
+		now = datetime.datetime.now()
+		formatted_date = now.strftime("%Y-%m-%d")
+		month = now.strftime("%m")
+
+		self.send_email(customer_email, customer_email, self.list_from_dict(voucher_dict, True, 'vi'), discount_code, country)
+		for membership, voucher_list in voucher_dict.items():
+			fpt.send_to_fpt(customer_name, customer_email, voucher_list, phone, str(membership), 'PAYOO')
 		if _type == 'DEAL':
-			zoho.update_payment_deal_on_zoho(tx, voucher_list, 'PAYOO')
+			zoho.update_payment_deal_on_zoho(tx, self.list_from_dict(voucher_dict), 'PAYOO')
 			if rev_sheet_record:
+				for membership, voucher_list in voucher_dict.items():
+					self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code),
+										  str(membership))
+					self.post_to_rev_tracking(tx, discount_percent, voucher_list, customer_email, str(discount_code),
+											  str(membership), total_amount, 'IPN', phone, 'PAYOO',
+											  formatted_date=formatted_date, month=month,
+											  price_reducing_code=price_reducing_code)
+					self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code),
+										str(membership), total_amount, 'IPN', phone, 'PAYOO',
+										formatted_date=formatted_date, month=month,
+										price_reducing_code=price_reducing_code)
+		else:
+			zoho.convert_lead_to_deal(tx, 'Payoo', vnd_amount, customer_name, self.list_from_dict(voucher_dict))
+			for membership, voucher_list in voucher_dict.items():
 				self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code),
 									  str(membership))
-				now = datetime.datetime.now()
-				formatted_date = now.strftime("%Y-%m-%d")
-				month = now.strftime("%m")
 				self.post_to_rev_tracking(tx, discount_percent, voucher_list, customer_email, str(discount_code),
 										  str(membership), total_amount, 'IPN', phone, 'PAYOO',
 										  formatted_date=formatted_date, month=month,
@@ -813,21 +798,7 @@ class PayooFix(BasePaymentViewVN):
 									str(membership), total_amount, 'IPN', phone, 'PAYOO',
 									formatted_date=formatted_date, month=month,
 									price_reducing_code=price_reducing_code)
-		else:
-			self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code),
-								  str(membership))
-			now = datetime.datetime.now()
-			formatted_date = now.strftime("%Y-%m-%d")
-			month = now.strftime("%m")
-			self.post_to_rev_tracking(tx, discount_percent, voucher_list, customer_email, str(discount_code),
-									  str(membership), total_amount, 'IPN', phone, 'PAYOO',
-									  formatted_date=formatted_date, month=month,
-									  price_reducing_code=price_reducing_code)
-			self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code),
-								str(membership), total_amount, 'IPN', phone, 'PAYOO',
-								formatted_date=formatted_date, month=month,
-								price_reducing_code=price_reducing_code)
-			zoho.convert_lead_to_deal(tx, 'Payoo', vnd_amount, customer_name, voucher_list)
+
 		return render(request, page_template,
-					  {"voucher_list": voucher_list, "customer_email": customer_email, 'name': customer_name,
+					  {"voucher_list": self.list_from_dict(voucher_dict, True, 'vi'), "customer_email": customer_email, 'name': customer_name,
 					   'discount_code': discount_code})

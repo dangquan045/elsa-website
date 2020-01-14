@@ -111,16 +111,18 @@ let saveLead = function(name, phone, email, callback) {
 			success: function (result) {
 				// loading.hide()
 				payment.record_id = result.record_id
-				payment.orderInformation = {
-					record_id: result.record_id,
-					email: payment.information.email,
-					name: payment.information.name,
-					phone: payment.information.phone,
-					discount_code: payment.information.discount_code,
-					type: 'LEAD',
-					membership: payment.information.membership,
+				if (result.record_id) {
+					payment.orderInformation = {
+						record_id: result.record_id,
+						email: payment.information.email,
+						name: payment.information.name,
+						phone: payment.information.phone,
+						discount_code: payment.information.discount_code,
+						type: 'LEAD',
+						membership: payment.information.membership,
+					}
+					callback();
 				}
-				callback();
 			}
 		});
 	}

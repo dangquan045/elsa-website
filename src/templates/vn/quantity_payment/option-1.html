@@ -400,6 +400,10 @@
 		}
 	}
 	payment.process = function () {
+		let fNameCustomerForm = $('input[name="fNameCsf"]'),
+			lNameCustomerForm = $('input[name="lNameCsf"]'),
+			emailCustomerForm = $('input[name="emailCsf"]');
+			
 		let name = fNameCustomerForm.val(),
 			phone = lNameCustomerForm.val(),
 			email = emailCustomerForm.val();
