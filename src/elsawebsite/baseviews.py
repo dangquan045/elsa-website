@@ -411,7 +411,7 @@ class BasePaymentView(BaseView):
                 return list(flatten(data.values()))
             else:
                 data_new = []
-                for key, value in data:
+                for key, value in data.items():
                     data_new.extend([f'{v} ({BasePaymentView.translate(key, lang)})' for v in value])
                 return data_new
         else:

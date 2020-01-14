@@ -1,4 +1,6 @@
 import os
+import time
+
 import requests
 import json
 import logging
@@ -19,11 +21,14 @@ def login_to_fpt():
         res = response.json()
         if res['status'] == 'success':
             token = res['data']['token']
+        else:
+            raise ValueError('Can not login to sms server')
     except json.decoder.JSONDecodeError:
         logger.warning('login fail, response can not be serialize')
     except Exception as e:
         token = ''
         logger.exception('login_to_fpt')
+        raise e
 
     return token
 
@@ -31,15 +36,23 @@ def login_to_fpt():
 _fpt_token = login_to_fpt()
 
 
-def cal_fpt_sms_api(api_path, body):
+def cal_fpt_sms_api(api_path, body, retry=0):
     global _fpt_token
     headers = {"Authorization": 'Bearer %s' % _fpt_token}
     url = f'{settings.SMS_SERVICE_URL}/{api_path}'
     response = requests.post(url, headers=headers, json=body)
     if response.status_code == 401:
         _fpt_token = login_to_fpt()
-        headers = {"Authorization": 'Bearer %s' % _fpt_token}
-        return requests.post(url, headers=headers, json=body)
+        # headers = {"Authorization": 'Bearer %s' % _fpt_token}
+        # return requests.post(url, headers=headers, json=body)
+        if retry < 3:
+            return cal_fpt_sms_api(api_path, body, retry=retry + 1)
+    elif response.status_code == 429:
+        logger.warning(f'Too many requests to sms server {response.headers}')
+        if retry < 3:
+            retry_after = int(response.headers.get('Retry-After', 1))
+            time.sleep(retry_after)  # sleep for headers['Retry-After']
+            return cal_fpt_sms_api(api_path, body, retry=retry + 1)
     else:
         return response
 
@@ -112,8 +125,11 @@ if __name__=="__main__":
     # if res['status'] == 'success':
     #     token = res['data']['token']
     #     print(token)
-    _fpt_api_url = 'http://sms.elsanow.co/api/v1/orders/41575/update-delivery-status'
-    _body = {"delivery_status": 'test'}
-    _headers = {"Authorization": 'Bearer %s' % 'token'}
-    _response = requests.post(_fpt_api_url, headers=_headers, json=_body)
-    print(_response.status_code == 401)
+    def test_token_fail():
+        _fpt_api_url = 'http://sms.elsanow.co/api/v1/orders/41575/update-delivery-status'
+        _body = {"delivery_status": 'test'}
+        _headers = {"Authorization": 'Bearer %s' % 'token'}
+        _response = requests.post(_fpt_api_url, headers=_headers, json=_body)
+        assert _response.status_code == 401
+
+    test_token_fail()
