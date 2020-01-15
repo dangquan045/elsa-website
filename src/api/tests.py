@@ -50,7 +50,9 @@ class ChatTestCase(TestCase):
 				"sessions": 1,
 				"last_visited_block_name": "LEAD FORM",
 				"last_visited_block_id": "5dda402e137ee50001003285",
-				"last_clicked_button_name": "Gói Học 1 Năm"
+				"last_clicked_button_name": "Gói Học 1 Năm",
+				"CRMID": "",
+				"status": "New"
 			}
 			ChatFuelModel.objects.create(**x)
 
