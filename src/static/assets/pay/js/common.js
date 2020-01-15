@@ -24,8 +24,9 @@ let changeTabSection = function(){
 	tabBarSection2.addClass('active');
 	customerInfo.removeClass('hidden');
 	mainContainer.addClass('pd-134');
+	payment.method = $('.payment-gr > ul > li.active').attr('data-type');
+	check_discount_30();
 };
-var payment = {'method':'payoo'};
 //Collapse Payment Type
 let collapsePaymentType = function(){
 	let paymentType = $('.payment-gr > ul > li');
@@ -34,6 +35,7 @@ let collapsePaymentType = function(){
 		e.preventDefault();
 		let $self = $(this);
 		payment.method = $self.attr('data-type');
+		check_discount_30();
 		paymentType.removeClass('active');
 		$self.addClass('active');
 		$('body,html').animate({

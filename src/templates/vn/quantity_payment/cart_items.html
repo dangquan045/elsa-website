@@ -1,4 +1,4 @@
-{% with membership='lifetime_membership' product_name='Gói trọn đời' product_price='1.965.000' %}
+{% with membership='lifetime_membership' product_name='Gói trọn đời' product_price='1.995.000' %}
     {% include "vn/quantity_payment/cart_item.html" %}
 {% endwith %}
 {% with membership='one_year_credit' product_name='Gói một năm' product_price='895.000' %}
@@ -66,7 +66,7 @@
         width: 30%;
         text-align: right;
         position: relative;
-        right: -8px;
+        right: -4px;
     }
     @media (max-width: 767px) {
         .cart-item-end {
@@ -82,11 +82,27 @@
         'lifetime_membership': 0,
     }
     function calculateTotalMoney(discount_money) {
-        var temp = quantity.one_year_credit * 895000 + quantity.lifetime_membership * 1965000;
+        var temp = quantity.one_year_credit * 895000 + quantity.lifetime_membership * 1995000;
         return Math.max(0, temp + discount_money);
     }
     function buildMembership() {
         return `${quantity.lifetime_membership} x lifetime_membership and ${quantity.one_year_credit} x one_year_credit`
+    }
+    function get_discount_amount() {
+        return parseInt($('#discount-30').text().replace(/\./g, '').replace(' ₫', ''));
+    }
+    function update_total_money() {
+        var discount_money = get_discount_amount();
+        var total_money = calculateTotalMoney(discount_money);
+        $('.total').text(total_money.toLocaleString('it-IT', {style: 'currency', currency: 'VND'}));
+    }
+    let check_discount_30 = function() {
+        if ((payment.method === 'payoo' || payment.method === 'momo') && (quantity['one_year_credit'] > 0 || quantity['lifetime_membership'] > 0)) {
+            $('#discount-30').text('-30.000 ₫');
+        } else {
+            $('#discount-30').text('0 ₫');
+        }
+        update_total_money();
     }
 	$('.quantity > div > a').on('click', function () {
 		tmp = $(this);
@@ -107,13 +123,13 @@
         var old_money = parseInt(quantity_part.next().text().replace(/\./g, '').replace(' ₫', ''));
         quantity_part.next().text(money.toLocaleString('it-IT', {style: 'currency', currency: 'VND'}));
         
-        var discount_money = parseInt($('#discount-30').text().replace(/\./g, '').replace(' ₫', ''));
-        if (total_money > 0) {
-            total_money = Math.max(0, total_money + money - old_money);
-        } else {
-            total_money = Math.max(0, money + discount_money);
-        }
+        // var discount_money = get_discount_amount();
+        // if (total_money > 0) {
+        //     total_money = Math.max(0, total_money + money - old_money);
+        // } else {
+        //     total_money = Math.max(0, money + discount_money);
+        // }
         // console.log(total_money, calculateTotalMoney(discount_money));
-        $('.total').text(total_money.toLocaleString('it-IT', {style: 'currency', currency: 'VND'}))
+        check_discount_30();
 	})
 </script>
