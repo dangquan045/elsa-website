@@ -89,7 +89,7 @@ def cal_fpt_sms_api(api_path, body, retry=0):
 
 
 def send_to_fpt(name, email, voucher_list, phone, membership, payment_method):
-    token = login_to_fpt()
+    token = login_to_fpt()  # login here will generate new token, it is ok since function only trigger when user pay
     if token:
         for voucher in voucher_list:
             fpt_api_url = 'api/v1/orders/create-order'
@@ -102,7 +102,7 @@ def send_to_fpt(name, email, voucher_list, phone, membership, payment_method):
 
 
 def send_to_fpt_cod(name, email, phone, membership, deal_id, stage):
-    token = login_to_fpt()
+    token = login_to_fpt()  # login here will generate new token, it is ok since function only use for manual create sms order
     if token:
         fpt_api_url = 'api/v1/orders/create-order'
         body = {"phone": phone, "payment_method": 'COD', "email": email, "name": name, "payment_status": 0,
