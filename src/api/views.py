@@ -249,7 +249,9 @@ class IntegrationChatBotView(View):
                     signed_up=data['signed_up'],
                     last_visited_block_name=data['last_visited_block_name'],
                     last_visited_block_id=data['last_visited_block_id'],
-                    last_clicked_button_name=data['last_clicked_button_name']
+                    last_clicked_button_name=data['last_clicked_button_name'],
+                    status="New",
+                    CRMID=""
                 )
             except KeyError as e:
                 logger.error(f'Wrong key!!!!!!!! {e}')
@@ -266,7 +268,7 @@ class IntegrationChatBotView(View):
             return HttpResponse(json.dumps(
                 {
                     'msg': 'Get information chatfuel',
-                    'data': data
+                    'data': {**data, "status": "New", "CRMID": ""}
                 }), content_type='application/json', status=200)
         except Exception as e:
             logger.exception('/api/integration-chatbot :: Server Error')
