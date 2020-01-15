@@ -75,6 +75,7 @@ def post_to_giaohang(client_info, crm_id):
             }
         }
         giaohang_response = requests.post(url + endpoint, json=data, headers=headers)
+        logger.info(f'post_to_giaohang: crm_id {crm_id} with info {json.loads(giaohang_response.text)}')
         shipment_status = json.loads(giaohang_response.text)['success']
         status = "Success"
         if not shipment_status:

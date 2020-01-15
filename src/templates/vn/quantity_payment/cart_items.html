@@ -1,7 +1,7 @@
-{% with product_name='Gói trọn đời' product_price='1.965.000' %}
+{% with membership='lifetime_membership' product_name='Gói trọn đời' product_price='1.965.000' %}
     {% include "vn/quantity_payment/cart_item.html" %}
 {% endwith %}
-{% with product_name='Gói một năm' product_price='895.000' %}
+{% with membership='one_year_credit' product_name='Gói một năm' product_price='895.000' %}
     {% include "vn/quantity_payment/cart_item.html" %}
 {% endwith %}
 <style>  
@@ -50,7 +50,7 @@
         
     }
     .cart-item-left {
-        width: 42%;
+        width: 38%;
     }
     
     .cart-item-middle {
@@ -59,19 +59,35 @@
         text-align: right;
     }
     .cart-item-right {
-        width: 25%;
+        width: 28%;
         text-align: right;
     }
     .cart-item-end {
         width: 30%;
         text-align: right;
         position: relative;
-        right: -2px;
+        right: -8px;
+    }
+    @media (max-width: 767px) {
+        .cart-item-end {
+            right: -4px;
+        } 
     }
 </style>
 <script>
     var tmp;
     var total_money = 0;
+    var quantity = {
+        'one_year_credit': 0,
+        'lifetime_membership': 0,
+    }
+    function calculateTotalMoney(discount_money) {
+        var temp = quantity.one_year_credit * 895000 + quantity.lifetime_membership * 1965000;
+        return Math.max(0, temp + discount_money);
+    }
+    function buildMembership() {
+        return `${quantity.lifetime_membership} x lifetime_membership and ${quantity.one_year_credit} x one_year_credit`
+    }
 	$('.quantity > div > a').on('click', function () {
 		tmp = $(this);
 		// console.log(tmp);
@@ -84,20 +100,20 @@
             count.val(Math.max(0, parseInt(count.val()) - 1));
             var quantity_part = tmp.parent().parent().parent();
         }
-        
-        var price = parseInt(quantity_part.prev().text().replace(/./g, '').replace(' ₫', ''));
+        quantity[count.attr('id')] = count.val();
+        var price = parseInt(quantity_part.prev().text().replace(/\./g, '').replace(' ₫', ''));
         var money = parseInt(count.val()) * price;
-        var old_money = parseInt(quantity_part.next().text().replace(/./g, '').replace(' ₫', ''));
+
+        var old_money = parseInt(quantity_part.next().text().replace(/\./g, '').replace(' ₫', ''));
         quantity_part.next().text(money.toLocaleString('it-IT', {style: 'currency', currency: 'VND'}));
         
-        var discount_money = parseInt($('#discount-30').text().replace(/./g, '').replace(' ₫', ''));
-        total_money = total_money + money - old_money;
+        var discount_money = parseInt($('#discount-30').text().replace(/\./g, '').replace(' ₫', ''));
         if (total_money > 0) {
-            total_money = total_money + money - old_money + discount_money;
+            total_money = Math.max(0, total_money + money - old_money);
         } else {
-            total_money = money - discount_money;
+            total_money = Math.max(0, money + discount_money);
         }
-        
-        $('#total-money').text(total_money.toLocaleString('it-IT', {style: 'currency', currency: 'VND'}))
+        // console.log(total_money, calculateTotalMoney(discount_money));
+        $('.total').text(total_money.toLocaleString('it-IT', {style: 'currency', currency: 'VND'}))
 	})
 </script>

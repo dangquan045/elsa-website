@@ -97,6 +97,7 @@ def get_client_info(record_id):
     headers = {"Authorization": "Zoho-oauthtoken " + token}
     try:
         response = requests.get(url, headers=headers)
+        logger.info(f"get_client_info(): getting record ID {record_id} - response {json.loads(response.text)}")
         json_response = json.loads(response.text)['data'][0]
         client_info["membership"] = json_response['Package_sold']
         client_info["pick_address"] = json_response["Pick_up_address_N_i_l_y_h_ng"]
@@ -110,7 +111,8 @@ def get_client_info(record_id):
         client_info["pick_name"] = json_response["Pick_Name"]
         client_info["pick_tel"] = json_response["Pick_Tel"]
     except Exception as e:
-        logger.exception(f"get_client_info(): getting record ID {record_id} from zoho failed: ")
+        logger.exception(f"get_client_info(): getting record ID {record_id} from zoho failed: {str(e)}")
+        return None
     return client_info
 
 
@@ -152,11 +154,11 @@ updating = []
 def wait_for_other_zoho_request_v1(fun_name='zoho request'):
     global updating
     count = 0
-    while len(updating) > 4:  # allow 5 request at once
+    while len(updating) > 14:  # allow 15 request at once
         _ = random.random()
         count += _
-        if count > 5:
-            logger.info(f'waiting {count} for other {fun_name}')
+        if round(count) % 60 == 1:
+            logger.info(f'waiting {count} for other {fun_name}, list ids: {updating}')
         time.sleep(_)
 
     new_id = str(uuid.uuid4())
@@ -176,7 +178,7 @@ def wait_for_other_zoho_request_v0(url, data, headers, fun_name='zoho request'):
     while is_updating:
         _ = random.random()
         count += _
-        if round(count) % 5 == 1:
+        if round(count) % 60 == 1:
             logger.info(f'waiting {count} for other {fun_name}')
         time.sleep(_)
 
@@ -201,7 +203,9 @@ def retry_put_zoho_with_new_token(response, url, data):
     return response
 
 
-def update_crm_field(crm_id, field, value, _type="LEAD", zoho_access_token=get_zoho_token()):
+def update_crm_field(crm_id, field, value, _type="LEAD", zoho_access_token=''):
+    if not zoho_access_token:
+        zoho_access_token = get_zoho_token()
     if value:
         if _type == "LEAD":
             url = "https://www.zohoapis.com/crm/v2/Leads/" + crm_id
@@ -229,16 +233,17 @@ def update_crm_field(crm_id, field, value, _type="LEAD", zoho_access_token=get_z
             return None
 
 
-def update_crm_field_lead(crm_id, field, value, zoho_access_token=get_zoho_token()):
+def update_crm_field_lead(crm_id, field, value, zoho_access_token=''):
     return update_crm_field(crm_id, field, value, _type="LEAD", zoho_access_token=zoho_access_token)
 
 
-def update_crm_field_deal(crm_id, field, value, zoho_access_token=get_zoho_token()):
+def update_crm_field_deal(crm_id, field, value, zoho_access_token=''):
     return update_crm_field(crm_id, field, value, _type="DEAL", zoho_access_token=zoho_access_token)
 
 
-def update_shipment_status(crm_id, delivery_status, reason='', zoho_access_token=get_zoho_token()):
-
+def update_shipment_status(crm_id, delivery_status, reason='', zoho_access_token=''):
+    if not zoho_access_token:
+        zoho_access_token = get_zoho_token()
     if delivery_status:
         url = "https://www.zohoapis.com/crm/v2/Deals/" + crm_id
         data = {
@@ -255,8 +260,8 @@ def update_shipment_status(crm_id, delivery_status, reason='', zoho_access_token
             logger.info(f'update_shipment_status {crm_id}')
             with wait_for_other_zoho_request_v1(fun_name='update_shipment_status'):
                 response = requests.put(url, json=data, headers=headers)
-                response = retry_put_zoho_with_new_token(response, url, data)
-                return response.text
+            response = retry_put_zoho_with_new_token(response, url, data)
+            return response.text
         except:
             logger.exception(f'update_shipment_status crm_id {crm_id}, delivery_status {delivery_status}')
             return None

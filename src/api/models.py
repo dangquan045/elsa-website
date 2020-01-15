@@ -1,6 +1,24 @@
 from django.db import models
 
-# Create your models here.
+
+class Raffle(models.Model):
+	email = models.CharField(max_length=60)
+
+	def __str__(self):
+		return self.number
+
+	@classmethod
+	def get(cls, number):
+		try:
+			return cls.objects.get(id=number)
+		except cls.DoesNotExist:
+			return None
+
+	@classmethod
+	def new(cls, email):
+		return cls.objects.create(email=email)
+
+
 class CodID(models.Model):
 	id = models.CharField(max_length=16, primary_key=True)
 	voucher_code = models.CharField(max_length=24, null=True, blank=True)

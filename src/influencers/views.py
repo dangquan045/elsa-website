@@ -8,21 +8,24 @@ logger = logging.getLogger(__name__)
 
 
 class InfluencerView(View):
+	influencers_by_country_templates = {
+		'VI': 'pages/misslan_template.html',
+		'JA': 'promo_campaigns/japan_template_newprice.html',
+		'IN': 'promo_campaigns/india_template.html', # India
+		'EN': 'promo_campaigns/english_template_newprice.html', # Global
+		'ID': 'promo_campaigns/indonesia_template.html' # Indoneisa
+	}
 	def get(self, request, influencer_id):
 		try:
 			influencer = Influencer.objects.get(influencer_id=str(influencer_id))
-			if influencer.country == 'VI':
-				template = 'pages/misslan_template.html'
-			elif influencer.country == 'JA':
-				template = 'promo_campaigns/japan_template_newprice.html'
-			elif influencer.country == 'IN':
-				template = 'promo_campaigns/india_template.html'
-			else:
-				template = 'promo_campaigns/english_template_newprice.html'
+			default_template = 'promo_campaigns/english_template_newprice.html'
+			template = self.influencers_by_country_templates.get(influencer.country, default_template)
+
 			if influencer.discount_code == "HANASLEXIS":
 				discount = "20%"
 			else:
 				discount = "0%"
+
 			context = {
 				"name": influencer.influencer_name,
 				"discount_code": influencer.discount_code,

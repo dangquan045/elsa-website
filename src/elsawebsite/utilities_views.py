@@ -68,19 +68,28 @@ class GiaoHang(View):
 		return render(request, 'vn/giaohang.html')
 
 	def post(self, request):
-		shipment_company = request.POST.get('shipping_company')
-		records = request.POST.get('record_id')
-		record_ids = records.split(",")
-		# strip white space
-		record_ids = [_id.strip() for _id in record_ids]
 		fail_records = {}
 		status = "Success"
 		labels = []
 
+		shipment_company = request.POST.get('shipping_company')
+		if not shipment_company:
+			status = 'Fail'
+			labels = []
+			fail_records = {}
+			return render(request, 'vn/giaohang.html', {"status": status, "msg": fail_records, "error": status, "labels": labels})
+		records = request.POST.get('record_id')
+		record_ids = records.split(",")
+		# strip white space
+		record_ids = [_id.strip() for _id in record_ids]
+
+		temp_client_infor = {}
 		for record_id in record_ids:
-			if record_id != '':
+			temp_client_infor[record_id] = self.get_client_info(record_id)
+		
+		for record_id, client_info in temp_client_infor.items():
+			if client_info:
 				try:
-					client_info = self.get_client_info(record_id)
 					if shipment_company == 'ghtk':
 						shipment_status, status, error = self.post_to_giaohang(client_info, record_id)
 						fail_records[record_id] = error
@@ -91,6 +100,10 @@ class GiaoHang(View):
 					status = "Fail"
 					error = str(e)
 					fail_records[record_id] = error
+			else:
+				status = "Fail"
+				fail_records[record_id] = 'Không lấy được thông tin hoặc đơn hàng không tồn tại trong CRM'
+
 		return render(request, 'vn/giaohang.html', {"status": status, "msg": fail_records, "error": status, "labels": labels})
 
 

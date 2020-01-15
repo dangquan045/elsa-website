@@ -1,6 +1,7 @@
 import re
 import uuid
 
+from django.contrib.admin.utils import flatten
 from django.http import HttpResponseRedirect, HttpResponse
 from django.shortcuts import render
 from django.utils.http import is_safe_url
@@ -25,7 +26,7 @@ from django.contrib.gis.geoip2 import GeoIP2
 from django.core.mail import EmailMultiAlternatives
 from django.template.loader import get_template
 from django.views import View
-from .utils import gsheet, zoho, payment_portal
+from .utils import gsheet, zoho, payment_portal, discount, interval
 from zohoelsa.models import Leads
 from discount.models import DiscountCode
 reader = GeoIP2(settings.GEOIP_PATH)
@@ -100,7 +101,7 @@ class BaseView(View):
             lead.address = address
             lead.save()
         except Exception as e:
-            logger.exception("Failed saving lead (id {record_id})")
+            logger.exception(f"Failed saving lead (id {record_id})")
 
     def update_lead_address_crm(self, *args, **kwargs):
         return zoho.update_lead_address(*args, **kwargs)
@@ -164,10 +165,7 @@ class BaseView(View):
             pass
 
 
-
-
 class BasePaymentView(BaseView):
-
     gsheet_client = None
     email_template_folder = 'emails'
     to_email = 'vien@elsanow.io'
@@ -232,11 +230,12 @@ class BasePaymentView(BaseView):
             else:
                 plaintext = get_template(f'{self.email_template_folder}/voucher-en.txt')
                 htmly = get_template(f'{self.email_template_folder}/voucher-en.html')
-            d = {'name': name, 'voucher_list': voucher_list, 'discount_code': discount_code, 'customer_email': to_email, **kwargs}
+            d = {'name': name, 'voucher_list': voucher_list, 'discount_code': discount_code, 'customer_email': to_email,
+                 **kwargs, **self.conditions(), **self.raffle(to_email)}
             print(d)
             subject, from_email = 'Welcome to ELSA Pro', settings.EMAIL_HOST_USER
             # to_list = ['vien@elsanow.io', to_email]
-            to_list = [to_email]
+            to_list = [to_email, self.to_email]
             text_content = plaintext.render(d)
             html_content = htmly.render(d)
             msg = EmailMultiAlternatives(subject, text_content, from_email, to_list)
@@ -269,8 +268,23 @@ class BasePaymentView(BaseView):
         response = table.query(
             KeyConditionExpression=Key('Transaction_ID').eq(tx)
         )
-        for i in range (0, response['Count']):
+        for i in range(0, response['Count']):
             voucher_list.append(response['Items'][0]['voucher'])
+        return voucher_list
+
+    def get_voucher_dict(self, tx):
+        voucher_list = {}
+        table = self.get_dynamodb_table()
+        response = table.query(
+            KeyConditionExpression=Key('Transaction_ID').eq(tx)
+        )
+        print(response['Items'], response['Count'])
+        for item in response['Items']:
+            key = item['membership_type']
+            if key in voucher_list:
+                voucher_list[key].append(item['voucher'])
+            else:
+                voucher_list[key] = [item['voucher']]
         return voucher_list
 
     def check_voucher_created(self, tx):
@@ -364,30 +378,110 @@ class BasePaymentView(BaseView):
         else:
             gsheet.post_to_gsheet_payoo(*args, **kwargs)
 
-    def bonus(self, price_reducing_code, membership=''):
-        bonus_vouchers = {
-            '1': {
-                'ma_qua_tang': 'ELSAPHIM',
-                'link_ap_dung': 'https://go.sendo.vn/ELSAPHIM',
-            },
-            '2': {
-                'ma_qua_tang': 'PHIMSENDO',
-                'link_ap_dung': 'https://go.sendo.vn/PHIMSENDO',
-            },
-        }
-        extra_kwargs = {}
-        if price_reducing_code == 'SENDO1':
-            if membership in ['six_months_credit', 'three_months_credit']:
-                extra_kwargs = bonus_vouchers['1']
-            elif membership in ['one_month_credit']:
-                extra_kwargs = bonus_vouchers['2']
-        return extra_kwargs
+    @staticmethod
+    def bonus(price_reducing_code, membership=''):
+        return discount.bonus(price_reducing_code, membership)
+
+    @staticmethod
+    def conditions():
+        return interval.conditions.generate_condition()
+
+    @staticmethod
+    def raffle(email):
+        return interval.conditions.raffle(email)
+
+    def gen_voucher_list(self, membership, quantity, discount_percent, discount_code, amt):
+        voucher_json = self.get_voucher_json(
+            membership, quantity, discount_percent, discount_code, amt)
+        session_token = self.get_session_token()
+        voucher_list = self.get_voucher(session_token, voucher_json)
+        return {membership: voucher_list}
+
+    @staticmethod
+    def translate(membership, lang):
+        if lang == 'vi':
+            return BasePaymentView.get_amount(membership)[0]
+        else:
+            return membership.replace('_', ' ')
+
+    @staticmethod
+    def list_from_dict(data, add_membership_info=False, lang='en'):
+        if type(data) is dict:
+            if not add_membership_info:
+                return list(flatten(data.values()))
+            else:
+                data_new = []
+                for key, value in data.items():
+                    if type(value) in (list, tuple):
+                        data_new.extend([f'{v} ({BasePaymentView.translate(key, lang)})' for v in value])
+                    else:
+                        data_new.extend([f'{value} ({BasePaymentView.translate(key, lang)})'])
+                return data_new
+        else:
+            return data
 
 
-class BasePaymentViewVN(BasePaymentView):
+class MultiMembership:
+    @staticmethod
+    def get_base_amount(membership, *args, **kwargs):
+        # return BaseView.get_amount(membership)
+        amount_order = '1995000'
+        order_description = 'Khóa học nói tiếng Anh ELSA Speak không giới hạn'
+        if membership == 'one_year_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 năm'
+            amount_order = '895000'
+        if membership == 'six_months_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
+            amount_order = '489000'
+        if membership == 'three_months_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 3 tháng'
+            amount_order = '289000'
+        if membership == 'one_month_credit':
+            order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 tháng'
+            amount_order = '99000'
+        return order_description, amount_order
+
+    @staticmethod
+    def break_memberships(membership):
+        _memberships = membership.split(' and ')
+        memberships = {}
+        for _ in _memberships:
+            info = _.split(' x ')
+            number, name = info if len(info) > 1 else (1, info[0])
+            memberships[name] = int(number)
+        return memberships
+
+    def get_amount(self, membership, *args, **kwargs):
+        memberships = self.break_memberships(membership)
+        result = {}
+        discount_payoo_momo = 0
+        for name in memberships:
+            order_description, amount_order = self.get_base_amount(name)
+            result[name] = (order_description, amount_order)
+            if name in ('one_year_credit', 'lifetime_membership'):
+                discount_payoo_momo = -30000
+
+        order_description = ' and '.join(
+            [f'{memberships[name]} x {result[name][0]}' for name in memberships if memberships[name]])
+        amount_order = sum([int(result[name][1]) * memberships[name] for name in memberships]) + discount_payoo_momo
+        return order_description, str(amount_order)
+
+
+class BasePaymentViewVN(MultiMembership, BasePaymentView):
     email_template_folder = 'emails/payment-new'
     to_email = 'cs@elsanow.io'
     method = 'payoo'
+
+    def gen_voucher_list(self, membership, quantity, discount_percent, discount_code, amt):
+        session_token = self.get_session_token()
+        memberships = self.break_memberships(membership)
+        voucher_list = {}
+        for name in memberships:
+            order_description, amount_order = self.get_base_amount(name)
+            voucher_json = self.get_voucher_json(
+                membership, quantity, discount_percent, discount_code, amount_order)
+            voucher_list[name] = self.get_voucher(session_token, voucher_json)
+            return voucher_list
 
 
 @log_cookie_all_view_function
@@ -398,7 +492,6 @@ class BaseLead(BaseView):
     utm_source_default = ''
     lead_source_default = ''
     prefix_default = 'TELVI'
-    get_api = 'momo_url'
     allow_discount = True
     allow_paypal = True
     not_allow_cod = False
@@ -493,7 +586,9 @@ class BaseLead(BaseView):
 
 
 @log_cookie_all_view_function
-class BaseLeadView(BaseLead):
+class BaseLeadView(MultiMembership, BaseLead):
+    get_api = 'momo_url'  # (default) lead view can update momo url when price change (discount)
+
     def get(self, request):
         if self.get_api == 'momo_url' and request.GET.get('record_id'):
             pay_url = self.get_momo_pay_url(request)
