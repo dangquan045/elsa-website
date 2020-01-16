@@ -1,5 +1,5 @@
 from dhl.models import Shipment
-from dhl.config import dhl_request, delivery_status, delivery_status_sms_code
+from dhl import config
 from django.http import HttpResponse
 from django.shortcuts import render
 from django.views import View
@@ -25,7 +25,7 @@ class TestDHL(View):
 
     def get(self, request):
         print(get_token())
-        dhl_fields = fill_dhl_request(dhl_request, self.client_info, "12345678")
+        dhl_fields = fill_dhl_request(config.dhl_request, self.client_info, "12345678")
         print(dhl_fields)
         post_to_dhl(dhl_fields)
         return render(request, 'pages/about.html')
@@ -41,9 +41,9 @@ class Tracking(View):
         _count = 0
         for _id in shipment_status:
             crm_id = _id.replace("VNBWA", "")
-            status = delivery_status.get(shipment_status[_id])
+            status = config.delivery_status.get(shipment_status[_id])
             _count += fpt.update_sms_delivery_status(crm_id, shipment_status[_id],
-                                                     delivery_status_sms_code.get(shipment_status[_id], status))
+                                                     config.delivery_status_sms_code.get(shipment_status[_id], status))
             if _count > 5:  # throttling here to prevent crashing sms server
                 time.sleep(1)
                 _count = 0
@@ -53,7 +53,7 @@ class Tracking(View):
         zoho_access_token = zoho.get_zoho_token()
         for _id in shipment_status:
             crm_id = _id.replace("VNBWA", "")
-            response = zoho.update_shipment_status(crm_id, delivery_status.get(shipment_status[_id]),
+            response = zoho.update_shipment_status(crm_id, config.delivery_status.get(shipment_status[_id]),
                                                    zoho_access_token=zoho_access_token)
             logger.debug("update zoho response: %s" % response)
             if response and shipment_status[_id] == '77222':
@@ -81,6 +81,82 @@ class Tracking(View):
         for chunk in chunks:
             shipment_status = self.get_tracking_status(chunk)
             # TODO: only update order with status changed
+            self.update(shipment_status)
+
+        return HttpResponse(json.dumps({'status': 200}),
+                            content_type='application/json',
+                            status=200
+                            )
+
+
+class NewTracking(View):
+    def update(self, shipment_status):
+        _count = 0
+        for _id in shipment_status:
+            status_name = config.delivery_status.get(shipment_status[_id])
+            delivery_status_on_sms = config.delivery_status_sms_code.get(shipment_status[_id], status_name)
+            order_id = self.is_status_changed(_id, shipment_status[_id], delivery_status_on_sms)
+            if order_id:
+                self.update_zoho(_id, status_name)
+                if self.is_sms_needed(_id, shipment_status[_id], delivery_status_on_sms):
+                    _count += self.update_sms_delivery_status(_id, shipment_status[_id], delivery_status_on_sms)
+                    if _count > 5:  # throttling here to prevent crashing sms server
+                        time.sleep(1)
+                        _count = 0
+
+    @staticmethod
+    def is_sms_needed(dhl_id, delivery_status, delivery_status_on_sms):
+        if delivery_status_on_sms not in ('out_for_delivery', 'delivering'):
+            return 0
+
+    @staticmethod
+    def is_status_changed(dhl_id, delivery_status, delivery_status_on_sms):
+        try:
+            t = Shipment.objects.get(dhl_id=dhl_id)
+            order_id = t.fpt_sms_order_id
+            if order_id and delivery_status != t.delivery_status:
+                logger.info(f'update_delivery_status: crm_id {dhl_id.replace("VNBWA", "")} - sms_order_id {order_id}')
+                t.delivery_status = delivery_status
+                t.delivery_message = delivery_status_on_sms
+                if delivery_status == '77222':
+                    t.remitted = True
+                t.save()
+                return order_id
+        except Shipment.DoesNotExist:
+            logger.warning(f'update_sms_delivery_status: dhl_id {dhl_id} not in Shipment table')
+        return 0
+
+    @staticmethod
+    def update_sms_delivery_status(order_id, delivery_status, delivery_status_on_sms):
+        return fpt.update_sms_delivery_status_api(order_id, delivery_status, delivery_status_on_sms)
+
+    @staticmethod
+    def update_zoho(_id, status_name):
+        crm_id = _id.replace("VNBWA", "")
+        zoho.update_shipment_status(crm_id, status_name)
+
+    @staticmethod
+    def get_tracking_status(chunk):
+        return get_tracking_status(chunk)
+
+    @staticmethod
+    def query():
+        shipment_ids = []
+        queryset = Shipment.objects.filter(
+            remitted=False, partner=None).values_list('dhl_id', flat=True)
+
+        for query in queryset:
+            shipment_ids.append(query)
+        return shipment_ids
+
+    def get(self, request):
+        shipment_ids = self.query()
+        chunks = [shipment_ids[x:x + 100] for x in range(0, len(shipment_ids), 99)]
+
+        zoho.get_zoho_token(refresh=True)  # refresh token to avoid token expired
+
+        for chunk in chunks:
+            shipment_status = self.get_tracking_status(chunk)
             self.update(shipment_status)
 
         return HttpResponse(json.dumps({'status': 200}),

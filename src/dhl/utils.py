@@ -48,7 +48,7 @@ def get_tracking_status_helper(res):
             status = item["events"][0]["status"]
             shipment_status[_id] = status
     except Exception as e:
-        logging.error(f'{e}')
+        logging.exception('get_tracking_status from dhl')
     return shipment_status
 
 
@@ -64,9 +64,10 @@ def get_tracking_status(shipment_ids):
                                  headers=headers,
                                  json=tracking_request
                                  )
+        return get_tracking_status_helper(response.text)
     except Exception as e:
-        logging.exception(e)
-    return get_tracking_status_helper(response.text)
+        logging.exception('get_tracking_status from dhl')
+        return {}
 
 
 def fill_dhl_request(dhl_fields, client_info, crm_id):
