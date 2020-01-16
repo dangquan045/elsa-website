@@ -38,7 +38,7 @@ class Tweak:
 class MomoTweak(Tweak):
     @staticmethod
     def create_order_no(crm_id):
-        return f'{crm_id}_END_ORDER_NO_{uuid.uuid4()}'
+        return f'{crm_id}_END_ORDER_NO_{str(uuid.uuid4())[:8]}'
 
     @staticmethod
     def get_user_info(order_no):

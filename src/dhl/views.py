@@ -31,61 +31,66 @@ class TestDHL(View):
         return render(request, 'pages/about.html')
 
 
-class Tracking(View):
-    def update(self, *args):
-        self.update_sms_delivery_status(*args)
-        return self.update_zoho(*args)
-
-    @staticmethod
-    def update_sms_delivery_status(shipment_status):
-        _count = 0
-        for _id in shipment_status:
-            crm_id = _id.replace("VNBWA", "")
-            status = config.delivery_status.get(shipment_status[_id])
-            _count += fpt.update_sms_delivery_status(crm_id, shipment_status[_id],
-                                                     config.delivery_status_sms_code.get(shipment_status[_id], status))
-            if _count > 5:  # throttling here to prevent crashing sms server
-                time.sleep(1)
-                _count = 0
-
-    @staticmethod
-    def update_zoho(shipment_status):
-        zoho_access_token = zoho.get_zoho_token()
-        for _id in shipment_status:
-            crm_id = _id.replace("VNBWA", "")
-            response = zoho.update_shipment_status(crm_id, config.delivery_status.get(shipment_status[_id]),
-                                                   zoho_access_token=zoho_access_token)
-            logger.debug("Cronjob dhl - update zoho response: %s" % response)
-            if response and shipment_status[_id] == '77222':
-                try:
-                    t = Shipment.objects.get(dhl_id=_id)
-                    t.remitted = True
-                    t.save()
-                except Exception as e:
-                    logger.exception('Cronjob dhl - update shipment object')
-
-    @staticmethod
-    def get_tracking_status(chunk):
-        return get_tracking_status(chunk)
-
-    def get(self, request):
-        shipment_ids = []
-        queryset = Shipment.objects.filter(
-            remitted=False, partner=None).values_list('dhl_id', flat=True)
-
-        for query in queryset:
-            shipment_ids.append(query)
-
-        chunks = [shipment_ids[x:x+100] for x in range(0, len(shipment_ids), 99)]
-
-        for chunk in chunks:
-            shipment_status = self.get_tracking_status(chunk)
-            self.update(shipment_status)
-
-        return HttpResponse(json.dumps({'status': 200}),
-                            content_type='application/json',
-                            status=200
-                            )
+# class Tracking(View):
+#     def update(self, *args):
+#         self.update_sms_delivery_status(*args)
+#         return self.update_zoho(*args)
+#
+#     @staticmethod
+#     def update_sms_delivery_status(shipment_status):
+#         _count = 0
+#         for _id in shipment_status:
+#             crm_id = _id.replace("VNBWA", "")
+#             status = config.delivery_status.get(shipment_status[_id])
+#             _count += fpt.update_sms_delivery_status(crm_id, shipment_status[_id],
+#                                                      config.delivery_status_sms_code.get(shipment_status[_id], status))
+#             if _count > 5:  # throttling here to prevent crashing sms server
+#                 time.sleep(1)
+#                 _count = 0
+#
+#     @staticmethod
+#     def update_zoho(shipment_status):
+#         zoho_access_token = zoho.get_zoho_token()
+#         for _id in shipment_status:
+#             crm_id = _id.replace("VNBWA", "")
+#             response = zoho.update_shipment_status(crm_id, config.delivery_status.get(shipment_status[_id]),
+#                                                    zoho_access_token=zoho_access_token)
+#             logger.debug("Cronjob dhl - update zoho response: %s" % response)
+#             if response and shipment_status[_id] == '77222':
+#                 try:
+#                     t = Shipment.objects.get(dhl_id=_id)
+#                     t.remitted = True
+#                     t.save()
+#                 except Exception as e:
+#                     logger.exception('Cronjob dhl - update shipment object')
+#
+#     @staticmethod
+#     def get_tracking_status(chunk):
+#         return get_tracking_status(chunk)
+#
+#     def get(self, request):
+#         shipment_ids = []
+#         queryset = Shipment.objects.filter(
+#             remitted=False, partner=None).values_list('dhl_id', flat=True)
+#
+#         for query in queryset:
+#             shipment_ids.append(query)
+#
+#         chunks = [shipment_ids[x:x+100] for x in range(0, len(shipment_ids), 99)]
+#
+#         for chunk in chunks:
+#             shipment_status = self.get_tracking_status(chunk)
+#             self.update(shipment_status)
+#
+#         return HttpResponse(json.dumps({'status': 200}),
+#                             content_type='application/json',
+#                             status=200
+#                             )
+#
+#
+# class SMSTracking(Tracking):
+#     def update(self, *args):
+#         return self.update_sms_delivery_status(*args)
 
 
 class NewTracking(View):
@@ -144,9 +149,21 @@ class NewTracking(View):
 
     @staticmethod
     def query():
+        """ No need to care about below status
+            "77239": "Return shipment being processed"
+            "77307": "Return sorted to delivery facility *",
+            "77467": "Return processed at delivery facility *",
+            "77300": "Return shipment has depart facility",
+            "77298": "Return shipment arrived at facility",
+            "77232": "Return shipment out for delivery"
+            "77174": "Return shipment was successfully delivered"
+            "77222": "Cod amount has been remitted
+            "77272": "Shipment cancelled by customer" (đối với đơn đăng bị sai thông tin nên Shop cancel)
+        """
         shipment_ids = []
-        queryset = Shipment.objects.filter(
-            remitted=False, partner=None).values_list('dhl_id', flat=True)
+        queryset = Shipment.objects.filter(remitted=False, partner=None).exclude(
+            delivery_status__in=('77222', '77272', '77239', '77307', '77467', '77300', '77298', '77232', '77174')
+        ).values_list('dhl_id', flat=True)
 
         for query in queryset:
             shipment_ids.append(query)
@@ -167,8 +184,3 @@ class NewTracking(View):
                             content_type='application/json',
                             status=200
                             )
-
-
-class SMSTracking(Tracking):
-    def update(self, *args):
-        return self.update_sms_delivery_status(*args)
