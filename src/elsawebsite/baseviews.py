@@ -477,10 +477,10 @@ class BasePaymentViewVN(MultiMembership, BasePaymentView):
         memberships = self.break_memberships(membership)
         voucher_list = {}
         for name in memberships:
-            order_description, amount_order = self.get_base_amount(name)
-            amount_order = self.convert_vnd_to_usd(amount_order)
+            order_description, vn_amount_order = self.get_base_amount(name)
+            usd_amount_order = self.convert_vnd_to_usd(vn_amount_order)
             voucher_json = self.get_voucher_json(
-                membership, quantity, discount_percent, discount_code, amount_order)
+                membership, quantity, discount_percent, discount_code, usd_amount_order)
             voucher_list[name] = self.get_voucher(session_token, voucher_json)
             return voucher_list
 
