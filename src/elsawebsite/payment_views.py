@@ -421,8 +421,8 @@ class PayooNotify(BasePaymentViewVN):
 
 				quantity = 1
 				discount_percent = self.get_discount_percent(str(membership), float(total_amount))
-				discount_code = '%sPA' % discount_code
-
+				discount_code = f'{discount_code}PA' if discount_code != "" else 'TELVIPA'
+				
 				if not voucher_created:
 					self.code_applied(price_reducing_code)
 					voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, total_amount)
@@ -585,8 +585,8 @@ class MomoReturn(BasePaymentViewVN):
 
 			quantity = 1
 			discount_percent = self.get_discount_percent(str(membership), float(amount))
-			discount_code = '%sMO' % discount_code
-
+			discount_code = f'{discount_code}MO' if discount_code != "" else 'TELVIMO'
+	
 			crm_id = payment_portal.MomoTweak.get_user_info(order_id)
 			try:
 				voucher_created = self.check_voucher_created(crm_id)
