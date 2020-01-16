@@ -55,14 +55,14 @@ class Tracking(View):
             crm_id = _id.replace("VNBWA", "")
             response = zoho.update_shipment_status(crm_id, config.delivery_status.get(shipment_status[_id]),
                                                    zoho_access_token=zoho_access_token)
-            logger.debug("update zoho response: %s" % response)
+            logger.debug("Cronjob dhl - update zoho response: %s" % response)
             if response and shipment_status[_id] == '77222':
                 try:
                     t = Shipment.objects.get(dhl_id=_id)
                     t.remitted = True
                     t.save()
                 except Exception as e:
-                    logger.exception('update shipment object')
+                    logger.exception('Cronjob dhl - update shipment object')
 
     @staticmethod
     def get_tracking_status(chunk):
@@ -80,7 +80,6 @@ class Tracking(View):
 
         for chunk in chunks:
             shipment_status = self.get_tracking_status(chunk)
-            # TODO: only update order with status changed
             self.update(shipment_status)
 
         return HttpResponse(json.dumps({'status': 200}),
@@ -90,6 +89,8 @@ class Tracking(View):
 
 
 class NewTracking(View):
+    changed_status_count = 0
+
     def update(self, shipment_status):
         _count = 0
         for _id in shipment_status:
@@ -97,12 +98,14 @@ class NewTracking(View):
             delivery_status_on_sms = config.delivery_status_sms_code.get(shipment_status[_id], status_name)
             order_id = self.is_status_changed(_id, shipment_status[_id], delivery_status_on_sms)
             if order_id:
+                self.changed_status_count += 1
                 self.update_zoho(_id, status_name)
                 if self.is_sms_needed(_id, shipment_status[_id], delivery_status_on_sms):
                     _count += self.update_sms_delivery_status(_id, shipment_status[_id], delivery_status_on_sms)
                     if _count > 5:  # throttling here to prevent crashing sms server
                         time.sleep(1)
                         _count = 0
+        logger.info(f'Cronjob dhl - processed {self.changed_status_count} dhl changed status order')
 
     @staticmethod
     def is_sms_needed(dhl_id, delivery_status, delivery_status_on_sms):
@@ -115,7 +118,7 @@ class NewTracking(View):
             t = Shipment.objects.get(dhl_id=dhl_id)
             order_id = t.fpt_sms_order_id
             if order_id and delivery_status != t.delivery_status:
-                logger.info(f'update_delivery_status: crm_id {dhl_id.replace("VNBWA", "")} - sms_order_id {order_id}')
+                logger.info(f'Cronjob dhl - update_delivery_status: crm_id {dhl_id.replace("VNBWA", "")} - sms_order_id {order_id}')
                 t.delivery_status = delivery_status
                 t.delivery_message = delivery_status_on_sms
                 if delivery_status == '77222':
@@ -123,7 +126,7 @@ class NewTracking(View):
                 t.save()
                 return order_id
         except Shipment.DoesNotExist:
-            logger.warning(f'update_sms_delivery_status: dhl_id {dhl_id} not in Shipment table')
+            logger.warning(f'Cronjob dhl - update_sms_delivery_status: dhl_id {dhl_id} not in Shipment table')
         return 0
 
     @staticmethod
@@ -151,10 +154,11 @@ class NewTracking(View):
 
     def get(self, request):
         shipment_ids = self.query()
+        logger.info(f'Cronjob dhl - number of query rows {len(shipment_ids)}')
         chunks = [shipment_ids[x:x + 100] for x in range(0, len(shipment_ids), 99)]
 
         zoho.get_zoho_token(refresh=True)  # refresh token to avoid token expired
-
+        self.changed_status_count = 0
         for chunk in chunks:
             shipment_status = self.get_tracking_status(chunk)
             self.update(shipment_status)
