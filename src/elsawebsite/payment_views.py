@@ -243,7 +243,7 @@ class PayPal(BasePaymentView):
 			if discount_code == 'APPVI03' and amt == 128.12:
 				quantity = 5
 				membership = "one_year_credit"
-				usd_amt = round(usd_amt / 5, 2)
+				usd_amount = round(usd_amount / 5, 2)
 
 			if not voucher_created:
 				voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, usd_amount)
