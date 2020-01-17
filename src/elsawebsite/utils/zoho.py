@@ -300,9 +300,9 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
             {
                 "overwrite": True,
                 "assign_to": lead_owner_id,
-                "Contacts": {
-                    "Payment_method": payment_method,
-                },
+                # "Contacts": {
+                #     "Payment_method": payment_method,
+                # },
                 "Deals": {
                     "Payment_method": payment_method,
                     "Deal_Name": deal_name,
