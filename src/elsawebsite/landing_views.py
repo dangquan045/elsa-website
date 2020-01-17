@@ -74,6 +74,11 @@ class ElsaVNSPECIAL(BaseLandingView):
     lead_source = 'LP2'
     url = '/vn-special'
 
+class ElsaBDLandng(BaseLandingView):
+    get_template = 'vn/vn_bd.html'
+    lead_source = 'LP2'
+    url = '/bd'
+
 
 class ElsaVNSPECIALGOOGLE(BaseLandingView):
     get_template = 'vn/vn_alternate_options_google.html'
