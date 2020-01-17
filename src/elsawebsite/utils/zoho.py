@@ -283,10 +283,16 @@ def get_lead_owner(record_id):
     return lead_owner_id
 
 
+def update_lead_payment_method(record_id, payment_method):
+    return update_crm_field(record_id, 'Payment_method', payment_method, _type="LEAD")
+
+
 def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_list):
     """
     Close Won a lead
     """
+    update_lead_payment_method(record_id, payment_method)  # so that Contacts will
+    # have online payment method and Sam can set contact payment method default to COD
     lead_owner_id = get_lead_owner(record_id)
     token = get_zoho_token()
     url = "https://www.zohoapis.com/crm/v2/Leads/" + record_id + "/actions/convert"
@@ -301,7 +307,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
                 "overwrite": True,
                 "assign_to": lead_owner_id,
                 # "Contacts": {
-                #     "Payment_method": payment_method,
+                #     "Payment method": payment_method,
                 # },
                 "Deals": {
                     "Payment_method": payment_method,
