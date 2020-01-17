@@ -401,7 +401,9 @@
 {%endblock%}
 {%block content%}
 <body>
-   {% include "promo_campaigns/seac_tracking/gtag_part_2.html" %}
+   {%if method and method == 'paypal'%}
+      {% include "promo_campaigns/seac_tracking/gtag_part_2.html" %}
+   {%endif%}
    <center class="wrapper" data-link-color="#1188E6"
 	  data-body-style="font-size: 14px; font-family: arial; color: #000000; background-color: #28415C;">
 	  <div class="webkit">

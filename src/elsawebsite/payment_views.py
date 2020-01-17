@@ -261,13 +261,13 @@ class PayPal(BasePaymentView):
 				self.send_email(name, customer_email, self.list_from_dict(voucher_dict), discount_code, customer_country)
 				return render(request, page_template,
 							  {"voucher_list": self.list_from_dict(voucher_dict),  # can add membership in language specified
-							   "customer_email": customer_email, 'name': name, 'discount_code': discount_code})
+							   "customer_email": customer_email, 'name': name, 'discount_code': discount_code, 'method': 'paypal'})
 			else:
 				# voucher_list = self.get_voucher_list(tx)
 				voucher_list = self.list_from_dict(self.get_voucher_dict(tx))
 				return render(request, page_template,
 							  {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
-							   'discount_code': discount_code})
+							   'discount_code': discount_code, 'method': 'paypal'})
 		else:
 			return render(request, page_template,
 						  {"error_message": "Your payment did not go through. Please try again"})

@@ -61,7 +61,9 @@
       })(window,document,'script','dataLayer','GTM-PLTDG4D');</script>
       <!-- End Google Tag Manager -->
       <!--end-->
-      {% include "promo_campaigns/seac_tracking/gtag_part_1.html" %}
+      {%if method and method == 'paypal'%}
+         {% include "promo_campaigns/seac_tracking/gtag_part_1.html" %}
+		{%endif%}
    </head>
   
     {%block content%}
