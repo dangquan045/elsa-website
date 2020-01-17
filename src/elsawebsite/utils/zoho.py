@@ -56,7 +56,7 @@ def get_zoho_token(refresh=False):
 
 def create_lead_crm(name, phone, email, lead_source, membership,
                     facebook_adset='', utm_source='', utm_campaign='', utm_content='', utm_term='', gclid_field='',
-                    city='', district='', ward=''):
+                    city='', district='', ward='', **kwargs):
     url = "https://www.zohoapis.com/crm/v2/Leads"
     headers = {"Authorization": "Zoho-oauthtoken " + get_zoho_token()}
     if len(facebook_adset) < 3:
@@ -68,6 +68,7 @@ def create_lead_crm(name, phone, email, lead_source, membership,
     data = {
         "data": [
             {
+                **kwargs,
                 "Last_Name": name,
                 "Phone": phone,
                 "Email": email,

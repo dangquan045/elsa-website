@@ -114,6 +114,7 @@ def send_to_fpt_cod(name, email, phone, membership, deal_id, stage):
                 order_id = response.json()['data']['id']
                 t = Shipment.objects.get(dhl_id="VNBWA" + deal_id)
                 if not t.fpt_sms_order_id:
+                    # bundle of packages -> one shipment id - multiple sms_id (the first is enough)
                     t.fpt_sms_order_id = order_id
                     t.save()
         except Shipment.DoesNotExist:

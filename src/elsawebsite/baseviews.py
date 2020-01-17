@@ -111,11 +111,11 @@ class BaseView(View):
 
     def create_lead_database(self, name, phone, email, lead_source, membership,
                              facebook_adset='', utm_source='', utm_campaign='', utm_content='', utm_term='',
-                             gclid_field=''):
+                             gclid_field='', **kwargs):
         lead = Leads(
             email=email, name=name, phone=phone, membership=membership, lead_source=lead_source,
             utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign,
-            utm_content=utm_content, utm_term=utm_term
+            utm_content=utm_content, utm_term=utm_term, extra_col=json.dumps(kwargs)
         )
         try:
             logger.info(f"Sync lead to database {lead.id}")
@@ -519,15 +519,22 @@ class BaseLead(BaseView):
         utm_content = request.POST.get('content', '')
         utm_term = request.POST.get('term', '')
 
+        # -----------------------------
+        new_param = {
+            'campaign_id': request.POST.get('campaign_id'),
+            'adset_id': request.POST.get('adset_id'),
+            'ad_id': request.POST.get('ad_id'),
+        }
+
         if self.check_phone_submit(phone, lead_source):
             return HttpResponseRedirect('/')
 
         # save lead to database
         lead = self.create_lead_database(name, phone, email, lead_source, membership,
-                    facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field)
+                    facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field, **new_param)
         try:
             crm_id = self.create_lead_crm(name, phone, email, lead_source, membership,
-                        facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field)
+                        facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field, **new_param)
             lead.CRMID = crm_id
             try:
                 lead.save()

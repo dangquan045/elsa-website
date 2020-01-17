@@ -34,6 +34,7 @@ class Leads(models.Model):
 	facebook_adset = models.CharField(max_length=100, null=True)
 	discount_code = models.CharField(max_length=20, null=True)
 	created = models.DateTimeField(auto_now_add=True)
+	extra_col = models.CharField(max_length=300, null=True)
 
 	def __str__(self):
 		return self.email

@@ -26,11 +26,16 @@ class BaseLandingView(View):
         content = request.GET.get('utm_content')
         logger.info(f"User visit landing page {self.url} from adset: {facebook_adset} - "
                     f"source: {source} - campaign: {campaign} - term: {term} - content: {content}")
-        return render(request, self.get_template , {"facebook_adset": facebook_adset,
+        return render(request, self.get_template, {"facebook_adset": facebook_adset,
                                                     "source": source,
                                                     "campaign": campaign,
                                                     "content": content,
                                                     "term": term,
+                                                    # -----------------------------
+                                                    'campaign_id': request.GET.get('campaign_id'),
+                                                    'adset_id': request.GET.get('adset_id'),
+                                                    'ad_id': request.GET.get('ad_id'),
+                                                    # -----------------------------
                                                     "discount_code": self.prefix,
                                                     "lead_source": self.lead_source,
                                                     'payment_url': self.payment_url,

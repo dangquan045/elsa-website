@@ -100,9 +100,9 @@ def generate_momo_url(crm_id, membership, amount, order_info, discount_code, ema
 
     request_type = "captureMoMoWallet"
     extra_data = name
-    raw_signature = "partnerCode=" + partner_code + "&accessKey=" + access_key + "&requestId=" + request_id + "&amount="\
-                   + amount + "&orderId=" + order_id + "&orderInfo=" + order_info + "&returnUrl=" \
-                   + return_url + "&notifyUrl=" + notify_url + "&extraData=" + extra_data
+    raw_signature = "partnerCode=" + str(partner_code) + "&accessKey=" + str(access_key) + "&requestId=" + str(request_id) + "&amount="\
+                   + str(amount) + "&orderId=" + str(order_id) + "&orderInfo=" + str(order_info) + "&returnUrl=" \
+                   + str(return_url) + "&notifyUrl=" + str(notify_url) + "&extraData=" + str(extra_data)
     logger.info(f'To debug name has ending space character :: crm_id: {crm_id} name: {extra_data}, raw_signature: {raw_signature}')
     h = hmac.new(serect_key.encode(), raw_signature.encode(), hashlib.sha256)
     signature = h.hexdigest()
@@ -139,29 +139,29 @@ def generate_payoo_order(amount_order, order_description, membership, name, phon
         order_no = PayooTweak.create_order_no(crm_id, session)
 
         customer_info = '<customer>' \
-                        '<name>' + name + '</name>' \
-                                          '<phone>' + phone + '</phone>' \
+                        '<name>' + str(name) + '</name>' \
+                                          '<phone>' + str(phone) + '</phone>' \
                                                               '<address></address>' \
-                                                              '<email>' + email + '</email>' \
+                                                              '<email>' + str(email) + '</email>' \
                                                                                   '</customer>'
 
         xml_order = '<shops>' \
                     '<shop>' \
                     '<username>' + settings.PAYOO_USERNAME + '</username>' \
                                                              '<shop_id>' + settings.PAYOO_SHOP_ID + '</shop_id>' \
-                                                                                                    '<session>' + session + '</session>' \
+                                                                                                    '<session>' + str(session) + '</session>' \
                        '<shop_title>' + settings.SHOP_TITLE + '</shop_title>' \
-                                                              '<shop_domain>' + domain + '</shop_domain>' \
-                                                              '<shop_back_url>' + shop_back_url + '</shop_back_url>' \
+                                                              '<shop_domain>' + str(domain) + '</shop_domain>' \
+                                                              '<shop_back_url>' + str(shop_back_url) + '</shop_back_url>' \
                                                                                                   '<order_no>' + str(
             order_no) + '</order_no>' \
-                        '<order_cash_amount>' + amount_order + '</order_cash_amount>' \
-                                                               '<order_ship_date>' + order_ship_date + '</order_ship_date>' \
+                        '<order_cash_amount>' + str(amount_order) + '</order_cash_amount>' \
+                                                               '<order_ship_date>' + str(order_ship_date) + '</order_ship_date>' \
                                                                                                        '<order_ship_days>0</order_ship_days>' \
-                                                                                                       '<order_description>' + order_description + '</order_description>' \
-                                                                                                                                                   '<notify_url>' + notify_url + '</notify_url>' \
-                                                                                                                                                                                 '<validity_time>' + validity_time + '</validity_time>' \
-                    + customer_info + \
+                                                                                                       '<order_description>' + str(order_description) + '</order_description>' \
+                                                                                                                                                   '<notify_url>' + str(notify_url) + '</notify_url>' \
+                                                                                                                                                                                 '<validity_time>' + str(validity_time) + '</validity_time>' \
+                    + str(customer_info) + \
                     '</shop>' \
                     '</shops>'
         return xml_order
