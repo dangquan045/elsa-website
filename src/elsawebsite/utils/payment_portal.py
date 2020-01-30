@@ -66,7 +66,8 @@ class PayooTweak(Tweak):
                 payoo_order.save()
         except:
             pass
-        return f'{crm_id}_END_ORDER_NO_{session}'
+        # return f'{crm_id}_END_ORDER_NO_{session}'
+        return crm_id
 
     @staticmethod
     def get_user_info(order_no):
