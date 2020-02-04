@@ -80,7 +80,7 @@ class PayPal(BasePaymentView):
 		},
 		'one_month_credit': {
 			'usd': {
-				'ALL_PREFIX': (7.01),
+				'ALL_PREFIX': (7.01, ),
 			},
 			'thb': {
 				'ALL_PREFIX': (199, 169, 149),
