@@ -17,10 +17,16 @@ class InfluencerView(View):
 	}
 	def get(self, request, influencer_id):
 		try:
-			influencer = Influencer.objects.get(influencer_id=str(influencer_id))
+			influencer = Influencer.objects.get(
+				influencer_id=str(influencer_id), active=1
+			)
 			default_template = 'promo_campaigns/english_template_newprice.html'
-			template = self.influencers_by_country_templates.get(influencer.country, default_template)
-
+			template = ""
+			if influencer.template:
+				template = influencer.template
+			else:
+				template = self.influencers_by_country_templates.get(influencer.country, default_template)
+				
 			if influencer.discount_code == "HANASLEXIS":
 				discount = "20%"
 			else:
