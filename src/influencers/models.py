@@ -10,8 +10,8 @@ class Influencer(models.Model):
 	voucher_prefix = models.CharField(max_length=25)
 	discount_code = models.CharField(max_length=30)
 	influencer_name = models.CharField(max_length=100)
-	template = models.CharField(max_length=200, null=True)
-	active = models.IntegerField(default=1)
+	template = models.CharField(max_length=200, default=None, null=True, blank=True)
+	active = models.IntegerField(default=1, null=True, blank=True)
 	created = models.DateTimeField(auto_now_add=True)
 	updated = models.DateTimeField(auto_now=True)
 
