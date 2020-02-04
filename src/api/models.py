@@ -42,6 +42,7 @@ class ChatFuelModel(models.Model):
 	phone_number = models.CharField(max_length=200, null=True)
 	package = models.CharField(max_length=200, null=True)
 	label = models.CharField(max_length=200, null=True)
+	email = models.CharField(max_length=200, null=True)
 	ref = models.CharField(max_length=200, null=True)
 	original_ref = models.CharField(max_length=200, null=True)
 	timezone = models.CharField(max_length=200, null=True)

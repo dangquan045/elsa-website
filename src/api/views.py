@@ -248,6 +248,7 @@ class IntegrationChatBotView(View):
                     phone_number=data['phone_number'],
                     package=data['package'],
                     label=data['label'],
+                    email=data['email'],
                     ref=data['ref'],
                     original_ref= data['original_ref'],
                     timezone=data['timezone'],
