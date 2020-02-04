@@ -52,7 +52,7 @@ class PayPal(BasePaymentView):
 		},
 		'one_year_credit': {
 			'usd': {
-				'ALL_PREFIX': (21.50, 75, 23.99, 26.99, 29.99, 43.00, 52.99, 34.35, 35.99, 59.99, 38.56, 55.99, 53.02, 128.12, 2.86)
+				'ALL_PREFIX': (21.50, 75, 23.99, 26.99, 29.99, 43.00, 52.99, 34.35, 35.99, 59.99, 38.56, 55.99, 53.02, 128.12, 2.86, 35.10)
 			},
 			'thb': {
 				'ALL_PREFIX': (1599, 1439, 1399, 1289,),
@@ -70,7 +70,7 @@ class PayPal(BasePaymentView):
 		},
 		'three_months_credit': {
 			'usd': {
-				'ALL_PREFIX': (6.50, 8.99, 8.09, 12.46, 11.49, 9.99),
+				'ALL_PREFIX': (6.50, 8.99, 8.09, 12.46, 11.49, 9.99, 16.84),
 			},
 			'thb': {
 				'ALL_PREFIX': (519, 439, 389,),
@@ -80,7 +80,7 @@ class PayPal(BasePaymentView):
 		},
 		'one_month_credit': {
 			'usd': {
-				'ALL_PREFIX': (),
+				'ALL_PREFIX': (7.01),
 			},
 			'thb': {
 				'ALL_PREFIX': (199, 169, 149),

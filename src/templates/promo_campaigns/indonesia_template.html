@@ -175,13 +175,14 @@
 						</tbody>
 						</table>
 
-					<h2>2. Bayar menggunakan kartu kredit melalui PayPal</h2>
+					<h2>2. Bayar menggunakan kartu kredit melalui PayPal*</h2>
+					<h3><em>*User tidak memerlukan akun PayPal untuk melakukan pembayaran. Anda hanya perlu input info credit card Anda.</em></h3>
 					<form target="paypal" action="https://www.paypal.com/cgi-bin/webscr" method="post">
 						<input type="hidden" name="cmd" value="_s-xclick">
 						<input type="hidden" name="hosted_button_id" value="{{paypal_ID}}">
 						<table id="paypal-table" style="color: black !important; width: 100%; text-align: center !important;">
 						<tr><td><input type="hidden" name="on0" value="Elsa Pro Membership">Elsa Pro Membership</td></tr><tr><td><select name="os0" id="paypal-select" style="width: 40%;">
-							<option value="lifetime_membership">Lifetime</option>
+							<option value="lifetime_membership">Langganan permanen</option>
 							<option value="one_year_credit">1 Tahun</option>
 							<option value="three_months_credit">3 Bulan</option>
 						</select> </td></tr>
