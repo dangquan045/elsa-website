@@ -174,7 +174,9 @@ class NewTracking(View):
         logger.info(f'Cronjob dhl - number of query rows {len(shipment_ids)}')
         chunks = [shipment_ids[x:x + 100] for x in range(0, len(shipment_ids), 99)]
 
-        zoho.get_zoho_token(refresh=True)  # refresh token to avoid token expired
+        # zoho.get_zoho_token(refresh=True)  # refresh token to avoid token expired
+        zoho.get_zoho_token()  # token is set to fake-expired sooner than normal 15 minutes so enough time to process
+
         self.changed_status_count = 0
         for chunk in chunks:
             shipment_status = self.get_tracking_status(chunk)
