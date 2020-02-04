@@ -9,7 +9,9 @@ class Influencer(models.Model):
 	gsheet_id = models.CharField(max_length=200)
 	voucher_prefix = models.CharField(max_length=25)
 	discount_code = models.CharField(max_length=30)
-	influencer_name=models.CharField(max_length=100)
+	influencer_name = models.CharField(max_length=100)
+	template = models.CharField(max_length=200, null=True)
+	active = models.IntegerField(default=1)
 	created = models.DateTimeField(auto_now_add=True)
 	updated = models.DateTimeField(auto_now=True)
 
