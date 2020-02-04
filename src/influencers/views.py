@@ -26,7 +26,7 @@ class InfluencerView(View):
 				template = influencer.template
 			else:
 				template = self.influencers_by_country_templates.get(influencer.country, default_template)
-				
+
 			if influencer.discount_code == "HANASLEXIS":
 				discount = "20%"
 			else:
@@ -42,6 +42,5 @@ class InfluencerView(View):
 			return render(request, template, context)
 
 		except Exception as e:
-			print("Failed to retrieve influencer. Error: %s" %e)
 			logger.exception("Failed to retrieve influencer with id %s" % influencer_id)
 			return HttpResponseNotFound('<h1>Page not found</h1>')
