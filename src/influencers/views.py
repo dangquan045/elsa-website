@@ -8,39 +8,41 @@ logger = logging.getLogger(__name__)
 
 
 class InfluencerView(View):
-	influencers_by_country_templates = {
-		'VI': 'pages/misslan_template.html',
-		'JA': 'promo_campaigns/japan_template_newprice.html',
-		'IN': 'promo_campaigns/india_template.html', # India
-		'EN': 'promo_campaigns/english_template_newprice.html', # Global
-		'ID': 'promo_campaigns/indonesia_template.html' # Indoneisa
-	}
-	def get(self, request, influencer_id):
-		try:
-			influencer = Influencer.objects.get(
-				influencer_id=str(influencer_id), active=1
-			)
-			default_template = 'promo_campaigns/english_template_newprice.html'
-			template = ""
-			if influencer.template:
-				template = influencer.template
-			else:
-				template = self.influencers_by_country_templates.get(influencer.country, default_template)
+    influencers_by_country_templates = {
+        'VI': 'pages/misslan_template.html',
+        'JA': 'promo_campaigns/japan_template_newprice.html',
+        'IN': 'promo_campaigns/india_template_ninety_percent_one_year.html',  # India
+        'EN': 'promo_campaigns/english_template_newprice.html',  # Global
+        'ID': 'promo_campaigns/indonesia_template.html'  # Indoneisa
+    }
 
-			if influencer.discount_code == "HANASLEXIS":
-				discount = "20%"
-			else:
-				discount = "0%"
+    def get(self, request, influencer_id):
+        try:
+            influencer = Influencer.objects.get(
+                influencer_id=str(influencer_id), active=1
+            )
+            default_template = 'promo_campaigns/english_template_newprice.html'
+            template = ""
+            if influencer.template:
+                template = influencer.template
+            else:
+                template = self.influencers_by_country_templates.get(
+                    influencer.country, default_template)
 
-			context = {
-				"name": influencer.influencer_name,
-				"discount_code": influencer.discount_code,
-				"paypal_ID": influencer.paypal_id,
-				"discount": discount
-			}
+            if influencer.discount_code == "HANASLEXIS":
+                discount = "20%"
+            else:
+                discount = "0%"
 
-			return render(request, template, context)
+            context = {
+                "name": influencer.influencer_name,
+                "discount_code": influencer.discount_code,
+                "paypal_ID": influencer.paypal_id,
+                "discount": discount
+            }
 
-		except Exception as e:
-			logger.exception("Failed to retrieve influencer with id %s" % influencer_id)
-			return HttpResponseNotFound('<h1>Page not found</h1>')
+            return render(request, template, context)
+
+        except Exception as e:
+            logger.exception("Failed to retrieve influencer with id %s" % influencer_id)
+            return HttpResponseNotFound('<h1>Page not found</h1>')
