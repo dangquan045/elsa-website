@@ -4,3 +4,7 @@ class PostToGoogleSheetError(Exception):
 
 class UnimplementedPrice(ValueError):
     pass
+
+
+class RefreshTokenError(Exception):
+    pass

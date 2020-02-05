@@ -8,6 +8,7 @@ from contextlib import contextmanager
 import requests
 import logging
 from zohoelsa.models import Token, Leads
+from elsawebsite.exception import RefreshTokenError
 
 logger = logging.getLogger('logdna')
 
@@ -33,14 +34,38 @@ def refresh_token():
         ACCESS_TOKEN = json.loads(response.text)["access_token"]
     except Exception as e:
         logger.exception('refresh_token')
-
+        raise RefreshTokenError('Can not get access token, to know reasons, search log with keyword: refresh_token')
     return ACCESS_TOKEN
 
 
 last_token = Token.objects.last()
+refresh_token_attempts = []
 
 
 def get_zoho_token(refresh=False):
+    """
+    avoid concurrent request call it too much at the expired time
+    :param refresh: if true, call api refresh token
+    :return: zoho api access token
+    """
+    global refresh_token_attempts
+    if len(refresh_token_attempts) > 0:
+        while len(refresh_token_attempts) > 0:
+            logger.info('waiting for refreshing zoho token')
+            time.sleep(random.random())
+        logger.info('finish waiting for refreshing zoho token')
+        return get_zoho_token_v0()
+
+    refresh_token_attempts.append(1)
+    logger.info('attempt refresh zoho token')
+    try:
+        return get_zoho_token_v0(refresh=refresh)
+    finally:
+        refresh_token_attempts.clear()
+        logger.info('refresh zoho token finish')
+
+
+def get_zoho_token_v0(refresh=False):
     global last_token
     try:
         if refresh or last_token.is_expired():
@@ -48,11 +73,15 @@ def get_zoho_token(refresh=False):
             last_token.save()
             last_token = Token.objects.last()
         return last_token.access_token
+    except RefreshTokenError as e:
+        raise e
     except:
         try:
             last_token = Token(access_token=refresh_token())
             last_token.save()
             return last_token.access_token
+        except RefreshTokenError as e:
+            raise e
         except:
             return refresh_token()
 
@@ -200,7 +229,7 @@ def wait_for_other_zoho_request_v0(url, data, headers, fun_name='zoho request'):
 def retry_put_zoho_with_new_token(response, url, data):
     try:
         if response.json()['code'] == 'INVALID_TOKEN':
-            logger.debug('ZOHO INVALID_TOKEN')
+            logger.info('ZOHO INVALID_TOKEN -> REFRESHING TOKEN')
             headers = {"Authorization": "Zoho-oauthtoken " + get_zoho_token(refresh=True)}
             # return wait_for_other_zoho_request_v0(url, data, headers, fun_name='retry_put_zoho_with_new_token')
             # ----- using context manager
