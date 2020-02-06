@@ -193,7 +193,7 @@ urlpatterns = [
     url(r"^decemberevent2019", views.WordEventView.as_view(), name="word-event"),
 
     # ELSA WEBSITE PAGES -----------------------------------------------------------------------------------------------
-    # url(r"^$", views.Homev2.as_view(), name="home"),
+    # url(r"^$", views.Home.as_view(), name="home"),
     # url(r"^products", views.Products.as_view(), name="v2-product"),
     # url(r"^v2/about", views.Aboutv2.as_view(), name="v2-about"),
     # url(r"^v2/contact", views.Contactv2.as_view(), name="v2-contact"),
@@ -229,7 +229,7 @@ urlpatterns = [
 
 urlpatterns += i18n_patterns(
     # url(r"^$", lambda _: redirect("/home")),
-    url(r"^$", views.Homev2.as_view(), name="home"),
+    url(r"^$", views.Home.as_view(), name="home"),
     url(r"^products", views.Products.as_view(), name="v2-product"),
     url(r"^v2/about", views.Aboutv2.as_view(), name="v2-about"),
     url(r"^v2/contact", views.Contactv2.as_view(), name="v2-contact"),
