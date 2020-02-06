@@ -166,15 +166,15 @@
             <div class="row">
                 <div class="col-12 col-sm-6 col-lg-4 elsa-countup__item mb-4 mb-lg-0">
                     <div class="elsa-countup__value text-warning font-weight-bold mb-1 js-counter-up"
-                         data-value="4462000">0,000,000
+                         data-value="{{number_of_users}}">0,000,000
                     </div>
                     <div class="elsa-countup__label">
-                        {% trans "downloads app" %}
+                        {% trans "users" %}
                     </div>
                 </div>
                 <div class="col-12 col-sm-6 col-lg-4 elsa-countup__item mb-4 mb-lg-0">
                     <div class="elsa-countup__value text-warning font-weight-bold mb-1 js-counter-up"
-                         data-value="2250000">0,000,000
+                         data-value="{{number_of_lessons}}">0,000,000
                     </div>
                     <div class="elsa-countup__label">
                          {% trans "lessons covered" %}
@@ -183,10 +183,10 @@
                 <div class="col-12 col-sm-6 col-lg-4 elsa-countup__item mb-4 mb-lg-0">
                     <div class="elsa-countup__value text-warning font-weight-bold mb-1"><span class="js-counter-up"
                                                                                               data-decimals="1"
-                                                                                              data-value="4.5">0.0</span>*
+                                                                                              data-value="{{rating_point}}">0.0</span>*
                     </div>
                     <div class="elsa-countup__label">
-                        {% trans "ratings from 23k users" %}
+                        {{number_of_rating_users}} {% trans "users rating" %}
                     </div>
                 </div>
             </div>

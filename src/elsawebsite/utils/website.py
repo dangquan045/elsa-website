@@ -11,7 +11,18 @@ reader = GeoIP2(settings.GEOIP_PATH)
 logger = logging.getLogger('logdna')
 
 __all__ = ['MappingURLWeb', 'get_ip', 'get_ip_sum', 'set_vi_language', 'facebook_ids', 'get_device',
-           'sitemap', 'sitemap_en', 'sitemap_ja', 'sitemap_vi', 'unsubscribe', 'markdown_template']
+           'sitemap', 'sitemap_en', 'sitemap_ja', 'sitemap_vi', 'unsubscribe', 'markdown_template', 'ELSA_INFO']
+
+
+# TODO: Bring this info to database, so we only need to update database to update website
+ELSA_INFO = {
+    'number_of_users': '7000000',
+    'number_of_users_format': '7,000,000',
+    'number_of_lessons': '1400',
+    'number_of_lessons_format': '1,400',
+    'rating_point': '4.5',
+    'number_of_rating_users': '71k',
+}
 
 
 def markdown_template(name):
