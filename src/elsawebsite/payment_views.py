@@ -57,7 +57,7 @@ class PayPal(BasePaymentView):
 			'thb': {
 				'ALL_PREFIX': (1599, 1439, 1399, 1289,799),
 				'BDSEACTH': (1599, 1399, 799),
-				'BDUNYTH': (1599, 1289),
+				'BDUNYTH': (1599, 1289, 799),
 			},
 		},
 		'six_months_credit': {
