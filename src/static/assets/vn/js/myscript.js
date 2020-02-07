@@ -119,9 +119,15 @@ function selectMembership(package) {
     var membership = 'lifetime_membership';
     if(package === 'one_year'){
         membership = 'one_year_credit';
+    } else if(package === 'six_months'){
+        membership = 'six_months_credit';
+    } else if(package === 'three_months'){
+        membership = 'three_months_credit';
+    } else if(package === 'one_month'){
+        membership = 'one_month_credit';
     }
      $('#membership').val(membership);
     $('html,body').animate({
-        scrollTop: $("#register-form").offset().top + 300
+        scrollTop: $("#register-form").offset().top + 300 + 360
     }, 'slow');
 }
