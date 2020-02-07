@@ -558,7 +558,7 @@ class MomoReturn(BasePaymentViewVN):
 					   + "&amount=" + amount + "&orderId=" + order_id + "&orderInfo=" + orderInfo \
 					   + "&orderType=" + orderType + "&transId=" + transId + "&message=" + message \
 					   + "&localMessage=" + localMessage + "&responseTime=" + responseTime \
-					   + "&errorCode=" + errorCode + "&payType=" + payType + "&extraData=" + extraData
+					   + "&errorCode=" + errorCode + "&payType=" + payType + "&extraData=" + extraData.strip()
 
 		logger.info('MomoReturn rawSignature {}'.format(rawSignature))
 		h = hmac.new(serectkey.encode(), rawSignature.encode(), hashlib.sha256)
@@ -566,16 +566,9 @@ class MomoReturn(BasePaymentViewVN):
 
 		if signature != check_signature:
 			logger.warning(
-				f'MomoReturn Post :: signature {signature} != check_signature {check_signature} -> Try to remove space.')
-			# Try remove space:
-			rawSignature = rawSignature.strip()
-			h = hmac.new(serectkey.encode(), rawSignature.encode(), hashlib.sha256)
-			check_signature = h.hexdigest()
-			if signature != check_signature:
-				logger.warning(
-					f'MomoReturn Post :: signature {signature} != check_signature {check_signature}')
-				return render(request, page_template,
-							  {"error_message": "Your payment did not go through. Please try again"})
+				f'MomoReturn Post :: signature {signature} != check_signature {check_signature}')
+			return render(request, page_template,
+							{"error_message": "Your payment did not go through. Please try again"})
 
 		if errorCode == '0':
 			vnd_amount = amount
