@@ -137,8 +137,13 @@
 					<div id="results-message">
 
 					<div class="banner" style="display: {{bogo_display}}">
+							
 							<h4>PENAWARAN TERBATAS! DISKON 50% UNTUK LANGGANAN SATU TAHUN DAN TIGA BULAN</h4>
+							{% if discount_code == 'INFSAMID' %}
+							<p class="offer-valid">PENAWARAN BERLAKU HINGGA 1 MINGGU!!</p>
+							{% else %}
 							<p class="offer-valid">PENAWARAN BERLAKU HANYA DALAM 72 JAM!!</p>
+							{%endif%}
 					 </div>
 
 					<h3 style="font-family: Source Sans Pro; color: #ff7373 !important" class="attention">Kode aktivasi akan dikirimkan dalam <span class="underline bigger-text">24 jam</span> (tidak termasuk akhir pekan dan hari libur)</h3>
