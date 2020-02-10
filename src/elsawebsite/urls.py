@@ -149,6 +149,7 @@ urlpatterns = [
     url(r"^ajax-payment", lead_views.AjaxPayment.as_view(), name="ajax-payment"),
     url(r"^ajax-check-lead", lead_views.AjaxCheckLead.as_view(), name="ajax-check-lead"),
     url(r"^check-payment", lead_views.CheckPayment.as_view(), name="check-payment"),
+    url(r"^validate-payment", lead_views.ValidatePayment.as_view(), name="validate-payment"),
     # ----- quantity options
     url(r"^quantity-payment", lead_views.QuantityPayment.as_view(), name="quantity-payment"),
 

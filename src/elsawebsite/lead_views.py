@@ -553,6 +553,32 @@ class CheckPayment(BaseView):
 
         return HttpResponse(json.dumps({'can_payment': can_payment}), content_type='application/json')
 
+class ValidatePayment(BaseView):
+    """
+    API to validation data payment
+    """
+    def get(self, request):
+        phone = request.GET.get('phone', '')
+        email = request.GET.get('email', '')
+        name = request.GET.get('name', '')
+        message = []
+        validate_payment = True
+        # ------------ Validate Info ----------
+        email = settings.DEFAULT_USER_EMAIL if not re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)", email) else email
+        if len(name) == 0:
+            validate_payment = False
+            message.append('empty_name')
+        elif len(name) > 80:
+            validate_payment = False
+            message.append('max_name')
+        if not re.match(r"^[+]*[(]{0,1}[0-9]{1,4}[)]{0,1}[-\s\./0-9]*$", phone):
+            validate_payment = False
+            message.append('wrong_phone_format')
+            
+        return JsonResponse({
+                'validate_status': validate_payment,
+                'message': message
+            })
 
 class QuantityPayment(BaseView):
     def get(self, request):
