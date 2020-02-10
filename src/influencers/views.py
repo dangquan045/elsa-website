@@ -2,6 +2,7 @@ from django.shortcuts import render
 from django.views import View
 from django.http import HttpResponseNotFound
 from influencers.models import Influencer
+from elsawebsite.utils import ELSA_INFO
 import logging
 
 logger = logging.getLogger(__name__)
@@ -38,7 +39,8 @@ class InfluencerView(View):
                 "name": influencer.influencer_name,
                 "discount_code": influencer.discount_code,
                 "paypal_ID": influencer.paypal_id,
-                "discount": discount
+                "discount": discount,
+                'elsa_info': ELSA_INFO
             }
 
             return render(request, template, context)

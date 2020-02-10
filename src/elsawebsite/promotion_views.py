@@ -13,7 +13,8 @@ class Mutsuo(View):
 			'discount_code': "EELEARNING",
 			'paypal_code': "2TUDGGLRH44YE",
 			'special_bogo_display': 'none !important;',
-			'facebook_ids': facebook_ids()
+			'facebook_ids': facebook_ids(),
+			'elsa_info': ELSA_INFO,
 		})
 
 
@@ -44,7 +45,8 @@ class TestAppSpecial(View):
 			'special_bogo_display': 'none !important;',
 			'facebook_ids': facebook_ids(),
 			'country': country,
-			'device': device
+			'device': device,
+			'elsa_info': ELSA_INFO,
 		})
 
 
@@ -65,7 +67,8 @@ class AppSpecialnpl(View):
 			'paypal_code': paypal_code,
 			'special_bogo_display': 'none !important;',
 			'facebook_ids': facebook_ids(),
-			'device': 'iPhone'
+			'device': 'iPhone',
+			'elsa_info': ELSA_INFO,
 		})
 
 
@@ -86,7 +89,8 @@ class AppSpecialnph(View):
 			'paypal_code': paypal_code,
 			'special_bogo_display': 'none !important;',
 			'facebook_ids': facebook_ids(),
-			'device': 'iPhone'
+			'device': 'iPhone',
+			'elsa_info': ELSA_INFO,
 		})
 
 
@@ -142,7 +146,8 @@ class AppSpecialEN(View):
 			'facebook_ids': facebook_ids(),
 			'country': country,
 			'device': device,
-			'lead_source': 'APPSPECIAL'
+			'lead_source': 'APPSPECIAL',
+			'elsa_info': ELSA_INFO,
 		})
 
 
@@ -168,7 +173,8 @@ class SeacTH(View):
 			'special_bogo_display': 'none !important;',
 			'facebook_ids': facebook_ids(),
 			'country': country,
-			'device': device
+			'device': device,
+			'elsa_info': ELSA_INFO,
 		})
 
 
@@ -188,7 +194,8 @@ class AppSpecialVN(View):
 			'online_code': "APPVI",
 			'paypal_code': "VF6DFYDBH2M8Q",
 			'special_bogo_display': 'none !important;',
-			'facebook_ids': facebook_ids()
+			'facebook_ids': facebook_ids(),
+			'elsa_info': ELSA_INFO,
 		})
 
 
@@ -202,7 +209,8 @@ class AppSpecialCd3(View):
 			'online_code': "APPVI",
 			'paypal_code': "VF6DFYDBH2M8Q",
 			'special_bogo_display': 'none !important;',
-			'facebook_ids': facebook_ids()
+			'facebook_ids': facebook_ids(),
+			'elsa_info': ELSA_INFO,
 		})
 
 
@@ -216,7 +224,8 @@ class AppSpecialCd4(View):
 			'online_code': "APPVI",
 			'paypal_code': "YN6AHRJX9PJE4",
 			'special_bogo_display': 'none !important;',
-			'facebook_ids': facebook_ids()
+			'facebook_ids': facebook_ids(),
+			'elsa_info': ELSA_INFO,
 		})
 
 
@@ -257,7 +266,8 @@ class Promembership(View):
 			'special_bogo_display': 'none !important;',
 			'facebook_ids': facebook_ids(),
 			'country': country,
-			'device': 'iPhone'
+			'device': 'iPhone',
+			'elsa_info': ELSA_INFO,
 		})
 
 
@@ -281,6 +291,7 @@ class XmasSpecial(View):
 			'discount_code': discount_code,
 			'paypal_code': paypal_code,
 			'special_bogo_display': 'none !important;',
+			'elsa_info': ELSA_INFO,
 		})
 
 
@@ -310,7 +321,8 @@ class CEOSpecialEN(View):
 			'paypal_code': paypal_code,
 			'online_code': online_code,
 			'facebook_ids': facebook_ids(),
-			'country': country
+			'country': country,
+			'elsa_info': ELSA_INFO,
 		})
 
 
@@ -323,7 +335,8 @@ class CEOSpecialVN(View):
 			'discount_code': "CEO_GIFTVN",
 			'online_code': "EMAVICE",
 			'paypal_code': "LEQW3MNX89J2U",
-			'facebook_ids': facebook_ids()
+			'facebook_ids': facebook_ids(),
+			'elsa_info': ELSA_INFO,
 		})
 
 
@@ -356,7 +369,8 @@ class Day7SpecialEN(View):
 			'paypal_code': paypal_code,
 			'online_code': online_code,
 			'facebook_ids': facebook_ids(),
-			'country': country
+			'country': country,
+			'elsa_info': ELSA_INFO,
 		})
 
 
@@ -368,7 +382,8 @@ class Day7SpecialVN(View):
 			'deal_name': "Day 7",
 			'discount_code': "DAY7VN",
 			'paypal_code': "V47VX83XVKDWN",
-			'facebook_ids': facebook_ids()
+			'facebook_ids': facebook_ids(),
+			'elsa_info': ELSA_INFO,
 		})
 
 
@@ -385,7 +400,8 @@ class ERG(View):
 			'online_code': "ERG",
 			'paypal_code': paypal_code,
 			'facebook_ids': facebook_ids(),
-			'country': "US"
+			'country': "US",
+			'elsa_info': ELSA_INFO,
 		})
 
 
@@ -423,7 +439,8 @@ class EmailSpecialEN(View):
 			'online_code': online_code,
 			'paypal_code': paypal_code,
 			'facebook_ids': facebook_ids(),
-			'country': country
+			'country': country,
+			'elsa_info': ELSA_INFO,
 		})
 
 
@@ -436,7 +453,8 @@ class EmailSpecialVN(View):
 			'discount_code': "EMAILSPECIALVN",
 			'online_code': "EMAVIEM",
 			'paypal_code': "V47VX83XVKDWN",
-			'facebook_ids': facebook_ids()
+			'facebook_ids': facebook_ids(),
+			'elsa_info': ELSA_INFO,
 		})
 
 
@@ -449,7 +467,8 @@ class PressVN(View):
 			'discount_code': "PRESS",
 			'paypal_code': "CL85RC8K2Y8X2",
 			'show_teacher': True,
-			'facebook_ids': facebook_ids()
+			'facebook_ids': facebook_ids(),
+			'elsa_info': ELSA_INFO,
 		})
 
 
@@ -467,7 +486,8 @@ class FBInboxEN(View):
 			'deal_name': "FB Inbox",
 			'discount_code': "FBINBOXEN",
 			'paypal_code': "2W5EKE7QHVTJC",
-			'facebook_ids': facebook_ids()
+			'facebook_ids': facebook_ids(),
+			'elsa_info': ELSA_INFO,
 		})
 
 
@@ -476,7 +496,8 @@ class EPower(View):
 		return render(request, 'pages/epower.html', {
 			'deal_name': "E-Power",
 			'discount_code': "E-Power",
-			'paypal_ID': "WN65U5JL597G2"
+			'paypal_ID': "WN65U5JL597G2",
+			'elsa_info': ELSA_INFO,
 		})
 
 
@@ -496,7 +517,8 @@ class FacebookEN(View):
 			'discount_code': "FacebookSpecialEN",
 			'pixel_id': '212966222830033',
 			'paypal_code': "USREVDKDKHTP4",
-			'facebook_ids': facebook_ids()
+			'facebook_ids': facebook_ids(),
+			'elsa_info': ELSA_INFO,
 		})
 
 
@@ -508,7 +530,8 @@ class FacebookVN(View):
 			'discount_code': "FacebookSpecialVN",
 			'pixel_id': '212966222830033',
 			'paypal_code': "XJMSSCHS29P46",
-			'facebook_ids': facebook_ids()
+			'facebook_ids': facebook_ids(),
+			'elsa_info': ELSA_INFO,
 		})
 
 
@@ -550,7 +573,8 @@ class HolidaySpecial(View):
 			'discount_code': discount_code,
 			'paypal_code': paypal_code,
 			'facebook_ids': facebook_ids(),
-			'country': country
+			'country': country,
+			'elsa_info': ELSA_INFO,
 		})
 
 
@@ -563,7 +587,8 @@ class HolidaySpecialVN(View):
 			'discount_code': "HolidaySpecialVN",
 			'online_code': "EMAVIHO",
 			'paypal_code': "V47VX83XVKDWN",
-			'facebook_ids': facebook_ids()
+			'facebook_ids': facebook_ids(),
+			'elsa_info': ELSA_INFO,
 		})
 
 
@@ -577,7 +602,8 @@ class Singles(View):
 			'special_bogo_display': 'none !important;',
 			'buy_lifetime_get_3_month_display': 'none !important;',
 			'bogo_display': 'none !important;',
-			'campaign_img': 'block !important'
+			'campaign_img': 'block !important',
+			'elsa_info': ELSA_INFO,
 		})
 
 
@@ -592,7 +618,8 @@ class SpecialOffer(View):
 			'special_bogo_display': 'none !important;',
 			'buy_lifetime_get_3_month_display': 'none !important;',
 			'bogo_display': 'none !important;',
-			'campaign_img': 'none !important'
+			'campaign_img': 'none !important',
+			'elsa_info': ELSA_INFO,
 		})
 
 
@@ -604,7 +631,8 @@ class SuperSaleVN(View):
 			'deal_name': "Elsa Super Sale",
 			'discount_code': "ElsaSuperSaleVN",
 			'paypal_code': "J7JHVNTAFY4YS",
-			'facebook_ids': facebook_ids()
+			'facebook_ids': facebook_ids(),
+			'elsa_info': ELSA_INFO,
 		})
 
 
@@ -636,7 +664,8 @@ class WelcomeSpecialEN(View):
 			'paypal_code': paypal_code,
 			'online_code': online_code,
 			'country': country,
-			'facebook_ids': facebook_ids()
+			'facebook_ids': facebook_ids(),
+			'elsa_info': ELSA_INFO,
 		})
 
 ###################### END DISCOUNT CAMPAIGNS ############g##########################

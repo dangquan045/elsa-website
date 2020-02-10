@@ -94,7 +94,7 @@
 									<img alt src="{% static "assets/vn/images/icon3.png" %}" style="height: 102px;" class="img-responsive">
 								</center>
 								<p class="icontext">
-									Hơn 4,000,000 người dùng trên 101 quốc gia
+									Hơn {{elsa_info.number_of_users_format}} người dùng trên 101 quốc gia
 								</p>
 							</div>
 						</div>
@@ -416,11 +416,11 @@
 							<center>
 								<h2><strong>HỌC VIÊN ELSA NÓI GÌ? </strong></h2>
 								<p class="desktop">
-									ELSA hiện đang được sử dùng hàng ngày bởi hơn 4,000,000 học viên, <br/>
+									ELSA hiện đang được sử dùng hàng ngày bởi hơn {{elsa_info.number_of_users_format}} học viên, <br/>
 									giáo viên, trường học, và các tổ chức từ 101 quốc gia trên toàn thế giới
 								</p>
 								<p class="mobile">
-									ELSA hiện đang được sử dùng hàng ngày bởi hơn 4,000,000 học viên,
+									ELSA hiện đang được sử dùng hàng ngày bởi hơn {{elsa_info.number_of_users_format}} học viên,
 									giáo viên, trường học, và các tổ chức từ 101 quốc gia trên toàn thế
 									giới
 								</p>
@@ -679,7 +679,7 @@
 											<img src="{% static "assets/img/discount-campaigns/10-percent.png" %}" />
 										</div>
 									</div>
-									<div class="row mobile mobile-info" style="position: relative; top: 10px;">
+									<div class="row mobile mobile-info" style="position: relative; top: 10px;margin-bottom: 30px;">
 										<div class="col-md-8 col-sm-8 col-xs-9"  style="margin-left: -10px; margin-top: -10px; margin-bottom: 20px;">
 											<div class="bottom">
 												<p style="line-height: 30px; font-size: 20px;">
@@ -691,6 +691,38 @@
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3">
 											<button onclick="selectMembership('one_year')" type="button" class="mobile-button green" style="font-size: 20px;">
+											CHỌN MUA
+											</button>
+										</div>
+									</div>
+									<!-- 6-months -->
+									<div class="row mobile mobile-info" style="position: relative; top: 10px; margin-bottom: 30px;">
+										<div class="col-md-8 col-sm-8 col-xs-9"  style="margin-left: -10px; margin-top: -10px; margin-bottom: 20px;">
+											<div class="bottom">
+												<p style="line-height: 30px; font-size: 20px;">
+													Học phí gói 6 tháng
+												</p>
+												<strong style="font-size: 18px;">489,000 Đ</strong>
+											</div>
+										</div>
+										<div class="col-md-4 col-sm-4 col-xs-3">
+											<button onclick="selectMembership('six_months')" type="button" class="mobile-button green" style="font-size: 20px;">
+											CHỌN MUA
+											</button>
+										</div>
+									</div>
+									<!-- 3-months -->
+									<div class="row mobile mobile-info" style="position: relative; top: 10px;">
+										<div class="col-md-8 col-sm-8 col-xs-9"  style="margin-left: -10px; margin-top: -10px; margin-bottom: 20px;">
+											<div class="bottom">
+												<p style="line-height: 30px; font-size: 20px;">
+													Học phí gói 3 tháng
+												</p>
+												<strong style="font-size: 18px;">289,000 Đ</strong>
+											</div>
+										</div>
+										<div class="col-md-4 col-sm-4 col-xs-3">
+											<button onclick="selectMembership('three_months')" type="button" class="mobile-button green" style="font-size: 20px;">
 											CHỌN MUA
 											</button>
 										</div>
@@ -752,7 +784,8 @@
 													</section>
 												</div>
 											</div>
-										</div>
+									
+										<!-- Another way to display options -->
 										<!-- LIFETIME -->
 										<!-- <div class="col-md-12 col-sm-6 col-xs-12">
 											<div class="col-md-2 col-xs-3 text-center">
@@ -809,6 +842,51 @@
 											<!-- <div class="col-md-3 col-xs-3">
 												<img alt src="{% static "assets/vn/images/giam20.png" %}" class="giam20">
 											</div> -->
+										</div>
+									</div>
+									<div class="row">
+										<div class="desktop">
+											<!-- 6-months -->
+											<div class="col-md-6 col-sm-6 col-xs-6" style="margin-top: 10px;" >
+												<div class="pricing-info left" >
+													<p style="font-size: 20px; padding-top: 50px;">
+														Học phí gói 6 tháng
+													</p>
+													<strong style="font-size: 40px;">489,000 Đ</strong><br />
+													<button type="button" onclick="selectMembership('six_months')" class="select-package" style="background: #126E29;">
+													MUA GÓI 6 THÁNG
+													</button>
+													<section id="checklist" style="margin-left: -20px; margin-top: 20px; padding-bottom: 16px;">
+														<ul style="text-align:left;">
+															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">Từ điển ELSA</span></li>
+															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">Nội dung bài học cập nhật liên tục</li>
+															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">1500+ bài học</li>
+															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">Lộ trình học cá nhân hoá theo trình độ</li>
+														</ul>
+													</section>
+												</div>
+											</div>
+											<!-- 3-months -->
+											<div class="col-md-6 col-sm-6 col-xs-6" style="margin-top: 10px;">
+												<div class="pricing-info right">
+													<p style="font-size: 20px; padding-top: 50px;">
+														Học phí gói 3 tháng
+													</p>
+													<strong style="font-size: 40px;">289,000 Đ</strong><br />
+													<button type="button" onclick="selectMembership('three_months')" class="select-package" style="background: #126E29;">
+													MUA GÓI 3 THÁNG
+													</button>
+													<section id="checklist" style="margin-left: -20px; margin-top: 20px; padding-bottom: 16px;">
+														<ul style="text-align:left;">
+															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">Từ điển ELSA</span></li>
+															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">Nội dung bài học cập nhật liên tục</li>
+															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">1500+ bài học</li>
+															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">Lộ trình học cá nhân hoá theo trình độ</li>
+														</ul>
+													</section>
+												</div>
+											</div>
+										</div>
 									</div>
 								</div>
 							</div>
@@ -821,44 +899,16 @@
 										<input type="text" placeholder="Tên *" class="form-control" id="name" name="name" required><br />
 										<input type="tel" placeholder="Số điện thoại *" minlength="8" maxlength="15" class="form-control" id="mobile" name="phone"  required><br />
 										<input type="email" placeholder="Email *" class="form-control" id="email" name="email" required>
-                    <input type="hidden" id="gclid_field" name="gclid_field" value="">
+                    					<input type="hidden" id="gclid_field" name="gclid_field" value="">
 
 									</div>
 								</div>
 							</div>
                             <div class="row" >
-										<div id="msg-err" class="col-md-12 ">
+								<div id="msg-err" class="col-md-12 "></div>
+							</div>
 
-											</div>
-									</div>
-
-
-								<!-- <div class="row" style="margin: 0 auto; border: red 2px solid;">
-									<div class="col-md-8 col-xs-10" style="border: red 2px solid;">
-										<div class="row" style="margin-bottom: 20px;">
-											<div class="col-md-12 col-xs-12 "style="margin: 0 auto; width: 20%;">
-													<input type="text" placeholder="Tên *" class="form-control" id="name" name="name" required>
-											</div>
-										</div>
-										<div class="row" style="margin-bottom: 20px;">
-											<div class="col-md-12">
-													<input type="tel" placeholder="Số điện thoại *" minlength="8" maxlength="15" class="form-control" id="mobile" name="phone" required>
-												</div>
-										</div>
-										<div class="row" style="margin-bottom: 20px;">
-											<div class="col-md-12">
-													<input type="email" placeholder="Email *" class="form-control" id="email" name="email" required>
-												</div>
-										</div>
-	                                    <div class="row" >
-											<div id="msg-err" class="col-md-12 ">
-
-												</div>
-										</div>
-									</div>
-
-								</div> -->
-                <input type="hidden" name="membership" value="lifetime_membership" id="membership">
+                				<input type="hidden" name="membership" value="lifetime_membership" id="membership">
 								<input type="hidden" name="facebook_adset" value="{{facebook_adset}}">
 								<input type="hidden" name="source" value="{{source}}">
 								<input type="hidden" name="campaign" value="{{campaign}}">
@@ -870,30 +920,8 @@
 								<input type="hidden" name="campaign_id" value="{{campaign_id|default:''}}">
 								<input type="hidden" name="adset_id" value="{{adset_id|default:''}}">
 								<input type="hidden" name="ad_id" value="{{ad_id|default:''}}">
-								<!-- <div class="col-md-8 col-xs-12 mobile">
-									<div class="row" style="margin-bottom: 10px;">
-										<div class="col-md-12 col-xs-12" >
-												<input type="text" placeholder="Tên *" class="form-control" name="First Name" required>
-											</div>
-									</div>
-									<div class="row" style="margin-bottom: 10px;">
-										<div class="col-md-12">
-												<input type="tel" placeholder="Số điện thoại *" class="form-control" id="mobile" name="Phone" required>
-											</div>
-									</div>
-									<div class="row" style="margin-bottom: 10px;">
-										<div class="col-md-12">
-												<input type="email" placeholder="Email *" class="form-control" id="email" name="Email" required>
-											</div>
-									</div>
-								</div> -->
 							</div>
 						</div>
-						<!-- <div style="display: none;">
-							<select name='Lead Source'>
-								<option selected value='LP_LIFETIME'>LP_LIFETIME</option>
-							</select>
-						</div> -->
 						<div class="row text-center buttonfinal">
 
 							<button type="button" class="btn buttonred final btn-register" id="load" style="width: 200px;" data-loading-text="<i class='fa fa-circle-o-notch fa-spin'></i> Đang xử lý">

@@ -62,7 +62,7 @@
 													<i class="elsa-icon icon-check text-success mt-1 mr-4"></i>
 													<div class="media-body">
 
-															{% trans "1200+ fun lessons" %}
+														{{elsa_info.number_of_lessons_format}}+{% trans " fun lessons" %}
 
 													</div>
 											</li>
@@ -162,7 +162,7 @@
 													<img alt src="{% static 'assets/v2/assets/images/benefit-3.png' %}" alt="">
 											</div>
 											<h3 class="benefit__title h4 mb-3">
-													{{number_of_users_format}}+ {% trans "users <br> all over the world" %}
+													{{elsa_info.number_of_users_format}}+ {% trans "users <br> all over the world" %}
 
 											</h3>
 											<div class="benefit__description">
@@ -223,7 +223,7 @@
 							<div class="col-12 col-sm-6 col-xl-5 mt-3 mt-md-5">
 									<div class="feature-list__item wow fadeInRight">
 											<i class="h2 mb-2 elsa-icon icon-check-circle text-success"></i>
-											<h4 class="feature-list__title mb-3">{% trans "22 Most Practical Topics and 800+ Fun Lessons" %}</h4>
+											<h4 class="feature-list__title mb-3">22{% trans " Most Practical Topics and " %}800+{% trans " Fun Lessons" %}</h4>
 											<div class="feature-list__description text-secondary">
 													{% trans "ELSA teaches you how to pronounce common idioms, expressions, daily conversation in English, and even cheesy pick up lines." %}
 											</div>

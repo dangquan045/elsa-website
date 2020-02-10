@@ -25,7 +25,7 @@
 			<div class="elsa-section__title text-white elsa-countup__block wow fadeInUp" data-type="counter-up" data-wow-delay="0.125s">
 					<div class="row">
 							<div class="col-12 col-sm-6 col-lg-4 elsa-countup__item mb-4 mb-lg-0">
-									<div class="elsa-countup__value text-warning font-weight-bold mb-1 js-counter-up" data-value="{{number_of_users}}">0,000,000
+									<div class="elsa-countup__value text-warning font-weight-bold mb-1 js-counter-up" data-value="{{elsa_info.number_of_users}}">0,000,000
 									</div>
 									<div class="elsa-countup__label">
 
@@ -33,7 +33,7 @@
 									</div>
 							</div>
 							<div class="col-12 col-sm-6 col-lg-4 elsa-countup__item mb-4 mb-lg-0">
-									<div class="elsa-countup__value text-warning font-weight-bold mb-1 js-counter-up" data-value="{{number_of_lessons}}">0,000,000
+									<div class="elsa-countup__value text-warning font-weight-bold mb-1 js-counter-up" data-value="{{elsa_info.number_of_lessons}}">0,000,000
 									</div>
 									<div class="elsa-countup__label">
 
@@ -41,11 +41,11 @@
 									</div>
 							</div>
 							<div class="col-12 col-sm-6 col-lg-4 elsa-countup__item mb-4 mb-lg-0">
-									<div class="elsa-countup__value text-warning font-weight-bold mb-1"><span class="js-counter-up" data-decimals="1" data-value="{{rating_point}}">0.0</span>*
+									<div class="elsa-countup__value text-warning font-weight-bold mb-1"><span class="js-counter-up" data-decimals="1" data-value="{{elsa_info.rating_point}}">0.0</span>*
 									</div>
 									<div class="elsa-countup__label">
 
-										{{number_of_rating_users}} {% trans "users rating" %}
+										{{elsa_info.number_of_rating_users}} {% trans "users rating" %}
 									</div>
 							</div>
 					</div>
@@ -97,7 +97,7 @@
 											<img src="{% static 'assets/v2/assets/images/benefit-3.png' %}" alt="">
 									</div>
 									<h3 class="benefit__title h4 mb-3">
-									{{number_of_users_format}}+ {% trans "users <br> all over the world" %}
+									{{elsa_info.number_of_users_format}}+ {% trans "users <br> all over the world" %}
 									
 									
 							</h3>
@@ -161,7 +161,7 @@
 											<i class="elsa-icon icon-check text-success mt-1 mr-4"></i>
 											<div class="media-body">
 
-													{% trans "1200+ fun lessons" %}
+												{{elsa_info.number_of_lessons_format}}+{% trans " fun lessons" %}
 
 											</div>
 									</li>

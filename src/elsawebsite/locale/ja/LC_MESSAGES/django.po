@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-02-06 09:13+0000\n"
+"POT-Creation-Date: 2020-02-08 05:31+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -550,7 +550,6 @@ msgid "Welcome! Your friend loves practicing English with ELSA. Join them now."
 msgstr "あなたの友達もElsaで英語を練習しています。さっそくはじめましょう！"
 
 #: templates/pages/invite-friend.html:172 templates/pages/v2/index.html:32
-#: templates/pages/v2/product.html:165
 msgid "users"
 msgstr "ユーザー"
 
@@ -789,7 +788,7 @@ msgid ""
 "Artificial Intelligence Apps."
 msgstr "人工知能を駆使したアプリの中でもトップ５に入る最先端の音声認識技術"
 
-#: templates/pages/v2/index.html:100
+#: templates/pages/v2/index.html:100 templates/pages/v2/product.html:165
 msgid "users <br> all over the world"
 msgstr "<br>世界中のユーザー"
 
@@ -815,8 +814,10 @@ msgid "speak <br/> more easily"
 msgstr "以上が気軽<br/>に話せるように"
 
 #: templates/pages/v2/index.html:164 templates/pages/v2/product.html:65
-msgid "1200+ fun lessons"
-msgstr "1200以上の楽しいレッスン"
+#, fuzzy
+#| msgid "1200+ fun lessons"
+msgid " fun lessons"
+msgstr "以上の楽しいレッスン"
 
 #: templates/pages/v2/index.html:171 templates/pages/v2/product.html:72
 msgid "Learn common idioms in English"
@@ -939,10 +940,6 @@ msgstr ""
 "Học cách nói tiếng Anh rõ ràng, mạch lạc và tự tin như chính ngôn ngữ mẹ đẻ "
 "của mình"
 
-#: templates/pages/v2/product.html:165
-msgid "Over"
-msgstr ""
-
 #: templates/pages/v2/product.html:191
 msgid "Neutral American English Pronunciation"
 msgstr "一般アメリカ英語の発音"
@@ -970,8 +967,16 @@ msgstr ""
 "や、'dipthong'など練習が必要な箇所を特定します。"
 
 #: templates/pages/v2/product.html:226
-msgid "22 Most Practical Topics and 800+ Fun Lessons"
-msgstr "22の実用的なトピックに800以上の楽しいレッスン"
+#, fuzzy
+#| msgid "22 Most Practical Topics and 800+ Fun Lessons"
+msgid " Most Practical Topics and "
+msgstr "の実用的なトピックに"
+
+#: templates/pages/v2/product.html:226
+#, fuzzy
+#| msgid "1200+ fun lessons"
+msgid " Fun Lessons"
+msgstr "以上の楽しいレッスン"
 
 #: templates/pages/v2/product.html:228
 msgid ""
