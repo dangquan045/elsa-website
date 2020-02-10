@@ -61,7 +61,7 @@ $(document).ready(function () {
             "wrong_phone_format": '<p>- Vui lòng nhập đúng định dạng số điện thoại</p>',
             'wrong_email_format': '<p>- Vui lòng nhập đúng định dạng email</p>'
         };
-        /*if (!isPhoneValid(phone)) {
+        if (!isPhoneValid(phone)) {
             msg_error += err_html_messages['wrong_phone_format']
         }
         if (!name) {
@@ -77,7 +77,7 @@ $(document).ready(function () {
             var html_error = '<div class="alert alert-danger">' + msg_error + '</div>';
             $('#msg-err').html(html_error);
             return
-        }*/
+        }
         $('#msg-err').html('');
         var $this = $(this);
         $this.button('loading');
