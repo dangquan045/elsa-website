@@ -523,7 +523,7 @@ class BaseLead(BaseView):
         new_param = {
             'campaign_id': request.POST.get('campaign_id'),
             'adset_id': request.POST.get('adset_id'),
-            'ad_ids': request.POST.get('ad_id'),
+            'ads_id': request.POST.get('ad_id'),
         }
 
         if self.check_phone_submit(phone, lead_source):
