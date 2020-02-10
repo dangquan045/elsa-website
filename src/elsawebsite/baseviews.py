@@ -27,7 +27,7 @@ from django.core.mail import EmailMultiAlternatives
 from django.template.loader import get_template
 from django.views import View
 from .utils import gsheet, zoho, payment_portal, discount, interval
-from zohoelsa.models import Leads
+from zohoelsa.models import Leads, LeadsFake
 from discount.models import DiscountCode
 reader = GeoIP2(settings.GEOIP_PATH)
 
@@ -124,6 +124,24 @@ class BaseView(View):
             logger.error(f"Fail sync lead to database {lead.id}")
 
         return lead
+
+    ##create leads fake
+    def create_lead_fake(self, crm_id_fake, name, phone, email, lead_source, membership,
+                             facebook_adset='', utm_source='', utm_campaign='', utm_content='', utm_term='',
+                             gclid_field='', **kwargs):
+        lead = LeadsFake(
+            crmid_fake=crm_id_fake,  email=email, name=name, phone=phone, membership=membership, lead_source=lead_source,
+            utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign,
+            utm_content=utm_content, utm_term=utm_term, extra_col=json.dumps(kwargs)
+        )
+        try:
+            logger.info(f"Sync lead fake to database {lead.id}")
+            lead.save()
+        except:
+            logger.error(f"Fail sync lead fake to database {lead.id}")
+
+        return lead
+    ##end
 
     def check_phone_submit(self, phone, lead_source=''):
         """
@@ -533,7 +551,7 @@ class BaseLead(BaseView):
         lead = self.create_lead_database(name, phone, email, lead_source, membership,
                     facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field, **new_param)
         try:
-            crm_id = self.create_lead_crm(name, phone, email, lead_source, membership,
+            crm_id = self.create_lead_crm('1',name, phone, email, lead_source, membership,
                         facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field, **new_param)
             lead.CRMID = crm_id
             try:
@@ -543,6 +561,8 @@ class BaseLead(BaseView):
         except:
             logger.exception('Add new lead to crm fail')
             crm_id = uuid.uuid4()
+            lead_fake = self.create_lead_fake(crm_id, name, phone, email, lead_source, membership,
+                    facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field, **new_param)
 
         order_description, amount_order = self.get_amount(membership)
         return render(request, self.post_template,

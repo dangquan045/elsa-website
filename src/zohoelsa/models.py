@@ -38,3 +38,26 @@ class Leads(models.Model):
 
 	def __str__(self):
 		return self.email
+
+##leads Fake when call CRM fail
+class LeadsFake(models.Model):
+	membership = models.CharField(max_length=300)
+	name = models.CharField(max_length=30)
+	email = models.CharField(max_length=50)
+	phone = models.CharField(max_length=11)
+	lead_source = models.CharField(max_length=30)
+	address = models.CharField(max_length=100)
+	crmid_fake = models.CharField(max_length=100, null=True)
+	deal_id = models.CharField(max_length=100, blank=True, null=True)
+	utm_source = models.CharField(max_length=100, null=True)
+	utm_campaign = models.CharField(max_length=100, null=True)
+	utm_term = models.CharField(max_length=100, null=True)
+	utm_content = models.CharField(max_length=100, null=True)
+	facebook_adset = models.CharField(max_length=100, null=True)
+	discount_code = models.CharField(max_length=20, null=True)
+	created = models.DateTimeField(auto_now_add=True)
+	extra_col = models.CharField(max_length=300, null=True)
+	status = models.CharField(max_length=100, default=0) #0 : new, 1: processed
+
+	def __str__(self):
+		return self.email
