@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-02-06 09:13+0000\n"
+"POT-Creation-Date: 2020-02-08 05:31+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -590,7 +590,6 @@ msgstr ""
 "ngay nào."
 
 #: templates/pages/invite-friend.html:172 templates/pages/v2/index.html:32
-#: templates/pages/v2/product.html:165
 msgid "users"
 msgstr "người dùng"
 
@@ -836,7 +835,7 @@ msgstr ""
 "Tính năng nhận diện giọng nói bậc nhất, được đánh giá Top 5 Ứng dụng Trí Tuệ "
 "Nhân Tạo trên thế giới"
 
-#: templates/pages/v2/index.html:100
+#: templates/pages/v2/index.html:100 templates/pages/v2/product.html:165
 msgid "users <br> all over the world"
 msgstr "người dùng <br> trên toàn thế giới"
 
@@ -863,8 +862,10 @@ msgid "speak <br/> more easily"
 msgstr "nói chuyện <br/> dễ hơn"
 
 #: templates/pages/v2/index.html:164 templates/pages/v2/product.html:65
-msgid "1200+ fun lessons"
-msgstr "1200+ bài học thú vị"
+#, fuzzy
+#| msgid "1200+ fun lessons"
+msgid " fun lessons"
+msgstr " bài học thú vị"
 
 #: templates/pages/v2/index.html:171 templates/pages/v2/product.html:72
 msgid "Learn common idioms in English"
@@ -995,10 +996,6 @@ msgstr ""
 "Học cách nói tiếng Anh rõ ràng, mạch lạc và tự tin như chính ngôn ngữ mẹ đẻ "
 "của mình"
 
-#: templates/pages/v2/product.html:165
-msgid "Over"
-msgstr "Hơn"
-
 #: templates/pages/v2/product.html:191
 msgid "Neutral American English Pronunciation"
 msgstr "Phát âm chuẩn giọng Mỹ"
@@ -1028,8 +1025,16 @@ msgstr ""
 "trong phát âm của bạn, ví dụ như các âm 'shwa' hay 'dipthong'"
 
 #: templates/pages/v2/product.html:226
-msgid "22 Most Practical Topics and 800+ Fun Lessons"
-msgstr "22 Chủ Đề thiết thực nhất và 1200+ Bài Học thú vị"
+#, fuzzy
+#| msgid "22 Most Practical Topics and 800+ Fun Lessons"
+msgid " Most Practical Topics and "
+msgstr " Chủ Đề thiết thực nhất và "
+
+#: templates/pages/v2/product.html:226
+#, fuzzy
+#| msgid "1200+ fun lessons"
+msgid " Fun Lessons"
+msgstr " bài học thú vị"
 
 #: templates/pages/v2/product.html:228
 msgid ""
@@ -1046,6 +1051,9 @@ msgstr ""
 #: templates/promo_campaigns/appspecial-cd3.html:391
 msgid "(GMT+7) 9:00 - 18:00 Monday to Friday"
 msgstr ""
+
+#~ msgid "Over"
+#~ msgstr "Hơn"
 
 #, fuzzy
 #~| msgid "ratings from 23k users"

@@ -248,7 +248,7 @@
                                                       data-img="{% static "assets/vn/lp10/images/benefit-3.png" %}"
                                                       src="{% static "assets/vn/lp10/images/benefit-blank.gif" %}"/>
                                 </div>
-                                <h3>Hơn 4,000,000 người dùng tại <br/>101 quốc gia</h3>
+                                <h3>Hơn {{elsa_info.number_of_users_format}} người dùng tại <br/>101 quốc gia</h3>
                                 <p>Giúp 1.5 tỉ người học tiếng Anh toàn cầu sử dụng ngôn ngữ thành thạo hơn</p>
                             </div>
                         </div>
@@ -293,7 +293,7 @@
                                     <ul>
                                         <li><img class="spr-lazy-img"
                                                  data-img="{% static "assets/vn/lp10/images/check-green.png" %}"
-                                                 src="{% static "assets/vn/lp10/images/check-blank.gif" %}"/> 6000+ bài
+                                                 src="{% static "assets/vn/lp10/images/check-blank.gif" %}"/> {{elsa_info.number_of_lessons_format}}+ bài
                                             học thú vị từ 32+ chủ đề cuộc sống được cập nhật liên tục
                                         </li>
                                         <li><img class="spr-lazy-img"
@@ -679,7 +679,7 @@
             <div class="container">
                 <h2>Học viên ELSA nói gì?</h2>
                 <div class="des">
-                    <p>ELSA hiện đang được sử dùng hàng ngày bởi hơn 4,000,000 học viên, giáo viên, <br
+                    <p>ELSA hiện đang được sử dùng hàng ngày bởi hơn {{elsa_info.number_of_users_format}} học viên, giáo viên, <br
                             class="desktop"/>trường học, và các tổ chức từ 101 quốc gia trên toàn thế giới</p>
                 </div>
                 <div class="student-list">
@@ -783,7 +783,7 @@
                                     <li>Gói <b>TIẾT KIỆM</b> nhất, giảm <b>79%</b> học phí</li>
                                     <li>Đăng ký 1 lần, học trọn đời</li>
                                     <li>Sử dụng đầy đủ các tính năng PRO <b>vĩnh viễn</b></li>
-                                    <li>Hơn 6000+ bài học và 32+ chủ đề được <b>cập nhật liên tục</b></li>
+                                    <li>{{elsa_info.number_of_lessons_format}}+ bài học và 32+ chủ đề được <b>cập nhật liên tục</b></li>
                                 </ul>
                                 <div class="button">
                                     <a href="#" class="btn btn-primary btn-select" data-select="0">Chọn gói không giới

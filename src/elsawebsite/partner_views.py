@@ -41,7 +41,8 @@ class SeacTH(View):
             'special_bogo_display': 'none !important;',
             'facebook_ids': facebook_ids(),
             'country': country,
-            'device': device
+            'device': device,
+            'elsa_info': ELSA_INFO
         })
 
 

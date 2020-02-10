@@ -631,7 +631,7 @@ class TermsViView(MarkdownView):
 class Home(View):
     def get(self, request):
         set_vi_language(request)
-        return render(request, 'pages/v2/index.html', ELSA_INFO)
+        return render(request, 'pages/v2/index.html', {'elsa_info': ELSA_INFO})
 
 
 class HomeRedirect(View):
@@ -654,7 +654,7 @@ class Page404View(View):
 class Products(View):
     def get(self, request):
         set_vi_language(request)
-        return render(request, 'pages/v2/product.html', ELSA_INFO)
+        return render(request, 'pages/v2/product.html', {'elsa_info': ELSA_INFO})
 
 
 class SuccessStories(View):
@@ -670,7 +670,7 @@ class AboutUs(View):
 class InviteFriend(View):
     def get(self, request):
         set_vi_language(request)
-        return render(request, 'pages/invite-friend.html', ELSA_INFO)
+        return render(request, 'pages/invite-friend.html', {'elsa_info': ELSA_INFO})
 
 
 class RefundGuide(MarkdownView):
@@ -686,7 +686,7 @@ class Faqs(View):
             template = 'pages/v2/faq_ja.html'
         else:
             template = 'pages/v2/faq.html'
-        return render(request, template)
+        return render(request, template, {'elsa_info': ELSA_INFO})
 
 
 class Aboutv2(View):

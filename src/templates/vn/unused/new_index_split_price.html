@@ -177,7 +177,7 @@
                                     <img alt src="{% static " assets/vn/images/icon3.png " %}" style="height: 102px;" class="img-responsive">
                                 </center>
                                 <p class="icontext">
-                                    Hơn 4,000,000 người dùng trên 101 quốc gia
+                                    Hơn {{elsa_info.number_of_users_format}} người dùng trên 101 quốc gia
                                 </p>
                             </div>
                         </div>
@@ -506,11 +506,11 @@
                             <center>
                                 <h2><strong>HỌC VIÊN ELSA NÓI GÌ? </strong></h2>
                                 <p class="desktop">
-                                    ELSA hiện đang được sử dùng hàng ngày bởi hơn 4,000,000 học viên,
+                                    ELSA hiện đang được sử dùng hàng ngày bởi hơn {{elsa_info.number_of_users_format}} học viên,
                                     <br/> giáo viên, trường học, và các tổ chức từ 101 quốc gia trên toàn thế giới
                                 </p>
                                 <p class="mobile">
-                                    ELSA hiện đang được sử dùng hàng ngày bởi hơn 4,000,000 học viên, giáo viên, trường học, và các tổ chức từ 101 quốc gia trên toàn thế giới
+                                    ELSA hiện đang được sử dùng hàng ngày bởi hơn {{elsa_info.number_of_users_format}} học viên, giáo viên, trường học, và các tổ chức từ 101 quốc gia trên toàn thế giới
                                 </p>
                             </center>
                         </div>
@@ -787,7 +787,7 @@
                                                         </li>
                                                         <li>
                                                             <i class="fa fa-check"></i>
-                                                            <strong>6000+</strong> bài tập phát âm
+                                                            <strong>{{elsa_info.number_of_lessons_format}}+</strong> bài tập phát âm
                                                         </li>
                                                         <li>
                                                             <i class="fa fa-check"></i>

@@ -155,7 +155,7 @@
 									<img alt src="{% static "assets/vn/images/icon3.png" %}" style="height: 102px;" class="img-responsive">
 								</center>
 								<p class="icontext">
-									Hơn 4,000,000 người dùng trên 101 quốc gia
+									Hơn {{elsa_info.number_of_users_format}} người dùng trên 101 quốc gia
 								</p>
 							</div>
 						</div>
@@ -477,11 +477,11 @@
 							<center>
 								<h2><strong>HỌC VIÊN ELSA NÓI GÌ? </strong></h2>
 								<p class="desktop">
-									ELSA hiện đang được sử dùng hàng ngày bởi hơn 4,000,000 học viên, <br/>
+									ELSA hiện đang được sử dùng hàng ngày bởi hơn {{elsa_info.number_of_users_format}} học viên, <br/>
 									giáo viên, trường học, và các tổ chức từ 101 quốc gia trên toàn thế giới
 								</p>
 								<p class="mobile">
-									ELSA hiện đang được sử dùng hàng ngày bởi hơn 4,000,000 học viên,
+									ELSA hiện đang được sử dùng hàng ngày bởi hơn {{elsa_info.number_of_users_format}} học viên,
 									giáo viên, trường học, và các tổ chức từ 101 quốc gia trên toàn thế
 									giới
 								</p>
@@ -786,7 +786,7 @@
 														<ul style="text-align:left;">
 															<li style="list-style: none; background-image: url(../static/assets/img/logos/prime-done.png); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">Từ điển ELSA</span></li>
 															<li style="list-style: none; background-image: url(../static/assets/img/logos/prime-done.png); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">Nội dung bài học cập nhật liên tục</li>
-															<li style="list-style: none; background-image: url(../static/assets/img/logos/prime-done.png); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">1500+ bài học</li>
+															<li style="list-style: none; background-image: url(../static/assets/img/logos/prime-done.png); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">{{elsa_info.number_of_lessons_format}}+ bài học</li>
 															<li style="list-style: none; background-image: url(../static/assets/img/logos/prime-done.png); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">Lộ trình học cá nhân hoá theo trình độ</li>
 														</ul>
 													</section>
@@ -807,7 +807,7 @@
 														<ul style="text-align:left;">
 															<li style="list-style: none; background-image: url(../static/assets/img/logos/prime-done.png); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">Từ điển ELSA</span></li>
 															<li style="list-style: none; background-image: url(../static/assets/img/logos/prime-done.png); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">Nội dung bài học cập nhật liên tục</li>
-															<li style="list-style: none; background-image: url(../static/assets/img/logos/prime-done.png); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">1500+ bài học</li>
+															<li style="list-style: none; background-image: url(../static/assets/img/logos/prime-done.png); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">{{elsa_info.number_of_lessons_format}}+ bài học</li>
 															<li style="list-style: none; background-image: url(../static/assets/img/logos/prime-done.png); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">Lộ trình học cá nhân hoá theo trình độ</li>
 														</ul>
 													</section>
