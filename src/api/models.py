@@ -54,6 +54,7 @@ class ChatFuelModel(models.Model):
 	last_visited_block_id = models.CharField(max_length=200, null=True)
 	last_clicked_button_name = models.CharField(max_length=200, null=True)
 	status = models.CharField(max_length=200, null=True)
+	promotion = models.CharField(max_length=300, null=True)
 	CRMID = models.CharField(max_length=200, null=True)
 
 	def __str__(self):
