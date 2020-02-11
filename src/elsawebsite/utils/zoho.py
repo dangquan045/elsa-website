@@ -26,8 +26,7 @@ def fake_zoho(func):
             crm_id = args[0]
             if 'NONZOHO' in crm_id:
                 method_to_call = getattr(zoho_fake, str(func.__name__))
-                method_zoho_fake = method_to_call(*args, **kwargs)
-                return method_zoho_fake()
+                return method_to_call(*args, **kwargs)
 
             return func(*args, **kwargs)
         except Exception as e:
@@ -191,7 +190,6 @@ def get_deal_from_deal_zoho(record_id):
         deal_info = False
     return deal_info
 
-@fake_zoho
 def get_info_from_contact_zoho(contact_id):
     token = get_zoho_token()
     url = "https://www.zohoapis.com/crm/v2/Contacts/" + contact_id + "?fields=Email,Phone,Full_Name"
@@ -244,7 +242,6 @@ def wait_for_other_zoho_request_v0(url, data, headers, fun_name='zoho request'):
     finally:
         is_updating = False
 
-@fake_zoho
 def retry_put_zoho_with_new_token(response, url, data):
     try:
         if response.json()['code'] == 'INVALID_TOKEN':
@@ -258,6 +255,7 @@ def retry_put_zoho_with_new_token(response, url, data):
         pass
     return response
 
+@fake_zoho
 def update_crm_field(crm_id, field, value, _type="LEAD", zoho_access_token=''):
     if not zoho_access_token:
         zoho_access_token = get_zoho_token()

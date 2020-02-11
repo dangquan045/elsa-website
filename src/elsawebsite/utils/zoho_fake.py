@@ -15,25 +15,16 @@ logger = logging.getLogger('logdna')
 
 
 __all__ = ['convert_lead_to_deal', 'update_payment_deal_on_zoho', 'update_deal_on_zoho', 'get_contact_id_from_deal_zoho',
-            'update_lead_street', 'update_lead_address', 'update_shipment_status', 'update_crm_field']
+            'update_lead_street', 'update_lead_address', 'update_shipment_status', 'update_crm_field',
+            'update_lead_payment_method', 'update_crm_field_deal', 'update_crm_field_lead', 'get_deal_from_deal_zoho',
+            'get_lead_by_lead_id', 'get_client_info', 'get_lead_owner'
+        ]
 
-
-
-def convert_lead_to_deal(*args, **kwargs):
+def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_list):
     # record_id, payment_method, amount, deal_name, voucher_list
     """
     Close Won a lead
     """
-    try:
-        record_id = args[0] if args[0] else ''
-        payment_method = args[1] if args[1] else ''
-        amount = args[2] if args[2] else ''
-        deal_name = args[3] if args[3] else ''
-        voucher_list = args[4] if args[4] else ''
-    except Exception as e:
-        logger.exception(f'convert_lead_to_deal PASS PARAMS FAIL with NONZOHO lead_id {args[0]}, deal_name {args[1]}')
-        return False
-
     now = datetime.datetime.now()
     closing_date = now.strftime("%Y-%m-%d")
     code = ', '.join(voucher_list)
@@ -66,19 +57,11 @@ def convert_lead_to_deal(*args, **kwargs):
         return False
     return True
 
-def update_payment_deal_on_zoho(*args, **kwargs):
+def update_payment_deal_on_zoho(record_id, voucher_list, method):
     """
     Close Won a deal
     :param: record_id, voucher_list, method
     """
-    try:
-        record_id = args[0] if args[0] else ''
-        voucher_list = args[1] if args[1] else ''
-        method = args[2]
-    except Exception as e:
-        logger.exception(f'update_payment_deal_on_zoho PASS PARAMS FAIL with NONZOHO lead_id {args[0]}, voucher_list {args[1]}')
-        return False
-
     code = ', '.join(voucher_list)
     closing_date = now.strftime("%Y-%m-%d"),
     data = {
@@ -101,18 +84,11 @@ def update_payment_deal_on_zoho(*args, **kwargs):
     
     return True
 
-def update_deal_on_zoho(*args, **kwargs):
+def update_deal_on_zoho(record_id, voucher_list):
     """
     Close Won a deal
     :param: record_id, voucher_list
     """
-    try:
-        record_id = args[0] if args[0] else ''
-        voucher_list = args[1] if args[1] else ''
-    except Exception as e:
-        logger.exception(f'update_deal_on_zoho PASS PARAMS FAIL with NONZOHO lead_id {args[0]}, voucher_list {args[1]}')
-        return False
-    
     closing_date = now.strftime("%Y-%m-%d")
     code = ', '.join(voucher_list)
     data = {
@@ -133,16 +109,10 @@ def update_deal_on_zoho(*args, **kwargs):
         return False
     return True
 
-def get_contact_id_from_deal_zoho(*args, **kwargs):
+def get_contact_id_from_deal_zoho(record_id):
     '''
     :param: record_id
     '''
-    try:
-        record_id = args[0] if args[0] else ''
-    except Exception as e:
-        logger.exception(f'get_contact_id_from_deal_zoho PASS PARAMS FAIL with NONZOHO lead_id {args[0]}')
-        return False
-
     url = "https://www.zohoapis.com/crm/v2/Deals/" + record_id + "?fields=Contact_Name"
     
     data = {
@@ -161,18 +131,10 @@ def get_contact_id_from_deal_zoho(*args, **kwargs):
     
     return contact_id
 
-def update_lead_street(*args, **kwargs):
+def update_lead_street(record_id, street):
     '''
     :param: record_id, street
     '''
-
-    try:
-        record_id = args[0] if args[0] else ''
-        street = args[1] if args[1] else ''
-    except Exception as e:
-        logger.exception(f'update_lead_street PASS PARAMS FAIL with NONZOHO lead_id {args[0]}')
-        return False
-
     data = {
         "data": [{"Street": street, }],
         "wf_trigger": "true"
@@ -188,21 +150,10 @@ def update_lead_street(*args, **kwargs):
 
     return True
 
-def update_lead_address(*args, **kwargs):
+def update_lead_address(record_id, street, date, city='', district='', ward=''):
     '''
     :param: record_id, street, date, city='', district='', ward=''
-    '''
-    try:
-        record_id = args[0] if args[0] else ''
-        street = args[1] if args[1] else ''
-        date = args[2] if args[2] else ''
-        city = args[3] if args[3] else ''
-        district = args[4] if args[4] else ''
-        ward = args[5] if args[5] else ''
-    except Exception as e:
-        logger.exception(f'update_lead_address PASS PARAMS FAIL with NONZOHO lead_id {args[0]}')
-        return False
-    
+    '''    
     data = {
         "data": [{
             "Street": street,
@@ -225,19 +176,10 @@ def update_lead_address(*args, **kwargs):
     
     return True
 
-def update_shipment_status(*args, **kwargs):
+def update_shipment_status(crm_id, delivery_status, reason='', zoho_access_token=''):
     '''
     :param: crm_id, delivery_status, reason='', zoho_access_token=''
     '''
-    try:
-        crm_id = args[0] if args[0] else ''
-        delivery_status = args[1] if args[1] else ''
-        reason = args[2] if args[2] else ''
-        zoho_access_token = args[3] if args[3] else ''
-    except Exception as e:
-        logger.exception(f'update_shipment_status PASS PARAMS FAIL with NONZOHO lead_id {args[0]}')
-        return False
-
     if delivery_status:
         data = {
             "data": [
@@ -283,57 +225,25 @@ def update_crm_field(crm_id, field, value, _type="LEAD", zoho_access_token=''):
 
     return True
 
-def update_lead_payment_method(*args, **kwargs):
-    try:
-        record_id = args[0] if args[0] else ''
-        payment_method = args[1] if args[1] else ''
-    except Exception as e:
-        pass
-
+def update_lead_payment_method(record_id, payment_method):
     return update_crm_field(record_id, 'Payment_method', payment_method, _type="LEAD")
 
 
-def update_crm_field_deal(*args, **kwargs):
-    zoho_access_token = ''
-
-    try:
-        crm_id = args[0] if args[0] else ''
-        field = args[1] if args[1] else ''
-        value = args[2] if args[2] else ''
-    except Exception as e:
-        pass
-
+def update_crm_field_deal(crm_id, field, value, zoho_access_token=''):
     return update_crm_field(crm_id, field, value, _type="DEAL", zoho_access_token=zoho_access_token)
 
 
-def update_crm_field_lead(*args, **kwargs):
-    zoho_access_token = ''
-    try:
-        crm_id = args[0] if args[0] else ''
-        field = args[1] if args[1] else ''
-        value = args[2] if args[2] else ''
-    except Exception as e:
-        pass
-
-    '''
-    :param: crm_id, field, value, zoho_access_token=''
-    '''
+def update_crm_field_lead(crm_id, field, value, zoho_access_token=''):
     return update_crm_field(crm_id, field, value, _type="LEAD", zoho_access_token=zoho_access_token)
 
-def retry_put_zoho_with_new_token(*args, **kwargs):
+def get_deal_from_deal_zoho(record_id):
     pass
 
-def get_info_from_contact_zoho(*args, **kwargs):
+def get_lead_by_lead_id(lead_id, token):
     pass
 
-def get_deal_from_deal_zoho(*args, **kwargs):
+def get_client_info(record_id):
     pass
 
-def get_lead_by_lead_id(*args, **kwargs):
-    pass
-
-def get_client_info(*args, **kwargs):
-    pass
-
-def get_lead_owner(*args, **kwargs):
+def get_lead_owner(record_id):
     pass
