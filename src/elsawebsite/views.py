@@ -329,7 +329,7 @@ class RedeemVoucherView(View):
         # logger.debug("***********", headers)
         # Make call to user server
         response = requests.post(VOUCHER_URL, headers=headers)
-        logger.info(f'Redeem Voucher with voucher: {voucher} - reponse: {json.loads(response.text)}')
+        logger.info(f'Redeem Voucher with voucher: {voucher} - reponse: {response.text}')
         logger.debug(response.status_code, response.text)
         if 200 <= response.status_code < 300:
             # if response.status_code == 202:
