@@ -260,6 +260,7 @@ class IntegrationChatBotView(View):
                     last_visited_block_id=data['last_visited_block_id'],
                     last_clicked_button_name=data['last_clicked_button_name'],
                     status="New",
+                    promotion=data['promotion'],
                     CRMID=""
                 )
             except KeyError as e:
