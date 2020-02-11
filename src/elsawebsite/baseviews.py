@@ -551,7 +551,7 @@ class BaseLead(BaseView):
         lead = self.create_lead_database(name, phone, email, lead_source, membership,
                     facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field, **new_param)
         try:
-            crm_id = self.create_lead_crm('1',name, phone, email, lead_source, membership,
+            crm_id = self.create_lead_crm(name, phone, email, lead_source, membership,
                         facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field, **new_param)
             lead.CRMID = crm_id
             try:
