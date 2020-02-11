@@ -26,7 +26,7 @@ from django.contrib.gis.geoip2 import GeoIP2
 from django.core.mail import EmailMultiAlternatives
 from django.template.loader import get_template
 from django.views import View
-from .utils import gsheet, zoho, payment_portal, discount, interval
+from .utils import gsheet, zoho, payment_portal, discount, interval, zoho_fake
 from zohoelsa.models import Leads, LeadsFake
 from discount.models import DiscountCode
 reader = GeoIP2(settings.GEOIP_PATH)
@@ -94,6 +94,7 @@ class BaseView(View):
         else:
             return False
 
+    @zoho.fake_zoho
     @staticmethod
     def update_lead_address_database(record_id, address):
         try:
@@ -128,17 +129,17 @@ class BaseView(View):
     ##create leads fake
     def create_lead_fake(self, crm_id_fake, name, phone, email, lead_source, membership,
                              facebook_adset='', utm_source='', utm_campaign='', utm_content='', utm_term='',
-                             gclid_field='', **kwargs):
+                             gclid_field='', extra_crmid= '', **kwargs):
         lead = LeadsFake(
             crmid_fake=crm_id_fake,  email=email, name=name, phone=phone, membership=membership, lead_source=lead_source,
             utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign,
-            utm_content=utm_content, utm_term=utm_term, extra_col=json.dumps(kwargs)
+            utm_content=utm_content, utm_term=utm_term, extra_crmid= extra_crmid,extra_col=json.dumps(kwargs)
         )
         try:
             logger.info(f"Sync lead fake to database {lead.id}")
             lead.save()
-        except:
-            logger.error(f"Fail sync lead fake to database {lead.id}")
+        except Exception as e:
+            logger.error(f"Fail sync lead fake to database {str(e)}")
 
         return lead
     ##end
@@ -560,9 +561,9 @@ class BaseLead(BaseView):
                 pass
         except:
             logger.exception('Add new lead to crm fail')
-            crm_id = uuid.uuid4()
+            crm_id = f"NONZOHO-{uuid.uuid4()}"
             lead_fake = self.create_lead_fake(crm_id, name, phone, email, lead_source, membership,
-                    facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field, **new_param)
+                    facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field, 'NEW', **new_param)
 
         order_description, amount_order = self.get_amount(membership)
         return render(request, self.post_template,

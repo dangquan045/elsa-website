@@ -4,11 +4,13 @@ import random
 import uuid
 import json
 from contextlib import contextmanager
+from functools import wraps
 
 import requests
 import logging
 from zohoelsa.models import Token, Leads
 from elsawebsite.exception import RefreshTokenError
+from . import zoho_fake
 
 logger = logging.getLogger('logdna')
 
@@ -16,6 +18,24 @@ logger = logging.getLogger('logdna')
 __all__ = ['get_zoho_token', 'refresh_token', 'get_lead_by_lead_id', 'get_deal_from_deal_zoho', 'get_info_from_contact_zoho',
            'get_client_info', 'convert_lead_to_deal', 'update_payment_deal_on_zoho', 'get_contact_id_from_deal_zoho',
            'update_deal_on_zoho']
+
+def fake_zoho(func):
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        try:
+            crm_id = args[0]
+            print('--crm_id', crm_id)
+            if 'NONZOHO' in crm_id:
+                method_to_call = getattr(zoho_fake, str(func.__name__))
+                method_zoho_fake = method_to_call(*args, **kwargs)
+                print('-module', method_zoho_fake())
+                return method_zoho_fake()
+
+            return func(*args, **kwargs)
+        except Exception as e:
+            print('---EXCEPTION', str(e))
+            pass
+    return wrapper
 
 
 def refresh_token():
@@ -321,7 +341,7 @@ def get_lead_owner(record_id):
 def update_lead_payment_method(record_id, payment_method):
     return update_crm_field(record_id, 'Payment_method', payment_method, _type="LEAD")
 
-
+@fake_zoho
 def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_list):
     """
     Close Won a lead
