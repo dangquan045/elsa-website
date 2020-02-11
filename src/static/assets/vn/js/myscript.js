@@ -85,28 +85,20 @@ $(document).ready(function () {
         $.ajax({
             type: "GET",
             url: '/check-payment',
-            data: {phone: phone},
+            data: {phone: phone, name: name},
             dataType: 'json',
             success: function (results) {
                 if (results.can_payment) {
-                    $.ajax({
-                        type: "GET",
-                        url: 'validate-payment',
-                        data: {phone: phone, name: name, email: email},
-                        dataType: 'json',
-                        success: function(res) {
-                            if(res.validate_status) {
-                                $('#payment-form').submit();
-                            } else {
-                                for (let key in res.message) {
-                                    msg_error += err_html_messages[res.message[key]];
-                                }
-                                var html_error = '<div class="alert alert-danger">' + msg_error + '</div>';
-                                $('#msg-err').html(html_error);
-                                $this.button('reset');
-                            }
+                    if(results.validate_status) {
+                        $('#payment-form').submit();
+                    } else {
+                        for (let key in results.message) {
+                            msg_error += err_html_messages[results.message[key]];
                         }
-                    })
+                        var html_error = '<div class="alert alert-danger">' + msg_error + '</div>';
+                        $('#msg-err').html(html_error);
+                        $this.button('reset');
+                    }
                 } else {
                     var html_error = '<div class="alert alert-success">' +
                         'Đăng ký thành công!' +
