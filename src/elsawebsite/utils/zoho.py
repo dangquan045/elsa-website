@@ -258,7 +258,6 @@ def retry_put_zoho_with_new_token(response, url, data):
         pass
     return response
 
-@zoho_fake
 def update_crm_field(crm_id, field, value, _type="LEAD", zoho_access_token=''):
     if not zoho_access_token:
         zoho_access_token = get_zoho_token()
@@ -297,7 +296,6 @@ def update_crm_field_deal(crm_id, field, value, zoho_access_token=''):
     return update_crm_field(crm_id, field, value, _type="DEAL", zoho_access_token=zoho_access_token)
 
 
-@zoho_fake
 def update_shipment_status(crm_id, delivery_status, reason='', zoho_access_token=''):
     if not zoho_access_token:
         zoho_access_token = get_zoho_token()
@@ -381,7 +379,6 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
         logger.exception(f'convert_lead_to_deal lead_id {record_id}, deal_name {deal_name}')
     return True
 
-@zoho_fake
 def update_lead_address(record_id, street, date, city='', district='', ward=''):
     try:
         oauth_token = get_zoho_token()

@@ -94,7 +94,6 @@ class BaseView(View):
         else:
             return False
 
-    @zoho.fake_zoho
     @staticmethod
     def update_lead_address_database(record_id, address):
         try:
