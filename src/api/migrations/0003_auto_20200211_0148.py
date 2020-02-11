@@ -10,14 +10,14 @@ class Migration(migrations.Migration):
     ]
 
     operations = [
-        migrations.AddField(
-            model_name='chatfuelmodel',
-            name='email',
-            field=models.CharField(max_length=200, null=True),
-        ),
-        migrations.AddField(
-            model_name='chatfuelmodel',
-            name='promotion',
-            field=models.CharField(max_length=300, null=True),
-        ),
+        # migrations.AddField(
+        #     model_name='chatfuelmodel',
+        #     name='email',
+        #     field=models.CharField(max_length=200, null=True),
+        # ),
+        # migrations.AddField(
+        #     model_name='chatfuelmodel',
+        #     name='promotion',
+        #     field=models.CharField(max_length=300, null=True),
+        # ),
     ]
