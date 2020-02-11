@@ -102,26 +102,37 @@ payment.isEmailValid = function () {
 	return (payment.information.email == "") ? "" : (reg.test(payment.information.email)) ? true : false;
 }
 payment.step2 = function () {
+	var msg_error = ''
 	payment.information = payment.getDataForm('step-1');
-	if (!payment.canNextToStep2()) {
-		alert('Vui lòng điền đầy đủ thông tin')
-		return
+	let err_html_messages = {
+		'empty_name': '<p>- Vui lòng nhập tên</p>',
+		'max_name': '<p>- Vui lòng nhập tên ngắn hơn 80 kí tự</p>',
+		"wrong_phone_format": '<p>- Vui lòng nhập đúng định dạng số điện thoại</p>',
+		'wrong_email_format': '<p>- Vui lòng nhập đúng định dạng email</p>'
+	};
+	if (!payment.isPhoneValid()) {
+		msg_error += err_html_messages['wrong_phone_format']
+	}
+	if (!payment.information.name) {
+		msg_error += err_html_messages['empty_name']
+	}
+	if(payment.information.name.length > 80) {
+		msg_error += err_html_messages['max_name']
 	}
 	if (!payment.isEmailValid()) {
-		alert('Sai định dạng email')
+		msg_error += err_html_messages['wrong_email_format']
+	}
+	if (msg_error) {
+		var html_error = '<div class="alert alert-danger">' + msg_error + '</div>';
+		$('#msg-err').html(html_error);
 		return
 	}
-	if (!payment.isPhoneValid()) {
-		alert('Sai định dạng số điện thoại')
-		return
-	}
+	$('#msg-err').html('');
 
 	payment.information.lead_source = $('input[name=lead_source]').val();
 	payment.information.membership = payment.package
 	payment.information.discount_code = payment.discount_code
 	payment.information.source = $('input[name=utm_source]').val();
-
-	popup.close('popup-step-1')
 
 	var data = {
 		paypal_code: payment.paypal_code,
@@ -133,19 +144,29 @@ payment.step2 = function () {
 	if (payment.discount_code === "APPVI03") {
 		step2Template = 'assets/v2/tpl/step2-group.ejs?v=1.3'
 	}
-	console.log('1111111111');
+
 	$.ajax({
 		type: "POST",
 		url: '/ajax-payment',
 		data: payment.information,
 		dataType: 'json',
 		success: function (result) {
-			loading.hide()
-			setTimeout(function () {
-				popup.open('popup-step-2', '', new EJS({url: STATIC_LINK + step2Template}).render(data));
-				payment.changePlan(payment.package)
-			}, 500);
-			payment.record_id = result.record_id
+			console.log(result)
+			if (result.validate_status == false){
+				for (let key in result.message) {
+					msg_error += err_html_messages[result.message[key]];
+				}
+				var html_error = '<div class="alert alert-danger">' + msg_error + '</div>';
+				$('#msg-err').html(html_error);
+			} else {
+				popup.close('popup-step-1')
+				loading.hide()
+				setTimeout(function () {
+					popup.open('popup-step-2', '', new EJS({url: STATIC_LINK + step2Template}).render(data));
+					payment.changePlan(payment.package)
+				}, 500);
+				payment.record_id = result.record_id
+			}
 		}
 	});
 
