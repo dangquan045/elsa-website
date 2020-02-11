@@ -36,7 +36,7 @@ class BaseLandingView(View):
                                                     # -----------------------------
                                                     'campaign_id': request.GET.get('campaign_id'),
                                                     'adset_id': request.GET.get('adset_id'),
-                                                    'ad_id': request.GET.get('ad_id'),
+                                                    'ad_id': request.GET.get('ads_id'),
                                                     # -----------------------------
                                                     "discount_code": self.prefix,
                                                     "lead_source": self.lead_source,
