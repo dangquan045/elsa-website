@@ -14,7 +14,8 @@ from elsawebsite.exception import RefreshTokenError
 logger = logging.getLogger('logdna')
 
 
-__all__ = ['convert_lead_to_deal', 'update_payment_deal_on_zoho', 'update_deal_on_zoho']
+__all__ = ['convert_lead_to_deal', 'update_payment_deal_on_zoho', 'update_deal_on_zoho', 'get_contact_id_from_deal_zoho',
+            'update_lead_street', 'update_lead_address', 'update_shipment_status', 'update_crm_field']
 
 
 
@@ -30,7 +31,7 @@ def convert_lead_to_deal(*args, **kwargs):
         deal_name = args[3]
         voucher_list = args[4]
     except Exception as e:
-        logger.exception(f'convert_lead_to_deal PASS PARAMS FAIL with NONZOHO lead_id {record_id}, deal_name {deal_name}')
+        logger.exception(f'convert_lead_to_deal PASS PARAMS FAIL with NONZOHO lead_id {args[0]}, deal_name {args[1]}')
         return False
 
     now = datetime.datetime.now()
@@ -75,7 +76,7 @@ def update_payment_deal_on_zoho(*args, **kwargs):
         voucher_list = args[1]
         method = args[2]
     except Exception as e:
-        logger.exception(f'update_payment_deal_on_zoho PASS PARAMS FAIL with NONZOHO lead_id {record_id}, voucher_list {voucher_list}')
+        logger.exception(f'update_payment_deal_on_zoho PASS PARAMS FAIL with NONZOHO lead_id {args[0]}, voucher_list {args[1]}')
         return False
 
     code = ', '.join(voucher_list)
@@ -100,8 +101,7 @@ def update_payment_deal_on_zoho(*args, **kwargs):
     
     return True
 
-
-def update_deal_on_zoho():
+def update_deal_on_zoho(*args, **kwargs):
     """
     Close Won a deal
     :param: record_id, voucher_list
@@ -110,7 +110,7 @@ def update_deal_on_zoho():
         record_id = args[0]
         voucher_list = args[1]
     except Exception as e:
-        logger.exception(f'update_deal_on_zoho PASS PARAMS FAIL with NONZOHO lead_id {record_id}, voucher_list {voucher_list}')
+        logger.exception(f'update_deal_on_zoho PASS PARAMS FAIL with NONZOHO lead_id {args[0]}, voucher_list {args[1]}')
         return False
     
     closing_date = now.strftime("%Y-%m-%d")
@@ -133,3 +133,161 @@ def update_deal_on_zoho():
         return False
     return True
 
+def get_contact_id_from_deal_zoho(*args, **kwargs):
+    '''
+    :param: record_id
+    '''
+    try:
+        record_id = args[0]
+    except Exception as e:
+        logger.exception(f'get_contact_id_from_deal_zoho PASS PARAMS FAIL with NONZOHO lead_id {args[0]}')
+        return False
+
+    url = "https://www.zohoapis.com/crm/v2/Deals/" + record_id + "?fields=Contact_Name"
+    
+    data = {
+        "url": url
+    }
+    contact_id = ''
+
+    try:
+        lead_fake = LeadsFake.objects.get(crmid_fake=record_id)
+        lead_fake.extra_crmid = json.dumps(data)
+        lead_fake.save()
+        logger.info(f'get_contact_id_from_deal_zoho deal_id {record_id} save into db successfully')
+    except Exception as e:
+        logger.exception(f'get_contact_id_from_deal_zoho deal_id {record_id}')
+        contact_id = False
+    
+    return contact_id
+
+def update_lead_street(*args, **kwargs):
+    '''
+    :param: record_id, street
+    '''
+
+    try:
+        record_id = args[0]
+        street = args[1]
+    except Exception as e:
+        logger.exception(f'update_lead_street PASS PARAMS FAIL with NONZOHO lead_id {args[0]}')
+        return False
+
+    data = {
+        "data": [{"Street": street, }],
+        "wf_trigger": "true"
+    }
+    try:
+        lead_fake = LeadsFake.objects.get(crmid_fake=record_id)
+        lead_fake.extra_crmid = json.dumps(data)
+        lead_fake.save()
+        logger.info(f'update_lead_street deal_id {record_id} save into db successfully')
+    except Exception as e:
+        logger.exception(f'update_lead_street deal_id {record_id}')
+        return False
+
+    return True
+
+def update_lead_address(*args, **kwargs):
+    '''
+    :param: record_id, street, date, city='', district='', ward=''
+    '''
+    try:
+        record_id = args[0]
+        street = args[1]
+        date = args[2]
+        city = args[3]
+        district = args[4]
+        ward = args[5]
+    except Exception as e:
+        logger.exception(f'update_lead_address PASS PARAMS FAIL with NONZOHO lead_id {args[0]}')
+        return False
+    
+    data = {
+        "data": [{
+            "Street": street,
+            "Description": date,
+            "GCLID": "CMPjuu-Xx78CFRSTjgodPHsA3Q",
+            "City": city,
+            "District": district,
+            "Ward": ward,
+        }],
+        "wf_trigger": "true"
+    }
+    try:
+        lead_fake = LeadsFake.objects.get(crmid_fake=record_id)
+        lead_fake.extra_crmid = json.dumps(data)
+        lead_fake.save()
+        logger.info(f'update_lead_address deal_id {record_id} save into db successfully')
+    except Exception as e:
+        logger.exception(f'update_lead_address deal_id {record_id}')
+        return False
+    
+    return True
+
+def update_shipment_status(*args, **kwargs):
+    '''
+    :param: crm_id, delivery_status, reason='', zoho_access_token=''
+    '''
+    try:
+        crm_id = args[0]
+        delivery_status = args[1]
+        reason = args[2]
+        zoho_access_token = args[3]
+    except Exception as e:
+        logger.exception(f'update_shipment_status PASS PARAMS FAIL with NONZOHO lead_id {args[0]}')
+        return False
+
+    if delivery_status:
+        data = {
+            "data": [
+                {
+                    "Delivery_Status": delivery_status,
+                    "Reason_1": reason,
+                }
+            ],
+            "wf_trigger": "true"
+        }
+        try:
+            lead_fake = LeadsFake.objects.get(crmid_fake=crm_id)
+            lead_fake.extra_crmid = json.dumps(data)
+            lead_fake.save()
+            logger.info(f'update_shipment_status deal_id {crm_id} save into db successfully')
+        except Exception as e:
+            logger.exception(f'update_shipment_status deal_id {crm_id}')
+            return False
+
+        return True
+
+def update_crm_field(*args, **kwargs):
+    '''
+    param: crm_id, field, value, _type="LEAD", zoho_access_token=''
+    '''
+    try:
+        crm_id = args[0]
+        field = args[1]
+        value = args[2]
+        _type = "LEAD"
+    except Exception as e:
+        logger.exception(f'update_shipment_status PASS PARAMS FAIL with NONZOHO lead_id {args[0]}')
+        return False
+    
+    data = {
+        "data": [
+            {
+                field: value,
+            }
+        ],
+        "wf_trigger": "true"
+    }
+
+    try:
+        lead_fake = LeadsFake.objects.get(crmid_fake=crm_id)
+        lead_fake.extra_crmid = json.dumps(data)
+        lead_fake.save()
+        logger.info(f'update_crm_field deal_id {crm_id} save into db successfully')
+    except Exception as e:
+        logger.exception(f'update_crm_field deal_id {crm_id}')
+        return False
+
+    return True

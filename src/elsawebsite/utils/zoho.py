@@ -24,16 +24,13 @@ def fake_zoho(func):
     def wrapper(*args, **kwargs):
         try:
             crm_id = args[0]
-            print('--crm_id', crm_id)
             if 'NONZOHO' in crm_id:
                 method_to_call = getattr(zoho_fake, str(func.__name__))
                 method_zoho_fake = method_to_call(*args, **kwargs)
-                print('-module', method_zoho_fake())
                 return method_zoho_fake()
 
             return func(*args, **kwargs)
         except Exception as e:
-            print('---EXCEPTION', str(e))
             pass
     return wrapper
 
@@ -261,7 +258,7 @@ def retry_put_zoho_with_new_token(response, url, data):
         pass
     return response
 
-
+@zoho_fake
 def update_crm_field(crm_id, field, value, _type="LEAD", zoho_access_token=''):
     if not zoho_access_token:
         zoho_access_token = get_zoho_token()
@@ -300,6 +297,7 @@ def update_crm_field_deal(crm_id, field, value, zoho_access_token=''):
     return update_crm_field(crm_id, field, value, _type="DEAL", zoho_access_token=zoho_access_token)
 
 
+@zoho_fake
 def update_shipment_status(crm_id, delivery_status, reason='', zoho_access_token=''):
     if not zoho_access_token:
         zoho_access_token = get_zoho_token()
@@ -383,7 +381,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
         logger.exception(f'convert_lead_to_deal lead_id {record_id}, deal_name {deal_name}')
     return True
 
-
+@zoho_fake
 def update_lead_address(record_id, street, date, city='', district='', ward=''):
     try:
         oauth_token = get_zoho_token()
@@ -405,7 +403,7 @@ def update_lead_address(record_id, street, date, city='', district='', ward=''):
     except:
         logger.exception(f"Failed saving lead (id {record_id})")
 
-
+@fake_zoho
 def update_lead_street(record_id, street):
     url = "https://www.zohoapis.com/crm/v2/Leads/" + record_id
 
@@ -420,7 +418,7 @@ def update_lead_street(record_id, street):
     logger.info("Zoho update_lead_street response.text: %s" % response.text)
     return response.text
 
-
+@fake_zoho
 def update_deal_on_zoho(record_id, voucher_list):
     """
     Close Won a deal
@@ -447,7 +445,7 @@ def update_deal_on_zoho(record_id, voucher_list):
         logger.exception(f'update_deal_on_zoho deal_id {record_id} voucher_list {voucher_list}')
     return True
 
-
+@fake_zoho
 def update_payment_deal_on_zoho(record_id, voucher_list, method):
     """
     Close Won a deal
@@ -476,7 +474,7 @@ def update_payment_deal_on_zoho(record_id, voucher_list, method):
         return False
     return True
 
-
+@fake_zoho
 def get_contact_id_from_deal_zoho(record_id):
     token = get_zoho_token()
     url = "https://www.zohoapis.com/crm/v2/Deals/" + record_id + "?fields=Contact_Name"
