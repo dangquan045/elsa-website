@@ -1,0 +1,179 @@
+import datetime
+import hashlib
+import hmac
+import json
+import logging
+import time
+
+import boto3
+import requests
+from boto3.dynamodb.conditions import Key
+from django.conf import settings
+
+logger = logging.getLogger('logdna')
+
+
+def get_voucher_json(membership, quantity, discount_percent, discount_code, amt):
+    voucher_json = {
+        "name": "automated_voucher",
+        "type": "subscription",
+        "value": str(membership),
+        "quantity": int(quantity),
+        "expire_at": '30180914',
+        "number_of_uses": 1,
+        "allow_multiple": True,
+        "discount": str(discount_percent),
+        "prefix": str(discount_code).replace(" ", "_"),
+        "price": float(amt)
+    }
+    return voucher_json
+
+
+def get_dynamodb_table():
+    dynamodb = boto3.resource(
+        'dynamodb',
+        aws_access_key_id=settings.AWS_ACCESS_KEY_ID,
+        aws_secret_access_key=settings.AWS_SECRET_ACCESS_KEY,
+        region_name=settings.REGION_NAME
+    )
+    return dynamodb.Table(settings.TABLE_NAME)
+
+
+def check_voucher_created(tx):
+    table = get_dynamodb_table()
+    response = table.query(
+        KeyConditionExpression=Key('Transaction_ID').eq(tx)
+    )
+    if response['Count'] == 0:
+        return False
+    return True
+
+
+def wait_for_voucher(tx):
+    count = 0
+    while True:
+        try:
+            voucher_created = check_voucher_created(tx)
+        except:
+            voucher_created = False
+        if voucher_created:
+            break
+        else:
+            count += 1
+            if count > 30:
+                raise ValueError('Timeout')
+            time.sleep(1)
+
+
+def post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, discount_code, membership):
+    table = get_dynamodb_table()
+    now = datetime.datetime.now()
+    formatted_date = now.strftime("%Y-%m-%d %H:%M")
+
+    for voucher in voucher_list:
+        table.put_item(
+            Item={
+                'Transaction_ID' : tx,
+                'membership_type': membership,
+                'discount_code': discount_code,
+                'voucher': voucher,
+                'discount_percent': str(discount_percent),
+                'customer_email': customer_email,
+                'date': formatted_date
+            }
+        )
+
+
+def get_voucher_list(tx):
+    voucher_list = []
+    table = get_dynamodb_table()
+    response = table.query(
+        KeyConditionExpression=Key('Transaction_ID').eq(tx)
+    )
+    for i in range(0, response['Count']):
+        voucher_list.append(response['Items'][0]['voucher'])
+    return voucher_list
+
+
+def get_voucher_dict(tx):
+    voucher_dict = {}
+    table = get_dynamodb_table()
+    response = table.query(
+        KeyConditionExpression=Key('Transaction_ID').eq(tx)
+    )
+    print(response['Items'], response['Count'])
+    for item in response['Items']:
+        key = item['membership_type']
+        if key in voucher_dict:
+            voucher_dict[key].append(item['voucher'])
+        else:
+            voucher_dict[key] = [item['voucher']]
+    return voucher_dict
+
+
+def get_session_token():
+    LOGIN_URL = settings.VOUCHER_LOGIN_URL
+    TOKEN = settings.PRODUCTION_TOKEN
+    headers = {"x-access-token": TOKEN}
+    body = {"email":"voucher@elsanow.io","password":"vienvien2elsa"}
+    response = requests.post(LOGIN_URL, headers=headers, json=body, verify=False)
+    if response.status_code == 200:
+        session_token = json.loads(response.text)['session']
+        return session_token
+
+
+def get_voucher(session_token, voucher_json):
+    VOUCHER_URL = settings.VOUCHER_CREATION_URL
+    TOKEN = settings.PRODUCTION_TOKEN
+    headers = {"x-access-token": TOKEN, "x-session-token": session_token}
+    body = voucher_json
+
+    try:
+        response = requests.post(VOUCHER_URL, headers=headers, json=body, verify=False)
+        obj = json.loads(response.text)
+        return obj["vouchers"]
+    except:
+        raise Exception('[500] Internal Server Error. Please contact support@elsanow.io')
+
+
+def get_voucher_new(membership, quantity, discount_percent, discount_code, amt):
+    payload = {
+        "name": "testing_voucher",
+        "type": "subscription",
+        "value": str(membership),
+        "number_of_uses": 1,
+        "allow_multiple": True,
+        "expire_at": '30180914',
+        "quantity": int(quantity),
+        "ts": time.time(),
+        "discount": str(discount_percent),
+        "prefix": str(discount_code).replace(" ", "_"),
+        "price": float(amt)
+    }
+    signature = hmac.new(settings.VOUCHER_SECRET_KEY.encode(),
+                         json.dumps(payload).encode(), hashlib.sha256).hexdigest()
+    url = settings.NEW_VOUCHER_CREATION_URL
+    headers = {
+        'Content-Type': 'application/json',
+        'Accept-Charset': 'UTF-8',
+        'Elsa-Access': settings.VOUCHER_ELSA_ACCESS,
+        'Elsa-Signature': signature
+    }
+    try:
+        response = requests.request("POST", url, headers=headers, json=payload)
+        voucher = response.json()["vouchers"]
+    except:
+        logger.exception(f'get_voucher_new {url} {headers} {payload}')
+        raise Exception('[500] Internal Server Error. Please contact support@elsanow.io')
+
+
+def gen_voucher_list_v0(membership, quantity, discount_percent, discount_code, amt):
+    voucher_json = get_voucher_json(
+            membership, quantity, discount_percent, discount_code, amt)
+    session_token = get_session_token()
+    voucher_list = get_voucher(session_token, voucher_json)
+    return {membership: voucher_list}
+
+
+def gen_voucher_list(membership, quantity, discount_percent, discount_code, amt):
+    return {membership: get_voucher_new(membership, quantity, discount_percent, discount_code, amt)}

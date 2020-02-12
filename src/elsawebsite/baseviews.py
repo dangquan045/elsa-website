@@ -596,15 +596,14 @@ class BaseLead(BaseView):
             except:
                 pass
 
-            # subject_email, from_email = f'CRM ID {crm_id} nonzoho', settings.EMAIL_HOST_USER
-            # content_email = 'Exception CRM ID fail with nonzoho'
-            # to_emails = ['cs@elsanow.io', 'hung.vu@elasnow.io']
-            # try:
-            #     msg = EmailMultiAlternatives(subject_email, content_email, from_email, to_emails)
-            #     msg.send()
-            # except Exception as e:
-            #     logger.exception(f'Exception when send email with crm_id {crm_id}')
-            #     pass
+            subject_email, from_email = f'CRM ID {crm_id} nonzoho', settings.EMAIL_HOST_USER
+            content_email = 'Exception CRM ID fail with nonzoho'
+            to_emails = ('cs@elsanow.io', 'hung.vu@elasnow.io',)
+            try:
+                self.send_email_await_long_time(subject_email, content_email, from_email, to_emails)
+            except Exception as e:
+                logger.exception(f'Exception when send email with crm_id {crm_id}')
+                pass
 
         order_description, amount_order = self.get_amount(membership)
         return render(request, self.post_template,
@@ -633,6 +632,16 @@ class BaseLead(BaseView):
                           'allow_paypal': self.allow_paypal,
                           'not_allow_cod': self.not_allow_cod,
                       })
+
+    @pf.run_async_in_thread # to avoid customers have to wait to long
+    def send_email_await_long_time(self, subject, content, from_email, to_emails=()):
+        try:
+            if not to_emails:
+                to_emails = ('vien@elsanow.io',)
+            msg = EmailMultiAlternatives(subject, content, from_email, to_emails)
+            msg.send()
+        except Exception:
+            pass
 
     def extra_params(self, request):
         return {}

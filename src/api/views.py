@@ -97,13 +97,19 @@ class FPTGetCode(BasePaymentViewVN):
             subprefix = '1M'
 
         prefix = 'TELVI01%s' % subprefix
-        voucher_json["prefix"] = prefix
-        voucher_json["value"] = membership_param
-        voucher_json["amount"] = prices[membership_param]
-        voucher_json["price"] = prices[membership_param]
-        voucher_json["discount"] = discount[membership_param]
-        session_token = self.get_session_token()
-        voucher = self.get_voucher(session_token, voucher_json)
+        # voucher_json["prefix"] = prefix
+        # voucher_json["value"] = membership_param
+        # voucher_json["amount"] = prices[membership_param]
+        # voucher_json["price"] = prices[membership_param]
+        # voucher_json["discount"] = discount[membership_param]
+        # session_token = self.get_session_token()
+        # voucher = self.get_voucher(session_token, voucher_json)
+        membership = membership_param
+        quantity = 1
+        discount_percent = discount[membership_param]
+        discount_code = prefix
+        amt = prices[membership_param]
+        voucher = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, amt)
         contact_id = zoho.get_contact_id_from_deal_zoho(deal_id)
         if contact_id:
             customer_info = zoho.get_info_from_contact_zoho(contact_id)
