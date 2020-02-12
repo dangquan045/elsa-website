@@ -138,7 +138,7 @@ def get_voucher(session_token, voucher_json):
 
 def get_voucher_new(membership, quantity, discount_percent, discount_code, amt):
     payload = {
-        "name": "testing_voucher",
+        "name": "automated_voucher",
         "type": "subscription",
         "value": str(membership),
         "number_of_uses": 1,
