@@ -311,3 +311,4 @@ WEBHOOK_CHATFUEL_TOKEN = 'ElsaChatfuelXXXXXXX'
 
 SITEMAP_PATH_DEFAUT = os.path.join(os.path.abspath(os.path.dirname(__file__)),
 						"../templates/pages/sitemap")
+DEFAULT_USER_EMAIL = "noinfo@elsannow.io"

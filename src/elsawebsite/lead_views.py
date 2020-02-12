@@ -506,6 +506,13 @@ class AjaxPayment(BaseLead):
         utm_campaign = request.POST.get('campaign', '')
         utm_content = request.POST.get('content', '')
         utm_term = request.POST.get('term', '')
+        email = settings.DEFAULT_USER_EMAIL if not re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)", email) else email
+        validate_info = self.validate_form(phone, name)
+        if not validate_info['status']:
+            return JsonResponse({
+                'validate_status': validate_info['status'],
+                'message': validate_info['message']
+            })
         logger.info("{} purchased {} from {} through facebook_adset {} with discount_code {}. Campaign: {}".format(email,
                     membership, utm_source, facebook_adset, discount_code, utm_campaign))
 
@@ -543,16 +550,37 @@ class AjaxCheckLead(View):
 
 class CheckPayment(BaseView):
     """
-    API to check if a phone is already submitted
+    API to check if a phone is already submitted and validate form
     """
     def get(self, request):
         phone = request.GET.get('phone', '')
+        name = request.GET.get('name', '')
         can_payment = True
         if self.check_phone_submit(phone):
             can_payment = False
+        validate_info = self.validate_form(phone, name)
 
-        return HttpResponse(json.dumps({'can_payment': can_payment}), content_type='application/json')
+        return JsonResponse({
+                'can_payment': can_payment,
+                'validate_status': validate_info['status'],
+                'message': validate_info['message']
+            })
 
+
+class ValidatePayment(BaseView):
+    """
+    API to validation data payment
+    """
+    def get(self, request):
+        phone = request.GET.get('phone', '')
+        name = request.GET.get('name', '')
+
+        validate_info = self.validate_form(phone, name)
+
+        return JsonResponse({
+                'validate_status': validate_info['status'],
+                'message': validate_info['message']
+            })
 
 class QuantityPayment(BaseView):
     def get(self, request):

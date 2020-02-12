@@ -181,7 +181,23 @@ class BaseView(View):
                 lead.save()
         except:
             pass
-
+    
+    def validate_form(self, phone, name):
+        # ------------ Validate Form ----------
+        message = []
+        validate_status = True
+        
+        if len(name) == 0:
+            validate_status = False
+            message.append('empty_name')
+        elif len(name) > 80:
+            validate_status = False
+            message.append('max_name')
+        if not re.match(r"^[+]*[(]{0,1}[0-9]{1,4}[)]{0,1}[-\s\./0-9]*$", phone):
+            validate_status = False
+            message.append('wrong_phone_format')
+        
+        return {'status': validate_status, 'message': message}
 
 class BasePaymentView(BaseView):
     gsheet_client = None
@@ -543,7 +559,7 @@ class BaseLead(BaseView):
             'adset_id': request.POST.get('adset_id'),
             'ads_id': request.POST.get('ad_id'),
         }
-
+        email = settings.DEFAULT_USER_EMAIL if not re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)", email) else email
         if self.check_phone_submit(phone, lead_source):
             return HttpResponseRedirect('/')
 
