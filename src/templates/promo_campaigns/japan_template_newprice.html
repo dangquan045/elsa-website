@@ -174,9 +174,16 @@
 								<td>¥ 10980</td>
 								<td> <strike>¥ 54900</strike></td>
 								</tr>
-								<tr style="color: blue;">
-								<th scope="row">1 Year (20% off)</th>
-								<td>¥ 4720</td>
+								{%if discount_code == 'kinyuunikki'%}
+								<tr style="color: red;">
+
+										<th scope="row">1 Year (50% off)</th>
+										<td>¥ 2950</td>
+									{%else%}
+									<tr style="color: blue;">
+										<th scope="row">1 Year (20% off)</th>
+										<td>¥ 4720</td>
+									{%endif%}
 								<td><strike>¥ 5900</strike></td>
 								</tr>
 							{%endif%}

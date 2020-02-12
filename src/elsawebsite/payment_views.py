@@ -169,6 +169,8 @@ class PayPal(BasePaymentView):
 			page_template = 'pages/paypal-vn.html'
 		elif country == 'JP':
 			page_template = 'pages/paypal-jp.html'
+		elif country == 'TH':
+			page_template = 'pages/paypal-th.html'
 		else:
 			page_template = 'pages/paypal.html'
 
@@ -232,12 +234,14 @@ class PayPal(BasePaymentView):
 				page_template = 'pages/payment/new-vn.html'
 			elif customer_country == 'JP':
 				page_template = 'pages/paypal-jp.html'
+			elif customer_country == 'TH':
+				page_template = 'pages/paypal-th.html'
 			else:
 				page_template = 'pages/payment/new-en.html'
 
 			quantity = transaction_fields['quantity']
 			usd_amount = self.convert_to_usd(amt, currency)
-			# discount_percent = self.get_discount_percent(membership, amt, currency, discount_code)
+
 			discount_percent = self.old_get_discount_percent(membership, amt)
 			# group discount
 			if discount_code == 'APPVI03' and amt == 128.12:

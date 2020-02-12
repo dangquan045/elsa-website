@@ -26,7 +26,7 @@ from django.contrib.gis.geoip2 import GeoIP2
 from django.core.mail import EmailMultiAlternatives
 from django.template.loader import get_template
 from django.views import View
-from .utils import gsheet, zoho, payment_portal, discount, interval, zoho_fake
+from .utils import gsheet, zoho, payment_portal, discount, interval
 from zohoelsa.models import Leads, LeadsFake
 from discount.models import DiscountCode
 reader = GeoIP2(settings.GEOIP_PATH)
@@ -87,7 +87,8 @@ class BaseView(View):
 
     @staticmethod
     def is_mobile(request):
-        mobile_agent_re = re.compile(r".*(iphone|mobile|androidtouch)", re.IGNORECASE)
+        mobile_agent_re = re.compile(
+            r".*(iphone|mobile|androidtouch)", re.IGNORECASE)
 
         if mobile_agent_re.match(request.META['HTTP_USER_AGENT']):
             return True
@@ -125,10 +126,9 @@ class BaseView(View):
 
         return lead
 
-    ##create leads fake
     def create_lead_fake(self, crm_id_fake, name, phone, email, lead_source, membership,
-                             facebook_adset='', utm_source='', utm_campaign='', utm_content='', utm_term='',
-                             gclid_field='', extra_crmid= '', **kwargs):
+                        facebook_adset='', utm_source='', utm_campaign='', utm_content='', utm_term='',
+                        gclid_field='', extra_crmid= '', **kwargs):
         lead = LeadsFake(
             crmid_fake=crm_id_fake,  email=email, name=name, phone=phone, membership=membership, lead_source=lead_source,
             utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign,
@@ -141,7 +141,7 @@ class BaseView(View):
             logger.error(f"Fail sync lead fake to database {str(e)}")
 
         return lead
-    ##end
+    # end
 
     def check_phone_submit(self, phone, lead_source=''):
         """
@@ -181,12 +181,12 @@ class BaseView(View):
                 lead.save()
         except:
             pass
-    
+
     def validate_form(self, phone, name):
         # ------------ Validate Form ----------
         message = []
         validate_status = True
-        
+
         if len(name) == 0:
             validate_status = False
             message.append('empty_name')
@@ -196,8 +196,9 @@ class BaseView(View):
         if not re.match(r"^[+]*[(]{0,1}[0-9]{1,4}[)]{0,1}[-\s\./0-9]*$", phone):
             validate_status = False
             message.append('wrong_phone_format')
-        
+
         return {'status': validate_status, 'message': message}
+
 
 class BasePaymentView(BaseView):
     gsheet_client = None
@@ -233,7 +234,7 @@ class BasePaymentView(BaseView):
         LOGIN_URL = settings.VOUCHER_LOGIN_URL
         TOKEN = settings.PRODUCTION_TOKEN
         headers = {"x-access-token": TOKEN}
-        body = {"email":"voucher@elsanow.io","password":"vienvien2elsa"}
+        body = {"email": "voucher@elsanow.io", "password": "vienvien2elsa"}
         response = requests.post(LOGIN_URL, headers=headers, json=body, verify=False)
         if response.status_code == 200:
             session_token = json.loads(response.text)['session']
@@ -247,11 +248,13 @@ class BasePaymentView(BaseView):
         body = voucher_json
 
         try:
-            response = requests.post(VOUCHER_URL, headers=headers, json=body, verify=False)
+            response = requests.post(
+                VOUCHER_URL, headers=headers, json=body, verify=False)
             obj = json.loads(response.text)
             return obj["vouchers"]
         except:
-            raise Exception('[500] Internal Server Error. Please contact support@elsanow.io')
+            raise Exception(
+                '[500] Internal Server Error. Please contact support@elsanow.io')
 
     def send_email(self, name, to_email, voucher_list, discount_code, country, **kwargs):
         try:
@@ -261,6 +264,9 @@ class BasePaymentView(BaseView):
             elif country == 'JP':
                 plaintext = get_template(f'{self.email_template_folder}/voucher-jp.txt')
                 htmly = get_template(f'{self.email_template_folder}/voucher-jp.html')
+            elif country == 'TH':
+                plaintext = get_template(f'{self.email_template_folder}/voucher-th.txt')
+                htmly = get_template(f'{self.email_template_folder}/voucher-th.html')
             else:
                 plaintext = get_template(f'{self.email_template_folder}/voucher-en.txt')
                 htmly = get_template(f'{self.email_template_folder}/voucher-en.html')
@@ -286,7 +292,7 @@ class BasePaymentView(BaseView):
         for voucher in voucher_list:
             table.put_item(
                 Item={
-                    'Transaction_ID' : tx,
+                    'Transaction_ID': tx,
                     'membership_type': membership,
                     'discount_code': discount_code,
                     'voucher': voucher,
@@ -379,14 +385,16 @@ class BasePaymentView(BaseView):
     def get_gsheet_client(self):
         if not self.gsheet_client:
             DIRNAME = os.path.dirname(__file__)
-            scope = ['https://spreadsheets.google.com/feeds','https://www.googleapis.com/auth/drive']
-            creds = ServiceAccountCredentials.from_json_keyfile_name(os.path.join(DIRNAME, 'client_secret.json'), scope)
+            scope = ['https://spreadsheets.google.com/feeds',
+                'https://www.googleapis.com/auth/drive']
+            creds = ServiceAccountCredentials.from_json_keyfile_name(
+                os.path.join(DIRNAME, 'client_secret.json'), scope)
             self.gsheet_client = gspread.authorize(creds)
         return self.gsheet_client
 
     @pf.run_async_in_thread  # to avoid customers have to wait to long
     @pf.exception_catch  # to stop raising exception
-    @pf.create_exception_email_notify_decorator(from_email=settings.EMAIL_HOST_USER,to_emails=('vien@elsanow.io',
+    @pf.create_exception_email_notify_decorator(from_email=settings.EMAIL_HOST_USER, to_emails=('vien@elsanow.io',
                                                                                                'hung.vu@elsanow.io'))
     @pf.create_exception_log_decorator(logger=logger,
                                        pre_message='Exception while working with gsheet',
@@ -400,7 +408,7 @@ class BasePaymentView(BaseView):
 
     @pf.run_async_in_thread  # to avoid customers have to wait to long
     @pf.exception_catch  # to stop raising exception
-    @pf.create_exception_email_notify_decorator(from_email=settings.EMAIL_HOST_USER,to_emails=('vien@elsanow.io',
+    @pf.create_exception_email_notify_decorator(from_email=settings.EMAIL_HOST_USER, to_emails=('vien@elsanow.io',
                                                                                                'hung.vu@elsanow.io'))
     @pf.create_exception_log_decorator(logger=logger,
                                        pre_message='Exception while working with gsheet',
@@ -447,7 +455,8 @@ class BasePaymentView(BaseView):
                 data_new = []
                 for key, value in data.items():
                     if type(value) in (list, tuple):
-                        data_new.extend([f'{v} ({BasePaymentView.translate(key, lang)})' for v in value])
+                        data_new.extend(
+                            [f'{v} ({BasePaymentView.translate(key, lang)})' for v in value])
                     else:
                         data_new.extend([f'{value} ({BasePaymentView.translate(key, lang)})'])
                 return data_new
@@ -497,7 +506,8 @@ class MultiMembership:
 
         order_description = ' and '.join(
             [f'{memberships[name]} x {result[name][0]}' for name in memberships if memberships[name]])
-        amount_order = sum([int(result[name][1]) * memberships[name] for name in memberships]) + discount_payoo_momo
+        amount_order = sum([int(result[name][1]) * memberships[name]
+                           for name in memberships]) + discount_payoo_momo
         return order_description, str(amount_order)
 
 
@@ -559,7 +569,8 @@ class BaseLead(BaseView):
             'adset_id': request.POST.get('adset_id'),
             'ads_id': request.POST.get('ad_id'),
         }
-        email = settings.DEFAULT_USER_EMAIL if not re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)", email) else email
+        email = settings.DEFAULT_USER_EMAIL if not re.match(
+            r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)", email) else email
         if self.check_phone_submit(phone, lead_source):
             return HttpResponseRedirect('/')
 
@@ -579,16 +590,21 @@ class BaseLead(BaseView):
             crm_id = f"NONZOHO-{uuid.uuid4()}"
             lead_fake = self.create_lead_fake(crm_id, name, phone, email, lead_source, membership,
                     facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field, 'NEW', **new_param)
-                    
-            subject_email, from_email = f'CRM ID {crm_id} nonzoho', settings.EMAIL_HOST_USER
-            content_email = 'Exception CRM ID fail with nonzoho'
-            to_emails = ['cs@elsanow.io', 'hung.vu@elasnow.io']
             try:
-                msg = EmailMultiAlternatives(subject_email, content_email, from_email, to_list)
-                msg.send()
-            except Exception as e:
-                logger.exception(f'Exception when send email with crm_id {crm_id}')
+                lead.CRMID = crm_id
+                lead.save()
+            except:
                 pass
+
+            # subject_email, from_email = f'CRM ID {crm_id} nonzoho', settings.EMAIL_HOST_USER
+            # content_email = 'Exception CRM ID fail with nonzoho'
+            # to_emails = ['cs@elsanow.io', 'hung.vu@elasnow.io']
+            # try:
+            #     msg = EmailMultiAlternatives(subject_email, content_email, from_email, to_emails)
+            #     msg.send()
+            # except Exception as e:
+            #     logger.exception(f'Exception when send email with crm_id {crm_id}')
+            #     pass
 
         order_description, amount_order = self.get_amount(membership)
         return render(request, self.post_template,
