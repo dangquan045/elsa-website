@@ -15,12 +15,14 @@ prices = {
 	"lifetime_membership" : 85.81,
 	"one_year_credit": 34.19,
 	"six_months_credit": 21.03,
-	"three_months_credit": 12.43
+	"three_months_credit": 12.43,
+	"one_month_credit": 7.01
 }
 
 discount = {
 	"lifetime_membership" : "81",
 	"one_year_credit": "20",
 	"six_months_credit": "0",
-	"three_months_credit": "0"
+	"three_months_credit": "0",
+	"one_month_credit": "0"
 }
