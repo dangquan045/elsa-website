@@ -138,7 +138,7 @@ def get_voucher(session_token, voucher_json):
 
 def get_voucher_new(membership, quantity, discount_percent, discount_code, amt):
     payload = {
-        "name": "testing_voucher",
+        "name": "automated_voucher",
         "type": "subscription",
         "value": str(membership),
         "number_of_uses": 1,
@@ -161,7 +161,7 @@ def get_voucher_new(membership, quantity, discount_percent, discount_code, amt):
     }
     try:
         response = requests.request("POST", url, headers=headers, json=payload)
-        voucher = response.json()["vouchers"]
+        return response.json()["vouchers"]
     except:
         logger.exception(f'get_voucher_new {url} {headers} {payload}')
         raise Exception('[500] Internal Server Error. Please contact support@elsanow.io')
