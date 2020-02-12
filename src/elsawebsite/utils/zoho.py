@@ -30,6 +30,7 @@ def fake_zoho(func):
 
             return func(*args, **kwargs)
         except Exception as e:
+            logger.exception(f'FAKE ZOHO exception {str(e)} {args}')
             pass
     return wrapper
 

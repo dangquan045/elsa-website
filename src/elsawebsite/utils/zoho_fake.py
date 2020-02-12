@@ -25,6 +25,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
     """
     Close Won a lead
     """
+    payload = {}
     now = datetime.datetime.now()
     closing_date = now.strftime("%Y-%m-%d")
     code = ', '.join(voucher_list)
@@ -49,7 +50,17 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
     }
     try:
         lead_fake = LeadsFake.objects.get(crmid_fake=record_id)
-        lead_fake.extra_crmid = json.dumps(data)
+        if lead_fake.extra_crmid == 'NEW':
+            payload[int(time.time())] = data
+            lead_fake.extra_crmid = json.dumps(payload)
+        else:
+            payload_temp = json.loads(lead_fake.extra_crmid)
+            payload_temp.update({
+                int(time.time()) : data
+            })
+
+            lead_fake.extra_crmid = json.dumps(payload_temp)
+
         lead_fake.save()
         logger.info(f'convert_lead_to_deal with NONZOHO lead_id {record_id}, deal_name {deal_name} update successfully')
     except Exception as e:
@@ -62,6 +73,7 @@ def update_payment_deal_on_zoho(record_id, voucher_list, method):
     Close Won a deal
     :param: record_id, voucher_list, method
     """
+    payload = {}
     code = ', '.join(voucher_list)
     closing_date = now.strftime("%Y-%m-%d"),
     data = {
@@ -70,13 +82,23 @@ def update_payment_deal_on_zoho(record_id, voucher_list, method):
                 "Closing_Date": closing_date,
                 "Stage": 'Closed Won',
                 "Code": str(code),
-                "Payment_method": method,
+                "Payment_method": method
             }
         ]
     }
     try:
         lead_fake = LeadsFake.objects.get(crmid_fake=record_id)
-        lead_fake.extra_crmid = json.dumps(data)
+        if lead_fake.extra_crmid == 'NEW':
+            payload[int(time.time())] = data
+            lead_fake.extra_crmid = json.dumps(payload)
+        else:
+            payload_temp = json.loads(lead_fake.extra_crmid)
+            payload_temp.update({
+                int(time.time()) : data
+            })
+
+            lead_fake.extra_crmid = json.dumps(payload_temp)
+
         lead_fake.save()
     except Exception as e:
         logger.exception(f'update_payment_deal_on_zoho with NONZOHO deal_id {record_id} voucher_list {voucher_list}')
@@ -89,6 +111,7 @@ def update_deal_on_zoho(record_id, voucher_list):
     Close Won a deal
     :param: record_id, voucher_list
     """
+    payload = {}
     closing_date = now.strftime("%Y-%m-%d")
     code = ', '.join(voucher_list)
     data = {
@@ -96,13 +119,24 @@ def update_deal_on_zoho(record_id, voucher_list):
             {
                 "Closing_Date": closing_date,
                 "Stage": 'Closed Won',
-                "Code": str(code)
+                "Code": str(code),
+                'created_time': int(time.time())
             }
         ]
     }
     try:
         lead_fake = LeadsFake.objects.get(crmid_fake=record_id)
-        lead_fake.extra_crmid = json.dumps(data)
+        if lead_fake.extra_crmid == 'NEW':
+            payload[int(time.time())] = data
+            lead_fake.extra_crmid = json.dumps(payload)
+        else:
+            payload_temp = json.loads(lead_fake.extra_crmid)
+            payload_temp.update({
+                int(time.time()) : data
+            })
+
+            lead_fake.extra_crmid = json.dumps(payload_temp)
+
         lead_fake.save()
     except Exception as e:
         logger.exception(f'update_deal_on_zoho with NONZOHO deal_id {record_id} voucher_list {voucher_list}')
@@ -113,6 +147,7 @@ def get_contact_id_from_deal_zoho(record_id):
     '''
     :param: record_id
     '''
+    payload = {}
     url = "https://www.zohoapis.com/crm/v2/Deals/" + record_id + "?fields=Contact_Name"
     
     data = {
@@ -122,7 +157,17 @@ def get_contact_id_from_deal_zoho(record_id):
 
     try:
         lead_fake = LeadsFake.objects.get(crmid_fake=record_id)
-        lead_fake.extra_crmid = json.dumps(data)
+        if lead_fake.extra_crmid == 'NEW':
+            payload[int(time.time())] = data
+            lead_fake.extra_crmid = json.dumps(payload)
+        else:
+            payload_temp = json.loads(lead_fake.extra_crmid)
+            payload_temp.update({
+                int(time.time()) : data
+            })
+
+            lead_fake.extra_crmid = json.dumps(payload_temp)
+
         lead_fake.save()
         logger.info(f'get_contact_id_from_deal_zoho deal_id {record_id} save into db successfully')
     except Exception as e:
@@ -135,13 +180,24 @@ def update_lead_street(record_id, street):
     '''
     :param: record_id, street
     '''
+    payload =  {}
     data = {
         "data": [{"Street": street, }],
         "wf_trigger": "true"
     }
     try:
         lead_fake = LeadsFake.objects.get(crmid_fake=record_id)
-        lead_fake.extra_crmid = json.dumps(data)
+        if lead_fake.extra_crmid == 'NEW':
+            payload[int(time.time())] = data
+            lead_fake.extra_crmid = json.dumps(payload)
+        else:
+            payload_temp = json.loads(lead_fake.extra_crmid)
+            payload_temp.update({
+                int(time.time()) : data
+            })
+
+            lead_fake.extra_crmid = json.dumps(payload_temp)
+
         lead_fake.save()
         logger.info(f'update_lead_street deal_id {record_id} save into db successfully')
     except Exception as e:
@@ -154,6 +210,7 @@ def update_lead_address(record_id, street, date, city='', district='', ward=''):
     '''
     :param: record_id, street, date, city='', district='', ward=''
     '''    
+    payload = {}
     data = {
         "data": [{
             "Street": street,
@@ -167,7 +224,17 @@ def update_lead_address(record_id, street, date, city='', district='', ward=''):
     }
     try:
         lead_fake = LeadsFake.objects.get(crmid_fake=record_id)
-        lead_fake.extra_crmid = json.dumps(data)
+        if lead_fake.extra_crmid == 'NEW':
+            payload[int(time.time())] = data
+            lead_fake.extra_crmid = json.dumps(payload)
+        else:
+            payload_temp = json.loads(lead_fake.extra_crmid)
+            payload_temp.update({
+                int(time.time()) : data
+            })
+
+            lead_fake.extra_crmid = json.dumps(payload_temp)
+
         lead_fake.save()
         logger.info(f'update_lead_address deal_id {record_id} save into db successfully')
     except Exception as e:
@@ -180,6 +247,7 @@ def update_shipment_status(crm_id, delivery_status, reason='', zoho_access_token
     '''
     :param: crm_id, delivery_status, reason='', zoho_access_token=''
     '''
+    payload = {}
     if delivery_status:
         data = {
             "data": [
@@ -192,7 +260,17 @@ def update_shipment_status(crm_id, delivery_status, reason='', zoho_access_token
         }
         try:
             lead_fake = LeadsFake.objects.get(crmid_fake=crm_id)
-            lead_fake.extra_crmid = json.dumps(data)
+            if lead_fake.extra_crmid == 'NEW':
+                payload[int(time.time())] = data
+                lead_fake.extra_crmid = json.dumps(payload)
+            else:
+                payload_temp = json.loads(lead_fake.extra_crmid)
+                payload_temp.update({
+                    int(time.time()) : data
+                })
+
+                lead_fake.extra_crmid = json.dumps(payload_temp)
+                
             lead_fake.save()
             logger.info(f'update_shipment_status deal_id {crm_id} save into db successfully')
         except Exception as e:
@@ -205,6 +283,7 @@ def update_crm_field(crm_id, field, value, _type="LEAD", zoho_access_token=''):
     '''
     param: crm_id, field, value, _type="LEAD", zoho_access_token=''
     '''
+    payload = {}
     data = {
         "data": [
             {
@@ -216,7 +295,17 @@ def update_crm_field(crm_id, field, value, _type="LEAD", zoho_access_token=''):
 
     try:
         lead_fake = LeadsFake.objects.get(crmid_fake=crm_id)
-        lead_fake.extra_crmid = json.dumps(data)
+        if lead_fake.extra_crmid == 'NEW':
+            payload[int(time.time())] = data
+            lead_fake.extra_crmid = json.dumps(payload)
+        else:
+            payload_temp = json.loads(lead_fake.extra_crmid)
+            payload_temp.update({
+                int(time.time()) : data
+            })
+
+            lead_fake.extra_crmid = json.dumps(payload_temp)
+
         lead_fake.save()
         logger.info(f'update_crm_field deal_id {crm_id} save into db successfully')
     except Exception as e:

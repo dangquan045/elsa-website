@@ -563,6 +563,16 @@ class BaseLead(BaseView):
             crm_id = f"NONZOHO-{uuid.uuid4()}"
             lead_fake = self.create_lead_fake(crm_id, name, phone, email, lead_source, membership,
                     facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field, 'NEW', **new_param)
+                    
+            subject_email, from_email = f'CRM ID {crm_id} nonzoho', settings.EMAIL_HOST_USER
+            content_email = 'Exception CRM ID fail with nonzoho'
+            to_emails = ['cs@elsanow.io', 'hung.vu@elasnow.io']
+            try:
+                msg = EmailMultiAlternatives(subject_email, content_email, from_email, to_list)
+                msg.send()
+            except Exception as e:
+                logger.exception(f'Exception when send email with crm_id {crm_id}')
+                pass
 
         order_description, amount_order = self.get_amount(membership)
         return render(request, self.post_template,
