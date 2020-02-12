@@ -87,9 +87,7 @@ class BaseView(View):
 
     @staticmethod
     def is_mobile(request):
-        mobile_agent_re = re.compile(
-            r".*(iphone|mobile|androidtouch)", re.IGNORECASE)
-
+        mobile_agent_re = re.compile(r".*(iphone|mobile|androidtouch)", re.IGNORECASE)
         if mobile_agent_re.match(request.META['HTTP_USER_AGENT']):
             return True
         else:
@@ -186,7 +184,6 @@ class BaseView(View):
         # ------------ Validate Form ----------
         message = []
         validate_status = True
-
         if len(name) == 0:
             validate_status = False
             message.append('empty_name')
@@ -196,7 +193,7 @@ class BaseView(View):
         if not re.match(r"^[+]*[(]{0,1}[0-9]{1,4}[)]{0,1}[-\s\./0-9]*$", phone):
             validate_status = False
             message.append('wrong_phone_format')
-
+        
         return {'status': validate_status, 'message': message}
 
 
@@ -220,41 +217,19 @@ class BasePaymentView(BaseView):
             return 0
 
     @staticmethod
-    def get_dynamodb_table():
-        dynamodb = boto3.resource(
-            'dynamodb',
-            aws_access_key_id=settings.AWS_ACCESS_KEY_ID,
-            aws_secret_access_key=settings.AWS_SECRET_ACCESS_KEY,
-            region_name=settings.REGION_NAME
-        )
-        return dynamodb.Table(settings.TABLE_NAME)
+    def conditions():
+        """For email template"""
+        return interval.conditions.generate_condition()
 
     @staticmethod
-    def get_session_token():
-        LOGIN_URL = settings.VOUCHER_LOGIN_URL
-        TOKEN = settings.PRODUCTION_TOKEN
-        headers = {"x-access-token": TOKEN}
-        body = {"email": "voucher@elsanow.io", "password": "vienvien2elsa"}
-        response = requests.post(LOGIN_URL, headers=headers, json=body, verify=False)
-        if response.status_code == 200:
-            session_token = json.loads(response.text)['session']
-            return session_token
+    def raffle(email):
+        """For email template"""
+        return interval.conditions.raffle(email)
 
     @staticmethod
-    def get_voucher(session_token, voucher_json):
-        VOUCHER_URL = settings.VOUCHER_CREATION_URL
-        TOKEN = settings.PRODUCTION_TOKEN
-        headers = {"x-access-token": TOKEN, "x-session-token": session_token}
-        body = voucher_json
-
-        try:
-            response = requests.post(
-                VOUCHER_URL, headers=headers, json=body, verify=False)
-            obj = json.loads(response.text)
-            return obj["vouchers"]
-        except:
-            raise Exception(
-                '[500] Internal Server Error. Please contact support@elsanow.io')
+    def bonus(price_reducing_code, membership=''):
+        """For email template"""
+        return discount.bonus(price_reducing_code, membership)
 
     def send_email(self, name, to_email, voucher_list, discount_code, country, **kwargs):
         try:
@@ -264,9 +239,6 @@ class BasePaymentView(BaseView):
             elif country == 'JP':
                 plaintext = get_template(f'{self.email_template_folder}/voucher-jp.txt')
                 htmly = get_template(f'{self.email_template_folder}/voucher-jp.html')
-            elif country == 'TH':
-                plaintext = get_template(f'{self.email_template_folder}/voucher-th.txt')
-                htmly = get_template(f'{self.email_template_folder}/voucher-th.html')
             else:
                 plaintext = get_template(f'{self.email_template_folder}/voucher-en.txt')
                 htmly = get_template(f'{self.email_template_folder}/voucher-en.html')
@@ -285,86 +257,22 @@ class BasePaymentView(BaseView):
             logger.exception("Send Email failed")
 
     def post_to_dynamodb(self, tx, discount_percent, voucher_list, customer_email, discount_code, membership):
-        table = self.get_dynamodb_table()
-        now = datetime.datetime.now()
-        formatted_date = now.strftime("%Y-%m-%d %H:%M")
-
-        for voucher in voucher_list:
-            table.put_item(
-                Item={
-                    'Transaction_ID': tx,
-                    'membership_type': membership,
-                    'discount_code': discount_code,
-                    'voucher': voucher,
-                    'discount_percent': str(discount_percent),
-                    'customer_email': customer_email,
-                    'date': formatted_date
-                }
-            )
+        voucher_util.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, discount_code, membership)
 
     def get_voucher_list(self, tx):
-        voucher_list = []
-        table = self.get_dynamodb_table()
-        response = table.query(
-            KeyConditionExpression=Key('Transaction_ID').eq(tx)
-        )
-        for i in range(0, response['Count']):
-            voucher_list.append(response['Items'][0]['voucher'])
-        return voucher_list
+        return voucher_util.get_voucher_list(tx)
 
     def get_voucher_dict(self, tx):
-        voucher_list = {}
-        table = self.get_dynamodb_table()
-        response = table.query(
-            KeyConditionExpression=Key('Transaction_ID').eq(tx)
-        )
-        print(response['Items'], response['Count'])
-        for item in response['Items']:
-            key = item['membership_type']
-            if key in voucher_list:
-                voucher_list[key].append(item['voucher'])
-            else:
-                voucher_list[key] = [item['voucher']]
-        return voucher_list
+        return voucher_util.get_voucher_dict(tx)
 
     def check_voucher_created(self, tx):
-        table = self.get_dynamodb_table()
-        response = table.query(
-            KeyConditionExpression=Key('Transaction_ID').eq(tx)
-        )
-        if response['Count'] == 0:
-            return False
-        return True
+        return voucher_util.check_voucher_created(tx)
 
     def wait_for_voucher(self, tx):
-        count = 0
-        while True:
-            try:
-                voucher_created = self.check_voucher_created(tx)
-            except:
-                voucher_created = False
-            if voucher_created:
-                break
-            else:
-                count += 1
-                if count > 30:
-                    raise ValueError('Timeout')
-                time.sleep(1)
+        return voucher_util.wait_for_voucher(tx)
 
-    def get_voucher_json(self, membership, quantity, discount_percent, discount_code, amt):
-        voucher_json = {
-            "name": "automated_voucher",
-            "type": "subscription",
-            "value": str(membership),
-            "quantity": int(quantity),
-            "expire_at": '30180914',
-            "number_of_uses": 1,
-            "allow_multiple": True,
-            "discount": str(discount_percent),
-            "prefix": str(discount_code).replace(" ", "_"),
-            "price": float(amt)
-        }
-        return voucher_json
+    # def get_voucher_json(self, membership, quantity, discount_percent, discount_code, amt):
+    #     return voucher_util.get_voucher_json(membership, quantity, discount_percent, discount_code, amt)
 
     def convert_to_usd(self, amount, currency='usd'):
         if currency == 'vnd':
@@ -382,19 +290,9 @@ class BasePaymentView(BaseView):
         usd_amount = int(amount) / 30.26
         return round(usd_amount, 2)
 
-    def get_gsheet_client(self):
-        if not self.gsheet_client:
-            DIRNAME = os.path.dirname(__file__)
-            scope = ['https://spreadsheets.google.com/feeds',
-                'https://www.googleapis.com/auth/drive']
-            creds = ServiceAccountCredentials.from_json_keyfile_name(
-                os.path.join(DIRNAME, 'client_secret.json'), scope)
-            self.gsheet_client = gspread.authorize(creds)
-        return self.gsheet_client
-
     @pf.run_async_in_thread  # to avoid customers have to wait to long
     @pf.exception_catch  # to stop raising exception
-    @pf.create_exception_email_notify_decorator(from_email=settings.EMAIL_HOST_USER, to_emails=('vien@elsanow.io',
+    @pf.create_exception_email_notify_decorator(from_email=settings.EMAIL_HOST_USER,to_emails=('vien@elsanow.io',
                                                                                                'hung.vu@elsanow.io'))
     @pf.create_exception_log_decorator(logger=logger,
                                        pre_message='Exception while working with gsheet',
@@ -408,7 +306,7 @@ class BasePaymentView(BaseView):
 
     @pf.run_async_in_thread  # to avoid customers have to wait to long
     @pf.exception_catch  # to stop raising exception
-    @pf.create_exception_email_notify_decorator(from_email=settings.EMAIL_HOST_USER, to_emails=('vien@elsanow.io',
+    @pf.create_exception_email_notify_decorator(from_email=settings.EMAIL_HOST_USER,to_emails=('vien@elsanow.io',
                                                                                                'hung.vu@elsanow.io'))
     @pf.create_exception_log_decorator(logger=logger,
                                        pre_message='Exception while working with gsheet',
@@ -421,23 +319,8 @@ class BasePaymentView(BaseView):
             gsheet.post_to_gsheet_payoo(*args, **kwargs)
 
     @staticmethod
-    def bonus(price_reducing_code, membership=''):
-        return discount.bonus(price_reducing_code, membership)
-
-    @staticmethod
-    def conditions():
-        return interval.conditions.generate_condition()
-
-    @staticmethod
-    def raffle(email):
-        return interval.conditions.raffle(email)
-
-    def gen_voucher_list(self, membership, quantity, discount_percent, discount_code, amt):
-        voucher_json = self.get_voucher_json(
-            membership, quantity, discount_percent, discount_code, amt)
-        session_token = self.get_session_token()
-        voucher_list = self.get_voucher(session_token, voucher_json)
-        return {membership: voucher_list}
+    def gen_voucher_list(membership, quantity, discount_percent, discount_code, amt):
+        return voucher_util.gen_voucher_list(membership, quantity, discount_percent, discount_code, amt)
 
     @staticmethod
     def translate(membership, lang):
@@ -455,8 +338,7 @@ class BasePaymentView(BaseView):
                 data_new = []
                 for key, value in data.items():
                     if type(value) in (list, tuple):
-                        data_new.extend(
-                            [f'{v} ({BasePaymentView.translate(key, lang)})' for v in value])
+                        data_new.extend([f'{v} ({BasePaymentView.translate(key, lang)})' for v in value])
                     else:
                         data_new.extend([f'{value} ({BasePaymentView.translate(key, lang)})'])
                 return data_new
@@ -506,8 +388,9 @@ class MultiMembership:
 
         order_description = ' and '.join(
             [f'{memberships[name]} x {result[name][0]}' for name in memberships if memberships[name]])
-        amount_order = sum([int(result[name][1]) * memberships[name]
-                           for name in memberships]) + discount_payoo_momo
+
+        amount_order = sum([int(result[name][1]) * memberships[name] for name in memberships]) + discount_payoo_momo
+
         return order_description, str(amount_order)
 
 
@@ -516,17 +399,27 @@ class BasePaymentViewVN(MultiMembership, BasePaymentView):
     to_email = 'cs@elsanow.io'
     method = 'payoo'
 
+    # def gen_voucher_list_v0(self, membership, quantity, discount_percent, discount_code, amt):
+    #     session_token = self.get_session_token()
+    #     memberships = self.break_memberships(membership)
+    #     voucher_list = {}
+    #     for name in memberships:
+    #         order_description, vn_amount_order = self.get_base_amount(name)
+    #         usd_amount_order = self.convert_vnd_to_usd(vn_amount_order)
+    #         voucher_json = self.get_voucher_json(
+    #             name, memberships[name], discount_percent, discount_code, usd_amount_order)
+    #         voucher_list[name] = self.get_voucher(session_token, voucher_json)
+    #     return voucher_list
+
     def gen_voucher_list(self, membership, quantity, discount_percent, discount_code, amt):
-        session_token = self.get_session_token()
-        memberships = self.break_memberships(membership)
         voucher_list = {}
+        memberships = self.break_memberships(membership)
         for name in memberships:
             order_description, vn_amount_order = self.get_base_amount(name)
             usd_amount_order = self.convert_vnd_to_usd(vn_amount_order)
-            voucher_json = self.get_voucher_json(
-                membership, quantity, discount_percent, discount_code, usd_amount_order)
-            voucher_list[name] = self.get_voucher(session_token, voucher_json)
-            return voucher_list
+            voucher_list.update(voucher_util.gen_voucher_list(name, memberships[name],
+                                                              discount_percent, discount_code, usd_amount_order))
+        return voucher_list
 
 
 @log_cookie_all_view_function
@@ -569,8 +462,7 @@ class BaseLead(BaseView):
             'adset_id': request.POST.get('adset_id'),
             'ads_id': request.POST.get('ad_id'),
         }
-        email = settings.DEFAULT_USER_EMAIL if not re.match(
-            r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)", email) else email
+        email = settings.DEFAULT_USER_EMAIL if not re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)", email) else email
         if self.check_phone_submit(phone, lead_source):
             return HttpResponseRedirect('/')
 
