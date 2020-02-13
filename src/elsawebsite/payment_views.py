@@ -550,7 +550,7 @@ class MomoReturn(BasePaymentViewVN):
 		responseTime = data_post.get('responseTime')
 		errorCode = data_post.get('errorCode')
 		payType = data_post.get('payType')
-		extraData = data_post.get('extraData')
+		extraData = data_post.get('extraData').strip()
 		signature = data_post.get('signature')
 
 		serectkey = settings.MOMO_SECRET_KEY
@@ -558,7 +558,7 @@ class MomoReturn(BasePaymentViewVN):
 					   + "&amount=" + amount + "&orderId=" + order_id + "&orderInfo=" + orderInfo \
 					   + "&orderType=" + orderType + "&transId=" + transId + "&message=" + message \
 					   + "&localMessage=" + localMessage + "&responseTime=" + responseTime \
-					   + "&errorCode=" + errorCode + "&payType=" + payType + "&extraData=" + extraData.strip()
+					   + "&errorCode=" + errorCode + "&payType=" + payType + "&extraData=" + extraData
 
 		logger.info('MomoReturn rawSignature {}'.format(rawSignature))
 		h = hmac.new(serectkey.encode(), rawSignature.encode(), hashlib.sha256)
