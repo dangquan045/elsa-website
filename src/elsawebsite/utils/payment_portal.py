@@ -100,11 +100,11 @@ def generate_momo_url(crm_id, membership, amount, order_info, discount_code, ema
     request_id = MomoTweak.combine_info(membership, phone, email, discount_code, price_reducing_code, data_type)
 
     request_type = "captureMoMoWallet"
-    extra_data = name
+    extra_data = name.strip()
     raw_signature = "partnerCode=" + str(partner_code) + "&accessKey=" + str(access_key) + "&requestId=" + str(request_id) + "&amount="\
                    + str(amount) + "&orderId=" + str(order_id) + "&orderInfo=" + str(order_info) + "&returnUrl=" \
                    + str(return_url) + "&notifyUrl=" + str(notify_url) + "&extraData=" + str(extra_data)
-    logger.info(f'To debug name has ending space character :: crm_id: {crm_id} name: {extra_data}, raw_signature: {raw_signature}')
+    # logger.info(f'To debug name has ending space character :: crm_id: {crm_id} name: {extra_data}, raw_signature: {raw_signature}')
     h = hmac.new(serect_key.encode(), raw_signature.encode(), hashlib.sha256)
     signature = h.hexdigest()
     body = {
