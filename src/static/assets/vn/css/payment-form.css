@@ -192,3 +192,106 @@ footer form{
       margin-top: 30px;
   }
 }
+.ml-auto {
+  float: right;
+  padding-top: 10px;
+  margin-bottom: -20px;
+  font-size: 16px;
+}
+.ml-auto .dropdown-toggle:after {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  margin-left: .255em;
+  vertical-align: .255em;
+  content: "";
+  border-top: .3em solid;
+  border-right: .3em solid transparent;
+  border-bottom: 0;
+  border-left: .3em solid transparent;
+}
+.ml-auto .navbar-nav {
+  float: left;
+  margin: 0;
+  padding-left: 0;
+  margin-bottom: 0;
+  list-style: none;
+  flex-direction: row;
+}
+.ml-auto .navbar-nav>li>a {
+  color: #8392a6;
+  text-decoration: none;
+}
+.ml-auto .navbar-nav>li>a:hover{
+  color: #212529;
+}
+.ml-auto .dropdown-item {
+  display: block;
+  width: 100%;
+  padding: .625rem 1rem;
+  clear: both;
+  font-weight: 400;
+  color: #8392a6;
+  text-align: inherit;
+  white-space: nowrap;
+  background-color: transparent;
+  border: 0;
+}
+.ml-auto .dropdown-menu {
+  box-shadow: 0 2px 15px 0 rgba(56,56,56,.12);
+  float: none;
+}
+.ml-auto .text-body {
+  color: #212529!important;
+}
+.elsa-sale-badge {
+  position: absolute;
+    top: -25px;
+    -webkit-border-radius: 50%;
+    -moz-border-radius: 50%;
+    border-radius: 50%;
+    color: #fff;
+    width: 80px;
+    height: 80px;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    -moz-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    -webkit-justify-content: center;
+    -moz-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -webkit-flex-direction: column;
+    -moz-box-orient: vertical;
+    -moz-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    font-weight: 700!important;
+    font-size: 11px;
+}
+.elsa-sale-badge.bg-lifetime {
+  background-color: #D40C17!important;
+}
+.elsa-sale-badge.bg-1year {
+  background-color: #126E29!important;
+}
+.elsa-sale-badge-left {
+  left: 0 !important;
+  transform: translate(-10%, -45%) !important;
+}
+.elsa-sale-badge-right {
+  right: 0 !important;
+  transform: translate(-10%, -45%) !important;
+}
+.elsa-sale-badge .rate {
+  font-size: 26px;
+}

@@ -32,7 +32,6 @@ from django.conf import settings
 from django.views.generic.base import RedirectView
 from django.contrib.auth import views as auth_views
 
-
 urlpatterns = [
     url(r'^admin/', admin.site.urls),
     url(r'^i18n/', include('django.conf.urls.i18n')),
@@ -40,7 +39,6 @@ urlpatterns = [
     url(r"^discount/", include('discount.urls')),
     url(r"^api/", include('api.urls')),
     url(r'^inf/', include('influencers.urls')),
-
     # PAYMENT PAGE  ----------------------------------------------------------------------------------------------------
     url(r"^momo-fix$", payment_views.MomoFix.as_view(), name="momo-fix"),
     url(r"^payoo-fix$", payment_views.PayooFix.as_view(), name="payoo-fix"),
@@ -55,7 +53,7 @@ urlpatterns = [
     url(r"^new-payment/thank-you/paypal", payment_views.PayPal.as_view(), name="paypal1"),
     url(r"^new-payment/thank-you/payoo", payment_views.PayooNotify.as_view(), name="payoo_get"),
     url(r"^notify_payoo$", payment_views.PayooNotify.as_view(), name="notify_payoo_post"),
-
+    
     # PROMOTION PAGE  --------------------------------------------------------------------------------------------------
     # Japan holiday promos
     url(r"^appspecialnpl$", promotion_views.AppSpecialnpl.as_view(), name="appspecialnpl"),
@@ -127,7 +125,6 @@ urlpatterns = [
     url(r"^vn-google$", landing_views.ElsaVNSPECIALGOOGLE.as_view(), name="vn-google$"),
     url(r"^new-payment-google$", lead_views.NewPaymentGoogle.as_view(), name="new-payment-google"),
     # -----
-    url(r"^inf$", landing_views.LandingPageDiscount.as_view(), name="inf"),
     url(r"^new-payment-discount$", lead_views.NewPaymentDiscount.as_view(), name="new-payment-discount$"),
     url(r"^check-discount$", lead_views.DiscountAPI.as_view(), name="check-discount$"),
 
@@ -258,6 +255,7 @@ urlpatterns += i18n_patterns(
     url(r"^holidaySpecial$", promotion_views.HolidaySpecial.as_view(), name="holidaySpecial"),
     url(r"^day7special$", promotion_views.Day7SpecialEN.as_view(), name="day7special-en"),
     url(r"^welcomespecial$", promotion_views.WelcomeSpecialEN.as_view(), name="welcomespecial"),
+    url(r"^inf$", landing_views.LandingPageDiscount.as_view(), name="inf"),
 ) + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
 
 # admin reset password

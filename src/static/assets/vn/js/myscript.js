@@ -51,15 +51,16 @@ $(document).ready(function () {
         $('html,body').animate({scrollTop: $("#dangki").offset().top - 310}, 'slow');
     });
     $('#load').on('click', function () {
+        let current_lang = $('input[name="language_current"]').val()
         var msg_error = ''
         var phone = $('#mobile').val()
         var name = $('#name').val()
         var email = $('#email').val()
         let err_html_messages = {
-            'empty_name': '<p>- Vui lòng nhập tên</p>',
-            'max_name': '<p>- Vui lòng nhập tên ngắn hơn 80 kí tự</p>',
-            "wrong_phone_format": '<p>- Vui lòng nhập đúng định dạng số điện thoại</p>',
-            'wrong_email_format': '<p>- Vui lòng nhập đúng định dạng email</p>'
+            'empty_name': current_lang == 'en' ? '<p>- Please enter your name</p>' : '<p>- Vui lòng nhập tên</p>',
+            'max_name': current_lang == 'en' ? '<p>- Please enter your name less than 80 characters</p>' : '<p>- Vui lòng nhập tên ngắn hơn 80 kí tự</p>',
+            "wrong_phone_format": current_lang == 'en' ? '<p>- Please enter your phone</p>' : '<p>- Vui lòng nhập đúng định dạng số điện thoại</p>',
+            'wrong_email_format': current_lang == 'en' ? '<p>- Please enter right format email</p>' : '<p>- Vui lòng nhập đúng định dạng email</p>'
         };
         if (!isPhoneValid(phone)) {
             msg_error += err_html_messages['wrong_phone_format']

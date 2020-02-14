@@ -1,4 +1,6 @@
+
 {% load static %}
+{% load i18n %} 
 <!DOCTYPE html>
 <html>
 <head>
@@ -54,8 +56,42 @@
 {#				<a href="#dangki" class="scrollToDangKy" id="register-right"></a>#}
 {#		</div>#}
 	<section id="banner">
-
 		<div class="container">
+			<div class="row">
+				<div id="language-box" class="d-md-flex align-items-center ml-auto">
+                    <form id="languageForm" action="{% url 'set_language' %}" method="post">
+                        {% csrf_token %}
+                        <input name="next" type="hidden" value="{{ redirect_to }}" />
+                        <input name="request_path" type="hidden" value="{{request.path}}" />
+                        <input id="lang" name="language" type="hidden" value="en" />
+                    </form>
+                    <ul class="navbar-nav">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarLanguage" role="button"
+                                        data-toggle="dropdown"
+                                        aria-haspopup="true" aria-expanded="false">
+                                            {% trans 'Languages:' %}
+                                            {% get_current_language as LANGUAGE_CODE %}
+                                            <span class="text-body font-weight-bold">
+
+                                                            {% if LANGUAGE_CODE == 'vi' %}
+                                                                            VI
+                                                            {%elif LANGUAGE_CODE == 'ja' %}
+                                                                            JA
+                                                            {% else %}
+                                                                            EN
+                                                            {% endif %}
+                                            </span>
+                            </a>
+                            <div class="dropdown-menu" aria-labelledby="navbarLanguage">
+                                <a class="dropdown-item" href="javascript:;" onclick="changeLanguage('vi')">Tiếng việt</a>
+                                <a class="dropdown-item" href="javascript:;" onclick="changeLanguage('en')">English</a>
+                                <a class="dropdown-item" href="javascript:;" onclick="changeLanguage('ja')">日本人</a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
 			<div class="row">
 				<div class="col-md-8 text-center">
 					<div class="row">
@@ -63,12 +99,12 @@
 							<a href="#">
 								<img alt src="{% static "assets/vn/images/logo.png" %}" class="logo">
 							</a>
-							<h2 class="slogann">Ai cũng có thể</h2>
-							<h2 class="slogan">nói tiếng Anh hay</h2>
+							<h2 class="slogann">{% trans "Anyone can" %}</h2>
+							<h2 class="slogan">{% trans "speak English" %}</h2>
 							<a href="#dangki" class="btn buttonred scrollToDangKy">
-								ĐĂNG KÝ NGAY
+								{% trans "REGISTER NOW" %}
 							</a>
-							<p class="rednote"><strong>Tiết kiệm học phí tới 79% trong hôm nay</strong></p>
+							<p class="rednote"><strong>{% trans "Save up to 79% on fees today" %}</strong></p>
 						</div>
 					</div>
 					<div class="row">
@@ -78,7 +114,7 @@
 									<img alt src="{% static "assets/vn/images/icon1.png" %}" style="height: 102px;" class="img-responsive">
 								</center>
 								<p class="icontext">
-									Ứng dụng học nói tiếng Anh tốt nhất
+									{% trans "Rated #1 Education App on Product Hunt" %}
 								</p>
 							</div>
 							<div class="col-md-4 col-sm-6 col-xs-12 text-center">
@@ -86,7 +122,7 @@
 									<img alt src="{% static "assets/vn/images/icon2.png" %}" style="height: 102px;" class="img-responsive">
 								</center>
 								<p class="icontext">
-									Top 5 Công Nghệ AI (Trí Tuệ Nhân Tạo) Toàn Cầu
+									{% trans "Top 5 Best Artificial Intelligence Apps (by Research Snipers)" %}
 								</p>
 							</div>
 							<div class="col-md-4 col-sm-12 col-xs-12 text-center">
@@ -94,7 +130,7 @@
 									<img alt src="{% static "assets/vn/images/icon3.png" %}" style="height: 102px;" class="img-responsive">
 								</center>
 								<p class="icontext">
-									Hơn {{elsa_info.number_of_users_format}} người dùng trên 101 quốc gia
+									{{elsa_info.number_of_users_format}}{% trans "+ users from 101 countries" %}
 								</p>
 							</div>
 						</div>
@@ -108,42 +144,40 @@
 			<div class="col-md-10 col-md-offset-1 col-xs-12">
 				<div class="row">
 					<div class="col-md-12 col-xs-12 text-center">
-						<h2 class="bancobiet"><strong>BẠN CÓ BIẾT?</strong></h2>
+						<h2 class="bancobiet"><strong>{% trans "DO YOU KNOW" %}</strong></h2>
 						<p class="desktop">
-							Nhân sự với trình độ giao tiếp tiếng Anh cao cấp có thu nhập
-							<br/>nhiều hơn 48% so với những người với trình độ tiếng Anh cơ bản?
+							{% trans "People with advanced English communication skills have <br/>48% higher income than those with basic English skills?" %}
 							<br/><br/>
-							Chỉ có 22% nhân sự ở Việt Nam có năng lực tiếng Anh cao cấp?
+							{% trans "Only 22% of Vietnamese staff have high English proficiency?" %}
 						</p>
 						<p class="mobile">
-							Nhân sự với trình độ giao tiếp tiếng Anh cao cấp có thu nhập
-							nhiều hơn 48% so với những người với trình độ tiếng Anh cơ bản?
+							{% trans "People with advanced English communication skills have 48% higher income than those with basic English skills?" %}
 							<br/><br/>
-							Chỉ có 22% nhân sự ở Việt Nam có năng lực tiếng Anh cao cấp?
+							{% trans "Only 22% of Vietnamese staff have high English proficiency?" %}
 						</p>
-						<p class="greennote"><strong>Bạn nằm trong nhóm 22%, hay trong nhóm 78% còn lại?</strong></p>
+						<p class="greennote"><strong>{% trans "Are you in the 22%, or in the remaining 78%?" %}</strong></p>
 					</div>
 				</div>
 				<div class="row">
 					<div class="col-md-6 col-sm-6 col-xs-12">
 						<center>
 							<img alt src="{% static "assets/vn/images/icon4.png" %}" class="img-responsive">
-							<h3>THƯỜNG XUYÊN</h3>
+							<h3>{% trans "YOU ALWAYS" %}</h3>
 						</center>
 						<br/>
 						<div class="row ">
 							<div class="col-md-12 col-xs-12 notpermission">
 								<p style="min-height: 80px;">
-									<i class="fa fa-times"></i>&nbsp;Tự ti, hồi hộp, hay xấu hổ khi phải giao tiếp bằng tiếng Anh?
+									<i class="fa fa-times"></i>&nbsp;{%trans "Feel inferior, uneasy, or embarrassed when it comes to communication in English?" %}
 								</p>
 								<p style="min-height: 109px;">
-									<i class="fa fa-times"></i>&nbsp;Quá bận rộn để cam kết thời gian cố định và học phí để học tiếng Anh theo phương pháp truyền thống?
+									<i class="fa fa-times"></i>&nbsp;{% trans "Too busy to commit to a fixed timetable and fee for learning English in a traditional course?" %}
 								</p>
 								<p style="min-height: 167px;">
-									<i class="fa fa-times"></i>&nbsp;Bị bỏ lại phía sau trong xu hướng toàn cầu hoá, đánh mất một số cơ hội nghề nghiệp hoặc kinh doanh do khả năng giao tiếp tiếng Anh còn hạn chế?
+									<i class="fa fa-times"></i>&nbsp;{% trans "Fall behind in globalization, miss out on career or business opportunities due to limited English communication?" %}
 								</p>
 								<p style="min-height: 80px;">
-									<i class="fa fa-times"></i>&nbsp;Muốn “xách ba-lô lên và đi” nhưng sợ không giao tiếp được khi ở nước ngoài?
+									<i class="fa fa-times"></i>&nbsp;{% trans "Want to “pack up and go“ but scared of miscommunication while abroad?" %}
 								</p>
 							</div>
 						</div>
@@ -151,22 +185,22 @@
 					<div class="col-md-6 col-sm-6 col-xs-12">
 						<center>
 							<img alt src="{% static "assets/vn/images/icon5.png" %}" class="img-responsive">
-							<h3> VÀ BẠN MUỐN ...</h3>
+							<h3> {% trans "AND YOU WANT" %} ...</h3>
 						</center>
 						<br/>
 						<div class="row">
 							<div class="col-md-12 col-xs-12 permission">
 								<p style="min-height: 80px;">
-									<i class="fa fa-check"></i>&nbsp;Tự tin nói tiếng Anh “như gió” – vừa rõ vừa hay
+									<i class="fa fa-check"></i>&nbsp;{% trans "Speak English fluently and confidently." %}
 								</p>
 								<p style="min-height: 109px;">
-									<i class="fa fa-check"></i>&nbsp;Học lúc mình rảnh, tại bất kể nơi nào mình muốn, với học phí tối ưu nhất.
+									<i class="fa fa-check"></i>&nbsp;{% trans "Study anytime, anywhere you like, with optimal cost." %}
 								</p>
 								<p style="min-height: 167px;">
-									<i class="fa fa-check"></i>&nbsp;Nắm bắt những cơ hội thăng tiến trong sự nghiệp; làm việc cho những công ty lớn hoặc những tập đoàn đa quốc gia; tăng thu nhập từ 48% - 100%; bán hàng hay kêu gọi đầu tư trên toàn cầu.
+									<i class="fa fa-check"></i>&nbsp;{% trans "Seize promotion opportunities; work for sizable companies or multinational corporations; increase income from 48% - 100%; make international sales calls for investment." %}
 								</p>
 								<p style="min-height: 80px;">
-									<i class="fa fa-check"></i>&nbsp;Vi vu vòng quanh thế giới, tự do khám phá những miền đất mới trên khắp năm châu
+									<i class="fa fa-check"></i>&nbsp;{% trans "Travel the world and explore new horizons across the continents." %}
 								</p>
 							</div>
 						</div>
@@ -174,13 +208,12 @@
 				</div>
 				<div class="row text-center">
 					<h3>
-						<strong>Đừng để bị bỏ lại phía sau, hãy thực hiện ước mơ của mình với ELSA Speak!</strong>
+						<strong>{% trans "Don't be left behind, fulfill your dream with ELSA Speak!" %}</strong>
 					</h3>
-					<p class="greennote1"><strong>Tiết kiệm học phí tới 79% trong hôm nay</strong></p>
+					<p class="greennote1"><strong>{% trans "Save up to 79% on fees today" %}</strong></p>
 					<a href="#dangki" class="btn buttonred scrollToDangKy">
-						ĐĂNG KÝ ngay
+						{% trans "REGISTER NOW" %}
 					</a>
-					<p class="slogan1">Nói tiếng Anh hay – thành công hơn mỗi ngày</p>
 				</div>
 			</div>
 		</div>
@@ -195,9 +228,9 @@
 					<div class="row">
 						<div class="col-md-12 col-xs-12">
 							<center>
-								<h2><strong>ELSA SPEAK LÀ GÌ?</strong></h2>
+								<h2><strong>{% trans "ABOUT ELSA SPEAK" %}</strong></h2>
 							</center>
-							<p>ELSA là ứng dụng tốt nhất trên thế giới giúp bạn học nói tiếng Anh thành thạo như người bản xứ một cách hiệu quả hơn, dễ dàng hơn, tiết kiệm hơn.</p>
+							<p>{% trans "ELSA Speak is the world’s smartest English pronunciation coach that listens to the way language learners pronounce words, sentences or conversations to pinpoint exact errors and provide real-time, accurate feedback on their pronunciation mistakes with specific suggestions on how to improve." %}</p>
 							<br/>
 						</div>
 					</div>
@@ -210,7 +243,7 @@
 							</div>
 							<div class="col-md-10 col-sm-9 col-xs-8">
 								<p style="text-align: justify;">
-									​​Công nghệ Trí Tuệ Nhân Tạo (AI) của ELSA là độc quyền được phát triển riêng cho mục đích hướng dẫn người dùng phát âm tiếng Anh.
+									​​{% trans "Powered by proprietary state-of-the-art<br/>Artificial Intelligence (AI) and speech<br/>recognition technology." %}
 								</p>
 							</div>
 						</div>
@@ -225,7 +258,7 @@
 							</div>
 							<div class="col-md-10 col-sm-9 col-xs-8">
 								<p style="text-align: justify;">
-									​​ELSA như là gia sư bản địa trực tuyến của riêng bạn, luôn sẵn sàng giúp bạn luyện tập 24/7 với phản hồi tức thì và hướng dẫn chính xác tuyệt dối.
+									​​{% trans "Your 24/7 A.I. English Speaking Coach.<br/>Speak English in short fun dialogues<br/>and get instant feedback." %}
 								</p>
 							</div>
 						</div>
@@ -235,9 +268,9 @@
 					<div class="row">
 						<div class="col-md-12 col-xs-12">
 							<center>
-								<h2><strong>ELSA SPEAK LÀ GÌ?</strong></h2>
+								<h2><strong>{% trans "ABOUT ELSA SPEAK" %}</strong></h2>
 							</center>
-							<p>ELSA là ứng dụng tốt nhất trên thế giới giúp bạn học nói tiếng Anh thành thạo như người bản xứ một cách hiệu quả hơn, dễ dàng hơn, tiết kiệm hơn.</p>
+							<p>{% trans "ELSA Speak is the world’s smartest English pronunciation coach that listens to the way language learners pronounce words, sentences or conversations to pinpoint exact errors and provide real-time, accurate feedback on their pronunciation mistakes with specific suggestions on how to improve." %}</p>
 							<br/>
 						</div>
 					</div>
@@ -250,7 +283,7 @@
 							</div>
 							<div class="col-md-10 col-sm-9 col-xs-8">
 								<p style="text-align: justify;">
-									​​Công nghệ Trí Tuệ Nhân Tạo (AI) của ELSA là độc quyền được phát triển riêng cho mục đích hướng dẫn người dùng phát âm tiếng Anh.
+									​​{% trans "Powered by proprietary state-of-the-art<br>Artificial Intelligence (AI) and speech<br/>recognition technology." %}
 								</p>
 							</div>
 						</div>
@@ -265,7 +298,7 @@
 							</div>
 							<div class="col-md-10 col-sm-9 col-xs-8">
 								<p style="text-align: justify;">
-									​​ELSA như là gia sư bản địa trực tuyến của riêng bạn, luôn sẵn sàng giúp bạn luyện tập 24/7 với phản hồi tức thì và hướng dẫn chính xác tuyệt dối.
+									​​{% trans "Your 24/7 A.I. English Speaking Coach.<br/>Speak English in short fun dialogues<br/>and get instant feedback." %}
 								</p>
 							</div>
 						</div>
@@ -278,7 +311,7 @@
 		<div class="container">
 			<div class="row">
 				<center>
-					<h2><strong>ELSA ĐƯỢC SÁNG CHẾ BỞI</strong></h2>
+					<h2><strong>{% trans "MEET OUR TEAM" %}</strong></h2>
 				</center>
 				<div class="col-md-12 col-xs-12">
 					<div class="loop owl-carousel owl-theme">
@@ -286,10 +319,10 @@
 										 <div class="text-center">
 								<center>
 									<img alt src="{% static "assets/vn/images/ppl1-new.png" %}">
-									<h3><strong>Văn Đinh Hồng Vũ</strong></h3>
+									<h3><strong>{% trans "Vu Van" %}</strong></h3>
 								</center>
 								<p>
-									Thạc sỹ Giáo dục & <br/>Quản trị kinh doanh từ Đại học<br/>Stanford
+									{% trans "Co-Founder & CEO<br/>MBA & M.Ed @ Stanford" %}
 								</p>
 							</div>
 						</div>
@@ -300,10 +333,7 @@
 									<h3><strong>Xavier Anguera</strong></h3>
 								</center>
 								<p>
-									Tiến sỹ Công nghệ Xử lý giọng <br/>
-									nói; 15 năm kinh nghiệm đầu <br/>
-									ngành với hơn 100+ công trình <br/>
-									nghiên cứu
+									{% trans "Ph.D in Speech Processing;<br/>15+ yrs experience/100+ papers" %}
 								</p>
 							</div>
 						</div>
@@ -314,17 +344,14 @@
 									<h3><strong>Paul Meier</strong></h3>
 								</center>
 								<p>
-									Chuyên gia ngôn ngữ, 35+ năm <br/>
-									kinh nghiệm huấn luyện phát âm <br/>
-									cho các nhà quản trị cấp cao & <br/>
-									diễn viên Hollywood
+									{% trans "World-class accent reduction coach<br/>35+ yrs training executives and Hollywood stars." %}
 								</p>
 							</div>
 						</div>
 					</div>
 				</div>
 				<div class="col-md-12 col-xs-12 text-center" style="margin-top: 40px;">
-					<p><strong>Và các chuyên gia hàng đầu đến từ Silicon Valley, Châu Âu &  Châu Á</strong></p>
+					<p><strong>{% trans "And top experts from Silicon Valley, Europe & Asia" %}</strong></p>
 				</div>
 			</div>
 		</div>
@@ -333,7 +360,7 @@
 		<div class="container">
 			<div class="row">
 				<center>
-					<h2><strong>LỘ TRÌNH HỌC VỚI ELSA</strong></h2>
+					<h2><strong>{% trans "STUDY PLAN WITH ELSA" %}</strong></h2>
 				</center>
 			</div>
 			<div class="row">
@@ -346,8 +373,8 @@
 												</div>
 
 												<div class="timeline-label">
-														<h3><strong>Kiểm tra đầu vào miễn phí</strong></h3>
-														<p>Thiết lập lộ trình học phù hợp riêng của bạn</p>
+														<h3><strong>{% trans "Free entrance test" %}</strong></h3>
+														<p>{% trans "Tailor your personal learning path" %}</p>
 												</div>
 										</div>
 								</article>
@@ -358,8 +385,8 @@
 												</div>
 
 												<div class="timeline-label">
-														<h3><strong>Lựa chọn chủ đề yêu thích</strong></h3>
-														<p>Luyện nói theo chỉ dẫn của ELSA</p>
+														<h3><strong>{% trans "Choose your favorite topic" %}</strong></h3>
+														<p>{% trans "Practice speaking as directed by ELSA" %}</p>
 												</div>
 										</div>
 								</article>
@@ -370,8 +397,8 @@
 												</div>
 
 												<div class="timeline-label">
-														<h3><strong>Mười phút mỗi ngày</strong></h3>
-														<p>Lặp lại bước 2, mười phút mỗi ngày, vào khung giờ quen thuộc</p>
+														<h3><strong>{% trans "Ten minutes a day" %}</strong></h3>
+														<p>{% trans "Repeat step 2, ten minutes a day, at a familiar time frame" %}</p>
 												</div>
 										</div>
 								</article>
@@ -382,8 +409,8 @@
 												</div>
 
 												<div class="timeline-label">
-														<h3><strong>Cảm nhận sự tự tin hoàn toàn mới</strong></h3>
-														<p>Nắm bắt những cơ hội thành công hơn trong sự nghiệp! </p>
+														<h3><strong>{% trans "Feel completely new confidence" %}</strong></h3>
+														<p>{% trans "Seize opportunities for more success in your career!" %}</p>
 												</div>
 										</div>
 								</article>
@@ -397,11 +424,11 @@
 			</div>
 			<div class="row text-center">
 				<div class="col-md-12 col-xs-12">
-					<p class="greennote1"><strong>Tiết kiệm học phí tới 79% trong hôm nay</strong></p>
+					<p class="greennote1"><strong>{% trans "Save up to 79% on fees today" %}</strong></p>
 					<a href="#dangki" class="btn buttonred scrollToDangKy">
-						ĐĂNG KÝ NGAY
+						{% trans "REGISTER NOW" %}
 					</a>
-					<p class="slogan1">Ước mơ nói tiếng Anh hay - trong tầm tay với ELSA mỗi ngày!</p>
+					<p class="slogan1">{% trans "Dream to speak English well - at your fingertips with ELSA every day!" %}</p>
 				</div>
 			</div>
 		</div>
@@ -414,15 +441,12 @@
 					<div class="row">
 						<div class="col-md-12 col-xs-12">
 							<center>
-								<h2><strong>HỌC VIÊN ELSA NÓI GÌ? </strong></h2>
+								<h2><strong>{% trans "HEAR FROM OUR USERS" %} </strong></h2>
 								<p class="desktop">
-									ELSA hiện đang được sử dùng hàng ngày bởi hơn {{elsa_info.number_of_users_format}} học viên, <br/>
-									giáo viên, trường học, và các tổ chức từ 101 quốc gia trên toàn thế giới
+									{% trans "ELSA is currently used daily by 6.5+ million students, <br/> teachers, schools, and organizations from 101 countries around the world." %}
 								</p>
 								<p class="mobile">
-									ELSA hiện đang được sử dùng hàng ngày bởi hơn {{elsa_info.number_of_users_format}} học viên,
-									giáo viên, trường học, và các tổ chức từ 101 quốc gia trên toàn thế
-									giới
+									{% trans "ELSA is currently used daily by 6.5+ million students, teachers, schools, and organizations from 101 countries around the world." %}
 								</p>
 							</center>
 						</div>
@@ -439,8 +463,9 @@
 										</center>
 										<br/>
 										<div class="col-md-8 col-md-offset-2 col-xs-12">
+											<h3>{% trans "I LOVE IT!" %}</h3>
 											<p style="text-align: justify;">
-												"Elsa thật sự là một ứng dụng tuyệt vời. Kỹ năng nói của tôi đã được cải thiện mỗi ngày thông qua luyện tập với Elsa."
+												{% trans "ELSA is truly a great app. My speaking skills improve day by day after practicing with ELSA!" %}
 											</p>
 										</div>
 									</div>
@@ -454,8 +479,9 @@
 										</center>
 										<br/>
 										<div class="col-md-8 col-md-offset-2 col-xs-12">
+											<h3>{% trans "AMAZING TECHNOLOGY" %}</h3>
 											<p style="text-align: justify;">
-												"Trước giờ tôi cứ nghĩ tiếng Anh của mình ổn, nhưng khi học thử Elsa tôi mới biết tiếng Anh của tôi tệ như thế nào. Tôi thích Elsa bởi vì nó giúp tôi cải thiện kỹ năng một cách nhanh chóng và đầy thú vị."
+												{% trans "I always thought my English was good, but when I tried ELSA, I realized how bad my English was. I like ELSA as it helps me improve my English significantly in an enjoyable way." %}
 											</p>
 										</div>
 									</div>
@@ -465,12 +491,13 @@
 										<center>
 											<img alt src="{% static "assets/vn/images/ppl6-new.png" %}" class="img-responsive" style="max-width:171px;">
 											<h3><strong>Bao Thinh</strong></h3>
-											<p>Chuyên gia Digital Marketing</p>
+											<p>Digital Media Specialist, Nestlé</p>
 										</center>
 										<br/>
 										<div class="col-md-8 col-md-offset-2 col-xs-12">
+											<h3>{% trans "LOVELY, TRENDY AND PERFECT PARTNER" %}</h3>
 											<p style="text-align: justify;">
-												"Đây là lần đầu tiên tôi sử dụng một ứng dụng điện thoại có thể giúp tôi luyện tập và cải thiện tiếng Anh một cách nhanh chóng và dễ dàng. Cảm ơn Elsa!"
+												{% trans "This is the first time I use a mobile app that helps me practice English easily and effectively. Thank you, ELSA!" %}
 											</p>
 										</div>
 									</div>
@@ -480,11 +507,10 @@
 					</div>
 					<div class="row text-center">
 						<div class="col-md-12 col-xs-12">
-							<p class="greennote1"><strong>Tiết kiệm học phí tới 79% trong hôm nay</strong></p>
+							<p class="greennote1"><strong>{% trans "Save up to 79% on fees today" %}</strong></p>
 							<a href="#dangki" class="btn buttonred scrollToDangKy">
-								ĐĂNG KÝ ngay
+								{% trans "REGISTER NOW" %}
 							</a>
-							<p class="slogan1">Nói tiếng Anh hay – thành công hơn mỗi ngày</p>
 						</div>
 					</div>
 				</div>
@@ -496,7 +522,7 @@
 			<div class="row">
 				<div class="col-md-7 col-xs-12 pull-right text-center">
 					<center>
-						<h2><strong>NHỮNG CÂU HỎI THƯỜNG GẶP</strong></h2>
+						<h2><strong>{% trans "FAQ" %}</strong></h2>
 					</center>
 				</div>
 			</div>
@@ -516,12 +542,12 @@
 							<div class="panel panel-default">
 									<div class="panel-heading">
 										<h4 class="panel-title">
-												<a data-toggle="collapse" href="#collapse1">Sau khi tôi đăng ký thành viên, tôi sẽ được truy cập những gì/bài học gì?</a>
+												<a data-toggle="collapse" href="#collapse1">{% trans "Once I purchase ELSA PRO, what access do I have?" %}</a>
 										</h4>
 									</div>
 									<div id="collapse1" class="panel-collapse collapse">
 										<div class="panel-body">
-											Bạn sẽ có quyền truy cập tất cả chức năng và nội dung học của ELSA, không giới hạn số lượng bài học để luyện tập. Bạn sẽ có quyền cập nhật các nội dung/bài học/ chức năng mới mỗi 2 tuần.
+											{% trans "You will have access to all features and all contents on ELSA, with unlimited number of lessons to practice. You will also have access to ongoing new contents that we release on a regular basis." %}
 										</div>
 									</div>
 							</div>
@@ -530,12 +556,12 @@
 							<div class="panel panel-default">
 									<div class="panel-heading">
 										<h4 class="panel-title">
-												<a data-toggle="collapse" href="#collapse2">Sau khi tôi đăng ký thành viên, tôi có quyền truy cập bài học trong thời gian bao lâu?</a>
+												<a data-toggle="collapse" href="#collapse2">{% trans "Once I purchase ELSA PRO, how long do I have access to the content for?" %}</a>
 										</h4>
 									</div>
 									<div id="collapse2" class="panel-collapse collapse">
 										<div class="panel-body">
-											Tùy thuộc vào gói thành viên bạn đăng ký: 1-3-6 tháng; 1 năm. Quyền truy cập của bạn sẽ hết hạn ngay khi gói thành viên của bạn hết hạn. Nếu bạn đăng ký gói Trọn đời (Lifetime membership), bạn sẽ được truy cập ELSA và chính sách hỗ trợ khách hàng trọn đời.
+											{% trans "It depends on the membership package that you choose. Your access to content will expire when your membership expires. If you purchase a Lifetime membership, you will always have lifetime access with lifetime customer support." %}
 										</div>
 									</div>
 							</div>
@@ -544,12 +570,12 @@
 							<div class="panel panel-default">
 									<div class="panel-heading">
 										<h4 class="panel-title">
-												<a data-toggle="collapse" href="#collapse3">Khi nào ELSA cập nhật bài học mới?</a>
+												<a data-toggle="collapse" href="#collapse3">{% trans "When will new lessons and new content be available on ELSA?" %}</a>
 										</h4>
 									</div>
 									<div id="collapse3" class="panel-collapse collapse">
 										<div class="panel-body">
-											ELSA cập nhật nội dung mới mỗi 2 tuần, bao gồm 10-15 bài học, xuyên suốt các chủ đề (Topics). Nếu bạn muốn đóng góp bài học/chủ đề mới cho ELSA, hãy gửi email cho chúng tôi, ELSA sẽ ghi nhận và sắp xếp chúng phù hợp cho từng đợt cập nhật bài học mới - sao cho sát với thực tế và nhu cầu của các bạn nhất
+										{% trans "We release new content every two weeks, with about 10-15 new lessons per release, across multiple topics. If you have any topic you want to practice, please send us an email at support@elsanow.io and we will do our best to accommodate your request (if there's enough demand for the same topic)." %}
 										</div>
 									</div>
 							</div>
@@ -558,12 +584,12 @@
 							<div class="panel panel-default">
 									<div class="panel-heading">
 										<h4 class="panel-title">
-												<a data-toggle="collapse" href="#collapse4">ELSA có sử dụng được trên PC/Laptop không?</a>
+												<a data-toggle="collapse" href="#collapse4">{% trans "Does ELSA have a PC/Laptop version?" %}</a>
 										</h4>
 									</div>
 									<div id="collapse4" class="panel-collapse collapse">
 										<div class="panel-body">
-											Hiện tại, ELSA chỉ sử dụng được trên điện thoại Android/ iOS. Chưa thể sử dụng trên PC/Laptop và điện thoại hệ điều hành Blackberry, Window phone. Trong tương lai, ELSA sẽ cố gắng cải tiến để phục vụ người dùng tốt nhất. Theo dõi cập nhật tin tức từ ELSA tại blog
+											{% trans "ELSA only runs on Android/iOs for now. We are not available on operating systems such as PC/Laptop, Blackberry, Window phone." %}
 										</div>
 									</div>
 							</div>
@@ -572,7 +598,7 @@
 							<div class="panel panel-default">
 									<div class="panel-heading">
 										<h4 class="panel-title">
-												<a data-toggle="collapse" href="#collapse5">Làm sao để biết các chương trình ưu đãi của ELSA?</a>
+												<a data-toggle="collapse" href="#collapse5">{% trans "How to follow ELSA flash sales/holiday campaigns? How to get a discount from ELSA?" %}</a>
 										</h4>
 									</div>
 									<div id="collapse5" class="panel-collapse collapse">
@@ -586,12 +612,12 @@
 							<div class="panel panel-default">
 									<div class="panel-heading">
 										<h4 class="panel-title">
-												<a data-toggle="collapse" href="#collapse6">Tôi đã mua mã kích hoạt nhưng vô tình xóa ELSA ra khỏi máy. Liệu có tải lại và dùng tiếp không? Nếu tôi đổi máy mới thì có sử dụng ELSA tiếp được không?</a>
+												<a data-toggle="collapse" href="#collapse6">{% trans "Can I continue using ELSA Pro after changing to new devices? If I uninstall the app, can I still have my purchased content back?" %}</a>
 										</h4>
 									</div>
 									<div id="collapse6" class="panel-collapse collapse">
 										<div class="panel-body">
-											Được. Bạn chỉ cần tải lại ( Android, iOS) và đăng nhập bằng tài khoản Pro (Pro account), nhấn Khôi phục mua hàng - Restore purchase (Profile - Hồ Sơ => Get ELSA Pro => Khôi phục mua hàng - Restore purchase) và làm theo hướng dẫn. Tải khoản của bạn sẽ tự động cập nhật.
+											{% trans "Yes. Please install ELSA again, use your Pro account to login, hit the restore button (Profile => Get ELSA Pro => Restore purchase) and follow the instructions." %}
 										</div>
 									</div>
 							</div>
@@ -600,12 +626,13 @@
 							<div class="panel panel-default">
 									<div class="panel-heading">
 										<h4 class="panel-title">
-												<a data-toggle="collapse" href="#collapse7">Có phải khi tôi thanh toán thì app sẽ tự động cập nhật thành tài khoản PRO không? Sau khi thanh toán tôi sẽ nhận được gì ?</a>
+												<a data-toggle="collapse" href="#collapse7">{% trans "ELSA will be automatically updated to Pro right after I purchase? What do I get after the payment?" %}</a>
 										</h4>
 									</div>
 									<div id="collapse7" class="panel-collapse collapse">
 										<div class="panel-body">
-											Về thắc mắc của bạn: Nếu bạn thanh toán trực tiếp qua app (Trường hợp bạn có thẻ tín dụng kết nối trực tiếp với Google/iTune) thì app sẽ tự động cập nhật trực tiếp. Nếu bạn thanh toán qua Paypal hoặc chuyển khoản qua ngân hàng (trong trường hợp bạn thanh toán thông qua Discount link của một giáo viên nào đó). ELSA sẽ gửi mã kích hoạt và hướng dẫn qua email của bạn. Bạn chỉ cần làm theo hướng dẫn và ELSA app sẽ cập nhật qua PRO ngay.
+											{% trans "If you purchase ELSA directly via iTunes/Google/Viettel store: your account should be automatically activated. 
+											If you purchase ELSA via Paypal/ bank transfer: Once you submit your payment, ELSA team will email you an activation code within 24 hours and detailed instruction to unlock ELSA." %}
 										</div>
 									</div>
 							</div>
@@ -614,12 +641,12 @@
 							<div class="panel panel-default">
 									<div class="panel-heading">
 										<h4 class="panel-title">
-												<a data-toggle="collapse" href="#collapse8">Tôi có thể sử dụng ELSA trên iPad hay máy tính bảng Android không?</a>
+												<a data-toggle="collapse" href="#collapse8">{% trans "Can I use ELSA on iPad or Android Tablet?" %}</a>
 										</h4>
 									</div>
 									<div id="collapse8" class="panel-collapse collapse">
 										<div class="panel-body">
-											Vâng tất nhiên rồi. Tuy nhiên, hãy lưu ý riêng với iPad, hãy tải ELSA từ iTune store (như iPhone vậy). ELSA chưa hỗ trợ tối đa cho các thiết bị màn hình lớn nên một số design có thể gặp lỗi. Vì vậy, để đạt chất lượng tốt nhất, hãy sử dụng ELSA với iPhone hay điện thoại Android.
+											{% trans "Yes you can. However, please note that for iPad, you still need to download it on iTunes store. ELSA might not be fully supported on large devices so some design elements might be distorted. "%}
 										</div>
 									</div>
 							</div>
@@ -636,9 +663,8 @@
 						<div class="row" style="margin-bottom: 10px;">
 							<div class="col-md-12 col-xs-12 pull-right text-center">
 								<center>
-
-									<h2><strong>Đăng ký tài khoản học ngay <br/> để nhận tiết kiệm 79%</strong></h2>
-									<p><strong>NHANH TAY LÊN! THỜI GIAN CHỈ CÒN:</strong></p>
+									<h2><strong>{% trans "SPECIAL OFFER!" %}</strong></h2>
+									<p><strong>{% trans "HURRY UP! TIME LEFT" %}:</strong></p>
 								</center>
 																<div id="countdown"></div>
 							</div>
@@ -650,7 +676,11 @@
 									<!-- mobile -->
 									<div class="row mobile">
 										<div class="col-md-12 col-sm-12 col-xs-12" >
+											{% if LANGUAGE_CODE == 'vi'%}
 											<img src="{% static "assets/img/discount-campaigns/79-mobile.png" %}" />
+											{% else %}
+											<img src="{% static "assets/img/discount-campaigns/mobile_en_lt.png" %}" />
+											{% endif %}
 										</div>
 									</div>
 									<!-- lifetime -->
@@ -658,40 +688,43 @@
 										<div class="col-md-8 col-sm-8 col-xs-9"  style="margin-left: -10px; margin-top: -30px; margin-bottom: 10px;">
 											<div class="top">
 												<p style="padding-top: 10px; color: #F69A2F; font-weight: bold; line-height: 30px;">
-													Gói phổ biến nhất
+													{% trans "Super saving" %}
 												</p>
 												<p style="margin-top: -10px;line-height: 30px; font-size: 20px;">
-													Học phí gói Không giới hạn
+													{% trans "ELSA PRO: Lifetime membership" %}
 												</p>
-												<strong style="color: #D40C17; font-size: 18px;">1,995,000 Đ</strong>
-												<del>9,125,000</del><br />
+												<strong style="color: #D40C17; font-size: 18px;">{% if LANGUAGE_CODE == 'vi' %} 1,995,000 Đ {% else %} $98.99 {% endif %}</strong>
+												<del>{% if LANGUAGE_CODE == 'vi' %} 9,125,000 {% else %} 494.99 {% endif %}</del><br />
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3" style="height:100%;" >
 											<button onclick="selectMembership('life_time')" type="button" class="mobile-button red" style="font-size: 20px;">
-											CHỌN MUA
+											{% trans "BUY" %}
 											</button>
 										</div>
 									</div>
 									<!-- one-year -->
 									<div class="row mobile" style="position: relative; top: 10px; z-index: 9999999;">
 										<div class="col-md-12 col-sm-12 col-xs-12" >
+											{% if LANGUAGE_CODE == 'vi'%}
 											<img src="{% static "assets/img/discount-campaigns/10-percent.png" %}" />
+											{% else %}
+											<img src="{% static "assets/img/discount-campaigns/mobile_en_1y.png" %}" />
+											{% endif %}
 										</div>
 									</div>
 									<div class="row mobile mobile-info" style="position: relative; top: 10px;margin-bottom: 30px;">
 										<div class="col-md-8 col-sm-8 col-xs-9"  style="margin-left: -10px; margin-top: -10px; margin-bottom: 20px;">
 											<div class="bottom">
 												<p style="line-height: 30px; font-size: 20px;">
-													Học phí gói 1 năm
+													{% trans "ELSA PRO: 1 year membership" %}
 												</p>
-												<strong style="font-size: 18px;">895,000 Đ</strong>
-												<del>989,000</del><br />
+												<strong style="font-size: 18px;">{% if LANGUAGE_CODE == 'vi' %} 895,000 Đ {% else %} $44.99 {% endif %}</strong>
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3">
 											<button onclick="selectMembership('one_year')" type="button" class="mobile-button green" style="font-size: 20px;">
-											CHỌN MUA
+											{% trans "BUY" %}
 											</button>
 										</div>
 									</div>
@@ -700,14 +733,14 @@
 										<div class="col-md-8 col-sm-8 col-xs-9"  style="margin-left: -10px; margin-top: -10px; margin-bottom: 20px;">
 											<div class="bottom">
 												<p style="line-height: 30px; font-size: 20px;">
-													Học phí gói 6 tháng
+													{% trans "ELSA PRO: 6 months membership" %}
 												</p>
-												<strong style="font-size: 18px;">489,000 Đ</strong>
+												<strong style="font-size: 18px;">{% if LANGUAGE_CODE == 'vi' %} 489,000 Đ {% else %} $33.99 {% endif %}</strong>
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3">
 											<button onclick="selectMembership('six_months')" type="button" class="mobile-button green" style="font-size: 20px;">
-											CHỌN MUA
+											{% trans "BUY" %}
 											</button>
 										</div>
 									</div>
@@ -716,24 +749,36 @@
 										<div class="col-md-8 col-sm-8 col-xs-9"  style="margin-left: -10px; margin-top: -10px; margin-bottom: 20px;">
 											<div class="bottom">
 												<p style="line-height: 30px; font-size: 20px;">
-													Học phí gói 3 tháng
+													{% trans "ELSA PRO: 3 months membership" %}
 												</p>
-												<strong style="font-size: 18px;">289,000 Đ</strong>
+												<strong style="font-size: 18px;">{% if LANGUAGE_CODE == 'vi' %} 289,000 Đ {% else %} $13.99 {% endif %}</strong>
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3">
 											<button onclick="selectMembership('three_months')" type="button" class="mobile-button green" style="font-size: 20px;">
-											CHỌN MUA
+											{% trans "BUY" %}
 											</button>
 										</div>
 									</div>
 									<!-- desktop -->
 									<div class="row desktop" style="position: relative; z-index: 9999;">
 										<div class="col-md-6 col-sm-6 col-xs-6" >
+											{% if LANGUAGE_CODE == 'vi'%}
 											<img src="{% static "assets/img/discount-campaigns/79-desktop.png" %}" style="width:20%;"/>
+											{% else %}
+											<div class="elsa-sale-badge elsa-sale-badge-left font-weight-bold text-uppercase bg-lifetime">
+												<span class="rate">79%</span>discount
+											</div>
+											{% endif %}
 										</div>
 										<div class="col-md-6 col-sm-6 col-xs-6">
+											{% if LANGUAGE_CODE == 'vi' %}
 											<img src="{% static "assets/img/discount-campaigns/10-percent.png" %}" style="width:20%; float: right;"/>
+											{% else %}
+											<div class="elsa-sale-badge elsa-sale-badge-right font-weight-bold text-uppercase bg-1year">
+												<span class="rate">10%</span>discount
+											</div>
+											{% endif %}
 										</div>
 									</div>
 									<div class="row">
@@ -743,22 +788,22 @@
 											<div class="col-md-6 col-sm-6 col-xs-6" style="margin-top: -30px;" >
 												<div class="pricing-info left" >
 													<p style="font-size: 14px; padding-top: 20px; color: #F69A2F; font-weight: bold;">
-														Gói phổ biến nhất
+														{% trans "Super saving" %}
 													</p>
 													<p style="font-size: 20px;">
-														Học phí gói Không giới hạn
+														{% trans "ELSA PRO: Lifetime membership" %}
 													</p>
-													<strong style="font-size: 40px;">1,995,000 Đ</strong><br />
-													<del>9,125,000</del> <br />
+													<strong style="font-size: 40px;">{% if LANGUAGE_CODE == 'vi' %} 1,995,000 Đ {% else %} $98.99 {% endif %}</strong><br />
+													<del>{% if LANGUAGE_CODE == 'vi' %} 9,125,000 {% else %} 494.99 {% endif %}</del> <br />
 													<button onclick="selectMembership('life_time')" type="button" class="select-package">
-													MUA GÓI KHÔNG GIỚI HẠN
+													{% trans "BUY ELSA PRO LIFETIME" %}
 													</button>
 													<section id="checklist" style="margin-left: -20px; margin-top: 20px; padding-bottom: 17px;">
 														<ul style="text-align:left;">
-															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">Từ điển ELSA</span></li>
-															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">Nội dung bài học cập nhật liên tục</li>
-															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">{{elsa_info.number_of_lessons_format}}+ bài học</li>
-															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">Lộ trình học cá nhân hoá theo trình độ</li>
+															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">{% trans "ELSA Dictionary" %}</span></li>
+															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">{% trans "The lessons are always updated" %}</li>
+															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">{{elsa_info.number_of_lessons_format}}+ {% trans "lessons covering 37 topics" %}</li>
+															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">{% trans "Individual learning plan" %}</li>
 														</ul>
 													</section>
 												</div>
@@ -767,19 +812,18 @@
 											<div class="col-md-6 col-sm-6 col-xs-6" style="margin-top: -30px;">
 												<div class="pricing-info right">
 													<p style="font-size: 20px; padding-top: 50px;">
-														Học phí gói 1 năm
+														{% trans "ELSA PRO: 1 year membership" %}
 													</p>
-													<strong style="font-size: 40px;">895,000 Đ</strong><br />
-													<del>989,000</del><br />
+													<strong style="font-size: 40px;">{% if LANGUAGE_CODE == 'vi' %} 895,000 Đ {% else %} $44.99 {% endif %}</strong><br />
 													<button type="button" onclick="selectMembership('one_year')" class="select-package" style="background: #126E29;">
-													MUA GÓI 1 NĂM
+													{% trans "BUY ELSA PRO 1 YEAR" %}
 													</button>
 													<section id="checklist" style="margin-left: -20px; margin-top: 20px; padding-bottom: 16px;">
 														<ul style="text-align:left;">
-															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">Từ điển ELSA</span></li>
-															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">Nội dung bài học cập nhật liên tục</li>
-															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">{{elsa_info.number_of_lessons_format}}+ bài học</li>
-															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">Lộ trình học cá nhân hoá theo trình độ</li>
+															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">{% trans "ELSA Dictionary" %}</span></li>
+															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">{% trans "The lessons are always updated" %}</li>
+															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">{{elsa_info.number_of_lessons_format}}+ {% trans "lessons covering 37 topics" %}</li>
+															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">{% trans "Individual learning plan" %}</li>
 														</ul>
 													</section>
 												</div>
@@ -850,18 +894,18 @@
 											<div class="col-md-6 col-sm-6 col-xs-6" style="margin-top: 10px;" >
 												<div class="pricing-info left" >
 													<p style="font-size: 20px; padding-top: 50px;">
-														Học phí gói 6 tháng
+														{% trans "ELSA PRO: 6 months membership" %}
 													</p>
-													<strong style="font-size: 40px;">489,000 Đ</strong><br />
+													<strong style="font-size: 40px;">{% if LANGUAGE_CODE == 'vi' %} 489,000 Đ {% else %} $33.99 {% endif %}</strong><br />
 													<button type="button" onclick="selectMembership('six_months')" class="select-package" style="background: #126E29;">
-													MUA GÓI 6 THÁNG
+														{% trans "BUY ELSA PRO 6 MONTHS" %}
 													</button>
 													<section id="checklist" style="margin-left: -20px; margin-top: 20px; padding-bottom: 16px;">
 														<ul style="text-align:left;">
-															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">Từ điển ELSA</span></li>
-															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">Nội dung bài học cập nhật liên tục</li>
-															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">{{elsa_info.number_of_lessons_format}}+ bài học</li>
-															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">Lộ trình học cá nhân hoá theo trình độ</li>
+															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">{% trans "ELSA Dictionary" %}</span></li>
+															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">{% trans "The lessons are always updated" %}</li>
+															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">{{elsa_info.number_of_lessons_format}}+ {% trans "lessons covering 37 topics" %}</li>
+															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">{% trans "Individual learning plan" %}</li>
 														</ul>
 													</section>
 												</div>
@@ -870,18 +914,18 @@
 											<div class="col-md-6 col-sm-6 col-xs-6" style="margin-top: 10px;">
 												<div class="pricing-info right">
 													<p style="font-size: 20px; padding-top: 50px;">
-														Học phí gói 3 tháng
+														{% trans "ELSA PRO: 3 months membership" %}
 													</p>
-													<strong style="font-size: 40px;">289,000 Đ</strong><br />
+													<strong style="font-size: 40px;">{% if LANGUAGE_CODE == 'vi' %} 289,000 Đ {% else %} $13.99 {% endif %}</strong><br />
 													<button type="button" onclick="selectMembership('three_months')" class="select-package" style="background: #126E29;">
-													MUA GÓI 3 THÁNG
+														{% trans "BUY ELSA PRO 3 MONTHS" %}
 													</button>
 													<section id="checklist" style="margin-left: -20px; margin-top: 20px; padding-bottom: 16px;">
 														<ul style="text-align:left;">
-															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">Từ điển ELSA</span></li>
-															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">Nội dung bài học cập nhật liên tục</li>
-															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">{{elsa_info.number_of_lessons_format}}+ bài học</li>
-															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">Lộ trình học cá nhân hoá theo trình độ</li>
+															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">{% trans "ELSA Dictionary" %}</span></li>
+															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">{% trans "The lessons are always updated" %}</li>
+															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">{{elsa_info.number_of_lessons_format}}+ {% trans "lessons covering 37 topics" %}</li>
+															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">{% trans "Individual learning plan" %}</li>
 														</ul>
 													</section>
 												</div>
@@ -895,9 +939,9 @@
 								<div class="col-md-12 col-xs-12">
 
 									<div id="info-form">
-										<p style="margin-bottom: 30px;"><strong>NHẬP THÔNG TIN ĐỂ ĐĂNG KÝ</strong></p>
-										<input type="text" placeholder="Tên *" class="form-control" id="name" name="name" required><br />
-										<input type="tel" placeholder="Số điện thoại *" minlength="8" maxlength="15" class="form-control" id="mobile" name="phone"  required><br />
+										<p style="margin-bottom: 30px;"><strong>{% trans "FILL IN YOUR INFORMATION TO REGISTER" %}</strong></p>
+										<input type="text" placeholder="{% trans 'name' %} *" class="form-control" id="name" name="name" required><br />
+										<input type="tel" placeholder="{% trans 'Phone number' %} *" minlength="8" maxlength="15" class="form-control" id="mobile" name="phone"  required><br />
 										<input type="email" placeholder="Email *" class="form-control" id="email" name="email" required>
                     					<input type="hidden" id="gclid_field" name="gclid_field" value="">
 
@@ -920,16 +964,18 @@
 								<input type="hidden" name="campaign_id" value="{{campaign_id|default:''}}">
 								<input type="hidden" name="adset_id" value="{{adset_id|default:''}}">
 								<input type="hidden" name="ad_id" value="{{ad_id|default:''}}">
+
+								<input type="hidden" name="language_current" value="{{LANGUAGE_CODE}}">
 							</div>
 						</div>
 						<div class="row text-center buttonfinal">
 
 							<button type="button" class="btn buttonred final btn-register" id="load" style="width: 200px;" data-loading-text="<i class='fa fa-circle-o-notch fa-spin'></i> Đang xử lý">
-                                ĐĂNG KÝ
+                                {% trans "REGISTER NOW" %}
                             </button>
 							<br/><br/><br/>
 							<p class="note">
-								Ước mơ nói tiếng Anh hay - trong tầm tay với ELSA mỗi ngày!
+								{% trans "With ELSA Speak, anyone can speak English" %}
 							</p>
 						</div>
 					</form>
@@ -968,6 +1014,7 @@
 
 				<div class="col-md-3 col-xs-12 desktop" style="margin-top: 50px;">
 					<ul class="footercontact">
+						{% if LANGUAGE_CODE == 'vi' %}
 						<li style="margin-bottom: 20px;">
 							<img alt src="{% static "assets/vn/images/icon13.png" %}" class="img-responsive" style="display: inline;">&nbsp;
 								Tổng đài CSKH: <br>1900 633 413
@@ -976,6 +1023,7 @@
 							<img alt src="{% static "assets/vn/images/icon13.png" %}" class="img-responsive" style="display: inline;">&nbsp;
 							Tư vấn chương trình học: +84 904 065 063
 						</li>
+						{% endif %}
 						<li style="margin-bottom: 20px;">
 							<img alt src="{% static "assets/vn/images/icon13.png" %}" class="img-responsive" style="display: inline;">&nbsp;
 								support@elsanow.io
@@ -1072,7 +1120,6 @@
 			</div>
 		</div>
 	</footer>
-
 	<script src="{% static "assets/vn/js/jquery.min.js" %}" ></script>
 	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
 	<script src="{% static "assets/vn/js/owl.carousel.min.js" %}"></script>
@@ -1086,10 +1133,10 @@
 		 var today = moment();
 		 var tomorrow = moment(today).add(1, 'days').format("YYYY/MM/DD");
 			$('#countdown').countdown(tomorrow, function(event) {
-						var html = '<div class="label-time">%D <div class="text">ngày</div></div>' +
-								'<div class="label-time">%H <div class="text">giờ</div></div>' +
-								'<div class="label-time">%M <div class="text">phút</div></div>' +
-								'<div class="label-time">%S <div class="text">giây</div></div>';
+						var html = '<div class="label-time">%D <div class="text"> ' + '{% trans "day" %}' + '</div></div>' +
+								'<div class="label-time">%H <div class="text">' + '{% trans "hour" %}' + '</div></div>' +
+								'<div class="label-time">%M <div class="text">' + '{% trans "minute" %}' + '</div></div>' +
+								'<div class="label-time">%S <div class="text">' + '{% trans "second" %}' + '</div></div>';
 						$(this).html(event.strftime(html));
 			});
 		</script>
@@ -1145,7 +1192,10 @@
     }
 
     window.addEventListener('load', addGclid);
-
+	function changeLanguage(lang) {
+		$('#lang').val(lang);
+		$('#languageForm').submit();
+	}
      </script>
 
 
