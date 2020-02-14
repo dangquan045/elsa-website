@@ -705,8 +705,6 @@
 										<div class="col-md-12 col-sm-12 col-xs-12" >
 											{% if LANGUAGE_CODE == 'vi'%}
 											<img src="{% static "assets/img/discount-campaigns/10-percent.png" %}" />
-											{% else %}
-											<img src="{% static "assets/img/discount-campaigns/mobile_en_1y.png" %}" />
 											{% endif %}
 										</div>
 									</div>
@@ -717,6 +715,7 @@
 													{% trans "ELSA PRO: 1 year membership" %}
 												</p>
 												<strong style="font-size: 18px;">{% if LANGUAGE_CODE == 'vi' %} 895,000 Đ {% else %} $44.99 {% endif %}</strong>
+												<del>{% if LANGUAGE_CODE == 'vi' %} 989,000 {% else %}  {% endif %}</del><br />
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3">
@@ -771,10 +770,6 @@
 										<div class="col-md-6 col-sm-6 col-xs-6">
 											{% if LANGUAGE_CODE == 'vi' %}
 											<img src="{% static "assets/img/discount-campaigns/10-percent.png" %}" style="width:20%; float: right;"/>
-											{% else %}
-											<div class="elsa-sale-badge elsa-sale-badge-right font-weight-bold text-uppercase bg-1year">
-												<span class="rate">10%</span>discount
-											</div>
 											{% endif %}
 										</div>
 									</div>
@@ -812,6 +807,7 @@
 														{% trans "ELSA PRO: 1 year membership" %}
 													</p>
 													<strong style="font-size: 40px;">{% if LANGUAGE_CODE == 'vi' %} 895,000 Đ {% else %} $44.99 {% endif %}</strong><br />
+													<del>{% if LANGUAGE_CODE == 'vi' %} 989,000 {% else %}  {% endif %}</del><br />
 													<button type="button" onclick="selectMembership('one_year')" class="select-package" style="background: #126E29;">
 													{% trans "BUY ELSA PRO 1 YEAR" %}
 													</button>
