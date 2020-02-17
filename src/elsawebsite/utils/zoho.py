@@ -4,11 +4,13 @@ import random
 import uuid
 import json
 from contextlib import contextmanager
+from functools import wraps
 
 import requests
 import logging
 from zohoelsa.models import Token, Leads
 from elsawebsite.exception import RefreshTokenError
+from . import zoho_fake
 
 logger = logging.getLogger('logdna')
 
@@ -16,6 +18,21 @@ logger = logging.getLogger('logdna')
 __all__ = ['get_zoho_token', 'refresh_token', 'get_lead_by_lead_id', 'get_deal_from_deal_zoho', 'get_info_from_contact_zoho',
            'get_client_info', 'convert_lead_to_deal', 'update_payment_deal_on_zoho', 'get_contact_id_from_deal_zoho',
            'update_deal_on_zoho']
+
+def fake_zoho(func):
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        try:
+            crm_id = args[0]
+            if 'NONZOHO' in crm_id:
+                method_to_call = getattr(zoho_fake, str(func.__name__))
+                return method_to_call(*args, **kwargs)
+
+            return func(*args, **kwargs)
+        except Exception as e:
+            logger.exception(f'FAKE ZOHO exception {str(e)} {args}')
+            pass
+    return wrapper
 
 
 def refresh_token():
@@ -128,7 +145,7 @@ def create_lead_crm(name, phone, email, lead_source, membership,
     json_data = json.loads(response.text)["data"][0]
     return json_data['details']['id']
 
-
+@fake_zoho
 def get_client_info(record_id):
     token = get_zoho_token()
     client_info = {}
@@ -154,14 +171,14 @@ def get_client_info(record_id):
         return None
     return client_info
 
-
+@fake_zoho
 def get_lead_by_lead_id(lead_id, token):
     url = "https://www.zohoapis.com/crm/v2/Leads/" + lead_id
     headers = {"Authorization": "Zoho-oauthtoken " + token}
     response = requests.get(url, headers=headers)
     return response.text
 
-
+@fake_zoho
 def get_deal_from_deal_zoho(record_id):
     token = get_zoho_token()
     url = "https://www.zohoapis.com/crm/v2/Deals/" + record_id
@@ -173,7 +190,6 @@ def get_deal_from_deal_zoho(record_id):
         logger.exception(f'get_deal_from_deal_zoho({record_id})')
         deal_info = False
     return deal_info
-
 
 def get_info_from_contact_zoho(contact_id):
     token = get_zoho_token()
@@ -227,7 +243,6 @@ def wait_for_other_zoho_request_v0(url, data, headers, fun_name='zoho request'):
     finally:
         is_updating = False
 
-
 def retry_put_zoho_with_new_token(response, url, data):
     try:
         if response.json()['code'] == 'INVALID_TOKEN':
@@ -241,7 +256,7 @@ def retry_put_zoho_with_new_token(response, url, data):
         pass
     return response
 
-
+@fake_zoho
 def update_crm_field(crm_id, field, value, _type="LEAD", zoho_access_token=''):
     if not zoho_access_token:
         zoho_access_token = get_zoho_token()
@@ -271,15 +286,15 @@ def update_crm_field(crm_id, field, value, _type="LEAD", zoho_access_token=''):
             logger.exception(f'update_crm_field {_type} crm_id {crm_id}, {field} {value}')
             return None
 
-
+@fake_zoho
 def update_crm_field_lead(crm_id, field, value, zoho_access_token=''):
     return update_crm_field(crm_id, field, value, _type="LEAD", zoho_access_token=zoho_access_token)
 
-
+@fake_zoho
 def update_crm_field_deal(crm_id, field, value, zoho_access_token=''):
     return update_crm_field(crm_id, field, value, _type="DEAL", zoho_access_token=zoho_access_token)
 
-
+@fake_zoho
 def update_shipment_status(crm_id, delivery_status, reason='', zoho_access_token=''):
     if not zoho_access_token:
         zoho_access_token = get_zoho_token()
@@ -305,7 +320,7 @@ def update_shipment_status(crm_id, delivery_status, reason='', zoho_access_token
             logger.exception(f'update_shipment_status crm_id {crm_id}, delivery_status {delivery_status}')
             return None
 
-
+@fake_zoho
 def get_lead_owner(record_id):
     token = get_zoho_token()
     url = "https://www.zohoapis.com/crm/v2/Leads/" + record_id +"?fields=Owner"
@@ -317,11 +332,11 @@ def get_lead_owner(record_id):
         lead_owner_id = 3360854000000161021 # default Owner ELSA PM
     return lead_owner_id
 
-
+@fake_zoho
 def update_lead_payment_method(record_id, payment_method):
     return update_crm_field(record_id, 'Payment_method', payment_method, _type="LEAD")
 
-
+@fake_zoho
 def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_list):
     """
     Close Won a lead
@@ -363,7 +378,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
         logger.exception(f'convert_lead_to_deal lead_id {record_id}, deal_name {deal_name}')
     return True
 
-
+@fake_zoho
 def update_lead_address(record_id, street, date, city='', district='', ward=''):
     try:
         oauth_token = get_zoho_token()
@@ -385,7 +400,7 @@ def update_lead_address(record_id, street, date, city='', district='', ward=''):
     except:
         logger.exception(f"Failed saving lead (id {record_id})")
 
-
+@fake_zoho
 def update_lead_street(record_id, street):
     url = "https://www.zohoapis.com/crm/v2/Leads/" + record_id
 
@@ -400,7 +415,7 @@ def update_lead_street(record_id, street):
     logger.info("Zoho update_lead_street response.text: %s" % response.text)
     return response.text
 
-
+@fake_zoho
 def update_deal_on_zoho(record_id, voucher_list):
     """
     Close Won a deal
@@ -427,7 +442,7 @@ def update_deal_on_zoho(record_id, voucher_list):
         logger.exception(f'update_deal_on_zoho deal_id {record_id} voucher_list {voucher_list}')
     return True
 
-
+@fake_zoho
 def update_payment_deal_on_zoho(record_id, voucher_list, method):
     """
     Close Won a deal
@@ -456,7 +471,7 @@ def update_payment_deal_on_zoho(record_id, voucher_list, method):
         return False
     return True
 
-
+@fake_zoho
 def get_contact_id_from_deal_zoho(record_id):
     token = get_zoho_token()
     url = "https://www.zohoapis.com/crm/v2/Deals/" + record_id + "?fields=Contact_Name"

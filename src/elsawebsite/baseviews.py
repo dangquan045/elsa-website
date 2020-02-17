@@ -26,8 +26,8 @@ from django.contrib.gis.geoip2 import GeoIP2
 from django.core.mail import EmailMultiAlternatives
 from django.template.loader import get_template
 from django.views import View
-from .utils import gsheet, zoho, payment_portal, discount, interval, voucher_util
-from zohoelsa.models import Leads
+from .utils import gsheet, zoho, payment_portal, discount, interval
+from zohoelsa.models import Leads, LeadsFake
 from discount.models import DiscountCode
 reader = GeoIP2(settings.GEOIP_PATH)
 
@@ -88,7 +88,6 @@ class BaseView(View):
     @staticmethod
     def is_mobile(request):
         mobile_agent_re = re.compile(r".*(iphone|mobile|androidtouch)", re.IGNORECASE)
-
         if mobile_agent_re.match(request.META['HTTP_USER_AGENT']):
             return True
         else:
@@ -124,6 +123,23 @@ class BaseView(View):
             logger.error(f"Fail sync lead to database {lead.id}")
 
         return lead
+
+    def create_lead_fake(self, crm_id_fake, name, phone, email, lead_source, membership,
+                        facebook_adset='', utm_source='', utm_campaign='', utm_content='', utm_term='',
+                        gclid_field='', extra_crmid= '', **kwargs):
+        lead = LeadsFake(
+            crmid_fake=crm_id_fake,  email=email, name=name, phone=phone, membership=membership, lead_source=lead_source,
+            utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign,
+            utm_content=utm_content, utm_term=utm_term, extra_crmid= extra_crmid,extra_col=json.dumps(kwargs)
+        )
+        try:
+            logger.info(f"Sync lead fake to database {lead.id}")
+            lead.save()
+        except Exception as e:
+            logger.error(f"Fail sync lead fake to database {str(e)}")
+
+        return lead
+    # end
 
     def check_phone_submit(self, phone, lead_source=''):
         """
@@ -163,12 +179,11 @@ class BaseView(View):
                 lead.save()
         except:
             pass
-    
+
     def validate_form(self, phone, name):
         # ------------ Validate Form ----------
         message = []
         validate_status = True
-        
         if len(name) == 0:
             validate_status = False
             message.append('empty_name')
@@ -373,7 +388,9 @@ class MultiMembership:
 
         order_description = ' and '.join(
             [f'{memberships[name]} x {result[name][0]}' for name in memberships if memberships[name]])
+
         amount_order = sum([int(result[name][1]) * memberships[name] for name in memberships]) + discount_payoo_momo
+
         return order_description, str(amount_order)
 
 
@@ -462,7 +479,21 @@ class BaseLead(BaseView):
                 pass
         except:
             logger.exception('Add new lead to crm fail')
-            crm_id = uuid.uuid4()
+            crm_id = f"NONZOHO-{uuid.uuid4()}"
+            lead_fake = self.create_lead_fake(crm_id, name, phone, email, lead_source, membership,
+                    facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field, 'NEW', **new_param)
+                    
+            lead.CRMID = crm_id
+            lead.save()
+
+            subject_email, from_email = f'CRM ID {crm_id} nonzoho', settings.EMAIL_HOST_USER
+            content_email = 'Create zoho lead fail. A fake lead record is saved to database. Contact developer to get infomation.'
+            to_emails = ('cs@elsanow.io', 'hung.vu@elasnow.io',)
+            try:
+                self.send_email_await_long_time(subject_email, content_email, from_email, to_emails)
+            except Exception as e:
+                logger.exception(f'Exception when send email with crm_id {crm_id}')
+                pass
 
         order_description, amount_order = self.get_amount(membership)
         return render(request, self.post_template,
@@ -491,6 +522,16 @@ class BaseLead(BaseView):
                           'allow_paypal': self.allow_paypal,
                           'not_allow_cod': self.not_allow_cod,
                       })
+
+    @pf.run_async_in_thread # to avoid customers have to wait to long
+    def send_email_await_long_time(self, subject, content, from_email, to_emails=()):
+        try:
+            if not to_emails:
+                to_emails = ('vien@elsanow.io',)
+            msg = EmailMultiAlternatives(subject, content, from_email, to_emails)
+            msg.send()
+        except Exception:
+            pass
 
     def extra_params(self, request):
         return {}
