@@ -78,9 +78,13 @@
     var tmp;
     var total_money = 0;
     var quantity = {
-        'one_year_credit': 0,
-        'lifetime_membership': 0,
+        'one_year_credit': '{{ member_quantity.one_year_credit }}' ? parseInt('{{ member_quantity.one_year_credit }}') : 0,
+        'lifetime_membership': '{{ member_quantity.lifetime_membership }}' ? parseInt('{{ member_quantity.lifetime_membership }}') : 0,
     }
+    var price_membership = {
+        'lifetime_membership' : 1995000,
+        'one_year_credit': 895000
+    };
     function calculateTotalMoney(discount_money) {
         var temp = quantity.one_year_credit * 895000 + quantity.lifetime_membership * 1995000;
         return Math.max(0, temp + discount_money);
@@ -102,6 +106,15 @@
         } else {
             $('#discount-30').text('0 ₫');
         }
+        update_total_money();
+    }
+    function initQuality() {
+        $("#lifetime_membership").val(quantity['lifetime_membership']);
+        $("#one_year_credit").val(quantity['one_year_credit']);
+        var money_lifetime = quantity['lifetime_membership'] * price_membership['lifetime_membership'];
+        var money_oneyear = quantity['one_year_credit'] * price_membership['one_year_credit'];
+        $("#lifetime_membership").parent().parent().parent().parent().next().text(money_lifetime.toLocaleString('it-IT', {style: 'currency', currency: 'VND'}));
+        $("#one_year_credit").parent().parent().parent().parent().next().text(money_oneyear.toLocaleString('it-IT', {style: 'currency', currency: 'VND'}));
         update_total_money();
     }
 	$('.quantity > div > a').on('click', function () {

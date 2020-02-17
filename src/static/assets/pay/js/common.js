@@ -101,9 +101,17 @@ let saveLead = function(name, phone, email, callback) {
 			phone: phone,
 			email: email,
 			membership: getMembership(),
-			discount_code: 'TELVI',
-			lead_source: 'QUANTITY',
-			source: '',
+			discount_code: $('input[name="discount_code"]').val(),
+			lead_source: $('input[name="lead_source"]').val(),
+			source: $('input[name="source"]').val(),
+			facebook_adset: $('input[name="facebook_adset"]').val(),
+			campaign: $('input[name="campaign"]').val(),
+			term: $('input[name="term"]').val(),
+			content: $('input[name="content"]').val(),
+			campaign_id: $('input[name="campaign_id"]').val(),
+			adset_id: $('input[name="adset_id"]').val(),
+			ad_id: $('input[name="ad_id"]').val(),
+			adset_id: $('input[name="adset_id"]').val(),
 		};
 		$.ajax({
 			type: "POST",
@@ -192,4 +200,5 @@ $(document).ready(function(){
 	collapsePaymentType();
 	clipBoartCopyBtn();
 	collapsetabContent();
+	initQuality();
 })
