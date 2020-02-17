@@ -26,7 +26,8 @@ from discount.models import DiscountCode
 from .baseviews import BaseLeadView, BaseView, BaseLead
 from .utils import zoho
 from helper import profile as pf
-
+from elsawebsite.utils import ELSA_INFO
+DEFAULT_PREFIX = 'TELVI'
 
 class TestLog:
     def info(self, msg):
@@ -584,4 +585,30 @@ class ValidatePayment(BaseView):
 
 class QuantityPayment(BaseView):
     def get(self, request):
-        return render(request, template_name='vn/quantity_payment/option-1.html', context={})
+        lead_source = request.GET.get('lead_source', 'QUANTITY')
+        member_quantity = request.GET.get('member_quantity', 'lifetime_membership=1')
+        member_quantity_json = json.loads(member_quantity)
+        prefix = DEFAULT_PREFIX
+        facebook_adset = request.GET.get('utm_medium', '')
+        source = request.GET.get('utm_source', '')
+        campaign = request.GET.get('utm_campaign', '')
+        term = request.GET.get('utm_term')
+        content = request.GET.get('utm_content')
+        logger.info(f"User visit landing page from adset: {facebook_adset} - "
+                    f"source: {source} - campaign: {campaign} - term: {term} - content: {content}")
+        params_dict = { "facebook_adset": facebook_adset,
+                        "source": source,
+                        "campaign": campaign,
+                        "content": content,
+                        "term": term,
+                        "member_quantity": member_quantity_json,
+                        # -----------------------------
+                        'campaign_id': request.GET.get('campaign_id'),
+                        'adset_id': request.GET.get('adset_id'),
+                        'ad_id': request.GET.get('ads_id'),
+                        # -----------------------------
+                        "discount_code": prefix,
+                        "lead_source": lead_source,
+                        'elsa_info': ELSA_INFO
+                    }
+        return render(request, template_name='vn/quantity_payment/option-1.html', context=params_dict)

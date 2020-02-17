@@ -172,6 +172,17 @@
 									<div class="btn-next btn-next-step">
 										<a href="">Tiếp tục</a>
 									</div>
+									<input type="hidden" name="facebook_adset" value="{{facebook_adset}}">
+									<input type="hidden" name="source" value="{{source}}">
+									<input type="hidden" name="campaign" value="{{campaign}}">
+									<input type="hidden" name="lead_source" value="{{lead_source}}">
+									<input type="hidden" name="term" value="{{term}}">
+									<input type="hidden" name="content" value="{{content}}">
+									<input type="hidden" name="discount_code" value="{{discount_code}}">
+									<!-- new variable -->
+									<input type="hidden" name="campaign_id" value="{{campaign_id|default:''}}">
+									<input type="hidden" name="adset_id" value="{{adset_id|default:''}}">
+									<input type="hidden" name="ad_id" value="{{ad_id|default:''}}">
 								</form>
 							</div>
 						</div>
@@ -429,7 +440,7 @@
 		}
 	}
 	
-	$('#pay-btn').on('click', payment.process);
+	$('#pay-btn').on('click', payment.Order);
 
 	$(document).ready(function () {});
 </script>
