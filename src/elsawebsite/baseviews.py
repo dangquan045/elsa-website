@@ -487,7 +487,7 @@ class BaseLead(BaseView):
             lead.save()
 
             subject_email, from_email = f'CRM ID {crm_id} nonzoho', settings.EMAIL_HOST_USER
-            content_email = 'Exception CRM ID fail with nonzoho'
+            content_email = 'Create zoho lead fail. A fake lead record is saved to database. Contact developer to get infomation.'
             to_emails = ('cs@elsanow.io', 'hung.vu@elasnow.io',)
             try:
                 self.send_email_await_long_time(subject_email, content_email, from_email, to_emails)
