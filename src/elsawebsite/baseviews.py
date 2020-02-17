@@ -482,11 +482,9 @@ class BaseLead(BaseView):
             crm_id = f"NONZOHO-{uuid.uuid4()}"
             lead_fake = self.create_lead_fake(crm_id, name, phone, email, lead_source, membership,
                     facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field, 'NEW', **new_param)
-            try:
-                lead.CRMID = crm_id
-                lead.save()
-            except:
-                pass
+                    
+            lead.CRMID = crm_id
+            lead.save()
 
             subject_email, from_email = f'CRM ID {crm_id} nonzoho', settings.EMAIL_HOST_USER
             content_email = 'Exception CRM ID fail with nonzoho'
