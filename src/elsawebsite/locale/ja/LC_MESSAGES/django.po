@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-02-08 05:31+0000\n"
+"POT-Creation-Date: 2020-02-18 04:47+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,57 +18,57 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: elsawebsite/settings.py:271
+#: elsawebsite/settings.py:275
 msgid "English"
 msgstr ""
 
-#: elsawebsite/settings.py:272
+#: elsawebsite/settings.py:276
 msgid "表示言語"
 msgstr ""
 
-#: elsawebsite/settings.py:273
+#: elsawebsite/settings.py:277
 msgid "Tiếng Việt"
 msgstr ""
 
-#: elsawebsite/urls.py:237
+#: elsawebsite/urls.py:235
 msgid "^career/"
 msgstr "^career/"
 
-#: elsawebsite/urls.py:239
+#: elsawebsite/urls.py:237
 msgid "^faq/"
 msgstr "^faq/"
 
-#: elsawebsite/urls.py:241
+#: elsawebsite/urls.py:239
 msgid "^introduce/"
 msgstr "introduce/"
 
-#: elsawebsite/urls.py:242
+#: elsawebsite/urls.py:240
 msgid "^about-us/"
 msgstr "^about-us/"
 
-#: elsawebsite/urls.py:243
+#: elsawebsite/urls.py:241
 #, fuzzy
 #| msgid "^contact/"
 msgid "^contact"
 msgstr "^contact/"
 
-#: elsawebsite/urls.py:244
+#: elsawebsite/urls.py:242
 msgid "^contact/"
 msgstr "^contact/"
 
-#: elsawebsite/urls.py:248
+#: elsawebsite/urls.py:246
 msgid "^product-b2b/"
 msgstr "^product-b2b/"
 
-#: elsawebsite/urls.py:249
+#: elsawebsite/urls.py:247
 msgid "^success-stories/"
 msgstr "^success-stories/"
 
-#: elsawebsite/urls.py:250
+#: elsawebsite/urls.py:248
 msgid "^product-learn-english-elsa-speak/"
 msgstr "^product-learn-english-elsa-speak/"
 
-#: elsawebsite/urls.py:252
+#: elsawebsite/urls.py:250
 msgid "^promembership/"
 msgstr "^promembership/"
 
@@ -329,6 +329,7 @@ msgid "Lovely, trendy and perfect partner."
 msgstr "頼もしい完璧なパートナー"
 
 #: templates/pages/b2b/index.html:331
+#: templates/vn/new_index_to_discount.html:497
 #, fuzzy
 #| msgid ""
 #| "This is the first time I use a mobile app that could help me practice "
@@ -346,6 +347,7 @@ msgid "Bao Thinh"
 msgstr ""
 
 #: templates/pages/b2b/index.html:343
+#: templates/vn/new_index_to_discount.html:463
 msgid "I LOVE IT!"
 msgstr ""
 
@@ -487,6 +489,7 @@ msgid "For Business"
 msgstr "ビジネス用"
 
 #: templates/pages/base.html:502 templates/pages/v2/404.html:153
+#: templates/vn/new_index_to_discount.html:73
 msgid "Languages:"
 msgstr "表示言語"
 
@@ -855,9 +858,8 @@ msgstr ""
 "ダッシュボードからは進歩状況もリアルタイムで確認することができます。"
 
 #: templates/pages/v2/index.html:228
-#: templates/promo_campaigns/appspecial-cd3.html:374
-msgid "Contact Us"
-msgstr "お問い合わせ"
+msgid "Learn more"
+msgstr "もっと詳しく知る"
 
 #: templates/pages/v2/index.html:242 templates/pages/v2/product.html:240
 msgid "What our users are saying"
@@ -985,6 +987,10 @@ msgid ""
 msgstr ""
 "よく使われる慣用句、表現、日常会話、さらには口説き文句までをELSAがレッスン。"
 
+#: templates/promo_campaigns/appspecial-cd3.html:374
+msgid "Contact Us"
+msgstr "お問い合わせ"
+
 #: templates/promo_campaigns/appspecial-cd3.html:390
 msgid "Working Hours:"
 msgstr ""
@@ -993,6 +999,574 @@ msgstr ""
 msgid "(GMT+7) 9:00 - 18:00 Monday to Friday"
 msgstr ""
 
+#: templates/vn/new_index_to_discount.html:99
+#, fuzzy
+#| msgid "Company"
+msgid "Anyone can"
+msgstr "企業情報"
+
+#: templates/vn/new_index_to_discount.html:100
+msgid "speak English"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:102
+#: templates/vn/new_index_to_discount.html:212
+#: templates/vn/new_index_to_discount.html:426
+#: templates/vn/new_index_to_discount.html:509
+#: templates/vn/new_index_to_discount.html:967
+msgid "REGISTER NOW"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:104
+#: templates/vn/new_index_to_discount.html:210
+#: templates/vn/new_index_to_discount.html:424
+#: templates/vn/new_index_to_discount.html:507
+#, python-format
+msgid "Save up to 79%% on fees today"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:114
+msgid "Rated #1 Education App on Product Hunt"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:122
+msgid "Top 5 Best Artificial Intelligence Apps (by Research Snipers)"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:130
+#, fuzzy
+#| msgid "Over 3,656,000 users in<br/> 101 countries"
+msgid "+ users from 101 countries"
+msgstr "101ヵ国、<br/>3,656,000人以上のユーザー"
+
+#: templates/vn/new_index_to_discount.html:144
+msgid "DO YOU KNOW"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:146
+#, python-format
+msgid ""
+"People with advanced English communication skills have <br/>48%% higher "
+"income than those with basic English skills?"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:148
+#: templates/vn/new_index_to_discount.html:153
+#, python-format
+msgid "Only 22%% of Vietnamese staff have high English proficiency?"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:151
+#, python-format
+msgid ""
+"People with advanced English communication skills have 48%% higher income "
+"than those with basic English skills?"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:155
+#, python-format
+msgid "Are you in the 22%%, or in the remaining 78%%?"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:162
+msgid "YOU ALWAYS"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:168
+msgid ""
+"Feel inferior, uneasy, or embarrassed when it comes to communication in "
+"English?"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:171
+msgid ""
+"Too busy to commit to a fixed timetable and fee for learning English in a "
+"traditional course?"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:174
+msgid ""
+"Fall behind in globalization, miss out on career or business opportunities "
+"due to limited English communication?"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:177
+msgid "Want to “pack up and go“ but scared of miscommunication while abroad?"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:185
+msgid "AND YOU WANT"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:191
+#, fuzzy
+#| msgid ""
+#| "Learn to speak English clearly, fluently, and confidently like your own "
+#| "mother tongue."
+msgid "Speak English fluently and confidently."
+msgstr ""
+"ネイティブスピーカーのようにスムーズではっきりとした英語を自信を持って話せる"
+"ようになりましょう。"
+
+#: templates/vn/new_index_to_discount.html:194
+msgid "Study anytime, anywhere you like, with optimal cost."
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:197
+#, python-format
+msgid ""
+"Seize promotion opportunities; work for sizable companies or multinational "
+"corporations; increase income from 48%% - 100%%; make international sales "
+"calls for investment."
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:200
+msgid "Travel the world and explore new horizons across the continents."
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:208
+msgid "Don't be left behind, fulfill your dream with ELSA Speak!"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:228
+#: templates/vn/new_index_to_discount.html:268
+msgid "ABOUT ELSA SPEAK"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:230
+#: templates/vn/new_index_to_discount.html:270
+msgid ""
+"ELSA Speak is the world’s smartest English pronunciation coach that listens "
+"to the way language learners pronounce words, sentences or conversations to "
+"pinpoint exact errors and provide real-time, accurate feedback on their "
+"pronunciation mistakes with specific suggestions on how to improve."
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:243
+msgid ""
+"Powered by proprietary state-of-the-art<br/>Artificial Intelligence (AI) and "
+"speech<br/>recognition technology."
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:258
+#: templates/vn/new_index_to_discount.html:298
+msgid ""
+"Your 24/7 A.I. English Speaking Coach.<br/>Speak English in short fun "
+"dialogues<br/>and get instant feedback."
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:283
+msgid ""
+"Powered by proprietary state-of-the-art<br>Artificial Intelligence (AI) and "
+"speech<br/>recognition technology."
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:311
+msgid "MEET OUR TEAM"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:319
+msgid "Vu Van"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:322
+msgid "Co-Founder & CEO<br/>MBA & M.Ed @ Stanford"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:333
+msgid "Ph.D in Speech Processing;<br/>15+ yrs experience/100+ papers"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:344
+#, fuzzy
+#| msgid ""
+#| "World-class accent reduction coach<br/> 35+ yrs training executives and "
+#| "Hollywood stars. Founder of International Dialects of English Archive"
+msgid ""
+"World-class accent reduction coach<br/>35+ yrs training executives and "
+"Hollywood stars."
+msgstr ""
+"世界的な発音矯正コーチ<br/> 35年以上に渡りハリウッドスターや経営者をトレーニ"
+"ング。International Dialects of English Archiveの設立者。"
+
+#: templates/vn/new_index_to_discount.html:351
+msgid "And top experts from Silicon Valley, Europe & Asia"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:360
+msgid "STUDY PLAN WITH ELSA"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:373
+#, fuzzy
+#| msgid "Free Assessment Test"
+msgid "Free entrance test"
+msgstr "無料発音診断テスト"
+
+#: templates/vn/new_index_to_discount.html:374
+msgid "Tailor your personal learning path"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:385
+msgid "Choose your favorite topic"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:386
+msgid "Practice speaking as directed by ELSA"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:397
+msgid "Ten minutes a day"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:398
+msgid "Repeat step 2, ten minutes a day, at a familiar time frame"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:409
+msgid "Feel completely new confidence"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:410
+msgid "Seize opportunities for more success in your career!"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:428
+msgid "Dream to speak English well - at your fingertips with ELSA every day!"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:441
+msgid "HEAR FROM OUR USERS"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:443
+msgid ""
+"ELSA is currently used daily by 6.5+ million students, <br/> teachers, "
+"schools, and organizations from 101 countries around the world."
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:446
+msgid ""
+"ELSA is currently used daily by 6.5+ million students, teachers, schools, "
+"and organizations from 101 countries around the world."
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:465
+#, fuzzy
+#| msgid ""
+#| "Elsa is truly a great app. My speaking skill improve day by day after "
+#| "practicing with Elsa!"
+msgid ""
+"ELSA is truly a great app. My speaking skills improve day by day after "
+"practicing with ELSA!"
+msgstr ""
+"ELSAは本当に最高のアプリです。ELSAのレッスンで英会話スキルが日々上達するのが"
+"実感できます！"
+
+#: templates/vn/new_index_to_discount.html:479
+msgid "AMAZING TECHNOLOGY"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:481
+msgid ""
+"I always thought my English was good, but when I tried ELSA, I realized how "
+"bad my English was. I like ELSA as it helps me improve my English "
+"significantly in an enjoyable way."
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:495
+msgid "LOVELY, TRENDY AND PERFECT PARTNER"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:522
+#, fuzzy
+#| msgid "FAQs"
+msgid "FAQ"
+msgstr "FAQs"
+
+#: templates/vn/new_index_to_discount.html:542
+msgid "Once I purchase ELSA PRO, what access do I have?"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:547
+msgid ""
+"You will have access to all features and all contents on ELSA, with "
+"unlimited number of lessons to practice. You will also have access to "
+"ongoing new contents that we release on a regular basis."
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:556
+msgid "Once I purchase ELSA PRO, how long do I have access to the content for?"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:561
+msgid ""
+"It depends on the membership package that you choose. Your access to content "
+"will expire when your membership expires. If you purchase a Lifetime "
+"membership, you will always have lifetime access with lifetime customer "
+"support."
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:570
+msgid "When will new lessons and new content be available on ELSA?"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:575
+msgid ""
+"We release new content every two weeks, with about 10-15 new lessons per "
+"release, across multiple topics. If you have any topic you want to practice, "
+"please send us an email at support@elsanow.io and we will do our best to "
+"accommodate your request (if there's enough demand for the same topic)."
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:584
+msgid "Does ELSA have a PC/Laptop version?"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:589
+msgid ""
+"ELSA only runs on Android/iOs for now. We are not available on operating "
+"systems such as PC/Laptop, Blackberry, Window phone."
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:598
+msgid ""
+"How to follow ELSA flash sales/holiday campaigns? How to get a discount from "
+"ELSA?"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:612
+msgid ""
+"Can I continue using ELSA Pro after changing to new devices? If I uninstall "
+"the app, can I still have my purchased content back?"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:617
+msgid ""
+"Yes. Please install ELSA again, use your Pro account to login, hit the "
+"restore button (Profile => Get ELSA Pro => Restore purchase) and follow the "
+"instructions."
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:626
+msgid ""
+"ELSA will be automatically updated to Pro right after I purchase? What do I "
+"get after the payment?"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:641
+msgid "Can I use ELSA on iPad or Android Tablet?"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:646
+msgid ""
+"Yes you can. However, please note that for iPad, you still need to download "
+"it on iTunes store. ELSA might not be fully supported on large devices so "
+"some design elements might be distorted. "
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:663
+msgid "SPECIAL OFFER!"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:664
+msgid "HURRY UP! TIME LEFT"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:688
+#: templates/vn/new_index_to_discount.html:783
+msgid "Super saving"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:691
+#: templates/vn/new_index_to_discount.html:786
+msgid "ELSA PRO: Lifetime membership"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:699
+#: templates/vn/new_index_to_discount.html:723
+#: templates/vn/new_index_to_discount.html:739
+#: templates/vn/new_index_to_discount.html:755
+msgid "BUY"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:715
+#: templates/vn/new_index_to_discount.html:807
+msgid "ELSA PRO: 1 year membership"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:732
+#: templates/vn/new_index_to_discount.html:890
+msgid "ELSA PRO: 6 months membership"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:748
+#: templates/vn/new_index_to_discount.html:910
+msgid "ELSA PRO: 3 months membership"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:791
+msgid "BUY ELSA PRO LIFETIME"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:795
+#: templates/vn/new_index_to_discount.html:816
+#: templates/vn/new_index_to_discount.html:898
+#: templates/vn/new_index_to_discount.html:918
+msgid "ELSA Dictionary"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:796
+#: templates/vn/new_index_to_discount.html:817
+#: templates/vn/new_index_to_discount.html:899
+#: templates/vn/new_index_to_discount.html:919
+msgid "The lessons are always updated"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:797
+#: templates/vn/new_index_to_discount.html:818
+#: templates/vn/new_index_to_discount.html:900
+#: templates/vn/new_index_to_discount.html:920
+#, fuzzy
+#| msgid "lessons covered"
+msgid "lessons covering 37 topics"
+msgstr "習得済みレッスン"
+
+#: templates/vn/new_index_to_discount.html:798
+#: templates/vn/new_index_to_discount.html:819
+#: templates/vn/new_index_to_discount.html:901
+#: templates/vn/new_index_to_discount.html:921
+msgid "Individual learning plan"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:812
+msgid "BUY ELSA PRO 1 YEAR"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:894
+msgid "BUY ELSA PRO 6 MONTHS"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:914
+msgid "BUY ELSA PRO 3 MONTHS"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:935
+msgid "FILL IN YOUR INFORMATION TO REGISTER"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:936
+#, fuzzy
+#| msgid "Your Full Name"
+msgid "name"
+msgstr "氏名"
+
+#: templates/vn/new_index_to_discount.html:937
+#, fuzzy
+#| msgid "Your Phone Number"
+msgid "Phone number"
+msgstr "電話番号"
+
+#: templates/vn/new_index_to_discount.html:971
+msgid "With ELSA Speak, anyone can speak English"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:1129
+msgid "day"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:1130
+msgid "hour"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:1131
+msgid "minute"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:1132
+msgid "second"
+msgstr ""
+
+#: templates/vn/sections/section5.html:11
+msgid "WHY IS ELSA THE BEST APP <br/> FOR YOU TO LEARN ENGLISH PRONUNCIATION?"
+msgstr ""
+
+#: templates/vn/sections/section5.html:12
+msgid "WHY IS ELSA THE BEST APP FOR YOU TO LEARN ENGLISH PRONUNCIATION?"
+msgstr ""
+
+#: templates/vn/sections/section5.html:23
+msgid "OUR ACHIEVEMENTS"
+msgstr ""
+
+#: templates/vn/sections/section5.html:25
+msgid "Winner of the SXSWedu® 2016 Launch Competition."
+msgstr ""
+
+#: templates/vn/sections/section5.html:26
+msgid "Invested by Gradient Ventures, Google's AI-dedicated venture fund."
+msgstr ""
+
+#: templates/vn/sections/section5.html:27
+msgid "Winner of “Best digital learning app” by Reimagine Education"
+msgstr ""
+
+#: templates/vn/sections/section5.html:28
+msgid "Top 4 AI companies that could change the world by Forbes."
+msgstr ""
+
+#: templates/vn/sections/section5.html:40
+#: templates/vn/sections/section5.html:118
+msgid ""
+"Have your curriculum tailored to your level of English proficiency, enabling "
+"you to improve faster with only 10 minutes of practice a day!"
+msgstr ""
+
+#: templates/vn/sections/section5.html:51
+#: templates/vn/sections/section5.html:129
+msgid ""
+"6,000+ engaging exercises to practise, ranging across 40+ popular topics. "
+"All lessons are gamified for a fun learning experience."
+msgstr ""
+
+#: templates/vn/sections/section5.html:62
+#: templates/vn/sections/section5.html:140
+msgid ""
+"Track your progress and come back to practice any words you’re still stuck "
+"on from your prior sessions."
+msgstr ""
+
+#: templates/vn/sections/section5.html:73
+#: templates/vn/sections/section5.html:151
+msgid "New lessons and content are updated on a regular basis for free."
+msgstr ""
+
+#: templates/vn/sections/section5.html:86
+#: templates/vn/sections/section5.html:164
+msgid ""
+"Significant improvement in pronunciation skills and confidence after 3-6 "
+"months:"
+msgstr ""
+
+#: templates/vn/sections/section5.html:93
+#: templates/vn/sections/section5.html:171
+msgid "Improve their pronunciation"
+msgstr ""
+
+#: templates/vn/sections/section5.html:98
+#: templates/vn/sections/section5.html:176
+#, fuzzy
+#| msgid "speak <br/> more easily"
+msgid "Speak more clearly"
+msgstr "以上が気軽<br/>に話せるように"
+
+#: templates/vn/sections/section5.html:103
+#: templates/vn/sections/section5.html:181
+#, fuzzy
+#| msgid "feel more <br/> confident"
+msgid "Feel more confidence"
+msgstr "自信<br/>がつく"
+
 #, fuzzy
 #~| msgid "ratings from 23k users"
 #~ msgid "ratings from"
@@ -1000,9 +1574,6 @@ msgstr ""
 
 #~ msgid "downloads app"
 #~ msgstr "アプリをダウンロード"
-
-#~ msgid "Over 3,656,000 users in<br/> 101 countries"
-#~ msgstr "101ヵ国、<br/>3,656,000人以上のユーザー"
 
 #, fuzzy
 #~| msgid "Neutral American English Pronunciation"
@@ -1019,18 +1590,3 @@ msgstr ""
 #~ msgstr ""
 #~ "ELSAは本当に最高のアプリです。ELSAのレッスンで英会話スキルが日々上達するの"
 #~ "が実感できます！"
-
-#, fuzzy
-#~| msgid "Company"
-#~ msgid "Companies can"
-#~ msgstr "企業情報"
-
-#, fuzzy
-#~| msgid "Your Full Name"
-#~ msgid "Full name"
-#~ msgstr "氏名"
-
-#, fuzzy
-#~| msgid "Your Phone Number"
-#~ msgid "Phone number"
-#~ msgstr "電話番号"
