@@ -299,6 +299,9 @@ CRM_LOGIN_PASSWORD = '1C6dS-@*262x-OR'
 TELESALE_LOGIN_EMAIL = 'telesale@elsanow.io'
 TELESALE_LOGIN_PASSWORD = 'K+A!k!~GuL7yGfAs'
 
+PAYPAL_URL = "https://www.paypal.com/cgi-bin/webscr"
+PAYPAL_IDENTITY_TOKEN = "nTrjlVA_ckSKqLWSpmbovM41zikLUhjzglf4m1naet9GAwauc8HNsTKCEeC"
+
 PAYOO_USERNAME = 'ELSA_VN'
 PAYOO_SHOP_ID = '3312'
 PAYOO_KEY = '0004a1c8eb4f54e498a5566a7b2c72c5'

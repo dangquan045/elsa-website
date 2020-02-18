@@ -15,10 +15,14 @@ def validate_percent(value):
 
 
 class DiscountCode(models.Model):
+    """
+    This model serving secondary discount code that can be used directly at payment step
+    """
     code = models.CharField(max_length=20, unique=True)
     # YOU CAN SET ALLOW CURRENCIES (USING SPACE FOR MULTIPLE VALUES), FOR ALL CURRENCY, LEAVE IT NULL
     currency = models.CharField(max_length=100, default=None, null=True, blank=True)
     # YOU CAN SET ALLOW PREFIX (USING SPACE FOR MULTIPLE VALUES), FOR ALL PREFIX, LEAVE IT NULL
+    # NOTE: PREFIX also be called as discount_code (the first discount_code that create base price on LP)
     prefix = models.CharField(max_length=200, default=None, null=True, blank=True)
 
     # YOU CAN SET ALLOW LEAD_SOURCE (USING SPACE FOR MULTIPLE VALUES), FOR ALL LEAD_SOURCE, LEAVE IT NULL
@@ -69,6 +73,11 @@ class DiscountCode(models.Model):
         return True
 
     def can_apply(self, method):
+        """
+
+        :param method: 'payoo', 'momo', 'paypal', 'cod', 'bank'
+        :return:
+        """
         if self.allow_methods is not None and method not in self.allow_methods:
             raise NotAllowMethod(f'The discount code {self.code} not work for the method {method}')
         if self.not_allow_methods is not None and method and method in self.not_allow_methods:

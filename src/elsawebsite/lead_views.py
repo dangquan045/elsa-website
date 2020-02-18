@@ -21,8 +21,9 @@ from django.utils import timezone
 from django.conf import settings
 from django.views.decorators.http import require_GET
 
+from elsawebsite.discount_plan import DiscountSecond, DiscountFirst
 from zohoelsa.models import Leads
-from discount.models import DiscountCode
+# from discount.models import DiscountCode
 from .baseviews import BaseLeadView, BaseView, BaseLead
 from .utils import zoho
 from helper import profile as pf
@@ -129,13 +130,13 @@ class NewPaymentCODBlackFriday(NewPayment):
 
 class DiscountAPI(BaseView):
 
-    def check_price(self, data):
-        order_description, amount_order = self.get_amount(data['membership'])
-        if not data['price']:
-            data['price'] = amount_order
-        if float(amount_order) > float(data['price']):
-            return False
-        return True
+    # def check_price(self, data):
+    #     order_description, amount_order = self.get_amount(data['membership'])
+    #     if not data['price']:
+    #         data['price'] = amount_order
+    #     if float(amount_order) > float(data['price']):
+    #         return False
+    #     return True
 
     @staticmethod
     def update_crm_deal(data):
@@ -153,24 +154,9 @@ class DiscountAPI(BaseView):
             logger.exception('update lead utm_source database fail')
         zoho.update_crm_field_lead(data['crm_id'], 'Discount Code', data['voucher'])
 
-    def post(self, request):
-
-        logger.info(f'Discount Post :: {dict(request.POST)}')
-        data = {
-            'voucher': request.POST.get('voucher'),
-            'discount_code': request.POST.get('discount_code'),
-            'lead_source': request.POST.get('lead_source'),
-            'membership': request.POST.get('membership'),
-            'price': request.POST.get('price'),
-            'name': request.POST.get('name'),
-            'email': request.POST.get('email'),
-            'phone': request.POST.get('phone'),
-            'currency': request.POST.get('currency'),
-            'crm_id': request.POST.get('crm_id'),
-            'type': request.POST.get('type', 'LEAD'),
-            'method': request.POST.get('method', ''),
-        }
-        if not self.check_price(data):
+    def handle(self, data):
+        discount_first = DiscountFirst(data['discount_code'], data['currency'])
+        if not discount_first.check_price(data['price'], data['membership']):
             logger.debug(f'Discount Post :: Bad price')
             return JsonResponse({
                 'status_code': 'OK',
@@ -178,8 +164,9 @@ class DiscountAPI(BaseView):
                 'message': 'Bad price'
             })
 
-        code = DiscountCode.get(code=data['voucher'])
-        if not code:
+        # code = DiscountCode.get(code=data['voucher'])
+        discount_second = DiscountSecond(data['voucher'])
+        if not discount_second.code:
             logger.debug(f'Discount Post :: Non-existed code')
             return JsonResponse({
                 'status_code': 'OK',
@@ -187,20 +174,23 @@ class DiscountAPI(BaseView):
                 'message': 'Non-existed code'
             })
         try:
-            can_apply = code.can_apply(data['method'])
-            is_valid = code.is_valid(data['discount_code'], data['currency'], data['lead_source'])
-            new_price = str(round(code.apply_discount(float(data['price']), data['membership'])[data['membership']]))
+            can_apply = discount_second.code.can_apply(data['method'])
+            is_valid = discount_second.code.is_valid(data['discount_code'], data['currency'], data['lead_source'])
+            # new_price = str(round(code.apply_discount(float(data['price']), data['membership'])[data['membership']]))
+            new_price = discount_second.price(data['discount_code'], data['currency'], data['membership'])
             if is_valid:
-                order_description, amount_order = self.get_amount(data['membership'])
+                order_description = discount_first.get(data['membership'])['order_description']
                 payoo_params = self.generate_payoo_params(new_price, order_description, data['membership'],
                                                           data['name'], data['phone'], data['email'], data['crm_id'],
                                                           data['discount_code'],
                                                           price_reducing_code=data['voucher'],
                                                           # domain='http://127.0.0.1:5000'
                                                           )
-                momo_url = {'momo_url': self.generate_momo_url(data['crm_id'], data['membership'], new_price, order_description,
-                                                  data['discount_code'], data['email'], data['phone'], data['name'],
-                                                  data['type'], price_reducing_code=data['voucher'])}
+                momo_url = {
+                    'momo_url': self.generate_momo_url(data['crm_id'], data['membership'], new_price, order_description,
+                                                       data['discount_code'], data['email'], data['phone'],
+                                                       data['name'],
+                                                       data['type'], price_reducing_code=data['voucher'])}
                 if data['type'] == 'LEAD':
                     self.update_crm_lead(data)
                 else:
@@ -222,6 +212,35 @@ class DiscountAPI(BaseView):
                 'status_code': 'OK',
                 'is_valid': False,
                 'message': str(e)
+            })
+
+    def post(self, request):
+        logger.info(f'Discount Post :: {dict(request.POST)}')
+        data = {
+            'voucher': request.POST.get('voucher'),
+            'discount_code': request.POST.get('discount_code'),
+            'lead_source': request.POST.get('lead_source'),
+            'membership': request.POST.get('membership'),
+            'price': request.POST.get('price'),
+            'name': request.POST.get('name'),
+            'email': request.POST.get('email'),
+            'phone': request.POST.get('phone'),
+            'currency': request.POST.get('currency', 'vnd').lower(),
+            'crm_id': request.POST.get('crm_id'),
+            'type': request.POST.get('type', 'LEAD'),
+            'method': request.POST.get('method', ''),
+        }
+        return self.handle(data)
+
+
+class DiscountAPIPaypal(DiscountAPI):
+    def handle(self, data):
+        return JsonResponse({
+                'status_code': 'OK',
+                'can_apply': can_apply,
+                'is_valid': is_valid,
+                'new_price': new_price,
+                **paypal_params
             })
 
 
@@ -587,6 +606,7 @@ class ValidatePayment(BaseView):
                 'validate_status': validate_info['status'],
                 'message': validate_info['message']
             })
+
 
 class QuantityPayment(BaseView):
     def get(self, request):

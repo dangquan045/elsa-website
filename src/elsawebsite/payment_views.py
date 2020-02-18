@@ -11,6 +11,7 @@ import xmltodict
 from django.conf import settings
 from django.shortcuts import render
 
+from elsawebsite.discount_plan import DiscountSecond, DiscountFirst, PACKAGES
 from .baseviews import BasePaymentView, BasePaymentViewVN
 from .utils import get_ip, get_device
 from .utils import fpt
@@ -33,8 +34,147 @@ log_api_method = pf.create_exception_log_decorator_for_class(logger=logger,
 															 )
 
 
+class NewPayPal(BasePaymentView):
+	def get_template(self, customer_country):
+		if customer_country == 'VN':
+			page_template = 'pages/payment/new-vn.html'
+		elif customer_country == 'JP':
+			page_template = 'pages/paypal-jp.html'
+		elif customer_country == 'TH':
+			page_template = 'pages/paypal-th.html'
+		else:
+			page_template = 'pages/payment/new-en.html'
+		return 	page_template
+
+	def get_paypal_data(self, tx):
+		url = settings.PAYPAL_URL
+		identity_token = settings.PAYPAL_IDENTITY_TOKEN
+
+		body = {"cmd": "_notify-synch", "tx": tx, "at": identity_token}
+		paypal_response = requests.post(url, body)
+
+		fields = paypal_response.text.split('\n')
+		transaction_status = fields[0]
+
+		if transaction_status == 'SUCCESS':
+			transaction_fields = dict()
+			for field in fields[1:(len(fields) - 1)]:
+				details = field.split('=')
+				logger.debug("details", details)
+				transaction_fields[details[0]] = details[1]
+			return transaction_fields
+		return {}
+
+	def is_match(self, paypal_data, amt, order_no, membership, currency, signature):
+		"""
+		Check if request come from a real payment
+		"""
+		if str(paypal_data.get('mc_gross')) != str(amt):
+			return False
+		if str(paypal_data.get('mc_currency').lower()) != str(currency):
+			return False
+		if str(paypal_data.get('item_name')) != str(membership):
+			return False
+		if str(paypal_data.get('item_number')) != str(order_no):
+			return False
+		check_signature = payment_portal.PayPalTweak.sign(f'{amt}_{order_no}_{membership}_{currency}')
+		if check_signature != signature:
+			return False
+		return True
+
+	def fail_case(self, request):
+		country = get_ip(request)
+		page_template = self.get_template(country)
+		return render(request, page_template, {"error_message": "Your payment did not go through. Please try again"})
+
+	def new_api(self, request):
+		# ?amt=0.09&cc=USD&cm=blab-labla&item_name=lifetime_membership&item_number=1234-56&st=Completed&tx=993778322N45
+		tx = request.GET.get('tx')
+		amt = request.GET.get('amt')
+		order_no = request.GET.get('item_number')
+		membership = request.GET.get('item_name')
+		status = request.GET.get('st')
+		currency = request.GET.get('cc').lower()
+		signature = request.GET.get('cm')
+		if status != 'Completed':
+			logger.warning(f'Paypal fail case uncompleted: {request.GET.dict()}')
+			return self.fail_case(request)
+		paypal_data = self.get_paypal_data(tx)
+		if not self.is_match(paypal_data, amt, order_no, membership, currency, signature):
+			logger.warning(f'Paypal fail case not matched: {request.GET.dict()}')
+			return self.fail_case(request)
+
+		crm_id, session = payment_portal.PayPalTweak.get_user_info(order_no)
+		membership, phone, _, discount_code, price_reducing_code, _type, _ = payment_portal.PayooTweak.break_info(
+			session)
+		# since amount is set via form, need to check it is correct.
+		# To avoid that use create order api method (amount is set via api)
+		if price_reducing_code:
+			discount_second = DiscountSecond(price_reducing_code)
+			if not discount_second.check_price(amt, discount_code, currency, membership):
+				logger.warning(f'Paypal fail case: {request.GET.dict()} discount: {discount_code} - {price_reducing_code}')
+				return self.fail_case(request)
+		return self.success_case(request, tx, paypal_data, discount_code, price_reducing_code, crm_id, _type, phone)
+
+	def success_case(self, request, tx, paypal_data, discount_code, price_reducing_code, crm_id, _type, phone):
+		device = get_device(request)
+		# user info
+		amt = float(paypal_data['mc_gross'])
+		membership, currency = paypal_data['item_name'], paypal_data['mc_currency'].lower()
+		logger.debug("membership: %s currency %s" % (membership, currency))
+
+		first_name = paypal_data['first_name']
+		last_name = paypal_data['last_name']
+		customer_email = paypal_data['payer_email'].replace('%40', '@')
+		customer_country = paypal_data['residence_country']
+		quantity = paypal_data['quantity']
+		try:
+			first_name = urllib.parse.unquote(first_name)
+			last_name = urllib.parse.unquote(last_name)
+		except Exception as e:
+			logger.debug("unquote names failed: ", e)
+
+		name = (first_name + ' ' + last_name).replace('+', ' ')
+		# send voucher
+		page_template = self.get_template(customer_country)
+		try:
+			voucher_created = self.check_voucher_created(tx)
+		except Exception as e:
+			voucher_created = False
+		usd_amount = self.convert_to_usd(amt, currency)
+		discount_percent = DiscountFirst(discount_code, currency).get(membership)['discount_percent']
+		# TODO: recalculate if using discount second
+		if not voucher_created:
+			voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, usd_amount)
+			for membership, voucher_list in voucher_dict.items():
+				formatted_date = datetime.datetime.now().strftime("%Y-%m-%d")
+				self.post_to_rev_tracking(tx, discount_percent, voucher_list, customer_email, discount_code,
+										  membership, amt, formatted_date=formatted_date, device=device)
+				self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, discount_code,
+									membership, amt, formatted_date=formatted_date, device=device)
+				self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, discount_code,
+									  membership)
+				if phone and customer_country == 'VN':
+					fpt.send_to_fpt(name, customer_email, voucher_list, phone, str(membership), 'PAYPAL')
+
+			self.send_email(name, customer_email, self.list_from_dict(voucher_dict), discount_code, customer_country)
+			# TODO: crm_id - send sms - close won
+			if _type == 'DEAL':
+				zoho.update_payment_deal_on_zoho(crm_id, self.list_from_dict(voucher_dict), 'PAYPAL')
+			else:
+				zoho.convert_lead_to_deal(tx, 'Paypal', amt, name, self.list_from_dict(voucher_dict))
+			return render(request, page_template,
+						  {"voucher_list": self.list_from_dict(voucher_dict),  # can add membership in language specified
+						   "customer_email": customer_email, 'name': name, 'discount_code': discount_code, 'method': 'paypal'})
+		else:
+			voucher_list = self.list_from_dict(self.get_voucher_dict(tx))
+			return render(request, page_template,
+						  {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
+						   'discount_code': discount_code, 'method': 'paypal'})
+
+
 @log_api_method
-class PayPal(BasePaymentView):
+class PayPal(NewPayPal):
 	_currencies_ = ['usd', 'thb']
 	_all_prefix_ = {
 		'usd': (),
@@ -162,8 +302,12 @@ class PayPal(BasePaymentView):
 		return None, currency
 
 	def get(self, request):
-		device = get_device(request)
+		if request.GET.get('cm') and request.GET.get('item_name') in PACKAGES:
+			# Paypal using new method
+			logger.info('user pay with new paypal method')
+			return self.new_api(request)
 
+		device = get_device(request)
 		country = get_ip(request)
 		if country == 'VN':
 			page_template = 'pages/paypal-vn.html'
@@ -174,15 +318,15 @@ class PayPal(BasePaymentView):
 		else:
 			page_template = 'pages/paypal.html'
 
-		url = "https://www.paypal.com/cgi-bin/webscr"
+		url = settings.PAYPAL_URL
+		identity_token = settings.PAYPAL_IDENTITY_TOKEN
 		# url = "https://www.sandbox.paypal.com/cgi-bin/webscr"
+		# identity_token = "4VqUtHzj2Y4EsXXnfy1y2QNfq0zmIjgEU8_kSzHAL24y94CJruPYKSiwJ8q" #sandbox
 
 		tx = request.GET.get('tx')
 		amt = request.GET.get('amt')
 		discount_code = request.GET.get('item_number')
 
-		identity_token = "nTrjlVA_ckSKqLWSpmbovM41zikLUhjzglf4m1naet9GAwauc8HNsTKCEeC"
-		# identity_token = "4VqUtHzj2Y4EsXXnfy1y2QNfq0zmIjgEU8_kSzHAL24y94CJruPYKSiwJ8q" #sandbox
 		cmd = "_notify-synch"
 		body = {"cmd": cmd, "tx": tx, "at": identity_token}
 		try:
