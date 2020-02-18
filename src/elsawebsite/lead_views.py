@@ -586,7 +586,7 @@ class ValidatePayment(BaseView):
 class QuantityPayment(BaseView):
     def get(self, request):
         lead_source = request.GET.get('lead_source', 'QUANTITY')
-        member_quantity = request.GET.get('member_quantity', 'lifetime_membership=1')
+        member_quantity = request.GET.get('member_quantity', '{"lifetime_membership":"1"}')
         member_quantity_json = json.loads(member_quantity)
         prefix = DEFAULT_PREFIX
         facebook_adset = request.GET.get('utm_medium', '')
