@@ -1,0 +1,124 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="description" content="ELSA is a mobile application that functions as a personal coach to help English learners around the world	speak English more correctly and confidently">
+    <meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile">
+    <meta name="author" content="ELSA Corporation">
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ELSA - Leads Fake</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Quicksand:400,700,300' rel='stylesheet' type='text/css">
+    <link rel="stylesheet" href="{% static 'assets/bootstrap/css/bootstrap.min.css' %}">
+            <!-- <link rel="stylesheet" href={% "static /css/form-elements.css"> -->
+    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <h2>Leads Fake</h2>
+                <p>The leads fake is the leads create zoho fail</p>    
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 col-md-offset-8" style="margin-bottom: 15px;">
+                <form method="POST" action="{% url 'list-lead-fake' %}">
+                    {% csrf_token %}
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Search phone or email..." name="query">
+                        <div class="input-group-btn">
+                          <button class="btn btn-default" type="submit">
+                            <i class="glyphicon glyphicon-search"></i>
+                          </button>
+                        </div>
+                      </div>
+                </form>
+            </div>
+            
+        </div>
+        <div class='row'>
+            <div class="col-md-12">
+                <table class="table table-striped table-bordered">
+                    <thead>
+                        <tr>
+                            <th>STT</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Lead Source</th>
+                            <th>Address</th>
+                            <th>CRMID Fake</th>
+                            <th>Extra CRMID</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for leads in leads_fake %}
+                        <tr>
+                            <td>{{forloop.counter }}</td>
+                            <td>{{leads.name}}</td>
+                            <td>{{leads.email}}</td>
+                            <td>{{leads.phone}}</td>
+                            <td>{{leads.lead_source}}</td>
+                            <td>{{leads.address}}</td>
+                            <td>{{leads.crmid_fake}}</td>
+                            <td>
+                                <span class="{%if leads.extra_crmid == 'NEW'%}badge badge-warning{%endif%}">{{leads.extra_crmid}}</span>
+                                
+                            </td>
+                            
+                        </tr>
+                        {%empty%}
+                        <tr>
+                            <td colspan="8" class="text-center">
+                                The Leads Fake is empty!
+                            </td>
+                        </tr>
+                        
+                        {% endfor%}
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="row">
+            {% if leads_fake.has_other_pages %}
+            <div class="col-sm-7 col-md-offset-5 text-right">
+                <div class="dataTables_paginate paging_simple_numbers" id="datatable_paginate">
+                    <ul class="pagination">
+                        {% if leads_fake.has_previous %}
+                            <li class="paginate_button previous"><a href="?page={{ lead.previous_page_number }}">Previous</a></li>
+                        {% else %}
+                            <li class="disabled paginate_button previous"><span>Previous</span></li>
+                        {% endif %}
+                        {% for i in leads_fake.paginator.page_range %}
+                            {% if leads_fake.number == i %}
+                                <li class="active paginate_button"><span>{{ i }} <span class="sr-only">(current)</span></span></li>
+                            {% else %}
+                                <li class="paginate_button"><a href="?page={{ i }}">{{ i }}</a></li>
+                            {% endif %}
+                        {% endfor %}
+                        {% if leads_fake.has_next %}
+                            <li class="paginate_button next"><a href="?page={{ lead.next_page_number }}">Next</a></li>
+                        {% else %}
+                            <li class="paginate_button next disabled"><span>Next</span></li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    <script src="{% static 'assets/js/jquery-1.11.1.min.js'%}"></script>
+    <script src="{% static 'assets/bootstrap/js/bootstrap.min.js'%}"></script>
+</body>
+
+</html>
