@@ -43,6 +43,7 @@
 
 </head>
 <body>
+	<img src="https://content-media.elsanow.co/_extras_/20200216_0641/banner-img@3x.png" alt="">
 	{% include "vn/ad_channel_tracking/google_tag_part_2.html" %}
 {#		 <div class="visible-xs visible-sm banner-tet">#}
 {#             <img alt src="{% static "assets/vn/images/banner_tet_mobile.jpg" %}" class="img-responsive">#}
@@ -910,7 +911,7 @@
 														{% trans "ELSA PRO: 3 months membership" %}
 													</p>
 													<strong style="font-size: 40px;">{% if LANGUAGE_CODE == 'vi' %} 289,000 Đ {% else %} $13.99 {% endif %}</strong><br />
-													<button type="button" onclick="selectMembership('three_months')" class="select-package" style="background: #126E29;">
+													<button type="button" onclick="newSelectMembership('three_months')" class="select-package" style="background: #126E29;">
 														{% trans "BUY ELSA PRO 3 MONTHS" %}
 													</button>
 													<section id="checklist" style="margin-left: -20px; margin-top: 20px; padding-bottom: 16px;">
@@ -928,9 +929,9 @@
 								</div>
 							</div>
 								<!-- NAME/NUMBER/EMAIL FORM -->
+							{% if LANGUAGE_CODE == 'vi' %}
 							<div class="row" id="register-form">
-								<div class="col-md-12 col-xs-12">
-
+								<div class="col-md-12 col-xs-12">		
 									<div id="info-form">
 										<p style="margin-bottom: 30px;"><strong>{% trans "FILL IN YOUR INFORMATION TO REGISTER" %}</strong></p>
 										<input type="text" placeholder="{% trans 'name' %} *" class="form-control" id="name" name="name" required><br />
@@ -944,7 +945,7 @@
                             <div class="row" >
 								<div id="msg-err" class="col-md-12 "></div>
 							</div>
-
+							
                 				<input type="hidden" name="membership" value="lifetime_membership" id="membership">
 								<input type="hidden" name="facebook_adset" value="{{facebook_adset}}">
 								<input type="hidden" name="source" value="{{source}}">
@@ -971,9 +972,13 @@
 								{% trans "With ELSA Speak, anyone can speak English" %}
 							</p>
 						</div>
+						{% endif %}
 					</form>
+	
+					<!-- $("#elsa-paypal").on("click",function(){$("#paypal-form").submit()}) -->
 				</div>
 			</div>
+			
 			<div class="row">
 				<div class="col-md-3 col-xs-12 desktop" style="margin-top: 40px;">
 					<center>
@@ -1113,6 +1118,75 @@
 			</div>
 		</div>
 	</footer>
+	<!-- Modal -->
+	<style>
+		
+	</style>
+	<div class="modal fade" id="js-elsa-upgrade" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered" role="document">
+			<div class="modal-content">
+				<div class="modal-body">
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<i class="icon-close"></i>
+					</button>
+					<div class="elsa-upgrade-container">
+						<h3 class="title font-weight-semibold">Payment Information</h3>
+						<div class="row">
+							<div class="col-xs-8">
+								<p  id="name_membership">Lifetime Membership</p>
+							</div>
+							<div class="col-xs-4">
+								<p id="price">98.99$</p>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-xs-8">
+								<input id="discount-input" class="form-control" type="text" placeholder="Input your discount code">
+							</div>
+							<div class="col-xs-4">
+								<button id="discount-button" class="btn btn-info">Apply</button>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-xs-12">
+								<p id="apply-discount-message" style="display: none;color: red;"></p>
+							</div>
+						</div>
+						<div class="row" style="border-top: 1px solid #EEE; padding-top: 20px;margin-top: 10px;">
+							<div class="col-xs-8">
+								<p style="font-size: 15px;">
+									Total
+								</p>
+							</div>
+							<div class="col-xs-4">
+								<p style="color: #D40C17; font-size: 15px;" id="total_pay">98.99$</p>
+							</div>
+						</div>
+						<form id="paypal-form" action="https://www.sandbox.paypal.com/cgi-bin/webscr" method="post" target="_top">
+							<input type="hidden" name="cmd" value="_xclick">
+							<input type="hidden" name="business" value="C7ES26HTEK8L2">
+							<input type="hidden" name="amount" value="0.09">
+							<input type="hidden" name="lc" value="US">
+							<input type="hidden" name="item_name" value="lifetime_membership">
+							<input type="hidden" name="item_number" value="{{crm_id|default:'123456'}}">
+							<input type="hidden" name="button_subtype" value="services">
+							<input type="hidden" name="no_note" value="0">
+							<input type="hidden" name="cn" value="Add special instructions to the seller:">
+							<input type="hidden" name="no_shipping" value="1">
+							<input type="hidden" name="rm" value="1">
+							<input type="hidden" name="return" value="http://127.0.0.1:5000/success">
+							<input type="hidden" name="currency_code" value="USD">
+							<input type="hidden" name="bn" value="PP-BuyNowBF:btn_buynowCC_LG.gif:NonHosted">
+							<!-- <input type="hidden" name="notify_url" value=""> -->
+							<input name="custom" value="{{session|default:'unset_session'}}" type="hidden">
+							<input type="image" src="https://www.sandbox.paypal.com/en_US/i/btn/btn_buynowCC_LG.gif" border="0" name="submit" alt="PayPal - The safer, easier way to pay online!">
+							<img alt="" border="0" src="https://www.sandbox.paypal.com/en_US/i/scr/pixel.gif" width="1" height="1">
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
 	<script src="{% static "assets/vn/js/jquery.min.js" %}" ></script>
 	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
 	<script src="{% static "assets/vn/js/owl.carousel.min.js" %}"></script>
@@ -1120,8 +1194,33 @@
 	<script src="{% static "assets/vn/js/jquery.countdown.min.js" %}"></script>
     <script src="{% static "assets/vn/js/myscript.js" %}?v=0.0.5" async></script>
     <script src="{% static "assets/vn/js/logs.js" %}"></script>
-
-		<script type="text/javascript">
+	<script>
+		var LANGUAGE_CODE = "{{LANGUAGE_CODE|default:'vi'}}";
+		function newSelectMembership(package) {
+			if(LANGUAGE_CODE == 'vi') {
+				return selectMembership(package);
+			} else {
+				paypal(package);
+			}
+			
+		}
+		function paypal(package) {
+			var membership = 'lifetime_membership';
+			if(package === 'one_year'){
+				membership = 'one_year_credit';
+			} else if(package === 'six_months'){
+				membership = 'six_months_credit';
+			} else if(package === 'three_months'){
+				membership = 'three_months_credit';
+			} else if(package === 'one_month'){
+				membership = 'one_month_credit';
+			}
+			var e=$(this).data("type");
+			$('#paypal-form input[name="item_name"]').val(membership)
+			$("#js-elsa-upgrade").modal("show")
+		}
+	</script>
+	<script type="text/javascript">
 		 logs.send('Sync PageViews to facebook pixel');
 		 var today = moment();
 		 var tomorrow = moment(today).add(1, 'days').format("YYYY/MM/DD");
