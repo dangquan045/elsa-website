@@ -137,6 +137,7 @@ def get_voucher(session_token, voucher_json):
 
 
 def get_voucher_new(membership, quantity, discount_percent, discount_code, amt):
+    return  get_voucher(get_session_token(), get_voucher_json(membership, quantity, discount_percent, discount_code, amt))
     payload = {
         "name": "automated_voucher",
         "type": "subscription",
@@ -150,6 +151,7 @@ def get_voucher_new(membership, quantity, discount_percent, discount_code, amt):
         "prefix": str(discount_code).replace(" ", "_"),
         "price": float(amt)
     }
+    
     signature = hmac.new(settings.VOUCHER_SECRET_KEY.encode(),
                          json.dumps(payload).encode(), hashlib.sha256).hexdigest()
     url = settings.NEW_VOUCHER_CREATION_URL
