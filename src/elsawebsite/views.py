@@ -174,14 +174,14 @@ class Dashboard(View):
 
 class LoginView(View):
 
-    @ratelimit(key='ip', method='GET', rate='5/s', block=True)
+    @ratelimit(key='ip', method='GET', rate=settings.DEFAULT_LIMIT_RATE, block=True)
     def get(self, request):
         country = get_ip(request)
         print('-=--get_ip', country)
         template_login = 'pages/login_vn.html' if country == 'VN' else 'pages/login.html'
         return render(request, template_login, {'GOOGLE_RECAPTCHA_SITE_KEY': settings.GOOGLE_RECAPTCHA_SITE_KEY})
 
-    @ratelimit(key='ip', method='POST', rate='5/s', block=True)
+    @ratelimit(key='ip', method='POST', rate=settings.DEFAULT_LIMIT_RATE, block=True)
     def post(self, request):
         # Form Params
         email = request.POST.get('email')
@@ -294,14 +294,14 @@ class LoginView(View):
 
 class RedeemVoucherView(View):
 
-    @ratelimit(key='ip', method='GET', rate='5/s', block=True)
+    @ratelimit(key='ip', method='GET', rate=settings.DEFAULT_LIMIT_RATE, block=True)
     def get(self, request):
         country = get_ip(request)
         if country == 'VN':
             return render(request, 'pages/login_vn.html')
         return render(request, 'pages/login.html')
 
-    @ratelimit(key='ip', method='POST', rate='5/s', block=True)
+    @ratelimit(key='ip', method='POST', rate=settings.DEFAULT_LIMIT_RATE, block=True)
     def post(self, request):
 
         logger.debug("Form params: %s", request.body)
