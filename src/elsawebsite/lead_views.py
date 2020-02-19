@@ -507,6 +507,11 @@ class AjaxPayment(BaseLead):
         utm_campaign = request.POST.get('campaign', '')
         utm_content = request.POST.get('content', '')
         utm_term = request.POST.get('term', '')
+        new_param = {
+            'campaign_id': request.POST.get('campaign_id'),
+            'adset_id': request.POST.get('adset_id'),
+            'ads_id': request.POST.get('ad_id'),
+        }
         email = settings.DEFAULT_USER_EMAIL if not re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)", email) else email
         validate_info = self.validate_form(phone, name)
         if not validate_info['status']:
@@ -524,10 +529,10 @@ class AjaxPayment(BaseLead):
             # save lead to database
         lead = self.create_lead_database(name, phone, email, lead_source, membership,
                                          facebook_adset, utm_source, utm_campaign, utm_content, utm_term,
-                                         gclid_field)
+                                         gclid_field, **new_param)
         try:
             crm_id = self.create_lead_crm(name, phone, email, lead_source, membership,
-                                          facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field)
+                                          facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field, **new_param)
             lead.CRMID = crm_id
             try:
                 lead.save()
