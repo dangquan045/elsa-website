@@ -161,6 +161,7 @@ def get_voucher_new(membership, quantity, discount_percent, discount_code, amt):
     }
     try:
         response = requests.request("POST", url, headers=headers, json=payload)
+        logger.info(f'get_voucher_new --url {url} --header {headers} --payload {payload} --response {response.text}')
         return response.json()["vouchers"]
     except:
         logger.exception(f'get_voucher_new {url} {headers} {payload}')
