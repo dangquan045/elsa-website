@@ -109,21 +109,22 @@ class FPTGetCode(BasePaymentViewVN):
         discount_percent = discount[membership_param]
         discount_code = prefix
         amt = prices[membership_param]
-        voucher = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, amt)
+        vouchers = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, amt)
         contact_id = zoho.get_contact_id_from_deal_zoho(deal_id)
-        if contact_id:
-            customer_info = zoho.get_info_from_contact_zoho(contact_id)
-            if customer_info['Email']:
-                self.send_email(
-                    customer_info['Email'],
-                    customer_info['Email'],
-                    voucher,
-                    'TELVI',
-                    'VN')
-
-        zoho.update_deal_on_zoho(deal_id, voucher)
-        return HttpResponse(json.dumps(
-            {'voucher': voucher[0]}), content_type='application/json', status=200)
+        for membership, voucher in vouchers.items(): 
+            if contact_id:
+                customer_info = zoho.get_info_from_contact_zoho(contact_id)
+                if customer_info['Email']:
+                    self.send_email(
+                        customer_info['Email'],
+                        customer_info['Email'],
+                        voucher,
+                        'TELVI',
+                        'VN')
+    
+            zoho.update_deal_on_zoho(deal_id, voucher)
+            return HttpResponse(json.dumps(
+                {'voucher': voucher[0]}), content_type='application/json', status=200)
 
 
 class WebhookZoho(View):
