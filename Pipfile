@@ -22,6 +22,9 @@ Pipfile = "*"
 logdna = "*"
 psycopg2-binary="*"
 django-cors-headers="*"
+django-ratelimit = "*"
+django-ipware = "*"
+
 [dev-packages]
 
 [requires]

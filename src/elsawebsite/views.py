@@ -12,6 +12,8 @@ from django.shortcuts import (redirect, render)
 from django.views.generic import TemplateView
 from django.views import View
 from django.http import (HttpResponse, HttpResponseRedirect, HttpResponseNotFound)
+from ratelimit.decorators import ratelimit
+
 from .utils import *
 from .landing_views import BaseLandingView
 reader = GeoIP2(settings.GEOIP_PATH)
@@ -172,12 +174,14 @@ class Dashboard(View):
 
 class LoginView(View):
 
+    @ratelimit(key='ip', method='GET', rate='5/s', block=True)
     def get(self, request):
         country = get_ip(request)
         print('-=--get_ip', country)
         template_login = 'pages/login_vn.html' if country == 'VN' else 'pages/login.html'
         return render(request, template_login, {'GOOGLE_RECAPTCHA_SITE_KEY': settings.GOOGLE_RECAPTCHA_SITE_KEY})
 
+    @ratelimit(key='ip', method='POST', rate='5/s', block=True)
     def post(self, request):
         # Form Params
         email = request.POST.get('email')
@@ -290,12 +294,14 @@ class LoginView(View):
 
 class RedeemVoucherView(View):
 
+    @ratelimit(key='ip', method='GET', rate='5/s', block=True)
     def get(self, request):
         country = get_ip(request)
         if country == 'VN':
             return render(request, 'pages/login_vn.html')
         return render(request, 'pages/login.html')
 
+    @ratelimit(key='ip', method='POST', rate='5/s', block=True)
     def post(self, request):
 
         logger.debug("Form params: %s", request.body)
