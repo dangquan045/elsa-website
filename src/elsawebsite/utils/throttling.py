@@ -5,7 +5,7 @@ from django.utils.deprecation import MiddlewareMixin
 
 # The default meta precedence order
 IPWARE_META_PRECEDENCE_ORDER = (
- 'HTTP_X_FORWARDED_FOR', 'X_FORWARDED_FOR',  # <client>, <proxy1>, <proxy2>
+ 'HTTP_X_FORWARDED_FOR',  # <client>, <proxy1>, <proxy2>
  'REMOTE_ADDR',
 )
 
@@ -26,4 +26,3 @@ def real_ip(request):
 class ReverseProxy(MiddlewareMixin):
     def process_request(self, request):
         request.META['REMOTE_ADDR'] = real_ip(request)
-        
