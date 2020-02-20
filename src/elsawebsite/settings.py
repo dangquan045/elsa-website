@@ -320,6 +320,6 @@ DEFAULT_USER_EMAIL = "noinfo@elsannow.io"
 
 # rate limit settings
 DEFAULT_LIMIT_RATE = '10/m'
-PROXY_TRUSTED_IPS  = ['172.31.13.26']
-PROXY_COUNT        = 0
+PROXY_TRUSTED_IPS  = ['HTTP_X_REAL_IP']
+PROXY_COUNT        = 1
 RATELIMIT_ENABLE   = True
