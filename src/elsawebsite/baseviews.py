@@ -416,7 +416,9 @@ class BasePaymentViewVN(MultiMembership, BasePaymentView):
         memberships = self.break_memberships(membership)
         for name in memberships:
             order_description, vn_amount_order = self.get_base_amount(name)
-            usd_amount_order = self.convert_vnd_to_usd(vn_amount_order)
+            # usd_amount_order = self.convert_vnd_to_usd(vn_amount_order)
+            # TODO: detect real amount for combo
+            usd_amount_order = self.convert_vnd_to_usd(amt)
             voucher_list.update(voucher_util.gen_voucher_list(name, memberships[name],
                                                               discount_percent, discount_code, usd_amount_order))
         return voucher_list
