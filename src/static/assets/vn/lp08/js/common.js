@@ -82,7 +82,8 @@ let spr = {
 	            },
 	            rules: {
 	                "name": {
-	                    required: true
+						required: true,
+						maxlength: 80
 	                },
 	                "phone": {
 	                    required: true,
@@ -98,15 +99,31 @@ let spr = {
 	            },
 	            submitHandler: function(form){
 	            	$form.find("#btn-submit").prop("disabled",true);
-	            	var phone = $('#mobile').val();
+					var phone = $('#mobile').val();
+					var name = $('#name').val();
+					let err_html_messages = {
+						'empty_name': '<p>- Vui lòng nhập tên</p>',
+						'max_name': '<p>- Vui lòng nhập tên ngắn hơn 80 kí tự</p>',
+						"wrong_phone_format": '<p>- Vui lòng nhập đúng định dạng số điện thoại</p>',
+						'wrong_email_format': '<p>- Vui lòng nhập đúng định dạng email</p>'
+					};
+					let msg_error = ""
 					$.ajax({
 						type: "GET",
 						url: '/check-payment',
-						data: {phone: phone},
+						data: {phone: phone, name: name},
 						dataType: 'json',
 						success: function (results) {
 							if (results.can_payment) {
-							   $(form)[0].submit();
+								if(results.validate_status) {
+									$(form)[0].submit();
+								} else {
+									for (let key in results.message) {
+										msg_error += err_html_messages[results.message[key]];
+									}
+									var html_error = '<div class="alert alert-danger">' + msg_error + '</div>';
+									$('#msg-err').html(html_error);
+								}
 							} else {
 								var html_error = '<div class="error">' +
 									'Đăng ký thành công!' +
