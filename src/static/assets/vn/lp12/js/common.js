@@ -138,16 +138,11 @@ let spr = {
 		                }
 					},
 		            submitHandler: function(form){
-						// $form.find(".btn-submit").prop("disabled",true);
-						// console.log('log');
-						// $(form)[0].submit();
-						console.log($(form))
 						$(form).find('p.submit-message').hide();
-						
 						let phone = $(form).find('input[name=phone].input-text')[0].value;
-						console.log(phone);
+						let name = $(form).find('input[name=name].input-text')[0].value;
 						check_payment(
-							phone,
+							phone, name,
 							() => {
 								$form.find(".btn-submit").prop("disabled",true);
 								// $(form).ajaxSubmit();
