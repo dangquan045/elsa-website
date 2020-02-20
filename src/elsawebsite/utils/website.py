@@ -57,6 +57,8 @@ def get_device(request):
 def get_ip(request):
     try:
         x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
+        logger.info(f'HTTP_X_FORWARDED_FOR {x_forwarded_for}')
+        logger.info(f'META {request.META}')
         if x_forwarded_for:
             ip = x_forwarded_for.split(',')[0]
         else:

@@ -12,6 +12,8 @@ from django.shortcuts import (redirect, render)
 from django.views.generic import TemplateView
 from django.views import View
 from django.http import (HttpResponse, HttpResponseRedirect, HttpResponseNotFound)
+from ratelimit.decorators import ratelimit
+
 from .utils import *
 from .landing_views import BaseLandingView
 reader = GeoIP2(settings.GEOIP_PATH)
@@ -172,12 +174,14 @@ class Dashboard(View):
 
 class LoginView(View):
 
+    @ratelimit(key='ip', method='GET', rate=settings.DEFAULT_LIMIT_RATE, block=True)
     def get(self, request):
         country = get_ip(request)
         print('-=--get_ip', country)
         template_login = 'pages/login_vn.html' if country == 'VN' else 'pages/login.html'
         return render(request, template_login, {'GOOGLE_RECAPTCHA_SITE_KEY': settings.GOOGLE_RECAPTCHA_SITE_KEY})
 
+    @ratelimit(key='ip', method='POST', rate=settings.DEFAULT_LIMIT_RATE, block=True)
     def post(self, request):
         # Form Params
         email = request.POST.get('email')
@@ -201,7 +205,15 @@ class LoginView(View):
             # logger.debug("ip: ", user_ip)
         except Exception as e:
             logger.debug("get forwarded ip failed: ", e)
-
+        # get google captcha
+        CAPTCHA_URL = settings.CAPTCHA_URL
+        values = {
+            'secret': settings.GOOGLE_RECAPTCHA_SECRET_KEY,
+            'response': request.POST.get(u'g-recaptcha-response', None),
+            'remoteip': request.META.get("REMOTE_ADDR", None),
+        }
+        captcha_response = requests.post(CAPTCHA_URL, params=values)
+        result = json.loads(captcha_response.text)['success']
         # change urls and tokens there's a server params in url
         if server == 'staging':
             LOGIN_URL = settings.STAGING_LOGIN_URL
@@ -258,6 +270,8 @@ class LoginView(View):
                 return render(request, template_login, {'error': _msg})
             # Make call to user server
             if response.status_code == 200:
+                if not result:
+                    return render(request, template_login, {"error": "Only humans allowed!", "server": server})
                 session_token = json.loads(response.text)['session']
                 logger.debug("session_token: ", session_token)
                 # check if voucher exists in hidden field
@@ -290,12 +304,14 @@ class LoginView(View):
 
 class RedeemVoucherView(View):
 
+    @ratelimit(key='ip', method='GET', rate=settings.DEFAULT_LIMIT_RATE, block=True)
     def get(self, request):
         country = get_ip(request)
         if country == 'VN':
             return render(request, 'pages/login_vn.html')
         return render(request, 'pages/login.html')
 
+    @ratelimit(key='ip', method='POST', rate=settings.DEFAULT_LIMIT_RATE, block=True)
     def post(self, request):
 
         logger.debug("Form params: %s", request.body)
