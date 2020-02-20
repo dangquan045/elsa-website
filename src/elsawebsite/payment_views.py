@@ -430,7 +430,7 @@ class PayooNotify(BasePaymentViewVN):
 
 				if not voucher_created:
 					self.code_applied(price_reducing_code)
-					voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, total_amount)
+					voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, total_amount, price_reducing_code=price_reducing_code)
 					now = datetime.datetime.now()
 					formatted_date = now.strftime("%Y-%m-%d")
 					month = now.strftime("%m")

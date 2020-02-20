@@ -411,11 +411,16 @@ class BasePaymentViewVN(MultiMembership, BasePaymentView):
     #         voucher_list[name] = self.get_voucher(session_token, voucher_json)
     #     return voucher_list
 
-    def gen_voucher_list(self, membership, quantity, discount_percent, discount_code, amt):
+    def gen_voucher_list(self, membership, quantity, discount_percent, discount_code, amt, price_reducing_code = ''):
         voucher_list = {}
+        code = None
+        if price_reducing_code:
+            code = DiscountCode.get(code=price_reducing_code)
         memberships = self.break_memberships(membership)
         for name in memberships:
             order_description, vn_amount_order = self.get_base_amount(name)
+            if code != None:
+                vn_amount_order = str(round(code.apply_discount(float(vn_amount_order), name)[name]))
             usd_amount_order = self.convert_vnd_to_usd(vn_amount_order)
             voucher_list.update(voucher_util.gen_voucher_list(name, memberships[name],
                                                               discount_percent, discount_code, usd_amount_order))
