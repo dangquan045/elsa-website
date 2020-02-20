@@ -10,7 +10,6 @@ let initSelectric = function(){
 
 //Collapse content tab
 let changeTabSection = function(){
-	console.log('xxxxx')
 	let registerSection = $('.section-1'),
 		paymentSection = $('.section-2'),
 		tabBarSection1 = $('.tab-bar li[data-section="1"]'),

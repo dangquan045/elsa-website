@@ -542,7 +542,7 @@ class BaseLead(BaseView):
             'ads_id': request.POST.get('ad_id'),
         }
         email = settings.DEFAULT_USER_EMAIL if not re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)", email) else email
-        if self.check_phone_submit(phone, lead_source):
+        if self.check_phone_submit(phone, lead_source) or (not self.validate_form(phone, name)['status']):
             return HttpResponseRedirect('/')
 
         # save lead to database

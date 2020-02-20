@@ -79,7 +79,8 @@ let spr = {
 	            },
 	            rules: {
 	                "name": {
-	                    required: true
+						required: true,
+						maxlength: 80
 	                },
 	                "phone": {
 	                    required: true,

@@ -25,6 +25,10 @@ family.submit = function () {
         family.errors += '<li>Vui lòng điền tên đăng nhập</li>';
     }
 
+    if($('#name').val().length > 80){
+        family.errors += '<li>Vui lòng điền tên ít hơn 80 kí tự</li>';
+    }
+
     if(!family.isPhoneValid($('#phone').val())){
         family.errors += '<li>Vui lòng điền đúng định dạng số điện thoại</li>';
     }
