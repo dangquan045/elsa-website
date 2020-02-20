@@ -1,4 +1,3 @@
-from ipware import get_client_ip
 from django.conf import settings
 from django.utils.deprecation import MiddlewareMixin
 
@@ -11,16 +10,12 @@ IPWARE_META_PRECEDENCE_ORDER = (
 
 
 def real_ip(request):
-    extra_info = {}
-    if IPWARE_META_PRECEDENCE_ORDER:
-        extra_info['request_header_order'] = IPWARE_META_PRECEDENCE_ORDER
-    if settings.PROXY_TRUSTED_IPS:
-        extra_info['proxy_trusted_ips'] = settings.PROXY_TRUSTED_IPS
-    if settings.PROXY_COUNT:
-        extra_info['proxy_count'] = settings.PROXY_COUNT
-
-    client_ip, _ = get_client_ip(request, **extra_info)
-    return client_ip
+    x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
+    if x_forwarded_for:
+        ip = x_forwarded_for.split(',')[0]
+    else:
+        ip = request.META.get('REMOTE_ADDR')
+    return ip
 
 
 class ReverseProxy(MiddlewareMixin):
