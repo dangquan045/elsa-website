@@ -43,7 +43,6 @@
 
 </head>
 <body>
-	<img src="https://content-media.elsanow.co/_extras_/20200216_0641/banner-img@3x.png" alt="">
 	{% include "vn/ad_channel_tracking/google_tag_part_2.html" %}
 {#		 <div class="visible-xs visible-sm banner-tet">#}
 {#             <img alt src="{% static "assets/vn/images/banner_tet_mobile.jpg" %}" class="img-responsive">#}
@@ -696,7 +695,7 @@
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3" style="height:100%;" >
-											<button onclick="selectMembership('life_time')" type="button" class="mobile-button red" style="font-size: 20px;">
+											<button onclick="newSelectMembership('life_time')" type="button" class="mobile-button red" style="font-size: 20px;">
 											{% trans "BUY" %}
 											</button>
 										</div>
@@ -720,7 +719,7 @@
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3">
-											<button onclick="selectMembership('one_year')" type="button" class="mobile-button green" style="font-size: 20px;">
+											<button onclick="newSelectMembership('one_year')" type="button" class="mobile-button green" style="font-size: 20px;">
 											{% trans "BUY" %}
 											</button>
 										</div>
@@ -736,7 +735,7 @@
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3">
-											<button onclick="selectMembership('six_months')" type="button" class="mobile-button green" style="font-size: 20px;">
+											<button onclick="newSelectMembership('six_months')" type="button" class="mobile-button green" style="font-size: 20px;">
 											{% trans "BUY" %}
 											</button>
 										</div>
@@ -752,7 +751,7 @@
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3">
-											<button onclick="selectMembership('three_months')" type="button" class="mobile-button green" style="font-size: 20px;">
+											<button onclick="newSelectMembership('three_months')" type="button" class="mobile-button green" style="font-size: 20px;">
 											{% trans "BUY" %}
 											</button>
 										</div>
@@ -788,7 +787,7 @@
 													</p>
 													<strong style="font-size: 40px;">{% if LANGUAGE_CODE == 'vi' %} 1,995,000 Đ {% else %} $98.99 {% endif %}</strong><br />
 													<del>{% if LANGUAGE_CODE == 'vi' %} 9,125,000 {% else %} 494.99 {% endif %}</del> <br />
-													<button onclick="selectMembership('life_time')" type="button" class="select-package">
+													<button onclick="newSelectMembership('life_time')" type="button" class="select-package">
 													{% trans "BUY ELSA PRO LIFETIME" %}
 													</button>
 													<section id="checklist" style="margin-left: -20px; margin-top: 20px; padding-bottom: 17px;">
@@ -809,7 +808,7 @@
 													</p>
 													<strong style="font-size: 40px;">{% if LANGUAGE_CODE == 'vi' %} 895,000 Đ {% else %} $44.99 {% endif %}</strong><br />
 													<del>{% if LANGUAGE_CODE == 'vi' %} 989,000 {% else %}  {% endif %}</del><br />
-													<button type="button" onclick="selectMembership('one_year')" class="select-package" style="background: #126E29;">
+													<button type="button" onclick="newSelectMembership('one_year')" class="select-package" style="background: #126E29;">
 													{% trans "BUY ELSA PRO 1 YEAR" %}
 													</button>
 													<section id="checklist" style="margin-left: -20px; margin-top: 20px; padding-bottom: 16px;">
@@ -891,7 +890,7 @@
 														{% trans "ELSA PRO: 6 months membership" %}
 													</p>
 													<strong style="font-size: 40px;">{% if LANGUAGE_CODE == 'vi' %} 489,000 Đ {% else %} $33.99 {% endif %}</strong><br />
-													<button type="button" onclick="selectMembership('six_months')" class="select-package" style="background: #126E29;">
+													<button type="button" onclick="newSelectMembership('six_months')" class="select-package" style="background: #126E29;">
 														{% trans "BUY ELSA PRO 6 MONTHS" %}
 													</button>
 													<section id="checklist" style="margin-left: -20px; margin-top: 20px; padding-bottom: 16px;">
@@ -1178,7 +1177,7 @@
 							<input type="hidden" name="currency_code" value="USD">
 							<input type="hidden" name="bn" value="PP-BuyNowBF:btn_buynowCC_LG.gif:NonHosted">
 							<!-- <input type="hidden" name="notify_url" value=""> -->
-							<input name="custom" value="{{session|default:'unset_session'}}" type="hidden">
+							<input name="custom" value="{{session|default:'no_discount'}}" type="hidden">
 							<input type="image" src="https://www.sandbox.paypal.com/en_US/i/btn/btn_buynowCC_LG.gif" border="0" name="submit" alt="PayPal - The safer, easier way to pay online!">
 							<img alt="" border="0" src="https://www.sandbox.paypal.com/en_US/i/scr/pixel.gif" width="1" height="1">
 						</form>
@@ -1195,11 +1194,19 @@
     <script src="{% static "assets/vn/js/myscript.js" %}?v=0.0.5" async></script>
     <script src="{% static "assets/vn/js/logs.js" %}"></script>
 	<script>
-		var LANGUAGE_CODE = "{{LANGUAGE_CODE|default:'vi'}}";
+		{% autoescape off %}
+		const prices = {{prices}}
+    	{% endautoescape %}
+		
+		const LANGUAGE_CODE = "{{LANGUAGE_CODE|default:'vi'}}";
+		const xxx = '1111';
 		function newSelectMembership(package) {
+			console.log(xxx);
 			if(LANGUAGE_CODE == 'vi') {
+				console.log('111111');
 				return selectMembership(package);
 			} else {
+				console.log('22222');
 				paypal(package);
 			}
 			
@@ -1216,7 +1223,9 @@
 				membership = 'one_month_credit';
 			}
 			var e=$(this).data("type");
-			$('#paypal-form input[name="item_name"]').val(membership)
+			$('#paypal-form input[name="item_name"]').val(membership);
+			$('#paypal-form input[name="amount"]').val(prices.discount_prices[membership])
+			$('#paypal-form input[name="currency_code"]').val(prices.currency.toUpperCase())
 			$("#js-elsa-upgrade").modal("show")
 		}
 	</script>

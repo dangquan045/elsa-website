@@ -148,14 +148,21 @@ ALL_DISCOUNT_PLAN = {
 }
 
 
-def register_new_plan(code, parent_plan, discount_prices, discount_percent):
+def register_new_plan(code, parent_plan, discount_prices=None, discount_percent=None):
     global ALL_DISCOUNT_PLAN
     ALL_DISCOUNT_PLAN[code] = copy.deepcopy(ALL_DISCOUNT_PLAN[parent_plan])
-    ALL_DISCOUNT_PLAN[code].update({
-        'discount_prices': discount_prices,
-        'discount_percent': discount_percent,
-    })
+    if discount_prices:
+        ALL_DISCOUNT_PLAN[code].update({
+            'discount_prices': discount_prices,
+        })
+    if discount_percent:
+        ALL_DISCOUNT_PLAN[code].update({
+            'discount_percent': discount_percent,
+        })
     return ALL_DISCOUNT_PLAN
+
+
+register_new_plan('INFVN', 'TELVI')
 
 
 class DiscountFirst:

@@ -18,6 +18,7 @@ class BaseLandingView(View):
     lead_source = ''
     payment_url = DEFAULT_PAYMENT
     prefix = DEFAULT_PREFIX
+    currency = 'vnd'
     currencies = {
         'vi': 'vnd',
         'en': 'usd',
@@ -30,7 +31,7 @@ class BaseLandingView(View):
         return self.prefixes.get(request.LANGUAGE_CODE, self.prefix)
 
     def get_prices(self, request):
-        currency = self.currencies.get(request.LANGUAGE_CODE, 'usd')
+        currency = self.currencies.get(request.LANGUAGE_CODE, self.currency)
         discount_code = self.get_discount_code(request)
         discoun_first = DiscountFirst(discount_code, currency)
         return discoun_first.plan
