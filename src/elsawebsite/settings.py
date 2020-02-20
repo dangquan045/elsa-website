@@ -112,12 +112,13 @@ INSTALLED_APPS = [
 	# "django.middleware.clickjacking.XFrameOptionsMiddleware",
 # ]
 MIDDLEWARE = [
-   'django.contrib.sessions.middleware.SessionMiddleware',
-   'django.middleware.locale.LocaleMiddleware',
+	'elsawebsite.utils.throttling.ReverseProxy',
+	'django.contrib.sessions.middleware.SessionMiddleware',
+	'django.middleware.locale.LocaleMiddleware',
 	'corsheaders.middleware.CorsMiddleware',
-   'django.middleware.common.CommonMiddleware',
-   'django.contrib.auth.middleware.AuthenticationMiddleware',
-   'django.contrib.messages.middleware.MessageMiddleware'
+	'django.middleware.common.CommonMiddleware',
+	'django.contrib.auth.middleware.AuthenticationMiddleware',
+	'django.contrib.messages.middleware.MessageMiddleware'
 ]
 
 CORS_ORIGIN_WHITELIST = [
@@ -316,3 +317,9 @@ WEBHOOK_CHATFUEL_TOKEN = 'ElsaChatfuelXXXXXXX'
 SITEMAP_PATH_DEFAUT = os.path.join(os.path.abspath(os.path.dirname(__file__)),
 						"../templates/pages/sitemap")
 DEFAULT_USER_EMAIL = "noinfo@elsannow.io"
+
+# rate limit settings
+DEFAULT_LIMIT_RATE = '10/m'
+PROXY_TRUSTED_IPS  = []
+PROXY_COUNT        = 0
+RATELIMIT_ENABLE   = True
