@@ -5,7 +5,8 @@ from django.utils.deprecation import MiddlewareMixin
 
 # The default meta precedence order
 IPWARE_META_PRECEDENCE_ORDER = (
-'X_FORWARDED_FOR',
+ 'HTTP_X_FORWARDED_FOR', 'X_FORWARDED_FOR',  # <client>, <proxy1>, <proxy2>
+ 'REMOTE_ADDR',
 )
 
 
