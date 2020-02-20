@@ -12,3 +12,4 @@ boto3
 botocore
 logdna
 django-cors-headers
+django-ratelimit

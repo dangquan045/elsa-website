@@ -46,7 +46,7 @@
             
         </div>
         <div class='row'>
-            <div class="col-md-12">
+            <div class="col-md-12 table-responsive">
                 <table class="table table-striped table-bordered">
                     <thead>
                         <tr>
@@ -54,9 +54,16 @@
                             <th>Name</th>
                             <th>Email</th>
                             <th>Phone</th>
+                            <th>Membership</th>
                             <th>Lead Source</th>
+                            <th>Facebook Abset</th>
+                            <th>UTM Campain</th>
+                            <th>UTM Source</th>
+                            <th>UTM Content</th>
+                            <th>UTM Term</th>
                             <th>Address</th>
                             <th>CRMID Fake</th>
+                            <th>Created Time</th>
                             <th>Extra CRMID</th>
                         </tr>
                     </thead>
@@ -67,9 +74,16 @@
                             <td>{{leads.name}}</td>
                             <td>{{leads.email}}</td>
                             <td>{{leads.phone}}</td>
+                            <td>{{leads.membership}}</td>
                             <td>{{leads.lead_source}}</td>
+                            <td>{{leads.facebook_adset}}</td>
+                            <td>{{leads.utm_campaign}}</td>
+                            <td>{{leads.utm_source}}</td>
+                            <td>{{leads.utm_content}}</td>
+                            <td>{{leads.utm_term}}</td>
                             <td>{{leads.address}}</td>
                             <td>{{leads.crmid_fake}}</td>
+                            <td>{{leads.created}}</td>
                             <td>
                                 <span class="{%if leads.extra_crmid == 'NEW'%}badge badge-warning{%endif%}">{{leads.extra_crmid}}</span>
                                 
