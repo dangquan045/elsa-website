@@ -344,7 +344,18 @@ class RedeemVoucherView(View):
         VOUCHER_URL = VOUCHER_BASE_URL + voucher
         # logger.debug("***********", headers)
         # Make call to user server
-        response = requests.post(VOUCHER_URL, headers=headers)
+        try:
+            response = requests.post(VOUCHER_URL, headers=headers)
+        except:
+            logger.exception(f'Redeem Voucher with voucher: {voucher} fail to request voucher server')
+            if country == 'VN':
+                return render(request, template_redeem,
+                              {'error': 'Xin lỗi, dịch vụ tạm thời gián đoạn, xin hãy quay lại sau!',
+                               'session_token': session_token})
+            else:
+                return render(request, template_redeem,
+                              {'error': 'Sorry, service is not available now, please comeback later!',
+                               'session_token': session_token})
         logger.info(f'Redeem Voucher with voucher: {voucher} - reponse: {response.text}')
         logger.debug(response.status_code, response.text)
         if 200 <= response.status_code < 300:
