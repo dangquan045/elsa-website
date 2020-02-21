@@ -596,7 +596,7 @@ class MomoReturn(BasePaymentViewVN):
 				logger.info('Payment %s by Momo success' % _type)
 				self.code_applied(price_reducing_code)
 
-				voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, amount)
+				voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, amount, price_reducing_code=price_reducing_code)
 				now = datetime.datetime.now()
 				formatted_date = now.strftime("%Y-%m-%d")
 				month = now.strftime("%m")
@@ -678,7 +678,7 @@ class MomoFix(BasePaymentViewVN):
 			self.code_applied(price_reducing_code)
 		discount_code = 'TELVIMO'
 
-		voucher_dict = self.gen_voucher_list(membership, 1, discount_percent, discount_code, total_amount)
+		voucher_dict = self.gen_voucher_list(membership, 1, discount_percent, discount_code, total_amount, price_reducing_code=price_reducing_code)
 		print(voucher_dict)
 		now = datetime.datetime.now()
 		formatted_date = now.strftime("%Y-%m-%d")
@@ -760,7 +760,7 @@ class PayooFix(BasePaymentViewVN):
 			self.code_applied(price_reducing_code)
 		discount_code = 'TELVIPA'
 
-		voucher_dict = self.gen_voucher_list(membership, 1, discount_percent, discount_code, total_amount)
+		voucher_dict = self.gen_voucher_list(membership, 1, discount_percent, discount_code, total_amount, price_reducing_code=price_reducing_code)
 		print(voucher_dict)
 		now = datetime.datetime.now()
 		formatted_date = now.strftime("%Y-%m-%d")
