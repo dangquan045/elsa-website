@@ -108,19 +108,19 @@ def post_to_rev_tracking_payoo(tx, discount_percent, voucher_list, customer_emai
 
 
 def post_to_gsheet_paypal(tx, discount_percent, voucher_list, customer_email, discount_code, membership,
-                          amt='', formatted_date='', device=''):
+                          amt='', formatted_date='', device='',  price_reducing_code=''):
     sheet = open_sheet(AUTOMATED_VOUCHER_RECORD_PAYPAL_NAME,
                        worksheet=AUTOMATED_VOUCHER_RECORD_PAYPAL_YEAR_SHEET)
     month = sheet.cell(2, 8, value_render_option='FORMULA').value
     for voucher in voucher_list:
         row = [tx, membership, discount_percent, discount_code,
-               voucher, customer_email, formatted_date, month, "", amt]
+               voucher, customer_email, formatted_date, month, "", amt, price_reducing_code]
         sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
 
 def post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, customer_email, discount_code, membership,
                                 amt='', formatted_date='',
-                                device=''):
+                                device='',  price_reducing_code=''):
     rev_tracking_sheet = open_sheet_by_key(REV_TRACKING_ID, worksheet=0)
     month = rev_tracking_sheet.cell(2, 5, value_render_option='FORMULA').value
     gross_revenue = rev_tracking_sheet.cell(2, 9, value_render_option='FORMULA').value
@@ -131,7 +131,7 @@ def post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, customer_ema
 
     for voucher in voucher_list:
         row = [membership, voucher, customer_email, formatted_date, month,
-               (discount_percent*.01), discount_code, amt, gross_revenue, device]
+               (discount_percent*.01), discount_code, amt, gross_revenue, device, price_reducing_code]
         rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
     special_sheets(membership, voucher_list, customer_email, discount_code,
                    amt, discount_percent, formatted_date=formatted_date)

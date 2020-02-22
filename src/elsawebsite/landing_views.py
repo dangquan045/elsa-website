@@ -3,7 +3,8 @@ from django.shortcuts import render
 from django.views import View
 
 from elsawebsite.utils import ELSA_INFO
-from elsawebsite.discount_plan import DiscountFirst
+from elsawebsite.discount_plan import DiscountFirst, ORDER_DESCRIPTION
+
 logger = logging.getLogger('logdna')
 
 DEFAULT_PAYMENT = '/new-payment'
@@ -59,7 +60,8 @@ class BaseLandingView(View):
                                                     'payment_url': self.payment_url,
                                                     'elsa_info': ELSA_INFO,
                                                     **self.extra_param,
-                                                    'prices': self.get_prices(request)
+                                                    'prices': self.get_prices(request),
+                                                    'order_description': ORDER_DESCRIPTION.get(request.LANGUAGE_CODE)
                                                     })
 
 

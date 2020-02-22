@@ -56,7 +56,7 @@
                     'discount_code': "{{discount_code}}",
                     'lead_source': "{{lead_source|default:''}}",
                     'membership': "{{membership}}",
-                    'price': payment.pay_price,
+                    'price': payment.price,
                     'email': "{{email}}",
                     'phone': "{{phone}}",
                     'crm_id': "{{record_id}}",
@@ -73,8 +73,10 @@
                         if (data['momo_url'] != ""){
                             payment.orderInformation['momo_url'] = data['momo_url']
                         }
-                        $('form#frmPayByPayoo input[name=OrdersForPayoo]').val(data.order_for_payoo);
-                        $('form#frmPayByPayoo input[name=CheckSum]').val(data.payoo_checksum);
+                        if(data['order_for_payoo']  != "") {
+                            $('form#frmPayByPayoo input[name=OrdersForPayoo]').val(data.order_for_payoo);
+                            $('form#frmPayByPayoo input[name=CheckSum]').val(data.payoo_checksum);
+                        }
                         let message = data['is_valid'];
                         message = message.replace('Applied', 'Áp dụng thành công!')
                         $('#apply-discount-message').text(message);

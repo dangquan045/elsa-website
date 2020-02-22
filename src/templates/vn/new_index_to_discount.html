@@ -1117,118 +1117,15 @@
 			</div>
 		</div>
 	</footer>
-	<!-- Modal -->
-	<style>
-		
-	</style>
-	<div class="modal fade" id="js-elsa-upgrade" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">
-		<div class="modal-dialog modal-dialog-centered" role="document">
-			<div class="modal-content">
-				<div class="modal-body">
-					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
-						<i class="icon-close"></i>
-					</button>
-					<div class="elsa-upgrade-container">
-						<h3 class="title font-weight-semibold">Payment Information</h3>
-						<div class="row">
-							<div class="col-xs-8">
-								<p  id="name_membership">Lifetime Membership</p>
-							</div>
-							<div class="col-xs-4">
-								<p id="price">98.99$</p>
-							</div>
-						</div>
-						<div class="row">
-							<div class="col-xs-8">
-								<input id="discount-input" class="form-control" type="text" placeholder="Input your discount code">
-							</div>
-							<div class="col-xs-4">
-								<button id="discount-button" class="btn btn-info">Apply</button>
-							</div>
-						</div>
-						<div class="row">
-							<div class="col-xs-12">
-								<p id="apply-discount-message" style="display: none;color: red;"></p>
-							</div>
-						</div>
-						<div class="row" style="border-top: 1px solid #EEE; padding-top: 20px;margin-top: 10px;">
-							<div class="col-xs-8">
-								<p style="font-size: 15px;">
-									Total
-								</p>
-							</div>
-							<div class="col-xs-4">
-								<p style="color: #D40C17; font-size: 15px;" id="total_pay">98.99$</p>
-							</div>
-						</div>
-						<form id="paypal-form" action="https://www.sandbox.paypal.com/cgi-bin/webscr" method="post" target="_top">
-							<input type="hidden" name="cmd" value="_xclick">
-							<input type="hidden" name="business" value="C7ES26HTEK8L2">
-							<input type="hidden" name="amount" value="0.09">
-							<input type="hidden" name="lc" value="US">
-							<input type="hidden" name="item_name" value="lifetime_membership">
-							<input type="hidden" name="item_number" value="{{crm_id|default:'123456'}}">
-							<input type="hidden" name="button_subtype" value="services">
-							<input type="hidden" name="no_note" value="0">
-							<input type="hidden" name="cn" value="Add special instructions to the seller:">
-							<input type="hidden" name="no_shipping" value="1">
-							<input type="hidden" name="rm" value="1">
-							<input type="hidden" name="return" value="http://127.0.0.1:5000/success">
-							<input type="hidden" name="currency_code" value="USD">
-							<input type="hidden" name="bn" value="PP-BuyNowBF:btn_buynowCC_LG.gif:NonHosted">
-							<!-- <input type="hidden" name="notify_url" value=""> -->
-							<input name="custom" value="{{session|default:'no_discount'}}" type="hidden">
-							<input type="image" src="https://www.sandbox.paypal.com/en_US/i/btn/btn_buynowCC_LG.gif" border="0" name="submit" alt="PayPal - The safer, easier way to pay online!">
-							<img alt="" border="0" src="https://www.sandbox.paypal.com/en_US/i/scr/pixel.gif" width="1" height="1">
-						</form>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
+	
 	<script src="{% static "assets/vn/js/jquery.min.js" %}" ></script>
 	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
 	<script src="{% static "assets/vn/js/owl.carousel.min.js" %}"></script>
     <script src="{% static "assets/js/moment.min.js" %}" ></script>
 	<script src="{% static "assets/vn/js/jquery.countdown.min.js" %}"></script>
     <script src="{% static "assets/vn/js/myscript.js" %}?v=0.0.5" async></script>
-    <script src="{% static "assets/vn/js/logs.js" %}"></script>
-	<script>
-		{% autoescape off %}
-		const prices = {{prices}}
-    	{% endautoescape %}
-		
-		const LANGUAGE_CODE = "{{LANGUAGE_CODE|default:'vi'}}";
-		const xxx = '1111';
-		function newSelectMembership(package) {
-			console.log(xxx);
-			if(LANGUAGE_CODE == 'vi') {
-				console.log('111111');
-				return selectMembership(package);
-			} else {
-				console.log('22222');
-				paypal(package);
-			}
-			
-		}
-		function paypal(package) {
-			var membership = 'lifetime_membership';
-			if(package === 'one_year'){
-				membership = 'one_year_credit';
-			} else if(package === 'six_months'){
-				membership = 'six_months_credit';
-			} else if(package === 'three_months'){
-				membership = 'three_months_credit';
-			} else if(package === 'one_month'){
-				membership = 'one_month_credit';
-			}
-			var e=$(this).data("type");
-			$('#paypal-form input[name="item_name"]').val(membership);
-			$('#paypal-form input[name="amount"]').val(prices.discount_prices[membership])
-			$('#paypal-form input[name="currency_code"]').val(prices.currency.toUpperCase())
-			$("#js-elsa-upgrade").modal("show")
-		}
-	</script>
+	<script src="{% static "assets/vn/js/logs.js" %}"></script>
+	{% include "vn/payment/section/modal_paypal.html" %}
 	<script type="text/javascript">
 		 logs.send('Sync PageViews to facebook pixel');
 		 var today = moment();
