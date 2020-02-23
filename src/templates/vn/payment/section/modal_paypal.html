@@ -1,0 +1,147 @@
+<div class="modal fade" id="js-elsa-upgrade" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <i class="icon-close"></i>
+                </button>
+                <div class="elsa-upgrade-container">
+                    <h3 class="title font-weight-semibold">Payment Information</h3>
+                    <div class="row">
+                        <div class="col-xs-8">
+                            <p  id="name_membership"></p>
+                        </div>
+                        <div class="col-xs-4">
+                            <p id="price"></p>
+                        </div>
+                    </div>
+                    {% include "vn/payment/section/discount_button.html" %}
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <p id="apply-discount-message" style="display: none;color: red;"></p>
+                        </div>
+                    </div>
+                    <div class="row" style="border-top: 1px solid #EEE; padding-top: 20px;margin-top: 10px;">
+                        <div class="col-xs-8">
+                            <p style="font-size: 15px;">
+                                Total
+                            </p>
+                        </div>
+                        <div class="col-xs-4">
+                            <p style="color: #D40C17; font-size: 15px;" id="total_pay"></p>
+                        </div>
+                    </div>
+                    {% include "vn/payment/section/paypal_new_form.html" %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+	<!-- Modal -->
+	<style>
+		
+	</style>
+<script>
+    {% autoescape off %}
+    const prices = {{prices}};
+    const order_description = {{order_description}};
+    {% endautoescape %}
+    
+    const LANGUAGE_CODE = "{{LANGUAGE_CODE|default:'vi'}}";
+    function newSelectMembership(package) {
+        if(LANGUAGE_CODE == 'vi') {
+            return selectMembership(package);
+        } else {
+            paypal(package);
+        }
+        
+    }
+    function paypal(package) {
+        var membership = 'lifetime_membership';
+        if(package === 'one_year'){
+            membership = 'one_year_credit';
+        } else if(package === 'six_months'){
+            membership = 'six_months_credit';
+        } else if(package === 'three_months'){
+            membership = 'three_months_credit';
+        } else if(package === 'one_month'){
+            membership = 'one_month_credit';
+        }
+        var e=$(this).data("type");
+        $("#name_membership").text(order_description?order_description[membership]:membership);
+        $("#price").text(prices.discount_prices[membership] + prices.currency.toUpperCase());
+        $("#total_pay").text(prices.discount_prices[membership] + prices.currency.toUpperCase());
+
+        $('#paypal-form input[name="item_name"]').val(membership);
+        $('#paypal-form input[name="amount"]').val(prices.discount_prices[membership])
+        $('#paypal-form input[name="currency_code"]').val(prices.currency.toUpperCase())
+        $("#js-elsa-upgrade").modal("show")
+    }
+    function check_paypal(is_pay) {
+        voucher = $('#discount-input').val();
+        $.post(
+            '/check-discount-paypal',
+            {
+                'voucher': voucher,
+                'currency': prices.currency,
+                'discount_code': "{{discount_code}}",
+                'lead_source': "{{lead_source|default:''}}",
+                'membership': $('#paypal-form input[name="item_name"]').val(),
+                'price': $('#paypal-form input[name="amount"]').val(),
+                // 'email': "{{email}}",
+                // 'phone': "{{phone}}",
+                // 'crm_id': "{{record_id}}",
+                // 'name': "{{name}}",
+                // 'type': "{{type}}",
+                'method': 'paypal'
+            },
+            function(data, status, xhr) {
+                // alert(data);
+                $('#paypal-form input[name="amount"]').val(data['new_price']);
+                $("#total_pay").text(data['new_price'] + prices.currency.toUpperCase());
+                $('#paypal-form input[name="item_number"]').val(data['order_no']);
+                $('#paypal-form input[name="custom"]').val(data['signature']);
+                if (voucher) {
+                    if (data['is_valid']) {
+                        let message = data['is_valid'];
+                        // message = message.replace('Applied', 'Áp dụng thành công!')
+                        $('#apply-discount-message').text(message);
+                        $('#apply-discount-message').css("color", "green");
+                        $('#apply-discount-message').show();
+                    } else {
+                        let message = data['message'];
+                        // message = message.replace('Non-existed code', 'Mã giảm giá không tồn tại')
+                        // message = message.replace('The discount code', 'Mã giảm giá')
+                        // message = message.replace(' is out of number', ' đã được dùng hết')
+                        // message = message.replace(' not work for', ' không áp dụng cho')
+                        // message = message.replace(' the lead_source', ' chương trình')
+                        // message = message.replace(' the prefix', ' chương trình')
+                        // message = message.replace(' the currency', ' đồng tiền')
+                        // message = message.replace(' the method', ' phương thức')
+                        // message = message.replace(' now', ' hiện tại')
+                        // message = message.replace(' cod', ' thanh toán khi nhận hàng')
+                        $('#apply-discount-message').text(message);
+                        $('#apply-discount-message').css("color", "red");
+                        $('#apply-discount-message').show();
+                    }
+                }
+                if (is_pay) {
+                    $("#paypal-form").submit();
+                }
+            }
+        );
+    }
+    $("#discount-button").click(function () {
+            $('#apply-discount-message').text('');
+            $('#apply-discount-message').hide();
+            check_paypal(false);
+    });
+    $('#submit-paypal').on('click', function() {
+        if ($('#paypal-form input[name="custom"]').val() == ""){
+            check_paypal(true);
+        } else {
+            $("#paypal-form").submit();
+        }
+        
+    });
+</script>

@@ -1,0 +1,12 @@
+{% load i18n %} 
+<div class="row"
+{% block discount_style %}
+{% endblock %}
+>
+    <div class="col-xs-8">
+        <input id="discount-input" class="form-control" type="text" placeholder="{% trans 'Input your discount code' %}">
+    </div>
+    <div class="col-xs-4">
+        <button id="discount-button" class="btn btn-info">{% trans "Apply" %}</button>
+    </div>
+</div>
