@@ -3,6 +3,7 @@ from django.shortcuts import render
 from django.views import View
 
 from elsawebsite.utils import ELSA_INFO
+from elsawebsite.discount_plan import DiscountFirst, ORDER_DESCRIPTION
 
 logger = logging.getLogger('logdna')
 
@@ -18,7 +19,23 @@ class BaseLandingView(View):
     lead_source = ''
     payment_url = DEFAULT_PAYMENT
     prefix = DEFAULT_PREFIX
+    currency = 'vnd'
+    currencies = {
+        'vi': 'vnd',
+        'en': 'usd',
+    }
+    prefixes = {}
     url = ''
+    extra_param = {}
+
+    def get_discount_code(self, request):
+        return self.prefixes.get(request.LANGUAGE_CODE, self.prefix)
+
+    def get_prices(self, request):
+        currency = self.currencies.get(request.LANGUAGE_CODE, self.currency)
+        discount_code = self.get_discount_code(request)
+        discoun_first = DiscountFirst(discount_code, currency)
+        return discoun_first.plan
 
     def get(self, request):
         facebook_adset = request.GET.get('utm_medium', '')
@@ -38,10 +55,13 @@ class BaseLandingView(View):
                                                     'adset_id': request.GET.get('adset_id'),
                                                     'ad_id': request.GET.get('ads_id'),
                                                     # -----------------------------
-                                                    "discount_code": self.prefix,
+                                                    "discount_code": self.get_discount_code(request),
                                                     "lead_source": self.lead_source,
                                                     'payment_url': self.payment_url,
-                                                    'elsa_info': ELSA_INFO
+                                                    'elsa_info': ELSA_INFO,
+                                                    **self.extra_param,
+                                                    'prices': self.get_prices(request),
+                                                    'order_description': ORDER_DESCRIPTION.get(request.LANGUAGE_CODE)
                                                     })
 
 
@@ -67,7 +87,11 @@ class LandingPageDiscount(BaseLandingView):
     get_template = 'vn/new_index_to_discount.html'
     lead_source = "Affiliate"
     payment_url = NO_TRACKING_PAYMENT
-    prefix = 'INFVN'
+    prefix = 'INFEN'
+    prefixes = {
+        'vi': 'INFVN',
+        'en': 'INFEN'
+    }
     url = '/inf'
 
 
@@ -81,6 +105,7 @@ class ElsaVNSPECIAL(BaseLandingView):
     get_template = 'vn/vn_alternate_options.html'
     lead_source = 'LP2'
     url = '/vn-special'
+
 
 class ElsaBDLandng(BaseLandingView):
     get_template = 'vn/vn_bd.html'

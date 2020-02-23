@@ -739,6 +739,10 @@
 												<input type="hidden" name="term" value="{{term}}">
 												<input type="hidden" name="content" value="{{content}}">
 												<input type="hidden" name="lead_source" value="{{ lead_source }}">
+												<!-- new variable -->
+												<input type="hidden" name="campaign_id" value="{{campaign_id|default:''}}">
+												<input type="hidden" name="adset_id" value="{{adset_id|default:''}}">
+												<input type="hidden" name="ad_id" value="{{ad_id|default:''}}">
 												<div class="col-12 text-center">
 														<button type="button" onclick="family.submit()"
 																		class="btn btn-lg btn-danger text-uppercase font-weight-bold px-4 mt-4 mt-lg-5 wow fadeInUp"

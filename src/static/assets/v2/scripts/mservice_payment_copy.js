@@ -117,7 +117,7 @@ payment.payWithPaypal = function () {
 
 payment.getPrice = function () {
     if (payment.membership === 'one_year_credit') {
-        payment.price = payment.price || 865000;
+        payment.price = payment.price || 895000;
     }else if (payment.membership === 'six_months_credit') {
         payment.price = payment.price || 489000;
     }else if (payment.membership === 'three_months_credit') {
@@ -125,7 +125,7 @@ payment.getPrice = function () {
     }else if (payment.membership === 'one_month_credit') {
         payment.price = payment.price || 99000;
     } else {
-        payment.price = payment.price || 1965000;
+        payment.price = payment.price || 1995000;
     }
     var price = payment.price;
     var pay_price = payment.price;

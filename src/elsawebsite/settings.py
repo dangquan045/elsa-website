@@ -262,7 +262,7 @@ if not LOGDNA_ENABLED:
 # Internationalization
 # https://docs.djangoproject.com/en/1.9/topics/i18n/
 
-LANGUAGE_CODE = "en-us"
+LANGUAGE_CODE = "en"
 
 TIME_ZONE = "UTC"
 
@@ -298,6 +298,12 @@ CRM_LOGIN_PASSWORD = '1C6dS-@*262x-OR'
 
 TELESALE_LOGIN_EMAIL = 'telesale@elsanow.io'
 TELESALE_LOGIN_PASSWORD = 'K+A!k!~GuL7yGfAs'
+
+PAYPAL_URL = "https://www.paypal.com/cgi-bin/webscr"
+PAYPAL_IDENTITY_TOKEN = "nTrjlVA_ckSKqLWSpmbovM41zikLUhjzglf4m1naet9GAwauc8HNsTKCEeC"
+
+SANDBOX_PAYPAL_URL = "https://www.sandbox.paypal.com/cgi-bin/webscr"
+SANDBOX_PAYPAL_IDENTITY_TOKEN = "HAKQWQ3jVxdrRUQCKrT57MA6BoeKwIF_FQM3vfPXOKp6LYHR2syWw0KRaZa"
 
 PAYOO_USERNAME = 'ELSA_VN'
 PAYOO_SHOP_ID = '3312'

@@ -695,7 +695,7 @@
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3" style="height:100%;" >
-											<button onclick="selectMembership('life_time')" type="button" class="mobile-button red" style="font-size: 20px;">
+											<button onclick="newSelectMembership('life_time')" type="button" class="mobile-button red" style="font-size: 20px;">
 											{% trans "BUY" %}
 											</button>
 										</div>
@@ -719,7 +719,7 @@
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3">
-											<button onclick="selectMembership('one_year')" type="button" class="mobile-button green" style="font-size: 20px;">
+											<button onclick="newSelectMembership('one_year')" type="button" class="mobile-button green" style="font-size: 20px;">
 											{% trans "BUY" %}
 											</button>
 										</div>
@@ -735,7 +735,7 @@
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3">
-											<button onclick="selectMembership('six_months')" type="button" class="mobile-button green" style="font-size: 20px;">
+											<button onclick="newSelectMembership('six_months')" type="button" class="mobile-button green" style="font-size: 20px;">
 											{% trans "BUY" %}
 											</button>
 										</div>
@@ -751,7 +751,7 @@
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3">
-											<button onclick="selectMembership('three_months')" type="button" class="mobile-button green" style="font-size: 20px;">
+											<button onclick="newSelectMembership('three_months')" type="button" class="mobile-button green" style="font-size: 20px;">
 											{% trans "BUY" %}
 											</button>
 										</div>
@@ -787,7 +787,7 @@
 													</p>
 													<strong style="font-size: 40px;">{% if LANGUAGE_CODE == 'vi' %} 1,995,000 Đ {% else %} $98.99 {% endif %}</strong><br />
 													<del>{% if LANGUAGE_CODE == 'vi' %} 9,125,000 {% else %} 494.99 {% endif %}</del> <br />
-													<button onclick="selectMembership('life_time')" type="button" class="select-package">
+													<button onclick="newSelectMembership('life_time')" type="button" class="select-package">
 													{% trans "BUY ELSA PRO LIFETIME" %}
 													</button>
 													<section id="checklist" style="margin-left: -20px; margin-top: 20px; padding-bottom: 17px;">
@@ -808,7 +808,7 @@
 													</p>
 													<strong style="font-size: 40px;">{% if LANGUAGE_CODE == 'vi' %} 895,000 Đ {% else %} $44.99 {% endif %}</strong><br />
 													<del>{% if LANGUAGE_CODE == 'vi' %} 989,000 {% else %}  {% endif %}</del><br />
-													<button type="button" onclick="selectMembership('one_year')" class="select-package" style="background: #126E29;">
+													<button type="button" onclick="newSelectMembership('one_year')" class="select-package" style="background: #126E29;">
 													{% trans "BUY ELSA PRO 1 YEAR" %}
 													</button>
 													<section id="checklist" style="margin-left: -20px; margin-top: 20px; padding-bottom: 16px;">
@@ -890,7 +890,7 @@
 														{% trans "ELSA PRO: 6 months membership" %}
 													</p>
 													<strong style="font-size: 40px;">{% if LANGUAGE_CODE == 'vi' %} 489,000 Đ {% else %} $33.99 {% endif %}</strong><br />
-													<button type="button" onclick="selectMembership('six_months')" class="select-package" style="background: #126E29;">
+													<button type="button" onclick="newSelectMembership('six_months')" class="select-package" style="background: #126E29;">
 														{% trans "BUY ELSA PRO 6 MONTHS" %}
 													</button>
 													<section id="checklist" style="margin-left: -20px; margin-top: 20px; padding-bottom: 16px;">
@@ -910,7 +910,7 @@
 														{% trans "ELSA PRO: 3 months membership" %}
 													</p>
 													<strong style="font-size: 40px;">{% if LANGUAGE_CODE == 'vi' %} 289,000 Đ {% else %} $13.99 {% endif %}</strong><br />
-													<button type="button" onclick="selectMembership('three_months')" class="select-package" style="background: #126E29;">
+													<button type="button" onclick="newSelectMembership('three_months')" class="select-package" style="background: #126E29;">
 														{% trans "BUY ELSA PRO 3 MONTHS" %}
 													</button>
 													<section id="checklist" style="margin-left: -20px; margin-top: 20px; padding-bottom: 16px;">
@@ -928,9 +928,9 @@
 								</div>
 							</div>
 								<!-- NAME/NUMBER/EMAIL FORM -->
+							{% if LANGUAGE_CODE == 'vi' %}
 							<div class="row" id="register-form">
-								<div class="col-md-12 col-xs-12">
-
+								<div class="col-md-12 col-xs-12">		
 									<div id="info-form">
 										<p style="margin-bottom: 30px;"><strong>{% trans "FILL IN YOUR INFORMATION TO REGISTER" %}</strong></p>
 										<input type="text" placeholder="{% trans 'name' %} *" class="form-control" id="name" name="name" required><br />
@@ -944,7 +944,7 @@
                             <div class="row" >
 								<div id="msg-err" class="col-md-12 "></div>
 							</div>
-
+							
                 				<input type="hidden" name="membership" value="lifetime_membership" id="membership">
 								<input type="hidden" name="facebook_adset" value="{{facebook_adset}}">
 								<input type="hidden" name="source" value="{{source}}">
@@ -971,9 +971,13 @@
 								{% trans "With ELSA Speak, anyone can speak English" %}
 							</p>
 						</div>
+						{% endif %}
 					</form>
+	
+					<!-- $("#elsa-paypal").on("click",function(){$("#paypal-form").submit()}) -->
 				</div>
 			</div>
+			
 			<div class="row">
 				<div class="col-md-3 col-xs-12 desktop" style="margin-top: 40px;">
 					<center>
@@ -1113,15 +1117,16 @@
 			</div>
 		</div>
 	</footer>
+	
 	<script src="{% static "assets/vn/js/jquery.min.js" %}" ></script>
 	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
 	<script src="{% static "assets/vn/js/owl.carousel.min.js" %}"></script>
     <script src="{% static "assets/js/moment.min.js" %}" ></script>
 	<script src="{% static "assets/vn/js/jquery.countdown.min.js" %}"></script>
     <script src="{% static "assets/vn/js/myscript.js" %}?v=0.0.5" async></script>
-    <script src="{% static "assets/vn/js/logs.js" %}"></script>
-
-		<script type="text/javascript">
+	<script src="{% static "assets/vn/js/logs.js" %}"></script>
+	{% include "vn/payment/section/modal_paypal.html" %}
+	<script type="text/javascript">
 		 logs.send('Sync PageViews to facebook pixel');
 		 var today = moment();
 		 var tomorrow = moment(today).add(1, 'days').format("YYYY/MM/DD");

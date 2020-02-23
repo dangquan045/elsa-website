@@ -17,6 +17,10 @@ __all__ = ['generate_momo_url', 'generate_payoo_order', 'generate_payoo_params',
 
 class Tweak:
     @staticmethod
+    def sign(raw_sign):
+        return raw_sign
+
+    @staticmethod
     def combine_info(*args):
         _ = '__'.join(args)
         return base64.b64encode(_.encode('utf-8')).decode("utf-8")
@@ -37,6 +41,13 @@ class Tweak:
 
 class MomoTweak(Tweak):
     @staticmethod
+    def sign(raw_sign):
+        secret_key = settings.MOMO_SECRET_KEY
+        h = hmac.new(secret_key.encode(), raw_sign.encode(), hashlib.sha256)
+        signature = h.hexdigest()
+        return signature
+
+    @staticmethod
     def create_order_no(crm_id):
         return f'{crm_id}_END_ORDER_NO_{str(uuid.uuid4())[:8]}'
 
@@ -53,6 +64,11 @@ class PayooTweak(Tweak):
     the past simple-version is  order_no = crm_id
     new version bind session into order_no
     """
+
+    @staticmethod
+    def sign(raw_sign):
+        return hashlib.sha512(raw_sign.encode()).hexdigest()
+
     @staticmethod
     def create_order_no(crm_id, session=''):
         try:
@@ -88,6 +104,15 @@ class PayooTweak(Tweak):
             return ''
 
 
+class PayPalTweak(PayooTweak):
+    @staticmethod
+    def sign(raw_sign):
+        secret_key = settings.SECRET_KEY
+        h = hmac.new(secret_key.encode(), raw_sign.encode(), hashlib.sha256)
+        signature = h.hexdigest()
+        return signature
+
+
 def generate_momo_url(crm_id, membership, amount, order_info, discount_code, email, phone, name,
                       data_type='LEAD', price_reducing_code=''):
     partner_code = settings.MOMO_PARTNER_CODE
@@ -108,17 +133,17 @@ def generate_momo_url(crm_id, membership, amount, order_info, discount_code, ema
     h = hmac.new(serect_key.encode(), raw_signature.encode(), hashlib.sha256)
     signature = h.hexdigest()
     body = {
-        'partnerCode': partner_code,
-        'accessKey': access_key,
-        'requestId': request_id,
-        'amount': amount,
-        'orderId': order_id,
-        'orderInfo': order_info,
-        'returnUrl': return_url,
-        'notifyUrl': notify_url,
-        'extraData': extra_data,
-        'requestType': request_type,
-        'signature': signature
+        'partnerCode': str(partner_code),
+        'accessKey': str(access_key),
+        'requestId': str(request_id),
+        'amount': str(amount),
+        'orderId': str(order_id),
+        'orderInfo': str(order_info),
+        'returnUrl': str(return_url),
+        'notifyUrl': str(notify_url),
+        'extraData': str(extra_data),
+        'requestType': str(request_type),
+        'signature': str(signature)
     }
     momo_endpoint = settings.MOMO_ENDPOINT
     response = requests.post(momo_endpoint, json=body)
