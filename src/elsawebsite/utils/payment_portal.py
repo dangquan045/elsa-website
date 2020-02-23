@@ -81,7 +81,7 @@ class PayooTweak(Tweak):
                 payoo_order.session = session
                 payoo_order.save()
         except:
-            pass
+            logger.exception('PayooTweak save session')
         # return f'{crm_id}_END_ORDER_NO_{session}'
         return crm_id
 
