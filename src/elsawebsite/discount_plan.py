@@ -54,7 +54,7 @@ class Plans:
         self.register_new_plan('INFVN', 'TELVI')
         self.register_new_plan('INFEN', 'GLOBAL',
                                discount_percent=create_info([79, 40, 0, 0, 0]),
-                               discount_prices=create_info([0.09, 44.99, 33.99, 13.99, 4.99])
+                               discount_prices=create_info([98.99, 44.99, 33.99, 13.99, 4.99])
                                )
         self.register_new_plan('BDUNYTH', 'BDSEACTH',
                                discount_percent=create_info([79, 50, 0, 25, 25]),

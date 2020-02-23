@@ -163,9 +163,6 @@ class NewPayPal(BasePaymentView):
 		discount_percent = DiscountFirst(discount_code, currency).re_calulate_discount(amt, membership)
 
 		if not voucher_created:
-			return render(request, page_template,
-						  {"voucher_list": ['voucher_list'], "customer_email": customer_email, 'name': name,
-						   'discount_code': discount_code, 'method': 'paypal'})
 			voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, usd_amount)
 			for membership, voucher_list in voucher_dict.items():
 				formatted_date = datetime.datetime.now().strftime("%Y-%m-%d")
