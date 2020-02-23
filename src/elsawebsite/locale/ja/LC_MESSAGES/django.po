@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-02-18 04:47+0000\n"
+"POT-Creation-Date: 2020-02-23 11:49+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,57 +18,57 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: elsawebsite/settings.py:275
+#: elsawebsite/settings.py:276
 msgid "English"
 msgstr ""
 
-#: elsawebsite/settings.py:276
+#: elsawebsite/settings.py:277
 msgid "表示言語"
 msgstr ""
 
-#: elsawebsite/settings.py:277
+#: elsawebsite/settings.py:278
 msgid "Tiếng Việt"
 msgstr ""
 
-#: elsawebsite/urls.py:235
+#: elsawebsite/urls.py:238
 msgid "^career/"
 msgstr "^career/"
 
-#: elsawebsite/urls.py:237
+#: elsawebsite/urls.py:240
 msgid "^faq/"
 msgstr "^faq/"
 
-#: elsawebsite/urls.py:239
+#: elsawebsite/urls.py:242
 msgid "^introduce/"
 msgstr "introduce/"
 
-#: elsawebsite/urls.py:240
+#: elsawebsite/urls.py:243
 msgid "^about-us/"
 msgstr "^about-us/"
 
-#: elsawebsite/urls.py:241
+#: elsawebsite/urls.py:244
 #, fuzzy
 #| msgid "^contact/"
 msgid "^contact"
 msgstr "^contact/"
 
-#: elsawebsite/urls.py:242
+#: elsawebsite/urls.py:245
 msgid "^contact/"
 msgstr "^contact/"
 
-#: elsawebsite/urls.py:246
+#: elsawebsite/urls.py:249
 msgid "^product-b2b/"
 msgstr "^product-b2b/"
 
-#: elsawebsite/urls.py:247
+#: elsawebsite/urls.py:250
 msgid "^success-stories/"
 msgstr "^success-stories/"
 
-#: elsawebsite/urls.py:248
+#: elsawebsite/urls.py:251
 msgid "^product-learn-english-elsa-speak/"
 msgstr "^product-learn-english-elsa-speak/"
 
-#: elsawebsite/urls.py:250
+#: elsawebsite/urls.py:253
 msgid "^promembership/"
 msgstr "^promembership/"
 
@@ -1471,21 +1471,29 @@ msgstr "電話番号"
 msgid "With ELSA Speak, anyone can speak English"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:1129
+#: templates/vn/new_index_to_discount.html:1134
 msgid "day"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:1130
+#: templates/vn/new_index_to_discount.html:1135
 msgid "hour"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:1131
+#: templates/vn/new_index_to_discount.html:1136
 msgid "minute"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:1132
+#: templates/vn/new_index_to_discount.html:1137
 msgid "second"
 msgstr ""
+
+#: templates/vn/payment/section/discount_button.html:6
+msgid "Input your discount code"
+msgstr "割引コードを入力してください"
+
+#: templates/vn/payment/section/discount_button.html:9
+msgid "Apply"
+msgstr "適用する"
 
 #: templates/vn/sections/section5.html:11
 msgid "WHY IS ELSA THE BEST APP <br/> FOR YOU TO LEARN ENGLISH PRONUNCIATION?"
