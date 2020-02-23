@@ -58,8 +58,9 @@ class NewPayPal(BasePaymentView):
 		return 	page_template
 
 	def get_paypal_data(self, tx):
-		url = settings.SANDBOX_PAYPAL_URL
-		identity_token = settings.SANDBOX_PAYPAL_IDENTITY_TOKEN
+		url = settings.PAYPAL_URL
+		identity_token = settings.PAYPAL_IDENTITY_TOKEN
+
 
 		body = {"cmd": "_notify-synch", "tx": tx, "at": identity_token}
 		paypal_response = requests.post(url, body)
