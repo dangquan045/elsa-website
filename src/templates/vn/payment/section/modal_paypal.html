@@ -11,7 +11,7 @@
                         <div class="col-xs-8">
                             <p  id="name_membership"></p>
                         </div>
-                        <div class="col-xs-4">
+                        <div class="col-xs-4 text-center">
                             <p id="price"></p>
                         </div>
                     </div>
@@ -27,11 +27,19 @@
                                 Total
                             </p>
                         </div>
-                        <div class="col-xs-4">
+                        <div class="col-xs-4 text-center">
                             <p style="color: #D40C17; font-size: 15px;" id="total_pay"></p>
                         </div>
                     </div>
-                    {% include "vn/payment/section/paypal_new_form.html" %}
+                    <div class="row">
+                        <div class="col-sm-8  col-xs-6">
+                            Pay with paypal, debit or credit card
+                        </div>
+                        <div class="col-sm-4 text-center col-xs-6">
+                            {% include "vn/payment/section/paypal_new_form.html" %}
+                        </div>
+                        
+                    </div>
                 </div>
             </div>
         </div>
@@ -73,8 +81,11 @@
         $("#total_pay").text(prices.discount_prices[membership] + prices.currency.toUpperCase());
 
         $('#paypal-form input[name="item_name"]').val(membership);
-        $('#paypal-form input[name="amount"]').val(prices.discount_prices[membership])
-        $('#paypal-form input[name="currency_code"]').val(prices.currency.toUpperCase())
+        $('#paypal-form input[name="amount"]').val(prices.discount_prices[membership]);
+        $('#paypal-form input[name="currency_code"]').val(prices.currency.toUpperCase());
+
+        $('#apply-discount-message').text('');
+        $('#apply-discount-message').hide();
         $("#js-elsa-upgrade").modal("show")
     }
     function check_paypal(is_pay) {
