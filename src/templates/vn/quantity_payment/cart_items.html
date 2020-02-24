@@ -121,9 +121,25 @@
 		tmp = $(this);
 		// console.log(tmp);
 		if (tmp.hasClass('plus')) {
-			var count = tmp.parent().prev().children().children();
-            count.val(Math.min(10, parseInt(count.val()) + 1));
-            var quantity_part = tmp.parent().parent().parent();
+            var count = tmp.parent().prev().children().children();
+            if(count.val() > 0) {
+                alert("Hiện tại bạn chỉ mua một gói học cho một lần mua")
+                return;
+            } else {
+                count.val(Math.min(10, parseInt(count.val()) + 1));
+                var quantity_part = tmp.parent().parent().parent();
+                if(count.attr("id") == "one_year_credit"){
+                    var money_lifetime = 0;
+                    quantity['lifetime_membership'] = 0
+                    $("#lifetime_membership").val(0);
+                    $("#lifetime_membership").parent().parent().parent().parent().next().text(money_lifetime.toLocaleString('it-IT', {style: 'currency', currency: 'VND'}));
+                } else {
+                    var money_oneyear = 0
+                    quantity['one_year_credit'] = 0
+                    $("#one_year_credit").val(0);
+                    $("#one_year_credit").parent().parent().parent().parent().next().text(money_oneyear.toLocaleString('it-IT', {style: 'currency', currency: 'VND'}));
+                }
+            }
 		} else {
 			var count = tmp.parent().next().children().children();
             count.val(Math.max(0, parseInt(count.val()) - 1));
