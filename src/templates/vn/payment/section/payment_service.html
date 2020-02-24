@@ -66,6 +66,7 @@
                 },
                 function(data, status, xhr) {
                     // alert(data);
+                    let total_amount_discount = payment.discount;
                     if (data['is_valid']) {
                         payment.orderInformation['voucher'] = voucher;
                         payment.orderInformation['voucher_apply_price'] = data['new_price'];
@@ -82,6 +83,7 @@
                         $('#apply-discount-message').text(message);
                         $('#apply-discount-message').css("color", "green");
                         $('#apply-discount-message').show();
+                        total_amount_discount = payment.price - data['new_price'];
                     } else {
                         let message = data['message'];
                         message = message.replace('Non-existed code', 'Mã giảm giá không tồn tại')
@@ -97,7 +99,9 @@
                         $('#apply-discount-message').text(message);
                         $('#apply-discount-message').css("color", "red");
                         $('#apply-discount-message').show();
+                        $('#total_pay').text(parseInt(payment.pay_price).toLocaleString('it-IT', {style: 'currency', currency: 'VND'}));
                     }
+                    $('#discount').text(total_amount_discount.toLocaleString('it-IT', {style: 'currency', currency: 'VND'}));
                 }
             );
         });
