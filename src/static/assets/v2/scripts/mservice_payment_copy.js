@@ -117,7 +117,6 @@ payment.payWithPaypal = function () {
 }
 
 payment.initDiscount = function () {
-    $(".discount-amount").hide();
     $("#apply-discount-message").hide();
     $("#discount-input").val("");
 }
