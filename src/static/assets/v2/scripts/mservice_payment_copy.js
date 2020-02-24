@@ -14,6 +14,7 @@ $(document).ready(function () {
 
         payment.method = parseInt(this.value);
         payment.getPrice();
+        payment.initDiscount();
     });
     $('#city').keyup(function () {
         if (this.value.length > 0) {
@@ -113,6 +114,12 @@ payment.payWithPaypal = function () {
     //         $('#paypal-form').submit();
     //     }
     // });
+}
+
+payment.initDiscount = function () {
+    $(".discount-amount").hide();
+    $("#apply-discount-message").hide();
+    $("#discount-input").val("");
 }
 
 payment.getPrice = function () {

@@ -80,6 +80,16 @@
                     <button id="discount-button" class="btn btn-info">ÁP DỤNG</button>
                 </div>
             </div> -->
+            <div class="row discount-amount" style="display: none; text-align: left; margin-left: 15px;">
+                <div class="col-xs-8">
+                    <p>
+                        Tổng giảm giá khuyến mãi
+                    </p>
+                </div>
+                <div class="col-xs-4" style="margin-left: -36px;">
+                    <p class="discount-amount-val"></p>
+                </div>
+            </div>
             <p style="float: left; margin-top: 5px; font-weight: bolder;">
                     {% include "vn/payment/section/membership_name.html" %}:  <span id="total_pay" style="color: #D40C17"></span>
             </p>
@@ -94,6 +104,6 @@
 </div>
 <style>
 .footer {
-    height: 150px!important;
+    height: 170px!important;
 }
 </style>

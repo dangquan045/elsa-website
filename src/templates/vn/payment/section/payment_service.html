@@ -82,6 +82,9 @@
                         $('#apply-discount-message').text(message);
                         $('#apply-discount-message').css("color", "green");
                         $('#apply-discount-message').show();
+                        let total_amount_discount = payment.price - data['new_price'];
+                        $('.discount-amount-val').text(total_amount_discount.toLocaleString('it-IT', {style: 'currency', currency: 'VND'}));
+                        $('.discount-amount').show();
                     } else {
                         let message = data['message'];
                         message = message.replace('Non-existed code', 'Mã giảm giá không tồn tại')
@@ -97,6 +100,8 @@
                         $('#apply-discount-message').text(message);
                         $('#apply-discount-message').css("color", "red");
                         $('#apply-discount-message').show();
+                        $('.discount-amount').hide();
+                        $('#total_pay').text(parseInt(payment.pay_price).toLocaleString('it-IT', {style: 'currency', currency: 'VND'}));
                     }
                 }
             );
