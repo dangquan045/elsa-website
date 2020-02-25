@@ -1,4 +1,5 @@
 {% load static %}
+{% load i18n %} 
 <!DOCTYPE html>
 <html dir="ltr" lang="en">
 <head>
@@ -72,6 +73,10 @@
 									<tr>
 										<td>Phí vận chuyển</td>
 										<td><span class="shipping-fee">Miễn Phí</span></td>
+									</tr>
+									<tr class="field-wrap">
+										<td><input id="discount-input" class="form-control" type="text" placeholder="{% trans 'Input your discount code' %}"></td>
+										<td><button id="discount-button" class="btn btn-info">{% trans "Apply" %}</button></td>
 									</tr>
 									<tr>
 										<td>Tổng tiền</td>
@@ -368,6 +373,7 @@
 	</main>
 	{% include "vn/quantity_payment/payoo_form.html" %}
 	{% include "vn/quantity_payment/momo_url.html" %}
+	{% include "vn/payment/section/payment_service.html" %}
 </body>
 <!-- End-body -->
 <script type="text/javascript" src="{% static "assets/js/validate_form.js" %}"></script>
