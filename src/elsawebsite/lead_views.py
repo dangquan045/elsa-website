@@ -46,6 +46,7 @@ class NewPayment(BaseLeadView):
     post_template = 'vn/pay_now_payment_POST.html'
     # post_template = 'vn/payment/pay_now_discount_template.html'
     paypal_ID = '2PJCQ3AV6RLFA'
+    check_discount_url = '/check-discount'
 
 
 @log_cookie_all_view_function
@@ -264,6 +265,41 @@ class DiscountAPI(BaseView):
         }
         return self.handle(data)
 
+class DiscountMultiAPI(DiscountAPI):
+    def handle(self, data):
+        discount_second = None
+        if data['voucher']:
+            discount_second = DiscountSecond(data['voucher'])
+            breakpoint()
+            if not discount_second.code:
+                return self.code_non_exist_response()
+        try:
+            can_apply, is_valid, new_price, message = False, False, data['price'], 'Non-existed code'
+            if discount_second:
+                can_apply = discount_second.code.can_apply(data['method'])
+                is_valid = discount_second.code.is_valid(data['discount_code'], data['currency'], data['lead_source'])
+                new_price = discount_second.price(data['discount_code'], data['currency'], data['membership'])
+                if data['membership'] in ('one_year_credit', 'lifetime_membership') \
+                        and data['method'] in ('payoo', 'momo') and data['currency'] == 'vnd':
+                    new_price = max(30000, new_price - 30000)
+                if is_valid and data['crm_id']:
+                    self.update_crm(data)
+
+            return JsonResponse({
+                'status_code': 'OK',
+                'can_apply': can_apply,
+                'is_valid': is_valid,
+                'new_price': new_price,
+                'message': is_valid if is_valid else message,
+                **self.generate_payment_params(is_valid, new_price, order_description, data)
+            })
+        except ValueError as e:
+            logger.debug(f'Discount Post :: Invalid code: {str(e)}')
+            return JsonResponse({
+                'status_code': 'OK',
+                'is_valid': False,
+                'message': str(e)
+            })
 
 class DiscountAPIPaypal(DiscountAPI):
     def generate_payment_params(self, is_valid, new_price, order_description, data):

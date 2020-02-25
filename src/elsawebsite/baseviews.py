@@ -504,6 +504,7 @@ class BaseLead(BaseView):
         return render(request, self.post_template,
                       {
                           'paypal_ID': self.paypal_ID,
+                          'check_discount_url': self.check_discount_url,
                           'membership': membership,
                           'name': name,
                           'email': email,

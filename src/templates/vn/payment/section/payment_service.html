@@ -49,13 +49,13 @@
                 method = 'bank'
             }
             $.post(
-                '/check-discount',
+                "{{check_discount_url}}" || '/check-discount',
                 {
                     'voucher': voucher,
                     'currency': 'vnd',
                     'discount_code': "{{discount_code}}",
                     'lead_source': "{{lead_source|default:''}}",
-                    'membership': "{{membership}}" || payment.information.membership,
+                    'membership': "{{membership}}" || quantity,
                     'price': payment.price,
                     'email': "{{email}}" || payment.information.email,
                     'phone': "{{phone}}" || payment.information.phone,

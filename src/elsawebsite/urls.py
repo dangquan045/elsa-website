@@ -129,6 +129,7 @@ urlpatterns = [
     # -----
     url(r"^new-payment-discount$", lead_views.NewPaymentDiscount.as_view(), name="new-payment-discount$"),
     url(r"^check-discount$", lead_views.DiscountAPI.as_view(), name="check-discount$"),
+    url(r"^check-discount-multi$", lead_views.DiscountMultiAPI.as_view(), name="check-discount-multi$"),
     url(r"^check-discount-paypal$", lead_views.DiscountAPIPaypal.as_view(), name="check-discount-paypal$"),
 
     # -----
