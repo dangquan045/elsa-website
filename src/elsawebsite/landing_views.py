@@ -140,7 +140,7 @@ class ElsaBDLandng(BaseLandingView):
 
 class ElsaVNSPECIALGOOGLE(BaseLandingView):
     get_template = 'vn/vn_alternate_options_google.html'
-    lead_source = 'DEV-TEST'
+    lead_source = 'LP02-google'
     url = '/vn-google'
     prefix = 'VNGOOGLE'
     # payment_url = '/new-payment-google'
