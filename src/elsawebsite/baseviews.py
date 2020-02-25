@@ -6,6 +6,7 @@ from django.http import HttpResponseRedirect, HttpResponse
 from django.shortcuts import render
 from django.utils.http import is_safe_url
 
+from elsawebsite.discount_plan import DiscountFirst
 from .exception import *
 from helper import profile as pf
 from influencers.models import Influencer
@@ -57,21 +58,17 @@ class BaseView(View):
 
     @staticmethod
     def get_amount(membership, *args, **kwargs):
-        amount_order = '1965000'
-        order_description = 'Khóa học nói tiếng Anh ELSA Speak không giới hạn'
-        if membership == 'one_year_credit':
-            order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 năm'
-            amount_order = '865000'
-        if membership == 'six_months_credit':
-            order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
-            amount_order = '489000'
-        if membership == 'three_months_credit':
-            order_description = 'Khóa học nói tiếng Anh ELSA Speak 3 tháng'
-            amount_order = '289000'
-        if membership == 'one_month_credit':
-            order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 tháng'
-            amount_order = '99000'
-        return order_description, amount_order
+        order_description, amount_order = BaseView.get_first_discount(membership, *args, **kwargs)
+        discount_payoo_momo = 0
+        if membership in ('one_year_credit', 'lifetime_membership'):
+            discount_payoo_momo = -30000
+        return order_description, int(amount_order) + discount_payoo_momo
+
+    @staticmethod
+    def get_first_discount(membership, discount_code='', currency=''):
+        discount_first = DiscountFirst(discount_code, currency)
+        _ = discount_first.get(membership)
+        return _['order_description'], _['discount_price']
 
     @staticmethod
     def generate_momo_url(*args, **kwargs):
@@ -349,22 +346,7 @@ class BasePaymentView(BaseView):
 class MultiMembership:
     @staticmethod
     def get_base_amount(membership, *args, **kwargs):
-        # return BaseView.get_amount(membership)
-        amount_order = '1995000'
-        order_description = 'Khóa học nói tiếng Anh ELSA Speak không giới hạn'
-        if membership == 'one_year_credit':
-            order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 năm'
-            amount_order = '895000'
-        if membership == 'six_months_credit':
-            order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
-            amount_order = '489000'
-        if membership == 'three_months_credit':
-            order_description = 'Khóa học nói tiếng Anh ELSA Speak 3 tháng'
-            amount_order = '289000'
-        if membership == 'one_month_credit':
-            order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 tháng'
-            amount_order = '99000'
-        return order_description, amount_order
+        return BaseView.get_first_discount(membership, *args, **kwargs)
 
     @staticmethod
     def break_memberships(membership):
@@ -381,7 +363,7 @@ class MultiMembership:
         result = {}
         discount_payoo_momo = 0
         for name in memberships:
-            order_description, amount_order = self.get_base_amount(name)
+            order_description, amount_order = self.get_base_amount(name, *args, **kwargs)
             result[name] = (order_description, amount_order)
             if name in ('one_year_credit', 'lifetime_membership'):
                 discount_payoo_momo = -30000
@@ -461,6 +443,7 @@ class BaseLead(BaseView):
         utm_content = request.POST.get('content', '')
         utm_term = request.POST.get('term', '')
 
+        currency = request.POST.get('currency', '')
         # -----------------------------
         new_param = {
             'campaign_id': request.POST.get('campaign_id'),
@@ -500,7 +483,7 @@ class BaseLead(BaseView):
                 logger.exception(f'Exception when send email with crm_id {crm_id}')
                 pass
 
-        order_description, amount_order = self.get_amount(membership)
+        order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
         return render(request, self.post_template,
                       {
                           'paypal_ID': self.paypal_ID,
@@ -547,10 +530,11 @@ class BaseLead(BaseView):
         record_id = request.GET.get('record_id', '')
         name = request.GET.get('name', '')
         phone = request.GET.get('phone', '')
-        discount_code = request.GET.get('discount_code', '')
+        discount_code = request.GET.get('discount_code', self.prefix_default)
+        currency = request.POST.get('currency', '')
         _type = request.GET.get('type', 'LEAD')
 
-        order_description, amount = self.get_amount(membership)
+        order_description, amount = self.get_amount(membership, discount_code=discount_code, currency=currency)
         try:
             return self.generate_momo_url(record_id, membership, amount, order_description,
                                           discount_code, email, phone, name, _type)

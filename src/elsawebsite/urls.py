@@ -45,9 +45,9 @@ urlpatterns = [
     url(r"^momo-fix$", payment_views.MomoFix.as_view(), name="momo-fix"),
     url(r"^payoo-fix$", payment_views.PayooFix.as_view(), name="payoo-fix"),
     url(r"^get-momo-url$", lead_views.MomoUrl.as_view(), name="get-momo-url"),
-    url(r"^get-momo-url-custom-price$", lead_views.MomoUrlCustomPrice.as_view(), name="get-momo-url-custom-price"),
+    # url(r"^get-momo-url-custom-price$", lead_views.MomoUrlCustomPrice.as_view(), name="get-momo-url-custom-price"),
     url(r"^get-payoo-form", lead_views.PayooForm.as_view(), name="get-payoo-form"),
-    url(r"^get-momo-url-event$", lead_views.MomoUrlEvent.as_view(), name="get-momo-url-event"),
+    # url(r"^get-momo-url-event$", lead_views.MomoUrlEvent.as_view(), name="get-momo-url-event"),
     url(r"^return_momo$", payment_views.MomoReturn.as_view(), name="return_momo"),
     url(r"^new-payment/thank-you/momo", payment_views.MomoReturn.as_view(), name="return_momo_get"),
     url(r"^notify_momo$", payment_views.MomoReturn.as_view(), name="notify_momo_post"),
@@ -117,19 +117,13 @@ urlpatterns = [
     url(r"^op1$", landing_views.OnlinePayment.as_view(), name="onlinepayment1"),
     url(r"^payment-noncod$", lead_views.PaymentNonCOD.as_view(), name="new-payment-noncod"),
 
-    # Pair campaign (LP) - payment custom price (Lead views)
+    # ----- quantity options
+    url(r"^quantity-payment", landing_views.QuantityPayment.as_view(), name="quantity-payment"),
+
     # -----
     # url(r"^vn-blackfriday$", views.ElsaVNCOD.as_view(), name="vn-cod"),
-    # url(r"^new-payment-cod-blackfriday$", lead_views.NewPaymentCODBlackFriday.as_view(), name="new-payment-black"),
     # url(r"^vn-newyeareve$", views.ElsaVNNewYear.as_view(), name="vn-newyeareve$"),
-    # url(r"^new-payment-newyeareve$", lead_views.NewPaymentNEWYEAREVE.as_view(), name="new-payment-newyeareve$"),
-    # -----
     url(r"^vn-google$", landing_views.ElsaVNSPECIALGOOGLE.as_view(), name="vn-google$"),
-    url(r"^new-payment-google$", lead_views.NewPaymentGoogle.as_view(), name="new-payment-google"),
-    # -----
-    url(r"^new-payment-discount$", lead_views.NewPaymentDiscount.as_view(), name="new-payment-discount$"),
-    url(r"^check-discount$", lead_views.DiscountAPI.as_view(), name="check-discount$"),
-    url(r"^check-discount-paypal$", lead_views.DiscountAPIPaypal.as_view(), name="check-discount-paypal$"),
 
     # -----
     # Influencers/partner
@@ -150,9 +144,11 @@ urlpatterns = [
     url(r"^ajax-check-lead", lead_views.AjaxCheckLead.as_view(), name="ajax-check-lead"),
     url(r"^check-payment", lead_views.CheckPayment.as_view(), name="check-payment"),
     url(r"^validate-payment", lead_views.ValidatePayment.as_view(), name="validate-payment"),
-    # ----- quantity options
-    url(r"^quantity-payment", lead_views.QuantityPayment.as_view(), name="quantity-payment"),
 
+    # -----
+    url(r"^new-payment-discount$", lead_views.NewPaymentDiscount.as_view(), name="new-payment-discount$"),
+    url(r"^check-discount$", lead_views.DiscountAPI.as_view(), name="check-discount$"),
+    url(r"^check-discount-paypal$", lead_views.DiscountAPIPaypal.as_view(), name="check-discount-paypal$"),
     # UTILITIES  -------------------------------------------------------------------------------------------------------
     url(r"^zoho$", utilities_views.Zoho.as_view(), name="zoho"),
     url(r"^giaohang$", utilities_views.GiaoHang.as_view(), name="giaohang"),

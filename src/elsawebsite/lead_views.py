@@ -49,51 +49,6 @@ class NewPayment(BaseLeadView):
 
 
 @log_cookie_all_view_function
-class NewPaymentGoogle(NewPayment):
-    def get_amount(self, membership, *args, **kwargs):
-        amount_order = '1965000'  # reduced 30k
-        order_description = 'Khóa học nói tiếng Anh ELSA Speak Không giới hạn'
-        if membership == 'one_year_credit':
-            order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 năm'
-            amount_order = '765000'  # reduced 30k
-        if membership == 'six_months_credit':
-            order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
-            amount_order = '439000'
-        if membership == 'three_months_credit':
-            order_description = 'Khóa học nói tiếng Anh ELSA Speak 3 tháng'
-            amount_order = '289000'
-        if membership == 'one_month_credit':
-            order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 tháng'
-            amount_order = '99000'
-        return order_description, amount_order
-
-
-@log_cookie_all_view_function
-class NewPaymentNEWYEAREVE(NewPayment):
-    """
-        For boosting revenue
-    """
-    allow_paypal = False
-
-    def get_amount(self, membership, *args, **kwargs):
-        amount_order = '1965000'
-        order_description = 'Khóa học nói tiếng Anh ELSA Speak Không giới hạn'
-        if membership == 'one_year_credit':
-            order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 năm'
-            amount_order = '597000'
-        if membership == 'six_months_credit':
-            order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
-            amount_order = '489000'
-        if membership == 'three_months_credit':
-            order_description = 'Khóa học nói tiếng Anh ELSA Speak 3 tháng'
-            amount_order = '289000'
-        if membership == 'one_month_credit':
-            order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 tháng'
-            amount_order = '99000'
-        return order_description, amount_order
-
-
-@log_cookie_all_view_function
 class NewPaymentSendo(NewPayment):
     """
         For boosting revenue
@@ -102,41 +57,7 @@ class NewPaymentSendo(NewPayment):
     not_allow_cod = True
 
 
-@log_cookie_all_view_function
-class NewPaymentCODBlackFriday(NewPayment):
-    """
-    Black Friday special prices
-    For COD only
-    """
-    post_template = 'vn/pay_now_no_online_payment_POST.html'
-
-    def get_amount(self, membership, *args, **kwargs):
-        amount_order = '1965000'
-        order_description = 'Khóa học nói tiếng Anh ELSA Speak Không giới hạn'
-        if membership == 'one_year_credit':
-            order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 năm'
-            amount_order = '537000'
-        if membership == 'six_months_credit':
-            order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
-            amount_order = '489000'
-        if membership == 'three_months_credit':
-            order_description = 'Khóa học nói tiếng Anh ELSA Speak 3 tháng'
-            amount_order = '289000'
-        if membership == 'one_month_credit':
-            order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 tháng'
-            amount_order = '99000'
-        return order_description, amount_order
-
-
 class DiscountAPI(BaseView):
-
-    # def check_price(self, data):
-    #     order_description, amount_order = self.get_amount(data['membership'])
-    #     if not data['price']:
-    #         data['price'] = amount_order
-    #     if float(amount_order) > float(data['price']):
-    #         return False
-    #     return True
 
     def update_crm(self, data):
         if data['type'] == 'LEAD':
@@ -300,23 +221,29 @@ class NewPaymentDiscount(NewPayment):
     lead_source_default = 'Affiliate'
     prefix_default = 'INFVN'
 
-    # def get(self, request):
-    # # To test
-    #     return render(request, self.post_template,
-    #           {
-    #               'paypal_ID': 'paypal_ID',
-    #               'membership': 'lifetime_membership',
-    #               'name': 'Hung',
-    #               'email': 'hung.vu@elsanow.io',
-    #               'type': 'LEAD',
-    #               'phone': '0814538798',
-    #               'record_id': '3360854000042031850',
-    #               'lead_source': 'LP1',
-    #               'discount_code': 'LP1',
-    #               'payoo_checksum': 'payoo_checksum',
-    #               'order_for_payoo': 'order_for_payoo',
-    #               'is_mobile': False,
-    #           })
+    #     def get(self, request):
+    #         # To test
+    #         membership = 'one_year_credit'
+    #         discount_code = 'VNGOOGLE'
+    #         currency = 'vnd'
+    #         order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
+    #         return render(request, self.post_template,
+    #               {
+    #                   'paypal_ID': 'paypal_ID',
+    #                   'membership': membership,
+    #                   'price': int(amount_order),
+    #                   'name': 'Hung',
+    #                   'email': 'hung.vu@elsanow.io',
+    #                   'type': 'LEAD',
+    #                   'phone': '0814538798',
+    #                   'record_id': '3360854000042031850',
+    #                   'lead_source': 'VNGOOGLE',
+    #                   'discount_code': 'VNGOOGLE',
+    #                   'payoo_checksum': 'payoo_checksum',
+    #                   'order_for_payoo': 'order_for_payoo',
+    #                   'allow_discount': self.allow_discount,
+    #                   'is_mobile': False,
+    #               })
 
 
 @log_cookie_all_view_function
@@ -342,56 +269,6 @@ class MomoUrl(BaseLeadView):
     pass
 
 
-class MomoUrlCustomPrice(MomoUrl):
-    """
-    GET: api to get momo_url with custom price
-    """
-    def get_momo_pay_url(self, request):
-        membership = request.GET.get('membership', '')
-        email = request.GET.get('email', '')
-        record_id = request.GET.get('record_id', '')
-        name = request.GET.get('name', '')
-        phone = request.GET.get('phone', '')
-        discount_code = request.GET.get('discount_code', '')
-        _type = request.GET.get('type', 'LEAD')
-
-        order_description, amount = self.get_amount(membership)
-        _amount = str(request.GET.get('price', amount))
-        if _amount < amount:  # only allow bigger custom price
-            return 'https://elsaspeak.com'
-        else:
-            amount = _amount
-        try:
-            return self.generate_momo_url(record_id, membership, amount, order_description,
-                                          discount_code, email, phone, name, _type)
-        except Exception as e:
-            logger.error('Exception call momo url {}'.format(e))
-            return 'https://elsaspeak.com'
-
-
-class MomoUrlEvent(MomoUrl):
-    """
-    GET: api to get momo_url with special price
-    """
-    @staticmethod
-    def get_amount(membership, *args, **kwargs):
-        amount = '1795000'
-        order_description = 'Khóa học nói tiếng Anh ELSA Speak Không giới hạn'
-        if membership == 'one_year_credit':
-            order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 năm'
-            amount = '659000'
-        if membership == 'six_months_credit':
-            order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
-            amount = '489000'
-        if membership == 'three_months_credit':
-            order_description = 'Khóa học nói tiếng Anh ELSA Speak 3 tháng'
-            amount = '289000'
-        if membership == 'one_month_credit':
-            order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 tháng'
-            amount = '99000'
-        return order_description, amount
-
-
 class PayooForm(BaseLeadView):
     http_method_names = ['get']
     get_api = 'gen payoo params form'
@@ -403,9 +280,10 @@ class PayooForm(BaseLeadView):
         name = request.GET.get('name', '')
         phone = request.GET.get('phone', '')
         discount_code = request.GET.get('discount_code', '')
+        currency = request.POST.get('currency', '')
         _type = request.GET.get('type', 'LEAD')
 
-        order_description, amount_order = self.get_amount(membership)
+        order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
         return HttpResponse(json.dumps(self.generate_payoo_params(amount_order,
                                                                   order_description, membership, name, phone,
                                                                   email, record_id, discount_code, data_type=_type)
@@ -435,6 +313,7 @@ class PaymentDeal(BaseLead):
         if deal_info:
             logger.info("User payment by Deal, deal info: %s" % deal_info)
             discount_code = 'TELVI'
+            currency = 'vnd'
             try:
                 customer_info = zoho.get_info_from_contact_zoho(deal_info['Contact_Name']['id'])
                 membership = 'lifetime_membership'
@@ -461,7 +340,7 @@ class PaymentDeal(BaseLead):
                 logger.exception('PaymentDeal')
                 return HttpResponseRedirect(redirect_url)
 
-            order_description, amount_order = self.get_amount(membership)
+            order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
             # order_for_payoo = self.generate_payoo_order(amount_order, order_description, membership, name, phone, email,
             #                                             deal_id, discount_code)
             #
@@ -512,6 +391,7 @@ class PaymentLead(BaseLead):
         if lead_info:
             logger.info("User payment by Lead, lead info: %s" % lead_info)
             discount_code = 'TELVI'
+            currency = 'vnd'
             try:
                 json_data = json.loads(lead_info)["data"][0]
                 email = json_data.get('Email')
@@ -529,7 +409,7 @@ class PaymentLead(BaseLead):
                 logger.exception('PaymentLead')
                 return HttpResponseRedirect(redirect_url)
 
-            order_description, amount_order = self.get_amount(membership)
+            order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
             return render(request, self.get_template,
                           {
                               'paypal_ID': self.paypal_ID,
@@ -650,34 +530,3 @@ class ValidatePayment(BaseView):
                 'validate_status': validate_info['status'],
                 'message': validate_info['message']
             })
-
-
-class QuantityPayment(BaseView):
-    def get(self, request):
-        lead_source = request.GET.get('lead_source', 'QUANTITY')
-        member_quantity = request.GET.get('member_quantity', '{"lifetime_membership":"1"}')
-        member_quantity_json = json.loads(member_quantity)
-        prefix = DEFAULT_PREFIX
-        facebook_adset = request.GET.get('utm_medium', '')
-        source = request.GET.get('utm_source', '')
-        campaign = request.GET.get('utm_campaign', '')
-        term = request.GET.get('utm_term')
-        content = request.GET.get('utm_content')
-        logger.info(f"User visit landing page from adset: {facebook_adset} - "
-                    f"source: {source} - campaign: {campaign} - term: {term} - content: {content}")
-        params_dict = { "facebook_adset": facebook_adset,
-                        "source": source,
-                        "campaign": campaign,
-                        "content": content,
-                        "term": term,
-                        "member_quantity": member_quantity_json,
-                        # -----------------------------
-                        'campaign_id': request.GET.get('campaign_id'),
-                        'adset_id': request.GET.get('adset_id'),
-                        'ad_id': request.GET.get('ads_id'),
-                        # -----------------------------
-                        "discount_code": prefix,
-                        "lead_source": lead_source,
-                        'elsa_info': ELSA_INFO
-                    }
-        return render(request, template_name='vn/quantity_payment/option-1.html', context=params_dict)
