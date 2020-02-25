@@ -68,7 +68,7 @@ class DiscountAPI(BaseView):
     @staticmethod
     def update_crm_deal(data):
         # update lead to database
-        zoho.update_crm_field_deal(data['crm_id'], 'Discount Code', data['voucher'])
+        zoho.update_crm_field_deal(data['crm_id'], 'Discount_Code', data['voucher'])
 
     @staticmethod
     def update_crm_lead(data):
@@ -80,7 +80,7 @@ class DiscountAPI(BaseView):
             lead.save()
         except Exception as e:
             logger.exception('update lead utm_source database fail')
-        zoho.update_crm_field_lead(data['crm_id'], 'Discount Code', data['voucher'])
+        zoho.update_crm_field_lead(data['crm_id'], 'Discount_Code', data['voucher'])
 
     @staticmethod
     def check_first_price(data):
