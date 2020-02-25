@@ -58,22 +58,11 @@ class BaseView(View):
 
     @staticmethod
     def get_amount(membership, *args, **kwargs):
-        return BaseView.get_first_discount(membership, *args, **kwargs)
-        # amount_order = '1965000'
-        # order_description = 'Khóa học nói tiếng Anh ELSA Speak không giới hạn'
-        # if membership == 'one_year_credit':
-        #     order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 năm'
-        #     amount_order = '865000'
-        # if membership == 'six_months_credit':
-        #     order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
-        #     amount_order = '489000'
-        # if membership == 'three_months_credit':
-        #     order_description = 'Khóa học nói tiếng Anh ELSA Speak 3 tháng'
-        #     amount_order = '289000'
-        # if membership == 'one_month_credit':
-        #     order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 tháng'
-        #     amount_order = '99000'
-        # return order_description, amount_order
+        order_description, amount_order = BaseView.get_first_discount(membership, *args, **kwargs)
+        discount_payoo_momo = 0
+        if membership in ('one_year_credit', 'lifetime_membership'):
+            discount_payoo_momo = -30000
+        return order_description, int(amount_order) + discount_payoo_momo
 
     @staticmethod
     def get_first_discount(membership, discount_code='', currency=''):
@@ -358,21 +347,6 @@ class MultiMembership:
     @staticmethod
     def get_base_amount(membership, *args, **kwargs):
         return BaseView.get_first_discount(membership, *args, **kwargs)
-        # amount_order = '1995000'
-        # order_description = 'Khóa học nói tiếng Anh ELSA Speak không giới hạn'
-        # if membership == 'one_year_credit':
-        #     order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 năm'
-        #     amount_order = '895000'
-        # if membership == 'six_months_credit':
-        #     order_description = 'Khóa học nói tiếng Anh ELSA Speak 6 tháng'
-        #     amount_order = '489000'
-        # if membership == 'three_months_credit':
-        #     order_description = 'Khóa học nói tiếng Anh ELSA Speak 3 tháng'
-        #     amount_order = '289000'
-        # if membership == 'one_month_credit':
-        #     order_description = 'Khóa học nói tiếng Anh ELSA Speak 1 tháng'
-        #     amount_order = '99000'
-        # return order_description, amount_order
 
     @staticmethod
     def break_memberships(membership):
