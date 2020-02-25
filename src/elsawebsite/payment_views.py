@@ -828,18 +828,19 @@ class MomoFix(BasePaymentViewVN):
 		phone = data.get('phone')
 		membership = data.get('membership')
 		_type = data.get('type', _type)
-		order_description, amount_order = self.get_amount(membership)
+		discount_code = data.get('discount_code', 'TELVI')
+		currency = 'vnd'
+		if data.get('requestId'):
+			membership, phone, customer_email, discount_code, price_reducing_code, _type = payment_portal.MomoTweak.break_info(
+				data.get('requestId'))
+		order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
 		vnd_amount = amount_order
 		total_amount = self.convert_to_usd(amount_order, currency='vnd')
 		discount_percent = self.get_discount_percent(membership, amount_order)
 		price_reducing_code = ''
-		if data.get('requestId'):
-			membership, phone, customer_email, discount_code, price_reducing_code, _type = payment_portal.MomoTweak.break_info(
-				data.get('requestId'))
 		if count_discount_code_applied:
 			self.code_applied(price_reducing_code)
 		discount_code = 'TELVIMO'
-
 		voucher_dict = self.gen_voucher_list(membership, 1, discount_percent, discount_code, total_amount, price_reducing_code=price_reducing_code)
 		print(voucher_dict)
 		now = datetime.datetime.now()
@@ -910,14 +911,17 @@ class PayooFix(BasePaymentViewVN):
 		phone = data.get('phone')
 		membership = data.get('membership')
 		_type = data.get('type', _type)
-		order_description, amount_order = self.get_amount(membership)
+		discount_code = data.get('discount_code', 'TELVI')
+		currency = 'vnd'
+		if _:
+			membership, phone, customer_email, discount_code, price_reducing_code, data_type, name = payment_portal.PayooTweak.break_info(
+				_)
+		order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
 		vnd_amount = amount_order
 		total_amount = self.convert_to_usd(amount_order, currency='vnd')
 		discount_percent = self.get_discount_percent(membership, amount_order)
 		price_reducing_code = ''
-		if _:
-			membership, phone, customer_email, discount_code, price_reducing_code, data_type, name = payment_portal.PayooTweak.break_info(
-				_)
+
 		if count_discount_code_applied:
 			self.code_applied(price_reducing_code)
 		discount_code = 'TELVIPA'

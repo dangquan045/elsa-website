@@ -52,6 +52,8 @@ class Plans:
 
     def __init__(self):
         self.register_new_plan('INFVN', 'TELVI')
+        self.register_new_plan('APPVI', 'TELVI')
+        self.register_new_plan('BD', 'TELVI')
         self.register_new_plan('INFEN', 'GLOBAL',
                                discount_percent=create_info([79, 40, 0, 0, 0]),
                                discount_prices=create_info([98.99, 44.99, 33.99, 13.99, 4.99])
@@ -59,6 +61,23 @@ class Plans:
         self.register_new_plan('BDUNYTH', 'BDSEACTH',
                                discount_percent=create_info([79, 50, 0, 25, 25]),
                                discount_prices=create_info([2973, 799, 1599, 389, 149]),
+                               )
+        self.register_new_plan('VNGOOGLE', 'TELVI',
+                               discount_percent=create_info([79, 20, 10, 0, 0]),
+                               discount_prices=create_info([1995000, 795000, 439000, 289000, 99000])
+                               )
+
+        self.register_new_plan('NEWYEAREVE', 'TELVI',
+                               discount_percent=create_info([79, 20, 10, 0, 0]),
+                               discount_prices=create_info([1995000, 627000, 439000, 289000, 99000])
+                               )
+        self.register_new_plan('EVENT', 'TELVI',
+                               discount_percent=create_info([79, 20, 10, 0, 0]),
+                               discount_prices=create_info([1825000, 689000, 439000, 289000, 99000])
+                               )
+        self.register_new_plan('VNFRIDAY', 'TELVI',
+                               discount_percent=create_info([79, 20, 10, 0, 0]),
+                               discount_prices=create_info([1995000, 567000, 439000, 289000, 99000])
                                )
 
     def register_new_plan(self, code, parent_plan, discount_prices=None, discount_percent=None):
@@ -86,6 +105,7 @@ class DiscountFirst:
             if currency not in plans.DEFAULT_DISCOUNT_PLAN:
                 currency = 'vnd'
             discount_code = plans.DEFAULT_DISCOUNT_PLAN[currency]
+
         self.plan = plans.ALL_DISCOUNT_PLAN[discount_code]
 
     def get(self, membership):
