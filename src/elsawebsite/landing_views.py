@@ -1,3 +1,4 @@
+import json
 import logging
 from django.shortcuts import render
 from django.views import View
@@ -28,7 +29,33 @@ class BaseLandingView(View):
     url = ''
     extra_param = {}
 
+    def get_extra_param(self, request):
+        return {}
+
+    def get_basic_param(self, request):
+        facebook_adset = request.GET.get('utm_medium', '')
+        source = request.GET.get('utm_source', '')
+        campaign = request.GET.get('utm_campaign', '')
+        term = request.GET.get('utm_term')
+        content = request.GET.get('utm_content')
+        logger.info(f"User visit landing page {self.url} from adset: {facebook_adset} - "
+                    f"source: {source} - campaign: {campaign} - term: {term} - content: {content}")
+        return {
+            "facebook_adset": facebook_adset,
+            "source": source,
+            "campaign": campaign,
+            "content": content,
+            "term": term,
+            # -----------------------------
+            'campaign_id': request.GET.get('campaign_id'),
+            'adset_id': request.GET.get('adset_id'),
+            'ad_id': request.GET.get('ads_id'),
+        }
+
     def get_discount_code(self, request):
+        discount_code = request.GET.get('discount_code')
+        if discount_code:
+            return discount_code
         return self.prefixes.get(request.LANGUAGE_CODE, self.prefix)
 
     def get_prices(self, request):
@@ -38,31 +65,27 @@ class BaseLandingView(View):
         return discoun_first.plan
 
     def get(self, request):
-        facebook_adset = request.GET.get('utm_medium', '')
-        source = request.GET.get('utm_source', '')
-        campaign = request.GET.get('utm_campaign', '')
-        term = request.GET.get('utm_term')
-        content = request.GET.get('utm_content')
-        logger.info(f"User visit landing page {self.url} from adset: {facebook_adset} - "
-                    f"source: {source} - campaign: {campaign} - term: {term} - content: {content}")
-        return render(request, self.get_template, {"facebook_adset": facebook_adset,
-                                                    "source": source,
-                                                    "campaign": campaign,
-                                                    "content": content,
-                                                    "term": term,
-                                                    # -----------------------------
-                                                    'campaign_id': request.GET.get('campaign_id'),
-                                                    'adset_id': request.GET.get('adset_id'),
-                                                    'ad_id': request.GET.get('ads_id'),
+        return render(request, self.get_template, {**self.get_basic_param(request),
+                                                   **self.get_extra_param(request),
                                                     # -----------------------------
                                                     "discount_code": self.get_discount_code(request),
-                                                    "lead_source": self.lead_source,
+                                                    "lead_source": request.GET.get('lead_source', self.lead_source),
                                                     'payment_url': self.payment_url,
                                                     'elsa_info': ELSA_INFO,
                                                     **self.extra_param,
                                                     'prices': self.get_prices(request),
                                                     'order_description': ORDER_DESCRIPTION.get(request.LANGUAGE_CODE)
                                                     })
+
+
+class QuantityPayment(BaseLandingView):
+    get_template = 'vn/quantity_payment/option-1.html'
+    lead_source = 'QUANTITY'
+
+    def get_extra_param(self, request):
+        member_quantity = request.GET.get('member_quantity', '{"lifetime_membership":"1"}')
+        member_quantity_json = json.loads(member_quantity)
+        return {'member_quantity': member_quantity_json}
 
 
 class ElsaVN(BaseLandingView):
@@ -79,8 +102,9 @@ class NhatNgheTinh(ElsaVN):
 # class ElsaVNCOD(BaseLandingView):
 #     template = 'vn/new_index_cod.html'
 #     lead_source = "Promo-BlackFri"
-#     payment_url = '/new-payment-cod-blackfriday'
+#     prefix = 'VNFRIDAY'
 #     url = '/vn-blackfriday'
+#     # payment_url = '/new-payment-cod-blackfriday'
 
 
 class LandingPageDiscount(BaseLandingView):
@@ -116,9 +140,10 @@ class ElsaBDLandng(BaseLandingView):
 
 class ElsaVNSPECIALGOOGLE(BaseLandingView):
     get_template = 'vn/vn_alternate_options_google.html'
-    lead_source = 'LP02-google'
+    lead_source = 'DEV-TEST'
     url = '/vn-google'
-    payment_url = '/new-payment-google'
+    prefix = 'VNGOOGLE'
+    # payment_url = '/new-payment-google'
 
 
 class Adgo(BaseLandingView):
