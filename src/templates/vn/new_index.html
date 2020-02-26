@@ -867,6 +867,7 @@
 								<input type="hidden" name="term" value="{{term}}">
 								<input type="hidden" name="content" value="{{content}}">
 								<input type="hidden" name="discount_code" value="{{discount_code}}">
+								<input type="hidden" name="currency" value="{{currency}}">
 								<!-- new variable -->
 								<input type="hidden" name="campaign_id" value="{{campaign_id|default:''}}">
 								<input type="hidden" name="adset_id" value="{{adset_id|default:''}}">
@@ -1072,7 +1073,7 @@
 				}
 		</style>
     <script>
-
+	console.log("{{display_discount}}");
 
     function getParam(p) {
       var match = RegExp('[?&]' + p + '=([^&]*)').exec(window.location.search);
