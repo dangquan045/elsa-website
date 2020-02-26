@@ -40,6 +40,17 @@ log_cookie_all_view_function = pf.create_log_cookie_decorator_for_class(logger=l
 
 class BaseView(View):
     @staticmethod
+    def display_discount(prefix='', currency='', lead_source=''):
+        discount_codes = {'payoo': 'PAYOO50'}
+        codes = {method: DiscountCode.get(discount_codes[method]) for method in discount_codes}
+        data = {method: {
+            'can_apply': codes[method].is_valid_silent(prefix, currency, lead_source, method=method)
+                         and codes[method].is_available(),
+            'value': discount_codes[method]
+        } for method in codes if codes[method]}
+        return data
+
+    @staticmethod
     def code_applied(price_reducing_code):
         if price_reducing_code:
             DiscountCode.count_apply(price_reducing_code)
@@ -99,13 +110,16 @@ class BaseView(View):
         except Exception as e:
             logger.exception(f"Failed saving lead (id {record_id})")
 
-    def update_lead_address_crm(self, *args, **kwargs):
+    @staticmethod
+    def update_lead_address_crm(*args, **kwargs):
         return zoho.update_lead_address(*args, **kwargs)
 
-    def create_lead_crm(self, *args, **kwargs):
+    @staticmethod
+    def create_lead_crm(*args, **kwargs):
         return zoho.create_lead_crm(*args, **kwargs)
 
-    def create_lead_database(self, name, phone, email, lead_source, membership,
+    @staticmethod
+    def create_lead_database(name, phone, email, lead_source, membership,
                              facebook_adset='', utm_source='', utm_campaign='', utm_content='', utm_term='',
                              gclid_field='', **kwargs):
         lead = Leads(
@@ -121,7 +135,8 @@ class BaseView(View):
 
         return lead
 
-    def create_lead_fake(self, crm_id_fake, name, phone, email, lead_source, membership,
+    @staticmethod
+    def create_lead_fake(crm_id_fake, name, phone, email, lead_source, membership,
                         facebook_adset='', utm_source='', utm_campaign='', utm_content='', utm_term='',
                         gclid_field='', extra_crmid= '', **kwargs):
         lead = LeadsFake(
@@ -136,9 +151,9 @@ class BaseView(View):
             logger.error(f"Fail sync lead fake to database {str(e)}")
 
         return lead
-    # end
 
-    def check_phone_submit(self, phone, lead_source=''):
+    @staticmethod
+    def check_phone_submit(phone, lead_source=''):
         """
         Check if this phone has submit today
         """
@@ -168,7 +183,8 @@ class BaseView(View):
         else:
             raise ValueError('no record id')
 
-    def update_lead_package(self, lead, membership):
+    @staticmethod
+    def update_lead_package(lead, membership):
         try:
             if lead.membership != membership:
                 zoho.update_crm_field_lead(lead.CRMID, 'Package', membership)
@@ -177,7 +193,8 @@ class BaseView(View):
         except:
             pass
 
-    def validate_form(self, phone, name):
+    @staticmethod
+    def validate_form(phone, name):
         # ------------ Validate Form ----------
         message = []
         validate_status = True
@@ -509,6 +526,7 @@ class BaseLead(BaseView):
                           'allow_discount': self.allow_discount,
                           'allow_paypal': self.allow_paypal,
                           'not_allow_cod': self.not_allow_cod,
+                          'display_discount': self.display_discount(prefix=discount_code, currency=currency, lead_source=lead_source),
                       })
 
     @pf.run_async_in_thread # to avoid customers have to wait to long

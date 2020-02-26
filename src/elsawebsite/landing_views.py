@@ -1,5 +1,7 @@
 import json
 import logging
+
+from django.conf import settings
 from django.shortcuts import render
 from django.views import View
 
@@ -64,12 +66,15 @@ class BaseLandingView(View):
         discoun_first = DiscountFirst(discount_code, currency)
         return discoun_first.plan
 
+    def get_lead_source(self, request):
+        return request.GET.get('lead_source', self.lead_source) if settings.ENVIRON == 'PROD' else 'DEV-TEST'
+
     def get(self, request):
         return render(request, self.get_template, {**self.get_basic_param(request),
                                                    **self.get_extra_param(request),
                                                     # -----------------------------
                                                     "discount_code": self.get_discount_code(request),
-                                                    "lead_source": request.GET.get('lead_source', self.lead_source),
+                                                    "lead_source": self.get_lead_source(request),
                                                     'payment_url': self.payment_url,
                                                     'elsa_info': ELSA_INFO,
                                                     **self.extra_param,

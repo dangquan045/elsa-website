@@ -47,6 +47,33 @@ class NewPayment(BaseLeadView):
     # post_template = 'vn/payment/pay_now_discount_template.html'
     paypal_ID = '2PJCQ3AV6RLFA'
 
+    # def get(self, request):
+    #     # To test
+    #     membership = 'one_year_credit'
+    #     discount_code = 'TELVI'
+    #     currency = 'vnd'
+    #     lead_source = 'DEV-TEST'
+    #     order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
+    #     return render(request, self.post_template,
+    #           {
+    #               'paypal_ID': 'paypal_ID',
+    #               'membership': membership,
+    #               'price': int(amount_order),
+    #               'name': 'Hung',
+    #               'email': 'hung.vu@elsanow.io',
+    #               'type': 'LEAD',
+    #               'phone': '0814538798',
+    #               'record_id': '3360854000042031850',
+    #               'lead_source': lead_source,
+    #               'discount_code': discount_code,
+    #               'payoo_checksum': 'payoo_checksum',
+    #               'order_for_payoo': 'order_for_payoo',
+    #               'allow_discount': self.allow_discount,
+    #               'is_mobile': False,
+    #               'display_discount': self.display_discount(prefix=discount_code, currency=currency,
+    #                                                         lead_source=lead_source),
+    #               })
+
 
 @log_cookie_all_view_function
 class NewPaymentSendo(NewPayment):
@@ -220,30 +247,6 @@ class NewPaymentDiscount(NewPayment):
     utm_source_default = 'HANASLEXIS'  # this is first Affiliate using discount code feature
     lead_source_default = 'Affiliate'
     prefix_default = 'INFVN'
-
-    #     def get(self, request):
-    #         # To test
-    #         membership = 'one_year_credit'
-    #         discount_code = 'VNGOOGLE'
-    #         currency = 'vnd'
-    #         order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
-    #         return render(request, self.post_template,
-    #               {
-    #                   'paypal_ID': 'paypal_ID',
-    #                   'membership': membership,
-    #                   'price': int(amount_order),
-    #                   'name': 'Hung',
-    #                   'email': 'hung.vu@elsanow.io',
-    #                   'type': 'LEAD',
-    #                   'phone': '0814538798',
-    #                   'record_id': '3360854000042031850',
-    #                   'lead_source': 'VNGOOGLE',
-    #                   'discount_code': 'VNGOOGLE',
-    #                   'payoo_checksum': 'payoo_checksum',
-    #                   'order_for_payoo': 'order_for_payoo',
-    #                   'allow_discount': self.allow_discount,
-    #                   'is_mobile': False,
-    #               })
 
 
 @log_cookie_all_view_function

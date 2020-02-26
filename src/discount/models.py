@@ -97,6 +97,14 @@ class DiscountCode(models.Model):
             raise OutOfNumber(f'The discount code {self.code} is out of number')
         return self.message
 
+    def is_valid_silent(self, prefix, currency, lead_source, method=''):
+        try:
+            if method and not self.can_apply(method):
+                return False
+            return self.is_valid(prefix, currency, lead_source)
+        except:
+            return False
+
     @staticmethod
     def reduce_money(price, reduce_amount):
         try:
