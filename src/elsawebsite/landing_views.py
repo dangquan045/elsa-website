@@ -77,8 +77,9 @@ class BaseLandingView(BaseView):
         return render(request, self.get_template, {**self.get_basic_param(request),
                                                    **self.get_extra_param(request),
                                                     # -----------------------------
-                                                    "discount_code": self.get_discount_code(request),
-                                                    "lead_source": self.get_lead_source(request),
+                                                    "discount_code": discount_code,
+                                                    "lead_source": lead_source,
+                                                   'currency': currency,
                                                     'payment_url': self.payment_url,
                                                     'elsa_info': ELSA_INFO,
                                                     **self.extra_param,
