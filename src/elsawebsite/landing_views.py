@@ -3,10 +3,11 @@ import logging
 
 from django.conf import settings
 from django.shortcuts import render
+from django.utils import translation
 from django.views import View
 
 from elsawebsite.baseviews import BaseView
-from elsawebsite.utils import ELSA_INFO
+from elsawebsite.utils import ELSA_INFO, set_vi_language
 from elsawebsite.discount_plan import DiscountFirst, ORDER_DESCRIPTION
 
 logger = logging.getLogger('logdna')
@@ -24,6 +25,7 @@ class BaseLandingView(BaseView):
     payment_url = DEFAULT_PAYMENT
     prefix = DEFAULT_PREFIX
     currency = 'vnd'
+    lang = ''  # no specific language
     currencies = {
         'vi': 'vnd',
         'en': 'usd',
@@ -70,7 +72,15 @@ class BaseLandingView(BaseView):
     def get_lead_source(self, request):
         return request.GET.get('lead_source', self.lead_source) if settings.ENVIRON == 'PROD' else 'DEV-TEST'
 
+    def set_lang(self, request, lang=''):
+        if not lang:
+            set_vi_language(request)
+        else:
+            translation.activate(lang)
+            request.session[translation.LANGUAGE_SESSION_KEY] = lang
+
     def get(self, request):
+        self.set_lang(request, self.lang)
         discount_code = self.get_discount_code(request)
         lead_source = self.get_lead_source(request)
         currency = self.currencies.get(request.LANGUAGE_CODE, self.currency)
@@ -94,6 +104,7 @@ class BaseLandingView(BaseView):
 class QuantityPayment(BaseLandingView):
     get_template = 'vn/quantity_payment/option-1.html'
     lead_source = 'QUANTITY'
+    lang = 'vi'
 
     def get_extra_param(self, request):
         member_quantity = request.GET.get('member_quantity', '{"lifetime_membership":"1"}')
@@ -105,6 +116,7 @@ class ElsaVN(BaseLandingView):
     get_template = 'vn/new_index.html'
     lead_source = "LP1"
     url = '/vn'
+    lang = 'vi'
 
 
 class NhatNgheTinh(ElsaVN):
@@ -136,12 +148,14 @@ class ElsaVNAT(BaseLandingView):
     get_template = 'vn/vn_at.html'
     lead_source = "AT"
     url = '/vn-at'
+    lang = 'vi'
 
 
 class ElsaVNSPECIAL(BaseLandingView):
     get_template = 'vn/vn_alternate_options.html'
     lead_source = 'LP2'
     url = '/vn-special'
+    lang = 'vi'
 
 
 class ElsaBDLandng(BaseLandingView):
@@ -149,6 +163,7 @@ class ElsaBDLandng(BaseLandingView):
     lead_source = 'LP2'
     url = '/bd'
     prefix = 'BD'
+    lang = 'vi'
 
 
 class ElsaVNSPECIALGOOGLE(BaseLandingView):
@@ -156,6 +171,7 @@ class ElsaVNSPECIALGOOGLE(BaseLandingView):
     lead_source = 'LP02-google'
     url = '/vn-google'
     prefix = 'VNGOOGLE'
+    lang = 'vi'
     # payment_url = '/new-payment-google'
 
 
@@ -164,6 +180,7 @@ class Adgo(BaseLandingView):
     lead_source = "OP"
     url = '/op'
     payment_url = NON_COD_PAYMENT
+    lang = 'vi'
 
 
 class OnlinePayment(BaseLandingView):
@@ -171,27 +188,32 @@ class OnlinePayment(BaseLandingView):
     lead_source = "OP1"
     url = '/op1'
     payment_url = NON_COD_PAYMENT
+    lang = 'vi'
 
 
 class FamilyPromotion(BaseLandingView):
     get_template = 'vn/family_promotion.html'
     lead_source = "lp5-bame"
     url = '/lp5-bame'
+    lang = 'vi'
 
 
 class LearnWithAI(BaseLandingView):
     get_template = 'vn/learn_with_ai.html'
     lead_source = "LP08"
     url = '/hoctienganhvoiai'
+    lang = 'vi'
 
 
 class SpeakWithAI(BaseLandingView):
     get_template = 'vn/speak_with_ai.html'
     lead_source = "LP10"
     url = '/noitienganhvoiai'
+    lang = 'vi'
 
 
 class LearningEnglish(BaseLandingView):
     get_template = 'vn/lp12_chuantienganh.html'
     lead_source = "LP12"
     url = '/chuantienganh'
+    lang = 'vi'
