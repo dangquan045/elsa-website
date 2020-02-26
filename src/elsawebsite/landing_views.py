@@ -75,9 +75,11 @@ class BaseLandingView(BaseView):
     def set_lang(self, request, lang=''):
         if not lang:
             set_vi_language(request)
+            request.LANGUAGE_CODE = request.session[translation.LANGUAGE_SESSION_KEY]
         else:
             translation.activate(lang)
             request.session[translation.LANGUAGE_SESSION_KEY] = lang
+            request.LANGUAGE_CODE = lang
 
     def get(self, request):
         self.set_lang(request, self.lang)
