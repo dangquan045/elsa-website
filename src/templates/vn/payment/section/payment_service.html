@@ -23,7 +23,7 @@
 </script>
 
 <script src="{% static "assets/v2/scripts/mservice_payment_copy.js" %}?v=0.1.4"></script>
-
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
 <script>
     $(document).ready(function () {
         $("#discount-button").click(function () {
@@ -48,6 +48,8 @@
             } else {
                 method = 'bank'
             }
+            var that = this;
+            $(that).button('loading');
             $.post(
                 '/check-discount',
                 {
@@ -65,6 +67,7 @@
                     'method': method
                 },
                 function(data, status, xhr) {
+                    $(that).button('reset');
                     // alert(data);
                     let total_amount_discount = payment.discount;
                     if (data['is_valid']) {
