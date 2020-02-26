@@ -1,7 +1,7 @@
 {% load static %}
 <label for="select-card" class="select-method row card active"
         style="border-bottom: 1px solid #EEE; margin: 0 -16px 0 -16px;">
-    <div class="method" style="height: 80px;">
+    <div class="method" style="height: auto;">
         <input id="select-card" type="radio" name="method" checked="checked" value="1"
                 style="margin: 29px 10px 0 -20px;">
         <div class="circle" style="margin: 15px 8px 0 3px;">
@@ -16,7 +16,10 @@
             </p>
                 {% if membership == "one_year_credit" or membership == 'lifetime_membership' %}
                     <p style="margin: -2px 0 3px 48px; font-size: 12px;">
-                Giảm thêm <span class="highlight-desc">30,000</span> vnd trên đơn hàng
+                        Giảm thêm <span class="highlight-desc">30,000</span> vnd trên đơn hàng. 
+                        {% if display_discount.payoo and display_discount.payoo.can_apply %}
+                            Giảm thêm ngay <span class="highlight-desc">50,000</span> đ khi nhập mã {{display_discount.payoo.value}}.
+                        {% endif %}
             </p>
                 {% endif %}
 
