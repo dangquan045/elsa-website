@@ -5,6 +5,7 @@ from django.conf import settings
 from django.shortcuts import render
 from django.views import View
 
+from elsawebsite.baseviews import BaseView
 from elsawebsite.utils import ELSA_INFO
 from elsawebsite.discount_plan import DiscountFirst, ORDER_DESCRIPTION
 
@@ -17,7 +18,7 @@ NO_TRACKING_PAYMENT = '/new-payment-discount'
 DEFAULT_PREFIX = 'TELVI'
 
 
-class BaseLandingView(View):
+class BaseLandingView(BaseView):
     get_template = ''
     lead_source = ''
     payment_url = DEFAULT_PAYMENT
@@ -70,6 +71,9 @@ class BaseLandingView(View):
         return request.GET.get('lead_source', self.lead_source) if settings.ENVIRON == 'PROD' else 'DEV-TEST'
 
     def get(self, request):
+        discount_code = self.get_discount_code(request)
+        lead_source = self.get_lead_source(request)
+        currency = self.currencies.get(request.LANGUAGE_CODE, self.currency)
         return render(request, self.get_template, {**self.get_basic_param(request),
                                                    **self.get_extra_param(request),
                                                     # -----------------------------
@@ -79,7 +83,10 @@ class BaseLandingView(View):
                                                     'elsa_info': ELSA_INFO,
                                                     **self.extra_param,
                                                     'prices': self.get_prices(request),
-                                                    'order_description': ORDER_DESCRIPTION.get(request.LANGUAGE_CODE)
+                                                    'order_description': ORDER_DESCRIPTION.get(request.LANGUAGE_CODE),
+                                                    'display_discount': self.display_discount(prefix=discount_code,
+                                                                                             currency=currency,
+                                                                                             lead_source=lead_source),
                                                     })
 
 

@@ -295,6 +295,7 @@ class PayooForm(BaseLeadView):
 
 @log_cookie_all_view_function
 class PaymentNonCOD(BaseLeadView):
+    # TODO: Remove template, (and mservice_payment.js) using option show cod = False
     post_template = 'vn/pay_now_non_cod_payment_POST.html'
     paypal_ID = '2PJCQ3AV6RLFA'
     add_payoo_param = True

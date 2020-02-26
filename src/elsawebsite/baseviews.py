@@ -46,7 +46,8 @@ class BaseView(View):
         data = {method: {
             'can_apply': codes[method].is_valid_silent(prefix, currency, lead_source, method=method)
                          and codes[method].is_available(),
-            'value': discount_codes[method]
+            'code': discount_codes[method],
+            'value': codes[method].max_value(),
         } for method in codes if codes[method]}
         return data
 

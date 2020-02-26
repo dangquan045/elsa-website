@@ -105,6 +105,15 @@ class DiscountCode(models.Model):
         except:
             return False
 
+    def max_value(self):
+        percent = max(self.one_year_percent, self.six_months_percent, self.three_month_percent, self.one_month_percent, self.lifetime_percent)
+        money = max(self.one_year_money, self.six_months_money, self.three_month_money, self.one_month_money, self.lifetime_money)
+        if percent:
+            return f'{percent} %'
+        else:
+            format_money = money if money != int(money) else int(money)
+            return f'{format_money:,} {self.currency}'
+
     @staticmethod
     def reduce_money(price, reduce_amount):
         try:

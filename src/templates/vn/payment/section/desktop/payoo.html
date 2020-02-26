@@ -15,10 +15,8 @@
                   <p>
                 <span class="highlight-desc">Nhận mã ngay </span>khi thanh toán thành công. <br/>
                     {% if membership == "one_year_credit" or membership == 'lifetime_membership' %}
-                        Giảm thêm <span class="highlight-desc">30,000</span> đ trên đơn hàng. 
-                        {% if display_discount.payoo and display_discount.payoo.can_apply %}
-                            Giảm thêm ngay <span class="highlight-desc">50,000</span> đ khi nhập mã {{display_discount.payoo.value}}.
-                        {% endif %}
+                        Giảm thêm <span class="highlight-desc">30,000 vnd</span> trên đơn hàng. 
+                        {% include "vn/payment/section/display_payoo_discount.html" %}
                     {% endif %}
             </p>
 
