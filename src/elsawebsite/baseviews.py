@@ -363,18 +363,20 @@ class MultiMembership:
         result = {}
         discount_payoo_momo = 0
         for name in memberships:
-            order_description, amount_order = self.get_base_amount(name, *args, **kwargs)
+            if not kwargs.get('discount_second'):
+                order_description, amount_order = self.get_base_amount(name, *args, **kwargs)
+            else:
+                discount_first = DiscountFirst(kwargs['discount_code'], kwargs['currency'])
+                order_description = discount_first.get(name)['order_description']
+                amount_order = kwargs['discount_second'].price(kwargs['discount_code'], kwargs['currency'], name) * memberships[name]
             result[name] = (order_description, amount_order)
-            if name in ('one_year_credit', 'lifetime_membership'):
-                discount_payoo_momo = -30000
 
         order_description = ' and '.join(
             [f'{memberships[name]} x {result[name][0]}' for name in memberships if memberships[name]])
 
         amount_order = sum([int(result[name][1]) * memberships[name] for name in memberships]) + discount_payoo_momo
 
-        return order_description, str(amount_order)
-
+        return order_description, amount_order
 
 class BasePaymentViewVN(MultiMembership, BasePaymentView):
     email_template_folder = 'emails/payment-new'

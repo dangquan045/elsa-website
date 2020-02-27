@@ -24,7 +24,7 @@ from django.views.decorators.http import require_GET
 from elsawebsite.discount_plan import DiscountSecond, DiscountFirst
 from zohoelsa.models import Leads
 # from discount.models import DiscountCode
-from .baseviews import BaseLeadView, BaseView, BaseLead
+from .baseviews import BaseLeadView, BaseView, BaseLead, MultiMembership
 from .utils import zoho, payment_portal
 from helper import profile as pf
 from elsawebsite.utils import ELSA_INFO
@@ -186,23 +186,21 @@ class DiscountAPI(BaseView):
         }
         return self.handle(data)
 
-class DiscountMultiAPI(DiscountAPI):
+class DiscountMultiAPI(MultiMembership, DiscountAPI):
     def handle(self, data):
         discount_second = None
         if data['voucher']:
             discount_second = DiscountSecond(data['voucher'])
-            breakpoint()
             if not discount_second.code:
                 return self.code_non_exist_response()
         try:
-            can_apply, is_valid, new_price, message = False, False, data['price'], 'Non-existed code'
+            can_apply, is_valid, amount, message = False, False, data['price'], 'Non-existed code'
             if discount_second:
+                order_description, amount = self.get_amount(data["membership"], discount_code=data['discount_code'], currency=data['currency'], discount_second=discount_second)
                 can_apply = discount_second.code.can_apply(data['method'])
                 is_valid = discount_second.code.is_valid(data['discount_code'], data['currency'], data['lead_source'])
-                new_price = discount_second.price(data['discount_code'], data['currency'], data['membership'])
-                if data['membership'] in ('one_year_credit', 'lifetime_membership') \
-                        and data['method'] in ('payoo', 'momo') and data['currency'] == 'vnd':
-                    new_price = max(30000, new_price - 30000)
+                if data['method'] in ('payoo', 'momo') and data['currency'] == 'vnd':
+                    amount = amount - 30000
                 if is_valid and data['crm_id']:
                     self.update_crm(data)
 
@@ -210,9 +208,9 @@ class DiscountMultiAPI(DiscountAPI):
                 'status_code': 'OK',
                 'can_apply': can_apply,
                 'is_valid': is_valid,
-                'new_price': new_price,
+                'new_price': amount,
                 'message': is_valid if is_valid else message,
-                **self.generate_payment_params(is_valid, new_price, order_description, data)
+                **self.generate_payment_params(is_valid, amount, order_description, data)
             })
         except ValueError as e:
             logger.debug(f'Discount Post :: Invalid code: {str(e)}')

@@ -35,7 +35,6 @@
                 return;
             };
             voucher = $('#discount-input').val();
-            console.log(voucher);
             let method = '';
             if (payment.method === 1) {
                 method = 'payoo';
@@ -55,13 +54,13 @@
                     'currency': 'vnd',
                     'discount_code': "{{discount_code}}",
                     'lead_source': "{{lead_source|default:''}}",
-                    'membership': "{{membership}}" || quantity,
+                    'membership': "{{membership}}",
                     'price': payment.price,
-                    'email': "{{email}}" || payment.information.email,
-                    'phone': "{{phone}}" || payment.information.phone,
-                    'crm_id': "{{record_id}}" || payment.orderInformation.record_id,
-                    'name': "{{name}}" || payment.information.name,
-                    'type': "{{type}}" || payment.orderInformation.type,
+                    'email': "{{email}}",
+                    'phone': "{{phone}}",
+                    'crm_id': "{{record_id}}",
+                    'name': "{{name}}",
+                    'type': "{{type}}",
                     'method': method
                 },
                 function(data, status, xhr) {
