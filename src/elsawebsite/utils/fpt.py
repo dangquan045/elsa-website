@@ -101,7 +101,7 @@ def send_to_fpt(name, email, voucher_list, phone, membership, payment_method):
                 logging.exception(e)
 
 
-def send_to_fpt_cod(name, email, phone, membership, deal_id, stage):
+def send_to_fpt_cod(name, email, phone, membership, deal_id, stage, shipment_object=None):
     token = login_to_fpt()  # login here will generate new token, it is ok since function only use for manual create sms order
     if token:
         fpt_api_url = 'api/v1/orders/create-order'
@@ -112,7 +112,10 @@ def send_to_fpt_cod(name, email, phone, membership, deal_id, stage):
             logger.info(f'send_to_fpt_cod: body {body} and status {response.status_code}')
             if response.json()['data'] is not None:
                 order_id = response.json()['data']['id']
-                t = Shipment.objects.get(dhl_id="VNBWA" + deal_id)
+                if shipment_object:
+                    t = shipment_object
+                else:
+                    t = Shipment.objects.get(dhl_id="VNBWA" + deal_id)
                 if not t.fpt_sms_order_id:
                     # bundle of packages -> one shipment id - multiple sms_id (the first is enough)
                     t.fpt_sms_order_id = order_id

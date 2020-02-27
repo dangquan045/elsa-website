@@ -188,8 +188,9 @@ def get_deal_from_deal_zoho(record_id):
         deal_info = json.loads(response.text)['data'][0]
     except Exception as e:
         logger.exception(f'get_deal_from_deal_zoho({record_id})')
-        deal_info = False
+        deal_info = {}
     return deal_info
+
 
 def get_info_from_contact_zoho(contact_id):
     token = get_zoho_token()
@@ -202,6 +203,50 @@ def get_info_from_contact_zoho(contact_id):
         logger.exception(f'get_info_from_contact_zoho({contact_id})')
         info = False
     return info
+
+
+def get_data_from_deal_v0(crm_id):
+    deal_info = get_deal_from_deal_zoho(crm_id)
+    if deal_info:
+        customer_info = get_info_from_contact_zoho(deal_info['Contact_Name']['id'])
+        membership = 'lifetime_membership'
+        if deal_info['Package_sold'].lower() == 'khoá học nói tiếng anh elsa 1 năm':
+            membership = 'one_year_credit'
+        if deal_info['Package_sold'].lower() == 'khoá học nói tiếng anh elsa 6 tháng':
+            membership = 'six_months_credit'
+
+        if deal_info['Package_sold'].lower() == 'khoá học nói tiếng anh elsa 3 tháng':
+            membership = 'three_months_credit'
+
+        if deal_info['Package_sold'].lower() == 'khoá học nói tiếng anh elsa 1 tháng':
+            membership = 'one_month_credit'
+
+        email = customer_info.get('Email')
+        name = customer_info['Full_Name']
+        phone = customer_info['Phone']
+        return name, email, phone, membership, crm_id, deal_info['Stage']
+
+
+def get_data_from_deal(crm_id):
+    deal_info = get_deal_from_deal_zoho(crm_id)
+    if deal_info:
+        email = deal_info.get('Email')
+        name = deal_info['Deal_Name']
+        phone = deal_info['Phone_number']
+        stage = deal_info['Stage']
+        membership = 'lifetime_membership'
+        if deal_info['Package_sold'].lower() == 'khoá học nói tiếng anh elsa 1 năm':
+            membership = 'one_year_credit'
+        if deal_info['Package_sold'].lower() == 'khoá học nói tiếng anh elsa 6 tháng':
+            membership = 'six_months_credit'
+
+        if deal_info['Package_sold'].lower() == 'khoá học nói tiếng anh elsa 3 tháng':
+            membership = 'three_months_credit'
+
+        if deal_info['Package_sold'].lower() == 'khoá học nói tiếng anh elsa 1 tháng':
+            membership = 'one_month_credit'
+        return name, email, phone, membership, crm_id, stage
+    return None
 
 
 updating = []
