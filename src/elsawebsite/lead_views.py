@@ -196,11 +196,9 @@ class DiscountMultiAPI(MultiMembership, DiscountAPI):
         try:
             can_apply, is_valid, amount, message = False, False, data['price'], 'Non-existed code'
             if discount_second:
-                order_description, amount = self.get_amount(data["membership"], discount_code=data['discount_code'], currency=data['currency'], discount_second=discount_second)
+                order_description, amount = self.get_amount_second_discount(data["membership"], discount_second=discount_second, discount_code=data['discount_code'], currency=data['currency'], method=data['method'])
                 can_apply = discount_second.code.can_apply(data['method'])
                 is_valid = discount_second.code.is_valid(data['discount_code'], data['currency'], data['lead_source'])
-                if data['method'] in ('payoo', 'momo') and data['currency'] == 'vnd':
-                    amount = amount - 30000
                 if is_valid and data['crm_id']:
                     self.update_crm(data)
 

@@ -363,13 +363,29 @@ class MultiMembership:
         result = {}
         discount_payoo_momo = 0
         for name in memberships:
-            if not kwargs.get('discount_second'):
-                order_description, amount_order = self.get_base_amount(name, *args, **kwargs)
-            else:
-                discount_first = DiscountFirst(kwargs['discount_code'], kwargs['currency'])
-                order_description = discount_first.get(name)['order_description']
-                amount_order = kwargs['discount_second'].price(kwargs['discount_code'], kwargs['currency'], name) * memberships[name]
+            order_description, amount_order = self.get_base_amount(name, *args, **kwargs)
             result[name] = (order_description, amount_order)
+            if name in ('one_year_credit', 'lifetime_membership'):
+                discount_payoo_momo = -30000
+
+        order_description = ' and '.join(
+            [f'{memberships[name]} x {result[name][0]}' for name in memberships if memberships[name]])
+
+        amount_order = sum([int(result[name][1]) * memberships[name] for name in memberships]) + discount_payoo_momo
+
+        return order_description, amount_order
+
+    def get_amount_second_discount(self, membership, discount_second='', discount_code='', currency='', method=''):
+        memberships = self.break_memberships(membership)
+        result = {}
+        discount_payoo_momo = 0
+        for name in memberships:
+            discount_first = DiscountFirst(discount_code, currency)
+            order_description = discount_first.get(name)['order_description']
+            amount_order = discount_second.price(discount_code, currency, name) * memberships[name]
+            result[name] = (order_description, amount_order)
+            if name in ('one_year_credit', 'lifetime_membership') and method in ('payoo', 'momo') and currency == 'vnd':
+                    discount_payoo_momo = -30000
 
         order_description = ' and '.join(
             [f'{memberships[name]} x {result[name][0]}' for name in memberships if memberships[name]])
