@@ -45,7 +45,7 @@ log_cookie_all_view_function = pf.create_log_cookie_decorator_for_class(logger=l
 class NewPayment(BaseLeadView):
     post_template = 'vn/pay_now_payment_POST.html'
     # post_template = 'vn/payment/pay_now_discount_template.html'
-    paypal_ID = '2PJCQ3AV6RLFA'
+    # paypal_ID = '2PJCQ3AV6RLFA'
     check_discount_url = '/check-discount'
 
     # def get(self, request):
@@ -57,7 +57,7 @@ class NewPayment(BaseLeadView):
     #     order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
     #     return render(request, self.post_template,
     #           {
-    #               'paypal_ID': 'paypal_ID',
+    #               'paypal_ID': self.paypal_ID,
     #               'membership': membership,
     #               'price': int(amount_order),
     #               'name': 'Hung',
@@ -71,6 +71,8 @@ class NewPayment(BaseLeadView):
     #               'order_for_payoo': 'order_for_payoo',
     #               'allow_discount': self.allow_discount,
     #               'is_mobile': False,
+    #               'allow_paypal': self.allow_paypal,
+    #               'not_allow_cod': self.not_allow_cod,
     #               'display_discount': self.display_discount(prefix=discount_code, currency=currency,
     #                                                         lead_source=lead_source),
     #               })
@@ -82,6 +84,24 @@ class NewPaymentSendo(NewPayment):
         For boosting revenue
     """
     allow_paypal = False
+    not_allow_cod = True
+
+@log_cookie_all_view_function
+class NewPaymentDiscount(NewPayment):
+    """
+    This view is used for Influencers to promote their fan with discount code
+    For Tracking, need to set `lead_source_default`, `prefix_default`
+    utm_source need to be update to database and crm when user using discount code
+    """
+    post_template = 'vn/payment/pay_now_discount_template.html'
+    utm_source_default = 'HANASLEXIS'  # this is first Affiliate using discount code feature
+    lead_source_default = 'Affiliate'
+    prefix_default = 'INFVN'
+    not_allow_cod = True
+
+
+@log_cookie_all_view_function
+class PaymentNonCOD(NewPayment):
     not_allow_cod = True
 
 
@@ -213,6 +233,7 @@ class DiscountAPI(BaseView):
         }
         return self.handle(data)
 
+
 class DiscountMultiAPI(MultiMembership, DiscountAPI):
     def handle(self, data):
         discount_second = None
@@ -245,6 +266,7 @@ class DiscountMultiAPI(MultiMembership, DiscountAPI):
                 'message': str(e)
             })
 
+
 class DiscountAPIPaypal(DiscountAPI):
     def generate_payment_params(self, is_valid, new_price, order_description, data):
         if is_valid:
@@ -266,19 +288,6 @@ class DiscountAPIPaypal(DiscountAPI):
             'signature': signature,
             'order_no': order_no,
         }
-
-
-@log_cookie_all_view_function
-class NewPaymentDiscount(NewPayment):
-    """
-    This view is used for Influencers to promote their fan with discount code
-    For Tracking, need to set `lead_source_default`, `prefix_default`
-    utm_source need to be update to database and crm when user using discount code
-    """
-    post_template = 'vn/payment/pay_now_discount_template.html'
-    utm_source_default = 'HANASLEXIS'  # this is first Affiliate using discount code feature
-    lead_source_default = 'Affiliate'
-    prefix_default = 'INFVN'
 
 
 @log_cookie_all_view_function
@@ -325,18 +334,10 @@ class PayooForm(BaseLeadView):
                                        ), content_type='application/json')
 
 
-@log_cookie_all_view_function
-class PaymentNonCOD(BaseLeadView):
-    # TODO: Remove template, (and mservice_payment.js) using option show cod = False
-    post_template = 'vn/pay_now_non_cod_payment_POST.html'
-    paypal_ID = '2PJCQ3AV6RLFA'
-    add_payoo_param = True
-
-
 class PaymentDeal(BaseLead):
     http_method_names = ['get']
     get_template = 'vn/pay_now_payment_GET.html'
-    paypal_ID = '2PJCQ3AV6RLFA'
+    # paypal_ID = '2PJCQ3AV6RLFA'
     allow_paypal = True
     allow_discount = True
 
@@ -411,7 +412,7 @@ class PaymentDeal(BaseLead):
 class PaymentLead(BaseLead):
     http_method_names = ['get']
     get_template = 'vn/pay_now_payment_GET.html'
-    paypal_ID = '2PJCQ3AV6RLFA'
+    # paypal_ID = '2PJCQ3AV6RLFA'
     allow_paypal = True
     allow_discount = True
 

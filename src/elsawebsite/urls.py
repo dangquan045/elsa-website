@@ -115,7 +115,6 @@ urlpatterns = [
     # -----
     url(r"^op$", landing_views.Adgo.as_view(), name="op"),
     url(r"^op1$", landing_views.OnlinePayment.as_view(), name="onlinepayment1"),
-    url(r"^payment-noncod$", lead_views.PaymentNonCOD.as_view(), name="new-payment-noncod"),
 
     # ----- quantity options
     url(r"^quantity-payment", landing_views.QuantityPayment.as_view(), name="quantity-payment"),
@@ -135,6 +134,7 @@ urlpatterns = [
 
     url(r"^new-payment$", lead_views.NewPayment.as_view(), name="new-payment"),
     url(r"^new-payment-sendo$", lead_views.NewPaymentSendo.as_view(), name="new-payment-sendo"),  # just no paypal and cod
+    url(r"^payment-noncod$", lead_views.PaymentNonCOD.as_view(), name="new-payment-noncod"),
 
     url(r"^payment-lead/(.*)$", lead_views.PaymentLead.as_view(), name="payment-lead"),
     url(r"^payment-deal/(.*)$", lead_views.PaymentDeal.as_view(), name="payment-deal"),

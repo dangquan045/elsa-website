@@ -136,7 +136,7 @@ payment.getPrice = function () {
     if(payment.membership === 'one_year_credit' || payment.membership === 'lifetime_membership'){
         if (payment.method === 1 || payment.method === 2) {
 
-        console.log(payment.membership)
+        // console.log(payment.membership)
         pay_price = payment.price - payment.discount;
         discount = payment.discount;
         }
