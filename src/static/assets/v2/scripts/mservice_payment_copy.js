@@ -36,23 +36,7 @@ payment.membership = MEMBERSHIP;
 var PRICE = PRICE || '0';
 payment.price = parseInt(PRICE);
 payment.method = 1;
-// payment.price = 1995000;
 payment.discount = 30000;
-// payment.price += payment.discount;
-if (payment.membership === 'one_year_credit') {
-    payment.price = payment.price || 865000;
-    payment.price += payment.discount;
-}else if (payment.membership === 'six_months_credit') {
-    payment.price = payment.price || 489000;
-}else if (payment.membership === 'three_months_credit') {
-    payment.price = payment.price || 289000;
-}else if (payment.membership === 'one_month_credit') {
-    payment.price = payment.price || 99000;
-} else {
-    payment.price = payment.price || 1965000;
-    payment.price += payment.discount;
-}
-payment.pay_price = 1995000;
 
 payment.orderInformation = {
     record_id: RECORD_ID,

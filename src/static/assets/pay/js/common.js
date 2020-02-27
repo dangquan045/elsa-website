@@ -16,10 +16,12 @@ let changeTabSection = function(){
 		tabBarSection2 = $('.tab-bar li[data-section="2"]'),
 		customerInfo = $('.customer-info'),
 		mainContainer = $('main');
+		discount = $("#discount_quantity");
 
 	registerSection.addClass('hidden');
 	paymentSection.removeClass('hidden');
 	tabBarSection1.removeClass('active');
+	discount.removeClass('hidden');
 	tabBarSection2.addClass('active');
 	customerInfo.removeClass('hidden');
 	mainContainer.addClass('pd-134');

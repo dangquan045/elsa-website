@@ -14,6 +14,16 @@ ORDER_DESCRIPTION = {
     'en': {_: _.replace('_', ' ').capitalize()  for _ in PACKAGES}
 }
 
+ORDER_DESCRIPTION_SHORT = {
+    'vi': {
+        "lifetime_membership": 'Gói trọn đời',
+        "one_year_credit": 'Gói một năm',
+        "six_months_credit": 'Gói 6 tháng',
+        "three_months_credit": 'Gói 3 tháng',
+        "one_month_credit": 'Gói 1 tháng',
+    },
+    'en': {_: _.replace('_', ' ').capitalize()  for _ in PACKAGES}
+}
 
 def create_info(packages_info):
     return {_: packages_info[i] for i, _ in enumerate(PACKAGES)}
@@ -115,6 +125,7 @@ class DiscountFirst:
             'base_price': self.plan['base_prices'].get(membership, 0),
             'discount_percent': self.plan['discount_percent'].get(membership, '0'),
             'discount_price': self.plan['discount_prices'].get(membership, 0),
+            'order_description_short': ORDER_DESCRIPTION_SHORT.get(lang, ORDER_DESCRIPTION_SHORT['en'])[membership],
         }
 
     def check_price(self, price, membership):

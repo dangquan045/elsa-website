@@ -111,7 +111,7 @@ class QuantityPayment(BaseLandingView):
     def get_extra_param(self, request):
         member_quantity = request.GET.get('member_quantity', '{"lifetime_membership":"1"}')
         member_quantity_json = json.loads(member_quantity)
-        return {'member_quantity': member_quantity_json}
+        return {'member_quantity': member_quantity_json, 'check_discount_url': '/check-discount-multi'}
 
 
 class ElsaVN(BaseLandingView):
