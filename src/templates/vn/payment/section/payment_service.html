@@ -80,12 +80,17 @@
                             $('form#frmPayByPayoo input[name=OrdersForPayoo]').val(data.order_for_payoo);
                             $('form#frmPayByPayoo input[name=CheckSum]').val(data.payoo_checksum);
                         }
+                        total_amount_discount = payment.price - data['new_price'];
                         let message = data['is_valid'];
-                        message = message.replace('Applied', 'Áp dụng thành công!')
+                        message = message.replace('Applied', 'Áp dụng thành công!');
+                        console.log(total_amount_discount);
+                        if (total_amount_discount <= 30000) {
+                            message = 'Rất tiếc, mã giảm giá không giảm trên gói học này!'
+                        }
                         $('#apply-discount-message').text(message);
                         $('#apply-discount-message').css("color", "green");
                         $('#apply-discount-message').show();
-                        total_amount_discount = payment.price - data['new_price'];
+                        
                     } else {
                         let message = data['message'];
                         message = message.replace('Non-existed code', 'Mã giảm giá không tồn tại')

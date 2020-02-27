@@ -48,7 +48,9 @@
 	<!-- Modal -->
 	<style>
 		
-	</style>
+    </style>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+
 <script>
     {% autoescape off %}
     const prices = {{prices}};
@@ -89,7 +91,14 @@
         $("#js-elsa-upgrade").modal("show")
     }
     function check_paypal(is_pay) {
+        button = $('#discount-button');
+        if(is_pay) {
+            button = $('#submit-paypal');
+        }
         voucher = $('#discount-input').val();
+        membership = $('#paypal-form input[name="item_name"]').val();
+        price = parseFloat($('#paypal-form input[name="amount"]').val())
+        button.button('loading');
         $.post(
             '/check-discount-paypal',
             {
@@ -97,8 +106,8 @@
                 'currency': prices.currency,
                 'discount_code': "{{discount_code}}",
                 'lead_source': "{{lead_source|default:''}}",
-                'membership': $('#paypal-form input[name="item_name"]').val(),
-                'price': $('#paypal-form input[name="amount"]').val(),
+                'membership': membership,
+                'price': price,
                 // 'email': "{{email}}",
                 // 'phone': "{{phone}}",
                 // 'crm_id': "{{record_id}}",
@@ -108,14 +117,19 @@
             },
             function(data, status, xhr) {
                 // alert(data);
+                button.button('reset');
                 $('#paypal-form input[name="amount"]').val(data['new_price']);
                 $("#total_pay").text(data['new_price'] + prices.currency.toUpperCase());
+                total_amount_discount = price - data['new_price'];
                 $('#paypal-form input[name="item_number"]').val(data['order_no']);
                 $('#paypal-form input[name="custom"]').val(data['signature']);
                 if (voucher) {
                     if (data['is_valid']) {
                         let message = data['is_valid'];
                         // message = message.replace('Applied', 'Áp dụng thành công!')
+                        if (total_amount_discount == 0) {
+                            message = 'Sorry, the discount code does not apply for this package!'
+                        }
                         $('#apply-discount-message').text(message);
                         $('#apply-discount-message').css("color", "green");
                         $('#apply-discount-message').show();
