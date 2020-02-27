@@ -116,6 +116,7 @@ class NewTracking(View):
     def is_sms_needed(dhl_id, delivery_status, delivery_status_on_sms):
         if delivery_status_on_sms not in ('out_for_delivery', 'delivering'):
             return 0
+        return 1
 
     @staticmethod
     def is_status_changed(dhl_id, delivery_status, delivery_status_on_sms):
