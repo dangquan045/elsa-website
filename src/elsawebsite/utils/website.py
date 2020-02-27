@@ -91,11 +91,12 @@ def get_ip_sum(request):
 
 
 def set_vi_language(request):
+    is_set_session_lang = False
     try:
         if request.session[translation.LANGUAGE_SESSION_KEY]:
             is_set_session_lang = True
-    except Exception as e:
-        is_set_session_lang = False
+    except:
+        pass
     user_language = request.LANGUAGE_CODE
 
     if not is_set_session_lang:

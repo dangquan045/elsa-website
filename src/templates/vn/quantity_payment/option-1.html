@@ -1,4 +1,5 @@
 {% load static %}
+{% load i18n %} 
 <!DOCTYPE html>
 <html dir="ltr" lang="en">
 <head>
@@ -72,6 +73,15 @@
 									<tr>
 										<td>Phí vận chuyển</td>
 										<td><span class="shipping-fee">Miễn Phí</span></td>
+									</tr>
+									<tr class="field-wrap hidden" id="discount_quantity">
+										<td><input id="discount-input" class="form-control" type="text" placeholder="{% trans 'Input your discount code' %}"></td>
+										<td><button id="discount-button" class="btn btn-info">{% trans "Apply" %}</button></td>
+									</tr>
+									<tr class="field-wrap">
+										<td class="col-xs-12">
+											<p id="apply-discount-message" style="display: none;color: red;"></p>
+										</td>
 									</tr>
 									<tr>
 										<td>Tổng tiền</td>
@@ -442,7 +452,71 @@
 	
 	$('#pay-btn').on('click', payment.Order);
 
-	$(document).ready(function () {});
+	$(document).ready(function () {
+		$("#discount-button").click(function () {
+			payment.price = quantity.one_year_credit * 895000 + quantity.lifetime_membership * 1995000;
+            $('#apply-discount-message').text('');
+            $('#apply-discount-message').hide();
+            voucher = $('#discount-input').val();
+            $.post(
+                "{{check_discount_url}}",
+                {
+                    'voucher': voucher,
+                    'currency': 'vnd',
+                    'discount_code': "{{discount_code}}",
+                    'lead_source': "{{lead_source|default:''}}",
+                    'membership': "{{membership}}" || buildMembership(),
+                    'price': payment.price,
+                    'email': "{{email}}" || payment.information.email,
+                    'phone': "{{phone}}" || payment.information.phone,
+                    'crm_id': "{{record_id}}" || payment.orderInformation.record_id,
+                    'name': "{{name}}" || payment.information.name,
+                    'type': "{{type}}" || payment.orderInformation.type,
+                    'method': payment.method
+                },
+                function(data, status, xhr) {
+                    // alert(data);
+                    let total_amount_discount = -30000;
+                    if (data['is_valid']) {
+                        payment.orderInformation['voucher'] = voucher;
+                        payment.orderInformation['voucher_apply_price'] = data['new_price'];
+                        $('#total_pay').text(parseInt(data['new_price']).toLocaleString('it-IT', {style: 'currency', currency: 'VND'}));
+                        if (data['momo_url'] != ""){
+                            payment.orderInformation['momo_url'] = data['momo_url']
+                        }
+                        if(data['order_for_payoo']  != "") {
+                            $('form#frmPayByPayoo input[name=OrdersForPayoo]').val(data.order_for_payoo);
+                            $('form#frmPayByPayoo input[name=CheckSum]').val(data.payoo_checksum);
+                        }
+                        let message = data['is_valid'];
+                        message = message.replace('Applied', 'Áp dụng thành công!')
+                        $('#apply-discount-message').text(message);
+                        $('#apply-discount-message').css("color", "green");
+                        $('#apply-discount-message').show();
+						total_amount_discount = data['new_price'] - payment.price;
+                    } else {
+                        let message = data['message'];
+                        message = message.replace('Non-existed code', 'Mã giảm giá không tồn tại')
+                        message = message.replace('The discount code', 'Mã giảm giá')
+                        message = message.replace(' is out of number', ' đã được dùng hết')
+                        message = message.replace(' not work for', ' không áp dụng cho')
+                        message = message.replace(' the lead_source', ' chương trình')
+                        message = message.replace(' the prefix', ' chương trình')
+                        message = message.replace(' the currency', ' đồng tiền')
+                        message = message.replace(' the method', ' phương thức')
+                        message = message.replace(' now', ' hiện tại')
+                        message = message.replace(' cod', ' thanh toán khi nhận hàng')
+                        $('#apply-discount-message').text(message);
+                        $('#apply-discount-message').css("color", "red");
+                        $('#apply-discount-message').show();
+						$('#total_pay').text(parseInt(payment.pay_price).toLocaleString('it-IT', {style: 'currency', currency: 'VND'}));	
+					}
+					$('#discount-30').text(total_amount_discount.toLocaleString('it-IT', {style: 'currency', currency: 'VND'}));
+					update_total_money();
+                }
+            );
+        });
+    });
 </script>
 	
 </html>

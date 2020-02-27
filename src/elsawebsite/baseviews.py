@@ -391,8 +391,26 @@ class MultiMembership:
 
         amount_order = sum([int(result[name][1]) * memberships[name] for name in memberships]) + discount_payoo_momo
 
-        return order_description, str(amount_order)
+        return order_description, amount_order
 
+    def get_amount_second_discount(self, membership, discount_second='', discount_code='', currency='', method=''):
+        memberships = self.break_memberships(membership)
+        result = {}
+        discount_payoo_momo = 0
+        for name in memberships:
+            discount_first = DiscountFirst(discount_code, currency)
+            order_description = discount_first.get(name)['order_description']
+            amount_order = discount_second.price(discount_code, currency, name) * memberships[name]
+            result[name] = (order_description, amount_order)
+            if name in ('one_year_credit', 'lifetime_membership') and method in ('payoo', 'momo') and currency == 'vnd':
+                    discount_payoo_momo = -30000
+
+        order_description = ' and '.join(
+            [f'{memberships[name]} x {result[name][0]}' for name in memberships if memberships[name]])
+
+        amount_order = sum([int(result[name][1]) * memberships[name] for name in memberships]) + discount_payoo_momo
+
+        return order_description, amount_order
 
 class BasePaymentViewVN(MultiMembership, BasePaymentView):
     email_template_folder = 'emails/payment-new'
@@ -505,6 +523,7 @@ class BaseLead(BaseView):
         return render(request, self.post_template,
                       {
                           'paypal_ID': self.paypal_ID,
+                          'check_discount_url': self.check_discount_url,
                           'membership': membership,
                           'name': name,
                           'email': email,

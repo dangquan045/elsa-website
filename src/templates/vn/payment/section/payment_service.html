@@ -35,7 +35,6 @@
                 return;
             };
             voucher = $('#discount-input').val();
-            console.log(voucher);
             let method = '';
             if (payment.method === 1) {
                 method = 'payoo';
@@ -51,7 +50,7 @@
             var that = this;
             $(that).button('loading');
             $.post(
-                '/check-discount',
+                "{{check_discount_url}}" || '/check-discount',
                 {
                     'voucher': voucher,
                     'currency': 'vnd',
