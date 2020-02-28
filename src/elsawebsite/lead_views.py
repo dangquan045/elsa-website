@@ -346,13 +346,13 @@ class PaymentDeal(BaseLead):
         if not deal_id:
             return HttpResponseRedirect(redirect_url)
 
-        logger.info("User payment by Deal with deal_id: %s" % deal_id)
+        logger.info(f"User payment by Deal with deal_id: {deal_id}" )
         discount_code = 'TELVI'
         currency = 'vnd'
         lead_source = ''
         deal_info = zoho.get_data_from_deal(deal_id)
         if deal_info:
-            logger.info("User payment by Deal, deal info: %s" % deal_info)
+            logger.info(f'User payment by Deal, deal info: {deal_info}' )
             name, email, phone, membership, crm_id, stage = deal_info
             if not email:
                 return HttpResponseRedirect(redirect_url)
@@ -377,7 +377,7 @@ class PaymentDeal(BaseLead):
                               'allow_paypal': self.allow_paypal,
                           })
         else:
-            logger.warning("Can't get deal by deal_id: %s" % deal_id)
+            logger.warning(f"Can't get deal by deal_id: {deal_id}" )
             return HttpResponseRedirect(redirect_url)
 
 
