@@ -10,7 +10,7 @@ from elsawebsite.utils.cod import create_new_shipment
 
 __all__ = [
     'get_tracking_status', 'get_token', 'fill_dhl_request', 'post_to_dhl', 'dhl_driver',
-    'get_tracking_status_helper', ''
+    'get_tracking_status_helper'
 ]
 
 
