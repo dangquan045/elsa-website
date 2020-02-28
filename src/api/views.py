@@ -132,8 +132,7 @@ class WebhookZoho(View):
     def post(self, request):
         # 28/02/2020: Hung Vu
         # Stop using this webhook since sms order will be created after creating shipment order
-        return HttpResponse(json.dumps(
-            {'voucher': "TESTFPTVOUCHERCODE"}), content_type='application/json', status=200)
+        # But some order is not created on /giaohang but on thirdparty web
         token_hook = request.POST.get('Token-Hook', '')
         amount = request.POST.get('amount', '')
         deal_id = request.POST.get('deal_id', '')
