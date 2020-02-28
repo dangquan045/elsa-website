@@ -345,45 +345,19 @@ class PaymentDeal(BaseLead):
         redirect_url = self.redirect_url(request)
         if not deal_id:
             return HttpResponseRedirect(redirect_url)
-        deal_info = zoho.get_deal_from_deal_zoho(deal_id)
+
         logger.info("User payment by Deal with deal_id: %s" % deal_id)
+        discount_code = 'TELVI'
+        currency = 'vnd'
+        lead_source = ''
+        deal_info = zoho.get_data_from_deal(deal_id)
         if deal_info:
             logger.info("User payment by Deal, deal info: %s" % deal_info)
-            discount_code = 'TELVI'
-            currency = 'vnd'
-            try:
-                customer_info = zoho.get_info_from_contact_zoho(deal_info['Contact_Name']['id'])
-                membership = 'lifetime_membership'
-                if deal_info['Package_sold'].lower() == 'khoá học nói tiếng anh elsa 1 năm':
-                    membership = 'one_year_credit'
-                if deal_info['Package_sold'].lower() == 'khoá học nói tiếng anh elsa 6 tháng':
-                    membership = 'six_months_credit'
-
-                if deal_info['Package_sold'].lower() == 'khoá học nói tiếng anh elsa 3 tháng':
-                    membership = 'three_months_credit'
-
-                if deal_info['Package_sold'].lower() == 'khoá học nói tiếng anh elsa 1 tháng':
-                    membership = 'one_month_credit'
-
-                email = customer_info.get('Email')
-                if not email:
-                    return HttpResponseRedirect(redirect_url)
-
-                name = customer_info['Full_Name']
-                phone = customer_info['Phone']
-                lead_source = ''
-
-            except Exception:
-                logger.exception('PaymentDeal')
+            name, email, phone, membership, crm_id, stage = deal_info
+            if not email:
                 return HttpResponseRedirect(redirect_url)
 
             order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
-            # order_for_payoo = self.generate_payoo_order(amount_order, order_description, membership, name, phone, email,
-            #                                             deal_id, discount_code)
-            #
-            # payoo_key = settings.PAYOO_KEY.encode()
-            #
-            # payoo_checksum = hashlib.sha512(payoo_key + order_for_payoo.encode()).hexdigest()
             return render(request, self.get_template,
                           {
                               'paypal_ID': self.paypal_ID,
@@ -395,8 +369,6 @@ class PaymentDeal(BaseLead):
                               'record_id': deal_id,
                               'lead_source': lead_source,
                               'discount_code': discount_code,
-                              # 'payoo_checksum': payoo_checksum,
-                              # 'order_for_payoo': order_for_payoo,
                               **self.generate_payoo_params(amount_order, order_description, membership, name, phone,
                                                            email, deal_id,
                                                            discount_code, data_type='DEAL'),
