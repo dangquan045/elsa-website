@@ -41,6 +41,8 @@ urlpatterns = [
     url(r"^api/", include('api.urls')),
     url(r'^inf/', include('influencers.urls')),
     url(r'^zohoelsa/', include('zohoelsa.urls')),
+    url(r"^youglish$", views.Youglish.as_view(), name="youglish"),
+    
     # PAYMENT PAGE  ----------------------------------------------------------------------------------------------------
     url(r"^momo-fix$", payment_views.MomoFix.as_view(), name="momo-fix"),
     url(r"^payoo-fix$", payment_views.PayooFix.as_view(), name="payoo-fix"),

@@ -21,6 +21,10 @@ reader = GeoIP2(settings.GEOIP_PATH)
 logger = logging.getLogger('logdna')
 
 
+class Youglish(View):
+    def get(self, request):
+        return render(request, 'pages/youglish.html')
+
 class GoogleSearch(View):
     def get(self, request):
         return render(request, 'pages/googlec7e62fe3a5ce64c9.html')
