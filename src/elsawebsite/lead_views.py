@@ -375,6 +375,8 @@ class PaymentDeal(BaseLead):
                               'is_mobile': self.is_mobile(request),
                               'allow_discount': self.allow_discount,
                               'allow_paypal': self.allow_paypal,
+                              'display_discount': self.display_discount(prefix=discount_code, currency=currency,
+                                                                        lead_source=lead_source),
                           })
         else:
             logger.warning(f"Can't get deal by deal_id: {deal_id}" )
@@ -419,6 +421,7 @@ class PaymentLead(BaseLead):
                 return HttpResponseRedirect(redirect_url)
 
             order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
+
             return render(request, self.get_template,
                           {
                               'paypal_ID': self.paypal_ID,
@@ -437,6 +440,8 @@ class PaymentLead(BaseLead):
                               'is_mobile': self.is_mobile(request),
                               'allow_discount': self.allow_discount,
                               'allow_paypal': self.allow_paypal,
+                              'display_discount': self.display_discount(prefix=discount_code, currency=currency,
+                                                                        lead_source=lead_source),
                           })
 
         else:
