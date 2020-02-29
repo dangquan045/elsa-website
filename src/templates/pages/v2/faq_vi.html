@@ -11,8 +11,10 @@
                 <div class="header">
                     <h2 class="elsa-section__title">CÂU HỎI THƯỜNG GẶP</h2>
                     <button type="button" onclick="faq.showFaq('start')" class="btn-for-start btn-category btn btn-success mt-1 mr-4">BẮT ĐẦU</button>
+                    <button type="button" onclick="faq.showFaq('payment')" class="btn-for-learn btn-category btn btn-default mt-1 mr-4">THÔNG TIN THANH TOÁN</button>
                     <button type="button" onclick="faq.showFaq('learn')" class="btn-for-learn btn-category btn btn-warning mt-1 mr-4">CÁCH HỌC HIỆU QUẢ</button>
                     <button type="button" onclick="faq.showFaq('other')" class="btn-for-other btn-category btn btn-primary mt-1 mr-4">CÁC VẤN ĐỀ THÔNG DỤNG</button>
+                    <button type="button" onclick="faq.showFaq('activity')" class="btn-for-other btn-category btn btn-danger mt-1 mr-4">TÍNH NĂNG CỦA ELSA</button>
                 </div>
 
                 <div class="elsa-faq-content" style="display: none">
@@ -27,6 +29,18 @@
                                 <li class="question for-start" data-id="start-support-6"><a href="javascript:void(0)">Cách kích hoạt mã thành viên</a></li>
                                 <li class="question for-start" data-id="start-support-7"><a href="javascript:void(0)">ELSA có học offline được không?</a></li>
                                 <li class="question for-start" data-id="start-support-8"><a href="javascript:void(0)">ELSA sử dụng được trên mấy thiết bị?</a></li>
+                                <li class="question for-start" data-id="start-support-9"><a href="javascript:void(0)">Tại sao mã kích hoạt không thể sử dụng lại?</a></li>
+
+                                <li class="question for-payment" data-id="payment-support-1"><a href="javascript:void(0)">Học phí các chương trình học</a></li>
+                                <li class="question for-payment" data-id="payment-support-2"><a href="javascript:void(0)">Cách thanh toán qua cổng Payoo (Áp dụng cho thẻ ATM, Visa, Mastercard, JCB, thanh toán tại cửa hàng tiện lợi)                                </a></li>
+                                <li class="question for-payment" data-id="payment-support-3"><a href="javascript:void(0)">Thanh toán qua cổng thanh toán MoMo</a></li>
+                                <li class="question for-payment" data-id="payment-support-4"><a href="javascript:void(0)">Thanh toán qua hình thức chuyển khoản</a></li>
+                                <li class="question for-payment" data-id="payment-support-5"><a href="javascript:void(0)">Thanh toán khi nhận hàng </a></li>
+                                <li class="question for-payment" data-id="payment-support-6"><a href="javascript:void(0)">Đăng ký thẻ thành viên ELSA PRO qua ứng dụng</a></li>
+                                <li class="question for-payment" data-id="payment-support-7"><a href="javascript:void(0)">Hủy tự động gia hạn và yêu cầu ứng dụng hoàn tiền?</a></li>
+                                <li class="question for-payment" data-id="payment-support-8"><a href="javascript:void(0)">Tại sao không tìm thấy chương trình Không giới hạn trên ứng dụng?</a></li>
+                                <li class="question for-payment" data-id="payment-support-9"><a href="javascript:void(0)">Tại sao đã thanh toán nhưng ứng dụng vẫn tự động trừ tiền trong tài khoản?</a></li>
+                                
                                 <li class="question for-learn" data-id="learn-support-1"><a href="javascript:void(0)">Tôi là người học Tiếng Anh khá/chưa tốt, liệu ELSA có phù hợp với tôi?</a></li>
                                 <li class="question for-learn" data-id="learn-support-2"><a href="javascript:void(0)">Điều kiện như thế nào là lý tưởng để học ELSA?</a></li>
                                 <li class="question for-learn" data-id="learn-support-3"><a href="javascript:void(0)">Học với ELSA như thế nào, cách sử dụng toàn bộ tính năng của ELSA?</a></li>
@@ -62,6 +76,10 @@
                                 <li class="question for-learn" data-id="learn-support-22"><a href="javascript:void(0)">Từ điển có phần hướng dẫn khi tôi đọc sai như trong phần bài học không?</a></li>
                                 <li class="question for-learn" data-id="learn-support-23"><a href="javascript:void(0)">Làm sao để xem nghĩa từ vựng?</a></li>
                                 <li class="question for-learn" data-id="learn-support-24"><a href="javascript:void(0)">Tôi sẽ thấy được hiệu quả sau bao lâu?</a></li>
+                                <li class="question for-learn" data-id="learn-support-25"><a href="javascript:void(0)">Tại sao âm lượng ELSA quá nhỏ?</a></li>
+                                <li class="question for-learn" data-id="learn-support-26"><a href="javascript:void(0)">Điều chỉnh âm lượng như thế nào?</a></li>
+                                <li class="question for-learn" data-id="learn-support-27"><a href="javascript:void(0)">ELSA Speak có các lớp trao đổi trực tiếp/ trực tuyến với người bản xứ không?</a></li>
+                        
                                 <li class="question for-other" data-id="other-support-1"><a href="javascript:void(0)">Tôi đã kích hoạt mã ELSA PRO nhưng vô tình xóa ELSA ra khỏi máy. Liệu có tải lại và dùng tiếp được không?</a></li>
                                 <li class="question for-other" data-id="other-support-2"><a href="javascript:void(0)">Không thể truy cập tài khoản Pro/ Tài khoản vẫn miễn phí dù đã kích hoạt</a></li>
                                 <li class="question for-other" data-id="other-support-3"><a href="javascript:void(0)">Tôi lỡ kích hoạt khóa học trong ứng dụng trong khi tôi đã thanh toán mã kích hoạt qua COD/chuyển khoản?</a></li>
@@ -72,6 +90,16 @@
                                 <li class="question for-other" data-id="other-support-8"><a href="javascript:void(0)">Làm sao để xóa tài khoản?</a></li>
                                 <li class="question for-other" data-id="other-support-9"><a href="javascript:void(0)">Làm sao để hủy tự động gia hạn?</a></li>
                                 <li class="question for-other" data-id="other-support-10"><a href="javascript:void(0)">Tôi đã thanh toán nhưng không nhận được mã kích hoạt?</a></li>
+                                <li class="question for-other" data-id="other-support-11"><a href="javascript:void(0)">Không tìm thấy ELSA Speak trên CH Play/ Google play?</a></li>
+
+                                <li class="question for-activity" data-id="activity-support-1"><a href="javascript:void(0)">Ý nghĩa những số tại các hành tinh bài học?</a></li>
+                                <li class="question for-activity" data-id="activity-support-2"><a href="javascript:void(0)">Mũi tên “Bạn đang ở đây” và “Bài học tiếp theo” mang ý nghĩa như thế nào? </a></li>
+                                <li class="question for-activity" data-id="activity-support-3"><a href="javascript:void(0)">Sự khác nhau giữa chế độ học Thông Thường - Regular và Nâng cao - Advanced?</a></li>
+                                <li class="question for-activity" data-id="activity-support-4"><a href="javascript:void(0)">Tại sao tôi đọc không chính xác nhưng Elsa vẫn phản hồi Excellent/Chính xác?</a></li>
+                                <li class="question for-activity" data-id="activity-support-5"><a href="javascript:void(0)">Tính năng từ điển - cách sử dụng và giới hạn?</a></li>
+                                <li class="question for-activity" data-id="activity-support-6"><a href="javascript:void(0)">Từ điển có phần hướng dẫn khi tôi đọc sai như trong phần bài học không?</a></li>
+                                <li class="question for-activity" data-id="activity-support-7"><a href="javascript:void(0)">Làm sao thiết lập chế độ nhắc nhở học hằng ngày?</a></li>
+                                <li class="question for-activity" data-id="activity-support-8"><a href="javascript:void(0)">Làm sao thay đổi ngôn ngữ hiển thị ? Làm sao để sử dụng ELSA bằng tiếng Việt?</a></li>
                             </ul>
                         </div>
                     </div>
@@ -88,7 +116,7 @@
                             <h4> ELSA có bản dùng thử?</h4>
                             <article>
                                 <p>
-                                    Đương nhiên rồi bạn nhé, bạn sẽ được dùng thử tính năng của ELSA trong kĩ năng Welcome hoàn toàn miễn phí khi tải và đăng ký.
+                                    Đương nhiên rồi bạn nhé, bạn sẽ được truy cập và trải nghiệm các tính năng của ELSA trong kỹ năng <b>Welcome</b> và <b>2 bài học đầu tiên</b> trong tất cả chủ đề hoàn toàn miễn phí khi tải và đăng ký sử dụng phiên bản giới hạn của ELSA.
                                 </p>
                             </article>
                         </div>
@@ -96,7 +124,15 @@
                             <h4> Tải ứng dụng</h4>
                             <article>
                                 <p>
-                                    Bạn chỉ cần vào Cửa hàng Play (Google Play Store) hoặc App Store → tìm kiếm ELSA Speak và tải về hoặc truy cập: <a href="https://nbp2.app.link/gYuaBVttOF">https://nbp2.app.link/gYuaBVttOF</a> rồi tải nhanh. Quá phức tạp? Xem video hướng dẫn tải ứng dụng trên <a href="https://youtu.be/HPYdoutEyD0">iOS</a> (iPhone/iPad) và <a href="https://youtu.be/xKgNDVBgFVI">Android</a> tại đây nhé.
+                                    <u>Cách 1:</u> Bạn chỉ cần truy cập <b>CH Play/ Google Play</b> hoặc <b>App Store</b> → tìm kiếm <b>ELSA Speak</b> sau đó tải và cài đặt trên thiết bị của mình (Điện thoại/ máy tính bảng hệ điều hành Android/iOS).
+                                (embbed video here <a href="https://youtu.be/9R_U9n8irK8/" target="_blank">https://youtu.be/9R_U9n8irK8/</a> , <a href="https://youtu.be/xKgNDVBgFVI" target="_blank">https://youtu.be/xKgNDVBgFVI</a>)
+                                
+                                </p>
+                                <p>
+                                <u>Cách 2:</u> Truy cập <a href="https://nbp2.app.link/gYuaBVttOF" target="_blank">đường dẫn này</a> và tải nhanh. 
+                                Quá phức tạp? Xem video hướng dẫn tải ứng dụng trên <a href="https://www.youtube.com/watch?v=9R_U9n8irK8&feature=youtu.be" target="_blank">iOS</a> (iPhone/iPad) và <a href="https://youtu.be/xKgNDVBgFVI" target="_blank">Android</a> tại đây nhé.
+                                Chú ý: Trong trường hợp bạn không thể tìm thấy ELSA Speak trên Appstore tại iPad, vui lòng chuyển sang chế độ “chỉ iPhone” (xuất hiện góc trên bên trái sau khi chọn tìm kiếm lần đầu) để tìm kiếm và tải ứng dụng.</p>
+
 
                                 </p>
                             </article>
@@ -107,15 +143,15 @@
                                 <p>
                                     Mở ứng dụng ELSA SPEAK → Chạm <b>“Tiếp theo”</b> → Chọn ngôn ngữ bản địa → Xem cách học sau đó chạm <b>“Tiếp theo”</b> → Chọn giờ học mà ELSA sẽ nhắc bạn học sau đó chạm <b>“Bắt đầu”</b> → Chọn <b>“Tuyệt vời”</b>. Để tạo tài khoản dành cho người dùng mới, bạn có thể:
                                 </p>
-                                <ul>
-                                    <li>
-                                        <p>Chạm <b>“Đăng ký bằng Facebook”</b> → Đăng nhập tài khoản Facebook của bạn → Chạm <b>“Tiếp tục”</b></p>
-                                    </li>
-                                    <li>
-                                        <p>Hoặc <b>“Đăng ký bằng Email”</b> → Điền email và đặt mật khẩu cho tài khoản ELSA SPEAK của bạn → Chạm <b>“Đăng ký”</b></p>
-                                    </li>
-                                </ul>
-                                <p>Đăng ký tài khoản thành công !</p>
+                                <p><u>Cách 1:</u>Chọn <b>“Đăng ký bằng Facebook”</b> → Đăng nhập tài khoản Facebook của bạn → Chạm <b>“Tiếp tục”</b>
+                                </p>
+            
+                                <p><u>Cách 2:</u> <b>“Đăng ký bằng Email”</b> → Điền email và đặt mật khẩu cho tài khoản ELSA Speak của bạn → Chạm <b>“Đăng ký”</b> (ELSA khuyến khích học viên sử dụng tài khoản email để tiện lợi hơn trong việc sử dụng và quản lý tài khoản)
+                                </p>
+                                
+                                <p>Nếu bạn thích đăng ký/tạo tài khoản trên PC/Laptop hơn, đăng ký tài khoản <a href="https://www.elsaspeak.com/login" target="_blank">tại đây</a>, sau đó hãy quay lại ứng dụng để đăng nhập và sử dụng nhé.
+                                </p>
+
                             </article>
                         </div>
                         <div class="answer answer-start" id="start-support-5">
@@ -216,25 +252,39 @@ Dấu chấm → khoảng cách
                             <h4> Cách kích hoạt mã thành viên</h4>
                             <article>
 
+                                <p>Đảm bảo rằng bạn đã tải ứng dụng và đăng ký/tạo tài khoản, trường hợp bạn là người dùng mới, vui lòng video hướng dẫn tải ứng dụng trên <a href="https://youtu.be/9R_U9n8irK8" target="_blank">iOS</a> (iPhone/iPad) /<a href="https://youtu.be/xKgNDVBgFVI" target="_blank">Android</a> tại đây và đăng ký tài khoản <a href="https://elsanow.app.link/gYuaBVttOF" target="_blank">tại đây</a> nhé.
+                                </p>
                                 <p>
-                                    Xem video hướng dẫn kích hoạt trên Android và iOS tại <a href="https://youtu.be/WeOVgKqB1bo">ĐÂY</a> Đảm bảo rằng bạn đã tải ứng dụng và đăng ký/tạo tài khoản, trường hợp bạn là người dùng mới, bạn vui lòng xem <a href="javascript:;" onclick="faq.openAnswer('start', 3)">hướng dẫn tải ứng dụng</a> và <a href="javascript:;" onclick="faq.openAnswer('start', 4)">hướng dẫn đăng ký tài khoản</a>
+                                    Xem video hướng dẫn kích hoạt trong ứng dụng <a href="https://youtu.be/meXz5eh00Dg" target="_blank">tại đây</a>
+                                </p>
+                                <p>
+                                    <u>Hướng dẫn kích hoạt mã với trong ứng dụng: Samsung,Oppo,Xiaomi,iPhone,iPad,...</u>
+                                    <br>
+                                    1. Mở ứng dụng ELSA Speak và đăng nhập vào tài khoản ELSA bằng email/facebook.
+                                    <br>
+                                    2. Tại góc phải bên dưới màn hình bạn vui lòng <b>nhấp chọn “Hồ sơ”</b> → <b>“Mua ELSA Pro”</b>→ <b>“Có mã kích hoạt”</b> (ở góc trái bên dưới màn hình)
+                                    <br>
+                                    3. Nhập mã kích hoạt với các kí tự viết <b>IN HOA</b> và bấm <b>“Kích hoạt”</b>→ Mã được kích hoạt thành công
+                                    <br>
+                                    4. Quay lại thẻ <b>"Hồ sơ"</b> để đăng xuất tài khoản và đăng nhập lại để hệ thống cập nhật.
+                                    <br>
+                                    5. Tài khoản kích hoạt thành công (kiểm tra lại tại thẻ <b>“Hồ sơ”</b>).
 
                                 </p>
                                 <p>
-                                    Hướng dẫn kích hoạt mã với iOS (kích hoạt mã trên website): iPhone, iPAD
-                                    <br/> 1. Truy cập vào website: <a href="http://elsaspeak.com/redeem">www.elsaspeak.com/redeem</a>
-                                    <br/> 2. Đăng nhập vào tài khoản ELSA bằng email/facebook (Nếu bạn chưa đăng ký, bạn có thể tạo tài khoản trực tiếp ở website này bằng cách nhấp vào nút “Sign up”)
-                                    <br/> 3. Nhập mã kích hoạt với các kí tự viết IN HOA và bấm “Redeem” → Mã được kích hoạt thành công.
-                                    <br/> 4. Mở ứng dụng ELSA SPEAK, đăng xuất và đăng nhập lại bằng tài khoản ELSA bằng email/facebook vừa kích hoạt để hệ thống cập nhật.
-                                    <br/> 5. Tài khoản kích hoạt thành công (kiểm tra lại tại thẻ “Hồ sơ”).
+                                    <u>Hướng dẫn kích hoạt mã kích hoạt mã trên website: iPhone, iPad</u>
+                                    <br>
+                                    1. Truy cập vào website: <a href="www.elsaspeak.com/kichhoat" target="_blank">www.elsaspeak.com/kichhoat</a>
+                                    <br>
+                                    2. Đăng nhập vào tài khoản ELSA bằng email/facebook (Nếu bạn chưa đăng ký, bạn có thể tạo tài khoản trực tiếp ở website này bằng cách nhấp vào nút <b>“Đăng ký”</b>) 
+                                    <br>
+                                    3. Nhập mã kích hoạt với các kí tự viết <b>IN HOA và bấm “Kích hoạt”</b> → Mã được kích hoạt thành công.
+                                    <br>
+                                    4. Mở ứng dụng ELSA Speak, đăng xuất và đăng nhập lại bằng tài khoản ELSA bằng email/facebook vừa kích hoạt để hệ thống cập nhật.
+                                    <br>
+                                    5. Tài khoản kích hoạt thành công (kiểm tra lại tại thẻ <b>“Hồ sơ”</b> => Chọn hình bánh răng cài đặt tại góc phải màn hình).
                                 </p>
-                                <p>
 
-
-                                    Hướng dẫn kích hoạt mã với Android (trong ứng dụng): Samsung, Oppo, Xiaomi,..
-                                    <br/> 1. Mở ứng dụng ELSA SPEAK và đăng nhập vào tài khoản ELSA bằng email/facebook.
-                                    <br/> 2. Tại góc phải bên dưới màn hình bạn vui lòng nhấp chọn “Hồ sơ” → “Mua ELSA Pro”→ “Có mã kích hoạt” (ở góc trái bên dưới màn hình) 3. Nhập mã kích hoạt với các kí tự viết IN HOA và bấm “Kích hoạt”→ Mã được kích hoạt thành công 4. Quay lại thẻ "Hồ sơ" để đăng xuất tài khoản và đăng nhập lại để hệ thống cập nhật. 5. Tài khoản kích hoạt thành công (kiểm tra lại tại thẻ “Hồ sơ”).
-                                </p>
                             </article>
                         </div>
                         <div class="answer answer-start" id="start-support-7">
@@ -252,11 +302,223 @@ Dấu chấm → khoảng cách
                             <article>
 
                                 <p>
-                                    Hiện tại bạn có thể sử dụng một tài khoản ELSA trên nhiều điện thoại/máy tính bảng sử dụng hệ điều hành Android/ iOS khác nhau. Tuy nhiên, hiện ELSA chưa thể sử dụng trên PC/Laptop và điện thoại hệ điều hành Blackberry, Window phone.
-                                    <br/> Trong tương lai, ELSA sẽ cố gắng cải tiến để phục vụ người dùng tốt nhất.
+                                    Hiện tại bạn có thể sử dụng một tài khoản Elsa trên các điện thoại/máy tính bảng sử dụng hệ điều hành Android/ iOS khác nhau của chính bạn. Tuy nhiên, hiện Elsa chưa thể sử dụng trên PC/Laptop và điện thoại hệ điều hành Blackberry, Window phone.
+                                    <br>
+                                    Để sử dụng Elsa trên 1 thiết bị khác, bạn vui lòng tải ứng dụng Elsa và đăng nhập lại vào đúng tài khoản Pro của mình nhé!
+
                                 </p>
                             </article>
                         </div>
+                        <div class="answer answer-start" id="start-support-9">
+                            <h4> Tại sao mã kích hoạt không thể sử dụng lại?</h4>
+                            <article>
+
+                                <p>
+                                    Mỗi mã kích hoạt chỉ có giá trị sử dụng 1 lần, do đó bạn sẽ không thể thao tác kích hoạt lại mã. Để sử dụng Elsa trên 1 thiết bị khác, bạn chỉ cần tải ứng dụng ELSA Speak và đăng nhập lại vào đúng tài khoản Pro của mình nhé!
+
+                                </p>
+                            </article>
+                        </div>
+                        <!-- payment -->
+                        <div class="answer answer-start" id="payment-support-1">
+                            <h4> Học phí các chương trình học</h4>
+                            <article>
+
+                                <p>
+                                    Vui lòng truy cập <a href="https://elsaspeak.com/promembership" target="_blank">đường dẫn này</a> để tham khảo gói học phí của các chương trình học.
+                                </p>
+                            </article>
+                        </div>
+                        <div class="answer answer-start" id="payment-support-2">
+                            <h4> Cách thanh toán qua cổng Payoo (Áp dụng cho thẻ ATM, Visa, Mastercard, JCB, thanh toán tại cửa hàng tiện lợi)                            </h4>
+                            <article>
+
+                                <p>
+                                    Dành cho chương trình học 1 năm/ Không giới hạn
+                                    <br>
+                                    Bước 1: Truy cập <a href="https://www.elsaspeak.com/vn?&utm_source=Facebook_Inbox&utm_medium=FA_WebConversion_Inbox_AnhNguyen_LP01&utm_campaign=All" target="_blank">đường dẫn này</a>, chọn chương trình học 1 năm hoặc Không giới hạn.
+                                    <br>
+                                    Bước 2: Đăng ký thông tin Tên, Số điện thoại và Email của bạn
+                                    <br>
+                                    Bước 3: Bấm đăng ký, chọn hình thức thanh toán Payoo và thanh toán.
+                                    <br>
+                                    Bước 4: Sau khi thanh toán thành công, mã kích hoạt chương trình học sẽ được gửi ngay đến điện thoại qua tin nhắn và email của bạn.
+
+
+                                </p>
+                            </article>
+                        </div>
+                        <div class="answer answer-start" id="payment-support-3">
+                            <h4> Thanh toán qua cổng thanh toán MoMo</h4>
+                            <article>
+
+                                <p>
+                                    Dành cho chương trình học 1 năm/ Không giới hạn
+                                    <br>
+                                    Bước 1: Truy cập <a href="https://www.elsaspeak.com/vn?&utm_source=Facebook_Inbox&utm_medium=FA_WebConversion_Inbox_AnhNguyen_LP01&utm_campaign=All" target="_blank">đường dẫn này</a>, chọn chương trình học 1 năm hoặc Không giới hạn.
+                                    <br>
+                                    Bước 2: Đăng ký thông tin Tên, Số điện thoại và Email của bạn
+                                    <br>
+                                    Bước 3: Bấm đăng ký và chọn hình thức thanh toán MoMo và chọn “Đặt mua” sau đó hệ thống sẽ hiển thị thông tin thanh toán.
+                                    <br>
+                                    Bước 4: Truy cập App MoMo, sử dụng App MoMo/ ứng dụng Camera hỗ trợ QR code để quét mã hoặc đăng nhập/ liên kết thẳng đến ví để thanh toán.
+                                    <br>
+                                    Bước 5: Sau khi thanh toán thành công, mã kích hoạt chương trình học sẽ được gửi ngay đến điện thoại qua tin nhắn và email của bạn.
+
+
+                                </p>
+                            </article>
+                        </div>
+                        <div class="answer answer-start" id="payment-support-4">
+                            <h4> Thanh toán qua hình thức chuyển khoản</h4>
+                            <article>
+
+                                <p>
+                                    <u>Nội dung chuyển khoản:</u> Email đăng ký ELSA Speak - Số điện thoại - Mã khuyến mãi (nếu có)
+                                    <br>
+                                    <u>Lưu ý:</u> Có thể thay thế @ với AT và dấu chấm với khoảng trắng (Ví dụ: nguyenvanaATgmail com, 091231234, DISCOUNTCODE) 
+
+
+                                </p>
+                                <table class="table table-bordered">
+                                    <thead>
+                                      <tr>
+                                        <th>Ngân hàng: <b>VIETCOMBANK</b></th>
+                                        <th>Ngân hàng: <b>ACB</b></th>
+                                      </tr>
+                                    </thead>
+                                    <tbody>
+                                      <tr>
+                                        <td>Số tài khoản: 0881000466690</td>
+                                        <td>Số tài khoản: 201768469</td>
+                                      </tr>
+                                      <tr>
+                                        <td>Chi nhánh: Chi nhánh Hồ Chí Minh</td>
+                                        <td>Chi nhánh: HCM hoặc sở giao dịch HCM</td>
+                                    
+                                      </tr>
+                                      <tr>
+                                        <td>Người nhận: Công ty TNHH ELSA</td>
+                                        <td>Người nhận: Công ty TNHH ELSA</td>
+                                      </tr>
+                                    </tbody>
+                                </table>
+                                <ul>
+                                    <li>
+                                        <p>Mã kích hoạt sẽ được gửi qua email và sms trong nội dung chuyển khoản trong vòng <b>24h làm việc kể từ thời điểm chuyển khoản thành công<b> (không kể cuối tuần và lễ). Bạn vui lòng kiểm tra hộp thư chính/spam để xem mã kích hoạt nhé.                                        </p>
+                                    </li>
+                                    <li>
+                                        <p>Trong trường hợp bạn <b>chuyển khoản sau 17:00 thứ 6 các tuần<b>, mã kích hoạt của bạn sẽ được chuyển đến bạn vào thứ 2 tuần kế tiếp!                                        </p>
+                                    </li>
+                                    <li>
+                                        <p>Ngoài ra, bạn có thể thực hiện chuyển tiền tại cây ATM, lấy và chụp ảnh hóa đơn và phản hồi đến email: support@elsanow.io với 3 mục "email, số điện thoại, mã khuyến mãi(nếu có)" để Elsa có thể kiểm tra và gửi mã kích hoạt đến bạn.</p>
+                                    </li>
+                                    <li>
+                                        <p>Trong trường hợp sau 24h làm việc, mà bạn vẫn chưa nhận được code, vui lòng chụp ảnh hóa đơn chuyển tiền thành công có thông tin bên nhận là Công Ty TNHH ELSA và gửi về cho ELSA tại địa chỉ Email:  support@elsanow.io</p>
+                                    </li>
+                                </ul>
+                            </article>
+                        </div>
+                        <div class="answer answer-start" id="payment-support-5">
+                            <h4>Thanh toán khi nhận hàng 
+                                 </h4>
+                            <article>
+
+                                <p>
+                                    Vui lòng nhấp vào đường dẫn bên dưới cho các chương trình học của mình, Elsa sẽ hỗ trợ miễn phí vận chuyển các chương trình học của học viên trên cả nước: 
+                                    <br>
+                                    Nhấp <a href="https://www.elsaspeak.com/vn-special?utm_source=Facebook_Inbox&utm_medium=FA_WebConversion_Inbox_CS_LP02&utm_campaign=" target="_blank">vào đây</a> đăng ký thông tin nếu bạn chọn chương trình 6 tháng, 3 tháng.
+                                    <br>
+                                    Nhấp <a href="https://www.elsaspeak.com/vn-special?utm_source=Facebook_Inbox&utm_medium=FA_WebConversion_Inbox_CS_LP02&utm_campaign=" target="_blank">vào đây</a> đăng ký thông tin nếu bạn chọn chương trình Không giới hạn, 1 năm.
+                                    <br>
+                                    Ngoài ra, bạn có thể gọi đến tổng đài 0904 065 063 - ext: 1 trong giờ hành chính để đặt hàng hoặc gửi mail đến <a href="mailto:support@elsanow.io" target="_blank">support@elsanow.io </a>
+                                    <br>
+                                    <u>Thời gian vận chuyển chuyển dự kiến:</u>
+                                    <br>
+                                    Khu vực thành phố Hồ Chí Minh: 1 - 2 ngày làm việc.
+                                    <br>
+                                    Khu vực Hà Nội: 3 - 4 ngày làm việc.
+                                    <br>
+                                    Các tỉnh thành khác: 3 - 5 ngày làm việc.
+
+
+
+                                </p>
+                                <table></table>
+                            </article>
+                        </div>
+                        <div class="answer answer-start" id="payment-support-6">
+                            <h4> 
+                                Đăng ký thẻ thành viên ELSA PRO qua ứng dụng
+                                </h4>
+                            <article>
+
+                                <ul>
+                                    <li>
+                                        <p>Đối với <b>iOS</b> (iPhone/iPad): Chạm <b>“Hồ sơ”</b> → Chạm <b>“Mua ELSA Pro”</b> → Chọn gói học và tiến hành thanh toán
+                                        </p>
+                                    </li>
+                                    <li>
+                                        <p>Đối với <b>Android</b> (Samsung, Oppo,...): Chạm <b>“Hồ sơ”</b> → Chạm <b>“Mua ELSA Pro”</b> → Chọn gói học và tiến hành thanh toán</p>
+                                    </li>
+                                </ul>
+                            </article>
+                        </div>
+                        <div class="answer answer-start" id="payment-support-7">
+                            <h4> Tại sao mã kích hoạt không thể sử dụng lại?</h4>
+                            <article>
+
+                                <p>
+                                    <u>Đối với thiết bị Android:</u>
+                                    <br>
+                                    <a href="https://play.google.com/intl/vi_vn/about/play-terms/index.html" target="_blank">Đây</a> là những Điều khoản và điều kiện của Google mà quý học viên có thể tìm hiểu thêm về chức năng tự động gia hạn. 
+                                    <br>
+                                    - Nhấp vào <a href="https://support.google.com/googleplay/answer/2479637?hl=vi" target="_blank">đây</a> để xem hướng dẫn yêu cầu hoàn tiền. 
+                                    <br>
+                                    - Nhấp vào <a href="https://support.google.com/googleplay/answer/7018481?co=GENIE.Platform%3DAndroid&hl=vi" target="_blank">đây</a> để xem hướng dẫn hủy tự động gia hạn. 
+                                    <br>
+                                    <u>Đối với thiết bị Apple (iPhone/iPad):</u>
+                                    <br>
+                                    <a href="https://www.apple.com/legal/internet-services/itunes/vn/terms.html" target="_blank">Đây</a> là những Điều khoản và điều kiện của Apple mà quý học viên có thể tìm hiểu thêm về chức năng tự động gia hạn.
+                                    <br>
+                                    - Nhấp vào <a href="https://www.apple.com/emea/support/itunes/contact.html" target="_blank">đây</a> để xem hướng dẫn yêu cầu hoàn tiền. Vui lòng tham khảo cách thức điền thông tin biểu mẫu tại <a href="https://docs.google.com/document/d/178AFPq0g3CgEVVVfFTlKA2C7q2NZZdU6X0W9q3LjCuM/edit?usp=sharing" target="_blank">đây</a>.
+                                    <br>
+                                    - Nhấp vào <a href="https://docs.google.com/document/d/1MTMxX-EwarWnYnP24wbfnjiuFGNmC2quhWTomkYJT5M/edit" href="_blank">đây</a> để xem hướng dẫn hủy tự động gia hạn.
+                                    <br>
+                                    
+                                    Lưu ý rằng mọi hoạt động đăng ký khóa trong ứng dụng chỉ có thể được thực hiện từ bạn
+
+
+
+                                </p>
+                            </article>
+                        </div>
+                        <div class="answer answer-start" id="payment-support-8">
+                            <h4> Tại sao không tìm thấy chương trình Không giới hạn trên ứng dụng?</h4>
+                            <article>
+
+                                <p>
+                                    Chương trình học Không giới hạn sẽ chỉ được phân phối ở trên các các trang web của ELSA và đối tác phân phối chính thức. Vui lòng nhấp vào <a href="https://elsaspeak.com/home" target="_blank">đường dẫn này</a> để đăng ký.
+
+                                </p>
+                            </article>
+                        </div>
+                        <div class="answer answer-start" id="payment-support-9">
+                            <h4> Tại sao đã thanh toán nhưng ứng dụng vẫn tự động trừ tiền trong tài khoản?                            </h4>
+                            <article>
+
+                                <p>
+                                    Điều này có thể xảy ra khi đăng ký tài khoản Elsa Speak, bạn đã chọn chương trình học 3 tháng được tự động gia hạn sau thời gian 7 ngày dùng thử với chính sách mua hàng của Apple/Google play đã được thông báo đến bạn. 
+                                    <br>
+                                    Theo chính sách bảo mật thông tin người dùng từ Apple/ Google, Elsa rất tiếc khi chưa thể can thiệp vào quyền đăng ký/ hủy tự động gia hạn của bạn. Bạn có thể tham khảo <b>hướng dẫn hủy tự động gia hạn và yêu cầu ứng dụng hoàn tiền</b> ở mục phía trên.
+
+
+                                </p>
+                            </article>
+                        </div>
+                        <!-- end payment -->
+
+
                         <div class="answer answer-learn" id="learn-support-1">
                             <h4> Tôi là người học Tiếng Anh khá/chưa tốt, liệu ELSA có phù hợp với tôi?</h4>
                             <article>
@@ -272,7 +534,7 @@ Dấu chấm → khoảng cách
                             <article>
 
                                 <p>
-                                    Điều kiện lý tưởng nhất để học ELSA là:
+                                    Để có thể nghe rõ Elsa phát âm và phản hồi chi tiết lỗi sai chi tiết chính xác nhất, bạn nên học ELSA Speak ở điều kiện sau:
                                 </p>
                                 <ul>
                                     <li>
@@ -348,11 +610,13 @@ Dấu chấm → khoảng cách
                             </article>
                         </div>
                         <div class="answer answer-learn" id="learn-support-7">
-                            <h4> Làm sao tôi biết mình học có tiến bộ không sau khi học cùng ELSA?
+                            <h4> Học sau bao lâu thì tiến bộ?
 </h4>
                             <article>
                                 <p>
-                                    Để biết bạn đã tiến bộ bao nhiêu, bạn so sánh giữa điểm kiểm tra đánh giá và điểm EPS (điểm phát âm của ELSA) trong quá trình học. Ngoài ra để theo dõi hằng ngày, bạn có thể xem trước điểm EPS của mình bằng cách vào Tiến độ → EPS. Sau đó bạn tiếp tục học với ELSA và so sánh điểm số sau đó.
+                                    Mỗi người sẽ có khả năng, phương pháp học, trình độ lúc bắt đầu, mức cam kết và thời gian bạn bỏ ra để luyện tập với ELSA sẽ mang đến sự khác biệt về sự tiến bộ của mỗi học viên . Bạn vui lòng sử dụng ELSA Speak ít nhất 10 phút mỗi ngày để mang lại hiệu quả tốt nhất trong việc cải thiện phát âm của mình. <br>
+                                    Thông thường, chúng tôi đã thấy có nhiều người dùng thể hiện sự tiến bộ tốt chỉ sau 4 - 6 tuần (đối với những trường hợp người dùng luyện tập 1 - 2 giờ/ngày). Nhưng trung bình, chúng tôi thấy rằng nếu bạn luyện tập 10 phút một ngày, 5 ngày một tuần, bạn sẽ thấy được sự tiến bộ rõ rệt của mình chỉ sau 3 - 4 tháng. Điều này không có nghĩa là bạn sẽ có thể nói thạo được như người Mỹ ngay, bởi vì đó là một hành trình dài - nhưng dữ liệu của chúng tôi cho thấy rằng bạn sẽ có sự tiến bộ rõ rệt trong phát âm của mình.
+
                                 </p>
                             </article>
                         </div>
@@ -462,7 +726,7 @@ Dấu chấm → khoảng cách
                             <h4>ELSA có những loại bài học gì?</h4>
                             <article>
                                 <p>
-                                    ELSA hiện đang có 4 hoạt động chính xung quanh việc rèn luyện và phát triển khả năng giao tiếp, phát âm bằng tiếng Anh bao gồm: Luyện Nói, Trắc Nghiệm Nghe, Nhấn Âm và Đoạn Hội Thoại. ELSA hiện đang có tổng cộng hơn {{elsa_info.number_of_lessons_format}} bài học và 23 chủ đề khác nhau được cập nhật thêm hàng tháng.
+                                    ELSA hiện đang có 5 hoạt động chính xung quanh việc rèn luyện và phát triển khả năng giao tiếp, phát âm bằng tiếng Anh bao gồm: <b>Luyện Nói, Trắc Nghiệm Nghe, Nhấn  Âm, Đoạn Hội Thoại, Ngữ điệu</b>. ELSA hiện đang có tổng cộng hơn {{elsa_info.number_of_lessons_format}} bài học và 23 chủ đề khác nhau được cập nhật thêm hàng tháng.
 
                                 </p>
                             </article>
@@ -516,6 +780,35 @@ Dấu chấm → khoảng cách
                             <article>
                                 <p>
                                     Điều này tùy thuộc vào mỗi người, dựa vào trình độ lúc bắt đầu của bạn, mức cam kết và thời gian bạn bỏ ra để luyện tập với ELSA. Chúng tôi đã thấy có nhiều người dùng thể hiện sự tiến bộ tốt chỉ sau 4 - 6 tuần (đối với những trường hợp người dùng luyện tập 1 - 2 giờ/ngày). Nhưng trung bình, chúng tôi thấy rằng nếu bạn luyện tập 10 phút một ngày, 5 ngày một tuần, bạn sẽ thấy được sự tiến bộ rõ rệt của mình chỉ sau 3 - 4 tháng. Điều này không có nghĩa là bạn sẽ có thể nói thạo được như người Mỹ ngay, bởi vì đó là một hành trình dài - nhưng dữ liệu của chúng tôi cho thấy rằng bạn sẽ có sự tiến bộ rõ rệt trong phát âm của mình.
+                                </p>
+                            </article>
+                        </div>
+                        <div class="answer answer-learn" id="learn-support-25">
+                            <h4>Tại sao âm lượng ELSA quá nhỏ?</h4>
+                            <article>
+                                <p>
+                                    Để tăng âm lượng cho các bài học, bạn vui lòng điều chỉnh tăng âm lượng media của thiết bị đang sử dụng bằng cách tăng trực tiếp trên phím cứng của thiết bị. Nếu âm lượng đã đạt mức tối đa nhưng bạn vẫn nghe chưa rõ, hãy sử dụng tai nghe khi học để mang lại kết quả tốt nhất nhé!
+                                </p>
+                            </article>
+                        </div>
+                        <div class="answer answer-learn" id="learn-support-26">
+                            <h4>Điều chỉnh âm lượng như thế nào?
+                            </h4>
+                            <article>
+                                <p>
+                                    Hiện tại ứng dụng ELSA Speak có hai hệ thống âm lượng độc lập và bạn có thể điều chỉnh như sau:<br>
+                                    <u>Điều chỉnh âm lượng bài học (Nghe Elsa đọc mẫu, phản hồi):</u> bạn có thể điều chỉnh tăng/giảm âm lượng media của thiết bị đang sử dụng bằng cách tăng/giảm trực tiếp trên phím cứng của thiết bị. Nếu âm lượng đã đạt mức tối đa nhưng bạn vẫn nghe chưa rõ, hãy sử dụng tai nghe khi học để mang lại kết quả tốt nhất nhé!<br>
+                                    <u>Điều chỉnh âm lượng sau khi kết thúc bài học:</u> bạn có thể vào HỒ SƠ → CÀI ĐẶT CHUNG → điều chỉnh thanh  M LƯỢNG 
+
+                                </p>
+                            </article>
+                        </div>
+                        <div class="answer answer-learn" id="learn-support-27">
+                            <h4>Điều chỉnh âm lượng như thế nào?
+                            </h4>
+                            <article>
+                                <p>
+                                    ELSA Speak là ứng dụng học nói và giao tiếp tiếng Anh sử dụng công nghệ trí tuệ nhận tạo (A.I) để phân tích và phản hồi lỗi sai trực tiếp của bạn, do đó sẽ không có bất kỳ lớp học online trao đổi với người bản xứ/ giáo viên nhé! Elsa sẽ là một người thầy phản hồi thông tin và hướng dẫn đến bạn cụ thể đến từng âm tiết.
                                 </p>
                             </article>
                         </div>
@@ -644,6 +937,115 @@ Dấu chấm → khoảng cách
 
                             </article>
                         </div>
+                        <div class="answer answer-other" id="other-support-11">
+                            <h4>Không tìm thấy ELSA Speak trên CH Play/ Google play?</h4>
+                            <article>
+                                <p>
+                                    Thât đáng tiếc khi ứng dụng ELSA Speak chưa có mặt trên một số quốc gia do chính sách giới hạn quốc qua và vùng miền từ Google. Bạn có thể nhấn trực tiếp vào <a href="https://nbp2.app.link/gYuaBVttOF" target="_blank">đường dẫn này</a> để có thể tải ứng dụng nhé! 
+
+                                </p>
+
+                            </article>
+                        </div>
+                        
+                        <div class="answer answer-other" id="activity-support-1">
+                            <h4>Ý nghĩa những số tại các hành tinh bài học?</h4>
+                            <article>
+                                <p>
+                                    <b>Số 7/36 trong hành tinh:</b> bạn đã hoàn tất 007 bài học trên tổng số 36 bài trong hành tinh này.
+                                    <br>
+                                    <b>Số 86% góp phải phía trên hành tinh:</b> hiển thị mức độ phát âm chuẩn của bạn so với người bản ngữ.
+
+                                </p>
+
+                            </article>
+                        </div>
+                        <div class="answer answer-other" id="activity-support-2">
+                            <h4>Mũi tên “Bạn đang ở đây” và “Bài học tiếp theo” mang ý nghĩa như thế nào? </h4>
+                            <article>
+                                <p>
+                                   
+                                    <u>Đối với thiết bị iOS:</u> Mũi tên "Bạn đang ở đây" sẽ hướng vào hành tinh có bài tập sau cùng mà bạn đã/đang học giúp bạn dễ dàng tiếp tục các bài học ở lần truy cập trước đó khi học cùng Elsa!
+                                    <br>
+                                    Ngoài ra, để quay trở lại với lộ trình cá nhân hóa được Elsa thiết lập trước đây, bạn vui lòng bấm chọn nút bài học <b>"Tiếp theo"</b> ở thanh màu xanh bên dưới các hành tinh nhé!
+                                    <br>
+                                    <u>Đối với thiết bị Android:</u> Mũi tên "Bạn đang ở đây" và nút bài học "Tiếp theo" đều có cùng 1 công dụng là quay trở lại với lộ trình cá nhân hóa được Elsa thiết lập trước đây.
+
+
+                                </p>
+
+                            </article>
+                        </div>
+                        <div class="answer answer-other" id="activity-support-3">
+                            <h4>Sự khác nhau giữa chế độ học Thông Thường - Regular và Nâng cao - Advanced?</h4>
+                            <article>
+                                <p>
+                                    
+                                Hiện tại, đối với các bài học phát âm và hội thoại sẽ có hai chế độ học.
+                                <br>
+                                <u>Đối với chế độ thông thường:</u> hệ thống tính điểm của Elsa sẽ dựa trên độ chính xác của âm được gạch dưới nhằm hướng người học tập trung luyện tập các âm, nhóm âm cụ thể.
+                                <u>Đối với chế độ học nâng cao:</u> hệ thống chấm điểm sẽ phân tích và phản hồi lỗi sai đến từng âm tiết trong từ để học viên có thể nhận biết phần nào trong từ mình chưa phát âm và thể hiện như người bản xứ
+                                </p>
+
+                            </article>
+                        </div>
+                        <div class="answer answer-other" id="activity-support-4">
+                            <h4>Tại sao tôi đọc không chính xác nhưng Elsa vẫn phản hồi Excellent/Chính xác?</h4>
+                            <article>
+                                <p>
+                                    Hiện tại, đối với các bài học phát âm và hội thoại sẽ có hai chế độ học cho các học viên là <b>Thông thường - Regular và Nâng cao - Advanced.</b>
+                                    <br>
+                                    <u>Đối với chế độ thông thường:</u> hệ thống tính điểm của Elsa sẽ dựa trên độ chính xác của âm được gạch dưới nhằm hướng người học tập trung luyện tập các âm, nhóm âm cụ thể. Do đó, đôi lúc các học viên chỉ phát âm chính xác âm gạch chân và không chính xác những âm còn lại, hệ thống vẫn phản hồi "Excellent" đến học viên.
+                                    <br>
+                                    <u>Đối với chế độ học nâng cao:</u> hệ thống chấm điểm sẽ phân tích và phản hồi lỗi sai đến từng âm tiết trong từ để học viên có thể nhận biết phần nào trong từ mình chưa phát âm và thể hiện như người bản xứ.
+
+
+                                </p>
+
+                            </article>
+                        </div>
+                        <div class="answer answer-other" id="activity-support-5">
+                            <h4>Tính năng từ điển - cách sử dụng và giới hạn?</h4>
+                            <article>
+                                <p>
+                                    Hiện tại, bạn có thể kiểm tra phát âm bằng từ điển ELSA mỗi lần 1 đoạn văn ngắn khoảng 50 ký tự. ELSA sẽ hướng dẫn bạn cách đọc chi tiết, cung cấp cụ thể phiên âm IPA và nghĩa tiếng Việt nên nếu dài hơn sẽ không đạt được hiệu quả tối đa khi luyện tập.
+
+                                </p>
+
+                            </article>
+                        </div>
+                        <div class="answer answer-other" id="activity-support-6">
+                            <h4>Từ điển có phần hướng dẫn khi tôi đọc sai như trong phần bài học không?</h4>
+                            <article>
+                                <p>
+                                    Ở phần từ điển ELSA cũng sẽ đọc mẫu cho bạn → Nghe bạn đọc → Đánh giá và chỉ ra những lỗi sai của bạn và hướng dẫn bạn cách khắc phục lỗi trên.
+                                </p>
+
+                            </article>
+                        </div>
+                        <div class="answer answer-other" id="activity-support-7">
+                            <h4>Làm sao thiết lập chế độ nhắc nhở học hằng ngày?</h4>
+                            <article>
+                                <p>
+                                    Bạn chỉ cần vào: <b>Hồ Sơ → Cài đặt chung → Bật “Nhắc nhở hằng ngày”</b> → ELSA sẽ sẽ gửi thông báo (giống như thông báo Facebook) đến bạn hằng ngày vào thời gian bạn chọn để nhắc bạn học. Hy vọng cách này ELSA có thể giúp bạn học đều đặn và tiến bộ tốt hơn.
+
+
+                                </p>
+
+                            </article>
+                        </div>
+                        <div class="answer answer-other" id="activity-support-8">
+                            <h4>Làm sao thay đổi ngôn ngữ hiển thị ? Làm sao để sử dụng ELSA bằng tiếng Việt?</h4>
+                            <article>
+                                <p>
+                                    Vào <b>Hồ Sơ → Chỉnh sửa hồ sơ → Ngôn ngữ hiển thị</b> → Chọn Tiếng Anh hoặc Tiếng mẹ đẻ của bạn → Thay đổi ngôn ngữ hiển thị thành công.
+
+
+                                </p>
+
+                            </article>
+                        </div>
+                    
                     </div>
                 </div>
             </div>
