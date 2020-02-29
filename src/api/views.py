@@ -130,7 +130,9 @@ class FPTGetCode(BasePaymentViewVN):
 class WebhookZoho(View):
 
     def post(self, request):
-
+        # 28/02/2020: Hung Vu
+        # Stop using this webhook since sms order will be created after creating shipment order
+        # But some order is not created on /giaohang but on thirdparty web
         token_hook = request.POST.get('Token-Hook', '')
         amount = request.POST.get('amount', '')
         deal_id = request.POST.get('deal_id', '')
@@ -147,31 +149,52 @@ class WebhookZoho(View):
         if payment_method != 'COD':
             return HttpResponse(json.dumps(
                 {'msg': "Payment method must be COD"}), content_type='application/json', status=400)
-        memberships = MultiMembership.break_memberships(package_sold)
-        for package_sold in memberships:
-            membership = 'lifetime_membership'
-            if package_sold.lower() == 'khoá học nói tiếng anh elsa 1 năm' or package_sold.lower(
-            ) == 'one_year_credit':
-                membership = 'one_year_credit'
+        # memberships = MultiMembership.break_memberships(package_sold)
+        # for package_sold in memberships:
+        #     membership = 'lifetime_membership'
+        #     if package_sold.lower() == 'khoá học nói tiếng anh elsa 1 năm' or package_sold.lower(
+        #     ) == 'one_year_credit':
+        #         membership = 'one_year_credit'
+        #
+        #     if package_sold.lower() == 'khoá học nói tiếng anh elsa 6 tháng' or package_sold.lower(
+        #     ) == 'six_months_credit':
+        #         membership = 'six_months_credit'
+        #
+        #     if package_sold.lower() == 'khoá học nói tiếng anh elsa 3 tháng' or package_sold.lower(
+        #     ) == 'three_months_credit':
+        #         membership = 'three_months_credit'
+        #
+        #     if package_sold.lower() == 'khoá học nói tiếng anh elsa 1 tháng' or package_sold.lower(
+        #     ) == 'one_month_credit':
+        #         membership = 'one_month_credit'
+        #
+        #     # bundle of packages -> multiple sms orders???
+        #     try:
+        #         for i in range(int(memberships[package_sold])):
+        #             send_to_fpt_cod(deal_name, email, phone, membership, deal_id, stage)
+        #     except:
+        #         pass
+        # return HttpResponse(json.dumps(
+        #     {'voucher': "TESTFPTVOUCHERCODE"}), content_type='application/json', status=200)
+        membership = 'lifetime_membership'
+        if package_sold.lower() == 'khoá học nói tiếng anh elsa 1 năm' or package_sold.lower(
+        ) == 'one_year_credit':
+            membership = 'one_year_credit'
 
-            if package_sold.lower() == 'khoá học nói tiếng anh elsa 6 tháng' or package_sold.lower(
-            ) == 'six_months_credit':
-                membership = 'six_months_credit'
+        if package_sold.lower() == 'khoá học nói tiếng anh elsa 6 tháng' or package_sold.lower(
+        ) == 'six_months_credit':
+            membership = 'six_months_credit'
 
-            if package_sold.lower() == 'khoá học nói tiếng anh elsa 3 tháng' or package_sold.lower(
-            ) == 'three_months_credit':
-                membership = 'three_months_credit'
+        if package_sold.lower() == 'khoá học nói tiếng anh elsa 3 tháng' or package_sold.lower(
+        ) == 'three_months_credit':
+            membership = 'three_months_credit'
 
-            if package_sold.lower() == 'khoá học nói tiếng anh elsa 1 tháng' or package_sold.lower(
-            ) == 'one_month_credit':
-                membership = 'one_month_credit'
+        if package_sold.lower() == 'khoá học nói tiếng anh elsa 1 tháng' or package_sold.lower(
+        ) == 'one_month_credit':
+            membership = 'one_month_credit'
 
-            # bundle of packages -> multiple sms orders
-            try:
-                for i in range(int(memberships[package_sold])):
-                    send_to_fpt_cod(deal_name, email, phone, membership, deal_id, stage)
-            except:
-                pass
+        # TODO: bundle of packages ???
+        send_to_fpt_cod(deal_name, email, phone, membership, deal_id, stage)
         return HttpResponse(json.dumps(
             {'voucher': "TESTFPTVOUCHERCODE"}), content_type='application/json', status=200)
 
