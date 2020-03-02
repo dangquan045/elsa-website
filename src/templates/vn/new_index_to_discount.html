@@ -73,17 +73,14 @@
                                             {% trans 'Languages:' %}
                                             {% get_current_language as LANGUAGE_CODE %}
                                             <span class="text-body font-weight-bold">
-
-                                                            {% if LANGUAGE_CODE == 'vi' %}
-                                                                            VI
-                                                            {% else %}
-                                                                            EN
-                                                            {% endif %}
+												{{LANGUAGE_CODE}}
                                             </span>
                             </a>
                             <div class="dropdown-menu" aria-labelledby="navbarLanguage">
                                 <a class="dropdown-item" href="javascript:;" onclick="changeLanguage('vi')">Tiếng việt</a>
-                                <a class="dropdown-item" href="javascript:;" onclick="changeLanguage('en')">English</a>
+								<a class="dropdown-item" href="javascript:;" onclick="changeLanguage('en')">English</a>
+								<a class="dropdown-item" href="javascript:;" onclick="changeLanguage('ja')">Tiếng nhat</a>
+                                <a class="dropdown-item" href="javascript:;" onclick="changeLanguage('id')">Indo</a>
                             </div>
                         </li>
                     </ul>
@@ -327,7 +324,7 @@
 							<div class="text-center">
 								<center>
 									<img alt src="{% static "assets/vn/images/ppl2-new.png" %}">
-									<h3><strong>Xavier Anguera</strong></h3>
+									<h3><strong>{% trans "Xavier Anguera" %}</strong></h3>
 								</center>
 								<p>
 									{% trans "Ph.D in Speech Processing;<br/>15+ yrs experience/100+ papers" %}
@@ -338,7 +335,7 @@
 							<div class="text-center">
 								<center>
 									<img alt src="{% static "assets/vn/images/ppl3-new.png" %}">
-									<h3><strong>Paul Meier</strong></h3>
+									<h3><strong>{% trans "Paul Meier" %}</strong></h3>
 								</center>
 								<p>
 									{% trans "World-class accent reduction coach<br/>35+ yrs training executives and Hollywood stars." %}
@@ -455,8 +452,8 @@
 												 <div class="text-center">
 										<center>
 											<img alt src="{% static "assets/vn/images/ppl4-new.png" %}" class="img-responsive" style="max-width:171px;">
-											<h3><strong>Mai Nguyen</strong></h3>
-											<p>Brand Manager P&G</p>
+											<h3><strong>{% trans "Mai Nguyen" %}</strong></h3>
+											<p>{% trans "Brand Manager P&G" %}</p>
 										</center>
 										<br/>
 										<div class="col-md-8 col-md-offset-2 col-xs-12">
@@ -471,8 +468,8 @@
 												 <div class="text-center">
 										<center>
 											<img alt src="{% static "assets/vn/images/ppl5-new.png" %}" class="img-responsive" style="max-width:171px;">
-											<h3><strong>Anh Tran</strong></h3>
-											<p>Founder DigiSuccess</p>
+											<h3><strong>{% trans "Anh Tran" %}</strong></h3>
+											<p>{% trans "Founder DigiSuccess" %}</p>
 										</center>
 										<br/>
 										<div class="col-md-8 col-md-offset-2 col-xs-12">
@@ -487,8 +484,8 @@
 												 <div class="text-center">
 										<center>
 											<img alt src="{% static "assets/vn/images/ppl6-new.png" %}" class="img-responsive" style="max-width:171px;">
-											<h3><strong>Bao Thinh</strong></h3>
-											<p>Digital Media Specialist, Nestlé</p>
+											<h3><strong>{% trans "Bao Thinh" %}</strong></h3>
+											<p>{% trans "Digital Media Specialist, Nestlé" %}</p>
 										</center>
 										<br/>
 										<div class="col-md-8 col-md-offset-2 col-xs-12">
@@ -1119,7 +1116,6 @@
 	</footer>
 	
 	<script src="{% static "assets/vn/js/jquery.min.js" %}" ></script>
-	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
 	<script src="{% static "assets/vn/js/owl.carousel.min.js" %}"></script>
     <script src="{% static "assets/js/moment.min.js" %}" ></script>
 	<script src="{% static "assets/vn/js/jquery.countdown.min.js" %}"></script>

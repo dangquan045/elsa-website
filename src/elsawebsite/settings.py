@@ -276,6 +276,7 @@ LANGUAGES = (
 	('en', _('English')),
 	('ja', _('表示言語')),
 	('vi', _('Tiếng Việt')),
+	('id', _('bahasa Indonesia')),
 )
 # AXES_BEHIND_REVERSE_PROXY = True
 
