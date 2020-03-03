@@ -2,7 +2,6 @@ $(document).ready(function () {
     $('#acb-info').hide();
     $('#district').hide();
     $('#ward').hide();
-    payment.getPrice();
     $('input:radio[name=method]').change(function () {
         if (is_mobile === 'True') {
             $('.select-method').removeClass('active');
@@ -11,11 +10,12 @@ $(document).ready(function () {
             $('.method').removeClass('active');
             $(this).parent().addClass('active');
         }
-
         payment.method = parseInt(this.value);
         payment.getPrice();
         payment.initDiscount();
     });
+    payment.getPrice();
+
     $('#city').keyup(function () {
         if (this.value.length > 0) {
             $('#district').show();
@@ -57,6 +57,7 @@ payment.orderInformation = {
     name: RECORD_NAME,
     phone: RECORD_PHONE,
     discount_code: DISCOUNT_CODE,
+    lead_source: LEAD_SOURCE,
     type: type,
     membership: MEMBERSHIP,
     momo_url: ''
@@ -99,18 +100,48 @@ payment.getPayooForm = function (orderInformation) {
     });
 }
 payment.payWithPaypal = function () {
-    $('#paypal-form').submit();
-    // $.ajax({
-    //     type: "GET",
-    //     url: '/get-paypal-form',
-    //     data: payment.orderInformation,
-    //     dataType: 'json',
-    //     success: function (result) {
-    //         //update payal form
-    //         $('form#paypal-form input[name="hosted_button_id"]').val(result.button_id);
-    //         $('#paypal-form').submit();
-    //     }
-    // });
+    // $('#paypal-form').submit();
+    var new_price = $('#paypal-form input[name="amount"]').val();
+    var order_no = $('#paypal-form input[name="item_number"]').val();
+    var signature = $('#paypal-form input[name="custom"]').val();
+    var membership = DISCOUNT_FIRST.membership;
+    var price = parseFloat(DISCOUNT_FIRST.usd);
+    var button = $('#paynow');
+    button.button('loading');
+    if (!new_price || !order_no || !signature) {
+        $.post(
+            '/check-discount-paypal',
+            {
+                'voucher': $('#discount-input').val(),
+                'currency': 'usd',
+                'discount_code': DISCOUNT_CODE,
+                'lead_source': LEAD_SOURCE,
+                'membership': membership,
+                'price': price,
+                // 'email': "{{email}}",
+                // 'phone': "{{phone}}",
+                // 'crm_id': "{{record_id}}",
+                // 'name': "{{name}}",
+                // 'type': "{{type}}",
+                'method': 'paypal'
+            },
+            function(data, status, xhr) {
+                // alert(data);
+                button.button('reset');
+                if (data['new_price']) {
+                    $('#paypal-form input[name="currency_code"]').val('USD');
+                    $('#paypal-form input[name="amount"]').val(data['new_price']);
+                    // $("#total_pay").text(data['new_price'] + 'VND');
+                    // total_amount_discount = price - data['new_price'];
+                    $('#paypal-form input[name="item_number"]').val(data['order_no']);
+                    $('#paypal-form input[name="custom"]').val(data['signature']);
+                    $("#paypal-form").submit();
+                }
+            }
+        );
+    } else {
+        $('#paypal-form').submit();
+    }
 }
 
 payment.initDiscount = function () {
@@ -136,9 +167,9 @@ payment.getPrice = function () {
     if(payment.membership === 'one_year_credit' || payment.membership === 'lifetime_membership'){
         if (payment.method === 1 || payment.method === 2) {
 
-        // console.log(payment.membership)
-        pay_price = payment.price - payment.discount;
-        discount = payment.discount;
+            // console.log(payment.membership)
+            pay_price = payment.price - payment.discount;
+            discount = payment.discount;
         }
     }
     payment.pay_price = pay_price
@@ -148,6 +179,17 @@ payment.getPrice = function () {
     $('#price').html(price);
     $('#total_pay').html(pay_price);
     $('#discount').html(discount);
+    if (payment.method === 3 ) {
+        price = parseFloat(DISCOUNT_FIRST.usd)
+        pay_price = price;
+        discount = 0;
+        pay_price = pay_price.toLocaleString('it-IT', {style: 'currency', currency: 'USD'});
+        discount = discount.toLocaleString('it-IT', {style: 'currency', currency: 'USD'});
+        price = price.toLocaleString('it-IT', {style: 'currency', currency: 'USD'});
+        $('#price').html(price);
+        $('#total_pay').html(pay_price);
+        $('#discount').html(discount);
+    }
 }
 
 payment.Order = function () {
