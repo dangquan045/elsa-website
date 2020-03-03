@@ -462,6 +462,7 @@ class BaseLead(BaseView):
     allow_paypal = True
     not_allow_cod = False
     tracking_lead = True
+    check_discount_url = '/check-discount'
 
     def generate_payoo_params(self, *args, **kwargs):
         if self.add_payoo_param:

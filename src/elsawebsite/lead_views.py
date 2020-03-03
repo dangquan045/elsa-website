@@ -43,8 +43,7 @@ log_cookie_all_view_function = pf.create_log_cookie_decorator_for_class(logger=l
 
 @log_cookie_all_view_function
 class NewPayment(BaseLeadView):
-    check_discount_url = '/check-discount'
-
+    pass
     # def get(self, request):
     #     # To test
     #     membership = 'lifetime_membership'
