@@ -45,18 +45,18 @@ log_cookie_all_view_function = pf.create_log_cookie_decorator_for_class(logger=l
 class NewPayment(BaseLeadView):
     check_discount_url = '/check-discount'
 
-    def get(self, request):
-        # To test
-        membership = 'lifetime_membership'
-        discount_code = 'TELVI'
-        currency = 'vnd'
-        lead_source = 'DEV-TEST'
-        name = 'Hung'
-        email = 'hung.vu@elsanow.io'
-        phone = '0814538798'
-        record_id = '3360854000042031850'
-        return self.render(request, name, email, phone, membership, lead_source, discount_code, currency, record_id,
-                           crm_type='LEAD')
+    # def get(self, request):
+    #     # To test
+    #     membership = 'lifetime_membership'
+    #     discount_code = 'TELVI'
+    #     currency = 'vnd'
+    #     lead_source = 'DEV-TEST'
+    #     name = 'Hung'
+    #     email = 'hung.vu@elsanow.io'
+    #     phone = '0814538798'
+    #     record_id = '3360854000042031850'
+    #     return self.render(request, name, email, phone, membership, lead_source, discount_code, currency, record_id,
+    #                        crm_type='LEAD')
 
 
 @log_cookie_all_view_function
