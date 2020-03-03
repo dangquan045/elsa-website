@@ -49,8 +49,10 @@ class Plans:
             'lang': 'th',
             'currency': 'thb',
             'base_prices': create_info([14865, 1599, 1599, 519, 199]),
-            'discount_percent': create_info([79, 50, 0, 10, 10]),
-            'discount_prices': create_info([2973, 799, 1599, 439, 169]),
+            # 'discount_percent': create_info([79, 12.5, 50, 10, 10]),
+            # 'discount_prices': create_info([2973, 1399, 799, 439, 169]),
+            'discount_percent': create_info([79, 50, 50, 10, 10]),
+            'discount_prices': create_info([2973, 799, 799, 439, 169]),
         },
         'GLOBAL': {
             'lang': 'en',
@@ -70,8 +72,10 @@ class Plans:
                                discount_prices=create_info([98.99, 44.99, 33.99, 13.99, 4.99])
                                )
         self.register_new_plan('BDUNYTH', 'BDSEACTH',
-                               discount_percent=create_info([79, 50, 0, 25, 25]),
-                               discount_prices=create_info([2973, 799, 1599, 389, 149]),
+                               # discount_percent=create_info([79, 20, 50, 25, 25]),
+                               # discount_prices=create_info([2973, 1289, 799, 389, 149]),
+                               discount_percent=create_info([79, 50, 50, 25, 25]),
+                               discount_prices=create_info([2973, 799, 799, 389, 149]),
                                )
         self.register_new_plan('VNGOOGLE', 'TELVI',
                                discount_percent=create_info([79, 20, 10, 0, 0]),
