@@ -865,8 +865,8 @@ msgid "Top 5 Best Artificial Intelligence Apps (by Research Snipers)"
 msgstr "A.I.アプリのトップ５に 入る(Research Snipers)"
 
 #: templates/vn/new_index_to_discount.html:127
-msgid "+ users from 101 countries"
-msgstr "+ 101か国から7,000,000+のユーザー"
+msgid "%(number)s+ users from 101 countries"
+msgstr "101か国から%(number)s+のユーザー"
 
 #: templates/vn/new_index_to_discount.html:141
 msgid "DO YOU KNOW"
@@ -892,6 +892,10 @@ msgstr "あなたはこの22%に入りますか？それとも話せない78%に
 #: templates/vn/new_index_to_discount.html:159
 msgid "YOU ALWAYS"
 msgstr "あなたはいつも..."
+
+#: templates/vn/new_index_to_discount.html:159
+msgid "discount"
+msgstr "割引"
 
 #: templates/vn/new_index_to_discount.html:165
 msgid "Feel inferior, uneasy, or embarrassed when it comes to communication in English?"

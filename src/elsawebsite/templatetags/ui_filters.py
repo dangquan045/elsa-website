@@ -1,6 +1,5 @@
 from django import template
 from django.template.defaultfilters import stringfilter
-
 register = template.Library()
 
 ORIGINAL_PRICE_MAP = {
@@ -51,3 +50,14 @@ def convert_discount_price(value, country):
 	if country in CUSTOM_COUNTRY_LIST:
 		return DISCOUNT_PRICE_MAP[country][value]
 	return value
+
+
+@register.filter()
+def currency(value, currency):
+    switcher ={
+        'vnd': lambda value: "%s Đ" % (value),
+        'usd': lambda value: "$%s" % (value),
+        'jpy': lambda value: "¥%s" % (value),
+		'Rp': lambda value: "Rp %s" % (value),
+    }
+    return switcher.get(currency)(value)

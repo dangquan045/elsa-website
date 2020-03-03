@@ -29,6 +29,15 @@ class BaseLandingView(BaseView):
     currencies = {
         'vi': 'vnd',
         'en': 'usd',
+        'ja': 'jpy',
+        'id': 'Rp'
+    }
+    memberships = ("lifetime_membership", "one_year_credit", "six_months_credit", "three_months_credit")
+    memberships_lang = {
+        'vi': memberships,
+        'en': ("lifetime_membership", "one_year_credit"),
+        'ja': ("lifetime_membership", "one_year_credit"),
+        'id': ("lifetime_membership", "one_year_credit", "three_months_credit"),
     }
     prefixes = {}
     url = ''
@@ -86,12 +95,14 @@ class BaseLandingView(BaseView):
         discount_code = self.get_discount_code(request)
         lead_source = self.get_lead_source(request)
         currency = self.currencies.get(request.LANGUAGE_CODE, self.currency)
+        memberships = self.memberships_lang.get(request.LANGUAGE_CODE, self.memberships)
         return render(request, self.get_template, {**self.get_basic_param(request),
                                                    **self.get_extra_param(request),
                                                     # -----------------------------
                                                     "discount_code": discount_code,
                                                     "lead_source": lead_source,
                                                    'currency': currency,
+                                                   'memberships': memberships,
                                                     'payment_url': self.payment_url,
                                                     'elsa_info': ELSA_INFO,
                                                     **self.extra_param,
@@ -141,7 +152,9 @@ class LandingPageDiscount(BaseLandingView):
     prefix = 'INFEN'
     prefixes = {
         'vi': 'INFVN',
-        'en': 'INFEN'
+        'en': 'INFEN',
+        'ja': 'INFJA',
+        'id': 'INFID'
     }
     url = '/inf'
 

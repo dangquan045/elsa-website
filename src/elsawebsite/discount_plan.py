@@ -1,4 +1,4 @@
-from discount.models import DiscountCode
+#from discount.models import DiscountCode
 import copy
 
 PACKAGES = ("lifetime_membership", "one_year_credit", "six_months_credit", "three_months_credit", "one_month_credit")
@@ -33,7 +33,9 @@ class Plans:
     DEFAULT_DISCOUNT_PLAN = {
         'vnd': 'TELVI',
         'usd': 'GLOBAL',
-        'thb': 'BDSEACTH'
+        'thb': 'BDSEACTH',
+        'jpy': 'BASEJA',
+        'Rp': 'BASEID'
     }
 
     ALL_DISCOUNT_PLAN = {
@@ -51,6 +53,20 @@ class Plans:
             'discount_percent': create_info([79, 50, 0, 10, 10]),
             'discount_prices': create_info([2973, 799, 1599, 439, 169]),
         },
+        'BASEJA': {
+            'lang': 'ja',
+            'currency': 'jpy',
+            'base_prices': create_info([54900, 8089, 3666, 1509, 538]),
+            'discount_percent': create_info([79, 25, 0, 0, 0]),
+            'discount_prices': create_info([10980, 8089, 5900, 1950, 0]),
+        },
+        'BASEID': {
+            'lang': 'id',
+            'currency': 'Rp',
+            'base_prices': create_info([54900, 8089, 3666, 1509, 538]),
+            'discount_percent': create_info([79, 25, 0, 0, 0]),
+            'discount_prices': create_info([1171967, 293639, 5900, 88,774, 0]),
+        },
         'GLOBAL': {
             'lang': 'en',
             'currency': 'usd',
@@ -62,7 +78,9 @@ class Plans:
 
     def __init__(self):
         self.register_new_plan('INFVN', 'TELVI')
+        self.register_new_plan('INFID', 'BASEID')
         self.register_new_plan('APPVI', 'TELVI')
+        self.register_new_plan('INFJA', 'BASEJA')
         self.register_new_plan('BD', 'TELVI')
         self.register_new_plan('INFEN', 'GLOBAL',
                                discount_percent=create_info([79, 40, 0, 0, 0]),

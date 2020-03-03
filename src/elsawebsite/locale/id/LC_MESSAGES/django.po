@@ -1,0 +1,1319 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2020-03-02 08:31+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: elsawebsite/settings.py:276
+msgid "English"
+msgstr ""
+
+#: elsawebsite/settings.py:277
+msgid "表示言語"
+msgstr ""
+
+#: elsawebsite/settings.py:278
+msgid "Tiếng Việt"
+msgstr ""
+
+#: elsawebsite/settings.py:279
+msgid "bahasa Indonesia"
+msgstr ""
+
+#: elsawebsite/urls.py:234
+msgid "^career/"
+msgstr ""
+
+#: elsawebsite/urls.py:236
+msgid "^faq/"
+msgstr ""
+
+#: elsawebsite/urls.py:238
+msgid "^introduce/"
+msgstr ""
+
+#: elsawebsite/urls.py:239
+msgid "^about-us/"
+msgstr ""
+
+#: elsawebsite/urls.py:240
+msgid "^contact"
+msgstr ""
+
+#: elsawebsite/urls.py:241
+msgid "^contact/"
+msgstr ""
+
+#: elsawebsite/urls.py:245
+msgid "^product-b2b/"
+msgstr ""
+
+#: elsawebsite/urls.py:246
+msgid "^success-stories/"
+msgstr ""
+
+#: elsawebsite/urls.py:247
+msgid "^product-learn-english-elsa-speak/"
+msgstr ""
+
+#: elsawebsite/urls.py:249
+msgid "^promembership/"
+msgstr ""
+
+#: templates/pages/b2b/index.html:60
+msgid "B2B Solution"
+msgstr ""
+
+#: templates/pages/b2b/index.html:63 templates/pages/base.html:309
+#: templates/pages/base.html:326 templates/pages/base.html:343
+#: templates/pages/v2/404.html:89 templates/pages/v2/404.html:102
+#: templates/pages/v2/404.html:115
+msgid "About us"
+msgstr ""
+
+#: templates/pages/b2b/index.html:68
+msgid "REQUEST A DEMO"
+msgstr ""
+
+#: templates/pages/b2b/index.html:102
+msgid "DON’T LET ENGLISH HINDER <br/>YOUR BUSINESS GROWTH!"
+msgstr ""
+
+#: templates/pages/b2b/index.html:103
+msgid "Increase revenue, productivity, and people capability <br/>with ELSA’s 3-in-1 English training solution."
+msgstr ""
+
+#: templates/pages/b2b/index.html:105 templates/pages/b2b/index.html:497
+msgid "Request A Demo"
+msgstr ""
+
+#: templates/pages/b2b/index.html:123
+msgid "Did you know"
+msgstr ""
+
+#: templates/pages/b2b/index.html:134
+msgid "English training is a smart investment in career development and business growth!"
+msgstr ""
+
+#: templates/pages/b2b/index.html:144
+msgid "ENGLISH TRAINING IS NOT EASY!"
+msgstr ""
+
+#: templates/pages/b2b/index.html:146
+msgid "Is your company facing any of these challenges?"
+msgstr ""
+
+#: templates/pages/b2b/index.html:156
+msgid "Do your employees write and <br>read English acceptably but <br>struggle with oral <br>communication in English?"
+msgstr ""
+
+#: templates/pages/b2b/index.html:158
+msgid "Resulting in lower productivity, <br>ineffective communication, and <br>loss of business opportunities."
+msgstr ""
+
+#: templates/pages/b2b/index.html:167
+msgid "Is there a large number of <br>employees that require <br>English training?<br><br>"
+msgstr ""
+
+#: templates/pages/b2b/index.html:169
+msgid "Resulting in high Training & <br>Development costs or leaving <br>many employees untrained."
+msgstr ""
+
+#: templates/pages/b2b/index.html:178
+msgid "Is it hard to evaluate how much <br>your employees have learned or <br>improved on their English skills, <br>especially in a work-related context?"
+msgstr ""
+
+#: templates/pages/b2b/index.html:180
+msgid "Resulting in difficulty in measuring <br>ROI of Training & Development."
+msgstr ""
+
+#: templates/pages/b2b/index.html:189
+msgid "EXPERIENCE A UNIQUE"
+msgstr ""
+
+#: templates/pages/b2b/index.html:189
+msgid "ENGLISH TRAINING METHOD <br/>WITH ELSA’S 3-IN-1 B2B SOLUTION"
+msgstr ""
+
+#: templates/pages/b2b/index.html:194
+msgid "1. Elsa Pro"
+msgstr ""
+
+#: templates/pages/b2b/index.html:195
+msgid "Mobile learning. Anytime, anywhere"
+msgstr ""
+
+#: templates/pages/b2b/index.html:197
+msgid "Personalized learning curriculum, enabling learners to improve with only 10 minutes of practice a day!"
+msgstr ""
+
+#: templates/pages/b2b/index.html:198
+msgid "Proprietary voice recognition technology, ranked among the top 5 Artificial Intelligence App that can pinpoint exactly where you need to improve at the individual sound level, intonation, rhythm, and pitch."
+msgstr ""
+
+#: templates/pages/b2b/index.html:199
+msgid "6,000+ engaging exercises to practice, ranging across 40 <br >popular topics, including work & business. All lessons are gamified for a fun learning experience."
+msgstr ""
+
+#: templates/pages/b2b/index.html:200
+msgid "It’s effective! 27 hours with ELSA are equivalent to a semester of a university Speaking and Pronunciation course in the U.S."
+msgstr ""
+
+#: templates/pages/b2b/index.html:205
+msgid "2. Company Dashboard"
+msgstr ""
+
+#: templates/pages/b2b/index.html:206
+msgid "Live progress updates of each employee,"
+msgstr ""
+
+#: templates/pages/b2b/index.html:206
+msgid "each department, and the whole company"
+msgstr ""
+
+#: templates/pages/b2b/index.html:208
+msgid "It’s easy to track the learning progress of your employees."
+msgstr ""
+
+#: templates/pages/b2b/index.html:209
+msgid "Significant improvement in pronunciation skills and confidence after 3-6 months."
+msgstr ""
+
+#: templates/pages/b2b/index.html:210
+msgid "Significant improvement in speaking fluency and communication proficiency after 9-12 months."
+msgstr ""
+
+#: templates/pages/b2b/index.html:216
+msgid "3. Customized Content"
+msgstr ""
+
+#: templates/pages/b2b/index.html:217
+msgid "Vocabulary and speaking lessons <br >tailored to your business needs"
+msgstr ""
+
+#: templates/pages/b2b/index.html:219
+msgid "Co-create learning modules for your company with our <br>world-class linguists."
+msgstr ""
+
+#: templates/pages/b2b/index.html:220
+msgid "Give your employees that extra advantage by learning <br >the vocabulary and expressions that are applicable to <br>their daily work context."
+msgstr ""
+
+#: templates/pages/b2b/index.html:228
+msgid "ELSA IS PROUD TO HELP 5 MILLION LEARNERS FROM 101 COUNTRIES <br>AROUND THE WORLD IMPROVE THEIR SPOKEN ENGLISH"
+msgstr ""
+
+#: templates/pages/b2b/index.html:236
+msgid "Winner of “The Best Digital <br>Learning App” <br>by Reimagine Education 2016"
+msgstr ""
+
+#: templates/pages/b2b/index.html:244
+msgid "Top 5 <br>Best Artificial Intelligence Apps <br>(by Research Snipers)"
+msgstr ""
+
+#: templates/pages/b2b/index.html:252
+msgid "Featured app on <br>Apple’s App Store <br>in 30+ countries"
+msgstr ""
+
+#: templates/pages/b2b/index.html:260
+msgid "Winner of <br>SXSWEdu Launch 2016"
+msgstr ""
+
+#: templates/pages/b2b/index.html:268
+msgid "Invested by Gradient Ventures - <br>Google’s AI fund"
+msgstr ""
+
+#: templates/pages/b2b/index.html:276
+msgid "#1 Education App <br>on ProductHunt"
+msgstr ""
+
+#: templates/pages/b2b/index.html:286
+msgid "HEAR FROM"
+msgstr ""
+
+#: templates/pages/b2b/index.html:286
+msgid "OUR CLIENTS AND USERS"
+msgstr ""
+
+#: templates/pages/b2b/index.html:293
+msgid "ELSA not only makes the students' pronunciation"
+msgstr ""
+
+#: templates/pages/b2b/index.html:293
+msgid "about learning pronunciation but also saves"
+msgstr ""
+
+#: templates/pages/b2b/index.html:293
+msgid "teacher's time on correcting the students"
+msgstr ""
+
+#: templates/pages/b2b/index.html:293
+msgid "pronunciation homework."
+msgstr ""
+
+#: templates/pages/b2b/index.html:296
+msgid "Le Thi Ngoc Diem"
+msgstr ""
+
+#: templates/pages/b2b/index.html:305
+msgid "Probably the most useful application of"
+msgstr ""
+
+#: templates/pages/b2b/index.html:305
+msgid "machine learning that I have ever seen apart from the ones"
+msgstr ""
+
+#: templates/pages/b2b/index.html:305
+msgid "related to learning. People can now practice"
+msgstr ""
+
+#: templates/pages/b2b/index.html:305
+msgid "their pronunciation at home and receive"
+msgstr ""
+
+#: templates/pages/b2b/index.html:305
+msgid "a detailed feedback on what they need to improve."
+msgstr ""
+
+#: templates/pages/b2b/index.html:330 templates/pages/v2/index.html:273
+#: templates/pages/v2/product.html:271
+msgid "Lovely, trendy and perfect partner."
+msgstr ""
+
+#: templates/pages/b2b/index.html:331
+#: templates/vn/new_index_to_discount.html:494
+msgid "This is the first time I use a mobile app that helps me practice English easily and effectively. Thank you, ELSA!"
+msgstr ""
+
+#: templates/pages/b2b/index.html:334 templates/pages/v2/index.html:280
+#: templates/pages/v2/product.html:278
+#: templates/vn/new_index_to_discount.html:487
+msgid "Bao Thinh"
+msgstr ""
+
+#: templates/pages/b2b/index.html:343
+#: templates/vn/new_index_to_discount.html:460
+msgid "I LOVE IT!"
+msgstr ""
+
+#: templates/pages/b2b/index.html:360 templates/pages/v2/index.html:255
+#: templates/pages/v2/product.html:253
+msgid "Amazing technology"
+msgstr ""
+
+#: templates/pages/b2b/index.html:361
+msgid "I always thought my English <br> was good, but when I tried ELSA,<br> I realized how bad my English was.<br> I like ELSA as it helps me improve <br> my English significantly <br> in an enjoyable way."
+msgstr ""
+
+#: templates/pages/b2b/index.html:375
+msgid "OUR TRUSTED"
+msgstr ""
+
+#: templates/pages/b2b/index.html:375
+msgid "PARTNERS & CLIENTS"
+msgstr ""
+
+#: templates/pages/b2b/index.html:405
+msgid "Ready to grow your business outcomes and make a breakthrough in English language training?"
+msgstr ""
+
+#: templates/pages/b2b/index.html:424
+msgid "Anyone can speak English!"
+msgstr ""
+
+#: templates/pages/b2b/index.html:439
+msgid "Follow us"
+msgstr ""
+
+#: templates/pages/b2b/index.html:453
+msgid "US"
+msgstr ""
+
+#: templates/pages/b2b/index.html:459
+msgid "Vietnam"
+msgstr ""
+
+#: templates/pages/b2b/index.html:465
+msgid "Portugal"
+msgstr ""
+
+#: templates/pages/b2b/index.html:471
+msgid "India"
+msgstr ""
+
+#: templates/pages/base.html:289 templates/pages/base.html:291
+#: templates/pages/base.html:293 templates/pages/base.html:571
+#: templates/pages/v2/404.html:59 templates/pages/v2/404.html:61
+#: templates/pages/v2/404.html:63
+msgid "Product"
+msgstr ""
+
+#: templates/pages/base.html:303 templates/pages/base.html:592
+#: templates/pages/v2/404.html:83
+msgid "Company"
+msgstr ""
+
+#: templates/pages/base.html:313 templates/pages/base.html:330
+#: templates/pages/base.html:347 templates/pages/v2/404.html:93
+#: templates/pages/v2/404.html:106 templates/pages/v2/404.html:119
+msgid "Contact"
+msgstr ""
+
+#: templates/pages/base.html:317 templates/pages/base.html:334
+#: templates/pages/base.html:351 templates/pages/base.html:573
+#: templates/pages/v2/404.html:69 templates/pages/v2/404.html:71
+#: templates/pages/v2/404.html:73
+msgid "FAQs"
+msgstr ""
+
+#: templates/pages/base.html:321 templates/pages/base.html:338
+#: templates/pages/base.html:355 templates/pages/base.html:593
+#: templates/pages/v2/404.html:97 templates/pages/v2/404.html:110
+#: templates/pages/v2/404.html:123
+msgid "Careers"
+msgstr ""
+
+#: templates/pages/base.html:365
+msgid "English Learning"
+msgstr ""
+
+#: templates/pages/base.html:371 templates/pages/base.html:388
+#: templates/pages/base.html:405
+msgid "Daily Conversations"
+msgstr ""
+
+#: templates/pages/base.html:375 templates/pages/base.html:392
+#: templates/pages/base.html:409
+msgid "Listening"
+msgstr ""
+
+#: templates/pages/base.html:379 templates/pages/base.html:396
+#: templates/pages/base.html:413
+msgid "Speaking"
+msgstr ""
+
+#: templates/pages/base.html:383 templates/pages/base.html:400
+#: templates/pages/base.html:417
+msgid "ELSA Speak"
+msgstr ""
+
+#: templates/pages/base.html:427
+msgid "News - promotion"
+msgstr ""
+
+#: templates/pages/base.html:433 templates/pages/base.html:446
+#: templates/pages/base.html:459
+msgid "News"
+msgstr ""
+
+#: templates/pages/base.html:437 templates/pages/base.html:450
+#: templates/pages/base.html:463
+msgid "Promotion"
+msgstr ""
+
+#: templates/pages/base.html:441 templates/pages/base.html:454
+#: templates/pages/base.html:467
+msgid "Features and New Updates"
+msgstr ""
+
+#: templates/pages/base.html:473 templates/pages/base.html:475
+#: templates/pages/base.html:477 templates/pages/base.html:572
+#: templates/pages/v2/404.html:132 templates/pages/v2/404.html:134
+#: templates/pages/v2/404.html:136
+msgid "Pro Memberships"
+msgstr ""
+
+#: templates/pages/base.html:481 templates/pages/base.html:483
+#: templates/pages/base.html:485
+msgid "For Business"
+msgstr ""
+
+#: templates/pages/base.html:502 templates/pages/v2/404.html:153
+#: templates/vn/new_index_to_discount.html:73
+msgid "Languages:"
+msgstr ""
+
+#: templates/pages/base.html:560
+msgid "Working Hours (GMT+7): 09:00 AM - 18:00 PM (Monday - Friday)"
+msgstr ""
+
+#: templates/pages/base.html:561
+msgid "Office in Vietnam:"
+msgstr ""
+
+#: templates/pages/base.html:562
+msgid "ELSA Co.Ltd, 453/123 Le Van Sy, Ward 12, District 3, HCMC"
+msgstr ""
+
+#: templates/pages/base.html:568 templates/pages/v2/404.html:49
+#: templates/pages/v2/404.html:51 templates/pages/v2/404.html:53
+msgid "Home"
+msgstr ""
+
+#: templates/pages/base.html:580
+msgid "Terms"
+msgstr ""
+
+#: templates/pages/base.html:594 templates/pages/v2/contact.html:12
+msgid "Contact us"
+msgstr ""
+
+#: templates/pages/base.html:595 templates/pages/v2/404.html:129
+msgid "Blogs"
+msgstr ""
+
+#: templates/pages/base.html:603
+msgid "Privacy"
+msgstr ""
+
+#: templates/pages/base.html:608
+msgid "Newsletter"
+msgstr ""
+
+#: templates/pages/base.html:610
+msgid "Please enter your email if want to receive updates on our progress. We won't spam you, ever."
+msgstr ""
+
+#: templates/pages/base.html:614
+msgid " Your Email "
+msgstr ""
+
+#: templates/pages/base.html:622
+msgid "ELSA © 2018 All rights reserved"
+msgstr ""
+
+#: templates/pages/invite-friend.html:129
+msgid "Welcome! Your friend loves practicing English with ELSA. Join them now."
+msgstr ""
+
+#: templates/pages/invite-friend.html:172 templates/pages/v2/index.html:32
+msgid "users"
+msgstr ""
+
+#: templates/pages/invite-friend.html:180 templates/pages/v2/index.html:40
+msgid "lessons covered"
+msgstr ""
+
+#: templates/pages/invite-friend.html:189 templates/pages/v2/index.html:48
+msgid "users rating"
+msgstr ""
+
+#: templates/pages/shared/nav_title.html:4
+msgid "World's Best English<br/>Pronunciation App"
+msgstr ""
+
+#: templates/pages/shared/nav_title.html:7 templates/pages/v2/careers.html:36
+msgid "Speak English in short fun dialogues. Get instant feedback from proprietary artificial intelligence technology."
+msgstr ""
+
+#: templates/pages/v2/about.html:13
+msgid "Who we are"
+msgstr ""
+
+#: templates/pages/v2/about.html:15 templates/pages/v2/careers.html:15
+msgid "ELSA Corp. is a rising star startup founded in San Francisco with engineering office in Lisbon. Our vision is to enable everyone to speak foreign languages with full confidence, which helps to reach a better life and career opportunities."
+msgstr ""
+
+#: templates/pages/v2/about.html:27
+msgid "Meet Our Team"
+msgstr ""
+
+#: templates/pages/v2/about.html:38
+msgid "MBA & M.Ed @ Stanford<br/> Co-founded an app outsourcing agency 8yrs experience in international ops Engagement Manager, Booz & Co"
+msgstr ""
+
+#: templates/pages/v2/about.html:52
+msgid "PhD in Speech Processing, 15yrs experience/100+ papers.<br/> Previously a senior Speech Scientist at Telefonica research"
+msgstr ""
+
+#: templates/pages/v2/about.html:66
+msgid "MS Electrical Engineering @ Stanford.<br/> 30+ engineering publications. Former Google PM. YCombinator alum. Blogs about international cultures and startups."
+msgstr ""
+
+#: templates/pages/v2/about.html:79
+msgid "PhD in Audio Processing<br/> Passionate about humane applications of machine learning. Book worm and devoted yoga practitioner"
+msgstr ""
+
+#: templates/pages/v2/about.html:93
+msgid "PhD in Speech Processing / University of Coimbra. Interested in language learning and proficiency assessment. Has a mean slice serve, less mean at board games"
+msgstr ""
+
+#: templates/pages/v2/about.html:105
+msgid "Applied Statistics / University of Lisbon<br/> Co-Created the Frappe Recommendation engine used by Mozilla<br/> Can hold his breath for almost 2 minutes"
+msgstr ""
+
+#: templates/pages/v2/about.html:117
+msgid "MSc in Software Engineering from the Technical University of Vienna.<br/> 15yrs of experience in IT.<br/> Published a book on Python in 2002."
+msgstr ""
+
+#: templates/pages/v2/about.html:130
+msgid "BE Information Technology at Cochin University. 7+yrs experience in developing android apps. Love helping people | executive member of a charity organization"
+msgstr ""
+
+#: templates/pages/v2/about.html:142
+msgid "MSc Comp Sci @ Birkbeck, University of London. Software developer passionate about AI. Professional expat. Lived in 6 cities, 4 countries in 7 years"
+msgstr ""
+
+#: templates/pages/v2/about.html:156
+msgid "BE Computer Science @ Cochin University<br/> Passionate Android Developer with 5+yrs experience . Music Lover | Technology explorer"
+msgstr ""
+
+#: templates/pages/v2/about.html:168
+msgid "World-leading speech recognition expert<br/> PhD Speech Recognition (Cambridge)<br/> Prof @ Johns Hopkins University<br/> Creator of KALDI"
+msgstr ""
+
+#: templates/pages/v2/about.html:182
+msgid "World-class accent reduction coach<br/> 35+ yrs training executives and Hollywood stars. Founder of International Dialects of English Archive"
+msgstr ""
+
+#: templates/pages/v2/about.html:197
+msgid "Our Culture"
+msgstr ""
+
+#: templates/pages/v2/about.html:198
+msgid "Culture is notoriously difficult to define. But the collection of our values, people, actions, words, and even code and products add up to something greater than simply the sum of each part. It spills over and invigorates us."
+msgstr ""
+
+#: templates/pages/v2/careers.html:13
+msgid "Join the Elsa team"
+msgstr ""
+
+#: templates/pages/v2/careers.html:34
+msgid "Open Positions"
+msgstr ""
+
+#: templates/pages/v2/careers.html:45
+msgid "JOB TITLE"
+msgstr ""
+
+#: templates/pages/v2/careers.html:46
+msgid "DEPARTMENT"
+msgstr ""
+
+#: templates/pages/v2/careers.html:47
+msgid "LOCATION"
+msgstr ""
+
+#: templates/pages/v2/contact.html:34
+msgid "Hotline:"
+msgstr ""
+
+#: templates/pages/v2/contact.html:57
+msgid "Your Full Name"
+msgstr ""
+
+#: templates/pages/v2/contact.html:61
+msgid "Your Phone Number"
+msgstr ""
+
+#: templates/pages/v2/contact.html:65
+msgid "Your email"
+msgstr ""
+
+#: templates/pages/v2/contact.html:69
+msgid "Message"
+msgstr ""
+
+#: templates/pages/v2/contact.html:77
+msgid "I am a teacher or manager of a school"
+msgstr ""
+
+#: templates/pages/v2/faq.html:12 templates/pages/v2/faq_ja.html:12
+msgid "What can we help you with?"
+msgstr ""
+
+#: templates/pages/v2/index.html:14 templates/pages/v2/index.html:55
+msgid "Download app"
+msgstr ""
+
+#: templates/pages/v2/index.html:23
+msgid "We help people to improve your English pronunciation instantly with ELSA!"
+msgstr ""
+
+#: templates/pages/v2/index.html:70 templates/pages/v2/product.html:135
+msgid "Your Personal Virtual<br/> Pronunciation Coach"
+msgstr ""
+
+#: templates/pages/v2/index.html:73
+msgid "Learn to speak English clearly, fluently, and confidently like your own mother tongue."
+msgstr ""
+
+#: templates/pages/v2/index.html:84 templates/pages/v2/product.html:150
+msgid "Artificial Intelligence<br/>technology."
+msgstr ""
+
+#: templates/pages/v2/index.html:89 templates/pages/v2/product.html:154
+msgid "State-of-the-art speech recognition technology, ranked among Top 5 Best Artificial Intelligence Apps."
+msgstr ""
+
+#: templates/pages/v2/index.html:100 templates/pages/v2/product.html:165
+msgid "users <br> all over the world"
+msgstr ""
+
+#: templates/pages/v2/index.html:105 templates/pages/v2/product.html:169
+msgid "Enabling 1.5 billion global English learners to increase language fluency."
+msgstr ""
+
+#: templates/pages/v2/index.html:125
+msgid "pronounce <br/> more clearly"
+msgstr ""
+
+#: templates/pages/v2/index.html:134 templates/pages/v2/product.html:35
+msgid "Instant and precise feedbacks on every sound you make"
+msgstr ""
+
+#: templates/pages/v2/index.html:141 templates/pages/v2/product.html:42
+msgid " Free interactive pronunciation dictionary"
+msgstr ""
+
+#: templates/pages/v2/index.html:155 templates/pages/v2/product.html:56
+msgid "speak <br/> more easily"
+msgstr ""
+
+#: templates/pages/v2/index.html:164 templates/pages/v2/product.html:65
+msgid " fun lessons"
+msgstr ""
+
+#: templates/pages/v2/index.html:171 templates/pages/v2/product.html:72
+msgid "Learn common idioms in English"
+msgstr ""
+
+#: templates/pages/v2/index.html:184
+msgid "feel more <br/> confident"
+msgstr ""
+
+#: templates/pages/v2/index.html:193 templates/pages/v2/product.html:94
+msgid "See instant improvement with 10 minute practice daily"
+msgstr ""
+
+#: templates/pages/v2/index.html:200 templates/pages/v2/product.html:101
+msgid "Gain confidence to grab opportunities in life and career"
+msgstr ""
+
+#: templates/pages/v2/index.html:218
+msgid "New Feature"
+msgstr ""
+
+#: templates/pages/v2/index.html:221
+msgid "For Schools and Companies"
+msgstr ""
+
+#: templates/pages/v2/index.html:223
+msgid "Give your employees or your students the fluency to succeed. ELSA is now available for your businesses and schools. Your employees or students can learn anytime, anywhere. Track their learning progress in real-time from your organization’s dashboard."
+msgstr ""
+
+#: templates/pages/v2/index.html:228
+msgid "Learn more"
+msgstr ""
+
+#: templates/pages/v2/index.html:242 templates/pages/v2/product.html:240
+msgid "What our users are saying"
+msgstr ""
+
+#: templates/pages/v2/index.html:257 templates/pages/v2/product.html:255
+msgid "Amazing technology recognizes your voice and compares that with the correct way to pronounce anything. This promises to revolutionize the way languages are taught."
+msgstr ""
+
+#: templates/pages/v2/index.html:261 templates/pages/v2/product.html:259
+msgid "Vinh Pham"
+msgstr ""
+
+#: templates/pages/v2/index.html:262 templates/pages/v2/product.html:260
+msgid "Google Play Store"
+msgstr ""
+
+#: templates/pages/v2/index.html:277 templates/pages/v2/product.html:275
+msgid "This is the first time I use a mobile app that could help me practice English easily and effectively. Thank you, Elsa!"
+msgstr ""
+
+#: templates/pages/v2/index.html:281 templates/pages/v2/product.html:279
+msgid "Digital Media Specialist"
+msgstr ""
+
+#: templates/pages/v2/index.html:289 templates/pages/v2/product.html:287
+msgid "I love it!"
+msgstr ""
+
+#: templates/pages/v2/index.html:291 templates/pages/v2/product.html:289
+msgid "Elsa is truly a great app. My speaking skill improve day by day after practicing with Elsa!"
+msgstr ""
+
+#: templates/pages/v2/index.html:294 templates/pages/v2/product.html:292
+#: templates/vn/new_index_to_discount.html:455
+msgid "Mai Nguyen"
+msgstr ""
+
+#: templates/pages/v2/index.html:295 templates/pages/v2/product.html:293
+msgid "Brand Manager, P&G"
+msgstr ""
+
+#: templates/pages/v2/product.html:26
+msgid "pronounced <br/> more clearly"
+msgstr ""
+
+#: templates/pages/v2/product.html:85
+msgid "more <br/> confident"
+msgstr ""
+
+#: templates/pages/v2/product.html:118
+msgid "Learning English has never been<br/> this interesting."
+msgstr ""
+
+#: templates/pages/v2/product.html:123
+msgid "Register now"
+msgstr ""
+
+#: templates/pages/v2/product.html:138
+msgid "Learn to English clearly, fluently, and confidently like your own mother tongue."
+msgstr ""
+
+#: templates/pages/v2/product.html:191
+msgid "Neutral American English Pronunciation"
+msgstr ""
+
+#: templates/pages/v2/product.html:195
+msgid "ELSA is the world's best pronunciation coach that helps you speak English in a neutral and global American accent, using advanced speech recognition technology."
+msgstr ""
+
+#: templates/pages/v2/product.html:209
+msgid "Free Assessment Test"
+msgstr ""
+
+#: templates/pages/v2/product.html:211
+msgid "The most accurate and useful test you can take to discover your English speaking proficiency level. Elsa identifies your top pronunciation challenges, like 'schwa' and 'dipthong'."
+msgstr ""
+
+#: templates/pages/v2/product.html:226
+msgid " Most Practical Topics and "
+msgstr ""
+
+#: templates/pages/v2/product.html:226
+msgid " Fun Lessons"
+msgstr ""
+
+#: templates/pages/v2/product.html:228
+msgid "ELSA teaches you how to pronounce common idioms, expressions, daily conversation in English, and even cheesy pick up lines."
+msgstr ""
+
+#: templates/promo_campaigns/appspecial-cd3.html:374
+msgid "Contact Us"
+msgstr ""
+
+#: templates/promo_campaigns/appspecial-cd3.html:390
+msgid "Working Hours:"
+msgstr ""
+
+#: templates/promo_campaigns/appspecial-cd3.html:391
+msgid "(GMT+7) 9:00 - 18:00 Monday to Friday"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:96
+msgid "Anyone can"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:97
+msgid "speak English"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:99
+#: templates/vn/new_index_to_discount.html:209
+#: templates/vn/new_index_to_discount.html:423
+#: templates/vn/new_index_to_discount.html:506
+#: templates/vn/new_index_to_discount.html:964
+msgid "REGISTER NOW"
+msgstr "Daftar Sekarang"
+
+#: templates/vn/new_index_to_discount.html:101
+#: templates/vn/new_index_to_discount.html:207
+#: templates/vn/new_index_to_discount.html:421
+#: templates/vn/new_index_to_discount.html:504
+msgid "Save up to 79%% on fees today"
+msgstr "Hemat hingga 79%"
+
+#: templates/vn/new_index_to_discount.html:111
+msgid "Rated #1 Education App on Product Hunt"
+msgstr "Peringkat #1 Aplikasi Pendidikan pada Product Hunt"
+
+#: templates/vn/new_index_to_discount.html:119
+msgid "Top 5 Best Artificial Intelligence Apps (by Research Snipers)"
+msgstr "1 dari 5 Aplikasi Artificial Intelligence terbaik berdasarkan Research Snipers"
+
+#: templates/vn/new_index_to_discount.html:127
+msgid "%(number)s+ users from 101 countries"
+msgstr "Digunakan oleh %(number)s+ pengguna dari 101 negara"
+
+#: templates/vn/new_index_to_discount.html:141
+msgid "DO YOU KNOW"
+msgstr "Do you know?"
+
+#: templates/vn/new_index_to_discount.html:143
+msgid "People with advanced English communication skills have <br/>48%% higher income than those with basic English skills?"
+msgstr "Orang-orang dengan keterampilan komunikasi Bahasa Inggris yang baik memiliki pendapatan 48% lebih tinggi daripada mereka yang memiliki keterampilan bahasa Inggris dasar?"
+
+#: templates/vn/new_index_to_discount.html:145
+#: templates/vn/new_index_to_discount.html:150
+msgid "Only 22%% of Vietnamese staff have high English proficiency?"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:148
+msgid "People with advanced English communication skills have 48%% higher income than those with basic English skills?"
+msgstr "Orang-orang dengan keterampilan komunikasi Bahasa Inggris yang baik memiliki pendapatan 48% lebih tinggi daripada mereka yang memiliki keterampilan bahasa Inggris dasar?"
+
+#: templates/vn/new_index_to_discount.html:152
+msgid "Are you in the 22%%, or in the remaining 78%%?"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:159
+msgid "YOU ALWAYS"
+msgstr "kamu selalu"
+
+#: templates/vn/new_index_to_discount.html:165
+msgid "Feel inferior, uneasy, or embarrassed when it comes to communication in English?"
+msgstr "merasa tidak percaya diri, gelisah atau mau ketika berkomunikasi menggunakan Bahasa Inggris?"
+
+#: templates/vn/new_index_to_discount.html:168
+msgid "Too busy to commit to a fixed timetable and fee for learning English in a traditional course?"
+msgstr "Terlalu sibuk untuk memiliki jadwal tetap dan membayar biaya untuk kursus Bahasa Inggris?"
+
+#: templates/vn/new_index_to_discount.html:171
+msgid "Fall behind in globalization, miss out on career or business opportunities due to limited English communication?"
+msgstr "Kehilangan peluang karir atau bisnis karena keahlian berbicara Bahasa Inggris yang terbatas?"
+
+#: templates/vn/new_index_to_discount.html:174
+msgid "Want to “pack up and go“ but scared of miscommunication while abroad?"
+msgstr "Ingin memiliki pengalaman Internasional tetapi takut mengalami miskomunikasi saat berada di luar negri?"
+
+#: templates/vn/new_index_to_discount.html:182
+msgid "AND YOU WANT"
+msgstr "dan kamu ingin.."
+
+#: templates/vn/new_index_to_discount.html:188
+msgid "Speak English fluently and confidently."
+msgstr "berbicara Bahasa Inggris dengan lancar dan percaya diri"
+
+#: templates/vn/new_index_to_discount.html:191
+msgid "Study anytime, anywhere you like, with optimal cost."
+msgstr "Belajar kapan saja, di mana saja, dengan biaya yang terjangkau."
+
+#: templates/vn/new_index_to_discount.html:194
+#, python-format
+msgid "Seize promotion opportunities; work for sizable companies or multinational corporations; increase income from 48%% - 100%%; make international sales calls for investment."
+msgstr "Mendapat peluang karir yang lebih baik; bekerja untuk perusahaan besar atau multinasional; meningkatkan pendapatan dari 48% - 100%;"
+
+#: templates/vn/new_index_to_discount.html:197
+msgid "Travel the world and explore new horizons across the continents."
+msgstr "Pergi keliling dunia dan menjelajahi budaya baru"
+
+#: templates/vn/new_index_to_discount.html:205
+msgid "Don't be left behind, fulfill your dream with ELSA Speak!"
+msgstr "Jangan ketinggalan dan penuhi impian kamu dengan ELSA Speak!"
+
+#: templates/vn/new_index_to_discount.html:225
+#: templates/vn/new_index_to_discount.html:265
+msgid "ABOUT ELSA SPEAK"
+msgstr "Mengenai ELSA Speak"
+
+#: templates/vn/new_index_to_discount.html:227
+#: templates/vn/new_index_to_discount.html:267
+msgid "ELSA Speak is the world’s smartest English pronunciation coach that listens to the way language learners pronounce words, sentences or conversations to pinpoint exact errors and provide real-time, accurate feedback on their pronunciation mistakes with specific suggestions on how to improve."
+msgstr "ELSA Speak adalah pelatih pengucapan Bahasa Inggris paling cerdas di dunia yang dapat mendengarkan cara kamu mengucapkan kata-kata dan kalimat untuk menunjukkan kesalahan secara tepat dan memberikan penilaian yang akurat. ELSA dapat memberi saran yang spesifik untuk meningkatkan kemampuan Bahasa Inggris kamu."
+
+#: templates/vn/new_index_to_discount.html:240
+msgid "Powered by proprietary state-of-the-art<br/>Artificial Intelligence (AI) and speech<br/>recognition technology."
+msgstr "didukung oleh Artificial Intelligence (AI) yang eksklusif dan teknologi speech recognition."
+
+#: templates/vn/new_index_to_discount.html:255
+#: templates/vn/new_index_to_discount.html:295
+msgid "Your 24/7 A.I. English Speaking Coach.<br/>Speak English in short fun dialogues<br/>and get instant feedback."
+msgstr "Your 24/7 A.I. English Speaking Coach. Speak English in short fun dialogues and get instant feedback."
+
+#: templates/vn/new_index_to_discount.html:280
+msgid "Powered by proprietary state-of-the-art<br>Artificial Intelligence (AI) and speech<br/>recognition technology."
+msgstr "didukung oleh Artificial Intelligence (AI) yang eksklusif dan teknologi speech recognition."
+
+#: templates/vn/new_index_to_discount.html:308
+msgid "MEET OUR TEAM"
+msgstr "MEET OUR TEAM"
+
+#: templates/vn/new_index_to_discount.html:316
+msgid "Vu Van"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:319
+msgid "Co-Founder & CEO<br/>MBA & M.Ed @ Stanford"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:327
+msgid "Xavier Anguera"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:330
+msgid "Ph.D in Speech Processing;<br/>15+ yrs experience/100+ papers"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:338
+msgid "Paul Meier"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:341
+msgid "World-class accent reduction coach<br/>35+ yrs training executives and Hollywood stars."
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:348
+msgid "And top experts from Silicon Valley, Europe & Asia"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:357
+msgid "STUDY PLAN WITH ELSA"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:370
+msgid "Free entrance test"
+msgstr "Tes Gratis"
+
+#: templates/vn/new_index_to_discount.html:371
+msgid "Tailor your personal learning path"
+msgstr "Sesuaikan program pembelajaran kamu"
+
+#: templates/vn/new_index_to_discount.html:382
+msgid "Choose your favorite topic"
+msgstr "Pilih topik favorit kamu"
+
+#: templates/vn/new_index_to_discount.html:383
+msgid "Practice speaking as directed by ELSA"
+msgstr "Latihan berbicara dengan bantuan ELSA"
+
+#: templates/vn/new_index_to_discount.html:394
+msgid "Ten minutes a day"
+msgstr "10 menit setiap hari"
+
+#: templates/vn/new_index_to_discount.html:395
+msgid "Repeat step 2, ten minutes a day, at a familiar time frame"
+msgstr "lakukan langkah ke 2, berlatih 10 menit setiap hari secara rutin"
+
+#: templates/vn/new_index_to_discount.html:406
+msgid "Feel completely new confidence"
+msgstr "Rasakan peningkatan kepercayaan diri"
+
+#: templates/vn/new_index_to_discount.html:407
+msgid "Seize opportunities for more success in your career!"
+msgstr "Raih peluang untuk lebih sukses dalam karir kamu!"
+
+#: templates/vn/new_index_to_discount.html:425
+msgid "Dream to speak English well - at your fingertips with ELSA every day!"
+msgstr "Bermimpi untuk berbicara Bahasa Inggris dengan baik - belajar dengan ELSA setiap hari!"
+
+#: templates/vn/new_index_to_discount.html:438
+msgid "HEAR FROM OUR USERS"
+msgstr "Hear from our users"
+
+#: templates/vn/new_index_to_discount.html:440
+msgid "ELSA is currently used daily by 6.5+ million students, <br/> teachers, schools, and organizations from 101 countries around the world."
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:443
+msgid "ELSA is currently used daily by 6.5+ million students, teachers, schools, and organizations from 101 countries around the world."
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:456
+msgid "Brand Manager P&G"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:462
+msgid "ELSA is truly a great app. My speaking skills improve day by day after practicing with ELSA!"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:471
+msgid "Anh Tran"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:472
+msgid "Founder DigiSuccess"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:476
+msgid "AMAZING TECHNOLOGY"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:478
+msgid "I always thought my English was good, but when I tried ELSA, I realized how bad my English was. I like ELSA as it helps me improve my English significantly in an enjoyable way."
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:488
+msgid "Digital Media Specialist, Nestlé"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:492
+msgid "LOVELY, TRENDY AND PERFECT PARTNER"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:519
+msgid "FAQ"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:539
+msgid "Once I purchase ELSA PRO, what access do I have?"
+msgstr "Setelah saya berlangganan ELSA Pro, akses apa yang saya dapatkan?"
+
+#: templates/vn/new_index_to_discount.html:544
+msgid "You will have access to all features and all contents on ELSA, with unlimited number of lessons to practice. You will also have access to ongoing new contents that we release on a regular basis."
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:553
+msgid "Once I purchase ELSA PRO, how long do I have access to the content for?"
+msgstr "Setelah saya berlangganan ELSA PRO, berapa lama saya memiliki akses ke konten?"
+
+#: templates/vn/new_index_to_discount.html:558
+msgid "It depends on the membership package that you choose. Your access to content will expire when your membership expires. If you purchase a Lifetime membership, you will always have lifetime access with lifetime customer support."
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:567
+msgid "When will new lessons and new content be available on ELSA?"
+msgstr "Kapan pelajaran dan konten baru tersedia di ELSA?"
+
+#: templates/vn/new_index_to_discount.html:572
+msgid "We release new content every two weeks, with about 10-15 new lessons per release, across multiple topics. If you have any topic you want to practice, please send us an email at support@elsanow.io and we will do our best to accommodate your request (if there's enough demand for the same topic)."
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:581
+msgid "Does ELSA have a PC/Laptop version?"
+msgstr "Apakah ELSA memiliki versi untuk PC / Laptop?"
+
+#: templates/vn/new_index_to_discount.html:586
+msgid "ELSA only runs on Android/iOs for now. We are not available on operating systems such as PC/Laptop, Blackberry, Window phone."
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:595
+msgid "How to follow ELSA flash sales/holiday campaigns? How to get a discount from ELSA?"
+msgstr "Bagaimana cara mengikuti flash sales / holiday campaign ELSA? Bagaimana cara mendapatkan diskon dari ELSA?"
+
+#: templates/vn/new_index_to_discount.html:609
+msgid "Can I continue using ELSA Pro after changing to new devices? If I uninstall the app, can I still have my purchased content back?"
+msgstr "Apa saya bisa tetap menggunakan ELSA Pro setelah mengganti perangkat? Jika sama uninstall aplikasinya, bisakah saya tetap menggunakan konten ELSA Pro?"
+
+#: templates/vn/new_index_to_discount.html:614
+msgid "Yes. Please install ELSA again, use your Pro account to login, hit the restore button (Profile => Get ELSA Pro => Restore purchase) and follow the instructions."
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:623
+msgid "ELSA will be automatically updated to Pro right after I purchase? What do I get after the payment?"
+msgstr "apakah ELSA akan diperbarui ke ELSA Pro secara otomatis setelah saya berlangganan? Apa yang saya dapatkan setelah membayar?"
+
+#: templates/vn/new_index_to_discount.html:638
+msgid "Can I use ELSA on iPad or Android Tablet?"
+msgstr "Bisakah saya menggunakan ELSA di iPad atau Android Tablet?"
+
+#: templates/vn/new_index_to_discount.html:643
+msgid "Yes you can. However, please note that for iPad, you still need to download it on iTunes store. ELSA might not be fully supported on large devices so some design elements might be distorted. "
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:660
+msgid "SPECIAL OFFER!"
+msgstr "Special Offer"
+
+#: templates/vn/new_index_to_discount.html:661
+msgid "HURRY UP! TIME LEFT"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:685
+#: templates/vn/new_index_to_discount.html:780
+msgid "Super saving"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:688
+#: templates/vn/new_index_to_discount.html:783
+msgid "ELSA PRO: Lifetime membership"
+msgstr "ELSA Pro: Langganan Permanen"
+
+#: templates/vn/new_index_to_discount.html:696
+#: templates/vn/new_index_to_discount.html:720
+#: templates/vn/new_index_to_discount.html:736
+#: templates/vn/new_index_to_discount.html:752
+msgid "BUY"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:712
+#: templates/vn/new_index_to_discount.html:804
+msgid "ELSA PRO: 1 year membership"
+msgstr "ELSA PRO: Langganan 1 Tahun"
+
+#: templates/vn/new_index_to_discount.html:729
+#: templates/vn/new_index_to_discount.html:887
+msgid "ELSA PRO: 6 months membership"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:745
+#: templates/vn/new_index_to_discount.html:907
+msgid "ELSA PRO: 3 months membership"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:788
+msgid "BUY ELSA PRO LIFETIME"
+msgstr "Berlangganan ELSA Pro Secara Permanen"
+
+#: templates/vn/new_index_to_discount.html:792
+#: templates/vn/new_index_to_discount.html:813
+#: templates/vn/new_index_to_discount.html:895
+#: templates/vn/new_index_to_discount.html:915
+msgid "ELSA Dictionary"
+msgstr "Kamus ELSA"
+
+#: templates/vn/new_index_to_discount.html:793
+#: templates/vn/new_index_to_discount.html:814
+#: templates/vn/new_index_to_discount.html:896
+#: templates/vn/new_index_to_discount.html:916
+msgid "The lessons are always updated"
+msgstr "Pelajaran terbaru"
+
+#: templates/vn/new_index_to_discount.html:794
+#: templates/vn/new_index_to_discount.html:815
+#: templates/vn/new_index_to_discount.html:897
+#: templates/vn/new_index_to_discount.html:917
+msgid "lessons covering 37 topics"
+msgstr "pelajaran yang mencakup 37 topik"
+
+#: templates/vn/new_index_to_discount.html:795
+#: templates/vn/new_index_to_discount.html:816
+#: templates/vn/new_index_to_discount.html:898
+#: templates/vn/new_index_to_discount.html:918
+msgid "Individual learning plan"
+msgstr "Program Pembelajaran Khusus"
+
+#: templates/vn/new_index_to_discount.html:809
+msgid "BUY ELSA PRO 1 YEAR"
+msgstr "Berlangganan ELSA Pro selama 1 Tahun"
+
+#: templates/vn/new_index_to_discount.html:891
+msgid "BUY ELSA PRO 6 MONTHS"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:911
+msgid "BUY ELSA PRO 3 MONTHS"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:932
+msgid "FILL IN YOUR INFORMATION TO REGISTER"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:933
+msgid "name"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:934
+msgid "Phone number"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:968
+msgid "With ELSA Speak, anyone can speak English"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:1130
+msgid "day"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:1131
+msgid "hour"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:1132
+msgid "minute"
+msgstr ""
+
+#: templates/vn/new_index_to_discount.html:1133
+msgid "second"
+msgstr ""
+
+#: templates/vn/payment/section/discount_button.html:7
+#: templates/vn/quantity_payment/option-1.html:78
+msgid "Input your discount code"
+msgstr ""
+
+#: templates/vn/payment/section/discount_button.html:10
+#: templates/vn/quantity_payment/option-1.html:79
+msgid "Apply"
+msgstr ""
+
+#: templates/vn/sections/section5.html:11
+msgid "WHY IS ELSA THE BEST APP <br/> FOR YOU TO LEARN ENGLISH PRONUNCIATION?"
+msgstr "Mengapa ELSA menjadi Aplikasi Terbaik untuk kamu belajar berbicara Bahasa Inggris?"
+
+#: templates/vn/sections/section5.html:12
+msgid "WHY IS ELSA THE BEST APP FOR YOU TO LEARN ENGLISH PRONUNCIATION?"
+msgstr "Mengapa ELSA menjadi Aplikasi Terbaik untuk kamu belajar berbicara Bahasa Inggris?"
+
+#: templates/vn/sections/section5.html:23
+msgid "OUR ACHIEVEMENTS"
+msgstr "OUR ACHIEVEMENTS"
+
+#: templates/vn/sections/section5.html:25
+msgid "Winner of the SXSWedu® 2016 Launch Competition."
+msgstr "Pemenang Kompetisi Peluncuran SXSWedu® 2016"
+
+#: templates/vn/sections/section5.html:26
+msgid "Invested by Gradient Ventures, Google's AI-dedicated venture fund."
+msgstr "Diinvestasikan oleh Gradient Ventures, dana ventura khusus untuk AI Google."
+
+#: templates/vn/sections/section5.html:27
+msgid "Winner of “Best digital learning app” by Reimagine Education"
+msgstr "Pemenang “Best Digital Leraning App” oleh Reimagine Education"
+
+#: templates/vn/sections/section5.html:28
+msgid "Top 4 AI companies that could change the world by Forbes."
+msgstr "4 Perusahaan AI teratas yang dapat membawa perubahan di dunia oleh Forbes."
+
+#: templates/vn/sections/section5.html:40
+#: templates/vn/sections/section5.html:118
+msgid "Have your curriculum tailored to your level of English proficiency, enabling you to improve faster with only 10 minutes of practice a day!"
+msgstr "Sesuaikan kurikulum pelajaran dengan tingkat kemahiran  Bahasa Inggris kamu, memungkinkan kamu untuk mengalami peningkatan lebih cepat hanya dengan berlatih 10 menit setiap hari!"
+
+#: templates/vn/sections/section5.html:51
+#: templates/vn/sections/section5.html:129
+msgid "6,000+ engaging exercises to practise, ranging across 40+ popular topics. All lessons are gamified for a fun learning experience."
+msgstr "6,000+ pelajaran yang menarik untuk dilatih, mencakup 40+ topik yang populer. Semua pelajaran disesuaikan untuk pengalaman belajar yang menyenangkan."
+
+#: templates/vn/sections/section5.html:62
+#: templates/vn/sections/section5.html:140
+msgid "Track your progress and come back to practice any words you’re still stuck on from your prior sessions."
+msgstr "Lacak kemajuan kamu dan kembali berlatih kata-kata yang belum kamu kuasai di sesi sebelumnya."
+
+#: templates/vn/sections/section5.html:73
+#: templates/vn/sections/section5.html:151
+msgid "New lessons and content are updated on a regular basis for free."
+msgstr "Pelajaran dan konten selalu diperbarui  dan gratis."
+
+#: templates/vn/sections/section5.html:86
+#: templates/vn/sections/section5.html:164
+msgid "Significant improvement in pronunciation skills and confidence after 3-6 months:"
+msgstr "Peningkatan signifikan dalam kemampuan berbicara dan kepercayaan diri setelah 3-6 bulan:"
+
+#: templates/vn/sections/section5.html:93
+#: templates/vn/sections/section5.html:171
+msgid "Improve their pronunciation"
+msgstr "meningkatkan kemampuan berbicaranya"
+
+#: templates/vn/sections/section5.html:98
+#: templates/vn/sections/section5.html:176
+msgid "Speak more clearly"
+msgstr "berbicara Bahasa Inggris lebih jelas"
+
+#: templates/vn/sections/section5.html:103
+#: templates/vn/sections/section5.html:181
+msgid "Feel more confidence"
+msgstr "merasa lebih percaya diri"
+
+#~ msgid "+ users %(number)s from 101 countries"
+#~ msgstr "Digunakan oleh %(number)s pengguna dari 101 negara"

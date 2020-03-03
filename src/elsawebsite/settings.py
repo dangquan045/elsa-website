@@ -98,6 +98,7 @@ INSTALLED_APPS = [
 	"corsheaders",
 	"discount.apps.DiscountConfig",
 	"payoo.apps.PayooConfig",
+	"django.contrib.humanize"
 	# "axes",
 ]
 
