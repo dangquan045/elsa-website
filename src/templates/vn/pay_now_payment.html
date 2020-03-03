@@ -1,0 +1,10 @@
+{% extends "vn/payment/pay_now_template.html" %}
+{% block facebook_pixel_code %}
+    {% if tracking_lead %}
+        {% if request.method == 'GET' %}
+            {% include "vn/payment/facebook_pixel_track_method.html" %}
+        {% else %}
+            {% include "vn/payment/facebook_pixel_completed_registration.html" %}
+        {% endif %}
+    {% endif %}
+{% endblock %}
