@@ -9,7 +9,7 @@
 	<meta http-equiv="content-language" content="vi">
 	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, minimal-ui">
 	<!--[if IE]><meta http-equiv="X-UA-Compatible" content="IE=edge, chrome=1"><![endif]-->
-   <title>สุดยอด Application ฝึกพูดและสื่อสารภาษาอังกฤษ</title>
+   <title>{{title}}</title>
 	<meta name="author" content="ELSA SPEAK"/>
 	<meta name="keywords"
 		  content="Learn English, improve pronunciation, ELSA speak, mobile, speak English, pronunciation, accent reduction, Elsa, ngôn ngữ,khoá,bài học,phát âm,giọng chuẩn,ngữ điệu,phiên,phương pháp,luyện tập,dịch,từ điển,dạy, học tiếng anh, học anh văn, tự học tiếng anh, tự học anh văn, tiếng anh giao tiếp, tiếng anh hàng ngày, từ vụng tiếng anh, phương pháp học tiếng anh, từ điển tiếng anh, cách đọc tiếng anh, ngu pháp tiếng anh, bài học tiếng anh, khóa học anh văn, luyện thi ielts/toeic/toefl, dạy đọc tiếng anh">
@@ -106,6 +106,7 @@
 </head>
 <body>
 	{% include "promo_campaigns/seac_tracking/gtag_part_2.html" %}
+	{% include "pieces/loader.html" %}
 <div id="wrapper">
 	<header class="header elsa-navbar">
 		<div class="container">
@@ -114,7 +115,7 @@
 					<img src="{% static "assets/vn/lp10/images/logo-noi.png" %}"
 						alt="" class="navbar-logo smaller_logo"/>
 						<img style="padding: 2px">
-						<img src="{% static "assets/third-party/logo/seac.png" %}" alt="SEAC" class="navbar-logo smaller_logo">
+						<img src="{% static logo_name %}" alt="SEAC" class="navbar-logo smaller_logo">
 				</a></div>
 
 				<div class="col-12 col-md-9 col-nav">
@@ -529,10 +530,10 @@
 																ELSA PRO: สมาชิก 1 เดือน
 															</div>
 															<div class="sale-price text-info font-weight-bold">
-																169 บาท
+																{{prices.discount_prices.one_month_credit}} บาท
 															</div>
 															<div class="original-price text-line-through text-secondary">
-																199 บาท
+																{{prices.base_prices.one_month_credit}} บาท
 															</div>
 															<div class="cta">
 																	<a href="javascript:;" id="one_month_credit" data-type="one_month_credit"
@@ -566,7 +567,7 @@
 													<div class="elsa-sale-badge elsa-sale-badge-left font-weight-bold text-uppercase bg-success">
 														ลด
 															<br/>
-															<span class="rate">12.5%</span>
+															<span class="rate">{{prices.discount_percent.one_year_credit}}%</span>
 													</div>
 													<div class="elsa-pricing-info">
 															<div class="tagline text-warning font-weight-bold text-uppercase flash animated infinite slow">
@@ -576,10 +577,10 @@
 																ELSA PRO: สมาชิก 1 ปี
 															</div>
 															<div class="sale-price text-success font-weight-bold">
-																	1399 บาท
+																{{prices.discount_prices.one_year_credit}} บาท
 															</div>
 															<div class="original-price text-line-through text-secondary">
-																	1599 บาท
+																	{{prices.base_prices.one_year_credit}} บาท
 															</div>
 															<div class="cta">
 																	<a href="javascript:;" id="one_year_credit" data-type="one_year_credit"
@@ -621,10 +622,10 @@
 																ELSA PRO: สมาชิก 3 เดือน
 															</div>
 															<div class="sale-price text-info font-weight-bold">
-																439 บาท
+																{{prices.discount_prices.three_months_credit}} บาท
 															</div>
 															<div class="original-price text-line-through text-secondary">
-																519 บาท
+																{{prices.base_prices.three_months_credit}} บาท
 															</div>
 															<div class="cta">
 																	<a href="javascript:;" id="three_months_credit" data-type="three_months_credit"
@@ -678,9 +679,9 @@
 									<h4 class="subtitle font-weight-semibold mb-2">ELSA PRO: สมาชิก 1 ปี
 									</h4>
 									<div class="price clearfix">
-										<span class="sale-price text-success font-weight-bold float-left mr-2">1399 BAHT</span>
+										<span class="sale-price text-success font-weight-bold float-left mr-2">{{prices.discount_prices.one_year_credit}} BAHT</span>
 										<span class="original-price text-secondary text-line-through float-left">
-											1599 BAHT</span>
+											{{prices.base_prices.one_year_credit}} BAHT</span>
 									</div>
 									<!-- <div class="text font-weight-semibold mt-1">
 										Saving
@@ -696,9 +697,9 @@
 									<h4 class="subtitle font-weight-semibold mb-2">ELSA PRO: สมาชิก 3 เดือน
 									</h4>
 									<div class="price clearfix">
-										<span class="sale-price text-info font-weight-bold float-left mr-2">439 BAHT</span>
+										<span class="sale-price text-info font-weight-bold float-left mr-2">{{prices.discount_prices.three_months_credit}} BAHT</span>
 										<span class="original-price text-secondary text-line-through float-left">
-											519 BAHT</span>
+											{{prices.base_prices.three_months_credit}} BAHT</span>
 									</div>
 									<!-- <div class="text font-weight-semibold mt-1">
 										Saving
@@ -714,9 +715,9 @@
 										<h4 class="subtitle font-weight-semibold mb-2">ELSA PRO: สมาชิก 1 เดือน
 										</h4>
 										<div class="price clearfix">
-											<span class="sale-price text-info font-weight-bold float-left mr-2">169 BAHT</span>
+											<span class="sale-price text-info font-weight-bold float-left mr-2">{{prices.discount_prices.one_month_credit}} BAHT</span>
 											<span class="original-price text-secondary text-line-through float-left">
-												199 BAHT</span>
+												{{prices.base_prices.one_month_credit}} BAHT</span>
 										</div>
 										<!-- <div class="text font-weight-semibold mt-1">
 											Saving
@@ -740,12 +741,18 @@
 							<span class="text-danger">*</span>Please don't refresh the page after you make your purchase
 						</div>
 						</div>
-						<form id="paypal-form" action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+						<!-- <form id="paypal-form" action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
 							<input type="hidden" name="cmd" value="_s-xclick">
 							<input type="hidden" name="hosted_button_id" value="{{paypal_code}}">
 							<input type="hidden" name="os0" value="lifetime_membership">
 							<input type="hidden" name="currency_code" value="USD">
-						</form>
+						</form> -->
+						{% include "vn/payment/section/paypal_new_form.html" %}
+						<style>
+							#submit-paypal {
+								display: none;
+							}
+						</style>
 					</div>
 				</div>
 			</div>
@@ -880,13 +887,22 @@
 
 <!-- <script src="{% static "assets/vn/lp10/js/libs.js" %}"></script> -->
 
+<script>
+	{% autoescape off %}
+    const prices = {{prices}};
+    const order_description = {{order_description}};
+	{% endautoescape %}
+	var DISCOUNT_CODE = "{{discount_code}}";
+	var LEAD_SOURCE = "{{lead_source|default:''}}";
+</script>
 
 <script src="{% static "assets/v2/scripts/vendor.js" %}"></script>
-<script src="{% static "assets/v2/scripts/main.js" %}"></script>
+<script src="{% static "assets/v2/scripts/main_copy.js" %}"></script>
 <!-- <script src="{% static "assets/v2/scripts/countdown.js" %}"></script> -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bxslider/4.1.2/jquery.bxslider.min.js"></script>
 <script src="{% static "assets/vn/lp10/js/common_seac.js" %}"></script>
 <script src="{% static "assets/vn/js/logs.js" %}"></script>
+
 <!--
 <script
   src="https://code.jquery.com/jquery-3.4.1.min.js"
