@@ -90,14 +90,11 @@
         $('#apply-discount-message').hide();
         $("#js-elsa-upgrade").modal("show")
     }
-    function check_paypal(is_pay) {
-        button = $('#discount-button');
-        if(is_pay) {
-            button = $('#submit-paypal');
-        }
+    function check_paypal(is_pay, button) {
         voucher = $('#discount-input').val();
         membership = $('#paypal-form input[name="item_name"]').val();
-        price = parseFloat($('#paypal-form input[name="amount"]').val())
+        // price = parseFloat($('#paypal-form input[name="amount"]').val())
+        price = prices.discount_prices[membership];
         button.button('loading');
         $.post(
             '/check-discount-paypal',
@@ -118,11 +115,13 @@
             function(data, status, xhr) {
                 // alert(data);
                 button.button('reset');
-                $('#paypal-form input[name="amount"]').val(data['new_price']);
-                $("#total_pay").text(data['new_price'] + prices.currency.toUpperCase());
-                total_amount_discount = price - data['new_price'];
-                $('#paypal-form input[name="item_number"]').val(data['order_no']);
-                $('#paypal-form input[name="custom"]').val(data['signature']);
+                if (data['new_price']) {
+                    $('#paypal-form input[name="amount"]').val(data['new_price']);
+                    $("#total_pay").text(data['new_price'] + prices.currency.toUpperCase());
+                    total_amount_discount = price - data['new_price'];
+                    $('#paypal-form input[name="item_number"]').val(data['order_no']);
+                    $('#paypal-form input[name="custom"]').val(data['signature']);
+                }
                 if (voucher) {
                     if (data['is_valid']) {
                         let message = data['is_valid'];
@@ -159,11 +158,11 @@
     $("#discount-button").click(function () {
             $('#apply-discount-message').text('');
             $('#apply-discount-message').hide();
-            check_paypal(false);
+            check_paypal(false, $( this ));
     });
     $('#submit-paypal').on('click', function() {
         if ($('#paypal-form input[name="custom"]').val() == ""){
-            check_paypal(true);
+            check_paypal(true, $( this ));
         } else {
             $("#paypal-form").submit();
         }

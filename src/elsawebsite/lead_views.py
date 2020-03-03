@@ -43,39 +43,20 @@ log_cookie_all_view_function = pf.create_log_cookie_decorator_for_class(logger=l
 
 @log_cookie_all_view_function
 class NewPayment(BaseLeadView):
-    post_template = 'vn/pay_now_payment_POST.html'
-    # post_template = 'vn/payment/pay_now_discount_template.html'
-    # paypal_ID = '2PJCQ3AV6RLFA'
     check_discount_url = '/check-discount'
 
-    # def get(self, request):
-    #     # To test
-    #     membership = 'one_year_credit'
-    #     discount_code = 'TELVI'
-    #     currency = 'vnd'
-    #     lead_source = 'DEV-TEST'
-    #     order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
-    #     return render(request, self.post_template,
-    #           {
-    #               'paypal_ID': self.paypal_ID,
-    #               'membership': membership,
-    #               'price': int(amount_order),
-    #               'name': 'Hung',
-    #               'email': 'hung.vu@elsanow.io',
-    #               'type': 'LEAD',
-    #               'phone': '0814538798',
-    #               'record_id': '3360854000042031850',
-    #               'lead_source': lead_source,
-    #               'discount_code': discount_code,
-    #               'payoo_checksum': 'payoo_checksum',
-    #               'order_for_payoo': 'order_for_payoo',
-    #               'allow_discount': self.allow_discount,
-    #               'is_mobile': False,
-    #               'allow_paypal': self.allow_paypal,
-    #               'not_allow_cod': self.not_allow_cod,
-    #               'display_discount': self.display_discount(prefix=discount_code, currency=currency,
-    #                                                         lead_source=lead_source),
-    #               })
+    def get(self, request):
+        # To test
+        membership = 'lifetime_membership'
+        discount_code = 'TELVI'
+        currency = 'vnd'
+        lead_source = 'DEV-TEST'
+        name = 'Hung'
+        email = 'hung.vu@elsanow.io'
+        phone = '0814538798'
+        record_id = '3360854000042031850'
+        return self.render(request, name, email, phone, membership, lead_source, discount_code, currency, record_id,
+                           crm_type='LEAD')
 
 
 @log_cookie_all_view_function
@@ -86,6 +67,7 @@ class NewPaymentSendo(NewPayment):
     allow_paypal = False
     not_allow_cod = True
 
+
 @log_cookie_all_view_function
 class NewPaymentDiscount(NewPayment):
     """
@@ -93,11 +75,11 @@ class NewPaymentDiscount(NewPayment):
     For Tracking, need to set `lead_source_default`, `prefix_default`
     utm_source need to be update to database and crm when user using discount code
     """
-    post_template = 'vn/payment/pay_now_discount_template.html'
     utm_source_default = 'HANASLEXIS'  # this is first Affiliate using discount code feature
     lead_source_default = 'Affiliate'
     prefix_default = 'INFVN'
     not_allow_cod = True
+    tracking_lead = False
 
 
 @log_cookie_all_view_function
@@ -198,7 +180,12 @@ class DiscountAPI(BaseView):
                     new_price = max(30000, new_price - 30000)
                 if is_valid and data['crm_id']:
                     self.update_crm(data)
-
+            print({
+                'status_code': 'OK',
+                'can_apply': can_apply,
+                'is_valid': is_valid,
+                'new_price': new_price,
+                'message': is_valid if is_valid else message})
             return JsonResponse({
                 'status_code': 'OK',
                 'can_apply': can_apply,
@@ -336,7 +323,7 @@ class PayooForm(BaseLeadView):
 
 class PaymentDeal(BaseLead):
     http_method_names = ['get']
-    get_template = 'vn/pay_now_payment_GET.html'
+    get_template = 'vn/pay_now_payment.html'
     # paypal_ID = '2PJCQ3AV6RLFA'
     allow_paypal = True
     allow_discount = True
@@ -356,28 +343,8 @@ class PaymentDeal(BaseLead):
             name, email, phone, membership, crm_id, stage = deal_info
             if not email:
                 return HttpResponseRedirect(redirect_url)
-
-            order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
-            return render(request, self.get_template,
-                          {
-                              'paypal_ID': self.paypal_ID,
-                              'membership': membership,
-                              'name': name,
-                              'type': 'DEAL',
-                              'email': email,
-                              'phone': phone,
-                              'record_id': deal_id,
-                              'lead_source': lead_source,
-                              'discount_code': discount_code,
-                              **self.generate_payoo_params(amount_order, order_description, membership, name, phone,
-                                                           email, deal_id,
-                                                           discount_code, data_type='DEAL'),
-                              'is_mobile': self.is_mobile(request),
-                              'allow_discount': self.allow_discount,
-                              'allow_paypal': self.allow_paypal,
-                              'display_discount': self.display_discount(prefix=discount_code, currency=currency,
-                                                                        lead_source=lead_source),
-                          })
+            return self.render(request, name, email, phone, membership, lead_source, discount_code, currency, crm_id,
+                   crm_type='DEAL')
         else:
             logger.warning(f"Can't get deal by deal_id: {deal_id}" )
             return HttpResponseRedirect(redirect_url)
@@ -385,7 +352,7 @@ class PaymentDeal(BaseLead):
 
 class PaymentLead(BaseLead):
     http_method_names = ['get']
-    get_template = 'vn/pay_now_payment_GET.html'
+    get_template = 'vn/pay_now_payment.html'
     # paypal_ID = '2PJCQ3AV6RLFA'
     allow_paypal = True
     allow_discount = True
@@ -419,31 +386,8 @@ class PaymentLead(BaseLead):
             except Exception:
                 logger.exception('PaymentLead')
                 return HttpResponseRedirect(redirect_url)
-
-            order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
-
-            return render(request, self.get_template,
-                          {
-                              'paypal_ID': self.paypal_ID,
-                              'membership': membership,
-                              'name': name,
-                              'email': email,
-                              'type': 'LEAD',
-                              'phone': phone,
-                              'record_id': lead_id,
-                              'memberships': memberships,
-                              'lead_source': lead_source,
-                              'discount_code': discount_code,
-                              **self.generate_payoo_params(amount_order, order_description, membership, name, phone,
-                                                           email, lead_id,
-                                                           discount_code),
-                              'is_mobile': self.is_mobile(request),
-                              'allow_discount': self.allow_discount,
-                              'allow_paypal': self.allow_paypal,
-                              'display_discount': self.display_discount(prefix=discount_code, currency=currency,
-                                                                        lead_source=lead_source),
-                          })
-
+            return self.render(request, name, email, phone, membership, lead_source, discount_code, currency, lead_id,
+                               crm_type='LEAD')
         else:
             logger.warning("can't get lead by id %s" % lead_id)
             return HttpResponseRedirect(redirect_url)

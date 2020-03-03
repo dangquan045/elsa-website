@@ -77,6 +77,11 @@ class BaseView(View):
         return order_description, int(amount_order) + discount_payoo_momo
 
     @staticmethod
+    def get_first_discount_plan(membership, discount_code='', currency=''):
+        discount_first = DiscountFirst(discount_code, currency)
+        return discount_first.get(membership)
+
+    @staticmethod
     def get_first_discount(membership, discount_code='', currency=''):
         discount_first = DiscountFirst(discount_code, currency)
         _ = discount_first.get(membership)
@@ -447,7 +452,7 @@ class BasePaymentViewVN(MultiMembership, BasePaymentView):
 
 @log_cookie_all_view_function
 class BaseLead(BaseView):
-    post_template = 'vn/pay_now_payment_POST.html'
+    post_template = 'vn/pay_now_payment.html'
     paypal_ID = '2PJCQ3AV6RLFA'
     add_payoo_param = True
     utm_source_default = ''
@@ -456,12 +461,48 @@ class BaseLead(BaseView):
     allow_discount = True
     allow_paypal = True
     not_allow_cod = False
+    tracking_lead = True
 
     def generate_payoo_params(self, *args, **kwargs):
         if self.add_payoo_param:
             return payment_portal.generate_payoo_params(*args, **kwargs)
         else:
             return {}
+
+    def render(self, request, name, email, phone, membership, lead_source, discount_code, currency, crm_id, crm_type='LEAD'):
+        discount_first = self.get_first_discount_plan(membership, discount_code=discount_code, currency=currency)
+        order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
+        return render(request, self.post_template,
+                      {
+                          'paypal_ID': self.paypal_ID,
+                          'check_discount_url': self.check_discount_url,
+                          'membership': membership,
+                          'name': name,
+                          'email': email,
+                          'type': crm_type,
+                          'phone': phone,
+                          'record_id': crm_id,
+                          'lead_source': lead_source,
+                          'discount_code': discount_code,
+                          'is_mobile': self.is_mobile(request),
+                          'price': int(amount_order),  # TODO: remove discount to payoo, momo -> use when generate param
+                          **self.generate_payoo_params(amount_order, order_description, membership, name, phone, email,
+                                                       crm_id,
+                                                       discount_code, data_type=crm_type),
+                          # 'momo_url': self.generate_momo_url(crm_id, membership, amount_order,  # error! why?
+                          #                                    order_description,
+                          #                                    discount_code, email, phone,
+                          #                                    name,
+                          #                                    'LEAD'),  # can use crm_id as record_id only one time
+                          **self.extra_params(request),
+                          'allow_discount': self.allow_discount,
+                          'allow_paypal': self.allow_paypal,
+                          'not_allow_cod': self.not_allow_cod,
+                          'display_discount': self.display_discount(prefix=discount_code, currency=currency,
+                                                                    lead_source=lead_source),
+                          'tracking_lead': self.tracking_lead,
+                          'discount_first': discount_first
+                      })
 
     def handle_registration_form(self, request):
         email = request.POST.get('email', '')
@@ -518,36 +559,7 @@ class BaseLead(BaseView):
             except Exception as e:
                 logger.exception(f'Exception when send email with crm_id {crm_id}')
                 pass
-
-        order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
-        return render(request, self.post_template,
-                      {
-                          'paypal_ID': self.paypal_ID,
-                          'check_discount_url': self.check_discount_url,
-                          'membership': membership,
-                          'name': name,
-                          'email': email,
-                          'type': 'LEAD',
-                          'phone': phone,
-                          'record_id': crm_id,
-                          'memberships': memberships,
-                          'lead_source': lead_source,
-                          'discount_code': discount_code,
-                          'is_mobile': self.is_mobile(request),
-                          'price': int(amount_order),
-                          **self.generate_payoo_params(amount_order, order_description, membership, name, phone, email, crm_id,
-                                                  discount_code),
-                          # 'momo_url': self.generate_momo_url(crm_id, membership, amount_order,  # error! why?
-                          #                                    order_description,
-                          #                                    discount_code, email, phone,
-                          #                                    name,
-                          #                                    'LEAD'),  # can use crm_id as record_id only one time
-                          **self.extra_params(request),
-                          'allow_discount': self.allow_discount,
-                          'allow_paypal': self.allow_paypal,
-                          'not_allow_cod': self.not_allow_cod,
-                          'display_discount': self.display_discount(prefix=discount_code, currency=currency, lead_source=lead_source),
-                      })
+        return self.render(request, name, email, phone, membership, crm_id, lead_source, discount_code, currency)
 
     @pf.run_async_in_thread # to avoid customers have to wait to long
     def send_email_await_long_time(self, subject, content, from_email, to_emails=()):
