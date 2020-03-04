@@ -154,7 +154,7 @@ class LandingPageDiscount(BaseLandingView):
         'vi': memberships,
         'en': ("lifetime_membership", "one_year_credit"),
         'ja': ("lifetime_membership", "one_year_credit"),
-        'id': ("lifetime_membership", "one_year_credit", "three_months_credit"),
+        'id': ("lifetime_membership", "one_year_credit", "three_months_credit")
     }
     url = '/inf'
 
