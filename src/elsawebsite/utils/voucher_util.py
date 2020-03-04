@@ -123,17 +123,20 @@ def get_session_token():
 
 
 def get_voucher(session_token, voucher_json):
-    VOUCHER_URL = settings.VOUCHER_CREATION_URL
-    TOKEN = settings.PRODUCTION_TOKEN
-    headers = {"x-access-token": TOKEN, "x-session-token": session_token}
-    body = voucher_json
+    if settings.ENVIRON == 'PROD':
+        voucher_url = settings.VOUCHER_CREATION_URL
+        token = settings.PRODUCTION_TOKEN
+        headers = {"x-access-token": token, "x-session-token": session_token}
+        body = voucher_json
 
-    try:
-        response = requests.post(VOUCHER_URL, headers=headers, json=body, verify=False)
-        obj = json.loads(response.text)
-        return obj["vouchers"]
-    except:
-        raise Exception('[500] Internal Server Error. Please contact support@elsanow.io')
+        try:
+            response = requests.post(voucher_url, headers=headers, json=body, verify=False)
+            obj = json.loads(response.text)
+            return obj["vouchers"]
+        except:
+            raise Exception('[500] Internal Server Error. Please contact support@elsanow.io')
+    else:
+        return []
 
 
 def get_voucher_new(membership, quantity, discount_percent, discount_code, amt):
