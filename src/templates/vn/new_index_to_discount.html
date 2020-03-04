@@ -82,7 +82,7 @@
                                 <a class="dropdown-item" href="javascript:;" onclick="changeLanguage('vi')">Tiếng việt</a>
 								<a class="dropdown-item" href="javascript:;" onclick="changeLanguage('en')">English</a>
 								<a class="dropdown-item" href="javascript:;" onclick="changeLanguage('ja')">表示言語</a>
-                                <a class="dropdown-item" href="javascript:;" onclick="changeLanguage('id')">Languages</a>
+                                <a class="dropdown-item" href="javascript:;" onclick="changeLanguage('id')">bahasa</a>
                             </div>
                         </li>
                     </ul>
@@ -605,7 +605,10 @@
 									</div>
 									<div id="collapse5" class="panel-collapse collapse">
 										<div class="panel-body">
-											Về các chương trình ưu đãi của ELSA, ELSA thường xuyên chạy các chương trình ưu đãi/ khuyến mãi vào những dịp đặc biệt trong năm như Ngày lễ của Mẹ, ngày quốc tế Thiếu Nhi,..v.v. Bạn có thể theo dõi trên các kênh truyền thông của ELSA như: ELSA Speak Facebook page, ELSA Speak Vietnam Facebook page, Email (tài khoản đăng ký với ELSA app)
+											{% trans "Please visit our website, www.elsaspeak.com/holidaySpecial, or follow us on Facebook and Twitter:" %}
+											<a href="www.elsaspeak.com/holidaySpecial">Website</a>
+											<a href="https://www.facebook.com/elsaspeak">Facebook</a>
+											<a href="https://twitter.com/elsa_speak">Twitter</a>
 										</div>
 									</div>
 							</div>
@@ -633,8 +636,7 @@
 									</div>
 									<div id="collapse7" class="panel-collapse collapse">
 										<div class="panel-body">
-											{% trans "If you purchase ELSA directly via iTunes/Google/Viettel store: your account should be automatically activated. 
-											If you purchase ELSA via Paypal/ bank transfer: Once you submit your payment, ELSA team will email you an activation code within 24 hours and detailed instruction to unlock ELSA." %}
+											{% trans "If you purchase ELSA directly via iTunes/Google/Viettel store: your account should be automatically activated. If you purchase ELSA via Paypal/ bank transfer: Once you submit your payment, ELSA team will email you an activation code within 24 hours and detailed instruction to unlock ELSA." %}
 										</div>
 									</div>
 							</div>
@@ -676,6 +678,7 @@
 							<div class="col-md-12 col-xs-12 formbox">
 								<div class="col-md-12 col-xs-12">
 									<!-- mobile -->
+									{% if "lifetime_membership" in memberships %}
 									<div class="row mobile">
 										<div class="col-md-12 col-sm-12 col-xs-12" >
 											{% if LANGUAGE_CODE == 'vi'%}
@@ -705,6 +708,8 @@
 											</button>
 										</div>
 									</div>
+									{% endif %}
+									{% if "one_year_credit" in memberships %}
 									<!-- one-year -->
 									<div class="row mobile" style="position: relative; top: 10px; z-index: 9999999;">
 										<div class="col-md-12 col-sm-12 col-xs-12" >
@@ -729,6 +734,8 @@
 											</button>
 										</div>
 									</div>
+									{% endif %}
+									{% if "six_months_credit" in memberships %}
 									<!-- 6-months -->
 									<div class="row mobile mobile-info" style="position: relative; top: 10px; margin-bottom: 30px;">
 										<div class="col-md-8 col-sm-8 col-xs-9"  style="margin-left: -10px; margin-top: -10px; margin-bottom: 20px;">
@@ -745,6 +752,8 @@
 											</button>
 										</div>
 									</div>
+									{% endif %}
+									{% if "three_months_credit" in memberships %}
 									<!-- 3-months -->
 									<div class="row mobile mobile-info" style="position: relative; top: 10px;">
 										<div class="col-md-8 col-sm-8 col-xs-9"  style="margin-left: -10px; margin-top: -10px; margin-bottom: 20px;">
@@ -761,6 +770,7 @@
 											</button>
 										</div>
 									</div>
+									{% endif %}
 									<!-- desktop -->
 									<div class="row desktop" style="position: relative; z-index: 9999;">
 										<div class="col-md-6 col-sm-6 col-xs-6" >
@@ -782,6 +792,7 @@
 										<input type="hidden" name="memberships" id="memberships" value="two">
 										<div class="desktop">
 											<!-- lifetime -->
+											{% if "lifetime_membership" in memberships %}
 											<div class="col-md-6 col-sm-6 col-xs-6" style="margin-top: -30px;" >
 												<div class="pricing-info left" >
 													<p style="font-size: 14px; padding-top: 20px; color: #F69A2F; font-weight: bold;">
@@ -805,7 +816,9 @@
 													</section>
 												</div>
 											</div>
+											{% endif %}
 											<!-- one year -->
+											{% if "one_year_credit" in memberships %}
 											<div class="col-md-6 col-sm-6 col-xs-6" style="margin-top: -30px;">
 												<div class="pricing-info right">
 													<p style="font-size: 20px; padding-top: 50px;">
@@ -826,70 +839,14 @@
 													</section>
 												</div>
 											</div>
-									
-										<!-- Another way to display options -->
-										<!-- LIFETIME -->
-										<!-- <div class="col-md-12 col-sm-6 col-xs-12">
-											<div class="col-md-2 col-xs-3 text-center">
-													<input type="radio" name="membership" value="lifetime_membership" checked id="lifetime_membership" style="box-shadow: none;border:0;">
-											</div>
-											<div class="col-md-7 col-xs-6 text-center" style="padding-left: 0;">
-												<label for="membership">
-													<p class="desktop" style="font-size: 18px;margin-bottom: 40px;">
-														Học phí<br/> không giới hạn<br/>
-														<del>9,125,000</del> <br/>
-
-														<img alt src="{% static "assets/vn/images/phobien.png" %}" class="img-responsive" style="margin: 5px 0;" />
-														<span style="color:red;">
-															<strong>1,995,000 VNĐ</strong>
-														</span>
-													</p>
-													<p class="mobile" style="font-size: 16px;">
-														Học phí<br/> không giới hạn<br/>
-														<del>9,125,000</del> <br/>
-														<img alt src="{% static "assets/vn/images/phobien.png" %}" class="img-responsive" style="margin: 5px 0;" />
-														<span style="color:red;">
-															<strong>1,995,000 VNĐ</strong>
-														</span>
-													</p>
-												</label>
-											</div>
-											<div class="col-md-3 col-xs-3">
-												<img alt src="{% static "assets/vn/images/giam-79-new.png" %}" class="giam80" width="80px">
-											</div>
-										</div> -->
-										<!-- ONE-YEAR	-->
-										<!-- <div class="col-md-12 col-sm-6 col-xs-12">
-											<div class="col-md-2  col-xs-3 text-center">
-												<input type="radio" name="membership" value="one_year_credit" id="one_year_credit" style="box-shadow: none;border:0;">
-											</div>
-											<div class="col-md-7 col-xs-6 text-center" style="padding-left: 0;">
-												<label for="membership">
-													<p class="desktop" style="font-size: 18px;">
-														Học phí 1 năm<br/>
-														 <del>989,000</del> <br/>
-														<span style="color:red;">
-															<strong>795,000 VNĐ</strong>
-														</span>
-													</p>
-													<p class="mobile" style="font-size: 16px;">
-														Học phí 1 năm<br/>
-														<del>989,000</del> <br/>
-														<span style="color:red;">
-															<strong>795,000 VNĐ</strong>
-														</span>
-													</p>
-												</label>
-											</div> -->
-											<!-- <div class="col-md-3 col-xs-3">
-												<img alt src="{% static "assets/vn/images/giam20.png" %}" class="giam20">
-											</div> -->
+											{% endif %}
 										</div>
 									</div>
 									<div class="row">
 										<div class="desktop">
 											<!-- 6-months -->
 											<div class="col-md-6 col-sm-6 col-xs-6" style="margin-top: 10px;" >
+												{% if "six_months_credit" in memberships %}
 												<div class="pricing-info left" >
 													<p style="font-size: 20px; padding-top: 50px;">
 														{% trans "ELSA PRO: 6 months membership" %}
@@ -907,7 +864,10 @@
 														</ul>
 													</section>
 												</div>
+												{% endif %}
 											</div>
+											
+											{% if "three_months_credit" in memberships %}
 											<!-- 3-months -->
 											<div class="col-md-6 col-sm-6 col-xs-6" style="margin-top: 10px;">
 												<div class="pricing-info right">
@@ -928,6 +888,7 @@
 													</section>
 												</div>
 											</div>
+											{% endif %}
 										</div>
 									</div>
 								</div>

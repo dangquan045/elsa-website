@@ -53,11 +53,11 @@
 
 <script>
     {% autoescape off %}
-    const prices = {{prices}};
-    const order_description = {{order_description}};
+    var prices = {{prices}};
+    var order_description = {{order_description}};
     {% endautoescape %}
     
-    const LANGUAGE_CODE = "{{LANGUAGE_CODE|default:'vi'}}";
+    var LANGUAGE_CODE = "{{LANGUAGE_CODE|default:'vi'}}";
     function newSelectMembership(package) {
         if(LANGUAGE_CODE == 'vi') {
             return selectMembership(package);

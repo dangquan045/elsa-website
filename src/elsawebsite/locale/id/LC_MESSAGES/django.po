@@ -873,6 +873,9 @@ msgstr ""
 msgid "People with advanced English communication skills have 48%% higher income than those with basic English skills?"
 msgstr "Orang-orang dengan keterampilan komunikasi Bahasa Inggris yang baik memiliki pendapatan 48% lebih tinggi daripada mereka yang memiliki keterampilan bahasa Inggris dasar?"
 
+msgid "Please visit our website, www.elsaspeak.com/holidaySpecial, or follow us on Facebook and Twitter:"
+msgstr "Về các chương trình ưu đãi của ELSA, bạn có thể theo dõi trên các kênh truyền thông của ELSA như:"
+
 #: templates/vn/new_index_to_discount.html:152
 msgid "Are you in the 22%%, or in the remaining 78%%?"
 msgstr ""
@@ -1071,15 +1074,18 @@ msgstr "Setelah saya berlangganan ELSA Pro, akses apa yang saya dapatkan?"
 
 #: templates/vn/new_index_to_discount.html:544
 msgid "You will have access to all features and all contents on ELSA, with unlimited number of lessons to practice. You will also have access to ongoing new contents that we release on a regular basis."
-msgstr ""
+msgstr "Anda akan memiliki akses ke semua fitur dan semua konten di ELSA, dengan jumlah pelajaran yang tidak terbatas untuk dipelajari. Anda juga akan memiliki akses ke konten baru yang sedang berlangsung yang kami rilis secara rutin."
 
 #: templates/vn/new_index_to_discount.html:553
 msgid "Once I purchase ELSA PRO, how long do I have access to the content for?"
 msgstr "Setelah saya berlangganan ELSA PRO, berapa lama saya memiliki akses ke konten?"
 
+msgid "If you purchase ELSA directly via iTunes/Google/Viettel store: your account should be automatically activated. If you purchase ELSA via Paypal/ bank transfer: Once you submit your payment, ELSA team will email you an activation code within 24 hours and detailed instruction to unlock ELSA."
+msgstr "Jika Anda membeli ELSA langsung melalui iTunes / Google / Viettel store: akun Anda harus diaktifkan secara otomatis. Jika Anda membeli ELSA melalui Paypal / bank transfer: Setelah Anda mengirimkan pembayaran, tim ELSA akan mengirimi Anda email kode aktivasi dalam waktu 24 jam dan instruksi untuk pakai langganan ELSA Pro."
+
 #: templates/vn/new_index_to_discount.html:558
 msgid "It depends on the membership package that you choose. Your access to content will expire when your membership expires. If you purchase a Lifetime membership, you will always have lifetime access with lifetime customer support."
-msgstr ""
+msgstr "Itu akan bergantung pada paket membership yang Anda pilih. Akses Anda ke konten akan kedaluwarsa saat membership Anda berakhir. Jika Anda membeli langganan permanen, Anda akan selalu memiliki akses seumur hidup dengan lifetime customer support."
 
 #: templates/vn/new_index_to_discount.html:567
 msgid "When will new lessons and new content be available on ELSA?"
@@ -1087,7 +1093,7 @@ msgstr "Kapan pelajaran dan konten baru tersedia di ELSA?"
 
 #: templates/vn/new_index_to_discount.html:572
 msgid "We release new content every two weeks, with about 10-15 new lessons per release, across multiple topics. If you have any topic you want to practice, please send us an email at support@elsanow.io and we will do our best to accommodate your request (if there's enough demand for the same topic)."
-msgstr ""
+msgstr "Kami merilis konten baru setiap dua minggu, dengan sekitar 10-15 pelajaran baru per rilis, di berbagai topik. Jika Anda memiliki topik apa pun yang ingin Anda praktikkan, silakan kirim email kepada kami di support@elsanow.io dan kami akan melakukan yang terbaik untuk memenuhi permintaan Anda (jika ada permintaan yang cukup untuk topik yang sama)."
 
 #: templates/vn/new_index_to_discount.html:581
 msgid "Does ELSA have a PC/Laptop version?"
@@ -1095,7 +1101,7 @@ msgstr "Apakah ELSA memiliki versi untuk PC / Laptop?"
 
 #: templates/vn/new_index_to_discount.html:586
 msgid "ELSA only runs on Android/iOs for now. We are not available on operating systems such as PC/Laptop, Blackberry, Window phone."
-msgstr ""
+msgstr "Untuk saat ini, ELSA hanya dapat dioperasikan melalui Androis/iOs. Kami tidak tersedia di sistem operasi seperti PC/Laptop, Blackberry atau Window Phone."
 
 #: templates/vn/new_index_to_discount.html:595
 msgid "How to follow ELSA flash sales/holiday campaigns? How to get a discount from ELSA?"
@@ -1107,7 +1113,7 @@ msgstr "Apa saya bisa tetap menggunakan ELSA Pro setelah mengganti perangkat? Ji
 
 #: templates/vn/new_index_to_discount.html:614
 msgid "Yes. Please install ELSA again, use your Pro account to login, hit the restore button (Profile => Get ELSA Pro => Restore purchase) and follow the instructions."
-msgstr ""
+msgstr "Iya. Silakan instal ELSA lagi, gunakan akun Pro Anda untuk login, tekan tombol restore (Profile => Dapatkan ELSA Pro => Pulihkan pembelian) dan ikuti instruksi."
 
 #: templates/vn/new_index_to_discount.html:623
 msgid "ELSA will be automatically updated to Pro right after I purchase? What do I get after the payment?"
@@ -1119,7 +1125,7 @@ msgstr "Bisakah saya menggunakan ELSA di iPad atau Android Tablet?"
 
 #: templates/vn/new_index_to_discount.html:643
 msgid "Yes you can. However, please note that for iPad, you still need to download it on iTunes store. ELSA might not be fully supported on large devices so some design elements might be distorted. "
-msgstr ""
+msgstr "Ya Anda bisa. Untuk iPad, Anda masih perlu mengunduhnya melalui iTunes store. ELSA belum didukung sepenuhnya pada perangkat besar sehingga beberapa elemen desain mungkin terdistorsi."
 
 #: templates/vn/new_index_to_discount.html:660
 msgid "SPECIAL OFFER!"
@@ -1159,7 +1165,7 @@ msgstr ""
 #: templates/vn/new_index_to_discount.html:745
 #: templates/vn/new_index_to_discount.html:907
 msgid "ELSA PRO: 3 months membership"
-msgstr ""
+msgstr "ELSA PRO: Langganan 3 Bulan"
 
 #: templates/vn/new_index_to_discount.html:788
 msgid "BUY ELSA PRO LIFETIME"
@@ -1203,7 +1209,7 @@ msgstr ""
 
 #: templates/vn/new_index_to_discount.html:911
 msgid "BUY ELSA PRO 3 MONTHS"
-msgstr ""
+msgstr "Berlangganan ELSA Pro selama 3 Bulan"
 
 #: templates/vn/new_index_to_discount.html:932
 msgid "FILL IN YOUR INFORMATION TO REGISTER"

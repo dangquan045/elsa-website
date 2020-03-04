@@ -876,6 +876,9 @@ msgstr "知っていました？"
 msgid "People with advanced English communication skills have <br/>48%% higher income than those with basic English skills?"
 msgstr "英語が流暢の人の方がお給料が48%高いです"
 
+msgid "Please visit our website, www.elsaspeak.com/holidaySpecial, or follow us on Facebook and Twitter:"
+msgstr "Về các chương trình ưu đãi của ELSA, bạn có thể theo dõi trên các kênh truyền thông của ELSA như:"
+
 #: templates/vn/new_index_to_discount.html:145
 #: templates/vn/new_index_to_discount.html:150
 msgid "Only 22%% of Vietnamese staff have high English proficiency?"
@@ -1086,7 +1089,7 @@ msgstr "ELSA PROを購入後、どういった機能にアクセスできます�
 
 #: templates/vn/new_index_to_discount.html:544
 msgid "You will have access to all features and all contents on ELSA, with unlimited number of lessons to practice. You will also have access to ongoing new contents that we release on a regular basis."
-msgstr "Bạn sẽ có quyền truy cập tất cả chức năng và nội dung học của ELSA, không giới hạn số lượng bài học để luyện tập. Bạn sẽ có quyền cập nhật các nội dung/bài học/ chức năng mới mỗi 2 tuần."
+msgstr "全てのELSAの機能とコンテンツにアクセスできるようになり、練習できるレッスンが無制限になります。また、常に最新のコンテンツにアクセスできます。"
 
 #: templates/vn/new_index_to_discount.html:553
 msgid "Once I purchase ELSA PRO, how long do I have access to the content for?"
@@ -1094,7 +1097,7 @@ msgstr "ELSA PROを購入後、どれくらいの期間コンテンツを利用�
 
 #: templates/vn/new_index_to_discount.html:558
 msgid "It depends on the membership package that you choose. Your access to content will expire when your membership expires. If you purchase a Lifetime membership, you will always have lifetime access with lifetime customer support."
-msgstr "Tùy thuộc vào gói thành viên bạn đăng ký. Quyền truy cập của bạn sẽ hết hạn ngay khi gói thành viên của bạn hết hạn. Nếu bạn đăng ký gói Trọn đời (Lifetime membership), bạn sẽ được truy cập ELSA và chính sách hỗ trợ khách hàng trọn đời."
+msgstr "ご購入いただいたプランによります。メンバーシップの有効期限が切れた場合、コンテンツにはアクセスできなくなります。ライフタイム会員をご購入いただいた場合のみ、有効期限を気にせず、カスタマーサポート込みでご利用いただけます。"
 
 #: templates/vn/new_index_to_discount.html:567
 msgid "When will new lessons and new content be available on ELSA?"
@@ -1102,7 +1105,7 @@ msgstr "いつELSAのレッスンやコンテンツは更新されるのです�
 
 #: templates/vn/new_index_to_discount.html:572
 msgid "We release new content every two weeks, with about 10-15 new lessons per release, across multiple topics. If you have any topic you want to practice, please send us an email at support@elsanow.io and we will do our best to accommodate your request (if there's enough demand for the same topic)."
-msgstr "ELSA cập nhật nội dung mới mỗi 2 tuần, bao gồm 10-15 bài học, xuyên suốt các chủ đề (Topics). Nếu bạn muốn đóng góp bài học/chủ đề mới cho ELSA, hãy gửi email cho chúng tôi tại support@elsanow.io, ELSA sẽ ghi nhận và sắp xếp chúng phù hợp cho từng đợt cập nhật bài học mới - sao cho sát với thực tế và nhu cầu của các bạn nhất."
+msgstr "二週間に一度新しいコンテンツを更新いたします。新しいコンテンツは10−15レッスンを含み、多数のトピックスでご用意いたします。ご希望のトピックスがございましたら、support@elsanow.ioまでメールでお知らせください。可能な範囲で対応させていただきます。"
 
 #: templates/vn/new_index_to_discount.html:581
 msgid "Does ELSA have a PC/Laptop version?"
@@ -1110,7 +1113,7 @@ msgstr "ELSAのパソコン版はありますか？"
 
 #: templates/vn/new_index_to_discount.html:586
 msgid "ELSA only runs on Android/iOs for now. We are not available on operating systems such as PC/Laptop, Blackberry, Window phone."
-msgstr "Hiện tại, ELSA chỉ sử dụng được trên điện thoại Android/ iOS. Chưa thể sử dụng trên PC/Laptop và điện thoại hệ điều hành Blackberry, Window phone."
+msgstr "只今の段階では、ELSA は Android か iOs でしかご利用いただけません。PC/Laptop、Blackberry、Windows の携帯は対応しておりません。"
 
 #: templates/vn/new_index_to_discount.html:595
 msgid "How to follow ELSA flash sales/holiday campaigns? How to get a discount from ELSA?"
@@ -1122,7 +1125,7 @@ msgstr "新しいデバイスに変えても、ELSA PROの利用は続けられ�
 
 #: templates/vn/new_index_to_discount.html:614
 msgid "Yes. Please install ELSA again, use your Pro account to login, hit the restore button (Profile => Get ELSA Pro => Restore purchase) and follow the instructions."
-msgstr "Được. Bạn chỉ cần tải lại (Android, iOS) và đăng nhập bằng tài khoản Pro (Pro account), nhấn Khôi phục mua hàng - Restore purchase (Profile - Hồ Sơ => Get ELSA Pro => Khôi phục mua hàng - Restore purchase) và làm theo hướng dẫn. Tài khoản của bạn sẽ tự động cập nhật."
+msgstr "ご利用いただけます。ELSAを再インストールして、ELSA Proのアカウントに再度ログインしてください。Restore (Profile→Get ELSA Pro→Restore Purchase) を押して、指示に従ってください。"
 
 #: templates/vn/new_index_to_discount.html:623
 msgid "ELSA will be automatically updated to Pro right after I purchase? What do I get after the payment?"
@@ -1134,7 +1137,10 @@ msgstr "ELSAはiPadかAndroidのタブレットでも利用可能ですか？"
 
 #: templates/vn/new_index_to_discount.html:643
 msgid "Yes you can. However, please note that for iPad, you still need to download it on iTunes store. ELSA might not be fully supported on large devices so some design elements might be distorted. "
-msgstr "Vâng tất nhiên rồi. Tuy nhiên, hãy lưu ý riêng với iPad, hãy tải ELSA từ iTune store (như iPhone vậy). ELSA chưa hỗ trợ tối đa cho các thiết bị màn hình lớn nên một số"
+msgstr "ご利用いただけます。しかしながら、iPadの場合はiTunesからダウンロードする必要があります。ELSAは大きめのデバイスにはまだ対応していないため、デサインが歪んで切る可能性があります。どうぞご了承ください。"
+
+msgid "If you purchase ELSA directly via iTunes/Google/Viettel store: your account should be automatically activated. If you purchase ELSA via Paypal/ bank transfer: Once you submit your payment, ELSA team will email you an activation code within 24 hours and detailed instruction to unlock ELSA."
+msgstr "ELSAをiTunes/Google/Viettelストアでご購入いただいた場合：アカウントは自動的に有効になります。ELSAをPaypal/銀行振込でご購入いただいた場合：ご購入後、24時間以内にELSAチームからメールにてアクティベーション・コードをお送りします。そのメールの指示に従って、ELSAを開いてください。"
 
 #: templates/vn/new_index_to_discount.html:660
 msgid "SPECIAL OFFER!"
