@@ -32,13 +32,6 @@ class BaseLandingView(BaseView):
         'ja': 'jpy',
         'id': 'Rp'
     }
-    memberships = ("lifetime_membership", "one_year_credit", "six_months_credit", "three_months_credit")
-    memberships_lang = {
-        'vi': memberships,
-        'en': ("lifetime_membership", "one_year_credit"),
-        'ja': ("lifetime_membership", "one_year_credit"),
-        'id': ("lifetime_membership", "one_year_credit", "three_months_credit"),
-    }
     prefixes = {}
     url = ''
     extra_param = {}
@@ -155,6 +148,13 @@ class LandingPageDiscount(BaseLandingView):
         'en': 'INFEN',
         'ja': 'INFJA',
         'id': 'INFID'
+    }
+    memberships = ("lifetime_membership", "one_year_credit", "six_months_credit", "three_months_credit")
+    memberships_lang = {
+        'vi': memberships,
+        'en': ("lifetime_membership", "one_year_credit"),
+        'ja': ("lifetime_membership", "one_year_credit"),
+        'id': ("lifetime_membership", "one_year_credit", "three_months_credit"),
     }
     url = '/inf'
 
