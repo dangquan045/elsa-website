@@ -123,6 +123,7 @@
                     if (data['is_valid']) {
                         let message = data['is_valid'];
                         // message = message.replace('Applied', 'Áp dụng thành công!')
+                        total_amount_discount = price - data['new_price'];
                         if (total_amount_discount == 0) {
                             message = 'Sorry, the discount code does not apply for this package!'
                         }
