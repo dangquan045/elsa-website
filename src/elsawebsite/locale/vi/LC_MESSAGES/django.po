@@ -1075,6 +1075,12 @@ msgstr "nói Tiếng Anh hay!"
 msgid "REGISTER NOW"
 msgstr "ĐĂNG KÝ NGAY"
 
+msgid "Please visit our website, www.elsaspeak.com/holidaySpecial, or follow us on Facebook and Twitter:"
+msgstr "Về các chương trình ưu đãi của ELSA, bạn có thể theo dõi trên các kênh truyền thông của ELSA như:"
+
+msgid "If you purchase ELSA directly via iTunes/Google/Viettel store: your account should be automatically activated. If you purchase ELSA via Paypal/ bank transfer: Once you submit your payment, ELSA team will email you an activation code within 24 hours and detailed instruction to unlock ELSA."
+msgstr "Nếu bạn mua ELSA trực tiếp thông qua cửa hàng iTunes / Google / Viettel: tài khoản của bạn sẽ được kích hoạt tự động. Nếu bạn mua ELSA qua Paypal / chuyển khoản ngân hàng: Sau khi bạn gửi khoản thanh toán của mình, nhóm ELSA sẽ gửi email cho bạn mã kích hoạt trong vòng 24 giờ và hướng dẫn chi tiết để mở khóa ELSA."
+
 #: templates/vn/new_index_to_discount.html:104
 #: templates/vn/new_index_to_discount.html:210
 #: templates/vn/new_index_to_discount.html:424
