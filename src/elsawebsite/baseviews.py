@@ -560,7 +560,7 @@ class BaseLead(BaseView):
             except Exception as e:
                 logger.exception(f'Exception when send email with crm_id {crm_id}')
                 pass
-        return self.render(request, name, email, phone, membership, crm_id, lead_source, discount_code, currency)
+        return self.render(request, name, email, phone, membership, lead_source, discount_code, currency, crm_id, crm_type='LEAD')
 
     @pf.run_async_in_thread # to avoid customers have to wait to long
     def send_email_await_long_time(self, subject, content, from_email, to_emails=()):
