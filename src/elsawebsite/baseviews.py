@@ -6,7 +6,7 @@ from django.http import HttpResponseRedirect, HttpResponse
 from django.shortcuts import render
 from django.utils.http import is_safe_url
 
-from elsawebsite.discount_plan import DiscountFirst
+from elsawebsite.discount_plan import DiscountFirst, DiscountSecond
 from .exception import *
 from helper import profile as pf
 from influencers.models import Influencer
@@ -381,12 +381,12 @@ class MultiMembership:
             memberships[name] = int(number)
         return memberships
 
-    def get_amount(self, membership, *args, **kwargs):
+    def get_amount(self, membership, discount_code='', currency=''):
         memberships = self.break_memberships(membership)
         result = {}
         discount_payoo_momo = 0
         for name in memberships:
-            order_description, amount_order = self.get_base_amount(name, *args, **kwargs)
+            order_description, amount_order = self.get_base_amount(name, discount_code=discount_code, currency=currency)
             result[name] = (order_description, amount_order)
             if name in ('one_year_credit', 'lifetime_membership'):
                 discount_payoo_momo = -30000
@@ -398,7 +398,7 @@ class MultiMembership:
 
         return order_description, amount_order
 
-    def get_amount_second_discount(self, membership, discount_second='', discount_code='', currency='', method=''):
+    def get_amount_second_discount(self, membership, discount_second: DiscountSecond, discount_code='', currency='', method=''):
         memberships = self.break_memberships(membership)
         result = {}
         discount_payoo_momo = 0
@@ -413,40 +413,49 @@ class MultiMembership:
         order_description = ' and '.join(
             [f'{memberships[name]} x {result[name][0]}' for name in memberships if memberships[name]])
 
-        amount_order = sum([int(result[name][1]) * memberships[name] for name in memberships]) + discount_payoo_momo
+        amount_order = sum([result[name][1] for name in memberships]) + discount_payoo_momo
 
         return order_description, amount_order
 
+
 class BasePaymentViewVN(MultiMembership, BasePaymentView):
+    """
+    For payoo and momo portal only
+    """
     email_template_folder = 'emails/payment-new'
     to_email = 'cs@elsanow.io'
     method = 'payoo'
+    currency = 'vnd'
 
-    # def gen_voucher_list_v0(self, membership, quantity, discount_percent, discount_code, amt):
-    #     session_token = self.get_session_token()
-    #     memberships = self.break_memberships(membership)
-    #     voucher_list = {}
-    #     for name in memberships:
-    #         order_description, vn_amount_order = self.get_base_amount(name)
-    #         usd_amount_order = self.convert_vnd_to_usd(vn_amount_order)
-    #         voucher_json = self.get_voucher_json(
-    #             name, memberships[name], discount_percent, discount_code, usd_amount_order)
-    #         voucher_list[name] = self.get_voucher(session_token, voucher_json)
-    #     return voucher_list
-
-    def gen_voucher_list(self, membership, quantity, discount_percent, discount_code, amt, price_reducing_code = ''):
+    def gen_voucher_list(self, membership, quantity, discount_percent, discount_code, amt, price_reducing_code=''):
         voucher_list = {}
         code = None
         if price_reducing_code:
             code = DiscountCode.get(code=price_reducing_code)
         memberships = self.break_memberships(membership)
+        total_amt = 0
+        total_quantity = 0
+        discount_payoo_momo = 0
         for name in memberships:
-            order_description, vn_amount_order = self.get_base_amount(name)
+            _, vn_amount_order = self.get_base_amount(name, discount_code=discount_code, currency=self.currency)
             if code:
-                vn_amount_order = str(round(code.apply_discount(float(vn_amount_order), name)[name]))
+                vn_amount_order = round(code.apply_discount(vn_amount_order, name)[name])
+            total_amt += vn_amount_order * memberships[name]
+            if name in ('one_year_credit', 'lifetime_membership'):
+                if discount_payoo_momo == 0:
+                    discount_payoo_momo = -30000
+                    total_amt += discount_payoo_momo
+                    vn_amount_order += discount_payoo_momo
+
+            total_quantity += memberships[name]
             usd_amount_order = self.convert_vnd_to_usd(vn_amount_order)
             voucher_list.update(voucher_util.gen_voucher_list(name, memberships[name],
                                                               discount_percent, discount_code, usd_amount_order))
+        if total_amt != float(amt):
+            logger.warning(f'VN - generate voucher - amount of money: {amt} != {total_amt} '
+                           f'{discount_code} {price_reducing_code}')
+        if total_quantity > 1:
+            logger.info(f'VN - generate multi voucher {total_quantity}')
         return voucher_list
 
 
