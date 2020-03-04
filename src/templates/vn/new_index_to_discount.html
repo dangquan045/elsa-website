@@ -1,6 +1,8 @@
 
 {% load static %}
 {% load i18n %} 
+{% load humanize %}
+{% load ui_filters %}
 <!DOCTYPE html>
 <html>
 <head>
@@ -73,17 +75,14 @@
                                             {% trans 'Languages:' %}
                                             {% get_current_language as LANGUAGE_CODE %}
                                             <span class="text-body font-weight-bold">
-
-                                                            {% if LANGUAGE_CODE == 'vi' %}
-                                                                            VI
-                                                            {% else %}
-                                                                            EN
-                                                            {% endif %}
+												{{LANGUAGE_CODE}}
                                             </span>
                             </a>
                             <div class="dropdown-menu" aria-labelledby="navbarLanguage">
                                 <a class="dropdown-item" href="javascript:;" onclick="changeLanguage('vi')">Tiếng việt</a>
-                                <a class="dropdown-item" href="javascript:;" onclick="changeLanguage('en')">English</a>
+								<a class="dropdown-item" href="javascript:;" onclick="changeLanguage('en')">English</a>
+								<a class="dropdown-item" href="javascript:;" onclick="changeLanguage('ja')">表示言語</a>
+                                <a class="dropdown-item" href="javascript:;" onclick="changeLanguage('id')">Bahasa</a>
                             </div>
                         </li>
                     </ul>
@@ -127,7 +126,7 @@
 									<img alt src="{% static "assets/vn/images/icon3.png" %}" style="height: 102px;" class="img-responsive">
 								</center>
 								<p class="icontext">
-									{{elsa_info.number_of_users_format}}{% trans "+ users from 101 countries" %}
+									{% blocktrans with number=elsa_info.number_of_users_format %}{{ number }}+ users from 101 countries{% endblocktrans %}
 								</p>
 							</div>
 						</div>
@@ -144,15 +143,21 @@
 						<h2 class="bancobiet"><strong>{% trans "DO YOU KNOW" %}</strong></h2>
 						<p class="desktop">
 							{% trans "People with advanced English communication skills have <br/>48% higher income than those with basic English skills?" %}
-							<br/><br/>
-							{% trans "Only 22% of Vietnamese staff have high English proficiency?" %}
+							{% if LANGUAGE_CODE == 'vi' %}
+								<br/><br/>
+								{% trans "Only 22% of Vietnamese staff have high English proficiency?" %}
+							{% endif %}
 						</p>
 						<p class="mobile">
 							{% trans "People with advanced English communication skills have 48% higher income than those with basic English skills?" %}
+							{% if LANGUAGE_CODE == 'vi' %}
 							<br/><br/>
 							{% trans "Only 22% of Vietnamese staff have high English proficiency?" %}
+							{% endif %}
 						</p>
+						{% if LANGUAGE_CODE == 'vi' %}
 						<p class="greennote"><strong>{% trans "Are you in the 22%, or in the remaining 78%?" %}</strong></p>
+						{% endif %}
 					</div>
 				</div>
 				<div class="row">
@@ -327,7 +332,7 @@
 							<div class="text-center">
 								<center>
 									<img alt src="{% static "assets/vn/images/ppl2-new.png" %}">
-									<h3><strong>Xavier Anguera</strong></h3>
+									<h3><strong>{% trans "Xavier Anguera" %}</strong></h3>
 								</center>
 								<p>
 									{% trans "Ph.D in Speech Processing;<br/>15+ yrs experience/100+ papers" %}
@@ -338,7 +343,7 @@
 							<div class="text-center">
 								<center>
 									<img alt src="{% static "assets/vn/images/ppl3-new.png" %}">
-									<h3><strong>Paul Meier</strong></h3>
+									<h3><strong>{% trans "Paul Meier" %}</strong></h3>
 								</center>
 								<p>
 									{% trans "World-class accent reduction coach<br/>35+ yrs training executives and Hollywood stars." %}
@@ -455,8 +460,8 @@
 												 <div class="text-center">
 										<center>
 											<img alt src="{% static "assets/vn/images/ppl4-new.png" %}" class="img-responsive" style="max-width:171px;">
-											<h3><strong>Mai Nguyen</strong></h3>
-											<p>Brand Manager P&G</p>
+											<h3><strong>{% trans "Mai Nguyen" %}</strong></h3>
+											<p>{% trans "Brand Manager P&G" %}</p>
 										</center>
 										<br/>
 										<div class="col-md-8 col-md-offset-2 col-xs-12">
@@ -471,8 +476,8 @@
 												 <div class="text-center">
 										<center>
 											<img alt src="{% static "assets/vn/images/ppl5-new.png" %}" class="img-responsive" style="max-width:171px;">
-											<h3><strong>Anh Tran</strong></h3>
-											<p>Founder DigiSuccess</p>
+											<h3><strong>{% trans "Anh Tran" %}</strong></h3>
+											<p>{% trans "Founder DigiSuccess" %}</p>
 										</center>
 										<br/>
 										<div class="col-md-8 col-md-offset-2 col-xs-12">
@@ -487,8 +492,8 @@
 												 <div class="text-center">
 										<center>
 											<img alt src="{% static "assets/vn/images/ppl6-new.png" %}" class="img-responsive" style="max-width:171px;">
-											<h3><strong>Bao Thinh</strong></h3>
-											<p>Digital Media Specialist, Nestlé</p>
+											<h3><strong>{% trans "Bao Thinh" %}</strong></h3>
+											<p>{% trans "Digital Media Specialist, Nestlé" %}</p>
 										</center>
 										<br/>
 										<div class="col-md-8 col-md-offset-2 col-xs-12">
@@ -600,7 +605,10 @@
 									</div>
 									<div id="collapse5" class="panel-collapse collapse">
 										<div class="panel-body">
-											Về các chương trình ưu đãi của ELSA, ELSA thường xuyên chạy các chương trình ưu đãi/ khuyến mãi vào những dịp đặc biệt trong năm như Ngày lễ của Mẹ, ngày quốc tế Thiếu Nhi,..v.v. Bạn có thể theo dõi trên các kênh truyền thông của ELSA như: ELSA Speak Facebook page, ELSA Speak Vietnam Facebook page, Email (tài khoản đăng ký với ELSA app)
+											{% trans "Please visit our website, www.elsaspeak.com/holidaySpecial, or follow us on Facebook and Twitter:" %}
+											<a href="www.elsaspeak.com/holidaySpecial">Website</a>
+											<a href="https://www.facebook.com/elsaspeak">Facebook</a>
+											<a href="https://twitter.com/elsa_speak">Twitter</a>
 										</div>
 									</div>
 							</div>
@@ -628,8 +636,7 @@
 									</div>
 									<div id="collapse7" class="panel-collapse collapse">
 										<div class="panel-body">
-											{% trans "If you purchase ELSA directly via iTunes/Google/Viettel store: your account should be automatically activated. 
-											If you purchase ELSA via Paypal/ bank transfer: Once you submit your payment, ELSA team will email you an activation code within 24 hours and detailed instruction to unlock ELSA." %}
+											{% trans "If you purchase ELSA directly via iTunes/Google/Viettel store: your account should be automatically activated. If you purchase ELSA via Paypal/ bank transfer: Once you submit your payment, ELSA team will email you an activation code within 24 hours and detailed instruction to unlock ELSA." %}
 										</div>
 									</div>
 							</div>
@@ -671,6 +678,7 @@
 							<div class="col-md-12 col-xs-12 formbox">
 								<div class="col-md-12 col-xs-12">
 									<!-- mobile -->
+									{% if "lifetime_membership" in memberships %}
 									<div class="row mobile">
 										<div class="col-md-12 col-sm-12 col-xs-12" >
 											{% if LANGUAGE_CODE == 'vi'%}
@@ -690,8 +698,8 @@
 												<p style="margin-top: -10px;line-height: 30px; font-size: 20px;">
 													{% trans "ELSA PRO: Lifetime membership" %}
 												</p>
-												<strong style="color: #D40C17; font-size: 18px;">{% if LANGUAGE_CODE == 'vi' %} 1,995,000 Đ {% else %} $98.99 {% endif %}</strong>
-												<del>{% if LANGUAGE_CODE == 'vi' %} 9,125,000 {% else %} 494.99 {% endif %}</del><br />
+												<strong style="color: #D40C17; font-size: 18px;">{{ prices.discount_prices.lifetime_membership|intcomma:False|currency:prices.currency }}</strong>
+												<del>{{ prices.base_prices.lifetime_membership|intcomma:False }}</del><br />
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3" style="height:100%;" >
@@ -700,6 +708,8 @@
 											</button>
 										</div>
 									</div>
+									{% endif %}
+									{% if "one_year_credit" in memberships %}
 									<!-- one-year -->
 									<div class="row mobile" style="position: relative; top: 10px; z-index: 9999999;">
 										<div class="col-md-12 col-sm-12 col-xs-12" >
@@ -714,8 +724,8 @@
 												<p style="line-height: 30px; font-size: 20px;">
 													{% trans "ELSA PRO: 1 year membership" %}
 												</p>
-												<strong style="font-size: 18px;">{% if LANGUAGE_CODE == 'vi' %} 895,000 Đ {% else %} $44.99 {% endif %}</strong>
-												<del>{% if LANGUAGE_CODE == 'vi' %} 989,000 {% else %}  {% endif %}</del><br />
+												<strong style="font-size: 18px;">{{ prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }}</strong>
+												<del>{{ prices.base_prices.lifetime_membership|intcomma:False }}</del><br />
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3">
@@ -724,6 +734,8 @@
 											</button>
 										</div>
 									</div>
+									{% endif %}
+									{% if "six_months_credit" in memberships %}
 									<!-- 6-months -->
 									<div class="row mobile mobile-info" style="position: relative; top: 10px; margin-bottom: 30px;">
 										<div class="col-md-8 col-sm-8 col-xs-9"  style="margin-left: -10px; margin-top: -10px; margin-bottom: 20px;">
@@ -731,7 +743,7 @@
 												<p style="line-height: 30px; font-size: 20px;">
 													{% trans "ELSA PRO: 6 months membership" %}
 												</p>
-												<strong style="font-size: 18px;">{% if LANGUAGE_CODE == 'vi' %} 489,000 Đ {% else %} $33.99 {% endif %}</strong>
+												<strong style="font-size: 18px;">{{ prices.discount_prices.six_months_credit|intcomma:False|currency:prices.currency }}</strong>
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3">
@@ -740,6 +752,8 @@
 											</button>
 										</div>
 									</div>
+									{% endif %}
+									{% if "three_months_credit" in memberships %}
 									<!-- 3-months -->
 									<div class="row mobile mobile-info" style="position: relative; top: 10px;">
 										<div class="col-md-8 col-sm-8 col-xs-9"  style="margin-left: -10px; margin-top: -10px; margin-bottom: 20px;">
@@ -747,7 +761,7 @@
 												<p style="line-height: 30px; font-size: 20px;">
 													{% trans "ELSA PRO: 3 months membership" %}
 												</p>
-												<strong style="font-size: 18px;">{% if LANGUAGE_CODE == 'vi' %} 289,000 Đ {% else %} $13.99 {% endif %}</strong>
+												<strong style="font-size: 18px;">{{ prices.discount_prices.three_months_credit|intcomma:False|currency:prices.currency }}</strong>
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3">
@@ -756,6 +770,7 @@
 											</button>
 										</div>
 									</div>
+									{% endif %}
 									<!-- desktop -->
 									<div class="row desktop" style="position: relative; z-index: 9999;">
 										<div class="col-md-6 col-sm-6 col-xs-6" >
@@ -763,7 +778,7 @@
 											<img src="{% static "assets/img/discount-campaigns/79-desktop.png" %}" style="width:20%;"/>
 											{% else %}
 											<div class="elsa-sale-badge elsa-sale-badge-left font-weight-bold text-uppercase bg-lifetime">
-												<span class="rate">79%</span>discount
+												<span class="rate">79%</span>{% trans "discount" %}
 											</div>
 											{% endif %}
 										</div>
@@ -777,6 +792,7 @@
 										<input type="hidden" name="memberships" id="memberships" value="two">
 										<div class="desktop">
 											<!-- lifetime -->
+											{% if "lifetime_membership" in memberships %}
 											<div class="col-md-6 col-sm-6 col-xs-6" style="margin-top: -30px;" >
 												<div class="pricing-info left" >
 													<p style="font-size: 14px; padding-top: 20px; color: #F69A2F; font-weight: bold;">
@@ -785,8 +801,8 @@
 													<p style="font-size: 20px;">
 														{% trans "ELSA PRO: Lifetime membership" %}
 													</p>
-													<strong style="font-size: 40px;">{% if LANGUAGE_CODE == 'vi' %} 1,995,000 Đ {% else %} $98.99 {% endif %}</strong><br />
-													<del>{% if LANGUAGE_CODE == 'vi' %} 9,125,000 {% else %} 494.99 {% endif %}</del> <br />
+													<strong style="font-size: 40px;">{{ prices.discount_prices.lifetime_membership|intcomma:False|currency:prices.currency }}</strong><br />
+													<del>{{ prices.base_prices.lifetime_membership|intcomma:False }}</del> <br />
 													<button onclick="newSelectMembership('life_time')" type="button" class="select-package">
 													{% trans "BUY ELSA PRO LIFETIME" %}
 													</button>
@@ -800,14 +816,16 @@
 													</section>
 												</div>
 											</div>
+											{% endif %}
 											<!-- one year -->
+											{% if "one_year_credit" in memberships %}
 											<div class="col-md-6 col-sm-6 col-xs-6" style="margin-top: -30px;">
 												<div class="pricing-info right">
 													<p style="font-size: 20px; padding-top: 50px;">
 														{% trans "ELSA PRO: 1 year membership" %}
 													</p>
-													<strong style="font-size: 40px;">{% if LANGUAGE_CODE == 'vi' %} 895,000 Đ {% else %} $44.99 {% endif %}</strong><br />
-													<del>{% if LANGUAGE_CODE == 'vi' %} 989,000 {% else %}  {% endif %}</del><br />
+													<strong style="font-size: 40px;">{{ prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }}</strong><br />
+													<del>{{ prices.base_prices.one_year_credit|intcomma:False }}</del><br />
 													<button type="button" onclick="newSelectMembership('one_year')" class="select-package" style="background: #126E29;">
 													{% trans "BUY ELSA PRO 1 YEAR" %}
 													</button>
@@ -821,75 +839,19 @@
 													</section>
 												</div>
 											</div>
-									
-										<!-- Another way to display options -->
-										<!-- LIFETIME -->
-										<!-- <div class="col-md-12 col-sm-6 col-xs-12">
-											<div class="col-md-2 col-xs-3 text-center">
-													<input type="radio" name="membership" value="lifetime_membership" checked id="lifetime_membership" style="box-shadow: none;border:0;">
-											</div>
-											<div class="col-md-7 col-xs-6 text-center" style="padding-left: 0;">
-												<label for="membership">
-													<p class="desktop" style="font-size: 18px;margin-bottom: 40px;">
-														Học phí<br/> không giới hạn<br/>
-														<del>9,125,000</del> <br/>
-
-														<img alt src="{% static "assets/vn/images/phobien.png" %}" class="img-responsive" style="margin: 5px 0;" />
-														<span style="color:red;">
-															<strong>1,995,000 VNĐ</strong>
-														</span>
-													</p>
-													<p class="mobile" style="font-size: 16px;">
-														Học phí<br/> không giới hạn<br/>
-														<del>9,125,000</del> <br/>
-														<img alt src="{% static "assets/vn/images/phobien.png" %}" class="img-responsive" style="margin: 5px 0;" />
-														<span style="color:red;">
-															<strong>1,995,000 VNĐ</strong>
-														</span>
-													</p>
-												</label>
-											</div>
-											<div class="col-md-3 col-xs-3">
-												<img alt src="{% static "assets/vn/images/giam-79-new.png" %}" class="giam80" width="80px">
-											</div>
-										</div> -->
-										<!-- ONE-YEAR	-->
-										<!-- <div class="col-md-12 col-sm-6 col-xs-12">
-											<div class="col-md-2  col-xs-3 text-center">
-												<input type="radio" name="membership" value="one_year_credit" id="one_year_credit" style="box-shadow: none;border:0;">
-											</div>
-											<div class="col-md-7 col-xs-6 text-center" style="padding-left: 0;">
-												<label for="membership">
-													<p class="desktop" style="font-size: 18px;">
-														Học phí 1 năm<br/>
-														 <del>989,000</del> <br/>
-														<span style="color:red;">
-															<strong>795,000 VNĐ</strong>
-														</span>
-													</p>
-													<p class="mobile" style="font-size: 16px;">
-														Học phí 1 năm<br/>
-														<del>989,000</del> <br/>
-														<span style="color:red;">
-															<strong>795,000 VNĐ</strong>
-														</span>
-													</p>
-												</label>
-											</div> -->
-											<!-- <div class="col-md-3 col-xs-3">
-												<img alt src="{% static "assets/vn/images/giam20.png" %}" class="giam20">
-											</div> -->
+											{% endif %}
 										</div>
 									</div>
 									<div class="row">
 										<div class="desktop">
 											<!-- 6-months -->
 											<div class="col-md-6 col-sm-6 col-xs-6" style="margin-top: 10px;" >
+												{% if "six_months_credit" in memberships %}
 												<div class="pricing-info left" >
 													<p style="font-size: 20px; padding-top: 50px;">
 														{% trans "ELSA PRO: 6 months membership" %}
 													</p>
-													<strong style="font-size: 40px;">{% if LANGUAGE_CODE == 'vi' %} 489,000 Đ {% else %} $33.99 {% endif %}</strong><br />
+													<strong style="font-size: 40px;">{{ prices.discount_prices.six_months_credit|intcomma:False|currency:prices.currency }}</strong><br />
 													<button type="button" onclick="newSelectMembership('six_months')" class="select-package" style="background: #126E29;">
 														{% trans "BUY ELSA PRO 6 MONTHS" %}
 													</button>
@@ -902,14 +864,17 @@
 														</ul>
 													</section>
 												</div>
+												{% endif %}
 											</div>
+											
+											{% if "three_months_credit" in memberships %}
 											<!-- 3-months -->
 											<div class="col-md-6 col-sm-6 col-xs-6" style="margin-top: 10px;">
 												<div class="pricing-info right">
 													<p style="font-size: 20px; padding-top: 50px;">
 														{% trans "ELSA PRO: 3 months membership" %}
 													</p>
-													<strong style="font-size: 40px;">{% if LANGUAGE_CODE == 'vi' %} 289,000 Đ {% else %} $13.99 {% endif %}</strong><br />
+													<strong style="font-size: 40px;">{{ prices.discount_prices.three_months_credit|intcomma:False|currency:prices.currency }}</strong><br />
 													<button type="button" onclick="newSelectMembership('three_months')" class="select-package" style="background: #126E29;">
 														{% trans "BUY ELSA PRO 3 MONTHS" %}
 													</button>
@@ -923,6 +888,7 @@
 													</section>
 												</div>
 											</div>
+											{% endif %}
 										</div>
 									</div>
 								</div>
@@ -1119,7 +1085,6 @@
 	</footer>
 	
 	<script src="{% static "assets/vn/js/jquery.min.js" %}" ></script>
-	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
 	<script src="{% static "assets/vn/js/owl.carousel.min.js" %}"></script>
     <script src="{% static "assets/js/moment.min.js" %}" ></script>
 	<script src="{% static "assets/vn/js/jquery.countdown.min.js" %}"></script>

@@ -11,7 +11,18 @@ ORDER_DESCRIPTION = {
         "three_months_credit": 'Khóa học nói tiếng Anh ELSA 3 tháng',
         "one_month_credit": 'Khóa học nói tiếng Anh ELSA 1 tháng',
     },
-    'en': {_: _.replace('_', ' ').capitalize()  for _ in PACKAGES}
+    'en': {_: _.replace('_', ' ').capitalize()  for _ in PACKAGES},
+    'ja': {
+        "lifetime_membership": 'ELSA PRO: ライフタイム会員',
+        "one_year_credit": 'ELSA PRO: 1年会員',
+        "six_months_credit": 'ELSA PRO: 6ヶ月会員',
+        "three_months_credit": 'ELSA PRO: 3ヶ月会員',
+    },
+    'id': {
+        "lifetime_membership": 'ELSA Pro: Langganan Permanen',
+        "one_year_credit": 'ELSA PRO: Langganan 1 Tahun',
+        "three_months_credit": 'ELSA PRO: Langganan 3 Bulan',
+    }
 }
 
 ORDER_DESCRIPTION_SHORT = {
@@ -33,7 +44,9 @@ class Plans:
     DEFAULT_DISCOUNT_PLAN = {
         'vnd': 'TELVI',
         'usd': 'GLOBAL',
-        'thb': 'BDSEACTH'
+        'thb': 'BDSEACTH',
+        'jpy': 'BASEJA',
+        'Rp': 'BASEID'
     }
 
     ALL_DISCOUNT_PLAN = {
@@ -54,6 +67,21 @@ class Plans:
             'discount_percent': create_info([79, 50, 50, 10, 10]),
             'discount_prices': create_info([2973, 799, 799, 439, 169]),
         },
+        'BASEJA': {
+            'lang': 'ja',
+            'currency': 'jpy',
+            'base_prices': create_info([54900, 8089, 3666, 1509, 538]),
+            'discount_percent': create_info([79, 25, 0, 0, 0]),
+            'discount_prices': create_info([10980, 8089, 5900, 1950, 0]),
+        },
+        'BASEID': {
+            'lang': 'id',
+            'currency': 'Rp',
+            'base_prices': create_info([54900, 8089, 3666, 1509, 538]),
+            'discount_percent': create_info([79, 25, 0, 0, 0]),
+            'discount_prices': create_info([1171967, 293639, 0, 88774, 0]),
+            'usd': create_info([85.81, 38.56, 21.34, 12.46, 4.99])
+        },
         'GLOBAL': {
             'lang': 'en',
             'currency': 'usd',
@@ -65,7 +93,9 @@ class Plans:
 
     def __init__(self):
         self.register_new_plan('INFVN', 'TELVI')
+        self.register_new_plan('INFID', 'BASEID')
         self.register_new_plan('APPVI', 'TELVI')
+        self.register_new_plan('INFJA', 'BASEJA')
         self.register_new_plan('BD', 'TELVI')
         self.register_new_plan('INFEN', 'GLOBAL',
                                discount_percent=create_info([79, 40, 0, 0, 0]),
