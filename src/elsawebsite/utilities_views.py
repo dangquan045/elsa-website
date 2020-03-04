@@ -48,7 +48,7 @@ class Logit(View):
 class TestZoho(View):
 
 	def get(self, request):
-		return render(request, 'vn/pay_now_payment_GET.html')
+		return render(request, 'vn/pay_now_payment.html')
 
 
 class GiaoHang(View):
@@ -155,7 +155,7 @@ class Zoho(View):
 		record_id = request.POST.get('record_id')
 		street = request.POST.get('Street')
 		zoho.update_lead_street(record_id, street)
-		return render(request, 'vn/pay_now_payment_GET.html')
+		return render(request, 'vn/pay_now_payment.html')
 
 
 class Statistics(View):

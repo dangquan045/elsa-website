@@ -45,13 +45,16 @@ class Plans:
             'base_prices': create_info([9125000, 989000, 489000, 289000, 99000]),
             'discount_percent': create_info([79, 10, 0, 0, 0]),
             'discount_prices': create_info([1995000, 895000, 489000, 289000, 99000]),
+            'usd': create_info([85.81, 38.56, 21.34, 12.46, 4.99])
         },
         'BDSEACTH': {
             'lang': 'th',
             'currency': 'thb',
             'base_prices': create_info([14865, 1599, 1599, 519, 199]),
-            'discount_percent': create_info([79, 50, 0, 10, 10]),
-            'discount_prices': create_info([2973, 799, 1599, 439, 169]),
+            # 'discount_percent': create_info([79, 12.5, 50, 10, 10]),
+            # 'discount_prices': create_info([2973, 1399, 799, 439, 169]),
+            'discount_percent': create_info([79, 50, 50, 10, 10]),
+            'discount_prices': create_info([2973, 799, 799, 439, 169]),
         },
         'BASEJA': {
             'lang': 'ja',
@@ -87,8 +90,10 @@ class Plans:
                                discount_prices=create_info([98.99, 44.99, 33.99, 13.99, 4.99])
                                )
         self.register_new_plan('BDUNYTH', 'BDSEACTH',
-                               discount_percent=create_info([79, 50, 0, 25, 25]),
-                               discount_prices=create_info([2973, 799, 1599, 389, 149]),
+                               # discount_percent=create_info([79, 20, 50, 25, 25]),
+                               # discount_prices=create_info([2973, 1289, 799, 389, 149]),
+                               discount_percent=create_info([79, 50, 50, 25, 25]),
+                               discount_prices=create_info([2973, 799, 799, 389, 149]),
                                )
         self.register_new_plan('VNGOOGLE', 'TELVI',
                                discount_percent=create_info([79, 20, 10, 0, 0]),
@@ -108,7 +113,7 @@ class Plans:
                                discount_prices=create_info([1995000, 567000, 439000, 289000, 99000])
                                )
 
-    def register_new_plan(self, code, parent_plan, discount_prices=None, discount_percent=None):
+    def register_new_plan(self, code, parent_plan, discount_prices=None, discount_percent=None, usd=None):
         self.ALL_DISCOUNT_PLAN[code] = copy.deepcopy(self.ALL_DISCOUNT_PLAN[parent_plan])
         if discount_prices:
             self.ALL_DISCOUNT_PLAN[code].update({
@@ -117,6 +122,10 @@ class Plans:
         if discount_percent:
             self.ALL_DISCOUNT_PLAN[code].update({
                 'discount_percent': discount_percent,
+            })
+        if usd:
+            self.ALL_DISCOUNT_PLAN[code].update({
+                'usd': usd,
             })
         return self.ALL_DISCOUNT_PLAN
 
@@ -133,21 +142,26 @@ class DiscountFirst:
             if currency not in plans.DEFAULT_DISCOUNT_PLAN:
                 currency = 'vnd'
             discount_code = plans.DEFAULT_DISCOUNT_PLAN[currency]
-
+        self.currency = currency
         self.plan = plans.ALL_DISCOUNT_PLAN[discount_code]
 
     def get(self, membership):
         lang = self.plan['lang']
         return {
+            'membership': membership,
             'order_description': ORDER_DESCRIPTION.get(lang, ORDER_DESCRIPTION['en'])[membership],
             'base_price': self.plan['base_prices'].get(membership, 0),
             'discount_percent': self.plan['discount_percent'].get(membership, '0'),
             'discount_price': self.plan['discount_prices'].get(membership, 0),
             'order_description_short': ORDER_DESCRIPTION_SHORT.get(lang, ORDER_DESCRIPTION_SHORT['en'])[membership],
+            'usd': self.plan.get('usd', {}).get(membership, 0),
         }
 
     def check_price(self, price, membership):
-        amount_order = self.get(membership)['discount_price']
+        if self.currency == 'usd' and 'usd' in self.plan:
+            amount_order = self.get(membership)['usd']
+        else:
+            amount_order = self.get(membership)['discount_price']
         if not price:
             price = amount_order
         if float(amount_order) > float(price):
@@ -155,8 +169,12 @@ class DiscountFirst:
         return True
 
     def re_calulate_discount(self, amt, membership):
+        _ = self.get(membership)
+        if self.currency == 'usd' and 'usd' in self.plan:
+            discount_price = _['usd']
+            print((100 - _['discount_percent']) , amt , discount_price)
+            return 100 - (100 - _['discount_percent']) * amt / discount_price
         base_price = self.get(membership)['base_price']
-        print(base_price)
         return 100 - round(100 * float(amt)/float(base_price))
 
 
@@ -168,7 +186,11 @@ class DiscountSecond:
         self.code = DiscountCode.get(code=price_reducing_second_code)
 
     def price(self, discount_code, currency, membership):
-        price = DiscountFirst(discount_code, currency).get(membership)['discount_price']
+        _discount_first = DiscountFirst(discount_code, currency).get(membership)
+        if currency == 'usd' and _discount_first['usd']:
+            price = _discount_first['usd']
+        else:
+            price = _discount_first['discount_price']
         if '.' in str(price):
             decimal_len = len(str(price).rsplit('.', 1)[-1])
             return round(self.code.apply_discount(float(price), membership)[membership], decimal_len)
@@ -182,9 +204,9 @@ class DiscountSecond:
 
 
 if __name__ == "__main__":
-    discount_first = DiscountFirst('INFVN', 'vnd')
+    discount_first = DiscountFirst('INFVN', 'usd')
     print(discount_first.get('one_year_credit')['discount_price'])
     print(discount_first.check_price(894000, 'one_year_credit'))
-    print(discount_first.re_calulate_discount(500000, 'one_year_credit'))
+    print(discount_first.re_calulate_discount(4.01, 'one_month_credit'))
     # print(register_new_plan('TEST', 'TELVI', {}, {}))
     print(create_info([1,2,3,4,5]))

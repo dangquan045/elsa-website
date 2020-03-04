@@ -19,9 +19,16 @@
     {% else %}
         var momo_url_api = location.pathname;
     {% endif %}
-    
+    {% autoescape off %}
+    const DISCOUNT_FIRST = {{discount_first}};
+    {% endautoescape %}
+    console.log(DISCOUNT_FIRST);
 </script>
-
+<style>
+    #submit-paypal {
+        display: none;
+    }
+</style>
 <script src="{% static "assets/v2/scripts/mservice_payment_copy.js" %}?v=0.1.4"></script>
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
 <script>
@@ -29,29 +36,15 @@
         $("#discount-button").click(function () {
             $('#apply-discount-message').text('');
             $('#apply-discount-message').hide();
-            if (payment.method === 3) {
-                $('#apply-discount-message').text('Mã giảm giá không áp dụng cho Paypal');
-                $('#apply-discount-message').show();
-                return;
-            };
+            // if (payment.method === 3) {
+            //     $('#apply-discount-message').text('Mã giảm giá không áp dụng cho Paypal');
+            //     $('#apply-discount-message').show();
+            //     return;
+            // };
             voucher = $('#discount-input').val();
             let method = '';
-            if (payment.method === 1) {
-                method = 'payoo';
-            } else if (payment.method === 2) {
-                method = 'momo';
-            } else if (payment.method === 3) {
-                method = 'paypal';
-            } else if (payment.method === 5) {
-                method = 'cod'
-            } else {
-                method = 'bank'
-            }
-            var that = this;
-            $(that).button('loading');
-            $.post(
-                "{{check_discount_url}}" || '/check-discount',
-                {
+            let url = "{{check_discount_url}}" || '/check-discount';
+            let send_data = {
                     'voucher': voucher,
                     'currency': 'vnd',
                     'discount_code': "{{discount_code}}",
@@ -64,7 +57,27 @@
                     'name': "{{name}}",
                     'type': "{{type}}",
                     'method': method
-                },
+                }
+            if (payment.method === 1) {
+                method = 'payoo';
+            } else if (payment.method === 2) {
+                method = 'momo';
+            } else if (payment.method === 3) {
+                method = 'paypal';
+                send_data.currency = 'usd';
+                send_data.price = parseFloat(DISCOUNT_FIRST.usd);
+                url = '/check-discount-paypal'
+            } else if (payment.method === 5) {
+                method = 'cod'
+            } else {
+                method = 'bank'
+            }
+            send_data.method = method;
+            var that = this;
+            $(that).button('loading');
+            $.post(
+                url,
+                send_data,
                 function(data, status, xhr) {
                     $(that).button('reset');
                     // alert(data);
@@ -80,11 +93,11 @@
                             $('form#frmPayByPayoo input[name=OrdersForPayoo]').val(data.order_for_payoo);
                             $('form#frmPayByPayoo input[name=CheckSum]').val(data.payoo_checksum);
                         }
-                        total_amount_discount = payment.price - data['new_price'];
+                        total_amount_discount = send_data.price - data['new_price'];
                         let message = data['is_valid'];
                         message = message.replace('Applied', 'Áp dụng thành công!');
                         console.log(total_amount_discount);
-                        if (total_amount_discount <= 30000) {
+                        if (total_amount_discount == 0) {
                             message = 'Rất tiếc, mã giảm giá không giảm trên gói học này!'
                         }
                         $('#apply-discount-message').text(message);
@@ -109,6 +122,16 @@
                         $('#total_pay').text(parseInt(payment.pay_price).toLocaleString('it-IT', {style: 'currency', currency: 'VND'}));
                     }
                     $('#discount').text(total_amount_discount.toLocaleString('it-IT', {style: 'currency', currency: 'VND'}));
+                    if (data['new_price'] && send_data.method === 'paypal') {
+                        // -------- paypal -------------
+                        $('#paypal-form input[name="currency_code"]').val('USD');
+                        $('#paypal-form input[name="amount"]').val(data['new_price']);
+                        $("#total_pay").text(data['new_price'] + 'USD');
+                        $('#discount').text(total_amount_discount.toLocaleString('it-IT', {style: 'currency', currency: 'USD'}));
+                        $('#paypal-form input[name="item_number"]').val(data['order_no']);
+                        $('#paypal-form input[name="custom"]').val(data['signature']);
+                        // -----------------------------
+                    }
                 }
             );
         });
