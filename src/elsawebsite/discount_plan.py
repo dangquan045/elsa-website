@@ -21,6 +21,7 @@ ORDER_DESCRIPTION = {
     'id': {
         "lifetime_membership": 'ELSA Pro: Langganan Permanen',
         "one_year_credit": 'ELSA PRO: Langganan 1 Tahun',
+        "six_months_credit": 'ELSA PRO: Langganan 6 Bulan',
         "three_months_credit": 'ELSA PRO: Langganan 3 Bulan',
     }
 }
