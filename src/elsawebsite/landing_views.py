@@ -35,7 +35,8 @@ class BaseLandingView(BaseView):
     prefixes = {}
     url = ''
     extra_param = {}
-
+    memberships = ''
+    memberships_lang = {}
     def get_extra_param(self, request):
         return {}
 
