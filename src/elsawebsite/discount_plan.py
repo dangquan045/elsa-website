@@ -1,4 +1,4 @@
-#from discount.models import DiscountCode
+from discount.models import DiscountCode
 import copy
 
 PACKAGES = ("lifetime_membership", "one_year_credit", "six_months_credit", "three_months_credit", "one_month_credit")
