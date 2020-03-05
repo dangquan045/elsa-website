@@ -1244,19 +1244,28 @@ msgstr "Ước mơ nói tiếng Anh hay - trong tầm tay với ELSA mỗi ngày
 
 #: templates/vn/new_index_to_discount.html:1130
 msgid "day"
-msgstr "ngày"
+msgstr "日"
 
 #: templates/vn/new_index_to_discount.html:1131
 msgid "hour"
-msgstr "giờ"
+msgstr "時"
 
 #: templates/vn/new_index_to_discount.html:1132
 msgid "minute"
-msgstr "phút"
+msgstr "分"
 
 #: templates/vn/new_index_to_discount.html:1133
 msgid "second"
-msgstr "giây"
+msgstr "第二"
+
+msgid "Payment Information"
+msgstr "支払情報"
+
+msgid "Total"
+msgstr "合計"
+
+msgid "Pay with paypal, debit or credit card"
+msgstr "PayPal、デビットカードまたはクレジットカードでのお支払い"
 
 #: templates/vn/payment/section/discount_button.html:7
 #: templates/vn/quantity_payment/option-1.html:78

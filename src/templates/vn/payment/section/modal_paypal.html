@@ -1,3 +1,4 @@
+{% load i18n %} 
 <div class="modal fade" id="js-elsa-upgrade" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content">
@@ -6,7 +7,7 @@
                     <i class="icon-close"></i>
                 </button>
                 <div class="elsa-upgrade-container">
-                    <h3 class="title font-weight-semibold">Payment Information</h3>
+                    <h3 class="title font-weight-semibold">{% trans "Payment Information" %}</h3>
                     <div class="row">
                         <div class="col-xs-8">
                             <p  id="name_membership"></p>
@@ -24,7 +25,7 @@
                     <div class="row" style="border-top: 1px solid #EEE; padding-top: 20px;margin-top: 10px;">
                         <div class="col-xs-8">
                             <p style="font-size: 15px;">
-                                Total
+                                {% trans "Total" %}
                             </p>
                         </div>
                         <div class="col-xs-4 text-center">
@@ -33,7 +34,7 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-8  col-xs-6">
-                            Pay with paypal, debit or credit card
+                            {% trans "Pay with paypal, debit or credit card" %}
                         </div>
                         <div class="col-sm-4 text-center col-xs-6">
                             {% include "vn/payment/section/paypal_new_form.html" %}
