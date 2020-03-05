@@ -159,6 +159,18 @@ def update_sms_delivery_status_api(order_id, delivery_status, delivery_status_sm
     return 0
 
 
+def update_sms_payment_status_api(order_id, payment_status):
+    try:
+        fpt_api_url = f'api/v1/orders/{order_id}/update-payment-status'
+        body = {"payment_status": payment_status}
+        response = cal_fpt_sms_api(fpt_api_url, body)
+        logger.info(f'update_sms_payment_status: {response.status_code}')
+        return response.status_code
+    except Exception as e:
+        logger.exception('update_sms_payment_status')
+    return 0
+
+
 if __name__=="__main__":
     # FPT_LOGIN_URL = 'http://sms.elsanow.co' + '/api/v1/login'
     # body = {"email": 'admin@gmail.com', "password": '123456'}
