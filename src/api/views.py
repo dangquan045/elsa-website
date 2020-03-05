@@ -3,9 +3,10 @@ from django.shortcuts import render
 from django.conf import settings
 from django.views import View
 from api.models import CodID
+from elsawebsite.utils import fpt
 from zohoelsa.models import Leads
 from api.config import voucher_json, prices, discount
-from elsawebsite.utils import send_to_fpt_cod
+from elsawebsite.utils import send_to_fpt_cod, Shipment
 from elsawebsite.utils import zoho
 from api.models import ChatFuelModel
 from elsawebsite.baseviews import BasePaymentViewVN, MultiMembership
@@ -197,6 +198,60 @@ class WebhookZoho(View):
         send_to_fpt_cod(deal_name, email, phone, membership, deal_id, stage)
         return HttpResponse(json.dumps(
             {'voucher': "TESTFPTVOUCHERCODE"}), content_type='application/json', status=200)
+
+
+class ZohoCODStageChange(View):
+
+    def update_sms(self, deal_id, payment_status):
+        """
+        public static function getOptionPaymentStatus(){
+            return  array(
+                '' => '',
+                '2' => 'Hủy',
+                '1' => 'Đã thanh toán',
+                '0' => 'Chưa thanh toán',
+            );
+        }
+        """
+        order_id = self.get_sms_id_from_deal_id(deal_id)
+        fpt.update_sms_payment_status_api(order_id, payment_status)
+
+    @staticmethod
+    def get_sms_id_from_deal_id(deal_id):
+        # Method 1: using sms api
+        pass
+        # Method 2: get from shipment table
+        t = Shipment.objects.get(dhl_id="VNBWA" + deal_id)
+        if not t.fpt_sms_order_id:
+            logger.warning(f'sms not bind with shipment {deal_id}')
+            raise ValueError('sms not bind with shipment')
+        return t.fpt_sms_order_id
+
+    def post(self, request):
+        token_hook = request.POST.get('Token-Hook', '')
+        amount = request.POST.get('deal_selling_price', '')
+        deal_id = request.POST.get('deal_id', '')
+        package_sold = request.POST.get('deal_package_sold', '')
+        stage = request.POST.get('deal_stage', '')
+
+        if token_hook != settings.WEBHOOK_ZOHO_TOKEN:
+            return HttpResponse(json.dumps(
+                {'msg': "invalid hash"}), content_type='application/json', status=401)
+        try:
+            if stage == 'Proposal/Price Quote':
+                # If the stage of a deal on CRM changes from failed delivery to proposal,
+                # the payment status on SMS system must change from “huy” to “chua thanh toan” immediately
+                self.update_sms(deal_id, 0)
+                pass
+            elif stage == 'Failed Delivery':
+                # Once the stage of a deal on CRM changes from proposal to failed delivery,
+                # the payment status on SMS system must change from “chua thanh toan” to “huy” immediately.
+                # and all the proccess of sending voucher code will run as usual.
+                self.update_sms(deal_id, 2)
+                pass
+        except:
+            logger.exception(f'ZohoCODStageChange {request.POST}')
+        return HttpResponse(json.dumps({'status': 200}), content_type='application/json', status=200)
 
 
 class LeadToDealView(View):

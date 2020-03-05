@@ -5,6 +5,7 @@ urlpatterns = [
 	url(r"^getcode", views.FPTGetCode.as_view(), name="fptgetcode"),
 	url(r"^webhook-zoho", views.WebhookZoho.as_view(), name="webhook-zoho"),
 	url(r"^lead-to-deal", views.LeadToDealView.as_view(), name="lead-to-deal"),
+	url(r"^cod_stage_change_event", views.ZohoCODStageChange.as_view(), name="cod_stage_change_event"),
 	url(r"^integration-chatbot", views.IntegrationChatBotView.as_view(), name="integration-chatbot")
 ]
 
