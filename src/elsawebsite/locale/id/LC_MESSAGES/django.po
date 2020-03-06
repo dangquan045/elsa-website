@@ -886,7 +886,7 @@ msgstr "kamu selalu"
 
 #: templates/vn/new_index_to_discount.html:165
 msgid "Feel inferior, uneasy, or embarrassed when it comes to communication in English?"
-msgstr "merasa tidak percaya diri, gelisah atau mau ketika berkomunikasi menggunakan Bahasa Inggris?"
+msgstr "merasa tidak percaya diri, gelisah atau malu ketika berkomunikasi menggunakan Bahasa Inggris?"
 
 #: templates/vn/new_index_to_discount.html:168
 msgid "Too busy to commit to a fixed timetable and fee for learning English in a traditional course?"
@@ -1275,7 +1275,7 @@ msgstr "Diinvestasikan oleh Gradient Ventures, dana ventura khusus untuk AI Goog
 
 #: templates/vn/sections/section5.html:27
 msgid "Winner of “Best digital learning app” by Reimagine Education"
-msgstr "Pemenang “Best Digital Leraning App” oleh Reimagine Education"
+msgstr "Pemenang “Best Digital Learning App” oleh Reimagine Education"
 
 #: templates/vn/sections/section5.html:28
 msgid "Top 4 AI companies that could change the world by Forbes."
