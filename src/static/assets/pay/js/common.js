@@ -1,13 +1,4 @@
 let firstCall = true;
-//init Selectric plugin
-let initSelectric = function(){
-	let $select = $('select');
-
-	$select.each(function(i,elm){
-		$(elm).selectric();
-	});
-};
-
 //Collapse content tab
 let changeTabSection = function(){
 	let registerSection = $('.section-1'),
@@ -60,16 +51,15 @@ let collapsetabContent = function(){
 	});
 }
 //Open Customer Form
-let displayCustomerForm = function(){
-	let customerForm = $('.customer-form'),
-		cardSelect = $('input[name="price-select"]'),
-		packageSelect = $('.package-list select');
-
+let handleChoseMem = function(){
+	let cardSelect = $('input[name="price-select"]');
 	cardSelect.on('change', function(){
 		let $self = $(this);
-
-		customerForm.removeClass('hidden');
-		packageSelect.val('package-' + $self.val()).selectric('refresh');
+		console.log($self.val())
+		quantity[$self.val()] = parseInt(quantity[$self.val()]) + 1;
+		createMembershipItem($self.val());
+        updateMembershipItem($self.val(), quantity[$self.val()]);
+		update_total_money();
 	})
 };
 
@@ -155,6 +145,7 @@ let handleCustomerInfo = function(){
 		btnNextStep = $('.btn-next-step');
 	//Process to next step - payment and update customer info cart
 	btnNextStep.on('click', function(e){
+		console.log(quantity)
 		e.preventDefault();
 		let name = fNameCustomerForm.val(),
 			phone = lNameCustomerForm.val(),
@@ -195,8 +186,7 @@ let handleCustomerInfo = function(){
 };
 
 $(document).ready(function(){
-	// initSelectric();
-	displayCustomerForm();
+	handleChoseMem();
 	handleCustomerInfo();
 	collapsePaymentType();
 	clipBoartCopyBtn();
