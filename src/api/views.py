@@ -310,11 +310,11 @@ class IntegrationChatBotView(View):
         try:
             logger.info('/api/integration-chatbot :: HEADER {} - BODY {}'.format(request.headers, request.body))
 
-            token_hook = request.headers.get('Token-Hook')
-            if token_hook != settings.WEBHOOK_CHATFUEL_TOKEN:
-                logger.warning('/api/integration-chatbotl :: Token hook is not exist')
-                return HttpResponse(json.dumps(
-                    {'msg': "invalid hash"}), content_type='application/json', status=401)
+            # token_hook = request.headers.get('Token-Hook')
+            # if token_hook != settings.WEBHOOK_CHATFUEL_TOKEN:
+            #     logger.warning('/api/integration-chatbotl :: Token hook is not exist')
+            #     return HttpResponse(json.dumps(
+            #         {'msg': "invalid hash"}), content_type='application/json', status=401)
             try:
                 data = json.loads(request.body.decode('utf-8'))
             except:
