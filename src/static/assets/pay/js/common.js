@@ -55,7 +55,6 @@ let handleChoseMem = function(){
 	let cardSelect = $('input[name="price-select"]');
 	cardSelect.on('change', function(){
 		let $self = $(this);
-		console.log($self.val())
 		quantity[$self.val()] = parseInt(quantity[$self.val()]) + 1;
 		createMembershipItem($self.val());
         updateMembershipItem($self.val(), quantity[$self.val()]);
@@ -83,7 +82,9 @@ let clipBoartCopyBtn = function(){
 let getMembership = function () {
 	return buildMembership();
 }
-
+let allowOnePackages = () => {
+	return sumQuantity() <= 1 ? true : false;
+}
 let saveLead = function(name, phone, email, callback) {
 	if (validate(name, phone, email)) {
 		//next step
@@ -145,7 +146,10 @@ let handleCustomerInfo = function(){
 		btnNextStep = $('.btn-next-step');
 	//Process to next step - payment and update customer info cart
 	btnNextStep.on('click', function(e){
-		console.log(quantity)
+		if (!allowOnePackages()) {
+			alert("Hiện tại bạn chỉ có thể mua một gói học cho một lần");
+			return false;
+		}
 		e.preventDefault();
 		let name = fNameCustomerForm.val(),
 			phone = lNameCustomerForm.val(),
