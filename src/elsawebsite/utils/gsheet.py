@@ -3,7 +3,10 @@ import logging
 import gspread
 import datetime
 
+from django.conf import settings
 from oauth2client.service_account import ServiceAccountCredentials
+
+from helper.profile import create_retry_decorator
 from influencers.models import Influencer
 logger = logging.getLogger('logdna')
 
@@ -14,26 +17,48 @@ CURRENT_YEAR = datetime.datetime.now().year
 if CURRENT_YEAR < 2019:
     CURRENT_YEAR = 2019
 
-AUTOMATED_VOUCHER_RECORD_PAYPAL_NAME = 'Automated Voucher Record'
-AUTOMATED_VOUCHER_RECORD_PAYPAL_YEAR_SHEETs = {
-    2019: 0,
-    2020: 1,
-    2018: 2,
-}
-AUTOMATED_VOUCHER_RECORD_PAYPAL_YEAR_SHEET = AUTOMATED_VOUCHER_RECORD_PAYPAL_YEAR_SHEETs[CURRENT_YEAR]
+if settings.ENVIRON == 'PROD':
+    AUTOMATED_VOUCHER_RECORD_PAYPAL_NAME = 'Automated Voucher Record'
+    AUTOMATED_VOUCHER_RECORD_PAYPAL_YEAR_SHEETs = {
+        2019: 0,
+        2020: 1,
+        2018: 2,
+    }
+    AUTOMATED_VOUCHER_RECORD_PAYPAL_YEAR_SHEET = AUTOMATED_VOUCHER_RECORD_PAYPAL_YEAR_SHEETs[CURRENT_YEAR]
 
-AUTOMATED_VOUCHER_RECORD_PAYOO_ID = '1wPEdCJgHd4-o5mV3rcOkoF47AzXEVRYrGy44yvEjK78'
-AUTOMATED_VOUCHER_RECORD_PAYOO_YEAR_SHEETs = {
-    2019: 0,
-    2020: 1,
-}
-AUTOMATED_VOUCHER_RECORD_PAYOO_YEAR_SHEET = AUTOMATED_VOUCHER_RECORD_PAYOO_YEAR_SHEETs[CURRENT_YEAR]
+    AUTOMATED_VOUCHER_RECORD_PAYOO_ID = '1wPEdCJgHd4-o5mV3rcOkoF47AzXEVRYrGy44yvEjK78'
+    AUTOMATED_VOUCHER_RECORD_PAYOO_YEAR_SHEETs = {
+        2019: 0,
+        2020: 1,
+    }
+    AUTOMATED_VOUCHER_RECORD_PAYOO_YEAR_SHEET = AUTOMATED_VOUCHER_RECORD_PAYOO_YEAR_SHEETs[CURRENT_YEAR]
 
-REV_TRACKING_YEAR_IDs = {
-    2019: '1j0hSvPRHqLvdb76iyFigcCEMQGHyS_tK4GsCRoAN0Gw',
-    2020: '1jxxmb4TdN_hB75CcQmMZxz6sCaOLe9hiNH1Ag5c5RPE',
-}
-REV_TRACKING_ID = REV_TRACKING_YEAR_IDs[CURRENT_YEAR]
+    REV_TRACKING_YEAR_IDs = {
+        2019: '1j0hSvPRHqLvdb76iyFigcCEMQGHyS_tK4GsCRoAN0Gw',
+        2020: '1jxxmb4TdN_hB75CcQmMZxz6sCaOLe9hiNH1Ag5c5RPE',
+    }
+    REV_TRACKING_ID = REV_TRACKING_YEAR_IDs[CURRENT_YEAR]
+else:
+    AUTOMATED_VOUCHER_RECORD_PAYPAL_NAME = 'Copy of Automated Voucher Record'
+    AUTOMATED_VOUCHER_RECORD_PAYPAL_YEAR_SHEETs = {
+        2019: 0,
+        2020: 1,
+        2018: 2,
+    }
+    AUTOMATED_VOUCHER_RECORD_PAYPAL_YEAR_SHEET = AUTOMATED_VOUCHER_RECORD_PAYPAL_YEAR_SHEETs[CURRENT_YEAR]
+
+    AUTOMATED_VOUCHER_RECORD_PAYOO_ID = '1UBIJDKmfavW-6Q9pHKn0nGhE-XjHPPdvzDf_cgTDauM'
+    AUTOMATED_VOUCHER_RECORD_PAYOO_YEAR_SHEETs = {
+        2019: 0,
+        2020: 1,
+    }
+    AUTOMATED_VOUCHER_RECORD_PAYOO_YEAR_SHEET = AUTOMATED_VOUCHER_RECORD_PAYOO_YEAR_SHEETs[CURRENT_YEAR]
+
+    REV_TRACKING_YEAR_IDs = {
+        2019: '1ghu9RqtHvMCjxqa7P-iTZffqGa6qjLi9ybnKTHyJ-R4',
+        2020: '1ghu9RqtHvMCjxqa7P-iTZffqGa6qjLi9ybnKTHyJ-R4',
+    }
+    REV_TRACKING_ID = REV_TRACKING_YEAR_IDs[CURRENT_YEAR]
 
 logger.info(f'''USING GSHEET FOR YEAR {CURRENT_YEAR}:
 AUTOMATED_VOUCHER_RECORD_PAYPAL_YEAR_SHEET: {AUTOMATED_VOUCHER_RECORD_PAYPAL_YEAR_SHEET}
@@ -53,6 +78,16 @@ def create_new_client():
 _client = create_new_client()
 
 
+def cond(e, times):
+    if times >= 5:
+        return False
+    if not isinstance(e, gspread.exceptions.APIError):
+        return False
+    logger.warning('Exception on gsheet, retrying')
+    return True
+
+
+# @create_retry_decorator(cond, waiting_time=2)
 def open_sheet(sheet, worksheet=0):
     global _client
     if not _client:
@@ -65,6 +100,7 @@ def open_sheet(sheet, worksheet=0):
     return _client.open(sheet).get_worksheet(worksheet)
 
 
+# @create_retry_decorator(cond, waiting_time=2)
 def open_sheet_by_key(key, worksheet=0):
     global _client
     if not _client:
@@ -87,6 +123,7 @@ def open_sheet_by_key_v0(key, worksheet=0):
     return client.open_by_key(key).get_worksheet(worksheet)
 
 
+@create_retry_decorator(cond, waiting_time=2, raise_ex=True)
 def post_to_gsheet_payoo(tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, device, phone,
                          method, formatted_date='', month='', price_reducing_code=''):
     sheet = open_sheet_by_key(AUTOMATED_VOUCHER_RECORD_PAYOO_ID,
@@ -97,6 +134,7 @@ def post_to_gsheet_payoo(tx, discount_percent, voucher_list, customer_email, dis
         sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
 
+@create_retry_decorator(cond, waiting_time=2, raise_ex=True)
 def post_to_rev_tracking_payoo(tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, device, phone,
                                method, formatted_date='', month='', price_reducing_code=''):
 
@@ -107,6 +145,7 @@ def post_to_rev_tracking_payoo(tx, discount_percent, voucher_list, customer_emai
         rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
 
+@create_retry_decorator(cond, waiting_time=2, raise_ex=True)
 def post_to_gsheet_paypal(tx, discount_percent, voucher_list, customer_email, discount_code, membership,
                           amt='', formatted_date='', device='',  price_reducing_code=''):
     sheet = open_sheet(AUTOMATED_VOUCHER_RECORD_PAYPAL_NAME,
@@ -118,6 +157,7 @@ def post_to_gsheet_paypal(tx, discount_percent, voucher_list, customer_email, di
         sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
 
+@create_retry_decorator(cond, waiting_time=2, raise_ex=True)
 def post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, customer_email, discount_code, membership,
                                 amt='', formatted_date='',
                                 device='',  price_reducing_code=''):
@@ -137,7 +177,10 @@ def post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, customer_ema
                    amt, discount_percent, formatted_date=formatted_date)
 
 
+@create_retry_decorator(cond, waiting_time=2)
 def special_sheets(membership, voucher_list, customer_email, discount_code, amt, discount_percent, formatted_date=''):
+    if settings.ENVIRON != 'PROD':
+        return
     influencer_rev_map_inf = {
         'INFKINYJA': '1b20UK8Az-8HrDvT1TXeozHLd-LlBjAAQnKtJZhJyDME',
         'INFSABA': '1mxcRZc1XUlHv5d9U11w_KBKustc53QM5svxit8o_pVk',

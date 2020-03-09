@@ -1,6 +1,7 @@
 import logging
+import random
 import uuid
-from time import time
+from time import time, sleep
 from functools import wraps
 from threading import Thread
 from multiprocessing import Process
@@ -225,6 +226,28 @@ def create_log_cookie_decorator_for_class(logger=logging, pre_message='', pos_me
     return log_cookie
 
 
+def create_retry_decorator(condition_func, waiting_time=1, raise_ex=False):
+    def rerun(func):
+        """
+        Rerun func if condition is met
+        """
+
+        @wraps(func)
+        def wrapper(*args, running_time=0, **kwargs):
+            running_time += 1
+            try:
+                return func(*args, **kwargs)
+            except Exception as e:
+                if condition_func(e, running_time):
+                    sleep(waiting_time)
+                    return wrapper(*args, running_time=running_time, **kwargs)
+                else:
+                    if raise_ex:
+                        raise e
+        return wrapper
+    return rerun
+
+
 if __name__ == '__main__':
     def test_async():
         from time import sleep
@@ -259,7 +282,6 @@ if __name__ == '__main__':
 
         print(raise_error())
 
-
     def test_exception_log():
         @run_async_in_thread
         @exception_catch
@@ -291,10 +313,28 @@ if __name__ == '__main__':
         def get(self):
             raise ValueError(self.var)
 
+    def test_re_try():
+        def cond(e, times):
+            if times >= 5:
+                return False
+            if not isinstance(e, ValueError):
+                return False
+            return True
+
+        @create_retry_decorator(cond)
+        def my_func(x):
+            y = random.random()
+            print(x, y)
+
+            if x > y:
+                raise ValueError('Unexpected')
+
+        my_func(0.8)
     # test_async()
     # test_exception_catch()
     # test_exception_log()
     # Test().raise_error('test')
     # ChildTest().raise_error('child test')
     # ChildTest().raise_another_error('child test')
-    ChildTest('he he').get()
+    # ChildTest('he he').get()
+    test_re_try()
