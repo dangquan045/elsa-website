@@ -830,6 +830,9 @@ section {
     width: calc(50% - 20px);
     margin: 0px 10px;
   }
+  .card-layout.layout-1{
+    padding-top: 15px;
+  }
   .card-layout.layout-1 .item {
     width: calc(33.33% - 20px);
     text-align: center;
