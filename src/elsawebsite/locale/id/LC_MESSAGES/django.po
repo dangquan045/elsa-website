@@ -1169,7 +1169,7 @@ msgstr "ELSA PRO: Langganan 3 Bulan"
 
 #: templates/vn/new_index_to_discount.html:788
 msgid "BUY ELSA PRO LIFETIME"
-msgstr "Berlangganan ELSA Pro Secara Permanen"
+msgstr "Berlangganan Secara Permanen"
 
 #: templates/vn/new_index_to_discount.html:792
 #: templates/vn/new_index_to_discount.html:813
@@ -1201,7 +1201,7 @@ msgstr "Program Pembelajaran Khusus"
 
 #: templates/vn/new_index_to_discount.html:809
 msgid "BUY ELSA PRO 1 YEAR"
-msgstr "Berlangganan ELSA Pro selama 1 Tahun"
+msgstr "Berlangganan selama 1 Tahun"
 
 #: templates/vn/new_index_to_discount.html:891
 msgid "BUY ELSA PRO 6 MONTHS"
@@ -1209,7 +1209,7 @@ msgstr ""
 
 #: templates/vn/new_index_to_discount.html:911
 msgid "BUY ELSA PRO 3 MONTHS"
-msgstr "Berlangganan ELSA Pro selama 3 Bulan"
+msgstr "Berlangganan selama 3 Bulan"
 
 #: templates/vn/new_index_to_discount.html:932
 msgid "FILL IN YOUR INFORMATION TO REGISTER"
