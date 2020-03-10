@@ -346,3 +346,83 @@ class IntegrationChatBotView(View):
             logger.exception('/api/integration-chatbot :: Server Error')
             return HttpResponse(json.dumps(
                 {'msg': str(e)}), content_type='application/json', status=500)
+
+class LocationProvinceView(View):
+    def get(self, request):
+        country = request.GET.get('country', 'VN')
+        baseURL = 'https://s.boxme.asia/api/v1/locations/'
+        try:
+            json_raw = requests.get(f'{baseURL}countries/{country}/provinces/')
+        except Exception as e:
+            return HttpResponse(json.dumps({
+                'resp': [],
+                'messages': f'Some thing went wrong {str(e)}'
+            }), content_type='application/json', status=200)
+    
+            
+        if json_raw.status_code != 200:
+            return HttpResponse(json.dumps({
+                'resp': [],
+                'messages': f'Some thing went wrong {json_raw.status_code}'
+            }), content_type='application/json', status=200)
+
+        try:
+            response = json.loads(json_raw.text)
+        except Exception as e:
+            return HttpResponse(json.dumps({
+                'resp': [],
+                'messages': f'Some thing went wrong {str(e)}'
+            }), content_type='application/json', status=200)
+        
+        data = []
+        for item in response['data']:
+            data.append({
+                'id': item['id'],
+                'text': item['province_name']
+            })
+        
+        return HttpResponse(json.dumps({
+            'resp': data,
+            'messsages': 'Successfully'
+        }), content_type='application/json', status=200)
+
+class LocationDistrictView(View):
+    def get(self, request):
+        country = request.GET.get('country', 'VN')
+        province = request.GET.get('province', '1')
+        baseURL = 'https://s.boxme.asia/api/v1/locations/'
+        
+        try:
+            json_raw = requests.get(f'{baseURL}countries/{country}/{province}/district/')
+        except Exception as e:
+            return HttpResponse(json.dumps({
+                'resp': [],
+                'messages': f'Some thing went wrong {str(e)}'
+            }), content_type='application/json', status=200)
+    
+            
+        if json_raw.status_code != 200:
+            return HttpResponse(json.dumps({
+                'resp': [],
+                'messages': f'Some thing went wrong {json_raw.status_code}'
+            }), content_type='application/json', status=200)
+
+        try:
+            response = json.loads(json_raw.text)
+        except Exception as e:
+            return HttpResponse(json.dumps({
+                'resp': [],
+                'messages': f'Some thing went wrong {str(e)}'
+            }), content_type='application/json', status=200)
+        
+        data = []
+        for item in response['data']:
+            data.append({
+                'id': item['id'],
+                'text': item['district_name']
+            })
+        
+        return HttpResponse(json.dumps({
+            'resp': data,
+            'messsages': 'Successfully'
+        }), content_type='application/json', status=200)

@@ -33,6 +33,38 @@
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
 <script>
     $(document).ready(function () {
+        $('#select2-city').select2({
+            placeholder: 'Chọn tỉnh / thành phố',
+            ajax: {
+                url: '/api/locations/provinces?country=VN',
+                processResults: function (data) {
+                    return {
+                        results: data.resp
+                    }
+                }
+                
+            }
+        }).on('change', (e) => {
+            $("#city").val($("#select2-city option:selected").text());
+            $("#city_code").val($("#select2-city option:selected").val());
+            $('#select2-district').css({"display": 'block'})
+            $('#select2-district').select2({
+                placeholder: 'Chọn quận / huyện',
+                ajax: {
+                    url: `/api/locations/district?country=VN&province=${$("#select2-city option:selected").val()}`,
+                    processResults: function (data) {
+                        return {
+                            results: data.resp
+                        }
+                    }
+                    
+                }
+            }).on('change', (e) => {
+                $("#district").val($("#select2-district option:selected").text());
+                $('#ward').css({"display": 'block'})
+            });
+        });
+        
         $("#discount-button").click(function () {
             $('#apply-discount-message').text('');
             $('#apply-discount-message').hide();
