@@ -148,14 +148,14 @@
 							<div class="card-layout layout-2">
 							<div class="inner">
 								<div class="item green-bg">
-									<input type="radio" name="price-select" id="price-1" value="1">
+									<input type="radio" name="price-select" id="price-1" value="lifetime_membership">
 									<label for="price-1">
 										<span class="discount-rate">-79%</span>
 										<span class="card-decor decor-1"><img src="{% static "assets/pay/images/decor-1.png" %}"/></span>
 										<span class="name-package">Gói Elsa Pro/không giới hạn</span>
 										<span class="price-package">
 											<span class="discount-price">1,995,000 Đ</span>
-											<span class="full-price">9,125,000 Đ</span>
+											<span class="full-price"><del>9,125,000 Đ</del></span>
 										</span>
 										<!-- <a class="btn-select">
 											<span class="select">Chọn</span>
@@ -164,14 +164,14 @@
 									</label>
 								</div>
 								<div class="item purple-bg">
-									<input type="radio" name="price-select" id="price-2" value="2">
+									<input type="radio" name="price-select" id="price-2" value="one_year_credit">
 									<label for="price-2">
 										<span class="discount-rate">10%</span>
 										<span class="card-decor"><img src="{% static "assets/pay/images/decor-2.png" %}"/></span>
 										<span class="name-package">Gói Elsa Pro/1 năm</span>
 										<span class="price-package">
 											<span class="discount-price">895,000 Đ</span>
-											<span class="full-price">989,000 Đ</span>
+											<span class="full-price"><del>989,000 Đ</del></span>
 										</span>
 										<!-- <a class="btn-select">
 											<span class="select">Chọn</span>
@@ -181,6 +181,33 @@
 								</div>
 							</div>
 						</div>
+						{% if is_extra_member %}
+						<div class="card-layout layout-1">
+							<div class="inner">
+								<div class="item red-bg">
+									<input type="radio" name="price-select" value="six_months_credit" id="price-3">
+									<label for="price-3">
+										<span class="name-package">Gói Elsa Pro/6 tháng</span>
+										<span class="price-package">489,000 Đ</span>
+									</label>
+								</div>
+								<div class="item purple-bg">
+									<input type="radio" name="price-select" value="three_months_credit" id="price-4">
+									<label for="price-4">
+										<span class="name-package">Gói Elsa Pro/3 tháng</span>
+										<span class="price-package">289,000 Đ</span>
+									</label>
+								</div>
+								<div class="item green-bg">
+									<input type="radio" name="price-select" value="one_month_credit" id="price-5">
+									<label for="price-5">
+										<span class="name-package">Gói Elsa Pro/1 tháng</span>
+										<span class="price-package">99,000 Đ</span>
+									</label>
+								</div>
+							</div>
+						</div>
+						{% endif %}
 							<div class="customer-form">
 								<form id="cusForm">
 									<h3 class="form-title">Thông tin mua hàng</h3>
@@ -451,6 +478,10 @@
 		saveLead(name, phone, email, payment.Order);
 	}
 	payment.Order = function () {
+		if (!allowOnePackages()) {
+			alert("Hiện tại bạn chỉ có thể mua một gói học cho một lần");
+			return false;
+		}
 		if (payment.method === 'payoo') {
 			payment.getPayooForm(payment.orderInformation);
 		} else if (payment.method === 'momo') {
@@ -476,7 +507,7 @@
 
 	$(document).ready(function () {
 		$("#discount-button").click(function () {
-			payment.price = quantity.one_year_credit * 895000 + quantity.lifetime_membership * 1995000;
+			payment.price = calculateTotalMoney(0);
             $('#apply-discount-message').text('');
             $('#apply-discount-message').hide();
             voucher = $('#discount-input').val();
