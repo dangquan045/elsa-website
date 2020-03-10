@@ -725,7 +725,7 @@
 													{% trans "ELSA PRO: 1 year membership" %}
 												</p>
 												<strong style="font-size: 18px;">{{ prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }}</strong>
-												<del>{{ prices.base_prices.lifetime_membership|intcomma:False }}</del><br />
+												<del>{{ prices.base_prices.one_year_credit|intcomma:False }}</del><br />
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3">
@@ -845,8 +845,8 @@
 									<div class="row">
 										<div class="desktop">
 											<!-- 6-months -->
+											{% if "six_months_credit" in memberships %}
 											<div class="col-md-6 col-sm-6 col-xs-6" style="margin-top: 10px;" >
-												{% if "six_months_credit" in memberships %}
 												<div class="pricing-info left" >
 													<p style="font-size: 20px; padding-top: 50px;">
 														{% trans "ELSA PRO: 6 months membership" %}
@@ -864,9 +864,10 @@
 														</ul>
 													</section>
 												</div>
-												{% endif %}
 											</div>
-											
+											{% else %}
+											<div class="col-md-3 col-sm-3 col-xs-6" style="margin-top: 10px;" ></div>
+											{% endif %}
 											{% if "three_months_credit" in memberships %}
 											<!-- 3-months -->
 											<div class="col-md-6 col-sm-6 col-xs-6" style="margin-top: 10px;">
