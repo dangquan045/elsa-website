@@ -133,7 +133,7 @@ class WebhookZoho(View):
     def post(self, request):
         # 28/02/2020: Hung Vu
         # Stop using this webhook since sms order will be created after creating shipment order
-        # But some order is not created on /giaohang but on thirdparty web
+        # But some order is not created on /giaohang but on thirdparty web -> reverted
         token_hook = request.POST.get('Token-Hook', '')
         amount = request.POST.get('amount', '')
         deal_id = request.POST.get('deal_id', '')
@@ -152,47 +152,12 @@ class WebhookZoho(View):
                 {'msg': "Payment method must be COD"}), content_type='application/json', status=400)
         # memberships = MultiMembership.break_memberships(package_sold)
         # for package_sold in memberships:
-        #     membership = 'lifetime_membership'
-        #     if package_sold.lower() == 'khoá học nói tiếng anh elsa 1 năm' or package_sold.lower(
-        #     ) == 'one_year_credit':
-        #         membership = 'one_year_credit'
-        #
-        #     if package_sold.lower() == 'khoá học nói tiếng anh elsa 6 tháng' or package_sold.lower(
-        #     ) == 'six_months_credit':
-        #         membership = 'six_months_credit'
-        #
-        #     if package_sold.lower() == 'khoá học nói tiếng anh elsa 3 tháng' or package_sold.lower(
-        #     ) == 'three_months_credit':
-        #         membership = 'three_months_credit'
-        #
-        #     if package_sold.lower() == 'khoá học nói tiếng anh elsa 1 tháng' or package_sold.lower(
-        #     ) == 'one_month_credit':
-        #         membership = 'one_month_credit'
-        #
+        #     membership = zoho.package_sold_to_membership(package_sold)
         #     # bundle of packages -> multiple sms orders???
-        #     try:
-        #         for i in range(int(memberships[package_sold])):
-        #             send_to_fpt_cod(deal_name, email, phone, membership, deal_id, stage)
-        #     except:
-        #         pass
-        # return HttpResponse(json.dumps(
-        #     {'voucher': "TESTFPTVOUCHERCODE"}), content_type='application/json', status=200)
-        membership = 'lifetime_membership'
-        if package_sold.lower() == 'khoá học nói tiếng anh elsa 1 năm' or package_sold.lower(
-        ) == 'one_year_credit':
-            membership = 'one_year_credit'
+        #    for i in range(int(memberships[package_sold])):
+        #        send_to_fpt_cod(deal_name, email, phone, membership, deal_id, stage)
 
-        if package_sold.lower() == 'khoá học nói tiếng anh elsa 6 tháng' or package_sold.lower(
-        ) == 'six_months_credit':
-            membership = 'six_months_credit'
-
-        if package_sold.lower() == 'khoá học nói tiếng anh elsa 3 tháng' or package_sold.lower(
-        ) == 'three_months_credit':
-            membership = 'three_months_credit'
-
-        if package_sold.lower() == 'khoá học nói tiếng anh elsa 1 tháng' or package_sold.lower(
-        ) == 'one_month_credit':
-            membership = 'one_month_credit'
+        membership = zoho.package_sold_to_membership(package_sold)
 
         # TODO: bundle of packages ???
         send_to_fpt_cod(deal_name, email, phone, membership, deal_id, stage)
@@ -201,6 +166,15 @@ class WebhookZoho(View):
 
 
 class ZohoCODStageChange(View):
+
+    @staticmethod
+    def update_by_create_api(deal_id, shipment_object=None):
+        name, email, phone, membership, crm_id, stage = zoho.get_data_from_deal(deal_id)
+        order_id = fpt.send_to_fpt_cod(name, email, phone, membership, deal_id, stage, shipment_object=shipment_object)
+        if order_id:
+            return order_id
+        else:
+            raise ValueError('create order fail, check send_to_fpt_cod')
 
     def update_sms(self, deal_id, payment_status):
         """
@@ -218,14 +192,17 @@ class ZohoCODStageChange(View):
 
     @staticmethod
     def get_sms_id_from_deal_id(deal_id):
-        # Method 1: using sms api
-        pass
-        # Method 2: get from shipment table
-        t = Shipment.objects.get(dhl_id="VNBWA" + deal_id)
-        if not t.fpt_sms_order_id:
-            logger.warning(f'sms not bind with shipment {deal_id}')
-            raise ValueError('sms not bind with shipment')
-        return t.fpt_sms_order_id
+        t = None
+        try:
+            # Method 1: get from shipment table
+            t = Shipment.objects.get(dhl_id="VNBWA" + deal_id)
+            if not t.fpt_sms_order_id:
+                logger.warning(f'sms not bind with shipment {deal_id}')
+                raise ValueError(f'sms not bind with shipment {deal_id}')
+            return t.fpt_sms_order_id
+        except:
+            # Method 2: using sms api
+            return ZohoCODStageChange.update_by_create_api(deal_id, shipment_object=t)
 
     def post(self, request):
         token_hook = request.POST.get('Token-Hook', '')

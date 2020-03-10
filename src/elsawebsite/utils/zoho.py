@@ -211,22 +211,28 @@ def get_info_from_contact_zoho(contact_id):
     return info
 
 
+def package_sold_to_membership(package_sold):
+    membership = 'lifetime_membership'
+    if package_sold.lower() == 'khoá học nói tiếng anh elsa 1 năm' or package_sold.lower() == 'one_year_credit':
+        membership = 'one_year_credit'
+
+    if package_sold.lower() == 'khoá học nói tiếng anh elsa 6 tháng' or package_sold.lower() == 'six_months_credit':
+        membership = 'six_months_credit'
+
+    if package_sold.lower() == 'khoá học nói tiếng anh elsa 3 tháng' or package_sold.lower() == 'three_months_credit':
+        membership = 'three_months_credit'
+
+    if package_sold.lower() == 'khoá học nói tiếng anh elsa 1 tháng' or package_sold.lower() == 'one_month_credit':
+        membership = 'one_month_credit'
+
+    return membership
+
+
 def get_data_from_deal_v0(crm_id):
     deal_info = get_deal_from_deal_zoho(crm_id)
     if deal_info:
         customer_info = get_info_from_contact_zoho(deal_info['Contact_Name']['id'])
-        membership = 'lifetime_membership'
-        if deal_info['Package_sold'].lower() == 'khoá học nói tiếng anh elsa 1 năm':
-            membership = 'one_year_credit'
-        if deal_info['Package_sold'].lower() == 'khoá học nói tiếng anh elsa 6 tháng':
-            membership = 'six_months_credit'
-
-        if deal_info['Package_sold'].lower() == 'khoá học nói tiếng anh elsa 3 tháng':
-            membership = 'three_months_credit'
-
-        if deal_info['Package_sold'].lower() == 'khoá học nói tiếng anh elsa 1 tháng':
-            membership = 'one_month_credit'
-
+        membership = package_sold_to_membership(deal_info['Package_sold'])
         email = customer_info.get('Email')
         name = customer_info['Full_Name']
         phone = customer_info['Phone']
@@ -240,17 +246,7 @@ def get_data_from_deal(crm_id):
         name = deal_info['Deal_Name']
         phone = deal_info['Phone_number']
         stage = deal_info['Stage']
-        membership = 'lifetime_membership'
-        if deal_info['Package_sold'].lower() == 'khoá học nói tiếng anh elsa 1 năm':
-            membership = 'one_year_credit'
-        if deal_info['Package_sold'].lower() == 'khoá học nói tiếng anh elsa 6 tháng':
-            membership = 'six_months_credit'
-
-        if deal_info['Package_sold'].lower() == 'khoá học nói tiếng anh elsa 3 tháng':
-            membership = 'three_months_credit'
-
-        if deal_info['Package_sold'].lower() == 'khoá học nói tiếng anh elsa 1 tháng':
-            membership = 'one_month_credit'
+        membership = package_sold_to_membership(deal_info['Package_sold'])
         return name, email, phone, membership, crm_id, stage
     return None
 
