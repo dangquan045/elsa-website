@@ -101,6 +101,7 @@ $(document).ready(function () {
                         $this.button('reset');
                     }
                 } else {
+                    // TODO: get crm_id (update crm package) and redirect user to link payment or payment-lead
                     var html_error = '<div class="alert alert-success">' +
                         'Đăng ký thành công!' +
                         '</div>';

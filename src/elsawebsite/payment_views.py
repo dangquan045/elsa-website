@@ -12,6 +12,7 @@ from django.conf import settings
 from django.shortcuts import render
 
 from elsawebsite.discount_plan import DiscountSecond, DiscountFirst, PACKAGES
+from elsawebsite.utils.currency_format import two_decimal_number
 from .baseviews import BasePaymentView, BasePaymentViewVN
 from .utils import get_ip, get_device
 from .utils import fpt
@@ -58,9 +59,12 @@ class NewPayPal(BasePaymentView):
         return 	page_template
 
     def get_paypal_data(self, tx):
-        url = settings.PAYPAL_URL
-        identity_token = settings.PAYPAL_IDENTITY_TOKEN
-
+        if settings.ENVIRON == 'PROD':
+            url = settings.PAYPAL_URL
+            identity_token = settings.PAYPAL_IDENTITY_TOKEN
+        else:
+            url = settings.SANDBOX_PAYPAL_URL
+            identity_token = settings.SANDBOX_PAYPAL_IDENTITY_TOKEN
 
         body = {"cmd": "_notify-synch", "tx": tx, "at": identity_token}
         paypal_response = requests.post(url, body)
@@ -104,16 +108,20 @@ class NewPayPal(BasePaymentView):
         page_template = self.get_fail_template(country)
         return render(request, page_template, {"error_message": "Your payment did not go through. Please try again"})
 
+    def test_case(self, request):
+        country = get_ip(request)
+        page_template = self.get_fail_template(country)
+        return render(request, page_template, {"error_message": "Test ok"})
+
     def new_api(self, request):
         # ?amt=0.09&cc=USD&cm=no_discount&item_name=lifetime_membership&item_number=123456&st=Completed&tx=1HC88332KM942881C
         tx = request.GET.get('tx')
-        amt = request.GET.get('amt')
+        amt = two_decimal_number(request.GET.get('amt'))
         order_no = request.GET.get('item_number')
         membership = request.GET.get('item_name')
         status = request.GET.get('st')
         currency = request.GET.get('cc').lower()
-        if currency in ['thb', 'jpy']:
-            amt = int(float(amt))
+
         signature = request.GET.get('cm')
         if status != 'Completed':
             logger.warning(f'Paypal fail case uncompleted: {request.GET.dict()}')
@@ -126,7 +134,7 @@ class NewPayPal(BasePaymentView):
         crm_id, session = payment_portal.PayPalTweak.get_user_info(order_no)
         _membership, phone, _, discount_code, price_reducing_code, _type, _, _amt, _currency = payment_portal.PayooTweak.break_info(
             session)
-        if _membership != membership or _amt != str(amt) or _currency != currency:  # If someone can hack the signature
+        if _membership != membership or float(_amt) != float(amt) or _currency != currency:  # If someone can hack the signature
             logger.warning(f'Paypal fail case not matched: {request.GET.dict()} {_membership} {_amt} {_currency}')
             return self.fail_case(request)
         # since amount is set via form, need to check it is correct.
@@ -136,6 +144,8 @@ class NewPayPal(BasePaymentView):
             if not discount_second.check_price(amt, discount_code, currency, membership):
                 logger.warning(f'Paypal fail case: {request.GET.dict()} discount: {discount_code} - {price_reducing_code}')
                 return self.fail_case(request)
+        logger.info(f'Paypal success {tx} {paypal_data} {discount_code} {price_reducing_code} {crm_id} {_type} {phone}')
+        # return self.test_case(request)
         return self.success_case(request, tx, paypal_data, discount_code, price_reducing_code, crm_id, _type, phone)
 
     def success_case(self, request, tx, paypal_data, discount_code, price_reducing_code, crm_id, _type, phone):
@@ -182,7 +192,7 @@ class NewPayPal(BasePaymentView):
                     fpt.send_to_fpt(name, customer_email, voucher_list, phone, str(membership), 'PAYPAL')
 
             self.send_email(name, customer_email, self.list_from_dict(voucher_dict), discount_code, customer_country)
-            if not crm_id.startswith('NONZOHO-PAYPAL'):
+            if not crm_id.startswith(settings.NON_ZOHO_PREFIX):
                 if _type == 'DEAL':
                     zoho.update_payment_deal_on_zoho(crm_id, self.list_from_dict(voucher_dict), 'PAYPAL')
                 else:
