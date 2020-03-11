@@ -8,7 +8,10 @@ from zohoelsa.models import Leads
 from api.config import voucher_json, prices, discount
 from elsawebsite.utils import send_to_fpt_cod, Shipment
 from elsawebsite.utils import zoho
-from api.models import ChatFuelModel
+from api.models import (
+    ChatFuelModel, LCProvinceModel,
+    LCDistrictModel, LCWardModel
+)
 from elsawebsite.baseviews import BasePaymentViewVN, MultiMembership
 import hashlib
 import json
@@ -346,3 +349,91 @@ class IntegrationChatBotView(View):
             logger.exception('/api/integration-chatbot :: Server Error')
             return HttpResponse(json.dumps(
                 {'msg': str(e)}), content_type='application/json', status=500)
+
+class LocationProvinceView(View):
+    def get(self, request):
+        country = request.GET.get('country', 'VN')
+        search = request.GET.get('search', '')
+        list_province = LCProvinceModel.objects.filter(country_code=country)
+        if search != '':
+            list_province = list_province.filter(province_name__contains = search)
+        
+        if len(list_province) == 0:
+            return HttpResponse(json.dumps({
+                'resp': [],
+                'messages': f'Not found'
+            }), content_type='application/json', status=200)
+        
+        data = []
+        for province in list_province:
+            data.append({
+                'id': province.id,
+                'text': province.province_name
+            })
+        
+        return HttpResponse(json.dumps({
+            'resp': data,
+            'messsages': 'Successfully'
+        }), content_type='application/json', status=200)
+
+class LocationDistrictView(View):
+    def get(self, request):
+        country = request.GET.get('country', 'VN')
+        province = request.GET.get('province', '1')
+        search = request.GET.get('search', '')
+        list_district = LCDistrictModel.objects.filter(
+            country_code=country,
+            province_id = province
+        )
+        if search != '':
+            list_district = list_district.filter(district_name__contains=search)
+            
+        if len(list_district) == 0:
+            return HttpResponse(json.dumps({
+                'resp': [],
+                'messages': f'Not found'
+            }), content_type='application/json', status=200)
+        
+        data = []
+        for district in list_district:
+            data.append({
+                'id': district.id,
+                'text': district.district_name
+            })
+        
+        return HttpResponse(json.dumps({
+            'resp': data,
+            'messsages': 'Successfully'
+        }), content_type='application/json', status=200)
+
+class LocationWardView(View):
+    def get(self, request):
+        country = request.GET.get('country', 'VN')
+        province = request.GET.get('province', '1')
+        district = request.GET.get('district', '1')
+        search = request.GET.get('search', '')
+        list_ward = LCWardModel.objects.filter(
+            country_code=country,
+            province_id=province,
+            district_id = district
+        )
+        if search != '':
+            list_ward = list_ward.filter(commune_name__contains=search)
+
+        if len(list_ward) == 0:
+            return HttpResponse(json.dumps({
+                'resp': [],
+                'messages': f'Not found'
+            }), content_type='application/json', status=200)
+        
+        data = []
+        for ward in list_ward:
+            data.append({
+                'id': ward.id,
+                'text': ward.commune_name
+            })
+        
+        return HttpResponse(json.dumps({
+            'resp': data,
+            'messsages': 'Successfully'
+        }), content_type='application/json', status=200)

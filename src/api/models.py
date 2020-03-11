@@ -59,3 +59,37 @@ class ChatFuelModel(models.Model):
 
 	def __str__(self):
 		return self.messenger_user_id
+
+class LCProvinceModel(models.Model):
+	country_code = models.CharField(max_length=2, default='VN')
+	code = models.CharField(max_length=5, null=True)
+	province_name = models.CharField(max_length=200, null=True)
+	province_name_local = models.CharField(max_length=200, null=True)
+	province_name_convert = models.CharField(max_length=200, null=True)
+	active = models.IntegerField(null=True)
+
+	def __str__(self):
+		return self.province_name
+
+class LCDistrictModel(models.Model):
+	country_code = models.CharField(max_length=2, default='VN')
+	province_id = models.IntegerField(null=True)
+	district_name = models.CharField(max_length=200, null=True)
+	district_name_local = models.CharField(max_length=200, null=True)
+	district_name_convert = models.CharField(max_length=200, null=True)
+	active = models.IntegerField(null=True)
+
+	def __str__(self):
+		return self.district_name
+
+class LCWardModel(models.Model):
+	country_code = models.CharField(max_length=2, default='VN')
+	commune_name = models.CharField(max_length=200, null=True)
+	commune_name_local = models.CharField(max_length=200, null=True)
+	commune_name_convert = models.CharField(max_length=200, null=True)
+	district_id = models.IntegerField(null=True)
+	province_id = models.IntegerField(null=True)
+	active = models.IntegerField(null=True)
+
+	def __str__(self):
+		return self.commune_name
