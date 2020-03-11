@@ -64,6 +64,8 @@ class Command(BaseCommand):
                 deal_info = zoho.get_deal_from_deal_zoho(order_id.replace("VNBWA", ""))
                 if deal_info and deal_info.get('Stage') in ['Closed Won', 'Closed Lost', 'Duplicated']:
                     print('can removed')
+                elif deal_info and deal_info.get('Stage') in ['Failed Delivery'] and deal_info.get('Last_Activity_Time', '2020') < '2020':
+                    print('can removed')
                 else:
                     print(f'need to check {order_id}')
-                # print(deal_info)
+                    print(deal_info)
