@@ -9,5 +9,6 @@ urlpatterns = [
 	url(r"^integration-chatbot", views.IntegrationChatBotView.as_view(), name="integration-chatbot"),
 	url(r"^locations/provinces", views.LocationProvinceView.as_view(), name="location-provinces"),
 	url(r"^locations/district", views.LocationDistrictView.as_view(), name="location-district"),
+	url(r"^locations/wards", views.LocationWardView.as_view(), name="location-ward"),
 ]
 

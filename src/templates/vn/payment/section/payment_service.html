@@ -37,6 +37,13 @@
             placeholder: 'Chọn tỉnh / thành phố',
             ajax: {
                 url: '/api/locations/provinces?country=VN',
+                data: function (params) {
+                    var query = {
+                      search: params.term
+                    }
+    
+                    return query;
+                },
                 processResults: function (data) {
                     return {
                         results: data.resp
@@ -52,6 +59,13 @@
                 placeholder: 'Chọn quận / huyện',
                 ajax: {
                     url: `/api/locations/district?country=VN&province=${$("#select2-city option:selected").val()}`,
+                    data: function (params) {
+                        var query = {
+                          search: params.term
+                        }
+        
+                        return query;
+                    },
                     processResults: function (data) {
                         return {
                             results: data.resp
@@ -61,7 +75,30 @@
                 }
             }).on('change', (e) => {
                 $("#district").val($("#select2-district option:selected").text());
-                $('#ward').css({"display": 'block'})
+                $("#district_code").val($("#select2-district option:selected").text());
+                $('#select2-ward').css({"display": 'block'})
+
+                $('#select2-ward').select2({
+                    placeholder: 'Chọn phường / xã',
+                    ajax: {
+                        url: `/api/locations/wards?country=VN&province=${$("#select2-city option:selected").val()}&district=${$("#select2-district option:selected").val()}`,
+                        data: function (params) {
+                            var query = {
+                              search: params.term
+                            }
+            
+                            return query;
+                        },
+                        processResults: function (data) {
+                            return {
+                                results: data.resp
+                            }
+                        }
+                        
+                    }
+                }).on('change', (e) => {
+                    $("#ward").val($("#select2-ward option:selected").text());
+                });
             });
         });
         
