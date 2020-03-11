@@ -82,15 +82,22 @@ class NewPayPal(BasePaymentView):
 		Check if request come from a real payment
 		"""
 		if str(paypal_data.get('mc_gross')) != str(amt):
+			logger.warning('paypal money not match')
 			return False
 		if str(paypal_data.get('mc_currency').lower()) != str(currency):
+			logger.warning('paypal currency not match')
 			return False
 		if str(paypal_data.get('item_name')) != str(membership):
+			logger.warning('paypal membership not match')
 			return False
 		if str(paypal_data.get('item_number')) != str(order_no):
+			logger.warning('paypal order_no not match')
 			return False
+		if currency in ['thb', 'jpy']:
+			amt = int(float(amt))
 		check_signature = payment_portal.PayPalTweak.sign(f'{amt}_{order_no}_{membership}_{currency}')
 		if check_signature != signature:
+			logger.warning(f'paypal signature not match {amt}_{order_no}_{membership}_{currency}')
 			return False
 		return True
 
@@ -112,11 +119,10 @@ class NewPayPal(BasePaymentView):
 			logger.warning(f'Paypal fail case uncompleted: {request.GET.dict()}')
 			return self.fail_case(request)
 		paypal_data = self.get_paypal_data(tx)
-		print('paypal_data', paypal_data)
 		if not self.is_match(paypal_data, amt, order_no, membership, currency, signature):
+			logger.info('paypal_data', paypal_data)
 			logger.warning(f'Paypal fail case not matched: {request.GET.dict()}')
 			return self.fail_case(request)
-
 		crm_id, session = payment_portal.PayPalTweak.get_user_info(order_no)
 		_membership, phone, _, discount_code, price_reducing_code, _type, _, _amt, _currency = payment_portal.PayooTweak.break_info(
 			session)
