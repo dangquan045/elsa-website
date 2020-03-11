@@ -71,10 +71,11 @@
   border-radius: 4px;
   color: white;
   border: none;
-  width: 80%;
+  width: 90%;
   height: 48px;
   font-size: 20px;
   margin: 13px 0 5px 0;
+  letter-spacing: -1px;
 }
 
 .select-package:hover{
