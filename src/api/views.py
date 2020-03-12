@@ -134,6 +134,7 @@ class FPTGetCode(BasePaymentViewVN):
 class WebhookZoho(View):
 
     def post(self, request):
+        logger.info('WebhookZoho')
         # 28/02/2020: Hung Vu
         # Stop using this webhook since sms order will be created after creating shipment order
         # But some order is not created on /giaohang but on thirdparty web -> reverted
@@ -173,6 +174,7 @@ class ZohoCODStageChange(View):
     @staticmethod
     def update_by_create_api(deal_id, shipment_object=None):
         name, email, phone, membership, crm_id, stage = zoho.get_data_from_deal(deal_id)
+        logger.info('ZohoCODStageChange')
         order_id = fpt.send_to_fpt_cod(name, email, phone, membership, deal_id, stage, shipment_object=shipment_object)
         if order_id:
             return order_id

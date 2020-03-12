@@ -53,6 +53,9 @@ class Command(BaseCommand):
             logging.warning(f'Cronjob dhl - update_sms_delivery_status: dhl_id {dhl_id} not in Shipment table')
         return 0
 
+    def remove(self, order_id):
+        Shipment.objects.filter(dhl_id=order_id).delete()
+
     def handle(self, *args, **options):
         from dhl.utils import get_tracking_status
 
@@ -62,10 +65,15 @@ class Command(BaseCommand):
             self.stdout.write(f"Result {shipment_status}", ending='\n')
             if not shipment_status:
                 deal_info = zoho.get_deal_from_deal_zoho(order_id.replace("VNBWA", ""))
+                if not deal_info:
+                    print('can removed')
+                    self.remove(order_id)
                 if deal_info and deal_info.get('Stage') in ['Closed Won', 'Closed Lost', 'Duplicated']:
                     print('can removed')
-                elif deal_info and deal_info.get('Stage') in ['Failed Delivery'] and deal_info.get('Last_Activity_Time', '2020') < '2020':
+                    self.remove(order_id)
+                elif deal_info and deal_info.get('Stage') in ['Failed Delivery'] and deal_info.get('Last_Activity_Time', '2020-03') < '2020-03':
                     print('can removed')
+                    self.remove(order_id)
                 else:
                     print(f'need to check {order_id}')
                     print(deal_info)
