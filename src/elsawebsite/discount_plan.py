@@ -79,8 +79,8 @@ class Plans:
             'lang': 'id',
             'currency': 'Rp',
             'base_prices': create_info([5463080, 587280, 0, 88774, 0]),
-            'discount_percent': create_info([79, 25, 0, 0, 0]),
-            'discount_prices': create_info([1171967, 293639, 0, 88774, 0]),
+            'discount_percent': create_info([80, 30, 0, 0, 0]),
+            'discount_prices': create_info([1171967, 411096, 0, 88774, 0]),
             'usd': create_info([85.81, 38.56, 21.34, 12.46, 4.99])
         },
         'GLOBAL': {

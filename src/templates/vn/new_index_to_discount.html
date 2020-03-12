@@ -683,9 +683,9 @@
 										<div class="col-md-12 col-sm-12 col-xs-12" >
 											<div class="elsa-sale-badge mobile-ver elsa-sale-badge-left font-weight-bold text-uppercase bg-lifetime">
 												{% if LANGUAGE_CODE == 'vi' %}
-												{% trans "discount" %}<span class="rate">79%</span>
+												{% trans "discount" %}<span class="rate">{{ prices.discount_percent.lifetime_membership }}%</span>
 												{% else %}
-												<span class="rate">79%</span>{% trans "discount" %}
+												<span class="rate">{{ prices.discount_percent.lifetime_membership }}%</span>{% trans "discount" %}
 												{% endif %}
 											</div>
 										</div>
@@ -776,17 +776,21 @@
 									<!-- desktop -->
 									<div class="row desktop" style="position: relative; z-index: 9999;">
 										<div class="col-md-6 col-sm-6 col-xs-6" >
-											{% if LANGUAGE_CODE == 'vi'%}
-											<img src="{% static "assets/img/discount-campaigns/79-desktop.png" %}" style="width:20%;"/>
-											{% else %}
 											<div class="elsa-sale-badge elsa-sale-badge-left font-weight-bold text-uppercase bg-lifetime">
-												<span class="rate">79%</span>{% trans "discount" %}
+												{% if LANGUAGE_CODE == 'vi'%}
+												{% trans "discount" %}<span class="rate">{{ prices.discount_percent.lifetime_membership }}%</span>
+												{% else %}
+												<span class="rate">{{ prices.discount_percent.lifetime_membership }}%</span>{% trans "discount" %}
+												{% endif %}
 											</div>
-											{% endif %}
 										</div>
 										<div class="col-md-6 col-sm-6 col-xs-6">
-											{% if LANGUAGE_CODE == 'vi' %}
-											<img src="{% static "assets/img/discount-campaigns/10-percent.png" %}" style="width:20%; float: right;"/>
+											{% if LANGUAGE_CODE == 'vi'%}
+											<div class="elsa-sale-badge elsa-sale-badge-right font-weight-bold text-uppercase bg-1year">
+											
+												{% trans "discount" %}<span class="rate">{{ prices.discount_percent.one_year_credit }}%</span>
+											
+											</div>
 											{% endif %}
 										</div>
 									</div>
