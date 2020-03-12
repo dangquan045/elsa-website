@@ -77,6 +77,7 @@ def post_to_giaohang(client_info, crm_id):
                 "tel": client_info["tel"],
                 "is_freeship": "1",
                 "pick_money": client_info["amount"],
+                "note": client_info["note"],
             }
         }
         giaohang_response = requests.post(url + endpoint, json=data, headers=headers)

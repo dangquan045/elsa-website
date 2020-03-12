@@ -63,10 +63,10 @@ class Plans:
             'lang': 'th',
             'currency': 'thb',
             'base_prices': create_info([14865, 1599, 1599, 519, 199]),
-            # 'discount_percent': create_info([79, 12.5, 50, 10, 10]),
-            # 'discount_prices': create_info([2973, 1399, 799, 439, 169]),
-            'discount_percent': create_info([79, 50, 50, 10, 10]),
-            'discount_prices': create_info([2973, 799, 799, 439, 169]),
+            'discount_percent': create_info([79, 12.5, 50, 10, 10]),
+            'discount_prices': create_info([2973, 1399, 799, 439, 169]),
+            # 'discount_percent': create_info([79, 50, 50, 10, 10]),
+            # 'discount_prices': create_info([2973, 799, 799, 439, 169]),
         },
         'BASEJA': {
             'lang': 'ja',
@@ -78,9 +78,9 @@ class Plans:
         'BASEID': {
             'lang': 'id',
             'currency': 'Rp',
-            'base_prices': create_info([54900, 8089, 3666, 1509, 538]),
-            'discount_percent': create_info([79, 25, 0, 0, 0]),
-            'discount_prices': create_info([1171967, 293639, 0, 88774, 0]),
+            'base_prices': create_info([5463080, 587280, 0, 88774, 0]),
+            'discount_percent': create_info([80, 30, 0, 0, 0]),
+            'discount_prices': create_info([1171967, 411096, 0, 88774, 0]),
             'usd': create_info([85.81, 38.56, 21.34, 12.46, 4.99])
         },
         'GLOBAL': {
@@ -103,10 +103,10 @@ class Plans:
                                discount_prices=create_info([98.99, 44.99, 33.99, 13.99, 4.99])
                                )
         self.register_new_plan('BDUNYTH', 'BDSEACTH',
-                               # discount_percent=create_info([79, 20, 50, 25, 25]),
-                               # discount_prices=create_info([2973, 1289, 799, 389, 149]),
-                               discount_percent=create_info([79, 50, 50, 25, 25]),
-                               discount_prices=create_info([2973, 799, 799, 389, 149]),
+                               discount_percent=create_info([79, 20, 50, 25, 25]),
+                               discount_prices=create_info([2973, 1289, 799, 389, 149]),
+                               # discount_percent=create_info([79, 50, 50, 25, 25]),
+                               # discount_prices=create_info([2973, 799, 799, 389, 149]),
                                )
         self.register_new_plan('VNGOOGLE', 'TELVI',
                                discount_percent=create_info([79, 20, 10, 0, 0]),

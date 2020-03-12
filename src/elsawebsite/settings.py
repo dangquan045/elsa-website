@@ -125,7 +125,7 @@ MIDDLEWARE = [
 CORS_ORIGIN_WHITELIST = [
     "https://elsaspeak.blog",
     # "http://localhost:8000",
-    # "http://127.0.0.1:5000"
+    # "http://127.0.0.1:5500",
 ]
 
 CORS_ORIGIN_REGEX_WHITELIST = [
@@ -331,4 +331,5 @@ DEFAULT_LIMIT_RATE = '10/m'
 PROXY_TRUSTED_IPS  = ['172.31.13.26', '172.31.42.172']
 PROD_PROXY_COUNT   = 1
 RATELIMIT_ENABLE   = False
+NON_ZOHO_PREFIX = 'NONZOHO-'
 ENVIRON = 'PROD'

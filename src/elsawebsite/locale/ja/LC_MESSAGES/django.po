@@ -877,7 +877,7 @@ msgid "People with advanced English communication skills have <br/>48%% higher i
 msgstr "英語が流暢の人の方がお給料が48%高いです"
 
 msgid "Please visit our website, www.elsaspeak.com/holidaySpecial, or follow us on Facebook and Twitter:"
-msgstr "Về các chương trình ưu đãi của ELSA, bạn có thể theo dõi trên các kênh truyền thông của ELSA như:"
+msgstr "ELSAのプロモーションについては、ELSAソーシャルメディアチャンネルにアクセスして詳細情報を入手できます:"
 
 #: templates/vn/new_index_to_discount.html:145
 #: templates/vn/new_index_to_discount.html:150
@@ -1165,7 +1165,7 @@ msgstr "ELSA PRO: ライフタイム会員"
 #: templates/vn/new_index_to_discount.html:736
 #: templates/vn/new_index_to_discount.html:752
 msgid "BUY"
-msgstr "CHỌN MUA"
+msgstr "今買う"
 
 #: templates/vn/new_index_to_discount.html:712
 #: templates/vn/new_index_to_discount.html:804
@@ -1184,7 +1184,7 @@ msgstr "ELSA PRO: 3ヶ月会員"
 
 #: templates/vn/new_index_to_discount.html:788
 msgid "BUY ELSA PRO LIFETIME"
-msgstr "ELSA PRO のライフタイムメンバーシップを購入"
+msgstr "のライフタイムメンバーシップを購入"
 
 #: templates/vn/new_index_to_discount.html:792
 #: templates/vn/new_index_to_discount.html:813
@@ -1216,11 +1216,11 @@ msgstr "あなただけの学習計画"
 
 #: templates/vn/new_index_to_discount.html:809
 msgid "BUY ELSA PRO 1 YEAR"
-msgstr "ELSA PRO の1年メンバーシップを購入"
+msgstr "の1年メンバーシップを購入"
 
 #: templates/vn/new_index_to_discount.html:891
 msgid "BUY ELSA PRO 6 MONTHS"
-msgstr "ELSA PRO の6ヶ月メンバーシップを購入"
+msgstr "の6ヶ月メンバーシップを購入"
 
 #: templates/vn/new_index_to_discount.html:911
 msgid "BUY ELSA PRO 3 MONTHS"

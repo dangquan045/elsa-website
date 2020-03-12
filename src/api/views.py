@@ -8,7 +8,10 @@ from zohoelsa.models import Leads
 from api.config import voucher_json, prices, discount
 from elsawebsite.utils import send_to_fpt_cod, Shipment
 from elsawebsite.utils import zoho
-from api.models import ChatFuelModel
+from api.models import (
+    ChatFuelModel, LCProvinceModel,
+    LCDistrictModel, LCWardModel
+)
 from elsawebsite.baseviews import BasePaymentViewVN, MultiMembership
 import hashlib
 import json
@@ -131,9 +134,10 @@ class FPTGetCode(BasePaymentViewVN):
 class WebhookZoho(View):
 
     def post(self, request):
+        logger.info('WebhookZoho')
         # 28/02/2020: Hung Vu
         # Stop using this webhook since sms order will be created after creating shipment order
-        # But some order is not created on /giaohang but on thirdparty web
+        # But some order is not created on /giaohang but on thirdparty web -> reverted
         token_hook = request.POST.get('Token-Hook', '')
         amount = request.POST.get('amount', '')
         deal_id = request.POST.get('deal_id', '')
@@ -152,47 +156,12 @@ class WebhookZoho(View):
                 {'msg': "Payment method must be COD"}), content_type='application/json', status=400)
         # memberships = MultiMembership.break_memberships(package_sold)
         # for package_sold in memberships:
-        #     membership = 'lifetime_membership'
-        #     if package_sold.lower() == 'khoá học nói tiếng anh elsa 1 năm' or package_sold.lower(
-        #     ) == 'one_year_credit':
-        #         membership = 'one_year_credit'
-        #
-        #     if package_sold.lower() == 'khoá học nói tiếng anh elsa 6 tháng' or package_sold.lower(
-        #     ) == 'six_months_credit':
-        #         membership = 'six_months_credit'
-        #
-        #     if package_sold.lower() == 'khoá học nói tiếng anh elsa 3 tháng' or package_sold.lower(
-        #     ) == 'three_months_credit':
-        #         membership = 'three_months_credit'
-        #
-        #     if package_sold.lower() == 'khoá học nói tiếng anh elsa 1 tháng' or package_sold.lower(
-        #     ) == 'one_month_credit':
-        #         membership = 'one_month_credit'
-        #
+        #     membership = zoho.package_sold_to_membership(package_sold)
         #     # bundle of packages -> multiple sms orders???
-        #     try:
-        #         for i in range(int(memberships[package_sold])):
-        #             send_to_fpt_cod(deal_name, email, phone, membership, deal_id, stage)
-        #     except:
-        #         pass
-        # return HttpResponse(json.dumps(
-        #     {'voucher': "TESTFPTVOUCHERCODE"}), content_type='application/json', status=200)
-        membership = 'lifetime_membership'
-        if package_sold.lower() == 'khoá học nói tiếng anh elsa 1 năm' or package_sold.lower(
-        ) == 'one_year_credit':
-            membership = 'one_year_credit'
+        #    for i in range(int(memberships[package_sold])):
+        #        send_to_fpt_cod(deal_name, email, phone, membership, deal_id, stage)
 
-        if package_sold.lower() == 'khoá học nói tiếng anh elsa 6 tháng' or package_sold.lower(
-        ) == 'six_months_credit':
-            membership = 'six_months_credit'
-
-        if package_sold.lower() == 'khoá học nói tiếng anh elsa 3 tháng' or package_sold.lower(
-        ) == 'three_months_credit':
-            membership = 'three_months_credit'
-
-        if package_sold.lower() == 'khoá học nói tiếng anh elsa 1 tháng' or package_sold.lower(
-        ) == 'one_month_credit':
-            membership = 'one_month_credit'
+        membership = zoho.package_sold_to_membership(package_sold)
 
         # TODO: bundle of packages ???
         send_to_fpt_cod(deal_name, email, phone, membership, deal_id, stage)
@@ -201,6 +170,16 @@ class WebhookZoho(View):
 
 
 class ZohoCODStageChange(View):
+
+    @staticmethod
+    def update_by_create_api(deal_id, shipment_object=None):
+        name, email, phone, membership, crm_id, stage = zoho.get_data_from_deal(deal_id)
+        logger.info('ZohoCODStageChange')
+        order_id = fpt.send_to_fpt_cod(name, email, phone, membership, deal_id, stage, shipment_object=shipment_object)
+        if order_id:
+            return order_id
+        else:
+            raise ValueError('create order fail, check send_to_fpt_cod')
 
     def update_sms(self, deal_id, payment_status):
         """
@@ -218,14 +197,17 @@ class ZohoCODStageChange(View):
 
     @staticmethod
     def get_sms_id_from_deal_id(deal_id):
-        # Method 1: using sms api
-        pass
-        # Method 2: get from shipment table
-        t = Shipment.objects.get(dhl_id="VNBWA" + deal_id)
-        if not t.fpt_sms_order_id:
-            logger.warning(f'sms not bind with shipment {deal_id}')
-            raise ValueError('sms not bind with shipment')
-        return t.fpt_sms_order_id
+        t = None
+        try:
+            # Method 1: get from shipment table
+            t = Shipment.objects.get(dhl_id="VNBWA" + deal_id)
+            if not t.fpt_sms_order_id:
+                logger.warning(f'sms not bind with shipment {deal_id}')
+                raise ValueError(f'sms not bind with shipment {deal_id}')
+            return t.fpt_sms_order_id
+        except:
+            # Method 2: using sms api
+            return ZohoCODStageChange.update_by_create_api(deal_id, shipment_object=t)
 
     def post(self, request):
         token_hook = request.POST.get('Token-Hook', '')
@@ -310,11 +292,11 @@ class IntegrationChatBotView(View):
         try:
             logger.info('/api/integration-chatbot :: HEADER {} - BODY {}'.format(request.headers, request.body))
 
-            token_hook = request.headers.get('Token-Hook')
-            if token_hook != settings.WEBHOOK_CHATFUEL_TOKEN:
-                logger.warning('/api/integration-chatbotl :: Token hook is not exist')
-                return HttpResponse(json.dumps(
-                    {'msg': "invalid hash"}), content_type='application/json', status=401)
+            # token_hook = request.headers.get('Token-Hook')
+            # if token_hook != settings.WEBHOOK_CHATFUEL_TOKEN:
+            #     logger.warning('/api/integration-chatbotl :: Token hook is not exist')
+            #     return HttpResponse(json.dumps(
+            #         {'msg': "invalid hash"}), content_type='application/json', status=401)
             try:
                 data = json.loads(request.body.decode('utf-8'))
             except:
@@ -369,3 +351,91 @@ class IntegrationChatBotView(View):
             logger.exception('/api/integration-chatbot :: Server Error')
             return HttpResponse(json.dumps(
                 {'msg': str(e)}), content_type='application/json', status=500)
+
+class LocationProvinceView(View):
+    def get(self, request):
+        country = request.GET.get('country', 'VN')
+        search = request.GET.get('search', '')
+        list_province = LCProvinceModel.objects.filter(country_code=country)
+        if search != '':
+            list_province = list_province.filter(province_name__contains = search)
+        
+        if len(list_province) == 0:
+            return HttpResponse(json.dumps({
+                'resp': [],
+                'messages': f'Not found'
+            }), content_type='application/json', status=200)
+        
+        data = []
+        for province in list_province:
+            data.append({
+                'id': province.id,
+                'text': province.province_name
+            })
+        
+        return HttpResponse(json.dumps({
+            'resp': data,
+            'messsages': 'Successfully'
+        }), content_type='application/json', status=200)
+
+class LocationDistrictView(View):
+    def get(self, request):
+        country = request.GET.get('country', 'VN')
+        province = request.GET.get('province', '1')
+        search = request.GET.get('search', '')
+        list_district = LCDistrictModel.objects.filter(
+            country_code=country,
+            province_id = province
+        )
+        if search != '':
+            list_district = list_district.filter(district_name__contains=search)
+            
+        if len(list_district) == 0:
+            return HttpResponse(json.dumps({
+                'resp': [],
+                'messages': f'Not found'
+            }), content_type='application/json', status=200)
+        
+        data = []
+        for district in list_district:
+            data.append({
+                'id': district.id,
+                'text': district.district_name
+            })
+        
+        return HttpResponse(json.dumps({
+            'resp': data,
+            'messsages': 'Successfully'
+        }), content_type='application/json', status=200)
+
+class LocationWardView(View):
+    def get(self, request):
+        country = request.GET.get('country', 'VN')
+        province = request.GET.get('province', '1')
+        district = request.GET.get('district', '1')
+        search = request.GET.get('search', '')
+        list_ward = LCWardModel.objects.filter(
+            country_code=country,
+            province_id=province,
+            district_id = district
+        )
+        if search != '':
+            list_ward = list_ward.filter(commune_name__contains=search)
+
+        if len(list_ward) == 0:
+            return HttpResponse(json.dumps({
+                'resp': [],
+                'messages': f'Not found'
+            }), content_type='application/json', status=200)
+        
+        data = []
+        for ward in list_ward:
+            data.append({
+                'id': ward.id,
+                'text': ward.commune_name
+            })
+        
+        return HttpResponse(json.dumps({
+            'resp': data,
+            'messsages': 'Successfully'
+        }), content_type='application/json', status=200)

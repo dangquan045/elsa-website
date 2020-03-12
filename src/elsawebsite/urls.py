@@ -37,7 +37,7 @@ urlpatterns = [
     url(r'^admin/', admin.site.urls),
     url(r'^i18n/', include('django.conf.urls.i18n')),
     url(r"^dhl/", include('dhl.urls')),
-    url(r"^discount/", include('discount.urls')),
+    # url(r"^discount/", include('discount.urls')),
     url(r"^api/", include('api.urls')),
     url(r'^inf/', include('influencers.urls')),
     url(r'^zohoelsa/', include('zohoelsa.urls')),
@@ -163,6 +163,7 @@ urlpatterns = [
     url(r"^logit", utilities_views.Logit.as_view(), name="logit"),
 
     # JOB LISTINGS  ----------------------------------------------------------------------------------------------------
+    # TODO: remove these link
     url(r"^backend$", job_views.Backend.as_view(), name="backend"),
     url(r"^devops$", job_views.DevOps.as_view(), name="devops"),
     url(r"^qa-engineer$", job_views.QAEngineer.as_view(), name="qa-engineer"),
@@ -229,23 +230,23 @@ urlpatterns = [
 urlpatterns += i18n_patterns(
     # url(r"^$", lambda _: redirect("/home")),
     url(r"^$", views.Home.as_view(), name="home"),
-    url(r"^products", views.Products.as_view(), name="v2-product"),
-    url(r"^v2/about", views.Aboutv2.as_view(), name="v2-about"),
-    url(r"^v2/contact", views.Contactv2.as_view(), name="v2-contact"),
-    url(r"^careers", views.Careersv2.as_view(), name="v2-careers"),
+    # url(r"^products", views.Products.as_view(), name="v2-product"),
+    # url(r"^v2/about", views.Aboutv2.as_view(), name="v2-about"),
+    # url(r"^v2/contact", views.Contactv2.as_view(), name="v2-contact"),
+    # url(r"^careers", views.Careersv2.as_view(), name="v2-careers"),
     url(_(r"^career/"), views.Careersv2.as_view(), name="careers"),
-    url(r"^faqs", views.Faqs.as_view(), name="v2-faqs"),
+    # url(r"^faqs", views.Faqs.as_view(), name="v2-faqs"),
     url(_(r"^faq/"), views.Faqs.as_view(), name="faqs"),
-    url(r"^about$", views.About.as_view(), name="about"),
+    # url(r"^about$", views.About.as_view(), name="about"),
     url(_(r"^introduce/"), views.About.as_view(), name="introduce"),
-    url(_(r"^about-us/"), views.AboutUs.as_view(), name="about-us"),
+    # url(_(r"^about-us/"), views.AboutUs.as_view(), name="about-us"),
     url(_(r"^contact"), views.Contact.as_view(), name="contact"),
     url(_(r"^contact/"), views.Contact.as_view(), name="contact"),
     url(r"^refund-guide", views.RefundGuide.as_view(), name="refund-guide"),
     url(r"^invite-friend$", views.InviteFriend.as_view(), name="invite-friend"),
     url(r"^elsab2bsolution$", views.LandingPageB2BView.as_view(), name="elsab2bsolution"),
     url(_(r"^product-b2b/"), views.LandingPageB2BView.as_view(), name="product-b2b"),
-    url(_(r"^success-stories/"), views.SuccessStories.as_view(), name="success-stories"),
+    # url(_(r"^success-stories/"), views.SuccessStories.as_view(), name="success-stories"),
     url(_(r"^product-learn-english-elsa-speak/"), views.Products.as_view(), name="product"),
     # ----------------------------------------------------------------------------------------
     url(_(r"^promembership/"), promotion_views.Promembership.as_view(), name="promembership"), # a link on home page

@@ -22,6 +22,7 @@ from django.conf import settings
 from django.views.decorators.http import require_GET
 
 from elsawebsite.discount_plan import DiscountSecond, DiscountFirst
+from elsawebsite.utils.currency_format import two_decimal_number
 from zohoelsa.models import Leads
 # from discount.models import DiscountCode
 from .baseviews import BaseLeadView, BaseView, BaseLead, MultiMembership
@@ -259,9 +260,11 @@ class DiscountAPIPaypal(DiscountAPI):
             amt = new_price
         else:
             amt = data['price']
+
+        amt = two_decimal_number(amt)
         crm_id = data["crm_id"]
         if not crm_id:
-            crm_id = f"NONZOHO-PAYPAL-{uuid.uuid4()}"
+            crm_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
             # lead_fake = self.create_lead_fake(order_no, data['name'], data['phone'], data['email'], data['lead_source'],
             #                                   data['membership'], extra_crmid= 'PAYPAL')
 
@@ -374,12 +377,11 @@ class PaymentLead(BaseLead):
                 email = json_data.get('Email')
                 if not email:
                     return HttpResponseRedirect(redirect_url)
-                membership = json_data['Package']
+                membership = zoho.package_sold_to_membership(json_data['Package'])
                 if not membership:
                     membership = 'lifetime_membership'
                 name = json_data['Full_Name']
                 phone = json_data['Phone']
-                memberships = json_data['Package']
                 lead_source = json_data['Lead_Source']
 
             except Exception:

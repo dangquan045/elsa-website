@@ -107,9 +107,10 @@ def send_to_fpt_cod(name, email, phone, membership, deal_id, stage, shipment_obj
         fpt_api_url = 'api/v1/orders/create-order'
         body = {"phone": phone, "payment_method": 'COD', "email": email, "name": name, "payment_status": 0,
                 "delivery_status_code": 0, "product_code": membership, "deal_id": deal_id, "stage": stage}
+        order_id = None
         try:
             response = cal_fpt_sms_api(fpt_api_url, body)
-            logger.info(f'send_to_fpt_cod: body {body} and status {response.status_code}')
+            logger.info(f'send_to_fpt_cod: body {body} and status {response.status_code} {response.text}')
             if response.json()['data'] is not None:
                 order_id = response.json()['data']['id']
                 if shipment_object:
@@ -124,6 +125,7 @@ def send_to_fpt_cod(name, email, phone, membership, deal_id, stage, shipment_obj
             logger.warning(f'send_to_fpt_cod: dhl_id VNBWA{deal_id} not in Shipment table')
         except Exception as e:
             logger.exception('send_to_fpt_cod')
+        return order_id
 
 
 def update_sms_delivery_status(crm_id, delivery_status, delivery_status_sms_code):

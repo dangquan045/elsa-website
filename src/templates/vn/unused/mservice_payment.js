@@ -15,20 +15,31 @@ $(document).ready(function () {
         payment.method = parseInt(this.value);
         payment.getPrice();
     });
-    $('#city').keyup(function () {
-        if (this.value.length > 0) {
-            $('#district').show();
-        } else {
-            $('#district').hide();
-        }
-    });
-    $('#district').keyup(function () {
-        if (this.value.length > 0) {
-            $('#ward').show();
-        } else {
-            $('#ward').hide();
-        }
-    });
+    console.log('Voooo=====')
+    if (($('#city').val()).length > 0) {
+        $('#district').show();
+    } else {
+        $('#district').hide();
+    }
+    if (($('#district').val()).length > 0) {
+        $('#ward').show();
+    } else {
+        $('#ward').hide();
+    }
+    // $('#city').keyup(function () {
+    //     if (this.value.length > 0) {
+    //         $('#district').show();
+    //     } else {
+    //         $('#district').hide();
+    //     }
+    // });
+    // $('#district').keyup(function () {
+    //     if (this.value.length > 0) {
+    //         $('#ward').show();
+    //     } else {
+    //         $('#ward').hide();
+    //     }
+    // });
 });
 var payment = {};
 payment.membership = MEMBERSHIP;

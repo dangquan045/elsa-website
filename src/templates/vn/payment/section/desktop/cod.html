@@ -86,12 +86,14 @@
             </div>
             <div class="row">
                 <div class="col-md-6 col-sm-6">
-                    <input type="text" id="city" name="city" placeholder="Tỉnh/ Thành phố"
-                           style="border: 0px; box-shadow: inset 0px 1px 0px #E6E6E6;border-radius: 4px;" required/>
+                        <input type="text" id="city" name="city" hidden="true" >
+                        <input type="text" id="city_code" name="city_code" hidden="true" >
+                        <select id="select2-city" name="select2-city"></select>
                 </div>
                 <div class="col-md-6 col-sm-6">
-                    <input type="text" id="district" name="district" placeholder="Quận/ Huyện"
-                           style="border: 0px; box-shadow: inset 0px 1px 0px #E6E6E6;border-radius: 4px;" required/>
+                    <input type="text" id="district" name="district" hidden="true" >
+                    <input type="text" id="district_code" name="district_code" hidden="true" >
+                    <select style="display: none" id="select2-district" name="select2-district"></select>
                 </div>
             </div>
             <div class="row">
@@ -108,8 +110,10 @@
             </div>
             <div class="row">
                 <div class="col-md-6 col-sm-6">
-                    <input type="text" id="ward" name="ward" placeholder="Phường/ Xã"
-                           style="border: 0px; box-shadow: inset 0px 1px 0px #E6E6E6;border-radius: 4px;" required />
+                    <input type="text" id="ward" name="ward" hidden="true" >
+                    <select style="display: none" id="select2-ward" name="select2-ward"></select>
+                    <!-- <input type="text" id="ward" name="ward" placeholder="Phường/ Xã"
+                           style="border: 0px; box-shadow: inset 0px 1px 0px #E6E6E6;border-radius: 4px;" required /> -->
                 </div>
                 <div class="col-md-6 col-sm-6">
                     <input type="text" id="Street" name="Street"

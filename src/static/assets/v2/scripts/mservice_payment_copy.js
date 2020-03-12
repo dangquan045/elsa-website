@@ -15,21 +15,20 @@ $(document).ready(function () {
         payment.initDiscount();
     });
     payment.getPrice();
-
-    $('#city').keyup(function () {
-        if (this.value.length > 0) {
-            $('#district').show();
-        } else {
-            $('#district').hide();
-        }
-    });
-    $('#district').keyup(function () {
-        if (this.value.length > 0) {
-            $('#ward').show();
-        } else {
-            $('#ward').hide();
-        }
-    });
+    // $('#city').keyup(function () {
+    //     if (this.value.length > 0) {
+    //         $('#district').show();
+    //     } else {
+    //         $('#district').hide();
+    //     }
+    // });
+    // $('#district').keyup(function () {
+    //     if (this.value.length > 0) {
+    //         $('#ward').show();
+    //     } else {
+    //         $('#ward').hide();
+    //     }
+    // });
 });
 var payment = {};
 payment.membership = MEMBERSHIP;

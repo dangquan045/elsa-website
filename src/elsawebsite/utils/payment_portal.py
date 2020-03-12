@@ -105,12 +105,45 @@ class PayooTweak(Tweak):
 
 
 class PayPalTweak(PayooTweak):
+    paypal_sign = 'PAYPAL_'
+
     @staticmethod
     def sign(raw_sign):
         secret_key = settings.SECRET_KEY
         h = hmac.new(secret_key.encode(), raw_sign.encode(), hashlib.sha256)
         signature = h.hexdigest()
         return signature
+
+    @staticmethod
+    def create_order_no(crm_id, session=''):
+        order_no = f'{PayPalTweak.paypal_sign}{crm_id}'
+        try:
+            payal_order = PayooOrder.get(order_no)
+            if not payal_order:
+                payoo_order = PayooOrder(order_no=order_no,
+                                         session=session)
+                payoo_order.save()
+            else:
+                payal_order.session = session
+                payal_order.save()
+        except:
+            logger.exception('PayPalTweak save session')
+        # return f'{crm_id}_END_ORDER_NO_{session}'
+        return order_no
+
+    @staticmethod
+    def get_user_info(order_no):
+        _ = order_no.split('_END_ORDER_NO_')
+        paypal_crm_id = _[0]
+        if paypal_crm_id.startswith(PayPalTweak.paypal_sign):
+            crm_id = paypal_crm_id[len(PayPalTweak.paypal_sign):]
+        else:
+            crm_id = paypal_crm_id
+        if len(_) > 1:
+            session = _[1]
+        else:
+            session = PayooTweak.get_order_session(paypal_crm_id)
+        return crm_id, session
 
 
 def generate_momo_url(crm_id, membership, amount, order_info, discount_code, email, phone, name,

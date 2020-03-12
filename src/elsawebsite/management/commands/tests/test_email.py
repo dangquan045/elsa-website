@@ -1,16 +1,17 @@
 from django.core.management.base import BaseCommand, CommandError
-from elsawebsite.utils.zoho import *
-from helper import profile as pf
 import logging
 from django.conf import settings
 from django.core.mail import EmailMultiAlternatives
 from elsawebsite.utils import gsheet, zoho, payment_portal, discount, interval
 from django.template.loader import get_template
 logger = logging.getLogger('logdna')
+
+
 class Command(BaseCommand):
     help = 'Closes the specified poll for voting'
     email_template_folder = 'emails/payment-new'
     to_email = 'hong@elsanow.io'
+
     def add_arguments(self, parser):
         pass
 
@@ -23,6 +24,7 @@ class Command(BaseCommand):
     def raffle(email):
         """For email template"""
         return interval.conditions.raffle(email)
+
     def send_email(self, name, to_email, voucher_list, discount_code, country, **kwargs):
         try:
             if country == 'VN':
@@ -49,19 +51,12 @@ class Command(BaseCommand):
             logger.exception("Send Email failed")
 
     def handle(self, *args, **options):
-        crm_id = "NONZOHO-999a26fc-5a78-44f7-ad81-e2295e10c417"
-        subject_email = f'CRM ID {crm_id} nonzoho'
-        content_email = 'TEST content'
-        # name = "Tran Phi Hong"
-        # voucher_list = ["TELVIMOBGB79R (Khóa học nói tiếng Anh ELSA 6 tháng)"]
-        # to_email = 'hong@elsanow.io'
-        # discount_code = "TELVI"
-        # country = "VN"
-        # try:
-        #     self.send_email(name, to_email, voucher_list, discount_code, country)
-        # except Exception as e:
-        #     print('--e', str(e))
+        name = "Tran Phi Hong"
+        voucher_list = ["TELVIMOBGB79R (Khóa học nói tiếng Anh ELSA 6 tháng)"]
+        to_email = 'hong@elsanow.io'
+        discount_code = "TELVI"
+        country = "VN"
         try:
-            convert_lead_to_deal('NONZOHO-a7dc70d6-19ac-4e61-9767-e58332b9a636', 'MOMO', '7689', 'deal_name_456', ['code1234'])
+            self.send_email(name, to_email, voucher_list, discount_code, country)
         except Exception as e:
-            print('excp', str(e))
+            print('--e', str(e))

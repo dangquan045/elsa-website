@@ -874,7 +874,7 @@ msgid "People with advanced English communication skills have 48%% higher income
 msgstr "Orang-orang dengan keterampilan komunikasi Bahasa Inggris yang baik memiliki pendapatan 48% lebih tinggi daripada mereka yang memiliki keterampilan bahasa Inggris dasar?"
 
 msgid "Please visit our website, www.elsaspeak.com/holidaySpecial, or follow us on Facebook and Twitter:"
-msgstr "Về các chương trình ưu đãi của ELSA, bạn có thể theo dõi trên các kênh truyền thông của ELSA như:"
+msgstr "Anda dapat mengunjungin website kami, www.elsaspeak.com/holiaySpecial, atau follow kami di Facebook, Twitter dan Instagram:"
 
 #: templates/vn/new_index_to_discount.html:152
 msgid "Are you in the 22%%, or in the remaining 78%%?"
@@ -886,7 +886,7 @@ msgstr "kamu selalu"
 
 #: templates/vn/new_index_to_discount.html:165
 msgid "Feel inferior, uneasy, or embarrassed when it comes to communication in English?"
-msgstr "merasa tidak percaya diri, gelisah atau mau ketika berkomunikasi menggunakan Bahasa Inggris?"
+msgstr "merasa tidak percaya diri, gelisah atau malu ketika berkomunikasi menggunakan Bahasa Inggris?"
 
 #: templates/vn/new_index_to_discount.html:168
 msgid "Too busy to commit to a fixed timetable and fee for learning English in a traditional course?"
@@ -1169,7 +1169,7 @@ msgstr "ELSA PRO: Langganan 3 Bulan"
 
 #: templates/vn/new_index_to_discount.html:788
 msgid "BUY ELSA PRO LIFETIME"
-msgstr "Berlangganan ELSA Pro Secara Permanen"
+msgstr "Berlangganan Secara Permanen"
 
 #: templates/vn/new_index_to_discount.html:792
 #: templates/vn/new_index_to_discount.html:813
@@ -1201,7 +1201,7 @@ msgstr "Program Pembelajaran Khusus"
 
 #: templates/vn/new_index_to_discount.html:809
 msgid "BUY ELSA PRO 1 YEAR"
-msgstr "Berlangganan ELSA Pro selama 1 Tahun"
+msgstr "Berlangganan selama 1 Tahun"
 
 #: templates/vn/new_index_to_discount.html:891
 msgid "BUY ELSA PRO 6 MONTHS"
@@ -1209,7 +1209,7 @@ msgstr ""
 
 #: templates/vn/new_index_to_discount.html:911
 msgid "BUY ELSA PRO 3 MONTHS"
-msgstr "Berlangganan ELSA Pro selama 3 Bulan"
+msgstr "Berlangganan selama 3 Bulan"
 
 #: templates/vn/new_index_to_discount.html:932
 msgid "FILL IN YOUR INFORMATION TO REGISTER"
@@ -1275,7 +1275,7 @@ msgstr "Diinvestasikan oleh Gradient Ventures, dana ventura khusus untuk AI Goog
 
 #: templates/vn/sections/section5.html:27
 msgid "Winner of “Best digital learning app” by Reimagine Education"
-msgstr "Pemenang “Best Digital Leraning App” oleh Reimagine Education"
+msgstr "Pemenang “Best Digital Learning App” oleh Reimagine Education"
 
 #: templates/vn/sections/section5.html:28
 msgid "Top 4 AI companies that could change the world by Forbes."

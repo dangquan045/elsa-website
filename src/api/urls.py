@@ -6,6 +6,9 @@ urlpatterns = [
 	url(r"^webhook-zoho", views.WebhookZoho.as_view(), name="webhook-zoho"),
 	url(r"^lead-to-deal", views.LeadToDealView.as_view(), name="lead-to-deal"),
 	url(r"^cod_stage_change_event", views.ZohoCODStageChange.as_view(), name="cod_stage_change_event"),
-	url(r"^integration-chatbot", views.IntegrationChatBotView.as_view(), name="integration-chatbot")
+	url(r"^integration-chatbot", views.IntegrationChatBotView.as_view(), name="integration-chatbot"),
+	url(r"^locations/provinces", views.LocationProvinceView.as_view(), name="location-provinces"),
+	url(r"^locations/district", views.LocationDistrictView.as_view(), name="location-district"),
+	url(r"^locations/wards", views.LocationWardView.as_view(), name="location-ward"),
 ]
 
