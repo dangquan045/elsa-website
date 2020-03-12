@@ -11,8 +11,11 @@ class Command(BaseCommand):
 
     @staticmethod
     def test_crm_get_client_info():
-        record_id = '3360854000059891333'
+        record_id = '3360854000060672193'
         print(zoho.get_client_info(record_id))
+        print(zoho.get_deal_from_deal_zoho(record_id))
+        print(zoho.get_data_from_deal(record_id))
+        print(zoho.get_data_from_deal_v0(record_id))
 
     def handle(self, *args, **options):
         """

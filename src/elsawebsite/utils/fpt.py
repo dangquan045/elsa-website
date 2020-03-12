@@ -110,7 +110,7 @@ def send_to_fpt_cod(name, email, phone, membership, deal_id, stage, shipment_obj
         order_id = None
         try:
             response = cal_fpt_sms_api(fpt_api_url, body)
-            logger.info(f'send_to_fpt_cod: body {body} and status {response.status_code}')
+            logger.info(f'send_to_fpt_cod: body {body} and status {response.status_code} {response.text}')
             if response.json()['data'] is not None:
                 order_id = response.json()['data']['id']
                 if shipment_object:

@@ -243,6 +243,9 @@ def get_data_from_deal(crm_id):
     deal_info = get_deal_from_deal_zoho(crm_id)
     if deal_info:
         email = deal_info.get('Email')
+        if not email:
+            customer_info = get_info_from_contact_zoho(deal_info['Contact_Name']['id'])
+            email = customer_info.get('Email')
         name = deal_info['Deal_Name']
         phone = deal_info['Phone_number']
         stage = deal_info['Stage']
