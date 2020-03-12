@@ -1149,6 +1149,10 @@ msgstr "Bạn nằm trong nhóm 22%, hay trong nhóm 78% còn lại?"
 msgid "YOU ALWAYS"
 msgstr "THƯỜNG XUYÊN"
 
+#: templates/vn/new_index_to_discount.html:159
+msgid "discount"
+msgstr "Giảm"
+
 #: templates/vn/new_index_to_discount.html:168
 msgid ""
 "Feel inferior, uneasy, or embarrassed when it comes to communication in "
