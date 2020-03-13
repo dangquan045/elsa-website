@@ -38,7 +38,7 @@ class Command(BaseCommand):
         return {}
 
     def check_signature(self):
-        request = {'amt': '38.56', 'cc': 'USD', 'cm': 'ebe330064bda807713a34f7f899305b8114f502b0366668c67b813c46b96b1c5', 'item_name': 'one_year_credit', 'item_number': '3360854000060439233', 'st': 'Completed', 'tx': '95J38956AC4863945'}
+        request = {'amt': '38.56', 'cc': 'USD', 'cm': '640613f1c6edcf6b4958bd1a70e00496ca8ddb7db7048530e33d9026d251e02d', 'item_name': 'one_year_credit', 'item_number': 'PAYPAL_3360854000060439233', 'st': 'Completed', 'tx': '95J38956AC4863945'}
         tx = request.get('tx')
         amt = two_decimal_number(request.get('amt'))
         order_no = request.get('item_number')
@@ -49,9 +49,15 @@ class Command(BaseCommand):
         signature = request.get('cm')
         check_signature = payment_portal.PayPalTweak.sign(f'{amt}_{order_no}_{membership}_{currency}')
         print(signature, check_signature)
+        #     640613f1c6edcf6b4958bd1a70e00496ca8ddb7db7048530e33d9026d251e02d
+        # ['one_year_credit', '+17703661998', 'ngocdiembt@yahoo.com', 'TELVI', 'PAYOO50', 'LEAD', 'Le ngoc diem']
+        session = payment_portal.PayPalTweak.combine_info(membership, '+17703661998', 'ngocdiembt@yahoo.com',
+                                                          'TELVI', '', 'LEAD',
+                                                          'Le ngoc diem', str(amt), 'usd')
+        print(session)
+        # b25lX3llYXJfY3JlZGl0X18rMTc3MDM2NjE5OThfX25nb2NkaWVtYnRAeWFob28uY29tX19URUxWSV9fX19MRUFEX19MZSBuZ29jIGRpZW1fXzM4LjU2X191c2Q=
 
     def handle(self, *args, **options):
-        tx = '95J38956AC4863945'
+        tx = '18M26798VM634284E'
         print(self.get_paypal_data(tx))
-        print(self.check_signature())
-
+        # print(self.check_signature())
