@@ -211,7 +211,7 @@ class LoginView(View):
             LOGIN_URL = settings.LOGIN_URL
             BASE_VOUCHER_URL = settings.VOUCHER_URL
             TOKEN = settings.PRODUCTION_TOKEN
-        headers = {"x-access-token": TOKEN, "X-Forwarded-For": user_ip, "cf-connecting-ip":user_ip, "elsa-app": 'website' }
+        headers = {"x-access-token": TOKEN, "X-Forwarded-For": user_ip, "cf-connecting-ip": user_ip, "elsa-app": 'website' }
 
         # Check if it is a fb login
         if request_type == 'fb_login':
