@@ -73,7 +73,7 @@ class Plans:
             'currency': 'jpy',
             'base_prices': create_info([54900, 8089, 3666, 1509, 538]),
             'discount_percent': create_info([79, 25, 0, 0, 0]),
-            'discount_prices': create_info([10980, 8089, 5900, 1950, 0]),
+            'discount_prices': create_info([10980, 5900, 5900, 1950, 0]),
         },
         'BASEID': {
             'lang': 'id',
