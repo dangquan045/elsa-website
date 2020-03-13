@@ -302,6 +302,10 @@ class BasePaymentView(BaseView):
         else:
             return amount
 
+    def convert_usd_to_vnd(self, amount):
+        vnd_amount = int(amount * 23250)
+        return vnd_amount
+
     def convert_vnd_to_usd(self, amount):
         usd_amount = int(amount) / 23250
         return round(usd_amount, 2)

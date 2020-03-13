@@ -197,7 +197,8 @@ class NewPayPal(BasePaymentView):
                 if _type == 'DEAL':
                     zoho.update_payment_deal_on_zoho(crm_id, self.list_from_dict(voucher_dict), 'PAYPAL')
                 else:
-                    zoho.convert_lead_to_deal(crm_id, 'Paypal', amt, name, self.list_from_dict(voucher_dict))
+                    vnd_amount = self.convert_usd_to_vnd(usd_amount)
+                    zoho.convert_lead_to_deal(crm_id, 'Paypal', vnd_amount, name, self.list_from_dict(voucher_dict))
             return render(request, page_template,
                           {"voucher_list": self.list_from_dict(voucher_dict),  # can add membership in language specified
                            "customer_email": customer_email, 'name': name, 'discount_code': discount_code, 'method': 'paypal'})
