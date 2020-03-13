@@ -179,7 +179,8 @@ class NewPayPal(BasePaymentView):
         discount_percent = DiscountFirst(discount_code, currency).re_calulate_discount(amt, membership)
 
         if not voucher_created:
-            voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, usd_amount)
+            prefix = discount_code if discount_code != 'TELVI' else 'TELVI01'
+            voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, prefix, usd_amount)
             for membership, voucher_list in voucher_dict.items():
                 formatted_date = datetime.datetime.now().strftime("%Y-%m-%d")
                 self.post_to_rev_tracking(tx, discount_percent, voucher_list, customer_email, discount_code,

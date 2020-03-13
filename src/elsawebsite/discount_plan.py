@@ -98,6 +98,7 @@ class Plans:
         self.register_new_plan('APPVI', 'TELVI')
         self.register_new_plan('INFJA', 'BASEJA')
         self.register_new_plan('BD', 'TELVI')
+        self.register_new_plan('TELVI01', 'TELVI')
         self.register_new_plan('INFEN', 'GLOBAL',
                                discount_percent=create_info([79, 40, 0, 0, 0]),
                                discount_prices=create_info([98.99, 44.99, 33.99, 13.99, 4.99])
@@ -108,7 +109,7 @@ class Plans:
                                # discount_percent=create_info([79, 50, 50, 25, 25]),
                                # discount_prices=create_info([2973, 799, 799, 389, 149]),
                                )
-        self.register_new_plan('VNGOOGLE', 'TELVI',
+        self.register_new_plan('TELVIGOOGLE', 'TELVI',
                                discount_percent=create_info([79, 20, 10, 0, 0]),
                                discount_prices=create_info([1995000, 795000, 439000, 289000, 99000])
                                )
