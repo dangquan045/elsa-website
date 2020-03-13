@@ -10,8 +10,7 @@ IPWARE_META_PRECEDENCE_ORDER = (
 
 
 def real_ip(request):
-    logger.info(f'HTTP_X_FORWARDED_FOR {x_forwarded_for}, '
-        f'REMOTE_ADDR {request.META.get("REMOTE_ADDR")}  '
+    logger.info(f'REMOTE_ADDR {request.META.get("REMOTE_ADDR")}  '
         f'HTTP_CF_CONNECTING_IP {request.META.get("HTTP_CF_CONNECTING_IP")}'
         f'RAW_URI: {request.META.get("RAW_URI")}')
     if 'HTTP_CF_CONNECTING_IP' in request.META:
@@ -19,7 +18,7 @@ def real_ip(request):
     elif 'HTTP_X_FORWARDED_FOR' in request.META:
         # Determine the client address from the last trusted IP in the
         # HTTP_X_FORWARDED_FOR header.
-        forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
+        x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
         if x_forwarded_for:
             return x_forwarded_for.split(',')[0]
     return request.META.get('REMOTE_ADDR')
