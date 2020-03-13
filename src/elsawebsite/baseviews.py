@@ -295,24 +295,28 @@ class BasePaymentView(BaseView):
     #     return voucher_util.get_voucher_json(membership, quantity, discount_percent, discount_code, amt)
 
     def convert_to_usd(self, amount, currency='usd'):
-        if currency == 'vnd':
-            return self.convert_vnd_to_usd(amount)
-        elif currency == 'thb':
-            return self.convert_thb_to_usd(amount)
-        else:
-            return amount
+        ratio = self.get_usd_ratio(currency=currency)
+        return self.convert_currency(amount, ratio, decimal=2)
 
     def convert_usd_to_vnd(self, amount):
-        vnd_amount = int(amount * 23250)
+        vnd_amount = int(amount * self.get_usd_ratio('vnd'))
         return vnd_amount
 
-    def convert_vnd_to_usd(self, amount):
-        usd_amount = int(amount) / 23250
-        return round(usd_amount, 2)
+    def get_usd_ratio(self, currency='usd'):
+        currency = currency.lower()
+        if currency == 'vnd':
+            return 23250
+        elif currency == 'thb':
+            return 30.26
+        elif currency == 'jpy':
+            return 105.53
+        elif currency == 'usd':
+            return 1
+        else:
+            raise ValueError('Currency rate is not exist')
 
-    def convert_thb_to_usd(self, amount):
-        usd_amount = int(amount) / 30.26
-        return round(usd_amount, 2)
+    def convert_currency(self, amount, ratio, decimal=2):
+        return round(amount/ratio, decimal)
 
     @pf.run_async_in_thread  # to avoid customers have to wait to long
     @pf.exception_catch  # to stop raising exception
