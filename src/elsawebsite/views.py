@@ -13,6 +13,7 @@ from django.views.generic import TemplateView
 from django.views import View
 from django.http import (HttpResponse, HttpResponseRedirect, HttpResponseNotFound)
 from ratelimit.decorators import ratelimit
+from .utils.throttling import real_ip
 
 from .utils import *
 from .landing_views import BaseLandingView
@@ -198,18 +199,9 @@ class LoginView(View):
         template_login = 'pages/login_vn.html' if country == 'VN' else 'pages/login.html'
         template_redeem = 'pages/redeem_vn.html' if country == 'VN' else 'pages/redeem.html'
 
-        user_ip = ""
-        # logger.debug("x_forwarded_for", x_forwarded_for)
-        try:
-            x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
-            if x_forwarded_for:
-                user_ip = x_forwarded_for.split(',')[0]
-            else:
-                user_ip = request.META.get('REMOTE_ADDR')
-            # logger.debug("ip: ", user_ip)
-        except Exception as e:
-            logger.debug("get forwarded ip failed: ", e)
-    
+        # user_ip based on utils/throttling.py 
+        user_ip = real_ip(request)
+  
         # change urls and tokens there's a server params in url
         if server == 'staging':
             LOGIN_URL = settings.STAGING_LOGIN_URL
@@ -219,7 +211,7 @@ class LoginView(View):
             LOGIN_URL = settings.LOGIN_URL
             BASE_VOUCHER_URL = settings.VOUCHER_URL
             TOKEN = settings.PRODUCTION_TOKEN
-        headers = {"x-access-token": TOKEN, "X-Forwarded-For": user_ip}
+        headers = {"x-access-token": TOKEN, "X-Forwarded-For": user_ip, "cf-connecting-ip": user_ip, "elsa-app": 'website' }
 
         # Check if it is a fb login
         if request_type == 'fb_login':
