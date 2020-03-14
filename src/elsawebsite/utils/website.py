@@ -7,6 +7,8 @@ from django.conf import settings
 from django.contrib.gis.geoip2 import GeoIP2
 from django.utils import translation
 
+from elsawebsite.utils.throttling import real_ip
+
 reader = GeoIP2(settings.GEOIP_PATH)
 logger = logging.getLogger('logdna')
 
@@ -54,15 +56,24 @@ def get_device(request):
         return "!iPhone"
 
 
+def _get_ip_v0(request):
+    x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
+    # logger.info(f'HTTP_X_FORWARDED_FOR {x_forwarded_for}')
+    # logger.info(f'META {request.META}')
+    if x_forwarded_for:
+        ip = x_forwarded_for.split(',')[0]
+    else:
+        ip = request.META.get('REMOTE_ADDR')
+    return ip
+
+
+def _get_ip(request):
+    return real_ip(request)
+
+
 def get_ip(request):
     try:
-        x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
-        # logger.info(f'HTTP_X_FORWARDED_FOR {x_forwarded_for}')
-        # logger.info(f'META {request.META}')
-        if x_forwarded_for:
-            ip = x_forwarded_for.split(',')[0]
-        else:
-            ip = request.META.get('REMOTE_ADDR')
+        ip = _get_ip(request)
         if ip == '127.0.0.1':
             return 'VN'
         else:
@@ -74,15 +85,7 @@ def get_ip(request):
 
 
 def get_ip_sum(request):
-    x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
-    if x_forwarded_for:
-        ip = x_forwarded_for.split(',')[0]
-    else:
-        try:
-            ip = request.META.get('REMOTE_ADDR')
-        except Exception as e:
-            logger.debug("get remote_addr failed: ", e)
-            return ('US')
+    ip = _get_ip(request)
     ip_digits = ip.split('.')
     sum = 0
     for i in ip_digits:
