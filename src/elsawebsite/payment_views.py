@@ -597,7 +597,7 @@ class PayooNotify(BasePaymentViewVN):
 
             if transaction_status == 'PAYMENT_RECEIVED':
                 vnd_amount = total_amount
-                total_amount = self.convert_vnd_to_usd(total_amount)
+                total_amount = self.convert_to_usd(total_amount, 'vnd')
                 membership, phone, customer_email, discount_code, price_reducing_code, _type, name = payment_portal.PayooTweak.break_info(
                     session)
                 if not customer_name:
@@ -756,7 +756,7 @@ class MomoReturn(BasePaymentViewVN):
 
         if errorCode == '0':
             vnd_amount = amount
-            amount = self.convert_vnd_to_usd(amount)
+            amount = self.convert_to_usd(amount, 'vnd')
             name = extraData
             membership, phone, customer_email, discount_code, price_reducing_code, _type = payment_portal.MomoTweak.break_info(
                 requestId)

@@ -456,7 +456,7 @@ class BasePaymentViewVN(MultiMembership, BasePaymentView):
                     vn_amount_order += discount_payoo_momo
 
             total_quantity += memberships[name]
-            usd_amount_order = self.convert_vnd_to_usd(vn_amount_order)
+            usd_amount_order = self.convert_to_usd(vn_amount_order, 'vnd')
             voucher_list.update(voucher_util.gen_voucher_list(name, memberships[name],
                                                               discount_percent, discount_code, usd_amount_order))
         if total_amt != float(amt):
