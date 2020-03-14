@@ -316,7 +316,7 @@ class BasePaymentView(BaseView):
             raise ValueError('Currency rate is not exist')
 
     def convert_currency(self, amount, ratio, decimal=2):
-        return round(amount/ratio, decimal)
+        return round(float(amount)/float(ratio), decimal)
 
     @pf.run_async_in_thread  # to avoid customers have to wait to long
     @pf.exception_catch  # to stop raising exception
