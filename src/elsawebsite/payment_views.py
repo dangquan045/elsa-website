@@ -816,7 +816,10 @@ class MomoReturn(BasePaymentViewVN):
 
     def post(self, request):
         logger.info(f'MomoReturn Post :: {dict(request.POST.dict())}')
-        return self.process(request, request.POST.dict())
+        try:
+            return self.process(request, request.POST.dict())
+        except:
+            logger.exception(f'MomoReturn Post :: {dict(request.POST.dict())}')
 
 
 class MomoFix(BasePaymentViewVN):
