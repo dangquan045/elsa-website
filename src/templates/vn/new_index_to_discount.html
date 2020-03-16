@@ -59,6 +59,7 @@
 {#		</div>#}
 	<section id="banner">
 		<div class="container">
+			{% if show_lang %}
 			<div class="row">
 				<div id="language-box" class="d-md-flex align-items-center ml-auto">
                     <form id="languageForm" action="{% url 'set_language' %}" method="post">
@@ -87,7 +88,8 @@
                         </li>
                     </ul>
                 </div>
-            </div>
+			</div>
+			{% endif %}
 			<div class="row">
 				<div class="col-md-8 text-center">
 					<div class="row">

@@ -95,14 +95,21 @@ class Plans:
     def __init__(self):
         self.register_new_plan('INFVN', 'TELVI')
         self.register_new_plan('INFID', 'BASEID')
-        self.register_new_plan('APPVI', 'TELVI')
         self.register_new_plan('INFJA', 'BASEJA')
-        self.register_new_plan('BD', 'TELVI')
-        self.register_new_plan('TELVI01', 'TELVI')
         self.register_new_plan('INFEN', 'GLOBAL',
                                discount_percent=create_info([79, 40, 0, 0, 0]),
                                discount_prices=create_info([98.99, 44.99, 33.99, 13.99, 4.99])
                                )
+
+        self.register_new_plan('STUDENTVN', 'INFVN')
+        self.register_new_plan('STUDENTID', 'INFID')
+        self.register_new_plan('STUDENTJA', 'INFJA')
+        self.register_new_plan('STUDENTEN', 'INFEN')
+
+        self.register_new_plan('APPVI', 'TELVI')
+        self.register_new_plan('BD', 'TELVI')
+        self.register_new_plan('TELVI01', 'TELVI')
+
         self.register_new_plan('BDUNYTH', 'BDSEACTH',
                                discount_percent=create_info([79, 20, 50, 25, 25]),
                                discount_prices=create_info([2973, 1289, 799, 389, 149]),
