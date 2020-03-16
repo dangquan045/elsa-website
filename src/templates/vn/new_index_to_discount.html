@@ -102,7 +102,13 @@
 							<a href="#dangki" class="btn buttonred scrollToDangKy">
 								{% trans "REGISTER NOW" %}
 							</a>
-							<p class="rednote"><strong>{% trans "Save up to 79% on fees today" %}</strong></p>
+							<p class="rednote"><strong>{% trans "Save up to 79% on fees today" %}
+								{% if show_discount_percent %}
+							</br>
+								{% blocktrans %}Use discount code {{show_discount}} to get another {{show_discount_percent}}% off{% endblocktrans %}
+								{% endif %}
+							</strong></p>
+							
 						</div>
 					</div>
 					<div class="row">
