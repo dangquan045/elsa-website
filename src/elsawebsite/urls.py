@@ -125,6 +125,8 @@ urlpatterns = [
     # url(r"^vn-blackfriday$", views.ElsaVNCOD.as_view(), name="vn-cod"),
     # url(r"^vn-newyeareve$", views.ElsaVNNewYear.as_view(), name="vn-newyeareve$"),
     url(r"^vn-google$", landing_views.ElsaVNSPECIALGOOGLE.as_view(), name="vn-google$"),
+
+    url(r"^student", landing_views.LandingPageStudent.as_view(), name="student"),
     # -----
     # Influencers/partner
     url(r"^seac$", partner_views.SeacTH.as_view(), name="seacthailand-en"),

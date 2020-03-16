@@ -37,6 +37,7 @@ class BaseLandingView(BaseView):
     extra_param = {}
     memberships = ''
     memberships_lang = {}
+
     def get_extra_param(self, request):
         return {}
 
@@ -162,6 +163,24 @@ class LandingPageDiscount(BaseLandingView):
         'id': ("lifetime_membership", "one_year_credit", "three_months_credit")
     }
     url = '/inf'
+    extra_param = {
+        "show_lang": False
+    }
+
+
+class LandingPageStudent(LandingPageDiscount):
+    lead_source = "Student"
+    prefix = 'STUDENTEN'
+    prefixes = {
+        'vi': 'STUDENTVN',
+        'en': 'STUDENTEN',
+        'ja': 'STUDENTJA',
+        'id': 'STUDENTID'
+    }
+    url = '/student'
+    extra_param = {
+        "show_lang": False
+    }
 
 
 class ElsaVNAT(BaseLandingView):
