@@ -13,10 +13,10 @@ def real_ip(request, log=False):
     if log:
         logger.info(f''
                     # f'REMOTE_ADDR {request.META.get("REMOTE_ADDR")}  '
-                    f'RAW_URI: {request.META.get("RAW_URI")} '
-                    f'HTTP_CF_CONNECTING_IP {request.META.get("HTTP_CF_CONNECTING_IP")}  '
-                    f'HTTP_X_FORWARDED_FOR: {request.META.get("HTTP_X_FORWARDED_FOR")} '
-                    f'AGENT: {request.META.get("HTTP_USER_AGENT")}')
+                    f'[RAW_URI: {request.META.get("RAW_URI")}] | '
+                    f'[HTTP_CF_CONNECTING_IP {request.META.get("HTTP_CF_CONNECTING_IP")}] | '
+                    f'[HTTP_X_FORWARDED_FOR: {request.META.get("HTTP_X_FORWARDED_FOR")}] | '
+                    f'[AGENT: {request.META.get("HTTP_USER_AGENT")}]')
     if 'HTTP_CF_CONNECTING_IP' in request.META:
         return request.META.get('HTTP_CF_CONNECTING_IP')
     elif 'HTTP_X_FORWARDED_FOR' in request.META:
