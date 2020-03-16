@@ -12,7 +12,7 @@ IPWARE_META_PRECEDENCE_ORDER = (
 def real_ip(request):
     logger.info(f'REMOTE_ADDR {request.META.get("REMOTE_ADDR")}  '
                 f'HTTP_CF_CONNECTING_IP {request.META.get("HTTP_CF_CONNECTING_IP")}  '
-                f'RAW_URI: {request.META.get("RAW_URI")}\n'
+                f'RAW_URI: {request.META.get("RAW_URI")} '
                 f'HTTP_X_FORWARDED_FOR: {request.META.get("HTTP_X_FORWARDED_FOR")}')
     if 'HTTP_CF_CONNECTING_IP' in request.META:
         return request.META.get('HTTP_CF_CONNECTING_IP')
