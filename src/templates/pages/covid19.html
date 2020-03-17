@@ -1,0 +1,167 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="description" content="ELSA is a mobile application that functions as a personal coach to help English learners around the world	speak English more correctly and confidently">
+    <meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile">
+    <meta name="author" content="ELSA Corporation">
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ELSA - Covid19</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Quicksand:400,700,300' rel='stylesheet' type='text/css">
+    <link rel="stylesheet" href="{% static 'assets/bootstrap/css/bootstrap.min.css' %}">
+            <!-- <link rel="stylesheet" href={% "static /css/form-elements.css"> -->
+    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
+    <style>
+        .btn-file {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-file input[type=file] {
+            position: absolute;
+            top: 0;
+            right: 0;
+            min-width: 100%;
+            min-height: 100%;
+            font-size: 100px;
+            text-align: right;
+            filter: alpha(opacity=0);
+            opacity: 0;
+            outline: none;
+            background: white;
+            cursor: inherit;
+            display: block;
+        }
+        
+        #img-upload{
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <h2>Form covid19</h2>
+            </div>
+        </div>
+        <div class="row">
+            <form method="POST" action="{%url 'landing-covid19' %}">
+                {% csrf_token %}
+                <div class="col-md-6">
+                    <h3>Thông tin phụ huynh</h3>
+                        <div class="form-group">
+                            <label for="name_parent">Họ và tên:</label>
+                            <input type="text" class="form-control" name="name_parent" id="name_parent">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone_parent">Số điện thoại:</label>
+                            <input type="text" class="form-control" name="phone_parent" id="phone_parent">
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Khu vực (Tỉnh/Tp):</label>
+                            <input type="address" class="form-control" name="id_address" id="address">
+                        </div>
+                        <div class="form-group">
+                            <label for="email_parent">Email:</label>
+                            <input type="email" class="form-control" name="email_parent" id="email_parent">
+                        </div>
+                     
+
+                </div>
+                <div class="col-md-6">
+                    <h3>Thông tin học sinh</h3>
+                    <div class="form-group">
+                        <label for="name">Họ và tên:</label>
+                        <input type="text" class="form-control" id="name" name="name">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Số điện thoại (nếu có):</label>
+                        <input type="text" class="form-control" id="phone" name="phone">
+                    </div>
+                    <div class="form-group">
+                        <label for="dob">Năm sinh:</label>
+                        <input type="text" class="form-control" id="dob" name="dob">
+                    </div>
+                    <div class="form-group">
+                        <label for="school">Trường:</label>
+                        <input type="text" class="form-control" id="school" name="school">
+                    </div>
+                    <div class="form-group">
+                        <label for="class">Lớp (1-12):</label>
+                        <input type="number" class="form-control" id="class" name="class">
+                    </div>
+                    <div class="form-group">
+                        <label for="">Đính kèm giấy khai sinh hoặc thẻ học sinh của người thụ hưởng</label>
+                        <div class="input-group input-file" name="file">
+                            <input type="text" class="form-control" placeholder='Choose a file...' />			
+                            <span class="input-group-btn">
+                                <button class="btn btn-default btn-choose" type="button">Choose</button>
+                            </span>
+                
+                
+                        </div>
+                    </div>
+                    <!-- COMPONENT END -->
+                    <div class="form-group">
+                        <button type="submit" id="_btn_submit" class="btn btn-primary pull-right">Submit</button>
+                        <button type="reset" class="btn btn-danger">Reset</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="{% static 'assets/js/jquery-1.11.1.min.js'%}"></script>
+    <script src="{% static 'assets/bootstrap/js/bootstrap.min.js'%}"></script>
+    <script>
+        function bs_input_file() {
+            $(".input-file").before(
+                function() {
+                    if ( ! $(this).prev().hasClass('input-ghost') ) {
+                        var element = $("<input type='file' id='file' name='file' class='input-ghost' style='visibility:hidden; height:0'>");
+                        element.attr("name",$(this).attr("name"));
+                        element.change(function(){
+                            element.next(element).find('input').val((element.val()).split('\\').pop());
+                        });
+                        $(this).find("button.btn-choose").click(function(){
+                            element.click();
+                        });
+                        $(this).find("button.btn-reset").click(function(){
+                            element.val(null);
+                            $(this).parents(".input-file").find('input').val('');
+                            $('#name_parent').val('');
+                            $('#phone_parent').val('');
+                            $('#address').val('');
+                            $('#email_parent').val('');
+                            $('#name').val('');
+                            $('#email').val('');
+                            $('#phone').val('');
+                            $('#dob').val('');
+                            $('#school').val('');
+                            $('#class').val('');
+                        });
+                        $(this).find('input').css("cursor","pointer");
+                        $(this).find('input').mousedown(function() {
+                            $(this).parents('.input-file').prev().click();
+                            return false;
+                        });
+                        return element;
+                    }
+                }
+            );
+        }
+        $(function() {
+            bs_input_file();
+        });
+    </script>
+</body>
+
+</html>
