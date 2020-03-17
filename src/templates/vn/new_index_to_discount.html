@@ -839,7 +839,9 @@
 														{% trans "ELSA PRO: 1 year membership" %}
 													</p>
 													<strong style="font-size: 40px;">{{ prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }}</strong><br />
+													{% if LANGUAGE_CODE == 'vi' or LANGUAGE_CODE == 'id' %}
 													<del>{{ prices.base_prices.one_year_credit|intcomma:False }}</del><br />
+													{% endif %}
 													<button type="button" onclick="newSelectMembership('one_year')" class="select-package" style="background: #126E29;">
 													{% trans "BUY ELSA PRO 1 YEAR" %}
 													</button>
