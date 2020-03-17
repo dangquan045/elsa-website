@@ -143,6 +143,7 @@ class SMSFreeCode(SmsService):
         return _
 
     def post(self, request):
+        logger.info(f'SMSFreeCode: {request.body}')
         try:
             data = json.loads(request.body.decode('utf-8'))
             content_sms = data["content_sms"]
@@ -190,6 +191,7 @@ class SMSFreeCode(SmsService):
             return HttpResponse(json.dumps(
                 {'voucher': voucher_dict[membership_param]}), content_type='application/json', status=200)
         except Exception as e:
+            logger.exception('SMSFreeCode')
             return HttpResponse(json.dumps(
                 {"msg": str(e)}), content_type='application/json', status=400)
 
