@@ -1,4 +1,6 @@
 {% load static %}
+{% load humanize %}
+{% load ui_filters %}
 <!DOCTYPE html>
 <!--[if IE 8]><html lang="en" class="no-js ie ie8"><![endif]-->
 <!--[if IE 9]><html lang="en" class="no-js ie ie9"><![endif]-->
@@ -425,10 +427,10 @@
 								<div class="package-wrap">
 									<h4>Học phí gói 1 năm</h4>
 									<div class="price">
-										<del>989,000 Đ</del>
-										<ins>895,000 Đ</ins>
+										<del>{{ prices.base_prices.one_year_credit|intcomma:False }}</del>
+										<ins>{{ prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }}</ins>
 									</div>
-									<div class="price-discount">Giảm 10%</div>
+									<div class="price-discount">Giảm {{ prices.discount_percent.one_year_credit }}%</div>
 									<a href="#" class="btn-package" data-index="1">
 										MUA GÓI 1 năm
 									</a>
@@ -447,10 +449,10 @@
 								<div class="package-wrap">
 									<h4>Học phí gói Không giới hạn</h4>
 									<div class="price">
-										<del>9,125,000 Đ</del>
-										<ins>1,995,000 Đ</ins>
+										<del>{{ prices.base_prices.lifetime_membership|intcomma:False }}</del>
+										<ins>{{ prices.discount_prices.lifetime_membership|intcomma:False|currency:prices.currency }}</ins>
 									</div>
-									<div class="price-discount">Giảm 79%</div>
+									<div class="price-discount">Giảm {{ prices.discount_percent.lifetime_membership }}%</div>
 									<a href="#" class="btn-package" data-index="2">
 										MUA GÓI KHÔNG GIỚI HẠN
 									</a>

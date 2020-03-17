@@ -55,8 +55,8 @@ class Plans:
             'lang': 'vi',
             'currency': 'vnd',
             'base_prices': create_info([9125000, 989000, 489000, 289000, 99000]),
-            'discount_percent': create_info([79, 10, 0, 0, 0]),
-            'discount_prices': create_info([1995000, 895000, 489000, 289000, 99000]),
+            'discount_percent': create_info([79, 30, 0, 0, 0]),
+            'discount_prices': create_info([1995000, 692000, 489000, 289000, 99000]),
             'usd': create_info([85.81, 38.56, 21.34, 12.46, 4.99])
         },
         'BDSEACTH': {
@@ -122,7 +122,7 @@ class Plans:
                                )
         self.register_new_plan('TELVIGOOGLE', 'TELVI',
                                discount_percent=create_info([79, 20, 10, 0, 0]),
-                               discount_prices=create_info([1995000, 795000, 439000, 289000, 99000])
+                               discount_prices=create_info([1995000, 692000, 439000, 289000, 99000])
                                )
 
         self.register_new_plan('NEWYEAREVE', 'TELVI',
