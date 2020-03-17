@@ -3,6 +3,7 @@ from api import views
 
 urlpatterns = [
 	url(r"^getcode", views.FPTGetCode.as_view(), name="fptgetcode"),
+	url(r"^sms_hook", views.SMSFreeCode.as_view(), name="smscode"),
 	url(r"^webhook-zoho", views.WebhookZoho.as_view(), name="webhook-zoho"),
 	url(r"^lead-to-deal", views.LeadToDealView.as_view(), name="lead-to-deal"),
 	url(r"^cod_stage_change_event", views.ZohoCODStageChange.as_view(), name="cod_stage_change_event"),
