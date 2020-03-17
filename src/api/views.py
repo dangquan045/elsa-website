@@ -199,7 +199,7 @@ class SMSFreeCode(SmsService):
             self.send_email(user.name, user.email, self.list_from_dict(voucher_dict, True, 'vi'), discount_code, 'VN')
             user.save_voucher(voucher_dict[membership_param][0])
             return HttpResponse(json.dumps(
-                {'voucher': voucher_dict[membership_param]}), content_type='application/json', status=200)
+                {'voucher': voucher_dict[membership_param][0]}), content_type='application/json', status=200)
         except Exception as e:
             logger.exception('SMSFreeCode')
             return HttpResponse(json.dumps(
