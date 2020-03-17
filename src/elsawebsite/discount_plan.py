@@ -122,6 +122,7 @@ class Plans:
                                )
         self.register_new_plan('TELVIGOOGLE', 'TELVI',
                                discount_percent=create_info([79, 30, 10, 0, 0]),
+                               # discount_prices=create_info([1995000, 795000, 439000, 289000, 99000])
                                discount_prices=create_info([1995000, 692000, 439000, 289000, 99000])
                                )
 
