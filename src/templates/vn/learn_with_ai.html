@@ -1,4 +1,6 @@
 {% load static %}
+{% load humanize %}
+{% load ui_filters %}
 <!DOCTYPE html>
 <html>
 <head>
@@ -750,12 +752,12 @@
                             <div class="package-box">
                                 <div class="box-header">
                                     <h4>GÓI HỌC PRO 1 NĂM</h4>
-                                    <div class="old-price">&nbsp;&nbsp;989.000&nbsp;&nbsp;</div>
-                                    <div class="new-price">895.000đ</div>
+                                    <div class="old-price">&nbsp;&nbsp;{{ prices.base_prices.one_year_credit|intcomma:False }}&nbsp;&nbsp;</div>
+                                    <div class="new-price">{{ prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }}</div>
                                 </div>
                                 <div class="box-content">
                                     <ul>
-                                        <li>Giảm 10% học phí</li>
+                                        <li>Giảm {{ prices.discount_percent.one_year_credit }}% học phí</li>
                                         <li>Chi phí chỉ 2.500đ/ngày</li>
                                         <li>Sử dụng đầy đủ các tính năng PRO trong vòng 1 năm</li>
                                     </ul>
@@ -768,12 +770,12 @@
                             <div class="package-box package-primary">
                                 <div class="box-header">
                                     <h4>GÓI HỌC PRO KHÔNG GIỚI HẠN</h4>
-                                    <div class="old-price">&nbsp;&nbsp;9.125.000&nbsp;&nbsp;</div>
-                                    <div class="new-price">1.995.000đ</div>
+                                    <div class="old-price">&nbsp;&nbsp;{{ prices.base_prices.lifetime_membership|intcomma:False }}&nbsp;&nbsp;</div>
+                                    <div class="new-price">{{ prices.discount_prices.lifetime_membership|intcomma:False|currency:prices.currency }}</div>
                                 </div>
                                 <div class="box-content">
                                     <ul>
-                                        <li>Gói <b>TIẾT KIỆM</b> nhất, giảm <b>79%</b> học phí</li>
+                                        <li>Gói <b>TIẾT KIỆM</b> nhất, giảm <b>{{ prices.discount_percent.lifetime_membership }}%</b> học phí</li>
                                         <li>Đăng ký 1 lần, học trọn đời</li>
                                         <li>Sử dụng đầy đủ các tính năng PRO <b>vĩnh viễn</b></li>
                                         <li>{{elsa_info.number_of_lessons_format}}+ bài học và 32+ chủ đề được <b>cập nhật liên tục</b></li>
@@ -808,8 +810,8 @@
                         <div class="field-row">
                             <div class="input-wrap">
                                 <select id="membership" class="form-control" name="membership">
-                                    <option value="lifetime_membership">Gói học không giới hạn (1.995.000đ)</option>
-                                    <option value="one_year_credit">Gói học 1 năm (895.000đ)</option>
+                                    <option value="lifetime_membership">Gói học không giới hạn ({{ prices.discount_prices.lifetime_membership|intcomma:False|currency:prices.currency }})</option>
+                                    <option value="one_year_credit">Gói học 1 năm ({{ prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }})</option>
                                 </select>
                             </div>
                         </div>
