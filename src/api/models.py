@@ -105,12 +105,12 @@ class FreeVoucher(models.Model):
 		if not _image64:
 			raise ValueError('Invalid: image is null')
 		_submit_form = json.dumps(submit_form)
-		sms_code = str(uuid.uuid4()).replace('-', '')[:8]
+		sms_code = f"COVID{str(uuid.uuid4()).replace('-', '')[:8]}"
 		try:
 			return cls.objects.create(sms_code=sms_code, phone=phone, email=email, name=name, image=_image64, submit_form=submit_form,
 									  quantity=0)
 		except:
-			sms_code = str(uuid.uuid4()).replace('-', '')[:8]
+			sms_code = f"COVID{str(uuid.uuid4()).replace('-', '')[:8]}"
 			return cls.objects.create(sms_code=sms_code, phone=phone, email=email, name=name, image=_image64,
 									  submit_form=submit_form,
 									  quantity=0)
