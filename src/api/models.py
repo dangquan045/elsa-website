@@ -66,7 +66,10 @@ class FreeVoucher(models.Model):
 
 	@classmethod
 	def filter(cls, sms_code, phone):
-		return cls.objects.filter(sms_code=sms_code, phone=phone)[0]
+		try:
+			return cls.objects.filter(sms_code=sms_code, phone=phone)[0]
+		except IndexError:
+			return None
 
 	@classmethod
 	def query(cls, sms_code, phone):
@@ -95,6 +98,7 @@ class FreeVoucher(models.Model):
 		phone = submit_form.get('phone')
 		if not phone:
 			raise ValueError('Invalid: phone is null')
+
 		name = submit_form.get('name')
 		email = submit_form.get('email')
 		_image64 = submit_form.pop('image', None)

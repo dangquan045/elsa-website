@@ -136,10 +136,20 @@ class FPTGetCode(SmsService):
 
 
 class SMSFreeCode(SmsService):
+    @staticmethod
+    def equal(phone_1, phone_2):
+        tmp = phone_1[-8:]
+        if tmp != phone_2[-len(tmp):]:
+            return False
+        return True
+
     def get_info(self, sms_code, phone):
-        _ = FreeVoucher.filter(sms_code, phone)
+        _ = FreeVoucher.get(sms_code)
         if not _:
+            raise ValueError('Invalid: Bad code')
+        if not self.equal(_.phone, phone):
             raise ValueError('Invalid: phone is not match')
+
         return _
 
     def post(self, request):
