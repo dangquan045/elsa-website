@@ -1,9 +1,11 @@
 from django.http import HttpResponse
 from django.shortcuts import render
+from datetime import timedelta
+from django.utils import timezone
 from django.conf import settings
 from django.views import View
-from api.models import CodID
-from elsawebsite.utils import fpt
+from api.models import CodID, FreeVoucher
+from elsawebsite.utils import fpt, voucher_util
 from zohoelsa.models import Leads
 from api.config import voucher_json, prices, discount
 from elsawebsite.utils import send_to_fpt_cod, Shipment
@@ -20,7 +22,7 @@ import requests
 logger = logging.getLogger('logdna')
 
 
-class FPTGetCode(BasePaymentViewVN):
+class SmsService(BasePaymentViewVN):
     def check_hash(
             self,
             hash_param,
@@ -48,6 +50,8 @@ class FPTGetCode(BasePaymentViewVN):
             return True
         return False
 
+
+class FPTGetCode(SmsService):
     def check_content_sms(self, content_sms):
         return CodID.objects.filter(id=content_sms).exists()
 
@@ -129,6 +133,65 @@ class FPTGetCode(BasePaymentViewVN):
             zoho.update_deal_on_zoho(deal_id, voucher)
             return HttpResponse(json.dumps(
                 {'voucher': voucher[0]}), content_type='application/json', status=200)
+
+
+class SMSFreeCode(SmsService):
+    def get_info(self, sms_code, phone):
+        _ = FreeVoucher.filter(sms_code, phone)
+        if not _:
+            raise ValueError('Invalid: phone is not match')
+        return _
+
+    def post(self, request):
+        try:
+            data = json.loads(request.body.decode('utf-8'))
+            content_sms = data["content_sms"]
+            hash_param = data["hash"]
+            phone_param = data["phone"]
+            # membership_param = data.get("membership", 'three_months_credit')
+            membership_param = 'three_months_credit'
+
+            # if not self.check_hash(
+            #         hash_param,
+            #         membership_param,
+            #         phone_param,
+            #         content_sms):
+            #     return HttpResponse(json.dumps(
+            #         {"msg": "invalid hash"}), content_type='application/json', status=403)
+
+            if not self.check_membership(membership_param):
+                return HttpResponse(json.dumps(
+                    {"msg": "invalid membership"}), content_type='application/json', status=400)
+
+            if not self.check_phone(phone_param):
+                return HttpResponse(json.dumps(
+                    {"msg": "phone must be 10 digits"}), content_type='application/json', status=400)
+
+            user = self.get_info(content_sms, phone_param)
+            if user.quantity >= 1:
+                return HttpResponse(json.dumps(
+                    {"msg": "reach limit"}), content_type='application/json', status=400)
+            if not user.still_effective():
+                return HttpResponse(json.dumps(
+                    {"msg": "expired"}), content_type='application/json', status=400)
+
+            prefix = 'COVID'
+            discount_code = prefix
+            quantity = 1
+            discount_percent = 100
+            amt = 0
+
+            d = timezone.now() + timedelta(days=2)
+            expire_at = d.strftime('%Y%m%d')
+            voucher_dict = voucher_util.gen_voucher_list(membership_param, quantity, discount_percent, discount_code, amt,
+                                                         expire_at=expire_at)
+            self.send_email(user.name, user.email, self.list_from_dict(voucher_dict, True, 'vi'), discount_code, 'VN')
+            user.save_voucher(voucher_dict[membership_param][0])
+            return HttpResponse(json.dumps(
+                {'voucher': voucher_dict[membership_param]}), content_type='application/json', status=200)
+        except Exception as e:
+            return HttpResponse(json.dumps(
+                {"msg": str(e)}), content_type='application/json', status=400)
 
 
 class WebhookZoho(View):
