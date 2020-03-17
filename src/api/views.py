@@ -180,8 +180,12 @@ class SMSFreeCode(SmsService):
 
             user = self.get_info(content_sms, phone_param)
             if user.quantity >= 1:
+                # return HttpResponse(json.dumps(
+                #     {"msg": "reach limit"}), content_type='application/json', status=400)
+                vouchers = user.voucher.split(', ')
+                voucher = vouchers[-1] if len(vouchers) > 0 else ''
                 return HttpResponse(json.dumps(
-                    {"msg": "reach limit"}), content_type='application/json', status=400)
+                    {'voucher': voucher}), content_type='application/json', status=200)
             if not user.still_effective():
                 return HttpResponse(json.dumps(
                     {"msg": "expired"}), content_type='application/json', status=400)
