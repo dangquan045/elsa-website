@@ -298,22 +298,49 @@ class LandingCovid19View(View):
         return render(request, self._template, context)
 
     def post(self, request):
-        name_parent = request.POST.get('name_parent') if 'name_parent' in request.POST else None
-        phone_parent = request.POST.get('phone_parent') if 'phone_parent' in request.POST else None
-        address = request.POST.get('address') if 'address' in request.POST else None
-        email_parent = request.POST.get('email_parent') if 'email_parent' in request.POST else None
-        name = request.POST.get('name') if 'name' in request.POST else None
-        phone = request.POST.get('phone') if 'phone' in request.POST else None
-        dob = request.POST.get('dob') if 'dob' in request.POST else None
-        school = request.POST.get('school') if 'school' in request.POST else None
-        class_mate = request.POST.get('class') if 'class' in request.POST else None
-        file_up = requests.FILE.get('file') if 'file' in request.POST else None
-        if (
-            not name_parent or not phone_parent or not address
-            or not email_parent or not name or not phone
-            and not dob and not school or not file_up or not class_mate
-        ):
-            return HttpResponse(json.dumps({'message': 'Not found'}))
+        try:
+            data = json.loads(request.body.decode('utf-8'))
+        except Exception as e:
+            print(str(e))
+            data = request.POST.dict()
 
-        print('12312312', name_parent)
-        return HttpResponse(json.dumps({'a': 1}))
+        if not data:
+            logger.warning('/vi/covid19 :: No data found')
+            return HttpResponse(json.dumps(
+                {'messages': "invalid data", 'error': True}), content_type='application/json', status=400)
+
+        try:
+            name_parent = data['name_parent']
+            phone_parent = data['phone_parent']
+            address = data['address']
+            email_parent = data['email_parent']
+            name = data['name']
+            phone = data['phone']
+            dob = data['dob']
+            school = data['school']
+            class_mate = data['class_mate']
+            file_up = data['b64_img_url']
+        except Exception as e:
+            return HttpResponse(json.dumps({
+                'messages': f'invaild {str(e)}',
+                'error': True
+            }), content_type='application/json', status=400)
+
+        if (
+            not name_parent and not phone_parent and not address
+            and not email_parent and not name and not phone
+            and not dob and not school and not file_up and not class_mate
+        ):
+            return HttpResponse(json.dumps({
+                'messages': 'Not found data',
+                'error': True
+            }), content_type='application/json', status=400)
+            
+        # TODO: create add model
+    
+    
+        
+        return HttpResponse(json.dumps({
+            'messages': 'Successfully',
+            'error': False
+        }), content_type='application/json', status=200)
