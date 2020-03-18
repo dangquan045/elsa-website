@@ -290,12 +290,16 @@ class RedirectWebView(View):
 
 
 class LandingCovid19View(View):
-
+    up_image = False
+    captcha = True
     _model = ''
     _template = 'pages/covid19.html'
 
     def get(self, request):
-        context = {}
+        context = {
+            'up_image': self.up_image,
+            'captcha': self.captcha,
+        }
         return render(request, self._template, context)
 
     def post(self, request):
@@ -311,17 +315,18 @@ class LandingCovid19View(View):
                 {'messages': "Thiếu thông tin", 'error': True}), content_type='application/json', status=400)
 
         # get google captcha
-        CAPTCHA_URL = settings.CAPTCHA_URL
-        values = {
-            'secret': settings.GOOGLE_RECAPTCHA_SECRET_KEY,
-            'response': data.get('g-recaptcha-response', None),
-            'remoteip': request.META.get("REMOTE_ADDR", None),
-        }
-        captcha_response = requests.post(CAPTCHA_URL, params=values)
-        result = json.loads(captcha_response.text)['success']
-        if not result:
-            return HttpResponse(json.dumps(
-                {'messages': "Hãy xác nhận bạn không phải robot", 'error': True}), content_type='application/json', status=400)
+        if self.captcha:
+            CAPTCHA_URL = settings.CAPTCHA_URL
+            values = {
+                'secret': settings.GOOGLE_RECAPTCHA_SECRET_KEY,
+                'response': data.get('g-recaptcha-response', None),
+                'remoteip': request.META.get("REMOTE_ADDR", None),
+            }
+            captcha_response = requests.post(CAPTCHA_URL, params=values)
+            result = json.loads(captcha_response.text)['success']
+            if not result:
+                return HttpResponse(json.dumps(
+                    {'messages': "Hãy xác nhận bạn không phải robot", 'error': True}), content_type='application/json', status=400)
 
         try:
             name_parent = data['name']
@@ -343,20 +348,21 @@ class LandingCovid19View(View):
         if (
             not name_parent or not phone_parent or not address
             or not email_parent or not name_child or not dob_child or not school_child  or not level_child
-                # or not file_up
+                or (self.up_image and not file_up)
         ):
             return HttpResponse(json.dumps({
                 'messages': 'Thông tin không đầy đủ. Hãy điền tất cả các trường có dấu * (bắt buộc)',
                 'error': True
             }), content_type='application/json', status=400)
-        # try:
-        #     base64.b64decode(file_up)
-        # except:
-        #     return HttpResponse(json.dumps({
-        #         'messages': 'Invalid Image',
-        #         'error': True
-        #     }), content_type='application/json', status=400)
-        # TODO: create add model
+        if self.up_image:
+            try:
+                base64.b64decode(file_up)
+            except:
+                return HttpResponse(json.dumps({
+                    'messages': 'Invalid Image',
+                    'error': True
+                }), content_type='application/json', status=400)
+
         if FreeVoucher.query(phone_parent) >= 1:
             HttpResponse(json.dumps({
                 'messages': 'Số điện thoại đã nhận được mã kích hoạt, không thể nhận thêm. Cảm ơn bạn!',
@@ -375,9 +381,13 @@ class LandingCovid19View(View):
             else:
                 # messages = 'Số điện thoại hoặc ảnh không đúng!'
                 messages = 'Số điện thoại không đúng!'
-            HttpResponse(json.dumps({
+            return HttpResponse(json.dumps({
                 'messages': messages,
                 'error': True
             }), content_type='application/json', status=400)
         except:
             logger.exception('LandingCovid19View')
+            return HttpResponse(json.dumps({
+                'messages': 'Server Error',
+                'error': True
+            }), content_type='application/json', status=400)
