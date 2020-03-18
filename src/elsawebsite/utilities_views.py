@@ -290,7 +290,7 @@ class RedirectWebView(View):
 
 
 class LandingCovid19View(View):
-    up_image = False
+    up_image = True
     captcha = True
     _model = ''
     _template = 'pages/covid19.html'
