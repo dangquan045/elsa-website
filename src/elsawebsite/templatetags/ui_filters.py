@@ -65,5 +65,8 @@ def currency(value, currency):
 
 @register.filter()
 def get_item(obj, field_name):
-	return getattr(obj, field_name)
+	try:
+		return obj[field_name]
+	except (TypeError, KeyError):
+		return getattr(obj, field_name)
 

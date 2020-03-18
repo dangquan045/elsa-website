@@ -235,7 +235,7 @@ class ModelFreeVoucherView(View):
         page = request.GET.get('page', 1)
         page_size = request.GET.get('page_size', 10)
 
-        rows = self._model.objects.all()
+        rows = self._model.objects.filter(voucher__isnull=False).values('sms_code', 'phone', 'email', 'name', 'voucher')
 
         if len(rows) == 0:
             return []
@@ -261,7 +261,7 @@ class ModelFreeVoucherView(View):
         }
         query = request.POST.get('query', '')
 
-        rows = self._model.objects.all()
+        rows = self._model.objects.filter(voucher__isnull=False).values('sms_code', 'phone', 'email', 'name', 'voucher')
 
         if '@' in query:
             rows = rows.filter(email=query)
