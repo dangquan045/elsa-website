@@ -223,28 +223,35 @@
                 'image': $('#img').val(),
                 'g-recaptcha-response': v,
             }
-            $('#_btn_submit').button('loading');
+            alertify.confirm('labels changed!').set('labels', {ok:'Đúng rồi!', cancel:'Xem lại'});
+            alertify.confirm('Kiểm tra thông tin', 'Bạn đã chắc chắn về thông tin mình điền chưa?', 
+            function(){ 
+                $('#_btn_submit').button('loading');
             
-            $.ajax({
-                type: "POST",
-                url: '/covid19-vn',
-                processData: false,
-                contentType: "application/json; charset=utf-8",
-                dataType: 'json',
-                data: JSON.stringify(passData),
-                success: function (data,status,xhr) {
-                    $('#_btn_submit').button('reset');
-                    console.log(data, status);
-                    alertify.alert('Thành công', data.messages, function(){ alertify.success('Ok'); });
-                    if( $('#form').find('.g-recaptcha').children('div').length > 0 ) { grecaptcha.reset(); }
-                },
-                error: function(xhr,status,error) {
-                    $('#_btn_submit').button('reset');
-                    // alert(xhr.responseJSON.messages)
-                    alertify.alert('Thông tin chưa đúng', xhr.responseJSON.messages);
+                $.ajax({
+                    type: "POST",
+                    url: '/covid19-vn',
+                    processData: false,
+                    contentType: "application/json; charset=utf-8",
+                    dataType: 'json',
+                    data: JSON.stringify(passData),
+                    success: function (data,status,xhr) {
+                        $('#_btn_submit').button('reset');
+                        console.log(data, status);
+                        alertify.alert('Thành công', data.messages, function(){ alertify.success('Ok'); });
+                        if( $('#form').find('.g-recaptcha').children('div').length > 0 ) { grecaptcha.reset(); }
+                    },
+                    error: function(xhr,status,error) {
+                        $('#_btn_submit').button('reset');
+                        // alert(xhr.responseJSON.messages)
+                        alertify.alert('Thông tin chưa đúng', xhr.responseJSON.messages);
 
-                }
-            });
+                    }
+                });
+            },
+            function(){});
+
+            
         })
         
         
