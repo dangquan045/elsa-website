@@ -291,6 +291,7 @@ class RedirectWebView(View):
 
 class LandingCovid19View(View):
     up_image = True
+    save_image = False
     captcha = True
     _model = ''
     _template = 'pages/covid19.html'
@@ -362,7 +363,8 @@ class LandingCovid19View(View):
                     'messages': 'Invalid Image',
                     'error': True
                 }), content_type='application/json', status=400)
-
+        if not self.save_image:
+            data['image'] = ''
         if FreeVoucher.query(phone_parent) >= 1:
             HttpResponse(json.dumps({
                 'messages': 'Số điện thoại đã nhận được mã kích hoạt, không thể nhận thêm. Cảm ơn bạn!',
