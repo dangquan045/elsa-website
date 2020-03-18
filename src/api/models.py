@@ -100,8 +100,8 @@ class FreeVoucher(models.Model):
 			raise ValueError('Invalid: phone is null')
 		if len(phone) < 10 or len(phone) > 11:
 			raise ValueError('Invalid: phone is invalid')
-		if phone[0] == 0:
-			phone = phone[1:]
+		# if phone[0] == "0":
+		# 	phone = phone[1:]
 
 		if FreeVoucher.query(phone) >= 1:
 			raise ValueError('Invalid: phone is used')

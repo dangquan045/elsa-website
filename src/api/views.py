@@ -1,3 +1,5 @@
+import csv
+
 from django.http import HttpResponse
 from django.shortcuts import render
 from datetime import timedelta
@@ -217,10 +219,11 @@ class SMSFreeCode(SmsService):
 # Create your views here.
 class ModelFreeVoucherView(View):
     _model = FreeVoucher
+    keys = ['sms_code', 'phone', 'email', 'name', 'voucher', 'created']
     _template = 'vn/free_voucher.html'
 
-    def process_paginator(self, leads_fake, page, page_size):
-        paginator = Paginator(leads_fake, page_size)
+    def process_paginator(self, rows, page, page_size):
+        paginator = Paginator(rows, page_size)
 
         try:
             data = paginator.page(page)
@@ -233,9 +236,9 @@ class ModelFreeVoucherView(View):
 
     def get_rows(self, request):
         page = request.GET.get('page', 1)
-        page_size = request.GET.get('page_size', 10)
+        page_size = request.GET.get('page_size', 15)
 
-        rows = self._model.objects.filter(voucher__isnull=False).values('sms_code', 'phone', 'email', 'name', 'voucher')
+        rows = self._model.objects.filter(voucher__isnull=False).values(*self.keys).order_by('created')
 
         if len(rows) == 0:
             return []
@@ -248,7 +251,7 @@ class ModelFreeVoucherView(View):
         context = {
             'title': 'Free Voucher',
             'description': 'Free voucher - support covid19',
-            'keys': ['sms_code', 'phone', 'email', 'name', 'voucher']
+            'keys': self.keys
         }
         rows = self.get_rows(request)
         context['rows'] = rows
@@ -257,21 +260,42 @@ class ModelFreeVoucherView(View):
     def post(self, request):
         context = {
             'title': 'Free Voucher',
-            'description': 'Free voucher - support covid19'
+            'description': 'Free voucher - support covid19',
+            'keys': self.keys
         }
         query = request.POST.get('query', '')
 
-        rows = self._model.objects.filter(voucher__isnull=False).values('sms_code', 'phone', 'email', 'name', 'voucher')
+        rows = self._model.objects.filter(voucher__isnull=False)
 
-        if '@' in query:
-            rows = rows.filter(email=query)
-
-        if len(query) in [9, 10, 11]:
-            rows = rows.filter(phone=query)
-
-        context['rows'] = self.process_paginator(rows, 1, 20)
+        if query != 'export csv':
+            if '@' in query:
+                rows = rows.filter(email=query)
+            if len(query) in [9, 10, 11]:
+                rows = rows.filter(phone=query)
+            rows = rows.values(*self.keys).order_by('created')
+        else:
+            rows = rows.values(*self.keys).order_by('created')
+            return self._export_csv(rows, self.keys)
+        context['rows'] = self.process_paginator(rows, 1, 15)
 
         return render(request, self._template, context)
+
+    def _export_csv(self, rows, keys):
+        output = []
+        response = HttpResponse(content_type='text/csv')
+        writer = csv.writer(response)
+        writer.writerow(keys)
+        for row in rows:
+            output.append([self.get_item(row, key) for key in keys])
+        writer.writerows(output)
+        return response
+
+    @staticmethod
+    def get_item(obj, field_name):
+        try:
+            return obj[field_name]
+        except (TypeError, KeyError):
+            return getattr(obj, field_name)
 
 
 class WebhookZoho(View):
