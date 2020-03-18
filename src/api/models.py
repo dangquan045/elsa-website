@@ -1,4 +1,13 @@
+import json
+import uuid
+
 from django.db import models
+from datetime import timedelta
+from django.utils import timezone
+
+
+def next_days():
+	return timezone.now() + timedelta(days=1)
 
 
 class Raffle(models.Model):
@@ -34,6 +43,79 @@ class CodID(models.Model):
 		return None
 
 
+class FreeVoucher(models.Model):
+	sms_code = models.CharField(max_length=16, primary_key=True)
+	phone = models.CharField(max_length=20)
+	email = models.CharField(max_length=200, null=True, blank=True)
+	name = models.CharField(max_length=200, null=True, blank=True)
+	voucher = models.CharField(max_length=200, null=True, blank=True)
+	quantity = models.IntegerField(default=0, null=True, blank=True)
+	submit_form = models.TextField(null=True, blank=True)
+	image = models.TextField(null=True, blank=True)
+
+	expire = models.DateTimeField(default=next_days)
+	created = models.DateTimeField(auto_now_add=True)
+	last_modified = models.DateTimeField(auto_now=True)
+
+	@classmethod
+	def get(cls, sms_code):
+		try:
+			return cls.objects.get(sms_code=sms_code)
+		except cls.DoesNotExist:
+			return None
+
+	@classmethod
+	def filter(cls, sms_code, phone):
+		try:
+			return cls.objects.filter(sms_code=sms_code, phone=phone)[0]
+		except IndexError:
+			return None
+
+	@classmethod
+	def query(cls, sms_code, phone):
+		return cls.objects.filter(sms_code=sms_code, phone=phone).values('email', 'name')
+
+	@classmethod
+	def get_phone(cls, sms_code):
+		try:
+			return cls.objects.get(sms_code=sms_code).values('phone')
+		except cls.DoesNotExist:
+			return None
+
+	def still_effective(self):
+		if timezone.now() > self.expire:
+			return False
+		return True
+
+	def save_voucher(self, voucher):
+		self.quantity += 1
+		ls = f'{self.voucher}, ' if self.voucher else ''
+		self.voucher = f'{ls}{voucher}'
+		self.save()
+
+	@classmethod
+	def new(cls, submit_form):
+		phone = submit_form.get('phone')
+		if not phone:
+			raise ValueError('Invalid: phone is null')
+
+		name = submit_form.get('name')
+		email = submit_form.get('email')
+		_image64 = submit_form.pop('image', None)
+		if not _image64:
+			raise ValueError('Invalid: image is null')
+		_submit_form = json.dumps(submit_form)
+		sms_code = f"COVID{str(uuid.uuid4()).replace('-', '')[:8]}"
+		try:
+			return cls.objects.create(sms_code=sms_code, phone=phone, email=email, name=name, image=_image64, submit_form=submit_form,
+									  quantity=0)
+		except:
+			sms_code = f"COVID{str(uuid.uuid4()).replace('-', '')[:8]}"
+			return cls.objects.create(sms_code=sms_code, phone=phone, email=email, name=name, image=_image64,
+									  submit_form=submit_form,
+									  quantity=0)
+
+
 class ChatFuelModel(models.Model):
 	messenger_user_id = models.CharField(max_length=200, null=True)
 	first_name = models.CharField(max_length=200, null=True)
@@ -60,6 +142,7 @@ class ChatFuelModel(models.Model):
 	def __str__(self):
 		return self.messenger_user_id
 
+
 class LCProvinceModel(models.Model):
 	country_code = models.CharField(max_length=2, default='VN')
 	code = models.CharField(max_length=5, null=True)
@@ -71,6 +154,7 @@ class LCProvinceModel(models.Model):
 	def __str__(self):
 		return self.province_name
 
+
 class LCDistrictModel(models.Model):
 	country_code = models.CharField(max_length=2, default='VN')
 	province_id = models.IntegerField(null=True)
@@ -81,6 +165,7 @@ class LCDistrictModel(models.Model):
 
 	def __str__(self):
 		return self.district_name
+
 
 class LCWardModel(models.Model):
 	country_code = models.CharField(max_length=2, default='VN')

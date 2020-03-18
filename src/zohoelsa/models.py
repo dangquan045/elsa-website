@@ -39,6 +39,7 @@ class Leads(models.Model):
 	def __str__(self):
 		return self.email
 
+
 ##leads Fake when call CRM fail
 class LeadsFake(models.Model):
 	membership = models.CharField(max_length=300)

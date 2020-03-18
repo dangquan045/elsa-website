@@ -13,13 +13,13 @@ from django.conf import settings
 logger = logging.getLogger('logdna')
 
 
-def get_voucher_json(membership, quantity, discount_percent, discount_code, amt):
+def get_voucher_json(membership, quantity, discount_percent, discount_code, amt, expire_at='30180914'):
     voucher_json = {
         "name": "automated_voucher",
         "type": "subscription",
         "value": str(membership),
         "quantity": int(quantity),
-        "expire_at": '30180914',
+        "expire_at": expire_at,
         "number_of_uses": 1,
         "allow_multiple": True,
         "discount": str(discount_percent),
@@ -139,15 +139,15 @@ def get_voucher(session_token, voucher_json):
         return []
 
 
-def get_voucher_new(membership, quantity, discount_percent, discount_code, amt):
-    return  get_voucher(get_session_token(), get_voucher_json(membership, quantity, discount_percent, discount_code, amt))
+def get_voucher_new(membership, quantity, discount_percent, discount_code, amt, expire_at='30180914'):
+    return  get_voucher(get_session_token(), get_voucher_json(membership, quantity, discount_percent, discount_code, amt, expire_at=expire_at))
     payload = {
         "name": "automated_voucher",
         "type": "subscription",
         "value": str(membership),
         "number_of_uses": 1,
         "allow_multiple": True,
-        "expire_at": '30180914',
+        "expire_at": expire_at,
         "quantity": int(quantity),
         "ts": time.time(),
         "discount": str(discount_percent),
@@ -173,13 +173,13 @@ def get_voucher_new(membership, quantity, discount_percent, discount_code, amt):
         raise Exception('[500] Internal Server Error. Please contact support@elsanow.io')
 
 
-def gen_voucher_list_v0(membership, quantity, discount_percent, discount_code, amt):
+def gen_voucher_list_v0(membership, quantity, discount_percent, discount_code, amt, expire_at='30180914'):
     voucher_json = get_voucher_json(
-            membership, quantity, discount_percent, discount_code, amt)
+            membership, quantity, discount_percent, discount_code, amt, expire_at=expire_at)
     session_token = get_session_token()
     voucher_list = get_voucher(session_token, voucher_json)
     return {membership: voucher_list}
 
 
-def gen_voucher_list(membership, quantity, discount_percent, discount_code, amt):
-    return {membership: get_voucher_new(membership, quantity, discount_percent, discount_code, amt)}
+def gen_voucher_list(membership, quantity, discount_percent, discount_code, amt, expire_at='30180914'):
+    return {membership: get_voucher_new(membership, quantity, discount_percent, discount_code, amt, expire_at=expire_at)}
