@@ -15,10 +15,50 @@
 
     <!-- CSS -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Quicksand:400,700,300' rel='stylesheet' type='text/css">
-    <link rel="stylesheet" href="{% static 'assets/bootstrap/css/bootstrap.min.css' %}">
-            <!-- <link rel="stylesheet" href={% "static /css/form-elements.css"> -->
     <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
     <script src="https://www.google.com/recaptcha/api.js"></script>
+   <!-- JavaScript -->
+    <script src="//cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/alertify.min.js"></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/css/alertify.min.css"/>
+    <!-- Default theme -->
+    <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/css/themes/default.min.css"/>
+
+    <link rel="stylesheet" href="https://cdn.usebootstrap.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+    <style>
+        #dieukhoan {
+            border: lightgray solid 1px;
+            border-radius: 2px;
+            margin-top: 15px;
+            margin-bottom: 15px;
+            padding: 10px;
+        }
+        .g-recaptcha {
+            display:inline-block;
+        }
+        .btn-file {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-file input[type=file] {
+            position: absolute;
+            top: 0;
+            right: 0;
+            min-width: 100%;
+            min-height: 100%;
+            font-size: 100px;
+            text-align: right;
+            filter: alpha(opacity=0);
+            opacity: 0;
+            outline: none;
+            background: white;
+            cursor: inherit;
+            display: block;
+        }
+    </style>
 </head>
 
 <body>
@@ -26,36 +66,16 @@
     <div class="container">
         <div class="row">
             <div class="col-md-12">
-                <h2>Form covid19</h2>
+                <h2>Điền thông tin để nhận mã kích hoạt gói ELSA 3 tháng.</h2>
             </div>
         </div>
         <div class="row" id="form">
             <!-- <form method="POST"> -->
-                <div class="col-md-6">
-                    <h3>Thông tin phụ huynh</h3>
-                        <div class="form-group">
-                            <label for="name_parent">Họ và tên:</label>
-                            <input type="text" class="form-control" name="name_parent" id="name_parent">
-                        </div>
-                        <div class="form-group">
-                            <label for="phone_parent">Số điện thoại:</label>
-                            <input type="text" class="form-control" name="phone_parent" id="phone_parent">
-                        </div>
-                        <div class="form-group">
-                            <label for="address">Khu vực (Tỉnh/Tp):</label>
-                            <input type="address" class="form-control" name="id_address" id="address">
-                        </div>
-                        <div class="form-group">
-                            <label for="email_parent">Email:</label>
-                            <input type="email" class="form-control" name="email_parent" id="email_parent">
-                        </div>
-                     
-
-                </div>
+                
                 <div class="col-md-6">
                     <h3>Thông tin học sinh</h3>
                     <div class="form-group">
-                        <label for="name">Họ và tên:</label>
+                        <label for="name">Họ và tên&ast;:</label>
                         <input type="text" class="form-control" id="name" name="name">
                     </div>
                     <div class="form-group">
@@ -63,34 +83,67 @@
                         <input type="text" class="form-control" id="phone" name="phone">
                     </div>
                     <div class="form-group">
-                        <label for="dob">Năm sinh:</label>
+                        <label for="email">Email (nếu có):</label>
+                        <input type="text" class="form-control" id="email" name="email">
+                    </div>
+                    <div class="form-group">
+                        <label for="dob">Năm sinh&ast;:</label>
                         <input type="text" class="form-control" id="dob" name="dob">
                     </div>
                     <div class="form-group">
-                        <label for="school">Trường:</label>
+                        <label for="school">Trường&ast;:</label>
                         <input type="text" class="form-control" id="school" name="school">
                     </div>
                     <div class="form-group">
-                        <label for="class_mate">Lớp (1-12):</label>
-                        <input type="number" class="form-control" id="class_mate" name="class_mate">
+                        <label for="level">Lớp (1-12)&ast;:</label>
+                        <input type="number" class="form-control" id="level" name="level">
                     </div>
                     <div class="form-group">
-                        <label for="">Đính kèm giấy khai sinh hoặc thẻ học sinh của người thụ hưởng</label>
-                        <input id="image-file" type="file" name="file" />
-                        <input type="text" id="b64_img_url" name="b64_img_url" style="display: none;"/>
+                        <label for="">Đính kèm giấy khai sinh hoặc thẻ học sinh của người thụ hưởng&ast;</label>
+                        <span class="btn btn-default btn-file">
+                            Chọn Ảnh <input id="image-file" type="file" name="file" accept="image/*" />
+                        </span>
+                        <input type="text" id="img" name="img" style="display: none;"/>
                     </div>
-
-                    <div class="g-recaptcha" data-sitekey="6Ld8TwcUAAAAALFGykjpmmSayRog-OpT3PdbzVo0" data-theme="dark"></div>
+                </div>
+                <div class="col-md-6">
+                    <h3>Thông tin phụ huynh</h3>
                     <div class="form-group">
+                        <label for="name_parent">Họ và tên&ast;:</label>
+                        <input type="text" class="form-control" name="name_parent" id="name_parent">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone_parent">Số điện thoại&ast;:</label>
+                        <input type="text" class="form-control" name="phone_parent" id="phone_parent">
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Khu vực (Tỉnh/Tp)&ast;:</label>
+                        <input type="address" class="form-control" name="id_address" id="address">
+                    </div>
+                    <div class="form-group">
+                        <label for="email_parent">Email&ast;:</label>
+                        <input type="email" class="form-control" name="email_parent" id="email_parent">
+                    </div>
+                    
+                    <div class="form-group">
+                        <div class="g-recaptcha" data-sitekey="6Ld8TwcUAAAAALFGykjpmmSayRog-OpT3PdbzVo0" data-theme="dark"></div>
                         <button type="submit" id="_btn_submit" class="btn btn-primary pull-right">Submit</button>
                     </div>
                 </div>
-                
             <!-- </form> -->
         </div>
+        <div id="dieukhoan">
+            <span>Điều khoản và điều kiện:</span>
+            <ul>
+                <li>Mã kích hoạt không được dùng để trao đổi mua bán hoặc quy đổi thành tiền dưới bất kỳ hình thức nào.</li>
+                <li>Mã có thời hạn kích hoạt trong 48 tiếng.</li>
+                <li>Mỗi người giám hộ có thể nhận tối đa 1 mã kich hoạt 3 tháng.</li>
+                <li>ELSA cam kết bảo mật thông tin người dùng.</li>
+                <li>Quà tặng có thể bị tạm hoãn hoặc dừng nếu hệ thống phát hiện dấu hiệu đầu cơ, gian lận từ phía người dùng</li>
+                <li>Nếu xảy ra tranh chấp về quyền lợi, quyết định của ELSA là quyết định cuối cùng.</li>
+            </ul>
+        </div>
     </div>
-    <script src="{% static 'assets/js/jquery-1.11.1.min.js'%}"></script>
-    <script src="{% static 'assets/bootstrap/js/bootstrap.min.js'%}"></script>
     <script>
         $('#image-file').bind('change', function() {
             const fileSize = this.files[0].size/1024/1024;
@@ -102,7 +155,7 @@
                 reader.onloadend = function () {
                     // Since it contains the Data URI, we should remove the prefix and keep only Base64 string
                     var b64 = reader.result.replace(/^data:.+;base64,/, '');
-                    $('#b64_img_url').val(b64);
+                    $('#img').val(b64);
                     
                 };
                 reader.readAsDataURL(file);
@@ -112,34 +165,50 @@
             const rexPhone = /^\(?([0-9]{3})\)?[-. ]?([0-9]{3})[-. ]?([0-9]{4})$/;
             var rexEmail = /^\w+([-+.'][^\s]\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*$/;
             if(!$('#phone_parent').val().match(rexPhone)){
-                alert('Không đúng định dạng số điện thoại của phụ huynh');
+                // alert('Không đúng định dạng số điện thoại của phụ huynh');
+                alertify.alert('Thông tin chưa đúng', 'Không đúng định dạng số điện thoại của phụ huynh!');
                 return
             }
-            if(!$('#phone').val().match(rexPhone)){
-                alert('Không đúng định dạng số điện thoại của học sinh');
-                return
-            }
+            // if(!$('#phone').val().match(rexPhone)){
+            //     alert('Không đúng định dạng số điện thoại của học sinh');
+            //     return
+            // }
             if(!rexEmail.test($('#email_parent').val())) {
-                alert('Không đúng định dạng email của phụ huynh');
+                // alert('Không đúng định dạng email của phụ huynh');
+                alertify.alert('Thông tin chưa đúng', 'Không đúng định dạng email của phụ huynh!');
                 return
             }
-            if($('#email').val() !== '' && !rexEmail.test($('#email').val())) {
-                alert('Không đúng định dạng email của học sinh');
+            // if($('#email').val() !== '' && !rexEmail.test($('#email').val())) {
+            //     alert('Không đúng định dạng email của học sinh');
+            //     return
+            // }
+            if(!$('#img').val()) {
+                // alert('Chưa upload ảnh');
+                alertify.alert('Thông tin chưa đúng', 'Bạn chưa đính kèm ảnh!');
+                return
+            }
+            v = grecaptcha.getResponse()
+            if (!v) {
+                alertify.alert('Thông tin chưa đúng', 'Bạn chưa xác nhận Captcha!');
                 return
             }
 
             const passData = {
-                'name_parent': $('#name_parent').val(),
-                'phone_parent': $('#phone_parent').val(),
+                'name': $('#name_parent').val(),
+                'phone': $('#phone_parent').val(),
                 'address': $('#address').val(),
-                'email_parent': $('#email_parent').val(),
-                'name': $('#name').val(),
-                'phone': $('#phone').val(),
-                'dob': $('#dob').val(),
-                'school': $('#school').val(),
-                'class_mate': $('#class_mate').val(),
-                'b64_img_url': $('#b64_img_url').val(),
+                'email': $('#email_parent').val(),
+                'name_child': $('#name').val(),
+                'phone_child': $('#phone').val(),
+                'email_child': $('#email').val(),
+                'dob_child': $('#dob').val(),
+                'school_child': $('#school').val(),
+                'level_child': $('#level').val(),
+                'image': $('#img').val(),
+                'g-recaptcha-response': v,
             }
+            $('#_btn_submit').button('loading');
+            
             $.ajax({
                 type: "POST",
                 url: '/vi/covid19',
@@ -147,10 +216,17 @@
                 contentType: "application/json; charset=utf-8",
                 dataType: 'json',
                 data: JSON.stringify(passData),
-                success: function (data) {
-                    console.log('Submission was successful.');
+                success: function (data,status,xhr) {
+                    $('#_btn_submit').button('reset');
+                    console.log(data, status);
+                    alertify.alert('Thành công', data.messages, function(){ alertify.success('Ok'); });
                     if( $('#form').find('.g-recaptcha').children('div').length > 0 ) { grecaptcha.reset(); }
-                    if( data.alert != 'error' ) { $('#form').clearForm(); }
+                },
+                error: function(xhr,status,error) {
+                    $('#_btn_submit').button('reset');
+                    // alert(xhr.responseJSON.messages)
+                    alertify.alert('Thông tin chưa đúng', xhr.responseJSON.messages);
+
                 }
             });
         })

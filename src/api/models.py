@@ -72,8 +72,8 @@ class FreeVoucher(models.Model):
 			return None
 
 	@classmethod
-	def query(cls, sms_code, phone):
-		return cls.objects.filter(sms_code=sms_code, phone=phone).values('email', 'name')
+	def query(cls, phone):
+		return sum(cls.objects.filter(phone=phone).values_list('quantity', flat=True))
 
 	@classmethod
 	def get_phone(cls, sms_code):
@@ -98,19 +98,22 @@ class FreeVoucher(models.Model):
 		phone = submit_form.get('phone')
 		if not phone:
 			raise ValueError('Invalid: phone is null')
-
+		if len(phone) < 10 or len(phone) > 11:
+			raise ValueError('Invalid: phone is invalid')
+		if phone[0] == 0:
+			phone = phone[1:]
 		name = submit_form.get('name')
 		email = submit_form.get('email')
 		_image64 = submit_form.pop('image', None)
 		if not _image64:
 			raise ValueError('Invalid: image is null')
 		_submit_form = json.dumps(submit_form)
-		sms_code = f"COVID{str(uuid.uuid4()).replace('-', '')[:8]}"
+		sms_code = f"covid{str(uuid.uuid4()).replace('-', '')[:8]}"
 		try:
 			return cls.objects.create(sms_code=sms_code, phone=phone, email=email, name=name, image=_image64, submit_form=submit_form,
 									  quantity=0)
 		except:
-			sms_code = f"COVID{str(uuid.uuid4()).replace('-', '')[:8]}"
+			sms_code = f"covid{str(uuid.uuid4()).replace('-', '')[:8]}"
 			return cls.objects.create(sms_code=sms_code, phone=phone, email=email, name=name, image=_image64,
 									  submit_form=submit_form,
 									  quantity=0)

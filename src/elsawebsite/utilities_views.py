@@ -10,6 +10,7 @@ import base64
 import pytz
 import re
 
+from api.models import FreeVoucher
 from dhl import utils as dhl
 from .utils import fpt, giaohang, zoho
 from django.views import View
@@ -289,9 +290,9 @@ class RedirectWebView(View):
 
 
 class LandingCovid19View(View):
-    def __init__(self, **kwargs):
-        self._model = ''
-        self._template = 'pages/covid19.html'
+
+    _model = ''
+    _template = 'pages/covid19.html'
 
     def get(self, request):
         context = {}
@@ -307,40 +308,56 @@ class LandingCovid19View(View):
         if not data:
             logger.warning('/vi/covid19 :: No data found')
             return HttpResponse(json.dumps(
-                {'messages': "invalid data", 'error': True}), content_type='application/json', status=400)
+                {'messages': "Thiếu thông tin", 'error': True}), content_type='application/json', status=400)
+
+        # get google captcha
+        CAPTCHA_URL = settings.CAPTCHA_URL
+        values = {
+            'secret': settings.GOOGLE_RECAPTCHA_SECRET_KEY,
+            'response': data.get('g-recaptcha-response', None),
+            'remoteip': request.META.get("REMOTE_ADDR", None),
+        }
+        captcha_response = requests.post(CAPTCHA_URL, params=values)
+        result = json.loads(captcha_response.text)['success']
+        if not result:
+            return HttpResponse(json.dumps(
+                {'messages': "Hãy xác nhận bạn không phải robot", 'error': True}), content_type='application/json', status=400)
 
         try:
-            name_parent = data['name_parent']
-            phone_parent = data['phone_parent']
+            name_parent = data['name']
+            phone_parent = data['phone']
             address = data['address']
-            email_parent = data['email_parent']
-            name = data['name']
-            phone = data['phone']
-            dob = data['dob']
-            school = data['school']
-            class_mate = data['class_mate']
-            file_up = data['b64_img_url']
+            email_parent = data['email']
+            name_child = data['name_child']
+            dob_child = data['dob_child']
+            school_child = data['school_child']
+            level_child = data['level_child']
+            file_up = data['image']
         except Exception as e:
+            logger.exception('LandingCovid19View')
             return HttpResponse(json.dumps({
-                'messages': f'invaild {str(e)}',
+                'messages': 'invaild',
                 'error': True
             }), content_type='application/json', status=400)
 
         if (
-            not name_parent and not phone_parent and not address
-            and not email_parent and not name and not phone
-            and not dob and not school and not file_up and not class_mate
+            not name_parent or not phone_parent or not address
+            or not email_parent or not name_child or not dob_child or not school_child or not file_up or not level_child
         ):
             return HttpResponse(json.dumps({
-                'messages': 'Not found data',
+                'messages': 'Thông tin không đầy đủ. Hãy điền tất cả các trường có dấu * (bắt buộc)',
                 'error': True
             }), content_type='application/json', status=400)
-            
+        try:
+            base64.b64decode(file_up)
+        except:
+            return HttpResponse(json.dumps({
+                'messages': 'Invalid Image',
+                'error': True
+            }), content_type='application/json', status=400)
         # TODO: create add model
-    
-    
-        
+        _ = FreeVoucher.new(data)
         return HttpResponse(json.dumps({
-            'messages': 'Successfully',
+            'messages': f'Nhắn tin theo cú pháp <strong>ELSA {_.sms_code}</strong> gửi đến 8100 bằng số điện thoại phụ huynh để nhận mã kích hoạt (500đ/ tin nhắn)',
             'error': False
         }), content_type='application/json', status=200)
