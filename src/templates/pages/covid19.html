@@ -99,10 +99,12 @@
                         <input type="number" class="form-control" id="level" name="level">
                     </div>
                     <div class="form-group">
-                        <!-- <label for="">Đính kèm giấy khai sinh hoặc thẻ học sinh của người thụ hưởng&ast;</label>
-                        <span class="btn btn-default btn-file">
-                            Chọn Ảnh <input id="image-file" type="file" name="file" accept="image/*" />
-                        </span> -->
+                        {% if up_image %}
+                            <label for="">Đính kèm giấy khai sinh hoặc thẻ học sinh của người thụ hưởng&ast;</label>
+                            <span class="btn btn-default btn-file">
+                                Chọn Ảnh <input id="image-file" type="file" name="file" accept="image/*" />
+                            </span>
+                        {% endif %}
                         <input type="text" id="img" name="img" style="display: none;"/>
                     </div>
                 </div>
@@ -126,7 +128,11 @@
                     </div>
                     
                     <div class="form-group">
-                        <div class="g-recaptcha" data-sitekey="6Ld8TwcUAAAAALFGykjpmmSayRog-OpT3PdbzVo0" data-theme="dark"></div>
+                        {% if captcha %}
+                            <div class="g-recaptcha" data-sitekey="6Ld8TwcUAAAAALFGykjpmmSayRog-OpT3PdbzVo0" data-theme="dark"></div>
+                        {% else %}
+                            <div style="display: none;" class="g-recaptcha" data-sitekey="6Ld8TwcUAAAAALFGykjpmmSayRog-OpT3PdbzVo0" data-theme="dark"></div>
+                        {% endif %}
                         <button type="submit" id="_btn_submit" class="btn btn-primary pull-right">Submit</button>
                     </div>
                 </div>
@@ -162,6 +168,8 @@
             }
         });
         $('#_btn_submit').on('click', () => {
+            var use_captcha = "{{captcha}}" == "True"
+            var up_image = "{{up_image}}" == "True"
             const rexPhone = /^\(?([0-9]{3})\)?[-. ]?([0-9]{3})[-. ]?([0-9]{4})$/;
             var rexEmail = /^\w+([-+.'][^\s]\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*$/;
             if(!$('#phone_parent').val().match(rexPhone)){
@@ -182,16 +190,17 @@
             //     alert('Không đúng định dạng email của học sinh');
             //     return
             // }
-            // if(!$('#img').val()) {
-            //     // alert('Chưa upload ảnh');
-            //     alertify.alert('Thông tin chưa đúng', 'Bạn chưa đính kèm ảnh!');
-            //     return
-            // }
+            if(up_image && !$('#img').val()) {
+                // alert('Chưa upload ảnh');
+                alertify.alert('Thông tin chưa đúng', 'Bạn chưa đính kèm ảnh!');
+                return
+            }
             v = grecaptcha.getResponse()
-            if (!v) {
+            if (use_captcha && !v) {
                 alertify.alert('Thông tin chưa đúng', 'Bạn chưa xác nhận Captcha!');
                 return
             }
+            
 
             const passData = {
                 'name': $('#name_parent').val(),
