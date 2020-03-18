@@ -99,10 +99,10 @@
                         <input type="number" class="form-control" id="level" name="level">
                     </div>
                     <div class="form-group">
-                        <label for="">Đính kèm giấy khai sinh hoặc thẻ học sinh của người thụ hưởng&ast;</label>
+                        <!-- <label for="">Đính kèm giấy khai sinh hoặc thẻ học sinh của người thụ hưởng&ast;</label>
                         <span class="btn btn-default btn-file">
                             Chọn Ảnh <input id="image-file" type="file" name="file" accept="image/*" />
-                        </span>
+                        </span> -->
                         <input type="text" id="img" name="img" style="display: none;"/>
                     </div>
                 </div>
@@ -182,11 +182,11 @@
             //     alert('Không đúng định dạng email của học sinh');
             //     return
             // }
-            if(!$('#img').val()) {
-                // alert('Chưa upload ảnh');
-                alertify.alert('Thông tin chưa đúng', 'Bạn chưa đính kèm ảnh!');
-                return
-            }
+            // if(!$('#img').val()) {
+            //     // alert('Chưa upload ảnh');
+            //     alertify.alert('Thông tin chưa đúng', 'Bạn chưa đính kèm ảnh!');
+            //     return
+            // }
             v = grecaptcha.getResponse()
             if (!v) {
                 alertify.alert('Thông tin chưa đúng', 'Bạn chưa xác nhận Captcha!');

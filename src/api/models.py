@@ -102,11 +102,14 @@ class FreeVoucher(models.Model):
 			raise ValueError('Invalid: phone is invalid')
 		if phone[0] == 0:
 			phone = phone[1:]
+
+		if FreeVoucher.query(phone) >= 1:
+			raise ValueError('Invalid: phone is used')
 		name = submit_form.get('name')
 		email = submit_form.get('email')
 		_image64 = submit_form.pop('image', None)
-		if not _image64:
-			raise ValueError('Invalid: image is null')
+		# if not _image64:
+		# 	raise ValueError('Invalid: image is null')
 		_submit_form = json.dumps(submit_form)
 		sms_code = f"covid{str(uuid.uuid4()).replace('-', '')[:8]}"
 		try:
