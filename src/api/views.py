@@ -15,6 +15,7 @@ from api.models import (
     LCDistrictModel, LCWardModel
 )
 from elsawebsite.baseviews import BasePaymentViewVN, MultiMembership
+from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 import hashlib
 import json
 import logging
@@ -211,6 +212,66 @@ class SMSFreeCode(SmsService):
             logger.exception('SMSFreeCode')
             return HttpResponse(json.dumps(
                 {"msg": str(e)}), content_type='application/json', status=400)
+
+
+# Create your views here.
+class ModelFreeVoucherView(View):
+    _model = FreeVoucher
+    _template = 'vn/free_voucher.html'
+
+    def process_paginator(self, leads_fake, page, page_size):
+        paginator = Paginator(leads_fake, page_size)
+
+        try:
+            data = paginator.page(page)
+        except PageNotAnInteger:
+            data = paginator.page(1)
+        except EmptyPage:
+            data = paginator.page(paginator.num_pages)
+
+        return data
+
+    def get_rows(self, request):
+        page = request.GET.get('page', 1)
+        page_size = request.GET.get('page_size', 10)
+
+        rows = self._model.objects.all()
+
+        if len(rows) == 0:
+            return []
+
+        data = self.process_paginator(rows, page, page_size)
+
+        return data
+
+    def get(self, request):
+        context = {
+            'title': 'Free Voucher',
+            'description': 'Free voucher - support covid19',
+            'keys': ['sms_code', 'phone', 'email', 'name', 'voucher']
+        }
+        rows = self.get_rows(request)
+        context['rows'] = rows
+        return render(request, self._template, context)
+
+    def post(self, request):
+        context = {
+            'title': 'Free Voucher',
+            'description': 'Free voucher - support covid19'
+        }
+        query = request.POST.get('query', '')
+
+        rows = self._model.objects.all()
+
+        if '@' in query:
+            rows = rows.filter(email=query)
+
+        if len(query) in [9, 10, 11]:
+            rows = rows.filter(phone=query)
+
+        context['rows'] = self.process_paginator(rows, 1, 20)
+
+        return render(request, self._template, context)
 
 
 class WebhookZoho(View):

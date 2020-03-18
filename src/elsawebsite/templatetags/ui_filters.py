@@ -54,10 +54,16 @@ def convert_discount_price(value, country):
 
 @register.filter()
 def currency(value, currency):
-    switcher ={
+	switcher ={
         'vnd': lambda value: "%s Đ" % (value),
         'usd': lambda value: "$%s" % (value),
         'jpy': lambda value: "¥%s" % (value),
         'Rp': lambda value: "Rp %s" % (value),
     }
-    return switcher.get(currency)(value)
+	return switcher.get(currency)(value)
+
+
+@register.filter()
+def get_item(obj, field_name):
+	return getattr(obj, field_name)
+
