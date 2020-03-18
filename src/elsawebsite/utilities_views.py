@@ -306,7 +306,7 @@ class LandingCovid19View(View):
             data = request.POST.dict()
 
         if not data:
-            logger.warning('/vi/covid19 :: No data found')
+            logger.warning('LandingCovid19View :: No data found')
             return HttpResponse(json.dumps(
                 {'messages': "Thiếu thông tin", 'error': True}), content_type='application/json', status=400)
 
@@ -348,16 +348,35 @@ class LandingCovid19View(View):
                 'messages': 'Thông tin không đầy đủ. Hãy điền tất cả các trường có dấu * (bắt buộc)',
                 'error': True
             }), content_type='application/json', status=400)
-        try:
-            base64.b64decode(file_up)
-        except:
-            return HttpResponse(json.dumps({
-                'messages': 'Invalid Image',
+        # try:
+        #     base64.b64decode(file_up)
+        # except:
+        #     return HttpResponse(json.dumps({
+        #         'messages': 'Invalid Image',
+        #         'error': True
+        #     }), content_type='application/json', status=400)
+        # TODO: create add model
+        if FreeVoucher.query(phone_parent) >= 1:
+            HttpResponse(json.dumps({
+                'messages': 'Số điện thoại đã nhận được mã kích hoạt, không thể nhận thêm. Cảm ơn bạn!',
                 'error': True
             }), content_type='application/json', status=400)
-        # TODO: create add model
-        _ = FreeVoucher.new(data)
-        return HttpResponse(json.dumps({
-            'messages': f'Nhắn tin theo cú pháp <strong>ELSA {_.sms_code}</strong> gửi đến 8100 bằng số điện thoại phụ huynh để nhận mã kích hoạt (500đ/ tin nhắn)',
-            'error': False
-        }), content_type='application/json', status=200)
+        try:
+            _ = FreeVoucher.new(data)
+            return HttpResponse(json.dumps({
+                'messages': f'Nhắn tin theo cú pháp <strong>ELSA {_.sms_code}</strong> gửi đến 8100 bằng '
+                            f'số điện thoại phụ huynh để nhận mã kích hoạt vào email/tin nhắn (500đ/ tin nhắn)',
+                'error': False
+            }), content_type='application/json', status=200)
+        except ValueError as e:
+            if str(e) == 'Invalid: phone is used':
+                messages = 'Số điện thoại đã nhận được mã kích hoạt, không thể nhận thêm. Cảm ơn bạn!'
+            else:
+                # messages = 'Số điện thoại hoặc ảnh không đúng!'
+                messages = 'Số điện thoại không đúng!'
+            HttpResponse(json.dumps({
+                'messages': messages,
+                'error': True
+            }), content_type='application/json', status=400)
+        except:
+            logger.exception('LandingCovid19View')
