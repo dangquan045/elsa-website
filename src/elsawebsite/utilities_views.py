@@ -342,7 +342,8 @@ class LandingCovid19View(View):
 
         if (
             not name_parent or not phone_parent or not address
-            or not email_parent or not name_child or not dob_child or not school_child or not file_up or not level_child
+            or not email_parent or not name_child or not dob_child or not school_child  or not level_child
+                # or not file_up
         ):
             return HttpResponse(json.dumps({
                 'messages': 'Thông tin không đầy đủ. Hãy điền tất cả các trường có dấu * (bắt buộc)',
