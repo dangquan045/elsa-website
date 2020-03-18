@@ -137,9 +137,9 @@ class FPTGetCode(SmsService):
 
 class SMSFreeCode(SmsService):
     @staticmethod
-    def equal(phone_1, phone_2):
-        tmp = phone_1[-8:]
-        if tmp != phone_2[-len(tmp):]:
+    def equal(phone_sms, phone_db):
+        tmp = phone_sms[-9:]
+        if tmp != phone_db[-len(tmp):]:
             return False
         return True
 
@@ -176,7 +176,7 @@ class SMSFreeCode(SmsService):
 
             if not self.check_phone(phone_param):
                 return HttpResponse(json.dumps(
-                    {"msg": "phone must be 10 digits"}), content_type='application/json', status=400)
+                    {"msg": "phone too long"}), content_type='application/json', status=400)
 
             user = self.get_info(content_sms, phone_param)
             if user.quantity >= 1:
@@ -189,6 +189,9 @@ class SMSFreeCode(SmsService):
             if not user.still_effective():
                 return HttpResponse(json.dumps(
                     {"msg": "expired"}), content_type='application/json', status=400)
+            if FreeVoucher.query(user.phone) >= 1:
+                return HttpResponse(json.dumps(
+                    {"msg": "reach limit"}), content_type='application/json', status=400)
 
             prefix = 'COVID'
             discount_code = prefix
@@ -431,6 +434,7 @@ class IntegrationChatBotView(View):
             return HttpResponse(json.dumps(
                 {'msg': str(e)}), content_type='application/json', status=500)
 
+
 class LocationProvinceView(View):
     def get(self, request):
         country = request.GET.get('country', 'VN')
@@ -456,6 +460,7 @@ class LocationProvinceView(View):
             'resp': data,
             'messsages': 'Successfully'
         }), content_type='application/json', status=200)
+
 
 class LocationDistrictView(View):
     def get(self, request):
@@ -486,6 +491,7 @@ class LocationDistrictView(View):
             'resp': data,
             'messsages': 'Successfully'
         }), content_type='application/json', status=200)
+
 
 class LocationWardView(View):
     def get(self, request):
