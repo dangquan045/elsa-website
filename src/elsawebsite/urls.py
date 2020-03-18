@@ -260,6 +260,7 @@ urlpatterns += i18n_patterns(
     url(r"^day7special$", promotion_views.Day7SpecialEN.as_view(), name="day7special-en"),
     url(r"^welcomespecial$", promotion_views.WelcomeSpecialEN.as_view(), name="welcomespecial"),
     url(r"^inf$", landing_views.LandingPageDiscount.as_view(), name="inf"),
+    url(r"^covid19$", utilities_views.LandingCovid19View.as_view(), name="landing-covid19"),
 ) + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
 
 # admin reset password
