@@ -65,7 +65,7 @@ RUN manage.py migrate
 CMD [ \
         "gunicorn", \
         "--name", "elsa-website", \
-        "--workers", "2", \
+        "--workers", "24", \
         "--worker-class", "gevent", \
         "--bind", "0.0.0.0:8000", \
         "--log-level", "info", \
