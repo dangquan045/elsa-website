@@ -206,7 +206,10 @@ class SMSFreeCode(SmsService):
             expire_at = d.strftime('%Y%m%d')
             voucher_dict = voucher_util.gen_voucher_list(membership_param, quantity, discount_percent, discount_code, amt,
                                                          expire_at=expire_at)
-            self.send_email(user.name, user.email, self.list_from_dict(voucher_dict, True, 'vi'), discount_code, 'VN')
+            try:
+                self.send_email(user.name, user.email, self.list_from_dict(voucher_dict, True, 'vi'), discount_code, 'VN')
+            except:
+                logger.exception(f"Send email error {(user.name, user.email, self.list_from_dict(voucher_dict, True, 'vi'), discount_code, 'VN')}")
             user.save_voucher(voucher_dict[membership_param][0])
             return HttpResponse(json.dumps(
                 {'voucher': voucher_dict[membership_param][0]}), content_type='application/json', status=200)
