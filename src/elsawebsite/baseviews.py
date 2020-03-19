@@ -253,17 +253,6 @@ class BasePaymentView(BaseView):
         """For email template"""
         return discount.bonus(price_reducing_code, membership)
 
-    def send_email_backup(self, subject, text_content, to_list, html_content):
-        with  get_connection(host=settings.EMAIL_HOST_BACKUP,
-                             port=settings.EMAIL_PORT_BACKUP,
-                             username=settings.EMAIL_HOST_USER_BACKUP,
-                             password=settings.EMAIL_PASSWORD_BACKUP,
-                             use_tls=settings.EMAIL_USE_TLS) as connection:
-            send_mail(subject, text_content, settings.EMAIL_HOST_USER_BACKUP, to_list, fail_silently=False,
-                      auth_user=settings.EMAIL_HOST_USER_BACKUP,
-                      auth_password=settings.EMAIL_PASSWORD_BACKUP,
-                      connection=connection, html_message=html_content)
-
     def send_email(self, name, to_email, voucher_list, discount_code, country, **kwargs):
         try:
             if country == 'VN':
@@ -283,17 +272,17 @@ class BasePaymentView(BaseView):
             to_list = [to_email, self.to_email]
             text_content = plaintext.render(d)
             html_content = htmly.render(d)
-            msg = EmailMultiAlternatives(subject, text_content, from_email, to_list)
-            msg.attach_alternative(html_content, "text/html")
             try:
-                msg.send()
+                email.send_mail_v2(to_list, subject, text_content, html_content)
             except Exception as e:
                 logger.exception("Send Email failed")
                 try:
-                    email.send_mail_v2(to_list, subject, text_content, html_content)
+                    email.send_mail(to_list, subject, text_content)
                 except Exception as e:
                     logger.exception("Send Email failed")
-                    email.send_mail(to_list, subject, text_content)
+                    msg = EmailMultiAlternatives(subject, text_content, from_email, to_list)
+                    msg.attach_alternative(html_content, "text/html")
+                    msg.send()
         except Exception as e:
             logger.exception("Send Email failed")
 
