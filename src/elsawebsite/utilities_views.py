@@ -293,6 +293,7 @@ class LandingCovid19View(View):
     up_image = True
     save_image = False
     captcha = True
+    captcha_server = False
     _model = ''
     _template = 'pages/covid19.html'
 
@@ -307,7 +308,7 @@ class LandingCovid19View(View):
         try:
             data = json.loads(request.body.decode('utf-8'))
         except Exception as e:
-            print(str(e))
+            logger.warning(f"LandingCovid19View: can't decode body, use POST {request.POST.dict()}")
             data = request.POST.dict()
 
         if not data:
@@ -316,7 +317,7 @@ class LandingCovid19View(View):
                 {'messages': "Thiếu thông tin", 'error': True}), content_type='application/json', status=400)
 
         # get google captcha
-        if self.captcha:
+        if self.captcha and self.captcha_server:
             CAPTCHA_URL = settings.CAPTCHA_URL
             values = {
                 'secret': settings.GOOGLE_RECAPTCHA_SECRET_KEY,
