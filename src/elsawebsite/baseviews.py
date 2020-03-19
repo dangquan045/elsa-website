@@ -6,6 +6,7 @@ from django.http import HttpResponseRedirect, HttpResponse
 from django.shortcuts import render
 from django.utils.http import is_safe_url
 
+from elsawebsite.utils import email
 from elsawebsite.discount_plan import DiscountFirst, DiscountSecond
 from .exception import *
 from helper import profile as pf
@@ -272,9 +273,14 @@ class BasePaymentView(BaseView):
             html_content = htmly.render(d)
             msg = EmailMultiAlternatives(subject, text_content, from_email, to_list)
             msg.attach_alternative(html_content, "text/html")
-            msg.send()
+            try:
+                msg.send()
+            except Exception as e:
+                email.send_mail(to_list, subject, text_content)
+                logger.exception("Send Email failed")
         except Exception as e:
             logger.exception("Send Email failed")
+            # raise e
 
     def post_to_dynamodb(self, tx, discount_percent, voucher_list, customer_email, discount_code, membership):
         voucher_util.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, discount_code, membership)
