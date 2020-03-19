@@ -35,7 +35,7 @@ body {
     font-family: 'Rounded_Regular';
 }
 .header{
-    background-image: url('../../img/covid-19/background.svg');
+    background-image: url('../../img/covid-19/background-covid.svg');
     background-size: 100%;
     background-repeat: no-repeat;
     height: 500px;
