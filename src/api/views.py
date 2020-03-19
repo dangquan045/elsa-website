@@ -159,7 +159,7 @@ class SMSFreeCode(SmsService):
         logger.info(f'SMSFreeCode: {request.body}')
         try:
             data = json.loads(request.body.decode('utf-8'))
-            content_sms = data["content_sms"]
+            content_sms = data["content_sms"].lower()
             hash_param = data["hash"]
             phone_param = data["phone"]
             # membership_param = data.get("membership", 'three_months_credit')
