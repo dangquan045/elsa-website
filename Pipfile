@@ -24,6 +24,7 @@ psycopg2-binary="*"
 django-cors-headers="*"
 django-ratelimit = "*"
 django-ipware = "*"
+sendgrid = "*"
 
 [dev-packages]
 
