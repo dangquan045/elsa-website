@@ -26,9 +26,12 @@ time, mark, audio, video {
  vertical-align:baseline;
  background:transparent;
 }
+a:hover{
+    text-decoration: none;
+}
 body {
     line-height:1;
-    background: #F4F6F7;
+    background: #fff;
     font-family: 'Rounded_Regular';
 }
 .header{
@@ -40,43 +43,159 @@ body {
 .logo h1 {
     padding: 20px 40px;
 }
-.box--plan{
-    width: 100%;
-}
-.list--plan{
-    width: 100%;
-    float: left;
-}
-.list--plan li:first-child, .list--plan li:last-child{
-    width: 10%;
-    float: left;
+.learning {
     text-align: center;
-}
-.list--plan li:nth-child(2), .list--plan li:nth-child(4){
-    width: 15%;
-    float: left;
-    text-align: center;
-}
-.list--plan li:nth-child(3) {
-    width: 25%;
-    float: left;
-    text-align: center;
-}
-.list--plan li img{
-    width: 100%;
-}
-.list--plan li {
-    height: 300px;
-    margin: 20px;
+    padding-top: 56px;
+    padding-bottom: 56px;
+    background: #fff;
     position: relative;
 }
-.list--plan li img {
-    max-height: 100%;
-    max-width: 100%;
+.learning .title h3 {
+    font-family: 'Rounded_Bold';
+    color: #171F48;
+    font-size: 40px;
+    line-height: 56px;
+}
+.learning .description p {
+    font-family: 'Rounded_Regular';
+    color: #171F48;
+    font-size: 16px;
+    line-height: 32px;
+}
+.learning .description {
+    padding: 24px 0;
+}
+.learning .description p:nth-child(2) {
+    padding: 30px 0;
+}
+.learning .description p b {
+    font-family: 'Rounded_Bold';
+    color: #000;
+}
+.learning .request {
+    margin-top: 50px;
+}
+.learning .request .button {
+    font-family: 'Rounded_Bold';
+    font-size: 16px;
+    line-height: 24px;
+    color: #fff;
+    background: linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%);
+    box-shadow: 0px 8px 18px rgba(66, 150, 255, 0.26);
+    border-radius: 40px;
+    padding: 24px 33px;
+}
+.learning #shape {
     position: absolute;
     top: 0;
+    right: 0;
+}
+.learning #ellipse {
+    position: absolute;
     bottom: 0;
     left: 0;
-    right: 0;
-    margin: auto;
+}
+.learning #rectangle_yellow {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    width: 75px;
+}
+.new_to_elsa {
+    padding: 70px;
+    background-color: #fff;
+}
+.new_to_elsa h3 {
+    font-size: 40px;
+    line-height: 56px;
+    color: #171F48;
+    font-family: 'Rounded_Bold';
+    margin-bottom: 23px;
+}
+.new_to_elsa p {
+    font-family: 'Rounded_Regular';
+    font-size: 16px;
+    line-height: 32px;
+    color: #171F48;
+    padding-bottom: 30px;
+}
+.new_to_elsa img {
+    width: 100%;
+}
+/* end part 1 */
+
+
+/* responsive */
+@media (max-width: 720px) {
+    .new_to_elsa iframe {
+        width: 100%;
+        margin-top: 20px;
+    }
+    .header{
+        height: 245px;
+    }
+    .learning {
+        padding-top: 40px;
+        padding-bottom: 40px;
+
+    }
+    .learning .title h3 {
+        font-size: 25px;
+        line-height: 40px;
+    }
+    .learning .description p:nth-child(2) {
+        padding: 20px 0;
+    }
+    .new_to_elsa {
+        padding: 50px 0;
+    }
+    .new_to_elsa h3 {
+        font-size: 25px;
+        line-height: 40px;
+
+    }
+    .new_to_elsa p {
+        padding-bottom: 25px;
+    }
+}
+@media (max-width: 480px) {
+    .header {
+        height: 185px;
+    }
+    .logo h1 {
+        padding: 10px 20px;
+    }
+    .logo img {
+        width: 100px;
+    }
+    .learning {
+        padding-top: 30px;
+        padding-bottom: 30px;
+    }
+    .learning .title h3, .new_to_elsa h3 {
+        font-size: 20px;
+        line-height: 35px;
+    }
+    .learning .description p, .new_to_elsa p {
+        font-size: 15px;
+        line-height: 32px;
+    }
+    .learning #ellipse {
+        width: 50px;
+    }
+    .learning #rectangle_yellow {
+        width: 25px;
+    }
+    .learning .request .button {
+        padding: 10px 15px;
+    }
+    .new_to_elsa {
+        padding: 30px 0;
+    }
+    
+}
+@media (max-width: 480px) {
+    .header{
+        height: 145px;
+    }
 }

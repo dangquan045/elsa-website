@@ -8,12 +8,7 @@
     <!-- Latest compiled and minified CSS -->
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
     <link rel="stylesheet" href="{% static 'assets/css/covid-19/style.css' %}">
-    <!-- jQuery library -->
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-    <!-- Popper JS -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
-    <!-- Latest compiled JavaScript -->
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
+
 </head>
 <body>
     <section class="header">
@@ -25,32 +20,73 @@
                     </h1>
                 </div>
             </div>
+
+        </div>
+    </section>
+    <section class="learning">
+        <img src="{% static 'assets/img/covid-19/shape.svg'%}" id="shape" alt="shape">
+        <div class="container-fluid">
             <div class="row">
-                <div class="col-md-8 offset-md-2 box--plan">
-                    <ul class="list--plan">
-                        <li>
-                            <img src="{% static 'assets/img/covid-19/plan-1.svg'%}" alt="plan-1">
-                        </li>
-                        <li>
-                            <img src="{% static 'assets/img/covid-19/plan-2.svg'%}" alt="plan-2">
-                        </li>
-                        <li>
-                            <img src="{% static 'assets/img/covid-19/earth.svg'%}" alt="earth">
-                        </li>
-                        <li>
-                            <img src="{% static 'assets/img/covid-19/plan-3.svg'%}" alt="plan-3">
-                        </li>
-                        <li>
-                            <img src="{% static 'assets/img/covid-19/plan-4.svg'%}" alt="plan-4">
-                        </li>
-                    </ul>
-
-                    
+                <div class="col-md-8 offset-md-2 title">
+                    <h3>
+                        Never Stop Learning and Growing
+                    </h3>
                 </div>
-               
-
+            </div>
+            <div class="row">
+                <div class="col-md-6 offset-md-3 col-sm-8 offset-sm-2 description">
+                    <p>ELSA’s mission since launch has always been about helping students improve their English speaking skills. Whether it’s passing an exam, landing a job, or making new friends around the world, ELSA is built to help you realize your goals. During these uncertain times, we maintain our unwavering commitment to supporting students in the best way that we can.</p>
+                    <p>As schools remain closed and education continues to be disrupted, we’re offering <b>ELSA PRO for free to all K-12 students</b> globally. Even though this is a challenging time for all of us, we believe it is important that we lead boldly with our values.</p>
+                    <p>If you are a student, you can redeem your ELSA subscription using your student email address. </p>
+                    <p>If you are an educator and would like free ELSA PRO access for your students, please email us at support@elsanow.io instead.</p>
+                </div>
+            </div>
+            <div class="row request">
+                <div class="col-md-6 offset-md-3 ">
+                    <a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLSc-XT5Mw5jc8CRuWif2nXigYDKN6Ckpz7MbUwFUokcSLDOLWw/viewform" target="_blank">Request free ELSA PRO access</button>
+                </div>
+            </div>
+        </div>
+        <img src="{% static 'assets/img/covid-19/ellipse.svg'%}" id="ellipse" alt="ellipse">
+        <img src="{% static 'assets/img/covid-19/rectangle_yellow.svg'%}" id="rectangle_yellow" alt="rectangle_yellow">
+    </section>
+    <section class="new_to_elsa">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-4 offset-md-1">
+                    <h3 class="title">
+                        New to ELSA
+                    </h3>
+                    <p>
+                        ELSA (English Learning Speaking Assistant) is one of the world’s most advanced English pronunciation AI apps. Since our launch in 2016, we’ve helped over 7 million people speak American English naturally and confidently.
+                    </p>
+                    <p>
+                        ELSA is free for everyone and available for download on the AppStore and on Google Play.
+                    </p>
+                    <div class="row">
+                        <div class="col-6">
+                            <a href="https://apps.apple.com/us/app/elsa-speak-accent-reduction/id1083804886" target="__blank">
+                                <img src="{% static 'assets/img/covid-19/apple.svg'%}" id="apple" alt="apple">
+                            </a>
+                        </div>
+                        <div class="col-6">
+                            <a href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa&hl=en_US">
+                                <img src="{% static 'assets/img/covid-19/google.svg'%}" id="google" alt="google">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-5">
+                    <iframe width="634" height="394" src="https://app.animaker.com/video?e=N8I4JG12AH7P9PGE" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
             </div>
         </div>
     </section>
+    <!-- jQuery library -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <!-- Popper JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+    <!-- Latest compiled JavaScript -->
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
 </body>
 </html>
