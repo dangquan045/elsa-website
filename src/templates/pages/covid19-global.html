@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELSA - Covid19 Global</title>
+    <!-- Latest compiled and minified CSS -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{% static 'assets/css/covid-19/style.css' %}">
+    <!-- jQuery library -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <!-- Popper JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+    <!-- Latest compiled JavaScript -->
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
+</head>
+<body>
+    <section class="header">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-12 logo">
+                    <h1>
+                        <a href="/"><img src="{% static 'assets/img/covid-19/logo.svg'%}" alt="logo"></a>
+                    </h1>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-8 offset-md-2 box--plan">
+                    <ul class="list--plan">
+                        <li>
+                            <img src="{% static 'assets/img/covid-19/plan-1.svg'%}" alt="plan-1">
+                        </li>
+                        <li>
+                            <img src="{% static 'assets/img/covid-19/plan-2.svg'%}" alt="plan-2">
+                        </li>
+                        <li>
+                            <img src="{% static 'assets/img/covid-19/earth.svg'%}" alt="earth">
+                        </li>
+                        <li>
+                            <img src="{% static 'assets/img/covid-19/plan-3.svg'%}" alt="plan-3">
+                        </li>
+                        <li>
+                            <img src="{% static 'assets/img/covid-19/plan-4.svg'%}" alt="plan-4">
+                        </li>
+                    </ul>
+
+                    
+                </div>
+               
+
+            </div>
+        </div>
+    </section>
+</body>
+</html>

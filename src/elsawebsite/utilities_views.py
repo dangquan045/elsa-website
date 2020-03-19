@@ -394,3 +394,9 @@ class LandingCovid19View(View):
                 'messages': 'Server Error',
                 'error': True
             }), content_type='application/json', status=400)
+
+class LandingCovid19GlobalView(View):
+    _template = 'pages/covid19-global.html'
+    
+    def get(self, request):
+        return render(request, self._template)

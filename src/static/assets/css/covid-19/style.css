@@ -1,0 +1,82 @@
+@font-face {
+    font-family: 'Rounded_Bold';
+    src:  url('../fonts/covid-19/SF-Pro-Rounded-Bold.ttf');
+}
+@font-face {
+    font-family: 'Rounded_Regular';
+    src:  url('../fonts/covid-19/SF-Pro-Rounded-Regular.ttf');
+}
+html, body, div, span, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+abbr, address, cite, code,
+del, dfn, em, img, ins, kbd, q, samp,
+small, strong, sub, sup, var,
+b, i,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, figcaption, figure, 
+footer, header, hgroup, menu, nav, section, summary,
+time, mark, audio, video {
+ margin:0;
+ padding:0;
+ border:0;
+ outline:0;
+ font-size:100%;
+ vertical-align:baseline;
+ background:transparent;
+}
+body {
+    line-height:1;
+    background: #F4F6F7;
+    font-family: 'Rounded_Regular';
+}
+.header{
+    background-image: url('../../img/covid-19/background.svg');
+    background-size: 100%;
+    background-repeat: no-repeat;
+    height: 500px;
+}
+.logo h1 {
+    padding: 20px 40px;
+}
+.box--plan{
+    width: 100%;
+}
+.list--plan{
+    width: 100%;
+    float: left;
+}
+.list--plan li:first-child, .list--plan li:last-child{
+    width: 10%;
+    float: left;
+    text-align: center;
+}
+.list--plan li:nth-child(2), .list--plan li:nth-child(4){
+    width: 15%;
+    float: left;
+    text-align: center;
+}
+.list--plan li:nth-child(3) {
+    width: 25%;
+    float: left;
+    text-align: center;
+}
+.list--plan li img{
+    width: 100%;
+}
+.list--plan li {
+    height: 300px;
+    margin: 20px;
+    position: relative;
+}
+.list--plan li img {
+    max-height: 100%;
+    max-width: 100%;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    margin: auto;
+}
