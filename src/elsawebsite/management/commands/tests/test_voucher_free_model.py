@@ -10,5 +10,8 @@ class Command(BaseCommand):
         pass
 
     def handle(self, *args, **options):
-        d = FreeVoucher.query('84988034925')
-        print(d)
+        # d = FreeVoucher.query('0814538798')
+        # print(d)
+
+        x = FreeVoucher.get('covid8c7a921a')
+        print(x.still_effective())

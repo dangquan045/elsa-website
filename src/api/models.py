@@ -83,7 +83,7 @@ class FreeVoucher(models.Model):
 			return None
 
 	def still_effective(self):
-		if timezone.now() > self.expire:
+		if timezone.now() - timedelta(days=2) > self.expire:
 			return False
 		return True
 
