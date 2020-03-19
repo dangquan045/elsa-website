@@ -1,0 +1,138 @@
+@font-face {
+    font-family: 'Rounded_Bold';
+    src:  url('../fonts/covid-19/SF-Pro-Rounded-Bold.ttf');
+}
+@font-face {
+    font-family: 'Rounded_Regular';
+    src:  url('../fonts/covid-19/SF-Pro-Rounded-Regular.ttf');
+}
+html, body, div, span, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+abbr, address, cite, code,
+del, dfn, em, img, ins, kbd, q, samp,
+small, strong, sub, sup, var,
+b, i,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, figcaption, figure, 
+footer, header, hgroup, menu, nav, section, summary,
+time, mark, audio, video {
+ margin:0;
+ padding:0;
+ border:0;
+ outline:0;
+ font-size:100%;
+ vertical-align:baseline;
+ background:transparent;
+}
+a:hover{
+    text-decoration: none;
+}
+body {
+    line-height:1;
+    background: #fff;
+    font-family: 'Rounded_Regular';
+}
+.header{
+    background-image: url('../../img/covid-19/background-covid.svg');
+    max-height: 500px;
+    height: 50%;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+}
+.logo h1 {
+    padding: 20px 40px;
+}
+section {
+    padding-bottom: 56px;
+}
+
+.learning #shape {
+    position: absolute;
+    top: 0;
+    right: 0;
+}
+.learning #ellipse {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+.learning #rectangle_yellow {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    width: 75px;
+}
+.new_to_elsa img {
+    width: 100%;
+}
+/* end part 1 */
+
+
+/* responsive */
+@media (max-width: 720px) {
+    .new_to_elsa iframe {
+        margin-top: 20px;
+        width: 100vw;
+        position: relative;
+        left: calc(-50vw + 50%);
+    }
+    .header{
+        height: 245px;
+    }
+    section {
+        padding-bottom: 40px;
+    }
+    .h1 {
+        font-size: 25px;
+        line-height: 40px;
+    }
+    .new_to_elsa {
+        padding: 50px 0;
+    }
+    .h1 {
+        font-size: 25px;
+        line-height: 40px;
+
+    }
+    .new_to_elsa p {
+        padding-bottom: 25px;
+    }
+}
+@media (max-width: 480px) {
+    .header {
+        height: 185px;
+    }
+    .logo h1 {
+        padding: 10px 20px;
+    }
+    .logo img {
+        width: 100px;
+    }
+    section {
+        padding-bottom: 30px;
+    }
+    
+    .learning #ellipse {
+        width: 50px;
+    }
+    .learning #rectangle_yellow {
+        width: 25px;
+    }
+    .button {
+        padding: 10px 15px;
+    }
+    .new_to_elsa {
+        padding: 30px 0;
+    }
+    
+}
+@media (max-width: 480px) {
+    .header{
+        height: 145px;
+    }
+
+}
