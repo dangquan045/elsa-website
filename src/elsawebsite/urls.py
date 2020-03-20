@@ -224,6 +224,7 @@ urlpatterns = [
 
     url(r"^covid19-vn$", utilities_views.LandingCovid19View.as_view(), name="landing-covid19"),
     url(r"^covid19$", utilities_views.LandingCovid19GlobalView.as_view(), name="covid19-global"),
+    url(r"^covid19-id$", utilities_views.LandingCovid19IndoView.as_view(), name="covid19-id"),
 
 
     # url(r"^v2/home", views.Homev2.as_view(), name="v2-home"),

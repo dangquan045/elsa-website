@@ -1,4 +1,5 @@
 {% load static %}
+{% load i18n %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -80,23 +81,23 @@
                 <div class="col-md-12">
                     <div class="elsa-mission self-center">
                         <h1 class="mb24">
-                            Keep Learning with ELSA
+                            {% trans 'Keep Learning with ELSA' %}
                         </h1>
                         <br>
-                        <h2 class="mb24">Free access to English language app for K-12 students</h2>
-                        <p class="mb40">ELSA’s mission since launch has always been about helping students improve their English speaking skills. Whether it’s passing an exam, landing a job, or making new friends around the world, ELSA is built to help you realize your goals. During these uncertain times, we maintain our unwavering commitment to supporting students in the best way that we can.</p>
-                        <p class="mb40">As schools remain closed and education continues to be disrupted, we’re offering <b>ELSA PRO for free to all K-12 students globally</b>. Even though this is a challenging time for all of us, we believe it is important that we lead boldly with our values.</p>
-                        <p>If you are a <b>student</b>, you can redeem your ELSA subscription using your student email address.</p>
-                        <p>If you are an <b>educator</b> and would like free ELSA PRO access for your students, please email us at <a href="mailto:support@elsanow.io?subject=ELSA PRO for free to all K-12 students globally">support@elsanow.io</a> instead.</p>
+                        <h2 class="mb24">{% trans 'Free access to English language app for K-12 students' %}</h2>
+                        <p class="mb40">{% trans 'ELSA’s mission since launch has always been about helping students improve their English speaking skills. Whether it’s passing an exam, landing a job, or making new friends around the world, ELSA is built to help you realize your goals. During these uncertain times, we maintain our unwavering commitment to supporting students in the best way that we can.' %}</p>
+                        <p class="mb40">{% trans 'As schools remain closed and education continues to be disrupted, we’re offering <b>ELSA PRO for free to all K-12 students globally</b>. Even though this is a challenging time for all of us, we believe it is important that we lead boldly with our values.' %}</p>
+                        <p>{% trans 'If you are a <b>student</b>, you can redeem your ELSA subscription using your student email address.' %}</p>
+                        <p>{% trans 'If you are an <b>educator</b> and would like free ELSA PRO access for your students, please email us at <a href="mailto:support@elsanow.io?subject=ELSA PRO for free to all K-12 students globally">support@elsanow.io</a> instead.' %}</p>
                         <br>
-                        <h3>Let's #Keeplearning together</h3>
+                        <h3>{% trans "Let's #Keeplearning together" %}</h3>
                     </div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-12">
                     <div class="elsa-mission self-center">
-                        <a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLSc-XT5Mw5jc8CRuWif2nXigYDKN6Ckpz7MbUwFUokcSLDOLWw/viewform" target="_blank">Request free ELSA PRO access</a>
+                        <a class="button" href="{{google_form|default:'https://docs.google.com/forms/d/e/1FAIpQLSc-XT5Mw5jc8CRuWif2nXigYDKN6Ckpz7MbUwFUokcSLDOLWw/viewform'}}" target="_blank">{% trans 'Request free ELSA PRO access' %}</a>
                     </div>
                 </div>
             </div>
@@ -110,14 +111,14 @@
                 <div class="col-md-6 part_1">
                     <div class="text-xxx">
                         <h1 class="title">
-                            New to ELSA?
+                            {% trans 'New to ELSA?' %}
                         </h1>
                         <br>
                         <p class="mb40">
-                            ELSA (English Learning Speaking Assistant) is one of the world’s most advanced English pronunciation AI apps. Since our launch in 2016, we’ve helped over 7 million people speak American English naturally and confidently.
+                            {% trans 'ELSA (English Learning Speaking Assistant) is one of the world’s most advanced English pronunciation AI apps. Since our launch in 2016, we’ve helped over 7 million people speak American English naturally and confidently.' %}
                         </p>
                         <p class="mb40">
-                            ELSA is free for everyone and available for download on the AppStore and on Google Play.
+                            {% trans 'ELSA is free for everyone and available for download on the AppStore and on Google Play.' %}
                         </p>
                     </div>
                     <div class="row">
@@ -147,23 +148,23 @@
                 </div>
                 <div class="col-md-5 align-middle">
                     <div class="text-xxx">
-                        <h1>Discover Your Proficiency Level</h1> 
+                        <h1>{% trans 'Discover Your Proficiency Level' %}</h1> 
                         <br>
-                        <p>Take an assessment test to find your English pronunciation level. </p>
-                        <p>When you’re done, you’ll get a learning plan that’s customized just for you!</p>
+                        <p>{% trans 'Take an assessment test to find your English pronunciation level.' %} </p>
+                        <p>{% trans 'When you’re done, you’ll get a learning plan that’s customized just for you!' %}</p>
                     </div>
                 </div>
             </div>
             <div class="row section_2">
                 <div class="col-md-7 align-middle part_1">
                     <div class="text-xxx">
-                        <h1>Learn with <br>Thousands of Lessons</h1> 
+                        <h1>{% trans 'Learn with <br>Thousands of Lessons' %}</h1> 
                         <br>
-                        <p class="mb40">Want to drill that pesky /r/ sound or practice conversations that simulates ordering food at the movie theater? </p>
+                        <p class="mb40">{% trans 'Want to drill that pesky /r/ sound or practice conversations that simulates ordering food at the movie theater?' %} </p>
 
-                        <p class="mb40">We have 1,600+ lessons covering all English sounds and 40+ topics from travel 101 to job interviews.</p>
+                        <p class="mb40">{% trans 'We have 1,600+ lessons covering all English sounds and 40+ topics from travel 101 to job interviews.' %}</p>
                             
-                        <p class="mb40">ELSA will help you be conversational in no time! </p>
+                        <p class="mb40">{% trans 'ELSA will help you be conversational in no time! ' %}</p>
                         <img src="{% static 'assets/img/covid-19/export/convesation.png'%}" class="full-width">
                     </div>
                 </div>
@@ -185,12 +186,12 @@
                 <div class="col-md-12">
                     <div class="elsa-mission self-center">
                         <h1>
-                            Practice with Specific Feedback
+                            {% trans 'Practice with Specific Feedback' %}
                         </h1>
                         <br>
-                        <p class="mb40">Our award-winning speech-recognition AI will be able to give you specific remediation instructions within seconds. From audio to video support showing tongue and mouth movement, you’ll sound like a native speaker with daily practice.</p>
+                        <p class="mb40">{% trans 'Our award-winning speech-recognition AI will be able to give you specific remediation instructions within seconds. From audio to video support showing tongue and mouth movement, you’ll sound like a native speaker with daily practice.' %}</p>
                         <br>
-                        <p class="mb40">The secret to success is never giving up and practicing with meaningful feedback! </p>
+                        <p class="mb40">{% trans 'The secret to success is never giving up and practicing with meaningful feedback!' %} </p>
                     </div>
                 </div>
             </div>
@@ -208,11 +209,11 @@
             <div class="row">
                 <div class="col-md-12">
                     <div class="elsa-mission self-center">
-                        <p class="mb40">We are all interconnected and it is important that we are unified during this time. Cross-cultural communication has never been more in need than now and we’re proud to help you contribute to the conversation. </p>
+                        <p class="mb40">{% trans 'We are all interconnected and it is important that we are unified during this time. Cross-cultural communication has never been more in need than now and we’re proud to help you contribute to the conversation.' %} </p>
                         <br>
-                        <p>ELSA hopes you and your loved ones stay safe and healthy. </p>
+                        <p>{% trans 'ELSA hopes you and your loved ones stay safe and healthy.' %} </p>
                         <br>
-                        <p class="mb40">We will get through this and come out stronger.</p>
+                        <p class="mb40">{% trans 'We will get through this and come out stronger.' %}</p>
                     </div>
                 </div>
             </div>
@@ -226,7 +227,7 @@
             <div class="row mb32">
                 <div class="col-md-12">
                     <div class="elsa-mission self-center">
-                        <a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLSc-XT5Mw5jc8CRuWif2nXigYDKN6Ckpz7MbUwFUokcSLDOLWw/viewform" target="_blank">Request free ELSA PRO access</a>
+                        <a class="button" href="{{google_form|default:'https://docs.google.com/forms/d/e/1FAIpQLSc-XT5Mw5jc8CRuWif2nXigYDKN6Ckpz7MbUwFUokcSLDOLWw/viewform'}}" target="_blank">{% trans 'Request free ELSA PRO access' %}</a>
                     </div>
                 </div>
             </div>
