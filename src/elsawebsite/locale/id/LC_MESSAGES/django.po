@@ -498,7 +498,7 @@ msgstr " "
 
 #: templates/pages/covid19-global.html:88
 msgid "ELSA’s mission since launch has always been about helping students improve their English speaking skills. Whether it’s passing an exam, landing a job, or making new friends around the world, ELSA is built to help you realize your goals. During these uncertain times, we maintain our unwavering commitment to supporting students in the best way that we can."
-msgstr "Sejak pertama hadir, ELSA memiliki misi untuk membantu para pengguna untuk meningkatkan kemampuan  berbicara bahasa Inggris mereka. Baik untuk lulus ujian, mendapatkan pekerjaan, atau membangun pertemanan baru, ELSA hadir untuk membantu mencapai tujuan Anda. Pada masa yang tidak pasti ini, kami mempertahankan komitmen kami yang untuk mendukung Anda dan pendidikan Anda dengan cara terbaik yang kami ketahui."
+msgstr "Sejak pertama hadir, ELSA memiliki misi untuk membantu para pengguna meningkatkan kemampuan  berbicara bahasa Inggris mereka. Baik untuk lulus ujian, mendapatkan pekerjaan, atau membangun pertemanan baru, ELSA hadir untuk membantu mencapai tujuan Anda. Pada masa yang tidak pasti ini, kami mempertahankan komitmen kami untuk mendukung Anda dan pendidikan Anda dengan cara terbaik yang kami ketahui."
 
 #: templates/pages/covid19-global.html:89
 msgid "As schools remain closed and education continues to be disrupted, we’re offering <b>ELSA PRO for free to all K-12 students globally</b>. Even though this is a challenging time for all of us, we believe it is important that we lead boldly with our values."
@@ -551,11 +551,11 @@ msgstr "Belajar dengan <br>Ribuan Pelajaran"
 
 #: templates/pages/covid19-global.html:163
 msgid "Want to drill that pesky /r/ sound or practice conversations that simulates ordering food at the movie theater?"
-msgstr "ngin memperbaiki pengucapan / r / atau berlatih percakapan saat memesan makanan di bioskop?"
+msgstr "Ingin memperbaiki pengucapan atau berlatih percakapan saat memesan makanan di bioskop?"
 
 #: templates/pages/covid19-global.html:165
 msgid "We have 1,600+ lessons covering all English sounds and 40+ topics from travel 101 to job interviews."
-msgstr "Kami memiliki 1.600+ pelajaran yang mencakup semua suara bahasa Inggris dan 40+ topik dari perjalanan 101 hingga wawancara kerja."
+msgstr "Kami memiliki 1.600+ pelajaran yang mencakup semua suara bahasa Inggris dan 40+ topik dari 'traveling' hingga wawancara kerja."
 
 #: templates/pages/covid19-global.html:167
 msgid "ELSA will help you be conversational in no time! "
