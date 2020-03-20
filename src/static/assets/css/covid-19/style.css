@@ -46,6 +46,8 @@ body {
 .logo h1 {
     padding: 20px 40px;
 }
+
+/* spacing */
 .header {
     margin-bottom: 56px;
 }
@@ -54,12 +56,6 @@ body {
 }
 .new_to_elsa {
     margin-bottom: 195px;
-}
-.new_to_elsa .part_1 {
-    order: 1;
-}
-.new_to_elsa .part_2 {
-    order: 12;
 }
 .discover-features {
     margin-bottom: 137px;
@@ -73,6 +69,102 @@ body {
 section {
     padding-bottom: 30px;
 }
+/* text */
+.ghencovy p {
+    font-size: 20px;
+    line-height: 40px;
+}
+
+.text-xxx {
+    max-width: 445px;
+}
+h1 {
+    font-family: "Rounded_Bold";
+    font-style: normal;
+    font-weight: bold;
+    color: #171F48;
+}
+p {
+    font-family: "Rounded_Regular";
+    font-style: normal;
+    font-weight: normal;
+    color: #171F48;
+}
+.text-xxx h1 {
+    /* max-width: 445px; */
+    font-size: 40px;
+    line-height: 56px;
+    /* or 140% */
+    letter-spacing: 0.005em;
+    margin-bottom: 24px;
+}
+.text-xxx p {
+    /* max-width: 445px; */
+    font-size: 16px;
+    line-height: 32px;
+    /* or 200% */
+    letter-spacing: 0.02em;
+}
+/* --mission-- */
+.elsa-mission p {
+    max-width: 730px;
+    font-size: 16px;
+    line-height: 32px;
+    /* or 200% */
+
+    text-align: center;
+    letter-spacing: 0.02em;
+}
+
+.elsa-mission h1 {
+    max-width: 808px;
+    font-size: 40px;
+    line-height: 56px;
+    /* identical to box height, or 140% */
+
+    text-align: center;
+    letter-spacing: 0.005em;
+
+}
+
+.elsa-mission h2 {
+    max-width: 808px;
+    font-size: 25px;
+    line-height: 56px;
+    /* identical to box height, or 140% */
+    text-align: center;
+    letter-spacing: 0.005em;
+}
+
+.elsa-mission h3 {
+    max-width: 808px;
+    font-size: 20px;
+    line-height: 56px;
+    /* identical to box height, or 140% */
+
+    text-align: center;
+    letter-spacing: 0.005em;
+}
+
+.elsa-mission .button {
+    font-family: 'Rounded_Bold';
+    font-size: 16px;
+    line-height: 24px;
+    color: #fff;
+    background: linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%);
+    box-shadow: 0px 8px 18px rgba(66, 150, 255, 0.26);
+    border-radius: 40px;
+    padding: 24px 33px;
+    /* display: inline-block; */
+}
+/* change order */
+.new_to_elsa .part_1 {
+    order: 1;
+}
+.new_to_elsa .part_2 {
+    order: 12;
+}
+
 .learning #shape {
     position: absolute;
     top: 0;
@@ -90,6 +182,7 @@ section {
     width: 75px;
 }
 
+/* change image */
 .discover-features .section_2 .part_2 img.mobile {
     display: none;
 }
@@ -100,6 +193,74 @@ section {
 
 /* responsive */
 @media (max-width: 720px) {
+    /* central text */
+    .text-xxx {
+        margin: 0 auto;
+        text-align: center;
+    }
+    .text-xxx *{
+        display: inline-block;
+    }
+    .new_to_elsa .text-xxx h1{
+        max-width: 327px;
+        text-align: center;
+        font-size: 28px;
+        line-height: 40px;
+        letter-spacing: 0.005em;
+    }
+
+    .new_to_elsa .text-xxx p{
+        max-width: 327px;
+        text-align: center;
+        font-size: 16px;
+        line-height: 24px;
+        letter-spacing: 0.02em;
+    }
+
+    .discover-features .text-xxx h1{
+        max-width: 311px;
+        text-align: center;
+        font-size: 28px;
+        line-height: 40px;
+        letter-spacing: 0.005em;
+    }
+
+    .discover-features .section_1 .text-xxx p{
+        max-width: 281px;
+        text-align: center;
+        font-size: 16px;
+        line-height: 24px;
+        letter-spacing: 0.02em;
+    }
+
+    .discover-features .section_2 .text-xxx p{
+        max-width: 261px;
+        text-align: center;
+        font-size: 16px;
+        line-height: 24px;
+        letter-spacing: 0.02em;
+    }
+    .practice p {
+        max-width: 311px;
+        text-align: center;
+        font-size: 14px;
+        line-height: 24px;
+        letter-spacing: 0.02em;
+    }
+    .practice h1 {
+        max-width: 311px;
+        text-align: center;
+        font-size: 28px;
+        line-height: 40px;
+        letter-spacing: 0.005em;
+        margin-bottom: 16px;
+    }
+    .ghencovy p {
+        max-width: 327px;
+        font-size: 18px;
+        line-height: 32px;
+    }
+    /* change background */
     .header{
         background-image: url('../../img/covid-19/export/mobile_header.png');
         max-height: 500px;
@@ -109,6 +270,8 @@ section {
         background-size: cover;
         position: relative;
     }
+
+    /* change order */
     .discover-features .section_1 .part_1 {
         margin-bottom: 32px;
     }
@@ -122,6 +285,14 @@ section {
         order: 1;
         margin-bottom: 32px;
     }
+    .new_to_elsa .part_1 {
+        order: 12;
+    }
+    .new_to_elsa .part_2 {
+        order: 1;
+        margin-bottom: 32px;
+    }
+    /* change image */
     .discover-features .section_2 .part_2 img.desktop {
         display: none;
     }
@@ -134,16 +305,11 @@ section {
     .ghencovy img.mobile {
         display: block;
     }
-    .new_to_elsa .part_1 {
-        order: 12;
-    }
-    .new_to_elsa .part_2 {
-        order: 1;
-        margin-bottom: 32px;
-    }
+
     .practice .part_1 {
         margin-bottom: 32px;
     }
+    /* change spacing */
     .practice{
         margin-bottom: 74px;
     }
@@ -156,15 +322,23 @@ section {
     .learning {
         margin-bottom: 74px;
     }
+    /* full width video */
     .new_to_elsa iframe {
         width: 100vw;
         position: relative;
         left: calc(-50vw + 50%);
     }
 
-    .h1 {
-        font-size: 25px;
+    /*  size */
+    h1 {
+        font-size: 28px;
         line-height: 40px;
+        letter-spacing: 0.005em;
+    }
+    p {
+        font-size: 16px;
+        line-height: 24px;
+        letter-spacing: 0.02em;
     }
 }
 @media (max-width: 480px) {
