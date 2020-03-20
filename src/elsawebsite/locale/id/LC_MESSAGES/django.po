@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-03-16 08:08+0000\n"
+"POT-Creation-Date: 2020-03-20 05:52+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -34,35 +34,35 @@ msgstr ""
 msgid "bahasa Indonesia"
 msgstr ""
 
-#: elsawebsite/urls.py:239
+#: elsawebsite/urls.py:243
 msgid "^career/"
 msgstr ""
 
-#: elsawebsite/urls.py:241
+#: elsawebsite/urls.py:245
 msgid "^faq/"
 msgstr ""
 
-#: elsawebsite/urls.py:243
+#: elsawebsite/urls.py:247
 msgid "^introduce/"
 msgstr ""
 
-#: elsawebsite/urls.py:245
+#: elsawebsite/urls.py:249
 msgid "^contact"
 msgstr ""
 
-#: elsawebsite/urls.py:246
+#: elsawebsite/urls.py:250
 msgid "^contact/"
 msgstr ""
 
-#: elsawebsite/urls.py:250
+#: elsawebsite/urls.py:254
 msgid "^product-b2b/"
 msgstr ""
 
-#: elsawebsite/urls.py:252
+#: elsawebsite/urls.py:256
 msgid "^product-learn-english-elsa-speak/"
 msgstr ""
 
-#: elsawebsite/urls.py:254
+#: elsawebsite/urls.py:258
 msgid "^promembership/"
 msgstr ""
 
@@ -70,8 +70,8 @@ msgstr ""
 msgid "B2B Solution"
 msgstr ""
 
-#: templates/pages/b2b/index.html:63 templates/pages/base.html:309
-#: templates/pages/base.html:326 templates/pages/base.html:343
+#: templates/pages/b2b/index.html:63 templates/pages/base.html:311
+#: templates/pages/base.html:328 templates/pages/base.html:345
 #: templates/pages/v2/404.html:89 templates/pages/v2/404.html:102
 #: templates/pages/v2/404.html:115
 msgid "About us"
@@ -287,18 +287,18 @@ msgid "Lovely, trendy and perfect partner."
 msgstr ""
 
 #: templates/pages/b2b/index.html:331
-#: templates/vn/new_index_to_discount.html:508
+#: templates/vn/new_index_to_discount.html:510
 msgid "This is the first time I use a mobile app that helps me practice English easily and effectively. Thank you, ELSA!"
 msgstr ""
 
 #: templates/pages/b2b/index.html:334 templates/pages/v2/index.html:280
 #: templates/pages/v2/product.html:278
-#: templates/vn/new_index_to_discount.html:501
+#: templates/vn/new_index_to_discount.html:503
 msgid "Bao Thinh"
 msgstr ""
 
 #: templates/pages/b2b/index.html:343
-#: templates/vn/new_index_to_discount.html:474
+#: templates/vn/new_index_to_discount.html:476
 msgid "I LOVE IT!"
 msgstr ""
 
@@ -347,146 +347,243 @@ msgstr ""
 msgid "India"
 msgstr ""
 
-#: templates/pages/base.html:289 templates/pages/base.html:291
-#: templates/pages/base.html:293 templates/pages/base.html:571
+#: templates/pages/base.html:291 templates/pages/base.html:293
+#: templates/pages/base.html:295 templates/pages/base.html:573
 #: templates/pages/v2/404.html:59 templates/pages/v2/404.html:61
 #: templates/pages/v2/404.html:63
 msgid "Product"
 msgstr ""
 
-#: templates/pages/base.html:303 templates/pages/base.html:592
+#: templates/pages/base.html:305 templates/pages/base.html:594
 #: templates/pages/v2/404.html:83
 msgid "Company"
 msgstr ""
 
-#: templates/pages/base.html:313 templates/pages/base.html:330
-#: templates/pages/base.html:347 templates/pages/v2/404.html:93
+#: templates/pages/base.html:315 templates/pages/base.html:332
+#: templates/pages/base.html:349 templates/pages/v2/404.html:93
 #: templates/pages/v2/404.html:106 templates/pages/v2/404.html:119
 msgid "Contact"
 msgstr ""
 
-#: templates/pages/base.html:317 templates/pages/base.html:334
-#: templates/pages/base.html:351 templates/pages/base.html:573
+#: templates/pages/base.html:319 templates/pages/base.html:336
+#: templates/pages/base.html:353 templates/pages/base.html:575
 #: templates/pages/v2/404.html:69 templates/pages/v2/404.html:71
 #: templates/pages/v2/404.html:73
 msgid "FAQs"
 msgstr ""
 
-#: templates/pages/base.html:321 templates/pages/base.html:338
-#: templates/pages/base.html:355 templates/pages/base.html:593
+#: templates/pages/base.html:323 templates/pages/base.html:340
+#: templates/pages/base.html:357 templates/pages/base.html:595
 #: templates/pages/v2/404.html:97 templates/pages/v2/404.html:110
 #: templates/pages/v2/404.html:123
 msgid "Careers"
 msgstr ""
 
-#: templates/pages/base.html:365
+#: templates/pages/base.html:367
 msgid "English Learning"
 msgstr ""
 
-#: templates/pages/base.html:371 templates/pages/base.html:388
-#: templates/pages/base.html:405
+#: templates/pages/base.html:373 templates/pages/base.html:390
+#: templates/pages/base.html:407
 msgid "Daily Conversations"
 msgstr ""
 
-#: templates/pages/base.html:375 templates/pages/base.html:392
-#: templates/pages/base.html:409
+#: templates/pages/base.html:377 templates/pages/base.html:394
+#: templates/pages/base.html:411
 msgid "Listening"
 msgstr ""
 
-#: templates/pages/base.html:379 templates/pages/base.html:396
-#: templates/pages/base.html:413
+#: templates/pages/base.html:381 templates/pages/base.html:398
+#: templates/pages/base.html:415
 msgid "Speaking"
 msgstr ""
 
-#: templates/pages/base.html:383 templates/pages/base.html:400
-#: templates/pages/base.html:417
+#: templates/pages/base.html:385 templates/pages/base.html:402
+#: templates/pages/base.html:419
 msgid "ELSA Speak"
 msgstr ""
 
-#: templates/pages/base.html:427
+#: templates/pages/base.html:429
 msgid "News - promotion"
 msgstr ""
 
-#: templates/pages/base.html:433 templates/pages/base.html:446
-#: templates/pages/base.html:459
+#: templates/pages/base.html:435 templates/pages/base.html:448
+#: templates/pages/base.html:461
 msgid "News"
 msgstr ""
 
-#: templates/pages/base.html:437 templates/pages/base.html:450
-#: templates/pages/base.html:463
+#: templates/pages/base.html:439 templates/pages/base.html:452
+#: templates/pages/base.html:465
 msgid "Promotion"
 msgstr ""
 
-#: templates/pages/base.html:441 templates/pages/base.html:454
-#: templates/pages/base.html:467
+#: templates/pages/base.html:443 templates/pages/base.html:456
+#: templates/pages/base.html:469
 msgid "Features and New Updates"
 msgstr ""
 
-#: templates/pages/base.html:473 templates/pages/base.html:475
-#: templates/pages/base.html:477 templates/pages/base.html:572
+#: templates/pages/base.html:475 templates/pages/base.html:477
+#: templates/pages/base.html:479 templates/pages/base.html:574
 #: templates/pages/v2/404.html:132 templates/pages/v2/404.html:134
 #: templates/pages/v2/404.html:136
 msgid "Pro Memberships"
 msgstr ""
 
-#: templates/pages/base.html:481 templates/pages/base.html:483
-#: templates/pages/base.html:485
+#: templates/pages/base.html:483 templates/pages/base.html:485
+#: templates/pages/base.html:487
 msgid "For Business"
 msgstr ""
 
-#: templates/pages/base.html:502 templates/pages/v2/404.html:153
+#: templates/pages/base.html:504 templates/pages/v2/404.html:153
 #: templates/vn/new_index_to_discount.html:76
 msgid "Languages:"
 msgstr "Bahasa"
 
-#: templates/pages/base.html:560
+#: templates/pages/base.html:562
 msgid "Working Hours (GMT+7): 09:00 AM - 18:00 PM (Monday - Friday)"
 msgstr ""
 
-#: templates/pages/base.html:561
+#: templates/pages/base.html:563
 msgid "Office in Vietnam:"
 msgstr ""
 
-#: templates/pages/base.html:562
+#: templates/pages/base.html:564
 msgid "ELSA Co.Ltd, 453/123 Le Van Sy, Ward 12, District 3, HCMC"
 msgstr ""
 
-#: templates/pages/base.html:568 templates/pages/v2/404.html:49
+#: templates/pages/base.html:570 templates/pages/v2/404.html:49
 #: templates/pages/v2/404.html:51 templates/pages/v2/404.html:53
 msgid "Home"
 msgstr ""
 
-#: templates/pages/base.html:580
+#: templates/pages/base.html:582
 msgid "Terms"
 msgstr ""
 
-#: templates/pages/base.html:594 templates/pages/v2/contact.html:12
+#: templates/pages/base.html:596 templates/pages/v2/contact.html:12
 msgid "Contact us"
 msgstr ""
 
-#: templates/pages/base.html:595 templates/pages/v2/404.html:129
+#: templates/pages/base.html:597 templates/pages/v2/404.html:129
 msgid "Blogs"
 msgstr ""
 
-#: templates/pages/base.html:603
+#: templates/pages/base.html:605
 msgid "Privacy"
 msgstr ""
 
-#: templates/pages/base.html:608
+#: templates/pages/base.html:610
 msgid "Newsletter"
 msgstr ""
 
-#: templates/pages/base.html:610
+#: templates/pages/base.html:612
 msgid "Please enter your email if want to receive updates on our progress. We won't spam you, ever."
 msgstr ""
 
-#: templates/pages/base.html:614
+#: templates/pages/base.html:616
 msgid " Your Email "
 msgstr ""
 
-#: templates/pages/base.html:622
+#: templates/pages/base.html:624
 msgid "ELSA © 2018 All rights reserved"
 msgstr ""
+
+#: templates/pages/covid19-global.html:84
+msgid "Keep Learning with ELSA"
+msgstr "Jangan Berhenti Belajar dan Berkembang"
+
+#: templates/pages/covid19-global.html:87
+msgid "Free access to English language app for K-12 students"
+msgstr " "
+
+#: templates/pages/covid19-global.html:88
+msgid "ELSA’s mission since launch has always been about helping students improve their English speaking skills. Whether it’s passing an exam, landing a job, or making new friends around the world, ELSA is built to help you realize your goals. During these uncertain times, we maintain our unwavering commitment to supporting students in the best way that we can."
+msgstr "Sejak pertama hadir, ELSA memiliki misi untuk membantu para pengguna untuk meningkatkan kemampuan  berbicara bahasa Inggris mereka. Baik untuk lulus ujian, mendapatkan pekerjaan, atau membangun pertemanan baru, ELSA hadir untuk membantu mencapai tujuan Anda. Pada masa yang tidak pasti ini, kami mempertahankan komitmen kami yang untuk mendukung Anda dan pendidikan Anda dengan cara terbaik yang kami ketahui."
+
+#: templates/pages/covid19-global.html:89
+msgid "As schools remain closed and education continues to be disrupted, we’re offering <b>ELSA PRO for free to all K-12 students globally</b>. Even though this is a challenging time for all of us, we believe it is important that we lead boldly with our values."
+msgstr "Dengan ditutupnya sekolah dan terganggunya kegiatan belajar, kami menawarkan <b>ELSA PRO gratis untuk seluruh pelajar</b>. Meskipun ini adalah waktu yang tidak pasti bagi kita semua, dengan nilai-nilai yang kami percaya bahwa penting bagi kita untuk memimpin secara berani."
+
+#: templates/pages/covid19-global.html:90
+msgid "If you are a <b>student</b>, you can redeem your ELSA subscription using your student email address."
+msgstr "Jika Anda seorang pelajar, Anda dapat menebus langganan ELSA Anda menggunakan alamat e-mail pelajar Anda."
+
+#: templates/pages/covid19-global.html:91
+msgid "If you are an <b>educator</b> and would like free ELSA PRO access for your students, please email us at <a href=\"mailto:support@elsanow.io?subject=ELSA PRO for free to all K-12 students globally\">support@elsanow.io</a> instead."
+msgstr "Jika Anda adalah seorang guru dan ingin memberikan akses ELSA PRO kepada murid Anda secara gratis, kirimkan email ke tim kami: <a href=\"mailto:support@elsanow.io?subject=ELSA PRO for free to all K-12 students Indo\">support@elsanow.io</a>."
+
+#: templates/pages/covid19-global.html:93
+msgid "Let's #Keeplearning together"
+msgstr " "
+
+#: templates/pages/covid19-global.html:100
+#: templates/pages/covid19-global.html:230
+msgid "Request free ELSA PRO access"
+msgstr ""
+
+#: templates/pages/covid19-global.html:114
+msgid "New to ELSA?"
+msgstr ""
+
+#: templates/pages/covid19-global.html:118
+msgid "ELSA (English Learning Speaking Assistant) is one of the world’s most advanced English pronunciation AI apps. Since our launch in 2016, we’ve helped over 7 million people speak American English naturally and confidently."
+msgstr "ELSA (English Learning Speaking Assistant) adalah salah satu aplikasi belajar pelafalan bahasa Inggris tercanggih di dunia. Sejak diluncurkan pada tahun 2016, kami telah membantu lebih dari 7 juta orang berbicara bahasa Inggris seperti native speaker."
+
+#: templates/pages/covid19-global.html:121
+msgid "ELSA is free for everyone and available for download on the AppStore and on Google Play."
+msgstr "ELSA dapat di download melalui AppStore dan Google Play secara gratis."
+
+#: templates/pages/covid19-global.html:151
+msgid "Discover Your Proficiency Level"
+msgstr "Temukan Tingkat Pengucapan Anda"
+
+#: templates/pages/covid19-global.html:153
+msgid "Take an assessment test to find your English pronunciation level."
+msgstr "Ikuti tes penilaian untuk menemukan tingkat pengucapan bahasa Inggris Anda."
+
+#: templates/pages/covid19-global.html:154
+msgid "When you’re done, you’ll get a learning plan that’s customized just for you!"
+msgstr "Setelah selesai, Anda akan mendapatkan pembelajaran khusus  hanya untuk Anda!"
+
+#: templates/pages/covid19-global.html:161
+msgid "Learn with <br>Thousands of Lessons"
+msgstr "Belajar dengan <br>Ribuan Pelajaran"
+
+#: templates/pages/covid19-global.html:163
+msgid "Want to drill that pesky /r/ sound or practice conversations that simulates ordering food at the movie theater?"
+msgstr "ngin memperbaiki pengucapan / r / atau berlatih percakapan saat memesan makanan di bioskop?"
+
+#: templates/pages/covid19-global.html:165
+msgid "We have 1,600+ lessons covering all English sounds and 40+ topics from travel 101 to job interviews."
+msgstr "Kami memiliki 1.600+ pelajaran yang mencakup semua suara bahasa Inggris dan 40+ topik dari perjalanan 101 hingga wawancara kerja."
+
+#: templates/pages/covid19-global.html:167
+msgid "ELSA will help you be conversational in no time! "
+msgstr "ELSA akan membantu Anda berkomunikasi dalam waktu singkat!"
+
+#: templates/pages/covid19-global.html:189
+msgid "Practice with Specific Feedback"
+msgstr "Berlatihlah dengan Penilaian Langsung"
+
+#: templates/pages/covid19-global.html:192
+msgid "Our award-winning speech-recognition AI will be able to give you specific remediation instructions within seconds. From audio to video support showing tongue and mouth movement, you’ll sound like a native speaker with daily practice."
+msgstr "AI pengenal ucapan kami yang memenangkan penghargaan  dapat memberikan Anda instruksi perbaikan khusus dalam berapa detik. Dari dukungan audio ke video yang menunjukkan gerakan lidah dan mulut, Anda akan terdengar seperti ‘native speaker ‘dengan latihan harian."
+
+#: templates/pages/covid19-global.html:194
+msgid "The secret to success is never giving up and practicing with meaningful feedback!"
+msgstr "Rahasia sukses adalah tidak pernah menyerah dan berlatih setiap hari!"
+
+#: templates/pages/covid19-global.html:212
+msgid "We are all interconnected and it is important that we are unified during this time. Cross-cultural communication has never been more in need than now and we’re proud to help you contribute to the conversation."
+msgstr "Kita semua saling berhubungan dan penting untuk bersatu saat ini. Komunikasi lintas budaya tidak pernah lebih dibutuhkan daripada sekarang. Dan kami senang membantu Anda untuk berkontribusi dalam berbagai percakapan."
+
+#: templates/pages/covid19-global.html:214
+msgid "ELSA hopes you and your loved ones stay safe and healthy."
+msgstr "ELSA berharap Anda dan semua orang yang Anda cintai tetap aman dan sehat."
+
+#: templates/pages/covid19-global.html:216
+msgid "We will get through this and come out stronger."
+msgstr "Kami akan melewati ini bersama-sama."
 
 #: templates/pages/invite-friend.html:129
 msgid "Welcome! Your friend loves practicing English with ELSA. Join them now."
@@ -745,7 +842,7 @@ msgid "Elsa is truly a great app. My speaking skill improve day by day after pra
 msgstr ""
 
 #: templates/pages/v2/index.html:294 templates/pages/v2/product.html:292
-#: templates/vn/new_index_to_discount.html:469
+#: templates/vn/new_index_to_discount.html:471
 msgid "Mai Nguyen"
 msgstr ""
 
@@ -822,17 +919,17 @@ msgid "speak English"
 msgstr ""
 
 #: templates/vn/new_index_to_discount.html:103
-#: templates/vn/new_index_to_discount.html:223
-#: templates/vn/new_index_to_discount.html:437
-#: templates/vn/new_index_to_discount.html:520
-#: templates/vn/new_index_to_discount.html:946
+#: templates/vn/new_index_to_discount.html:225
+#: templates/vn/new_index_to_discount.html:439
+#: templates/vn/new_index_to_discount.html:522
+#: templates/vn/new_index_to_discount.html:950
 msgid "REGISTER NOW"
 msgstr "Daftar Sekarang"
 
-#: templates/vn/new_index_to_discount.html:101
-#: templates/vn/new_index_to_discount.html:207
-#: templates/vn/new_index_to_discount.html:421
-#: templates/vn/new_index_to_discount.html:504
+#: templates/vn/new_index_to_discount.html:105
+#: templates/vn/new_index_to_discount.html:223
+#: templates/vn/new_index_to_discount.html:437
+#: templates/vn/new_index_to_discount.html:520
 msgid "Save up to 79%% on fees today"
 msgstr "Hemat hingga 79%"
 
@@ -841,415 +938,415 @@ msgstr "Hemat hingga 79%"
 msgid "Use discount code %(show_discount)s to get another %(show_discount_percent)s%% off"
 msgstr "Gunakan kode promo %(show_discount)s untuk dapatkan diskon tambahan %(show_discount_percent)s%% "
 
-#: templates/vn/new_index_to_discount.html:119
+#: templates/vn/new_index_to_discount.html:121
 msgid "Rated #1 Education App on Product Hunt"
 msgstr "Peringkat #1 Aplikasi Pendidikan pada Product Hunt"
 
-#: templates/vn/new_index_to_discount.html:127
+#: templates/vn/new_index_to_discount.html:129
 msgid "Top 5 Best Artificial Intelligence Apps (by Research Snipers)"
 msgstr "1 dari 5 Aplikasi Artificial Intelligence terbaik berdasarkan Research Snipers"
 
-#: templates/vn/new_index_to_discount.html:135
+#: templates/vn/new_index_to_discount.html:137
 #, python-format
 msgid "%(number)s+ users from 101 countries"
 msgstr "Digunakan oleh %(number)s+ pengguna dari 101 negara"
 
-#: templates/vn/new_index_to_discount.html:149
+#: templates/vn/new_index_to_discount.html:151
 msgid "DO YOU KNOW"
 msgstr "Do you know?"
 
-#: templates/vn/new_index_to_discount.html:143
+#: templates/vn/new_index_to_discount.html:153
 msgid "People with advanced English communication skills have <br/>48%% higher income than those with basic English skills?"
 msgstr "Orang-orang dengan keterampilan komunikasi Bahasa Inggris yang baik memiliki pendapatan 48% lebih tinggi daripada mereka yang memiliki keterampilan bahasa Inggris dasar?"
 
-#: templates/vn/new_index_to_discount.html:154
-#: templates/vn/new_index_to_discount.html:161
+#: templates/vn/new_index_to_discount.html:156
+#: templates/vn/new_index_to_discount.html:163
 #, python-format
 msgid "Only 22%% of Vietnamese staff have high English proficiency?"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:148
+#: templates/vn/new_index_to_discount.html:160
 msgid "People with advanced English communication skills have 48%% higher income than those with basic English skills?"
 msgstr "Orang-orang dengan keterampilan komunikasi Bahasa Inggris yang baik memiliki pendapatan 48% lebih tinggi daripada mereka yang memiliki keterampilan bahasa Inggris dasar?"
 
-#: templates/vn/new_index_to_discount.html:165
+#: templates/vn/new_index_to_discount.html:167
 #, python-format
 msgid "Are you in the 22%%, or in the remaining 78%%?"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:173
+#: templates/vn/new_index_to_discount.html:175
 msgid "YOU ALWAYS"
 msgstr "kamu selalu"
 
-#: templates/vn/new_index_to_discount.html:179
+#: templates/vn/new_index_to_discount.html:181
 msgid "Feel inferior, uneasy, or embarrassed when it comes to communication in English?"
 msgstr "merasa tidak percaya diri, gelisah atau malu ketika berkomunikasi menggunakan Bahasa Inggris?"
 
-#: templates/vn/new_index_to_discount.html:182
+#: templates/vn/new_index_to_discount.html:184
 msgid "Too busy to commit to a fixed timetable and fee for learning English in a traditional course?"
 msgstr "Terlalu sibuk untuk memiliki jadwal tetap dan membayar biaya untuk kursus Bahasa Inggris?"
 
-#: templates/vn/new_index_to_discount.html:185
+#: templates/vn/new_index_to_discount.html:187
 msgid "Fall behind in globalization, miss out on career or business opportunities due to limited English communication?"
 msgstr "Kehilangan peluang karir atau bisnis karena keahlian berbicara Bahasa Inggris yang terbatas?"
 
-#: templates/vn/new_index_to_discount.html:188
+#: templates/vn/new_index_to_discount.html:190
 msgid "Want to “pack up and go“ but scared of miscommunication while abroad?"
 msgstr "Ingin memiliki pengalaman Internasional tetapi takut mengalami miskomunikasi saat berada di luar negri?"
 
-#: templates/vn/new_index_to_discount.html:196
+#: templates/vn/new_index_to_discount.html:198
 msgid "AND YOU WANT"
 msgstr "dan kamu ingin.."
 
-#: templates/vn/new_index_to_discount.html:202
+#: templates/vn/new_index_to_discount.html:204
 msgid "Speak English fluently and confidently."
 msgstr "berbicara Bahasa Inggris dengan lancar dan percaya diri"
 
-#: templates/vn/new_index_to_discount.html:205
+#: templates/vn/new_index_to_discount.html:207
 msgid "Study anytime, anywhere you like, with optimal cost."
 msgstr "Belajar kapan saja, di mana saja, dengan biaya yang terjangkau."
 
-#: templates/vn/new_index_to_discount.html:208
+#: templates/vn/new_index_to_discount.html:210
 #, python-format
 msgid "Seize promotion opportunities; work for sizable companies or multinational corporations; increase income from 48%% - 100%%; make international sales calls for investment."
 msgstr "Mendapat peluang karir yang lebih baik; bekerja untuk perusahaan besar atau multinasional; meningkatkan pendapatan dari 48% - 100%;"
 
-#: templates/vn/new_index_to_discount.html:211
+#: templates/vn/new_index_to_discount.html:213
 msgid "Travel the world and explore new horizons across the continents."
 msgstr "Pergi keliling dunia dan menjelajahi budaya baru"
 
-#: templates/vn/new_index_to_discount.html:219
+#: templates/vn/new_index_to_discount.html:221
 msgid "Don't be left behind, fulfill your dream with ELSA Speak!"
 msgstr "Jangan ketinggalan dan penuhi impian kamu dengan ELSA Speak!"
 
-#: templates/vn/new_index_to_discount.html:239
-#: templates/vn/new_index_to_discount.html:279
+#: templates/vn/new_index_to_discount.html:241
+#: templates/vn/new_index_to_discount.html:281
 msgid "ABOUT ELSA SPEAK"
 msgstr "Mengenai ELSA Speak"
 
-#: templates/vn/new_index_to_discount.html:241
-#: templates/vn/new_index_to_discount.html:281
+#: templates/vn/new_index_to_discount.html:243
+#: templates/vn/new_index_to_discount.html:283
 msgid "ELSA Speak is the world’s smartest English pronunciation coach that listens to the way language learners pronounce words, sentences or conversations to pinpoint exact errors and provide real-time, accurate feedback on their pronunciation mistakes with specific suggestions on how to improve."
 msgstr "ELSA Speak adalah pelatih pengucapan Bahasa Inggris paling cerdas di dunia yang dapat mendengarkan cara kamu mengucapkan kata-kata dan kalimat untuk menunjukkan kesalahan secara tepat dan memberikan penilaian yang akurat. ELSA dapat memberi saran yang spesifik untuk meningkatkan kemampuan Bahasa Inggris kamu."
 
-#: templates/vn/new_index_to_discount.html:254
+#: templates/vn/new_index_to_discount.html:256
 msgid "Powered by proprietary state-of-the-art<br/>Artificial Intelligence (AI) and speech<br/>recognition technology."
 msgstr "didukung oleh Artificial Intelligence (AI) yang eksklusif dan teknologi speech recognition."
 
-#: templates/vn/new_index_to_discount.html:269
-#: templates/vn/new_index_to_discount.html:309
+#: templates/vn/new_index_to_discount.html:271
+#: templates/vn/new_index_to_discount.html:311
 msgid "Your 24/7 A.I. English Speaking Coach.<br/>Speak English in short fun dialogues<br/>and get instant feedback."
 msgstr "Your 24/7 A.I. English Speaking Coach. Speak English in short fun dialogues and get instant feedback."
 
-#: templates/vn/new_index_to_discount.html:294
+#: templates/vn/new_index_to_discount.html:296
 msgid "Powered by proprietary state-of-the-art<br>Artificial Intelligence (AI) and speech<br/>recognition technology."
 msgstr "didukung oleh Artificial Intelligence (AI) yang eksklusif dan teknologi speech recognition."
 
-#: templates/vn/new_index_to_discount.html:322
+#: templates/vn/new_index_to_discount.html:324
 msgid "MEET OUR TEAM"
 msgstr "MEET OUR TEAM"
 
-#: templates/vn/new_index_to_discount.html:330
+#: templates/vn/new_index_to_discount.html:332
 msgid "Vu Van"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:333
+#: templates/vn/new_index_to_discount.html:335
 msgid "Co-Founder & CEO<br/>MBA & M.Ed @ Stanford"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:341
+#: templates/vn/new_index_to_discount.html:343
 msgid "Xavier Anguera"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:344
+#: templates/vn/new_index_to_discount.html:346
 msgid "Ph.D in Speech Processing;<br/>15+ yrs experience/100+ papers"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:352
+#: templates/vn/new_index_to_discount.html:354
 msgid "Paul Meier"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:355
+#: templates/vn/new_index_to_discount.html:357
 msgid "World-class accent reduction coach<br/>35+ yrs training executives and Hollywood stars."
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:362
+#: templates/vn/new_index_to_discount.html:364
 msgid "And top experts from Silicon Valley, Europe & Asia"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:371
+#: templates/vn/new_index_to_discount.html:373
 msgid "STUDY PLAN WITH ELSA"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:384
+#: templates/vn/new_index_to_discount.html:386
 msgid "Free entrance test"
 msgstr "Tes Gratis"
 
-#: templates/vn/new_index_to_discount.html:385
+#: templates/vn/new_index_to_discount.html:387
 msgid "Tailor your personal learning path"
 msgstr "Sesuaikan program pembelajaran kamu"
 
-#: templates/vn/new_index_to_discount.html:396
+#: templates/vn/new_index_to_discount.html:398
 msgid "Choose your favorite topic"
 msgstr "Pilih topik favorit kamu"
 
-#: templates/vn/new_index_to_discount.html:397
+#: templates/vn/new_index_to_discount.html:399
 msgid "Practice speaking as directed by ELSA"
 msgstr "Latihan berbicara dengan bantuan ELSA"
 
-#: templates/vn/new_index_to_discount.html:408
+#: templates/vn/new_index_to_discount.html:410
 msgid "Ten minutes a day"
 msgstr "10 menit setiap hari"
 
-#: templates/vn/new_index_to_discount.html:409
+#: templates/vn/new_index_to_discount.html:411
 msgid "Repeat step 2, ten minutes a day, at a familiar time frame"
 msgstr "lakukan langkah ke 2, berlatih 10 menit setiap hari secara rutin"
 
-#: templates/vn/new_index_to_discount.html:420
+#: templates/vn/new_index_to_discount.html:422
 msgid "Feel completely new confidence"
 msgstr "Rasakan peningkatan kepercayaan diri"
 
-#: templates/vn/new_index_to_discount.html:421
+#: templates/vn/new_index_to_discount.html:423
 msgid "Seize opportunities for more success in your career!"
 msgstr "Raih peluang untuk lebih sukses dalam karir kamu!"
 
-#: templates/vn/new_index_to_discount.html:439
+#: templates/vn/new_index_to_discount.html:441
 msgid "Dream to speak English well - at your fingertips with ELSA every day!"
 msgstr "Bermimpi untuk berbicara Bahasa Inggris dengan baik - belajar dengan ELSA setiap hari!"
 
-#: templates/vn/new_index_to_discount.html:452
+#: templates/vn/new_index_to_discount.html:454
 msgid "HEAR FROM OUR USERS"
 msgstr "Hear from our users"
 
-#: templates/vn/new_index_to_discount.html:454
+#: templates/vn/new_index_to_discount.html:456
 msgid "ELSA is currently used daily by 6.5+ million students, <br/> teachers, schools, and organizations from 101 countries around the world."
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:457
+#: templates/vn/new_index_to_discount.html:459
 msgid "ELSA is currently used daily by 6.5+ million students, teachers, schools, and organizations from 101 countries around the world."
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:470
+#: templates/vn/new_index_to_discount.html:472
 msgid "Brand Manager P&G"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:476
+#: templates/vn/new_index_to_discount.html:478
 msgid "ELSA is truly a great app. My speaking skills improve day by day after practicing with ELSA!"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:485
+#: templates/vn/new_index_to_discount.html:487
 msgid "Anh Tran"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:486
+#: templates/vn/new_index_to_discount.html:488
 msgid "Founder DigiSuccess"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:490
+#: templates/vn/new_index_to_discount.html:492
 msgid "AMAZING TECHNOLOGY"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:492
+#: templates/vn/new_index_to_discount.html:494
 msgid "I always thought my English was good, but when I tried ELSA, I realized how bad my English was. I like ELSA as it helps me improve my English significantly in an enjoyable way."
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:502
+#: templates/vn/new_index_to_discount.html:504
 msgid "Digital Media Specialist, Nestlé"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:506
+#: templates/vn/new_index_to_discount.html:508
 msgid "LOVELY, TRENDY AND PERFECT PARTNER"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:533
+#: templates/vn/new_index_to_discount.html:535
 msgid "FAQ"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:553
+#: templates/vn/new_index_to_discount.html:555
 msgid "Once I purchase ELSA PRO, what access do I have?"
 msgstr "Setelah saya berlangganan ELSA Pro, akses apa yang saya dapatkan?"
 
-#: templates/vn/new_index_to_discount.html:558
+#: templates/vn/new_index_to_discount.html:560
 msgid "You will have access to all features and all contents on ELSA, with unlimited number of lessons to practice. You will also have access to ongoing new contents that we release on a regular basis."
 msgstr "Anda akan memiliki akses ke semua fitur dan semua konten di ELSA, dengan jumlah pelajaran yang tidak terbatas untuk dipelajari. Anda juga akan memiliki akses ke konten baru yang sedang berlangsung yang kami rilis secara rutin."
 
-#: templates/vn/new_index_to_discount.html:567
+#: templates/vn/new_index_to_discount.html:569
 msgid "Once I purchase ELSA PRO, how long do I have access to the content for?"
 msgstr "Setelah saya berlangganan ELSA PRO, berapa lama saya memiliki akses ke konten?"
 
-#: templates/vn/new_index_to_discount.html:572
+#: templates/vn/new_index_to_discount.html:574
 msgid "It depends on the membership package that you choose. Your access to content will expire when your membership expires. If you purchase a Lifetime membership, you will always have lifetime access with lifetime customer support."
 msgstr "Itu akan bergantung pada paket membership yang Anda pilih. Akses Anda ke konten akan kedaluwarsa saat membership Anda berakhir. Jika Anda membeli langganan permanen, Anda akan selalu memiliki akses seumur hidup dengan lifetime customer support."
 
-#: templates/vn/new_index_to_discount.html:581
+#: templates/vn/new_index_to_discount.html:583
 msgid "When will new lessons and new content be available on ELSA?"
 msgstr "Kapan pelajaran dan konten baru tersedia di ELSA?"
 
-#: templates/vn/new_index_to_discount.html:586
+#: templates/vn/new_index_to_discount.html:588
 msgid "We release new content every two weeks, with about 10-15 new lessons per release, across multiple topics. If you have any topic you want to practice, please send us an email at support@elsanow.io and we will do our best to accommodate your request (if there's enough demand for the same topic)."
 msgstr "Kami merilis konten baru setiap dua minggu, dengan sekitar 10-15 pelajaran baru per rilis, di berbagai topik. Jika Anda memiliki topik apa pun yang ingin Anda praktikkan, silakan kirim email kepada kami di support@elsanow.io dan kami akan melakukan yang terbaik untuk memenuhi permintaan Anda (jika ada permintaan yang cukup untuk topik yang sama)."
 
-#: templates/vn/new_index_to_discount.html:595
+#: templates/vn/new_index_to_discount.html:597
 msgid "Does ELSA have a PC/Laptop version?"
 msgstr "Apakah ELSA memiliki versi untuk PC / Laptop?"
 
-#: templates/vn/new_index_to_discount.html:600
+#: templates/vn/new_index_to_discount.html:602
 msgid "ELSA only runs on Android/iOs for now. We are not available on operating systems such as PC/Laptop, Blackberry, Window phone."
 msgstr "Untuk saat ini, ELSA hanya dapat dioperasikan melalui Androis/iOs. Kami tidak tersedia di sistem operasi seperti PC/Laptop, Blackberry atau Window Phone."
 
-#: templates/vn/new_index_to_discount.html:609
+#: templates/vn/new_index_to_discount.html:611
 msgid "How to follow ELSA flash sales/holiday campaigns? How to get a discount from ELSA?"
 msgstr "Bagaimana cara mengikuti flash sales / holiday campaign ELSA? Bagaimana cara mendapatkan diskon dari ELSA?"
 
-#: templates/vn/new_index_to_discount.html:614
+#: templates/vn/new_index_to_discount.html:616
 msgid "Please visit our website, www.elsaspeak.com/holidaySpecial, or follow us on Facebook and Twitter:"
 msgstr "Anda dapat mengunjungin website kami, www.elsaspeak.com/holiaySpecial, atau follow kami di Facebook, Twitter dan Instagram:"
 
-#: templates/vn/new_index_to_discount.html:626
+#: templates/vn/new_index_to_discount.html:628
 msgid "Can I continue using ELSA Pro after changing to new devices? If I uninstall the app, can I still have my purchased content back?"
 msgstr "Apa saya bisa tetap menggunakan ELSA Pro setelah mengganti perangkat? Jika sama uninstall aplikasinya, bisakah saya tetap menggunakan konten ELSA Pro?"
 
-#: templates/vn/new_index_to_discount.html:631
+#: templates/vn/new_index_to_discount.html:633
 msgid "Yes. Please install ELSA again, use your Pro account to login, hit the restore button (Profile => Get ELSA Pro => Restore purchase) and follow the instructions."
 msgstr "Iya. Silakan instal ELSA lagi, gunakan akun Pro Anda untuk login, tekan tombol restore (Profile => Dapatkan ELSA Pro => Pulihkan pembelian) dan ikuti instruksi."
 
-#: templates/vn/new_index_to_discount.html:640
+#: templates/vn/new_index_to_discount.html:642
 msgid "ELSA will be automatically updated to Pro right after I purchase? What do I get after the payment?"
 msgstr "apakah ELSA akan diperbarui ke ELSA Pro secara otomatis setelah saya berlangganan? Apa yang saya dapatkan setelah membayar?"
 
-#: templates/vn/new_index_to_discount.html:645
+#: templates/vn/new_index_to_discount.html:647
 msgid "If you purchase ELSA directly via iTunes/Google/Viettel store: your account should be automatically activated. If you purchase ELSA via Paypal/ bank transfer: Once you submit your payment, ELSA team will email you an activation code within 24 hours and detailed instruction to unlock ELSA."
 msgstr "Jika Anda membeli ELSA langsung melalui iTunes / Google / Viettel store: akun Anda harus diaktifkan secara otomatis. Jika Anda membeli ELSA melalui Paypal / bank transfer: Setelah Anda mengirimkan pembayaran, tim ELSA akan mengirimi Anda email kode aktivasi dalam waktu 24 jam dan instruksi untuk pakai langganan ELSA Pro."
 
-#: templates/vn/new_index_to_discount.html:654
+#: templates/vn/new_index_to_discount.html:656
 msgid "Can I use ELSA on iPad or Android Tablet?"
 msgstr "Bisakah saya menggunakan ELSA di iPad atau Android Tablet?"
 
-#: templates/vn/new_index_to_discount.html:659
+#: templates/vn/new_index_to_discount.html:661
 msgid "Yes you can. However, please note that for iPad, you still need to download it on iTunes store. ELSA might not be fully supported on large devices so some design elements might be distorted. "
 msgstr "Ya Anda bisa. Untuk iPad, Anda masih perlu mengunduhnya melalui iTunes store. ELSA belum didukung sepenuhnya pada perangkat besar sehingga beberapa elemen desain mungkin terdistorsi."
 
-#: templates/vn/new_index_to_discount.html:676
+#: templates/vn/new_index_to_discount.html:678
 msgid "SPECIAL OFFER!"
 msgstr "Special Offer"
 
-#: templates/vn/new_index_to_discount.html:677
+#: templates/vn/new_index_to_discount.html:679
 msgid "HURRY UP! TIME LEFT"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:692
 #: templates/vn/new_index_to_discount.html:694
-#: templates/vn/new_index_to_discount.html:787
+#: templates/vn/new_index_to_discount.html:696
 #: templates/vn/new_index_to_discount.html:789
-#: templates/vn/new_index_to_discount.html:797
+#: templates/vn/new_index_to_discount.html:791
+#: templates/vn/new_index_to_discount.html:799
 msgid "discount"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:704
-#: templates/vn/new_index_to_discount.html:811
+#: templates/vn/new_index_to_discount.html:706
+#: templates/vn/new_index_to_discount.html:813
 msgid "Super saving"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:707
-#: templates/vn/new_index_to_discount.html:814
+#: templates/vn/new_index_to_discount.html:709
+#: templates/vn/new_index_to_discount.html:816
 msgid "ELSA PRO: Lifetime membership"
 msgstr "ELSA Pro: Langganan Permanen"
 
-#: templates/vn/new_index_to_discount.html:715
-#: templates/vn/new_index_to_discount.html:741
-#: templates/vn/new_index_to_discount.html:759
-#: templates/vn/new_index_to_discount.html:777
+#: templates/vn/new_index_to_discount.html:717
+#: templates/vn/new_index_to_discount.html:743
+#: templates/vn/new_index_to_discount.html:761
+#: templates/vn/new_index_to_discount.html:779
 msgid "BUY"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:733
-#: templates/vn/new_index_to_discount.html:837
+#: templates/vn/new_index_to_discount.html:735
+#: templates/vn/new_index_to_discount.html:839
 msgid "ELSA PRO: 1 year membership"
 msgstr "ELSA PRO: Langganan 1 Tahun"
 
-#: templates/vn/new_index_to_discount.html:752
-#: templates/vn/new_index_to_discount.html:864
+#: templates/vn/new_index_to_discount.html:754
+#: templates/vn/new_index_to_discount.html:868
 msgid "ELSA PRO: 6 months membership"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:770
-#: templates/vn/new_index_to_discount.html:888
+#: templates/vn/new_index_to_discount.html:772
+#: templates/vn/new_index_to_discount.html:892
 msgid "ELSA PRO: 3 months membership"
 msgstr "ELSA PRO: Langganan 3 Bulan"
 
-#: templates/vn/new_index_to_discount.html:819
+#: templates/vn/new_index_to_discount.html:821
 msgid "BUY ELSA PRO LIFETIME"
 msgstr "Berlangganan Secara Permanen"
 
-#: templates/vn/new_index_to_discount.html:823
-#: templates/vn/new_index_to_discount.html:846
-#: templates/vn/new_index_to_discount.html:872
-#: templates/vn/new_index_to_discount.html:896
+#: templates/vn/new_index_to_discount.html:825
+#: templates/vn/new_index_to_discount.html:850
+#: templates/vn/new_index_to_discount.html:876
+#: templates/vn/new_index_to_discount.html:900
 msgid "ELSA Dictionary"
 msgstr "Kamus ELSA"
 
-#: templates/vn/new_index_to_discount.html:824
-#: templates/vn/new_index_to_discount.html:847
-#: templates/vn/new_index_to_discount.html:873
-#: templates/vn/new_index_to_discount.html:897
+#: templates/vn/new_index_to_discount.html:826
+#: templates/vn/new_index_to_discount.html:851
+#: templates/vn/new_index_to_discount.html:877
+#: templates/vn/new_index_to_discount.html:901
 msgid "The lessons are always updated"
 msgstr "Pelajaran terbaru"
 
-#: templates/vn/new_index_to_discount.html:825
-#: templates/vn/new_index_to_discount.html:848
-#: templates/vn/new_index_to_discount.html:874
-#: templates/vn/new_index_to_discount.html:898
+#: templates/vn/new_index_to_discount.html:827
+#: templates/vn/new_index_to_discount.html:852
+#: templates/vn/new_index_to_discount.html:878
+#: templates/vn/new_index_to_discount.html:902
 msgid "lessons covering 37 topics"
 msgstr "pelajaran yang mencakup 37 topik"
 
-#: templates/vn/new_index_to_discount.html:826
-#: templates/vn/new_index_to_discount.html:849
-#: templates/vn/new_index_to_discount.html:875
-#: templates/vn/new_index_to_discount.html:899
+#: templates/vn/new_index_to_discount.html:828
+#: templates/vn/new_index_to_discount.html:853
+#: templates/vn/new_index_to_discount.html:879
+#: templates/vn/new_index_to_discount.html:903
 msgid "Individual learning plan"
 msgstr "Program Pembelajaran Khusus"
 
-#: templates/vn/new_index_to_discount.html:842
+#: templates/vn/new_index_to_discount.html:846
 msgid "BUY ELSA PRO 1 YEAR"
 msgstr "Berlangganan selama 1 Tahun"
 
-#: templates/vn/new_index_to_discount.html:868
+#: templates/vn/new_index_to_discount.html:872
 msgid "BUY ELSA PRO 6 MONTHS"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:892
+#: templates/vn/new_index_to_discount.html:896
 msgid "BUY ELSA PRO 3 MONTHS"
 msgstr "Berlangganan selama 3 Bulan"
 
-#: templates/vn/new_index_to_discount.html:914
+#: templates/vn/new_index_to_discount.html:918
 msgid "FILL IN YOUR INFORMATION TO REGISTER"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:915
+#: templates/vn/new_index_to_discount.html:919
 msgid "name"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:916
+#: templates/vn/new_index_to_discount.html:920
 msgid "Phone number"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:950
+#: templates/vn/new_index_to_discount.html:954
 msgid "With ELSA Speak, anyone can speak English"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:1112
+#: templates/vn/new_index_to_discount.html:1116
 msgid "day"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:1113
+#: templates/vn/new_index_to_discount.html:1117
 msgid "hour"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:1114
+#: templates/vn/new_index_to_discount.html:1118
 msgid "minute"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:1115
+#: templates/vn/new_index_to_discount.html:1119
 msgid "second"
 msgstr ""
 

@@ -16,13 +16,13 @@ from .utils import fpt, giaohang, zoho
 from django.views import View
 from django.shortcuts import (redirect, render)
 from django.http import (HttpResponse, HttpResponseRedirect)
-from django.utils import timezone
+from django.utils import timezone, translation
 from django.utils.http import is_safe_url
 from django.conf import settings
 from zohoelsa.models import Token, Leads
 from elsawebsite.utils import (
-    MappingURLWeb, get_zoho_token, refresh_token, get_lead_by_lead_id
-)
+    MappingURLWeb, get_zoho_token, refresh_token, get_lead_by_lead_id,
+    set_vi_language)
 
 logger = logging.getLogger('logdna')
 
@@ -398,6 +398,19 @@ class LandingCovid19View(View):
 
 class LandingCovid19GlobalView(View):
     _template = 'pages/covid19-global.html'
-    
+    lang = 'en'
+    google_form = 'https://docs.google.com/forms/d/e/1FAIpQLSc-XT5Mw5jc8CRuWif2nXigYDKN6Ckpz7MbUwFUokcSLDOLWw/viewform'
+
+    def set_lang(self, request, lang=''):
+        translation.activate(lang)
+        request.session[translation.LANGUAGE_SESSION_KEY] = lang
+        request.LANGUAGE_CODE = lang
+
     def get(self, request):
-        return render(request, self._template)
+        self.set_lang(request, self.lang)
+        return render(request, self._template, {'google_form': self.google_form})
+
+
+class LandingCovid19IndoView(LandingCovid19GlobalView):
+    lang = 'id'
+    google_form = 'https://docs.google.com/forms/d/1Rl68UtXmaAdDXlshh8klGv-7n_BVdrHo6aGda-x5-CY/edit'
