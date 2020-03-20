@@ -39,3 +39,4 @@ production:
   when: manual
   only:
     - master
+    - hotfix/*
