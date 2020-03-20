@@ -76,6 +76,9 @@
             margin-bottom: 32px;
         }
 
+        .mb24 {
+            margin-bottom: 24px;
+        }
         .elsa-mission p {
             max-width: 730px;
             font-family: "Rounded_Regular";
@@ -93,7 +96,7 @@
         
         .elsa-mission h1 {
             max-width: 808px;
-            margin-bottom: 24px;
+            /* margin-bottom: 24px; */
             font-family: "Rounded_Bold";
             font-style: normal;
             font-weight: bold;
@@ -109,7 +112,7 @@
 
         .elsa-mission h2 {
             max-width: 808px;
-            margin-bottom: 24px;
+            /* margin-bottom: 24px; */
             font-family: "Rounded_Bold";
             font-style: normal;
             font-weight: bold;
@@ -125,7 +128,7 @@
 
         .elsa-mission h3 {
             max-width: 808px;
-            margin-bottom: 24px;
+            /* margin-bottom: 24px; */
             font-family: "Rounded_Bold";
             font-style: normal;
             font-weight: bold;
@@ -148,7 +151,7 @@
             box-shadow: 0px 8px 18px rgba(66, 150, 255, 0.26);
             border-radius: 40px;
             padding: 24px 33px;
-            display: inline-block;
+            /* display: inline-block; */
         }
         img {
             z-index: -1;
@@ -158,6 +161,9 @@
         }
         .header {
             margin-bottom: 56px;
+        }
+        .mb104 {
+            margin-bottom: 104px;
         }
     </style>
 </head>
@@ -180,11 +186,11 @@
             <div class="row mb32">
                 <div class="col-md-12">
                     <div class="elsa-mission self-center">
-                        <h1>
+                        <h1 class="mb24">
                             Keep Learning with ELSA
                         </h1>
                         <br>
-                        <h2>Free access to English language app for K-12 students</h2>
+                        <h2 class="mb24">Free access to English language app for K-12 students</h2>
                         <p class="mb40">ELSA’s mission since launch has always been about helping students improve their English speaking skills. Whether it’s passing an exam, landing a job, or making new friends around the world, ELSA is built to help you realize your goals. During these uncertain times, we maintain our unwavering commitment to supporting students in the best way that we can.</p>
                         <p class="mb40">As schools remain closed and education continues to be disrupted, we’re offering <b>ELSA PRO for free to all K-12 students globally</b>. Even though this is a challenging time for all of us, we believe it is important that we lead boldly with our values.</p>
                         <p>If you are a <b>student</b>, you can redeem your ELSA subscription using your student email address.</p>
@@ -208,7 +214,7 @@
     <section class="new_to_elsa">
         <div class="container">
             <div class="row">
-                <div class="col-md-6">
+                <div class="col-md-6 part_1">
                     <div class="text-xxx">
                         <h1 class="title">
                             New to ELSA
@@ -223,17 +229,17 @@
                     <div class="row">
                         <div class="col-md-6 self-center">
                             <a href="https://apps.apple.com/us/app/elsa-speak-accent-reduction/id1083804886" target="_blank">
-                                <img src="{% static 'assets/img/covid-19/apple.svg'%}" id="apple" alt="apple">
+                                <img class="full-width" src="{% static 'assets/img/covid-19/apple.svg'%}" id="apple" alt="apple">
                             </a>
                         </div>
                         <div class="col-md-6 self-center">
                             <a href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa&hl=en_US" target="_blank">
-                                <img src="{% static 'assets/img/covid-19/google.svg'%}" id="google" alt="google">
+                                <img  class="full-width" src="{% static 'assets/img/covid-19/google.svg'%}" id="google" alt="google">
                             </a>
                         </div>
                     </div>
                 </div>
-                <div class="col-md-6">
+                <div class="col-md-6 part_2">
                     <iframe width="634" height="394" src="https://www.youtube.com/embed/gN82SVh37rA" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                 </div>
             </div>
@@ -241,8 +247,8 @@
     </section>
     <section class="discover-features">
         <div class="container">
-            <div class="row">
-                <div class="col-md-7">
+            <div class="row mb104 section_1">
+                <div class="col-md-7 part_1">
                     <img src="{% static 'assets/img/covid-19/export/Discover_section.png'%}" class="full-width">
                 </div>
                 <div class="col-md-5 align-middle">
@@ -253,8 +259,8 @@
                     </div>
                 </div>
             </div>
-            <div class="row">
-                <div class="col-md-7 align-middle">
+            <div class="row section_2">
+                <div class="col-md-7 align-middle part_1">
                     <div class="text-xxx">
                         <h1>Learn with <br>Thousands of Lessons</h1> 
                         <p class="mb40">Want to drill that pesky /r/ sound or practice conversations that simulates ordering food at the movie theater? </p>
@@ -265,8 +271,9 @@
                         <img src="{% static 'assets/img/covid-19/export/convesation.png'%}" class="full-width">
                     </div>
                 </div>
-                <div class="col-md-5">
-                    <img src="{% static 'assets/img/covid-19/export/talk.png'%}" class="full-width">
+                <div class="col-md-5 part_2">
+                    <img class="desktop full-width" src="{% static 'assets/img/covid-19/export/talk.png'%}">
+                    <img class="mobile full-width" src="{% static 'assets/img/covid-19/export/mobile_talk.png'%}">
                 </div>
             </div>
         </div>
@@ -296,7 +303,8 @@
         <div class="container">
             <div class="row mb32">
                 <div class="col-md-12">
-                    <img src="{% static 'assets/img/covid-19/export/Cross_culture_section.png'%}" class="full-width">
+                    <img class="desktop full-width" src="{% static 'assets/img/covid-19/export/Cross_culture_section.png'%}">
+                    <img class="mobile full-width" src="{% static 'assets/img/covid-19/export/mobile_culture.png'%}">
                 </div>
             </div>
             <div class="row">
