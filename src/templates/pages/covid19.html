@@ -160,8 +160,8 @@
     <script>
         $('#image-file').bind('change', function() {
             const fileSize = this.files[0].size/1024/1024;
-            if (fileSize > 2) {
-                alert("File đính kèm đã quá 1MB. Hãy cập nhật lại");
+            if (fileSize > 6) { // Filesize: 5MB
+                alert("File đính kèm đã quá 5MB. Hãy cập nhật lại");
             } else {
                 const file = this.files[0]
                 reader = new FileReader();
