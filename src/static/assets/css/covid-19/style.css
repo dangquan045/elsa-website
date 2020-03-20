@@ -49,6 +49,27 @@ body {
 .header {
     margin-bottom: 56px;
 }
+.learning {
+    margin-bottom: 137px;
+}
+.new_to_elsa {
+    margin-bottom: 195px;
+}
+.new_to_elsa .part_1 {
+    order: 1;
+}
+.new_to_elsa .part_2 {
+    order: 12;
+}
+.discover-features {
+    margin-bottom: 137px;
+}
+.practice {
+    margin-bottom: 137px;
+}
+.practice .part_1 {
+    margin-bottom: 95px;
+}
 section {
     padding-bottom: 30px;
 }
@@ -68,40 +89,82 @@ section {
     right: 20px;
     width: 75px;
 }
-.new_to_elsa img {
-    width: 100%;
-}
-/* end part 1 */
 
+.discover-features .section_2 .part_2 img.mobile {
+    display: none;
+}
+
+.ghencovy img.mobile {
+    display: none;
+}
 
 /* responsive */
 @media (max-width: 720px) {
+    .header{
+        background-image: url('../../img/covid-19/export/mobile_header.png');
+        max-height: 500px;
+        height: 75%;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+        position: relative;
+    }
+    .discover-features .section_1 .part_1 {
+        margin-bottom: 32px;
+    }
+    .discover-features .section_2 .part_1 {
+        order: 12;
+    }
+    .discover-features .section_2 .part_1 img{
+        display: none;
+    }
+    .discover-features .section_2 .part_2 {
+        order: 1;
+        margin-bottom: 32px;
+    }
+    .discover-features .section_2 .part_2 img.desktop {
+        display: none;
+    }
+    .discover-features .section_2 .part_2 img.mobile {
+        display: block;
+    }
+    .ghencovy img.desktop {
+        display: none;
+    }
+    .ghencovy img.mobile {
+        display: block;
+    }
+    .new_to_elsa .part_1 {
+        order: 12;
+    }
+    .new_to_elsa .part_2 {
+        order: 1;
+        margin-bottom: 32px;
+    }
+    .practice .part_1 {
+        margin-bottom: 32px;
+    }
+    .practice{
+        margin-bottom: 74px;
+    }
+    .discover-features {
+        margin-bottom: 74px;
+    }
+    .new_to_elsa {
+        margin-bottom: 74px;
+    }
+    .learning {
+        margin-bottom: 74px;
+    }
     .new_to_elsa iframe {
-        margin-top: 20px;
         width: 100vw;
         position: relative;
         left: calc(-50vw + 50%);
     }
-    .header{
-        height: 245px;
-    }
-    section {
-        padding-bottom: 40px;
-    }
-    .h1 {
-        font-size: 25px;
-        line-height: 40px;
-    }
-    .new_to_elsa {
-        padding: 50px 0;
-    }
-    .h1 {
-        font-size: 25px;
-        line-height: 40px;
 
-    }
-    .new_to_elsa p {
-        padding-bottom: 25px;
+    .h1 {
+        font-size: 25px;
+        line-height: 40px;
     }
 }
 @media (max-width: 480px) {
@@ -114,9 +177,6 @@ section {
     .logo img {
         width: 100px;
     }
-    section {
-        padding-bottom: 30px;
-    }
     
     .learning #ellipse {
         width: 50px;
@@ -124,13 +184,6 @@ section {
     .learning #rectangle_yellow {
         width: 25px;
     }
-    .button {
-        padding: 10px 15px;
-    }
-    .new_to_elsa {
-        padding: 30px 0;
-    }
-    
 }
 @media (max-width: 480px) {
     .header{
