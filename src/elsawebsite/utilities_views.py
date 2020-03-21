@@ -306,7 +306,7 @@ class LandingCovid19View(View):
 
     def post(self, request):
         try:
-            data = json.loads(request.body.decode('utf-8'))
+            data = json.loads(request.body)
         except Exception as e:
             logger.warning(f"LandingCovid19View: can't decode body, use POST {request.POST.dict()}")
             data = request.POST.dict()
