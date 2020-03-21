@@ -28,13 +28,17 @@ def how_long(func):
     return timed_func
 
 
-def send_email(subject, content, from_email, to_emails=()):
+def send_email(subject, content, from_email, to_emails=(), html=None, exception=False):
     try:
         if not to_emails:
             to_emails = ('vien@elsanow.io',)
         msg = EmailMultiAlternatives(subject, content, from_email, to_emails)
+        if html:
+            msg.attach_alternative(html, "text/html")
         msg.send()
-    except Exception:
+    except Exception as e:
+        if exception:
+            raise e
         pass
 
 
@@ -149,6 +153,11 @@ def create_run_async_decorator(thread_or_process='thread'):
 
 run_async_in_thread = create_run_async_decorator(thread_or_process='thread')
 run_async_in_process = create_run_async_decorator(thread_or_process='process')
+
+
+@run_async_in_thread
+def send_email_async(*args, **kwargs):
+    return send_email(*args, **kwargs)
 
 
 def create_exception_log_decorator_for_class(logger=logging, pre_message='', pos_message='', group='all',

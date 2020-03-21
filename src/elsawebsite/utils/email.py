@@ -1,6 +1,9 @@
 import sendgrid
 import logging
 
+from django.conf import settings
+from helper import profile as pf
+
 
 logger = logging.getLogger('logdna')
 
@@ -27,9 +30,13 @@ def send_mail(to_addrs, subject, body, content_type="text/plain"):
     data['subject'] = subject
     data['content'] = [{"type": content_type, "value": body}]
 
-    res = sg.client.mail.send.post(request_body=data)
-    if res.status_code <= 200 or res.status_code >= 300:
-        logger.error(f'Sendgrid fail {res.status_code} {res.headers}')
+    try:
+        res = sg.client.mail.send.post(request_body=data)
+        if res.status_code <= 200 or res.status_code >= 300:
+            logger.error(f'Sendgrid fail {res.status_code} {res.headers}')
+    except Exception as e:
+        logger.exception("Send Email failed")
+        pf.send_email(subject, body, settings.EMAIL_HOST_USER, [to_addrs] if isinstance(to_addrs, str) else to_addrs)
 
 
 def send_mail_v2(to_addrs, subject, text_body, html_body):
@@ -54,6 +61,22 @@ def send_mail_v2(to_addrs, subject, text_body, html_body):
     data['subject'] = subject
     data['content'] = [{"type": "text/plain", "value": text_body}, {"type": "text/html", "value": html_body}]
 
-    res = sg.client.mail.send.post(request_body=data)
-    if res.status_code <= 200 or res.status_code >= 300:
-        logger.error(f'Sendgrid fail {res.status_code} {res.headers}')
+    try:
+        res = sg.client.mail.send.post(request_body=data)
+        if res.status_code <= 200 or res.status_code >= 300:
+            logger.error(f'Sendgrid fail {res.status_code} {res.headers}')
+    except Exception as e:
+        logger.exception("Send Email failed")
+        pf.send_email(subject, text_body, settings.EMAIL_HOST_USER,
+                      [to_addrs] if isinstance(to_addrs, str) else to_addrs,
+                      html=html_body)
+
+
+@pf.run_async_in_thread # to avoid customers have to wait to long
+def send_mail_async(*args, **kwargs):
+    return send_mail(*args, **kwargs)
+
+
+@pf.run_async_in_thread # to avoid customers have to wait to long
+def send_mail_v2_async(*args, **kwargs):
+    return send_mail_v2(*args, **kwargs)

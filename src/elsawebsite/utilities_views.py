@@ -12,6 +12,7 @@ import re
 
 from api.models import FreeVoucher
 from dhl import utils as dhl
+from elsawebsite.baseviews import BasePaymentViewVN, BasePaymentView
 from .utils import fpt, giaohang, zoho
 from django.views import View
 from django.shortcuts import (redirect, render)
@@ -22,7 +23,7 @@ from django.conf import settings
 from zohoelsa.models import Token, Leads
 from elsawebsite.utils import (
     MappingURLWeb, get_zoho_token, refresh_token, get_lead_by_lead_id,
-    set_vi_language)
+    set_vi_language, email, payment_portal)
 
 logger = logging.getLogger('logdna')
 
@@ -292,19 +293,23 @@ class RedirectWebView(View):
 class LandingCovid19View(View):
     up_image = True
     save_image = False
-    captcha = True
+    captcha = False
     captcha_server = False
     _model = ''
     _template = 'pages/covid19.html'
+    prefix = 'COVID'
 
-    def get(self, request):
-        context = {
+    def normal_view_context(self):
+        return {
             'up_image': self.up_image,
             'captcha': self.captcha,
+            'save_image': self.save_image,
         }
-        return render(request, self._template, context)
 
-    def post(self, request):
+    def get(self, request):
+        return render(request, self._template, self.normal_view_context())
+
+    def post_phone(self, request):
         try:
             data = json.loads(request.body)
         except Exception as e:
@@ -350,13 +355,13 @@ class LandingCovid19View(View):
         if (
             not name_parent or not phone_parent or not address
             or not email_parent or not name_child or not dob_child or not school_child  or not level_child
-                or (self.up_image and not file_up)
+                or (self.save_image and not file_up)
         ):
             return HttpResponse(json.dumps({
                 'messages': 'Thông tin không đầy đủ. Hãy điền tất cả các trường có dấu * (bắt buộc)',
                 'error': True
             }), content_type='application/json', status=400)
-        if self.up_image:
+        if self.up_image and self.save_image:
             try:
                 base64.b64decode(file_up)
             except:
@@ -366,11 +371,7 @@ class LandingCovid19View(View):
                 }), content_type='application/json', status=400)
         if not self.save_image:
             data['image'] = ''
-        if FreeVoucher.query(phone_parent) >= 1:
-            HttpResponse(json.dumps({
-                'messages': 'Số điện thoại đã nhận được mã kích hoạt, không thể nhận thêm. Cảm ơn bạn!',
-                'error': True
-            }), content_type='application/json', status=400)
+
         try:
             _ = FreeVoucher.new(data)
             return HttpResponse(json.dumps({
@@ -395,22 +396,237 @@ class LandingCovid19View(View):
                 'error': True
             }), content_type='application/json', status=400)
 
+    def post(self, request):
+        return self.post_phone(request)
 
-class LandingCovid19GlobalView(View):
-    _template = 'pages/covid19-global.html'
-    lang = 'en'
-    google_form = 'https://docs.google.com/forms/d/e/1FAIpQLSc-XT5Mw5jc8CRuWif2nXigYDKN6Ckpz7MbUwFUokcSLDOLWw/viewform'
+
+FREE_VOUCHER_EMAIL_CONTENT_VN = """
+Thân  {name}
+
+Chân thành cảm ơn bạn đã đăng kí tham dự chương trình ELSA PRO SUPPORT COVID. Dưới đây là link để bạn xem mã kích hoạt và hướng dẫn.
+
+{link}
+
+---
+Let's #Keeplearning together
+"""
+
+
+FREE_VOUCHER_EMAIL_CONTENT = """
+Dear {name}
+
+Thank you for being with us. Please follow below link to get your free voucher:
+
+{link}
+
+---
+Let's #Keeplearning together
+"""
+
+
+class LandingCovid19AllView(LandingCovid19View):
+    up_image = True
+    save_image = False
+    captcha = False
+    captcha_server = False
+    _model = ''
+    _template = 'pages/covid19.html'
+    prefix = 'COVALLV'
+    email_template = FREE_VOUCHER_EMAIL_CONTENT_VN
+    country = 'VN'
+    lang = 'vi'
+    url_path = '/covit19-vn'
+    use_phone = False
 
     def set_lang(self, request, lang=''):
         translation.activate(lang)
         request.session[translation.LANGUAGE_SESSION_KEY] = lang
         request.LANGUAGE_CODE = lang
 
+    def valid(self, code):
+        try:
+            _ = json.loads(self.base64_decode(code))
+            assert _['signature'] == payment_portal.PayPalTweak.sign('{code}_{email}_{name}_{membership}'.format(**_))
+            voucher = FreeVoucher.get_email_voucher(_['email'])
+            if voucher:
+                _['vouchers'] = [voucher]
+            else:
+                _['vouchers'] = BasePaymentView.free_voucher()
+                FreeVoucher.save_voucher_o(_['code'], _['vouchers'][0])
+            return _
+        except:
+            logger.warning(f'LandingCovid19GlobalView: code = {code}')
+        return {}
+
+    def get_template(self, customer_country):
+        if customer_country == 'VN':
+            page_template = 'pages/payment/new-vn.html'
+        elif customer_country == 'JP':
+            page_template = 'pages/paypal-jp.html'
+        elif customer_country == 'TH':
+            page_template = 'pages/paypal-th.html'
+        else:
+            page_template = 'pages/payment/new-en.html'
+        return page_template
+
+    def email_verification(self, request, info):
+        return render(request, self.get_template(self.country),
+                      {"voucher_list": info['vouchers'],
+                       "customer_email": info['email'], 'name': info['name'], 'discount_code': self.prefix,
+                       'method': 'Email'})
+
     def get(self, request):
         self.set_lang(request, self.lang)
-        return render(request, self._template, {'google_form': self.google_form})
+        code = request.GET.get('code')
+        if code:
+            _ = self.valid(code)
+            if _:
+                return self.email_verification(request, _)
+            else:
+                logger.warning('LandingCovid19GlobalView: Fake code {request.META.get("REMOTE_ADDR")}')
+
+        return render(request, self._template, self.normal_view_context())
+
+    def post_email(self, request):
+        try:
+            # data = json.loads(request.body.decode('utf-8'))
+            data = json.loads(request.body)
+            print(request.body)
+        except Exception as e:
+            logger.warning(f"LandingCovid19View: can't decode body, use POST {request.POST.dict()}")
+            data = request.POST.dict()
+
+        if not data:
+            logger.warning('LandingCovid19View :: No data found')
+            return HttpResponse(json.dumps(
+                {'messages': "Lack of infomation", 'error': True}), content_type='application/json', status=400)
+
+        # get google captcha
+        if self.captcha and self.captcha_server:
+            CAPTCHA_URL = settings.CAPTCHA_URL
+            values = {
+                'secret': settings.GOOGLE_RECAPTCHA_SECRET_KEY,
+                'response': data.get('g-recaptcha-response', None),
+                'remoteip': request.META.get("REMOTE_ADDR", None),
+            }
+            captcha_response = requests.post(CAPTCHA_URL, params=values)
+            result = json.loads(captcha_response.text)['success']
+            if not result:
+                return HttpResponse(json.dumps(
+                    {'messages': "Please confirm you are not a robot", 'error': True}), content_type='application/json', status=400)
+
+        try:
+            name_parent = data['name']
+            phone_parent = data['phone']
+            address = data['address']
+            email_parent = data['email']
+            name_child = data['name_child']
+            dob_child = data['dob_child']
+            school_child = data['school_child']
+            level_child = data['level_child']
+            file_up = data['image']
+        except Exception as e:
+            logger.exception('LandingCovid19View')
+            return HttpResponse(json.dumps({
+                'messages': 'invaild',
+                'error': True
+            }), content_type='application/json', status=400)
+
+        if (
+            not name_parent or not phone_parent or not address
+            or not email_parent or not name_child or not dob_child or not school_child  or not level_child
+                or (self.save_image and not file_up)
+        ):
+            return HttpResponse(json.dumps({
+                'messages': 'Lack of information. Please fill all fields with * (Required)',
+                'error': True
+            }), content_type='application/json', status=400)
+        if self.up_image and self.save_image:
+            try:
+                base64.b64decode(file_up)
+            except:
+                return HttpResponse(json.dumps({
+                    'messages': 'Invalid Image',
+                    'error': True
+                }), content_type='application/json', status=400)
+        if not self.save_image:
+            data['image'] = ''
+
+        try:
+            _ = FreeVoucher.new(data, verify_by='email')
+            code = self.generate_link(_.sms_code, email_parent, name_parent)
+            link = f'https://elsaspeak.com{self.url_path}?code={code}'
+            content = self.get_email_content(name_parent, link)
+            email.send_mail_async(email_parent, 'Free voucher for K-12 student', content)
+            return HttpResponse(json.dumps({
+                'messages': f'Thank you for submission. Please check your email and follow instruction to get your voucher',
+                'error': False
+            }), content_type='application/json', status=200)
+        except ValueError as e:
+            if str(e) == 'Invalid: email is used':
+                messages = 'This email already got a voucher. You can not get more with it. Thanks!'
+            else:
+                messages = 'Your email is invalid!'
+            return HttpResponse(json.dumps({
+                'messages': messages,
+                'error': True
+            }), content_type='application/json', status=400)
+        except:
+            logger.exception('LandingCovid19View')
+            return HttpResponse(json.dumps({
+                'messages': 'Server Error',
+                'error': True
+            }), content_type='application/json', status=400)
+
+    def get_email_content(self, name, link):
+        return self.email_template.format(name=name, link=link)
+
+    @staticmethod
+    def base64_encode(_):
+        return base64.b64encode(_.encode('utf-8')).decode("utf-8")
+
+    @staticmethod
+    def base64_decode(_):
+        return base64.b64decode(_.encode('utf-8')).decode('utf-8')
+
+    def generate_link(self, code, email, name, membership='three_months_credit'):
+        signature = payment_portal.PayPalTweak.sign(f'{code}_{email}_{name}_{membership}')
+        _ = json.dumps({
+            'code': code,
+            'email': email,
+            'name': name,
+            'membership': membership,
+            'signature': signature
+        })
+        return self.base64_encode(_)
+
+    def post(self, request):
+        if self.use_phone:
+            return self.post_phone(request)
+        else:
+            return self.post_email(request)
+
+
+class LandingCovid19GlobalView(LandingCovid19AllView):
+    _template = 'pages/covid19-global.html'
+    lang = 'en'
+    google_form = 'https://docs.google.com/forms/d/e/1FAIpQLSc-XT5Mw5jc8CRuWif2nXigYDKN6Ckpz7MbUwFUokcSLDOLWw/viewform'
+    url_path = '/covit19'
+    country = ''
+    prefix = 'KEEPLEARNALL'
+    email_template = FREE_VOUCHER_EMAIL_CONTENT
+
+    def normal_view_context(self):
+        return {
+            'google_form': self.google_form,
+            'up_image': self.up_image,
+            'captcha': self.captcha,
+            'save_image': self.save_image,
+        }
 
 
 class LandingCovid19IndoView(LandingCovid19GlobalView):
+    url_path = '/covit19-id'
     lang = 'id'
     google_form = 'https://docs.google.com/forms/d/1Rl68UtXmaAdDXlshh8klGv-7n_BVdrHo6aGda-x5-CY/edit'
+    prefix = 'KEEPLEARNIND'

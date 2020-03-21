@@ -2,7 +2,7 @@ from django.db import models
 
 
 class PayooOrder(models.Model):
-    order_no = models.CharField(max_length=200, unique=True)
+    order_no = models.CharField(max_length=200, primary_key=True)
     session = models.CharField(max_length=500)
     created = models.DateTimeField(auto_now_add=True)
     last_modified = models.DateTimeField(auto_now=True)

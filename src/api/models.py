@@ -1,8 +1,11 @@
 import json
+import re
 import uuid
 
 from django.db import models
 from datetime import timedelta
+
+from django.db.models import F
 from django.utils import timezone
 
 
@@ -57,6 +60,12 @@ class FreeVoucher(models.Model):
 	created = models.DateTimeField(auto_now_add=True)
 	last_modified = models.DateTimeField(auto_now=True)
 
+	class Meta:
+		indexes = [
+			models.Index(fields=['phone'], name='phone_idx'),
+			# models.Index(fields=['email'], name='email_idx'),
+		]
+
 	@classmethod
 	def get(cls, sms_code):
 		try:
@@ -74,6 +83,24 @@ class FreeVoucher(models.Model):
 	@classmethod
 	def query(cls, phone):
 		return sum(cls.objects.filter(phone=phone).values_list('quantity', flat=True))
+
+	@classmethod
+	def query_email(cls, email):
+		return sum(cls.objects.filter(email=email).values_list('quantity', flat=True))
+
+	@classmethod
+	def get_email_voucher(cls, email):
+		try:
+			return cls.objects.filter(email=email, voucher__isnull=False)[0].voucher
+		except IndexError:
+			return None
+
+	@classmethod
+	def get_phone_voucher(cls, phone):
+		try:
+			return cls.objects.filter(phone=phone, voucher__isnull=False)[0].voucher
+		except IndexError:
+			return None
 
 	@classmethod
 	def get_phone(cls, sms_code):
@@ -94,22 +121,37 @@ class FreeVoucher(models.Model):
 		self.save()
 
 	@classmethod
-	def new(cls, submit_form):
-		phone = submit_form.get('phone')
-		if not phone:
-			raise ValueError('Invalid: phone is null')
-		if len(phone) < 10 or len(phone) > 11:
-			raise ValueError('Invalid: phone is invalid')
-		# if phone[0] == "0":
-		# 	phone = phone[1:]
+	def save_voucher_o(cls, sms_code, voucher):
+		cls.objects.filter(sms_code=sms_code).update(voucher=voucher, quantity=F('quantity') + 1)
 
-		if FreeVoucher.query(phone) >= 1:
-			raise ValueError('Invalid: phone is used')
-		name = submit_form.get('name')
+	@staticmethod
+	def is_valid_email(email):
+		return re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)", email)
+
+	@classmethod
+	def new(cls, submit_form, verify_by='phone'):
+		phone = submit_form.get('phone')
 		email = submit_form.get('email')
+		if verify_by == 'phone':
+			if not phone:
+				raise ValueError('Invalid: phone is null')
+			if len(phone) < 10 or len(phone) > 11:
+				raise ValueError('Invalid: phone is invalid')
+			# if phone[0] == "0":
+			# 	phone = phone[1:]
+
+			if cls.query(phone) >= 1:
+				raise ValueError('Invalid: phone is used')
+		elif verify_by == 'email':
+			if not email:
+				raise ValueError('Invalid: email is null')
+			if not cls.is_valid_email(email):
+				raise ValueError('Invalid: email is invalid')
+
+			if cls.query_email(email) >= 1:
+				raise ValueError('Invalid: email is used')
+		name = submit_form.get('name')
 		_image64 = submit_form.pop('image', None)
-		# if not _image64:
-		# 	raise ValueError('Invalid: image is null')
 		_submit_form = json.dumps(submit_form)
 		sms_code = f"covid{str(uuid.uuid4()).replace('-', '')[:8]}"
 		try:

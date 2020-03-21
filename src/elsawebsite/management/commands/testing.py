@@ -7,3 +7,5 @@
 # from .tests.test_time_zone import Command
 from .tests.test_voucher_free_model import Command
 # from .tests.test_sendgrid import Command
+# from .tests.test_email_signature import Command
+

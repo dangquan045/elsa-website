@@ -36,6 +36,11 @@ class Leads(models.Model):
 	created = models.DateTimeField(auto_now_add=True)
 	extra_col = models.CharField(max_length=300, null=True)
 
+	class Meta:
+		indexes = [
+			models.Index(fields=['phone'], name='lead_phone_idx'),
+			models.Index(fields=['CRMID'], name='lead_crmid_idx'),
+		]
 	def __str__(self):
 		return self.email
 
