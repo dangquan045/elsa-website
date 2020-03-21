@@ -116,6 +116,7 @@ def send_to_fpt_cod(name, email, phone, membership, deal_id, stage, shipment_obj
                 if shipment_object:
                     t = shipment_object
                 else:
+                    # TODO: optimize using update and affected records
                     t = Shipment.objects.get(dhl_id="VNBWA" + deal_id)
                 if not t.fpt_sms_order_id:
                     # bundle of packages -> one shipment id - multiple sms_id (the first is enough)
@@ -132,6 +133,7 @@ def update_sms_delivery_status(crm_id, delivery_status, delivery_status_sms_code
     if delivery_status_sms_code not in ('out_for_delivery', 'delivering'):
         return 0
     try:
+        # TODO: optimize using update and affected records
         t = Shipment.objects.get(dhl_id="VNBWA" + crm_id)
         order_id = t.fpt_sms_order_id
         logger.info(f'update_sms_delivery_status: crm_id {crm_id} - sms_order_id {order_id}')

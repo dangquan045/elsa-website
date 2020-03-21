@@ -112,9 +112,10 @@ class BaseView(View):
     @staticmethod
     def update_lead_address_database(record_id, address):
         try:
-            lead = Leads.objects.get(CRMID=record_id)
-            lead.address = address
-            lead.save()
+            # lead = Leads.objects.get(CRMID=record_id)
+            # lead.address = address
+            # lead.save()
+            Leads.objects.filter(CRMID=record_id).update(address=address)
         except Exception as e:
             logger.exception(f"Failed saving lead (id {record_id})")
 
@@ -226,6 +227,20 @@ class BasePaymentView(BaseView):
     method = 'paypal'
 
     @staticmethod
+    def free_voucher(membership_param='three_months_credit'):
+        prefix = 'COVID'
+        discount_code = prefix
+        quantity = 1
+        discount_percent = 100
+        amt = 0
+
+        d = timezone.now() + datetime.timedelta(days=2)
+        expire_at = d.strftime('%Y%m%d')
+        voucher_dict = voucher_util.gen_voucher_list(membership_param, quantity, discount_percent, discount_code, amt,
+                                                     expire_at=expire_at)
+        return BasePaymentView.list_from_dict(voucher_dict, False)
+
+    @staticmethod
     def get_discount_percent(membership, amt):
         if membership == 'lifetime_membership':
             return 78.47
@@ -266,23 +281,13 @@ class BasePaymentView(BaseView):
                 htmly = get_template(f'{self.email_template_folder}/voucher-en.html')
             d = {'name': name, 'voucher_list': voucher_list, 'discount_code': discount_code, 'customer_email': to_email,
                  **kwargs, **self.conditions(), **self.raffle(to_email)}
-            print(d)
+
             subject, from_email = 'Welcome to ELSA Pro', settings.EMAIL_HOST_USER
             # to_list = ['vien@elsanow.io', to_email]
             to_list = [to_email, self.to_email]
             text_content = plaintext.render(d)
             html_content = htmly.render(d)
-            try:
-                email.send_mail_v2(to_list, subject, text_content, html_content)
-            except Exception as e:
-                logger.exception("Send Email failed")
-                try:
-                    email.send_mail(to_list, subject, text_content)
-                except Exception as e:
-                    logger.exception("Send Email failed")
-                    msg = EmailMultiAlternatives(subject, text_content, from_email, to_list)
-                    msg.attach_alternative(html_content, "text/html")
-                    msg.send()
+            email.send_mail_v2_async(to_list, subject, text_content, html_content)
         except Exception as e:
             logger.exception("Send Email failed")
 
@@ -580,24 +585,11 @@ class BaseLead(BaseView):
             lead.save()
 
             subject_email, from_email = f'CRM ID {crm_id} nonzoho', settings.EMAIL_HOST_USER
-            content_email = 'Create zoho lead fail. A fake lead record is saved to database. Contact developer to get infomation.'
+            content_email = 'Create zoho lead fail. A fake lead record is saved to database. ' \
+                            'Contact developer to get infomation.'
             to_emails = ('cs@elsanow.io', 'hung.vu@elasnow.io',)
-            try:
-                self.send_email_await_long_time(subject_email, content_email, from_email, to_emails)
-            except Exception as e:
-                logger.exception(f'Exception when send email with crm_id {crm_id}')
-                pass
+            pf.send_email_async(subject_email, content_email, from_email, to_emails)
         return self.render(request, name, email, phone, membership, lead_source, discount_code, currency, crm_id, crm_type='LEAD')
-
-    @pf.run_async_in_thread # to avoid customers have to wait to long
-    def send_email_await_long_time(self, subject, content, from_email, to_emails=()):
-        try:
-            if not to_emails:
-                to_emails = ('vien@elsanow.io',)
-            msg = EmailMultiAlternatives(subject, content, from_email, to_emails)
-            msg.send()
-        except Exception:
-            pass
 
     def extra_params(self, request):
         return {}

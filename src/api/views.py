@@ -59,9 +59,10 @@ class FPTGetCode(SmsService):
         return CodID.objects.filter(id=content_sms).exists()
 
     def updateDatabase(self, codID, voucher):
-        c = CodID(id=codID)
-        c.voucher_code = voucher
-        c.save()
+        # c = CodID(id=codID)
+        # c.voucher_code = voucher
+        # c.save()
+        CodID.objects.filter(id=codID).update(voucher_code=voucher)
 
     def post(self, request):
 
@@ -165,13 +166,13 @@ class SMSFreeCode(SmsService):
             # membership_param = data.get("membership", 'three_months_credit')
             membership_param = 'three_months_credit'
 
-            # if not self.check_hash(
-            #         hash_param,
-            #         membership_param,
-            #         phone_param,
-            #         content_sms):
-            #     return HttpResponse(json.dumps(
-            #         {"msg": "invalid hash"}), content_type='application/json', status=403)
+            if not self.check_hash(
+                    hash_param,
+                    membership_param,
+                    phone_param,
+                    content_sms):
+                return HttpResponse(json.dumps(
+                    {"msg": "invalid hash"}), content_type='application/json', status=403)
 
             if not self.check_membership(membership_param):
                 return HttpResponse(json.dumps(
@@ -183,8 +184,6 @@ class SMSFreeCode(SmsService):
 
             user = self.get_info(content_sms, phone_param)
             if user.quantity >= 1:
-                # return HttpResponse(json.dumps(
-                #     {"msg": "reach limit"}), content_type='application/json', status=400)
                 vouchers = user.voucher.split(', ')
                 voucher = vouchers[-1] if len(vouchers) > 0 else ''
                 return HttpResponse(json.dumps(
@@ -192,27 +191,23 @@ class SMSFreeCode(SmsService):
             if not user.still_effective():
                 return HttpResponse(json.dumps(
                     {"msg": "expired"}), content_type='application/json', status=400)
-            if FreeVoucher.query(user.phone) >= 1:
+            # if FreeVoucher.query(user.phone) >= 1:
+            #     return HttpResponse(json.dumps(
+            #         {"msg": "reach limit"}), content_type='application/json', status=400)
+
+            voucher = FreeVoucher.get_phone_voucher(user.phone)
+            if voucher:
                 return HttpResponse(json.dumps(
-                    {"msg": "reach limit"}), content_type='application/json', status=400)
+                    {'voucher': voucher}), content_type='application/json', status=200)
 
-            prefix = 'COVID'
-            discount_code = prefix
-            quantity = 1
-            discount_percent = 100
-            amt = 0
-
-            d = timezone.now() + timedelta(days=2)
-            expire_at = d.strftime('%Y%m%d')
-            voucher_dict = voucher_util.gen_voucher_list(membership_param, quantity, discount_percent, discount_code, amt,
-                                                         expire_at=expire_at)
+            voucher_list = self.free_voucher(membership_param)
             try:
-                self.send_email(user.name, user.email, self.list_from_dict(voucher_dict, True, 'vi'), discount_code, 'VN')
+                self.send_email(user.name, user.email, voucher_list, 'COVID SUPPORT', 'VN')
             except:
-                logger.exception(f"Send email error {(user.name, user.email, self.list_from_dict(voucher_dict, True, 'vi'), discount_code, 'VN')}")
-            user.save_voucher(voucher_dict[membership_param][0])
+                logger.exception(f"Send email error {(user.name, user.email, voucher_list, 'COVID SUPPORT', 'VN')}")
+            user.save_voucher(voucher_list[0])
             return HttpResponse(json.dumps(
-                {'voucher': voucher_dict[membership_param][0]}), content_type='application/json', status=200)
+                {'voucher': voucher_list[0]}), content_type='application/json', status=200)
         except Exception as e:
             logger.exception('SMSFreeCode')
             return HttpResponse(json.dumps(

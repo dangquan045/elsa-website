@@ -177,6 +177,7 @@
         $('#_btn_submit').on('click', () => {
             var use_captcha = "{{captcha}}" == "True"
             var up_image = "{{up_image}}" == "True"
+            var save_image = "{{save_image}}" == "True"
             const rexPhone = /^\(?([0-9]{3})\)?[-. ]?([0-9]{3})[-. ]?([0-9]{4})$/;
             var rexEmail = /^\w+([-+.'][^\s]\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*$/;
             if(!$('#phone_parent').val().match(rexPhone)){
@@ -220,8 +221,12 @@
                 'dob_child': $('#dob').val(),
                 'school_child': $('#school').val(),
                 'level_child': $('#level').val(),
-                'image': $('#img').val(),
+                // 'image': $('#img').val(),
+                'image': '',
                 'g-recaptcha-response': v,
+            }
+            if (save_image) {
+                passData['image'] = $('#img').val()  // this method require cofig body request size in django
             }
             alertify.confirm('labels changed!').set('labels', {ok:'Đúng rồi!', cancel:'Xem lại'});
             alertify.confirm('Kiểm tra thông tin', 'Bạn đã chắc chắn về thông tin mình điền chưa?', 

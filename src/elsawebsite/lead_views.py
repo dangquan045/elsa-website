@@ -104,10 +104,10 @@ class DiscountAPI(BaseView):
     def update_crm_lead(data):
         # update lead to database
         try:
-            # TODO: this could slow down process -> index this field or other solution
-            lead = Leads.objects.get(CRMID=data['crm_id'])
-            lead.discount_code = data['voucher']
-            lead.save()
+            # lead = Leads.objects.get(CRMID=data['crm_id'])
+            # lead.discount_code = data['voucher']
+            # lead.save()
+            Leads.objects.filter(CRMID=data['crm_id']).update(discount_code=data['voucher'])
         except Exception as e:
             logger.exception('update lead utm_source database fail')
         zoho.update_crm_field_lead(data['crm_id'], 'Discount_Code', data['voucher'])

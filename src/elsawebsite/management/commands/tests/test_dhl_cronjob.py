@@ -37,6 +37,7 @@ class Command(BaseCommand):
 
     def is_status_changed(self, dhl_id, delivery_status, delivery_status_on_sms):
         try:
+            # TODO: optimize using update and affected records
             t = Shipment.objects.get(dhl_id=dhl_id)
             order_id = t.fpt_sms_order_id
             print(f"{delivery_status} {t.delivery_status} {order_id} {delivery_status != t.delivery_status}")
