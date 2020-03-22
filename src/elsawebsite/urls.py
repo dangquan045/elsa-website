@@ -222,6 +222,7 @@ urlpatterns = [
     url(r"^unsubscribe$", views.unsubscribe, name="unsubscribe"),
 
 
+    url(r"^covid19-vnforall$", utilities_views.LandingCovid19AllView.as_view(), name="covid19-vn"),
     url(r"^covid19-vn$", utilities_views.LandingCovid19View.as_view(), name="landing-covid19"),
     url(r"^covid19$", utilities_views.LandingCovid19GlobalView.as_view(), name="covid19-global"),
     url(r"^covid19-id$", utilities_views.LandingCovid19IndoView.as_view(), name="covid19-id"),

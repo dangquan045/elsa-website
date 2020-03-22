@@ -10,7 +10,7 @@ import base64
 import pytz
 import re
 
-from api.models import FreeVoucher
+from api.models import FreeVoucher, LCProvinceModel, LCDistrictModel, LCWardModel, FreeVoucherAll, FreeVouchers
 from dhl import utils as dhl
 from elsawebsite.baseviews import BasePaymentViewVN, BasePaymentView
 from .utils import fpt, giaohang, zoho
@@ -290,6 +290,32 @@ class RedirectWebView(View):
         return redirect(get_method)
 
 
+VN_LIST_PROVINCE = []
+VN_LIST_DISTRICT = []
+VN_LIST_WARD = []
+for i, province in enumerate(LCProvinceModel.objects.filter(country_code='VN')):
+    VN_LIST_PROVINCE.append({
+        'id': province.id,
+        'text': province.province_name
+    })
+    if i == 0:
+        for j, district in enumerate(LCDistrictModel.objects.filter(country_code='VN', province_id=province.id)):
+            VN_LIST_DISTRICT.append({
+                'id': district.id,
+                'text': district.district_name
+            })
+            if j == 0:
+                for ward in LCWardModel.objects.filter(
+                                                        country_code='VN',
+                                                        province_id=province.id,
+                                                        district_id=district.id
+                                                    ):
+                    VN_LIST_WARD.append({
+                        'id': ward.id,
+                        'text': ward.commune_name
+                    })
+
+
 class LandingCovid19View(View):
     up_image = True
     save_image = False
@@ -298,16 +324,59 @@ class LandingCovid19View(View):
     _model = ''
     _template = 'pages/covid19.html'
     prefix = 'COVID'
+    model = FreeVouchers[prefix.lower()]
+    url_path = '/covid19-vn'
 
     def normal_view_context(self):
         return {
             'up_image': self.up_image,
             'captcha': self.captcha,
             'save_image': self.save_image,
+            'VN_LIST_PROVINCE': VN_LIST_PROVINCE,
+            'VN_LIST_DISTRICT': VN_LIST_DISTRICT,
+            'VN_LIST_WARD': VN_LIST_WARD,
+            'url_path': self.url_path,
         }
 
     def get(self, request):
         return render(request, self._template, self.normal_view_context())
+
+    def form_check(self, data):
+        try:
+            name_parent = data['name']
+            phone_parent = data['phone']
+            address = data['address']
+            email_parent = data['email']
+            name_child = data['name_child']
+            dob_child = data['dob_child']
+            school_child = data['school_child']
+            level_child = data['level_child']
+            file_up = data['image']
+            if (
+                    not name_parent or not phone_parent or not address
+                    or not email_parent or not name_child or not dob_child or not school_child or not level_child
+                    or (self.save_image and not file_up)
+            ):
+                return HttpResponse(json.dumps({
+                    'messages': 'Thông tin không đầy đủ. Hãy điền tất cả các trường có dấu * (bắt buộc)',
+                    'error': True
+                }), content_type='application/json', status=400)
+            if self.up_image and self.save_image:
+                try:
+                    base64.b64decode(file_up)
+                except:
+                    return HttpResponse(json.dumps({
+                        'messages': 'Invalid Image',
+                        'error': True
+                    }), content_type='application/json', status=400)
+        except Exception as e:
+            logger.exception('LandingCovid19View')
+            return HttpResponse(json.dumps({
+                'messages': 'invaild',
+                'error': True
+            }), content_type='application/json', status=400)
+
+        return False
 
     def post_phone(self, request):
         try:
@@ -335,45 +404,14 @@ class LandingCovid19View(View):
                 return HttpResponse(json.dumps(
                     {'messages': "Hãy xác nhận bạn không phải robot", 'error': True}), content_type='application/json', status=400)
 
-        try:
-            name_parent = data['name']
-            phone_parent = data['phone']
-            address = data['address']
-            email_parent = data['email']
-            name_child = data['name_child']
-            dob_child = data['dob_child']
-            school_child = data['school_child']
-            level_child = data['level_child']
-            file_up = data['image']
-        except Exception as e:
-            logger.exception('LandingCovid19View')
-            return HttpResponse(json.dumps({
-                'messages': 'invaild',
-                'error': True
-            }), content_type='application/json', status=400)
-
-        if (
-            not name_parent or not phone_parent or not address
-            or not email_parent or not name_child or not dob_child or not school_child  or not level_child
-                or (self.save_image and not file_up)
-        ):
-            return HttpResponse(json.dumps({
-                'messages': 'Thông tin không đầy đủ. Hãy điền tất cả các trường có dấu * (bắt buộc)',
-                'error': True
-            }), content_type='application/json', status=400)
-        if self.up_image and self.save_image:
-            try:
-                base64.b64decode(file_up)
-            except:
-                return HttpResponse(json.dumps({
-                    'messages': 'Invalid Image',
-                    'error': True
-                }), content_type='application/json', status=400)
+        _ = self.form_check(data)
+        if _:
+            return _
         if not self.save_image:
             data['image'] = ''
 
         try:
-            _ = FreeVoucher.new(data)
+            _ = self.model.new(data)
             return HttpResponse(json.dumps({
                 'messages': f'Nhắn tin theo cú pháp <strong>ELSA {_.sms_code}</strong> gửi đến 8100 bằng '
                             f'số điện thoại phụ huynh để nhận mã kích hoạt vào email/tin nhắn (500đ/ tin nhắn)',
@@ -401,7 +439,7 @@ class LandingCovid19View(View):
 
 
 FREE_VOUCHER_EMAIL_CONTENT_VN = """
-Thân  {name}
+Thân gửi {name}
 
 Chân thành cảm ơn bạn đã đăng kí tham dự chương trình ELSA PRO SUPPORT COVID. Dưới đây là link để bạn xem mã kích hoạt và hướng dẫn.
 
@@ -425,18 +463,19 @@ Let's #Keeplearning together
 
 
 class LandingCovid19AllView(LandingCovid19View):
-    up_image = True
+    up_image = False
     save_image = False
     captcha = False
     captcha_server = False
     _model = ''
-    _template = 'pages/covid19.html'
+    _template = 'pages/covid19_vn.html'
     prefix = 'COVALLV'
     email_template = FREE_VOUCHER_EMAIL_CONTENT_VN
     country = 'VN'
     lang = 'vi'
-    url_path = '/covit19-vn'
-    use_phone = False
+    url_path = '/covid19-vnforall'
+    use_phone = True
+    model = FreeVouchers[prefix.lower()]
 
     def set_lang(self, request, lang=''):
         translation.activate(lang)
@@ -447,12 +486,12 @@ class LandingCovid19AllView(LandingCovid19View):
         try:
             _ = json.loads(self.base64_decode(code))
             assert _['signature'] == payment_portal.PayPalTweak.sign('{code}_{email}_{name}_{membership}'.format(**_))
-            voucher = FreeVoucher.get_email_voucher(_['email'])
+            voucher = self.model.get_email_voucher(_['email'])
             if voucher:
                 _['vouchers'] = [voucher]
             else:
                 _['vouchers'] = BasePaymentView.free_voucher()
-                FreeVoucher.save_voucher_o(_['code'], _['vouchers'][0])
+                self.model.save_voucher_o(_['code'], _['vouchers'][0])
             return _
         except:
             logger.warning(f'LandingCovid19GlobalView: code = {code}')
@@ -487,11 +526,48 @@ class LandingCovid19AllView(LandingCovid19View):
 
         return render(request, self._template, self.normal_view_context())
 
+    def form_check(self, data):
+        try:
+            name_parent = data['name']
+            phone_parent = data['phone']
+            address = data['address']
+            email_parent = data['email']
+            cmnd = data['cmnd']
+            dob = data['dob']
+            job = data['job']
+            device = data['device']
+            lead_source = data['lead_source']
+            file_up = data.get('image', '')
+        except Exception as e:
+            logger.exception('LandingCovid19View')
+            return HttpResponse(json.dumps({
+                'messages': 'invaild',
+                'error': True
+            }), content_type='application/json', status=400)
+
+        if (
+                not name_parent or not phone_parent or not address
+                or not email_parent or not lead_source or not device or not job or not cmnd
+                or (self.save_image and not file_up)
+        ):
+            return HttpResponse(json.dumps({
+                'messages': 'Lack of information. Please fill all fields with * (Required)',
+                'error': True
+            }), content_type='application/json', status=400)
+        if self.up_image and self.save_image:
+            try:
+                base64.b64decode(file_up)
+            except:
+                return HttpResponse(json.dumps({
+                    'messages': 'Invalid Image',
+                    'error': True
+                }), content_type='application/json', status=400)
+
+        return False
+
     def post_email(self, request):
         try:
-            # data = json.loads(request.body.decode('utf-8'))
             data = json.loads(request.body)
-            print(request.body)
         except Exception as e:
             logger.warning(f"LandingCovid19View: can't decode body, use POST {request.POST.dict()}")
             data = request.POST.dict()
@@ -515,49 +591,19 @@ class LandingCovid19AllView(LandingCovid19View):
                 return HttpResponse(json.dumps(
                     {'messages': "Please confirm you are not a robot", 'error': True}), content_type='application/json', status=400)
 
-        try:
-            name_parent = data['name']
-            phone_parent = data['phone']
-            address = data['address']
-            email_parent = data['email']
-            name_child = data['name_child']
-            dob_child = data['dob_child']
-            school_child = data['school_child']
-            level_child = data['level_child']
-            file_up = data['image']
-        except Exception as e:
-            logger.exception('LandingCovid19View')
-            return HttpResponse(json.dumps({
-                'messages': 'invaild',
-                'error': True
-            }), content_type='application/json', status=400)
-
-        if (
-            not name_parent or not phone_parent or not address
-            or not email_parent or not name_child or not dob_child or not school_child  or not level_child
-                or (self.save_image and not file_up)
-        ):
-            return HttpResponse(json.dumps({
-                'messages': 'Lack of information. Please fill all fields with * (Required)',
-                'error': True
-            }), content_type='application/json', status=400)
-        if self.up_image and self.save_image:
-            try:
-                base64.b64decode(file_up)
-            except:
-                return HttpResponse(json.dumps({
-                    'messages': 'Invalid Image',
-                    'error': True
-                }), content_type='application/json', status=400)
+        _ = self.form_check(data)
+        if _:
+            return _
+        
         if not self.save_image:
             data['image'] = ''
 
         try:
-            _ = FreeVoucher.new(data, verify_by='email')
-            code = self.generate_link(_.sms_code, email_parent, name_parent)
+            _ = self.model.new(data, verify_by='email')
+            code = self.generate_link(_.sms_code, data['email'], data['name'])
             link = f'https://elsaspeak.com{self.url_path}?code={code}'
-            content = self.get_email_content(name_parent, link)
-            email.send_mail_async(email_parent, 'Free voucher for K-12 student', content)
+            content = self.get_email_content(data['name'], link)
+            email.send_mail_async(data['email'], 'Free voucher for K-12 student', content)
             return HttpResponse(json.dumps({
                 'messages': f'Thank you for submission. Please check your email and follow instruction to get your voucher',
                 'error': False

@@ -46,7 +46,8 @@ class CodID(models.Model):
 		return None
 
 
-class FreeVoucher(models.Model):
+class FreeVoucherO(models.Model):
+	sms_prefix = 'covid'
 	sms_code = models.CharField(max_length=16, primary_key=True)
 	phone = models.CharField(max_length=20)
 	email = models.CharField(max_length=200, null=True, blank=True)
@@ -61,10 +62,11 @@ class FreeVoucher(models.Model):
 	last_modified = models.DateTimeField(auto_now=True)
 
 	class Meta:
-		indexes = [
-			models.Index(fields=['phone'], name='phone_idx'),
-			# models.Index(fields=['email'], name='email_idx'),
-		]
+		abstract = True
+		# indexes = [
+		# 	models.Index(fields=['phone'], name='phone_idx'),
+		# 	# models.Index(fields=['email'], name='email_idx'),
+		# ]
 
 	@classmethod
 	def get(cls, sms_code):
@@ -153,15 +155,41 @@ class FreeVoucher(models.Model):
 		name = submit_form.get('name')
 		_image64 = submit_form.pop('image', None)
 		_submit_form = json.dumps(submit_form)
-		sms_code = f"covid{str(uuid.uuid4()).replace('-', '')[:8]}"
+		sms_code = f"{cls.sms_prefix}{str(uuid.uuid4()).replace('-', '')[:8]}"
 		try:
 			return cls.objects.create(sms_code=sms_code, phone=phone, email=email, name=name, image=_image64, submit_form=submit_form,
 									  quantity=0)
 		except:
-			sms_code = f"covid{str(uuid.uuid4()).replace('-', '')[:8]}"
+			sms_code = f"{cls.sms_prefix}{str(uuid.uuid4()).replace('-', '')[:8]}"
 			return cls.objects.create(sms_code=sms_code, phone=phone, email=email, name=name, image=_image64,
 									  submit_form=submit_form,
 									  quantity=0)
+
+
+class FreeVoucher(FreeVoucherO):
+	sms_prefix = 'covid'
+
+	class Meta:
+		indexes = [
+			models.Index(fields=['phone'], name='phone_idx'),
+			models.Index(fields=['email'], name='email_idx'),
+		]
+
+
+class FreeVoucherAll(FreeVoucherO):
+	sms_prefix = 'covallv'
+
+	class Meta:
+		indexes = [
+			models.Index(fields=['phone'], name='all_phone_idx'),
+			models.Index(fields=['email'], name='all_email_idx'),
+		]
+
+
+FreeVouchers = {
+	'covallv': FreeVoucher,
+	'covid': FreeVoucher
+}
 
 
 class ChatFuelModel(models.Model):
@@ -211,6 +239,12 @@ class LCDistrictModel(models.Model):
 	district_name_convert = models.CharField(max_length=200, null=True)
 	active = models.IntegerField(null=True)
 
+	class Meta:
+		indexes = [
+			models.Index(fields=['country_code', 'province_id'], name='district_idx'),
+			# models.Index(fields=['email'], name='email_idx'),
+		]
+
 	def __str__(self):
 		return self.district_name
 
@@ -223,6 +257,12 @@ class LCWardModel(models.Model):
 	district_id = models.IntegerField(null=True)
 	province_id = models.IntegerField(null=True)
 	active = models.IntegerField(null=True)
+
+	class Meta:
+		indexes = [
+			models.Index(fields=['country_code', 'province_id', 'district_id'], name='ward_idx'),
+			# models.Index(fields=['email'], name='email_idx'),
+		]
 
 	def __str__(self):
 		return self.commune_name
