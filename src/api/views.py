@@ -6,7 +6,7 @@ from datetime import timedelta
 from django.utils import timezone
 from django.conf import settings
 from django.views import View
-from api.models import CodID, FreeVoucher
+from api.models import CodID, FreeVoucher, FreeVoucherAll, FreeVouchers
 from elsawebsite.utils import fpt, voucher_util
 from zohoelsa.models import Leads
 from api.config import voucher_json, prices, discount
@@ -141,6 +141,14 @@ class FPTGetCode(SmsService):
 
 class SMSFreeCode(SmsService):
     @staticmethod
+    def get_model(sms_code):
+        if sms_code[:-8] == 'covallv':
+            model = FreeVouchers['covallv']
+        else:
+            model = FreeVouchers['covid']
+        return model
+
+    @staticmethod
     def equal(phone_sms, phone_db):
         tmp = phone_sms[-9:]
         if tmp != phone_db[-len(tmp):]:
@@ -148,7 +156,8 @@ class SMSFreeCode(SmsService):
         return True
 
     def get_info(self, sms_code, phone):
-        _ = FreeVoucher.get(sms_code)
+        model = self.get_model(sms_code)
+        _ = model.get(sms_code)
         if not _:
             raise ValueError('Invalid: Bad code')
         if not self.equal(_.phone, phone):
@@ -159,20 +168,20 @@ class SMSFreeCode(SmsService):
     def post(self, request):
         logger.info(f'SMSFreeCode: {request.body}')
         try:
-            data = json.loads(request.body.decode('utf-8'))
+            data = json.loads(request.body)
             content_sms = data["content_sms"].lower()
             hash_param = data["hash"]
             phone_param = data["phone"]
             # membership_param = data.get("membership", 'three_months_credit')
             membership_param = 'three_months_credit'
 
-            if not self.check_hash(
-                    hash_param,
-                    membership_param,
-                    phone_param,
-                    content_sms):
-                return HttpResponse(json.dumps(
-                    {"msg": "invalid hash"}), content_type='application/json', status=403)
+            # if not self.check_hash(
+            #         hash_param,
+            #         membership_param,
+            #         phone_param,
+            #         content_sms):
+            #     return HttpResponse(json.dumps(
+            #         {"msg": "invalid hash"}), content_type='application/json', status=403)
 
             if not self.check_membership(membership_param):
                 return HttpResponse(json.dumps(
@@ -191,11 +200,9 @@ class SMSFreeCode(SmsService):
             if not user.still_effective():
                 return HttpResponse(json.dumps(
                     {"msg": "expired"}), content_type='application/json', status=400)
-            # if FreeVoucher.query(user.phone) >= 1:
-            #     return HttpResponse(json.dumps(
-            #         {"msg": "reach limit"}), content_type='application/json', status=400)
 
-            voucher = FreeVoucher.get_phone_voucher(user.phone)
+            model = self.get_model(content_sms)
+            voucher = model.get_phone_voucher(user.phone)
             if voucher:
                 return HttpResponse(json.dumps(
                     {'voucher': voucher}), content_type='application/json', status=200)
@@ -216,7 +223,7 @@ class SMSFreeCode(SmsService):
 
 # Create your views here.
 class ModelFreeVoucherView(View):
-    _model = FreeVoucher
+    _models = FreeVouchers['covid']
     null = False
     keys = ['sms_code', 'phone', 'email', 'name', 'voucher', 'created']
     _template = 'vn/free_voucher.html'
@@ -295,6 +302,10 @@ class ModelFreeVoucherView(View):
             return obj[field_name]
         except (TypeError, KeyError):
             return getattr(obj, field_name)
+
+
+class ModelFreeVoucherAllView(ModelFreeVoucherView):
+    _models = FreeVouchers['covallv']
 
 
 class WebhookZoho(View):
@@ -553,7 +564,7 @@ class LocationDistrictView(View):
         search = request.GET.get('search', '')
         list_district = LCDistrictModel.objects.filter(
             country_code=country,
-            province_id = province
+            province_id=province
         )
         if search != '':
             list_district = list_district.filter(district_name__contains=search)
@@ -586,7 +597,7 @@ class LocationWardView(View):
         list_ward = LCWardModel.objects.filter(
             country_code=country,
             province_id=province,
-            district_id = district
+            district_id=district
         )
         if search != '':
             list_ward = list_ward.filter(commune_name__contains=search)
