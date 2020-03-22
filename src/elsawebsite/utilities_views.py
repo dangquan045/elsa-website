@@ -319,7 +319,7 @@ for i, province in enumerate(LCProvinceModel.objects.filter(country_code='VN')):
 class LandingCovid19View(View):
     up_image = True
     save_image = False
-    captcha = False
+    captcha = True
     captcha_server = False
     _model = ''
     _template = 'pages/covid19.html'
@@ -465,7 +465,7 @@ Let's #Keeplearning together
 class LandingCovid19AllView(LandingCovid19View):
     up_image = False
     save_image = False
-    captcha = False
+    captcha = True
     captcha_server = False
     _model = ''
     _template = 'pages/covid19_vn.html'
@@ -547,7 +547,7 @@ class LandingCovid19AllView(LandingCovid19View):
 
         if (
                 not name_parent or not phone_parent or not address
-                or not email_parent or not lead_source or not device or not job or not cmnd
+                or not email_parent or not lead_source or not device or not job
                 or (self.save_image and not file_up)
         ):
             return HttpResponse(json.dumps({
@@ -594,7 +594,7 @@ class LandingCovid19AllView(LandingCovid19View):
         _ = self.form_check(data)
         if _:
             return _
-        
+
         if not self.save_image:
             data['image'] = ''
 

@@ -175,13 +175,13 @@ class SMSFreeCode(SmsService):
             # membership_param = data.get("membership", 'three_months_credit')
             membership_param = 'three_months_credit'
 
-            # if not self.check_hash(
-            #         hash_param,
-            #         membership_param,
-            #         phone_param,
-            #         content_sms):
-            #     return HttpResponse(json.dumps(
-            #         {"msg": "invalid hash"}), content_type='application/json', status=403)
+            if not self.check_hash(
+                    hash_param,
+                    membership_param,
+                    phone_param,
+                    content_sms):
+                return HttpResponse(json.dumps(
+                    {"msg": "invalid hash"}), content_type='application/json', status=403)
 
             if not self.check_membership(membership_param):
                 return HttpResponse(json.dumps(
