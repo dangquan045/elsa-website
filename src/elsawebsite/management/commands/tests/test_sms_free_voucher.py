@@ -15,7 +15,7 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         data = {
-            'phone': '0814538756',
+            'phone': '0814538757',
             'content_sms': 'covallvaa249092',
             'hash': 'Hung'
         }
