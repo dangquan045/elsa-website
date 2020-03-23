@@ -129,11 +129,11 @@
                         <label for="email">Email&ast;:</label>
                         <input type="text" class="form-control" id="email" name="email" required>
                     </div>
-                    <div class="form-group">
+                    <!-- <div class="form-group">
                         <label for="Street">Địa chỉ&ast;:</label>
                         <input type="text" class="form-control" id="Street" name="Street"
                             placeholder="Ví dụ: 142 đường XYZ" required />
-                    </div>
+                    </div> -->
                     <div class="row">
                         <div class="col-md-4 col-sm-4">
                             <div class="form-group">
@@ -144,7 +144,7 @@
                             </div>
                             
                         </div>
-                        <div class="col-md-4 col-sm-4">
+                        <!-- <div class="col-md-4 col-sm-4">
                             <div class="form-group">
                                 <label for="district">Quận/Huyện&ast;:</label>
                                 <input type="text" id="district" name="district" hidden="true" >
@@ -159,7 +159,7 @@
                                 <input type="text" id="ward" name="ward" hidden="true" >
                                 <select class="form-control" id="select2-ward" name="select2-ward"></select>
                             </div>
-                        </div>
+                        </div> -->
                     </div>
                     <!-- <div class="form-group">
                         <label for="city">Thành Phố&ast;:</label>
@@ -211,18 +211,22 @@
                     </div>
                     <div class="form-group">
                         <label for="lead_source">Bạn biết đến chương trình này qua&ast;:</label>
+                        <!-- Bộ Khoa Học Công Nghệ -->
+                        <div class="checkbox">
+                            <label><input type="checkbox" value="Bộ Khoa Học Công Nghệ" name="lead_source[]">Bộ Khoa Học Công Nghệ</label>
+                        </div>
                         <div class="checkbox">
                             <label><input type="checkbox" value="Mạng xã hội" name="lead_source[]">Mạng xã hội</label>
-                          </div>
-                          <div class="checkbox">
+                        </div>
+                        <div class="checkbox">
                             <label><input type="checkbox" value="Báo chí" name="lead_source[]">Báo chí</label>
-                          </div>
-                          <div class="checkbox">
+                        </div>
+                        <div class="checkbox">
                             <label><input type="checkbox" value="Người thân, bạn bè" name="lead_source[]">Người thân, bạn bè</label>
-                          </div>
-                          <div class="checkbox">
+                        </div>
+                        <div class="checkbox">
                             <label><input type="checkbox" value="Khác" name="lead_source[]">Khác</label>
-                          </div>
+                        </div>
                     </div>
                     <div class="row">
                         <div class="form-group">
@@ -262,19 +266,17 @@
             }).datepicker('update', new Date());
             {% autoescape off %}
             var VN_LIST_PROVINCE = {{ VN_LIST_PROVINCE }};
-            var VN_LIST_DISTRICT = {{ VN_LIST_DISTRICT }};
-            var VN_LIST_WARD = {{ VN_LIST_WARD }};
             {% endautoescape %}
-            $('#select2-district').select2({
-                placeholder: 'Chọn quận / huyện',
-                data: VN_LIST_DISTRICT
-            })
-            $("#district").val($("#select2-district option:selected").text());
-            $('#select2-ward').select2({
-                placeholder: 'Chọn phường / xã',
-                data: VN_LIST_WARD
-            })
-            $("#ward").val($("#select2-ward option:selected").text());
+            // $('#select2-district').select2({
+            //     placeholder: 'Chọn quận / huyện',
+            //     data: VN_LIST_DISTRICT
+            // })
+            // $("#district").val($("#select2-district option:selected").text());
+            // $('#select2-ward').select2({
+            //     placeholder: 'Chọn phường / xã',
+            //     data: VN_LIST_WARD
+            // });
+            // $("#ward").val($("#select2-ward option:selected").text());
             $('#select2-city').select2({
                 placeholder: 'Chọn tỉnh / thành phố',
                 data: VN_LIST_PROVINCE
@@ -294,57 +296,57 @@
                 //     }
                     
                 // }
-            })
-            $("#city").val($("#select2-city option:selected").text());
-            $('#select2-city').on('change', (e) => {
-                $("#city").val($("#select2-city option:selected").text());
-                $("#city_code").val($("#select2-city option:selected").val());
-                $('#select2-district').attr({disabled: false})
-                $('#select2-district').select2({
-                    placeholder: 'Chọn quận / huyện',
-                    ajax: {
-                        url: `/api/locations/district?country=VN&province=${$("#select2-city option:selected").val()}`,
-                        data: function (params) {
-                            var query = {
-                            search: params.term
-                            }
-            
-                            return query;
-                        },
-                        processResults: function (data) {
-                            return {
-                                results: data.resp
-                            }
-                        }
-                        
-                    }
-                }).on('change', (e) => {
-                    $("#district").val($("#select2-district option:selected").text());
-                    $("#district_code").val($("#select2-district option:selected").text());
-                    $('#select2-ward').attr({disabled: false})
-                    $('#select2-ward').select2({
-                        placeholder: 'Chọn phường / xã',
-                        ajax: {
-                            url: `/api/locations/wards?country=VN&province=${$("#select2-city option:selected").val()}&district=${$("#select2-district option:selected").val()}`,
-                            data: function (params) {
-                                var query = {
-                                search: params.term
-                                }
-                
-                                return query;
-                            },
-                            processResults: function (data) {
-                                return {
-                                    results: data.resp
-                                }
-                            }
-                            
-                        }
-                    }).on('change', (e) => {
-                        $("#ward").val($("#select2-ward option:selected").text());
-                    });
-                });
             });
+            $("#city").val($("#select2-city option:selected").text());
+            // $('#select2-city').on('change', (e) => {
+            //     $("#city").val($("#select2-city option:selected").text());
+            //     $("#city_code").val($("#select2-city option:selected").val());
+            //     $('#select2-district').attr({disabled: false})
+            //     $('#select2-district').select2({
+            //         placeholder: 'Chọn quận / huyện',
+            //         ajax: {
+            //             url: `/api/locations/district?country=VN&province=${$("#select2-city option:selected").val()}`,
+            //             data: function (params) {
+            //                 var query = {
+            //                 search: params.term
+            //                 }
+            
+            //                 return query;
+            //             },
+            //             processResults: function (data) {
+            //                 return {
+            //                     results: data.resp
+            //                 }
+            //             }
+                        
+            //         }
+            //     }).on('change', (e) => {
+            //         $("#district").val($("#select2-district option:selected").text());
+            //         $("#district_code").val($("#select2-district option:selected").text());
+            //         $('#select2-ward').attr({disabled: false})
+            //         $('#select2-ward').select2({
+            //             placeholder: 'Chọn phường / xã',
+            //             ajax: {
+            //                 url: `/api/locations/wards?country=VN&province=${$("#select2-city option:selected").val()}&district=${$("#select2-district option:selected").val()}`,
+            //                 data: function (params) {
+            //                     var query = {
+            //                     search: params.term
+            //                     }
+                
+            //                     return query;
+            //                 },
+            //                 processResults: function (data) {
+            //                     return {
+            //                         results: data.resp
+            //                     }
+            //                 }
+                            
+            //             }
+            //         }).on('change', (e) => {
+            //             $("#ward").val($("#select2-ward option:selected").text());
+            //         });
+            //     });
+            // });
             
         });
         
@@ -405,7 +407,8 @@
             const passData = {
                 'job': $('#job').val(),
                 'cmnd': $('#cmnd').val(),
-                'address': $('#Street').val() + ', ' + $('#ward').val() + ', ' + $('#district').val() + ', ' + $('#city').val(),
+                // 'address': $('#Street').val() + ', ' + $('#ward').val() + ', ' + $('#district').val() + ', ' + $('#city').val(),
+                "address": $('#city').val(),
                 'name': $('#name').val(),
                 'phone': $('#phone').val(),
                 'email': $('#email').val(),
