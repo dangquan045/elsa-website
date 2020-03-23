@@ -414,7 +414,7 @@ class LandingCovid19View(View):
             _ = self.model.new(data)
             return HttpResponse(json.dumps({
                 'messages': f'Nhắn tin theo cú pháp <strong>ELSA {_.sms_code}</strong> gửi đến 8100 bằng '
-                            f'số điện thoại phụ huynh để nhận mã kích hoạt vào email/tin nhắn (500đ/ tin nhắn)',
+                            f'số điện thoại phụ huynh để nhận mã kích hoạt vào email/tin nhắn (1500đ/ tin nhắn)',
                 'error': False
             }), content_type='application/json', status=200)
         except ValueError as e:

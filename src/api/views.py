@@ -304,6 +304,11 @@ class ModelFreeVoucherView(View):
             return getattr(obj, field_name)
 
 
+# Create your views here.
+class ModelFreeVoucherNullView(ModelFreeVoucherView):
+    null = True
+
+
 class ModelFreeVoucherAllView(ModelFreeVoucherView):
     _models = FreeVouchers['covallv']
 
