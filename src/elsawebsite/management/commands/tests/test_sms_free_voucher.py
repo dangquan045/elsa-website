@@ -15,8 +15,8 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         data = {
-            'phone': '84814538799',
-            'content_sms': 'covidf715ffa7',
+            'phone': '0814538756',
+            'content_sms': 'covallvaa249092',
             'hash': 'Hung'
         }
         request = HttpRequest()

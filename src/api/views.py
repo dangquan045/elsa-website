@@ -140,6 +140,7 @@ class FPTGetCode(SmsService):
 
 
 class SMSFreeCode(SmsService):
+
     @staticmethod
     def get_model(sms_code):
         if sms_code[:-8] == 'covallv':
@@ -207,7 +208,7 @@ class SMSFreeCode(SmsService):
                 return HttpResponse(json.dumps(
                     {'voucher': voucher}), content_type='application/json', status=200)
 
-            voucher_list = self.free_voucher(membership_param)
+            voucher_list = self.free_voucher(membership_param, prefix=content_sms[:-8].upper())
             try:
                 self.send_email(user.name, user.email, voucher_list, 'COVID SUPPORT', 'VN')
             except:

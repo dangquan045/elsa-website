@@ -411,7 +411,7 @@ class LandingCovid19View(View):
             data['image'] = ''
 
         try:
-            _ = self.model.new(data)
+            _ = self.model.new(data, verify_by='phone', prefix=self.prefix.lower())
             return HttpResponse(json.dumps({
                 'messages': f'Nhắn tin theo cú pháp <strong>ELSA {_.sms_code}</strong> gửi đến 8100 bằng '
                             f'số điện thoại phụ huynh để nhận mã kích hoạt vào email/tin nhắn (1500đ/ tin nhắn)',
@@ -599,7 +599,7 @@ class LandingCovid19AllView(LandingCovid19View):
             data['image'] = ''
 
         try:
-            _ = self.model.new(data, verify_by='email')
+            _ = self.model.new(data, verify_by='email', prefix=self.prefix.lower())
             code = self.generate_link(_.sms_code, data['email'], data['name'])
             link = f'https://elsaspeak.com{self.url_path}?code={code}'
             content = self.get_email_content(data['name'], link)

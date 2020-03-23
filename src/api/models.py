@@ -131,7 +131,7 @@ class FreeVoucherO(models.Model):
 		return re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)", email)
 
 	@classmethod
-	def new(cls, submit_form, verify_by='phone'):
+	def new(cls, submit_form, verify_by='phone', prefix=sms_prefix):
 		phone = submit_form.get('phone')
 		email = submit_form.get('email')
 		if verify_by == 'phone':
@@ -155,12 +155,12 @@ class FreeVoucherO(models.Model):
 		name = submit_form.get('name')
 		_image64 = submit_form.pop('image', None)
 		_submit_form = json.dumps(submit_form)
-		sms_code = f"{cls.sms_prefix}{str(uuid.uuid4()).replace('-', '')[:8]}"
+		sms_code = f"{prefix}{str(uuid.uuid4()).replace('-', '')[:8]}"
 		try:
 			return cls.objects.create(sms_code=sms_code, phone=phone, email=email, name=name, image=_image64, submit_form=submit_form,
 									  quantity=0)
 		except:
-			sms_code = f"{cls.sms_prefix}{str(uuid.uuid4()).replace('-', '')[:8]}"
+			sms_code = f"{prefix}{str(uuid.uuid4()).replace('-', '')[:8]}"
 			return cls.objects.create(sms_code=sms_code, phone=phone, email=email, name=name, image=_image64,
 									  submit_form=submit_form,
 									  quantity=0)
