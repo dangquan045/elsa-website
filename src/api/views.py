@@ -244,7 +244,7 @@ class ModelFreeVoucherView(View):
         page = request.GET.get('page', 1)
         page_size = request.GET.get('page_size', 15)
 
-        rows = self._model.objects.filter(voucher__isnull=self.null).values(*self.keys).order_by('created')
+        rows = self._models.objects.filter(voucher__isnull=self.null).values(*self.keys).order_by('created')
 
         if len(rows) == 0:
             return []
@@ -271,7 +271,7 @@ class ModelFreeVoucherView(View):
         }
         query = request.POST.get('query', '')
 
-        rows = self._model.objects.filter(voucher__isnull=self.null)
+        rows = self._models.objects.filter(voucher__isnull=self.null)
 
         if query != 'export csv':
             if '@' in query:
