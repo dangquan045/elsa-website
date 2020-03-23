@@ -166,6 +166,12 @@ class SMSFreeCode(SmsService):
 
         return _
 
+    @staticmethod
+    def return_log(data, msg, status):
+        logger.warning(f'SMSFreeCode fail case: data: {data} reason: {msg}')
+        return HttpResponse(json.dumps(
+                    {"msg": msg}), content_type='application/json', status=status)
+
     def post(self, request):
         logger.info(f'SMSFreeCode: {request.body}')
         try:
@@ -181,16 +187,19 @@ class SMSFreeCode(SmsService):
                     membership_param,
                     phone_param,
                     content_sms):
-                return HttpResponse(json.dumps(
-                    {"msg": "invalid hash"}), content_type='application/json', status=403)
+                # return HttpResponse(json.dumps(
+                #     {"msg": "invalid hash"}), content_type='application/json', status=403)
+                return self.return_log(data, "invalid hash", 403)
 
             if not self.check_membership(membership_param):
-                return HttpResponse(json.dumps(
-                    {"msg": "invalid membership"}), content_type='application/json', status=400)
+                # return HttpResponse(json.dumps(
+                #     {"msg": "invalid membership"}), content_type='application/json', status=400)
+                return self.return_log(data, "invalid membership", 400)
 
             if not self.check_phone(phone_param):
-                return HttpResponse(json.dumps(
-                    {"msg": "phone too long"}), content_type='application/json', status=400)
+                # return HttpResponse(json.dumps(
+                #     {"msg": "phone too long"}), content_type='application/json', status=400)
+                return self.return_log(data, "phone too long", 400)
 
             user = self.get_info(content_sms, phone_param)
             if user.quantity >= 1:
@@ -198,9 +207,10 @@ class SMSFreeCode(SmsService):
                 voucher = vouchers[-1] if len(vouchers) > 0 else ''
                 return HttpResponse(json.dumps(
                     {'voucher': voucher}), content_type='application/json', status=200)
-            if not user.still_effective():
-                return HttpResponse(json.dumps(
-                    {"msg": "expired"}), content_type='application/json', status=400)
+            # if not user.still_effective():
+            #     # return HttpResponse(json.dumps(
+            #     #     {"msg": "expired"}), content_type='application/json', status=400)
+            #     return self.return_log(data, "expired", 400)
 
             model = self.get_model(content_sms)
             voucher = model.get_phone_voucher(user.phone)
@@ -218,8 +228,9 @@ class SMSFreeCode(SmsService):
                 {'voucher': voucher_list[0]}), content_type='application/json', status=200)
         except Exception as e:
             logger.exception('SMSFreeCode')
-            return HttpResponse(json.dumps(
-                {"msg": str(e)}), content_type='application/json', status=400)
+            # return HttpResponse(json.dumps(
+            #     {"msg": str(e)}), content_type='application/json', status=400)
+            return self.return_log(request.body, str(e), 400)
 
 
 # Create your views here.
