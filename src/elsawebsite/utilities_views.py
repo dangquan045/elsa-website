@@ -656,6 +656,7 @@ class LandingCovid19AllView(LandingCovid19View):
 class LandingCovid19GlobalView(LandingCovid19AllView):
     _template = 'pages/covid19-global.html'
     lang = 'en'
+    teach_google_form = 'https://docs.google.com/forms/d/e/1FAIpQLSdDs5fJbd81fdRFIuP95R94uCZnyXfSL2CG5Hmma03LOUxJ-g/viewform'
     google_form = 'https://docs.google.com/forms/d/e/1FAIpQLSc-XT5Mw5jc8CRuWif2nXigYDKN6Ckpz7MbUwFUokcSLDOLWw/viewform'
     url_path = '/covit19'
     country = ''
@@ -664,6 +665,7 @@ class LandingCovid19GlobalView(LandingCovid19AllView):
 
     def normal_view_context(self):
         return {
+            'teach_google_form': self.teach_google_form,
             'google_form': self.google_form,
             'up_image': self.up_image,
             'captcha': self.captcha,
