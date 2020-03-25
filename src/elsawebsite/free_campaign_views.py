@@ -52,6 +52,7 @@ class LandingCovid19View(View):
     prefix = 'COVID'
     model = FreeVouchers[prefix.lower()]
     url_path = '/covid19-vn'
+    personal_phone = 'phụ huynh'
 
     def normal_view_context(self):
         return {
@@ -140,7 +141,7 @@ class LandingCovid19View(View):
             _ = self.model.new(data, verify_by='phone', prefix=self.prefix.lower())
             return HttpResponse(json.dumps({
                 'messages': f'Nhắn tin theo cú pháp <strong>ELSA {_.sms_code}</strong> gửi đến 8100 bằng '
-                            f'số điện thoại phụ huynh để nhận mã kích hoạt vào email/tin nhắn (1500đ/ tin nhắn)',
+                            f'số điện thoại {self.personal_phone} để nhận mã kích hoạt vào email/tin nhắn (1500đ/ tin nhắn)',
                 'error': False
             }), content_type='application/json', status=200)
         except ValueError as e:
@@ -202,6 +203,7 @@ class LandingCovid19AllView(LandingCovid19View):
     url_path = '/covid19-vnforall'
     use_phone = True
     model = FreeVouchers[prefix.lower()]
+    personal_phone = 'đã đăng ký'
 
     def set_lang(self, request, lang=''):
         translation.activate(lang)
