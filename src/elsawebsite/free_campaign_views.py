@@ -5,6 +5,7 @@ import base64
 
 
 from api.models import LCProvinceModel, LCDistrictModel, LCWardModel, FreeVouchers
+from elsawebsite import utils
 from elsawebsite.baseviews import BasePaymentView
 from django.views import View
 from django.shortcuts import render
@@ -204,6 +205,7 @@ class LandingCovid19AllView(LandingCovid19View):
     use_phone = True
     model = FreeVouchers[prefix.lower()]
     personal_phone = 'đã đăng ký'
+    phone_verify_template = 'pages/covid19_sms.html'
 
     def set_lang(self, request, lang=''):
         translation.activate(lang)
@@ -242,16 +244,28 @@ class LandingCovid19AllView(LandingCovid19View):
                        "customer_email": info['email'], 'name': info['name'], 'discount_code': self.prefix,
                        'method': 'Email'})
 
+    def phone_verification(self, request):
+        return render(request, self.phone_verify_template)
+
+    def send_sms(self, phone, sms_code):
+        utils.SMS.send_sms(phone, f'Hello, this is ELSA, here is your activation code: {sms_code}')
+
     def get(self, request):
         self.set_lang(request, self.lang)
         code = request.GET.get('code')
-        if code:
+        sms_code = request.GET.get('sms_code')
+        if code and not sms_code:
             _ = self.valid(code)
             if _:
-                return self.email_verification(request, _)
+                self.send_sms(_['phone'], f"{_['code'][:5]}")
+                return self.phone_verification(request)
             else:
                 logger.warning('LandingCovid19GlobalView: Fake code {request.META.get("REMOTE_ADDR")}')
-
+        elif code:
+            _ = self.valid(code)
+            if _:
+                if _['code'][:5] == sms_code:
+                    return self.email_verification(request, _)
         return render(request, self._template, self.normal_view_context())
 
     def form_check(self, data):
@@ -390,6 +404,7 @@ class LandingCovid19GlobalView(LandingCovid19AllView):
     country = ''
     prefix = 'KEEPLEARNALL'
     email_template = FREE_VOUCHER_EMAIL_CONTENT
+    extra_logo = ''
 
     def normal_view_context(self):
         return {
@@ -398,6 +413,7 @@ class LandingCovid19GlobalView(LandingCovid19AllView):
             'up_image': self.up_image,
             'captcha': self.captcha,
             'save_image': self.save_image,
+            'extra_logo': self.extra_logo
         }
 
 
@@ -414,6 +430,7 @@ class LandingCovid19ThaiView(LandingCovid19GlobalView):
     teach_google_form = 'https://docs.google.com/forms/d/e/1FAIpQLSciE7n8DGQXuEwI6w2tXYbO2BDgWRb1IjeQGSbkvsuqfqATBg/viewform'
     google_form = 'https://docs.google.com/forms/d/1XzK0IBeJ1nkpt4oSsZ87sfBfXn0mbl8jwfN-aoVNtbo/edit'
     prefix = 'KEEPLEARNTHAI'
+    extra_logo = 'assets/third-party/logo/seac.png'
 
 
 class LandingCovid19JapanView(LandingCovid19GlobalView):
