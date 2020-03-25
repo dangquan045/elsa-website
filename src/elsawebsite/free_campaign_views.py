@@ -409,7 +409,8 @@ class LandingCovid19IndoView(LandingCovid19GlobalView):
 class LandingCovid19ThaiView(LandingCovid19GlobalView):
     url_path = '/covit19-th'
     lang = 'th'
-    # google_form = 'https://docs.google.com/forms/d/1Rl68UtXmaAdDXlshh8klGv-7n_BVdrHo6aGda-x5-CY/edit'
+    teach_google_form = 'https://docs.google.com/forms/d/e/1FAIpQLSciE7n8DGQXuEwI6w2tXYbO2BDgWRb1IjeQGSbkvsuqfqATBg/viewform'
+    google_form = 'https://docs.google.com/forms/d/1XzK0IBeJ1nkpt4oSsZ87sfBfXn0mbl8jwfN-aoVNtbo/edit'
     prefix = 'KEEPLEARNTHAI'
 
 

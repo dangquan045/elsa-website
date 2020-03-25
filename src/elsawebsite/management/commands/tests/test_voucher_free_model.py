@@ -1,6 +1,8 @@
 from django.core.management.base import BaseCommand, CommandError
 
 from api.models import FreeVoucher
+from elsawebsite.utils import voucher_util
+from elsawebsite.utils.voucher_util import get_session_token
 
 
 class Command(BaseCommand):
@@ -38,6 +40,9 @@ class Command(BaseCommand):
         # except Exception as e:
         #     print(str(e))
         #     assert str(e) == 'Invalid: email is invalid'
-        x = FreeVoucher.get_email_voucher('hung.vu@elsanow.io')
-        if x:
-            print(x)
+        # x = FreeVoucher.get_email_voucher('hung.vu@elsanow.io')
+        # if x:
+        #     print(x)
+        x = {"name": "Thanks_1_month", "type": "subscription", "value": "one_month_credit", "quantity": 1, "expire_at": "20270801", "number_of_uses": 1, "allow_multiple": False, "prefix": "THANKS1"}
+        y = voucher_util.get_voucher(get_session_token(), x)
+        print(y)
