@@ -16,7 +16,7 @@ Including another URLconf
 from django.conf.urls.i18n import i18n_patterns
 from django.conf.urls import url, include
 from django.contrib import admin
-from elsawebsite import views
+from elsawebsite import views, free_campaign_views
 from elsawebsite import payment_views
 from elsawebsite import lead_views
 from elsawebsite import utilities_views
@@ -222,10 +222,12 @@ urlpatterns = [
     url(r"^unsubscribe$", views.unsubscribe, name="unsubscribe"),
 
 
-    url(r"^covid19-vnforall$", utilities_views.LandingCovid19AllView.as_view(), name="covid19-vn"),
-    url(r"^covid19-vn$", utilities_views.LandingCovid19View.as_view(), name="landing-covid19"),
-    url(r"^covid19$", utilities_views.LandingCovid19GlobalView.as_view(), name="covid19-global"),
-    url(r"^covid19-id$", utilities_views.LandingCovid19IndoView.as_view(), name="covid19-id"),
+    url(r"^covid19-vnforall$", free_campaign_views.LandingCovid19AllView.as_view(), name="covid19-vn"),
+    url(r"^covid19-vn$", free_campaign_views.LandingCovid19View.as_view(), name="landing-covid19"),
+    url(r"^covid19$", free_campaign_views.LandingCovid19GlobalView.as_view(), name="covid19-global"),
+    url(r"^covid19-id$", free_campaign_views.LandingCovid19IndoView.as_view(), name="covid19-id"),
+    url(r"^covid19-th$", free_campaign_views.LandingCovid19ThaiView.as_view(), name="covid19-th"),
+    url(r"^covid19-ja$", free_campaign_views.LandingCovid19JapanView.as_view(), name="covid19-ja"),
 
 
     # url(r"^v2/home", views.Homev2.as_view(), name="v2-home"),

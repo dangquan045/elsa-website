@@ -35,7 +35,8 @@ body {
     font-family: 'Rounded_Regular';
 }
 .header{
-    background-image: url('../../img/covid-19/background-covid.svg');
+    /* background-image: url('../../img/covid-19/background-covid.svg'); */
+    background-image: url('../../img/covid-19/header_background.svg');
     max-height: 500px;
     height: 50%;
     background-position: center;
@@ -128,7 +129,7 @@ p {
 }
 
 .elsa-mission h2 {
-    max-width: 808px;
+    max-width: 840px;
     font-size: 25px;
     line-height: 56px;
     /* identical to box height, or 140% */

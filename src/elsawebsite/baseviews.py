@@ -227,7 +227,7 @@ class BasePaymentView(BaseView):
     method = 'paypal'
 
     @staticmethod
-    def free_voucher(membership_param='three_months_credit', prefix='COVID'):
+    def free_voucher(membership_param='three_months_credit', prefix='COVID',  is_new=True):
         discount_code = prefix
         quantity = 1
         discount_percent = 100
@@ -236,7 +236,7 @@ class BasePaymentView(BaseView):
         d = timezone.now() + datetime.timedelta(days=2)
         expire_at = d.strftime('%Y%m%d')
         voucher_dict = voucher_util.gen_voucher_list(membership_param, quantity, discount_percent, discount_code, amt,
-                                                     expire_at=expire_at)
+                                                     expire_at=expire_at, is_new=is_new)
         return BasePaymentView.list_from_dict(voucher_dict, False)
 
     @staticmethod

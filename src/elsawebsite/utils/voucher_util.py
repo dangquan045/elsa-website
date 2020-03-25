@@ -13,7 +13,7 @@ from django.conf import settings
 logger = logging.getLogger('logdna')
 
 
-def get_voucher_json(membership, quantity, discount_percent, discount_code, amt, expire_at='30180914'):
+def get_voucher_json(membership, quantity, discount_percent, discount_code, amt, expire_at='30180914', is_new=False):
     voucher_json = {
         "name": "automated_voucher",
         "type": "subscription",
@@ -24,7 +24,8 @@ def get_voucher_json(membership, quantity, discount_percent, discount_code, amt,
         "allow_multiple": True,
         "discount": str(discount_percent),
         "prefix": str(discount_code).replace(" ", "_"),
-        "price": float(amt)
+        "price": float(amt),
+        "is_new": is_new,
     }
     return voucher_json
 
@@ -139,8 +140,8 @@ def get_voucher(session_token, voucher_json):
         return []
 
 
-def get_voucher_new(membership, quantity, discount_percent, discount_code, amt, expire_at='30180914'):
-    return  get_voucher(get_session_token(), get_voucher_json(membership, quantity, discount_percent, discount_code, amt, expire_at=expire_at))
+def get_voucher_new(membership, quantity, discount_percent, discount_code, amt, expire_at='30180914', is_new=False):
+    # return  get_voucher(get_session_token(), get_voucher_json(membership, quantity, discount_percent, discount_code, amt, expire_at=expire_at, is_new=is_new))
     payload = {
         "name": "automated_voucher",
         "type": "subscription",
@@ -152,7 +153,8 @@ def get_voucher_new(membership, quantity, discount_percent, discount_code, amt, 
         "ts": time.time(),
         "discount": str(discount_percent),
         "prefix": str(discount_code).replace(" ", "_"),
-        "price": float(amt)
+        "price": float(amt),
+        'only_new_users': is_new
     }
     
     signature = hmac.new(settings.VOUCHER_SECRET_KEY.encode(),
@@ -181,5 +183,5 @@ def gen_voucher_list_v0(membership, quantity, discount_percent, discount_code, a
     return {membership: voucher_list}
 
 
-def gen_voucher_list(membership, quantity, discount_percent, discount_code, amt, expire_at='30180914'):
-    return {membership: get_voucher_new(membership, quantity, discount_percent, discount_code, amt, expire_at=expire_at)}
+def gen_voucher_list(membership, quantity, discount_percent, discount_code, amt, expire_at='30180914', is_new=False):
+    return {membership: get_voucher_new(membership, quantity, discount_percent, discount_code, amt, expire_at=expire_at, is_new=is_new)}
