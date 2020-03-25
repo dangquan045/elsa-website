@@ -59,6 +59,13 @@
         .mb104 {
             margin-bottom: 104px;
         }
+        .smaller_logo {
+            width: auto;
+            height: 42px;
+        }
+        .logo a {
+            display: inline-block;
+        }
     </style>
 </head>
 <body>
@@ -68,6 +75,10 @@
                 <div class="col-md-12 logo">
                     <h1>
                         <a href="/" target="_blank"><img src="{% static 'assets/img/covid-19/logo.svg'%}" alt="logo"></a>
+                        <!-- extra_logo -->
+                        {% if extra_logo %}
+                        <a href="/" target="_blank"><img class="smaller_logo" src="{% static extra_logo%}" alt="logo"></a>
+                        {%endif%}
                     </h1>
                 </div>
             </div>
