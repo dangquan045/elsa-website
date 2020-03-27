@@ -151,7 +151,7 @@
         function submit() {
             if(!$('#sms_code').val()){
                 // alert('Không đúng định dạng số điện thoại của phụ huynh');
-                alertify.alert('{% trans "XXXX" %}', '{% trans "XXXX" %}');
+                alertify.alert('{% trans "Warning" %}', '{% trans "Please fill your sms verification number" %}');
                 return
             }
             window.location = url + '?code={{code}}&signature={{signature}}&sms_number=' + $('#sms_code').val();
