@@ -6,7 +6,7 @@ from datetime import timedelta
 from django.utils import timezone
 from django.conf import settings
 from django.views import View
-from api.models import CodID, FreeVoucher, FreeVoucherAll, FreeVouchers
+from api.models import CodID, get_model
 from elsawebsite.utils import fpt, voucher_util
 from zohoelsa.models import Leads
 from api.config import voucher_json, prices, discount
@@ -143,11 +143,7 @@ class SMSFreeCode(SmsService):
 
     @staticmethod
     def get_model(sms_code):
-        if sms_code[:-8] == 'covallv':
-            model = FreeVouchers['covallv']
-        else:
-            model = FreeVouchers['covid']
-        return model
+        return get_model(sms_code[:-8])
 
     @staticmethod
     def equal(phone_sms, phone_db):
@@ -235,7 +231,7 @@ class SMSFreeCode(SmsService):
 
 # Create your views here.
 class ModelFreeVoucherView(View):
-    _models = FreeVouchers['covid']
+    _models = get_model('covid')
     null = False
     keys = ['sms_code', 'phone', 'email', 'name', 'voucher', 'created']
     _template = 'vn/free_voucher.html'
@@ -322,7 +318,7 @@ class ModelFreeVoucherNullView(ModelFreeVoucherView):
 
 
 class ModelFreeVoucherAllView(ModelFreeVoucherView):
-    _models = FreeVouchers['covallv']
+    _models = get_model('covallv')
 
 
 class WebhookZoho(View):

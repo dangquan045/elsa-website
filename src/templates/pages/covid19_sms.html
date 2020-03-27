@@ -1,0 +1,162 @@
+{% load static %}
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="description" content="ELSA is a mobile application that functions as a personal coach to help English learners around the world	speak English more correctly and confidently">
+    <meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile">
+    <meta name="author" content="ELSA Corporation">
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ELSA - Covid19</title>
+
+    <!-- FAVICON AND TOUCH ICONS  -->
+		<link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}" type="image/x-icon">
+		<link rel="icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}" type="image/x-icon">
+		<link rel="apple-touch-icon" sizes="152x152" href="{% static "assets/ico.ico/apple-icon-152x152.png" %}">
+		<link rel="apple-touch-icon" sizes="120x120" href="{% static "assets/ico.ico/apple-icon-120x120.png" %}">
+		<link rel="apple-touch-icon" sizes="76x76" href="{% static "assets/ico.ico/apple-icon-76x76.png" %}">
+		<link rel="apple-touch-icon" href="{% static "assets/ico.ico/favicon-32x32.png"%}">
+    <!-- CSS -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Quicksand:400,700,300' rel='stylesheet' type='text/css">
+    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://www.google.com/recaptcha/api.js"></script>
+   <!-- JavaScript -->
+    <script src="//cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/alertify.min.js"></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/css/alertify.min.css"/>
+    <!-- Default theme -->
+    <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/css/themes/default.min.css"/>
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+    <style>
+        body {font-family: Arial, Helvetica, sans-serif;}
+
+        /* Full-width input fields */
+        input[type=text], input[type=password] {
+        width: 100%;
+        padding: 12px 20px;
+        margin: 8px 0;
+        display: inline-block;
+        border: 1px solid #ccc;
+        box-sizing: border-box;
+        }
+
+        /* Set a style for all buttons */
+        button {
+        background-color: #4CAF50;
+        color: white;
+        padding: 14px 20px;
+        margin: 8px 0;
+        border: none;
+        cursor: pointer;
+        width: 100%;
+        }
+
+        button:hover {
+        opacity: 0.8;
+        }
+
+        /* Center the image and position the close button */
+        .imgcontainer {
+        text-align: center;
+        margin: 24px 0 12px 0;
+        position: relative;
+        }
+
+        img.avatar {
+        width: 30%;
+        border-radius: 50%;
+        }
+
+        .container {
+        padding: 16px;
+        }
+
+        /* The Modal (background) */
+        .modal {
+        display: block;
+        position: fixed; /* Stay in place */
+        z-index: 1; /* Sit on top */
+        left: 0;
+        top: 0;
+        width: 100%; /* Full width */
+        height: 100%; /* Full height */
+        overflow: auto; /* Enable scroll if needed */
+        background-color: rgb(0,0,0); /* Fallback color */
+        background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+        padding-top: 60px;
+        }
+
+        /* Modal Content/Box */
+        .modal-content {
+        background-color: #fefefe;
+        margin: 5% auto 15% auto; /* 5% from the top, 15% from the bottom and centered */
+        border: 1px solid #888;
+        width: 80%; /* Could be more or less, depending on screen size */
+        }
+
+        /* Change styles for inline element on extra small screens */
+        @media screen and (max-width: 300px) {
+
+        }
+        .self-center {
+            margin: 0 auto;
+            text-align: center;
+        }
+        .self-center *{
+            display: inline-block;
+        }
+</style>
+    
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div id="id01" class="modal">
+  
+                    <div class="modal-content self-center">
+                     <h3>{% trans 'Verify your phone number and get the activation code for ELSA app' %}</h3>
+                     <br>
+                      <div class="imgcontainer">
+                        <img src="../../static/assets/img/covid-19/earth.svg" alt="Avatar" class="avatar">
+                      </div>
+                      <br>
+                      <div class="container">
+                        <h4>{% trans 'A verification code is sent to your phone, please fill it here and submit.' %} ({{phone}})</h4>
+                        <br>
+                        <input type="password" placeholder="Cerification code" name="psw" id="sms_code" required>
+                        <br>
+                        <button type="submit" onclick="submit()">{% trans 'Submit' %}</button>
+                      </div>
+                    </div>
+                  </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        var url = window.location.pathname;
+        // alertify.confirm('labels changed!').set('labels', {ok:'Đúng rồi!', cancel:'Xem lại'});
+        // alertify.confirm('Kiểm tra thông tin', 'Bạn đã chắc chắn về thông tin mình điền chưa?'});
+        function submit() {
+            if(!$('#sms_code').val()){
+                // alert('Không đúng định dạng số điện thoại của phụ huynh');
+                alertify.alert('{% trans "Warning" %}', '{% trans "Please fill your sms verification number" %}');
+                return
+            }
+            window.location = url + '?code={{code}}&signature={{signature}}&sms_number=' + $('#sms_code').val();
+        }
+    </script>
+</body>
+
+</html>

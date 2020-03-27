@@ -1,29 +1,18 @@
 import datetime
 import json
 import logging
-import requests
-import urllib
 import csv
-import hashlib
-import uuid
-import base64
 import pytz
-import re
 
-from api.models import FreeVoucher, LCProvinceModel, LCDistrictModel, LCWardModel, FreeVoucherAll, FreeVouchers
 from dhl import utils as dhl
-from elsawebsite.baseviews import BasePaymentViewVN, BasePaymentView
 from .utils import fpt, giaohang, zoho
 from django.views import View
 from django.shortcuts import (redirect, render)
-from django.http import (HttpResponse, HttpResponseRedirect)
-from django.utils import timezone, translation
-from django.utils.http import is_safe_url
+from django.http import HttpResponse
+from django.utils import timezone
 from django.conf import settings
-from zohoelsa.models import Token, Leads
-from elsawebsite.utils import (
-    MappingURLWeb, get_zoho_token, refresh_token, get_lead_by_lead_id,
-    set_vi_language, email, payment_portal)
+from zohoelsa.models import Leads
+from elsawebsite.utils import MappingURLWeb
 
 logger = logging.getLogger('logdna')
 
