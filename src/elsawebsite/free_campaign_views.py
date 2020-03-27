@@ -1,10 +1,13 @@
 import json
 import logging
+import random
+from datetime import date, timedelta
+
 import requests
 import base64
 
 
-from api.models import LCProvinceModel, LCDistrictModel, LCWardModel, FreeVouchers
+from api.models import LCProvinceModel, LCDistrictModel, LCWardModel, get_model
 from elsawebsite import utils
 from elsawebsite.baseviews import BasePaymentView
 from django.views import View
@@ -12,7 +15,7 @@ from django.shortcuts import render
 from django.http import HttpResponse
 from django.utils import translation
 from django.conf import settings
-from elsawebsite.utils import email, payment_portal
+from elsawebsite.utils import email as Email, payment_portal
 
 logger = logging.getLogger('logdna')
 
@@ -51,7 +54,7 @@ class LandingCovid19View(View):
     _model = ''
     _template = 'pages/covid19.html'
     prefix = 'COVID'
-    model = FreeVouchers[prefix.lower()]
+    model = get_model(prefix.lower())
     url_path = '/covid19-vn'
     personal_phone = 'phụ huynh'
 
@@ -203,29 +206,15 @@ class LandingCovid19AllView(LandingCovid19View):
     lang = 'vi'
     url_path = '/covid19-vnforall'
     use_phone = True
-    model = FreeVouchers[prefix.lower()]
+    model = get_model(prefix.lower())
     personal_phone = 'đã đăng ký'
     phone_verify_template = 'pages/covid19_sms.html'
+    verify_by = 'phone'
 
     def set_lang(self, request, lang=''):
         translation.activate(lang)
         request.session[translation.LANGUAGE_SESSION_KEY] = lang
         request.LANGUAGE_CODE = lang
-
-    def valid(self, code):
-        try:
-            _ = json.loads(self.base64_decode(code))
-            assert _['signature'] == payment_portal.PayPalTweak.sign('{code}_{email}_{name}_{membership}'.format(**_))
-            voucher = self.model.get_email_voucher(_['email'])
-            if voucher:
-                _['vouchers'] = [voucher]
-            else:
-                _['vouchers'] = BasePaymentView.free_voucher()
-                self.model.save_voucher_o(_['code'], _['vouchers'][0])
-            return _
-        except:
-            logger.warning(f'LandingCovid19GlobalView: code = {code}')
-        return {}
 
     def get_template(self, customer_country):
         if customer_country == 'VN':
@@ -238,34 +227,78 @@ class LandingCovid19AllView(LandingCovid19View):
             page_template = 'pages/payment/new-en.html'
         return page_template
 
-    def email_verification(self, request, info):
+    def phone_verification(self, request, context):
+        return render(request, self.phone_verify_template, context)
+
+    def format_phone(self, phone):
+        return phone
+
+    def send_sms(self, phone, sms_code):
+        return utils.SMS.send_sms(self.format_phone(phone), f'{sms_code}')
+
+    def valid(self, code):
+        try:
+            _ = json.loads(self.base64_decode(code))
+            assert _['date'] > str(date.today() - timedelta(days=2))
+            assert _['signature'] == payment_portal.PayPalTweak.sign('{code}_{email}_{phone}_{name}_{membership}_{date}'.format(**_))
+            return _
+        except:
+            logger.warning(f'LandingCovid19GlobalView: invalid code = {code}')
+        return {}
+
+    def passed_verification(self, request, info):
+        voucher = self.model.get_voucher(info[self.verify_by], verify=self.verify_by)  # get voucher by phone
+        if voucher:  # this phone/email already get voucher and now they use that phone/email again on another submit
+            info['vouchers'] = [voucher]
+        else:
+            info['vouchers'] = BasePaymentView.free_voucher(prefix=self.prefix)
+            self.model.save_voucher_o(info['code'], info['vouchers'][0])
+
         return render(request, self.get_template(self.country),
                       {"voucher_list": info['vouchers'],
                        "customer_email": info['email'], 'name': info['name'], 'discount_code': self.prefix,
                        'method': 'Email'})
 
-    def phone_verification(self, request):
-        return render(request, self.phone_verify_template)
-
-    def send_sms(self, phone, sms_code):
-        utils.SMS.send_sms(phone, f'Hello, this is ELSA, here is your activation code: {sms_code}')
-
     def get(self, request):
         self.set_lang(request, self.lang)
         code = request.GET.get('code')
-        sms_code = request.GET.get('sms_code')
-        if code and not sms_code:
+        sms_number = request.GET.get('sms_number')
+        signature = request.GET.get('signature')
+        if code and sms_number and signature:
             _ = self.valid(code)
             if _:
-                self.send_sms(_['phone'], f"{_['code'][:5]}")
-                return self.phone_verification(request)
-            else:
-                logger.warning('LandingCovid19GlobalView: Fake code {request.META.get("REMOTE_ADDR")}')
+                if signature == payment_portal.PayPalTweak.sign(f"{sms_number.replace(' ', '')}_{_['phone']}"):
+                    return self.passed_verification(request, _)
+                else:
+                    logger.warning(f"LandingCovid19GlobalView: Fake code {sms_number}; ip {request.META.get('REMOTE_ADDR')}")
         elif code:
             _ = self.valid(code)
             if _:
-                if _['code'][:5] == sms_code:
-                    return self.email_verification(request, _)
+                voucher = self.model.get_voucher(_['code'])  # get voucher by sms_code
+                if voucher:  # this happens when user re-click after they got voucher with that link before
+                    _['vouchers'] = [voucher]
+                    return self.passed_verification(request, _)
+                else:  # they have't got the voucher
+                    if self.verify_by == 'phone':  # need to verify their number
+                        sms_number = self.model.get_phone_sms_number(_['phone'])  # one number be sent sms only one time
+                        if not sms_number:
+                            sms_number = random.randint(10000, 100000)
+                            try:
+                                self.send_sms(_['phone'], f"ELSA verification number {sms_number}")
+                            except:
+                                logger.exception('send sms error')
+                                # TODO: sorry template
+                                return render(request, self._template, self.normal_view_context())
+                            self.model.save_sms_number(_['code'], sms_number)
+                        _['sms_number'] = sms_number
+                        signature = payment_portal.PayPalTweak.sign(f"{_['sms_number']}_{_['phone']}")
+                        return self.phone_verification(request, {'signature': signature, 'code': code,
+                                                                 'phone': _['phone']},)
+                    else:  # no need to verify their number
+                        return self.passed_verification(request, _)
+            else:
+                logger.warning(f'LandingCovid19GlobalView: Fake code {request.META.get("REMOTE_ADDR")}')
+
         return render(request, self._template, self.normal_view_context())
 
     def form_check(self, data):
@@ -341,20 +374,24 @@ class LandingCovid19AllView(LandingCovid19View):
             data['image'] = ''
 
         try:
-            _ = self.model.new(data, verify_by='email', prefix=self.prefix.lower())
-            code = self.generate_link(_.sms_code, data['email'], data['name'])
+            _ = self.model.new(data, verify_by=self.verify_by, prefix=self.prefix.lower())
+            code = self.generate_link(_.sms_code, data['email'], data['phone'], data['name'])
             link = f'https://elsaspeak.com{self.url_path}?code={code}'
             content = self.get_email_content(data['name'], link)
-            email.send_mail_async(data['email'], 'Free voucher for K-12 student', content)
+            Email.send_mail_async(data['email'], 'Free voucher for all', content)
+            instruction = 'Thank you for submission. Please check your email and follow instruction to get free voucher'
+            if self.use_phone:
+                instruction += f'. Or Send sms to 8100 with content <strong>ELSA {_.sms_code}</strong> using' \
+                               f'phone number {data["phone"]} to get your voucher into email/sms (1500đ/sms)'
             return HttpResponse(json.dumps({
-                'messages': f'Thank you for submission. Please check your email and follow instruction to get your voucher',
+                'messages': instruction,
                 'error': False
             }), content_type='application/json', status=200)
         except ValueError as e:
-            if str(e) == 'Invalid: email is used':
-                messages = 'This email already got a voucher. You can not get more with it. Thanks!'
+            if str(e) == f'Invalid: {self.verify_by} is used':
+                messages = f'This {self.verify_by} already got a voucher. You can not get more with it. Thanks!'
             else:
-                messages = 'Your email is invalid!'
+                messages = f'Your {self.verify_by} is invalid!'
             return HttpResponse(json.dumps({
                 'messages': messages,
                 'error': True
@@ -377,14 +414,17 @@ class LandingCovid19AllView(LandingCovid19View):
     def base64_decode(_):
         return base64.b64decode(_.encode('utf-8')).decode('utf-8')
 
-    def generate_link(self, code, email, name, membership='three_months_credit'):
-        signature = payment_portal.PayPalTweak.sign(f'{code}_{email}_{name}_{membership}')
+    def generate_link(self, code, email, phone, name, membership='three_months_credit'):
+        today = str(date.today())
+        signature = payment_portal.PayPalTweak.sign(f'{code}_{email}_{phone}_{name}_{membership}_{today}')
         _ = json.dumps({
             'code': code,
             'email': email,
+            'phone': phone,
             'name': name,
             'membership': membership,
-            'signature': signature
+            'signature': signature,
+            'date': today
         })
         return self.base64_encode(_)
 
@@ -393,6 +433,25 @@ class LandingCovid19AllView(LandingCovid19View):
             return self.post_phone(request)
         else:
             return self.post_email(request)
+
+
+class LandingCovid19PartnerEDU2View(LandingCovid19AllView):
+    prefix = 'COVEDU2'
+    model = get_model(prefix.lower())
+    url_path = '/covid19-edu2'
+    captcha = False
+    use_phone = False
+
+    def post(self, request):
+        return self.post_email(request)
+
+    def format_phone(self, phone):
+        _ = phone
+        while _[0] == '0':
+            _ = _[1:]
+        if len(_) <= 8:
+            raise ValueError(f'Invalid phone {phone}')
+        return f'+84{_}'
 
 
 class LandingCovid19GlobalView(LandingCovid19AllView):
@@ -405,6 +464,7 @@ class LandingCovid19GlobalView(LandingCovid19AllView):
     prefix = 'KEEPLEARNALL'
     email_template = FREE_VOUCHER_EMAIL_CONTENT
     extra_logo = ''
+    use_phone = False
 
     def normal_view_context(self):
         return {

@@ -49,6 +49,7 @@ class CodID(models.Model):
 class FreeVoucherO(models.Model):
 	sms_prefix = 'covid'
 	sms_code = models.CharField(max_length=16, primary_key=True)
+	sms_number = models.CharField(max_length=8, null=True, blank=True)
 	phone = models.CharField(max_length=20)
 	email = models.CharField(max_length=200, null=True, blank=True)
 	name = models.CharField(max_length=200, null=True, blank=True)
@@ -105,6 +106,26 @@ class FreeVoucherO(models.Model):
 			return None
 
 	@classmethod
+	def get_voucher(cls, param, verify='sms_code'):
+		if verify == 'sms_code':
+			_ = cls.get(param)
+			if _:
+				return _.voucher
+		elif verify == 'phone':
+			return cls.get_phone_voucher(param)
+		elif verify == 'email':
+			return cls.get_email_voucher(param)
+		return None
+
+
+	@classmethod
+	def get_phone_sms_number(cls, phone):
+		try:
+			return cls.objects.filter(phone=phone, sms_number__isnull=False)[0].sms_number
+		except IndexError:
+			return None
+
+	@classmethod
 	def get_phone(cls, sms_code):
 		try:
 			return cls.objects.get(sms_code=sms_code).values('phone')
@@ -125,6 +146,14 @@ class FreeVoucherO(models.Model):
 	@classmethod
 	def save_voucher_o(cls, sms_code, voucher):
 		cls.objects.filter(sms_code=sms_code).update(voucher=voucher, quantity=F('quantity') + 1)
+
+	@classmethod
+	def save_sms_number(cls, sms_code, sms_number):
+		cls.objects.filter(sms_code=sms_code).update(sms_number=sms_number)
+
+	@classmethod
+	def save_sms_number_and_voucher(cls, sms_code, sms_number, voucher):
+		cls.objects.filter(sms_code=sms_code).update(sms_number=sms_number, voucher=voucher, quantity=F('quantity') + 1)
 
 	@staticmethod
 	def is_valid_email(email):
@@ -186,10 +215,8 @@ class FreeVoucherAll(FreeVoucherO):
 		]
 
 
-FreeVouchers = {
-	'covallv': FreeVoucher,
-	'covid': FreeVoucher
-}
+def get_model(prefix):
+	return FreeVoucher
 
 
 class ChatFuelModel(models.Model):

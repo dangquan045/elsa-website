@@ -199,7 +199,7 @@ urlpatterns = [
     # url(r"^products", views.Products.as_view(), name="v2-product"),
     # url(r"^v2/about", views.Aboutv2.as_view(), name="v2-about"),
     # url(r"^v2/contact", views.Contactv2.as_view(), name="v2-contact"),
-    # url(r"^careers", views.Careersv2.as_view(), name="v2-careers"),
+    url(r"^careers", views.Careersv2.as_view(), name="v2-careers"),
     # url(r"^faqs", views.Faqs.as_view(), name="v2-faqs"),
     # url(r"^about$", views.About.as_view(), name="about"),
     # url(r"^contact$", views.Contact.as_view(), name="contact"),
@@ -223,6 +223,8 @@ urlpatterns = [
 
 
     url(r"^covid19-vnforall$", free_campaign_views.LandingCovid19AllView.as_view(), name="covid19-vn"),
+    url(r"^covid19-edu2$", free_campaign_views.LandingCovid19PartnerEDU2View.as_view(), name="covid19-edu2"),
+    # covid19-edu2
     url(r"^covid19-vn$", free_campaign_views.LandingCovid19View.as_view(), name="landing-covid19"),
     url(r"^covid19$", free_campaign_views.LandingCovid19GlobalView.as_view(), name="covid19-global"),
     url(r"^covid19-id$", free_campaign_views.LandingCovid19IndoView.as_view(), name="covid19-id"),

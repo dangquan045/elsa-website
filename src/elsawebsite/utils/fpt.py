@@ -8,7 +8,7 @@ from django.conf import settings
 from dhl.models import Shipment
 logger = logging.getLogger('logdna')
 
-__all__ = ['send_to_fpt', 'send_to_fpt_cod']
+__all__ = ['send_to_fpt', 'send_to_fpt_cod', 'FPT']
 
 
 def get_token(retry=0):
@@ -173,6 +173,20 @@ def update_sms_payment_status_api(order_id, payment_status):
     except Exception as e:
         logger.exception('update_sms_payment_status')
     return 0
+
+
+class FPT:
+    @staticmethod
+    def send_sms(phone, message):
+        token = login_to_fpt()  # login here will generate new token, it is ok since function only trigger when user pay
+        if token:
+            fpt_api_url = 'api/v1/orders/send-sms'
+            body = {"phone": phone, "message": message}
+            try:
+                response = cal_fpt_sms_api(fpt_api_url, body)
+                return response
+            except Exception as e:
+                logging.exception(e)
 
 
 if __name__=="__main__":
