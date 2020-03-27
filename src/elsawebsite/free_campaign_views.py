@@ -16,6 +16,7 @@ from django.http import HttpResponse
 from django.utils import translation
 from django.conf import settings
 from elsawebsite.utils import email as Email, payment_portal
+from django.utils.translation import ugettext_lazy
 
 logger = logging.getLogger('logdna')
 
@@ -379,27 +380,33 @@ class LandingCovid19AllView(LandingCovid19View):
             link = f'https://elsaspeak.com{self.url_path}?code={code}'
             content = self.get_email_content(data['name'], link)
             Email.send_mail_async(data['email'], 'Free voucher for all', content)
-            instruction = 'Thank you for submission. Please check your email and follow instruction to get free voucher'
-            if self.use_phone:
-                instruction += f'. Or Send sms to 8100 with content <strong>ELSA {_.sms_code}</strong> using' \
-                               f'phone number {data["phone"]} to get your voucher into email/sms (1500đ/sms)'
+            instruction = str(ugettext_lazy('Thank you for submission. Please check your email and follow instruction to get free voucher'))
+            if self.use_phone and self.country == 'VN':
+                instruction += f'. Nhắn tin theo cú pháp <strong>ELSA {_.sms_code}</strong> gửi đến 8100 bằng ' \
+                               f'số điện thoại {self.personal_phone} để nhận mã kích hoạt vào email/tin nhắn (1500đ/ tin nhắn)',
             return HttpResponse(json.dumps({
-                'messages': instruction,
+                'messages': str(instruction),
                 'error': False
             }), content_type='application/json', status=200)
         except ValueError as e:
             if str(e) == f'Invalid: {self.verify_by} is used':
-                messages = f'This {self.verify_by} already got a voucher. You can not get more with it. Thanks!'
+                if self.verify_by == 'email':
+                    messages = ugettext_lazy('This email already got a voucher. You can not get more with it. Thanks!')
+                else:
+                    messages = ugettext_lazy('This phone already got a voucher. You can not get more with it. Thanks!')
             else:
-                messages = f'Your {self.verify_by} is invalid!'
+                if self.verify_by == 'email':
+                    messages = ugettext_lazy('Your email is invalid!')
+                else:
+                    messages = ugettext_lazy('Your phone is invalid!')
             return HttpResponse(json.dumps({
-                'messages': messages,
+                'messages': str(messages),
                 'error': True
             }), content_type='application/json', status=400)
         except:
             logger.exception('LandingCovid19View')
             return HttpResponse(json.dumps({
-                'messages': 'Server Error',
+                'messages': str(ugettext_lazy('Server Error')),
                 'error': True
             }), content_type='application/json', status=400)
 
@@ -439,7 +446,7 @@ class LandingCovid19PartnerEDU2View(LandingCovid19AllView):
     prefix = 'COVEDU2'
     model = get_model(prefix.lower())
     url_path = '/covid19-edu2'
-    captcha = False
+    captcha = True
     use_phone = False
 
     def post(self, request):
@@ -451,7 +458,13 @@ class LandingCovid19PartnerEDU2View(LandingCovid19AllView):
             _ = _[1:]
         if len(_) <= 8:
             raise ValueError(f'Invalid phone {phone}')
-        return f'+84{_}'
+        if _[0] == '+':
+            return _
+        elif len(_) < 11:
+            return f'+84{_}'
+        elif _[:2] == '84':
+            return f'+{_}'
+        raise ValueError(f'Invalid phone {phone}')
 
 
 class LandingCovid19GlobalView(LandingCovid19AllView):
