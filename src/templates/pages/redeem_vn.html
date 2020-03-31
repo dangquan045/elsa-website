@@ -79,7 +79,7 @@
                     <h3><strong>{{welcome_message}}</strong></h3>
                     <h3 style="color: black;"><strong>Bạn đã có mã khoá học? Kích hoạt mã tại đây!</strong></h3>
                     <p style="color: red; font-weight: bold;">{{error}}</p>
-                    <form action="/kichhoat" method="post">
+                    <form action="/kichhoat" method="post" id="frm">
                       <div class="input-group">
                         <input type="hidden" name="server" value={{server}}>
                         <input type="hidden" name="session_token" value={{session_token}}>
@@ -119,7 +119,27 @@
       <script src="{% static "assets/js/scripts.js" %}"></script>
       <script src="{% static "assets/js/login.js" %}"></script>
 
+      <script>
+        $('#frm').bind('submit', function (e) {
+          var button = $('#redeem-btn');
 
+          // Disable the submit button while evaluating if the form should be submitted
+          button.prop('disabled', true);
+          button.button('loading');
+          var valid = true;    
+
+          // Do stuff (validations, etc) here and set
+          // "valid" to false if the validation fails
+
+          if (!valid) { 
+              // Prevent form from submitting if validation failed
+              e.preventDefault();
+
+              // Reactivate the button if the form was not submitted
+              button.prop('disabled', false);
+          }
+      });
+      </script>
     </body>
 
 </html>
