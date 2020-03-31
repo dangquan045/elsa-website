@@ -170,7 +170,10 @@ class BaseView(View):
         logger.info("Leads.objects.filter(phone=phone).last(): %s" % check)
         if check and lead_source != 'AT':
             now = timezone.now()
-            time_check = now.replace(tzinfo=None) - check.created
+            try:
+                time_check = now - check.created
+            except:
+                time_check = now.replace(tzinfo=None) - check.created
             if time_check.total_seconds() / 60 < 840:
                 return check
         return False

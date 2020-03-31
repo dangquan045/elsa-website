@@ -192,6 +192,9 @@ p {
     display: none;
 }
 
+.practice .part_1 img.mobile {
+    display: none;
+}
 /* responsive */
 @media (max-width: 720px) {
     .practice .container {
@@ -322,7 +325,12 @@ p {
     .ghencovy img.mobile {
         display: block;
     }
-
+    .practice .part_1 img.desktop {
+        display: none;
+    }
+    .practice .part_1 img.mobile {
+        display: block;
+    }
     .practice .part_1 {
         margin-bottom: 32px;
     }

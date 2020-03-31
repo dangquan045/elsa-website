@@ -13,5 +13,4 @@ class Command(BaseCommand):
         pass
 
     def handle(self, *args, **options):
-        for i in range(1):
-            print(BasePaymentView.free_voucher(is_new=True))
+        pass
