@@ -182,7 +182,7 @@ class SMSFreeCode(SmsService):
                     hash_param,
                     membership_param,
                     phone_param,
-                    content_sms):
+                    data["content_sms"]):
                 # return HttpResponse(json.dumps(
                 #     {"msg": "invalid hash"}), content_type='application/json', status=403)
                 return self.return_log(data, "invalid hash", 403)
