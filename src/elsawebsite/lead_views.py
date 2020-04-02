@@ -273,9 +273,11 @@ class DiscountAPIPaypal(DiscountAPI):
                                                           data['name'], str(amt), data["currency"])
         order_no = payment_portal.PayPalTweak.create_order_no(crm_id, session)
         signature = payment_portal.PayPalTweak.sign(f'{amt}_{order_no}_{data["membership"]}_{data["currency"]}')
+        discount_code = data['discount_code']
         return {
             'signature': signature,
             'order_no': order_no,
+            'discount_code': discount_code
         }
 
 

@@ -70,13 +70,13 @@ window.vBaseScript=function(){
                         'method': 'paypal'
                     },
                     function(data, status, xhr) {
-                        // alert(data);
+                        alert(data);
                         // button.button('reset');
                         stopLoading();
                         if (data['new_price']) {
                             $('#paypal-form input[name="amount"]').val(data['new_price']);
                             $("#total_pay").text(data['new_price'] + prices.currency.toUpperCase());
-                            $('#paypal-form input[name="item_number"]').val(data['order_no']);
+                            $('#paypal-form input[name="item_number"]').val(`${data['order_no']}-${data['discount_code']}`);
                             $('#paypal-form input[name="custom"]').val(data['signature']);
                         }
                         if (voucher) {

@@ -94,7 +94,8 @@ class NewPayPal(BasePaymentView):
         if str(paypal_data.get('item_name')) != str(membership):
             logger.warning('paypal membership not match')
             return False
-        if str(paypal_data.get('item_number')) != str(order_no):
+        paypal_item_number = str(paypal_data.get('item_number')).split("-")[0]
+        if paypal_item_number != str(order_no):
             logger.warning('paypal order_no not match')
             return False
         check_signature = payment_portal.PayPalTweak.sign(f'{amt}_{order_no}_{membership}_{currency}')
