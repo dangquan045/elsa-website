@@ -94,7 +94,7 @@ class NewPayPal(BasePaymentView):
         if str(paypal_data.get('item_name')) != str(membership):
             logger.warning('paypal membership not match')
             return False
-        paypal_item_number = str(paypal_data.get('item_number')).split("-")[0]
+        paypal_item_number = str(paypal_data.get('item_number')).split("-ELSASPEAK-")[-1]
         if paypal_item_number != str(order_no):
             logger.warning('paypal order_no not match')
             return False
@@ -118,7 +118,7 @@ class NewPayPal(BasePaymentView):
         # ?amt=0.09&cc=USD&cm=no_discount&item_name=lifetime_membership&item_number=123456&st=Completed&tx=1HC88332KM942881C
         tx = request.GET.get('tx')
         amt = two_decimal_number(request.GET.get('amt'))
-        order_no = request.GET.get('item_number')
+        order_no = request.GET.get('item_number').split('-ELSASPEAK-')[-1]
         membership = request.GET.get('item_name')
         status = request.GET.get('st')
         currency = request.GET.get('cc').lower()
