@@ -1,12 +1,20 @@
 {% load static %}
 {% load i18n %}
+<!-- JavaScript -->
+<script src="//cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/alertify.min.js"></script>
+
+<!-- CSS -->
+<link rel="stylesheet" href="//cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/css/alertify.min.css"/>
+<!-- Default theme -->
+<link rel="stylesheet" href="//cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/css/themes/default.min.css"/>
+<script src="https://www.google.com/recaptcha/api.js"></script>
 <link rel="stylesheet" href="{% static 'assets/telephone_input/css/intlTelInput.min.css'%}">
 <script src="{% static 'assets/telephone_input/js/intlTelInput.min.js'%}"></script>
 <style>
     .modal {font-family: Arial, Helvetica, sans-serif;}
 
     /* Full-width input fields */
-    input[type=text], input[type=password] {
+    .modal input[type=text], input[type=password], select{
         width: 100%;
         padding: 12px 20px;
         margin: 8px 0;
@@ -14,65 +22,43 @@
         border: 1px solid #ccc;
         box-sizing: border-box;
     }
-    input[type=checkbox], input[type=radio] {
+    .modal input[type=checkbox], input[type=radio] {
         box-sizing: border-box;
         padding: 0;
         margin: 10px;
     }
     /* Set a style for all buttons */
-    button {
-    background-color: #4CAF50;
-    color: white;
-    padding: 14px 20px;
-    margin: 8px 0;
-    border: none;
-    cursor: pointer;
-    width: 100%;
-    }
-
     button:hover {
-    opacity: 0.8;
-    }
-
-    /* Center the image and position the close button */
-    .imgcontainer {
-    text-align: center;
-    margin: 24px 0 12px 0;
-    position: relative;
-    }
-
-    img.avatar {
-    width: 30%;
-    border-radius: 50%;
+        opacity: 0.8;
     }
 
     .container {
-    padding: 16px;
+        padding: 16px;
     }
 
     /* The Modal (background) */
     .modal {
-    display: block;
-    position: fixed; /* Stay in place */
-    z-index: 1; /* Sit on top */
-    left: 0;
-    top: 0;
-    width: 100%; /* Full width */
-    height: 100%; /* Full height */
-    overflow: auto; /* Enable scroll if needed */
-    background-color: rgb(0,0,0); /* Fallback color */
-    background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
-    padding-top: 60px;
+        display: block;
+        position: fixed; /* Stay in place */
+        z-index: 1; /* Sit on top */
+        left: 0;
+        top: 0;
+        width: 100%; /* Full width */
+        height: 100%; /* Full height */
+        overflow: auto; /* Enable scroll if needed */
+        background-color: rgb(0,0,0); /* Fallback color */
+        background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+        padding-top: 60px;
     }
 
     /* Modal Content/Box */
     .modal-content {
-    background-color: #fefefe;
-    margin: 5% auto 15% auto; /* 5% from the top, 15% from the bottom and centered */
-    border: 1px solid #888;
-    width: 80%; /* Could be more or less, depending on screen size */
-    max-width: 90vw;
-    width: 640px;
+        background-color: #fefefe;
+        margin: 5% auto 15% auto; /* 5% from the top, 15% from the bottom and centered */
+        border: 1px solid #888;
+        width: 80%; /* Could be more or less, depending on screen size */
+        max-width: 90vw;
+        width: 640px;
     }
 
     /* Change styles for inline element on extra small screens */
@@ -95,6 +81,15 @@
     }
     .w100 {
         width: 100px;
+    }
+    .modal p {
+        margin-bottom: 10px;
+        line-height: 24px;
+        letter-spacing: 0.02em;
+    }
+    .modal h1 {
+        margin-bottom: 20px;
+        font-size: 32px;
     }
 </style>
 <div id="id01" class="modal">
@@ -129,13 +124,13 @@
                     </div>
                     <div class="form-group">
                         <label for="school-name">Parent Name (if elementary school student):</label>
-                        <input type="text" class="form-control" id="school-name" name="school-name">
+                        <input type="text" class="form-control" id="parent-name" name="parent-name">
                     </div>
                     <div class="form-group">
                         <label for="email">Email Address&ast;:</label>
                         <input type="text" class="form-control" id="email" name="email" required>
                     </div>
-                    <div class="form-group">
+                    <div class="form-group" hidden>
                         <label for="phone">Country&ast;:</label>
                         <select>
                             <!-- Countries often selected by users can be moved to the top of the list. -->
@@ -358,7 +353,7 @@
                             <option data-countryCode="YE" value="967">Yemen (South)(+967)</option>
                             <option data-countryCode="ZM" value="260">Zambia (+260)</option>
                             <option data-countryCode="ZW" value="263">Zimbabwe (+263)</option>
-                            </select>
+                        </select>
                     </div>
                     <div class="form-group">
                         <label for="phone">Số điện thoại&ast;:</label>
@@ -371,7 +366,7 @@
                             <option>Middle School</option>
                             <option>High School</option>
                             <option>Other (College)</option>
-                            </select>
+                        </select>
                     </div>
                     <div class="form-group">
                         {% if up_image %}
@@ -423,9 +418,10 @@
         </div>
     </div>
 </div>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
 <script>
     var input = document.querySelector("#phone");
-    window.intlTelInput(input, {
+    var iti = window.intlTelInput(input, {
         // allowDropdown: false,
         autoHideDialCode: false,
         // autoPlaceholder: "off",
@@ -442,23 +438,113 @@
         // initialCountry: "auto",
         // localizedCountries: { 'de': 'Deutschland' },
         // nationalMode: false,
-        // onlyCountries: ['us', 'gb', 'ch', 'ca', 'do'],
+        {% if country %}
+            onlyCountries: ['{{country}}'],
+        {% endif %}
         // placeholderNumberType: "MOBILE",
         // preferredCountries: ['cn', 'jp'],
         separateDialCode: true,
         utilsScript: "{% static 'assets/telephone_input/js/utils.js'%}",
     });
-</script>
-<script>
+
     var url = window.location.pathname;
-    // alertify.confirm('labels changed!').set('labels', {ok:'Đúng rồi!', cancel:'Xem lại'});
-    // alertify.confirm('Kiểm tra thông tin', 'Bạn đã chắc chắn về thông tin mình điền chưa?'});
-    function submit() {
-        if(!$('#sms_code').val()){
-            // alert('Không đúng định dạng số điện thoại của phụ huynh');
-            alertify.alert('{% trans "Warning" %}', '{% trans "Please fill your sms verification number" %}');
+    $('#_btn_submit').on('click', () => {
+        var use_captcha = "{{captcha}}" == "True"
+        var up_image = "{{up_image}}" == "True"
+        var save_image = "{{save_image}}" == "True"
+        // const rexPhone = /^\(?([0-9]{3})\)?[-. ]?([0-9]{3})[-. ]?([0-9]{4})$/;
+        var rexEmail = /^\w+([-+.'][^\s]\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*$/;
+        var phone = iti.getNumber();
+        var country = iti.getSelectedCountryData().name;
+        var alert_title = 'Check Information'
+        if(!iti.isValidNumber()){
+            alertify.alert(alert_title, 'Phone number is not in correct format!');
             return
         }
-        window.location = url + '?code={{code}}&signature={{signature}}&sms_number=' + $('#sms_code').val();
-    }
+        // if(!$('#phone').val().match(rexPhone)){
+        //     alert('');
+        //     return
+        // }
+        if(!rexEmail.test($('#email').val())) {
+            alertify.alert(alert_title, 'Email is not in correct format!');
+            return
+        }
+        if(up_image && !$('#img').val()) {
+            // alert('Chưa upload ảnh');
+            alertify.alert(alert_title, 'You forgot to upload image!');
+            return
+        }
+        v = grecaptcha.getResponse()
+        if (use_captcha && !v) {
+            alertify.alert(alert_title, 'You forgot to check Captcha!');
+            return
+        }
+        
+
+        const passData = {
+            'grade-level': $('#job').val(),
+            'cmnd': $('#cmnd').val(),
+            "school-name": $('#school-name').val(),
+            'name': $('#name').val(),
+            'phone': phone,
+            'country': country,
+            'email': $('#email').val(),
+            'parent-name': $('#parent-name').val(),
+            // 'device': $('input[name="device[]"]:checked').map(function(){return this.value;}).get(),
+            'lead_source': $('input[name="lead_source[]"]:checked').map(function(){return this.value;}).get(),
+            'lead_source_other': $('input[name="lead_source"]').val(),
+            'gender': $('#gender').val(),
+            'image': '',
+            'g-recaptcha-response': v,
+        }
+        const passDataName = {
+            'grade-level': 'Grade level ',
+            'name': 'Name',
+            'phone': 'Phone',
+            'email': 'Email',
+            'device': 'Thiết bị',
+            'lead_source': 'Source of information',
+            // 'image': '',
+            // 'g-recaptcha-response': 'Xác nhận Captcha',
+        }
+        for (var key in passData) {
+            // check if the property/key is defined in the object itself, not in parent
+            if (passDataName.hasOwnProperty(key)) {           
+                if (!passData[key] || passData[key].length == 0) {
+                    alertify.alert(alert_title, 'You forgot ' + passDataName[key]);
+                    return
+                }
+            }
+        }
+        if (save_image) {
+            passData['image'] = $('#img').val()  // this method require cofig body request size in django
+        }
+        alertify.confirm('labels changed!').set('labels', {ok:'OK', cancel:'Re-check'});
+        alertify.confirm(alert_title, 'Are you sure to input information correctly?', 
+        function(){ 
+            $('#_btn_submit').button('loading');
+        
+            $.ajax({
+                type: "POST",
+                url: url,
+                processData: false,
+                contentType: "application/json; charset=utf-8",
+                dataType: 'json',
+                data: JSON.stringify(passData),
+                success: function (data,status,xhr) {
+                    $('#_btn_submit').button('reset');
+                    console.log(data, status);
+                    alertify.alert('Success', data.messages, function(){ alertify.success('Ok'); });
+                    if( $('#form').find('.g-recaptcha').children('div').length > 0 ) { grecaptcha.reset(); }
+                },
+                error: function(xhr,status,error) {
+                    $('#_btn_submit').button('reset');
+                    // alert(xhr.responseJSON.messages)
+                    alertify.alert(alert_title, xhr.responseJSON.messages);
+
+                }
+            });
+        },
+        function(){});
+    })
 </script>

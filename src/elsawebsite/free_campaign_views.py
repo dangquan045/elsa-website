@@ -272,6 +272,9 @@ class LandingCovid19AllView(LandingCovid19View):
                     return self.passed_verification(request, _)
                 else:
                     logger.warning(f"LandingCovid19GlobalView: Fake code {sms_number}; ip {request.META.get('REMOTE_ADDR')}")
+                    return self.phone_verification(request, {'signature': signature, 'code': code,
+                                                             'phone': _['phone'],
+                                                             'error': str(ugettext_lazy('Wrong number! Please try again!'))}, )
         elif code:
             _ = self.valid(code)
             if _:
@@ -351,7 +354,8 @@ class LandingCovid19AllView(LandingCovid19View):
         if not data:
             logger.warning('LandingCovid19View :: No data found')
             return HttpResponse(json.dumps(
-                {'messages': "Lack of infomation", 'error': True}), content_type='application/json', status=400)
+                {'messages': str(ugettext_lazy("Lack of information")), 'error': True}),
+                content_type='application/json', status=400)
 
         # get google captcha
         if self.captcha and self.captcha_server:
@@ -365,7 +369,8 @@ class LandingCovid19AllView(LandingCovid19View):
             result = json.loads(captcha_response.text)['success']
             if not result:
                 return HttpResponse(json.dumps(
-                    {'messages': "Please confirm you are not a robot", 'error': True}), content_type='application/json', status=400)
+                    {'messages': str(ugettext_lazy("Please confirm you are not a robot")), 'error': True}),
+                    content_type='application/json', status=400)
 
         _ = self.form_check(data)
         if _:
@@ -468,6 +473,7 @@ class LandingCovid19PartnerEDU2View(LandingCovid19AllView):
 
 
 class LandingCovid19GlobalView(LandingCovid19AllView):
+    captcha = False
     _template = 'pages/covid19-global.html'
     lang = 'en'
     teach_google_form = 'https://docs.google.com/forms/d/e/1FAIpQLSdDs5fJbd81fdRFIuP95R94uCZnyXfSL2CG5Hmma03LOUxJ-g/viewform'
@@ -477,7 +483,9 @@ class LandingCovid19GlobalView(LandingCovid19AllView):
     prefix = 'KEEPLEARNALL'
     email_template = FREE_VOUCHER_EMAIL_CONTENT
     extra_logo = ''
+    extra_logo_link = ''
     use_phone = False
+    automatic = False
 
     def normal_view_context(self):
         return {
@@ -486,8 +494,44 @@ class LandingCovid19GlobalView(LandingCovid19AllView):
             'up_image': self.up_image,
             'captcha': self.captcha,
             'save_image': self.save_image,
-            'extra_logo': self.extra_logo
+            'extra_logo': self.extra_logo,
+            'extra_logo_link': self.extra_logo_link,
+            'automatic': self.automatic,
+            'country': self.country
         }
+
+    def form_check(self, data):
+        try:
+            name = data['name']
+            phone = data['phone']
+            email = data['email']
+            lead_source = data['lead_source']
+            file_up = data.get('image', '')
+        except Exception as e:
+            logger.exception('LandingCovid19View')
+            return HttpResponse(json.dumps({
+                'messages': 'invaild data',
+                'error': True
+            }), content_type='application/json', status=400)
+
+        if (
+                not name or not phone or not email or not lead_source
+                or (self.save_image and not file_up)
+        ):
+            return HttpResponse(json.dumps({
+                'messages': 'Lack of information. Please fill all fields with * (Required)',
+                'error': True
+            }), content_type='application/json', status=400)
+        if self.up_image and self.save_image:
+            try:
+                base64.b64decode(file_up)
+            except:
+                return HttpResponse(json.dumps({
+                    'messages': 'Invalid Image',
+                    'error': True
+                }), content_type='application/json', status=400)
+
+        return False
 
 
 class LandingCovid19IndoView(LandingCovid19GlobalView):
@@ -504,6 +548,9 @@ class LandingCovid19ThaiView(LandingCovid19GlobalView):
     google_form = 'https://docs.google.com/forms/d/1XzK0IBeJ1nkpt4oSsZ87sfBfXn0mbl8jwfN-aoVNtbo/edit'
     prefix = 'KEEPLEARNTHAI'
     extra_logo = 'assets/third-party/logo/seac.png'
+    extra_logo_link = 'https://www.seasiacenter.com/'
+    automatic = False
+    country = 'th'
 
 
 class LandingCovid19JapanView(LandingCovid19GlobalView):
