@@ -473,7 +473,7 @@ class LandingCovid19PartnerEDU2View(LandingCovid19AllView):
 
 
 class LandingCovid19GlobalView(LandingCovid19AllView):
-    captcha = False
+    captcha = True
     _template = 'pages/covid19-global.html'
     lang = 'en'
     teach_google_form = 'https://docs.google.com/forms/d/e/1FAIpQLSdDs5fJbd81fdRFIuP95R94uCZnyXfSL2CG5Hmma03LOUxJ-g/viewform'
