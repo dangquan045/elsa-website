@@ -10,286 +10,286 @@ from django.utils import timezone
 
 
 def next_days():
-	return timezone.now() + timedelta(days=1)
+    return timezone.now() + timedelta(days=1)
 
 
 class Raffle(models.Model):
-	email = models.CharField(max_length=60)
+    email = models.CharField(max_length=60)
 
-	def __str__(self):
-		return self.number
+    def __str__(self):
+        return self.number
 
-	@classmethod
-	def get(cls, number):
-		try:
-			return cls.objects.get(id=number)
-		except cls.DoesNotExist:
-			return None
+    @classmethod
+    def get(cls, number):
+        try:
+            return cls.objects.get(id=number)
+        except cls.DoesNotExist:
+            return None
 
-	@classmethod
-	def new(cls, email):
-		return cls.objects.create(email=email)
+    @classmethod
+    def new(cls, email):
+        return cls.objects.create(email=email)
 
 
 class CodID(models.Model):
-	id = models.CharField(max_length=16, primary_key=True)
-	voucher_code = models.CharField(max_length=24, null=True, blank=True)
+    id = models.CharField(max_length=16, primary_key=True)
+    voucher_code = models.CharField(max_length=24, null=True, blank=True)
 
-	def __str__(self):
-		if self.id:
-			return self.id
-		return None
+    def __str__(self):
+        if self.id:
+            return self.id
+        return None
 
-	def get_voucher(self):
-		if self.voucher_code:
-			return self.voucher_code
-		return None
+    def get_voucher(self):
+        if self.voucher_code:
+            return self.voucher_code
+        return None
 
 
 class FreeVoucherO(models.Model):
-	sms_prefix = 'covid'
-	sms_code = models.CharField(max_length=16, primary_key=True)
-	sms_number = models.CharField(max_length=8, null=True, blank=True)
-	phone = models.CharField(max_length=20)
-	email = models.CharField(max_length=200, null=True, blank=True)
-	name = models.CharField(max_length=200, null=True, blank=True)
-	voucher = models.CharField(max_length=200, null=True, blank=True)
-	quantity = models.IntegerField(default=0, null=True, blank=True)
-	submit_form = models.TextField(null=True, blank=True)
-	image = models.TextField(null=True, blank=True)
+    sms_prefix = 'covid'
+    sms_code = models.CharField(max_length=16, primary_key=True)
+    sms_number = models.CharField(max_length=8, null=True, blank=True)
+    phone = models.CharField(max_length=20)
+    email = models.CharField(max_length=200, null=True, blank=True)
+    name = models.CharField(max_length=200, null=True, blank=True)
+    voucher = models.CharField(max_length=200, null=True, blank=True)
+    quantity = models.IntegerField(default=0, null=True, blank=True)
+    submit_form = models.TextField(null=True, blank=True)
+    image = models.TextField(null=True, blank=True)
 
-	expire = models.DateTimeField(default=next_days)
-	created = models.DateTimeField(auto_now_add=True)
-	last_modified = models.DateTimeField(auto_now=True)
+    expire = models.DateTimeField(default=next_days)
+    created = models.DateTimeField(auto_now_add=True)
+    last_modified = models.DateTimeField(auto_now=True)
 
-	class Meta:
-		abstract = True
-		# indexes = [
-		# 	models.Index(fields=['phone'], name='phone_idx'),
-		# 	# models.Index(fields=['email'], name='email_idx'),
-		# ]
+    class Meta:
+        abstract = True
+    # indexes = [
+    # 	models.Index(fields=['phone'], name='phone_idx'),
+    # 	# models.Index(fields=['email'], name='email_idx'),
+    # ]
 
-	@classmethod
-	def get(cls, sms_code):
-		try:
-			return cls.objects.get(sms_code=sms_code)
-		except cls.DoesNotExist:
-			return None
+    @classmethod
+    def get(cls, sms_code):
+        try:
+            return cls.objects.get(sms_code=sms_code)
+        except cls.DoesNotExist:
+            return None
 
-	@classmethod
-	def filter(cls, sms_code, phone):
-		try:
-			return cls.objects.filter(sms_code=sms_code, phone=phone)[0]
-		except IndexError:
-			return None
+    @classmethod
+    def filter(cls, sms_code, phone):
+        try:
+            return cls.objects.filter(sms_code=sms_code, phone=phone)[0]
+        except IndexError:
+            return None
 
-	@classmethod
-	def query(cls, phone):
-		return sum(cls.objects.filter(phone=phone).values_list('quantity', flat=True))
+    @classmethod
+    def query(cls, phone):
+        return sum(cls.objects.filter(phone=phone).values_list('quantity', flat=True))
 
-	@classmethod
-	def query_email(cls, email):
-		return sum(cls.objects.filter(email=email).values_list('quantity', flat=True))
+    @classmethod
+    def query_email(cls, email):
+        return sum(cls.objects.filter(email=email).values_list('quantity', flat=True))
 
-	@classmethod
-	def get_email_voucher(cls, email):
-		try:
-			return cls.objects.filter(email=email, voucher__isnull=False)[0].voucher
-		except IndexError:
-			return None
+    @classmethod
+    def get_email_voucher(cls, email):
+        try:
+            return cls.objects.filter(email=email, voucher__isnull=False)[0].voucher
+        except IndexError:
+            return None
 
-	@classmethod
-	def get_phone_voucher(cls, phone):
-		try:
-			return cls.objects.filter(phone=phone, voucher__isnull=False)[0].voucher
-		except IndexError:
-			return None
+    @classmethod
+    def get_phone_voucher(cls, phone):
+        try:
+            return cls.objects.filter(phone=phone, voucher__isnull=False)[0].voucher
+        except IndexError:
+            return None
 
-	@classmethod
-	def get_voucher(cls, param, verify='sms_code'):
-		if verify == 'sms_code':
-			_ = cls.get(param)
-			if _:
-				return _.voucher
-		elif verify == 'phone':
-			return cls.get_phone_voucher(param)
-		elif verify == 'email':
-			return cls.get_email_voucher(param)
-		return None
+    @classmethod
+    def get_voucher(cls, param, verify='sms_code'):
+        if verify == 'sms_code':
+            _ = cls.get(param)
+            if _:
+                return _.voucher
+        elif verify == 'phone':
+            return cls.get_phone_voucher(param)
+        elif verify == 'email':
+            return cls.get_email_voucher(param)
+        return None
 
+    @classmethod
+    def get_phone_sms_number(cls, phone):
+        try:
+            return cls.objects.filter(phone=phone, sms_number__isnull=False)[0].sms_number
+        except IndexError:
+            return None
 
-	@classmethod
-	def get_phone_sms_number(cls, phone):
-		try:
-			return cls.objects.filter(phone=phone, sms_number__isnull=False)[0].sms_number
-		except IndexError:
-			return None
+    @classmethod
+    def get_phone(cls, sms_code):
+        try:
+            return cls.objects.get(sms_code=sms_code).values('phone')
+        except cls.DoesNotExist:
+            return None
 
-	@classmethod
-	def get_phone(cls, sms_code):
-		try:
-			return cls.objects.get(sms_code=sms_code).values('phone')
-		except cls.DoesNotExist:
-			return None
+    def still_effective(self):
+        if timezone.now() - timedelta(days=2) > self.expire:
+            return False
+        return True
 
-	def still_effective(self):
-		if timezone.now() - timedelta(days=2) > self.expire:
-			return False
-		return True
+    def save_voucher(self, voucher):
+        self.quantity += 1
+        ls = f'{self.voucher}, ' if self.voucher else ''
+        self.voucher = f'{ls}{voucher}'
+        self.save()
 
-	def save_voucher(self, voucher):
-		self.quantity += 1
-		ls = f'{self.voucher}, ' if self.voucher else ''
-		self.voucher = f'{ls}{voucher}'
-		self.save()
+    @classmethod
+    def save_voucher_o(cls, sms_code, voucher):
+        cls.objects.filter(sms_code=sms_code).update(voucher=voucher, quantity=F('quantity') + 1)
 
-	@classmethod
-	def save_voucher_o(cls, sms_code, voucher):
-		cls.objects.filter(sms_code=sms_code).update(voucher=voucher, quantity=F('quantity') + 1)
+    @classmethod
+    def save_sms_number(cls, sms_code, sms_number):
+        cls.objects.filter(sms_code=sms_code).update(sms_number=sms_number)
 
-	@classmethod
-	def save_sms_number(cls, sms_code, sms_number):
-		cls.objects.filter(sms_code=sms_code).update(sms_number=sms_number)
+    @classmethod
+    def save_sms_number_and_voucher(cls, sms_code, sms_number, voucher):
+        cls.objects.filter(sms_code=sms_code).update(sms_number=sms_number, voucher=voucher, quantity=F('quantity') + 1)
 
-	@classmethod
-	def save_sms_number_and_voucher(cls, sms_code, sms_number, voucher):
-		cls.objects.filter(sms_code=sms_code).update(sms_number=sms_number, voucher=voucher, quantity=F('quantity') + 1)
+    @staticmethod
+    def is_valid_email(email):
+        return re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)", email)
 
-	@staticmethod
-	def is_valid_email(email):
-		return re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)", email)
+    @classmethod
+    def new(cls, submit_form, verify_by='phone', prefix=sms_prefix):
+        phone = submit_form.get('phone')
+        email = submit_form.get('email')
+        if verify_by == 'phone':
+            if not phone:
+                raise ValueError('Invalid: phone is null')
+            # if len(phone) < 10 or len(phone) > 11:
+            #     raise ValueError('Invalid: phone is invalid')
+            # if phone[0] == "0":
+            # 	phone = phone[1:]
 
-	@classmethod
-	def new(cls, submit_form, verify_by='phone', prefix=sms_prefix):
-		phone = submit_form.get('phone')
-		email = submit_form.get('email')
-		if verify_by == 'phone':
-			if not phone:
-				raise ValueError('Invalid: phone is null')
-			if len(phone) < 10 or len(phone) > 11:
-				raise ValueError('Invalid: phone is invalid')
-			# if phone[0] == "0":
-			# 	phone = phone[1:]
+            if cls.query(phone) >= 1:
+                raise ValueError('Invalid: phone is used')
+        elif verify_by == 'email':
+            if not email:
+                raise ValueError('Invalid: email is null')
+            if not cls.is_valid_email(email):
+                raise ValueError('Invalid: email is invalid')
 
-			if cls.query(phone) >= 1:
-				raise ValueError('Invalid: phone is used')
-		elif verify_by == 'email':
-			if not email:
-				raise ValueError('Invalid: email is null')
-			if not cls.is_valid_email(email):
-				raise ValueError('Invalid: email is invalid')
-
-			if cls.query_email(email) >= 1:
-				raise ValueError('Invalid: email is used')
-		name = submit_form.get('name')
-		_image64 = submit_form.pop('image', None)
-		_submit_form = json.dumps(submit_form)
-		sms_code = f"{prefix}{str(uuid.uuid4()).replace('-', '')[:8]}"
-		try:
-			return cls.objects.create(sms_code=sms_code, phone=phone, email=email, name=name, image=_image64, submit_form=submit_form,
-									  quantity=0)
-		except:
-			sms_code = f"{prefix}{str(uuid.uuid4()).replace('-', '')[:8]}"
-			return cls.objects.create(sms_code=sms_code, phone=phone, email=email, name=name, image=_image64,
-									  submit_form=submit_form,
-									  quantity=0)
+            if cls.query_email(email) >= 1:
+                raise ValueError('Invalid: email is used')
+        name = submit_form.get('name')
+        _image64 = submit_form.pop('image', None)
+        _submit_form = json.dumps(submit_form)
+        sms_code = f"{prefix[:8]}{str(uuid.uuid4()).replace('-', '')[:8]}"
+        try:
+            return cls.objects.create(sms_code=sms_code, phone=phone, email=email, name=name, image=_image64,
+                                      submit_form=submit_form,
+                                      quantity=0)
+        except:
+            sms_code = f"{prefix}{str(uuid.uuid4()).replace('-', '')[:8]}"
+            return cls.objects.create(sms_code=sms_code, phone=phone, email=email, name=name, image=_image64,
+                                      submit_form=submit_form,
+                                      quantity=0)
 
 
 class FreeVoucher(FreeVoucherO):
-	sms_prefix = 'covid'
+    sms_prefix = 'covid'
 
-	class Meta:
-		indexes = [
-			models.Index(fields=['phone'], name='phone_idx'),
-			models.Index(fields=['email'], name='email_idx'),
-		]
+    class Meta:
+        indexes = [
+            models.Index(fields=['phone'], name='phone_idx'),
+            models.Index(fields=['email'], name='email_idx'),
+        ]
 
 
 class FreeVoucherAll(FreeVoucherO):
-	sms_prefix = 'covallv'
+    sms_prefix = 'covallv'
 
-	class Meta:
-		indexes = [
-			models.Index(fields=['phone'], name='all_phone_idx'),
-			models.Index(fields=['email'], name='all_email_idx'),
-		]
+    class Meta:
+        indexes = [
+            models.Index(fields=['phone'], name='all_phone_idx'),
+            models.Index(fields=['email'], name='all_email_idx'),
+        ]
 
 
 def get_model(prefix):
-	return FreeVoucher
+    return FreeVoucher
 
 
 class ChatFuelModel(models.Model):
-	messenger_user_id = models.CharField(max_length=200, null=True)
-	first_name = models.CharField(max_length=200, null=True)
-	last_name = models.CharField(max_length=200, null=True)
-	gender = models.CharField(max_length=200, null=True)
-	phone_number = models.CharField(max_length=200, null=True)
-	package = models.CharField(max_length=200, null=True)
-	label = models.CharField(max_length=200, null=True)
-	email = models.CharField(max_length=200, null=True)
-	ref = models.CharField(max_length=200, null=True)
-	original_ref = models.CharField(max_length=200, null=True)
-	timezone = models.CharField(max_length=200, null=True)
-	locale = models.CharField(max_length=200, null=True)
-	source = models.CharField(max_length=200, null=True)
-	last_seen = models.CharField(max_length=200, null=True)
-	signed_up = models.CharField(max_length=200, null=True)
-	last_visited_block_name = models.CharField(max_length=200, null=True)
-	last_visited_block_id = models.CharField(max_length=200, null=True)
-	last_clicked_button_name = models.CharField(max_length=200, null=True)
-	status = models.CharField(max_length=200, null=True)
-	promotion = models.CharField(max_length=300, null=True)
-	CRMID = models.CharField(max_length=200, null=True)
+    messenger_user_id = models.CharField(max_length=200, null=True)
+    first_name = models.CharField(max_length=200, null=True)
+    last_name = models.CharField(max_length=200, null=True)
+    gender = models.CharField(max_length=200, null=True)
+    phone_number = models.CharField(max_length=200, null=True)
+    package = models.CharField(max_length=200, null=True)
+    label = models.CharField(max_length=200, null=True)
+    email = models.CharField(max_length=200, null=True)
+    ref = models.CharField(max_length=200, null=True)
+    original_ref = models.CharField(max_length=200, null=True)
+    timezone = models.CharField(max_length=200, null=True)
+    locale = models.CharField(max_length=200, null=True)
+    source = models.CharField(max_length=200, null=True)
+    last_seen = models.CharField(max_length=200, null=True)
+    signed_up = models.CharField(max_length=200, null=True)
+    last_visited_block_name = models.CharField(max_length=200, null=True)
+    last_visited_block_id = models.CharField(max_length=200, null=True)
+    last_clicked_button_name = models.CharField(max_length=200, null=True)
+    status = models.CharField(max_length=200, null=True)
+    promotion = models.CharField(max_length=300, null=True)
+    CRMID = models.CharField(max_length=200, null=True)
 
-	def __str__(self):
-		return self.messenger_user_id
+    def __str__(self):
+        return self.messenger_user_id
 
 
 class LCProvinceModel(models.Model):
-	country_code = models.CharField(max_length=2, default='VN')
-	code = models.CharField(max_length=5, null=True)
-	province_name = models.CharField(max_length=200, null=True)
-	province_name_local = models.CharField(max_length=200, null=True)
-	province_name_convert = models.CharField(max_length=200, null=True)
-	active = models.IntegerField(null=True)
+    country_code = models.CharField(max_length=2, default='VN')
+    code = models.CharField(max_length=5, null=True)
+    province_name = models.CharField(max_length=200, null=True)
+    province_name_local = models.CharField(max_length=200, null=True)
+    province_name_convert = models.CharField(max_length=200, null=True)
+    active = models.IntegerField(null=True)
 
-	def __str__(self):
-		return self.province_name
+    def __str__(self):
+        return self.province_name
 
 
 class LCDistrictModel(models.Model):
-	country_code = models.CharField(max_length=2, default='VN')
-	province_id = models.IntegerField(null=True)
-	district_name = models.CharField(max_length=200, null=True)
-	district_name_local = models.CharField(max_length=200, null=True)
-	district_name_convert = models.CharField(max_length=200, null=True)
-	active = models.IntegerField(null=True)
+    country_code = models.CharField(max_length=2, default='VN')
+    province_id = models.IntegerField(null=True)
+    district_name = models.CharField(max_length=200, null=True)
+    district_name_local = models.CharField(max_length=200, null=True)
+    district_name_convert = models.CharField(max_length=200, null=True)
+    active = models.IntegerField(null=True)
 
-	class Meta:
-		indexes = [
-			models.Index(fields=['country_code', 'province_id'], name='district_idx'),
-			# models.Index(fields=['email'], name='email_idx'),
-		]
+    class Meta:
+        indexes = [
+            models.Index(fields=['country_code', 'province_id'], name='district_idx'),
+            # models.Index(fields=['email'], name='email_idx'),
+        ]
 
-	def __str__(self):
-		return self.district_name
+    def __str__(self):
+        return self.district_name
 
 
 class LCWardModel(models.Model):
-	country_code = models.CharField(max_length=2, default='VN')
-	commune_name = models.CharField(max_length=200, null=True)
-	commune_name_local = models.CharField(max_length=200, null=True)
-	commune_name_convert = models.CharField(max_length=200, null=True)
-	district_id = models.IntegerField(null=True)
-	province_id = models.IntegerField(null=True)
-	active = models.IntegerField(null=True)
+    country_code = models.CharField(max_length=2, default='VN')
+    commune_name = models.CharField(max_length=200, null=True)
+    commune_name_local = models.CharField(max_length=200, null=True)
+    commune_name_convert = models.CharField(max_length=200, null=True)
+    district_id = models.IntegerField(null=True)
+    province_id = models.IntegerField(null=True)
+    active = models.IntegerField(null=True)
 
-	class Meta:
-		indexes = [
-			models.Index(fields=['country_code', 'province_id', 'district_id'], name='ward_idx'),
-			# models.Index(fields=['email'], name='email_idx'),
-		]
+    class Meta:
+        indexes = [
+            models.Index(fields=['country_code', 'province_id', 'district_id'], name='ward_idx'),
+            # models.Index(fields=['email'], name='email_idx'),
+        ]
 
-	def __str__(self):
-		return self.commune_name
+    def __str__(self):
+        return self.commune_name
