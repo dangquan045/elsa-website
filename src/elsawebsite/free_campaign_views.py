@@ -473,6 +473,7 @@ class LandingCovid19PartnerEDU2View(LandingCovid19AllView):
 
 
 class LandingCovid19GlobalView(LandingCovid19AllView):
+    # TODO: captcha for sms form
     captcha = True
     _template = 'pages/covid19-global.html'
     lang = 'en'

@@ -230,7 +230,7 @@ class BasePaymentView(BaseView):
     method = 'paypal'
 
     @staticmethod
-    def free_voucher(membership_param='three_months_credit', prefix='COVID',  is_new=True):
+    def free_voucher(membership_param='three_months_credit', prefix='COVID',  is_new=False):
         discount_code = prefix
         quantity = 1
         discount_percent = 100
