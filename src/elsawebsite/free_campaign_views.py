@@ -479,7 +479,7 @@ class LandingCovid19GlobalView(LandingCovid19AllView):
     lang = 'en'
     teach_google_form = 'https://docs.google.com/forms/d/e/1FAIpQLSdDs5fJbd81fdRFIuP95R94uCZnyXfSL2CG5Hmma03LOUxJ-g/viewform'
     google_form = 'https://docs.google.com/forms/d/e/1FAIpQLSc-XT5Mw5jc8CRuWif2nXigYDKN6Ckpz7MbUwFUokcSLDOLWw/viewform'
-    url_path = '/covit19'
+    url_path = '/covid19'
     country = ''
     prefix = 'KEEPLEARNALL'
     email_template = FREE_VOUCHER_EMAIL_CONTENT
@@ -536,26 +536,27 @@ class LandingCovid19GlobalView(LandingCovid19AllView):
 
 
 class LandingCovid19IndoView(LandingCovid19GlobalView):
-    url_path = '/covit19-id'
+    url_path = '/covid19-id'
     lang = 'id'
     google_form = 'https://docs.google.com/forms/d/1Rl68UtXmaAdDXlshh8klGv-7n_BVdrHo6aGda-x5-CY/edit'
     prefix = 'KEEPLEARNIND'
 
 
 class LandingCovid19ThaiView(LandingCovid19GlobalView):
-    url_path = '/covit19-th'
+    captcha = True
+    url_path = '/covid19-th'
     lang = 'th'
     teach_google_form = 'https://docs.google.com/forms/d/e/1FAIpQLSciE7n8DGQXuEwI6w2tXYbO2BDgWRb1IjeQGSbkvsuqfqATBg/viewform'
     google_form = 'https://docs.google.com/forms/d/1XzK0IBeJ1nkpt4oSsZ87sfBfXn0mbl8jwfN-aoVNtbo/edit'
     prefix = 'KEEPLEARNTHAI'
     extra_logo = 'assets/third-party/logo/seac.png'
     extra_logo_link = 'https://www.seasiacenter.com/'
-    automatic = False
+    automatic = True
     country = 'th'
 
 
 class LandingCovid19JapanView(LandingCovid19GlobalView):
-    url_path = '/covit19-ja'
+    url_path = '/covid19-ja'
     lang = 'ja'
     # google_form = 'https://docs.google.com/forms/d/1Rl68UtXmaAdDXlshh8klGv-7n_BVdrHo6aGda-x5-CY/edit'
     prefix = 'KEEPLEARNJPN'

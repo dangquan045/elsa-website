@@ -128,6 +128,7 @@ MIDDLEWARE = [
 
 CORS_ORIGIN_WHITELIST = [
     "https://elsaspeak.blog",
+	"http://cms-elsa.elsanow.io",
     # "http://localhost:8000",
     # "http://127.0.0.1:5500",
 ]
