@@ -456,9 +456,9 @@
         var rexEmail = /^\w+([-+.'][^\s]\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*$/;
         var phone = iti.getNumber();
         var country = iti.getSelectedCountryData().name;
-        var alert_title = 'Check Information'
+        var alert_title = "{% trans 'Check Information' %}"
         if(!iti.isValidNumber()){
-            alertify.alert(alert_title, 'Phone number is not in correct format!');
+            alertify.alert(alert_title, "{% trans 'Phone number is not in correct format!' %}");
             return
         }
         // if(!$('#phone').val().match(rexPhone)){
@@ -466,17 +466,17 @@
         //     return
         // }
         if(!rexEmail.test($('#email').val())) {
-            alertify.alert(alert_title, 'Email is not in correct format!');
+            alertify.alert(alert_title, "{% trans 'Email is not in correct format!' %}");
             return
         }
         if(up_image && !$('#img').val()) {
             // alert('Chưa upload ảnh');
-            alertify.alert(alert_title, 'You forgot to upload image!');
+            alertify.alert(alert_title, "{% trans 'You forgot to upload image!' %}");
             return
         }
         v = grecaptcha.getResponse()
         if (use_captcha && !v) {
-            alertify.alert(alert_title, 'You forgot to check Captcha!');
+            alertify.alert(alert_title, "{% trans 'You forgot to check Captcha!' %}");
             return
         }
         
@@ -498,12 +498,11 @@
             'g-recaptcha-response': v,
         }
         const passDataName = {
-            'grade-level': 'Grade level ',
-            'name': 'Name',
-            'phone': 'Phone',
-            'email': 'Email',
-            'device': 'Thiết bị',
-            'lead_source': 'Source of information',
+            'grade-level': "{% trans 'Grade Level' %}",
+            'name': "{% trans 'Student Name' %}",
+            'phone': "{% trans 'Phone number' %}",
+            'email': "{% trans 'Email Address' %}",
+            'lead_source': "{% trans 'How did you hear about us?' %}",
             // 'image': '',
             // 'g-recaptcha-response': 'Xác nhận Captcha',
         }
@@ -511,7 +510,7 @@
             // check if the property/key is defined in the object itself, not in parent
             if (passDataName.hasOwnProperty(key)) {           
                 if (!passData[key] || passData[key].length == 0) {
-                    alertify.alert(alert_title, 'You forgot ' + passDataName[key]);
+                    alertify.alert(alert_title, "{% trans 'You forgot ' %}" + passDataName[key]);
                     return
                 }
             }
@@ -519,8 +518,8 @@
         if (save_image) {
             passData['image'] = $('#img').val()  // this method require cofig body request size in django
         }
-        alertify.confirm('labels changed!').set('labels', {ok:'OK', cancel:'Re-check'});
-        alertify.confirm(alert_title, 'Are you sure to input information correctly?', 
+        alertify.confirm('labels changed!').set('labels', {ok:"{% trans 'OK' %}", cancel:"{% trans 'Re-check' %}"});
+        alertify.confirm(alert_title, "{% trans 'Are you sure to input information correctly?' %}", 
         function(){ 
             $('#_btn_submit').button('loading');
         

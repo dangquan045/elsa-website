@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-04-06 04:09+0000\n"
+"POT-Creation-Date: 2020-04-06 04:56+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -654,7 +654,7 @@ msgstr "สอบถามข้อมูลเพิ่มเติม support@
 msgid "Required"
 msgstr ""
 
-#: templates/pages/covid19_form.html:118
+#: templates/pages/covid19_form.html:118 templates/pages/covid19_form.html:502
 msgid "Student Name"
 msgstr "ชื่อนักเรียน"
 
@@ -666,16 +666,16 @@ msgstr "ชื่อโรงเรียน"
 msgid "Parent Name (if elementary school student)"
 msgstr "ชื่อผู้ปกครอง (กรณีนักเรียนชั้นประถมศึกษา)"
 
-#: templates/pages/covid19_form.html:130
+#: templates/pages/covid19_form.html:130 templates/pages/covid19_form.html:504
 msgid "Email Address"
 msgstr "อีเมลแอดเดรส"
 
-#: templates/pages/covid19_form.html:359
+#: templates/pages/covid19_form.html:359 templates/pages/covid19_form.html:503
 #: templates/vn/new_index_to_discount.html:920
 msgid "Phone number"
 msgstr "เบอร์โทรศัพท์ "
 
-#: templates/pages/covid19_form.html:363
+#: templates/pages/covid19_form.html:363 templates/pages/covid19_form.html:501
 msgid "Grade Level"
 msgstr "ระดับชั้น"
 
@@ -703,7 +703,7 @@ msgstr "หลักฐานในการสมัคร - กรุณาส
 msgid "Select Image"
 msgstr ""
 
-#: templates/pages/covid19_form.html:383
+#: templates/pages/covid19_form.html:383 templates/pages/covid19_form.html:505
 msgid "How did you hear about us?"
 msgstr "คุณรู้เกี่ยวกับเราได้อย่างไร?"
 
@@ -730,6 +730,42 @@ msgstr ""
 #: templates/pages/covid19_form.html:414 templates/pages/covid19_sms.html:144
 msgid "Submit"
 msgstr "ส่ง"
+
+#: templates/pages/covid19_form.html:459
+msgid "Check Information"
+msgstr "ตรวจสอบข้อมูล"
+
+#: templates/pages/covid19_form.html:461
+msgid "Phone number is not in correct format!"
+msgstr "เบอร์โทรศัพท์มีรูปแบบไม่ถูกต้อง"
+
+#: templates/pages/covid19_form.html:469
+msgid "Email is not in correct format!"
+msgstr "อีเมลอยู่ในรูปแบบที่ไม่ถูกต้อง"
+
+#: templates/pages/covid19_form.html:474
+msgid "You forgot to upload image!"
+msgstr ""
+
+#: templates/pages/covid19_form.html:479
+msgid "You forgot to check Captcha!"
+msgstr ""
+
+#: templates/pages/covid19_form.html:513
+msgid "You forgot "
+msgstr "คุณลืม"
+
+#: templates/pages/covid19_form.html:521
+msgid "OK"
+msgstr "ตกลง"
+
+#: templates/pages/covid19_form.html:521
+msgid "Re-check"
+msgstr "ตรวจสอบใหม่"
+
+#: templates/pages/covid19_form.html:522
+msgid "Are you sure to input information correctly?"
+msgstr "คุณแน่ใจหรือไม่ว่ากรอกข้อมูลถูกต้อง ?"
 
 #: templates/pages/covid19_sms.html:129
 msgid "Verify your phone number and get the activation code for ELSA app"
