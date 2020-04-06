@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-03-24 07:40+0000\n"
+"POT-Creation-Date: 2020-04-06 05:01+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,55 +18,91 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: elsawebsite/settings.py:281
+#: elsawebsite/free_campaign_views.py:277
+msgid "Wrong number! Please try again!"
+msgstr ""
+
+#: elsawebsite/free_campaign_views.py:357
+msgid "Lack of information"
+msgstr "ข้อมูลไม่ครบ"
+
+#: elsawebsite/free_campaign_views.py:372
+msgid "Please confirm you are not a robot"
+msgstr "กรุณายืนยันว่าคุณไม่ใช่หุ่นยนต์"
+
+#: elsawebsite/free_campaign_views.py:388
+msgid "Thank you for submission. Please check your email and follow instruction to get free voucher"
+msgstr "ขอบคุณสำหรับการสมัคร กรุณาตรวจสอบอีเมลของคุณและทำตามคำแนะนำเพื่อรับ voucher ฟรี"
+
+#: elsawebsite/free_campaign_views.py:399
+msgid "This email already got a voucher. You can not get more with it. Thanks!"
+msgstr ""
+
+#: elsawebsite/free_campaign_views.py:401
+msgid "This phone already got a voucher. You can not get more with it. Thanks!"
+msgstr "โทรศัพท์เครื่องนี้ได้รับ voucher แล้ว คุณไม่สามารถกดรับได้อีก ขอบคุณ"
+
+#: elsawebsite/free_campaign_views.py:404
+msgid "Your email is invalid!"
+msgstr ""
+
+#: elsawebsite/free_campaign_views.py:406
+msgid "Your phone is invalid!"
+msgstr "โทรศัพท์ของคุณไม่ถูกต้อง"
+
+#: elsawebsite/free_campaign_views.py:414
+msgid "Server Error"
+msgstr "ระบบผิดพลาด"
+
+#: elsawebsite/settings.py:282
 msgid "English"
 msgstr ""
 
-#: elsawebsite/settings.py:282
+#: elsawebsite/settings.py:283
 msgid "表示言語"
 msgstr ""
 
-#: elsawebsite/settings.py:283
+#: elsawebsite/settings.py:284
 msgid "Tiếng Việt"
 msgstr ""
 
-#: elsawebsite/settings.py:284
+#: elsawebsite/settings.py:285
 msgid "bahasa Indonesia"
 msgstr ""
 
-#: elsawebsite/settings.py:285
+#: elsawebsite/settings.py:286
 msgid "ภาษาไทย Thailand"
 msgstr ""
 
-#: elsawebsite/urls.py:246
+#: elsawebsite/urls.py:248
 msgid "^career/"
 msgstr ""
 
-#: elsawebsite/urls.py:248
+#: elsawebsite/urls.py:250
 msgid "^faq/"
 msgstr ""
 
-#: elsawebsite/urls.py:250
+#: elsawebsite/urls.py:252
 msgid "^introduce/"
 msgstr ""
 
-#: elsawebsite/urls.py:252
+#: elsawebsite/urls.py:254
 msgid "^contact"
 msgstr ""
 
-#: elsawebsite/urls.py:253
+#: elsawebsite/urls.py:255
 msgid "^contact/"
 msgstr ""
 
-#: elsawebsite/urls.py:257
+#: elsawebsite/urls.py:259
 msgid "^product-b2b/"
 msgstr ""
 
-#: elsawebsite/urls.py:259
+#: elsawebsite/urls.py:261
 msgid "^product-learn-english-elsa-speak/"
 msgstr ""
 
-#: elsawebsite/urls.py:261
+#: elsawebsite/urls.py:263
 msgid "^promembership/"
 msgstr ""
 
@@ -492,107 +528,272 @@ msgstr ""
 msgid "ELSA © 2018 All rights reserved"
 msgstr ""
 
-#: templates/pages/covid19-global.html:84
+#: templates/pages/covid19-global.html:95
 msgid "Keep Learning with ELSA"
 msgstr ""
 
-#: templates/pages/covid19-global.html:87
+#: templates/pages/covid19-global.html:98
 msgid "Free access to English language app for K-12 students"
 msgstr "เรียนภาษาอังกฤษผ่าน App ฟรี สำหรับนักเรียนนักศึกษา ระดับชั้นป.1 - ปริญญาตรี"
 
-#: templates/pages/covid19-global.html:88
+#: templates/pages/covid19-global.html:99
 msgid "ELSA’s mission since launch has always been about helping students improve their English speaking skills. Whether it’s passing an exam, landing a job, or making new friends around the world, ELSA is built to help you realize your goals. During these uncertain times, we maintain our unwavering commitment to supporting students in the best way that we can."
 msgstr "ภารกิจของ ELSA ตั้งแต่เริ่มก่อตั้ง คือการช่วยให้ผู้เรียนพัฒนาทักษะการพูดภาษาอังกฤษ ไม่ว่าจะเพื่อการสอบ การสร้างโอกาสในการทำงาน หรือการทำความรู้จักเพื่อนใหม่รอบโลก ELSA ถูกสร้างมาเพื่อช่วยให้คุณตระหนักถึงเป้าหมายของคุณ SEAC ก็เช่นกัน เราเชื่อมั่นว่าพลังที่แท้จริงของมนุษย์ คือความสามารถในการเรียนรู้ในทุกช่วงเวลาของชีวิต ดังนั้น ในช่วงเวลาอันไม่แน่นอนนี้ เรายังคงรักษาเป้าหมายอันหนักแน่นของเราในการสนับสนุนการเรียนรู้ของผู้เรียนอย่างดีที่สุดเท่าที่เราจะทำได้"
 
-#: templates/pages/covid19-global.html:89
+#: templates/pages/covid19-global.html:100
 msgid "As schools remain closed and education continues to be disrupted, we’re offering <b>ELSA PRO for free to all K-12 students globally</b>. Even though this is a challenging time for all of us, we believe it is important that we lead boldly with our values."
 msgstr "เนื่องจากโรงเรียนและสถานศึกษายังอยู่ในช่วงปิดชั่วคราวและการเรียนรู้ได้รับผลกระทบ ELSA จึงร่วมมือกับ SEAC ศูนย์พัฒนาและส่งเสริมการเรียนรู้ตลอดชีวิตแห่งภูมิภาคอาเซียน ในการมอบ ELSA PRO ให้ใช้งานฟรี สำหรับนักเรียนนักศึกษา ระดับชั้นประถมศึกษาปีที่ 1 - ปริญญาตรี ทั่วประเทศ แม้ว่านี่จะเป็นช่วงเวลาที่ท้าทายสำหรับเราทุกคน แต่เราเชื่อมั่นว่าสิ่งสำคัญคือ เราต้องเป็นผู้นำอย่างกล้าหาญโดยยึดมั่นในค่านิยมของเรา"
 
-#: templates/pages/covid19-global.html:90
+#: templates/pages/covid19-global.html:101
 msgid "If you are a <b>student</b>, you can redeem your ELSA subscription using your student email address."
 msgstr "หากคุณเป็น <b>นักเรียน</b> คุณสามารถเข้าถึง ELSA Subscription โดยใช้อีเมลนักเรียน (Student Email Address) ของคุณ"
 
-#: templates/pages/covid19-global.html:91
+#: templates/pages/covid19-global.html:102
 msgid "If you are an <b>educator</b> and would like free ELSA PRO access for your students, please email us at <a href=\"mailto:support@elsanow.io?subject=ELSA PRO for free to all K-12 students globally\">support@elsanow.io</a> instead."
 msgstr "หากคุณเป็น <b>ผู้สอน</b> และต้องการการใช้งาน ELSA PRO ฟรี สำหรับนักเรียนของคุณ กรุณากรอก แบบฟอร์มนี้ และทีมของเราจะติดต่อกลับไป"
 
-#: templates/pages/covid19-global.html:92
+#: templates/pages/covid19-global.html:103
 #, python-format
 msgid "If you are an <b>educator</b> and would like free ELSA PRO access for your students, please submit your interest through <a href=\"%(teach_google_form)s\"  target=\"_blank\">this form</a> and our team will get back to you."
 msgstr "หากคุณเป็น <b>ผู้สอน</b> และต้องการการใช้งาน ELSA PRO ฟรี สำหรับนักเรียนของคุณ กรุณากรอก <a href=\"%(teach_google_form)s\"  target=\"_blank\">แบบฟอร์มนี้</a> และทีมของเราจะติดต่อกลับไป"
 
-#: templates/pages/covid19-global.html:95
+#: templates/pages/covid19-global.html:106
 msgid "Let's #Keeplearning together"
 msgstr ""
 
-#: templates/pages/covid19-global.html:102
-#: templates/pages/covid19-global.html:232
+#: templates/pages/covid19-global.html:113
+#: templates/pages/covid19-global.html:250
 msgid "Request free ELSA PRO access"
 msgstr "กดเพื่อขอรับ ELSA PRO ฟรี"
 
-#: templates/pages/covid19-global.html:116
+#: templates/pages/covid19-global.html:127
 msgid "New to ELSA?"
 msgstr ""
 
-#: templates/pages/covid19-global.html:120
+#: templates/pages/covid19-global.html:131
 msgid "ELSA (English Learning Speaking Assistant) is one of the world’s most advanced English pronunciation AI apps. Since our launch in 2016, we’ve helped over 7 million people speak American English naturally and confidently."
 msgstr "ELSA (English Language Speech Assistant) คือหนึ่งในแอปพลิเคชัน AI ด้านการออกเสียงภาษาอังกฤษที่ก้าวหน้าที่สุด ตั้งแต่การเปิดตัวในปี 2016 เราได้ช่วยผู้เรียนกว่า 7 ล้านคนให้พูดภาษาอังกฤษอย่างมั่นใจและเป็นธรรมชาติ"
 
-#: templates/pages/covid19-global.html:123
+#: templates/pages/covid19-global.html:134
 msgid "ELSA is free for everyone and available for download on the AppStore and on Google Play."
 msgstr "สามารถเข้าใช้งาน ELSA ได้ฟรี โดยดาวน์โหลดได้ที่ AppStore และ Google Play"
 
-#: templates/pages/covid19-global.html:153
+#: templates/pages/covid19-global.html:166
 msgid "Discover Your Proficiency Level"
 msgstr ""
 
-#: templates/pages/covid19-global.html:155
+#: templates/pages/covid19-global.html:168
 msgid "Take an assessment test to find your English pronunciation level."
 msgstr "ทำแบบทดสอบเพื่อวัดระดับการออกเสียงภาษาอังกฤษของคุณ"
 
-#: templates/pages/covid19-global.html:156
+#: templates/pages/covid19-global.html:169
 msgid "When you’re done, you’ll get a learning plan that’s customized just for you!"
 msgstr "เมื่อทำเสร็จแล้ว คุณจะได้แผนการเรียนรู้ที่ออกแบบสำหรับคุณโดยเฉพาะ"
 
-#: templates/pages/covid19-global.html:163
+#: templates/pages/covid19-global.html:176
 msgid "Learn with <br>Thousands of Lessons"
 msgstr ""
 
-#: templates/pages/covid19-global.html:165
+#: templates/pages/covid19-global.html:178
 msgid "Want to drill that pesky /r/ sound or practice conversations that simulates ordering food at the movie theater?"
 msgstr "ไม่ว่าคุณจะอยากฝึกออกเสียงเสียง /r/ ที่แสนยาก หรือฝึกพูดบทสนทนาที่จำลองสถานการณ์การสั่งอาหารหรือในโรงหนัง"
 
-#: templates/pages/covid19-global.html:167
+#: templates/pages/covid19-global.html:180
 msgid "We have 1,600+ lessons covering all English sounds and 40+ topics from travel 101 to job interviews."
 msgstr "เรามีบทเรียนกว่า 1,600+ บทเรียน ครอบคลุมทุกเสียงในภาษาอังกฤษ และครอบคลุมหัวข้อต่างๆกว่า 40+ หัวข้อตั้งแต่การท่องเที่ยว 101 ไปจนถึงการสัมภาษณ์งาน"
 
-#: templates/pages/covid19-global.html:169
+#: templates/pages/covid19-global.html:182
 msgid "ELSA will help you be conversational in no time! "
 msgstr "ELSA จะช่วยให้คุณสนทนาภาษาอังกฤษได้อย่างรวดเร็ว"
 
-#: templates/pages/covid19-global.html:191
+#: templates/pages/covid19-global.html:207
 msgid "Practice with Specific Feedback"
 msgstr ""
 
-#: templates/pages/covid19-global.html:194
+#: templates/pages/covid19-global.html:210
 msgid "Our award-winning speech-recognition AI will be able to give you specific remediation instructions within seconds. From audio to video support showing tongue and mouth movement, you’ll sound like a native speaker with daily practice."
 msgstr "เทคโนโลยี AI ด้าน Speech Recognition ที่ได้รับรางวัลของเรา สามารถให้คำแนะนำในการแก้ไขอย่างเฉพาะเจาะจงในเวลาไม่กี่วินาที ทั้งคำแนะนำในรูปแบบเสียงและวิดีโอที่แสดงการเคลื่อนไหวของปากและลิ้น คุณจะออกเสียงได้เหมือนเจ้าของภาษาผ่านการฝึกเป็นประจำทุกวัน"
 
-#: templates/pages/covid19-global.html:196
+#: templates/pages/covid19-global.html:212
 msgid "The secret to success is never giving up and practicing with meaningful feedback!"
 msgstr "ความลับสู่ความสำเร็จคือการไม่ยอมแพ้ และหมั่นฝึกฝนตามคำแนะนำในการออกเสียงที่แม่นยำ"
 
-#: templates/pages/covid19-global.html:214
+#: templates/pages/covid19-global.html:232
 msgid "We are all interconnected and it is important that we are unified during this time. Cross-cultural communication has never been more in need than now and we’re proud to help you contribute to the conversation."
 msgstr "เราทุกคนต่างเชื่อมโยงถึงกันและมันสำคัญมากที่เราจะรวมเป็นหนึ่งในช่วงเวลานี้ การสื่อสารข้ามวัฒนธรรมเป็นสิ่งจำเป็นมากในตอนนี้และเราภูมิใจที่จะช่วยให้คุณมีส่วนร่วมในการสนทนานี้ได้"
 
-#: templates/pages/covid19-global.html:216
+#: templates/pages/covid19-global.html:234
 msgid "ELSA hopes you and your loved ones stay safe and healthy."
 msgstr "ELSA และ SEAC หวังเป็นอย่างยิ่งว่า คุณและคนที่คุณรักจะปลอดภัยและมีสุขภาพแข็งแรง "
 
-#: templates/pages/covid19-global.html:218
+#: templates/pages/covid19-global.html:236
 msgid "We will get through this and come out stronger."
 msgstr "เราทุกคนจะผ่านช่วงเวลานี้และกลับมาอย่างเข้มแข็งยิ่งกว่าเดิม"
+
+#: templates/pages/covid19_form.html:99
+msgid "Keep Learning English with ELSA!"
+msgstr ""
+
+#: templates/pages/covid19_form.html:101
+msgid "Thank you for your interest in ELSA! Please submit your information to receive a free ELSA Pro account through June 30, 2020. After submitting this form, you will receive an email from ELSA with your ELSA PRO activation code within 24 hours (excluding weekends) - please be sure to check your spam folder!"
+msgstr "ขอบคุณที่ให้ความสนใจกับ ELSA! โปรดกรอกข้อมูลของคุณเพื่อรับ ELSA Pro ฟรี หลังจากส่งแบบฟอร์มนี้แล้ว คุณจะได้รับอีเมลจาก ELSA พร้อม ELSA PRO activation code ภายใน 24 ชั่วโมง (ยกเว้นวันหยุดสุดสัปดาห์) โปรดตรวจสอบ Junk mail/ spam folder ของคุณด้วย!"
+
+#: templates/pages/covid19_form.html:104
+msgid "- For K-12 students: please use your school email address. For elementary school students, please have a parent sign up using their email address and your school name."
+msgstr "- สำหรับนักเรียนชั้นมัธยม - ปริญญาตรี กรุณาใช้อีเมลแอดเดรสของคุณ "
+
+#: templates/pages/covid19_form.html:107
+msgid "- If you are a college student and would like free access to ELSA Pro, please still complete the form using your university \".edu\" email address and we will get back to you."
+msgstr "- สำหรับนักเรียนชั้นประถมศึกษา กรุณาให้ผู้ปกครองเป็นผู้สมัครให้ โดยใช้อีเมลแอดเดรสของนักเรียนหรือผู้ปกครอง"
+
+#: templates/pages/covid19_form.html:110
+msgid "Thanks for learning with ELSA!"
+msgstr "สอบถามข้อมูลเพิ่มเติม support@elsanow.io หรือ elsasupport@seasiacenter.com หรือ โทร 065-9308233 <br>ขอบคุณที่เรียนรู้กับ ELSA!"
+
+#: templates/pages/covid19_form.html:113
+msgid "Required"
+msgstr ""
+
+#: templates/pages/covid19_form.html:118 templates/pages/covid19_form.html:502
+msgid "Student Name"
+msgstr "ชื่อนักเรียน"
+
+#: templates/pages/covid19_form.html:122
+msgid "School Name"
+msgstr "ชื่อโรงเรียน"
+
+#: templates/pages/covid19_form.html:126
+msgid "Parent Name (if elementary school student)"
+msgstr "ชื่อผู้ปกครอง (กรณีนักเรียนชั้นประถมศึกษา)"
+
+#: templates/pages/covid19_form.html:130 templates/pages/covid19_form.html:504
+msgid "Email Address"
+msgstr "อีเมลแอดเดรส"
+
+#: templates/pages/covid19_form.html:359 templates/pages/covid19_form.html:503
+#: templates/vn/new_index_to_discount.html:920
+msgid "Phone number"
+msgstr "เบอร์โทรศัพท์ "
+
+#: templates/pages/covid19_form.html:363 templates/pages/covid19_form.html:501
+msgid "Grade Level"
+msgstr "ระดับชั้น"
+
+#: templates/pages/covid19_form.html:365
+msgid "Elememetary School"
+msgstr "ประถมศึกษา"
+
+#: templates/pages/covid19_form.html:366
+msgid "Middle School"
+msgstr "มัธยมศึกษาตอนต้น"
+
+#: templates/pages/covid19_form.html:367
+msgid "High School"
+msgstr "มัธยมศึกษาตอนปลาย"
+
+#: templates/pages/covid19_form.html:368
+msgid "Other (College)"
+msgstr "อื่นๆ (มหาวิทยาลัย/วิทยาลัย)"
+
+#: templates/pages/covid19_form.html:373
+msgid "Proof of enrollment - please submit a photo of your student ID"
+msgstr "หลักฐานในการสมัคร - กรุณาส่งรูปภาพบัตรนักเรียน / นักศึกษา (Student ID) ของคุณ"
+
+#: templates/pages/covid19_form.html:375
+msgid "Select Image"
+msgstr ""
+
+#: templates/pages/covid19_form.html:383 templates/pages/covid19_form.html:505
+msgid "How did you hear about us?"
+msgstr "คุณรู้เกี่ยวกับเราได้อย่างไร?"
+
+#: templates/pages/covid19_form.html:386
+msgid "Social Media"
+msgstr "โซเชียลมีเดีย"
+
+#: templates/pages/covid19_form.html:389
+msgid "Friend / classmate referral"
+msgstr "เพื่อน / เพื่อนร่วมชั้น"
+
+#: templates/pages/covid19_form.html:392
+msgid "Google search"
+msgstr "การค้นหาจาก Google"
+
+#: templates/pages/covid19_form.html:395
+msgid "Online article or website"
+msgstr "บทความ หรือ เว็บไซต์ออนไลน์"
+
+#: templates/pages/covid19_form.html:398
+msgid "Other"
+msgstr ""
+
+#: templates/pages/covid19_form.html:414 templates/pages/covid19_sms.html:144
+msgid "Submit"
+msgstr "ส่ง"
+
+#: templates/pages/covid19_form.html:459
+msgid "Check Information"
+msgstr "ตรวจสอบข้อมูล"
+
+#: templates/pages/covid19_form.html:461
+msgid "Phone number is not in correct format!"
+msgstr "เบอร์โทรศัพท์มีรูปแบบไม่ถูกต้อง"
+
+#: templates/pages/covid19_form.html:469
+msgid "Email is not in correct format!"
+msgstr "อีเมลอยู่ในรูปแบบที่ไม่ถูกต้อง"
+
+#: templates/pages/covid19_form.html:474
+msgid "You forgot to upload image!"
+msgstr ""
+
+#: templates/pages/covid19_form.html:479
+msgid "You forgot to check Captcha!"
+msgstr ""
+
+#: templates/pages/covid19_form.html:513
+msgid "You forgot "
+msgstr "คุณลืม"
+
+#: templates/pages/covid19_form.html:521
+msgid "OK"
+msgstr "ตกลง"
+
+#: templates/pages/covid19_form.html:521
+msgid "Re-check"
+msgstr "ตรวจสอบใหม่"
+
+#: templates/pages/covid19_form.html:522
+msgid "Are you sure to input information correctly?"
+msgstr "คุณแน่ใจหรือไม่ว่ากรอกข้อมูลถูกต้อง ?"
+
+#: templates/pages/covid19_form.html:536
+msgid "Success"
+msgstr "สำเร็จ"
+
+#: templates/pages/covid19_form.html:536
+msgid "Ok"
+msgstr "ตกลง"
+
+#: templates/pages/covid19_sms.html:129
+msgid "Verify your phone number and get the activation code for ELSA app"
+msgstr "ยืนยันเบอร์โทรศัพท์ของคุณเพื่อรับ Activation Code สำหรับ ELSA app"
+
+#: templates/pages/covid19_sms.html:136
+msgid "A verification code is sent to your phone, please fill it here and submit."
+msgstr "รหัสยืนยันถูกส่งไปที่โทรศพท์ของคุณ กรุณากรอกที่นี่และกดส่ง"
+
+#: templates/pages/covid19_sms.html:142
+msgid "Verification code"
+msgstr "รหัสยืนยัน"
+
+#: templates/pages/covid19_sms.html:158
+msgid "Warning"
+msgstr ""
+
+#: templates/pages/covid19_sms.html:158
+msgid "Please fill your sms verification number"
+msgstr ""
 
 #: templates/pages/invite-friend.html:129
 msgid "Welcome! Your friend loves practicing English with ELSA. Join them now."
@@ -1336,10 +1537,6 @@ msgstr ""
 
 #: templates/vn/new_index_to_discount.html:919
 msgid "name"
-msgstr ""
-
-#: templates/vn/new_index_to_discount.html:920
-msgid "Phone number"
 msgstr ""
 
 #: templates/vn/new_index_to_discount.html:954
