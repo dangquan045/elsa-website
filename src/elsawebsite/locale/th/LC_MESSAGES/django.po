@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-04-06 04:56+0000\n"
+"POT-Creation-Date: 2020-04-06 05:01+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -766,6 +766,14 @@ msgstr "ตรวจสอบใหม่"
 #: templates/pages/covid19_form.html:522
 msgid "Are you sure to input information correctly?"
 msgstr "คุณแน่ใจหรือไม่ว่ากรอกข้อมูลถูกต้อง ?"
+
+#: templates/pages/covid19_form.html:536
+msgid "Success"
+msgstr "สำเร็จ"
+
+#: templates/pages/covid19_form.html:536
+msgid "Ok"
+msgstr "ตกลง"
 
 #: templates/pages/covid19_sms.html:129
 msgid "Verify your phone number and get the activation code for ELSA app"

@@ -533,7 +533,7 @@
                 success: function (data,status,xhr) {
                     $('#_btn_submit').button('reset');
                     console.log(data, status);
-                    alertify.alert('Success', data.messages, function(){ alertify.success('Ok'); });
+                    alertify.alert("{% trans 'Success' %}", data.messages, function(){ alertify.success("{% trans 'Ok' %}"); });
                     if( $('#form').find('.g-recaptcha').children('div').length > 0 ) { grecaptcha.reset(); }
                 },
                 error: function(xhr,status,error) {

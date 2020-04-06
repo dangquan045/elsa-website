@@ -181,11 +181,21 @@ Chân thành cảm ơn bạn đã đăng kí tham dự chương trình ELSA PRO 
 Let's #Keeplearning together
 """
 
-
 FREE_VOUCHER_EMAIL_CONTENT = """
 Dear {name}
 
 Thank you for being with us. Please follow below link to get your free voucher:
+
+{link}
+
+---
+Let's #Keeplearning together
+"""
+
+FREE_VOUCHER_EMAIL_CONTENT_TH = """
+เรียน {name}
+
+ขอบคุณที่อยู่กับเรา กรุณากดลิงก์ด้านล่างเพื่อรับ free voucher:
 
 {link}
 
@@ -218,11 +228,11 @@ class LandingCovid19AllView(LandingCovid19View):
         request.LANGUAGE_CODE = lang
 
     def get_template(self, customer_country):
-        if customer_country == 'VN':
+        if customer_country == 'vn':
             page_template = 'pages/payment/new-vn.html'
-        elif customer_country == 'JP':
+        elif customer_country == 'jp':
             page_template = 'pages/paypal-jp.html'
-        elif customer_country == 'TH':
+        elif customer_country == 'th':
             page_template = 'pages/paypal-th.html'
         else:
             page_template = 'pages/payment/new-en.html'
@@ -255,7 +265,7 @@ class LandingCovid19AllView(LandingCovid19View):
             info['vouchers'] = BasePaymentView.free_voucher(prefix=self.prefix)
             self.model.save_voucher_o(info['code'], info['vouchers'][0])
 
-        return render(request, self.get_template(self.country),
+        return render(request, self.get_template(self.country.lower()),
                       {"voucher_list": info['vouchers'],
                        "customer_email": info['email'], 'name': info['name'], 'discount_code': self.prefix,
                        'method': 'Email'})
@@ -543,13 +553,14 @@ class LandingCovid19IndoView(LandingCovid19GlobalView):
 
 
 class LandingCovid19ThaiView(LandingCovid19GlobalView):
-    captcha = True
+    # captcha = False
     url_path = '/covid19-th'
     lang = 'th'
     teach_google_form = 'https://docs.google.com/forms/d/e/1FAIpQLSciE7n8DGQXuEwI6w2tXYbO2BDgWRb1IjeQGSbkvsuqfqATBg/viewform'
     google_form = 'https://docs.google.com/forms/d/1XzK0IBeJ1nkpt4oSsZ87sfBfXn0mbl8jwfN-aoVNtbo/edit'
     prefix = 'KEEPLEARNTHAI'
     extra_logo = 'assets/third-party/logo/seac.png'
+    email_template = FREE_VOUCHER_EMAIL_CONTENT_TH
     extra_logo_link = 'https://www.seasiacenter.com/'
     automatic = True
     country = 'th'

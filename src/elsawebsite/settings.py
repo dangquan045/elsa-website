@@ -77,7 +77,8 @@ DOWNLOAD_DATA_URL = PRODUCTION_URL + "/api/v1/account/user-data?deliver_to="
 VOUCHER_LOGIN_URL = "https://us-oregon-cron.elsanow.co/api/v1/account/login"
 VOUCHER_CREATION_URL = "https://us-oregon-cron.elsanow.co/admin/create/voucher"
 # NEW VOUCHER SERVER
-NEW_VOUCHER_CREATION_URL = "https://pool.elsanow.io/i/api/1/vouchers"
+# NEW_VOUCHER_CREATION_URL = "https://pool.elsanow.io/i/api/1/vouchers"
+NEW_VOUCHER_CREATION_URL = "https://prod-asia.elsanow.co/i/api/1/vouchers"
 VOUCHER_ELSA_ACCESS = 'm9f9r9xcl9pspq4xaef6f7ymx8lpoz'
 VOUCHER_SECRET_KEY = 'gh44nlh2awy1cfouwgc5ali3mqgo4vq7blhb91kltvllam891qsu4dnlj7mtoox68cfgbv'
 
