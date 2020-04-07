@@ -530,7 +530,7 @@ msgstr ""
 
 #: templates/pages/covid19-global.html:95
 msgid "Keep Learning with ELSA"
-msgstr ""
+msgstr "Keep Learning with ELSA & SEAC"
 
 #: templates/pages/covid19-global.html:98
 msgid "Free access to English language app for K-12 students"
