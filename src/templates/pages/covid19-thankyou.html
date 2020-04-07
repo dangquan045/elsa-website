@@ -1,0 +1,166 @@
+{% load static %}
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELSA - Covid19 Thank you</title>
+    <link rel="shortcut icon" href="{% static 'assets/ico.ico/favicon.ico'%}">
+    <!-- Latest compiled and minified CSS -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{% static 'assets/css/covid-19/style.css' %}?v=0.4">
+    <style>
+        body, html {
+            height: 100%;
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        
+        .full-width {
+            width: 100%;
+            height: auto;
+        }
+
+        .align-middle {
+            margin-top: auto;
+            margin-bottom: auto;
+        }
+
+        .self-center {
+            margin: 0 auto;
+            text-align: center;
+        }
+        .self-center *{
+            display: inline-block;
+        }
+
+        .mb20 {
+            margin-bottom: 20px;
+            
+        }
+        .mb40 {
+            margin-bottom: 40px;
+        }
+
+        .mb32 {
+            margin-bottom: 32px;
+        }
+
+        .mb24 {
+            margin-bottom: 24px;
+        }
+        img {
+            z-index: -1;
+        }
+        .fs20 {
+            font-size: 20px!important;
+        }
+        .mb104 {
+            margin-bottom: 104px;
+        }
+        .smaller_logo {
+            width: auto;
+            height: 42px;
+        }
+        .logo a {
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <section class="header">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-12 logo">
+                    <h1>
+                        <a href="/" target="_blank"><img src="{% static 'assets/img/covid-19/logo.svg'%}" alt="logo"></a>
+                        <!-- extra_logo -->
+                        {% if extra_logo %}
+                        <a href="{{extra_logo_link}}" target="_blank" class="pull-right float-right"><img class="smaller_logo" src="{% static extra_logo%}" alt="logo"></a>
+                        {%endif%}
+                    </h1>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <section class="learning">
+        <img src="{% static 'assets/img/covid-19/shape.svg'%}" id="shape" alt="shape">
+        <div class="container">
+            <div class="row mb32">
+                <div class="col-md-12">
+                    <div class="elsa-mission self-center">
+                        <h1 class="mb24">
+                            Cảm ơn quý học viên đã tham dự chương trình "Học tiếng Anh tại nhà mùa Corona" cùng ELSA Speak
+                        </h1>
+                        <br>
+                        <p class="mb40">Tuy cơ hội nhận quà đã kết thúc, nhưng bạn vẫn có thể tải miễn phí ELSA Speak để trải nghiệm hàng ngàn bài học và công nghệ độc quyền từ ELSA nhé.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="offset-md-2 offset-lg-3 col-md-8 col-lg-6">
+                    <div class="row">
+                        <div class="col-md-6 self-center">
+                            <a href="https://apps.apple.com/us/app/elsa-speak-accent-reduction/id1083804886" target="_blank">
+                                <img src="{% static 'assets/img/covid-19/apple.svg'%}" id="apple" alt="apple">
+                            </a>
+                        </div>
+                        <div class="col-md-6 self-center">
+                            <a href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa&hl=en_US" target="_blank">
+                                <img src="{% static 'assets/img/covid-19/google.svg'%}" id="google" alt="google">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <img src="{% static 'assets/img/covid-19/ellipse.svg'%}" id="ellipse" alt="ellipse">
+        <img src="{% static 'assets/img/covid-19/rectangle_yellow.svg'%}" id="rectangle_yellow" alt="rectangle_yellow">
+    </section>
+    <!-- Cross_culture_section.png -->
+    <section class="ghencovy">
+        <div class="container">
+            <div class="row mb32">
+                <div class="col-md-12">
+                    <!-- <img class="desktop full-width" src="{% static 'assets/img/covid-19/export/Cross_culture_section.png'%}"> -->
+                    <img class="desktop full-width" src="{% static 'assets/img/covid-19/cross_culture.svg'%}">
+                    <!-- cross_culture.svg -->
+                    <img class="mobile full-width" src="{% static 'assets/img/covid-19/export/mobile_culture.png'%}">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="elsa-mission self-center">
+                        <p>Chúc bạn và người thân của mình được khỏe mạnh và bình an!</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row mb32">
+                <div class="col-md-12">
+                    <div class="elsa-mission self-center">
+                        <img src="{% static 'assets/img/covid-19/export/Group 630.png'%}" alt="ELSA">
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="offset-md-2 offset-lg-3 col-md-8 col-lg-6">
+                    <div class="row">
+                        <div class="col-md-6 self-center">
+                            <a href="https://apps.apple.com/us/app/elsa-speak-accent-reduction/id1083804886" target="_blank">
+                                <img src="{% static 'assets/img/covid-19/apple.svg'%}" id="apple" alt="apple">
+                            </a>
+                        </div>
+                        <div class="col-md-6 self-center">
+                            <a href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa&hl=en_US" target="_blank">
+                                <img src="{% static 'assets/img/covid-19/google.svg'%}" id="google" alt="google">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
