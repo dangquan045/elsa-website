@@ -538,7 +538,7 @@ msgstr "เรียนภาษาอังกฤษผ่าน App ฟรี 
 
 #: templates/pages/covid19-global.html:99
 msgid "ELSA’s mission since launch has always been about helping students improve their English speaking skills. Whether it’s passing an exam, landing a job, or making new friends around the world, ELSA is built to help you realize your goals. During these uncertain times, we maintain our unwavering commitment to supporting students in the best way that we can."
-msgstr "ภารกิจของ ELSA ตั้งแต่เริ่มก่อตั้ง คือการช่วยให้ผู้เรียนพัฒนาทักษะการพูดภาษาอังกฤษ ไม่ว่าจะเพื่อการสอบ การสร้างโอกาสในการทำงาน หรือการทำความรู้จักเพื่อนใหม่รอบโลก ELSA ถูกสร้างมาเพื่อช่วยให้คุณตระหนักถึงเป้าหมายของคุณ SEAC ก็เช่นกัน เราเชื่อมั่นว่าพลังที่แท้จริงของมนุษย์ คือความสามารถในการเรียนรู้ในทุกช่วงเวลาของชีวิต ดังนั้น ในช่วงเวลาอันไม่แน่นอนนี้ เรายังคงรักษาเป้าหมายอันหนักแน่นของเราในการสนับสนุนการเรียนรู้ของผู้เรียนอย่างดีที่สุดเท่าที่เราจะทำได้"
+msgstr "ภารกิจของ ELSA ตั้งแต่เริ่มก่อตั้ง คือการช่วยให้ผู้เรียนพัฒนาทักษะการพูดภาษาอังกฤษ ไม่ว่าจะเพื่อการสอบ การสร้างโอกาสในการทำงาน หรือการทำความรู้จักเพื่อนใหม่รอบโลก ELSA ถูกสร้างมาเพื่อช่วยให้คุณตระหนักถึงเป้าหมายของคุณ <br>SEAC ก็เช่นกัน เราเชื่อมั่นว่าพลังที่แท้จริงของมนุษย์ คือความสามารถในการเรียนรู้ในทุกช่วงเวลาของชีวิต <br>ดังนั้น ในช่วงเวลาอันไม่แน่นอนนี้ เรายังคงรักษาเป้าหมายอันหนักแน่นของเราในการสนับสนุนการเรียนรู้ของผู้เรียนอย่างดีที่สุดเท่าที่เราจะทำได้"
 
 #: templates/pages/covid19-global.html:100
 msgid "As schools remain closed and education continues to be disrupted, we’re offering <b>ELSA PRO for free to all K-12 students globally</b>. Even though this is a challenging time for all of us, we believe it is important that we lead boldly with our values."
@@ -546,7 +546,7 @@ msgstr "เนื่องจากโรงเรียนและสถาน
 
 #: templates/pages/covid19-global.html:101
 msgid "If you are a <b>student</b>, you can redeem your ELSA subscription using your student email address."
-msgstr "หากคุณเป็น <b>นักเรียน</b> คุณสามารถเข้าถึง ELSA Subscription โดยใช้อีเมลนักเรียน (Student Email Address) ของคุณ"
+msgstr "หากคุณเป็น <b>นักเรียน</b> คุณสามารถกดเพื่อขอรับ ELSA PRO ฟรี โดยใช้อีเมลของคุณ"
 
 #: templates/pages/covid19-global.html:102
 msgid "If you are an <b>educator</b> and would like free ELSA PRO access for your students, please email us at <a href=\"mailto:support@elsanow.io?subject=ELSA PRO for free to all K-12 students globally\">support@elsanow.io</a> instead."

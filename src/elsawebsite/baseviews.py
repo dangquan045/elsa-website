@@ -338,7 +338,8 @@ class BasePaymentView(BaseView):
     @pf.run_async_in_thread  # to avoid customers have to wait to long
     @pf.exception_catch  # to stop raising exception
     @pf.create_exception_email_notify_decorator(from_email=settings.EMAIL_HOST_USER,to_emails=('vien@elsanow.io',
-                                                                                               'hung.vu@elsanow.io'))
+                                                                                               'hung.vu@elsanow.io',
+                                                                                               'khoa@elsanow.io'))
     @pf.create_exception_log_decorator(logger=logger,
                                        pre_message='Exception while working with gsheet',
                                        pos_message='TODO: manual re-run the above function')
@@ -352,7 +353,8 @@ class BasePaymentView(BaseView):
     @pf.run_async_in_thread  # to avoid customers have to wait to long
     @pf.exception_catch  # to stop raising exception
     @pf.create_exception_email_notify_decorator(from_email=settings.EMAIL_HOST_USER,to_emails=('vien@elsanow.io',
-                                                                                               'hung.vu@elsanow.io'))
+                                                                                               'hung.vu@elsanow.io',
+                                                                                               'khoa@elsanow.io'))
     @pf.create_exception_log_decorator(logger=logger,
                                        pre_message='Exception while working with gsheet',
                                        pos_message='TODO: manual re-run the above function')
