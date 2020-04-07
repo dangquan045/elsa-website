@@ -76,8 +76,8 @@
                     <h1>
                         <a href="/" target="_blank"><img src="{% static 'assets/img/covid-19/logo.svg'%}" alt="logo"></a>
                         <!-- extra_logo -->
-                        {% if extra_logo %}
-                        <a href="{{extra_logo_link}}" target="_blank" class="pull-right float-right"><img class="smaller_logo" src="{% static extra_logo%}" alt="logo"></a>
+                        {% if extra_logo_header %}
+                        <a href="{{extra_logo_link}}" target="_blank" class="pull-right float-right"><img class="smaller_logo" src="{% static extra_logo_header%}" alt="logo"></a>
                         {%endif%}
                     </h1>
                 </div>
@@ -240,7 +240,12 @@
             <div class="row mb32">
                 <div class="col-md-12">
                     <div class="elsa-mission self-center">
+                        {% if extra_logo_footer %}
+                        <img class="smaller_logo" src="{% static 'assets/img/covid-19/export/Group 630.png'%}" alt="ELSA">
+                        <img class="smaller_logo" src="{% static extra_logo_footer%}" alt="logo">
+                        {%else%}
                         <img src="{% static 'assets/img/covid-19/export/Group 630.png'%}" alt="ELSA">
+                        {%endif%}
                     </div>
                 </div>
             </div>

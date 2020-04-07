@@ -493,8 +493,9 @@ class LandingCovid19GlobalView(LandingCovid19AllView):
     country = ''
     prefix = 'KEEPLEARNALL'
     email_template = FREE_VOUCHER_EMAIL_CONTENT
-    extra_logo = ''
+    extra_logo_header = ''
     extra_logo_link = ''
+    extra_logo_footer = ''
     use_phone = False
     automatic = False
 
@@ -505,7 +506,8 @@ class LandingCovid19GlobalView(LandingCovid19AllView):
             'up_image': self.up_image,
             'captcha': self.captcha,
             'save_image': self.save_image,
-            'extra_logo': self.extra_logo,
+            'extra_logo_header': self.extra_logo_header,
+            'extra_logo_footer': self.extra_logo_footer,
             'extra_logo_link': self.extra_logo_link,
             'automatic': self.automatic,
             'country': self.country
@@ -559,7 +561,8 @@ class LandingCovid19ThaiView(LandingCovid19GlobalView):
     teach_google_form = 'https://docs.google.com/forms/d/e/1FAIpQLSciE7n8DGQXuEwI6w2tXYbO2BDgWRb1IjeQGSbkvsuqfqATBg/viewform'
     google_form = 'https://docs.google.com/forms/d/1XzK0IBeJ1nkpt4oSsZ87sfBfXn0mbl8jwfN-aoVNtbo/edit'
     prefix = 'KEEPLEARNTHAI'
-    extra_logo = 'assets/third-party/logo/seac.png'
+    extra_logo_header = 'assets/third-party/logo/seac.png'
+    extra_logo_footer = 'assets/third-party/logo/SEAC%20logo_RGB_Red.png'
     email_template = FREE_VOUCHER_EMAIL_CONTENT_TH
     extra_logo_link = 'https://www.seasiacenter.com/'
     automatic = True
