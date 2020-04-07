@@ -195,7 +195,7 @@ Let's #Keeplearning together
 FREE_VOUCHER_EMAIL_CONTENT_TH = """
 เรียน {name}
 
-ขอบคุณที่อยู่กับเรา กรุณากดลิงก์ด้านล่างเพื่อรับ free voucher:
+ขอบคุณที่เรียนรู้กับเรา กรุณากดลิงก์ด้านล่างเพื่อรับ free voucher:
 
 {link}
 
@@ -233,7 +233,7 @@ class LandingCovid19AllView(LandingCovid19View):
         elif customer_country == 'jp':
             page_template = 'pages/paypal-jp.html'
         elif customer_country == 'th':
-            page_template = 'pages/paypal-th.html'
+            page_template = 'pages/covid19-voucher-th.html'
         else:
             page_template = 'pages/payment/new-en.html'
         return page_template

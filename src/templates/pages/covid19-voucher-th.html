@@ -1,0 +1,107 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+	<meta charset="UTF-8">
+	<meta name="description" content="ELSA is a mobile application that functions as a personal coach to help English learners around the world	speak English more correctly and confidently">
+	<meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile">
+	<meta name="author" content="ELSA Corporation">
+
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Welcome to ELSA PRO</title>
+
+	<!-- CSS -->
+	<link href="https://fonts.googleapis.com/css?family=Quicksand:300, 400, 700|Source+Sans+Pro|Nunito|Nunito+Sans" rel="stylesheet">
+	<!-- Compiled and minified CSS -->
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0-rc.2/css/materialize.min.css">
+	<link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}" type="image/x-icon">
+	<link rel="icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}" type="image/x-icon">
+
+	<script>
+	!function(f,b,e,v,n,t,s)
+	{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+	n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+	if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+	n.queue=[];t=b.createElement(e);t.async=!0;
+	t.src=v;s=b.getElementsByTagName(e)[0];
+	s.parentNode.insertBefore(t,s)}(window,document,'script',
+	'https://connect.facebook.net/en_US/fbevents.js');
+	 fbq('init', '1932551870109661');
+	fbq('track', 'PageView');
+	</script>
+	<noscript>
+	 <img alt height="1" width="1"
+	src="https://www.facebook.com/tr?id=1932551870109661&ev=PageView
+	&noscript=1"/>
+	</noscript>
+	<script>fbq('track', 'CompletePayment')</script>
+	<script async src="https://www.googletagmanager.com/gtag/js?id=UA-123524315-1"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+
+	  gtag('config', 'UA-123524315-1');
+	</script>
+	</head>
+		<!-- <body style="font-family: "Source Sans Pro", "Lucida Console", "sans-serif"; background: white;"> -->
+		<body class="container" style="font-family: 'Source Sans Pro', 'Lucida Console', 'sans-serif'; background: linear-gradient(rgba(0, 0, 0, .2), rgba(0, 0, 0, .2)), url(https://www.elsaspeak.com/assets/img/backgrounds/profile-bg.jpg); background-attachment: fixed; background-size: cover;">
+		<div class="card" style="padding: 20px; margin: 20px;">
+			<img alt src="https://www.elsaspeak.com/assets/img/logo_grey_text.png" width="20%" alt="elsa logo">
+			{% if error_message %}
+				<h5 style="color: red;">{{ error_message }}</h5>
+				<p>For any questions, please contact us at <a href="mailto:support@elsanow.io">support@elsanow.io</a></p>
+			{% else  %}
+
+				<p>เรียนคุณ {{name}}</p>
+
+				<p>ขอขอบคุณที่สมัคร ELSA Pro membership จาก <span style="color: #efbe04">{{discount_code}}</span></p>
+
+				<p>ด้านล่างคือ activation code ของท่าน เพื่อเข้าใช้งาน Pro membership</p>
+
+				<div class="container">
+					<ol>
+					{% for voucher in voucher_list %}
+
+						<li><h5 style="text-align: center;"><strong style="color: green;">{{voucher}}</strong></h5></li>
+
+					{%endfor%}
+					</ol>
+				</div>
+
+				<p><small><em><strong>คำเตือน:</strong> Code 1 Code สามารถ redeem ได้เพียงครั้งเดียวสำหรับ1 บัญชีผู้ใช้งานเท่านั้น คุณสามารถใช้บัญชีสมาชิก ELSA Pro ของคุณเข้าสู่ระบบได้ทุกอุปกรณ์ของคุณ (Android phone/iPhone/iPad). ELSA จะไม่ให้ code ใหม่ในกรณีที่คุณลืมบัญชีผู้ใช้งานของคุณ (กรณีฉุกเฉิน ติดต่อ:  <a href="mailto:support@elsanow.io">support@elsanow.io</a>)</small></em></p>
+
+				<p>วิธีการใช้งาน</p>
+
+
+				1. ดาวน์โหลด Application: ELSA Speak บนมือถือ หรือ Tablet ระบบ iOS หรือ Android <br>
+				2. สมัครบัญชีผู้ใช้งาน (Account) ในแอป ด้วย e-mail / Facebook <br>
+				3. นำ Activation Code ที่ได้รับทาง E-mail นี้ ไป Redeem ตามวิธีการดังต่อไปนี้ <br>
+				3.1 สำหรับผู้ใช้งาน Android:
+				<li>Redeem ในแอปได้โดยตรง</li>
+				<li>ไปที่หน้า Profile  --> Edit Profile => Get ELSA PRO --> "Have a Promo code" (มุมซ้ายล่าง) => กรอก Code ที่ได้รับและกด redeem code</li>
+				<li>ไปที่หน้า Profile (ด้านล่างรูป) จะขึ้นวันที่คงเหลือ: 92 Days Remaining</li>
+				<li>หากยังไม่แสดงผล ลองล็อกเอ้าท์และล็อกอินอีกครั้งเพื่อให้โค้ดมีผล</li>
+				3.2 สำหรับผู้ใช้งาน iOS จำเป็นต้อง redeem บนเว็บไซต์ ไปที่ <a href="www.elsanow.io/redeem">www.elsanow.io/redeem</a> <br>
+				<li>ล็อกอินด้วยบัญชีผู้ใช้งาน ELSA</li>
+				<li>กรอกโค้ดที่ได้รับแล้วกด "Redeem" – คุณจะเห็นหน้าจอคอนเฟิร์มในเว็บไซต์เมื่อ redeem สำเร็จ</li>
+				<li>ไปที่หน้า Profile (ด้านล่างรูป) จะขึ้นวันที่คงเหลือ: 92 Days Remaining</li>
+				<li>หากยังไม่แสดงผล ลองล็อกเอ้าท์และล็อกอินอีกครั้งเพื่อให้โค้ดมีผล</li>
+
+
+				<p>ขอขอบคุณอีกครั้งที่เป็นสมาชิก VIP ของ ELSA หากท่านมีข้อสงสัยหรือต้องการความช่วยเหลือเพิ่มเติม ติดต่อ <a href="mailto:support@elsanow.io">support@elsanow.io</a> (English ) หรือ <a href="elsasupport@seasiacenter.com">elsasupport@seasiacenter.com</a> (Thai).</p>
+
+				<p>ขอให้สนุกกับการเรียนรู้กับ ELSA!</p>
+
+			{% endif %}
+
+
+		</div>
+
+		<!-- Compiled and minified JavaScript -->
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0-rc.2/js/materialize.min.js"></script>
+
+	</body>
+
+</html>

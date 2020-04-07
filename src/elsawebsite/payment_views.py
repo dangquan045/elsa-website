@@ -27,11 +27,18 @@ log_all_view_function = pf.create_exception_log_decorator_for_class(logger=logge
                                                                     pre_message='Exception on Payment view',
                                                                     pos_message='Please review the code', group='all')
 
+log_api_method_paypal = pf.create_exception_log_decorator_for_class(logger=logger,
+                                                             pre_message='Exception on Payment view',
+                                                             pos_message='Please review the code', group='get post',
+                                                             from_email=settings.EMAIL_HOST_USER,
+                                                             to_emails=('vien@elsanow.io', 'hung.vu@elsanow.io', 'khoa@elsanow.io')
+                                                             )
+
 log_api_method = pf.create_exception_log_decorator_for_class(logger=logger,
                                                              pre_message='Exception on Payment view',
                                                              pos_message='Please review the code', group='get post',
                                                              from_email=settings.EMAIL_HOST_USER,
-                                                             to_emails=('hung.vu@elsanow.io',)
+                                                             to_emails=('hung.vu@elsanow.io', 'khoa@elsanow.io')
                                                              )
 
 
@@ -210,7 +217,7 @@ class NewPayPal(BasePaymentView):
                            'discount_code': discount_code, 'method': 'paypal'})
 
 
-@log_api_method
+@log_api_method_paypal
 class PayPal(NewPayPal):
     _currencies_ = ['usd', 'thb']
     _all_prefix_ = {
