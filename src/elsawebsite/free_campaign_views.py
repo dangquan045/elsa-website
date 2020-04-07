@@ -562,7 +562,7 @@ class LandingCovid19ThaiView(LandingCovid19GlobalView):
     google_form = 'https://docs.google.com/forms/d/1XzK0IBeJ1nkpt4oSsZ87sfBfXn0mbl8jwfN-aoVNtbo/edit'
     prefix = 'KEEPLEARNTHAI'
     extra_logo_header = 'assets/third-party/logo/seac.png'
-    extra_logo_footer = 'assets/third-party/logo/SEAC%20logo_RGB_Red.png'
+    extra_logo_footer = 'assets/third-party/logo/SEAC logo_RGB_Red.png'
     email_template = FREE_VOUCHER_EMAIL_CONTENT_TH
     extra_logo_link = 'https://www.seasiacenter.com/'
     automatic = True
