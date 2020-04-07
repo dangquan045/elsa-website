@@ -534,7 +534,7 @@ msgstr ""
 
 #: templates/pages/covid19-global.html:98
 msgid "Free access to English language app for K-12 students"
-msgstr "เรียนภาษาอังกฤษผ่าน App ฟรี สำหรับนักเรียนนักศึกษา ระดับชั้นป.1 - ปริญญาตรี"
+msgstr "เรียนภาษาอังกฤษผ่าน App ฟรี สำหรับนักเรียนนักศึกษา ระดับชั้นป.1 - ปริญญาตรี <br>ลงทะเบียนได้ตั้งแต่วันนี้ถึง 27 เมษายน 2563 เพื่อรับสิทธิ์ใช้งาน ELSA Speak ในรูปแบบ ELSA PRO โดยไม่มีค่าใช้จ่าย ตลอดระยะเวลา 3 เดือน"
 
 #: templates/pages/covid19-global.html:99
 msgid "ELSA’s mission since launch has always been about helping students improve their English speaking skills. Whether it’s passing an exam, landing a job, or making new friends around the world, ELSA is built to help you realize your goals. During these uncertain times, we maintain our unwavering commitment to supporting students in the best way that we can."
