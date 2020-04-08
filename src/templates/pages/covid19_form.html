@@ -453,7 +453,8 @@
         var up_image = "{{up_image}}" == "True"
         var save_image = "{{save_image}}" == "True"
         // const rexPhone = /^\(?([0-9]{3})\)?[-. ]?([0-9]{3})[-. ]?([0-9]{4})$/;
-        var rexEmail = /^\w+([-+.'][^\s]\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*$/;
+        // var rexEmail = /^\w+([-+.'][^\s]\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*$/;
+        var rexEmail = /\S+@\S+\.\S+/;
         var phone = iti.getNumber();
         var country = iti.getSelectedCountryData().name;
         var alert_title = "{% trans 'Check Information' %}"
