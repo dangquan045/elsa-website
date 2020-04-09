@@ -236,6 +236,9 @@ class ModelFreeVoucherView(View):
     keys = ['sms_code', 'phone', 'email', 'name', 'voucher', 'created']
     _template = 'vn/free_voucher.html'
 
+    def query(self):
+        return self._models.objects.filter(voucher__isnull=self.null)
+
     def process_paginator(self, rows, page, page_size):
         paginator = Paginator(rows, page_size)
 
@@ -252,7 +255,7 @@ class ModelFreeVoucherView(View):
         page = request.GET.get('page', 1)
         page_size = request.GET.get('page_size', 15)
 
-        rows = self._models.objects.filter(voucher__isnull=self.null).values(*self.keys).order_by('created')
+        rows = self.query().values(*self.keys).order_by('created')
 
         if len(rows) == 0:
             return []
@@ -279,7 +282,7 @@ class ModelFreeVoucherView(View):
         }
         query = request.POST.get('query', '')
 
-        rows = self._models.objects.filter(voucher__isnull=self.null)
+        rows = self.query()
 
         if query != 'export csv':
             if '@' in query:
@@ -315,6 +318,25 @@ class ModelFreeVoucherView(View):
 # Create your views here.
 class ModelFreeVoucherNullView(ModelFreeVoucherView):
     null = True
+
+
+# Create your views here.
+class ModelFreeVoucherThView(ModelFreeVoucherView):
+    null = False
+    keys = ['phone', 'email', 'name', 'voucher', 'created']
+
+    def query(self):
+        return self._models.objects.filter(voucher__isnull=self.null)
+
+
+# Create your views here.
+class ModelFreeVoucherNullThView(ModelFreeVoucherView):
+    null = True
+    keys = ['sms_number', 'phone', 'email', 'name', 'voucher', 'created']
+    _template = 'vn/free_voucher.html'
+
+    def query(self):
+        return self._models.objects.filter(voucher__isnull=self.null, sms_number__isnull=False)
 
 
 class ModelFreeVoucherAllView(ModelFreeVoucherView):

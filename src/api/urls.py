@@ -13,6 +13,8 @@ urlpatterns = [
 	url(r"^locations/wards", views.LocationWardView.as_view(), name="location-ward"),
 	url(r"^voucher-free$", views.ModelFreeVoucherView.as_view(), name="list-voucher-free"),
 	url(r"^voucher-free-null$", views.ModelFreeVoucherNullView.as_view(), name="list-voucher-free-null"),
+	url(r"^voucher-free-th$", views.ModelFreeVoucherThView.as_view(), name="list-voucher-free-th"),
+	url(r"^voucher-free-null-th$", views.ModelFreeVoucherNullThView.as_view(), name="list-voucher-free-null-th"),
 	url(r"^voucher-free-all$", views.ModelFreeVoucherAllView.as_view(), name="list-voucher-free-all"),
 ]
 
