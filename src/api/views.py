@@ -1,4 +1,5 @@
 import csv
+import re
 
 from django.http import HttpResponse
 from django.shortcuts import render
@@ -235,6 +236,7 @@ class ModelFreeVoucherView(View):
     null = False
     keys = ['sms_code', 'phone', 'email', 'name', 'voucher', 'created']
     _template = 'vn/free_voucher.html'
+    re_phone = re.compile("^[+]?[0-9]{2,15}$")
 
     def query(self):
         return self._models.objects.filter(voucher__isnull=self.null)
@@ -287,7 +289,7 @@ class ModelFreeVoucherView(View):
         if query != 'export csv':
             if '@' in query:
                 rows = rows.filter(email=query)
-            if len(query) in [9, 10, 11]:
+            if len(query) in [9, 10, 11] or self.re_phone.match(query):
                 rows = rows.filter(phone=query)
             rows = rows.values(*self.keys).order_by('created')
         else:
@@ -326,7 +328,7 @@ class ModelFreeVoucherThView(ModelFreeVoucherView):
     keys = ['phone', 'email', 'name', 'voucher', 'created']
 
     def query(self):
-        return self._models.objects.filter(voucher__isnull=self.null)
+        return self._models.objects.filter(voucher__isnull=self.null, phone__startswith='+66')
 
 
 # Create your views here.
@@ -336,7 +338,7 @@ class ModelFreeVoucherNullThView(ModelFreeVoucherView):
     _template = 'vn/free_voucher.html'
 
     def query(self):
-        return self._models.objects.filter(voucher__isnull=self.null, sms_number__isnull=False)
+        return self._models.objects.filter(voucher__isnull=self.null, sms_number__isnull=False, phone__startswith='+66')
 
 
 class ModelFreeVoucherAllView(ModelFreeVoucherView):
