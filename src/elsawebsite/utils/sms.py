@@ -4,6 +4,7 @@ from django.conf import settings
 from elsawebsite.utils import FPT
 import requests
 from twilio.rest import Client
+from twilio.base.exceptions import TwilioRestException
 
 
 client = boto3.client(
@@ -79,17 +80,19 @@ class SMS:
             else:
                 if not SMS.twilio(phone, message):
                     logger.error(f"Twilio send sms error: phone {phone} message {message}")
-                    if not SMS.sms_to(phone, message + '1'):
+                    if not SMS.sms_to(phone, message):
                         logger.error(f"SMS.to send sms error: phone {phone} message {message}")
-                        if not SMS.sns(phone, message + '2'):
+                        if not SMS.sns(phone, message):
                             logger.error(f"SNS send sms error: phone {phone} message {message}")
                             return False
                 return True
+        # except TwilioRestException:
+        #     SMS.sms_to(phone, message)
         except Exception as e:
             try:
-                SMS.sms_to(phone, message + '3')
+                SMS.sms_to(phone, message)
             except:
                 try:
-                    SMS.sns(phone, message + '4')
+                    SMS.sns(phone, message)
                 except:
                     raise e
