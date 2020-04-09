@@ -80,10 +80,10 @@ class Plans:
         'BASEID': {
             'lang': 'id',
             'currency': 'Rp',
-            'base_prices': create_info([5463080, 587280, 0, 88774, 0]),
-            'discount_percent': create_info([80, 30, 0, 0, 0]),
-            'discount_prices': create_info([1171967, 411096, 0, 88774, 0]),
-            'usd': create_info([85.81, 38.56, 21.34, 12.46, 4.99])
+            'base_prices': create_info([5470080, 588000, 0, 178000, 0]),
+            'discount_percent': create_info([0, 0, 0, 0, 0]),
+            'discount_prices': create_info([5470080, 588000, 0, 178000, 0]),
+            'usd': create_info([340.65, 36.62, 0, 11.05, 0])
         },
         'GLOBAL': {
             'lang': 'en',
@@ -96,10 +96,7 @@ class Plans:
 
     def __init__(self):
         self.register_new_plan('INFVN', 'TELVI')
-        self.register_new_plan('INFID', 'BASEID',
-                               discount_percent=create_info([80, 50, 0, 0, 0]),
-                               discount_prices=create_info([1171967, 293640, 0, 88774, 0])
-                               )
+        self.register_new_plan('INFID', 'BASEID')
         self.register_new_plan('INFJA', 'BASEJA',
                                discount_percent=create_info([79, 50, 0, 0, 0]),
                                discount_prices=create_info([10980, 2900, 3666, 1509, 538])

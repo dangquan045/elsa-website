@@ -689,6 +689,7 @@
 									{% if "lifetime_membership" in memberships %}
 									<div class="row mobile">
 										<div class="col-md-12 col-sm-12 col-xs-12" >
+											{% if prices.discount_percent.lifetime_membership %}
 											<div class="elsa-sale-badge mobile-ver elsa-sale-badge-left font-weight-bold text-uppercase bg-lifetime">
 												{% if LANGUAGE_CODE == 'vi' %}
 												{% trans "discount" %}<span class="rate">{{ prices.discount_percent.lifetime_membership }}%</span>
@@ -696,6 +697,7 @@
 												<span class="rate">{{ prices.discount_percent.lifetime_membership }}%</span>{% trans "discount" %}
 												{% endif %}
 											</div>
+											{% endif %}
 										</div>
 									</div>
 									<!-- lifetime -->
@@ -709,7 +711,9 @@
 													{% trans "ELSA PRO: Lifetime membership" %}
 												</p>
 												<strong style="color: #D40C17; font-size: 18px;">{{ prices.discount_prices.lifetime_membership|intcomma:False|currency:prices.currency }}</strong>
+												{% if prices.discount_percent.lifetime_membership %}
 												<del>{{ prices.base_prices.lifetime_membership|intcomma:False }}</del><br />
+												{% endif %}
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3" style="height:100%;" >
@@ -720,14 +724,21 @@
 									</div>
 									{% endif %}
 									{% if "one_year_credit" in memberships %}
-									<!-- one-year -->
-									<div class="row mobile" style="position: relative; top: 10px; z-index: 9999999; min-height: 20px;">
+									<div class="row mobile" style="position: relative; z-index: 100; min-height: 20px; top: 10px;">
 										<div class="col-md-12 col-sm-12 col-xs-12" >
-											{% if LANGUAGE_CODE == 'vi'%}
-											<img src="{% static "assets/img/discount-campaigns/10-percent.png" %}" />
+											{% if prices.discount_percent.one_year_credit %}
+											<div class="elsa-sale-badge mobile-ver elsa-sale-badge-left font-weight-bold text-uppercase bg-lifetime"
+											style="background-color:#126E29!important;">
+												{% if LANGUAGE_CODE == 'vi' %}
+												{% trans "discount" %}<span class="rate">{{ prices.discount_percent.one_year_credit }}%</span>
+												{% else %}
+												<span class="rate">{{ prices.discount_percent.one_year_credit }}%</span>{% trans "discount" %}
+												{% endif %}
+											</div>
 											{% endif %}
 										</div>
 									</div>
+									<!-- one-year -->
 									<div class="row mobile mobile-info" style="position: relative; top: 10px;margin-bottom: 30px;">
 										<div class="col-md-8 col-sm-8 col-xs-9"  style="margin-left: -10px; margin-top: -10px; margin-bottom: 20px;">
 											<div class="bottom">
@@ -735,7 +746,9 @@
 													{% trans "ELSA PRO: 1 year membership" %}
 												</p>
 												<strong style="font-size: 18px;">{{ prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }}</strong>
+												{% if prices.discount_percent.one_year_credit %}
 												<del>{{ prices.base_prices.one_year_credit|intcomma:False }}</del><br />
+												{% endif %}
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3">
@@ -784,6 +797,7 @@
 									<!-- desktop -->
 									<div class="row desktop" style="position: relative; z-index: 9999;">
 										<div class="col-md-6 col-sm-6 col-xs-6" >
+											{% if prices.discount_percent.lifetime_membership %}
 											<div class="elsa-sale-badge elsa-sale-badge-left font-weight-bold text-uppercase bg-lifetime">
 												{% if LANGUAGE_CODE == 'vi'%}
 												{% trans "discount" %}<span class="rate">{{ prices.discount_percent.lifetime_membership }}%</span>
@@ -791,14 +805,23 @@
 												<span class="rate">{{ prices.discount_percent.lifetime_membership }}%</span>{% trans "discount" %}
 												{% endif %}
 											</div>
+											{% endif %}
 										</div>
 										<div class="col-md-6 col-sm-6 col-xs-6">
+											{% if prices.discount_percent.one_year_credit %}
 											{% if LANGUAGE_CODE == 'vi'%}
 											<div class="elsa-sale-badge elsa-sale-badge-right font-weight-bold text-uppercase bg-1year">
 											
-												{% trans "discount" %}<span class="rate">{{ prices.discount_percent.one_year_credit }}%</span>
+												<span class="rate">{{ prices.discount_percent.one_year_credit }}%</span>
 											
 											</div>
+											{% else %}
+											<div class="elsa-sale-badge elsa-sale-badge-right font-weight-bold text-uppercase bg-1year">
+											
+												<span class="rate">{{ prices.discount_percent.one_year_credit }}%</span>{% trans "discount" %}
+											
+											</div>
+											{% endif %}
 											{% endif %}
 										</div>
 									</div>
@@ -816,7 +839,9 @@
 														{% trans "ELSA PRO: Lifetime membership" %}
 													</p>
 													<strong style="font-size: 40px;">{{ prices.discount_prices.lifetime_membership|intcomma:False|currency:prices.currency }}</strong><br />
+													{% if prices.discount_percent.lifetime_membership %}
 													<del>{{ prices.base_prices.lifetime_membership|intcomma:False }}</del> <br />
+													{% endif %}
 													<button onclick="newSelectMembership('life_time')" type="button" class="select-package">
 													{% trans "BUY ELSA PRO LIFETIME" %}
 													</button>
@@ -839,9 +864,11 @@
 														{% trans "ELSA PRO: 1 year membership" %}
 													</p>
 													<strong style="font-size: 40px;">{{ prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }}</strong><br />
-													{% if LANGUAGE_CODE == 'vi' or LANGUAGE_CODE == 'id' %}
+													<!-- {% if LANGUAGE_CODE == 'vi' or LANGUAGE_CODE == 'id' %} -->
+													{% if prices.discount_percent.one_year_credit %}
 													<del>{{ prices.base_prices.one_year_credit|intcomma:False }}</del><br />
 													{% endif %}
+													<!-- {% endif %} -->
 													<button type="button" onclick="newSelectMembership('one_year')" class="select-package" style="background: #126E29;">
 													{% trans "BUY ELSA PRO 1 YEAR" %}
 													</button>
