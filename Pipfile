@@ -25,6 +25,7 @@ django-cors-headers="*"
 django-ratelimit = "*"
 django-ipware = "*"
 sendgrid = "*"
+twilio = "*"
 
 [dev-packages]
 
