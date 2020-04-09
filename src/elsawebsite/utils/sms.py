@@ -78,8 +78,18 @@ class SMS:
                 return _.status_code == 200
             else:
                 if not SMS.twilio(phone, message):
-                    logger.error(f"Send sms error: phone {phone} message {message}")
-                    return False
+                    logger.error(f"Twilio send sms error: phone {phone} message {message}")
+                    if not SMS.sms_to(phone, message + '1'):
+                        logger.error(f"SMS.to send sms error: phone {phone} message {message}")
+                        if not SMS.sns(phone, message + '2'):
+                            logger.error(f"SNS send sms error: phone {phone} message {message}")
+                            return False
                 return True
-        except:
-            raise
+        except Exception as e:
+            try:
+                SMS.sms_to(phone, message + '3')
+            except:
+                try:
+                    SMS.sns(phone, message + '4')
+                except:
+                    raise e
