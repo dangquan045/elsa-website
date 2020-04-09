@@ -448,7 +448,20 @@
     });
 
     var url = window.location.pathname;
+    function getParameterByName(name, url) {
+        if (!url) url = window.location.href;
+        name = name.replace(/[\[\]]/g, '\\$&');
+        var regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)'),
+            results = regex.exec(url);
+        if (!results) return null;
+        if (!results[2]) return '';
+        return decodeURIComponent(results[2].replace(/\+/g, ' '));
+    }
     $('#_btn_submit').on('click', () => {
+        var utm_source = "{{utm_source|safe}}"
+        if (utm_source == '') {
+            utm_source = getParameterByName('utm_source');
+        }
         var use_captcha = "{{captcha}}" == "True"
         var up_image = "{{up_image}}" == "True"
         var save_image = "{{save_image}}" == "True"
@@ -483,6 +496,7 @@
         
 
         const passData = {
+            'utm_source': utm_source,
             'grade-level': $('#job').val(),
             'cmnd': $('#cmnd').val(),
             "school-name": $('#school-name').val(),

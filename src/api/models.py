@@ -58,6 +58,9 @@ class FreeVoucherO(models.Model):
     submit_form = models.TextField(null=True, blank=True)
     image = models.TextField(null=True, blank=True)
 
+    country = models.CharField(max_length=20, null=True, blank=True)
+    utm_source = models.CharField(max_length=200, null=True, blank=True)
+
     expire = models.DateTimeField(default=next_days)
     created = models.DateTimeField(auto_now_add=True)
     last_modified = models.DateTimeField(auto_now=True)
@@ -182,17 +185,27 @@ class FreeVoucherO(models.Model):
                 raise ValueError('Invalid: email is used')
         name = submit_form.get('name')
         _image64 = submit_form.pop('image', None)
+        _country = submit_form.get('country')
+        _utm_source = submit_form.get('utm_source')
         _submit_form = json.dumps(submit_form)
         sms_code = f"{prefix[:8]}{str(uuid.uuid4()).replace('-', '')[:8]}"
         try:
             return cls.objects.create(sms_code=sms_code, phone=phone, email=email, name=name, image=_image64,
-                                      submit_form=submit_form,
+                                      submit_form=submit_form, utm_source=_utm_source, country=_country,
                                       quantity=0)
         except:
-            sms_code = f"{prefix}{str(uuid.uuid4()).replace('-', '')[:8]}"
-            return cls.objects.create(sms_code=sms_code, phone=phone, email=email, name=name, image=_image64,
-                                      submit_form=submit_form,
-                                      quantity=0)
+            try:
+                sms_code = f"{prefix}{str(uuid.uuid4()).replace('-', '')[:8]}"
+                while cls.get(sms_code):
+                    sms_code = f"{prefix}{str(uuid.uuid4()).replace('-', '')[:8]}"
+                return cls.objects.create(sms_code=sms_code, phone=phone, email=email, name=name, image=_image64,
+                                          submit_form=submit_form, utm_source=_utm_source, country=_country,
+                                          quantity=0)
+            except:
+                sms_code = f"{prefix}{str(uuid.uuid4()).replace('-', '')[:8]}"
+                return cls.objects.create(sms_code=sms_code, phone=phone, email=email, name=name, image=_image64,
+                                          submit_form=submit_form, utm_source=_utm_source, country=_country,
+                                          quantity=0)
 
 
 class FreeVoucher(FreeVoucherO):
