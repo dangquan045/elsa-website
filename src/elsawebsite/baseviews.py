@@ -478,11 +478,14 @@ class BasePaymentViewVN(MultiMembership, BasePaymentView):
             usd_amount_order = self.convert_to_usd(vn_amount_order, 'vnd')
             voucher_list.update(voucher_util.gen_voucher_list(name, memberships[name],
                                                               discount_percent, discount_code, usd_amount_order))
-        if total_amt != float(amt):
-            logger.warning(f'VN - generate voucher - amount of money: {amt} != {total_amt} '
-                           f'{discount_code} {price_reducing_code}')
-        if total_quantity > 1:
-            logger.info(f'VN - generate multi voucher {total_quantity}')
+        try:
+            if self.convert_to_usd(total_amt, 'vnd') != float(amt):
+                logger.warning(f'VN - generate voucher - amount of money: {amt} usd != {total_amt} vnd'
+                               f'{discount_code} {price_reducing_code}')
+            if total_quantity > 1:
+                logger.info(f'VN - generate multi voucher {total_quantity}')
+        except:
+            pass
         return voucher_list
 
 
