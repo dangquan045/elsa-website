@@ -325,10 +325,10 @@ class ModelFreeVoucherNullView(ModelFreeVoucherView):
 # Create your views here.
 class ModelFreeVoucherThView(ModelFreeVoucherView):
     null = False
-    keys = ['phone', 'email', 'name', 'voucher', 'created', 'utm_source']
+    keys = ['phone', 'email', 'name', 'voucher', 'created', 'sms_number', 'utm_source']
 
     def query(self):
-        return self._models.objects.filter(voucher__isnull=self.null, phone__startswith='+66')
+        return self._models.objects.filter(phone__startswith='+66')
 
 
 # Create your views here.
