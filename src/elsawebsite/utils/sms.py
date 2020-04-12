@@ -70,6 +70,15 @@ class SMS:
         return _.get('ResponseMetadata', {}).get('HTTPStatusCode') == 200
 
     @staticmethod
+    def backup(phone, message):
+        if not SMS.sms_to(phone, message):
+            logger.error(f"SMS.to send sms fail: phone {phone} message {message}")
+            if not SMS.sns(phone, message):
+                logger.error(f"SNS send sms fail: phone {phone} message {message}")
+                return False
+        return True
+
+    @staticmethod
     def send_sms(phone, message):
         # info: https://docs.aws.amazon.com/sns/latest/api/API_Publish.html
         # Phone number in E.164 format
@@ -79,19 +88,12 @@ class SMS:
                 return _.status_code == 200
             else:
                 if not SMS.twilio(phone, message):
-                    logger.error(f"Twilio send sms error: phone {phone} message {message}")
-                    if not SMS.sms_to(phone, message):
-                        logger.error(f"SMS.to send sms error: phone {phone} message {message}")
-                        if not SMS.sns(phone, message):
-                            logger.error(f"SNS send sms error: phone {phone} message {message}")
-                            return False
+                    logger.error(f"Twilio send sms fail: phone {phone} message {message}")
+                    return SMS.backup(phone, message)
                 return True
-        # except TwilioRestException:
-        #     SMS.sms_to(phone, message)
-        except Exception as e:
-            logger.exception(f'First sms solution fail : phone {phone} message {message}')
-            if not SMS.sms_to(phone, message):
-                logger.error(f"SMS.to send sms error: phone {phone} message {message}")
-                if not SMS.sns(phone, message):
-                    logger.error(f"SNS send sms error: phone {phone} message {message}")
-                    raise e
+        except TwilioRestException:
+            logger.exception(f'Twilio send sms error : phone {phone} message {message}')
+            return SMS.backup(phone, message)
+        except:
+            logger.exception(f'First sms solution error : phone {phone} message {message}')
+            return SMS.backup(phone, message)
