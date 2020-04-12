@@ -89,10 +89,9 @@ class SMS:
         # except TwilioRestException:
         #     SMS.sms_to(phone, message)
         except Exception as e:
-            try:
-                SMS.sms_to(phone, message)
-            except:
-                try:
-                    SMS.sns(phone, message)
-                except:
+            logger.exception(f'First sms solution fail : phone {phone} message {message}')
+            if not SMS.sms_to(phone, message):
+                logger.error(f"SMS.to send sms error: phone {phone} message {message}")
+                if not SMS.sns(phone, message):
+                    logger.error(f"SNS send sms error: phone {phone} message {message}")
                     raise e
