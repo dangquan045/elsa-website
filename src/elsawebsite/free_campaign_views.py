@@ -250,7 +250,7 @@ class LandingCovid19AllView(LandingCovid19View):
     def valid(self, code):
         try:
             _ = json.loads(self.base64_decode(code))
-            assert _['date'] > str(date.today() - timedelta(days=2))
+            assert _['date'] > str(date.today() - timedelta(days=10))
             assert _['signature'] == payment_portal.PayPalTweak.sign('{code}_{email}_{phone}_{name}_{membership}_{date}'.format(**_))
             return _
         except:
