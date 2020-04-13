@@ -59,6 +59,39 @@ class Gsheet(models.Model):
         return cls.objects.create(function=function, args=args_dumped, kwargs=kwarg_dumped, reason=reason, email=email)
 
 
+class Voucher(models.Model):
+    voucher_type = models.CharField(max_length=2)
+    voucher = models.CharField(max_length=30)
+    membership = models.CharField(max_length=30)
+    prefix = models.CharField(max_length=20)
+    price = models.FloatField()
+    flag = models.BooleanField(default=False)
+
+    email = models.CharField(max_length=100, null=True, blank=True)
+
+    created = models.DateTimeField(auto_now_add=True)
+    last_modified = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f'{self.code}'
+
+    @classmethod
+    def get(cls, prefix, membership, price):
+        return cls.objects.filter(prefix=prefix, membership=membership,
+                                  price__lte=price * 1.1,
+                                  price__gte=price * 0.9,
+                                  flag=False)
+
+    @classmethod
+    def new(cls, voucher_type, voucher, membership, prefix, price):
+        return cls.objects.create(voucher_type=voucher_type, voucher=voucher,
+                                  membership=membership, prefix=prefix, price=price)
+
+    @classmethod
+    def update_email(cls, voucher, email):
+        cls.objects.filter(voucher=voucher).update(email=email, flag=True)
+
+
 class CodID(models.Model):
     id = models.CharField(max_length=16, primary_key=True)
     voucher_code = models.CharField(max_length=24, null=True, blank=True)

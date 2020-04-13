@@ -172,7 +172,7 @@ DATABASES = {
 		'NAME': 'website',
 		'USER': 'website',
 		'PASSWORD': '47NKy5Xe7wXrhqpH',
-		'HOST': 'website-db.k8s.elsanow.co',
+		'HOST': 'website-db-prod.elsanow.co',
 		'PORT': '5432',
 	}
 }
