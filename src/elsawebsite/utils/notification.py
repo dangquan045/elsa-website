@@ -11,12 +11,13 @@ memory_count = {}
 def backend_notification(url_path, status_code, message=''):
     try:
         if url_path in memory_count:
-            memory_count['url_path'] += 1
+            delta = round(time.time()) - memory_count['url_path'] + 10
         else:
-            memory_count['url_path'] = 1
+            delta = 0
 
         logger.warning(f'Notification on backend services: --url {url_path} --status {status_code} --message {message}')
-        if memory_count['url_path'] % 10 == 1:
+        if delta > 60 * 3 or delta == 0:
+            memory_count['url_path'] = round(time.time())
             notify(url_path, status_code, message=message)
     except:
         logger.exception('Website notification on user/voucher services')

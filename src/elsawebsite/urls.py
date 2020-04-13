@@ -207,7 +207,7 @@ urlpatterns = [
 
 
     url(r"^contact-vn$", views.ContactVN.as_view(), name="contact-vn"),
-    url(r"^dashboard$", views.Dashboard.as_view(), name="dashboard"),
+    url(r"^account$", account_views.Dashboard.as_view(), name="dashboard"),
     url(r"^login$", account_views.LoginView.as_view(), name="login"),
     url(r"^passwordReset$", account_views.resetPassword, name="passwordReset"),
     url(r"^reset-password$", account_views.ResetPassView.as_view(), name="reset-password"),
