@@ -31,6 +31,34 @@ class Raffle(models.Model):
         return cls.objects.create(email=email)
 
 
+class Gsheet(models.Model):
+    function = models.CharField(max_length=60)
+    args = models.CharField(max_length=1000)
+    kwargs = models.CharField(max_length=1000)
+    flag = models.BooleanField(default=False)
+    reason = models.CharField(max_length=100)
+
+    email = models.CharField(max_length=100, null=True, blank=True)
+
+    created = models.DateTimeField(auto_now_add=True)
+    last_modified = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f'{self.function}(args={self.args}, kwargs={self.kwargs})'
+
+    @classmethod
+    def get_fail_cases(cls):
+        return cls.objects.filter(flag=False)
+
+    @classmethod
+    def new(cls, function, args_dumped, kwarg_dumped, reason=''):
+        try:
+            email = str(json.loads(args_dumped)[3])[:100]
+        except:
+            email = ''
+        return cls.objects.create(function=function, args=args_dumped, kwargs=kwarg_dumped, reason=reason, email=email)
+
+
 class CodID(models.Model):
     id = models.CharField(max_length=16, primary_key=True)
     voucher_code = models.CharField(max_length=24, null=True, blank=True)

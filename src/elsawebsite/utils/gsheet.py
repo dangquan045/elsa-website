@@ -1,3 +1,4 @@
+import json
 import os
 import logging
 import gspread
@@ -6,6 +7,7 @@ import datetime
 from django.conf import settings
 from oauth2client.service_account import ServiceAccountCredentials
 
+from api.models import Gsheet
 from helper.profile import create_retry_decorator
 from influencers.models import Influencer
 logger = logging.getLogger('logdna')
@@ -67,6 +69,37 @@ REV_TRACKING_ID: {REV_TRACKING_ID}
 ''')
 
 
+class GsheetWriter:
+    @staticmethod
+    def post_to_gsheet_payoo(tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, device,
+                             phone,
+                             method, formatted_date='', month='', price_reducing_code=''):
+        return post_to_gsheet_payoo(tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, device, phone,
+                         method, formatted_date=formatted_date, month=month, price_reducing_code=price_reducing_code)
+
+    @staticmethod
+    def post_to_rev_tracking_payoo(tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt,
+                                   device, phone,
+                                   method, formatted_date='', month='', price_reducing_code=''):
+        return post_to_rev_tracking_payoo(tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, device, phone,
+                               method, formatted_date=formatted_date, month=month, price_reducing_code=price_reducing_code)
+
+    @staticmethod
+    def post_to_gsheet_paypal(tx, discount_percent, voucher_list, customer_email, discount_code, membership,
+                          amt='', formatted_date='', device='',  price_reducing_code=''):
+        return post_to_gsheet_paypal(tx, discount_percent, voucher_list, customer_email, discount_code, membership,
+                          amt=amt, formatted_date=formatted_date, device=device,  price_reducing_code=price_reducing_code)
+
+    @staticmethod
+    def post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, customer_email, discount_code, membership,
+                                amt='', formatted_date='',
+                                device='',  price_reducing_code=''):
+        return post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, customer_email, discount_code, membership,
+                                amt=amt, formatted_date=formatted_date,
+                                device=device,  price_reducing_code=price_reducing_code)
+
+
+
 def create_new_client():
     DIRNAME = os.path.dirname(os.path.dirname(__file__))
     scope = ['https://spreadsheets.google.com/feeds', 'https://www.googleapis.com/auth/drive']
@@ -78,13 +111,21 @@ def create_new_client():
 _client = create_new_client()
 
 
+def last_exception_handler(func_name, except_str, *args, **kwargs):
+    logger.warning('Gheet writing exception, saving the case to database')
+    Gsheet.new(function=func_name, args_dumped=json.dumps(args), kwarg_dumped=json.dumps(kwargs), reason=except_str[:100])
+
+
 def cond(e, times):
-    if times >= 5:
+    if times >= 3:
         return False
     if not isinstance(e, gspread.exceptions.APIError):
         return False
     logger.warning('Exception on gsheet, retrying')
     return True
+
+
+_retry = create_retry_decorator(cond, waiting_time=5, raise_ex=True, last_exception_handler=last_exception_handler)
 
 
 # @create_retry_decorator(cond, waiting_time=2)
@@ -123,7 +164,7 @@ def open_sheet_by_key_v0(key, worksheet=0):
     return client.open_by_key(key).get_worksheet(worksheet)
 
 
-@create_retry_decorator(cond, waiting_time=2, raise_ex=True)
+@_retry
 def post_to_gsheet_payoo(tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, device, phone,
                          method, formatted_date='', month='', price_reducing_code=''):
     sheet = open_sheet_by_key(AUTOMATED_VOUCHER_RECORD_PAYOO_ID,
@@ -134,7 +175,7 @@ def post_to_gsheet_payoo(tx, discount_percent, voucher_list, customer_email, dis
         sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
 
-@create_retry_decorator(cond, waiting_time=2, raise_ex=True)
+@_retry
 def post_to_rev_tracking_payoo(tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, device, phone,
                                method, formatted_date='', month='', price_reducing_code=''):
 
@@ -145,7 +186,7 @@ def post_to_rev_tracking_payoo(tx, discount_percent, voucher_list, customer_emai
         rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
 
-@create_retry_decorator(cond, waiting_time=2, raise_ex=True)
+@_retry
 def post_to_gsheet_paypal(tx, discount_percent, voucher_list, customer_email, discount_code, membership,
                           amt='', formatted_date='', device='',  price_reducing_code=''):
     sheet = open_sheet(AUTOMATED_VOUCHER_RECORD_PAYPAL_NAME,
@@ -157,7 +198,7 @@ def post_to_gsheet_paypal(tx, discount_percent, voucher_list, customer_email, di
         sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
 
-@create_retry_decorator(cond, waiting_time=2, raise_ex=True)
+@_retry
 def post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, customer_email, discount_code, membership,
                                 amt='', formatted_date='',
                                 device='',  price_reducing_code=''):
@@ -177,7 +218,7 @@ def post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, customer_ema
                    amt, discount_percent, formatted_date=formatted_date)
 
 
-@create_retry_decorator(cond, waiting_time=2)
+@_retry
 def special_sheets(membership, voucher_list, customer_email, discount_code, amt, discount_percent, formatted_date=''):
     if settings.ENVIRON != 'PROD':
         return
@@ -246,7 +287,7 @@ def special_sheets(membership, voucher_list, customer_email, discount_code, amt,
 
 
 if __name__ == "__main__":
-    args = ('77556530X4211025X', -20, ['APPEN01CIWFDA'],
+    _args = ('77556530X4211025X', -20, ['APPEN01CIWFDA'],
             'fordmarcos@gmail.com', 'APPEN01', 'one_year_credit', 35.99)
-    kwargs = {'formatted_date': '2019-12-20', 'device': '!iPhone'}
-    post_to_rev_tracking_paypal(*args, **kwargs)
+    _kwargs = {'formatted_date': '2019-12-20', 'device': '!iPhone'}
+    post_to_rev_tracking_paypal(*_args, **_kwargs)
