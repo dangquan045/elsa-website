@@ -16,17 +16,20 @@ from elsawebsite.utils.notification import backend_notification
 logger = logging.getLogger('logdna')
 
 
-def get_reserved_voucher(prefix, credit, price):
+def get_reserved_voucher(prefix, credit, price, quantity):
+    vouchers = []
     try:
         rows = Voucher.get(prefix, credit, price)
-        if rows.count() > 0:
-            rows[0].flag = True
-            rows[0].save()
-            return rows[0].code
-        else:
-            return None
+        available = rows.count()
+        max_provide = min(available, int(quantity))
+        if max_provide > 0:
+            for i in range(max_provide):
+                rows[i].flag = True
+                rows[i].save()
+                vouchers.append(rows[0].code)
     except:
-        return None
+        pass
+    return vouchers
 
 
 @pf.run_async_in_thread
@@ -221,8 +224,8 @@ def gen_voucher_list(membership, quantity, discount_percent, discount_code, amt,
         save_reserved_voucher(membership, quantity, discount_percent, discount_code, amt)
         return {membership: get_voucher_new(membership, quantity, discount_percent, discount_code, amt, expire_at=expire_at, is_new=is_new)}
     except Exception as e:
-        voucher = get_reserved_voucher(discount_code, membership, amt)
-        if voucher:
-            return {membership: voucher}
+        vouchers = get_reserved_voucher(discount_code, membership, amt, quantity)
+        if vouchers:
+            return {membership: vouchers}
         else:
             raise e
