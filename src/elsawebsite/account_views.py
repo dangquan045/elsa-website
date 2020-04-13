@@ -398,3 +398,114 @@ class ResetPassView(View):
                           {"error": sorry_message})
         return HttpResponse(json.dumps({'status': response.status_code}), content_type='application/json',
                             status=response.status_code)
+
+
+class Dashboard(View):
+    def get(self, request):
+        return render(request, 'pages/user-dash.html', {'GOOGLE_RECAPTCHA_SECRET_KEY': settings.GOOGLE_RECAPTCHA_SITE_KEY})
+
+    def post(self, request):
+        # Form Params
+        email = request.POST.get('email')
+        password = request.POST.get('password')
+        request_type = request.POST.get('type')
+        facebook_token = request.POST.get('facebook_token')
+        server = request.POST.get('server')
+        logger.debug("server: ", server)
+        # get google captcha
+        CAPTCHA_URL = settings.CAPTCHA_URL
+        values = {
+            'secret': settings.GOOGLE_RECAPTCHA_SECRET_KEY,
+            'response': request.POST.get(u'g-recaptcha-response', None),
+            'remoteip': request.META.get("REMOTE_ADDR", None),
+        }
+        captcha_response = requests.post(CAPTCHA_URL, params=values)
+        result = json.loads(captcha_response.text)['success']
+
+        # change urls and tokens if there's a server params in url
+        if server == 'staging':
+            LOGIN_URL = settings.STAGING_LOGIN_URL
+            DOWNLOAD_DATA_URL = settings.STAGING_DOWNLOAD_DATA_URL
+            TOKEN = settings.DEVELOPMENT_TOKEN
+            DELETE_URL = settings.STAGING_DELETE_URL
+        else:
+            LOGIN_URL = settings.LOGIN_URL
+            DOWNLOAD_DATA_URL = settings.DOWNLOAD_DATA_URL
+            TOKEN = settings.PRODUCTION_TOKEN
+            DELETE_URL = settings.DELETE_URL
+
+        headers = {"x-access-token": TOKEN}
+        # Check if it is a fb login
+        if request_type == 'fb_login':
+            body = {"facebook_token": facebook_token}
+            response = requests.post(LOGIN_URL, headers=headers, json=body)
+            if response.status_code == 200:
+                session_token = json.loads(response.text)['session']
+                return render(request, 'pages/dashboard.html', {"session_token": session_token, "email": 'facebook', "facebook_token": facebook_token, "server": server})
+            if 500 <= response.status_code < 600 or response.status_code == 404:  # 5xx
+                backend_notification(LOGIN_URL, response.status_code)
+                return render(request, 'pages/user-dash.html',
+                              {"error": sorry_message})
+            else:
+                error = 'Invalid email/password'
+                return render(request, 'pages/user-dash.html', {'error': error})
+
+        # handle download data request
+        elif request_type == 'downloadData':
+            session_token = request.POST.get('session-token')
+            download_data_headers = {"x-access-token": TOKEN,  "x-session-token": session_token}
+            response = requests.get(DOWNLOAD_DATA_URL + email, headers=download_data_headers)
+
+            if response.status_code == 202:
+                return render(request, 'pages/dashboard.html', {"success_msg": "A link to download your data has been sent to your email.", "display": "none"})
+            if 500 <= response.status_code < 600 or response.status_code == 404:  # 5xx
+                backend_notification(LOGIN_URL, response.status_code)
+                return render(request, 'pages/user-dash.html',
+                              {"error": sorry_message})
+            else:
+                return render(request, 'pages/user-dash.html', {"error": "An error has occured. Please log in and try again."})
+
+        # handle delete request form. This elif allows using post as a faux delete request
+        elif request_type == 'delete':
+            session_token = request.POST.get('session-token')
+            facebook_token = request.POST.get('facebook_token')
+            # password = request.POST.get('password')
+            # email = request.POST.get('email')
+            # print ('delete email', email)
+            delete_headers = {"x-access-token": TOKEN, "x-session-token": session_token}
+            logger.debug("delete_headers", delete_headers)
+            if(email == 'facebook'):
+                body = {"type": "facebook", "facebook_token": facebook_token}
+            else:
+                body = {"email": email, "password": password}
+            logger.debug("Delete Body: ", body)
+            response = requests.delete(DELETE_URL, headers=delete_headers, json=body)
+            logger.debug("Response from delete: ", response.text, response.status_code)
+            success_msg = "Your account was successfully deleted. If you changed your mind, please sign up again."
+            if(response.status_code == 200):
+                return render(request, 'pages/login.html', {"error": success_msg})
+            if 500 <= response.status_code < 600 or response.status_code == 404:  # 5xx
+                backend_notification(LOGIN_URL, response.status_code)
+                return render(request, 'pages/user-dash.html',
+                              {"error": sorry_message})
+            else:
+                return render(request, 'pages/user-dash.html', {"error": "Your account was not deleted. Please try again."})
+
+        # regular email and password flow
+        else:
+            # Make call to user server
+            body = {"email": email, "password": password}
+            response = requests.post(LOGIN_URL, headers=headers, json=body)
+            if response.status_code == 200:
+                session_token = json.loads(response.text)['session']
+                # check if captcha is valid
+                if result:
+                    return render(request, 'pages/dashboard.html', {"session_token": session_token, "email": email, "password": password, "server": server})
+                else:
+                    return render(request, 'pages/user-dash.html', {"error": "Only humans allowed!", "server": server})
+            if 500 <= response.status_code < 600 or response.status_code == 404:  # 5xx
+                backend_notification(LOGIN_URL, response.status_code)
+                return render(request, 'pages/user-dash.html',
+                              {"error": sorry_message})
+            else:
+                return render(request, 'pages/user-dash.html', {"error": "Invalid email/password.", "server": server})
