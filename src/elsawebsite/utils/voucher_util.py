@@ -221,7 +221,7 @@ def gen_voucher_list_v0(membership, quantity, discount_percent, discount_code, a
 
 def gen_voucher_list(membership, quantity, discount_percent, discount_code, amt, expire_at='30180914', is_new=False):
     try:
-        save_reserved_voucher(membership, quantity, discount_percent, discount_code, amt)
+        save_reserved_voucher(membership, quantity, discount_percent, discount_code, amt)  # duplicate voucher
         return {membership: get_voucher_new(membership, quantity, discount_percent, discount_code, amt, expire_at=expire_at, is_new=is_new)}
     except Exception as e:
         vouchers = get_reserved_voucher(discount_code, membership, amt, quantity)
