@@ -25,6 +25,7 @@ from elsawebsite import partner_views
 from influencers import influencer_views
 from elsawebsite import promotion_views
 from elsawebsite import job_views
+from elsawebsite import account_views
 from django.utils.translation import ugettext_lazy as _
 from django.conf.urls.static import static
 from django.shortcuts import redirect
@@ -207,14 +208,14 @@ urlpatterns = [
 
     url(r"^contact-vn$", views.ContactVN.as_view(), name="contact-vn"),
     url(r"^dashboard$", views.Dashboard.as_view(), name="dashboard"),
-    url(r"^login$", views.LoginView.as_view(), name="login"),
-    url(r"^passwordReset$", views.resetPassword, name="passwordReset"),
-    url(r"^reset-password$", views.ResetPassView.as_view(), name="reset-password"),
+    url(r"^login$", account_views.LoginView.as_view(), name="login"),
+    url(r"^passwordReset$", account_views.resetPassword, name="passwordReset"),
+    url(r"^reset-password$", account_views.ResetPassView.as_view(), name="reset-password"),
     url(r"^privacy$", views.PrivacyView.as_view(), name="privacy"),
     url(r"^privacy-vn$", views.PrivacyViView.as_view(), name="privacy"),
-    url(r"^redeem$", views.RedeemVoucherView.as_view(), name="redeem"),
-    url(r"^kichhoat$", views.RedeemVoucherView.as_view(), name="redeem-vn"),
-    url(r"^signup$", views.SignUp.as_view(), name="signUp"),
+    url(r"^redeem$", account_views.RedeemVoucherView.as_view(), name="redeem"),
+    url(r"^kichhoat$", account_views.RedeemVoucherView.as_view(), name="redeem-vn"),
+    url(r"^signup$", account_views.SignUp.as_view(), name="signUp"),
     url(r"^terms$", views.TermsView.as_view(), name="terms"),
     url(r"^terms-vn$", views.TermsViView.as_view(), name="terms"),
     url(r"^test$", views.Test.as_view(), name="test"),

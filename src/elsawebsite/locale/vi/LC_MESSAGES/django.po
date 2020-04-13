@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-03-27 10:55+0000\n"
+"POT-Creation-Date: 2020-04-13 13:15+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,7 +18,23 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: elsawebsite/free_campaign_views.py:383
+#: elsawebsite/account_views.py:27
+msgid "Server Error! We are sorry for this inconvenient. Please try again later."
+msgstr "Hệ thống tạm thời gián đoạn. Chúng tôi xin lỗi về sự bất tiện này. Xin bạn hãy quay lại sau."
+
+#: elsawebsite/free_campaign_views.py:287
+msgid "Wrong number! Please try again!"
+msgstr ""
+
+#: elsawebsite/free_campaign_views.py:367
+msgid "Lack of information"
+msgstr ""
+
+#: elsawebsite/free_campaign_views.py:382
+msgid "Please confirm you are not a robot"
+msgstr ""
+
+#: elsawebsite/free_campaign_views.py:398
 msgid "Thank you for submission. Please check your email and follow instruction to get free voucher"
 msgstr "Cảm ơn bạn đã gửi thông tin. Một email đã được gửi đến email của bạn để hướng dẫn bạn lấy mã. Hãy kiểm tra thư rác nếu bạn không thấy mail"
 
