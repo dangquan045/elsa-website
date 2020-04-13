@@ -9,10 +9,37 @@ import boto3
 import requests
 from boto3.dynamodb.conditions import Key
 from django.conf import settings
-
+from helper import profile as pf
+from api.models import Voucher
 from elsawebsite.utils.notification import backend_notification
 
 logger = logging.getLogger('logdna')
+
+
+def get_reserved_voucher(prefix, credit, price):
+    try:
+        rows = Voucher.get(prefix, credit, price)
+        if rows.count() > 0:
+            rows[0].flag = True
+            rows[0].save()
+            return rows[0].code
+        else:
+            return None
+    except:
+        return None
+
+
+@pf.run_async_in_thread
+def save_reserved_voucher(membership, quantity, discount_percent, discount_code, amt, reserve_amount=20):
+    try:
+        rows_count = Voucher.get(discount_code, membership, amt).count()
+        # if amt == 0:
+        #     reserve_amount = 50
+        if rows_count < reserve_amount:
+            code = get_voucher_new(membership, quantity, discount_percent, discount_code, amt)
+            return Voucher.new('1', code, membership, discount_code, amt)  # auto duplicate
+    except:
+        return None
 
 
 def get_voucher_json(membership, quantity, discount_percent, discount_code, amt, expire_at='30180914', is_new=False):
@@ -190,4 +217,12 @@ def gen_voucher_list_v0(membership, quantity, discount_percent, discount_code, a
 
 
 def gen_voucher_list(membership, quantity, discount_percent, discount_code, amt, expire_at='30180914', is_new=False):
-    return {membership: get_voucher_new(membership, quantity, discount_percent, discount_code, amt, expire_at=expire_at, is_new=is_new)}
+    try:
+        save_reserved_voucher(membership, quantity, discount_percent, discount_code, amt)
+        return {membership: get_voucher_new(membership, quantity, discount_percent, discount_code, amt, expire_at=expire_at, is_new=is_new)}
+    except Exception as e:
+        voucher = get_reserved_voucher(discount_code, membership, amt)
+        if voucher:
+            return {membership: voucher}
+        else:
+            raise e
