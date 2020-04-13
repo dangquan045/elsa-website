@@ -28,6 +28,7 @@ def get_reserved_voucher(prefix, credit, price, quantity):
                 rows[i].save()
                 vouchers.append(rows[0].code)
     except:
+        logger.exception('get_reserved_voucher')
         pass
     return vouchers
 
@@ -42,6 +43,7 @@ def save_reserved_voucher(membership, quantity, discount_percent, discount_code,
             code = get_voucher_new(membership, quantity, discount_percent, discount_code, amt)
             return Voucher.new('1', code, membership, discount_code, amt)  # auto duplicate
     except:
+        logger.exception('save_reserved_voucher')
         return None
 
 
@@ -224,6 +226,7 @@ def gen_voucher_list(membership, quantity, discount_percent, discount_code, amt,
         save_reserved_voucher(membership, quantity, discount_percent, discount_code, amt)  # duplicate voucher
         return {membership: get_voucher_new(membership, quantity, discount_percent, discount_code, amt, expire_at=expire_at, is_new=is_new)}
     except Exception as e:
+        logger.warning('Voucher service unavailable, try to get reserved vouchers')
         vouchers = get_reserved_voucher(discount_code, membership, amt, quantity)
         if vouchers:
             return {membership: vouchers}
