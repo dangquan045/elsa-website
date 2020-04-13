@@ -235,7 +235,7 @@ def create_log_cookie_decorator_for_class(logger=logging, pre_message='', pos_me
     return log_cookie
 
 
-def create_retry_decorator(condition_func, waiting_time=1, raise_ex=False):
+def create_retry_decorator(condition_func, waiting_time=1, raise_ex=False, last_exception_handler=None):
     def rerun(func):
         """
         Rerun func if condition is met
@@ -251,6 +251,8 @@ def create_retry_decorator(condition_func, waiting_time=1, raise_ex=False):
                     sleep(waiting_time)
                     return wrapper(*args, running_time=running_time, **kwargs)
                 else:
+                    if last_exception_handler:
+                        return last_exception_handler(func.__name__, str(e), *args, **kwargs)
                     if raise_ex:
                         raise e
         return wrapper

@@ -1,14 +1,17 @@
 import csv
 import re
+import time
 
+import gspread
 from django.http import HttpResponse
 from django.shortcuts import render
 from datetime import timedelta
 from django.utils import timezone
 from django.conf import settings
 from django.views import View
-from api.models import CodID, get_model
+from api.models import CodID, get_model, Gsheet
 from elsawebsite.utils import fpt, voucher_util
+from elsawebsite.utils.gsheet import GsheetWriter
 from zohoelsa.models import Leads
 from api.config import voucher_json, prices, discount
 from elsawebsite.utils import send_to_fpt_cod, Shipment
@@ -655,4 +658,27 @@ class LocationWardView(View):
         return HttpResponse(json.dumps({
             'resp': data,
             'messsages': 'Successfully'
+        }), content_type='application/json', status=200)
+
+
+class GheetCron(View):
+    def get(self, request):
+        logger.info('Start gsheet cronjob: re-run gsheet writing fail cases')
+        rows = Gsheet.get_fail_cases()
+        for row in rows:
+            try:
+                time.sleep(1)
+                func = getattr(GsheetWriter, row.function)
+                func(*json.loads(row.args), **json.loads(row.kwargs))
+                row.flag = True
+                row.save()
+            except gspread.exceptions.APIError as e:
+                logger.exception('Gsheet Cronjob')
+                return HttpResponse(json.dumps({
+                    'error': str(e),
+                }), content_type='application/json', status=200)
+            except:
+                pass
+        return HttpResponse(json.dumps({
+            'job': 'finish',
         }), content_type='application/json', status=200)
