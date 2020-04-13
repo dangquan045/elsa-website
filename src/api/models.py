@@ -37,6 +37,9 @@ class Gsheet(models.Model):
     kwargs = models.CharField(max_length=1000)
     flag = models.BooleanField(default=False)
     reason = models.CharField(max_length=100)
+
+    email = models.CharField(max_length=100, null=True, blank=True)
+
     created = models.DateTimeField(auto_now_add=True)
     last_modified = models.DateTimeField(auto_now=True)
 
@@ -49,7 +52,11 @@ class Gsheet(models.Model):
 
     @classmethod
     def new(cls, function, args_dumped, kwarg_dumped, reason=''):
-        return cls.objects.create(function=function, args=args_dumped, kwargs=kwarg_dumped, reason=reason)
+        try:
+            email = str(json.loads(args_dumped)[3])[:100]
+        except:
+            email = ''
+        return cls.objects.create(function=function, args=args_dumped, kwargs=kwarg_dumped, reason=reason, email=email)
 
 
 class CodID(models.Model):

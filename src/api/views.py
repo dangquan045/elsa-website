@@ -677,7 +677,8 @@ class GheetCron(View):
                 return HttpResponse(json.dumps({
                     'error': str(e),
                 }), content_type='application/json', status=200)
-            except:
+            except: # should only db error since all gsheet function is silent by decorator with exception handler
+                logger.exception('Gsheet Cronjob')
                 pass
         return HttpResponse(json.dumps({
             'job': 'finish',
