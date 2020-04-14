@@ -88,12 +88,12 @@ class LoginView(View):
                     })
                 # render redeem form after login
                 return render(request, template_redeem, {"session_token": session_token, "server": server})
-            elif 500 <= response.status_code < 600 or response.status_code == 404:  # 5xx
+            elif 500 <= response.status_code < 600:  # 5xx
 
                 backend_notification(LOGIN_URL, response.status_code)
                 # return defaults.server_error(request, template_name='500.html')
                 return render(request, template_login, {'error': sorry_message})
-            else:
+            else:  # or response.status_code == 404
                 if country == 'VN':
                     error = 'Không đúng email/mật khẩu đăng nhập'
                 else:
@@ -134,13 +134,13 @@ class LoginView(View):
                     })
                 # render redeem form after login
                 return render(request, template_redeem, {"session_token": session_token, "server": server})
-            elif 500 <= response.status_code < 600 or response.status_code == 404:  # 5xx
+            elif 500 <= response.status_code < 600:  # 5xx
 
                 backend_notification(LOGIN_URL, response.status_code)
                 # return defaults.server_error(request, template_name='500.html')
                 return render(request, template_login, {'error': sorry_message})
 
-            else:
+            else:  # or response.status_code == 404
                 logger.debug("error", response.status_code, response.text, body)
                 if country == 'VN':
                     error = 'Không đúng email hoặc mật khẩu đăng nhập'
@@ -239,12 +239,12 @@ class RedeemVoucherView(View):
                     )
 
             return render(request, template_redeem, {'error': error, 'session_token': session_token})
-        elif 500 <= response.status_code < 600 or response.status_code == 404:  # 5xx
+        elif 500 <= response.status_code < 600:  # 5xx
             backend_notification(VOUCHER_URL, response.status_code)
             # return defaults.server_error(request, template_name='500.html')
             return render(request, template_redeem,
                             {"error": sorry_message})
-        else:
+        else:  # or response.status_code == 404
             if country == 'VN':
                 context = {'error': "Mã kích hoạt không chính xác", 'session_token': session_token}
             else:
@@ -322,12 +322,12 @@ class SignUp(View):
         elif response.status_code == 409:
             _error = 'Tài khoản email đã được sử dụng trước đây, vui lòng đăng nhập' if country == 'VN' else 'Email already exists. Please sign in.'
             return render(request, template_login, {"error": _error})
-        elif 500 <= response.status_code < 600 or response.status_code == 404:  # 5xx
+        elif 500 <= response.status_code < 600:  # 5xx
             backend_notification(SIGNUP_URL, response.status_code)
             # return defaults.server_error(request, template_name='500.html')
             return render(request, template_login,
                           {"error": sorry_message})
-        else:
+        else:  # or response.status_code == 404
             _error = 'Vui lòng thử lại mà không có ký tự đặc biệt trong mật khẩu của bạn' if country == 'VN' else 'Please try again without special characters in your password'
             return render(request, template_login, {"error": _error})
 
@@ -356,12 +356,12 @@ def resetPassword(request):
             email)
         if response.status_code == 200:
             return render(request, template_login, {"error": message})
-        if 500 <= response.status_code < 600 or response.status_code == 404:  # 5xx
+        if 500 <= response.status_code < 600:  # 5xx
             backend_notification(PASSWORD_RESET_URL, response.status_code)
             # return defaults.server_error(request, template_name='500.html')
             return render(request, template_login,
                       {"error": sorry_message})
-        else:
+        else:  # or response.status_code == 404
             error = 'Địa chỉ email không chính xác' if country == 'VN' else 'Invalid Email Address'
             return render(request, template_login, {"error": error})
 
@@ -389,7 +389,7 @@ class ResetPassView(View):
             "password": password
         }
         response = requests.post(LOGIN_URL, headers=headers, json=data)
-        if 500 <= response.status_code < 600 or response.status_code == 404:  # 5xx
+        if 500 <= response.status_code < 600:  # 5xx
             backend_notification(LOGIN_URL, response.status_code)
             # return defaults.server_error(request, template_name='500.html')
             country = get_ip(request)
@@ -442,11 +442,11 @@ class Dashboard(View):
             if response.status_code == 200:
                 session_token = json.loads(response.text)['session']
                 return render(request, 'pages/dashboard.html', {"session_token": session_token, "email": 'facebook', "facebook_token": facebook_token, "server": server})
-            if 500 <= response.status_code < 600 or response.status_code == 404:  # 5xx
+            if 500 <= response.status_code < 600:  # 5xx
                 backend_notification(LOGIN_URL, response.status_code)
                 return render(request, 'pages/user-dash.html',
                               {"error": sorry_message})
-            else:
+            else:  # or response.status_code == 404
                 error = 'Invalid email/password'
                 return render(request, 'pages/user-dash.html', {'error': error})
 
@@ -458,11 +458,11 @@ class Dashboard(View):
 
             if response.status_code == 202:
                 return render(request, 'pages/dashboard.html', {"success_msg": "A link to download your data has been sent to your email.", "display": "none"})
-            if 500 <= response.status_code < 600 or response.status_code == 404:  # 5xx
+            if 500 <= response.status_code < 600:  # 5xx
                 backend_notification(LOGIN_URL, response.status_code)
                 return render(request, 'pages/user-dash.html',
                               {"error": sorry_message})
-            else:
+            else:  # or response.status_code == 404
                 return render(request, 'pages/user-dash.html', {"error": "An error has occured. Please log in and try again."})
 
         # handle delete request form. This elif allows using post as a faux delete request
@@ -474,7 +474,7 @@ class Dashboard(View):
             # print ('delete email', email)
             delete_headers = {"x-access-token": TOKEN, "x-session-token": session_token}
             logger.debug("delete_headers", delete_headers)
-            if(email == 'facebook'):
+            if email == 'facebook':
                 body = {"type": "facebook", "facebook_token": facebook_token}
             else:
                 body = {"email": email, "password": password}
@@ -482,13 +482,13 @@ class Dashboard(View):
             response = requests.delete(DELETE_URL, headers=delete_headers, json=body)
             logger.debug("Response from delete: ", response.text, response.status_code)
             success_msg = "Your account was successfully deleted. If you changed your mind, please sign up again."
-            if(response.status_code == 200):
+            if response.status_code == 200:
                 return render(request, 'pages/login.html', {"error": success_msg})
-            if 500 <= response.status_code < 600 or response.status_code == 404:  # 5xx
+            if 500 <= response.status_code < 600:  # 5xx
                 backend_notification(LOGIN_URL, response.status_code)
                 return render(request, 'pages/user-dash.html',
                               {"error": sorry_message})
-            else:
+            else:  # or response.status_code == 404
                 return render(request, 'pages/user-dash.html', {"error": "Your account was not deleted. Please try again."})
 
         # regular email and password flow
@@ -503,9 +503,9 @@ class Dashboard(View):
                     return render(request, 'pages/dashboard.html', {"session_token": session_token, "email": email, "password": password, "server": server})
                 else:
                     return render(request, 'pages/user-dash.html', {"error": "Only humans allowed!", "server": server})
-            if 500 <= response.status_code < 600 or response.status_code == 404:  # 5xx
+            if 500 <= response.status_code < 600:  # 5xx
                 backend_notification(LOGIN_URL, response.status_code)
                 return render(request, 'pages/user-dash.html',
                               {"error": sorry_message})
-            else:
+            else:  # or response.status_code == 404
                 return render(request, 'pages/user-dash.html', {"error": "Invalid email/password.", "server": server})
