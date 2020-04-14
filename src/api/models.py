@@ -314,6 +314,7 @@ class ChatFuelModel(models.Model):
     last_clicked_button_name = models.CharField(max_length=200, null=True)
     status = models.CharField(max_length=200, null=True)
     promotion = models.CharField(max_length=300, null=True)
+    plugin = models.CharField(max_length=300, null=True, blank=True)
     CRMID = models.CharField(max_length=200, null=True)
 
     def __str__(self):
