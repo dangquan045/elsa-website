@@ -203,7 +203,7 @@ def get_voucher_new(membership, quantity, discount_percent, discount_code, amt, 
     try:
         response = requests.request("POST", url, headers=headers, json=payload)
         logger.info(f'get_voucher_new --url {url} --header {headers} --payload {payload} --response {response.text}')
-        if 500 <= response.status_code < 600 or response.status_code == 404:  # 5xx
+        if 500 <= response.status_code < 600:  # 5xx
             backend_notification(url, response.status_code)
             logger.error(f'get_voucher_new --url {url} --header {headers} --payload {payload} --response {response.text}')
             raise Exception(f'[{response.status_code}] Internal Server Error')
