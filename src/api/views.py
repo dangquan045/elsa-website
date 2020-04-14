@@ -545,6 +545,7 @@ class IntegrationChatBotView(View):
                     last_clicked_button_name=data['last_clicked_button_name'],
                     status="New",
                     promotion=data['promotion'],
+                    plugin=data.get('plugin')[:300],
                     CRMID=""
                 )
             except KeyError as e:
