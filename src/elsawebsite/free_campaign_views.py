@@ -276,6 +276,7 @@ class LandingCovid19AllView(LandingCovid19View):
         sms_number = request.GET.get('sms_number')
         signature = request.GET.get('signature')
         if code and sms_number and signature:
+            logger.info(f'LandingCovid19GlobalView: sms_number {sms_number}')
             _ = self.valid(code)
             if _:
                 if signature == payment_portal.PayPalTweak.sign(f"{sms_number.replace(' ', '')}_{_['phone']}"):
@@ -574,3 +575,6 @@ class LandingCovid19JapanView(LandingCovid19GlobalView):
     lang = 'ja'
     # google_form = 'https://docs.google.com/forms/d/1Rl68UtXmaAdDXlshh8klGv-7n_BVdrHo6aGda-x5-CY/edit'
     prefix = 'KEEPLEARNJPN'
+    email_template = FREE_VOUCHER_EMAIL_CONTENT
+    automatic = True
+    country = 'jp'
