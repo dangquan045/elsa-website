@@ -169,7 +169,7 @@ class RedeemVoucherView(View):
     @ratelimit(key='ip', method='POST', rate=settings.DEFAULT_LIMIT_RATE, block=True)
     def post(self, request):
 
-        logger.infor(f"RedeemVoucherView: {request.POST.dict()}")
+        logger.info(f"RedeemVoucherView: {request.POST.dict()}")
         # Params to post to user server
         session_token = request.POST.get('session_token')
         server = request.POST.get('server')
