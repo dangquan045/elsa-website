@@ -27,9 +27,7 @@ class Youglish(View):
         return render(request, 'pages/youglish.html')
 
 
-class GoogleSearch(View):
-    def get(self, request):
-        return render(request, 'pages/googlec7e62fe3a5ce64c9.html')
+
 
 
 class RegularPayment(View):
@@ -74,11 +72,6 @@ class Contact(View):
 class ContactVN(View):
     def get(self, request):
         return render(request, 'pages/contact-vn.html')
-
-
-class GoogleVerify(View):
-    def get(self, request):
-        return render(request, 'pages/googlec54ae7914c848522.html')
 
 # END STATIC PAGES
 
