@@ -17,6 +17,16 @@ from elsawebsite.utils import MappingURLWeb
 logger = logging.getLogger('logdna')
 
 
+class GoogleSearch(View):
+    def get(self, request):
+        return render(request, 'pages/googlec7e62fe3a5ce64c9.html')
+
+
+class GoogleVerify(View):
+    def get(self, request):
+        return render(request, 'pages/googlec54ae7914c848522.html')
+
+
 class Logit(View):
     def post(self, request):
         message = request.POST.get('message', '')

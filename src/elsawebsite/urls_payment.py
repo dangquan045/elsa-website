@@ -1,0 +1,43 @@
+from django.conf.urls import url
+from elsawebsite import payment_views
+from elsawebsite import lead_views
+from elsawebsite import landing_views
+
+urlpatterns = [
+    url(r"^momo-fix$", payment_views.MomoFix.as_view(), name="momo-fix"),
+    url(r"^payoo-fix$", payment_views.PayooFix.as_view(), name="payoo-fix"),
+    url(r"^get-momo-url$", lead_views.MomoUrl.as_view(), name="get-momo-url"),
+    url(r"^get-payoo-form", lead_views.PayooForm.as_view(), name="get-payoo-form"),
+    url(r"^return_momo$", payment_views.MomoReturn.as_view(), name="return_momo"),
+    url(r"^new-payment/thank-you/momo", payment_views.MomoReturn.as_view(), name="return_momo_get"),
+    url(r"^notify_momo$", payment_views.MomoReturn.as_view(), name="notify_momo_post"),
+    url(r"^paypal1$", payment_views.PayPal.as_view(), name="paypal1"),
+    url(r"^new-payment/thank-you/paypal", payment_views.PayPal.as_view(), name="paypal1"),
+    url(r"^new-payment/thank-you/payoo", payment_views.PayooNotify.as_view(), name="payoo_get"),
+    url(r"^notify_payoo$", payment_views.PayooNotify.as_view(), name="notify_payoo_post"),
+
+    # ----- quantity options
+    url(r"^quantity-payment", landing_views.QuantityPayment.as_view(), name="quantity-payment"),
+    # -----
+    # lead views
+    url(r"^payment$", lead_views.PaymentCOD.as_view(), name="payment"),  # (only) api (GET) save COD info (leadsForm)
+
+    url(r"^new-payment$", lead_views.NewPayment.as_view(), name="new-payment"),
+    url(r"^new-payment-sendo$", lead_views.NewPaymentSendo.as_view(), name="new-payment-sendo"),
+    # just no paypal and cod
+    url(r"^payment-noncod$", lead_views.PaymentNonCOD.as_view(), name="new-payment-noncod"),
+
+    url(r"^payment-lead/(.*)$", lead_views.PaymentLead.as_view(), name="payment-lead"),
+    url(r"^payment-deal/(.*)$", lead_views.PaymentDeal.as_view(), name="payment-deal"),
+
+    url(r"^ajax-payment", lead_views.AjaxPayment.as_view(), name="ajax-payment"),
+    url(r"^ajax-check-lead", lead_views.AjaxCheckLead.as_view(), name="ajax-check-lead"),
+    url(r"^check-payment", lead_views.CheckPayment.as_view(), name="check-payment"),
+    url(r"^validate-payment", lead_views.ValidatePayment.as_view(), name="validate-payment"),
+
+    # -----
+    url(r"^new-payment-discount$", lead_views.NewPaymentDiscount.as_view(), name="new-payment-discount$"),
+    url(r"^check-discount$", lead_views.DiscountAPI.as_view(), name="check-discount$"),
+    url(r"^check-discount-multi$", lead_views.DiscountMultiAPI.as_view(), name="check-discount-multi$"),
+    url(r"^check-discount-paypal$", lead_views.DiscountAPIPaypal.as_view(), name="check-discount-paypal$"),
+]
