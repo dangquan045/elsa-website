@@ -43,7 +43,7 @@ urlpatterns = [
     url(r'^promo/', include('elsawebsite.urls_promo')),
     url(r'^payment/', include('elsawebsite.urls_payment')),
     url(r'^internal/', include('elsawebsite.urls_utilities')),
-    url(r'^', include('elsawebsite.urls_account')),
+    url(r'^app/', include('elsawebsite.urls_account')),
     url(r'^covid19', include('elsawebsite.urls_covid19')),
 
     # url(r"^inf$", landing_views.LandingPageDiscount.as_view(), name="inf"),
@@ -54,6 +54,8 @@ urlpatterns = [
     url(r"^notify_payoo$", payment_views.PayooNotify.as_view(), name="notify_payoo_post"),
     url(r"^return_momo$", payment_views.MomoReturn.as_view(), name="return_momo"),
     url(r"^notify_momo$", payment_views.MomoReturn.as_view(), name="notify_momo_post"),
+
+
     # =============================
     url(r"^elsa-instant$", views.ElsaInstantView.as_view(), name="elsa-instant"),
     url(r"^decemberevent2019", views.WordEventView.as_view(), name="word-event"),
@@ -163,7 +165,7 @@ class InternalRedirectView(MyRedirectView):
 
 class AccountRedirectView(MyRedirectView):
     def get_redirect_url(self, *args, **kwargs):
-        return f'/account{self.request.get_full_path()}'
+        return f'/app{self.request.get_full_path()}'
 
 
 all_current_influencer = r"^aesla$|^maxip$|^cleversun$|^apc$|^asemlink$|^americanaccentcourse$|^ayni$|^bacduong$|^brazil$|^betteryou$|^chinguyen$|^choimirai$|^cindy$|^congbui$|^coquynh$|^dreamplex$|^ee$|^phil$|^eccyl$|^englishvlog$|^fptday$|^habac$|^haotruong$|^hienho$|^hoavan$|^hoctienganhnhanh$|^hoctienganhtrondoi$|^hotrovietluan$|^ieltsphucnguyen$|^idp$|^kennyn$|^khuyenhoc$|^kinyuunikki$|^kevinkien$|^lekhamart$|^learnwithtom$|^makeeasieryourlearning$|^mailam$|^mikaringojuice$|^moonesl$|^mynguyen$|^ngocbach$|^ngotongminhdat$|^nhitran$|^nikpeachey$|^openm$|^phatnguyen$|^santabanta$|^tienganhcothuy$|^techboxhindi$|^seanlaurence$|^sg$|^son$|^speakenglishfluently$|^talk2misslan$|^tienganhsieutoc$|^thaidinh$|^thanhlam$|^thaynamtienganh$|^tofluency$|^trangdang$|^trucquynh$|^triangleEnglish$|^tuhocIELTS9$|^clbsv$|^tu-hoc-noi-chuan-giong-my$|^tuvungcotloi$|^ucan$|^vacc2017$|^wao$|^welevn$|^willielts$|^hoclieumo$|^weblio$"
@@ -182,5 +184,5 @@ urlpatterns += [
     # INTERNAL  --------------------------------------------------------------------------------------------------------
     url(all_current_internal, InternalRedirectView.as_view()),
     # ACCOUNT  ---------------------------------------------------------------------------------------------------------
-    # url(all_app_related, AccountRedirectView.as_view()),  # inactive to keep cloudflare protection
+    url(all_app_related, AccountRedirectView.as_view()),
 ]

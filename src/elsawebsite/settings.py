@@ -34,7 +34,7 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = "()apl+4ns#rl(2jj88aozwaqi701-fz4y2s6$lqfyjvouk6t48"
-API_KEY = "hung.vu@lsanow.io"
+API_KEY = "sdasdgfdsgsgsgsfwefggggrg"
 # SECURITY WARNING: don"t run with debug turned on in production!
 DEBUG = os.environ.get("ELSA_STAGE", "development") == "development"
 

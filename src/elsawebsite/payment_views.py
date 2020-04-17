@@ -857,23 +857,23 @@ class PaymentFix(BasePaymentViewVN):
         formatted_date = now.strftime("%Y-%m-%d")
         month = now.strftime("%m")
 
-        # self.send_email(customer_name, customer_email, self.list_from_dict(voucher_dict, True, 'vi'), discount_code,'VN')
-        # for membership, voucher_list in voucher_dict.items():
-        #     fpt.send_to_fpt(customer_name, customer_email, voucher_list, phone, str(membership), method)
-        #     self.post_to_rev_tracking(tx, discount_percent, voucher_list, customer_email, str(discount_code),
-        #                               str(membership), total_amount, 'IPN', phone, method,
-        #                               formatted_date=formatted_date, month=month,
-        #                               price_reducing_code=price_reducing_code)
-        #     self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code),
-        #                         str(membership), total_amount, 'IPN', phone, method,
-        #                         formatted_date=formatted_date, month=month,
-        #                         price_reducing_code=price_reducing_code)
-        #     self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code),
-        #                           str(membership))
-        # if _type == 'DEAL':
-        #     zoho.update_payment_deal_on_zoho(tx, self.list_from_dict(voucher_dict), method)
-        # else:
-        #     zoho.convert_lead_to_deal(tx, method, vnd_amount, customer_name, self.list_from_dict(voucher_dict))
+        self.send_email(customer_name, customer_email, self.list_from_dict(voucher_dict, True, 'vi'), discount_code,'VN')
+        for membership, voucher_list in voucher_dict.items():
+            fpt.send_to_fpt(customer_name, customer_email, voucher_list, phone, str(membership), method)
+            self.post_to_rev_tracking(tx, discount_percent, voucher_list, customer_email, str(discount_code),
+                                      str(membership), total_amount, 'IPN', phone, method,
+                                      formatted_date=formatted_date, month=month,
+                                      price_reducing_code=price_reducing_code)
+            self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code),
+                                str(membership), total_amount, 'IPN', phone, method,
+                                formatted_date=formatted_date, month=month,
+                                price_reducing_code=price_reducing_code)
+            self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code),
+                                  str(membership))
+        if _type == 'DEAL':
+            zoho.update_payment_deal_on_zoho(tx, self.list_from_dict(voucher_dict), method)
+        else:
+            zoho.convert_lead_to_deal(tx, method, vnd_amount, customer_name, self.list_from_dict(voucher_dict))
 
         return render(request, 'pages/paypal-vn.html',
                       {"voucher_list": self.list_from_dict(voucher_dict, True, 'vi'), "customer_email": customer_email, 'name': customer_name,
