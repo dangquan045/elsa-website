@@ -20,7 +20,7 @@ from django.conf.urls import url, include
 from django.contrib import admin
 from django.http.response import HttpResponseRedirectBase, HttpResponseGone
 
-from elsawebsite import views
+from elsawebsite import views, payment_views
 from elsawebsite import landing_views
 from elsawebsite import promotion_views
 from django.utils.translation import ugettext_lazy as _
@@ -51,6 +51,9 @@ urlpatterns = [
     url(r"^not-found", views.Page404View.as_view(), name="not-found"),
     url(r"^careers", views.Careersv2.as_view(), name="v2-careers"),
 
+    url(r"^notify_payoo$", payment_views.PayooNotify.as_view(), name="notify_payoo_post"),
+    url(r"^return_momo$", payment_views.MomoReturn.as_view(), name="return_momo"),
+    url(r"^notify_momo$", payment_views.MomoReturn.as_view(), name="notify_momo_post"),
     # =============================
     url(r"^elsa-instant$", views.ElsaInstantView.as_view(), name="elsa-instant"),
     url(r"^decemberevent2019", views.WordEventView.as_view(), name="word-event"),
@@ -165,7 +168,7 @@ class AccountRedirectView(MyRedirectView):
 
 all_current_influencer = r"^aesla$|^maxip$|^cleversun$|^apc$|^asemlink$|^americanaccentcourse$|^ayni$|^bacduong$|^brazil$|^betteryou$|^chinguyen$|^choimirai$|^cindy$|^congbui$|^coquynh$|^dreamplex$|^ee$|^phil$|^eccyl$|^englishvlog$|^fptday$|^habac$|^haotruong$|^hienho$|^hoavan$|^hoctienganhnhanh$|^hoctienganhtrondoi$|^hotrovietluan$|^ieltsphucnguyen$|^idp$|^kennyn$|^khuyenhoc$|^kinyuunikki$|^kevinkien$|^lekhamart$|^learnwithtom$|^makeeasieryourlearning$|^mailam$|^mikaringojuice$|^moonesl$|^mynguyen$|^ngocbach$|^ngotongminhdat$|^nhitran$|^nikpeachey$|^openm$|^phatnguyen$|^santabanta$|^tienganhcothuy$|^techboxhindi$|^seanlaurence$|^sg$|^son$|^speakenglishfluently$|^talk2misslan$|^tienganhsieutoc$|^thaidinh$|^thanhlam$|^thaynamtienganh$|^tofluency$|^trangdang$|^trucquynh$|^triangleEnglish$|^tuhocIELTS9$|^clbsv$|^tu-hoc-noi-chuan-giong-my$|^tuvungcotloi$|^ucan$|^vacc2017$|^wao$|^welevn$|^willielts$|^hoclieumo$|^weblio$"
 all_current_promo = r"^seac$|^yournextu$|^appspecialnpl$|^appspecialnph$|^testappspecial$|^xmasspecial$|^appspecial$|^appspecial-cd3$|^appspecial-cd4$|^ceospecial$|^day7special$|^emailspecial$|^erg$|^holidayspecial$|^fbspecial$|^press$|^welcomespecial$|^welcomespecial-en$|^fbinbox|^appspecial-vn$|^ceospecial-vn$|^day7special-vn$|^elsasupersale-vn$|^emailspecial-vn$|^fbspecial-vn$|^holidaySpecial-vn$|^vipdeal-vn$|^e-e-learning$|^appspecial-en$|^ceospecial-en$|^day7special-en$|^emailspecial-en$|^falldeal$|^fbspecial-en$|^holidaySpecial-en$|^vipdeal$|^specialdeal$"
-all_current_payment = r"^momo-fix$|^payoo-fix$|^get-momo-url$|^get-payoo-form|^return_momo$|^new-payment/thank-you/momo|^notify_momo$|^paypal1$|^new-payment/thank-you/paypal|^new-payment/thank-you/payoo|^notify_payoo$|^quantity-payment|^payment$|^new-payment$|^new-payment-sendo$|^payment-noncod$|^payment-lead/(.*)$|^payment-deal/(.*)$|^ajax-payment|^ajax-check-lead|^check-payment|^validate-payment|^new-payment-discount$|^check-discount$|^check-discount-multi$|^check-discount-paypal$"
+all_current_payment = r"^momo-fix$|^payoo-fix$|^get-momo-url$|^get-payoo-form|^new-payment/thank-you/momo|^paypal1$|^new-payment/thank-you/paypal|^new-payment/thank-you/payoo|^quantity-payment|^payment$|^new-payment$|^new-payment-sendo$|^payment-noncod$|^payment-lead/(.*)$|^payment-deal/(.*)$|^ajax-payment|^ajax-check-lead|^check-payment|^validate-payment|^new-payment-discount$|^check-discount$|^check-discount-multi$|^check-discount-paypal$"
 all_current_internal =r"^zoho$|^giaohang$|^updateshipment$|^statistics|^check-lead|^ajax-filters|^redirect-view|^testzoho|^logit|^googlec7e62fe3a5ce64c9.html$|^googlec54ae7914c848522$"
 all_app_related = r"^account$|^login$|^passwordReset$|^reset-password$|^redeem$|^kichhoat$|^signup$"
 
