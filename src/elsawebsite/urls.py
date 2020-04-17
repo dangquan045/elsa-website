@@ -140,27 +140,27 @@ class MyRedirectView(RedirectView):
 
 class InfluencerRedirectView(MyRedirectView):
     def get_redirect_url(self, *args, **kwargs):
-        return f'inf{self.request.get_full_path()}'
+        return f'/inf{self.request.get_full_path()}'
 
 
 class PromoRedirectView(MyRedirectView):
     def get_redirect_url(self, *args, **kwargs):
-        return f'promo{self.request.get_full_path()}'
+        return f'/promo{self.request.get_full_path()}'
 
 
 class PaymentRedirectView(MyRedirectView):
     def get_redirect_url(self, *args, **kwargs):
-        return f'payment{self.request.get_full_path()}'
+        return f'/payment{self.request.get_full_path()}'
 
 
 class InternalRedirectView(MyRedirectView):
     def get_redirect_url(self, *args, **kwargs):
-        return f'internal{self.request.get_full_path()}'
+        return f'/internal{self.request.get_full_path()}'
 
 
 class AccountRedirectView(MyRedirectView):
     def get_redirect_url(self, *args, **kwargs):
-        return f'account{self.request.get_full_path()}'
+        return f'/account{self.request.get_full_path()}'
 
 
 all_current_influencer = r"^aesla$|^maxip$|^cleversun$|^apc$|^asemlink$|^americanaccentcourse$|^ayni$|^bacduong$|^brazil$|^betteryou$|^chinguyen$|^choimirai$|^cindy$|^congbui$|^coquynh$|^dreamplex$|^ee$|^phil$|^eccyl$|^englishvlog$|^fptday$|^habac$|^haotruong$|^hienho$|^hoavan$|^hoctienganhnhanh$|^hoctienganhtrondoi$|^hotrovietluan$|^ieltsphucnguyen$|^idp$|^kennyn$|^khuyenhoc$|^kinyuunikki$|^kevinkien$|^lekhamart$|^learnwithtom$|^makeeasieryourlearning$|^mailam$|^mikaringojuice$|^moonesl$|^mynguyen$|^ngocbach$|^ngotongminhdat$|^nhitran$|^nikpeachey$|^openm$|^phatnguyen$|^santabanta$|^tienganhcothuy$|^techboxhindi$|^seanlaurence$|^sg$|^son$|^speakenglishfluently$|^talk2misslan$|^tienganhsieutoc$|^thaidinh$|^thanhlam$|^thaynamtienganh$|^tofluency$|^trangdang$|^trucquynh$|^triangleEnglish$|^tuhocIELTS9$|^clbsv$|^tu-hoc-noi-chuan-giong-my$|^tuvungcotloi$|^ucan$|^vacc2017$|^wao$|^welevn$|^willielts$|^hoclieumo$|^weblio$"
