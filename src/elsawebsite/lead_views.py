@@ -175,9 +175,9 @@ class DiscountAPI(BaseView):
                 can_apply = discount_second.code.can_apply(data['method'])
                 is_valid = discount_second.code.is_valid(data['discount_code'], data['currency'], data['lead_source'])
                 new_price = discount_second.price(data['discount_code'], data['currency'], data['membership'])
-                if data['membership'] in ('one_year_credit', 'lifetime_membership') \
-                        and data['method'] in ('payoo', 'momo') and data['currency'] == 'vnd':
-                    new_price = max(30000, new_price - 30000)
+                # if data['membership'] in ('one_year_credit', 'lifetime_membership') \
+                #         and data['method'] in ('payoo', 'momo') and data['currency'] == 'vnd':
+                #     new_price = max(30000, new_price - 30000)
                 if is_valid and data['crm_id']:
                     self.update_crm(data)
             print({

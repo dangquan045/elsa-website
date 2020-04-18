@@ -253,7 +253,7 @@
 								<li data-type="payoo" class="active">
 									<div class="payment-type">
 										<h4>Thẻ ATM, Visa, Mastercard<br/>tại cửa hàng tiện lợi</h4>
-										<p>Nhận mã ngay khi thanh toán thành công. <br/>Giảm thêm <b>30,000 vnd</b>  trên đơn hàng</p>
+										<p>Nhận mã ngay khi thanh toán thành công.</p>
 										<p class="payment-icon"><img src="{% static "assets/v2/images/payoo-logo.png" %}" /></p>
 									</div>
 									<!--<div class="payment-info"></div>-->
@@ -261,7 +261,7 @@
 								<li data-type="momo">
 									<div class="payment-type">
 										<h4>Thanh toán qua Momo</h4>
-										<p>Nhận mã ngay khi thanh toán thành công. <br/>Giảm thêm <b>30,000 vnd</b>  trên đơn hàng</p>
+										<p>Nhận mã ngay khi thanh toán thành công.</p>
 										<p class="payment-icon"><img src="{% static "assets/pay/images/momo.png" %}" /></p>
 									</div>
 									<!--<div class="payment-info"></div>-->
@@ -529,7 +529,7 @@
                 },
                 function(data, status, xhr) {
                     // alert(data);
-                    let total_amount_discount = -30000;
+                    let total_amount_discount = 0;
                     if (data['is_valid']) {
                         payment.orderInformation['voucher'] = voucher;
                         payment.orderInformation['voucher_apply_price'] = data['new_price'];

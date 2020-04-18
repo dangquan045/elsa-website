@@ -147,11 +147,11 @@
         $('.total').text(total_money.toLocaleString('it-IT', {style: 'currency', currency: 'VND'}));
     }
     let check_discount_30 = function() {
-        if ((payment.method === 'payoo' || payment.method === 'momo') && (quantity['one_year_credit'] > 0 || quantity['lifetime_membership'] > 0)) {
-            $('#discount-30').text('-30.000 ₫');
-        } else {
-            $('#discount-30').text('0 ₫');
-        }
+        // if ((payment.method === 'payoo' || payment.method === 'momo') && (quantity['one_year_credit'] > 0 || quantity['lifetime_membership'] > 0)) {
+        //     $('#discount-30').text('-30.000 ₫');
+        // } else {
+        $('#discount-30').text('0 ₫');
+        //}
         update_total_money();
     }
     function initQuality() {
