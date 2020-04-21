@@ -10,6 +10,7 @@ import urllib
 import requests
 import xmltodict
 from django.conf import settings
+from django.http import HttpResponse
 from django.shortcuts import render
 
 from elsawebsite.discount_plan import DiscountSecond, DiscountFirst, PACKAGES
@@ -894,19 +895,23 @@ class PaymentFix(BasePaymentViewVN):
                     flag = 0
                 membership = zoho.package_sold_to_membership(json_data['Package'])
                 lead_status = json_data['Lead_Status']
-                assert "Already Paid - MoMo" == lead_status
+                assert f"Already Paid - {method}".lower() == lead_status.lower()
                 if not membership:
                     membership = 'lifetime_membership'
                 name = json_data['Full_Name']
                 phone = json_data['Phone']
                 price_reducing_code = request.GET.get('price_reducing_code', '')
                 if not price_reducing_code:
-                    price_reducing_code = json_data.get('Discount_Code', '') if json_data.get('Discount_Code') != 'null' else ''
+                    price_reducing_code = json_data.get('Discount_Code', '') \
+                        if json_data.get('Discount_Code') not in ('null', 'None', None) else ''
             else:
                 flag = 0
         else:
             deal_info = zoho.get_deal_from_deal_zoho(crm_id)
             if deal_info:
+                if 'Code' in deal_info:
+                    if deal_info['Code'] is not None and deal_info['Code'] not in ('None', 'null'):
+                        return HttpResponse("This deal already had a voucher, please check CRM")
                 email = deal_info.get('Email')
                 if not email:
                     customer_info = zoho.get_info_from_contact_zoho(deal_info['Contact_Name']['id'])
@@ -922,7 +927,6 @@ class PaymentFix(BasePaymentViewVN):
                 flag = 0
         if not flag:
             return
-
         data = {
             'id': '',
             'customer_name': name,

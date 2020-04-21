@@ -35,7 +35,7 @@ urlpatterns = [
     url(r'^admin/', admin.site.urls),
     url(r'^i18n/', include('django.conf.urls.i18n')),
     url(r"^dhl/", include('dhl.urls')),
-    # url(r"^discount/", include('discount.urls')),
+    url(r"^discount/", include('discount.urls')),
     url(r"^api/", include('api.urls')),
     url(r'^inf/', include('influencers.urls')),
     url(r'^zohoelsa/', include('zohoelsa.urls')),
@@ -52,9 +52,8 @@ urlpatterns = [
     url(r"^careers", views.Careersv2.as_view(), name="v2-careers"),
 
     url(r"^notify_payoo$", payment_views.PayooNotify.as_view(), name="notify_payoo_post"),
-    url(r"^return_momo$", payment_views.MomoReturn.as_view(), name="return_momo"),
     url(r"^notify_momo$", payment_views.MomoReturn.as_view(), name="notify_momo_post"),
-
+    # url(r"^paypal1$", payment_views.PayPal.as_view(), name="paypal1"),
 
     # =============================
     url(r"^elsa-instant$", views.ElsaInstantView.as_view(), name="elsa-instant"),

@@ -127,7 +127,7 @@
               <div class="modal-body">
                 <h5 style="font-size: 120%;">Please confirm your email address:</h5>
                 <div class="input-group" style="display: block; margin: auto;">
-                  <form action="/dashboard" method="post">
+                  <form method="post">
                     <input type="text" name="email" placeholder="example@example.com" required autofocus>
                     <input type="hidden" name="session-token" value={{session_token}}>
                     <input type="hidden" name="password" value={{password}}>
@@ -158,7 +158,7 @@
               <div class="modal-body">
                 <h5 style="font-size: 120%;">This action is permanent. Your account will be deleted immediately and you will no longer be able to log in or access this application. <strong>Are you sure?</strong></h5>
                 <div class="input-group" style="display: block; margin: auto;">
-                  <form action="/dashboard" method="post">
+                  <form action="/account" method="post">
                     <input type="hidden" name="session-token" value={{session_token}}>
                     <input type="hidden" name="email" value={{email}}>
                     <input type="hidden" name="password" value={{password}}>

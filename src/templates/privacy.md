@@ -63,9 +63,9 @@ We will retain your personal information for as long as your account is active, 
 YOUR PRIVACY RIGHTS AND CHOICES
 -------------------------------
 You have certain rights and may make certain choices regarding our processing of your personal information:
-- You may request access to, correction of, or erasure of your personal information by going to https://elsaspeak.com/dashboard.
+- You may request access to, correction of, or erasure of your personal information by going to https://elsaspeak.com/account.
 - You may request that we restrict processing of your personal information or object to our processing of your personal information by contacting our Data Protection Officer, in which case you will no longer be able to have an account with ELSA.
-- You may request that (a) we provide you with your personal information in a structure, commonly used and machine-readable format, and (b) we transmit your personal information to a third party, by going to https://elsaspeak.com/dashboard.  This is referred to as “Data Portability.”  
+- You may request that (a) we provide you with your personal information in a structure, commonly used and machine-readable format, and (b) we transmit your personal information to a third party, by going to https://elsaspeak.com/account.  This is referred to as “Data Portability.”  
 - You may withdraw your consent at any time by deleting your account with us.
 - If you reside in the EEA, you have the right to lodge a complaint with the supervisory authority of your member state.  For a list of supervisory authorities, please see http://ec.europa.eu/justice/article-29/structure/data-protection-authorities/index_en.htm
 - You are not obligated to provide any personal information, but (a) if you do not provide your email address, we will not be able to communicate with you, and (b) if you do not provide us with voice recordings, we will not be able to provide you feedback regarding your pronunciation.

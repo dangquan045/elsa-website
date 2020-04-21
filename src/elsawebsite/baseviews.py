@@ -458,7 +458,8 @@ class BasePaymentViewVN(MultiMembership, BasePaymentView):
         voucher_list = {}
         code = None
         if price_reducing_code:
-            code = DiscountCode.get(code=price_reducing_code)
+            # code = DiscountCode.get(code=price_reducing_code)
+            code = DiscountSecond(price_reducing_code).code
         memberships = self.break_memberships(membership)
         total_amt = 0
         total_quantity = 0

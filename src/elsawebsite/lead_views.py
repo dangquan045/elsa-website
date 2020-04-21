@@ -167,6 +167,7 @@ class DiscountAPI(BaseView):
         discount_second = None
         if data['voucher']:
             discount_second = DiscountSecond(data['voucher'])
+            # TODO: correct message for using/used code
             if not discount_second.code:
                 return self.code_non_exist_response()
         try:
@@ -223,6 +224,7 @@ class DiscountAPI(BaseView):
 
 class DiscountMultiAPI(MultiMembership, DiscountAPI):
     def handle(self, data):
+        order_description = self.check_first_price(data)
         discount_second = None
         if data['voucher']:
             discount_second = DiscountSecond(data['voucher'])
