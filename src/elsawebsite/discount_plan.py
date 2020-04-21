@@ -211,7 +211,7 @@ class DiscountSecond:
     """
     Discount code that apply on real price offer to user
     """
-    def __init__(self, price_reducing_second_code, used=False):
+    def __init__(self, price_reducing_second_code, used=False, method='', membership='', price='', prefix='', lead_source=''):
         _ = price_reducing_second_code.split('-')
         if len(_) == 2:
             discount_code, unique_code = _
@@ -221,10 +221,15 @@ class DiscountSecond:
                 return
             else:
                 self.code = DiscountCode.get(code=discount_code)
-                if used:
-                    UniqueDiscountCode.mark_used(unique_code)
-                else:
-                    UniqueDiscountCode.start_using(unique_code)
+                if self.code:
+                    if used:
+                        UniqueDiscountCode.mark_used(unique_code,
+                                                     discount_code=discount_code,
+                                                     method=method,
+                                                     membership=membership,
+                                                     price=price, prefix=prefix, lead_source=lead_source)
+                    else:
+                        UniqueDiscountCode.start_using(unique_code)
                 return
         else:
             discount_code = price_reducing_second_code

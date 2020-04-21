@@ -214,8 +214,22 @@ class UniqueDiscountCode(models.Model):
         cls.objects.filter(unique_code=code, using=False).update(using=True)
 
     @classmethod
-    def mark_used(cls, code):
-        cls.objects.filter(unique_code=code, used=False).update(used=True)
+    def mark_used(cls, code, discount_code='', method='', membership='', price='', prefix='', lead_source=''):
+        data = {}
+        if discount_code:
+            data['discount_code'] = discount_code
+        if method:
+            data['method'] = method
+        if membership:
+            data['membership'] = membership
+        if price:
+            data['price'] = price
+        if prefix:
+            data['prefix'] = prefix
+        if lead_source:
+            data['lead_source'] = lead_source
+
+        cls.objects.filter(unique_code=code, used=False).update(used=True, **data)
 
     @classmethod
     def batch_new(cls, quantity=1, discount_code='', chunk_size=100):

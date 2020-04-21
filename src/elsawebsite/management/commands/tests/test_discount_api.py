@@ -31,7 +31,8 @@ class Command(BaseCommand):
 
     def test_discount_unique_used(self):
         x = 'HOLE1Y-8f5418c1'
-        code = DiscountSecond(x, used=True)
+        code = DiscountSecond(x, used=True, membership='one_year_credit',
+                                             method='test', price=99.99, prefix='Test', lead_source='')
         assert code
         print(code.price('BD', 'vnd', 'one_year_credit'))
         assert code.code.can_apply('payoo')
