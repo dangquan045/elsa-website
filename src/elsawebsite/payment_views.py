@@ -150,7 +150,7 @@ class NewPayPal(BasePaymentView):
         # since amount is set via form, need to check it is correct.
         # To avoid that use create order api method (amount is set via api)
         if price_reducing_code:
-            discount_second = DiscountSecond(price_reducing_code)
+            discount_second = DiscountSecond(price_reducing_code, used=True)
             if not discount_second.check_price(amt, discount_code, currency, membership):
                 logger.warning(f'Paypal fail case: {request.GET.dict()} discount: {discount_code} - {price_reducing_code}')
                 return self.fail_case(request)
