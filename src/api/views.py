@@ -10,6 +10,7 @@ from django.utils import timezone
 from django.conf import settings
 from django.views import View
 from api.models import CodID, get_model, Gsheet
+from discount.models import UniqueDiscountCode
 from elsawebsite.utils import fpt, voucher_util
 from elsawebsite.utils.gsheet import GsheetWriter
 from zohoelsa.models import Leads
@@ -681,6 +682,22 @@ class GheetCron(View):
             except: # should only db error since all gsheet function is silent by decorator with exception handler
                 logger.exception('Gsheet Cronjob')
                 pass
+        return HttpResponse(json.dumps({
+            'job': 'finish',
+        }), content_type='application/json', status=200)
+
+
+class ClearUsingCron(View):
+    def get(self, request):
+        UniqueDiscountCode.clean_using_ten_mins()
+        return HttpResponse(json.dumps({
+            'job': 'finish',
+        }), content_type='application/json', status=200)
+
+
+class ClearUsingCronCOD(View):
+    def get(self, request):
+        UniqueDiscountCode.clean_using_three_days()
         return HttpResponse(json.dumps({
             'job': 'finish',
         }), content_type='application/json', status=200)

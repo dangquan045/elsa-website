@@ -17,6 +17,7 @@ urlpatterns = [
 	url(r"^voucher-free-null-th$", views.ModelFreeVoucherNullThView.as_view(), name="list-voucher-free-null-th"),
 	url(r"^voucher-free-all$", views.ModelFreeVoucherAllView.as_view(), name="list-voucher-free-all"),
 	url(r"^cron-gsheet$", views.GheetCron.as_view(), name="cron-gheet"),
-
+	url(r"^cron-unique-discount-code$", views.ClearUsingCron.as_view(), name="clear-using-flag"),
+	url(r"^cron-unique-discount-code-cod$", views.ClearUsingCronCOD.as_view(), name="clear-using-flag"),
 ]
 
