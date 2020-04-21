@@ -14,4 +14,4 @@ class Command(BaseCommand):
         pass
 
     def handle(self, *args, **options):
-        print(UniqueDiscountCode.batch_new(10, chunk_size=5))
+        print(UniqueDiscountCode.batch_new(500, discount_code='HOLE1Y', chunk_size=100))

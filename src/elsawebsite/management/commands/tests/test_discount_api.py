@@ -29,6 +29,17 @@ class Command(BaseCommand):
         except Exception as e:
             assert str(e) == 'The discount code HOLE1Y not work for the method paypal'
 
+    def test_discount_unique_used(self):
+        x = 'HOLE1Y-8f5418c1'
+        code = DiscountSecond(x, used=True)
+        assert code
+        print(code.price('BD', 'vnd', 'one_year_credit'))
+        assert code.code.can_apply('payoo')
+        try:
+            assert not code.code.can_apply('paypal')
+        except Exception as e:
+            assert str(e) == 'The discount code HOLE1Y not work for the method paypal'
+
     def test_discount_unique_using(self):
         x = 'HOLE1Y-76d5d547'
         code = DiscountSecond(x)
@@ -77,6 +88,8 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         # self.test_discount_unique()
+        self.test_discount_unique_used()
         # self.test_discount_unique_using()
-        UniqueDiscountCode.clean_using_ten_mins()
-        self.test_api_2()
+        # UniqueDiscountCode.clean_using_ten_mins()
+        # UniqueDiscountCode.mark_used('8f5418c1')
+        # self.test_api_2()
