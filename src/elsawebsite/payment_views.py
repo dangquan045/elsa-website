@@ -150,7 +150,10 @@ class NewPayPal(BasePaymentView):
         # since amount is set via form, need to check it is correct.
         # To avoid that use create order api method (amount is set via api)
         if price_reducing_code:
-            discount_second = DiscountSecond(price_reducing_code, used=True)
+            usd_amount = self.convert_to_usd(amt, currency)
+            prefix = discount_code if discount_code != 'TELVI' else 'TELVI01'
+            discount_second = DiscountSecond(price_reducing_code, used=True, membership=_membership,
+                                             method='paypal', price=usd_amount, prefix=prefix, lead_source='')
             if not discount_second.check_price(amt, discount_code, currency, membership):
                 logger.warning(f'Paypal fail case: {request.GET.dict()} discount: {discount_code} - {price_reducing_code}')
                 return self.fail_case(request)
@@ -620,7 +623,9 @@ class PayooNotify(BasePaymentViewVN):
 
                 if not voucher_created:
                     self.code_applied(price_reducing_code)
-                    voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, total_amount, price_reducing_code=price_reducing_code)
+                    voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code,
+                                                         total_amount, price_reducing_code=price_reducing_code,
+                                                         method='payoo', lead_source='')
                     now = datetime.datetime.now()
                     formatted_date = now.strftime("%Y-%m-%d")
                     month = now.strftime("%m")
@@ -786,7 +791,9 @@ class MomoReturn(BasePaymentViewVN):
                 logger.info('Payment %s by Momo success' % _type)
                 self.code_applied(price_reducing_code)
 
-                voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, amount, price_reducing_code=price_reducing_code)
+                voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, amount,
+                                                     price_reducing_code=price_reducing_code,
+                                                     method='momo', lead_source='')
                 now = datetime.datetime.now()
                 formatted_date = now.strftime("%Y-%m-%d")
                 month = now.strftime("%m")
@@ -852,7 +859,9 @@ class PaymentFix(BasePaymentViewVN):
         if voucher_created:
             voucher_dict = self.get_voucher_dict(tx)
         else:
-            voucher_dict = self.gen_voucher_list(membership, 1, discount_percent, discount_code, total_amount, price_reducing_code=price_reducing_code)
+            voucher_dict = self.gen_voucher_list(membership, 1, discount_percent, discount_code, total_amount,
+                                                 price_reducing_code=price_reducing_code,
+                                                 method=method, lead_source='')
         print(voucher_created, voucher_dict)
         now = datetime.datetime.now()
         formatted_date = now.strftime("%Y-%m-%d")
@@ -997,14 +1006,6 @@ class MomoFix(PaymentFix):
         total_amount = self.convert_to_usd(amount_order, currency='vnd')
         discount_percent = self.get_discount_percent(membership, amount_order)
         price_reducing_code = ''
-        if count_discount_code_applied:
-            self.code_applied(price_reducing_code)
-        discount_code = 'TELVIMO'
-        voucher_dict = self.gen_voucher_list(membership, 1, discount_percent, discount_code, total_amount, price_reducing_code=price_reducing_code)
-        print(voucher_dict)
-        now = datetime.datetime.now()
-        formatted_date = now.strftime("%Y-%m-%d")
-        month = now.strftime("%m")
 
         return self.simple_process(request, count_discount_code_applied, price_reducing_code, membership,
                                    discount_percent,
