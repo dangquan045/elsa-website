@@ -982,6 +982,46 @@
 							</p>
 						</div>
 						{% endif %}
+						{% if lead_source == 'AFF' and LANGUAGE_CODE != 'vi' %}
+							<div class="row" id="register-form">
+								<div class="col-md-12 col-xs-12">		
+									<div id="info-form">
+										<p style="margin-bottom: 30px;"><strong>{% trans "FILL IN YOUR INFORMATION TO REGISTER" %}</strong></p>
+										<input type="email" placeholder="Email *" class="form-control" id="email" name="email" required>
+									</div>
+								</div>
+							</div>
+                            <div class="row" >
+								<div id="msg-err" class="col-md-12 "></div>
+							</div>
+							
+                				<input type="hidden" name="membership" value="lifetime_membership" id="membership">
+								<input type="hidden" name="facebook_adset" value="{{facebook_adset}}">
+								<input type="hidden" name="source" value="{{source}}">
+								<input type="hidden" name="campaign" value="{{campaign}}">
+								<input type="hidden" name="lead_source" value="{{lead_source}}">
+								<input type="hidden" name="term" value="{{term}}">
+								<input type="hidden" name="content" value="{{content}}">
+								<input type="hidden" name="discount_code" value="{{discount_code}}">
+								<!-- new variable -->
+								<input type="hidden" name="campaign_id" value="{{campaign_id|default:''}}">
+								<input type="hidden" name="adset_id" value="{{adset_id|default:''}}">
+								<input type="hidden" name="ad_id" value="{{ad_id|default:''}}">
+
+								<input type="hidden" name="language_current" value="{{LANGUAGE_CODE}}">
+							</div>
+						</div>
+						<div class="row text-center buttonfinal">
+
+							<button type="button" class="btn buttonred final btn-register" id="submit_lead" style="width: 200px;" data-loading-text="<i class='fa fa-circle-o-notch fa-spin'></i> Đang xử lý">
+                                {% trans "REGISTER NOW" %}
+                            </button>
+							<br/><br/><br/>
+							<p class="note">
+								{% trans "With ELSA Speak, anyone can speak English" %}
+							</p>
+						</div>
+						{% endif %}
 					</form>
 	
 					<!-- $("#elsa-paypal").on("click",function(){$("#paypal-form").submit()}) -->
@@ -1203,6 +1243,10 @@
 		$('#lang').val(lang);
 		$('#languageForm').submit();
 	}
+	$("#submit_lead").click(function(event){
+		event.preventDefault();
+		alert("test");
+	})
      </script>
 
 
