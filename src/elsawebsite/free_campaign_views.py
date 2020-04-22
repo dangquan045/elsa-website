@@ -203,6 +203,17 @@ FREE_VOUCHER_EMAIL_CONTENT_TH = """
 Let's #Keeplearning together
 """
 
+FREE_VOUCHER_EMAIL_CONTENT_JA = """
+{name} さん、
+
+ELSAと一緒に英会話の勉強をすることを心より嬉しく思います。下記のリンクをクリックして、無料クーポンを取得してください。
+
+{link}
+
+---
+Let's #Keeplearning together
+"""
+
 
 class LandingCovid19AllView(LandingCovid19View):
     up_image = False
