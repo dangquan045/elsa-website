@@ -234,7 +234,7 @@ class DiscountSecond:
         else:
             discount_code = price_reducing_second_code
             self.code = DiscountCode.get(code=discount_code)
-            if self.code.is_unique():
+            if self.code and self.code.is_unique():
                 self.code = None
 
     def price(self, discount_code, currency, membership):
