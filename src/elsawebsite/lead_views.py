@@ -291,6 +291,13 @@ class PaymentCOD(BaseView):
 
     def get(self, request):
         try:
+            # saving unique discount code
+            cod_price_reducing_code = request.GET.get('cod_price_reducing_code', '')
+            _ = DiscountSecond(cod_price_reducing_code, used=True, method='cod')
+            # end saving unique discount code
+        except:
+            logger.exception('/payment GET saving unique discount code ')
+        try:
             payment_method = self.update_lead_cod(request)
             return render(request, self.get_template, {"submitted_msg": "Done", "payment_method": payment_method})
         except:
