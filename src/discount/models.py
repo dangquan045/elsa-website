@@ -1,4 +1,7 @@
-from datetime import datetime
+import uuid
+from datetime import datetime, timedelta
+
+from django.db.models import Q, F
 from django.utils import timezone
 from django.db import models
 from django.core.exceptions import ValidationError
@@ -49,6 +52,7 @@ class DiscountCode(models.Model):
     # Available number of code
     applied = models.IntegerField(default=0, null=True, blank=True)
     quantity = models.IntegerField(default=None, null=True, blank=True)
+    unique = models.BooleanField(default=False, null=True, blank=True)
 
     # Successful applying message
     message = models.CharField(max_length=300, default='Applied', null=True, blank=True)
@@ -65,6 +69,10 @@ class DiscountCode(models.Model):
     def applying(self):
         self.applied += 1
         self.save()
+
+    def is_unique(self):
+        if self.unique:
+            return True
 
     def is_available(self):
         if self.quantity is not None:
@@ -156,12 +164,99 @@ class DiscountCode(models.Model):
 
     @classmethod
     def count_apply(cls, code):
-        try:
-            obj = cls.objects.get(code=code)
-            obj.applying()
-            return obj
-        except cls.DoesNotExist:
-            return None
+        cls.objects.filter(code=code).update(applied=F('applied') + 1)
+        # try:
+        #     obj = cls.objects.get(code=code)
+        #     obj.applying()
+        #     return obj
+        # except cls.DoesNotExist:
+        #     return None
+
+
+class UniqueDiscountCode(models.Model):
+    unique_code = models.CharField(max_length=20, primary_key=True)
+    discount_code = models.CharField(max_length=20, null=True)
+    used = models.BooleanField(default=False)
+    using = models.BooleanField(default=False)
+    apply_times = models.IntegerField(default=0)
+    flag = models.BooleanField(default=False)
+    method = models.CharField(max_length=10, null=True)
+    membership = models.CharField(max_length=20, null=True)
+    price = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    prefix = models.CharField(max_length=20, null=True)
+    lead_source = models.CharField(max_length=30, null=True)
+
+    created = models.DateTimeField(auto_now_add=True)
+    last_modified = models.DateTimeField(auto_now=True)
+
+    @classmethod
+    def is_exist(cls, code):
+        if cls.objects.filter(unique_code=code).count() > 0:
+            return True
+        return False
+
+    @classmethod
+    def clean_using_ten_mins(cls):
+        cls.objects.filter(~Q(method='bank'), ~Q(method='cod'), used=False, using=True,
+                           last_modified__lt=timezone.now() - timedelta(minutes=10)).update(using=False)
+
+    @classmethod
+    def clean_using_three_days(cls):
+        cls.objects.filter(used=False, using=True,
+                           last_modified__lt=timezone.now() - timedelta(days=3)).update(using=False)
+
+    @classmethod
+    def is_used(cls, code):
+        used = cls.objects.filter(unique_code=code, used=False).count() == 0
+        using = cls.objects.filter(unique_code=code, using=False).count() == 0
+        # using = cls.objects.filter(unique_code=code, using=False, apply_times__lt=3).count() == 0
+        return used, using
+
+    @classmethod
+    def start_using(cls, code):
+        cls.objects.filter(unique_code=code, using=False, apply_times__gt=1).update(using=True)
+        cls.objects.filter(unique_code=code, apply_times__isnull=False).update(apply_times=F('apply_times') + 1)
+
+    @classmethod
+    def mark_used(cls, code, discount_code='', method='', membership='', price='', prefix='', lead_source=''):
+        data = {}
+        if discount_code:
+            data['discount_code'] = discount_code
+        if method:
+            data['method'] = method
+        if membership:
+            data['membership'] = membership
+        if price:
+            data['price'] = price
+        if prefix:
+            data['prefix'] = prefix
+        if lead_source:
+            data['lead_source'] = lead_source
+
+        cls.objects.filter(unique_code=code, used=False).update(used=True, **data)
+
+    @classmethod
+    def batch_new(cls, quantity=1, discount_code='', chunk_size=100):
+        bulk = []
+        codes = []
+        for i in range(int(quantity)):
+            code_len = 8
+            unique_code = str(uuid.uuid4()).replace('-', '')[:code_len]
+            while cls.is_exist(unique_code):
+                code_len += 1
+                unique_code = str(uuid.uuid4()).replace('-', '')[:code_len]
+            if discount_code:
+                obj = cls(unique_code=unique_code, discount_code=discount_code)
+            else:
+                obj = cls(unique_code=unique_code)
+            codes.append(f'{discount_code}-{unique_code}')
+            bulk.append(obj)
+            if len(bulk) >= chunk_size:
+                cls.objects.bulk_create(bulk)
+                bulk = []
+        if len(bulk) > 0:
+            cls.objects.bulk_create(bulk)
+        return codes
 
 
 if __name__ == '__main__':

@@ -187,7 +187,7 @@ def generate_momo_url(crm_id, membership, amount, order_info, discount_code, ema
 
 
 def generate_payoo_order(amount_order, order_description, membership, name, phone, email, crm_id,
-                             lead_source, price_reducing_code='', data_type='LEAD', domain='https://elsaspeak.com'):
+                             discount_code, price_reducing_code='', data_type='LEAD', domain='https://elsaspeak.com'):
 
         order_description = urllib.parse.quote(order_description)
         shop_back_url = urllib.parse.quote(f'http://elsaspeak.com/new-payment/thank-you/payoo')
@@ -196,7 +196,7 @@ def generate_payoo_order(amount_order, order_description, membership, name, phon
         next_day = today + datetime.timedelta(days=2)
         order_ship_date = today.strftime('%d/%m/%Y')
         validity_time = next_day.strftime('%Y%m%d%H%M%S')
-        session = PayooTweak.combine_info(membership, phone, email, lead_source, price_reducing_code, data_type, name)
+        session = PayooTweak.combine_info(membership, phone, email, discount_code, price_reducing_code, data_type, name)
         order_no = PayooTweak.create_order_no(crm_id, session)
 
         customer_info = '<customer>' \

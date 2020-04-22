@@ -18,7 +18,8 @@
             style="margin: 0 -16px 0 -16px; padding-left: 3px;     min-height: 550px;">
         <form action='/payment' id="leadsForm" method='GET' accept-charset='UTF-8'
                 style="width: 100%;">
-            <input type="hidden" placeholder="Email *" class="form-control" id="email"
+            <input type="hidden" id="cod_price_reducing_code" name="cod_price_reducing_code" value=''>
+            <input type="hidden" placeholder="Email *" class="form-control" id="record_id"
                     name="record_id" value={{ record_id }}>
             <input type="hidden" class="form-control" id="payment_method" name="payment_method"
                     value="CODPayment">

@@ -454,11 +454,13 @@ class BasePaymentViewVN(MultiMembership, BasePaymentView):
     method = 'payoo'
     currency = 'vnd'
 
-    def gen_voucher_list(self, membership, quantity, discount_percent, discount_code, amt, price_reducing_code=''):
+    def gen_voucher_list(self, membership, quantity, discount_percent, discount_code, amt, price_reducing_code='', method='momo/payoo', lead_source=''):
         voucher_list = {}
         code = None
         if price_reducing_code:
-            code = DiscountCode.get(code=price_reducing_code)
+            # code = DiscountCode.get(code=price_reducing_code)
+            code = DiscountSecond(price_reducing_code, used=True, membership=membership, method=method,
+                                  price=amt, prefix=discount_code, lead_source=lead_source).code
         memberships = self.break_memberships(membership)
         total_amt = 0
         total_quantity = 0

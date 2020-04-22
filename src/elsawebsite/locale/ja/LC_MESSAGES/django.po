@@ -24,35 +24,35 @@ msgstr ""
 
 #: elsawebsite/free_campaign_views.py:288
 msgid "Wrong number! Please try again!"
-msgstr ""
+msgstr "電話番号が違います。再度、ご確認ください"
 
 #: elsawebsite/free_campaign_views.py:368
 msgid "Lack of information"
-msgstr ""
+msgstr "全ての情報を入力してください"
 
 #: elsawebsite/free_campaign_views.py:383
 msgid "Please confirm you are not a robot"
-msgstr ""
+msgstr "ロボットの操作ではないことを確認してください"
 
 #: elsawebsite/free_campaign_views.py:399
 msgid "Thank you for submission. Please check your email and follow instruction to get free voucher"
-msgstr ""
+msgstr "フォームの送信ありがとうございました。メールを確認し、指示に従って無料クーポンを取得してください。"
 
 #: elsawebsite/free_campaign_views.py:410
 msgid "This email already got a voucher. You can not get more with it. Thanks!"
-msgstr ""
+msgstr "このメールアドレスはすでに使用されています。クーポンは１アカウントに付き、１回の発行です"
 
 #: elsawebsite/free_campaign_views.py:412
 msgid "This phone already got a voucher. You can not get more with it. Thanks!"
-msgstr ""
+msgstr "この携帯電話はすでに使用されております。クーポンを取得しています。クーポンは１携帯番号に付き、１回の発行です。"
 
 #: elsawebsite/free_campaign_views.py:415
 msgid "Your email is invalid!"
-msgstr ""
+msgstr "無効なメールアドレスです"
 
 #: elsawebsite/free_campaign_views.py:417
 msgid "Your phone is invalid!"
-msgstr ""
+msgstr "無効な携帯番号です"
 
 #: elsawebsite/free_campaign_views.py:425
 msgid "Server Error"
@@ -538,32 +538,32 @@ msgstr ""
 
 #: templates/pages/covid19-global.html:95
 msgid "Keep Learning with ELSA"
-msgstr ""
+msgstr "ELSAと共に英語を学び、そして成長しよう"
 
 #: templates/pages/covid19-global.html:98
 msgid "Free access to English language app for K-12 students"
-msgstr ""
+msgstr " "
 
 #: templates/pages/covid19-global.html:99
 msgid "ELSA’s mission since launch has always been about helping students improve their English speaking skills. Whether it’s passing an exam, landing a job, or making new friends around the world, ELSA is built to help you realize your goals. During these uncertain times, we maintain our unwavering commitment to supporting students in the best way that we can."
-msgstr ""
+msgstr "ELSAの設立以来のミッションの一つは、いかなる時でも、生徒のみなさんの英会話学習を支援する、ということです。試験に合格するため、仕事にのため、オンラインで世界中にお友達を作りたいなど、目的は様々ですが、あなたの目標達成をサポートするために、出来る限りのことをするという強い決心があります。"
 
 #: templates/pages/covid19-global.html:100
 msgid "As schools remain closed and education continues to be disrupted, we’re offering <b>ELSA PRO for free to all K-12 students globally</b>. Even though this is a challenging time for all of us, we believe it is important that we lead boldly with our values."
-msgstr ""
+msgstr "学校が閉鎖され、教育が中断され続ける中、私たちは、すべての小学生、中学生、高校生にELSA PROを無料で提供していきます。こんな大変な時期だからこそ、私たちコミュニティに貢献できる価値が何であるかを熟考し、大胆に行動に移すべきだと感じたのです。"
 
 #: templates/pages/covid19-global.html:101
 msgid "If you are a <b>student</b>, you can redeem your ELSA subscription using your student email address."
-msgstr ""
+msgstr "学生のみなさまは、自身やご家族のメールアドレスを使用して、ELSA PROをご利用することができます。"
 
 #: templates/pages/covid19-global.html:102
 msgid "If you are an <b>educator</b> and would like free ELSA PRO access for your students, please email us at <a href=\"mailto:support@elsanow.io?subject=ELSA PRO for free to all K-12 students globally\">support@elsanow.io</a> instead."
-msgstr ""
+msgstr "教育者の方で、学生のためにELSA PROへの無料アクセスをご希望の方は、support@elsanow.io までご連絡ください。  "
 
 #: templates/pages/covid19-global.html:103
 #, python-format
 msgid "If you are an <b>educator</b> and would like free ELSA PRO access for your students, please submit your interest through <a href=\"%(teach_google_form)s\"  target=\"_blank\">this form</a> and our team will get back to you."
-msgstr ""
+msgstr "教育者の方で、学生のためにELSA PROへの無料アクセスをご希望の方は、<a href=\"%(teach_google_form)s\"  target=\"_blank\">support@elsanow.io</a> までご連絡ください。"
 
 #: templates/pages/covid19-global.html:106
 msgid "Let's #Keeplearning together"
@@ -572,7 +572,7 @@ msgstr ""
 #: templates/pages/covid19-global.html:113
 #: templates/pages/covid19-global.html:255
 msgid "Request free ELSA PRO access"
-msgstr ""
+msgstr "ELSA PROへの無料アクセスに登録する"
 
 #: templates/pages/covid19-global.html:127
 msgid "New to ELSA?"
@@ -580,7 +580,7 @@ msgstr ""
 
 #: templates/pages/covid19-global.html:131
 msgid "ELSA (English Learning Speaking Assistant) is one of the world’s most advanced English pronunciation AI apps. Since our launch in 2016, we’ve helped over 7 million people speak American English naturally and confidently."
-msgstr ""
+msgstr "ELSAは、英語学習者が、より綺麗な発音で自信を持って話せるように、「ピンポイントで発音改善」を提案するAIを搭載したアプリです。いつでもどこからでもアクセスでき、自宅での遠隔学習に最適です。詳しくは紹介ビデオをご覧ください。"
 
 #: templates/pages/covid19-global.html:134
 msgid "ELSA is free for everyone and available for download on the AppStore and on Google Play."
@@ -608,7 +608,7 @@ msgstr ""
 
 #: templates/pages/covid19-global.html:180
 msgid "We have 1,600+ lessons covering all English sounds and 40+ topics from travel 101 to job interviews."
-msgstr ""
+msgstr "40以上の異なるトピックをカバーする1,600以上のレッスンにアクセスできます。"
 
 #: templates/pages/covid19-global.html:182
 msgid "ELSA will help you be conversational in no time! "
@@ -737,19 +737,19 @@ msgstr ""
 
 #: templates/pages/covid19_form.html:414 templates/pages/covid19_sms.html:144
 msgid "Submit"
-msgstr ""
+msgstr "送信"
 
 #: templates/pages/covid19_form.html:473
 msgid "Check Information"
-msgstr ""
+msgstr "フォームの確認"
 
 #: templates/pages/covid19_form.html:475
 msgid "Phone number is not in correct format!"
-msgstr ""
+msgstr "電話番号の形式が正しくありません"
 
 #: templates/pages/covid19_form.html:483
 msgid "Email is not in correct format!"
-msgstr ""
+msgstr "メールアドレスの形式が正しくありません"
 
 #: templates/pages/covid19_form.html:488
 msgid "You forgot to upload image!"
@@ -761,7 +761,7 @@ msgstr ""
 
 #: templates/pages/covid19_form.html:528
 msgid "You forgot "
-msgstr ""
+msgstr "無効な"
 
 #: templates/pages/covid19_form.html:536
 msgid "OK"
@@ -769,15 +769,15 @@ msgstr ""
 
 #: templates/pages/covid19_form.html:536
 msgid "Re-check"
-msgstr ""
+msgstr "再確認する"
 
 #: templates/pages/covid19_form.html:537
 msgid "Are you sure to input information correctly?"
-msgstr ""
+msgstr "全て正しい情報を入力しましたか？"
 
 #: templates/pages/covid19_form.html:551
 msgid "Success"
-msgstr ""
+msgstr "フォームが無事に送信されました"
 
 #: templates/pages/covid19_form.html:551
 msgid "Ok"
@@ -785,15 +785,15 @@ msgstr ""
 
 #: templates/pages/covid19_sms.html:129
 msgid "Verify your phone number and get the activation code for ELSA app"
-msgstr ""
+msgstr "携帯番号の認証後、ELSAのアクティベーションコードが発行されます"
 
 #: templates/pages/covid19_sms.html:136
 msgid "A verification code is sent to your phone, please fill it here and submit."
-msgstr ""
+msgstr "携帯電話に確認コードが送られてきますので、ここに記入して送信してください"
 
 #: templates/pages/covid19_sms.html:142
 msgid "Verification code"
-msgstr ""
+msgstr "確認コード"
 
 #: templates/pages/covid19_sms.html:158
 msgid "Warning"

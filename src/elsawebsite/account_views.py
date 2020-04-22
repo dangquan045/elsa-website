@@ -61,8 +61,12 @@ class LoginView(View):
             LOGIN_URL = settings.LOGIN_URL
             BASE_VOUCHER_URL = settings.VOUCHER_URL
             TOKEN = settings.PRODUCTION_TOKEN
-        headers = {"x-access-token": TOKEN, "X-Forwarded-For": user_ip, "cf-connecting-ip": user_ip,
-                   "elsa-app": 'website'}
+        headers = {
+            "x-access-token": TOKEN,
+            "X-Forwarded-For": user_ip,
+            "cf-connecting-ip": user_ip,
+            "elsa-app": 'website'
+        }
 
         # Check if it is a fb login
         if request_type == 'fb_login':
@@ -73,7 +77,9 @@ class LoginView(View):
                 # check if voucher exists in hidden field
                 if voucher != "":
                     logger.debug("voucher is not null", voucher)
-                    voucher_headers = {"x-access-token": TOKEN, "x-session-token": session_token}
+                    voucher_headers = {"x-access-token": TOKEN, "x-session-token": session_token,
+                                        "X-Forwarded-For": user_ip,
+                                        "cf-connecting-ip": user_ip}
                     VOUCHER_URL = BASE_VOUCHER_URL + voucher
                     # activate voucher with voucher in url
                     try:
@@ -119,7 +125,9 @@ class LoginView(View):
                 # check if voucher exists in hidden field
                 if voucher != "":
                     logger.debug("voucher is not null", voucher)
-                    voucher_headers = {"x-access-token": TOKEN, "x-session-token": session_token}
+                    voucher_headers = {"x-access-token": TOKEN, "x-session-token": session_token,
+                                        "X-Forwarded-For": user_ip,
+                                        "cf-connecting-ip": user_ip}
                     VOUCHER_URL = BASE_VOUCHER_URL + voucher
                     # activate voucher with voucher in url
                     try:
@@ -161,24 +169,15 @@ class RedeemVoucherView(View):
     @ratelimit(key='ip', method='POST', rate=settings.DEFAULT_LIMIT_RATE, block=True)
     def post(self, request):
 
-        logger.debug("Form params: %s", request.body)
+        logger.info(f"RedeemVoucherView: {request.POST.dict()}")
         # Params to post to user server
         session_token = request.POST.get('session_token')
         server = request.POST.get('server')
         voucher = request.POST.get('voucher')
-        user_ip = ""
+        user_ip = real_ip(request)
         country = get_ip(request)
         context = {}
         template_redeem = 'pages/redeem_vn.html' if country == 'VN' else 'pages/redeem.html'
-        # logger.debug("x_forwarded_for", x_forwarded_for)
-        try:
-            x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
-            if x_forwarded_for:
-                user_ip = x_forwarded_for.split(',')[0]
-            else:
-                user_ip = request.META.get('REMOTE_ADDR')
-        except Exception as e:
-            logger.debug("get forwarded ip failed: ", e)
         # Change token and url if server is staging
         if server == 'staging':
             TOKEN = settings.DEVELOPMENT_TOKEN
@@ -187,7 +186,9 @@ class RedeemVoucherView(View):
             TOKEN = settings.PRODUCTION_TOKEN
             VOUCHER_BASE_URL = settings.VOUCHER_URL
         headers = {"x-access-token": TOKEN,
-                   "x-session-token": session_token, "X-Forwarded-For": user_ip}
+                   "x-session-token": session_token,
+                                        "X-Forwarded-For": user_ip,
+                                        "cf-connecting-ip": user_ip}
         VOUCHER_URL = VOUCHER_BASE_URL + voucher
         # logger.debug("***********", headers)
         # Make call to user server
@@ -203,7 +204,7 @@ class RedeemVoucherView(View):
                 return render(request, template_redeem,
                               {'error': 'Sorry, service is not available now, please comeback later!',
                                'session_token': session_token})
-        logger.info(f'Redeem Voucher with voucher: {voucher} - reponse: {response.text}')
+        logger.info(f'Redeem Voucher with voucher: {voucher} - header: {headers} - reponse: {response.text}')
         logger.debug(response.status_code, response.text)
         if 200 <= response.status_code < 300:
             # if response.status_code == 202:
@@ -284,7 +285,9 @@ class SignUp(View):
         else:
             SIGNUP_URL = settings.SIGNUP_URL
             TOKEN = settings.PRODUCTION_TOKEN
-        headers = {"x-access-token": TOKEN, "X-Forwarded-For": user_ip}
+        headers = {"x-access-token": TOKEN,
+                                        "X-Forwarded-For": user_ip,
+                                        "cf-connecting-ip": user_ip}
         logger.debug("headers: ", headers)
         # check if it is a fb signup
         if request_type == "fb_signup":
@@ -347,7 +350,10 @@ def resetPassword(request):
         else:
             PASSWORD_RESET_URL = settings.PASSWORD_RESET_URL + email
             TOKEN = settings.PRODUCTION_TOKEN
-        headers = {"x-access-token": TOKEN}
+        user_ip = real_ip(request)
+        headers = {"x-access-token": TOKEN,
+                                        "X-Forwarded-For": user_ip,
+                                        "cf-connecting-ip": user_ip}
         response = requests.get(PASSWORD_RESET_URL, headers=headers)
         logger.debug(response.status_code, response.text)
         # message = json.loads(response.text)['message'] + ""
@@ -377,13 +383,15 @@ class ResetPassView(View):
         hash = request.GET.get('h')
         server = request.GET.get('server')
         password = request.POST.get('password')
-
+        user_ip = real_ip(request)
         LOGIN_URL = settings.PRODUCTION_URL + "/api/v1/password/reset"
         if server == 'staging':
             LOGIN_URL = settings.STAGING_URL + "/user/api/v1/password/reset"
 
         TOKEN = settings.PRODUCTION_TOKEN
-        headers = {"x-access-token": TOKEN}
+        headers = {"x-access-token": TOKEN,
+                                        "X-Forwarded-For": user_ip,
+                                        "cf-connecting-ip": user_ip}
         data = {
             "hash": hash,
             "password": password
@@ -433,8 +441,10 @@ class Dashboard(View):
             DOWNLOAD_DATA_URL = settings.DOWNLOAD_DATA_URL
             TOKEN = settings.PRODUCTION_TOKEN
             DELETE_URL = settings.DELETE_URL
-
-        headers = {"x-access-token": TOKEN}
+        user_ip = real_ip(request)
+        headers = {"x-access-token": TOKEN,
+                                        "X-Forwarded-For": user_ip,
+                                        "cf-connecting-ip": user_ip}
         # Check if it is a fb login
         if request_type == 'fb_login':
             body = {"facebook_token": facebook_token}
@@ -453,7 +463,9 @@ class Dashboard(View):
         # handle download data request
         elif request_type == 'downloadData':
             session_token = request.POST.get('session-token')
-            download_data_headers = {"x-access-token": TOKEN,  "x-session-token": session_token}
+            download_data_headers = {"x-access-token": TOKEN,  "x-session-token": session_token,
+                                        "X-Forwarded-For": user_ip,
+                                        "cf-connecting-ip": user_ip}
             response = requests.get(DOWNLOAD_DATA_URL + email, headers=download_data_headers)
 
             if response.status_code == 202:
@@ -472,7 +484,9 @@ class Dashboard(View):
             # password = request.POST.get('password')
             # email = request.POST.get('email')
             # print ('delete email', email)
-            delete_headers = {"x-access-token": TOKEN, "x-session-token": session_token}
+            delete_headers = {"x-access-token": TOKEN, "x-session-token": session_token,
+                                        "X-Forwarded-For": user_ip,
+                                        "cf-connecting-ip": user_ip}
             logger.debug("delete_headers", delete_headers)
             if email == 'facebook':
                 body = {"type": "facebook", "facebook_token": facebook_token}

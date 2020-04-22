@@ -167,6 +167,7 @@ class DiscountAPI(BaseView):
         discount_second = None
         if data['voucher']:
             discount_second = DiscountSecond(data['voucher'])
+            # TODO: correct message for using/used code
             if not discount_second.code:
                 return self.code_non_exist_response()
         try:
@@ -223,6 +224,7 @@ class DiscountAPI(BaseView):
 
 class DiscountMultiAPI(MultiMembership, DiscountAPI):
     def handle(self, data):
+        order_description = self.check_first_price(data)
         discount_second = None
         if data['voucher']:
             discount_second = DiscountSecond(data['voucher'])
@@ -290,6 +292,13 @@ class PaymentCOD(BaseView):
     get_template = 'vn/thank_pay_now_payment_GET.html'
 
     def get(self, request):
+        try:
+            # saving unique discount code
+            cod_price_reducing_code = request.GET.get('cod_price_reducing_code', '')
+            _ = DiscountSecond(cod_price_reducing_code, used=True, method='cod')
+            # end saving unique discount code
+        except:
+            logger.exception('/payment GET saving unique discount code ')
         try:
             payment_method = self.update_lead_cod(request)
             return render(request, self.get_template, {"submitted_msg": "Done", "payment_method": payment_method})
