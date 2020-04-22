@@ -87,10 +87,18 @@ class Command(BaseCommand):
         x = DiscountAPI().handle(data)
         self.stdout.write(f"Result {x.serialize()}", ending='\n')
 
+    def test_using(self):
+        x = 'HOLE1Y-8f5418c1'
+        assert DiscountSecond(x).code
+        assert DiscountSecond(x).code
+        assert DiscountSecond(x).code
+        assert not DiscountSecond(x).code
+
     def handle(self, *args, **options):
         # self.test_discount_unique()
-        self.test_discount_unique_used()
+        # self.test_discount_unique_used()
         # self.test_discount_unique_using()
         # UniqueDiscountCode.clean_using_ten_mins()
         # UniqueDiscountCode.mark_used('8f5418c1')
         # self.test_api_2()
+        self.test_using()
