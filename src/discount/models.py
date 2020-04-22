@@ -1,7 +1,7 @@
 import uuid
 from datetime import datetime, timedelta
 
-from django.db.models import Q
+from django.db.models import Q, F
 from django.utils import timezone
 from django.db import models
 from django.core.exceptions import ValidationError
@@ -164,12 +164,13 @@ class DiscountCode(models.Model):
 
     @classmethod
     def count_apply(cls, code):
-        try:
-            obj = cls.objects.get(code=code)
-            obj.applying()
-            return obj
-        except cls.DoesNotExist:
-            return None
+        cls.objects.filter(code=code).update(applied=F('applied') + 1)
+        # try:
+        #     obj = cls.objects.get(code=code)
+        #     obj.applying()
+        #     return obj
+        # except cls.DoesNotExist:
+        #     return None
 
 
 class UniqueDiscountCode(models.Model):
@@ -177,6 +178,7 @@ class UniqueDiscountCode(models.Model):
     discount_code = models.CharField(max_length=20, null=True)
     used = models.BooleanField(default=False)
     using = models.BooleanField(default=False)
+    apply_times = models.IntegerField(default=0)
     flag = models.BooleanField(default=False)
     method = models.CharField(max_length=10, null=True)
     membership = models.CharField(max_length=20, null=True)
@@ -207,11 +209,13 @@ class UniqueDiscountCode(models.Model):
     def is_used(cls, code):
         used = cls.objects.filter(unique_code=code, used=False).count() == 0
         using = cls.objects.filter(unique_code=code, using=False).count() == 0
+        # using = cls.objects.filter(unique_code=code, using=False, apply_times__lt=3).count() == 0
         return used, using
 
     @classmethod
     def start_using(cls, code):
-        cls.objects.filter(unique_code=code, using=False).update(using=True)
+        cls.objects.filter(unique_code=code, using=False, apply_times__gt=1).update(using=True)
+        cls.objects.filter(unique_code=code, apply_times__isnull=False).update(apply_times=F('apply_times') + 1)
 
     @classmethod
     def mark_used(cls, code, discount_code='', method='', membership='', price='', prefix='', lead_source=''):
