@@ -224,7 +224,7 @@ class DiscountAPI(BaseView):
 
 class DiscountMultiAPI(MultiMembership, DiscountAPI):
     def handle(self, data):
-        order_description = self.check_first_price(data)
+        #order_description = self.check_first_price(data)
         discount_second = None
         if data['voucher']:
             discount_second = DiscountSecond(data['voucher'])
