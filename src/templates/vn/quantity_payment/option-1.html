@@ -485,7 +485,11 @@
 		if (payment.method === 'payoo') {
 			payment.getPayooForm(payment.orderInformation);
 		} else if (payment.method === 'momo') {
-			payment.getMomoUrl(payment.orderInformation);
+			if (payment.orderInformation.momo_url) {
+				location.href = payment.orderInformation.momo_url;
+			} else {
+				payment.getMomoUrl(payment.orderInformation);
+			}
 		} else if (payment.method === 'paypal') {
 			payment.paypal();
 		} else if (payment.method === 'cod') {
