@@ -3,9 +3,10 @@ import re
 import time
 
 import gspread
+import ast
 from django.http import HttpResponse
 from django.shortcuts import render
-from datetime import timedelta
+from datetime import timedelta, datetime, time
 from django.utils import timezone
 from django.conf import settings
 from django.views import View
@@ -238,7 +239,8 @@ class SMSFreeCode(SmsService):
 class ModelFreeVoucherView(View):
     _models = get_model('covid')
     null = False
-    keys = ['sms_code', 'phone', 'email', 'name', 'voucher', 'created']
+    keys = ['sms_code', 'phone', 'email', 'name', 'voucher', 'created', 'submit_form']
+    keys_more = ['phone', 'email', 'name', 'voucher', 'created', 'sms_number', 'utm_source', 'grade_level', 'lead_source', 'lead_source_other']
     _template = 'vn/free_voucher.html'
     re_phone = re.compile("^[+]?[0-9]{2,15}$")
 
@@ -258,15 +260,53 @@ class ModelFreeVoucherView(View):
         return data
 
     def get_rows(self, request):
+        today = datetime.now().date()
+        previous = today - timedelta(1)
+
         page = request.GET.get('page', 1)
         page_size = request.GET.get('page_size', 15)
+        from_date = request.GET.get('from_date', None)
+        to_date = request.GET.get('to_date', None)
 
-        rows = self.query().values(*self.keys).order_by('created')
+        try:
+            if from_date:        
+                from_date = datetime.strptime(from_date, '%Y-%m-%d')
+            else:
+                from_date = datetime.combine(previous, time())
+                
+            if to_date:
+                to_date = datetime.strptime(to_date, '%Y-%m-%d')
+            else:
+                to_date = datetime.combine(today, time())
+        except:
+            return render(request, self._template)
+            
 
+        rows = self.query().values(*self.keys).order_by('created').filter(
+            created__gte = from_date,
+            created__lte = to_date
+        )
+    
         if len(rows) == 0:
             return []
+        
+        temp_data = []
+        for row in rows:
+            dict_submit_from = ast.literal_eval(row['submit_form']) if 'submit_form' in row else None
+            temp_data.append({
+                'phone': row['phone'],
+                'email': row['email'],
+                'name': row['name'],
+                'voucher': row['voucher'],
+                'created': row['created'],
+                'sms_number': row['sms_number'],
+                'utm_source': row['utm_source'],
+                'grade_level': dict_submit_from['grade-level'] if dict_submit_from else '',
+                'lead_source': dict_submit_from['lead_source'] if dict_submit_from else '',
+                'lead_source_other': dict_submit_from['lead_source_other'] if dict_submit_from else '',
+            })
 
-        data = self.process_paginator(rows, page, page_size)
+        data = self.process_paginator(temp_data, page, page_size)
 
         return data
 
@@ -274,7 +314,8 @@ class ModelFreeVoucherView(View):
         context = {
             'title': 'Free Voucher',
             'description': 'Free voucher - support covid19',
-            'keys': self.keys
+            'keys': self.keys,
+            'keys_more': self.keys_more
         }
         rows = self.get_rows(request)
         context['rows'] = rows
@@ -327,18 +368,23 @@ class ModelFreeVoucherNullView(ModelFreeVoucherView):
 
 
 # Create your views here.
+#check in here
 class ModelFreeVoucherThView(ModelFreeVoucherView):
     null = False
-    keys = ['phone', 'email', 'name', 'voucher', 'created', 'sms_number', 'utm_source']
+    keys = ['phone', 'email', 'name', 'voucher', 'created', 'sms_number', 'utm_source', 'submit_form']
+    keys_more = ['phone', 'email', 'name', 'voucher', 'created', 'sms_number', 'utm_source', 'grade_level', 'lead_source', 'lead_source_other']
 
     def query(self):
-        return self._models.objects.filter(phone__startswith='+66')
+        list_voucher = self._models.objects.filter(phone__startswith='+66')
+        # print('=list_voucher', list_voucher)
+        return list_voucher
 
 
 # Create your views here.
 class ModelFreeVoucherNullThView(ModelFreeVoucherView):
     null = True
     keys = ['sms_number', 'phone', 'email', 'name', 'voucher', 'created', 'utm_source']
+    keys_more = ['sms_number', 'phone', 'email', 'name', 'voucher', 'created', 'utm_source']
     _template = 'vn/free_voucher.html'
 
     def query(self):
