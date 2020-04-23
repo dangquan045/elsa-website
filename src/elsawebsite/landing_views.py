@@ -201,7 +201,7 @@ class ElsaVNSPECIAL(BaseLandingView):
 
 class ElsaBDLandng(BaseLandingView):
     get_template = 'vn/vn_bd.html'
-    lead_source = 'LP2'
+    lead_source = 'LPBD'
     url = '/bd'
     prefix = 'BD'
     lang = 'vi'
