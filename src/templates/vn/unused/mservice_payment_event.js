@@ -34,7 +34,7 @@ var payment = {};
 payment.membership = MEMBERSHIP;
 payment.method = 1;
 payment.price = 1825000;
-payment.discount = 30000;
+payment.discount = 0;
 
 payment.orderInformation = {
     record_id: RECORD_ID,
