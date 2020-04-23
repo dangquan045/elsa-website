@@ -7,6 +7,7 @@ from datetime import timedelta
 
 from django.db.models import F
 from django.utils import timezone
+from django.contrib.postgres.fields import JSONField
 
 
 def next_days():
@@ -118,7 +119,7 @@ class FreeVoucherO(models.Model):
     quantity = models.IntegerField(default=0, null=True, blank=True)
     submit_form = models.TextField(null=True, blank=True)
     image = models.TextField(null=True, blank=True)
-
+    json_data = JSONField(null=True, blank=True)
     country = models.CharField(max_length=20, null=True, blank=True)
     utm_source = models.CharField(max_length=200, null=True, blank=True)
 
@@ -253,7 +254,7 @@ class FreeVoucherO(models.Model):
         try:
             return cls.objects.create(sms_code=sms_code, phone=phone, email=email, name=name, image=_image64,
                                       submit_form=submit_form, utm_source=_utm_source, country=_country,
-                                      quantity=0)
+                                      quantity=0, json_data=submit_form)
         except:
             try:
                 sms_code = f"{prefix}{str(uuid.uuid4()).replace('-', '')[:8]}"
@@ -261,12 +262,12 @@ class FreeVoucherO(models.Model):
                     sms_code = f"{prefix}{str(uuid.uuid4()).replace('-', '')[:8]}"
                 return cls.objects.create(sms_code=sms_code, phone=phone, email=email, name=name, image=_image64,
                                           submit_form=submit_form, utm_source=_utm_source, country=_country,
-                                          quantity=0)
+                                          quantity=0, json_data=submit_form)
             except:
                 sms_code = f"{prefix}{str(uuid.uuid4()).replace('-', '')[:8]}"
                 return cls.objects.create(sms_code=sms_code, phone=phone, email=email, name=name, image=_image64,
                                           submit_form=submit_form, utm_source=_utm_source, country=_country,
-                                          quantity=0)
+                                          quantity=0, json_data=submit_form)
 
 
 class FreeVoucher(FreeVoucherO):
