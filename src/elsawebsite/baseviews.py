@@ -30,7 +30,7 @@ from django.core.mail import EmailMultiAlternatives
 from django.template.loader import get_template
 from django.views import View
 from .utils import gsheet, zoho, payment_portal, discount, interval, voucher_util
-from zohoelsa.models import Leads, LeadsFake
+from zohoelsa.models import Leads, LeadsFake, LeadsGlobal
 from discount.models import DiscountCode
 reader = GeoIP2(settings.GEOIP_PATH)
 
@@ -143,6 +143,23 @@ class BaseView(View):
             logger.error(f"Fail sync lead to database {lead.id}")
 
         return lead
+    
+    @staticmethod
+    def create_lead_global(email, lead_source, membership='', name='', phone='',
+                             facebook_adset='', utm_source='', utm_campaign='', utm_content='', utm_term='',
+                             gclid_field='', **kwargs):
+        leadGlobal = LeadsGlobal(
+            email=email, name=name, phone=phone, membership=membership, lead_source=lead_source,
+            utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign,
+            utm_content=utm_content, utm_term=utm_term, extra_col=json.dumps(kwargs)
+        )
+        try:
+            logger.info(f"Sync lead to database {leadGlobal.email}")
+            leadGlobal.save()
+        except Exception as e:
+            logger.error(f"Fail sync lead to database {str(e)}")
+
+        return leadGlobal
 
     @staticmethod
     def create_lead_fake(crm_id_fake, name, phone, email, lead_source, membership,

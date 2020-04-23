@@ -502,3 +502,38 @@ class ValidatePayment(BaseView):
                 'validate_status': validate_info['status'],
                 'message': validate_info['message']
             })
+
+class AjaxGlobalLead(BaseLead):
+    def post(self, request):
+        email = request.POST.get('email', '')
+        membership = request.POST.get('membership', '')
+        name = request.POST.get('name', '')
+        phone = request.POST.get('phone', '')
+        lead_source = request.POST.get('lead_source', '')
+        facebook_adset = request.POST.get('facebook_adset', '')
+        discount_code = request.POST.get('discount_code', self.prefix_default)
+        gclid_field = request.POST.get('gclid_field', '')
+
+        utm_source = request.POST.get('source', '')
+        utm_campaign = request.POST.get('campaign', '')
+        utm_content = request.POST.get('content', '')
+        utm_term = request.POST.get('term', '')
+        new_param = {
+            'campaign_id': request.POST.get('campaign_id'),
+            'adset_id': request.POST.get('adset_id'),
+            'ads_id': request.POST.get('ad_id'),
+        }
+
+        email = settings.DEFAULT_USER_EMAIL if not re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)", email) else email
+        logger.info("{} purchased {} from {} through facebook_adset {} with discount_code {}. Campaign: {}".format(email,
+                    membership, utm_source, facebook_adset, discount_code, utm_campaign))
+
+        # lead = self.check_phone_submit(phone, lead_source)
+        # if lead:
+        #     self.update_lead_package(lead, membership)
+        #     return HttpResponse(json.dumps({'record_id': lead.id}), content_type='application/json')
+            # save lead global to database
+        lead = self.create_lead_global(email, lead_source, membership, name, phone,
+                                         facebook_adset, utm_source, utm_campaign, utm_content, utm_term,
+                                         gclid_field, **new_param)
+        return HttpResponse(json.dumps({'record_id': lead.email}), content_type='application/json')

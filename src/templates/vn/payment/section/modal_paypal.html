@@ -16,7 +16,9 @@
                             <p id="price"></p>
                         </div>
                     </div>
-                    {% include "vn/payment/section/discount_button.html" %}
+                    {% if lead_source != 'AFF' %}
+                        {% include "vn/payment/section/discount_button.html" %}
+                    {% endif %}
                     <div class="row">
                         <div class="col-xs-12">
                             <p id="apply-discount-message" style="display: none;color: red;"></p>
@@ -59,8 +61,9 @@
     {% endautoescape %}
     //console.log(prices)
     const LANGUAGE_CODE = "{{LANGUAGE_CODE|default:'vi'}}";
+    const lead_source = "{{lead_source}}"
     function newSelectMembership(package) {
-        if(LANGUAGE_CODE == 'vi') {
+        if(LANGUAGE_CODE == 'vi' || lead_source == 'AFF') {
             return selectMembership(package);
         } else {
             paypal(package);

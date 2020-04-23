@@ -1,6 +1,7 @@
 from django.conf.urls import url
 from elsawebsite import promotion_views, partner_views
 from django.views.generic.base import RedirectView
+from elsawebsite import landing_views
 
 
 urlpatterns = [
@@ -52,6 +53,9 @@ urlpatterns = [
     url(r"^holidaySpecial-en$", promotion_views.HolidaySpecial.as_view(), name="holidaySpecial-vn"),
     url(r"^vipdeal$", RedirectView.as_view(pattern_name='ceospecial-en', permanent=True)),
     url(r"^specialdeal$", RedirectView.as_view(pattern_name='appspecial-en', permanent=True)),
+
+    #Global landing page
+    url(r"^aff$", landing_views.LandingPageAffiliate.as_view(), name="aff"),
 ]
 
 

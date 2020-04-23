@@ -184,6 +184,17 @@ class LandingPageStudent(LandingPageDiscount):
         "show_discount_percent": "15",
     }
 
+class LandingPageAffiliate(LandingPageDiscount):
+    lead_source = "AFF"
+    prefix = 'AFFEN'
+    prefixes = {
+        'vi': 'AFFVN',
+        'en': 'AFFEN',
+        'ja': 'AFFJA',
+        'id': 'AFFID'
+    }
+    url = '/aff'
+
 
 class ElsaVNAT(BaseLandingView):
     get_template = 'vn/vn_at.html'
