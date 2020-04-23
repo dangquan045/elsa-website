@@ -35,7 +35,7 @@ payment.membership = MEMBERSHIP;
 var PRICE = PRICE || '0';
 payment.price = parseInt(PRICE);
 payment.method = 1;
-payment.discount = 30000;
+payment.discount = 0;
 if (payment.membership === 'one_year_credit') {
     payment.price = payment.price || 865000;
     payment.price += payment.discount;

@@ -19,6 +19,7 @@
     <link rel="stylesheet" href="{% static 'assets/bootstrap/css/bootstrap.min.css' %}">
             <!-- <link rel="stylesheet" href={% "static /css/form-elements.css"> -->
     <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.3.0/css/datepicker.css" rel="stylesheet" type="text/css" />
 </head>
 
 <body>
@@ -31,7 +32,28 @@
             </div>
         </div>
         <div class="row">
-            <div class="col-md-4 col-md-offset-8" style="margin-bottom: 15px;">
+            <div class="col-md-2 voucher_th" style="margin-bottom: 15px;">
+                <label>From Date: </label>
+                <div id="from_date" class="input-group date" data-date-format="mm-dd-yyyy">
+                    <input class="form-control" id="value_from_date" name="from_date" type="text" readonly />
+                    <span class="input-group-addon"><i class="glyphicon glyphicon-calendar"></i></span>
+                </div>
+            </div>
+            <div class="col-md-2 voucher_th" style="margin-bottom: 15px;">
+                <label>To Date: </label>
+                <div id="to_date" class="input-group date" data-date-format="mm-dd-yyyy">
+                    <input class="form-control" id="value_to_date" name="to_date" type="text" readonly />
+                    <span class="input-group-addon"><i class="glyphicon glyphicon-calendar"></i></span>
+                </div>
+            </div>
+            <div class="col-md-2 voucher_th" style="margin-bottom: 15px; padding-top: 25px;">
+                <button class="btn btn-info" id="submit_filter">
+                    <i class="glyphicon glyphicon-filter"></i>
+                    Filter
+                </button>
+            </div>
+            <div class="col-md-4 col-md-offset-2 box_search" style="margin-bottom: 15px; padding-right: 0;">
+                <label>Search: </label>
                 <form method="POST">
                     {% csrf_token %}
                     <div class="input-group">
@@ -52,7 +74,7 @@
                     <thead>
                         <tr>
                             <th>STT</th>
-                            {% for key in keys %}
+                            {% for key in keys_more %}
                             <th>{{key}}</th>
                             {% endfor%}
                         </tr>
@@ -61,17 +83,17 @@
                         {% for row in rows %}
                         <tr>
                             <td>{{forloop.counter }}</td>
-                            {% for key in keys %}
+                            {% for key in keys_more %}
                             <td>{{ row|get_item:key }}</td>
                             {% endfor%}
                         </tr>
                         {%empty%}
                         <tr>
-                            <td colspan="8" class="text-center">
+                            <td colspan="11" class="text-center">
                                 Empty!
                             </td>
                         </tr>
-                        
+
                         {% endfor%}
 
                     </tbody>
@@ -108,6 +130,98 @@
     </div>
     <script src="{% static 'assets/js/jquery-1.11.1.min.js'%}"></script>
     <script src="{% static 'assets/bootstrap/js/bootstrap.min.js'%}"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.3.0/js/bootstrap-datepicker.js"></script>
+    <script>
+        var urlSite = window.location.href
+        if (urlSite.includes('/api/voucher-free-null-th') ||
+            urlSite.includes('/api/voucher-free-all') ||
+            urlSite.includes('/api/voucher-free-null')
+        ) {
+            $('.voucher_th').css('display', 'none');
+            $('.box_search').addClass('col-md-offset-8')
+            $('.box_search').removeClass('col-md-offset-2')
+            $('.box_search').css('padding-right', '15px')
+        }
+        function checkmydate(date) {
+            var tempDate = explode('-', date);
+            return checkdate(tempDate[1], tempDate[2], tempDate[0]);
+        }
+        $(function () {
+            var todayDate = new Date();
+            var previousDate = new Date().setDate(todayDate.getDate() - 1);
+            var paramFromDate = '';
+            var paramToDate = '';
+            var newTempUrlSite = new URL(urlSite)
+            try {
+                if (urlSite.includes('from_date')) {
+                    paramFromDate = newTempUrlSite.searchParams.get('from_date')
+                    if (checkmydate(paramFromDate)) {
+                        previousDate = paramFromDate
+                    } else {
+                        previousDate = new Date().setDate(todayDate.getDate() - 1);
+                    }
+                }
+                if (urlSite.includes('to_date')) {
+                    
+                    paramToDate = newTempUrlSite.searchParams.get('to_date')   
+                    if (checkmydate(paramToDate)) {
+                        todayDate = paramToDate
+                    } else {
+                        todayDate = new Date()
+                    }
+                }
+            } catch (e) {
+                todayDate = new Date()
+                previousDate = new Date().setDate(todayDate.getDate() - 1);
+            }
+            
+
+            $("#from_date").datepicker({ 
+                    autoclose: true, 
+                    todayHighlight: true
+            }).datepicker('update', new Date(previousDate));
+            $("#to_date").datepicker({ 
+                    autoclose: true, 
+                    todayHighlight: true
+            }).datepicker('update', new Date(todayDate));
+            
+        });
+        function formatDate(date) {
+            var d = new Date(date),
+                month = '' + (d.getMonth() + 1),
+                day = '' + d.getDate(),
+                year = d.getFullYear();
+
+            if (month.length < 2) 
+                month = '0' + month;
+            if (day.length < 2) 
+                day = '0' + day;
+
+            return [year, month, day].join('-');
+        }
+
+        $('#submit_filter').click(function() {
+            const from_date = formatDate($('#value_from_date').val())
+            const to_date = formatDate($('#value_to_date').val())
+            if (urlSite.includes('?') && urlSite.includes('/api/voucher-free-th')) {
+                var url = '/api/voucher-free-th?page=1';
+                url += `&from_date=${from_date}&to_date=${to_date}`
+            } else {
+                var url = '/api/voucher-free-th';
+                url += `?from_date=${from_date}&to_date=${to_date}`
+            }
+
+            if (urlSite.includes('?') && urlSite.includes('/api/voucher-free')) {
+                var url = '/api/voucher-free?page=1';
+                url += `&from_date=${from_date}&to_date=${to_date}`
+            } else {
+                var url = '/api/voucher-free';
+                url += `?from_date=${from_date}&to_date=${to_date}`
+            }
+            window.location.href = url;
+        })
+
+    </script>
 </body>
 
 </html>

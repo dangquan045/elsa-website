@@ -47,7 +47,7 @@ payment.method = 1;
 // payment.price = 1995000;
 var PRICE = PRICE || '';
 payment.price = parseInt(PRICE);
-payment.discount = 30000;
+payment.discount = 0;
 if (payment.membership === 'one_year_credit') {
     payment.price = payment.price || 865000;
     payment.price += payment.discount;
