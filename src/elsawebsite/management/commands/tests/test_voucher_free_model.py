@@ -22,17 +22,17 @@ class Command(BaseCommand):
         # x = FreeVoucher.get('covid9a9f8eab')
         # print(x.still_effective())
         # print(x.voucher, x.quantity, x.last_modified)
-        # data = {
-        #     'phone': '0814538798',
-        #     'email': 'hung.vu@elsanow.io',
-        #     'name': 'Hung'
-        # }
-        # try:
-        #     FreeVoucher.new(data, verify_by='phone')
-        # except Exception as e:
-        #     print(str(e))
-        #     assert str(e) == 'Invalid: phone is used'
-        #
+        data = {
+            'phone': '0814538799',
+            'email': 'hung.vu@elsanow.io',
+            'name': 'Hung'
+        }
+        try:
+            FreeVoucher.new(data, verify_by='phone')
+        except Exception as e:
+            print(str(e))
+            assert str(e) == 'Invalid: phone is used'
+
         # data['email'] = 'hung.vuelsanow.io'
         # try:
         #     _ = FreeVoucher.new(data, verify_by='email')
@@ -43,6 +43,6 @@ class Command(BaseCommand):
         # x = FreeVoucher.get_email_voucher('hung.vu@elsanow.io')
         # if x:
         #     print(x)
-        x = {"name": "Thanks_1_month", "type": "subscription", "value": "one_month_credit", "quantity": 1, "expire_at": "20270801", "number_of_uses": 1, "allow_multiple": False, "prefix": "THANKS1"}
-        y = voucher_util.get_voucher(get_session_token(), x)
-        print(y)
+        # x = {"name": "Thanks_1_month", "type": "subscription", "value": "one_month_credit", "quantity": 1, "expire_at": "20270801", "number_of_uses": 1, "allow_multiple": False, "prefix": "THANKS1"}
+        # y = voucher_util.get_voucher(get_session_token(), x)
+        # print(y)
