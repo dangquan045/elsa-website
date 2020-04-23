@@ -586,6 +586,6 @@ class LandingCovid19JapanView(LandingCovid19GlobalView):
     lang = 'ja'
     # google_form = 'https://docs.google.com/forms/d/1Rl68UtXmaAdDXlshh8klGv-7n_BVdrHo6aGda-x5-CY/edit'
     prefix = 'KEEPLEARNJPN'
-    email_template = FREE_VOUCHER_EMAIL_CONTENT
+    email_template = FREE_VOUCHER_EMAIL_CONTENT_JA
     automatic = True
     country = 'jp'
