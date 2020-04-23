@@ -139,20 +139,39 @@
             $('.box_search').removeClass('col-md-offset-2')
             $('.box_search').css('padding-right', '15px')
         }
+        function checkmydate(date) {
+            var tempDate = explode('-', date);
+            return checkdate(tempDate[1], tempDate[2], tempDate[0]);
+        }
         $(function () {
             var todayDate = new Date();
             var previousDate = new Date().setDate(todayDate.getDate() - 1);
             var paramFromDate = '';
             var paramToDate = '';
             var newTempUrlSite = new URL(urlSite)
-            if (urlSite.includes('from_date')) {
-                paramFromDate = newTempUrlSite.searchParams.get('from_date')
-                previousDate = paramFromDate
+            try {
+                if (urlSite.includes('from_date')) {
+                    paramFromDate = newTempUrlSite.searchParams.get('from_date')
+                    if (checkmydate(paramFromDate)) {
+                        previousDate = paramFromDate
+                    } else {
+                        previousDate = new Date().setDate(todayDate.getDate() - 1);
+                    }
+                }
+                if (urlSite.includes('to_date')) {
+                    
+                    paramToDate = newTempUrlSite.searchParams.get('to_date')   
+                    if (checkmydate(paramToDate)) {
+                        todayDate = paramToDate
+                    } else {
+                        todayDate = new Date()
+                    }
+                }
+            } catch (e) {
+                todayDate = new Date()
+                previousDate = new Date().setDate(todayDate.getDate() - 1);
             }
-            if (urlSite.includes('to_date')) {
-                paramToDate = newTempUrlSite.searchParams.get('to_date')            
-                todayDate = new Date(paramToDate)
-            }
+            
 
             $("#from_date").datepicker({ 
                     autoclose: true, 
@@ -161,7 +180,7 @@
             $("#to_date").datepicker({ 
                     autoclose: true, 
                     todayHighlight: true
-            }).datepicker('update', todayDate);
+            }).datepicker('update', new Date(todayDate));
             
         });
         function formatDate(date) {

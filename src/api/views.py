@@ -279,7 +279,8 @@ class ModelFreeVoucherView(View):
             else:
                 to_date = datetime.combine(today, time())
         except:
-            return render(request, self._template)
+            from_date = datetime.combine(previous, time())
+            to_date = datetime.combine(today, time())
             
 
         rows = self.query().values(*self.keys).order_by('created').filter(
