@@ -113,6 +113,28 @@ $(document).ready(function () {
             }
         });
     });
+
+    $("#submit_lead").click(function(event){
+        event.preventDefault();
+        var msg_error = ''
+        let current_lang = $('input[name="language_current"]').val()
+        var email = $('#email').val()
+        let err_html_messages = {
+            'wrong_email_format': current_lang == 'en' ? '<p>- Please enter right format email</p>' : '<p>- Vui lòng nhập đúng định dạng email</p>'
+        };
+        if (!validateEmail(email)) {
+            msg_error += err_html_messages['wrong_email_format']
+        }
+        if (msg_error) {
+            var html_error = '<div class="alert alert-danger">' + msg_error + '</div>';
+            $('#msg-err').html(html_error);
+            return
+        }
+        $('#msg-err').html('');
+		var $this = $(this);
+        $this.button('loading');
+        saveLeadGlobal(email);
+	})
 })
 function validateEmail(email) {
     var re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
@@ -145,8 +167,48 @@ function selectMembership(package) {
     } else if(package === 'one_month'){
         membership = 'one_month_credit';
     }
-     $('#membership').val(membership);
+    $('#membership').val(membership);
+    $('input[name="package_current"]').val(package);
     $('html,body').animate({
         scrollTop: $("#register-form").offset().top + 300 + 360
     }, 'slow');
+}
+
+let saveLeadGlobal = function(email) {
+    //next step
+    let information = {
+        email: email,
+        membership: $('input[name="membership"]').val(),
+        discount_code: $('input[name="discount_code"]').val(),
+        lead_source: $('input[name="lead_source"]').val(),
+        source: $('input[name="source"]').val(),
+        facebook_adset: $('input[name="facebook_adset"]').val(),
+        campaign: $('input[name="campaign"]').val(),
+        term: $('input[name="term"]').val(),
+        content: $('input[name="content"]').val(),
+        campaign_id: $('input[name="campaign_id"]').val(),
+        adset_id: $('input[name="adset_id"]').val(),
+        ad_id: $('input[name="ad_id"]').val(),
+        adset_id: $('input[name="adset_id"]').val(),
+    };
+    $.ajax({
+        type: "POST",
+        url: '/payment/ajax-global-lead',
+        data: information,
+        dataType: 'json',
+        success: function (result) {
+            $("#submit_lead").button('reset');
+            if (result.record_id) {
+                paypal($('input[name="package_current"]').val());
+            }else{
+                var html_error = '<div class="alert alert-danger">' +
+                        'Register Unsuccessful' +
+                        '</div>';
+                    $('#msg-err').html(html_error);
+                    setTimeout(function () {
+                        $("#submit_lead").button('reset');
+                    }, 5 * 60 * 1000);
+            }
+        }
+    });
 }
