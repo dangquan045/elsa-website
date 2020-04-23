@@ -330,9 +330,10 @@ class ModelFreeVoucherNullView(ModelFreeVoucherView):
 class ModelFreeVoucherThView(ModelFreeVoucherView):
     null = False
     keys = ['phone', 'email', 'name', 'voucher', 'created', 'sms_number', 'utm_source']
+    phone_prefix = '+66'
 
     def query(self):
-        return self._models.objects.filter(phone__startswith='+66')
+        return self._models.objects.filter(phone__startswith=self.phone_prefix)
 
 
 # Create your views here.
@@ -340,9 +341,18 @@ class ModelFreeVoucherNullThView(ModelFreeVoucherView):
     null = True
     keys = ['sms_number', 'phone', 'email', 'name', 'voucher', 'created', 'utm_source']
     _template = 'vn/free_voucher.html'
+    phone_prefix = '+66'
 
     def query(self):
-        return self._models.objects.filter(voucher__isnull=self.null, sms_number__isnull=False, phone__startswith='+66')
+        return self._models.objects.filter(voucher__isnull=self.null, sms_number__isnull=False, phone__startswith=self.phone_prefix)
+
+
+class ModelFreeVoucherJaView(ModelFreeVoucherThView):
+    phone_prefix = '+81'
+
+
+class ModelFreeVoucherNullJaView(ModelFreeVoucherNullThView):
+    phone_prefix = '+81'
 
 
 class ModelFreeVoucherAllView(ModelFreeVoucherView):
