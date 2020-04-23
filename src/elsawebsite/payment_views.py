@@ -241,7 +241,7 @@ class PayPal(NewPayPal):
         },
         'one_year_credit': {
             'usd': {
-                'ALL_PREFIX': (21.50, 75, 23.99, 26.99, 27.38, 29.99, 43.00, 52.99, 34.35, 35.99, 59.99, 38.56, 55.99, 53.02, 128.12, 2.86, 35.10)
+                'ALL_PREFIX': (21.50, 75, 23.99, 26.99, 27.38, 29.99, 43.00, 52.99, 34.35, 35.99, 59.99, 38.56, 55.99, 53.02, 128.12, 35.10)
             },
             'thb': {
                 'ALL_PREFIX': (1599, 1439, 1399, 1289,799),
@@ -389,7 +389,11 @@ class PayPal(NewPayPal):
         paypal_response = requests.post(url, body)
         fields = paypal_response.text.split('\n')
         transaction_status = fields[0]
-
+        if 'receiver_id=WM3SE49UXNE64' in fields:
+            logging.warning(f'Hacking? /paypal1 params: {request.GET.dict()} payment: {fields}')
+            return render(request, page_template,
+                          {"error_message": "Sorry, we detect a bad behavior in your payment. "
+                                            "Contact our support if you think you did not do something wrong"})
         if transaction_status == 'SUCCESS':
             # convert response string to dict to extract fields
             logger.info('Payment by Paypal success, country %s' % country)
