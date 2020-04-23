@@ -239,10 +239,12 @@ class SMSFreeCode(SmsService):
 class ModelFreeVoucherView(View):
     _models = get_model('covid')
     null = False
+    prefix = 'VN'
     keys = ['sms_code', 'phone', 'email', 'name', 'voucher', 'created', 'submit_form']
     keys_more = ['phone', 'email', 'name', 'voucher', 'created', 'sms_number', 'utm_source', 'grade_level', 'lead_source', 'lead_source_other']
     _template = 'vn/free_voucher.html'
     re_phone = re.compile("^[+]?[0-9]{2,15}$")
+
 
     def query(self):
         return self._models.objects.filter(voucher__isnull=self.null)
@@ -282,6 +284,8 @@ class ModelFreeVoucherView(View):
             from_date = datetime.combine(previous, time())
             to_date = datetime.combine(today, time())
             
+        if self.prefix == 'VN':
+            self.keys = ['sms_code', 'phone', 'email', 'name', 'voucher', 'created']
 
         rows = self.query().values(*self.keys).order_by('created').filter(
             created__gte = from_date,
@@ -293,18 +297,20 @@ class ModelFreeVoucherView(View):
         
         temp_data = []
         for row in rows:
+            # print('==row', row)
             dict_submit_from = ast.literal_eval(row['submit_form']) if 'submit_form' in row else None
             temp_data.append({
-                'phone': row['phone'],
-                'email': row['email'],
-                'name': row['name'],
-                'voucher': row['voucher'],
-                'created': row['created'],
-                'sms_number': row['sms_number'],
-                'utm_source': row['utm_source'],
-                'grade_level': dict_submit_from['grade-level'] if dict_submit_from else '',
-                'lead_source': dict_submit_from['lead_source'] if dict_submit_from else '',
-                'lead_source_other': dict_submit_from['lead_source_other'] if dict_submit_from else '',
+                'phone': row['phone'] if 'phone' in row else '',
+                'email': row['email'] if 'email' in row else '',
+                'name': row['name'] if 'name' in row else '',
+                'voucher': row['voucher'] if 'voucher' in row else '',
+                'created': row['created'] if 'created' in row else '',
+                'sms_number': row['sms_number'] if 'sms_number' in row else '',
+                'sms_code': row['sms_code'] if 'sms_code' in row else '',
+                'utm_source': row['utm_source'] if 'utm_source' in row else '',
+                'grade_level': dict_submit_from['grade-level'] if dict_submit_from and 'grade-level' in dict_submit_from else '',
+                'lead_source': dict_submit_from['lead_source'] if dict_submit_from and 'lead_source' in dict_submit_from else '',
+                'lead_source_other': dict_submit_from['lead_source_other'] if dict_submit_from and 'lead_source_other' in dict_submit_from else '',
             })
 
         data = self.process_paginator(temp_data, page, page_size)
@@ -312,6 +318,9 @@ class ModelFreeVoucherView(View):
         return data
 
     def get(self, request):
+        if self.prefix == 'VN':
+            self.keys_more = ['sms_code', 'phone', 'email', 'name', 'voucher', 'created']
+
         context = {
             'title': 'Free Voucher',
             'description': 'Free voucher - support covid19',
@@ -374,6 +383,7 @@ class ModelFreeVoucherThView(ModelFreeVoucherView):
     null = False
     keys = ['phone', 'email', 'name', 'voucher', 'created', 'sms_number', 'utm_source', 'submit_form']
     keys_more = ['phone', 'email', 'name', 'voucher', 'created', 'sms_number', 'utm_source', 'grade_level', 'lead_source', 'lead_source_other']
+    prefix = 'TH'
 
     def query(self):
         list_voucher = self._models.objects.filter(phone__startswith='+66')
@@ -386,6 +396,7 @@ class ModelFreeVoucherNullThView(ModelFreeVoucherView):
     null = True
     keys = ['sms_number', 'phone', 'email', 'name', 'voucher', 'created', 'utm_source']
     keys_more = ['sms_number', 'phone', 'email', 'name', 'voucher', 'created', 'utm_source']
+    prefix = 'TH'
     _template = 'vn/free_voucher.html'
 
     def query(self):
