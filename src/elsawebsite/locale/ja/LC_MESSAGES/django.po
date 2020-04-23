@@ -56,7 +56,8 @@ msgstr "無効な携帯番号です"
 
 #: elsawebsite/free_campaign_views.py:425
 msgid "Server Error"
-msgstr "サーバーエラー"
+msgstr "サーバーエラーです。大変、ご迷惑をおかけしております。お手数ですが、しばらく時間を置いてから、再度操作していただけますようお願いいたします。"
+#: msgstr "サーバーエラー"
 
 #: elsawebsite/settings.py:283
 msgid "English"
