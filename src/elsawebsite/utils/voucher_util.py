@@ -26,7 +26,7 @@ def get_reserved_voucher(prefix, credit, price, quantity):
             for i in range(max_provide):
                 rows[i].flag = True
                 rows[i].save()
-                vouchers.append(rows[0].code)
+                vouchers.append(rows[0].voucher)
     except:
         logger.exception('get_reserved_voucher')
         pass

@@ -10,19 +10,37 @@ class Command(BaseCommand):
         pass
 
     @staticmethod
+    def test_get_():
+        OAUTH_TOKEN = zoho.get_zoho_token()
+        print(OAUTH_TOKEN)
+        lead_info = zoho.get_lead_by_lead_id('3360854000067607825', OAUTH_TOKEN)
+        print(lead_info)
+
+    @staticmethod
+    def test_token():
+        print(zoho.get_zoho_token())
+
+    @staticmethod
     def test_crm_get_client_info():
-        record_id = '3360854000060672193'
-        print(zoho.get_client_info(record_id))
-        print(zoho.get_deal_from_deal_zoho(record_id))
-        print(zoho.get_data_from_deal(record_id))
-        print(zoho.get_data_from_deal_v0(record_id))
+        record_id = '3360854000068071293'
+        # print(zoho.get_client_info(record_id))
+        x = zoho.get_deal_from_deal_zoho(record_id)
+        print(x['Code'])
+        print("x['Code'] is None", x['Code'] is None)
+        print("x['Code'] = None", x['Code'] == 'None')
+        # print("x['Discount_Code'] is None", x['Discount_Code'] is None)
+        # print("x['Discount_Code'] = None", x['Discount_Code'] == 'None')
+        # print("x['Discount_Code'] = Null", x['Discount_Code'] == 'null')
+        # print(zoho.get_data_from_deal(record_id))
+        # print(zoho.get_data_from_deal_v0(record_id))
 
     def handle(self, *args, **options):
         """
         Only test on dev or staging
         """
-        if settings.ENVIRON == 'PROD':
-            print('Please test on staging environment')
-            return
+        # if settings.ENVIRON == 'PROD':
+        #     print('Please test on staging environment')
+        #     return
 
         self.test_crm_get_client_info()
+        # self.test_get_()

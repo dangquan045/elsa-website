@@ -64,6 +64,7 @@ class LeadsFake(models.Model):
 	created = models.DateTimeField(auto_now_add=True)
 	extra_col = models.CharField(max_length=300, null=True)
 	extra_crmid = models.CharField(max_length=1000, null=True)
+	flag = models.BooleanField(default=False, null=True, blank=True)
 
 	def __str__(self):
 		return self.email

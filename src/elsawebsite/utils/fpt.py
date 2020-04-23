@@ -98,7 +98,7 @@ def send_to_fpt(name, email, voucher_list, phone, membership, payment_method):
             try:
                 response = cal_fpt_sms_api(fpt_api_url, body)
             except Exception as e:
-                logging.exception(e)
+                logging.exception(f'send_to_fpt({name}, {email}, {voucher_list}, {phone}, {membership}, {payment_method})')
 
 
 def send_to_fpt_cod(name, email, phone, membership, deal_id, stage, shipment_object=None):

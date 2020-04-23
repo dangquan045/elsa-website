@@ -51,7 +51,7 @@ Chúng tôi sẽ lưu trữ thông tin cá nhân của bạn miễn là tài kho
 QUYỀN LỢI VÀ QUYỀN RIÊNG TƯ CỦA BẠN
 ---------------
 Bạn có một số quyền nhất định và có thể đưa ra các lựa chọn nhất định liên quan đến việc chúng tôi xử lý thông tin cá nhân của bạn như thế nào:
-- Bạn có thể yêu cầu truy cập, chỉnh sửa hoặc xóa thông tin cá nhân của mình bằng cách truy cập https://elsaspeak.com/dashboard.
+- Bạn có thể yêu cầu truy cập, chỉnh sửa hoặc xóa thông tin cá nhân của mình bằng cách truy cập https://elsaspeak.com/account.
 - Bạn có thể yêu cầu chúng tôi hạn chế việc xử lý thông tin cá nhân của bạn hoặc từ chối  cho xử lý thông tin cá nhân của bạn bằng cách liên hệ với Nhân viên Bảo vệ Dữ liệu của chúng tôi, trong trường hợp này bạn sẽ không có tài khoản với ELSA nữa.
 - Bạn có thể yêu cầu (a) chúng tôi cung cấp cho bạn thông tin cá nhân của bạn theo cấu trúc mà thường được sử dụng và dưới định dạng máy có thể quét được, và (b) chúng tôi truyền thông tin cá nhân của bạn cho bên thứ ba bằng cách truy cập https: // elsaspeak. com / trang tổng quan. Điều này được gọi là “Khả năng di chuyển dữ liệu”.
 - Bạn có thể rút lại sự đồng ý của bạn bất cứ lúc nào bằng cách xóa tài khoản của bạn với chúng tôi.

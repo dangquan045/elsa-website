@@ -167,6 +167,7 @@ class DiscountAPI(BaseView):
         discount_second = None
         if data['voucher']:
             discount_second = DiscountSecond(data['voucher'])
+            # TODO: correct message for using/used code
             if not discount_second.code:
                 return self.code_non_exist_response()
         try:
@@ -175,9 +176,9 @@ class DiscountAPI(BaseView):
                 can_apply = discount_second.code.can_apply(data['method'])
                 is_valid = discount_second.code.is_valid(data['discount_code'], data['currency'], data['lead_source'])
                 new_price = discount_second.price(data['discount_code'], data['currency'], data['membership'])
-                if data['membership'] in ('one_year_credit', 'lifetime_membership') \
-                        and data['method'] in ('payoo', 'momo') and data['currency'] == 'vnd':
-                    new_price = max(30000, new_price - 30000)
+                # if data['membership'] in ('one_year_credit', 'lifetime_membership') \
+                #         and data['method'] in ('payoo', 'momo') and data['currency'] == 'vnd':
+                #     new_price = max(30000, new_price - 30000)
                 if is_valid and data['crm_id']:
                     self.update_crm(data)
             print({
@@ -223,35 +224,38 @@ class DiscountAPI(BaseView):
 
 class DiscountMultiAPI(MultiMembership, DiscountAPI):
     def handle(self, data):
+        #order_description = self.check_first_price(data)
         discount_second = None
         if data['voucher']:
             discount_second = DiscountSecond(data['voucher'])
             if not discount_second.code:
                 return self.code_non_exist_response()
-        try:
-            can_apply, is_valid, amount, message = False, False, data['price'], 'Non-existed code'
-            if discount_second:
-                order_description, amount = self.get_amount_second_discount(data["membership"], discount_second=discount_second, discount_code=data['discount_code'], currency=data['currency'], method=data['method'])
-                can_apply = discount_second.code.can_apply(data['method'])
-                is_valid = discount_second.code.is_valid(data['discount_code'], data['currency'], data['lead_source'])
-                if is_valid and data['crm_id']:
-                    self.update_crm(data)
+            try:
+                can_apply, is_valid, amount, message = False, False, data['price'], 'Non-existed code'
+                if discount_second:
+                    order_description, amount = self.get_amount_second_discount(data["membership"], discount_second=discount_second, discount_code=data['discount_code'], currency=data['currency'], method=data['method'])
+                    can_apply = discount_second.code.can_apply(data['method'])
+                    is_valid = discount_second.code.is_valid(data['discount_code'], data['currency'], data['lead_source'])
+                    if is_valid and data['crm_id']:
+                        self.update_crm(data)
 
-            return JsonResponse({
-                'status_code': 'OK',
-                'can_apply': can_apply,
-                'is_valid': is_valid,
-                'new_price': amount,
-                'message': is_valid if is_valid else message,
-                **self.generate_payment_params(is_valid, amount, order_description, data)
-            })
-        except ValueError as e:
-            logger.debug(f'Discount Post :: Invalid code: {str(e)}')
-            return JsonResponse({
-                'status_code': 'OK',
-                'is_valid': False,
-                'message': str(e)
-            })
+                return JsonResponse({
+                    'status_code': 'OK',
+                    'can_apply': can_apply,
+                    'is_valid': is_valid,
+                    'new_price': amount,
+                    'message': is_valid if is_valid else message,
+                    **self.generate_payment_params(is_valid, amount, order_description, data)
+                })
+            except ValueError as e:
+                logger.debug(f'Discount Post :: Invalid code: {str(e)}')
+                return JsonResponse({
+                    'status_code': 'OK',
+                    'is_valid': False,
+                    'message': str(e)
+                })
+        else:
+            self.code_non_exist_response()        
 
 
 class DiscountAPIPaypal(DiscountAPI):
@@ -288,6 +292,13 @@ class PaymentCOD(BaseView):
     get_template = 'vn/thank_pay_now_payment_GET.html'
 
     def get(self, request):
+        try:
+            # saving unique discount code
+            cod_price_reducing_code = request.GET.get('cod_price_reducing_code', '')
+            _ = DiscountSecond(cod_price_reducing_code, used=True, method='cod')
+            # end saving unique discount code
+        except:
+            logger.exception('/payment GET saving unique discount code ')
         try:
             payment_method = self.update_lead_cod(request)
             return render(request, self.get_template, {"submitted_msg": "Done", "payment_method": payment_method})

@@ -74,8 +74,8 @@ class BaseView(View):
     def get_amount(membership, *args, **kwargs):
         order_description, amount_order = BaseView.get_first_discount(membership, *args, **kwargs)
         discount_payoo_momo = 0
-        if membership in ('one_year_credit', 'lifetime_membership'):
-            discount_payoo_momo = -30000
+        # if membership in ('one_year_credit', 'lifetime_membership'):
+        #     discount_payoo_momo = -30000
         return order_description, int(amount_order) + discount_payoo_momo
 
     @staticmethod
@@ -415,8 +415,8 @@ class MultiMembership:
         for name in memberships:
             order_description, amount_order = self.get_base_amount(name, discount_code=discount_code, currency=currency)
             result[name] = (order_description, amount_order)
-            if name in ('one_year_credit', 'lifetime_membership'):
-                discount_payoo_momo = -30000
+            # if name in ('one_year_credit', 'lifetime_membership'):
+            #     discount_payoo_momo = -30000
 
         order_description = ' and '.join(
             [f'{memberships[name]} x {result[name][0]}' for name in memberships if memberships[name]])
@@ -434,8 +434,8 @@ class MultiMembership:
             order_description = discount_first.get(name)['order_description']
             amount_order = discount_second.price(discount_code, currency, name) * memberships[name]
             result[name] = (order_description, amount_order)
-            if name in ('one_year_credit', 'lifetime_membership') and method in ('payoo', 'momo') and currency == 'vnd':
-                    discount_payoo_momo = -30000
+            # if name in ('one_year_credit', 'lifetime_membership') and method in ('payoo', 'momo') and currency == 'vnd':
+            #         discount_payoo_momo = -30000
 
         order_description = ' and '.join(
             [f'{memberships[name]} x {result[name][0]}' for name in memberships if memberships[name]])
@@ -454,11 +454,13 @@ class BasePaymentViewVN(MultiMembership, BasePaymentView):
     method = 'payoo'
     currency = 'vnd'
 
-    def gen_voucher_list(self, membership, quantity, discount_percent, discount_code, amt, price_reducing_code=''):
+    def gen_voucher_list(self, membership, quantity, discount_percent, discount_code, amt, price_reducing_code='', method='momo/payoo', lead_source=''):
         voucher_list = {}
         code = None
         if price_reducing_code:
-            code = DiscountCode.get(code=price_reducing_code)
+            # code = DiscountCode.get(code=price_reducing_code)
+            code = DiscountSecond(price_reducing_code, used=True, membership=membership, method=method,
+                                  price=amt, prefix=discount_code, lead_source=lead_source).code
         memberships = self.break_memberships(membership)
         total_amt = 0
         total_quantity = 0
@@ -468,11 +470,11 @@ class BasePaymentViewVN(MultiMembership, BasePaymentView):
             if code:
                 vn_amount_order = round(code.apply_discount(vn_amount_order, name)[name])
             total_amt += vn_amount_order * memberships[name]
-            if name in ('one_year_credit', 'lifetime_membership'):
-                if discount_payoo_momo == 0:
-                    discount_payoo_momo = -30000
-                    total_amt += discount_payoo_momo
-                    vn_amount_order += discount_payoo_momo
+            # if name in ('one_year_credit', 'lifetime_membership'):
+            #     if discount_payoo_momo == 0:
+            #         discount_payoo_momo = -30000
+            #         total_amt += discount_payoo_momo
+            #         vn_amount_order += discount_payoo_momo
 
             total_quantity += memberships[name]
             usd_amount_order = self.convert_to_usd(vn_amount_order, 'vnd')
