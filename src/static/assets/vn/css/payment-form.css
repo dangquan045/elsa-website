@@ -4,7 +4,7 @@
 
 .final{
   position: relative;
-  bottom: 145px;
+  bottom: 25px;
 }
 @media (max-width: 600px) and (min-width: 320px)
 {
@@ -99,9 +99,13 @@
 /*   bottom: 40px; */
   z-index: 999999;
 }
-
+.btn-register{
+  bottom: 25px !important;
+  position: relative;
+}
 footer form{
   height: 80%;
+  margin-bottom: 0px !important;
 }
 
 /* mobile */
@@ -304,4 +308,10 @@ footer form{
 }
 .elsa-sale-badge.mobile-ver .rate {
   font-size: 15px;
+}
+#section7{
+  padding-bottom: 60px !important;
+}
+#dangki{
+  padding-top: 300px !important;
 }
