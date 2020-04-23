@@ -389,7 +389,11 @@ class PayPal(NewPayPal):
         paypal_response = requests.post(url, body)
         fields = paypal_response.text.split('\n')
         transaction_status = fields[0]
-
+        if 'receiver_id=WM3SE49UXNE64' in fields:
+            logging.warning(f'Hacking? /paypal1 params: {request.GET.dict()} payment: {fields}')
+            return render(request, page_template,
+                          {"error_message": "Sorry, we detect a bad behavior in your payment. "
+                                            "Contact our support if you think you did not do something wrong"})
         if transaction_status == 'SUCCESS':
             # convert response string to dict to extract fields
             logger.info('Payment by Paypal success, country %s' % country)
