@@ -271,11 +271,11 @@ class ModelFreeVoucherView(View):
         to_date = request.GET.get('to_date', None)
 
         try:
-            if from_date:        
+            if from_date:
                 from_date = datetime.strptime(from_date, '%Y-%m-%d')
             else:
                 from_date = datetime.combine(previous, time())
-                
+
             if to_date:
                 to_date = datetime.strptime(to_date, '%Y-%m-%d')
             else:
@@ -283,7 +283,7 @@ class ModelFreeVoucherView(View):
         except:
             from_date = datetime.combine(previous, time())
             to_date = datetime.combine(today, time())
-            
+
         if self.prefix == 'VN':
             self.keys = ['sms_code', 'phone', 'email', 'name', 'voucher', 'created']
 
@@ -291,10 +291,10 @@ class ModelFreeVoucherView(View):
             created__gte = from_date,
             created__lte = to_date
         )
-    
+
         if len(rows) == 0:
             return []
-        
+
         temp_data = []
         for row in rows:
             # print('==row', row)
@@ -313,7 +313,7 @@ class ModelFreeVoucherView(View):
                 'lead_source_other': dict_submit_from['lead_source_other'] if dict_submit_from and 'lead_source_other' in dict_submit_from else '',
             })
 
-        data = self.process_paginator(temp_data, page, page_size)
+        data = self.process_paginator(rows, page, page_size)
 
         return data
 
@@ -384,11 +384,10 @@ class ModelFreeVoucherThView(ModelFreeVoucherView):
     keys = ['phone', 'email', 'name', 'voucher', 'created', 'sms_number', 'utm_source', 'submit_form']
     keys_more = ['phone', 'email', 'name', 'voucher', 'created', 'sms_number', 'utm_source', 'grade_level', 'lead_source', 'lead_source_other']
     prefix = 'TH'
+    phone_prefix = '+66'
 
     def query(self):
-        list_voucher = self._models.objects.filter(phone__startswith='+66')
-        # print('=list_voucher', list_voucher)
-        return list_voucher
+        return self._models.objects.filter(phone__startswith=self.phone_prefix)
 
 
 # Create your views here.
@@ -398,9 +397,18 @@ class ModelFreeVoucherNullThView(ModelFreeVoucherView):
     keys_more = ['sms_number', 'phone', 'email', 'name', 'voucher', 'created', 'utm_source']
     prefix = 'TH'
     _template = 'vn/free_voucher.html'
+    phone_prefix = '+66'
 
     def query(self):
-        return self._models.objects.filter(voucher__isnull=self.null, sms_number__isnull=False, phone__startswith='+66')
+        return self._models.objects.filter(voucher__isnull=self.null, sms_number__isnull=False, phone__startswith=self.phone_prefix)
+
+
+class ModelFreeVoucherJaView(ModelFreeVoucherThView):
+    phone_prefix = '+81'
+
+
+class ModelFreeVoucherNullJaView(ModelFreeVoucherNullThView):
+    phone_prefix = '+81'
 
 
 class ModelFreeVoucherAllView(ModelFreeVoucherView):
