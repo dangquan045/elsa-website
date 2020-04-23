@@ -313,7 +313,7 @@ class ModelFreeVoucherView(View):
                 'lead_source_other': dict_submit_from['lead_source_other'] if dict_submit_from and 'lead_source_other' in dict_submit_from else '',
             })
 
-        data = self.process_paginator(rows, page, page_size)
+        data = self.process_paginator(temp_data, page, page_size)
 
         return data
 
@@ -332,10 +332,16 @@ class ModelFreeVoucherView(View):
         return render(request, self._template, context)
 
     def post(self, request):
+        if self.prefix == 'VN':
+            self.keys_more = ['sms_code', 'phone', 'email', 'name', 'voucher', 'created']
+        else:
+            self.keys_more = ['phone', 'email', 'name', 'voucher', 'created', 'sms_number', 'utm_source', 'grade_level', 'lead_source', 'lead_source_other']
+
         context = {
             'title': 'Free Voucher',
             'description': 'Free voucher - support covid19',
-            'keys': self.keys
+            'keys': self.keys,
+            'keys_more': self.keys_more
         }
         query = request.POST.get('query', '')
 

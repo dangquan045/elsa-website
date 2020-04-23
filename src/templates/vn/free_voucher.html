@@ -133,15 +133,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.3.0/js/bootstrap-datepicker.js"></script>
     <script>
         var urlSite = window.location.href
-        if (urlSite.includes('/api/voucher-free-null-th') ||
-            urlSite.includes('/api/voucher-free-all') ||
-            urlSite.includes('/api/voucher-free-null')
-        ) {
-            $('.voucher_th').css('display', 'none');
-            $('.box_search').addClass('col-md-offset-8')
-            $('.box_search').removeClass('col-md-offset-2')
-            $('.box_search').css('padding-right', '15px')
-        }
         function checkmydate(date) {
             var tempDate = explode('-', date);
             return checkdate(tempDate[1], tempDate[2], tempDate[0]);
@@ -151,7 +142,6 @@
             var previousDate = new Date().setDate(todayDate.getDate() - 1);
             var paramFromDate = '';
             var paramToDate = '';
-            var newTempUrlSite = new URL(urlSite)
             try {
                 if (urlSite.includes('from_date')) {
                     paramFromDate = newTempUrlSite.searchParams.get('from_date')
@@ -199,26 +189,40 @@
 
             return [year, month, day].join('-');
         }
+        function removeParam(key, sourceURL) {
+            var rtn = sourceURL.split("?")[0],
+                param,
+                params_arr = [],
+                queryString = (sourceURL.indexOf("?") !== -1) ? sourceURL.split("?")[1] : "";
+            if (queryString !== "") {
+                params_arr = queryString.split("&");
+                for (var i = params_arr.length - 1; i >= 0; i -= 1) {
+                    param = params_arr[i].split("=")[0];
+                    if (param === key) {
+                        params_arr.splice(i, 1);
+                    }
+                }
+                rtn = rtn + "?" + params_arr.join("&");
+            }
+            return rtn;
+        }
 
         $('#submit_filter').click(function() {
             const from_date = formatDate($('#value_from_date').val())
             const to_date = formatDate($('#value_to_date').val())
-            if (urlSite.includes('?') && urlSite.includes('/api/voucher-free-th')) {
-                var url = '/api/voucher-free-th?page=1';
-                url += `&from_date=${from_date}&to_date=${to_date}`
+            var newUrl = urlSite
+            if (urlSite.includes('?')) {
+                if (urlSite.includes('from_date') && urlSite.includes('to_date')) {
+                    var urlRemoveFromDate = removeParam("from_date", urlSite);
+                    newUrl = removeParam("to_date", urlRemoveFromDate);
+                    newUrl +=  `&from_date=${from_date}&to_date=${to_date}`
+                } else {
+                    newUrl += `&from_date=${from_date}&to_date=${to_date}`
+                }
             } else {
-                var url = '/api/voucher-free-th';
-                url += `?from_date=${from_date}&to_date=${to_date}`
+                newUrl += `?from_date=${from_date}&to_date=${to_date}`
             }
-
-            if (urlSite.includes('?') && urlSite.includes('/api/voucher-free')) {
-                var url = '/api/voucher-free?page=1';
-                url += `&from_date=${from_date}&to_date=${to_date}`
-            } else {
-                var url = '/api/voucher-free';
-                url += `?from_date=${from_date}&to_date=${to_date}`
-            }
-            window.location.href = url;
+            window.location.href = newUrl;
         })
 
     </script>
