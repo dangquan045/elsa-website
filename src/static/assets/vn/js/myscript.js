@@ -193,7 +193,7 @@ let saveLeadGlobal = function(email) {
     };
     $.ajax({
         type: "POST",
-        url: '/ajax-global-lead',
+        url: '/payment/ajax-global-lead',
         data: information,
         dataType: 'json',
         success: function (result) {
