@@ -20,7 +20,7 @@ msgstr ""
 
 #: elsawebsite/account_views.py:27
 msgid "Server Error! We are sorry for this inconvenient. Please try again later."
-msgstr ""
+msgstr "サーバーエラーです。大変、ご迷惑をおかけしております。お手数ですが、しばらく時間を置いてから、再度操作していただけますようお願いいたします。"
 
 #: elsawebsite/free_campaign_views.py:288
 msgid "Wrong number! Please try again!"
@@ -56,7 +56,7 @@ msgstr "無効な携帯番号です"
 
 #: elsawebsite/free_campaign_views.py:425
 msgid "Server Error"
-msgstr ""
+msgstr "サーバーエラー"
 
 #: elsawebsite/settings.py:283
 msgid "English"
@@ -550,7 +550,7 @@ msgstr "ELSAの設立以来のミッションの一つは、いかなる時で�
 
 #: templates/pages/covid19-global.html:100
 msgid "As schools remain closed and education continues to be disrupted, we’re offering <b>ELSA PRO for free to all K-12 students globally</b>. Even though this is a challenging time for all of us, we believe it is important that we lead boldly with our values."
-msgstr "学校が閉鎖され、教育が中断され続ける中、私たちは、すべての小学生、中学生、高校生にELSA PROを無料で提供していきます。こんな大変な時期だからこそ、私たちコミュニティに貢献できる価値が何であるかを熟考し、大胆に行動に移すべきだと感じたのです。"
+msgstr "学校が閉鎖され、教育が中断され続ける中、私たちは、すべての小学生、中学生、高校生にELSA PROを無料で提供していきます。こんな大変な時期だからこそ、私たちがコミュニティに貢献できる価値が何であるかを熟考し、大胆に行動に移すべきだと感じたのです。"
 
 #: templates/pages/covid19-global.html:101
 msgid "If you are a <b>student</b>, you can redeem your ELSA subscription using your student email address."
@@ -576,7 +576,7 @@ msgstr "ELSA PROへの無料アクセスに登録する"
 
 #: templates/pages/covid19-global.html:127
 msgid "New to ELSA?"
-msgstr ""
+msgstr "ELSAとは？"
 
 #: templates/pages/covid19-global.html:131
 msgid "ELSA (English Learning Speaking Assistant) is one of the world’s most advanced English pronunciation AI apps. Since our launch in 2016, we’ve helped over 7 million people speak American English naturally and confidently."
@@ -584,27 +584,27 @@ msgstr "ELSAは、英語学習者が、より綺麗な発音で自信を持っ�
 
 #: templates/pages/covid19-global.html:134
 msgid "ELSA is free for everyone and available for download on the AppStore and on Google Play."
-msgstr ""
+msgstr "Google Play もしくは Apple の App Store から ELSA アプリをダウンロードして無料レッスンをお楽しみください。"
 
 #: templates/pages/covid19-global.html:166
 msgid "Discover Your Proficiency Level"
-msgstr ""
+msgstr "今の発音のレベルを判定して、レッスンを自動作成"
 
 #: templates/pages/covid19-global.html:168
 msgid "Take an assessment test to find your English pronunciation level."
-msgstr ""
+msgstr "簡単な発音テストを受け、自分の英語の発音レベルを確認します。"
 
 #: templates/pages/covid19-global.html:169
 msgid "When you’re done, you’ll get a learning plan that’s customized just for you!"
-msgstr ""
+msgstr "テストの結果を元に、あなたにカスタマイズされた学習プランがお楽しみできます。"
 
 #: templates/pages/covid19-global.html:176
 msgid "Learn with <br>Thousands of Lessons"
-msgstr ""
+msgstr "1600以上の英会話レッスンで学ぼう"
 
 #: templates/pages/covid19-global.html:178
 msgid "Want to drill that pesky /r/ sound or practice conversations that simulates ordering food at the movie theater?"
-msgstr ""
+msgstr "厄介な<b>R</b>の発音矯正をしたり、レストランで注文するような日常英会話の練習をしてみませんか？"
 
 #: templates/pages/covid19-global.html:180
 msgid "We have 1,600+ lessons covering all English sounds and 40+ topics from travel 101 to job interviews."
@@ -612,31 +612,31 @@ msgstr "40以上の異なるトピックをカバーする1,600以上のレッ�
 
 #: templates/pages/covid19-global.html:182
 msgid "ELSA will help you be conversational in no time! "
-msgstr ""
+msgstr "ELSAを使えば、あっという間に綺麗な発音で会話ができるようになります!"
 
 #: templates/pages/covid19-global.html:207
 msgid "Practice with Specific Feedback"
-msgstr ""
+msgstr "あなたの発音の改善ポイントが具体的にわかります"
 
 #: templates/pages/covid19-global.html:210
 msgid "Our award-winning speech-recognition AI will be able to give you specific remediation instructions within seconds. From audio to video support showing tongue and mouth movement, you’ll sound like a native speaker with daily practice."
-msgstr ""
+msgstr "過去にテクノロジーアワードを獲得した音声認識AIが、数秒以内に具体的な発音改善ポイントを提案します。 日々の練習で、正しい発音の復習や、正確な発音を生み出す舌や口の動きが確認できる動画などを活用しながら、 ネイティブスピーカーのような発音で喋れるようになります"
 
 #: templates/pages/covid19-global.html:212
 msgid "The secret to success is never giving up and practicing with meaningful feedback!"
-msgstr ""
+msgstr "成功の秘訣は、１にギブアップしないこと。２に、自分で確認しながら、効果的な発音練習を繰り返し実践することです"
 
 #: templates/pages/covid19-global.html:232
 msgid "We are all interconnected and it is important that we are unified during this time. Cross-cultural communication has never been more in need than now and we’re proud to help you contribute to the conversation."
-msgstr ""
+msgstr "世界的な課題に直面した時に、私たちが、いかに国境を超えて相互に結びついているか、そして、異文化コミュニケーションがいかに重要であるかを教えてくれます。その会話の輪の中に参加できることをお手伝いする。それが、ELSAの存在意義なのです"
 
 #: templates/pages/covid19-global.html:234
 msgid "ELSA hopes you and your loved ones stay safe and healthy."
-msgstr ""
+msgstr "そして、最後に。ステイセーフ！あなたとあなたの家族が健康でありますように。"
 
 #: templates/pages/covid19-global.html:236
 msgid "We will get through this and come out stronger."
-msgstr ""
+msgstr "みんなでこの困難を乗り越えれば、さらに強くなるはずです"
 
 #: templates/pages/covid19_form.html:99
 msgid "Keep Learning English with ELSA!"
@@ -685,23 +685,23 @@ msgstr "電話番号"
 
 #: templates/pages/covid19_form.html:363 templates/pages/covid19_form.html:516
 msgid "Grade Level"
-msgstr ""
+msgstr "学校区分"
 
 #: templates/pages/covid19_form.html:365
 msgid "Elememetary School"
-msgstr ""
+msgstr "小学校"
 
 #: templates/pages/covid19_form.html:366
 msgid "Middle School"
-msgstr ""
+msgstr "中学校"
 
 #: templates/pages/covid19_form.html:367
 msgid "High School"
-msgstr ""
+msgstr "高校"
 
 #: templates/pages/covid19_form.html:368
 msgid "Other (College)"
-msgstr ""
+msgstr "その他(大学、専門学校)"
 
 #: templates/pages/covid19_form.html:373
 msgid "Proof of enrollment - please submit a photo of your student ID"
@@ -713,27 +713,27 @@ msgstr ""
 
 #: templates/pages/covid19_form.html:383 templates/pages/covid19_form.html:520
 msgid "How did you hear about us?"
-msgstr ""
+msgstr "その他(大学、専門学校)"
 
 #: templates/pages/covid19_form.html:386
 msgid "Social Media"
-msgstr ""
+msgstr "SNS"
 
 #: templates/pages/covid19_form.html:389
 msgid "Friend / classmate referral"
-msgstr ""
+msgstr "友人・知人"
 
 #: templates/pages/covid19_form.html:392
 msgid "Google search"
-msgstr ""
+msgstr "Google/Yahoo検索"
 
 #: templates/pages/covid19_form.html:395
 msgid "Online article or website"
-msgstr ""
+msgstr "オンラインの記事"
 
 #: templates/pages/covid19_form.html:398
 msgid "Other"
-msgstr ""
+msgstr "その他"
 
 #: templates/pages/covid19_form.html:414 templates/pages/covid19_sms.html:144
 msgid "Submit"
@@ -757,7 +757,7 @@ msgstr ""
 
 #: templates/pages/covid19_form.html:493
 msgid "You forgot to check Captcha!"
-msgstr ""
+msgstr "Captcha(画像認証)を確認してください"
 
 #: templates/pages/covid19_form.html:528
 msgid "You forgot "
@@ -797,11 +797,11 @@ msgstr "確認コード"
 
 #: templates/pages/covid19_sms.html:158
 msgid "Warning"
-msgstr ""
+msgstr "ご確認ください"
 
 #: templates/pages/covid19_sms.html:158
 msgid "Please fill your sms verification number"
-msgstr ""
+msgstr "携帯認証番号を記入してください"
 
 #: templates/pages/invite-friend.html:129
 msgid "Welcome! Your friend loves practicing English with ELSA. Join them now."
