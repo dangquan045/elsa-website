@@ -124,19 +124,19 @@ class DiscountCode(models.Model):
 
     @staticmethod
     def reduce_money(price, reduce_amount):
-        try:
-            assert price >= reduce_amount >= 0
-        except AssertionError:
-            raise BadDiscountReduceAmount(f'{reduce_amount} not in [0, {price}]')
-        return price - float(reduce_amount)
+        # try:
+        #     assert price >= reduce_amount >= 0
+        # except AssertionError:
+        #     raise BadDiscountReduceAmount(f'{reduce_amount} not in [0, {price}]')
+        return max(price - float(reduce_amount), 0)
 
     @staticmethod
     def reduce_percent(price, percent):
-        try:
-            assert 100.0 >= percent >= 0
-        except AssertionError:
-            raise BadDiscountReducePercent(f'{percent} not in [0, 100]')
-        return (100.0 - percent) * price / 100
+        # try:
+        #     assert 100.0 >= percent >= 0
+        # except AssertionError:
+        #     raise BadDiscountReducePercent(f'{percent} not in [0, 100]')
+        return max((100.0 - percent) * price / 100, 0)
 
     def apply_discount(self, price, memberships):
         mapping = {
