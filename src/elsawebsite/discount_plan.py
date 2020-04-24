@@ -92,6 +92,13 @@ class Plans:
             'discount_percent': create_info([79, 25, 0, 0, 0]),
             'discount_prices': create_info([98.99, 59.99, 33.99, 13.99, 4.99]),
         },
+        'GLOBALAFF': {
+            'lang': 'en',
+            'currency': 'usd',
+            'base_prices': create_info([494.99, 44.99, 33.99, 13.99, 4.99]),
+            'discount_percent': create_info([79, 30, 0, 0, 0]),
+            'discount_prices': create_info([98.99, 31.99, 33.99, 13.99, 4.99]),
+        },
     }
 
     def __init__(self):
@@ -141,6 +148,7 @@ class Plans:
                                discount_percent=create_info([79, 20, 10, 0, 0]),
                                discount_prices=create_info([1995000, 567000, 439000, 289000, 99000])
                                )
+        self.register_new_plan('AFFEN', 'GLOBALAFF')
 
     def register_new_plan(self, code, parent_plan, discount_prices=None, discount_percent=None, usd=None):
         self.ALL_DISCOUNT_PLAN[code] = copy.deepcopy(self.ALL_DISCOUNT_PLAN[parent_plan])
