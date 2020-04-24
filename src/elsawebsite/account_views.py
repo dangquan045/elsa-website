@@ -218,7 +218,8 @@ class RedeemVoucherView(View):
             except:
                 error = response.text
                 if 'Guest user are not allowed to perform this action' in error:
-                    error = 'Guest user are not allowed to perform this action'
+                    if country == 'VN':
+                        error = 'Xin lỗi, tài khoản của bạn hiện là khách, không thể kích hoạt. Liên hệ support@elsanow.io để được trợ giúp.'
                 else:
                     logger.warning('Redeem voucher: unexpected case')
             # customize message
@@ -409,8 +410,11 @@ class ResetPassView(View):
 
 
 class Dashboard(View):
+    captcha = True
+
     def get(self, request):
-        return render(request, 'pages/user-dash.html', {'GOOGLE_RECAPTCHA_SECRET_KEY': settings.GOOGLE_RECAPTCHA_SITE_KEY})
+        return render(request, 'pages/user-dash.html', {'GOOGLE_RECAPTCHA_SECRET_KEY': settings.GOOGLE_RECAPTCHA_SITE_KEY,
+                                                        'capcha': self.captcha})
 
     def post(self, request):
         # Form Params
@@ -421,14 +425,17 @@ class Dashboard(View):
         server = request.POST.get('server')
         logger.debug("server: ", server)
         # get google captcha
-        CAPTCHA_URL = settings.CAPTCHA_URL
-        values = {
-            'secret': settings.GOOGLE_RECAPTCHA_SECRET_KEY,
-            'response': request.POST.get(u'g-recaptcha-response', None),
-            'remoteip': request.META.get("REMOTE_ADDR", None),
-        }
-        captcha_response = requests.post(CAPTCHA_URL, params=values)
-        result = json.loads(captcha_response.text)['success']
+        if self.captcha:
+            CAPTCHA_URL = settings.CAPTCHA_URL
+            values = {
+                'secret': settings.GOOGLE_RECAPTCHA_SECRET_KEY,
+                'response': request.POST.get(u'g-recaptcha-response', None),
+                'remoteip': request.META.get("REMOTE_ADDR", None),
+            }
+            captcha_response = requests.post(CAPTCHA_URL, params=values)
+            result = json.loads(captcha_response.text)['success']
+        else:
+            result = True
 
         # change urls and tokens if there's a server params in url
         if server == 'staging':
@@ -492,9 +499,8 @@ class Dashboard(View):
                 body = {"type": "facebook", "facebook_token": facebook_token}
             else:
                 body = {"email": email, "password": password}
-            logger.debug("Delete Body: ", body)
             response = requests.delete(DELETE_URL, headers=delete_headers, json=body)
-            logger.debug("Response from delete: ", response.text, response.status_code)
+            logger.info(f"Delete Body:  {body} delete_headers {delete_headers} Response from delete: {response.text}, {response.status_code}")
             success_msg = "Your account was successfully deleted. If you changed your mind, please sign up again."
             if response.status_code == 200:
                 return render(request, 'pages/login.html', {"error": success_msg})
