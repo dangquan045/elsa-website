@@ -515,6 +515,7 @@
 							</div>
 						</div>
 					</div>
+					{% if lead_source != 'AFF' %}
 					<div class="row text-center">
 						<div class="col-md-12 col-xs-12">
 							<p class="greennote1"><strong>{% trans "Save up to 79% on fees today" %}</strong></p>
@@ -523,6 +524,7 @@
 							</a>
 						</div>
 					</div>
+					{% endif %}
 				</div>
 			</div>
 		</div>
@@ -727,11 +729,9 @@
 														{% trans "ELSA PRO: 1 year membership" %}
 													</p>
 													<strong style="font-size: 40px;">{{ prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }}</strong><br />
-													<!-- {% if LANGUAGE_CODE == 'vi' or LANGUAGE_CODE == 'id' %} -->
 													{% if prices.discount_percent.one_year_credit %}
 													<del>{{ prices.base_prices.one_year_credit|intcomma:False }}</del><br />
 													{% endif %}
-													<!-- {% endif %} -->
 													<button type="button" onclick="newSelectMembership('one_year')" class="select-package" style="background: #126E29;">
 													{% trans "BUY ELSA PRO 1 YEAR" %}
 													</button>
@@ -880,11 +880,11 @@
 							</div>
 							<div class="col-md-12 col-sm-6 col-xs-12 text-left" style="margin-bottom: 20px;">
 								<img alt src="{% static "assets/vn/images/icon13.png" %}" class="img-responsive" style="display: inline;">
-									support@elsanow.io
+								<a href="mailto:support@elsanow.io"><span class="spr-lazy-img" ></span><span class="text">support@elsanow.io</span></a>
 							</div>
 							<div class="col-md-12 col-sm-6 col-xs-12 text-left">
 								<img alt src="{% static "assets/vn/images/icon14.png" %}" class="img-responsive" style="display: inline;">
-									elsaspeakvn
+								<a href="https://www.facebook.com/elsaspeakvn" target="_blank"><span class="spr-lazy-img"></span><span class="text">elsaspeakvn</span></a>
 							</div>
 						</div>
 					</div>
@@ -905,11 +905,11 @@
 						{% endif %}
 						<li style="margin-bottom: 20px;">
 							<img alt src="{% static "assets/vn/images/icon13.png" %}" class="img-responsive" style="display: inline;">&nbsp;
-								support@elsanow.io
+							<a href="mailto:support@elsanow.io"><span class="spr-lazy-img" ></span><span class="text">support@elsanow.io</span></a>
 						</li>
 						<li>
 							<img alt src="{% static "assets/vn/images/icon14.png" %}" class="img-responsive" style="display: inline;">&nbsp;
-								elsaspeakvn
+							<a href="https://www.facebook.com/elsaspeakvn" target="_blank"><span class="spr-lazy-img"></span><span class="text">elsaspeakvn</span></a>
 						</li>
 					</ul>
 				</div>
