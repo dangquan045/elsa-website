@@ -220,12 +220,12 @@ class NewPayPal(BasePaymentView):
             return render(request, page_template,
                           {"voucher_list": self.list_from_dict(voucher_dict),  # can add membership in language specified
                            "customer_email": customer_email, 'name': name, 'discount_code': discount_code, 'method': 'paypal',
-                           'lead_source': lead_source})
+                           'lead_source': lead_source, 'transaction_id': tx})
         else:
             voucher_list = self.list_from_dict(self.get_voucher_dict(tx))
             return render(request, page_template,
                           {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
-                           'discount_code': discount_code, 'method': 'paypal', 'lead_source': ''})
+                           'discount_code': discount_code, 'method': 'paypal', 'lead_source': '', 'transaction_id': tx})
 
 
 @log_api_method_paypal

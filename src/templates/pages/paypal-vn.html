@@ -4,8 +4,8 @@
 {%block style%}
 <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0-rc.2/css/materialize.min.css">
-{% if lead_source and lead_source == 'AFF'%}
-<iframe src="https://www.bla10trk.com/?nid=673&oid=138&transaction_id=TRANSACTION_ID" scrolling="no" frameborder="0" width="1" height="1"></iframe>
+{% if lead_source and lead_source == 'AFF' and transaction_id%}
+<iframe src="https://www.bla10trk.com/?nid=673&oid=138&transaction_id={{transaction_id}}" scrolling="no" frameborder="0" width="1" height="1"></iframe>
 {%endif%}
 {%endblock%}
 {%block content%}
