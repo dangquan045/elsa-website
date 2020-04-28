@@ -52,7 +52,7 @@ def redeem(request, voucher, user_ip, session_token, country=''):
     try:
         response = requests.post(VOUCHER_URL, headers=headers)
     except:
-        logger.exception(f'Redeem Voucher with voucher: {voucher} fail to request voucher server')
+        logger.exception(f'Redeem Voucher with voucher: {voucher} fail to request voucher server {headers}')
         if country == 'VN':
             return render(request, template_redeem,
                           {'error': 'Xin lỗi, dịch vụ tạm thời gián đoạn, xin hãy quay lại sau!',
@@ -74,26 +74,23 @@ def redeem(request, voucher, user_ip, session_token, country=''):
         except:
             error = response.text
             if 'Guest user are not allowed to perform this action' in error:
-                if country == 'VN':
-                    error = 'Xin lỗi, tài khoản của bạn hiện là khách, không thể kích hoạt. Liên hệ support@elsanow.io để được trợ giúp.'
+                return render(request, template_login, {'error': ugettext_lazy('Guest user are not allowed to perform '
+                                                                               'this action, please login again!')})
             else:
                 logger.warning('Redeem voucher: unexpected case')
         # customize message
         if 'depleted' in error:
-            error = 'Mã kích hoạt {} không chính xác hoặc đã hết hạn'.format(
-                voucher) if country == 'VN' else "Invalid Code or expired {}".format(voucher)
+            error = f'Mã kích hoạt {voucher} không chính xác hoặc đã hết hạn' if country == 'VN'\
+                else f"Invalid Code or expired {voucher}"
         elif 'already' in error:
             if country == 'VN':
-                error = "Mã kích hoạt {} đã được sử dụng. Nếu bạn cần hỗ trợ, xin vui lòng liên hệ với, xin vui lòng liên hệ với support@elsanow.io".format(
-                    voucher)
+                error = f"Mã kích hoạt {voucher} đã được sử dụng. Nếu bạn cần hỗ trợ," \
+                        f" xin vui lòng liên hệ với support@elsanow.io"
             else:
-                error = "Voucher {} has been redeemed. If you need support, please contact support@elsanow.io".format(
-                    voucher)
+                error = f"Voucher {voucher} has been redeemed. If you need support, please contact support@elsanow.io"
         elif 'do not exist' in error:
             if country == 'VN':
-                error = "Mã kích hoạt {} không tồn tại.".format(
-                    voucher
-                )
+                error = f"Mã kích hoạt {voucher} không tồn tại."
         return render(request, template_redeem, {'error': error, 'session_token': session_token})
     elif 500 <= response.status_code < 600:  # 5xx
         backend_notification(VOUCHER_URL, response.status_code)
@@ -182,7 +179,7 @@ class LoginView(View):
             if not email or not password:
                 return self.error_case(request, ugettext_lazy('Missing email or password'))
             body = {"email": email, "password": password}
-        logger.info(f"Login {LOGIN_URL}, {headers}")
+        logger.info(f"Login {LOGIN_URL}, {headers} email {email} facebook_token {facebook_token}")
         try:
             response = requests.post(LOGIN_URL, headers=headers, json=body)
         except:
@@ -259,7 +256,7 @@ class SignUp(LoginView):
             body = {"email": email, "password": password,
                     "finish_onboard": finish_onboard, "username": username}
         # make call to user server
-        logger.info(f"Signup {SIGNUP_URL}, {headers}")
+        logger.info(f"Signup {SIGNUP_URL}, {headers} email {email} facebook_token {facebook_token}")
         try:
             response = requests.post(SIGNUP_URL, headers=headers, json=body)
         except:
@@ -268,7 +265,7 @@ class SignUp(LoginView):
         logger.info(f"Signup {SIGNUP_URL}, {headers} response:  {response.status_code}, {response.text}")
         if response.status_code == 201:
             # sign users in after they have successfully signed up
-            logger.info(f"Login {LOGIN_URL}, {headers}")
+            logger.info(f"Login {LOGIN_URL}, {headers}  email {email} facebook_token {facebook_token}")
             try:
                 login_response = requests.post(LOGIN_URL, headers=headers, json=body)
             except:
