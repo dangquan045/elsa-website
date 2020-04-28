@@ -59,7 +59,9 @@
 				});
 			}
 		</script>
-	<!-- <script src="https://www.google.com/recaptcha/api.js"></script> -->
+	{% if captcha %}
+		<script src="https://www.google.com/recaptcha/api.js"></script>
+	{% endif %}
 	</head>
 
 	<body>
@@ -127,7 +129,7 @@
 					<h1 style="margin-bottom: 50px; font-weight: bolder; text-shadow: 0 0 5px black;">Login</h1>
 
 					<!-- facebook login -->
-					<form action="/login" method="post" id="fb_login">
+					<form action="/app/login" method="post" id="fb_login">
 					  <input type="hidden" id="fb_voucher" name="voucher">
 					  <input type="hidden" class="server" name="server">
 					  <input type="hidden" id="fb_login_token" name="facebook_token">
@@ -141,13 +143,15 @@
 
 					<!-- email login -->
 					<div class="input-group" style="display: block; margin: auto;">
-					  <form action="/login" method="post">
+					  <form action="/app/login" method="post">
 						<input type="hidden" name="voucher" id="voucher">
 						<input type="hidden" class="server" name="server">
 						<input type="email" placeholder="Email" name="email" autofocus autocomplete="off" required="required"><br>
 						<input type="password" placeholder="Password" name="password" required="required"><br>
 						<a href="#" data-toggle="modal" data-target="#myModal" id="forgot-password">Forgot your password?</a><br>
-						<!-- <div class="g-recaptcha" data-sitekey="6Ld8TwcUAAAAALFGykjpmmSayRog-OpT3PdbzVo0" data-theme="dark"></div> -->
+						{% if captcha %}
+						<div class="g-recaptcha" data-sitekey="6Ld8TwcUAAAAALFGykjpmmSayRog-OpT3PdbzVo0" data-theme="dark"></div>
+						{% endif %}
 						<button class="screen-btn" id="login-btn">Log In</button>
 					  </form>
 					</div>
@@ -162,7 +166,7 @@
 					<p style="margin-top: 20px;">Welcome! Sign up now to start learning!</p>
 
 					<!-- facebook signup -->
-					<form action="/signup" method="post" id="fb_signup">
+					<form action="/app/signup" method="post" id="fb_signup">
 					  <input type="hidden" id="fb_signup_token" name="facebook_token">
 					  <input type="hidden" name="type" value="fb_signup">
 					  <input type="hidden" class="server" name="server">
@@ -243,7 +247,7 @@
 				return;
 			}
 			const form = document.getElementById('signup-form');
-			form.action = '/signup';
+			form.action = '/app/signup';
 			form.submit();
 		}
 		function checkUrl() {
