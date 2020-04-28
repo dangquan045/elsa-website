@@ -28,7 +28,7 @@ class Command(BaseCommand):
 
         fields = paypal_response.text.split('\n')
         transaction_status = fields[0]
-
+        fields = ['SUCCESS', 'mc_gross=22.49', 'protection_eligibility=Eligible', 'address_status=confirmed', 'payer_id=S58249CL232TG', 'tax=0.00', 'address_street=Kamenskay', 'payment_date=07%3A05%3A25+Apr+22%2C+2020+PDT', 'payment_status=Completed', 'charset=UTF-8', 'address_zip=69034', 'first_name=sergii', 'mc_fee=1.29', 'address_country_code=UA', 'address_name=sergii+gubin', 'custom=', 'payer_status=unverified', 'business=payment%40elsanow.io', 'address_country=Ukraine', 'address_city=Zaporizhia', 'quantity=1', 'payer_email=sergiigubin%40gmail.com', 'txn_id=9N808596UG4429314', 'payment_type=instant', 'last_name=gubin', 'address_state=ZAPORIZKA+OBL', 'receiver_email=payment%40elsanow.io', 'payment_fee=1.29', 'shipping_discount=0.00', 'insurance_amount=0.00', 'receiver_id=WM3SE49UXNE64', 'txn_type=web_accept', 'item_name=one_year_credit', 'discount=0.00', 'mc_currency=USD', 'item_number=', 'residence_country=UA', 'shipping_method=Default', 'handling_amount=0.00', 'transaction_subject=', 'payment_gross=22.49', 'shipping=0.00', '']
         if transaction_status == 'SUCCESS':
             transaction_fields = dict()
             for field in fields[1:(len(fields) - 1)]:
@@ -58,6 +58,6 @@ class Command(BaseCommand):
         # b25lX3llYXJfY3JlZGl0X18rMTc3MDM2NjE5OThfX25nb2NkaWVtYnRAeWFob28uY29tX19URUxWSV9fX19MRUFEX19MZSBuZ29jIGRpZW1fXzM4LjU2X191c2Q=
 
     def handle(self, *args, **options):
-        tx = '18M26798VM634284E'
+        tx = '7NN21862J9721153P'
         print(self.get_paypal_data(tx))
         # print(self.check_signature())

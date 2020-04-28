@@ -150,6 +150,7 @@ class PayPalTweak(PayooTweak):
 
 def generate_momo_url(crm_id, membership, amount, order_info, discount_code, email, phone, name,
                       data_type='LEAD', price_reducing_code=''):
+    amount = max(int(amount), 0)
     partner_code = settings.MOMO_PARTNER_CODE
     access_key = settings.MOMO_ACCESS_KEY
     serect_key = settings.MOMO_SECRET_KEY
@@ -188,44 +189,44 @@ def generate_momo_url(crm_id, membership, amount, order_info, discount_code, ema
 
 def generate_payoo_order(amount_order, order_description, membership, name, phone, email, crm_id,
                              discount_code, price_reducing_code='', data_type='LEAD', domain='https://elsaspeak.com'):
+    amount_order = max(int(amount_order), 0)
+    order_description = urllib.parse.quote(order_description)
+    shop_back_url = urllib.parse.quote(f'http://elsaspeak.com/new-payment/thank-you/payoo')
+    notify_url = urllib.parse.quote('https://elsaspeak.com/notify_payoo')
+    today = timezone.now()
+    next_day = today + datetime.timedelta(days=2)
+    order_ship_date = today.strftime('%d/%m/%Y')
+    validity_time = next_day.strftime('%Y%m%d%H%M%S')
+    session = PayooTweak.combine_info(membership, phone, email, discount_code, price_reducing_code, data_type, name)
+    order_no = PayooTweak.create_order_no(crm_id, session)
 
-        order_description = urllib.parse.quote(order_description)
-        shop_back_url = urllib.parse.quote(f'http://elsaspeak.com/new-payment/thank-you/payoo')
-        notify_url = urllib.parse.quote('https://elsaspeak.com/notify_payoo')
-        today = timezone.now()
-        next_day = today + datetime.timedelta(days=2)
-        order_ship_date = today.strftime('%d/%m/%Y')
-        validity_time = next_day.strftime('%Y%m%d%H%M%S')
-        session = PayooTweak.combine_info(membership, phone, email, discount_code, price_reducing_code, data_type, name)
-        order_no = PayooTweak.create_order_no(crm_id, session)
+    customer_info = '<customer>' \
+                    '<name>' + str(name) + '</name>' \
+                                      '<phone>' + str(phone) + '</phone>' \
+                                                          '<address></address>' \
+                                                          '<email>' + str(email) + '</email>' \
+                                                                              '</customer>'
 
-        customer_info = '<customer>' \
-                        '<name>' + str(name) + '</name>' \
-                                          '<phone>' + str(phone) + '</phone>' \
-                                                              '<address></address>' \
-                                                              '<email>' + str(email) + '</email>' \
-                                                                                  '</customer>'
-
-        xml_order = '<shops>' \
-                    '<shop>' \
-                    '<username>' + settings.PAYOO_USERNAME + '</username>' \
-                                                             '<shop_id>' + settings.PAYOO_SHOP_ID + '</shop_id>' \
-                                                                                                    '<session>' + str(session) + '</session>' \
-                       '<shop_title>' + settings.SHOP_TITLE + '</shop_title>' \
-                                                              '<shop_domain>' + str(domain) + '</shop_domain>' \
-                                                              '<shop_back_url>' + str(shop_back_url) + '</shop_back_url>' \
-                                                                                                  '<order_no>' + str(
-            order_no) + '</order_no>' \
-                        '<order_cash_amount>' + str(amount_order) + '</order_cash_amount>' \
-                                                               '<order_ship_date>' + str(order_ship_date) + '</order_ship_date>' \
-                                                                                                       '<order_ship_days>0</order_ship_days>' \
-                                                                                                       '<order_description>' + str(order_description) + '</order_description>' \
-                                                                                                                                                   '<notify_url>' + str(notify_url) + '</notify_url>' \
-                                                                                                                                                                                 '<validity_time>' + str(validity_time) + '</validity_time>' \
-                    + str(customer_info) + \
-                    '</shop>' \
-                    '</shops>'
-        return xml_order
+    xml_order = '<shops>' \
+                '<shop>' \
+                '<username>' + settings.PAYOO_USERNAME + '</username>' \
+                                                         '<shop_id>' + settings.PAYOO_SHOP_ID + '</shop_id>' \
+                                                                                                '<session>' + str(session) + '</session>' \
+                   '<shop_title>' + settings.SHOP_TITLE + '</shop_title>' \
+                                                          '<shop_domain>' + str(domain) + '</shop_domain>' \
+                                                          '<shop_back_url>' + str(shop_back_url) + '</shop_back_url>' \
+                                                                                              '<order_no>' + str(
+        order_no) + '</order_no>' \
+                    '<order_cash_amount>' + str(amount_order) + '</order_cash_amount>' \
+                                                           '<order_ship_date>' + str(order_ship_date) + '</order_ship_date>' \
+                                                                                                   '<order_ship_days>0</order_ship_days>' \
+                                                                                                   '<order_description>' + str(order_description) + '</order_description>' \
+                                                                                                                                               '<notify_url>' + str(notify_url) + '</notify_url>' \
+                                                                                                                                                                             '<validity_time>' + str(validity_time) + '</validity_time>' \
+                + str(customer_info) + \
+                '</shop>' \
+                '</shops>'
+    return xml_order
 
 # def generate_payoo_order(amount_order, order_description, membership, name, phone, email, order_no, lead_source,
 #                          domain='https://elsaspeak.com'):

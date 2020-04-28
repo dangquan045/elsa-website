@@ -2,10 +2,10 @@
 # from .tests.test_gsheet_functions import Command
 # from .tests.test_crm_get_deal_info import Command
 # from .tests.test_get_sms_id_from_deal_id import Command
-# from .tests.test_paypal_api import Command
+from .tests.test_paypal_api import Command
 # from .tests.test_convert_currency import Command
 # from .tests.test_time_zone import Command
-from .tests.test_voucher_free_model import Command
+# from .tests.test_voucher_free_model import Command
 # from .tests.test_sendgrid import Command
 # from .tests.test_email_signature import Command
 # from .tests.test_sms_free_voucher import Command
