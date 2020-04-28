@@ -142,8 +142,13 @@ class NewPayPal(BasePaymentView):
             logger.warning(f'Paypal fail case not matched: {request.GET.dict()}')
             return self.fail_case(request)
         crm_id, session = payment_portal.PayPalTweak.get_user_info(order_no)
-        _membership, phone, _, discount_code, price_reducing_code, _type, _, _amt, _currency = payment_portal.PayooTweak.break_info(
-            session)
+        try:
+            _membership, phone, _, discount_code, price_reducing_code, _type, _, _amt, _currency, lead_source = payment_portal.PayooTweak.break_info(
+                session)
+        except:
+            _membership, phone, _, discount_code, price_reducing_code, _type, _, _amt, _currency = payment_portal.PayooTweak.break_info(
+                session)
+            lead_source = ''
         if _membership != membership or float(_amt) != float(amt) or _currency != currency:  # If someone can hack the signature
             logger.warning(f'Paypal fail case not matched: {request.GET.dict()} {_membership} {_amt} {_currency}')
             return self.fail_case(request)
@@ -153,15 +158,15 @@ class NewPayPal(BasePaymentView):
             usd_amount = self.convert_to_usd(amt, currency)
             prefix = discount_code if discount_code != 'TELVI' else 'TELVI01'
             discount_second = DiscountSecond(price_reducing_code, used=True, membership=_membership,
-                                             method='paypal', price=usd_amount, prefix=prefix, lead_source='')
+                                             method='paypal', price=usd_amount, prefix=prefix, lead_source=lead_source)
             if not discount_second.check_price(amt, discount_code, currency, membership):
                 logger.warning(f'Paypal fail case: {request.GET.dict()} discount: {discount_code} - {price_reducing_code}')
                 return self.fail_case(request)
         logger.info(f'Paypal success {tx} {paypal_data} {discount_code} {price_reducing_code} {crm_id} {_type} {phone}')
         # return self.test_case(request)
-        return self.success_case(request, tx, paypal_data, discount_code, price_reducing_code, crm_id, _type, phone)
+        return self.success_case(request, tx, paypal_data, discount_code, price_reducing_code, crm_id, _type, phone, lead_source)
 
-    def success_case(self, request, tx, paypal_data, discount_code, price_reducing_code, crm_id, _type, phone):
+    def success_case(self, request, tx, paypal_data, discount_code, price_reducing_code, crm_id, _type, phone, lead_source):
         device = get_device(request)
         # user info
         amt = float(paypal_data['mc_gross'])
@@ -214,12 +219,13 @@ class NewPayPal(BasePaymentView):
                     zoho.convert_lead_to_deal(crm_id, 'Paypal', vnd_amount, name, self.list_from_dict(voucher_dict))
             return render(request, page_template,
                           {"voucher_list": self.list_from_dict(voucher_dict),  # can add membership in language specified
-                           "customer_email": customer_email, 'name': name, 'discount_code': discount_code, 'method': 'paypal'})
+                           "customer_email": customer_email, 'name': name, 'discount_code': discount_code, 'method': 'paypal',
+                           'lead_source': lead_source})
         else:
             voucher_list = self.list_from_dict(self.get_voucher_dict(tx))
             return render(request, page_template,
                           {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
-                           'discount_code': discount_code, 'method': 'paypal'})
+                           'discount_code': discount_code, 'method': 'paypal', 'lead_source': ''})
 
 
 @log_api_method_paypal
