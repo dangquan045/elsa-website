@@ -59,8 +59,10 @@
 				});
 			}
 		</script>
-	<!-- <script src="https://www.google.com/recaptcha/api.js"></script> -->
-	</head>
+		{% if captcha %}
+		<script src="https://www.google.com/recaptcha/api.js"></script>
+		{% endif %}	
+</head>
 
 	<body>
 	  <!-- facebook oauth -->
@@ -127,7 +129,7 @@
 					<h1 style="margin-bottom: 50px; font-weight: bolder; text-shadow: 0 0 5px black;">Đăng nhập</h1>
 
 					<!-- facebook login -->
-					<form action="/login" method="post" id="fb_login">
+					<form action="/app/login" method="post" id="fb_login">
 					  <input type="hidden" id="fb_voucher" name="voucher">
 					  <input type="hidden" class="server" name="server">
 					  <input type="hidden" id="fb_login_token" name="facebook_token">
@@ -141,13 +143,15 @@
 
 					<!-- email login -->
 					<div class="input-group" style="display: block; margin: auto;">
-					  <form action="/login" method="post">
+					  <form action="/app/login" method="post">
 						<input type="hidden" name="voucher" id="voucher">
 						<input type="hidden" class="server" name="server">
 						<input type="email" placeholder="Email" name="email" autofocus autocomplete="off" required="required"><br>
 						<input type="password" placeholder="Mật khẩu" name="password" required="required"><br>
 						<a href="#" data-toggle="modal" data-target="#myModal" id="forgot-password">Quên mật khẩu?</a><br>
-						<!-- <div class="g-recaptcha" data-sitekey="6Ld8TwcUAAAAALFGykjpmmSayRog-OpT3PdbzVo0" data-theme="dark"></div> -->
+						{% if captcha %}
+						<div class="g-recaptcha" data-sitekey="6Ld8TwcUAAAAALFGykjpmmSayRog-OpT3PdbzVo0" data-theme="dark"></div>
+						{% endif %}						
 						<button class="screen-btn" id="login-btn">Đăng nhập</button>
 					  </form>
 					</div>
