@@ -415,6 +415,9 @@
 	  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 	  })(window,document,'script','dataLayer','GTM-T96GNZT');</script>
 	  <!-- End Google Tag Manager -->
+	  {% if lead_source == 'AFF'%}
+	  <iframe src="https://www.bla10trk.com/?nid=673&oid=138&transaction_id=TRANSACTION_ID" scrolling="no" frameborder="0" width="1" height="1"></iframe>
+	  {%endif%}
 	</head>
 	<body>
 		{%if method and method == 'paypal'%}
