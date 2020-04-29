@@ -241,7 +241,7 @@ class ModelFreeVoucherView(View):
     null = False
     prefix = 'VN'
     keys = ['sms_code', 'phone', 'email', 'name', 'voucher', 'created', 'submit_form']
-    keys_more = ['phone', 'email', 'name', 'voucher', 'created', 'sms_number', 'utm_source', 'grade_level', 'lead_source', 'lead_source_other']
+    keys_more = ['phone', 'email', 'name', 'voucher', 'created', 'sms_number', 'utm_source', 'grade-level', 'lead_source', 'lead_source_other']
     _template = 'vn/free_voucher.html'
     re_phone = re.compile("^[+]?[0-9]{2,15}$")
 
@@ -308,7 +308,7 @@ class ModelFreeVoucherView(View):
                 'sms_number': row['sms_number'] if 'sms_number' in row else '',
                 'sms_code': row['sms_code'] if 'sms_code' in row else '',
                 'utm_source': row['utm_source'] if 'utm_source' in row else '',
-                'grade_level': dict_submit_from['grade-level'] if dict_submit_from and 'grade-level' in dict_submit_from else '',
+                'grade-level': dict_submit_from['grade-level'] if dict_submit_from and 'grade-level' in dict_submit_from else '',
                 'lead_source': dict_submit_from['lead_source'] if dict_submit_from and 'lead_source' in dict_submit_from else '',
                 'lead_source_other': dict_submit_from['lead_source_other'] if dict_submit_from and 'lead_source_other' in dict_submit_from else '',
             })
@@ -335,7 +335,7 @@ class ModelFreeVoucherView(View):
         if self.prefix == 'VN':
             self.keys_more = ['sms_code', 'phone', 'email', 'name', 'voucher', 'created']
         else:
-            self.keys_more = ['phone', 'email', 'name', 'voucher', 'created', 'sms_number', 'utm_source', 'grade_level', 'lead_source', 'lead_source_other']
+            self.keys_more = ['phone', 'email', 'name', 'voucher', 'created', 'sms_number', 'utm_source', 'grade-level', 'lead_source', 'lead_source_other']
 
         context = {
             'title': 'Free Voucher',
@@ -356,7 +356,17 @@ class ModelFreeVoucherView(View):
         else:
             rows = rows.values(*self.keys).order_by('created')
             return self._export_csv(rows, self.keys)
-        context['rows'] = self.process_paginator(rows, 1, 15)
+
+        temp_data = []
+        if self.prefix == 'TH' and 'submit_form' in self.keys:
+            for row in rows:
+                dict_submit_from = ast.literal_eval(row['submit_form']) if 'submit_form' in row else None
+                dict_to_row = {key: row.get(key, '') for key in ['phone', 'email', 'name', 'voucher', 'created', 'sms_number', 'sms_code', 'utm_source']}
+                dict_to_submit = {key2: dict_submit_from.get(key2, '') for key2 in ['grade-level', 'lead_source', 'lead_source_other']}
+                dict_to_row.update(dict_to_submit)
+                temp_data.append(dict_to_row)
+
+        context['rows'] = self.process_paginator(rows if self.prefix == 'VN' else temp_data, 1, 15)
 
         return render(request, self._template, context)
 
@@ -388,7 +398,7 @@ class ModelFreeVoucherNullView(ModelFreeVoucherView):
 class ModelFreeVoucherThView(ModelFreeVoucherView):
     null = False
     keys = ['phone', 'email', 'name', 'voucher', 'created', 'sms_number', 'utm_source', 'submit_form']
-    keys_more = ['phone', 'email', 'name', 'voucher', 'created', 'sms_number', 'utm_source', 'grade_level', 'lead_source', 'lead_source_other']
+    keys_more = ['phone', 'email', 'name', 'voucher', 'created', 'sms_number', 'utm_source', 'grade-level', 'lead_source', 'lead_source_other']
     prefix = 'TH'
     phone_prefix = '+66'
 
@@ -399,8 +409,8 @@ class ModelFreeVoucherThView(ModelFreeVoucherView):
 # Create your views here.
 class ModelFreeVoucherNullThView(ModelFreeVoucherView):
     null = True
-    keys = ['sms_number', 'phone', 'email', 'name', 'voucher', 'created', 'utm_source']
-    keys_more = ['sms_number', 'phone', 'email', 'name', 'voucher', 'created', 'utm_source']
+    keys = ['sms_number', 'phone', 'email', 'name', 'voucher', 'created', 'utm_source', 'submit_form']
+    keys_more = ['sms_number', 'phone', 'email', 'name', 'voucher', 'created', 'utm_source', 'grade-level', 'lead_source', 'lead_source_other']
     prefix = 'TH'
     _template = 'vn/free_voucher.html'
     phone_prefix = '+66'
