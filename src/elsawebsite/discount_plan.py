@@ -85,6 +85,14 @@ class Plans:
             'discount_prices': create_info([5470080, 588000, 0, 178000, 0]),
             'usd': create_info([340.65, 36.62, 0, 11.05, 0])
         },
+        'BASEIN': {
+            'lang': 'in',
+            'currency': 'inr',
+            'base_prices': create_info([25899, 3599, 3599, 1199, 499]),
+            'discount_percent': create_info([80, 0, 0, 0, 0]),
+            'discount_prices': create_info([5180, 3599, 3599, 1199, 499]),
+            'usd': create_info([340.65, 47.35, 47.35, 15.77, 6.56])
+        },
         'GLOBAL': {
             'lang': 'en',
             'currency': 'usd',
@@ -104,6 +112,7 @@ class Plans:
     def __init__(self):
         self.register_new_plan('INFVN', 'TELVI')
         self.register_new_plan('INFID', 'BASEID')
+        self.register_new_plan('INFIN', 'BASEIN')
         self.register_new_plan('INFJA', 'BASEJA',
                                discount_percent=create_info([79, 50, 0, 0, 0]),
                                discount_prices=create_info([10980, 2900, 3666, 1509, 538])
@@ -117,6 +126,7 @@ class Plans:
         self.register_new_plan('STUDENTID', 'INFID')
         self.register_new_plan('STUDENTJA', 'INFJA')
         self.register_new_plan('STUDENTEN', 'INFEN')
+        self.register_new_plan('STUDENTIN', 'INFIN')
 
         self.register_new_plan('APPVI', 'TELVI')
         self.register_new_plan('BD', 'TELVI')
