@@ -188,7 +188,6 @@ class LoginView(View):
         logger.info(f"Login {LOGIN_URL}, {headers} response:  {response.status_code}, {response.text}")
         if response.status_code == 200:
             session_token = json.loads(response.text)['session']
-            logger.info("session_token: ", session_token)
             # check if voucher exists in hidden field
             if voucher != "":
                 return redeem(request, voucher, user_ip, session_token, country=country)
