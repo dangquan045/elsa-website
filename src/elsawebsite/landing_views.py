@@ -35,7 +35,7 @@ class BaseLandingView(BaseView):
     prefixes = {}
     url = ''
     extra_param = {}
-    memberships = ''
+    memberships = ()
     memberships_lang = {}
 
     def get_extra_param(self, request):
@@ -153,14 +153,16 @@ class LandingPageDiscount(BaseLandingView):
         'vi': 'INFVN',
         'en': 'INFEN',
         'ja': 'INFJA',
-        'id': 'INFID'
+        'id': 'INFID',
+        'hi': 'INFIN'
     }
     memberships = ("lifetime_membership", "one_year_credit", "six_months_credit", "three_months_credit")
     memberships_lang = {
         'vi': memberships,
         'en': ("lifetime_membership", "one_year_credit"),
         'ja': ("lifetime_membership", "one_year_credit"),
-        'id': ("lifetime_membership", "one_year_credit", "three_months_credit")
+        'id': ("lifetime_membership", "one_year_credit", "three_months_credit"),
+        'hi': ("one_year_credit", "three_months_credit", "one_month_credit"),
     }
     url = '/inf'
     extra_param = {
@@ -175,7 +177,8 @@ class LandingPageStudent(LandingPageDiscount):
         'vi': 'STUDENTVN',
         'en': 'STUDENTEN',
         'ja': 'STUDENTJA',
-        'id': 'STUDENTID'
+        'id': 'STUDENTID',
+        'hi': 'STUDENTIN'
     }
     url = '/student'
     extra_param = {
@@ -183,6 +186,7 @@ class LandingPageStudent(LandingPageDiscount):
         "show_discount": "STUDENT",
         "show_discount_percent": "15",
     }
+
 
 class LandingPageAffiliate(LandingPageDiscount):
     lead_source = "AFF"

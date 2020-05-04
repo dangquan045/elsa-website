@@ -582,7 +582,7 @@
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3" style="height:100%;" >
-											<button onclick="newSelectMembership('life_time')" type="button" class="mobile-button red" style="font-size: 20px;">
+											<button onclick="newSelectMembership('lifetime_membership')" type="button" class="mobile-button red" style="font-size: 20px;">
 											{% trans "BUY" %}
 											</button>
 										</div>
@@ -617,7 +617,7 @@
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3">
-											<button onclick="newSelectMembership('one_year')" type="button" class="mobile-button green" style="font-size: 20px;">
+											<button onclick="newSelectMembership('one_year_credit')" type="button" class="mobile-button green" style="font-size: 20px;">
 											{% trans "BUY" %}
 											</button>
 										</div>
@@ -635,7 +635,7 @@
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3">
-											<button onclick="newSelectMembership('six_months')" type="button" class="mobile-button green" style="font-size: 20px;">
+											<button onclick="newSelectMembership('six_months_credit')" type="button" class="mobile-button green" style="font-size: 20px;">
 											{% trans "BUY" %}
 											</button>
 										</div>
@@ -643,7 +643,7 @@
 									{% endif %}
 									{% if "three_months_credit" in memberships %}
 									<!-- 3-months -->
-									<div class="row mobile mobile-info" style="position: relative; top: 10px;">
+									<div class="row mobile mobile-info" style="position: relative; top: 10px; margin-bottom: 30px;">
 										<div class="col-md-8 col-sm-8 col-xs-9"  style="margin-left: -10px; margin-top: -10px; margin-bottom: 20px;">
 											<div class="bottom">
 												<p style="line-height: 30px; font-size: 20px;">
@@ -653,7 +653,25 @@
 											</div>
 										</div>
 										<div class="col-md-4 col-sm-4 col-xs-3">
-											<button onclick="newSelectMembership('three_months')" type="button" class="mobile-button green" style="font-size: 20px;">
+											<button onclick="newSelectMembership('three_months_credit')" type="button" class="mobile-button green" style="font-size: 20px;">
+											{% trans "BUY" %}
+											</button>
+										</div>
+									</div>
+									{% endif %}
+									{% if "one_month_credit" in memberships %}
+									<!-- 3-months -->
+									<div class="row mobile mobile-info" style="position: relative; top: 10px;">
+										<div class="col-md-8 col-sm-8 col-xs-9"  style="margin-left: -10px; margin-top: -10px; margin-bottom: 20px;">
+											<div class="bottom">
+												<p style="line-height: 30px; font-size: 20px;">
+													{% trans "ELSA PRO: 1 month membership" %}
+												</p>
+												<strong style="font-size: 18px;">{{ prices.discount_prices.three_months_credit|intcomma:False|currency:prices.currency }}</strong>
+											</div>
+										</div>
+										<div class="col-md-4 col-sm-4 col-xs-3">
+											<button onclick="newSelectMembership('one_month_credit')" type="button" class="mobile-button green" style="font-size: 20px;">
 											{% trans "BUY" %}
 											</button>
 										</div>
@@ -691,24 +709,47 @@
 										</div>
 									</div>
 									<div class="row">
-										<input type="hidden" name="memberships" id="memberships" value="two">
 										<div class="desktop">
-											<!-- lifetime -->
-											{% if "lifetime_membership" in memberships %}
-											<div class="col-md-6 col-sm-6 col-xs-6" style="margin-top: -30px;" >
-												<div class="pricing-info left" >
+											{% for member in memberships %}
+											<div class="col-md-6 col-sm-6 col-xs-6"
+											{% if forloop.counter > 2 %}  style="margin-top: 10px;" {% else %} style="margin-top: -30px;" {% endif%}>
+												<div class="pricing-info" >
+													{% if member == "lifetime_membership" %}
 													<p style="font-size: 14px; padding-top: 20px; color: #F69A2F; font-weight: bold;">
 														{% trans "Super saving" %}
 													</p>
-													<p style="font-size: 20px;">
-														{% trans "ELSA PRO: Lifetime membership" %}
-													</p>
-													<strong style="font-size: 40px;">{{ prices.discount_prices.lifetime_membership|intcomma:False|currency:prices.currency }}</strong><br />
-													{% if prices.discount_percent.lifetime_membership %}
-													<del>{{ prices.base_prices.lifetime_membership|intcomma:False }}</del> <br />
 													{% endif %}
-													<button onclick="newSelectMembership('life_time')" type="button" class="select-package">
-													{% trans "BUY ELSA PRO LIFETIME" %}
+													<p style="font-size: 20px;{% if member != 'lifetime_membership' %}  padding-top: 50px; {% endif%}">
+														{% if member == "lifetime_membership" %}
+															{% trans "ELSA PRO: Lifetime membership" %}
+														{% elif  member == "one_year_credit" %}
+															{% trans "ELSA PRO: 1 year membership" %}
+														{% elif  member == "six_months_credit" %}
+															{% trans "ELSA PRO: 6 months membership" %}
+														{% elif  member == "three_months_credit" %}
+															{% trans "ELSA PRO: 3 months membership" %}
+														{% elif  member == "one_month_credit" %}
+															{% trans "ELSA PRO: 1 month membership" %}
+														{% endif %}
+													</p>
+													<strong style="font-size: 40px;">{{ prices.discount_prices|get_item:member|intcomma:False|currency:prices.currency }}</strong><br />
+													{% if prices.discount_percent|get_item:member %}
+													<del>{{ prices.base_prices|get_item:member|intcomma:False }}</del> <br />
+													{% endif %}
+													<button onclick="newSelectMembership('{{member}}')" type="button" class="select-package"
+													{% if forloop.counter > 1 %}  style="background: #126E29;" {% endif%}>
+													{% if member == "lifetime_membership" %}
+														{% trans "BUY ELSA PRO LIFETIME" %}
+													{% elif  member == "one_year_credit" %}
+														{% trans "BUY ELSA PRO 1 YEAR" %}
+													{% elif  member == "six_months_credit" %}
+														{% trans "BUY ELSA PRO 6 MONTHS" %}
+													{% elif  member == "three_months_credit" %}
+														{% trans "BUY ELSA PRO 3 MONTHS" %}
+													{% elif  member == "one_month_credit" %}
+														{% trans "BUY ELSA PRO 1 MONTH" %}
+													{% endif %}
+
 													</button>
 													<section id="checklist" style="margin-left: -20px; margin-top: 20px; padding-bottom: 17px;">
 														<ul style="text-align:left;">
@@ -720,82 +761,14 @@
 													</section>
 												</div>
 											</div>
+											{% if forloop.counter == 2 and memberships|length_is:"3" %}
+												<div class="col-md-3 col-sm-3 col-xs-6" style="margin-top: 10px;margin-left: 20px;" ></div>
 											{% endif %}
-											<!-- one year -->
-											{% if "one_year_credit" in memberships %}
-											<div class="col-md-6 col-sm-6 col-xs-6" style="margin-top: -30px;">
-												<div class="pricing-info right">
-													<p style="font-size: 20px; padding-top: 50px;">
-														{% trans "ELSA PRO: 1 year membership" %}
-													</p>
-													<strong style="font-size: 40px;">{{ prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }}</strong><br />
-													{% if prices.discount_percent.one_year_credit %}
-													<del>{{ prices.base_prices.one_year_credit|intcomma:False }}</del><br />
-													{% endif %}
-													<button type="button" onclick="newSelectMembership('one_year')" class="select-package" style="background: #126E29;">
-													{% trans "BUY ELSA PRO 1 YEAR" %}
-													</button>
-													<section id="checklist" style="margin-left: -20px; margin-top: 20px; padding-bottom: 16px;">
-														<ul style="text-align:left;">
-															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">{% trans "ELSA Dictionary" %}</span></li>
-															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">{% trans "The lessons are always updated" %}</li>
-															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">{{elsa_info.number_of_lessons_format}}+ {% trans "lessons covering 37 topics" %}</li>
-															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">{% trans "Individual learning plan" %}</li>
-														</ul>
-													</section>
-												</div>
-											</div>
+											{% if forloop.counter == 4 and memberships|length_is:"5" %}
+												<div class="col-md-3 col-sm-3 col-xs-6" style="margin-top: 10px;margin-left: 20px;" ></div>
 											{% endif %}
-										</div>
-									</div>
-									<div class="row">
-										<div class="desktop">
-											<!-- 6-months -->
-											{% if "six_months_credit" in memberships %}
-											<div class="col-md-6 col-sm-6 col-xs-6" style="margin-top: 10px;" >
-												<div class="pricing-info left" >
-													<p style="font-size: 20px; padding-top: 50px;">
-														{% trans "ELSA PRO: 6 months membership" %}
-													</p>
-													<strong style="font-size: 40px;">{{ prices.discount_prices.six_months_credit|intcomma:False|currency:prices.currency }}</strong><br />
-													<button type="button" onclick="newSelectMembership('six_months')" class="select-package" style="background: #126E29;">
-														{% trans "BUY ELSA PRO 6 MONTHS" %}
-													</button>
-													<section id="checklist" style="margin-left: -20px; margin-top: 20px; padding-bottom: 16px;">
-														<ul style="text-align:left;">
-															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">{% trans "ELSA Dictionary" %}</span></li>
-															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">{% trans "The lessons are always updated" %}</li>
-															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">{{elsa_info.number_of_lessons_format}}+ {% trans "lessons covering 37 topics" %}</li>
-															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">{% trans "Individual learning plan" %}</li>
-														</ul>
-													</section>
-												</div>
-											</div>
-											{% else %}
-											<div class="col-md-3 col-sm-3 col-xs-6" style="margin-top: 10px;margin-left: 20px;" ></div>
-											{% endif %}
-											{% if "three_months_credit" in memberships %}
-											<!-- 3-months -->
-											<div class="col-md-6 col-sm-6 col-xs-6" style="margin-top: 10px;">
-												<div class="pricing-info right">
-													<p style="font-size: 20px; padding-top: 50px;">
-														{% trans "ELSA PRO: 3 months membership" %}
-													</p>
-													<strong style="font-size: 40px;">{{ prices.discount_prices.three_months_credit|intcomma:False|currency:prices.currency }}</strong><br />
-													<button type="button" onclick="newSelectMembership('three_months')" class="select-package" style="background: #126E29;">
-														{% trans "BUY ELSA PRO 3 MONTHS" %}
-													</button>
-													<section id="checklist" style="margin-left: -20px; margin-top: 20px; padding-bottom: 16px;">
-														<ul style="text-align:left;">
-															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">{% trans "ELSA Dictionary" %}</span></li>
-															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">{% trans "The lessons are always updated" %}</li>
-															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">{{elsa_info.number_of_lessons_format}}+ {% trans "lessons covering 37 topics" %}</li>
-															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">{% trans "Individual learning plan" %}</li>
-														</ul>
-													</section>
-												</div>
-											</div>
-											{% endif %}
+											{% endfor %}
+
 										</div>
 									</div>
 								</div>

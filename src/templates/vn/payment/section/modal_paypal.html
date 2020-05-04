@@ -56,22 +56,33 @@
 
 <script>
     {% autoescape off %}
-    const prices = {{prices}};
-    const order_description = {{order_description}};
+    var prices = {{prices}};
+    var order_description = {{order_description}};
     {% endautoescape %}
     //console.log(prices)
-    const LANGUAGE_CODE = "{{LANGUAGE_CODE|default:'vi'}}";
-    const lead_source = "{{lead_source}}"
+    var LANGUAGE_CODE = "{{LANGUAGE_CODE|default:'vi'}}";
+    var lead_source = "{{lead_source}}"
+    var map = {
+        'lifetime_membership': 'life_time',
+        'one_year_credit': 'one_year',
+        'six_months_credit': 'six_months',
+        'three_months_credit': 'three_months',
+        'one_month_credit': 'one_month',
+    }
     function newSelectMembership(package) {
         if(LANGUAGE_CODE == 'vi' || lead_source == 'AFF') {
-            return selectMembership(package);
+            var _package = package;
+            if (package in map) {
+                _package = map[package];
+            }
+            return selectMembership(_package);
         } else {
             paypal(package);
         }
         
     }
     function paypal(package) {
-        var membership = 'lifetime_membership';
+        var membership = package;
         if(package === 'one_year'){
             membership = 'one_year_credit';
         } else if(package === 'six_months'){
@@ -80,6 +91,8 @@
             membership = 'three_months_credit';
         } else if(package === 'one_month'){
             membership = 'one_month_credit';
+        } else if (package === 'life_time') {
+            membership = 'lifetime_membership';
         }
 
         var e=$(this).data("type");
