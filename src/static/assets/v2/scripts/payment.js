@@ -1,8 +1,7 @@
 jQuery(document).ready(function () {
-	console.log('=1212')
 	payment.init()
 })
-env = 'dev';  // change to dev when you want to test it local
+env = 'prod';  // change to dev when you want to test it local
 var STATIC_LINK = '/';
 if (env == 'dev') {
 	STATIC_LINK = '/static/';
@@ -39,7 +38,6 @@ payment.step1 = function (select_package, step2 = false) {
 	if (payment.canNextToStep2() && !step2) {
 		payment.step2()
 	} else {
-		console.log('!@#==>', STATIC_LINK)
 		popup.open('popup-step-1', '', new EJS({url: STATIC_LINK + 'assets/v2/tpl/step1.ejs'}).render(payment.information))
 	}
 
