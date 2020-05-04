@@ -86,11 +86,11 @@ class Plans:
             'usd': create_info([340.65, 36.62, 0, 11.05, 0])
         },
         'BASEIN': {
-            'lang': 'in',
+            'lang': 'hi',
             'currency': 'inr',
             'base_prices': create_info([25899, 3599, 3599, 1199, 499]),
-            'discount_percent': create_info([80, 0, 0, 0, 0]),
-            'discount_prices': create_info([5180, 3599, 3599, 1199, 499]),
+            'discount_percent': create_info([0, 0, 0, 0, 0]),
+            'discount_prices': create_info([25899, 3599, 3599, 1199, 499]),
             'usd': create_info([340.65, 47.35, 47.35, 15.77, 6.56])
         },
         'GLOBAL': {

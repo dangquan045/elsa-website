@@ -102,9 +102,23 @@
 							<a href="#dangki" class="btn buttonred scrollToDangKy">
 								{% trans "REGISTER NOW" %}
 							</a>
-							<p class="rednote"><strong>{% trans "Save up to 79% on fees today" %}
+							<p class="rednote"><strong>
+								{% if "lifetime_membership" in memberships %}
+									{% if prices.discount_percent.lifetime_membership %}
+										{% if prices.discount_percent.lifetime_membership == 79 %}
+											{% trans "Save up to 79% on fees today" %}
+										{% else %}
+											{% if LANGUAGE_CODE == 'vi' %}
+											{% trans "discount" %}<span class="rate"> {{ prices.discount_percent.lifetime_membership }}%</span>
+											{% else %}
+											<span class="rate">{{ prices.discount_percent.lifetime_membership }}%</span>{% trans "discount" %}
+											{% endif %}
+										{% endif %}
+									{% endif %}
+								{% endif %}
+
 								{% if show_discount_percent %}
-							</br>
+								</br>
 								{% blocktrans %}Use discount code {{show_discount}} to get another {{show_discount_percent}}% off{% endblocktrans %}
 								{% endif %}
 							</strong></p>
@@ -220,7 +234,7 @@
 					<h3>
 						<strong>{% trans "Don't be left behind, fulfill your dream with ELSA Speak!" %}</strong>
 					</h3>
-					<p class="greennote1"><strong>{% trans "Save up to 79% on fees today" %}</strong></p>
+					<!-- <p class="greennote1"><strong>{% trans "Save up to 79% on fees today" %}</strong></p> -->
 					<a href="#dangki" class="btn buttonred scrollToDangKy">
 						{% trans "REGISTER NOW" %}
 					</a>
@@ -434,7 +448,7 @@
 			</div>
 			<div class="row text-center">
 				<div class="col-md-12 col-xs-12">
-					<p class="greennote1"><strong>{% trans "Save up to 79% on fees today" %}</strong></p>
+					<!-- <p class="greennote1"><strong>{% trans "Save up to 79% on fees today" %}</strong></p> -->
 					<a href="#dangki" class="btn buttonred scrollToDangKy">
 						{% trans "REGISTER NOW" %}
 					</a>
@@ -518,7 +532,7 @@
 					{% if lead_source != 'AFF' %}
 					<div class="row text-center">
 						<div class="col-md-12 col-xs-12">
-							<p class="greennote1"><strong>{% trans "Save up to 79% on fees today" %}</strong></p>
+							<!-- <p class="greennote1"><strong>{% trans "Save up to 79% on fees today" %}</strong></p> -->
 							<a href="#dangki" class="btn buttonred scrollToDangKy">
 								{% trans "REGISTER NOW" %}
 							</a>
