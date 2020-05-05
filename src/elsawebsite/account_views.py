@@ -1,19 +1,10 @@
-import datetime
-import json
-import logging
-import gspread
-import os
-import requests
-from oauth2client.service_account import ServiceAccountCredentials
 from django.conf import settings
 from django.contrib.gis.geoip2 import GeoIP2
-from django.core.mail import send_mail
 from django.shortcuts import (redirect, render)
-from django.views.generic import TemplateView
 from django.views import View, defaults
 from django.http import (HttpResponse, HttpResponseRedirect, HttpResponseNotFound)
 from ratelimit.decorators import ratelimit
-
+from elsawebsite.utils import set_vi_language
 from elsawebsite.utils.notification import backend_notification
 from .utils.throttling import real_ip
 
@@ -53,14 +44,9 @@ def redeem(request, voucher, user_ip, session_token, country=''):
         response = requests.post(VOUCHER_URL, headers=headers)
     except:
         logger.exception(f'Redeem Voucher with voucher: {voucher} fail to request voucher server {headers}')
-        if country == 'VN':
-            return render(request, template_redeem,
-                          {'error': 'Xin lỗi, dịch vụ tạm thời gián đoạn, xin hãy quay lại sau!',
-                           'session_token': session_token})
-        else:
-            return render(request, template_redeem,
-                          {'error': 'Sorry, service is not available now, please comeback later!',
-                           'session_token': session_token})
+        return render(request, template_redeem,
+                      {'error': sorry_message,
+                       'session_token': session_token})
     logger.info(f'Redeem Voucher with voucher: {voucher} - header: {headers} - reponse: {response.text} {response.status_code}')
     if 200 <= response.status_code < 300:
         # if response.status_code == 202:
@@ -124,6 +110,7 @@ class LoginView(View):
 
     @ratelimit(key='ip', method='GET', rate=settings.DEFAULT_LIMIT_RATE, block=True)
     def get(self, request):
+        set_vi_language(request)
         self.country = get_ip(request)
         template_login, _ = self.get_template()
         return render(request, template_login, {'GOOGLE_RECAPTCHA_SITE_KEY': settings.GOOGLE_RECAPTCHA_SITE_KEY,
@@ -140,6 +127,7 @@ class LoginView(View):
 
     @ratelimit(key='ip', method='POST', rate=settings.DEFAULT_LIMIT_RATE, block=True)
     def post(self, request):
+        set_vi_language(request)
         self.country = get_ip(request)
         # Form Params
         email = request.POST.get('email')
@@ -210,6 +198,7 @@ class RedeemVoucherView(LoginView):
 
     @ratelimit(key='ip', method='POST', rate=settings.DEFAULT_LIMIT_RATE, block=True)
     def post(self, request):
+        set_vi_language(request)
         logger.info(f"RedeemVoucherView: {request.POST.dict()}")
         # Params to post to user server
         session_token = request.POST.get('session_token')
@@ -224,6 +213,7 @@ class RedeemVoucherView(LoginView):
 class SignUp(LoginView):
 
     def post(self, request):
+        set_vi_language(request)
         # form params
         username = request.POST.get('username')
         email = request.POST.get('email')
@@ -298,6 +288,7 @@ def resetPassword(request):
         return redirect('login')
 
     if request.method == 'POST':
+        set_vi_language(request)
         email = request.POST.get('email')
         server = request.POST.get('pw-server')
         country = get_ip(request)
@@ -330,12 +321,14 @@ def resetPassword(request):
 
 class ResetPassView(View):
     def get(self, request):
+        set_vi_language(request)
         hash = request.GET.get('h')
         if not hash:
             return redirect('login')
         return render(request, 'pages/reset-password.html', {"hash": hash})
 
     def post(self, request):
+        set_vi_language(request)
         hash = request.GET.get('h')
         server = request.GET.get('server')
         password = request.POST.get('password')
@@ -368,10 +361,12 @@ class Dashboard(View):
     captcha = True
 
     def get(self, request):
+        set_vi_language(request)
         return render(request, 'pages/user-dash.html', {'GOOGLE_RECAPTCHA_SECRET_KEY': settings.GOOGLE_RECAPTCHA_SITE_KEY,
                                                         'capcha': self.captcha})
 
     def post(self, request):
+        set_vi_language(request)
         # Form Params
         email = request.POST.get('email')
         password = request.POST.get('password')

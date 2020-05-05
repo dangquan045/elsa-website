@@ -12,7 +12,7 @@ from elsawebsite.utils.throttling import real_ip
 reader = GeoIP2(settings.GEOIP_PATH)
 logger = logging.getLogger('logdna')
 
-__all__ = ['MappingURLWeb', 'get_ip', 'get_ip_sum', 'set_vi_language', 'facebook_ids', 'get_device',
+__all__ = ['MappingURLWeb', 'get_ip', 'get_ip_sum', 'set_vi_language', 'facebook_ids', 'get_device', 'set_lang',
            'sitemap', 'sitemap_en', 'sitemap_ja', 'sitemap_vi', 'unsubscribe', 'markdown_template', 'ELSA_INFO']
 
 
@@ -93,6 +93,16 @@ def get_ip_sum(request):
     for i in ip_digits:
         sum += int(i)
     return sum
+
+
+def set_lang(request, lang=''):
+    if not lang:
+        set_vi_language(request)
+        request.LANGUAGE_CODE = request.session[translation.LANGUAGE_SESSION_KEY]
+    else:
+        translation.activate(lang)
+        request.session[translation.LANGUAGE_SESSION_KEY] = lang
+        request.LANGUAGE_CODE = lang
 
 
 def set_vi_language(request):
