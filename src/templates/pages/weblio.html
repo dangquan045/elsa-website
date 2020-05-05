@@ -137,12 +137,6 @@
         <ul class="navbar-nav flex-row ml-md-auto d-none d-md-flex"></ul>
         <a class="btn btn-success text-uppercase font-weight-bold" href="javascript:;" onclick="payment.step1()" data-toggle="modal">UPGRADE TO ELSA PRO</a>
     </header>
-    <!-- {% if discount_code == 'kinyuunikki' or discount_code == 'MATSUMOTO'%}
-    <div class="special_banner" style="background-color: #f2bb4e; text-align: center; padding:10px;font-size:32px; color: #335286;">
-        ELSA 4の誕生日を祝う特別オファー
-    </div>
-    {%endif%} -->
-    <!--  -->
     <section class="elsa-section section-pricing">
         
         <div class="container">
@@ -222,25 +216,15 @@
                     <div class="col-12 col-lg-6 order-lg-3 order-2">
                         <div class="item item-3 bg-white wow fadeInRight" data-wow-delay="0.5s">
                             <div class="elsa-sale-badge font-weight-bold text-uppercase bg-info">
-                                {% if discount_code == 'kinyuunikki' or discount_code == 'MATSUMOTO'%}
-                                <span class="rate">50%</span> オフ !
-                                {%else%}
                                 <span class="rate">20%</span> オフ !
-                                {%endif%}
                             </div>
                             <div class="elsa-pricing-info">
                                 <div class="name text-dark font-weight-semibold">
                                     ELSA PRO 年間会員
                                 </div>
-                                {% if discount_code == 'kinyuunikki' or discount_code == 'MATSUMOTO'%}
-                                <div class="sale-price text-info font-weight-bold">
-                                    ¥ 2900
-                                </div>
-                                {%else%}
                                 <div class="sale-price text-info font-weight-bold">
                                     ¥ 4720
                                 </div>
-                                {%endif%}
                                 
                                 <div class="original-price text-line-through text-secondary">
                                     ¥ 5900
@@ -459,22 +443,14 @@
                                     </div>
                                     <h4 class="subtitle font-weight-semibold mb-2">ELSA PRO 年間会員</h4>
                                     <div class="price clearfix">
-                                        {% if discount_code == 'kinyuunikki' or discount_code == 'MATSUMOTO'%}
-                                            <span class="sale-price text-info font-weight-bold float-left mr-2">¥ 2900</span>
-                                        {%else%}
-                                            <span class="sale-price text-info font-weight-bold float-left mr-2">¥ 4720</span>
-                                        {%endif%}
+                                        <span class="sale-price text-info font-weight-bold float-left mr-2">¥ 4720</span>
                                         <span class="original-price text-secondary text-line-through float-left">
 										¥ 5900</span>
 
                                     </div>
                                     <div class="text font-weight-semibold mt-1">
-                                        Saving
-                                        {% if discount_code == 'kinyuunikki' or discount_code == 'MATSUMOTO'%}
-                                            <span class="text-info">50%</span>
-                                        {%else%}
-                                            <span class="text-info">20%</span>
-                                        {%endif%}
+                                        Saving 
+                                        <span class="text-info">20%</span>
                                     </div>
                                 </a>
                             </div>
