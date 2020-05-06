@@ -7,7 +7,7 @@ from django.utils import translation
 from django.views import View
 
 from elsawebsite.baseviews import BaseView
-from elsawebsite.utils import ELSA_INFO, set_vi_language
+from elsawebsite.utils import ELSA_INFO, set_vi_language, set_lang
 from elsawebsite.discount_plan import DiscountFirst, ORDER_DESCRIPTION
 
 logger = logging.getLogger('logdna')
@@ -76,17 +76,8 @@ class BaseLandingView(BaseView):
     def get_lead_source(self, request):
         return request.GET.get('lead_source', self.lead_source) if settings.ENVIRON == 'PROD' else 'DEV-TEST'
 
-    def set_lang(self, request, lang=''):
-        if not lang:
-            set_vi_language(request)
-            request.LANGUAGE_CODE = request.session[translation.LANGUAGE_SESSION_KEY]
-        else:
-            translation.activate(lang)
-            request.session[translation.LANGUAGE_SESSION_KEY] = lang
-            request.LANGUAGE_CODE = lang
-
     def get(self, request):
-        self.set_lang(request, self.lang)
+        set_lang(request, self.lang)
         discount_code = self.get_discount_code(request)
         lead_source = self.get_lead_source(request)
         currency = self.currencies.get(request.LANGUAGE_CODE, self.currency)
