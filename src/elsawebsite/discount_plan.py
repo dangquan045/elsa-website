@@ -73,7 +73,7 @@ class Plans:
         'BASEJA': {
             'lang': 'ja',
             'currency': 'jpy',
-            'base_prices': create_info([54900, 8089, 3666, 1509, 538]),
+            'base_prices': create_info([54900, 5900, 3666, 1509, 538]),
             'discount_percent': create_info([79, 25, 0, 0, 0]),
             'discount_prices': create_info([10980, 5900, 3666, 1509, 538]),
         },
@@ -96,7 +96,7 @@ class Plans:
         'GLOBAL': {
             'lang': 'en',
             'currency': 'usd',
-            'base_prices': create_info([494.99, 74.99, 33.99, 13.99, 4.99]),
+            'base_prices': create_info([494.99, 44.99, 33.99, 13.99, 4.99]),
             'discount_percent': create_info([79, 25, 0, 0, 0]),
             'discount_prices': create_info([98.99, 59.99, 33.99, 13.99, 4.99]),
         },
@@ -114,12 +114,12 @@ class Plans:
         self.register_new_plan('INFID', 'BASEID')
         self.register_new_plan('INFIN', 'BASEIN')
         self.register_new_plan('INFJA', 'BASEJA',
-                               discount_percent=create_info([79, 50, 0, 0, 0]),
-                               discount_prices=create_info([10980, 2900, 3666, 1509, 538])
+                               discount_percent=create_info([79, 10, 0, 0, 0]),
+                               discount_prices=create_info([10980, 5310, 3666, 1509, 538])
                                )
         self.register_new_plan('INFEN', 'GLOBAL',
-                               discount_percent=create_info([79, 50, 0, 0, 0]),
-                               discount_prices=create_info([98.99, 22.49, 33.99, 13.99, 4.99])
+                               discount_percent=create_info([79, 10, 0, 0, 0]),
+                               discount_prices=create_info([98.99, 40.49, 33.99, 13.99, 4.99])
                                )
 
         self.register_new_plan('STUDENTVN', 'INFVN')
