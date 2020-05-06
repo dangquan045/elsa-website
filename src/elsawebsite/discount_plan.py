@@ -104,8 +104,8 @@ class Plans:
             'lang': 'en',
             'currency': 'usd',
             'base_prices': create_info([494.99, 44.99, 33.99, 13.99, 4.99]),
-            'discount_percent': create_info([79, 20, 0, 0, 0]),
-            'discount_prices': create_info([98.99, 35.99, 33.99, 13.99, 4.99]),
+            'discount_percent': create_info([79, 0, 0, 0, 0]),
+            'discount_prices': create_info([98.99, 44.99, 33.99, 13.99, 4.99]),
         },
     }
 
