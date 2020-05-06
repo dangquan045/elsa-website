@@ -363,7 +363,7 @@ class Dashboard(View):
     def get(self, request):
         set_vi_language(request)
         return render(request, 'pages/user-dash.html', {'GOOGLE_RECAPTCHA_SECRET_KEY': settings.GOOGLE_RECAPTCHA_SITE_KEY,
-                                                        'capcha': self.captcha})
+                                                        'captcha': self.captcha})
 
     def post(self, request):
         set_vi_language(request)
