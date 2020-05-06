@@ -45,7 +45,8 @@ REGION_NAME = "us-east-1" if DEBUG else "us-west-2"
 TABLE_NAME = "ghost-paypal-transactions" if DEBUG else "paypal-transactions"
 
 ALLOWED_HOSTS = ["*"]
-ADMINS = [("vien", "vien@elsanow.io")]
+ADMINS = [("vien", "vien@elsanow.io"), ('hung', 'hung.vu@elsanow.io')]
+MANAGERS = [("vien", "vien@elsanow.io"), ('hung', 'hung.vu@elsanow.io')]
 # GOOGLE RECAPTCHA KEYS
 GOOGLE_RECAPTCHA_SITE_KEY = "YOUR-PUBLIC-KEY"
 GOOGLE_RECAPTCHA_SECRET_KEY = "6Ld8TwcUAAAAAGPbWQztE6Lj48TY1zZcIAFZLwSH"
@@ -118,6 +119,7 @@ INSTALLED_APPS = [
 	# "django.middleware.clickjacking.XFrameOptionsMiddleware",
 # ]
 MIDDLEWARE = [
+	'django.middleware.common.BrokenLinkEmailsMiddleware',
 	'elsawebsite.utils.throttling.ReverseProxy',
 	'django.contrib.sessions.middleware.SessionMiddleware',
 	'django.middleware.locale.LocaleMiddleware',

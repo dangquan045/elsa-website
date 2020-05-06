@@ -156,17 +156,6 @@ class UpdateShipment(View):
             return HttpResponse(status=500)
 
 
-class Zoho(View):
-    def get(self, request):
-        return render(request, 'vn/giaohang.html')
-
-    def post(self, request):
-        record_id = request.POST.get('record_id')
-        street = request.POST.get('Street')
-        zoho.update_lead_street(record_id, street)
-        return render(request, 'vn/pay_now_payment.html')
-
-
 class Statistics(View):
     def get(self, request):
         return render(request, 'crm/login.html')

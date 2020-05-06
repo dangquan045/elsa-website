@@ -3,7 +3,6 @@ from elsawebsite import utilities_views
 
 urlpatterns = [
     # UTILITIES  -------------------------------------------------------------------------------------------------------
-    url(r"^zoho$", utilities_views.Zoho.as_view(), name="zoho"),
     url(r"^giaohang$", utilities_views.GiaoHang.as_view(), name="giaohang"),
     url(r"^updateshipment$", utilities_views.UpdateShipment.as_view(), name="updateshipment"),
     url(r"^statistics", utilities_views.Statistics.as_view(), name="statistics"),
