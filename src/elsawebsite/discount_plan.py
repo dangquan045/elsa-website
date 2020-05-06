@@ -74,7 +74,7 @@ class Plans:
             'lang': 'ja',
             'currency': 'jpy',
             'base_prices': create_info([54900, 5900, 3666, 1509, 538]),
-            'discount_percent': create_info([79, 25, 0, 0, 0]),
+            'discount_percent': create_info([79, 10, 0, 0, 0]),
             'discount_prices': create_info([10980, 5900, 3666, 1509, 538]),
         },
         'BASEID': {
@@ -97,7 +97,7 @@ class Plans:
             'lang': 'en',
             'currency': 'usd',
             'base_prices': create_info([494.99, 44.99, 33.99, 13.99, 4.99]),
-            'discount_percent': create_info([79, 25, 0, 0, 0]),
+            'discount_percent': create_info([79, 10, 0, 0, 0]),
             'discount_prices': create_info([98.99, 59.99, 33.99, 13.99, 4.99]),
         },
         'GLOBALAFF': {
