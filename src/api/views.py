@@ -93,9 +93,8 @@ class HealthChecker(View):
         })
         # construct main text
 
-        main_text = f'Error at {tm.strftime("%A, %d %b %Y %H:%M:%S +0000", tm.gmtime())}'
         data = {
-            'payload': json.dumps({'main_text': main_text, 'attachments': attachments}),
+            'payload': json.dumps({'text': '----------------', 'attachments': attachments}),
         }
         r = requests.post(webhook_url, data=data)
         pass
