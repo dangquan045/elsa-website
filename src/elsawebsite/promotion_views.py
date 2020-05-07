@@ -229,7 +229,7 @@ class AppSpecialCd4(View):
 		})
 
 
-class Promembership(View):
+class Promembership(View):		
 	def get(self, request):
 		language = translation.get_language()
 		if language == 'vi':
