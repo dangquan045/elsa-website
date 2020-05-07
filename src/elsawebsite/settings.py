@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/1.9/ref/settings/
 """
 import os
 import logging
+import re
 
 from .email_conf import *
 from django.utils.log import DEFAULT_LOGGING
@@ -358,3 +359,15 @@ LOGIN_REDIRECT_URL = '/internal/'
 SOCIAL_AUTH_GOOGLE_OAUTH2_KEY = '759693256780-opmv4tf2umlj84880j2945h2k3n9ptqe.apps.googleusercontent.com'  # CLient Key
 SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET = 'c-qQh5ZRUE2sqOz6J6tY8F9E' # Secret Key
 SOCIAL_AUTH_GOOGLE_WHITELISTED_DOMAINS = ['elsanow.io']
+
+IGNORABLE_500_URLS = [
+	re.compile(r'^/app/reset-password'),
+]
+
+IGNORABLE_404_URLS = [
+	re.compile(r'^/app/reset-password'),
+	re.compile(r'^/apple-touch-icon.*\.png$'),
+	re.compile(r'^/android-icon*\.png$'),
+	re.compile(r'^/favicon\.ico$'),
+	re.compile(r'^/robots\.txt$'),
+]

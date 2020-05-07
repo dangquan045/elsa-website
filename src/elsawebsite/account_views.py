@@ -16,6 +16,7 @@ logger = logging.getLogger('logdna')
 
 
 sorry_message = ugettext_lazy('Service is not available! We are sorry for this inconvenient. Please try again later.')
+not_found_message = ugettext_lazy('Sorry, we can not find your account, please try again later!')
 
 
 def redeem(request, voucher, user_ip, session_token, country=''):
@@ -346,13 +347,13 @@ class ResetPassView(View):
             "password": password
         }
         response = requests.post(LOGIN_URL, headers=headers, json=data)
+        country = get_ip(request)
+        template_login = 'pages/login_vn.html' if country == 'VN' else 'pages/login.html'
         if 500 <= response.status_code < 600:  # 5xx
             backend_notification(LOGIN_URL, response.status_code)
             # return defaults.server_error(request, template_name='500.html')
-            country = get_ip(request)
-            template_login = 'pages/login_vn.html' if country == 'VN' else 'pages/login.html'
             return render(request, template_login,
-                          {"error": sorry_message})
+                          {"error": sorry_message}, status=500)
         return HttpResponse(json.dumps({'status': response.status_code}), content_type='application/json',
                             status=response.status_code)
 
