@@ -3,6 +3,8 @@ import json
 import logging
 import csv
 import pytz
+from django.template import Template, RequestContext
+from django.template.response import TemplateResponse
 
 from dhl import utils as dhl
 from .utils import fpt, giaohang, zoho
@@ -46,10 +48,26 @@ class Logit(View):
         return HttpResponse(json.dumps({'message': message}), content_type='application/json')
 
 
-class TestZoho(View):
+wellcome_template = """
+{% if user.is_authenticated %}
+Hello {{ user.email }}
+<br> Your are logged in. Now you can continue with your request.<br>
+<a  class="nav-link" style="cursor:pointer;" href='/internal/logout/'>Logout</a>
+{% endif %}
+"""
+
+
+class Welcome(View):
+    def get(self, request):
+        template = Template(wellcome_template)
+        return HttpResponse(template.render(RequestContext(request)))
+
+
+class Login(View):
 
     def get(self, request):
-        return render(request, 'vn/pay_now_payment.html')
+        template = Template('<a href="{% url "social:begin" "google-oauth2" %}">Login with google</a>')
+        return HttpResponse(template.render(RequestContext(request)))
 
 
 class GiaoHang(View):

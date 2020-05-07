@@ -18,6 +18,7 @@ import logging
 from django.conf.urls.i18n import i18n_patterns
 from django.conf.urls import url, include
 from django.contrib import admin
+from django.contrib.auth.views import logout_then_login
 from django.http.response import HttpResponseRedirectBase, HttpResponseGone
 
 from elsawebsite import views, payment_views
@@ -45,7 +46,7 @@ urlpatterns = [
     url(r'^internal/', include('elsawebsite.urls_utilities')),
     url(r'^app/', include('elsawebsite.urls_account')),
     url(r'^covid19', include('elsawebsite.urls_covid19')),
-
+    url(r'^auth/', include('social_django.urls', namespace='social')),
     # url(r"^inf$", landing_views.LandingPageDiscount.as_view(), name="inf"),
     url(r"^student", landing_views.LandingPageStudent.as_view(), name="student"),
     url(r"^not-found", views.Page404View.as_view(), name="not-found"),
@@ -170,7 +171,7 @@ class AccountRedirectView(MyRedirectView):
 all_current_influencer = r"^aesla$|^maxip$|^cleversun$|^apc$|^asemlink$|^americanaccentcourse$|^ayni$|^bacduong$|^brazil$|^betteryou$|^chinguyen$|^choimirai$|^cindy$|^congbui$|^coquynh$|^dreamplex$|^ee$|^phil$|^eccyl$|^englishvlog$|^fptday$|^habac$|^haotruong$|^hienho$|^hoavan$|^hoctienganhnhanh$|^hoctienganhtrondoi$|^hotrovietluan$|^ieltsphucnguyen$|^idp$|^kennyn$|^khuyenhoc$|^kinyuunikki$|^kevinkien$|^lekhamart$|^learnwithtom$|^makeeasieryourlearning$|^mailam$|^mikaringojuice$|^moonesl$|^mynguyen$|^ngocbach$|^ngotongminhdat$|^nhitran$|^nikpeachey$|^openm$|^phatnguyen$|^santabanta$|^tienganhcothuy$|^techboxhindi$|^seanlaurence$|^sg$|^son$|^speakenglishfluently$|^talk2misslan$|^tienganhsieutoc$|^thaidinh$|^thanhlam$|^thaynamtienganh$|^tofluency$|^trangdang$|^trucquynh$|^triangleEnglish$|^tuhocIELTS9$|^clbsv$|^tu-hoc-noi-chuan-giong-my$|^tuvungcotloi$|^ucan$|^vacc2017$|^wao$|^welevn$|^willielts$|^hoclieumo$|^weblio$"
 all_current_promo = r"^seac$|^yournextu$|^appspecialnpl$|^appspecialnph$|^testappspecial$|^xmasspecial$|^appspecial$|^appspecial-cd3$|^appspecial-cd4$|^ceospecial$|^day7special$|^emailspecial$|^erg$|^holidayspecial$|^fbspecial$|^press$|^welcomespecial$|^welcomespecial-en$|^fbinbox|^appspecial-vn$|^ceospecial-vn$|^day7special-vn$|^elsasupersale-vn$|^emailspecial-vn$|^fbspecial-vn$|^holidaySpecial-vn$|^vipdeal-vn$|^e-e-learning$|^appspecial-en$|^ceospecial-en$|^day7special-en$|^emailspecial-en$|^falldeal$|^fbspecial-en$|^holidaySpecial-en$|^vipdeal$|^specialdeal$"
 all_current_payment = r"^momo-fix$|^payoo-fix$|^get-momo-url$|^get-payoo-form|^new-payment/thank-you/momo|^paypal1$|^new-payment/thank-you/paypal|^new-payment/thank-you/payoo|^quantity-payment|^payment$|^new-payment$|^new-payment-sendo$|^payment-noncod$|^payment-lead/(.*)$|^payment-deal/(.*)$|^ajax-payment|^ajax-global-lead|^ajax-check-lead|^check-payment|^validate-payment|^new-payment-discount$|^check-discount$|^check-discount-multi$|^check-discount-paypal$"
-all_current_internal =r"^zoho$|^giaohang$|^updateshipment$|^statistics|^check-lead|^ajax-filters|^redirect-view|^testzoho|^logit|^googlec7e62fe3a5ce64c9.html$|^googlec54ae7914c848522$"
+all_current_internal =r"^zoho$|^giaohang$|^updateshipment$|^statistics|^check-lead|^ajax-filters|^redirect-view|^logit|^googlec7e62fe3a5ce64c9.html$|^googlec54ae7914c848522$"
 all_app_related = r"^account$|^login$|^passwordReset$|^reset-password$|^redeem$|^kichhoat$|^signup$"
 
 urlpatterns += [
