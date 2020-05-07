@@ -55,6 +55,7 @@ USER elsa
 
 # Copy prepared sources directory from build stage
 COPY --from=build /usr/local /usr/local
+COPY --from=build /usr/bin/curl /usr/local/bin/curl
 COPY --from=build --chown=elsa  /elsa/website /elsa/website
 
 WORKDIR /elsa/website
