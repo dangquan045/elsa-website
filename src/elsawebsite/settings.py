@@ -45,7 +45,8 @@ REGION_NAME = "us-east-1" if DEBUG else "us-west-2"
 TABLE_NAME = "ghost-paypal-transactions" if DEBUG else "paypal-transactions"
 
 ALLOWED_HOSTS = ["*"]
-ADMINS = [("vien", "vien@elsanow.io")]
+ADMINS = [("vien", "vien@elsanow.io"), ('hung', 'hung.vu@elsanow.io')]
+MANAGERS = [("vien", "vien@elsanow.io"), ('hung', 'hung.vu@elsanow.io')]
 # GOOGLE RECAPTCHA KEYS
 GOOGLE_RECAPTCHA_SITE_KEY = "YOUR-PUBLIC-KEY"
 GOOGLE_RECAPTCHA_SECRET_KEY = "6Ld8TwcUAAAAAGPbWQztE6Lj48TY1zZcIAFZLwSH"
@@ -103,8 +104,8 @@ INSTALLED_APPS = [
 	"corsheaders",
 	"discount.apps.DiscountConfig",
 	"payoo.apps.PayooConfig",
+    'social_django',
 	"django.contrib.humanize"
-	# "axes",
 ]
 
 # MIDDLEWARE_CLASSES = [
@@ -118,6 +119,7 @@ INSTALLED_APPS = [
 	# "django.middleware.clickjacking.XFrameOptionsMiddleware",
 # ]
 MIDDLEWARE = [
+	'django.middleware.common.BrokenLinkEmailsMiddleware',
 	'elsawebsite.utils.throttling.ReverseProxy',
 	'django.contrib.sessions.middleware.SessionMiddleware',
 	'django.middleware.locale.LocaleMiddleware',
@@ -157,10 +159,19 @@ TEMPLATES = [
 				"django.template.context_processors.i18n",
 				"django.contrib.auth.context_processors.auth",
 				"django.contrib.messages.context_processors.messages",
+                'social_django.context_processors.backends',
+                'social_django.context_processors.login_redirect',
 			],
 		},
 	},
 ]
+
+AUTHENTICATION_BACKENDS = (
+    'social_core.backends.open_id.OpenIdAuth',  # for Google authentication
+    'social_core.backends.google.GoogleOpenId',  # for Google authentication
+    'social_core.backends.google.GoogleOAuth2',  # for Google authentication
+    'django.contrib.auth.backends.ModelBackend',
+)
 
 WSGI_APPLICATION = "elsawebsite.wsgi.application"
 
@@ -341,3 +352,9 @@ PROD_PROXY_COUNT   = 1
 RATELIMIT_ENABLE   = False
 NON_ZOHO_PREFIX = 'NONZOHO-'
 ENVIRON = 'PROD'
+SOCIAL_AUTH_URL_NAMESPACE = 'social'
+LOGIN_URL = '/internal/login/'
+LOGIN_REDIRECT_URL = '/internal/'
+SOCIAL_AUTH_GOOGLE_OAUTH2_KEY = '759693256780-opmv4tf2umlj84880j2945h2k3n9ptqe.apps.googleusercontent.com'  # CLient Key
+SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET = 'c-qQh5ZRUE2sqOz6J6tY8F9E' # Secret Key
+SOCIAL_AUTH_GOOGLE_WHITELISTED_DOMAINS = ['elsanow.io']
