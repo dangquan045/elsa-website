@@ -66,7 +66,7 @@ STAGING_DELETE_URL = STAGING_URL + "/api/v1/account"
 # if we dont do it since the traffic is then again redirected via cloudflare
 # the headers for x-forwarded-for and cf-connecting-ip  are sanitised
 PRODUCTION_URL = "https://prod-asia.elsanow.co/user"
-LOGIN_URL = PRODUCTION_URL + "/api/v1/account/login"
+APP_LOGIN_URL = PRODUCTION_URL + "/api/v1/account/login"
 CAPTCHA_URL = "https://www.google.com/recaptcha/api/siteverify"
 VOUCHER_URL = PRODUCTION_URL + "/voucher/"
 SIGNUP_URL = PRODUCTION_URL + "/api/v1/account"

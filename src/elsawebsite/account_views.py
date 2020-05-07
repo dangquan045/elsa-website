@@ -149,7 +149,7 @@ class LoginView(View):
             LOGIN_URL = settings.STAGING_LOGIN_URL
             TOKEN = settings.DEVELOPMENT_TOKEN
         else:
-            LOGIN_URL = settings.LOGIN_URL
+            LOGIN_URL = settings.APP_LOGIN_URL
             TOKEN = settings.PRODUCTION_TOKEN
         headers = {
             "x-access-token": TOKEN,
@@ -234,7 +234,7 @@ class SignUp(LoginView):
             TOKEN = settings.DEVELOPMENT_TOKEN
             LOGIN_URL = settings.STAGING_LOGIN_URL
         else:
-            LOGIN_URL = settings.LOGIN_URL
+            LOGIN_URL = settings.APP_LOGIN_URL
             SIGNUP_URL = settings.SIGNUP_URL
             TOKEN = settings.PRODUCTION_TOKEN
         headers = {"x-access-token": TOKEN, "X-Forwarded-For": user_ip, "cf-connecting-ip": user_ip}
@@ -394,7 +394,7 @@ class Dashboard(View):
             TOKEN = settings.DEVELOPMENT_TOKEN
             DELETE_URL = settings.STAGING_DELETE_URL
         else:
-            LOGIN_URL = settings.LOGIN_URL
+            LOGIN_URL = settings.APP_LOGIN_URL
             DOWNLOAD_DATA_URL = settings.DOWNLOAD_DATA_URL
             TOKEN = settings.PRODUCTION_TOKEN
             DELETE_URL = settings.DELETE_URL

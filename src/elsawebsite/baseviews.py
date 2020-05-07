@@ -568,7 +568,6 @@ class BaseLead(BaseView):
         membership = request.POST.get('membership', '')
         name = request.POST.get('name', '')
         phone = request.POST.get('phone', '')
-        memberships = request.POST.get('memberships', '')
         lead_source = request.POST.get('lead_source', self.lead_source_default)
         facebook_adset = request.POST.get('facebook_adset', '')
         discount_code = request.POST.get('discount_code', self.prefix_default)

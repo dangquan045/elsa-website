@@ -1,7 +1,10 @@
 from django.conf.urls import url, include
+from django.contrib.auth.decorators import login_required
+
 from api import views
 
 urlpatterns = [
+	url(r"^health-check", views.HealthChecker.as_view(), name="health-check"),
 	url(r"^getcode", views.FPTGetCode.as_view(), name="fptgetcode"),
 	url(r"^sms-hook", views.SMSFreeCode.as_view(), name="smscode"),
 	url(r"^webhook-zoho", views.WebhookZoho.as_view(), name="webhook-zoho"),
@@ -11,13 +14,13 @@ urlpatterns = [
 	url(r"^locations/provinces", views.LocationProvinceView.as_view(), name="location-provinces"),
 	url(r"^locations/district", views.LocationDistrictView.as_view(), name="location-district"),
 	url(r"^locations/wards", views.LocationWardView.as_view(), name="location-ward"),
-	url(r"^voucher-free$", views.ModelFreeVoucherView.as_view(), name="list-voucher-free"),
-	url(r"^voucher-free-null$", views.ModelFreeVoucherNullView.as_view(), name="list-voucher-free-null"),
+	url(r"^voucher-free$", login_required(views.ModelFreeVoucherView.as_view()), name="list-voucher-free"),
+	url(r"^voucher-free-null$", login_required(views.ModelFreeVoucherNullView.as_view()), name="list-voucher-free-null"),
 	url(r"^voucher-free-th$", views.ModelFreeVoucherThView.as_view(), name="list-voucher-free-th"),
 	url(r"^voucher-free-null-th$", views.ModelFreeVoucherNullThView.as_view(), name="list-voucher-free-null-th"),
-	url(r"^voucher-free-ja$", views.ModelFreeVoucherJaView.as_view(), name="list-voucher-free-ja"),
-	url(r"^voucher-free-null-ja$", views.ModelFreeVoucherNullJaView.as_view(), name="list-voucher-free-null-ja"),
-	url(r"^voucher-free-all$", views.ModelFreeVoucherAllView.as_view(), name="list-voucher-free-all"),
+	url(r"^voucher-free-ja$", login_required(views.ModelFreeVoucherJaView.as_view()), name="list-voucher-free-ja"),
+	url(r"^voucher-free-null-ja$", login_required(views.ModelFreeVoucherNullJaView.as_view()), name="list-voucher-free-null-ja"),
+	url(r"^voucher-free-all$", login_required(views.ModelFreeVoucherAllView.as_view()), name="list-voucher-free-all"),
 	url(r"^cron-gsheet$", views.GheetCron.as_view(), name="cron-gheet"),
 	url(r"^cron-unique-discount-code$", views.ClearUsingCron.as_view(), name="clear-using-flag"),
 	url(r"^cron-unique-discount-code-cod$", views.ClearUsingCronCOD.as_view(), name="clear-using-flag"),
