@@ -33,6 +33,7 @@ logger = logging.getLogger('django.request')
 
 
 urlpatterns = [
+    url(r'^favicon.ico$', RedirectView.as_view(url='/assets/ico.ico/favicon.ico')),
     url(r'^admin/', admin.site.urls),
     url(r'^i18n/', include('django.conf.urls.i18n')),
     url(r"^dhl/", include('dhl.urls')),

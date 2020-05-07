@@ -10,7 +10,7 @@ RUN apt-get update && \
     apt-get install -y \
                     --no-install-recommends \
                     --no-install-suggests \
-                    gcc autoconf libc6-dev curl && \
+                    gcc autoconf libc6-dev && \
     pip install --upgrade .
 
 WORKDIR /elsa/website
@@ -55,7 +55,6 @@ USER elsa
 
 # Copy prepared sources directory from build stage
 COPY --from=build /usr/local /usr/local
-COPY --from=build /usr/bin/curl /usr/local/bin/curl
 COPY --from=build --chown=elsa  /elsa/website /elsa/website
 
 WORKDIR /elsa/website
