@@ -10,7 +10,7 @@ RUN apt-get update && \
     apt-get install -y \
                     --no-install-recommends \
                     --no-install-suggests \
-                    gcc autoconf libc6-dev && \
+                    gcc autoconf libc6-dev curl && \
     pip install --upgrade .
 
 WORKDIR /elsa/website
