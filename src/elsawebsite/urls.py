@@ -90,6 +90,7 @@ urlpatterns = [
 
 urlpatterns += i18n_patterns(
     url(r"^$", views.Home.as_view(), name="home"),
+    url(r"^home$", views.Home.as_view(), name="home2"),
     url(_(r"^career/"), views.Careersv2.as_view(), name="careers"),
     url(_(r"^faq/"), views.Faqs.as_view(), name="faqs"),
     url(_(r"^introduce/"), views.About.as_view(), name="introduce"),
@@ -100,6 +101,7 @@ urlpatterns += i18n_patterns(
     url(r"^elsab2bsolution$", views.LandingPageB2BView.as_view(), name="elsab2bsolution"),
     url(_(r"^product-b2b/"), views.LandingPageB2BView.as_view(), name="product-b2b"),
     url(_(r"^product-learn-english-elsa-speak/"), views.Products.as_view(), name="product"),
+    url(_(r"^products/"), views.Products.as_view(), name="product"),
     # ----------------------------------------------------------------------------------------
     url(_(r"^promembership/"), promotion_views.Promembership.as_view(), name="promembership"),  # a link on home page
     # ----------------------------------------------------------------------------------------
