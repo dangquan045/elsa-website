@@ -1,6 +1,7 @@
 import csv
 import re
-import time
+import subprocess
+import time as tm
 
 import gspread
 import ast
@@ -58,6 +59,86 @@ class SmsService(BasePaymentViewVN):
         if len(phone_param) <= 11:
             return True
         return False
+
+
+class HealthChecker(View):
+    @staticmethod
+    def notify(url_path, status_code, message):
+        # pandora
+        webhook_url = 'https://hooks.slack.com/services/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'
+        # construct slack attachment detail fields
+        attachments = [
+            {
+                'title': 'Website Health Checker',
+                'color': 'danger',
+                'fields': [
+                    {
+                        "title": "Services",
+                        "value": url_path,
+                        "short": True,
+                    },
+                    {
+                        "title": "Status Code",
+                        "value": status_code,
+                        "short": True,
+                    }
+                ],
+            },
+
+        ]
+        attachments.append({
+            'color': 'danger',
+            'text': message + '\n @Khoa @Linh Luong  @louis (Hung Vu) @Duc Tran @Hong Tran @MinhPN',
+            'ts': tm.time(),
+        })
+        # construct main text
+
+        main_text = f'Error at {tm.strftime("%A, %d %b %Y %H:%M:%S +0000", tm.gmtime())}'
+        data = {
+            'payload': json.dumps({'main_text': main_text, 'attachments': attachments}),
+        }
+        r = requests.post(webhook_url, data=data)
+        pass
+
+    def get(self, request):
+        try:
+            lpr = subprocess.Popen(
+                ['curl', '-s', '-o', '/dev/null', '-w', '"%{http_code}"',
+                 'https://elsaspeak.com/vn'],
+                shell=False, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            res = lpr.communicate()
+            res = res[0].decode()
+            if res not in ('"200"', '"302"'):
+                self.notify('https://elsaspeak.com/vn', res,
+                            ':scream: Các anh dev đẹp giai ơi, '
+                            'em không vào dc https://elsaspeak.com/vn')
+                return HttpResponse(json.dumps({
+                    'job': 'finish 1',
+                }), content_type='application/json', status=200)
+
+            lpr = subprocess.Popen(
+                ['curl', '-s', '-o', '/dev/null', '-w', '"%{http_code}"',
+                 '-d', '"name=DEV TEST&phone=0814538798&email=hung.vu@elsanow.io&membership=lifetime_membership"',
+                 '-X', 'POST', 'https://elsaspeak.com/payment/new-payment',
+                 ]
+                , shell=False, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            res = lpr.communicate()[0].decode()
+            if res not in ('"200"', '"302"'):
+                self.notify('https://elsaspeak.com/payment/new-payment', res,
+                            ':scream: Các anh dev đẹp giai ơi, em không submit dc form')
+                return HttpResponse(json.dumps({
+                    'job': 'finish 2',
+                }), content_type='application/json', status=200)
+            self.notify('Website', '200', 'Website có vẻ vẫn ổn đó các anh giai.:beers:')
+            return HttpResponse(json.dumps({
+                'job': 'finish 3',
+            }), content_type='application/json', status=200)
+        except:
+            self.notify('Website', 500, ':scream: Unknown')
+            logger.exception('Health checker')
+            return HttpResponse(json.dumps({
+                'job': 'finish 4',
+            }), content_type='application/json', status=200)
 
 
 class FPTGetCode(SmsService):
@@ -751,7 +832,7 @@ class GheetCron(View):
         rows = Gsheet.get_fail_cases()
         for row in rows:
             try:
-                time.sleep(1)
+                tm.sleep(1)
                 func = getattr(GsheetWriter, row.function)
                 func(*json.loads(row.args), **json.loads(row.kwargs))
                 row.flag = True
