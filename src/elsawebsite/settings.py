@@ -47,7 +47,7 @@ TABLE_NAME = "ghost-paypal-transactions" if DEBUG else "paypal-transactions"
 
 ALLOWED_HOSTS = ["*"]
 ADMINS = [("vien", "vien@elsanow.io"), ('hung', 'hung.vu@elsanow.io')]
-MANAGERS = [("vien", "vien@elsanow.io"), ('hung', 'hung.vu@elsanow.io')]
+MANAGERS = [('hung', 'hung.vu@elsanow.io')]
 # GOOGLE RECAPTCHA KEYS
 GOOGLE_RECAPTCHA_SITE_KEY = "YOUR-PUBLIC-KEY"
 GOOGLE_RECAPTCHA_SECRET_KEY = "6Ld8TwcUAAAAAGPbWQztE6Lj48TY1zZcIAFZLwSH"
@@ -365,6 +365,7 @@ IGNORABLE_500_URLS = [
 ]
 
 IGNORABLE_404_URLS = [
+	re.compile(r'^/wp-content/'),
 	re.compile(r'^/app/reset-password'),
 	re.compile(r'^/apple-touch-icon.*\.png$'),
 	re.compile(r'^/android-icon*\.png$'),
