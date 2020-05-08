@@ -261,7 +261,7 @@ class SignUp(LoginView):
             except:
                 logger.exception(f'Fail to request signup server')
                 return self.error_case(request, sorry_message)
-            logger.info(f"Login {LOGIN_URL}, {headers} response:  {response.status_code}, {response.text}")
+            logger.info(f"Login {LOGIN_URL}, {headers} response:  {login_response.status_code}, {login_response.text}")
             # get session token to pass to voucher
             try:
                 session_token = json.loads(login_response.text)['session']
