@@ -66,7 +66,8 @@ class Welcome(View):
 class Login(View):
 
     def get(self, request):
-        template = Template('<a href="{% url "social:begin" "google-oauth2" %}">Login with google</a>')
+        template = Template('You need to login before you can continue to work <br>'
+                            '<a href="{% url "social:begin" "google-oauth2" %}">Login with google</a>')
         return HttpResponse(template.render(RequestContext(request)))
 
 

@@ -261,16 +261,23 @@ class SignUp(LoginView):
             except:
                 logger.exception(f'Fail to request signup server')
                 return self.error_case(request, sorry_message)
-            logger.info(f"Login {LOGIN_URL}, {headers} response:  {response.status_code}, {response.text}")
+            logger.info(f"Login {LOGIN_URL}, {headers} response:  {login_response.status_code}, {login_response.text}")
             # get session token to pass to voucher
-            session_token = json.loads(login_response.text)['session']
-            if country == 'VN':
-                context = {"welcome_message": "Chào mừng đã đến với Elsa!",
-                           "server": server, "session_token": session_token}
-            else:
-                context = {"welcome_message": "Welcome to Elsa!",
-                           "server": server, "session_token": session_token}
-            return render(request, template_redeem, context)
+            try:
+                session_token = json.loads(login_response.text)['session']
+                if session_token.strip() == '':
+                    logger.warning('Login signed-up-user return empty session')
+                    return redirect('login')
+                if country == 'VN':
+                    context = {"welcome_message": "Chào mừng đã đến với Elsa!",
+                               "server": server, "session_token": session_token}
+                else:
+                    context = {"welcome_message": "Welcome to Elsa!",
+                               "server": server, "session_token": session_token}
+                return render(request, template_redeem, context)
+            except:
+                logger.warning('Login signed-up-user return empty session')
+                return redirect('login')
         elif response.status_code == 409:
             _error = 'Tài khoản email đã được sử dụng trước đây, vui lòng đăng nhập' if country == 'VN' else 'Email already exists. Please sign in.'
             return render(request, template_login, {"error": _error})
