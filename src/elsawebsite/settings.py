@@ -365,6 +365,7 @@ IGNORABLE_500_URLS = [
 ]
 
 IGNORABLE_404_URLS = [
+	re.compile(r'^/wp-content/'),
 	re.compile(r'^/app/reset-password'),
 	re.compile(r'^/apple-touch-icon.*\.png$'),
 	re.compile(r'^/android-icon*\.png$'),
