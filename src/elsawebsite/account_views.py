@@ -219,7 +219,7 @@ class SignUp(LoginView):
         username = request.POST.get('username')
         email = request.POST.get('email')
         password = request.POST.get('password')
-        finish_onboard = request.POST.get('finish_onboard').lower() == 'true'
+        finish_onboard = request.POST.get('finish_onboard').lower() == 'true' if request.POST.get('finish_onboard') else False
         facebook_token = request.POST.get('facebook_token')
         request_type = request.POST.get('type')
         server = request.POST.get('server')
