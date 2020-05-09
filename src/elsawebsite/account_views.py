@@ -300,7 +300,16 @@ def resetPassword(request):
         email = request.POST.get('email')
         server = request.POST.get('pw-server')
         country = get_ip(request)
+
         template_login = 'pages/login_vn.html' if country == 'VN' else 'pages/login.html'
+
+        if email != "":
+            return render(request, template_login, {'error': ugettext_lazy('Missing email')})
+            
+        if not server:
+            return render(request, template_login,
+                          {"error": sorry_message})
+
         if server == "staging":
             PASSWORD_RESET_URL = settings.STAGING_PASSWORD_RESET_URL + email
             TOKEN = settings.DEVELOPMENT_TOKEN
