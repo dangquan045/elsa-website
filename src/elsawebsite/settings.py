@@ -52,7 +52,7 @@ MANAGERS = [('hung', 'hung.vu@elsanow.io')]
 GOOGLE_RECAPTCHA_SITE_KEY = "YOUR-PUBLIC-KEY"
 GOOGLE_RECAPTCHA_SECRET_KEY = "6Ld8TwcUAAAAAGPbWQztE6Lj48TY1zZcIAFZLwSH"
 # USER STAGING SERVER URLS
-STAGING_URL = "http://staging.k8s.elsanow.co/user"
+STAGING_URL = "http://staging.elsanow.co/user"
 STAGING_LOGIN_URL = STAGING_URL + "/api/v1/account/login"
 STAGING_VOUCHER_URL = STAGING_URL + "/voucher/"
 STAGING_PASSWORD_RESET_URL = STAGING_URL + "/api/v1/password/reset?e="
