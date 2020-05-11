@@ -393,8 +393,11 @@ class Dashboard(View):
 
     def get(self, request):
         set_vi_language(request)
-        return render(request, 'pages/user-dash.html', {'GOOGLE_RECAPTCHA_SECRET_KEY': settings.GOOGLE_RECAPTCHA_SITE_KEY,
-                                                        'captcha': self.captcha})
+        login_context = {
+            'GOOGLE_RECAPTCHA_SECRET_KEY': settings.GOOGLE_RECAPTCHA_SITE_KEY,
+            'captcha': self.captcha
+        }
+        return render(request, 'pages/user-dash.html', login_context)
 
     def post(self, request):
         set_vi_language(request)
@@ -405,6 +408,11 @@ class Dashboard(View):
         facebook_token = request.POST.get('facebook_token')
         server = request.POST.get('server')
         user_ip = real_ip(request)
+        login_context = {
+            'GOOGLE_RECAPTCHA_SECRET_KEY': settings.GOOGLE_RECAPTCHA_SITE_KEY,
+            'captcha': self.captcha,
+            'server': server
+        }
         # get google captcha
         if self.captcha:
             CAPTCHA_URL = settings.CAPTCHA_URL
@@ -436,47 +444,62 @@ class Dashboard(View):
             body = {"facebook_token": facebook_token}
             response = requests.post(LOGIN_URL, headers=headers, json=body)
             if response.status_code == 200:
-                session_token = json.loads(response.text)['session']
-                return render(request, 'pages/dashboard.html', {"session_token": session_token, "email": 'facebook',
-                                                                "facebook_token": facebook_token, "server": server})
+                try:
+                    session_token = json.loads(response.text)['session']
+                    if session_token.strip() == '':
+                        logger.warning('Login return empty session')
+                        login_context['error'] = sorry_message
+                        return render(request, 'pages/user-dash.html', login_context)
+                    return render(request, 'pages/dashboard.html',
+                                  {"session_token": session_token, "email": 'facebook',
+                                   "facebook_token": facebook_token, "server": server})
+                except:
+                    login_context['error'] = sorry_message
+                    return render(request, 'pages/user-dash.html', login_context)
             if 500 <= response.status_code < 600:  # 5xx
                 backend_notification(LOGIN_URL, response.status_code)
-                return render(request, 'pages/user-dash.html',
-                              {"error": sorry_message})
+                login_context['error'] = sorry_message
+                return render(request, 'pages/user-dash.html', login_context)
             else:  # or response.status_code == 404
-                error = 'Invalid email/password'
-                return render(request, 'pages/user-dash.html', {'error': error})
+                login_context['error'] = ugettext_lazy('Invalid email/password')
+                return render(request, 'pages/user-dash.html', login_context)
 
         # handle download data request
         elif request_type == 'downloadData':
             session_token = request.POST.get('session-token')
-            download_data_headers = {"x-access-token": TOKEN,  "x-session-token": session_token,
-                                        "X-Forwarded-For": user_ip,
-                                        "cf-connecting-ip": user_ip}
+            if session_token.strip() == '':
+                login_context['error'] = sorry_message
+                return render(request, 'pages/user-dash.html', login_context)
+            download_data_headers = {"x-access-token": TOKEN,
+                                     "x-session-token": session_token,
+                                     "X-Forwarded-For": user_ip,
+                                     "cf-connecting-ip": user_ip}
             response = requests.get(DOWNLOAD_DATA_URL + email, headers=download_data_headers)
 
             if response.status_code == 202:
                 return render(request, 'pages/dashboard.html',
-                              {"success_msg": "A link to download your data has been sent to your email.",
+                              {"success_msg": ugettext_lazy("A link to download your data has been sent to your email"),
                                "display": "none"})
             if 500 <= response.status_code < 600:  # 5xx
                 backend_notification(LOGIN_URL, response.status_code)
+                login_context['error'] = sorry_message
                 return render(request, 'pages/user-dash.html',
                               {"error": sorry_message})
             else:  # or response.status_code == 404
-                return render(request, 'pages/user-dash.html',
-                              {"error": "An error has occured. Please log in and try again."})
+                login_context['error'] = sorry_message
+                return render(request, 'pages/user-dash.html', login_context)
 
         # handle delete request form. This elif allows using post as a faux delete request
         elif request_type == 'delete':
             session_token = request.POST.get('session-token')
+            if session_token.strip() == '':
+                login_context['error'] = sorry_message
+                return render(request, 'pages/user-dash.html', login_context)
             facebook_token = request.POST.get('facebook_token')
-            # password = request.POST.get('password')
-            # email = request.POST.get('email')
-            # print ('delete email', email)
-            delete_headers = {"x-access-token": TOKEN, "x-session-token": session_token,
-                                        "X-Forwarded-For": user_ip,
-                                        "cf-connecting-ip": user_ip}
+            delete_headers = {"x-access-token": TOKEN,
+                              "x-session-token": session_token,
+                              "X-Forwarded-For": user_ip,
+                              "cf-connecting-ip": user_ip}
             logger.debug("delete_headers", delete_headers)
             if email == 'facebook':
                 body = {"type": "facebook", "facebook_token": facebook_token}
@@ -484,15 +507,16 @@ class Dashboard(View):
                 body = {"email": email, "password": password}
             response = requests.delete(DELETE_URL, headers=delete_headers, json=body)
             logger.info(f"Delete Body:  {body} delete_headers {delete_headers} Response from delete: {response.text}, {response.status_code}")
-            success_msg = "Your account was successfully deleted. If you changed your mind, please sign up again."
+            success_msg = ugettext_lazy("Your account was successfully deleted. If you changed your mind, please sign up again.")
             if response.status_code == 200:
                 return render(request, 'pages/login.html', {"error": success_msg})
             if 500 <= response.status_code < 600:  # 5xx
                 backend_notification(LOGIN_URL, response.status_code)
-                return render(request, 'pages/user-dash.html',
-                              {"error": sorry_message})
+                login_context['error'] = sorry_message
+                return render(request, 'pages/user-dash.html', login_context)
             else:  # or response.status_code == 404
-                return render(request, 'pages/user-dash.html', {"error": "Your account was not deleted. Please try again."})
+                login_context['error'] = ugettext_lazy('Your account was not deleted. Please try again.')
+                return render(request, 'pages/user-dash.html', login_context)
 
         # regular email and password flow
         else:
@@ -501,15 +525,20 @@ class Dashboard(View):
             response = requests.post(LOGIN_URL, headers=headers, json=body)
             if response.status_code == 200:
                 session_token = json.loads(response.text)['session']
-                # check if captcha is valid
+                if session_token.strip() == '':
+                    login_context['error'] = sorry_message
+                    return render(request, 'pages/user-dash.html', login_context)
                 if result:
-                    return render(request, 'pages/dashboard.html', {"session_token": session_token, "email": email,
-                                                                    "password": password, "server": server})
+                    return render(request, 'pages/dashboard.html',
+                                  {"session_token": session_token, "email": email,
+                                   "password": password, "server": server})
                 else:
-                    return render(request, 'pages/user-dash.html', {"error": "Only humans allowed!", "server": server})
+                    login_context['error'] = ugettext_lazy('Only humans allowed!')
+                    return render(request, 'pages/user-dash.html', login_context)
             if 500 <= response.status_code < 600:  # 5xx
                 backend_notification(LOGIN_URL, response.status_code)
-                return render(request, 'pages/user-dash.html',
-                              {"error": sorry_message})
+                login_context['error'] = sorry_message
+                return render(request, 'pages/user-dash.html', login_context)
             else:  # or response.status_code == 404
-                return render(request, 'pages/user-dash.html', {"error": "Invalid email/password.", "server": server})
+                login_context['error'] = ugettext_lazy('Invalid email/password')
+                return render(request, 'pages/user-dash.html', login_context)
