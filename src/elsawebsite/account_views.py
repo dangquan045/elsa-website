@@ -66,6 +66,9 @@ def redeem(request, voucher, user_ip, session_token, country=''):
                 return render(request, template_login,
                               {'error': ugettext_lazy('Guest user are not allowed to perform '
                                                       'this action, please login again!')})
+            elif 'Invalid elsa auth credentials' in error:
+                return render(request, template_login,
+                              {'error': ugettext_lazy('Losing session, please login again!')})
             else:
                 logger.warning('Redeem voucher: unexpected case')
         # customize message
