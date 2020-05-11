@@ -23,11 +23,14 @@ def redeem(request, voucher, user_ip, session_token, country=''):
     logger.info(f'Redem voucher {voucher} - ip: {user_ip} - session_token: {session_token}')
     template_redeem = 'pages/redeem_vn.html' if country == 'VN' else 'pages/redeem.html'
     template_login = 'pages/login_vn.html' if country == 'VN' else 'pages/login.html'
-    if not voucher:
-        return render(request, template_redeem, {'error': ugettext_lazy('Missing voucher'),
-                                                 'session_token': session_token})
+    server = request.POST.get('server')
     if not session_token:
-        return render(request, template_login, {'error': ugettext_lazy('Losing session, please login again!')})
+        return render(request, template_login,
+                      {'error': ugettext_lazy('Losing session, please login again!')})
+    session_context = {"server": server, "session_token": session_token}
+    if not voucher:
+        session_context['error'] = ugettext_lazy('Missing voucher')
+        return render(request, template_redeem, session_context)
 
     server = request.POST.get('server')
     if server == 'staging':
@@ -45,9 +48,8 @@ def redeem(request, voucher, user_ip, session_token, country=''):
         response = requests.post(VOUCHER_URL, headers=headers)
     except:
         logger.exception(f'Redeem Voucher with voucher: {voucher} fail to request voucher server {headers}')
-        return render(request, template_redeem,
-                      {'error': sorry_message,
-                       'session_token': session_token})
+        session_context['error'] = sorry_message
+        return render(request, template_redeem, session_context)
     logger.info(f'Redeem Voucher with voucher: {voucher} - header: {headers} - reponse: {response.text} {response.status_code}')
     if 200 <= response.status_code < 300:
         # if response.status_code == 202:
@@ -61,8 +63,9 @@ def redeem(request, voucher, user_ip, session_token, country=''):
         except:
             error = response.text
             if 'Guest user are not allowed to perform this action' in error:
-                return render(request, template_login, {'error': ugettext_lazy('Guest user are not allowed to perform '
-                                                                               'this action, please login again!')})
+                return render(request, template_login,
+                              {'error': ugettext_lazy('Guest user are not allowed to perform '
+                                                      'this action, please login again!')})
             else:
                 logger.warning('Redeem voucher: unexpected case')
         # customize message
@@ -78,17 +81,18 @@ def redeem(request, voucher, user_ip, session_token, country=''):
         elif 'do not exist' in error:
             if country == 'VN':
                 error = f"Mã kích hoạt {voucher} không tồn tại."
-        return render(request, template_redeem, {'error': error, 'session_token': session_token})
+        session_context['error'] = error
+        return render(request, template_redeem, session_context)
     elif 500 <= response.status_code < 600:  # 5xx
         backend_notification(VOUCHER_URL, response.status_code)
-        # return defaults.server_error(request, template_name='500.html')
-        return render(request, template_redeem, {"error": sorry_message})
+        session_context['error'] = sorry_message
+        return render(request, template_redeem, session_context)
     else:  # or response.status_code == 404
         if country == 'VN':
-            context = {'error': "Mã kích hoạt không chính xác", 'session_token': session_token}
+            session_context['error'] = 'Mã kích hoạt không chính xác'
         else:
-            context = {'error': "Invalid Code", 'session_token': session_token}
-        return render(request, template_redeem, context)
+            session_context['error'] = 'Invalid Code'
+        return render(request, template_redeem, session_context)
 
 
 class LoginView(View):
@@ -176,12 +180,20 @@ class LoginView(View):
             return self.error_case(request, sorry_message)
         logger.info(f"Login {LOGIN_URL}, {headers} response:  {response.status_code}, {response.text}")
         if response.status_code == 200:
-            session_token = json.loads(response.text)['session']
-            # check if voucher exists in hidden field
-            if voucher != "":
-                return redeem(request, voucher, user_ip, session_token, country=country)
-            # render redeem form after login
-            return render(request, template_redeem, {"session_token": session_token, "server": server})
+            try:
+                session_token = json.loads(response.text)['session']
+                # check if voucher exists in hidden field
+                if session_token.strip() == '':
+                    logger.warning('Login return empty session')
+                    return redirect('login')
+                session_context = {"server": server, "session_token": session_token}
+                if voucher != "":
+                    return redeem(request, voucher, user_ip, session_token, country=country)
+                # render redeem form after login
+                return render(request, template_redeem, session_context)
+            except:
+                logger.warning('Login return empty session')
+                return redirect('login')
         elif 500 <= response.status_code < 600:  # 5xx
             backend_notification(LOGIN_URL, response.status_code)
             # return defaults.server_error(request, template_name='500.html')
@@ -268,13 +280,12 @@ class SignUp(LoginView):
                 if session_token.strip() == '':
                     logger.warning('Login signed-up-user return empty session')
                     return redirect('login')
+                session_context = {"server": server, "session_token": session_token}
                 if country == 'VN':
-                    context = {"welcome_message": "Chào mừng đã đến với Elsa!",
-                               "server": server, "session_token": session_token}
+                    session_context['welcome_message'] = 'Chào mừng đã đến với Elsa!'
                 else:
-                    context = {"welcome_message": "Welcome to Elsa!",
-                               "server": server, "session_token": session_token}
-                return render(request, template_redeem, context)
+                    session_context['welcome_message'] = 'Welcome to Elsa!'
+                return render(request, template_redeem, session_context)
             except:
                 logger.warning('Login signed-up-user return empty session')
                 return redirect('login')
