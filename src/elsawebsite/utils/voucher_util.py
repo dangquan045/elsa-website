@@ -24,9 +24,10 @@ def get_reserved_voucher(prefix, credit, price, quantity):
         max_provide = min(available, int(quantity))
         if max_provide > 0:
             for i in range(max_provide):
-                rows[i].flag = True
-                rows[i].save()
-                vouchers.append(rows[0].voucher)
+                _ = rows[i]
+                _.flag = True
+                _.save()
+                vouchers.append(_.voucher)
     except:
         logger.exception('get_reserved_voucher')
         pass
