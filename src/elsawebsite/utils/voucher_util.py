@@ -31,6 +31,7 @@ def get_reserved_voucher(prefix, credit, price, quantity):
     except:
         logger.exception('get_reserved_voucher')
         pass
+    logger.warning(f'get reserved vouchers {vouchers}')
     return vouchers
 
 
