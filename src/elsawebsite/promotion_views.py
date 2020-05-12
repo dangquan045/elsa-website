@@ -323,6 +323,7 @@ class CEOSpecialEN(View):
 			'facebook_ids': facebook_ids(),
 			'country': country,
 			'elsa_info': ELSA_INFO,
+			'lead_source': 'ceospecial'
 		})
 
 
@@ -371,6 +372,7 @@ class Day7SpecialEN(View):
 			'facebook_ids': facebook_ids(),
 			'country': country,
 			'elsa_info': ELSA_INFO,
+			'lead_source': 'day7special'
 		})
 
 
@@ -441,6 +443,7 @@ class EmailSpecialEN(View):
 			'facebook_ids': facebook_ids(),
 			'country': country,
 			'elsa_info': ELSA_INFO,
+			'lead_source': 'emailspecial'
 		})
 
 
@@ -575,6 +578,7 @@ class HolidaySpecial(View):
 			'facebook_ids': facebook_ids(),
 			'country': country,
 			'elsa_info': ELSA_INFO,
+			'lead_source': 'holidayspecial'
 		})
 
 
