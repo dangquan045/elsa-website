@@ -34,13 +34,15 @@ def get_reserved_voucher(prefix, credit, price, quantity):
 
 
 @pf.run_async_in_thread
-def save_reserved_voucher(membership, quantity, discount_percent, discount_code, amt, reserve_amount=20):
+def save_reserved_voucher(membership, quantity, discount_percent, discount_code, amt, reserve_amount=20,
+                          prevent_multiple_free=False):
     try:
         rows_count = Voucher.get(discount_code, membership, amt).count()
         # if amt == 0:
         #     reserve_amount = 50
         if rows_count < reserve_amount:
-            code = get_voucher_new(membership, quantity, discount_percent, discount_code, amt)
+            code = get_voucher_new(membership, quantity, discount_percent, discount_code, amt,
+                                   prevent_multiple_free=prevent_multiple_free)
             return Voucher.new('1', code, membership, discount_code, amt)  # auto duplicate
     except:
         logger.exception('save_reserved_voucher')
@@ -174,7 +176,8 @@ def get_voucher(session_token, voucher_json):
         return []
 
 
-def get_voucher_new(membership, quantity, discount_percent, discount_code, amt, expire_at='30180914', is_new=False):
+def get_voucher_new(membership, quantity, discount_percent, discount_code, amt, expire_at='30180914', is_new=False,
+                    prevent_multiple_free=False):
     # return  get_voucher(get_session_token(), get_voucher_json(membership, quantity, discount_percent, discount_code, amt, expire_at=expire_at, is_new=is_new))
     payload = {
         "name": "automated_voucher",
@@ -190,7 +193,8 @@ def get_voucher_new(membership, quantity, discount_percent, discount_code, amt, 
         "price": float(amt),
         'only_new_users': is_new
     }
-    
+    if prevent_multiple_free:
+        payload['prevent_multiple_free'] = True
     signature = hmac.new(settings.VOUCHER_SECRET_KEY.encode(),
                          json.dumps(payload).encode(), hashlib.sha256).hexdigest()
     url = settings.NEW_VOUCHER_CREATION_URL
@@ -221,10 +225,14 @@ def gen_voucher_list_v0(membership, quantity, discount_percent, discount_code, a
     return {membership: voucher_list}
 
 
-def gen_voucher_list(membership, quantity, discount_percent, discount_code, amt, expire_at='30180914', is_new=False):
+def gen_voucher_list(membership, quantity, discount_percent, discount_code, amt, expire_at='30180914', is_new=False,
+                     prevent_multiple_free=False):
     try:
-        save_reserved_voucher(membership, quantity, discount_percent, discount_code, amt)  # duplicate voucher
-        return {membership: get_voucher_new(membership, quantity, discount_percent, discount_code, amt, expire_at=expire_at, is_new=is_new)}
+        save_reserved_voucher(membership, quantity, discount_percent, discount_code, amt,
+                              prevent_multiple_free=prevent_multiple_free)  # duplicate voucher
+        return {membership: get_voucher_new(membership, quantity, discount_percent, discount_code, amt,
+                                            expire_at=expire_at, is_new=is_new,
+                                            prevent_multiple_free=prevent_multiple_free)}
     except Exception as e:
         logger.warning('Voucher service unavailable, try to get reserved vouchers')
         vouchers = get_reserved_voucher(discount_code, membership, amt, quantity)
