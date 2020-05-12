@@ -314,13 +314,13 @@ def resetPassword(request):
 
     if request.method == 'POST':
         set_vi_language(request)
-        email = request.POST.get('email')
+        email = request.POST.get('email').strip()
         server = request.POST.get('pw-server')
         country = get_ip(request)
 
         template_login = 'pages/login_vn.html' if country == 'VN' else 'pages/login.html'
 
-        if email != "":
+        if not email:
             return render(request, template_login, {'error': ugettext_lazy('Missing email')})
             
         if not server:
