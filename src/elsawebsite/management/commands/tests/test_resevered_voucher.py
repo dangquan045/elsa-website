@@ -12,4 +12,4 @@ class Command(BaseCommand):
         print(voucher_util.get_reserved_voucher('APPEN01',
                                                 'one_year_credit',
                                                 35.99,
-                                                2))
+                                                1))

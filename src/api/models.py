@@ -74,7 +74,7 @@ class Voucher(models.Model):
     last_modified = models.DateTimeField(auto_now=True)
 
     def __str__(self):
-        return f'{self.code}'
+        return f'{self.voucher}'
 
     @classmethod
     def get(cls, prefix, membership, price):
