@@ -322,10 +322,6 @@ def resetPassword(request):
 
         if not email:
             return render(request, template_login, {'error': ugettext_lazy('Missing email')})
-            
-        if not server:
-            return render(request, template_login,
-                          {"error": sorry_message})
 
         if server == "staging":
             PASSWORD_RESET_URL = settings.STAGING_PASSWORD_RESET_URL + email
