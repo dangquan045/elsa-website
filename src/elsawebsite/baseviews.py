@@ -256,7 +256,7 @@ class BasePaymentView(BaseView):
         d = timezone.now() + datetime.timedelta(days=2)
         expire_at = d.strftime('%Y%m%d')
         voucher_dict = voucher_util.gen_voucher_list(membership_param, quantity, discount_percent, discount_code, amt,
-                                                     expire_at=expire_at, is_new=is_new)
+                                                     expire_at=expire_at, is_new=is_new, prevent_multiple_free=True)
         return BasePaymentView.list_from_dict(voucher_dict, False)
 
     @staticmethod

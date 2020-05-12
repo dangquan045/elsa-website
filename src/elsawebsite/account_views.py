@@ -72,6 +72,9 @@ def redeem(request, voucher, user_ip, session_token, country=''):
             else:
                 logger.warning('Redeem voucher: unexpected case')
         # customize message
+        if 'Not able to redeem multiple FREE vouchers' in error:
+            error = f'Bạn đã kích hoạt một mã miễn phí gần đây, không thể kích hoạt thêm' if country == 'VN' \
+                else f"Sorry, you already redeem a free voucher recently, you can not redeem more"
         if 'depleted' in error:
             error = f'Mã kích hoạt {voucher} không chính xác hoặc đã hết hạn' if country == 'VN'\
                 else f"Invalid Code or expired {voucher}"
@@ -101,6 +104,10 @@ def redeem(request, voucher, user_ip, session_token, country=''):
 class LoginView(View):
     country = ''
     captcha = False
+    captcha_context = {
+        'GOOGLE_RECAPTCHA_SITE_KEY': settings.GOOGLE_RECAPTCHA_SITE_KEY,
+        'captcha': captcha
+    }
 
     def check_capcha(self, request):
         if self.captcha:
@@ -121,17 +128,16 @@ class LoginView(View):
         set_vi_language(request)
         self.country = get_ip(request)
         template_login, _ = self.get_template()
-        return render(request, template_login, {'GOOGLE_RECAPTCHA_SITE_KEY': settings.GOOGLE_RECAPTCHA_SITE_KEY,
-                                                'captcha': self.captcha})
+        return render(request, template_login, {**self.captcha_context})
 
     def get_template(self):
         template_login = 'pages/login_vn.html' if self.country == 'VN' else 'pages/login.html'
         template_redeem = 'pages/redeem_vn.html' if self.country == 'VN' else 'pages/redeem.html'
         return template_login, template_redeem
 
-    def error_case(self, request, message):
+    def error_case(self, request, message=sorry_message):
         template_login, _ = self.get_template()
-        return render(request, template_login, {'error': message})
+        return render(request, template_login, {'error': message, **self.captcha_context})
 
     @ratelimit(key='ip', method='POST', rate=settings.DEFAULT_LIMIT_RATE, block=True)
     def post(self, request):
@@ -145,7 +151,7 @@ class LoginView(View):
         server = request.POST.get('server')
         facebook_token = request.POST.get('facebook_token')
         country = self.country
-        template_login, template_redeem = self.get_template()
+        _, template_redeem = self.get_template()
 
         # user_ip based on utils/throttling.py
         user_ip = real_ip(request)
@@ -199,15 +205,14 @@ class LoginView(View):
                 return redirect('login')
         elif 500 <= response.status_code < 600:  # 5xx
             backend_notification(LOGIN_URL, response.status_code)
-            # return defaults.server_error(request, template_name='500.html')
-            return render(request, template_login, {'error': sorry_message})
+            return self.error_case(request, sorry_message)
 
         else:  # or response.status_code == 404
             if country == 'VN':
                 error = 'Không đúng email hoặc mật khẩu đăng nhập'
             else:
                 error = 'Invalid email/password'
-            return render(request, template_login, {'error': error})
+            return self.error_case(request, error)
 
 
 class RedeemVoucherView(LoginView):
@@ -240,8 +245,7 @@ class SignUp(LoginView):
         server = request.POST.get('server')
         user_ip = real_ip(request)
         country = get_ip(request)
-        template_login = 'pages/login_vn.html' if country == 'VN' else 'pages/login.html'
-        template_redeem = 'pages/redeem_vn.html' if country == 'VN' else 'pages/redeem.html'
+        _, template_redeem = self.get_template()
         if not self.check_capcha(request):
             return self.error_case(request, ugettext_lazy('Invalid captcha'))
         # change urls and tokens there's a server params in url
@@ -294,15 +298,14 @@ class SignUp(LoginView):
                 return redirect('login')
         elif response.status_code == 409:
             _error = 'Tài khoản email đã được sử dụng trước đây, vui lòng đăng nhập' if country == 'VN' else 'Email already exists. Please sign in.'
-            return render(request, template_login, {"error": _error})
+            return self.error_case(request, _error)
         elif 500 <= response.status_code < 600:  # 5xx
             backend_notification(SIGNUP_URL, response.status_code)
             # return defaults.server_error(request, template_name='500.html')
-            return render(request, template_login,
-                          {"error": sorry_message})
+            return self.error_case(request, sorry_message)
         else:  # or response.status_code == 404
             _error = 'Vui lòng thử lại mà không có ký tự đặc biệt trong mật khẩu của bạn' if country == 'VN' else 'Please try again without special characters in your password'
-            return render(request, template_login, {"error": _error})
+            return self.error_case(request, _error)
 
 
 def resetPassword(request):
