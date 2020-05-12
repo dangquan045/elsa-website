@@ -565,7 +565,7 @@ class BaseLead(BaseView):
 
     def handle_registration_form(self, request):
         email = request.POST.get('email', '')
-        membership = request.POST.get('membership', '')
+        membership = request.POST.get('membership', 'lifetime_membership')
         name = request.POST.get('name', '')
         phone = request.POST.get('phone', '')
         lead_source = request.POST.get('lead_source', self.lead_source_default)

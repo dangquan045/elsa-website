@@ -194,7 +194,6 @@ class DiscountFirst:
 
     def get(self, membership):
         lang = self.plan['lang']
-        membership = membership if membership else 'lifetime_membership'
         return {
             'membership': membership,
             'order_description': ORDER_DESCRIPTION.get(lang, ORDER_DESCRIPTION['en'])[membership],
