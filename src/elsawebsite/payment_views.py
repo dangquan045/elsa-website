@@ -137,8 +137,11 @@ class NewPayPal(BasePaymentView):
             logger.warning(f'Paypal fail case uncompleted: {request.GET.dict()}')
             return self.fail_case(request)
         paypal_data = self.get_paypal_data(tx)
+        if not paypal_data:
+            logger.warning(f'empty paypal data with tx {tx}')
+            return self.fail_case(request)
         if not self.is_match(paypal_data, amt, order_no, membership, currency, signature):
-            logger.info('paypal_data', paypal_data)
+            logger.info(f'paypal_data {paypal_data}')
             logger.warning(f'Paypal fail case not matched: {request.GET.dict()}')
             return self.fail_case(request)
         crm_id, session = payment_portal.PayPalTweak.get_user_info(order_no)

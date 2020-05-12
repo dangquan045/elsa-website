@@ -41,9 +41,9 @@ def save_reserved_voucher(membership, quantity, discount_percent, discount_code,
         # if amt == 0:
         #     reserve_amount = 50
         if rows_count < reserve_amount:
-            code = get_voucher_new(membership, quantity, discount_percent, discount_code, amt,
+            code = get_voucher_new(membership, 1, discount_percent, discount_code, amt,
                                    prevent_multiple_free=prevent_multiple_free)
-            return Voucher.new('1', code, membership, discount_code, amt)  # auto duplicate
+            return Voucher.new('1', code[0], membership, discount_code, amt)  # auto duplicate
     except:
         logger.exception('save_reserved_voucher')
         return None
