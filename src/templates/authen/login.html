@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+</head>
+<body>
+    Hello <br>
+    You need to login before you can continue to work <br>
+    <a href="{% url "social:begin" "google-oauth2" %}">Login with google</a>
+    <script>
+        const getQueryParams = ( params, url ) => { 
+            let href = url;
+            //this expression is to get the query strings
+            let reg = new RegExp( '[?&]' + params + '=([^&#]*)', 'i' );
+            let queryString = reg.exec(href);
+            return queryString ? queryString[1] : null;
+        };
+
+
+        var redirect_url = getQueryParams('next', window.location.href);
+        // console.log(redirect_url);
+        if (redirect_url) {
+            console.log('redirect_url');
+            console.log(redirect_url);
+            window.localStorage.setItem('elsa_next', redirect_url);
+        }
+         
+        // console.log(window.localStorage.getItem('elsa_next'));
+    </script>
+</body>
+</html>

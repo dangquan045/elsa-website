@@ -304,10 +304,10 @@ LANGUAGES = (
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/1.9/howto/static-files/
-
+STATIC_ROOT = os.path.join(BASE_DIR, "static")
 STATIC_URL = "/static/" if DEBUG else "/"
 STATICFILES_DIRS = [
-	os.path.join(BASE_DIR, "static"),
+	# os.path.join(BASE_DIR, "static"),
 ]
 PROJECT_PATH = os.path.join(os.path.dirname(__file__))
 LOCALE_PATHS = [
