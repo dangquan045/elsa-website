@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Welcome</title>
+</head>
+<body>
+    {% if user.is_authenticated %}
+    Hello {{ user.email }}
+    <br> Your are logged in. Now you can continue with your request.<br>
+    <script>
+        var redirect_url = window.localStorage.getItem('elsa_next');
+        var referrer = document.referrer;
+        console.log('redirect_url')
+        console.log(redirect_url)
+        if (redirect_url) {
+            window.localStorage.removeItem('elsa_next');
+            window.location.href = redirect_url;
+        }
+    </script>
+    <a  class="nav-link" style="cursor:pointer;" href='/internal/logout/'>Logout</a>
+    {% else %}
+    <a href="{% url "social:begin" "google-oauth2" %}">Login with google</a>
+    {% endif %}
+    
+</body>
+</html>
