@@ -59,16 +59,18 @@ Hello {{ user.email }}
 
 class Welcome(View):
     def get(self, request):
-        template = Template(wellcome_template)
-        return HttpResponse(template.render(RequestContext(request)))
+        # template = Template(wellcome_template)
+        # return HttpResponse(template.render(RequestContext(request)))
+        return render(request, 'authen/welcome.html')
 
 
 class Login(View):
 
     def get(self, request):
-        template = Template('You need to login before you can continue to work <br>'
-                            '<a href="{% url "social:begin" "google-oauth2" %}">Login with google</a>')
-        return HttpResponse(template.render(RequestContext(request)))
+        # template = Template('You need to login before you can continue to work <br>'
+        #                     '<a href="{% url "social:begin" "google-oauth2" %}">Login with google</a>')
+        # return HttpResponse(template.render(RequestContext(request)))
+        return render(request, 'authen/login.html')
 
 
 class GiaoHang(View):
