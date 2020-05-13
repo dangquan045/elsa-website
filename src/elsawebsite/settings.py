@@ -308,6 +308,7 @@ STATIC_ROOT = os.path.join(BASE_DIR, "static")
 STATIC_URL = "/static/" if DEBUG else "/"
 STATICFILES_DIRS = [
 	# os.path.join(BASE_DIR, "static"),
+	'/var/www/elsa/static/'
 ]
 PROJECT_PATH = os.path.join(os.path.dirname(__file__))
 LOCALE_PATHS = [
@@ -367,6 +368,7 @@ IGNORABLE_500_URLS = [
 IGNORABLE_404_URLS = [
 	re.compile(r'^/wp-content/'),
 	re.compile(r'^/app/reset-password'),
+	re.compile(r'^/api/jsonws/invoke'),
 	re.compile(r'^/apple-touch-icon.*\.png$'),
 	re.compile(r'^/android-icon'),
 	re.compile(r'^/favicon\.ico$'),

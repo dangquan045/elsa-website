@@ -383,6 +383,8 @@ class ResetPassView(View):
             # return defaults.server_error(request, template_name='500.html')
             return render(request, template_login,
                           {"error": sorry_message}, status=500)
+        if 400 <= response.status_code < 500:
+            logger.warning(f'reset pass 4xx error {response.status_code}, {response.text}')
         return HttpResponse(json.dumps({'status': response.status_code}), content_type='application/json',
                             status=response.status_code)
 
