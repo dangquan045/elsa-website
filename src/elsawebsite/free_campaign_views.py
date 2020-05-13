@@ -221,7 +221,7 @@ class LandingCovid19AllView(LandingCovid19View):
     captcha = True
     captcha_server = False
     _model = ''
-    _template = 'pages/covid19_vn.html'
+    _template = 'pages/covid19-thankyou.html'
     prefix = 'COVALLV'
     email_template = FREE_VOUCHER_EMAIL_CONTENT_VN
     country = 'VN'
