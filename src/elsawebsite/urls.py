@@ -18,7 +18,6 @@ import logging
 from django.conf.urls.i18n import i18n_patterns
 from django.conf.urls import url, include
 from django.contrib import admin
-from django.contrib.auth.views import logout_then_login
 from django.http.response import HttpResponseRedirectBase, HttpResponseGone
 
 from elsawebsite import views, payment_views
@@ -31,7 +30,7 @@ from django.views.generic.base import RedirectView
 from django.contrib.auth import views as auth_views
 logger = logging.getLogger('django.request')
 
-
+admin.site.site_header = 'Elsa Administrator'
 urlpatterns = [
     url(r'^favicon.ico$', RedirectView.as_view(url='/assets/ico.ico/favicon.ico')),
     url(r'^admin/', admin.site.urls),

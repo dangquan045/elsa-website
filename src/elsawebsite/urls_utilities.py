@@ -1,13 +1,21 @@
 from django.conf.urls import url, include
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import logout_then_login
+from django.views.generic.base import RedirectView
 
 from elsawebsite import utilities_views
+
+
+class AdminRedirectView(RedirectView):
+    def get_redirect_url(self, *args, **kwargs):
+        return f'/admin/'
+
 
 urlpatterns = [
     url(r'^$', utilities_views.Welcome.as_view(), name='internal'),
     url(r'^login/$', utilities_views.Login.as_view(), name='internal_login'),
     url(r'^logout/$', logout_then_login, name='internal_logout'),
+    url(r'^admin/$', login_required(AdminRedirectView.as_view()), name='internal_admin'),
     # UTILITIES  -------------------------------------------------------------------------------------------------------
     url(r"^giaohang$", login_required(utilities_views.GiaoHang.as_view()), name="giaohang"),
     url(r"^updateshipment$", login_required(utilities_views.UpdateShipment.as_view()), name="updateshipment"),
