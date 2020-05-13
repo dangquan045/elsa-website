@@ -195,7 +195,7 @@
 	margin-left: -90px;
 	margin-right: -70px;
 	}
-	footer #contacts p {
+	#footer #contacts p {
 	font-size: 17px;
 	}
 	}
@@ -367,7 +367,7 @@
 	margin-right: -60px;
 	}
 	/*footer*/
-	footer {
+	#footer {
 	background: #1B2937;
 	margin: 0 auto;
 	text-align: center;
@@ -377,7 +377,7 @@
 	width: 120px;
 	margin-bottom: 3px;
 	}
-	footer h2 {
+	#footer h2 {
 	line-height: 24px;
 	color: white;
 	font-weight: lighter;
@@ -388,10 +388,10 @@
 	position: relative;
 	margin: 14px;
 	}
-	footer p {
+	#footer p {
 	color: #545E69;
 	}
-	footer {
+	#footer {
 	padding: 45px 40px 15px 40px;
 	}
 	#contact {
@@ -454,10 +454,10 @@
 																<table class="module" role="module" data-type="code" border="0" cellpadding="0" cellspacing="0" width="100%" style="table-layout: fixed;">
 																	<tr>
 																		<td height="100%" valign="top">
-																		<div id="intro">
-																			<img src="https://marketing-image-production.s3.amazonaws.com/uploads/23d90fd839e0dacf50540e09fd9a0533962a6cd8727f6709efc00ed225bcd79eff713bd1f3001f03b981713b4a78370d083b584be033ad2ef9d7e6c0be91fa55.png">
+																		<div id="intro" style="text-align: center; margin-bottom: -20px;">
+																			<img style="width: 150px;" src="https://marketing-image-production.s3.amazonaws.com/uploads/23d90fd839e0dacf50540e09fd9a0533962a6cd8727f6709efc00ed225bcd79eff713bd1f3001f03b981713b4a78370d083b584be033ad2ef9d7e6c0be91fa55.png">
 																			<h1>Mã thành viên ELSA!</h1>
-																			<p> Thân gửi <span><label id="username"> {{name}}
+																			<p style="padding-bottom: 25px;"> Thân gửi <span><label id="username"> {{name}}
 																				</label></span>,
 																				ELSA xin gửi mã kích hoạt:
 																			</p>
@@ -494,67 +494,69 @@
 
 																		</div>
 																		<div id="instructions" style="padding-left: 20px; padding-right: 20px;">
-																			<table>
+																			<table style="border-collapse: collapse; width: 100%;margin: 0 auto;text-align: center;padding: 1px;table-layout: fixed;">
 																				<tbody>
-																					<tr class="steps">
-																					<td colspan="2">
-																						<h2 style="margin-bottom: -15px;"> Hướng dẫn kích hoạt:</h2>
-																						<p style="padding-bottom: 42px;"> Vui lòng làm theo các bước hướng dẫn dưới đây </p>
-																					</td>
+																					<tr class="steps" style="background: #E9F8FF;text-align: center;">
+																						<td colspan="2" style="padding: 0;margin: 0;">
+																							<h2 style="margin-bottom: -15px;font-size: 32px;"> Hướng dẫn kích hoạt:</h2>
+																							<p style="padding-bottom: 42px; line-height: 20px;font-size: 15px;font-weight: lighter;"> Vui lòng làm theo các bước hướng dẫn dưới đây </p>
+																						</td>
 																					</tr>
 																					<!-- Step 1 -->
-																					<tr class="steps">
-																					<td colspan="2">
-																						<!--<img src="https://marketing-image-production.s3.amazonaws.com/uploads/41a5b9320f9a6fc7e1604da2f21b2196eb4f03364b9338914f19df407fa621fd6f0ab213ea5a33614413d1cb8ab8715a82965f7a0b1404ccf92555365b531fce.png" class="number">--> <!--<h4>Download and Sign Up</h4>--> <img src="https://marketing-image-production.s3.amazonaws.com/uploads/a7560cf032ba03ebd0727f3bb94d017b45d1791c764b9bb326687c29af8143070c42b569ab5a0f7d684da66ed5296b6675fd203ebfc9154b81666543c4b40742.png">
-																						<p style="padding-bottom: 15px;"> Vui lòng tải ứng dụng ELSA và đăng ký tài khoản <br> ngay bây giờ để trải nghiệm những giờ học thú vị với ELSA </p>
-																					</td>
-																					</tr>
-																					<tr class="steps logo">
-																					<td> <a href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa&amp;hl=en"><img src="https://marketing-image-production.s3.amazonaws.com/uploads/7900113d6eeb5eeae0072221458170151947530f49c2f28344ba13b59c80cf1cdb42437a1f680029c4c249e58deacbf67dac45e5512567b07ec6e5887e9a9407.png" id="google" style="left: 30px; margin-left: -90px; margin-right: -70px;"></a> </td>
-																					<td> <a href="https://itunes.apple.com/us/app/elsa-speak/id1083804886"><img src="https://marketing-image-production.s3.amazonaws.com/uploads/0e0877ae9e16fb4aecf551b208886a1d5a0fe8000f97af82606c645b5040353b30001db2a5818072cfb5e568f6527b5558c2db84e691be445b5e356e8d06876d.png" id="apple" style="right: 30px; margin-right: -90px; margin-left: -70px;"></a> </td>
-																					</tr>
+																					<tr class="steps" style="background: #E9F8FF;text-align: center;">
+																						<td colspan="2" style="padding: 0;margin: 0;">
+																							<img style="display: inline; position: relative; width: 300px;" src="https://marketing-image-production.s3.amazonaws.com/uploads/a7560cf032ba03ebd0727f3bb94d017b45d1791c764b9bb326687c29af8143070c42b569ab5a0f7d684da66ed5296b6675fd203ebfc9154b81666543c4b40742.png">
+																							<p style="padding-bottom: 15px; line-height: 20px;font-size: 15px;font-weight: lighter;"> Vui lòng tải ứng dụng ELSA và đăng ký tài khoản <br> ngay bây giờ để trải nghiệm những giờ học thú vị với ELSA </p>
+																						</td>
+																						</tr>
+																						<tr class="steps logo" style="background: #E9F8FF;text-align: center;">
+																						<td> <a href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa&amp;hl=en"><img style="  display: inline;position: relative; width: 295px; margin-bottom: -24px; bottom: 20px;" src="https://marketing-image-production.s3.amazonaws.com/uploads/7900113d6eeb5eeae0072221458170151947530f49c2f28344ba13b59c80cf1cdb42437a1f680029c4c249e58deacbf67dac45e5512567b07ec6e5887e9a9407.png" id="google" style="left: 30px; margin-left: -90px; margin-right: -70px;"></a> </td>
+																						<td> <a href="https://itunes.apple.com/us/app/elsa-speak/id1083804886"><img style="  display: inline;position: relative; width: 295px; margin-bottom: -24px; bottom: 20px;" src="https://marketing-image-production.s3.amazonaws.com/uploads/0e0877ae9e16fb4aecf551b208886a1d5a0fe8000f97af82606c645b5040353b30001db2a5818072cfb5e568f6527b5558c2db84e691be445b5e356e8d06876d.png" id="apple" style="right: 30px; margin-right: -90px; margin-left: -70px;"></a> </td>
+																						</tr>
 																					<!--Step 2-->
-																					<tr class="steps">
-																					<td colspan="2">
-																						<img src="https://marketing-image-production.s3.amazonaws.com/uploads/3f16f122f59e9a96d166af2485073c5c78e07afc197a39ad0202792cd959501946352fd7e3810a1ef300e170187de46cea4a26084d8cfd67d91499f5440746e0.png">
-																						<p style="padding-bottom:22px;"> Nâng cấp tài khoản lên ELSA PRO theo video hướng dẫn kích hoạt: </p>
-																						<div class="video"> <a href="https://youtu.be/meXz5eh00Dg"> <img src="https://marketing-image-production.s3.amazonaws.com/uploads/e0dd344d35c091318099200d6473cf0db255d7fc5a94cf3e4da6c4906d3a60b37951999bd820e1a57e735e9f4b679256dccbf1a51d326afd98e33fd5efaac924.png"> </a> </div>
-																						<p style="padding-bottom: 40px;"> Nếu quý học viên không thấy dòng "Có mã kích hoạt" <br> trong ứng dụng,
-																							quý học viên vui lòng xem video hướng dẫn <a href="https://docs.google.com/document/d/1C-4csr3TH-ern-uAnUQnHJUbRllcDLdjNRATD95Xs2o/edit">tại đây</a>.
-																						</p>
-																					</td>
+																					<tr class="steps"  style="background: #E9F8FF;text-align: center;">
+																						<td colspan="2">
+																							<img style="display: inline; position: relative; width: 300px;" src="https://marketing-image-production.s3.amazonaws.com/uploads/3f16f122f59e9a96d166af2485073c5c78e07afc197a39ad0202792cd959501946352fd7e3810a1ef300e170187de46cea4a26084d8cfd67d91499f5440746e0.png">
+																							<p style="padding-bottom:22px;     line-height: 20px;font-size: 15px;font-weight: lighter;"> Nâng cấp tài khoản lên ELSA PRO theo video hướng dẫn kích hoạt: </p>
+																							<div class="video"> <a href="https://youtu.be/meXz5eh00Dg"> <img style="display: inline; position: relative; width: 500px;" src="https://marketing-image-production.s3.amazonaws.com/uploads/e0dd344d35c091318099200d6473cf0db255d7fc5a94cf3e4da6c4906d3a60b37951999bd820e1a57e735e9f4b679256dccbf1a51d326afd98e33fd5efaac924.png"> </a> </div>
+																							<p style="padding-bottom: 40px;     padding-top: 14px; line-height: 20px;font-size: 15px;font-weight: lighter;"> Nếu quý học viên không thấy dòng "Có mã kích hoạt" <br> trong ứng dụng,
+																								quý học viên vui lòng xem video hướng dẫn <a href="https://docs.google.com/document/d/1C-4csr3TH-ern-uAnUQnHJUbRllcDLdjNRATD95Xs2o/edit">tại đây</a>.
+																							</p>
+																						</td>
 																					</tr>
 																					<!-- Step 3 -->
-																					<tr class="steps">
-																					<td colspan="2">
-																						<img src="https://marketing-image-production.s3.amazonaws.com/uploads/51116ac78d265bc75286ea6402abd896ec8d96c9615c4003419d77874ad1534efe30a5b8c6231f95928eddeaa5f977c9f3fa44ff2374ded5e2afea6b00f00e86.png">
-																						<p style="padding-bottom: 22px;"> Xem hướng dẫn học hiệu quả cùng ELSA: </p>
-																						<div class="video"> <a href="https://youtu.be/oY_sij8jtl4"> <img src="https://marketing-image-production.s3.amazonaws.com/uploads/84af0885e2fd1c691c8bd9923c5893961ca98353808234d20e233211a4c195d3972b5d1d87600f4224ff8401f3504898f9f9039a49e348d44062e3fe0771d812.png"> </a> </div>
-																						<p style="padding-bottom: 24px;">Cảm ơn quý học viên đã tin tưởng ELSA. <br>Nếu quý học viên cần thêm bất kì sự hỗ trợ nào,
-																							<br>hãy liên hệ với chúng tôi thông qua <span><a href="mailto:support@elsanow.io?Subject=Report%20a%20problem" target="_top">support@elsanow.io</a></span>. <br>Vui lòng không trả lời email này.
-																						</p>
-																					</td>
+																					<tr class="steps" style="    background: #E9F8FF;text-align: center;">
+																						<td colspan="2">
+																							<img  style="display: inline; position: relative; width: 300px;" src="https://marketing-image-production.s3.amazonaws.com/uploads/51116ac78d265bc75286ea6402abd896ec8d96c9615c4003419d77874ad1534efe30a5b8c6231f95928eddeaa5f977c9f3fa44ff2374ded5e2afea6b00f00e86.png">
+																							<p style="padding-bottom: 22px;   padding-top: 14px; line-height: 20px;font-size: 15px;font-weight: lighter;"> Xem hướng dẫn học hiệu quả cùng ELSA: </p>
+																							<div class="video"> <a href="https://youtu.be/oY_sij8jtl4"> <img style="    display: inline;width: 500px;" src="https://marketing-image-production.s3.amazonaws.com/uploads/84af0885e2fd1c691c8bd9923c5893961ca98353808234d20e233211a4c195d3972b5d1d87600f4224ff8401f3504898f9f9039a49e348d44062e3fe0771d812.png"> </a> </div>
+																							<p style="padding-bottom: 24px;   padding-top: 14px; line-height: 20px;font-size: 15px;font-weight: lighter;">Cảm ơn quý học viên đã tin tưởng ELSA. <br>Nếu quý học viên cần thêm bất kì sự hỗ trợ nào,
+																								<br>hãy liên hệ với chúng tôi thông qua <span><a href="mailto:support@elsanow.io?Subject=Report%20a%20problem" target="_top">support@elsanow.io</a></span>. <br>Vui lòng không trả lời email này.
+																							</p>
+																						</td>
 																					</tr>
 																					<tr class="steps">
-																					<td colspan="2">
-																						<h3>Chúc quý học viên học tốt cùng ELSA!</h3>
-																					</td>
+																						<td colspan="2">
+																							<h3 style="font-size: 26px;">Chúc quý học viên học tốt cùng ELSA!</h3>
+																						</td>
 																					</tr>
 																				</tbody>
 																			</table>
 																		</div>
-																		<footer>
-																			<img id="footer-elsa" src="https://marketing-image-production.s3.amazonaws.com/uploads/404c55877688644d8302d028a629d91227655d029c9716f35f8359a675cab443f163c9758af019840213ec3050ee85cb92be2cea31b03c1585707d71d03bc7f6.png">
-																			<div id="contacts">
+																		<div style="padding: 45px 40px 15px 40px;background: #1B2937;margin: 0 auto;text-align: center;" id="footer">
+																			<img id="footer-elsa" style="    width: 120px;margin-bottom: 3px;" src="https://marketing-image-production.s3.amazonaws.com/uploads/404c55877688644d8302d028a629d91227655d029c9716f35f8359a675cab443f163c9758af019840213ec3050ee85cb92be2cea31b03c1585707d71d03bc7f6.png">
+																			<div id="contacts" style="    font-family: arial;font-size: 14px;">
 																				<p style="line-height: 35px; color: white; padding-top: 20px;"> Email: support@elsanow.io <br> Hotline: 1900 633 413 <br> </p>
 																			</div>
-																			<p style="padding-top: 20px;">Follow us on social media for updates!</p>
-																			<div id="social-icon"> <a href="https://www.facebook.com/elsaspeak/"><img src="https://marketing-image-production.s3.amazonaws.com/uploads/0bd06096a170d1b09664671b41567c07db679c41616f9ca63a5cd0d605870c6a4b5c6c42e5f2a60cab1729ae90be6db9235e886c0e820b28bf2155678de35cb1.png"></a> <a href="https://twitter.com/elsa_speak?lang=en"><img src="https://marketing-image-production.s3.amazonaws.com/uploads/eca3a21fbac941ea67a630bbb75945e0aecbd5c299e701c172729886c68c1b5ac220eee0be9bd67c831854eec20b1bc11aa997c2903d53a5f67b36a5ace65982.png"></a> <a href="https://www.youtube.com/channel/UC-ytFRrtZ2s3xASXa47VDiQ"><img src="https://marketing-image-production.s3.amazonaws.com/uploads/64cd05a0d2d637f74c495ab91cc338b0ae6cb5f22001075444dff9f9a6992593dc355ec9597542131a519d2f480980a81906a1b58eab70c35181da31f49f9ec4.png" style="bottom: 4px;"></a> </div>
-																			<p> Sent with <span><img src="https://marketing-image-production.s3.amazonaws.com/uploads/6841d6b9d1428e4ab4f83c7bf6d58313c5da0baaf6650474909a56cff99744b9aea937097615688c0aa8a674de6f01c1c6862429ba50ed633153481cf0af67c7.png"></span> from Elsa,
+																			<p style="padding-top: 20px;color: #545E69; line-height: 20px;font-size: 15px;font-weight: lighter;">Follow us on social media for updates!</p>
+																			<div id="social-icon"> <a href="https://www.facebook.com/elsaspeak/"><img style="width: 24px;position: relative;margin: 14px;" src="https://marketing-image-production.s3.amazonaws.com/uploads/0bd06096a170d1b09664671b41567c07db679c41616f9ca63a5cd0d605870c6a4b5c6c42e5f2a60cab1729ae90be6db9235e886c0e820b28bf2155678de35cb1.png"></a> 
+																				<a href="https://twitter.com/elsa_speak?lang=en"><img style="width: 24px;position: relative;margin: 14px;" src="https://marketing-image-production.s3.amazonaws.com/uploads/eca3a21fbac941ea67a630bbb75945e0aecbd5c299e701c172729886c68c1b5ac220eee0be9bd67c831854eec20b1bc11aa997c2903d53a5f67b36a5ace65982.png"></a> 
+																				<a href="https://www.youtube.com/channel/UC-ytFRrtZ2s3xASXa47VDiQ"><img style="width: 24px;position: relative;margin: 14px;" src="https://marketing-image-production.s3.amazonaws.com/uploads/64cd05a0d2d637f74c495ab91cc338b0ae6cb5f22001075444dff9f9a6992593dc355ec9597542131a519d2f480980a81906a1b58eab70c35181da31f49f9ec4.png" style="bottom: 4px;"></a> </div>
+																			<p style="color: #545E69;color: #545E69; line-height: 20px;font-size: 15px;font-weight: lighter;"> Sent with <span><img src="https://marketing-image-production.s3.amazonaws.com/uploads/6841d6b9d1428e4ab4f83c7bf6d58313c5da0baaf6650474909a56cff99744b9aea937097615688c0aa8a674de6f01c1c6862429ba50ed633153481cf0af67c7.png"></span> from Elsa,
 																				San Francisco,
 																				California
 																			</p>
-																		</footer>
+																		</div>
 																		</td>
 																	</tr>
 																</table>
