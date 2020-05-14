@@ -301,7 +301,6 @@ class SignUp(LoginView):
             return self.error_case(request, _error)
         elif 500 <= response.status_code < 600:  # 5xx
             backend_notification(SIGNUP_URL, response.status_code)
-            # return defaults.server_error(request, template_name='500.html')
             return self.error_case(request, sorry_message)
         else:  # or response.status_code == 404
             _error = 'Vui lòng thử lại mà không có ký tự đặc biệt trong mật khẩu của bạn' if country == 'VN' else 'Please try again without special characters in your password'
@@ -314,7 +313,7 @@ def resetPassword(request):
 
     if request.method == 'POST':
         set_vi_language(request)
-        email = request.POST.get('email').strip()
+        email = request.POST.get('email', '').strip()
         server = request.POST.get('pw-server')
         country = get_ip(request)
 
@@ -380,9 +379,8 @@ class ResetPassView(View):
         template_login = 'pages/login_vn.html' if country == 'VN' else 'pages/login.html'
         if 500 <= response.status_code < 600:  # 5xx
             backend_notification(LOGIN_URL, response.status_code)
-            # return defaults.server_error(request, template_name='500.html')
             return render(request, template_login,
-                          {"error": sorry_message}, status=500)
+                          {"error": sorry_message}, status=200)
         if 400 <= response.status_code < 500:
             logger.warning(f'reset pass 4xx error {response.status_code}, {response.text}')
         return HttpResponse(json.dumps({'status': response.status_code}), content_type='application/json',

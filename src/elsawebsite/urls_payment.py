@@ -1,11 +1,13 @@
 from django.conf.urls import url
+from django.contrib.auth.decorators import login_required
+
 from elsawebsite import payment_views
 from elsawebsite import lead_views
 from elsawebsite import landing_views
 
 urlpatterns = [
-    url(r"^momo-fix$", payment_views.MomoFix.as_view(), name="momo-fix"),
-    url(r"^payoo-fix$", payment_views.PayooFix.as_view(), name="payoo-fix"),
+    url(r"^momo-fix$", login_required(payment_views.MomoFix.as_view()), name="momo-fix"),
+    url(r"^payoo-fix$", login_required(payment_views.PayooFix.as_view()), name="payoo-fix"),
     url(r"^get-momo-url$", lead_views.MomoUrl.as_view(), name="get-momo-url"),
     url(r"^get-payoo-form", lead_views.PayooForm.as_view(), name="get-payoo-form"),
     url(r"^new-payment/thank-you/momo", payment_views.MomoReturn.as_view(), name="return_momo_get"),
