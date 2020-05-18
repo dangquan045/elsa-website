@@ -8,6 +8,7 @@ variables:
   HELM_CHART_NAME: website
   GPG_PRIV_KEY_PATH: deploy/keys/devops-priv.asc
   KUBE_NAMESPACE: website
+  _VAULT_FILE: /vault_password
 
 stages:
   - test
@@ -25,6 +26,9 @@ build:
   script:
   - ./deploy/scripts/setup_docker.sh
   - apk add bash
+  - apk add ansible
+  - echo "$VAULT_PASS" | base64 -d > "$_VAULT_FILE"
+  - ansible-vault decrypt ./src/elsawebsite/env_file --vault-id "$_VAULT_FILE" --output ./src/elsawebsite/.env
   - ./deploy/scripts/build.sh -h "$CI_REGISTRY" -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" -i "$CI_REGISTRY_IMAGE/webapp" -t "$CI_COMMIT_SHA" 
 
 production:

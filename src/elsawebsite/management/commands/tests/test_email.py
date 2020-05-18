@@ -53,7 +53,7 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         name = "Tran Phi Hong"
         voucher_list = ["TELVIMOBGB79R (Khóa học nói tiếng Anh ELSA 6 tháng)"]
-        to_email = 'hong@elsanow.io'
+        to_email = 'hung.vu@elsanow.io'
         discount_code = "TELVI"
         country = "VN"
         try:

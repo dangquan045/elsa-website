@@ -209,7 +209,7 @@ class DiscountAPI(BaseView):
             'voucher': request.POST.get('voucher', ''),
             'discount_code': request.POST.get('discount_code', ''),
             'lead_source': request.POST.get('lead_source', ''),
-            'membership': request.POST.get('membership', ''),
+            'membership': request.POST.get('membership', 'lifetime_membership'),
             'price': request.POST.get('price'),
             'name': request.POST.get('name', ''),
             'email': request.POST.get('email', ''),

@@ -13,46 +13,56 @@ import os
 import logging
 import re
 
-from .email_conf import *
 from django.utils.log import DEFAULT_LOGGING
 from django.utils.translation import ugettext_lazy as _
 from logdna import LogDNAHandler
-
-
-# Send Email Config
-EMAIL_USE_TLS = EMAIL_USE_TLS
-EMAIL_HOST = EMAIL_HOST
-EMAIL_HOST_USER = EMAIL_HOST_USER
-EMAIL_HOST_PASSWORD = EMAIL_PASSWORD
-EMAIL_PORT = EMAIL_PORT
+from dotenv import load_dotenv
 
 # Build paths inside the project like this: os.path.join(BASE_DIR, ...)
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MAIN_DIR = os.path.dirname(os.path.abspath(__file__))
+BASE_DIR = os.path.dirname(MAIN_DIR)
 
+env_path = os.path.join(MAIN_DIR, '.env')
+load_dotenv(dotenv_path=env_path, override=False)
+
+
+ELSA_STAGE = os.getenv('ELSA_STAGE')
+print('--------------------')
+print(ELSA_STAGE)
+print('--------------------')
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/1.9/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = "()apl+4ns#rl(2jj88aozwaqi701-fz4y2s6$lqfyjvouk6t48"
-API_KEY = "sdasdgfdsgsgsgsfwefggggrg"
+SECRET_KEY = os.getenv('SECRET_KEY')
+API_KEY = os.getenv('API_KEY')
 # SECURITY WARNING: don"t run with debug turned on in production!
-DEBUG = os.environ.get("ELSA_STAGE", "development") == "development"
 
-#AWS DYNAMODB
-AWS_ACCESS_KEY_ID='AKIAIRCOR7352C2BLAYA'
-AWS_SECRET_ACCESS_KEY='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'
-REGION_NAME = "us-east-1" if DEBUG else "us-west-2"
-TABLE_NAME = "ghost-paypal-transactions" if DEBUG else "paypal-transactions"
+DEBUG = os.getenv("ELSA_STAGE", "development") == "development"
+
+# Send Email Config
+EMAIL_USE_TLS = os.getenv('EMAIL_USE_TLS') == 'True'
+EMAIL_HOST = os.getenv('EMAIL_HOST')
+EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER')
+EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD')
+EMAIL_PORT = os.getenv('EMAIL_PORT')
+
+# AWS DYNAMODB
+AWS_ACCESS_KEY_ID = os.getenv('AWS_ACCESS_KEY_ID')
+AWS_SECRET_ACCESS_KEY = os.getenv('AWS_SECRET_ACCESS_KEY')
+REGION_NAME = os.getenv('REGION_NAME')
+TABLE_NAME = os.getenv('TABLE_NAME')
 
 ALLOWED_HOSTS = ["*"]
 ADMINS = [("vien", "vien@elsanow.io"), ('hung', 'hung.vu@elsanow.io')]
 MANAGERS = [('hung', 'hung.vu@elsanow.io')]
 # GOOGLE RECAPTCHA KEYS
-GOOGLE_RECAPTCHA_SITE_KEY = "YOUR-PUBLIC-KEY"
-GOOGLE_RECAPTCHA_SECRET_KEY = "6Ld8TwcUAAAAAGPbWQztE6Lj48TY1zZcIAFZLwSH"
+CAPTCHA_URL = os.getenv('CAPTCHA_URL')
+GOOGLE_RECAPTCHA_SITE_KEY = os.getenv('GOOGLE_RECAPTCHA_SITE_KEY')
+GOOGLE_RECAPTCHA_SECRET_KEY = os.getenv('GOOGLE_RECAPTCHA_SECRET_KEY')
 # USER STAGING SERVER URLS
-STAGING_URL = "http://staging.elsanow.co/user"
+STAGING_URL = os.getenv('STAGING_URL')
 STAGING_LOGIN_URL = STAGING_URL + "/api/v1/account/login"
 STAGING_VOUCHER_URL = STAGING_URL + "/voucher/"
 STAGING_PASSWORD_RESET_URL = STAGING_URL + "/api/v1/password/reset?e="
@@ -66,9 +76,8 @@ STAGING_DELETE_URL = STAGING_URL + "/api/v1/account"
 # this needs to be reviewed as we need to have an URL per region.
 # if we dont do it since the traffic is then again redirected via cloudflare
 # the headers for x-forwarded-for and cf-connecting-ip  are sanitised
-PRODUCTION_URL = "https://prod-asia.elsanow.co/user"
+PRODUCTION_URL = os.getenv('PRODUCTION_URL')
 APP_LOGIN_URL = PRODUCTION_URL + "/api/v1/account/login"
-CAPTCHA_URL = "https://www.google.com/recaptcha/api/siteverify"
 VOUCHER_URL = PRODUCTION_URL + "/voucher/"
 SIGNUP_URL = PRODUCTION_URL + "/api/v1/account"
 DELETE_URL = PRODUCTION_URL + "/api/v1/account"
@@ -76,17 +85,16 @@ PASSWORD_RESET_URL = PRODUCTION_URL + "/api/v1/password/reset?e="
 DOWNLOAD_DATA_URL = PRODUCTION_URL + "/api/v1/account/user-data?deliver_to="
 
 # VOUCHER PRODUCTION URL
-VOUCHER_LOGIN_URL = "https://us-oregon-cron.elsanow.co/api/v1/account/login"
-VOUCHER_CREATION_URL = "https://us-oregon-cron.elsanow.co/admin/create/voucher"
+VOUCHER_LOGIN_URL = os.getenv('VOUCHER_LOGIN_URL')
+VOUCHER_CREATION_URL = os.getenv('VOUCHER_CREATION_URL')
 # NEW VOUCHER SERVER
-# NEW_VOUCHER_CREATION_URL = "https://pool.elsanow.io/i/api/1/vouchers"
-NEW_VOUCHER_CREATION_URL = "https://prod-asia.elsanow.co/i/api/1/vouchers"
-VOUCHER_ELSA_ACCESS = 'm9f9r9xcl9pspq4xaef6f7ymx8lpoz'
-VOUCHER_SECRET_KEY = 'gh44nlh2awy1cfouwgc5ali3mqgo4vq7blhb91kltvllam891qsu4dnlj7mtoox68cfgbv'
+NEW_VOUCHER_CREATION_URL = os.getenv('NEW_VOUCHER_CREATION_URL')
+VOUCHER_ELSA_ACCESS = os.getenv('VOUCHER_ELSA_ACCESS')
+VOUCHER_SECRET_KEY = os.getenv('VOUCHER_SECRET_KEY')
 
 #x access tokens
-PRODUCTION_TOKEN = "Izz0SadYv1XeCstGZycwq33G"
-DEVELOPMENT_TOKEN = "development-token"
+PRODUCTION_TOKEN = os.getenv('PRODUCTION_TOKEN')
+DEVELOPMENT_TOKEN = os.getenv('DEVELOPMENT_TOKEN')
 # Application definition
 
 INSTALLED_APPS = [
@@ -181,11 +189,11 @@ DEFAULT_SQLITE_PATH = os.path.join(BASE_DIR, "db.sqlite3")
 DATABASES = {
 	'default': {
 		'ENGINE': 'django.db.backends.postgresql',
-		'NAME': 'website',
-		'USER': 'website',
-		'PASSWORD': '47NKy5Xe7wXrhqpH',
-		'HOST': 'website-db-prod.elsanow.co',
-		'PORT': '5432',
+		'NAME': os.getenv('DATABASES_NAME'),
+		'USER': os.getenv('DATABASES_USER'),
+		'PASSWORD': os.getenv('DATABASES_PASSWORD'),
+		'HOST': os.getenv('DATABASES_HOST'),
+		'PORT': os.getenv('DATABASES_PORT'),
 	}
 }
 # Database
@@ -225,7 +233,7 @@ AUTH_PASSWORD_VALIDATORS = [
 
 # add LOGDNA
 LOGDNA_ENABLED = True
-LOGDNA_INGESTION_KEY = '1a1a5dc71b30082a25f9ed4dc3a565d5'
+LOGDNA_INGESTION_KEY = os.getenv('LOGDNA_INGESTION_KEY')
 
 LOGGING = {
 	'version': 1,
@@ -246,7 +254,7 @@ LOGGING = {
 		'logdna': {
 			'level': logging.DEBUG,
 			'class': 'logging.handlers.LogDNAHandler',
-			'key': '1a1a5dc71b30082a25f9ed4dc3a565d5',
+			'key': LOGDNA_INGESTION_KEY,
 			'options': {
 				'app': 'website',
 				'index_meta': True,
@@ -316,32 +324,32 @@ LOCALE_PATHS = [
 ]
 
 
-CRM_LOGIN_EMAIL = 'pm@elsanow.io'
-CRM_LOGIN_PASSWORD = '1C6dS-@*262x-OR'
+CRM_LOGIN_EMAIL = os.getenv('CRM_LOGIN_EMAIL')
+CRM_LOGIN_PASSWORD = os.getenv('CRM_LOGIN_PASSWORD')
 
-TELESALE_LOGIN_EMAIL = 'telesale@elsanow.io'
-TELESALE_LOGIN_PASSWORD = 'K+A!k!~GuL7yGfAs'
+TELESALE_LOGIN_EMAIL = os.getenv('TELESALE_LOGIN_EMAIL')
+TELESALE_LOGIN_PASSWORD = os.getenv('TELESALE_LOGIN_PASSWORD')
 
-PAYPAL_URL = "https://www.paypal.com/cgi-bin/webscr"
-PAYPAL_IDENTITY_TOKEN = "nTrjlVA_ckSKqLWSpmbovM41zikLUhjzglf4m1naet9GAwauc8HNsTKCEeC"
+PAYPAL_URL = os.getenv('PAYPAL_URL')
+PAYPAL_IDENTITY_TOKEN = os.getenv('PAYPAL_IDENTITY_TOKEN')
 
-SANDBOX_PAYPAL_URL = "https://www.sandbox.paypal.com/cgi-bin/webscr"
-SANDBOX_PAYPAL_IDENTITY_TOKEN = "HAKQWQ3jVxdrRUQCKrT57MA6BoeKwIF_FQM3vfPXOKp6LYHR2syWw0KRaZa"
+SANDBOX_PAYPAL_URL = os.getenv('SANDBOX_PAYPAL_URL')
+SANDBOX_PAYPAL_IDENTITY_TOKEN = os.getenv('SANDBOX_PAYPAL_IDENTITY_TOKEN')
 
-PAYOO_USERNAME = 'ELSA_VN'
-PAYOO_SHOP_ID = '3312'
-PAYOO_KEY = '0004a1c8eb4f54e498a5566a7b2c72c5'
-SHOP_TITLE = 'Elsaspeak.vn'
+PAYOO_USERNAME = os.getenv('PAYOO_USERNAME')
+PAYOO_SHOP_ID = os.getenv('PAYOO_SHOP_ID')
+PAYOO_KEY = os.getenv('PAYOO_KEY')
+SHOP_TITLE = os.getenv('SHOP_TITLE')
 
-MOMO_ENDPOINT = 'https://payment.momo.vn/gw_payment/transactionProcessor'
-MOMO_PARTNER_CODE = 'MOMOHTVH20190312'
-MOMO_ACCESS_KEY = 'FJt0NkSoJ7MMCibQ'
-MOMO_SECRET_KEY = 'KW9rrww43tojTlnr9ONb33tUZPEL3uN7'
+MOMO_ENDPOINT = os.getenv('MOMO_ENDPOINT')
+MOMO_PARTNER_CODE = os.getenv('MOMO_PARTNER_CODE')
+MOMO_ACCESS_KEY = os.getenv('MOMO_ACCESS_KEY')
+MOMO_SECRET_KEY = os.getenv('MOMO_SECRET_KEY')
 
 
-SMS_SERVICE_URL = 'http://sms.elsanow.co'
-WEBHOOK_ZOHO_TOKEN = 'ElsaZohoXXXXXXX'
-WEBHOOK_CHATFUEL_TOKEN = 'ElsaChatfuelXXXXXXX'
+SMS_SERVICE_URL = os.getenv('SMS_SERVICE_URL')
+WEBHOOK_ZOHO_TOKEN = os.getenv('WEBHOOK_ZOHO_TOKEN')
+WEBHOOK_CHATFUEL_TOKEN = os.getenv('WEBHOOK_CHATFUEL_TOKEN')
 
 SITEMAP_PATH_DEFAUT = os.path.join(os.path.abspath(os.path.dirname(__file__)),
 						"../templates/pages/sitemap")
@@ -357,8 +365,8 @@ ENVIRON = 'PROD'
 SOCIAL_AUTH_URL_NAMESPACE = 'social'
 LOGIN_URL = '/internal/login/'
 LOGIN_REDIRECT_URL = '/internal/'
-SOCIAL_AUTH_GOOGLE_OAUTH2_KEY = '759693256780-opmv4tf2umlj84880j2945h2k3n9ptqe.apps.googleusercontent.com'  # CLient Key
-SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET = 'c-qQh5ZRUE2sqOz6J6tY8F9E' # Secret Key
+SOCIAL_AUTH_GOOGLE_OAUTH2_KEY = os.getenv('SOCIAL_AUTH_GOOGLE_OAUTH2_KEY')  # CLient Key
+SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET = os.getenv('SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET')  # Secret Key
 SOCIAL_AUTH_GOOGLE_WHITELISTED_DOMAINS = ['elsanow.io']
 
 IGNORABLE_500_URLS = [
@@ -367,6 +375,7 @@ IGNORABLE_500_URLS = [
 
 IGNORABLE_404_URLS = [
 	re.compile(r'^/wp-content/'),
+	re.compile(r'^/*\.html'),
 	re.compile(r'^/app/reset-password'),
 	re.compile(r'^/api/jsonws/invoke'),
 	re.compile(r'^/apple-touch-icon.*\.png$'),
@@ -374,3 +383,22 @@ IGNORABLE_404_URLS = [
 	re.compile(r'^/favicon\.ico$'),
 	re.compile(r'^/robots\.txt$'),
 ]
+
+# gsheet
+AUTOMATED_VOUCHER_RECORD_PAYPAL_NAME = os.getenv('AUTOMATED_VOUCHER_RECORD_PAYPAL_NAME')
+AUTOMATED_VOUCHER_RECORD_PAYOO_ID = os.getenv('AUTOMATED_VOUCHER_RECORD_PAYOO_ID')
+REV_TRACKING_YEAR_ID = os.getenv('REV_TRACKING_YEAR_ID')
+
+# dhl
+DHL_TEST_URL = os.getenv('DHL_TEST_URL')
+DHL_PRODUCTION_URL = os.getenv('DHL_PRODUCTION_URL')
+
+DHL_TEST_CLIENT_ID = os.getenv('DHL_TEST_CLIENT_ID')
+DHL_TEST_API_PW = os.getenv('DHL_TEST_API_PW')
+
+DHL_CLIENT_ID = os.getenv('DHL_CLIENT_ID')
+DHL_API_PW = os.getenv('DHL_API_PW')
+
+DIRECT_UPLOADING_URL = os.getenv('DIRECT_UPLOADING_URL')
+UPLOAD_MEDIA_LINK = os.getenv('UPLOAD_MEDIA_LINK')
+PRESIGNED_UPLOADING_URL = os.getenv('PRESIGNED_UPLOADING_URL')
