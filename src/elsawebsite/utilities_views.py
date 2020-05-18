@@ -19,6 +19,16 @@ from elsawebsite.utils import MappingURLWeb
 logger = logging.getLogger('logdna')
 
 
+class Uploader(View):
+    def get(self, request):
+        context = {
+            "action": settings.DIRECT_UPLOADING_URL,
+            "media_link": settings.UPLOAD_MEDIA_LINK,
+            "presigned_url": settings.PRESIGNED_UPLOADING_URL,
+        }
+        return render(request, 'authen/upload.html', context)
+
+
 class GoogleSearch(View):
     def get(self, request):
         return render(request, 'pages/googlec7e62fe3a5ce64c9.html')

@@ -56,8 +56,10 @@ USER elsa
 # Copy prepared sources directory from build stage
 COPY --from=build /usr/local /usr/local
 COPY --from=build --chown=elsa  /elsa/website /elsa/website
+COPY --from=build --chown=elsa  /usr/local/lib/python3.7/site-packages/elsawebsite/.env /usr/local/lib/python3.7/site-packages/elsawebsite/.env
 
 WORKDIR /elsa/website
+# RUN echo $(ls -1 .)
 EXPOSE 8000
 
 #RUN manage.py makemigrations zohoelsa
