@@ -19,7 +19,7 @@ urlpatterns = [
     url(r'^upload/$', login_required(utilities_views.Uploader.as_view()), name='internal_upload'),
     # UTILITIES  -------------------------------------------------------------------------------------------------------
     url(r"^giaohang$", login_required(utilities_views.GiaoHang.as_view()), name="giaohang"),
-    url(r"^updateshipment$", login_required(utilities_views.UpdateShipment.as_view()), name="updateshipment"),
+    url(r"^updateshipment$", utilities_views.UpdateShipment.as_view(), name="updateshipment"),
     url(r"^statistics", utilities_views.Statistics.as_view(), name="statistics"),
     url(r"^check-lead", utilities_views.ChechLead.as_view(), name="check-lead"),
     url(r"^ajax-filters", utilities_views.AjaxFilters.as_view(), name="statistics"),
