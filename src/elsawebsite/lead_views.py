@@ -477,8 +477,8 @@ class CheckPayment(BaseView):
         phone = request.GET.get('phone', '')
         name = request.GET.get('name', '')
         can_payment = True
-        if self.check_phone_submit(phone):
-            can_payment = False
+        # if self.check_phone_submit(phone):
+        #     can_payment = False
         validate_info = self.validate_form(phone, name)
 
         return JsonResponse({
