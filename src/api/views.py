@@ -735,12 +735,28 @@ class IntegrationChatBotView(View):
 
 
 class LocationProvinceView(View):
+    def get_provinces(self, country):
+        list_province = LCProvinceModel.objects.filter(country_code=country)
+        data = []
+        for province in list_province:
+            data.append({
+                'id': province.id,
+                'text': province.province_name
+            })
+        districts = LocationDistrictView().get_districts(country, data[0]['id'])
+        wards = LocationWardView().get_wards(country, data[0]['id'], districts[0]['id'])
+        return {
+            'provinces': data,
+            'districts': districts,
+            'wards': wards,
+        }
+
     def get(self, request):
         country = request.GET.get('country', 'VN')
         search = request.GET.get('search', '')
         list_province = LCProvinceModel.objects.filter(country_code=country)
         if search != '':
-            list_province = list_province.filter(province_name__contains = search)
+            list_province = list_province.filter(province_name__contains=search)
         
         if len(list_province) == 0:
             return HttpResponse(json.dumps({
@@ -762,6 +778,19 @@ class LocationProvinceView(View):
 
 
 class LocationDistrictView(View):
+    def get_districts(self, country, province):
+        list_district = LCDistrictModel.objects.filter(
+            country_code=country,
+            province_id=province
+        )
+        data = []
+        for district in list_district:
+            data.append({
+                'id': district.id,
+                'text': district.district_name
+            })
+        return data
+
     def get(self, request):
         country = request.GET.get('country', 'VN')
         province = request.GET.get('province', '1')
@@ -793,6 +822,20 @@ class LocationDistrictView(View):
 
 
 class LocationWardView(View):
+    def get_wards(self, country, province, district):
+        list_ward = LCWardModel.objects.filter(
+            country_code=country,
+            province_id=province,
+            district_id=district
+        )
+        data = []
+        for ward in list_ward:
+            data.append({
+                'id': ward.id,
+                'text': ward.commune_name
+            })
+        return data
+
     def get(self, request):
         country = request.GET.get('country', 'VN')
         province = request.GET.get('province', '1')

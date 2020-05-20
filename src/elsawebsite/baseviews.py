@@ -9,6 +9,7 @@ from django.utils.http import is_safe_url
 from elsawebsite.utils import email
 from django.core.mail import send_mail, get_connection
 from elsawebsite.discount_plan import DiscountFirst, DiscountSecond
+from elsawebsite.utils.province import VN_PROVINCES
 from .exception import *
 from helper import profile as pf
 from influencers.models import Influencer
@@ -560,7 +561,8 @@ class BaseLead(BaseView):
                           'display_discount': self.display_discount(prefix=discount_code, currency=currency,
                                                                     lead_source=lead_source),
                           'tracking_lead': self.tracking_lead,
-                          'discount_first': discount_first
+                          'discount_first': discount_first,
+                          'vn_provinces': VN_PROVINCES,
                       })
 
     def handle_registration_form(self, request):
