@@ -1,4 +1,5 @@
 from django.core.management.base import BaseCommand, CommandError
+from elsawebsite.utils.rate import get_currency_rate
 
 
 class Command(BaseCommand):
@@ -9,4 +10,7 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         # write code here
+        print('Vooo')
+        print('Keqyyy', get_currency_rate())
         pass
+    

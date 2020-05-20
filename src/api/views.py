@@ -1,5 +1,7 @@
 import csv
 import re
+import os
+import uuid
 import subprocess
 import time as tm
 
@@ -862,4 +864,37 @@ class ClearUsingCronCOD(View):
         UniqueDiscountCode.clean_using_three_days()
         return HttpResponse(json.dumps({
             'job': 'finish',
+        }), content_type='application/json', status=200)
+
+class DownloadFileRatio(View):
+    def get(self, request):
+        try:
+            url = f"{settings.URL_ELSA_CONFIG_S3}catalog/ratio.json"
+            myfile = requests.get(url, stream=True)
+        except Exception as e:
+            return HttpResponse(json.dumps({
+            'download': f"{str(e)}",
+        }), content_type='application/json', status=500)
+        
+        if not myfile.ok:
+            return HttpResponse(json.dumps({
+                'download': f"Download failed: status code {myfile.status_code} - {myfile.text}",
+            }), content_type='application/json', status=500)
+        
+        dest_folder = "ratio_elsa"
+        if not os.path.exists(dest_folder):
+            os.makedirs(dest_folder)  
+        
+        ext = url.split('.')[-1]
+        filename    = '%s-%s.%s' % (url.split('/')[-1].split('.')[0].lower(), int(tm.time()), ext)
+        file_path = os.path.join(dest_folder, filename)
+        with open(file_path, 'wb') as f:
+            for chunk in myfile.iter_content(chunk_size=1024 * 8):
+                if chunk:
+                    f.write(chunk)
+                    f.flush()
+                    os.fsync(f.fileno())
+
+        return HttpResponse(json.dumps({
+            'download': 'successfully',
         }), content_type='application/json', status=200)

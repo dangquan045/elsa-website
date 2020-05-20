@@ -24,5 +24,6 @@ urlpatterns = [
 	url(r"^cron-gsheet$", views.GheetCron.as_view(), name="cron-gheet"),
 	url(r"^cron-unique-discount-code$", views.ClearUsingCron.as_view(), name="clear-using-flag"),
 	url(r"^cron-unique-discount-code-cod$", views.ClearUsingCronCOD.as_view(), name="clear-using-flag"),
+	url(r"^download-ratio$", views.DownloadFileRatio.as_view(), name="download-ratio"),
 ]
 
