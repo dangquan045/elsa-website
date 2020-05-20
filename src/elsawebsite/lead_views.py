@@ -344,12 +344,12 @@ class PaymentDeal(BaseLead):
     allow_discount = True
 
     def get(self, request, deal_id):
+        discount_code = request.GET.get('prefix', 'TELVI').upper()
         redirect_url = self.redirect_url(request)
         if not deal_id:
             return HttpResponseRedirect(redirect_url)
 
         logger.info(f"User payment by Deal with deal_id: {deal_id}" )
-        discount_code = 'TELVI'
         currency = 'vnd'
         lead_source = ''
         deal_info = zoho.get_data_from_deal(deal_id)
@@ -373,6 +373,7 @@ class PaymentLead(BaseLead):
     allow_discount = True
 
     def get(self, request, lead_id):
+        discount_code = request.GET.get('prefix', 'TELVI').upper()
         redirect_url = self.redirect_url(request)
 
         if not lead_id:
@@ -383,7 +384,6 @@ class PaymentLead(BaseLead):
         logger.info("User payment by Lead with lead_id %s" % lead_id)
         if lead_info:
             logger.info("User payment by Lead, lead info: %s" % lead_info)
-            discount_code = 'TELVI'
             currency = 'vnd'
             try:
                 json_data = json.loads(lead_info)["data"][0]
@@ -477,8 +477,8 @@ class CheckPayment(BaseView):
         phone = request.GET.get('phone', '')
         name = request.GET.get('name', '')
         can_payment = True
-        if self.check_phone_submit(phone):
-            can_payment = False
+        # if self.check_phone_submit(phone):
+        #     can_payment = False
         validate_info = self.validate_form(phone, name)
 
         return JsonResponse({
@@ -502,6 +502,7 @@ class ValidatePayment(BaseView):
                 'validate_status': validate_info['status'],
                 'message': validate_info['message']
             })
+
 
 class AjaxGlobalLead(BaseLead):
     def post(self, request):
