@@ -359,6 +359,7 @@ class BasePaymentView(BaseView):
                 raise ValueError('Currency rate is not exist')
         
         resp_currency = float(currency_ratio['quote'][f"USD{currency}"])
+        logger.info(f'using rate USD{currency} at {resp_currency}')
         return resp_currency
 
 
