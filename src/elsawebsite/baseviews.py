@@ -344,7 +344,7 @@ class BasePaymentView(BaseView):
         currency_ratio = s3.currency_ratio
         if (
             not currency_ratio['success']
-            or currency not in currency_ratio['quote']
+            or currency not in currency_ratio['quotes']
         ):
             logger.warning('Currency rate is not exist')
             if currency == 'VND':
@@ -358,7 +358,7 @@ class BasePaymentView(BaseView):
             else:
                 raise ValueError('Currency rate is not exist')
         
-        resp_currency = float(currency_ratio['quote'][f"USD{currency}"])
+        resp_currency = float(currency_ratio['quotes'][f"USD{currency}"])
         logger.info(f'using rate USD{currency} at {resp_currency}')
         return resp_currency
 
