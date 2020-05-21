@@ -1,5 +1,7 @@
 import csv
 import re
+import os
+import uuid
 import subprocess
 import time as tm
 
@@ -19,6 +21,7 @@ from zohoelsa.models import Leads
 from api.config import voucher_json, prices, discount
 from elsawebsite.utils import send_to_fpt_cod, Shipment
 from elsawebsite.utils import zoho
+from elsawebsite.utils import s3
 from api.models import (
     ChatFuelModel, LCProvinceModel,
     LCDistrictModel, LCWardModel
@@ -905,4 +908,17 @@ class ClearUsingCronCOD(View):
         UniqueDiscountCode.clean_using_three_days()
         return HttpResponse(json.dumps({
             'job': 'finish',
+        }), content_type='application/json', status=200)
+
+class DownloadFileRatio(View):
+    def get(self, request):
+        try:
+            s3.update_data()
+        except Exception as e:
+            return HttpResponse(json.dumps({
+            'download': f"{str(e)}",
+        }), content_type='application/json', status=500)
+    
+        return HttpResponse(json.dumps({
+            'download': 'successfully',
         }), content_type='application/json', status=200)

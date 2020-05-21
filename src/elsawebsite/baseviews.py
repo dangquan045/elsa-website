@@ -33,6 +33,7 @@ from django.views import View
 from .utils import gsheet, zoho, payment_portal, discount, interval, voucher_util
 from zohoelsa.models import Leads, LeadsFake, LeadsGlobal
 from discount.models import DiscountCode
+from elsawebsite.utils import s3
 reader = GeoIP2(settings.GEOIP_PATH)
 
 logger = logging.getLogger('logdna')
@@ -331,6 +332,7 @@ class BasePaymentView(BaseView):
 
     def convert_to_usd(self, amount, currency='usd'):
         ratio = self.get_usd_ratio(currency=currency)
+        print('-ratio', ratio)
         return self.convert_currency(amount, ratio, decimal=2)
 
     def convert_usd_to_vnd(self, amount):
@@ -338,17 +340,27 @@ class BasePaymentView(BaseView):
         return vnd_amount
 
     def get_usd_ratio(self, currency='usd'):
-        currency = currency.lower()
-        if currency == 'vnd':
-            return 23250
-        elif currency == 'thb':
-            return 30.26
-        elif currency == 'jpy':
-            return 105.53
-        elif currency == 'usd':
-            return 1
-        else:
-            raise ValueError('Currency rate is not exist')
+        currency = currency.upper()
+        currency_ratio = s3.currency_ratio
+        if (
+            not currency_ratio['success']
+            or currency not in currency_ratio['quote']
+        ):
+            logger.warning('Currency rate is not exist')
+            if currency == 'VND':
+                return 23250
+            elif currency == 'THB':
+                return 30.26
+            elif currency == 'JPY':
+                return 105.53
+            elif currency == 'USD':
+                return 1
+            else:
+                raise ValueError('Currency rate is not exist')
+        
+        resp_currency = float(currency_ratio['quote'][f"USD{currency}"])
+        return resp_currency
+
 
     def convert_currency(self, amount, ratio, decimal=2):
         return round(float(amount)/float(ratio), decimal)
