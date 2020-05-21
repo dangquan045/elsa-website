@@ -48,15 +48,14 @@ ENV PYTHONOPTIMIZE=2
 RUN adduser --shell /bin/bash -no-create-home --home /nonexistent --gecos "" \
     --disabled-password elsa && \
     mkdir /var/log/elsa && \
-    chown -R elsa:elsa /var/log/elsa 
+    chown -R elsa:elsa /var/log/elsa
 
 # Set current user
 USER elsa
 
 # Copy prepared sources directory from build stage
-COPY --from=build /usr/local /usr/local
+COPY --from=build --chown=elsa /usr/local /usr/local
 COPY --from=build --chown=elsa  /elsa/website /elsa/website
-COPY --from=build --chown=elsa  /usr/local/lib/python3.7/site-packages/elsawebsite/.env /usr/local/lib/python3.7/site-packages/elsawebsite/.env
 
 WORKDIR /elsa/website
 # RUN echo $(ls -1 .)
