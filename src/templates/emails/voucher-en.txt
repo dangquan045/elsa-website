@@ -22,7 +22,7 @@ To redeem the code:
 
 
 2. For iOS users:
-- Go to >www.elsanow.io/redeem
+- Go to >https://elsaspeak.com/redeem
 - Log in using your correct ELSA account
 - Insert your code into the text box and click "Redeem"
 - You will see a confirmation page once your code has been successfully redeemed
