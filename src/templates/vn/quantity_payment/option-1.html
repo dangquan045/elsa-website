@@ -459,6 +459,21 @@
 		}
 	  });
 	}
+	
+	function getParam(p) {
+		var match = RegExp('[?&]' + p + '=([^&]*)').exec(window.location.search);
+		return match && decodeURIComponent(match[1].replace(/\+/g, ' '));
+	}
+	var urlSite = window.location.href
+	var newTempUrlSite = new URL(urlSite)
+
+	function checkGetParamURL(param) {
+		if (urlSite.includes(param)) {
+			return newTempUrlSite.searchParams.get(param)
+		} else {
+			return '';
+		}
+	}
 	payment.paypal = function () {console.error('Unimplemented')};
 	payment.getPayooForm = getPayooForm;
 	payment.getMomoUrl = getMomoUrl;
@@ -511,6 +526,28 @@
 	$('#pay-btn').on('click', payment.Order);
 
 	$(document).ready(function () {
+		console.log('1111111');
+		var error = checkGetParamURL('error');
+		console.log(error);
+		if (error) {
+			var errors = error.split(',');
+			var error_map = {
+				'empty_name': 'Chưa điền tên',
+				'max_name': 'Tên dài hơn 80 ký tự',
+				'wrong_phone_format': 'Số điện thoại không hợp lệ',
+			}
+			var error_message = '';
+			for (let i = 0; i < errors.length; i++) {
+				const element = errors[i];
+				if (i > 0) error_message += ', '
+				error_message += error_map[element] || element;
+			}
+			swal({
+				title: "Cám ơn quý học viên đã tin dùng ELSA Speak!",
+				text: "Thông tin bạn điền không hợp lệ [" + error_message +  "], xin hãy thử lại tại đây!",
+				icon: "warning"
+			});
+		}
 		$("#discount-button").click(function () {
 			payment.price = calculateTotalMoney(0);
             $('#apply-discount-message').text('');

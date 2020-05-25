@@ -44,7 +44,7 @@ log_cookie_all_view_function = pf.create_log_cookie_decorator_for_class(logger=l
 
 @log_cookie_all_view_function
 class NewPayment(BaseLeadView):
-    pass
+    add_payoo_param = False
     # def get(self, request):
     #     # To test
     #     membership = 'lifetime_membership'
@@ -57,6 +57,9 @@ class NewPayment(BaseLeadView):
     #     record_id = '3360854000042031850'
     #     return self.render(request, name, email, phone, membership, lead_source, discount_code, currency, record_id,
     #                        crm_type='LEAD')
+
+    def handle_registration_form(self, request):
+        return self.handle_registration_form_v2(request)
 
 
 @log_cookie_all_view_function
