@@ -41,6 +41,7 @@ class Leads(models.Model):
 			models.Index(fields=['phone'], name='lead_phone_idx'),
 			models.Index(fields=['CRMID'], name='lead_crmid_idx'),
 		]
+
 	def __str__(self):
 		return self.email
 

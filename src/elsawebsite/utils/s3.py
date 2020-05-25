@@ -17,7 +17,7 @@ currency_ratio = {}
 def update_data():
     global currency_ratio
     currency_ratio = get_file(settings.CURRENCY_FILE, settings.ELSA_CONFIG_BUCKET, settings.CURRENCY_RATIO)
-    print(f'Currency ratio: \n {currency_ratio}')
+    # print(f'Currency ratio: \n {currency_ratio}')
 
 
 def get_file(filename, bucket, key):

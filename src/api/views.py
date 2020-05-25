@@ -910,6 +910,7 @@ class ClearUsingCronCOD(View):
             'job': 'finish',
         }), content_type='application/json', status=200)
 
+
 class DownloadFileRatio(View):
     def get(self, request):
         try:

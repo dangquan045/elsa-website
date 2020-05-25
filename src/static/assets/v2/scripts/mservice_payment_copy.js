@@ -83,7 +83,12 @@ payment.payWithMomo = function () {
 }
 
 payment.payWithPayoo = function () {
-    $('#frmPayByPayoo').submit();
+    if($('form#frmPayByPayoo input[name=OrdersForPayoo]').val()) {
+        $('#frmPayByPayoo').submit();
+    } else {
+        payment.getPayooForm(payment.orderInformation);
+    }
+    
 }
 payment.getPayooForm = function (orderInformation) {
     $.ajax({

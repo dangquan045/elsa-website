@@ -41,6 +41,8 @@ log_cookie_all_view_function = pf.create_log_cookie_decorator_for_class(logger=l
                                                                         pre_message='Visiting cookie log on pre-payment view',
                                                                         pos_message='Useful for tracking user')
 
+EXCHANGE_CRM_MEM = {}
+
 
 class BaseView(View):
     @staticmethod
@@ -136,7 +138,7 @@ class BaseView(View):
         lead = Leads(
             email=email, name=name, phone=phone, membership=membership, lead_source=lead_source,
             utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign,
-            utm_content=utm_content, utm_term=utm_term, extra_col=json.dumps(kwargs)
+            utm_content=utm_content, utm_term=utm_term, extra_col=json.dumps(kwargs), CRMID=kwargs.get('CRMID', '')
         )
         try:
             logger.info(f"Sync lead to database {lead.id}")
@@ -153,7 +155,7 @@ class BaseView(View):
         leadGlobal = LeadsGlobal(
             email=email, name=name, phone=phone, membership=membership, lead_source=lead_source,
             utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign,
-            utm_content=utm_content, utm_term=utm_term, extra_col=json.dumps(kwargs)
+            utm_content=utm_content, utm_term=utm_term, extra_col=json.dumps(kwargs), CRMID=kwargs.get('CRMID', '')
         )
         try:
             logger.info(f"Sync lead to database {leadGlobal.email}")
@@ -168,9 +170,9 @@ class BaseView(View):
                         facebook_adset='', utm_source='', utm_campaign='', utm_content='', utm_term='',
                         gclid_field='', extra_crmid= '', **kwargs):
         lead = LeadsFake(
-            crmid_fake=crm_id_fake,  email=email, name=name, phone=phone, membership=membership, lead_source=lead_source,
+            crmid_fake=crm_id_fake, email=email, name=name, phone=phone, membership=membership, lead_source=lead_source,
             utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign,
-            utm_content=utm_content, utm_term=utm_term, extra_crmid= extra_crmid,extra_col=json.dumps(kwargs)
+            utm_content=utm_content, utm_term=utm_term, extra_crmid=extra_crmid, extra_col=json.dumps(kwargs)
         )
         try:
             logger.info(f"Sync lead fake to database {lead.id}")
@@ -605,35 +607,152 @@ class BaseLead(BaseView):
         if lead:
             crm_id = lead.CRMID
             return HttpResponseRedirect(f'/payment/payment-lead/{crm_id}?prefix={discount_code}')
-        if not self.validate_form(phone, name)['status']:
-            return HttpResponseRedirect('/')
-
-        # save lead to database
-        lead = self.create_lead_database(name, phone, email, lead_source, membership,
-                    facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field, **new_param)
+        _ = self.validate_form(phone, name)
+        if not _['status']:
+            # TODO: come back with error message or create fake lead?
+            url = request.META.get('HTTP_REFERER', 'https://elsaspeak.com/payment/quantity-payment')
+            message = _["message"]
+            if '?' in url:
+                url = url + f'&error={message}'
+            else:
+                url = url + f'?error={message}'
+            return HttpResponseRedirect(url)
+        is_fake = False
         try:
             crm_id = self.create_lead_crm(name, phone, email, lead_source, membership,
                         facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field, **new_param)
-            lead.CRMID = crm_id
-            try:
-                lead.save()
-            except:
-                pass
         except:
             logger.exception('Add new lead to crm fail')
+            # TODO: Cronjob to add lead?
             crm_id = f"NONZOHO-{uuid.uuid4()}"
-            lead_fake = self.create_lead_fake(crm_id, name, phone, email, lead_source, membership,
-                    facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field, 'NEW', **new_param)
-                    
-            lead.CRMID = crm_id
-            lead.save()
-
+            is_fake = True
             subject_email, from_email = f'CRM ID {crm_id} nonzoho', settings.EMAIL_HOST_USER
             content_email = 'Create zoho lead fail. A fake lead record is saved to database. ' \
                             'Contact developer to get infomation.'
             to_emails = ('cs@elsanow.io', 'hung.vu@elasnow.io',)
             pf.send_email_async(subject_email, content_email, from_email, to_emails)
+
+        # save lead to database
+        self.save_lead_db(is_fake, crm_id, name, phone, email, lead_source, membership,
+                    facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field, ** new_param)
         return self.render(request, name, email, phone, membership, lead_source, discount_code, currency, crm_id, crm_type='LEAD')
+
+    def handle_registration_form_v2(self, request):
+        global EXCHANGE_CRM_MEM
+        email = request.POST.get('email', '')
+        membership = request.POST.get('membership', 'lifetime_membership')
+        name = request.POST.get('name', '')
+        phone = request.POST.get('phone', '')
+        lead_source = request.POST.get('lead_source', self.lead_source_default)
+        facebook_adset = request.POST.get('facebook_adset', '')
+        discount_code = request.POST.get('discount_code', self.prefix_default)
+        gclid_field = request.POST.get('gclid_field', '')
+
+        utm_source = request.POST.get('source', self.utm_source_default)
+        utm_campaign = request.POST.get('campaign', '')
+        utm_content = request.POST.get('content', '')
+        utm_term = request.POST.get('term', '')
+
+        currency = request.POST.get('currency', '')
+        # -----------------------------
+        new_param = {
+            'campaign_id': request.POST.get('campaign_id'),
+            'adset_id': request.POST.get('adset_id'),
+            'ads_id': request.POST.get('ad_id'),
+        }
+        email = settings.DEFAULT_USER_EMAIL if not re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)", email) else email
+        _ = self.validate_form(phone, name)
+        if not _['status']:
+            message = ','.join(_["message"])
+            url = request.META.get('HTTP_REFERER', 'https://elsaspeak.com/payment/quantity-payment')
+            '''
+            choosing between HTTP_REFERER and quantity-payment
+            if HTTP_REFERER: add alert to all landing page to show the input error -> not feasible
+            if quantity-payment: make sure to include lead source and keep other query params 
+            '''
+            _ = url.split('?')
+            if len(_) > 1:
+                query_string = _[-1]
+            else:
+                query_string = ''
+
+            query_string = query_string.split('&error=')[0]
+            param_map = {
+                'lead_source': lead_source,
+                'discount_code': discount_code,
+                'member_quantity': '{' + f'"{membership}":"1"' + '}',
+                'is_extra_member': '1' if membership not in ['lifetime_membership', 'one_year_credit'] else ''
+            }
+            for key in param_map:
+                if query_string == '':
+                    query_string = f'{key}={param_map[key]}'
+                elif key not in query_string:
+                    query_string = f'{query_string}&{key}={param_map[key]}'
+            url = f'/payment/quantity-payment?{query_string}&error={message}'
+            return HttpResponseRedirect(url)
+
+        request_id = f"NONZOHO-{uuid.uuid4()}"
+        while request_id in EXCHANGE_CRM_MEM:
+            request_id = f"NONZOHO-{uuid.uuid4()}"
+        logger.info(f'Submit form: request_id {request_id} request {request.POST.dict()}')
+        self.save_lead(request_id, name, phone, email, lead_source, membership,
+                    facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field, ** new_param)
+        return self.render(request, name, email, phone, membership, lead_source, discount_code, currency, request_id, crm_type='LEAD')
+
+    @pf.run_async_in_thread
+    def save_lead_db(self, is_fake, crm_id, name, phone, email, lead_source, membership,
+                    facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field, **kwargs):
+        if is_fake:
+            lead_fake = self.create_lead_fake(crm_id, name, phone, email, lead_source, membership,
+                                              facebook_adset, utm_source, utm_campaign, utm_content, utm_term,
+                                              gclid_field, 'NEW', **kwargs)
+        lead = self.create_lead_database(name, phone, email, lead_source, membership,
+                                         facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
+                                         **{'CRMID': crm_id, **kwargs})
+
+    @pf.run_async_in_thread
+    def save_lead(self, request_id, name, phone, email, lead_source, membership,
+                        facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field, **kwargs):
+        self.save_exchange_info(request_id, 'working')
+        try:
+            lead = self.check_phone_submit(phone, lead_source)
+            if lead:
+                crm_id = lead.CRMID
+                self.save_exchange_info(request_id, crm_id)
+                return
+        except:
+            pass
+        is_fake = False
+        try:
+            crm_id = self.create_lead_crm(name, phone, email, lead_source, membership,
+                                          facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
+                                          **kwargs)
+        except:
+            logger.exception('Add new lead to crm fail')
+            crm_id = request_id
+            is_fake = True
+
+        self.save_exchange_info(request_id, crm_id)
+        # save lead to database
+        if is_fake:
+            lead_fake = self.create_lead_fake(crm_id, name, phone, email, lead_source, membership,
+                                              facebook_adset, utm_source, utm_campaign, utm_content, utm_term,
+                                              gclid_field, 'NEW', **kwargs)
+            try:
+                subject_email, from_email = f'CRM ID {crm_id} nonzoho', settings.EMAIL_HOST_USER
+                content_email = 'Create zoho lead fail. A fake lead record is saved to database. ' \
+                                'Contact developer to get infomation.'
+                to_emails = ('cs@elsanow.io', 'hung.vu@elasnow.io',)
+                pf.send_email_async(subject_email, content_email, from_email, to_emails)
+            except:
+                pass
+        lead = self.create_lead_database(name, phone, email, lead_source, membership,
+                                         facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
+                                         **{'CRMID': crm_id, **kwargs})
+
+    def save_exchange_info(self, request_id, crm_id):
+        global EXCHANGE_CRM_MEM
+        EXCHANGE_CRM_MEM[request_id] = crm_id
 
     def extra_params(self, request):
         return {}
@@ -670,3 +789,18 @@ class BaseLeadView(MultiMembership, BaseLead):
 
     def post(self, request):
         return self.handle_registration_form(request)
+
+
+class ExchangeCrm(View):
+    def get(self, request):
+        request_id = request.GET.get('id')
+        n = 0
+        crm_id = EXCHANGE_CRM_MEM.get(request_id, '')
+
+        while crm_id == 'working' and n < 10:
+            time.sleep(1)
+            crm_id = EXCHANGE_CRM_MEM.get(request_id, '')
+            n += 1
+        if crm_id:
+            del EXCHANGE_CRM_MEM[request_id]
+        return HttpResponse(crm_id, status=200)
