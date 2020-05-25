@@ -499,12 +499,17 @@ class PayooNotify(BasePaymentViewVN):
         else:
             page_template = 'pages/payment/new-en.html'
 
-        order_no = request.GET.get('order_no')
+        order_no = request.GET.get('order_no', '')
+        if order_no == '':
+            logger.warning('Thankyou payoo is missing order_no')
+            return render(request, page_template,
+                          {"error_message": "Your payment did not go through. Please try again"}) 
+
         tx, session = payment_portal.PayooTweak.get_user_info(order_no)
         session = request.GET.get('session', session)
-        transaction_status = request.GET.get('status')
-        checksum = request.GET.get('checksum')
-        total_amount = request.GET.get('totalAmount')
+        transaction_status = request.GET.get('status', '')
+        checksum = request.GET.get('checksum', '')
+        total_amount = request.GET.get('totalAmount', '')
 
         payoo_key = settings.PAYOO_KEY
         string_check = '%s%s.%s.%s' % (payoo_key, session, order_no, transaction_status)
