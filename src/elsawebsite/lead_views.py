@@ -58,8 +58,8 @@ class NewPayment(BaseLeadView):
     #     return self.render(request, name, email, phone, membership, lead_source, discount_code, currency, record_id,
     #                        crm_type='LEAD')
 
-    def handle_registration_form(self, request):
-        return self.handle_registration_form_v2(request)
+    # def handle_registration_form(self, request):
+    #     return self.handle_registration_form_v2(request)
 
 
 @log_cookie_all_view_function
