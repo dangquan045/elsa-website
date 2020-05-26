@@ -32,7 +32,19 @@
 <script src="{% static "assets/v2/scripts/mservice_payment_copy.js" %}?v=0.1.4"></script>
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
 <script>
-    $(document).ready(function () {
+    function capitalize(s){
+        if (s) {
+            return s.replace(/(?:^|\s)\S/g, function(a) { return a.toUpperCase(); });
+        }
+    };
+    $.ajax({
+        url: "/payment/exchange_crm_id?id=" + RECORD_ID,
+    }).done(function(response) {
+        if (response != 'working') {
+            RECORD_ID = response;
+            payment.orderInformation.record_id = RECORD_ID;
+        }
+    }).fail(function() { // retry
         $.ajax({
             url: "/payment/exchange_crm_id?id=" + RECORD_ID,
         }).done(function(response) {
@@ -59,25 +71,113 @@
                 RECORD_ID = response;
                 payment.orderInformation.record_id = RECORD_ID;
             }
-        }).fail(function() { // retry
-            $.ajax({
-                url: "/payment/exchange_crm_id?id=" + RECORD_ID,
-            }).done(function(response) {
-                if (response != 'working') {
-                    RECORD_ID = response;
-                    payment.orderInformation.record_id = RECORD_ID;
-                }
-            });
         });
+    });
+    
+    {% autoescape off %}
+        var vn_provinces = {{vn_provinces}};
+    {% endautoescape %}
+
+    $(document).ready(function () {
+        //Init select district and ward
         $('#select2-city').select2({
             placeholder: 'Chọn tỉnh / thành phố',
+            data: vn_provinces['provinces']
+        })
+        $('#select2-district').select2({
+            placeholder: 'Chọn quận / huyện',
+            data: vn_provinces['districts']
+        })
+        $('#select2-ward').select2({
+            placeholder: 'Chọn phường / xã',
+            data: vn_provinces['wards']
+        })
+        // end init 
+        const API_KEY = '9e4be5e899eeac' //from pham.minh@elsanow.io from https://ipinfo.io/
+        $.ajax({
+            type: "GET",
+            url: `http://ipinfo.io?token=${API_KEY}`,
+            success: function (results) {
+                let cityWithIP = results.city;
+                listProvince = vn_provinces['provinces']
+                if (cityWithIP && listProvince) {
+                    let tempChoose = listProvince.find((province) =>
+                        province.text.indexOf(cityWithIP) != -1
+                    )
+                    var objTemp = {};
+                    var tempCity = '';
+                    var tempCityCode = '';
+                    if (tempChoose) {
+                        objTemp = tempChoose
+                        tempCity = tempChoose.text;
+                        tempCityCode = tempChoose.id
+
+                    } else {
+                        objTemp = listProvince[0]
+                        tempCity = listProvince[0]['text']
+                        tempCityCode = listProvince[0]['id']
+                    }
+                    $("#city").val(tempCity);
+                    $("#city_code").val(tempCityCode);
+                    $("#select2-city option:selected").val(tempCityCode)
+                    var option = new Option(tempCity, tempCityCode, true, true);
+                    $("#select2-city").append(option).trigger('change');
+                    $("#select2-city").trigger({
+                        type: 'select2:select',
+                        params: {
+                                data: objTemp
+                        }
+                    });
+                
+                } else {
+                    return;
+                }
+            }
+        });
+
+        //select from province
+        $('#select2-city').select2({
+            placeholder: 'Chọn tỉnh / thành phố',
+            data: vn_provinces['provinces']
+        }).on('change', (e) => {
+            $("#city").val($("#select2-city option:selected").text());
+            $("#city_code").val($("#select2-city option:selected").val());
+        });   
+        $('#select2-district').select2({
+            placeholder: 'Chọn quận / huyện',
             ajax: {
-                url: '/api/locations/provinces?country=VN',
+                url: function(params) {
+                    return `/api/locations/district?country=VN&province=${$("#select2-city option:selected").val()}`
+                },
                 data: function (params) {
                     var query = {
-                      search: params.term
+                        search: capitalize(params.term)
                     }
     
+                    return query;
+                },
+                processResults: function (data) {
+                    return {
+                        results: data.resp
+                    }
+                }
+                    
+            }
+            }).on('change', (e) => {
+                $("#district").val($("#select2-district option:selected").text());
+                $("#district_code").val($("#select2-district option:selected").text());
+        });
+        $('#select2-ward').select2({
+            placeholder: 'Chọn phường / xã',
+            ajax: {
+                url: function(params) {
+                    return `/api/locations/wards?country=VN&province=${$("#select2-city option:selected").val()}&district=${$("#select2-district option:selected").val()}`
+                },
+                data: function (params) {
+                    var query = {
+                        search: capitalize(params.term)
+                    }
+
                     return query;
                 },
                 processResults: function (data) {
@@ -88,55 +188,9 @@
                 
             }
         }).on('change', (e) => {
-            $("#city").val($("#select2-city option:selected").text());
-            $("#city_code").val($("#select2-city option:selected").val());
-            $('#select2-district').css({"display": 'block'})
-            $('#select2-district').select2({
-                placeholder: 'Chọn quận / huyện',
-                ajax: {
-                    url: `/api/locations/district?country=VN&province=${$("#select2-city option:selected").val()}`,
-                    data: function (params) {
-                        var query = {
-                          search: params.term
-                        }
-        
-                        return query;
-                    },
-                    processResults: function (data) {
-                        return {
-                            results: data.resp
-                        }
-                    }
-                    
-                }
-            }).on('change', (e) => {
-                $("#district").val($("#select2-district option:selected").text());
-                $("#district_code").val($("#select2-district option:selected").text());
-                $('#select2-ward').css({"display": 'block'})
-
-                $('#select2-ward').select2({
-                    placeholder: 'Chọn phường / xã',
-                    ajax: {
-                        url: `/api/locations/wards?country=VN&province=${$("#select2-city option:selected").val()}&district=${$("#select2-district option:selected").val()}`,
-                        data: function (params) {
-                            var query = {
-                              search: params.term
-                            }
-            
-                            return query;
-                        },
-                        processResults: function (data) {
-                            return {
-                                results: data.resp
-                            }
-                        }
-                        
-                    }
-                }).on('change', (e) => {
-                    $("#ward").val($("#select2-ward option:selected").text());
-                });
-            });
+            $("#ward").val($("#select2-ward option:selected").text());
         });
+        //end 
         
         $("#discount-button").click(function () {
             $('#apply-discount-message').text('');
