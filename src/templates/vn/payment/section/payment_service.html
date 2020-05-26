@@ -39,6 +39,25 @@
             if (response != 'working') {
                 RECORD_ID = response;
                 payment.orderInformation.record_id = RECORD_ID;
+                $('#record_id').val(RECORD_ID);
+            }
+        }).fail(function() { // retry
+            $.ajax({
+                url: "/payment/exchange_crm_id?id=" + RECORD_ID,
+            }).done(function(response) {
+                if (response != 'working') {
+                    RECORD_ID = response;
+                    payment.orderInformation.record_id = RECORD_ID;
+                    $('#record_id').val(RECORD_ID);
+                }
+            });
+        });
+        $.ajax({
+            url: "/payment/exchange_crm_id?id=" + RECORD_ID,
+        }).done(function(response) {
+            if (response != 'working') {
+                RECORD_ID = response;
+                payment.orderInformation.record_id = RECORD_ID;
             }
         }).fail(function() { // retry
             $.ajax({

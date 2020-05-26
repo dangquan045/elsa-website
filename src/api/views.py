@@ -647,17 +647,10 @@ class LeadToDealView(View):
                 return HttpResponse(json.dumps(
                     {'msg': "lead id or deal id is not exist"}), content_type='application/json', status=400)
 
-            lead_obj = Leads.objects.filter(
-                CRMID=lead_id
-            ).first()
-            if not lead_obj:
-                logger.warning(f'/api/lead-to-deal :: Data is not exist with lead_id: "{lead_id}"')
-                return HttpResponse(json.dumps(
-                    {'msg': "Data is not exist "}), content_type='application/json', status=404)
             try:
-                Leads.objects.filter(id=lead_obj.id).update(deal_id=deal_id)
+                Leads.objects.filter(CRMID=lead_id, deal_id__isnull=True).update(deal_id=deal_id)
             except Exception as e:
-                logger.exception('/api/lead-to-deal :: Update deal id into Leads Fail')
+                logger.exception(f'/api/lead-to-deal :: Update deal id into Leads fail with lead_id: {lead_id}')
                 return HttpResponse(json.dumps(
                     {'msg': str(e)}), content_type='application/json', status=500)
             logger.info('/api/lead-to-deal :: Update deal id into Leads successfully')
