@@ -800,7 +800,7 @@ class ExchangeCrm(View):
 
         while crm_id == 'working' and n < 10:
             time.sleep(1)
-            crm_id = EXCHANGE_CRM_MEM.get(request_id, '')
+            crm_id = EXCHANGE_CRM_MEM.get(request_id, 'working')
             n += 1
         if crm_id:
             del EXCHANGE_CRM_MEM[request_id]
