@@ -122,11 +122,6 @@ payment.payWithPaypal = function () {
                 'lead_source': LEAD_SOURCE,
                 'membership': membership,
                 'price': price,
-                // 'email': "{{email}}",
-                // 'phone': "{{phone}}",
-                // 'crm_id': "{{record_id}}",
-                // 'name': "{{name}}",
-                // 'type': "{{type}}",
                 'method': 'paypal'
             },
             function(data, status, xhr) {
@@ -135,9 +130,6 @@ payment.payWithPaypal = function () {
                 if (data['new_price']) {
                     $('#paypal-form input[name="currency_code"]').val('USD');
                     $('#paypal-form input[name="amount"]').val(data['new_price']);
-                    // $("#total_pay").text(data['new_price'] + 'VND');
-                    // total_amount_discount = price - data['new_price'];
-                    // $('#paypal-form input[name="item_number"]').val(data['order_no']);
                     $('#paypal-form input[name="item_number"]').val(`${data['discount_code']}-ELSASPEAK-${data['order_no']}`);
                     $('#paypal-form input[name="custom"]').val(data['signature']);
                     $("#paypal-form").submit();

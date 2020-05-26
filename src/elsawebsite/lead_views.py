@@ -465,7 +465,7 @@ class AjaxPayment(BaseLead):
 class AjaxCheckLead(View):
     def get(self, request):
         phone = request.GET.get('phone', '')
-        lead = Leads.objects.filter(phone=phone).last()
+        lead = Leads.objects.filter(phone=phone).count() > 0
         issetsLead = False
         if lead:
             issetsLead = True
