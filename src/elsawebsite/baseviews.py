@@ -792,6 +792,7 @@ class BaseLeadView(MultiMembership, BaseLead):
 
 
 class ExchangeCrm(View):
+
     def get(self, request):
         request_id = request.GET.get('id')
         n = 0
