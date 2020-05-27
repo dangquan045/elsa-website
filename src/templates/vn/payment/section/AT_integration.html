@@ -111,11 +111,11 @@
         var membershipPrice = payment.pay_price
         AT.init({"campaign_id": 417, "is_reoccur": 1, "is_lastclick": 0});
         accesstrade_order_info = {
-            order_id: "{{record_id}}", //Elsa order ID
-            extra__phone: "{{phone}}",
+            order_id: payment.orderInformation.record_id, //Elsa order ID
+            extra__phone: payment.orderInformation.phone,
             amount: payment.pay_price,
             discount: 0,
-            order_items: [{itemid: "{{membership}}", quantity: 1, price: payment.pay_price, catid: "{{membership}}"}] //product_type example: "elsa-1y", "elsa-life"
+            order_items: [{itemid: payment.orderInformation.membership, quantity: 1, price: payment.pay_price, catid: payment.orderInformation.membership}] //product_type example: "elsa-1y", "elsa-life"
         };
         AT.track_order(accesstrade_order_info);
     </script>

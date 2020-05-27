@@ -34,14 +34,13 @@ from .utils import gsheet, zoho, payment_portal, discount, interval, voucher_uti
 from zohoelsa.models import Leads, LeadsFake, LeadsGlobal
 from discount.models import DiscountCode
 from elsawebsite.utils import s3
+from elsawebsite.utils.redis import EXCHANGE_CRM_MEM
 reader = GeoIP2(settings.GEOIP_PATH)
 
 logger = logging.getLogger('logdna')
 log_cookie_all_view_function = pf.create_log_cookie_decorator_for_class(logger=logger,
                                                                         pre_message='Visiting cookie log on pre-payment view',
                                                                         pos_message='Useful for tracking user')
-
-EXCHANGE_CRM_MEM = {}
 
 
 class BaseView(View):
@@ -638,7 +637,7 @@ class BaseLead(BaseView):
         return self.render(request, name, email, phone, membership, lead_source, discount_code, currency, crm_id, crm_type='LEAD')
 
     def handle_registration_form_v2(self, request):
-        global EXCHANGE_CRM_MEM
+        # global EXCHANGE_CRM_MEM
         email = request.POST.get('email', '')
         membership = request.POST.get('membership', 'lifetime_membership')
         name = request.POST.get('name', '')
@@ -713,7 +712,6 @@ class BaseLead(BaseView):
     @pf.run_async_in_thread
     def save_lead(self, request_id, name, phone, email, lead_source, membership,
                         facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field, **kwargs):
-        self.save_exchange_info(request_id, 'working')
         try:
             lead = self.check_phone_submit(phone, lead_source)
             if lead:
@@ -731,7 +729,6 @@ class BaseLead(BaseView):
             logger.exception('Add new lead to crm fail')
             crm_id = request_id
             is_fake = True
-
         self.save_exchange_info(request_id, crm_id)
         # save lead to database
         if is_fake:
@@ -751,7 +748,7 @@ class BaseLead(BaseView):
                                          **{'CRMID': crm_id, **kwargs})
 
     def save_exchange_info(self, request_id, crm_id):
-        global EXCHANGE_CRM_MEM
+        # global EXCHANGE_CRM_MEM
         EXCHANGE_CRM_MEM[request_id] = crm_id
 
     def extra_params(self, request):
@@ -792,16 +789,14 @@ class BaseLeadView(MultiMembership, BaseLead):
 
 
 class ExchangeCrm(View):
-
     def get(self, request):
         request_id = request.GET.get('id')
         n = 0
-        crm_id = EXCHANGE_CRM_MEM.get(request_id, 'working')
-
+        crm_id = EXCHANGE_CRM_MEM.get(request_id) or 'working'
         while crm_id == 'working' and n < 10:
             time.sleep(1)
-            crm_id = EXCHANGE_CRM_MEM.get(request_id, 'working')
+            crm_id = EXCHANGE_CRM_MEM.get(request_id) or 'working'
             n += 1
-        if crm_id:
+        if request_id in EXCHANGE_CRM_MEM:
             del EXCHANGE_CRM_MEM[request_id]
         return HttpResponse(crm_id, status=200)
