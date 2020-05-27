@@ -28,6 +28,8 @@ sendgrid = "*"
 twilio = "*"
 social-auth-app-django = "*"
 python-dotenv = "*"
+redislite = "*"
+redis-collections = "*"
 
 [dev-packages]
 
