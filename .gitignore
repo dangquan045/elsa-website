@@ -119,3 +119,5 @@ venv.bak/
 debug.log
 .idea
 *.DS_Store
+*ratio.json
+*redis.db

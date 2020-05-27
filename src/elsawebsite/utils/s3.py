@@ -2,6 +2,7 @@ import boto3
 import json
 import logging
 from django.conf import settings
+from elsawebsite.utils.redis import mem_cache
 logger = logging.getLogger('logdna')
 
 
@@ -11,13 +12,18 @@ s3 = boto3.client(
     aws_secret_access_key=settings.AWS_SECRET_ACCESS_KEY,
 )
 
-currency_ratio = {}
+
+def currency_ratio():
+    return {
+        'success': 1,
+        'quotes': mem_cache.hgetall("currency_ratio_quotes") or {},
+    }
 
 
 def update_data():
-    global currency_ratio
-    currency_ratio = get_file(settings.CURRENCY_FILE, settings.ELSA_CONFIG_BUCKET, settings.CURRENCY_RATIO)
-    # print(f'Currency ratio: \n {currency_ratio}')
+    _currency_ratio = get_file(settings.CURRENCY_FILE, settings.ELSA_CONFIG_BUCKET, settings.CURRENCY_RATIO)
+    if _currency_ratio and _currency_ratio.get('quotes'):
+        mem_cache.hmset('currency_ratio_quotes', _currency_ratio['quotes'])
 
 
 def get_file(filename, bucket, key):

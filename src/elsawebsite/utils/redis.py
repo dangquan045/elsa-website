@@ -6,9 +6,9 @@ from django.conf import settings
 
 if settings.ENVIRON == 'DEV':
     redislite.patch.patch_redis(settings.REDIS_DB_FILE)
-    EXCHANGE_CRM_MEM = redislite.Redis(settings.REDIS_DB_FILE, decode_responses=True)
+    mem_cache = redislite.Redis(settings.REDIS_DB_FILE, decode_responses=True)
 else:
-    EXCHANGE_CRM_MEM = redis.Redis(
+    mem_cache = redis.Redis(
         host=settings.REDIS_DB_HOST,
         port=6379,
         db=0,
