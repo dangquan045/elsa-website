@@ -8,9 +8,12 @@ if settings.ENVIRON == 'DEV':
     redislite.patch.patch_redis(settings.REDIS_DB_FILE)
     mem_cache = redislite.Redis(settings.REDIS_DB_FILE, decode_responses=True)
 else:
-    mem_cache = redis.Redis(
-        host=settings.REDIS_DB_HOST,
-        port=6379,
-        db=0,
-        decode_responses=True
-    )
+    try:
+        mem_cache = redis.Redis(
+            host=settings.REDIS_DB_HOST,
+            port=6379,
+            db=0,
+            decode_responses=True
+        )
+    except:  # avoid no-connection in ci
+        pass
