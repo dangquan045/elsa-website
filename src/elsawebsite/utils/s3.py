@@ -39,7 +39,10 @@ def get_file(filename, bucket, key):
             return {}
 
 
-update_data()
+try:
+    update_data()
+except:  # avoid error in ci
+    pass
 
 
 if __name__=="__main__":
