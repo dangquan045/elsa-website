@@ -22,8 +22,8 @@
     become: yes
     docker_login:
       registry: registry.gitlab.com/elsacorp
-      username: "$GITLAB_REGISTRY_USERNAME"
-      password: "$GITLAB_REGISTRY_ACCESS_TOKEN"
+      username: $GITLAB_REGISTRY_USERNAME
+      password: $GITLAB_REGISTRY_ACCESS_TOKEN
       reauthorize: yes
 
   - name: Start and update webapp image
