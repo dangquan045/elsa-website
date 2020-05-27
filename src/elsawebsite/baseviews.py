@@ -34,7 +34,7 @@ from .utils import gsheet, zoho, payment_portal, discount, interval, voucher_uti
 from zohoelsa.models import Leads, LeadsFake, LeadsGlobal
 from discount.models import DiscountCode
 from elsawebsite.utils import s3
-from elsawebsite.utils.redis import EXCHANGE_CRM_MEM
+from elsawebsite.utils.redis import mem_cache as EXCHANGE_CRM_MEM
 reader = GeoIP2(settings.GEOIP_PATH)
 
 logger = logging.getLogger('logdna')
@@ -342,7 +342,7 @@ class BasePaymentView(BaseView):
 
     def get_usd_ratio(self, currency='usd'):
         currency = currency.upper()
-        currency_ratio = s3.currency_ratio
+        currency_ratio = s3.currency_ratio()
         if (
             not currency_ratio.get('success')
             or f"USD{currency}" not in currency_ratio.get('quotes', {})
