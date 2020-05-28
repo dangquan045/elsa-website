@@ -168,6 +168,7 @@ class UpdateShipment(View):
     # 	zoho.update_shipment_status(record_id, status, reason='Hoc vien khong nhan hang')
 
     def post(self, request):
+        logger.info(f"GHTK status code: {request.POST.dict()} {request.body}")
         try:
             status_code = str(int(request.POST.get('status_id')))
             record_id = request.POST.get('partner_id')
