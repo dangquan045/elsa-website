@@ -9,6 +9,7 @@ logger = logging.getLogger('logdna')
 
 
 def send_mail(to_addrs, subject, body, content_type="text/plain"):
+    logger.info(f'send email to {to_addrs} {subject} {body} {content_type}')
     key = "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" #XXX put to config
     sg = sendgrid.SendGridAPIClient(api_key=key)
     data = dict()
@@ -40,6 +41,7 @@ def send_mail(to_addrs, subject, body, content_type="text/plain"):
 
 
 def send_mail_v2(to_addrs, subject, text_body, html_body):
+    logger.info(f'send email to {to_addrs} {subject} {text_body}')
     key = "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" #XXX put to config
     sg = sendgrid.SendGridAPIClient(api_key=key)
     data = dict()
