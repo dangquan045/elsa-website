@@ -30,7 +30,7 @@
     become: yes
     docker_container:
       name: webapp
-      image: {{ image }}:{{ gitresult.stdout }}
+      image: "{{ image }}:{{ gitresult.stdout }}"
       state: started
       restart: yes
       pull: yes
