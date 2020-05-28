@@ -14,6 +14,6 @@ pushd deploy
 echo ${SSH_DEPLOYMENT_SSH_KEY} | base64 -d > ${_SSH_KEY_PATH}
 chmod 600 ${_SSH_KEY_PATH}
 echo ${VAULT_PASS} | base64 -d > ${_VAULT_FILE}
-${_ANSIBLE} --key-file ${_SSH_KEY_PATH} --vault-id ${_VAULT_FILE} --extra-vars "host=${CI_REGISTRY} username=${CI_REGISTRY_USER} password=${CI_REGISTRY_PASSWORD} image=${CI_REGISTRY_IMAGE}/webapp" -i production deploy.yml
+${_ANSIBLE} -vvv --key-file ${_SSH_KEY_PATH} --vault-id ${_VAULT_FILE} --extra-vars "host=${CI_REGISTRY} username=${CI_REGISTRY_USER} password=${CI_REGISTRY_PASSWORD} image=${CI_REGISTRY_IMAGE}/webapp" -i production deploy.yml
 
 popd
