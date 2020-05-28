@@ -22,7 +22,7 @@
     {% autoescape off %}
     const DISCOUNT_FIRST = {{discount_first}};
     {% endautoescape %}
-    console.log(DISCOUNT_FIRST);
+
 </script>
 <style>
     #submit-paypal {
@@ -236,7 +236,7 @@
                         total_amount_discount = send_data.price - data['new_price'];
                         let message = data['is_valid'];
                         message = message.replace('Applied', 'Áp dụng thành công!');
-                        console.log(total_amount_discount);
+
                         if (total_amount_discount == 0 || total_amount_discount == 30000) {
                             message = 'Rất tiếc, mã giảm giá không giảm trên gói học này!'
                         } else {
