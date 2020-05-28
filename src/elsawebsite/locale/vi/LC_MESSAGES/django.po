@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-05-09 03:28+0000\n"
+"POT-Creation-Date: 2020-05-28 07:09+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -30,35 +30,59 @@ msgstr ""
 msgid "Sorry, we can not find your account, please try again later!"
 msgstr ""
 
-#: elsawebsite/account_views.py:27
-msgid "Missing voucher"
-msgstr "Bạn quên điền mã kích hoạt"
-
-#: elsawebsite/account_views.py:30
+#: elsawebsite/account_views.py:29 elsawebsite/account_views.py:71
 msgid "Losing session, please login again!"
 msgstr "Phiên đăng nhập của bạn hết hạn, xin hãy đăng nhập lại!"
 
-#: elsawebsite/account_views.py:64
+#: elsawebsite/account_views.py:32
+msgid "Missing voucher"
+msgstr "Bạn quên điền mã kích hoạt"
+
+#: elsawebsite/account_views.py:67
 msgid "Guest user are not allowed to perform this action, please login again!"
 msgstr ""
 "Tài khoản chưa đăng nhập không thể thực hiện việc này, xin hãy đăng nhập lại!"
 
-#: elsawebsite/account_views.py:146 elsawebsite/account_views.py:210
-#: elsawebsite/account_views.py:231
+#: elsawebsite/account_views.py:159 elsawebsite/account_views.py:230
+#: elsawebsite/account_views.py:250
 msgid "Invalid captcha"
 msgstr "Mã xác thực captcha không hiệu lực"
 
-#: elsawebsite/account_views.py:165
+#: elsawebsite/account_views.py:178
 msgid "Fail to login with facebook, please try again!"
 msgstr "Đăng nhập bằng facebook thất bại, xin hãy thử lại!"
 
-#: elsawebsite/account_views.py:169
+#: elsawebsite/account_views.py:182
 msgid "Missing email or password"
 msgstr "Thiếu email hoặc mật khẩu"
 
-#: elsawebsite/account_views.py:307
+#: elsawebsite/account_views.py:323
 msgid "Missing email"
 msgstr "Bạn quên điền email"
+
+#: elsawebsite/account_views.py:463 elsawebsite/account_views.py:542
+#, fuzzy
+#| msgid "Missing email or password"
+msgid "Invalid email/password"
+msgstr "Thiếu email hoặc mật khẩu"
+
+#: elsawebsite/account_views.py:480
+msgid "A link to download your data has been sent to your email"
+msgstr ""
+
+#: elsawebsite/account_views.py:509
+msgid ""
+"Your account was successfully deleted. If you changed your mind, please sign "
+"up again."
+msgstr ""
+
+#: elsawebsite/account_views.py:517
+msgid "Your account was not deleted. Please try again."
+msgstr ""
+
+#: elsawebsite/account_views.py:535
+msgid "Only humans allowed!"
+msgstr ""
 
 #: elsawebsite/free_campaign_views.py:299
 msgid "Wrong number! Please try again!"
@@ -103,67 +127,67 @@ msgid "Server Error"
 msgstr ""
 "Lỗi hệ thống. Xin lỗi bạn, hãy liên hệ với bộ phận tư vấn để được hỗ trợ"
 
-#: elsawebsite/settings.py:295
+#: elsawebsite/settings.py:303
 msgid "English"
 msgstr ""
 
-#: elsawebsite/settings.py:296
+#: elsawebsite/settings.py:304
 msgid "表示言語"
 msgstr ""
 
-#: elsawebsite/settings.py:297
+#: elsawebsite/settings.py:305
 msgid "Tiếng Việt"
 msgstr ""
 
-#: elsawebsite/settings.py:298
+#: elsawebsite/settings.py:306
 msgid "bahasa Indonesia"
 msgstr ""
 
-#: elsawebsite/settings.py:299
+#: elsawebsite/settings.py:307
 msgid "ภาษาไทย Thailand"
 msgstr ""
 
-#: elsawebsite/settings.py:300
+#: elsawebsite/settings.py:308
 msgid "Indian"
 msgstr "Ấn Độ"
 
-#: elsawebsite/urls.py:94
+#: elsawebsite/urls.py:93
 msgid "^career/"
 msgstr "^tuyen-dung/"
 
-#: elsawebsite/urls.py:95
+#: elsawebsite/urls.py:94
 msgid "^faq/"
 msgstr "^cau-hoi-thuong-gap/"
 
-#: elsawebsite/urls.py:96
+#: elsawebsite/urls.py:95
 msgid "^introduce/"
 msgstr "^gioi-thieu"
 
-#: elsawebsite/urls.py:97
+#: elsawebsite/urls.py:96
 #, fuzzy
 #| msgid "^contact/"
 msgid "^contact"
 msgstr "^lien-he/"
 
-#: elsawebsite/urls.py:98
+#: elsawebsite/urls.py:97
 msgid "^contact/"
 msgstr "^lien-he/"
 
-#: elsawebsite/urls.py:102
+#: elsawebsite/urls.py:101
 msgid "^product-b2b/"
 msgstr "^san-pham-danh-cho-doanh-nghiep/"
 
-#: elsawebsite/urls.py:103
+#: elsawebsite/urls.py:102
 msgid "^product-learn-english-elsa-speak/"
 msgstr "^san-pham-hoc-tieng-anh-elsa-speak/"
 
-#: elsawebsite/urls.py:104
+#: elsawebsite/urls.py:103
 #, fuzzy
 #| msgid "^product-b2b/"
 msgid "^products/"
 msgstr "^san-pham-danh-cho-doanh-nghiep/"
 
-#: elsawebsite/urls.py:106
+#: elsawebsite/urls.py:105
 msgid "^promembership/"
 msgstr "^dang-ky-elsa-pro/"
 
@@ -873,7 +897,7 @@ msgid "Email Address"
 msgstr ""
 
 #: templates/pages/covid19_form.html:359 templates/pages/covid19_form.html:518
-#: templates/vn/new_index_to_discount.html:797
+#: templates/vn/new_index_to_discount.html:801
 msgid "Phone number"
 msgstr "Số điện thoại"
 
@@ -1485,8 +1509,8 @@ msgstr "nói Tiếng Anh hay!"
 #: templates/vn/new_index_to_discount.html:239
 #: templates/vn/new_index_to_discount.html:453
 #: templates/vn/new_index_to_discount.html:537
-#: templates/vn/new_index_to_discount.html:811
-#: templates/vn/new_index_to_discount.html:836
+#: templates/vn/new_index_to_discount.html:815
+#: templates/vn/new_index_to_discount.html:840
 msgid "REGISTER NOW"
 msgstr "ĐĂNG KÝ NGAY"
 
@@ -1501,13 +1525,13 @@ msgstr "Tiết kiệm học phí tới 79% trong hôm nay"
 
 #: templates/vn/new_index_to_discount.html:112
 #: templates/vn/new_index_to_discount.html:114
-#: templates/vn/new_index_to_discount.html:574
-#: templates/vn/new_index_to_discount.html:576
-#: templates/vn/new_index_to_discount.html:612
-#: templates/vn/new_index_to_discount.html:614
-#: templates/vn/new_index_to_discount.html:700
-#: templates/vn/new_index_to_discount.html:702
-#: templates/vn/new_index_to_discount.html:718
+#: templates/vn/new_index_to_discount.html:575
+#: templates/vn/new_index_to_discount.html:577
+#: templates/vn/new_index_to_discount.html:613
+#: templates/vn/new_index_to_discount.html:615
+#: templates/vn/new_index_to_discount.html:703
+#: templates/vn/new_index_to_discount.html:705
+#: templates/vn/new_index_to_discount.html:722
 msgid "discount"
 msgstr "Giảm"
 
@@ -1832,107 +1856,111 @@ msgstr "Đăng ký tài khoản học ngay<br/>để nhận tiết kiệm 79%"
 msgid "HURRY UP! TIME LEFT"
 msgstr "NHANH TAY LÊN! THỜI GIAN CHỈ CÒN"
 
-#: templates/vn/new_index_to_discount.html:587
-#: templates/vn/new_index_to_discount.html:733
+#: templates/vn/new_index_to_discount.html:559
+msgid "ENTER COUPON CODE TO RECEIVE DISCOUNTS"
+msgstr "NHẬP MÃ VOUCHER ĐỂ NHẬN THÊM GIẢM GIÁ"
+
+#: templates/vn/new_index_to_discount.html:588
+#: templates/vn/new_index_to_discount.html:737
 msgid "Super saving"
 msgstr "Gói phổ biến nhất"
 
-#: templates/vn/new_index_to_discount.html:590
-#: templates/vn/new_index_to_discount.html:738
+#: templates/vn/new_index_to_discount.html:591
+#: templates/vn/new_index_to_discount.html:742
 msgid "ELSA PRO: Lifetime membership"
 msgstr "Học phí gói Không giới hạn"
 
-#: templates/vn/new_index_to_discount.html:600
-#: templates/vn/new_index_to_discount.html:635
-#: templates/vn/new_index_to_discount.html:653
-#: templates/vn/new_index_to_discount.html:671
-#: templates/vn/new_index_to_discount.html:689
+#: templates/vn/new_index_to_discount.html:601
+#: templates/vn/new_index_to_discount.html:636
+#: templates/vn/new_index_to_discount.html:654
+#: templates/vn/new_index_to_discount.html:672
+#: templates/vn/new_index_to_discount.html:690
 msgid "BUY"
 msgstr "CHỌN MUA"
 
-#: templates/vn/new_index_to_discount.html:625
-#: templates/vn/new_index_to_discount.html:740
+#: templates/vn/new_index_to_discount.html:626
+#: templates/vn/new_index_to_discount.html:744
 msgid "ELSA PRO: 1 year membership"
 msgstr "Học phí gói 1 năm"
 
-#: templates/vn/new_index_to_discount.html:646
-#: templates/vn/new_index_to_discount.html:742
+#: templates/vn/new_index_to_discount.html:647
+#: templates/vn/new_index_to_discount.html:746
 msgid "ELSA PRO: 6 months membership"
 msgstr "Học phí gói 6 tháng"
 
-#: templates/vn/new_index_to_discount.html:664
-#: templates/vn/new_index_to_discount.html:744
+#: templates/vn/new_index_to_discount.html:665
+#: templates/vn/new_index_to_discount.html:748
 msgid "ELSA PRO: 3 months membership"
 msgstr "Học phí gói 3 tháng"
 
-#: templates/vn/new_index_to_discount.html:682
-#: templates/vn/new_index_to_discount.html:746
+#: templates/vn/new_index_to_discount.html:683
+#: templates/vn/new_index_to_discount.html:750
 msgid "ELSA PRO: 1 month membership"
 msgstr "Học phí gói 6 tháng"
 
-#: templates/vn/new_index_to_discount.html:756
+#: templates/vn/new_index_to_discount.html:760
 msgid "BUY ELSA PRO LIFETIME"
 msgstr "MUA GÓI KHÔNG GIỚI HẠN"
 
-#: templates/vn/new_index_to_discount.html:758
+#: templates/vn/new_index_to_discount.html:762
 msgid "BUY ELSA PRO 1 YEAR"
 msgstr "MUA GÓI 1 NĂM"
 
-#: templates/vn/new_index_to_discount.html:760
+#: templates/vn/new_index_to_discount.html:764
 msgid "BUY ELSA PRO 6 MONTHS"
 msgstr "MUA GÓI 6 THÁNG"
 
-#: templates/vn/new_index_to_discount.html:762
+#: templates/vn/new_index_to_discount.html:766
 msgid "BUY ELSA PRO 3 MONTHS"
 msgstr "MUA GÓI 3 THÁNG"
 
-#: templates/vn/new_index_to_discount.html:764
+#: templates/vn/new_index_to_discount.html:768
 msgid "BUY ELSA PRO 1 MONTH"
 msgstr "MUA GÓI 6 THÁNG"
 
-#: templates/vn/new_index_to_discount.html:770
+#: templates/vn/new_index_to_discount.html:774
 msgid "ELSA Dictionary"
 msgstr "Từ điển ELSA"
 
-#: templates/vn/new_index_to_discount.html:771
+#: templates/vn/new_index_to_discount.html:775
 msgid "The lessons are always updated"
 msgstr "Nội dung bài học cập nhật liên tục"
 
-#: templates/vn/new_index_to_discount.html:772
+#: templates/vn/new_index_to_discount.html:776
 msgid "lessons covering 37 topics"
 msgstr "bài học với 37 chủ đề"
 
-#: templates/vn/new_index_to_discount.html:773
+#: templates/vn/new_index_to_discount.html:777
 msgid "Individual learning plan"
 msgstr "Lộ trình học cá nhân hoá theo trình độ"
 
-#: templates/vn/new_index_to_discount.html:795
-#: templates/vn/new_index_to_discount.html:823
+#: templates/vn/new_index_to_discount.html:799
+#: templates/vn/new_index_to_discount.html:827
 msgid "FILL IN YOUR INFORMATION TO REGISTER"
 msgstr "NHẬP THÔNG TIN ĐỂ ĐĂNG KÝ"
 
-#: templates/vn/new_index_to_discount.html:796
+#: templates/vn/new_index_to_discount.html:800
 msgid "name"
 msgstr "Họ tên"
 
-#: templates/vn/new_index_to_discount.html:815
-#: templates/vn/new_index_to_discount.html:840
+#: templates/vn/new_index_to_discount.html:819
+#: templates/vn/new_index_to_discount.html:844
 msgid "With ELSA Speak, anyone can speak English"
 msgstr "Ước mơ nói tiếng Anh hay - trong tầm tay với ELSA mỗi ngày!"
 
-#: templates/vn/new_index_to_discount.html:1002
+#: templates/vn/new_index_to_discount.html:1006
 msgid "day"
 msgstr "ngày"
 
-#: templates/vn/new_index_to_discount.html:1003
+#: templates/vn/new_index_to_discount.html:1007
 msgid "hour"
 msgstr "giờ"
 
-#: templates/vn/new_index_to_discount.html:1004
+#: templates/vn/new_index_to_discount.html:1008
 msgid "minute"
 msgstr "phút"
 
-#: templates/vn/new_index_to_discount.html:1005
+#: templates/vn/new_index_to_discount.html:1009
 msgid "second"
 msgstr "giây"
 

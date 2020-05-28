@@ -558,6 +558,7 @@
 								<center>
 									<h2><strong>{% trans "SPECIAL OFFER!" %}</strong></h2>
 									<p><strong>{% trans "HURRY UP! TIME LEFT" %}:</strong></p>
+									<p><strong>{% trans "ENTER COUPON CODE TO RECEIVE DISCOUNTS" %}</strong></p>
 								</center>
 																<div id="countdown"></div>
 							</div>
@@ -695,6 +696,7 @@
 									{% endif %}
 									<!-- desktop -->
 									<div class="row desktop" style="position: relative; z-index: 9999;">
+										{% if "lifetime_membership" in memberships %}
 										<div class="col-md-6 col-sm-6 col-xs-6" >
 											{% if prices.discount_percent.lifetime_membership %}
 											<div class="elsa-sale-badge elsa-sale-badge-left font-weight-bold text-uppercase bg-lifetime">
@@ -706,6 +708,7 @@
 											</div>
 											{% endif %}
 										</div>
+										{% endif %}
 										<div class="col-md-6 col-sm-6 col-xs-6">
 											{% if prices.discount_percent.one_year_credit %}
 											{% if LANGUAGE_CODE == 'vi'%}

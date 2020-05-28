@@ -118,12 +118,12 @@ class Plans:
         self.register_new_plan('INFID', 'BASEID')
         self.register_new_plan('INFIN', 'BASEIN')
         self.register_new_plan('INFJA', 'BASEJA',
-                               discount_percent=create_info([79, 10, 0, 0, 0]),
-                               discount_prices=create_info([10980, 5310, 3666, 1509, 538])
+                               discount_percent=create_info([79, 0, 0, 0, 0]),
+                               discount_prices=create_info([10980, 5900, 3666, 1950, 900])
                                )
         self.register_new_plan('INFEN', 'GLOBAL',
-                               discount_percent=create_info([79, 10, 0, 0, 0]),
-                               discount_prices=create_info([98.99, 40.49, 33.99, 13.99, 4.99])
+                               discount_percent=create_info([79, 0, 0, 0, 0]),
+                               discount_prices=create_info([98.99, 44.49, 33.99, 15.99, 5.99])
                                )
 
         self.register_new_plan('STUDENTVN', 'INFVN')
@@ -162,7 +162,10 @@ class Plans:
                                discount_percent=create_info([79, 20, 10, 0, 0]),
                                discount_prices=create_info([1995000, 567000, 439000, 289000, 99000])
                                )
-        self.register_new_plan('AFFEN', 'GLOBALAFF')
+        self.register_new_plan('AFFEN', 'GLOBALAFF', 
+                                discount_percent=create_info([79, 0, 0, 0, 0]),
+                                discount_prices=create_info([98.99, 44.49, 33.99, 13.99, 5.99])
+                            )
 
     def register_new_plan(self, code, parent_plan, discount_prices=None, discount_percent=None, usd=None):
         self.ALL_DISCOUNT_PLAN[code] = copy.deepcopy(self.ALL_DISCOUNT_PLAN[parent_plan])
