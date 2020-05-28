@@ -416,6 +416,7 @@ class LandingCovid19AllView(LandingCovid19View):
                 'error': False
             }), content_type='application/json', status=200)
         except ValueError as e:
+            logger.info(f'LandingCovid19View {str(e)} {data}')
             if str(e) == f'Invalid: {self.verify_by} is used':
                 if self.verify_by == 'email':
                     messages = ugettext_lazy('This email already got a voucher. You can not get more with it. Thanks!')
