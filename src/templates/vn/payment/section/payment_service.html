@@ -77,7 +77,7 @@
         const API_KEY = '9e4be5e899eeac' //from pham.minh@elsanow.io from https://ipinfo.io/
         $.ajax({
             type: "GET",
-            url: `http://ipinfo.io?token=${API_KEY}`,
+            url: `https://ipinfo.io?token=${API_KEY}`,
             success: function (results) {
                 let cityWithIP = results.city;
                 listProvince = vn_provinces['provinces']
