@@ -23,7 +23,11 @@ ORDER_DESCRIPTION = {
         "one_year_credit": 'ELSA PRO: Langganan 1 Tahun',
         "six_months_credit": 'ELSA PRO: Langganan 6 Bulan',
         "three_months_credit": 'ELSA PRO: Langganan 3 Bulan',
-    }
+    },
+    'es': {
+        "lifetime_membership": 'ELSA PRO: membresía de por vida',
+        "one_year_credit": 'ELSA PRO: membresía de 1 año',
+    },
 }
 
 ORDER_DESCRIPTION_SHORT = {
