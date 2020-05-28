@@ -123,7 +123,11 @@ class Plans:
                                )
         self.register_new_plan('INFEN', 'GLOBAL',
                                discount_percent=create_info([79, 0, 0, 0, 0]),
-                               discount_prices=create_info([98.99, 44.49, 33.99, 13.99, 5.99])
+                               discount_prices=create_info([98.99, 44.99, 33.99, 13.99, 5.99])
+                               )
+        self.register_new_plan('INFES', 'GLOBAL',
+                               discount_percent=create_info([79, 0, 0, 0, 0]),
+                               discount_prices=create_info([98.99, 44.99, 33.99, 13.99, 5.99])
                                )
 
         self.register_new_plan('STUDENTVN', 'INFVN')
@@ -164,7 +168,11 @@ class Plans:
                                )
         self.register_new_plan('AFFEN', 'GLOBALAFF', 
                                 discount_percent=create_info([79, 0, 0, 0, 0]),
-                                discount_prices=create_info([98.99, 44.49, 33.99, 13.99, 5.99])
+                                discount_prices=create_info([98.99, 44.99, 33.99, 13.99, 5.99])
+                            )
+        self.register_new_plan('AFFES', 'GLOBALAFF', 
+                                discount_percent=create_info([79, 0, 0, 0, 0]),
+                                discount_prices=create_info([98.99, 44.99, 33.99, 13.99, 5.99])
                             )
 
     def register_new_plan(self, code, parent_plan, discount_prices=None, discount_percent=None, usd=None):
