@@ -71,6 +71,9 @@
 		.free-membership {
 			color: #ffd577 !important;
 		}
+		.hide {
+			display: None !important;
+		}
 		</style>
 </head>
 
@@ -131,7 +134,9 @@
 				</div>
 				<div class="elsa-pricing text-center">
 						<div class="row no-gutters">
-								<div class="col-12 col-lg-6 order-lg-2 order-1">
+								
+									<div class="{%if hide_lifetime %}hide {%endif%}col-12 col-lg-6 order-lg-2 order-1">
+								
 										<div class="item item-2 item-highlighted bg-white wow fadeInUp">
 												<div class="elsa-sale-badge elsa-sale-badge-left font-weight-bold text-uppercase bg-success">
 														Discount
@@ -184,7 +189,12 @@
 												</ul>
 										</div>
 								</div>
-								<div class="col-12 col-lg-6 order-lg-3 order-2">
+								{%if hide_lifetime %}
+									<div class="col-12 col-lg-12 order-lg-12 order-1">
+								{%else%}
+									<div class="col-12 col-lg-6 order-lg-3 order-2">
+								{%endif%}
+								
 										<div class="item item-3 bg-white wow fadeInRight" data-wow-delay="0.5s">
 																						<div class="elsa-sale-badge font-weight-bold text-uppercase bg-info">
 														Discount
@@ -415,7 +425,7 @@
 				<div class="elsa-upgrade-container">
 					<h3 class="title font-weight-semibold">Select the ELSA PRO package</h3>
 					<div class="elsa-plan-chooser row" id="js-elsa-plan">
-						<div class="col-12 col-md-6">
+						<div class="{%if hide_lifetime %}hide {%endif%}col-12 col-md-6">
 							<a class="item item-success active" href="#" data-type="lifetime_membership">
 								<div class="plan-checkbox">
 									<i class="elsa-icon icon-check"></i>
@@ -440,7 +450,7 @@
 								</div>
 							</a>
 						</div>
-						<div class="col-12 col-md-6">
+						<div class="col-12 col-md-{%if hide_lifetime %}12{%else%}6{%endif%}">
 							<a class="item item-info" href="#" data-type="one_year_credit">
 								<div class="plan-checkbox">
 									<i class="elsa-icon icon-check"></i>

@@ -14,7 +14,7 @@ reader = GeoIP2(settings.GEOIP_PATH)
 logger = logging.getLogger('logdna')
 
 __all__ = ['MappingURLWeb', 'get_ip', 'get_ip_sum', 'set_vi_language', 'facebook_ids', 'get_device', 'set_lang',
-           'sitemap', 'sitemap_en', 'sitemap_ja', 'sitemap_vi', 'unsubscribe', 'markdown_template', 'ELSA_INFO']
+           'sitemap', 'sitemap_en', 'sitemap_ja', 'sitemap_vi', 'unsubscribe', 'markdown_template', 'ELSA_INFO', 'hide_lifetime']
 
 
 # TODO: Bring this info to database, so we only need to update database to update website
@@ -76,7 +76,7 @@ def get_ip(request):
     try:
         ip = _get_ip(request)
         if ip == '127.0.0.1':
-            return 'VN'
+            return 'AZ'
         elif ip.startswith('172.31'):  # LBs or Heath checker
             return 'US'
         else:
@@ -154,6 +154,17 @@ def sitemap_ja(request):
     if request.method == 'GET':
         with open(os.path.join(settings.SITEMAP_PATH_DEFAUT, 'sitemap_ja.xml')) as sitemap_ja:
             return HttpResponse(sitemap_ja.read(), content_type='text/xml')
+
+def hide_lifetime(country_code):
+    '''
+    Per PED-1937 https://elsacorp.atlassian.net/browse/PED-1937,
+    hide lifetime package from 62 countries. 
+    We load countries from ./excluded_lifetime_countries.py, 
+    and check if country code exists
+    '''
+    from .excluded_lifetime_countries import countries
+    
+    return countries.get(str(country_code)) is not None
 
 
 class MappingURLWeb:

@@ -411,6 +411,7 @@ class EmailSpecialEN(View):
 	def get(self, request):
 		country = get_ip(request)
 		online_code = ""
+		hide_lifetime_membership = hide_lifetime(country)
 		if(country == 'VN') or request.LANGUAGE_CODE == 'vi':
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
 			paypal_code = "V47VX83XVKDWN"
@@ -443,7 +444,8 @@ class EmailSpecialEN(View):
 			'facebook_ids': facebook_ids(),
 			'country': country,
 			'elsa_info': ELSA_INFO,
-			'lead_source': 'emailspecial'
+			'lead_source': 'emailspecial',
+			'hide_lifetime': hide_lifetime_membership,
 		})
 
 
@@ -644,6 +646,7 @@ class WelcomeSpecialEN(View):
 	def get(self, request):
 		country = get_ip(request)
 		online_code = ""
+		hide_lifetime_membership = hide_lifetime(country)
 		if(country == 'VN') or request.LANGUAGE_CODE == 'vi':
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
 			paypal_code = "VGLGFYH7UBDLW"
@@ -670,6 +673,7 @@ class WelcomeSpecialEN(View):
 			'country': country,
 			'facebook_ids': facebook_ids(),
 			'elsa_info': ELSA_INFO,
+			'hide_lifetime': hide_lifetime_membership
 		})
 
 ###################### END DISCOUNT CAMPAIGNS ############g##########################
