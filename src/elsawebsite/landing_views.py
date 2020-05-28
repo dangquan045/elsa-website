@@ -154,9 +154,9 @@ class LandingPageDiscount(BaseLandingView):
         'vi': memberships,
         'en': ("one_year_credit", "three_months_credit", "one_month_credit"),
         'ja': ("one_year_credit", "three_months_credit", "one_month_credit"),
-        'id': ("lifetime_membership", "one_year_credit", "three_months_credit"),
+        'id': ("one_year_credit", "three_months_credit", "one_month_credit"),
         'hi': ("one_year_credit", "three_months_credit", "one_month_credit"),
-        'es': ("lifetime_membership", "one_year_credit"),
+        'es': ("one_year_credit", "three_months_credit", "one_month_credit"),
     }
     url = '/inf'
     extra_param = {
@@ -189,7 +189,8 @@ class LandingPageAffiliate(LandingPageDiscount):
         'vi': 'AFFVN',
         'en': 'AFFEN',
         'ja': 'AFFJA',
-        'id': 'AFFID'
+        'id': 'AFFID',
+        'es': 'AFFES',
     }
     url = '/aff'
 
