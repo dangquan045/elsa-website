@@ -156,6 +156,7 @@ class LandingPageDiscount(BaseLandingView):
         'ja': ("lifetime_membership", "one_year_credit"),
         'id': ("lifetime_membership", "one_year_credit", "three_months_credit"),
         'hi': ("one_year_credit", "three_months_credit", "one_month_credit"),
+        'es': ("lifetime_membership", "one_year_credit"),
     }
     url = '/inf'
     extra_param = {

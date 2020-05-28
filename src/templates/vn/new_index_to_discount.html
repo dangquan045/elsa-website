@@ -33,7 +33,7 @@
 	<!-- Owl Stylesheets -->
 	<link href="{% static "assets/vn/css/owl.carousel.min.css" %}" rel="stylesheet">
 	<link href="{% static "assets/vn/css/owl.theme.default.min.css" %}" rel="stylesheet">
-	<link href="{% static "assets/vn/css/style.css" %}?v=0.0.3" rel="stylesheet">
+	<link href="{% static "assets/vn/css/style.css" %}?v=0.0.4" rel="stylesheet">
 	<link href="{% static "assets/vn/css/payment-form.css" %}?v=0.0.4" rel="stylesheet">
 	<link href="{% static "assets/vn/css/banner.css" %}" rel="stylesheet">
 
@@ -543,8 +543,10 @@
 			</div>
 		</div>
 	</section>
+	{% if LANGUAGE_CODE != 'es' %}
 	{% if lead_source != 'AFF' %}
 		{% include "vn/payment/section/FAQ_section.html" %}
+	{% endif %}
 	{% endif %}
 	<footer id="dangki">
 		<div class="container" >

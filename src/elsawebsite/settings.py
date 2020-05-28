@@ -306,6 +306,7 @@ LANGUAGES = (
 	('id', _('bahasa Indonesia')),
 	('th', _('ภาษาไทย Thailand')),
 	('hi', _('Indian')),
+	('es', _('Español')),
 )
 # AXES_BEHIND_REVERSE_PROXY = True
 
