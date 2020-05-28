@@ -32,11 +32,27 @@
 <script src="{% static "assets/v2/scripts/mservice_payment_copy.js" %}?v=0.1.4"></script>
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
 <script>
+    var listTemp = [];
     function capitalize(s){
         if (s) {
             return s.replace(/(?:^|\s)\S/g, function(a) { return a.toUpperCase(); });
         }
     };
+    function stringToSlug(str) {
+        // remove accents
+        var from = "àáãảạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệđùúủũụưừứửữựòóỏõọôồốổỗộơờớởỡợìíỉĩịäëïîöüûñç",
+            to   = "aaaaaaaaaaaaaaaaaeeeeeeeeeeeduuuuuuuuuuuoooooooooooooooooiiiiiaeiiouunc";
+        for (var i=0, l=from.length ; i < l ; i++) {
+            str = str.replace(RegExp(from[i], "gi"), to[i]);
+        }
+
+        str = str.toLowerCase()
+                .trim()
+                .replace(/[^a-z0-9\-]/g, '-')
+                .replace(/-+/g, '');
+
+        return str;
+    }
     
     {% autoescape off %}
         var vn_provinces = {{vn_provinces}};
@@ -73,6 +89,15 @@
             placeholder: 'Chọn phường / xã',
             data: vn_provinces['wards']
         })
+        for (item of vn_provinces['provinces']) {
+            let newString = stringToSlug(item.text)
+            listTemp.push({
+                'id': item.id,
+                'text': item.text,
+                'convertText': newString
+            })
+
+        }
         // end init 
         const API_KEY = '9e4be5e899eeac' //from pham.minh@elsanow.io from https://ipinfo.io/
         $.ajax({
@@ -80,11 +105,16 @@
             url: `https://ipinfo.io?token=${API_KEY}`,
             success: function (results) {
                 let cityWithIP = results.city;
-                listProvince = vn_provinces['provinces']
-                if (cityWithIP && listProvince) {
-                    let tempChoose = listProvince.find((province) =>
-                        province.text.indexOf(cityWithIP) != -1
-                    )
+                // listProvince = vn_provinces['provinces']
+                if (cityWithIP && listTemp) {
+                    var tempChoose = {}
+                    if (cityWithIP !== 'Ho Chi Minh City') {
+                        tempChoose = listTemp.find((province) => {
+                            return province.convertText.indexOf(stringToSlug(cityWithIP)) != -1
+                        })
+                    } else {
+                        tempChoose = {"id": 79,"text": "TP. Hồ Chí Minh", 'convertText': 'tphochiminh'}
+                    }
                     var objTemp = {};
                     var tempCity = '';
                     var tempCityCode = '';
@@ -94,9 +124,9 @@
                         tempCityCode = tempChoose.id
 
                     } else {
-                        objTemp = listProvince[0]
-                        tempCity = listProvince[0]['text']
-                        tempCityCode = listProvince[0]['id']
+                        objTemp = listTemp[0]
+                        tempCity = listTemp[0]['text']
+                        tempCityCode = listTemp[0]['id']
                     }
                     $("#city").val(tempCity);
                     $("#city_code").val(tempCityCode);
