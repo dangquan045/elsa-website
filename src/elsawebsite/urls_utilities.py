@@ -24,7 +24,7 @@ urlpatterns = [
     url(r"^check-lead", utilities_views.ChechLead.as_view(), name="check-lead"),
     url(r"^ajax-filters", utilities_views.AjaxFilters.as_view(), name="statistics"),
     url(r"^redirect-view", utilities_views.RedirectWebView.as_view(), name="redirect-view"),
-    url(r"^logit", utilities_views.Logit.as_view(), name="logit"),
+    # url(r"^logit", utilities_views.Logit.as_view(), name="logit"),
 
     # google verification
     url(r"^googlec7e62fe3a5ce64c9.html$", utilities_views.GoogleSearch.as_view(), name="googlec7e62fe3a5ce64c9"),

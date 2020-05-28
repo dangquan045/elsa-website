@@ -5,6 +5,7 @@ from django.http import (HttpResponse, HttpResponseRedirect, HttpResponseNotFoun
 import logging
 from django.conf import settings
 from django.contrib.gis.geoip2 import GeoIP2
+from geoip2.errors import AddressNotFoundError
 from django.utils import translation
 
 from elsawebsite.utils.throttling import real_ip
@@ -79,8 +80,13 @@ def get_ip(request):
         elif ip.startswith('172.31'):  # LBs or Heath checker
             return 'US'
         else:
-            response = reader.country(ip)
-            return response['country_code']
+            if request.META.get('HTTP_CF_IPCOUNTRY'):
+                return request.META.get('HTTP_CF_IPCOUNTRY')
+            try:
+                response = reader.country(ip)
+                return response['country_code']
+            except AddressNotFoundError:
+                return 'US'
     except Exception as e:
         logger.exception("get_ip")
         return 'US'
