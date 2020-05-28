@@ -21,7 +21,7 @@
   - name: Log into registry.gitlab.com/elsacorp
     become: yes
     docker_login:
-      registry: registry.gitlab.com/elsacorp
+      registry: "{{ host }}"
       username: "{{ username }}"
       password: "{{ password }}"
       reauthorize: yes
@@ -30,7 +30,7 @@
     become: yes
     docker_container:
       name: webapp
-      image: registry.gitlab.com/elsacorp/website/webapp:{{ gitresult.stdout }}
+      image: {{ image }}:{{ gitresult.stdout }}
       state: started
       restart: yes
       pull: yes
