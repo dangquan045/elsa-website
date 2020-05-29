@@ -51,7 +51,7 @@ EMAIL_PORT = os.getenv('EMAIL_PORT')
 # AWS DYNAMODB
 AWS_ACCESS_KEY_ID = os.getenv('AWS_ACCESS_KEY_ID')
 AWS_SECRET_ACCESS_KEY = os.getenv('AWS_SECRET_ACCESS_KEY')
-REGION_NAME = os.getenv('REGION_NAME')
+REGION_NAME = 'ap-southeast-1'  # os.getenv('REGION_NAME')
 TABLE_NAME = os.getenv('TABLE_NAME')
 
 ALLOWED_HOSTS = ["*"]
