@@ -1,16 +1,16 @@
 {% extends "vn/ad_channel_tracking/facebook_pixel_page_view.html" %}
 {% block fp_extra_tracking %}
     {% if payment_method == 'CODPayment' %}
-        <script  async defer>fbq('trackCustom', 'CODPayment')</script>
+        <script  defer>fbq('trackCustom', 'CODPayment')</script>
     {% elif payment_method == 'COD' %}
-        <script  async defer>fbq('trackCustom', 'CODPayment')</script>
+        <script  defer>fbq('trackCustom', 'CODPayment')</script>
     {% elif payment_method == 'LaterPayment' %}
-        <script  async defer>fbq('trackCustom', 'LaterPayment')</script>
+        <script  defer>fbq('trackCustom', 'LaterPayment')</script>
     {% else %}
-        <script  async defer>
+        <script  defer>
                 fbq('track', 'CompleteRegistration');
                  $(document).ready(function () {
-                    logs.send('Sync CompleteRegistration to facebook pixel');
+                    // logs.send('Sync CompleteRegistration to facebook pixel');
                 });
         </script>
     {% endif %}
