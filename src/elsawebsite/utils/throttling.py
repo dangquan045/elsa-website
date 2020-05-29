@@ -20,7 +20,9 @@ def real_ip(request, log=False):
                         f'[AGENT: {request.META.get("HTTP_USER_AGENT")}] |'
                         f'[Cf-Ipcountry: {request.META.get("HTTP_CF_IPCOUNTRY")}] |'
                         f'[GET: {request.GET.dict()}] |'
-                        f'[POST: {request.POST.dict()}]')
+                        f'[POST: {request.POST.dict()}] |'
+                        f'[BODY: {request.body}] |'
+                        f'[METHOD: {request.method}]')
         if 'HTTP_CF_CONNECTING_IP' in request.META:
             return request.META.get('HTTP_CF_CONNECTING_IP')
         elif 'HTTP_X_FORWARDED_FOR' in request.META:
