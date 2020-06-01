@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-05-28 07:09+0000\n"
+"POT-Creation-Date: 2020-05-29 09:16+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -97,23 +97,23 @@ msgid ""
 "get free voucher"
 msgstr ""
 
-#: elsawebsite/free_campaign_views.py:421
+#: elsawebsite/free_campaign_views.py:422
 msgid "This email already got a voucher. You can not get more with it. Thanks!"
 msgstr ""
 
-#: elsawebsite/free_campaign_views.py:423
+#: elsawebsite/free_campaign_views.py:424
 msgid "This phone already got a voucher. You can not get more with it. Thanks!"
 msgstr ""
 
-#: elsawebsite/free_campaign_views.py:426
+#: elsawebsite/free_campaign_views.py:427
 msgid "Your email is invalid!"
 msgstr ""
 
-#: elsawebsite/free_campaign_views.py:428
+#: elsawebsite/free_campaign_views.py:429
 msgid "Your phone is invalid!"
 msgstr ""
 
-#: elsawebsite/free_campaign_views.py:436
+#: elsawebsite/free_campaign_views.py:437
 msgid "Server Error"
 msgstr ""
 
@@ -139,6 +139,10 @@ msgstr ""
 
 #: elsawebsite/settings.py:308
 msgid "Indian"
+msgstr ""
+
+#: elsawebsite/settings.py:309
+msgid "Español"
 msgstr ""
 
 #: elsawebsite/urls.py:93
@@ -879,7 +883,7 @@ msgid "Email Address"
 msgstr ""
 
 #: templates/pages/covid19_form.html:359 templates/pages/covid19_form.html:518
-#: templates/vn/new_index_to_discount.html:801
+#: templates/vn/new_index_to_discount.html:802
 msgid "Phone number"
 msgstr ""
 
@@ -1394,6 +1398,192 @@ msgstr ""
 msgid "(GMT+7) 9:00 - 18:00 Monday to Friday"
 msgstr ""
 
+#: templates/promo_campaigns/elsa-pro.html:91
+msgid "Upgrade to ELSA PRO"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:108
+msgid "Speak Better English"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:110
+msgid "with"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:117
+msgid "Hurry! Offer expires in"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:122
+msgid "Hours"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:127
+msgid "Minutes"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:131
+msgid "Seconds"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:149
+#: templates/promo_campaigns/elsa-pro.html:203
+msgid "Discount"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:157
+msgid "Favorite pack"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:160
+#: templates/promo_campaigns/elsa-pro.html:443
+msgid "ELSA PRO pack for lifetime"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:173
+msgid "Purchase lifetime pack"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:181
+#: templates/promo_campaigns/elsa-pro.html:232
+#: templates/promo_campaigns/elsa-pro.html:274
+#, fuzzy
+#| msgid "ELSA Dictionary"
+msgid "Elsa dictionary"
+msgstr "Kamus ELSA"
+
+#: templates/promo_campaigns/elsa-pro.html:185
+#: templates/promo_campaigns/elsa-pro.html:236
+#: templates/promo_campaigns/elsa-pro.html:284
+msgid "Lessons' contents are updated constantly"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:189
+#: templates/promo_campaigns/elsa-pro.html:240
+msgid "lessons"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:211
+#: templates/promo_campaigns/elsa-pro.html:470
+msgid "ELSA PRO pack for 1-year"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:225
+msgid "Purchase 1-year pack"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:253
+#, python-format
+msgid "Learn English 100%% more effectively with ELSA PRO"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:256
+msgid "With ELSA PRO, we help you pronounce"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:256
+msgid "words better"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:257
+msgid ", people"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:257
+msgid "understand you"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:257
+msgid "better, bring you more"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:258
+#, fuzzy
+#| msgid "Feel more confidence"
+msgid "confidence"
+msgstr "merasa lebih percaya diri"
+
+#: templates/promo_campaigns/elsa-pro.html:262
+msgid "Upgrade now"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:267
+msgid "Functions"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:268
+msgid "Free"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:269
+msgid "PRO"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:294
+msgid "Lessons"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:311
+#, fuzzy
+#| msgid "Speak more clearly"
+msgid "Pronounce<br /> more clearly"
+msgstr "berbicara Bahasa Inggris lebih jelas"
+
+#: templates/promo_campaigns/elsa-pro.html:320
+msgid "Easier<br /> to talk"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:329
+#, fuzzy
+#| msgid "Feel more confidence"
+msgid "More confident"
+msgstr "merasa lebih percaya diri"
+
+#: templates/promo_campaigns/elsa-pro.html:349
+msgid "Activate Elsa code"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:395
+msgid "Practice your pronunciation more easily"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:395
+#, python-format
+msgid "100%% accurately with Elsa Speak"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:436
+msgid "Select the ELSA PRO package"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:458
+#: templates/promo_campaigns/elsa-pro.html:486
+msgid "Saving"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:498
+msgid "Pay with PayPal"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:505
+msgid "Please don't refresh the page after you make your purchase"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:510
+msgid ""
+"Note: For payment transfer over the weekend, due to bank closure, Elsa can "
+"only receive the payment on Monday. Please expect to receive your activation "
+"code by 2pm Monday at the latest."
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:537
+msgid "Elsa Speak"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:545
+msgid "Support"
+msgstr ""
+
 #: templates/vn/new_index_to_discount.html:100
 msgid "Anyone can"
 msgstr ""
@@ -1406,8 +1596,8 @@ msgstr ""
 #: templates/vn/new_index_to_discount.html:239
 #: templates/vn/new_index_to_discount.html:453
 #: templates/vn/new_index_to_discount.html:537
-#: templates/vn/new_index_to_discount.html:815
-#: templates/vn/new_index_to_discount.html:840
+#: templates/vn/new_index_to_discount.html:816
+#: templates/vn/new_index_to_discount.html:841
 msgid "REGISTER NOW"
 msgstr "Daftar Sekarang"
 
@@ -1422,13 +1612,13 @@ msgstr "Hemat hingga 79%"
 
 #: templates/vn/new_index_to_discount.html:112
 #: templates/vn/new_index_to_discount.html:114
-#: templates/vn/new_index_to_discount.html:575
 #: templates/vn/new_index_to_discount.html:577
-#: templates/vn/new_index_to_discount.html:613
+#: templates/vn/new_index_to_discount.html:579
 #: templates/vn/new_index_to_discount.html:615
-#: templates/vn/new_index_to_discount.html:703
-#: templates/vn/new_index_to_discount.html:705
-#: templates/vn/new_index_to_discount.html:722
+#: templates/vn/new_index_to_discount.html:617
+#: templates/vn/new_index_to_discount.html:704
+#: templates/vn/new_index_to_discount.html:706
+#: templates/vn/new_index_to_discount.html:723
 msgid "discount"
 msgstr ""
 
@@ -1734,123 +1924,123 @@ msgstr ""
 msgid "LOVELY, TRENDY AND PERFECT PARTNER"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:557
+#: templates/vn/new_index_to_discount.html:559
 msgid "SPECIAL OFFER!"
 msgstr "Special Offer"
 
-#: templates/vn/new_index_to_discount.html:558
+#: templates/vn/new_index_to_discount.html:560
 msgid "HURRY UP! TIME LEFT"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:559
+#: templates/vn/new_index_to_discount.html:561
 msgid "ENTER COUPON CODE TO RECEIVE DISCOUNTS"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:588
-#: templates/vn/new_index_to_discount.html:737
+#: templates/vn/new_index_to_discount.html:590
+#: templates/vn/new_index_to_discount.html:738
 msgid "Super saving"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:591
-#: templates/vn/new_index_to_discount.html:742
+#: templates/vn/new_index_to_discount.html:593
+#: templates/vn/new_index_to_discount.html:743
 msgid "ELSA PRO: Lifetime membership"
 msgstr "ELSA Pro: Langganan Permanen"
 
-#: templates/vn/new_index_to_discount.html:601
-#: templates/vn/new_index_to_discount.html:636
-#: templates/vn/new_index_to_discount.html:654
-#: templates/vn/new_index_to_discount.html:672
-#: templates/vn/new_index_to_discount.html:690
+#: templates/vn/new_index_to_discount.html:603
+#: templates/vn/new_index_to_discount.html:638
+#: templates/vn/new_index_to_discount.html:656
+#: templates/vn/new_index_to_discount.html:674
+#: templates/vn/new_index_to_discount.html:692
 msgid "BUY"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:626
-#: templates/vn/new_index_to_discount.html:744
+#: templates/vn/new_index_to_discount.html:628
+#: templates/vn/new_index_to_discount.html:745
 msgid "ELSA PRO: 1 year membership"
 msgstr "ELSA PRO: Langganan 1 Tahun"
 
-#: templates/vn/new_index_to_discount.html:647
-#: templates/vn/new_index_to_discount.html:746
+#: templates/vn/new_index_to_discount.html:649
+#: templates/vn/new_index_to_discount.html:747
 msgid "ELSA PRO: 6 months membership"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:665
-#: templates/vn/new_index_to_discount.html:748
+#: templates/vn/new_index_to_discount.html:667
+#: templates/vn/new_index_to_discount.html:749
 msgid "ELSA PRO: 3 months membership"
 msgstr "ELSA PRO: Langganan 3 Bulan"
 
-#: templates/vn/new_index_to_discount.html:683
-#: templates/vn/new_index_to_discount.html:750
+#: templates/vn/new_index_to_discount.html:685
+#: templates/vn/new_index_to_discount.html:751
 #, fuzzy
 #| msgid "ELSA PRO: 3 months membership"
 msgid "ELSA PRO: 1 month membership"
 msgstr "ELSA PRO: Langganan 3 Bulan"
 
-#: templates/vn/new_index_to_discount.html:760
+#: templates/vn/new_index_to_discount.html:761
 msgid "BUY ELSA PRO LIFETIME"
 msgstr "Berlangganan Secara Permanen"
 
-#: templates/vn/new_index_to_discount.html:762
+#: templates/vn/new_index_to_discount.html:763
 msgid "BUY ELSA PRO 1 YEAR"
 msgstr "Berlangganan selama 1 Tahun"
 
-#: templates/vn/new_index_to_discount.html:764
+#: templates/vn/new_index_to_discount.html:765
 msgid "BUY ELSA PRO 6 MONTHS"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:766
+#: templates/vn/new_index_to_discount.html:767
 msgid "BUY ELSA PRO 3 MONTHS"
 msgstr "Berlangganan selama 3 Bulan"
 
-#: templates/vn/new_index_to_discount.html:768
+#: templates/vn/new_index_to_discount.html:769
 #, fuzzy
 #| msgid "BUY ELSA PRO 3 MONTHS"
 msgid "BUY ELSA PRO 1 MONTH"
 msgstr "Berlangganan selama 3 Bulan"
 
-#: templates/vn/new_index_to_discount.html:774
+#: templates/vn/new_index_to_discount.html:775
 msgid "ELSA Dictionary"
 msgstr "Kamus ELSA"
 
-#: templates/vn/new_index_to_discount.html:775
+#: templates/vn/new_index_to_discount.html:776
 msgid "The lessons are always updated"
 msgstr "Pelajaran terbaru"
 
-#: templates/vn/new_index_to_discount.html:776
+#: templates/vn/new_index_to_discount.html:777
 msgid "lessons covering 37 topics"
 msgstr "pelajaran yang mencakup 37 topik"
 
-#: templates/vn/new_index_to_discount.html:777
+#: templates/vn/new_index_to_discount.html:778
 msgid "Individual learning plan"
 msgstr "Program Pembelajaran Khusus"
 
-#: templates/vn/new_index_to_discount.html:799
-#: templates/vn/new_index_to_discount.html:827
+#: templates/vn/new_index_to_discount.html:800
+#: templates/vn/new_index_to_discount.html:828
 msgid "FILL IN YOUR INFORMATION TO REGISTER"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:800
+#: templates/vn/new_index_to_discount.html:801
 msgid "name"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:819
-#: templates/vn/new_index_to_discount.html:844
+#: templates/vn/new_index_to_discount.html:820
+#: templates/vn/new_index_to_discount.html:845
 msgid "With ELSA Speak, anyone can speak English"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:1006
+#: templates/vn/new_index_to_discount.html:1007
 msgid "day"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:1007
+#: templates/vn/new_index_to_discount.html:1008
 msgid "hour"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:1008
+#: templates/vn/new_index_to_discount.html:1009
 msgid "minute"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:1009
+#: templates/vn/new_index_to_discount.html:1010
 msgid "second"
 msgstr ""
 

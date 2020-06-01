@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-05-28 02:14+0000\n"
+"POT-Creation-Date: 2020-05-29 09:16+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -97,23 +97,23 @@ msgid ""
 "get free voucher"
 msgstr ""
 
-#: elsawebsite/free_campaign_views.py:421
+#: elsawebsite/free_campaign_views.py:422
 msgid "This email already got a voucher. You can not get more with it. Thanks!"
 msgstr ""
 
-#: elsawebsite/free_campaign_views.py:423
+#: elsawebsite/free_campaign_views.py:424
 msgid "This phone already got a voucher. You can not get more with it. Thanks!"
 msgstr ""
 
-#: elsawebsite/free_campaign_views.py:426
+#: elsawebsite/free_campaign_views.py:427
 msgid "Your email is invalid!"
 msgstr ""
 
-#: elsawebsite/free_campaign_views.py:428
+#: elsawebsite/free_campaign_views.py:429
 msgid "Your phone is invalid!"
 msgstr ""
 
-#: elsawebsite/free_campaign_views.py:436
+#: elsawebsite/free_campaign_views.py:437
 msgid "Server Error"
 msgstr ""
 
@@ -139,6 +139,10 @@ msgstr ""
 
 #: elsawebsite/settings.py:308
 msgid "Indian"
+msgstr ""
+
+#: elsawebsite/settings.py:309
+msgid "Español"
 msgstr ""
 
 #: elsawebsite/urls.py:93
@@ -439,8 +443,8 @@ msgid ""
 "This is the first time I use a mobile app that helps me practice English "
 "easily and effectively. Thank you, ELSA!"
 msgstr ""
-"Es la primera vez que utilizo una aplicación móvil que me ayuda a  "
-"practicar inglés fácil y efectivamente. ¡Gracias, ELSA!"
+"Es la primera vez que utilizo una aplicación móvil que me ayuda a  practicar "
+"inglés fácil y efectivamente. ¡Gracias, ELSA!"
 
 #: templates/pages/b2b/index.html:334 templates/pages/v2/index.html:280
 #: templates/pages/v2/product.html:278
@@ -838,7 +842,7 @@ msgid "Email Address"
 msgstr ""
 
 #: templates/pages/covid19_form.html:359 templates/pages/covid19_form.html:518
-#: templates/vn/new_index_to_discount.html:797
+#: templates/vn/new_index_to_discount.html:802
 msgid "Phone number"
 msgstr ""
 
@@ -1259,8 +1263,8 @@ msgid ""
 "This is the first time I use a mobile app that could help me practice "
 "English easily and effectively. Thank you, Elsa!"
 msgstr ""
-"Es la primera vez que utilizo una aplicación móvil que me ayuda a  "
-"practicar inglés fácil y efectivamente. ¡Gracias, ELSA!"
+"Es la primera vez que utilizo una aplicación móvil que me ayuda a  practicar "
+"inglés fácil y efectivamente. ¡Gracias, ELSA!"
 
 #: templates/pages/v2/index.html:281 templates/pages/v2/product.html:279
 msgid "Digital Media Specialist"
@@ -1355,6 +1359,202 @@ msgstr ""
 msgid "(GMT+7) 9:00 - 18:00 Monday to Friday"
 msgstr ""
 
+#: templates/promo_campaigns/elsa-pro.html:91
+msgid "Upgrade to ELSA PRO"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:108
+#, fuzzy
+#| msgid "speak English"
+msgid "Speak Better English"
+msgstr "HABLAR INGLÉS"
+
+#: templates/promo_campaigns/elsa-pro.html:110
+msgid "with"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:117
+msgid "Hurry! Offer expires in"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:122
+msgid "Hours"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:127
+#, fuzzy
+#| msgid "minute"
+msgid "Minutes"
+msgstr "minutos"
+
+#: templates/promo_campaigns/elsa-pro.html:131
+#, fuzzy
+#| msgid "second"
+msgid "Seconds"
+msgstr "segundos"
+
+#: templates/promo_campaigns/elsa-pro.html:149
+#: templates/promo_campaigns/elsa-pro.html:203
+#, fuzzy
+#| msgid "discount"
+msgid "Discount"
+msgstr "DESCUENTO"
+
+#: templates/promo_campaigns/elsa-pro.html:157
+msgid "Favorite pack"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:160
+#: templates/promo_campaigns/elsa-pro.html:443
+msgid "ELSA PRO pack for lifetime"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:173
+msgid "Purchase lifetime pack"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:181
+#: templates/promo_campaigns/elsa-pro.html:232
+#: templates/promo_campaigns/elsa-pro.html:274
+#, fuzzy
+#| msgid "ELSA Dictionary"
+msgid "Elsa dictionary"
+msgstr "COMPRE ELSA PRO DE POR VIDA"
+
+#: templates/promo_campaigns/elsa-pro.html:185
+#: templates/promo_campaigns/elsa-pro.html:236
+#: templates/promo_campaigns/elsa-pro.html:284
+msgid "Lessons' contents are updated constantly"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:189
+#: templates/promo_campaigns/elsa-pro.html:240
+msgid "lessons"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:211
+#: templates/promo_campaigns/elsa-pro.html:470
+msgid "ELSA PRO pack for 1-year"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:225
+msgid "Purchase 1-year pack"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:253
+#, python-format
+msgid "Learn English 100%% more effectively with ELSA PRO"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:256
+msgid "With ELSA PRO, we help you pronounce"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:256
+msgid "words better"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:257
+msgid ", people"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:257
+msgid "understand you"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:257
+msgid "better, bring you more"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:258
+#, fuzzy
+#| msgid "Feel more confidence"
+msgid "confidence"
+msgstr "Se siente más seguro/a de sí mismo/a"
+
+#: templates/promo_campaigns/elsa-pro.html:262
+msgid "Upgrade now"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:267
+msgid "Functions"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:268
+msgid "Free"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:269
+msgid "PRO"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:294
+msgid "Lessons"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:311
+#, fuzzy
+#| msgid "Speak more clearly"
+msgid "Pronounce<br /> more clearly"
+msgstr "Habla de forma más clara"
+
+#: templates/promo_campaigns/elsa-pro.html:320
+msgid "Easier<br /> to talk"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:329
+#, fuzzy
+#| msgid "Feel more confidence"
+msgid "More confident"
+msgstr "Se siente más seguro/a de sí mismo/a"
+
+#: templates/promo_campaigns/elsa-pro.html:349
+msgid "Activate Elsa code"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:395
+msgid "Practice your pronunciation more easily"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:395
+#, python-format
+msgid "100%% accurately with Elsa Speak"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:436
+msgid "Select the ELSA PRO package"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:458
+#: templates/promo_campaigns/elsa-pro.html:486
+#, fuzzy
+#| msgid "Super saving"
+msgid "Saving"
+msgstr "Súper descuento"
+
+#: templates/promo_campaigns/elsa-pro.html:498
+msgid "Pay with PayPal"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:505
+msgid "Please don't refresh the page after you make your purchase"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:510
+msgid ""
+"Note: For payment transfer over the weekend, due to bank closure, Elsa can "
+"only receive the payment on Monday. Please expect to receive your activation "
+"code by 2pm Monday at the latest."
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:537
+msgid "Elsa Speak"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro.html:545
+msgid "Support"
+msgstr ""
+
 #: templates/vn/new_index_to_discount.html:100
 msgid "Anyone can"
 msgstr "Cualquiera puede"
@@ -1367,8 +1567,8 @@ msgstr "HABLAR INGLÉS"
 #: templates/vn/new_index_to_discount.html:239
 #: templates/vn/new_index_to_discount.html:453
 #: templates/vn/new_index_to_discount.html:537
-#: templates/vn/new_index_to_discount.html:811
-#: templates/vn/new_index_to_discount.html:836
+#: templates/vn/new_index_to_discount.html:816
+#: templates/vn/new_index_to_discount.html:841
 msgid "REGISTER NOW"
 msgstr "REGÍSTRESE AHORA"
 
@@ -1376,18 +1576,20 @@ msgstr "REGÍSTRESE AHORA"
 #: templates/vn/new_index_to_discount.html:237
 #: templates/vn/new_index_to_discount.html:451
 #: templates/vn/new_index_to_discount.html:535
+#, fuzzy, python-format
+#| msgid "Save up to 79%% on fees today"
 msgid "Save up to 79%% on fees today"
 msgstr "Ahorre hasta un 79% hoy"
 
 #: templates/vn/new_index_to_discount.html:112
 #: templates/vn/new_index_to_discount.html:114
-#: templates/vn/new_index_to_discount.html:574
-#: templates/vn/new_index_to_discount.html:576
-#: templates/vn/new_index_to_discount.html:612
-#: templates/vn/new_index_to_discount.html:614
-#: templates/vn/new_index_to_discount.html:700
-#: templates/vn/new_index_to_discount.html:702
-#: templates/vn/new_index_to_discount.html:718
+#: templates/vn/new_index_to_discount.html:577
+#: templates/vn/new_index_to_discount.html:579
+#: templates/vn/new_index_to_discount.html:615
+#: templates/vn/new_index_to_discount.html:617
+#: templates/vn/new_index_to_discount.html:704
+#: templates/vn/new_index_to_discount.html:706
+#: templates/vn/new_index_to_discount.html:723
 msgid "discount"
 msgstr "DESCUENTO"
 
@@ -1404,7 +1606,9 @@ msgstr "Calificada como Aplicación Educativa nº1 en Product Hunt"
 
 #: templates/vn/new_index_to_discount.html:143
 msgid "Top 5 Best Artificial Intelligence Apps (by Research Snipers)"
-msgstr "Una de las top 5 aplicaciones de inteligencia artificial (por Research Snipers)"
+msgstr ""
+"Una de las top 5 aplicaciones de inteligencia artificial (por Research "
+"Snipers)"
 
 #: templates/vn/new_index_to_discount.html:151
 #, python-format
@@ -1416,12 +1620,16 @@ msgid "DO YOU KNOW"
 msgstr "¿SABÍA QUE"
 
 #: templates/vn/new_index_to_discount.html:167
+#, fuzzy, python-format
+#| msgid ""
+#| "People with advanced English communication skills have <br/>48%% higher "
+#| "income than those with basic English skills?"
 msgid ""
 "People with advanced English communication skills have <br/>48%% higher "
 "income than those with basic English skills?"
 msgstr ""
-"Las personas con habilidades avanzadas de comunicación en inglés <br/>ienen un "
-"48% más de inggresos que aquellas con habilidades básicas de inglés?"
+"Las personas con habilidades avanzadas de comunicación en inglés <br/>ienen "
+"un 48% más de inggresos que aquellas con habilidades básicas de inglés?"
 
 #: templates/vn/new_index_to_discount.html:170
 #: templates/vn/new_index_to_discount.html:177
@@ -1430,12 +1638,16 @@ msgid "Only 22%% of Vietnamese staff have high English proficiency?"
 msgstr ""
 
 #: templates/vn/new_index_to_discount.html:174
+#, fuzzy, python-format
+#| msgid ""
+#| "People with advanced English communication skills have 48%% higher income "
+#| "than those with basic English skills?"
 msgid ""
 "People with advanced English communication skills have 48%% higher income "
 "than those with basic English skills?"
 msgstr ""
-"Las personas con habilidades avanzadas de comunicación en inglés <br/>ienen un "
-"48% más de inggresos que aquellas con habilidades básicas de inglés?"
+"Las personas con habilidades avanzadas de comunicación en inglés <br/>ienen "
+"un 48% más de inggresos que aquellas con habilidades básicas de inglés?"
 
 #: templates/vn/new_index_to_discount.html:181
 #, python-format
@@ -1450,28 +1662,31 @@ msgstr "¿USTED SIEMPRE"
 msgid ""
 "Feel inferior, uneasy, or embarrassed when it comes to communication in "
 "English?"
-msgstr "Se siente inferior, incómodo/a o avergonzado/a a la hora de comunicarse en inglés?"
+msgstr ""
+"Se siente inferior, incómodo/a o avergonzado/a a la hora de comunicarse en "
+"inglés?"
 
 #: templates/vn/new_index_to_discount.html:198
 msgid ""
 "Too busy to commit to a fixed timetable and fee for learning English in a "
 "traditional course?"
 msgstr ""
-"Está demasiado ocupado/a para comprometerse a un horario y precio fijo para aprender inglés en "
-"un curso tradicional?"
+"Está demasiado ocupado/a para comprometerse a un horario y precio fijo para "
+"aprender inglés en un curso tradicional?"
 
 #: templates/vn/new_index_to_discount.html:201
 msgid ""
 "Fall behind in globalization, miss out on career or business opportunities "
 "due to limited English communication?"
 msgstr ""
-"Se queda atrás en la globalización, pierde oportunidades de empleo o negocio  "
-"a causa de una comunicación limitada en inglés?"
+"Se queda atrás en la globalización, pierde oportunidades de empleo o "
+"negocio  a causa de una comunicación limitada en inglés?"
 
 #: templates/vn/new_index_to_discount.html:204
 msgid "Want to “pack up and go“ but scared of miscommunication while abroad?"
 msgstr ""
-"Quiere “coger las maletas e irse” pero tiene miedo que no le entiendan bien en el extranjero?"
+"Quiere “coger las maletas e irse” pero tiene miedo que no le entiendan bien "
+"en el extranjero?"
 
 #: templates/vn/new_index_to_discount.html:212
 msgid "AND YOU WANT"
@@ -1483,7 +1698,8 @@ msgstr "Hablar inglés con fluidez y seguridad"
 
 #: templates/vn/new_index_to_discount.html:221
 msgid "Study anytime, anywhere you like, with optimal cost."
-msgstr "Estudiar en cualquier momento, donde quiera y con un valor de coste óptimo."
+msgstr ""
+"Estudiar en cualquier momento, donde quiera y con un valor de coste óptimo."
 
 #: templates/vn/new_index_to_discount.html:224
 #, python-format
@@ -1492,9 +1708,9 @@ msgid ""
 "corporations; increase income from 48%% - 100%%; make international sales "
 "calls for investment."
 msgstr ""
-"Aprovechar oportunidades de ascenso; trabajar para  "
-"mpresas importantes y multinacionales; aumentar sus ingresos hasta 48% - 100%; hacer "
-"llamadas de ventas internacionales para inversiones."
+"Aprovechar oportunidades de ascenso; trabajar para  mpresas importantes y "
+"multinacionales; aumentar sus ingresos hasta 48% - 100%; hacer llamadas de "
+"ventas internacionales para inversiones."
 
 #: templates/vn/new_index_to_discount.html:227
 msgid "Travel the world and explore new horizons across the continents."
@@ -1517,17 +1733,19 @@ msgid ""
 "pinpoint exact errors and provide real-time, accurate feedback on their "
 "pronunciation mistakes with specific suggestions on how to improve."
 msgstr ""
-"ELSA Speak es el tutor de pronunciación en inglés más inteligente del mundo, que "
-"escucha la manera en la que estudiantes de inglés pronuncian palabras, frases o conversaciones con el fin de identificar errores exactos. "
-"Al mismo tiempo proporciona feedback exacto en tiempo real sobre los errores de pronunciación con sugerencias específicas indicando cómo mejorar."
+"ELSA Speak es el tutor de pronunciación en inglés más inteligente del mundo, "
+"que escucha la manera en la que estudiantes de inglés pronuncian palabras, "
+"frases o conversaciones con el fin de identificar errores exactos. Al mismo "
+"tiempo proporciona feedback exacto en tiempo real sobre los errores de "
+"pronunciación con sugerencias específicas indicando cómo mejorar."
 
 #: templates/vn/new_index_to_discount.html:270
 msgid ""
 "Powered by proprietary state-of-the-art<br/>Artificial Intelligence (AI) and "
 "speech<br/>recognition technology."
 msgstr ""
-"​Impulsado por propia e innovadora tecnología de "
-"reconocimiento de voz e Inteligencia Artificial (IA)."
+"​Impulsado por propia e innovadora tecnología de reconocimiento de voz e "
+"Inteligencia Artificial (IA)."
 
 #: templates/vn/new_index_to_discount.html:285
 #: templates/vn/new_index_to_discount.html:325
@@ -1535,16 +1753,16 @@ msgid ""
 "Your 24/7 A.I. English Speaking Coach.<br/>Speak English in short fun "
 "dialogues<br/>and get instant feedback."
 msgstr ""
-"Su profesor IA angloparlante disponible 24/7. "
-"Hable inglés mediante diálogos cortos y divertidos, y reciba feedback instantáneo."
+"Su profesor IA angloparlante disponible 24/7. Hable inglés mediante diálogos "
+"cortos y divertidos, y reciba feedback instantáneo."
 
 #: templates/vn/new_index_to_discount.html:310
 msgid ""
 "Powered by proprietary state-of-the-art<br>Artificial Intelligence (AI) and "
 "speech<br/>recognition technology."
 msgstr ""
-"​Impulsado por propia e innovadora tecnología de "
-"reconocimiento de voz e Inteligencia Artificial (IA)."
+"​Impulsado por propia e innovadora tecnología de reconocimiento de voz e "
+"Inteligencia Artificial (IA)."
 
 #: templates/vn/new_index_to_discount.html:338
 msgid "MEET OUR TEAM"
@@ -1564,8 +1782,8 @@ msgstr "Xavier Anguera"
 
 #: templates/vn/new_index_to_discount.html:360
 msgid "Ph.D in Speech Processing;<br/>15+ yrs experience/100+ papers"
-msgstr "Ph.D en Procesamiento de <br/>Voz; 15+ años de experiencia/ 100+ artículos"
-
+msgstr ""
+"Ph.D en Procesamiento de <br/>Voz; 15+ años de experiencia/ 100+ artículos"
 
 #: templates/vn/new_index_to_discount.html:368
 msgid "Paul Meier"
@@ -1576,8 +1794,8 @@ msgid ""
 "World-class accent reduction coach<br/>35+ yrs training executives and "
 "Hollywood stars."
 msgstr ""
-"Profesor de reducción de acento de primera clase </br>"
-"35+ años entrenando a ejecutivos y estrellas de Hollywood"
+"Profesor de reducción de acento de primera clase </br>35+ años entrenando a "
+"ejecutivos y estrellas de Hollywood"
 
 #: templates/vn/new_index_to_discount.html:378
 msgid "And top experts from Silicon Valley, Europe & Asia"
@@ -1609,7 +1827,9 @@ msgstr "Diez minutos diarios"
 
 #: templates/vn/new_index_to_discount.html:425
 msgid "Repeat step 2, ten minutes a day, at a familiar time frame"
-msgstr "Repita paso 2, diez minutos al día, durante una franja horaria que le resulte cómoda"
+msgstr ""
+"Repita paso 2, diez minutos al día, durante una franja horaria que le "
+"resulte cómoda"
 
 #: templates/vn/new_index_to_discount.html:436
 msgid "Feel completely new confidence"
@@ -1617,11 +1837,13 @@ msgstr "Sienta esa nueva seguridad en sí mismo/a "
 
 #: templates/vn/new_index_to_discount.html:437
 msgid "Seize opportunities for more success in your career!"
-msgstr "Aproveche oportunidades para aumentar el éxito en su carrera profesional"
+msgstr ""
+"Aproveche oportunidades para aumentar el éxito en su carrera profesional"
 
 #: templates/vn/new_index_to_discount.html:455
 msgid "Dream to speak English well - at your fingertips with ELSA every day!"
-msgstr "Con ELSA, soñar con hablar bien en inglés está a su alcance todos los días"
+msgstr ""
+"Con ELSA, soñar con hablar bien en inglés está a su alcance todos los días"
 
 #: templates/vn/new_index_to_discount.html:468
 msgid "HEAR FROM OUR USERS"
@@ -1652,8 +1874,8 @@ msgid ""
 "ELSA is truly a great app. My speaking skills improve day by day after "
 "practicing with ELSA!"
 msgstr ""
-"ELSA realmente es una aplicación estupenda. ¡Mis habilidades de "
-"expresión van mejorando día tras día al practicar con ELSA!"
+"ELSA realmente es una aplicación estupenda. ¡Mis habilidades de expresión "
+"van mejorando día tras día al practicar con ELSA!"
 
 #: templates/vn/new_index_to_discount.html:501
 msgid "Anh Tran"
@@ -1673,9 +1895,9 @@ msgid ""
 "bad my English was. I like ELSA as it helps me improve my English "
 "significantly in an enjoyable way."
 msgstr ""
-"Siempre pensé que mi inglés era bueno, pero cuando probé ELSA me di "
-"cuenta de lo malo que era mi inglés. Me gusta ELSA porque me ayuda a "
-"mejorar mi inglés de manera significativa y entretenida."
+"Siempre pensé que mi inglés era bueno, pero cuando probé ELSA me di cuenta "
+"de lo malo que era mi inglés. Me gusta ELSA porque me ayuda a mejorar mi "
+"inglés de manera significativa y entretenida."
 
 #: templates/vn/new_index_to_discount.html:518
 msgid "Digital Media Specialist, Nestlé"
@@ -1685,115 +1907,119 @@ msgstr "Especialista en Medios Digitales, Nestlé"
 msgid "LOVELY, TRENDY AND PERFECT PARTNER"
 msgstr "UN TUTOR ENCANTADOR, MODERNO Y PERFECTO"
 
-#: templates/vn/new_index_to_discount.html:557
+#: templates/vn/new_index_to_discount.html:559
 msgid "SPECIAL OFFER!"
 msgstr "¡OFERTA ESPECIAL!"
 
-#: templates/vn/new_index_to_discount.html:558
+#: templates/vn/new_index_to_discount.html:560
 msgid "HURRY UP! TIME LEFT"
 msgstr "¡RÁPIDO! TIEMPO RESTANTE:"
 
-#: templates/vn/new_index_to_discount.html:587
-#: templates/vn/new_index_to_discount.html:733
-msgid "Super saving"
-msgstr "Súper descuento"
+#: templates/vn/new_index_to_discount.html:561
+msgid "ENTER COUPON CODE TO RECEIVE DISCOUNTS"
+msgstr ""
 
 #: templates/vn/new_index_to_discount.html:590
 #: templates/vn/new_index_to_discount.html:738
+msgid "Super saving"
+msgstr "Súper descuento"
+
+#: templates/vn/new_index_to_discount.html:593
+#: templates/vn/new_index_to_discount.html:743
 msgid "ELSA PRO: Lifetime membership"
 msgstr "ELSA PRO: membresía de por vida"
 
-#: templates/vn/new_index_to_discount.html:600
-#: templates/vn/new_index_to_discount.html:635
-#: templates/vn/new_index_to_discount.html:653
-#: templates/vn/new_index_to_discount.html:671
-#: templates/vn/new_index_to_discount.html:689
+#: templates/vn/new_index_to_discount.html:603
+#: templates/vn/new_index_to_discount.html:638
+#: templates/vn/new_index_to_discount.html:656
+#: templates/vn/new_index_to_discount.html:674
+#: templates/vn/new_index_to_discount.html:692
 msgid "BUY"
 msgstr "COMPRE"
 
-#: templates/vn/new_index_to_discount.html:625
-#: templates/vn/new_index_to_discount.html:740
+#: templates/vn/new_index_to_discount.html:628
+#: templates/vn/new_index_to_discount.html:745
 msgid "ELSA PRO: 1 year membership"
 msgstr "ELSA PRO: membresía de 1 año"
 
-#: templates/vn/new_index_to_discount.html:646
-#: templates/vn/new_index_to_discount.html:742
+#: templates/vn/new_index_to_discount.html:649
+#: templates/vn/new_index_to_discount.html:747
 msgid "ELSA PRO: 6 months membership"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:664
-#: templates/vn/new_index_to_discount.html:744
+#: templates/vn/new_index_to_discount.html:667
+#: templates/vn/new_index_to_discount.html:749
 msgid "ELSA PRO: 3 months membership"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:682
-#: templates/vn/new_index_to_discount.html:746
+#: templates/vn/new_index_to_discount.html:685
+#: templates/vn/new_index_to_discount.html:751
 msgid "ELSA PRO: 1 month membership"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:756
+#: templates/vn/new_index_to_discount.html:761
 msgid "BUY ELSA PRO LIFETIME"
 msgstr "COMPRE ELSA PRO DE POR VIDA"
 
-#: templates/vn/new_index_to_discount.html:758
+#: templates/vn/new_index_to_discount.html:763
 msgid "BUY ELSA PRO 1 YEAR"
 msgstr "COMPRE ELSA PRO 1 AÑO"
 
-#: templates/vn/new_index_to_discount.html:760
+#: templates/vn/new_index_to_discount.html:765
 msgid "BUY ELSA PRO 6 MONTHS"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:762
+#: templates/vn/new_index_to_discount.html:767
 msgid "BUY ELSA PRO 3 MONTHS"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:764
+#: templates/vn/new_index_to_discount.html:769
 msgid "BUY ELSA PRO 1 MONTH"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:770
+#: templates/vn/new_index_to_discount.html:775
 msgid "ELSA Dictionary"
 msgstr "COMPRE ELSA PRO DE POR VIDA"
 
-#: templates/vn/new_index_to_discount.html:771
+#: templates/vn/new_index_to_discount.html:776
 msgid "The lessons are always updated"
 msgstr "Las lecciones siempre están actualizadas"
 
-#: templates/vn/new_index_to_discount.html:772
+#: templates/vn/new_index_to_discount.html:777
 msgid "lessons covering 37 topics"
 msgstr "lecciones abarcando 37 temas"
 
-#: templates/vn/new_index_to_discount.html:773
+#: templates/vn/new_index_to_discount.html:778
 msgid "Individual learning plan"
 msgstr "Plan de estudios individual"
 
-#: templates/vn/new_index_to_discount.html:795
-#: templates/vn/new_index_to_discount.html:823
+#: templates/vn/new_index_to_discount.html:800
+#: templates/vn/new_index_to_discount.html:828
 msgid "FILL IN YOUR INFORMATION TO REGISTER"
 msgstr "RELLENE SU INFORMACIÓN PARA REGISTRARSE"
 
-#: templates/vn/new_index_to_discount.html:796
+#: templates/vn/new_index_to_discount.html:801
 msgid "name"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:815
-#: templates/vn/new_index_to_discount.html:840
+#: templates/vn/new_index_to_discount.html:820
+#: templates/vn/new_index_to_discount.html:845
 msgid "With ELSA Speak, anyone can speak English"
 msgstr "Con ELSA Speak cualquiera puede hablar inglés"
 
-#: templates/vn/new_index_to_discount.html:1002
+#: templates/vn/new_index_to_discount.html:1007
 msgid "day"
 msgstr "días"
 
-#: templates/vn/new_index_to_discount.html:1003
+#: templates/vn/new_index_to_discount.html:1008
 msgid "hour"
 msgstr "horas"
 
-#: templates/vn/new_index_to_discount.html:1004
+#: templates/vn/new_index_to_discount.html:1009
 msgid "minute"
 msgstr "minutos"
 
-#: templates/vn/new_index_to_discount.html:1005
+#: templates/vn/new_index_to_discount.html:1010
 msgid "second"
 msgstr "segundos"
 
@@ -1920,11 +2146,15 @@ msgstr ""
 
 #: templates/vn/sections/section5.html:11
 msgid "WHY IS ELSA THE BEST APP <br/> FOR YOU TO LEARN ENGLISH PRONUNCIATION?"
-msgstr "¿POR QUÉ ES ELSA LA MEJOR APLICACIÓN PARA </br> APRENDER A PRONUNCIAR EN INGLÉS?"
+msgstr ""
+"¿POR QUÉ ES ELSA LA MEJOR APLICACIÓN PARA </br> APRENDER A PRONUNCIAR EN "
+"INGLÉS?"
 
 #: templates/vn/sections/section5.html:12
 msgid "WHY IS ELSA THE BEST APP FOR YOU TO LEARN ENGLISH PRONUNCIATION?"
-msgstr "¿POR QUÉ ES ELSA LA MEJOR APLICACIÓN PARA </br> APRENDER A PRONUNCIAR EN INGLÉS?"
+msgstr ""
+"¿POR QUÉ ES ELSA LA MEJOR APLICACIÓN PARA </br> APRENDER A PRONUNCIAR EN "
+"INGLÉS?"
 
 #: templates/vn/sections/section5.html:23
 msgid "OUR ACHIEVEMENTS"
@@ -1936,11 +2166,15 @@ msgstr "Ganadores de la Competición de Inauguración SXSWedu® 2016."
 
 #: templates/vn/sections/section5.html:26
 msgid "Invested by Gradient Ventures, Google's AI-dedicated venture fund."
-msgstr "Gradient Ventures, el fondo de inversión dedicado a la IA de Google, ha invertido en nosotros."
+msgstr ""
+"Gradient Ventures, el fondo de inversión dedicado a la IA de Google, ha "
+"invertido en nosotros."
 
 #: templates/vn/sections/section5.html:27
 msgid "Winner of “Best digital learning app” by Reimagine Education"
-msgstr "Ganadores de “Mejor aplicación de aprendizaje virtual”  por Reimagine Education."
+msgstr ""
+"Ganadores de “Mejor aplicación de aprendizaje virtual”  por Reimagine "
+"Education."
 
 #: templates/vn/sections/section5.html:28
 msgid "Top 4 AI companies that could change the world by Forbes."
@@ -1952,8 +2186,8 @@ msgid ""
 "Have your curriculum tailored to your level of English proficiency, enabling "
 "you to improve faster with only 10 minutes of practice a day!"
 msgstr ""
-"Reciba un plan de estudios personalizado, de acuerdo con sus conocimientos de inglés, "
-"y mejore rápidamente ¡con tan sólo 10 minutos de práctica al día!"
+"Reciba un plan de estudios personalizado, de acuerdo con sus conocimientos "
+"de inglés, y mejore rápidamente ¡con tan sólo 10 minutos de práctica al día!"
 
 #: templates/vn/sections/section5.html:51
 #: templates/vn/sections/section5.html:129
@@ -1961,27 +2195,33 @@ msgid ""
 "6,000+ engaging exercises to practise, ranging across 40+ popular topics. "
 "All lessons are gamified for a fun learning experience."
 msgstr ""
-"6,000+  actividades interesantes con las que practicar, abarcando más de 40 temas populares. "
-"Todas las lecciones vienen en forma de juego para crear una experiencia de aprendizaje divertida."
+"6,000+  actividades interesantes con las que practicar, abarcando más de 40 "
+"temas populares. Todas las lecciones vienen en forma de juego para crear una "
+"experiencia de aprendizaje divertida."
 
 #: templates/vn/sections/section5.html:62
 #: templates/vn/sections/section5.html:140
 msgid ""
 "Track your progress and come back to practice any words you’re still stuck "
 "on from your prior sessions."
-msgstr "Controle su progreso y vuelva practicar cualquier palabra que no haya conseguido dominar en sus sesiones anteriores."
+msgstr ""
+"Controle su progreso y vuelva practicar cualquier palabra que no haya "
+"conseguido dominar en sus sesiones anteriores."
 
 #: templates/vn/sections/section5.html:73
 #: templates/vn/sections/section5.html:151
 msgid "New lessons and content are updated on a regular basis for free."
-msgstr "Nuevas lecciones y contenidos se actualizan regularmente y de forma gratuita."
+msgstr ""
+"Nuevas lecciones y contenidos se actualizan regularmente y de forma gratuita."
 
 #: templates/vn/sections/section5.html:86
 #: templates/vn/sections/section5.html:164
 msgid ""
 "Significant improvement in pronunciation skills and confidence after 3-6 "
 "months:"
-msgstr "Una mejora significante en habilidades de pronunciación y confianza después de 3-6 meses."
+msgstr ""
+"Una mejora significante en habilidades de pronunciación y confianza después "
+"de 3-6 meses."
 
 #: templates/vn/sections/section5.html:93
 #: templates/vn/sections/section5.html:171

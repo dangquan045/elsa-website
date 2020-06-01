@@ -3,6 +3,7 @@ from django.shortcuts import render
 from django.utils import translation
 from django.views import View
 from .utils import *
+from .landing_views import BaseLandingView
 logger = logging.getLogger('logdna')
 
 
@@ -674,6 +675,37 @@ class WelcomeSpecialEN(View):
 			'facebook_ids': facebook_ids(),
 			'elsa_info': ELSA_INFO,
 			'hide_lifetime': hide_lifetime_membership
+		})
+
+class ElsaProView(BaseLandingView):	
+	template = 'promo_campaigns/elsa-pro.html'
+	paypal_code = 'THVGEBS48992E'
+	prefix = 'APPSPECIALEN'
+		
+	def get(self, request):
+		language = translation.get_language()
+		if language == 'vi':
+			country = 'VN'
+		elif language == 'ja':
+			country = 'JA'
+		elif language == 'en':
+			country = 'US'
+		else:
+			country = get_ip(request)
+		
+		if country == 'VN':
+			self.prefix = 'APPSPECIALVN'
+
+		return render(request, self.template, {
+			'deal_name': "App Special",
+			'discount_code': self.prefix,
+			'paypal_code': self.paypal_code,
+			'special_bogo_display': 'none !important;',
+			'facebook_ids': facebook_ids(),
+			'country': country,
+			'device': 'iPhone',
+			'elsa_info': ELSA_INFO,
+			'prices': self.get_prices(request)
 		})
 
 ###################### END DISCOUNT CAMPAIGNS ############g##########################
