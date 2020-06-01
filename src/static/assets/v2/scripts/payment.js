@@ -139,10 +139,10 @@ payment.step2 = function () {
 		discount_code: payment.discount_code,
 		paypal_package: payment.package,
 	}
-	let step2Template = 'assets/v2/tpl/step2.ejs?v=1.4';
+	let step2Template = 'assets/v2/tpl/step2.ejs?v=1.5';
 
 	if (payment.discount_code === "APPVI03") {
-		step2Template = 'assets/v2/tpl/step2-group.ejs?v=1.4'
+		step2Template = 'assets/v2/tpl/step2-group.ejs?v=1.5'
 	}
 
 	$.ajax({
@@ -315,4 +315,15 @@ payment.getPayooForm = function (orderInformation) {
 			$('#frmPayByPayoo').submit();
 		}
 	});
+}
+
+//TODO: add more action have promotion code in template
+payment.haveCode = function () {
+	loading.show()
+	$('input[name=membership]').val(payment.package);
+	$('input[name=name]').val(payment.information.name);
+	$('input[name=email]').val(payment.information.email);
+	$('input[name=phone]').val(payment.information.phone);
+	$('input[name=record_id]').val(payment.record_id);
+	$('#frmHaveCode').submit();
 }
