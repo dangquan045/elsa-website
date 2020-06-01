@@ -95,7 +95,7 @@ class AppSpecialnph(View):
 		})
 
 
-class AppSpecialEN(View):
+class AppSpecialEN(BaseLandingView):
 	def get(self, request):
 		country = get_ip(request)
 		device = ""
@@ -111,7 +111,9 @@ class AppSpecialEN(View):
 			logger.debug("error geting user agent")
 		if (country == 'VN') or request.LANGUAGE_CODE == 'vi':
 			page_template = 'promo_campaigns/new_holiday_vn_template.html'
+			self.prefix = 'VNSNP'
 			paypal_code = "VF6DFYDBH2M8Q"
+			# page_template = 'promo_campaigns/elsa-pro.html'
 			discount_code = "APPSPECIAL"
 			online_code = "APPVI"
 		elif(country == 'JP') or request.LANGUAGE_CODE == 'ja':
@@ -149,6 +151,7 @@ class AppSpecialEN(View):
 			'device': device,
 			'lead_source': 'APPSPECIAL',
 			'elsa_info': ELSA_INFO,
+			'prices': self.get_prices(request)
 		})
 
 
@@ -677,6 +680,7 @@ class WelcomeSpecialEN(View):
 			'hide_lifetime': hide_lifetime_membership
 		})
 
+
 class ElsaProView(BaseLandingView):	
 	template = 'promo_campaigns/elsa-pro.html'
 	prefix = 'APPSPECIALEN'
@@ -685,19 +689,12 @@ class ElsaProView(BaseLandingView):
 		language = translation.get_language()
 		if language == 'vi':
 			country = 'VN'
-		elif language == 'ja':
-			country = 'JA'
+			self.prefix = 'APPSPECIALVN'
 		elif language == 'en':
 			country = 'US'
-		elif language == 'hi':
-			country = 'ID'
+			self.prefix = 'APPSPECIALUS'
 		else:
 			country = get_ip(request)
-		
-		if country == 'VN':
-			self.prefix = 'APPSPECIALVN'
-		elif country == 'US':
-			self.prefix = 'APPSPECIALUS'
 
 		return render(request, self.template, {
 			'deal_name': "App Special",
