@@ -112,6 +112,13 @@ class Plans:
             'discount_percent': create_info([79, 0, 0, 0, 0]),
             'discount_prices': create_info([98.99, 44.99, 33.99, 13.99, 4.99]),
         },
+        'BASEUS': {
+            'lang': 'en',
+            'currency': 'usd',
+            'base_prices': create_info([494.99, 74.99, 33.99, 25.99, 11.99]),
+            'discount_percent': create_info([79, 0, 0, 0, 0]),
+            'discount_prices': create_info([98.99, 74.99, 33.99, 25.99, 11.99]),
+        },
     }
 
     def __init__(self):
@@ -181,10 +188,12 @@ class Plans:
                                 discount_prices=create_info([98.99, 44.99, 33.99, 13.99, 5.99])
                             )
 
-        self.register_new_plan('APPSPECIALEN', 'GLOBALAFF', 
+        self.register_new_plan('APPSPECIALEN', 'BASEUS', 
                                 discount_percent=create_info([79, 0, 0, 0, 0]),
                                 discount_prices=create_info([98.99, 44.99, 33.99, 13.99, 5.99])
                             )
+                            
+        self.register_new_plan('APPSPECIALUS', 'BASEUS')
 
         self.register_new_plan('APPSPECIALVN', 'TELVI', 
                                discount_percent=create_info([79, 10, 10, 0, 0]),
