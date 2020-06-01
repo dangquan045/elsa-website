@@ -175,6 +175,16 @@ class Plans:
                                 discount_prices=create_info([98.99, 44.99, 33.99, 13.99, 5.99])
                             )
 
+        self.register_new_plan('APPSPECIALEN', 'GLOBALAFF', 
+                                discount_percent=create_info([79, 0, 0, 0, 0]),
+                                discount_prices=create_info([98.99, 44.99, 33.99, 13.99, 5.99])
+                            )
+
+        self.register_new_plan('APPSPECIALVN', 'TELVI', 
+                               discount_percent=create_info([79, 10, 10, 0, 0]),
+                               discount_prices=create_info([1995000, 895000, 439000, 289000, 99000])
+                            )
+
     def register_new_plan(self, code, parent_plan, discount_prices=None, discount_percent=None, usd=None):
         self.ALL_DISCOUNT_PLAN[code] = copy.deepcopy(self.ALL_DISCOUNT_PLAN[parent_plan])
         if discount_prices:
