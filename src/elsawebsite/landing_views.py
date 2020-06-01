@@ -207,6 +207,22 @@ class ElsaVNSPECIAL(BaseLandingView):
     lead_source = 'LP2'
     url = '/vn-special'
     lang = 'vi'
+    memberships = ("one_year_credit", "six_months_credit", "three_months_credit")
+    memberships_lang = {
+        'vi': memberships,
+    }
+
+
+class ElsaVNSPECIALNEWPRICE(BaseLandingView):
+    get_template = 'vn/vn_alternate_options.html'
+    prefix = 'VNSNP'
+    lead_source = 'LP17'
+    url = '/new-package'
+    lang = 'vi'
+    memberships = ("lifetime_membership", "one_year_credit")
+    memberships_lang = {
+        'vi': memberships,
+    }
 
 
 class ElsaBDLandng(BaseLandingView):

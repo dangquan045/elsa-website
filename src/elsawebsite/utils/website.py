@@ -76,7 +76,7 @@ def get_ip(request):
     try:
         ip = _get_ip(request)
         if ip == '127.0.0.1':
-            return 'AZ'
+            return 'VN'
         elif ip.startswith('172.31'):  # LBs or Heath checker
             return 'US'
         else:

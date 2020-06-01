@@ -1,120 +1,81 @@
 {% extends "vn/vn_alternate_options_template.html" %}
 {% load static %}
+{% load i18n %} 
+{% load humanize %}
+{% load ui_filters %}
 {% block plan_saving_info %}
 <center>
-	<h2><strong>Đăng ký tài khoản học ngay <br/> để nhận tiết kiệm 10%</strong></h2>
+	{% for member in memberships %}
+	{% if forloop.counter == 1 and prices.discount_percent|get_item:member %}			
+	<h2><strong>Đăng ký tài khoản học ngay <br/> để nhận tiết kiệm {{prices.discount_percent|get_item:member}}%</strong></h2>
 	<p><strong>NHANH TAY LÊN! THỜI GIAN CHỈ CÒN:</strong></p>
+	{% endif %}
+	{% endfor %}
 </center>
 {% endblock %}
 {% block plan_selection %}
-	<!-- <div class="col-md-12 col-sm-6 col-xs-12">
+{% for member in memberships %}
+	<div class="col-md-12 col-sm-6 col-xs-12">
 		<div class="col-md-2 col-xs-3 text-center">
-				<input type="radio" name="membership" value="lifetime_membership" checked id="lifetime_membership" style="box-shadow: none;border:0;">
+				<input type="radio" name="membership" value="{{member}}" checked id="{{member}}" style="box-shadow: none;border:0;">
 		</div>
 		<div class="col-md-7 col-xs-6 text-center" style="padding-left: 0;">
 			<label for="membership">
 				<p class="desktop" style="font-size: 18px;margin-bottom: 40px;">
-					Học phí trọn đời<br/>
-					<del>9,129,000</del> <br/>
-
+					{% if member == "lifetime_membership" %}
+						{% trans "ELSA PRO: Lifetime membership" %}
+					{% elif  member == "one_year_credit" %}
+						{% trans "ELSA PRO: 1 year membership" %}
+					{% elif  member == "six_months_credit" %}
+						{% trans "ELSA PRO: 6 months membership" %}
+					{% elif  member == "three_months_credit" %}
+						{% trans "ELSA PRO: 3 months membership" %}
+					{% elif  member == "one_month_credit" %}
+						{% trans "ELSA PRO: 1 month membership" %}
+					{% endif %}<br/>
+					{% if prices.discount_percent|get_item:member %}
+					<del>{{ prices.base_prices|get_item:member|intcomma:False }}</del> <br />
+					{% endif %}
+					{% if forloop.counter == 1 %}
 					<img alt src="{% static "assets/vn/images/phobien.png" %}" class="img-responsive" style="margin: 5px 0;" />
+					{% endif %}
 					<span style="color:red;">
-						<strong>1.825.000 VNĐ</strong>
+						<strong>{{ prices.discount_prices|get_item:member|intcomma:False|currency:prices.currency }}</strong>
 					</span>
 				</p>
 				<p class="mobile" style="font-size: 16px;">
-					Học phí trọn đời<br/>
-					<del>9,129,000</del> <br/>
+					{% if member == "lifetime_membership" %}
+						{% trans "ELSA PRO: Lifetime membership" %}
+					{% elif  member == "one_year_credit" %}
+						{% trans "ELSA PRO: 1 year membership" %}
+					{% elif  member == "six_months_credit" %}
+						{% trans "ELSA PRO: 6 months membership" %}
+					{% elif  member == "three_months_credit" %}
+						{% trans "ELSA PRO: 3 months membership" %}
+					{% elif  member == "one_month_credit" %}
+						{% trans "ELSA PRO: 1 month membership" %}
+					{% endif %}<br/>
+					{% if prices.discount_percent|get_item:member %}
+					<del>{{ prices.base_prices|get_item:member|intcomma:False }}</del> <br />
+					{% endif %}
+					{% if forloop.counter == 1 %}
 					<img alt src="{% static "assets/vn/images/phobien.png" %}" class="img-responsive" style="margin: 5px 0;" />
+					{% endif %}
 					<span style="color:red;">
-						<strong>1.825.000 VNĐ</strong>
+						<strong>{{ prices.discount_prices|get_item:member|intcomma:False|currency:prices.currency }}</strong>
 					</span>
 				</p>
 			</label>
 		</div>
 		<div class="col-md-3 col-xs-3">
-			<img alt src="{% static "assets/vn/images/giam80.png" %}" class="giam80">
-		</div>
-	</div> -->
-	<div class="col-md-12 col-sm-6 col-xs-12">
-		<div class="col-md-2  col-xs-3 text-center">
-			<input type="radio" name="membership" value="one_year_credit" id="one_year_credit" style="box-shadow: none;border:0;" checked>
-		</div>
-		<div class="col-md-7 col-xs-6 text-center" style="padding-left: 0;">
-			<label for="membership">
-				<p class="desktop" style="font-size: 18px;">
-					Học phí 1 năm<br/>
-					<!-- <del>689,000</del> <br/> -->
-					<img alt src="{% static "assets/vn/images/phobien.png" %}" class="img-responsive" style="margin: 5px 0;" />
-					<span style="color:red;">
-						<strong>895,000 VNĐ</strong>
-					</span>
-				</p>
-				<p class="mobile" style="font-size: 16px;">
-					Học phí 1 năm<br/>
-					<!-- <del>689,000</del> <br/> -->
-					<img alt src="{% static "assets/vn/images/phobien.png" %}" class="img-responsive" style="margin: 5px 0;" />
-					<span style="color:red;">
-						<strong>895,000 VNĐ</strong>
-					</span>
-				</p>
-			</label>
-		</div>
-		<div class="col-md-3 col-xs-3">
-			<img alt src="{% static "assets/vn/images/giam20.png" %}" class="giam20">
+			<!-- <img alt src="{% static "assets/vn/images/giam80.png" %}" class="giam80"> -->
+			{% if prices.discount_percent|get_item:member %}
+				{% with percent=prices.discount_percent|get_item:member %}
+					{% include "vn/speech_bubble.html" %}
+				{% endwith %}
+			{% endif %}
 		</div>
 	</div>
-	<div class="col-md-12 col-sm-6 col-xs-12">
-		<div class="col-md-2  col-xs-3 text-center">
-			<input type="radio" name="membership" value="six_months_credit" id="six_months_credit" style="box-shadow: none;border:0;">
-		</div>
-		<div class="col-md-7 col-xs-6 text-center" style="padding-left: 0;">
-			<label for="membership">
-				<p class="desktop" style="font-size: 18px;">
-					Học phí 6 tháng<br/>
-					<!-- <del>689,000</del> <br/> -->
-					<span style="color:red;">
-						<strong>489,000 VNĐ</strong>
-					</span>
-				</p>
-				<p class="mobile" style="font-size: 16px;">
-					Học phí 6 tháng<br/>
-					<!-- <del>689,000</del> <br/> -->
-					<span style="color:red;">
-						<strong>489,000 VNĐ</strong>
-					</span>
-				</p>
-			</label>
-		</div>
-		<!-- <div class="col-md-3 col-xs-3">
-			<img alt src="{% static "assets/vn/images/giam20.png" %}" class="giam20">
-		</div> -->
-	</div>
-	<div class="col-md-12 col-sm-6 col-xs-12">
-		<div class="col-md-2  col-xs-3 text-center">
-			<input type="radio" name="membership" value="three_months_credit" id="three_months_credit" style="box-shadow: none;border:0;">
-		</div>
-		<div class="col-md-7 col-xs-6 text-center" style="padding-left: 0;">
-			<label for="membership">
-				<p class="desktop" style="font-size: 18px;">
-					Học phí 3 tháng<br/>
-					<!-- <del>689,000</del> <br/> -->
-					<span style="color:red;">
-						<strong>289,000 VNĐ</strong>
-					</span>
-				</p>
-				<p class="mobile" style="font-size: 16px;">
-					Học phí 3 tháng<br/>
-					<!-- <del>689,000</del> <br/> -->
-					<span style="color:red;">
-						<strong>289,000 VNĐ</strong>
-					</span>
-				</p>
-			</label>
-		</div>
-		<!-- <div class="col-md-3 col-xs-3">
-			<img alt src="{% static "assets/vn/images/giam20.png" %}" class="giam20">
-		</div> -->
-	</div>
+{% endfor %}
 {% endblock %}
 								

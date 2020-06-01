@@ -28,6 +28,7 @@ ORDER_DESCRIPTION = {
         "lifetime_membership": 'ELSA PRO: membresía de por vida',
         "one_year_credit": 'ELSA PRO: membresía de 1 año',
     },
+    'hi': {_: _.replace('_', ' ').capitalize()  for _ in PACKAGES},
 }
 
 ORDER_DESCRIPTION_SHORT = {
@@ -147,6 +148,11 @@ class Plans:
                                # discount_prices=create_info([2973, 799, 799, 389, 149]),
                                # discount_percent=create_info([79, 30, 50, 10, 10]),
                                # discount_prices=create_info([2973, 1120, 799, 439, 169]),
+                               )
+        self.register_new_plan('VNSNP', 'TELVI',
+                               discount_percent=create_info([67, 10, 0, 0, 0]),
+                               discount_prices=create_info([2995000, 895000, 489000, 289000, 99000]),
+                               usd=create_info([128.77, 38.56, 21.34, 12.46, 4.99])
                                )
         self.register_new_plan('TELVIGOOGLE', 'TELVI',
                                discount_percent=create_info([79, 20, 10, 0, 0]),
