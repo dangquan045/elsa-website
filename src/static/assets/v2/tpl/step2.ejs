@@ -54,7 +54,10 @@
         </div>
     </div>
     <div class="clearfix mt-4"></div>
-    <h3 class="title font-weight-semibold">Hình thức thanh toán</h3>
+    <div style="display: flex;align-items: baseline;justify-content: space-between;">
+        <h3 class="title font-weight-semibold">Hình thức thanh toán</h3>
+        <a href="javascript:;" id="have_code" onclick="payment.haveCode()">Bạn có mã giảm giá?</a>
+    </div>
     <div class="elsa-payment-method" id="elsa-payment-method">
         <div class="card elsa-card ">
             <a class="card-header collapsed" href="javascript:;" onclick="payment.payWithPayoo()" id="elsa-paypal">
@@ -215,5 +218,16 @@
         <input type="hidden" name="pm" value=""/>
         <input type="hidden" name="OrdersForPayoo" value="">
         <input type="hidden" name="CheckSum" value=""/>
+    </form>
+    <!-- TODO: add more action have promotion code in template -->
+    <form id="frmHaveCode" name="frmHaveCode" action="/payment/new-payment" method="POST">
+        <input type="hidden" name="membership" value=""/>
+        <input type="hidden" name="discount_code" value="WEBVIPRO"/>
+        <input type="hidden" name="lead_source" value="homepage">
+        <input type="hidden" name="currency" value="vnd">
+        <input type="hidden" name="name" value=""/>
+        <input type="hidden" name="email" value=""/>
+        <input type="hidden" name="phone" value=""/>
+        <input type="hidden" name="record_id" value=""/>
     </form>
 </div>
