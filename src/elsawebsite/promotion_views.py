@@ -679,7 +679,6 @@ class WelcomeSpecialEN(View):
 
 class ElsaProView(BaseLandingView):	
 	template = 'promo_campaigns/elsa-pro.html'
-	paypal_code = 'THVGEBS48992E'
 	prefix = 'APPSPECIALEN'
 		
 	def get(self, request):
@@ -690,16 +689,19 @@ class ElsaProView(BaseLandingView):
 			country = 'JA'
 		elif language == 'en':
 			country = 'US'
+		elif language == 'hi':
+			country = 'ID'
 		else:
 			country = get_ip(request)
 		
 		if country == 'VN':
 			self.prefix = 'APPSPECIALVN'
+		elif country == 'US':
+			self.prefix = 'APPSPECIALUS'
 
 		return render(request, self.template, {
 			'deal_name': "App Special",
 			'discount_code': self.prefix,
-			'paypal_code': self.paypal_code,
 			'special_bogo_display': 'none !important;',
 			'facebook_ids': facebook_ids(),
 			'country': country,
