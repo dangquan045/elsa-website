@@ -757,7 +757,7 @@
 							<button type="button"  id="load" class="btn buttonred">
 								ĐĂNG KÝ NGAY
 							</button>
-							<br/><br/><br/>
+							<br/><br/>
 							<p class="note">
 								Ước mơ nói tiếng Anh hay - trong tầm tay với ELSA mỗi ngày!
 							</p>
@@ -909,7 +909,7 @@
     <script src="{% static "assets/js/moment.js" %}"></script>
 	<script src="{% static "assets/vn/js/jquery.countdown.min.js" %}"></script>
     <script src="{% static "assets/vn/js/logs.js" %}?v=0.1"></script>
-	<script type="text/javascript">
+	<script defer type="text/javascript">
         logs.send('Sync PageViews to facebook pixel');
 		window._mfq = window._mfq || [];
 		(function() {
@@ -930,6 +930,6 @@
             $(this).html(event.strftime(html));
       });
     </script>
-	<script type="text/javascript" src="https://crm.zoho.com/crm/javascript/zcga.js"> </script>
+	<script async type="text/javascript" src="https://crm.zoho.com/crm/javascript/zcga.js"> </script>
 </body>
 </html>
