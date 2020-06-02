@@ -1913,11 +1913,11 @@ msgstr "¡OFERTA ESPECIAL!"
 
 #: templates/vn/new_index_to_discount.html:560
 msgid "HURRY UP! TIME LEFT"
-msgstr "¡RÁPIDO! TIEMPO RESTANTE:"
+msgstr "¡RÁPIDO! TIEMPO RESTANTE"
 
 #: templates/vn/new_index_to_discount.html:561
 msgid "ENTER COUPON CODE TO RECEIVE DISCOUNTS"
-msgstr ""
+msgstr "INGRESE EL CÓDIGO DE CUPÓN PARA RECIBIR DESCUENTOS"
 
 #: templates/vn/new_index_to_discount.html:590
 #: templates/vn/new_index_to_discount.html:738
