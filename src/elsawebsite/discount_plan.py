@@ -168,6 +168,11 @@ class Plans:
                                discount_prices=create_info([2995000, 895000, 489000, 289000, 99000]),
                                usd=create_info([128.77, 38.56, 21.34, 12.46, 4.99])
                                )
+        self.register_new_plan('APPVI', 'VNSNP')
+        self.register_new_plan('EMAILVI', 'VNSNP')
+        self.register_new_plan('HOLIDAYVI', 'VNSNP')
+        self.register_new_plan('WELCOMEVI', 'VNSNP')
+
         self.register_new_plan('TELVIGOOGLE', 'TELVI',
                                discount_percent=create_info([79, 20, 10, 0, 0]),
                                discount_prices=create_info([1995000, 795000, 439000, 289000, 99000])
@@ -195,14 +200,14 @@ class Plans:
                                 discount_prices=create_info([98.99, 44.99, 33.99, 13.99, 5.99])
                             )
 
-        self.register_new_plan('APPSPECIALEN', 'GLOBAL',
+        self.register_new_plan('ELSAPROEN', 'GLOBAL',
                                 discount_percent=create_info([79, 0, 0, 0, 0]),
                                 discount_prices=create_info([98.99, 44.99, 33.99, 13.99, 5.99])
                             )
                             
-        self.register_new_plan('APPSPECIALUS', 'BASEUS')
+        self.register_new_plan('ELSAPROUS', 'BASEUS')
 
-        self.register_new_plan('APPSPECIALVN', 'TELVI', 
+        self.register_new_plan('ELSAPROVN', 'TELVI',
                                discount_percent=create_info([79, 10, 10, 0, 0]),
                                discount_prices=create_info([1995000, 895000, 439000, 289000, 99000])
                             )
@@ -304,10 +309,16 @@ class DiscountSecond:
 
     def price(self, discount_code, currency, membership):
         _discount_first = DiscountFirst(discount_code, currency).get(membership)
-        if currency == 'usd' and _discount_first['usd']:
-            price = _discount_first['usd']
+        if self.code.is_base_price:
+            if currency == 'usd' and _discount_first['base_usd']:
+                price = _discount_first['base_usd']
+            else:
+                price = _discount_first['base_price']
         else:
-            price = _discount_first['discount_price']
+            if currency == 'usd' and _discount_first['usd']:
+                price = _discount_first['usd']
+            else:
+                price = _discount_first['discount_price']
         if '.' in str(price):
             decimal_len = len(str(price).rsplit('.', 1)[-1])
             return round(self.code.apply_discount(float(price), membership)[membership], decimal_len)
