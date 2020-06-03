@@ -1893,7 +1893,6 @@ msgstr ""
 
 #: templates/vn/new_index_to_discount.html:451
 #: templates/vn/new_index_to_discount.html:458
-#, fuzzy, python-format
 msgid "Only 22%% of Vietnamese staff have high English proficiency?"
 msgstr "Chỉ có 22% nhân sự ở Việt Nam có năng lực tiếng Anh cao cấp?"
 
