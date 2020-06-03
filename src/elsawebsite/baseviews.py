@@ -664,6 +664,8 @@ class BaseLead(BaseView):
         if not _['status']:
             message = ','.join(_["message"])
             url = request.META.get('HTTP_REFERER', 'https://elsaspeak.com/payment/quantity-payment')
+            if not request.POST.dict():  # losing the data -> need resubmit (eg. when user refresh)
+                return HttpResponseRedirect(url)
             '''
             choosing between HTTP_REFERER and quantity-payment
             if HTTP_REFERER: add alert to all landing page to show the input error -> not feasible
