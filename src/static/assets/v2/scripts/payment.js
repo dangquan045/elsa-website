@@ -139,10 +139,10 @@ payment.step2 = function () {
 		discount_code: payment.discount_code,
 		paypal_package: payment.package,
 	}
-	let step2Template = 'assets/v2/tpl/step2.ejs?v=1.5';
+	let step2Template = 'assets/v2/tpl/step2.ejs?v=1.7';
 
 	if (payment.discount_code === "APPVI03") {
-		step2Template = 'assets/v2/tpl/step2-group.ejs?v=1.5'
+		step2Template = 'assets/v2/tpl/step2-group.ejs?v=1.7'
 	}
 
 	$.ajax({
