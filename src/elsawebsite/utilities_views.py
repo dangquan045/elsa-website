@@ -148,7 +148,7 @@ class UpdateShipment(View):
     """
 
     def get(self, request):
-        return render(request, 'vn/giaohang.html')
+        return HttpResponse(status=404)
 
     @staticmethod
     def update_sms_delivery_status(order_id, shipment_status, shipment_status_sms_code):
