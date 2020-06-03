@@ -309,16 +309,10 @@ class DiscountSecond:
 
     def price(self, discount_code, currency, membership):
         _discount_first = DiscountFirst(discount_code, currency).get(membership)
-        if self.code.is_base_price:
-            if currency == 'usd' and _discount_first['base_usd']:
-                price = _discount_first['base_usd']
-            else:
-                price = _discount_first['base_price']
+        if currency == 'usd' and _discount_first['usd']:
+            price = _discount_first['usd']
         else:
-            if currency == 'usd' and _discount_first['usd']:
-                price = _discount_first['usd']
-            else:
-                price = _discount_first['discount_price']
+            price = _discount_first['discount_price']
         if '.' in str(price):
             decimal_len = len(str(price).rsplit('.', 1)[-1])
             return round(self.code.apply_discount(float(price), membership)[membership], decimal_len)
