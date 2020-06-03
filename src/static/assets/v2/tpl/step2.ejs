@@ -20,13 +20,14 @@
                 </div>
                 <h4 class="subtitle font-weight-semibold mb-2">Gói ELSA PRO trọn đời</h4>
                 <div class="price clearfix">
-                    <span class="sale-price text-success font-weight-bold float-left mr-2">1,995,000 VND</span>
+                    <span class="sale-price text-success font-weight-bold float-left mr-2"><span id="inner_life_discount_price"></span> VND</span> <!--1,995,000-->
                     <span class="original-price text-secondary text-line-through float-left">
-										9,997,000 VND</span>
+                                       <span id="inner_life_base_price"></span> VND</span> <!--9,997,000 -->
+                    <!-- <span id="life_base_price"></span> -->
                 </div>
                 <div class="text font-weight-semibold mt-1">
                     Tiết kiệm
-                    <span class="text-success">80%</span>
+                    <span class="text-success"><span id="inner_life_percent_price"></span>%</span> <!--80-->
                 </div>
             </a>
         </div>
@@ -38,13 +39,13 @@
                 </div>
                 <h4 class="subtitle font-weight-semibold mb-2">Gói ELSA PRO 1 năm</h4>
                 <div class="price clearfix">
-                    <span class="sale-price text-info font-weight-bold float-left mr-2">895,000 VND</span>
+                    <span class="sale-price text-info font-weight-bold float-left mr-2"><span id="inner_one_discount_price"></span> VND</span> <!--895,000-->
                     <span class="original-price text-secondary text-line-through float-left">
-										989,000 VND</span>
+									<span id="inner_one_base_price"></span> VND</span> <!--989,000-->
                 </div>
                 <div class="text font-weight-semibold mt-1">
                     Tiết kiệm
-                    <span class="text-info">10%</span>
+                    <span class="text-info"><span id="inner_one_percent_price"></span>%</span> <!--10-->
                 </div>
                 <!-- <div class="text font-weight-semibold mt-1">
                         &nbsp;
@@ -230,4 +231,18 @@
         <input type="hidden" name="phone" value=""/>
         <input type="hidden" name="record_id" value=""/>
     </form>
+    <script type="text/javascript">
+        function convertCurrency (price) {
+            if (price){
+                return (+price).toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,').replace('.00', '')
+            }
+        }
+
+        document.getElementById('inner_life_base_price').innerHTML = convertCurrency($('#life_base_price').val())
+        document.getElementById('inner_life_discount_price').innerHTML = convertCurrency($('#life_discount_price').val())
+        document.getElementById('inner_one_base_price').innerHTML = convertCurrency($('#one_base_price').val())
+        document.getElementById('inner_one_discount_price').innerHTML = convertCurrency($('#one_discount_price').val())
+        document.getElementById('inner_life_percent_price').innerHTML = $('#life_percent_price').val()
+        document.getElementById('inner_one_percent_price').innerHTML = $('#one_percent_price').val()
+    </script>
 </div>
