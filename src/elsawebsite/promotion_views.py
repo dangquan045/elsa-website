@@ -110,12 +110,12 @@ class AppSpecialEN(BaseLandingView):
 		except:
 			logger.debug("error geting user agent")
 		if (country == 'VN') or request.LANGUAGE_CODE == 'vi':
-			page_template = 'promo_campaigns/new_holiday_vn_template.html'
+			# page_template = 'promo_campaigns/new_holiday_vn_template.html'
 			paypal_code = "VF6DFYDBH2M8Q"
-			discount_code = "APPSPECIAL"
-			online_code = "APPVI"
-			self.prefix = 'VNSNP'
-			discount_code = self.prefix
+			# online_code = "APPVI"
+			discount_code = "APPVI"
+			self.prefix = discount_code
+			online_code = self.prefix
 			page_template = 'promo_campaigns/elsa-pro.html'
 		elif(country == 'JP') or request.LANGUAGE_CODE == 'ja':
 			page_template = 'promo_campaigns/special_jp_template.html'
@@ -418,12 +418,12 @@ class EmailSpecialEN(BaseLandingView):
 		online_code = ""
 		hide_lifetime_membership = hide_lifetime(country)
 		if(country == 'VN') or request.LANGUAGE_CODE == 'vi':
-			page_template = 'promo_campaigns/new_holiday_vn_template.html'
+			# page_template = 'promo_campaigns/new_holiday_vn_template.html'
 			paypal_code = "V47VX83XVKDWN"
-			discount_code = "EMAILSPECIALVN"
-			online_code = "EMAVIEM"
-			self.prefix = 'VNSNP'
-			discount_code = self.prefix
+			# online_code = "EMAVIEM"
+			discount_code = "EMAILVI"
+			self.prefix = discount_code
+			online_code = self.prefix
 			page_template = 'promo_campaigns/elsa-pro.html'
 		elif(country == 'JP') or request.LANGUAGE_CODE == 'ja':
 			page_template = 'promo_campaigns/special_jp_template.html'
@@ -554,12 +554,12 @@ class HolidaySpecial(BaseLandingView):
 		country = get_ip(request)
 		online_code = ""
 		if (country == 'VN') or request.LANGUAGE_CODE == 'vi':
-			page_template = 'promo_campaigns/new_holiday_vn_template.html'
+			# page_template = 'promo_campaigns/new_holiday_vn_template.html'
 			paypal_code = "V47VX83XVKDWN"
-			discount_code = "HolidaySpecialVN"
-			online_code = "EMAVIHO"
-			self.prefix = 'VNSNP'
-			discount_code = self.prefix
+			# online_code = "EMAVIHO"
+			discount_code = "HOLIDAYVI"
+			self.prefix = discount_code
+			online_code = self.prefix
 			page_template = 'promo_campaigns/elsa-pro.html'
 		elif(country == 'JP') or request.LANGUAGE_CODE == 'ja':
 			page_template = 'promo_campaigns/special_jp_template.html'
@@ -662,11 +662,12 @@ class WelcomeSpecialEN(BaseLandingView):
 		online_code = ""
 		hide_lifetime_membership = hide_lifetime(country)
 		if(country == 'VN') or request.LANGUAGE_CODE == 'vi':
-			page_template = 'promo_campaigns/new_holiday_vn_template.html'
+			# page_template = 'promo_campaigns/new_holiday_vn_template.html'
 			paypal_code = "VGLGFYH7UBDLW"
-			online_code = "EMAVIWE"
-			self.prefix = 'VNSNP'
-			discount_code = self.prefix
+			# online_code = "EMAVIWE"
+			discount_code = 'WELCOMEVI'
+			self.prefix = discount_code
+			online_code = self.prefix
 			page_template = 'promo_campaigns/elsa-pro.html'
 		elif(country == 'JP') or request.LANGUAGE_CODE == 'ja':
 			page_template = 'promo_campaigns/special_jp_template.html'
@@ -697,16 +698,16 @@ class WelcomeSpecialEN(BaseLandingView):
 
 class ElsaProView(BaseLandingView):	
 	template = 'promo_campaigns/elsa-pro.html'
-	prefix = 'APPSPECIALEN'
+	prefix = 'ELSAPROEN'
 		
 	def get(self, request):
 		language = translation.get_language()
 		if language == 'vi':
 			country = 'VN'
-			self.prefix = 'APPSPECIALVN'
+			self.prefix = 'ELSAPROVN'
 		elif language == 'en':
 			country = 'US'
-			self.prefix = 'APPSPECIALUS'
+			self.prefix = 'ELSAPROUS'
 		else:
 			country = get_ip(request)
 
