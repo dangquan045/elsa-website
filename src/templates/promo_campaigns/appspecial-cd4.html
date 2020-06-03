@@ -15,7 +15,7 @@
 	<meta name="google-site-verification" content="NVLqfTxnXh5Q-F2WGtNz3J_HiAvvdZaiDhk9bRfA-rM" />
 	<meta name="google-site-verification" content="g5cW8HKPgZldA6vnn_Fi1hoLxHTzKKoiuEeyfra8T-A" />
 	<title>Elsa {{ deal_name }} </title>
-
+	<script src="{% static "assets/vn/js/logs.js" %}?v=0.2"></script>
 	<link rel="stylesheet" href="{% static "assets/v2/styles/custom.css" %}?t=1539767779">
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 	<link rel="stylesheet" href="{% static "assets/v2/styles/style.css" %}?t=1539184848">
@@ -444,9 +444,7 @@
 	<script src="{% static "assets/v2/scripts/popup.js" %}?t=1539184848"></script>
 	<script src="{% static "assets/v2/scripts/payment.js" %}?t=1565245238"></script>
 	<script src="{% static "assets/v2/scripts/countdown.js" %}?t=154106591"></script>
-	<script src="{% static "assets/vn/js/logs.js" %}?v=0.1"></script>
 	<script type="text/javascript">
-				logs.send('Sync PageViews to facebook pixel from landing page {{ discount_code }}');
 		var STATIC_LINK = '/';
 			$('.btn-cta').click(function () {
 					var buttonText = jQuery(this).text();

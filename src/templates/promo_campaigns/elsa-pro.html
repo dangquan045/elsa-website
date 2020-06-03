@@ -52,15 +52,28 @@
             s.parentNode.insertBefore(t, s)
         }(window, document, 'script',
             'https://connect.facebook.net/en_US/fbevents.js');
-        fbq('init', '198696830756566');
-        fbq('init', '1932551870109661');
-        fbq('init', '325175681738700');
+        {% if pixel_id %}
+            fbq('init', '{{pixel_id}}');
+        {% else %}
+            fbq('init', '198696830756566');
+            fbq('init', '1932551870109661');
+            fbq('init', '325175681738700');
+        {% endif %}
+        
         fbq('track', 'PageView');
-		 // fbq('track', 'AddToCart');
+		
     </script>
+    {% if pixel_id %}
+    <noscript>
+		<img height="1" width="1" src="https://www.facebook.com/tr?id={{pixel_id}}&ev=PageView&noscript=1"/>
+	</noscript>
+    {% else %}
     <noscript>
         <img height="1" width="1" src="https://www.facebook.com/tr?id=198696830756566&ev=PageView&noscript=1" />
     </noscript>
+    {% endif %}
+	
+    
     <!-- End Facebook Pixel Code -->
     <!-- Global site tag (gtag.js) - Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=UA-122933283-1"></script>
