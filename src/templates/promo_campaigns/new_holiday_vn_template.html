@@ -14,6 +14,7 @@
 		<meta property="og:image" content="assets/img/backgrounds/facebook_banner-01.png">
 		<meta name="google-site-verification" content="NVLqfTxnXh5Q-F2WGtNz3J_HiAvvdZaiDhk9bRfA-rM"/>
 		<title>Elsa {{ deal_name }} </title>
+		<script src="{% static "assets/vn/js/logs.js" %}?v=0.2"></script>
 
 		<link rel="stylesheet" href="{% static "assets/v2/styles/style.css" %}?t=1539184848">
 		<link rel="stylesheet" href="{% static "assets/v2/styles/custom.css" %}?t=1539767779">
@@ -482,9 +483,7 @@
 <script src="{% static "assets/v2/scripts/popup.js" %}?t=1539184848"></script>
 <script src="{% static "assets/v2/scripts/payment.js" %}?t=1565245238"></script>
 <script src="{% static "assets/v2/scripts/countdown.js" %}?t=154106591"></script>
-<script src="{% static "assets/vn/js/logs.js" %}?v=0.1"></script>
 <script type="text/javascript">
-		logs.send('Sync PageViews to facebook pixel from landing page {{ discount_code }}');
 		$('.btn-cta').click(function () {
 				var buttonText = jQuery(this).text();
 				gtag('event', 'click', {

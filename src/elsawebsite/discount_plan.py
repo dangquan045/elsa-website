@@ -103,7 +103,7 @@ class Plans:
             'currency': 'usd',
             'base_prices': create_info([494.99, 44.99, 33.99, 13.99, 5.99]),
             'discount_percent': create_info([79, 10, 0, 0, 0]),
-            'discount_prices': create_info([98.99, 59.99, 33.99, 13.99, 5.99]),
+            'discount_prices': create_info([98.99, 44.99, 33.99, 13.99, 5.99]),
         },
         'GLOBALAFF': {
             'lang': 'en',

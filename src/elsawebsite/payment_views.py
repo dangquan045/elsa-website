@@ -1112,7 +1112,7 @@ class PayooFix(PaymentFix):
 
                 return self.simple_process(request, count_discount_code_applied, price_reducing_code, membership,
                                            discount_percent,
-                                           total_amount, vnd_amount, customer_name, customer_email, phone, data_type, tx)
+                                           total_amount, vnd_amount, customer_name, customer_email, phone, data_type, tx, method='PAYOO')
             except:
                 pass
 

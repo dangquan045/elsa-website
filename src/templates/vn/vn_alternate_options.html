@@ -17,7 +17,7 @@
 {% for member in memberships %}
 	<div class="col-md-12 col-sm-6 col-xs-12">
 		<div class="col-md-2 col-xs-3 text-center">
-				<input type="radio" name="membership" value="{{member}}" checked id="{{member}}" style="box-shadow: none;border:0;">
+				<input type="radio" name="membership" value="{{member}}" {% if forloop.counter == 1 %} checked {% endif %} id="{{member}}" style="box-shadow: none;border:0;">
 		</div>
 		<div class="col-md-7 col-xs-6 text-center" style="padding-left: 0;">
 			<label for="membership">
