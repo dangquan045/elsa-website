@@ -424,7 +424,7 @@ class AjaxPayment(BaseLeadView):
         lead_source = request.POST.get('lead_source', '')
         facebook_adset = request.POST.get('facebook_adset', '')
         discount_code = request.POST.get('discount_code', self.prefix_default)
-        order_description, amount_order = self.get_base_amount(membership, discount_code=discount_code, currency='vnd')
+        order_description, amount_order = self.get_first_discount(membership, discount_code=discount_code, currency='vnd')
         # TODO: refactor with momo/payoo discount
         gclid_field = request.POST.get('gclid_field', '')
 

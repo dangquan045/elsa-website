@@ -587,7 +587,8 @@ class BaseLead(BaseView):
         lead_source = request.POST.get('lead_source', self.lead_source_default)
         facebook_adset = request.POST.get('facebook_adset', '')
         discount_code = request.POST.get('discount_code', self.prefix_default)
-        order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency='vnd')
+        # TODO: self.get_amount
+        order_description, amount_order = self.get_first_discount(membership, discount_code=discount_code, currency='vnd')
         gclid_field = request.POST.get('gclid_field', '')
 
         utm_source = request.POST.get('source', self.utm_source_default)
@@ -648,7 +649,8 @@ class BaseLead(BaseView):
         lead_source = request.POST.get('lead_source', self.lead_source_default)
         facebook_adset = request.POST.get('facebook_adset', '')
         discount_code = request.POST.get('discount_code', self.prefix_default)
-        order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency='vnd')
+        # TODO: self.get_amount
+        order_description, amount_order = self.get_first_discount(membership, discount_code=discount_code, currency='vnd')
         gclid_field = request.POST.get('gclid_field', '')
 
         utm_source = request.POST.get('source', self.utm_source_default)
