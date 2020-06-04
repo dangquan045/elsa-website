@@ -53,6 +53,7 @@ class DiscountCode(models.Model):
     applied = models.IntegerField(default=0, null=True, blank=True)
     quantity = models.IntegerField(default=None, null=True, blank=True)
     unique = models.BooleanField(default=False, null=True, blank=True)
+    is_base_price = models.BooleanField(default=False, null=True, blank=True)
 
     # Successful applying message
     message = models.CharField(max_length=300, default='Applied', null=True, blank=True)
@@ -72,6 +73,10 @@ class DiscountCode(models.Model):
 
     def is_unique(self):
         if self.unique:
+            return True
+    
+    def using_base_price(self):
+        if self.is_base_price:
             return True
 
     def is_available(self):

@@ -62,7 +62,8 @@ class Plans:
             'base_prices': create_info([9125000, 989000, 489000, 289000, 99000]),
             'discount_percent': create_info([79, 10, 0, 0, 0]),
             'discount_prices': create_info([1995000, 895000, 489000, 289000, 99000]),
-            'usd': create_info([85.81, 38.56, 21.34, 12.46, 4.99])
+            'usd': create_info([85.81, 38.56, 21.34, 12.46, 4.99]),
+            'base_usd': create_info([392.48, 42.54, 21.34, 12.46, 4.99]),
         },
         'BDSEACTH': {
             'lang': 'th',
@@ -88,7 +89,8 @@ class Plans:
             'base_prices': create_info([5470080, 588000, 0, 178000, 0]),
             'discount_percent': create_info([0, 0, 0, 0, 0]),
             'discount_prices': create_info([5470080, 588000, 0, 178000, 0]),
-            'usd': create_info([340.65, 36.62, 0, 11.05, 0])
+            'usd': create_info([340.65, 36.62, 0, 11.05, 0]),
+            'base_usd': create_info([340.65, 36.62, 0, 11.05, 0])
         },
         'BASEIN': {
             'lang': 'hi',
@@ -96,7 +98,8 @@ class Plans:
             'base_prices': create_info([25899, 3599, 3599, 1199, 499]),
             'discount_percent': create_info([0, 0, 0, 0, 0]),
             'discount_prices': create_info([25899, 3599, 3599, 1199, 499]),
-            'usd': create_info([340.65, 47.35, 47.35, 15.77, 6.56])
+            'usd': create_info([340.65, 47.35, 47.35, 15.77, 6.56]),
+            'base_usd': create_info([340.65, 47.35, 47.35, 15.77, 6.56])
         },
         'GLOBAL': {
             'lang': 'en',
@@ -254,6 +257,7 @@ class DiscountFirst:
             'discount_price': self.plan['discount_prices'].get(membership, 0),
             'order_description_short': ORDER_DESCRIPTION_SHORT.get(lang, ORDER_DESCRIPTION_SHORT['en'])[membership],
             'usd': self.plan.get('usd', {}).get(membership, 0),
+            'base_usd': self.plan.get('base_usd', {}).get(membership, 0),
         }
 
     def check_price(self, price, membership):
@@ -309,10 +313,17 @@ class DiscountSecond:
 
     def price(self, discount_code, currency, membership):
         _discount_first = DiscountFirst(discount_code, currency).get(membership)
-        if currency == 'usd' and _discount_first['usd']:
-            price = _discount_first['usd']
+        if self.code.using_base_price():
+            if currency == 'usd' and _discount_first['base_usd']:
+                price = _discount_first['base_usd']
+            else:
+                price = _discount_first['base_price']
         else:
-            price = _discount_first['discount_price']
+            if currency == 'usd' and _discount_first['usd']:
+                price = _discount_first['usd']
+            else:
+                price = _discount_first['discount_price']
+                
         if '.' in str(price):
             decimal_len = len(str(price).rsplit('.', 1)[-1])
             return round(self.code.apply_discount(float(price), membership)[membership], decimal_len)
