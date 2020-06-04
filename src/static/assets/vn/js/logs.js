@@ -28,12 +28,15 @@ function getCookie(cname) {
 var cookieExdays = 365;
 var newPricePages = ['/promo/new-package', '/vi/promo/new-package']
 // var oldPricePages = ['/vn']
+var excludePages = ['/vn-special']
 var trustedHostName = ['elsaspeak.com', 'blog.elsaspeak.com', '0.0.0.0']
 function checkCookie() {
+    var pathname  = window.location.pathname;
+    if (excludePages.includes(pathname)) return;
+    var search = window.location.search;
     var page = getCookie("pathname");
-    var queryString = getCookie("search") || window.location.search;
+    var queryString = getCookie("search") || search;
     if (page != "") {
-        var pathname  = window.location.pathname;
         var changed = pathname != page;
         var isCurrentNewPrice = newPricePages.includes(pathname);
         var isHistoryNewPrice = newPricePages.includes(page);
@@ -47,8 +50,6 @@ function checkCookie() {
             }
         }
     } else {
-        var search = window.location.search;
-        var pathname  = window.location.pathname;
         var hostname = window.location.hostname;
         if (trustedHostName.includes(hostname)) {
             setCookie("pathname", pathname, cookieExdays);

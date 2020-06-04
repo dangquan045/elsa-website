@@ -410,15 +410,22 @@ class PaymentLead(BaseLead):
             return HttpResponseRedirect(redirect_url)
 
 
-class AjaxPayment(BaseLead):
+# TODO: if inheriting BaseLeadView: '1 x lifetime_membership' -> '1 x Khóa học nói tiếng Anh ELSA không giới hạn'
+# -> mapping to Tomia name: if .startwiths('1') ...
+class AjaxPayment(BaseLeadView):
     def post(self, request):
         email = request.POST.get('email', '')
-        membership = request.POST.get('membership', '')
+        membership = request.POST.get('membership') or 'lifetime_membership'
+        memberships = self.break_memberships(membership)
+        membership = list(memberships.keys())[0]
+        # TODO: allow multi
         name = request.POST.get('name', '')
         phone = request.POST.get('phone', '')
         lead_source = request.POST.get('lead_source', '')
         facebook_adset = request.POST.get('facebook_adset', '')
         discount_code = request.POST.get('discount_code', self.prefix_default)
+        order_description, amount_order = self.get_base_amount(membership, discount_code=discount_code, currency='vnd')
+        # TODO: refactor with momo/payoo discount
         gclid_field = request.POST.get('gclid_field', '')
 
         utm_source = request.POST.get('source', '')
@@ -429,6 +436,8 @@ class AjaxPayment(BaseLead):
             'campaign_id': request.POST.get('campaign_id'),
             'adset_id': request.POST.get('adset_id'),
             'ads_id': request.POST.get('ad_id'),
+            'Amount': amount_order,
+            'Package_Name': order_description.upper(),
         }
         email = settings.DEFAULT_USER_EMAIL if not re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)", email) else email
         validate_info = self.validate_form(phone, name)
