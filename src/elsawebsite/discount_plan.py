@@ -122,13 +122,6 @@ class Plans:
             'discount_percent': create_info([79, 0, 0, 0, 0]),
             'discount_prices': create_info([98.99, 74.99, 33.99, 25.99, 11.99]),
         },
-        'BASEUS': {
-            'lang': 'en',
-            'currency': 'usd',
-            'base_prices': create_info([494.99, 74.99, 33.99, 25.99, 11.99]),
-            'discount_percent': create_info([79, 0, 0, 0, 0]),
-            'discount_prices': create_info([98.99, 74.99, 33.99, 25.99, 11.99]),
-        },
     }
 
     def __init__(self):
