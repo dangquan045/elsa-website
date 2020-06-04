@@ -205,9 +205,9 @@ class NewPayPal(BasePaymentView):
             for membership, voucher_list in voucher_dict.items():
                 formatted_date = datetime.datetime.now().strftime("%Y-%m-%d")
                 self.post_to_rev_tracking(tx, discount_percent, voucher_list, customer_email, discount_code,
-                                          membership, amt, formatted_date=formatted_date, device=device, price_reducing_code=price_reducing_code)
+                                          membership, usd_amount, formatted_date=formatted_date, device=device, price_reducing_code=price_reducing_code)
                 self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, discount_code,
-                                    membership, amt, formatted_date=formatted_date, device=device, price_reducing_code=price_reducing_code)
+                                    membership, usd_amount, formatted_date=formatted_date, device=device, price_reducing_code=price_reducing_code)
                 self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, discount_code,
                                       membership)
                 if phone and customer_country == 'VN':
