@@ -587,6 +587,7 @@ class BaseLead(BaseView):
         lead_source = request.POST.get('lead_source', self.lead_source_default)
         facebook_adset = request.POST.get('facebook_adset', '')
         discount_code = request.POST.get('discount_code', self.prefix_default)
+        order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency='vnd')
         gclid_field = request.POST.get('gclid_field', '')
 
         utm_source = request.POST.get('source', self.utm_source_default)
@@ -600,6 +601,8 @@ class BaseLead(BaseView):
             'campaign_id': request.POST.get('campaign_id'),
             'adset_id': request.POST.get('adset_id'),
             'ads_id': request.POST.get('ad_id'),
+            'Amount': amount_order,
+            'Package_Name': order_description.upper(),
         }
         email = settings.DEFAULT_USER_EMAIL if not re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)", email) else email
         lead = self.check_phone_submit(phone, lead_source)
@@ -645,6 +648,7 @@ class BaseLead(BaseView):
         lead_source = request.POST.get('lead_source', self.lead_source_default)
         facebook_adset = request.POST.get('facebook_adset', '')
         discount_code = request.POST.get('discount_code', self.prefix_default)
+        order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency='vnd')
         gclid_field = request.POST.get('gclid_field', '')
 
         utm_source = request.POST.get('source', self.utm_source_default)
@@ -658,6 +662,8 @@ class BaseLead(BaseView):
             'campaign_id': request.POST.get('campaign_id'),
             'adset_id': request.POST.get('adset_id'),
             'ads_id': request.POST.get('ad_id'),
+            'Amount': amount_order,
+            'Package_Name': order_description.upper(),
         }
         email = settings.DEFAULT_USER_EMAIL if not re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)", email) else email
         _ = self.validate_form(phone, name)
