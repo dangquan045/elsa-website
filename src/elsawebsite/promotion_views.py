@@ -149,7 +149,7 @@ class AppSpecialEN(BaseLandingView):
 			'facebook_ids': facebook_ids(),
 			'country': country,
 			'device': device,
-			'lead_source': 'APPSPECIAL',
+			'lead_source': 'AppSpecial',
 			'elsa_info': ELSA_INFO,
 			'prices': self.get_prices(request),
 		})
@@ -450,7 +450,7 @@ class EmailSpecialEN(BaseLandingView):
 			'facebook_ids': facebook_ids(),
 			'country': country,
 			'elsa_info': ELSA_INFO,
-			'lead_source': 'emailspecial',
+			'lead_source': 'EmailSpecial',
 			'hide_lifetime': hide_lifetime_membership,
 			'prices': self.get_prices(request),
 		})
@@ -589,7 +589,7 @@ class HolidaySpecial(BaseLandingView):
 			'facebook_ids': facebook_ids(),
 			'country': country,
 			'elsa_info': ELSA_INFO,
-			'lead_source': 'holidayspecial',
+			'lead_source': 'HolidaySpecial',
 			'prices': self.get_prices(request),
 		})
 
@@ -689,6 +689,7 @@ class WelcomeSpecialEN(BaseLandingView):
 			'elsa_info': ELSA_INFO,
 			'hide_lifetime': hide_lifetime_membership,
 			'prices': self.get_prices(request),
+			'lead_source': 'WelcomeSpecial'
 		})
 
 
