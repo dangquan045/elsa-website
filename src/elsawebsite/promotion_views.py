@@ -112,10 +112,9 @@ class AppSpecialEN(BaseLandingView):
 		if (country == 'VN') or request.LANGUAGE_CODE == 'vi':
 			# page_template = 'promo_campaigns/new_holiday_vn_template.html'
 			paypal_code = "VF6DFYDBH2M8Q"
-			# online_code = "APPVI"
-			discount_code = "APPVI"
+			online_code = "APPVI"
+			discount_code = online_code
 			self.prefix = discount_code
-			online_code = self.prefix
 			page_template = 'promo_campaigns/elsa-pro.html'
 		elif(country == 'JP') or request.LANGUAGE_CODE == 'ja':
 			page_template = 'promo_campaigns/special_jp_template.html'
@@ -420,10 +419,9 @@ class EmailSpecialEN(BaseLandingView):
 		if(country == 'VN') or request.LANGUAGE_CODE == 'vi':
 			# page_template = 'promo_campaigns/new_holiday_vn_template.html'
 			paypal_code = "V47VX83XVKDWN"
-			# online_code = "EMAVIEM"
-			discount_code = "EMAILVI"
+			online_code = "EMAVIEM"
+			discount_code = online_code
 			self.prefix = discount_code
-			online_code = self.prefix
 			page_template = 'promo_campaigns/elsa-pro.html'
 		elif(country == 'JP') or request.LANGUAGE_CODE == 'ja':
 			page_template = 'promo_campaigns/special_jp_template.html'
@@ -556,10 +554,9 @@ class HolidaySpecial(BaseLandingView):
 		if (country == 'VN') or request.LANGUAGE_CODE == 'vi':
 			# page_template = 'promo_campaigns/new_holiday_vn_template.html'
 			paypal_code = "V47VX83XVKDWN"
-			# online_code = "EMAVIHO"
-			discount_code = "HOLIDAYVI"
+			online_code = "EMAVIHO"
+			discount_code = online_code
 			self.prefix = discount_code
-			online_code = self.prefix
 			page_template = 'promo_campaigns/elsa-pro.html'
 		elif(country == 'JP') or request.LANGUAGE_CODE == 'ja':
 			page_template = 'promo_campaigns/special_jp_template.html'
@@ -664,10 +661,9 @@ class WelcomeSpecialEN(BaseLandingView):
 		if(country == 'VN') or request.LANGUAGE_CODE == 'vi':
 			# page_template = 'promo_campaigns/new_holiday_vn_template.html'
 			paypal_code = "VGLGFYH7UBDLW"
-			# online_code = "EMAVIWE"
-			discount_code = 'WELCOMEVI'
+			online_code = "EMAVIWE"
+			discount_code = online_code
 			self.prefix = discount_code
-			online_code = self.prefix
 			page_template = 'promo_campaigns/elsa-pro.html'
 		elif(country == 'JP') or request.LANGUAGE_CODE == 'ja':
 			page_template = 'promo_campaigns/special_jp_template.html'
