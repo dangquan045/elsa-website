@@ -165,9 +165,9 @@ class Plans:
                                usd=create_info([128.77, 38.56, 21.34, 12.46, 4.99])
                                )
         self.register_new_plan('APPVI', 'VNSNP')
-        self.register_new_plan('EMAILVI', 'VNSNP')
-        self.register_new_plan('HOLIDAYVI', 'VNSNP')
-        self.register_new_plan('WELCOMEVI', 'VNSNP')
+        self.register_new_plan('EMAVIEM', 'VNSNP')
+        self.register_new_plan('EMAVIHO', 'VNSNP')
+        self.register_new_plan('EMAVIWE', 'VNSNP')
 
         self.register_new_plan('TELVIGOOGLE', 'TELVI',
                                discount_percent=create_info([79, 20, 10, 0, 0]),
