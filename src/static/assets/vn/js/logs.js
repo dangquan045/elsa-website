@@ -28,7 +28,9 @@ function getCookie(cname) {
 var cookieExdays = 365;
 var newPricePages = ['/promo/new-package', '/vi/promo/new-package']
 // var oldPricePages = ['/vn']
-var excludePages = ['/vn-special']
+var excludePages = ['/vn-special', '/appspecial', '/emailspecial', '/holidayspecial', '/welcomespecial',
+'/promo/appspecial', '/promo/emailspecial', '/promo/holidayspecial', '/promo/welcomespecial',
+'/vi/promo/appspecial', '/vi/promo/emailspecial', '/vi/promo/holidayspecial', '/vi/promo/welcomespecial']
 var trustedHostName = ['elsaspeak.com', 'blog.elsaspeak.com', '0.0.0.0']
 function checkCookie() {
     var pathname  = window.location.pathname;
