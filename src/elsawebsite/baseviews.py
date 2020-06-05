@@ -263,17 +263,21 @@ class BasePaymentView(BaseView):
         return BasePaymentView.list_from_dict(voucher_dict, False)
 
     @staticmethod
-    def get_discount_percent(membership, amt):
-        if membership == 'lifetime_membership':
-            return 78.47
-        elif membership == 'one_year_credit':
-            return 12.65
-        elif membership == 'six_months_credit':
-            return 10
-        elif membership == 'three_months_credit':
-            return 0
-        elif membership == 'one_month_credit':
-            return 0
+    def get_discount_percent(discount_code, currency, amt, membership):
+        try:
+            return DiscountFirst(discount_code, currency).re_calulate_discount(amt, membership)
+        except:
+            logger.exception('get_discount_percent')
+            if membership == 'lifetime_membership':
+                return 78.47
+            elif membership == 'one_year_credit':
+                return 12.65
+            elif membership == 'six_months_credit':
+                return 10
+            elif membership == 'three_months_credit':
+                return 0
+            elif membership == 'one_month_credit':
+                return 0
 
     @staticmethod
     def conditions():
