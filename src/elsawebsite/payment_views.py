@@ -296,7 +296,7 @@ class PayPal(NewPayPal):
     def get_price_list(self, membership, currency, prefix):
         return self._price_.get(membership, {}).get(currency, {}).get(prefix, ())
 
-    def get_discount_percent(self, membership, amt, currency='usd', prefix='ALL_PREFIX'):
+    def new_get_discount_percent(self, membership, amt, currency='usd', prefix='ALL_PREFIX'):
         prices = self.get_price_list(membership, currency, prefix)
         if len(prices) == 0:
             prices = self.get_price_list(membership, currency, 'ALL_PREFIX')
