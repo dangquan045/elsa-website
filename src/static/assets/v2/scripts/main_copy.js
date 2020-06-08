@@ -72,7 +72,7 @@ window.vBaseScript=function(){
                     function(data, status, xhr) {
                         // alert(data);
                         // button.button('reset');
-                        stopLoading();
+                        if (!is_pay) stopLoading();
                         if (data['new_price']) {
                             $('#paypal-form input[name="amount"]').val(data['new_price']);
                             $("#total_pay").text(data['new_price'] + prices.currency.toUpperCase());
@@ -103,6 +103,20 @@ window.vBaseScript=function(){
                     }
                 );
             }
+            $("#discount-button").click(function () {
+                $('#apply-discount-message').text('');
+                $('#apply-discount-message').hide();
+                check_paypal(false, $( this ));
+            });
+            $('#submit-paypal').on('click', function() {
+                if ($('#paypal-form input[name="custom"]').val() == ""){
+                    check_paypal(true, $( this ));
+                } else {
+                    $("#paypal-form").submit();
+                }
+                
+            });
+
         }
     }
 }(),$("document").ready(function(){window.vBaseScript.init()});

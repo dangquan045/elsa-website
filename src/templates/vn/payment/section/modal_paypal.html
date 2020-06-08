@@ -128,7 +128,7 @@
             },
             function(data, status, xhr) {
                 // alert(data);
-                button.button('reset');
+                if (!is_pay) button.button('reset');
                 if (data['new_price']) {
                     price_showing = prices.usd ? Math.round((data['new_price'] * prices.discount_prices[membership])/ prices.usd[membership]) : data['new_price']
                     $('#paypal-form input[name="amount"]').val(data['new_price']);

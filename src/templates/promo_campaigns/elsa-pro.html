@@ -650,10 +650,10 @@
         <input type="hidden" id="one_percent_price" name="one_percent_price">
         <!-- end -->
     </footer>
+    {% include "pieces/loader.html" %}
     <script src="{% static 'assets/js/jquery-1.11.1.min.js' %}"></script>
     <script src="{% static "assets/v2/scripts/vendor.js" %}"></script>
 
-    <script src="{% static "assets/v2/scripts/main.js" %}"></script>
     {%if country == 'VN'%}
     <script src="{% static "assets/v2/scripts/ejs.min.js" %}?t=1539184848"></script>
     <script src="{% static "assets/v2/scripts/popup.js" %}?t=1539184848"></script>
@@ -662,10 +662,16 @@
     {%if country != 'VN'%}
     <script src="{% static "assets/v2/scripts/countdown.js" %}"></script>
     {%endif%}
-    <script type="text/javascript">
+    <script>
         {% autoescape off %}
-        var prices = {{prices}};
+        const prices = {{prices}};
+        const order_description = {{order_description}};
         {% endautoescape %}
+        var DISCOUNT_CODE = "{{discount_code}}";
+        var LEAD_SOURCE = "{{lead_source|default:''}}";
+    </script>
+    <script src="{% static "assets/v2/scripts/main_copy.js" %}"></script>
+    <script>
         //load price from input BE
         $('input[name=life_base_price]').val(prices.base_prices.lifetime_membership)
         $('input[name=life_discount_price]').val(prices.discount_prices.lifetime_membership)
@@ -675,17 +681,16 @@
         $('input[name=one_percent_price]').val(prices.discount_percent.one_year_credit)
         //end
         
-        var button = document.getElementById('elsa-paypal');
-        if (button) {
-            button.addEventListener('click', function () {
-                $('#paypal-form').submit()
-                gtag('event', 'click', {
-                    'event_category': 'CTA click',
-                    'event_label': 'Pay with PayPal',
-                    'value': 'Pay with PayPal'
-                });
-            }, false);
-        }
+        // var button = document.getElementById('elsa-paypal');
+        // if (button) {
+        //     button.addEventListener('click', function () {
+        //         gtag('event', 'click', {
+        //             'event_category': 'CTA click',
+        //             'event_label': 'Pay with PayPal',
+        //             'value': 'Pay with PayPal'
+        //         });
+        //     }, false);
+        // }
         $('.btn-cta').click(function () {
             var buttonText = jQuery(this).text();
             gtag('event', 'click', {
