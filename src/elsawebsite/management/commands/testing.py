@@ -15,4 +15,5 @@
 # from .tests.test_resevered_voucher import Command
 # from .tests.test_email import Command
 # from .tests.test_s3 import Command
-from .tests.test_redis import Command
+# from .tests.test_redis import Command
+from .tests.test_percent import Command
