@@ -635,7 +635,7 @@ class PayooNotify(BasePaymentViewVN):
                 customer_country = 'VN'
 
                 quantity = 1
-                discount_percent = self.get_discount_percent(discount_code, 'vnd', float(total_amount), str(membership))
+                discount_percent = self.get_discount_percent(discount_code, 'vnd', float(vnd_amount), str(membership))
                 discount_code = f'{discount_code}PA' if discount_code != "" else 'TELVIPA'
 
                 if not voucher_created:
@@ -794,7 +794,7 @@ class MomoReturn(BasePaymentViewVN):
                 requestId)
 
             quantity = 1
-            discount_percent = self.get_discount_percent(discount_code, 'vnd', float(amount), str(membership))
+            discount_percent = self.get_discount_percent(discount_code, 'vnd', float(vnd_amount), str(membership))
             discount_code = f'{discount_code}MO' if discount_code != "" else 'TELVIMO'
 
             crm_id = payment_portal.MomoTweak.get_user_info(order_id)
@@ -974,7 +974,7 @@ class PaymentFix(BasePaymentViewVN):
         order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
         vnd_amount = amount_order
         total_amount = self.convert_to_usd(amount_order, currency='vnd')
-        discount_percent = self.get_discount_percent(discount_code, 'vnd', float(amount_order), str(membership))
+        discount_percent = self.get_discount_percent(discount_code, 'vnd', float(vnd_amount), str(membership))
 
         return self.simple_process(request, count_discount_code_applied, price_reducing_code, membership,
                                    discount_percent,
@@ -1021,7 +1021,7 @@ class MomoFix(PaymentFix):
         order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
         vnd_amount = amount_order
         total_amount = self.convert_to_usd(amount_order, currency='vnd')
-        discount_percent = self.get_discount_percent(discount_code, 'vnd', float(amount_order), str(membership))
+        discount_percent = self.get_discount_percent(discount_code, 'vnd', float(vnd_amount), str(membership))
         price_reducing_code = ''
 
         return self.simple_process(request, count_discount_code_applied, price_reducing_code, membership,
@@ -1046,7 +1046,7 @@ class MomoFix(PaymentFix):
             # TODO: recalculate real price if price_reducing_code is not null
             vnd_amount = amount_order
             total_amount = self.convert_to_usd(amount_order, currency='vnd')
-            discount_percent = self.get_discount_percent(discount_code, 'vnd', float(amount_order), str(membership))
+            discount_percent = self.get_discount_percent(discount_code, 'vnd', float(vnd_amount), str(membership))
 
             return self.simple_process(request, count_discount_code_applied, price_reducing_code, membership,
                                        discount_percent,
@@ -1081,7 +1081,7 @@ class PayooFix(PaymentFix):
         order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
         vnd_amount = amount_order
         total_amount = self.convert_to_usd(amount_order, currency='vnd')
-        discount_percent = self.get_discount_percent(discount_code, 'vnd', float(amount_order), str(membership))
+        discount_percent = self.get_discount_percent(discount_code, 'vnd', float(vnd_amount), str(membership))
         price_reducing_code = ''
         return self.simple_process(request, count_discount_code_applied, price_reducing_code, membership,
                                    discount_percent,
@@ -1108,7 +1108,7 @@ class PayooFix(PaymentFix):
                 order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
                 vnd_amount = amount_order
                 total_amount = self.convert_to_usd(amount_order, currency='vnd')
-                discount_percent = self.get_discount_percent(discount_code, 'vnd', float(amount_order), str(membership))
+                discount_percent = self.get_discount_percent(discount_code, 'vnd', float(vnd_amount), str(membership))
 
                 return self.simple_process(request, count_discount_code_applied, price_reducing_code, membership,
                                            discount_percent,
