@@ -2,6 +2,8 @@
 from django.shortcuts import render
 from django.utils import translation
 from django.views import View
+
+from elsawebsite.discount_plan import ORDER_DESCRIPTION
 from .utils import *
 from .landing_views import BaseLandingView
 logger = logging.getLogger('logdna')
@@ -716,7 +718,8 @@ class ElsaProView(BaseLandingView):
 			'country': country,
 			'device': 'iPhone',
 			'elsa_info': ELSA_INFO,
-			'prices': self.get_prices(request)
+			'prices': self.get_prices(request),
+			'order_description': ORDER_DESCRIPTION.get(request.LANGUAGE_CODE),
 		})
 
 ###################### END DISCOUNT CAMPAIGNS ############g##########################
