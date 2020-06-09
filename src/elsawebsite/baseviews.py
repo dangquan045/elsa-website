@@ -99,6 +99,10 @@ class BaseView(View):
     @staticmethod
     def generate_payoo_params(*args, **kwargs):
         return payment_portal.generate_payoo_params(*args, **kwargs)
+    
+    @staticmethod
+    def generate_payoo_qr(*args, **kwargs):
+        return payment_portal.generate_payoo_qr(*args, **kwargs)
 
     @staticmethod
     def generate_payoo_order(*args):

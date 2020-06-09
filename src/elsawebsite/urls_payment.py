@@ -11,6 +11,7 @@ urlpatterns = [
     url(r"^payoo-fix$", login_required(payment_views.PayooFix.as_view()), name="payoo-fix"),
     url(r"^get-momo-url$", lead_views.MomoUrl.as_view(), name="get-momo-url"),
     url(r"^get-payoo-form", lead_views.PayooForm.as_view(), name="get-payoo-form"),
+    url(r"^get-qr-code", lead_views.PayooQRCode.as_view(), name="get-payoo-qr"),
     url(r"^new-payment/thank-you/momo", payment_views.MomoReturn.as_view(), name="return_momo_get"),
     url(r"^notify_momo$", payment_views.MomoReturn.as_view(), name="notify_momo_post"),
     url(r"^paypal1$", payment_views.PayPal.as_view(), name="paypal1"),
