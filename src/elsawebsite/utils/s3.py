@@ -1,3 +1,5 @@
+import os
+
 import boto3
 import json
 import logging
@@ -40,7 +42,8 @@ def get_file(filename, bucket, key):
 
 
 try:
-    update_data()
+    if settings.ENVIRON == 'PROD' and not os.getenv('IS_GITLAB_CI'):
+        update_data()
 except:  # avoid error in ci
     pass
 

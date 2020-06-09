@@ -386,9 +386,9 @@ class PayPal(NewPayPal):
         if not paypal_data:
             # NOTE: paypal_data become unavailable after few days
             # TODO: inform user to contact support
-            logger.warning(f'empty paypal data with tx {tx}')
+            logger.warning(f'/paypal1 empty data with tx {tx}')
             return self.fail_case(request)
-
+        logger.info(f'/paypal1 tx: {tx} data: {paypal_data}')
         try:
             voucher_created = self.check_voucher_created(tx)
             if voucher_created:
