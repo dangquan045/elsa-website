@@ -214,7 +214,9 @@ payment.Order = function () {
             return
         }
         $('#leadsForm').submit();
-    } else {
+    } else if (payment.method === 6){
+        payment.payWithQRCode();
+    }else {
         var alert_text = 'Cám ơn quý học viên đã tin dùng ELSA Speak!\n' +
             'Sau khi chuyển khoản thành công mã kích hoạt thường sẽ được gửi đến quý học viên trong 24h kể từ lúc chuyển khoản (không bao gồm cuối tuần và các ngày lễ) qua email và tin nhắn.\n' +
             'Hotline: 0904 065 063 (9:00 - 18:00 từ Thứ 2 - Thứ 6) \n' +
@@ -241,4 +243,37 @@ payment.showBank = function (bank) {
         $('#vcb-info').show();
         $('#acb-info').hide();
     }
+}
+
+payment.payWithQRCode = function () {
+    $.ajax({
+        type: "GET",
+        url: '/payment/get-qr-code',
+        data: payment.orderInformation,
+        dataType: 'json',
+        success: function (result) {
+            if (result.is_error === false) {
+                var alert_text = 'Vui lòng đợi trong giây lát...';
+                swal({
+                    title: 'Quét mã QR dưới đây bằng ứng dụng Internet Banking để thanh toán!',
+                    text: alert_text,
+                    icon: "success"
+                });
+                $('.swal-text').html(
+                    '<center><img style="width:250px;height:250px"src = "'+result.response.QRCodeLink+'"></img></center><br> \n' + 
+                    '<div style="text-align:center"><span>Lưu ý: Mã QR này sẽ hết hạn sau 10 phút kể từ lúc tạo</span><br> \n' +
+                    '<span>Số hoá đơn: '+payment.orderInformation.record_id+'</span></div>')
+            } else {
+                var alert_text = 'Cám ơn quý học viên đã tin dùng ELSA Speak!\n' +
+                    'Thanh toán QR hiện đang có vấn đề. Vui lòng thử lại sau hoặc liên hệ.\n' +
+                    'Hotline: 0904 065 063 (9:00 - 18:00 từ Thứ 2 - Thứ 6) \n' +
+                    'Email: support@elsanow.io';
+                swal({
+                    title: 'Cám ơn quý học viên đã tin dùng ELSA Speak!',
+                    text: alert_text,
+                    icon: "error"
+                });
+            }
+        }
+    });
 }

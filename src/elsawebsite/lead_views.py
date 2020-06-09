@@ -338,6 +338,26 @@ class PayooForm(BaseLeadView):
                                                                   email, record_id, discount_code, data_type=_type)
                                        ), content_type='application/json')
 
+class PayooQRCode(BaseLeadView):
+    http_method_names = ['get']
+    get_api = 'gen payoo params qr'
+
+    def get(self, request):
+        membership = request.GET.get('membership', '')
+        email = request.GET.get('email', '')
+        record_id = request.GET.get('record_id', '')
+        name = request.GET.get('name', '')
+        phone = request.GET.get('phone', '')
+        discount_code = request.GET.get('discount_code', '')
+        currency = request.POST.get('currency', '')
+        _type = request.GET.get('type', 'LEAD')
+
+        order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
+        payoo_qr = self.generate_payoo_qr(amount_order,
+            order_description, membership, name, phone,
+            email, record_id, discount_code, data_type=_type
+            )
+        return HttpResponse(json.dumps(payoo_qr), content_type='application/json')
 
 class PaymentDeal(BaseLead):
     http_method_names = ['get']

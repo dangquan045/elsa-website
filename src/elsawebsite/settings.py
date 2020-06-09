@@ -410,3 +410,8 @@ CURRENCY_RATIO = 'catalog/ratio.json'
 CURRENCY_FILE = os.path.join(MAIN_DIR, 'ratio.json')
 REDIS_DB_FILE = os.path.join(MAIN_DIR, 'redis.db')
 REDIS_DB_HOST = os.getenv('REDIS_DB_HOST', '172.31.0.106')
+
+API_USERNAME_PAYOO = os.getenv('API_USERNAME_PAYOO')
+API_PASSWORD_PAYOO = os.getenv('API_PASSWORD_PAYOO')
+API_SIGNATURE_PAYOO = os.getenv('API_SIGNATURE_PAYOO')
+URL_PAYOO = os.getenv('URL_PAYOO')

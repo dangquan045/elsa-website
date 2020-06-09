@@ -17,6 +17,9 @@ body{
 .option5{
   display: none;
 }
+.option6 {
+  display: none;
+}
 
 /* #option4.shown{
   display: block;
@@ -119,7 +122,7 @@ nav img{
 }
 
 /* bank transfer */
-.option4, .option5{
+.option4, .option5, .option6{
   background: #F6F7F8;
   padding: 10px 0 1px 10px;
   box-sizing: border-box;
@@ -130,6 +133,9 @@ nav img{
 
 .option4{
   height: 560px;
+}
+.option6 {
+  height: 200px;
 }
 
 .option4 button{
@@ -147,7 +153,9 @@ li{
 
 /* cash delivery */
 .option5{
-  height: 600px;
+  height: 620px;
+  overflow: auto;
+  padding-bottom: 20px!important;
 }
 .option5 .col-md-6 p{
   font-size: 15px;

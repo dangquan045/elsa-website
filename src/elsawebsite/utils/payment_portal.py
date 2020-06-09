@@ -7,6 +7,7 @@ import urllib.parse
 import datetime
 import uuid
 from django.utils import timezone
+import pytz
 import requests
 from payoo.models import PayooOrder
 from elsawebsite import settings
@@ -270,11 +271,11 @@ def generate_payoo_order(amount_order, order_description, membership, name, phon
 #     return xml_order
 
 
-def generate_payoo_params(amount_order, order_description, membership, name, phone, email, user_id, discount_code,
+def generate_payoo_params(amount_order, order_description, membership, name, phone, email, crm_id, discount_code,
                           price_reducing_code='', data_type='LEAD',
                           domain='https://elsaspeak.com'):
     order_for_payoo = generate_payoo_order(amount_order, order_description, membership,
-                                           name, phone, email, user_id, discount_code,
+                                           name, phone, email, crm_id, discount_code,
                                            price_reducing_code=price_reducing_code, data_type=data_type, domain=domain)
 
     payoo_key = settings.PAYOO_KEY.encode()
@@ -283,3 +284,110 @@ def generate_payoo_params(amount_order, order_description, membership, name, pho
         'payoo_checksum': payoo_checksum,
         'order_for_payoo': order_for_payoo,
     }
+
+def covert_time_delta(delta_minute='', delta_days=''):      
+    utc_now_delta = pytz.utc.localize(datetime.datetime.utcnow() + datetime.timedelta(days=delta_days, minutes=delta_minute))
+    local_time_delta = utc_now_delta.astimezone(pytz.timezone("Asia/Ho_Chi_Minh"))
+    return local_time_delta
+
+def generate_payoo_qr(amount_order, order_description, membership, name, phone, email, crm_id, discount_code,
+                          price_reducing_code='', data_type='LEAD',
+                          domain='https://elsaspeak.com'):
+    message_code = {
+        0 : 'Thành công',
+        -1: 'Tạo mã thất bại',
+        2 : 'Ví doanh nghiệp không đúng',
+        83: 'Đơn hàng đã tồn tại',
+        84: 'Thời gian giao hàng không đúng',
+        85: 'Số tiền đơn hàng không hợp lệ',
+        86: 'Hạn thanh toán không hợp lệ', 
+        1000: 'Lỗi hệ thống',
+        1001: 'Thông tin API Credentials không đúng',
+        1002: 'Chữ ký điện tử/ checksum không đúng',
+        1003:'Tham số truyền vào không đúng',
+    }
+    
+    data = {
+        "is_error": False,
+        "message": "",
+        "response": {}
+    }
+    headers = {
+        'APIUsername': settings.API_USERNAME_PAYOO, 
+        'APIPassword': settings.API_PASSWORD_PAYOO, 
+        'APISignature': settings.API_SIGNATURE_PAYOO, 
+        'Content-Type': 'application/json'
+    }
+   
+    payment_expire = covert_time_delta(10, 0).strftime('%Y%m%d%H%M%S')
+    from_ship_date = covert_time_delta(0, 7).strftime('%d/%m/%Y')
+
+    session = PayooTweak.combine_info(membership, phone, email, discount_code, price_reducing_code, data_type, name)
+    order_no = PayooTweak.create_order_no(crm_id, session)
+
+    request_data = {
+		"ShopID": settings.PAYOO_SHOP_ID,
+		"OrderNo": order_no,
+		"FromShipDate": from_ship_date,
+		"ShipNumDay": 7,
+		"Description": urllib.parse.quote_plus(f"Mã đơn hàng {crm_id} {order_description}"),
+		"CyberCash": amount_order,
+		"PaymentExpireDate": payment_expire,
+		"UserName": settings.PAYOO_USERNAME,
+		"NotifyUrl": domain
+    }
+    string_request = json.dumps(request_data)
+    
+    payoo_key = settings.PAYOO_KEY.encode()
+    signature = hashlib.sha512(payoo_key + string_request.encode()).hexdigest()
+
+    try:
+        resp = requests.post(
+            url=f"{settings.URL_PAYOO}/GetQRCode",
+            headers=headers,
+            json= {
+                "RequestData": string_request,
+                "Signature": signature
+            } ,
+            verify=False
+        )
+    except Exception as e:
+        logger.exception(f"Payoo QR code fetch API {str(e)}")
+        data["is_error"] = True
+        data["message"] = str(e)
+        return data
+
+    if resp.status_code != 200:
+        logger.exception(f"Payoo QR code error status code {resp.status_code}")
+        data["is_error"] = True
+        data["message"] = f"Something error status code: {resp.status_code} - response: {resp.text}"
+        return data
+        
+    try:
+        resp_json = json.loads(resp.text)
+    except Exception as e:
+        logger.exception(f"Payoo QR code parse json is wrong {str(e)}")
+        data["is_error"] = True
+        data["message"] = f"Parse QRCODE json is wrong {str(e)}"
+        return data
+
+    if not resp_json['ResponseData']:
+        logger.exception(f"Parse QRCODE not response data")
+        data["is_error"] = True
+        data["message"] = f"Parse QRCODE not response data"
+        return data
+
+    response_data = json.loads(resp_json['ResponseData'])
+
+    if response_data['ResponseCode'] != 0:
+        logger.warning(f"{message_code.get(response_data['ResponseCode'], 'Something error')} - {json.dumps(response_data)}")
+        data["is_error"] = True
+        data["message"] = f"{message_code.get(response_data['ResponseCode'], 'Something error')} - {json.dumps(response_data)}"
+        return data
+
+    data['message'] = "Successfully"
+    data['response'] = response_data
+    return data
+
+    
+        
