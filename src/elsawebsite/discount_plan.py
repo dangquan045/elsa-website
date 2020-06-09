@@ -196,14 +196,16 @@ class Plans:
                                 discount_prices=create_info([98.99, 44.99, 33.99, 13.99, 5.99])
                             )
 
-        self.register_new_plan('ELSAPROEN', 'GLOBAL',
+        self.register_new_plan('WEBENPRO', 'GLOBAL',
                                 discount_percent=create_info([79, 0, 0, 0, 0]),
                                 discount_prices=create_info([98.99, 44.99, 33.99, 13.99, 5.99])
                             )
-                            
-        self.register_new_plan('ELSAPROUS', 'BASEUS')
+        self.register_new_plan('WEBINPRO', 'WEBENPRO')
+        self.register_new_plan('WEBIDPRO', 'WEBENPRO')
+        self.register_new_plan('WEBJAPRO', 'WEBENPRO')
+        self.register_new_plan('WEBUSPRO', 'BASEUS')
 
-        self.register_new_plan('ELSAPROVN', 'TELVI',
+        self.register_new_plan('WEBVIPRO', 'TELVI',
                                discount_percent=create_info([79, 10, 10, 0, 0]),
                                discount_prices=create_info([1995000, 895000, 439000, 289000, 99000])
                             )
