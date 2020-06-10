@@ -7,11 +7,13 @@ if (env == 'dev') {
 	STATIC_LINK = '/static/';
 }
 var payment = {};
-payment.discount_code = '';
+payment.discount_code = 'APPVI01';
 payment.paypal_code = '';
 payment.package = 'lifetime_membership';
 payment.online_code = 'APPVI';
 payment.record_id = false;
+payment.lead_source = '';
+payment.source = '';
 payment.information = {
 	name: '',
 	phone: '',
@@ -26,6 +28,8 @@ payment.init = function () {
 	payment.discount_code = $('input[name=discount_code]').val();
 	payment.paypal_code = $('input[name=paypal_code]').val();
 	payment.online_code = $('input[name=online_code]').val();
+	payment.lead_source = $('input[name=lead_source]').val();
+	payment.source = $('input[name=utm_source]').val();
 }
 payment.step1 = function (select_package, step2 = false) {
 	if (select_package === 1) {
@@ -129,10 +133,10 @@ payment.step2 = function () {
 	}
 	$('#msg-err').html('');
 
-	payment.information.lead_source = $('input[name=lead_source]').val();
+	payment.information.lead_source = payment.lead_source
 	payment.information.membership = payment.package
 	payment.information.discount_code = payment.discount_code
-	payment.information.source = $('input[name=utm_source]').val();
+	payment.information.source = payment.source
 
 	var data = {
 		paypal_code: payment.paypal_code,
@@ -199,16 +203,14 @@ payment.step3 = function () {
 	loading.show()
 	payment.information.membership = payment.package
 	payment.information.discount_code = payment.discount_code
-
-	payment.information.lead_source = $('input[name=lead_source]').val();
-	payment.information.source = $('input[name=utm_source]').val();
+	payment.information.lead_source = payment.lead_source
+	payment.information.source = payment.source
 
 	if (payment.record_id) {
 		setTimeout(function () {
 			popup.open('popup-step-3', '', new EJS({url: STATIC_LINK + 'assets/v2/tpl/step3.ejs?v=1'}).render());
 		}, 500);
 	} else {
-		console.log('22222222');
 		$.ajax({
 			type: "POST",
 			url: '/ajax-payment',
@@ -234,10 +236,9 @@ payment.payWithMomo = function () {
 	loading.show()
 	payment.information.membership = payment.package
 	payment.information.discount_code = payment.online_code
+	payment.information.lead_source = payment.lead_source
+	payment.information.source = payment.source
 
-	payment.information.lead_source = $('input[name=lead_source]').val();
-	payment.information.source = $('input[name=utm_source]').val();
-	console.log('33333333333');
 	$.ajax({
 		type: "POST",
 		url: '/ajax-payment',
@@ -265,10 +266,9 @@ payment.payWithPayoo = function () {
  loading.show()
 	payment.information.membership = payment.package
 	payment.information.discount_code = payment.online_code
+	payment.information.lead_source = payment.lead_source
+	payment.information.source = payment.source
 
-	payment.information.lead_source = $('input[name=lead_source]').val();
-	payment.information.source = $('input[name=utm_source]').val();
-	console.log('44444444444');
 	$.ajax({
 		type: "POST",
 		url: '/ajax-payment',
@@ -320,10 +320,12 @@ payment.getPayooForm = function (orderInformation) {
 //TODO: add more action have promotion code in template
 payment.haveCode = function () {
 	loading.show()
-	$('input[name=membership]').val(payment.package);
-	$('input[name=name]').val(payment.information.name);
-	$('input[name=email]').val(payment.information.email);
-	$('input[name=phone]').val(payment.information.phone);
-	$('input[name=record_id]').val(payment.record_id);
+	$('#frmHaveCode > input[name=membership]').val(payment.package);
+	$('#frmHaveCode > input[name=name]').val(payment.information.name);
+	$('#frmHaveCode > input[name=email]').val(payment.information.email);
+	$('#frmHaveCode > input[name=phone]').val(payment.information.phone);
+	$('#frmHaveCode > input[name=record_id]').val(payment.record_id);
+	$('#frmHaveCode > input[name=lead_source]').val(payment.lead_source);
+	$('#frmHaveCode > input[name=discount_code]').val(payment.online_code);
 	$('#frmHaveCode').submit();
 }

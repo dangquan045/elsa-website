@@ -726,6 +726,8 @@ class ElsaProView(BaseLandingView):
         return render(request, self.template, {
             'deal_name': "App Special",
             'discount_code': self.prefix,
+            'online_code': self.prefix,
+            'lead_source': 'homepage',
             'special_bogo_display': 'none !important;',
             'facebook_ids': facebook_ids(),
             'country': country,
