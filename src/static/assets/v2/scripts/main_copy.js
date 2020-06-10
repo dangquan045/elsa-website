@@ -56,6 +56,7 @@ window.vBaseScript=function(){
                 var voucher = '';
                 var membership = $('#paypal-form input[name="item_name"]').val();
                 var price = prices.discount_prices[membership];
+                $('#paypal-form input[name="amount"]').val(price);
                 // button.button('loading');
                 loading();
                 $.post(
@@ -97,9 +98,11 @@ window.vBaseScript=function(){
                                 $('#apply-discount-message').show();
                             }
                         }
-                        if (is_pay) {
-                            $("#paypal-form").submit();
-                        }
+                        if (data['signature'] && data['order_no'] && data['new_price'] && data['message'] != 'Bad price') {
+                            if (is_pay) {
+                                $("#paypal-form").submit();
+                            }
+                        }  
                     }
                 );
             }
