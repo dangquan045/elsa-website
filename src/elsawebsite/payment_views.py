@@ -414,6 +414,9 @@ class PayPal(NewPayPal):
         amt = float(transaction_fields['mc_gross'])
         membership, currency = self.get_membership_currency(amt, discount_code)
         logger.debug("membership: %s currency %s" % (membership, currency))
+        if str(paypal_data.get('mc_currency').lower()) != str(currency):
+            raise UnimplementedPrice(f'price {amt} is not set with {paypal_data.get("mc_currency")}')
+
         if not membership:
             if 'option_selection1' in transaction_fields:
                 membership = transaction_fields['option_selection1']
