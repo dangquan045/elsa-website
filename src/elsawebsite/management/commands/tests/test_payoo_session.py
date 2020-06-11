@@ -19,6 +19,6 @@ class Command(BaseCommand):
         from elsawebsite.utils.payment_portal import PayPalTweak
         crm_id = str(uuid.uuid4())
         PayPalTweak().create_order_no(crm_id, 'test session')
-        x, y = PayPalTweak().get_user_info(crm_id)
+        x, y = PayPalTweak().get_user_info(f'PAYPAL_{crm_id}')
         self.stdout.write(f"Result {x} {y}", ending='\n')
         assert y == 'test session'

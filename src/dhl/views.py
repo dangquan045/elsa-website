@@ -101,8 +101,7 @@ class NewTracking(View):
         for _id in shipment_status:
             status_name = config.delivery_status.get(shipment_status[_id])
             delivery_status_on_sms = config.delivery_status_sms_code.get(shipment_status[_id], status_name)
-            order_id = self.is_status_changed(_id, shipment_status[_id], delivery_status_on_sms)
-            if order_id:
+            if self.is_status_changed(_id, shipment_status[_id], delivery_status_on_sms):
                 self.changed_status_count += 1
                 self.update_zoho(_id, status_name)
                 if self.is_sms_needed(_id, shipment_status[_id], delivery_status_on_sms):
@@ -120,20 +119,25 @@ class NewTracking(View):
 
     @staticmethod
     def is_status_changed(dhl_id, delivery_status, delivery_status_on_sms):
-        try:
-            t = Shipment.objects.get(dhl_id=dhl_id)
-            order_id = t.fpt_sms_order_id
-            if order_id and delivery_status != t.delivery_status:
-                logger.info(f'Cronjob dhl - update_delivery_status: crm_id {dhl_id.replace("VNBWA", "")} - sms_order_id {order_id}')
-                t.delivery_status = delivery_status
-                t.delivery_message = delivery_status_on_sms
-                if delivery_status == '77222':
-                    t.remitted = True
-                t.save()
-                return order_id
-        except Shipment.DoesNotExist:
-            logger.warning(f'Cronjob dhl - update_sms_delivery_status: dhl_id {dhl_id} not in Shipment table')
-        return 0
+        return Shipment.objects.filter(dhl_id=dhl_id) \
+            .exclude(delivery_status=delivery_status) \
+            .update(delivery_status=delivery_status,
+                    delivery_message=delivery_status_on_sms,
+                    remitted=delivery_status == '77222')
+        # try:
+        #     t = Shipment.objects.get(dhl_id=dhl_id)
+        #     order_id = t.fpt_sms_order_id
+        #     if order_id and delivery_status != t.delivery_status:
+        #         logger.info(f'Cronjob dhl - update_delivery_status: crm_id {dhl_id.replace("VNBWA", "")} - sms_order_id {order_id}')
+        #         t.delivery_status = delivery_status
+        #         t.delivery_message = delivery_status_on_sms
+        #         if delivery_status == '77222':
+        #             t.remitted = True
+        #         t.save()
+        #         return order_id
+        # except Shipment.DoesNotExist:
+        #     logger.warning(f'Cronjob dhl - update_sms_delivery_status: dhl_id {dhl_id} not in Shipment table')
+        # return 0
 
     @staticmethod
     def update_sms_delivery_status(order_id, delivery_status, delivery_status_on_sms):

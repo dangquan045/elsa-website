@@ -4,7 +4,7 @@ import datetime
 # Create your models here.
 class Influencer(models.Model):
 	country = models.CharField(max_length=2, default='EN')
-	influencer_id = models.CharField(max_length=100, unique=True)
+	influencer_id = models.CharField(max_length=100, primary_key=True)
 	paypal_id = models.CharField(max_length=100)
 	gsheet_id = models.CharField(max_length=200)
 	voucher_prefix = models.CharField(max_length=25)
