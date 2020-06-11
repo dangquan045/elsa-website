@@ -19,7 +19,7 @@ class Token(models.Model):
 
 
 class Shipment(models.Model):
-    dhl_id = models.CharField(max_length=200, unique=True, default=None, null=True)
+    dhl_id = models.CharField(max_length=200, primary_key=True, default=None)
     delivery_status = models.CharField(max_length=5)
     remitted = models.BooleanField(db_index=True, default=False)
     fpt_sms_order_id = models.CharField(max_length=200, unique=True, default=None, null=True)

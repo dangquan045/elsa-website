@@ -1,4 +1,4 @@
-from django.db import models
+from django.db import models, IntegrityError
 
 
 class PayooOrder(models.Model):
@@ -15,4 +15,11 @@ class PayooOrder(models.Model):
         try:
             return cls.objects.get(order_no=order_no)
         except cls.DoesNotExist:
+            return None
+
+    @classmethod
+    def update_or_create(cls, **kwargs):
+        try:
+            return cls.objects.update_or_create(**kwargs)
+        except IntegrityError:
             return None

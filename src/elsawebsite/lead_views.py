@@ -117,8 +117,15 @@ class DiscountAPI(BaseView):
 
     @staticmethod
     def check_first_price(data):
+        """
+        check price value in data, update it if it empty
+        :param data: Dictionary object (mutable)
+        :return:
+        """
         discount_first = DiscountFirst(data['discount_code'], data['currency'])
-        if discount_first.check_price(data['price'], data['membership']):
+        price = discount_first.check_price(data['price'], data['membership'])
+        if price:
+            data['price'] = price
             return discount_first.get(data['membership'])['order_description']
         return False
 
@@ -165,6 +172,7 @@ class DiscountAPI(BaseView):
 
     def handle(self, data):
         order_description = self.check_first_price(data)
+        print(data)
         if not order_description:
             return self.bad_prie_response()
         discount_second = None

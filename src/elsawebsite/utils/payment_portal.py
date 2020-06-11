@@ -72,18 +72,7 @@ class PayooTweak(Tweak):
 
     @staticmethod
     def create_order_no(crm_id, session=''):
-        # TODO: optimize update or create
-        try:
-            payoo_order = PayooOrder.get(crm_id)
-            if not payoo_order:
-                payoo_order = PayooOrder(order_no=crm_id,
-                                         session=session)
-                payoo_order.save()
-            else:
-                payoo_order.session = session
-                payoo_order.save()
-        except:
-            logger.exception('PayooTweak save session')
+        PayooOrder.update_or_create(order_no=crm_id, session=session)
         # return f'{crm_id}_END_ORDER_NO_{session}'
         return crm_id
 
@@ -119,18 +108,7 @@ class PayPalTweak(PayooTweak):
     @staticmethod
     def create_order_no(crm_id, session=''):
         order_no = f'{PayPalTweak.paypal_sign}{crm_id}'
-        try:
-            # TODO: optimize update or create
-            payal_order = PayooOrder.get(order_no)
-            if not payal_order:
-                payoo_order = PayooOrder(order_no=order_no,
-                                         session=session)
-                payoo_order.save()
-            else:
-                payal_order.session = session
-                payal_order.save()
-        except:
-            logger.exception('PayPalTweak save session')
+        PayooOrder.update_or_create(order_no=order_no, session=session)
         # return f'{crm_id}_END_ORDER_NO_{session}'
         return order_no
 

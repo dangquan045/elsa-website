@@ -21,7 +21,7 @@ class DiscountCode(models.Model):
     """
     This model serving secondary discount code that can be used directly at payment step
     """
-    code = models.CharField(max_length=20, unique=True)
+    code = models.CharField(max_length=20, primary_key=True)
     # YOU CAN SET ALLOW CURRENCIES (USING SPACE FOR MULTIPLE VALUES), FOR ALL CURRENCY, LEAVE IT NULL
     currency = models.CharField(max_length=100, default=None, null=True, blank=True)
     # YOU CAN SET ALLOW PREFIX (USING SPACE FOR MULTIPLE VALUES), FOR ALL PREFIX, LEAVE IT NULL

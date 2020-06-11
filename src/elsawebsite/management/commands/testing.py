@@ -16,4 +16,5 @@
 # from .tests.test_email import Command
 # from .tests.test_s3 import Command
 # from .tests.test_redis import Command
-from .tests.test_percent import Command
+# from .tests.test_percent import Command
+from .tests.test_payoo_session import Command
