@@ -76,6 +76,7 @@ window.vBaseScript=function(){
                         if (!is_pay) stopLoading();
                         if (data['new_price']) {
                             $('#paypal-form input[name="amount"]').val(data['new_price']);
+                            $('#paypal-form input[name="currency_code"]').val(prices.currency.toUpperCase());
                             $("#total_pay").text(data['new_price'] + prices.currency.toUpperCase());
                             $('#paypal-form input[name="item_number"]').val(`${data['discount_code']}-ELSASPEAK-${data['order_no']}`);
                             $('#paypal-form input[name="custom"]').val(data['signature']);

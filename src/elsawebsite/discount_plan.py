@@ -256,6 +256,13 @@ class DiscountFirst:
         }
 
     def check_price(self, price, membership):
+        """
+        Return true value of price if price is missing
+        if price presence but incorrect, return False
+        :param price:
+        :param membership:
+        :return:
+        """
         if self.currency == 'usd' and 'usd' in self.plan:
             amount_order = self.get(membership)['usd']
         else:
@@ -264,7 +271,7 @@ class DiscountFirst:
             price = amount_order
         if float(amount_order) > float(price):
             return False
-        return True
+        return price
 
     def re_calulate_discount(self, amt, membership):
         _ = self.get(membership)
