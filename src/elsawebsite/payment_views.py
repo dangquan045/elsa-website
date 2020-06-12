@@ -528,12 +528,10 @@ class PayooNotify(BasePaymentViewVN):
             orderDetail = data['shops']['shop']
         except:
             orderDetail = data
-
         try:
             BillingCode = data['BillingCode']
         except:
             BillingCode = ''
-
         if BillingCode:
             try:
                 strData = '%s' % settings.PAYOO_KEY
@@ -546,11 +544,15 @@ class PayooNotify(BasePaymentViewVN):
             return strData
         else:
             try:
+                # TODO refactor this
                 orderDetail = data['shops']['shop']
-                strData = '%s|%s|%s|%s' % (
-                    settings.PAYOO_KEY, data['PaymentMethod'], data['State'], orderDetail['session'])
-                del orderDetail['session']
-                del orderDetail['customer']
+                strData = '%s|%s|%s' % (
+                    settings.PAYOO_KEY, data['PaymentMethod'], data['State'])
+                if 'session' in orderDetail:
+                    strData = '%s|%s' % (strData, orderDetail['session'])
+                    del orderDetail['session']
+                if 'customer' in orderDetail:
+                    del orderDetail['customer']
                 if 'ShippingDays' not in keyFields:
                     del orderDetail['order_ship_days']
                 for k, v in orderDetail.items():
@@ -602,7 +604,7 @@ class PayooNotify(BasePaymentViewVN):
             payoo_checksum = hashlib.sha512(dataHash.encode()).hexdigest()
 
             if payoo_checksum.upper() != signature:
-                logger.warning("/notify_payoo: Invalid signature {payoo_checksum.upper()}, correct is {signature}")
+                logger.warning(f"/notify_payoo: Invalid signature {payoo_checksum.upper()}, correct is {signature}")
                 return render(request, 'pages/payoo.html', {'error_message': 'Invalid signature'})
             try:
                 voucher_created = self.check_voucher_created(tx)
