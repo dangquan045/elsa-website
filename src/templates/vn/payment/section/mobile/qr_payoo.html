@@ -1,5 +1,5 @@
 {% load static %}
-<label for="select-qr" class="select-method row cash"
+<label for="select-qr" class="select-method row qr"
         style="border-bottom: 1px solid #EEE; margin: 0 -16px 0 -16px;">
     <div class="method" style="height: 40px;">
         <input id="select-qr" type="radio" name="method" value="6" style="margin: 10px 10px 0 -20px;">
@@ -13,3 +13,223 @@
         </div>
     </div>
 </label>
+<div class="row col_qr">
+    <div class="option6 none" style="padding:0 4px 0 4px;">
+        <div class=row>
+            <div class="col-md-12 col-sm-12 ">
+                <p style="margin-bottom: -20px; font-style: italic; font-size: 13px;">
+                    Danh sách APP hỗ trợ thanh toán QR CODE
+                </p>
+            </div>
+        </div>
+        <div class="row method__bank">
+            <div class="col-md-3">
+                <h4><b>Ngân hàng</b></h4>
+            </div>
+            <div class="col-md-9">
+                <div class="change-payment-template__bank-control-wrap">
+                    <div class="change-payment-template__bank-control">
+                        <label class="change-payment__label">
+                           <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                           <div class="change-payment-template__bank-img-field"><img src="{% static "assets/img/bank/abb.png" %}" class="change-payment-template__bank-img" alt=""></div>
+                        </label>
+                        <h5 class="text_bank">AB Bank</h5>
+                    </div>
+                    <div class="change-payment-template__bank-control">
+                        <label class="change-payment__label">
+                           <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                           <div class="change-payment-template__bank-img-field"><img src="{% static "assets/img/bank/agb.png" %}" class="change-payment-template__bank-img" alt=""></div>
+                        </label>
+                        <h5 class="text_bank">Agribank</h5>
+                    </div>
+                    <div class="change-payment-template__bank-control">
+                        <label class="change-payment__label">
+                           <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                           <div class="change-payment-template__bank-img-field"><img src="{% static "assets/img/bank/bab.png" %}" class="change-payment-template__bank-img" alt=""></div>
+                        </label>
+                        <h5 class="text_bank">Bac A Bank</h5>
+                    </div>
+                    <div class="change-payment-template__bank-control">
+                        <label class="change-payment__label">
+                           <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                           <div class="change-payment-template__bank-img-field"><img src="{% static "assets/img/bank/bidv.png" %}" class="change-payment-template__bank-img" alt=""></div>
+                        </label>
+                        <h5 class="text_bank">BIDV</h5>
+                    </div>
+                    <div class="change-payment-template__bank-control">
+                        <label class="change-payment__label">
+                           <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                           <div class="change-payment-template__bank-img-field"><img src="{% static "assets/img/bank/dab.png" %}" class="change-payment-template__bank-img" alt=""></div>
+                        </label>
+                        <h5 class="text_bank">Dong A Bank</h5>
+                    </div>
+                    <div class="change-payment-template__bank-control">
+                        <label class="change-payment__label">
+                           <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                           <div class="change-payment-template__bank-img-field"><img src="{% static "assets/img/bank/exb.png" %}" class="change-payment-template__bank-img" alt=""></div>
+                        </label>
+                        <h5 class="text_bank">EximBank</h5>
+                    </div>
+                    <div class="change-payment-template__bank-control">
+                        <label class="change-payment__label">
+                           <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                           <div class="change-payment-template__bank-img-field"><img src="{% static "assets/img/bank/hdb.png" %}" class="change-payment-template__bank-img" alt=""></div>
+                        </label>
+                        <h5 class="text_bank">HD Bank</h5>
+                    </div>
+                    <div class="change-payment-template__bank-control">
+                        <label class="change-payment__label">
+                           <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                           <div class="change-payment-template__bank-img-field"><img src="{% static "assets/img/bank/mb.png" %}" class="change-payment-template__bank-img" alt=""></div>
+                        </label>
+                        <h5 class="text_bank">MB Bank</h5>
+                    </div>
+                    <div class="change-payment-template__bank-control">
+                        <label class="change-payment__label">
+                           <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                           <div class="change-payment-template__bank-img-field"><img src="{% static "assets/img/bank/mtb.png" %}" class="change-payment-template__bank-img" alt=""></div>
+                        </label>
+                        <h5 class="text_bank">Maritime Bank</h5>
+                    </div>
+                    <div class="change-payment-template__bank-control">
+                        <label class="change-payment__label">
+                           <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                           <div class="change-payment-template__bank-img-field"><img src="{% static "assets/img/bank/nab.png" %}" class="change-payment-template__bank-img" alt=""></div>
+                        </label>
+                        <h5 class="text_bank">Nam A Bank</h5>
+                    </div>
+                    <div class="change-payment-template__bank-control">
+                        <label class="change-payment__label">
+                           <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                           <div class="change-payment-template__bank-img-field"><img src="{% static "assets/img/bank/ncb.png" %}" class="change-payment-template__bank-img" alt=""></div>
+                        </label>
+                        <h5 class="text_bank">NCB Bank</h5>
+                    </div>
+                    <div class="change-payment-template__bank-control">
+                        <label class="change-payment__label">
+                           <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                           <div class="change-payment-template__bank-img-field"><img src="{% static "assets/img/bank/ocb.png" %}" class="change-payment-template__bank-img" alt=""></div>
+                        </label>
+                        <h5 class="text_bank">Ocean Bank</h5>
+                    </div>
+                    <div class="change-payment-template__bank-control">
+                        <label class="change-payment__label">
+                           <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                           <div class="change-payment-template__bank-img-field"><img src="{% static "assets/img/bank/pvcb.png" %}" class="change-payment-template__bank-img" alt=""></div>
+                        </label>
+                        <h5 class="text_bank">PVCom Bank</h5>
+                    </div>
+                    <div class="change-payment-template__bank-control">
+                        <label class="change-payment__label">
+                           <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                           <div class="change-payment-template__bank-img-field"><img src="{% static "assets/img/bank/scb.png" %}" class="change-payment-template__bank-img" alt=""></div>
+                        </label>
+                        <h5 class="text_bank">SCB</h5>
+                    </div>
+                    <div class="change-payment-template__bank-control">
+                        <label class="change-payment__label">
+                           <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                           <div class="change-payment-template__bank-img-field"><img src="{% static "assets/img/bank/seab.png" %}" class="change-payment-template__bank-img" alt=""></div>
+                        </label>
+                        <h5 class="text_bank">SeA Bank</h5>
+                    </div>
+                    <div class="change-payment-template__bank-control">
+                        <label class="change-payment__label">
+                           <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                           <div class="change-payment-template__bank-img-field"><img src="{% static "assets/img/bank/sgb.png" %}" class="change-payment-template__bank-img" alt=""></div>
+                        </label>
+                        <h5 class="text_bank">SaiGon Bank</h5>
+                    </div>
+                    <div class="change-payment-template__bank-control">
+                        <label class="change-payment__label">
+                           <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                           <div class="change-payment-template__bank-img-field"><img src="{% static "assets/img/bank/shb.png" %}" class="change-payment-template__bank-img" alt=""></div>
+                        </label>
+                        <h5 class="text_bank">SHB</h5>
+                    </div>
+                    <div class="change-payment-template__bank-control">
+                        <label class="change-payment__label">
+                           <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                           <div class="change-payment-template__bank-img-field"><img src="{% static "assets/img/bank/stb.png" %}" class="change-payment-template__bank-img" alt=""></div>
+                        </label>
+                        <h5 class="text_bank">Sacombank</h5>
+                    </div>
+                    <div class="change-payment-template__bank-control">
+                        <label class="change-payment__label">
+                           <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                           <div class="change-payment-template__bank-img-field"><img src="{% static "assets/img/bank/tcb.png" %}" class="change-payment-template__bank-img" alt=""></div>
+                        </label>
+                        <h5 class="text_bank">Techcombank</h5>
+                    </div>
+                    <div class="change-payment-template__bank-control">
+                        <label class="change-payment__label">
+                           <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                           <div class="change-payment-template__bank-img-field"><img src="{% static "assets/img/bank/tpb.png" %}" class="change-payment-template__bank-img" alt=""></div>
+                        </label>
+                        <h5 class="text_bank">TP Bank</h5>
+                    </div>
+                    <div class="change-payment-template__bank-control">
+                        <label class="change-payment__label">
+                           <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                           <div class="change-payment-template__bank-img-field"><img src="{% static "assets/img/bank/vab.png" %}" class="change-payment-template__bank-img" alt=""></div>
+                        </label>
+                        <h5 class="text_bank">VietA Bank</h5>
+                    </div>
+                    <div class="change-payment-template__bank-control">
+                        <label class="change-payment__label">
+                           <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                           <div class="change-payment-template__bank-img-field"><img src="{% static "assets/img/bank/vcb.png" %}" class="change-payment-template__bank-img" alt=""></div>
+                        </label>
+                        <h5 class="text_bank">Vietcombank</h5>
+                    </div>
+                    <div class="change-payment-template__bank-control">
+                        <label class="change-payment__label">
+                           <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                           <div class="change-payment-template__bank-img-field"><img src="{% static "assets/img/bank/vibb.png" %}" class="change-payment-template__bank-img" alt=""></div>
+                        </label>
+                        <h5 class="text_bank">VIB</h5>
+                    </div>
+                    <div class="change-payment-template__bank-control">
+                        <label class="change-payment__label">
+                           <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                           <div class="change-payment-template__bank-img-field"><img src="{% static "assets/img/bank/vpb.png" %}" class="change-payment-template__bank-img" alt=""></div>
+                        </label>
+                        <h5 class="text_bank">VPBank</h5>
+                    </div>
+                    <div class="change-payment-template__bank-control">
+                        <label class="change-payment__label">
+                           <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                           <div class="change-payment-template__bank-img-field"><img src="{% static "assets/img/bank/vtb.png" %}" class="change-payment-template__bank-img" alt=""></div>
+                        </label>
+                        <h5 class="text_bank">VietinBank</h5>
+                    </div>
+                    <!---->
+                 </div>
+            </div>
+        </div>
+        <div class="row method__bank">
+            <div class="col-md-3">
+                <h4><b>Ví điện tử</b></h4>
+            </div>
+            <div class="col-md-9">
+                <div class="change-payment-template__bank-control-wrap">
+                    <div class="change-payment-template__bank-control">
+                        <label class="change-payment__label">
+                           <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="ZALOPAY"> 
+                           <div class="change-payment-template__bank-img-field"><img src="{% static "assets/img/bank/zalopay.png" %}" class="change-payment-template__bank-img" alt=""></div>
+                        </label>
+                        <h5 class="text_bank">ZaloPay</h5>
+                    </div>
+                    <div class="change-payment-template__bank-control">
+                        <label class="change-payment__label">
+                           <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="GRABMOCA"> 
+                           <div class="change-payment-template__bank-img-field"><img src="{% static "assets/img/bank/grab.png" %}" class="change-payment-template__bank-img" alt=""></div>
+                        </label>
+                        <h5 class="text_bank">Grab Moca</h5>
+                    </div>
+                 </div>
+            </div>
+        </div>
+
+    </div>
+</div>

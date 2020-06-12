@@ -270,7 +270,7 @@ def covert_time_delta(delta_minute='', delta_days=''):
 
 def generate_payoo_qr(amount_order, order_description, membership, name, phone, email, crm_id, discount_code,
                           price_reducing_code='', data_type='LEAD',
-                          domain='https://elsaspeak.com'):
+                          domain='https://elsaspeak.com/notify_payoo'):
     message_code = {
         0 : 'Thành công',
         -1: 'Tạo mã thất bại',

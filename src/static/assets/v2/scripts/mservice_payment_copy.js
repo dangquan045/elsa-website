@@ -1,4 +1,12 @@
 $(document).ready(function () {
+    //Select QR code
+    $('#select-qr').on('click', function () {
+        if (payment.qr_method === '') {
+            $('#paynow').prop('disabled', true);
+            $('#btn_buy_now_mobile').prop('disabled', true);
+        }
+    })
+    // end
     $('#acb-info').hide();
     $('#district').hide();
     $('#ward').hide();
@@ -36,6 +44,7 @@ var PRICE = PRICE || '0';
 payment.price = parseInt(PRICE);
 payment.method = 1;
 payment.discount = 0;
+payment.qr_method = ''
 if (payment.membership === 'one_year_credit') {
     payment.price = payment.price || 865000;
     payment.price += payment.discount;
@@ -254,13 +263,37 @@ payment.payWithQRCode = function () {
         success: function (result) {
             if (result.is_error === false) {
                 var alert_text = 'Vui lòng đợi trong giây lát...';
+                
+                var linkQR = ""
+                var obj_need = {}
+                try {
+                    for (var qr of result.response.MultiQRCodeLink) {
+                        if (qr.AppSupportModels[0].AppCode === payment.qr_method) {
+                            obj_need = qr
+                        }
+                    }
+                    var linkQR = !obj_need ? result.response.QRCodeLink : obj_need.QRCodeLink
+                } catch(e) {
+                    var alert_text = 'Cám ơn quý học viên đã tin dùng ELSA Speak!\n' +
+                    'Thanh toán QR hiện đang có vấn đề. Vui lòng thử lại sau hoặc liên hệ.\n' +
+                    'Hotline: 0904 065 063 (9:00 - 18:00 từ Thứ 2 - Thứ 6) \n' +
+                    'Email: support@elsanow.io';
+                    swal({
+                        title: 'Cám ơn quý học viên đã tin dùng ELSA Speak!',
+                        text: alert_text,
+                        icon: "error"
+                    });
+                }
+                //TODO lay name APP
+                var nameAPP =  payment.qr_method == 'PAYOO' ? 'Internet Banking' : obj_need.AppSupportModels[0].ApplicationName
                 swal({
-                    title: 'Quét mã QR dưới đây bằng ứng dụng Internet Banking để thanh toán!',
+                    title: `Quét mã QR dưới đây bằng ứng dụng ${nameAPP} để thanh toán!`,
                     text: alert_text,
                     icon: "success"
                 });
+                
                 $('.swal-text').html(
-                    '<center><img style="width:250px;height:250px"src = "'+result.response.QRCodeLink+'"></img></center><br> \n' + 
+                    '<center><img style="width:250px;height:250px"src = "'+linkQR+'"></img></center><br> \n' + 
                     '<div style="text-align:center"><span>Lưu ý: Mã QR này sẽ hết hạn sau 10 phút kể từ lúc tạo</span><br> \n' +
                     '<span>Số hoá đơn: '+payment.orderInformation.record_id+'</span></div>')
             } else {
@@ -277,3 +310,11 @@ payment.payWithQRCode = function () {
         }
     });
 }
+
+$(document).on('change', ".change-payment__label input[type=radio]", function() {
+    payment.qr_method = $(".change-payment__label input[type='radio']:checked").val()
+    $('#paynow').prop("disabled", false);
+    $('#btn_buy_now_mobile').prop('disabled', false);
+    $('h5.text_bank').removeClass('checked');
+    $(this).parents('.change-payment-template__bank-control').find('h5.text_bank').addClass('checked');
+})
