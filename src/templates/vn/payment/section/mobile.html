@@ -57,7 +57,9 @@
         <div class="col-md-12">
             {% include "vn/payment/section/mobile/payoo.html" %}
             {% include "vn/payment/section/mobile/momo.html" %}
-            {% include "vn/payment/section/mobile/qr_payoo.html" %}
+            {% if allow_payoo_qr %} 
+                {% include "vn/payment/section/mobile/qr_payoo.html" %}
+            {% endif %}
             {% if allow_paypal %} 
                 {% include "vn/payment/section/mobile/paypal.html" %}
             {% endif %}
