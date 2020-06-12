@@ -605,6 +605,8 @@ class PayooNotify(BasePaymentViewVN):
 
             if payoo_checksum.upper() != signature:
                 logger.warning(f"/notify_payoo: Invalid signature {payoo_checksum.upper()}, correct is {signature}")
+                if data['PaymentNotification'].get('PaymentMethod') == 'QRCODE':
+                    return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
                 return render(request, 'pages/payoo.html', {'error_message': 'Invalid signature'})
             try:
                 voucher_created = self.check_voucher_created(tx)
