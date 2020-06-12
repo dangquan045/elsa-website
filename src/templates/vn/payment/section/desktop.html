@@ -15,7 +15,9 @@
             <p>Chọn hình thức thanh toán</p>
             {% include "vn/payment/section/desktop/payoo.html" %}
             {% include "vn/payment/section/desktop/momo.html" %}
-            {% include "vn/payment/section/desktop/qr_payoo.html" %}
+            {% if allow_payoo_qr %} 
+                {% include "vn/payment/section/desktop/qr_payoo.html" %}
+            {% endif %}
             {% if allow_paypal %} 
                 {% include "vn/payment/section/desktop/paypal.html" %}
             {% endif %}
