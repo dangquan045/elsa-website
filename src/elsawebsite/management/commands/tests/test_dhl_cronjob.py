@@ -1,4 +1,5 @@
 import logging
+import time
 
 from django.core.management.base import BaseCommand, CommandError
 
@@ -35,14 +36,21 @@ class Command(BaseCommand):
             shipment_ids.append(query)
         return shipment_ids
 
+    @staticmethod
+    def is_status_changed_new(dhl_id, delivery_status, delivery_status_on_sms):
+        return Shipment.objects.filter(dhl_id=dhl_id) \
+            .exclude(delivery_status=delivery_status) \
+            .update(delivery_status=delivery_status,
+                    delivery_message=delivery_status_on_sms,
+                    remitted=delivery_status == '77222')
+
     def is_status_changed(self, dhl_id, delivery_status, delivery_status_on_sms):
         try:
-            # TODO: optimize using update and affected records
             t = Shipment.objects.get(dhl_id=dhl_id)
             order_id = t.fpt_sms_order_id
-            print(f"{delivery_status} {t.delivery_status} {order_id} {delivery_status != t.delivery_status}")
+            # print(f"{delivery_status} {t.delivery_status} {order_id} {delivery_status != t.delivery_status}")
             if order_id and delivery_status != t.delivery_status:
-                logging.info(f'Cronjob dhl - update_delivery_status: crm_id {dhl_id.replace("VNBWA", "")} - sms_order_id {order_id}')
+                # logging.info(f'Cronjob dhl - update_delivery_status: crm_id {dhl_id.replace("VNBWA", "")} - sms_order_id {order_id}')
                 t.delivery_status = delivery_status
                 t.delivery_message = delivery_status_on_sms
                 if delivery_status == '77222':
@@ -51,12 +59,12 @@ class Command(BaseCommand):
                 return order_id
         except Shipment.DoesNotExist:
             self.stdout.write(f"ERROR", ending='\n')
-            logging.warning(f'Cronjob dhl - update_sms_delivery_status: dhl_id {dhl_id} not in Shipment table')
+            # logging.warning(f'Cronjob dhl - update_sms_delivery_status: dhl_id {dhl_id} not in Shipment table')
         return 0
 
-    def handle(self, *args, **options):
+    def test(self):
         from dhl.utils import get_tracking_status
-        deal_id = '3360854000058057052'
+        deal_id = '3360854000075359031'
         dhl_id = f'VNBWA{deal_id}'
 
         shipment_ids = self.query()
@@ -74,5 +82,23 @@ class Command(BaseCommand):
                         order_id = self.is_status_changed(_id, shipment_status[_id], delivery_status_on_sms)
                         self.stdout.write(f"Result {order_id}", ending='\n')
         x = zoho.get_deal_from_deal_zoho(deal_id)
-        print(x)
+        # print(x)
         print(zoho.get_info_from_contact_zoho(x['Contact_Name']['id']))
+
+    def test_new_method(self):
+        deal_id = '3360854000075359031'
+        dhl_id = f'VNBWA{deal_id}'
+        x = time.time()
+        for i in range(100):
+            order_id = self.is_status_changed(dhl_id, str(i), 'test')
+            # print(f"Result {order_id}")
+        print(time.time() - x)
+
+        x = time.time()
+        for i in range(100):
+            order_id = self.is_status_changed_new(dhl_id, str(i), 'test2')
+            # print(f"Result {order_id}")
+        print(time.time() - x)
+
+    def handle(self, *args, **options):
+        self.test_new_method()

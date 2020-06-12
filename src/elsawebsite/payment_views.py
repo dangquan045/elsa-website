@@ -584,7 +584,7 @@ class PayooNotify(BasePaymentViewVN):
                     transaction_status = data['PaymentNotification']['State']
                     total_amount = PaymentNotification['order_cash_amount']
                     session = PaymentNotification.get('session', session)
-                    customer_name = PaymentNotification['customer']['name']
+                    customer_name = PaymentNotification.get('customer', {}).get('name', '')
                 else:  # pay at store
                     PaymentNotification = data['PaymentNotification']
 

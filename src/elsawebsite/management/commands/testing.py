@@ -17,4 +17,6 @@
 # from .tests.test_s3 import Command
 # from .tests.test_redis import Command
 # from .tests.test_percent import Command
-from .tests.test_payoo_session import Command
+# from .tests.test_payoo_session import Command
+# from .tests.test_dhl_cronjob import Command
+from .tests.test_payoo_order import Command
