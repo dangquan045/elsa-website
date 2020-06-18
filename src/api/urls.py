@@ -28,6 +28,10 @@ urlpatterns = [
 	url(r"^register-union$", youth_union.YouthRegistrationApi.as_view(), name="union-register"),
 	url(r"^login-union$", youth_union.YouthLoginApi.as_view(), name="union-login"),
 	url(r"^union-stat$", youth_union.YouthUnionDashboard.as_view(), name="union-stat"),
+	url(r"^union/province", youth_union.UnionProvinceView.as_view(), name="union-provinces"),
+	url(r"^union/district", youth_union.UnionDistrictView.as_view(), name="union-district"),
+	url(r"^union/school", youth_union.UnionSchoolView.as_view(), name="union-school"),
+	url(r"^union/university", youth_union.UnionUniversityView.as_view(), name="union-university"),
 
 ]
 

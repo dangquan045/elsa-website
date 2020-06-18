@@ -8,7 +8,8 @@ from django.http import HttpResponse
 from django.shortcuts import render
 from django.views import View
 
-from api.models import YouthUnionStat, Youth
+from api.models import YouthUnionStat, Youth, YouthUnionProvince, YouthUnionDistrict, YouthUnionSchool, \
+    YouthUnionUniversity
 from elsawebsite import utils
 from elsawebsite.utils import email
 from elsawebsite.utils.notification import backend_notification
@@ -22,7 +23,7 @@ class YouthUnionDashboard(View):
         data_province = YouthUnionStat.objects.filter(school_or_province='province').order_by('total')[:10].values()
         data_school = YouthUnionStat.objects.filter(school_or_province='school').order_by('total')[:10].values()
         data_college = YouthUnionStat.objects.filter(school_or_province='university').order_by('total')[:10].values()
-        total = YouthUnionStat.filter(school_or_province='province').aggregate(Sum('total'))
+        total = YouthUnionStat.objects.filter(school_or_province='province').aggregate(Sum('total'))
         data = {
             'data_province': data_province,
             'data_school': data_school,
@@ -274,3 +275,152 @@ class YouthLoginApi(YouthRegistrationApi):
                 {'messages': str(e), 'error': True}),
                 content_type='application/json', status=400)
 
+
+class UnionUniversityView(View):
+    def get(self, request):
+        search = request.GET.get('search', '')
+        list_ = YouthUnionUniversity.objects.all()
+        if search != '':
+            list_ = list_.filter(name__contains=search)
+
+        if len(list_) == 0:
+            return HttpResponse(json.dumps({
+                'resp': [],
+                'messages': f'Not found'
+            }), content_type='application/json', status=200)
+
+        data = []
+        for item in list_:
+            data.append({
+                'id': item.school_id,
+                'text': item.name
+            })
+
+        return HttpResponse(json.dumps({
+            'resp': data,
+            'messsages': 'Successfully'
+        }), content_type='application/json', status=200)
+
+
+class UnionProvinceView(View):
+    def get_provinces(self, list_province):
+        data = []
+        for province in list_province:
+            data.append({
+                'id': province.province_id,
+                'text': province.name
+            })
+        districts = UnionDistrictView().get_districts(data[0]['id'])
+        schools = UnionSchoolView().get_schools(data[0]['id'], districts[0]['id'])
+        return {
+            'provinces': data,
+            'districts': districts,
+            'schools': schools,
+        }
+
+    def get(self, request):
+        search = request.GET.get('search', '')
+        list_ = YouthUnionProvince.objects.all()
+        if search != '':
+            list_ = list_.filter(name__contains=search)
+
+        if len(list_) == 0:
+            return HttpResponse(json.dumps({
+                'resp': {},
+                'messages': f'Not found'
+            }), content_type='application/json', status=200)
+
+        # data = []
+        # for province in list_province:
+        #     data.append({
+        #         'id': province.province_id,
+        #         'text': province.name
+        #     })
+        data = self.get_provinces(list_)
+        return HttpResponse(json.dumps({
+            'resp': data,
+            'messsages': 'Successfully'
+        }), content_type='application/json', status=200)
+
+
+class UnionDistrictView(View):
+    def get_districts(self, province):
+        list_ = YouthUnionDistrict.objects.filter(province_id=province)
+        data = []
+        for item in list_:
+            data.append({
+                'id': item.district_id,
+                'text': item.name
+            })
+        return data
+
+    def get(self, request):
+        province = request.GET.get('province', '1')
+        search = request.GET.get('search', '')
+        list_ = YouthUnionDistrict.objects.filter(
+            province_id=province
+        )
+        if search != '':
+            list_ = list_.filter(name__contains=search)
+
+        if len(list_) == 0:
+            return HttpResponse(json.dumps({
+                'resp': [],
+                'messages': f'Not found'
+            }), content_type='application/json', status=200)
+
+        data = []
+        for item in list_:
+            data.append({
+                'id': item.district_id,
+                'text': item.name
+            })
+
+        return HttpResponse(json.dumps({
+            'resp': data,
+            'messsages': 'Successfully'
+        }), content_type='application/json', status=200)
+
+
+class UnionSchoolView(View):
+    def get_schools(self, province, district):
+        list_ = YouthUnionSchool.objects.filter(
+            province_id=province,
+            district_id=district
+        )
+        data = []
+        for item in list_:
+            data.append({
+                'id': item.school_id,
+                'text': item.name
+            })
+        return data
+
+    def get(self, request):
+        province = request.GET.get('province', '1')
+        district = request.GET.get('district', '1')
+        search = request.GET.get('search', '')
+        list_ = YouthUnionSchool.objects.filter(
+            province_id=province,
+            district_id=district
+        )
+        if search != '':
+            list_ = list_.filter(name__contains=search)
+
+        if len(list_) == 0:
+            return HttpResponse(json.dumps({
+                'resp': [],
+                'messages': f'Not found'
+            }), content_type='application/json', status=200)
+
+        data = []
+        for item in list_:
+            data.append({
+                'id': item.school_id,
+                'text': item.name
+            })
+
+        return HttpResponse(json.dumps({
+            'resp': data,
+            'messsages': 'Successfully'
+        }), content_type='application/json', status=200)
