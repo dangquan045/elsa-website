@@ -1,0 +1,276 @@
+import json
+import logging
+
+import requests
+from django.conf import settings
+from django.db.models import Sum
+from django.http import HttpResponse
+from django.shortcuts import render
+from django.views import View
+
+from api.models import YouthUnionStat, Youth
+from elsawebsite import utils
+from elsawebsite.utils import email
+from elsawebsite.utils.notification import backend_notification
+from elsawebsite.utils.throttling import real_ip
+
+logger = logging.getLogger('logdna')
+
+
+class YouthUnionDashboard(View):
+    def get(self, request):
+        data_province = YouthUnionStat.objects.filter(school_or_province='province').order_by('total')[:10].values()
+        data_school = YouthUnionStat.objects.filter(school_or_province='school').order_by('total')[:10].values()
+        data_college = YouthUnionStat.objects.filter(school_or_province='university').order_by('total')[:10].values()
+        total = YouthUnionStat.filter(school_or_province='province').aggregate(Sum('total'))
+        data = {
+            'data_province': data_province,
+            'data_school': data_school,
+            'data_college': data_college,
+            'total': total,
+        }
+        return HttpResponse(json.dumps(data),
+                            content_type='application/json', status=200)
+
+
+deep_link_data = {
+  "action": "goto",
+  "location": "assessment",
+  "feature": "youth_union_project",
+  "assessment_id": "newnormal_v1",
+}
+deep_link_query = '&'.join([f'{key}={value}' for key, value in deep_link_data.items()])
+deep_link = f'https://share.elsanow.io/RmJc3Q3Mm7?{deep_link_query}'
+
+
+EMAIL_CONTENT_VN = """
+Thân gửi {name}
+
+Chân thành cảm ơn bạn đã đăng kí tham dự chương trình YOUTH UNION. Dưới đây là link để bạn mở bài test.
+
+{link}
+
+---
+Let's #Keeplearning together
+"""
+
+
+class YouthRegistrationApi(View):
+    captcha = False
+    captcha_server = False
+    model = Youth
+
+    @staticmethod
+    def check_format_phone(phone):
+        _ = phone
+        while _[0] == '0':
+            _ = _[1:]
+        if len(_) <= 8:
+            raise ValueError(f'Invalid phone {phone}')
+        if _[0] == '+':
+            return _
+        elif len(_) < 11:
+            return f'+84{_}'
+        elif _[:2] == '84':
+            return f'+{_}'
+        raise ValueError(f'Invalid phone {phone}')
+
+    @staticmethod
+    def format_phone(phone):
+        if phone.startswith('+84'):
+            pass
+        elif phone.startswith('84'):
+            phone = f'+{phone}'
+        elif phone.startswith('084'):
+            phone = f'+{phone[1:]}'
+        elif phone.startswith('0'):
+            phone = f'+84{phone[1:]}'
+        else:
+            phone = f'+84{phone}'
+        return phone
+
+    def send_sms(self, phone, sms_code):
+        return utils.SMS.send_sms(self.format_phone(phone), f'{sms_code}')
+
+    def login_user(self, email, password, user_ip):
+        body = {"email": email, "password": password,
+                "finish_onboard": False, "username": email}
+        if settings.ENVIRON == 'DEV':
+            SIGNUP_URL = settings.STAGING_SIGNUP_URL
+            TOKEN = settings.DEVELOPMENT_TOKEN
+            LOGIN_URL = settings.STAGING_LOGIN_URL
+        else:
+            LOGIN_URL = settings.APP_LOGIN_URL
+            SIGNUP_URL = settings.SIGNUP_URL
+            TOKEN = settings.PRODUCTION_TOKEN
+        headers = {"x-access-token": TOKEN, "X-Forwarded-For": user_ip, "cf-connecting-ip": user_ip}
+        response = requests.post(LOGIN_URL, headers=headers, json=body)
+        if response.status_code == 200:
+            return response.json()['profile']['external_id']
+        elif 500 <= response.status_code < 600:  # 5xx
+            backend_notification(LOGIN_URL, response.status_code)
+            raise ValueError(
+                'Hệ thống tạm thời gián đoạn. Chúng tôi xin lỗi về sự bất tiện này. Xin bạn hãy quay lại sau.')
+        else:  # or response.status_code == 404
+            error = 'Không đúng email hoặc mật khẩu đăng nhập'
+            raise ValueError(error)
+
+    def sign_up_user(self, email, password, user_ip):
+        body = {"email": email, "password": password,
+                "finish_onboard": False, "username": email}
+        if settings.ENVIRON == 'DEV':
+            SIGNUP_URL = settings.STAGING_SIGNUP_URL
+            TOKEN = settings.DEVELOPMENT_TOKEN
+            LOGIN_URL = settings.STAGING_LOGIN_URL
+        else:
+            LOGIN_URL = settings.APP_LOGIN_URL
+            SIGNUP_URL = settings.SIGNUP_URL
+            TOKEN = settings.PRODUCTION_TOKEN
+        headers = {"x-access-token": TOKEN, "X-Forwarded-For": user_ip, "cf-connecting-ip": user_ip}
+        response = requests.post(SIGNUP_URL, headers=headers, json=body)
+        if response.status_code == 201:
+            return response.json()['user_id']
+        elif response.status_code == 409:
+            _error = 'Tài khoản email đã được sử dụng trước đây, vui lòng đăng nhập.'
+            raise ValueError(_error)
+        elif 500 <= response.status_code < 600:  # 5xx
+            backend_notification(SIGNUP_URL, response.status_code)
+            raise ValueError('Hệ thống tạm thời gián đoạn. Chúng tôi xin lỗi về sự bất tiện này. Xin bạn hãy quay lại sau.')
+        else:  # or response.status_code == 404
+            _error = 'Vui lòng thử lại mà không có ký tự đặc biệt trong mật khẩu của bạn'
+            raise ValueError(_error)
+
+    def form_check(self, data):
+        try:
+            name = data['name']
+            phone = data['phone']
+            province = data['province']
+            ward = data['ward']
+            dob = data['dob']
+            school = data['school']
+            pupil_or_student = data['pupil_or_student']
+            is_new_user = True if data['is_new_user'] == 'new' else False
+            data['is_new_user'] = 'True'
+            email = data['email']
+            if is_new_user:
+                password = data['password']
+                external_id = self.sign_up_user(email, password, data['user_ip'])
+            else:
+                external_id = data['user_id']
+            data['external_id'] = external_id
+        except KeyError as e:
+            logger.exception('YouthRegistrationApi')
+            return HttpResponse(json.dumps({
+                'messages': f'Thiêú {str(e)}',
+                'error': True
+            }), content_type='application/json', status=400)
+
+        if not (name and phone and email and province and ward and school and pupil_or_student and dob):
+            return HttpResponse(json.dumps({
+                'messages': 'Thiếu thông tin. Hãy điền tất cả các ô có dấu * (Bắt buộc)',
+                'error': True
+            }), content_type='application/json', status=400)
+        try:
+            data['phone'] = self.check_format_phone(phone)
+        except ValueError:
+            return HttpResponse(json.dumps({
+                'messages': 'Số điện thoại không đúng',
+                'error': True
+            }), content_type='application/json', status=400)
+        return False
+
+    def post(self, request):
+        user_ip = real_ip(request)
+        try:
+            data = request.POST.dict() or json.loads(request.body)
+        except Exception as e:
+            data = {}
+
+        if not data:
+            logger.warning('YouthRegistrationApi :: No data found')
+            return HttpResponse(json.dumps(
+                {'messages': "Thiếu thông tin", 'error': True}),
+                content_type='application/json', status=400)
+
+        # get google captcha
+        if self.captcha and self.captcha_server:
+            CAPTCHA_URL = settings.CAPTCHA_URL
+            values = {
+                'secret': settings.GOOGLE_RECAPTCHA_SECRET_KEY,
+                'response': data.get('g-recaptcha-response', None),
+                'remoteip': request.META.get("REMOTE_ADDR", None),
+            }
+            captcha_response = requests.post(CAPTCHA_URL, params=values)
+            result = json.loads(captcha_response.text)['success']
+            if not result:
+                return HttpResponse(json.dumps(
+                    {'messages': "Hãy xác nhận bạn không phải là rô bốt", 'error': True}),
+                    content_type='application/json', status=400)
+        data['user_ip'] = user_ip
+        _ = self.form_check(data)
+        if _:
+            return _
+        try:
+            _ = self.model.new(data)
+            content = EMAIL_CONTENT_VN.format(name=data['name'], link=deep_link)
+            email.send_mail_async(data['email'], 'Youth Union', content)
+            self.send_sms(data['phone'], deep_link)
+            instruction = 'Cảm ơn bạn đã tham gia, hãy làm theo hướng dẫn để tham dự chương trình.'
+            return HttpResponse(json.dumps({
+                'messages': deep_link,
+                'error': False
+            }), content_type='application/json', status=200)
+        except ValueError as e:
+            logger.info(f'YouthRegistrationApi {str(e)} {data}')
+            messages = 'Email không đúng!'
+            return HttpResponse(json.dumps({
+                'messages': str(messages),
+                'error': True
+            }), content_type='application/json', status=400)
+        except:
+            logger.exception('YouthRegistrationApi')
+            return HttpResponse(json.dumps({
+                'messages': 'Hệ thống tạm thời gián đoạn. Chúng tôi xin lỗi về sự bất tiện này. Xin bạn hãy quay lại sau.',
+                'error': True
+            }), content_type='application/json', status=400)
+
+
+class YouthLoginApi(YouthRegistrationApi):
+    def post(self, request):
+        user_ip = real_ip(request)
+        try:
+            data = request.POST.dict() or json.loads(request.body)
+        except Exception as e:
+            data = {}
+
+        if not data:
+            logger.warning('YouthRegistrationApi :: No data found')
+            return HttpResponse(json.dumps(
+                {'messages': "Thiếu thông tin", 'error': True}),
+                content_type='application/json', status=400)
+
+        # get google captcha
+        if self.captcha and self.captcha_server:
+            CAPTCHA_URL = settings.CAPTCHA_URL
+            values = {
+                'secret': settings.GOOGLE_RECAPTCHA_SECRET_KEY,
+                'response': data.get('g-recaptcha-response', None),
+                'remoteip': request.META.get("REMOTE_ADDR", None),
+            }
+            captcha_response = requests.post(CAPTCHA_URL, params=values)
+            result = json.loads(captcha_response.text)['success']
+            if not result:
+                return HttpResponse(json.dumps(
+                    {'messages': "Hãy xác nhận bạn không phải là rô bốt", 'error': True}),
+                    content_type='application/json', status=400)
+
+        try:
+            user_id = self.login_user(data['email'], data['password'], user_ip)
+            return HttpResponse(json.dumps(
+                {'user_id': user_id, 'error': False}),
+                content_type='application/json', status=200)
+        except ValueError as e:
+            return HttpResponse(json.dumps(
+                {'messages': str(e), 'error': True}),
+                content_type='application/json', status=400)
+

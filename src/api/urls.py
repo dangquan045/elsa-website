@@ -1,7 +1,7 @@
 from django.conf.urls import url, include
 from django.contrib.auth.decorators import login_required
 
-from api import views
+from api import views, youth_union
 
 urlpatterns = [
 	url(r"^health-check", views.HealthChecker.as_view(), name="health-check"),
@@ -25,5 +25,9 @@ urlpatterns = [
 	url(r"^cron-unique-discount-code$", views.ClearUsingCron.as_view(), name="clear-using-flag"),
 	url(r"^cron-unique-discount-code-cod$", views.ClearUsingCronCOD.as_view(), name="clear-using-flag"),
 	url(r"^download-ratio$", views.DownloadFileRatio.as_view(), name="download-ratio"),
+	url(r"^register-union$", youth_union.YouthRegistrationApi.as_view(), name="union-register"),
+	url(r"^login-union$", youth_union.YouthLoginApi.as_view(), name="union-login"),
+	url(r"^union-stat$", youth_union.YouthUnionDashboard.as_view(), name="union-stat"),
+
 ]
 
