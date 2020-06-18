@@ -74,6 +74,7 @@ def post_to_giaohang(client_info, crm_id):
                 "province": client_info["client_city"],
                 "district": client_info["client_district"],
                 "ward": client_info["client_ward"],
+                "hamlet": "KHÁC",
                 "address": client_info["address"],
                 "tel": client_info["tel"],
                 "is_freeship": "1",

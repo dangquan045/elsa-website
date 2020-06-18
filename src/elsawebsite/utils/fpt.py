@@ -6,6 +6,7 @@ import json
 import logging
 from django.conf import settings
 from dhl.models import Shipment
+from helper import profile as pf
 logger = logging.getLogger('logdna')
 
 __all__ = ['send_to_fpt', 'send_to_fpt_cod', 'FPT']
@@ -88,6 +89,7 @@ def cal_fpt_sms_api(api_path, body, retry=0):
     return response
 
 
+@pf.run_async_in_thread
 def send_to_fpt(name, email, voucher_list, phone, membership, payment_method):
     token = login_to_fpt()  # login here will generate new token, it is ok since function only trigger when user pay
     if token:
