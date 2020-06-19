@@ -242,7 +242,7 @@ class FPTGetCode(SmsService):
         voucher = ', '.join(voucher_list)
         self.save_voucher(deal_id, voucher, phone_param)
         self.send_email(name, email, voucher_list, discount_code, 'VN')
-        zoho.update_deal_on_zoho(deal_id, voucher)
+        zoho.update_deal_on_zoho(deal_id, voucher_list)
         return HttpResponse(json.dumps(
             {'voucher': voucher}), content_type='application/json', status=200)
 
