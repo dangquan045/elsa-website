@@ -146,7 +146,7 @@ class YouthRegistrationApi(View):
             name = data['name']
             phone = data['phone']
             province = data['province']
-            ward = data['ward']
+            district = data['district']
             dob = data['dob']
             school = data['school']
             pupil_or_student = data['pupil_or_student']
@@ -166,7 +166,7 @@ class YouthRegistrationApi(View):
                 'error': True
             }), content_type='application/json', status=400)
 
-        if not (name and phone and email and province and ward and school and pupil_or_student and dob):
+        if not (name and phone and email and province and district and school and pupil_or_student and dob):
             return HttpResponse(json.dumps({
                 'messages': 'Thiếu thông tin. Hãy điền tất cả các ô có dấu * (Bắt buộc)',
                 'error': True

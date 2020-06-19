@@ -63,6 +63,12 @@ class SmsService(BasePaymentViewVN):
             return True
         return False
 
+    @staticmethod
+    def equal(phone_sms, phone_db):
+        tmp = phone_sms[-9:]
+        if tmp != phone_db[-len(tmp):]:
+            return False
+        return True
 
 class HealthChecker(View):
     @staticmethod
@@ -222,7 +228,10 @@ class FPTGetCode(SmsService):
             logger.warning(f"{phone_param} membership from sms: {membership_param} != membership on CRM: {membership}")
             return HttpResponse(json.dumps(
                 {'msg': 'membership error'}), content_type='application/json', status=500)
-
+        if not self.equal(phone, phone_param):
+            logger.warning(f"{phone_param} from sms != phone on CRM: {phone}")
+            return HttpResponse(json.dumps(
+                {'msg': 'incorrect phone'}), content_type='application/json', status=500)
         voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, amt)
         voucher_list = self.list_from_dict(voucher_dict)
         voucher = ', '.join(voucher_list)

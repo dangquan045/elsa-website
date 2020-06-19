@@ -94,8 +94,9 @@ class Voucher(models.Model):
 
 
 class CodID(models.Model):
-    id = models.CharField(max_length=16, primary_key=True)
+    id = models.CharField(max_length=36, primary_key=True)
     voucher_code = models.CharField(max_length=24, null=True, blank=True)
+    phone = models.CharField(max_length=24, null=True, blank=True)
 
     def __str__(self):
         if self.id:
@@ -392,7 +393,7 @@ class Youth(models.Model):
 
     @classmethod
     def new(cls, data):
-        fields = ['name', 'phone', 'province', 'ward',
+        fields = ['name', 'phone', 'province', 'district',
                   'dob', 'school', 'pupil_or_student',
                   'email', 'external_id', 'is_new_user']
         model_data = {key: data[key] for key in fields}
