@@ -408,7 +408,7 @@ class YouthNotRegister(models.Model):
 
 
 class YouthUnionStat(models.Model):
-    name = models.CharField(max_length=100, unique=True)
+    name = models.CharField(max_length=200)
     _id = models.CharField(max_length=15, null=True, blank=True)
     school_or_province = models.CharField(max_length=20)
     total = models.IntegerField(default=0)

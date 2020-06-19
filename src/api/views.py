@@ -144,17 +144,16 @@ class HealthChecker(View):
 
 
 class FPTGetCode(SmsService):
-    def check_content_sms(self, content_sms):
-        return CodID.objects.filter(id=content_sms).exists()
+    def get_voucher(self, crm_id):
+        try:
+            return CodID.objects.get(id=crm_id).voucher_code
+        except:
+            return None
 
-    def updateDatabase(self, codID, voucher):
-        # c = CodID(id=codID)
-        # c.voucher_code = voucher
-        # c.save()
-        CodID.objects.filter(id=codID).update(voucher_code=voucher)
+    def save_voucher(self, crm_id, voucher):
+        CodID.objects.update_or_create(id=crm_id, voucher_code=voucher)
 
     def post(self, request):
-
         data = json.loads(request.body.decode('utf-8'))
         content_sms = data["content_sms"]
         hash_param = data["hash"]
@@ -163,27 +162,28 @@ class FPTGetCode(SmsService):
         try:
             deal_id = data["deal_id"]
         except Exception as e:
-            deal_id = 0
+            logger.exception(f'{phone_param} COD SMS getcode missing deal_id')
+            return HttpResponse(json.dumps(
+                {'msg': 'missing deal'}), content_type='application/json', status=500)
 
         if not self.check_hash(
                 hash_param,
                 membership_param,
                 phone_param,
                 content_sms):
+            logger.warning(f'{phone_param} invalid hash')
             return HttpResponse(json.dumps(
                 {"msg": "invalid hash"}), content_type='application/json', status=403)
 
-        if not self.check_membership(membership_param):
-            return HttpResponse(json.dumps(
-                {"msg": "invalid membership"}), content_type='application/json', status=400)
-
         if not self.check_phone(phone_param):
+            logger.warning(f'{phone_param} phone must be 10 digits')
             return HttpResponse(json.dumps(
                 {"msg": "phone must be 10 digits"}), content_type='application/json', status=400)
 
-        # if (not self.check_content_sms(content_sms)):
-        # return HttpResponse(json.dumps({"msg" : "invalid content_sms"}),
-        # content_type='application/json', status = 404)
+        voucher = self.get_voucher(deal_id)
+        if voucher:
+            return HttpResponse(json.dumps(
+                {'voucher': voucher}), content_type='application/json', status=200)
         subprefix = 'LI'
         if membership_param == 'one_year_credit':
             subprefix = '1Y'
@@ -198,34 +198,39 @@ class FPTGetCode(SmsService):
             subprefix = '1M'
 
         prefix = 'TELVI01%s' % subprefix
-        # voucher_json["prefix"] = prefix
-        # voucher_json["value"] = membership_param
-        # voucher_json["amount"] = prices[membership_param]
-        # voucher_json["price"] = prices[membership_param]
-        # voucher_json["discount"] = discount[membership_param]
-        # session_token = self.get_session_token()
-        # voucher = self.get_voucher(session_token, voucher_json)
-        membership = membership_param
         quantity = 1
         discount_percent = discount[membership_param]
         discount_code = prefix
-        amt = prices[membership_param]
-        vouchers = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, amt)
-        contact_id = zoho.get_contact_id_from_deal_zoho(deal_id)
-        for membership, voucher in vouchers.items(): 
-            if contact_id:
-                customer_info = zoho.get_info_from_contact_zoho(contact_id)
-                if customer_info['Email']:
-                    self.send_email(
-                        customer_info['Email'],
-                        customer_info['Email'],
-                        voucher,
-                        'TELVI',
-                        'VN')
-    
-            zoho.update_deal_on_zoho(deal_id, voucher)
+        data = zoho.get_amount_from_deal(deal_id)
+        if data:
+            code, amount, name, email, phone, membership, crm_id, stage = data
+        else:
+            logger.warning(f"Can't get deal by deal_id: {deal_id}" )
             return HttpResponse(json.dumps(
-                {'voucher': voucher[0]}), content_type='application/json', status=200)
+                {'msg': 'deal error'}), content_type='application/json', status=500)
+        if code and code != 'None':
+            self.save_voucher(deal_id, code)
+            return HttpResponse(json.dumps(
+                {'voucher': code}), content_type='application/json', status=200)
+        try:
+            amt = float(amount)
+        except:
+            logger.warning(f'{phone_param} crm amount error {amount}')
+            return HttpResponse(json.dumps(
+                {'msg': 'amount error'}), content_type='application/json', status=500)
+        if membership != membership_param:
+            logger.warning(f"{phone_param} membership from sms: {membership_param} != membership on CRM: {membership}")
+            return HttpResponse(json.dumps(
+                {'msg': 'membership error'}), content_type='application/json', status=500)
+
+        voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, amt)
+        voucher_list = self.list_from_dict(voucher_dict)
+        voucher = ', '.join(voucher_list)
+        self.save_voucher(deal_id, voucher)
+        self.send_email(name, email, voucher_list, discount_code, 'VN')
+        zoho.update_deal_on_zoho(deal_id, voucher)
+        return HttpResponse(json.dumps(
+            {'voucher': voucher}), content_type='application/json', status=200)
 
 
 class SMSFreeCode(SmsService):

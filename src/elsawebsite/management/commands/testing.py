@@ -1,6 +1,6 @@
 # from .unit_test.test_gen_voucher_list import Command
 # from .tests.test_gsheet_functions import Command
-# from .tests.test_crm_get_deal_info import Command
+from .tests.test_crm_get_deal_info import Command
 # from .tests.test_get_sms_id_from_deal_id import Command
 # from .tests.test_paypal_api import Command
 # from .tests.test_convert_currency import Command
@@ -20,4 +20,4 @@
 # from .tests.test_payoo_session import Command
 # from .tests.test_dhl_cronjob import Command
 # from .tests.test_payoo_order import Command
-from .tests.test_signup_login import Command
+# from .tests.test_signup_login import Command

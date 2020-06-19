@@ -42,5 +42,6 @@ class Command(BaseCommand):
         #     print('Please test on staging environment')
         #     return
 
-        self.test_crm_get_client_info()
+        # self.test_crm_get_client_info()
         # self.test_get_()
+        print(zoho.get_deal_from_deal_zoho('3360854000073224877'))
