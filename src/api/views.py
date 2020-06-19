@@ -237,7 +237,7 @@ class FPTGetCode(SmsService):
             logger.warning(f"{phone_param} from sms != phone on CRM: {phone}")
             return HttpResponse(json.dumps(
                 {'msg': 'incorrect phone'}), content_type='application/json', status=500)
-        voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, amt)
+        voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, amt, method='cod')
         voucher_list = self.list_from_dict(voucher_dict)
         voucher = ', '.join(voucher_list)
         self.save_voucher(deal_id, voucher, phone_param)
