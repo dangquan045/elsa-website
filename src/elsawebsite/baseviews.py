@@ -506,9 +506,12 @@ class BasePaymentViewVN(MultiMembership, BasePaymentView):
         total_quantity = 0
         discount_payoo_momo = 0
         for name in memberships:
-            _, vn_amount_order = self.get_base_amount(name, discount_code=discount_code, currency=self.currency)
-            if code:
-                vn_amount_order = round(code.apply_discount(vn_amount_order, name)[name])
+            if method == 'cod':
+                vn_amount_order = amt
+            else:
+                _, vn_amount_order = self.get_base_amount(name, discount_code=discount_code, currency=self.currency)
+                if code:
+                    vn_amount_order = round(code.apply_discount(vn_amount_order, name)[name])
             total_amt += vn_amount_order * memberships[name]
             # if name in ('one_year_credit', 'lifetime_membership'):
             #     if discount_payoo_momo == 0:
