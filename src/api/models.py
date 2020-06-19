@@ -2,7 +2,7 @@ import json
 import re
 import uuid
 
-from django.db import models
+from django.db import models, IntegrityError
 from datetime import timedelta
 
 from django.db.models import F
@@ -397,7 +397,10 @@ class Youth(models.Model):
                   'dob', 'school_id', 'pupil_or_student',
                   'email', 'external_id', 'is_new_user']
         model_data = {key: data[key] for key in fields}
-        return cls.objects.create(**model_data)
+        try:
+            return cls.objects.get(email=data['email'])
+        except cls.DoesNotExist:
+            return cls.objects.create(**model_data)
 
 
 class YouthNotRegister(models.Model):
