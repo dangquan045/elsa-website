@@ -240,7 +240,7 @@ class FPTGetCode(SmsService):
         voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, amt)
         voucher_list = self.list_from_dict(voucher_dict)
         voucher = ', '.join(voucher_list)
-        self.save_voucher(deal_id, voucher)
+        self.save_voucher(deal_id, voucher, phone_param)
         self.send_email(name, email, voucher_list, discount_code, 'VN')
         zoho.update_deal_on_zoho(deal_id, voucher)
         return HttpResponse(json.dumps(
