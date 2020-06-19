@@ -34,14 +34,7 @@ class YouthUnionDashboard(View):
                             content_type='application/json', status=200)
 
 
-deep_link_data = {
-  "action": "goto",
-  "location": "assessment",
-  "feature": "youth_union_project",
-  "assessment_id": "newnormal_v1",
-}
-deep_link_query = '&'.join([f'{key}={value}' for key, value in deep_link_data.items()])
-deep_link = f'https://share.elsanow.io/RmJc3Q3Mm7?{deep_link_query}'
+deep_link = 'https://share.elsanow.io/RmJc3Q3Mm7'
 
 
 EMAIL_CONTENT_VN = """
