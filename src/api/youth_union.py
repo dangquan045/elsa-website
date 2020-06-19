@@ -146,9 +146,11 @@ class YouthRegistrationApi(View):
             name = data['name']
             phone = data['phone']
             province = data['province']
+            data['province_id'] = province
             district = data['district']
             dob = data['dob']
             school = data['school']
+            data['school_id'] = school
             pupil_or_student = data['pupil_or_student']
             is_new_user = True if data['is_new_user'] == 'new' else False
             data['is_new_user'] = 'True'
@@ -161,8 +163,21 @@ class YouthRegistrationApi(View):
             data['external_id'] = external_id
         except KeyError as e:
             logger.exception('YouthRegistrationApi')
+            _ = {
+                'name': 'Tên',
+                'phone': 'Số điện thoại',
+                'province': 'Tỉnh/TP',
+                'district': 'Quận/Huyện',
+                'dob': 'Ngày sinh',
+                'school': 'Trường',
+                'pupil_or_student': 'Học sinh hay sinh viên',
+                'email': 'Email',
+                'password': 'Mật khẩu',
+            }
+            key = str(e)[1:-1]
+            missing = _.get(key, key)
             return HttpResponse(json.dumps({
-                'messages': f'Thiêú {str(e)}',
+                'messages': f'Thiêú {missing}',
                 'error': True
             }), content_type='application/json', status=400)
 

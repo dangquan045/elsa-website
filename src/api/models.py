@@ -393,8 +393,8 @@ class Youth(models.Model):
 
     @classmethod
     def new(cls, data):
-        fields = ['name', 'phone', 'province', 'district',
-                  'dob', 'school', 'pupil_or_student',
+        fields = ['name', 'phone', 'province_id', 'district',
+                  'dob', 'school_id', 'pupil_or_student',
                   'email', 'external_id', 'is_new_user']
         model_data = {key: data[key] for key in fields}
         return cls.objects.create(**model_data)
