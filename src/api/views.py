@@ -152,12 +152,13 @@ class HealthChecker(View):
 class FPTGetCode(SmsService):
     def get_voucher(self, crm_id):
         try:
-            return CodID.objects.get(id=crm_id).voucher_code
+            _ = CodID.objects.get(id=crm_id)
+            return _.voucher_code, _.phone
         except:
-            return None
+            return None, None
 
-    def save_voucher(self, crm_id, voucher):
-        CodID.objects.update_or_create(id=crm_id, voucher_code=voucher)
+    def save_voucher(self, crm_id, voucher, phone):
+        CodID.objects.update_or_create(id=crm_id, voucher_code=voucher, phone=phone)
 
     def post(self, request):
         data = json.loads(request.body.decode('utf-8'))
@@ -186,8 +187,8 @@ class FPTGetCode(SmsService):
             return HttpResponse(json.dumps(
                 {"msg": "phone must be 10 digits"}), content_type='application/json', status=400)
 
-        voucher = self.get_voucher(deal_id)
-        if voucher:
+        voucher, phone = self.get_voucher(deal_id)
+        if voucher and phone and self.equal(phone_param, phone):
             return HttpResponse(json.dumps(
                 {'voucher': voucher}), content_type='application/json', status=200)
         subprefix = 'LI'
@@ -214,8 +215,12 @@ class FPTGetCode(SmsService):
             logger.warning(f"Can't get deal by deal_id: {deal_id}" )
             return HttpResponse(json.dumps(
                 {'msg': 'deal error'}), content_type='application/json', status=500)
+        if not self.equal(phone, phone_param):
+            logger.warning(f"{phone_param} from sms != phone on CRM: {phone}")
+            return HttpResponse(json.dumps(
+                {'msg': 'incorrect phone'}), content_type='application/json', status=500)
         if code and code != 'None':
-            self.save_voucher(deal_id, code)
+            self.save_voucher(deal_id, code, phone_param)
             return HttpResponse(json.dumps(
                 {'voucher': code}), content_type='application/json', status=200)
         try:
