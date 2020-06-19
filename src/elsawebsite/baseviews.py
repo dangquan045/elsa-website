@@ -509,6 +509,7 @@ class BasePaymentViewVN(MultiMembership, BasePaymentView):
             if method == 'cod':
                 vn_amount_order = amt
             else:
+                # TODO: discount code on base amount
                 _, vn_amount_order = self.get_base_amount(name, discount_code=discount_code, currency=self.currency)
                 if code:
                     vn_amount_order = round(code.apply_discount(vn_amount_order, name)[name])
