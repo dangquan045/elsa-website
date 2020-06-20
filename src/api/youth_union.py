@@ -151,7 +151,7 @@ class YouthRegistrationApi(View):
             school = data['school']
             data['school_id'] = school
             pupil_or_student = data['pupil_or_student']
-            is_new_user = True if data['is_new_user'] == 'new' else False
+            is_new_user = True if data['is_new_user'] == 'true' else False
             data['is_new_user'] = 'True'
             email = data['email']
             if is_new_user:
