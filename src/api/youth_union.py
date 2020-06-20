@@ -20,9 +20,9 @@ logger = logging.getLogger('logdna')
 
 class YouthUnionDashboard(View):
     def get(self, request):
-        data_province = list(YouthUnionStat.objects.filter(school_or_province='province').order_by('total')[:10].values())
-        data_school = list(YouthUnionStat.objects.filter(school_or_province='school').order_by('total')[:10].values())
-        data_college = list(YouthUnionStat.objects.filter(school_or_province='university').order_by('total')[:10].values())
+        data_province = list(YouthUnionStat.objects.filter(school_or_province='province').order_by('-total')[:10].values())
+        data_school = list(YouthUnionStat.objects.filter(school_or_province='school').order_by('-total')[:10].values())
+        data_college = list(YouthUnionStat.objects.filter(school_or_province='university').order_by('-total')[:10].values())
         total = YouthUnionStat.objects.filter(school_or_province='province').aggregate(Sum('total'))
         data = {
             'data_province': data_province,
