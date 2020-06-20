@@ -173,7 +173,11 @@ class YouthRegistrationApi(View):
                 'messages': f'Thiêú {missing}',
                 'error': True
             }), content_type='application/json', status=400)
-
+        except ValueError as e:
+            return HttpResponse(json.dumps({
+                'messages': str(e),
+                'error': True
+            }), content_type='application/json', status=400)
         if not (name and phone and email and province and district and school and pupil_or_student and dob):
             return HttpResponse(json.dumps({
                 'messages': 'Thiếu thông tin. Hãy điền tất cả các ô có dấu * (Bắt buộc)',
