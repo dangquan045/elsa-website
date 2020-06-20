@@ -99,6 +99,7 @@ class YouthRegistrationApi(View):
             TOKEN = settings.PRODUCTION_TOKEN
         headers = {"x-access-token": TOKEN, "X-Forwarded-For": user_ip, "cf-connecting-ip": user_ip}
         response = requests.post(LOGIN_URL, headers=headers, json=body)
+        logger.info(f'YouthRegistrationApi Login {response.status_code}{response.text}')
         if response.status_code == 200:
             return response.json()['profile']['external_id']
         elif 500 <= response.status_code < 600:  # 5xx
@@ -122,7 +123,10 @@ class YouthRegistrationApi(View):
             TOKEN = settings.PRODUCTION_TOKEN
         headers = {"x-access-token": TOKEN, "X-Forwarded-For": user_ip, "cf-connecting-ip": user_ip}
         response = requests.post(SIGNUP_URL, headers=headers, json=body)
+        logger.info(f'YouthRegistrationApi Signup {response.status_code}{response.text}')
         if response.status_code == 201:
+            if not response.json()['user_id']:
+                raise ValueError('Hệ thống tạm thời gián đoạn. Chúng tôi xin lỗi về sự bất tiện này. Xin bạn hãy quay lại sau.')
             return response.json()['user_id']
         elif response.status_code == 409:
             _error = 'Tài khoản email đã được sử dụng trước đây, vui lòng đăng nhập.'
