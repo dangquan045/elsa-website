@@ -152,13 +152,16 @@ class YouthRegistrationApi(View):
             data['school_id'] = school
             pupil_or_student = data['pupil_or_student']
             is_new_user = True if data['is_new_user'] == 'true' else False
-            data['is_new_user'] = 'True'
+            data['is_new_user'] = is_new_user
             email = data['email']
             if is_new_user:
                 password = data['password']
                 external_id = self.sign_up_user(email, password, data['user_ip'])
             else:
                 external_id = data['user_id']
+                if not external_id:
+                    logger.warning('YouthRegistrationApi user_id empty')
+                    raise ValueError('Hệ thống tạm thời gián đoạn. Chúng tôi xin lỗi về sự bất tiện này. Xin bạn hãy quay lại sau.')
             data['external_id'] = external_id
         except KeyError as e:
             logger.exception('YouthRegistrationApi')
