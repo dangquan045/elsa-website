@@ -89,6 +89,7 @@ class YouthRegistrationApi(View):
     def login_user(self, email, password, user_ip):
         body = {"email": email, "password": password,
                 "finish_onboard": False, "username": email}
+        logger.info(f'YouthRegistrationApi Login {body}')
         if settings.ENVIRON == 'DEV':
             SIGNUP_URL = settings.STAGING_SIGNUP_URL
             TOKEN = settings.DEVELOPMENT_TOKEN
@@ -113,6 +114,7 @@ class YouthRegistrationApi(View):
     def sign_up_user(self, email, password, user_ip):
         body = {"email": email, "password": password,
                 "finish_onboard": False, "username": email}
+        logger.info(f'YouthRegistrationApi Signup {body}')
         if settings.ENVIRON == 'DEV':
             SIGNUP_URL = settings.STAGING_SIGNUP_URL
             TOKEN = settings.DEVELOPMENT_TOKEN
@@ -208,7 +210,7 @@ class YouthRegistrationApi(View):
             return HttpResponse(json.dumps(
                 {'messages': "Thiếu thông tin", 'error': True}),
                 content_type='application/json', status=400)
-
+        logger.info(f'YouthRegistrationApi data {data}')
         # get google captcha
         if self.captcha and self.captcha_server:
             CAPTCHA_URL = settings.CAPTCHA_URL
