@@ -171,7 +171,7 @@ class FPTGetCode(SmsService):
         except Exception as e:
             logger.exception(f'{phone_param} COD SMS getcode missing deal_id')
             return HttpResponse(json.dumps(
-                {'msg': 'missing deal'}), content_type='application/json', status=500)
+                {'msg': 'missing deal'}), content_type='application/json', status=400)
 
         if not self.check_hash(
                 hash_param,
@@ -214,11 +214,11 @@ class FPTGetCode(SmsService):
         else:
             logger.warning(f"Can't get deal by deal_id: {deal_id}" )
             return HttpResponse(json.dumps(
-                {'msg': 'deal error'}), content_type='application/json', status=500)
+                {'msg': 'deal error'}), content_type='application/json', status=400)
         if not self.equal(phone, phone_param):
             logger.warning(f"{phone_param} from sms != phone on CRM: {phone}")
             return HttpResponse(json.dumps(
-                {'msg': 'incorrect phone'}), content_type='application/json', status=500)
+                {'msg': 'incorrect phone'}), content_type='application/json', status=400)
         if code and code != 'None':
             self.save_voucher(deal_id, code, phone_param)
             return HttpResponse(json.dumps(
@@ -228,15 +228,15 @@ class FPTGetCode(SmsService):
         except:
             logger.warning(f'{phone_param} crm amount error {amount}')
             return HttpResponse(json.dumps(
-                {'msg': 'amount error'}), content_type='application/json', status=500)
+                {'msg': 'amount error'}), content_type='application/json', status=400)
         if membership != membership_param:
             logger.warning(f"{phone_param} membership from sms: {membership_param} != membership on CRM: {membership}")
             return HttpResponse(json.dumps(
-                {'msg': 'membership error'}), content_type='application/json', status=500)
+                {'msg': 'membership error'}), content_type='application/json', status=400)
         if not self.equal(phone, phone_param):
             logger.warning(f"{phone_param} from sms != phone on CRM: {phone}")
             return HttpResponse(json.dumps(
-                {'msg': 'incorrect phone'}), content_type='application/json', status=500)
+                {'msg': 'incorrect phone'}), content_type='application/json', status=400)
         voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, amt, method='cod')
         voucher_list = self.list_from_dict(voucher_dict)
         voucher = ', '.join(voucher_list)
