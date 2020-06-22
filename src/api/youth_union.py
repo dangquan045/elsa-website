@@ -147,8 +147,42 @@ class YouthRegistrationApi(View):
             _error = 'Vui lòng thử lại mà không có ký tự đặc biệt trong mật khẩu của bạn'
             raise ValueError(_error)
 
+    @staticmethod
+    def password_check(passwd):
+        if type(passwd) != str:
+            raise ValueError('Mật khẩu phải là chuỗi ký tự')
+
+        if len(passwd) < 1:
+            raise ValueError('Mật khẩu không có ký tự')
+
+        if len(passwd) > 20:
+            raise ValueError('Mật khẩu dài hơn 20 ký tự')
+
+        # # if not any(char.isdigit() for char in passwd):
+        # #     print('Password should have at least one numeral')
+        # #     val = False
+        # #
+        # # if not any(char.isupper() for char in passwd):
+        # #     print('Password should have at least one uppercase letter')
+        # #     val = False
+        # #
+        # # if not any(char.islower() for char in passwd):
+        # #     print('Password should have at least one lowercase letter')
+        # #     val = False
+        #
+        # SpecialSym = ['$', '@', '#', '%']
+        # if not any(char in SpecialSym for char in passwd):
+        #     print('Password should have at least one of the symbols $@#')
+        #     val = False
+
     def form_check(self, data):
+        required_fields = ['name', 'phone', 'email', 'province',
+                           'district', 'school', 'pupil_or_student', 'dob']
+
         try:
+            for key in required_fields:
+                if key not in data or not data[key]:
+                    raise KeyError(key)
             name = data['name']
             phone = data['phone']
             province = data['province']
@@ -163,6 +197,7 @@ class YouthRegistrationApi(View):
             email = data['email']
             if is_new_user:
                 password = data['password']
+                self.password_check(password)
                 external_id = self.sign_up_user(email, password, data['user_ip'])
             else:
                 external_id = data['user_id']
@@ -196,7 +231,7 @@ class YouthRegistrationApi(View):
             }), content_type='application/json', status=400)
         if not (name and phone and email and province and district and school and pupil_or_student and dob):
             return HttpResponse(json.dumps({
-                'messages': 'Thiếu thông tin. Hãy điền tất cả các ô có dấu * (Bắt buộc)',
+                'messages': 'Thiếu thông tin. Hãy điền tất cả các ô',
                 'error': True
             }), content_type='application/json', status=400)
         try:
