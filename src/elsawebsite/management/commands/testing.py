@@ -21,5 +21,6 @@
 # from .tests.test_dhl_cronjob import Command
 # from .tests.test_payoo_order import Command
 # from .tests.test_signup_login import Command
-from .tests.test_api import Command
+# from .tests.test_api import Command
+from .tests.test_youth import Command
 
