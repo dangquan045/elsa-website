@@ -18,12 +18,19 @@ from elsawebsite.utils.throttling import real_ip
 logger = logging.getLogger('logdna')
 
 
+province_list = list(YouthUnionProvince.objects.all().values())
+province_dict = {item['code']: item['name'] for item in province_list}
+
+
 class YouthUnionDashboard(View):
     def get(self, request):
         data_province = list(YouthUnionStat.objects.filter(school_or_province='province').order_by('-total')[:10].values())
         data_school = list(YouthUnionStat.objects.filter(school_or_province='school').order_by('-total')[:10].values())
         data_college = list(YouthUnionStat.objects.filter(school_or_province='university').order_by('-total')[:10].values())
         total = YouthUnionStat.objects.filter(school_or_province='province').aggregate(Sum('total'))
+        for item in data_school:
+            _province_id = item['_id'].split('-')[0]
+            item['name'] = f"{item['name']} ({province_dict[_province_id]})"
         data = {
             'data_province': data_province,
             'data_school': data_school,

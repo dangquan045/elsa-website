@@ -398,7 +398,7 @@ class Youth(models.Model):
                   'email', 'external_id', 'is_new_user']
         model_data = {key: data[key] for key in fields}
         try:
-            return cls.objects.get(email=data['email'])
+            return cls.objects.get(external_id=data['external_id'])
         except cls.DoesNotExist:
             return cls.objects.create(**model_data)
 
