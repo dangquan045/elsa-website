@@ -96,6 +96,13 @@ class YouthRegistrationApi(View):
     def login_user(self, email, password, user_ip):
         body = {"email": email, "password": password,
                 "finish_onboard": False, "username": email}
+        return self._login_user(body, user_ip)
+
+    def login_user_facebook(self, facebook_token, user_ip):
+        body = {"facebook_token": facebook_token, "finish_onboard": False}
+        return self._login_user(body, user_ip)
+
+    def _login_user(self, body, user_ip):
         logger.info(f'YouthRegistrationApi Login {body}')
         if settings.ENVIRON == 'DEV':
             SIGNUP_URL = settings.STAGING_SIGNUP_URL
@@ -118,9 +125,7 @@ class YouthRegistrationApi(View):
             error = 'Không đúng email hoặc mật khẩu đăng nhập'
             raise ValueError(error)
 
-    def sign_up_user(self, email, password, user_ip):
-        body = {"email": email, "password": password,
-                "finish_onboard": False, "username": email}
+    def _sign_up_user(self, body, user_ip):
         logger.info(f'YouthRegistrationApi Signup {body}')
         if settings.ENVIRON == 'DEV':
             SIGNUP_URL = settings.STAGING_SIGNUP_URL
@@ -146,6 +151,15 @@ class YouthRegistrationApi(View):
         else:  # or response.status_code == 404
             _error = 'Vui lòng thử lại mà không có ký tự đặc biệt trong mật khẩu của bạn'
             raise ValueError(_error)
+
+    def sign_up_user(self, email, password, user_ip):
+        body = {"email": email, "password": password,
+                "finish_onboard": False, "username": email}
+        return self._sign_up_user(body, user_ip)
+
+    def sign_up_user_facebook(self, facebook_token, user_ip):
+        body = {"facebook_token": facebook_token, "finish_onboard": False}
+        return self._sign_up_user(body, user_ip)
 
     @staticmethod
     def password_check(passwd):
@@ -175,36 +189,12 @@ class YouthRegistrationApi(View):
         #     print('Password should have at least one of the symbols $@#')
         #     val = False
 
-    def form_check(self, data):
-        required_fields = ['name', 'phone', 'email', 'province',
-                           'district', 'school', 'pupil_or_student', 'dob']
-
+    def _form_check(self, required_fields, data, check_func):
         try:
             for key in required_fields:
                 if key not in data or not data[key]:
                     raise KeyError(key)
-            name = data['name']
-            phone = data['phone']
-            province = data['province']
-            data['province_id'] = province
-            district = data['district']
-            dob = data['dob']
-            school = data['school']
-            data['school_id'] = school
-            pupil_or_student = data['pupil_or_student']
-            is_new_user = True if data['is_new_user'] == 'true' else False
-            data['is_new_user'] = is_new_user
-            email = data['email']
-            if is_new_user:
-                password = data['password']
-                self.password_check(password)
-                external_id = self.sign_up_user(email, password, data['user_ip'])
-            else:
-                external_id = data['user_id']
-                if not external_id:
-                    logger.warning('YouthRegistrationApi user_id empty')
-                    raise ValueError('Hệ thống tạm thời gián đoạn. Chúng tôi xin lỗi về sự bất tiện này. Xin bạn hãy quay lại sau.')
-            data['external_id'] = external_id
+            check_func(data)
         except KeyError as e:
             logger.exception('YouthRegistrationApi')
             _ = {
@@ -215,7 +205,7 @@ class YouthRegistrationApi(View):
                 'dob': 'Ngày sinh',
                 'school': 'Trường',
                 'pupil_or_student': 'Học sinh hay sinh viên',
-                'email': 'Email',
+                'facebook_token': 'Xác nhận từ facebook (token)',
                 'password': 'Mật khẩu',
             }
             key = str(e)[1:-1]
@@ -229,19 +219,39 @@ class YouthRegistrationApi(View):
                 'messages': str(e),
                 'error': True
             }), content_type='application/json', status=400)
-        if not (name and phone and email and province and district and school and pupil_or_student and dob):
-            return HttpResponse(json.dumps({
-                'messages': 'Thiếu thông tin. Hãy điền tất cả các ô',
-                'error': True
-            }), content_type='application/json', status=400)
+
         try:
-            data['phone'] = self.check_format_phone(phone)
+            data['phone'] = self.check_format_phone(data['phone'])
         except ValueError:
             return HttpResponse(json.dumps({
                 'messages': 'Số điện thoại không đúng',
                 'error': True
             }), content_type='application/json', status=400)
         return False
+
+    def form_check(self, _data):
+        required_fields = ['name', 'phone', 'email', 'province',
+                           'district', 'school', 'pupil_or_student', 'dob']
+
+        def func(data):
+            data['province_id'] = data['province']
+            data['school_id'] = data['school']
+            is_new_user = True if data['is_new_user'] == 'true' else False
+            data['is_new_user'] = is_new_user
+            email = data['email']
+            if is_new_user:
+                password = data['password']
+                self.password_check(password)
+                external_id = self.sign_up_user(email, password, data['user_ip'])
+            else:
+                external_id = data.get('user_id')
+                if not external_id:
+                    logger.warning('YouthRegistrationApi user_id empty')
+                    raise ValueError(
+                        'Hệ thống tạm thời gián đoạn. Chúng tôi xin lỗi về sự bất tiện này. Xin bạn hãy quay lại sau.')
+            data['external_id'] = external_id
+
+        return self._form_check(required_fields, _data, func)
 
     def post(self, request):
         user_ip = real_ip(request)
@@ -276,8 +286,9 @@ class YouthRegistrationApi(View):
             return _
         try:
             _ = self.model.new(data)
-            content = EMAIL_CONTENT_VN.format(name=data['name'], link=deep_link)
-            email.send_mail_async(data['email'], 'Youth Union', content)
+            if 'email' in data:
+                content = EMAIL_CONTENT_VN.format(name=data['name'], link=deep_link)
+                email.send_mail_async(data['email'], 'Youth Union', content)
             self.send_sms(data['phone'], deep_link)
             instruction = 'Cảm ơn bạn đã tham gia, hãy làm theo hướng dẫn để tham dự chương trình.'
             return HttpResponse(json.dumps({
@@ -297,6 +308,26 @@ class YouthRegistrationApi(View):
                 'messages': 'Hệ thống tạm thời gián đoạn. Chúng tôi xin lỗi về sự bất tiện này. Xin bạn hãy quay lại sau.',
                 'error': True
             }), content_type='application/json', status=400)
+
+
+class YouthFacebookApi(YouthRegistrationApi):
+    def form_check(self, _data):
+        required_fields = ['name', 'phone', 'facebook_token', 'province',
+                           'district', 'school', 'pupil_or_student', 'dob']
+
+        def func(data):
+            data['province_id'] = data['province']
+            data['school_id'] = data['school']
+            is_new_user = True if data['is_new_user'] == 'true' else False
+            data['is_new_user'] = is_new_user
+            facebook_token = data['facebook_token']
+            if is_new_user:
+                external_id = self.sign_up_user_facebook(facebook_token, data['user_ip'])
+            else:
+                external_id = self.login_user_facebook(facebook_token, data['user_ip'])
+            data['external_id'] = external_id
+
+        return self._form_check(required_fields, _data, func)
 
 
 class YouthLoginApi(YouthRegistrationApi):
