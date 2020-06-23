@@ -373,8 +373,8 @@ class LCWardModel(models.Model):
 
 
 class Youth(models.Model):
-    email = models.CharField(max_length=200, primary_key=True)
-    external_id = models.CharField(max_length=200, unique=True)
+    email = models.CharField(max_length=200, null=True, blank=True)
+    external_id = models.CharField(max_length=200, primary_key=True)
     phone = models.CharField(max_length=20, null=True, blank=True)
     name = models.CharField(max_length=200, null=True, blank=True)
     score = models.FloatField(default=0)
@@ -396,7 +396,7 @@ class Youth(models.Model):
         fields = ['name', 'phone', 'province_id', 'district',
                   'dob', 'school_id', 'pupil_or_student',
                   'email', 'external_id', 'is_new_user']
-        model_data = {key: data[key] for key in fields}
+        model_data = {key: data.get(key, '') for key in fields}
         try:
             return cls.objects.get(external_id=data['external_id'])
         except cls.DoesNotExist:
