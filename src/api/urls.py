@@ -26,6 +26,7 @@ urlpatterns = [
 	url(r"^cron-unique-discount-code-cod$", views.ClearUsingCronCOD.as_view(), name="clear-using-flag"),
 	url(r"^download-ratio$", views.DownloadFileRatio.as_view(), name="download-ratio"),
 	url(r"^register-union$", youth_union.YouthRegistrationApi.as_view(), name="union-register"),
+	url(r"^register-union-facebook$", youth_union.YouthFacebookApi.as_view(), name="union-register-facebook"),
 	url(r"^login-union$", youth_union.YouthLoginApi.as_view(), name="union-login"),
 	url(r"^union-stat$", youth_union.YouthUnionDashboard.as_view(), name="union-stat"),
 	url(r"^union/province", youth_union.UnionProvinceView.as_view(), name="union-provinces"),
