@@ -15,6 +15,7 @@ from django.shortcuts import render
 
 from elsawebsite.discount_plan import DiscountSecond, DiscountFirst, PACKAGES
 from elsawebsite.utils.currency_format import two_decimal_number
+from elsawebsite.utils.payment_portal import PayPalTweak
 from .baseviews import BasePaymentView, BasePaymentViewVN
 from .utils import get_ip, get_device
 from .utils import fpt
@@ -398,7 +399,11 @@ class PayPal(NewPayPal):
         except Exception as e:
             pass
 
-        if request.GET.get('item_name') in PACKAGES:
+        item_number = request.GET.get('item_number')
+        if request.GET.get('item_name') in PACKAGES or request.GET.get('cm') or \
+                '-ELSASPEAK-' in item_number or \
+                settings.NON_ZOHO_PREFIX in item_number or \
+                PayPalTweak.paypal_sign in item_number:
             # Paypal using new method
             logger.info('user pay with new paypal method')
             return self.new_api(request, paypal_data)
