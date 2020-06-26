@@ -5,6 +5,7 @@ from django.http import (HttpResponse, HttpResponseRedirect, HttpResponseNotFoun
 import logging
 from django.conf import settings
 from django.contrib.gis.geoip2 import GeoIP2
+from django.urls import LocalePrefixPattern
 from geoip2.errors import AddressNotFoundError
 from django.utils import translation
 
@@ -25,6 +26,17 @@ ELSA_INFO = {
     'number_of_lessons_format': '1,500',
     'rating_point': '4.5',
     'number_of_rating_users': '71k',
+}
+
+COUNTRY_LANGUAGE_MAP = {
+    'VN': 'vi',
+    'JP': 'ja',
+    'IN': 'hi',
+    'TH': 'th',
+    'US': 'en',
+    'ES': 'es',
+    'ID': 'id',
+
 }
 
 
@@ -112,22 +124,18 @@ def set_lang(request, lang=''):
 
 
 def set_vi_language(request):
+    pattern = LocalePrefixPattern()
     is_set_session_lang = False
     try:
         if request.session[translation.LANGUAGE_SESSION_KEY]:
             is_set_session_lang = True
     except:
         pass
-    user_language = request.LANGUAGE_CODE
-
-    if not is_set_session_lang:
+    if is_set_session_lang or pattern.match(request.resolver_match.route):
+        user_language = request.LANGUAGE_CODE
+    else:
         country = get_ip(request)
-        if country == 'VN':
-            user_language = 'vi'
-        elif country == 'JP':
-            user_language = 'ja'
-        else:
-            user_language = 'en'
+        user_language = COUNTRY_LANGUAGE_MAP.get(country, 'en')
     translation.activate(user_language)
     request.session[translation.LANGUAGE_SESSION_KEY] = user_language
 

@@ -47,7 +47,7 @@ deep_link = 'https://share.elsanow.io/RmJc3Q3Mm7'
 EMAIL_CONTENT_VN = """
 Thân gửi {name}
 
-Chân thành cảm ơn bạn đã đăng kí tham dự chương trình YOUTH UNION. Dưới đây là link để bạn mở bài test.
+Chân thành cảm ơn bạn đã đăng kí tham dự chương trình YOUTH UNION. Dưới đây là link để bạn mở bài test trên điện thoại.
 
 {link}
 
