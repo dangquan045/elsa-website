@@ -1529,7 +1529,7 @@ msgstr "COMPRE ELSA PRO 1 MES"
 #: templates/vn/new_index_to_discount.html:385
 #: templates/vn/new_index_to_discount.html:1068
 msgid "ELSA Dictionary"
-msgstr "COMPRE ELSA PRO DE POR VIDA"
+msgstr "Diccionario ELSA"
 
 #: templates/vn/new_index_to_discount.html:386
 #: templates/vn/new_index_to_discount.html:1071
@@ -1562,10 +1562,8 @@ msgid "DO YOU KNOW"
 msgstr "¿SABÍA QUE"
 
 #: templates/vn/new_index_to_discount.html:448
-#, fuzzy, python-format
-#| msgid "People with advanced English communication skills have <br/>48%% higher income than those with basic English skills?"
 msgid "People with advanced English communication skills have <br/>48%% higher income than those with basic English skills?"
-msgstr "Las personas con habilidades avanzadas de comunicación en inglés <br/>ienen un 48% más de inggresos que aquellas con habilidades básicas de inglés?"
+msgstr "Pessoas que hablan inslés avançadas gauan <br/>48% más que personas que hablan inslés básico?"
 
 #: templates/vn/new_index_to_discount.html:451
 #: templates/vn/new_index_to_discount.html:458
@@ -1574,9 +1572,8 @@ msgid "Only 22%% of Vietnamese staff have high English proficiency?"
 msgstr ""
 
 #: templates/vn/new_index_to_discount.html:455
-#, fuzzy, python-format
 msgid "People with advanced English communication skills have 48%% higher income than those with basic English skills?"
-msgstr "Las personas con habilidades avanzadas de comunicación en inglés <br/>ienen un 48% más de inggresos que aquellas con habilidades básicas de inglés?"
+msgstr "Pessoas que hablan inslés avançadas gauan <br/>48% más que personas que hablan inslés básico?"
 
 #: templates/vn/new_index_to_discount.html:462
 #, python-format
@@ -1601,7 +1598,7 @@ msgstr "Se queda atrás en la globalización, pierde oportunidades de empleo o n
 
 #: templates/vn/new_index_to_discount.html:485
 msgid "Want to “pack up and go“ but scared of miscommunication while abroad?"
-msgstr "Quiere “coger las maletas e irse” pero tiene miedo que no le entiendan bien en el extranjero?"
+msgstr "Quiere hacer las maletas” pero tiene miedo que no le entiendan bien en el extranjero?"
 
 #: templates/vn/new_index_to_discount.html:493
 msgid "AND YOU WANT"
@@ -1618,11 +1615,11 @@ msgstr "Estudiar en cualquier momento, donde quiera y con un valor de coste ópt
 #: templates/vn/new_index_to_discount.html:505
 #, python-format
 msgid "Seize promotion opportunities; work for sizable companies or multinational corporations; increase income from 48%% - 100%%; make international sales calls for investment."
-msgstr "Aprovechar oportunidades de ascenso; trabajar para  mpresas importantes y multinacionales; aumentar sus ingresos hasta 48% - 100%; hacer llamadas de ventas internacionales para inversiones."
+msgstr "Aprovechar oportunidades de ascenso; trabajar para  empresas importantes y multinacionales; aumentar sus ingresos hasta 48% - 100%; hacer llamadas de ventas internacionales."
 
 #: templates/vn/new_index_to_discount.html:508
 msgid "Travel the world and explore new horizons across the continents."
-msgstr "llamadas de ventas internacionales para inversiones."
+msgstr "Viaje pelo mundo e explore novos horizontes."
 
 #: templates/vn/new_index_to_discount.html:516
 msgid "Don't be left behind, fulfill your dream with ELSA Speak!"
@@ -1636,11 +1633,11 @@ msgstr "No se quede atrás, ¡cumpla su sueño con ELSA Speak!"
 #: templates/vn/new_index_to_discount.html:538
 #: templates/vn/new_index_to_discount.html:578
 msgid "ELSA Speak is the world’s smartest English pronunciation coach that listens to the way language learners pronounce words, sentences or conversations to pinpoint exact errors and provide real-time, accurate feedback on their pronunciation mistakes with specific suggestions on how to improve."
-msgstr "ELSA Speak es el tutor de pronunciación en inglés más inteligente del mundo, que escucha la manera en la que estudiantes de inglés pronuncian palabras, frases o conversaciones con el fin de identificar errores exactos. Al mismo tiempo proporciona feedback exacto en tiempo real sobre los errores de pronunciación con sugerencias específicas indicando cómo mejorar."
+msgstr "ELSA Speak es el tutor de pronunciación en inglés más inteligente del mundo, que escucha la manera en la que estudiantes de inglés pronuncian palabras, frases o conversaciones con el fin de identificar errores exactos. Al mismo tiempo proporciona feedback tiempo real sobre los errores de pronunciación con sugerencias específicas indicando cómo mejorar."
 
 #: templates/vn/new_index_to_discount.html:551
 msgid "Powered by proprietary state-of-the-art<br/>Artificial Intelligence (AI) and speech<br/>recognition technology."
-msgstr "​Impulsado por propia e innovadora tecnología de reconocimiento de voz e Inteligencia Artificial (IA)."
+msgstr "​Impulsado por nuestra propia e innovadora tecnología de reconocimiento de voz e Inteligencia Artificial (IA)."
 
 #: templates/vn/new_index_to_discount.html:566
 #: templates/vn/new_index_to_discount.html:606
@@ -1709,7 +1706,7 @@ msgstr "Diez minutos diarios"
 
 #: templates/vn/new_index_to_discount.html:706
 msgid "Repeat step 2, ten minutes a day, at a familiar time frame"
-msgstr "Repita paso 2, diez minutos al día, durante una franja horaria que le resulte cómoda"
+msgstr "Practique diez minutos al día, durante una franja horaria que le resulte cómoda"
 
 #: templates/vn/new_index_to_discount.html:717
 msgid "Feel completely new confidence"
@@ -1721,7 +1718,7 @@ msgstr "Aproveche oportunidades para aumentar el éxito en su carrera profesiona
 
 #: templates/vn/new_index_to_discount.html:736
 msgid "Dream to speak English well - at your fingertips with ELSA every day!"
-msgstr "Con ELSA, soñar con hablar bien en inglés está a su alcance todos los días"
+msgstr "Con ELSA, soñar con hablar bien en inglés está a su alcance"
 
 #: templates/vn/new_index_to_discount.html:749
 msgid "HEAR FROM OUR USERS"

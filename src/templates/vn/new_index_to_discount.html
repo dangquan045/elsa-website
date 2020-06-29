@@ -1056,17 +1056,7 @@
 													<section id="checklist" style="margin-left: -20px; margin-top: 20px; padding-bottom: 17px;">
 														<ul style="text-align:left;">
 															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">
-																{% if LANGUAGE_CODE == 'es' %}
-																	{% if member == 'one_year_credit'%}
-																		{% trans "BUY ELSA PRO 1 YEAR"%}
-																	{% elif  member == "three_months_credit" %}
-																		{% trans "BUY ELSA PRO 3 MONTHS"%}
-																	{% elif  member == "one_month_credit" %}
-																		{% trans "BUY ELSA PRO 1 MONTH"%}
-																	{%endif%}
-																{% else %}
-																	{% trans "ELSA Dictionary" %}
-																{%endif%}
+																{% trans "ELSA Dictionary" %}
 															</li>
 															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">{% trans "The lessons are always updated" %}</li>
 															<li style="list-style: none; background-image: url({% static "assets/img/logos/prime-done.png" %}); background-position: left; background-size: 20px; background-repeat: no-repeat; padding: 8px 0 8px 25px;">{{elsa_info.number_of_lessons_format}}+ {% trans "lessons covering 37 topics" %}</li>
