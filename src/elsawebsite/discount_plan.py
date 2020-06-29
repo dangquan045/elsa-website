@@ -140,6 +140,10 @@ class Plans:
                                discount_percent=create_info([79, 0, 0, 0, 0]),
                                discount_prices=create_info([98.99, 44.99, 33.99, 13.99, 5.99])
                                )
+        self.register_new_plan('INFBR', 'GLOBAL',
+                               discount_percent=create_info([79, 0, 0, 0, 0]),
+                               discount_prices=create_info([98.99, 44.99, 33.99, 13.99, 5.99])
+                               )
 
         self.register_new_plan('STUDENTVN', 'INFVN')
         self.register_new_plan('STUDENTID', 'INFID')
@@ -192,6 +196,11 @@ class Plans:
                                 discount_prices=create_info([98.99, 44.99, 33.99, 13.99, 5.99])
                             )
         self.register_new_plan('AFFES', 'GLOBALAFF', 
+                                discount_percent=create_info([79, 0, 0, 0, 0]),
+                                discount_prices=create_info([98.99, 44.99, 33.99, 13.99, 5.99])
+                            )
+
+        self.register_new_plan('AFFBR', 'GLOBALAFF', 
                                 discount_percent=create_info([79, 0, 0, 0, 0]),
                                 discount_prices=create_info([98.99, 44.99, 33.99, 13.99, 5.99])
                             )
