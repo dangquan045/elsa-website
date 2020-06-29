@@ -824,7 +824,7 @@
 			</div>
 		</div>
 	</section>
-	{% if LANGUAGE_CODE != 'es' %}
+	{% if LANGUAGE_CODE != 'es' and LANGUAGE_CODE != 'br' %}
 	{% if lead_source != 'AFF' %}
 		{% include "vn/payment/section/FAQ_section.html" %}
 	{% endif %}
