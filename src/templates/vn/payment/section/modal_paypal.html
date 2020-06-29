@@ -1,4 +1,5 @@
 {% load i18n %} 
+<input hidden type="text" id="crm_id" value="">
 <div class="modal fade" id="js-elsa-upgrade" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content">
@@ -124,7 +125,8 @@
                 'lead_source': "{{lead_source|default:''}}",
                 'membership': membership,
                 'price': price,
-                'method': 'paypal'
+                'method': 'paypal',
+                'crm_id': $('#crm_id').val(),
             },
             function(data, status, xhr) {
                 // alert(data);

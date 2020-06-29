@@ -5,6 +5,8 @@ It is expected to using only NewPayment views (and its child views) and remove o
 import datetime
 import json
 import logging
+from urllib import parse
+
 import requests
 import urllib
 import hashlib
@@ -22,13 +24,15 @@ from django.conf import settings
 from django.views.decorators.http import require_GET
 
 from elsawebsite.discount_plan import DiscountSecond, DiscountFirst
+from elsawebsite.landing_views import LandingPageAffiliate
 from elsawebsite.utils.currency_format import two_decimal_number
-from zohoelsa.models import Leads
+from zohoelsa.models import Leads, LeadsGlobal
 # from discount.models import DiscountCode
 from .baseviews import BaseLeadView, BaseView, BaseLead, MultiMembership
 from .utils import zoho, payment_portal
 from helper import profile as pf
-from elsawebsite.utils import ELSA_INFO
+from elsawebsite.utils import ELSA_INFO, get_ip
+
 DEFAULT_PREFIX = 'TELVI'
 
 class TestLog:
@@ -347,6 +351,7 @@ class PayooForm(BaseLeadView):
                                                                   email, record_id, discount_code, data_type=_type)
                                        ), content_type='application/json')
 
+
 class PayooQRCode(BaseLeadView):
     http_method_names = ['get']
     get_api = 'gen payoo params qr'
@@ -367,6 +372,7 @@ class PayooQRCode(BaseLeadView):
             email, record_id, discount_code, data_type=_type
             )
         return HttpResponse(json.dumps(payoo_qr), content_type='application/json')
+
 
 class PaymentDeal(BaseLead):
     http_method_names = ['get']
@@ -545,37 +551,42 @@ class ValidatePayment(BaseView):
             })
 
 
-class AjaxGlobalLead(BaseLead):
+class AjaxGlobalLead(BaseLead, LandingPageAffiliate):
+    def search_to_json(self, s):
+        try:
+            return dict(parse.parse_qsl(parse.urlsplit(s).query))
+        except:
+            return {}
+
+    def create_lead_global(self, crm_id, currency, country, lead_source, discount_code, membership,
+                           search, email, name, phone, gclid_field):
+        data = self.search_to_json(search)
+        leadGlobal = LeadsGlobal(
+            email=email, name=name, phone=phone, membership=membership, lead_source=lead_source,
+            country=country, discount_code=discount_code, search=search[:300],
+            gclid_field=gclid_field, data=data, crm_id=crm_id
+        )
+        try:
+            logger.info(f"Sync lead to database {leadGlobal.email}")
+            leadGlobal.save()
+        except Exception as e:
+            logger.error(f"Fail sync lead to database {str(e)}")
+
+        return leadGlobal
+
     def post(self, request):
         email = request.POST.get('email', '')
         membership = request.POST.get('membership', '')
         name = request.POST.get('name', '')
         phone = request.POST.get('phone', '')
         lead_source = request.POST.get('lead_source', '')
-        facebook_adset = request.POST.get('facebook_adset', '')
         discount_code = request.POST.get('discount_code', self.prefix_default)
         gclid_field = request.POST.get('gclid_field', '')
-
-        utm_source = request.POST.get('source', '')
-        utm_campaign = request.POST.get('campaign', '')
-        utm_content = request.POST.get('content', '')
-        utm_term = request.POST.get('term', '')
-        new_param = {
-            'campaign_id': request.POST.get('campaign_id'),
-            'adset_id': request.POST.get('adset_id'),
-            'ads_id': request.POST.get('ad_id'),
-        }
-
-        email = settings.DEFAULT_USER_EMAIL if not re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)", email) else email
-        logger.info("{} purchased {} from {} through facebook_adset {} with discount_code {}. Campaign: {}".format(email,
-                    membership, utm_source, facebook_adset, discount_code, utm_campaign))
-
-        # lead = self.check_phone_submit(phone, lead_source)
-        # if lead:
-        #     self.update_lead_package(lead, membership)
-        #     return HttpResponse(json.dumps({'record_id': lead.id}), content_type='application/json')
-            # save lead global to database
-        lead = self.create_lead_global(email, lead_source, membership, name, phone,
-                                         facebook_adset, utm_source, utm_campaign, utm_content, utm_term,
-                                         gclid_field, **new_param)
-        return HttpResponse(json.dumps({'record_id': lead.email}), content_type='application/json')
+        search = request.POST.get('search', '')
+        currency = request.POST.get('currency', 'usd')
+        country = get_ip(request)
+        crm_id = request.POST.get('crm_id')
+        if not crm_id:
+            crm_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
+        lead = self.create_lead_global(crm_id, currency, country, lead_source, discount_code, membership, search, email, name, phone, gclid_field)
+        return HttpResponse(json.dumps({'record_id': crm_id}), content_type='application/json')

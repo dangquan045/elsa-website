@@ -16,6 +16,7 @@ from django.shortcuts import render
 from elsawebsite.discount_plan import DiscountSecond, DiscountFirst, PACKAGES
 from elsawebsite.utils.currency_format import two_decimal_number
 from elsawebsite.utils.payment_portal import PayPalTweak
+from zohoelsa.models import LeadsGlobal
 from .baseviews import BasePaymentView, BasePaymentViewVN
 from .utils import get_ip, get_device
 from .utils import fpt
@@ -245,10 +246,24 @@ class NewPayPal(BasePaymentView):
             else:
                 vnd_amount = self.convert_usd_to_vnd(usd_amount)
                 zoho.convert_lead_to_deal(crm_id, 'Paypal', vnd_amount, name, self.list_from_dict(voucher_dict))
+        if lead_source == 'AFF':
+            try:
+                discount_price, list_price = DiscountFirst(discount_code, currency).get_price_info(amt, membership)
+            except:
+                discount_price, list_price = 0, 0
+            self.update_lead_global(membership, crm_id, tx, paypal_data, discount_price, list_price, price_reducing_code, self.list_from_dict(voucher_dict))
         return render(request, page_template,
                       {"voucher_list": self.list_from_dict(voucher_dict),  # can add membership in language specified
                        "customer_email": customer_email, 'name': name, 'discount_code': discount_code, 'method': 'paypal',
                        'lead_source': lead_source, 'transaction_id': tx, 'amount': amt})
+
+    @pf.run_async_in_thread
+    def update_lead_global(self, membership, crm_id, tx, paypal_data, discount_price, list_price, price_reducing_code, voucher_list):
+        voucher = ', '.join(voucher_list)
+        LeadsGlobal.objects.filter(crm_id=crm_id).update(paypal_tx=tx[:30], paypal_data=paypal_data,
+                                                         list_price=list_price, discount_price=discount_price,
+                                                         discount_second_code=price_reducing_code,
+                                                         voucher=voucher[:30], membership=membership)
 
 
 @log_api_method_paypal
