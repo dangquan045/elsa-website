@@ -181,15 +181,9 @@ let saveLeadGlobal = function(email) {
         membership: $('input[name="membership"]').val(),
         discount_code: $('input[name="discount_code"]').val(),
         lead_source: $('input[name="lead_source"]').val(),
-        source: $('input[name="source"]').val(),
-        facebook_adset: $('input[name="facebook_adset"]').val(),
-        campaign: $('input[name="campaign"]').val(),
-        term: $('input[name="term"]').val(),
-        content: $('input[name="content"]').val(),
-        campaign_id: $('input[name="campaign_id"]').val(),
-        adset_id: $('input[name="adset_id"]').val(),
-        ad_id: $('input[name="ad_id"]').val(),
-        adset_id: $('input[name="adset_id"]').val(),
+        search: $('input[name="search"]').val(),
+        language_current: $('input[name="language_current"]').val(),
+        currency: $('input[name="currency"]').val(),
     };
     $.ajax({
         type: "POST",
@@ -199,6 +193,7 @@ let saveLeadGlobal = function(email) {
         success: function (result) {
             $("#submit_lead").button('reset');
             if (result.record_id) {
+                $('#crm_id').val(result.record_id);
                 paypal($('input[name="package_current"]').val());
             }else{
                 var html_error = '<div class="alert alert-danger">' +
