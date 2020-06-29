@@ -147,7 +147,9 @@ class LandingPageDiscount(BaseLandingView):
         'en': 'INFEN',
         'ja': 'INFJA',
         'id': 'INFID',
-        'hi': 'INFIN'
+        'hi': 'INFIN',
+        'es': 'INFES',
+        'br': 'INFBR'
     }
     memberships = ("lifetime_membership", "one_year_credit", "six_months_credit", "three_months_credit")
     memberships_lang = {
@@ -192,6 +194,7 @@ class LandingPageAffiliate(LandingPageDiscount):
         'ja': 'AFFJA',
         'id': 'AFFID',
         'es': 'AFFES',
+        'br': 'AFFBR',
     }
     url = '/aff'
 
