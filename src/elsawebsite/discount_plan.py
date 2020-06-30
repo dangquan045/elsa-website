@@ -28,6 +28,11 @@ ORDER_DESCRIPTION = {
         "lifetime_membership": 'ELSA PRO: membresía de por vida',
         "one_year_credit": 'ELSA PRO: membresía de 1 año',
     },
+    'br': {
+        "one_year_credit": 'ELSA PRO: Assinatura de 1 ano',
+        "three_months_credit": 'ELSA PRO: Assinatura de 3 meses',
+        "one_month_credit": 'ELSA PRO: Assinatura de 1 mês',
+    },
     'hi': {_: _.replace('_', ' ').capitalize()  for _ in PACKAGES},
 }
 
@@ -52,7 +57,8 @@ class Plans:
         'usd': 'GLOBAL',
         'thb': 'BDSEACTH',
         'jpy': 'BASEJA',
-        'Rp': 'BASEID'
+        'Rp': 'BASEID',
+        'brl': 'BASEBR'
     }
 
     ALL_DISCOUNT_PLAN = {
@@ -122,6 +128,13 @@ class Plans:
             'discount_percent': create_info([79, 0, 0, 0, 0]),
             'discount_prices': create_info([98.99, 74.99, 33.99, 25.99, 11.99]),
         },
+        'BASEBR': {
+            'lang': 'br',
+            'currency': 'brl',
+            'base_prices': create_info([2674.98, 234.90, 183.69, 73.90, 31.90]),
+            'discount_percent': create_info([0, 0, 0, 0, 0]),
+            'discount_prices': create_info([2674.98, 234.90, 183.69, 73.90, 31.90]),
+        },
     }
 
     def __init__(self):
@@ -140,10 +153,7 @@ class Plans:
                                discount_percent=create_info([79, 0, 0, 0, 0]),
                                discount_prices=create_info([98.99, 44.99, 33.99, 13.99, 5.99])
                                )
-        self.register_new_plan('INFBR', 'GLOBAL',
-                               discount_percent=create_info([79, 0, 0, 0, 0]),
-                               discount_prices=create_info([98.99, 44.99, 33.99, 13.99, 5.99])
-                               )
+        self.register_new_plan('INFBR', 'BASEBR')
 
         self.register_new_plan('STUDENTVN', 'INFVN')
         self.register_new_plan('STUDENTID', 'INFID')
@@ -200,10 +210,7 @@ class Plans:
                                 discount_prices=create_info([98.99, 44.99, 33.99, 13.99, 5.99])
                             )
 
-        self.register_new_plan('AFFBR', 'GLOBALAFF', 
-                                discount_percent=create_info([79, 0, 0, 0, 0]),
-                                discount_prices=create_info([98.99, 44.99, 33.99, 13.99, 5.99])
-                            )
+        self.register_new_plan('AFFBR', 'BASEBR')
 
         self.register_new_plan('WEBENPRO', 'GLOBAL',
                                 discount_percent=create_info([79, 0, 0, 0, 0]),
