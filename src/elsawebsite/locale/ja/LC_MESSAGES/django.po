@@ -2432,3 +2432,15 @@ msgstr "の方が自信を持って話せるようになリました"
 #~ msgstr ""
 #~ "ELSAは本当に最高のアプリです。ELSAのレッスンで英会話スキルが日々上達するの"
 #~ "が実感できます！"
+
+#: templates/pages/covid19-thankyou.html:95
+msgid "Thank you for joining “Keep learning with ELSA”"
+msgstr "ELSAと一緒に学ぶ “のプログラムにご参加いただきありがとうございました。”"
+
+#: templates/pages/covid19-thankyou.html:100
+msgid "Although the campaign has ended, you can still download for free and enjoy thousands of lessons using our state-of-the-art voice recognition technology."
+msgstr "キャンペーンは終了しましたが、引き続き、無料でダウンロードでき、最新の音声認識技術を使った数千回のレッスンを楽しむことができます。"
+
+#: templates/pages/covid19-thankyou.html:141
+msgid "We wish you and your family safe and sound!"
+msgstr "先を見通しづらい状況につき、引き続きご自愛ください。"
