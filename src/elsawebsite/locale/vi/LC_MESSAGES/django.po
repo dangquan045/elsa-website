@@ -2504,3 +2504,15 @@ msgstr "Tự tin hơn"
 #~ msgstr ""
 #~ "Hiệu quả bất ngờ! 27 giờ học cùng ELSA tương đương với một học kỳ học ngữ "
 #~ "âm và nói tiếng Anh tại một trường đại học ở Mỹ!"
+
+#: templates/pages/covid19-thankyou.html:95
+msgid "Thank you for joining “Keep learning with ELSA”"
+msgstr "Cảm ơn quý học viên đã tham dự chương trình “Học tiếng Anh tại nhà mùa Corona” cùng ELSA Speak"
+
+#: templates/pages/covid19-thankyou.html:100
+msgid "Although the campaign has ended, you can still download for free and enjoy thousands of lessons using our state-of-the-art voice recognition technology."
+msgstr "Tuy cơ hội nhận quà đã kết thúc, nhưng bạn vẫn có thể tải miễn phí ELSA Speak để trải nghiệm hàng ngàn bài học và công nghệ độc quyền từ ELSA nhé."
+
+#: templates/pages/covid19-thankyou.html:141
+msgid "We wish you and your family safe and sound!"
+msgstr "Chúc bạn và người thân của mình được khỏe mạnh và bình an!"

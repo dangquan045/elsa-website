@@ -498,7 +498,7 @@ class LandingCovid19PartnerEDU2View(LandingCovid19AllView):
 class LandingCovid19GlobalView(LandingCovid19AllView):
     # TODO: captcha for sms form
     captcha = True
-    _template = 'pages/covid19-global.html'
+    _template = 'pages/covid19-thankyou.html'
     lang = 'en'
     teach_google_form = 'https://docs.google.com/forms/d/e/1FAIpQLSdDs5fJbd81fdRFIuP95R94uCZnyXfSL2CG5Hmma03LOUxJ-g/viewform'
     google_form = 'https://docs.google.com/forms/d/e/1FAIpQLSc-XT5Mw5jc8CRuWif2nXigYDKN6Ckpz7MbUwFUokcSLDOLWw/viewform'

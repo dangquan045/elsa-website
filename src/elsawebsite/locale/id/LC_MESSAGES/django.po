@@ -2334,3 +2334,15 @@ msgstr "merasa lebih percaya diri"
 
 #~ msgid "+ users %(number)s from 101 countries"
 #~ msgstr "Digunakan oleh %(number)s pengguna dari 101 negara"
+
+#: templates/pages/covid19-thankyou.html:95
+msgid "Thank you for joining “Keep learning with ELSA”"
+msgstr "Terima kasih sudah mengikuti “Keep Learning with ELSA”"
+
+#: templates/pages/covid19-thankyou.html:100
+msgid "Although the campaign has ended, you can still download for free and enjoy thousands of lessons using our state-of-the-art voice recognition technology."
+msgstr "Walaupun kegiatan telah berakhir, Anda masih bisa mengunduh secara gratis dan menikmati ribuan pelajaran menggunakan teknologi pengenal suara kami"
+
+#: templates/pages/covid19-thankyou.html:141
+msgid "We wish you and your family safe and sound!"
+msgstr "Kami berharap Anda dan keluarga Anda tetap aman dimanapun berada!"
