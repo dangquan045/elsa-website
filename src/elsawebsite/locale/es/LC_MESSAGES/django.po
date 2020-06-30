@@ -1563,7 +1563,7 @@ msgstr "¿SABÍA QUE"
 
 #: templates/vn/new_index_to_discount.html:448
 msgid "People with advanced English communication skills have <br/>48%% higher income than those with basic English skills?"
-msgstr "Pessoas que hablan inslés avançadas gauan <br/>48% más que personas que hablan inslés básico?"
+msgstr "Personas que hablan inglés avanzado ganan <br/>48% más que personas que hablan inglés básico?"
 
 #: templates/vn/new_index_to_discount.html:451
 #: templates/vn/new_index_to_discount.html:458
@@ -1573,7 +1573,7 @@ msgstr ""
 
 #: templates/vn/new_index_to_discount.html:455
 msgid "People with advanced English communication skills have 48%% higher income than those with basic English skills?"
-msgstr "Pessoas que hablan inslés avançadas gauan <br/>48% más que personas que hablan inslés básico?"
+msgstr "Personas que hablan inglés avanzado ganan <br/>48% más que personas que hablan inglés básico?"
 
 #: templates/vn/new_index_to_discount.html:462
 #, python-format
@@ -1598,7 +1598,7 @@ msgstr "Se queda atrás en la globalización, pierde oportunidades de empleo o n
 
 #: templates/vn/new_index_to_discount.html:485
 msgid "Want to “pack up and go“ but scared of miscommunication while abroad?"
-msgstr "Quiere hacer las maletas” pero tiene miedo que no le entiendan bien en el extranjero?"
+msgstr "“Quiere hacer las maletas” pero tiene miedo que no le entiendan bien en el extranjero?"
 
 #: templates/vn/new_index_to_discount.html:493
 msgid "AND YOU WANT"
@@ -1619,7 +1619,7 @@ msgstr "Aprovechar oportunidades de ascenso; trabajar para  empresas importantes
 
 #: templates/vn/new_index_to_discount.html:508
 msgid "Travel the world and explore new horizons across the continents."
-msgstr "Viaje pelo mundo e explore novos horizontes."
+msgstr "Viajar el mundo y explorar nuevos horizontes."
 
 #: templates/vn/new_index_to_discount.html:516
 msgid "Don't be left behind, fulfill your dream with ELSA Speak!"
@@ -1633,7 +1633,7 @@ msgstr "No se quede atrás, ¡cumpla su sueño con ELSA Speak!"
 #: templates/vn/new_index_to_discount.html:538
 #: templates/vn/new_index_to_discount.html:578
 msgid "ELSA Speak is the world’s smartest English pronunciation coach that listens to the way language learners pronounce words, sentences or conversations to pinpoint exact errors and provide real-time, accurate feedback on their pronunciation mistakes with specific suggestions on how to improve."
-msgstr "ELSA Speak es el tutor de pronunciación en inglés más inteligente del mundo, que escucha la manera en la que estudiantes de inglés pronuncian palabras, frases o conversaciones con el fin de identificar errores exactos. Al mismo tiempo proporciona feedback tiempo real sobre los errores de pronunciación con sugerencias específicas indicando cómo mejorar."
+msgstr "ELSA Speak es el tutor de pronunciación en inglés más inteligente del mundo, que escucha la manera en la que estudiantes de inglés pronuncian palabras, frases o conversaciones con el fin de identificar errores exactos. Al mismo tiempo proporciona feedback en tiempo real sobre los errores de pronunciación con sugerencias específicas indicando cómo mejorar."
 
 #: templates/vn/new_index_to_discount.html:551
 msgid "Powered by proprietary state-of-the-art<br/>Artificial Intelligence (AI) and speech<br/>recognition technology."
