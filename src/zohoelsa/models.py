@@ -3,6 +3,8 @@ from django.utils import timezone
 from django.db import models
 import datetime
 
+from social_django.fields import JSONField
+
 
 class Token(models.Model):
 
@@ -70,26 +72,27 @@ class LeadsFake(models.Model):
 	def __str__(self):
 		return self.email
 
+
 class LeadsGlobal(models.Model):
+	crm_id = models.CharField(max_length=300, unique=True, null=True)
 	membership = models.CharField(max_length=300, null=True)
 	name = models.CharField(max_length=30, null=True)
 	email = models.CharField(max_length=50)
 	phone = models.CharField(max_length=11, null=True)
 	lead_source = models.CharField(max_length=30)
-	country = models.CharField(max_length=2, null=True)
-	address = models.CharField(max_length=100, null=True)
-	CRMID = models.CharField(max_length=100, null=True)
-	deal_id = models.CharField(max_length=100, blank=True, null=True)
-	utm_source = models.CharField(max_length=100, null=True)
-	utm_campaign = models.CharField(max_length=100, null=True)
-	utm_term = models.CharField(max_length=100, null=True)
-	utm_content = models.CharField(max_length=100, null=True)
-	facebook_adset = models.CharField(max_length=100, null=True)
+	country = models.CharField(max_length=5, null=True)
 	discount_code = models.CharField(max_length=20, null=True)
+	search = models.CharField(max_length=300, null=True)
+	data = JSONField(null=True, blank=True)
+	gclid_field = models.CharField(max_length=50, null=True)
+	voucher = models.CharField(max_length=30, null=True)
+	paypal_tx = models.CharField(max_length=30, null=True)
+	paypal_data = JSONField(null=True, blank=True)
+	list_price = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+	discount_price = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+	discount_second_code = models.CharField(max_length=30, null=True)
 	created = models.DateTimeField(auto_now_add=True)
 	updated = models.DateTimeField(auto_now=True)
-	extra_col = models.CharField(max_length=300, null=True)
-	extra_crmid = models.CharField(max_length=1000, null=True)
 
 	def __str__(self):
 		return self.email

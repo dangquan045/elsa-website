@@ -282,6 +282,12 @@ class DiscountFirst:
             return False
         return price
 
+    def get_price_info(self, amt, membership):
+        _ = self.get(membership)
+        if self.currency == 'usd' and 'usd' in self.plan:
+            return _['usd'], _['base_usd']
+        return _['discount_price'], _['base_price']
+
     def re_calulate_discount(self, amt, membership):
         _ = self.get(membership)
         if self.currency == 'usd' and 'usd' in self.plan:

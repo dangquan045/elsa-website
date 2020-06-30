@@ -835,7 +835,7 @@
 			{% if lead_source != 'Affiliate' %}
 			<div class="row justify-content-center">
 				<div class="form-holder col-md-10 col-md-offset-1 col-xs-12">
-						<form id="payment-form" action="{{payment_url|default:'/new-payment'}}" method="POST">
+					<form id="payment-form" action="{{payment_url|default:'/new-payment'}}" method="POST">
 						<div class="row" style="margin-bottom: 10px;">
 							<div class="col-md-12 col-xs-12 pull-right text-center">
 								<center>
@@ -1078,7 +1078,7 @@
 								</div>
 							</div>
 								<!-- NAME/NUMBER/EMAIL FORM -->
-							{% if LANGUAGE_CODE == 'vi' %}
+						{% if LANGUAGE_CODE == 'vi' %}
 							<div class="row" id="register-form">
 								<div class="col-md-12 col-xs-12">		
 									<div id="info-form">
@@ -1093,18 +1093,18 @@
 							</div>
                             <div class="row" >
 								<div id="msg-err" class="col-md-12 "></div>
-							{% include "vn/payment/section/payment_info.html" %}
-						</div>
-						<div class="row text-center buttonfinal">
+								{% include "vn/payment/section/payment_info.html" %}
+							</div>
+							<div class="row text-center buttonfinal">
 
-							<button type="button" class="btn buttonred final btn-register" id="load" style="width: 200px;" data-loading-text="<i class='fa fa-circle-o-notch fa-spin'></i> Đang xử lý">
-                                {% trans "REGISTER NOW" %}
-                            </button>
-							<br/><br/><br/>
-							<p class="note">
-								{% trans "With ELSA Speak, anyone can speak English" %}
-							</p>
-						</div>
+								<button type="button" class="btn buttonred final btn-register" id="load" style="width: 200px;" data-loading-text="<i class='fa fa-circle-o-notch fa-spin'></i> Đang xử lý">
+									{% trans "REGISTER NOW" %}
+								</button>
+								<br/><br/><br/>
+								<p class="note">
+									{% trans "With ELSA Speak, anyone can speak English" %}
+								</p>
+							</div>
 						{% endif %}
 						{% if lead_source == 'AFF' and LANGUAGE_CODE != 'vi' %}
 							<div class="row" id="register-form">

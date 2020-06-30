@@ -150,23 +150,6 @@ class BaseView(View):
             logger.error(f"Fail sync lead to database {lead.id}")
 
         return lead
-    
-    @staticmethod
-    def create_lead_global(email, lead_source, membership='', name='', phone='',
-                             facebook_adset='', utm_source='', utm_campaign='', utm_content='', utm_term='',
-                             gclid_field='', **kwargs):
-        leadGlobal = LeadsGlobal(
-            email=email, name=name, phone=phone, membership=membership, lead_source=lead_source,
-            utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign,
-            utm_content=utm_content, utm_term=utm_term, extra_col=json.dumps(kwargs), CRMID=kwargs.get('CRMID', '')
-        )
-        try:
-            logger.info(f"Sync lead to database {leadGlobal.email}")
-            leadGlobal.save()
-        except Exception as e:
-            logger.error(f"Fail sync lead to database {str(e)}")
-
-        return leadGlobal
 
     @staticmethod
     def create_lead_fake(crm_id_fake, name, phone, email, lead_source, membership,

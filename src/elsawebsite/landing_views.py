@@ -75,7 +75,7 @@ class BaseLandingView(BaseView):
         return discoun_first.plan
 
     def get_lead_source(self, request):
-        return request.GET.get('lead_source', self.lead_source) if settings.ENVIRON == 'PROD' else 'DEV-TEST'
+        return request.GET.get('lead_source', self.lead_source) #if settings.ENVIRON == 'PROD' else 'DEV-TEST'
 
     def get(self, request):
         set_lang(request, self.lang)
@@ -86,6 +86,7 @@ class BaseLandingView(BaseView):
         return render(request, self.get_template, {**self.get_basic_param(request),
                                                    **self.get_extra_param(request),
                                                     # -----------------------------
+                                                    'environ': settings.ENVIRON,
                                                     'discount_code': discount_code,
                                                     'lead_source': lead_source,
                                                     'currency': currency,
