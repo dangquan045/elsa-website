@@ -2,16 +2,19 @@ from discount.models import DiscountCode, UniqueDiscountCode
 import copy
 
 PACKAGES = ("lifetime_membership", "one_year_credit", "six_months_credit", "three_months_credit", "one_month_credit")
-
+NEW_PACKAGES = {
+    "two_years_credit": ["one_year_credit"] * 2,
+}
 ORDER_DESCRIPTION = {
     'vi': {
         "lifetime_membership": 'Khóa học nói tiếng Anh ELSA không giới hạn',
+        "two_years_credit": 'Khóa học nói tiếng Anh ELSA 2 năm',
         "one_year_credit": 'Khóa học nói tiếng Anh ELSA 1 năm',
         "six_months_credit": 'Khóa học nói tiếng Anh ELSA 6 tháng',
         "three_months_credit": 'Khóa học nói tiếng Anh ELSA 3 tháng',
         "one_month_credit": 'Khóa học nói tiếng Anh ELSA 1 tháng',
     },
-    'en': {_: _.replace('_', ' ').capitalize()  for _ in PACKAGES},
+    'en': {_: _.replace('_', ' ').capitalize() for _ in PACKAGES},
     'ja': {
         "lifetime_membership": 'ELSA PRO: ライフタイム会員',
         "one_year_credit": 'ELSA PRO: 1年会員',
@@ -34,16 +37,34 @@ ORDER_DESCRIPTION = {
 ORDER_DESCRIPTION_SHORT = {
     'vi': {
         "lifetime_membership": 'Gói trọn đời',
-        "one_year_credit": 'Gói một năm',
+        "two_years_credit": 'Gói 2 năm',
+        "one_year_credit": 'Gói 1 năm',
         "six_months_credit": 'Gói 6 tháng',
         "three_months_credit": 'Gói 3 tháng',
         "one_month_credit": 'Gói 1 tháng',
     },
-    'en': {_: _.replace('_', ' ').capitalize()  for _ in PACKAGES}
+    'en': {_: _.replace('_', ' ').capitalize() for _ in PACKAGES}
 }
 
-def create_info(packages_info):
-    return {_: packages_info[i] for i, _ in enumerate(PACKAGES)}
+
+def create_info_new(*price):
+    """
+    To easily add price for new package
+    """
+    data = {}
+    for i, package in enumerate(NEW_PACKAGES.keys()):
+        data[package] = price[i]
+    return data
+
+
+def create_info(packages_info, price=()):
+    data = {_: packages_info[i] for i, _ in enumerate(PACKAGES)}
+    if price:
+        return {
+            **data,
+            **create_info_new(*price)
+        }
+    return data
 
 
 class Plans:
@@ -59,20 +80,20 @@ class Plans:
         'TELVI': {
             'lang': 'vi',
             'currency': 'vnd',
-            'base_prices': create_info([9125000, 989000, 489000, 289000, 99000]),
-            'discount_percent': create_info([79, 10, 0, 0, 0]),
-            'discount_prices': create_info([1995000, 895000, 489000, 289000, 99000]),
-            'usd': create_info([85.81, 38.56, 21.34, 12.46, 4.99]),
-            'base_usd': create_info([392.48, 42.54, 21.34, 12.46, 4.99]),
+            'base_prices': create_info([9125000, 989000, 489000, 289000, 99000], (1978000, )),
+            'discount_percent': create_info([79, 10, 0, 0, 0], (29, )),
+            'discount_prices': create_info([1995000, 895000, 489000, 289000, 99000], (1395000, )),
+            'usd': create_info([85.81, 38.56, 21.34, 12.46, 4.99], (59.87, )),
+            'base_usd': create_info([392.48, 42.54, 21.34, 12.46, 4.99], (84.89, )),
         },
         'BDSEACTH': {
             'lang': 'th',
             'currency': 'thb',
             'base_prices': create_info([14865, 1599, 1599, 519, 199]),
-            'discount_percent': create_info([79, 12.5, 50, 10, 10]),
-            'discount_prices': create_info([2973, 1399, 799, 439, 169]),
-            # 'discount_percent': create_info([79, 50, 50, 10, 10]),
-            # 'discount_prices': create_info([2973, 799, 799, 439, 169]),
+            # 'discount_percent': create_info([79, 12.5, 50, 10, 10]),
+            # 'discount_prices': create_info([2973, 1399, 799, 439, 169]),
+            'discount_percent': create_info([79, 50, 50, 10, 10]),
+            'discount_prices': create_info([2973, 799, 799, 439, 169]),
             # 'discount_percent': create_info([79, 30, 50, 10, 10]),
             # 'discount_prices': create_info([2973, 1120, 799, 439, 169]),
         },
@@ -156,10 +177,10 @@ class Plans:
         self.register_new_plan('TELVI01', 'TELVI')
 
         self.register_new_plan('BDUNYTH', 'BDSEACTH',
-                               discount_percent=create_info([79, 20, 50, 25, 25]),
-                               discount_prices=create_info([2973, 1289, 799, 389, 149]),
-                               # discount_percent=create_info([79, 50, 50, 25, 25]),
-                               # discount_prices=create_info([2973, 799, 799, 389, 149]),
+                               # discount_percent=create_info([79, 20, 50, 25, 25]),
+                               # discount_prices=create_info([2973, 1289, 799, 389, 149]),
+                               discount_percent=create_info([79, 50, 50, 25, 25]),
+                               discount_prices=create_info([2973, 799, 799, 389, 149]),
                                # discount_percent=create_info([79, 30, 50, 10, 10]),
                                # discount_prices=create_info([2973, 1120, 799, 439, 169]),
                                )
