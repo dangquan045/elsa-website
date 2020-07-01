@@ -587,7 +587,7 @@
                         message = message.replace('Applied', 'Áp dụng thành công!')
             
 						total_amount_discount = data['new_price'] - payment.price;
-						if (total_amount_discount == 0 || total_amount_discount == -30000) {
+						if (total_amount_discount == 0) {
                             message = 'Rất tiếc, mã giảm giá không giảm trên gói học này!'
                         } else {
                             $('#cod_price_reducing_code').val(voucher);
