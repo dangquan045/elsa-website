@@ -9,7 +9,7 @@
 # from .tests.test_sendgrid import Command
 # from .tests.test_email_signature import Command
 # from .tests.test_sms_free_voucher import Command
-from .tests.test_sms import Command
+# from .tests.test_sms import Command
 # from .tests.test_discount_api import Command
 # from .tests.test_paypal_old_flow import Command
 # from .tests.test_resevered_voucher import Command
@@ -23,4 +23,5 @@ from .tests.test_sms import Command
 # from .tests.test_signup_login import Command
 # from .tests.test_api import Command
 # from .tests.test_youth import Command
+from .tests.test_guess_user import Command
 

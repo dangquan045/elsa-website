@@ -218,6 +218,17 @@ class ElsaVNSPECIAL(BaseLandingView):
     }
 
 
+class ElsaVNSPECIALTWOYEAR(BaseLandingView):
+    get_template = 'vn/vn_alternate_options.html'
+    lead_source = 'LP18'
+    url = '/2y-package'
+    lang = 'vi'
+    memberships = ("two_years_credit", "one_year_credit")
+    memberships_lang = {
+        'vi': memberships,
+    }
+
+
 class ElsaVNSPECIALNEWPRICE(BaseLandingView):
     get_template = 'vn/vn_alternate_options.html'
     prefix = 'VNSNP'

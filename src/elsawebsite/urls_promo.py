@@ -57,6 +57,7 @@ urlpatterns = [
     #Global landing page
     url(r"^aff$", landing_views.LandingPageAffiliate.as_view(), name="aff"),
     url(r"^new-package$", landing_views.ElsaVNSPECIALNEWPRICE.as_view(), name="promo-vn-special-new"),
+    url(r"^2y-package$", landing_views.ElsaVNSPECIALTWOYEAR.as_view(), name="promo-vn-special-new-package"),
 ]
 
 
