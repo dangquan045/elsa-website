@@ -1766,7 +1766,7 @@ msgstr "ENCANTADOR, MODERNO E O PARCEIRO PERFEITO"
 
 #: templates/vn/new_index_to_discount.html:842
 msgid "SPECIAL OFFER!"
-msgstr ""
+msgstr "OFERTA ESPECIA!"
 
 #: templates/vn/new_index_to_discount.html:1103
 #: templates/vn/new_index_to_discount.html:1128
