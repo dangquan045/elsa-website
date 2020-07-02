@@ -542,7 +542,7 @@ class BaseLead(BaseView):
         discount_first = self.get_first_discount_plan(membership, discount_code=discount_code, currency=currency)
         order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
         return render(request, self.post_template,
-                      {
+                      {   'environ': settings.ENVIRON,
                           'paypal_ID': self.paypal_ID,
                           'check_discount_url': self.check_discount_url,
                           'membership': membership,
