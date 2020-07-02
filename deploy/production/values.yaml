@@ -1,0 +1,48 @@
+replicaCount: 4
+
+ingress:
+  annotations:
+    alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:ap-southeast-1:406035788625:certificate/5356526a-a7c4-4e53-b0f7-53b82ff4a207
+    alb.ingress.kubernetes.io/tags: env=production
+  hosts:
+    - host: &elsaspeakSite elsaspeak.com
+    - host: &newnormalSite newnormalvietnam.elsaspeak.com
+
+nginx:
+  servicePort: 80
+  elsaspeakSite: *elsaspeakSite
+  newnormalSite: *newnormalSite
+  newnormalUri: new-normal-vietnam
+  wp_url: ec2-18-136-200-158.ap-southeast-1.compute.amazonaws.com
+  wp_port: 8082
+  maxUploadSize: 100m
+  resources:
+    requests:
+      cpu: 10m
+      memory: 50Mi
+
+website:
+  resources:
+    requests:
+      cpu: 200m
+      memory: 200Mi
+  variables:
+    NO_WORKERS: 4
+    ELSA_STAGE: production
+    ENVIRON: PROD
+    STAGING_URL: http://staging.elsanow.co/user
+    PRODUCTION_URL: https://prod-asia.elsanow.co/user
+    VOUCHER_LOGIN_URL: https://us-oregon-cron.elsanow.co/api/v1/account/login
+    VOUCHER_CREATION_URL: https://us-oregon-cron.elsanow.co/admin/create/voucher
+    NEW_VOUCHER_CREATION_URL: https://prod-asia.elsanow.co/i/api/1/vouchers
+    REDIS_DB_HOST: website-redis-master
+
+redis:
+  cluster:
+    enabled: false
+  usePassword: false
+  master:
+    persistence:
+      size: 1Gi
+    statefulset:
+      updateStrategy: OnDelete
