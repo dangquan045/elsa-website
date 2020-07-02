@@ -52,15 +52,10 @@ staging:
   allow_failure: false
 
 production:
+  <<: *deploy_template
   stage: production
-  image: ubuntu:bionic
   variables:
-    DOCKER_DRIVER: overlay2
-    DOCKER_TLS_CERTDIR: ""
-  script:
-  - ./deploy/scripts/ubuntu_install_deployment_tools.bash
-  - ./deploy/scripts/ansible_deployment.bash
+    environment: production
+  environment: production
   when: manual
-  only:
-    - master
-    - hotfix/*
+  allow_failure: false
