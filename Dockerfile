@@ -13,62 +13,26 @@ RUN apt-get update && \
                     gcc autoconf libc6-dev && \
     pip install --upgrade .
 
-WORKDIR /elsa/website
-
-COPY src/elsawebsite /usr/local/lib/python3.7/site-packages/elsawebsite
-COPY src/GeoLite2-Country.mmdb .
-COPY src/templates ./templates
-COPY src/zohoelsa /usr/local/lib/python3.7/site-packages/zohoelsa
-COPY src/dhl /usr/local/lib/python3.7/site-packages/dhl
-COPY src/api /usr/local/lib/python3.7/site-packages/api
-COPY src/influencers /usr/local/lib/python3.7/site-packages/influencers
-COPY src/helper /usr/local/lib/python3.7/site-packages/helper
-COPY src/discount /usr/local/lib/python3.7/site-packages/discount
-COPY src/payoo /usr/local/lib/python3.7/site-packages/payoo
-
 # Declare runtime stage
 FROM python:3.7-slim
 
 ARG VCS_REF
 
+ENV PYTHONPATH "${PYTHONPATH}:/var/www/elsa"
 ENV RELEASE_VERSION=$VCS_REF
 ENV DJANGO_SETTINGS_MODULE=elsawebsite.settings
-ENV ELSA_STAGE=production
-ENV GEOIP_PATH=/elsa/website/GeoLite2-Country.mmdb
-ENV TEMPLATE_PATH=/elsa/website/templates
-ENV SQLITE_PATH=/elsa/website/sqlite.db
+ENV GEOIP_PATH=/var/www/elsa/GeoLite2-Country.mmdb
+ENV TEMPLATE_PATH=/var/www/elsa/templates
 
 # Set env to ensure that pipenv always looks for the virtualenv in the current
 # working directory
 ENV PYTHONOPTIMIZE=2
 
-
-# Create a elsa user who will execute the application unprivileged
-# create required directory structure
-RUN adduser --shell /bin/bash -no-create-home --home /nonexistent --gecos "" \
-    --disabled-password elsa && \
-    mkdir /var/log/elsa && \
-    chown -R elsa:elsa /var/log/elsa
-
-# Set current user
-USER elsa
-
 # Copy prepared sources directory from build stage
-COPY --from=build --chown=elsa /usr/local /usr/local
-COPY --from=build --chown=elsa  /elsa/website /elsa/website
+COPY --from=build  /usr/local /usr/local
+COPY src /var/www/elsa
 
-WORKDIR /elsa/website
-# RUN echo $(ls -1 .)
+WORKDIR /var/www/elsa
 EXPOSE 8000
 
-#RUN manage.py makemigrations zohoelsa
-RUN manage.py migrate
-CMD [ \
-        "gunicorn", \
-        "--name", "elsa-website", \
-        "--workers", "24", \
-        "--worker-class", "gevent", \
-        "--bind", "0.0.0.0:8000", \
-        "--log-level", "info", \
-        "elsawebsite.wsgi:application" \
-    ]
+CMD [ "sh", "-c", "gunicorn --name elsa-website --workers ${NO_WORKERS:-24} --worker-class gevent --bind 0.0.0.0:8000 --log-level info elsawebsite.wsgi:application" ]
