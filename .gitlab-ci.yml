@@ -51,7 +51,7 @@ staging:
   when: manual
   allow_failure: false
 
-staging:
+production:
   <<: *deploy_template
   stage: production
   variables:
