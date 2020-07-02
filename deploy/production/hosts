@@ -1,3 +1,0 @@
-aws-singapore-01 ansible_ssh_host=website-host001.elsanow.io
-aws-singapore-02 ansible_ssh_host=website-host002.elsanow.io
-aws-singapore-03 ansible_ssh_host=website-host003.elsanow.io
