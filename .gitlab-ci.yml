@@ -9,27 +9,47 @@ variables:
   GPG_PRIV_KEY_PATH: deploy/keys/devops-priv.asc
   KUBE_NAMESPACE: website
   _VAULT_FILE: /vault_password
+  DOCKERFILE: Dockerfile
+  PROJECT: website
 
 stages:
-  - test
   - build
+  - staging
   - production
+
+.deploy_template: &deploy_template
+  before_script:
+    - helm init --client-only
+    - helm fetch --untar  --untardir deploy/website/charts --repo https://charts.bitnami.com/bitnami redis
+    - if [ "$environment" == staging ]; then helm fetch --untar  --untardir deploy/website/charts --repo https://charts.bitnami.com/bitnami postgresql; fi
+  script:
+    - deploy/scripts/setup_gpg.sh
+    - helm-wrapper upgrade --install $PROJECT deploy/$PROJECT
+      --tiller-namespace=kube-system
+      --namespace=$KUBE_NAMESPACE
+      --set website.image.tag=$CI_COMMIT_SHORT_SHA
+      -f deploy/$environment/values.yaml
+      -f deploy/$environment/secrets.yaml
+    - deploy/scripts/healthcheck.sh
 
 build:
   stage: build
-  image: docker:git
+  image: docker:latest
   services:
-  - docker:dind
-  variables:
-    DOCKER_DRIVER: overlay2
-    DOCKER_TLS_CERTDIR: ""
+    - docker:dind
   script:
-  - ./deploy/scripts/setup_docker.sh
-  - apk add bash
-  - apk add ansible
-  - echo "$VAULT_PASS" | base64 -d > "$_VAULT_FILE"
-  - ansible-vault decrypt ./src/elsawebsite/env_file --vault-id "$_VAULT_FILE" --output ./src/elsawebsite/.env
-  - ./deploy/scripts/build.sh -h "$CI_REGISTRY" -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" -i "$CI_REGISTRY_IMAGE/webapp" -t "$CI_COMMIT_SHA" 
+    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
+    - docker build -t $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA -f $DOCKERFILE .
+    - docker push $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA
+
+staging:
+  <<: *deploy_template
+  stage: staging
+  variables:
+    environment: staging
+  environment: staging
+  when: manual
+  allow_failure: false
 
 production:
   stage: production

@@ -1,0 +1,65 @@
+replicaCount: 1
+
+ingress:
+  annotations:
+    alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:eu-west-1:406035788625:certificate/80b7f666-9e85-4f42-afd8-fb62a3f89dd0
+    alb.ingress.kubernetes.io/tags: env=staging
+  hosts:
+    - host: &elsaspeakSite web-stag.elsanow.co
+    - host: &newnormalSite newnormalvietnam.elsanow.co
+
+nginx:
+  servicePort: 80
+  elsaspeakSite: *elsaspeakSite
+  newnormalSite: *newnormalSite
+  newnormalUri: new-normal-vietnam
+  wp_url: ec2-18-136-200-158.ap-southeast-1.compute.amazonaws.com
+  wp_port: 8081
+  maxUploadSize: 100m
+
+website:
+  resources:
+    requests:
+      cpu: 50m
+      memory: 100Mi
+    limits:
+      memory: 300Mi
+  variables:
+    NO_WORKERS: 1
+    ELSA_STAGE: staging
+    ENVIRON: STG
+    STAGING_URL: http://staging.elsanow.co/user
+    PRODUCTION_URL:
+    VOUCHER_LOGIN_URL:
+    VOUCHER_CREATION_URL:
+    NEW_VOUCHER_CREATION_URL: https://staging.elsanow.co/i/api/1/vouchers
+    REDIS_DB_HOST: website-redis-master
+
+postgresql:
+  volumePermissions:
+    enabled: true
+  nameOverride: "postgresql"
+  persistence:
+    size: 2Gi
+  replication:
+    enabled: false
+  service:
+    type: "ClusterIP"
+    port: 5432
+  resources:
+    requests:
+      memory: 200Mi
+    limits:
+      memory: 1024Mi
+  updateStrategy:
+    type: OnDelete
+
+redis:
+  cluster:
+    enabled: false
+  usePassword: false
+  master:
+    persistence:
+      size: 1Gi
+    statefulset:
+      updateStrategy: OnDelete

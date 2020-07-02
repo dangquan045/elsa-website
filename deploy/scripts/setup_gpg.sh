@@ -13,7 +13,7 @@ fi
 echo "${HELM_SECRETS_PASS}" | \
 gpg2 --pinentry-mode loopback \
      --passphrase-fd 0 \
-     --import deploy/helm/keys/devops-priv.asc
+     --import deploy/keys/devops-priv.asc
 
 # hack to unlock GPG key
 touch /tmp/dummy && echo "${HELM_SECRETS_PASS}" | \
