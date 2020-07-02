@@ -577,7 +577,7 @@ class PayooNotify(BasePaymentViewVN):
                     del orderDetail['order_ship_days']
                 for k, v in orderDetail.items():
                     if k == 'order_description':
-                        v = urllib.parse.unquote(v)
+                        v = urllib.parse.unquote_plus(v)
                     strData += '|%s' % v
             except Exception as e:
                 strData = ''
