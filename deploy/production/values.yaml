@@ -7,12 +7,13 @@ ingress:
   hosts:
     - host: elsaspeak.com
     - host: www.elsaspeak.com
-    - host: '*.elsanow.io'
+    - host: elsanow.io
+    - host: www.elsanow.io
     - host: newnormalvietnam.elsaspeak.com
 
 nginx:
   servicePort: 80
-  elsaspeakSite: elsaspeak.com www.elsaspeak.com *.elsanow.io
+  elsaspeakSite: elsaspeak.com www.elsaspeak.com elsanow.io www.elsanow.io
   newnormalSite: newnormalvietnam.elsaspeak.com
   newnormalUri: new-normal-vietnam
   wp_url: ec2-18-136-200-158.ap-southeast-1.compute.amazonaws.com
