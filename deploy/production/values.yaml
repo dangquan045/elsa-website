@@ -5,14 +5,15 @@ ingress:
     alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:ap-southeast-1:406035788625:certificate/5356526a-a7c4-4e53-b0f7-53b82ff4a207
     alb.ingress.kubernetes.io/tags: env=production
   hosts:
-    - host: &elsaspeakSite elsaspeak.com
-    - host: &newnormalSite newnormalvietnam.elsaspeak.com
+    - host: elsaspeak.com
     - host: www.elsaspeak.com
+    - host: '*.elsanow.io'
+    - host: newnormalvietnam.elsaspeak.com
 
 nginx:
   servicePort: 80
-  elsaspeakSite: *elsaspeakSite
-  newnormalSite: *newnormalSite
+  elsaspeakSite: elsaspeak.com www.elsaspeak.com *.elsanow.io
+  newnormalSite: newnormalvietnam.elsaspeak.com
   newnormalUri: new-normal-vietnam
   wp_url: ec2-18-136-200-158.ap-southeast-1.compute.amazonaws.com
   wp_port: 8082
