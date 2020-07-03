@@ -529,6 +529,7 @@ class BaseLead(BaseView):
     allow_discount = True
     allow_paypal = True
     not_allow_cod = False
+    allow_payoo_qr = True
     tracking_lead = True
     check_discount_url = '/check-discount'
 
@@ -567,6 +568,7 @@ class BaseLead(BaseView):
                           'allow_discount': self.allow_discount,
                           'allow_paypal': self.allow_paypal,
                           'not_allow_cod': self.not_allow_cod,
+                          'allow_payoo_qr': self.allow_payoo_qr,
                           'display_discount': self.display_discount(prefix=discount_code, currency=currency,
                                                                     lead_source=lead_source),
                           'tracking_lead': self.tracking_lead,
