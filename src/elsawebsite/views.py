@@ -17,6 +17,9 @@ from .utils.throttling import real_ip
 
 from .utils import *
 from .landing_views import BaseLandingView
+
+from third_parties.hubspot import HubSpot
+
 reader = GeoIP2(settings.GEOIP_PATH)
 
 logger = logging.getLogger('logdna')
@@ -305,6 +308,39 @@ class LandingPageB2BView(View):
         return render(request, 'pages/b2b/index.html', {
             "title": title
         })
+
+    def post(self, request):
+        request_data = request.body
+        json_data = None
+        try:
+            json_data = json.loads(request_data)
+        except json.JSONDecodeError as e:
+            logger.error(str(e))
+            return HttpResponse(status=400)
+
+        if not json_data.get("email") or not json_data.get("name") or \
+            not json_data.get("organization_name") or not json_data.get("phone_number"):
+            return HttpResponse(status=400)
+
+        email = json_data["email"]
+        name = json_data["name"]
+        organization_name = json_data["organization_name"]
+        phone_number = json_data["phone_number"]
+        job_title = json_data["job_title"]
+        note = json_data["note"]
+
+        hubspot = HubSpot()
+        hubspot.create_new_company_and_contact(
+            company_name=organization_name,
+            client_email=email,
+            client_full_name=name,
+            client_phone_number=phone_number,
+            job_title=job_title,
+            note=note,
+        )
+
+        return HttpResponse(status=200)
+
 
 
 class ElsaInstantView(View):
