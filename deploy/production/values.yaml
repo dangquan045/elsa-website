@@ -7,6 +7,7 @@ ingress:
   hosts:
     - host: &elsaspeakSite elsaspeak.com
     - host: &newnormalSite newnormalvietnam.elsaspeak.com
+    - host: www.elsaspeak.com
 
 nginx:
   servicePort: 80
