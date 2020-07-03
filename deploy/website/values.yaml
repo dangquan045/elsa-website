@@ -19,6 +19,8 @@ website:
     secret: gitlab-registry
   resources: {}
 
+cronjob: {}
+
 service:
   type: ClusterIP
   port: 80

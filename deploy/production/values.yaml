@@ -47,3 +47,23 @@ redis:
       size: 1Gi
     statefulset:
       updateStrategy: OnDelete
+
+cronjob:
+  image:
+    repository: byrnedo/alpine-curl
+    tag: latest
+  crons:
+    dhl-tracking:
+      schedule: "*/5 * * * *"
+      curl_arg: https://www.elsaspeak.com/dhl/dhl-tracking
+    unique-discount-code:
+      schedule: "*/10 * * * *"
+      curl_arg: https://www.elsaspeak.com/api/cron-unique-discount-code
+    gsheet:
+      schedule: "0 * * * *"
+      curl_arg: https://www.elsaspeak.com/api/cron-gsheet
+    download-ratio:
+      schedule: "0 0 * * *"
+      curl_arg: https://www.elsaspeak.com/api/download-ratio
+  
+  
