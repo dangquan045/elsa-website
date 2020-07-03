@@ -8,6 +8,9 @@ from functools import wraps
 
 import requests
 import logging
+
+from django.conf import settings
+
 from zohoelsa.models import Token, Leads
 from elsawebsite.exception import RefreshTokenError
 from . import zoho_fake
@@ -37,14 +40,9 @@ def fake_zoho(func):
 
 
 def refresh_token():
-    CLIENT_ID = "1000.UPDDOD1KMBF0616706JNNYMXMTDGAX"
-    CLIENT_SECRET = "8c942460d344ba841ce49c33bcd4fdeeb8f9b45037"
-    # REFRESH_TOKEN = "1000.93033e47b0c262fd067fd8fffc20a7af.35b88068027ab1e96e1e4f8b923191c0"
-    REFRESH_TOKEN = '1000.4d20db49de081f9813f3c8f204a8d210.d830c1fb12cbfe826d8e4d30739bacd4'
-    # WEB-248 need to update three value above
-    # CLIENT_ID = "1000.XE5Z2IDSVE6FG2R5T5N9LCTS84E8MH"
-    # CLIENT_SECRET = "05bb88cd533624eeda79e4b9c4f370669d5edbccd9"
-    # REFRESH_TOKEN = "1000.45b145d3cac99061bc06b656cc9782e1.b07ccecc9f89683c6b27a76672090e98"
+    CLIENT_ID = settings.ZOHO_CLIENT_ID
+    CLIENT_SECRET = settings.ZOHO_CLIENT_SECRET
+    REFRESH_TOKEN = settings.ZOHO_REFRESH_TOKEN
     URL = "https://accounts.zoho.com/oauth/v2/token?refresh_token=" + REFRESH_TOKEN + \
           "&client_id=" + CLIENT_ID + "&client_secret=" + CLIENT_SECRET + "&grant_type=refresh_token"
     response = requests.post(URL)

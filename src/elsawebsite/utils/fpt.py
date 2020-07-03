@@ -14,7 +14,7 @@ __all__ = ['send_to_fpt', 'send_to_fpt_cod', 'FPT']
 
 def get_token(retry=0):
     fpt_login_url = settings.SMS_SERVICE_URL + '/api/v1/login'
-    body = {"email": 'admin@gmail.com', "password": '123456'}
+    body = {"email": settings.SMS_SERVER_EMAIL, "password": settings.SMS_SERVER_PASSWORD}
     token = ''
     try:
         response = requests.post(fpt_login_url, json=body)
