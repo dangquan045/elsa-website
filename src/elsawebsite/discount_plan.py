@@ -170,6 +170,10 @@ class Plans:
                                discount_percent=create_info([80, 20, 0, 0, 0]),
                                discount_prices=create_info([10980, 4720, 3666, 1950, 900])
                                )
+        self.register_new_plan('INFRACHEL', 'BASEJA',
+                               discount_percent=create_info([80, 20, 0, 0, 0]),
+                               discount_prices=create_info([10980, 4720, 3666, 1950, 900])
+                               )
 
         self.register_new_plan('INFEN', 'GLOBAL',
                                discount_percent=create_info([79, 0, 0, 0, 0]),
@@ -397,7 +401,18 @@ BUY1GET1 = {
             'membership': 'one_year_credit',
             'quantity': 1
         }]
-    }
+    },
+    'INFRACHEL': {
+        'method': 'paypal',
+        'condition': [{
+            'membership': 'lifetime_membership',
+            'quantity': 1
+        }],
+        'promo': [{
+            'membership': 'three_months_credit',
+            'quantity': 1
+        }]
+    },
 }
 
 

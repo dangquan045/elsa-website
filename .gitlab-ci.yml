@@ -51,9 +51,22 @@ staging:
   when: manual
   allow_failure: false
 
+short-prod:
+  <<: *deploy_template
+  stage: staging
+  variables:
+    environment: production
+  environment: production
+  when: manual
+  allow_failure: false
+  only:
+    - master
+    - hotfix/*
+
 production:
   <<: *deploy_template
   stage: production
+  needs: [staging]
   variables:
     environment: production
   environment: production
