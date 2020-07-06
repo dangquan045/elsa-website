@@ -1432,3 +1432,24 @@ div.error {
 }
 .dropdown-content a:hover {background-color: #ddd}
 .show {display:block;}
+.btn-register{
+  border-radius: 3px;
+  width: 200px;
+  background-color: #08a742;
+  height: 44px;
+  color: #fff;
+  border: none;
+  font-size: 16px;
+  font-weight: 600;
+}
+#elsaForm .form-control {
+  padding: 6px 12px !important;
+  border-radius: 4px !important;
+}
+#elsaForm .buttonfinal{
+  margin-left: 14px;
+  margin-top: 15px;
+}
+#elsaForm .g-recaptcha {
+  margin-left: 14px;
+}

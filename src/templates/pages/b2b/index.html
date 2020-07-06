@@ -31,6 +31,10 @@
     <link href="{% static 'assets/vn/lp10/css/bootstrap-grid.css' %}" rel="stylesheet">
     <link href="{% static 'assets/vn/lp10/css/libs.css' %}" rel="stylesheet">
     <link href="{% static 'assets/css/b2b/style.css' %}" rel="stylesheet">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
+	<link  href="https://fonts.googleapis.com/css?family=Roboto:300,400,700&amp;subset=vietnamese" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
     <!-- optimize hreflang -->
     {% if request and request.path %}
     <link rel="alternate" hreflang="en-vn" href="https://elsaspeak.com/en/product-b2b/" />
@@ -38,11 +42,8 @@
     <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com/ja/product-b2b/" />
     <link rel="canonical" href="https://elsaspeak.com{{request.path}}" />
     {% endif %}
+    <script src="https://www.google.com/recaptcha/api.js"></script>
     <style>
-        #elsaForm div iframe body {
-            background-color: #ffffff!important;
-        }
-        
 
     </style>
 </head>
@@ -406,11 +407,28 @@
                         <div class="tmb"><span class="spr-lazy-img" data-img="{% static 'assets/img/b2b/static/img-form.png' %}" data-title=""></span></div>
                     </div>
                     <div class="form lazy-load-box trigger fade-right" id="elsaForm">
-                        {% if LANGUAGE_CODE == 'en' %}
-                        <div class="pipedriveWebForms" data-pd-webforms="https://pipedrivewebforms.com/form/e6a30f62d8f5d4226daa57842b36d6256345317"><script src="https://cdn.pipedriveassets.com/web-form-assets/webforms.min.js"></script></div>
-                        {%else%}
-                        <div class="pipedriveWebForms" data-pd-webforms="https://pipedrivewebforms.com/form/0965c89d2cee57cbdb199b00f1c285f66345317"><script src="https://cdn.pipedriveassets.com/web-form-assets/webforms.min.js"></script></div>
-                        {%endif%}
+                        <form>
+                            <div class="col-md-12 col-xs-12">
+                                <div id="info-form">
+                                    <p style="margin-bottom: 30px;">Leave us a message and our team member will be in touch shortly!</p>
+                                    <input type="text" placeholder="FULL NAME *" class="form-control" id="name" name="name" required><br />
+                                    <input type="tel" placeholder="PHONE NUMBER *" minlength="8" maxlength="15" class="form-control" id="mobile" name="mobile"  required><br />
+                                    <input type="email" placeholder="EMAIL *" class="form-control" id="email" name="email" required><br/>
+                                    <input type="text" placeholder="NAME OF ORGANIZATION *" class="form-control" id="org_name" name="org_name" required><br />
+                                    <input type="text" placeholder="TITLE *" class="form-control" id="title" name="title" required><br />
+                                    <textarea placeholder="LET US KNOW HOW WE CAN HELP YOU (IF ANY)" class="form-control" id="note" name="note"></textarea><br />
+                                </div>
+                            </div>
+                            <div class="row" >
+                                <div id="msg-err" class="col-md-12 "></div>
+                            </div>
+                            <div class="g-recaptcha" data-sitekey="6Ld8TwcUAAAAALFGykjpmmSayRog-OpT3PdbzVo0" data-theme="dark"></div>
+                            <div class="row text-center buttonfinal">
+                                <button type="button" class="buttonred final btn-register" id="b2b_register" style="width: 200px;" data-loading-text="<i class='fa fa-circle-o-notch fa-spin'></i> Đang xử lý">
+                                    REGISTER
+                                </button>
+                            </div>
+                        </form>
                     </div>
                 </div>
             </div>
@@ -501,6 +519,7 @@
     <script src="{% static 'assets/js/b2b/libs.js' %}"></script>
     <script src="{% static 'assets/js/b2b/common.js' %}"></script>
     <script src="{% static 'assets/v2/assets/scripts/home.js' %}?v=0.0.1"></script>
+    <script src="{% static 'assets/js/b2b/form.js' %}"></script>
     <script>
         function selectLang() {
             $('#setLang').toggleClass('show')
