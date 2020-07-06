@@ -735,6 +735,7 @@ class ElsaProView(BaseLandingView):
         'IN': 'WEBINPRO',
         'ID': 'WEBIDPRO'
     }
+    extra_promotion = ''
 
     def get(self, request):
         language = translation.get_language()
@@ -754,6 +755,7 @@ class ElsaProView(BaseLandingView):
         self.prefix = self.prefix_map.get(country, self.prefix)
 
         return render(request, self.template, {
+            'extra_promotion': self.extra_promotion,
             'deal_name': "App Special",
             'discount_code': self.prefix,
             'online_code': self.prefix,

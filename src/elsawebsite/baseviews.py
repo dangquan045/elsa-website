@@ -391,7 +391,7 @@ class BasePaymentView(BaseView):
     @staticmethod
     def gen_voucher_list(membership, quantity, discount_percent, discount_code, amt, method=''):
         voucher_dict = voucher_util.gen_voucher_list(membership, quantity, discount_percent, discount_code, amt)
-        buy1get1 = Discount.check_buy1get1(discount_code, membership, quantity)
+        buy1get1 = BUY1GET1.check_buy1get1(discount_code, membership, quantity)
         for item in buy1get1:
             voucher_dict.update(voucher_util.gen_voucher_list(item['membership'], item['quantity'], 100, discount_code, 0))
         return voucher_dict

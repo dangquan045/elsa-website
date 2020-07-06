@@ -1,14 +1,29 @@
 from django.shortcuts import render
+from django.utils.translation import ugettext_lazy
 from django.views import View
 from django.http import HttpResponseNotFound
 
 from elsawebsite.discount_plan import ORDER_DESCRIPTION
 from elsawebsite.landing_views import BaseLandingView
+from elsawebsite.promotion_views import ElsaProView
 from influencers.models import Influencer
 from elsawebsite.utils import ELSA_INFO
 import logging
 
 logger = logging.getLogger(__name__)
+
+
+class Rachel(ElsaProView):
+    template = 'promo_campaigns/elsa-pro.html'
+    prefix = 'RACHELEN'
+    prefix_map = {
+        'VN': 'RACHELVI',
+        'US': 'RACHELUS',
+        # 'JP': 'RACHELJA',
+        # 'IN': 'RACHELIN',
+        # 'ID': 'RACHELID'
+    }
+    extra_promotion = ugettext_lazy('Buy Lifetime and get 3-month voucher')
 
 
 class InfluencerView(BaseLandingView):
@@ -21,6 +36,8 @@ class InfluencerView(BaseLandingView):
     }
 
     def get(self, request, influencer_id):
+        if influencer_id == 'rachel':
+            return Rachel().get(request)
         try:
             print(influencer_id)
             influencer = Influencer.objects.get(
