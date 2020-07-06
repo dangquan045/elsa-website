@@ -166,6 +166,11 @@ class Plans:
                                discount_percent=create_info([79, 0, 0, 0, 0]),
                                discount_prices=create_info([10980, 5900, 3666, 1950, 900])
                                )
+        self.register_new_plan('INFJPN1JA', 'BASEJA',
+                               discount_percent=create_info([80, 20, 0, 0, 0]),
+                               discount_prices=create_info([10980, 4720, 3666, 1950, 900])
+                               )
+
         self.register_new_plan('INFEN', 'GLOBAL',
                                discount_percent=create_info([79, 0, 0, 0, 0]),
                                discount_prices=create_info([98.99, 44.99, 33.99, 13.99, 5.99])
@@ -379,6 +384,31 @@ class DiscountSecond:
         if new_price > float(amt):
             return False
         return amt
+
+
+BUY1GET1 = {
+    'INFKINYJA': {
+        'method': 'paypal',
+        'condition': [{
+            'membership': 'lifetime_membership',
+            'quantity': 1
+        }],
+        'promo': [{
+            'membership': 'one_year_credit',
+            'quantity': 1
+        }]
+    }
+}
+
+
+class Discount:
+    @staticmethod
+    def check_buy1get1(discount_code, membership, quantity):
+        if discount_code in BUY1GET1:
+            condition = BUY1GET1[discount_code]['condition'][0]
+            if membership in condition['membership'] and int(quantity) >= condition['quantity']:
+                return BUY1GET1[discount_code]['promo']
+        return []
 
 
 if __name__ == "__main__":

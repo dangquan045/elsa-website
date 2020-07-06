@@ -1,6 +1,9 @@
 from django.shortcuts import render
 from django.views import View
 from django.http import HttpResponseNotFound
+
+from elsawebsite.discount_plan import ORDER_DESCRIPTION
+from elsawebsite.landing_views import BaseLandingView
 from influencers.models import Influencer
 from elsawebsite.utils import ELSA_INFO
 import logging
@@ -8,7 +11,7 @@ import logging
 logger = logging.getLogger(__name__)
 
 
-class InfluencerView(View):
+class InfluencerView(BaseLandingView):
     influencers_by_country_templates = {
         'VI': 'pages/misslan_template.html',
         'JA': 'promo_campaigns/japan_template_newprice.html',
@@ -19,6 +22,7 @@ class InfluencerView(View):
 
     def get(self, request, influencer_id):
         try:
+            print(influencer_id)
             influencer = Influencer.objects.get(
                 influencer_id=str(influencer_id), active=1
             )
@@ -29,18 +33,26 @@ class InfluencerView(View):
             else:
                 template = self.influencers_by_country_templates.get(
                     influencer.country, default_template)
-
+            self.prefix = influencer.discount_code
             if influencer.discount_code == "HANASLEXIS":
                 discount = "20%"
             else:
                 discount = "0%"
+
+            if influencer.discount_code == "INFKINYJA":
+                top_sentence = " 生涯プランを購入すると、もう一つ1年間のライセンスが無料でついてきます！ご家族・ご友人にどうぞ！"
+            else:
+                top_sentence = '<span class="text-success">ELSA PRO </span>で<br/>ネイティブらしい英語を話そう'
 
             context = {
                 "name": influencer.influencer_name,
                 "discount_code": influencer.discount_code,
                 "paypal_ID": influencer.paypal_id,
                 "discount": discount,
-                'elsa_info': ELSA_INFO
+                'elsa_info': ELSA_INFO,
+                'top_sentence': top_sentence,
+                'prices': self.get_prices(request),
+                'order_description': ORDER_DESCRIPTION.get(request.LANGUAGE_CODE),
             }
 
             return render(request, template, context)

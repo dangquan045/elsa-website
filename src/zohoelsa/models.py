@@ -3,7 +3,8 @@ from django.utils import timezone
 from django.db import models
 import datetime
 
-from social_django.fields import JSONField
+from django.contrib.postgres.fields import JSONField
+# from social_django.fields import JSONField
 
 
 class Token(models.Model):

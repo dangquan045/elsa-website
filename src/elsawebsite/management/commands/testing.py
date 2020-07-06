@@ -23,5 +23,6 @@
 # from .tests.test_signup_login import Command
 # from .tests.test_api import Command
 # from .tests.test_youth import Command
-from .tests.test_guess_user import Command
+# from .tests.test_guess_user import Command
+from .tests.test_add_new_voucher import Command
 

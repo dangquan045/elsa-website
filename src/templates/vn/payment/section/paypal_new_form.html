@@ -11,7 +11,7 @@
     <input type="hidden" name="cn" value="Add special instructions to the seller:">
     <input type="hidden" name="no_shipping" value="1">
     <input type="hidden" name="rm" value="1">
-    <input type="hidden" name="return" value="http://127.0.0.1:5000/success">
+    <input type="hidden" name="return" value="{% if environ != 'STG' %} https://web-stag.elsanow.co/payment/paypal1 {% else %}http://127.0.0.1:5000/payment/paypal1{% endif %}">
     <input type="hidden" name="currency_code" value="USD">
     <input type="hidden" name="bn" value="PP-BuyNowBF:btn_buynowCC_LG.gif:NonHosted">
     <input type="hidden" name="notify_url" value="">
