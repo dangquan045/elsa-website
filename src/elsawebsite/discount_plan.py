@@ -246,15 +246,19 @@ class Plans:
                                 discount_percent=create_info([79, 0, 0, 0, 0]),
                                 discount_prices=create_info([98.99, 44.99, 33.99, 13.99, 5.99])
                             )
+        self.register_new_plan('RACHELEN', 'WEBENPRO')
+
         self.register_new_plan('WEBINPRO', 'WEBENPRO')
         self.register_new_plan('WEBIDPRO', 'WEBENPRO')
         self.register_new_plan('WEBJAPRO', 'WEBENPRO')
         self.register_new_plan('WEBUSPRO', 'BASEUS')
+        self.register_new_plan('RACHELUS', 'WEBUSPRO')
 
         self.register_new_plan('WEBVIPRO', 'TELVI',
                                discount_percent=create_info([79, 10, 10, 0, 0]),
                                discount_prices=create_info([1995000, 895000, 439000, 289000, 99000])
                             )
+        self.register_new_plan('RACHELVI', 'WEBVIPRO')
 
     def register_new_plan(self, code, parent_plan, discount_prices=None, discount_percent=None, usd=None):
         self.ALL_DISCOUNT_PLAN[code] = copy.deepcopy(self.ALL_DISCOUNT_PLAN[parent_plan])
@@ -390,41 +394,49 @@ class DiscountSecond:
         return amt
 
 
-BUY1GET1 = {
-    'INFKINYJA': {
-        'method': 'paypal',
-        'condition': [{
-            'membership': 'lifetime_membership',
-            'quantity': 1
-        }],
-        'promo': [{
-            'membership': 'one_year_credit',
-            'quantity': 1
-        }]
-    },
-    'INFRACHEL': {
-        'method': 'paypal',
-        'condition': [{
-            'membership': 'lifetime_membership',
-            'quantity': 1
-        }],
-        'promo': [{
-            'membership': 'three_months_credit',
-            'quantity': 1
-        }]
-    },
-}
-
-
 class Discount:
-    @staticmethod
-    def check_buy1get1(discount_code, membership, quantity):
-        if discount_code in BUY1GET1:
-            condition = BUY1GET1[discount_code]['condition'][0]
+    BUY1GET1 = {
+        'INFKINYJA': {
+            'method': 'paypal',
+            'condition': [{
+                'membership': 'lifetime_membership',
+                'quantity': 1
+            }],
+            'promo': [{
+                'membership': 'one_year_credit',
+                'quantity': 1
+            }]
+        },
+        'RACHELEN': {
+            'method': 'paypal',
+            'condition': [{
+                'membership': 'lifetime_membership',
+                'quantity': 1
+            }],
+            'promo': [{
+                'membership': 'three_months_credit',
+                'quantity': 1
+            }]
+        },
+    }
+
+    def __init__(self):
+        self.register_new_plan('RACHELUS', 'RACHELEN')
+        self.register_new_plan('RACHELVI', 'RACHELEN')
+
+    def register_new_plan(self, code, parent_plan):
+        self.BUY1GET1[code] = copy.deepcopy(self.BUY1GET1[parent_plan])
+        return self.BUY1GET1
+
+    def check_buy1get1(self, discount_code, membership, quantity):
+        if discount_code in self.BUY1GET1:
+            condition = self.BUY1GET1[discount_code]['condition'][0]
             if membership in condition['membership'] and int(quantity) >= condition['quantity']:
-                return BUY1GET1[discount_code]['promo']
+                return self.BUY1GET1[discount_code]['promo']
         return []
 
+
+BUY1GET1 = Discount()
 
 if __name__ == "__main__":
     discount_first = DiscountFirst('INFVN', 'usd')

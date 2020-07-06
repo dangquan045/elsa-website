@@ -126,6 +126,10 @@
                     <br />
                     {% trans "with"%}
                     <span class="text-success">ELSA PRO</span>
+                    {% if environ != '' %}
+                    <br>
+                    {{extra_promotion}}
+                    {% endif %}
                 </h2>
 
 
