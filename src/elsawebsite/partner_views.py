@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.shortcuts import render
 
 from elsawebsite.discount_plan import ORDER_DESCRIPTION
@@ -25,6 +26,7 @@ class SeacTH(BaseLandingView):
             logger.error('Failed to get user agent')
 
         return render(request, self.page_template, {
+            'environ': settings.ENVIRON,
             'title': self.title,
             'discount_code': self.prefix,
             'paypal_code': self.paypal_code,
