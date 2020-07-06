@@ -35,12 +35,18 @@ class InfluencerView(View):
             else:
                 discount = "0%"
 
+            if influencer.discount_code == "INFKINYJA":
+                top_sentence = " 生涯プランを購入すると、もう一つ1年間のライセンスが無料でついてきます！ご家族・ご友人にどうぞ！"
+            else:
+                top_sentence = '<span class="text-success">ELSA PRO </span>で<br/>ネイティブらしい英語を話そう'
+
             context = {
                 "name": influencer.influencer_name,
                 "discount_code": influencer.discount_code,
                 "paypal_ID": influencer.paypal_id,
                 "discount": discount,
-                'elsa_info': ELSA_INFO
+                'elsa_info': ELSA_INFO,
+                'top_sentence': top_sentence,
             }
 
             return render(request, template, context)

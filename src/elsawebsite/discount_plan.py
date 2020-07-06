@@ -381,6 +381,31 @@ class DiscountSecond:
         return amt
 
 
+BUY1GET1 = {
+    'INFKINYJA': {
+        'method': 'paypal',
+        'condition': [{
+            'membership': 'lifetime_membership',
+            'quantity': 1
+        }],
+        'promo': [{
+            'membership': 'one_year_credit',
+            'quantity': 1
+        }]
+    }
+}
+
+
+class Discount:
+    @staticmethod
+    def check_buy1get1(discount_code, membership, quantity):
+        if discount_code in BUY1GET1:
+            condition = BUY1GET1[discount_code]['condition'][0]
+            if membership in condition['membership'] and int(quantity) >= condition['quantity']:
+                return BUY1GET1[discount_code]['promo']
+        return []
+
+
 if __name__ == "__main__":
     discount_first = DiscountFirst('INFVN', 'usd')
     print(discount_first.get('one_year_credit')['discount_price'])

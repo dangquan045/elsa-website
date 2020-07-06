@@ -13,7 +13,7 @@ from django.conf import settings
 from django.http import HttpResponse
 from django.shortcuts import render
 
-from elsawebsite.discount_plan import DiscountSecond, DiscountFirst, PACKAGES
+from elsawebsite.discount_plan import DiscountSecond, DiscountFirst, PACKAGES, BUY1GET1
 from elsawebsite.utils.currency_format import two_decimal_number
 from elsawebsite.utils.payment_portal import PayPalTweak
 from zohoelsa.models import LeadsGlobal
@@ -468,9 +468,10 @@ class PayPal(NewPayPal):
             membership = "one_year_credit"
             usd_amount = round(usd_amount / 5, 2)
 
-        voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, usd_amount)
-        # if discount_code == 'INFKINYJA':
-        # 	voucher_list += self.gen_voucher_list("three_months_credit", 1, 100, "3MFREE", 0)
+        # NOTE: below function already check for promotion like buy 1 get 1, look at it if you want
+        # to implement something like that
+        voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, usd_amount,
+                                             method='paypal')
         for membership, voucher_list in voucher_dict.items():
             formatted_date = datetime.datetime.now().strftime("%Y-%m-%d")
             self.post_to_rev_tracking(tx, discount_percent, voucher_list, customer_email, discount_code,
@@ -479,10 +480,13 @@ class PayPal(NewPayPal):
                                 membership, amt, formatted_date=formatted_date, device=device)
             self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, discount_code,
                                   membership)
-
-        self.send_email(name, customer_email, self.list_from_dict(voucher_dict), discount_code, customer_country)
+        if len(list(voucher_dict.keys())) > 1:
+            voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
+        else:
+            voucher_list = self.list_from_dict(voucher_dict)
+        self.send_email(name, customer_email, voucher_list, discount_code, customer_country)
         return render(request, page_template,
-                      {"voucher_list": self.list_from_dict(voucher_dict),  # can add membership in language specified
+                      {"voucher_list": voucher_list,
                        "customer_email": customer_email, 'name': name, 'discount_code': discount_code,
                        'method': 'paypal'})
 

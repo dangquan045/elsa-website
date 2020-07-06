@@ -8,7 +8,7 @@ from django.utils.http import is_safe_url
 
 from elsawebsite.utils import email
 from django.core.mail import send_mail, get_connection
-from elsawebsite.discount_plan import DiscountFirst, DiscountSecond
+from elsawebsite.discount_plan import DiscountFirst, DiscountSecond, BUY1GET1, Discount
 from elsawebsite.utils.province import VN_PROVINCES
 from .exception import *
 from helper import profile as pf
@@ -389,8 +389,12 @@ class BasePaymentView(BaseView):
             gsheet.post_to_gsheet_payoo(*args, **kwargs)
 
     @staticmethod
-    def gen_voucher_list(membership, quantity, discount_percent, discount_code, amt):
-        return voucher_util.gen_voucher_list(membership, quantity, discount_percent, discount_code, amt)
+    def gen_voucher_list(membership, quantity, discount_percent, discount_code, amt, method=''):
+        voucher_dict = voucher_util.gen_voucher_list(membership, quantity, discount_percent, discount_code, amt)
+        buy1get1 = Discount.check_buy1get1(discount_code, membership, quantity)
+        for item in buy1get1:
+            voucher_dict.update(voucher_util.gen_voucher_list(item['membership'], item['quantity'], 100, discount_code, 0))
+        return voucher_dict
 
     @staticmethod
     def translate(membership, lang):
