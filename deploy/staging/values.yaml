@@ -13,8 +13,8 @@ nginx:
   elsaspeakSite: *elsaspeakSite
   newnormalSite: *newnormalSite
   newnormalUri: new-normal-vietnam
-  wp_url: ec2-18-136-200-158.ap-southeast-1.compute.amazonaws.com
-  wp_port: 8081
+  wp_url: wordpress-svc
+  wp_port: 80
   maxUploadSize: 100m
 
 website:
@@ -34,6 +34,19 @@ website:
     VOUCHER_CREATION_URL:
     NEW_VOUCHER_CREATION_URL: https://staging.elsanow.co/i/api/1/vouchers
     REDIS_DB_HOST: website-redis-master
+
+wordpress:
+  resources:
+    requests:
+      memory: 200Mi
+  persistence:
+    enabled: true
+    size: 1Gi
+    path: /var/www/html
+  statefulset:
+    updateStrategy: OnDelete
+  php:
+    configDir: /usr/local/etc/php/conf.d
 
 postgresql:
   volumePermissions:
