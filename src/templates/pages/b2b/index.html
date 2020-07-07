@@ -409,23 +409,42 @@
                     <div class="form lazy-load-box trigger fade-right" id="elsaForm">
                         <form>
                             <div class="col-md-12 col-xs-12">
-                                <div id="info-form">
-                                    <p style="margin-bottom: 30px;">Leave us a message and our team member will be in touch shortly!</p>
-                                    <input type="text" placeholder="FULL NAME *" class="form-control" id="name" name="name" required><br />
-                                    <input type="tel" placeholder="PHONE NUMBER *" minlength="8" maxlength="15" class="form-control" id="mobile" name="mobile"  required><br />
-                                    <input type="email" placeholder="EMAIL *" class="form-control" id="email" name="email" required><br/>
-                                    <input type="text" placeholder="NAME OF ORGANIZATION *" class="form-control" id="org_name" name="org_name" required><br />
-                                    <input type="text" placeholder="TITLE *" class="form-control" id="title" name="title" required><br />
-                                    <textarea placeholder="LET US KNOW HOW WE CAN HELP YOU (IF ANY)" class="form-control" id="note" name="note"></textarea><br />
-                                </div>
+                                {% if LANGUAGE_CODE == 'en'%}
+                                    <div id="info-form">
+                                        <p style="margin-bottom: 30px;">Leave us a message and our team member will be in touch shortly!</p>
+                                        <input type="text" placeholder="FULL NAME *" class="form-control" id="name" name="name" required><br />
+                                        <input type="tel" placeholder="PHONE NUMBER *" minlength="8" maxlength="15" class="form-control" id="mobile" name="mobile"  required><br />
+                                        <input type="email" placeholder="EMAIL *" class="form-control" id="email" name="email" required><br/>
+                                        <input type="text" placeholder="NAME OF ORGANIZATION *" class="form-control" id="org_name" name="org_name" required><br />
+                                        <input type="text" placeholder="TITLE *" class="form-control" id="title" name="title" required><br />
+                                        <textarea placeholder="LET US KNOW HOW WE CAN HELP YOU (IF ANY)" class="form-control" id="note" name="note"></textarea><br />
+                                    </div>
+                                {%else%}
+                                    <div id="info-form">
+                                        <p style="margin-bottom: 30px;">Hãy đặt một cuộc hẹn với đội ngũ của ELSA để được tư vấn thêm!</p>
+                                        <input type="text" placeholder="HỌ VÀ TÊN  *" class="form-control" id="name" name="name" required><br />
+                                        <input type="tel" placeholder="SỐ ĐIỆN THOẠI *" minlength="8" maxlength="15" class="form-control" id="mobile" name="mobile"  required><br />
+                                        <input type="email" placeholder="EMAIL *" class="form-control" id="email" name="email" required><br/>
+                                        <input type="text" placeholder="CÔNG TY *" class="form-control" id="org_name" name="org_name" required><br />
+                                        <input type="text" placeholder="CHỨC VỤ *" class="form-control" id="title" name="title" required><br />
+                                        <textarea placeholder="LỜI NHẮN CHO ELSA (NẾU CÓ)" class="form-control" id="note" name="note"></textarea><br />
+                                    </div>
+                                {%endif%}
                             </div>
                             <div class="row" >
                                 <div id="msg-err" class="col-md-12 "></div>
                             </div>
                             <div class="g-recaptcha" data-sitekey="6Ld8TwcUAAAAALFGykjpmmSayRog-OpT3PdbzVo0" data-theme="dark"></div>
+                            <div class="loader">
+                                <div class="loader-img"></div>
+                            </div>
                             <div class="row text-center buttonfinal">
-                                <button type="button" class="buttonred final btn-register" id="b2b_register" style="width: 200px;" data-loading-text="<i class='fa fa-circle-o-notch fa-spin'></i> Đang xử lý">
-                                    REGISTER
+                                <button type="button" class="buttonred final btn-register" id="b2b_register" style="width: 200px;">
+                                    {% if LANGUAGE_CODE == 'en'%}
+                                        REGISTER
+                                    {%else%}
+                                        ĐĂNG KÝ
+                                    {%endif%}
                                 </button>
                             </div>
                         </form>

@@ -357,8 +357,9 @@ class LandingPageB2BView(View):
             "success": True
         }
         return HttpResponse(status=200, content=json.dumps(json_resp))
-
-
+class LPB2BThankYouView(View):
+    def get(self, request):
+        return render(request, 'pages/b2b/thankyou.html')
 
 class ElsaInstantView(View):
     def get(self, request):

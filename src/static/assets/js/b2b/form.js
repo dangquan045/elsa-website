@@ -38,37 +38,38 @@ $('#b2b_register').on('click', function () {
         $('#msg-err').html(html_error);
         return
     }
-    alert(html_error)
     $('#msg-err').html('');
-    var $this = $(this);
-    $this.button('loading');
-
+    let $this = $(this);
+    $('#elsaForm .loader').show();
+    data_post = {
+        email: email,
+        phone: phone, 
+        name: name,
+        organization_name: org_name,
+        phone_number: phone,
+        job_title: title,
+        note: note
+    }
     $.ajax({
-        type: "GET",
-        url: '/check-payment',
-        data: {phone: phone, name: name},
+        type: "POST",
+        url: '/en/elsab2bsolution',
+        data: JSON.stringify(data_post),
         dataType: 'json',
-        success: function (results) {
-            if (results.can_payment) {
-                if(results.validate_status) {
-                    $('#payment-form').submit();
+        success: function (resp) {
+            if (resp) {
+                console.log(resp)
+                if(resp.success) {
+                    $('#elsaForm .loader').hide();
+                    location.href = '/en/b2bthankyou'
                 } else {
-                    for (let key in results.message) {
+                    $('#elsaForm .loader').hide();
+                    for (let key in resp.message) {
                         msg_error += err_html_messages[results.message[key]];
                     }
                     var html_error = '<div class="alert alert-danger">' + msg_error + '</div>';
                     $('#msg-err').html(html_error);
                     $this.button('reset');
                 }
-            } else {
-                // TODO: get crm_id (update crm package) and redirect user to link payment or payment-lead
-                var html_error = '<div class="alert alert-success">' +
-                    'Đăng ký thành công!' +
-                    '</div>';
-                $('#msg-err').html(html_error);
-                setTimeout(function () {
-                    $this.button('reset');
-                }, 5 * 60 * 1000);
             }
         }
     });

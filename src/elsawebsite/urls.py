@@ -99,6 +99,7 @@ urlpatterns += i18n_patterns(
     url(r"^refund-guide", views.RefundGuide.as_view(), name="refund-guide"),
     url(r"^invite-friend$", views.InviteFriend.as_view(), name="invite-friend"),
     url(r"^elsab2bsolution$", views.LandingPageB2BView.as_view(), name="elsab2bsolution"),
+    url(r"^b2bthankyou$", views.LPB2BThankYouView.as_view(), name="b2bthankyou"),
     url(_(r"^product-b2b/"), views.LandingPageB2BView.as_view(), name="product-b2b"),
     url(_(r"^product-learn-english-elsa-speak/"), views.Products.as_view(), name="product"),
     url(_(r"^products/"), views.Products.as_view(), name="product"),
