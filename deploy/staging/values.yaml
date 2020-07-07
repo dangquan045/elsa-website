@@ -16,6 +16,7 @@ nginx:
   wp_url: wordpress-svc
   wp_port: 80
   maxUploadSize: 100m
+  resources: {}
 
 website:
   resources:
