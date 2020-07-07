@@ -1,0 +1,65 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ include "wordpress.fullname" . }}
+  labels:
+{{ include "wordpress.labels" . | indent 4 }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ include "wordpress.name" . }}
+      app.kubernetes.io/instance: {{ .Release.Name }}
+  serviceName: {{ include "wordpress.name" . }}-svc
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: {{ include "wordpress.name" . }}
+        app.kubernetes.io/instance: {{ .Release.Name }}
+    spec:
+    {{- with .Values.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+    {{- end }}
+    {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+    {{- end }}
+      containers:
+        - name: {{ .Chart.Name }}
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          volumeMounts:
+            - name: wordpress-data
+              mountPath: {{ .Values.persistence.path }}
+            - name: php-upload-config
+              mountPath: {{ .Values.php.configDir }}/upload.ini
+              subPath: upload.ini
+          ports:
+            - name: http
+              containerPort: 80
+              protocol: TCP
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+      volumes:
+      {{- if not .Values.persistence.enabled }}
+        - name: wordpress-data
+          emptyDir: {}
+      {{- end  }}
+        - name: php-upload-config
+          configMap:
+            name: {{ include "wordpress.fullname" . }}
+  volumeClaimTemplates:
+    - metadata:
+        name: wordpress-data
+        labels:
+        {{ include "wordpress.labels" . | indent 8 }}
+      spec:
+        accessModes:
+          - ReadWriteOnce
+        resources:
+          requests:
+            storage: {{ .Values.persistence.size | quote }}
+  updateStrategy:
+    type: {{ .Values.statefulset.updateStrategy }}
+
