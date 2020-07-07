@@ -44,7 +44,7 @@ wordpress:
     size: 1Gi
     path: /var/www/html
   statefulset:
-    updateStrategy: OnDelete
+    updateStrategy: RollingUpdate
   php:
     configDir: /usr/local/etc/php/conf.d
 
@@ -76,3 +76,18 @@ redis:
       size: 1Gi
     statefulset:
       updateStrategy: OnDelete
+
+mysql:
+  root:
+    password: Ep55veQKny
+  db:
+    user: wp_stag_user
+    password: UW2yZw33FJ
+    name: wp_stag_db
+  replication:
+    enabled: false
+  master:
+    updateStrategy:
+      type: OnDelete
+    persistence:
+      size: 1Gi
