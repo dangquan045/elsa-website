@@ -19,6 +19,7 @@ from .utils import *
 from .landing_views import BaseLandingView
 
 from third_parties.hubspot import HubSpot
+from third_parties.hubspot.exceptions import DuplicateDataError
 
 reader = GeoIP2(settings.GEOIP_PATH)
 
@@ -320,7 +321,12 @@ class LandingPageB2BView(View):
 
         if not json_data.get("email") or not json_data.get("name") or \
             not json_data.get("organization_name") or not json_data.get("phone_number"):
-            return HttpResponse(status=400)
+            json_resp = {
+                "success": False,
+                "error_code": "MISSING_IN_REQUEST",
+                "msg": "Missing \"email\", \"name\", \"organization_name\", or \"phone_number\""
+            }
+            return HttpResponse(status=400, content=json.dumps(json_resp))
 
         email = json_data["email"]
         name = json_data["name"]
@@ -330,16 +336,27 @@ class LandingPageB2BView(View):
         note = json_data["note"]
 
         hubspot = HubSpot()
-        hubspot.create_new_company_and_contact(
-            company_name=organization_name,
-            client_email=email,
-            client_full_name=name,
-            client_phone_number=phone_number,
-            job_title=job_title,
-            note=note,
-        )
+        try:
+            hubspot.create_new_company_and_contact(
+                company_name=organization_name,
+                client_email=email,
+                client_full_name=name,
+                client_phone_number=phone_number,
+                job_title=job_title,
+                note=note,
+            )
+        except DuplicateDataError as e:
+            json_resp = {
+                "success": False,
+                "error_code": "DUPLICATE_COMPANY",
+                "msg": str(e)
+            }
+            return HttpResponse(status=400, content=json.dumps(json_resp))
 
-        return HttpResponse(status=200)
+        json_resp = {
+            "success": True
+        }
+        return HttpResponse(status=200, content=json.dumps(json_resp))
 
 
 

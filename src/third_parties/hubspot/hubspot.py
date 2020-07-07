@@ -37,8 +37,8 @@ class HubSpot:
     def search_by_company_name(self, company_name: str) -> list:
         if not company_name:
             raise ValueError("company_name cannot be None")
-        filter = Filter(property_name="name", operator="EQ", value=company_name,)
-        filter_group = FilterGroup(filters=[filter])
+        filter_name = Filter(property_name="name", operator="EQ", value=company_name,)
+        filter_group = FilterGroup(filters=[filter_name])
         search_request = PublicObjectSearchRequest(
             filter_groups=[filter_group],
             sorts=[{"propertyName": "createdate", "direction": "DESCENDING",}]
@@ -48,6 +48,21 @@ class HubSpot:
             public_object_search_request=search_request
         )
         return companies_page.results
+
+    def search_by_contact_email(self, email: str) -> list:
+        if not email:
+            raise ValueError("email cannot be None")
+        filter_email = Filter(property_name="email", operator="EQ", value=email,)
+        filter_group = FilterGroup(filters=[filter_email])
+        search_request = PublicObjectSearchRequest(
+            filter_groups=[filter_group],
+            sorts=[{"propertyName": "createdate", "direction": "DESCENDING",}]
+        )
+
+        contact_page = self.client.crm.contacts.search_api.do_search(
+            public_object_search_request=search_request
+        )
+        return contact_page.results
 
     def create_new_company_and_contact(
         self, company_name: str, client_email: str,
@@ -74,26 +89,30 @@ class HubSpot:
             }
         )
 
-        first_name = None
-        last_name = None
-        if client_full_name:
-            split_names = client_full_name.strip().split(' ', 1)
-            first_name = split_names[0]
-            if len(split_names) > 1:
-                last_name = split_names[1]
+        contacts = self.search_by_contact_email(client_email)
+        if len(contacts) == 0:
+            first_name = None
+            last_name = None
+            if client_full_name:
+                split_names = client_full_name.strip().split(' ', 1)
+                first_name = split_names[0]
+                if len(split_names) > 1:
+                    last_name = split_names[1]
 
-        # Create contact
-        contact = self.client.crm.contacts.basic_api.create(
-            simple_public_object_input={
-                "properties": {
-                    "email": client_email,
-                    "firstname": first_name,
-                    "lastname": last_name,
-                    "mobilephone": client_phone_number,
-                    "jobtitle": job_title,
+            # Create contact
+            contact = self.client.crm.contacts.basic_api.create(
+                simple_public_object_input={
+                    "properties": {
+                        "email": client_email,
+                        "firstname": first_name,
+                        "lastname": last_name,
+                        "mobilephone": client_phone_number,
+                        "jobtitle": job_title,
+                    }
                 }
-            }
-        )
+            )
+        else:
+            contact = contacts[0]
 
         # Associate company and contact
         association = PublicAssociation(
