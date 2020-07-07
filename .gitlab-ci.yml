@@ -13,6 +13,7 @@ variables:
   PROJECT: website
 
 stages:
+  - helm_lint
   - build
   - staging
   - production
@@ -21,7 +22,8 @@ stages:
   before_script:
     - helm init --client-only
     - helm fetch --untar  --untardir deploy/website/charts --repo https://charts.bitnami.com/bitnami redis
-    - if [ "$environment" == staging ]; then helm fetch --untar  --untardir deploy/website/charts --repo https://charts.bitnami.com/bitnami postgresql && helm fetch --untar  --untardir deploy/website/charts --repo https://charts.bitnami.com/bitnami mysql; fi
+    - if [ "$environment" == staging ]; then helm fetch --untar  --untardir deploy/website/charts --repo https://charts.bitnami.com/bitnami postgresql && 
+      helm fetch --untar  --untardir deploy/website/charts --repo https://charts.bitnami.com/bitnami mysql; fi
   script:
     - deploy/scripts/setup_gpg.sh
     - helm-wrapper upgrade --install $PROJECT deploy/$PROJECT
@@ -31,6 +33,16 @@ stages:
       -f deploy/$environment/values.yaml
       -f deploy/$environment/secrets.yaml
     - deploy/scripts/healthcheck.sh
+
+helm_lint:
+  stage: helm_lint
+  script:
+    - helm lint 
+      --strict
+      --debug
+      -f deploy/staging/values.yaml
+      -f deploy/staging/secrets.yaml
+      deploy/$PROJECT
 
 build:
   stage: build

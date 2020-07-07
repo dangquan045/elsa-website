@@ -19,13 +19,15 @@ website:
     secret: gitlab-registry
   resources: {}
 
-cronjob: {}
+cronjob:
+  crons: {}
 
 service:
   type: ClusterIP
   port: 80
     
 ingress:
+  tls: {}
   enabled: enable
   annotations:
     kubernetes.io/ingress.class: alb
@@ -50,3 +52,7 @@ affinity:
             operator: In
             values:
             - website
+
+fullnameOverride: {}
+
+nameOverride: {}
