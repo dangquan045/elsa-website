@@ -27,7 +27,7 @@ stages:
     - helm-wrapper upgrade --install $PROJECT deploy/$PROJECT
       --tiller-namespace=kube-system
       --namespace=$KUBE_NAMESPACE
-      --set website.image.tag=$CI_COMMIT_SHORT_SHA
+      --set-string website.image.tag=$CI_COMMIT_SHORT_SHA
       -f deploy/$environment/values.yaml
       -f deploy/$environment/secrets.yaml
     - deploy/scripts/healthcheck.sh
@@ -49,29 +49,12 @@ staging:
     environment: staging
   environment: staging
   when: manual
-  allow_failure: false
-
-short-prod:
-  <<: *deploy_template
-  stage: staging
-  variables:
-    environment: production
-  environment: production
-  when: manual
-  allow_failure: false
-  only:
-    - master
-    - hotfix/*
 
 production:
   <<: *deploy_template
   stage: production
-  needs: [staging]
   variables:
     environment: production
   environment: production
   when: manual
   allow_failure: false
-  only:
-    - master
-    - hotfix/*
