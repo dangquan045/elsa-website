@@ -299,6 +299,25 @@ class Careersv3(View):
 
 
 class LandingPageB2BView(View):
+    captcha = True
+    captcha_context = {
+        'GOOGLE_RECAPTCHA_SITE_KEY': settings.GOOGLE_RECAPTCHA_SITE_KEY,
+        'captcha': captcha
+    }
+        
+    def check_capcha(self, request):
+        if self.captcha:
+            user_ip = real_ip(request)
+            CAPTCHA_URL = settings.CAPTCHA_URL
+            values = {
+                'secret': settings.GOOGLE_RECAPTCHA_SECRET_KEY,
+                'response': request.POST.get(u'g-recaptcha-response', None),
+                'remoteip': user_ip,
+            }
+            captcha_response = requests.post(CAPTCHA_URL, params=values)
+            result = json.loads(captcha_response.text)['success']
+            return result
+        return True
     def get(self, request):
         set_vi_language(request)
         title = ''
@@ -325,6 +344,14 @@ class LandingPageB2BView(View):
                 "success": False,
                 "error_code": "MISSING_IN_REQUEST",
                 "msg": "Missing \"email\", \"name\", \"organization_name\", or \"phone_number\""
+            }
+            return HttpResponse(status=400, content=json.dumps(json_resp))
+
+        if not self.check_capcha(request):
+            json_resp = {
+                "success": False,
+                "error_code": "INVALID_CAPTCHA",
+                "msg": "Invalid captcha"
             }
             return HttpResponse(status=400, content=json.dumps(json_resp))
 

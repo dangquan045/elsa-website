@@ -13,7 +13,8 @@ $('#b2b_register').on('click', function () {
         'empty_title': current_lang == 'en' ? '<p>- Please enter your title</p>' : '<p>- Vui lòng nhập title</p>',
         'max_name': current_lang == 'en' ? '<p>- Please enter your name less than 80 characters</p>' : '<p>- Vui lòng nhập tên ngắn hơn 80 kí tự</p>',
         "wrong_phone_format": current_lang == 'en' ? '<p>- Please enter your phone</p>' : '<p>- Vui lòng nhập đúng định dạng số điện thoại</p>',
-        'wrong_email_format': current_lang == 'en' ? '<p>- Please enter right format email</p>' : '<p>- Vui lòng nhập đúng định dạng email</p>'
+        'wrong_email_format': current_lang == 'en' ? '<p>- Please enter right format email</p>' : '<p>- Vui lòng nhập đúng định dạng email</p>',
+        'DUPLICATE_COMPANY': current_lang == 'en' ? '<p>- Duplicate company with name: technical test 23</p>' : '<p>- Tên công ty đã tồn tại: technical test 23</p>',
     };
     if (!isPhoneValid(phone)) {
         msg_error += err_html_messages['wrong_phone_format']
@@ -57,19 +58,18 @@ $('#b2b_register').on('click', function () {
         dataType: 'json',
         success: function (resp) {
             if (resp) {
-                console.log(resp)
                 if(resp.success) {
                     $('#elsaForm .loader').hide();
                     location.href = '/en/b2bthankyou'
-                } else {
-                    $('#elsaForm .loader').hide();
-                    for (let key in resp.message) {
-                        msg_error += err_html_messages[results.message[key]];
-                    }
-                    var html_error = '<div class="alert alert-danger">' + msg_error + '</div>';
-                    $('#msg-err').html(html_error);
-                    $this.button('reset');
                 }
+            }
+        },
+        error: function (resp) {
+            if(resp.responseJSON) {
+                $('#elsaForm .loader').hide();
+                msg_error += resp.responseJSON.msg;
+                var html_error = '<div class="alert alert-danger">' + msg_error + '</div>';
+                $('#msg-err').html(html_error);
             }
         }
     });
