@@ -16,8 +16,8 @@ nginx:
   elsaspeakSite: elsaspeak.com www.elsaspeak.com elsanow.io www.elsanow.io
   newnormalSite: newnormalvietnam.elsaspeak.com
   newnormalUri: new-normal-vietnam
-  wp_url: ec2-18-136-200-158.ap-southeast-1.compute.amazonaws.com
-  wp_port: 8082
+  wp_url: wordpress-svc
+  wp_port: 80
   maxUploadSize: 100m
   resources:
     requests:
@@ -28,7 +28,7 @@ website:
   resources:
     requests:
       cpu: 200m
-      memory: 2000Mi
+      memory: 1000Mi
   variables:
     NO_WORKERS: 4
     ELSA_STAGE: production
@@ -39,6 +39,19 @@ website:
     VOUCHER_CREATION_URL: https://us-oregon-cron.elsanow.co/admin/create/voucher
     NEW_VOUCHER_CREATION_URL: https://prod-asia.elsanow.co/i/api/1/vouchers
     REDIS_DB_HOST: website-redis-master
+
+wordpress:
+  resources:
+    requests:
+      memory: 1Gi
+  persistence:
+    enabled: true
+    size: 2Gi
+    path: /var/www/html
+  statefulset:
+    updateStrategy: RollingUpdate
+  php:
+    configDir: /usr/local/etc/php/conf.d
 
 redis:
   cluster:
