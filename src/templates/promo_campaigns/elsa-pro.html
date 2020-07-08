@@ -126,7 +126,7 @@
                     <br />
                     {% trans "with"%}
                     <span class="text-success">ELSA PRO</span>
-                    {% if environ != '' %}
+                    {% if extra_promotion != '' %}
                     <br>
                     {{extra_promotion}}
                     {% endif %}
@@ -666,6 +666,7 @@
     {%if country != 'VN'%}
     <script src="{% static "assets/v2/scripts/countdown.js" %}"></script>
     {%endif%}
+    {% include "pieces/loader.html" %}
     <script>
         {% autoescape off %}
         const prices = {{prices}};

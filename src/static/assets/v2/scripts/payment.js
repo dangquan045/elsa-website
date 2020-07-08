@@ -180,12 +180,22 @@ payment.changePlan = function (plan) {
 	$('#js-elsa-plan').find('.item.active').removeClass('active');
 	$('a[data-type=' + plan + ']').addClass('active');
 	$('#paypal-form input[name="os0"]').val(plan);
+	$('#paypal-form input[name="item_name"]').val(plan);
 	payment.package = plan;
 }
 
 payment.submitPaypal = function () {
-	console.log("submit payapl called");
-	$('#paypal-form').submit();
+	if (payment.paypal_code) {
+		console.log("submit payapl called");
+		$('#paypal-form').submit();
+	} else {
+		if ($('#paypal-form input[name="custom"]').val() == ""){
+			check_paypal(true, $( this ));
+		} else {
+			$("#paypal-form").submit();
+		}
+	}
+	
 }
 
 payment.bankCopy = function (text) {

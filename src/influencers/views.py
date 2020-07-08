@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.shortcuts import render
 from django.utils.translation import ugettext_lazy
 from django.views import View
@@ -6,25 +7,52 @@ from django.http import HttpResponseNotFound
 from elsawebsite.discount_plan import ORDER_DESCRIPTION
 from elsawebsite.landing_views import BaseLandingView
 from elsawebsite.promotion_views import ElsaProView
+from elsawebsite.utils.website import get_country, set_lang, facebook_ids, set_language_on_ip
 from influencers.models import Influencer
-from elsawebsite.utils import ELSA_INFO
+from elsawebsite.utils import ELSA_INFO, get_ip
 import logging
 
 logger = logging.getLogger(__name__)
 
 
 class Rachel(ElsaProView):
+    # TODO: general page for influencer -> register discount code for each country
     template = 'promo_campaigns/elsa-pro.html'
-    prefix = 'RACHELEN'
+    prefix = 'INFRACHELEN'
+    lang = ''
     prefix_map = {
-        'VN': 'RACHELVI',
-        'US': 'RACHELUS',
-        # 'JP': 'RACHELJA',
-        # 'IN': 'RACHELIN',
-        # 'ID': 'RACHELID'
+        'VN': 'INFRACHELVI',
+        'US': 'INFRACHELUS',
+        'JP': 'INFRACHELJA',
+        # 'IN': 'INFRACHELIN',
+        # 'ID': 'INFRACHELID'
     }
     extra_promotion = ugettext_lazy('Buy Lifetime and get 3-month voucher')
 
+    def get(self, request):
+        country = get_country(request)
+        self.prefix = self.prefix_map.get(country, self.prefix)
+        set_language_on_ip(request)
+        top_sentence = ''
+        if self.prefix == 'INFRACHELJA':
+            self.template = 'pages/weblio_new_paypal.html'
+            top_sentence = '生涯プランを購入すると、もう一つ3月間のライセンスが無料でついてきます！ご家族・ご友人にどうぞ'
+        return render(request, self.template, {
+            'top_sentence': top_sentence,
+            'extra_promotion': self.extra_promotion,
+            'deal_name': "App Special",
+            'discount_code': self.prefix,
+            'online_code': self.prefix,
+            'lead_source': 'homepage',
+            'special_bogo_display': 'none !important;',
+            'facebook_ids': facebook_ids(),
+            'country': country,
+            'device': 'iPhone',
+            'elsa_info': ELSA_INFO,
+            'prices': self.get_prices(request),
+            'order_description': ORDER_DESCRIPTION.get(request.LANGUAGE_CODE),
+            'environ': settings.ENVIRON,
+        })
 
 class InfluencerView(BaseLandingView):
     influencers_by_country_templates = {
@@ -70,6 +98,7 @@ class InfluencerView(BaseLandingView):
                 'top_sentence': top_sentence,
                 'prices': self.get_prices(request),
                 'order_description': ORDER_DESCRIPTION.get(request.LANGUAGE_CODE),
+                'environ': settings.ENVIRON,
             }
 
             return render(request, template, context)
