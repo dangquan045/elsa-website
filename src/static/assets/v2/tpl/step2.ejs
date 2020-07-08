@@ -208,12 +208,52 @@
     <div class="hint">
         <span class="text-danger" style="font-size: 15px;">MÃ KÍCH HOẠT SẼ ĐƯỢC GỬI TRONG VÒNG 24H (KHÔNG TÍNH THỨ 7, CHỦ NHẬT VÀ LỄ). NẾU SAU 24H BẠN CHƯA NHẬN ĐƯỢC, RẤT CÓ THỂ ELSA CHƯA NHẬN ĐƯỢC CHUYỂN KHOẢN TỪ NGÂN HÀNG, BẠN CÓ THỂ GỬI HÓA ĐƠN VỀ SUPPORT@ELSANOW.IO, ELSA SẼ ƯU TIÊN GỬI MÃ CHO BẠN TRONG THỜI GIAN SỚM NHẤT VÀ LÀM VIỆC VỚI NGÂN HÀNG SAU</span>
     </div>
+    <%if (paypal_code) { %>
     <form id="paypal-form" action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
         <input type="hidden" name="cmd" value="_s-xclick">
         <input type="hidden" name="hosted_button_id" value="<%= paypal_code %>">
         <input type="hidden" name="os0" value="<%= paypal_package %>">
         <input type="hidden" name="currency_code" value="USD">
     </form>
+    <% } else{ %>
+        <!-- <form class="float-left pull-left" id="paypal-form" action="https://www.sandbox.paypal.com/cgi-bin/webscr" method="post" target="_top">
+            <input type="hidden" name="cmd" value="_xclick">
+            <input type="hidden" name="business" value="C7ES26HTEK8L2">
+            <input type="hidden" name="amount" value="">
+            <input type="hidden" name="lc" value="US">
+            <input type="hidden" name="item_name" value="lifetime_membership">
+            <input type="hidden" name="item_number" value="">
+            <input type="hidden" name="button_subtype" value="services">
+            <input type="hidden" name="no_note" value="0">
+            <input type="hidden" name="cn" value="Add special instructions to the seller:">
+            <input type="hidden" name="no_shipping" value="1">
+            <input type="hidden" name="rm" value="1">
+            <input type="hidden" name="return" value="http://127.0.0.1:5000/payment/paypal1">
+            <input type="hidden" name="currency_code" value="USD">
+            <input type="hidden" name="bn" value="PP-BuyNowBF:btn_buynowCC_LG.gif:NonHosted">
+            <input type="hidden" name="notify_url" value="">
+            <input name="custom" value="" type="hidden">
+            <input type="image" src="https://www.sandbox.paypal.com/en_US/i/btn/btn_buynowCC_LG.gif" border="0" id="submit-paypal" alt="PayPal - The safer, easier way to pay online!">
+            <img alt="" border="0" src="https://www.sandbox.paypal.com/en_US/i/scr/pixel.gif" width="1" height="1">
+        </form> -->
+        <form id="paypal-form" action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+            <input type="hidden" name="cmd" value="_xclick">
+            <input type="hidden" name="business" value="WM3SE49UXNE64">
+            <input type="hidden" name="lc" value="US">
+            <input type="hidden" name="amount" value="">
+            <input type="hidden" name="item_name" value="<%= paypal_package %>">
+            <input type="hidden" name="item_number" value="">
+            <input type="hidden" name="currency_code" value="USD">
+            <input name="custom" value="" type="hidden">
+            <input type="hidden" name="button_subtype" value="services">
+            <input type="hidden" name="no_note" value="0">
+            <input type="hidden" name="cn" value="Add special instructions to the seller:">
+            <input type="hidden" name="no_shipping" value="2">
+            <input type="hidden" name="bn" value="PP-BuyNowBF:btn_buynowCC_LG.gif:NonHosted">
+            <!-- <input class="btn" type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_buynowCC_LG.gif" border="0" id="submit-paypal" alt="PayPal - The safer, easier way to pay online!"> -->
+            <!-- <img alt="" border="0" src="https://www.paypalobjects.com/en_US/i/scr/pixel.gif" width="1" height="1"> -->
+        </form>
+    <% } %>
     <form id="frmPayByPayoo" name="frmPayByPayoo" action="https://www.payoo.vn/v2/paynow/" method="POST">
         <input type="hidden" name="bc" value=""/>
         <input type="hidden" name="pm" value=""/>

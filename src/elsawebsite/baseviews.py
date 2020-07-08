@@ -323,6 +323,8 @@ class BasePaymentView(BaseView):
     #     return voucher_util.get_voucher_json(membership, quantity, discount_percent, discount_code, amt)
 
     def convert_to_usd(self, amount, currency='usd'):
+        if currency == 'usd':
+            return amount
         ratio = self.get_usd_ratio(currency=currency)
         print('-ratio', ratio)
         return self.convert_currency(amount, ratio, decimal=2)

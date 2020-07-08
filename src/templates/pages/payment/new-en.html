@@ -1,6 +1,7 @@
 {% extends "pages/base_payment.html" %}
 {% load static %}
 {% load i18n %}
+{% load ui_filters %}
 {%block style%}
 <style type="text/css"> body,
 	p,
@@ -461,19 +462,20 @@
 																		access:
 																	 </p>
 																	 {% for voucher in voucher_list %}
+																	 <span>{{ voucher|split_description }}</span>
 																	 <div id="code-button">
 																		<button id="code" type="button"><label
-																		   id="code">{{ voucher }}</label>
+																		   id="code">{{ voucher|split_voucher }}</label>
 																		</button>
 																	 </div>
-																	 <input type="hidden" id="code-detail-{{voucher}}"
-																		value="{{ voucher }}"/>
-																	 <div id="ttc-{{voucher}}">
-																	   <p id="tap-label-{{voucher}}" style="cursor: pointer;">Tap to copy</p>
+																	 <input type="hidden" id="code-detail-{{voucher|split_voucher}}"
+																		value="{{ voucher|split_voucher }}"/>
+																	 <div id="ttc-{{voucher|split_voucher}}">
+																	   <p id="tap-label-{{voucher|split_voucher}}" style="cursor: pointer;">Tap to copy</p>
 																	 </div>
 																	  <script type="text/javascript">
-																		 $('#tap-label-{{voucher}}').click(function () {
-																			 let copyLink = document.querySelector('#code-detail-{{voucher}}')
+																		 $('#tap-label-{{voucher|split_voucher}}').click(function () {
+																			 let copyLink = document.querySelector('#code-detail-{{voucher|split_voucher}}')
 																			 copyLink.setAttribute('type', 'text')
 																			 copyLink.select()
 																			 try {

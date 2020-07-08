@@ -109,18 +109,18 @@ def post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, discoun
     now = datetime.datetime.now()
     formatted_date = now.strftime("%Y-%m-%d %H:%M")
 
-    for voucher in voucher_list:
-        table.put_item(
-            Item={
-                'Transaction_ID' : tx,
-                'membership_type': membership,
-                'discount_code': discount_code,
-                'voucher': voucher,
-                'discount_percent': str(discount_percent),
-                'customer_email': customer_email,
-                'date': formatted_date
-            }
-        )
+    # for voucher in voucher_list:
+    table.put_item(
+        Item={
+            'Transaction_ID' : tx,
+            'membership_type': membership,
+            'discount_code': discount_code,
+            'voucher': ', '.join(voucher_list),
+            'discount_percent': str(discount_percent),
+            'customer_email': customer_email,
+            'date': formatted_date
+        }
+    )
 
 
 def get_voucher_list(tx):
@@ -129,9 +129,11 @@ def get_voucher_list(tx):
     response = table.query(
         KeyConditionExpression=Key('Transaction_ID').eq(tx)
     )
-    for i in range(0, response['Count']):
-        voucher_list.append(response['Items'][0]['voucher'])
-    return voucher_list
+    # for i in range(0, response['Count']):
+    #     voucher_list.append(response['Items'][0]['voucher'])
+    # return voucher_list
+    if len(response['Items']) > 0:
+        return response['Items'][0]['voucher'].split(', ')
 
 
 def get_voucher_dict(tx):
@@ -144,9 +146,9 @@ def get_voucher_dict(tx):
     for item in response['Items']:
         key = item['membership_type']
         if key in voucher_dict:
-            voucher_dict[key].append(item['voucher'])
+            voucher_dict[key].extend(item['voucher'].split(', '))
         else:
-            voucher_dict[key] = [item['voucher']]
+            voucher_dict[key] = item['voucher'].split(', ')
     return voucher_dict
 
 
