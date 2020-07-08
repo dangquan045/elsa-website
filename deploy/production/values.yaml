@@ -23,6 +23,8 @@ nginx:
     requests:
       cpu: 10m
       memory: 50Mi
+  cache:
+    enabled: false
 
 website:
   resources:

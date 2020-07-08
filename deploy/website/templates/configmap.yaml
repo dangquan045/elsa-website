@@ -11,12 +11,20 @@ data:
       "ELB-HealthChecker/2.0" 1;
       "kube-probe/1.14+" 1;
     }
+    
+    {{- if .Values.nginx.cache.enabled }}
+    proxy_cache_path  {{ .Values.nginx.cache.config }};
+    {{- end }}
 
     # New-normal-vietnam site
     server {
 
       listen {{ .Values.nginx.servicePort }};
       server_name {{ .Values.nginx.newnormalSite }};
+
+    {{- if .Values.nginx.cache.enabled }}
+      proxy_cache STATIC; # Caching
+    {{- end }}
 
       location / {
 
@@ -49,6 +57,10 @@ data:
       add_header X-Header $host;
 
       client_max_body_size {{ default "1m" .Values.nginx.maxUploadSize }};
+
+    {{- if .Values.nginx.cache.enabled }}
+      proxy_cache STATIC; # Caching
+    {{- end }}
 
       location /media {
         default_type "text/html";
