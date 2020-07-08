@@ -1,3 +1,4 @@
+{% load ui_filters %}
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html data-editor-version="2" class="sg-campaigns" xmlns="http://www.w3.org/1999/xhtml">
 <head>
@@ -479,9 +480,10 @@
                                                                             access:
                                                                         </p>
                                                                         {% for voucher in voucher_list %}
+                                                                            <span>{{ voucher|split_description }}</span>
                                                                             <div id="code-button">
                                                                                 <button id="code" type="button"><label
-                                                                                        id="code">{{ voucher }}</label>
+                                                                                        id="code">{{ voucher|split_voucher }}</label>
                                                                                 </button>
                                                                             </div>
                                                                         {% endfor %}

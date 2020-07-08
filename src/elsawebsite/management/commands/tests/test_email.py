@@ -10,7 +10,7 @@ logger = logging.getLogger('logdna')
 class Command(BaseCommand):
     help = 'Closes the specified poll for voting'
     email_template_folder = 'emails/payment-new'
-    to_email = 'hong@elsanow.io'
+    to_email = 'hung.vu@elsanow.io'
 
     def add_arguments(self, parser):
         pass
