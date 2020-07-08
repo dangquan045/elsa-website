@@ -737,6 +737,8 @@ class ElsaProView(BaseLandingView):
     }
     extra_promotion = ''
 
+    deal_name = "App Special"
+
     def get(self, request):
         language = translation.get_language()
         if language == 'vi':
@@ -756,7 +758,7 @@ class ElsaProView(BaseLandingView):
 
         return render(request, self.template, {
             'extra_promotion': self.extra_promotion,
-            'deal_name': "App Special",
+            'deal_name': self.deal_name,
             'discount_code': self.prefix,
             'online_code': self.prefix,
             'lead_source': 'homepage',

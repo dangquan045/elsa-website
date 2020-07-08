@@ -17,7 +17,7 @@
     <meta propery="og:title" content="Elsa Super Sale!">
     <meta property="og:image" content="assets/img/backgrounds/facebook_banner-01.png">
     <meta name="google-site-verification" content="NVLqfTxnXh5Q-F2WGtNz3J_HiAvvdZaiDhk9bRfA-rM" />
-    <title>Elsa {{ deal_name }} </title>
+    <title>ELSA {{ deal_name }} </title>
 
     {%if country == 'VN'%}
     <link rel="stylesheet" href="{% static "assets/v2/styles/style.css" %}?t=1539184848">
@@ -90,7 +90,8 @@
     </script>
     <style>
         .free-membership {
-            color: #ffd577 !important;
+            color: #5376ce !important;
+            text-transform: uppercase !important;
         }
 
         .hide {
@@ -109,15 +110,15 @@
             {% trans "Upgrade to ELSA PRO"%}
         </a>
     </header>
-    <!--
-{%if discount_code == 'HolidaySpecialEN' %}
-<section class="elsa-section text-center" style="background: #fa646b; padding: 20px; color: white;">
-	<h2  class="elsa-title-1 title font-weight-bold wow fadeInDown" style="font-size: 2rem !important;">HAPPY VALENTINE'S! BUY ONE GET ONE FREE*!</h2>
-	<p style="margin: 0 !important;">*BUY LIFETIME GET <strong class="free-membership">3-MONTH CODE FREE!</strong> BUY ONE-YEAR GET <strong class="free-membership">1-MONTH CODE FREE!</strong></p>
-	<p style="margin: 0 !important;font-size: 75%">OFFER ENDS 2/16/2019</p>
+{%if extra_promotion != '' %}
 
+<section class="elsa-section text-center" style="background:#f2bb4d; padding: 20px; color: white;">
+
+    <h3 style="margin: 0 !important;"><strong class="free-membership">{{extra_promotion}}</strong></h3>
+    <h5 style="margin: 0; color: #f9636a"><strong>72 HOUR FLASH SALE!</strong></h5>
 </section>
-{%endif%} -->
+{%endif%}
+
     <section class="elsa-section section-pricing">
         <div class="container">
             <div class="elsa-banner text-center">
@@ -128,7 +129,6 @@
                     <span class="text-success">ELSA PRO</span>
                     {% if extra_promotion != '' %}
                     <br>
-                    {{extra_promotion}}
                     {% endif %}
                 </h2>
 
