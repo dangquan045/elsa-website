@@ -15,7 +15,8 @@ reader = GeoIP2(settings.GEOIP_PATH)
 logger = logging.getLogger('logdna')
 
 __all__ = ['MappingURLWeb', 'get_ip', 'get_ip_sum', 'set_vi_language', 'facebook_ids', 'get_device', 'set_lang',
-           'sitemap', 'sitemap_en', 'sitemap_ja', 'sitemap_vi', 'unsubscribe', 'markdown_template', 'ELSA_INFO', 'hide_lifetime']
+           'sitemap', 'sitemap_en', 'sitemap_ja', 'sitemap_vi', 'unsubscribe', 'markdown_template', 'ELSA_INFO', 'hide_lifetime',
+           'set_language_on_ip']
 
 
 # TODO: Bring this info to database, so we only need to update database to update website

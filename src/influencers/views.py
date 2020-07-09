@@ -56,6 +56,7 @@ class Rachel(ElsaProView):
             'environ': settings.ENVIRON,
         })
 
+
 class InfluencerView(BaseLandingView):
     influencers_by_country_templates = {
         'VI': 'pages/misslan_template.html',

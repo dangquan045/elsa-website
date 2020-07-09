@@ -229,6 +229,7 @@ class NewPayPal(BasePaymentView):
         discount_percent = self.get_discount_percent(discount_code, currency, amt, membership)
         prefix = discount_code if discount_code != 'TELVI' else 'TELVI01'
         voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, prefix, usd_amount)
+
         _membership_amount = usd_amount
         for _membership, voucher_list in voucher_dict.items():
             formatted_date = datetime.datetime.now().strftime("%Y-%m-%d")
