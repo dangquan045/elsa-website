@@ -461,8 +461,8 @@ def update_lead_address(record_id, street, date, city='', district='', ward=''):
             "data": [{
                 "Street": street,
                 "Description": date,
-                "GCLID": "CMPjuu-Xx78CFRSTjgodPHsA3Q",
-                "City": city,
+                # "GCLID": "CMPjuu-Xx78CFRSTjgodPHsA3Q",
+                "City_new": city,  # Change api_name from "City_Th_nh_Ph" to "City_new"
                 "District": district,
                 "Ward": ward,
             }],
@@ -476,6 +476,7 @@ def update_lead_address(record_id, street, date, city='', district='', ward=''):
 
 @fake_zoho
 def update_lead_street(record_id, street):
+    """Old, review and drop"""
     url = "https://www.zohoapis.com/crm/v2/Leads/" + record_id
 
     oauth_token = get_zoho_token()
