@@ -211,16 +211,16 @@ def get_info_from_contact_zoho(contact_id):
 
 def package_sold_to_membership(package_sold):
     membership = 'lifetime_membership'
-    if package_sold.lower() == 'khoá học nói tiếng anh elsa 1 năm' or package_sold.lower() == 'one_year_credit':
+    if package_sold.lower().endswith('1 năm') or package_sold.lower() == 'one_year_credit':
         membership = 'one_year_credit'
 
-    if package_sold.lower() == 'khoá học nói tiếng anh elsa 6 tháng' or package_sold.lower() == 'six_months_credit':
+    elif package_sold.lower().endswith('6 tháng') or package_sold.lower() == 'six_months_credit':
         membership = 'six_months_credit'
 
-    if package_sold.lower() == 'khoá học nói tiếng anh elsa 3 tháng' or package_sold.lower() == 'three_months_credit':
+    elif package_sold.lower().endswith('3 tháng') or package_sold.lower() == 'three_months_credit':
         membership = 'three_months_credit'
 
-    if package_sold.lower() == 'khoá học nói tiếng anh elsa 1 tháng' or package_sold.lower() == 'one_month_credit':
+    elif package_sold.lower().endswith('1 tháng') or package_sold.lower() == 'one_month_credit':
         membership = 'one_month_credit'
 
     return membership
