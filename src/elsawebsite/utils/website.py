@@ -15,7 +15,8 @@ reader = GeoIP2(settings.GEOIP_PATH)
 logger = logging.getLogger('logdna')
 
 __all__ = ['MappingURLWeb', 'get_ip', 'get_ip_sum', 'set_vi_language', 'facebook_ids', 'get_device', 'set_lang',
-           'sitemap', 'sitemap_en', 'sitemap_ja', 'sitemap_vi', 'unsubscribe', 'markdown_template', 'ELSA_INFO', 'hide_lifetime']
+           'sitemap', 'sitemap_en', 'sitemap_ja', 'sitemap_vi', 'unsubscribe', 'markdown_template', 'ELSA_INFO', 'hide_lifetime',
+           'set_language_on_ip']
 
 
 # TODO: Bring this info to database, so we only need to update database to update website
@@ -156,13 +157,6 @@ def set_vi_language(request):
     else:
         country = get_ip(request)
         user_language = COUNTRY_LANGUAGE_MAP.get(country, 'en')
-    translation.activate(user_language)
-    request.session[translation.LANGUAGE_SESSION_KEY] = user_language
-
-
-def set_language_on_ip(request):
-    country = get_ip(request)
-    user_language = COUNTRY_LANGUAGE_MAP.get(country, 'en')
     translation.activate(user_language)
     request.session[translation.LANGUAGE_SESSION_KEY] = user_language
 

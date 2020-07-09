@@ -8,13 +8,13 @@ def func():
     University = YouthUnionUniversity
     Stat = YouthUnionStat
     data = [
-        # {
-        #     'province_id': '',
-        #     'district_id': '',
-        #     'type': 'university',
-        #     'name': 'Cao đẳng Việt Mỹ',
-        #     'code': '475'
-        # },
+        {
+            'province_id': '',
+            'district_id': '',
+            'type': 'university',
+            'name': 'Cao đẳng Việt Mỹ',
+            'code': '475'
+        },
         # {
         #     'province_id': '12',
         #     'district_id': '12-01',
@@ -23,36 +23,6 @@ def func():
         #     'code': '100'
         # },
     ]
-    universities = [
-        'Đại học Hạ Long',
-        'Học viện Cán bộ TP. Hồ Chí Minh',
-        'Cao đẳng Bách Việt',
-        'Cao đẳng Công nghệ thông tin TP. Hồ Chí Minh',
-        'Cao đẳng Giao thông vận tải Tp. Hồ Chí Minh',
-        'Cao đẳng Nghề Tp. Hồ Chí Minh',
-        'Cao đẳng PHát Thanh truyền hình 2',
-        'Cao đẳng Xây dựng Tp. Hồ Chí Minh',
-        'Cao đẳng Viễn Đông',
-        'Đại học Đại học Giao thông Vận tải - Phân hiệu tại Tp. Hồ Chí Minh',
-        'Đại học Lao động xã Hội cơ sở 2 TP. Hồ Chí Minh',
-        'Đại học Ngoại thương cơ sở 2 tại Tp. Hồ Chí Minh',
-        'Đại học Sân khấu - Điển ảnh Tp. Hồ Chí Minh',
-        'Học viện Hành chính cơ sở TP.Hồ Chí Minh',
-        'Trung cấp Kinh tế - Kỹ thuật Nguyễn Hữu Cảnh'
-    ]
-    i = 475
-    for item in universities:
-        i += 1
-        univer = University.objects.create(
-            name=item,
-            school_id=str(i)
-        )
-        stat = Stat.objects.create(
-            name=item,
-            _id=str(i),
-            total=0,
-            school_or_province='university'
-        )
     for item in data:
         if item['type'] == 'school':
             school = School.objects.create(
