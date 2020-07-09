@@ -143,10 +143,11 @@ def post_to_gsheet_payoo(tx, discount_percent, voucher_list, customer_email, dis
                          method, formatted_date='', month='', price_reducing_code=''):
     sheet = open_sheet_by_key(AUTOMATED_VOUCHER_RECORD_PAYOO_ID,
                               worksheet=AUTOMATED_VOUCHER_RECORD_PAYOO_YEAR_SHEET)
-    for voucher in voucher_list:
-        row = [tx, membership, voucher, customer_email, formatted_date, str(phone), month, (discount_percent*.01), discount_code,
-               amt, amt, method, price_reducing_code]
-        sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+    # for voucher in voucher_list:
+    voucher = ', '.join(voucher_list)
+    row = [tx, membership, voucher, customer_email, formatted_date, str(phone), month, (discount_percent*.01), discount_code,
+           amt, amt, method, price_reducing_code]
+    sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
 
 @_retry
@@ -154,10 +155,11 @@ def post_to_rev_tracking_payoo(tx, discount_percent, voucher_list, customer_emai
                                method, formatted_date='', month='', price_reducing_code=''):
 
     rev_tracking_sheet = open_sheet_by_key(REV_TRACKING_ID, worksheet=1)
-    for voucher in voucher_list:
-        row = [membership, voucher, customer_email, formatted_date, phone, month, (discount_percent*.01), discount_code, amt,
-               amt, '', method, price_reducing_code]
-        rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+    # for voucher in voucher_list:
+    voucher = ', '.join(voucher_list)
+    row = [membership, voucher, customer_email, formatted_date, phone, month, (discount_percent*.01), discount_code, amt,
+           amt, '', method, price_reducing_code]
+    rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
 
 @_retry
@@ -166,10 +168,11 @@ def post_to_gsheet_paypal(tx, discount_percent, voucher_list, customer_email, di
     sheet = open_sheet(AUTOMATED_VOUCHER_RECORD_PAYPAL_NAME,
                        worksheet=AUTOMATED_VOUCHER_RECORD_PAYPAL_YEAR_SHEET)
     month = sheet.cell(2, 8, value_render_option='FORMULA').value
-    for voucher in voucher_list:
-        row = [tx, membership, discount_percent, discount_code,
-               voucher, customer_email, formatted_date, month, "", amt, price_reducing_code]
-        sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+    # for voucher in voucher_list:
+    voucher = ', '.join(voucher_list)
+    row = [tx, membership, discount_percent, discount_code,
+           voucher, customer_email, formatted_date, month, "", amt, price_reducing_code]
+    sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
 
 @_retry
@@ -184,10 +187,11 @@ def post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, customer_ema
     else:
         device = 'iOS'
 
-    for voucher in voucher_list:
-        row = [membership, voucher, customer_email, formatted_date, month,
-               (discount_percent*.01), discount_code, amt, gross_revenue, device, price_reducing_code]
-        rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+    # for voucher in voucher_list:
+    voucher = ', '.join(voucher_list)
+    row = [membership, voucher, customer_email, formatted_date, month,
+           (discount_percent*.01), discount_code, amt, gross_revenue, device, price_reducing_code]
+    rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
     special_sheets(membership, voucher_list, customer_email, discount_code,
                    amt, discount_percent, formatted_date=formatted_date)
 
@@ -222,10 +226,11 @@ def special_sheets(membership, voucher_list, customer_email, discount_code, amt,
         year = sheet.cell(2, 8, value_render_option='FORMULA').value
         note = ""
         rev_share = sheet.cell(2, 10, value_render_option='FORMULA').value
-        for voucher in voucher_list:
-            row = [membership, voucher, customer_email,
-                   formatted_date, month, discount, usd, year, note, rev_share]
-            sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+        # for voucher in voucher_list:
+        voucher = ', '.join(voucher_list)
+        row = [membership, voucher, customer_email,
+               formatted_date, month, discount, usd, year, note, rev_share]
+        sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
     elif discount_code == 'INFAYNIAU':
         sheet = open_sheet_by_key('1QRZq3dJ8BxVrBMOJxVC9wLLAswGMXRite2BOug6dHyo', worksheet=0)
         month = sheet.cell(2, 6, value_render_option='FORMULA').value
@@ -235,27 +240,30 @@ def special_sheets(membership, voucher_list, customer_email, discount_code, amt,
             price = '43.00'
         else:
             price = membership
-        for voucher in voucher_list:
-            row = [membership, voucher, customer_email, formatted_date, price, month]
-            sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+        # for voucher in voucher_list:
+        voucher = ', '.join(voucher_list)
+        row = [membership, voucher, customer_email, formatted_date, price, month]
+        sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
     else:
         now = datetime.datetime.now()
         month = now.strftime("%m")
         year = now.strftime("%y")
         if discount_code in influencer_rev_map:
             sheet = open_sheet_by_key(influencer_rev_map[discount_code], worksheet=0)
-            for voucher in voucher_list:
-                row = [membership, voucher, formatted_date, amt, discount_percent, month, "PayPal"]
-                sheet.insert_row(row, index=2)
+            # for voucher in voucher_list:
+            voucher = ', '.join(voucher_list)
+            row = [membership, voucher, formatted_date, amt, discount_percent, month, "PayPal"]
+            sheet.insert_row(row, index=2)
         else:
             try:
                 influencer = Influencer.objects.get(discount_code=discount_code)
                 sheet = open_sheet_by_key(influencer.gsheet_id, worksheet=0)
                 rev_share = sheet.cell(2, 10, value_render_option='FORMULA').value
-                for voucher in voucher_list:
-                    row = [membership, voucher, "", formatted_date,
-                           month, "", amt, year, "", rev_share]
-                    sheet.insert_row(row, index=2)
+                # for voucher in voucher_list:
+                voucher = ', '.join(voucher_list)
+                row = [membership, voucher, "", formatted_date,
+                       month, "", amt, year, "", rev_share]
+                sheet.insert_row(row, index=2)
             except Influencer.DoesNotExist:
                 logger.warning(f'Influencer not exist with discount_code {discount_code}')
 
