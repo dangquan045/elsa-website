@@ -229,14 +229,12 @@ class NewPayPal(BasePaymentView):
         discount_percent = self.get_discount_percent(discount_code, currency, amt, membership)
         prefix = discount_code if discount_code != 'TELVI' else 'TELVI01'
         voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, prefix, usd_amount)
-        _membership_amount = usd_amount
         for _membership, voucher_list in voucher_dict.items():
             formatted_date = datetime.datetime.now().strftime("%Y-%m-%d")
             self.post_to_rev_tracking(tx, discount_percent, voucher_list, customer_email, discount_code,
-                                      _membership, _membership_amount, formatted_date=formatted_date, device=device, price_reducing_code=price_reducing_code)
+                                      _membership, usd_amount, formatted_date=formatted_date, device=device, price_reducing_code=price_reducing_code)
             self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, discount_code,
-                                _membership, _membership_amount, formatted_date=formatted_date, device=device, price_reducing_code=price_reducing_code)
-            _membership_amount = 0
+                                _membership, usd_amount, formatted_date=formatted_date, device=device, price_reducing_code=price_reducing_code)
             # self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, discount_code,
             #                       _membership)
             if phone and customer_country == 'VN':
@@ -482,15 +480,13 @@ class PayPal(NewPayPal):
         # to implement something like that
         voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, usd_amount,
                                              method='paypal')
-        # TODO: using amt or usd_amount on rev?
-        _membership_amount = amt
         for membership, voucher_list in voucher_dict.items():
             formatted_date = datetime.datetime.now().strftime("%Y-%m-%d")
             self.post_to_rev_tracking(tx, discount_percent, voucher_list, customer_email, discount_code,
-                                      membership, _membership_amount, formatted_date=formatted_date, device=device)
+                                      membership, amt, formatted_date=formatted_date, device=device)
             self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, discount_code,
-                                membership, _membership_amount, formatted_date=formatted_date, device=device)
-            _membership_amount = 0
+                                membership, amt, formatted_date=formatted_date, device=device)
+
         if len(list(voucher_dict.keys())) > 1:
             voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
         else:
@@ -675,20 +671,18 @@ class PayooNotify(BasePaymentViewVN):
                     self.send_email(customer_name, customer_email, self.list_from_dict(voucher_dict, True, 'vi'),
                                     discount_code, customer_country,
                                     **self.bonus(price_reducing_code, membership=membership))
-                    _membership_amount = total_amount
                     for _membership, voucher_list in voucher_dict.items():
                         fpt.send_to_fpt(customer_name, customer_email, voucher_list,
                                         phone, str(_membership), 'PAYOO')
 
                         self.post_to_rev_tracking(tx, discount_percent, voucher_list, customer_email, str(discount_code),
-                                                  str(_membership), _membership_amount, device, phone, 'PAYOO',
+                                                  str(_membership), total_amount, device, phone, 'PAYOO',
                                                   formatted_date=formatted_date, month=month,
                                                   price_reducing_code=price_reducing_code)
                         self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code),
-                                            str(_membership), _membership_amount, device, phone, 'PAYOO',
+                                            str(_membership), total_amount, device, phone, 'PAYOO',
                                             formatted_date=formatted_date, month=month,
                                             price_reducing_code=price_reducing_code)
-                        _membership_amount = 0
                     if len(list(voucher_dict.keys())) > 1:
                         voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
                     else:
@@ -848,19 +842,17 @@ class MomoReturn(BasePaymentViewVN):
                 self.send_email(name, customer_email, self.list_from_dict(voucher_dict, True, 'vi'), discount_code,
                                 country,
                                 **self.bonus(price_reducing_code, membership=membership))
-                _membership_amount = amount
                 for _membership, voucher_list in voucher_dict.items():
                     fpt.send_to_fpt(name, customer_email, voucher_list, phone, str(_membership), 'MOMO')
 
                     self.post_to_rev_tracking(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
-                                              str(_membership), _membership_amount, device, phone, 'MOMO',
+                                              str(_membership), amount, device, phone, 'MOMO',
                                               formatted_date=formatted_date, month=month,
                                               price_reducing_code=price_reducing_code)
                     self.post_to_gsheet(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
-                                        str(_membership), _membership_amount, device, phone, 'MOMO',
+                                        str(_membership), amount, device, phone, 'MOMO',
                                         formatted_date=formatted_date, month=month,
                                         price_reducing_code=price_reducing_code)
-                    _membership_amount = 0
                 if len(list(voucher_dict.keys())) > 1:
                     voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
                 else:
@@ -922,18 +914,16 @@ class PaymentFix(BasePaymentViewVN):
             month = now.strftime("%m")
 
             self.send_email(customer_name, customer_email, self.list_from_dict(voucher_dict, True, 'vi'), discount_code,'VN')
-            _membership_amount = total_amount
             for _membership, voucher_list in voucher_dict.items():
                 fpt.send_to_fpt(customer_name, customer_email, voucher_list, phone, str(_membership), method)
                 self.post_to_rev_tracking(tx, discount_percent, voucher_list, customer_email, str(discount_code),
-                                          str(_membership), _membership_amount, 'IPN', phone, method,
+                                          str(_membership), total_amount, 'IPN', phone, method,
                                           formatted_date=formatted_date, month=month,
                                           price_reducing_code=price_reducing_code)
                 self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code),
-                                    str(_membership), _membership_amount, 'IPN', phone, method,
+                                    str(_membership), total_amount, 'IPN', phone, method,
                                     formatted_date=formatted_date, month=month,
                                     price_reducing_code=price_reducing_code)
-                _membership_amount = 0
             if len(list(voucher_dict.keys())) > 1:
                 voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
             else:

@@ -167,6 +167,13 @@ def set_language_on_ip(request):
     request.session[translation.LANGUAGE_SESSION_KEY] = user_language
 
 
+def set_language_on_ip(request):
+    country = get_ip(request)
+    user_language = COUNTRY_LANGUAGE_MAP.get(country, 'en')
+    translation.activate(user_language)
+    request.session[translation.LANGUAGE_SESSION_KEY] = user_language
+
+
 def sitemap(request):
     if request.method == 'GET':
         with open(os.path.join(settings.SITEMAP_PATH_DEFAUT, 'sitemap.xml')) as sitemap:
