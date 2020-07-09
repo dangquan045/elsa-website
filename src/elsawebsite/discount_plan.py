@@ -252,21 +252,21 @@ class Plans:
                                discount_prices=create_info([1995000, 895000, 439000, 289000, 99000])
                               )
         self.register_new_plan('INFRACHELUS', 'BASEUS',
-                               discount_percent=create_info([80, 25, 0, 0, 0]),
-                               discount_prices=create_info([98.99, 56.99, 33.99, 25.99, 11.99]),
+                               discount_percent=create_info([80, 30, 0, 0, 0]),
+                               discount_prices=create_info([98.99, 52.99, 33.99, 25.99, 11.99]),
                                )
         self.register_new_plan('INFRACHELEN', 'GLOBAL',
-                               discount_percent=create_info([80, 25, 0, 0, 0]),
-                               discount_prices=create_info([98.99, 33.99, 33.99, 13.99, 5.99])
+                               discount_percent=create_info([80, 30, 0, 0, 0]),
+                               discount_prices=create_info([98.99, 31.99, 33.99, 13.99, 5.99])
                                )
         self.register_new_plan('INFRACHELVI', 'TELVI',
-                               discount_percent=create_info([80, 25, 10, 0, 0]),
-                               discount_prices=create_info([1995000, 740000, 439000, 289000, 99000]),
-                               usd=create_info([85.81, 31.89, 21.34, 12.46, 4.99]),
+                               discount_percent=create_info([80, 30, 10, 0, 0]),
+                               discount_prices=create_info([1995000, 689000, 439000, 289000, 99000]),
+                               usd=create_info([85.81, 29.78, 21.34, 12.46, 4.99]),
                                )
         self.register_new_plan('INFRACHELJA', 'BASEJA',
-                               discount_percent=create_info([80, 25, 0, 0, 0]),
-                               discount_prices=create_info([10980, 4400, 3666, 1950, 900])
+                               discount_percent=create_info([80, 30, 0, 0, 0]),
+                               discount_prices=create_info([10980, 4100, 3666, 1950, 900])
                                )
 
     def register_new_plan(self, code, parent_plan, discount_prices=None, discount_percent=None, usd=None):

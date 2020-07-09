@@ -27,8 +27,6 @@ class Rachel(ElsaProView):
         # 'IN': 'INFRACHELIN',
         # 'ID': 'INFRACHELID'
     }
-
-    deal_name = "Rachel's English"
     extra_promotion = ugettext_lazy('Buy Lifetime and get 3-month voucher')
 
     def get(self, request):
@@ -42,7 +40,7 @@ class Rachel(ElsaProView):
         return render(request, self.template, {
             'top_sentence': top_sentence,
             'extra_promotion': self.extra_promotion,
-            'deal_name': self.deal_name,
+            'deal_name': "App Special",
             'discount_code': self.prefix,
             'online_code': self.prefix,
             'lead_source': 'homepage',
@@ -86,9 +84,10 @@ class InfluencerView(BaseLandingView):
             else:
                 discount = "0%"
 
-            top_sentence = ''
             if influencer.discount_code == "INFKINYJA":
                 top_sentence = " 生涯プランを購入すると、もう一つ1年間のライセンスが無料でついてきます！ご家族・ご友人にどうぞ！"
+            else:
+                top_sentence = '<span class="text-success">ELSA PRO </span>で<br/>ネイティブらしい英語を話そう'
 
             context = {
                 "name": influencer.influencer_name,
