@@ -117,6 +117,11 @@ INSTALLED_APPS = [
 	"django.contrib.humanize"
 ]
 
+FORMAT_MODULE_PATH = [
+	"elsawebsite.formats"
+]
+USE_THOUSAND_SEPARATOR = True
+
 # MIDDLEWARE_CLASSES = [
 	# "django.middleware.security.SecurityMiddleware",
 	# "django.contrib.sessions.middleware.SessionMiddleware",
