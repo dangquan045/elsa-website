@@ -361,7 +361,11 @@
 															{% trans "ELSA PRO: 1 month membership" %}
 														{% endif %}
 													</p>
-													<strong style="font-size: 40px;">{{ prices.discount_prices|get_item:member|intcomma:False|currency:prices.currency }}</strong><br />
+													{% if LANGUAGE_CODE == 'br' %}
+														<strong style="font-size: 40px;">{{ prices.discount_prices|get_item:member|floatformat:-2|currency:prices.currency }}</strong><br />
+													{% else %}
+														<strong style="font-size: 40px;">{{ prices.discount_prices|get_item:member|intcomma:False|currency:prices.currency }}</strong><br />
+													{% endif %}
 													{% if prices.discount_percent|get_item:member %}
 													<del>{{ prices.base_prices|get_item:member|intcomma:False }}</del> <br />
 													{% endif %}
@@ -547,7 +551,7 @@
 								</center>
 							</div>
 							<div class="col-md-10 col-sm-9 col-xs-8">
-								<p style="text-align: justify;">
+								<p>
 									​​{% trans "Powered by proprietary state-of-the-art<br/>Artificial Intelligence (AI) and speech<br/>recognition technology." %}
 								</p>
 							</div>
@@ -562,7 +566,7 @@
 								</center>
 							</div>
 							<div class="col-md-10 col-sm-9 col-xs-8">
-								<p style="text-align: justify;">
+								<p>
 									​​{% trans "Your 24/7 A.I. English Speaking Coach.<br/>Speak English in short fun dialogues<br/>and get instant feedback." %}
 								</p>
 							</div>
@@ -587,7 +591,7 @@
 								</center>
 							</div>
 							<div class="col-md-10 col-sm-9 col-xs-8">
-								<p style="text-align: justify;">
+								<p style="{% if LANGUAGE_CODE != 'br' %} text-align: justify; {% endif %}">
 									​​{% trans "Powered by proprietary state-of-the-art<br>Artificial Intelligence (AI) and speech<br/>recognition technology." %}
 								</p>
 							</div>
@@ -1034,7 +1038,11 @@
 															{% trans "ELSA PRO: 1 month membership" %}
 														{% endif %}
 													</p>
-													<strong style="font-size: 40px;">{{ prices.discount_prices|get_item:member|intcomma:False|currency:prices.currency }}</strong><br />
+													{% if LANGUAGE_CODE == 'br' %}
+														<strong style="font-size: 40px;">{{ prices.discount_prices|get_item:member|floatformat:-2|currency:prices.currency }}</strong><br />
+													{% else %}
+														<strong style="font-size: 40px;">{{ prices.discount_prices|get_item:member|intcomma:False|currency:prices.currency }}</strong><br />
+													{% endif %}
 													{% if prices.discount_percent|get_item:member %}
 													<del>{{ prices.base_prices|get_item:member|intcomma:False }}</del> <br />
 													{% endif %}
