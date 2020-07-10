@@ -8,6 +8,9 @@ from functools import wraps
 
 import requests
 import logging
+
+from django.conf import settings
+
 from zohoelsa.models import Token, Leads
 from elsawebsite.exception import RefreshTokenError
 from . import zoho_fake
@@ -37,14 +40,9 @@ def fake_zoho(func):
 
 
 def refresh_token():
-    CLIENT_ID = "1000.UPDDOD1KMBF0616706JNNYMXMTDGAX"
-    CLIENT_SECRET = "8c942460d344ba841ce49c33bcd4fdeeb8f9b45037"
-    # REFRESH_TOKEN = "1000.93033e47b0c262fd067fd8fffc20a7af.35b88068027ab1e96e1e4f8b923191c0"
-    REFRESH_TOKEN = '1000.4d20db49de081f9813f3c8f204a8d210.d830c1fb12cbfe826d8e4d30739bacd4'
-    # WEB-248 need to update three value above
-    # CLIENT_ID = "1000.XE5Z2IDSVE6FG2R5T5N9LCTS84E8MH"
-    # CLIENT_SECRET = "05bb88cd533624eeda79e4b9c4f370669d5edbccd9"
-    # REFRESH_TOKEN = "1000.45b145d3cac99061bc06b656cc9782e1.b07ccecc9f89683c6b27a76672090e98"
+    CLIENT_ID = settings.ZOHO_CLIENT_ID
+    CLIENT_SECRET = settings.ZOHO_CLIENT_SECRET
+    REFRESH_TOKEN = settings.ZOHO_REFRESH_TOKEN
     URL = "https://accounts.zoho.com/oauth/v2/token?refresh_token=" + REFRESH_TOKEN + \
           "&client_id=" + CLIENT_ID + "&client_secret=" + CLIENT_SECRET + "&grant_type=refresh_token"
     response = requests.post(URL)
@@ -213,16 +211,16 @@ def get_info_from_contact_zoho(contact_id):
 
 def package_sold_to_membership(package_sold):
     membership = 'lifetime_membership'
-    if package_sold.lower() == 'khoá học nói tiếng anh elsa 1 năm' or package_sold.lower() == 'one_year_credit':
+    if package_sold.lower().endswith('1 năm') or package_sold.lower() == 'one_year_credit':
         membership = 'one_year_credit'
 
-    if package_sold.lower() == 'khoá học nói tiếng anh elsa 6 tháng' or package_sold.lower() == 'six_months_credit':
+    elif package_sold.lower().endswith('6 tháng') or package_sold.lower() == 'six_months_credit':
         membership = 'six_months_credit'
 
-    if package_sold.lower() == 'khoá học nói tiếng anh elsa 3 tháng' or package_sold.lower() == 'three_months_credit':
+    elif package_sold.lower().endswith('3 tháng') or package_sold.lower() == 'three_months_credit':
         membership = 'three_months_credit'
 
-    if package_sold.lower() == 'khoá học nói tiếng anh elsa 1 tháng' or package_sold.lower() == 'one_month_credit':
+    elif package_sold.lower().endswith('1 tháng') or package_sold.lower() == 'one_month_credit':
         membership = 'one_month_credit'
 
     return membership
@@ -463,8 +461,8 @@ def update_lead_address(record_id, street, date, city='', district='', ward=''):
             "data": [{
                 "Street": street,
                 "Description": date,
-                "GCLID": "CMPjuu-Xx78CFRSTjgodPHsA3Q",
-                "City": city,
+                # "GCLID": "CMPjuu-Xx78CFRSTjgodPHsA3Q",
+                "City_new": city,  # Change api_name from "City_Th_nh_Ph" to "City_new"
                 "District": district,
                 "Ward": ward,
             }],
@@ -478,6 +476,7 @@ def update_lead_address(record_id, street, date, city='', district='', ward=''):
 
 @fake_zoho
 def update_lead_street(record_id, street):
+    """Old, review and drop"""
     url = "https://www.zohoapis.com/crm/v2/Leads/" + record_id
 
     oauth_token = get_zoho_token()

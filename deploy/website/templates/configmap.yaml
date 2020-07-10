@@ -1,0 +1,217 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "website.fullname" . }}-routing
+  labels:
+{{ include "website.labels" . | indent 4 }}
+data:
+  elsaspeak.conf: |-
+    map $http_user_agent $ignore_ua {
+      default 0;
+      "ELB-HealthChecker/2.0" 1;
+      "kube-probe/1.14+" 1;
+    }
+    
+    {{- if .Values.nginx.cache.enabled }}
+    proxy_cache_path  {{ .Values.nginx.cache.config }};
+    {{- end }}
+
+    # New-normal-vietnam site
+    server {
+
+      listen {{ .Values.nginx.servicePort }};
+      server_name {{ .Values.nginx.newnormalSite }};
+
+    {{- if .Values.nginx.cache.enabled }}
+      proxy_cache STATIC; # Caching
+    {{- end }}
+
+      location / {
+
+        # Dont log healthcheck from kube-probe and ALB
+        if ($ignore_ua) {
+          access_log off;
+          return 200;
+        }
+
+        proxy_pass         http://{{ .Values.nginx.wp_url }}:{{ .Values.nginx.wp_port }}/{{ .Values.nginx.newnormalUri }};
+        proxy_redirect     off;
+        proxy_set_header   Host $host;
+        proxy_set_header   X-Real-IP $remote_addr;
+        proxy_set_header   X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header   X-Forwarded-Host $server_name;
+      }
+    }
+
+    # Elsaspeak site
+    server {
+
+      listen {{ .Values.nginx.servicePort }};
+      server_name {{ .Values.nginx.elsaspeakSite }};
+      index index.html index.htm;
+
+      root /var/www/elsa/static;
+      set $rootstatic /var/www/elsa/static;
+
+      add_header Referrer-Policy origin-when-cross-origin;
+      add_header X-Header $host;
+
+      client_max_body_size {{ default "1m" .Values.nginx.maxUploadSize }};
+
+    {{- if .Values.nginx.cache.enabled }}
+      proxy_cache STATIC; # Caching
+    {{- end }}
+
+      location /media {
+        default_type "text/html";
+        alias static/media.html;
+      }
+
+      location /assets/ {
+        autoindex off;
+      }
+
+      location ~ ^/admin/(.*).(png|css|js|woff|svg) {
+        autoindex off;
+      }
+
+      location /assets/img/upload/ {
+        autoindex on;
+      }
+
+      # ---------------- WEBSITE ---------------------------
+      # Influencer #
+      location ~ ^/(aesla|maxip|cleversun|apc|asemlink|americanaccentcourse|ayni|bacduong|brazil|betteryou|chinguyen|choimirai|cindy|congbui|coquynh|dreamplex|ee|phil|eccyl|englishvlog|fptday|habac|haotruong|hienho|hoavan|hoctienganhnhanh|hoctienganhtrondoi|hotrovietluan|ieltsphucnguyen|idp|kennyn|khuyenhoc|kinyuunikki|kevinkien|lekhamart|learnwithtom|makeeasieryourlearning|mailam|mikaringojuice|moonesl|mynguyen|ngocbach|ngotongminhdat|nhitran|nikpeachey|openm|phatnguyen|santabanta|tienganhcothuy|techboxhindi|seanlaurence|sg|son|speakenglishfluently|talk2misslan|tienganhsieutoc|thaidinh|thanhlam|thaynamtienganh|tofluency|trangdang|trucquynh|triangleEnglish|tuhocIELTS9|clbsv|tu-hoc-noi-chuan-giong-my|tuvungcotloi|ucan|vacc2017|wao|welevn|willielts|hoclieumo|weblio) {
+        # rewrite ^/(.*)$ https://$host/inf/$1/ permanent;
+        return 307 https://$host/inf/$1/$is_args$args;  # 308 not work on win7,8
+      }
+      # Promotion #
+      location ~ ^/(seac|yournextu|appspecialnpl|appspecialnph|testappspecial|xmasspecial|appspecial|appspecial-cd3|appspecial-cd4|ceospecial|day7special|emailspecial|erg|holidayspecial|fbspecial|press|welcomespecial|welcomespecial-en|fbinbox|appspecial-vn|ceospecial-vn|day7special-vn|elsasupersale-vn|emailspecial-vn|fbspecial-vn|holidaySpecial-vn|vipdeal-vn|e-e-learning|appspecial-en|ceospecial-en|day7special-en|emailspecial-en|falldeal|fbspecial-en|holidaySpecial-en|vipdeal|specialdeal) {
+        return 307 https://$host/promo$uri$is_args$args;
+      }
+      # # Payment #
+      location ~ ^/(payment)$ {
+        return 307 https://$host/payment/payment$is_args$args;
+      }
+      location ~ ^/(check-payment|momo-fix|payoo-fix|get-momo-url|get-payoo-form|new-payment/thank-you/momo|paypal1|new-payment/thank-you/paypal|new-payment/thank-you/payoo|quantity-payment|new-payment|new-payment-sendo|payment-noncod|payment-lead|payment-deal|ajax-payment|ajax-check-lead|validate-payment|new-payment-discount|check-discount|check-discount-multi|check-discount-paypal) {
+        return 307 https://$host/payment$uri$is_args$args;
+      }
+      # Internal #
+      location ~ ^/(giaohang|statistics|check-lead|ajax-filters|redirect-view|logit|googlec7e62fe3a5ce64c9.html|googlec54ae7914c848522) {
+        return 307 https://$host/internal$uri$is_args$args;
+      }
+      # App account #
+      location ~ ^/(account|login|passwordReset|reset-password|redeem|kichhoat|signup)(.*) {
+        return 307 https://$host/app/$1$2$is_args$args;
+      }
+      # Special #  still not find approriate group
+      location ~ ^/(inf|student|covid19|not-found) {
+        proxy_pass         http://127.0.0.1:8000;
+        proxy_redirect     off;
+        proxy_set_header   Host $host;
+        proxy_set_header   X-Real-IP $remote_addr;
+        proxy_set_header   X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header   X-Forwarded-Host $server_name;
+      }
+      # Payment Portal #  is called by backend portal so can not be redirected
+      location ~ ^/(notify_payoo|notify_momo|updateshipment|elsa-pro) {
+        proxy_pass         http://127.0.0.1:8000;
+        proxy_redirect     off;
+        proxy_set_header   Host $host;
+        proxy_set_header   X-Real-IP $remote_addr;
+        proxy_set_header   X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header   X-Forwarded-Host $server_name;
+      }
+      # Views #  Groups
+      location ~ ^/(app|inf|api|dhl|admin|reset|promo|payment|internal|discount|zohoelsa|auth)/ {
+        proxy_pass         http://127.0.0.1:8000;
+        proxy_redirect     off;
+        proxy_set_header   Host $host;
+        proxy_set_header   X-Real-IP $remote_addr;
+        proxy_set_header   X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header   X-Forwarded-Host $server_name;
+      }
+      # i18n
+      location ~ "^/([a-z]{2,2}/)(inf|promo|elsa-pro)" {
+        proxy_pass         http://127.0.0.1:8000;
+        proxy_redirect     off;
+        proxy_set_header   Host $host;
+        proxy_set_header   X-Real-IP $remote_addr;
+        proxy_set_header   X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header   X-Forwarded-Host $server_name;
+      }
+      # ---------------- WP blog ---------------------------
+      location = /vi/hoc-tieng-anh-voi-elsa {
+        return 302 https://$host/vi/hoc-tieng-anh-voi-elsa/;
+      }
+
+      location  /vi/hoc-tieng-anh-voi-elsa/ {
+        proxy_pass  https://elsaspeak.blog/;
+      }
+
+      location = /vi/hoc-tieng-anh-giao-tiep {
+        return 302 https://$host/vi/hoc-tieng-anh-giao-tiep/;
+      }
+
+      location  /vi/hoc-tieng-anh-giao-tiep/ {
+        proxy_pass  https://elsaspeak.blog/category/english-learning/;
+      }
+
+      location = /vi/luyen-nghe-tieng-anh {
+        return 302 https://$host/vi/luyen-nghe-tieng-anh/;
+      }
+
+      location  /vi/luyen-nghe-tieng-anh/ {
+        proxy_pass  https://elsaspeak.blog/category/english-learning/;
+      }
+
+      location = /vi/luyen-noi-tieng-anh {
+        return 302 https://$host/vi/luyen-noi-tieng-anh/;
+      }
+
+      location  /vi/luyen-noi-tieng-anh/ {
+        proxy_pass  https://elsaspeak.blog/category/english-learning/;
+      }
+
+      location = /vi/ban-tin-elsa {
+        return 302 https://$host/vi/ban-tin-elsa/;
+      }
+
+      location  /vi/ban-tin-elsa/ {
+        proxy_pass  https://elsaspeak.blog/category/elsa-stories/elsa-news/;
+      }
+
+      location = /vi/tinh-nang-cap-nhat {
+        return 302 https://$host/vi/tinh-nang-cap-nhat/;
+      }
+
+      location  /vi/tinh-nang-cap-nhat/ {
+        proxy_pass  https://elsaspeak.blog/category/features-and-updates/;
+      }
+
+      location /dashboard {
+        return 302 https://www.elsaspeak.biz;
+      }
+
+      location / {
+
+        # Dont log healthcheck from kube-probe and ALB
+        if ($ignore_ua) {
+          access_log off;
+          return 200;
+        }
+        
+        proxy_pass         http://{{ .Values.nginx.wp_url }}:{{ .Values.nginx.wp_port }};
+        proxy_redirect     off;
+        proxy_set_header   Host $host;
+        proxy_set_header   X-Real-IP $remote_addr;
+        proxy_set_header   X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header   X-Forwarded-Host $server_name;
+      }
+      location ~ ^/{{ .Values.nginx.newnormalUri }} {
+        rewrite ^/{{ .Values.nginx.newnormalUri }} https://{{ .Values.nginx.newnormalSite }} break;
+      }
+      location ~ ^/careers {
+        return 307 https://$host/career/;
+      }
+    }

@@ -1,4 +1,5 @@
 ###################### DISCOUNT CAMPAIGNS ######################################
+from django.conf import settings
 from django.shortcuts import render
 from django.utils import translation
 from django.views import View
@@ -19,6 +20,7 @@ class Mutsuo(View):
             'special_bogo_display': 'none !important;',
             'facebook_ids': facebook_ids(),
             'elsa_info': ELSA_INFO,
+            'environ': settings.ENVIRON,
         })
 
 
@@ -51,6 +53,7 @@ class TestAppSpecial(View):
             'country': country,
             'device': device,
             'elsa_info': ELSA_INFO,
+            'environ': settings.ENVIRON,
         })
 
 
@@ -73,6 +76,7 @@ class AppSpecialnpl(View):
             'facebook_ids': facebook_ids(),
             'device': 'iPhone',
             'elsa_info': ELSA_INFO,
+            'environ': settings.ENVIRON,
         })
 
 
@@ -95,6 +99,7 @@ class AppSpecialnph(View):
             'facebook_ids': facebook_ids(),
             'device': 'iPhone',
             'elsa_info': ELSA_INFO,
+            'environ': settings.ENVIRON,
         })
 
 
@@ -155,6 +160,7 @@ class AppSpecialEN(BaseLandingView):
             'lead_source': 'AppSpecial',
             'elsa_info': ELSA_INFO,
             'prices': self.get_prices(request),
+            'environ': settings.ENVIRON,
         })
 
 
@@ -182,6 +188,7 @@ class SeacTH(View):
             'country': country,
             'device': device,
             'elsa_info': ELSA_INFO,
+            'environ': settings.ENVIRON,
         })
 
 
@@ -203,6 +210,7 @@ class AppSpecialVN(View):
             'special_bogo_display': 'none !important;',
             'facebook_ids': facebook_ids(),
             'elsa_info': ELSA_INFO,
+            'environ': settings.ENVIRON,
         })
 
 
@@ -218,6 +226,7 @@ class AppSpecialCd3(View):
             'special_bogo_display': 'none !important;',
             'facebook_ids': facebook_ids(),
             'elsa_info': ELSA_INFO,
+            'environ': settings.ENVIRON,
         })
 
 
@@ -233,6 +242,7 @@ class AppSpecialCd4(View):
             'special_bogo_display': 'none !important;',
             'facebook_ids': facebook_ids(),
             'elsa_info': ELSA_INFO,
+            'environ': settings.ENVIRON,
         })
 
 
@@ -275,6 +285,7 @@ class Promembership(View):
             'country': country,
             'device': 'iPhone',
             'elsa_info': ELSA_INFO,
+            'environ': settings.ENVIRON,
         })
 
 
@@ -299,6 +310,7 @@ class XmasSpecial(View):
             'paypal_code': paypal_code,
             'special_bogo_display': 'none !important;',
             'elsa_info': ELSA_INFO,
+            'environ': settings.ENVIRON,
         })
 
 
@@ -330,7 +342,8 @@ class CEOSpecialEN(View):
             'facebook_ids': facebook_ids(),
             'country': country,
             'elsa_info': ELSA_INFO,
-            'lead_source': 'ceospecial'
+            'lead_source': 'ceospecial',
+            'environ': settings.ENVIRON,
         })
 
 
@@ -345,6 +358,7 @@ class CEOSpecialVN(View):
             'paypal_code': "LEQW3MNX89J2U",
             'facebook_ids': facebook_ids(),
             'elsa_info': ELSA_INFO,
+            'environ': settings.ENVIRON,
         })
 
 
@@ -379,7 +393,8 @@ class Day7SpecialEN(View):
             'facebook_ids': facebook_ids(),
             'country': country,
             'elsa_info': ELSA_INFO,
-            'lead_source': 'day7special'
+            'lead_source': 'day7special',
+            'environ': settings.ENVIRON,
         })
 
 
@@ -393,6 +408,7 @@ class Day7SpecialVN(View):
             'paypal_code': "V47VX83XVKDWN",
             'facebook_ids': facebook_ids(),
             'elsa_info': ELSA_INFO,
+            'environ': settings.ENVIRON,
         })
 
 
@@ -410,6 +426,7 @@ class ERG(View):
             'facebook_ids': facebook_ids(),
             'country': "US",
             'elsa_info': ELSA_INFO,
+            'environ': settings.ENVIRON,
         })
 
 
@@ -455,6 +472,7 @@ class EmailSpecialEN(BaseLandingView):
             'lead_source': 'EmailSpecial',
             'hide_lifetime': hide_lifetime_membership,
             'prices': self.get_prices(request),
+            'environ': settings.ENVIRON,
         })
 
 
@@ -469,6 +487,7 @@ class EmailSpecialVN(View):
             'paypal_code': "V47VX83XVKDWN",
             'facebook_ids': facebook_ids(),
             'elsa_info': ELSA_INFO,
+            'environ': settings.ENVIRON,
         })
 
 
@@ -483,6 +502,7 @@ class PressVN(View):
             'show_teacher': True,
             'facebook_ids': facebook_ids(),
             'elsa_info': ELSA_INFO,
+            'environ': settings.ENVIRON,
         })
 
 
@@ -502,6 +522,7 @@ class FBInboxEN(View):
             'paypal_code': "2W5EKE7QHVTJC",
             'facebook_ids': facebook_ids(),
             'elsa_info': ELSA_INFO,
+            'environ': settings.ENVIRON,
         })
 
 
@@ -512,6 +533,7 @@ class EPower(View):
             'discount_code': "E-Power",
             'paypal_ID': "WN65U5JL597G2",
             'elsa_info': ELSA_INFO,
+            'environ': settings.ENVIRON,
         })
 
 
@@ -533,6 +555,7 @@ class FacebookEN(View):
             'paypal_code': "USREVDKDKHTP4",
             'facebook_ids': facebook_ids(),
             'elsa_info': ELSA_INFO,
+            'environ': settings.ENVIRON,
         })
 
 
@@ -546,6 +569,7 @@ class FacebookVN(View):
             'paypal_code': "XJMSSCHS29P46",
             'facebook_ids': facebook_ids(),
             'elsa_info': ELSA_INFO,
+            'environ': settings.ENVIRON,
         })
 
 
@@ -593,6 +617,7 @@ class HolidaySpecial(BaseLandingView):
             'elsa_info': ELSA_INFO,
             'lead_source': 'HolidaySpecial',
             'prices': self.get_prices(request),
+            'environ': settings.ENVIRON,
         })
 
 
@@ -607,6 +632,7 @@ class HolidaySpecialVN(View):
             'paypal_code': "V47VX83XVKDWN",
             'facebook_ids': facebook_ids(),
             'elsa_info': ELSA_INFO,
+            'environ': settings.ENVIRON,
         })
 
 
@@ -622,6 +648,7 @@ class Singles(View):
             'bogo_display': 'none !important;',
             'campaign_img': 'block !important',
             'elsa_info': ELSA_INFO,
+            'environ': settings.ENVIRON,
         })
 
 
@@ -638,6 +665,7 @@ class SpecialOffer(View):
             'bogo_display': 'none !important;',
             'campaign_img': 'none !important',
             'elsa_info': ELSA_INFO,
+            'environ': settings.ENVIRON,
         })
 
 
@@ -651,6 +679,7 @@ class SuperSaleVN(View):
             'paypal_code': "J7JHVNTAFY4YS",
             'facebook_ids': facebook_ids(),
             'elsa_info': ELSA_INFO,
+            'environ': settings.ENVIRON,
         })
 
 
@@ -691,7 +720,8 @@ class WelcomeSpecialEN(BaseLandingView):
             'elsa_info': ELSA_INFO,
             'hide_lifetime': hide_lifetime_membership,
             'prices': self.get_prices(request),
-            'lead_source': 'WelcomeSpecial'
+            'lead_source': 'WelcomeSpecial',
+            'environ': settings.ENVIRON,
         })
 
 
@@ -705,6 +735,9 @@ class ElsaProView(BaseLandingView):
         'IN': 'WEBINPRO',
         'ID': 'WEBIDPRO'
     }
+    extra_promotion = ''
+
+    deal_name = "App Special"
 
     def get(self, request):
         language = translation.get_language()
@@ -724,7 +757,8 @@ class ElsaProView(BaseLandingView):
         self.prefix = self.prefix_map.get(country, self.prefix)
 
         return render(request, self.template, {
-            'deal_name': "App Special",
+            'extra_promotion': self.extra_promotion,
+            'deal_name': self.deal_name,
             'discount_code': self.prefix,
             'online_code': self.prefix,
             'lead_source': 'homepage',
@@ -735,6 +769,7 @@ class ElsaProView(BaseLandingView):
             'elsa_info': ELSA_INFO,
             'prices': self.get_prices(request),
             'order_description': ORDER_DESCRIPTION.get(request.LANGUAGE_CODE),
+            'environ': settings.ENVIRON,
         })
 
 ###################### END DISCOUNT CAMPAIGNS ############g##########################

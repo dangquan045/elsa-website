@@ -72,3 +72,15 @@ def get_item(obj, field_name):
 	except (TypeError, KeyError):
 		return getattr(obj, field_name)
 
+
+@register.filter()
+def split_voucher(voucher_and_description):
+	return voucher_and_description.split(' (')[0]
+
+
+@register.filter()
+def split_description(voucher_and_description):
+	_ = voucher_and_description.split(' (')
+	if len(_) == 1:
+		return ''
+	return _[1].split(')')[0]

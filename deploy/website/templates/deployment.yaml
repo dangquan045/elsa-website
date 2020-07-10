@@ -1,0 +1,92 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "website.fullname" . }}
+  labels:
+{{ include "website.labels" . | indent 4 }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ include "website.name" . }}
+      app.kubernetes.io/instance: {{ .Release.Name }}
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: {{ include "website.name" . }}
+        app.kubernetes.io/instance: {{ .Release.Name }}
+    spec:
+      imagePullSecrets:
+        - name: {{ .Values.website.image.secret }}
+      initContainers:
+        - name: static-content-copier
+          image: "{{ .Values.website.image.repository }}:{{ .Values.website.image.tag }}"
+          volumeMounts:
+            - name: static-content
+              mountPath: /data
+          command: ['sh', '-c', 'cp -a /var/www/elsa/static /data']
+      containers:
+        - name: {{ .Chart.Name }}-nginx
+          image: "{{ .Values.nginx.image.repository }}:{{ .Values.nginx.image.tag }}"
+          imagePullPolicy: {{ .Values.nginx.image.pullPolicy }}
+          ports:
+            - name: http
+              containerPort: 80
+              protocol: TCP
+          livenessProbe:
+            httpGet:
+              path: /
+              port: http
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+          volumeMounts:
+            - name: website-routing
+              mountPath: /etc/nginx/conf.d
+            - name: static-content
+              mountPath: /var/www/elsa
+          resources:
+            {{- toYaml .Values.nginx.resources | nindent 12 }}
+        - name: {{ .Chart.Name }}
+          image: "{{ .Values.website.image.repository }}:{{ .Values.website.image.tag }}"
+          ports:
+            - name: http
+              containerPort: 8000
+              protocol: TCP
+          livenessProbe:
+            httpGet:
+              path: /
+              port: http
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+          env:
+          {{- range $key, $val := .Values.website.variables }}
+            - name: {{ $key | quote }}
+              value: {{ $val | quote }}
+          {{- end }}
+          envFrom:
+            - secretRef:
+                name: {{ template "website.fullname" . }}          
+          resources:
+            {{- toYaml .Values.website.resources | nindent 12 }}
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+    {{- with .Values.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+    {{- end }}
+    {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+    {{- end }}
+      volumes:
+        - name: website-routing
+          configMap:
+            name: {{ include "website.fullname" . }}-routing
+        - name: static-content
+          emptyDir: {}

@@ -15,7 +15,8 @@ reader = GeoIP2(settings.GEOIP_PATH)
 logger = logging.getLogger('logdna')
 
 __all__ = ['MappingURLWeb', 'get_ip', 'get_ip_sum', 'set_vi_language', 'facebook_ids', 'get_device', 'set_lang',
-           'sitemap', 'sitemap_en', 'sitemap_ja', 'sitemap_vi', 'unsubscribe', 'markdown_template', 'ELSA_INFO', 'hide_lifetime']
+           'sitemap', 'sitemap_en', 'sitemap_ja', 'sitemap_vi', 'unsubscribe', 'markdown_template', 'ELSA_INFO', 'hide_lifetime',
+           'set_language_on_ip']
 
 
 # TODO: Bring this info to database, so we only need to update database to update website
@@ -84,6 +85,26 @@ def _get_ip(request):
     return real_ip(request)
 
 
+def get_country(request):
+    try:
+        ip = _get_ip(request)
+        if ip == '127.0.0.1':
+            return 'VN'
+        elif ip.startswith('172.31'):  # LBs or Heath checker
+            return 'US'
+        else:
+            if request.META.get('HTTP_CF_IPCOUNTRY'):
+                return request.META.get('HTTP_CF_IPCOUNTRY')
+            try:
+                response = reader.country(ip)
+                return response['country_code']
+            except AddressNotFoundError:
+                return ''
+    except Exception as e:
+        logger.exception("get_ip")
+        return ''
+
+
 def get_ip(request):
     try:
         ip = _get_ip(request)
@@ -136,6 +157,13 @@ def set_vi_language(request):
     else:
         country = get_ip(request)
         user_language = COUNTRY_LANGUAGE_MAP.get(country, 'en')
+    translation.activate(user_language)
+    request.session[translation.LANGUAGE_SESSION_KEY] = user_language
+
+
+def set_language_on_ip(request):
+    country = get_ip(request)
+    user_language = COUNTRY_LANGUAGE_MAP.get(country, 'en')
     translation.activate(user_language)
     request.session[translation.LANGUAGE_SESSION_KEY] = user_language
 

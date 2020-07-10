@@ -125,7 +125,16 @@
     <!-- optimize hreflang -->
 
     <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com/ja/promembership/" />
-
+    <style>
+        .free-membership {
+            color: #5376ce !important;
+            text-transform: uppercase !important;
+        }
+    
+        .hide {
+            display: None !important;
+        }
+    </style>
 </head>
 
 <body class="">
@@ -137,17 +146,23 @@
         <ul class="navbar-nav flex-row ml-md-auto d-none d-md-flex"></ul>
         <a class="btn btn-success text-uppercase font-weight-bold" href="javascript:;" onclick="payment.step1()" data-toggle="modal">UPGRADE TO ELSA PRO</a>
     </header>
+    {%if top_sentence != '' %}
+    
+    <section class="elsa-section text-center" style="background:#f2bb4d; padding: 20px; color: white;">
+    
+        <h3 style="margin: 0 !important;"><strong class="free-membership">{{top_sentence|safe}}</strong></h3>
+    </section>
+    {%endif%}
     <section class="elsa-section section-pricing">
         
         <div class="container">
             <div class="elsa-banner text-center">
 
                 <h2 class="elsa-title-1 title font-weight-bold wow fadeInDown">
-								<span class="text-success">ELSA PRO </span>で
-								<br/>
-								ネイティブらしい英語を話そう
-
-						</h2>
+                    <span class="text-success">ELSA PRO </span>で
+                    <br />
+                    ネイティブらしい英語を話そう
+                </h2>
                 <div class="subtitle font-weight-semibold wow fadeInDown" data-wow-delay="0.5s">
                     お急ぎください！もうすぐ終了
                 </div>

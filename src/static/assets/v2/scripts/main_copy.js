@@ -1,4 +1,75 @@
 "use strict";
+function paypal(membership) {
+    $("#name_membership").text(order_description?order_description[membership]:membership);
+    $("#price").text(prices.discount_prices[membership] + prices.currency.toUpperCase());
+    $("#total_pay").text(prices.discount_prices[membership] + prices.currency.toUpperCase());
+
+    $('#paypal-form input[name="item_name"]').val(membership);
+    $('#paypal-form input[name="amount"]').val(prices.discount_prices[membership]);
+    $('#paypal-form input[name="currency_code"]').val(prices.currency.toUpperCase());
+
+    $('#apply-discount-message').text('');
+    $('#apply-discount-message').hide();
+}
+function check_paypal(is_pay, button) {
+    // voucher = $('#discount-input').val();
+    var voucher = '';
+    var membership = $('#paypal-form input[name="item_name"]').val();
+    var price = prices.usd ? prices.usd[membership] : prices.discount_prices[membership];
+    $('#paypal-form input[name="amount"]').val(price);
+    $('#paypal-form input[name="currency_code"]').val(prices.usd ? 'USD' : prices.currency.toUpperCase());
+    // button.button('loading');
+    loadingL();
+    $.post(
+        '/check-discount-paypal',
+        {
+            'voucher': voucher,
+            'currency':  prices.usd ? 'USD' : prices.currency,
+            'discount_code': DISCOUNT_CODE,
+            'lead_source': LEAD_SOURCE,
+            'membership': membership,
+            'price': price,
+            'method': 'paypal'
+        },
+        function(data, status, xhr) {
+            // alert(data);
+            // button.button('reset');
+            if (!is_pay) stopLoadingL();
+            if (data['new_price']) {
+                var price_showing = prices.usd ? Math.round((data['new_price'] * prices.discount_prices[membership])/ prices.usd[membership]) : data['new_price']
+                $('#paypal-form input[name="amount"]').val(data['new_price']);
+                // $('#paypal-form input[name="currency_code"]').val(prices.currency.toUpperCase());
+                // $("#total_pay").text(data['new_price'] + prices.currency.toUpperCase());
+                $("#total_pay").text(price_showing + prices.currency.toUpperCase());
+                $('#paypal-form input[name="item_number"]').val(`${data['discount_code']}-ELSASPEAK-${data['order_no']}`);
+                $('#paypal-form input[name="custom"]').val(data['signature']);
+            }
+            if (voucher) {
+                if (data['is_valid']) {
+                    var message = data['is_valid'];
+                    // message = message.replace('Applied', 'Áp dụng thành công!')
+                    var total_amount_discount = price - data['new_price'];
+                    if (total_amount_discount == 0) {
+                        message = 'Sorry, the discount code does not apply for this package!'
+                    }
+                    $('#apply-discount-message').text(message);
+                    $('#apply-discount-message').css("color", "green");
+                    $('#apply-discount-message').show();
+                } else {
+                    let message = data['message'];
+                    $('#apply-discount-message').text(message);
+                    $('#apply-discount-message').css("color", "red");
+                    $('#apply-discount-message').show();
+                }
+            }
+            if (data['signature'] && data['order_no'] && data['new_price'] && data['message'] != 'Bad price') {
+                if (is_pay) {
+                    $("#paypal-form").submit();
+                }
+            }  
+        }
+    );
+}
 window.vBaseScript=function(){
     var e={isMobile:function(){var e=navigator.userAgent||navigator.vendor||window.opera;return/windows phone/i.test(e)?"Windows Phone":/android/i.test(e)?"Android":/iPad|iPhone|iPod/.test(e)&&!window.MSStream?"iOS":"unknown"},fixIE:function(){if(navigator.userAgent.match(/IEMobile\/10\.0/)){var e=document.createElement("style");e.appendChild(document.createTextNode("@-ms-viewport{width:auto!important}")),document.querySelector("head").appendChild(e)}}};
     return{
@@ -39,74 +110,6 @@ window.vBaseScript=function(){
                 "Android"===e.isMobile()&&(t="https://play.google.com/store/apps/details?id=us.nobarriers.elsa"),
                 "unknown"===e.isMobile()?$("html,body").animate({scrollTop:$(".section-mobile-app").offset().top},"slow"):window.location.href=t
             });
-            function paypal(membership) {
-                $("#name_membership").text(order_description?order_description[membership]:membership);
-                $("#price").text(prices.discount_prices[membership] + prices.currency.toUpperCase());
-                $("#total_pay").text(prices.discount_prices[membership] + prices.currency.toUpperCase());
-        
-                $('#paypal-form input[name="item_name"]').val(membership);
-                $('#paypal-form input[name="amount"]').val(prices.discount_prices[membership]);
-                $('#paypal-form input[name="currency_code"]').val(prices.currency.toUpperCase());
-        
-                $('#apply-discount-message').text('');
-                $('#apply-discount-message').hide();
-            }
-            function check_paypal(is_pay, button) {
-                // voucher = $('#discount-input').val();
-                var voucher = '';
-                var membership = $('#paypal-form input[name="item_name"]').val();
-                var price = prices.discount_prices[membership];
-                $('#paypal-form input[name="amount"]').val(price);
-                // button.button('loading');
-                loading();
-                $.post(
-                    '/check-discount-paypal',
-                    {
-                        'voucher': voucher,
-                        'currency': prices.currency,
-                        'discount_code': DISCOUNT_CODE,
-                        'lead_source': LEAD_SOURCE,
-                        'membership': membership,
-                        'price': price,
-                        'method': 'paypal'
-                    },
-                    function(data, status, xhr) {
-                        // alert(data);
-                        // button.button('reset');
-                        if (!is_pay) stopLoading();
-                        if (data['new_price']) {
-                            $('#paypal-form input[name="amount"]').val(data['new_price']);
-                            $('#paypal-form input[name="currency_code"]').val(prices.currency.toUpperCase());
-                            $("#total_pay").text(data['new_price'] + prices.currency.toUpperCase());
-                            $('#paypal-form input[name="item_number"]').val(`${data['discount_code']}-ELSASPEAK-${data['order_no']}`);
-                            $('#paypal-form input[name="custom"]').val(data['signature']);
-                        }
-                        if (voucher) {
-                            if (data['is_valid']) {
-                                var message = data['is_valid'];
-                                // message = message.replace('Applied', 'Áp dụng thành công!')
-                                var total_amount_discount = price - data['new_price'];
-                                if (total_amount_discount == 0) {
-                                    message = 'Sorry, the discount code does not apply for this package!'
-                                }
-                                $('#apply-discount-message').text(message);
-                                $('#apply-discount-message').css("color", "green");
-                                $('#apply-discount-message').show();
-                            } else {
-                                let message = data['message'];
-                                $('#apply-discount-message').text(message);
-                                $('#apply-discount-message').css("color", "red");
-                                $('#apply-discount-message').show();
-                            }
-                        }
-                        if (data['signature'] && data['order_no'] && data['new_price'] && data['message'] != 'Bad price') {
-                            if (is_pay) {
-                                $("#paypal-form").submit();
-                            }
-                        }  
-                    }
-                );
-            }
             $("#discount-button").click(function () {
                 $('#apply-discount-message').text('');
                 $('#apply-discount-message').hide();

@@ -166,6 +166,11 @@ class Plans:
                                discount_percent=create_info([79, 0, 0, 0, 0]),
                                discount_prices=create_info([10980, 5900, 3666, 1950, 900])
                                )
+        self.register_new_plan('INFJPN1JA', 'BASEJA',
+                               discount_percent=create_info([80, 20, 0, 0, 0]),
+                               discount_prices=create_info([10980, 4720, 3666, 1950, 900])
+                               )
+
         self.register_new_plan('INFEN', 'GLOBAL',
                                discount_percent=create_info([79, 0, 0, 0, 0]),
                                discount_prices=create_info([98.99, 44.99, 33.99, 13.99, 5.99])
@@ -237,15 +242,32 @@ class Plans:
                                 discount_percent=create_info([79, 0, 0, 0, 0]),
                                 discount_prices=create_info([98.99, 44.99, 33.99, 13.99, 5.99])
                             )
+
         self.register_new_plan('WEBINPRO', 'WEBENPRO')
         self.register_new_plan('WEBIDPRO', 'WEBENPRO')
         self.register_new_plan('WEBJAPRO', 'WEBENPRO')
         self.register_new_plan('WEBUSPRO', 'BASEUS')
-
         self.register_new_plan('WEBVIPRO', 'TELVI',
                                discount_percent=create_info([79, 10, 10, 0, 0]),
                                discount_prices=create_info([1995000, 895000, 439000, 289000, 99000])
-                            )
+                              )
+        self.register_new_plan('INFRACHELUS', 'BASEUS',
+                               discount_percent=create_info([80, 30, 0, 0, 0]),
+                               discount_prices=create_info([98.99, 52.99, 33.99, 25.99, 11.99]),
+                               )
+        self.register_new_plan('INFRACHELEN', 'GLOBAL',
+                               discount_percent=create_info([80, 30, 0, 0, 0]),
+                               discount_prices=create_info([98.99, 31.99, 33.99, 13.99, 5.99])
+                               )
+        self.register_new_plan('INFRACHELVI', 'TELVI',
+                               discount_percent=create_info([80, 30, 10, 0, 0]),
+                               discount_prices=create_info([1995000, 689000, 439000, 289000, 99000]),
+                               usd=create_info([85.81, 29.78, 21.34, 12.46, 4.99]),
+                               )
+        self.register_new_plan('INFRACHELJA', 'BASEJA',
+                               discount_percent=create_info([80, 30, 0, 0, 0]),
+                               discount_prices=create_info([10980, 4100, 3666, 1950, 900])
+                               )
 
     def register_new_plan(self, code, parent_plan, discount_prices=None, discount_percent=None, usd=None):
         self.ALL_DISCOUNT_PLAN[code] = copy.deepcopy(self.ALL_DISCOUNT_PLAN[parent_plan])
@@ -380,6 +402,51 @@ class DiscountSecond:
             return False
         return amt
 
+
+class Discount:
+    BUY1GET1 = {
+        'INFKINYJA': {
+            'method': 'paypal',
+            'condition': [{
+                'membership': 'lifetime_membership',
+                'quantity': 1
+            }],
+            'promo': [{
+                'membership': 'one_year_credit',
+                'quantity': 1
+            }]
+        },
+        'INFRACHELEN': {
+            'method': 'paypal',
+            'condition': [{
+                'membership': 'lifetime_membership',
+                'quantity': 1
+            }],
+            'promo': [{
+                'membership': 'three_months_credit',
+                'quantity': 1
+            }]
+        },
+    }
+
+    def __init__(self):
+        self.register_new_plan('INFRACHELUS', 'INFRACHELEN')
+        self.register_new_plan('INFRACHELVI', 'INFRACHELEN')
+        self.register_new_plan('INFRACHELJA', 'INFRACHELEN')
+
+    def register_new_plan(self, code, parent_plan):
+        self.BUY1GET1[code] = copy.deepcopy(self.BUY1GET1[parent_plan])
+        return self.BUY1GET1
+
+    def check_buy1get1(self, discount_code, membership, quantity):
+        if discount_code in self.BUY1GET1:
+            condition = self.BUY1GET1[discount_code]['condition'][0]
+            if membership in condition['membership'] and int(quantity) >= condition['quantity']:
+                return self.BUY1GET1[discount_code]['promo']
+        return []
+
+
+BUY1GET1 = Discount()
 
 if __name__ == "__main__":
     discount_first = DiscountFirst('INFVN', 'usd')

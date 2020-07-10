@@ -297,7 +297,7 @@ def generate_payoo_qr(amount_order, order_description, membership, name, phone, 
         'Content-Type': 'application/json'
     }
    
-    payment_expire = covert_time_delta(10, 0).strftime('%Y%m%d%H%M%S')
+    payment_expire = covert_time_delta(30, 0).strftime('%Y%m%d%H%M%S')
     from_ship_date = covert_time_delta(0, 7).strftime('%d/%m/%Y')
 
     session = PayooTweak.combine_info(membership, phone, email, discount_code, price_reducing_code, data_type, name)
@@ -368,4 +368,3 @@ def generate_payoo_qr(amount_order, order_description, membership, name, phone, 
     return data
 
     
-        

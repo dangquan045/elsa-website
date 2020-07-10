@@ -1,0 +1,18 @@
+{{- range $job, $val := .Values.cronjob.crons }}
+apiVersion: batch/v1beta1
+kind: CronJob
+metadata:
+  name: {{ $job }}
+spec:
+  schedule: {{ .schedule | quote}}
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+          - image: "{{ $.Values.cronjob.image.repository }}:{{ $.Values.cronjob.image.tag }}"
+            name: {{ $job }}
+            args: [{{ .curl_arg |quote }}]
+---
+{{- end}}

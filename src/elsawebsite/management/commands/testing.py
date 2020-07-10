@@ -13,7 +13,7 @@
 # from .tests.test_discount_api import Command
 # from .tests.test_paypal_old_flow import Command
 # from .tests.test_resevered_voucher import Command
-# from .tests.test_email import Command
+from .tests.test_email import Command
 # from .tests.test_s3 import Command
 # from .tests.test_redis import Command
 # from .tests.test_percent import Command
@@ -23,5 +23,6 @@
 # from .tests.test_signup_login import Command
 # from .tests.test_api import Command
 # from .tests.test_youth import Command
-from .tests.test_guess_user import Command
+# from .tests.test_guess_user import Command
+# from .tests.test_add_new_voucher import Command
 

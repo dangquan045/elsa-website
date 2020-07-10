@@ -1,0 +1,86 @@
+replicaCount: 4
+
+ingress:
+  annotations:
+    alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:ap-southeast-1:406035788625:certificate/5356526a-a7c4-4e53-b0f7-53b82ff4a207
+    alb.ingress.kubernetes.io/tags: env=production
+  hosts:
+    - host: elsaspeak.com
+    - host: www.elsaspeak.com
+    - host: elsanow.io
+    - host: www.elsanow.io
+    - host: newnormalvietnam.elsaspeak.com
+
+nginx:
+  servicePort: 80
+  elsaspeakSite: elsaspeak.com www.elsaspeak.com elsanow.io www.elsanow.io
+  newnormalSite: newnormalvietnam.elsaspeak.com
+  newnormalUri: new-normal-vietnam
+  wp_url: wordpress-svc
+  wp_port: 80
+  maxUploadSize: 100m
+  resources:
+    requests:
+      cpu: 10m
+      memory: 50Mi
+  cache:
+    enabled: false
+
+website:
+  resources:
+    requests:
+      cpu: 200m
+      memory: 1000Mi
+  variables:
+    NO_WORKERS: 4
+    ELSA_STAGE: production
+    ENVIRON: PROD
+    STAGING_URL: http://staging.elsanow.co/user
+    PRODUCTION_URL: https://prod-asia.elsanow.co/user
+    VOUCHER_LOGIN_URL: https://us-oregon-cron.elsanow.co/api/v1/account/login
+    VOUCHER_CREATION_URL: https://us-oregon-cron.elsanow.co/admin/create/voucher
+    NEW_VOUCHER_CREATION_URL: https://prod-asia.elsanow.co/i/api/1/vouchers
+    REDIS_DB_HOST: website-redis-master
+
+wordpress:
+  resources:
+    requests:
+      memory: 1Gi
+  persistence:
+    enabled: true
+    size: 2Gi
+    path: /var/www/html
+  statefulset:
+    updateStrategy: RollingUpdate
+  php:
+    configDir: /usr/local/etc/php/conf.d
+
+redis:
+  cluster:
+    enabled: false
+  usePassword: false
+  master:
+    persistence:
+      size: 1Gi
+    statefulset:
+      updateStrategy: OnDelete
+
+cronjob:
+  image:
+    repository: byrnedo/alpine-curl
+    tag: latest
+  crons:
+    dhl-tracking:
+      schedule: "*/5 * * * *"
+      curl_arg: https://www.elsaspeak.com/dhl/dhl-tracking
+    unique-discount-code:
+      schedule: "*/10 * * * *"
+      curl_arg: https://www.elsaspeak.com/api/cron-unique-discount-code
+    gsheet:
+      schedule: "0 * * * *"
+      curl_arg: https://www.elsaspeak.com/api/cron-gsheet
+    download-ratio:
+      schedule: "0 0 * * *"
+      curl_arg: https://www.elsaspeak.com/api/download-ratio
+  
+  

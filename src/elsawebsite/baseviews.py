@@ -8,7 +8,7 @@ from django.utils.http import is_safe_url
 
 from elsawebsite.utils import email
 from django.core.mail import send_mail, get_connection
-from elsawebsite.discount_plan import DiscountFirst, DiscountSecond
+from elsawebsite.discount_plan import DiscountFirst, DiscountSecond, BUY1GET1, Discount
 from elsawebsite.utils.province import VN_PROVINCES
 from .exception import *
 from helper import profile as pf
@@ -323,6 +323,8 @@ class BasePaymentView(BaseView):
     #     return voucher_util.get_voucher_json(membership, quantity, discount_percent, discount_code, amt)
 
     def convert_to_usd(self, amount, currency='usd'):
+        if currency == 'usd':
+            return amount
         ratio = self.get_usd_ratio(currency=currency)
         print('-ratio', ratio)
         return self.convert_currency(amount, ratio, decimal=2)
@@ -389,8 +391,12 @@ class BasePaymentView(BaseView):
             gsheet.post_to_gsheet_payoo(*args, **kwargs)
 
     @staticmethod
-    def gen_voucher_list(membership, quantity, discount_percent, discount_code, amt):
-        return voucher_util.gen_voucher_list(membership, quantity, discount_percent, discount_code, amt)
+    def gen_voucher_list(membership, quantity, discount_percent, discount_code, amt, method=''):
+        voucher_dict = voucher_util.gen_voucher_list(membership, quantity, discount_percent, discount_code, amt)
+        buy1get1 = BUY1GET1.check_buy1get1(discount_code, membership, quantity)
+        for item in buy1get1:
+            voucher_dict.update(voucher_util.gen_voucher_list(item['membership'], item['quantity'], 100, discount_code, 0))
+        return voucher_dict
 
     @staticmethod
     def translate(membership, lang):
@@ -529,6 +535,7 @@ class BaseLead(BaseView):
     allow_discount = True
     allow_paypal = True
     not_allow_cod = False
+    allow_payoo_qr = True
     tracking_lead = True
     check_discount_url = '/check-discount'
 
@@ -542,7 +549,7 @@ class BaseLead(BaseView):
         discount_first = self.get_first_discount_plan(membership, discount_code=discount_code, currency=currency)
         order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
         return render(request, self.post_template,
-                      {
+                      {   'environ': settings.ENVIRON,
                           'paypal_ID': self.paypal_ID,
                           'check_discount_url': self.check_discount_url,
                           'membership': membership,
@@ -567,6 +574,7 @@ class BaseLead(BaseView):
                           'allow_discount': self.allow_discount,
                           'allow_paypal': self.allow_paypal,
                           'not_allow_cod': self.not_allow_cod,
+                          'allow_payoo_qr': self.allow_payoo_qr,
                           'display_discount': self.display_discount(prefix=discount_code, currency=currency,
                                                                     lead_source=lead_source),
                           'tracking_lead': self.tracking_lead,
