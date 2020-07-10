@@ -1637,7 +1637,7 @@ msgstr "ELSA Speak é o instrutor de pronúncia em inglês mais inteligente do m
 
 #: templates/vn/new_index_to_discount.html:551
 msgid "Powered by proprietary state-of-the-art<br/>Artificial Intelligence (AI) and speech<br/>recognition technology."
-msgstr "Impulsionado por Inteligência Artificial (IA) <br/>e tecnologia proprietária de reconhecimento de voz de última geração."
+msgstr "Impulsionado por Inteligência Artificial(IA) e-tecnologia proprietária de-reconhecimento de voz de última geração."
 
 #: templates/vn/new_index_to_discount.html:566
 #: templates/vn/new_index_to_discount.html:606
