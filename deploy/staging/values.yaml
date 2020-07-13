@@ -19,7 +19,7 @@ nginx:
   cache:
     enabled: true
     name: STATIC
-    config: /data/nginx/cache levels=1:2 keys_zone=STATIC:10m inactive=24h max_size=1g
+    config: /etc/nginx/cache levels=1:2 keys_zone=STATIC:10m inactive=24h max_size=1g
   resources: {}
 
 website:
