@@ -154,7 +154,7 @@ class Plans:
             'currency': 'brl',
             'base_prices': create_info([2674.98, 234.89, 183.69, 73.89, 31.89]),
             'discount_percent': create_info([0, 0, 0, 0, 0]),
-            'discount_prices': create_info([2674.98, 234.90, 183.69, 73.90, 31.90]),
+            'discount_prices': create_info([2674.98, 234.89, 183.69, 73.89, 31.89]),
         },
     }
 
