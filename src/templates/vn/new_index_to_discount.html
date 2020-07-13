@@ -362,7 +362,7 @@
 														{% endif %}
 													</p>
 													{% if LANGUAGE_CODE == 'br' %}
-														<strong style="font-size: 40px;">{{ prices.discount_prices|get_item:member|floatformat:-2|currency:prices.currency }}</strong><br />
+														<strong style="font-size: 40px;">{{ prices.discount_prices|get_item:member|intcomma:False|currency:prices.currency }}</strong><br />
 													{% else %}
 														<strong style="font-size: 40px;">{{ prices.discount_prices|get_item:member|intcomma:False|currency:prices.currency }}</strong><br />
 													{% endif %}
@@ -1039,7 +1039,7 @@
 														{% endif %}
 													</p>
 													{% if LANGUAGE_CODE == 'br' %}
-														<strong style="font-size: 40px;">{{ prices.discount_prices|get_item:member|floatformat:-2|currency:prices.currency }}</strong><br />
+														<strong style="font-size: 40px;">{{ prices.discount_prices|get_item:member|intcomma:True|currency:prices.currency }}</strong><br />
 													{% else %}
 														<strong style="font-size: 40px;">{{ prices.discount_prices|get_item:member|intcomma:False|currency:prices.currency }}</strong><br />
 													{% endif %}
