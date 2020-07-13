@@ -246,6 +246,11 @@ class Plans:
         self.register_new_plan('WEBINPRO', 'WEBENPRO')
         self.register_new_plan('WEBIDPRO', 'WEBENPRO')
         self.register_new_plan('WEBJAPRO', 'WEBENPRO')
+        # self.register_new_plan('WEBJAPRO', 'WEBENPRO')
+        self.register_new_plan('WEBJAPRO', 'BASEJA',
+                               discount_percent=create_info([80, 0, 0, 0, 0]),
+                               discount_prices=create_info([10980, 5900, 3666, 1950, 900])
+                               )
         self.register_new_plan('WEBUSPRO', 'BASEUS')
         self.register_new_plan('WEBVIPRO', 'TELVI',
                                discount_percent=create_info([79, 10, 10, 0, 0]),
