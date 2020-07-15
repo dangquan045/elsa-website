@@ -14,9 +14,9 @@ class SaveAction(View):
     def post(self, request):
         data = request.POST.dict()
         if not data.get('client_id'):
-            data['client_id'] = uuid.uuid4()
+            data['client_id'] = str(uuid.uuid4())
         if not data.get('cookie_id'):
-            data['cookie_id'] = uuid.uuid4()
+            data['cookie_id'] = str(uuid.uuid4())
 
         data['user_agent'] = request.META.get('HTTP_USER_AGENT', '')
         try:
