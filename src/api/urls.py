@@ -1,7 +1,7 @@
 from django.conf.urls import url, include
 from django.contrib.auth.decorators import login_required
 
-from api import views, youth_union
+from api import views, youth_union, assessment_test
 
 urlpatterns = [
 	url(r"^health-check", views.HealthChecker.as_view(), name="health-check"),
@@ -33,6 +33,6 @@ urlpatterns = [
 	url(r"^union/district", youth_union.UnionDistrictView.as_view(), name="union-district"),
 	url(r"^union/school", youth_union.UnionSchoolView.as_view(), name="union-school"),
 	url(r"^union/university", youth_union.UnionUniversityView.as_view(), name="union-university"),
-
+	url(r"^assessment/action", assessment_test.SaveAction.as_view(), name="assessment-test-action"),
 ]
 

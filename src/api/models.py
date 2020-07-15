@@ -108,6 +108,12 @@ class CodID(models.Model):
             return self.voucher_code
         return None
 
+    @classmethod
+    def update_or_create(cls, **kwargs):
+        try:
+            return cls.objects.update_or_create(defaults=kwargs, id=kwargs.get('id', ''))
+        except IntegrityError:
+            return None
 
 class FreeVoucherO(models.Model):
     sms_prefix = 'covid'
@@ -450,3 +456,67 @@ class YouthUnionSchool(models.Model):
     district_id = models.CharField(max_length=5)
     code = models.CharField(max_length=5)
     name = models.CharField(max_length=200)
+
+
+class AssessmentTestUser(models.Model):
+    client_id = models.CharField(unique=True, max_length=36)
+    cookie_id = models.CharField(null=True, max_length=36)
+    elsa_id = models.CharField(null=True, max_length=36)
+    crm_id = models.CharField(null=True, max_length=36)
+    user_agent = models.CharField(null=True, max_length=300)
+    user_info = JSONField(null=True)
+    campaign_info = JSONField(null=True)
+    payment_info = JSONField(null=True)
+    extra_info = JSONField(null=True)
+    created = models.DateTimeField(auto_now_add=True)
+    updated = models.DateTimeField(auto_now=True)
+
+    @classmethod
+    def new(cls, data):
+        if not data.get('client_id'):
+            raise ValueError('missing client id')
+        fields = ['client_id', 'cookie_id', 'user_agent', 'user_info',
+                  'campaign_info', 'extra_info', 'elsa_id', 'crm_id']
+        model_data = {key: data.get(key, '') for key in fields}
+        return cls.objects.create(**model_data)
+
+    @classmethod
+    def update_or_create(cls, data):
+        if not data.get('client_id'):
+            raise ValueError('missing client id')
+        fields = ['client_id', 'cookie_id', 'user_agent', 'user_info',
+                  'campaign_info', 'extra_info', 'elsa_id', 'crm_id']
+        model_data = {key: data.get(key, '') for key in fields}
+        return cls.objects.update_or_create(defaults=model_data, client_id=data.get('client_id'))
+
+
+class AssessmentTestAction(models.Model):
+    client_id = models.CharField(max_length=36)
+    test_id = models.CharField(null=True, max_length=36)
+    sentence_id = models.CharField(null=True, max_length=36)
+    sentence = models.CharField(null=True, max_length=360)
+    score = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    score_detail = JSONField(null=True)
+    action = models.CharField(null=True, max_length=10)
+    created = models.DateTimeField(auto_now_add=True)
+    updated = models.DateTimeField(auto_now=True)
+
+    @classmethod
+    def new(cls, data):
+        if not data.get('client_id'):
+            raise ValueError('missing client id')
+        fields = ['client_id', 'test_id', 'sentence_id', 'sentence',
+                  'score', 'score_detail', 'action']
+        model_data = {key: data.get(key, '') for key in fields}
+        return cls.objects.create(**model_data)
+
+    @classmethod
+    def update_or_create(cls, data):
+        if not data.get('client_id'):
+            raise ValueError('missing client id')
+        fields = ['client_id', 'test_id', 'sentence_id', 'sentence',
+                  'score', 'score_detail', 'action']
+        unique_fields = ['client_id', 'test_id', 'sentence_id']
+        model_data = {key: data.get(key, '') for key in fields}
+        unique_data = {key: data.get(key, '') for key in unique_fields}
+        return cls.objects.update_or_create(defaults=model_data, **unique_data)
