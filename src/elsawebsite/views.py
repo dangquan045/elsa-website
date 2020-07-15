@@ -17,6 +17,10 @@ from .utils.throttling import real_ip
 
 from .utils import *
 from .landing_views import BaseLandingView
+
+from third_parties.hubspot import HubSpot
+from third_parties.hubspot.exceptions import DuplicateDataError
+
 reader = GeoIP2(settings.GEOIP_PATH)
 
 logger = logging.getLogger('logdna')
@@ -295,6 +299,25 @@ class Careersv3(View):
 
 
 class LandingPageB2BView(View):
+    captcha = True
+    captcha_context = {
+        'GOOGLE_RECAPTCHA_SITE_KEY': settings.GOOGLE_RECAPTCHA_SITE_KEY,
+        'captcha': captcha
+    }
+        
+    def check_capcha(self, request):
+        if self.captcha:
+            user_ip = real_ip(request)
+            CAPTCHA_URL = settings.CAPTCHA_URL
+            values = {
+                'secret': settings.GOOGLE_RECAPTCHA_SECRET_KEY,
+                'response': request.POST.get(u'g-recaptcha-response', None),
+                'remoteip': user_ip,
+            }
+            captcha_response = requests.post(CAPTCHA_URL, params=values)
+            result = json.loads(captcha_response.text)['success']
+            return result
+        return True
     def get(self, request):
         set_vi_language(request)
         title = ''
@@ -306,6 +329,64 @@ class LandingPageB2BView(View):
             "title": title
         })
 
+    def post(self, request):
+        request_data = request.body
+        json_data = None
+        try:
+            json_data = json.loads(request_data)
+        except json.JSONDecodeError as e:
+            logger.error(str(e))
+            return HttpResponse(status=400)
+
+        if not json_data.get("email") or not json_data.get("name") or \
+            not json_data.get("organization_name") or not json_data.get("phone_number"):
+            json_resp = {
+                "success": False,
+                "error_code": "MISSING_IN_REQUEST",
+                "msg": "Missing \"email\", \"name\", \"organization_name\", or \"phone_number\""
+            }
+            return HttpResponse(status=400, content=json.dumps(json_resp))
+
+        if not self.check_capcha(request):
+            json_resp = {
+                "success": False,
+                "error_code": "INVALID_CAPTCHA",
+                "msg": "Invalid captcha"
+            }
+            return HttpResponse(status=400, content=json.dumps(json_resp))
+
+        email = json_data["email"]
+        name = json_data["name"]
+        organization_name = json_data["organization_name"]
+        phone_number = json_data["phone_number"]
+        job_title = json_data["job_title"]
+        note = json_data["note"]
+
+        hubspot = HubSpot()
+        try:
+            hubspot.create_new_company_and_contact(
+                company_name=organization_name,
+                client_email=email,
+                client_full_name=name,
+                client_phone_number=phone_number,
+                job_title=job_title,
+                note=note,
+            )
+        except DuplicateDataError as e:
+            json_resp = {
+                "success": False,
+                "error_code": "DUPLICATE_COMPANY",
+                "msg": str(e)
+            }
+            return HttpResponse(status=400, content=json.dumps(json_resp))
+
+        json_resp = {
+            "success": True
+        }
+        return HttpResponse(status=200, content=json.dumps(json_resp))
+class LPB2BThankYouView(View):
+    def get(self, request):
+        return render(request, 'pages/b2b/thankyou.html')
 
 class ElsaInstantView(View):
     def get(self, request):
