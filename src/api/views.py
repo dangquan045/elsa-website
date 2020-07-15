@@ -158,7 +158,7 @@ class FPTGetCode(SmsService):
             return None, None
 
     def save_voucher(self, crm_id, voucher, phone):
-        CodID.objects.update_or_create(id=crm_id, voucher_code=voucher, phone=phone)
+        CodID.update_or_create(id=crm_id, voucher_code=voucher, phone=phone)
 
     def post(self, request):
         data = json.loads(request.body.decode('utf-8'))

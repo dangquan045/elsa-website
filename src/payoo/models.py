@@ -20,6 +20,6 @@ class PayooOrder(models.Model):
     @classmethod
     def update_or_create(cls, **kwargs):
         try:
-            return cls.objects.update_or_create(**kwargs)
+            return cls.objects.update_or_create(defaults=kwargs, order_no=kwargs.get('order_no', ''))
         except IntegrityError:
             return None

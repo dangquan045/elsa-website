@@ -56,7 +56,7 @@ TABLE_NAME = os.getenv('TABLE_NAME')
 
 ALLOWED_HOSTS = ["*"]
 ADMINS = [("vien", "vien@elsanow.io"), ('hung', 'hung.vu@elsanow.io')]
-MANAGERS = [('hung', 'hung.vu@elsanow.io')]
+# MANAGERS = [('hung', 'hung.vu@elsanow.io')]
 # GOOGLE RECAPTCHA KEYS
 CAPTCHA_URL = os.getenv('CAPTCHA_URL')
 GOOGLE_RECAPTCHA_SITE_KEY = os.getenv('GOOGLE_RECAPTCHA_SITE_KEY')
@@ -232,7 +232,7 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 # add LOGDNA
-LOGDNA_ENABLED = True
+LOGDNA_ENABLED = False
 LOGDNA_INGESTION_KEY = os.getenv('LOGDNA_INGESTION_KEY')
 
 LOGGING = {
@@ -282,7 +282,7 @@ LOGGING = {
 	},
 } if not DEBUG else {}
 
-if not LOGDNA_ENABLED:
+if not DEBUG and not LOGDNA_ENABLED:
 	LOGGING['handlers'].pop('logdna')
 	LOGGING['loggers'].pop('')
 
