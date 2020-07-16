@@ -901,7 +901,7 @@ class LandingPageB2BView(View):
             CAPTCHA_URL = settings.CAPTCHA_URL
             values = {
                 'secret': settings.GOOGLE_RECAPTCHA_SECRET_KEY,
-                'response': request.POST.get(u'g-recaptcha-response', None),
+                'response': json.loads(request.body).get(u'g-recaptcha-response', None),
                 'remoteip': user_ip,
             }
             captcha_response = requests.post(CAPTCHA_URL, params=values)
