@@ -42,6 +42,7 @@ $('#b2b_register').on('click', function () {
     $('#msg-err').html('');
     let $this = $(this);
     $('#elsaForm .loader').show();
+    v = grecaptcha.getResponse()
     data_post = {
         email: email,
         phone: phone, 
@@ -49,11 +50,12 @@ $('#b2b_register').on('click', function () {
         organization_name: org_name,
         phone_number: phone,
         job_title: title,
-        note: note
+        note: note,
+        'g-recaptcha-response': v,
     }
     $.ajax({
         type: "POST",
-        url: '/en/elsab2bsolution',
+        url: '/api/elsab2bsolution',
         data: JSON.stringify(data_post),
         dataType: 'json',
         success: function (resp) {
