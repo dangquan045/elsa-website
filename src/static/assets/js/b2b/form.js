@@ -53,7 +53,7 @@ $('#b2b_register').on('click', function () {
     }
     $.ajax({
         type: "POST",
-        url: '/en/elsab2bsolution',
+        url: '/api/elsab2bsolution',
         data: JSON.stringify(data_post),
         dataType: 'json',
         success: function (resp) {
