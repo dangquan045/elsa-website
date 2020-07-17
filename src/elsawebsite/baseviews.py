@@ -347,6 +347,8 @@ class BasePaymentView(BaseView):
                 return 30.26
             elif currency == 'JPY':
                 return 105.53
+            elif currency == 'BRL':
+                return 5.33
             elif currency == 'USD':
                 return 1
             else:
