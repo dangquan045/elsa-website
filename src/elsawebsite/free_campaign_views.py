@@ -53,7 +53,9 @@ class LandingCovid19View(View):
     captcha = True
     captcha_server = False
     _model = ''
-    _template = 'pages/covid19.html'
+    country = 'VN'
+    lang = 'vi'
+    _template = 'pages/covid19-thankyou.html'
     prefix = 'COVID'
     model = get_model(prefix.lower())
     url_path = '/covid19-vn'
@@ -68,9 +70,16 @@ class LandingCovid19View(View):
             'VN_LIST_DISTRICT': VN_LIST_DISTRICT,
             'VN_LIST_WARD': VN_LIST_WARD,
             'url_path': self.url_path,
+            'country': self.country,
+            'lang': self.lang
         }
+    def set_lang(self, request, lang=''):
+        translation.activate(lang)
+        request.session[translation.LANGUAGE_SESSION_KEY] = lang
+        request.LANGUAGE_CODE = lang
 
     def get(self, request):
+        self.set_lang(request, self.lang)
         return render(request, self._template, self.normal_view_context())
 
     def form_check(self, data):
