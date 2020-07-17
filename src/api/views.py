@@ -622,6 +622,7 @@ class ZohoCODStageChange(View):
         deal_id = request.POST.get('deal_id', '')
         package_sold = request.POST.get('deal_package_sold', '')
         stage = request.POST.get('deal_stage', '')
+        voucher_code = request.POST.get("voucher_code", None)
 
         if token_hook != settings.WEBHOOK_ZOHO_TOKEN:
             return HttpResponse(json.dumps(
@@ -631,13 +632,14 @@ class ZohoCODStageChange(View):
                 # If the stage of a deal on CRM changes from failed delivery to proposal,
                 # the payment status on SMS system must change from “huy” to “chua thanh toan” immediately
                 self.update_sms(deal_id, 0)
-                pass
-            elif stage == 'Failed Delivery':
+            elif stage in ['Failed Delivery', "Closed Lost"]:
                 # Once the stage of a deal on CRM changes from proposal to failed delivery,
                 # the payment status on SMS system must change from “chua thanh toan” to “huy” immediately.
                 # and all the proccess of sending voucher code will run as usual.
                 self.update_sms(deal_id, 2)
-                pass
+            elif stage == "Closed Won" and voucher_code and voucher_code.strip != "":
+                self.update_sms(deal_id, 1)
+
         except:
             logger.exception(f'ZohoCODStageChange {request.POST}')
         return HttpResponse(json.dumps({'status': 200}), content_type='application/json', status=200)
