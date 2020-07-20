@@ -2237,12 +2237,12 @@ msgstr ""
 
 #: templates/pages/covid19-thankyou.html:95
 msgid "Thank you for joining “Keep learning with ELSA”"
-msgstr ""
+msgstr "ขอบคุณที่เข้าร่วม“ เรียนรู้กับ ELSA”"
 
 #: templates/pages/covid19-thankyou.html:100
 msgid "Although the campaign has ended, you can still download for free and enjoy thousands of lessons using our state-of-the-art voice recognition technology."
-msgstr ""
+msgstr "แม้ว่าแคมเปญจะสิ้นสุดลงคุณยังสามารถดาวน์โหลดได้ฟรีและเพลิดเพลินไปกับบทเรียนนับพันโดยใช้เทคโนโลยีการจดจำเสียงล้ำสมัยของเรา"
 
 #: templates/pages/covid19-thankyou.html:141
 msgid "We wish you and your family safe and sound!"
-msgstr ""
+msgstr "เราหวังว่าคุณและครอบครัวของคุณจะปลอดภัยและมีเสียง!"
