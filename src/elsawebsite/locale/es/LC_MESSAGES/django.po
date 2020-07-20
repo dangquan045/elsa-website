@@ -1689,7 +1689,7 @@ msgid "Free entrance test"
 msgstr "Prueba de nivel gratuita"
 
 #: templates/vn/new_index_to_discount.html:682
-msgid "Tailor your personal learning path"
+msgid "Get your customized learning path"
 msgstr "Diseñe su propio itinerario de aprendizaje"
 
 #: templates/vn/new_index_to_discount.html:693
@@ -1697,7 +1697,7 @@ msgid "Choose your favorite topic"
 msgstr "Elija su tema favorito"
 
 #: templates/vn/new_index_to_discount.html:694
-msgid "Practice speaking as directed by ELSA"
+msgid "Practice speaking and improving your vocabulary"
 msgstr "Siga las sugerencias de ELSA"
 
 #: templates/vn/new_index_to_discount.html:705
@@ -1709,15 +1709,15 @@ msgid "Repeat step 2, ten minutes a day, at a familiar time frame"
 msgstr "Practique diez minutos al día, durante una franja horaria que le resulte cómoda"
 
 #: templates/vn/new_index_to_discount.html:717
-msgid "Feel completely new confidence"
+msgid "ELSA’s dictionary"
 msgstr "Sienta esa nueva seguridad en sí mismo/a "
 
 #: templates/vn/new_index_to_discount.html:718
-msgid "Seize opportunities for more success in your career!"
+msgid "Check your pronunciation instantly!"
 msgstr "Aproveche oportunidades para aumentar el éxito en su carrera profesional"
 
 #: templates/vn/new_index_to_discount.html:736
-msgid "Dream to speak English well - at your fingertips with ELSA every day!"
+msgid "Advance your English speaking skill with ELSA everyday!"
 msgstr "Con ELSA, soñar con hablar bien en inglés está a su alcance"
 
 #: templates/vn/new_index_to_discount.html:749

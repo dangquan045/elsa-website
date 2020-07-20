@@ -1787,7 +1787,7 @@ msgstr ""
 
 #: templates/vn/new_index_to_discount.html:446
 msgid "DO YOU KNOW"
-msgstr "Do you know?"
+msgstr "Do you know"
 
 #: templates/vn/new_index_to_discount.html:448
 msgid ""
@@ -1970,7 +1970,7 @@ msgid "Free entrance test"
 msgstr "Tes Gratis"
 
 #: templates/vn/new_index_to_discount.html:682
-msgid "Tailor your personal learning path"
+msgid "Get your customized learning path"
 msgstr "Sesuaikan program pembelajaran kamu"
 
 #: templates/vn/new_index_to_discount.html:693
@@ -1978,7 +1978,7 @@ msgid "Choose your favorite topic"
 msgstr "Pilih topik favorit kamu"
 
 #: templates/vn/new_index_to_discount.html:694
-msgid "Practice speaking as directed by ELSA"
+msgid "Practice speaking and improving your vocabulary"
 msgstr "Latihan berbicara dengan bantuan ELSA"
 
 #: templates/vn/new_index_to_discount.html:705
@@ -1990,15 +1990,15 @@ msgid "Repeat step 2, ten minutes a day, at a familiar time frame"
 msgstr "lakukan langkah ke 2, berlatih 10 menit setiap hari secara rutin"
 
 #: templates/vn/new_index_to_discount.html:717
-msgid "Feel completely new confidence"
+msgid "ELSA’s dictionary"
 msgstr "Rasakan peningkatan kepercayaan diri"
 
 #: templates/vn/new_index_to_discount.html:718
-msgid "Seize opportunities for more success in your career!"
+msgid "Check your pronunciation instantly!"
 msgstr "Raih peluang untuk lebih sukses dalam karir kamu!"
 
 #: templates/vn/new_index_to_discount.html:736
-msgid "Dream to speak English well - at your fingertips with ELSA every day!"
+msgid "Advance your English speaking skill with ELSA everyday!"
 msgstr ""
 "Bermimpi untuk berbicara Bahasa Inggris dengan baik - belajar dengan ELSA "
 "setiap hari!"

@@ -1604,7 +1604,7 @@ msgstr "Họ tên"
 
 #: templates/vn/new_index_to_discount.html:446
 msgid "DO YOU KNOW"
-msgstr "BẠN CÓ BIẾT?"
+msgstr "BẠN CÓ BIẾT"
 
 #: templates/vn/new_index_to_discount.html:448
 #, fuzzy, python-format
@@ -1740,7 +1740,7 @@ msgid "Free entrance test"
 msgstr "Kiểm tra đầu vào miễn phí"
 
 #: templates/vn/new_index_to_discount.html:682
-msgid "Tailor your personal learning path"
+msgid "Get your customized learning path"
 msgstr "Thiết lập lộ trình học phù hợp riêng của bạn"
 
 #: templates/vn/new_index_to_discount.html:693
@@ -1748,7 +1748,7 @@ msgid "Choose your favorite topic"
 msgstr "Lựa chọn chủ đề yêu thích"
 
 #: templates/vn/new_index_to_discount.html:694
-msgid "Practice speaking as directed by ELSA"
+msgid "Practice speaking and improving your vocabulary"
 msgstr "Luyện nói theo chỉ dẫn của ELSA"
 
 #: templates/vn/new_index_to_discount.html:705
@@ -1760,15 +1760,15 @@ msgid "Repeat step 2, ten minutes a day, at a familiar time frame"
 msgstr "Lặp lại bước 2, mười phút mỗi ngày, vào khung giờ quen thuộc"
 
 #: templates/vn/new_index_to_discount.html:717
-msgid "Feel completely new confidence"
+msgid "ELSA’s dictionary"
 msgstr "Cảm nhận sự tự tin hoàn toàn mới"
 
 #: templates/vn/new_index_to_discount.html:718
-msgid "Seize opportunities for more success in your career!"
+msgid "Check your pronunciation instantly!"
 msgstr "Nắm bắt những cơ hội thành công hơn trong sự nghiệp!"
 
 #: templates/vn/new_index_to_discount.html:736
-msgid "Dream to speak English well - at your fingertips with ELSA every day!"
+msgid "Advance your English speaking skill with ELSA everyday!"
 msgstr "Ước mơ nói tiếng Anh hay - trong tầm tay với ELSA mỗi ngày!"
 
 #: templates/vn/new_index_to_discount.html:749
