@@ -37,14 +37,14 @@ spec:
             httpGet:
               path: /
               port: http
-              periodSeconds: 30
-              timeoutSeconds: 10
+            periodSeconds: 30
+            timeoutSeconds: 10
           readinessProbe:
             httpGet:
               path: /
               port: http
-              periodSeconds: 30
-              timeoutSeconds: 10
+            periodSeconds: 30
+            timeoutSeconds: 10
           volumeMounts:
             - name: website-routing
               mountPath: /etc/nginx/conf.d
