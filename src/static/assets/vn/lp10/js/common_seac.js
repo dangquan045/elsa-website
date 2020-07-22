@@ -6,6 +6,7 @@ let $win = $(window),
 	kolSliderInit,
 	studentSliderInit;
 $(document).ready(function() {
+	spr.selectPackage();
 	spr.lazyImages();
 	spr.lazyVideo();
 	spr.navButton();
@@ -15,7 +16,6 @@ $(document).ready(function() {
 	// spr.countdown();
 	spr.boxHeight();
 	// spr.formValidation();
-	spr.selectPackage();
 });
 $win.on('scroll',function(){
 	spr.lazyImages();
@@ -26,14 +26,14 @@ $win.on('resize',function(){
 	resizeTimeout = setTimeout(function(){
 		// spr.footerLogo();
 		spr.peopleSlider();
-		spr.videoSlider();
-		spr.kolSlider();
+		// spr.videoSlider();
+		// spr.kolSlider();
 		spr.studentSlider();
 	},600)
 });
 $win.on("load",function(){
-	spr.kolHeight();
-	spr.kolSlider();
+	// spr.kolHeight();
+	// spr.kolSlider();
 	spr.studentHeight();
 	spr.studentSlider();
 });
