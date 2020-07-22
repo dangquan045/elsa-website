@@ -7,6 +7,13 @@
 {% if lead_source and lead_source == 'AFF' and transaction_id and amount%}
 <iframe src="https://www.bla10trk.com/?nid=673&oid=138&transaction_id={{transaction_id}}&amount={{amount}}" scrolling="no" frameborder="0" width="1" height="1"></iframe>
 <iframe src="https://www.bla10trk.com/?nid=673&oid=139&transaction_id={{transaction_id}}&amount={{amount}}" scrolling="no" frameborder="0" width="1" height="1"></iframe>
+{% if data_lead_global and data_lead_global.soicos_click and data_lead_global.utm_medium == 'Soicos'  %}
+	<img src="https://ad.soicos.com/s2s.php?transaction_id={{data_lead_global.soicos_click}}&trans[orderID]={{transaction_id}}&trans[total]={{amount}}&trans[currency]={{currency}}" alt="">
+{%endif%}
+{% if data_lead_global and data_lead_global.utm_medium == 'Shareasale'%}
+   <img src="https://www.shareasale.com/sale.cfm?tracking={{transaction_id}}&amount={{amount}}&merchantID=96569&transtype=sale" width="1" height="1"> 
+   <script src="https://www.dwin1.com/19038.js" type="text/javascript" defer="defer"></script>
+{%endif%}
 {%endif%}
 {%endblock%}
 {%block content%}

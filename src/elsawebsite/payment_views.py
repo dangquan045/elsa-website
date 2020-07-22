@@ -262,6 +262,8 @@ class NewPayPal(BasePaymentView):
             else:
                 vnd_amount = self.convert_usd_to_vnd(usd_amount)
                 zoho.convert_lead_to_deal(crm_id, 'Paypal', vnd_amount, name, voucher_list)
+        # TODO: get utm_medium from LeadsGlobal
+        data_lead_global = {}
         if lead_source == 'AFF':
             try:
                 discount_price, list_price = DiscountFirst(discount_code, currency).get_price_info(amt, membership)
@@ -269,10 +271,19 @@ class NewPayPal(BasePaymentView):
                 discount_price, list_price = 0, 0
             self.update_lead_global(membership, crm_id, tx, paypal_data, discount_price, list_price, price_reducing_code, voucher_list)
 
+            #TODO filter data lead from crm_id
+            try:
+                lead_by_crm = LeadsGlobal.objects.filter(crm_id=crm_id).get()
+                if lead_by_crm and lead_by_crm.data:
+                    data_lead_global = lead_by_crm.data
+            except Exception as e:
+                logger.warning(f"get LeadsGlobal by crm is not found {str(e)}")
+                pass
+                
         return render(request, page_template,
                       {"voucher_list": voucher_list,
                        "customer_email": customer_email, 'name': name, 'discount_code': discount_code, 'method': 'paypal',
-                       'lead_source': lead_source, 'transaction_id': tx, 'amount': amt})
+                       'lead_source': lead_source, 'transaction_id': tx, 'amount': amt, 'data_lead_global': data_lead_global, 'currency': currency.upper()})
 
     @pf.run_async_in_thread
     def update_lead_global(self, membership, crm_id, tx, paypal_data, discount_price, list_price, price_reducing_code, voucher_list):

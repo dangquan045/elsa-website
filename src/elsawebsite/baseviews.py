@@ -340,7 +340,7 @@ class BasePaymentView(BaseView):
             not currency_ratio.get('success')
             or f"USD{currency}" not in currency_ratio.get('quotes', {})
         ):
-            logger.warning('Currency rate is not exist')
+            logger.warning(f"Currency rate {currency} is not exist")
             if currency == 'VND':
                 return 23250
             elif currency == 'THB':

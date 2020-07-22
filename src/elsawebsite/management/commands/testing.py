@@ -26,4 +26,5 @@ from .tests.test_paypal_api import Command
 # from .tests.test_guess_user import Command
 # from .tests.test_add_new_voucher import Command
 # from .tests.test_action_api import Command
+from .tests.test_lead_utm import Command
 
