@@ -13,15 +13,17 @@ from datetime import timedelta, datetime, time
 from django.utils import timezone
 from django.conf import settings
 from django.views import View
+from django.template.loader import get_template
 from api.models import CodID, get_model, Gsheet
 from discount.models import UniqueDiscountCode
 from elsawebsite.utils import fpt, voucher_util
 from elsawebsite.utils.gsheet import GsheetWriter
 from zohoelsa.models import Leads
 from api.config import voucher_json, prices, discount
-from elsawebsite.utils import send_to_fpt_cod, Shipment
-from elsawebsite.utils import zoho
-from elsawebsite.utils import s3
+from elsawebsite.utils import (
+    send_to_fpt_cod, Shipment,
+    zoho, s3, email
+)
 from api.models import (
     ChatFuelModel, LCProvinceModel,
     LCDistrictModel, LCWardModel
@@ -896,6 +898,10 @@ class LandingPageB2BView(View):
         'GOOGLE_RECAPTCHA_SITE_KEY': settings.GOOGLE_RECAPTCHA_SITE_KEY,
         'captcha': captcha
     }
+    email_template_folder = 'emails/elsa-b2b'
+    receiver_email = "bizdev@elsanow.io"
+    email_subject = "New MQL from B2B landing page"
+    base_hubspot_company_url = "https://app.hubspot.com/contacts/7353637/company/{}/"
 
     def check_capcha(self, request):
         if self.captcha:
@@ -937,18 +943,20 @@ class LandingPageB2BView(View):
             }
             return HttpResponse(status=400, content=json.dumps(json_resp))
 
-        email = json_data["email"]
+        contact_email = json_data["email"]
         name = json_data["name"]
         organization_name = json_data["organization_name"]
         phone_number = json_data["phone_number"]
         job_title = json_data["job_title"]
         note = json_data["note"]
+        submitted_time = datetime.utcnow()
 
         hubspot = HubSpot()
+        company_obj = None
         try:
-            hubspot.create_new_company_and_contact(
+            company_obj = hubspot.create_new_company_and_contact(
                 company_name=organization_name,
-                client_email=email,
+                client_email=contact_email,
                 client_full_name=name,
                 client_phone_number=phone_number,
                 job_title=job_title,
@@ -961,6 +969,25 @@ class LandingPageB2BView(View):
                 "msg": str(e)
             }
             return HttpResponse(status=400, content=json.dumps(json_resp))
+
+        if company_obj:
+            plaintext = get_template(f'{self.email_template_folder}/b2b-created-notify-en.txt')
+            htmly = get_template(f'{self.email_template_folder}/b2b-created-notify-en.html')
+            comany_obj_id = company_obj.id
+            email_fill_dict = {
+                "submission_datetime_str": submitted_time.strftime("%b %d, %Y - %H:%M %p UTC"),
+                "company_name": organization_name,
+                "contact_name": name,
+                "contact_email": contact_email,
+                "contact_phone_number": phone_number,
+                "note": note,
+                "company_hubspot_url": self.base_hubspot_company_url.format(comany_obj_id)
+            }
+            text_content = plaintext.render(email_fill_dict)
+            html_content = htmly.render(email_fill_dict)
+            email.send_mail_v2_async(
+                [ self.receiver_email ], self.email_subject, text_content, html_content
+            )
 
         json_resp = {
             "success": True
