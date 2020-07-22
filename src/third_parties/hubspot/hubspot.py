@@ -126,3 +126,4 @@ class HubSpot:
             ObjectType.CONTACTS,
             batch_input_public_association=batch_input_public_association,
         )
+        return company

@@ -1,0 +1,13 @@
+Hi BD team,
+
+A new company (MQL) has been created in Hubspot
+Submission date: {{ submission_datetime_str }}
+Company name: {{ company_name }}
+Contact: {{ contact_name }}
+Email: {{ contact_email }}
+Phone number: {{ contact_phone_number }}
+Let us know how we can help you (if any): {{ note }}
+
+Copy this {{ company_hubspot_url }} url and paste to URL bar on browser to open in Hubspot
+
+Happy closing!
