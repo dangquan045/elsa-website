@@ -315,7 +315,6 @@ def generate_payoo_qr(amount_order, order_description, membership, name, phone, 
 		"NotifyUrl": domain
     }
     string_request = json.dumps(request_data)
-    
     payoo_key = settings.PAYOO_KEY.encode()
     signature = hashlib.sha512(payoo_key + string_request.encode()).hexdigest()
 

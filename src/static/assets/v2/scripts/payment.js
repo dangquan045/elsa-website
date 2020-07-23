@@ -1,11 +1,39 @@
 jQuery(document).ready(function () {
 	payment.init()
 })
+version = Math.floor(Date.now() / 1000);
 env = 'prod';  // change to dev when you want to test it local
 var STATIC_LINK = '/';
 if (env == 'dev') {
 	STATIC_LINK = '/static/';
 }
+
+
+//TODO get query param:
+var urlSite = window.location.href
+var newTempUrlSite = new URL(urlSite)
+
+function getParamURL(param) {
+	if (urlSite.includes(param)) {
+		return newTempUrlSite.searchParams.get(param)
+	} else {
+		return '';
+	}
+}
+//TODO list membership need show: one_month_credit,three_months_credit,six_months_credit,one_year_credit,lifetime_membership
+//Default: one_year_credit,lifetime_membership
+var membership = getParamURL('membership') ? getParamURL('membership') : '';
+//TODO method payment: True is allowed, False is not allowed
+var method = {
+	cod: getParamURL('cod') ? JSON.parse(getParamURL('cod')) : true,
+	payoo: getParamURL('payoo') ? JSON.parse(getParamURL('payoo')) : true,
+	bank: getParamURL('bank') ? JSON.parse(getParamURL('bank')) : true,
+	momo: getParamURL('momo') ? JSON.parse(getParamURL('momo')) : true,
+	qr_code: getParamURL('qr_code') ? JSON.parse(getParamURL('qr_code')) : true,
+	paypal: getParamURL('paypal') ? JSON.parse(getParamURL('paypal')) : true
+}
+//End method
+
 var payment = {};
 payment.discount_code = 'APPVI01';
 payment.paypal_code = '';
@@ -14,6 +42,7 @@ payment.online_code = 'APPVI';
 payment.record_id = false;
 payment.lead_source = '';
 payment.source = '';
+payment.qr_method = ''
 payment.information = {
 	name: '',
 	phone: '',
@@ -23,6 +52,7 @@ payment.information = {
 	lead_source: '',
 	source: '',
 };
+payment.transaction_qr = ''
 
 payment.init = function () {
 	payment.discount_code = $('input[name=discount_code]').val();
@@ -30,19 +60,27 @@ payment.init = function () {
 	payment.online_code = $('input[name=online_code]').val();
 	payment.lead_source = $('input[name=lead_source]').val();
 	payment.source = $('input[name=utm_source]').val();
+	//TODO init package in page
+	payment.showPackageNextStep(membership)
 }
 payment.step1 = function (select_package, step2 = false) {
 	if (select_package === 1) {
 		payment.package = 'one_year_credit'
 	} else if (select_package === 2){
 		payment.package = 'group_membership'
+	} else if (select_package === 3)  {
+		payment.package = 'six_months_credit'
+	} else if (select_package === 4)  {
+		payment.package = 'three_months_credit'
+	} else if (select_package === 5)  {
+		payment.package = 'one_month_credit'
 	} else {
 		payment.package = 'lifetime_membership'
 	}
 	if (payment.canNextToStep2() && !step2) {
 		payment.step2()
 	} else {
-		popup.open('popup-step-1', '', new EJS({url: STATIC_LINK + 'assets/v2/tpl/step1.ejs'}).render(payment.information))
+		popup.open('popup-step-1', '', new EJS({url: STATIC_LINK + `assets/v2/tpl/step1.ejs?v=${version}`}).render(payment.information))
 	}
 
 }
@@ -143,10 +181,10 @@ payment.step2 = function () {
 		discount_code: payment.discount_code,
 		paypal_package: payment.package,
 	}
-	let step2Template = 'assets/v2/tpl/step2.ejs?v=1.7';
+	let step2Template = `assets/v2/tpl/step2.ejs?v=${version}`;
 
 	if (payment.discount_code === "APPVI03") {
-		step2Template = 'assets/v2/tpl/step2-group.ejs?v=1.7'
+		step2Template = `assets/v2/tpl/step2-group.ejs?v=${version}`
 	}
 
 	$.ajax({
@@ -155,7 +193,6 @@ payment.step2 = function () {
 		data: payment.information,
 		dataType: 'json',
 		success: function (result) {
-			console.log(result)
 			if (result.validate_status == false){
 				for (let key in result.message) {
 					msg_error += err_html_messages[result.message[key]];
@@ -168,6 +205,12 @@ payment.step2 = function () {
 				setTimeout(function () {
 					popup.open('popup-step-2', '', new EJS({url: STATIC_LINK + step2Template}).render(data));
 					payment.changePlan(payment.package)
+					//TODO show package next step
+					payment.showPackageNextStep(membership)
+					//TODO init plan
+					payment.initPackage = payment.package
+					//TODO toogle method
+					payment.toogleMethod(method)
 				}, 500);
 				payment.record_id = result.record_id
 			}
@@ -176,12 +219,67 @@ payment.step2 = function () {
 
 }
 
+payment.tooglePackage = function (list_plan) {
+	for (let plan of list_plan) {
+		$(`#${plan}`).show()
+		$(`.package_${plan}`).show()
+	}
+}
+payment.showPackageNextStep = function (list_plan) {
+	if (list_plan) {
+		let tempPlan = list_plan.split(',')
+		payment.tooglePackage(tempPlan)	
+	} else {
+		let tempPlan = ['one_year_credit','lifetime_membership']
+		payment.tooglePackage(tempPlan)
+	}
+}
+
+payment.changeMethod = function (plan) {
+	let initPackage = payment.initPackage
+	let tempMethod = {...method}
+	if (plan !== initPackage) {
+		tempMethod.bank = true
+		tempMethod.cod = true
+		tempMethod.payoo = true
+		tempMethod.paypal = true
+		tempMethod.momo = true
+	} else {
+		tempMethod.bank = method.bank
+		tempMethod.cod = method.cod
+		tempMethod.payoo = method.payoo
+		tempMethod.paypal = method.paypal
+		tempMethod.momo = method.momo
+	}
+	if (payment.package === 'one_month_credit') {
+		tempMethod.cod = false
+	}
+	payment.toogleMethod(tempMethod)
+}
+
+payment.toogleMethod = function(method) {
+	let inactiveMethod = []
+	for (let o in method) {
+		$(`#method_${o}`).show()
+		if (method.hasOwnProperty(o)) {
+			if (method[o] === false) {
+				inactiveMethod.push(o)
+			}
+		}
+	}
+	
+	for (let u of inactiveMethod) {
+		$(`#method_${u}`).hide()
+	}
+}
+
 payment.changePlan = function (plan) {
 	$('#js-elsa-plan').find('.item.active').removeClass('active');
 	$('a[data-type=' + plan + ']').addClass('active');
 	$('#paypal-form input[name="os0"]').val(plan);
 	$('#paypal-form input[name="item_name"]').val(plan);
 	payment.package = plan;
+	payment.changeMethod(plan)
 }
 
 payment.submitPaypal = function () {
@@ -218,7 +316,7 @@ payment.step3 = function () {
 
 	if (payment.record_id) {
 		setTimeout(function () {
-			popup.open('popup-step-3', '', new EJS({url: STATIC_LINK + 'assets/v2/tpl/step3.ejs?v=1'}).render());
+			popup.open('popup-step-3', '', new EJS({url: STATIC_LINK + `assets/v2/tpl/step3.ejs?v=${version}`}).render());
 		}, 500);
 	} else {
 		$.ajax({
@@ -229,7 +327,7 @@ payment.step3 = function () {
 			success: function (result) {
 				loading.hide()
 				setTimeout(function () {
-					popup.open('popup-step-3', '', new EJS({url: STATIC_LINK + 'assets/v2/tpl/step3.ejs?v=1'}).render());
+					popup.open('popup-step-3', '', new EJS({url: STATIC_LINK + `assets/v2/tpl/step3.ejs?v=${version}`}).render());
 				}, 500);
 				payment.record_id = result.record_id
 			}
@@ -339,3 +437,77 @@ payment.haveCode = function () {
 	$('#frmHaveCode > input[name=discount_code]').val(payment.online_code);
 	$('#frmHaveCode').submit();
 }
+payment.payWithQRCode = function () {
+	popup.close('popup-step-2')
+	loading.show()
+	payment.information.membership = payment.package
+	payment.information.discount_code = payment.discount_code
+	payment.information.lead_source = payment.lead_source
+	payment.information.source = payment.source
+	payment.information.record_id = payment.record_id
+
+    $.ajax({
+        type: "GET",
+        url: '/payment/get-qr-code',
+        data: payment.information,
+        dataType: 'json',
+        success: function (result) {
+			loading.hide()
+			setTimeout(function () {
+				popup.open('popup-qr-code', '', new EJS({url: STATIC_LINK + `assets/v2/tpl/qr-code.ejs?v=${version}`}).render());
+			}, 500);
+			console.log('qr-code=', result)
+            if (result.is_error === false) {
+				var alert_text = 'Vui lòng đợi trong giây lát...';
+				payment.transaction_qr = alert_text
+                
+                var linkQR = ""
+                var obj_need = {}
+                try {
+                    for (var qr of result.response.MultiQRCodeLink) {
+                        if (qr.AppSupportModels[0].AppCode === payment.qr_method) {
+                            obj_need = qr
+                        }
+                    }
+                    var linkQR = !obj_need ? result.response.QRCodeLink : obj_need.QRCodeLink
+                } catch(e) {
+                    var alert_text = '<p>Cám ơn quý học viên đã tin dùng ELSA Speak!</p>' +
+					'<p><b>Thanh toán QR hiện đang gặp vấn đề.</b></p>' +
+					'<p>Vui lòng thử lại sau hoặc liên hệ.</p>' +
+                    '<p>Hotline: 0904 065 063 <i style="font-size="16px">(9:00 - 18:00 từ Thứ 2 - Thứ 6)</i></p>' +
+                    '<p>Email: support@elsanow.io</p>';
+					payment.transaction_qr = alert_text
+                }
+                //TODO lay name APP
+				var nameAPP =  payment.qr_method == 'PAYOO' ? 'Internet Banking' : obj_need.AppSupportModels[0].ApplicationName
+				if (linkQR !== '') {
+					var alert_text = '<p style="font-size: 23px"><b>Quét mã QR dưới đây bằng ứng dụng ' +nameAPP+ ' để thanh toán!</b></p>\n' +
+					'<center><img style="width:250px;height:250px"src = "'+linkQR+'"></img></center><br> \n' + 
+                    '<div style="text-align:center"><span>Lưu ý: Mã QR này sẽ hết hạn sau 10 phút kể từ lúc tạo</span><br> \n' +
+					'<span>Số hoá đơn: '+payment.record_id+'</span></div>'
+					payment.transaction_qr = alert_text
+				}
+
+            } else {
+                var alert_text = '<p>Cám ơn quý học viên đã tin dùng ELSA Speak!</p>' +
+					'<p><b>Thanh toán QR hiện đang gặp vấn đề.</b></p>' +
+					'<p>Vui lòng thử lại sau hoặc liên hệ.</p>' +
+                    '<p>Hotline: 0904 065 063 <i style="font-size="16px">(9:00 - 18:00 từ Thứ 2 - Thứ 6)</i></p>' +
+                    '<p>Email: support@elsanow.io</p>';
+				payment.transaction_qr = alert_text
+            }
+        }
+    });
+}
+
+//TODO change type QR code
+$(document).on('change', ".change-payment__label input[type=radio]", function() {
+    payment.qr_method = $(".change-payment__label input[type='radio']:checked").val()
+    $('#paynow').prop("disabled", false);
+    $('#btn_buy_now_mobile').prop('disabled', false);
+    $('h5.text_bank').removeClass('checked');
+	$(this).parents('.change-payment-template__bank-control').find('h5.text_bank').addClass('checked');
+	if (payment.qr_method !== '') {
+		$('#process-QR').attr('disabled', false)
+	}
+})

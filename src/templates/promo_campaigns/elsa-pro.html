@@ -53,27 +53,27 @@
         }(window, document, 'script',
             'https://connect.facebook.net/en_US/fbevents.js');
         {% if pixel_id %}
-            fbq('init', '{{pixel_id}}');
+        fbq('init', '{{pixel_id}}');
         {% else %}
-            fbq('init', '198696830756566');
-            fbq('init', '1932551870109661');
-            fbq('init', '325175681738700');
+        fbq('init', '198696830756566');
+        fbq('init', '1932551870109661');
+        fbq('init', '325175681738700');
         {% endif %}
-        
+
         fbq('track', 'PageView');
-		
+
     </script>
     {% if pixel_id %}
     <noscript>
-		<img height="1" width="1" src="https://www.facebook.com/tr?id={{pixel_id}}&ev=PageView&noscript=1"/>
-	</noscript>
+        <img height="1" width="1" src="https://www.facebook.com/tr?id={{pixel_id}}&ev=PageView&noscript=1" />
+    </noscript>
     {% else %}
     <noscript>
         <img height="1" width="1" src="https://www.facebook.com/tr?id=198696830756566&ev=PageView&noscript=1" />
     </noscript>
     {% endif %}
-	
-    
+
+
     <!-- End Facebook Pixel Code -->
     <!-- Global site tag (gtag.js) - Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=UA-122933283-1"></script>
@@ -110,14 +110,14 @@
             {% trans "Upgrade to ELSA PRO"%}
         </a>
     </header>
-{%if extra_promotion != '' %}
+    {%if extra_promotion != '' %}
 
-<section class="elsa-section text-center" style="background:#f2bb4d; padding: 20px; color: white;">
+    <section class="elsa-section text-center" style="background:#f2bb4d; padding: 20px; color: white;">
 
-    <h3 style="margin: 0 !important;"><strong class="free-membership">{{extra_promotion}}</strong></h3>
-    <h5 style="margin: 0; color: #f9636a"><strong>72 HOUR FLASH SALE!</strong></h5>
-</section>
-{%endif%}
+        <h3 style="margin: 0 !important;"><strong class="free-membership">{{extra_promotion}}</strong></h3>
+        <h5 style="margin: 0; color: #f9636a"><strong>72 HOUR FLASH SALE!</strong></h5>
+    </section>
+    {%endif%}
 
     <section class="elsa-section section-pricing">
         <div class="container">
@@ -163,8 +163,7 @@
             <div class="elsa-pricing text-center">
                 <div class="row no-gutters">
 
-                    <div class="{%if hide_lifetime %}hide {%endif%}col-12 col-lg-6 order-lg-2 order-1">
-
+                    <div class="{%if hide_lifetime %}hide {%endif%}col-12 col-lg-6 order-lg-2 order-1 package_lifetime_membership">
                         <div class="item item-2 item-highlighted bg-white wow fadeInUp">
                             {% if prices.discount_percent.lifetime_membership %}
                             <div
@@ -191,7 +190,8 @@
                                 </div>
                                 <div class="cta">
                                     <a href="javascript:;" data-type="lifetime_membership"
-                                        {%if country == 'VN'%}onclick="payment.step1()"{%else%}onclick="selectPackage('life_time')"{%endif%}
+                                        {%if country == 'VN'%}onclick="payment.step1()"
+                                        {%else%}onclick="selectPackage('life_time')" {%endif%}
                                         class="select-plan btn btn-cta btn-success btn-block btn-lg text-uppercase font-weight-bold">
                                         {% trans 'Purchase lifetime pack'%}
                                     </a>
@@ -209,7 +209,8 @@
                                 </li>
                                 <li>
                                     <i class="elsa-icon icon-check"></i>
-                                    {{elsa_info.number_of_lessons_format}} {% trans 'lessons'%}{% if country == 'VN'%}, 27 chủ đề{%endif%}
+                                    {{elsa_info.number_of_lessons_format}} {% trans 'lessons'%}{% if country == 'VN'%},
+                                    27 chủ đề{%endif%}
                                 </li>
                                 {% if country == 'VN'%}
                                 <li>
@@ -219,11 +220,12 @@
                                 {%endif%}
                             </ul>
                         </div>
+
                     </div>
                     {%if hide_lifetime %}
                     <div class="col-12 col-lg-12 order-lg-12 order-1">
                         {%else%}
-                        <div class="col-12 col-lg-6 order-lg-3 order-2">
+                        <div class="col-12 col-lg-6 order-lg-3 order-2 package_one_year_credit">
                             {%endif%}
 
                             <div class="item item-3 bg-white wow fadeInRight" data-wow-delay="0.5s">
@@ -249,7 +251,7 @@
                                     {% endif %}
                                     <div class="cta">
                                         <a href="javascript:;" data-type="one_year_credit"
-                                            {%if country == 'VN'%}onclick="payment.step1()"{%else%}onclick="selectPackage('one_year')"{%endif%}
+                                            {%if country == 'VN'%}onclick="payment.step1(1)"{%else%}onclick="selectPackage('one_year')"{%endif%}
                                             class="select-plan btn btn-cta btn-info btn-block btn-lg text-uppercase font-weight-bold">
                                             {% trans 'Purchase 1-year pack'%}
                                         </a>
@@ -280,6 +282,7 @@
                     </div>
                 </div>
             </div>
+        </div>
     </section>
 
     <section class="elsa-section section-plan">
@@ -387,9 +390,11 @@
                         <div class="description text-secondary wow fadeInUp" data-wow-delay="0.25s">
                             {% if country != 'VN'%}
                             <p>
-                                After completing payment transaction, Elsa team would send you a confirmation email with<span class="font-weight-semibold">"activation code"</span>
+                                After completing payment transaction, Elsa team would send you a confirmation email
+                                with<span class="font-weight-semibold">"activation code"</span>
                                 <span class="text-danger">
-                                    <span class="font-weight-semibold">within 24 hours (except weekend/  holiday)</span></span> to continue using ELSA application
+                                    <span class="font-weight-semibold">within 24 hours (except weekend/
+                                        holiday)</span></span> to continue using ELSA application
                             </p>
                             <p>
                                 Please remember to check your <span class="font-weight-semibold">MAILBOX/ SPAM</span>
@@ -397,20 +402,19 @@
                             </p>
                             {%else%}
                             <p>Sau khi bạn hoàn tất chuyển khoản, đội ngũ ELSA sẽ email cho bạn
-                            <span class="text-danger"><span class="font-weight-semibold">trong vòng 24h</span>
-                            (Trừ cuối tuần/ngày lễ)</span>
-                            với một
-                            <span class="font-weight-semibold">“Mã kích hoạt”</span>
-                            để bạn có thể dùng tiếp app ELSA.</p>
+                                <span class="text-danger"><span class="font-weight-semibold">trong vòng 24h</span>
+                                    (Trừ cuối tuần/ngày lễ)</span>
+                                với một
+                                <span class="font-weight-semibold">“Mã kích hoạt”</span>
+                                để bạn có thể dùng tiếp app ELSA.</p>
                             <p>Hãy chú ý check
-                            <span class="font-weight-semibold">HỘP THƯ/SPAM</span>
-                            thường xuyên nhé!</p>
+                                <span class="font-weight-semibold">HỘP THƯ/SPAM</span>
+                                thường xuyên nhé!</p>
                             {%endif%}
-                            
+
                         </div>
-                        <a href="{%if country == 'VN'%}javascript:;{%else%}#js-elsa-upgrade{%endif%}"  
-                            {%if country == 'VN'%}onclick="payment.step1()"{%endif%}
-                            data-toggle="modal"
+                        <a href="{%if country == 'VN'%}javascript:;{%else%}#js-elsa-upgrade{%endif%}"
+                            {%if country == 'VN'%}onclick="payment.step1()" {%endif%} data-toggle="modal"
                             class="btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp"
                             data-wow-delay="0.5s">{% trans "Upgrade to ELSA PRO"%}</a>
                     </div>
@@ -429,7 +433,8 @@
                 <div class="col-12 col-md-6 d-flex align-items-center">
                     <div class="info w-100">
                         <h2 class="elsa-title-2 title font-weight-bold wow fadeInUp">
-                            {% trans "Practice your pronunciation more easily"%},<br /> {% trans "100% accurately with Elsa Speak"%}
+                            {% trans "Practice your pronunciation more easily"%},<br />
+                            {% trans "100% accurately with Elsa Speak"%}
                         </h2>
                         <div class="cta">
                             <div class="row">
@@ -474,20 +479,20 @@
                         <h3 class="title font-weight-semibold"> {% trans 'Select the ELSA PRO package'%}</h3>
                         <div class="elsa-plan-chooser row" id="js-elsa-plan">
                             <div class="{%if hide_lifetime %}hide {%endif%}col-12 col-md-6">
-                                <a class="item item-success active" href="javascript:;" data-type="lifetime_membership" 
-                                    {%if country == 'VN'%}onclick="payment.step1()"{%else%}onclick="selectPackage('life_time')"{%endif%}
-                                    
-                                >
+                                <a class="item item-success active" href="javascript:;" data-type="lifetime_membership"
+                                    {%if country == 'VN'%}onclick="payment.step1()"
+                                    {%else%}onclick="selectPackage('life_time')" {%endif%}>
                                     <div class="plan-checkbox">
                                         <i class="elsa-icon icon-check"></i>
                                     </div>
-                                    <h4 class="subtitle font-weight-semibold mb-2">{% trans 'ELSA PRO pack for lifetime'%}</h4>
+                                    <h4 class="subtitle font-weight-semibold mb-2">
+                                        {% trans 'ELSA PRO pack for lifetime'%}</h4>
                                     <div class="price clearfix">
-                                        
+
                                         <span class="sale-price text-success font-weight-bold float-left mr-2">
                                             {{prices.discount_prices.lifetime_membership|intcomma:False|currency:prices.currency}}
                                         </span>
-                                        
+
                                         {% if prices.discount_percent.lifetime_membership %}
                                         <span class="original-price text-secondary text-line-through float-left">
                                             {{prices.base_prices.lifetime_membership|intcomma:False|currency:prices.currency}}
@@ -504,20 +509,21 @@
                                 </a>
                             </div>
                             <div class="col-12 col-md-{%if hide_lifetime %}12{%else%}6{%endif%}">
-                                <a class="item item-info" href="javascript:;" data-type="one_year_credit" 
-                                    {%if country == 'VN'%}onclick="payment.step1()"{%else%}onclick="selectPackage('one_year')"{%endif%}
-                                >
+                                <a class="item item-info" href="javascript:;" data-type="one_year_credit"
+                                    {%if country == 'VN'%}onclick="payment.step1(1)"
+                                    {%else%}onclick="selectPackage('one_year')" {%endif%}>
                                     <div class="plan-checkbox">
                                         <i class="elsa-icon icon-check"></i>
                                     </div>
-                                    <h4 class="subtitle font-weight-semibold mb-2">{% trans 'ELSA PRO pack for 1-year'%}</h4>
+                                    <h4 class="subtitle font-weight-semibold mb-2">{% trans 'ELSA PRO pack for 1-year'%}
+                                    </h4>
                                     <div class="price clearfix">
-                                        
+
                                         <span class="sale-price text-info font-weight-bold float-left mr-2">
                                             {{prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency}}
                                         </span>
                                         {% if prices.discount_percent.one_year_credit %}
-                                        
+
                                         <span class="original-price text-secondary text-line-through float-left">
                                             {{prices.base_prices.one_year_credit|intcomma:False|currency:prices.currency}}
                                         </span>
@@ -538,14 +544,16 @@
                             <div class="card elsa-card">
                                 <a class="card-header collapsed" href="javascript:;" id="elsa-paypal">
                                     <i class="elsa-svg icon-paypal mr-3 float-left"></i>
-                                    <span id="checkout-paypal" class="float-left text-body font-weight-semibold name">{% trans 'Pay with PayPal'%}*</span>
+                                    <span id="checkout-paypal"
+                                        class="float-left text-body font-weight-semibold name">{% trans 'Pay with PayPal'%}*</span>
                                     <span class="toggle-icon">
                                         <i class="elsa-icon icon-chevron-right"></i>
                                     </span>
                                 </a>
                             </div>
                             <div class="hint">
-                                <span class="text-danger">*</span>{% trans "Please don't refresh the page after you make your purchase"%}
+                                <span
+                                    class="text-danger">*</span>{% trans "Please don't refresh the page after you make your purchase"%}
                             </div>
                         </div>
                         <div class="hint">
@@ -594,7 +602,7 @@
                     <div class="col-12 col-sm-6 col-md-6 col-lg-4 footer-block">
                         <div class="title text-uppercase font-weight-semibold">
                             {% trans 'Support'%}
-                            
+
                         </div>
                         <div class="content">
                             <p class="has-icon">
@@ -669,8 +677,8 @@
     {% include "pieces/loader.html" %}
     <script>
         {% autoescape off %}
-        const prices = {{prices}};
-        const order_description = {{order_description}};
+        const prices = {{ prices }};
+        const order_description = {{ order_description }};
         {% endautoescape %}
         var DISCOUNT_CODE = "{{discount_code}}";
         var LEAD_SOURCE = "{{lead_source|default:''}}";
@@ -678,14 +686,14 @@
     <script src="{% static "assets/v2/scripts/main_copy.js" %}"></script>
     <script>
         //load price from input BE
-        $('input[name=life_base_price]').val(prices.base_prices.lifetime_membership)
-        $('input[name=life_discount_price]').val(prices.discount_prices.lifetime_membership)
-        $('input[name=one_base_price]').val(prices.base_prices.one_year_credit)
-        $('input[name=one_discount_price]').val(prices.discount_prices.one_year_credit)
-        $('input[name=life_percent_price]').val(prices.discount_percent.lifetime_membership)
-        $('input[name=one_percent_price]').val(prices.discount_percent.one_year_credit)
+        // $('input[name=life_base_price]').val(prices.base_prices.lifetime_membership)
+        // $('input[name=life_discount_price]').val(prices.discount_prices.lifetime_membership)
+        // $('input[name=one_base_price]').val(prices.base_prices.one_year_credit)
+        // $('input[name=one_discount_price]').val(prices.discount_prices.one_year_credit)
+        // $('input[name=life_percent_price]').val(prices.discount_percent.lifetime_membership)
+        // $('input[name=one_percent_price]').val(prices.discount_percent.one_year_credit)
         //end
-        
+
         // var button = document.getElementById('elsa-paypal');
         // if (button) {
         //     button.addEventListener('click', function () {
@@ -706,16 +714,16 @@
         });
 
         ///
-        
-        function selectPackage (package) {
+
+        function selectPackage(package) {
             var membership = package;
-            if(package === 'one_year'){
+            if (package === 'one_year') {
                 membership = 'one_year_credit';
             } else if (package === 'life_time') {
                 membership = 'lifetime_membership';
             }
-            var e=$(this).data("type");
-        
+            var e = $(this).data("type");
+
             $('#paypal-form input[name="item_name"]').val(membership);
             // // we using currency USD for currency not support paypal
             $('#paypal-form input[name="amount"]').val(prices.usd ? prices.usd[membership] : prices.discount_prices[membership]);

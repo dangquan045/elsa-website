@@ -109,6 +109,16 @@ class QuantityPayment(BaseLandingView):
 
     def get_extra_param(self, request):
         member_quantity = request.GET.get('member_quantity', '{"lifetime_membership":"1"}')
+        membership = request.GET.get('membership', '')
+        order = request.GET.get('order', '')
+        if membership:
+            list_membership = membership.split(',')
+            first_package = {
+                list_membership[0]: 1
+            }
+            member_quantity = json.dumps(first_package)
+        if order:
+            member_quantity = order
         is_extra_member = request.GET.get('is_extra_member', 0)
         member_quantity_json = json.loads(member_quantity)
         return {'member_quantity': member_quantity_json, 
