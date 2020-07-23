@@ -12,7 +12,7 @@
     </div>
     <h3 class="title font-weight-semibold">Chọn gói ELSA PRO muốn đăng ký</h3>
     <div class="elsa-plan-chooser row" id="js-elsa-plan">
-        <div class="col-12 col-md-6">
+        <div class="col-12 col-md-6" id="lifetime_membership" style="display: none;">
             <a class="item item-success active" onclick="payment.changePlan('lifetime_membership')" href="#"
                data-type="lifetime_membership">
                 <div class="plan-checkbox">
@@ -20,10 +20,10 @@
                 </div>
                 <h4 class="subtitle font-weight-semibold mb-2">Gói ELSA PRO trọn đời</h4>
                 <div class="price clearfix">
-                    <span class="sale-price text-success font-weight-bold float-left mr-2"><span id="inner_life_discount_price"></span> VND</span> <!--1,995,000-->
+                    <span class="sale-price text-success font-weight-bold float-left mr-2">
+                    <span id="inner_life_discount_price"></span> VND</span>
                     <span class="original-price text-secondary text-line-through float-left">
-                                       <span id="inner_life_base_price"></span> VND</span> <!--9,997,000 -->
-                    <!-- <span id="life_base_price"></span> -->
+                    <span id="inner_life_base_price"></span> VND</span>
                 </div>
                 <div class="text font-weight-semibold mt-1">
                     Tiết kiệm
@@ -31,7 +31,7 @@
                 </div>
             </a>
         </div>
-        <div class="col-12 col-md-6">
+        <div class="col-12 col-md-6" id="one_year_credit" style="display: none;">
             <a class="item item-info" onclick="payment.changePlan('one_year_credit')" href="#"
                data-type="one_year_credit">
                 <div class="plan-checkbox">
@@ -39,18 +39,73 @@
                 </div>
                 <h4 class="subtitle font-weight-semibold mb-2">Gói ELSA PRO 1 năm</h4>
                 <div class="price clearfix">
-                    <span class="sale-price text-info font-weight-bold float-left mr-2"><span id="inner_one_discount_price"></span> VND</span> <!--895,000-->
+                    <span class="sale-price text-info font-weight-bold float-left mr-2">
+                    <span id="inner_one_discount_price"></span> VND</span>
                     <span class="original-price text-secondary text-line-through float-left">
-									<span id="inner_one_base_price"></span> VND</span> <!--989,000-->
+					<span id="inner_one_base_price"></span> VND</span>
                 </div>
                 <div class="text font-weight-semibold mt-1">
                     Tiết kiệm
-                    <span class="text-info"><span id="inner_one_percent_price"></span>%</span> <!--10-->
+                    <span class="text-info"><span id="inner_one_percent_price"></span>%</span>
                 </div>
-                <!-- <div class="text font-weight-semibold mt-1">
-                        &nbsp;
-                        <span class="text-info">&nbsp;</span>
-                </div> -->
+
+            </a>
+        </div>
+        <div class="col-12 col-md-6" id="six_months_credit" style="display: none;">
+            <a class="item item-success" onclick="payment.changePlan('six_months_credit')" href="#"
+               data-type="six_months_credit">
+                <div class="plan-checkbox">
+                    <i class="elsa-icon icon-check"></i>
+                </div>
+                <h4 class="subtitle font-weight-semibold mb-2">Gói ELSA PRO 6 tháng</h4>
+                <div class="price clearfix">
+                    <span class="sale-price text-success font-weight-bold float-left mr-2">
+                    <span id="inner_six_discount_price"></span> VND</span>
+                    <span class="original-price text-secondary text-line-through float-left">
+                    <span id="inner_six_base_price"></span> VND</span>
+                </div>
+                <div class="text font-weight-semibold mt-1">
+                    Tiết kiệm
+                    <span class="text-success"><span id="inner_six_percent_price"></span>%</span>
+                </div>
+            </a>
+        </div>
+        <div class="col-12 col-md-6" id="three_months_credit" style="display: none;">
+            <a class="item item-info" onclick="payment.changePlan('three_months_credit')" href="#"
+               data-type="three_months_credit">
+                <div class="plan-checkbox">
+                    <i class="elsa-icon icon-check"></i>
+                </div>
+                <h4 class="subtitle font-weight-semibold mb-2">Gói ELSA PRO 3 tháng</h4>
+                <div class="price clearfix">
+                    <span class="sale-price text-info font-weight-bold float-left mr-2">
+                    <span id="inner_three_discount_price"></span> VND</span>
+                    <span class="original-price text-secondary text-line-through float-left">
+                                       <span id="inner_three_base_price"></span> VND</span>
+                </div>
+                <div class="text font-weight-semibold mt-1">
+                    Tiết kiệm
+                    <span class="text-info"><span id="inner_three_percent_price"></span>%</span>
+                </div>
+            </a>
+        </div>
+        <div class="col-12 col-md-6" id="one_month_credit" style="display: none;">
+            <a class="item item-success" onclick="payment.changePlan('one_month_credit')" href="#"
+               data-type="one_month_credit">
+                <div class="plan-checkbox">
+                    <i class="elsa-icon icon-check"></i>
+                </div>
+                <h4 class="subtitle font-weight-semibold mb-2">Gói ELSA PRO 1 tháng</h4>
+                <div class="price clearfix">
+                    <span class="sale-price text-success font-weight-bold float-left mr-2">
+                    <span id="inner_one_month_discount_price"></span> VND</span>
+                    <span class="original-price text-secondary text-line-through float-left">
+                    <span id="inner_one_month_base_price"></span> VND</span> 
+                </div>
+                <div class="text font-weight-semibold mt-1">
+                    Tiết kiệm
+                    <span class="text-success"><span id="inner_one_month_percent_price"></span>%</span>
+                </div>
             </a>
         </div>
     </div>
@@ -60,7 +115,7 @@
         <a href="javascript:;" id="have_code" onclick="payment.haveCode()">Bạn có mã giảm giá?</a>
     </div>
     <div class="elsa-payment-method" id="elsa-payment-method">
-        <div class="card elsa-card ">
+        <div class="card elsa-card " id="method_payoo">
             <a class="card-header collapsed" href="javascript:;" onclick="payment.payWithPayoo()" id="elsa-paypal">
                 <i class="elsa-svg icon-payoo mr-3 float-left"></i>
                 <span class="float-left text-body font-weight-semibold name">Thanh toán bằng thẻ ATM, Visa, Mastercard, JCB</span>
@@ -69,7 +124,7 @@
 								</span>
             </a>
         </div>
-        <div class="card elsa-card mt-3">
+        <div class="card elsa-card mt-3" id="method_momo">
             <a class="card-header collapsed" href="javascript:;" onclick="payment.payWithMomo()" id="elsa-paypal">
                 <i class="elsa-svg icon-momo mr-3 float-left"></i>
                 <span class="float-left text-body font-weight-semibold name">Thanh toán qua tài khoản momo</span>
@@ -78,7 +133,274 @@
 								</span>
             </a>
         </div>
-        <div class="card elsa-card mt-3">
+        <div class="card elsa-card mt-3" id="method_qr_code">
+            <a class="card-header collapsed" id="elsa-transfer" data-toggle="collapse" href="#elsa-qr-collapse"
+               aria-expanded="false" aria-controls="elsa-transfer-collapse">
+                <i class="elsa-svg icon-qr-code mr-3 float-left"></i>
+                <span class="float-left text-body font-weight-semibold name">Thanh toán qua QR Code</span>
+                <span class="toggle-icon">
+									<i class="elsa-icon icon-chevron-right"></i>
+								</span>
+            </a>
+            <div id="elsa-qr-collapse" class="collapse" aria-labelledby="elsa-transfer"
+                 data-parent="#elsa-payment-method">
+                <div class="card-body p-3 text-secondary ">
+                    <!-- <ul class="row bank-transfer-tabs nav nav-tabs">
+                        <li><a class="active text-body" data-toggle="tab" href="#vcb">Vietcombank</a></li>
+                        <li><a class="text-body" data-toggle="tab" href="#acb">ACB bank</a></li>
+                    </ul> -->
+                    <!-- payment.qrCode() -->
+                    <div class="tab-content bank-transfer-content">
+                        <div class="tab-pane fade in active show" id="vcb">
+                            <div class="row">
+                                <div class="col-12 col-md-6 ">
+                                    <div class="text-uppercase mb-2 font-weight-semibold">
+                                       <i>Danh sách APP hỗ trợ thanh toán QR CODE</i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-3 col-md-3 ">
+                                    <b>Ngân hàng</b>
+                                </div>
+                                <div class="col-9 col-md-9 ">
+                                    <div class="change-payment-template__bank-control-wrap">
+                                        <div class="change-payment-template__bank-control">
+                                            <label class="change-payment__label">
+                                               <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                                               <div class="change-payment-template__bank-img-field"><img src="../assets/img/bank/abb.png" class="change-payment-template__bank-img" alt=""></div>
+                                            </label>
+                                            <h5 class="text_bank">AB Bank</h5>
+                                        </div>
+                                        <div class="change-payment-template__bank-control">
+                                            <label class="change-payment__label">
+                                               <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                                               <div class="change-payment-template__bank-img-field"><img src="../assets/img/bank/agb.png" class="change-payment-template__bank-img" alt=""></div>
+                                            </label>
+                                            <h5 class="text_bank">Agribank</h5>
+                                        </div>
+                                        <div class="change-payment-template__bank-control">
+                                            <label class="change-payment__label">
+                                               <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                                               <div class="change-payment-template__bank-img-field"><img src="../assets/img/bank/bab.png" class="change-payment-template__bank-img" alt=""></div>
+                                            </label>
+                                            <h5 class="text_bank">Bac A Bank</h5>
+                                        </div>
+                                        <div class="change-payment-template__bank-control">
+                                            <label class="change-payment__label">
+                                               <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                                               <div class="change-payment-template__bank-img-field"><img src="../assets/img/bank/bidv.png" class="change-payment-template__bank-img" alt=""></div>
+                                            </label>
+                                            <h5 class="text_bank">BIDV</h5>
+                                        </div>
+                                        <div class="change-payment-template__bank-control">
+                                            <label class="change-payment__label">
+                                               <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                                               <div class="change-payment-template__bank-img-field"><img src="../assets/img/bank/dab.png" class="change-payment-template__bank-img" alt=""></div>
+                                            </label>
+                                            <h5 class="text_bank">Dong A Bank</h5>
+                                        </div>
+                                        <div class="change-payment-template__bank-control">
+                                            <label class="change-payment__label">
+                                               <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                                               <div class="change-payment-template__bank-img-field"><img src="../assets/img/bank/exb.png" class="change-payment-template__bank-img" alt=""></div>
+                                            </label>
+                                            <h5 class="text_bank">EximBank</h5>
+                                        </div>
+                                        <div class="change-payment-template__bank-control">
+                                            <label class="change-payment__label">
+                                               <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                                               <div class="change-payment-template__bank-img-field"><img src="../assets/img/bank/hdb.png" class="change-payment-template__bank-img" alt=""></div>
+                                            </label>
+                                            <h5 class="text_bank">HD Bank</h5>
+                                        </div>
+                                        <div class="change-payment-template__bank-control">
+                                            <label class="change-payment__label">
+                                               <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                                               <div class="change-payment-template__bank-img-field"><img src="../assets/img/bank/mb.png" class="change-payment-template__bank-img" alt=""></div>
+                                            </label>
+                                            <h5 class="text_bank">MB Bank</h5>
+                                        </div>
+                                        <div class="change-payment-template__bank-control">
+                                            <label class="change-payment__label">
+                                               <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                                               <div class="change-payment-template__bank-img-field"><img src="../assets/img/bank/mtb.png" class="change-payment-template__bank-img" alt=""></div>
+                                            </label>
+                                            <h5 class="text_bank">Maritime Bank</h5>
+                                        </div>
+                                        <div class="change-payment-template__bank-control">
+                                            <label class="change-payment__label">
+                                               <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                                               <div class="change-payment-template__bank-img-field"><img src="../assets/img/bank/nab.png" class="change-payment-template__bank-img" alt=""></div>
+                                            </label>
+                                            <h5 class="text_bank">Nam A Bank</h5>
+                                        </div>
+                                        <div class="change-payment-template__bank-control">
+                                            <label class="change-payment__label">
+                                               <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                                               <div class="change-payment-template__bank-img-field"><img src="../assets/img/bank/ncb.png" class="change-payment-template__bank-img" alt=""></div>
+                                            </label>
+                                            <h5 class="text_bank">NCB Bank</h5>
+                                        </div>
+                                        <div class="change-payment-template__bank-control">
+                                            <label class="change-payment__label">
+                                               <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                                               <div class="change-payment-template__bank-img-field"><img src="../assets/img/bank/ocb.png" class="change-payment-template__bank-img" alt=""></div>
+                                            </label>
+                                            <h5 class="text_bank">Ocean Bank</h5>
+                                        </div>
+                                        <div class="change-payment-template__bank-control">
+                                            <label class="change-payment__label">
+                                               <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                                               <div class="change-payment-template__bank-img-field"><img src="../assets/img/bank/pvcb.png" class="change-payment-template__bank-img" alt=""></div>
+                                            </label>
+                                            <h5 class="text_bank">PVCom Bank</h5>
+                                        </div>
+                                        <div class="change-payment-template__bank-control">
+                                            <label class="change-payment__label">
+                                               <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                                               <div class="change-payment-template__bank-img-field"><img src="../assets/img/bank/scb.png" class="change-payment-template__bank-img" alt=""></div>
+                                            </label>
+                                            <h5 class="text_bank">SCB</h5>
+                                        </div>
+                                        <div class="change-payment-template__bank-control">
+                                            <label class="change-payment__label">
+                                               <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                                               <div class="change-payment-template__bank-img-field"><img src="../assets/img/bank/seab.png" class="change-payment-template__bank-img" alt=""></div>
+                                            </label>
+                                            <h5 class="text_bank">SeA Bank</h5>
+                                        </div>
+                                        <div class="change-payment-template__bank-control">
+                                            <label class="change-payment__label">
+                                               <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                                               <div class="change-payment-template__bank-img-field"><img src="../assets/img/bank/sgb.png" class="change-payment-template__bank-img" alt=""></div>
+                                            </label>
+                                            <h5 class="text_bank">SaiGon Bank</h5>
+                                        </div>
+                                        <div class="change-payment-template__bank-control">
+                                            <label class="change-payment__label">
+                                               <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                                               <div class="change-payment-template__bank-img-field"><img src="../assets/img/bank/shb.png" class="change-payment-template__bank-img" alt=""></div>
+                                            </label>
+                                            <h5 class="text_bank">SHB</h5>
+                                        </div>
+                                        <div class="change-payment-template__bank-control">
+                                            <label class="change-payment__label">
+                                               <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                                               <div class="change-payment-template__bank-img-field"><img src="../assets/img/bank/stb.png" class="change-payment-template__bank-img" alt=""></div>
+                                            </label>
+                                            <h5 class="text_bank">Sacombank</h5>
+                                        </div>
+                                        <div class="change-payment-template__bank-control">
+                                            <label class="change-payment__label">
+                                               <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                                               <div class="change-payment-template__bank-img-field"><img src="../assets/img/bank/tcb.png" class="change-payment-template__bank-img" alt=""></div>
+                                            </label>
+                                            <h5 class="text_bank">Techcombank</h5>
+                                        </div>
+                                        <div class="change-payment-template__bank-control">
+                                            <label class="change-payment__label">
+                                               <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                                               <div class="change-payment-template__bank-img-field"><img src="../assets/img/bank/tpb.png" class="change-payment-template__bank-img" alt=""></div>
+                                            </label>
+                                            <h5 class="text_bank">TP Bank</h5>
+                                        </div>
+                                        <div class="change-payment-template__bank-control">
+                                            <label class="change-payment__label">
+                                               <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                                               <div class="change-payment-template__bank-img-field"><img src="../assets/img/bank/vab.png" class="change-payment-template__bank-img" alt=""></div>
+                                            </label>
+                                            <h5 class="text_bank">VietA Bank</h5>
+                                        </div>
+                                        <div class="change-payment-template__bank-control">
+                                            <label class="change-payment__label">
+                                               <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                                               <div class="change-payment-template__bank-img-field"><img src="../assets/img/bank/vcb.png" class="change-payment-template__bank-img" alt=""></div>
+                                            </label>
+                                            <h5 class="text_bank">Vietcombank</h5>
+                                        </div>
+                                        <div class="change-payment-template__bank-control">
+                                            <label class="change-payment__label">
+                                               <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                                               <div class="change-payment-template__bank-img-field"><img src="../assets/img/bank/vibb.png" class="change-payment-template__bank-img" alt=""></div>
+                                            </label>
+                                            <h5 class="text_bank">VIB</h5>
+                                        </div>
+                                        <div class="change-payment-template__bank-control">
+                                            <label class="change-payment__label">
+                                               <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                                               <div class="change-payment-template__bank-img-field"><img src="../assets/img/bank/vpb.png" class="change-payment-template__bank-img" alt=""></div>
+                                            </label>
+                                            <h5 class="text_bank">VPBank</h5>
+                                        </div>
+                                        <div class="change-payment-template__bank-control">
+                                            <label class="change-payment__label">
+                                               <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                                               <div class="change-payment-template__bank-img-field"><img src="../assets/img/bank/vtb.png" class="change-payment-template__bank-img" alt=""></div>
+                                            </label>
+                                            <h5 class="text_bank">VietinBank</h5>
+                                        </div>
+                                        <!---->
+                                     </div>
+                                </div>
+                            </div>
+                            <br>
+                            <div class="row">
+                                <div class="col-3 col-md-3 ">
+                                    <b>Ví điện tử</b>
+                                </div>
+                                <div class="col-9 col-md-9 ">
+                                    <div class="change-payment-template__bank-control-wrap">
+                                        <div class="change-payment-template__bank-control">
+                                            <label class="change-payment__label">
+                                               <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="ZALOPAY"> 
+                                               <div class="change-payment-template__bank-img-field"><img src="../assets/img/bank/zalopay.png" class="change-payment-template__bank-img" alt=""></div>
+                                            </label>
+                                            <h5 class="text_bank">ZaloPay</h5>
+                                        </div>
+                                        <div class="change-payment-template__bank-control">
+                                            <label class="change-payment__label">
+                                               <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="GRABMOCA"> 
+                                               <div class="change-payment-template__bank-img-field"><img src="../assets/img/bank/grab.png" class="change-payment-template__bank-img" alt=""></div>
+                                            </label>
+                                            <h5 class="text_bank">Grab Moca</h5>
+                                        </div>
+                                        <div class="change-payment-template__bank-control">
+                                            <label class="change-payment__label">
+                                               <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                                               <div class="change-payment-template__bank-img-field"><img src="../assets/img/bank/vinidpay.png" class="change-payment-template__bank-img" alt=""></div>
+                                            </label>
+                                            <h5 class="text_bank">VinID Pay</h5>
+                                        </div>
+                                        <div class="change-payment-template__bank-control">
+                                            <label class="change-payment__label">
+                                               <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                                               <div class="change-payment-template__bank-img-field"><img src="../assets/img/bank/viettelpay.png" class="change-payment-template__bank-img" alt=""></div>
+                                            </label>
+                                            <h5 class="text_bank">Viettel Pay</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <br>
+                            <div class="row">
+                                <div class="col-12 col-md-12" style="display: flex; justify-content: center;">
+                                    <button class="btn btn-success" disabled="true" id="process-QR" onclick="payment.payWithQRCode()">
+                                        Tiến hành thanh toán
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+
+        <div class="card elsa-card mt-3" id="method_paypal">
             <a class="card-header collapsed" href="javascript:;" onclick="payment.submitPaypal()" id="elsa-paypal">
                 <i class="elsa-svg icon-paypal mr-3 float-left"></i>
                 <span class="float-left text-body font-weight-semibold name">Thanh toán qua tài khoản PayPal</span>
@@ -88,7 +410,7 @@
             </a>
         </div>
 
-        <div class="card elsa-card mt-3">
+        <div class="card elsa-card mt-3" id="method_bank">
             <a class="card-header collapsed" id="elsa-transfer" data-toggle="collapse" href="#elsa-transfer-collapse"
                aria-expanded="false" aria-controls="elsa-transfer-collapse">
                 <i class="elsa-svg icon-bank mr-3 float-left"></i>
@@ -195,7 +517,8 @@
                 </div>
             </div>
         </div>
-        <div class="card elsa-card mt-3">
+
+        <div class="card elsa-card mt-3" id="method_cod">
             <a class="card-header collapsed" href="javascript:;" onclick="payment.step3()">
                 <i style="color: #adbcd2; font-size: 24px;" class="fa fa-map-marker mr-3 float-left"></i>
                 <span class="float-left text-body font-weight-semibold name">Giao mã tài khoản tận nơi, miễn phí giao hàng</span>
@@ -277,12 +600,25 @@
                 return (+price).toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,').replace('.00', '')
             }
         }
+        document.getElementById('inner_life_discount_price').innerHTML = convertCurrency(prices.discount_prices.lifetime_membership)
+        document.getElementById('inner_life_base_price').innerHTML = convertCurrency(prices.base_prices.lifetime_membership)
+        document.getElementById('inner_life_percent_price').innerHTML = prices.discount_percent.lifetime_membership
 
-        document.getElementById('inner_life_base_price').innerHTML = convertCurrency($('#life_base_price').val())
-        document.getElementById('inner_life_discount_price').innerHTML = convertCurrency($('#life_discount_price').val())
-        document.getElementById('inner_one_base_price').innerHTML = convertCurrency($('#one_base_price').val())
-        document.getElementById('inner_one_discount_price').innerHTML = convertCurrency($('#one_discount_price').val())
-        document.getElementById('inner_life_percent_price').innerHTML = $('#life_percent_price').val()
-        document.getElementById('inner_one_percent_price').innerHTML = $('#one_percent_price').val()
+        document.getElementById('inner_one_discount_price').innerHTML = convertCurrency(prices.discount_prices.one_year_credit)
+        document.getElementById('inner_one_base_price').innerHTML = convertCurrency(prices.base_prices.one_year_credit)
+        document.getElementById('inner_one_percent_price').innerHTML = prices.discount_percent.one_year_credit
+
+        document.getElementById('inner_six_discount_price').innerHTML = convertCurrency(prices.discount_prices.six_months_credit)
+        document.getElementById('inner_six_base_price').innerHTML = convertCurrency(prices.base_prices.six_months_credit)
+        document.getElementById('inner_six_percent_price').innerHTML = prices.discount_percent.six_months_credit
+
+        document.getElementById('inner_three_discount_price').innerHTML = convertCurrency(prices.discount_prices.three_months_credit)
+        document.getElementById('inner_three_base_price').innerHTML = convertCurrency(prices.base_prices.three_months_credit)
+        document.getElementById('inner_three_percent_price').innerHTML = prices.discount_percent.three_months_credit
+
+        document.getElementById('inner_one_month_discount_price').innerHTML = convertCurrency(prices.discount_prices.one_month_credit)
+        document.getElementById('inner_one_month_base_price').innerHTML = convertCurrency(prices.base_prices.one_month_credit)
+        document.getElementById('inner_one_month_percent_price').innerHTML = prices.discount_percent.one_month_credit
+      
     </script>
 </div>

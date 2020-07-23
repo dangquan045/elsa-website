@@ -161,6 +161,7 @@ class AppSpecialEN(BaseLandingView):
             'elsa_info': ELSA_INFO,
             'prices': self.get_prices(request),
             'environ': settings.ENVIRON,
+            'order_description': ORDER_DESCRIPTION.get(request.LANGUAGE_CODE),
         })
 
 

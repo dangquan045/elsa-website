@@ -4,6 +4,15 @@
 {% with membership='one_year_credit' product_name='Gói một năm' product_price='895.000' %}
     {% include "vn/quantity_payment/cart_item.html" %}
 {% endwith %}
+{% with membership='six_months_credit' product_name='Gói sáu tháng' product_price='489.000' %}
+    {% include "vn/quantity_payment/cart_item.html" %}
+{% endwith %}
+{% with membership='three_months_credit' product_name='Gói ba tháng' product_price='289.000' %}
+    {% include "vn/quantity_payment/cart_item.html" %}
+{% endwith %}
+{% with membership='one_month_credit' product_name='Gói một tháng' product_price='99.000' %}
+    {% include "vn/quantity_payment/cart_item.html" %}
+{% endwith %}
 {% if is_extra_member %}
 {% with membership='six_months_credit' product_name='Gói sáu tháng' product_price='489.000' %}
     {% include "vn/quantity_payment/cart_item.html" %}
@@ -87,13 +96,35 @@
     }
 </style>
 <script>
+    //TODO get order from param
+    var urlSite = window.location.href
+	var newTempUrlSite = new URL(urlSite)
+
+	function checkGetParamURL(param) {
+		if (urlSite.includes(param)) {
+			return newTempUrlSite.searchParams.get(param)
+		} else {
+			return '';
+		}
+    }
+    var order = checkGetParamURL('order') ? JSON.parse(checkGetParamURL('order')) : ''
     var total_money = 0;
     var quantity = {
-        'one_year_credit': '{{ member_quantity.one_year_credit }}' ? parseInt('{{ member_quantity.one_year_credit }}') : 0,
-        'lifetime_membership': '{{ member_quantity.lifetime_membership }}' ? parseInt('{{ member_quantity.lifetime_membership }}') : 0,
-        'six_months_credit': '{{ member_quantity.six_months_credit }}' ? parseInt('{{ member_quantity.six_months_credit }}') : 0,
-        'three_months_credit': '{{ member_quantity.three_months_credit }}' ? parseInt('{{ member_quantity.three_months_credit }}') : 0,
-        'one_month_credit': '{{ member_quantity.one_month_credit }}' ? parseInt('{{ member_quantity.one_month_credit }}') : 0,
+        'one_year_credit': '{{ member_quantity.one_year_credit }}' ? parseInt('{{ member_quantity.one_year_credit }}') : (
+            order ? order['one_year_credit'] : 0
+        ),
+        'lifetime_membership': '{{ member_quantity.lifetime_membership }}' ? parseInt('{{ member_quantity.lifetime_membership }}') : (
+            order ? order['lifetime_membership'] : 0
+        ),
+        'six_months_credit': '{{ member_quantity.six_months_credit }}' ? parseInt('{{ member_quantity.six_months_credit }}') : (
+            order ? order['six_months_credit'] : 0
+        ),
+        'three_months_credit': '{{ member_quantity.three_months_credit }}' ? parseInt('{{ member_quantity.three_months_credit }}') : (
+            order ? order['three_months_credit'] : 0
+        ),
+        'one_month_credit': '{{ member_quantity.one_month_credit }}' ? parseInt('{{ member_quantity.one_month_credit }}') : (
+            order ? order['one_month_credit'] : 0
+        ),
     }
     var price_membership = {
         'lifetime_membership' : 1995000,
