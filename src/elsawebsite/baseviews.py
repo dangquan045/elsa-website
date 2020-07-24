@@ -6,6 +6,7 @@ from django.http import HttpResponseRedirect, HttpResponse
 from django.shortcuts import render
 from django.utils.http import is_safe_url
 
+from api.models import SuccessPayment
 from elsawebsite.utils import email
 from django.core.mail import send_mail, get_connection
 from elsawebsite.discount_plan import DiscountFirst, DiscountSecond, BUY1GET1, Discount
@@ -358,7 +359,6 @@ class BasePaymentView(BaseView):
         logger.info(f'using rate USD{currency} at {resp_currency}')
         return resp_currency
 
-
     def convert_currency(self, amount, ratio, decimal=2):
         return round(float(amount)/float(ratio), decimal)
 
@@ -422,6 +422,17 @@ class BasePaymentView(BaseView):
                 return data_new
         else:
             return data
+
+    @pf.run_async_in_thread
+    def save_payment(self, crm_id, lead_source, method, user_info, payment_info, discount_info, campaign_info):
+        if lead_source.startswith('REFERRAL_'):
+            referral_id = lead_source[9:]
+            campaign_info['lead_source'] = 'REFERRAL'
+            campaign_info['referral_id'] = referral_id
+        user_info['crm_id'] = crm_id
+        payment_info['method'] = method
+        SuccessPayment.new(crm_id=crm_id, lead_source=lead_source, method=method, user_info=user_info,
+                           discount_info=discount_info, payment_info=payment_info, campaign_info=campaign_info)
 
 
 class MultiMembership:
@@ -566,12 +577,12 @@ class BaseLead(BaseView):
                           'price': int(amount_order),  # TODO: remove discount to payoo, momo -> use when generate param
                           **self.generate_payoo_params(amount_order, order_description, membership, name, phone, email,
                                                        crm_id,
-                                                       discount_code, data_type=crm_type),
+                                                       discount_code, data_type=crm_type, lead_source=lead_source),
                           # 'momo_url': self.generate_momo_url(crm_id, membership, amount_order,  # error! why?
                           #                                    order_description,
                           #                                    discount_code, email, phone,
                           #                                    name,
-                          #                                    'LEAD'),  # can use crm_id as record_id only one time
+                          #                                    'LEAD', lead_source=lead_source),  # can use crm_id as record_id only one time
                           **self.extra_params(request),
                           'allow_discount': self.allow_discount,
                           'allow_paypal': self.allow_paypal,
@@ -778,11 +789,12 @@ class BaseLead(BaseView):
         discount_code = request.GET.get('discount_code', self.prefix_default)
         currency = request.POST.get('currency', '')
         _type = request.GET.get('type', 'LEAD')
+        lead_source = request.GET.get('lead_source', '')
 
         order_description, amount = self.get_amount(membership, discount_code=discount_code, currency=currency)
         try:
             return self.generate_momo_url(record_id, membership, amount, order_description,
-                                          discount_code, email, phone, name, _type)
+                                          discount_code, email, phone, name, _type, lead_source=lead_source)
         except Exception as e:
             logger.error('Exception call momo url {}'.format(e))
             return 'https://elsaspeak.com'

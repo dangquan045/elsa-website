@@ -107,7 +107,7 @@ let saveLead = function(name, phone, email, callback) {
 		};
 		$.ajax({
 			type: "POST",
-			url: '/ajax-payment',
+			url: '/payment/ajax-payment',
 			data: payment.information,
 			dataType: 'json',
 			success: function (result) {
@@ -122,6 +122,7 @@ let saveLead = function(name, phone, email, callback) {
 						discount_code: payment.information.discount_code,
 						type: 'LEAD',
 						membership: payment.information.membership,
+						lead_source: payment.information.lead_source,
 					}
 					$('input[name=record_id]').val(result.record_id);
 					callback();

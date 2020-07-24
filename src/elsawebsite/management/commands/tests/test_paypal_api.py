@@ -58,7 +58,7 @@ class Command(BaseCommand):
         # b25lX3llYXJfY3JlZGl0X18rMTc3MDM2NjE5OThfX25nb2NkaWVtYnRAeWFob28uY29tX19URUxWSV9fX19MRUFEX19MZSBuZ29jIGRpZW1fXzM4LjU2X191c2Q=
 
     def handle(self, *args, **options):
-        tx = '4U493925UR538444B'
+        tx = '8KB54278FY775443A'
         print(self.get_paypal_data(tx))
         # print(self.check_signature())
         print(voucher_util.check_voucher_created(tx))
