@@ -423,3 +423,9 @@ URL_PAYOO = os.getenv('URL_PAYOO')
 ZOHO_CLIENT_ID = os.getenv('ZOHO_CLIENT_ID', '')
 ZOHO_CLIENT_SECRET = os.getenv('ZOHO_CLIENT_SECRET', '')
 ZOHO_REFRESH_TOKEN = os.getenv('ZOHO_REFRESH_TOKEN', '')
+
+DOMAIN = os.getenv('DOMAIN', 'https://elsaspeak.com')
+if ELSA_STAGE == 'staging':
+	DOMAIN = os.getenv('DOMAIN', 'https://web-stag.elsanow.co')
+if ELSA_STAGE == 'development':
+	DOMAIN = os.getenv('DOMAIN', 'http://127.0.0.1:5000')

@@ -105,7 +105,8 @@ urlpatterns += i18n_patterns(
     url(_(r"^products/"), views.Products.as_view(), name="product"),
     # ----------------------------------------------------------------------------------------
     url("^promembership/", promotion_views.Promembership.as_view(), name="promembership"),  # a link on home page
-    url(r"^elsa-pro", promotion_views.ElsaProView.as_view(), name="elsa-pro"),
+    url(r"^elsa-pro$", promotion_views.ElsaProView.as_view(), name="elsa-pro"),
+    # url(r"^elsa-pro/(?P<referral_id>.*)/$", promotion_views.ElsaProView.as_view(), name="elsa-pro"),
     url(r"^new-package$", landing_views.ElsaVNSPECIALNEWPRICE.as_view(), name="vn-special-new"),
     # ----------------------------------------------------------------------------------------
 

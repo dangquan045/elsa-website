@@ -160,14 +160,15 @@ class DiscountAPI(BaseView):
                                                           data['name'], data['phone'], data['email'], data['crm_id'],
                                                           data['discount_code'],
                                                           price_reducing_code=data['voucher'],
-                                                          # domain='http://127.0.0.1:5000'
+                                                          lead_source=data['lead_source'],
                                                           )
             if data['method'] == 'momo':
                 momo_url = {
                     'momo_url': self.generate_momo_url(data['crm_id'], data['membership'], new_price, order_description,
                                                        data['discount_code'], data['email'], data['phone'],
                                                        data['name'],
-                                                       data['type'], price_reducing_code=data['voucher'])}
+                                                       data['type'], price_reducing_code=data['voucher'],
+                                                       lead_source=data['lead_source']),}
 
         return {
             **payoo_params,
@@ -344,11 +345,13 @@ class PayooForm(BaseLeadView):
         discount_code = request.GET.get('discount_code', '')
         currency = request.POST.get('currency', '')
         _type = request.GET.get('type', 'LEAD')
+        lead_source = request.GET.get('lead_source', '')
 
         order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
         return HttpResponse(json.dumps(self.generate_payoo_params(amount_order,
                                                                   order_description, membership, name, phone,
-                                                                  email, record_id, discount_code, data_type=_type)
+                                                                  email, record_id, discount_code, data_type=_type,
+                                                                  lead_source=lead_source)
                                        ), content_type='application/json')
 
 
@@ -365,11 +368,12 @@ class PayooQRCode(BaseLeadView):
         discount_code = request.GET.get('discount_code', '')
         currency = request.POST.get('currency', '')
         _type = request.GET.get('type', 'LEAD')
+        lead_source = request.GET.get('lead_source', '')
 
         order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
         payoo_qr = self.generate_payoo_qr(amount_order,
             order_description, membership, name, phone,
-            email, record_id, discount_code, data_type=_type
+            email, record_id, discount_code, data_type=_type, lead_source=lead_source
             )
         return HttpResponse(json.dumps(payoo_qr), content_type='application/json')
 

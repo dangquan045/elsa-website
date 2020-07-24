@@ -737,32 +737,38 @@ class ElsaProView(BaseLandingView):
         'ID': 'WEBIDPRO'
     }
     extra_promotion = ''
-
+    lead_source = 'homepage'
     deal_name = "App Special"
+    country = 'VN'
 
     def get(self, request):
+        return self._get(request)
+
+    def _get(self, request):
         language = translation.get_language()
         if language == 'vi':
-            country = 'VN'
+            self.country = 'VN'
         elif language == 'en':
-            country = 'US'
+            self.country = 'US'
         elif language == 'ja':
-            country = 'JP'
+            self.country = 'JP'
         elif language == 'hi':
-            country = 'IN'
+            self.country = 'IN'
         elif language == 'id':
-            country = 'ID'
+            self.country = 'ID'
         else:
-            country = get_ip(request)
+            self.country = get_ip(request)
 
-        self.prefix = self.prefix_map.get(country, self.prefix)
+        self.prefix = self.prefix_map.get(self.country, self.prefix)
+        return self.render(request, self.country)
 
+    def render(self, request, country):
         return render(request, self.template, {
             'extra_promotion': self.extra_promotion,
             'deal_name': self.deal_name,
             'discount_code': self.prefix,
             'online_code': self.prefix,
-            'lead_source': 'homepage',
+            'lead_source': self.lead_source,
             'special_bogo_display': 'none !important;',
             'facebook_ids': facebook_ids(),
             'country': country,
@@ -773,4 +779,17 @@ class ElsaProView(BaseLandingView):
             'environ': settings.ENVIRON,
         })
 
-###################### END DISCOUNT CAMPAIGNS ############g##########################
+
+class ReferralView(ElsaProView):
+    lead_source = 'REFERRAL'
+    country = 'VN'
+    lang = 'vi'
+
+    def get(self, request, referral_id=None):
+        if referral_id:
+            set_lang(request, self.lang)
+            self.prefix = 'REFVI'
+            self.lead_source = f'REFERRAL_{referral_id}'
+            return self.render(request, self.country)
+        else:
+            return self._get(request)

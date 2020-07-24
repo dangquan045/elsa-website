@@ -21,7 +21,7 @@ function check_paypal(is_pay, button) {
     // button.button('loading');
     loadingL();
     $.post(
-        '/check-discount-paypal',
+        '/payment/check-discount-paypal',
         {
             'voucher': voucher,
             'currency':  prices.usd ? 'USD' : prices.currency,

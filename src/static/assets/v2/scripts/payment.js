@@ -189,7 +189,7 @@ payment.step2 = function () {
 
 	$.ajax({
 		type: "POST",
-		url: '/ajax-payment',
+		url: '/payment/ajax-payment',
 		data: payment.information,
 		dataType: 'json',
 		success: function (result) {
@@ -321,7 +321,7 @@ payment.step3 = function () {
 	} else {
 		$.ajax({
 			type: "POST",
-			url: '/ajax-payment',
+			url: '/payment/ajax-payment',
 			data: payment.information,
 			dataType: 'json',
 			success: function (result) {
@@ -338,7 +338,7 @@ payment.step3 = function () {
 payment.finish = function () {
 	var formAddress = payment.getDataForm('step-3');
 	var address = 'Note: ' + formAddress['note'] + '. Address:' + formAddress['address'] + ',' + formAddress['ward'] + ',' + formAddress['district'] + ',' + formAddress['city'];
-	window.location = '/payment?record_id=' + payment.record_id + '&Email=' + payment.information.email + '&Last+Name=' + payment.information.name + '&Phone=' + payment.information.phone + '&Street=' + address
+	window.location = '/payment/payment?record_id=' + payment.record_id + '&Email=' + payment.information.email + '&Last+Name=' + payment.information.name + '&Phone=' + payment.information.phone + '&Street=' + address
 }
 payment.payWithMomo = function () {
 	loading.show()
@@ -349,7 +349,7 @@ payment.payWithMomo = function () {
 
 	$.ajax({
 		type: "POST",
-		url: '/ajax-payment',
+		url: '/payment/ajax-payment',
 		data: payment.information,
 		dataType: 'json',
 		success: function (result) {
@@ -361,7 +361,8 @@ payment.payWithMomo = function () {
 				phone: payment.information.phone,
 				discount_code: payment.online_code,
 				type: 'LEAD',
-				membership: payment.package
+				membership: payment.package,
+				lead_source: payment.lead_source,
 			}
 			payment.getMomoUrl(orderInformation);
 		}
@@ -379,7 +380,7 @@ payment.payWithPayoo = function () {
 
 	$.ajax({
 		type: "POST",
-		url: '/ajax-payment',
+		url: '/payment/ajax-payment',
 		data: payment.information,
 		dataType: 'json',
 		success: function (result) {
@@ -392,7 +393,8 @@ payment.payWithPayoo = function () {
 				phone: payment.information.phone,
 				discount_code: payment.online_code,
 				type: 'LEAD',
-				membership: payment.package
+				membership: payment.package,
+				lead_source: payment.lead_source,
 			}
 			payment.getPayooForm(orderInformation);
 		}
@@ -403,7 +405,7 @@ payment.payWithPayoo = function () {
 payment.getMomoUrl = function (orderInformation) {
 	$.ajax({
 		type: "GET",
-		url: '/get-momo-url',
+		url: '/payment/get-momo-url',
 		data: orderInformation,
 		dataType: 'json',
 		success: function (result) {
@@ -414,7 +416,7 @@ payment.getMomoUrl = function (orderInformation) {
 payment.getPayooForm = function (orderInformation) {
 	$.ajax({
 		type: "GET",
-		url: '/get-payoo-form',
+		url: '/payment/get-payoo-form',
 		data: orderInformation,
 		dataType: 'json',
 		success: function (result) {

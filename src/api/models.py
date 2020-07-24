@@ -520,3 +520,28 @@ class AssessmentTestAction(models.Model):
         model_data = {key: data.get(key, '') for key in fields}
         unique_data = {key: data.get(key, '') for key in unique_fields}
         return cls.objects.update_or_create(defaults=model_data, **unique_data)
+
+
+class SuccessPayment(models.Model):
+    crm_id = models.CharField(max_length=60)
+    lead_source = models.CharField(null=True, max_length=100)
+    method = models.CharField(null=True, max_length=20)
+    tracking_id = models.CharField(null=True, max_length=60)
+    user_info = JSONField(null=True)
+    payment_info = JSONField(null=True)
+    discount_info = JSONField(null=True)
+    campaign_info = JSONField(null=True)
+    extra_info = JSONField(null=True)
+    created = models.DateTimeField(auto_now_add=True)
+    updated = models.DateTimeField(auto_now=True)
+
+    @classmethod
+    def new(cls, **kwargs):
+        fields = ['crm_id', 'lead_source', 'method', 'user_info',
+                  'payment_info', 'discount_info', 'campaign_info']
+        model_data = {key: kwargs.get(key, '') for key in fields}
+        extra_info = {
+            key: kwargs.get(key, '') for key in kwargs if key not in fields
+        }
+        model_data['extra_info'] = extra_info
+        return cls.objects.create(**model_data)
