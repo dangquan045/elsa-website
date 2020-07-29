@@ -272,7 +272,7 @@ class DiscountMultiAPI(MultiMembership, DiscountAPI):
                     'message': str(e)
                 })
         else:
-            self.code_non_exist_response()        
+            return self.code_non_exist_response()   
 
 
 class DiscountAPIPaypal(DiscountAPI):
