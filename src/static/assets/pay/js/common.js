@@ -21,15 +21,15 @@ let changeTabSection = function(){
 };
 //Collapse Payment Type
 let collapsePaymentType = function(){
-	let paymentType = $('.payment-gr > ul > li');
+	let paymentType = $('.payment-gr > ul > li .payment-type');
 
 	paymentType.on('click', function(e){
 		e.preventDefault();
 		let $self = $(this);
 		payment.method = $self.attr('data-type');
 		check_discount_30();
-		paymentType.removeClass('active');
-		$self.addClass('active');
+		paymentType.parent().removeClass('active');
+		$self.parent().addClass('active');
 		$('body,html').animate({
 			scrollTop: $self.offset().top
 		},300)
@@ -189,7 +189,6 @@ let handleCustomerInfo = function(){
 		$self.attr('disabled','');
 	})
 };
-
 $(document).ready(function(){
 	handleChoseMem();
 	handleCustomerInfo();

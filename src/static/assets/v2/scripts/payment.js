@@ -244,12 +244,14 @@ payment.changeMethod = function (plan) {
 		tempMethod.payoo = true
 		tempMethod.paypal = true
 		tempMethod.momo = true
+		tempMethod.qr_code = true
 	} else {
 		tempMethod.bank = method.bank
 		tempMethod.cod = method.cod
 		tempMethod.payoo = method.payoo
 		tempMethod.paypal = method.paypal
 		tempMethod.momo = method.momo
+		tempMethod.qr_code = method.qr_code
 	}
 	if (payment.package === 'one_month_credit') {
 		tempMethod.cod = false
