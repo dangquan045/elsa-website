@@ -61,7 +61,7 @@ urlpatterns = [
 
     # referral
     url(r"^referral/$", promotion_views.ReferralView.as_view(), name="referral"),
-    url(r"^referral/(?P<referral_id>.*)/$", promotion_views.ReferralView.as_view(), name="referral"),
+    url(r"^referral/(?P<encoded_string>.*)/$", promotion_views.ReferralView.as_view(), name="referral"),
 ]
 
 

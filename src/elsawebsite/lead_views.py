@@ -395,9 +395,12 @@ class PaymentDeal(BaseLead):
         currency = 'vnd'
         lead_source = ''
         deal_info = zoho.get_data_from_deal(deal_id)
+
         if deal_info:
-            logger.info(f'User payment by Deal, deal info: {deal_info}' )
-            name, email, phone, membership, crm_id, stage = deal_info
+            logger.info(f'User payment by Deal, deal info: {deal_info}')
+            name, email, phone, membership, crm_id, stage = zoho.extract_deal_info_for_sms(deal_id, deal_info)
+            if stage.lower() == 'closed won' or deal_info.get('Code'):
+                return HttpResponseRedirect(redirect_url)
             if not email:
                 return HttpResponseRedirect(redirect_url)
             return self.render(request, name, email, phone, membership, lead_source, discount_code, currency, crm_id,

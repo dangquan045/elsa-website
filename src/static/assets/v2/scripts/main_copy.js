@@ -20,9 +20,16 @@ function check_paypal(is_pay, button) {
     $('#paypal-form input[name="currency_code"]').val(prices.usd ? 'USD' : prices.currency.toUpperCase());
     // button.button('loading');
     loadingL();
+    var crm_id = '';
+    try {
+        crm_id = payment.record_id;
+    } catch (error) {
+        crm_id = '';
+    }
     $.post(
         '/payment/check-discount-paypal',
-        {
+        {   
+            'crm_id': crm_id,
             'voucher': voucher,
             'currency':  prices.usd ? 'USD' : prices.currency,
             'discount_code': DISCOUNT_CODE,

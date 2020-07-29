@@ -20,6 +20,7 @@ from elsawebsite.utils import fpt, voucher_util
 from elsawebsite.utils.gsheet import GsheetWriter
 from zohoelsa.models import Leads
 from api.config import voucher_json, prices, discount
+from helper import profile as pf
 from elsawebsite.utils import (
     send_to_fpt_cod, Shipment,
     zoho, s3, email
@@ -76,6 +77,7 @@ class SmsService(BasePaymentViewVN):
         if tmp != phone_db[-len(tmp):]:
             return False
         return True
+
 
 class HealthChecker(View):
     @staticmethod
@@ -219,7 +221,7 @@ class FPTGetCode(SmsService):
         if data:
             code, amount, name, email, phone, membership, crm_id, stage = data
         else:
-            logger.warning(f"Can't get deal by deal_id: {deal_id}" )
+            logger.warning(f"Can't get deal by deal_id: {deal_id}")
             return HttpResponse(json.dumps(
                 {'msg': 'deal error'}), content_type='application/json', status=400)
         if not self.equal(phone, phone_param):
@@ -249,9 +251,35 @@ class FPTGetCode(SmsService):
         voucher = ', '.join(voucher_list)
         self.save_voucher(deal_id, voucher, phone_param)
         self.send_email(name, email, voucher_list, discount_code, 'VN')
+        self.deal_cod_close_won(deal_id, voucher_list, data)
         zoho.update_deal_on_zoho(deal_id, voucher_list)
         return HttpResponse(json.dumps(
             {'voucher': voucher}), content_type='application/json', status=200)
+
+    @pf.run_async_in_thread
+    def deal_cod_close_won(self, deal_id, voucher_list=[], data={}):
+        try:
+            deal_info = zoho.get_deal_from_deal_zoho(deal_id)
+            if deal_info:
+                lead_source = deal_info['Lead_Source']
+                amount = float(deal_info['Amount'])
+                currency = deal_info.get('$currency_symbol', 'VND')
+                discount_code = 'TELVI'
+                if not voucher_list:
+                    voucher_list = [deal_info.get('Code', '')]
+                name, deal_email, phone, membership, crm_id, stage = zoho.extract_deal_info_for_sms(deal_id, deal_info)
+                self.save_payment(crm_id, lead_source, 'cod',
+                                  user_info={'name': name, 'email': deal_email, 'phone': phone,
+                                             'type': 'DEAL', 'country': 'VN'},
+                                  payment_info={'data': data},
+                                  discount_info={'voucher': voucher_list, 'membership': membership,
+                                                 'amount': self.convert_to_usd(amount, currency.lower()),
+                                                 'currency': 'USD',
+                                                 'discount_code': discount_code,
+                                                 'price_reducing_code': ''},
+                                  campaign_info={})
+        except:
+            pass
 
 
 class SMSFreeCode(SmsService):
@@ -540,7 +568,7 @@ class ModelFreeVoucherAllView(ModelFreeVoucherView):
     _models = get_model('covallv')
 
 
-class WebhookZoho(View):
+class WebhookZoho(FPTGetCode):
 
     def post(self, request):
         logger.info('WebhookZoho')
@@ -571,9 +599,11 @@ class WebhookZoho(View):
         #        send_to_fpt_cod(deal_name, email, phone, membership, deal_id, stage)
 
         membership = zoho.package_sold_to_membership(package_sold)
-
+        if stage.lower() == 'closed won':
+            self.deal_cod_close_won(deal_id)
         # TODO: bundle of packages ???
         send_to_fpt_cod(deal_name, email, phone, membership, deal_id, stage)
+
         return HttpResponse(json.dumps(
             {'voucher': "TESTFPTVOUCHERCODE"}), content_type='application/json', status=200)
 

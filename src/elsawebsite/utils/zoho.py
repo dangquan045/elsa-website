@@ -237,8 +237,7 @@ def get_data_from_deal_v0(crm_id):
         return name, email, phone, membership, crm_id, deal_info['Stage']
 
 
-def get_data_from_deal(crm_id):
-    deal_info = get_deal_from_deal_zoho(crm_id)
+def extract_deal_info_for_sms(crm_id, deal_info):
     if deal_info:
         email = deal_info.get('Email')
         if not email:
@@ -250,6 +249,11 @@ def get_data_from_deal(crm_id):
         membership = package_sold_to_membership(deal_info['Package_sold'])
         return name, email, phone, membership, crm_id, stage
     return None
+
+
+def get_data_from_deal(crm_id):
+    deal_info = get_deal_from_deal_zoho(crm_id)
+    return extract_deal_info_for_sms(crm_id, deal_info)
 
 
 def get_amount_from_deal(crm_id):
@@ -267,6 +271,7 @@ def get_amount_from_deal(crm_id):
         membership = package_sold_to_membership(deal_info['Package_sold'])
         return code, amount, name, email, phone, membership, crm_id, stage
     return None
+
 
 updating = []
 @contextmanager

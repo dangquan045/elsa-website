@@ -539,7 +539,8 @@
         <input type="hidden" name="currency_code" value="USD">
     </form>
     <% } else{ %>
-        <!-- <form class="float-left pull-left" id="paypal-form" action="https://www.sandbox.paypal.com/cgi-bin/webscr" method="post" target="_top">
+        <%if (env == 'DEV' || env == 'STG') { %>
+        <form class="float-left pull-left" id="paypal-form" action="https://www.sandbox.paypal.com/cgi-bin/webscr" method="post" target="_top">
             <input type="hidden" name="cmd" value="_xclick">
             <input type="hidden" name="business" value="C7ES26HTEK8L2">
             <input type="hidden" name="amount" value="">
@@ -551,14 +552,15 @@
             <input type="hidden" name="cn" value="Add special instructions to the seller:">
             <input type="hidden" name="no_shipping" value="1">
             <input type="hidden" name="rm" value="1">
-            <input type="hidden" name="return" value="http://127.0.0.1:5000/payment/paypal1">
+            <input type="hidden" name="return" value=<%- env == 'STG'? "https://web-stag.elsanow.co/payment/paypal1": "http://127.0.0.1:5000/payment/paypal1" %>>
             <input type="hidden" name="currency_code" value="USD">
             <input type="hidden" name="bn" value="PP-BuyNowBF:btn_buynowCC_LG.gif:NonHosted">
             <input type="hidden" name="notify_url" value="">
             <input name="custom" value="" type="hidden">
-            <input type="image" src="https://www.sandbox.paypal.com/en_US/i/btn/btn_buynowCC_LG.gif" border="0" id="submit-paypal" alt="PayPal - The safer, easier way to pay online!">
-            <img alt="" border="0" src="https://www.sandbox.paypal.com/en_US/i/scr/pixel.gif" width="1" height="1">
-        </form> -->
+            <!-- <input type="image" src="https://www.sandbox.paypal.com/en_US/i/btn/btn_buynowCC_LG.gif" border="0" id="submit-paypal" alt="PayPal - The safer, easier way to pay online!"> -->
+            <!-- <img alt="" border="0" src="https://www.sandbox.paypal.com/en_US/i/scr/pixel.gif" width="1" height="1"> -->
+        </form>
+        <% } else{ %>
         <form id="paypal-form" action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
             <input type="hidden" name="cmd" value="_xclick">
             <input type="hidden" name="business" value="WM3SE49UXNE64">
@@ -576,6 +578,7 @@
             <!-- <input class="btn" type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_buynowCC_LG.gif" border="0" id="submit-paypal" alt="PayPal - The safer, easier way to pay online!"> -->
             <!-- <img alt="" border="0" src="https://www.paypalobjects.com/en_US/i/scr/pixel.gif" width="1" height="1"> -->
         </form>
+        <% } %>
     <% } %>
     <form id="frmPayByPayoo" name="frmPayByPayoo" action="https://www.payoo.vn/v2/paynow/" method="POST">
         <input type="hidden" name="bc" value=""/>
