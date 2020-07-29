@@ -523,8 +523,8 @@ class AssessmentTestAction(models.Model):
 
 
 class SuccessPayment(models.Model):
-    crm_id = models.CharField(max_length=60)
-    lead_source = models.CharField(null=True, max_length=100)
+    crm_id = models.CharField(max_length=160, unique=True)
+    lead_source = models.CharField(null=True, max_length=160)
     method = models.CharField(null=True, max_length=20)
     tracking_id = models.CharField(null=True, max_length=60)
     user_info = JSONField(null=True)
@@ -545,3 +545,105 @@ class SuccessPayment(models.Model):
         }
         model_data['extra_info'] = extra_info
         return cls.objects.create(**model_data)
+
+    @classmethod
+    def update_or_create(cls, **kwargs):
+        fields = ['crm_id', 'lead_source', 'method', 'user_info',
+                  'payment_info', 'discount_info', 'campaign_info']
+        unique_fields = ['crm_id']
+        model_data = {key: kwargs.get(key, '') for key in fields}
+        unique_data = {key: kwargs.get(key, '') for key in unique_fields}
+        extra_info = {
+            key: kwargs.get(key, '') for key in kwargs if key not in fields
+        }
+        model_data['extra_info'] = extra_info
+        return cls.objects.update_or_create(defaults=model_data, **unique_data)
+
+
+class Referral(models.Model):
+    user_id = models.CharField(max_length=100)
+    referral_id = models.CharField(max_length=160, unique=True)
+    data = JSONField(null=True)
+    created = models.DateTimeField(auto_now_add=True, null=True, blank=True)
+    updated = models.DateTimeField(auto_now=True, null=True, blank=True)
+
+    @classmethod
+    def new(cls, **kwargs):
+        fields = ['user_id', 'referral_id']
+        model_data = {key: kwargs.get(key, '') for key in fields}
+        extra_info = {
+            key: kwargs.get(key, '') for key in kwargs if key not in fields
+        }
+        model_data['data'] = extra_info
+        return cls.objects.create(**model_data)
+
+    @classmethod
+    def get_or_create(cls, **kwargs):
+        fields = ['user_id', 'referral_id']
+        required_fields = fields
+        unique_fields = ['referral_id']
+        model_data = {key: kwargs.get(key, '') for key in fields}
+        for field in required_fields:
+            if not kwargs.get(field):
+                raise ValueError(f'Missing {field}')
+        unique_data = {key: kwargs.get(key, '') for key in unique_fields}
+        extra_info = {
+            key: kwargs.get(key, '') for key in kwargs if key not in fields
+        }
+        model_data['data'] = extra_info
+        return cls.objects.get_or_create(defaults=model_data, **unique_data)
+
+    @classmethod
+    def get_referral_link(cls, user_id):
+        referral = cls.objects.get(user_id=user_id)
+        return referral.data.get('referral_link', '')
+
+
+class ReferralPayment(models.Model):
+    crm_id = models.CharField(max_length=160)
+    referral_id = models.CharField(max_length=160)
+    data = JSONField(null=True)
+    created = models.DateTimeField(auto_now_add=True, null=True, blank=True)
+    updated = models.DateTimeField(auto_now=True, null=True, blank=True)
+
+    @classmethod
+    def new(cls, **kwargs):
+        fields = ['crm_id', 'referral_id']
+        model_data = {key: kwargs.get(key, '') for key in fields}
+        extra_info = {
+            key: kwargs.get(key, '') for key in kwargs if key not in fields
+        }
+        model_data['data'] = extra_info
+        return cls.objects.create(**model_data)
+
+    @classmethod
+    def get_or_create(cls, **kwargs):
+        fields = ['crm_id', 'referral_id']
+        required_fields = fields
+        unique_fields = ['crm_id']
+        model_data = {key: kwargs.get(key, '') for key in fields}
+        for field in required_fields:
+            if not kwargs.get(field):
+                raise ValueError(f'Missing {field}')
+        unique_data = {key: kwargs.get(key, '') for key in unique_fields}
+        extra_info = {
+            key: kwargs.get(key, '') for key in kwargs if key not in fields
+        }
+        model_data['data'] = extra_info
+        return cls.objects.get_or_create(defaults=model_data, **unique_data)
+
+    @classmethod
+    def update_or_create(cls, **kwargs):
+        fields = ['crm_id', 'referral_id']
+        required_fields = fields
+        unique_fields = ['crm_id']
+        model_data = {key: kwargs.get(key, '') for key in fields}
+        for field in required_fields:
+            if not kwargs.get(field):
+                raise ValueError(f'Missing {field}')
+        unique_data = {key: kwargs.get(key, '') for key in unique_fields}
+        extra_info = {
+            key: kwargs.get(key, '') for key in kwargs if key not in fields
+        }
+        model_data['data'] = extra_info
+        return cls.objects.update_or_create(defaults=model_data, **unique_data)

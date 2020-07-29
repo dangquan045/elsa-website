@@ -2,9 +2,13 @@ jQuery(document).ready(function () {
 	payment.init()
 })
 version = Math.floor(Date.now() / 1000);
-env = 'prod';  // change to dev when you want to test it local
+try {
+    env = ENVIRON? ENVIRON : 'PROD';
+} catch (e) {
+    env = 'PROD'
+}
 var STATIC_LINK = '/';
-if (env == 'dev') {
+if (env == 'DEV') {
 	STATIC_LINK = '/static/';
 }
 
@@ -180,6 +184,7 @@ payment.step2 = function () {
 		paypal_code: payment.paypal_code,
 		discount_code: payment.discount_code,
 		paypal_package: payment.package,
+		env: env,
 	}
 	let step2Template = `assets/v2/tpl/step2.ejs?v=${version}`;
 

@@ -253,6 +253,7 @@ class NewPayPal(BasePaymentView):
                                      'type': _type, 'country': customer_country},
                           payment_info={'data': paypal_data},
                           discount_info={'voucher': voucher_list, 'membership': membership, 'amount': usd_amount,
+                                         'currency': 'USD',
                                          'discount_code': discount_code, 'price_reducing_code': price_reducing_code},
                           campaign_info={})
         if not crm_id.startswith(settings.NON_ZOHO_PREFIX):
@@ -517,6 +518,7 @@ class PayPal(NewPayPal):
                           user_info={'name': name, 'email': customer_email, 'country': customer_country},
                           payment_info={'data': paypal_data},
                           discount_info={'voucher': voucher_list, 'membership': membership, 'amount': usd_amount,
+                                         'currency': 'USD',
                                          'discount_code': discount_code},
                           campaign_info={})
         return render(request, page_template,
@@ -733,7 +735,7 @@ class PayooNotify(BasePaymentViewVN):
                                       payment_info={'data': {'data': data, 'keyFields': keyFields,
                                                                    'signature': signature}},
                                       discount_info={'voucher': voucher_list, 'membership': membership,
-                                                     'amount': total_amount,
+                                                     'amount': total_amount, 'currency': 'USD',
                                                      'discount_code': discount_code,
                                                      'price_reducing_code': price_reducing_code},
                                       campaign_info={})
@@ -928,7 +930,7 @@ class MomoReturn(BasePaymentViewVN):
                                              'type': _type, 'country': 'VN'},
                                   payment_info={'data': data_post},
                                   discount_info={'voucher': voucher_list, 'membership': membership,
-                                                 'amount': amount,
+                                                 'amount': amount, 'currency': 'USD',
                                                  'discount_code': discount_code,
                                                  'price_reducing_code': price_reducing_code},
                                   campaign_info={})
@@ -1010,7 +1012,7 @@ class PaymentFix(BasePaymentViewVN):
                                          'type': _type, 'country': 'VN'},
                               payment_info={'data': {}},
                               discount_info={'voucher': voucher_list, 'membership': membership,
-                                             'amount': total_amount,
+                                             'amount': total_amount, 'currency': 'USD',
                                              'discount_code': discount_code,
                                              'price_reducing_code': price_reducing_code},
                               campaign_info={})

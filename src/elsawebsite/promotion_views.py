@@ -1,10 +1,15 @@
 ###################### DISCOUNT CAMPAIGNS ######################################
+import base64
+
 from django.conf import settings
 from django.shortcuts import render
 from django.utils import translation
 from django.views import View
 
+from api.models import Referral
 from elsawebsite.discount_plan import ORDER_DESCRIPTION
+from elsawebsite.utils import email
+from helper import profile as pf
 from .utils import *
 from .landing_views import BaseLandingView
 
@@ -785,11 +790,55 @@ class ReferralView(ElsaProView):
     country = 'VN'
     lang = 'vi'
 
-    def get(self, request, referral_id=None):
+    @staticmethod
+    def create_referral_id(user_id):
+        pass
+
+    @pf.run_async_in_thread
+    def save_referral_id(self, referral_id, user_id, referral_link):
+        obj, created = Referral.get_or_create(referral_id=referral_id, user_id=user_id, referral_link=referral_link)
+        if not created:
+            old_user = obj.user_id
+            if old_user != user_id:
+                logger.warning(f'duplicated referral id {referral_id} new user_id {user_id} old user_id {old_user}')
+                email.send_mail(['hung.vu@elsanow.io', 'khoa.tran@elsanow.io'], 'REFFERAL',
+                                f'duplicated referral id {referral_id} new user_id {user_id} old user_id {old_user}')
+
+    def get_referral_id(self, encoded_string):
+        try:
+            data = json.loads(base64.b64decode(encoded_string))
+            referral_link = data['referral_link']
+            referral_id = referral_link
+            user_id = data['user_id']
+            if referral_id and user_id:
+                self.save_referral_id(referral_id, user_id)
+                return referral_id
+        except:
+            pass
+        return None
+
+    def get(self, request, encoded_string=None):
+        if encoded_string:
+            referral_id = self.get_referral_id(encoded_string)
+            if referral_id:
+                set_lang(request, self.lang)
+                self.prefix = 'REFVI'
+                self.lead_source = f'REFERRAL_{referral_id}'
+                return self.render(request, self.country)
+        # else
+        return self._get(request)
+
+    def post(self, request):
+        user_id = request.POST.get('user_id')
+        referral_link = request.POST.get('referral_link')
+        referral_id = referral_link
+        if referral_id and user_id:
+            self.save_referral_id(referral_id, user_id, referral_link)
+
         if referral_id:
             set_lang(request, self.lang)
             self.prefix = 'REFVI'
-            self.lead_source = f'REFERRAL_{referral_id}'
+            self.lead_source = f'REFERRAL_{user_id}'
             return self.render(request, self.country)
         else:
             return self._get(request)

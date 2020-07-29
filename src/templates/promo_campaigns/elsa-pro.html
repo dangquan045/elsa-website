@@ -663,8 +663,41 @@
         <!-- end -->
     </footer>
     {% include "pieces/loader.html" %}
+    <script>
+        {% autoescape off %}
+        const prices = {{ prices }};
+        const order_description = {{ order_description }};
+        {% endautoescape %}
+        var DISCOUNT_CODE = "{{discount_code}}";
+        var LEAD_SOURCE = "{{lead_source|default:''}}";
+        var ENVIRON = "{{environ|default:'PROD'}}";
+    </script>
     <script src="{% static 'assets/js/jquery-1.11.1.min.js' %}"></script>
     <script src="{% static "assets/v2/scripts/vendor.js" %}"></script>
+    {% if lead_source == "REFERRAL" %}
+    <form method="POST" id="referral_form">
+        <input type="text" hidden name="user_id" value="" id="user_id">
+        <input type="text" hidden name="referral_link" value="" id="referral_link">
+    </form>
+    <script src="https://cdn.branch.io/branch-2.52.5.min.js"></script>
+    <script>
+        // load Branch
+        (function(b,r,a,n,c,h,_,s,d,k){if(!b[n]||!b[n]._q){for(;s<_.length;)c(h,_[s++]);d=r.createElement(a);d.async=1;d.src="https://cdn.branch.io/branch-latest.min.js";k=r.getElementsByTagName(a)[0];k.parentNode.insertBefore(d,k);b[n]=h}})(window,document,"script","branch",function(b,r){b[r]=function(){b._q.push([r,arguments])}},{_q:[],_v:1},"addListener applyCode autoAppIndex banner closeBanner closeJourney creditHistory credits data deepview deepviewCta first getCode init link logout redeem referrals removeListener sendSMS setBranchViewData setIdentity track validateCode trackCommerceEvent logEvent disableTracking".split(" "), 0);
+        // init Branch
+        branch.init('key_test_ihvsWUlPDLm53I8LJvfH6niaEwaYUSAp', function(err, data) {
+            // console.log(data);
+            if(data.data) {
+                const data_parsed = JSON.parse(data.data);
+                // console.log(data_parsed);
+               if(data_parsed.data && data_parsed.data.user_id) {
+                    $('#user_id').val(data_parsed.data.user_id);
+                    $('#referral_link').val(data_parsed['~referring_link'] || '');
+                    $('#referral_form').submit();
+               }
+            }
+        });
+    </script>
+    {%endif%}
 
     {%if country == 'VN'%}
     <script src="{% static "assets/v2/scripts/ejs.min.js" %}?t=1539184848"></script>
@@ -674,16 +707,8 @@
     {%if country != 'VN'%}
     <script src="{% static "assets/v2/scripts/countdown.js" %}"></script>
     {%endif%}
-    {% include "pieces/loader.html" %}
-    <script>
-        {% autoescape off %}
-        const prices = {{ prices }};
-        const order_description = {{ order_description }};
-        {% endautoescape %}
-        var DISCOUNT_CODE = "{{discount_code}}";
-        var LEAD_SOURCE = "{{lead_source|default:''}}";
-    </script>
     <script src="{% static "assets/v2/scripts/main_copy.js" %}"></script>
+    
     <script>
         //load price from input BE
         // $('input[name=life_base_price]').val(prices.base_prices.lifetime_membership)
