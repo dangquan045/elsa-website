@@ -157,10 +157,10 @@
 												<span class="discount-price">1,995,000 Đ</span>
 												<span class="full-price"><del>9,125,000 Đ</del></span>
 											</span>
-											<!-- <a class="btn-select">
+											<a class="btn-select">
 												<span class="select">Chọn</span>
 												<span class="selected">Đã chọn</span>
-											</a> -->
+											</a>
 										</label>
 									</div>
 									<div class="item purple-bg pg_one_year_credit" style="display: none;">
@@ -173,10 +173,10 @@
 												<span class="discount-price">895,000 Đ</span>
 												<span class="full-price"><del>989,000 Đ</del></span>
 											</span>
-											<!-- <a class="btn-select">
+											<a class="btn-select">
 												<span class="select">Chọn</span>
 												<span class="selected">Đã chọn</span>
-											</a> -->
+											</a>
 										</label>
 									</div>
 									<div class="item red-bg pg_six_months_credit" style="display: none;">
@@ -189,10 +189,10 @@
 												<span class="discount-price">489,000 Đ</span>
 												<!-- <span class="full-price"><del>489,000 Đ</del></span> -->
 											</span>
-											<!-- <a class="btn-select">
+											<a class="btn-select">
 												<span class="select">Chọn</span>
 												<span class="selected">Đã chọn</span>
-											</a> -->
+											</a>
 										</label>
 									</div>
 									<div class="item green-bg pg_three_months_credit" style="display: none;">
@@ -205,10 +205,10 @@
 												<span class="discount-price">289,000 Đ</span>
 												<!-- <span class="full-price"><del>289,000 Đ</del></span> -->
 											</span>
-											<!-- <a class="btn-select">
+											<a class="btn-select">
 												<span class="select">Chọn</span>
 												<span class="selected">Đã chọn</span>
-											</a> -->
+											</a>
 										</label>
 									</div>
 									<div class="item purple-bg pg_one_month_credit" style="display: none;">
@@ -221,10 +221,10 @@
 												<span class="discount-price">99,000 Đ</span>
 												<!-- <span class="full-price"><del>99,000 Đ</del></span> -->
 											</span>
-											<!-- <a class="btn-select">
+											<a class="btn-select">
 												<span class="select">Chọn</span>
 												<span class="selected">Đã chọn</span>
-											</a> -->
+											</a>
 										</label>
 									</div>
 								</div>
@@ -299,16 +299,16 @@
 						<h2 class="section-title">Chọn hình thức thanh toán</h2>
 						<div class="payment-gr">
 							<ul>
-								<li data-type="payoo" class="active">
-									<div class="payment-type">
+								<li class="active" id="method_payoo">
+									<div class="payment-type" data-type="payoo">
 										<h4>Thẻ ATM, Visa, Mastercard<br/>tại cửa hàng tiện lợi</h4>
 										<p>Nhận mã ngay khi thanh toán thành công.</p>
 										<p class="payment-icon"><img src="{% static "assets/v2/images/payoo-logo.png" %}" /></p>
 									</div>
 									<!--<div class="payment-info"></div>-->
 								</li>
-								<li data-type="momo">
-									<div class="payment-type">
+								<li id="method_momo">
+									<div class="payment-type" data-type="momo">
 										<h4>Thanh toán qua Momo</h4>
 										<p>Nhận mã ngay khi thanh toán thành công.</p>
 										<p class="payment-icon"><img src="{% static "assets/pay/images/momo.png" %}" /></p>
@@ -322,18 +322,20 @@
 									</div>
 									<div class="payment-info"></div>
 								</li> -->
-								<li data-type="qr-code">
-									<div class="payment-type">
+								<li id="method_qr_code">
+									<div class="payment-type" data-type="qr-code">
 										<h4>Thanh toán qua QR code</h4>
 										<p class="payment-icon"><img style="max-width: 30px;" src="{% static "assets/v2/images/elsa_qr.png" %}" /></p>
 									</div>
 									<div class="payment-info">
-										<h5>Danh sách APP hỗ trợ thanh toán QR CODE</h5>
-										{% include "vn/quantity_payment/support-qr.html" %}
+										<div class="bank-list">
+											<h5>Danh sách APP hỗ trợ thanh toán QR CODE</h5>
+											{% include "vn/quantity_payment/support-qr.html" %}
+										</div>
 									</div>
 								</li>
-								<li data-type="bank">
-									<div class="payment-type">
+								<li id="method_bank">
+									<div class="payment-type" data-type="bank">
 										<h4>Chuyển khoản ngân hàng</h4>
 										<p class="payment-icon"><img src="{% static "assets/pay/images/bank-icon.png" %}" /></p>
 									</div>
@@ -380,8 +382,8 @@
 										</div>
 									</div>
 								</li>
-								<li data-type="cod">
-									<div class="payment-type">
+								<li id="method_cod">
+									<div class="payment-type" data-type="cod">
 										<h4>Thanh toán khi nhận hàng</h4>
 										<p class="payment-icon"><img src="{% static "assets/pay/images/cod-icon.png" %}" /></p>
 									</div>
@@ -569,6 +571,8 @@
 			payment.paypal();
 		} else if (payment.method === 'cod') {
 			payment.submitCod()
+		} else if (payment.method === 'qr-code'){
+			payment.payWithQRCode();
 		} else {
 			var alert_text = 'Cám ơn quý học viên đã tin dùng ELSA Speak!\n' +
 				'Sau khi chuyển khoản thành công mã kích hoạt thường sẽ được gửi đến quý học viên trong 24h kể từ lúc chuyển khoản (không bao gồm cuối tuần và các ngày lễ) qua email và tin nhắn.\n' +
@@ -587,6 +591,7 @@
 	//TODO list membership need show: one_month_credit,three_months_credit,six_months_credit,one_year_credit,lifetime_membership
 	//Default: one_year_credit,lifetime_membership
 	var membership = checkGetParamURL('membership') ? checkGetParamURL('membership') : '';
+	var order = checkGetParamURL('order') ? JSON.parse(checkGetParamURL('order')) : ''
 	var method = {
 		cod: checkGetParamURL('cod') ? JSON.parse(checkGetParamURL('cod')) : true,
 		payoo: checkGetParamURL('payoo') ? JSON.parse(checkGetParamURL('payoo')) : true,
@@ -595,9 +600,55 @@
 		qr_code: checkGetParamURL('qr_code') ? JSON.parse(checkGetParamURL('qr_code')) : true,
 		paypal: checkGetParamURL('paypal') ? JSON.parse(checkGetParamURL('paypal')) : true
 	}
+	var choosePackage = ''
+	if (order) {
+		let basePackage = ['one_month_credit','three_months_credit','six_months_credit','one_year_credit','lifetime_membership']
+		for (let o of basePackage) {
+			if (o in order) {
+				choosePackage = o
+			}
+		}
+		
+	}
+	payment.changeMethod = function (plan) {
+		let tempMethod = {...method}
+		if (plan !== choosePackage) {
+			tempMethod.bank = true
+			tempMethod.cod = true
+			tempMethod.payoo = true
+			tempMethod.paypal = true
+			tempMethod.momo = true
+		} else {
+			tempMethod.bank = method.bank
+			tempMethod.cod = method.cod
+			tempMethod.payoo = method.payoo
+			tempMethod.paypal = method.paypal
+			tempMethod.momo = method.momo
+		}
+		if (plan === 'one_month_credit') {
+			tempMethod.cod = false
+		}
+		payment.toogleMethod(tempMethod)
+	}
+
+	payment.toogleMethod = function(method) {
+		let inactiveMethod = []
+		for (let o in method) {
+			$(`#method_${o}`).show()
+			if (method.hasOwnProperty(o)) {
+				if (method[o] === false) {
+					inactiveMethod.push(o)
+				}
+			}
+		}
+		for (let u of inactiveMethod) {
+			$(`#method_${u}`).hide()
+		}
+	}
 
 	$(document).ready(function () {
 		payment.showPackageNextStep(membership)
+		payment.changeMethod(choosePackage)
 		var error = checkGetParamURL('error');
 		console.log(error);
 		if (error) {
@@ -704,27 +755,71 @@
 			payment.tooglePackage(tempPlan)
 		}
 	}
-	payment.qr_method = ''
 	//TODO change type QR code
-	console.log('YYY--', $('.change-payment__label input[type=radio]'));
-	$('.change-payment__label input[type=radio]').on('change', function() {
-		console.log('XXXZZZ--');
+	$(document).on('change', ".change-payment__label input[type=radio]", function() {
+		payment.qr_method = $(".change-payment__label input[type='radio']:checked").val()
+		$('#paynow').prop("disabled", false);
+		$('#btn_buy_now_mobile').prop('disabled', false);
+		$('h5.text_bank').removeClass('checked');
+		$(this).parents('.change-payment-template__bank-control').find('h5.text_bank').addClass('checked');
 	})
-	try {
-		$(document).on('change', ".change-payment__label .change-payment-template__bank-input", function() {
-			console.log('XXX--');
-			// payment.qr_method = $(".change-payment__label input[type='radio']:checked").val()
-			$('#paynow').prop("disabled", false);
-			$('#btn_buy_now_mobile').prop('disabled', false);
-			$('h5.text_bank').removeClass('checked');
-			$(this).parents('.change-payment-template__bank-control').find('h5.text_bank').addClass('checked');
-			// if (payment.qr_method !== '') {
-			// 	$('#process-QR').attr('disabled', false)
-			// }
-		})
-	} catch (e){
-		console.log('err', e);
-	}
+	//QR code
+	payment.payWithQRCode = function () {
+    $.ajax({
+        type: "GET",
+        url: '/payment/get-qr-code',
+        data: payment.orderInformation,
+        dataType: 'json',
+        success: function (result) {
+            if (result.is_error === false) {
+                var alert_text = 'Vui lòng đợi trong giây lát...';
+                
+                var linkQR = ""
+                var obj_need = {}
+                try {
+                    for (var qr of result.response.MultiQRCodeLink) {
+                        if (qr.AppSupportModels[0].AppCode === payment.qr_method) {
+                            obj_need = qr
+                        }
+                    }
+                    var linkQR = !obj_need ? result.response.QRCodeLink : obj_need.QRCodeLink
+                } catch(e) {
+                    var alert_text = 'Cám ơn quý học viên đã tin dùng ELSA Speak!\n' +
+                    'Thanh toán QR hiện đang có vấn đề. Vui lòng thử lại sau hoặc liên hệ.\n' +
+                    'Hotline: 0904 065 063 (9:00 - 18:00 từ Thứ 2 - Thứ 6) \n' +
+                    'Email: support@elsanow.io';
+                    swal({
+                        title: 'Cám ơn quý học viên đã tin dùng ELSA Speak!',
+                        text: alert_text,
+                        icon: "error"
+                    });
+                }
+                //TODO lay name APP
+                var nameAPP =  payment.qr_method == 'PAYOO' ? 'Internet Banking' : obj_need.AppSupportModels[0].ApplicationName
+                swal({
+                    title: `Quét mã QR dưới đây bằng ứng dụng ${nameAPP} để thanh toán!`,
+                    text: alert_text,
+                    icon: "success"
+                });
+                
+                $('.swal-text').html(
+                    '<center><img style="width:250px;height:250px"src = "'+linkQR+'"></img></center><br> \n' + 
+                    '<div style="text-align:center"><span>Lưu ý: Mã QR này sẽ hết hạn sau 10 phút kể từ lúc tạo</span><br> \n' +
+                    '<span>Số hoá đơn: '+payment.orderInformation.record_id+'</span></div>')
+            } else {
+                var alert_text = 'Cám ơn quý học viên đã tin dùng ELSA Speak!\n' +
+                    'Thanh toán QR hiện đang có vấn đề. Vui lòng thử lại sau hoặc liên hệ.\n' +
+                    'Hotline: 0904 065 063 (9:00 - 18:00 từ Thứ 2 - Thứ 6) \n' +
+                    'Email: support@elsanow.io';
+                swal({
+                    title: 'Cám ơn quý học viên đã tin dùng ELSA Speak!',
+                    text: alert_text,
+                    icon: "error"
+                });
+            }
+        }
+    });
+}	
 </script>
 	
 </html>

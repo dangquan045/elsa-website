@@ -111,19 +111,19 @@
     var total_money = 0;
     var quantity = {
         'one_year_credit': '{{ member_quantity.one_year_credit }}' ? parseInt('{{ member_quantity.one_year_credit }}') : (
-            order ? order['one_year_credit'] : 0
+            order && 'one_year_credit' in order  ? parseInt(order['one_year_credit']) : 0
         ),
         'lifetime_membership': '{{ member_quantity.lifetime_membership }}' ? parseInt('{{ member_quantity.lifetime_membership }}') : (
-            order ? order['lifetime_membership'] : 0
+            order && 'lifetime_membership' in order ? parseInt(order['lifetime_membership']) : 0
         ),
         'six_months_credit': '{{ member_quantity.six_months_credit }}' ? parseInt('{{ member_quantity.six_months_credit }}') : (
-            order ? order['six_months_credit'] : 0
+            order && 'six_months_credit' in order ? parseInt(order['six_months_credit']) : 0
         ),
         'three_months_credit': '{{ member_quantity.three_months_credit }}' ? parseInt('{{ member_quantity.three_months_credit }}') : (
-            order ? order['three_months_credit'] : 0
+            order && 'three_months_credit' in order ? parseInt(order['three_months_credit']) : 0
         ),
         'one_month_credit': '{{ member_quantity.one_month_credit }}' ? parseInt('{{ member_quantity.one_month_credit }}') : (
-            order ? order['one_month_credit'] : 0
+            order && 'one_month_credit' in order ? parseInt(order['one_month_credit']) : 0
         ),
     }
     var price_membership = {
@@ -142,15 +142,22 @@
         })
         return Math.max(0, temp + discount_money);
     }
+    var sumOrder = []
     var updateMembershipItem = (membership, quantity_item) => {
+        sumOrder.push(membership)
+        if (sumOrder.includes('one_month_credit')){
+            payment.changeMethod('one_month_credit')
+        }
         $("#" + membership).val(quantity_item);
         var subtotal_mem = quantity_item * price_membership[membership];
         $("#" + membership).parent().parent().parent().parent().next().text(subtotal_mem.toLocaleString('it-IT', {style: 'currency', currency: 'VND'}));
     }
     var createMembershipItem = (membership) => {
+        payment.changeMethod(membership)
         $("#" + membership + "_package").show();
     }
     var removeMembershipItem = (membership) => {
+        payment.changeMethod(membership)
         $("#" + membership + "_package").hide();
     }
     var sumQuantity = () => {
@@ -162,11 +169,13 @@
     }
     function buildMembership() {
         let memOrderString = '';
-        $.each(quantity, (key, val) => {
-            if (val > 0) {
-                memOrderString = memOrderString ? ' and ' : '' + `${val} x ${key}`
+        for (let o in quantity) {
+            if(quantity.hasOwnProperty(o)) {
+                if (quantity[o] > 0) {
+                    memOrderString += memOrderString ? ` and ${quantity[o]} x ${o}` : `${quantity[o]} x ${o}`
+                }
             }
-        })
+        }
         return memOrderString
     }
     function get_discount_amount() {

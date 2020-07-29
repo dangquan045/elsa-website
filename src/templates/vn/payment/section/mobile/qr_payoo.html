@@ -1,13 +1,13 @@
 {% load static %}
 <label for="select-qr" class="select-method row qr"
         style="border-bottom: 1px solid #EEE; margin: 0 -16px 0 -16px;">
-    <div class="method" style="height: 40px;">
+    <div class="method" style="height: auto;">
         <input id="select-qr" type="radio" name="method" value="6" style="margin: 10px 10px 0 -20px;">
         <div class="circle" style="margin: -2px 8px 0 3px;">
             <img src="{% static "assets/v2/images/elsa_qr.png" %}" style="width:22px;">
         </div>
         <div class="description cod-desc">
-            <p style="font-size: 13px; margin-top: 8px;">
+            <p style="font-size: 13px;">
                 Thanh toán qua QR code
             </p>
             <p>
@@ -230,21 +230,21 @@
                         </label>
                         <h5 class="text_bank">Grab Moca</h5>
                     </div>
+                    <div class="change-payment-template__bank-control">
+                        <label class="change-payment__label">
+                           <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                           <div class="change-payment-template__bank-img-field"><img src="{% static "assets/img/bank/vinidpay.png" %}" class="change-payment-template__bank-img" alt=""></div>
+                        </label>
+                        <h5 class="text_bank">VinID Pay</h5>
+                    </div>
+                    <div class="change-payment-template__bank-control">
+                        <label class="change-payment__label">
+                           <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
+                           <div class="change-payment-template__bank-img-field"><img src="{% static "assets/img/bank/viettelpay.png" %}" class="change-payment-template__bank-img" alt=""></div>
+                        </label>
+                        <h5 class="text_bank">Viettel Pay</h5>
+                    </div>
                  </div>
-                 <div class="change-payment-template__bank-control">
-                    <label class="change-payment__label">
-                       <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
-                       <div class="change-payment-template__bank-img-field"><img src="{% static "assets/img/bank/vinidpay.png" %}" class="change-payment-template__bank-img" alt=""></div>
-                    </label>
-                    <h5 class="text_bank">VinID Pay</h5>
-                </div>
-                <div class="change-payment-template__bank-control">
-                    <label class="change-payment__label">
-                       <input type="radio" name="bank_id" class="change-payment-template__bank-input" value="PAYOO"> 
-                       <div class="change-payment-template__bank-img-field"><img src="{% static "assets/img/bank/viettelpay.png" %}" class="change-payment-template__bank-img" alt=""></div>
-                    </label>
-                    <h5 class="text_bank">Viettel Pay</h5>
-                </div>
             </div>
         </div>
 
