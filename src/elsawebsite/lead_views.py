@@ -440,7 +440,7 @@ class PaymentLead(BaseLead):
                     membership = 'lifetime_membership'
                 name = json_data['Full_Name']
                 phone = json_data['Phone']
-                lead_source = json_data['Lead_Source']
+                lead_source = json_data['Lead_Source'] or ''
 
             except Exception:
                 logger.exception('PaymentLead')
