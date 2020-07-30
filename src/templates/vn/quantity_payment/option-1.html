@@ -76,14 +76,14 @@
 							</select>
 						</div> -->
 						
-						<table width="100%" collapse="collapse" style="margin-bottom: 15px; border-collapse: initial;">
+						<!-- <table width="100%" collapse="collapse" style="margin-bottom: 15px; border-collapse: initial;">
 							<tbody>
 								<tr>
 									<td style="padding-top: 0px;">Tổng tiền</td>
 									<td style="padding-top: 0px;"><span class="total">0 ₫</span></td style="padding-top: 0px;">
 								</tr>
 							</tbody>
-						</table>
+						</table> -->
 						<div class="price-info content">
 							{% include "vn/quantity_payment/cart_items.html" %}
 							<table width="100%" collapse="collapse">
@@ -325,6 +325,7 @@
 								<li id="method_qr_code">
 									<div class="payment-type" data-type="qr-code">
 										<h4>Thanh toán qua QR code</h4>
+										<p>Nhận mã ngay khi thanh toán thành công.</p>
 										<p class="payment-icon"><img style="max-width: 30px;" src="{% static "assets/v2/images/elsa_qr.png" %}" /></p>
 									</div>
 									<div class="payment-info">
