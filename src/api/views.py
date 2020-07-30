@@ -261,7 +261,7 @@ class FPTGetCode(SmsService):
         try:
             deal_info = zoho.get_deal_from_deal_zoho(deal_id)
             if deal_info:
-                lead_source = deal_info['Lead_Source']
+                lead_source = deal_info['Lead_Source'] or ''
                 amount = float(deal_info['Amount'])
                 currency = deal_info.get('$currency_symbol', 'VND')
                 discount_code = 'TELVI'
