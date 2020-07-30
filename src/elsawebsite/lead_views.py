@@ -394,7 +394,7 @@ class PaymentDeal(BaseLead):
         logger.info(f"User payment by Deal with deal_id: {deal_id}" )
         currency = 'vnd'
         lead_source = ''
-        deal_info = zoho.get_data_from_deal(deal_id)
+        deal_info = zoho.get_deal_from_deal_zoho(deal_id)
 
         if deal_info:
             logger.info(f'User payment by Deal, deal info: {deal_info}')
