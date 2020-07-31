@@ -257,8 +257,8 @@ class Plans:
                                discount_prices=create_info([1995000, 895000, 439000, 289000, 99000])
                               )
         self.register_new_plan('REFVI', 'TELVI',
-                               discount_percent=create_info([81, 20, 10, 0, 0]),
-                               discount_prices=create_info([1895000, 795000, 439000, 289000, 99000]),
+                               discount_percent=create_info([79, 10, 10, 0, 0]),
+                               discount_prices=create_info([1995000, 895000, 439000, 289000, 99000]),
                                usd=create_info([80.81, 33.56, 21.34, 12.46, 4.99]),
                                )
         self.register_new_plan('INFRACHELUS', 'BASEUS',
