@@ -782,6 +782,7 @@ class ElsaProView(BaseLandingView):
             'prices': self.get_prices(request),
             'order_description': ORDER_DESCRIPTION.get(request.LANGUAGE_CODE),
             'environ': settings.ENVIRON,
+            'branch_io_key': settings.BRANCH_IO_KEY,
         })
 
 
