@@ -53,7 +53,9 @@ spec:
     - metadata:
         name: wordpress-data
         labels:
-        {{ include "wordpress.labels" . | indent 8 }}
+          app: {{ template "wordpress.name" . }}
+          release: {{ .Release.Name }}
+          heritage: {{ .Release.Service }}
       spec:
         accessModes:
           - ReadWriteOnce
