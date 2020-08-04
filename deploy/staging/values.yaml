@@ -95,4 +95,4 @@ mysql:
     updateStrategy:
       type: OnDelete
     persistence:
-      size: 1Gi
+      size: 4Gi
