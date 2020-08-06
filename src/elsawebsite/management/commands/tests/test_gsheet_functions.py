@@ -26,6 +26,7 @@ class Command(BaseCommand):
     def test_cron_job():
         rows = Gsheet.get_fail_cases()
         for row in rows:
+            print(row)
             func = getattr(GsheetWriter, row.function)
             func(*json.loads(row.args), **json.loads(row.kwargs))
             row.flag = True
@@ -45,7 +46,7 @@ class Command(BaseCommand):
             return
 
         # self.test_post_to_rev_tracking_paypal()
-        # self.test_cron_job()
+        self.test_cron_job()
         res = requests.get('http://0.0.0.0:5000/api/cron-gsheet')
         print(res.text)
 
