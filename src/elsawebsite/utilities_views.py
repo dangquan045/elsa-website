@@ -15,6 +15,9 @@ from django.utils import timezone
 from django.conf import settings
 from zohoelsa.models import Leads
 from elsawebsite.utils import MappingURLWeb
+from discount.models import (
+    UniqueDiscountCode, DiscountCode
+)
 
 logger = logging.getLogger('logdna')
 
@@ -308,3 +311,67 @@ class RedirectWebView(View):
 
         get_method = self.switch_url(language_select, request_path)
         return redirect(get_method)
+
+class GenerateDiscountCode(View):
+    _discount = []
+
+    @staticmethod
+    def list_discount_code():
+        discount = DiscountCode.objects.filter(unique = True, expire__gt = datetime.datetime.now()).all()
+        return discount
+
+    def get(self, request):
+        context = {
+            'discounts': []
+        }
+        
+        context['discounts'] = self.list_discount_code()
+    
+        return render(request, 'crm/generate-discount-code.html', context)
+
+    @staticmethod
+    def _export_csv(discount_code):
+        output = []
+        response = HttpResponse(content_type='text/csv')
+        writer = csv.writer(response)
+        writer.writerow(['DiscountCode'])
+        
+        for code in discount_code:
+            output.append([code])
+        writer.writerows(output)
+        return response
+
+    def post(self, request):
+        code = request.POST.get('discount_code', '')
+        export = request.POST.get('export', 'off')
+        quantity = request.POST.get('quantity', 1)
+
+        context = {
+            'error': False,
+            'msg': '',
+            'output': '',
+            'discounts': self.list_discount_code()
+        }        
+        if not code:
+            context['error'] = True
+            context['msg'] = 'Discount count is not exist!'
+            return render(request ,'crm/generate-discount-code.html', context)
+
+        if int(quantity) > 10:
+            context['error'] = True
+            context['msg'] = 'Please select export excel to get all content!'
+            return render(request ,'crm/generate-discount-code.html', context)
+        
+        try:
+            result = UniqueDiscountCode.batch_new(quantity, discount_code=code, chunk_size=100)
+        except Exception as e:
+            context['error'] = True
+            context['msg'] = str(e)
+            return render(request ,'crm/generate-discount-code.html', context)
+
+        context['output'] = result[:10]
+        if export == 'on':
+            return self._export_csv(result)
+
+        return render(request ,'crm/generate-discount-code.html', context)
+        
