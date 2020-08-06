@@ -198,8 +198,7 @@ def post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, customer_ema
 
 @_retry
 def special_sheets(membership, voucher_list, customer_email, discount_code, amt, discount_percent, formatted_date=''):
-    if settings.ENVIRON != 'PROD':
-        return
+
     influencer_rev_map_inf = {
         'INFKINYJA': '1b20UK8Az-8HrDvT1TXeozHLd-LlBjAAQnKtJZhJyDME',
         'INFSABA': '1mxcRZc1XUlHv5d9U11w_KBKustc53QM5svxit8o_pVk',
@@ -219,6 +218,8 @@ def special_sheets(membership, voucher_list, customer_email, discount_code, amt,
     }
 
     if discount_code in influencer_rev_map_inf:
+        if settings.ENVIRON != 'PROD':
+            return
         sheet = open_sheet_by_key(influencer_rev_map_inf[discount_code], worksheet=0)
         month = sheet.cell(2, 5, value_render_option='FORMULA').value
         discount = sheet.cell(2, 6, value_render_option='FORMULA').value
@@ -232,6 +233,8 @@ def special_sheets(membership, voucher_list, customer_email, discount_code, amt,
                formatted_date, month, discount, usd, year, note, rev_share]
         sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
     elif discount_code == 'INFAYNIAU':
+        if settings.ENVIRON != 'PROD':
+            return
         sheet = open_sheet_by_key('1QRZq3dJ8BxVrBMOJxVC9wLLAswGMXRite2BOug6dHyo', worksheet=0)
         month = sheet.cell(2, 6, value_render_option='FORMULA').value
         if membership == 'lifetime_membership':
@@ -249,6 +252,8 @@ def special_sheets(membership, voucher_list, customer_email, discount_code, amt,
         month = now.strftime("%m")
         year = now.strftime("%y")
         if discount_code in influencer_rev_map:
+            if settings.ENVIRON != 'PROD':
+                return
             sheet = open_sheet_by_key(influencer_rev_map[discount_code], worksheet=0)
             # for voucher in voucher_list:
             voucher = ', '.join(voucher_list)
