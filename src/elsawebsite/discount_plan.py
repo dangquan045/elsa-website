@@ -171,6 +171,10 @@ class Plans:
                                discount_prices=create_info([10980, 4720, 3666, 1950, 900])
                                )
 
+        self.register_new_plan('INFOFRESH', 'INFJPN1JA',)
+
+        self.register_new_plan('SSENSEI', 'BASEJA',)
+
         self.register_new_plan('INFEN', 'GLOBAL',
                                discount_percent=create_info([79, 0, 0, 0, 0]),
                                discount_prices=create_info([98.99, 44.99, 33.99, 13.99, 5.99])

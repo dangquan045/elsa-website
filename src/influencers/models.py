@@ -1,5 +1,6 @@
 from django.db import models
-import datetime
+from django.contrib.postgres.fields import JSONField
+
 
 # Create your models here.
 class Influencer(models.Model):
@@ -12,12 +13,14 @@ class Influencer(models.Model):
 	influencer_name = models.CharField(max_length=100)
 	template = models.CharField(max_length=200, default=None, null=True, blank=True)
 	active = models.IntegerField(default=1, null=True, blank=True)
+	extra_info = JSONField(null=True)
 	created = models.DateTimeField(auto_now_add=True)
 	updated = models.DateTimeField(auto_now=True)
 
 
 class MembershipPrice(models.Model):
 	country = models.CharField(max_length=25)
+	data = JSONField(null=True)
 	one_month = models.DecimalField(max_digits=5, decimal_places=2)
 	three_month = models.DecimalField(max_digits=5, decimal_places=2)
 	six_months = models.DecimalField(max_digits=5, decimal_places=2)

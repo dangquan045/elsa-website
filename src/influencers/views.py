@@ -101,6 +101,7 @@ class InfluencerView(BaseLandingView):
                 'prices': self.get_prices(request),
                 'order_description': ORDER_DESCRIPTION.get(request.LANGUAGE_CODE),
                 'environ': settings.ENVIRON,
+                'extra_info': influencer.extra_info,
             }
 
             return render(request, template, context)
