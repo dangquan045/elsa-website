@@ -543,14 +543,14 @@
     <script src="{% static 'assets/v2/scripts/main_copy.js' %}"></script>
     <script src="{% static '/assets/v2/scripts/countdown.js'%}"></script>
     <script type="text/javascript">
-        var button = document.getElementById('elsa-paypal');
-        button.addEventListener('click', function() {
-            gtag('event', 'click', {
-                'event_category': 'CTA click',
-                'event_label': 'Pay with PayPal',
-                'value': 'Pay with PayPal'
-            });
-        }, false);
+        // var button = document.getElementById('elsa-paypal');
+        // button.addEventListener('click', function() {
+        //     gtag('event', 'click', {
+        //         'event_category': 'CTA click',
+        //         'event_label': 'Pay with PayPal',
+        //         'value': 'Pay with PayPal'
+        //     });
+        // }, false);
         $('.btn-cta').click(function() {
             var buttonText = jQuery(this).text();
             gtag('event', 'click', {

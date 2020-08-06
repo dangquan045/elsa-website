@@ -17,7 +17,7 @@
 # from .tests.test_s3 import Command
 # from .tests.test_redis import Command
 # from .tests.test_percent import Command
-from .tests.test_payoo_session import Command
+# from .tests.test_payoo_session import Command
 # from .tests.test_dhl_cronjob import Command
 # from .tests.test_payoo_order import Command
 # from .tests.test_signup_login import Command
@@ -27,4 +27,5 @@ from .tests.test_payoo_session import Command
 # from .tests.test_add_new_voucher import Command
 # from .tests.test_action_api import Command
 # from .tests.test_lead_utm import Command
+from .tests.test_json_field import Command
 
