@@ -1029,13 +1029,15 @@ class GheetCron(View):
     def get(self, request):
         logger.info('Start gsheet cronjob: re-run gsheet writing fail cases')
         rows = Gsheet.get_fail_cases()
-        for row in rows:
+        if len(rows) > 100:
+            email.send_mail('hung.vu@elsanow.io', 'Gsheet rerun', f'number cases: {len(rows)}')
+        for row in rows[:20]:
+            row.flag = True
+            row.save()
             try:
                 tm.sleep(1)
                 func = getattr(GsheetWriter, row.function)
                 func(*json.loads(row.args), **json.loads(row.kwargs))
-                row.flag = True
-                row.save()
             except gspread.exceptions.APIError as e:
                 logger.exception('Gsheet Cronjob')
                 return HttpResponse(json.dumps({
