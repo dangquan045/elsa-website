@@ -29,4 +29,6 @@ urlpatterns = [
     # google verification
     url(r"^googlec7e62fe3a5ce64c9.html$", utilities_views.GoogleSearch.as_view(), name="googlec7e62fe3a5ce64c9"),
     url(r"^googlec54ae7914c848522$", utilities_views.GoogleVerify.as_view(), name="googlec54ae7914c848522"),
+    # CS generate discount
+    url(r"^discount-code$", login_required(utilities_views.GenerateDiscountCode.as_view()), name="unique-discount-code"),
 ]

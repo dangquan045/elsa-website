@@ -1,0 +1,67 @@
+
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <title>Generate Discount Code</title>
+
+    <!-- Bootstrap core CSS -->
+    <link href="https://getbootstrap.com/docs/4.1/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom styles for this template -->
+    <link href="https://getbootstrap.com/docs/4.1/examples/sign-in/signin.css" rel="stylesheet">
+  </head>
+
+  <body class="text-center">
+    <form method="post" class="form-signin" action="/internal/discount-code">
+      {% csrf_token %}
+      <h1 class="h3 mb-3 font-weight-normal">Discount code generate:</h1>
+      {% if error == True%}
+      <div class="alert alert-danger">
+        {{msg}}
+      </div>
+      {%endif%}
+      <div class="input-group mb-3">
+        <div class="form-row">
+          <div class="form-group col-md-12" style="text-align: left;">
+            <label for="discountCode">Discount Code</label>
+            <select class="form-control" name="discount_code" placeholder="Discount Code">
+              {% for item in discounts%}
+              <option value="">Select discount code</option>
+              <option value="{{item.code}}">{{item.code}}</option>
+              {%endfor%}
+            </select>
+            <!-- <input type="text" class="form-control" name="discount_code" placeholder="Discount Code"> -->
+          </div>
+          <div class="form-group col-md-12" style="text-align: left;">
+            <label for="inputPassword4">Quantity</label>
+            <input type="number" class="form-control" value="1" name="quantity" placeholder="Quantity">
+          </div>
+          <div class="form-group col-md-12">
+            <input type="checkbox" class="form-check-input" name="export" id="excel">
+            <label class="form-check-label" for="excel">Export Excel</label>
+          </div>
+          <div class="col-md-12">
+            <button class="btn btn-outline-secondary" type="submit">Generate</button>
+          </div>
+        </div>
+        
+      </div>
+      {% if error == False and output%}
+      <div class="alert alert-success">
+        <ul>
+          {% for unique in output%}
+          <li>{{unique}}</li>
+          {% endfor%}
+        </ul>
+      </div>
+      {%endif%}
+      <p class="mt-5 mb-3 text-muted">&copy; 2020</p>
+    </form>
+  </body>
+</html>
