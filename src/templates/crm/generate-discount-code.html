@@ -20,7 +20,7 @@
   <body class="text-center">
     <form method="post" class="form-signin" action="/internal/discount-code">
       {% csrf_token %}
-      <h1 class="h3 mb-3 font-weight-normal">Discount code generate:</h1>
+      <h1 class="h3 mb-3 font-weight-normal">Generate unique discount code</h1>
       {% if error == True%}
       <div class="alert alert-danger">
         {{msg}}
