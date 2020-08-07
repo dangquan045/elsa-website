@@ -466,20 +466,30 @@ class AjaxPayment(BaseLeadView):
         lead_source = request.POST.get('lead_source', '')
         facebook_adset = request.POST.get('facebook_adset', '')
         discount_code = request.POST.get('discount_code', self.prefix_default)
-        order_description, amount_order = self.get_first_discount(membership, discount_code=discount_code, currency='vnd')
-        # TODO: refactor with momo/payoo discount
+
         gclid_field = request.POST.get('gclid_field', '')
 
         utm_source = request.POST.get('source', '')
         utm_campaign = request.POST.get('campaign', '')
         utm_content = request.POST.get('content', '')
         utm_term = request.POST.get('term', '')
+
+        currency = request.POST.get('currency', 'vnd')
+        order_description, amount_order = self.get_first_discount(membership, discount_code=discount_code,
+                                                                  currency=currency)
+        # TODO: refactor with momo/payoo discount
         new_param = {
             'campaign_id': request.POST.get('campaign_id'),
             'adset_id': request.POST.get('adset_id'),
             'ads_id': request.POST.get('ad_id'),
             'Amount': amount_order,
             'Package_Name': order_description.upper(),
+        }
+        order_info = {
+            'Discount_Code': discount_code,
+            'Amount': amount_order,
+            'Package_Name': order_description.upper(),
+            'Currency': currency.upper(),
         }
         email = settings.DEFAULT_USER_EMAIL if not re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)", email) else email
         validate_info = self.validate_form(phone, name)
@@ -500,8 +510,13 @@ class AjaxPayment(BaseLeadView):
                                          facebook_adset, utm_source, utm_campaign, utm_content, utm_term,
                                          gclid_field, **new_param)
         try:
+            search = request.POST.get('search', self.get_referrer(request))
+            query_dict = self.search_to_json(search)
+            post_data = request.POST.dict()
             crm_id = self.create_lead_crm(name, phone, email, lead_source, membership,
-                                          facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field, **new_param)
+                                          facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
+                                          post_data=post_data, query_dict=query_dict, order_info=order_info, **new_param
+                                          )
             lead.CRMID = crm_id
             try:
                 lead.save()
@@ -559,12 +574,6 @@ class ValidatePayment(BaseView):
 
 
 class AjaxGlobalLead(BaseLead, LandingPageAffiliate):
-    def search_to_json(self, s):
-        try:
-            return dict(parse.parse_qsl(parse.urlsplit(s).query))
-        except:
-            return {}
-
     def create_lead_global(self, crm_id, currency, country, lead_source, discount_code, membership,
                            search, email, name, phone, gclid_field):
         data = self.search_to_json(search)
@@ -589,7 +598,7 @@ class AjaxGlobalLead(BaseLead, LandingPageAffiliate):
         lead_source = request.POST.get('lead_source', '')
         discount_code = request.POST.get('discount_code', self.prefix_default)
         gclid_field = request.POST.get('gclid_field', '')
-        search = request.POST.get('search', '')
+        search = request.POST.get('search', self.get_referrer(request))
         currency = request.POST.get('currency', 'usd')
         country = get_ip(request)
         crm_id = request.POST.get('crm_id')
