@@ -1,5 +1,6 @@
 import re
 import uuid
+from urllib import parse
 
 from django.contrib.admin.utils import flatten
 from django.http import HttpResponseRedirect, HttpResponse
@@ -565,6 +566,16 @@ class BaseLead(BaseView):
     tracking_lead = True
     check_discount_url = '/check-discount'
 
+    def get_referrer(self, request):
+        url = request.META.get('HTTP_REFERER', '')
+        return url
+
+    def search_to_json(self, s):
+        try:
+            return dict(parse.parse_qsl(parse.urlsplit(s).query))
+        except:
+            return {}
+
     def generate_payoo_params(self, *args, **kwargs):
         if self.add_payoo_param:
             return payment_portal.generate_payoo_params(*args, **kwargs)
@@ -616,8 +627,7 @@ class BaseLead(BaseView):
         lead_source = request.POST.get('lead_source', self.lead_source_default)
         facebook_adset = request.POST.get('facebook_adset', '')
         discount_code = request.POST.get('discount_code', self.prefix_default)
-        # TODO: self.get_amount
-        order_description, amount_order = self.get_first_discount(membership, discount_code=discount_code, currency='vnd')
+
         gclid_field = request.POST.get('gclid_field', '')
 
         utm_source = request.POST.get('source', self.utm_source_default)
@@ -625,7 +635,10 @@ class BaseLead(BaseView):
         utm_content = request.POST.get('content', '')
         utm_term = request.POST.get('term', '')
 
-        currency = request.POST.get('currency', '')
+        currency = request.POST.get('currency', 'vnd')
+        # TODO: self.get_amount
+        order_description, amount_order = self.get_first_discount(membership, discount_code=discount_code,
+                                                                  currency=currency)
         # -----------------------------
         new_param = {
             'campaign_id': request.POST.get('campaign_id'),
@@ -651,8 +664,18 @@ class BaseLead(BaseView):
             return HttpResponseRedirect(url)
         is_fake = False
         try:
+            search = request.POST.get('search', self.get_referrer(request))
+            query_dict = self.search_to_json(search)
+            post_data = request.POST.dict()
+            order_info = {
+                'Discount_Code': discount_code,
+                'Amount': amount_order,
+                'Package_Name': order_description.upper(),
+                'Currency': currency.upper(),
+            }
             crm_id = self.create_lead_crm(name, phone, email, lead_source, membership,
-                        facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field, **new_param)
+                        facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
+                        post_data=post_data, query_dict=query_dict, order_info=order_info, **new_param)
         except:
             logger.exception('Add new lead to crm fail')
             # TODO: Cronjob to add lead?
@@ -678,8 +701,7 @@ class BaseLead(BaseView):
         lead_source = request.POST.get('lead_source', self.lead_source_default)
         facebook_adset = request.POST.get('facebook_adset', '')
         discount_code = request.POST.get('discount_code', self.prefix_default)
-        # TODO: self.get_amount
-        order_description, amount_order = self.get_first_discount(membership, discount_code=discount_code, currency='vnd')
+
         gclid_field = request.POST.get('gclid_field', '')
 
         utm_source = request.POST.get('source', self.utm_source_default)
@@ -687,7 +709,10 @@ class BaseLead(BaseView):
         utm_content = request.POST.get('content', '')
         utm_term = request.POST.get('term', '')
 
-        currency = request.POST.get('currency', '')
+        currency = request.POST.get('currency', 'vnd')
+        # TODO: self.get_amount
+        order_description, amount_order = self.get_first_discount(membership, discount_code=discount_code,
+                                                                  currency=currency)
         # -----------------------------
         new_param = {
             'campaign_id': request.POST.get('campaign_id'),
@@ -733,8 +758,18 @@ class BaseLead(BaseView):
         while request_id in EXCHANGE_CRM_MEM:
             request_id = f"NONZOHO-{uuid.uuid4()}"
         logger.info(f'Submit form: request_id {request_id} request {request.POST.dict()}')
+        search = request.POST.get('search', self.get_referrer(request))
+        query_dict = self.search_to_json(search)
+        post_data = request.POST.dict()
+        order_info = {
+            'Discount_Code': discount_code,
+            'Amount': amount_order,
+            'Package_Name': order_description.upper(),
+            'Currency': currency.upper(),
+        }
         self.save_lead(request_id, name, phone, email, lead_source, membership,
-                    facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field, ** new_param)
+                       facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
+                       post_data=post_data, query_dict=query_dict, order_info=order_info, **new_param)
         return self.render(request, name, email, phone, membership, lead_source, discount_code, currency, request_id, crm_type='LEAD')
 
     @pf.run_async_in_thread
@@ -750,7 +785,8 @@ class BaseLead(BaseView):
 
     @pf.run_async_in_thread
     def save_lead(self, request_id, name, phone, email, lead_source, membership,
-                        facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field, **kwargs):
+                  facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
+                  post_data={}, query_dict={}, order_info={}, **kwargs):
         try:
             lead = self.check_phone_submit(phone, lead_source)
             if lead:
@@ -763,7 +799,7 @@ class BaseLead(BaseView):
         try:
             crm_id = self.create_lead_crm(name, phone, email, lead_source, membership,
                                           facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
-                                          **kwargs)
+                                          post_data=post_data, query_dict=query_dict, order_info=order_info, **kwargs)
         except:
             logger.exception('Add new lead to crm fail')
             crm_id = request_id
