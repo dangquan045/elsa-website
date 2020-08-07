@@ -486,8 +486,10 @@ class AjaxPayment(BaseLeadView):
             'Package_Name': order_description.upper(),
         }
         order_info = {
+            'Lead_source': lead_source,
             'Discount_Code': discount_code,
             'Amount': amount_order,
+            'Package': membership,
             'Package_Name': order_description.upper(),
             'Currency': currency.upper(),
         }

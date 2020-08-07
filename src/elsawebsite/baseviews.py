@@ -668,8 +668,10 @@ class BaseLead(BaseView):
             query_dict = self.search_to_json(search)
             post_data = request.POST.dict()
             order_info = {
+                'Lead_source': lead_source,
                 'Discount_Code': discount_code,
                 'Amount': amount_order,
+                'Package': membership,
                 'Package_Name': order_description.upper(),
                 'Currency': currency.upper(),
             }
@@ -762,8 +764,10 @@ class BaseLead(BaseView):
         query_dict = self.search_to_json(search)
         post_data = request.POST.dict()
         order_info = {
+            'Lead_source': lead_source,
             'Discount_Code': discount_code,
             'Amount': amount_order,
+            'Package': membership,
             'Package_Name': order_description.upper(),
             'Currency': currency.upper(),
         }
