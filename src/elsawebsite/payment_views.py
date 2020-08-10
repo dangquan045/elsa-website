@@ -502,7 +502,7 @@ class PayPal(NewPayPal):
         quantity = transaction_fields['quantity']
         usd_amount = self.convert_to_usd(amt, currency)
 
-        discount_percent = self.old_get_discount_percent(membership, amt)
+        discount_percent = self.old_get_discount_percent(membership, usd_amount)
         # group discount
         if discount_code == 'APPVI03' and amt == 128.12:
             quantity = 5
