@@ -173,7 +173,11 @@ class Plans:
 
         self.register_new_plan('INFOFRESH', 'INFJPN1JA',)
 
-        self.register_new_plan('SSENSEI', 'BASEJA',)
+        self.register_new_plan('SSENSEI', 'INFJPN1JA',)
+
+        self.register_new_plan('INFINFOJA', 'INFJPN1JA', )
+
+        self.register_new_plan('INFSUMSJA', 'INFJPN1JA', )
 
         self.register_new_plan('INFEN', 'GLOBAL',
                                discount_percent=create_info([79, 0, 0, 0, 0]),

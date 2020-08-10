@@ -13,7 +13,9 @@ from django.conf import settings
 from django.http import HttpResponse
 from django.shortcuts import render
 
+from api.models import PaypalPending
 from elsawebsite.discount_plan import DiscountSecond, DiscountFirst, PACKAGES, BUY1GET1
+from elsawebsite.utils import email
 from elsawebsite.utils.currency_format import two_decimal_number
 from elsawebsite.utils.payment_portal import PayPalTweak
 from zohoelsa.models import LeadsGlobal
@@ -67,7 +69,7 @@ class NewPayPal(BasePaymentView):
             page_template = 'pages/paypal-th.html'
         else:
             page_template = 'pages/payment/new-en.html'
-        return 	page_template
+        return page_template
 
     def get_paypal_data(self, tx):
         if settings.ENVIRON == 'PROD':
@@ -81,16 +83,18 @@ class NewPayPal(BasePaymentView):
         paypal_response = requests.post(url, body)
 
         fields = paypal_response.text.split('\n')
-        transaction_status = fields[0]
+        response_status = fields[0]
+        transaction_fields = dict()
+        for field in fields[1:(len(fields) - 1)]:
+            details = field.split('=')
+            logger.debug("details", details)
+            transaction_fields[details[0]] = details[1]
+        return response_status, transaction_fields
 
-        if transaction_status == 'SUCCESS':
-            transaction_fields = dict()
-            for field in fields[1:(len(fields) - 1)]:
-                details = field.split('=')
-                logger.debug("details", details)
-                transaction_fields[details[0]] = details[1]
-            return transaction_fields
-        return {}
+    @pf.run_async_in_thread
+    def saving_pending_payment(self, tx, url, paypal_data):
+        customer_email = paypal_data.get('payer_email').replace('%40', '@')
+        PaypalPending.get_or_create(tx=tx, url=url, email=customer_email, data=paypal_data)
 
     def is_match(self, paypal_data, amt, order_no, membership, currency, signature):
         """
@@ -426,8 +430,17 @@ class PayPal(NewPayPal):
         tx = request.GET.get('tx')
         if not tx:
             return self.fail_case(request)
-        paypal_data = self.get_paypal_data(tx)
-        if not paypal_data:
+
+        response_status, paypal_data = self.get_paypal_data(tx)
+        status = request.GET.get('st')
+        if status == 'Pending' or paypal_data.get('payment_status') == 'Pending':
+            if settings.ENVIRON == 'PROD':
+                email.send_mail_async([_[1] for _ in settings.ADMINS],
+                                      'Pending Payment',
+                                      f'Request: {request.META.get("RAW_URI")} \n \nData: {paypal_data}')
+            self.saving_pending_payment(tx, request.META.get("RAW_URI"), paypal_data)
+
+        if not paypal_data or response_status != 'SUCCESS':
             # NOTE: paypal_data become unavailable after few days
             # TODO: inform user to contact support
             logger.warning(f'/paypal1 empty data with tx {tx}')
@@ -500,8 +513,7 @@ class PayPal(NewPayPal):
         # to implement something like that
         voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, usd_amount,
                                              method='paypal')
-        # TODO: using amt or usd_amount on rev?
-        _membership_amount = amt
+        _membership_amount = usd_amount
         if len(list(voucher_dict.keys())) > 1:
             voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
         else:
