@@ -647,3 +647,28 @@ class ReferralPayment(models.Model):
         }
         model_data['data'] = extra_info
         return cls.objects.update_or_create(defaults=model_data, **unique_data)
+
+
+class PaypalPending(models.Model):
+    url = models.CharField(max_length=500, unique=True)
+    email = models.CharField(max_length=160, null=True)
+    tx = models.CharField(max_length=160, null=True)
+    data = JSONField(null=True)
+    created = models.DateTimeField(auto_now_add=True, null=True, blank=True)
+    updated = models.DateTimeField(auto_now=True, null=True, blank=True)
+
+    @classmethod
+    def get_or_create(cls, **kwargs):
+        fields = ['url', 'email', 'tx']
+        required_fields = ['url']
+        unique_fields = ['url']
+        model_data = {key: kwargs.get(key, '') for key in fields}
+        for field in required_fields:
+            if not kwargs.get(field):
+                raise ValueError(f'Missing {field}')
+        unique_data = {key: kwargs.get(key, '') for key in unique_fields}
+        extra_info = {
+            key: kwargs.get(key, '') for key in kwargs if key not in fields
+        }
+        model_data['data'] = extra_info
+        return cls.objects.get_or_create(defaults=model_data, **unique_data)
