@@ -17,7 +17,6 @@ from . import zoho_fake
 
 logger = logging.getLogger('logdna')
 
-
 __all__ = ['get_zoho_token', 'refresh_token', 'get_lead_by_lead_id', 'get_deal_from_deal_zoho', 'get_info_from_contact_zoho',
            'get_client_info', 'convert_lead_to_deal', 'update_payment_deal_on_zoho', 'get_contact_id_from_deal_zoho',
            'update_deal_on_zoho']
@@ -106,16 +105,23 @@ def get_zoho_token_v0(refresh=False):
 
 def create_lead_crm(name, phone, email, lead_source, membership,
                     facebook_adset='', utm_source='', utm_campaign='', utm_content='', utm_term='', gclid_field='',
-                    city='', district='', ward='', post_data={}, query_dict={}, order_info={}, **kwargs):
-    print(post_data, query_dict, order_info)
+                    city='', district='', ward='',
+                    post_data: dict = None,
+                    query_dict: dict = None,
+                    order_info: dict = None,
+                    **kwargs):
+    # logger.info(f"POST_DATA::: {post_data}")
+    # logger.info(f"QUERY_DICT::: {query_dict}")
+    # logger.info(f"ORDER_INFO::: {order_info}")
+
+    if "facebook_adset" in query_dict:
+        utm_medium = query_dict.get("facebook_adset", "Undefined")
+    elif "utm_medium" in query_dict:
+        utm_medium = query_dict.get("utm_medium", "Undefined")
+    else:
+        utm_medium = "Undefined"
     url = "https://www.zohoapis.com/crm/v2/Leads"
     headers = {"Authorization": "Zoho-oauthtoken " + get_zoho_token()}
-    if len(facebook_adset) < 3:
-        account = ''
-    elif facebook_adset[:3] == 'FA_':
-        account = "US Account"
-    else:
-        account = "VN Account"
     data = {
         "data": [
             {
@@ -125,13 +131,12 @@ def create_lead_crm(name, phone, email, lead_source, membership,
                 "Email": email,
                 "Lead_Source": lead_source,
                 "Package": membership,
-                "FB_AD_SET": facebook_adset,
+                "FB_AD_SET": utm_medium,
                 "UTM_Source": utm_source,
                 "UTM_Campaign": utm_campaign,
                 "UTM_Content": utm_content,
                 "UTM_Term": utm_term,
                 "GCLID_Field": gclid_field,
-                "Account": account,
                 "City": city,
                 "District": district,
                 "Ward": ward,
