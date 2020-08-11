@@ -18,8 +18,6 @@ from .utils.throttling import real_ip
 from .utils import *
 from .landing_views import BaseLandingView
 
-from third_parties.hubspot import HubSpot
-from third_parties.hubspot.exceptions import DuplicateDataError
 
 reader = GeoIP2(settings.GEOIP_PATH)
 
