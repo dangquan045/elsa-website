@@ -23,7 +23,7 @@ from .exceptions import (
 from .settings import HUBSPOT_API_KEY
 
 
-class HubSpot:
+class HubSpotTool:
 
     client: hubspot.Client
 

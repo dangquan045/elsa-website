@@ -32,8 +32,8 @@ from api.models import (
 from elsawebsite.utils.throttling import real_ip
 from elsawebsite.baseviews import BasePaymentViewVN, MultiMembership
 
-from third_parties.hubspot import HubSpot
-from third_parties.hubspot.exceptions import DuplicateDataError
+from third_parties.hubspot_tool import HubSpotTool
+from third_parties.hubspot_tool.exceptions import DuplicateDataError
 
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 import hashlib
@@ -981,7 +981,7 @@ class LandingPageB2BView(View):
         note = json_data["note"]
         submitted_time = datetime.utcnow()
 
-        hubspot = HubSpot()
+        hubspot = HubSpotTool()
         company_obj = None
         try:
             company_obj = hubspot.create_new_company_and_contact(
