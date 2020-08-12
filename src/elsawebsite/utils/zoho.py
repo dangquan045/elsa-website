@@ -114,12 +114,22 @@ def create_lead_crm(name, phone, email, lead_source, membership,
     # logger.info(f"QUERY_DICT::: {query_dict}")
     # logger.info(f"ORDER_INFO::: {order_info}")
 
+    UNDEFINED_VALUE = "Undefined"
+
+    # Normalize the lead_source key
+    lead_source = query_dict.get("lead_source", UNDEFINED_VALUE)
+
+    # Normalize the utm_medium key
     if "facebook_adset" in query_dict:
-        utm_medium = query_dict.get("facebook_adset", "Undefined")
+        utm_medium = query_dict.get("facebook_adset", UNDEFINED_VALUE)
     elif "utm_medium" in query_dict:
-        utm_medium = query_dict.get("utm_medium", "Undefined")
+        utm_medium = query_dict.get("utm_medium", UNDEFINED_VALUE)
     else:
-        utm_medium = "Undefined"
+        utm_medium = UNDEFINED_VALUE
+
+    # Normalize the utm_source key
+
+
     url = "https://www.zohoapis.com/crm/v2/Leads"
     headers = {"Authorization": "Zoho-oauthtoken " + get_zoho_token()}
     data = {
