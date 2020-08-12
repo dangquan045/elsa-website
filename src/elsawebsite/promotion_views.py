@@ -763,7 +763,7 @@ class ElsaProView(BaseLandingView):
             self.country = 'ID'
         else:
             self.country = get_ip(request)
-
+        self.lead_source = request.GET.get('lead_source', self.lead_source)
         self.prefix = self.prefix_map.get(self.country, self.prefix)
         return self.render(request, self.country)
 
