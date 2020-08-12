@@ -114,12 +114,25 @@ def create_lead_crm(name, phone, email, lead_source, membership,
     # logger.info(f"QUERY_DICT::: {query_dict}")
     # logger.info(f"ORDER_INFO::: {order_info}")
 
+    UNDEFINED_VALUE = "Undefined"
+
+    lead_source = query_dict.get("lead_source", UNDEFINED_VALUE)
+
+    # Normalize the utm_medium key
     if "facebook_adset" in query_dict:
-        utm_medium = query_dict.get("facebook_adset", "Undefined")
+        utm_medium = query_dict.get("facebook_adset", UNDEFINED_VALUE)
     elif "utm_medium" in query_dict:
-        utm_medium = query_dict.get("utm_medium", "Undefined")
+        utm_medium = query_dict.get("utm_medium", UNDEFINED_VALUE)
     else:
-        utm_medium = "Undefined"
+        utm_medium = UNDEFINED_VALUE
+        
+    campaign_id = query_dict.get("campaign_id")
+    adset_id = query_dict.get("adset_id")
+    ads_id = query_dict.get("ad_id")
+
+    children_name = post_data.get("children_name")
+    children_old = post_data.get("children_old")
+
     url = "https://www.zohoapis.com/crm/v2/Leads"
     headers = {"Authorization": "Zoho-oauthtoken " + get_zoho_token()}
     data = {
@@ -131,18 +144,24 @@ def create_lead_crm(name, phone, email, lead_source, membership,
                 "Email": email,
                 "Lead_Source": lead_source,
                 "Package": membership,
-                "FB_AD_SET": utm_medium,
+                "UTM_Medium_1": utm_medium,
                 "UTM_Source": utm_source,
                 "UTM_Campaign": utm_campaign,
                 "UTM_Content": utm_content,
                 "UTM_Term": utm_term,
+                "campaign_id": campaign_id,
+                "adset_id": adset_id,
+                "ads_id": ads_id,
                 "GCLID_Field": gclid_field,
+                "Children_Name": children_name,
+                "Children_Old": children_old,
                 "City": city,
                 "District": district,
                 "Ward": ward,
             }
         ]
     }
+
     response = requests.post(url, json=data, headers=headers)
     logger.info("Sync lead to ZohoCRM. URL: {} Data: {} headers: {} response.text: {}".format(
         url, data, headers, response.text))
