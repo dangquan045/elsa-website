@@ -1,7 +1,7 @@
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: {{ include "website.fullname" . }}-migration-{{ .Values.website.image.tag }}"
+  name: {{ include "website.fullname" . }}-migration-{{ .Values.website.image.tag }}
   labels:
 {{ include "website.labels" . | indent 4 }}
 spec:
