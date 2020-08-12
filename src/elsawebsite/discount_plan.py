@@ -20,6 +20,7 @@ ORDER_DESCRIPTION = {
         "one_year_credit": 'ELSA PRO: 1年会員',
         "six_months_credit": 'ELSA PRO: 6ヶ月会員',
         "three_months_credit": 'ELSA PRO: 3ヶ月会員',
+        "one_month_credit": 'ELSA PRO: 1ヶ月会員',
     },
     'id': {
         "lifetime_membership": 'ELSA Pro: Langganan Permanen',
