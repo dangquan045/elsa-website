@@ -660,6 +660,44 @@
 				</div>
 		</section>
 	</div>
+	<input type="hidden" id="crm_id">
+	<!-- Modal save information -->
+	<div class="elsa-modal modal fade" id="js-elsa-information" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered" role="document">
+			<div class="modal-content">
+				<div id="loading" style="display: none;">
+					<div class="loader"></div>
+				</div>
+				<div class="modal-body modal-infor">
+					<button id="close" type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<i class="elsa-icon icon-close"></i>
+					</button>
+					<div class="elsa-upgrade-container">
+						<h3 class="title font-weight-semibold">โปรดกรอกข้อมูลของคุณโดยละเอียด</h3>
+						<div class="panel-body">
+							<div class="input-group mb-15">
+								<span class="input-group-addon custom_icon"><i class="elsa-icon icon-user"></i></span>
+								<input id="name_infor" type="text" class="form-control custom_input" name="name" placeholder="ชื่อ-สกุล">
+							</div>
+							<div class="input-group mb-15">
+								<span class="input-group-addon custom_icon"><i class="elsa-icon icon-phone"></i></span>
+								<input id="phone_infor" type="text" class="form-control custom_input" name="phone" placeholder="อีเมล">
+							</div>
+							<div class="input-group mb-15">
+								<span class="input-group-addon custom_icon"><i class="elsa-icon icon-email"></i></span>
+								<input id="email_infor" type="text" class="form-control custom_input" name="email" placeholder="เบอร์โทรศัพท์">
+							</div>
+							<div id="msg-err" class="col-md-12 "></div>
+							
+							<div style="text-align: center;">
+								<button class="btn btn-cta btn-success" id="btn-continute" type="button">สืบสาน</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
 	<!-- Modal -->
 	<div class="elsa-modal modal fade" id="js-elsa-upgrade" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">
 		<div class="modal-dialog modal-dialog-centered" role="document">
@@ -892,24 +930,16 @@
     const prices = {{prices}};
 	const order_description = {{order_description}};
 	const environ = "{{environ}}";
+	var membership = "";
 	{% endautoescape %}
 	var DISCOUNT_CODE = "{{discount_code}}";
 	var LEAD_SOURCE = "{{lead_source|default:''}}";
 </script>
 
 <script src="{% static "assets/v2/scripts/vendor.js" %}"></script>
-<script src="{% static "assets/v2/scripts/main_copy.js" %}?v=0.0.1"></script>
-<!-- <script src="{% static "assets/v2/scripts/countdown.js" %}"></script> -->
+<script src="{% static "assets/v2/scripts/main_copy.js" %}?v=0.0.2"></script>
+<script src="{% static "assets/v2/scripts/main_seac.js" %}?v=0.0.2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bxslider/4.1.2/jquery.bxslider.min.js"></script>
 <script src="{% static "assets/vn/lp10/js/common_seac.js" %}?v=0.0.1"></script>
-
-<!--
-<script
-  src="https://code.jquery.com/jquery-3.4.1.min.js"
-  integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo="
-  crossorigin="anonymous"></script> -->
-
-
-
 </body>
 </html>

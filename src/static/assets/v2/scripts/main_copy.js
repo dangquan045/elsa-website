@@ -112,9 +112,15 @@ $("document").ready(function(){
         var e=$(this).data("type");
         // $('#paypal-form input[name="os0"]').val(e),
         paypal(e);
+        membership = e
         t.find(".item.active").removeClass("active"),
-        $(".item").filter('[data-type="'+e+'"]').addClass("active"),
-        $("#js-elsa-upgrade").modal("show")
+        $(".item").filter('[data-type="'+e+'"]').addClass("active")
+        // $("#js-elsa-upgrade").modal("show")
+        if (['BDSEACTH', 'BDUNYTH'].includes(DISCOUNT_CODE)) {
+            $("#js-elsa-information").modal("show")
+        } else {
+            $("#js-elsa-upgrade").modal("show")
+        }
     }),
     $(".btn-download").on("click",function(){
         var t="https://itunes.apple.com/us/app/elsa-speak/id1083804886";
