@@ -1258,3 +1258,45 @@ button.btn-secondary {
 .bx-wrapper .bx-pager.bx-default-pager a.active {
   background-color: #1E88E5;
 }
+
+.custom_icon{
+  padding: 0 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.form-control.custom_input {
+  padding: 10px!important;
+  border-radius: 10px!important;
+}
+.mb-15 {
+  margin-bottom: 15px;
+}
+.alert.alert-danger {
+  padding: 10px;
+  color: #a94442;
+  background-color: #f2dede;
+  border-color: #ebccd1;
+  margin-bottom: 20px;
+  border-radius: 4px;
+}
+#loading {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+  top: 0;
+  right: 0;
+  z-index: 999999;
+}
+.loader {
+  border: 4px solid #f3f3f3;
+  border-radius: 50%;
+  border-top: 5px solid #3498db;
+  width: 40px;
+  height: 40px;
+  -webkit-animation: spin 2s linear infinite;
+  animation: spin 2s linear infinite;
+}
