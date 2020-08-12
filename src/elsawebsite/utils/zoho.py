@@ -14,8 +14,9 @@ from django.conf import settings
 from zohoelsa.models import Token, Leads
 from elsawebsite.exception import RefreshTokenError
 from . import zoho_fake
-
-logger = logging.getLogger('logdna')
+from airflow.utils.log.logging_mixin import LoggingMixin
+logger = LoggingMixin(__name__).log
+# logger = logging.getLogger('logdna')
 
 __all__ = ['get_zoho_token', 'refresh_token', 'get_lead_by_lead_id', 'get_deal_from_deal_zoho', 'get_info_from_contact_zoho',
            'get_client_info', 'convert_lead_to_deal', 'update_payment_deal_on_zoho', 'get_contact_id_from_deal_zoho',
@@ -110,9 +111,9 @@ def create_lead_crm(name, phone, email, lead_source, membership,
                     query_dict: dict = None,
                     order_info: dict = None,
                     **kwargs):
-    # logger.info(f"POST_DATA::: {post_data}")
-    # logger.info(f"QUERY_DICT::: {query_dict}")
-    # logger.info(f"ORDER_INFO::: {order_info}")
+    logger.info(f"POST_DATA::: {post_data}")
+    logger.info(f"QUERY_DICT::: {query_dict}")
+    logger.info(f"ORDER_INFO::: {order_info}")
 
     UNDEFINED_VALUE = "Undefined"
 
@@ -133,8 +134,8 @@ def create_lead_crm(name, phone, email, lead_source, membership,
     children_name = post_data.get("children_name")
     children_old = post_data.get("children_old")
 
-    url = "https://www.zohoapis.com/crm/v2/Leads"
-    headers = {"Authorization": "Zoho-oauthtoken " + get_zoho_token()}
+    # url = "https://www.zohoapis.com/crm/v2/Leads"
+    # headers = {"Authorization": "Zoho-oauthtoken " + get_zoho_token()}
     data = {
         "data": [
             {
@@ -161,13 +162,14 @@ def create_lead_crm(name, phone, email, lead_source, membership,
             }
         ]
     }
+    logger.info(data)
 
-    response = requests.post(url, json=data, headers=headers)
-    logger.info("Sync lead to ZohoCRM. URL: {} Data: {} headers: {} response.text: {}".format(
-        url, data, headers, response.text))
-
-    json_data = json.loads(response.text)["data"][0]
-    return json_data['details']['id']
+    # response = requests.post(url, json=data, headers=headers)
+    # logger.info("Sync lead to ZohoCRM. URL: {} Data: {} headers: {} response.text: {}".format(
+    #     url, data, headers, response.text))
+    #
+    # json_data = json.loads(response.text)["data"][0]
+    # return json_data['details']['id']
 
 
 @fake_zoho
