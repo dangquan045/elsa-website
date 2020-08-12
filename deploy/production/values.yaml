@@ -43,6 +43,8 @@ website:
     REDIS_DB_HOST: website-redis-master
 
 wordpress:
+  nodeSelector:
+    kubernetes.io/lifecycle: normal
   resources:
     requests:
       memory: 1Gi
