@@ -27,6 +27,11 @@ function getParamURL(param) {
 //TODO list membership need show: one_month_credit,three_months_credit,six_months_credit,one_year_credit,lifetime_membership
 //Default: one_year_credit,lifetime_membership
 var membership = getParamURL('membership') ? getParamURL('membership') : '';
+try {
+	membership = membership? membership: _membership;
+} catch (error) {
+	console.log('Missing _membership variable, using default')
+}
 //TODO method payment: True is allowed, False is not allowed
 var method = {
 	cod: getParamURL('cod') ? JSON.parse(getParamURL('cod')) : true,
