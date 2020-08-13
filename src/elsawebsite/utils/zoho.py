@@ -11,7 +11,7 @@ import logging
 
 from django.conf import settings
 
-from zohoelsa.models import Token, Leads
+from zohoelsa.models import Token
 from elsawebsite.exception import RefreshTokenError
 from . import zoho_fake
 
@@ -130,18 +130,12 @@ def create_lead_crm(name, phone, email, lead_source, membership,
     else:
         utm_medium = UNDEFINED_VALUE
 
-    # campaign_id = query_dict.get("campaign_id")
-    # adset_id = query_dict.get("adset_id")
-    # ads_id = query_dict.get("ads_id")
-
-    children_name = post_data.get("children_name")
-    children_old = post_data.get("children_old")
-
     url = "https://www.zohoapis.com/crm/v2/Leads"
     headers = {"Authorization": "Zoho-oauthtoken " + get_zoho_token()}
     #  SANDBOX ONLY::: URL: https://crmsandbox.zoho.com/crm/org712679543/tab/Leads/custom-view/4226607000000087501/list
     # headers = {"Authorization": "Zoho-oauthtoken " +
-    # "1000.ec2e2f217a5db475bdea40d08802445e.39d06a315cbdbc44b330d4cd5724dff6"}
+    # "1000.ce0c705865f7309ffa801940ebaeaa80.c091b36acfb54f184b11f03afbccddfe"}
+
     data = {
         "data": [
             {
@@ -149,19 +143,19 @@ def create_lead_crm(name, phone, email, lead_source, membership,
                 "Last_Name": name,
                 "Phone": phone,
                 "Email": email,
-                "Lead_Source": lead_source,
+                "Lead_Source": lead_source if lead_source else post_data.get("lead_source"),
                 "Package": membership,
                 "UTM_Medium_1": utm_medium,
-                "UTM_Source": utm_source,
-                "UTM_Campaign": utm_campaign,
-                "UTM_Content": utm_content,
-                "UTM_Term": utm_term,
+                "UTM_Source": query_dict.get("utm_source"),
+                "UTM_Campaign": query_dict.get("utm_campaign"),
+                "UTM_Content": query_dict.get("utm_content"),
+                "UTM_Term": query_dict.get("utm_term"),
                 "campaign_id": query_dict.get("campaign_id"),
                 "adset_id": query_dict.get("adset_id"),
                 "ads_id": query_dict.get("ads_id"),
                 "GCLID_Field": gclid_field,
-                "Children_Name": children_name,
-                "Children_Old": children_old,
+                "Children_Name": post_data.get("children_name"),
+                "Children_Old": post_data.get("children_old"),
                 "City": city,
                 "District": district,
                 "Ward": ward,
