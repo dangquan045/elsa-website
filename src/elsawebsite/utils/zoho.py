@@ -15,9 +15,12 @@ from zohoelsa.models import Token, Leads
 from elsawebsite.exception import RefreshTokenError
 from . import zoho_fake
 
+# from airflow.utils.log.logging_mixin import LoggingMixin
+# logger = LoggingMixin(__name__).log
 logger = logging.getLogger('logdna')
 
-__all__ = ['get_zoho_token', 'refresh_token', 'get_lead_by_lead_id', 'get_deal_from_deal_zoho', 'get_info_from_contact_zoho',
+__all__ = ['get_zoho_token', 'refresh_token', 'get_lead_by_lead_id', 'get_deal_from_deal_zoho',
+           'get_info_from_contact_zoho',
            'get_client_info', 'convert_lead_to_deal', 'update_payment_deal_on_zoho', 'get_contact_id_from_deal_zoho',
            'update_deal_on_zoho']
 
@@ -35,6 +38,7 @@ def fake_zoho(func):
         except Exception as e:
             logger.exception(f'FAKE ZOHO exception {str(e)} {args}')
             pass
+
     return wrapper
 
 
@@ -113,10 +117,10 @@ def create_lead_crm(name, phone, email, lead_source, membership,
     # logger.info(f"POST_DATA::: {post_data}")
     # logger.info(f"QUERY_DICT::: {query_dict}")
     # logger.info(f"ORDER_INFO::: {order_info}")
+    # logger.info(f"GCLID_FIELD::: {gclid_field}")
+    # logger.info(f"KWARGS:::: {kwargs}")
 
     UNDEFINED_VALUE = "Undefined"
-
-    lead_source = query_dict.get("lead_source", UNDEFINED_VALUE)
 
     # Normalize the utm_medium key
     if "facebook_adset" in query_dict:
@@ -125,16 +129,19 @@ def create_lead_crm(name, phone, email, lead_source, membership,
         utm_medium = query_dict.get("utm_medium", UNDEFINED_VALUE)
     else:
         utm_medium = UNDEFINED_VALUE
-        
-    campaign_id = query_dict.get("campaign_id")
-    adset_id = query_dict.get("adset_id")
-    ads_id = query_dict.get("ad_id")
+
+    # campaign_id = query_dict.get("campaign_id")
+    # adset_id = query_dict.get("adset_id")
+    # ads_id = query_dict.get("ads_id")
 
     children_name = post_data.get("children_name")
     children_old = post_data.get("children_old")
 
     url = "https://www.zohoapis.com/crm/v2/Leads"
     headers = {"Authorization": "Zoho-oauthtoken " + get_zoho_token()}
+    #  SANDBOX ONLY::: URL: https://crmsandbox.zoho.com/crm/org712679543/tab/Leads/custom-view/4226607000000087501/list
+    # headers = {"Authorization": "Zoho-oauthtoken " +
+    # "1000.ec2e2f217a5db475bdea40d08802445e.39d06a315cbdbc44b330d4cd5724dff6"}
     data = {
         "data": [
             {
@@ -149,9 +156,9 @@ def create_lead_crm(name, phone, email, lead_source, membership,
                 "UTM_Campaign": utm_campaign,
                 "UTM_Content": utm_content,
                 "UTM_Term": utm_term,
-                "campaign_id": campaign_id,
-                "adset_id": adset_id,
-                "ads_id": ads_id,
+                "campaign_id": query_dict.get("campaign_id"),
+                "adset_id": query_dict.get("adset_id"),
+                "ads_id": query_dict.get("ads_id"),
                 "GCLID_Field": gclid_field,
                 "Children_Name": children_name,
                 "Children_Old": children_old,
@@ -299,6 +306,8 @@ def get_amount_from_deal(crm_id):
 
 
 updating = []
+
+
 @contextmanager
 def wait_for_other_zoho_request_v1(fun_name='zoho request'):
     global updating
@@ -423,13 +432,13 @@ def update_shipment_status(crm_id, delivery_status, reason='', zoho_access_token
 @fake_zoho
 def get_lead_owner(record_id):
     token = get_zoho_token()
-    url = "https://www.zohoapis.com/crm/v2/Leads/" + record_id +"?fields=Owner"
+    url = "https://www.zohoapis.com/crm/v2/Leads/" + record_id + "?fields=Owner"
     headers = {"Authorization": "Zoho-oauthtoken " + token}
     response = requests.get(url, headers=headers)
     try:
         lead_owner_id = json.loads(response.text)['data'][0]['Owner']['id']
     except Exception as e:
-        lead_owner_id = 3360854000000161021 # default Owner ELSA PM
+        lead_owner_id = 3360854000000161021  # default Owner ELSA PM
     return lead_owner_id
 
 
