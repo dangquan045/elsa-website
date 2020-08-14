@@ -22,7 +22,7 @@ logger = logging.getLogger('logdna')
 __all__ = ['get_zoho_token', 'refresh_token', 'get_lead_by_lead_id', 'get_deal_from_deal_zoho',
            'get_info_from_contact_zoho',
            'get_client_info', 'convert_lead_to_deal', 'update_payment_deal_on_zoho', 'get_contact_id_from_deal_zoho',
-           'update_deal_on_zoho']
+           'update_deal_on_zoho', 'update_crm_fields']
 
 
 def fake_zoho(func):
@@ -383,6 +383,37 @@ def update_crm_field(crm_id, field, value, _type="LEAD", zoho_access_token=''):
         except Exception as e:
             # raise e
             logger.exception(f'update_crm_field {_type} crm_id {crm_id}, {field} {value}')
+            return None
+
+
+@fake_zoho
+def update_crm_fields(crm_id, field_value, _type="LEAD", zoho_access_token=''):
+    if not zoho_access_token:
+        zoho_access_token = get_zoho_token()
+    if field_value:
+        if _type == "LEAD":
+            url = "https://www.zohoapis.com/crm/v2/Leads/" + crm_id
+        elif _type == "DEAL":
+            url = "https://www.zohoapis.com/crm/v2/Deals/" + crm_id
+        else:
+            raise ValueError('UNIMPLEMENTED')
+        data = {
+            "data": [
+                {
+                    **field_value,
+                }
+            ],
+            "wf_trigger": "true"
+        }
+        headers = {"Authorization": "Zoho-oauthtoken " + zoho_access_token}
+        try:
+            response = requests.put(url, json=data, headers=headers)
+            logger.info(f'update_crm_field {_type} crm_id {crm_id}, {field_value}: {response.text}')
+            response = retry_put_zoho_with_new_token(response, url, data)
+            return response.text
+        except Exception as e:
+            # raise e
+            logger.exception(f'update_crm_field {_type} crm_id {crm_id}, {field_value}')
             return None
 
 
