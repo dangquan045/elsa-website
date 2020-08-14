@@ -112,7 +112,12 @@ $("document").ready(function(){
         var e=$(this).data("type");
         // $('#paypal-form input[name="os0"]').val(e),
         paypal(e);
-        membership = e
+        try {
+            membership = e;
+        } catch (error) {
+            // pass
+        }
+        
         t.find(".item.active").removeClass("active"),
         $(".item").filter('[data-type="'+e+'"]').addClass("active")
         // $("#js-elsa-upgrade").modal("show")
