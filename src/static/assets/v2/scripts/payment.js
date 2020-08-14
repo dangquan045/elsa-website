@@ -326,25 +326,26 @@ payment.step3 = function () {
 	payment.information.lead_source = payment.lead_source
 	payment.information.source = payment.source
 
-	if (payment.record_id) {
-		setTimeout(function () {
-			popup.open('popup-step-3', '', new EJS({url: STATIC_LINK + `assets/v2/tpl/step3.ejs?v=${version}`}).render());
-		}, 500);
-	} else {
-		$.ajax({
-			type: "POST",
-			url: '/payment/ajax-payment',
-			data: payment.information,
-			dataType: 'json',
-			success: function (result) {
-				loading.hide()
-				setTimeout(function () {
-					popup.open('popup-step-3', '', new EJS({url: STATIC_LINK + `assets/v2/tpl/step3.ejs?v=${version}`}).render());
-				}, 500);
-				payment.record_id = result.record_id
-			}
-		});
-	}
+	// if (payment.record_id) {
+	// 	setTimeout(function () {
+	// 		popup.open('popup-step-3', '', new EJS({url: STATIC_LINK + `assets/v2/tpl/step3.ejs?v=${version}`}).render());
+	// 	}, 500);
+	// } else {
+		
+	// }
+	$.ajax({
+		type: "POST",
+		url: '/payment/ajax-payment',
+		data: payment.information,
+		dataType: 'json',
+		success: function (result) {
+			loading.hide()
+			setTimeout(function () {
+				popup.open('popup-step-3', '', new EJS({url: STATIC_LINK + `assets/v2/tpl/step3.ejs?v=${version}`}).render());
+			}, 500);
+			payment.record_id = result.record_id
+		}
+	});
 }
 
 payment.finish = function () {
