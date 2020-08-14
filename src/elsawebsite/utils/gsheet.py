@@ -179,9 +179,13 @@ def post_to_gsheet_paypal(tx, discount_percent, voucher_list, customer_email, di
 def post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, customer_email, discount_code, membership,
                                 amt='', formatted_date='',
                                 device='',  price_reducing_code=''):
+    month = str(datetime.datetime.now().month)
+    if formatted_date:
+        _ = formatted_date.split("-")
+        if len(_) > 2:
+            month = _[1]
     rev_tracking_sheet = open_sheet_by_key(REV_TRACKING_ID, worksheet=0)
-    month = rev_tracking_sheet.cell(2, 5, value_render_option='FORMULA').value
-    gross_revenue = rev_tracking_sheet.cell(2, 9, value_render_option='FORMULA').value
+    gross_revenue = amt
     if device == '!iPhone':
         device = 'Android'
     else:
@@ -198,6 +202,13 @@ def post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, customer_ema
 
 @_retry
 def special_sheets(membership, voucher_list, customer_email, discount_code, amt, discount_percent, formatted_date=''):
+    month = str(datetime.datetime.now().month)
+    year = str(datetime.datetime.now().year)
+    if formatted_date:
+        _ = formatted_date.split("-")
+        if len(_) > 2:
+            year = _[0]
+            month = _[1]
 
     influencer_rev_map_inf = {
         'INFKINYJA': '1b20UK8Az-8HrDvT1TXeozHLd-LlBjAAQnKtJZhJyDME',
@@ -216,27 +227,22 @@ def special_sheets(membership, voucher_list, customer_email, discount_code, amt,
         'INFNTMDVN': '1EkQ-zRQn8kv9rjigLyBDOE_OIG4qKktpkDRqSIdZSnk',
         'INFHTVLVN': '1AigCqu0Y-7-RoawfwyNpNHdjWH4Vxrrd1JAy87Szw1s',
     }
-
+    # Type	Code	Email	Time/Date	Month	Discount	USD	Year	Note	Rev share
     if discount_code in influencer_rev_map_inf:
         if settings.ENVIRON != 'PROD':
             return
         sheet = open_sheet_by_key(influencer_rev_map_inf[discount_code], worksheet=0)
-        month = sheet.cell(2, 5, value_render_option='FORMULA').value
-        discount = sheet.cell(2, 6, value_render_option='FORMULA').value
-        usd = sheet.cell(2, 7, value_render_option='FORMULA').value
-        year = sheet.cell(2, 8, value_render_option='FORMULA').value
         note = ""
         rev_share = sheet.cell(2, 10, value_render_option='FORMULA').value
         # for voucher in voucher_list:
         voucher = ', '.join(voucher_list)
         row = [membership, voucher, customer_email,
-               formatted_date, month, discount, usd, year, note, rev_share]
+               formatted_date, month, discount_percent, amt, year, note, rev_share]
         sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
     elif discount_code == 'INFAYNIAU':
         if settings.ENVIRON != 'PROD':
             return
         sheet = open_sheet_by_key('1QRZq3dJ8BxVrBMOJxVC9wLLAswGMXRite2BOug6dHyo', worksheet=0)
-        month = sheet.cell(2, 6, value_render_option='FORMULA').value
         if membership == 'lifetime_membership':
             price = '90.26'
         elif membership == 'one_year_credit':
@@ -263,11 +269,12 @@ def special_sheets(membership, voucher_list, customer_email, discount_code, amt,
             try:
                 influencer = Influencer.objects.get(discount_code=discount_code)
                 sheet = open_sheet_by_key(influencer.gsheet_id, worksheet=0)
+                note = ""
                 rev_share = sheet.cell(2, 10, value_render_option='FORMULA').value
                 # for voucher in voucher_list:
                 voucher = ', '.join(voucher_list)
-                row = [membership, voucher, "", formatted_date,
-                       month, "", amt, year, "", rev_share]
+                row = [membership, voucher, customer_email,
+                       formatted_date, month, discount_percent, amt, year, note, rev_share]
                 sheet.insert_row(row, index=2)
             except Influencer.DoesNotExist:
                 logger.warning(f'Influencer not exist with discount_code {discount_code}')

@@ -205,11 +205,13 @@ class BaseView(View):
             raise ValueError('no record id')
 
     @staticmethod
-    def update_lead_package(lead, membership):
+    def update_lead_package(lead, membership, order_info={}):
         try:
             if lead.membership != membership:
-                zoho.update_crm_field_lead(lead.CRMID, 'Package', membership)
+                # zoho.update_crm_field_lead(lead.CRMID, 'Package', membership)
+                zoho.update_crm_fields(lead.CRMID, order_info, _type="LEAD")
                 lead.membership = membership
+                # TODO update when update module lead
                 lead.save()
         except:
             pass
