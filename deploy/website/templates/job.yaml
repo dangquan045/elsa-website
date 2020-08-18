@@ -5,7 +5,7 @@ metadata:
   labels:
 {{ include "website.labels" . | indent 4 }}
   annotations:
-    "helm.sh/hook": post-install,post-upgrade
+    "helm.sh/hook": pre-install,pre-upgrade
 spec:
   template:
     metadata:
