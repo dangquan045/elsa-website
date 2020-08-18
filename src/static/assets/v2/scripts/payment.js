@@ -27,6 +27,11 @@ function getParamURL(param) {
 //TODO list membership need show: one_month_credit,three_months_credit,six_months_credit,one_year_credit,lifetime_membership
 //Default: one_year_credit,lifetime_membership
 var membership = getParamURL('membership') ? getParamURL('membership') : '';
+try {
+	membership = membership? membership: _membership;
+} catch (error) {
+	console.log('Missing _membership variable, using default')
+}
 //TODO method payment: True is allowed, False is not allowed
 var method = {
 	cod: getParamURL('cod') ? JSON.parse(getParamURL('cod')) : true,
@@ -321,25 +326,26 @@ payment.step3 = function () {
 	payment.information.lead_source = payment.lead_source
 	payment.information.source = payment.source
 
-	if (payment.record_id) {
-		setTimeout(function () {
-			popup.open('popup-step-3', '', new EJS({url: STATIC_LINK + `assets/v2/tpl/step3.ejs?v=${version}`}).render());
-		}, 500);
-	} else {
-		$.ajax({
-			type: "POST",
-			url: '/payment/ajax-payment',
-			data: payment.information,
-			dataType: 'json',
-			success: function (result) {
-				loading.hide()
-				setTimeout(function () {
-					popup.open('popup-step-3', '', new EJS({url: STATIC_LINK + `assets/v2/tpl/step3.ejs?v=${version}`}).render());
-				}, 500);
-				payment.record_id = result.record_id
-			}
-		});
-	}
+	// if (payment.record_id) {
+	// 	setTimeout(function () {
+	// 		popup.open('popup-step-3', '', new EJS({url: STATIC_LINK + `assets/v2/tpl/step3.ejs?v=${version}`}).render());
+	// 	}, 500);
+	// } else {
+		
+	// }
+	$.ajax({
+		type: "POST",
+		url: '/payment/ajax-payment',
+		data: payment.information,
+		dataType: 'json',
+		success: function (result) {
+			loading.hide()
+			setTimeout(function () {
+				popup.open('popup-step-3', '', new EJS({url: STATIC_LINK + `assets/v2/tpl/step3.ejs?v=${version}`}).render());
+			}, 500);
+			payment.record_id = result.record_id
+		}
+	});
 }
 
 payment.finish = function () {

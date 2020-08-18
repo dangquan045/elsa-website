@@ -11,15 +11,18 @@ import logging
 
 from django.conf import settings
 
-from zohoelsa.models import Token, Leads
+from zohoelsa.models import Token
 from elsawebsite.exception import RefreshTokenError
 from . import zoho_fake
 
+# from airflow.utils.log.logging_mixin import LoggingMixin
+# logger = LoggingMixin(__name__).log
 logger = logging.getLogger('logdna')
 
-__all__ = ['get_zoho_token', 'refresh_token', 'get_lead_by_lead_id', 'get_deal_from_deal_zoho', 'get_info_from_contact_zoho',
+__all__ = ['get_zoho_token', 'refresh_token', 'get_lead_by_lead_id', 'get_deal_from_deal_zoho',
+           'get_info_from_contact_zoho',
            'get_client_info', 'convert_lead_to_deal', 'update_payment_deal_on_zoho', 'get_contact_id_from_deal_zoho',
-           'update_deal_on_zoho']
+           'update_deal_on_zoho', 'update_crm_fields']
 
 
 def fake_zoho(func):
@@ -35,6 +38,7 @@ def fake_zoho(func):
         except Exception as e:
             logger.exception(f'FAKE ZOHO exception {str(e)} {args}')
             pass
+
     return wrapper
 
 
@@ -113,10 +117,10 @@ def create_lead_crm(name, phone, email, lead_source, membership,
     # logger.info(f"POST_DATA::: {post_data}")
     # logger.info(f"QUERY_DICT::: {query_dict}")
     # logger.info(f"ORDER_INFO::: {order_info}")
+    # logger.info(f"GCLID_FIELD::: {gclid_field}")
+    # logger.info(f"KWARGS:::: {kwargs}")
 
     UNDEFINED_VALUE = "Undefined"
-
-    lead_source = query_dict.get("lead_source", UNDEFINED_VALUE)
 
     # Normalize the utm_medium key
     if "facebook_adset" in query_dict:
@@ -125,16 +129,13 @@ def create_lead_crm(name, phone, email, lead_source, membership,
         utm_medium = query_dict.get("utm_medium", UNDEFINED_VALUE)
     else:
         utm_medium = UNDEFINED_VALUE
-        
-    campaign_id = query_dict.get("campaign_id")
-    adset_id = query_dict.get("adset_id")
-    ads_id = query_dict.get("ad_id")
-
-    children_name = post_data.get("children_name")
-    children_old = post_data.get("children_old")
 
     url = "https://www.zohoapis.com/crm/v2/Leads"
     headers = {"Authorization": "Zoho-oauthtoken " + get_zoho_token()}
+    #  SANDBOX ONLY::: URL: https://crmsandbox.zoho.com/crm/org712679543/tab/Leads/custom-view/4226607000000087501/list
+    # headers = {"Authorization": "Zoho-oauthtoken " +
+    # "1000.ce0c705865f7309ffa801940ebaeaa80.c091b36acfb54f184b11f03afbccddfe"}
+
     data = {
         "data": [
             {
@@ -142,19 +143,19 @@ def create_lead_crm(name, phone, email, lead_source, membership,
                 "Last_Name": name,
                 "Phone": phone,
                 "Email": email,
-                "Lead_Source": lead_source,
+                "Lead_Source": post_data.get("lead_source", lead_source),
                 "Package": membership,
                 "UTM_Medium_1": utm_medium,
-                "UTM_Source": utm_source,
-                "UTM_Campaign": utm_campaign,
-                "UTM_Content": utm_content,
-                "UTM_Term": utm_term,
-                "campaign_id": campaign_id,
-                "adset_id": adset_id,
-                "ads_id": ads_id,
+                "UTM_Source": query_dict.get("utm_source", utm_source),
+                "UTM_Campaign": query_dict.get("utm_campaign", utm_campaign),
+                "UTM_Content": query_dict.get("utm_content", utm_content),
+                "UTM_Term": query_dict.get("utm_term", utm_term),
+                "campaign_id": query_dict.get("campaign_id"),
+                "adset_id": query_dict.get("adset_id"),
+                "ads_id": query_dict.get("ads_id"),
                 "GCLID_Field": gclid_field,
-                "Children_Name": children_name,
-                "Children_Old": children_old,
+                "Children_Name": post_data.get("children_name"),
+                "Children_Old": post_data.get("children_old"),
                 "City": city,
                 "District": district,
                 "Ward": ward,
@@ -299,6 +300,8 @@ def get_amount_from_deal(crm_id):
 
 
 updating = []
+
+
 @contextmanager
 def wait_for_other_zoho_request_v1(fun_name='zoho request'):
     global updating
@@ -384,6 +387,37 @@ def update_crm_field(crm_id, field, value, _type="LEAD", zoho_access_token=''):
 
 
 @fake_zoho
+def update_crm_fields(crm_id, field_value, _type="LEAD", zoho_access_token=''):
+    if not zoho_access_token:
+        zoho_access_token = get_zoho_token()
+    if field_value:
+        if _type == "LEAD":
+            url = "https://www.zohoapis.com/crm/v2/Leads/" + crm_id
+        elif _type == "DEAL":
+            url = "https://www.zohoapis.com/crm/v2/Deals/" + crm_id
+        else:
+            raise ValueError('UNIMPLEMENTED')
+        data = {
+            "data": [
+                {
+                    **field_value,
+                }
+            ],
+            "wf_trigger": "true"
+        }
+        headers = {"Authorization": "Zoho-oauthtoken " + zoho_access_token}
+        try:
+            response = requests.put(url, json=data, headers=headers)
+            logger.info(f'update_crm_field {_type} crm_id {crm_id}, {field_value}: {response.text}')
+            response = retry_put_zoho_with_new_token(response, url, data)
+            return response.text
+        except Exception as e:
+            # raise e
+            logger.exception(f'update_crm_field {_type} crm_id {crm_id}, {field_value}')
+            return None
+
+
+@fake_zoho
 def update_crm_field_lead(crm_id, field, value, zoho_access_token=''):
     return update_crm_field(crm_id, field, value, _type="LEAD", zoho_access_token=zoho_access_token)
 
@@ -423,13 +457,13 @@ def update_shipment_status(crm_id, delivery_status, reason='', zoho_access_token
 @fake_zoho
 def get_lead_owner(record_id):
     token = get_zoho_token()
-    url = "https://www.zohoapis.com/crm/v2/Leads/" + record_id +"?fields=Owner"
+    url = "https://www.zohoapis.com/crm/v2/Leads/" + record_id + "?fields=Owner"
     headers = {"Authorization": "Zoho-oauthtoken " + token}
     response = requests.get(url, headers=headers)
     try:
         lead_owner_id = json.loads(response.text)['data'][0]['Owner']['id']
     except Exception as e:
-        lead_owner_id = 3360854000000161021 # default Owner ELSA PM
+        lead_owner_id = 3360854000000161021  # default Owner ELSA PM
     return lead_owner_id
 
 

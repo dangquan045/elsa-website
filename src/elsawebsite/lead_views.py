@@ -505,7 +505,7 @@ class AjaxPayment(BaseLeadView):
 
         lead = self.check_phone_submit(phone, lead_source)
         if lead:
-            self.update_lead_package(lead, membership)
+            self.update_lead_package(lead, membership, order_info=order_info)
             return HttpResponse(json.dumps({'record_id': lead.CRMID}), content_type='application/json')
             # save lead to database
         lead = self.create_lead_database(name, phone, email, lead_source, membership,

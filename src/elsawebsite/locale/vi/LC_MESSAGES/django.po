@@ -1607,26 +1607,22 @@ msgid "DO YOU KNOW"
 msgstr "BẠN CÓ BIẾT"
 
 #: templates/vn/new_index_to_discount.html:448
-#, fuzzy, python-format
 #| msgid "People with advanced English communication skills have <br/>48%% higher income than those with basic English skills?"
 msgid "People with advanced English communication skills have <br/>48%% higher income than those with basic English skills?"
 msgstr "Nhân sự với trình độ giao tiếp tiếng Anh cao cấp có thu nhập <br/>nhiều hơn 48% so với những người với trình độ tiếng Anh cơ bản?"
 
 #: templates/vn/new_index_to_discount.html:451
 #: templates/vn/new_index_to_discount.html:458
-#, fuzzy, python-format
 #| msgid "Only 22%% of Vietnamese staff have high English proficiency?"
 msgid "Only 22%% of Vietnamese staff have high English proficiency?"
 msgstr "Chỉ có 22% nhân sự ở Việt Nam có năng lực tiếng Anh cao cấp?"
 
 #: templates/vn/new_index_to_discount.html:455
-#, fuzzy, python-format
 #| msgid "People with advanced English communication skills have 48%% higher income than those with basic English skills?"
 msgid "People with advanced English communication skills have 48%% higher income than those with basic English skills?"
 msgstr "Nhân sự với trình độ giao tiếp tiếng Anh cao cấp có thu nhập <br/>nhiều hơn 48% so với những người với trình độ tiếng Anh cơ bản?"
 
 #: templates/vn/new_index_to_discount.html:462
-#, fuzzy, python-format
 #| msgid "Are you in the 22%%, or in the remaining 78%%?"
 msgid "Are you in the 22%%, or in the remaining 78%%?"
 msgstr "Bạn nằm trong nhóm 22%, hay trong nhóm 78% còn lại?"

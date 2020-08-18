@@ -34,3 +34,11 @@ templates/promo_campaigns/singleSpecialVN_template.html
 ```
 
 Feel free to create new CSS, JS, and Template files as needed.
+
+
+### Command
+    
+    # Make messages (avoid line break/ clear fuzzy line)
+    python manage.py makemessages --no-wrap -l vi 
+    
+    python manage.py compilemessages -l vi 
