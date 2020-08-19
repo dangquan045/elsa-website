@@ -27,6 +27,7 @@ ORDER_DESCRIPTION = {
         "one_year_credit": 'ELSA PRO: Langganan 1 Tahun',
         "six_months_credit": 'ELSA PRO: Langganan 6 Bulan',
         "three_months_credit": 'ELSA PRO: Langganan 3 Bulan',
+        "one_month_credit": 'ELSA PRO: Langganan 1 Bulan',
     },
     'es': {
         "lifetime_membership": 'ELSA PRO: membresía de por vida',
@@ -35,7 +36,7 @@ ORDER_DESCRIPTION = {
     'br': {
         "one_year_credit": 'ELSA PRO: Assinatura de 1 ano',
         "three_months_credit": 'ELSA PRO: Assinatura de 3 meses',
-        "one_month_credit": 'ELSA PRO: Assinatura de 1 mês',
+        "one_month_credit": 'ELSA PRO: Assinatura de 1 meses',
     },
     'hi': {_: _.replace('_', ' ').capitalize()  for _ in PACKAGES},
 }
@@ -114,11 +115,11 @@ class Plans:
         'BASEID': {
             'lang': 'id',
             'currency': 'Rp',
-            'base_prices': create_info([5470080, 588000, 0, 178000, 0]),
+            'base_prices': create_info([5470080, 588000, 588000, 178000, 178000]),
             'discount_percent': create_info([0, 0, 0, 0, 0]),
-            'discount_prices': create_info([5470080, 588000, 0, 178000, 0]),
-            'usd': create_info([340.65, 36.62, 0, 11.05, 0]),
-            'base_usd': create_info([340.65, 36.62, 0, 11.05, 0])
+            'discount_prices': create_info([5470080, 588000, 588000, 178000, 178000]),
+            'usd': create_info([340.65, 36.62, 36.62, 11.05, 11.05]),
+            'base_usd': create_info([340.65, 36.62, 36.62, 11.05, 11.05])
         },
         'BASEIN': {
             'lang': 'hi',
