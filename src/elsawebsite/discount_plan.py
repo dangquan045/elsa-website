@@ -97,10 +97,10 @@ class Plans:
             'lang': 'th',
             'currency': 'thb',
             'base_prices': create_info([14865, 1599, 1599, 519, 199]),
-            'discount_percent': create_info([79, 12.5, 50, 10, 10]),
-            'discount_prices': create_info([2973, 1399, 799, 439, 169]),
-            # 'discount_percent': create_info([79, 50, 50, 10, 10]),
-            # 'discount_prices': create_info([2973, 799, 799, 439, 169]),
+            # 'discount_percent': create_info([79, 12.5, 50, 10, 10]),
+            # 'discount_prices': create_info([2973, 1399, 799, 439, 169]),
+            'discount_percent': create_info([79, 50, 50, 10, 10]),
+            'discount_prices': create_info([2973, 799, 799, 439, 169]),
             # 'discount_percent': create_info([79, 30, 50, 10, 10]),
             # 'discount_prices': create_info([2973, 1120, 799, 439, 169]),
         },
@@ -132,15 +132,15 @@ class Plans:
         'GLOBAL': {
             'lang': 'en',
             'currency': 'usd',
-            'base_prices': create_info([494.99, 44.99, 33.99, 13.99, 5.99]),
-            'discount_percent': create_info([79, 10, 0, 0, 0]),
+            'base_prices': create_info([494.99, 74.99, 33.99, 13.99, 5.99]),
+            'discount_percent': create_info([79, 40, 0, 0, 0]),
             'discount_prices': create_info([98.99, 44.99, 33.99, 13.99, 5.99]),
         },
         'GLOBALAFF': {
             'lang': 'en',
             'currency': 'usd',
-            'base_prices': create_info([494.99, 44.99, 33.99, 13.99, 5.99]),
-            'discount_percent': create_info([79, 0, 0, 0, 0]),
+            'base_prices': create_info([494.99, 74.9, 33.99, 13.99, 5.99]),
+            'discount_percent': create_info([79, 40, 0, 0, 0]),
             'discount_prices': create_info([98.99, 44.99, 33.99, 13.99, 5.99]),
         },
         'BASEUS': {
@@ -148,7 +148,7 @@ class Plans:
             'currency': 'usd',
             'base_prices': create_info([494.99, 74.99, 33.99, 25.99, 11.99]),
             'discount_percent': create_info([79, 0, 0, 0, 0]),
-            'discount_prices': create_info([98.99, 74.99, 33.99, 25.99, 11.99]),
+                'discount_prices': create_info([98.99, 74.99, 33.99, 25.99, 11.99]),
         },
         'BASEBR': {
             'lang': 'br',
@@ -181,11 +181,11 @@ class Plans:
         self.register_new_plan('INFSUMSJA', 'INFJPN1JA', )
 
         self.register_new_plan('INFEN', 'GLOBAL',
-                               discount_percent=create_info([79, 0, 0, 0, 0]),
+                               discount_percent=create_info([79, 40, 0, 0, 0]),
                                discount_prices=create_info([98.99, 44.99, 33.99, 13.99, 5.99])
                                )
         self.register_new_plan('INFES', 'GLOBAL',
-                               discount_percent=create_info([79, 0, 0, 0, 0]),
+                               discount_percent=create_info([79, 40, 0, 0, 0]),
                                discount_prices=create_info([98.99, 44.99, 33.99, 13.99, 5.99])
                                )
         self.register_new_plan('INFBR', 'BASEBR')
@@ -241,14 +241,14 @@ class Plans:
                                 discount_prices=create_info([98.99, 44.99, 33.99, 13.99, 5.99])
                             )
         self.register_new_plan('AFFES', 'GLOBALAFF', 
-                                discount_percent=create_info([79, 0, 0, 0, 0]),
+                                discount_percent=create_info([79, 40, 0, 0, 0]),
                                 discount_prices=create_info([98.99, 44.99, 33.99, 13.99, 5.99])
                             )
 
         self.register_new_plan('AFFBR', 'BASEBR')
 
         self.register_new_plan('WEBENPRO', 'GLOBAL',
-                                discount_percent=create_info([79, 0, 0, 0, 0]),
+                                discount_percent=create_info([79, 40, 0, 0, 0]),
                                 discount_prices=create_info([98.99, 44.99, 33.99, 13.99, 5.99])
                             )
 

@@ -44,4 +44,5 @@ class Command(BaseCommand):
 
         # self.test_crm_get_client_info()
         # self.test_get_()
-        print(zoho.get_deal_from_deal_zoho('3360854000073224877'))
+        print(zoho.get_deal_from_deal_zoho('3360854000084868557'))
+        print(zoho.get_client_info('3360854000084868557'))

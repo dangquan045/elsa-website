@@ -751,10 +751,11 @@ class ElsaProView(BaseLandingView):
 
     def _get(self, request):
         language = translation.get_language()
-        if language == 'vi':
-            self.country = 'VN'
-        elif language == 'en':
+        country = get_ip(request)
+        if country == 'US':  # usd country (IP first)
             self.country = 'US'
+        elif language == 'vi':  # local currency (lang first)
+            self.country = 'VN'
         elif language == 'ja':
             self.country = 'JP'
         elif language == 'hi':
