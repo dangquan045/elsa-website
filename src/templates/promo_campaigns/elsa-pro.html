@@ -666,9 +666,9 @@
     <script>
         {% autoescape off %}
         const prices = {{ prices }};
-        const order_description = {{ order_description }};
+        const order_description = {{ order_description|default:'{}' }};
         {% endautoescape %}
-        var DISCOUNT_CODE = "{{discount_code}}";
+        var DISCOUNT_CODE = "{{discount_code|default:''}}";
         var LEAD_SOURCE = "{{lead_source|default:''}}";
         var ENVIRON = "{{environ|default:'PROD'}}";
     </script>
