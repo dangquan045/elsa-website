@@ -123,6 +123,8 @@ class AppSpecialEN(BaseLandingView):
         except:
             logger.debug("error geting user agent")
         if (country == 'VN') or request.LANGUAGE_CODE == 'vi':
+            set_lang(request, 'vi')
+            request.LANGUAGE_CODE = 'vi'
             # page_template = 'promo_campaigns/new_holiday_vn_template.html'
             paypal_code = "VF6DFYDBH2M8Q"
             online_code = "APPVI"
@@ -442,6 +444,8 @@ class EmailSpecialEN(BaseLandingView):
         online_code = ""
         hide_lifetime_membership = hide_lifetime(country)
         if (country == 'VN') or request.LANGUAGE_CODE == 'vi':
+            set_lang(request, 'vi')
+            request.LANGUAGE_CODE = 'vi'
             # page_template = 'promo_campaigns/new_holiday_vn_template.html'
             paypal_code = "V47VX83XVKDWN"
             online_code = "EMAVIEM"
@@ -477,6 +481,7 @@ class EmailSpecialEN(BaseLandingView):
             'elsa_info': ELSA_INFO,
             'lead_source': 'EmailSpecial',
             'hide_lifetime': hide_lifetime_membership,
+            'order_description': ORDER_DESCRIPTION.get(request.LANGUAGE_CODE),
             'prices': self.get_prices(request),
             'environ': settings.ENVIRON,
         })
@@ -584,6 +589,8 @@ class HolidaySpecial(BaseLandingView):
         country = get_ip(request)
         online_code = ""
         if (country == 'VN') or request.LANGUAGE_CODE == 'vi':
+            set_lang(request, 'vi')
+            request.LANGUAGE_CODE = 'vi'
             # page_template = 'promo_campaigns/new_holiday_vn_template.html'
             paypal_code = "V47VX83XVKDWN"
             online_code = "EMAVIHO"
@@ -622,6 +629,7 @@ class HolidaySpecial(BaseLandingView):
             'country': country,
             'elsa_info': ELSA_INFO,
             'lead_source': 'HolidaySpecial',
+            'order_description': ORDER_DESCRIPTION.get(request.LANGUAGE_CODE),
             'prices': self.get_prices(request),
             'environ': settings.ENVIRON,
         })
