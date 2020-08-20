@@ -122,19 +122,50 @@ def create_lead_crm(name, phone, email, lead_source, membership,
 
     UNDEFINED_VALUE = "Undefined"
 
+    """
+    Prefix
+    c: common
+    f: facebook ads
+    g: google ads
+    """
+
+    # TODO: Load CRM_METADATA from dw_apis_core module later.
     # Normalize the utm_medium key
     if "facebook_adset" in query_dict:
-        utm_medium = query_dict.get("facebook_adset", UNDEFINED_VALUE)
+        c_utm_medium = query_dict.get("facebook_adset", UNDEFINED_VALUE)
     elif "utm_medium" in query_dict:
-        utm_medium = query_dict.get("utm_medium", UNDEFINED_VALUE)
+        c_utm_medium = query_dict.get("utm_medium", UNDEFINED_VALUE)
     else:
-        utm_medium = UNDEFINED_VALUE
+        c_utm_medium = UNDEFINED_VALUE
+
+    # Normalize the common paramters
+    c_lead_source = post_data.get("lead_source")
+    c_utm_source = query_dict.get("utm_source")
+    c_utm_campaign = query_dict.get("utm_campaign")
+    c_utm_content = query_dict.get("utm_content")
+    c_utm_term = query_dict.get("utm_term")
+    c_children_name = post_data.get("children_name")
+    c_children_old = post_data.get("children_old")
+
+    # Normalize the ad id for facebook ads
+    f_campaign_id = query_dict.get("campaign_id")
+    f_adset_id = query_dict.get("adset_id")
+    f_ads_id = query_dict.get("ads_id")
+    f_fbclid = query_dict.get("fbclid")
+
+    # Normalize the ad id for google ads
+    g_campaign_id = query_dict.get("campaignid")
+    g_adgroup_id = query_dict.get("adgroupid")
+    g_ad_id = query_dict.get("adid")
+    g_keyword = query_dict.get(r"keyword")
+    g_matchtype = query_dict.get(r"matchtype")
+    g_gclid = query_dict.get("gclid")
 
     url = "https://www.zohoapis.com/crm/v2/Leads"
     headers = {"Authorization": "Zoho-oauthtoken " + get_zoho_token()}
-    #  SANDBOX ONLY::: URL: https://crmsandbox.zoho.com/crm/org712679543/tab/Leads/custom-view/4226607000000087501/list
+    #  SANDBOX ONLY::: URL: https://crmsandbox.zoho.com
     # headers = {"Authorization": "Zoho-oauthtoken " +
-    # "1000.ce0c705865f7309ffa801940ebaeaa80.c091b36acfb54f184b11f03afbccddfe"}
+    #                             "1000.35d35de6cae55c5c25b9cbada4dcd63e.04e219cdbb03758c169ec3221f27b1d4"}
 
     data = {
         "data": [
@@ -143,19 +174,22 @@ def create_lead_crm(name, phone, email, lead_source, membership,
                 "Last_Name": name,
                 "Phone": phone,
                 "Email": email,
-                "Lead_Source": post_data.get("lead_source", lead_source),
+                "Lead_Source": c_lead_source if c_lead_source else lead_source,
                 "Package": membership,
-                "UTM_Medium_1": utm_medium,
-                "UTM_Source": query_dict.get("utm_source", utm_source),
-                "UTM_Campaign": query_dict.get("utm_campaign", utm_campaign),
-                "UTM_Content": query_dict.get("utm_content", utm_content),
-                "UTM_Term": query_dict.get("utm_term", utm_term),
-                "campaign_id": query_dict.get("campaign_id"),
-                "adset_id": query_dict.get("adset_id"),
-                "ads_id": query_dict.get("ads_id"),
-                "GCLID_Field": gclid_field,
-                "Children_Name": post_data.get("children_name"),
-                "Children_Old": post_data.get("children_old"),
+                "UTM_Medium_1": c_utm_medium,
+                "UTM_Source": c_utm_source if c_utm_source else utm_source,
+                "UTM_Campaign": c_utm_campaign if c_utm_campaign else utm_campaign,
+                "UTM_Content": c_utm_content if c_utm_content else utm_content,
+                "UTM_Term": c_utm_term if c_utm_term else utm_term,
+                "campaign_id": f_campaign_id or g_campaign_id or "",
+                "adset_id": f_adset_id or g_adgroup_id or "",
+                "ads_id": f_ads_id or g_ad_id or "",
+                "G_Keyword": g_keyword,
+                "G_Matchtype": g_matchtype,
+                "GCLID_Field": g_gclid if g_gclid else gclid_field,
+                "FBCLID_Field": f_fbclid,
+                "Children_Name": c_children_name,
+                "Children_Old": c_children_old,
                 "City": city,
                 "District": district,
                 "Ward": ward,
@@ -169,6 +203,7 @@ def create_lead_crm(name, phone, email, lead_source, membership,
 
     json_data = json.loads(response.text)["data"][0]
     return json_data['details']['id']
+
 
 
 @fake_zoho
