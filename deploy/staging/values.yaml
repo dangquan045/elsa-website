@@ -1,17 +1,14 @@
 replicaCount: 1
 
 ingress:
-  annotations:
-    alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:eu-west-1:406035788625:certificate/80b7f666-9e85-4f42-afd8-fb62a3f89dd0
-    alb.ingress.kubernetes.io/tags: env=staging
   hosts:
-    - host: &elsaspeakSite web-stag.elsanow.co
-    - host: &newnormalSite newnormalvietnam.elsanow.co
+    - host: web-stag.elsanow.co
+    - host: newnormalvietnam.elsanow.co
 
 nginx:
   servicePort: 80
-  elsaspeakSite: *elsaspeakSite
-  newnormalSite: *newnormalSite
+  elsaspeakSite: web-stag.elsanow.co
+  newnormalSite: newnormalvietnam.elsanow.co
   newnormalUri: new-normal-vietnam
   wp_url: wordpress-svc
   wp_port: 80

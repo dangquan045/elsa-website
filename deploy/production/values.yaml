@@ -1,9 +1,6 @@
 replicaCount: 4
 
 ingress:
-  annotations:
-    alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:ap-southeast-1:406035788625:certificate/5356526a-a7c4-4e53-b0f7-53b82ff4a207
-    alb.ingress.kubernetes.io/tags: env=production
   hosts:
     - host: elsaspeak.com
     - host: www.elsaspeak.com
