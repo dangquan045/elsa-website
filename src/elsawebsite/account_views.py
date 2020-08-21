@@ -33,7 +33,7 @@ def redeem(request, voucher, user_ip, session_token, country=''):
         return render(request, template_redeem, session_context)
 
     server = request.POST.get('server')
-    if server == 'staging':
+    if settings.ELSA_STAGE in ('development', 'staging'):
         TOKEN = settings.DEVELOPMENT_TOKEN
         VOUCHER_BASE_URL = settings.STAGING_VOUCHER_URL
     else:
@@ -159,7 +159,7 @@ class LoginView(View):
             return self.error_case(request, ugettext_lazy('Invalid captcha'))
 
         # change urls and tokens there's a server params in url
-        if server == 'staging':
+        if settings.ELSA_STAGE in ('development', 'staging'):
             LOGIN_URL = settings.STAGING_LOGIN_URL
             TOKEN = settings.DEVELOPMENT_TOKEN
         else:
@@ -249,7 +249,7 @@ class SignUp(LoginView):
         if not self.check_capcha(request):
             return self.error_case(request, ugettext_lazy('Invalid captcha'))
         # change urls and tokens there's a server params in url
-        if server == 'staging':
+        if settings.ELSA_STAGE in ('development', 'staging'):
             SIGNUP_URL = settings.STAGING_SIGNUP_URL
             TOKEN = settings.DEVELOPMENT_TOKEN
             LOGIN_URL = settings.STAGING_LOGIN_URL
@@ -322,7 +322,7 @@ def resetPassword(request):
         if not email:
             return render(request, template_login, {'error': ugettext_lazy('Missing email')})
 
-        if server == "staging":
+        if settings.ELSA_STAGE in ('development', 'staging'):
             PASSWORD_RESET_URL = settings.STAGING_PASSWORD_RESET_URL + email
             TOKEN = settings.DEVELOPMENT_TOKEN
         else:
@@ -363,7 +363,7 @@ class ResetPassView(View):
         password = request.POST.get('password')
         user_ip = real_ip(request)
         LOGIN_URL = settings.PRODUCTION_URL + "/api/v1/password/reset"
-        if server == 'staging':
+        if settings.ELSA_STAGE in ('development', 'staging'):
             LOGIN_URL = settings.STAGING_URL + "/user/api/v1/password/reset"
 
         TOKEN = settings.PRODUCTION_TOKEN
@@ -426,7 +426,7 @@ class Dashboard(View):
             result = True
 
         # change urls and tokens if there's a server params in url
-        if server == 'staging':
+        if settings.ELSA_STAGE in ('development', 'staging'):
             LOGIN_URL = settings.STAGING_LOGIN_URL
             DOWNLOAD_DATA_URL = settings.STAGING_DOWNLOAD_DATA_URL
             TOKEN = settings.DEVELOPMENT_TOKEN
