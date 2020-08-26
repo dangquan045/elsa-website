@@ -106,9 +106,11 @@
             <img src="{% static "assets/v2/images/logo.png" %}" alt="Elsa Speak AI" class="navbar-logo">
         </a>
         <ul class="navbar-nav flex-row ml-md-auto d-none d-md-flex"></ul>
+        {% if country != 'VN'%}
         <a class="btn btn-success text-uppercase font-weight-bold" href="#js-elsa-upgrade" data-toggle="modal">
             {% trans "Upgrade to ELSA PRO"%}
         </a>
+        {%endif%}
     </header>
     {%if extra_promotion != '' %}
 
@@ -291,14 +293,15 @@
                 {% trans 'Learn English 100% more effectively with ELSA PRO'%}
             </h2>
             <div class="description text-secondary">
-                {% trans "With ELSA PRO, we help you pronounce"%} <span class="font-weight-semibold">{% trans "words better"%}</span>
-                {% trans ", people"%} <span class="font-weight-semibold">{% trans "understand you"%}</span> {% trans "better, bring you more"%} <span
-                    class="font-weight-semibold">{% trans "confidence"%}</span>.
+                {% trans 'With ELSA PRO, we help you pronounce <span class="font-weight-semibold">words better</span>, people <span class="font-weight-semibold">understand you better</span>, bring you more<span class="font-weight-semibold"> confidence</span>.'%}
             </div>
+            <br/>
+            {% if country != 'VN'%}
             <a href="#js-elsa-upgrade" data-toggle="modal"
                 class="btn btn-success btn-block btn-lg btn-cta text-uppercase font-weight-bold">
                 {% trans "Upgrade now"%}
             </a>
+            {%endif%}
             <table class="table elsa-plans-table">
                 <thead>
                     <tr>
