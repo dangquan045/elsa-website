@@ -15,7 +15,7 @@ nginx:
   newnormalUri: new-normal-vietnam
   wp_url: wordpress-svc
   wp_port: 80
-  maxUploadSize: 100M
+  maxUploadSize: 100m
   resources:
     requests:
       cpu: 10m
