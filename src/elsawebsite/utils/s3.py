@@ -47,6 +47,7 @@ def update_object(obj, data):
     """
     Update a dict but keep its first level descendants pointer unchanged
     """
+    logger.info('Updating price data')
     for key in data:
         if key in obj:
             if type(data[key]) == list:
@@ -88,7 +89,7 @@ def get_file(filename, bucket, key):
 
 
 try:
-    if settings.ENVIRON in ['PROD', 'STG'] and not os.getenv('IS_GITLAB_CI'):
+    if settings.ENVIRON in ['DEV', 'PROD', 'STG'] and not os.getenv('IS_GITLAB_CI'):
         update_data()
         update_price_data()
 except:  # avoid error in ci
