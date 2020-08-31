@@ -1079,3 +1079,30 @@ class DownloadFileRatio(View):
         return HttpResponse(json.dumps({
             'download': 'successfully',
         }), content_type='application/json', status=200)
+
+
+class DownloadFilePrice(View):
+    def get(self, request):
+        try:
+            s3.update_price_data()
+        except Exception as e:
+            return HttpResponse(json.dumps({
+                'download': f"{str(e)}",
+            }), content_type='application/json', status=500)
+
+        return HttpResponse(json.dumps({
+            'download': 'successfully',
+        }), content_type='application/json', status=200)
+
+
+class GetPrice(View):
+    def get(self, request):
+        try:
+            from elsawebsite.utils.s3 import price
+            return HttpResponse(json.dumps({
+                'data': price(),
+            }), content_type='application/json', status=200)
+        except Exception as e:
+            return HttpResponse(json.dumps({
+                'download': f"{str(e)}",
+            }), content_type='application/json', status=500)

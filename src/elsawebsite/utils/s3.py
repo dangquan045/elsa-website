@@ -1,4 +1,6 @@
 import os
+import time
+from datetime import datetime
 
 import boto3
 import json
@@ -6,8 +8,8 @@ import logging
 from django.conf import settings
 from elsawebsite.utils.redis import mem_cache
 logger = logging.getLogger('logdna')
-
-
+price_cache_last_time = datetime.now().strftime('%Y%m%d-%H:%M:%S')
+price_data = {}
 s3 = boto3.client(
     "s3", region_name="us-west-2",
      aws_access_key_id=settings.AWS_ACCESS_KEY_ID,
@@ -28,6 +30,50 @@ def update_data():
         mem_cache.hmset('currency_ratio_quotes', _currency_ratio['quotes'])
 
 
+def price():
+    global price_cache_last_time
+    global price_data
+    _price_cache_last_time = mem_cache.get('price_cache_last_time')
+    print('_cache_object_time', _price_cache_last_time)
+    print('price_cache_last_time', price_cache_last_time)
+    if _price_cache_last_time > price_cache_last_time:
+        _cache_object = mem_cache.hgetall("price_data") or {}
+        price_cache_last_time = _cache_object.get('time', '')
+        update_object(price_data, json.loads(_cache_object.get('data', '{}')))
+    return price_data
+
+
+def update_object(obj, data):
+    """
+    Update a dict but keep its first level descendants pointer unchanged
+    """
+    for key in data:
+        if key in obj:
+            if type(data[key]) == list:
+                obj[key].clear()
+                obj[key].extend(data[key])
+            else:
+                obj[key].update(data[key])
+        else:
+            obj[key] = data[key]
+
+
+def update_price_data():
+
+    global price_cache_last_time
+    global price_data
+    _price_data = get_file(settings.PRICE_FILE, settings.ELSA_CONFIG_BUCKET, settings.PRICE_S3_KEY)
+    if _price_data:
+        _price_cache_last_time = datetime.now().strftime('%Y%m%d-%H:%M:%S')
+        update_object(price_data, _price_data)
+        _cache_object = {
+            'data': json.dumps(_price_data),
+            'time': _price_cache_last_time
+        }
+        mem_cache.hmset('price_data', _cache_object)
+        mem_cache.set('price_cache_last_time', _price_cache_last_time)
+
+
 def get_file(filename, bucket, key):
     try:
         s3.download_file(bucket, key, filename)
@@ -42,8 +88,9 @@ def get_file(filename, bucket, key):
 
 
 try:
-    if settings.ENVIRON == 'PROD' and not os.getenv('IS_GITLAB_CI'):
+    if settings.ENVIRON in ['PROD', 'STG'] and not os.getenv('IS_GITLAB_CI'):
         update_data()
+        update_price_data()
 except:  # avoid error in ci
     pass
 

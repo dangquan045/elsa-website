@@ -1,0 +1,1898 @@
+{
+    "PACKAGES": [
+        "lifetime_membership",
+        "one_year_credit",
+        "six_months_credit",
+        "three_months_credit",
+        "one_month_credit"
+    ],
+    "ORDER_DESCRIPTION": {
+        "vi": {
+            "lifetime_membership": "Khóa học nói tiếng Anh ELSA không giới hạn",
+            "two_years_credit": "Khóa học nói tiếng Anh ELSA 2 năm",
+            "one_year_credit": "Khóa học nói tiếng Anh ELSA 1 năm",
+            "six_months_credit": "Khóa học nói tiếng Anh ELSA 6 tháng",
+            "three_months_credit": "Khóa học nói tiếng Anh ELSA 3 tháng",
+            "one_month_credit": "Khóa học nói tiếng Anh ELSA 1 tháng"
+        },
+        "en": {
+            "lifetime_membership": "Lifetime membership",
+            "one_year_credit": "One year credit",
+            "six_months_credit": "Six months credit",
+            "three_months_credit": "Three months credit",
+            "one_month_credit": "One month credit"
+        },
+        "ja": {
+            "lifetime_membership": "ELSA PRO ライフタイム会員",
+            "one_year_credit": "ELSA PRO 1年会員",
+            "six_months_credit": "ELSA PRO 6ヶ月会員",
+            "three_months_credit": "ELSA PRO 3ヶ月会員",
+            "one_month_credit": "ELSA PRO 1ヶ月会員"
+        },
+        "id": {
+            "lifetime_membership": "ELSA Pro: Langganan Permanen",
+            "one_year_credit": "ELSA PRO: Langganan 1 Tahun",
+            "six_months_credit": "ELSA PRO: Langganan 6 Bulan",
+            "three_months_credit": "ELSA PRO: Langganan 3 Bulan",
+            "one_month_credit": "ELSA PRO: Langganan 1 Bulan"
+        },
+        "es": {
+            "lifetime_membership": "ELSA PRO: membresía de por vida",
+            "one_year_credit": "ELSA PRO: membresía de 1 año"
+        },
+        "br": {
+            "one_year_credit": "ELSA PRO: Assinatura de 1 ano",
+            "three_months_credit": "ELSA PRO: Assinatura de 3 meses",
+            "one_month_credit": "ELSA PRO: Assinatura de 1 meses"
+        },
+        "hi": {
+            "lifetime_membership": "Lifetime membership",
+            "one_year_credit": "One year credit",
+            "six_months_credit": "Six months credit",
+            "three_months_credit": "Three months credit",
+            "one_month_credit": "One month credit"
+        }
+    },
+    "ORDER_DESCRIPTION_SHORT": {
+        "vi": {
+            "lifetime_membership": "Gói trọn đời",
+            "two_years_credit": "Gói 2 năm",
+            "one_year_credit": "Gói 1 năm",
+            "six_months_credit": "Gói 6 tháng",
+            "three_months_credit": "Gói 3 tháng",
+            "one_month_credit": "Gói 1 tháng"
+        },
+        "en": {
+            "lifetime_membership": "Lifetime membership",
+            "one_year_credit": "One year credit",
+            "six_months_credit": "Six months credit",
+            "three_months_credit": "Three months credit",
+            "one_month_credit": "One month credit"
+        }
+    },
+    "DEFAULT_DISCOUNT_PLAN": {
+        "vnd": "TELVI",
+        "usd": "GLOBAL",
+        "thb": "BDSEACTH",
+        "jpy": "BASEJA",
+        "Rp": "BASEID",
+        "brl": "BASEBR"
+    },
+    "ALL_DISCOUNT_PLAN": {
+        "TELVI": {
+            "lang": "vi",
+            "currency": "vnd",
+            "base_prices": {
+                "lifetime_membership": 9125000,
+                "one_year_credit": 989000,
+                "six_months_credit": 489000,
+                "three_months_credit": 289000,
+                "one_month_credit": 99000,
+                "two_years_credit": 1978000
+            },
+            "discount_percent": {
+                "lifetime_membership": 79,
+                "one_year_credit": 10,
+                "six_months_credit": 0,
+                "three_months_credit": 0,
+                "one_month_credit": 0,
+                "two_years_credit": 29
+            },
+            "discount_prices": {
+                "lifetime_membership": 1995000,
+                "one_year_credit": 895000,
+                "six_months_credit": 489000,
+                "three_months_credit": 289000,
+                "one_month_credit": 99000,
+                "two_years_credit": 1395000
+            },
+            "usd": {
+                "lifetime_membership": 85.81,
+                "one_year_credit": 38.56,
+                "six_months_credit": 21.34,
+                "three_months_credit": 12.46,
+                "one_month_credit": 4.99,
+                "two_years_credit": 59.87
+            },
+            "base_usd": {
+                "lifetime_membership": 392.48,
+                "one_year_credit": 42.54,
+                "six_months_credit": 21.34,
+                "three_months_credit": 12.46,
+                "one_month_credit": 4.99,
+                "two_years_credit": 84.89
+            }
+        },
+        "AFFVN": {
+            "lang": "vi",
+            "currency": "vnd",
+            "base_prices": {
+                "lifetime_membership": 9125000,
+                "one_year_credit": 989000,
+                "six_months_credit": 489000,
+                "three_months_credit": 289000,
+                "one_month_credit": 99000,
+                "two_years_credit": 1978000
+            },
+            "discount_percent": {
+                "lifetime_membership": 79,
+                "one_year_credit": 10,
+                "six_months_credit": 0,
+                "three_months_credit": 0,
+                "one_month_credit": 0,
+                "two_years_credit": 29
+            },
+            "discount_prices": {
+                "lifetime_membership": 1995000,
+                "one_year_credit": 895000,
+                "six_months_credit": 489000,
+                "three_months_credit": 289000,
+                "one_month_credit": 99000,
+                "two_years_credit": 1395000
+            },
+            "usd": {
+                "lifetime_membership": 85.81,
+                "one_year_credit": 38.56,
+                "six_months_credit": 21.34,
+                "three_months_credit": 12.46,
+                "one_month_credit": 4.99,
+                "two_years_credit": 59.87
+            },
+            "base_usd": {
+                "lifetime_membership": 392.48,
+                "one_year_credit": 42.54,
+                "six_months_credit": 21.34,
+                "three_months_credit": 12.46,
+                "one_month_credit": 4.99,
+                "two_years_credit": 84.89
+            }
+        },
+        "BDSEACTH": {
+            "lang": "th",
+            "currency": "thb",
+            "base_prices": {
+                "lifetime_membership": 14865,
+                "one_year_credit": 1599,
+                "six_months_credit": 1599,
+                "three_months_credit": 519,
+                "one_month_credit": 199
+            },
+            "discount_percent": {
+                "lifetime_membership": 79,
+                "one_year_credit": 50,
+                "six_months_credit": 50,
+                "three_months_credit": 10,
+                "one_month_credit": 10
+            },
+            "discount_prices": {
+                "lifetime_membership": 2973,
+                "one_year_credit": 799,
+                "six_months_credit": 799,
+                "three_months_credit": 439,
+                "one_month_credit": 169
+            }
+        },
+        "BASEJA": {
+            "lang": "ja",
+            "currency": "jpy",
+            "base_prices": {
+                "lifetime_membership": 54900,
+                "one_year_credit": 5900,
+                "six_months_credit": 3666,
+                "three_months_credit": 1509,
+                "one_month_credit": 538
+            },
+            "discount_percent": {
+                "lifetime_membership": 79,
+                "one_year_credit": 10,
+                "six_months_credit": 0,
+                "three_months_credit": 0,
+                "one_month_credit": 0
+            },
+            "discount_prices": {
+                "lifetime_membership": 10980,
+                "one_year_credit": 5900,
+                "six_months_credit": 3666,
+                "three_months_credit": 1509,
+                "one_month_credit": 538
+            }
+        },
+        "BASEID": {
+            "lang": "id",
+            "currency": "Rp",
+            "base_prices": {
+                "lifetime_membership": 5470080,
+                "one_year_credit": 588000,
+                "six_months_credit": 588000,
+                "three_months_credit": 178000,
+                "one_month_credit": 178000
+            },
+            "discount_percent": {
+                "lifetime_membership": 0,
+                "one_year_credit": 0,
+                "six_months_credit": 0,
+                "three_months_credit": 0,
+                "one_month_credit": 0
+            },
+            "discount_prices": {
+                "lifetime_membership": 5470080,
+                "one_year_credit": 588000,
+                "six_months_credit": 588000,
+                "three_months_credit": 178000,
+                "one_month_credit": 178000
+            },
+            "usd": {
+                "lifetime_membership": 340.65,
+                "one_year_credit": 36.62,
+                "six_months_credit": 36.62,
+                "three_months_credit": 11.05,
+                "one_month_credit": 11.05
+            },
+            "base_usd": {
+                "lifetime_membership": 340.65,
+                "one_year_credit": 36.62,
+                "six_months_credit": 36.62,
+                "three_months_credit": 11.05,
+                "one_month_credit": 11.05
+            }
+        },
+        "BASEIN": {
+            "lang": "hi",
+            "currency": "inr",
+            "base_prices": {
+                "lifetime_membership": 25899,
+                "one_year_credit": 3599,
+                "six_months_credit": 3599,
+                "three_months_credit": 1199,
+                "one_month_credit": 499
+            },
+            "discount_percent": {
+                "lifetime_membership": 0,
+                "one_year_credit": 0,
+                "six_months_credit": 0,
+                "three_months_credit": 0,
+                "one_month_credit": 0
+            },
+            "discount_prices": {
+                "lifetime_membership": 25899,
+                "one_year_credit": 3599,
+                "six_months_credit": 3599,
+                "three_months_credit": 1199,
+                "one_month_credit": 499
+            },
+            "usd": {
+                "lifetime_membership": 340.65,
+                "one_year_credit": 47.35,
+                "six_months_credit": 47.35,
+                "three_months_credit": 15.77,
+                "one_month_credit": 6.56
+            },
+            "base_usd": {
+                "lifetime_membership": 340.65,
+                "one_year_credit": 47.35,
+                "six_months_credit": 47.35,
+                "three_months_credit": 15.77,
+                "one_month_credit": 6.56
+            }
+        },
+        "GLOBAL": {
+            "lang": "en",
+            "currency": "usd",
+            "base_prices": {
+                "lifetime_membership": 494.99,
+                "one_year_credit": 74.99,
+                "six_months_credit": 33.99,
+                "three_months_credit": 13.99,
+                "one_month_credit": 5.99
+            },
+            "discount_percent": {
+                "lifetime_membership": 79,
+                "one_year_credit": 40,
+                "six_months_credit": 0,
+                "three_months_credit": 0,
+                "one_month_credit": 0
+            },
+            "discount_prices": {
+                "lifetime_membership": 98.99,
+                "one_year_credit": 44.99,
+                "six_months_credit": 33.99,
+                "three_months_credit": 13.99,
+                "one_month_credit": 5.99
+            }
+        },
+        "GLOBALAFF": {
+            "lang": "en",
+            "currency": "usd",
+            "base_prices": {
+                "lifetime_membership": 494.99,
+                "one_year_credit": 74.9,
+                "six_months_credit": 33.99,
+                "three_months_credit": 13.99,
+                "one_month_credit": 5.99
+            },
+            "discount_percent": {
+                "lifetime_membership": 79,
+                "one_year_credit": 40,
+                "six_months_credit": 0,
+                "three_months_credit": 0,
+                "one_month_credit": 0
+            },
+            "discount_prices": {
+                "lifetime_membership": 98.99,
+                "one_year_credit": 44.99,
+                "six_months_credit": 33.99,
+                "three_months_credit": 13.99,
+                "one_month_credit": 5.99
+            }
+        },
+        "BASEUS": {
+            "lang": "en",
+            "currency": "usd",
+            "base_prices": {
+                "lifetime_membership": 494.99,
+                "one_year_credit": 74.99,
+                "six_months_credit": 33.99,
+                "three_months_credit": 25.99,
+                "one_month_credit": 11.99
+            },
+            "discount_percent": {
+                "lifetime_membership": 79,
+                "one_year_credit": 0,
+                "six_months_credit": 0,
+                "three_months_credit": 0,
+                "one_month_credit": 0
+            },
+            "discount_prices": {
+                "lifetime_membership": 98.99,
+                "one_year_credit": 74.99,
+                "six_months_credit": 33.99,
+                "three_months_credit": 25.99,
+                "one_month_credit": 11.99
+            }
+        },
+        "BASEBR": {
+            "lang": "br",
+            "currency": "brl",
+            "base_prices": {
+                "lifetime_membership": 2674.98,
+                "one_year_credit": 234.89,
+                "six_months_credit": 183.69,
+                "three_months_credit": 73.89,
+                "one_month_credit": 31.89
+            },
+            "discount_percent": {
+                "lifetime_membership": 0,
+                "one_year_credit": 0,
+                "six_months_credit": 0,
+                "three_months_credit": 0,
+                "one_month_credit": 0
+            },
+            "discount_prices": {
+                "lifetime_membership": 2674.98,
+                "one_year_credit": 234.89,
+                "six_months_credit": 183.69,
+                "three_months_credit": 73.89,
+                "one_month_credit": 31.89
+            }
+        },
+        "INFVN": {
+            "lang": "vi",
+            "currency": "vnd",
+            "base_prices": {
+                "lifetime_membership": 9125000,
+                "one_year_credit": 989000,
+                "six_months_credit": 489000,
+                "three_months_credit": 289000,
+                "one_month_credit": 99000,
+                "two_years_credit": 1978000
+            },
+            "discount_percent": {
+                "lifetime_membership": 79,
+                "one_year_credit": 10,
+                "six_months_credit": 0,
+                "three_months_credit": 0,
+                "one_month_credit": 0,
+                "two_years_credit": 29
+            },
+            "discount_prices": {
+                "lifetime_membership": 1995000,
+                "one_year_credit": 895000,
+                "six_months_credit": 489000,
+                "three_months_credit": 289000,
+                "one_month_credit": 99000,
+                "two_years_credit": 1395000
+            },
+            "usd": {
+                "lifetime_membership": 85.81,
+                "one_year_credit": 38.56,
+                "six_months_credit": 21.34,
+                "three_months_credit": 12.46,
+                "one_month_credit": 4.99,
+                "two_years_credit": 59.87
+            },
+            "base_usd": {
+                "lifetime_membership": 392.48,
+                "one_year_credit": 42.54,
+                "six_months_credit": 21.34,
+                "three_months_credit": 12.46,
+                "one_month_credit": 4.99,
+                "two_years_credit": 84.89
+            }
+        },
+        "INFID": {
+            "lang": "id",
+            "currency": "Rp",
+            "base_prices": {
+                "lifetime_membership": 5470080,
+                "one_year_credit": 588000,
+                "six_months_credit": 588000,
+                "three_months_credit": 178000,
+                "one_month_credit": 178000
+            },
+            "discount_percent": {
+                "lifetime_membership": 0,
+                "one_year_credit": 0,
+                "six_months_credit": 0,
+                "three_months_credit": 0,
+                "one_month_credit": 0
+            },
+            "discount_prices": {
+                "lifetime_membership": 5470080,
+                "one_year_credit": 588000,
+                "six_months_credit": 588000,
+                "three_months_credit": 178000,
+                "one_month_credit": 178000
+            },
+            "usd": {
+                "lifetime_membership": 340.65,
+                "one_year_credit": 36.62,
+                "six_months_credit": 36.62,
+                "three_months_credit": 11.05,
+                "one_month_credit": 11.05
+            },
+            "base_usd": {
+                "lifetime_membership": 340.65,
+                "one_year_credit": 36.62,
+                "six_months_credit": 36.62,
+                "three_months_credit": 11.05,
+                "one_month_credit": 11.05
+            }
+        },
+        "INFIN": {
+            "lang": "hi",
+            "currency": "inr",
+            "base_prices": {
+                "lifetime_membership": 25899,
+                "one_year_credit": 3599,
+                "six_months_credit": 3599,
+                "three_months_credit": 1199,
+                "one_month_credit": 499
+            },
+            "discount_percent": {
+                "lifetime_membership": 0,
+                "one_year_credit": 0,
+                "six_months_credit": 0,
+                "three_months_credit": 0,
+                "one_month_credit": 0
+            },
+            "discount_prices": {
+                "lifetime_membership": 25899,
+                "one_year_credit": 3599,
+                "six_months_credit": 3599,
+                "three_months_credit": 1199,
+                "one_month_credit": 499
+            },
+            "usd": {
+                "lifetime_membership": 340.65,
+                "one_year_credit": 47.35,
+                "six_months_credit": 47.35,
+                "three_months_credit": 15.77,
+                "one_month_credit": 6.56
+            },
+            "base_usd": {
+                "lifetime_membership": 340.65,
+                "one_year_credit": 47.35,
+                "six_months_credit": 47.35,
+                "three_months_credit": 15.77,
+                "one_month_credit": 6.56
+            }
+        },
+        "INFJA": {
+            "lang": "ja",
+            "currency": "jpy",
+            "base_prices": {
+                "lifetime_membership": 54900,
+                "one_year_credit": 5900,
+                "six_months_credit": 3666,
+                "three_months_credit": 1509,
+                "one_month_credit": 538
+            },
+            "discount_percent": {
+                "lifetime_membership": 79,
+                "one_year_credit": 0,
+                "six_months_credit": 0,
+                "three_months_credit": 0,
+                "one_month_credit": 0
+            },
+            "discount_prices": {
+                "lifetime_membership": 10980,
+                "one_year_credit": 5900,
+                "six_months_credit": 3666,
+                "three_months_credit": 1950,
+                "one_month_credit": 900
+            }
+        },
+        "INFJPN1JA": {
+            "lang": "ja",
+            "currency": "jpy",
+            "base_prices": {
+                "lifetime_membership": 54900,
+                "one_year_credit": 5900,
+                "six_months_credit": 3666,
+                "three_months_credit": 1509,
+                "one_month_credit": 538
+            },
+            "discount_percent": {
+                "lifetime_membership": 80,
+                "one_year_credit": 20,
+                "six_months_credit": 0,
+                "three_months_credit": 0,
+                "one_month_credit": 0
+            },
+            "discount_prices": {
+                "lifetime_membership": 10980,
+                "one_year_credit": 4720,
+                "six_months_credit": 3666,
+                "three_months_credit": 1950,
+                "one_month_credit": 900
+            }
+        },
+        "INFOFRESH": {
+            "lang": "ja",
+            "currency": "jpy",
+            "base_prices": {
+                "lifetime_membership": 54900,
+                "one_year_credit": 5900,
+                "six_months_credit": 3666,
+                "three_months_credit": 1509,
+                "one_month_credit": 538
+            },
+            "discount_percent": {
+                "lifetime_membership": 80,
+                "one_year_credit": 20,
+                "six_months_credit": 0,
+                "three_months_credit": 0,
+                "one_month_credit": 0
+            },
+            "discount_prices": {
+                "lifetime_membership": 10980,
+                "one_year_credit": 4720,
+                "six_months_credit": 3666,
+                "three_months_credit": 1950,
+                "one_month_credit": 900
+            }
+        },
+        "SSENSEI": {
+            "lang": "ja",
+            "currency": "jpy",
+            "base_prices": {
+                "lifetime_membership": 54900,
+                "one_year_credit": 5900,
+                "six_months_credit": 3666,
+                "three_months_credit": 1509,
+                "one_month_credit": 538
+            },
+            "discount_percent": {
+                "lifetime_membership": 80,
+                "one_year_credit": 20,
+                "six_months_credit": 0,
+                "three_months_credit": 0,
+                "one_month_credit": 0
+            },
+            "discount_prices": {
+                "lifetime_membership": 10980,
+                "one_year_credit": 4720,
+                "six_months_credit": 3666,
+                "three_months_credit": 1950,
+                "one_month_credit": 900
+            }
+        },
+        "INFINFOJA": {
+            "lang": "ja",
+            "currency": "jpy",
+            "base_prices": {
+                "lifetime_membership": 54900,
+                "one_year_credit": 5900,
+                "six_months_credit": 3666,
+                "three_months_credit": 1509,
+                "one_month_credit": 538
+            },
+            "discount_percent": {
+                "lifetime_membership": 80,
+                "one_year_credit": 20,
+                "six_months_credit": 0,
+                "three_months_credit": 0,
+                "one_month_credit": 0
+            },
+            "discount_prices": {
+                "lifetime_membership": 10980,
+                "one_year_credit": 4720,
+                "six_months_credit": 3666,
+                "three_months_credit": 1950,
+                "one_month_credit": 900
+            }
+        },
+        "INFSUMSJA": {
+            "lang": "ja",
+            "currency": "jpy",
+            "base_prices": {
+                "lifetime_membership": 54900,
+                "one_year_credit": 5900,
+                "six_months_credit": 3666,
+                "three_months_credit": 1509,
+                "one_month_credit": 538
+            },
+            "discount_percent": {
+                "lifetime_membership": 80,
+                "one_year_credit": 20,
+                "six_months_credit": 0,
+                "three_months_credit": 0,
+                "one_month_credit": 0
+            },
+            "discount_prices": {
+                "lifetime_membership": 10980,
+                "one_year_credit": 4720,
+                "six_months_credit": 3666,
+                "three_months_credit": 1950,
+                "one_month_credit": 900
+            }
+        },
+        "INFEN": {
+            "lang": "en",
+            "currency": "usd",
+            "base_prices": {
+                "lifetime_membership": 494.99,
+                "one_year_credit": 74.99,
+                "six_months_credit": 33.99,
+                "three_months_credit": 13.99,
+                "one_month_credit": 5.99
+            },
+            "discount_percent": {
+                "lifetime_membership": 79,
+                "one_year_credit": 40,
+                "six_months_credit": 0,
+                "three_months_credit": 0,
+                "one_month_credit": 0
+            },
+            "discount_prices": {
+                "lifetime_membership": 98.99,
+                "one_year_credit": 44.99,
+                "six_months_credit": 33.99,
+                "three_months_credit": 13.99,
+                "one_month_credit": 5.99
+            }
+        },
+        "INFES": {
+            "lang": "en",
+            "currency": "usd",
+            "base_prices": {
+                "lifetime_membership": 494.99,
+                "one_year_credit": 74.99,
+                "six_months_credit": 33.99,
+                "three_months_credit": 13.99,
+                "one_month_credit": 5.99
+            },
+            "discount_percent": {
+                "lifetime_membership": 79,
+                "one_year_credit": 40,
+                "six_months_credit": 0,
+                "three_months_credit": 0,
+                "one_month_credit": 0
+            },
+            "discount_prices": {
+                "lifetime_membership": 98.99,
+                "one_year_credit": 44.99,
+                "six_months_credit": 33.99,
+                "three_months_credit": 13.99,
+                "one_month_credit": 5.99
+            }
+        },
+        "INFBR": {
+            "lang": "br",
+            "currency": "brl",
+            "base_prices": {
+                "lifetime_membership": 2674.98,
+                "one_year_credit": 234.89,
+                "six_months_credit": 183.69,
+                "three_months_credit": 73.89,
+                "one_month_credit": 31.89
+            },
+            "discount_percent": {
+                "lifetime_membership": 0,
+                "one_year_credit": 0,
+                "six_months_credit": 0,
+                "three_months_credit": 0,
+                "one_month_credit": 0
+            },
+            "discount_prices": {
+                "lifetime_membership": 2674.98,
+                "one_year_credit": 234.89,
+                "six_months_credit": 183.69,
+                "three_months_credit": 73.89,
+                "one_month_credit": 31.89
+            }
+        },
+        "STUDENTVN": {
+            "lang": "vi",
+            "currency": "vnd",
+            "base_prices": {
+                "lifetime_membership": 9125000,
+                "one_year_credit": 989000,
+                "six_months_credit": 489000,
+                "three_months_credit": 289000,
+                "one_month_credit": 99000,
+                "two_years_credit": 1978000
+            },
+            "discount_percent": {
+                "lifetime_membership": 79,
+                "one_year_credit": 10,
+                "six_months_credit": 0,
+                "three_months_credit": 0,
+                "one_month_credit": 0,
+                "two_years_credit": 29
+            },
+            "discount_prices": {
+                "lifetime_membership": 1995000,
+                "one_year_credit": 895000,
+                "six_months_credit": 489000,
+                "three_months_credit": 289000,
+                "one_month_credit": 99000,
+                "two_years_credit": 1395000
+            },
+            "usd": {
+                "lifetime_membership": 85.81,
+                "one_year_credit": 38.56,
+                "six_months_credit": 21.34,
+                "three_months_credit": 12.46,
+                "one_month_credit": 4.99,
+                "two_years_credit": 59.87
+            },
+            "base_usd": {
+                "lifetime_membership": 392.48,
+                "one_year_credit": 42.54,
+                "six_months_credit": 21.34,
+                "three_months_credit": 12.46,
+                "one_month_credit": 4.99,
+                "two_years_credit": 84.89
+            }
+        },
+        "STUDENTID": {
+            "lang": "id",
+            "currency": "Rp",
+            "base_prices": {
+                "lifetime_membership": 5470080,
+                "one_year_credit": 588000,
+                "six_months_credit": 588000,
+                "three_months_credit": 178000,
+                "one_month_credit": 178000
+            },
+            "discount_percent": {
+                "lifetime_membership": 0,
+                "one_year_credit": 0,
+                "six_months_credit": 0,
+                "three_months_credit": 0,
+                "one_month_credit": 0
+            },
+            "discount_prices": {
+                "lifetime_membership": 5470080,
+                "one_year_credit": 588000,
+                "six_months_credit": 588000,
+                "three_months_credit": 178000,
+                "one_month_credit": 178000
+            },
+            "usd": {
+                "lifetime_membership": 340.65,
+                "one_year_credit": 36.62,
+                "six_months_credit": 36.62,
+                "three_months_credit": 11.05,
+                "one_month_credit": 11.05
+            },
+            "base_usd": {
+                "lifetime_membership": 340.65,
+                "one_year_credit": 36.62,
+                "six_months_credit": 36.62,
+                "three_months_credit": 11.05,
+                "one_month_credit": 11.05
+            }
+        },
+        "STUDENTJA": {
+            "lang": "ja",
+            "currency": "jpy",
+            "base_prices": {
+                "lifetime_membership": 54900,
+                "one_year_credit": 5900,
+                "six_months_credit": 3666,
+                "three_months_credit": 1509,
+                "one_month_credit": 538
+            },
+            "discount_percent": {
+                "lifetime_membership": 79,
+                "one_year_credit": 0,
+                "six_months_credit": 0,
+                "three_months_credit": 0,
+                "one_month_credit": 0
+            },
+            "discount_prices": {
+                "lifetime_membership": 10980,
+                "one_year_credit": 5900,
+                "six_months_credit": 3666,
+                "three_months_credit": 1950,
+                "one_month_credit": 900
+            }
+        },
+        "STUDENTEN": {
+            "lang": "en",
+            "currency": "usd",
+            "base_prices": {
+                "lifetime_membership": 494.99,
+                "one_year_credit": 74.99,
+                "six_months_credit": 33.99,
+                "three_months_credit": 13.99,
+                "one_month_credit": 5.99
+            },
+            "discount_percent": {
+                "lifetime_membership": 79,
+                "one_year_credit": 40,
+                "six_months_credit": 0,
+                "three_months_credit": 0,
+                "one_month_credit": 0
+            },
+            "discount_prices": {
+                "lifetime_membership": 98.99,
+                "one_year_credit": 44.99,
+                "six_months_credit": 33.99,
+                "three_months_credit": 13.99,
+                "one_month_credit": 5.99
+            }
+        },
+        "STUDENTIN": {
+            "lang": "hi",
+            "currency": "inr",
+            "base_prices": {
+                "lifetime_membership": 25899,
+                "one_year_credit": 3599,
+                "six_months_credit": 3599,
+                "three_months_credit": 1199,
+                "one_month_credit": 499
+            },
+            "discount_percent": {
+                "lifetime_membership": 0,
+                "one_year_credit": 0,
+                "six_months_credit": 0,
+                "three_months_credit": 0,
+                "one_month_credit": 0
+            },
+            "discount_prices": {
+                "lifetime_membership": 25899,
+                "one_year_credit": 3599,
+                "six_months_credit": 3599,
+                "three_months_credit": 1199,
+                "one_month_credit": 499
+            },
+            "usd": {
+                "lifetime_membership": 340.65,
+                "one_year_credit": 47.35,
+                "six_months_credit": 47.35,
+                "three_months_credit": 15.77,
+                "one_month_credit": 6.56
+            },
+            "base_usd": {
+                "lifetime_membership": 340.65,
+                "one_year_credit": 47.35,
+                "six_months_credit": 47.35,
+                "three_months_credit": 15.77,
+                "one_month_credit": 6.56
+            }
+        },
+        "APPVI": {
+            "lang": "vi",
+            "currency": "vnd",
+            "base_prices": {
+                "lifetime_membership": 9125000,
+                "one_year_credit": 989000,
+                "six_months_credit": 489000,
+                "three_months_credit": 289000,
+                "one_month_credit": 99000,
+                "two_years_credit": 1978000
+            },
+            "discount_percent": {
+                "lifetime_membership": 79,
+                "one_year_credit": 10,
+                "six_months_credit": 0,
+                "three_months_credit": 0,
+                "one_month_credit": 0,
+                "two_years_credit": 29
+            },
+            "discount_prices": {
+                "lifetime_membership": 1995000,
+                "one_year_credit": 895000,
+                "six_months_credit": 489000,
+                "three_months_credit": 289000,
+                "one_month_credit": 99000,
+                "two_years_credit": 1395000
+            },
+            "usd": {
+                "lifetime_membership": 85.81,
+                "one_year_credit": 38.56,
+                "six_months_credit": 21.34,
+                "three_months_credit": 12.46,
+                "one_month_credit": 4.99,
+                "two_years_credit": 59.87
+            },
+            "base_usd": {
+                "lifetime_membership": 392.48,
+                "one_year_credit": 42.54,
+                "six_months_credit": 21.34,
+                "three_months_credit": 12.46,
+                "one_month_credit": 4.99,
+                "two_years_credit": 84.89
+            }
+        },
+        "BD": {
+            "lang": "vi",
+            "currency": "vnd",
+            "base_prices": {
+                "lifetime_membership": 9125000,
+                "one_year_credit": 989000,
+                "six_months_credit": 489000,
+                "three_months_credit": 289000,
+                "one_month_credit": 99000,
+                "two_years_credit": 1978000
+            },
+            "discount_percent": {
+                "lifetime_membership": 79,
+                "one_year_credit": 10,
+                "six_months_credit": 0,
+                "three_months_credit": 0,
+                "one_month_credit": 0,
+                "two_years_credit": 29
+            },
+            "discount_prices": {
+                "lifetime_membership": 1995000,
+                "one_year_credit": 895000,
+                "six_months_credit": 489000,
+                "three_months_credit": 289000,
+                "one_month_credit": 99000,
+                "two_years_credit": 1395000
+            },
+            "usd": {
+                "lifetime_membership": 85.81,
+                "one_year_credit": 38.56,
+                "six_months_credit": 21.34,
+                "three_months_credit": 12.46,
+                "one_month_credit": 4.99,
+                "two_years_credit": 59.87
+            },
+            "base_usd": {
+                "lifetime_membership": 392.48,
+                "one_year_credit": 42.54,
+                "six_months_credit": 21.34,
+                "three_months_credit": 12.46,
+                "one_month_credit": 4.99,
+                "two_years_credit": 84.89
+            }
+        },
+        "TELVI01": {
+            "lang": "vi",
+            "currency": "vnd",
+            "base_prices": {
+                "lifetime_membership": 9125000,
+                "one_year_credit": 989000,
+                "six_months_credit": 489000,
+                "three_months_credit": 289000,
+                "one_month_credit": 99000,
+                "two_years_credit": 1978000
+            },
+            "discount_percent": {
+                "lifetime_membership": 79,
+                "one_year_credit": 10,
+                "six_months_credit": 0,
+                "three_months_credit": 0,
+                "one_month_credit": 0,
+                "two_years_credit": 29
+            },
+            "discount_prices": {
+                "lifetime_membership": 1995000,
+                "one_year_credit": 895000,
+                "six_months_credit": 489000,
+                "three_months_credit": 289000,
+                "one_month_credit": 99000,
+                "two_years_credit": 1395000
+            },
+            "usd": {
+                "lifetime_membership": 85.81,
+                "one_year_credit": 38.56,
+                "six_months_credit": 21.34,
+                "three_months_credit": 12.46,
+                "one_month_credit": 4.99,
+                "two_years_credit": 59.87
+            },
+            "base_usd": {
+                "lifetime_membership": 392.48,
+                "one_year_credit": 42.54,
+                "six_months_credit": 21.34,
+                "three_months_credit": 12.46,
+                "one_month_credit": 4.99,
+                "two_years_credit": 84.89
+            }
+        },
+        "BDUNYTH": {
+            "lang": "th",
+            "currency": "thb",
+            "base_prices": {
+                "lifetime_membership": 14865,
+                "one_year_credit": 1599,
+                "six_months_credit": 1599,
+                "three_months_credit": 519,
+                "one_month_credit": 199
+            },
+            "discount_percent": {
+                "lifetime_membership": 79,
+                "one_year_credit": 20,
+                "six_months_credit": 50,
+                "three_months_credit": 25,
+                "one_month_credit": 25
+            },
+            "discount_prices": {
+                "lifetime_membership": 2973,
+                "one_year_credit": 1289,
+                "six_months_credit": 799,
+                "three_months_credit": 389,
+                "one_month_credit": 149
+            }
+        },
+        "VNSNP": {
+            "lang": "vi",
+            "currency": "vnd",
+            "base_prices": {
+                "lifetime_membership": 9125000,
+                "one_year_credit": 989000,
+                "six_months_credit": 489000,
+                "three_months_credit": 289000,
+                "one_month_credit": 99000,
+                "two_years_credit": 1978000
+            },
+            "discount_percent": {
+                "lifetime_membership": 79,
+                "one_year_credit": 10,
+                "six_months_credit": 0,
+                "three_months_credit": 0,
+                "one_month_credit": 0,
+                "two_years_credit": 29
+            },
+            "discount_prices": {
+                "lifetime_membership": 1995000,
+                "one_year_credit": 895000,
+                "six_months_credit": 489000,
+                "three_months_credit": 289000,
+                "one_month_credit": 99000,
+                "two_years_credit": 1395000
+            },
+            "usd": {
+                "lifetime_membership": 85.81,
+                "one_year_credit": 38.56,
+                "six_months_credit": 21.34,
+                "three_months_credit": 12.46,
+                "one_month_credit": 4.99,
+                "two_years_credit": 59.87
+            },
+            "base_usd": {
+                "lifetime_membership": 392.48,
+                "one_year_credit": 42.54,
+                "six_months_credit": 21.34,
+                "three_months_credit": 12.46,
+                "one_month_credit": 4.99,
+                "two_years_credit": 84.89
+            }
+        },
+        "EMAVIEM": {
+            "lang": "vi",
+            "currency": "vnd",
+            "base_prices": {
+                "lifetime_membership": 9125000,
+                "one_year_credit": 989000,
+                "six_months_credit": 489000,
+                "three_months_credit": 289000,
+                "one_month_credit": 99000,
+                "two_years_credit": 1978000
+            },
+            "discount_percent": {
+                "lifetime_membership": 79,
+                "one_year_credit": 10,
+                "six_months_credit": 0,
+                "three_months_credit": 0,
+                "one_month_credit": 0,
+                "two_years_credit": 29
+            },
+            "discount_prices": {
+                "lifetime_membership": 1995000,
+                "one_year_credit": 895000,
+                "six_months_credit": 489000,
+                "three_months_credit": 289000,
+                "one_month_credit": 99000,
+                "two_years_credit": 1395000
+            },
+            "usd": {
+                "lifetime_membership": 85.81,
+                "one_year_credit": 38.56,
+                "six_months_credit": 21.34,
+                "three_months_credit": 12.46,
+                "one_month_credit": 4.99,
+                "two_years_credit": 59.87
+            },
+            "base_usd": {
+                "lifetime_membership": 392.48,
+                "one_year_credit": 42.54,
+                "six_months_credit": 21.34,
+                "three_months_credit": 12.46,
+                "one_month_credit": 4.99,
+                "two_years_credit": 84.89
+            }
+        },
+        "EMAVIHO": {
+            "lang": "vi",
+            "currency": "vnd",
+            "base_prices": {
+                "lifetime_membership": 9125000,
+                "one_year_credit": 989000,
+                "six_months_credit": 489000,
+                "three_months_credit": 289000,
+                "one_month_credit": 99000,
+                "two_years_credit": 1978000
+            },
+            "discount_percent": {
+                "lifetime_membership": 79,
+                "one_year_credit": 10,
+                "six_months_credit": 0,
+                "three_months_credit": 0,
+                "one_month_credit": 0,
+                "two_years_credit": 29
+            },
+            "discount_prices": {
+                "lifetime_membership": 1995000,
+                "one_year_credit": 895000,
+                "six_months_credit": 489000,
+                "three_months_credit": 289000,
+                "one_month_credit": 99000,
+                "two_years_credit": 1395000
+            },
+            "usd": {
+                "lifetime_membership": 85.81,
+                "one_year_credit": 38.56,
+                "six_months_credit": 21.34,
+                "three_months_credit": 12.46,
+                "one_month_credit": 4.99,
+                "two_years_credit": 59.87
+            },
+            "base_usd": {
+                "lifetime_membership": 392.48,
+                "one_year_credit": 42.54,
+                "six_months_credit": 21.34,
+                "three_months_credit": 12.46,
+                "one_month_credit": 4.99,
+                "two_years_credit": 84.89
+            }
+        },
+        "EMAVIWE": {
+            "lang": "vi",
+            "currency": "vnd",
+            "base_prices": {
+                "lifetime_membership": 9125000,
+                "one_year_credit": 989000,
+                "six_months_credit": 489000,
+                "three_months_credit": 289000,
+                "one_month_credit": 99000,
+                "two_years_credit": 1978000
+            },
+            "discount_percent": {
+                "lifetime_membership": 79,
+                "one_year_credit": 10,
+                "six_months_credit": 0,
+                "three_months_credit": 0,
+                "one_month_credit": 0,
+                "two_years_credit": 29
+            },
+            "discount_prices": {
+                "lifetime_membership": 1995000,
+                "one_year_credit": 895000,
+                "six_months_credit": 489000,
+                "three_months_credit": 289000,
+                "one_month_credit": 99000,
+                "two_years_credit": 1395000
+            },
+            "usd": {
+                "lifetime_membership": 85.81,
+                "one_year_credit": 38.56,
+                "six_months_credit": 21.34,
+                "three_months_credit": 12.46,
+                "one_month_credit": 4.99,
+                "two_years_credit": 59.87
+            },
+            "base_usd": {
+                "lifetime_membership": 392.48,
+                "one_year_credit": 42.54,
+                "six_months_credit": 21.34,
+                "three_months_credit": 12.46,
+                "one_month_credit": 4.99,
+                "two_years_credit": 84.89
+            }
+        },
+        "TELVIGOOGLE": {
+            "lang": "vi",
+            "currency": "vnd",
+            "base_prices": {
+                "lifetime_membership": 9125000,
+                "one_year_credit": 989000,
+                "six_months_credit": 489000,
+                "three_months_credit": 289000,
+                "one_month_credit": 99000,
+                "two_years_credit": 1978000
+            },
+            "discount_percent": {
+                "lifetime_membership": 79,
+                "one_year_credit": 20,
+                "six_months_credit": 10,
+                "three_months_credit": 0,
+                "one_month_credit": 0
+            },
+            "discount_prices": {
+                "lifetime_membership": 1995000,
+                "one_year_credit": 795000,
+                "six_months_credit": 439000,
+                "three_months_credit": 289000,
+                "one_month_credit": 99000
+            },
+            "usd": {
+                "lifetime_membership": 85.81,
+                "one_year_credit": 38.56,
+                "six_months_credit": 21.34,
+                "three_months_credit": 12.46,
+                "one_month_credit": 4.99,
+                "two_years_credit": 59.87
+            },
+            "base_usd": {
+                "lifetime_membership": 392.48,
+                "one_year_credit": 42.54,
+                "six_months_credit": 21.34,
+                "three_months_credit": 12.46,
+                "one_month_credit": 4.99,
+                "two_years_credit": 84.89
+            }
+        },
+        "NEWYEAREVE": {
+            "lang": "vi",
+            "currency": "vnd",
+            "base_prices": {
+                "lifetime_membership": 9125000,
+                "one_year_credit": 989000,
+                "six_months_credit": 489000,
+                "three_months_credit": 289000,
+                "one_month_credit": 99000,
+                "two_years_credit": 1978000
+            },
+            "discount_percent": {
+                "lifetime_membership": 79,
+                "one_year_credit": 20,
+                "six_months_credit": 10,
+                "three_months_credit": 0,
+                "one_month_credit": 0
+            },
+            "discount_prices": {
+                "lifetime_membership": 1995000,
+                "one_year_credit": 627000,
+                "six_months_credit": 439000,
+                "three_months_credit": 289000,
+                "one_month_credit": 99000
+            },
+            "usd": {
+                "lifetime_membership": 85.81,
+                "one_year_credit": 38.56,
+                "six_months_credit": 21.34,
+                "three_months_credit": 12.46,
+                "one_month_credit": 4.99,
+                "two_years_credit": 59.87
+            },
+            "base_usd": {
+                "lifetime_membership": 392.48,
+                "one_year_credit": 42.54,
+                "six_months_credit": 21.34,
+                "three_months_credit": 12.46,
+                "one_month_credit": 4.99,
+                "two_years_credit": 84.89
+            }
+        },
+        "EVENT": {
+            "lang": "vi",
+            "currency": "vnd",
+            "base_prices": {
+                "lifetime_membership": 9125000,
+                "one_year_credit": 989000,
+                "six_months_credit": 489000,
+                "three_months_credit": 289000,
+                "one_month_credit": 99000,
+                "two_years_credit": 1978000
+            },
+            "discount_percent": {
+                "lifetime_membership": 79,
+                "one_year_credit": 20,
+                "six_months_credit": 10,
+                "three_months_credit": 0,
+                "one_month_credit": 0
+            },
+            "discount_prices": {
+                "lifetime_membership": 1825000,
+                "one_year_credit": 689000,
+                "six_months_credit": 439000,
+                "three_months_credit": 289000,
+                "one_month_credit": 99000
+            },
+            "usd": {
+                "lifetime_membership": 85.81,
+                "one_year_credit": 38.56,
+                "six_months_credit": 21.34,
+                "three_months_credit": 12.46,
+                "one_month_credit": 4.99,
+                "two_years_credit": 59.87
+            },
+            "base_usd": {
+                "lifetime_membership": 392.48,
+                "one_year_credit": 42.54,
+                "six_months_credit": 21.34,
+                "three_months_credit": 12.46,
+                "one_month_credit": 4.99,
+                "two_years_credit": 84.89
+            }
+        },
+        "VNFRIDAY": {
+            "lang": "vi",
+            "currency": "vnd",
+            "base_prices": {
+                "lifetime_membership": 9125000,
+                "one_year_credit": 989000,
+                "six_months_credit": 489000,
+                "three_months_credit": 289000,
+                "one_month_credit": 99000,
+                "two_years_credit": 1978000
+            },
+            "discount_percent": {
+                "lifetime_membership": 79,
+                "one_year_credit": 20,
+                "six_months_credit": 10,
+                "three_months_credit": 0,
+                "one_month_credit": 0
+            },
+            "discount_prices": {
+                "lifetime_membership": 1995000,
+                "one_year_credit": 567000,
+                "six_months_credit": 439000,
+                "three_months_credit": 289000,
+                "one_month_credit": 99000
+            },
+            "usd": {
+                "lifetime_membership": 85.81,
+                "one_year_credit": 38.56,
+                "six_months_credit": 21.34,
+                "three_months_credit": 12.46,
+                "one_month_credit": 4.99,
+                "two_years_credit": 59.87
+            },
+            "base_usd": {
+                "lifetime_membership": 392.48,
+                "one_year_credit": 42.54,
+                "six_months_credit": 21.34,
+                "three_months_credit": 12.46,
+                "one_month_credit": 4.99,
+                "two_years_credit": 84.89
+            }
+        },
+        "AFFEN": {
+            "lang": "en",
+            "currency": "usd",
+            "base_prices": {
+                "lifetime_membership": 494.99,
+                "one_year_credit": 74.9,
+                "six_months_credit": 33.99,
+                "three_months_credit": 13.99,
+                "one_month_credit": 5.99
+            },
+            "discount_percent": {
+                "lifetime_membership": 79,
+                "one_year_credit": 0,
+                "six_months_credit": 0,
+                "three_months_credit": 0,
+                "one_month_credit": 0
+            },
+            "discount_prices": {
+                "lifetime_membership": 98.99,
+                "one_year_credit": 44.99,
+                "six_months_credit": 33.99,
+                "three_months_credit": 13.99,
+                "one_month_credit": 5.99
+            }
+        },
+        "AFFES": {
+            "lang": "en",
+            "currency": "usd",
+            "base_prices": {
+                "lifetime_membership": 494.99,
+                "one_year_credit": 74.9,
+                "six_months_credit": 33.99,
+                "three_months_credit": 13.99,
+                "one_month_credit": 5.99
+            },
+            "discount_percent": {
+                "lifetime_membership": 79,
+                "one_year_credit": 40,
+                "six_months_credit": 0,
+                "three_months_credit": 0,
+                "one_month_credit": 0
+            },
+            "discount_prices": {
+                "lifetime_membership": 98.99,
+                "one_year_credit": 44.99,
+                "six_months_credit": 33.99,
+                "three_months_credit": 13.99,
+                "one_month_credit": 5.99
+            }
+        },
+        "AFFBR": {
+            "lang": "br",
+            "currency": "brl",
+            "base_prices": {
+                "lifetime_membership": 2674.98,
+                "one_year_credit": 234.89,
+                "six_months_credit": 183.69,
+                "three_months_credit": 73.89,
+                "one_month_credit": 31.89
+            },
+            "discount_percent": {
+                "lifetime_membership": 0,
+                "one_year_credit": 0,
+                "six_months_credit": 0,
+                "three_months_credit": 0,
+                "one_month_credit": 0
+            },
+            "discount_prices": {
+                "lifetime_membership": 2674.98,
+                "one_year_credit": 234.89,
+                "six_months_credit": 183.69,
+                "three_months_credit": 73.89,
+                "one_month_credit": 31.89
+            }
+        },
+        "WEBENPRO": {
+            "lang": "en",
+            "currency": "usd",
+            "base_prices": {
+                "lifetime_membership": 494.99,
+                "one_year_credit": 74.99,
+                "six_months_credit": 33.99,
+                "three_months_credit": 13.99,
+                "one_month_credit": 5.99
+            },
+            "discount_percent": {
+                "lifetime_membership": 79,
+                "one_year_credit": 40,
+                "six_months_credit": 0,
+                "three_months_credit": 0,
+                "one_month_credit": 0
+            },
+            "discount_prices": {
+                "lifetime_membership": 98.99,
+                "one_year_credit": 44.99,
+                "six_months_credit": 33.99,
+                "three_months_credit": 13.99,
+                "one_month_credit": 5.99
+            }
+        },
+        "WEBINPRO": {
+            "lang": "en",
+            "currency": "usd",
+            "base_prices": {
+                "lifetime_membership": 494.99,
+                "one_year_credit": 74.99,
+                "six_months_credit": 33.99,
+                "three_months_credit": 13.99,
+                "one_month_credit": 5.99
+            },
+            "discount_percent": {
+                "lifetime_membership": 79,
+                "one_year_credit": 40,
+                "six_months_credit": 0,
+                "three_months_credit": 0,
+                "one_month_credit": 0
+            },
+            "discount_prices": {
+                "lifetime_membership": 98.99,
+                "one_year_credit": 44.99,
+                "six_months_credit": 33.99,
+                "three_months_credit": 13.99,
+                "one_month_credit": 5.99
+            }
+        },
+        "WEBIDPRO": {
+            "lang": "en",
+            "currency": "usd",
+            "base_prices": {
+                "lifetime_membership": 494.99,
+                "one_year_credit": 74.99,
+                "six_months_credit": 33.99,
+                "three_months_credit": 13.99,
+                "one_month_credit": 5.99
+            },
+            "discount_percent": {
+                "lifetime_membership": 79,
+                "one_year_credit": 40,
+                "six_months_credit": 0,
+                "three_months_credit": 0,
+                "one_month_credit": 0
+            },
+            "discount_prices": {
+                "lifetime_membership": 98.99,
+                "one_year_credit": 44.99,
+                "six_months_credit": 33.99,
+                "three_months_credit": 13.99,
+                "one_month_credit": 5.99
+            }
+        },
+        "WEBJAPRO": {
+            "lang": "ja",
+            "currency": "jpy",
+            "base_prices": {
+                "lifetime_membership": 54900,
+                "one_year_credit": 5900,
+                "six_months_credit": 3666,
+                "three_months_credit": 1509,
+                "one_month_credit": 538
+            },
+            "discount_percent": {
+                "lifetime_membership": 80,
+                "one_year_credit": 0,
+                "six_months_credit": 0,
+                "three_months_credit": 0,
+                "one_month_credit": 0
+            },
+            "discount_prices": {
+                "lifetime_membership": 10980,
+                "one_year_credit": 5900,
+                "six_months_credit": 3666,
+                "three_months_credit": 1950,
+                "one_month_credit": 900
+            }
+        },
+        "WEBUSPRO": {
+            "lang": "en",
+            "currency": "usd",
+            "base_prices": {
+                "lifetime_membership": 494.99,
+                "one_year_credit": 74.99,
+                "six_months_credit": 33.99,
+                "three_months_credit": 25.99,
+                "one_month_credit": 11.99
+            },
+            "discount_percent": {
+                "lifetime_membership": 79,
+                "one_year_credit": 0,
+                "six_months_credit": 0,
+                "three_months_credit": 0,
+                "one_month_credit": 0
+            },
+            "discount_prices": {
+                "lifetime_membership": 98.99,
+                "one_year_credit": 74.99,
+                "six_months_credit": 33.99,
+                "three_months_credit": 25.99,
+                "one_month_credit": 11.99
+            }
+        },
+        "WEBVIPRO": {
+            "lang": "vi",
+            "currency": "vnd",
+            "base_prices": {
+                "lifetime_membership": 9125000,
+                "one_year_credit": 989000,
+                "six_months_credit": 489000,
+                "three_months_credit": 289000,
+                "one_month_credit": 99000,
+                "two_years_credit": 1978000
+            },
+            "discount_percent": {
+                "lifetime_membership": 79,
+                "one_year_credit": 10,
+                "six_months_credit": 10,
+                "three_months_credit": 0,
+                "one_month_credit": 0
+            },
+            "discount_prices": {
+                "lifetime_membership": 1995000,
+                "one_year_credit": 895000,
+                "six_months_credit": 439000,
+                "three_months_credit": 289000,
+                "one_month_credit": 99000
+            },
+            "usd": {
+                "lifetime_membership": 85.81,
+                "one_year_credit": 38.56,
+                "six_months_credit": 21.34,
+                "three_months_credit": 12.46,
+                "one_month_credit": 4.99,
+                "two_years_credit": 59.87
+            },
+            "base_usd": {
+                "lifetime_membership": 392.48,
+                "one_year_credit": 42.54,
+                "six_months_credit": 21.34,
+                "three_months_credit": 12.46,
+                "one_month_credit": 4.99,
+                "two_years_credit": 84.89
+            }
+        },
+        "REFVI": {
+            "lang": "vi",
+            "currency": "vnd",
+            "base_prices": {
+                "lifetime_membership": 9125000,
+                "one_year_credit": 989000,
+                "six_months_credit": 489000,
+                "three_months_credit": 289000,
+                "one_month_credit": 99000,
+                "two_years_credit": 1978000
+            },
+            "discount_percent": {
+                "lifetime_membership": 79,
+                "one_year_credit": 10,
+                "six_months_credit": 0,
+                "three_months_credit": 0,
+                "one_month_credit": 0,
+                "two_years_credit": 29
+            },
+            "discount_prices": {
+                "lifetime_membership": 1995000,
+                "one_year_credit": 895000,
+                "six_months_credit": 489000,
+                "three_months_credit": 289000,
+                "one_month_credit": 99000,
+                "two_years_credit": 1395000
+            },
+            "usd": {
+                "lifetime_membership": 85.81,
+                "one_year_credit": 38.56,
+                "six_months_credit": 21.34,
+                "three_months_credit": 12.46,
+                "one_month_credit": 4.99,
+                "two_years_credit": 59.87
+            },
+            "base_usd": {
+                "lifetime_membership": 392.48,
+                "one_year_credit": 42.54,
+                "six_months_credit": 21.34,
+                "three_months_credit": 12.46,
+                "one_month_credit": 4.99,
+                "two_years_credit": 84.89
+            }
+        },
+        "INFRACHELUS": {
+            "lang": "en",
+            "currency": "usd",
+            "base_prices": {
+                "lifetime_membership": 494.99,
+                "one_year_credit": 74.99,
+                "six_months_credit": 33.99,
+                "three_months_credit": 25.99,
+                "one_month_credit": 11.99
+            },
+            "discount_percent": {
+                "lifetime_membership": 80,
+                "one_year_credit": 30,
+                "six_months_credit": 0,
+                "three_months_credit": 0,
+                "one_month_credit": 0
+            },
+            "discount_prices": {
+                "lifetime_membership": 98.99,
+                "one_year_credit": 52.99,
+                "six_months_credit": 33.99,
+                "three_months_credit": 25.99,
+                "one_month_credit": 11.99
+            }
+        },
+        "INFRACHELEN": {
+            "lang": "en",
+            "currency": "usd",
+            "base_prices": {
+                "lifetime_membership": 494.99,
+                "one_year_credit": 74.99,
+                "six_months_credit": 33.99,
+                "three_months_credit": 13.99,
+                "one_month_credit": 5.99
+            },
+            "discount_percent": {
+                "lifetime_membership": 80,
+                "one_year_credit": 30,
+                "six_months_credit": 0,
+                "three_months_credit": 0,
+                "one_month_credit": 0
+            },
+            "discount_prices": {
+                "lifetime_membership": 98.99,
+                "one_year_credit": 31.99,
+                "six_months_credit": 33.99,
+                "three_months_credit": 13.99,
+                "one_month_credit": 5.99
+            }
+        },
+        "INFRACHELVI": {
+            "lang": "vi",
+            "currency": "vnd",
+            "base_prices": {
+                "lifetime_membership": 9125000,
+                "one_year_credit": 989000,
+                "six_months_credit": 489000,
+                "three_months_credit": 289000,
+                "one_month_credit": 99000,
+                "two_years_credit": 1978000
+            },
+            "discount_percent": {
+                "lifetime_membership": 80,
+                "one_year_credit": 30,
+                "six_months_credit": 10,
+                "three_months_credit": 0,
+                "one_month_credit": 0
+            },
+            "discount_prices": {
+                "lifetime_membership": 1995000,
+                "one_year_credit": 689000,
+                "six_months_credit": 439000,
+                "three_months_credit": 289000,
+                "one_month_credit": 99000
+            },
+            "usd": {
+                "lifetime_membership": 85.81,
+                "one_year_credit": 29.78,
+                "six_months_credit": 21.34,
+                "three_months_credit": 12.46,
+                "one_month_credit": 4.99
+            },
+            "base_usd": {
+                "lifetime_membership": 392.48,
+                "one_year_credit": 42.54,
+                "six_months_credit": 21.34,
+                "three_months_credit": 12.46,
+                "one_month_credit": 4.99,
+                "two_years_credit": 84.89
+            }
+        },
+        "INFRACHELJA": {
+            "lang": "ja",
+            "currency": "jpy",
+            "base_prices": {
+                "lifetime_membership": 54900,
+                "one_year_credit": 5900,
+                "six_months_credit": 3666,
+                "three_months_credit": 1509,
+                "one_month_credit": 538
+            },
+            "discount_percent": {
+                "lifetime_membership": 80,
+                "one_year_credit": 30,
+                "six_months_credit": 0,
+                "three_months_credit": 0,
+                "one_month_credit": 0
+            },
+            "discount_prices": {
+                "lifetime_membership": 10980,
+                "one_year_credit": 4100,
+                "six_months_credit": 3666,
+                "three_months_credit": 1950,
+                "one_month_credit": 900
+            }
+        }
+    },
+    "BUY1GET1": {
+        "INFKINYJA": {
+            "method": "paypal",
+            "condition": [
+                {
+                    "membership": "lifetime_membership",
+                    "quantity": 1
+                }
+            ],
+            "promo": [
+                {
+                    "membership": "one_year_credit",
+                    "quantity": 1
+                }
+            ]
+        },
+        "INFRACHELEN": {
+            "method": "paypal",
+            "condition": [
+                {
+                    "membership": "lifetime_membership",
+                    "quantity": 1
+                }
+            ],
+            "promo": [
+                {
+                    "membership": "three_months_credit",
+                    "quantity": 1
+                }
+            ]
+        },
+        "INFRACHELUS": {
+            "method": "paypal",
+            "condition": [
+                {
+                    "membership": "lifetime_membership",
+                    "quantity": 1
+                }
+            ],
+            "promo": [
+                {
+                    "membership": "three_months_credit",
+                    "quantity": 1
+                }
+            ]
+        },
+        "INFRACHELVI": {
+            "method": "paypal",
+            "condition": [
+                {
+                    "membership": "lifetime_membership",
+                    "quantity": 1
+                }
+            ],
+            "promo": [
+                {
+                    "membership": "three_months_credit",
+                    "quantity": 1
+                }
+            ]
+        },
+        "INFRACHELJA": {
+            "method": "paypal",
+            "condition": [
+                {
+                    "membership": "lifetime_membership",
+                    "quantity": 1
+                }
+            ],
+            "promo": [
+                {
+                    "membership": "three_months_credit",
+                    "quantity": 1
+                }
+            ]
+        }
+    }
+}
