@@ -63,13 +63,13 @@ spec:
               path: /
               port: http
             periodSeconds: 30
-            timeoutSeconds: 10
+            timeoutSeconds: 5
           readinessProbe:
             httpGet:
               path: /
               port: http
             periodSeconds: 30
-            timeoutSeconds: 10
+            timeoutSeconds: 5
           env:
           {{- range $key, $val := .Values.website.variables }}
             - name: {{ $key | quote }}
