@@ -12,7 +12,7 @@ nginx:
   newnormalUri: new-normal-vietnam
   wp_url: wordpress-svc
   wp_port: 80
-  maxUploadSize: 100m
+  maxUploadSize: 100M
   cache:
     enabled: true
     name: STATIC
