@@ -791,7 +791,7 @@ class ElsaProView(BaseLandingView):
             'country': country,
             'device': 'iPhone',
             'elsa_info': ELSA_INFO,
-            'prices': self.get_prices(request),
+            'prices': self.get_prices(request),  # base on self.prefix
             'order_description': ORDER_DESCRIPTION.get(request.LANGUAGE_CODE),
             'environ': settings.ENVIRON,
             'branch_io_key': settings.BRANCH_IO_KEY,

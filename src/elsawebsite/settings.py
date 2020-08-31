@@ -412,6 +412,8 @@ URL_ELSA_CONFIG_S3 = os.getenv('URL_ELSA_CONFIG_S3')
 ELSA_CONFIG_BUCKET = 'elsa-config-staging' if DEBUG else 'elsa-config'
 CURRENCY_RATIO = 'catalog/ratio.json'
 CURRENCY_FILE = os.path.join(MAIN_DIR, 'ratio.json')
+PRICE_S3_KEY = 'website/price.json'
+PRICE_FILE = os.path.join(MAIN_DIR, 'price.json')
 REDIS_DB_FILE = os.path.join(MAIN_DIR, 'redis.db')
 REDIS_DB_HOST = os.getenv('REDIS_DB_HOST', '172.31.0.106')
 

@@ -68,7 +68,7 @@ def post_to_giaohang(client_info, crm_id):
                 "pick_address": client_info["pick_address"],
                 "pick_province": "TP. Ho Chi Minh",
                 "pick_district": "Quan Binh Thanh",
-                "pick_ward": "Phuong 22",
+                "pick_ward": "Phuong 14",
                 "pick_tel": client_info["pick_tel"],
                 "name": client_info["client_name"],
                 "province": client_info["client_city"],

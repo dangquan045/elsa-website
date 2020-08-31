@@ -1,7 +1,13 @@
+import logging
+
 from discount.models import DiscountCode, UniqueDiscountCode
 import copy
+from elsawebsite.utils import s3
+_PRICE_ = s3.price()
+if not _PRICE_:
+    logging.warning('Price is not loaded, using default')
+PACKAGES = ["lifetime_membership", "one_year_credit", "six_months_credit", "three_months_credit", "one_month_credit"]
 
-PACKAGES = ("lifetime_membership", "one_year_credit", "six_months_credit", "three_months_credit", "one_month_credit")
 NEW_PACKAGES = {
     "two_years_credit": ["one_year_credit"] * 2,
 }
@@ -53,6 +59,16 @@ ORDER_DESCRIPTION_SHORT = {
     'en': {_: _.replace('_', ' ').capitalize() for _ in PACKAGES}
 }
 
+if 'PACKAGES' not in _PRICE_:
+    _PRICE_['PACKAGES'] = PACKAGES
+PACKAGES = _PRICE_['PACKAGES']
+if 'ORDER_DESCRIPTION' not in _PRICE_:
+    _PRICE_['ORDER_DESCRIPTION'] = ORDER_DESCRIPTION
+ORDER_DESCRIPTION = _PRICE_['ORDER_DESCRIPTION']
+if 'ORDER_DESCRIPTION_SHORT' not in _PRICE_:
+    _PRICE_['ORDER_DESCRIPTION_SHORT'] = ORDER_DESCRIPTION_SHORT
+ORDER_DESCRIPTION_SHORT = _PRICE_['ORDER_DESCRIPTION_SHORT']
+
 
 def create_info_new(*price):
     """
@@ -83,7 +99,6 @@ class Plans:
         'Rp': 'BASEID',
         'brl': 'BASEBR'
     }
-
     ALL_DISCOUNT_PLAN = {
         'TELVI': {
             'lang': 'vi',
@@ -160,7 +175,18 @@ class Plans:
         },
     }
 
+    if 'DEFAULT_DISCOUNT_PLAN' not in _PRICE_:
+        _PRICE_['DEFAULT_DISCOUNT_PLAN'] = DEFAULT_DISCOUNT_PLAN
+    DEFAULT_DISCOUNT_PLAN = _PRICE_['DEFAULT_DISCOUNT_PLAN']
+    if 'ALL_DISCOUNT_PLAN' not in _PRICE_:
+        _PRICE_['ALL_DISCOUNT_PLAN'] = ALL_DISCOUNT_PLAN
+    ALL_DISCOUNT_PLAN = _PRICE_['ALL_DISCOUNT_PLAN']
+
     def __init__(self):
+        # self.register()
+        pass
+
+    def register(self):
         self.register_new_plan('INFVN', 'TELVI')
         self.register_new_plan('INFID', 'BASEID')
         self.register_new_plan('INFIN', 'BASEIN')
@@ -310,6 +336,7 @@ class DiscountFirst:
     The real price offer to user
     """
     def __init__(self, discount_code, currency):
+        s3.price()
         if discount_code not in plans.ALL_DISCOUNT_PLAN:
             if currency not in plans.DEFAULT_DISCOUNT_PLAN:
                 currency = 'vnd'
@@ -358,7 +385,6 @@ class DiscountFirst:
         _ = self.get(membership)
         if self.currency == 'usd' and 'usd' in self.plan:
             discount_price = _['usd']
-            print((100 - _['discount_percent']) , amt , discount_price)
             return 100 - (100 - _['discount_percent']) * amt / discount_price
         base_price = self.get(membership)['base_price']
         return 100 - round(100 * float(amt)/float(base_price))
@@ -444,8 +470,15 @@ class Discount:
             }]
         },
     }
+    if 'BUY1GET1' not in _PRICE_:
+        _PRICE_['BUY1GET1'] = BUY1GET1
+    BUY1GET1 = _PRICE_['BUY1GET1']
 
     def __init__(self):
+        # self.register()
+        pass
+
+    def register(self):
         self.register_new_plan('INFRACHELUS', 'INFRACHELEN')
         self.register_new_plan('INFRACHELVI', 'INFRACHELEN')
         self.register_new_plan('INFRACHELJA', 'INFRACHELEN')
@@ -455,6 +488,7 @@ class Discount:
         return self.BUY1GET1
 
     def check_buy1get1(self, discount_code, membership, quantity):
+        s3.price()
         if discount_code in self.BUY1GET1:
             condition = self.BUY1GET1[discount_code]['condition'][0]
             if membership in condition['membership'] and int(quantity) >= condition['quantity']:
