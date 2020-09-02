@@ -308,6 +308,7 @@ LANGUAGES = (
 	('hi', _('Indian')),
 	('es', _('Español')),
 	('br', _('Brazilian')),
+	('en-us', _('American')),
 )
 # AXES_BEHIND_REVERSE_PROXY = True
 
