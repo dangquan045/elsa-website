@@ -928,7 +928,7 @@
 <script>
 	{% autoescape off %}
     const prices = {{prices}};
-	const order_description = {{order_description}};
+	const order_description = {{ order_description|default:'{}' }};
 	const environ = "{{environ}}";
 	var membership = "";
 	{% endautoescape %}

@@ -58,7 +58,7 @@
 <script>
     {% autoescape off %}
     var prices = {{prices}};
-    var order_description = {{order_description}};
+    var order_description = {{ order_description|default:'{}' }};
     {% endautoescape %}
     //console.log(prices)
     var LANGUAGE_CODE = "{{LANGUAGE_CODE|default:'vi'}}";

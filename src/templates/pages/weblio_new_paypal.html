@@ -144,7 +144,7 @@
 		  AI" class="navbar-logo">
         </a>
         <ul class="navbar-nav flex-row ml-md-auto d-none d-md-flex"></ul>
-        <a class="btn btn-success text-uppercase font-weight-bold" href="javascript:;" onclick="payment.step1()" data-toggle="modal">UPGRADE TO ELSA PRO</a>
+        <a href="#js-elsa-upgrade" data-toggle="modal" class="btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp" data-wow-delay="0.5s">ELSA PRO にアップグレードする</a>
     </header>
     {%if top_sentence != '' %}
     
@@ -533,7 +533,7 @@
     <script>
         {% autoescape off %}
         const prices = {{prices}};
-        const order_description = {{order_description}};
+        const order_description = {{ order_description|default:'{}' }};
         {% endautoescape %}
         var DISCOUNT_CODE = "{{discount_code}}";
         var LEAD_SOURCE = "{{lead_source|default:''}}";
