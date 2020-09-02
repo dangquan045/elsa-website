@@ -385,7 +385,7 @@
 		  AI" class="navbar-logo">
         </a>
         <ul class="navbar-nav flex-row ml-md-auto d-none d-md-flex"></ul>
-        <a class="btn btn-success text-uppercase font-weight-bold" href="javascript:;" onclick="payment.step1()" data-toggle="modal">ELSA PROにアップグレード</a>
+        <a href="#js-elsa-upgrade" data-toggle="modal" class="btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp" data-wow-delay="0.5s">ELSA PRO にアップグレードする</a>
     </header>
     <!-- https://elsanow.jp/wp-content/uploads/2020/08/background-scaled.jpg -->
     <section class="elsa-section" style="background: #112e4e url({{extra_info.section_background}}) no-repeat; background-position: center center; background-size: cover;">
@@ -406,6 +406,11 @@
                     <br>
                     英語の発音を<span class="text-success">アプリ</span>で練習しよう！
                 </h2>
+                <div class="subtitle font-weight-semibold wow fadeInDown" data-wow-delay="0.5s" style="color:#F2BB4E;">
+                    英語講師YouTuberのサマー先生のレッスンプランのもと、<br>
+                     個人レッスンを受けているような感覚で英会話の練習ができます。<br>
+                     日本の方々が楽しめるようなコンテンツが毎月更新されます。
+                 </div>
                 <div class="subtitle font-weight-semibold wow fadeInDown" data-wow-delay="0.5s" style="color:#F2BB4E;">
                    サマー先生の声でレッスンできる！
                 </div>
@@ -432,12 +437,13 @@
                 <div class="row no-gutters">
                         <div class="col-12 col-lg-4 order-lg-1 order-4">
                                 <div class="item item-1 bg-white wow fadeInLeft" data-wow-delay="0.5s">
-                                        {% if prices.discount_percent.three_months_credit %}    
-                                        <div class="elsa-sale-badge font-weight-bold text-uppercase bg-info">
-                                                
-                                            <span class="rate">{{prices.discount_percent.one_year_credit}}%</span>
-                                            オフ
-                                            
+                                        {% if prices.discount_percent.three_months_credit %}  
+                                        <div class="elsa-sale-badge elsa-sale-badge-left font-weight-bold text-uppercase bg-success">
+                                                <span class="rate"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">{{prices.discount_percent.three_months_credit}}%</font></font></span>
+                                                <font style="vertical-align: inherit;">
+                                                <font style="vertical-align: inherit;">
+                                                オフ
+                                                </font></font>
                                         </div>
                                         {% endif %}
                                         <div class="elsa-pricing-info">
@@ -557,7 +563,7 @@
                                                 </div>
                                         </div>
                                         <ul class="elsa-plan-features list-unstyled text-left">
-
+                                            <li>
                                                 <i class="elsa-icon icon-check"></i><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">
                                                 全てのサマー先生の特別レッスン
                                             </font></font></li>
@@ -876,7 +882,7 @@
     <script>
         {% autoescape off %}
         const prices = {{prices}};
-        const order_description = {{order_description}};
+        const order_description = {{ order_description|default:'{}' }};
         {% endautoescape %}
         var DISCOUNT_CODE = "{{discount_code}}";
         var LEAD_SOURCE = "{{lead_source|default:''}}";
