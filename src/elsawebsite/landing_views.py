@@ -31,7 +31,8 @@ class BaseLandingView(BaseView):
         'vi': 'vnd',
         'en': 'usd',
         'ja': 'jpy',
-        'id': 'Rp'
+        'id': 'Rp',
+        'en-us': 'usd',
     }
     prefixes = {}
     url = ''
@@ -71,6 +72,7 @@ class BaseLandingView(BaseView):
     def get_prices(self, request):
         currency = self.currencies.get(request.LANGUAGE_CODE, self.currency)
         discount_code = self.get_discount_code(request)
+        print(discount_code)
         discoun_first = DiscountFirst(discount_code, currency)
         return discoun_first.plan
 
@@ -160,7 +162,8 @@ class LandingPageDiscount(BaseLandingView):
         'id': 'INFID',
         'hi': 'INFIN',
         'es': 'INFES',
-        'br': 'INFBR'
+        'br': 'INFBR',
+        'en-us': 'INFUS',
     }
     memberships = ("lifetime_membership", "one_year_credit", "six_months_credit", "three_months_credit")
     memberships_lang = {
@@ -171,6 +174,7 @@ class LandingPageDiscount(BaseLandingView):
         'hi': ("one_year_credit", "three_months_credit", "one_month_credit"),
         'es': ("one_year_credit", "three_months_credit", "one_month_credit"),
         'br': ("one_year_credit", "three_months_credit", "one_month_credit"),
+        'en-us': ("one_year_credit", "three_months_credit", "one_month_credit"),
     }
     url = '/inf'
     extra_param = {
