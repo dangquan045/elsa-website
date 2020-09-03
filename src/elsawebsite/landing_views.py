@@ -200,6 +200,38 @@ class LandingPageStudent(LandingPageDiscount):
     }
 
 
+class LandingPageBaseInf(LandingPageDiscount):
+    get_template = 'vn/new_index_to_discount.html'
+    lead_source = "Affiliate"
+    payment_url = NO_TRACKING_PAYMENT
+    prefix = 'INFENBA'
+    prefixes = {
+        'vi': 'INFVNBA',
+        'en': 'INFENBA',
+        'ja': 'INFJABA',
+        'id': 'INFIDBA',
+        'hi': 'INFINBA',
+        'es': 'INFESBA',
+        'br': 'INFBRBA',
+        'en-us': 'INFUSBA',
+    }
+    memberships = ("lifetime_membership", "one_year_credit", "six_months_credit", "three_months_credit")
+    memberships_lang = {
+        'vi': memberships,
+        'en': ("one_year_credit", "three_months_credit", "one_month_credit"),
+        'ja': ("one_year_credit", "three_months_credit", "one_month_credit"),
+        'id': ("lifetime_membership", "one_year_credit", "three_months_credit"),
+        'hi': ("one_year_credit", "three_months_credit", "one_month_credit"),
+        'es': ("one_year_credit", "three_months_credit", "one_month_credit"),
+        'br': ("one_year_credit", "three_months_credit", "one_month_credit"),
+        'en-us': ("one_year_credit", "three_months_credit", "one_month_credit"),
+    }
+    url = '/base/inf'
+    extra_param = {
+        "show_lang": False
+    }
+
+
 class LandingPageAffiliate(LandingPageDiscount):
     lead_source = "AFF"
     prefix = 'AFFEN'

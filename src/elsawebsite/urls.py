@@ -112,6 +112,7 @@ urlpatterns += i18n_patterns(
 
 
     url(r"^inf$", landing_views.LandingPageDiscount.as_view(), name="inf"),
+    url(r"^base/inf$", landing_views.LandingPageBaseInf.as_view(), name="base_inf"),
     url(r'^promo/', include('elsawebsite.urls_promo')),
 ) + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
 
