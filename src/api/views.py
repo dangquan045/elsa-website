@@ -252,7 +252,8 @@ class FPTGetCode(SmsService):
         self.save_voucher(deal_id, voucher, phone_param)
         self.send_email(name, email, voucher_list, discount_code, 'VN')
         self.deal_cod_close_won(deal_id, voucher_list, data)
-        zoho.update_deal_on_zoho(deal_id, voucher_list)
+        # Deal COD only closed manually
+        zoho.update_deal_on_zoho(deal_id, voucher_list, method='cod')
         return HttpResponse(json.dumps(
             {'voucher': voucher}), content_type='application/json', status=200)
 

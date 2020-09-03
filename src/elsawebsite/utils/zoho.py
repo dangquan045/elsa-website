@@ -591,7 +591,7 @@ def update_lead_street(record_id, street):
 
 
 @fake_zoho
-def update_deal_on_zoho(record_id, voucher_list):
+def update_deal_on_zoho(record_id, voucher_list, method='online'):
     """
     Close Won a deal
     """
@@ -610,6 +610,15 @@ def update_deal_on_zoho(record_id, voucher_list):
             }
         ]
     }
+    if method == 'cod':
+        # Deal COD only closed manually
+        data = {
+            "data": [
+                {
+                    "Code": str(code)
+                }
+            ]
+        }
     try:
         response = requests.put(url, json=data, headers=headers)
         response = retry_put_zoho_with_new_token(response, url, data)
