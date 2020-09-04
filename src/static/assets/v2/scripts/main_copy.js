@@ -137,13 +137,14 @@ $("document").ready(function(){
         $('#apply-discount-message').hide();
         check_paypal(false, $( this ));
     });
-    $('#submit-paypal').on('click', function() {
-        if ($('#paypal-form input[name="custom"]').val() == ""){
+    $('#submit-paypal').on('click', function(e) {
+        e.preventDefault();
+        if (!$('#paypal-form input[name="custom"]').val() || !$('#paypal-form input[name="item_number"]').val()){
             check_paypal(true, $( this ));
         } else {
             $("#paypal-form").submit();
         }
-        
+        return false;
     });
     // window.vBaseScript.init();
 });

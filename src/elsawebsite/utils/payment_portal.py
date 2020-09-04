@@ -269,7 +269,7 @@ def generate_payoo_qr(amount_order, order_description, membership, name, phone, 
     }
    
     payment_expire = covert_time_delta(30, 0).strftime('%Y%m%d%H%M%S')
-    from_ship_date = covert_time_delta(0, 7).strftime('%d/%m/%Y')
+    from_ship_date = covert_time_delta(0, 1).strftime('%d/%m/%Y')
 
     session = PayooTweak.combine_info(membership, phone, email, discount_code, price_reducing_code, data_type, name,
                                       lead_source)
@@ -279,7 +279,7 @@ def generate_payoo_qr(amount_order, order_description, membership, name, phone, 
 		"ShopID": settings.PAYOO_SHOP_ID,
 		"OrderNo": order_no,
 		"FromShipDate": from_ship_date,
-		"ShipNumDay": 7,
+		"ShipNumDay": 1,
 		"Description": urllib.parse.quote_plus(f"Mã đơn hàng {crm_id} {order_description}"),
 		"CyberCash": amount_order,
 		"PaymentExpireDate": payment_expire,

@@ -1,4 +1,5 @@
 {% load i18n %} 
+{% include "pieces/loader.html" %}
 <input hidden type="text" id="crm_id" value="">
 <div class="modal fade" id="js-elsa-upgrade" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered" role="document">
@@ -115,7 +116,8 @@
         membership = $('#paypal-form input[name="item_name"]').val();
         // price = parseFloat($('#paypal-form input[name="amount"]').val())
         price = prices.usd ? prices.usd[membership] : prices.discount_prices[membership];
-        button.button('loading');
+        // button.button('loading');
+        loadingL();
         $.post(
             '/check-discount-paypal',
             {
@@ -130,13 +132,14 @@
             },
             function(data, status, xhr) {
                 // alert(data);
-                if (!is_pay) button.button('reset');
+                // if (!is_pay) button.button('reset');
+                if (!is_pay) stopLoadingL();
                 if (data['new_price']) {
-                    price_showing = prices.usd ? Math.round((data['new_price'] * prices.discount_prices[membership])/ prices.usd[membership]) : data['new_price']
+                    var price_showing = prices.usd ? Math.round((data['new_price'] * prices.discount_prices[membership])/ prices.usd[membership]) : data['new_price']
                     $('#paypal-form input[name="amount"]').val(data['new_price']);
+                    // $('#paypal-form input[name="currency_code"]').val(prices.currency.toUpperCase());
+                    // $("#total_pay").text(data['new_price'] + prices.currency.toUpperCase());
                     $("#total_pay").text(price_showing + prices.currency.toUpperCase());
-                    total_amount_discount = price - data['new_price'];
-                    // $('#paypal-form input[name="item_number"]').val(data['order_no']);
                     $('#paypal-form input[name="item_number"]').val(`${data['discount_code']}-ELSASPEAK-${data['order_no']}`);
                     $('#paypal-form input[name="custom"]').val(data['signature']);
                 }
@@ -158,9 +161,11 @@
                         $('#apply-discount-message').show();
                     }
                 }
-                if (is_pay) {
-                    $("#paypal-form").submit();
-                }
+                if (data['signature'] && data['order_no'] && data['new_price'] && data['message'] != 'Bad price') {
+                    if (is_pay) {
+                        $("#paypal-form").submit();
+                    }
+                }  
             }
         );
     }
@@ -169,12 +174,14 @@
             $('#apply-discount-message').hide();
             check_paypal(false, $( this ));
     });
-    $('#submit-paypal').on('click', function() {
-        if ($('#paypal-form input[name="custom"]').val() == ""){
+
+    $('#submit-paypal').on('click', function(e) {
+        e.preventDefault();
+        if (!$('#paypal-form input[name="custom"]').val() || !$('#paypal-form input[name="item_number"]').val()){
             check_paypal(true, $( this ));
         } else {
             $("#paypal-form").submit();
         }
-        
+        return false;
     });
 </script>
