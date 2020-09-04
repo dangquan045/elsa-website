@@ -299,7 +299,7 @@ payment.submitPaypal = function () {
 		console.log("submit payapl called");
 		$('#paypal-form').submit();
 	} else {
-		if ($('#paypal-form input[name="custom"]').val() == ""){
+		if (!$('#paypal-form input[name="custom"]').val() || !$('#paypal-form input[name="item_number"]').val()){
 			check_paypal(true, $( this ));
 		} else {
 			$("#paypal-form").submit();
