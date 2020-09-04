@@ -62,6 +62,11 @@
 		{% if captcha %}
 		<script src="https://www.google.com/recaptcha/api.js"></script>
 		{% endif %}	
+		<style>
+			#signup-btn {
+				margin: 15px 0 15px 0;
+			}
+		</style>
 </head>
 
 	<body>
@@ -143,7 +148,7 @@
 
 					<!-- email login -->
 					<div class="input-group" style="display: block; margin: auto;">
-					  <form action="/app/login" method="post">
+					  <form action="/app/login" method="post" id="login-form">
 						<input type="hidden" name="voucher" id="voucher">
 						<input type="hidden" class="server" name="server">
 						<input type="email" placeholder="Email" name="email" autofocus autocomplete="off" required="required"><br>
@@ -186,7 +191,7 @@
 						<input type="email" placeholder="Email của bạn" name="email" id="signup_email" required="required"><br>
 						<input type="email" placeholder="Xác nhận email của bạn" name="confirm_email" id="signup_conf_email" required="required"><br>
 						<input type="password" placeholder="Mật khẩu của bạn" required="required" class="password" name="password" minlength="6"><br>
-						<button class="screen-btn" type="submit" id="login-btn" onclick="registerForm()">Đăng ký</button>
+						<button class="screen-btn" type="submit" id="signup-btn" onclick="registerForm(this, event)">Đăng ký</button>
 					  </form>
 					  <a href="javascript:showLogIn();" style="font-weight: bold;">Đăng nhập</a>
 					  <p style="width: 60%; margin:auto; font-size: 80%;">Đồng ý với <a href="/terms">điều khoản của chúng tôi.</a></p>
@@ -211,13 +216,13 @@
 			</div>
 			<div class="modal-body">
 			  <div class="input-group" style="display: block; margin: auto;">
-				<form action="/passwordReset" method="post">
+				<form action="/passwordReset" method="post" id="password-form">
 				  <input type="hidden" name="pw-server" id="pw-server">
 				  <input type="email" placeholder="Email" required name="email" autofocus style="width: 100%;"><br>
 			  </div>
 			</div>
 			<div class="modal-footer">
-			  <button type="submit" class="btn btn-primary" style="width: 100%;background: linear-gradient(to left, #34c3e8, #30c774); color: white;">Gửi yêu cầu</button>
+			  <button  id="password-btn" type="submit" class="btn btn-primary" style="width: 100%;background: linear-gradient(to left, #34c3e8, #30c774); color: white;">Gửi yêu cầu</button>
 			</div>
 		  </form>
 		  </div>
@@ -238,12 +243,55 @@
 		<script src={% static "assets/js/signup.js" %}></script>
 		<!-- <script src={% static "assets/js/scripts.js" %}></script> -->
 		<script type="text/javascript">
-		function registerForm() {
+		$('#password-form').bind('submit', function (e) {
+			var button = $('#password-btn');
+
+			// Disable the submit button while evaluating if the form should be submitted
+			button.prop('disabled', true);
+			button.button('loading');
+			var valid = true;    
+
+			// TODO: Do stuff (validations, etc) here and set
+			// "valid" to false if the validation fails
+
+			if (!valid) { 
+				// Prevent form from submitting if validation failed
+				e.preventDefault();
+
+				// Reactivate the button if the form was not submitted
+				button.prop('disabled', false);
+				button.button('reset');
+			}
+		});
+		$('#login-form').bind('submit', function (e) {
+			var button = $('#login-btn');
+
+			// Disable the submit button while evaluating if the form should be submitted
+			button.prop('disabled', true);
+			button.button('loading');
+			var valid = true;    
+
+			// TODO: Do stuff (validations, etc) here and set
+			// "valid" to false if the validation fails
+
+			if (!valid) { 
+				// Prevent form from submitting if validation failed
+				e.preventDefault();
+
+				// Reactivate the button if the form was not submitted
+				button.prop('disabled', false);
+				button.button('reset');
+			}
+		});
+		function registerForm(myself, event) {
+			// 2020/09/04 hung: need to disable the button (and show loading) or user can click twice then bug: WEB-765
+			$(myself).button('loading');
 			event.preventDefault();
 			const email = document.getElementById('signup_email').value;
 			const conf_email = document.getElementById('signup_conf_email').value;
 			if (email != conf_email) {
 				alert('Email của bạn không khớp! Vui lòng nhập lại.')
+				$(myself).button('reset');
 				return;
 			}
 			const form = document.getElementById('signup-form');

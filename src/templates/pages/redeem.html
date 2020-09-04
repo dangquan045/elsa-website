@@ -128,7 +128,7 @@
           button.button('loading');
           var valid = true;    
 
-          // Do stuff (validations, etc) here and set
+          // TODO: Do stuff (validations, etc) here and set
           // "valid" to false if the validation fails
 
           if (!valid) { 
@@ -137,6 +137,7 @@
 
               // Reactivate the button if the form was not submitted
               button.prop('disabled', false);
+              button.button('reset');
           }
       });
       </script>
