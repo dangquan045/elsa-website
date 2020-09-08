@@ -93,6 +93,7 @@ class BaseLandingView(BaseView):
                                                     'lead_source': lead_source,
                                                     'currency': currency,
                                                     'memberships': memberships,
+                                                    'membership': memberships[0],
                                                     'payment_url': self.payment_url,
                                                     'elsa_info': ELSA_INFO,
                                                     **self.extra_param,
