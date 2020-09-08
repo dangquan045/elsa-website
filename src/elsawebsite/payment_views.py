@@ -106,7 +106,7 @@ class NewPayPal(BasePaymentView):
         if str(paypal_data.get('mc_currency').lower()) != str(currency):
             logger.warning('paypal currency not match')
             return False
-        if str(paypal_data.get('item_name')) != str(membership):
+        if str(paypal_data.get('item_name', '')) != str(membership):
             logger.warning('paypal membership not match')
             return False
         paypal_item_number = str(paypal_data.get('item_number')).split("-ELSASPEAK-")[-1]
@@ -134,7 +134,7 @@ class NewPayPal(BasePaymentView):
         tx = request.GET.get('tx')
         amt = two_decimal_number(request.GET.get('amt'))
         order_no = request.GET.get('item_number').split('-ELSASPEAK-')[-1]
-        membership = request.GET.get('item_name')
+        membership = request.GET.get('item_name', '')
         status = request.GET.get('st')
         currency = request.GET.get('cc').lower()
 

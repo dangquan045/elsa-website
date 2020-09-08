@@ -1126,7 +1126,7 @@
                             <div class="row" >
 								<div id="msg-err" class="col-md-12 "></div>
 							{% include "vn/payment/section/payment_info.html" %}
-							<input type="hidden" name="package_current" value="life_time">
+							<input type="hidden" name="package_current" value="{{membership|default:'life_time'}}">
 						</div>
 						<div class="row text-center buttonfinal">
 							<button type="button" class="btn buttonred btn-register" id="submit_lead" style="width: 250px;" data-loading-text="<i class='fa fa-circle-o-notch fa-spin'></i> 

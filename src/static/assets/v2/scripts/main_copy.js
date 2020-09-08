@@ -102,7 +102,8 @@ $("document").ready(function(){
         e.preventDefault();
         var a=$(this);
         t.find(".item.active").removeClass("active"),
-        $('#paypal-form input[name="os0"]').val(a.data("type")),a.addClass("active")
+        $('#paypal-form input[name="os0"]').val(a.data("type")),a.addClass("active");
+        paypal(a.data("type"));
     }),
     $("#elsa-paypal").on("click",function(){
         check_paypal(true, $(this));
