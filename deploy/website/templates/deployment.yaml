@@ -35,13 +35,13 @@ spec:
               protocol: TCP
           livenessProbe:
             httpGet:
-              path: /inf
+              path: /
               port: http
             periodSeconds: 30
             timeoutSeconds: 10
           readinessProbe:
             httpGet:
-              path: /inf
+              path: /
               port: http
             periodSeconds: 30
             timeoutSeconds: 10
