@@ -6,12 +6,6 @@ metadata:
 {{ include "website.labels" . | indent 4 }}
 data:
   elsaspeak.conf: |-
-    map $http_user_agent $ignore_ua {
-      default 0;
-      "ELB-HealthChecker/2.0" 1;
-      "kube-probe/1.14+" 1;
-    }
-    
     {{- if .Values.nginx.cache.enabled }}
     proxy_cache_path  {{ .Values.nginx.cache.config }};
     {{- end }}
@@ -27,13 +21,6 @@ data:
     {{- end }}
 
       location / {
-
-        # Dont log healthcheck from kube-probe and ALB
-        if ($ignore_ua) {
-          access_log off;
-          return 200;
-        }
-
         proxy_pass         http://{{ .Values.nginx.wp_url }}:{{ .Values.nginx.wp_port }}/{{ .Values.nginx.newnormalUri }};
         proxy_redirect     off;
         proxy_set_header   Host $host;
@@ -202,13 +189,6 @@ data:
       }
 
       location / {
-
-        # Dont log healthcheck from kube-probe and ALB
-        if ($ignore_ua) {
-          access_log off;
-          return 200;
-        }
-        
         proxy_pass         http://{{ .Values.nginx.wp_url }}:{{ .Values.nginx.wp_port }};
         proxy_redirect     off;
         proxy_set_header   Host $host;
