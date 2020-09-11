@@ -434,5 +434,8 @@ BRANCH_IO_KEY = os.getenv('BRANCH_IO_KEY')
 DOMAIN = os.getenv('DOMAIN', 'https://elsaspeak.com')
 if ELSA_STAGE == 'staging':
 	DOMAIN = os.getenv('DOMAIN', 'https://web-stag.elsanow.co')
+	CORS_ORIGIN_WHITELIST.extend([
+		'https://elsa.toponseek.com',
+	])
 if ELSA_STAGE == 'development':
 	DOMAIN = os.getenv('DOMAIN', 'http://127.0.0.1:5000')
