@@ -19,9 +19,15 @@ Hướng dẫn nhập mã:
 - Profile (hồ sơ)=> Get ELSA Pro (Học cùng ELSA PRO) => Have a Promo code? (Có mã kích hoạt?) => Nhập mã đã nhận vào và nhấn “Redeem” (kích hoạt).
 - Log out (Đăng xuất) => Log in (Đăng nhập)
 - Nhập mã thành công => Kiểm tra tại màn hình Profile (phía dưới tên người dùng, bên trái).
+Xem thêm hướng dẫn tại <a href="https://youtu.be/meXz5eh00Dg">video hướng dẫn này</a>
 
 
-Để biết thêm hướng dẫn về cách đổi mã, vui lòng xem <a href="https://youtu.be/BXlVwYhdrdE">video hướng dẫn này</a>
+2. Bạn cũng có thể nhập mã trên trang web https:/elsaspeak.com/kichhoat
+- Đăng nhập vào tài khoản ELSA bằng email/facebook => Đánh dấu tick vào ô "Tôi không phải là người máy" (Nếu bạn chưa đăng ký, bạn có thể tạo tài khoản trực tiếp ở website này bằng cách nhấp vào nút “Đăng ký”)
+- Nhập mã kích hoạt với các kí tự viết IN HOA và bấm “Redeem” → Mã được kích hoạt thành công.
+- Mở ứng dụng ELSA Speak, đăng xuất và đăng nhập lại ELSA Speak bằng email/facebook vừa kích hoạt để hệ thống cập nhật.
+- Tài khoản kích hoạt thành công (kiểm tra lại tại thẻ “Hồ sơ”)
+Xem thêm hướng dẫn tại <a href="https://youtu.be/7YmRn5y4SHU">video hướng dẫn này</a>
 
 Nếu bạn đã đăng ký ELSA PRO trực tiếp từ app và vẫn chưa hết hạn, bạn KHÔNG được kích hoạt mã ngay. Bạn phải chờ thẻ thành viên hết hạn hết hạn => tắt chức năng đăng ký tự động (>Cancel automatic subscription: https://docs.google.com/document/d/13O_FuGKCCBDh4uvrzb3iuhcx5I_2r6no_aoUaOxL4lM/edit?usp=sharing) => sau đó mới kích hoạt mã.
 
