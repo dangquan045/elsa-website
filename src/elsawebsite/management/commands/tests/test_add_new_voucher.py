@@ -11,4 +11,4 @@ class Command(BaseCommand):
         pass
 
     def handle(self, *args, **options):
-        print(BasePaymentView.gen_voucher_list('lifetime_membership', 1, 80, 'INFKINYJA', 80, method='paypal'))
+        print(BasePaymentView.gen_voucher_list('two_year_credit', 1, 80, 'INFKINYJA', 80, method='paypal'))
