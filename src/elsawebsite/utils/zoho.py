@@ -144,6 +144,12 @@ def create_lead_crm(name, phone, email, lead_source, membership,
     c_utm_campaign = query_dict.get("utm_campaign")
     c_utm_content = query_dict.get("utm_content")
     c_utm_term = query_dict.get("utm_term")
+
+    c_gender = post_data.get("Gender")
+    c_job_title = post_data.get("Job_Title")
+    c_why_elsa = post_data.get("Why_ELSA")
+    c_age = post_data.get("Age")
+    c_need = post_data.get("Need")
     c_children_name = post_data.get("children_name")
     c_children_old = post_data.get("children_old")
 
@@ -188,6 +194,11 @@ def create_lead_crm(name, phone, email, lead_source, membership,
                 "G_Matchtype": g_matchtype,
                 "GCLID_Field": g_gclid if g_gclid else gclid_field,
                 "FBCLID_Field": f_fbclid,
+                "Age": c_age,
+                "Need": c_need,
+                "Job_Title": c_job_title,
+                "Why_ELSA": c_why_elsa,
+                "Gender": c_gender,
                 "Children_Name": c_children_name,
                 "Children_Old": c_children_old,
                 "City": city,
