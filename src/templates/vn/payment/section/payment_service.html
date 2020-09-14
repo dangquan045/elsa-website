@@ -101,6 +101,114 @@
 
         }
         // end init 
+        function triggerSelectDistrict() {
+            // Fetch the preselected item, and add to the control
+            var districtSelect = $('#select2-district');
+            $.ajax({
+                type: 'GET',
+                url: `/api/locations/district?country=VN&province=${$("#select2-city option:selected").val()}`
+            }).then(function (data) {
+                // create the option and append to Select2
+                var option = new Option(data.resp[0].text, data.resp[0].id, true, true);
+                districtSelect.append(option).trigger('change');
+
+                // manually trigger the `select2:select` event
+                districtSelect.trigger({
+                    type: 'select2:select',
+                    params: {
+                        data: data.resp[0]
+                    }
+                });
+            });
+        }
+        function triggerSelectWard() {
+            // Fetch the preselected item, and add to the control
+            var wardSelect = $('#select2-ward');
+            $.ajax({
+                type: 'GET',
+                url: `/api/locations/wards?country=VN&province=${$("#select2-city option:selected").val()}&district=${$("#select2-district option:selected").val()}`
+            }).then(function (data) {
+                // create the option and append to Select2
+                var option = new Option(data.resp[0].text, data.resp[0].id, true, true);
+                wardSelect.append(option).trigger('change');
+
+                // manually trigger the `select2:select` event
+                wardSelect.trigger({
+                    type: 'select2:select',
+                    params: {
+                        data: data.resp[0]
+                    }
+                });
+            });
+        }
+        
+        function setSelectProvince() {
+            //select from province
+            $('#select2-city').select2({
+                placeholder: 'Chọn tỉnh / thành phố',
+                data: vn_provinces['provinces']
+            }).on('change', (e) => {
+                $("#city").val($("#select2-city option:selected").text());
+                $("#city_code").val($("#select2-city option:selected").val());
+                triggerSelectDistrict();
+            });   
+        }
+        function setSelectDistrict() {
+            $('#select2-district').select2({
+                placeholder: 'Chọn quận / huyện',
+                ajax: {
+                    url: function(params) {
+                        return `/api/locations/district?country=VN&province=${$("#select2-city option:selected").val()}`
+                    },
+                    data: function (params) {
+                        var query = {
+                            search: capitalize(params.term)
+                        }
+        
+                        return query;
+                    },
+                    processResults: function (data) {
+                        return {
+                            results: data.resp
+                        }
+                    }
+                        
+                }
+                }).on('change', (e) => {
+                    $("#district").val($("#select2-district option:selected").text());
+                    $("#district_code").val($("#select2-district option:selected").text());
+                    triggerSelectWard();
+            });
+        }
+        function setSelectWard() {
+            $('#select2-ward').select2({
+                placeholder: 'Chọn phường / xã',
+                ajax: {
+                    url: function(params) {
+                        return `/api/locations/wards?country=VN&province=${$("#select2-city option:selected").val()}&district=${$("#select2-district option:selected").val()}`
+                    },
+                    data: function (params) {
+                        var query = {
+                            search: capitalize(params.term)
+                        }
+
+                        return query;
+                    },
+                    processResults: function (data) {
+                        return {
+                            results: data.resp
+                        }
+                    }
+                    
+                }
+            }).on('change', (e) => {
+                $("#ward").val($("#select2-ward option:selected").text());
+            });
+        }
+
+        setSelectProvince();
+        setSelectDistrict();
+        setSelectWard();
         const API_KEY = '9e4be5e899eeac' //from pham.minh@elsanow.io from https://ipinfo.io/
         $.ajax({
             type: "GET",
@@ -141,69 +249,11 @@
                                 data: objTemp
                         }
                     });
-                
                 } else {
                     return;
                 }
             }
         });
-
-        //select from province
-        $('#select2-city').select2({
-            placeholder: 'Chọn tỉnh / thành phố',
-            data: vn_provinces['provinces']
-        }).on('change', (e) => {
-            $("#city").val($("#select2-city option:selected").text());
-            $("#city_code").val($("#select2-city option:selected").val());
-        });   
-        $('#select2-district').select2({
-            placeholder: 'Chọn quận / huyện',
-            ajax: {
-                url: function(params) {
-                    return `/api/locations/district?country=VN&province=${$("#select2-city option:selected").val()}`
-                },
-                data: function (params) {
-                    var query = {
-                        search: capitalize(params.term)
-                    }
-    
-                    return query;
-                },
-                processResults: function (data) {
-                    return {
-                        results: data.resp
-                    }
-                }
-                    
-            }
-            }).on('change', (e) => {
-                $("#district").val($("#select2-district option:selected").text());
-                $("#district_code").val($("#select2-district option:selected").text());
-        });
-        $('#select2-ward').select2({
-            placeholder: 'Chọn phường / xã',
-            ajax: {
-                url: function(params) {
-                    return `/api/locations/wards?country=VN&province=${$("#select2-city option:selected").val()}&district=${$("#select2-district option:selected").val()}`
-                },
-                data: function (params) {
-                    var query = {
-                        search: capitalize(params.term)
-                    }
-
-                    return query;
-                },
-                processResults: function (data) {
-                    return {
-                        results: data.resp
-                    }
-                }
-                
-            }
-        }).on('change', (e) => {
-            $("#ward").val($("#select2-ward option:selected").text());
-        });
-        //end 
         
         $("#discount-button").click(function () {
             $('#apply-discount-message').text('');
