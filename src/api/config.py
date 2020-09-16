@@ -16,7 +16,8 @@ prices = {
 	"one_year_credit": 34.19,
 	"six_months_credit": 21.03,
 	"three_months_credit": 12.43,
-	"one_month_credit": 7.01
+	"one_month_credit": 7.01,
+	"two_years_credit": 59.87,
 }
 
 discount = {
@@ -24,5 +25,6 @@ discount = {
 	"one_year_credit": "20",
 	"six_months_credit": "0",
 	"three_months_credit": "0",
-	"one_month_credit": "0"
+	"one_month_credit": "0",
+	"two_years_credit": "29",
 }

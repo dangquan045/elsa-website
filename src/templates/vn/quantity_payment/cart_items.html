@@ -1,6 +1,9 @@
 {% with membership='lifetime_membership' product_name='Gói trọn đời' product_price='1.995.000' %}
     {% include "vn/quantity_payment/cart_item.html" %}
 {% endwith %}
+{% with membership='two_years_credit' product_name='Gói hai năm' product_price='1395000' %}
+    {% include "vn/quantity_payment/cart_item.html" %}
+{% endwith %}
 {% with membership='one_year_credit' product_name='Gói một năm' product_price='895.000' %}
     {% include "vn/quantity_payment/cart_item.html" %}
 {% endwith %}
@@ -12,7 +15,7 @@
 {% endwith %}
 {% with membership='one_month_credit' product_name='Gói một tháng' product_price='99.000' %}
     {% include "vn/quantity_payment/cart_item.html" %}
-{% endwith %}
+{% endwith %}<!--
 {% if is_extra_member %}
 {% with membership='six_months_credit' product_name='Gói sáu tháng' product_price='489.000' %}
     {% include "vn/quantity_payment/cart_item.html" %}
@@ -24,6 +27,7 @@
     {% include "vn/quantity_payment/cart_item.html" %}
 {% endwith %}
 {% endif %}
+-->
 <style>  
     .quantity > div {
         display: inline-block;
@@ -113,6 +117,9 @@
         'one_year_credit': '{{ member_quantity.one_year_credit }}' ? parseInt('{{ member_quantity.one_year_credit }}') : (
             order && 'one_year_credit' in order  ? parseInt(order['one_year_credit']) : 0
         ),
+        'two_years_credit': '{{ member_quantity.two_years_credit }}' ? parseInt('{{ member_quantity.two_years_credit }}') : (
+            order && 'two_years_credit' in order  ? parseInt(order['two_years_credit']) : 0
+        ),
         'lifetime_membership': '{{ member_quantity.lifetime_membership }}' ? parseInt('{{ member_quantity.lifetime_membership }}') : (
             order && 'lifetime_membership' in order ? parseInt(order['lifetime_membership']) : 0
         ),
@@ -131,7 +138,8 @@
         'one_year_credit': 895000,
         'six_months_credit': 489000,
         'three_months_credit': 289000,
-        'one_month_credit': 99000
+        'one_month_credit': 99000,
+        'two_years_credit': 1395000,
     };
     function calculateTotalMoney(discount_money) {
         let temp = 0;

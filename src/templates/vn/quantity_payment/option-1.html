@@ -179,6 +179,7 @@
 											</a>
 										</label>
 									</div>
+									{% if not is_extra_member %}
 									<div class="item red-bg pg_six_months_credit" style="display: none;">
 										<input type="radio" name="price-select" id="price-3" value="six_months_credit">
 										<label for="price-3">
@@ -227,6 +228,7 @@
 											</a>
 										</label>
 									</div>
+									{% endif %}
 								</div>
 							</div>
 						</div>
@@ -603,7 +605,7 @@
 	}
 	var choosePackage = ''
 	if (order) {
-		let basePackage = ['one_month_credit','three_months_credit','six_months_credit','one_year_credit','lifetime_membership']
+		let basePackage = ['one_month_credit','three_months_credit','six_months_credit','one_year_credit','lifetime_membership', 'two_years_credit']
 		for (let o of basePackage) {
 			if (o in order) {
 				choosePackage = o

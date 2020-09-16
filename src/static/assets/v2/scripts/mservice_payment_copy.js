@@ -54,10 +54,13 @@ if (payment.membership === 'one_year_credit') {
     payment.price = payment.price || 289000;
 }else if (payment.membership === 'one_month_credit') {
     payment.price = payment.price || 99000;
+} else if (payment.membership === 'two_years_credit') {
+    payment.price = payment.price || 1395000;
 } else {
     payment.price = payment.price || 1965000;
     payment.price += payment.discount;
 }
+// TODO: throw error and push notification to admin if not payment.price
 payment.pay_price = 1995000;
 payment.orderInformation = {
     record_id: RECORD_ID,
@@ -164,6 +167,8 @@ payment.getPrice = function () {
         payment.price = payment.price || 289000;
     }else if (payment.membership === 'one_month_credit') {
         payment.price = payment.price || 99000;
+    } else if (payment.membership === 'two_years_credit') {
+        payment.price = payment.price || 1395000;
     } else {
         payment.price = payment.price || 1995000;
     }

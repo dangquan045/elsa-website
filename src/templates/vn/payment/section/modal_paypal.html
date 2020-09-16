@@ -70,6 +70,7 @@
         'six_months_credit': 'six_months',
         'three_months_credit': 'three_months',
         'one_month_credit': 'one_month',
+        'two_years_credit': 'two_years',
     }
     function newSelectMembership(package) {
         if(LANGUAGE_CODE == 'vi' || lead_source == 'AFF') {
@@ -95,6 +96,8 @@
             membership = 'one_month_credit';
         } else if (package === 'life_time') {
             membership = 'lifetime_membership';
+        } else if (package === 'two_years') {
+            membership = 'two_years_credit';
         }
 
         var e=$(this).data("type");

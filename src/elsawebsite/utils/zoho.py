@@ -294,6 +294,9 @@ def package_sold_to_membership(package_sold):
 
     elif package_sold.lower().endswith('1 tháng') or package_sold.lower() == 'one_month_credit':
         membership = 'one_month_credit'
+    
+    elif package_sold.lower().endswith('2 năm') or package_sold.lower() == 'two_years_credit':
+        membership = 'two_years_credit'
 
     return membership
 

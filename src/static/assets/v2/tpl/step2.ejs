@@ -31,6 +31,26 @@
                 </div>
             </a>
         </div>
+        <div class="col-12 col-md-6" id="two_years_credit" style="display: none;">
+            <a class="item item-info" onclick="payment.changePlan('two_years_credit')"
+               data-type="two_years_credit">
+                <div class="plan-checkbox">
+                    <i class="elsa-icon icon-check"></i>
+                </div>
+                <h4 class="subtitle font-weight-semibold mb-2">Gói ELSA PRO 2 năm</h4>
+                <div class="price clearfix">
+                    <span class="sale-price text-info font-weight-bold float-left mr-2">
+                    <span id="inner_two_year_discount_price"></span> VND</span>
+                    <span class="original-price text-secondary text-line-through float-left">
+					<span id="inner_two_year_base_price"></span> VND</span>
+                </div>
+                <div class="text font-weight-semibold mt-1">
+                    Tiết kiệm
+                    <span class="text-info"><span id="inner_two_year_percent_price"></span>%</span>
+                </div>
+
+            </a>
+        </div>
         <div class="col-12 col-md-6" id="one_year_credit" style="display: none;">
             <a class="item item-info" onclick="payment.changePlan('one_year_credit')"
                data-type="one_year_credit">
@@ -611,6 +631,12 @@
         document.getElementById('inner_one_base_price').innerHTML = convertCurrency(prices.base_prices.one_year_credit)
         document.getElementById('inner_one_percent_price').innerHTML = prices.discount_percent.one_year_credit
 
+        if(prices.discount_prices.two_years_credit) {
+            document.getElementById('inner_two_year_discount_price').innerHTML = convertCurrency(prices.discount_prices.two_years_credit)
+            document.getElementById('inner_two_year_base_price').innerHTML = convertCurrency(prices.base_prices.two_years_credit)
+            document.getElementById('inner_two_year_percent_price').innerHTML = prices.discount_percent.two_years_credit
+        }
+        
         document.getElementById('inner_six_discount_price').innerHTML = convertCurrency(prices.discount_prices.six_months_credit)
         document.getElementById('inner_six_base_price').innerHTML = convertCurrency(prices.base_prices.six_months_credit)
         document.getElementById('inner_six_percent_price').innerHTML = prices.discount_percent.six_months_credit

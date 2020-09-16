@@ -73,6 +73,7 @@ payment.init = function () {
 	payment.showPackageNextStep(membership)
 }
 payment.step1 = function (select_package, step2 = false) {
+	// console.log(select_package)
 	if (select_package === 1) {
 		payment.package = 'one_year_credit'
 	} else if (select_package === 2){
@@ -83,9 +84,12 @@ payment.step1 = function (select_package, step2 = false) {
 		payment.package = 'three_months_credit'
 	} else if (select_package === 5)  {
 		payment.package = 'one_month_credit'
+	} else if (select_package === 6)  {
+		payment.package = 'two_years_credit'
 	} else {
 		payment.package = 'lifetime_membership'
 	}
+	// console.log(payment.package)
 	if (payment.canNextToStep2() && !step2) {
 		payment.step2()
 	} else {

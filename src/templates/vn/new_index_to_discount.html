@@ -215,6 +215,41 @@
 										</div>
 									</div>
 									{% endif %}
+									{% if "two_years_credit" in memberships %}
+									<div class="row mobile" style="position: relative; z-index: 100; min-height: 20px; top: 10px;">
+										<div class="col-md-12 col-sm-12 col-xs-12" >
+											{% if prices.discount_percent.two_years_credit %}
+											<div class="elsa-sale-badge mobile-ver elsa-sale-badge-left font-weight-bold text-uppercase bg-lifetime"
+											style="background-color:#126E29!important;">
+												{% if LANGUAGE_CODE == 'vi' %}
+												{% trans "discount" %}<span class="rate">{{ prices.discount_percent.two_years_credit }}%</span>
+												{% else %}
+												<span class="rate">{{ prices.discount_percent.two_years_credit }}%</span>{% trans "discount" %}
+												{% endif %}
+											</div>
+											{% endif %}
+										</div>
+									</div>
+									<!-- one-year -->
+									<div class="row mobile mobile-info" style="position: relative; top: 10px;margin-bottom: 30px;">
+										<div class="col-md-8 col-sm-8 col-xs-9"  style="margin-left: -10px; margin-top: -10px; margin-bottom: 20px;">
+											<div class="bottom">
+												<p style="line-height: 30px; font-size: 20px;">
+													{% trans "ELSA PRO: 2 years membership" %}
+												</p>
+												<strong style="font-size: 18px;">{{ prices.discount_prices.two_years_credit|intcomma:False|currency:prices.currency }}</strong>
+												{% if prices.discount_percent.two_years_credit %}
+												<del>{{ prices.base_prices.two_years_credit|intcomma:False }}</del><br />
+												{% endif %}
+											</div>
+										</div>
+										<div class="col-md-4 col-sm-4 col-xs-3">
+											<button onclick="newSelectMembership('two_years_credit')" type="button" class="mobile-button green" style="font-size: 20px;">
+											{% trans "BUY" %}
+											</button>
+										</div>
+									</div>
+									{% endif %}
 									{% if "one_year_credit" in memberships %}
 									<div class="row mobile" style="position: relative; z-index: 100; min-height: 20px; top: 10px;">
 										<div class="col-md-12 col-sm-12 col-xs-12" >
@@ -319,6 +354,20 @@
 											{% endif %}
 										</div>
 										{% endif %}
+										{% if "two_years_credit" in memberships %}
+										<div class="col-md-6 col-sm-6 col-xs-6" >
+											{% if prices.discount_percent.two_years_credit %}
+											<div class="elsa-sale-badge elsa-sale-badge-left font-weight-bold text-uppercase bg-lifetime">
+												{% if LANGUAGE_CODE == 'vi'%}
+												{% trans "discount" %}<span class="rate">{{ prices.discount_percent.two_years_credit }}%</span>
+												{% else %}
+												<span class="rate">{{ prices.discount_percent.two_years_credit }}%</span>{% trans "discount" %}
+												{% endif %}
+											</div>
+											{% endif %}
+										</div>
+										{% endif %}
+										{% if "one_year_credit" in memberships %}
 										<div class="col-md-6 col-sm-6 col-xs-6">
 											{% if prices.discount_percent.one_year_credit %}
 											{% if LANGUAGE_CODE == 'vi'%}
@@ -329,13 +378,14 @@
 											</div>
 											{% else %}
 											<div class="elsa-sale-badge elsa-sale-badge-right font-weight-bold text-uppercase bg-1year">
-											
+
 												<span class="rate">{{ prices.discount_percent.one_year_credit }}%</span>{% trans "discount" %}
 											
 											</div>
 											{% endif %}
 											{% endif %}
 										</div>
+										{% endif %}
 									</div>
 									<div class="row">
 										<div class="desktop">
@@ -359,6 +409,8 @@
 															{% trans "ELSA PRO: 3 months membership" %}
 														{% elif  member == "one_month_credit" %}
 															{% trans "ELSA PRO: 1 month membership" %}
+														{% elif  member == "two_years_credit" %}
+															{% trans "ELSA PRO: 2 years membership" %}
 														{% endif %}
 													</p>
 													{% if LANGUAGE_CODE == 'br' %}
@@ -381,6 +433,8 @@
 														{% trans "BUY ELSA PRO 3 MONTHS" %}
 													{% elif  member == "one_month_credit" %}
 														{% trans "BUY ELSA PRO 1 MONTH" %}
+													{% elif  member == "two_years_credit" %}
+														{% trans "BUY ELSA PRO 2 YEARs" %}
 													{% endif %}
 
 													</button>
@@ -892,6 +946,41 @@
 										</div>
 									</div>
 									{% endif %}
+									{% if "two_years_credit" in memberships %}
+									<div class="row mobile" style="position: relative; z-index: 100; min-height: 20px; top: 10px;">
+										<div class="col-md-12 col-sm-12 col-xs-12" >
+											{% if prices.discount_percent.two_years_credit %}
+											<div class="elsa-sale-badge mobile-ver elsa-sale-badge-left font-weight-bold text-uppercase bg-lifetime"
+											style="background-color:#126E29!important;">
+												{% if LANGUAGE_CODE == 'vi' %}
+												{% trans "discount" %}<span class="rate">{{ prices.discount_percent.two_years_credit }}%</span>
+												{% else %}
+												<span class="rate">{{ prices.discount_percent.two_years_credit }}%</span>{% trans "discount" %}
+												{% endif %}
+											</div>
+											{% endif %}
+										</div>
+									</div>
+									<!-- one-year -->
+									<div class="row mobile mobile-info" style="position: relative; top: 10px;margin-bottom: 30px;">
+										<div class="col-md-8 col-sm-8 col-xs-9"  style="margin-left: -10px; margin-top: -10px; margin-bottom: 20px;">
+											<div class="bottom">
+												<p style="line-height: 30px; font-size: 20px;">
+													{% trans "ELSA PRO: 2 years membership" %}
+												</p>
+												<strong style="font-size: 18px;">{{ prices.discount_prices.two_years_credit|intcomma:False|currency:prices.currency }}</strong>
+												{% if prices.discount_percent.two_years_credit %}
+												<del>{{ prices.base_prices.two_years_credit|intcomma:False }}</del><br />
+												{% endif %}
+											</div>
+										</div>
+										<div class="col-md-4 col-sm-4 col-xs-3">
+											<button onclick="newSelectMembership('two_years_credit')" type="button" class="mobile-button green" style="font-size: 20px;">
+											{% trans "BUY" %}
+											</button>
+										</div>
+									</div>
+									{% endif %}
 									{% if "one_year_credit" in memberships %}
 									<div class="row mobile" style="position: relative; z-index: 100; min-height: 20px; top: 10px;">
 										<div class="col-md-12 col-sm-12 col-xs-12" >
@@ -996,6 +1085,20 @@
 											{% endif %}
 										</div>
 										{% endif %}
+										{% if "two_years_credit" in memberships %}
+										<div class="col-md-6 col-sm-6 col-xs-6" >
+											{% if prices.discount_percent.two_years_credit %}
+											<div class="elsa-sale-badge elsa-sale-badge-left font-weight-bold text-uppercase bg-lifetime">
+												{% if LANGUAGE_CODE == 'vi'%}
+												{% trans "discount" %}<span class="rate">{{ prices.discount_percent.two_years_credit }}%</span>
+												{% else %}
+												<span class="rate">{{ prices.discount_percent.two_years_credit }}%</span>{% trans "discount" %}
+												{% endif %}
+											</div>
+											{% endif %}
+										</div>
+										{% endif %}
+										{% if "one_year_credit" in memberships %}
 										<div class="col-md-6 col-sm-6 col-xs-6">
 											{% if prices.discount_percent.one_year_credit %}
 											{% if LANGUAGE_CODE == 'vi'%}
@@ -1013,6 +1116,7 @@
 											{% endif %}
 											{% endif %}
 										</div>
+										{% endif %}
 									</div>
 									<div class="row">
 										<div class="desktop">
@@ -1036,6 +1140,8 @@
 															{% trans "ELSA PRO: 3 months membership" %}
 														{% elif  member == "one_month_credit" %}
 															{% trans "ELSA PRO: 1 month membership" %}
+														{% elif  member == "two_years_credit" %}
+															{% trans "ELSA PRO: 2 years membership" %}
 														{% endif %}
 													</p>
 													{% if LANGUAGE_CODE == 'br' %}
@@ -1058,6 +1164,8 @@
 														{% trans "BUY ELSA PRO 3 MONTHS" %}
 													{% elif  member == "one_month_credit" %}
 														{% trans "BUY ELSA PRO 1 MONTH" %}
+													{% elif  member == "two_years_credit" %}
+														{% trans "BUY ELSA PRO 2 YEARs" %}
 													{% endif %}
 
 													</button>
