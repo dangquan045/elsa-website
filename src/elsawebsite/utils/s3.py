@@ -9,7 +9,13 @@ from django.conf import settings
 from elsawebsite.utils.redis import mem_cache
 logger = logging.getLogger('logdna')
 price_cache_last_time = datetime.now().strftime('%Y%m%d-%H:%M:%S')
-price_data = {}
+with open(settings.PRICE_FILE, 'r') as _data:
+    try:
+        price_data = json.load(_data)
+    except:
+        raise
+
+
 s3 = boto3.client(
     "s3", region_name="us-west-2",
      aws_access_key_id=settings.AWS_ACCESS_KEY_ID,
@@ -18,10 +24,21 @@ s3 = boto3.client(
 
 
 def currency_ratio():
-    return {
-        'success': 1,
-        'quotes': mem_cache.hgetall("currency_ratio_quotes") or {},
-    }
+    try:
+        return {
+            'success': 1,
+            'quotes': mem_cache.hgetall("currency_ratio_quotes") or {},
+        }
+    except:
+        with open(settings.CURRENCY_FILE, 'r') as data:
+            try:
+                currency_data = json.load(data)
+                return {
+                    'success': 1,
+                    'quotes': currency_data.get('quotes', {}),
+                }
+            except:
+                raise
 
 
 def update_data():
@@ -60,7 +77,6 @@ def update_object(obj, data):
 
 
 def update_price_data():
-
     global price_cache_last_time
     global price_data
     _price_data = get_file(settings.PRICE_FILE, settings.ELSA_CONFIG_BUCKET, settings.PRICE_S3_KEY)

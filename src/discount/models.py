@@ -36,12 +36,14 @@ class DiscountCode(models.Model):
     six_months_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
     one_year_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
     lifetime_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
+    two_years_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
 
     one_month_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     three_month_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     six_months_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     one_year_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     lifetime_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    two_years_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
 
     # IF YOU WANT TO SET ALLOW METHODS (USING SPACE FOR MULTIPLE VALUES): USING FIELD allow_methods
     # IF YOU WANT TO SET NOT ALLOW METHODS (USING SPACE FOR MULTIPLE VALUES): USING FIELD not_allow_methods
@@ -150,6 +152,7 @@ class DiscountCode(models.Model):
             'three_months_credit': [self.three_month_percent, self.three_month_money],
             'one_month_credit': [self.one_month_percent, self.one_month_money],
             'lifetime_membership': [self.lifetime_percent, self.lifetime_money],
+            'two_years_credit': [self.two_years_percent, self.two_years_money],
         }
         if type(memberships) is str:
             _memberships = [memberships]
