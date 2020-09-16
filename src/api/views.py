@@ -204,14 +204,17 @@ class FPTGetCode(SmsService):
         if membership_param == 'one_year_credit':
             subprefix = '1Y'
 
-        if membership_param == 'six_months_credit':
+        elif membership_param == 'six_months_credit':
             subprefix = '6M'
 
-        if membership_param == 'three_months_credit':
+        elif membership_param == 'three_months_credit':
             subprefix = '3M'
 
-        if membership_param == 'one_month_credit':
+        elif membership_param == 'one_month_credit':
             subprefix = '1M'
+        
+        elif membership_param == 'two_years_credit':
+            subprefix = '2Y'
 
         prefix = 'TELVI01%s' % subprefix
         quantity = 1

@@ -269,6 +269,8 @@ class BasePaymentView(BaseView):
                 return 0
             elif membership == 'one_month_credit':
                 return 0
+            elif membership == 'two_years_credit':
+                return 29
 
     @staticmethod
     def conditions():
@@ -748,7 +750,7 @@ class BaseLead(BaseView):
                 'lead_source': lead_source,
                 'discount_code': discount_code,
                 'member_quantity': '{' + f'"{membership}":"1"' + '}',
-                'is_extra_member': '1' if membership not in ['lifetime_membership', 'one_year_credit'] else ''
+                'is_extra_member': '1' if membership not in ['lifetime_membership', 'one_year_credit', 'two_years_credit'] else ''
             }
             for key in param_map:
                 if query_string == '':

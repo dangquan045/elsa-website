@@ -166,6 +166,8 @@ function selectMembership(package) {
         membership = 'three_months_credit';
     } else if(package === 'one_month'){
         membership = 'one_month_credit';
+    } else if(package === 'two_years'){
+        membership = 'two_years_credit';
     }
     let map = {
         'lifetime_membership': 'life_time',
@@ -173,6 +175,7 @@ function selectMembership(package) {
         'six_months_credit': 'six_months',
         'three_months_credit': 'three_months',
         'one_month_credit': 'one_month',
+        'two_years_credit': 'two_years',
     }
     if (package in map) membership = package;
     $('#membership').val(membership);
