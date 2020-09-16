@@ -412,7 +412,7 @@ UPLOAD_MEDIA_LINK = os.getenv('UPLOAD_MEDIA_LINK')
 PRESIGNED_UPLOADING_URL = os.getenv('PRESIGNED_UPLOADING_URL')
 
 URL_ELSA_CONFIG_S3 = os.getenv('URL_ELSA_CONFIG_S3')
-ELSA_CONFIG_BUCKET = 'elsa-config-staging' if DEBUG else 'elsa-config'
+ELSA_CONFIG_BUCKET = 'elsa-config-staging' if ELSA_STAGE in ('staging', 'development') else 'elsa-config'
 CURRENCY_RATIO = 'catalog/ratio.json'
 CURRENCY_FILE = os.path.join(MAIN_DIR, 'ratio.json')
 PRICE_S3_KEY = 'website/price.json'
