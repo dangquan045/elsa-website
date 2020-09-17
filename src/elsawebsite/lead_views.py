@@ -159,7 +159,7 @@ class DiscountAPI(BaseView):
                 payoo_params = self.generate_payoo_params(new_price, order_description, data['membership'],
                                                           data['name'], data['phone'], data['email'], data['crm_id'],
                                                           data['discount_code'],
-                                                          price_reducing_code=data['voucher'],
+                                                          price_reducing_code=data['voucher'], data_type=data['type'],
                                                           lead_source=data['lead_source'],
                                                           )
             if data['method'] == 'momo':
