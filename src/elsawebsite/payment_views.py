@@ -71,6 +71,16 @@ class NewPayPal(BasePaymentView):
             page_template = 'pages/payment/new-en.html'
         return page_template
 
+    def get_name(self, customer_country):
+        if customer_country == 'VN':
+            return 'quý khách hàng'
+        elif customer_country == 'JP':
+            return ''
+        elif customer_country == 'TH':
+            return ''
+        else:
+            return 'Sir/Madam'
+
     def get_paypal_data(self, tx):
         if settings.ENVIRON == 'PROD':
             url = settings.PAYPAL_URL
@@ -189,7 +199,7 @@ class NewPayPal(BasePaymentView):
         amt = float(paypal_data['mc_gross'])
         first_name = paypal_data['first_name']
         last_name = paypal_data['last_name']
-        customer_email = paypal_data['payer_email'].replace('%40', '@')
+        customer_email = 'EMAIL'  # paypal_data['payer_email'].replace('%40', '@') can not expose user info
         customer_country = paypal_data['residence_country']
 
         try:
@@ -198,7 +208,7 @@ class NewPayPal(BasePaymentView):
         except Exception as e:
             logger.debug("unquote names failed: ", e)
 
-        name = (first_name + ' ' + last_name).replace('+', ' ')
+        name = self.get_name(customer_country)  # (first_name + ' ' + last_name).replace('+', ' ')
         page_template = self.get_template(customer_country)
 
         # voucher_list = self.list_from_dict(self.get_voucher_dict(tx))
@@ -287,7 +297,8 @@ class NewPayPal(BasePaymentView):
             except Exception as e:
                 logger.warning(f"get LeadsGlobal by crm is not found {str(e)}")
                 pass
-                
+        name = self.get_name(customer_country)
+        customer_email = 'EMAIL'
         return render(request, page_template,
                       {"voucher_list": voucher_list,
                        "customer_email": customer_email, 'name': name, 'discount_code': discount_code, 'method': 'paypal',
@@ -537,6 +548,8 @@ class PayPal(NewPayPal):
                                          'currency': 'USD',
                                          'discount_code': discount_code},
                           campaign_info={})
+        name = self.get_name(customer_country)
+        customer_email = 'EMAIL'
         return render(request, page_template,
                       {"voucher_list": voucher_list,
                        "customer_email": customer_email, 'name': name, 'discount_code': discount_code,
@@ -597,6 +610,8 @@ class PayooNotify(BasePaymentViewVN):
                               {"error_message": "Sorry, sytem timeout. Please contact us if you need support!"})
             voucher_list = self.get_voucher_list(tx)
             # voucher_list = self.list_from_dict(self.get_voucher_dict(tx), True, 'vi')
+            name = 'quý khách hàng'
+            customer_email = 'EMAIL'
             return render(request, page_template,
                           {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
                            'discount_code': discount_code})
@@ -834,6 +849,8 @@ class MomoReturn(BasePaymentViewVN):
 
             voucher_list = self.get_voucher_list(crm_id)
             # voucher_list = self.list_from_dict(self.get_voucher_dict(crm_id), True, 'vi')
+            name = 'quý khách hàng'
+            customer_email = 'EMAIL'
             return render(request, page_template,
                           {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
                            'discount_code': discount_code})
@@ -954,13 +971,16 @@ class MomoReturn(BasePaymentViewVN):
                     zoho.update_payment_deal_on_zoho(crm_id, voucher_list, 'MOMO')
                 else:
                     zoho.convert_lead_to_deal(crm_id, 'MoMo', vnd_amount, name, voucher_list)
-
+                name = 'quý khách hàng'
+                customer_email = 'EMAIL'
                 return render(request, page_template,
                               {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
                                'discount_code': discount_code})
             else:
                 voucher_list = self.get_voucher_list(crm_id)
                 # voucher_list = self.list_from_dict(self.get_voucher_dict(crm_id), True, 'vi')
+                name = 'quý khách hàng'
+                customer_email = 'EMAIL'
                 return render(request, page_template,
                               {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
                                'discount_code': discount_code})
@@ -1036,7 +1056,8 @@ class PaymentFix(BasePaymentViewVN):
             zoho.update_payment_deal_on_zoho(tx, voucher_list, method)
         else:
             zoho.convert_lead_to_deal(tx, method, vnd_amount, customer_name, voucher_list)
-
+        name = 'quý khách hàng'
+        customer_email = 'EMAIL'
         return render(request, 'pages/paypal-vn.html',
                       {"voucher_list": voucher_list, "customer_email": customer_email, 'name': customer_name,
                        'discount_code': discount_code})
