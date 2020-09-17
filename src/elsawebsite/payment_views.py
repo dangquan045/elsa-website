@@ -106,10 +106,12 @@ class NewPayPal(BasePaymentView):
         if str(paypal_data.get('mc_currency').lower()) != str(currency):
             logger.warning('paypal currency not match')
             return False
-        if str(paypal_data.get('item_name', '')) != str(membership):
-            logger.warning('paypal membership not match')
+        item_name = str(paypal_data.get('item_name', paypal_data.get('item_name1', '')))
+        if item_name != str(membership):
+            logger.warning(f'paypal membership not match')
             return False
-        paypal_item_number = str(paypal_data.get('item_number')).split("-ELSASPEAK-")[-1]
+        paypal_item_number = str(paypal_data.get('item_number', paypal_data.get('item_number1', '')))
+        paypal_item_number = paypal_item_number.split("-ELSASPEAK-")[-1]
         if paypal_item_number != str(order_no):
             logger.warning('paypal order_no not match')
             return False
@@ -142,9 +144,9 @@ class NewPayPal(BasePaymentView):
         if not signature:
             logger.warning(f'Paypal new lack of signature: {request.GET.dict()}')
             raise ValueError('No signature, need to check this case')
-        if status != 'Completed':
-            logger.warning(f'Paypal fail case uncompleted: {request.GET.dict()}')
-            return self.fail_case(request)
+        # if status != 'Completed':  # pending reason: unclaimed (unconfigured currency)
+        #         #     logger.warning(f'Paypal fail case uncompleted: {request.GET.dict()}')
+        #         #     return self.fail_case(request)
         if not paypal_data:
             logger.warning(f'empty paypal data with tx {tx}')
             return self.fail_case(request)
@@ -210,14 +212,16 @@ class NewPayPal(BasePaymentView):
         device = get_device(request)
         # user info
         amt = float(paypal_data['mc_gross'])
-        membership, currency = paypal_data['item_name'], paypal_data['mc_currency'].lower()
+        membership = paypal_data.get('item_name') or paypal_data.get('item_name1')
+        currency = paypal_data['mc_currency'].lower()
         logger.debug("membership: %s currency %s" % (membership, currency))
 
         first_name = paypal_data['first_name']
         last_name = paypal_data['last_name']
         customer_email = paypal_data['payer_email'].replace('%40', '@')
         customer_country = paypal_data['residence_country']
-        quantity = paypal_data['quantity']
+        quantity = paypal_data.get('quantity', 1)  # quantity1 - hacker can set it higher than 1?
+        # TODO: check quantity vs total
 
         try:
             first_name = urllib.parse.unquote(first_name)
