@@ -848,7 +848,8 @@ class BaseLead(BaseView):
         # global EXCHANGE_CRM_MEM
         EXCHANGE_CRM_MEM[request_id] = crm_id
         web_tracking_lead_source = self.get_web_tracking_lead_source(request_id)
-        self.save_web_tracking_lead_source(crm_id, web_tracking_lead_source)
+        if web_tracking_lead_source:
+            self.save_web_tracking_lead_source(crm_id, web_tracking_lead_source)
 
     def extra_params(self, request):
         return {}
