@@ -756,6 +756,7 @@ class ElsaProView(BaseLandingView):
     lead_source = 'homepage'
     deal_name = "App Special"
     country = 'VN'
+    web_tracking_lead_source = 'homepage'
 
     def get(self, request):
         return self._get(request)
@@ -775,7 +776,7 @@ class ElsaProView(BaseLandingView):
             self.country = 'ID'
         else:
             self.country = get_ip(request)
-        self.lead_source = request.GET.get('lead_source', self.lead_source)
+        self.web_tracking_lead_source = request.GET.get('lead_source', self.web_tracking_lead_source)
         self.prefix = self.prefix_map.get(self.country, self.prefix)
         return self.render(request, self.country)
 
@@ -786,6 +787,7 @@ class ElsaProView(BaseLandingView):
             'discount_code': self.prefix,
             'online_code': self.prefix,
             'lead_source': self.lead_source,
+            'web_tracking_lead_source': self.web_tracking_lead_source,
             'special_bogo_display': 'none !important;',
             'facebook_ids': facebook_ids(),
             'country': country,
@@ -800,6 +802,7 @@ class ElsaProView(BaseLandingView):
 
 class ReferralView(ElsaProView):
     lead_source = 'REFERRAL'
+    web_tracking_lead_source = 'REFERRAL'
     country = 'VN'
     lang = 'vi'
 
@@ -836,7 +839,7 @@ class ReferralView(ElsaProView):
             if referral_id:
                 set_lang(request, self.lang)
                 self.prefix = 'REFVI'
-                self.lead_source = f'REFERRAL_{referral_id}'
+                self.web_tracking_lead_source = f'REFERRAL_{referral_id}'
                 return self.render(request, self.country)
         # else
         return self._get(request)
@@ -851,7 +854,7 @@ class ReferralView(ElsaProView):
         if referral_id:
             set_lang(request, self.lang)
             self.prefix = 'REFVI'
-            self.lead_source = f'REFERRAL_{user_id}'
+            self.web_tracking_lead_source = f'REFERRAL_{user_id}'
             return self.render(request, self.country)
         else:
             return self._get(request)

@@ -49,19 +49,6 @@ log_cookie_all_view_function = pf.create_log_cookie_decorator_for_class(logger=l
 @log_cookie_all_view_function
 class NewPayment(BaseLeadView):
     add_payoo_param = False
-    # def get(self, request):
-    #     # To test
-    #     membership = 'lifetime_membership'
-    #     discount_code = 'TELVI'
-    #     currency = 'vnd'
-    #     lead_source = 'DEV-TEST'
-    #     name = 'Hung'
-    #     email = 'hung.vu@elsanow.io'
-    #     phone = '0814538798'
-    #     record_id = '3360854000042031850'
-    #     return self.render(request, name, email, phone, membership, lead_source, discount_code, currency, record_id,
-    #                        crm_type='LEAD')
-
     def handle_registration_form(self, request):
         return self.handle_registration_form_v2(request)
 
@@ -234,6 +221,7 @@ class DiscountAPI(BaseView):
             'crm_id': request.POST.get('crm_id', ''),
             'type': request.POST.get('type', 'LEAD'),
             'method': request.POST.get('method', ''),
+            'web_tracking_lead_source': request.POST.get('web_tracking_lead_source', ''),
         }
         return self.handle(data)
 
@@ -288,7 +276,7 @@ class DiscountAPIPaypal(DiscountAPI):
             crm_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
             # lead_fake = self.create_lead_fake(order_no, data['name'], data['phone'], data['email'], data['lead_source'],
             #                                   data['membership'], extra_crmid= 'PAYPAL')
-
+        self.save_web_tracking_lead_source(crm_id, data['web_tracking_lead_source'])
         session = payment_portal.PayPalTweak.combine_info(data['membership'], data['phone'], data['email'],
                                                           data['discount_code'], data['voucher'], data['type'],
                                                           data['name'], str(amt), data["currency"], data['lead_source'])
@@ -404,7 +392,7 @@ class PaymentDeal(BaseLead):
             if not email:
                 return HttpResponseRedirect(redirect_url)
             return self.render(request, name, email, phone, membership, lead_source, discount_code, currency, crm_id,
-                   crm_type='DEAL')
+                               crm_type='DEAL')
         else:
             logger.warning(f"Can't get deal by deal_id: {deal_id}" )
             return HttpResponseRedirect(redirect_url)
@@ -464,6 +452,7 @@ class AjaxPayment(BaseLeadView):
         name = request.POST.get('name', '')
         phone = request.POST.get('phone', '')
         lead_source = request.POST.get('lead_source', '')
+        web_tracking_lead_source = request.POST.get('web_tracking_lead_source', '')
         facebook_adset = request.POST.get('facebook_adset', '')
         discount_code = request.POST.get('discount_code', self.prefix_default)
 
@@ -519,6 +508,7 @@ class AjaxPayment(BaseLeadView):
                                           facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
                                           post_data=post_data, query_dict=query_dict, order_info=order_info, **new_param
                                           )
+            self.save_web_tracking_lead_source(crm_id, web_tracking_lead_source)
             lead.CRMID = crm_id
             try:
                 lead.save()

@@ -268,6 +268,13 @@ def get_deal_from_deal_zoho(record_id):
     return deal_info
 
 
+@fake_zoho
+def get_lead_from_deal_zoho(record_id='', deal_info={}):
+    if not deal_info:
+        deal_info = get_deal_from_deal_zoho(record_id)
+    return deal_info.get('crm_lead_id')
+
+
 def get_info_from_contact_zoho(contact_id):
     token = get_zoho_token()
     url = "https://www.zohoapis.com/crm/v2/Contacts/" + contact_id + "?fields=Email,Phone,Full_Name"
@@ -323,6 +330,17 @@ def extract_deal_info_for_sms(crm_id, deal_info):
         stage = deal_info['Stage']
         membership = package_sold_to_membership(deal_info['Package_sold'])
         return name, email, phone, membership, crm_id, stage
+    return None
+
+
+def extract_deal_info_for_tracking(deal_info):
+    if deal_info:
+        lead_source = deal_info['Lead_Source'] or ''
+        amount = float(deal_info['Amount'])
+        currency = deal_info.get('$currency_symbol', 'VND')
+        voucher_list = [deal_info.get('Code', '')]
+        lead_id = deal_info.get('crm_lead_id')
+        return lead_source, amount, currency, voucher_list, lead_id
     return None
 
 
