@@ -18,6 +18,7 @@
         },
         "en": {
             "lifetime_membership": "Lifetime membership",
+            "two_years_credit": "Two years credit",
             "one_year_credit": "One year credit",
             "six_months_credit": "Six months credit",
             "three_months_credit": "Three months credit",
@@ -66,6 +67,7 @@
         "en": {
             "lifetime_membership": "Lifetime membership",
             "one_year_credit": "One year credit",
+            "two_years_credit": "Two years credit",
             "six_months_credit": "Six months credit",
             "three_months_credit": "Three months credit",
             "one_month_credit": "One month credit"

@@ -79,9 +79,15 @@ class DiscountFirst:
 
     def get(self, membership):
         lang = self.plan['lang']
+        if membership in ORDER_DESCRIPTION.get(lang, {}):
+            order_description = ORDER_DESCRIPTION.get(lang, {})[membership]
+        else:
+            order_description = ORDER_DESCRIPTION['en'][membership]
+            logging.warning(f'Order description unavailable lang={lang} membership={membership} plan={self.plan}'
+                            f'ORDER_DESCRIPTION={ORDER_DESCRIPTION.get(lang)}')
         return {
             'membership': membership,
-            'order_description': ORDER_DESCRIPTION.get(lang, ORDER_DESCRIPTION['en'])[membership],
+            'order_description': order_description,
             'base_price': self.plan['base_prices'].get(membership, 0),
             'discount_percent': self.plan['discount_percent'].get(membership, '0'),
             'discount_price': self.plan['discount_prices'].get(membership, 0),
