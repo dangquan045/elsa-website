@@ -449,7 +449,7 @@
                                     </a>
                                 </div>
                                 <div class="col-12 col-sm-6">
-                                    <a href="https://apps.apple.com/app/apple-store/id1083804886?pt=118113862&ct={{lead_source}}&mt=8"
+                                    <a href="https://apps.apple.com/app/apple-store/id1083804886?pt=118113862&ct={{web_tracking_lead_source|default:''}}&mt=8"
                                         class="btn btn-black btn-block wow fadeInUp" data-wow-delay="0.5s">
                                         <img src="{% static "assets/v2/images/app-store.svg" %}" alt="App Store"
                                             class="img-fluid">
@@ -582,6 +582,7 @@
     <input type="hidden" name="discount_code" value="{{discount_code}}">
     <input type="hidden" name="online_code" value="{{online_code}}">
     <input type="hidden" name="lead_source" value="{{lead_source}}">
+    <input type="hidden" name="web_tracking_lead_source" value="{{web_tracking_lead_source|default:''}}">
     <input type="hidden" name="utm_source" value="{{utm_source}}">
     <footer class="elsa-footer">
         <div class="footer-info">
@@ -674,10 +675,11 @@
         var DISCOUNT_CODE = "{{discount_code|default:''}}";
         var LEAD_SOURCE = "{{lead_source|default:''}}";
         var ENVIRON = "{{environ|default:'PROD'}}";
+        var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
     </script>
     <script src="{% static 'assets/js/jquery-1.11.1.min.js' %}"></script>
     <script src="{% static "assets/v2/scripts/vendor.js" %}"></script>
-    {% if lead_source == "REFERRAL" %}
+    {% if web_tracking_lead_source == "REFERRAL" %}
     <form method="POST" id="referral_form">
         <input type="text" hidden name="user_id" value="" id="user_id">
         <input type="text" hidden name="referral_link" value="" id="referral_link">

@@ -265,13 +265,15 @@ class FPTGetCode(SmsService):
         try:
             deal_info = zoho.get_deal_from_deal_zoho(deal_id)
             if deal_info:
-                lead_source = deal_info['Lead_Source'] or ''
-                amount = float(deal_info['Amount'])
-                currency = deal_info.get('$currency_symbol', 'VND')
                 discount_code = 'TELVI'
-                if not voucher_list:
-                    voucher_list = [deal_info.get('Code', '')]
                 name, deal_email, phone, membership, crm_id, stage = zoho.extract_deal_info_for_sms(deal_id, deal_info)
+                lead_source, amount, currency, _vl, lead_id = zoho.extract_deal_info_for_tracking(deal_info)
+                if not voucher_list:
+                    voucher_list = _vl
+                web_tracking_lead_source = ''
+                if lead_id:
+                    web_tracking_lead_source = self.get_web_tracking_lead_source(lead_id)
+
                 self.save_payment(crm_id, lead_source, 'cod',
                                   user_info={'name': name, 'email': deal_email, 'phone': phone,
                                              'type': 'DEAL', 'country': 'VN'},
@@ -281,7 +283,9 @@ class FPTGetCode(SmsService):
                                                  'currency': 'USD',
                                                  'discount_code': discount_code,
                                                  'price_reducing_code': ''},
-                                  campaign_info={})
+                                  campaign_info={'web_tracking_lead_source': web_tracking_lead_source,
+                                                 'lead_id': lead_id,
+                                                 })
         except:
             pass
 

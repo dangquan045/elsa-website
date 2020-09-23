@@ -50,6 +50,7 @@ payment.package = 'lifetime_membership';
 payment.online_code = 'APPVI';
 payment.record_id = false;
 payment.lead_source = '';
+payment.web_tracking_lead_source = '';
 payment.source = '';
 payment.qr_method = ''
 payment.information = {
@@ -68,6 +69,7 @@ payment.init = function () {
 	payment.paypal_code = $('input[name=paypal_code]').val();
 	payment.online_code = $('input[name=online_code]').val();
 	payment.lead_source = $('input[name=lead_source]').val();
+	payment.web_tracking_lead_source = $('input[name=web_tracking_lead_source]').val() || payment.web_tracking_lead_source;
 	payment.source = $('input[name=utm_source]').val();
 	//TODO init package in page
 	payment.showPackageNextStep(membership)
@@ -188,6 +190,8 @@ payment.step2 = function () {
 	payment.information.membership = payment.package
 	payment.information.discount_code = payment.discount_code
 	payment.information.source = payment.source
+
+	payment.information.web_tracking_lead_source = payment.web_tracking_lead_source
 
 	var data = {
 		paypal_code: payment.paypal_code,
@@ -330,6 +334,7 @@ payment.step3 = function () {
 	payment.information.lead_source = payment.lead_source
 	payment.information.source = payment.source
 
+	payment.information.web_tracking_lead_source = payment.web_tracking_lead_source
 	// if (payment.record_id) {
 	// 	setTimeout(function () {
 	// 		popup.open('popup-step-3', '', new EJS({url: STATIC_LINK + `assets/v2/tpl/step3.ejs?v=${version}`}).render());
@@ -364,6 +369,7 @@ payment.payWithMomo = function () {
 	payment.information.lead_source = payment.lead_source
 	payment.information.source = payment.source
 
+	payment.information.web_tracking_lead_source = payment.web_tracking_lead_source
 	$.ajax({
 		type: "POST",
 		url: '/payment/ajax-payment',
@@ -380,6 +386,7 @@ payment.payWithMomo = function () {
 				type: 'LEAD',
 				membership: payment.package,
 				lead_source: payment.lead_source,
+				web_tracking_lead_source: payment.web_tracking_lead_source,
 			}
 			payment.getMomoUrl(orderInformation);
 		}
@@ -395,6 +402,7 @@ payment.payWithPayoo = function () {
 	payment.information.lead_source = payment.lead_source
 	payment.information.source = payment.source
 
+	payment.information.web_tracking_lead_source = payment.web_tracking_lead_source
 	$.ajax({
 		type: "POST",
 		url: '/payment/ajax-payment',
@@ -412,6 +420,7 @@ payment.payWithPayoo = function () {
 				type: 'LEAD',
 				membership: payment.package,
 				lead_source: payment.lead_source,
+				web_tracking_lead_source: payment.web_tracking_lead_source,
 			}
 			payment.getPayooForm(orderInformation);
 		}

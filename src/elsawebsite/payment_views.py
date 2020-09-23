@@ -1189,7 +1189,9 @@ class MomoFix(PaymentFix):
 
         return self.simple_process(request, count_discount_code_applied, price_reducing_code, membership,
                                    discount_percent,
-                                   total_amount, vnd_amount, customer_name, customer_email, phone, _type, tx)
+                                   total_amount, vnd_amount, customer_name, customer_email, phone, _type, tx,
+                                   lead_source=lead_source,
+                                   )
 
     def base_log(self, request):
         data_post = request.GET.dict()

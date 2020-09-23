@@ -69,6 +69,7 @@ payment.orderInformation = {
     phone: RECORD_PHONE,
     discount_code: DISCOUNT_CODE,
     lead_source: LEAD_SOURCE,
+    web_tracking_lead_source: WEB_TRACKING_LEAD_SOURCE,
     type: type,
     membership: MEMBERSHIP,
     momo_url: ''

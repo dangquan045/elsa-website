@@ -26,6 +26,12 @@ function check_paypal(is_pay, button) {
     } catch (error) {
         crm_id = '';
     }
+    var web_tracking_lead_source = '';
+    try {
+        web_tracking_lead_source = WEB_TRACKING_LEAD_SOURCE;
+    } catch (error) {
+        web_tracking_lead_source = payment.web_tracking_lead_source || $('input[name=web_tracking_lead_source]').val() || '';
+    }
     $.post(
         '/payment/check-discount-paypal',
         {   
@@ -34,6 +40,7 @@ function check_paypal(is_pay, button) {
             'currency':  prices.usd ? 'USD' : prices.currency,
             'discount_code': DISCOUNT_CODE,
             'lead_source': LEAD_SOURCE,
+            'web_tracking_lead_source': web_tracking_lead_source,
             'membership': membership,
             'price': price,
             'method': 'paypal'

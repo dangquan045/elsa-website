@@ -7,7 +7,7 @@ from django.http import HttpResponseRedirect, HttpResponse
 from django.shortcuts import render
 from django.utils.http import is_safe_url
 
-from api.models import SuccessPayment, ReferralPayment, Referral
+from api.models import SuccessPayment, ReferralPayment, Referral, TrackingLeadSource
 from elsawebsite.utils import email
 from django.core.mail import send_mail, get_connection
 from elsawebsite.discount_plan import DiscountFirst, DiscountSecond, BUY1GET1, Discount
@@ -46,6 +46,14 @@ log_cookie_all_view_function = pf.create_log_cookie_decorator_for_class(logger=l
 
 
 class BaseView(View):
+    @pf.run_async_in_thread
+    def save_web_tracking_lead_source(self, crm_id, web_tracking_lead_source, **kwargs):
+        TrackingLeadSource.get_or_create(crm_id=crm_id, web_tracking_lead_source=web_tracking_lead_source, **kwargs)
+
+    @staticmethod
+    def get_web_tracking_lead_source(crm_id):
+        return TrackingLeadSource.get_tracking_lead_source(crm_id)
+
     @staticmethod
     def display_discount(prefix='', currency='', lead_source=''):
         discount_codes = {'payoo': 'PAYOO50'}
@@ -430,8 +438,18 @@ class BasePaymentView(BaseView):
 
     @pf.run_async_in_thread
     def save_payment(self, crm_id, lead_source, method, user_info, payment_info, discount_info, campaign_info):
-        if lead_source.startswith('REFERRAL_'):
-            referral_id = lead_source[9:]
+        web_tracking_lead_source = campaign_info.get('web_tracking_lead_source', '')
+        if not web_tracking_lead_source:
+            lead_id = crm_id
+            if user_info.get('type') == 'DEAL':
+                lead_id = campaign_info.get('lead_id', '')
+                if not lead_id:
+                    lead_id = zoho.get_lead_from_deal_zoho(record_id=crm_id)
+                    campaign_info['lead_id'] = lead_id
+            web_tracking_lead_source = self.get_web_tracking_lead_source(lead_id)
+            campaign_info['web_tracking_lead_source'] = web_tracking_lead_source
+        if web_tracking_lead_source.startswith('REFERRAL_'):
+            referral_id = web_tracking_lead_source[9:]
             campaign_info['lead_source'] = 'REFERRAL'
             campaign_info['referral_id'] = referral_id
             try:
@@ -580,17 +598,20 @@ class BaseLead(BaseView):
         except:
             return {}
 
-    def generate_payoo_params(self, *args, **kwargs):
-        if self.add_payoo_param:
-            return payment_portal.generate_payoo_params(*args, **kwargs)
-        else:
-            return {}
-
-    def render(self, request, name, email, phone, membership, lead_source, discount_code, currency, crm_id, crm_type='LEAD'):
+    def render(self, request, name, email, phone, membership, lead_source, discount_code, currency, crm_id,
+               crm_type='LEAD',
+               ):
+        web_tracking_lead_source = request.POST.get('web_tracking_lead_source', '')
+        if web_tracking_lead_source:
+            self.save_web_tracking_lead_source(crm_id, web_tracking_lead_source)
+        # else:
+        #     if not crm_id.startswith(settings.NON_ZOHO_PREFIX):
+        #         web_tracking_lead_source = self.get_web_tracking_lead_source(crm_id)
         discount_first = self.get_first_discount_plan(membership, discount_code=discount_code, currency=currency)
         order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
         return render(request, self.post_template,
-                      {   'environ': settings.ENVIRON,
+                      {
+                          'environ': settings.ENVIRON,
                           'paypal_ID': self.paypal_ID,
                           'check_discount_url': self.check_discount_url,
                           'membership': membership,
@@ -600,17 +621,10 @@ class BaseLead(BaseView):
                           'phone': phone,
                           'record_id': crm_id,
                           'lead_source': lead_source,
+                          'web_tracking_lead_source': web_tracking_lead_source,
                           'discount_code': discount_code,
                           'is_mobile': self.is_mobile(request),
-                          'price': int(amount_order),  # TODO: remove discount to payoo, momo -> use when generate param
-                          **self.generate_payoo_params(amount_order, order_description, membership, name, phone, email,
-                                                       crm_id,
-                                                       discount_code, data_type=crm_type, lead_source=lead_source),
-                          # 'momo_url': self.generate_momo_url(crm_id, membership, amount_order,  # error! why?
-                          #                                    order_description,
-                          #                                    discount_code, email, phone,
-                          #                                    name,
-                          #                                    'LEAD', lead_source=lead_source),  # can use crm_id as record_id only one time
+                          'price': int(amount_order),
                           **self.extra_params(request),
                           'allow_discount': self.allow_discount,
                           'allow_paypal': self.allow_paypal,
@@ -685,7 +699,7 @@ class BaseLead(BaseView):
         except:
             logger.exception('Add new lead to crm fail')
             # TODO: Cronjob to add lead?
-            crm_id = f"NONZOHO-{uuid.uuid4()}"
+            crm_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
             is_fake = True
             subject_email, from_email = f'CRM ID {crm_id} nonzoho', settings.EMAIL_HOST_USER
             content_email = 'Create zoho lead fail. A fake lead record is saved to database. ' \
@@ -760,9 +774,9 @@ class BaseLead(BaseView):
             url = f'/payment/quantity-payment?{query_string}&error={message}'
             return HttpResponseRedirect(url)
 
-        request_id = f"NONZOHO-{uuid.uuid4()}"
+        request_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
         while request_id in EXCHANGE_CRM_MEM:
-            request_id = f"NONZOHO-{uuid.uuid4()}"
+            request_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
         logger.info(f'Submit form: request_id {request_id} request {request.POST.dict()}')
         search = request.POST.get('search', self.get_referrer(request))
         query_dict = self.search_to_json(search)
@@ -833,6 +847,8 @@ class BaseLead(BaseView):
     def save_exchange_info(self, request_id, crm_id):
         # global EXCHANGE_CRM_MEM
         EXCHANGE_CRM_MEM[request_id] = crm_id
+        web_tracking_lead_source = self.get_web_tracking_lead_source(request_id)
+        self.save_web_tracking_lead_source(crm_id, web_tracking_lead_source)
 
     def extra_params(self, request):
         return {}
@@ -847,11 +863,11 @@ class BaseLead(BaseView):
         currency = request.POST.get('currency', '')
         _type = request.GET.get('type', 'LEAD')
         lead_source = request.GET.get('lead_source', '')
-
         order_description, amount = self.get_amount(membership, discount_code=discount_code, currency=currency)
         try:
             return self.generate_momo_url(record_id, membership, amount, order_description,
-                                          discount_code, email, phone, name, _type, lead_source=lead_source)
+                                          discount_code, email, phone, name, _type, lead_source=lead_source,
+                                          )
         except Exception as e:
             logger.error('Exception call momo url {}'.format(e))
             return 'https://elsaspeak.com'
