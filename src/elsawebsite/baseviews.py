@@ -5,12 +5,13 @@ from urllib import parse
 from django.contrib.admin.utils import flatten
 from django.http import HttpResponseRedirect, HttpResponse
 from django.shortcuts import render
+from django.template import Template, RequestContext
 from django.utils.http import is_safe_url
 
 from api.models import SuccessPayment, ReferralPayment, Referral, TrackingLeadSource
 from elsawebsite.utils import email
 from django.core.mail import send_mail, get_connection
-from elsawebsite.discount_plan import DiscountFirst, DiscountSecond, BUY1GET1, Discount
+from elsawebsite.discount_plan import DiscountFirst, DiscountSecond, BUY1GET1, Discount, PACKAGES
 from elsawebsite.utils.province import VN_PROVINCES
 from .exception import *
 from helper import profile as pf
@@ -716,6 +717,11 @@ class BaseLead(BaseView):
         # global EXCHANGE_CRM_MEM
         email = request.POST.get('email', '')
         membership = request.POST.get('membership', 'lifetime_membership')
+        if membership not in PACKAGES:
+            logging.warning(f'membership {membership} is not correct')
+            # raise ValueError(f'membership {membership} is not correct')
+            template = Template(f"Sorry, the membership code '{membership}' is not correct")
+            return HttpResponse(template.render(RequestContext(request)))
         name = request.POST.get('name', '')
         phone = request.POST.get('phone', '')
         lead_source = request.POST.get('lead_source', self.lead_source_default)
