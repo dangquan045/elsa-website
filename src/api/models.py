@@ -730,3 +730,80 @@ class TrackingLeadSource(models.Model):
         }
         model_data['data'] = extra_info
         return cls.objects.update_or_create(defaults=model_data, **unique_data)
+
+
+class QuantityOrder(models.Model):
+    order_id = models.CharField(max_length=160)
+    crm_ids = models.TextField(null=True)  # list of crm_ids separate by comma
+    bundle = models.TextField(null=True)  # bundle code: 2 x () + 1 x ()
+    register_info = JSONField(null=True)
+    cod_info = JSONField(null=True)
+    payment_info = JSONField(null=True)
+    data = JSONField(null=True)  # extra data
+    created = models.DateTimeField(auto_now_add=True, null=True, blank=True)
+    updated = models.DateTimeField(auto_now=True, null=True, blank=True)
+
+    @classmethod
+    def get_crm_ids(cls, order_id):
+        try:
+            return cls.objects.get(order_id=order_id).crm_ids.split(',')
+        except cls.DoesNotExist:
+            return ''
+
+    @classmethod
+    def new(cls, **kwargs):
+        fields = ['order_id', 'bundle', 'register_info']
+        model_data = {key: kwargs.get(key, '') for key in fields}
+        extra_info = {
+            key: kwargs.get(key, '') for key in kwargs if key not in fields
+        }
+        model_data['data'] = extra_info
+        return cls.objects.create(**model_data)
+
+    @classmethod
+    def get_or_create(cls, **kwargs):
+        fields = ['order_id', 'bundle', 'register_info']
+        required_fields = fields
+        unique_fields = ['order_id']
+        model_data = {key: kwargs.get(key, '') for key in fields}
+        for field in required_fields:
+            if not kwargs.get(field):
+                raise ValueError(f'Missing {field}')
+        unique_data = {key: kwargs.get(key, '') for key in unique_fields}
+        extra_info = {
+            key: kwargs.get(key, '') for key in kwargs if key not in fields
+        }
+        model_data['data'] = extra_info
+        return cls.objects.get_or_create(defaults=model_data, **unique_data)
+
+    @classmethod
+    def update_or_create(cls, **kwargs):
+        fields = ['order_id', 'crm_ids']
+        required_fields = fields
+        unique_fields = ['order_id']
+        model_data = {key: kwargs.get(key, '') for key in fields}
+        for field in required_fields:
+            if not kwargs.get(field):
+                raise ValueError(f'Missing {field}')
+        unique_data = {key: kwargs.get(key, '') for key in unique_fields}
+        extra_info = {
+            key: kwargs.get(key, '') for key in kwargs if key not in fields
+        }
+        model_data['data'] = extra_info
+        return cls.objects.update_or_create(defaults=model_data, **unique_data)
+
+    @classmethod
+    def update_or_create_payment(cls, **kwargs):
+        fields = ['order_id', 'payment_info']
+        required_fields = fields
+        unique_fields = ['order_id']
+        model_data = {key: kwargs.get(key, '') for key in fields}
+        for field in required_fields:
+            if not kwargs.get(field):
+                raise ValueError(f'Missing {field}')
+        unique_data = {key: kwargs.get(key, '') for key in unique_fields}
+        extra_info = {
+            key: kwargs.get(key, '') for key in kwargs if key not in fields
+        }
+        model_data['data'] = extra_info
+        return cls.objects.update_or_create(defaults=model_data, **unique_data)

@@ -1,5 +1,8 @@
 "use strict";
 function paypal(membership) {
+    if (!membership) {
+        membership = 'lifetime_membership';
+    }
     $("#name_membership").text(order_description?order_description[membership]:membership);
     $("#price").text(prices.discount_prices[membership] + prices.currency.toUpperCase());
     $("#total_pay").text(prices.discount_prices[membership] + prices.currency.toUpperCase());
@@ -15,6 +18,10 @@ function check_paypal(is_pay, button) {
     // voucher = $('#discount-input').val();
     var voucher = '';
     var membership = $('#paypal-form input[name="item_name"]').val();
+    if (!membership) {
+        membership = 'lifetime_membership';
+        $('#paypal-form input[name="item_name"]').val(membership);
+    }
     var price = prices.usd ? prices.usd[membership] : prices.discount_prices[membership];
     $('#paypal-form input[name="amount"]').val(price);
     $('#paypal-form input[name="currency_code"]').val(prices.usd ? 'USD' : prices.currency.toUpperCase());
@@ -110,7 +117,11 @@ $("document").ready(function(){
         var a=$(this);
         t.find(".item.active").removeClass("active"),
         $('#paypal-form input[name="os0"]').val(a.data("type")),a.addClass("active");
-        paypal(a.data("type"));
+        var e=$(this).data("type");
+        if (!e) {
+            e = $(this).attr('data-type');
+        }
+        paypal(e);
     }),
     $("#elsa-paypal").on("click",function(){
         check_paypal(true, $(this));
@@ -118,22 +129,13 @@ $("document").ready(function(){
     }),
     $(".select-plan").on("click",function(){
         var e=$(this).data("type");
-        // $('#paypal-form input[name="os0"]').val(e),
-        paypal(e);
-        try {
-            membership = e;
-        } catch (error) {
-            // pass
+        if (!e) {
+            e = $(this).attr('data-type');
         }
-        
+        paypal(e);
         t.find(".item.active").removeClass("active"),
         $(".item").filter('[data-type="'+e+'"]').addClass("active")
-        // $("#js-elsa-upgrade").modal("show")
-        if (['BDSEACTH', 'BDUNYTH'].includes(DISCOUNT_CODE)) {
-            $("#js-elsa-information").modal("show")
-        } else {
-            $("#js-elsa-upgrade").modal("show")
-        }
+        $("#js-elsa-upgrade").modal("show")
     }),
     $(".btn-download").on("click",function(){
         var t="https://itunes.apple.com/us/app/elsa-speak/id1083804886";

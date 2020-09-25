@@ -1,3 +1,28 @@
+var seac_membership = "";
+$(".select-plan").on("click",function(){
+    var e=$(this).data("type");
+    if (!e) {
+        e = $(this).attr('data-type');
+    }
+    paypal(e);
+    try {
+        seac_membership = e;
+        if (!seac_membership) {
+            seac_membership = 'lifetime_membership';
+        }
+    } catch (error) {
+        var seac_membership = e;
+        if (!seac_membership) {
+            seac_membership = 'lifetime_membership';
+        }
+    }
+    
+    t.find(".item.active").removeClass("active"),
+    $(".item").filter('[data-type="'+e+'"]').addClass("active")
+    // $("#js-elsa-upgrade").modal("show")
+    $("#js-elsa-information").modal("show")
+});
+
 var payment_seac = {}
 payment_seac.information = {
     name: '',
@@ -51,7 +76,7 @@ function loading (value) {
     
 }
 $('#btn-continute').on('click', function() {
-    payment_seac.information.membership = membership
+    payment_seac.information.membership = seac_membership
     var msg_error = ''
     getDataForm()
     let err_html_messages = {

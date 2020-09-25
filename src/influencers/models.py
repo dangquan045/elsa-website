@@ -16,6 +16,12 @@ class Influencer(models.Model):
 	extra_info = JSONField(null=True, blank=True)
 	created = models.DateTimeField(auto_now_add=True)
 	updated = models.DateTimeField(auto_now=True)
+	# For global influencers
+	discount_code_map = JSONField(null=True, blank=True)
+	template_map = JSONField(null=True, blank=True)
+	promotion_map = JSONField(null=True, blank=True)
+	lead_source = models.CharField(max_length=30, default=None, null=True, blank=True)
+	promotion = models.TextField(null=True, blank=True)
 
 
 class MembershipPrice(models.Model):
@@ -28,3 +34,17 @@ class MembershipPrice(models.Model):
 	lifetime = models.DecimalField(max_digits=5, decimal_places=2)
 	created = models.DecimalField(max_digits=5, decimal_places=2)
 	updated = models.DecimalField(max_digits=5, decimal_places=2)
+
+
+# class GlobalInfluencer(models.Model):
+# 	influencer_id = models.CharField(max_length=100, primary_key=True)
+# 	default_prefix = models.CharField(max_length=5)
+# 	default_template = models.CharField(max_length=200, default=None, null=True, blank=True)
+# 	prefix_map = JSONField(null=True, blank=True)
+# 	template_map = JSONField(null=True, blank=True)
+# 	gsheet_id = models.CharField(max_length=200)
+# 	influencer_name = models.CharField(max_length=100)
+# 	active = models.IntegerField(default=1, null=True, blank=True)
+# 	extra_info = JSONField(null=True, blank=True)
+# 	created = models.DateTimeField(auto_now_add=True)
+# 	updated = models.DateTimeField(auto_now=True)

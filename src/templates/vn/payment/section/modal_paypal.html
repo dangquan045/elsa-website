@@ -101,6 +101,12 @@
         }
 
         var e=$(this).data("type");
+        if (!e) {
+            e = $(this).attr('data-type');
+        }
+        if (!e) {
+            e = 'lifetime_membership';
+        }
         $("#name_membership").text(order_description?order_description[membership]:membership);
         $("#price").text(prices.discount_prices[membership] + prices.currency.toUpperCase());
         $("#total_pay").text(prices.discount_prices[membership] + prices.currency.toUpperCase());
