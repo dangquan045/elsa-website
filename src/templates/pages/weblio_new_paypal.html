@@ -146,11 +146,11 @@
         <ul class="navbar-nav flex-row ml-md-auto d-none d-md-flex"></ul>
         <a href="#js-elsa-upgrade" data-toggle="modal" class="btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp" data-wow-delay="0.5s">ELSA PRO にアップグレードする</a>
     </header>
-    {%if top_sentence != '' %}
+    {%if extra_promotion != '' %}
     
     <section class="elsa-section text-center" style="background:#f2bb4d; padding: 20px; color: white;">
     
-        <h3 style="margin: 0 !important;"><strong class="free-membership">{{top_sentence|safe}}</strong></h3>
+        <h3 style="margin: 0 !important;"><strong class="free-membership">{{extra_promotion|safe}}</strong></h3>
         <h5 style="margin: 0; color: #f9636a"><strong>72 HOUR FLASH SALE!</strong></h5>
     </section>
     {%endif%}

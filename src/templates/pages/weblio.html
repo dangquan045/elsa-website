@@ -146,11 +146,11 @@
         <ul class="navbar-nav flex-row ml-md-auto d-none d-md-flex"></ul>
         <a class="btn btn-success text-uppercase font-weight-bold" href="javascript:;" onclick="payment.step1()" data-toggle="modal">UPGRADE TO ELSA PRO</a>
     </header>
-    {%if top_sentence != '' %}
+    {%if extra_promotion != '' %}
     
     <section class="elsa-section text-center" style="background:#f2bb4d; padding: 20px; color: white;">
     
-        <h3 style="margin: 0 !important;"><strong class="free-membership">{{top_sentence|safe}}</strong></h3>
+        <h3 style="margin: 0 !important;"><strong class="free-membership">{{extra_promotion|safe}}</strong></h3>
     </section>
     {%endif%}
     <section class="elsa-section section-pricing">

@@ -1,5 +1,8 @@
 "use strict";
 function elsa_paypal(membership) {
+    if (!membership) {
+        membership = 'lifetime_membership';
+    }
     $("#name_membership").text(order_description?order_description[membership]:membership);
     $("#price").text(prices.discount_prices[membership] + prices.currency.toUpperCase());
     $("#total_pay").text(prices.discount_prices[membership] + prices.currency.toUpperCase());
@@ -182,7 +185,11 @@ $("document").ready(function(){
         var a=$(this);
         t.find(".item.active").removeClass("active"),
         $('#paypal-form input[name="os0"]').val(a.data("type")),a.addClass("active");
-        elsa_paypal(a.data("type"));
+        var e=$(this).data("type");
+        if (!e) {
+            e = $(this).attr('data-type');
+        }
+        elsa_paypal(e);
         check_paypal(true, $( this ));
     }),
     $("#elsa-paypal").on("click",function(){
@@ -191,13 +198,10 @@ $("document").ready(function(){
     }),
     $(".select-plan").on("click",function(){
         var e=$(this).data("type");
-        // $('#paypal-form input[name="os0"]').val(e),
-        elsa_paypal(e);
-        try {
-            membership = e;
-        } catch (error) {
-            // pass
+        if (!e) {
+            e = $(this).attr('data-type');
         }
+        elsa_paypal(e);
         
         t.find(".item.active").removeClass("active"),
         $(".item").filter('[data-type="'+e+'"]').addClass("active")

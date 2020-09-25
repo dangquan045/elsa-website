@@ -16,7 +16,6 @@ logger = logging.getLogger(__name__)
 
 
 class Rachel(ElsaProView):
-    # TODO: general page for influencer -> register discount code for each country
     template = 'promo_campaigns/elsa-pro.html'
     prefix = 'INFRACHELEN'
     lang = ''
@@ -67,6 +66,61 @@ class InfluencerView(BaseLandingView):
     }
 
     def get(self, request, influencer_id):
+        try:
+            print(influencer_id)
+            influencer = Influencer.objects.get(
+                influencer_id=str(influencer_id), active=1
+            )
+            country = get_country(request)
+            set_language_on_ip(request)
+            self.prefix = influencer.discount_code
+            if influencer.discount_code_map:
+                self.prefix = influencer.discount_code_map.get(country, influencer.discount_code)
+            template = influencer.template
+            if influencer.template_map:
+                template = influencer.template_map.get(country, influencer.template)
+            extra_promotion = influencer.promotion
+            if influencer.promotion_map:
+                extra_promotion = influencer.promotion_map.get(country, influencer.promotion)
+            if not template:
+                # Old paypal method
+                default_template = 'promo_campaigns/english_template_newprice.html'
+                template = self.influencers_by_country_templates.get(
+                    influencer.country, default_template)
+
+            if self.prefix == "HANASLEXIS":
+                discount = "20%"
+            else:
+                discount = "0%"
+
+            context = {
+                "name": influencer.influencer_name,
+                "paypal_ID": influencer.paypal_id,
+                "discount": discount,
+                'elsa_info': ELSA_INFO,
+                'prices': self.get_prices(request),
+                'order_description': ORDER_DESCRIPTION.get(request.LANGUAGE_CODE),
+                'environ': settings.ENVIRON,
+                'extra_info': influencer.extra_info,
+                # ----
+                'extra_promotion': extra_promotion,
+                'deal_name': influencer.influencer_name,
+                'discount_code': self.prefix,
+                'online_code': self.prefix,
+                'lead_source': influencer.lead_source or '',
+                'web_tracking_lead_source': self.prefix,
+                'special_bogo_display': 'none !important;',
+                'facebook_ids': facebook_ids(),
+                'country': country,
+            }
+
+            return render(request, template, context)
+
+        except Exception as e:
+            logger.exception("Failed to retrieve influencer with id %s" % influencer_id)
+            return HttpResponseNotFound('<h1>Page not found</h1>')
+
+    def get_1(self, request, influencer_id):
         if influencer_id == 'rachel':
             return Rachel().get(request)
         try:
