@@ -62,7 +62,7 @@ function process_with_data(data, membership) {
     }  
 }
 
-function check_paypal(is_pay, button) {
+function check_paypal() {
     // voucher = $('#discount-input').val();
     var membership = $('#paypal-form input[name="item_name"]').val();
     var price = prices.usd ? prices.usd[membership] : prices.discount_prices[membership];
@@ -169,6 +169,14 @@ function initPayPalButton(check_data) {
     ButtonComponent.render('#paypal-button-container');
 }
 $("document").ready(function(){
+    $('#js-elsa-upgrade').on('shown.bs.modal', function() {
+        let membership = $('#paypal-form input[name="item_name"]').val();
+        if (!membership) {
+            membership = $('.item.active').data('type');
+            $('#paypal-form input[name="item_name"]').val(membership);
+        }
+        check_paypal();
+    });
     $(".js-copy").on("click",function(e){
         e.preventDefault();
         var t=$(this),
@@ -190,10 +198,10 @@ $("document").ready(function(){
             e = $(this).attr('data-type');
         }
         elsa_paypal(e);
-        check_paypal(true, $( this ));
+        check_paypal();
     }),
     $("#elsa-paypal").on("click",function(){
-        check_paypal(true, $(this));
+        check_paypal();
         // $("#paypal-form").submit()
     }),
     $(".select-plan").on("click",function(){
@@ -204,9 +212,9 @@ $("document").ready(function(){
         elsa_paypal(e);
         
         t.find(".item.active").removeClass("active"),
-        $(".item").filter('[data-type="'+e+'"]').addClass("active")
-        $("#js-elsa-upgrade").modal("show")
-        check_paypal(true, $( this ));
+        $(".item").filter('[data-type="'+e+'"]').addClass("active");
+        // check_paypal();
+        $("#js-elsa-upgrade").modal("show");
     }),
     $(".btn-download").on("click",function(){
         var t="https://itunes.apple.com/us/app/elsa-speak/id1083804886";
@@ -216,16 +224,6 @@ $("document").ready(function(){
     $("#discount-button").click(function () {
         $('#apply-discount-message').text('');
         $('#apply-discount-message').hide();
-        check_paypal(false, $( this ));
+        check_paypal();
     });
-    // $('#submit-paypal').on('click', function(e) {
-    //     e.preventDefault();
-    //     if (!$('#paypal-form input[name="custom"]').val() || !$('#paypal-form input[name="item_number"]').val()){
-    //         check_paypal(true, $( this ));
-    //     } else {
-    //         $("#paypal-form").submit();
-    //     }
-    //     return false;
-    // });
-    // window.vBaseScript.init();
 });

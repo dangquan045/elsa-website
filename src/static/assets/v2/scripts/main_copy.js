@@ -17,7 +17,7 @@ function paypal(membership) {
 function check_paypal(is_pay, button) {
     // voucher = $('#discount-input').val();
     var voucher = '';
-    var membership = $('#paypal-form input[name="item_name"]').val();
+    let membership = $('#paypal-form input[name="item_name"]').val();
     if (!membership) {
         membership = 'lifetime_membership';
         $('#paypal-form input[name="item_name"]').val(membership);
@@ -101,6 +101,13 @@ function check_paypal(is_pay, button) {
 //     }
 // }();
 $("document").ready(function(){
+    $('#js-elsa-upgrade').on('shown.bs.modal', function() {
+        let membership = $('#paypal-form input[name="item_name"]').val();
+        if (!membership) {
+            membership = $('.item.active').data('type');
+            $('#paypal-form input[name="item_name"]').val(membership);
+        }
+    });
     $(".js-copy").on("click",function(e){
         e.preventDefault();
         var t=$(this),
