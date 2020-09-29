@@ -900,6 +900,7 @@
                             <input type="hidden" name="currency_code" value="USD">
                         </form> -->
                         {% include "vn/payment/section/paypal_new_form.html" %}
+                        <div id="paypal-button-container"></div>
                     </div>
                 </div>
             </div>
@@ -941,7 +942,7 @@
             display: none;
         }
     </style>
-    <script src="https://www.paypal.com/sdk/js?client-id={{paypay_client_id|default:''}}&merchant-id=WM3SE49UXNE64&currency=JPY&debug=false&locale=ja_JP"></script>
+    <script src="https://www.paypal.com/sdk/js?client-id={{paypay_client_id|default:''}}&merchant-id={{merchant_id}}&currency=JPY&debug=false&locale=ja_JP"></script>
     {% include "pieces/loader.html" %}
     <script>
         {% autoescape off %}

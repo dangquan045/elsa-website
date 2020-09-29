@@ -1,0 +1,575 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ja-jp">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0,
+	  maximum-scale=1.0, user-scalable=no" />
+    <meta name="description" content="ELSA's team of world class pronunciation coaches and artificial
+	  intelligence experts created a proven technology to teach you how to speak
+	  English fluently">
+    <meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile, speak
+	  English, pronunciation, accent reduction, Elsa, Vietnam, soccer, football,
+	  U23, AFC, China, AFC U23 CHINA, Asian Football Confederation">
+    <meta name="author" content="ELSA Corporation">
+    <meta propery="og:title" content="Elsa Super Sale!">
+    <meta property="og:image" content="assets/img/backgrounds/facebook_banner-01.png">
+    <meta name="google-site-verification" content="NVLqfTxnXh5Q-F2WGtNz3J_HiAvvdZaiDhk9bRfA-rM" />
+    <meta name="robots" content="INDEX,FOLLOW" />
+    <meta name="revisit-after" content="1 days" />
+
+    <title>ELSA {{name}}</title>
+
+    <link rel="canonical" href="https://elsaspeak.com{{request.path}}" />
+    <link rel="stylesheet" href="{% static 'assets/v2/styles/style.css' %}?t=1539184848">
+    <link rel="stylesheet" href="{% static 'assets/v2/styles/custom.css' %}?t=1539767778">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="shortcut icon" href="{% static 'assets/ico.ico/favicon-32x32.png' %}">
+
+    <link rel="stylesheet" href="{% static '/assets/v2/styles/countdown.css'%}">
+    <style>
+        .free-membership {
+            color: #ffd577 !important;
+        }
+        
+        .time-caption {
+            color: #20af57!important;
+        }
+        
+        .time-divider {
+            position: absolute;
+            top: 20%;
+            right: 0;
+            font-size: 3rem;
+        }
+        
+        .time-digit {
+            font-weight: bold;
+            font-size: 4rem !important;
+        }
+        
+        .time-caption {
+            margin: -5%;
+            font-size: 1.5rem;
+        }
+        
+        .elsa-sale-badge {
+            width: 100px !important;
+            height: 100px !important;
+        }
+        
+        .elsa-sale-badge-left {
+            left: 0 !important;
+            transform: translate(-50%, -45%) !important;
+        }
+        
+        @media (max-width: 450px) {
+            .count-down {
+                width: 100% !important;
+                padding-bottom: 20px;
+            }
+        }
+        
+        .elsa-sale-badge-left {
+            left: 0 !important;
+            transform: translate(-10%, -45%) !important;
+        }
+    </style>
+
+    <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]> <script src="https://oss.mfloat-left text-body font-weight-semibold nameaxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script> <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script> <![endif]-->
+    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&amp;subset=latin-ext,vietnamese" rel="stylesheet">
+    <!-- Facebook Pixel Code -->
+    <script>
+        ! function(f, b, e, v, n, t, s) {
+            if (f.fbq) return;
+            n = f.fbq = function() {
+                n.callMethod ?
+                    n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+            };
+            if (!f._fbq) f._fbq = n;
+            n.push = n;
+            n.loaded = !0;
+            n.version = '2.0';
+            n.queue = [];
+            t = b.createElement(e);
+            t.async = !0;
+            t.src = v;
+            s = b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t, s)
+        }(window, document, 'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '');
+        fbq('track', 'PageView');
+    </script>
+    <noscript>
+        <img alt height="1" width="1" src="https://www.facebook.com/tr?id=&ev=PageView&noscript=1" />
+    </noscript>
+    <!-- End Facebook Pixel Code -->
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-122933283-1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+
+        gtag('js', new Date());
+
+        gtag('config', 'UA-122933283-1');
+    </script>
+    <!-- optimize hreflang -->
+
+    <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com/ja/promembership/" />
+    <style>
+        .free-membership {
+            color: #5376ce !important;
+            text-transform: uppercase !important;
+        }
+    
+        .hide {
+            display: None !important;
+        }
+    </style>
+</head>
+
+<body class="">
+    <header class="navbar elsa-navbar bg-white">
+        <a class="navbar-brand m-0 p-0" href="/" aria-label="Elsa Speak AI">
+            <img alt src="{% static '/assets/v2/images/logo.png'%}" alt="Elsa Speak
+		  AI" class="navbar-logo">
+        </a>
+        <ul class="navbar-nav flex-row ml-md-auto d-none d-md-flex"></ul>
+        <a href="#js-elsa-upgrade" data-toggle="modal" class="btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp" data-wow-delay="0.5s">ELSA PRO にアップグレードする</a>
+    </header>
+    {%if extra_promotion != '' %}
+    
+    <section class="elsa-section text-center" style="background:#f2bb4d; padding: 20px; color: white;">
+    
+        <h3 style="margin: 0 !important;"><strong class="free-membership">{{extra_promotion|safe}}</strong></h3>
+        <h5 style="margin: 0; color: #f9636a"><strong>72 HOUR FLASH SALE!</strong></h5>
+    </section>
+    {%endif%}
+    <section class="elsa-section section-pricing">
+        
+        <div class="container">
+            <div class="elsa-banner text-center">
+
+                <h2 class="elsa-title-1 title font-weight-bold wow fadeInDown">
+                    <span class="text-success">ELSA PRO </span>で
+                    <br />
+                    ネイティブらしい英語を話そう
+                </h2>
+                <div class="subtitle font-weight-semibold wow fadeInDown" data-wow-delay="0.5s">
+                    お急ぎください！もうすぐ終了
+                </div>
+                <div class="row no-gutters count-down" style="width: 50%; margin: 0 auto; color: white;">
+                    <div class="hour col-4 col-lg-4">
+                        <h1 class="time-digit" id="hour">24</h1><span class="time-divider">:</span>
+                        <h4 class="time-caption">時間</h4>
+
+                    </div>
+                    <div class="minutes col-4 col-lg-4">
+                        <h1 class="time-digit" id="minutes">0</h1><span class="time-divider">:</span>
+                        <h4 class="time-caption">分</h4>
+                    </div>
+                    <div class="seconds col-4 col-lg-4">
+                        <h1 class="time-digit" id="seconds">0</h1>
+                        <h4 class="time-caption">秒</h4>
+                    </div>
+                </div>
+                <!-- <div class="subtitle font-weight-semibold wow fadeInDown" data-wow-delay="0.5s">
+								あなただけに大幅割引！
+						</div> -->
+            </div>
+            <div class="elsa-pricing text-center">
+                <div class="row no-gutters">
+                    <div class="col-12 col-lg-6 order-lg-2 order-1">
+                        <div class="item item-2 item-highlighted bg-white wow fadeInUp">
+                            <div class="elsa-sale-badge elsa-sale-badge-left font-weight-bold text-uppercase bg-success">
+
+                                <span class="rate">{{prices.discount_percent.lifetime_membership}}%</span> オフ !
+                            </div>
+                            <div class="elsa-pricing-info">
+                                <div class="tagline text-warning font-weight-bold text-uppercase flash animated infinite slow">
+                                    オススメのプラン
+                                </div>
+                                <div class="name text-dark font-weight-semibold">
+                                    ELSA PRO ライフタイム会員
+                                </div>
+
+                                <div class="sale-price text-success font-weight-bold">
+                                    ¥ {{prices.discount_prices.lifetime_membership}}
+                                </div>
+                                <div class="original-price text-line-through text-secondary">
+                                    ¥ {{prices.base_prices.lifetime_membership}}
+                                </div>
+
+                                <div class="cta">
+                                    <a href="javascript:;" data-type="lifetime_membership" class="select-plan btn btn-cta btn-success btn-block btn-lg text-uppercase font-weight-bold">
+																		生涯プランの購入
+																</a>
+                                </div>
+
+                            </div>
+                            <ul class="elsa-plan-features list-unstyled text-left">
+                                <li>
+                                    <i class="elsa-icon icon-check"></i> ELSA 辞書
+                                </li>
+                                <li>
+                                    <i class="elsa-icon icon-check"></i> レッスン内容の自動更新・追加
+                                </li>
+                                <li>
+                                    <i class="elsa-icon icon-check"></i> 1,400+ 種類のレッスン
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-6 order-lg-3 order-2">
+                        <div class="item item-3 bg-white wow fadeInRight" data-wow-delay="0.5s">
+                            <div class="elsa-sale-badge font-weight-bold text-uppercase bg-info">
+                                <span class="rate">{{prices.discount_percent.one_year_credit}}%</span> オフ !
+                            </div>
+                            <div class="elsa-pricing-info">
+                                <div class="name text-dark font-weight-semibold">
+                                    ELSA PRO 年間会員
+                                </div>
+                                <div class="sale-price text-info font-weight-bold">
+                                    ¥ {{prices.discount_prices.one_year_credit}}
+                                </div>
+                                
+                                <div class="original-price text-line-through text-secondary">
+                                    ¥ {{prices.base_prices.one_year_credit}}
+                                </div>
+
+                                <div class="cta">
+                                    <a href="javascript:;" data-type="one_year_credit" class="select-plan btn btn-cta btn-info btn-block btn-lg text-uppercase font-weight-bold">
+																		1年プランの購入
+																</a>
+                                </div>
+                            </div>
+                            <ul class="elsa-plan-features list-unstyled text-left">
+                                <li>
+                                    <i class="elsa-icon icon-check"></i> ELSA 辞書
+                                </li>
+                                <li>
+                                    <i class="elsa-icon icon-check"></i> レッスン内容の自動更新・追加
+                                </li>
+                                <li>
+                                    <i class="elsa-icon icon-check"></i> 1,400+ 種類のレッスン
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="elsa-section section-plan">
+        <div class="container">
+            <h2 class="elsa-title-2 title font-weight-bold">
+						ELSA PROで、もっと効率的に英語を学ぼう！
+				</h2>
+            <div class="description text-secondary">
+
+                ELSA PROで、もっとクリアな発音を、もっと自信を持って。
+            </div>
+            <a href="#js-elsa-upgrade" data-toggle="modal" class="btn btn-success btn-block btn-lg btn-cta text-uppercase font-weight-bold">
+					今すぐアップグレード
+				</a>
+            <table class="table elsa-plans-table">
+                <thead>
+                    <tr>
+                        <th>関数</th>
+                        <th class="text-center">無料</th>
+                        <th class="text-center">PRO</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="text-secondary">ELSA 辞書</td>
+                        <td class="text-center">
+                            <i class="elsa-icon icon-check"></i>
+                        </td>
+                        <td class="text-center">
+                            <i class="elsa-icon icon-check"></i>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="text-secondary">
+                            レッスン内容の自動更新・追加
+                        </td>
+                        <td class="text-center">
+                            <i class="elsa-icon icon-lock"></i>
+                        </td>
+                        <td class="text-center">
+                            <i class="elsa-icon icon-check"></i>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="text-secondary">Lessons</td>
+                        <td class="text-center font-weight-bold">
+                            30
+                        </td>
+                        <td class="text-center font-weight-bold">
+                            1,400+
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="elsa-benefits">
+                <div class="row">
+                    <div class="col-4">
+                        <div class="item bg-info h-100 text-white font-weight-bold">
+                            <i class="elsa-icon icon-mic"></i>
+                            <div class="text">
+                                90%
+                                <br/> より明確に
+                                <br> 発音する
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="item bg-warning h-100 text-white font-weight-bold">
+                            <i class="elsa-icon icon-chat"></i>
+                            <div class="text">
+                                68%
+                                <br/> 話しやすい
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="item bg-danger h-100 text-white font-weight-bold">
+                            <i class="elsa-icon icon-love"></i>
+                            <div class="text">
+                                100%
+                                <br/> もっと自信を持って
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="elsa-section section-guide">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 col-md-5 col-lg-6 d-flex align-items-center text-center order-2 order-md-1">
+                    <div class="thumbnail w-100 wow fadeInLeft">
+                        <img src="{% static '/assets/v2/images/guide.svg'%}" alt="Activate Elsa code" class="img-fluid">
+                    </div>
+                </div>
+                <div class="col-12 col-md-7 col-lg-6 d-flex align-items-center order-1 order-md-2">
+                    <div class="info w-100">
+                        <h2 class="elsa-title-2 title font-weight-bold wow fadeInUp">
+												ELSA PRO をアクティベートしよう
+										</h2>
+
+                        <div class="description text-secondary wow fadeInUp" data-wow-delay="0.25s">
+                            <p>
+                                支払い完了を確認してから 24時間以内に、ELSA チームから”アクティベーションコード”をお送りいたします (週末・休日は翌営業日になります)。
+                            </p>
+                            <p>
+                                メールボックスをご確認ください。メールが届いていない場合はスパムフォルダもご確認ください。
+                            </p>
+                        </div>
+                        <a href="#js-elsa-upgrade" data-toggle="modal" class="btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp" data-wow-delay="0.5s">ELSA PRO にアップグレードする</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="elsa-section section-member text-center">
+
+    </section>
+
+    <section class="elsa-section section-mobile-app">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 col-md-6 d-flex align-items-center">
+                    <div class="info w-100">
+                        <h2 class="elsa-title-2 title font-weight-bold wow fadeInUp">
+											ELSA Speak で、発音の練習をもっと簡単に、100% 正確に。
+										</h2>
+                        <div class="cta">
+                            <div class="row">
+                                <div class="col-12 col-sm-6">
+                                    <a href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa" class="btn btn-black btn-block wow fadeInUp" data-wow-delay="0.25s">
+                                        <img src="{% static '/assets/v2/images/play-store.svg'%}" alt="Google play" class="img-fluid">
+                                    </a>
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <a href="https://itunes.apple.com/us/app/elsa-speak/id1083804886" class="btn btn-black btn-block wow fadeInUp" data-wow-delay="0.5s">
+                                        <img src="{% static '/assets/v2/images/app-store.svg'%}" alt="App Store" class="img-fluid">
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6">
+                    <div class="thumbnail w-100 wow fadeInRight">
+                        <img src="{% static '/assets/v2/images/phone.png'%}" class="img-fluid">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal -->
+    <div class="elsa-modal modal fade" id="js-elsa-upgrade" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <i class="elsa-icon icon-close"></i>
+                    </button>
+                    <div class="elsa-upgrade-container">
+                        <h3 class="title font-weight-semibold">Select the ELSA PRO package</h3>
+                        <div class="elsa-plan-chooser row" id="js-elsa-plan">
+                            <div class="col-12 col-md-6">
+                                <a class="item item-success active" href="#" data-type="lifetime_membership">
+                                    <div class="plan-checkbox">
+                                        <i class="elsa-icon icon-check"></i>
+                                    </div>
+                                    <h4 class="subtitle font-weight-semibold mb-2">ELSA PRO ライフタイム会員</h4>
+                                    <div class="price clearfix">
+
+                                        <span class="sale-price text-success font-weight-bold float-left mr-2">¥ {{prices.discount_prices.lifetime_membership}}</span>
+                                        <span class="original-price text-secondary text-line-through float-left">¥ {{prices.base_prices.lifetime_membership}}</span>
+
+                                    </div>
+                                    <div class="text font-weight-semibold mt-1">
+                                        Saving
+                                        <span class="text-success"> {{prices.discount_percent.lifetime_membership}}%</span>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <a class="item item-info" href="#" data-type="one_year_credit">
+                                    <div class="plan-checkbox">
+                                        <i class="elsa-icon icon-check"></i>
+                                    </div>
+                                    <h4 class="subtitle font-weight-semibold mb-2">ELSA PRO 年間会員</h4>
+                                    <div class="price clearfix">
+                                        <span class="sale-price text-info font-weight-bold float-left mr-2">¥ {{prices.discount_prices.one_year_credit}}</span>
+                                        <span class="original-price text-secondary text-line-through float-left">
+										¥ {{prices.base_prices.one_year_credit}}</span>
+
+                                    </div>
+                                    <div class="text font-weight-semibold mt-1">
+                                        Saving 
+                                        <span class="text-info"> {{prices.discount_percent.one_year_credit}}%</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="clearfix mt-4"></div>
+                        <!-- <div class="elsa-payment-method" id="elsa-payment-method">
+                            <div class="card elsa-card">
+                                <a class="card-header collapsed" href="javascript:;" id="elsa-paypal">
+                                    <i class="elsa-svg icon-paypal mr-3 float-left"></i>
+                                    <span class="float-left text-body font-weight-semibold name">Pay with PayPal<span class="text-danger">*</span></span>
+                                    <span class="toggle-icon">
+									<i class="elsa-icon icon-chevron-right"></i>
+								</span>
+                                </a>
+                            </div>
+                        </div> -->
+                        <div class="hint">
+                            <span class="text-danger">*</span>&nbsp;購入後はページを更新しないでください
+                        </div>
+                        <!-- <form id="paypal-form" action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+                            <input type="hidden" name="cmd" value="_s-xclick">
+                            <input type="hidden" name="hosted_button_id" value="{{paypal_ID}}">
+                            <input type="hidden" name="os0" value="lifetime_membership">
+                            <input type="hidden" name="currency_code" value="USD">
+                        </form> -->
+                        {% include "vn/payment/section/paypal_new_form.html" %}
+                        <div id="paypal-button-container"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+
+    <input type="hidden" name="paypal_code" value="{{paypal_ID}}">
+    <input type="hidden" name="discount_code" value="{{discount_code}}">
+
+    <footer class="elsa-footer">
+        <div class="footer-copyright d-flex">
+            <p class="copyright">
+                Elsa Speak 2020 All rights reserved
+            </p>
+            <ul class="footer-social list-unstyled d-flex
+								mb-0">
+                <li>
+                    <a href="https://www.facebook.com/elsaspeak" target="_blank" rel="noopener">
+                        <i class="elsa-icon icon-facebook"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://twitter.com/elsa_speak" target="_blank" rel="noopener">
+                        <i class="elsa-icon icon-twitter"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.instagram.com/elsa_speak" target="_blank" rel="noopener">
+                        <i class="elsa-icon icon-instagram"></i>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </footer>
+    <style>
+        #submit-paypal {
+            display: none;
+        }
+    </style>
+    <script src="https://www.paypal.com/sdk/js?client-id={{paypay_client_id|default:''}}&merchant-id={{merchant_id}}&currency=JPY&debug=false&locale=ja_JP"></script>
+    {% include "pieces/loader.html" %}
+    <script>
+        {% autoescape off %}
+        const prices = {{prices}};
+        const order_description = {{ order_description|default:'{}' }};
+        {% endautoescape %}
+        var DISCOUNT_CODE = "{{discount_code}}";
+        var LEAD_SOURCE = "{{lead_source|default:''}}";
+        var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
+        var locale = 'ja-JP';
+    </script>
+    
+    <script src="{% static 'assets/v2/scripts/vendor.js' %}"></script>
+    <script src="{% static 'assets/v2/scripts/paypal_smart_button.js' %}"></script>
+    <script src="{% static '/assets/v2/scripts/countdown.js'%}"></script>
+    <script type="text/javascript">
+        // var button = document.getElementById('elsa-paypal');
+        // button.addEventListener('click', function() {
+        //     gtag('event', 'click', {
+        //         'event_category': 'CTA click',
+        //         'event_label': 'Pay with PayPal',
+        //         'value': 'Pay with PayPal'
+        //     });
+        // }, false);
+        $('.btn-cta').click(function() {
+            var buttonText = jQuery(this).text();
+            gtag('event', 'click', {
+                'event_category': 'CTA click',
+                'event_label': $.trim(buttonText),
+                'value': $.trim(buttonText)
+            });
+        });
+    </script>
+
+</body>
+
+</html>
