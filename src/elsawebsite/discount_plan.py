@@ -1,14 +1,22 @@
+"""Handle discount plans. Data comes from s3 config file (see .utils.s3):
+PACKAGES = ["lifetime_membership",
+            "one_year_credit",
+            "six_months_credit",
+            "three_months_credit",
+            "one_month_credit",
+            "two_years_credit"]
+ORDER_DESCRIPTION = {
+    'en': {_: _.replace('_', ' ').capitalize() for _ in PACKAGES},
+    ...
+}
+...
+"""
 import logging
 
 from discount.models import DiscountCode, UniqueDiscountCode
 import copy
 from elsawebsite.utils import s3
-# PACKAGES = ["lifetime_membership", "one_year_credit", "six_months_credit", "three_months_credit", "one_month_credit",
-#             "two_years_credit"]
-# ORDER_DESCRIPTION = {
-#     'en': {_: _.replace('_', ' ').capitalize() for _ in PACKAGES},
-# }
-#
+
 
 _PRICE_ = s3.price()
 PACKAGES = _PRICE_['PACKAGES']
@@ -22,18 +30,24 @@ def create_info(packages_info):
 
 
 class Plans:
-    # DEFAULT_DISCOUNT_PLAN = {
-    #     'usd': 'GLOBAL',
-    # }
-    # ALL_DISCOUNT_PLAN = {
-    #     'GLOBAL': {
-    #         'lang': 'en',
-    #         'currency': 'usd',
-    #         'base_prices': create_info([494.99, 74.99, 33.99, 13.99, 5.99]),
-    #         'discount_percent': create_info([79, 40, 0, 0, 0]),
-    #         'discount_prices': create_info([98.99, 44.99, 33.99, 13.99, 5.99]),
-    #     },
-    # }
+    """ Discount plans data:
+    DEFAULT_DISCOUNT_PLAN = {
+        'usd': 'GLOBAL',
+        ...
+    }
+    ALL_DISCOUNT_PLAN = {
+        'GLOBAL': {
+            'lang': 'en',
+            'currency': 'usd',
+            'base_prices': create_info([494.99, 74.99, 33.99, 13.99, 5.99]),
+            'discount_percent': create_info([79, 40, 0, 0, 0]),
+            'discount_prices': create_info([98.99, 44.99, 33.99, 13.99, 5.99]),
+        },
+        ...
+    }
+    TODO: multi lang on one discount?
+    """
+
     DEFAULT_DISCOUNT_PLAN = _PRICE_['DEFAULT_DISCOUNT_PLAN']
     ALL_DISCOUNT_PLAN = _PRICE_['ALL_DISCOUNT_PLAN']
 
@@ -185,19 +199,23 @@ class DiscountSecond:
 
 
 class Discount:
-    # BUY1GET1 = {
-    #     'INFKINYJA': {
-    #         'method': 'paypal',
-    #         'condition': [{
-    #             'membership': 'lifetime_membership',
-    #             'quantity': 1
-    #         }],
-    #         'promo': [{
-    #             'membership': 'one_year_credit',
-    #             'quantity': 1
-    #         }]
-    #     },
-    # }
+    """Extra promotion data:
+    BUY1GET1 = {
+        'INFKINYJA': {
+            'method': 'paypal',
+            'condition': [{
+                'membership': 'lifetime_membership',
+                'quantity': 1
+            }],
+            'promo': [{
+                'membership': 'one_year_credit',
+                'quantity': 1
+            }]
+        },
+        ...
+    }
+    """
+
     BUY1GET1 = _PRICE_['BUY1GET1']
 
     def __init__(self):

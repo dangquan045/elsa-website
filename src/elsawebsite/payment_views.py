@@ -37,14 +37,14 @@ log_api_method_paypal = pf.create_exception_log_decorator_for_class(logger=logge
                                                              pre_message='Exception on Payment view',
                                                              pos_message='Please review the code', group='get post',
                                                              from_email=settings.EMAIL_HOST_USER,
-                                                             to_emails=('vien@elsanow.io', 'hung.vu@elsanow.io', 'khoa@elsanow.io')
+                                                             to_emails=settings.ADMIN_MAILS
                                                              )
 
 log_api_method = pf.create_exception_log_decorator_for_class(logger=logger,
                                                              pre_message='Exception on Payment view',
                                                              pos_message='Please review the code', group='get post',
                                                              from_email=settings.EMAIL_HOST_USER,
-                                                             to_emails=('hung.vu@elsanow.io', 'khoa@elsanow.io')
+                                                             to_emails=settings.ADMIN_MAILS
                                                              )
 
 
@@ -297,8 +297,8 @@ class NewPayPal(BasePaymentView):
             except Exception as e:
                 logger.warning(f"get LeadsGlobal by crm is not found {str(e)}")
                 pass
-        name = self.get_name(customer_country)
-        customer_email = 'EMAIL'
+        # name = self.get_name(customer_country)
+        # customer_email = 'EMAIL'
         return render(request, page_template,
                       {"voucher_list": voucher_list,
                        "customer_email": customer_email, 'name': name, 'discount_code': discount_code, 'method': 'paypal',
@@ -450,7 +450,7 @@ class PayPal(NewPayPal):
         status = request.GET.get('st')
         if status == 'Pending' or paypal_data.get('payment_status') == 'Pending':
             if settings.ENVIRON == 'PROD':
-                email.send_mail_async([_[1] for _ in settings.ADMINS],
+                email.send_mail_async(settings.ADMIN_MAILS,
                                       'Pending Payment',
                                       f'Request: {request.META.get("RAW_URI")} \n \nData: {paypal_data}')
             self.saving_pending_payment(tx, request.META.get("RAW_URI"), paypal_data)
@@ -548,8 +548,8 @@ class PayPal(NewPayPal):
                                          'currency': 'USD',
                                          'discount_code': discount_code},
                           campaign_info={})
-        name = self.get_name(customer_country)
-        customer_email = 'EMAIL'
+        # name = self.get_name(customer_country)
+        # customer_email = 'EMAIL'
         return render(request, page_template,
                       {"voucher_list": voucher_list,
                        "customer_email": customer_email, 'name': name, 'discount_code': discount_code,

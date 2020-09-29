@@ -21,6 +21,7 @@ urlpatterns = [
 
     # ----- Landing page and payment page in one place using Ajax api to save lead (like promotion pages)
     url(r"^quantity-payment", landing_views.QuantityPayment.as_view(), name="quantity-payment"),
+    url(r"^shopping_cart", landing_views.ShoppingCart.as_view(), name="shopping_cart"),
 
     # --------------------
     # lead views

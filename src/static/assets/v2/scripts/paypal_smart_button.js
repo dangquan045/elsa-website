@@ -150,6 +150,9 @@ function initPayPalButton(check_data) {
                     return_url: `${document.location.origin}/payment/paypal1`,
                     cancel_url: document.URL,
                     user_action: 'PAY_NOW',
+                    // payment_method: {
+                    //     payee_preferred: 'IMMEDIATE_PAYMENT_REQUIRED'
+                    // }
                 }
             });
         },
