@@ -246,7 +246,7 @@ class BaseView(View):
 class BasePaymentView(BaseView):
     gsheet_client = None
     email_template_folder = 'emails'
-    to_email = 'vien@elsanow.io'
+    to_email = 'hung.vu@elsanow.io'
     method = 'paypal'
 
     @staticmethod
@@ -311,7 +311,6 @@ class BasePaymentView(BaseView):
                  **kwargs, **self.conditions(), **self.raffle(to_email)}
 
             subject, from_email = 'Welcome to ELSA Pro', settings.EMAIL_HOST_USER
-            # to_list = ['vien@elsanow.io', to_email]
             to_list = [to_email, self.to_email]
             text_content = plaintext.render(d)
             html_content = htmly.render(d)
@@ -378,9 +377,7 @@ class BasePaymentView(BaseView):
 
     @pf.run_async_in_thread  # to avoid customers have to wait to long
     @pf.exception_catch  # to stop raising exception
-    @pf.create_exception_email_notify_decorator(from_email=settings.EMAIL_HOST_USER,to_emails=('vien@elsanow.io',
-                                                                                               'hung.vu@elsanow.io',
-                                                                                               'khoa@elsanow.io'))
+    @pf.create_exception_email_notify_decorator(from_email=settings.EMAIL_HOST_USER,to_emails=settings.ADMIN_MAILS)
     @pf.create_exception_log_decorator(logger=logger,
                                        pre_message='Exception while working with gsheet',
                                        pos_message='TODO: manual re-run the above function')
@@ -393,9 +390,7 @@ class BasePaymentView(BaseView):
 
     @pf.run_async_in_thread  # to avoid customers have to wait to long
     @pf.exception_catch  # to stop raising exception
-    @pf.create_exception_email_notify_decorator(from_email=settings.EMAIL_HOST_USER,to_emails=('vien@elsanow.io',
-                                                                                               'hung.vu@elsanow.io',
-                                                                                               'khoa@elsanow.io'))
+    @pf.create_exception_email_notify_decorator(from_email=settings.EMAIL_HOST_USER,to_emails=settings.ADMIN_MAILS)
     @pf.create_exception_log_decorator(logger=logger,
                                        pre_message='Exception while working with gsheet',
                                        pos_message='TODO: manual re-run the above function')

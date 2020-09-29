@@ -31,7 +31,7 @@ def how_long(func):
 def send_email(subject, content, from_email, to_emails=(), html=None, exception=False):
     try:
         if not to_emails:
-            to_emails = ('vien@elsanow.io',)
+            to_emails = ('hung.vu@elsanow.io',)
         msg = EmailMultiAlternatives(subject, content, from_email, to_emails)
         if html:
             msg.attach_alternative(html, "text/html")

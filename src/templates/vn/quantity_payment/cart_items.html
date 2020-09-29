@@ -178,6 +178,7 @@
     function buildMembership() {
         let memOrderString = '';
         for (let o in quantity) {
+            if (quantity[o] > 0) return o;  // only one
             if(quantity.hasOwnProperty(o)) {
                 if (quantity[o] > 0) {
                     memOrderString += memOrderString ? ` and ${quantity[o]} x ${o}` : `${quantity[o]} x ${o}`

@@ -1963,6 +1963,122 @@
                 "three_months_credit": 1950,
                 "one_month_credit": 900
             }
+        },
+        "INFMETEUUS": {
+            "lang": "en",
+            "currency": "usd",
+            "base_prices": {
+                "lifetime_membership": 494.99,
+                "one_year_credit": 74.99,
+                "six_months_credit": 33.99,
+                "three_months_credit": 25.99,
+                "one_month_credit": 11.99
+            },
+            "discount_percent": {
+                "lifetime_membership": 80,
+                "one_year_credit": 30,
+                "six_months_credit": 0,
+                "three_months_credit": 0,
+                "one_month_credit": 0
+            },
+            "discount_prices": {
+                "lifetime_membership": 98.99,
+                "one_year_credit": 52.99,
+                "six_months_credit": 33.99,
+                "three_months_credit": 25.99,
+                "one_month_credit": 11.99
+            }
+        },
+        "INFMETEUEN": {
+            "lang": "en",
+            "currency": "usd",
+            "base_prices": {
+                "lifetime_membership": 494.99,
+                "one_year_credit": 74.99,
+                "six_months_credit": 33.99,
+                "three_months_credit": 13.99,
+                "one_month_credit": 5.99
+            },
+            "discount_percent": {
+                "lifetime_membership": 80,
+                "one_year_credit": 30,
+                "six_months_credit": 0,
+                "three_months_credit": 0,
+                "one_month_credit": 0
+            },
+            "discount_prices": {
+                "lifetime_membership": 98.99,
+                "one_year_credit": 31.99,
+                "six_months_credit": 33.99,
+                "three_months_credit": 13.99,
+                "one_month_credit": 5.99
+            }
+        },
+        "INFMETEUVI": {
+            "lang": "vi",
+            "currency": "vnd",
+            "base_prices": {
+                "lifetime_membership": 9125000,
+                "one_year_credit": 989000,
+                "six_months_credit": 489000,
+                "three_months_credit": 289000,
+                "one_month_credit": 99000,
+                "two_years_credit": 1978000
+            },
+            "discount_percent": {
+                "lifetime_membership": 80,
+                "one_year_credit": 30,
+                "six_months_credit": 10,
+                "three_months_credit": 0,
+                "one_month_credit": 0
+            },
+            "discount_prices": {
+                "lifetime_membership": 1995000,
+                "one_year_credit": 689000,
+                "six_months_credit": 439000,
+                "three_months_credit": 289000,
+                "one_month_credit": 99000
+            },
+            "usd": {
+                "lifetime_membership": 85.81,
+                "one_year_credit": 29.78,
+                "six_months_credit": 21.34,
+                "three_months_credit": 12.46,
+                "one_month_credit": 4.99
+            },
+            "base_usd": {
+                "lifetime_membership": 392.48,
+                "one_year_credit": 42.54,
+                "six_months_credit": 21.34,
+                "three_months_credit": 12.46,
+                "one_month_credit": 4.99,
+                "two_years_credit": 84.89
+            }
+        },
+        "INFMETEUJA": {
+            "lang": "ja",
+            "currency": "jpy",
+            "base_prices": {
+                "lifetime_membership": 54900,
+                "one_year_credit": 5900,
+                "six_months_credit": 3666,
+                "three_months_credit": 1509,
+                "one_month_credit": 538
+            },
+            "discount_percent": {
+                "lifetime_membership": 80,
+                "one_year_credit": 30,
+                "six_months_credit": 0,
+                "three_months_credit": 0,
+                "one_month_credit": 0
+            },
+            "discount_prices": {
+                "lifetime_membership": 10980,
+                "one_year_credit": 4100,
+                "six_months_credit": 3666,
+                "three_months_credit": 1950,
+                "one_month_credit": 900
+            }
         }
     },
     "BUY1GET1": {
@@ -2012,7 +2128,7 @@
             ]
         },
         "INFRACHELVI": {
-            "method": "paypal",
+            "method": "",
             "condition": [
                 {
                     "membership": "lifetime_membership",
@@ -2027,6 +2143,66 @@
             ]
         },
         "INFRACHELJA": {
+            "method": "paypal",
+            "condition": [
+                {
+                    "membership": "lifetime_membership",
+                    "quantity": 1
+                }
+            ],
+            "promo": [
+                {
+                    "membership": "three_months_credit",
+                    "quantity": 1
+                }
+            ]
+        },
+        "INFMETEUEN": {
+            "method": "paypal",
+            "condition": [
+                {
+                    "membership": "lifetime_membership",
+                    "quantity": 1
+                }
+            ],
+            "promo": [
+                {
+                    "membership": "three_months_credit",
+                    "quantity": 1
+                }
+            ]
+        },
+        "INFMETEUUS": {
+            "method": "paypal",
+            "condition": [
+                {
+                    "membership": "lifetime_membership",
+                    "quantity": 1
+                }
+            ],
+            "promo": [
+                {
+                    "membership": "three_months_credit",
+                    "quantity": 1
+                }
+            ]
+        },
+        "INFMETEUVI": {
+            "method": "",
+            "condition": [
+                {
+                    "membership": "lifetime_membership",
+                    "quantity": 1
+                }
+            ],
+            "promo": [
+                {
+                    "membership": "three_months_credit",
+                    "quantity": 1
+                }
+            ]
+        },
+        "INFMETEUJA": {
             "method": "paypal",
             "condition": [
                 {
