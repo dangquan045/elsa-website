@@ -336,11 +336,9 @@ CRM_LOGIN_PASSWORD = os.getenv('CRM_LOGIN_PASSWORD')
 TELESALE_LOGIN_EMAIL = os.getenv('TELESALE_LOGIN_EMAIL')
 TELESALE_LOGIN_PASSWORD = os.getenv('TELESALE_LOGIN_PASSWORD')
 
-PAYPAL_URL = os.getenv('PAYPAL_URL')
-PAYPAL_IDENTITY_TOKEN = os.getenv('PAYPAL_IDENTITY_TOKEN')
-
-SANDBOX_PAYPAL_URL = os.getenv('SANDBOX_PAYPAL_URL')
-SANDBOX_PAYPAL_IDENTITY_TOKEN = os.getenv('SANDBOX_PAYPAL_IDENTITY_TOKEN')
+PAYPAL_URL = os.getenv('PAYPAL_URL') or os.getenv('SANDBOX_PAYPAL_URL')
+PAYPAL_IDENTITY_TOKEN = os.getenv('PAYPAL_IDENTITY_TOKEN') or os.getenv('SANDBOX_PAYPAL_IDENTITY_TOKEN')
+PAYPAY_CLIENT_ID = os.getenv('PAYPAY_CLIENT_ID')
 
 PAYOO_USERNAME = os.getenv('PAYOO_USERNAME')
 PAYOO_SHOP_ID = os.getenv('PAYOO_SHOP_ID')
@@ -431,12 +429,18 @@ ZOHO_CLIENT_SECRET = os.getenv('ZOHO_CLIENT_SECRET', '')
 ZOHO_REFRESH_TOKEN = os.getenv('ZOHO_REFRESH_TOKEN', '')
 
 BRANCH_IO_KEY = os.getenv('BRANCH_IO_KEY')
-
+SENDGRID_KEY = os.getenv('SENDGRID_KEY')
+GHTK_TOKEN = os.getenv('GHTK_TOKEN')
+SMS_TO_KEY = os.getenv('SMS_TO_KEY')
+TWILIO_SID = os.getenv('TWILIO_SID')
+TWILIO_TOKEN = os.getenv('TWILIO_TOKEN')
+MERCHANT_ID = os.getenv('MERCHANT_ID')
 DOMAIN = os.getenv('DOMAIN', 'https://elsaspeak.com')
 if ELSA_STAGE == 'staging':
 	DOMAIN = os.getenv('DOMAIN', 'https://web-stag.elsanow.co')
 	CORS_ORIGIN_WHITELIST.extend([
 		'https://elsa.toponseek.com',
+		'https://elsacms.toponseek.com',
 	])
 if ELSA_STAGE == 'development':
 	DOMAIN = os.getenv('DOMAIN', 'http://127.0.0.1:5000')

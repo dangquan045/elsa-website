@@ -14,6 +14,7 @@ client = boto3.client(
 )
 logger = logging.getLogger('logdna')
 
+
 class SMS:
     @staticmethod
     def check_format_e164(phone):
@@ -29,7 +30,7 @@ class SMS:
         }
         headers = {
             'Content-Type': 'application/json',
-            'Authorization': 'Bearer srzQWvO4VGcQsf6NlM0YgEiCP9aB3D6g'
+            'Authorization': f'Bearer {settings.SMS_TO_KEY}'
         }
         res = requests.post("https://api.sms.to/sms/send", json=payload, headers=headers)
         logger.info(f'sms.to {res.text}')
@@ -38,8 +39,8 @@ class SMS:
 
     @staticmethod
     def twilio(phone, message):
-        account_sid = 'AC5929e5b65448012faf5880c20ed6c4de'
-        auth_token = 'a760460be10bf0c4cbb0cb94916a10c0'
+        account_sid = settings.TWILIO_SID
+        auth_token = settings.TWILIO_TOKEN
         client = Client(account_sid, auth_token)
 
         message = client.messages.create(

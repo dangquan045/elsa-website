@@ -156,7 +156,7 @@ def get_session_token():
     LOGIN_URL = settings.VOUCHER_LOGIN_URL
     TOKEN = settings.PRODUCTION_TOKEN
     headers = {"x-access-token": TOKEN}
-    body = {"email":"voucher@elsanow.io","password":"vienvien2elsa"}
+    body = {"email": settings.EMAIL_HOST_USER, "password": settings.EMAIL_HOST_PASSWORD}
     response = requests.post(LOGIN_URL, headers=headers, json=body, verify=False)
     if response.status_code == 200:
         session_token = json.loads(response.text)['session']

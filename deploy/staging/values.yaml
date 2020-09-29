@@ -34,6 +34,7 @@ website:
     VOUCHER_CREATION_URL:
     NEW_VOUCHER_CREATION_URL: https://staging.elsanow.co/i/api/1/vouchers
     REDIS_DB_HOST: website-redis-master
+    MERCHANT_ID: C7ES26HTEK8L2
 
 wordpress:
   resources:

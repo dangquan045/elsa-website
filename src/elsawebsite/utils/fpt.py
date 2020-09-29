@@ -19,6 +19,7 @@ def get_token(retry=0):
     try:
         response = requests.post(fpt_login_url, json=body)
         logger.info(f'sms server response status {response.status_code}')
+        logger.info(f'{fpt_login_url} {body} {response.json()}')
         if response.status_code == 429:
             logger.warning(f'Too many login to sms server {response.headers}, could be lockout')
             if retry < 3:

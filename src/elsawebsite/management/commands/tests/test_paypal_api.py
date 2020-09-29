@@ -16,12 +16,8 @@ class Command(BaseCommand):
         pass
 
     def get_paypal_data(self, tx):
-        if settings.ENVIRON == 'PROD':
-            url = settings.PAYPAL_URL
-            identity_token = settings.PAYPAL_IDENTITY_TOKEN
-        else:
-            url = settings.SANDBOX_PAYPAL_URL
-            identity_token = settings.SANDBOX_PAYPAL_IDENTITY_TOKEN
+        url = settings.PAYPAL_URL
+        identity_token = settings.PAYPAL_IDENTITY_TOKEN
         print(url, identity_token)
         body = {"cmd": "_notify-synch", "tx": tx, "at": identity_token}
         paypal_response = requests.post(url, body)

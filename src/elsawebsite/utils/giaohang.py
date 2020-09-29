@@ -1,6 +1,9 @@
 import json
 import requests
 import logging
+
+from django.conf import settings
+
 from dhl.models import Shipment
 from elsawebsite.utils.cod import create_new_shipment
 
@@ -58,7 +61,7 @@ def post_to_giaohang(client_info, crm_id):
         url = "https://services.giaohangtietkiem.vn"
         endpoint = "/services/shipment/order/?ver=1.5"
 
-        headers = {"Token": "500C963d485094512cB4365DD2BB829FAe488a5c",
+        headers = {"Token": settings.GHTK_TOKEN,
                    "Content-Type": "application/json"}
         data = {
             "products": [{"name": client_info["membership"], "quantity": 1, "weight": .01}],

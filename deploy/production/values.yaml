@@ -38,6 +38,7 @@ website:
     VOUCHER_CREATION_URL: https://us-oregon-cron.elsanow.co/admin/create/voucher
     NEW_VOUCHER_CREATION_URL: https://prod-asia.elsanow.co/i/api/1/vouchers
     REDIS_DB_HOST: website-redis-master
+    MERCHANT_ID: WM3SE49UXNE64
 
 wordpress:
   nodeSelector:
