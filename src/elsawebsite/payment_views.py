@@ -82,12 +82,8 @@ class NewPayPal(BasePaymentView):
             return 'Sir/Madam'
 
     def get_paypal_data(self, tx):
-        if settings.ENVIRON == 'PROD':
-            url = settings.PAYPAL_URL
-            identity_token = settings.PAYPAL_IDENTITY_TOKEN
-        else:
-            url = settings.SANDBOX_PAYPAL_URL
-            identity_token = settings.SANDBOX_PAYPAL_IDENTITY_TOKEN
+        url = settings.PAYPAL_URL
+        identity_token = settings.PAYPAL_IDENTITY_TOKEN
 
         body = {"cmd": "_notify-synch", "tx": tx, "at": identity_token}
         paypal_response = requests.post(url, body)
@@ -97,7 +93,7 @@ class NewPayPal(BasePaymentView):
         transaction_fields = dict()
         for field in fields[1:(len(fields) - 1)]:
             details = field.split('=')
-            logger.debug("details", details)
+            logger.debug(f"details: {details}")
             transaction_fields[details[0]] = details[1]
         return response_status, transaction_fields
 

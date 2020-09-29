@@ -885,9 +885,8 @@
             display: none;
         }
     </style>
-    <script src="https://www.paypal.com/sdk/js?client-id=AVZUPz8tx4fP5HI5rZ5VAkY1128EkcxC6Ng8I6WsvuRNgECTcfMDDbIeGtnKiMF-u_bx_ZW6VkEcf6DC&merchant-id=WM3SE49UXNE64&currency=JPY&debug=false&locale=ja_JP"></script>
-    <!-- <script src="https://www.paypal.com/sdk/js?client-id=AXE598NzUedLXAmIdf6ok4Exn5FHsNUW9CRdI5VZvkFqUe4dLcd2qPCVWefdWjjuXXTwUaKvAfcaA-Vd&merchant-id=C7ES26HTEK8L2&currency=JPY&debug=false&locale=ja_JP"></script> -->
-    <!-- <script src="https://www.paypal.com/sdk/js?client-id=AXE598NzUedLXAmIdf6ok4Exn5FHsNUW9CRdI5VZvkFqUe4dLcd2qPCVWefdWjjuXXTwUaKvAfcaA-Vd&merchant-id=C7ES26HTEK8L2&currency=JPY&debug=false&locale=en_VN"></script> -->
+    <script src="https://www.paypal.com/sdk/js?client-id={{paypay_client_id|default:''}}&merchant-id={{merchant_id}}&currency=JPY&debug=false&locale=ja_JP"></script>
+        <!-- <script src="https://www.paypal.com/sdk/js?client-id=AXE598NzUedLXAmIdf6ok4Exn5FHsNUW9CRdI5VZvkFqUe4dLcd2qPCVWefdWjjuXXTwUaKvAfcaA-Vd&merchant-id=C7ES26HTEK8L2&currency=JPY&debug=false&locale=en_VN"></script> -->
   </script>
     {% include "pieces/loader.html" %}
     <script>

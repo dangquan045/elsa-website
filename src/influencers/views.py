@@ -67,6 +67,8 @@ class InfluencerView(BaseLandingView):
                 'special_bogo_display': 'none !important;',
                 'facebook_ids': facebook_ids(),
                 'country': country,
+                'paypay_client_id': settings.PAYPAY_CLIENT_ID,
+                'merchant_id': settings.MERCHANT_ID,
             }
 
             return render(request, template, context)
