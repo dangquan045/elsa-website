@@ -453,7 +453,7 @@
                                                 </font></font></div>
                                                 <div class="original-price text-line-through text-secondary"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">
                                                     {% if prices.discount_percent.three_months_credit %}
-                                                    ¥ {{prices.discount_prices.lifetime_membership}}
+                                                    ¥ {{prices.discount_prices.three_months_credit}}
                                                     {% endif %}
                                                 </font></font></div>
                                             
@@ -766,6 +766,9 @@
                             <p>
                             	このWebサイト経由でELSA Pro会員を購入した場合、会員の自動更新はされません。会員を延長したい場合は再度ご購入ください。
                             </p>
+                            <p>
+                                アクティベーションに関しての詳細は<a href="https://elsanow.jp/activation/">こちら</a>
+                            </p>
                         </div>
                         <a href="#js-elsa-upgrade" data-toggle="modal" class="btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp" data-wow-delay="0.5s">ELSA PRO にアップグレードする</a>
                     </div>
@@ -865,9 +868,10 @@
                                     <h4 class="subtitle font-weight-semibold mb-2">ELSA PRO ３ヶ月会員</h4>
                                     <div class="price clearfix">
                                         <span class="sale-price text-info font-weight-bold float-left mr-2">¥ {{prices.discount_prices.three_months_credit}}</span>
+                                        {% if prices.discount_percent.three_months_credit %}
                                         <span class="original-price text-secondary text-line-through float-left">
 										¥ {{prices.base_prices.three_months_credit}}</span>
-
+                                        {% endif %}
                                     </div>
                                     {% if prices.discount_percent.three_months_credit %}
                                     <div class="text font-weight-semibold mt-1">
