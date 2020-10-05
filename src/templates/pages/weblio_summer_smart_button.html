@@ -397,7 +397,7 @@
    
 
 
-        
+
         <div class="container">
             <div class="elsa-banner text-center" style="color:#fff;">
 
@@ -416,16 +416,16 @@
                 </div>
                 <div class="row no-gutters count-down" style="width: 50%; margin: 0 auto; color: white;visibility: hidden;">
                     <div class="hour col-4 col-lg-4" style="background-color: rgba(0,0,0,0.5);">
-                        <h1 id="hour">21</h1><span class="time-divider">:</span>
+                        <h1 id="hour">11</h1><span class="time-divider">:</span>
                         <h4 class="time-caption">時間</h4>
 
                     </div>
                     <div class="minutes col-4 col-lg-4" style="background-color: rgba(0,0,0,0.5);">
-                        <h1 id="minutes">44</h1><span class="time-divider">:</span>
+                        <h1 id="minutes">39</h1><span class="time-divider">:</span>
                         <h4 class="time-caption">分</h4>
                     </div>
                     <div class="seconds col-4 col-lg-4" style="background-color: rgba(0,0,0,0.5);">
-                        <h1 id="seconds">38</h1>
+                        <h1 id="seconds">26</h1>
                         <h4 class="time-caption">秒</h4>
                     </div>
                 </div>
@@ -437,7 +437,7 @@
                 <div class="row no-gutters">
                         <div class="col-12 col-lg-4 order-lg-1 order-4">
                                 <div class="item item-1 bg-white wow fadeInLeft" data-wow-delay="0.5s">
-                                        {% if prices.discount_percent.three_months_credit %}  
+                                        {% if prices.discount_percent.three_months_credit %}
                                         <div class="elsa-sale-badge elsa-sale-badge-left font-weight-bold text-uppercase bg-success">
                                                 <span class="rate"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">{{prices.discount_percent.three_months_credit}}%</font></font></span>
                                                 <font style="vertical-align: inherit;">
@@ -454,8 +454,8 @@
                                                      ¥ {{prices.discount_prices.three_months_credit}}
                                                 </font></font></div>
                                                 <div class="original-price text-line-through text-secondary"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">
-                                                    {% if prices.discount_percent.three_months_credit %} 
-                                                    ¥ {{prices.discount_prices.lifetime_membership}}
+                                                    {% if prices.discount_percent.three_months_credit %}
+                                                    ¥ {{prices.discount_prices.three_months_credit}}
                                                     {% endif %}
                                                 </font></font></div>
                                             
@@ -466,7 +466,7 @@
                                                 </div>
                                         </div>
                                         <ul class="elsa-plan-features list-unstyled text-left">
-                                            <li>
+                                           <li>
                                                 <i class="elsa-icon icon-check"></i><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">
                                                 全てのサマー先生の特別レッスン
                                             </font></font></li>
@@ -499,7 +499,7 @@
                                                     おすすめ	!
                                                 </font></font></div>
                                                 <div class="name text-dark font-weight-semibold"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">
-                                                    ELSA PRO<br>ライフタイム会員
+                                                    ELSA PRO<br>永久会員
                                                 </font></font></div>
                                                 <div class="sale-price text-success font-weight-bold"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">
                                                     ¥ {{prices.discount_prices.lifetime_membership}}
@@ -509,7 +509,7 @@
                                                 </font></font></div>
                                                 <div class="cta">
                                                         <a href="javascript:;" data-type="lifetime_membership" class="select-plan btn btn-cta btn-success btn-block btn-lg-smaller text-uppercase font-weight-bold"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">
-                                                             生涯プランの購入
+                                                             永久会員プランの購入
                                                         </font></font></a>
                                                 </div>
 
@@ -551,7 +551,7 @@
                                                     ELSA PRO<br>年間会員
                                                 </font></font></div>
                                                 <div class="sale-price text-info font-weight-bold"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">
-                                                    ¥ {{prices.discount_prices.one_year_credit}}	
+                                                    ¥ {{prices.discount_prices.one_year_credit}}
                                                 </font></font></div>
                                                 <div class="original-price text-line-through text-secondary"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">
                                                     ¥ {{prices.base_prices.one_year_credit}}
@@ -686,9 +686,67 @@
         </div>
     </section>
 
-    <section class="elsa-section section-guide">
-        <div class="container">
+    <section class="elsa-section section-guide" style="background:#EDF7F1;">
+        <div class="container" style="margin-bottom: 30px;">
             <div class="row">
+                <div class="col-12 col-md-5 col-lg-6 d-flex align-items-center text-center order-2 order-md-1">
+                    <div class="thumbnail w-100 wow fadeInLeft">
+                        <img src="https://elsanow.jp/wp-content/uploads/2020/09/confidence-1.png" alt="Activate Elsa code" class="img-fluid">
+                    </div>
+                </div>
+                <div class="col-12 col-md-7 col-lg-6 d-flex align-items-center order-1 order-md-2">
+                    <div class="info w-100">
+                        <h2 class="elsa-title-2 title font-weight-bold wow fadeInUp">
+												ELSA Speak(エルサスピーク)は、こんな人のために開発されました
+										</h2>
+
+                        <div class="description text-secondary wow fadeInUp" data-wow-delay="0.25s">
+                            <ul>
+							<li>英文法や英語のボキャブラリーなどは自分で勉強できるけど、発音の練習ができずに困っている</li>
+							<li>英会話スクールに行っても、発音の改善には至らない。パーソナルレッスンは高すぎる</li>
+							<li>ビジネス英会話も正しい発音でこなせるようになって、キャリアアップしたい</li>
+							<li>留学する前に、ネイティブEnglishスピーカーに通じる発音をしっかりとマスターしたい</li>
+							<li>海外旅行で、現地の人に通じる英語でコミュニケーションしたい</li>
+							<li>大学や高校の英語のプレゼンテーションをハリウッド俳優・女優のようにカッコイイ英語で披露したい</li>
+							<li>英検やTOEIC(トイック)やTOEFL(トーフル)の実践的なスピーキング、リスニング対策をしたい</li>
+							</ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+        <section class="elsa-section section-guide" style="background:#EDF7F1;">
+        <div class="container" style="margin-bottom: 70px;">
+            <div class="row">
+                <div class="col-12 col-md-5 col-lg-6 d-flex align-items-center text-center order-2 order-md-1">
+                    <div class="thumbnail w-100 wow fadeInLeft">
+                        <img src="https://elsanow.jp/wp-content/uploads/2020/09/ui.png" alt="Activate Elsa code" class="img-fluid">
+                    </div>
+                </div>
+                <div class="col-12 col-md-7 col-lg-6 d-flex align-items-center order-1 order-md-2">
+                    <div class="info w-100">
+                        <h2 class="elsa-title-2 title font-weight-bold wow fadeInUp">
+												発音は何度も何度も正しい音が出るまで、繰り返すことが大事。だからAIの発音コーチがいい
+										</h2>
+
+                        <div class="description text-secondary wow fadeInUp" data-wow-delay="0.25s">
+<p>日本人にとって、英語の発音が難しい理由の一つしては、日本語に存在しない音が英語には多数あるということです。</p><p>つまり、今まで発生したことがない音をつくりだすための、口のと下の動きとポジションをやったことがないため、その音を出すための真似を聞いてすぐできないのです。</p><p>簡単な例の一つを挙げると、英語のRの発音と、日本語のラ行の発音は、別ものです。日本語の「らりるれろ」は、英語のLとRの発音の間ぐらいの舌の位置でつくられます。よって、Restaurantを発音をしてと言われても、日本語の「れ」で発音してしまい誤った発音になります。これは、英語のRの音を出すために、舌の位置がどこにあるべきかを、覚え込ませる必要があります。</p><p>人間の英会話講師やプライベートレッスンの場合、何度も正しい音が出るまで聞いてくれてフィードバックをしてくれる先生はいません。自身も遠慮をして、途中であきらめるケースがほとんどです。</p><p>ELSAはAIを搭載した発音コーチアプリです。あなたが正しい発音が出来るまで何度でも聞いてくれ、そして何度でも改善の道を示してくれます。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+    <section class="elsa-section section-guide">
+        <div class="container" style="margin-bottom: 70px;">
+                    <div class="row">
                 <div class="col-12 col-md-5 col-lg-6 d-flex align-items-center text-center order-2 order-md-1">
                     <div class="thumbnail w-100 wow fadeInLeft">
                         <img src="{% static '/assets/v2/images/guide.svg'%}" alt="Activate Elsa code" class="img-fluid">
@@ -697,7 +755,7 @@
                 <div class="col-12 col-md-7 col-lg-6 d-flex align-items-center order-1 order-md-2">
                     <div class="info w-100">
                         <h2 class="elsa-title-2 title font-weight-bold wow fadeInUp">
-												ELSA PRO をアクティベートしよう
+												ELSA PROにアップグレードしよう
 										</h2>
 
                         <div class="description text-secondary wow fadeInUp" data-wow-delay="0.25s">
@@ -706,6 +764,9 @@
                             </p>
                             <p>
                                 メールボックスをご確認ください。メールが届いていない場合はスパムフォルダもご確認ください。
+                            </p>
+                            <p>
+                            	このWebサイト経由でELSA Pro会員を購入した場合、会員の自動更新はされません。会員を延長したい場合は再度ご購入ください。
                             </p>
                             <p>
                                 アクティベーションに関しての詳細は<a href="https://elsanow.jp/activation/">こちら</a>
@@ -718,9 +779,6 @@
         </div>
     </section>
 
-    <section class="elsa-section section-member text-center">
-
-    </section>
 
     <section class="elsa-section section-mobile-app">
         <div class="container">
@@ -764,7 +822,7 @@
                         <i class="elsa-icon icon-close"></i>
                     </button>
                     <div class="elsa-upgrade-container">
-                        <h3 class="title font-weight-semibold">Select the ELSA PRO package</h3>
+                        <h3 class="title font-weight-semibold">ELSA PROの会員を選んでください</h3>
                         <div class="elsa-plan-chooser row" id="js-elsa-plan">
                             <div class="col-12 col-md-4">
                                 <a class="item item-success active" href="#" data-type="lifetime_membership">
@@ -779,8 +837,9 @@
 
                                     </div>
                                     <div class="text font-weight-semibold mt-1">
-                                        Saving
+
                                         <span class="text-success"> {{prices.discount_percent.lifetime_membership}}%</span>
+                                        セール
                                     </div>
                                 </a>
                             </div>
@@ -797,8 +856,9 @@
 
                                     </div>
                                     <div class="text font-weight-semibold mt-1">
-                                        Saving 
+
                                         <span class="text-info"> {{prices.discount_percent.one_year_credit}}%</span>
+                                        セール
                                     </div>
                                 </a>
                             </div>
@@ -810,14 +870,15 @@
                                     <h4 class="subtitle font-weight-semibold mb-2">ELSA PRO ３ヶ月会員</h4>
                                     <div class="price clearfix">
                                         <span class="sale-price text-info font-weight-bold float-left mr-2">¥ {{prices.discount_prices.three_months_credit}}</span>
+                                        {% if prices.discount_percent.three_months_credit %}
                                         <span class="original-price text-secondary text-line-through float-left">
 										¥ {{prices.base_prices.three_months_credit}}</span>
-
+                                        {% endif %}
                                     </div>
                                     {% if prices.discount_percent.three_months_credit %}
                                     <div class="text font-weight-semibold mt-1">
-                                        Saving 
                                         <span class="text-info"> {{prices.discount_percent.three_months_credit}}%</span>
+                                        セール
                                     </div>
                                     {% endif %}
                                 </a>
@@ -882,7 +943,6 @@
             </ul>
         </div>
     </footer>
-    
     <style>
         #submit-paypal {
             display: none;
@@ -900,9 +960,8 @@
         var DISCOUNT_CODE = "{{discount_code}}";
         var LEAD_SOURCE = "{{lead_source|default:''}}";
         var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
-        var locale = 'ja-JP'
+        var locale = 'ja-JP';
     </script>
-
 
     <script src="{% static 'assets/v2/scripts/vendor.js' %}"></script>
     <script src="{% static 'assets/v2/scripts/paypal_smart_button.js' %}"></script>
@@ -925,6 +984,7 @@
             });
         });
     </script>
+
 </body>
 
 </html>
