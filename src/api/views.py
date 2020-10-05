@@ -933,7 +933,7 @@ class LocationWardView(View):
 class LandingPageB2BView(View):
     captcha = True
     captcha_context = {
-        'GOOGLE_RECAPTCHA_SITE_KEY': settings.GOOGLE_RECAPTCHA_SITE_KEY,
+        'GOOGLE_RECAPTCHA_SITE_KEY': settings.GOOGLE_RECAPTCHA_V3_SITE_KEY,
         'captcha': captcha
     }
     email_template_folder = 'emails/elsa-b2b'
@@ -946,7 +946,7 @@ class LandingPageB2BView(View):
             user_ip = real_ip(request)
             CAPTCHA_URL = settings.CAPTCHA_URL
             values = {
-                'secret': settings.GOOGLE_RECAPTCHA_SECRET_KEY,
+                'secret': settings.GOOGLE_RECAPTCHA_V3_SECRET_KEY,
                 'response': json.loads(request.body).get(u'g-recaptcha-response', None),
                 'remoteip': user_ip,
             }
