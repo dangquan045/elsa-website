@@ -42,7 +42,18 @@
 	{% include "vn/ad_channel_tracking/facebook_pixel_page_view.html" %}
 
     {% include "vn/ad_channel_tracking/linkedin.html" %}
-
+	<style>
+		
+		@media (min-width: 1026px){
+			.package_box {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: flex-end;
+				justify-content: center
+			}
+		}
+		
+	</style>
 </head>
 <body>
 	{% include "vn/ad_channel_tracking/google_tag_part_2.html" %}
@@ -174,7 +185,7 @@
 							</div>
 						</div>
 						<!-- EDIT FROM HERE -->
-						<div class="row" >
+						<div class="row" style="margin-top: 30px;">
 							<div class="col-md-12 col-xs-12 formbox">
 								<div class="col-md-12 col-xs-12">
 									<!-- mobile -->
@@ -339,7 +350,7 @@
 										</div>
 									</div>
 									{% endif %}
-									<!-- desktop -->
+									<!-- desktop discount bubble-->
 									<div class="row desktop" style="position: relative; z-index: 9999;">
 										{% if "lifetime_membership" in memberships %}
 										<div class="col-md-6 col-sm-6 col-xs-6" >
@@ -388,7 +399,7 @@
 										{% endif %}
 									</div>
 									<div class="row">
-										<div class="desktop">
+										<div class="desktop package_box">
 											{% for member in memberships %}
 											<div class="col-md-6 col-sm-6 col-xs-6"
 											{% if forloop.counter > 2 %}  style="margin-top: 10px;" {% else %} style="margin-top: -30px;" {% endif%}>
@@ -449,10 +460,10 @@
 												</div>
 											</div>
 											{% if forloop.counter == 2 and memberships|length_is:"3" %}
-												<div class="col-md-3 col-sm-3 col-xs-6" style="margin-top: 10px;margin-left: 20px;" ></div>
+												<!-- <div class="col-md-3 col-sm-3 col-xs-6" style="margin-top: 10px;margin-left: 20px;" ></div> -->
 											{% endif %}
 											{% if forloop.counter == 4 and memberships|length_is:"5" %}
-												<div class="col-md-3 col-sm-3 col-xs-6" style="margin-top: 10px;margin-left: 20px;" ></div>
+												<!-- <div class="col-md-3 col-sm-3 col-xs-6" style="margin-top: 10px;margin-left: 20px;" ></div> -->
 											{% endif %}
 											{% endfor %}
 
@@ -905,7 +916,7 @@
 							</div>
 						</div>
 						<!-- EDIT FROM HERE -->
-						<div class="row" >
+						<div class="row" style="margin-top: 30px;">
 							<div class="col-md-12 col-xs-12 formbox">
 								<div class="col-md-12 col-xs-12">
 									<!-- mobile -->
@@ -1070,7 +1081,7 @@
 										</div>
 									</div>
 									{% endif %}
-									<!-- desktop -->
+									<!-- desktop discount bubble-->
 									<div class="row desktop" style="position: relative; z-index: 9999;">
 										{% if "lifetime_membership" in memberships %}
 										<div class="col-md-6 col-sm-6 col-xs-6" >
@@ -1119,7 +1130,7 @@
 										{% endif %}
 									</div>
 									<div class="row">
-										<div class="desktop">
+										<div class="desktop package_box">
 											{% for member in memberships %}
 											<div class="col-md-6 col-sm-6 col-xs-6"
 											{% if forloop.counter > 2 %}  style="margin-top: 10px;" {% else %} style="margin-top: -30px;" {% endif%}>
@@ -1182,10 +1193,10 @@
 												</div>
 											</div>
 											{% if forloop.counter == 2 and memberships|length_is:"3" %}
-												<div class="col-md-3 col-sm-3 col-xs-6" style="margin-top: 10px;margin-left: 20px;" ></div>
+												<!-- <div class="col-md-3 col-sm-3 col-xs-6" style="margin-top: 10px;margin-left: 20px;" ></div> -->
 											{% endif %}
 											{% if forloop.counter == 4 and memberships|length_is:"5" %}
-												<div class="col-md-3 col-sm-3 col-xs-6" style="margin-top: 10px;margin-left: 20px;" ></div>
+												<!-- <div class="col-md-3 col-sm-3 col-xs-6" style="margin-top: 10px;margin-left: 20px;" ></div> -->
 											{% endif %}
 											{% endfor %}
 
