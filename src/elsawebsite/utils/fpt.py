@@ -1,4 +1,5 @@
-import os
+from datetime import datetime, timedelta
+import random
 import time
 
 import requests
@@ -6,51 +7,57 @@ import json
 import logging
 from django.conf import settings
 from dhl.models import Shipment
+from elsawebsite.utils import email
 from helper import profile as pf
 logger = logging.getLogger('logdna')
 
 __all__ = ['send_to_fpt', 'send_to_fpt_cod', 'FPT']
+_next_login_time = (datetime.now() + timedelta(seconds=3000)).strftime('%Y%m%d-%H:%M:%S')
 
 
 def get_token(retry=0):
+    global _next_login_time
     fpt_login_url = settings.SMS_SERVICE_URL + '/api/v1/login'
     body = {"email": settings.SMS_SERVER_EMAIL, "password": settings.SMS_SERVER_PASSWORD}
-    token = ''
     try:
         response = requests.post(fpt_login_url, json=body)
         logger.info(f'sms server response status {response.status_code}')
-        logger.info(f'{fpt_login_url} {body} {response.json()}')
-        if response.status_code == 429:
+        logger.info(f'{fpt_login_url} {response.headers} {response.text}')
+        if response.status_code == 429:  # know how long to wait
             logger.warning(f'Too many login to sms server {response.headers}, could be lockout')
             if retry < 3:
-                retry_after = int(response.headers.get('retry-after', 1))
+                retry_after = int(response.headers.get('retry-after', 1)) + round(random.random(), 3)
                 logger.info(f'Retry login sms server after {retry_after} seconds')
                 time.sleep(retry_after)  # sleep for headers['Retry-After']
                 return get_token(retry=retry + 1)
         res = response.json()
         if res['status'] == 'success':
             token = res['data']['token']
+            try:
+                _expire = max(int(res['data'].get('expires_in', 3600)) - 600, 10)
+                _next_login_time = (datetime.now() + timedelta(seconds=_expire)).strftime('%Y%m%d-%H:%M:%S')
+            except:
+                pass
+            return token
         else:
             raise ValueError('Can not login to sms server')
-    except json.decoder.JSONDecodeError:
-        logger.warning('login sms server fail, response can not be serialize')
+    except json.decoder.JSONDecodeError as jde:
+        logger.warning('login to sms server fail, response can not be serialize')
+        raise jde
     except Exception as e:
-        token = ''
-        logger.exception('login_to_fpt')
+        logger.exception('login to sms server')
         raise e
-
-    return token
 
 
 login_attempts = []
 
 
-def login_to_fpt():
+def login_to_fpt(retry=0):
     global login_attempts
     if len(login_attempts) > 0:
         while len(login_attempts) > 0:
             logger.info('waiting for loging in sms server')
-            time.sleep(1)
+            time.sleep(1 + round(random.random(), 3))
         logger.info('finish waiting for loging in sms server')
         return _fpt_token
 
@@ -58,6 +65,14 @@ def login_to_fpt():
     logger.info('attempt login to sms server')
     try:
         return get_token()
+    except Exception:
+        # Retry until success, don't know how long to wait
+        logger.warning('login to sms server fail, retrying')
+        if retry == 3:
+            email.send_mail(settings.ADMIN_MAILS, 'Urgent! login to sms server fail', f'number of retry: {retry}')
+        time.sleep(3 + round(random.random(), 3))
+        login_attempts.clear()
+        return login_to_fpt(retry=retry+1)
     finally:
         login_attempts.clear()
         logger.info('login sms server finish')
@@ -68,6 +83,8 @@ _fpt_token = login_to_fpt()
 
 def cal_fpt_sms_api(api_path, body, retry=0):
     global _fpt_token
+    if _next_login_time < datetime.now().strftime('%Y%m%d-%H:%M:%S'):
+        _fpt_token = login_to_fpt()
     headers = {"Authorization": 'Bearer %s' % _fpt_token}
     url = f'{settings.SMS_SERVICE_URL}/{api_path}'
     response = requests.post(url, headers=headers, json=body)
@@ -80,7 +97,7 @@ def cal_fpt_sms_api(api_path, body, retry=0):
     elif response.status_code == 429:
         logger.warning(f'Too many requests to sms server {response.headers}')
         if retry < 3:
-            retry_after = int(response.headers.get('retry-after', 1))
+            retry_after = int(response.headers.get('retry-after', 1)) + round(random.random(), 3)
             logger.info(f'Retry sms server api after {retry_after} seconds')
             time.sleep(retry_after)  # sleep for headers['Retry-After']
             return cal_fpt_sms_api(api_path, body, retry=retry + 1)
@@ -92,44 +109,42 @@ def cal_fpt_sms_api(api_path, body, retry=0):
 
 @pf.run_async_in_thread
 def send_to_fpt(name, email, voucher_list, phone, membership, payment_method):
-    token = login_to_fpt()  # login here will generate new token, it is ok since function only trigger when user pay
-    if token:
-        for voucher in voucher_list:
-            fpt_api_url = 'api/v1/orders/create-order'
-            body = {"phone": phone, "payment_method": payment_method, "email": email, "name": name, "payment_status": 1,
-                    "delivery_status_code": 0, "product_code": membership, "voucher_code": voucher}
-            try:
-                response = cal_fpt_sms_api(fpt_api_url, body)
-            except Exception as e:
-                logging.exception(f'send_to_fpt({name}, {email}, {voucher_list}, {phone}, {membership}, {payment_method})')
+    for voucher in voucher_list:
+        fpt_api_url = 'api/v1/orders/create-order'
+        body = {"phone": phone, "payment_method": payment_method, "email": email, "name": name, "payment_status": 1,
+                "delivery_status_code": 0, "product_code": membership, "voucher_code": voucher}
+        try:
+            response = cal_fpt_sms_api(fpt_api_url, body)
+        except Exception as e:
+            logging.exception(f'send_to_fpt({name}, {email}, {voucher_list}, {phone}, {membership}, {payment_method})')
 
 
 def send_to_fpt_cod(name, email, phone, membership, deal_id, stage, shipment_object=None):
-    token = login_to_fpt()  # login here will generate new token, it is ok since function only use for manual create sms order
-    if token:
-        fpt_api_url = 'api/v1/orders/create-order'
-        body = {"phone": phone, "payment_method": 'COD', "email": email, "name": name, "payment_status": 0,
-                "delivery_status_code": 0, "product_code": membership, "deal_id": deal_id, "stage": stage}
-        order_id = None
-        try:
-            response = cal_fpt_sms_api(fpt_api_url, body)
-            logger.info(f'send_to_fpt_cod: body {body} and status {response.status_code} {response.text}')
-            if response.json()['data'] is not None:
-                order_id = response.json()['data']['id']
-                if shipment_object:
-                    t = shipment_object
-                else:
-                    # TODO: optimize using update and affected records
-                    t = Shipment.objects.get(dhl_id="VNBWA" + deal_id)
-                if not t.fpt_sms_order_id:
-                    # bundle of packages -> one shipment id - multiple sms_id (the first is enough)
-                    t.fpt_sms_order_id = order_id
-                    t.save()
-        except Shipment.DoesNotExist:
-            logger.warning(f'send_to_fpt_cod: dhl_id VNBWA{deal_id} not in Shipment table')
-        except Exception as e:
-            logger.exception('send_to_fpt_cod')
-        return order_id
+    fpt_api_url = 'api/v1/orders/create-order'
+    body = {"phone": phone, "payment_method": 'COD', "email": email, "name": name, "payment_status": 0,
+            "delivery_status_code": 0, "product_code": membership, "deal_id": deal_id, "stage": stage}
+    order_id = None
+    try:
+        response = cal_fpt_sms_api(fpt_api_url, body)
+        logger.info(f'send_to_fpt_cod: body {body} and status {response.status_code} {response.text}')
+        if response.json()['data'] is not None:
+            order_id = response.json()['data']['id']
+            if shipment_object:
+                t = shipment_object
+            else:
+                # TODO: optimize using update and affected records
+                t = Shipment.objects.get(dhl_id="VNBWA" + deal_id)
+            if not t.fpt_sms_order_id:
+                # bundle of packages -> one shipment id - multiple sms_id (the first is enough)
+                t.fpt_sms_order_id = order_id
+                t.save()
+    except Shipment.DoesNotExist:
+        logger.warning(f'send_to_fpt_cod: dhl_id VNBWA{deal_id} not in Shipment table')
+    except json.decoder.JSONDecodeError:
+        logger.warning('send_to_fpt_cod: response can not be serialize')
+    except Exception as e:
+        logger.exception('send_to_fpt_cod')
+    return order_id
 
 
 def update_sms_delivery_status(crm_id, delivery_status, delivery_status_sms_code):
@@ -181,15 +196,13 @@ def update_sms_payment_status_api(order_id, payment_status):
 class FPT:
     @staticmethod
     def send_sms(phone, message):
-        token = login_to_fpt()  # login here will generate new token, it is ok since function only trigger when user pay
-        if token:
-            fpt_api_url = 'api/v1/orders/send-sms'
-            body = {"phone": phone, "message": message}
-            try:
-                response = cal_fpt_sms_api(fpt_api_url, body)
-                return response
-            except Exception as e:
-                logging.exception(e)
+        fpt_api_url = 'api/v1/orders/send-sms'
+        body = {"phone": phone, "message": message}
+        try:
+            response = cal_fpt_sms_api(fpt_api_url, body)
+            return response
+        except Exception as e:
+            logging.exception(e)
 
 
 if __name__=="__main__":

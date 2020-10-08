@@ -1038,7 +1038,7 @@ class GheetCron(View):
         logger.info('Start gsheet cronjob: re-run gsheet writing fail cases')
         rows = Gsheet.get_fail_cases()
         if len(rows) > 100:
-            email.send_mail('hung.vu@elsanow.io', 'Gsheet rerun', f'number cases: {len(rows)}')
+            email.send_mail(settings.ADMIN_MAILS, 'Gsheet rerun', f'number cases: {len(rows)}')
         for row in rows[:20]:
             row.flag = True
             row.save()

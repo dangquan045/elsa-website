@@ -43,7 +43,7 @@ def redeem(request, voucher, user_ip, session_token, country=''):
                "x-session-token": session_token,
                "X-Forwarded-For": user_ip,
                "cf-connecting-ip": user_ip}
-    VOUCHER_URL = VOUCHER_BASE_URL + voucher
+    VOUCHER_URL = VOUCHER_BASE_URL + voucher.strip()
     try:
         response = requests.post(VOUCHER_URL, headers=headers)
     except:
