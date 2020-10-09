@@ -92,7 +92,13 @@ class DiscountAPI(BaseView):
     @staticmethod
     def update_crm_deal(data):
         # update lead to database
-        zoho.update_crm_field_deal(data['crm_id'], 'Discount_Code', data['voucher'])
+        # zoho.update_crm_field_deal(data['crm_id'], 'Discount_Code', data['voucher'])
+        zoho.update_crm_fields(data['crm_id'],  # WEB-813
+                               {
+                                   'Discount_Code': data['voucher'],
+                                   'Amount': int(data['new_price'])
+                               },
+                               _type="DEAL")
 
     @staticmethod
     def update_crm_lead(data):
@@ -104,7 +110,13 @@ class DiscountAPI(BaseView):
             Leads.objects.filter(CRMID=data['crm_id']).update(discount_code=data['voucher'])
         except Exception as e:
             logger.exception('update lead utm_source database fail')
-        zoho.update_crm_field_lead(data['crm_id'], 'Discount_Code', data['voucher'])
+        # zoho.update_crm_field_lead(data['crm_id'], 'Discount_Code', data['voucher'])
+        zoho.update_crm_fields(data['crm_id'],  # WEB-813
+                               {
+                                   'Discount_Code': data['voucher'],
+                                   'Amount': int(data['new_price'])
+                               },
+                               _type="LEAD")
 
     @staticmethod
     def check_first_price(data):
@@ -183,6 +195,7 @@ class DiscountAPI(BaseView):
                 #         and data['method'] in ('payoo', 'momo') and data['currency'] == 'vnd':
                 #     new_price = max(30000, new_price - 30000)
                 if is_valid and data['crm_id']:
+                    data['new_price'] = new_price
                     self.update_crm(data)
             print({
                 'status_code': 'OK',
@@ -238,10 +251,16 @@ class DiscountMultiAPI(MultiMembership, DiscountAPI):
             try:
                 can_apply, is_valid, amount, message = False, False, data['price'], 'Non-existed code'
                 if discount_second:
-                    order_description, amount = self.get_amount_second_discount(data["membership"], discount_second=discount_second, discount_code=data['discount_code'], currency=data['currency'], method=data['method'])
+                    order_description, amount = self.get_amount_second_discount(data["membership"],
+                                                                                discount_second=discount_second,
+                                                                                discount_code=data['discount_code'],
+                                                                                currency=data['currency'],
+                                                                                method=data['method'],
+                                                                                )
                     can_apply = discount_second.code.can_apply(data['method'])
                     is_valid = discount_second.code.is_valid(data['discount_code'], data['currency'], data['lead_source'])
                     if is_valid and data['crm_id']:
+                        data['new_price'] = amount
                         self.update_crm(data)
 
                 return JsonResponse({
