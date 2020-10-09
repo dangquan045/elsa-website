@@ -141,7 +141,7 @@ def send_to_fpt_cod(name, email, phone, membership, deal_id, stage, shipment_obj
     except Shipment.DoesNotExist:
         logger.warning(f'send_to_fpt_cod: dhl_id VNBWA{deal_id} not in Shipment table')
     except json.decoder.JSONDecodeError:
-        logger.warning('send_to_fpt_cod: response can not be serialize')
+        logger.warning('send_to_fpt_cod: response can not be serialize, input may be invalidated')
     except Exception as e:
         logger.exception('send_to_fpt_cod')
     return order_id
@@ -205,11 +205,9 @@ class FPT:
             logging.exception(e)
 
 
-if __name__=="__main__":
+if __name__ == "__main__":
     # FPT_LOGIN_URL = 'http://sms.elsanow.co' + '/api/v1/login'
-    # body = {"email": 'admin@gmail.com', "password": '123456'}
-    # token = ''
-    #
+    # body = {"email": '', "password": ''}
     # response = requests.post(FPT_LOGIN_URL, json=body)
     # res = response.json()
     # if res['status'] == 'success':
