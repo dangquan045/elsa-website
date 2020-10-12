@@ -69,7 +69,7 @@ GOOGLE_RECAPTCHA_V2_SECRET_KEY = os.getenv('GOOGLE_RECAPTCHA_V2_SECRET_KEY')
 # USER STAGING SERVER URLS
 STAGING_URL = os.getenv('STAGING_URL')
 STAGING_LOGIN_URL = STAGING_URL + "/api/v1/account/login"
-STAGING_VOUCHER_URL = STAGING_URL + "/voucher/"
+STAGING_VOUCHER_URL = os.getenv('VOUCHER_SERVER') + "/voucher/"
 STAGING_PASSWORD_RESET_URL = STAGING_URL + "/api/v1/password/reset?e="
 STAGING_SIGNUP_URL = STAGING_URL + "/api/v1/account"
 STAGING_DOWNLOAD_DATA_URL = STAGING_URL + "/api/v1/account/user-data?" \
@@ -83,7 +83,7 @@ STAGING_DELETE_URL = STAGING_URL + "/api/v1/account"
 # the headers for x-forwarded-for and cf-connecting-ip  are sanitised
 PRODUCTION_URL = os.getenv('PRODUCTION_URL')
 APP_LOGIN_URL = PRODUCTION_URL + "/api/v1/account/login"
-VOUCHER_URL = PRODUCTION_URL + "/voucher/"
+VOUCHER_URL = os.getenv('VOUCHER_SERVER') + "/voucher/"
 SIGNUP_URL = PRODUCTION_URL + "/api/v1/account"
 DELETE_URL = PRODUCTION_URL + "/api/v1/account"
 PASSWORD_RESET_URL = PRODUCTION_URL + "/api/v1/password/reset?e="

@@ -50,7 +50,7 @@ def redeem(request, voucher, user_ip, session_token, country=''):
         logger.exception(f'Redeem Voucher with voucher: {voucher} fail to request voucher server {headers}')
         session_context['error'] = sorry_message
         return render(request, template_redeem, session_context)
-    logger.info(f'Redeem Voucher with voucher: {voucher} - header: {headers} - reponse: {response.text} {response.status_code}')
+    logger.info(f'Redeem Voucher with voucher: {VOUCHER_URL} {voucher} - header: {headers} - reponse: {response.text} {response.status_code}')
     if 200 <= response.status_code < 300:
         # if response.status_code == 202:
         return render(request, 'pages/results.html', {
