@@ -28,11 +28,12 @@ website:
     NO_WORKERS: 1
     ELSA_STAGE: staging
     ENVIRON: STG
-    STAGING_URL: http://staging.elsanow.co/user
+    STAGING_URL: http://user-server.user-server
     PRODUCTION_URL:
     VOUCHER_LOGIN_URL:
     VOUCHER_CREATION_URL:
-    NEW_VOUCHER_CREATION_URL: https://staging.elsanow.co/i/api/1/vouchers
+    VOUCHER_SERVER: http://vouchers.access-services:8000
+    NEW_VOUCHER_CREATION_URL: http://vouchers.access-services:8000/i/api/1/vouchers
     REDIS_DB_HOST: website-redis-master
     MERCHANT_ID: C7ES26HTEK8L2
 
