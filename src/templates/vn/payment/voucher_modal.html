@@ -1,0 +1,149 @@
+<style>
+    /* The Modal (background) */
+    .modal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 1; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    overflow: auto; /* Enable scroll if needed */
+    background-color: rgb(0,0,0); /* Fallback color */
+    background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+    }
+
+    /* Modal Content/Box */
+    .modal-content {
+        background-color: #fefefe;
+        margin: 15% auto; /* 15% from the top and centered */
+        padding: 20px;
+        border: 1px solid #888;
+        width: 80%; /* Could be more or less, depending on screen size */
+        max-width: 640px;
+    }
+
+    @media (max-width: 414px){
+        .modal-content {
+            width: 90%;
+        }
+    }
+    /* The Close Button */
+    .close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    }
+
+    .close:hover,
+    .close:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+    }
+    .voucher-modal {
+        overflow-y:scroll;
+        overflow-x:hidden;
+    }
+    #code-button {
+        background: #25BDFF;
+        border-radius: 4px;
+        width: 80%;
+        height: 50px;
+        margin: auto;
+        padding: 0;
+        text-align: center;
+        z-index: 9999;
+    }   
+    #code-button button {
+        padding-top: 5px;
+        text-align: center;
+        border: 0px;
+        font-size: 30px;
+        background-color: transparent;
+        color: white;
+        font-weight: bold;
+    }
+    #code-button label {
+        position: relative;
+        top: 4px;
+        font-size: 30px;
+    }
+</style>
+<div class="modal voucher-modal" id="voucher-modal">
+    <span class="close">&times;</span>
+    <div class="modal-content">
+        <table class="module" role="module" data-type="code" border="0" cellpadding="0" cellspacing="0" width="100%" style="table-layout: fixed;">
+            <tr>
+                <td height="100%" valign="top">
+                <div id="intro" style="text-align: center;">
+                    <img style="width: 150px;" src="https://marketing-image-production.s3.amazonaws.com/uploads/23d90fd839e0dacf50540e09fd9a0533962a6cd8727f6709efc00ed225bcd79eff713bd1f3001f03b981713b4a78370d083b584be033ad2ef9d7e6c0be91fa55.png">
+                    <h1>Mã thành viên ELSA!</h1>
+                    <p style="padding-bottom: 25px;"> Xin chào,
+                        ELSA xin gửi mã kích hoạt:
+                    </p>
+                    <span id="show-voucher">Khóa học nói tiếng Anh ELSA 1 tháng</span>
+                    <div id="code-button">
+                        <button type="button"><label id="show-voucher-code"></label>
+                        </button>
+                    </div>
+                    <input type="hidden" id="code-detail-voucher"
+                    value=""/>
+                    <div id="ttc-voucher">
+                    <p id="tap-label-voucher" style="cursor: pointer;">Tap to copy</p>
+                    </div>
+                    <p style="margin: 10px 0; font-weight: bold; font-style: italic;">
+                    Quý học viên vui lòng kích hoạt mã trong 24H
+                    </p>
+                    <script type="text/javascript">
+                        $('#tap-label-voucher').click(function () {
+                            let copyLink = document.querySelector('#code-detail-voucher')
+                            copyLink.setAttribute('type', 'text')
+                            copyLink.select()
+                            try {
+                                var successful = document.execCommand('copy');
+                                var msg = successful ? 'successful' : 'unsuccessful';
+                                alert('Copied ' + msg)
+                            } catch (err) {
+                                console.log(err)
+                            }
+                            copyLink.setAttribute('type', 'hidden')
+                            window.getSelection().removeAllRanges()
+                        })
+
+                    </script>
+                </div>
+                {% include "pages/payment/components/instruction-vn.html" %}
+                </td>
+            </tr>
+        </table>
+    </div>
+</div>
+<script>
+    // Get the modal
+    var modal = document.getElementById("voucher-modal");
+
+    // Get the <span> element that closes the modal
+    var span = document.getElementsByClassName("close")[0];
+
+    // When the user clicks on the button, open the modal
+    var showModal = function(voucher, order_description) {
+        document.getElementById("show-voucher-code").innerText = voucher;
+        document.getElementById("code-detail-voucher").innerText = voucher;
+        document.getElementById("show-voucher").innerText = order_description;
+        modal.style.display = "block";
+    }
+
+    // When the user clicks on <span> (x), close the modal
+    span.onclick = function() {
+        modal.style.display = "none";
+    }
+
+    // When the user clicks anywhere outside of the modal, close it
+    window.onclick = function(event) {
+    if (event.target == modal) {
+        modal.style.display = "none";
+    }
+    }
+</script>

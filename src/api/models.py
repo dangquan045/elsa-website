@@ -742,3 +742,28 @@ class QuantityOrder(ElsaModel):
     def update_or_create_payment(cls, **kwargs):
         fields = ['order_id', 'payment_info']
         return cls._update_or_create(fields, **kwargs)
+
+
+class FreeVoucherIpLimit(ElsaModel):
+    unique_fields = ['ip', 'discount_code', 'membership']
+    ip = models.CharField(max_length=30)
+    discount_code = models.CharField(max_length=30)
+    membership = models.CharField(max_length=30)
+    voucher = models.CharField(max_length=60)
+
+    class Meta:
+        indexes = [
+            models.Index(fields=['ip', 'discount_code', 'membership'], name='ip_free_idx')
+        ]
+
+    @classmethod
+    def get_voucher(cls, ip, discount_code, membership):
+        try:
+            return cls.objects.get(ip=ip, discount_code=discount_code, membership=membership).voucher.split(',')
+        except cls.DoesNotExist:
+            return ''
+
+    @classmethod
+    def new(cls, **kwargs):
+        fields = ['ip', 'discount_code', 'membership', 'voucher']
+        return cls._new(fields, **kwargs)

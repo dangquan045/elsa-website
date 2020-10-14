@@ -52,6 +52,11 @@
 				justify-content: center
 			}
 		}
+		.logo {
+			max-width: 42%;
+			margin-top: 10%;
+			margin-right: 5%;
+		}
 		
 	</style>
 </head>
@@ -107,6 +112,9 @@
 						<div class="col-md-12 col-xs-12">
 							<a href="#">
 								<img alt src="{% static "assets/vn/images/logo.png" %}" class="logo">
+								{% if partner_logo %}
+								<img alt src="{{partner_logo}}" class="logo">
+								{% endif %}
 							</a>
 							<h2 class="slogann">{% trans "Anyone can" %}</h2>
 							<h2 class="slogan">{% trans "speak English" %}</h2>
@@ -333,7 +341,7 @@
 									</div>
 									{% endif %}
 									{% if "one_month_credit" in memberships %}
-									<!-- 3-months -->
+									<!-- 1-months -->
 									<div class="row mobile mobile-info" style="position: relative; top: 10px;">
 										<div class="col-md-8 col-sm-8 col-xs-9"  style="margin-left: -10px; margin-top: -10px; margin-bottom: 20px;">
 											<div class="bottom">

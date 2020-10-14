@@ -23,15 +23,17 @@ from django.utils import timezone
 from django.conf import settings
 from django.views.decorators.http import require_GET
 
+from api.models import FreeVoucherIpLimit
 from elsawebsite.discount_plan import DiscountSecond, DiscountFirst
 from elsawebsite.landing_views import LandingPageAffiliate
 from elsawebsite.utils.currency_format import two_decimal_number
 from zohoelsa.models import Leads, LeadsGlobal
 # from discount.models import DiscountCode
-from .baseviews import BaseLeadView, BaseView, BaseLead, MultiMembership
+from .baseviews import BaseLeadView, BaseView, BaseLead, MultiMembership, BasePaymentView
 from .utils import zoho, payment_portal
 from helper import profile as pf
 from elsawebsite.utils import ELSA_INFO, get_ip
+from .utils.throttling import real_ip
 
 DEFAULT_PREFIX = 'TELVI'
 
@@ -81,7 +83,7 @@ class PaymentNonCOD(NewPayment):
     not_allow_cod = True
 
 
-class DiscountAPI(BaseView):
+class DiscountAPI(BasePaymentView):
 
     def update_crm(self, data):
         if data['type'] == 'LEAD':
@@ -203,14 +205,35 @@ class DiscountAPI(BaseView):
                 'is_valid': is_valid,
                 'new_price': new_price,
                 'message': is_valid if is_valid else message})
-            return JsonResponse({
-                'status_code': 'OK',
-                'can_apply': can_apply,
-                'is_valid': is_valid,
-                'new_price': new_price,
-                'message': is_valid if is_valid else message,
-                **self.generate_payment_params(is_valid, new_price, order_description, data)
-            })
+            free_voucher_list = []
+            if new_price == 0:
+                free_voucher_list = FreeVoucherIpLimit.get_voucher(data['ip'], data['discount_code'], data['membership'])
+                if not free_voucher_list:
+                    free_voucher_list = self.free_voucher(membership_param=data['membership'],
+                                                          prefix=f'FREE{data["discount_code"]}',
+                                                          is_new=False)
+                    FreeVoucherIpLimit.new(ip=data['ip'], discount_code=data['discount_code'],
+                                           membership=data['membership'], voucher=','.join(free_voucher_list))
+                    self.code_applied(data['voucher'])
+
+                return JsonResponse({
+                    'status_code': 'OK',
+                    'free_voucher_list': free_voucher_list,
+                    'can_apply': can_apply,
+                    'is_valid': is_valid,
+                    'new_price': new_price,
+                    'message': is_valid if is_valid else message,
+                })
+            else:
+                return JsonResponse({
+                    'status_code': 'OK',
+                    'free_voucher_list': free_voucher_list,
+                    'can_apply': can_apply,
+                    'is_valid': is_valid,
+                    'new_price': new_price,
+                    'message': is_valid if is_valid else message,
+                    **self.generate_payment_params(is_valid, new_price, order_description, data)
+                })
         except ValueError as e:
             logger.debug(f'Discount Post :: Invalid code: {str(e)}')
             return JsonResponse({
@@ -235,6 +258,7 @@ class DiscountAPI(BaseView):
             'type': request.POST.get('type', 'LEAD'),
             'method': request.POST.get('method', ''),
             'web_tracking_lead_source': request.POST.get('web_tracking_lead_source', ''),
+            'ip': real_ip(request)
         }
         return self.handle(data)
 

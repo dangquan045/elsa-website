@@ -47,7 +47,12 @@ class InfluencerView(BaseLandingView):
                 discount = "20%"
             else:
                 discount = "0%"
-
+            if influencer.extra_info:
+                memberships = influencer.extra_info.get('memberships', self.memberships)
+                partner_logo = influencer.extra_info.get('partner_logo', '')
+            else:
+                memberships = self.memberships
+                partner_logo= ''
             context = {
                 "name": influencer.influencer_name,
                 "paypal_ID": influencer.paypal_id,
@@ -69,6 +74,12 @@ class InfluencerView(BaseLandingView):
                 'country': country,
                 'paypay_client_id': settings.PAYPAY_CLIENT_ID,
                 'merchant_id': settings.MERCHANT_ID,
+                # ----
+                'currency': self.currencies.get(request.LANGUAGE_CODE, self.currency),
+                'memberships': memberships,
+                'membership': memberships[0] if len(memberships) > 0 else 'lifetime_membership',
+                'payment_url': self.payment_url,
+                'partner_logo': partner_logo,
             }
 
             return render(request, template, context)

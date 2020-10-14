@@ -1523,7 +1523,7 @@ msgstr "Học phí gói 3 tháng"
 #: templates/vn/vn_alternate_options.html:36
 #: templates/vn/vn_alternate_options.html:60
 msgid "ELSA PRO: 1 month membership"
-msgstr "Học phí gói 6 tháng"
+msgstr "Học phí gói 1 tháng"
 
 #: templates/vn/new_index_to_discount.html:427
 #: templates/vn/new_index_to_discount.html:1158
@@ -1548,7 +1548,7 @@ msgstr "MUA GÓI 3 THÁNG"
 #: templates/vn/new_index_to_discount.html:435
 #: templates/vn/new_index_to_discount.html:1166
 msgid "BUY ELSA PRO 1 MONTH"
-msgstr "MUA GÓI 6 THÁNG"
+msgstr "MUA GÓI 1 THÁNG"
 
 #: templates/vn/new_index_to_discount.html:437
 #: templates/vn/new_index_to_discount.html:1168
