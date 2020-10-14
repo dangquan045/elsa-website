@@ -251,6 +251,13 @@ class BasePaymentView(BaseView):
 
     @staticmethod
     def free_voucher(membership_param='three_months_credit', prefix='COVID',  is_new=False):
+        """
+        2 days expire free voucher
+        :param membership_param:
+        :param prefix:
+        :param is_new: only_new_users
+        :return:
+        """
         discount_code = prefix
         quantity = 1
         discount_percent = 100

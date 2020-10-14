@@ -33,6 +33,141 @@
 <script src="{% static "assets/v2/scripts/mservice_payment_copy.js" %}?v=0.1.6"></script>
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
 <script>
+    $(document).ready(function () {
+        $.ajax({
+            url: "/payment/exchange_crm_id?id=" + RECORD_ID,
+        }).done(function(response) {
+            if (response != 'working') {
+                RECORD_ID = response;
+                payment.orderInformation.record_id = RECORD_ID;
+                $('#record_id').val(RECORD_ID);
+            }
+        }).fail(function() { // retry
+            $.ajax({
+                url: "/payment/exchange_crm_id?id=" + RECORD_ID,
+            }).done(function(response) {
+                if (response != 'working') {
+                    RECORD_ID = response;
+                    payment.orderInformation.record_id = RECORD_ID;
+                    $('#record_id').val(RECORD_ID);
+                }
+            });
+        });
+        
+        $("#discount-button").click(function () {
+            $('#apply-discount-message').text('');
+            $('#apply-discount-message').hide();
+            // if (payment.method === 3) {
+            //     $('#apply-discount-message').text('Mã giảm giá không áp dụng cho Paypal');
+            //     $('#apply-discount-message').show();
+            //     return;
+            // };
+            voucher = $('#discount-input').val();
+            let method = '';
+            let url = "{{check_discount_url}}" || '/check-discount';
+            let send_data = {
+                    'voucher': voucher,
+                    'currency': 'vnd',
+                    'discount_code': "{{discount_code}}",
+                    'lead_source': "{{lead_source|default:''}}",
+                    'membership': "{{membership}}",
+                    'price': payment.price,
+                    'email': "{{email}}",
+                    'phone': "{{phone}}",
+                    'crm_id': RECORD_ID,
+                    'name': "{{name}}",
+                    'type': "{{type}}",
+                    'method': method
+                }
+            if (payment.method === 1) {
+                method = 'payoo';
+            } else if (payment.method === 2) {
+                method = 'momo';
+            } else if (payment.method === 3) {
+                method = 'paypal';
+                send_data.currency = 'usd';
+                send_data.price = parseFloat(DISCOUNT_FIRST.usd);
+                url = '/check-discount-paypal'
+            } else if (payment.method === 5) {
+                method = 'cod'
+            } else if (payment.method == 6) {
+                method = 'qr'
+            } else {
+                method = 'bank'
+            }
+            send_data.method = method;
+            var that = this;
+            $(that).button('loading');
+            $.post(
+                url,
+                send_data,
+                function(data, status, xhr) {
+                    $(that).button('reset');
+                    // alert(data);
+                    let total_amount_discount = payment.discount;
+                    if (data['is_valid'] && data['free_voucher_list'].length > 0) {
+                        showModal(data['free_voucher_list'][0], DISCOUNT_FIRST.order_description);
+                        return;
+                    }
+                    if (data['is_valid']) {
+                        payment.orderInformation['voucher'] = voucher;
+                        payment.orderInformation['voucher_apply_price'] = data['new_price'];
+                        $('#total_pay').text(parseInt(data['new_price']).toLocaleString('it-IT', {style: 'currency', currency: 'VND'}));
+                        if (data['momo_url'] != ""){
+                            payment.orderInformation['momo_url'] = data['momo_url']
+                        }
+                        if(data['order_for_payoo']  != "") {
+                            $('form#frmPayByPayoo input[name=OrdersForPayoo]').val(data.order_for_payoo);
+                            $('form#frmPayByPayoo input[name=CheckSum]').val(data.payoo_checksum);
+                        }
+                        total_amount_discount = send_data.price - data['new_price'];
+                        let message = data['is_valid'];
+                        message = message.replace('Applied', 'Áp dụng thành công!');
+
+                        if (total_amount_discount == 0) {
+                            message = 'Rất tiếc, mã giảm giá không giảm trên gói học này!'
+                        } else {
+                            $('#cod_price_reducing_code').val(voucher);
+                        }
+                        $('#apply-discount-message').text(message);
+                        $('#apply-discount-message').css("color", "green");
+                        $('#apply-discount-message').show();
+                    } else {
+                        let message = data['message'];
+                        message = message.replace('Non-existed code', 'Mã giảm giá không tồn tại')
+                        message = message.replace('The discount code', 'Mã giảm giá')
+                        message = message.replace(' is out of number', ' đã được dùng hết')
+                        message = message.replace(' not work for', ' không áp dụng cho')
+                        message = message.replace(' the lead_source', ' chương trình')
+                        message = message.replace(' the prefix', ' chương trình')
+                        message = message.replace(' the currency', ' đồng tiền')
+                        message = message.replace(' the method', ' phương thức')
+                        message = message.replace(' now', ' hiện tại')
+                        message = message.replace(' cod', ' thanh toán khi nhận hàng')
+                        $('#apply-discount-message').text(message);
+                        $('#apply-discount-message').css("color", "red");
+                        $('#apply-discount-message').show();
+                        $('#total_pay').text(parseInt(payment.pay_price).toLocaleString('it-IT', {style: 'currency', currency: 'VND'}));
+                    }
+                    $('#discount').text(total_amount_discount.toLocaleString('it-IT', {style: 'currency', currency: 'VND'}));
+                    if (data['new_price'] && send_data.method === 'paypal') {
+                        // -------- paypal -------------
+                        $('#paypal-form input[name="currency_code"]').val('USD');
+                        $('#paypal-form input[name="amount"]').val(data['new_price']);
+                        $("#total_pay").text(data['new_price'] + 'USD');
+                        $('#discount').text(total_amount_discount.toLocaleString('it-IT', {style: 'currency', currency: 'USD'}));
+                        // $('#paypal-form input[name="item_number"]').val(data['order_no']);
+                        $('#paypal-form input[name="item_number"]').val(`${data['discount_code']}-ELSASPEAK-${data['order_no']}`);
+                        $('#paypal-form input[name="custom"]').val(data['signature']);
+                        // -----------------------------
+                    }
+                }
+            );
+        });
+    });
+
+</script>
+<script>
     var listTemp = [];
     function capitalize(s){
         if (s) {
@@ -58,27 +193,7 @@
     {% autoescape off %}
         var vn_provinces = {{vn_provinces}};
     {% endautoescape %}
-
     $(document).ready(function () {
-        $.ajax({
-            url: "/payment/exchange_crm_id?id=" + RECORD_ID,
-        }).done(function(response) {
-            if (response != 'working') {
-                RECORD_ID = response;
-                payment.orderInformation.record_id = RECORD_ID;
-                $('#record_id').val(RECORD_ID);
-            }
-        }).fail(function() { // retry
-            $.ajax({
-                url: "/payment/exchange_crm_id?id=" + RECORD_ID,
-            }).done(function(response) {
-                if (response != 'working') {
-                    RECORD_ID = response;
-                    payment.orderInformation.record_id = RECORD_ID;
-                    $('#record_id').val(RECORD_ID);
-                }
-            });
-        });
         //Init select district and ward
         $('#select2-city').select2({
             placeholder: 'Chọn tỉnh / thành phố',
@@ -256,112 +371,5 @@
             }
         });
         
-        $("#discount-button").click(function () {
-            $('#apply-discount-message').text('');
-            $('#apply-discount-message').hide();
-            // if (payment.method === 3) {
-            //     $('#apply-discount-message').text('Mã giảm giá không áp dụng cho Paypal');
-            //     $('#apply-discount-message').show();
-            //     return;
-            // };
-            voucher = $('#discount-input').val();
-            let method = '';
-            let url = "{{check_discount_url}}" || '/check-discount';
-            let send_data = {
-                    'voucher': voucher,
-                    'currency': 'vnd',
-                    'discount_code': "{{discount_code}}",
-                    'lead_source': "{{lead_source|default:''}}",
-                    'membership': "{{membership}}",
-                    'price': payment.price,
-                    'email': "{{email}}",
-                    'phone': "{{phone}}",
-                    'crm_id': RECORD_ID,
-                    'name': "{{name}}",
-                    'type': "{{type}}",
-                    'method': method
-                }
-            if (payment.method === 1) {
-                method = 'payoo';
-            } else if (payment.method === 2) {
-                method = 'momo';
-            } else if (payment.method === 3) {
-                method = 'paypal';
-                send_data.currency = 'usd';
-                send_data.price = parseFloat(DISCOUNT_FIRST.usd);
-                url = '/check-discount-paypal'
-            } else if (payment.method === 5) {
-                method = 'cod'
-            } else if (payment.method == 6) {
-                method = 'qr'
-            } else {
-                method = 'bank'
-            }
-            send_data.method = method;
-            var that = this;
-            $(that).button('loading');
-            $.post(
-                url,
-                send_data,
-                function(data, status, xhr) {
-                    $(that).button('reset');
-                    // alert(data);
-                    let total_amount_discount = payment.discount;
-                    if (data['is_valid']) {
-                        payment.orderInformation['voucher'] = voucher;
-                        payment.orderInformation['voucher_apply_price'] = data['new_price'];
-                        $('#total_pay').text(parseInt(data['new_price']).toLocaleString('it-IT', {style: 'currency', currency: 'VND'}));
-                        if (data['momo_url'] != ""){
-                            payment.orderInformation['momo_url'] = data['momo_url']
-                        }
-                        if(data['order_for_payoo']  != "") {
-                            $('form#frmPayByPayoo input[name=OrdersForPayoo]').val(data.order_for_payoo);
-                            $('form#frmPayByPayoo input[name=CheckSum]').val(data.payoo_checksum);
-                        }
-                        total_amount_discount = send_data.price - data['new_price'];
-                        let message = data['is_valid'];
-                        message = message.replace('Applied', 'Áp dụng thành công!');
-
-                        if (total_amount_discount == 0) {
-                            message = 'Rất tiếc, mã giảm giá không giảm trên gói học này!'
-                        } else {
-                            $('#cod_price_reducing_code').val(voucher);
-                        }
-                        $('#apply-discount-message').text(message);
-                        $('#apply-discount-message').css("color", "green");
-                        $('#apply-discount-message').show();
-                    } else {
-                        let message = data['message'];
-                        message = message.replace('Non-existed code', 'Mã giảm giá không tồn tại')
-                        message = message.replace('The discount code', 'Mã giảm giá')
-                        message = message.replace(' is out of number', ' đã được dùng hết')
-                        message = message.replace(' not work for', ' không áp dụng cho')
-                        message = message.replace(' the lead_source', ' chương trình')
-                        message = message.replace(' the prefix', ' chương trình')
-                        message = message.replace(' the currency', ' đồng tiền')
-                        message = message.replace(' the method', ' phương thức')
-                        message = message.replace(' now', ' hiện tại')
-                        message = message.replace(' cod', ' thanh toán khi nhận hàng')
-                        $('#apply-discount-message').text(message);
-                        $('#apply-discount-message').css("color", "red");
-                        $('#apply-discount-message').show();
-                        $('#total_pay').text(parseInt(payment.pay_price).toLocaleString('it-IT', {style: 'currency', currency: 'VND'}));
-                    }
-                    $('#discount').text(total_amount_discount.toLocaleString('it-IT', {style: 'currency', currency: 'VND'}));
-                    if (data['new_price'] && send_data.method === 'paypal') {
-                        // -------- paypal -------------
-                        $('#paypal-form input[name="currency_code"]').val('USD');
-                        $('#paypal-form input[name="amount"]').val(data['new_price']);
-                        $("#total_pay").text(data['new_price'] + 'USD');
-                        $('#discount').text(total_amount_discount.toLocaleString('it-IT', {style: 'currency', currency: 'USD'}));
-                        // $('#paypal-form input[name="item_number"]').val(data['order_no']);
-                        $('#paypal-form input[name="item_number"]').val(`${data['discount_code']}-ELSASPEAK-${data['order_no']}`);
-                        $('#paypal-form input[name="custom"]').val(data['signature']);
-                        // -----------------------------
-                    }
-                }
-            );
-        });
     });
-
 </script>
