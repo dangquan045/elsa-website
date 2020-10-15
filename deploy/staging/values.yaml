@@ -1,4 +1,4 @@
-replicaCount: 2
+replicaCount: 1
 
 ingress:
   hosts:
@@ -23,7 +23,7 @@ website:
   resources:
     requests:
       cpu: 50m
-      memory: 400Mi
+      memory: 200Mi
   variables:
     NO_WORKERS: 1
     ELSA_STAGE: staging
