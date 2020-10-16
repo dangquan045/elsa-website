@@ -1,4 +1,5 @@
 import csv
+import random
 import re
 import os
 import uuid
@@ -14,9 +15,10 @@ from django.utils import timezone
 from django.conf import settings
 from django.views import View
 from django.template.loader import get_template
-from api.models import CodID, get_model, Gsheet
+from api.models import CodID, get_model, Gsheet, FreeVoucherPhoneLimit
 from discount.models import UniqueDiscountCode
-from elsawebsite.utils import fpt, voucher_util
+from elsawebsite import utils
+from elsawebsite.utils import fpt, voucher_util, payment_portal
 from elsawebsite.utils.gsheet import GsheetWriter
 from zohoelsa.models import Leads
 from api.config import voucher_json, prices, discount
@@ -30,7 +32,7 @@ from api.models import (
     LCDistrictModel, LCWardModel
 )
 from elsawebsite.utils.throttling import real_ip
-from elsawebsite.baseviews import BasePaymentViewVN, MultiMembership
+from elsawebsite.baseviews import BasePaymentViewVN, MultiMembership, BaseView
 
 from third_parties.hubspot_tool import HubSpotTool
 from third_parties.hubspot_tool.exceptions import DuplicateDataError
@@ -380,7 +382,6 @@ class SMSFreeCode(SmsService):
             return self.return_log(request.body, str(e), 400)
 
 
-# Create your views here.
 class ModelFreeVoucherView(View):
     _models = get_model('covid')
     null = False
@@ -389,7 +390,6 @@ class ModelFreeVoucherView(View):
     keys_more = ['phone', 'email', 'name', 'voucher', 'created', 'sms_number', 'utm_source', 'grade-level', 'lead_source', 'lead_source_other']
     _template = 'vn/free_voucher.html'
     re_phone = re.compile("^[+]?[0-9]{2,15}$")
-
 
     def query(self):
         return self._models.objects.filter(voucher__isnull=self.null)
@@ -533,13 +533,10 @@ class ModelFreeVoucherView(View):
             return getattr(obj, field_name)
 
 
-# Create your views here.
 class ModelFreeVoucherNullView(ModelFreeVoucherView):
     null = True
 
 
-# Create your views here.
-#check in here
 class ModelFreeVoucherThView(ModelFreeVoucherView):
     null = False
     keys = ['phone', 'email', 'name', 'voucher', 'created', 'sms_number', 'utm_source', 'submit_form']
@@ -1114,3 +1111,160 @@ class GetPrice(View):
             return HttpResponse(json.dumps({
                 'download': f"{str(e)}",
             }), content_type='application/json', status=500)
+
+
+class PhoneVerification(BaseView):
+    @staticmethod
+    def send_code(phone, campaign, membership):
+        sms_number = FreeVoucherPhoneLimit.get_sms_number(phone, campaign, membership)  # one number be sent sms only one time
+        if not sms_number:
+            sms_number = random.randint(10000, 100000)
+            try:
+                utils.SMS.send_sms(utils.SMS.format_vn_phone(phone), f"ELSA verification number {sms_number}")
+            except:
+                logger.exception('send sms error')
+            FreeVoucherPhoneLimit.new(phone=phone, campaign=campaign, membership=membership, sms_number=sms_number)
+        # expire_day = (datetime.datetime.now() + datetime.timedelta(days=3)).strftime('%Y%m%d')
+        signature = payment_portal.PayPalTweak.sign(f"{campaign}_{sms_number}_{phone}_{membership}")
+        return signature
+
+    def gen_vouchers(self, phone, campaign, membership, discount_second=None):
+        vouchers = FreeVoucherPhoneLimit.get_voucher(phone, campaign, membership)
+        if not vouchers:
+            vouchers = self.free_voucher(membership_param=membership,
+                                         prefix=campaign,
+                                         is_new=False)
+            FreeVoucherPhoneLimit.save_voucher(phone=phone, campaign=campaign, membership=membership,
+                                               voucher=','.join(vouchers))
+            self.code_applied(discount_second)
+        return vouchers
+
+    def get(self, request):
+        phone = request.GET.get('phone')
+        campaign = request.GET.get('campaign')
+        sms_number = request.GET.get('sms_number')
+        signature = request.GET.get('signature')
+        discount_second = request.GET.get('discount_second')
+        membership = request.GET.get('membership')
+        print(request.GET.dict())
+        if sms_number and signature and campaign and phone:
+            check_signature = payment_portal.PayPalTweak.sign(f"{campaign}_{sms_number}_{phone}_{membership}")
+            if signature == check_signature:
+                return HttpResponse(json.dumps({'vouchers': self.gen_vouchers(phone, campaign, membership,
+                                                                              discount_second=discount_second)}),
+                                    content_type='application/json', status=200)
+            else:
+                return HttpResponse(json.dumps({'error': 'Invalid data'}),
+                                    content_type='application/json', status=400)
+
+
+class PhoneFreeVoucherView(View):
+    _models = FreeVoucherPhoneLimit
+    null = False
+    prefix = 'VN'
+    keys = ['phone', 'campaign', 'membership', 'sms_number', 'voucher', 'created']
+    keys_more = ['phone', 'campaign', 'membership', 'sms_number', 'voucher', 'created']
+    _template = 'vn/free_voucher.html'
+    re_phone = re.compile("^[+]?[0-9]{2,15}$")
+
+    def query(self):
+        return self._models.objects.filter(voucher__isnull=self.null)
+
+    def process_paginator(self, rows, page, page_size):
+        paginator = Paginator(rows, page_size)
+
+        try:
+            data = paginator.page(page)
+        except PageNotAnInteger:
+            data = paginator.page(1)
+        except EmptyPage:
+            data = paginator.page(paginator.num_pages)
+
+        return data
+
+    def get_rows(self, request):
+        today = datetime.now().date()
+        previous = today - timedelta(1)
+
+        page = request.GET.get('page', 1)
+        page_size = request.GET.get('page_size', 15)
+        from_date = request.GET.get('from_date', None)
+        to_date = request.GET.get('to_date', None)
+
+        try:
+            if from_date:
+                from_date = datetime.strptime(from_date, '%Y-%m-%d')
+            else:
+                from_date = datetime.combine(previous, time())
+
+            if to_date:
+                to_date = datetime.strptime(to_date, '%Y-%m-%d')
+            else:
+                to_date = datetime.combine(today, time())
+        except:
+            from_date = datetime.combine(previous, time())
+            to_date = datetime.combine(today, time())
+
+        rows = self.query().values(*self.keys).order_by('created').filter(
+            created__gte=from_date,
+            created__lte=to_date
+        )
+
+        if len(rows) == 0:
+            return []
+
+        data = self.process_paginator(rows, page, page_size)
+        return data
+
+    def get(self, request):
+        context = {
+            'title': 'Free Voucher',
+            'description': 'Free voucher - limited by phone',
+            'keys': self.keys,
+            'keys_more': self.keys_more
+        }
+        rows = self.get_rows(request)
+        context['rows'] = rows
+        return render(request, self._template, context)
+
+    def post(self, request):
+        context = {
+            'title': 'Free Voucher',
+            'description': 'Free voucher - support covid19',
+            'keys': self.keys,
+            'keys_more': self.keys_more
+        }
+        query = request.POST.get('query', '')
+
+        rows = self.query()
+
+        if query != 'export csv':
+            if '@' in query:
+                rows = rows.filter(email=query)
+            if len(query) in [9, 10, 11] or self.re_phone.match(query):
+                rows = rows.filter(phone=query)
+            rows = rows.values(*self.keys).order_by('created')
+        else:
+            rows = rows.values(*self.keys).order_by('created')
+            return self._export_csv(rows, self.keys)
+
+        context['rows'] = self.process_paginator(rows, 1, 15)
+
+        return render(request, self._template, context)
+
+    def _export_csv(self, rows, keys):
+        output = []
+        response = HttpResponse(content_type='text/csv')
+        writer = csv.writer(response)
+        writer.writerow(keys)
+        for row in rows:
+            output.append([self.get_item(row, key) for key in keys])
+        writer.writerows(output)
+        return response
+
+    @staticmethod
+    def get_item(obj, field_name):
+        try:
+            return obj[field_name]
+        except (TypeError, KeyError):
+            return getattr(obj, field_name)

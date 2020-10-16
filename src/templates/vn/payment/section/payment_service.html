@@ -64,7 +64,7 @@
             // };
             voucher = $('#discount-input').val();
             let method = '';
-            let url = "{{check_discount_url}}" || '/check-discount';
+            let url = "{{check_discount_url}}" || '/payment/check-discount';
             let send_data = {
                     'voucher': voucher,
                     'currency': 'vnd',
@@ -87,7 +87,7 @@
                 method = 'paypal';
                 send_data.currency = 'usd';
                 send_data.price = parseFloat(DISCOUNT_FIRST.usd);
-                url = '/check-discount-paypal'
+                url = '/payment/check-discount-paypal'
             } else if (payment.method === 5) {
                 method = 'cod'
             } else if (payment.method == 6) {
@@ -105,8 +105,9 @@
                     $(that).button('reset');
                     // alert(data);
                     let total_amount_discount = payment.discount;
-                    if (data['is_valid'] && data['free_voucher_list'].length > 0) {
-                        showModal(data['free_voucher_list'][0], DISCOUNT_FIRST.order_description);
+                    if ('free_voucher' in data) {
+                        showPhoneModal("{{phone}}", voucher, data['free_voucher'].signature, "{{membership}}", DISCOUNT_FIRST.order_description) 
+                        // showModal(data['free_voucher_list'][0], DISCOUNT_FIRST.order_description);
                         return;
                     }
                     if (data['is_valid']) {
