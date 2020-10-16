@@ -759,7 +759,11 @@ class FreeVoucherIpLimit(ElsaModel):
     @classmethod
     def get_voucher(cls, ip, discount_code, membership):
         try:
-            return cls.objects.get(ip=ip, discount_code=discount_code, membership=membership).voucher.split(',')
+            voucher = cls.objects.get(ip=ip, discount_code=discount_code, membership=membership).voucher
+            if voucher:
+                return voucher.split(',')
+            else:
+                return []
         except cls.DoesNotExist:
             return ''
 
@@ -767,3 +771,45 @@ class FreeVoucherIpLimit(ElsaModel):
     def new(cls, **kwargs):
         fields = ['ip', 'discount_code', 'membership', 'voucher']
         return cls._new(fields, **kwargs)
+
+
+class FreeVoucherPhoneLimit(ElsaModel):
+    unique_fields = ['phone', 'campaign', 'membership']
+    phone = models.CharField(max_length=30)
+    campaign = models.CharField(max_length=30)
+    membership = models.CharField(max_length=30)
+    sms_number = models.CharField(max_length=8)
+    voucher = models.CharField(max_length=60, null=True, blank=True)
+
+    class Meta:
+        indexes = [
+            models.Index(fields=['phone', 'campaign', 'membership'], name='phone_free_idx')
+        ]
+
+    @classmethod
+    def get_voucher(cls, phone, campaign, membership):
+        try:
+            voucher = cls.objects.get(phone=phone, campaign=campaign, membership=membership).voucher
+            if voucher:
+                return voucher.split(',')
+            else:
+                return []
+        except cls.DoesNotExist:
+            return ''
+
+    @classmethod
+    def get_sms_number(cls, phone, campaign, membership):
+        try:
+            return cls.objects.get(phone=phone, campaign=campaign, membership=membership).sms_number
+        except cls.DoesNotExist:
+            return ''
+
+    @classmethod
+    def new(cls, **kwargs):
+        fields = ['phone', 'campaign', 'membership', 'sms_number', 'voucher']
+        return cls._new(fields, **kwargs)
+
+    @classmethod
+    def save_voucher(cls, **kwargs):
+        fields = ['phone', 'campaign', 'membership', 'voucher']
+        return cls._update_or_create(fields, **kwargs)

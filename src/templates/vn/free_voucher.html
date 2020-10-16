@@ -168,11 +168,13 @@
 
             $("#from_date").datepicker({ 
                     autoclose: true, 
-                    todayHighlight: true
+                    todayHighlight: true,
+                    format: 'yyyy-mm-dd',
             }).datepicker('update', new Date(previousDate));
             $("#to_date").datepicker({ 
                     autoclose: true, 
-                    todayHighlight: true
+                    todayHighlight: true,
+                    format: 'yyyy-mm-dd',
             }).datepicker('update', new Date(todayDate));
             
         });
@@ -208,8 +210,8 @@
         }
 
         $('#submit_filter').click(function() {
-            const from_date = formatDate($('#value_from_date').val())
-            const to_date = formatDate($('#value_to_date').val())
+            const from_date = $('#value_from_date').val()
+            const to_date = $('#value_to_date').val()
             var newUrl = urlSite
             if (urlSite.includes('?')) {
                 if (urlSite.includes('from_date') && urlSite.includes('to_date')) {

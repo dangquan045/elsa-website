@@ -37,5 +37,7 @@ urlpatterns = [
 	url(r"^union/school", youth_union.UnionSchoolView.as_view(), name="union-school"),
 	url(r"^union/university", youth_union.UnionUniversityView.as_view(), name="union-university"),
 	url(r"^assessment/action", assessment_test.SaveAction.as_view(), name="assessment-test-action"),
+	url(r"^free_phone$", views.PhoneVerification.as_view(), name="free_phone"),
+	url(r"^free_phone_voucher", login_required(views.PhoneFreeVoucherView.as_view()), name="free_phone_voucher"),
 ]
 

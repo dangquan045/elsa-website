@@ -47,6 +47,26 @@ log_cookie_all_view_function = pf.create_log_cookie_decorator_for_class(logger=l
 
 
 class BaseView(View):
+    @staticmethod
+    def free_voucher(membership_param='three_months_credit', prefix='COVID', is_new=False):
+        """
+        2 days expire free voucher
+        :param membership_param:
+        :param prefix:
+        :param is_new: only_new_users
+        :return:
+        """
+        discount_code = prefix
+        quantity = 1
+        discount_percent = 100
+        amt = 0
+
+        d = timezone.now() + datetime.timedelta(days=2)
+        expire_at = d.strftime('%Y%m%d')
+        voucher_dict = voucher_util.gen_voucher_list(membership_param, quantity, discount_percent, discount_code, amt,
+                                                     expire_at=expire_at, is_new=is_new, prevent_multiple_free=True)
+        return BasePaymentView.list_from_dict(voucher_dict, False)
+
     @pf.run_async_in_thread
     def save_web_tracking_lead_source(self, crm_id, web_tracking_lead_source, **kwargs):
         TrackingLeadSource.get_or_create(crm_id=crm_id, web_tracking_lead_source=web_tracking_lead_source, **kwargs)
@@ -248,26 +268,6 @@ class BasePaymentView(BaseView):
     email_template_folder = 'emails'
     to_email = 'hung.vu@elsanow.io'
     method = 'paypal'
-
-    @staticmethod
-    def free_voucher(membership_param='three_months_credit', prefix='COVID',  is_new=False):
-        """
-        2 days expire free voucher
-        :param membership_param:
-        :param prefix:
-        :param is_new: only_new_users
-        :return:
-        """
-        discount_code = prefix
-        quantity = 1
-        discount_percent = 100
-        amt = 0
-
-        d = timezone.now() + datetime.timedelta(days=2)
-        expire_at = d.strftime('%Y%m%d')
-        voucher_dict = voucher_util.gen_voucher_list(membership_param, quantity, discount_percent, discount_code, amt,
-                                                     expire_at=expire_at, is_new=is_new, prevent_multiple_free=True)
-        return BasePaymentView.list_from_dict(voucher_dict, False)
 
     @staticmethod
     def get_discount_percent(discount_code, currency, amt, membership):
@@ -589,7 +589,7 @@ class BaseLead(BaseView):
     not_allow_cod = False
     allow_payoo_qr = True
     tracking_lead = True
-    check_discount_url = '/check-discount'
+    check_discount_url = '/payment/check-discount'
 
     def get_referrer(self, request):
         url = request.META.get('HTTP_REFERER', '')

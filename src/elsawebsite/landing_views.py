@@ -125,7 +125,7 @@ class QuantityPayment(BaseLandingView):
         is_extra_member = request.GET.get('is_extra_member', 0)
         member_quantity_json = json.loads(member_quantity)
         return {'member_quantity': member_quantity_json, 
-                'check_discount_url': '/check-discount-multi',
+                'check_discount_url': '/payment/check-discount-multi',
                 'is_extra_member': is_extra_member,
                 'vn_provinces': VN_PROVINCES,
             }
@@ -151,7 +151,7 @@ class ShoppingCart(BaseLandingView):
         is_extra_member = request.GET.get('is_extra_member', 0)
         member_quantity_json = json.loads(member_quantity)
         return {'member_quantity': member_quantity_json,
-                'check_discount_url': '/check-discount-multi',
+                'check_discount_url': '/payment/check-discount-multi',
                 'is_extra_member': is_extra_member,
                 'vn_provinces': VN_PROVINCES,
             }

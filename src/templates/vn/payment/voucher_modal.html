@@ -1,16 +1,16 @@
 <style>
     /* The Modal (background) */
     .modal {
-    display: none; /* Hidden by default */
-    position: fixed; /* Stay in place */
-    z-index: 1; /* Sit on top */
-    left: 0;
-    top: 0;
-    width: 100%; /* Full width */
-    height: 100%; /* Full height */
-    overflow: auto; /* Enable scroll if needed */
-    background-color: rgb(0,0,0); /* Fallback color */
-    background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+        display: none; /* Hidden by default */
+        position: fixed; /* Stay in place */
+        z-index: 1; /* Sit on top */
+        left: 0;
+        top: 0;
+        width: 100%; /* Full width */
+        height: 100%; /* Full height */
+        overflow: auto; /* Enable scroll if needed */
+        background-color: rgb(0,0,0); /* Fallback color */
+        background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
     }
 
     /* Modal Content/Box */
@@ -21,6 +21,7 @@
         border: 1px solid #888;
         width: 80%; /* Could be more or less, depending on screen size */
         max-width: 640px;
+        text-align: center;
     }
 
     @media (max-width: 414px){
@@ -30,17 +31,17 @@
     }
     /* The Close Button */
     .close {
-    color: #aaa;
-    float: right;
-    font-size: 28px;
-    font-weight: bold;
+        color: #aaa;
+        float: right;
+        font-size: 28px;
+        font-weight: bold;
     }
 
     .close:hover,
     .close:focus {
-    color: black;
-    text-decoration: none;
-    cursor: pointer;
+        color: black;
+        text-decoration: none;
+        cursor: pointer;
     }
     .voucher-modal {
         overflow-y:scroll;
@@ -70,7 +71,87 @@
         top: 4px;
         font-size: 30px;
     }
+    /* Full-width input fields */
+    input[type=text], input[type=password] {
+        width: 100%;
+        padding: 12px 20px;
+        margin: 8px 0;
+        display: inline-block;
+        border: 1px solid #ccc;
+        box-sizing: border-box;
+        max-width: 250px;
+        color: #000000;
+    }
+
+        /* Set a style for all buttons */
+    #phone-modal button {
+        background-color: #4CAF50;
+        color: white;
+        padding: 14px 20px;
+        margin: 8px 0;
+        border: none;
+        cursor: pointer;
+        width: 100%;
+        max-width: 250px;
+    }
+
+    #phone-modal button:hover {
+        opacity: 0.8;
+    }
+
+        /* Center the image and position the close button */
+    .imgcontainer {
+        text-align: center;
+        margin: 24px 0 12px 0;
+        position: relative;
+    }
+
+    img.avatar {
+        width: 30%;
+        /* border-radius: 50%; */
+    }
+
+
+        /* Modal Content/Box */
+     #phone-modal .modal-content {
+        background-image: url(https://elsaspeak.com/wp-content/uploads/2020/08/background-1.png);
+        background-size: cover;
+        color: #fff;
+    }
+
+    /* Change styles for inline element on extra small screens */
+    @media screen and (max-width: 300px) {
+
+    }
+    .self-center {
+        margin: 0 auto;
+        text-align: center;
+    }
+    .self-center *{
+        display: inline-block;
+    }
 </style>
+<div class="modal voucher-modal" id="phone-modal">
+    <span class="close">&times;</span>
+    <div class="modal-content">
+        <h3>Chúc mừng! Bạn nhận được một mã kích hoạt ELSA miễn phí!</h3>
+        <br>
+        <div class="imgcontainer">
+            <img src="https://elsaspeak.com/wp-content/uploads/2019/12/benefit-3-1.png" alt="Avatar" class="avatar">
+        </div>
+        <br>
+        <div class="row">
+        <h4>Một mã số đã được gửi đến số điện thoai bạn đăng ký (<span id="your-phone"></span>). Để nhận mã kích hoạt, vui lòng điền số đó tại đây để chúng tôi có thể xác thực đó là số của bạn.</h4>
+        <br>
+        <input type="password" placeholder="Mã xác thực" name="psw" id="sms_code" required>
+        <br>
+        <button type="submit" onclick="submitPhoneCode(this)">Gửi</button>
+        <br>
+        <span style="color: red;" id="phone-verify-error-mess"></span>
+        <h6>* Nếu bạn không nhận được mã xác thực, vui lòng liên hệ chúng tôi để nhận được sự hỗ trợ <br> Email: support@elsanow.io, CSKH: 1900 633 413</h6>
+        </div>
+    </div>
+</div>  
 <div class="modal voucher-modal" id="voucher-modal">
     <span class="close">&times;</span>
     <div class="modal-content">
@@ -121,13 +202,47 @@
     </div>
 </div>
 <script>
+    var _phone = '';
+    var _campaign = '';
+    var _signature = '';
+    var _order_description = '';
+    var _membership = '';
     // Get the modal
     var modal = document.getElementById("voucher-modal");
-
+    var phoneModal = document.getElementById("phone-modal");
     // Get the <span> element that closes the modal
-    var span = document.getElementsByClassName("close")[0];
+    var span = document.getElementsByClassName("close");
 
     // When the user clicks on the button, open the modal
+    var showPhoneModal = function(phone, discount_second, signature, membership, order_description) {
+        document.getElementById("your-phone").innerText = phone;
+        _phone = phone;
+        _campaign = discount_second;
+        _signature = signature;
+        _membership = membership;
+        _order_description = order_description;
+        phoneModal.style.display = "block";
+    }
+    var submitPhoneCode = function(myself) {
+        myself.innerText = 'Loading...'
+        document.getElementById("phone-verify-error-mess").innerText = "";
+        let sms_number = document.getElementById("sms_code").value;
+        var xhttp = new XMLHttpRequest();
+        xhttp.onreadystatechange = function() {
+            if (this.readyState == 4 && this.status == 200) {
+                myself.innerText = 'Gửi';
+                let data = JSON.parse(this.responseText);
+                phoneModal.style.display = "none";
+                showModal(data['vouchers'][0], _order_description);
+            } else if (this.readyState == 4) {
+                myself.innerText = 'Gửi';
+                document.getElementById("phone-verify-error-mess").innerText = "Invalid data";
+            }
+        };
+        xhttp.open("GET", `/api/free_phone?phone=${_phone}&campaign=${_campaign}&signature=${_signature}&membership=${_membership}&discount_second=${_campaign}&sms_number=${sms_number}`, true);
+        xhttp.send();
+    }
+
     var showModal = function(voucher, order_description) {
         document.getElementById("show-voucher-code").innerText = voucher;
         document.getElementById("code-detail-voucher").innerText = voucher;
@@ -138,12 +253,14 @@
     // When the user clicks on <span> (x), close the modal
     span.onclick = function() {
         modal.style.display = "none";
+        phoneModal.style.display = "none";
     }
 
     // When the user clicks anywhere outside of the modal, close it
     window.onclick = function(event) {
-    if (event.target == modal) {
-        modal.style.display = "none";
-    }
+        if (event.target == modal || event.target == phoneModal) {
+            modal.style.display = "none";
+            phoneModal.style.display = "none";  
+        }
     }
 </script>
