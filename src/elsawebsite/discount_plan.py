@@ -100,6 +100,7 @@ class DiscountFirst:
             logging.warning(f'Order description unavailable lang={lang} membership={membership} plan={self.plan}'
                             f'ORDER_DESCRIPTION={ORDER_DESCRIPTION.get(lang)}')
         return {
+            'currency': self.plan['currency'],
             'membership': membership,
             'order_description': order_description,
             'base_price': self.plan['base_prices'].get(membership, 0),
@@ -175,6 +176,7 @@ class DiscountSecond:
 
     def price(self, discount_code, currency, membership):
         _discount_first = DiscountFirst(discount_code, currency).get(membership)
+        print(currency, _discount_first['currency'], self.code.using_base_price())
         if self.code.using_base_price():
             if currency == 'usd' and _discount_first['base_usd']:
                 price = _discount_first['base_usd']
@@ -185,11 +187,15 @@ class DiscountSecond:
                 price = _discount_first['usd']
             else:
                 price = _discount_first['discount_price']
-                
+        if _discount_first['currency'] != 'usd' and currency == 'usd':
+            reduce_price = self.code.apply_discount_percent_only(float(price), membership)[membership]
+        else:
+            reduce_price = self.code.apply_discount(float(price), membership)[membership]
+        print(price, reduce_price)
         if '.' in str(price):
             decimal_len = len(str(price).rsplit('.', 1)[-1])
-            return round(self.code.apply_discount(float(price), membership)[membership], decimal_len)
-        return round(self.code.apply_discount(float(price), membership)[membership])
+            return round(reduce_price, decimal_len)
+        return round(reduce_price)
 
     def check_price(self, amt, discount_code, currency, membership):
         new_price = self.price(discount_code, currency, membership)
