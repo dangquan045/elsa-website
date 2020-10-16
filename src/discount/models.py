@@ -181,24 +181,6 @@ class DiscountCode(models.Model):
             for key in _memberships
         }
 
-    def apply_discount_percent_only(self, price, memberships):
-        mapping = {
-            'one_year_credit': [self.one_year_percent, self.one_year_money],
-            'six_months_credit': [self.six_months_percent, self.six_months_money],
-            'three_months_credit': [self.three_month_percent, self.three_month_money],
-            'one_month_credit': [self.one_month_percent, self.one_month_money],
-            'lifetime_membership': [self.lifetime_percent, self.lifetime_money],
-            'two_years_credit': [self.two_years_percent, self.two_years_money],
-        }
-        if type(memberships) is str:
-            _memberships = [memberships]
-        else:
-            _memberships = memberships
-        return {
-            key: self.reduce_percent(float(price), float(str(mapping[key][0])))
-            for key in _memberships
-        }
-
     @classmethod
     def get(cls, code):
         try:
