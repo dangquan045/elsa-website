@@ -69,7 +69,8 @@ class HubSpotTool:
         client_full_name: str,
         client_phone_number: str,
         job_title: str,
-        note: str=None
+        note: str,
+        ads_kwargs: dict,
     ):
         if not company_name or not client_email:
             raise ValueError("company_name and client_email cannot be None")
@@ -85,6 +86,7 @@ class HubSpotTool:
                     "name": company_name,
                     "lifecyclestage": "marketingqualifiedlead",
                     "lead_source": "Website / Landing page",
+                    **ads_kwargs
                 }
             }
         )
