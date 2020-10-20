@@ -1034,6 +1034,7 @@ class LandingPageB2BView(View):
                 "submission_datetime_str": submitted_time.strftime("%b %d, %Y - %H:%M %p UTC"),
                 "company_name": organization_name,
                 "contact_name": name,
+                "job_title": job_title,
                 "contact_email": contact_email,
                 "contact_phone_number": phone_number,
                 "note": note,
