@@ -5,6 +5,7 @@ import os
 import uuid
 import subprocess
 import time as tm
+from urllib import parse
 
 import gspread
 import ast
@@ -952,6 +953,16 @@ class LandingPageB2BView(View):
             return result
         return True
 
+    def get_referrer(self, request):
+        url = request.META.get('HTTP_REFERER', '')
+        return url
+
+    def search_to_json(self, s):
+        try:
+            return dict(parse.parse_qsl(parse.urlsplit(s).query))
+        except:
+            return {}
+
     def post(self, request):
         request_data = request.body
         json_data = None
@@ -986,6 +997,15 @@ class LandingPageB2BView(View):
         note = json_data["note"]
         submitted_time = datetime.utcnow()
 
+        # ads params
+        search = request.POST.get('search', self.get_referrer(request))
+        query_dict = self.search_to_json(search)
+        ads_params = ["utm_source",
+                      "utm_medium",
+                      "utm_campaign",
+                      "utm_content",
+                      "utm_term"]
+        ads_kwargs = {key: query_dict.get(key, "") for key in ads_params}
         hubspot = HubSpotTool()
         company_obj = None
         try:
@@ -996,6 +1016,7 @@ class LandingPageB2BView(View):
                 client_phone_number=phone_number,
                 job_title=job_title,
                 note=note,
+                ads_kwargs=ads_kwargs,
             )
         except DuplicateDataError as e:
             json_resp = {
