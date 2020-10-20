@@ -144,6 +144,7 @@ def create_lead_crm(name, phone, email, lead_source, membership,
     c_utm_campaign = query_dict.get("utm_campaign")
     c_utm_content = query_dict.get("utm_content")
     c_utm_term = query_dict.get("utm_term")
+    c_assess_status = query_dict.get("status")
 
     c_gender = post_data.get("Gender")
     c_job_title = post_data.get("Job_Title")
@@ -152,6 +153,9 @@ def create_lead_crm(name, phone, email, lead_source, membership,
     c_need = post_data.get("Need")
     c_children_name = post_data.get("children_name")
     c_children_old = post_data.get("children_old")
+    c_name_agents = post_data.get("name_agents")
+    c_name_fanpage = post_data.get("name_fanpage")
+    c_note = post_data.get("note")
 
     # Normalize the ad id for facebook ads
     f_campaign_id = query_dict.get("campaign_id")
@@ -194,6 +198,7 @@ def create_lead_crm(name, phone, email, lead_source, membership,
                 "G_Matchtype": g_matchtype,
                 "GCLID_Field": g_gclid if g_gclid else gclid_field,
                 "FBCLID_Field": f_fbclid,
+                "assess_status": c_assess_status,
                 "Age": c_age,
                 "Need": c_need,
                 "Job_Title": c_job_title,
@@ -201,6 +206,9 @@ def create_lead_crm(name, phone, email, lead_source, membership,
                 "Gender": c_gender,
                 "Children_Name": c_children_name,
                 "Children_Old": c_children_old,
+                "Agents": c_name_agents,
+                "Fanpages": c_name_fanpage,
+                "Lead_Detail": c_note,
                 "City": city,
                 "District": district,
                 "Ward": ward,
