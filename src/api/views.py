@@ -224,6 +224,7 @@ class FPTGetCode(SmsService):
         discount_percent = discount[membership_param]
         discount_code = prefix
         data = zoho.get_amount_from_deal(deal_id)
+        # TODO: call zoho api can fail -> retry 3 times?
         if data:
             code, amount, name, email, phone, membership, crm_id, stage = data
         else:

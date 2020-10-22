@@ -241,6 +241,7 @@ AUTH_PASSWORD_VALIDATORS = [
 # add LOGDNA
 LOGDNA_ENABLED = True
 LOGDNA_INGESTION_KEY = os.getenv('LOGDNA_INGESTION_KEY')
+LOG_SLACK_WEBHOOK_URL = os.getenv('LOG_SLACK_WEBHOOK_URL')
 
 LOGGING = {
 	'version': 1,
@@ -258,25 +259,30 @@ LOGGING = {
 			'level': 'ERROR',
 			'class': 'elsawebsite.slack_logger.SlackExceptionHandler'
 		},
+		# 'logdna': {
+		# 	'level': logging.DEBUG,
+		# 	'class': 'logging.handlers.LogDNAHandler',
+		# 	'key': LOGDNA_INGESTION_KEY,
+		# 	'options': {
+		# 		'app': 'website',
+		# 		'index_meta': True,
+		# 	},
+		# },
 		'logdna': {
-			'level': logging.DEBUG,
-			'class': 'logging.handlers.LogDNAHandler',
-			'key': LOGDNA_INGESTION_KEY,
-			'options': {
-				'app': 'website',
-				'index_meta': True,
-			},
-		},
-		"console": {
 			"level": "DEBUG",
 			"class": "logging.StreamHandler",
 			"formatter": "verbose",
 		},
+		# "console": {
+		# 	"level": "DEBUG",
+		# 	"class": "logging.StreamHandler",
+		# 	"formatter": "verbose",
+		# },
 	},
 	'loggers':
 	{
 		'': {
-			'handlers': ['logdna', 'console'],
+			'handlers': ['logdna'],
 			'level': 'INFO'
 		},
 		'django':
@@ -289,9 +295,9 @@ LOGGING = {
 	},
 } if not DEBUG else {}
 
-if not DEBUG and not LOGDNA_ENABLED:
-	LOGGING['handlers'].pop('logdna')
-	LOGGING['loggers'].pop('')
+# if not DEBUG and not LOGDNA_ENABLED:
+# 	LOGGING['handlers'].pop('logdna')
+# 	LOGGING['loggers'].pop('')
 
 # Internationalization
 # https://docs.djangoproject.com/en/1.9/topics/i18n/

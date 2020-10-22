@@ -93,6 +93,6 @@ class SlackExceptionHandler(AdminEmailHandler):
 			'payload': json.dumps({'main_text': main_text,'attachments': attachments}),
 		}
 
-		webhook_url = 'https://hooks.slack.com/services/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'
-
-		r = requests.post(webhook_url, data=data)
+		webhook_url = settings.LOG_SLACK_WEBHOOK_URL
+		if webhook_url:
+			r = requests.post(webhook_url, data=data)
