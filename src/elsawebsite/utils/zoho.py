@@ -269,8 +269,10 @@ def get_deal_from_deal_zoho(record_id):
     headers = {"Authorization": "Zoho-oauthtoken " + token}
     try:
         response = requests.get(url, headers=headers)
+        logger.info(f'Get deal {record_id}: {response.status_code} {response.text}')
         deal_info = json.loads(response.text)['data'][0]
     except Exception as e:
+        # TODO: retry 3 times
         logger.exception(f'get_deal_from_deal_zoho({record_id})')
         deal_info = {}
     return deal_info

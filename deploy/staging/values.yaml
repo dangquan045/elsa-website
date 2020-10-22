@@ -36,6 +36,7 @@ website:
     NEW_VOUCHER_CREATION_URL: http://vouchers.access-services:8000/i/api/1/vouchers
     REDIS_DB_HOST: website-redis-master
     MERCHANT_ID: C7ES26HTEK8L2
+    LOG_SLACK_WEBHOOK_URL: https://hooks.slack.com/services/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
 
 wordpress:
   resources:

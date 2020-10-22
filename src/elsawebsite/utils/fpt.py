@@ -109,6 +109,7 @@ def cal_fpt_sms_api(api_path, body, retry=0):
 
 @pf.run_async_in_thread
 def send_to_fpt(name, email, voucher_list, phone, membership, payment_method):
+    # For online payment success -> payment_status = 1 (no action anymore)
     for voucher in voucher_list:
         fpt_api_url = 'api/v1/orders/create-order'
         body = {"phone": phone, "payment_method": payment_method, "email": email, "name": name, "payment_status": 1,
@@ -120,6 +121,7 @@ def send_to_fpt(name, email, voucher_list, phone, membership, payment_method):
 
 
 def send_to_fpt_cod(name, email, phone, membership, deal_id, stage, shipment_object=None):
+    # For COD (continue to handle on sms server)
     fpt_api_url = 'api/v1/orders/create-order'
     body = {"phone": phone, "payment_method": 'COD', "email": email, "name": name, "payment_status": 0,
             "delivery_status_code": 0, "product_code": membership, "deal_id": deal_id, "stage": stage}
