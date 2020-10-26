@@ -116,7 +116,7 @@
 
 
     </div><!-- end of top content -->
-
+    {% include "pieces/loader.html" %}
       <!-- Javascript -->
       <script src="{% static "assets/js/jquery-1.11.1.min.js" %}"></script>
       <script src="https://cdn.rawgit.com/nnattawat/flip/master/dist/jquery.flip.min.js"></script>
@@ -131,6 +131,7 @@
 
       <script>
         $('#frm').bind('submit', function (e) {
+          loadingL();
           var button = $('#redeem-btn');
 
           // Disable the submit button while evaluating if the form should be submitted
@@ -142,12 +143,13 @@
           // "valid" to false if the validation fails
 
           if (!valid) { 
-              // Prevent form from submitting if validation failed
-              e.preventDefault();
+            stopLoadingL()
+            // Prevent form from submitting if validation failed
+            e.preventDefault();
 
-              // Reactivate the button if the form was not submitted
-              button.prop('disabled', false);
-              button.button('reset');
+            // Reactivate the button if the form was not submitted
+            button.prop('disabled', false);
+            button.button('reset');
           }
       });
       </script>
