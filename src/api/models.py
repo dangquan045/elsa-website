@@ -524,7 +524,7 @@ class AssessmentTestAction(models.Model):
 
 
 class SuccessPayment(models.Model):
-    crm_id = models.CharField(max_length=160, unique=True)
+    crm_id = models.CharField(max_length=160)
     lead_source = models.CharField(null=True, max_length=160)
     method = models.CharField(null=True, max_length=20)
     tracking_id = models.CharField(null=True, max_length=60)
@@ -546,19 +546,6 @@ class SuccessPayment(models.Model):
         }
         model_data['extra_info'] = extra_info
         return cls.objects.create(**model_data)
-
-    @classmethod
-    def update_or_create(cls, **kwargs):
-        fields = ['crm_id', 'lead_source', 'method', 'user_info',
-                  'payment_info', 'discount_info', 'campaign_info']
-        unique_fields = ['crm_id']
-        model_data = {key: kwargs.get(key, '') for key in fields}
-        unique_data = {key: kwargs.get(key, '') for key in unique_fields}
-        extra_info = {
-            key: kwargs.get(key, '') for key in kwargs if key not in fields
-        }
-        model_data['extra_info'] = extra_info
-        return cls.objects.update_or_create(defaults=model_data, **unique_data)
 
 
 class ElsaModel(models.Model):
@@ -646,7 +633,6 @@ class Referral(ElsaModel):
 
 
 class ReferralPayment(ElsaModel):
-    unique_fields = ['crm_id']
     crm_id = models.CharField(max_length=160)
     referral_id = models.CharField(max_length=160)
 
@@ -654,16 +640,6 @@ class ReferralPayment(ElsaModel):
     def new(cls, **kwargs):
         fields = ['crm_id', 'referral_id']
         return cls._new(fields, **kwargs)
-
-    @classmethod
-    def get_or_create(cls, **kwargs):
-        fields = ['crm_id', 'referral_id']
-        return cls._get_or_create(fields, **kwargs)
-
-    @classmethod
-    def update_or_create(cls, **kwargs):
-        fields = ['crm_id', 'referral_id']
-        return cls._update_or_create(fields, **kwargs)
 
 
 class PaypalPending(ElsaModel):

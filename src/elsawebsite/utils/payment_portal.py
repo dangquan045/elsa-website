@@ -60,13 +60,13 @@ class MomoTweak(Tweak):
     @staticmethod
     def create_order_no(crm_id, session=''):
         # Need to be unique
-        order_no = f'{crm_id}_END_ORDER_NO_{str(uuid.uuid4())[:8]}'
+        order_no = f'{crm_id}_momo_{str(uuid.uuid4())[:8]}'
         PayooOrder.update_or_create(order_no=order_no, session=session)
         return order_no
 
     @staticmethod
     def get_user_info(order_no):
-        _ = order_no.split('_END_ORDER_NO_')
+        _ = order_no.split('_momo_')
         crm_id = _[0]
         # session = PayooTweak.get_order_session(order_no)
         return crm_id
@@ -85,15 +85,16 @@ class PayooTweak(Tweak):
 
     @staticmethod
     def create_order_no(crm_id, session=''):
-        PayooOrder.update_or_create(order_no=crm_id, session=session)
-        # return f'{crm_id}_END_ORDER_NO_{session}'  # too long for partner
-        return crm_id
+        # Payoo order need to be short
+        random_id = f'{crm_id}_payoo_{str(uuid.uuid4())[:4]}'
+        PayooOrder.update_or_create(order_no=random_id, session=session)
+        return random_id
 
     @staticmethod
     def get_user_info(order_no):
-        _ = order_no.split('_END_ORDER_NO_')
+        _ = order_no.split('_payoo_')
         crm_id = _[0]
-        session = PayooTweak.get_order_session(crm_id)
+        session = PayooTweak.get_order_session(order_no)
         return crm_id, session
 
     @staticmethod
@@ -117,23 +118,19 @@ class PayPalTweak(PayooTweak):
 
     @staticmethod
     def create_order_no(crm_id, session=''):
-        order_no = f'{PayPalTweak.paypal_sign}{crm_id}'
+        order_no = f'{PayPalTweak.paypal_sign}{crm_id}_paypal_{str(uuid.uuid4())[:4]}'
         PayooOrder.update_or_create(order_no=order_no, session=session)
-        # return f'{crm_id}_END_ORDER_NO_{session}'
         return order_no
 
     @staticmethod
     def get_user_info(order_no):
-        _ = order_no.split('_END_ORDER_NO_')
+        _ = order_no.split('_paypal_')
         paypal_crm_id = _[0]
         if paypal_crm_id.startswith(PayPalTweak.paypal_sign):
             crm_id = paypal_crm_id[len(PayPalTweak.paypal_sign):]
         else:
             crm_id = paypal_crm_id
-        if len(_) > 1:
-            session = _[1]
-        else:
-            session = PayooTweak.get_order_session(paypal_crm_id)
+        session = PayooTweak.get_order_session(order_no)
         return crm_id, session
 
 

@@ -163,17 +163,18 @@ class NewPayPal(BasePaymentView):
         if order_no:
             crm_id, session = payment_portal.PayPalTweak.get_user_info(order_no)
             try:
-                _membership, phone, _, discount_code, price_reducing_code, _type, _, _amt, _currency, lead_source = payment_portal.PayooTweak.break_info(
-                    session)
+                _membership, phone, _, discount_code, price_reducing_code, _type, _, _amt, _currency, lead_source = \
+                    payment_portal.PayooTweak.break_info(session)
             except:
-                _membership, phone, _, discount_code, price_reducing_code, _type, _, _amt, _currency = payment_portal.PayooTweak.break_info(
-                    session)
+                _membership, phone, _, discount_code, price_reducing_code, _type, _, _amt, _currency = \
+                    payment_portal.PayooTweak.break_info(session)
                 lead_source = ''
-            if _membership != membership or float(_amt) != float(amt) or _currency != currency:  # If someone can hack the signature
+            if _membership != membership or float(_amt) != float(amt) or _currency != currency:
+                # If someone can hack the signature
                 logger.warning(f'Paypal fail case not matched: {request.GET.dict()} {_membership} {_amt} {_currency}')
                 return self.fail_case(request)
             # since amount is set via form, need to check it is correct.
-            # To avoid that use create order api method (amount is set via api)
+            # To avoid that using create-order api method (amount is set via api)
             if price_reducing_code:
                 usd_amount = self.convert_to_usd(amt, currency)
                 prefix = discount_code if discount_code != 'TELVI' else 'TELVI01'
@@ -575,7 +576,7 @@ class PayooNotify(BasePaymentViewVN):
             return render(request, page_template,
                           {"error_message": "Your payment did not go through. Please try again"}) 
 
-        tx, session = payment_portal.PayooTweak.get_user_info(order_no)
+        crm_id, session = payment_portal.PayooTweak.get_user_info(order_no)
         session = request.GET.get('session', session)
         transaction_status = request.GET.get('status', '')
         checksum = request.GET.get('checksum', '')
@@ -600,12 +601,12 @@ class PayooNotify(BasePaymentViewVN):
                 return render(request, page_template,
                               {"error_message": "Your payment did not go through. Please try again"})
             try:
-                self.wait_for_voucher(tx)
+                self.wait_for_voucher(order_no)
             except:
                 logger.exception('wait_for_voucher on payoo thankyou api')
                 return render(request, page_template,
                               {"error_message": "Sorry, sytem timeout. Please contact us if you need support!"})
-            voucher_list = self.get_voucher_list(tx)
+            voucher_list = self.get_voucher_list(order_no)
             # voucher_list = self.list_from_dict(self.get_voucher_dict(tx), True, 'vi')
             name = 'quý khách hàng'
             customer_email = 'EMAIL'
@@ -676,7 +677,7 @@ class PayooNotify(BasePaymentViewVN):
                     PaymentNotification = data['PaymentNotification']['shops']['shop']
 
                     order_no = PaymentNotification['order_no']
-                    tx, session = payment_portal.PayooTweak.get_user_info(order_no)
+                    crm_id, session = payment_portal.PayooTweak.get_user_info(order_no)
                     transaction_status = data['PaymentNotification']['State']
                     total_amount = PaymentNotification['order_cash_amount']
                     session = PaymentNotification.get('session', session)
@@ -685,7 +686,7 @@ class PayooNotify(BasePaymentViewVN):
                     PaymentNotification = data['PaymentNotification']
 
                     order_no = PaymentNotification['OrderNo']
-                    tx, session = payment_portal.PayooTweak.get_user_info(order_no)
+                    crm_id, session = payment_portal.PayooTweak.get_user_info(order_no)
                     transaction_status = data['PaymentNotification']['State']
                     total_amount = PaymentNotification['OrderCashAmount']
                     customer_name = ''
@@ -703,9 +704,9 @@ class PayooNotify(BasePaymentViewVN):
                     return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
                 return render(request, 'pages/payoo.html', {'error_message': 'Invalid signature'})
             try:
-                voucher_created = self.check_voucher_created(tx)
+                voucher_created = self.check_voucher_created(order_no)
             except Exception as e:
-                logger.exception("/notify_payoo: check_voucher_created {}".format(tx))
+                logger.exception("/notify_payoo: check_voucher_created {}".format(order_no))
                 voucher_created = False
 
             if transaction_status == 'PAYMENT_RECEIVED':
@@ -746,18 +747,18 @@ class PayooNotify(BasePaymentViewVN):
                         voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
                     else:
                         voucher_list = self.list_from_dict(voucher_dict)
-                    self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code),
+                    self.post_to_dynamodb(order_no, discount_percent, voucher_list, customer_email, str(discount_code),
                                           str(membership))
-                    self.post_to_rev_tracking(tx, discount_percent, voucher_list, customer_email, str(discount_code),
+                    self.post_to_rev_tracking(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
                                               str(membership), _membership_amount, device, phone, 'PAYOO',
                                               formatted_date=formatted_date, month=month,
                                               price_reducing_code=price_reducing_code)
-                    self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code),
+                    self.post_to_gsheet(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
                                         str(membership), _membership_amount, device, phone, 'PAYOO',
                                         formatted_date=formatted_date, month=month,
                                         price_reducing_code=price_reducing_code)
 
-                    self.save_payment(tx, lead_source, 'payoo',
+                    self.save_payment(crm_id, lead_source, 'payoo',
                                       user_info={'name': name, 'email': customer_email, 'phone': phone,
                                                  'type': _type, 'country': customer_country},
                                       payment_info={'data': {'data': data, 'keyFields': keyFields,
@@ -768,9 +769,9 @@ class PayooNotify(BasePaymentViewVN):
                                                      'price_reducing_code': price_reducing_code},
                                       campaign_info={})
                     if _type == 'DEAL':
-                        zoho.update_payment_deal_on_zoho(tx, voucher_list, 'PAYOO')
+                        zoho.update_payment_deal_on_zoho(crm_id, voucher_list, 'PAYOO')
                     else:
-                        zoho.convert_lead_to_deal(tx, 'Payoo', vnd_amount,
+                        zoho.convert_lead_to_deal(crm_id, 'Payoo', vnd_amount,
                                                   customer_name, voucher_list)
 
                 return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
@@ -838,13 +839,13 @@ class MomoReturn(BasePaymentViewVN):
             name = extraData
             crm_id = payment_portal.MomoTweak.get_user_info(order_id)
             try:
-                self.wait_for_voucher(crm_id)
+                self.wait_for_voucher(order_id)
             except:
                 logger.exception('wait_for_voucher on momo thankyou api')
                 return render(request, page_template,
                               {"error_message": "Sorry, sytem timeout. Please contact us if you need support!"})
 
-            voucher_list = self.get_voucher_list(crm_id)
+            voucher_list = self.get_voucher_list(order_id)
             # voucher_list = self.list_from_dict(self.get_voucher_dict(crm_id), True, 'vi')
             name = 'quý khách hàng'
             customer_email = 'EMAIL'
@@ -918,13 +919,15 @@ class MomoReturn(BasePaymentViewVN):
             discount_code = f'{discount_code}MO' if discount_code != "" else 'TELVIMO'
 
             crm_id = payment_portal.MomoTweak.get_user_info(order_id)
+            logger.info(f'Payment success order_id: {order_id}')
             try:
-                voucher_created = self.check_voucher_created(crm_id)
+                # voucher_created = self.check_voucher_created(order_id)
+                voucher_list = self.get_voucher_list(order_id)
             except Exception as e:
-                logger.exception(f"Voucher created failed with order Id: {crm_id}")
-                voucher_created = False
+                logger.exception(f"No voucher created for: {order_id}. Will create new one.")
+                voucher_list = False
 
-            if not voucher_created:
+            if not voucher_list:
                 logger.info('Payment %s by Momo success' % _type)
                 self.code_applied(price_reducing_code)
 
@@ -945,7 +948,7 @@ class MomoReturn(BasePaymentViewVN):
                     voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
                 else:
                     voucher_list = self.list_from_dict(voucher_dict)
-                self.post_to_dynamodb(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
+                self.post_to_dynamodb(order_id, discount_percent, voucher_list, customer_email, str(discount_code),
                                       str(membership))
                 self.post_to_rev_tracking(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
                                           str(membership), _membership_amount, device, phone, 'MOMO',
@@ -974,7 +977,7 @@ class MomoReturn(BasePaymentViewVN):
                               {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
                                'discount_code': discount_code})
             else:
-                voucher_list = self.get_voucher_list(crm_id)
+                # voucher_list = self.get_voucher_list(crm_id)
                 # voucher_list = self.list_from_dict(self.get_voucher_dict(crm_id), True, 'vi')
                 name = 'quý khách hàng'
                 customer_email = 'EMAIL'
@@ -997,7 +1000,7 @@ class MomoReturn(BasePaymentViewVN):
 class PaymentFix(BasePaymentViewVN):
     def simple_process(self, request, count_discount_code_applied, price_reducing_code, membership, discount_percent,
                        total_amount, vnd_amount,
-                       customer_name, customer_email, phone, _type, tx, method='MOMO', lead_source=''):
+                       customer_name, customer_email, phone, _type, order_id, crm_id, method='MOMO', lead_source=''):
         if method.lower() == 'momo':
             discount_code = 'TELVIMO'
         else:
@@ -1006,17 +1009,13 @@ class PaymentFix(BasePaymentViewVN):
         if count_discount_code_applied:
             self.code_applied(price_reducing_code)
         try:
-            voucher_created = self.check_voucher_created(tx)
-
+            voucher_list = self.get_voucher_list(order_id)
         except:
-            voucher_created = False
-        if voucher_created:
-            voucher_list = self.get_voucher_list(tx)
-        else:
+            voucher_list = False
+        if not voucher_list:
             voucher_dict = self.gen_voucher_list(membership, 1, discount_percent, discount_code, total_amount,
                                                  price_reducing_code=price_reducing_code,
                                                  method=method, lead_source=lead_source)
-            print(voucher_created, voucher_dict)
             now = datetime.datetime.now()
             formatted_date = now.strftime("%Y-%m-%d")
             month = now.strftime("%m")
@@ -1030,17 +1029,17 @@ class PaymentFix(BasePaymentViewVN):
                 voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
             else:
                 voucher_list = self.list_from_dict(voucher_dict)
-            self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, str(discount_code),
+            self.post_to_dynamodb(order_id, discount_percent, voucher_list, customer_email, str(discount_code),
                                   str(membership))
-            self.post_to_rev_tracking(tx, discount_percent, voucher_list, customer_email, str(discount_code),
+            self.post_to_rev_tracking(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
                                       str(membership), _membership_amount, 'IPN', phone, method,
                                       formatted_date=formatted_date, month=month,
                                       price_reducing_code=price_reducing_code)
-            self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, str(discount_code),
+            self.post_to_gsheet(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
                                 str(membership), _membership_amount, 'IPN', phone, method,
                                 formatted_date=formatted_date, month=month,
                                 price_reducing_code=price_reducing_code)
-            self.save_payment(tx, lead_source, f'{method.lower()}_manual',
+            self.save_payment(crm_id, lead_source, f'{method.lower()}_manual',
                               user_info={'name': customer_name, 'email': customer_email, 'phone': phone,
                                          'type': _type, 'country': 'VN'},
                               payment_info={'data': {}},
@@ -1050,16 +1049,16 @@ class PaymentFix(BasePaymentViewVN):
                                              'price_reducing_code': price_reducing_code},
                               campaign_info={})
         if _type == 'DEAL':
-            zoho.update_payment_deal_on_zoho(tx, voucher_list, method)
+            zoho.update_payment_deal_on_zoho(crm_id, voucher_list, method)
         else:
-            zoho.convert_lead_to_deal(tx, method, vnd_amount, customer_name, voucher_list)
+            zoho.convert_lead_to_deal(crm_id, method, vnd_amount, customer_name, voucher_list)
         name = 'quý khách hàng'
         customer_email = 'EMAIL'
         return render(request, 'pages/paypal-vn.html',
                       {"voucher_list": voucher_list, "customer_email": customer_email, 'name': customer_name,
                        'discount_code': discount_code})
 
-    def base_zoho(self, request, crm_id, method='MOMO', lead_source=''):  # TODO get lead_source from CRM
+    def base_zoho(self, request, order_id, crm_id, method='MOMO', lead_source=''):  # TODO get lead_source from CRM
         _type = request.GET.get('lead_or_deal', 'LEAD')
         discount_code = request.GET.get('discount_code', 'TELVI')
         count_discount_code_applied = True
@@ -1115,7 +1114,6 @@ class PaymentFix(BasePaymentViewVN):
             'type': _type,
             'price_reducing_code': price_reducing_code
         }
-        tx = crm_id
         customer_name = data.get('customer_name')
         customer_email = data.get('customer_email')
         phone = data.get('phone')
@@ -1131,7 +1129,8 @@ class PaymentFix(BasePaymentViewVN):
 
         return self.simple_process(request, count_discount_code_applied, price_reducing_code, membership,
                                    discount_percent,
-                                   total_amount, vnd_amount, customer_name, customer_email, phone, _type, tx,
+                                   total_amount, vnd_amount, customer_name, customer_email, phone, _type,
+                                   order_id, crm_id,
                                    method=method, lead_source=lead_source)
 
 
@@ -1139,28 +1138,19 @@ class MomoFix(PaymentFix):
     def get(self, request):
         API_KEY = request.GET.get('api_key')
         if API_KEY == settings.API_KEY:
-            crm_id = request.GET.get('crm_id', '')
+            order_id = request.GET.get('order_id', '')
+            crm_id = payment_portal.MomoTweak.get_user_info(order_id)
             request_id = request.GET.get('request_id', '')
             if request_id:
-                return self.base_momo_request_id(request)
-            return self.base_zoho(request,  crm_id, method='MOMO')
+                return self.base_momo_request_id(request, order_id, crm_id)
+            return self.base_zoho(request, order_id, crm_id, method='MOMO')
 
     def manual(self, request):
-        # return self.rerun_post(request, )
         data = request.GET
         _type = 'LEAD'
-        rev_sheet_record = False
         count_discount_code_applied = True
-        # data = {
-        #     'id': ,
-        #     'customer_name': '',
-        #     'customer_email': '@gmail.com',
-        #     'phone': '',
-        #     'membership': 'lifetime_membership'
-        #     'type': 'LEAD'
-        #     'requestId': ''
-        # }
-        tx = payment_portal.MomoTweak.get_user_info(data.get('id'))
+        order_id = data.get('order_id')
+        crm_id = payment_portal.MomoTweak.get_user_info(order_id)
         customer_name = data.get('customer_name')
         customer_email = data.get('customer_email')
         phone = data.get('phone')
@@ -1168,6 +1158,7 @@ class MomoFix(PaymentFix):
         _type = data.get('type', _type)
         discount_code = data.get('discount_code', 'TELVI')
         currency = 'vnd'
+        lead_source = data.get('lead_source', 'unknown')
         if data.get('requestId'):
             requestId = data.get('requestId')
             _ = payment_portal.MomoTweak.break_info(requestId)
@@ -1186,7 +1177,8 @@ class MomoFix(PaymentFix):
 
         return self.simple_process(request, count_discount_code_applied, price_reducing_code, membership,
                                    discount_percent,
-                                   total_amount, vnd_amount, customer_name, customer_email, phone, _type, tx,
+                                   total_amount, vnd_amount, customer_name, customer_email, phone, _type,
+                                   order_id, crm_id,
                                    lead_source=lead_source,
                                    )
 
@@ -1194,11 +1186,10 @@ class MomoFix(PaymentFix):
         data_post = request.GET.dict()
         return MomoReturn().process(request, data_post)
 
-    def base_momo_request_id(self, request):
+    def base_momo_request_id(self, request, order_id, crm_id):
         count_discount_code_applied = True
         currency = 'vnd'
         data = request.GET.dict()
-        crm_id = data.get('crm_id')
         if data.get('request_id'):
             requestId = data.get('requestId')
             _ = payment_portal.MomoTweak.break_info(requestId)
@@ -1210,7 +1201,6 @@ class MomoFix(PaymentFix):
                 return render(request, 'pages/paypal-vn.html',
                               {"error_message": "Your payment did not go through. Please try again"})
             customer_name = customer_email
-            tx = crm_id
             order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
             # TODO: recalculate real price if price_reducing_code is not null
             vnd_amount = amount_order
@@ -1219,7 +1209,8 @@ class MomoFix(PaymentFix):
 
             return self.simple_process(request, count_discount_code_applied, price_reducing_code, membership,
                                        discount_percent,
-                                       total_amount, vnd_amount, customer_name, customer_email, phone, _type, tx,
+                                       total_amount, vnd_amount, customer_name, customer_email, phone, _type,
+                                       order_id, crm_id,
                                        lead_source=lead_source)
 
 
@@ -1229,15 +1220,8 @@ class PayooFix(PaymentFix):
         _type = 'DEAL'
         count_discount_code_applied = True
         data = request.GET
-        # data = {
-        #     'id': '',
-        #     'customer_name': '',
-        #     'customer_email': '@gmail.com',
-        #     'phone': '',
-        #     'membership': 'lifetime_membership'
-        #     'type': 'DEAL'
-        # }
-        tx, session = payment_portal.PayooTweak.get_user_info(data.get('id'))
+        order_id = data.get('order_id')
+        crm_id, session = payment_portal.PayooTweak.get_user_info(order_id)
         customer_name = data.get('customer_name')
         customer_email = data.get('customer_email')
         phone = data.get('phone')
@@ -1260,7 +1244,8 @@ class PayooFix(PaymentFix):
         price_reducing_code = ''
         return self.simple_process(request, count_discount_code_applied, price_reducing_code, membership,
                                    discount_percent,
-                                   total_amount, vnd_amount, customer_name, customer_email, phone, _type, tx,
+                                   total_amount, vnd_amount, customer_name, customer_email, phone, _type,
+                                   order_id, crm_id,
                                    lead_source=lead_source)
 
     def base_log(self, request):
@@ -1273,8 +1258,8 @@ class PayooFix(PaymentFix):
         currency = 'vnd'
         count_discount_code_applied = True
         data = request.GET.dict()
-        crm_id = data.get('crm_id')
-        tx, session = payment_portal.PayooTweak.get_user_info(crm_id)
+        order_id = data.get('order_id')
+        crm_id, session = payment_portal.PayooTweak.get_user_info(order_id)
         if session:
             try:
                 _ = payment_portal.PayooTweak.break_info(session)
@@ -1293,12 +1278,13 @@ class PayooFix(PaymentFix):
 
                 return self.simple_process(request, count_discount_code_applied, price_reducing_code, membership,
                                            discount_percent,
-                                           total_amount, vnd_amount, customer_name, customer_email, phone, _type, tx,
+                                           total_amount, vnd_amount, customer_name, customer_email, phone, _type,
+                                           order_id, crm_id,
                                            method='PAYOO', lead_source=lead_source)
             except:
                 pass
 
-        return self.base_zoho(request, crm_id, method='PAYOO')
+        return self.base_zoho(request, order_id, crm_id, method='PAYOO')
 
     def get(self, request):
         API_KEY = request.GET.get('api_key')
