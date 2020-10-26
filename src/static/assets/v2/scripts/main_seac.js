@@ -1,5 +1,5 @@
 var seac_membership = "";
-$(".select-plan").on("click",function(){
+var showModal = function(){
     var e=$(this).data("type");
     if (!e) {
         e = $(this).attr('data-type');
@@ -21,7 +21,8 @@ $(".select-plan").on("click",function(){
     $(".item").filter('[data-type="'+e+'"]').addClass("active")
     // $("#js-elsa-upgrade").modal("show")
     $("#js-elsa-information").modal("show")
-});
+}
+$(".select-plan").on("click",showModal);
 
 var payment_seac = {}
 payment_seac.information = {
