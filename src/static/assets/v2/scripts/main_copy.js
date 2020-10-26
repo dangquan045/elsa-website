@@ -91,15 +91,18 @@ function check_paypal(is_pay, button) {
         }
     );
 }
-// window.vBaseScript=function(){
-//     var e={isMobile:function(){var e=navigator.userAgent||navigator.vendor||window.opera;return/windows phone/i.test(e)?"Windows Phone":/android/i.test(e)?"Android":/iPad|iPhone|iPod/.test(e)&&!window.MSStream?"iOS":"unknown"},fixIE:function(){if(navigator.userAgent.match(/IEMobile\/10\.0/)){var e=document.createElement("style");e.appendChild(document.createTextNode("@-ms-viewport{width:auto!important}")),document.querySelector("head").appendChild(e)}}};
-//     return{
-//         init:function(){
-//             e.fixIE();
-//             new Swiper("#js-elsa-members",{loop:!0,slidesPerView:"auto",spaceBetween:0,centeredSlides:!0,speed:1500,grabCursor:!0,slideToClickedSlide:!1,autoplay:{delay:500,disableOnInteraction:!1}});
-//         }
-//     }
-// }();
+
+var showModal = function(){
+    var e=$(this).data("type");
+    if (!e) {
+        e = $(this).attr('data-type');
+    }
+    paypal(e);
+    t.find(".item.active").removeClass("active"),
+    $(".item").filter('[data-type="'+e+'"]').addClass("active")
+    $("#js-elsa-upgrade").modal("show");
+}
+
 $("document").ready(function(){
     $('#js-elsa-upgrade').on('shown.bs.modal', function() {
         let membership = $('#paypal-form input[name="item_name"]').val();
@@ -134,16 +137,7 @@ $("document").ready(function(){
         check_paypal(true, $(this));
         // $("#paypal-form").submit()
     }),
-    $(".select-plan").on("click",function(){
-        var e=$(this).data("type");
-        if (!e) {
-            e = $(this).attr('data-type');
-        }
-        paypal(e);
-        t.find(".item.active").removeClass("active"),
-        $(".item").filter('[data-type="'+e+'"]').addClass("active")
-        $("#js-elsa-upgrade").modal("show")
-    }),
+    $(".select-plan").on("click",showModal),
     $(".btn-download").on("click",function(){
         var t="https://itunes.apple.com/us/app/elsa-speak/id1083804886";
         "Android"===e.isMobile()&&(t="https://play.google.com/store/apps/details?id=us.nobarriers.elsa"),
@@ -163,5 +157,4 @@ $("document").ready(function(){
         }
         return false;
     });
-    // window.vBaseScript.init();
 });
