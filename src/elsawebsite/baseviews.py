@@ -457,19 +457,19 @@ class BasePaymentView(BaseView):
             campaign_info['referral_id'] = referral_id
             try:
                 referral_link = Referral.get_referral_link(referral_id)
-                ReferralPayment.update_or_create(crm_id=crm_id, referral_id=referral_id,
-                                                 email=user_info.get('email'), phone=user_info.get('phone'),
-                                                 membership=discount_info.get('membership'),
-                                                 amount=discount_info.get('amount'),
-                                                 currency=discount_info.get('currency', 'USD'),
-                                                 voucher=discount_info.get('voucher', [''])[0],
-                                                 referral_link=referral_link,
-                                                 )
+                ReferralPayment.new(crm_id=crm_id, referral_id=referral_id,
+                                    email=user_info.get('email'), phone=user_info.get('phone'),
+                                    membership=discount_info.get('membership'),
+                                    amount=discount_info.get('amount'),
+                                    currency=discount_info.get('currency', 'USD'),
+                                    voucher=discount_info.get('voucher', [''])[0],
+                                    referral_link=referral_link,
+                                    )
             except:
                 logger.error('saving referral payment fail')
         user_info['crm_id'] = crm_id
         payment_info['method'] = method
-        SuccessPayment.update_or_create(crm_id=crm_id, lead_source=lead_source, method=method, user_info=user_info,
+        SuccessPayment.new(crm_id=crm_id, lead_source=lead_source, method=method, user_info=user_info,
                                         discount_info=discount_info, payment_info=payment_info,
                                         campaign_info=campaign_info)
 
