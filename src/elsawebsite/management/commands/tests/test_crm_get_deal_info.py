@@ -46,3 +46,4 @@ class Command(BaseCommand):
         # self.test_get_()
         print(zoho.get_deal_from_deal_zoho('3360854000084868557'))
         print(zoho.get_client_info('3360854000084868557'))
+        print(zoho.convert_lead_to_deal)

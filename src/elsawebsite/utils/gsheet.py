@@ -267,7 +267,8 @@ def special_sheets(membership, voucher_list, customer_email, discount_code, amt,
             sheet.insert_row(row, index=2)
         else:
             try:
-                influencer = Influencer.objects.get(discount_code=discount_code)
+                # influencer = Influencer.objects.get(discount_code=discount_code)
+                influencer = Influencer.objects.filter(discount_code__contains=discount_code)[0]
                 sheet = open_sheet_by_key(influencer.gsheet_id, worksheet=0)
                 note = ""
                 rev_share = sheet.cell(2, 10, value_render_option='FORMULA').value
@@ -277,6 +278,8 @@ def special_sheets(membership, voucher_list, customer_email, discount_code, amt,
                        formatted_date, month, discount_percent, amt, year, note, rev_share]
                 sheet.insert_row(row, index=2)
             except Influencer.DoesNotExist:
+                logger.warning(f'Influencer not exist with discount_code {discount_code}')
+            except IndexError:
                 logger.warning(f'Influencer not exist with discount_code {discount_code}')
 
 

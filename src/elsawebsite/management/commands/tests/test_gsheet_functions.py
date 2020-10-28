@@ -7,6 +7,7 @@ from django.conf import settings
 
 from api.models import Gsheet
 from elsawebsite.utils.gsheet import post_to_rev_tracking_paypal, GsheetWriter
+from influencers.models import Influencer
 
 
 class Command(BaseCommand):
@@ -46,7 +47,10 @@ class Command(BaseCommand):
             return
 
         # self.test_post_to_rev_tracking_paypal()
-        self.test_cron_job()
-        res = requests.get('http://0.0.0.0:5000/api/cron-gsheet')
-        print(res.text)
+        # self.test_cron_job()
+        # res = requests.get('http://0.0.0.0:5000/api/cron-gsheet')
+        # print(res.text)
+
+        influencer = Influencer.objects.filter(discount_code__contains='INFRACHELJAV')[0]
+        print(influencer.gsheet_id)
 
