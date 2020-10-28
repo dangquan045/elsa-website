@@ -28,9 +28,9 @@ class InfluencerView(BaseLandingView):
             )
             country = get_country(request)
             set_language_on_ip(request)
-            self.prefix = influencer.discount_code
+            self.prefix = influencer.default_discount_code
             if influencer.discount_code_map:
-                self.prefix = influencer.discount_code_map.get(country, influencer.discount_code)
+                self.prefix = influencer.discount_code_map.get(country, self.prefix)
             template = influencer.template
             if influencer.template_map:
                 template = influencer.template_map.get(country, influencer.template)

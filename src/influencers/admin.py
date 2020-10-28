@@ -9,7 +9,7 @@ from .models import Influencer, MembershipPrice
 
 class MyAdmin(admin.ModelAdmin):
     list_display = ('influencer_id', 'link', 'country', 'influencer_name',
-                    'discount_code', 'voucher_prefix', 'template',
+                    'discount_code', 'default_discount_code', 'template',
                     'paypal_id', 'gsheet', 'active', 'updated')
 
     def link(self, obj):
