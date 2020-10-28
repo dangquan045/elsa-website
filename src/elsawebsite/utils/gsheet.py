@@ -48,30 +48,40 @@ class GsheetWriter:
     def post_to_gsheet_payoo(tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, device,
                              phone,
                              method, formatted_date='', month='', price_reducing_code=''):
-        return post_to_gsheet_payoo(tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, device, phone,
-                         method, formatted_date=formatted_date, month=month, price_reducing_code=price_reducing_code)
+        return post_to_gsheet_payoo(tx, discount_percent, voucher_list, customer_email, discount_code,
+                                    membership, amt, device, phone,
+                                    method, formatted_date=formatted_date, month=month,
+                                    price_reducing_code=price_reducing_code)
 
     @staticmethod
     def post_to_rev_tracking_payoo(tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt,
                                    device, phone,
                                    method, formatted_date='', month='', price_reducing_code=''):
-        return post_to_rev_tracking_payoo(tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, device, phone,
-                               method, formatted_date=formatted_date, month=month, price_reducing_code=price_reducing_code)
+        return post_to_rev_tracking_payoo(tx, discount_percent, voucher_list, customer_email, discount_code,
+                                          membership, amt, device, phone,
+                                          method, formatted_date=formatted_date, month=month,
+                                          price_reducing_code=price_reducing_code)
 
     @staticmethod
     def post_to_gsheet_paypal(tx, discount_percent, voucher_list, customer_email, discount_code, membership,
-                          amt='', formatted_date='', device='',  price_reducing_code=''):
+                              amt='', formatted_date='', device='',  price_reducing_code=''):
         return post_to_gsheet_paypal(tx, discount_percent, voucher_list, customer_email, discount_code, membership,
-                          amt=amt, formatted_date=formatted_date, device=device,  price_reducing_code=price_reducing_code)
+                                     amt=amt, formatted_date=formatted_date, device=device,
+                                     price_reducing_code=price_reducing_code)
 
     @staticmethod
     def post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, customer_email, discount_code, membership,
-                                amt='', formatted_date='',
-                                device='',  price_reducing_code=''):
+                                    amt='', formatted_date='',
+                                    device='',  price_reducing_code=''):
         return post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, customer_email, discount_code, membership,
-                                amt=amt, formatted_date=formatted_date,
-                                device=device,  price_reducing_code=price_reducing_code)
+                                           amt=amt, formatted_date=formatted_date,
+                                           device=device,  price_reducing_code=price_reducing_code)
 
+    @staticmethod
+    def special_sheets(membership, voucher_list, customer_email, discount_code, amt, discount_percent,
+                       formatted_date=''):
+        return special_sheets(membership, voucher_list, customer_email, discount_code, amt, discount_percent,
+                              formatted_date=formatted_date)
 
 
 def create_new_client():
