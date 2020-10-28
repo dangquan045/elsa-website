@@ -169,6 +169,7 @@ class NewPayPal(BasePaymentView):
                 _membership, phone, _, discount_code, price_reducing_code, _type, _, _amt, _currency = \
                     payment_portal.PayooTweak.break_info(session)
                 lead_source = ''
+            discount_code = discount_code.split(',')[0]
             if _membership != membership or float(_amt) != float(amt) or _currency != currency:
                 # If someone can hack the signature
                 logger.warning(f'Paypal fail case not matched: {request.GET.dict()} {_membership} {_amt} {_currency}')
