@@ -41,6 +41,13 @@ website:
     REDIS_DB_HOST: website-redis-master
     MERCHANT_ID: WM3SE49UXNE64
     LOG_SLACK_WEBHOOK_URL: https://hooks.slack.com/services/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
+    ENV_FOR_DYNACONF: PRODUCTION
+    ZOHO_CRM_BASE_URL: https://www.zohoapis.com/crm/v2/
+    ZOHO_CRM_AUTHORIZE_URL: https://accounts.zoho.com/oauth/v2
+    ZOHO_CRM_REFRESH_TOKEN_URL: https://accounts.zoho.com/oauth/v2/token
+    ZOHO_CRM_REDIRECT_URI: https://www.elsaspeak.com/appspecial
+    ZOHO_CRM_SCOPE: ZohoCRM.users.ALL,ZohoCRM.org.ALL,ZohoCRM.settings.ALL,ZohoCRM.modules.ALL,ZohoCRM.coql.READ
+    ZOHO_CRM_ACCESS_TYPE: offline
 
 wordpress:
   nodeSelector:

@@ -364,7 +364,7 @@ class ResetPassView(View):
         user_ip = real_ip(request)
         LOGIN_URL = settings.PRODUCTION_URL + "/api/v1/password/reset"
         if settings.ELSA_STAGE in ('development', 'staging'):
-            LOGIN_URL = settings.STAGING_URL + "/user/api/v1/password/reset"
+            LOGIN_URL = settings.STAGING_URL + "/api/v1/password/reset"
 
         TOKEN = settings.PRODUCTION_TOKEN
         headers = {"x-access-token": TOKEN,

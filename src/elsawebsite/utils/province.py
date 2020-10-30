@@ -10,6 +10,12 @@ class LocationProvinceView:
                 'id': province.id,
                 'text': province.province_name
             })
+        if len(data) == 0:
+            return {
+                'provinces': data,
+                'districts': [],
+                'wards': [],
+            }
         districts = LocationDistrictView().get_districts(country, data[0]['id'])
         wards = LocationWardView().get_wards(country, data[0]['id'], districts[0]['id'])
         return {
