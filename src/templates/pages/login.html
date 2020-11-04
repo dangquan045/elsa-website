@@ -1,4 +1,5 @@
 {% load static %}
+{% load i18n %}
 <!DOCTYPE html>
 <html lang="en">
 
@@ -11,27 +12,19 @@
 
 		<meta http-equiv="X-UA-Compatible" content="IE=edge">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
-		<title>ELSA - Your virtual pronunciation coach</title>
+		<title>{% trans 'ELSA - Your virtual pronunciation coach' %}</title>
 
 		<!-- CSS -->
 		<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Quicksand:400,700,300' rel='stylesheet' type='text/css">
 		<link rel="stylesheet" href="{% static "assets/bootstrap/css/bootstrap.min.css" %}">
-		<link rel="stylesheet" href="{% static "assets/typicons/typicons.min.css" %}">
-		<link rel="stylesheet" href="{% static "assets/css/animate.css" %}">
-		<link rel="stylesheet" href="{% static "assets/css/magnific-popup.css" %}">
-				<!-- <link rel="stylesheet" href={% "static /css/form-elements.css"> -->
+		<!-- <link rel="stylesheet" href="{% static "assets/typicons/typicons.min.css" %}"> -->
+		<!-- <link rel="stylesheet" href="{% static "assets/css/animate.css" %}"> -->
+		<!-- <link rel="stylesheet" href="{% static "assets/css/magnific-popup.css" %}"> -->
 		<link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
 		<link rel="stylesheet" href="{% static "assets/css/style.css" %}">
 		<link rel="stylesheet" href="{% static "assets/css/login.css" %}">
-		<link rel="stylesheet" href="{% static "assets/css/media-queries.css" %}">
+		<!-- <link rel="stylesheet" href="{% static "assets/css/media-queries.css" %}"> -->
 		  <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
-
-		<!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
-		<!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-		<!--[if lt IE 9]>
-			<script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
-			<script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
-		<![endif]-->
 
 		<!-- Google Analytics -->
 		<script>
@@ -121,7 +114,7 @@
 		}
 	  </script> <!-- end facebook oauth -->
 
-
+	{% include "pages/lang/app_menu.html" %}
 	<!-- Top content -->
 	<div class="top-content">
 		<div class="container">
@@ -131,7 +124,7 @@
 
 				  <!-- login screen   -->
 				  <div id="login-screen">
-					<h1 style="margin-bottom: 50px; font-weight: bolder; text-shadow: 0 0 5px black;">Login</h1>
+					<h1 style="margin-bottom: 50px; font-weight: bolder; text-shadow: 0 0 5px black;">{% trans 'Login' %}</h1>
 
 					<!-- facebook login -->
 					<form action="/app/login" method="post" id="fb_login">
@@ -140,7 +133,7 @@
 					  <input type="hidden" id="fb_login_token" name="facebook_token">
 					  <input type="hidden" name="type" value="fb_login">
 					</form>
-					<button class="screen-btn facebook-btn" onclick="checkLoginState('login');">LOGIN IN WITH FACEBOOK</button><br>
+					<button class="screen-btn facebook-btn" onclick="checkLoginState('login');">{% trans 'Login with facebook' %}</button><br>
 					<!-- facebook login -->
 
 					<img alt src="{% static "assets/img/backgrounds/or-line-01.png" %}" alt="OR" width="60%;" class="or-line"></img><br>
@@ -153,22 +146,22 @@
 						<input type="hidden" class="server" name="server">
 						<input type="email" placeholder="Email" name="email" autofocus autocomplete="off" required="required"><br>
 						<input type="password" placeholder="Password" name="password" required="required"><br>
-						<a href="#" data-toggle="modal" data-target="#myModal" id="forgot-password">Forgot your password?</a><br>
+						<a href="#" data-toggle="modal" data-target="#myModal" id="forgot-password">{% trans 'Forgot your password?' %}</a><br>
 						{% if captcha %}
 						<div class="g-recaptcha" data-sitekey="6Ld8TwcUAAAAALFGykjpmmSayRog-OpT3PdbzVo0" data-theme="dark"></div>
 						{% endif %}
-						<button class="screen-btn" id="login-btn">Log In</button>
+						<button class="screen-btn" id="login-btn">{% trans 'Log In' %}</button>
 					  </form>
 					</div>
 					<!-- email login -->
 
-					<a href="javascript:showSignUp();" style="font-weight: bold;">Sign Up</a>
+					<a href="javascript:showSignUp();" style="font-weight: bold;">{% trans 'Sign Up' %}</a>
 				  </div> <!-- end login screen !-->
 
 				  <!-- signup screen -->
 				  <div id="sign-up-screen" style="display:none">
 					<img alt src="{% static "assets/img/backgrounds/elsa-logo-01.png" %}" alt="ELSA Talk Bubble" width="30%;">
-					<p style="margin-top: 20px;">Welcome! Sign up now to start learning!</p>
+					<p style="margin-top: 20px;">{% trans 'Welcome! Sign up now to start learning!' %}</p>
 
 					<!-- facebook signup -->
 					<form action="/app/signup" method="post" id="fb_signup">
@@ -177,7 +170,7 @@
 					  <input type="hidden" class="server" name="server">
 					  <input type="hidden" name="finish_onboard" value="false">
 					</form>
-					<button class="screen-btn facebook-btn" onclick="checkLoginState('signup');">Sign up with facebook</button><br>
+					<button class="screen-btn facebook-btn" onclick="checkLoginState('signup');">{% trans 'Sign up with facebook' %}</button><br>
 					<!-- facebook signup -->
 
 					<img alt src="{% static "assets/img/backgrounds/or-line-01.png" %}" alt="OR" width="60%;" class="or-line"></img>
@@ -187,14 +180,14 @@
 					  <form id="signup-form" method="POST" >
 						<input type="hidden" name="finish_onboard" value="false">
 						<input type="hidden" class="server" name="server">
-						<input type="text" placeholder="Your name" name="username" autofocus><br>
-						<input type="email" placeholder="Your email" name="email" id="signup_email" required="required"><br>
-						<input type="email" placeholder="Confirm your email" id="signup_conf_email" name="confirm_email" required="required"><br>
-						<input type="password" placeholder="Your password" required="required" class="password" name="password" minlength="6"><br>
-						<button class="screen-btn" type="submit" id="signup-btn" onclick="registerForm(this, event)">Sign Up</button>
+						<input type="text" placeholder="{% trans 'Your name' %}" name="username" autofocus><br>
+						<input type="email" placeholder="{% trans 'Your email' %}" name="email" id="signup_email" required="required"><br>
+						<input type="email" placeholder="{% trans 'Confirm your email' %}" id="signup_conf_email" name="confirm_email" required="required"><br>
+						<input type="password" placeholder="{% trans 'Your password' %}" required="required" class="password" name="password" minlength="6"><br>
+						<button class="screen-btn" type="submit" id="signup-btn" onclick="registerForm(this, event)">{% trans 'Sign Up' %}</button>
 					  </form>
-					  <a href="javascript:showLogIn();" style="font-weight: bold;">Log In</a>
-					  <p style="width: 60%; margin:auto; font-size: 80%;">By signing up, you agree to our <a href="/terms">terms of service.</a></p>
+					  <a href="javascript:showLogIn();" style="font-weight: bold;">{% trans 'Log In' %}</a>
+					  <p style="width: 60%; margin:auto; font-size: 80%;">{% blocktrans %}By signing up, you agree to our <a href="/terms">terms of service.</a>{% endblocktrans %}</p>
 					</div>
 					<!-- email signup -->
 
@@ -212,17 +205,17 @@
 		  <div class="modal-content" style="background: rgba(50, 50, 50, .95); color: white;">
 			<div class="modal-header">
 			  <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-			  <h3 style="color: white;">Forgot your password?</h3>
+			  <h3 style="color: white;">{% trans 'Forgot your password?' %}</h3>
 			</div>
 			<div class="modal-body">
 			  <div class="input-group" style="display: block; margin: auto;">
 				<form action="/passwordReset" method="post" id="password-form">
 				  <input type="hidden" name="pw-server" id="pw-server">
-				  <input type="email" placeholder="Email" required name="email" autofocus style="width: 100%;"><br>
+				  <input type="email" placeholder="{% trans 'Email' %}" required name="email" autofocus style="width: 100%;"><br>
 			  </div>
 			</div>
 			<div class="modal-footer">
-			  <button id="password-btn" type="submit" class="btn btn-primary" style="width: 100%;background: linear-gradient(to left, #34c3e8, #30c774); color: white;">Send</button>
+			  <button id="password-btn" type="submit" class="btn btn-primary" style="width: 100%;background: linear-gradient(to left, #34c3e8, #30c774); color: white;">{% trans 'Send' %}</button>
 			</div>
 		  </form>
 		  </div>
@@ -236,10 +229,10 @@
 		<script src="https://cdn.rawgit.com/nnattawat/flip/master/dist/jquery.flip.min.js"></script>
 		<script src={% static "assets/bootstrap/js/bootstrap.min.js" %}></script>
 		<!-- <script src={% "static /js/jquery.backstretch.min.js"></script> -->
-		<script src={% static "assets/js/wow.min.js" %}></script>
+		<!-- <script src={% static "assets/js/wow.min.js" %}></script> -->
 		<!--<script src={% "static /js/retina-1.1.0.min.js"></script>-->
-		<script src={% static "assets/js/jquery.magnific-popup.min.js" %}></script>
-		<script src="//cdnjs.cloudflare.com/ajax/libs/Readmore.js/2.1.0/readmore.min.js"></script>
+		<!-- <script src={% static "assets/js/jquery.magnific-popup.min.js" %}></script> -->
+		<!-- <script src="//cdnjs.cloudflare.com/ajax/libs/Readmore.js/2.1.0/readmore.min.js"></script> -->
 		<script src={% static "assets/js/signup.js" %}></script>
 		<!-- <script src={% static "assets/js/scripts.js" %}></script> -->
 		<script type="text/javascript">

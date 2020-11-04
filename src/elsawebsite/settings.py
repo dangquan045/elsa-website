@@ -293,7 +293,7 @@ LOGGING = {
 		},
 
 	},
-} if not DEBUG else {}
+}  # if not DEBUG else {}
 
 # if not DEBUG and not LOGDNA_ENABLED:
 # 	LOGGING['handlers'].pop('logdna')

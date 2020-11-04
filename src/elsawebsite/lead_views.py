@@ -316,7 +316,7 @@ class DiscountAPIPaypal(DiscountAPI):
             crm_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
             # lead_fake = self.create_lead_fake(order_no, data['name'], data['phone'], data['email'], data['lead_source'],
             #                                   data['membership'], extra_crmid= 'PAYPAL')
-        self.save_web_tracking_lead_source(crm_id, data['web_tracking_lead_source'])
+        self.save_web_tracking_lead_source(crm_id, data.get('web_tracking_lead_source', ''))
         session = payment_portal.PayPalTweak.combine_info(data['membership'], data['phone'], data['email'],
                                                           data['discount_code'], data['voucher'], data['type'],
                                                           data['name'], str(amt), data["currency"], data['lead_source'])

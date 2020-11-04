@@ -244,6 +244,7 @@ class NewPayPal(BasePaymentView):
         usd_amount = self.convert_to_usd(amt, currency)
         discount_percent = self.get_discount_percent(discount_code, currency, amt, membership)
         prefix = discount_code if discount_code != 'TELVI' else 'TELVI01'
+        prefix = prefix if prefix != 'APPVI' else 'APPVI01'
         voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, prefix, usd_amount)
         self.code_applied(price_reducing_code)
 

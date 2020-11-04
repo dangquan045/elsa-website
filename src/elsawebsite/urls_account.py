@@ -8,6 +8,6 @@ urlpatterns = [
     url(r"^passwordReset$", account_views.resetPassword, name="passwordReset"),
     url(r"^reset-password$", account_views.ResetPassView.as_view(), name="reset-password"),
     url(r"^redeem$", account_views.RedeemVoucherView.as_view(), name="redeem"),
-    url(r"^kichhoat$", account_views.RedeemVoucherView.as_view(), name="redeem-vn"),
+    url(r"^kichhoat$", account_views.RedeemVoucherVNView.as_view(), name="redeem-vn"),
     url(r"^signup$", account_views.SignUp.as_view(), name="signUp"),
 ]
