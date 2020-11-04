@@ -1,16 +1,13 @@
 from django.conf import settings
-from django.contrib.gis.geoip2 import GeoIP2
 from django.shortcuts import (redirect, render)
 from django.views import View, defaults
 from django.http import (HttpResponse, HttpResponseRedirect, HttpResponseNotFound)
 from ratelimit.decorators import ratelimit
-from elsawebsite.utils import set_vi_language
 from elsawebsite.utils.notification import backend_notification
 from .utils.throttling import real_ip
 
 from .utils import *
 from django.utils.translation import ugettext_lazy
-reader = GeoIP2(settings.GEOIP_PATH)
 
 logger = logging.getLogger('logdna')
 
@@ -32,7 +29,6 @@ def redeem(request, voucher, user_ip, session_token, country=''):
         session_context['error'] = ugettext_lazy('Missing voucher')
         return render(request, template_redeem, session_context)
 
-    server = request.POST.get('server')
     if settings.ELSA_STAGE in ('development', 'staging'):
         TOKEN = settings.DEVELOPMENT_TOKEN
         VOUCHER_BASE_URL = settings.STAGING_VOUCHER_URL
@@ -102,6 +98,7 @@ def redeem(request, voucher, user_ip, session_token, country=''):
 
 
 class LoginView(View):
+    lang = ''
     country = ''
     captcha = False
     captcha_context = {
@@ -125,14 +122,16 @@ class LoginView(View):
 
     @ratelimit(key='ip', method='GET', rate=settings.DEFAULT_LIMIT_RATE, block=True)
     def get(self, request):
-        set_vi_language(request)
+        set_lang(request, self.lang)
         self.country = get_ip(request)
         template_login, _ = self.get_template()
         return render(request, template_login, {**self.captcha_context})
 
     def get_template(self):
-        template_login = 'pages/login_vn.html' if self.country == 'VN' else 'pages/login.html'
-        template_redeem = 'pages/redeem_vn.html' if self.country == 'VN' else 'pages/redeem.html'
+        # template_login = 'pages/login_vn.html' if self.country == 'VN' else 'pages/login.html'
+        # template_redeem = 'pages/redeem_vn.html' if self.country == 'VN' else 'pages/redeem.html'
+        template_login = 'pages/login.html'
+        template_redeem = 'pages/redeem.html'
         return template_login, template_redeem
 
     def error_case(self, request, message=sorry_message):
@@ -141,7 +140,7 @@ class LoginView(View):
 
     @ratelimit(key='ip', method='POST', rate=settings.DEFAULT_LIMIT_RATE, block=True)
     def post(self, request):
-        set_vi_language(request)
+        set_lang(request, self.lang)
         self.country = get_ip(request)
         # Form Params
         email = request.POST.get('email')
@@ -181,16 +180,17 @@ class LoginView(View):
             if not email or not password:
                 return self.error_case(request, ugettext_lazy('Missing email or password'))
             body = {"email": email, "password": password}
-        logger.info(f"Login {LOGIN_URL}, {headers} email {email} facebook_token {facebook_token}")
+        print(f"Login {LOGIN_URL}, {headers} email {email} facebook_token {facebook_token}")
         try:
             response = requests.post(LOGIN_URL, headers=headers, json=body)
         except:
-            logger.exception(f'Fail to request login server')
+            print(f'Fail to request login server')
             return self.error_case(request, sorry_message)
-        logger.info(f"Login {LOGIN_URL}, {headers} response:  {response.status_code}, {response.text}")
+        print(f"Login {LOGIN_URL}, {headers} response:  {response.status_code}, {response.text}")
         if response.status_code == 200:
             try:
                 session_token = json.loads(response.text)['session']
+                print(session_token)
                 # check if voucher exists in hidden field
                 if session_token.strip() == '':
                     logger.warning('Login return empty session')
@@ -201,7 +201,7 @@ class LoginView(View):
                 # render redeem form after login
                 return render(request, template_redeem, session_context)
             except:
-                logger.warning('Login return empty session')
+                logger.exception('Login return empty session')
                 return redirect('login')
         elif 500 <= response.status_code < 600:  # 5xx
             backend_notification(LOGIN_URL, response.status_code)
@@ -219,7 +219,7 @@ class RedeemVoucherView(LoginView):
 
     @ratelimit(key='ip', method='POST', rate=settings.DEFAULT_LIMIT_RATE, block=True)
     def post(self, request):
-        set_vi_language(request)
+        set_lang(request, self.lang)
         logger.info(f"RedeemVoucherView: {request.POST.dict()}")
         # Params to post to user server
         session_token = request.POST.get('session_token')
@@ -231,10 +231,14 @@ class RedeemVoucherView(LoginView):
         return redeem(request, voucher, user_ip, session_token, country=country)
 
 
+class RedeemVoucherVNView(RedeemVoucherView):
+    lang = 'vi'
+
+
 class SignUp(LoginView):
 
     def post(self, request):
-        set_vi_language(request)
+        set_lang(request, self.lang)
         # form params
         username = request.POST.get('username')
         email = request.POST.get('email')
@@ -312,7 +316,7 @@ def resetPassword(request):
         return redirect('login')
 
     if request.method == 'POST':
-        set_vi_language(request)
+        set_lang(request)
         email = request.POST.get('email', '').strip()
         server = request.POST.get('pw-server')
         country = get_ip(request)
@@ -350,14 +354,14 @@ def resetPassword(request):
 
 class ResetPassView(View):
     def get(self, request):
-        set_vi_language(request)
+        set_lang(request)
         hash = request.GET.get('h')
         if not hash:
             return redirect('login')
         return render(request, 'pages/reset-password.html', {"hash": hash})
 
     def post(self, request):
-        set_vi_language(request)
+        set_lang(request)
         hash = request.GET.get('h')
         server = request.GET.get('server')
         password = request.POST.get('password')
@@ -391,7 +395,7 @@ class Dashboard(View):
     captcha = True
 
     def get(self, request):
-        set_vi_language(request)
+        set_lang(request)
         login_context = {
             'GOOGLE_RECAPTCHA_SECRET_KEY': settings.GOOGLE_RECAPTCHA_SITE_KEY,
             'captcha': self.captcha
@@ -399,7 +403,7 @@ class Dashboard(View):
         return render(request, 'pages/user-dash.html', login_context)
 
     def post(self, request):
-        set_vi_language(request)
+        set_lang(request)
         # Form Params
         email = request.POST.get('email')
         password = request.POST.get('password')

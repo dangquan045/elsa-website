@@ -154,11 +154,10 @@ def set_vi_language(request):
         pass
     if is_set_session_lang or pattern.match(request.resolver_match.route):
         user_language = request.LANGUAGE_CODE
+        translation.activate(user_language)
+        request.session[translation.LANGUAGE_SESSION_KEY] = user_language
     else:
-        country = get_ip(request)
-        user_language = COUNTRY_LANGUAGE_MAP.get(country, 'en')
-    translation.activate(user_language)
-    request.session[translation.LANGUAGE_SESSION_KEY] = user_language
+        set_language_on_ip(request)
 
 
 def set_language_on_ip(request):

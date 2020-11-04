@@ -1,0 +1,69 @@
+{% load static %} {% load i18n %}
+<style>
+    .navbar-nav li a {
+        line-height: 44px; 
+        /* + 15 x 2 = 74 */
+    }
+    @media (max-width: 800px) {
+        .navbar-brand {
+            display: none;
+        }
+    }
+</style>
+
+<nav class="navbar navbar-default" style="padding-top: 0px; background-color: transparent;">
+    <div class="container-fluid">
+      <div class="navbar-header">
+        <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#myNavbar"
+        style="width: auto!important; margin-top: 20px;">
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+        </button>
+        <a class="navbar-brand" href="#" style="height: 74px;margin-left: -10px;">ELSA</a>
+      </div>
+      <div class="collapse navbar-collapse" id="myNavbar">
+        <ul class="nav navbar-nav">
+            <li><a href="/">Home</a></li>
+            <li><a href="/faqs">{% trans 'FAQs' %}</a></li>
+        </ul>
+        <ul class="nav navbar-nav navbar-right">
+            <form action="{% url 'set_language' %}" method="post" id="languageForm">
+                {% csrf_token %}
+                <input name="request_path" type="hidden" value="{{request.path}}" />
+                <input name="next" type="hidden" value="{{ redirect_to }}" />
+                <input id="lang" name="language" type="hidden" value="en" />
+            </form>
+            <li class="dropdown">
+                <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+                    {% trans 'Languages:' %}
+                    {% get_current_language as LANGUAGE_CODE %}
+                    <span class="text-body font-weight-bold">{{LANGUAGE_CODE|upper}}
+                    </span>
+                <span class="caret"></span></a>
+                <ul class="dropdown-menu">
+                    {% get_language_info_list for LANGUAGES as languages %}
+                    {% for language in languages %}
+                    <li><a  href="javascript:;" onclick="changeLanguage('{{ language.code }}')">{{ language.name_local }} ({{ language.code|upper }})</a></li>
+                    {% endfor %}
+                </ul>
+            </li>
+            <li style="display: flex;">
+                <a class="nav-link py-2 px-md-0" href="https://itunes.apple.com/us/app/elsa-speak/id1083804886">
+                    <img src="{% static "assets/v2/assets/images/app-store.svg" %}" alt="ELSA app store icon" height="44">
+                </a>
+                <a class="nav-link py-2 px-md-0" href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa">
+                    <img src="{% static "assets/v2/assets/images/play-store.svg" %}" alt="ELSA play store icon" height="44">
+                </a>
+            </li>
+          </ul>
+      </div>
+      
+    </div>
+  </nav>
+  <script>
+        function changeLanguage(lang) {
+            document.getElementById('lang').value = lang;
+            document.getElementById('languageForm').submit();
+        }
+  </script>

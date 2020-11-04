@@ -76,7 +76,7 @@
     <body style="background: linear-gradient(rgba(0, 0, 0, .2), rgba(0, 0, 0, .2)), url('https://www.elsaspeak.com/assets/img/backgrounds/profile-bg.jpg'); background-size: cover;">
     <!-- <body style="background: url('/Users/VienVonVan/Desktop/profile-bg.jpg'); background-size: cover;"> -->
 
-
+    {% include "pages/lang/app_menu.html" %}
       <!-- Top content -->
     <div class="top-content">
         <div class="container">
@@ -86,7 +86,7 @@
                   <!-- <h2>Hi, I'm Elsa!</h2> -->
                   <img alt src="{% static "assets/img/backgrounds/elsa-logo-01.png" %}" alt="ELSA" width="30%;">
                   <div id="redeem-voucher-screen">
-                    <h3><strong>{{welcome_message}}</strong></h3>
+                    <h3><strong>Welcome to Elsa!</strong></h3>
                     <h3 style="color: black;"><strong>Bạn đã có mã khoá học? Kích hoạt mã tại đây!</strong></h3>
                     <p style="color: red; font-weight: bold;">{{error}}</p>
                     <form action="/app/kichhoat" method="post" id="frm">

@@ -1,4 +1,5 @@
 {% load static %}
+{% load i18n %}
 <!DOCTYPE html>
 <html lang="en">
 
@@ -11,28 +12,16 @@
 
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>ELSA - Redeem Your Voucher!</title>
+        <title>{% trans 'ELSA - Redeem Your Voucher!' %}</title>
 
         <!-- CSS -->
         <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Quicksand:400,700,300' rel='stylesheet' type='text/css">
         <link rel="stylesheet" href="{% static "assets/bootstrap/css/bootstrap.min.css" %}">
-        <!-- <link rel="stylesheet" href="{% static "assets/typicons/typicons.min.css" %}"> -->
-        <!-- <link rel="stylesheet" href="{% static "assets/css/animate.css" %}"> -->
-        <!-- <link rel="stylesheet" href="{% static "assets/css/magnific-popup.css" %}"> -->
-				<!-- <link rel="stylesheet" href={% "static /css/form-elements.css"> -->
         <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
         <link rel="stylesheet" href="{% static "assets/css/style.css" %}">
         <link rel="stylesheet" href="{% static "assets/css/login.css" %}">
-        <!-- <link rel="stylesheet" href="{% static "assets/css/media-queries.css" %}"> -->
       	<link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
 
-
-        <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
-        <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-        <!--[if lt IE 9]>
-            <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
-            <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
-        <![endif]-->
 
         <!-- Google Analytics -->
         <script>
@@ -74,7 +63,8 @@
 
     <body style="background: linear-gradient(rgba(0, 0, 0, .2), rgba(0, 0, 0, .2)), url('https://www.elsaspeak.com/assets/img/backgrounds/profile-bg.jpg'); background-size: cover;">
     <!-- <body style="background: url('/Users/VienVonVan/Desktop/profile-bg.jpg'); background-size: cover;"> -->
-
+    
+    {% include "pages/lang/app_menu.html" %}
 
       <!-- Top content -->
     <div class="top-content">
@@ -82,20 +72,19 @@
           <div class="row">
             <div class="col-sm-12 text wow fadeInUp">
                 <div class="screen">
-                  <!-- <h2>Hi, I'm Elsa!</h2> -->
                   <img alt src="{% static "assets/img/backgrounds/elsa-logo-01.png" %}" alt="ELSA" width="30%;">
                   <div id="redeem-voucher-screen">
-                    <h3><strong>{{welcome_message}}</strong></h3>
-                    <h3 style="color: black;"><strong>Have a voucher? Redeem it here!</strong></h3>
+                    <h3><strong>{% trans 'Welcome to Elsa!' %}</strong></h3>
+                    <h3 style="color: black;"><strong>{% trans 'Have a voucher? Redeem it here!' %}</strong></h3>
                     <p style="color: red; font-weight: bold;">{{error}}</p>
                     <form action="/app/redeem" method="post" id="frm">
                       <div class="input-group">
                         <input type="hidden" name="server" value={{server}}>
                         <input type="hidden" name="session_token" value={{session_token}}>
-                        <span class="input-group-addon" style="background: white;"><strong>Voucher Code: </strong></span>
+                        <span class="input-group-addon" style="background: white;"><strong>{% trans 'Voucher Code: ' %}</strong></span>
                         <input type="text" class="form-control" name="voucher" required placeholder="Enter your code here" style="margin: 0;" autofocus>
                       </div>
-                      <button class='screen-btn' style="margin-top: 5%; width: 100%;" id="redeem-btn">Redeem</button>
+                      <button class='screen-btn' style="margin-top: 5%; width: 100%;" id="redeem-btn">{% trans 'Redeem' %}</button>
                     </form>
 
 
