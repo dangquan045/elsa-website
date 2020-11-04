@@ -61,6 +61,7 @@ def currency(value, currency):
         'Rp': lambda value: "Rp %s" % (value),
 		'inr': lambda value: "INR %s" % (value),
 		'brl': lambda value: "R$%s" % (value),
+		'thb': lambda value: "฿%s" % (value),
     }
 	return switcher.get(currency)(value)
 
