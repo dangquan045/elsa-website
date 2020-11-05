@@ -789,3 +789,19 @@ class FreeVoucherPhoneLimit(ElsaModel):
     def save_voucher(cls, **kwargs):
         fields = ['phone', 'campaign', 'membership', 'voucher']
         return cls._update_or_create(fields, **kwargs)
+
+
+class ChatbotLead(ElsaModel):
+    unique_fields = ['messenger_user_id']
+    phone = models.CharField(max_length=30, null=True)
+    lead_id = models.CharField(max_length=30)
+    messenger_user_id = models.CharField(max_length=60, unique=True)
+
+    @classmethod
+    def new(cls, **kwargs):
+        fields = ['phone', 'lead_id', 'messenger_user_id']
+        return cls._new(fields, **kwargs)
+
+    @classmethod
+    def get_lead_id(cls, messenger_user_id):
+        return cls._get_one_col('lead_id', messenger_user_id=messenger_user_id)

@@ -16,7 +16,7 @@ from django.utils import timezone
 from django.conf import settings
 from django.views import View
 from django.template.loader import get_template
-from api.models import CodID, get_model, Gsheet, FreeVoucherPhoneLimit
+from api.models import CodID, get_model, Gsheet, FreeVoucherPhoneLimit, ChatbotLead
 from discount.models import UniqueDiscountCode
 from elsawebsite import utils
 from elsawebsite.utils import fpt, voucher_util, payment_portal
@@ -731,22 +731,21 @@ class IntegrationChatBotView(View):
 
     def post(self, request):
         try:
-            logger.info('/api/integration-chatbot :: HEADER {} - BODY {}'.format(request.headers, request.body))
-
             # token_hook = request.headers.get('Token-Hook')
             # if token_hook != settings.WEBHOOK_CHATFUEL_TOKEN:
             #     logger.warning('/api/integration-chatbotl :: Token hook is not exist')
             #     return HttpResponse(json.dumps(
             #         {'msg': "invalid hash"}), content_type='application/json', status=401)
-            try:
-                data = json.loads(request.body.decode('utf-8'))
-            except:
-                data = request.POST.dict()
-
+            data = request.POST.dict()
             if not data:
-                logger.warning('/api/integration-chatbotl :: No data found')
-                return HttpResponse(json.dumps(
-                    {'msg': "invalid data"}), content_type='application/json', status=400)
+                try:
+                    data = json.loads(request.body.decode('utf-8'))
+                except:
+                    logger.warning('/api/integration-chatbotl :: No data found')
+                    return HttpResponse(json.dumps(
+                        {'msg': "invalid data"}), content_type='application/json', status=400)
+            # TODO: @Tomia create crm lead here
+            lead_id = ''
             try:
                 ChatFuelModel.objects.create(
                     messenger_user_id=data['messenger_user_id'],
@@ -758,7 +757,7 @@ class IntegrationChatBotView(View):
                     label=data['label'],
                     email=data['email'],
                     ref=data['ref'],
-                    original_ref= data['original_ref'],
+                    original_ref=data['original_ref'],
                     timezone=data['timezone'],
                     locale=data['locale'],
                     source=data['source'],
@@ -769,25 +768,24 @@ class IntegrationChatBotView(View):
                     last_clicked_button_name=data['last_clicked_button_name'],
                     status="New",
                     promotion=data['promotion'],
-                    plugin=data.get('plugin')[:300],
-                    CRMID=""
+                    plugin=data.get('plugin', '')[:300],
+                    CRMID=lead_id
                 )
             except KeyError as e:
-                logger.error(f'Wrong key!!!!!!!! {e}')
+                msg = f'Wrong/Missing key!!!!!!!! {e}'
+                logger.error(msg)
                 return HttpResponse(json.dumps(
-                    {'msg': "invalid"}), content_type='application/json', status=400)
+                    {'msg': msg}), content_type='application/json', status=400)
             except Exception as e:
-                logger.exception('/api/integration-chatbot :: Can not save to database {}'.format(e))
+                logger.exception('/api/integration-chatbot')
                 return HttpResponse(json.dumps(
                     {
                         'msg': 'Can not save to database {}'.format(e),
-                        'data': {}
                     }), content_type='application/json', status=500)
 
             return HttpResponse(json.dumps(
                 {
-                    'msg': 'Get information chatfuel',
-                    'data': {**data, "status": "New", "CRMID": ""}
+                    'msg': 'Success'
                 }), content_type='application/json', status=200)
         except Exception as e:
             logger.exception('/api/integration-chatbot :: Server Error')
@@ -1291,3 +1289,49 @@ class PhoneFreeVoucherView(View):
             return obj[field_name]
         except (TypeError, KeyError):
             return getattr(obj, field_name)
+
+
+class ChatBotView(View):
+    def post(self, request):
+        try:
+            token_hook = request.headers.get('Token-Hook')
+            if token_hook != settings.WEBHOOK_CHATFUEL_TOKEN:
+                logger.warning('/api/integration-chatbotl :: Token hook is not exist')
+                return HttpResponse(json.dumps(
+                    {'msg': "invalid hash"}), content_type='application/json', status=401)
+            data = request.POST.dict()
+            if not data:
+                try:
+                    data = json.loads(request.body.decode('utf-8'))
+                except:
+                    logger.warning('/api/integration-chatbot :: No data found')
+                    return HttpResponse(json.dumps(
+                        {'msg': "missing data"}), content_type='application/json', status=400)
+            try:
+                # data require to have key 'messenger_user_id'
+                if not data['messenger_user_id']:
+                    raise KeyError('messenger_user_id')
+                data['phone'] = data.get('phone', '')
+                data['lead_id'] = data.get('lead_id', '')  # or create lead hera @Tomia
+                # all data remain in data is saved to json column data
+                ChatbotLead.new(**data)
+            except KeyError as e:
+                msg = f'Wrong/Missing key!!!!!!!! {e}'
+                logger.error(msg)
+                return HttpResponse(json.dumps(
+                    {'msg': msg}), content_type='application/json', status=400)
+            except Exception as e:
+                logger.exception('/api/integration-chatbot')
+                return HttpResponse(json.dumps(
+                    {
+                        'msg': 'Can not save to database {}'.format(e),
+                    }), content_type='application/json', status=500)
+
+            return HttpResponse(json.dumps(
+                {
+                    'msg': 'Success'
+                }), content_type='application/json', status=200)
+        except Exception as e:
+            logger.exception('/api/integration-chatbot :: Server Error')
+            return HttpResponse(json.dumps(
+                {'msg': str(e)}), content_type='application/json', status=500)
