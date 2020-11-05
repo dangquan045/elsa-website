@@ -138,6 +138,30 @@ def open_sheet_by_key(key, worksheet=0):
     return _client.open_by_key(key).get_worksheet(worksheet)
 
 
+def open_sheet_by_url(url, worksheet=0):
+    global _client
+    if not _client:
+        _client = create_new_client()
+    else:
+        try:
+            return _client.open_by_url(url).get_worksheet(worksheet)
+        except gspread.exceptions.APIError:
+            _client.login()
+    return _client.open_by_url(url).get_worksheet(worksheet)
+
+
+def is_exist(value, url, worksheet=0):
+    sheet = open_sheet_by_url(url, worksheet=worksheet)
+    try:
+        return sheet.find(value)
+    except gspread.exceptions.CellNotFound:
+        logger.info(f'{value} not exist on {url}')
+        return False
+    except Exception:
+        logger.exception('gsheet check value exist')
+        return False
+
+
 def open_sheet_v0(sheet, worksheet=0):
     client = create_new_client()
     return client.open(sheet).get_worksheet(worksheet)
