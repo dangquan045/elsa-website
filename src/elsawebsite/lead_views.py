@@ -25,13 +25,14 @@ from django.conf import settings
 from django.views.decorators.http import require_GET
 
 from api.views import PhoneVerification
+from discount.models import DiscountCodeRestriction
 from elsawebsite.discount_plan import DiscountSecond, DiscountFirst
 from elsawebsite.landing_views import LandingPageAffiliate
 from elsawebsite.utils.currency_format import two_decimal_number
 from zohoelsa.models import Leads, LeadsGlobal
 # from discount.models import DiscountCode
 from .baseviews import BaseLeadView, BaseView, BaseLead, MultiMembership
-from .utils import zoho, payment_portal
+from .utils import zoho, payment_portal, gsheet
 from helper import profile as pf
 from elsawebsite.utils import ELSA_INFO, get_ip
 
@@ -152,6 +153,15 @@ class DiscountAPI(BaseView):
             'message': 'Non-existed code'
         })
 
+    @staticmethod
+    def checked_response(reason):
+        logger.debug(f'Discount Post :: {reason}')
+        return JsonResponse({
+            'status_code': 'OK',
+            'is_valid': False,
+            'message': reason
+        })
+
     def generate_payment_params(self, is_valid, new_price, order_description, data):
         payoo_params = {}
         momo_url = {}
@@ -176,6 +186,24 @@ class DiscountAPI(BaseView):
             **momo_url,
         }
 
+    @staticmethod
+    def check_restriction(restriction, data):
+        """
+        Check if data pass the retriction
+        :param restriction: restriction model's object
+        :param data: post data
+        :return: is_pass <boolean>, reason <string>
+        """
+        allow = restriction.allow
+        if 'email' in allow:
+            if 'email' not in data:
+                return False, 'Missing email'
+            gsheet_urls = allow['email']
+            for gsheet_url in gsheet_urls:
+                if gsheet.is_exist(data['email'], gsheet_url):
+                    return True, ''
+        return False, allow.get('message', 'Your email is not valid')
+
     def handle(self, data):
         order_description = self.check_first_price(data)
         print(data)
@@ -187,6 +215,14 @@ class DiscountAPI(BaseView):
             # TODO: correct message for using/used code
             if not discount_second.code:
                 return self.code_non_exist_response()
+            try:
+                restriction = DiscountCodeRestriction.get(data['voucher'])
+                if restriction:
+                    is_pass, reason = self.check_restriction(restriction, data)
+                    if not is_pass:
+                        return self.checked_response(reason)
+            except:
+                logger.exception('Check discount restriction')
         try:
             can_apply, is_valid, new_price, message = False, False, data['price'], 'Non-existed code'
             if discount_second:
@@ -269,6 +305,14 @@ class DiscountMultiAPI(MultiMembership, DiscountAPI):
             discount_second = DiscountSecond(data['voucher'])
             if not discount_second.code:
                 return self.code_non_exist_response()
+            try:
+                restriction = DiscountCodeRestriction.get(data['voucher'])
+                if restriction:
+                    is_pass, reason = self.check_restriction(restriction, data)
+                    if not is_pass:
+                        return self.checked_response(reason)
+            except:
+                logger.exception('Check discount restriction')
             try:
                 can_apply, is_valid, amount, message = False, False, data['price'], 'Non-existed code'
                 if discount_second:

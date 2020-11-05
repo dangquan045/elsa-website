@@ -6,7 +6,8 @@ from django.core.management.base import BaseCommand, CommandError
 from django.conf import settings
 
 from api.models import Gsheet
-from elsawebsite.utils.gsheet import post_to_rev_tracking_paypal, GsheetWriter
+from discount.models import DiscountCodeRestriction
+from elsawebsite.utils.gsheet import post_to_rev_tracking_paypal, GsheetWriter, is_exist
 from influencers.models import Influencer
 
 
@@ -38,6 +39,24 @@ class Command(BaseCommand):
             except:
                 pass
 
+    @staticmethod
+    def check_restriction(restriction, data):
+        """
+        Check if data pass the retriction
+        :param restriction: restriction model's object
+        :param data: post data
+        :return: is_pass <boolean>, reason <string>
+        """
+        allow = restriction.allow
+        if 'email' in allow:
+            if 'email' not in data:
+                return False, 'Missing email'
+            gsheet_urls = allow['email']
+            for gsheet_url in gsheet_urls:
+                if is_exist(data['email'], gsheet_url):
+                    return True, ''
+        return False, allow.get('message', 'Your email is not valid')
+
     def handle(self, *args, **options):
         """
         Only test on dev or staging
@@ -51,6 +70,14 @@ class Command(BaseCommand):
         # res = requests.get('http://0.0.0.0:5000/api/cron-gsheet')
         # print(res.text)
 
-        influencer = Influencer.objects.filter(discount_code__contains='INFRACHELJAV')[0]
-        print(influencer.gsheet_id)
-
+        # influencer = Influencer.objects.filter(discount_code__contains='INFRACHELJAV')[0]
+        # print(influencer.gsheet_id)
+        # print(is_exist('hung@idp.com', 'https://docs.google.com/spreadsheets/d/15lbxzSBBB1ryWEFVoJnN1ZkkFWUn1fx1FV9mwsCbgN4/edit#gid=0'))
+        data = {
+            'email': 'camvan.nguyen@idp.com',
+            'voucher': 'TEST'
+        }
+        restriction = DiscountCodeRestriction.get(data['voucher'])
+        if restriction:
+            is_pass, reason = self.check_restriction(restriction, data)
+            print(is_pass, reason)

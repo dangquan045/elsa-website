@@ -1,6 +1,7 @@
 import uuid
 from datetime import datetime, timedelta
 
+from django.contrib.postgres.fields import JSONField
 from django.db.models import Q, F
 from django.utils import timezone
 from django.db import models
@@ -285,6 +286,13 @@ class UniqueDiscountCode(models.Model):
         return codes
 
 
-if __name__ == '__main__':
-    new = DiscountCode()
-    assert new.is_valid('', '')[0]
+class DiscountCodeRestriction(models.Model):
+    code = models.CharField(max_length=20, unique=True)
+    allow = JSONField(null=True)
+
+    @classmethod
+    def get(cls, code):
+        try:
+            return cls.objects.get(code=code)
+        except cls.DoesNotExist:
+            return None

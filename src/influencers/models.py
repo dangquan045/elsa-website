@@ -4,13 +4,13 @@ from django.contrib.postgres.fields import JSONField
 
 # Create your models here.
 class Influencer(models.Model):
-	country = models.CharField(max_length=2, default='EN')
+	country = models.CharField(max_length=2, default='EN', null=True)
 	influencer_id = models.CharField(max_length=100, primary_key=True)
-	paypal_id = models.CharField(max_length=100)
-	gsheet_id = models.CharField(max_length=200)
+	paypal_id = models.CharField(max_length=100, null=True)
+	gsheet_id = models.CharField(max_length=200, null=True)
 	default_discount_code = models.CharField(max_length=25)
 	discount_code = models.CharField(max_length=300)
-	influencer_name = models.CharField(max_length=100)
+	influencer_name = models.CharField(max_length=100, null=True)
 	template = models.CharField(max_length=200, default=None, null=True, blank=True)
 	active = models.IntegerField(default=1, null=True, blank=True)
 	extra_info = JSONField(null=True, blank=True)
