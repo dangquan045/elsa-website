@@ -705,7 +705,7 @@ class ChatBotView(BaseLeadView):
                 data['email'] = data.get('email', '')
                 data['phone'] = data.get('phone', '')
                 lead_id = zoho.create_lead_crm(data['name'], data['phone'], data['email'],
-                                               lead_source='', membership='',
+                                               lead_source='', membership='',  # @Tomia: please set correct lead_source
                                                post_data=data, query_dict=self.get_query_dict(request))
                 data['lead_id'] = data.get('lead_id', lead_id)
                 # all data remain in data is saved to json column data
@@ -742,7 +742,7 @@ class ChatbotPayment(DiscountAPI):
             'messenger_user_id': messenger_user_id,
             'voucher': request.GET.get('voucher', ''),
             'discount_code': request.GET.get('discount_code', 'TELVI'),
-            'lead_source': request.GET.get('lead_source', 'CHATBOT'),  # @Tomia: please set correct lead_source
+            'lead_source': request.GET.get('lead_source', ''),  # @Tomia: please set correct lead_source
             'membership': request.GET.get('membership') or 'lifetime_membership',
             'price': request.GET.get('price'),
             'name': request.GET.get('name', ''),
@@ -762,7 +762,7 @@ class ChatbotPayment(DiscountAPI):
             data['lead_id'] = data.get('lead_id', lead.lead_id)
         else:
             lead_id = zoho.create_lead_crm(data['name'], data['phone'], data['email'],
-                                           lead_source='', membership='',  # @Tomia: please set correct lead_source
+                                           lead_source=data['lead_source'], membership=data['membership'],
                                            post_data=data, query_dict=self.get_query_dict(request))
             data['lead_id'] = lead_id
             lead = ChatbotLead.new(**data)
