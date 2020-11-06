@@ -1066,8 +1066,7 @@ class PaymentFix(BasePaymentViewVN):
         count_discount_code_applied = True
         flag = 1
         if _type == 'LEAD':
-            OAUTH_TOKEN = self.get_zoho_token()
-            lead_info = zoho.get_lead_by_lead_id(crm_id, OAUTH_TOKEN)
+            lead_info = zoho.get_lead_by_lead_id(crm_id)
             if lead_info:
                 json_data = json.loads(lead_info)["data"][0]
                 email = json_data.get('Email')
