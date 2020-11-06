@@ -101,10 +101,6 @@ class BaseView(View):
         return redirect_url
 
     @staticmethod
-    def get_zoho_token():
-        return zoho.get_zoho_token()
-
-    @staticmethod
     def get_amount(membership, *args, **kwargs):
         order_description, amount_order = BaseView.get_first_discount(membership, *args, **kwargs)
         discount_payoo_momo = 0

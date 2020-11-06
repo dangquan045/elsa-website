@@ -487,8 +487,7 @@ class PaymentLead(BaseLead):
         if not lead_id:
             return HttpResponseRedirect(redirect_url)
 
-        OAUTH_TOKEN = self.get_zoho_token()
-        lead_info = zoho.get_lead_by_lead_id(lead_id, OAUTH_TOKEN)
+        lead_info = zoho.get_lead_by_lead_id(lead_id)
         logger.info("User payment by Lead with lead_id %s" % lead_id)
         if lead_info:
             logger.info("User payment by Lead, lead info: %s" % lead_info)
@@ -760,11 +759,11 @@ class ChatbotPayment(DiscountAPI):
         }
         lead = ChatbotLead.get(messenger_user_id)
         if lead:
-            data['name'] = data.get('name', lead.name)
-            data['email'] = data.get('email', lead.email)
-            data['phone'] = data.get('phone', lead.phone)
-            data['lead_id'] = data.get('lead_id', lead.lead_id)  # for ChatbotLead
-            data['crm_id'] = data.get('crm_id', lead.lead_id)  # for payment url
+            data['name'] = data.get('name') or lead.name
+            data['email'] = data.get('email') or lead.email
+            data['phone'] = data.get('phone') or lead.phone
+            data['lead_id'] = data.get('lead_id') or lead.lead_id  # for ChatbotLead
+            data['crm_id'] = data.get('crm_id') or lead.lead_id  # for payment url
         else:
             lead_id = zoho.create_lead_crm(data['name'], data['phone'], data['email'],
                                            lead_source=data['lead_source'], membership=data['membership'],
