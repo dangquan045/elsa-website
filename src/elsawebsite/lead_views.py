@@ -24,6 +24,7 @@ from django.utils import timezone
 from django.conf import settings
 from django.views.decorators.http import require_GET
 
+from api.models import ChatbotLead
 from api.views import PhoneVerification
 from discount.models import DiscountCodeRestriction
 from elsawebsite.discount_plan import DiscountSecond, DiscountFirst
@@ -84,7 +85,9 @@ class PaymentNonCOD(NewPayment):
     not_allow_cod = True
 
 
-class DiscountAPI(BaseView):
+class DiscountAPI(BaseLeadView):
+    http_method_names = ['post']
+    gen_payment_params = False
 
     def update_crm(self, data):
         if data['type'] == 'LEAD':
@@ -138,34 +141,34 @@ class DiscountAPI(BaseView):
     @staticmethod
     def bad_prie_response():
         logger.debug(f'Discount Post :: Bad price')
-        return JsonResponse({
+        return {
             'status_code': 'OK',
             'is_valid': False,
             'message': 'Bad price'
-        })
+        }
 
     @staticmethod
     def code_non_exist_response():
         logger.debug(f'Discount Post :: Non-existed code')
-        return JsonResponse({
+        return {
             'status_code': 'OK',
             'is_valid': False,
             'message': 'Non-existed code'
-        })
+        }
 
     @staticmethod
     def checked_response(reason):
         logger.debug(f'Discount Post :: {reason}')
-        return JsonResponse({
+        return {
             'status_code': 'OK',
             'is_valid': False,
             'message': reason
-        })
+        }
 
     def generate_payment_params(self, is_valid, new_price, order_description, data):
         payoo_params = {}
         momo_url = {}
-        if is_valid:
+        if self.gen_payment_params or is_valid:
             if data['method'] == 'payoo':
                 payoo_params = self.generate_payoo_params(new_price, order_description, data['membership'],
                                                           data['name'], data['phone'], data['email'], data['crm_id'],
@@ -229,24 +232,14 @@ class DiscountAPI(BaseView):
                 can_apply = discount_second.code.can_apply(data['method'])
                 is_valid = discount_second.code.is_valid(data['discount_code'], data['currency'], data['lead_source'])
                 new_price = discount_second.price(data['discount_code'], data['currency'], data['membership'])
-                # if data['membership'] in ('one_year_credit', 'lifetime_membership') \
-                #         and data['method'] in ('payoo', 'momo') and data['currency'] == 'vnd':
-                #     new_price = max(30000, new_price - 30000)
                 if is_valid and data['crm_id']:
                     data['new_price'] = new_price
                     self.update_crm(data)
-            print({
-                'status_code': 'OK',
-                'can_apply': can_apply,
-                'is_valid': is_valid,
-                'new_price': new_price,
-                'message': is_valid if is_valid else message})
-            free_voucher_list = []
             if new_price == 0:
                 # send sms data['phone']
                 signature = PhoneVerification.send_code(data['phone'], data['voucher'], data['membership'])
 
-                return JsonResponse({
+                return {
                     'status_code': 'OK',
                     'free_voucher': {
                         'signature': signature,
@@ -257,27 +250,25 @@ class DiscountAPI(BaseView):
                     'is_valid': is_valid,
                     'new_price': new_price,
                     'message': is_valid if is_valid else message,
-                })
+                }
             else:
-                return JsonResponse({
+                return {
                     'status_code': 'OK',
-                    'suggest_code': 'hehe',
                     'can_apply': can_apply,
                     'is_valid': is_valid,
                     'new_price': new_price,
                     'message': is_valid if is_valid else message,
                     **self.generate_payment_params(is_valid, new_price, order_description, data)
-                })
+                }
         except ValueError as e:
             logger.debug(f'Discount Post :: Invalid code: {str(e)}')
-            return JsonResponse({
+            return {
                 'status_code': 'OK',
                 'is_valid': False,
                 'message': str(e)
-            })
+            }
 
     def post(self, request):
-        logger.info(f'Discount Post :: {dict(request.POST)}')
         data = {
             'voucher': request.POST.get('voucher', ''),
             'discount_code': request.POST.get('discount_code', ''),
@@ -293,7 +284,7 @@ class DiscountAPI(BaseView):
             'method': request.POST.get('method', ''),
             'web_tracking_lead_source': request.POST.get('web_tracking_lead_source', ''),
         }
-        return self.handle(data)
+        return JsonResponse(self.handle(data))
 
 
 class DiscountMultiAPI(MultiMembership, DiscountAPI):
@@ -328,21 +319,21 @@ class DiscountMultiAPI(MultiMembership, DiscountAPI):
                         data['new_price'] = amount
                         self.update_crm(data)
 
-                return JsonResponse({
+                return {
                     'status_code': 'OK',
                     'can_apply': can_apply,
                     'is_valid': is_valid,
                     'new_price': amount,
                     'message': is_valid if is_valid else message,
                     **self.generate_payment_params(is_valid, amount, order_description, data)
-                })
+                }
             except ValueError as e:
                 logger.debug(f'Discount Post :: Invalid code: {str(e)}')
-                return JsonResponse({
+                return {
                     'status_code': 'OK',
                     'is_valid': False,
                     'message': str(e)
-                })
+                }
         else:
             return self.code_non_exist_response()   
 
@@ -682,3 +673,103 @@ class AjaxGlobalLead(BaseLead, LandingPageAffiliate):
             crm_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
         lead = self.create_lead_global(crm_id, currency, country, lead_source, discount_code, membership, search, email, name, phone, gclid_field)
         return HttpResponse(json.dumps({'record_id': crm_id}), content_type='application/json')
+
+
+class ChatBotView(BaseLeadView):
+    http_method_names = ['post']
+
+    def get_query_dict(self, request):
+        search = request.POST.get('search', self.get_referrer(request))
+        return self.search_to_json(search)
+
+    def post(self, request):
+        try:
+            token_hook = request.headers.get('Token-Hook')
+            if token_hook != settings.WEBHOOK_CHATFUEL_TOKEN:
+                logger.warning('/api/integration-chatbotl :: Token hook is not exist')
+                return HttpResponse(json.dumps(
+                    {'msg': "invalid hash"}), content_type='application/json', status=401)
+            data = request.POST.dict()
+            if not data:
+                try:
+                    data = json.loads(request.body.decode('utf-8'))
+                except:
+                    logger.warning('/api/integration-chatbot :: No data found')
+                    return HttpResponse(json.dumps(
+                        {'msg': "missing data"}), content_type='application/json', status=400)
+            try:
+                # data require to have key 'messenger_user_id'
+                if not data['messenger_user_id']:
+                    raise KeyError('messenger_user_id')
+                data['name'] = data.get('name', '')
+                data['email'] = data.get('email', '')
+                data['phone'] = data.get('phone', '')
+                lead_id = zoho.create_lead_crm(data['name'], data['phone'], data['email'],
+                                               lead_source='', membership='',
+                                               post_data=data, query_dict=self.get_query_dict(request))
+                data['lead_id'] = data.get('lead_id', lead_id)
+                # all data remain in data is saved to json column data
+                ChatbotLead.new(**data)
+            except KeyError as e:
+                msg = f'Wrong/Missing key!!!!!!!! {e}'
+                logger.error(msg)
+                return HttpResponse(json.dumps(
+                    {'msg': msg}), content_type='application/json', status=400)
+            except Exception as e:
+                logger.exception('/api/integration-chatbot')
+                return HttpResponse(json.dumps(
+                    {
+                        'msg': 'Can not save to database {}'.format(e),
+                    }), content_type='application/json', status=500)
+
+            return HttpResponse(json.dumps(
+                {
+                    'msg': 'Success'
+                }), content_type='application/json', status=200)
+        except Exception as e:
+            logger.exception('/api/integration-chatbot :: Server Error')
+            return HttpResponse(json.dumps(
+                {'msg': str(e)}), content_type='application/json', status=500)
+
+
+class ChatbotPayment(DiscountAPI):
+    http_method_names = ['get']
+    gen_payment_params = True
+
+    def get(self, request):
+        messenger_user_id = request.GET.get('messenger_user_id')
+        data = {
+            'messenger_user_id': messenger_user_id,
+            'voucher': request.GET.get('voucher', ''),
+            'discount_code': request.GET.get('discount_code', 'TELVI'),
+            'lead_source': request.GET.get('lead_source', 'CHATBOT'),  # @Tomia: please set correct lead_source
+            'membership': request.GET.get('membership') or 'lifetime_membership',
+            'price': request.GET.get('price'),
+            'name': request.GET.get('name', ''),
+            'email': request.GET.get('email', ''),
+            'phone': request.GET.get('phone', ''),
+            'currency': request.GET.get('currency', 'vnd').lower(),
+            'crm_id': request.GET.get('crm_id', ''),
+            'type': request.GET.get('type', 'LEAD'),
+            'method': request.GET.get('method', 'momo'),
+            'web_tracking_lead_source': request.GET.get('web_tracking_lead_source', 'CHATBOT'),
+        }
+        lead = ChatbotLead.get(messenger_user_id)
+        if lead:
+            data['name'] = data.get('name', lead.name)
+            data['email'] = data.get('email', lead.email)
+            data['phone'] = data.get('phone', lead.phone)
+            data['lead_id'] = data.get('lead_id', lead.lead_id)
+        else:
+            lead_id = zoho.create_lead_crm(data['name'], data['phone'], data['email'],
+                                           lead_source='', membership='',  # @Tomia: please set correct lead_source
+                                           post_data=data, query_dict=self.get_query_dict(request))
+            data['lead_id'] = lead_id
+            lead = ChatbotLead.new(**data)
+
+        json_response = self.handle(data)
+        momo_url = json_response.get('momo_url')
+        if momo_url:
+            return redirect(momo_url)
+        else:
+            return JsonResponse(json_response)

@@ -12,7 +12,6 @@ urlpatterns = [
 	url(r"^cod_stage_change_event", views.ZohoCODStageChange.as_view(), name="cod_stage_change_event"),
 	url(r"^elsab2bsolution$", views.LandingPageB2BView.as_view(), name="elsab2bsolution"),
 	url(r"^integration-chatbot", views.IntegrationChatBotView.as_view(), name="integration-chatbot"),
-	url(r"^chatbot", views.ChatBotView.as_view(), name="chatbot"),
 	url(r"^locations/provinces", views.LocationProvinceView.as_view(), name="location-provinces"),
 	url(r"^locations/district", views.LocationDistrictView.as_view(), name="location-district"),
 	url(r"^locations/wards", views.LocationWardView.as_view(), name="location-ward"),

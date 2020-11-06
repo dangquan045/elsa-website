@@ -50,6 +50,7 @@ def refresh_token():
           "&client_id=" + CLIENT_ID + "&client_secret=" + CLIENT_SECRET + "&grant_type=refresh_token"
     response = requests.post(URL)
     logger.info('Hit refresh token: %s' % response.text)
+    print('Hit refresh token: %s' % response.text)
     try:
         ACCESS_TOKEN = json.loads(response.text)["access_token"]
     except Exception as e:
@@ -110,16 +111,16 @@ def get_zoho_token_v0(refresh=False):
 def create_lead_crm(name, phone, email, lead_source, membership,
                     facebook_adset='', utm_source='', utm_campaign='', utm_content='', utm_term='', gclid_field='',
                     city='', district='', ward='',
-                    post_data: dict = None,
-                    query_dict: dict = None,
-                    order_info: dict = None,
+                    post_data: dict = {},
+                    query_dict: dict = {},
+                    order_info: dict = {},
                     **kwargs):
     # logger.info(f"POST_DATA::: {post_data}")
     # logger.info(f"QUERY_DICT::: {query_dict}")
     # logger.info(f"ORDER_INFO::: {order_info}")
     # logger.info(f"GCLID_FIELD::: {gclid_field}")
     # logger.info(f"KWARGS:::: {kwargs}")
-
+    print(name, phone, email, lead_source, membership)
     UNDEFINED_VALUE = "Undefined"
 
     """
@@ -221,6 +222,7 @@ def create_lead_crm(name, phone, email, lead_source, membership,
         url, data, headers, response.text))
 
     json_data = json.loads(response.text)["data"][0]
+    print(json_data)
     return json_data['details']['id']
 
 
