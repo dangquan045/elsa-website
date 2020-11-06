@@ -763,12 +763,14 @@ class ChatbotPayment(DiscountAPI):
             data['name'] = data.get('name', lead.name)
             data['email'] = data.get('email', lead.email)
             data['phone'] = data.get('phone', lead.phone)
-            data['lead_id'] = data.get('lead_id', lead.lead_id)
+            data['lead_id'] = data.get('lead_id', lead.lead_id)  # for ChatbotLead
+            data['crm_id'] = data.get('crm_id', lead.lead_id)  # for payment url
         else:
             lead_id = zoho.create_lead_crm(data['name'], data['phone'], data['email'],
                                            lead_source=data['lead_source'], membership=data['membership'],
                                            post_data=data, query_dict=self.get_query_dict(request))
             data['lead_id'] = lead_id
+            data['crm_id'] = lead_id
             lead = ChatbotLead.new(**data)
 
         json_response = self.handle(data)
