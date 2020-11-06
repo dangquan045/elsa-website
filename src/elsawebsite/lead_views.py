@@ -736,6 +736,10 @@ class ChatbotPayment(DiscountAPI):
     http_method_names = ['get']
     gen_payment_params = True
 
+    def get_query_dict(self, request):
+        search = request.POST.get('search', self.get_referrer(request))
+        return self.search_to_json(search)
+
     def get(self, request):
         messenger_user_id = request.GET.get('messenger_user_id')
         data = {
