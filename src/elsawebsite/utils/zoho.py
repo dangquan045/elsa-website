@@ -2,7 +2,7 @@ from functools import wraps
 import logging
 from . import zoho_fake, zoho_v1
 
-logger = logging.getLogger('logdna')
+logger = logging.getLogger(__name__)
 
 
 def fake_zoho(func):

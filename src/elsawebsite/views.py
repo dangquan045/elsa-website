@@ -21,7 +21,7 @@ from .landing_views import BaseLandingView
 
 reader = GeoIP2(settings.GEOIP_PATH)
 
-logger = logging.getLogger('logdna')
+logger = logging.getLogger(__name__)
 
 
 class Youglish(View):

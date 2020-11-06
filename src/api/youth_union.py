@@ -15,7 +15,7 @@ from elsawebsite.utils import email
 from elsawebsite.utils.notification import backend_notification
 from elsawebsite.utils.throttling import real_ip
 
-logger = logging.getLogger('logdna')
+logger = logging.getLogger(__name__)
 
 
 province_list = list(YouthUnionProvince.objects.all().values())

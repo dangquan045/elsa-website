@@ -17,8 +17,8 @@ from . import zoho_fake
 
 # from airflow.utils.log.logging_mixin import LoggingMixin
 # logger = LoggingMixin(__name__).log
-logger = logging.getLogger('logdna')
-
+logger = logging.getLogger(__name__)
+logger.info('helo')
 __all__ = ['get_zoho_token', 'refresh_token', 'get_lead_by_lead_id', 'get_deal_from_deal_zoho',
            'get_info_from_contact_zoho',
            'get_client_info', 'convert_lead_to_deal', 'update_payment_deal_on_zoho', 'get_contact_id_from_deal_zoho',

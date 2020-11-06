@@ -9,7 +9,7 @@ from .utils.throttling import real_ip
 from .utils import *
 from django.utils.translation import ugettext_lazy
 
-logger = logging.getLogger('logdna')
+logger = logging.getLogger(__name__)
 
 
 sorry_message = ugettext_lazy('Service is not available! We are sorry for this inconvenient. Please try again later.')

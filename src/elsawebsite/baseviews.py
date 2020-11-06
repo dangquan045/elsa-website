@@ -40,7 +40,7 @@ from elsawebsite.utils import s3
 from elsawebsite.utils.redis import mem_cache as EXCHANGE_CRM_MEM
 reader = GeoIP2(settings.GEOIP_PATH)
 
-logger = logging.getLogger('logdna')
+logger = logging.getLogger(__name__)
 log_cookie_all_view_function = pf.create_log_cookie_decorator_for_class(logger=logger,
                                                                         pre_message='Visiting cookie log on pre-payment view',
                                                                         pos_message='Useful for tracking user')

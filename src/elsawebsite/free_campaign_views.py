@@ -18,7 +18,7 @@ from django.conf import settings
 from elsawebsite.utils import email as Email, payment_portal
 from django.utils.translation import ugettext_lazy
 
-logger = logging.getLogger('logdna')
+logger = logging.getLogger(__name__)
 
 
 VN_LIST_PROVINCE = []

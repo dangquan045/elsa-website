@@ -9,7 +9,7 @@ import time
 import logging
 import json
 
-logger = logging.getLogger('logdna')
+logger = logging.getLogger(__name__)
 
 
 class TestDHL(View):

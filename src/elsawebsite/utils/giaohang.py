@@ -7,7 +7,7 @@ from django.conf import settings
 from dhl.models import Shipment
 from elsawebsite.utils.cod import create_new_shipment
 
-logger = logging.getLogger('logdna')
+logger = logging.getLogger(__name__)
 
 ghtk_delivery_status = {
     '-1': "Hủy đơn hàng",

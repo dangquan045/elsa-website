@@ -4,7 +4,7 @@ from django.conf import settings
 from django.core.mail import EmailMultiAlternatives
 from elsawebsite.utils import gsheet, zoho, payment_portal, discount, interval
 from django.template.loader import get_template
-logger = logging.getLogger('logdna')
+logger = logging.getLogger(__name__)
 
 
 class Command(BaseCommand):

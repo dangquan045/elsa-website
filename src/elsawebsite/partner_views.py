@@ -5,7 +5,7 @@ from elsawebsite.discount_plan import ORDER_DESCRIPTION
 from .utils import *
 from .landing_views import BaseLandingView
 
-logger = logging.getLogger('logdna')
+logger = logging.getLogger(__name__)
 
 
 class SeacTH(BaseLandingView):

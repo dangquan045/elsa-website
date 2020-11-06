@@ -9,7 +9,7 @@ from django.conf import settings
 from dhl.models import Shipment
 from elsawebsite.utils import email
 from helper import profile as pf
-logger = logging.getLogger('logdna')
+logger = logging.getLogger(__name__)
 
 __all__ = ['send_to_fpt', 'send_to_fpt_cod', 'FPT']
 _next_login_time = (datetime.now() + timedelta(seconds=3000)).strftime('%Y%m%d-%H:%M:%S')

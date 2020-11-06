@@ -12,7 +12,7 @@ from django.utils import translation
 from elsawebsite.utils.throttling import real_ip
 
 reader = GeoIP2(settings.GEOIP_PATH)
-logger = logging.getLogger('logdna')
+logger = logging.getLogger(__name__)
 
 __all__ = ['MappingURLWeb', 'get_ip', 'get_ip_sum', 'set_vi_language', 'facebook_ids', 'get_device', 'set_lang',
            'sitemap', 'sitemap_en', 'sitemap_ja', 'sitemap_vi', 'unsubscribe', 'markdown_template', 'ELSA_INFO', 'hide_lifetime',

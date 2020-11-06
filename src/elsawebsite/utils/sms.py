@@ -12,7 +12,7 @@ client = boto3.client(
      aws_access_key_id=settings.AWS_ACCESS_KEY_ID,
     aws_secret_access_key=settings.AWS_SECRET_ACCESS_KEY,
 )
-logger = logging.getLogger('logdna')
+logger = logging.getLogger(__name__)
 
 
 class SMS:

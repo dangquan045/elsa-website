@@ -268,21 +268,16 @@ LOGGING = {
 		# 		'index_meta': True,
 		# 	},
 		# },
-		'logdna': {
+		"console": {
 			"level": "DEBUG",
 			"class": "logging.StreamHandler",
 			"formatter": "verbose",
 		},
-		# "console": {
-		# 	"level": "DEBUG",
-		# 	"class": "logging.StreamHandler",
-		# 	"formatter": "verbose",
-		# },
 	},
 	'loggers':
 	{
 		'': {
-			'handlers': ['logdna'],
+			'handlers': ['console'],
 			'level': 'INFO'
 		},
 		'django':

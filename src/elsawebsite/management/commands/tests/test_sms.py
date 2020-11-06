@@ -6,7 +6,7 @@ from django.utils import timezone
 from api.models import FreeVoucher
 from elsawebsite import utils
 
-logger = logging.getLogger('logdna')
+logger = logging.getLogger(__name__)
 class Command(BaseCommand):
     help = 'Test dhl'
 
