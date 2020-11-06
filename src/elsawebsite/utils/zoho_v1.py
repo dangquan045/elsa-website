@@ -219,7 +219,7 @@ def create_lead_crm(name, phone, email, lead_source, membership,
 
     response = requests.post(url, json=data, headers=headers)
     logger.info("Sync lead to ZohoCRM. URL: {} Data: {} headers: {} response.text: {}".format(
-        url, data, headers, response.text))
+        url, data, response.headers, response.text))
 
     json_data = json.loads(response.text)["data"][0]
     print(json_data)
@@ -272,7 +272,7 @@ def get_deal_from_deal_zoho(record_id):
     headers = {"Authorization": "Zoho-oauthtoken " + token}
     try:
         response = requests.get(url, headers=headers)
-        logger.info(f'Get deal {record_id}: {response.status_code} {response.text}')
+        logger.info(f'Get deal {record_id}: {response.status_code} {response.headers} {response.text}')
         deal_info = json.loads(response.text)['data'][0]
     except Exception as e:
         # TODO: retry 3 times
