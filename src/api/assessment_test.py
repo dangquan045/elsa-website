@@ -7,7 +7,7 @@ from django.views import View
 
 from api.models import AssessmentTestUser, AssessmentTestAction
 
-logger = logging.getLogger('logdna')
+logger = logging.getLogger(__name__)
 
 
 class SaveAction(View):

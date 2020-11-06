@@ -7,7 +7,7 @@ import json
 import logging
 from django.conf import settings
 from elsawebsite.utils.redis import mem_cache
-logger = logging.getLogger('logdna')
+logger = logging.getLogger(__name__)
 price_cache_last_time = datetime.now().strftime('%Y%m%d-%H:%M:%S')
 with open(settings.PRICE_FILE, 'r') as _data:
     try:

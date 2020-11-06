@@ -11,7 +11,7 @@ from elsawebsite.utils import ELSA_INFO, set_vi_language, set_lang
 from elsawebsite.discount_plan import DiscountFirst, ORDER_DESCRIPTION
 from elsawebsite.utils.province import VN_PROVINCES
 
-logger = logging.getLogger('logdna')
+logger = logging.getLogger(__name__)
 
 DEFAULT_PAYMENT = '/new-payment'
 NON_COD_PAYMENT = '/payment-noncod'

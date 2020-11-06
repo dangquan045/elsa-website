@@ -11,7 +11,7 @@ import pytz
 import requests
 from payoo.models import PayooOrder
 from elsawebsite import settings
-logger = logging.getLogger('logdna')
+logger = logging.getLogger(__name__)
 
 __all__ = ['generate_momo_url', 'generate_payoo_order', 'generate_payoo_params', 'PayooTweak', 'MomoTweak']
 

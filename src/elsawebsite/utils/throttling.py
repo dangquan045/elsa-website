@@ -1,6 +1,6 @@
 import logging
 from django.utils.deprecation import MiddlewareMixin
-logger = logging.getLogger('logdna')
+logger = logging.getLogger(__name__)
 
 # The default meta precedence order
 IPWARE_META_PRECEDENCE_ORDER = (

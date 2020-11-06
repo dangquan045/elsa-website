@@ -13,7 +13,7 @@ from helper import profile as pf
 from api.models import Voucher
 from elsawebsite.utils.notification import backend_notification
 
-logger = logging.getLogger('logdna')
+logger = logging.getLogger(__name__)
 
 
 def get_reserved_voucher(prefix, credit, price, quantity):

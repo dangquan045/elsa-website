@@ -5,7 +5,7 @@ from django.conf import settings
 from helper import profile as pf
 
 
-logger = logging.getLogger('logdna')
+logger = logging.getLogger(__name__)
 
 
 def send_mail(to_addrs, subject, body, content_type="text/plain"):

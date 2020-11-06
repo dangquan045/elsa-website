@@ -19,7 +19,7 @@ from discount.models import (
     UniqueDiscountCode, DiscountCode
 )
 
-logger = logging.getLogger('logdna')
+logger = logging.getLogger(__name__)
 
 
 class Uploader(View):

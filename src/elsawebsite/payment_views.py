@@ -27,7 +27,7 @@ from .utils import payment_portal
 from helper import profile as pf
 from .exception import UnimplementedPrice
 
-logger = logging.getLogger('logdna')
+logger = logging.getLogger(__name__)
 
 log_all_view_function = pf.create_exception_log_decorator_for_class(logger=logger,
                                                                     pre_message='Exception on Payment view',

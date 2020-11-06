@@ -10,7 +10,7 @@ from oauth2client.service_account import ServiceAccountCredentials
 from api.models import Gsheet
 from helper.profile import create_retry_decorator
 from influencers.models import Influencer
-logger = logging.getLogger('logdna')
+logger = logging.getLogger(__name__)
 
 list_of_discount_codes = ['APPEN01', 'APPVI01', 'APPJA01', 'EMAVI01', 'EMAEN01', 'TELVI01', 'EMAENHO',
                           'EMAENEM', 'EMAVIHO', 'EMAVIEM', 'EMAEND7', 'EMAVID7', 'EMAVIWE', 'EMAENWE']

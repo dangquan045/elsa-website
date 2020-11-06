@@ -13,7 +13,7 @@ from helper import profile as pf
 from .utils import *
 from .landing_views import BaseLandingView
 
-logger = logging.getLogger('logdna')
+logger = logging.getLogger(__name__)
 
 
 class Mutsuo(View):

@@ -37,7 +37,7 @@ def send_email(subject, content, from_email, to_emails=(), html=None, exception=
             msg.attach_alternative(html, "text/html")
         msg.send()
     except Exception as e:
-        logger = logging.getLogger('logdna')
+        logger = logging.getLogger(__name__)
         logger.exception(f'send_email ({subject}, {content}, {from_email}, {to_emails})')
         if exception:
             raise e

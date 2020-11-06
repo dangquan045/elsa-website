@@ -4,7 +4,7 @@ import time
 
 import requests
 
-logger = logging.getLogger('logdna')
+logger = logging.getLogger(__name__)
 memory_count = {}
 
 

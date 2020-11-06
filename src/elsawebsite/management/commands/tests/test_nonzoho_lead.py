@@ -1,7 +1,7 @@
 from django.core.management.base import BaseCommand, CommandError
 from elsawebsite.utils.zoho import *
 import logging
-logger = logging.getLogger('logdna')
+logger = logging.getLogger(__name__)
 
 
 class Command(BaseCommand):

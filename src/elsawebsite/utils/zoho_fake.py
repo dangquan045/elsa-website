@@ -11,7 +11,7 @@ import logging
 from zohoelsa.models import Token, Leads, LeadsFake
 from elsawebsite.exception import RefreshTokenError
 
-logger = logging.getLogger('logdna')
+logger = logging.getLogger(__name__)
 
 
 __all__ = ['convert_lead_to_deal', 'update_payment_deal_on_zoho', 'update_deal_on_zoho', 'get_contact_id_from_deal_zoho',
