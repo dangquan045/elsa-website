@@ -170,7 +170,7 @@ def generate_momo_url(crm_id, membership, amount, order_info, discount_code, ema
     }
     momo_endpoint = settings.MOMO_ENDPOINT
     response = requests.post(momo_endpoint, json=body)
-    # print(response.text)
+    logger.info(response.text)
     return json.loads(response.text)['payUrl']
 
 
