@@ -17,8 +17,10 @@ class Token(models.Model):
 		return self.access_token
 
 	def is_expired(self):
-		expiry = timedelta(seconds=45 * 60).total_seconds()  # using 45 minute to avoid token expired at 59th minute
-		return (timezone.now() - self.updated).total_seconds() >= expiry
+		remain = (timezone.now() - self.updated).total_seconds()
+		print(f'check if token is_expired updated: {self.updated} now: {timezone.now()} total second remain {remain}')
+		expiry = timedelta(seconds=30 * 60).total_seconds()  # using 45 minute to avoid token expired at 59th minute
+		return remain >= expiry
 
 
 class Leads(models.Model):
