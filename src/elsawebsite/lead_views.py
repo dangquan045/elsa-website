@@ -287,7 +287,7 @@ class DiscountAPI(BaseLeadView):
         return JsonResponse(self.handle(data))
 
 
-class DiscountMultiAPI(MultiMembership, DiscountAPI):
+class DiscountMultiAPI(DiscountAPI):
     def handle(self, data):
         # TODO: check first price
         #order_description = self.check_first_price(data)
