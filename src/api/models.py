@@ -660,6 +660,10 @@ class TrackingLeadSource(ElsaModel):
     web_tracking_lead_source = models.TextField()
 
     @classmethod
+    def get_tracking_data(cls, crm_id):
+        return cls._get_one_col('data', crm_id=crm_id)
+
+    @classmethod
     def get_tracking_lead_source(cls, crm_id):
         return cls._get_one_col('web_tracking_lead_source', crm_id=crm_id)
         # try:

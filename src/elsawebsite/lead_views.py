@@ -89,6 +89,10 @@ class DiscountAPI(BaseLeadView):
     http_method_names = ['post']
     gen_payment_params = False
 
+    def get_query_dict(self, request):
+        search = request.POST.get('search', self.get_referrer(request))
+        return self.search_to_json(search)
+
     def update_crm(self, data):
         if data['type'] == 'LEAD':
             self.update_crm_lead(data)
@@ -283,6 +287,7 @@ class DiscountAPI(BaseLeadView):
             'type': request.POST.get('type', 'LEAD'),
             'method': request.POST.get('method', ''),
             'web_tracking_lead_source': request.POST.get('web_tracking_lead_source', ''),
+            'query_dict': self.get_query_dict(request)
         }
         return JsonResponse(self.handle(data))
 
@@ -351,7 +356,8 @@ class DiscountAPIPaypal(DiscountAPI):
             crm_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
             # lead_fake = self.create_lead_fake(order_no, data['name'], data['phone'], data['email'], data['lead_source'],
             #                                   data['membership'], extra_crmid= 'PAYPAL')
-        self.save_web_tracking_lead_source(crm_id, data.get('web_tracking_lead_source', ''))
+        self.save_web_tracking_lead_source(crm_id, data['web_tracking_lead_source'],
+                                           query_dict=data['query_dict'])
         session = payment_portal.PayPalTweak.combine_info(data['membership'], data['phone'], data['email'],
                                                           data['discount_code'], data['voucher'], data['type'],
                                                           data['name'], str(amt), data["currency"], data['lead_source'])
@@ -736,7 +742,7 @@ class ChatbotPayment(DiscountAPI):
     gen_payment_params = True
 
     def get_query_dict(self, request):
-        search = request.POST.get('search', self.get_referrer(request))
+        search = self.get_referrer(request)
         return self.search_to_json(search)
 
     def get(self, request):

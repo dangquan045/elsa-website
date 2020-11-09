@@ -49,28 +49,6 @@ log_api_method = pf.create_exception_log_decorator_for_class(logger=logger,
 
 
 class NewPayPal(BasePaymentView):
-    def get_fail_template(self, customer_country):
-        if customer_country == 'VN':
-            page_template = 'pages/paypal-vn.html'
-        elif customer_country == 'JP':
-            page_template = 'pages/paypal-jp.html'
-        elif customer_country == 'TH':
-            page_template = 'pages/paypal-th.html'
-        else:
-            page_template = 'pages/paypal.html'
-        return page_template
-
-    def get_template(self, customer_country):
-        if customer_country == 'VN':
-            page_template = 'pages/payment/new-vn.html'
-        elif customer_country == 'JP':
-            page_template = 'pages/paypal-jp.html'
-        elif customer_country == 'TH':
-            page_template = 'pages/paypal-th.html'
-        else:
-            page_template = 'pages/payment/new-en.html'
-        return page_template
-
     def get_name(self, customer_country):
         if customer_country == 'VN':
             return 'quý khách hàng'
@@ -282,6 +260,7 @@ class NewPayPal(BasePaymentView):
                 zoho.convert_lead_to_deal(crm_id, 'Paypal', vnd_amount, name, voucher_list)
         # TODO: get utm_medium from LeadsGlobal
         data_lead_global = {}
+        query_dict = {}
         if lead_source == 'AFF':
             try:
                 discount_price, list_price = DiscountFirst(discount_code, currency).get_price_info(amt, membership)
@@ -289,7 +268,7 @@ class NewPayPal(BasePaymentView):
                 discount_price, list_price = 0, 0
             self.update_lead_global(membership, crm_id, tx, paypal_data, discount_price, list_price, price_reducing_code, voucher_list)
 
-            #TODO filter data lead from crm_id
+            # filter data lead from crm_id
             try:
                 lead_by_crm = LeadsGlobal.objects.filter(crm_id=crm_id).get()
                 if lead_by_crm and lead_by_crm.data:
@@ -297,12 +276,19 @@ class NewPayPal(BasePaymentView):
             except Exception as e:
                 logger.warning(f"get LeadsGlobal by crm is not found {str(e)}")
                 pass
-        # name = self.get_name(customer_country)
-        # customer_email = 'EMAIL'
+        else:
+            try:
+                tracking_data = self.get_web_tracking_data(crm_id)
+                if tracking_data and tracking_data.query_dict:
+                    query_dict = tracking_data.query_dict
+            except Exception as e:
+                logger.warning(f"get get_web_tracking_data {str(e)}")
+                pass
         return render(request, page_template,
                       {"voucher_list": voucher_list,
                        "customer_email": customer_email, 'name': name, 'discount_code': discount_code, 'method': 'paypal',
-                       'lead_source': lead_source, 'transaction_id': tx, 'amount': amt, 'data_lead_global': data_lead_global, 'currency': currency.upper()})
+                       'lead_source': lead_source, 'transaction_id': tx, 'amount': amt, 'currency': currency.upper(),
+                       'data_lead_global': data_lead_global, 'query_dict': query_dict})
 
     @pf.run_async_in_thread
     def update_lead_global(self, membership, crm_id, tx, paypal_data, discount_price, list_price, price_reducing_code, voucher_list):
@@ -565,12 +551,8 @@ class PayooNotify(BasePaymentViewVN):
         :return:
         """
         country = get_ip(request)
-        if country == 'VN':
-            page_template = 'pages/payment/new-vn.html'
-        elif country == 'JP':
-            page_template = 'pages/payment/new-jp.html'
-        else:
-            page_template = 'pages/payment/new-en.html'
+        page_template = self.get_template(country)
+        fail_template = self.get_fail_template(country)
 
         order_no = request.GET.get('order_no', '')
         if order_no == '':
@@ -590,7 +572,7 @@ class PayooNotify(BasePaymentViewVN):
 
         if checksum != payoo_checksum:
             logger.warning('Thankyou payoo wrong checksum {checksum} compare with {payoo_checksum} generated from {string_check}')
-            return render(request, page_template,
+            return render(request, fail_template,
                           {"error_message": "Your payment did not go through. Please try again"})
 
         if transaction_status == '1':
@@ -600,13 +582,13 @@ class PayooNotify(BasePaymentViewVN):
                 lead_source = _[7]
             except (ValueError, IndexError):
                 logger.info(f'Old payoo payment {_}')
-                return render(request, page_template,
+                return render(request, fail_template,
                               {"error_message": "Your payment did not go through. Please try again"})
             try:
                 self.wait_for_voucher(order_no)
             except:
                 logger.exception('wait_for_voucher on payoo thankyou api')
-                return render(request, page_template,
+                return render(request, fail_template,
                               {"error_message": "Sorry, sytem timeout. Please contact us if you need support!"})
             voucher_list = self.get_voucher_list(order_no)
             # voucher_list = self.list_from_dict(self.get_voucher_dict(tx), True, 'vi')
@@ -616,7 +598,7 @@ class PayooNotify(BasePaymentViewVN):
                           {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
                            'discount_code': discount_code})
         else:
-            return render(request, page_template,
+            return render(request, fail_template,
                           {"error_message": "Your payment did not go through. Please try again"})
 
     def make_payoo_hash(self, data, keyFields):
@@ -795,12 +777,8 @@ class MomoReturn(BasePaymentViewVN):
         :return:
         """
         country = get_ip(request)
-        if country == 'VN':
-            page_template = 'pages/payment/new-vn.html'
-        elif country == 'JP':
-            page_template = 'pages/payment/new-jp.html'
-        else:
-            page_template = 'pages/payment/new-en.html'
+        page_template = self.get_template(country)
+        fail_template = self.get_fail_template(country)
         partnerCode = request.GET.get('partnerCode', '')
         accessKey = request.GET.get('accessKey', '')
         requestId = request.GET.get('requestId', '')
@@ -826,7 +804,7 @@ class MomoReturn(BasePaymentViewVN):
         h = hmac.new(serectkey.encode(), rawSignature.encode(), hashlib.sha256)
         check_signature = h.hexdigest()
         if signature != check_signature:
-            return render(request, page_template,
+            return render(request, fail_template,
                           {"error_message": "Your payment did not go through. Please try again"})
 
         if errorCode == '0':
@@ -836,7 +814,7 @@ class MomoReturn(BasePaymentViewVN):
                 lead_source = _[7]
             except ValueError:
                 logger.warning(f'Old payoo payment {_}')
-                return render(request, page_template,
+                return render(request, fail_template,
                               {"error_message": "Your payment did not go through. Please try again"})
             name = extraData
             crm_id = payment_portal.MomoTweak.get_user_info(order_id)
@@ -844,7 +822,7 @@ class MomoReturn(BasePaymentViewVN):
                 self.wait_for_voucher(order_id)
             except:
                 logger.exception('wait_for_voucher on momo thankyou api')
-                return render(request, page_template,
+                return render(request, fail_template,
                               {"error_message": "Sorry, sytem timeout. Please contact us if you need support!"})
 
             voucher_list = self.get_voucher_list(order_id)
@@ -855,7 +833,7 @@ class MomoReturn(BasePaymentViewVN):
                           {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
                            'discount_code': discount_code})
         else:
-            return render(request, page_template,
+            return render(request, fail_template,
                           {"error_message": "Your payment did not go through. Please try again"})
 
     def process(self, request, data_post):
@@ -1056,7 +1034,7 @@ class PaymentFix(BasePaymentViewVN):
             zoho.convert_lead_to_deal(crm_id, method, vnd_amount, customer_name, voucher_list)
         name = 'quý khách hàng'
         customer_email = 'EMAIL'
-        return render(request, 'pages/paypal-vn.html',
+        return render(request, self.get_template('VN'),
                       {"voucher_list": voucher_list, "customer_email": customer_email, 'name': customer_name,
                        'discount_code': discount_code})
 
@@ -1168,7 +1146,7 @@ class MomoFix(PaymentFix):
                 lead_source = _[7]
             except ValueError:
                 logger.warning(f'Old payoo payment {_}')
-                return render(request, 'pages/paypal-vn.html',
+                return render(request, self.get_fail_template('VN'),
                               {"error_message": "Your payment did not go through. Please try again"})
         order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
         vnd_amount = amount_order
@@ -1199,7 +1177,7 @@ class MomoFix(PaymentFix):
                 lead_source = _[7]
             except ValueError:
                 logger.warning(f'Old payoo payment {_}')
-                return render(request, 'pages/paypal-vn.html',
+                return render(request, self.get_fail_template('VN'),
                               {"error_message": "Your payment did not go through. Please try again"})
             customer_name = customer_email
             order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
