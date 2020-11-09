@@ -251,9 +251,9 @@ class LandingCovid19AllView(LandingCovid19View):
         if customer_country == 'vn':
             page_template = 'pages/payment/new-vn.html'
         elif customer_country == 'jp':
-            page_template = 'pages/paypal-jp.html'
+            page_template = 'pages/payment/new-jp.html'
         elif customer_country == 'th':
-            page_template = 'pages/covid19-voucher-th.html'
+            page_template = 'pages/payment/new-th.html'
         else:
             page_template = 'pages/payment/new-en.html'
         return page_template

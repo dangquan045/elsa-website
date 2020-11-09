@@ -76,6 +76,10 @@ class BaseView(View):
         return TrackingLeadSource.get_tracking_lead_source(crm_id)
 
     @staticmethod
+    def get_web_tracking_data(crm_id):
+        return TrackingLeadSource.get_tracking_data(crm_id)
+
+    @staticmethod
     def display_discount(prefix='', currency='', lead_source=''):
         discount_codes = {'payoo': 'PAYOO50'}
         codes = {method: DiscountCode.get(discount_codes[method]) for method in discount_codes}
@@ -264,6 +268,28 @@ class BasePaymentView(BaseView):
     email_template_folder = 'emails'
     to_email = 'hung.vu@elsanow.io'
     method = 'paypal'
+
+    def get_fail_template(self, customer_country):
+        if customer_country == 'VN':
+            page_template = 'pages/paypal-vn.html'
+        elif customer_country == 'JP':
+            page_template = 'pages/paypal-jp.html'
+        elif customer_country == 'TH':
+            page_template = 'pages/paypal-th.html'
+        else:
+            page_template = 'pages/paypal.html'
+        return page_template
+
+    def get_template(self, customer_country):
+        if customer_country == 'VN':
+            page_template = 'pages/payment/new-vn.html'
+        elif customer_country == 'JP':
+            page_template = 'pages/payment/new-jp.html'
+        elif customer_country == 'TH':
+            page_template = 'pages/payment/new-th.html'
+        else:
+            page_template = 'pages/payment/new-en.html'
+        return page_template
 
     @staticmethod
     def get_discount_percent(discount_code, currency, amt, membership):
