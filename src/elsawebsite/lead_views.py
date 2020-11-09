@@ -753,24 +753,27 @@ class ChatbotPayment(DiscountAPI):
             'phone': request.GET.get('phone', ''),
             'currency': request.GET.get('currency', 'vnd').lower(),
             'crm_id': request.GET.get('crm_id', ''),
+            'lead_id': request.GET.get('crm_id', ''), # for ChatbotLead
             'type': request.GET.get('type', 'LEAD'),
             'method': request.GET.get('method', 'momo'),
             'web_tracking_lead_source': request.GET.get('web_tracking_lead_source', 'CHATBOT'),
         }
-        lead = ChatbotLead.get(messenger_user_id)
-        if lead:
+        # lead = ChatbotLead.get(messenger_user_id)
+        lead, created = ChatbotLead.get_or_create(**data)
+        if not created:
             data['name'] = data.get('name') or lead.name
             data['email'] = data.get('email') or lead.email
             data['phone'] = data.get('phone') or lead.phone
-            data['lead_id'] = data.get('lead_id') or lead.lead_id  # for ChatbotLead
+            # data['lead_id'] = data.get('lead_id') or lead.lead_id  # for ChatbotLead
             data['crm_id'] = data.get('crm_id') or lead.lead_id  # for payment url
         else:
             lead_id = zoho.create_lead_crm(data['name'], data['phone'], data['email'],
                                            lead_source=data['lead_source'], membership=data['membership'],
                                            post_data=data, query_dict=self.get_query_dict(request))
-            data['lead_id'] = lead_id
+            # data['lead_id'] = lead_id
             data['crm_id'] = lead_id
-            lead = ChatbotLead.new(**data)
+            lead.lead_id = lead_id
+            lead.save()
 
         json_response = self.handle(data)
         momo_url = json_response.get('momo_url')

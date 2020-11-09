@@ -402,7 +402,7 @@
  </style>
 {%endblock%}
 {%block content%}
-<body>
+
 	{% if lead_source and lead_source == 'AFF' and transaction_id and amount%}
 	<iframe src="https://www.bla10trk.com/?nid=673&oid=138&transaction_id={{transaction_id}}&amount={{amount}}" scrolling="no" frameborder="0" width="1" height="1"></iframe>
 	<iframe src="https://www.bla10trk.com/?nid=673&oid=139&transaction_id={{transaction_id}}&amount={{amount}}" scrolling="no" frameborder="0" width="1" height="1"></iframe>
@@ -633,5 +633,4 @@
 		 </table>
 	  </div>
    </center>
-</body>
 {%endblock%}
