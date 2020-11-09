@@ -39,6 +39,8 @@
       <script>fbq('track', 'CompletePayment')</script> 
       {%block scriptFB%}
       {%endblock%}
+      {%block scriptGTM%}
+      {%endblock%}
       {%block style%}
       {%endblock%}
       <link href="https://fonts.googleapis.com/css?family=Open+Sans&display=swap" rel="stylesheet">
@@ -61,12 +63,27 @@
       })(window,document,'script','dataLayer','GTM-PLTDG4D');</script>
       <!-- End Google Tag Manager -->
       <!--end-->
-      {%if method and method == 'paypal'%}
+      {%if method and method == 'paypal' and discount_code and discount_code == 'BDSEACTH' %} <!-- https://elsacorp.atlassian.net/browse/WEB-232 -->
+         {% include "promo_campaigns/seac_tracking/gtag_part_1.html" %}
+      {%endif%}
+      {%if method and method == 'paypal' and discount_code and discount_code == 'BDUNYTH' %}
          {% include "promo_campaigns/seac_tracking/gtag_part_1.html" %}
 		{%endif%}
    </head>
-  
-    {%block content%}
-    {%endblock%}
+   <body>
+      <!-- Google Tag Manager (noscript) -->
+      <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PLTDG4D"
+         height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+      <!-- End Google Tag Manager (noscript) -->
+      {%if method and method == 'paypal' and discount_code and discount_code == 'BDSEACTH' %}
+         {% include "promo_campaigns/seac_tracking/gtag_part_2.html" %}
+      {%endif%}
+      {%if method and method == 'paypal' and discount_code and discount_code == 'BDUNYTH' %}
+         {% include "promo_campaigns/seac_tracking/gtag_part_2.html" %}
+		{%endif%}
+      {%block content%}
+      {%endblock%}
+   </body>
+    
    
 </html>

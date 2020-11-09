@@ -57,9 +57,21 @@
 
 	  gtag('config', 'UA-123524315-1');
 	</script>
+	<!-- Google Tag Manager -->
+	<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+		new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+		j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+		'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+		})(window,document,'script','dataLayer','GTM-PLTDG4D');</script>
+		<!-- End Google Tag Manager -->
+	{% include "promo_campaigns/seac_tracking/gtag_part_1.html" %} <!-- https://elsacorp.atlassian.net/browse/WEB-232 -->
 	</head>
-		<!-- <body style="font-family: "Source Sans Pro", "Lucida Console", "sans-serif"; background: white;"> -->
-		<body class="container" style="font-family: 'Source Sans Pro', 'Lucida Console', 'sans-serif'; background: linear-gradient(rgba(0, 0, 0, .2), rgba(0, 0, 0, .2)), url(https://www.elsaspeak.com/assets/img/backgrounds/profile-bg.jpg); background-attachment: fixed; background-size: cover;">
+	<body class="container" style="font-family: 'Source Sans Pro', 'Lucida Console', 'sans-serif'; background: linear-gradient(rgba(0, 0, 0, .2), rgba(0, 0, 0, .2)), url(https://www.elsaspeak.com/assets/img/backgrounds/profile-bg.jpg); background-attachment: fixed; background-size: cover;">
+		{% include "promo_campaigns/seac_tracking/gtag_part_2.html" %}
+		<!-- Google Tag Manager (noscript) -->
+		<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PLTDG4D"
+			height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+		<!-- End Google Tag Manager (noscript) -->
 		<div class="card" style="padding: 20px; margin: 20px;">
 			<img alt src="https://www.elsaspeak.com/assets/img/logo_grey_text.png" width="20%" alt="elsa logo">
 			{% if error_message %}

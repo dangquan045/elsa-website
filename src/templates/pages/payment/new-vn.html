@@ -407,17 +407,16 @@
 	}
  </style>
 {%endblock%}
+{%block scriptGTM%}
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+	new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+	j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+	'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+	})(window,document,'script','dataLayer','GTM-T96GNZT');</script>
+	<!-- End Google Tag Manager -->
+{%endblock%}
 {%block content%}
-	<head>
-	<!-- Google Tag Manager -->
-	  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-	  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-	  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-	  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-	  })(window,document,'script','dataLayer','GTM-T96GNZT');</script>
-	  <!-- End Google Tag Manager -->
-	</head>
-	<body>
 		{% if lead_source and lead_source == 'AFF' and transaction_id and amount%}
 		<iframe src="https://www.bla10trk.com/?nid=673&oid=138&transaction_id={{transaction_id}}&amount={{amount}}" scrolling="no" frameborder="0" width="1" height="1"></iframe>
 		<iframe src="https://www.bla10trk.com/?nid=673&oid=139&transaction_id={{transaction_id}}&amount={{amount}}" scrolling="no" frameborder="0" width="1" height="1"></iframe>
@@ -546,5 +545,4 @@
 				</table>
 			</div>
 		</center>
-	</body>
 {%endblock%}
