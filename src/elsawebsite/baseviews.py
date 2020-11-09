@@ -623,12 +623,17 @@ class BaseLead(BaseView):
         except:
             return {}
 
+    def get_query_dict(self, request):
+        search = request.POST.get('search', self.get_referrer(request))
+        return self.search_to_json(search)
+
     def render(self, request, name, email, phone, membership, lead_source, discount_code, currency, crm_id,
                crm_type='LEAD',
                ):
         web_tracking_lead_source = request.POST.get('web_tracking_lead_source', '')
         if web_tracking_lead_source:
-            self.save_web_tracking_lead_source(crm_id, web_tracking_lead_source)
+            self.save_web_tracking_lead_source(crm_id, web_tracking_lead_source,
+                                               query_dict = self.get_query_dict(request))
         # else:
         #     if not crm_id.startswith(settings.NON_ZOHO_PREFIX):
         #         web_tracking_lead_source = self.get_web_tracking_lead_source(crm_id)
@@ -707,8 +712,7 @@ class BaseLead(BaseView):
             return HttpResponseRedirect(url)
         is_fake = False
         try:
-            search = request.POST.get('search', self.get_referrer(request))
-            query_dict = self.search_to_json(search)
+            query_dict = self.get_query_dict(request)
             post_data = request.POST.dict()
             order_info = {
                 'Lead_source': lead_source,
@@ -808,8 +812,7 @@ class BaseLead(BaseView):
         while request_id in EXCHANGE_CRM_MEM:
             request_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
         logger.info(f'Submit form: request_id {request_id} request {request.POST.dict()}')
-        search = request.POST.get('search', self.get_referrer(request))
-        query_dict = self.search_to_json(search)
+        query_dict = self.get_query_dict(request)
         post_data = request.POST.dict()
         order_info = {
             'Lead_source': lead_source,

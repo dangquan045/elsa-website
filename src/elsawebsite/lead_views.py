@@ -89,10 +89,6 @@ class DiscountAPI(BaseLeadView):
     http_method_names = ['post']
     gen_payment_params = False
 
-    def get_query_dict(self, request):
-        search = request.POST.get('search', self.get_referrer(request))
-        return self.search_to_json(search)
-
     def update_crm(self, data):
         if data['type'] == 'LEAD':
             self.update_crm_lead(data)
@@ -286,7 +282,8 @@ class DiscountAPI(BaseLeadView):
             'crm_id': request.POST.get('crm_id', ''),
             'type': request.POST.get('type', 'LEAD'),
             'method': request.POST.get('method', ''),
-            'web_tracking_lead_source': request.POST.get('web_tracking_lead_source', ''),
+            'web_tracking_lead_source': request.POST.get('web_tracking_lead_source',
+                                                         request.POST.get('lead_source', '')),
             'query_dict': self.get_query_dict(request)
         }
         return JsonResponse(self.handle(data))
@@ -532,7 +529,7 @@ class AjaxPayment(BaseLeadView):
         name = request.POST.get('name', '')
         phone = request.POST.get('phone', '')
         lead_source = request.POST.get('lead_source', '')
-        web_tracking_lead_source = request.POST.get('web_tracking_lead_source', '')
+        web_tracking_lead_source = request.POST.get('web_tracking_lead_source', lead_source)
         facebook_adset = request.POST.get('facebook_adset', '')
         discount_code = request.POST.get('discount_code', self.prefix_default)
 
@@ -588,7 +585,8 @@ class AjaxPayment(BaseLeadView):
                                           facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
                                           post_data=post_data, query_dict=query_dict, order_info=order_info, **new_param
                                           )
-            self.save_web_tracking_lead_source(crm_id, web_tracking_lead_source)
+            self.save_web_tracking_lead_source(crm_id, web_tracking_lead_source,
+                                               query_dict = self.get_query_dict(request))
             lead.CRMID = crm_id
             try:
                 lead.save()
@@ -674,8 +672,11 @@ class AjaxGlobalLead(BaseLead, LandingPageAffiliate):
         currency = request.POST.get('currency', 'usd')
         country = get_ip(request)
         crm_id = request.POST.get('crm_id')
+        web_tracking_lead_source = request.POST.get('web_tracking_lead_source', lead_source)
         if not crm_id:
             crm_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
+        self.save_web_tracking_lead_source(crm_id, web_tracking_lead_source,
+                                           query_dict=self.get_query_dict(request))
         lead = self.create_lead_global(crm_id, currency, country, lead_source, discount_code, membership, search, email, name, phone, gclid_field)
         return HttpResponse(json.dumps({'record_id': crm_id}), content_type='application/json')
 
