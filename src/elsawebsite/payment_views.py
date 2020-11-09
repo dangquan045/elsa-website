@@ -279,8 +279,9 @@ class NewPayPal(BasePaymentView):
         else:
             try:
                 tracking_data = self.get_web_tracking_data(crm_id)
-                if tracking_data and tracking_data.query_dict:
-                    query_dict = tracking_data.query_dict
+                logger.info(f'query_dict {tracking_data} {crm_id}')
+                if tracking_data and tracking_data.get('query_dict'):
+                    query_dict = tracking_data.get('query_dict')
             except Exception as e:
                 logger.warning(f"get get_web_tracking_data {str(e)}")
                 pass
