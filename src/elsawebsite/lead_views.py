@@ -741,6 +741,7 @@ class ChatBotView(BaseLeadView):
 class ChatbotPayment(DiscountAPI):
     http_method_names = ['get']
     gen_payment_params = True
+    method = 'momo'
 
     def get_query_dict(self, request):
         search = self.get_referrer(request)
@@ -762,7 +763,7 @@ class ChatbotPayment(DiscountAPI):
             'crm_id': request.GET.get('crm_id', ''),
             'lead_id': request.GET.get('crm_id', ''), # for ChatbotLead
             'type': request.GET.get('type', 'LEAD'),
-            'method': request.GET.get('method', 'momo'),
+            'method': request.GET.get('method', self.method),
             'web_tracking_lead_source': request.GET.get('web_tracking_lead_source', 'CHATBOT'),
         }
         # lead = ChatbotLead.get(messenger_user_id)
@@ -787,4 +788,23 @@ class ChatbotPayment(DiscountAPI):
         if momo_url:
             return redirect(momo_url)
         else:
+            if json_response.get('payoo_checksum') and json_response.get('order_for_payoo'):
+                body = {
+                    'data': json_response.get('order_for_payoo'),
+                    'checksum': json_response.get('payoo_checksum'),
+                    'refer': settings.DOMAIN,
+                    'restrict': 0,
+                    'pm': '',
+                    'bc': '',
+                }
+                payoo_endpoint = settings.PAYOO_API
+                response = requests.post(payoo_endpoint, json=body)
+                logger.info(f'payoo api {response.text}')
+                if response.json()['result'] == 'success':
+                    payoo_url = response.json()['order']['payment_url']
+                    return redirect(payoo_url)
             return JsonResponse(json_response)
+
+
+class ChatbotPaymentPayoo(ChatbotPayment):
+    method = 'payoo'
