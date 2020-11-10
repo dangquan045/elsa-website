@@ -387,7 +387,7 @@
         <ul class="navbar-nav flex-row ml-md-auto d-none d-md-flex"></ul>
         <a href="#js-elsa-upgrade" data-toggle="modal" class="btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp" data-wow-delay="0.5s">ELSA PRO にアップグレードする</a>
     </header>
-    {%if extra_promotion != '' %}
+    {%if extra_promotion %}
     <section class="elsa-section text-center" style="background:#f2bb4d; padding: 20px; color: white;">
     
         <h3 style="margin: 0 !important;"><strong class="free-membership">{{extra_promotion|safe}}</strong></h3>
@@ -408,9 +408,14 @@
             <div class="elsa-banner text-center" style="color:#fff;">
 
                 <h2 class="elsa-title-1 title font-weight-bold wow fadeInDown">
+                    {%if extra_info and extra_info.header_title %}
+                        {{extra_info.header_title|safe}}
+                    {%else%}
                     AI搭載の<span class="text-success">英語発音矯正アプリ!</span>
                     <br>
                     毎日<span class="text-success">10分のレッスン</span>で劇的に改善します
+                    {%endif%}
+                    
                 </h2>
                 <div class="subtitle font-weight-semibold wow fadeInDown" data-wow-delay="0.5s" style="color:#F2BB4E;">
                     フレーズの発音レッスン、AIとの対話式レッスンなど<br>
