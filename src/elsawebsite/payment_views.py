@@ -6,6 +6,7 @@ import json
 import logging
 import math
 import urllib
+import uuid
 
 import requests
 import xmltodict
@@ -1270,3 +1271,108 @@ class PayooFix(PaymentFix):
         API_KEY = request.GET.get('api_key')
         if API_KEY == settings.API_KEY:
             return self.base_payoo_order_id(request)
+
+
+class PaypalFix(NewPayPal):
+    def get(self, request):
+        device = get_device(request)
+
+        api_key = request.GET.get('api_key')
+        if api_key != settings.API_KEY:
+            return HttpResponse('Not Found!', status=404)
+        try:
+            tx = request.GET['tx']
+            discount_code = request.GET['discount_code']
+            membership = request.GET['membership']
+            currency = request.GET['currency']
+            amt = request.GET['amt']
+            usd_amount = self.convert_to_usd(amt, currency)
+        except KeyError as e:
+            return HttpResponse(f'Missing {e}', status=400)
+
+        price_reducing_code = request.GET.get('price_reducing_code')
+        name = request.GET.get('name', '')
+        phone = request.GET.get('phone', '')
+        _type = request.GET.get('crm_type', 'LEAD')
+        crm_id = request.GET.get('crm_id', '')
+        lead_source = request.GET.get('lead_source', '')
+        if not crm_id:
+            crm_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
+        customer_country = request.GET.get('customer_country')
+        customer_email = request.GET.get('customer_email')
+        page_template = self.get_template(customer_country)
+        quantity = 1
+        discount_percent = self.get_discount_percent(discount_code, currency, amt, membership)
+        prefix = discount_code if discount_code != 'TELVI' else 'TELVI01'
+        prefix = prefix if prefix != 'APPVI' else 'APPVI01'
+        voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, prefix, usd_amount)
+        self.code_applied(price_reducing_code)
+
+        _membership_amount = usd_amount
+        for _membership, voucher_list in voucher_dict.items():
+            if phone and customer_country == 'VN':
+                fpt.send_to_fpt(name, customer_email, voucher_list, phone, str(_membership), 'PAYPAL')
+        if len(list(voucher_dict.keys())) > 1:
+            voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
+        else:
+            voucher_list = self.list_from_dict(voucher_dict)
+
+        self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, discount_code,
+                              membership)
+        formatted_date = datetime.datetime.now().strftime("%Y-%m-%d")
+        self.post_to_rev_tracking(tx, discount_percent, voucher_list, customer_email, discount_code,
+                                  membership, _membership_amount, formatted_date=formatted_date, device=device,
+                                  price_reducing_code=price_reducing_code)
+        self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, discount_code,
+                            membership, _membership_amount, formatted_date=formatted_date, device=device,
+                            price_reducing_code=price_reducing_code)
+
+        self.send_email(name, customer_email, voucher_list, discount_code, customer_country)
+        self.save_payment(crm_id, lead_source, 'paypal',
+                          user_info={'name': name, 'email': customer_email, 'phone': phone,
+                                     'type': _type, 'country': customer_country},
+                          payment_info={'data': {}},
+                          discount_info={'voucher': voucher_list, 'membership': membership, 'amount': usd_amount,
+                                         'currency': 'USD',
+                                         'discount_code': discount_code, 'price_reducing_code': price_reducing_code},
+                          campaign_info={})
+        if not crm_id.startswith(settings.NON_ZOHO_PREFIX):
+            if _type == 'DEAL':
+                zoho.update_payment_deal_on_zoho(crm_id, voucher_list, 'PAYPAL')
+            else:
+                vnd_amount = self.convert_usd_to_vnd(usd_amount)
+                zoho.convert_lead_to_deal(crm_id, 'Paypal', vnd_amount, name, voucher_list)
+        # TODO: get utm_medium from LeadsGlobal
+        data_lead_global = {}
+        query_dict = {}
+        if lead_source == 'AFF':
+            try:
+                discount_price, list_price = DiscountFirst(discount_code, currency).get_price_info(amt, membership)
+            except:
+                discount_price, list_price = 0, 0
+            self.update_lead_global(membership, crm_id, tx, {}, discount_price, list_price,
+                                    price_reducing_code, voucher_list)
+
+            # filter data lead from crm_id
+            try:
+                lead_by_crm = LeadsGlobal.objects.filter(crm_id=crm_id).get()
+                if lead_by_crm and lead_by_crm.data:
+                    data_lead_global = lead_by_crm.data
+            except Exception as e:
+                logger.warning(f"get LeadsGlobal by crm is not found {str(e)}")
+                pass
+        else:
+            try:
+                tracking_data = self.get_web_tracking_data(crm_id)
+                logger.info(f'query_dict {tracking_data} {crm_id}')
+                if tracking_data and tracking_data.get('query_dict'):
+                    query_dict = tracking_data.get('query_dict')
+            except Exception as e:
+                logger.warning(f"get get_web_tracking_data {str(e)}")
+                pass
+        return render(request, page_template,
+                      {"voucher_list": voucher_list,
+                       "customer_email": customer_email, 'name': name, 'discount_code': discount_code,
+                       'method': 'paypal',
+                       'lead_source': lead_source, 'transaction_id': tx, 'amount': amt, 'currency': currency.upper(),
+                       'data_lead_global': data_lead_global, 'query_dict': query_dict})

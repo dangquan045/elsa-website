@@ -387,6 +387,12 @@
         <ul class="navbar-nav flex-row ml-md-auto d-none d-md-flex"></ul>
         <a href="#js-elsa-upgrade" data-toggle="modal" class="btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp" data-wow-delay="0.5s">ELSA PRO にアップグレードする</a>
     </header>
+    {%if extra_promotion != '' %}
+    <section class="elsa-section text-center" style="background:#f2bb4d; padding: 20px; color: white;">
+    
+        <h3 style="margin: 0 !important;"><strong class="free-membership">{{extra_promotion|safe}}</strong></h3>
+    </section>
+    {%endif%}
     <!-- https://elsanow.jp/wp-content/uploads/2020/08/background-scaled.jpg -->
     <section class="elsa-section" style="background: #112e4e url({{extra_info.section_background}}) repeat; background-position: left center; background-size: cover;">
 	<div class="row no-gutters" style="height: 80px;">    	
