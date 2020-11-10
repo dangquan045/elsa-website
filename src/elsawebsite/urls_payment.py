@@ -9,6 +9,7 @@ urlpatterns = [
     # Endpoint for payment process: check payment and send voucher
     url(r"^momo-fix$", login_required(payment_views.MomoFix.as_view()), name="momo-fix"),
     url(r"^payoo-fix$", login_required(payment_views.PayooFix.as_view()), name="payoo-fix"),
+    url(r"^paypal-fix$", login_required(payment_views.PaypalFix.as_view()), name="payoo-fix"),
     url(r"^get-momo-url$", lead_views.MomoUrl.as_view(), name="get-momo-url"),
     url(r"^get-payoo-form", lead_views.PayooForm.as_view(), name="get-payoo-form"),
     url(r"^get-qr-code", lead_views.PayooQRCode.as_view(), name="get-payoo-qr"),
