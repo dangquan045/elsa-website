@@ -449,3 +449,5 @@ if ELSA_STAGE == 'staging':
 	])
 if ELSA_STAGE == 'development':
 	DOMAIN = os.getenv('DOMAIN', 'http://127.0.0.1:5000')
+
+PAYOO_API=os.getenv('PAYOO_API', 'https://www.payoo.com.vn/v2/paynow/order/create')
