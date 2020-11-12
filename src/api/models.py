@@ -479,6 +479,7 @@ class AssessmentTestUser(models.Model):
         fields = ['client_id', 'cookie_id', 'user_agent', 'user_info',
                   'campaign_info', 'extra_info', 'elsa_id', 'crm_id']
         model_data = {key: data.get(key, '') for key in fields}
+        model_data['user_agent'] = model_data['user_agent'][:300]
         return cls.objects.create(**model_data)
 
     @classmethod
@@ -488,6 +489,7 @@ class AssessmentTestUser(models.Model):
         fields = ['client_id', 'cookie_id', 'user_agent', 'user_info',
                   'campaign_info', 'extra_info', 'elsa_id', 'crm_id']
         model_data = {key: data.get(key, '') for key in fields}
+        model_data['user_agent'] = model_data['user_agent'][:300]
         return cls.objects.update_or_create(defaults=model_data, client_id=data.get('client_id'))
 
 

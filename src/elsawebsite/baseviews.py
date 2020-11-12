@@ -340,7 +340,7 @@ class BasePaymentView(BaseView):
                  **kwargs, **self.conditions(), **self.raffle(to_email)}
 
             subject, from_email = 'Welcome to ELSA Pro', settings.EMAIL_HOST_USER
-            to_list = [to_email, self.to_email]
+            to_list = [parse.unquote(to_email), self.to_email]
             text_content = plaintext.render(d)
             html_content = htmly.render(d)
             email.send_mail_v2_async(to_list, subject, text_content, html_content)
