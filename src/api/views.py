@@ -608,11 +608,14 @@ class WebhookZoho(FPTGetCode):
         membership = zoho.package_sold_to_membership(package_sold)
         if stage.lower() == 'closed won':
             self.deal_cod_close_won(deal_id)
+        if stage.lower() == 'closed lost':
+            return HttpResponse(json.dumps(
+                {'message': "ignored"}), content_type='application/json', status=200)
         # TODO: bundle of packages ???
         send_to_fpt_cod(deal_name, email, phone, membership, deal_id, stage)
 
         return HttpResponse(json.dumps(
-            {'voucher': "TESTFPTVOUCHERCODE"}), content_type='application/json', status=200)
+            {'message': "saved to sms"}), content_type='application/json', status=200)
 
 
 class ZohoCODStageChange(View):

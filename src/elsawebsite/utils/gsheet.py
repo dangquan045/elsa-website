@@ -1,6 +1,8 @@
 import json
 import os
 import logging
+from urllib import parse
+
 import gspread
 import datetime
 
@@ -179,7 +181,7 @@ def post_to_gsheet_payoo(tx, discount_percent, voucher_list, customer_email, dis
                               worksheet=AUTOMATED_VOUCHER_RECORD_PAYOO_YEAR_SHEET)
     # for voucher in voucher_list:
     voucher = ', '.join(voucher_list)
-    row = [tx, membership, voucher, customer_email, formatted_date, str(phone), month, (discount_percent*.01), discount_code,
+    row = [tx, membership, voucher, parse.unquote(customer_email), formatted_date, str(phone), month, (discount_percent*.01), discount_code,
            amt, amt, method, price_reducing_code]
     sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
@@ -191,7 +193,7 @@ def post_to_rev_tracking_payoo(tx, discount_percent, voucher_list, customer_emai
     rev_tracking_sheet = open_sheet_by_key(REV_TRACKING_ID, worksheet=1)
     # for voucher in voucher_list:
     voucher = ', '.join(voucher_list)
-    row = [membership, voucher, customer_email, formatted_date, phone, month, (discount_percent*.01), discount_code, amt,
+    row = [membership, voucher, parse.unquote(customer_email), formatted_date, phone, month, (discount_percent*.01), discount_code, amt,
            amt, '', method, price_reducing_code]
     rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
@@ -205,7 +207,7 @@ def post_to_gsheet_paypal(tx, discount_percent, voucher_list, customer_email, di
     # for voucher in voucher_list:
     voucher = ', '.join(voucher_list)
     row = [tx, membership, discount_percent, discount_code,
-           voucher, customer_email, formatted_date, month, "", amt, price_reducing_code]
+           voucher, parse.unquote(customer_email), formatted_date, month, "", amt, price_reducing_code]
     sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
 
@@ -224,7 +226,7 @@ def post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, customer_ema
         device = 'Android'
     else:
         device = 'iOS'
-
+    customer_email = parse.unquote(customer_email)
     # for voucher in voucher_list:
     voucher = ', '.join(voucher_list)
     row = [membership, voucher, customer_email, formatted_date, month,
