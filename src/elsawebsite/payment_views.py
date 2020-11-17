@@ -190,6 +190,21 @@ class NewPayPal(BasePaymentView):
 
         # voucher_list = self.list_from_dict(self.get_voucher_dict(tx))
         voucher_list = self.get_voucher_list(tx)
+        if tx == '9VE30653TV073714N':
+            order_no = request.GET.get('item_number').split('-ELSASPEAK-')[-1]
+            crm_id, session = payment_portal.PayPalTweak.get_user_info(order_no)
+            try:
+                tracking_data = self.get_web_tracking_data(crm_id)
+                logger.info(f'query_dict {tracking_data} {crm_id}')
+                if tracking_data and tracking_data.get('query_dict'):
+                    query_dict = tracking_data.get('query_dict')
+                    return render(request, page_template,
+                                  {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
+                                   'discount_code': '', 'method': 'paypal', 'lead_source': '', 'transaction_id': tx,
+                                   'amount': amt, 'query_dict': query_dict})
+            except Exception as e:
+                logger.warning(f"get get_web_tracking_data {str(e)}")
+                pass
         return render(request, page_template,
                       {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
                        'discount_code': '', 'method': 'paypal', 'lead_source': '', 'transaction_id': tx,
