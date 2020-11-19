@@ -1,18 +1,25 @@
 {% include "vn/payment/section/payoo_portal_form.html" %}
 <script>
-payWithPayoo = function () {
-    $('#frmPayByPayoo').submit();
+payWithPayoo = function (orderInformation) {
+    if($('form#frmPayByPayoo input[name=OrdersForPayoo]').val()) {
+        $('#frmPayByPayoo').submit();
+    } else {
+        getPayooForm(orderInformation);
+    }
+    
 }
 getPayooForm = function (orderInformation) {
+	loadingL();
 	$.ajax({
 		type: "GET",
-		url: '/get-payoo-form',
+		url: '/payment/get-payoo-form',
 		data: orderInformation,
 		dataType: 'json',
 		success: function (result) {
 			$('input[name=OrdersForPayoo]').val(result.order_for_payoo);
 			$('input[name=CheckSum]').val(result.payoo_checksum);
-			payWithPayoo();
+			$('#frmPayByPayoo').submit();
+			stopLoadingL();
 		}
 	});
 }

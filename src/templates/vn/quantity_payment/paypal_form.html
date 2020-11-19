@@ -1,0 +1,44 @@
+{% include "vn/payment/section/paypal_new_form.html" %}
+<style>
+	#submit-paypal {
+		display: none;
+	}
+</style>
+<script>
+payWithPaypal = function (orderInformation) {
+    // $('#paypal-form').submit();
+    loadingL();
+    var new_price = $('#paypal-form input[name="amount"]').val();
+    var order_no = $('#paypal-form input[name="item_number"]').val();
+    var signature = $('#paypal-form input[name="custom"]').val();
+    var membership = orderInformation.membership;
+    var button = $('#paynow');
+    if (!new_price || !order_no || !signature) {
+        $.post(
+            '/payment/check-discount-paypal',
+            {
+                'voucher': $('#discount-input').val(),
+                'currency': 'usd',
+                'discount_code': DISCOUNT_CODE,
+                'lead_source': LEAD_SOURCE,
+                'membership': membership,
+                'method': 'paypal'
+            },
+            function(data, status, xhr) {
+                // alert(data);
+                if (data['new_price']) {
+                    $('#paypal-form input[name="currency_code"]').val('USD');
+                    $('#paypal-form input[name="amount"]').val(data['new_price']);
+                    $('#paypal-form input[name="item_number"]').val(`${data['discount_code']}-ELSASPEAK-${data['order_no']}`);
+                    $('#paypal-form input[name="custom"]').val(data['signature']);
+                    $("#paypal-form").submit();
+                }
+                stopLoadingL()
+            }
+        );
+    } else {
+        $('#paypal-form').submit();
+        stopLoadingL()
+    }
+}
+</script>

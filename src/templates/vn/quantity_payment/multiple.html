@@ -1,0 +1,536 @@
+{% load static %}
+{% load i18n %} 
+{% load humanize %}
+{% load ui_filters %}
+<!DOCTYPE html>
+<html dir="ltr" lang="en">
+<head>
+	<title>ELSA</title>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+<meta name="Description" content="">
+<meta name="Keywords" content="">
+<meta name="robots" content="index, follow" />
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+<meta http-equiv="X-UA-Compatible" content="IE=9; IE=8; IE=7; IE=EDGE" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" type="text/css" href="{% static "assets/pay/css/style.css" %}?12">
+<link rel="stylesheet" type="text/css" href="{% static "assets/pay/css/selectric.css" %}">
+<script type="text/javascript" src="{% static "assets/pay/js/libs/jquery-3.2.0.min.js" %}"></script>
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+<!-- <script type="text/javascript" src="{% static "assets/pay/js/libs/jquery.selectric.js" %}"></script> -->
+<!--[if lt IE 9]>
+<![endif]-->
+<script>
+	var payment = {'method':'unknow'};
+</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+	new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+	j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+	'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+	})(window,document,'script','dataLayer','GTM-MT2PTLR');</script>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+	new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+	j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+	'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+	})(window,document,'script','dataLayer','GTM-PLTDG4D');</script>
+<!-- End Google Tag Manager -->
+</head>
+
+<body class="">
+	<!-- Google Tag Manager -->
+	<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MT2PTLR"
+		height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+	<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PLTDG4D"
+		height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+		<!-- End Google Tag Manager -->
+	<header>
+		<div class="container">
+			<p class="logo"><a href=""><img src="{% static "assets/pay/images/logo.png" %}"></a></p>
+		</div>
+	</header>
+	<main class="pd-134">
+		
+		<div class="container clr">
+			<ul class="tab-bar">
+				<li class="active" data-section="1">1. Đăng ký Elsa Pro</li>
+				<li data-section="2">2.Thanh toán</li>
+			</ul>
+			<div class="columns col-4 col-right">
+				<div class="wrap-col wrap-col wrap-col-right">
+					<div class="cart-info">
+						
+						<div>
+							<h3 class="section-title">Giỏ hàng của bạn</h3>
+							<button class="collapsible" style="right: 10px; position: absolute;top: 23px;"><i class="fa fa-chevron-up" aria-hidden="true"></i></button>
+						</div>
+						<div class="price-info content">
+							{% include "vn/quantity_payment/shopping_cart.html" %}
+							<table width="100%" collapse="collapse">
+								<tbody>
+									<tr>
+										<td>Giảm giá khuyến mãi</td>
+										<td><span class="discount" id="discount">0 ₫</span></td>
+									</tr>
+									<tr>
+										<td>Phí vận chuyển</td>
+										<td><span class="shipping-fee">Miễn Phí</span></td>
+									</tr>
+									<tr class="field-wrap hidden" id="discount_quantity">
+										<td><input id="discount-input" class="form-control" type="text" placeholder="{% trans 'Input your discount code' %}"></td>
+										<td><button id="discount-button" class="btn btn-info">{% trans "Apply" %}</button></td>
+									</tr>
+									<tr class="field-wrap">
+										<td class="col-xs-12">
+											<p id="apply-discount-message" style="display: none;color: red;"></p>
+										</td>
+									</tr>
+									<tr>
+										<td>Tổng tiền</td>
+										<td><span id="total_pay" class="total">0 ₫</span></td>
+									</tr>
+									{% if lead_source == 'MKT_Campaign_CSR' %}
+									<tr>
+										<td style="color: red;">ELSA sẽ đóng góp 20% vào quỹ</td>
+										<td></td>
+									</tr>
+									{% endif %}
+								</tbody>
+							</table>
+						</div>
+						<div class="btn-next mb-version btn-next-step content">
+							<a href="">Tiếp tục</a>
+						</div>
+					</div>
+					<div class="customer-info hidden">
+						<h3 class="form-title">Thông tin mua hàng</h3>
+						<form id="customerSubmitInfo">
+							<div class="wrap-form">
+								<div class="field-wrap">
+									<label for="">Họ và tên</label>
+									<input type="text" name="fNameCsi" disabled value="">
+									<i class="icon-edit"></i>
+								</div>
+								<div class="field-wrap">
+									<label for="">Số điện thoại</label>
+									<input type="text" name="lNameCsi" disabled value="">
+									<i class="icon-edit"></i>
+								</div>
+								<div class="field-wrap">
+									<label for="">Email của bạn</label>
+									<input type="text" name="emailCsi" disabled value="">
+									<i class="icon-edit"></i>
+								</div>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div><!--End colums-->
+			<div class="columns col-8 col-left">
+				<div class="wrap-col wrap-col-left">
+					<section class="section-1">
+						<div class="wrap-section">
+							<div class="card-layout layout-2">
+								<div class="inner">
+									<div class="item green-bg pg_lifetime_membership" style="display: none;">
+										<input type="radio" name="price-select" id="price-1" value="lifetime_membership">
+										<label for="price-1">
+											<span class="discount-rate">-{{ prices.discount_percent.lifetime_membership }}%</span>
+											<span class="card-decor decor-1"><img src="{% static "assets/pay/images/decor-1.png" %}"/></span>
+											<span class="name-package">Gói Elsa Pro/không giới hạn</span>
+											<span class="price-package">
+												<span class="discount-price">{{ prices.discount_prices.lifetime_membership|intcomma:False|currency:prices.currency }}</span>
+												<span class="full-price"><del>{{ prices.base_prices.lifetime_membership|intcomma:False|currency:prices.currency }}</del></span>
+											</span>
+											<a class="btn-select">
+												<span class="select">Chọn</span>
+												<span class="selected">Đã chọn</span>
+											</a>
+										</label>
+									</div>
+									<div class="item red-bg pg_two_years_credit" style="display: none;">
+										<input type="radio" name="price-select" id="price-22" value="two_years_credit">
+										<label for="price-2">
+											<span class="discount-rate">-{{ prices.discount_percent.two_years_credit }}%</span>
+											<span class="card-decor"><img src="{% static "assets/pay/images/decor-2.png" %}"/></span>
+											<span class="name-package">Gói Elsa Pro/2 năm</span>
+											<span class="price-package">
+												<span class="discount-price">{{ prices.discount_prices.two_years_credit|intcomma:False|currency:prices.currency }}</span>
+												<span class="full-price"><del>{{ prices.base_prices.two_years_credit|intcomma:False|currency:prices.currency }}</del></span>
+											</span>
+											<a class="btn-select">
+												<span class="select">Chọn</span>
+												<span class="selected">Đã chọn</span>
+											</a>
+										</label>
+									</div>
+									<div class="item purple-bg pg_one_year_credit" style="display: none;">
+										<input type="radio" name="price-select" id="price-2" value="one_year_credit">
+										<label for="price-2">
+											<span class="discount-rate">-{{ prices.discount_percent.one_year_credit }}%</span>
+											<span class="card-decor"><img src="{% static "assets/pay/images/decor-2.png" %}"/></span>
+											<span class="name-package">Gói Elsa Pro/1 năm</span>
+											<span class="price-package">
+												<span class="discount-price">{{ prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }}</span>
+												<span class="full-price"><del>{{ prices.base_prices.one_year_credit|intcomma:False|currency:prices.currency }}</del></span>
+											</span>
+											<a class="btn-select">
+												<span class="select">Chọn</span>
+												<span class="selected">Đã chọn</span>
+											</a>
+										</label>
+									</div>
+									{% if 'six_months_credit' in memberships and 'three_months_credit' in memberships and 'one_month_credit' not in memberships %}
+									<div class="item red-bg pg_six_months_credit">
+										<input type="radio" name="price-select" id="price-3" value="six_months_credit">
+										<label for="price-3">
+											<!-- <span class="discount-rate">-0%</span> -->
+											<span class="card-decor"><img src="{% static "assets/pay/images/decor-2.png" %}"/></span>
+											<span class="name-package">Gói Elsa Pro/6 tháng</span>
+											<span class="price-package">
+												<span class="discount-price">{{ prices.discount_prices.six_months_credit|intcomma:False|currency:prices.currency }}</span>
+												<!-- <span class="full-price"><del>489,000 Đ</del></span> -->
+											</span>
+											<a class="btn-select">
+												<span class="select">Chọn</span>
+												<span class="selected">Đã chọn</span>
+											</a>
+										</label>
+									</div>
+									<div class="item green-bg pg_three_months_credit">
+										<input type="radio" name="price-select" id="price-4" value="three_months_credit">
+										<label for="price-4">
+											<!-- <span class="discount-rate">-0%</span> -->
+											<span class="card-decor decor-1"><img src="{% static "assets/pay/images/decor-1.png" %}"/></span>
+											<span class="name-package">Gói Elsa Pro/3 tháng</span>
+											<span class="price-package">
+												<span class="discount-price">{{ prices.discount_prices.three_months_credit|intcomma:False|currency:prices.currency }}</span>
+												<!-- <span class="full-price"><del>289,000 Đ</del></span> -->
+											</span>
+											<a class="btn-select">
+												<span class="select">Chọn</span>
+												<span class="selected">Đã chọn</span>
+											</a>
+										</label>
+									</div>
+									<div class="item purple-bg pg_one_month_credit" style="display: none;">
+										<input type="radio" name="price-select" id="price-5" value="one_month_credit">
+										<label for="price-5">
+											<!-- <span class="discount-rate">-0%</span> -->
+											<span class="card-decor"><img src="{% static "assets/pay/images/decor-2.png" %}"/></span>
+											<span class="name-package">Gói Elsa Pro/1 tháng</span>
+											<span class="price-package">
+												<span class="discount-price">{{ prices.discount_prices.one_month_credit|intcomma:False|currency:prices.currency }}</span>
+												<!-- <span class="full-price"><del>99,000 Đ</del></span> -->
+											</span>
+											<a class="btn-select">
+												<span class="select">Chọn</span>
+												<span class="selected">Đã chọn</span>
+											</a>
+										</label>
+									</div>
+									{% endif %}
+								</div>
+							</div>
+						</div>
+						{% if 'six_months_credit' in memberships and 'three_months_credit' in memberships and 'one_month_credit' in memberships %}
+						<div class="card-layout layout-1">
+							<div class="inner">
+								<div class="item red-bg pg_six_months_credit" style="display: none;">
+									<input type="radio" name="price-select" value="six_months_credit" id="price-3">
+									<label for="price-3">
+										<span class="name-package">Gói Elsa Pro/6 tháng</span>
+										<span class="price-package">{{ prices.discount_prices.six_months_credit|intcomma:False|currency:prices.currency }}</span>
+									</label>
+								</div>
+								<div class="item purple-bg pg_three_months_credit" style="display: none;">
+									<input type="radio" name="price-select" value="three_months_credit" id="price-4">
+									<label for="price-4">
+										<span class="name-package">Gói Elsa Pro/3 tháng</span>
+										<span class="price-package">{{ prices.discount_prices.three_months_credit|intcomma:False|currency:prices.currency }}</span>
+									</label>
+								</div>
+								<div class="item green-bg pg_one_month_credit" style="display: none;">
+									<input type="radio" name="price-select" value="one_month_credit" id="price-5">
+									<label for="price-5">
+										<span class="name-package">Gói Elsa Pro/1 tháng</span>
+										<span class="price-package">{{ prices.discount_prices.one_month_credit|intcomma:False|currency:prices.currency }}</span>
+									</label>
+								</div>
+							</div>
+						</div>
+						{% endif %}
+							<div class="customer-form">
+								<form id="cusForm">
+									<h3 class="form-title">Thông tin mua hàng</h3>
+									<div class="wrap-form">
+										<div class="field-wrap">
+											<label for="">Họ và tên</label>
+											<input type="text" name="fNameCsf">
+										</div>
+										<div class="field-wrap">
+											<label for="">Số điện thoại</label>
+											<input type="text" name="lNameCsf">
+										</div>
+										<div class="field-wrap">
+											<label for="">Email của bạn</label>
+											<input type="text" name="emailCsf">
+										</div>
+										<div id="msg-err" class="field-wrap">
+
+										</div>
+									</div>
+									<div class="btn-next btn-next-step">
+										<a href="">Tiếp tục</a>
+									</div>
+									<input type="hidden" name="facebook_adset" value="{{facebook_adset}}">
+									<input type="hidden" name="source" value="{{source}}">
+									<input type="hidden" name="campaign" value="{{campaign}}">
+									<input type="hidden" name="lead_source" value="{{lead_source}}">
+									<input type="hidden" name="term" value="{{term}}">
+									<input type="hidden" name="content" value="{{content}}">
+									<input type="hidden" name="discount_code" value="{{discount_code}}">
+									<!-- new variable -->
+									<input type="hidden" name="campaign_id" value="{{campaign_id|default:''}}">
+									<input type="hidden" name="adset_id" value="{{adset_id|default:''}}">
+									<input type="hidden" name="ad_id" value="{{ad_id|default:''}}">
+								</form>
+							</div>
+						</div>
+					</section><!--End section-->
+					<section class="section-2 hidden">
+						<h2 class="section-title">Chọn hình thức thanh toán</h2>
+						<div class="payment-gr">
+							<ul>
+								<li class="active" id="method_payoo" data-type="payoo">
+									<div class="payment-type" data-type="payoo">
+										<h4>Thẻ ATM, Visa, Mastercard<br/>tại cửa hàng tiện lợi</h4>
+										<p>Nhận mã ngay khi thanh toán thành công.</p>
+										<p class="payment-icon"><img src="{% static "assets/v2/images/payoo-logo.png" %}" /></p>
+									</div>
+									<!--<div class="payment-info"></div>-->
+								</li>
+								<li id="method_momo" data-type="momo">
+									<div class="payment-type" data-type="momo">
+										<h4>Thanh toán qua Momo</h4>
+										<p>Nhận mã ngay khi thanh toán thành công.</p>
+										<p class="payment-icon"><img src="{% static "assets/pay/images/momo.png" %}" /></p>
+									</div>
+									<!--<div class="payment-info"></div>-->
+								</li>
+								<li id="method_paypal" data-type="paypal">
+									<div class="payment-type" data-type="paypal">
+										<h4>Thanh toán qua Paypal</h4>
+										<p class="payment-icon"><img src="{% static "assets/pay/images/paypal.png" %}" /></p>
+									</div>
+									<!-- <div class="payment-info"></div> -->
+								</li>
+								<li id="method_qr_code" data-type="qr-code">
+									<div class="payment-type" data-type="qr-code">
+										<h4>Thanh toán qua QR code</h4>
+										<p>Nhận mã ngay khi thanh toán thành công.</p>
+										<p class="payment-icon"><img style="max-width: 30px;" src="{% static "assets/v2/images/elsa_qr.png" %}" /></p>
+									</div>
+									<div class="payment-info">
+										<div class="bank-list">
+											<h5>Danh sách APP hỗ trợ thanh toán QR CODE</h5>
+											{% include "vn/quantity_payment/support-qr.html" %}
+										</div>
+									</div>
+								</li>
+								<li id="method_bank" data-type="bank">
+									<div class="payment-type" data-type="bank">
+										<h4>Chuyển khoản ngân hàng</h4>
+										<p class="payment-icon"><img src="{% static "assets/pay/images/bank-icon.png" %}" /></p>
+									</div>
+									<div class="payment-info">
+										<div class="bank-list">
+											<div class="tab">
+												<a href="" class="active" data-tab="1">Vietcombank</a>	
+												<a href="" data-tab="2">ACB bank</a>
+											</div>
+											<div class="content tab-content tab-1 active">
+												<h4>Chuyển khoản đến</h4>
+												<ul>
+													<li>Số tài khoản: <input class="bank-id" type="text" value="0881000466690"/> <a class="clipboart" href="">Sao Chép</a></li>
+													<li>Ngân hàng: VIETCOMBANK</li>
+													<li>Chi nhánh: Chi nhánh Hồ Chí Minh</li>
+													<li>Người nhận: Công ty TNHH ELSA</li>
+												</ul>
+												<h4>Lời nhắn khi chuyển</h4>
+												<ul>
+													<li>Email của bạn</li>
+													<li>Số điện thoại của bạn</li>
+													<li><b>TELVI</b> (Mã giảm giá)</li>
+												</ul>
+												<p>Nếu nội dung chuyển khoản không được gõ ký tự đặc biệt "@";". "Hãy thay thế theo nguyên tắc: "@ => AT" "Dấu chấm => khoảng cách"</p>
+												<p>Ví dụ: nguyenvanaATgmail.com, 09123 1234, <b>TELVI</b></p>
+											</div>
+											<div class="content tab-content tab-2">
+												<h4>Chuyển khoản đến</h4>
+												<ul>
+													<li>Số tài khoản: <b>0881000466690</b> <a>Sao Chép</a></li>
+													<li>Ngân hàng: VIETCOMBANK</li>
+													<li>Chi nhánh: Chi nhánh Hồ Chí Minh</li>
+													<li>Người nhận: Công ty TNHH ELSA</li>
+												</ul>
+												<h4>Lời nhắn khi chuyển</h4>
+												<ul>
+													<li>Email của bạn</li>
+													<li>Số điện thoại của bạn</li>
+													<li><b>TELVI</b> (Mã giảm giá)</li>
+												</ul>
+												<p>Nếu nội dung chuyển khoản không được gõ ký tự đặc biệt "@";". "Hãy thay thế theo nguyên tắc: "@ => AT" "Dấu chấm => khoảng cách"</p>
+												<p>Ví dụ: nguyenvanaATgmail.com, 09123 1234, <b>TELVI</b></p>
+											</div>
+										</div>
+									</div>
+								</li>
+								<li id="method_cod" data-type="cod">
+									<div class="payment-type" data-type="cod">
+										<h4>Thanh toán khi nhận hàng</h4>
+										<p class="payment-icon"><img src="{% static "assets/pay/images/cod-icon.png" %}" /></p>
+									</div>
+									<div class="payment-info">
+										<h3>Địa chỉ nhận hàng</h3>
+										<form action='/payment/payment' id="leadsForm" method='GET' accept-charset='UTF-8'>
+											<input type="hidden" id="cod_price_reducing_code" name="cod_price_reducing_code" value=''>
+											<input type="hidden" id="cod_record_id" name="record_id" value="">
+											<input type="hidden" id="cod_payment_method" name="payment_method" value="CODPayment">
+											<input type="hidden" id="cod_fname" name="name" value="" placeholder="">
+											<input type="hidden" id="cod_number" name="phone" value="" placeholder="">
+											<input type="hidden" id="cod_email" name="Email" value="" placeholder="">
+											<div class="wrap-form">
+												<div class="field-wrap">
+													<label for="">Tỉnh/Thành phố</label>
+													<input type="text" id="cod_city" name="city" placeholder="Tỉnh/ Thành phố" required/>
+												</div>
+												<div class="field-wrap">
+													<label for="">Quận/Huyện</label>
+													<input type="text" id="cod_district" name="district" placeholder="Quận/ Huyện" required/>
+												</div>
+												<div class="field-wrap">
+													<label for="">Phường/Xã</label>
+													<input type="text" id="cod_ward" name="ward" placeholder="Phường/ Xã" required />
+												</div>
+												<div class="field-wrap">
+													<label for="">Địa chỉ chi tiết</label>
+													<input type="text" id="cod_street" name="Street" placeholder="Ví dụ: 142 đường XYZ" required />
+												</div>
+												<div class="field-wrap full-width">
+													<label for="">Ghi chú khi nhận hàng (Không bắt buộc)</label>
+													<input type="text" id="cod_note" name="note" placeholder="Ví dụ: 142 đường XYZ">
+												</div>
+											</div>
+										</form>
+										<script>
+											$('#acb-info').hide();
+											$('#cod_district').prop('disabled', true);
+											$('#cod_ward').prop('disabled', true);
+											
+											$('#cod_city').keyup(function () {
+												if (this.value.length > 0) {
+													$('#cod_district').prop('disabled', false);
+												} else {
+													$('#cod_district').prop('disabled', true);
+												}
+											});
+											$('#cod_district').keyup(function () {
+												if (this.value.length > 0) {
+													$('#cod_ward').prop('disabled', false);
+												} else {
+													$('#cod_ward').prop('disabled', true);
+												}
+											});
+											codValidate = function (field) {
+												if($('#'+field).val() <= 0){
+													return false
+												}
+												return true;
+											}
+											submitCod = function () {
+												if(!codValidate('cod_city')){
+													alert('Vui lòng điền Tỉnh / Thành Phố');
+													return
+												}
+												if(!codValidate('cod_district')){
+													alert('Vui lòng điền Quận / Huyện');
+													return
+												}
+												if(!codValidate('cod_ward')){
+													alert('Vui lòng điền Phường / Xã');
+													return
+												}
+												if(!codValidate('cod_street')){
+													alert('Vui lòng điền Địa chỉ chi tiết');
+													return
+												}
+												$('#leadsForm').submit();
+											}
+										</script>
+									</div>
+								</li>
+							</ul>
+							<div class="btn-next">
+								<a id="pay-btn">Tiếp tục</a>
+							</div>
+						</div>
+					</section><!--End section-->
+				</div>
+			</div><!--End colums-->
+		</div><!--End Container-->
+	</main>
+	{% include "pieces/loader.html" %}
+	{% include "vn/quantity_payment/paypal_form.html" %}
+	{% include "vn/quantity_payment/payoo_form.html" %}
+	{% include "vn/quantity_payment/momo_url.html" %}
+</body>
+<!-- End-body -->
+<script>
+	{% autoescape off %}
+	const prices = {{ prices }};
+	const order_description = {{ order_description|default:'{}' }};
+	const DISCOUNT_FIRST = {{discount_first|default:'{}' }};
+	const MULTIPLE = "{{multiple}}" == 'True';
+	const MEMBERSHIPS = {{memberships}};
+	const environ = "{{environ}}";
+	var price_membership = {{prices.discount_prices}};
+	{% endautoescape %}
+	var DISCOUNT_CODE = "{{discount_code|default:''}}";
+	var LEAD_SOURCE = "{{lead_source|default:''}}";
+	var ENVIRON = "{{environ|default:'PROD'}}";
+	var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
+	var PRICE = "{{price|default:''}}";
+</script>
+<script type="text/javascript" src="{% static "assets/js/validate_form.js" %}"></script>
+<script type="text/javascript" src="{% static "assets/pay/js/multiple.js" %}"></script>
+<script>
+	var coll = document.getElementsByClassName("collapsible");
+	var i;
+	// var icon;
+	for (i = 0; i < coll.length; i++) {
+	  coll[i].addEventListener("click", function() {
+		this.classList.toggle("active");
+		var icon = $(this).children();
+		if (icon.hasClass('fa-chevron-down')) {
+			icon.removeClass('fa-chevron-down');
+			icon.addClass('fa-chevron-up');
+		} else {
+			icon.removeClass('fa-chevron-up');
+			icon.addClass('fa-chevron-down');
+		}
+		var contents = $('.content')
+		// console.log(contents);
+		for (let i = 0; i < contents.length; i++) {
+			const content = contents[i];
+			if (content.style.maxHeight){
+				content.style.maxHeight = null;
+			} else {
+				content.style.maxHeight = content.scrollHeight + "px";
+			} 
+		}
+	  });
+	}
+</script>
+</html>

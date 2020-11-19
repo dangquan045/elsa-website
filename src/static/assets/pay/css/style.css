@@ -825,6 +825,9 @@ section {
     display: -ms-flex;
     display: flex;
     margin: 0px -10px;
+    /* flex-wrap: wrap; */
+  }
+  .layout-2 .inner {
     flex-wrap: wrap;
   }
   .card-layout .item {
@@ -1107,6 +1110,9 @@ section {
     max-width: 40px;
   }
   .payment-gr > ul > li:nth-child(5) .payment-icon img {
+    max-width: 24px;
+  }
+  .payment-gr > ul > li:nth-child(6) .payment-icon img {
     max-width: 24px;
   }
   .payment-gr .payment-type {
