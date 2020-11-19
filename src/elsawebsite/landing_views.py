@@ -47,8 +47,8 @@ class BaseLandingView(BaseView):
         facebook_adset = request.GET.get('utm_medium', '')
         source = request.GET.get('utm_source', '')
         campaign = request.GET.get('utm_campaign', '')
-        term = request.GET.get('utm_term')
-        content = request.GET.get('utm_content')
+        term = request.GET.get('utm_term', '')
+        content = request.GET.get('utm_content', '')
         logger.info(f"User visit landing page {self.url} from adset: {facebook_adset} - "
                     f"source: {source} - campaign: {campaign} - term: {term} - content: {content}")
         return {
@@ -58,9 +58,9 @@ class BaseLandingView(BaseView):
             "content": content,
             "term": term,
             # -----------------------------
-            'campaign_id': request.GET.get('campaign_id'),
-            'adset_id': request.GET.get('adset_id'),
-            'ad_id': request.GET.get('ads_id'),
+            'campaign_id': request.GET.get('campaign_id', ''),
+            'adset_id': request.GET.get('adset_id', ''),
+            'ad_id': request.GET.get('ads_id', ''),
         }
 
     def get_discount_code(self, request):
@@ -109,6 +109,7 @@ class QuantityPayment(BaseLandingView):
     get_template = 'vn/quantity_payment/option-1.html'
     lead_source = 'QUANTITY'
     lang = 'vi'
+    multiple = True
 
     def get_extra_param(self, request):
         member_quantity = request.GET.get('member_quantity', '{"lifetime_membership":"1"}')
@@ -128,6 +129,7 @@ class QuantityPayment(BaseLandingView):
                 'check_discount_url': '/payment/check-discount-multi',
                 'is_extra_member': is_extra_member,
                 'vn_provinces': VN_PROVINCES,
+                'multiple': self.multiple,
             }
 
 
@@ -135,26 +137,27 @@ class ShoppingCart(BaseLandingView):
     get_template = 'vn/quantity_payment/multiple.html'
     lead_source = 'QUANTITY'
     lang = 'vi'
+    multiple = True
+    memberships = ["lifetime_membership", "one_year_credit", "six_months_credit", "three_months_credit", "one_month_credit"]
 
     def get_extra_param(self, request):
-        member_quantity = request.GET.get('member_quantity', '{"lifetime_membership":"1"}')
-        membership = request.GET.get('membership', '')
-        order = request.GET.get('order', '')
-        if membership:
-            list_membership = membership.split(',')
-            first_package = {
-                list_membership[0]: 1
-            }
-            member_quantity = json.dumps(first_package)
-        if order:
-            member_quantity = order
-        is_extra_member = request.GET.get('is_extra_member', 0)
-        member_quantity_json = json.loads(member_quantity)
-        return {'member_quantity': member_quantity_json,
-                'check_discount_url': '/payment/check-discount-multi',
-                'is_extra_member': is_extra_member,
-                'vn_provinces': VN_PROVINCES,
-            }
+        return {
+            'vn_provinces': VN_PROVINCES,
+            'multiple': self.multiple,
+        }
+
+
+class CSR(ShoppingCart):
+    lead_source = 'MKT_Campaign_CSR'
+    multiple = False
+    memberships = ["lifetime_membership", "one_year_credit", "six_months_credit", "three_months_credit"]
+
+
+class CSR2(ShoppingCart):
+    lead_source = 'MKT_Campaign_CSR'
+    multiple = False
+    memberships = ["lifetime_membership", "one_year_credit", "six_months_credit", "three_months_credit",
+                   "one_month_credit"]
 
 
 class ElsaVN(BaseLandingView):
@@ -260,6 +263,7 @@ class LandingPageBaseInf(LandingPageDiscount):
 
 
 class LandingPageAffiliate(LandingPageDiscount):
+    get_template = 'vn/new_index_to_discount_affiliate.html'
     lead_source = "AFF"
     prefix = 'AFFEN'
     prefixes = {
