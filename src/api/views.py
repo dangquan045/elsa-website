@@ -1263,8 +1263,9 @@ class PhoneFreeVoucherView(View):
         rows = self.query()
 
         if query != 'export csv':
-            if '@' in query:
-                rows = rows.filter(email=query)
+            # if '@' in query:
+            #     rows = rows.filter(email=query)
+
             if len(query) in [9, 10, 11] or self.re_phone.match(query):
                 rows = rows.filter(phone=query)
             rows = rows.values(*self.keys).order_by('created')

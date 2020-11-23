@@ -31,6 +31,15 @@ python-dotenv = "*"
 redislite = "*"
 redis-collections = "*"
 hubspot-api-client = "*"
+pendulum = "==1.4.4"
+msgpack = "==1.0.0"
+attrs = "==19.3.0"
+dynaconf = "==3.0.0"
+backoff = "==1.10.0"
+apscheduler = "==3.6.3"
+dnspython = "*"
+idna = "*"
+facebook-business = "==8.0.5"
 
 [dev-packages]
 
