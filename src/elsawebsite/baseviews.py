@@ -47,6 +47,8 @@ log_cookie_all_view_function = pf.create_log_cookie_decorator_for_class(logger=l
 
 
 class BaseView(View):
+
+
     @staticmethod
     def free_voucher(membership_param='three_months_credit', prefix='COVID', is_new=False):
         """
@@ -164,6 +166,10 @@ class BaseView(View):
     @staticmethod
     def create_lead_crm(*args, **kwargs):
         return zoho.create_lead_crm(*args, **kwargs)
+
+    @staticmethod
+    def create_chatbot_lead(*args, **kwargs):
+        return zoho.create_chatbot_lead(*args, **kwargs)
 
     @staticmethod
     def create_lead_database(name, phone, email, lead_source, membership,

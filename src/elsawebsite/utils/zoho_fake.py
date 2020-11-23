@@ -124,7 +124,7 @@ def update_payment_deal_on_zoho(record_id, voucher_list, method):
     except Exception as e:
         logger.exception(f'update_payment_deal_on_zoho with NONZOHO deal_id {record_id} voucher_list {voucher_list}')
         return False
-    
+
     return True
 
 
@@ -176,7 +176,7 @@ def get_contact_id_from_deal_zoho(record_id):
     '''
     payload = {}
     url = "https://www.zohoapis.com/crm/v2/Deals/" + record_id + "?fields=Contact_Name"
-    
+
     data = {
         "url": url
     }
@@ -203,7 +203,7 @@ def get_contact_id_from_deal_zoho(record_id):
     except Exception as e:
         logger.exception(f'get_contact_id_from_deal_zoho deal_id {record_id}')
         contact_id = False
-    
+
     return contact_id
 
 
@@ -244,7 +244,7 @@ def update_lead_street(record_id, street):
 def update_lead_address(record_id, street, date, city='', district='', ward=''):
     '''
     :param: record_id, street, date, city='', district='', ward=''
-    '''    
+    '''
     payload = {}
     data = {
         "data": [{
@@ -278,7 +278,7 @@ def update_lead_address(record_id, street, date, city='', district='', ward=''):
     except Exception as e:
         logger.exception(f'update_lead_address deal_id {record_id}')
         return False
-    
+
     return True
 
 
@@ -309,7 +309,7 @@ def update_shipment_status(crm_id, delivery_status, reason='', zoho_access_token
                 })
 
                 lead_fake.extra_crmid = json.dumps(payload_temp)
-                
+
             lead_fake.save()
             logger.info(f'update_shipment_status deal_id {crm_id} save into db successfully')
         except LeadsFake.DoesNotExist:
