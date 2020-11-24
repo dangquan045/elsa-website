@@ -53,6 +53,7 @@ class OAuthenticator(requests.Session):
                              "Content-Type": "application/json"
                              })
         logger.info(f"{self.__class__.__name__}::: headers updated")
+        logger.info(f"{self.__class__.__name__}:::[INVESTIGATE] {self.headers}")
 
     def authorization_url(self):
         return (urljoin(self.base_auth_url, "auth") +
@@ -125,7 +126,7 @@ class OAuthenticator(requests.Session):
                                              access_token_expired_time=str(expired_time),
                                              )
                 self.access_token = self._access_token
-                logger.info(f"Access token will expire after 55 minutes")
+                logger.info(f"Access token will expire after 54 minutes")
             except crm_exceptions.TokenPersistenceError:
                 raise crm_exceptions.TokenPersistenceError(
                     "An error occurred while saving the token!!!"

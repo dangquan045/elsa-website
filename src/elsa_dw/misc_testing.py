@@ -11,7 +11,7 @@ def get_lead_by_lead_id(lead_id):
     return crm_client.leads.get_lead(record_id=lead_id)
 
 
-def get_deal_by_deal_id(deal_id):
+def get_deal_from_deal_zoho(deal_id):
     return crm_client.deals.get_deal(record_id=deal_id, fields=['Owner', 'Sale_Level'])
 
 
