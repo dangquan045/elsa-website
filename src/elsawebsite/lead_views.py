@@ -710,7 +710,7 @@ class ChatBotView(BaseLeadView):
 
                 _phone = data.get('phone_number')
                 if _phone:
-                    phone = ''.join([phone for phone in _phone if phone.isdigit()])
+                    phone = ''.join([c for c in _phone if c.isdigit()])
 
                 if not phone:
                     # TODO: Validate phone number
@@ -718,7 +718,6 @@ class ChatBotView(BaseLeadView):
                         {'msg': "Wrong phone number"}), content_type='application/json', status=400)
 
                 name = str(data.get('last_name', '')) + ' ' + str(data.get('first_name', ''))
-                phone = data.get('phone_number', '')
                 email = data.get('email', '')
                 package = data.get('package', '')
                 ad_id = data.get('original_ref', '')
