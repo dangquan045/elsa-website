@@ -240,6 +240,17 @@ class UniqueDiscountCode(models.Model):
         return used, using
 
     @classmethod
+    def get_dicount(cls, code):
+        try:
+            obj = cls.objects.get(unique_code=code)
+            used = obj.used
+            using = obj.using
+            discount_code = obj.discount_code
+            return discount_code, used, using
+        except cls.DoesNotExist:
+            return None
+
+    @classmethod
     def start_using(cls, code):
         cls.objects.filter(unique_code=code, using=False, apply_times__gt=1).update(using=True)
         cls.objects.filter(unique_code=code, apply_times__isnull=False).update(apply_times=F('apply_times') + 1)
