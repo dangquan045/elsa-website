@@ -439,6 +439,7 @@
                     <div class="elsa-upgrade-container">
                         <h3 class="title font-weight-semibold"> {% trans 'Select the ELSA PRO package'%}</h3>
                         <div class="elsa-plan-chooser row" id="js-elsa-plan">
+                            {% with hide_lifetime='true' %}
                             <div class="{%if hide_lifetime %}hide {%endif%}col-12 col-md-6">
                                 <a class="item item-success active" href="javascript:;" data-type="lifetime_membership"
                                     {%if country == 'VN'%}onclick="payment.step1()"
@@ -499,6 +500,7 @@
                                     {%endif%}
                                 </a>
                             </div>
+                            {% endwith %}
                         </div>
                         <div class="clearfix mt-4"></div>
                         <div class="elsa-payment-method" id="elsa-payment-method">
