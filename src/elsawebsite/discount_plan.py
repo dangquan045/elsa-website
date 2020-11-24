@@ -153,26 +153,32 @@ class DiscountSecond:
         if len(_) == 2:
             discount_code, unique_code = _
             is_used, is_using = UniqueDiscountCode.is_used(unique_code)
-            if not used and (is_used or is_using):
-                self.code = None
-                return
-            else:
-                self.code = DiscountCode.get(code=discount_code)
-                if self.code:
-                    if used:
-                        UniqueDiscountCode.mark_used(unique_code,
-                                                     discount_code=discount_code,
-                                                     method=method,
-                                                     membership=membership,
-                                                     price=price, prefix=prefix, lead_source=lead_source)
-                    else:
-                        UniqueDiscountCode.start_using(unique_code)
-                return
         else:
             discount_code = price_reducing_second_code
             self.code = DiscountCode.get(code=discount_code)
-            if self.code and self.code.is_unique():
-                self.code = None
+            if self.code:
+                if self.code.is_unique():
+                    self.code = None
+                return
+            else:
+                unique_code = price_reducing_second_code
+                discount_code, is_used, is_using = UniqueDiscountCode.get_dicount(unique_code)
+
+        if not used and (is_used or is_using):
+            self.code = None
+            return
+        else:
+            self.code = DiscountCode.get(code=discount_code)
+            if self.code:
+                if used:
+                    UniqueDiscountCode.mark_used(unique_code,
+                                                 discount_code=discount_code,
+                                                 method=method,
+                                                 membership=membership,
+                                                 price=price, prefix=prefix, lead_source=lead_source)
+                else:
+                    UniqueDiscountCode.start_using(unique_code)
+            return
 
     def price(self, discount_code, currency, membership):
         _discount_first = DiscountFirst(discount_code, currency).get(membership)

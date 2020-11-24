@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-11-03 08:35+0000\n"
+"POT-Creation-Date: 2020-11-24 14:25+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -111,39 +111,39 @@ msgstr "Số điện thoại này đã nhận một mã voucher. Bạn không th
 msgid "Server Error"
 msgstr "Lỗi hệ thống. Xin lỗi bạn, hãy liên hệ với bộ phận tư vấn để được hỗ trợ"
 
-#: elsawebsite/settings.py:316
+#: elsawebsite/settings.py:311
 msgid "English"
 msgstr ""
 
-#: elsawebsite/settings.py:317
+#: elsawebsite/settings.py:312
 msgid "表示言語"
 msgstr ""
 
-#: elsawebsite/settings.py:318
+#: elsawebsite/settings.py:313
 msgid "Tiếng Việt"
 msgstr ""
 
-#: elsawebsite/settings.py:319
+#: elsawebsite/settings.py:314
 msgid "bahasa Indonesia"
 msgstr ""
 
-#: elsawebsite/settings.py:320
+#: elsawebsite/settings.py:315
 msgid "ภาษาไทย Thailand"
 msgstr ""
 
-#: elsawebsite/settings.py:321
+#: elsawebsite/settings.py:316
 msgid "Indian"
 msgstr "Ấn Độ"
 
-#: elsawebsite/settings.py:322
+#: elsawebsite/settings.py:317
 msgid "Español"
 msgstr ""
 
-#: elsawebsite/settings.py:323
+#: elsawebsite/settings.py:318
 msgid "Brazilian"
 msgstr ""
 
-#: elsawebsite/settings.py:324
+#: elsawebsite/settings.py:319
 msgid "American"
 msgstr ""
 
@@ -400,18 +400,21 @@ msgid "Lovely, trendy and perfect partner."
 msgstr "Bạn đồng hành <br> dễ thương, thời thượng và hoàn hảo"
 
 #: templates/pages/b2b/index.html:332
-#: templates/vn/new_index_to_discount.html:883
+#: templates/vn/new_index_to_discount.html:876
+#: templates/vn/new_index_to_discount_affiliate.html:876
 msgid "This is the first time I use a mobile app that helps me practice English easily and effectively. Thank you, ELSA!"
 msgstr "Đây là lần đầu tiên tôi tin rằng có một ứng dụng có thể giúp tôi cải thiện Tiếng Anh một cách dễ dàng và hiệu quả như vậy. Cảm ơn ELSA."
 
 #: templates/pages/b2b/index.html:335 templates/pages/v2/index.html:280
 #: templates/pages/v2/product.html:278
-#: templates/vn/new_index_to_discount.html:876
+#: templates/vn/new_index_to_discount.html:869
+#: templates/vn/new_index_to_discount_affiliate.html:869
 msgid "Bao Thinh"
 msgstr "Bảo Thịnh"
 
 #: templates/pages/b2b/index.html:344
-#: templates/vn/new_index_to_discount.html:849
+#: templates/vn/new_index_to_discount.html:842
+#: templates/vn/new_index_to_discount_affiliate.html:842
 msgid "I LOVE IT!"
 msgstr "Tôi yêu ELSA"
 
@@ -548,7 +551,8 @@ msgid "For Business"
 msgstr "Dành cho doanh nghiệp"
 
 #: templates/pages/base.html:504 templates/pages/lang/app_menu.html:39
-#: templates/pages/v2/404.html:153 templates/vn/new_index_to_discount.html:93
+#: templates/pages/v2/404.html:153 templates/vn/new_index_to_discount.html:86
+#: templates/vn/new_index_to_discount_affiliate.html:88
 msgid "Languages:"
 msgstr "Ngôn ngữ"
 
@@ -758,8 +762,9 @@ msgid "Email Address"
 msgstr ""
 
 #: templates/pages/covid19_form.html:359 templates/pages/covid19_form.html:518
-#: templates/vn/new_index_to_discount.html:490
-#: templates/vn/new_index_to_discount.html:1223
+#: templates/vn/new_index_to_discount.html:483
+#: templates/vn/new_index_to_discount.html:1216
+#: templates/vn/new_index_to_discount_affiliate.html:484
 msgid "Phone number"
 msgstr "Số điện thoại"
 
@@ -1216,7 +1221,8 @@ msgid "Elsa is truly a great app. My speaking skill improve day by day after pra
 msgstr " Nó thật sự rất tốt. Khả năng nói tiếng Anh của tôi dần được hoàn thiện mỗi ngày khi dùng ELSA"
 
 #: templates/pages/v2/index.html:294 templates/pages/v2/product.html:292
-#: templates/vn/new_index_to_discount.html:844
+#: templates/vn/new_index_to_discount.html:837
+#: templates/vn/new_index_to_discount_affiliate.html:837
 msgid "Mai Nguyen"
 msgstr ""
 
@@ -1284,612 +1290,778 @@ msgstr ""
 msgid "(GMT+7) 9:00 - 18:00 Monday to Friday"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro.html:111
-#: templates/promo_campaigns/elsa-pro.html:422
-msgid "Upgrade to ELSA PRO"
-msgstr "NÂNG CẤP ELSA PRO"
+#: templates/promo_campaigns/elsa-pro-thankgiving-jp.html:282
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:156
+msgid "Buy 1 year, Get 1 year Free"
+msgstr "Mua Một Tặng Một Miễn Phí"
 
-#: templates/promo_campaigns/elsa-pro.html:128
-msgid "Speak Better English"
-msgstr "Nói Tiếng Anh hay!"
+#: templates/promo_campaigns/elsa-pro-thankgiving-jp.html:283
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:157
+msgid "Give the gift of ELSA Pro"
+msgstr "Tặng ELSA Pro Dịp Lễ Này"
 
-#: templates/promo_campaigns/elsa-pro.html:130
-msgid "with"
-msgstr "với"
-
-#: templates/promo_campaigns/elsa-pro.html:140
-msgid "Hurry! Offer expires in"
-msgstr "Khuyến mãi cực lớn dành cho bạn"
-
-#: templates/promo_campaigns/elsa-pro.html:146
-msgid "Hours"
-msgstr "Giờ"
-
-#: templates/promo_campaigns/elsa-pro.html:151
-msgid "Minutes"
-msgstr "Phút"
-
-#: templates/promo_campaigns/elsa-pro.html:155
-msgid "Seconds"
-msgstr "Giây"
-
-#: templates/promo_campaigns/elsa-pro.html:173
-#: templates/promo_campaigns/elsa-pro.html:236
+#: templates/promo_campaigns/elsa-pro-thankgiving-jp.html:298
+#: templates/promo_campaigns/elsa-pro-thankgiving-jp.html:336
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:172
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:213
+#: templates/promo_campaigns/elsa-pro.html:194
+#: templates/promo_campaigns/elsa-pro.html:257
 msgid "Discount"
 msgstr "Giảm"
 
-#: templates/promo_campaigns/elsa-pro.html:181
+#: templates/promo_campaigns/elsa-pro-thankgiving-jp.html:306
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:180
+#: templates/promo_campaigns/elsa-pro.html:202
 msgid "Favorite pack"
 msgstr "GÓI PHỔ BIẾN NHẤT"
 
-#: templates/promo_campaigns/elsa-pro.html:184
-#: templates/promo_campaigns/elsa-pro.html:492
+#: templates/promo_campaigns/elsa-pro-thankgiving-jp.html:309
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:183
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:450
+#: templates/promo_campaigns/elsa-pro.html:205
+#: templates/promo_campaigns/elsa-pro.html:513
 msgid "ELSA PRO pack for lifetime"
 msgstr "Gói ELSA PRO/Không giới hạn"
 
-#: templates/promo_campaigns/elsa-pro.html:198
-msgid "Purchase lifetime pack"
-msgstr "MUA GÓI TRỌN ĐỜI"
-
-#: templates/promo_campaigns/elsa-pro.html:206
+#: templates/promo_campaigns/elsa-pro-thankgiving-jp.html:344
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:221
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:479
 #: templates/promo_campaigns/elsa-pro.html:265
-#: templates/promo_campaigns/elsa-pro.html:315
-msgid "Elsa dictionary"
-msgstr "Từ điển ELSA"
-
-#: templates/promo_campaigns/elsa-pro.html:210
-#: templates/promo_campaigns/elsa-pro.html:269
-#: templates/promo_campaigns/elsa-pro.html:325
-msgid "Lessons' contents are updated constantly"
-msgstr "Nội dung bài học cập nhật liên tục"
-
-#: templates/promo_campaigns/elsa-pro.html:214
-#: templates/promo_campaigns/elsa-pro.html:273
-msgid "lessons"
-msgstr " bài học"
-
-#: templates/promo_campaigns/elsa-pro.html:244
-#: templates/promo_campaigns/elsa-pro.html:521
+#: templates/promo_campaigns/elsa-pro.html:542
 msgid "ELSA PRO pack for 1-year"
 msgstr "Gói ELSA PRO/1 năm"
 
-#: templates/promo_campaigns/elsa-pro.html:258
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:197
+#: templates/promo_campaigns/elsa-pro.html:219
+msgid "Purchase lifetime pack"
+msgstr "MUA GÓI TRỌN ĐỜI"
+
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:235
+#: templates/promo_campaigns/elsa-pro.html:279
 msgid "Purchase 1-year pack"
 msgstr "MUA GÓI 1 NĂM"
 
-#: templates/promo_campaigns/elsa-pro.html:293
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:251
+#: templates/promo_campaigns/elsa-pro.html:314
 #, python-format
 msgid "Learn English 100%% more effectively with ELSA PRO"
 msgstr "Học tiếng anh 100%% hiệu quả với ELSA PRO"
 
-#: templates/promo_campaigns/elsa-pro.html:296
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:254
+#: templates/promo_campaigns/elsa-pro.html:317
 msgid "With ELSA PRO, we help you pronounce <span class=\"font-weight-semibold\">words better</span>, people <span class=\"font-weight-semibold\">understand you better</span>, bring you more<span class=\"font-weight-semibold\"> confidence</span>."
 msgstr "Với ELSA PRO, chúng tôi giúp bạn phát âm <span class=\"font-weight-semibold\">từ vựng tốt hơn</span>, mọi người <span class=\"font-weight-semibold\">hiểu bạn hơn</span>, mang đến cho bạn <span class=\"font-weight-semibold\">sự tự tin</span>."
 
-#: templates/promo_campaigns/elsa-pro.html:302
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:260
+#: templates/promo_campaigns/elsa-pro.html:323
 msgid "Upgrade now"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro.html:308
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:266
+#: templates/promo_campaigns/elsa-pro.html:329
 msgid "Functions"
 msgstr "Tính năng"
 
-#: templates/promo_campaigns/elsa-pro.html:309
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:267
+#: templates/promo_campaigns/elsa-pro.html:330
 msgid "Free"
 msgstr "Miễn Phí"
 
-#: templates/promo_campaigns/elsa-pro.html:310
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:268
+#: templates/promo_campaigns/elsa-pro.html:331
 msgid "PRO"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro.html:335
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:273
+#: templates/promo_campaigns/elsa-pro.html:227
+#: templates/promo_campaigns/elsa-pro.html:286
+#: templates/promo_campaigns/elsa-pro.html:336
+msgid "Elsa dictionary"
+msgstr "Từ điển ELSA"
+
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:283
+#: templates/promo_campaigns/elsa-pro.html:231
+#: templates/promo_campaigns/elsa-pro.html:290
+#: templates/promo_campaigns/elsa-pro.html:346
+msgid "Lessons' contents are updated constantly"
+msgstr "Nội dung bài học cập nhật liên tục"
+
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:293
+#: templates/promo_campaigns/elsa-pro.html:356
 msgid "Lessons"
 msgstr " Bài học thú vị"
 
-#: templates/promo_campaigns/elsa-pro.html:352
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:310
+#: templates/promo_campaigns/elsa-pro.html:373
 msgid "Pronounce<br /> more clearly"
 msgstr "Phát âm <br/> rõ hơn"
 
-#: templates/promo_campaigns/elsa-pro.html:361
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:319
+#: templates/promo_campaigns/elsa-pro.html:382
 msgid "Easier<br /> to talk"
 msgstr "Nói chuyện <br /> dễ dàng hơn"
 
-#: templates/promo_campaigns/elsa-pro.html:370
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:328
+#: templates/promo_campaigns/elsa-pro.html:391
 msgid "More confident"
 msgstr "<br/> Tự tin hơn"
 
-#: templates/promo_campaigns/elsa-pro.html:390
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:348
+#: templates/promo_campaigns/elsa-pro.html:411
 msgid "Activate Elsa code"
 msgstr "Kích Hoạt Mã Code Elsa"
 
-#: templates/promo_campaigns/elsa-pro.html:439
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:380
+#: templates/promo_campaigns/elsa-pro.html:132
+#: templates/promo_campaigns/elsa-pro.html:443
+msgid "Upgrade to ELSA PRO"
+msgstr "NÂNG CẤP ELSA PRO"
+
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:397
+#: templates/promo_campaigns/elsa-pro.html:460
 msgid "Practice your pronunciation more easily"
 msgstr "Luyện phát âm dễ dàng"
 
-#: templates/promo_campaigns/elsa-pro.html:440
-#| msgid "100%% accurately with Elsa Speak"
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:398
+#: templates/promo_campaigns/elsa-pro.html:461
 msgid "100%% accurately with Elsa Speak"
 msgstr "chính xác hơn 100% với Elsa Speak"
 
-#: templates/promo_campaigns/elsa-pro.html:482
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:440
+#: templates/promo_campaigns/elsa-pro.html:503
 msgid "Select the ELSA PRO package"
 msgstr "Chọn gói học"
 
-#: templates/promo_campaigns/elsa-pro.html:507
-#: templates/promo_campaigns/elsa-pro.html:538
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:465
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:496
+#: templates/promo_campaigns/elsa-pro.html:528
+#: templates/promo_campaigns/elsa-pro.html:559
 msgid "Saving"
 msgstr "Giảm"
 
-#: templates/promo_campaigns/elsa-pro.html:551
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:509
+#: templates/promo_campaigns/elsa-pro.html:572
 msgid "Pay with PayPal"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro.html:559
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:517
+#: templates/promo_campaigns/elsa-pro.html:580
 msgid "Please don't refresh the page after you make your purchase"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro.html:564
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:522
+#: templates/promo_campaigns/elsa-pro.html:585
 msgid "Note: For payment transfer over the weekend, due to bank closure, Elsa can only receive the payment on Monday. Please expect to receive your activation code by 2pm Monday at the latest."
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro.html:597
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:555
+#: templates/promo_campaigns/elsa-pro.html:618
 msgid "Elsa Speak"
 msgstr "Học Tiếng Anh cùng ELSA"
 
-#: templates/promo_campaigns/elsa-pro.html:608
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:566
+#: templates/promo_campaigns/elsa-pro.html:629
 msgid "Support"
 msgstr "Hỗ trợ"
 
-#: templates/vn/new_index_to_discount.html:120
+#: templates/promo_campaigns/elsa-pro.html:149
+msgid "Speak Better English"
+msgstr "Nói Tiếng Anh hay!"
+
+#: templates/promo_campaigns/elsa-pro.html:151
+msgid "with"
+msgstr "với"
+
+#: templates/promo_campaigns/elsa-pro.html:161
+msgid "Hurry! Offer expires in"
+msgstr "Khuyến mãi cực lớn dành cho bạn"
+
+#: templates/promo_campaigns/elsa-pro.html:167
+msgid "Hours"
+msgstr "Giờ"
+
+#: templates/promo_campaigns/elsa-pro.html:172
+msgid "Minutes"
+msgstr "Phút"
+
+#: templates/promo_campaigns/elsa-pro.html:176
+msgid "Seconds"
+msgstr "Giây"
+
+#: templates/promo_campaigns/elsa-pro.html:235
+#: templates/promo_campaigns/elsa-pro.html:294
+msgid "lessons"
+msgstr " bài học"
+
+#: templates/vn/new_index_to_discount.html:113
+#: templates/vn/new_index_to_discount_affiliate.html:115
 msgid "Anyone can"
 msgstr "Ai cũng có thể"
 
-#: templates/vn/new_index_to_discount.html:121
+#: templates/vn/new_index_to_discount.html:114
+#: templates/vn/new_index_to_discount_affiliate.html:116
 msgid "speak English"
 msgstr "nói Tiếng Anh hay!"
 
-#: templates/vn/new_index_to_discount.html:123
-#: templates/vn/new_index_to_discount.html:504
-#: templates/vn/new_index_to_discount.html:598
-#: templates/vn/new_index_to_discount.html:812
-#: templates/vn/new_index_to_discount.html:896
-#: templates/vn/new_index_to_discount.html:1237
-#: templates/vn/new_index_to_discount.html:1262
+#: templates/vn/new_index_to_discount.html:116
+#: templates/vn/new_index_to_discount.html:497
+#: templates/vn/new_index_to_discount.html:591
+#: templates/vn/new_index_to_discount.html:805
+#: templates/vn/new_index_to_discount.html:889
+#: templates/vn/new_index_to_discount.html:1230
+#: templates/vn/new_index_to_discount.html:1255
+#: templates/vn/new_index_to_discount_affiliate.html:118
+#: templates/vn/new_index_to_discount_affiliate.html:498
+#: templates/vn/new_index_to_discount_affiliate.html:591
+#: templates/vn/new_index_to_discount_affiliate.html:805
+#: templates/vn/new_index_to_discount_affiliate.html:889
 msgid "REGISTER NOW"
 msgstr "ĐĂNG KÝ NGAY"
 
-#: templates/vn/new_index_to_discount.html:109
-#: templates/vn/new_index_to_discount.html:576
-#: templates/vn/new_index_to_discount.html:790
-#: templates/vn/new_index_to_discount.html:874
-#| msgid "Save up to 79%% on fees today"
+#: templates/vn/new_index_to_discount.html:122
+#: templates/vn/new_index_to_discount.html:589
+#: templates/vn/new_index_to_discount.html:803
+#: templates/vn/new_index_to_discount.html:887
+#: templates/vn/new_index_to_discount_affiliate.html:124
+#: templates/vn/new_index_to_discount_affiliate.html:589
+#: templates/vn/new_index_to_discount_affiliate.html:803
+#: templates/vn/new_index_to_discount_affiliate.html:887
 msgid "Save up to 79%% on fees today"
 msgstr "Tiết kiệm học phí tới 79% trong hôm nay"
 
-#: templates/vn/new_index_to_discount.html:132
-#: templates/vn/new_index_to_discount.html:134
-#: templates/vn/new_index_to_discount.html:207
-#: templates/vn/new_index_to_discount.html:209
-#: templates/vn/new_index_to_discount.html:245
-#: templates/vn/new_index_to_discount.html:247
-#: templates/vn/new_index_to_discount.html:280
-#: templates/vn/new_index_to_discount.html:282
-#: templates/vn/new_index_to_discount.html:369
-#: templates/vn/new_index_to_discount.html:371
-#: templates/vn/new_index_to_discount.html:382
-#: templates/vn/new_index_to_discount.html:384
-#: templates/vn/new_index_to_discount.html:402
-#: templates/vn/new_index_to_discount.html:938
-#: templates/vn/new_index_to_discount.html:940
-#: templates/vn/new_index_to_discount.html:976
-#: templates/vn/new_index_to_discount.html:978
-#: templates/vn/new_index_to_discount.html:1011
-#: templates/vn/new_index_to_discount.html:1013
-#: templates/vn/new_index_to_discount.html:1100
-#: templates/vn/new_index_to_discount.html:1102
-#: templates/vn/new_index_to_discount.html:1113
-#: templates/vn/new_index_to_discount.html:1115
-#: templates/vn/new_index_to_discount.html:1133
+#: templates/vn/new_index_to_discount.html:125
+#: templates/vn/new_index_to_discount.html:127
+#: templates/vn/new_index_to_discount.html:200
+#: templates/vn/new_index_to_discount.html:202
+#: templates/vn/new_index_to_discount.html:238
+#: templates/vn/new_index_to_discount.html:240
+#: templates/vn/new_index_to_discount.html:273
+#: templates/vn/new_index_to_discount.html:275
+#: templates/vn/new_index_to_discount.html:362
+#: templates/vn/new_index_to_discount.html:364
+#: templates/vn/new_index_to_discount.html:375
+#: templates/vn/new_index_to_discount.html:377
+#: templates/vn/new_index_to_discount.html:395
+#: templates/vn/new_index_to_discount.html:931
+#: templates/vn/new_index_to_discount.html:933
+#: templates/vn/new_index_to_discount.html:969
+#: templates/vn/new_index_to_discount.html:971
+#: templates/vn/new_index_to_discount.html:1004
+#: templates/vn/new_index_to_discount.html:1006
+#: templates/vn/new_index_to_discount.html:1093
+#: templates/vn/new_index_to_discount.html:1095
+#: templates/vn/new_index_to_discount.html:1106
+#: templates/vn/new_index_to_discount.html:1108
+#: templates/vn/new_index_to_discount.html:1126
+#: templates/vn/new_index_to_discount_affiliate.html:127
+#: templates/vn/new_index_to_discount_affiliate.html:129
+#: templates/vn/new_index_to_discount_affiliate.html:201
+#: templates/vn/new_index_to_discount_affiliate.html:203
+#: templates/vn/new_index_to_discount_affiliate.html:239
+#: templates/vn/new_index_to_discount_affiliate.html:241
+#: templates/vn/new_index_to_discount_affiliate.html:274
+#: templates/vn/new_index_to_discount_affiliate.html:276
+#: templates/vn/new_index_to_discount_affiliate.html:363
+#: templates/vn/new_index_to_discount_affiliate.html:365
+#: templates/vn/new_index_to_discount_affiliate.html:376
+#: templates/vn/new_index_to_discount_affiliate.html:378
+#: templates/vn/new_index_to_discount_affiliate.html:396
 msgid "discount"
 msgstr "Giảm"
 
-#: templates/vn/new_index_to_discount.html:142
+#: templates/vn/new_index_to_discount.html:135
+#: templates/vn/new_index_to_discount_affiliate.html:137
 #, python-format
 msgid "Use discount code %(show_discount)s to get another %(show_discount_percent)s%% off"
 msgstr "Sử dụng mã giảm giá %(show_discount)s để giảm thêm %(show_discount_percent)s%%"
 
-#: templates/vn/new_index_to_discount.html:155
+#: templates/vn/new_index_to_discount.html:148
+#: templates/vn/new_index_to_discount_affiliate.html:150
 msgid "Rated #1 Education App on Product Hunt"
 msgstr "Đứng đầu top ứng dụng giáo dục trên Product Hunt"
 
-#: templates/vn/new_index_to_discount.html:163
+#: templates/vn/new_index_to_discount.html:156
+#: templates/vn/new_index_to_discount_affiliate.html:158
 msgid "Top 5 Best Artificial Intelligence Apps (by Research Snipers)"
 msgstr "Top 5 Ứng dụng Trí Tuệ <br/>Nhân Tạo hàng đầu thế giới <br/>(bởi Research Snipers)"
 
-#: templates/vn/new_index_to_discount.html:171
+#: templates/vn/new_index_to_discount.html:164
+#: templates/vn/new_index_to_discount_affiliate.html:166
 #, python-format
 msgid "%(number)s+ users from 101 countries"
 msgstr "%(number)s+ người dùng trên 101 quốc gia"
 
-#: templates/vn/new_index_to_discount.html:190
-#: templates/vn/new_index_to_discount.html:921
+#: templates/vn/new_index_to_discount.html:183
+#: templates/vn/new_index_to_discount.html:914
+#: templates/vn/new_index_to_discount_affiliate.html:184
 msgid "HURRY UP! TIME LEFT"
 msgstr "NHANH TAY LÊN! THỜI GIAN CHỈ CÒN"
 
-#: templates/vn/new_index_to_discount.html:191
-#: templates/vn/new_index_to_discount.html:922
+#: templates/vn/new_index_to_discount.html:184
+#: templates/vn/new_index_to_discount.html:915
+#: templates/vn/new_index_to_discount_affiliate.html:185
 msgid "ENTER COUPON CODE TO RECEIVE DISCOUNTS"
 msgstr "NHẬP MÃ VOUCHER ĐỂ NHẬN THÊM GIẢM GIÁ"
 
-#: templates/vn/new_index_to_discount.html:220
-#: templates/vn/new_index_to_discount.html:418
-#: templates/vn/new_index_to_discount.html:951
-#: templates/vn/new_index_to_discount.html:1149
+#: templates/vn/new_index_to_discount.html:213
+#: templates/vn/new_index_to_discount.html:411
+#: templates/vn/new_index_to_discount.html:944
+#: templates/vn/new_index_to_discount.html:1142
+#: templates/vn/new_index_to_discount_affiliate.html:214
+#: templates/vn/new_index_to_discount_affiliate.html:412
 msgid "Super saving"
 msgstr "Gói phổ biến nhất"
 
-#: templates/vn/new_index_to_discount.html:223
-#: templates/vn/new_index_to_discount.html:423
-#: templates/vn/new_index_to_discount.html:954
-#: templates/vn/new_index_to_discount.html:1154
+#: templates/vn/new_index_to_discount.html:216
+#: templates/vn/new_index_to_discount.html:416
+#: templates/vn/new_index_to_discount.html:947
+#: templates/vn/new_index_to_discount.html:1147
+#: templates/vn/new_index_to_discount_affiliate.html:217
+#: templates/vn/new_index_to_discount_affiliate.html:417
 #: templates/vn/vn_alternate_options.html:26
 #: templates/vn/vn_alternate_options.html:50
 msgid "ELSA PRO: Lifetime membership"
 msgstr "Học phí gói Không giới hạn"
 
-#: templates/vn/new_index_to_discount.html:233
-#: templates/vn/new_index_to_discount.html:268
-#: templates/vn/new_index_to_discount.html:303
-#: templates/vn/new_index_to_discount.html:321
-#: templates/vn/new_index_to_discount.html:339
-#: templates/vn/new_index_to_discount.html:357
-#: templates/vn/new_index_to_discount.html:964
-#: templates/vn/new_index_to_discount.html:999
-#: templates/vn/new_index_to_discount.html:1034
-#: templates/vn/new_index_to_discount.html:1052
-#: templates/vn/new_index_to_discount.html:1070
-#: templates/vn/new_index_to_discount.html:1088
+#: templates/vn/new_index_to_discount.html:226
+#: templates/vn/new_index_to_discount.html:261
+#: templates/vn/new_index_to_discount.html:296
+#: templates/vn/new_index_to_discount.html:314
+#: templates/vn/new_index_to_discount.html:332
+#: templates/vn/new_index_to_discount.html:350
+#: templates/vn/new_index_to_discount.html:957
+#: templates/vn/new_index_to_discount.html:992
+#: templates/vn/new_index_to_discount.html:1027
+#: templates/vn/new_index_to_discount.html:1045
+#: templates/vn/new_index_to_discount.html:1063
+#: templates/vn/new_index_to_discount.html:1081
+#: templates/vn/new_index_to_discount_affiliate.html:227
+#: templates/vn/new_index_to_discount_affiliate.html:262
+#: templates/vn/new_index_to_discount_affiliate.html:297
+#: templates/vn/new_index_to_discount_affiliate.html:315
+#: templates/vn/new_index_to_discount_affiliate.html:333
+#: templates/vn/new_index_to_discount_affiliate.html:351
 msgid "BUY"
 msgstr "CHỌN MUA"
 
-#: templates/vn/new_index_to_discount.html:258
-#: templates/vn/new_index_to_discount.html:433
-#: templates/vn/new_index_to_discount.html:989
-#: templates/vn/new_index_to_discount.html:1164
+#: templates/vn/new_index_to_discount.html:251
+#: templates/vn/new_index_to_discount.html:426
+#: templates/vn/new_index_to_discount.html:982
+#: templates/vn/new_index_to_discount.html:1157
+#: templates/vn/new_index_to_discount_affiliate.html:252
+#: templates/vn/new_index_to_discount_affiliate.html:427
 #: templates/vn/vn_alternate_options.html:30
 #: templates/vn/vn_alternate_options.html:54
 msgid "ELSA PRO: 2 years membership"
 msgstr "Học phí gói 2 năm"
 
-#: templates/vn/new_index_to_discount.html:293
-#: templates/vn/new_index_to_discount.html:425
-#: templates/vn/new_index_to_discount.html:1024
-#: templates/vn/new_index_to_discount.html:1156
+#: templates/vn/new_index_to_discount.html:286
+#: templates/vn/new_index_to_discount.html:418
+#: templates/vn/new_index_to_discount.html:1017
+#: templates/vn/new_index_to_discount.html:1149
+#: templates/vn/new_index_to_discount_affiliate.html:287
+#: templates/vn/new_index_to_discount_affiliate.html:419
 #: templates/vn/vn_alternate_options.html:28
 #: templates/vn/vn_alternate_options.html:52
 msgid "ELSA PRO: 1 year membership"
 msgstr "Học phí gói 1 năm"
 
-#: templates/vn/new_index_to_discount.html:314
-#: templates/vn/new_index_to_discount.html:427
-#: templates/vn/new_index_to_discount.html:1045
-#: templates/vn/new_index_to_discount.html:1158
+#: templates/vn/new_index_to_discount.html:307
+#: templates/vn/new_index_to_discount.html:420
+#: templates/vn/new_index_to_discount.html:1038
+#: templates/vn/new_index_to_discount.html:1151
+#: templates/vn/new_index_to_discount_affiliate.html:308
+#: templates/vn/new_index_to_discount_affiliate.html:421
 #: templates/vn/vn_alternate_options.html:32
 #: templates/vn/vn_alternate_options.html:56
 msgid "ELSA PRO: 6 months membership"
 msgstr "Học phí gói 6 tháng"
 
-#: templates/vn/new_index_to_discount.html:332
-#: templates/vn/new_index_to_discount.html:429
-#: templates/vn/new_index_to_discount.html:1063
-#: templates/vn/new_index_to_discount.html:1160
+#: templates/vn/new_index_to_discount.html:325
+#: templates/vn/new_index_to_discount.html:422
+#: templates/vn/new_index_to_discount.html:1056
+#: templates/vn/new_index_to_discount.html:1153
+#: templates/vn/new_index_to_discount_affiliate.html:326
+#: templates/vn/new_index_to_discount_affiliate.html:423
 #: templates/vn/vn_alternate_options.html:34
 #: templates/vn/vn_alternate_options.html:58
 msgid "ELSA PRO: 3 months membership"
 msgstr "Học phí gói 3 tháng"
 
-#: templates/vn/new_index_to_discount.html:350
-#: templates/vn/new_index_to_discount.html:431
-#: templates/vn/new_index_to_discount.html:1081
-#: templates/vn/new_index_to_discount.html:1162
+#: templates/vn/new_index_to_discount.html:343
+#: templates/vn/new_index_to_discount.html:424
+#: templates/vn/new_index_to_discount.html:1074
+#: templates/vn/new_index_to_discount.html:1155
+#: templates/vn/new_index_to_discount_affiliate.html:344
+#: templates/vn/new_index_to_discount_affiliate.html:425
 #: templates/vn/vn_alternate_options.html:36
 #: templates/vn/vn_alternate_options.html:60
 msgid "ELSA PRO: 1 month membership"
 msgstr "Học phí gói 1 tháng"
 
-#: templates/vn/new_index_to_discount.html:447
-#: templates/vn/new_index_to_discount.html:1178
+#: templates/vn/new_index_to_discount.html:440
+#: templates/vn/new_index_to_discount.html:1171
+#: templates/vn/new_index_to_discount_affiliate.html:441
 msgid "BUY ELSA PRO LIFETIME"
 msgstr "MUA GÓI KHÔNG GIỚI HẠN"
 
-#: templates/vn/new_index_to_discount.html:449
-#: templates/vn/new_index_to_discount.html:1180
+#: templates/vn/new_index_to_discount.html:442
+#: templates/vn/new_index_to_discount.html:1173
+#: templates/vn/new_index_to_discount_affiliate.html:443
 msgid "BUY ELSA PRO 1 YEAR"
 msgstr "MUA GÓI 1 NĂM"
 
-#: templates/vn/new_index_to_discount.html:451
-#: templates/vn/new_index_to_discount.html:1182
+#: templates/vn/new_index_to_discount.html:444
+#: templates/vn/new_index_to_discount.html:1175
+#: templates/vn/new_index_to_discount_affiliate.html:445
 msgid "BUY ELSA PRO 6 MONTHS"
 msgstr "MUA GÓI 6 THÁNG"
 
-#: templates/vn/new_index_to_discount.html:453
-#: templates/vn/new_index_to_discount.html:1184
+#: templates/vn/new_index_to_discount.html:446
+#: templates/vn/new_index_to_discount.html:1177
+#: templates/vn/new_index_to_discount_affiliate.html:447
 msgid "BUY ELSA PRO 3 MONTHS"
 msgstr "MUA GÓI 3 THÁNG"
 
-#: templates/vn/new_index_to_discount.html:455
-#: templates/vn/new_index_to_discount.html:1186
+#: templates/vn/new_index_to_discount.html:448
+#: templates/vn/new_index_to_discount.html:1179
+#: templates/vn/new_index_to_discount_affiliate.html:449
 msgid "BUY ELSA PRO 1 MONTH"
 msgstr "MUA GÓI 1 THÁNG"
 
-#: templates/vn/new_index_to_discount.html:457
-#: templates/vn/new_index_to_discount.html:1188
+#: templates/vn/new_index_to_discount.html:450
+#: templates/vn/new_index_to_discount.html:1181
+#: templates/vn/new_index_to_discount_affiliate.html:451
 msgid "BUY ELSA PRO 2 YEARs"
 msgstr "MUA GÓI 2 NĂM"
 
-#: templates/vn/new_index_to_discount.html:463
-#: templates/vn/new_index_to_discount.html:1195
+#: templates/vn/new_index_to_discount.html:456
+#: templates/vn/new_index_to_discount.html:1188
+#: templates/vn/new_index_to_discount_affiliate.html:457
 msgid "ELSA Dictionary"
 msgstr "Từ điển ELSA"
 
-#: templates/vn/new_index_to_discount.html:464
-#: templates/vn/new_index_to_discount.html:1197
+#: templates/vn/new_index_to_discount.html:457
+#: templates/vn/new_index_to_discount.html:1190
+#: templates/vn/new_index_to_discount_affiliate.html:458
 msgid "The lessons are always updated"
 msgstr "Nội dung bài học cập nhật liên tục"
 
-#: templates/vn/new_index_to_discount.html:465
-#: templates/vn/new_index_to_discount.html:1198
+#: templates/vn/new_index_to_discount.html:458
+#: templates/vn/new_index_to_discount.html:1191
+#: templates/vn/new_index_to_discount_affiliate.html:459
 msgid "lessons covering 37 topics"
 msgstr "bài học với 37 chủ đề"
 
-#: templates/vn/new_index_to_discount.html:466
-#: templates/vn/new_index_to_discount.html:1199
+#: templates/vn/new_index_to_discount.html:459
+#: templates/vn/new_index_to_discount.html:1192
+#: templates/vn/new_index_to_discount_affiliate.html:460
 msgid "Individual learning plan"
 msgstr "Lộ trình học cá nhân hoá theo trình độ"
 
-#: templates/vn/new_index_to_discount.html:488
-#: templates/vn/new_index_to_discount.html:1221
-#: templates/vn/new_index_to_discount.html:1249
+#: templates/vn/new_index_to_discount.html:481
+#: templates/vn/new_index_to_discount.html:1214
+#: templates/vn/new_index_to_discount.html:1242
+#: templates/vn/new_index_to_discount_affiliate.html:482
 msgid "FILL IN YOUR INFORMATION TO REGISTER"
 msgstr "NHẬP THÔNG TIN ĐỂ ĐĂNG KÝ"
 
-#: templates/vn/new_index_to_discount.html:489
-#: templates/vn/new_index_to_discount.html:1222
+#: templates/vn/new_index_to_discount.html:482
+#: templates/vn/new_index_to_discount.html:1215
+#: templates/vn/new_index_to_discount_affiliate.html:483
 msgid "name"
 msgstr "Họ tên"
 
-#: templates/vn/new_index_to_discount.html:524
+#: templates/vn/new_index_to_discount.html:517
+#: templates/vn/new_index_to_discount_affiliate.html:517
 msgid "DO YOU KNOW"
 msgstr "BẠN CÓ BIẾT"
 
-#: templates/vn/new_index_to_discount.html:506
+#: templates/vn/new_index_to_discount.html:519
+#: templates/vn/new_index_to_discount_affiliate.html:519
 #| msgid "People with advanced English communication skills have <br/>48%% higher income than those with basic English skills?"
 msgid "People with advanced English communication skills have <br/>48%% higher income than those with basic English skills?"
 msgstr "Nhân sự với trình độ giao tiếp tiếng Anh cao cấp có thu nhập <br/>nhiều hơn 48% so với những người với trình độ tiếng Anh cơ bản?"
 
-#: templates/vn/new_index_to_discount.html:509
-#: templates/vn/new_index_to_discount.html:516
+#: templates/vn/new_index_to_discount.html:522
+#: templates/vn/new_index_to_discount.html:529
+#: templates/vn/new_index_to_discount_affiliate.html:522
+#: templates/vn/new_index_to_discount_affiliate.html:529
 #| msgid "Only 22%% of Vietnamese staff have high English proficiency?"
 msgid "Only 22%% of Vietnamese staff have high English proficiency?"
 msgstr "Chỉ có 22% nhân sự ở Việt Nam có năng lực tiếng Anh cao cấp?"
 
-#: templates/vn/new_index_to_discount.html:513
+#: templates/vn/new_index_to_discount.html:526
+#: templates/vn/new_index_to_discount_affiliate.html:526
 #| msgid "People with advanced English communication skills have 48%% higher income than those with basic English skills?"
 msgid "People with advanced English communication skills have 48%% higher income than those with basic English skills?"
 msgstr "Nhân sự với trình độ giao tiếp tiếng Anh cao cấp có thu nhập <br/>nhiều hơn 48% so với những người với trình độ tiếng Anh cơ bản?"
 
-#: templates/vn/new_index_to_discount.html:520
+#: templates/vn/new_index_to_discount.html:533
+#: templates/vn/new_index_to_discount_affiliate.html:533
 #| msgid "Are you in the 22%%, or in the remaining 78%%?"
 msgid "Are you in the 22%%, or in the remaining 78%%?"
 msgstr "Bạn nằm trong nhóm 22%, hay trong nhóm 78% còn lại?"
 
-#: templates/vn/new_index_to_discount.html:548
+#: templates/vn/new_index_to_discount.html:541
+#: templates/vn/new_index_to_discount_affiliate.html:541
 msgid "YOU ALWAYS"
 msgstr "THƯỜNG XUYÊN"
 
-#: templates/vn/new_index_to_discount.html:554
+#: templates/vn/new_index_to_discount.html:547
+#: templates/vn/new_index_to_discount_affiliate.html:547
 msgid "Feel inferior, uneasy, or embarrassed when it comes to communication in English?"
 msgstr "Tự ti, hồi hộp, hay xấu hổ khi phải giao tiếp bằng tiếng Anh?"
 
-#: templates/vn/new_index_to_discount.html:557
+#: templates/vn/new_index_to_discount.html:550
+#: templates/vn/new_index_to_discount_affiliate.html:550
 msgid "Too busy to commit to a fixed timetable and fee for learning English in a traditional course?"
 msgstr "Quá bận rộn để cam kết thời gian cố định và học phí để học tiếng Anh theo phương pháp truyền thống?"
 
-#: templates/vn/new_index_to_discount.html:560
+#: templates/vn/new_index_to_discount.html:553
+#: templates/vn/new_index_to_discount_affiliate.html:553
 msgid "Fall behind in globalization, miss out on career or business opportunities due to limited English communication?"
 msgstr "Bị bỏ lại phía sau trong xu hướng toàn cầu hoá, đánh mất một số cơ hội nghề nghiệp hoặc kinh doanh do khả năng giao tiếp tiếng Anh còn hạn chế?"
 
-#: templates/vn/new_index_to_discount.html:563
+#: templates/vn/new_index_to_discount.html:556
+#: templates/vn/new_index_to_discount_affiliate.html:556
 msgid "Want to “pack up and go“ but scared of miscommunication while abroad?"
 msgstr "Muốn “xách ba-lô lên và đi” nhưng sợ không giao tiếp được khi ở nước ngoài?"
 
-#: templates/vn/new_index_to_discount.html:571
+#: templates/vn/new_index_to_discount.html:564
+#: templates/vn/new_index_to_discount_affiliate.html:564
 msgid "AND YOU WANT"
 msgstr "VÀ BẠN MUỐN"
 
-#: templates/vn/new_index_to_discount.html:577
+#: templates/vn/new_index_to_discount.html:570
+#: templates/vn/new_index_to_discount_affiliate.html:570
 msgid "Speak English fluently and confidently."
 msgstr "Tự tin nói tiếng Anh “như gió” - vừa rõ vừa hay."
 
-#: templates/vn/new_index_to_discount.html:580
+#: templates/vn/new_index_to_discount.html:573
+#: templates/vn/new_index_to_discount_affiliate.html:573
 msgid "Study anytime, anywhere you like, with optimal cost."
 msgstr "Học lúc mình rảnh, tại bất kể nơi nào mình muốn, với học phí tối ưu nhất."
 
-#: templates/vn/new_index_to_discount.html:583
-#, python-format
+#: templates/vn/new_index_to_discount.html:576
+#: templates/vn/new_index_to_discount_affiliate.html:576
 msgid "Seize promotion opportunities; work for sizable companies or multinational corporations; increase income from 48%% - 100%%; make international sales calls for investment."
 msgstr "Nắm bắt những cơ hội thăng tiến trong sự nghiệp; làm việc cho những công ty lớn hoặc những tập đoàn đa quốc gia; tăng thu nhập từ 48% - 100%; bán hàng hay kêu gọi đầu tư trên toàn cầu."
 
-#: templates/vn/new_index_to_discount.html:586
+#: templates/vn/new_index_to_discount.html:579
+#: templates/vn/new_index_to_discount_affiliate.html:579
 msgid "Travel the world and explore new horizons across the continents."
 msgstr "Vi vu vòng quanh thế giới, tự do khám phá những miền đất mới trên khắp năm châu."
 
-#: templates/vn/new_index_to_discount.html:594
+#: templates/vn/new_index_to_discount.html:587
+#: templates/vn/new_index_to_discount_affiliate.html:587
 msgid "Don't be left behind, fulfill your dream with ELSA Speak!"
 msgstr "Đừng để bị bỏ lại phía sau, hãy thực hiện ước mơ của mình với ELSA Speak!"
 
-#: templates/vn/new_index_to_discount.html:614
-#: templates/vn/new_index_to_discount.html:654
+#: templates/vn/new_index_to_discount.html:607
+#: templates/vn/new_index_to_discount.html:647
+#: templates/vn/new_index_to_discount_affiliate.html:607
+#: templates/vn/new_index_to_discount_affiliate.html:647
 msgid "ABOUT ELSA SPEAK"
 msgstr "ELSA SPEAK LÀ GÌ?"
 
-#: templates/vn/new_index_to_discount.html:616
-#: templates/vn/new_index_to_discount.html:656
+#: templates/vn/new_index_to_discount.html:609
+#: templates/vn/new_index_to_discount.html:649
+#: templates/vn/new_index_to_discount_affiliate.html:609
+#: templates/vn/new_index_to_discount_affiliate.html:649
 msgid "ELSA Speak is the world’s smartest English pronunciation coach that listens to the way language learners pronounce words, sentences or conversations to pinpoint exact errors and provide real-time, accurate feedback on their pronunciation mistakes with specific suggestions on how to improve."
 msgstr "ELSA Speak là ứng dụng học nói và giao tiếp tiếng Anh gần như duy nhất có thể sửa lỗi phát âm chính xác từng âm tiết, đồng thời đưa ra nhận xét tức thì và hướng dẫn sửa lại chuẩn xác."
 
-#: templates/vn/new_index_to_discount.html:629
+#: templates/vn/new_index_to_discount.html:622
+#: templates/vn/new_index_to_discount_affiliate.html:622
 msgid "Powered by proprietary state-of-the-art<br/>Artificial Intelligence (AI) and speech<br/>recognition technology."
 msgstr "​​Công nghệ Trí Tuệ Nhân Tạo (AI) của ELSA là độc quyền được phát triển riêng cho mục đích hướng dẫn người dùng phát âm tiếng Anh."
 
-#: templates/vn/new_index_to_discount.html:644
-#: templates/vn/new_index_to_discount.html:684
+#: templates/vn/new_index_to_discount.html:637
+#: templates/vn/new_index_to_discount.html:677
+#: templates/vn/new_index_to_discount_affiliate.html:637
+#: templates/vn/new_index_to_discount_affiliate.html:677
 msgid "Your 24/7 A.I. English Speaking Coach.<br/>Speak English in short fun dialogues<br/>and get instant feedback."
 msgstr "​​ELSA như là gia sư bản địa trực tuyến của riêng bạn, luôn sẵn sàng giúp bạn luyện tập 24/7 với phản hồi tức thì và hướng dẫn chính xác tuyệt đối."
 
-#: templates/vn/new_index_to_discount.html:669
+#: templates/vn/new_index_to_discount.html:662
+#: templates/vn/new_index_to_discount_affiliate.html:662
 msgid "Powered by proprietary state-of-the-art<br>Artificial Intelligence (AI) and speech<br/>recognition technology."
 msgstr "Công nghệ Trí Tuệ Nhân Tạo (AI) của ELSA là độc quyền được phát triển riêng cho mục đích hướng dẫn người dùng phát âm tiếng Anh."
 
-#: templates/vn/new_index_to_discount.html:697
+#: templates/vn/new_index_to_discount.html:690
+#: templates/vn/new_index_to_discount_affiliate.html:690
 msgid "MEET OUR TEAM"
 msgstr "ELSA ĐƯỢC SÁNG CHẾ BỞI"
 
-#: templates/vn/new_index_to_discount.html:705
+#: templates/vn/new_index_to_discount.html:698
+#: templates/vn/new_index_to_discount_affiliate.html:698
 msgid "Vu Van"
 msgstr "Văn Đinh Hồng Vũ"
 
-#: templates/vn/new_index_to_discount.html:708
+#: templates/vn/new_index_to_discount.html:701
+#: templates/vn/new_index_to_discount_affiliate.html:701
 msgid "Co-Founder & CEO<br/>MBA & M.Ed @ Stanford"
 msgstr "Thạc sỹ Giáo dục & <br/>Quản trị kinh doanh từ Đại học<br/>Stanford"
 
-#: templates/vn/new_index_to_discount.html:716
+#: templates/vn/new_index_to_discount.html:709
+#: templates/vn/new_index_to_discount_affiliate.html:709
 msgid "Xavier Anguera"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:719
+#: templates/vn/new_index_to_discount.html:712
+#: templates/vn/new_index_to_discount_affiliate.html:712
 msgid "Ph.D in Speech Processing;<br/>15+ yrs experience/100+ papers"
 msgstr "Tiến sỹ Công nghệ Xử lý giọng <br/>nói; 15 năm kinh nghiệm đầu <br/>ngành với hơn 100+ công trình <br/>nghiên cứu"
 
-#: templates/vn/new_index_to_discount.html:727
+#: templates/vn/new_index_to_discount.html:720
+#: templates/vn/new_index_to_discount_affiliate.html:720
 msgid "Paul Meier"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:730
+#: templates/vn/new_index_to_discount.html:723
+#: templates/vn/new_index_to_discount_affiliate.html:723
 msgid "World-class accent reduction coach<br/>35+ yrs training executives and Hollywood stars."
 msgstr "Chuyên gia ngôn ngữ, 35+ năm <br/>kinh nghiệm huấn luyện phát âm <br/>cho các nhà quản trị cấp cao & <br/>diễn viên Hollywood"
 
-#: templates/vn/new_index_to_discount.html:737
+#: templates/vn/new_index_to_discount.html:730
+#: templates/vn/new_index_to_discount_affiliate.html:730
 msgid "And top experts from Silicon Valley, Europe & Asia"
 msgstr "Và các chuyên gia hàng đầu đến từ Silicon Valley, Châu Âu & Châu Á"
 
-#: templates/vn/new_index_to_discount.html:746
+#: templates/vn/new_index_to_discount.html:739
+#: templates/vn/new_index_to_discount_affiliate.html:739
 msgid "STUDY PLAN WITH ELSA"
 msgstr "LỘ TRÌNH HỌC VỚI ELSA"
 
-#: templates/vn/new_index_to_discount.html:759
+#: templates/vn/new_index_to_discount.html:752
+#: templates/vn/new_index_to_discount_affiliate.html:752
 msgid "Free entrance test"
 msgstr "Kiểm tra đầu vào miễn phí"
 
-#: templates/vn/new_index_to_discount.html:760
+#: templates/vn/new_index_to_discount.html:753
+#: templates/vn/new_index_to_discount_affiliate.html:753
 msgid "Get your customized learning path"
 msgstr "Thiết lập lộ trình học phù hợp riêng của bạn"
 
-#: templates/vn/new_index_to_discount.html:771
+#: templates/vn/new_index_to_discount.html:764
+#: templates/vn/new_index_to_discount_affiliate.html:764
 msgid "Choose your favorite topic"
 msgstr "Lựa chọn chủ đề yêu thích"
 
-#: templates/vn/new_index_to_discount.html:772
+#: templates/vn/new_index_to_discount.html:765
+#: templates/vn/new_index_to_discount_affiliate.html:765
 msgid "Practice speaking and improving your vocabulary"
 msgstr "Luyện nói theo chỉ dẫn của ELSA"
 
-#: templates/vn/new_index_to_discount.html:783
+#: templates/vn/new_index_to_discount.html:776
+#: templates/vn/new_index_to_discount_affiliate.html:776
 msgid "Ten minutes a day"
 msgstr "Mười phút mỗi ngày"
 
-#: templates/vn/new_index_to_discount.html:784
+#: templates/vn/new_index_to_discount.html:777
+#: templates/vn/new_index_to_discount_affiliate.html:777
 msgid "Repeat step 2, ten minutes a day, at a familiar time frame"
 msgstr "Lặp lại bước 2, mười phút mỗi ngày, vào khung giờ quen thuộc"
 
-#: templates/vn/new_index_to_discount.html:795
+#: templates/vn/new_index_to_discount.html:788
+#: templates/vn/new_index_to_discount_affiliate.html:788
 msgid "ELSA’s dictionary"
 msgstr "Cảm nhận sự tự tin hoàn toàn mới"
 
-#: templates/vn/new_index_to_discount.html:796
+#: templates/vn/new_index_to_discount.html:789
+#: templates/vn/new_index_to_discount_affiliate.html:789
 msgid "Check your pronunciation instantly!"
 msgstr "Nắm bắt những cơ hội thành công hơn trong sự nghiệp!"
 
-#: templates/vn/new_index_to_discount.html:814
+#: templates/vn/new_index_to_discount.html:807
+#: templates/vn/new_index_to_discount_affiliate.html:807
 msgid "Advance your English speaking skill with ELSA everyday!"
 msgstr "Ước mơ nói tiếng Anh hay - trong tầm tay với ELSA mỗi ngày!"
 
-#: templates/vn/new_index_to_discount.html:827
+#: templates/vn/new_index_to_discount.html:820
+#: templates/vn/new_index_to_discount_affiliate.html:820
 msgid "HEAR FROM OUR USERS"
 msgstr "HỌC VIÊN ELSA NÓI GÌ?"
 
-#: templates/vn/new_index_to_discount.html:829
+#: templates/vn/new_index_to_discount.html:822
+#: templates/vn/new_index_to_discount_affiliate.html:822
 msgid "ELSA is currently used daily by 7+ million students, <br/> teachers, schools, and organizations from 101 countries around the world."
 msgstr "ELSA hiện đang được sử dùng hàng ngày bởi hơn 7+ triệu học viên, <br/>giáo viên, trường học, và các tổ chức từ 101 quốc gia trên toàn thế giới."
 
-#: templates/vn/new_index_to_discount.html:832
+#: templates/vn/new_index_to_discount.html:825
+#: templates/vn/new_index_to_discount_affiliate.html:825
 msgid "ELSA is currently used daily by 7+ million students, teachers, schools, and organizations from 101 countries around the world."
 msgstr "ELSA hiện đang được sử dùng hàng ngày bởi hơn 7+ triệu học viên, giáo viên, trường học, và các tổ chức từ 101 quốc gia trên toàn thế giới."
 
-#: templates/vn/new_index_to_discount.html:845
+#: templates/vn/new_index_to_discount.html:838
+#: templates/vn/new_index_to_discount_affiliate.html:838
 msgid "Brand Manager P&G"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:851
+#: templates/vn/new_index_to_discount.html:844
+#: templates/vn/new_index_to_discount_affiliate.html:844
 msgid "ELSA is truly a great app. My speaking skills improve day by day after practicing with ELSA!"
 msgstr "Nó thật sự rất tốt. Khả năng nói tiếng Anh của tôi dần được hoàn thiện mỗi ngày khi dùng ELSA!"
 
-#: templates/vn/new_index_to_discount.html:860
+#: templates/vn/new_index_to_discount.html:853
+#: templates/vn/new_index_to_discount_affiliate.html:853
 msgid "Anh Tran"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:861
+#: templates/vn/new_index_to_discount.html:854
+#: templates/vn/new_index_to_discount_affiliate.html:854
 msgid "Founder DigiSuccess"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:865
+#: templates/vn/new_index_to_discount.html:858
+#: templates/vn/new_index_to_discount_affiliate.html:858
 msgid "AMAZING TECHNOLOGY"
 msgstr "CÔNG NGHỆ TUYỆT VỜI"
 
-#: templates/vn/new_index_to_discount.html:867
+#: templates/vn/new_index_to_discount.html:860
+#: templates/vn/new_index_to_discount_affiliate.html:860
 msgid "I always thought my English was good, but when I tried ELSA, I realized how bad my English was. I like ELSA as it helps me improve my English significantly in an enjoyable way."
 msgstr "Trước giờ tôi cứ nghĩ Tiếng Anh của mình ổn, nhưng khi học thử ELSA, tôi mới biết Tiếng Anh của mình tệ như thế nào. Tôi thích ELSA vì nó giúp tôi cải thiện Tiếng Anh một cách nhanh chóng và thú vị."
 
-#: templates/vn/new_index_to_discount.html:877
+#: templates/vn/new_index_to_discount.html:870
+#: templates/vn/new_index_to_discount_affiliate.html:870
 msgid "Digital Media Specialist, Nestlé"
 msgstr ""
 
-#: templates/vn/new_index_to_discount.html:881
+#: templates/vn/new_index_to_discount.html:874
+#: templates/vn/new_index_to_discount_affiliate.html:874
 msgid "LOVELY, TRENDY AND PERFECT PARTNER"
 msgstr "BẠN ĐỒNG HÀNH, DỄ THƯƠNG, THỜI THƯỢNG VÀ HOÀN HẢO"
 
-#: templates/vn/new_index_to_discount.html:920
+#: templates/vn/new_index_to_discount.html:913
 msgid "SPECIAL OFFER!"
 msgstr "Đăng ký tài khoản học ngay<br/>để nhận tiết kiệm 79%"
 
-#: templates/vn/new_index_to_discount.html:1241
-#: templates/vn/new_index_to_discount.html:1266
-#: templates/vn/new_index_to_discount.html:1280
+#: templates/vn/new_index_to_discount.html:1234
+#: templates/vn/new_index_to_discount.html:1259
+#: templates/vn/new_index_to_discount.html:1273
+#: templates/vn/new_index_to_discount_affiliate.html:907
 msgid "With ELSA Speak, anyone can speak English"
 msgstr "Ước mơ nói tiếng Anh hay - trong tầm tay với ELSA mỗi ngày!"
 
-#: templates/vn/new_index_to_discount.html:1435
+#: templates/vn/new_index_to_discount.html:1428
+#: templates/vn/new_index_to_discount_affiliate.html:1061
 msgid "day"
 msgstr "ngày"
 
-#: templates/vn/new_index_to_discount.html:1436
+#: templates/vn/new_index_to_discount.html:1429
+#: templates/vn/new_index_to_discount_affiliate.html:1062
 msgid "hour"
 msgstr "giờ"
 
-#: templates/vn/new_index_to_discount.html:1437
+#: templates/vn/new_index_to_discount.html:1430
+#: templates/vn/new_index_to_discount_affiliate.html:1063
 msgid "minute"
 msgstr "phút"
 
-#: templates/vn/new_index_to_discount.html:1438
+#: templates/vn/new_index_to_discount.html:1431
+#: templates/vn/new_index_to_discount_affiliate.html:1064
 msgid "second"
 msgstr "giây"
 
@@ -1962,13 +2134,13 @@ msgid "Yes you can. However, please note that for iPad, you still need to downlo
 msgstr "Vâng tất nhiên rồi. Tuy nhiên, hãy lưu ý riêng với iPad, hãy tải ELSA từ iTune store (như iPhone vậy). ELSA chưa hỗ trợ tối đa cho các thiết bị màn hình lớn nên một số"
 
 #: templates/vn/payment/section/discount_button.html:7
-#: templates/vn/quantity_payment/multiple.html:96
+#: templates/vn/quantity_payment/multiple.html:81
 #: templates/vn/quantity_payment/option-1.html:100
 msgid "Input your discount code"
 msgstr "Nhập mã giảm giá"
 
 #: templates/vn/payment/section/discount_button.html:10
-#: templates/vn/quantity_payment/multiple.html:97
+#: templates/vn/quantity_payment/multiple.html:82
 #: templates/vn/quantity_payment/option-1.html:101
 msgid "Apply"
 msgstr "Áp dụng"

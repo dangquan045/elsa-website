@@ -436,7 +436,8 @@ class PayPal(NewPayPal):
 
         response_status, paypal_data = self.get_paypal_data(tx)
         status = request.GET.get('st')
-        if status == 'Pending' or paypal_data.get('payment_status') == 'Pending':
+        # if status == 'Pending' or paypal_data.get('payment_status') == 'Pending':
+        if paypal_data.get('payment_status') == 'Pending':
             if settings.ENVIRON == 'PROD':
                 email.send_mail_async(settings.ADMIN_MAILS,
                                       'Pending Payment',
