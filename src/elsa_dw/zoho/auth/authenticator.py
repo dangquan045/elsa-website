@@ -97,7 +97,7 @@ class OAuthenticator(requests.Session):
 
             if self._access_token is None:
                 if token_expired_in > 0:
-                    logger.info(f"Access token will be expired info {token_expired_in} minutes")
+                    logger.info(f"Access token will be expired after {token_expired_in} minutes")
                     # Save new access_token to persistence
                     try:
                         self.access_token = TokenPersistence().get_token.get("access_token")
@@ -115,7 +115,7 @@ class OAuthenticator(requests.Session):
         # Convert expired time to timestamp
         now = pendulum.now(tz="Asia/Ho_Chi_Minh")
         created_time = now.to_datetime_string()
-        expired_time = now.add(minutes=55).int_timestamp
+        expired_time = now.add(minutes=54).int_timestamp
 
         if self._access_token is not None:
 

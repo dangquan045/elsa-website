@@ -16,13 +16,13 @@ sched = BackgroundScheduler(
             {
                 'apscheduler.executors.default': {
                     'class': 'apscheduler.executors.pool:ThreadPoolExecutor',
-                    'max_workers': '2'
+                    'max_workers': '1'
                 },
                 'apscheduler.jobstores.memory': {
                     'class': 'apscheduler.jobstores.memory:MemoryJobStore',
                 },
                 'apscheduler.job_defaults.coalesce': 'false',
-                'apscheduler.job_defaults.max_instances': '2',
+                'apscheduler.job_defaults.max_instances': '1',
                 'apscheduler.timezone': 'Asia/Ho_Chi_Minh',
             }
         )

@@ -4,7 +4,6 @@ from typing import Union, Tuple
 from . import zoho_fake, zoho_v1
 from elsa_dw.zoho.auth import token_updater
 from elsa_dw.zoho.crm import CRMClient
-from elsa_dw.zoho.commons import crm_exceptions
 from elsa_dw.facebook.ads import FacebookAdsInfo
 from elsa_dw.vilidate_email import remove_vietnamese_accent, validate_email
 
@@ -45,7 +44,7 @@ def create_lead_crm(name, phone, email, lead_source, membership,
                     post_data={},
                     query_dict={},
                     order_info={},
-                    **kwargs):
+                    **kwargs) -> str:
     UNDEFINED_VALUE = "Undefined"
 
     """
@@ -149,15 +148,12 @@ def create_lead_crm(name, phone, email, lead_source, membership,
 def create_chatbot_lead(last_name: str, phone_number: str, email: str,
                         package: str, ad_id: str, source: str,
                         level: str, promotion: str, plugin: str,
-                        ):
+                        ) -> str:
 
     if isinstance(last_name, str):
         last_name = last_name[0:80]
     else:
         raise ValueError("Last_name must be string")
-
-    if phone_number:
-        phone_number = ''.join([phone for phone in phone_number if phone.isdigit()])
 
     if email:
         email = remove_vietnamese_accent(email)
@@ -165,12 +161,12 @@ def create_chatbot_lead(last_name: str, phone_number: str, email: str,
         email = email if validate_email(email) else "noinfo@elsannow.io"
 
     # Mapping Facebook Ads
-    if isinstance(ad_id, str):
-        """
-        Split ad_id from original_ref. E.g: 'ad id: 23844365936110009'
-        """
-        ad_id = ad_id.replace('ad id: ', '')
-        campaign_id, campaign_name, adset_id, adset_name, ads_id, ads_name = _get_ad_info(ad_id)
+    """
+    Split ad_id from original_ref. E.g: 'ad id: 23844365936110009'
+    """
+    _ad_id = ad_id.replace('ad id: ', '')
+    if _ad_id.isdigit():
+        campaign_id, campaign_name, adset_id, adset_name, ads_id, ads_name = _get_ad_info(_ad_id)
     else:
         campaign_id, campaign_name, adset_id, adset_name, ads_id, ads_name = ("",) * 6
 
@@ -264,13 +260,16 @@ def get_client_info(record_id):
 
 
 @fake_zoho
-def get_lead_by_lead_id(lead_id):
-    raise ValueError('Unimplemented')
+def get_lead_by_lead_id(record_id: str):
+    """Returns the informations for single deal by lead id.
+    If the lead has been converted, will search in Converted Leads Module"""
+    return crm_client.leads.get_lead(record_id=record_id)
 
 
 @fake_zoho
 def get_deal_from_deal_zoho(record_id):
-    raise ValueError('Unimplemented')
+    """Returns the informations for single deal by deal id"""
+    return crm_client.deals.get_deal(record_id=record_id)
 
 
 def get_lead_from_deal_zoho(record_id='', deal_info={}):
