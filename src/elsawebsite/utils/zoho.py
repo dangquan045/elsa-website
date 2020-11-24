@@ -260,16 +260,13 @@ def get_client_info(record_id):
 
 
 @fake_zoho
-def get_lead_by_lead_id(record_id: str):
-    """Returns the informations for single deal by lead id.
-    If the lead has been converted, will search in Converted Leads Module"""
-    return crm_client.leads.get_lead(record_id=record_id)
+def get_lead_by_lead_id(lead_id):
+    raise ValueError('Unimplemented')
 
 
 @fake_zoho
 def get_deal_from_deal_zoho(record_id):
-    """Returns the informations for single deal by deal id"""
-    return crm_client.deals.get_deal(record_id=record_id)
+    raise ValueError('Unimplemented')
 
 
 def get_lead_from_deal_zoho(record_id='', deal_info={}):
