@@ -1341,6 +1341,9 @@ msgstr "MUA GÓI TRỌN ĐỜI"
 msgid "Purchase 1-year pack"
 msgstr "MUA GÓI 1 NĂM"
 
+msgid "claim my gift"
+msgstr "NHẬN QUÀ"
+
 #: templates/promo_campaigns/elsa-pro-thankgiving.html:251
 #: templates/promo_campaigns/elsa-pro.html:314
 #, python-format

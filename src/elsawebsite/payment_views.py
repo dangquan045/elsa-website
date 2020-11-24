@@ -234,7 +234,8 @@ class NewPayPal(BasePaymentView):
         if len(list(voucher_dict.keys())) > 1:
             voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
         else:
-            voucher_list = self.list_from_dict(voucher_dict)
+            voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
+            # voucher_list = self.list_from_dict(voucher_dict)
 
         self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, discount_code,
                               membership)
@@ -733,7 +734,8 @@ class PayooNotify(BasePaymentViewVN):
                     if len(list(voucher_dict.keys())) > 1:
                         voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
                     else:
-                        voucher_list = self.list_from_dict(voucher_dict)
+                        voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
+                        # voucher_list = self.list_from_dict(voucher_dict)
                     self.post_to_dynamodb(order_no, discount_percent, voucher_list, customer_email, str(discount_code),
                                           str(membership))
                     self.post_to_rev_tracking(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
@@ -930,7 +932,8 @@ class MomoReturn(BasePaymentViewVN):
                 if len(list(voucher_dict.keys())) > 1:
                     voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
                 else:
-                    voucher_list = self.list_from_dict(voucher_dict)
+                    voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
+                    # voucher_list = self.list_from_dict(voucher_dict)
                 self.post_to_dynamodb(order_id, discount_percent, voucher_list, customer_email, str(discount_code),
                                       str(membership))
                 self.post_to_rev_tracking(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
@@ -1011,7 +1014,8 @@ class PaymentFix(BasePaymentViewVN):
             if len(list(voucher_dict.keys())) > 1:
                 voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
             else:
-                voucher_list = self.list_from_dict(voucher_dict)
+                voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
+                # voucher_list = self.list_from_dict(voucher_dict)
             self.post_to_dynamodb(order_id, discount_percent, voucher_list, customer_email, str(discount_code),
                                   str(membership))
             self.post_to_rev_tracking(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
@@ -1316,7 +1320,8 @@ class PaypalFix(NewPayPal):
         if len(list(voucher_dict.keys())) > 1:
             voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
         else:
-            voucher_list = self.list_from_dict(voucher_dict)
+            voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
+            # voucher_list = self.list_from_dict(voucher_dict)
 
         self.post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, discount_code,
                               membership)
