@@ -294,13 +294,18 @@
                     <div class="{%if hide_lifetime %}hide {%endif%}col-12 col-lg-6 order-lg-2 order-1 package_lifetime_membership">
 
                         <div class="item item-2 item-highlighted bg-white wow fadeInUp">
+                                {% if prices.discount_percent.lifetime_membership %}
                                 <div class="elsa-sale-badge elsa-sale-badge-left font-weight-bold text-uppercase bg-success">
-                                        <span class="rate"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">{{prices.discount_percent.lifetime_membership}}%</font></font></span>
+                                        <span class="rate">
+                                            <font style="vertical-align: inherit;">
+                                            <font style="vertical-align: inherit;">{{prices.discount_percent.lifetime_membership}}%</font>
+                                        </font></span>
                                         <font style="vertical-align: inherit;">
                                 <font style="vertical-align: inherit;">
                                     オフ
                                     </font></font>
                                 </div>
+                                {%endif%}
                                     <div class="elsa-pricing-info" style="background: url({{extra_info.lifetime_background}}); background-position: center center; background-size: cover;">
                                         <div class="tagline text-warning font-weight-bold text-uppercase flash animated infinite slow"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">
                                             おすすめ	!
@@ -311,9 +316,11 @@
                                         <div class="sale-price text-success font-weight-bold"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">
                                             ¥ {{prices.discount_prices.lifetime_membership}}
                                         </font></font></div>
+                                        {% if prices.discount_percent.lifetime_membership %}
                                         <div class="original-price text-line-through text-secondary"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">
                                                 ¥ {{prices.base_prices.lifetime_membership}}
                                         </font></font></div>
+                                        {%endif%}
                                         <div class="cta">
                                                 <a href="javascript:;" data-type="lifetime_membership" class="select-plan btn btn-cta btn-success btn-block btn-lg-smaller text-uppercase font-weight-bold"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">
                                                         永久会員プランの購入
@@ -331,12 +338,14 @@
                             {%endif%}
 
                             <div class="item item-3 bg-white wow fadeInRight" data-wow-delay="0.5s">
+                                {% if prices.discount_percent.one_year_credit %}
                                 <div class="elsa-sale-badge font-weight-bold text-uppercase bg-info">
                                         
                                         <span class="rate">{{prices.discount_percent.one_year_credit}}%</span>
                                         オフ
                                         
                                 </div>
+                                {%endif%}
                                 <div class="elsa-pricing-info">
                                         <div class="name text-dark font-weight-semibold"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">
                                             ELSA PRO<br>年間会員
@@ -344,9 +353,11 @@
                                         <div class="sale-price text-info font-weight-bold"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">
                                             ¥ {{prices.discount_prices.one_year_credit}}
                                         </font></font></div>
+                                        {% if prices.discount_percent.one_year_credit %}
                                         <div class="original-price text-line-through text-secondary"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">
                                             ¥ {{prices.base_prices.one_year_credit}}
                                         </font></font></div>
+                                        {%endif%}
                                         <div class="cta">
                                                 <a href="javascript:;" data-type="one_year_credit" class="select-plan btn btn-cta btn-info btn-block btn-lg-smaller text-uppercase font-weight-bold"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">
                                                  年間プランの購入
@@ -611,14 +622,17 @@
                                     <div class="price clearfix">
 
                                         <span class="sale-price text-success font-weight-bold float-left mr-2">¥ {{prices.discount_prices.lifetime_membership}}</span>
+                                        {% if prices.discount_percent.lifetime_membership %}
                                         <span class="original-price text-secondary text-line-through float-left">¥ {{prices.base_prices.lifetime_membership}}</span>
-
+                                        {%endif%}
                                     </div>
+                                    {% if prices.discount_percent.lifetime_membership %}
                                     <div class="text font-weight-semibold mt-1">
                                        
                                         <span class="text-success"> {{prices.discount_percent.lifetime_membership}}%</span>
                                         セール
                                     </div>
+                                    {%endif%}
                                 </a>
                             </div>
                             {%endif%}
@@ -634,15 +648,18 @@
                                     <h4 class="subtitle font-weight-semibold mb-2">ELSA PRO 年間会員</h4>
                                     <div class="price clearfix">
                                         <span class="sale-price text-info font-weight-bold float-left mr-2">¥ {{prices.discount_prices.one_year_credit}}</span>
+                                        {% if prices.discount_percent.one_year_credit %}
                                         <span class="original-price text-secondary text-line-through float-left">
 										¥ {{prices.base_prices.one_year_credit}}</span>
-
+                                        {%endif%}
                                     </div>
+                                    {% if prices.discount_percent.one_year_credit %}
                                     <div class="text font-weight-semibold mt-1">
                                          
                                         <span class="text-info"> {{prices.discount_percent.one_year_credit}}%</span>
                                         セール
                                     </div>
+                                    {%endif%}
                                 </a>
                             </div>
                         </div>
