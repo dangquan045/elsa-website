@@ -162,7 +162,11 @@ class DiscountSecond:
                 return
             else:
                 unique_code = price_reducing_second_code
-                discount_code, is_used, is_using = UniqueDiscountCode.get_dicount(unique_code)
+                _ = UniqueDiscountCode.get_dicount(unique_code)
+                if _:
+                    discount_code, is_used, is_using = _
+                else:
+                    return
 
         if not used and (is_used or is_using):
             self.code = None
