@@ -51,7 +51,10 @@ class TokenPersistence:
                                       value=msgpack.packb(dict_obj))
 
     def _get_token_from_redis(self) -> dict:
-        o = mem_cache_handle().get(name=self.persistence_name)
+        try:
+            o = mem_cache_handle().get(name=self.persistence_name)
+        except:
+            o = None
         if o is not None:
             return msgpack.unpackb(o)
         else:

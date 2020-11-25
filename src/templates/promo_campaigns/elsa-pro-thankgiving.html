@@ -163,7 +163,8 @@
             {% with hide_lifetime='true' %}
             <div class="elsa-pricing text-center">
                 <div class="row no-gutters">
-
+                    {%if hide_lifetime %}
+                    {%else%}
                     <div class="{%if hide_lifetime %}hide {%endif%}col-12 col-lg-6 order-lg-2 order-1 package_lifetime_membership">
                         <div class="item item-2 item-highlighted bg-white wow fadeInUp">
                             {% if prices.discount_percent.lifetime_membership %}
@@ -201,6 +202,7 @@
                         </div>
 
                     </div>
+                    {%endif%}
                     {%if hide_lifetime %}
                     <div class="col-10 offset-1 col-sm-8 offset-sm-2 col-md-6 offset-md-3 package_one_year_credit">
                         {%else%}
@@ -375,7 +377,7 @@
 
                         </div>
                         <a href="{%if country == 'VN'%}javascript:;{%else%}#js-elsa-upgrade{%endif%}"
-                            {%if country == 'VN'%}onclick="payment.step1()" {%endif%} data-toggle="modal"
+                            {%if country == 'VN'%}onclick="payment.step1(1)" {%endif%} data-toggle="modal"
                             class="btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp"
                             data-wow-delay="0.5s">{% trans "Upgrade to ELSA PRO"%}</a>
                     </div>
@@ -440,8 +442,10 @@
                         <h3 class="title font-weight-semibold"> {% trans 'Select the ELSA PRO package'%}</h3>
                         <div class="elsa-plan-chooser row" id="js-elsa-plan">
                             {% with hide_lifetime='true' %}
+                            {%if hide_lifetime %}
+                            {%else%}
                             <div class="{%if hide_lifetime %}hide {%endif%}col-12 col-md-6">
-                                <a class="item item-success active" href="javascript:;" data-type="lifetime_membership"
+                                <a class="item item-success {%if hide_lifetime %}{% else %} active {%endif%}" href="javascript:;" data-type="lifetime_membership"
                                     {%if country == 'VN'%}onclick="payment.step1()"
                                     {%else%}onclick="selectPackage('life_time')" {%endif%}>
                                     <div class="plan-checkbox">
@@ -470,8 +474,9 @@
                                     {%endif%}
                                 </a>
                             </div>
+                            {%endif%}
                             <div class="col-12 col-md-{%if hide_lifetime %}12{%else%}6{%endif%}">
-                                <a class="item item-info" href="javascript:;" data-type="one_year_credit"
+                                <a class="item item-info {%if hide_lifetime %}active{%endif%}" href="javascript:;" data-type="one_year_credit"
                                     {%if country == 'VN'%}onclick="payment.step1(1)"
                                     {%else%}onclick="selectPackage('one_year')" {%endif%}>
                                     <div class="plan-checkbox">
