@@ -456,7 +456,8 @@
                                     </tr>
                                     <tr>
                                         <th scope="row">{% trans 'Membership to give'%}:</th>
-                                        <td class="text-line-through">{{prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency}}</td>
+                                        <td><span class="text-line-through">{{prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency}}</span><span class="text-success">({% trans '1 year free'%})</span></td>
+
                                     </tr>
                                     </tbody>
                                     <tfoot style="border-top: solid 2px black;">
@@ -510,7 +511,7 @@
                                     <div class="plan-checkbox">
                                         <i class="elsa-icon icon-check"></i>
                                     </div>
-                                    <h4 class="subtitle font-weight-semibold mb-2">2 {% trans 'ELSA PRO pack for 1-year'%}
+                                    <h4 class="subtitle font-weight-semibold mb-2">{% trans '2 annual ELSA Pro membership'%}
                                     </h4>
                                     <div class="price clearfix">
 

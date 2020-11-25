@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-11-24 14:25+0000\n"
+"POT-Creation-Date: 2020-11-25 09:51+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1290,179 +1290,197 @@ msgstr ""
 msgid "(GMT+7) 9:00 - 18:00 Monday to Friday"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-thankgiving-jp.html:282
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:156
+#: templates/promo_campaigns/elsa-pro-thankgiving-jp.html:286
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:160
 msgid "Buy 1 year, Get 1 year Free"
 msgstr "Mua Một Tặng Một Miễn Phí"
 
-#: templates/promo_campaigns/elsa-pro-thankgiving-jp.html:283
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:157
+#: templates/promo_campaigns/elsa-pro-thankgiving-jp.html:287
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:161
 msgid "Give the gift of ELSA Pro"
 msgstr "Tặng ELSA Pro Dịp Lễ Này"
 
-#: templates/promo_campaigns/elsa-pro-thankgiving-jp.html:298
-#: templates/promo_campaigns/elsa-pro-thankgiving-jp.html:336
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:172
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:213
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:177
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:219
 #: templates/promo_campaigns/elsa-pro.html:194
 #: templates/promo_campaigns/elsa-pro.html:257
 msgid "Discount"
 msgstr "Giảm"
 
-#: templates/promo_campaigns/elsa-pro-thankgiving-jp.html:306
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:180
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:185
 #: templates/promo_campaigns/elsa-pro.html:202
 msgid "Favorite pack"
 msgstr "GÓI PHỔ BIẾN NHẤT"
 
-#: templates/promo_campaigns/elsa-pro-thankgiving-jp.html:309
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:183
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:450
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:188
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:484
 #: templates/promo_campaigns/elsa-pro.html:205
 #: templates/promo_campaigns/elsa-pro.html:513
 msgid "ELSA PRO pack for lifetime"
 msgstr "Gói ELSA PRO/Không giới hạn"
 
-#: templates/promo_campaigns/elsa-pro-thankgiving-jp.html:344
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:221
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:479
-#: templates/promo_campaigns/elsa-pro.html:265
-#: templates/promo_campaigns/elsa-pro.html:542
-msgid "ELSA PRO pack for 1-year"
-msgstr "Gói ELSA PRO/1 năm"
-
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:197
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:202
 #: templates/promo_campaigns/elsa-pro.html:219
 msgid "Purchase lifetime pack"
 msgstr "MUA GÓI TRỌN ĐỜI"
 
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:235
-#: templates/promo_campaigns/elsa-pro.html:279
-msgid "Purchase 1-year pack"
-msgstr "MUA GÓI 1 NĂM"
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:227
+msgid "Limited Time Only!"
+msgstr "Thời gian khuyến mãi có hạn!"
 
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:230
+msgid "2 annual ELSA Pro membership"
+msgstr "2 Gói Học 1 Năm"
+
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:243
 msgid "claim my gift"
 msgstr "NHẬN QUÀ"
 
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:251
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:259
 #: templates/promo_campaigns/elsa-pro.html:314
 #, python-format
 msgid "Learn English 100%% more effectively with ELSA PRO"
 msgstr "Học tiếng anh 100%% hiệu quả với ELSA PRO"
 
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:254
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:262
 #: templates/promo_campaigns/elsa-pro.html:317
 msgid "With ELSA PRO, we help you pronounce <span class=\"font-weight-semibold\">words better</span>, people <span class=\"font-weight-semibold\">understand you better</span>, bring you more<span class=\"font-weight-semibold\"> confidence</span>."
 msgstr "Với ELSA PRO, chúng tôi giúp bạn phát âm <span class=\"font-weight-semibold\">từ vựng tốt hơn</span>, mọi người <span class=\"font-weight-semibold\">hiểu bạn hơn</span>, mang đến cho bạn <span class=\"font-weight-semibold\">sự tự tin</span>."
 
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:260
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:268
 #: templates/promo_campaigns/elsa-pro.html:323
 msgid "Upgrade now"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:266
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:274
 #: templates/promo_campaigns/elsa-pro.html:329
 msgid "Functions"
 msgstr "Tính năng"
 
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:267
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:275
 #: templates/promo_campaigns/elsa-pro.html:330
 msgid "Free"
 msgstr "Miễn Phí"
 
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:268
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:276
 #: templates/promo_campaigns/elsa-pro.html:331
 msgid "PRO"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:273
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:281
 #: templates/promo_campaigns/elsa-pro.html:227
 #: templates/promo_campaigns/elsa-pro.html:286
 #: templates/promo_campaigns/elsa-pro.html:336
 msgid "Elsa dictionary"
 msgstr "Từ điển ELSA"
 
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:283
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:291
 #: templates/promo_campaigns/elsa-pro.html:231
 #: templates/promo_campaigns/elsa-pro.html:290
 #: templates/promo_campaigns/elsa-pro.html:346
 msgid "Lessons' contents are updated constantly"
 msgstr "Nội dung bài học cập nhật liên tục"
 
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:293
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:301
 #: templates/promo_campaigns/elsa-pro.html:356
 msgid "Lessons"
 msgstr " Bài học thú vị"
 
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:310
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:318
 #: templates/promo_campaigns/elsa-pro.html:373
 msgid "Pronounce<br /> more clearly"
 msgstr "Phát âm <br/> rõ hơn"
 
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:319
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:327
 #: templates/promo_campaigns/elsa-pro.html:382
 msgid "Easier<br /> to talk"
 msgstr "Nói chuyện <br /> dễ dàng hơn"
 
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:328
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:336
 #: templates/promo_campaigns/elsa-pro.html:391
 msgid "More confident"
 msgstr "<br/> Tự tin hơn"
 
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:348
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:356
 #: templates/promo_campaigns/elsa-pro.html:411
 msgid "Activate Elsa code"
 msgstr "Kích Hoạt Mã Code Elsa"
 
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:380
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:388
 #: templates/promo_campaigns/elsa-pro.html:132
 #: templates/promo_campaigns/elsa-pro.html:443
 msgid "Upgrade to ELSA PRO"
 msgstr "NÂNG CẤP ELSA PRO"
 
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:397
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:405
 #: templates/promo_campaigns/elsa-pro.html:460
 msgid "Practice your pronunciation more easily"
 msgstr "Luyện phát âm dễ dàng"
 
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:398
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:406
 #: templates/promo_campaigns/elsa-pro.html:461
 msgid "100%% accurately with Elsa Speak"
 msgstr "chính xác hơn 100% với Elsa Speak"
 
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:440
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:448
 #: templates/promo_campaigns/elsa-pro.html:503
 msgid "Select the ELSA PRO package"
 msgstr "Chọn gói học"
 
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:454
+msgid "Annual Membership"
+msgstr "Gói ELSA PRO 1 năm"
+
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:458
+msgid "Membership to give"
+msgstr "Gói ELSA PRO 1 năm dành tặng"
+
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:459
+msgid "1 year free"
+msgstr "Miễn phí một năm"
+
 #: templates/promo_campaigns/elsa-pro-thankgiving.html:465
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:496
+msgid "Total billed today"
+msgstr "Tổng tiền thanh toán"
+
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:465
+msgid "Plus applicable taxes"
+msgstr "Đã bao gồm thuế"
+
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:499
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:529
 #: templates/promo_campaigns/elsa-pro.html:528
 #: templates/promo_campaigns/elsa-pro.html:559
 msgid "Saving"
 msgstr "Giảm"
 
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:509
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:514
+#: templates/promo_campaigns/elsa-pro.html:265
+#: templates/promo_campaigns/elsa-pro.html:542
+msgid "ELSA PRO pack for 1-year"
+msgstr ""
+
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:543
 #: templates/promo_campaigns/elsa-pro.html:572
 msgid "Pay with PayPal"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:517
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:551
 #: templates/promo_campaigns/elsa-pro.html:580
 msgid "Please don't refresh the page after you make your purchase"
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:522
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:556
 #: templates/promo_campaigns/elsa-pro.html:585
 msgid "Note: For payment transfer over the weekend, due to bank closure, Elsa can only receive the payment on Monday. Please expect to receive your activation code by 2pm Monday at the latest."
 msgstr ""
 
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:555
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:589
 #: templates/promo_campaigns/elsa-pro.html:618
 msgid "Elsa Speak"
 msgstr "Học Tiếng Anh cùng ELSA"
 
-#: templates/promo_campaigns/elsa-pro-thankgiving.html:566
+#: templates/promo_campaigns/elsa-pro-thankgiving.html:600
 #: templates/promo_campaigns/elsa-pro.html:629
 msgid "Support"
 msgstr "Hỗ trợ"
@@ -1495,6 +1513,10 @@ msgstr "Giây"
 #: templates/promo_campaigns/elsa-pro.html:294
 msgid "lessons"
 msgstr " bài học"
+
+#: templates/promo_campaigns/elsa-pro.html:279
+msgid "Purchase 1-year pack"
+msgstr "MUA GÓI 1 NĂM"
 
 #: templates/vn/new_index_to_discount.html:113
 #: templates/vn/new_index_to_discount_affiliate.html:115
