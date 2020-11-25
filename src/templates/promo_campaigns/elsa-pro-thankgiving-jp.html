@@ -26,6 +26,7 @@
     <title>英語の発音コーチアプリ ELSAのご紹介</title>
 
     <link rel="canonical" href="https://elsaspeak.com{{request.path}}" />
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
     <link rel="stylesheet" href="{% static 'assets/v2/styles/style.css' %}?t=1539184848">
     <link rel="stylesheet" href="{% static 'assets/v2/styles/custom.css' %}?t=1539767778">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
@@ -273,6 +274,9 @@
             display: block!important;
         }
     }
+    .elsa-modal .modal-body {
+            padding: 5vw 8vw;
+        }
 </style>
 </head>
 
@@ -336,7 +340,7 @@
                         {%else%}
                         <div class="col-12 col-lg-6 order-lg-3 order-2 package_one_year_credit">
                             {%endif%}
-
+                            
                             <div class="item item-3 bg-white wow fadeInRight" data-wow-delay="0.5s">
                                 {% if prices.discount_percent.one_year_credit %}
                                 <div class="elsa-sale-badge font-weight-bold text-uppercase bg-info">
@@ -347,17 +351,18 @@
                                 </div>
                                 {%endif%}
                                 <div class="elsa-pricing-info">
+                                    <div class="name text-danger font-weight-semibold">
+                                        期間限定セール
+                                    </div>
                                         <div class="name text-dark font-weight-semibold"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">
-                                            ELSA PRO<br>年間会員
+                                            ELSA PRO<br>年間会員 2年分
                                         </font></font></div>
                                         <div class="sale-price text-info font-weight-bold"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">
-                                            ¥ {{prices.discount_prices.one_year_credit}}
+                                            {{prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }}
                                         </font></font></div>
-                                        {% if prices.discount_percent.one_year_credit %}
                                         <div class="original-price text-line-through text-secondary"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">
-                                            ¥ {{prices.base_prices.one_year_credit}}
+                                            {{prices.base_prices.one_year_credit|mul:2|intcomma:False|currency:prices.currency}}
                                         </font></font></div>
-                                        {%endif%}
                                         <div class="cta">
                                                 <a href="javascript:;" data-type="one_year_credit" class="select-plan btn btn-cta btn-info btn-block btn-lg-smaller text-uppercase font-weight-bold"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">
                                                  年間プランの購入
@@ -608,9 +613,31 @@
                         <i class="elsa-icon icon-close"></i>
                     </button>
                     <div class="elsa-upgrade-container">
-                        <h3 class="title font-weight-semibold">ELSA PROの会員を選んでください</h3>
-                        {% with hide_lifetime='true' %}
-                        <div class="elsa-plan-chooser row" id="js-elsa-plan">
+                        <!-- <h3 class="title font-weight-semibold">ELSA PROの会員を選んでください</h3> -->
+                        <div class="elsa-plan-shopping-cart mt-4" id="js-elsa-plan">
+                            <div class="col-12" style="border: solid 2px black">
+                                <table class="table table-borderless">
+                                    <tbody>
+                                    <tr>
+                                        <th scope="row">年間会員:</th>
+                                        <td>{{prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency}}</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">年間会員のプレゼント:</th>
+                                        <td><span class="text-line-through">{{prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency}}</span><span class="text-success">(年間会員一年分無料)</span></td>
+                                    </tr>
+                                    </tbody>
+                                    <tfoot style="border-top: solid 2px black;">
+                                        <tr>
+                                        <th scope="col">お支払い合計: <br> (税抜き価格)</th>
+                                        <th scope="col">{{prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency}}</td></th>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="hide elsa-plan-chooser row" id="js-elsa-plan">
+                            {% with hide_lifetime='true' %}
                             {%if hide_lifetime %}
                             {%else%}
                             <div class="{%if hide_lifetime %}hide {%endif%} col-12 col-md-6">
@@ -662,8 +689,9 @@
                                     {%endif%}
                                 </a>
                             </div>
+                            {% endwith %}
                         </div>
-                        {% endwith %}
+                        
                         <div class="clearfix mt-4"></div>
                         <!-- <div class="elsa-payment-method" id="elsa-payment-method">
                             <div class="card elsa-card">

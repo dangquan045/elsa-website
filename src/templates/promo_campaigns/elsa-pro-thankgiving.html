@@ -23,7 +23,8 @@
     <link rel="stylesheet" href="{% static "assets/v2/styles/style.css" %}?t=1539184848">
     <link rel="stylesheet" href="{% static "assets/v2/styles/custom.css" %}?t=1539767778">
     {%else%}
-    <link rel="stylesheet" href="{% static "assets/v2/styles/bootstrap.css" %}">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
     <link rel="stylesheet" href="{% static "assets/v2/styles/style.css" %}">
     <!-- <link rel="stylesheet" href="{% static "assets/v2/styles/countdown.css" %}"> -->
     {%endif%}
@@ -146,6 +147,9 @@
                 display: block!important;
             }
         }
+        .elsa-modal .modal-body {
+            padding: 5vw 8vw;
+        }
     </style>
 
 </head>
@@ -219,17 +223,19 @@
                                 </div>
                                 {% endif %}
                                 <div class="elsa-pricing-info">
+                                    <div class="name text-danger font-weight-semibold">
+                                        {% trans 'Limited Time Only!'%}
+                                    </div>
                                     <div class="name text-dark font-weight-semibold">
-                                        {% trans 'ELSA PRO pack for 1-year'%}
+                                        {% trans '2 annual ELSA Pro membership'%}
                                     </div>
                                     <div class="sale-price text-info font-weight-bold">
                                         {{prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }}
                                     </div>
-                                    {% if prices.discount_percent.one_year_credit %}
+
                                     <div class="original-price text-line-through text-secondary">
-                                        {{prices.base_prices.one_year_credit|intcomma:False|currency:prices.currency}}
+                                        {{prices.base_prices.one_year_credit|mul:2|intcomma:False|currency:prices.currency}}
                                     </div>
-                                    {% endif %}
                                     <div class="cta">
                                         <a href="javascript:;" data-type="one_year_credit"
                                             {%if country == 'VN'%}onclick="payment.step1(1)"{%else%}onclick="selectPackage('one_year')"{%endif%}
@@ -439,8 +445,30 @@
                         <i class="elsa-icon icon-close"></i>
                     </button>
                     <div class="elsa-upgrade-container">
-                        <h3 class="title font-weight-semibold"> {% trans 'Select the ELSA PRO package'%}</h3>
-                        <div class="elsa-plan-chooser row" id="js-elsa-plan">
+                        <!-- <h3 class="title font-weight-semibold"> {% trans 'Select the ELSA PRO package'%}</h3> -->
+                        <div class="elsa-plan-shopping-cart mt-4" id="js-elsa-plan">
+                            <div class="col-12" style="border: solid 2px black">
+                                <table class="table table-borderless">
+                                    <tbody>
+                                    <tr>
+                                        <th scope="row">{% trans 'Annual Membership'%}:</th>
+                                        <td>{{prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency}}</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">{% trans 'Membership to give'%}:</th>
+                                        <td class="text-line-through">{{prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency}}</td>
+                                    </tr>
+                                    </tbody>
+                                    <tfoot style="border-top: solid 2px black;">
+                                        <tr>
+                                        <th scope="col">{% trans 'Total billed today'%}: <br> ({% trans 'Plus applicable taxes'%})</th>
+                                        <th scope="col">{{prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency}}</td></th>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="hide elsa-plan-chooser row" id="js-elsa-plan">
                             {% with hide_lifetime='true' %}
                             {%if hide_lifetime %}
                             {%else%}
@@ -482,19 +510,17 @@
                                     <div class="plan-checkbox">
                                         <i class="elsa-icon icon-check"></i>
                                     </div>
-                                    <h4 class="subtitle font-weight-semibold mb-2">{% trans 'ELSA PRO pack for 1-year'%}
+                                    <h4 class="subtitle font-weight-semibold mb-2">2 {% trans 'ELSA PRO pack for 1-year'%}
                                     </h4>
                                     <div class="price clearfix">
 
                                         <span class="sale-price text-info font-weight-bold float-left mr-2">
                                             {{prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency}}
                                         </span>
-                                        {% if prices.discount_percent.one_year_credit %}
 
                                         <span class="original-price text-secondary text-line-through float-left">
-                                            {{prices.base_prices.one_year_credit|intcomma:False|currency:prices.currency}}
+                                            {{prices.base_prices.one_year_credit|mul:2|intcomma:False|currency:prices.currency}}
                                         </span>
-                                        {%endif%}
 
                                     </div>
                                     {% if prices.discount_percent.one_year_credit %}
@@ -520,8 +546,8 @@
                                 </a>
                             </div>
                             <div class="hint">
-                                <span
-                                    class="text-danger">*</span>{% trans "Please don't refresh the page after you make your purchase"%}
+                                <span class="text-danger">*</span>
+                                {% trans "Please don't refresh the page after you make your purchase"%}
                             </div>
                         </div>
                         <div class="hint">
