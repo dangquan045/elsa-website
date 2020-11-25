@@ -696,15 +696,18 @@ class ChatBotView(BaseLeadView):
                 return HttpResponse(json.dumps(
                     {'msg': "invalid hash"}), content_type='application/json', status=401)
             data = request.POST.dict()
+            logger.info(f"[INVESTIGATE]_1:::: {data}")
             if not data:
                 try:
                     data = json.loads(request.body.decode('utf-8'))
+                    logger.info(f"[INVESTIGATE]_2:::: {data}")
                 except:
                     logger.warning('/api/integration-chatbot :: No data found')
                     return HttpResponse(json.dumps(
                         {'msg': "missing data"}), content_type='application/json', status=400)
             try:
                 """data require to have key 'messenger_user_id"""
+                logger.info(f"[INVESTIGATE]_3:::: {data}")
                 if not data['messenger_user_id']:
                     raise KeyError('messenger_user_id')
 
