@@ -569,7 +569,8 @@ class BasePaymentViewVN(MultiMembership, BasePaymentView):
     method = 'payoo'
     currency = 'vnd'
 
-    def gen_voucher_list(self, membership, quantity, discount_percent, discount_code, amt, price_reducing_code='', method='momo/payoo', lead_source=''):
+    def gen_voucher_list(self, membership, quantity, discount_percent, discount_code, amt,
+                         price_reducing_code='', method='momo/payoo', lead_source=''):
         voucher_list = {}
         code = None
         if price_reducing_code:
@@ -579,7 +580,6 @@ class BasePaymentViewVN(MultiMembership, BasePaymentView):
         memberships = self.break_memberships(membership)
         total_amt = 0
         total_quantity = 0
-        discount_payoo_momo = 0
         for name in memberships:
             if method == 'cod':
                 vn_amount_order = amt
@@ -589,16 +589,11 @@ class BasePaymentViewVN(MultiMembership, BasePaymentView):
                 if code:
                     vn_amount_order = round(code.apply_discount(vn_amount_order, name)[name])
             total_amt += vn_amount_order * memberships[name]
-            # if name in ('one_year_credit', 'lifetime_membership'):
-            #     if discount_payoo_momo == 0:
-            #         discount_payoo_momo = -30000
-            #         total_amt += discount_payoo_momo
-            #         vn_amount_order += discount_payoo_momo
-
             total_quantity += memberships[name]
             usd_amount_order = self.convert_to_usd(vn_amount_order, 'vnd')
-            voucher_list.update(voucher_util.gen_voucher_list(name, memberships[name],
-                                                              discount_percent, discount_code, usd_amount_order))
+            voucher_list.update(BasePaymentView.gen_voucher_list(name, memberships[name],
+                                                                 discount_percent, discount_code,
+                                                                 usd_amount_order, method=method))
         try:
             if self.convert_to_usd(total_amt, 'vnd') != float(amt):
                 logger.warning(f'VN - generate voucher - amount of money: {amt} usd != {total_amt} vnd'
