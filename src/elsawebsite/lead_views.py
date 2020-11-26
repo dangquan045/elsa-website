@@ -795,7 +795,7 @@ class ChatbotPayment(DiscountAPI):
             # 'name': request.GET.get('name', ''),
             'name': str(request.GET.get('last_name', '')) + ' ' + str(request.GET.get('first_name', '')),
             'email': request.GET.get('email', ''),
-            'phone': request.GET.get('phone_number', ''),
+            'phone': request.GET.get('phone_number', 'phone'),
             'currency': request.GET.get('currency', 'vnd').lower(),
             'crm_id': request.GET.get('crm_id', ''),
             'lead_id': request.GET.get('crm_id', ''),  # for ChatbotLead
@@ -814,6 +814,7 @@ class ChatbotPayment(DiscountAPI):
             logger.info(f"[INVESTIGATE]_2{__class__.__name__}:::: {data}")# for payment url
         else:
             _phone = data['phone']
+            phone = None
             if _phone:
                 phone = ''.join([phone for phone in _phone if phone.isdigit()])
 
