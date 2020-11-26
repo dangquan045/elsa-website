@@ -696,7 +696,7 @@ class ChatBotView(BaseLeadView):
                 return HttpResponse(json.dumps(
                     {'msg': "invalid hash"}), content_type='application/json', status=401)
             data = request.POST.dict()
-            logger.info(f"[INVESTIGATE]_1{__class__.__name__}:::: {data}")
+            # logger.info(f"[INVESTIGATE]_1{__class__.__name__}:::: {data}")
             if not data:
                 try:
                     data = json.loads(request.body.decode('utf-8'))
@@ -707,11 +707,12 @@ class ChatBotView(BaseLeadView):
                         {'msg': "missing data"}), content_type='application/json', status=400)
             try:
                 """data require to have key 'messenger_user_id"""
-                logger.info(f"[INVESTIGATE]_3{__class__.__name__}:::: {data}")
+                # logger.info(f"[INVESTIGATE]_3{__class__.__name__}:::: {data}")
                 if not data['messenger_user_id']:
                     raise KeyError('messenger_user_id')
 
                 _phone = data.get('phone_number')
+                phone = None
                 if _phone:
                     phone = ''.join([c for c in _phone if c.isdigit()])
 
@@ -740,12 +741,12 @@ class ChatBotView(BaseLeadView):
                                                   plugin=plugin,
                                                   level=level,
                                                   )
-                logger.info(f"[INVESTIGATE]_4{__class__.__name__}:::: {crm_id}")
+                # logger.info(f"[INVESTIGATE]_4{__class__.__name__}:::: {crm_id}")
                 data['name'] = name
                 data['phone'] = phone
                 data['lead_id'] = crm_id
                 data['email'] = email
-                logger.info(f"[INVESTIGATE]_5{__class__.__name__}:::: {data}")
+                # logger.info(f"[INVESTIGATE]_5{__class__.__name__}:::: {data}")
                 # all data remain in data is saved to json column data
                 ChatbotLead.new(**data)
             except KeyError as e:
@@ -803,7 +804,7 @@ class ChatbotPayment(DiscountAPI):
             'method': request.GET.get('method', self.method),
             'web_tracking_lead_source': request.GET.get('web_tracking_lead_source', 'CB_Direct'),
         }
-        logger.info(f"[INVESTIGATE]_1{__class__.__name__}:::: {data}")
+        # logger.info(f"[INVESTIGATE]_1{__class__.__name__}:::: {data}")
 
         lead, created = ChatbotLead.get_or_create(**data)
         if not created:
@@ -811,7 +812,7 @@ class ChatbotPayment(DiscountAPI):
             data['email'] = data.get('email') or lead.email
             data['phone'] = data.get('phone') or lead.phone
             data['crm_id'] = data.get('crm_id') or lead.lead_id
-            logger.info(f"[INVESTIGATE]_2{__class__.__name__}:::: {data}")# for payment url
+            # logger.info(f"[INVESTIGATE]_2{__class__.__name__}:::: {data}")# for payment url
         else:
             _phone = data['phone']
             phone = None
