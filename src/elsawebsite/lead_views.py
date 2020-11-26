@@ -696,19 +696,23 @@ class ChatBotView(BaseLeadView):
                 return HttpResponse(json.dumps(
                     {'msg': "invalid hash"}), content_type='application/json', status=401)
             data = request.POST.dict()
+            # logger.info(f"[INVESTIGATE]_1{__class__.__name__}:::: {data}")
             if not data:
                 try:
                     data = json.loads(request.body.decode('utf-8'))
+                    logger.info(f"[INVESTIGATE]_2{__class__.__name__}:::: {data}")
                 except:
                     logger.warning('/api/integration-chatbot :: No data found')
                     return HttpResponse(json.dumps(
                         {'msg': "missing data"}), content_type='application/json', status=400)
             try:
                 """data require to have key 'messenger_user_id"""
+                # logger.info(f"[INVESTIGATE]_3{__class__.__name__}:::: {data}")
                 if not data['messenger_user_id']:
                     raise KeyError('messenger_user_id')
 
                 _phone = data.get('phone_number')
+                phone = None
                 if _phone:
                     phone = ''.join([c for c in _phone if c.isdigit()])
 
@@ -737,12 +741,12 @@ class ChatBotView(BaseLeadView):
                                                   plugin=plugin,
                                                   level=level,
                                                   )
-
+                # logger.info(f"[INVESTIGATE]_4{__class__.__name__}:::: {crm_id}")
                 data['name'] = name
                 data['phone'] = phone
                 data['lead_id'] = crm_id
                 data['email'] = email
-
+                # logger.info(f"[INVESTIGATE]_5{__class__.__name__}:::: {data}")
                 # all data remain in data is saved to json column data
                 ChatbotLead.new(**data)
             except KeyError as e:
@@ -792,7 +796,7 @@ class ChatbotPayment(DiscountAPI):
             # 'name': request.GET.get('name', ''),
             'name': str(request.GET.get('last_name', '')) + ' ' + str(request.GET.get('first_name', '')),
             'email': request.GET.get('email', ''),
-            'phone': request.GET.get('phone_number', ''),
+            'phone': request.GET.get('phone_number', 'phone'),
             'currency': request.GET.get('currency', 'vnd').lower(),
             'crm_id': request.GET.get('crm_id', ''),
             'lead_id': request.GET.get('crm_id', ''),  # for ChatbotLead
@@ -800,15 +804,18 @@ class ChatbotPayment(DiscountAPI):
             'method': request.GET.get('method', self.method),
             'web_tracking_lead_source': request.GET.get('web_tracking_lead_source', 'CB_Direct'),
         }
+        # logger.info(f"[INVESTIGATE]_1{__class__.__name__}:::: {data}")
 
         lead, created = ChatbotLead.get_or_create(**data)
         if not created:
             data['name'] = data.get('name') or lead.name
             data['email'] = data.get('email') or lead.email
             data['phone'] = data.get('phone') or lead.phone
-            data['crm_id'] = data.get('crm_id') or lead.lead_id  # for payment url
+            data['crm_id'] = data.get('crm_id') or lead.lead_id
+            # logger.info(f"[INVESTIGATE]_2{__class__.__name__}:::: {data}")# for payment url
         else:
             _phone = data['phone']
+            phone = None
             if _phone:
                 phone = ''.join([phone for phone in _phone if phone.isdigit()])
 
@@ -829,6 +836,7 @@ class ChatbotPayment(DiscountAPI):
                                                )
 
             data['crm_id'] = lead_id
+            logger.info(f"[INVESTIGATE]_3{__class__.__name__}:::: {data}")
             lead.lead_id = lead_id
             lead.save()
 
