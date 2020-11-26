@@ -6,13 +6,10 @@ ingress:
     - host: www.elsaspeak.com
     - host: elsanow.io
     - host: www.elsanow.io
-    - host: newnormalvietnam.elsaspeak.com
 
 nginx:
   servicePort: 80
   elsaspeakSite: elsaspeak.com www.elsaspeak.com elsanow.io www.elsanow.io
-  newnormalSite: newnormalvietnam.elsaspeak.com
-  newnormalUri: new-normal-vietnam
   wp_url: wordpress-svc
   wp_port: 80
   maxUploadSize: 100m

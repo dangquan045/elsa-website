@@ -3,13 +3,10 @@ replicaCount: 1
 ingress:
   hosts:
     - host: web-stag.elsanow.co
-    - host: newnormalvietnam.elsanow.co
 
 nginx:
   servicePort: 80
   elsaspeakSite: web-stag.elsanow.co
-  newnormalSite: newnormalvietnam.elsanow.co
-  newnormalUri: new-normal-vietnam
   wp_url: wordpress-svc
   wp_port: 80
   maxUploadSize: 100m
