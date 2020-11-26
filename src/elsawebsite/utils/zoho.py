@@ -2,13 +2,15 @@ from functools import wraps
 import logging
 from typing import Union, Tuple
 from . import zoho_fake, zoho_v1
-from elsa_dw.zoho.auth import token_updater
-from elsa_dw.zoho.crm import CRMClient
+import requests
+import json
+# from elsa_dw.zoho.auth import token_updater
+# from elsa_dw.zoho.crm.client import CRMClient
 from elsa_dw.facebook.ads import FacebookAdsInfo
 from elsa_dw.vilidate_email import remove_vietnamese_accent, validate_email
 
-token_updater.updater()
-crm_client = CRMClient()
+# token_updater.zoho_token_updater()
+# crm_client = CRMClient()
 logger = logging.getLogger(__name__)
 
 
@@ -45,104 +47,105 @@ def create_lead_crm(name, phone, email, lead_source, membership,
                     query_dict={},
                     order_info={},
                     **kwargs) -> str:
-    UNDEFINED_VALUE = "Undefined"
-
-    """
-    Prefix
-    c: common
-    f: facebook ads
-    g: google ads
-    """
-
-    # TODO: Load CRM_METADATA from dw_apis_core module later.
-    # Normalize the utm_medium key
-    if facebook_adset:
-        c_utm_medium = facebook_adset
-    elif "facebook_adset" in query_dict:
-        c_utm_medium = query_dict.get("facebook_adset", UNDEFINED_VALUE)
-    elif "utm_medium" in query_dict:
-        c_utm_medium = query_dict.get("utm_medium", UNDEFINED_VALUE)
-    else:
-        c_utm_medium = UNDEFINED_VALUE
-
-    # Normalize the common paramters
-    c_lead_source = post_data.get("lead_source")
-    c_utm_source = query_dict.get("utm_source")
-    c_utm_campaign = query_dict.get("utm_campaign")
-    c_utm_content = query_dict.get("utm_content")
-    c_utm_term = query_dict.get("utm_term")
-    c_assess_status = query_dict.get("status")
-
-    c_gender = post_data.get("Gender")
-    c_job_title = post_data.get("Job_Title")
-    c_why_elsa = post_data.get("Why_ELSA")
-    c_age = post_data.get("Age")
-    c_need = post_data.get("Need")
-    c_children_name = post_data.get("children_name")
-    c_children_old = post_data.get("children_old")
-    c_name_agents = post_data.get("name_agents")
-    c_name_fanpage = post_data.get("name_fanpage")
-    c_note = post_data.get("note")
-
-    # Normalize the ad id for facebook ads
-    f_campaign_id = query_dict.get("campaign_id")
-    f_adset_id = query_dict.get("adset_id")
-    f_ads_id = query_dict.get("ads_id")
-    f_fbclid = query_dict.get("fbclid")
-
-    # Normalize the ad id for google ads
-    g_campaign_id = query_dict.get("campaignid")
-    g_adgroup_id = query_dict.get("adgroupid")
-    g_ad_id = query_dict.get("adid")
-    g_keyword = query_dict.get(r"keyword")
-    g_matchtype = query_dict.get(r"matchtype")
-    g_gclid = query_dict.get("gclid")
-
-    data = {
-        "data": [
-            {
-                **kwargs,
-                "Last_Name": name,
-                "Phone": phone,
-                "Email": email,
-                "Lead_Source": c_lead_source if c_lead_source else lead_source,
-                "Package": membership,
-                "UTM_Medium_1": c_utm_medium,
-                "UTM_Source": c_utm_source if c_utm_source else utm_source,
-                "UTM_Campaign": c_utm_campaign if c_utm_campaign else utm_campaign,
-                "UTM_Content": c_utm_content if c_utm_content else utm_content,
-                "UTM_Term": c_utm_term if c_utm_term else utm_term,
-                "campaign_id": f_campaign_id or g_campaign_id or "",
-                "adset_id": f_adset_id or g_adgroup_id or "",
-                "ads_id": f_ads_id or g_ad_id or "",
-                "G_Keyword": g_keyword,
-                "G_Matchtype": g_matchtype,
-                "GCLID_Field": g_gclid if g_gclid else gclid_field,
-                "FBCLID_Field": f_fbclid,
-                "assess_status": c_assess_status,
-                "Age": c_age,
-                "Need": c_need,
-                "Job_Title": c_job_title,
-                "Why_ELSA": c_why_elsa,
-                "Gender": c_gender,
-                "Children_Name": c_children_name,
-                "Children_Old": c_children_old,
-                "Agents": c_name_agents,
-                "Fanpages": c_name_fanpage,
-                "Lead_Detail": c_note,
-                "City": city,
-                "District": district,
-                "Ward": ward,
-            }
-        ]
-    }
-
-    response = crm_client.leads.create_lead(records=data)
-    crm_id = response['data'][0]['details']['id']
-    logger.info("Sync lead to ZohoCRM. Data: {} crm_id: {}".format(
-        data, crm_id))
-
-    return crm_id
+    raise ValueError('Unimplemented')
+    # UNDEFINED_VALUE = "Undefined"
+    #
+    # """
+    # Prefix
+    # c: common
+    # f: facebook ads
+    # g: google ads
+    # """
+    #
+    # # TODO: Load CRM_METADATA from dw_apis_core module later.
+    # # Normalize the utm_medium key
+    # if facebook_adset:
+    #     c_utm_medium = facebook_adset
+    # elif "facebook_adset" in query_dict:
+    #     c_utm_medium = query_dict.get("facebook_adset", UNDEFINED_VALUE)
+    # elif "utm_medium" in query_dict:
+    #     c_utm_medium = query_dict.get("utm_medium", UNDEFINED_VALUE)
+    # else:
+    #     c_utm_medium = UNDEFINED_VALUE
+    #
+    # # Normalize the common paramters
+    # c_lead_source = post_data.get("lead_source")
+    # c_utm_source = query_dict.get("utm_source")
+    # c_utm_campaign = query_dict.get("utm_campaign")
+    # c_utm_content = query_dict.get("utm_content")
+    # c_utm_term = query_dict.get("utm_term")
+    # c_assess_status = query_dict.get("status")
+    #
+    # c_gender = post_data.get("Gender")
+    # c_job_title = post_data.get("Job_Title")
+    # c_why_elsa = post_data.get("Why_ELSA")
+    # c_age = post_data.get("Age")
+    # c_need = post_data.get("Need")
+    # c_children_name = post_data.get("children_name")
+    # c_children_old = post_data.get("children_old")
+    # c_name_agents = post_data.get("name_agents")
+    # c_name_fanpage = post_data.get("name_fanpage")
+    # c_note = post_data.get("note")
+    #
+    # # Normalize the ad id for facebook ads
+    # f_campaign_id = query_dict.get("campaign_id")
+    # f_adset_id = query_dict.get("adset_id")
+    # f_ads_id = query_dict.get("ads_id")
+    # f_fbclid = query_dict.get("fbclid")
+    #
+    # # Normalize the ad id for google ads
+    # g_campaign_id = query_dict.get("campaignid")
+    # g_adgroup_id = query_dict.get("adgroupid")
+    # g_ad_id = query_dict.get("adid")
+    # g_keyword = query_dict.get(r"keyword")
+    # g_matchtype = query_dict.get(r"matchtype")
+    # g_gclid = query_dict.get("gclid")
+    #
+    # data = {
+    #     "data": [
+    #         {
+    #             **kwargs,
+    #             "Last_Name": name,
+    #             "Phone": phone,
+    #             "Email": email,
+    #             "Lead_Source": c_lead_source if c_lead_source else lead_source,
+    #             "Package": membership,
+    #             "UTM_Medium_1": c_utm_medium,
+    #             "UTM_Source": c_utm_source if c_utm_source else utm_source,
+    #             "UTM_Campaign": c_utm_campaign if c_utm_campaign else utm_campaign,
+    #             "UTM_Content": c_utm_content if c_utm_content else utm_content,
+    #             "UTM_Term": c_utm_term if c_utm_term else utm_term,
+    #             "campaign_id": f_campaign_id or g_campaign_id or "",
+    #             "adset_id": f_adset_id or g_adgroup_id or "",
+    #             "ads_id": f_ads_id or g_ad_id or "",
+    #             "G_Keyword": g_keyword,
+    #             "G_Matchtype": g_matchtype,
+    #             "GCLID_Field": g_gclid if g_gclid else gclid_field,
+    #             "FBCLID_Field": f_fbclid,
+    #             "assess_status": c_assess_status,
+    #             "Age": c_age,
+    #             "Need": c_need,
+    #             "Job_Title": c_job_title,
+    #             "Why_ELSA": c_why_elsa,
+    #             "Gender": c_gender,
+    #             "Children_Name": c_children_name,
+    #             "Children_Old": c_children_old,
+    #             "Agents": c_name_agents,
+    #             "Fanpages": c_name_fanpage,
+    #             "Lead_Detail": c_note,
+    #             "City": city,
+    #             "District": district,
+    #             "Ward": ward,
+    #         }
+    #     ]
+    # }
+    #
+    # response = crm_client.leads.create_lead(records=data)
+    # crm_id = response['data'][0]['details']['id']
+    # logger.info("Sync lead to ZohoCRM. Data: {} crm_id: {}".format(
+    #     data, crm_id))
+    #
+    # return crm_id
 
 
 def create_chatbot_lead(last_name: str, phone_number: str, email: str,
@@ -220,8 +223,14 @@ def create_chatbot_lead(last_name: str, phone_number: str, email: str,
 
     }
 
-    response = crm_client.leads.create_lead(crm_insert_data)
-    crm_id = response['data'][0]['details']['id']
+    # response = crm_client.leads.create_lead(crm_insert_data)
+    response = requests.post(
+        url="https://www.zohoapis.com/crm/v2/Leads",
+        json=crm_insert_data,
+        headers={"Authorization": "Zoho-oauthtoken " + zoho_v1.get_zoho_token()}
+    )
+    response_json = json.loads(response.text)["data"][0]
+    crm_id = response_json["details"]["id"]
     logger.info("Sync lead to ZohoCRM. Data: {} crm_id: {}".format(
         crm_insert_data, crm_id))
     return crm_id
