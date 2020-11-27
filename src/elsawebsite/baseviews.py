@@ -575,6 +575,7 @@ class BasePaymentViewVN(MultiMembership, BasePaymentView):
         code = None
         if price_reducing_code:
             # code = DiscountCode.get(code=price_reducing_code)
+            # TODO: for payoo and momo -> added PA and MO to discount code -> could be bug
             code = DiscountSecond(price_reducing_code, used=True, membership=membership, method=method,
                                   price=amt, prefix=discount_code, lead_source=lead_source).code
         memberships = self.break_memberships(membership)
