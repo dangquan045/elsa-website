@@ -12,7 +12,14 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         # write code here
-        # link = CreateReferralLink('VIPEvent2020_khoa@elsanow.io').link
-        # print(link)
+        link = CreateReferralLink('khoa@elsanow.io', 'VIPEvent_2020_khoa@elsanow.io',
+                                  'VIPEvent_2020', 'vipevent',
+                                  og={
+                                      'description': "ELSA is the world's best way to improve your English speaking skills. Pronounce English like an American through real-world conversations on ELSA.",
+                                      'image_url': 'https://elsaspeak.com/assets/img/backgrounds/facebook_banner-01.png',
+                                      'title': "ELSA - Speak English fluently, easily, confidently",
+                                  }
+                                  ).link
+        print(link)
         # print(ReadLink(link).call_branch_io())
-        print(VipWaittingList().get_invite_number('VIPEvent_2020_khoa@elsanow.io'))
+        # print(VipWaittingList().get_invite_number('VIPEvent_2020_khoa@elsanow.io'))

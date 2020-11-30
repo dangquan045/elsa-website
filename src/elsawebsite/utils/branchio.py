@@ -81,9 +81,12 @@ class CreateLink(BranchIoApi):
 
 
 class CreateReferralLink(CreateLink):
-    def __init__(self, referral_id, campaign):
+    def __init__(self, user_id, referral_id, campaign, feature, og={}):
+        self.user_id = user_id
         self.referral_id = referral_id
         self.campaign = campaign
+        self.feature = feature
+        self.og = og
         super().__init__()
 
     @property
@@ -91,11 +94,15 @@ class CreateReferralLink(CreateLink):
         return {
             "branch_key": BRANCHIO_KEY,
             "identity": self.referral_id,
+            "feature": self.feature,
+            "channel": "web",
+            "campaign": self.campaign,
             "data": {
                 "referral_id": self.referral_id,
-                "feature": self.campaign,
-                # "$og_image_url": BRANCHIO_IMAGE_URL,
-                # "$og_description": BRANCHIO_IMAGE_DESCRIPTION,
+                "$og_title": self.og['title'],
+                "$og_image_url": self.og['image_url'],
+                "$og_description": self.og['description'],
+                "username": self.user_id,
             },
         }
 

@@ -19,6 +19,7 @@ def next_days():
 
 class VipWaitingList(ElsaModel):
     campaign = 'VIPEvent_2020'
+    feature = 'vipevent'
     unique_fields = ['email']
     email = models.CharField(max_length=100, unique=True)
     invite_number = models.IntegerField(default=0)
@@ -42,7 +43,17 @@ class VipWaitingList(ElsaModel):
 
     @classmethod
     def gen_deep_link(cls, email):
-        return CreateReferralLink(f'{cls.campaign}_{email}', cls.campaign).link
+        return CreateReferralLink(
+            email,
+            f'{cls.campaign}_{email}',
+            cls.campaign,
+            cls.feature,
+            og={
+                'description': "ELSA is the world's best way to improve your English speaking skills. Pronounce English like an American through real-world conversations on ELSA.",
+                'image_url': 'https://elsaspeak.com/assets/img/backgrounds/facebook_banner-01.png',
+                'title': "ELSA - Speak English fluently, easily, confidently",
+            }
+        ).link
 
     @classmethod
     def new(cls, **kwargs):

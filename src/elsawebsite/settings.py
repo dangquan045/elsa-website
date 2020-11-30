@@ -446,6 +446,7 @@ if ELSA_STAGE == 'staging':
 	CORS_ORIGIN_WHITELIST.extend([
 		'https://elsa.toponseek.com',
 		'https://elsacms.toponseek.com',
+		'https://elsaspeak.com'
 	])
 if ELSA_STAGE == 'development':
 	DOMAIN = os.getenv('DOMAIN', 'http://127.0.0.1:5000')

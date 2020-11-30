@@ -1336,22 +1336,39 @@ class VipWaittingList(View):
         if not obj:
             obj, created = VipWaitingList.get_or_create(email=email)
             if created:
+                data = {
+                    'email': email,
+                    'status': 'success',
+                    'order': obj.id,
+                    'invite_number': 0,
+                    'vip': False,
+                    'link': obj.invite_link,
+                    'need_to_invite': 5,
+                }
+                # self.send_mail(data)
                 return HttpResponse(
-                    json.dumps({
-                        'status': 'success',
-                        'order': obj.id,
-                        'invite_number': 0,
-                        'vip': False,
-                        'link': obj.invite_link,
-                    }),
+                    json.dumps(data),
                     content_type='application/json', status=200)
         invite_number = self.get_invite_number(obj.get_referral_id())
+        data = {
+            'email': email,
+            'status': 'success',
+            'order': obj.id,
+            'invite_number': invite_number,
+            'vip': invite_number >= 5,
+            'link': obj.invite_link,
+            'need_to_invite': max(0, 5-invite_number),
+        }
         return HttpResponse(
-            json.dumps({
-                'status': 'success',
-                'order': obj.id,
-                'invite_number': invite_number,
-                'vip': invite_number >= 5,
-                'link': obj.invite_link,
-            }),
+            json.dumps(data),
             content_type='application/json', status=200)
+
+    def send_email(self, data):
+        plaintext = get_template(f'campaign/vip-waiting-2020.txt')
+        htmly = get_template(f'campaign/vip-waiting-2020.html')
+        text_content = plaintext.render(data)
+        html_content = htmly.render(data)
+        email_subject = "Welcome to ELSA VIP WAITING LIST"
+        email.send_mail_v2_async(
+            [data['email']], email_subject, text_content, html_content
+        )
