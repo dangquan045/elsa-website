@@ -8,6 +8,8 @@ from datetime import timedelta
 from django.db.models import F
 from django.utils import timezone
 from django.contrib.postgres.fields import JSONField
+
+from elsawebsite.utils.branchio import CreateReferralLink
 from .models import ElsaModel
 
 
@@ -16,10 +18,12 @@ def next_days():
 
 
 class VipWaitingList(ElsaModel):
+    campaign = 'VIPEvent_2020'
     unique_fields = ['email']
     email = models.CharField(max_length=100, unique=True)
     invite_number = models.IntegerField(default=0)
     invite_id = models.CharField(max_length=160, unique=True)
+    invite_link = models.CharField(max_length=160, unique=True, null=True)
 
     class Meta:
         indexes = [
@@ -28,19 +32,32 @@ class VipWaitingList(ElsaModel):
 
     @classmethod
     def gen_new_id(cls):
-        _id = f"vip-{str(uuid.uuid4()).replace('-', '')[:6]}"
-        while cls._get_one(referral_id=_id):
-            _id = f"vip-{str(uuid.uuid4()).replace('-', '')[:6]}"
+        _id = f"vip-{str(uuid.uuid4()).replace('-', '')[:10]}"
+        while cls._get_one(invite_id=_id):
+            _id = f"vip-{str(uuid.uuid4()).replace('-', '')[:10]}"
         return _id
+
+    def get_referral_id(self):
+        return f'{self.campaign}_{self.email}'
+
+    @classmethod
+    def gen_deep_link(cls, email):
+        return CreateReferralLink(f'{cls.campaign}_{email}', cls.campaign).link
 
     @classmethod
     def new(cls, **kwargs):
-        fields = ['email', 'referral_id']
-        kwargs['referral_id'] = cls.gen_new_id()
+        fields = ['email', 'invite_id', 'invite_link']
+        kwargs['invite_id'] = cls.gen_new_id()
+        kwargs['invite_link'] = cls.gen_deep_link(kwargs['email'])
         return cls._new(fields, **kwargs)
 
     @classmethod
+    def get(cls, email):
+        return cls._get_one(email=email)
+
+    @classmethod
     def get_or_create(cls, **kwargs):
-        fields = ['email', 'referral_id']
-        kwargs['referral_id'] = cls.gen_new_id()
+        fields = ['email', 'invite_id', 'invite_link']
+        kwargs['invite_id'] = cls.gen_new_id()
+        kwargs['invite_link'] = cls.gen_deep_link(kwargs['email'])
         return cls._get_or_create(fields, **kwargs)

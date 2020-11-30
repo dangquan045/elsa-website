@@ -7,15 +7,22 @@ import subprocess
 import time as tm
 from urllib import parse
 
+import boto3
 import gspread
 import ast
+
+from boto3.dynamodb.conditions import Key
 from django.http import HttpResponse
 from django.shortcuts import render
 from datetime import timedelta, datetime, time
+
+from django.template import Template, RequestContext
 from django.utils import timezone
 from django.conf import settings
 from django.views import View
 from django.template.loader import get_template
+
+from api.campaign_models import VipWaitingList
 from api.models import CodID, get_model, Gsheet, FreeVoucherPhoneLimit, ChatbotLead
 from discount.models import UniqueDiscountCode
 from elsawebsite import utils
@@ -1293,3 +1300,54 @@ class PhoneFreeVoucherView(View):
             return obj[field_name]
         except (TypeError, KeyError):
             return getattr(obj, field_name)
+
+
+class VipWaittingList(View):
+    def validate_email(self, email):
+        return False
+
+    def get_invite_number(self, id):
+        dynamodb = boto3.resource(
+            'dynamodb',
+            aws_access_key_id=settings.AWS_ACCESS_KEY_ID,
+            aws_secret_access_key=settings.AWS_SECRET_ACCESS_KEY,
+            region_name=settings.REGION_NAME
+        )
+        table = dynamodb.Table(os.getenv('VIP_WAITING_TABLE'))
+        response = table.query(
+            KeyConditionExpression=Key('referral_id').eq(id)
+        )
+        return response['Count']
+
+    def get(self, request):
+        template = Template('<form method="POST">'
+               '<input type="email" name="email">'
+               '<input type="submit" name="submit">'
+               '</form>')
+        return HttpResponse(template.render(RequestContext(request)))
+
+    def post(self, request):
+        email = request.POST.get('email')
+        _ = self.validate_email(email)
+        if _:
+            return HttpResponse(json.dumps({'error': _}),
+                                content_type='application/json', status=400)
+        obj = VipWaitingList.get(email)
+        if not obj:
+            obj, created = VipWaitingList.get_or_create(email=email)
+            if created:
+                return HttpResponse(json.dumps({
+                                        'status': 'success',
+                                        'order': obj.id,
+                                        'invite_number': 0,
+                                        'vip': False
+                                    }),
+                                    content_type='application/json', status=200)
+        invite_number = self.get_invite_number(obj.get_referral_id())
+        return HttpResponse(json.dumps({
+                                'status': 'success',
+                                'order': obj.id,
+                                'invite_number': invite_number,
+                                'vip': invite_number >= 5
+                            }),
+                            content_type='application/json', status=200)
