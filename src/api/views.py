@@ -1336,18 +1336,22 @@ class VipWaittingList(View):
         if not obj:
             obj, created = VipWaitingList.get_or_create(email=email)
             if created:
-                return HttpResponse(json.dumps({
-                                        'status': 'success',
-                                        'order': obj.id,
-                                        'invite_number': 0,
-                                        'vip': False
-                                    }),
-                                    content_type='application/json', status=200)
+                return HttpResponse(
+                    json.dumps({
+                        'status': 'success',
+                        'order': obj.id,
+                        'invite_number': 0,
+                        'vip': False,
+                        'link': obj.invite_link,
+                    }),
+                    content_type='application/json', status=200)
         invite_number = self.get_invite_number(obj.get_referral_id())
-        return HttpResponse(json.dumps({
-                                'status': 'success',
-                                'order': obj.id,
-                                'invite_number': invite_number,
-                                'vip': invite_number >= 5
-                            }),
-                            content_type='application/json', status=200)
+        return HttpResponse(
+            json.dumps({
+                'status': 'success',
+                'order': obj.id,
+                'invite_number': invite_number,
+                'vip': invite_number >= 5,
+                'link': obj.invite_link,
+            }),
+            content_type='application/json', status=200)
