@@ -1,14 +1,188 @@
-Congratulations!
+<!-- {% load static %} -->
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+	<meta charset="UTF-8">
+	<meta name="description" content="ELSA is a mobile application that functions as a personal coach to help English learners around the world	speak English more correctly and confidently">
+	<meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile">
+	<meta name="author" content="ELSA Corporation">
 
-Four of your friends signed up with your code. 
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Welcome to ELSA VIP</title>
 
-You’re #{{order}} in line. 
+	<link href="https://fonts.googleapis.com/css?family=Quicksand:300, 400, 700|Source+Sans+Pro|Nunito|Nunito+Sans" rel="stylesheet">
+	<link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}" type="image/x-icon">
+	<link rel="icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}" type="image/x-icon">
+    <style>
+        .desktop {
+            display: block;
+            text-align: center;
+        }
+        .mobile {
+            display: none;
+        }
+        @media (max-width: 375px) {
+            .desktop {
+                display: none;
+            }
+            .mobile {
+                display: block;
+            }
+        }
+        .banner .desktop img {
+            width: 80%;
+        }
+        .banner .mobile img {
+            width: 100%;
+        }
+        .congra {
+            height: 32px;
+            width: 526px;
+            font-family: SF Pro Rounded;
+            font-size: 24px;
+            font-style: normal;
+            font-weight: 700;
+            line-height: 24px;
+            letter-spacing: 0px;
+            text-align: center;
+        }
+        .order {
+            width: 526px;
+            height: 24px;
 
-You can do it! 
+            font-family: SF Pro Rounded;
+            font-style: normal;
+            font-weight: 500;
+            font-size: 20px;
+            line-height: 24px;
+            /* identical to box height, or 120% */
+            text-align: center;
 
-Get {{need_to_invite}} more friends to sign up with your code to skip the line and become an ELSA VIP instantly! 
+            color: #000000;
 
+        }
+        .note {
+            width: 526px;
+            height: 24px;
 
-Share with: 
-Facebook: 
-Email:
+            font-family: SF Pro Rounded;
+            font-style: normal;
+            font-weight: normal;
+            font-size: 14px;
+            line-height: 24px;
+            /* identical to box height, or 171% */
+            text-align: center;
+
+            color: #424853;
+        }
+        .question {
+            width: 542px;
+            height: 24px;
+
+            font-family: SF Pro Rounded;
+            font-style: normal;
+            font-weight: 600;
+            font-size: 16px;
+            line-height: 24px;
+            /* identical to box height, or 150% */
+            text-align: center;
+
+            color: #000000;
+        }
+        .instruction {
+            width: 526px;
+            height: 24px;
+
+            font-family: SF Pro Rounded;
+            font-style: normal;
+            font-weight: normal;
+            font-size: 14px;
+            line-height: 24px;
+            /* identical to box height, or 171% */
+            text-align: center;
+
+            color: #000000;
+
+            opacity: 0.7;
+        }
+        .link {
+            width: 346px;
+            height: 48px;
+
+            border: 1px solid #DDDDDD;
+            box-sizing: border-box;
+            border-radius: 16px;
+            
+
+            font-family: SF Pro Rounded;
+            font-style: normal;
+            font-weight: 600;
+            font-size: 16px;
+            line-height: 24px;
+            /* identical to box height, or 150% */
+            text-align: center;
+
+            /* Blue 1 */
+            color: #2F80ED;
+
+        }
+        .sharewith {
+            width: 526px;
+            height: 24px;
+
+            font-family: SF Pro Rounded;
+            font-style: normal;
+            font-weight: normal;
+            font-size: 14px;
+            line-height: 24px;
+            /* identical to box height, or 171% */
+            text-align: center;
+
+            color: #000000;
+        }
+        .share-button img{
+            width: 48px;
+            height: 48px;
+        }
+    </style>
+	</head>
+	<body>
+        <section class="banner">
+            <div class="desktop">
+                <img src="https://elsaspeak.com/wp-content/uploads/2020/12/banner_1_d.svg" alt="ELSA VIP">
+            </div>
+            <div class="mobile">
+                <img src="https://elsaspeak.com/wp-content/uploads/2020/12/banner-1-m.svg" alt="">
+            </div>
+        </section>
+        <section class="body">
+            <p class="congra">
+                Congratulations!
+            </p>
+            <p class="order">
+                You’re #{{order}} in line.
+            </p>
+            <p class="note">
+                We’ll notify you as soon as you’re a VIP.
+            </p>
+            <p class="question">
+                Want to skip the line and become an ELSA VIP instantly (worth $1,000)?
+            </p>
+            <p class="instruction">
+                Invite 5 friends to install ELSA using your referral link below:
+            </p>
+            <p class="link">
+                {{link}}
+            </p>
+            <p class="sharewith">
+                
+            </p>
+            <div class="share-button">
+                <a href=""><img src="" alt=""></a>
+                <a href=""><img src="" alt=""></a>
+            </div>
+        </section>
+	</body>
+
+</html>
