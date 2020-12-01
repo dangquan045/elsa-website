@@ -180,9 +180,9 @@ function selectMembership(package) {
     if (package in map) membership = package;
     $('#membership').val(membership);
     $('input[name="package_current"]').val(package);
-    $('html,body').animate({
-        scrollTop: $("#register-form").offset().top + 300 + 360
-    }, 'slow');
+    // $('html,body').animate({
+    //     scrollTop: $("#register-form").offset().top + 300 + 360
+    // }, 'slow');
 }
 
 let saveLeadGlobal = function(email) {

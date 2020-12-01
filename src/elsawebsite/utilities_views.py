@@ -355,23 +355,23 @@ class GenerateDiscountCode(View):
         if not code:
             context['error'] = True
             context['msg'] = 'Discount count is not exist!'
-            return render(request ,'crm/generate-discount-code.html', context)
+            return render(request, 'crm/generate-discount-code.html', context)
 
-        if int(quantity) > 10:
+        if int(quantity) > 10 and export != 'on':
             context['error'] = True
             context['msg'] = 'Please select export excel to get all content!'
-            return render(request ,'crm/generate-discount-code.html', context)
+            return render(request, 'crm/generate-discount-code.html', context)
         
         try:
             result = UniqueDiscountCode.batch_new(quantity, discount_code=code, chunk_size=100)
         except Exception as e:
             context['error'] = True
             context['msg'] = str(e)
-            return render(request ,'crm/generate-discount-code.html', context)
+            return render(request, 'crm/generate-discount-code.html', context)
 
         context['output'] = result[:10]
         if export == 'on':
             return self._export_csv(result)
 
-        return render(request ,'crm/generate-discount-code.html', context)
+        return render(request, 'crm/generate-discount-code.html', context)
         

@@ -81,8 +81,8 @@ class CreateLink(BranchIoApi):
 
 
 class CreateReferralLink(CreateLink):
-    def __init__(self, user_id, referral_id, campaign, feature, og={}):
-        self.user_id = user_id
+    def __init__(self, user, referral_id, campaign, feature, og={}):
+        self.user = user
         self.referral_id = referral_id
         self.campaign = campaign
         self.feature = feature
@@ -102,7 +102,7 @@ class CreateReferralLink(CreateLink):
                 "$og_title": self.og['title'],
                 "$og_image_url": self.og['image_url'],
                 "$og_description": self.og['description'],
-                "username": self.user_id,
+                "user_name": self.user,
             },
         }
 
