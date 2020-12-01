@@ -45,7 +45,7 @@ website:
     ZOHO_CRM_REDIRECT_URI: https://www.elsaspeak.com/appspecial
     ZOHO_CRM_SCOPE: ZohoCRM.users.ALL,ZohoCRM.org.ALL,ZohoCRM.settings.ALL,ZohoCRM.modules.ALL,ZohoCRM.coql.READ
     ZOHO_CRM_ACCESS_TYPE: offline
-    PAYOO_API: https://www.payoo.com.vn/v2/paynow/order/create
+    PAYOO_API: https://www.payoo.vn/v2/paynow/order/create
     VIP_WAITING_TABLE: vip-waiting-list
 
 wordpress:
