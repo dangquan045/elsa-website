@@ -181,7 +181,7 @@ class NhatNgheTinh(ElsaVN):
 
 
 class LandingPageDiscount(BaseLandingView):
-    get_template = 'vn/new_index_to_discount.html'
+    get_template = 'vn/new_index_to_discount_affiliate.html'
     lead_source = "Affiliate"
     payment_url = NO_TRACKING_PAYMENT
     prefix = 'INFEN'
@@ -231,7 +231,7 @@ class LandingPageStudent(LandingPageDiscount):
 
 
 class LandingPageBaseInf(LandingPageDiscount):
-    get_template = 'vn/new_index_to_discount.html'
+    get_template = 'vn/new_index_to_discount_affiliate.html'
     lead_source = "Affiliate"
     payment_url = NO_TRACKING_PAYMENT
     prefix = 'INFENBA'
@@ -263,7 +263,7 @@ class LandingPageBaseInf(LandingPageDiscount):
 
 
 class LandingPageAffiliate(LandingPageDiscount):
-    get_template = 'vn/new_index_to_discount_affiliate.html'
+    get_template = 'vn/new_index_to_discount.html'
     lead_source = "AFF"
     prefix = 'AFFEN'
     prefixes = {
