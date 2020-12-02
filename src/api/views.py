@@ -1366,13 +1366,24 @@ class VipWaittingList(View):
 
     def post(self, request):
         email = request.POST.get('email')
+        lang = request.POST.get('lang')
+        if not lang:
+            url = request.META.get('HTTP_REFERER', '')
+            if url:
+                _ = url.split('/')
+                if len(_) > 3:
+                    _lang = _[3]
+                    if _lang in ('en', 'vi', 'ja'):
+                        lang = _lang
+        if not lang:
+            lang = 'en'
         _ = self.validate_email(email)
         if _:
             return HttpResponse(json.dumps({'error': _}),
                                 content_type='application/json', status=400)
         obj = VipWaitingList.get(email)
         if not obj:
-            obj, created = VipWaitingList.get_or_create(email=email)
+            obj, created = VipWaitingList.get_or_create(email=email, lang=lang)
             if created:
                 data = {
                     'email': email,
@@ -1382,8 +1393,9 @@ class VipWaittingList(View):
                     'vip': False,
                     'link': obj.invite_link,
                     'need_to_invite': 5,
+                    'lang': obj.lang,
                 }
-                # self.send_mail(data)
+                self.send_email(data)
                 return HttpResponse(
                     json.dumps(data),
                     content_type='application/json', status=200)
@@ -1396,6 +1408,7 @@ class VipWaittingList(View):
             'vip': invite_number >= 5,
             'link': obj.invite_link,
             'need_to_invite': max(0, 5-invite_number),
+            'lang': obj.lang,
         }
         return HttpResponse(
             json.dumps(data),

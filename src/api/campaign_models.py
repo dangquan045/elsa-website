@@ -25,6 +25,7 @@ class VipWaitingList(ElsaModel):
     invite_number = models.IntegerField(default=0)
     invite_id = models.CharField(max_length=160, unique=True)
     invite_link = models.CharField(max_length=160, unique=True, null=True)
+    lang = models.CharField(max_length=6, default='en')
 
     class Meta:
         indexes = [
@@ -42,25 +43,25 @@ class VipWaitingList(ElsaModel):
         return f'{self.campaign}_{self.email}'
 
     @classmethod
-    def gen_deep_link(cls, email, id):
+    def gen_deep_link(cls, email, id, lang='en'):
         return CreateReferralLink(
             email,
-            f'{cls.campaign}:{id}:{email}',
+            f'{cls.campaign}:{lang}:{id}:{email}',
             cls.campaign,
             cls.feature,
             og={
-                'description': "ELSA is the world's best way to improve your English speaking skills. Pronounce English like an American through real-world conversations on ELSA.",
+                'description': 'ELSA opened up their VIP program for 2021 and you don’t want to miss this! ELSA is a free app that helps you speak English clearly and confidently. Become an ELSA VIP with me!',
                 'image_url': 'https://elsaspeak.com/assets/img/backgrounds/facebook_banner-01.png',
                 'title': "ELSA - Speak English fluently, easily, confidently",
             }
         ).link
 
-    @classmethod
-    def new(cls, **kwargs):
-        fields = ['email', 'invite_id', 'invite_link']
-        kwargs['invite_id'] = cls.gen_new_id()
-        kwargs['invite_link'] = cls.gen_deep_link(kwargs['email'])
-        return cls._new(fields, **kwargs)
+    # @classmethod
+    # def new(cls, **kwargs):
+    #     fields = ['email', 'invite_id', 'invite_link']
+    #     kwargs['invite_id'] = cls.gen_new_id()
+    #     kwargs['invite_link'] = cls.gen_deep_link(kwargs['email'], random_number)
+    #     return cls._new(fields, **kwargs)
 
     @classmethod
     def get(cls, email):
@@ -72,11 +73,11 @@ class VipWaitingList(ElsaModel):
 
     @classmethod
     def get_or_create(cls, **kwargs):
-        fields = ['email', 'invite_id']
+        fields = ['email', 'invite_id', 'lang']
         kwargs['invite_id'] = cls.gen_new_id()
         # kwargs['invite_link'] = cls.gen_deep_link(kwargs['email'])
         obj, created = cls._get_or_create(fields, **kwargs)
-        invite_link = cls.gen_deep_link(kwargs['email'], obj.id)
+        invite_link = cls.gen_deep_link(kwargs['email'], obj.id, kwargs.get('lang', 'en'))
         obj.invite_link = invite_link
         obj.save()
         return obj, created
