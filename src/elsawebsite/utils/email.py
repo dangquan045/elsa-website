@@ -74,6 +74,38 @@ def send_mail_v2(to_addrs, subject, text_body, html_body):
                       html=html_body)
 
 
+def send_mail_v2_user(from_address, to_addrs, subject, text_body, html_body):
+    logger.info(f'send email to {to_addrs} {subject} {text_body}')
+    key = settings.SENDGRID_KEY
+    sg = sendgrid.SendGridAPIClient(api_key=key)
+    data = dict()
+    if type(to_addrs) in (list, tuple):
+        to = [{"email": to_addr} for to_addr in to_addrs]
+    else:
+        to = [{"email": to_addrs}]
+
+    data['personalizations'] = [{"to": to}]
+    EMAIL_SENDER_TEMPLATE = {
+        "from": {
+            "email": from_address,
+            "name": from_address
+        }
+    }
+    data.update(EMAIL_SENDER_TEMPLATE)
+    data['subject'] = subject
+    data['content'] = [{"type": "text/plain", "value": text_body}, {"type": "text/html", "value": html_body}]
+
+    try:
+        res = sg.client.mail.send.post(request_body=data)
+        if res.status_code <= 200 or res.status_code >= 300:
+            logger.error(f'Sendgrid fail {res.status_code} {res.headers}')
+    except Exception as e:
+        logger.exception("Send Email failed")
+        pf.send_email(subject, text_body, settings.EMAIL_HOST_USER,
+                      [to_addrs] if isinstance(to_addrs, str) else to_addrs,
+                      html=html_body)
+
+
 @pf.run_async_in_thread # to avoid customers have to wait to long
 def send_mail_async(*args, **kwargs):
     return send_mail(*args, **kwargs)

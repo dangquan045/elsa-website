@@ -1302,6 +1302,40 @@ class PhoneFreeVoucherView(View):
             return getattr(obj, field_name)
 
 
+class VipWaittingEmail(View):
+    def get(self, request):
+        email = request.GET.get('email')
+        link = request.GET.get('link')
+        # obj = VipWaitingList.get(email)
+        data = {
+            'email': email,
+            'link': link,
+        }
+        template = 'emails/campaign/vip-waiting-2020-email.html'
+        return render(request, template, context=data)
+
+    def post(self, request):
+        _to = request.POST.get('to')
+        _from = request.POST.get('from')
+        _subject = request.POST.get('subject')
+        _html = request.POST.get('editor1')
+        try:
+            email.send_mail_v2_user(
+                _from, [_from, _to], _subject, '', _html
+            )
+            send = 'done'
+        except:
+            send = 'fail'
+        data = {
+            'email': _from,
+            'link': request.POST.get('link'),
+            'send': send
+        }
+        template = 'emails/campaign/vip-waiting-2020-email.html'
+        return render(request, template, context=data)
+
+
+
 class VipWaittingList(View):
     def validate_email(self, email):
         return False
@@ -1317,7 +1351,11 @@ class VipWaittingList(View):
         response = table.query(
             KeyConditionExpression=Key('referral_id').eq(id)
         )
-        return response['Count']
+        # return response['Count']
+        if len(response['Items']) > 0:
+            return response['Items'][0].get('referral_count', 1)
+        else:
+            return 0
 
     def get(self, request):
         template = Template('<form method="POST">'

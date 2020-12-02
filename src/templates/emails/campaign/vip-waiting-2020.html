@@ -1,4 +1,3 @@
-<!-- {% load static %} -->
 <!DOCTYPE html>
 <html lang="en">
 	<head>
@@ -11,34 +10,98 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Welcome to ELSA VIP</title>
 
-	<link href="https://fonts.googleapis.com/css?family=Quicksand:300, 400, 700|Source+Sans+Pro|Nunito|Nunito+Sans" rel="stylesheet">
-	<link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}" type="image/x-icon">
-	<link rel="icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}" type="image/x-icon">
+	<!-- <link href="https://fonts.googleapis.com/css?family=Quicksand:300, 400, 700|Source+Sans+Pro|Nunito|Nunito+Sans" rel="stylesheet"> -->
+	<link rel="shortcut icon" href="https://elsaspeak.com/assets/ico.ico/favicon-32x32.png" type="image/x-icon">
+	<link rel="icon" href="https://elsaspeak.com/assets/ico.ico/favicon-32x32.png" type="image/x-icon">
     <style>
+        /* @font-face {
+            font-family: 'SF Pro Rounded';
+            src:  url('../fonts/covid-19/SF-Pro-Rounded-Bold.ttf');
+        } */
+        @font-face {
+            font-family: 'SF Pro Rounded';
+            src:  url('https://elsaspeak.com/assets/css/fonts/covid-19/SF-Pro-Rounded-Regular.ttf');
+        }
+        body {
+            display: block;
+            margin: 0;
+            background-color: #F1F1F1;
+            padding-top: 48px;
+            padding-bottom: 58px;
+        }
+        .body {
+            text-align: center;
+            margin-top: 16px;
+            margin-left: auto;
+            margin-right: auto;
+            max-width: 590px;
+            padding-left: 24px;
+            padding-right: 24px;
+        }
+        .body p {
+            margin-left: auto;
+            margin-right: auto;
+        }
         .desktop {
             display: block;
             text-align: center;
+            max-width: 590px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 24px;
+            padding-right: 24px;
         }
         .mobile {
             display: none;
         }
-        @media (max-width: 375px) {
+        .content {
+            /* width: 80%; */
+            max-width: 590px;
+            margin: auto;
+        }
+        .container {
+            background: #fefefe;
+            border-collapse: collapse;
+            border-radius: 16px!important;
+            border-spacing: 0;
+            float: none;
+            margin: 0 auto;
+            padding-bottom: 45px;
+            text-align: center;
+            vertical-align: top;
+            max-width: 590px;
+        }
+        @media (max-width: 400px) {
+            body {
+                background-color: #fefefe;
+                padding-top: 0px;
+                padding-bottom: 0px;
+            }
+            .container {
+                width: 100%;
+            }
             .desktop {
                 display: none;
             }
             .mobile {
                 display: block;
             }
+            .content {
+                width: 100%;
+            }
         }
         .banner .desktop img {
-            width: 80%;
+            width: 100%;
+            margin-top: 35px;
         }
         .banner .mobile img {
             width: 100%;
+            margin-top: 24px;
         }
         .congra {
+            margin-top: 24px;
             height: 32px;
-            width: 526px;
+            max-width: 526px; 
             font-family: SF Pro Rounded;
             font-size: 24px;
             font-style: normal;
@@ -48,8 +111,10 @@
             text-align: center;
         }
         .order {
-            width: 526px;
-            height: 24px;
+            padding-top: 16px;
+            margin-bottom: 0;
+            max-width: 526px;
+            /* height: 24px; */
 
             font-family: SF Pro Rounded;
             font-style: normal;
@@ -63,8 +128,9 @@
 
         }
         .note {
-            width: 526px;
-            height: 24px;
+            margin-top: 4px;
+            max-width: 526px;
+            /* height: 24px; */
 
             font-family: SF Pro Rounded;
             font-style: normal;
@@ -77,8 +143,10 @@
             color: #424853;
         }
         .question {
-            width: 542px;
-            height: 24px;
+            margin-top: 32px;
+            margin-bottom: 0;
+            max-width: 542px;
+            min-height: 24px;
 
             font-family: SF Pro Rounded;
             font-style: normal;
@@ -91,8 +159,10 @@
             color: #000000;
         }
         .instruction {
-            width: 526px;
+            padding-top: 8px;
+            max-width: 526px;
             height: 24px;
+            margin-top: 0px;
 
             font-family: SF Pro Rounded;
             font-style: normal;
@@ -107,7 +177,8 @@
             opacity: 0.7;
         }
         .link {
-            width: 346px;
+            margin-top: 48px;
+            max-width: 346px;
             height: 48px;
 
             border: 1px solid #DDDDDD;
@@ -119,7 +190,7 @@
             font-style: normal;
             font-weight: 600;
             font-size: 16px;
-            line-height: 24px;
+            line-height: 46px;
             /* identical to box height, or 150% */
             text-align: center;
 
@@ -128,7 +199,8 @@
 
         }
         .sharewith {
-            width: 526px;
+            margin-top: 24px;
+            max-width: 526px;
             height: 24px;
 
             font-family: SF Pro Rounded;
@@ -141,48 +213,126 @@
 
             color: #000000;
         }
+        .share-button {
+            margin-top: 16px;
+        }
         .share-button img{
             width: 48px;
             height: 48px;
         }
+        .unsubcribe {
+            margin-top: 32px;
+            height: 40px;
+            width: 151px;   
+            border: #B7B7B7 solid 1px;
+            border-radius: 40px;
+            font-family: SF Pro Display;
+            font-style: normal;
+            font-weight: normal;
+            font-size: 12px;
+            line-height: 3px;
+            /* or 25% */
+            text-align: center;
+
+            color: #B7B7B7;
+            cursor: pointer;
+        }
+        .info {
+            margin-top: 56px;
+            min-height: 84px;
+
+            background: #FAFAFA;
+            border-radius: 16px;
+            text-align: center;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .info p {
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .contact {
+            margin-top: 16px;
+        }
+        a {
+            text-decoration:none;
+        }
+        .contact a:first-child {
+            margin-right: 32px;
+        }
+        @media (max-width: 355px) {
+            .contact > a {
+                display: block;
+                margin-right: 0px!important;
+            }
+        }
     </style>
 	</head>
 	<body>
-        <section class="banner">
-            <div class="desktop">
-                <img src="https://elsaspeak.com/wp-content/uploads/2020/12/banner_1_d.svg" alt="ELSA VIP">
-            </div>
-            <div class="mobile">
-                <img src="https://elsaspeak.com/wp-content/uploads/2020/12/banner-1-m.svg" alt="">
-            </div>
-        </section>
-        <section class="body">
-            <p class="congra">
-                Congratulations!
-            </p>
-            <p class="order">
-                You’re #{{order}} in line.
-            </p>
-            <p class="note">
-                We’ll notify you as soon as you’re a VIP.
-            </p>
-            <p class="question">
-                Want to skip the line and become an ELSA VIP instantly (worth $1,000)?
-            </p>
-            <p class="instruction">
-                Invite 5 friends to install ELSA using your referral link below:
-            </p>
-            <p class="link">
-                {{link}}
-            </p>
-            <p class="sharewith">
-                
-            </p>
-            <div class="share-button">
-                <a href=""><img src="" alt=""></a>
-                <a href=""><img src="" alt=""></a>
-            </div>
-        </section>
+        <div class="container">
+            <section class="banner">
+                <div class="desktop">
+                    <img src="https://elsaspeak.com/wp-content/uploads/2020/12/banner_1_d.svg" alt="ELSA VIP">
+                </div>
+                <div class="mobile">
+                    <img src="https://elsaspeak.com/wp-content/uploads/2020/12/banner-1-m.svg" alt="">
+                </div>
+            </section>
+            <section class="body">
+                <div class="content">
+                    <p class="congra">
+                        Congratulations!
+                    </p>
+                    <div class="info">
+                        <p class="order">
+                            You’re <span style="color: #B99067">#{{order}}</span> in line.
+                        </p>
+                        <p class="note">
+                            We’ll notify you as soon as you’re a VIP.
+                        </p>
+                    </div>
+                    
+                    <p class="question">
+                        Want to skip the line and become an ELSA VIP instantly (worth $1,000)?
+                    </p>
+                    <p class="instruction">
+                        Invite 5 friends to install ELSA using your referral link below:
+                    </p>
+                    <p class="link">
+                        {{link}}
+                    </p>
+                    <p class="sharewith">
+                        Share with
+                    </p>
+                    <div class="share-button">
+                        <a href="https://www.facebook.com/sharer/sharer.php?u={{link}}" style="margin-right: 16px;"  target="_blank">
+                            <img src="https://elsaspeak.com/wp-content/uploads/2020/12/fb-ic-share.svg" alt="">
+                        </a>
+                        <a href="http://www.twitter.com/share?url={{link}}" style="margin-right: 16px;"  target="_blank">
+                            <img src="https://elsaspeak.com/wp-content/uploads/2020/12/tt-ic-share.svg" alt=""></a>
+                        <a href="https://elsaspeak.com/api/vip-waiting-email?email={{email}}&link={{link}}"><img src="https://elsaspeak.com/wp-content/uploads/2020/12/email-ic-share.svg" alt=""></a>
+                    </div>
+                    <img src="https://elsaspeak.com/wp-content/uploads/2020/12/send-love.svg" alt="Sent with love from Elsa" style="margin-top: 38px;">
+                    <br>
+                    <img src="https://elsaspeak.com/wp-content/uploads/2020/12/elsa-address.svg" alt="139 Old Orchard Drive, Los Gatos, CA 95032" style="margin-top: 24px;">
+                    <div class="contact">
+                        <a href="mailto:support@elsanow.io" style="margin-right: 32px;">
+                            <img src="https://elsaspeak.com/wp-content/uploads/2020/12/elsa-email.svg" alt="">
+                        </a>
+                        <a href="tel:+84 904 065 063">
+                            <img src="https://elsaspeak.com/wp-content/uploads/2020/12/elsa-phone.svg" alt="">
+                        </a>
+                    </div>
+                    
+                    <a href="xxx" target="_blank">
+                        <button class="unsubcribe">
+                            Unsubcribe
+                        </button>
+                    </a>
+                </div>
+            </section>
+        </div>
+        
 	</body>
 
 </html>

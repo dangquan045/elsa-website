@@ -438,13 +438,16 @@ class BasePaymentView(BaseView):
 
     @staticmethod
     def gen_voucher_list(membership, quantity, discount_percent, discount_code, amt, method=''):
-        voucher_dict = voucher_util.gen_voucher_list(membership, quantity, discount_percent, discount_code, amt)
+        prefix = discount_code
+        if prefix.startswith('LP18'):
+            prefix = f'TELVI{discount_code[4:]}'
+        voucher_dict = voucher_util.gen_voucher_list(membership, quantity, discount_percent, prefix, amt)
         buy1get1 = BUY1GET1.check_buy1get1(discount_code, membership, quantity)
         for item in buy1get1:
             if item['membership'] not in voucher_dict:
-                voucher_dict.update(voucher_util.gen_voucher_list(item['membership'], item['quantity'], 100, discount_code, 0))
+                voucher_dict.update(voucher_util.gen_voucher_list(item['membership'], item['quantity'], 100, prefix, 0))
             else:
-                _voucher_dict = voucher_util.gen_voucher_list(item['membership'], item['quantity'], 100, discount_code, 0)
+                _voucher_dict = voucher_util.gen_voucher_list(item['membership'], item['quantity'], 100, prefix, 0)
                 voucher_dict[item['membership']].extend(
                     _voucher_dict[item['membership']]
                 )
