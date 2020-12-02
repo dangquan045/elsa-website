@@ -1415,8 +1415,8 @@ class VipWaittingList(View):
             content_type='application/json', status=200)
 
     def send_email(self, data):
-        plaintext = get_template(f'campaign/vip-waiting-2020.txt')
-        htmly = get_template(f'campaign/vip-waiting-2020.html')
+        plaintext = get_template(f'emails/campaign/vip-waiting-2020.txt')
+        htmly = get_template(f'emails/campaign/vip-waiting-2020.html')
         text_content = plaintext.render(data)
         html_content = htmly.render(data)
         email_subject = "Welcome to ELSA VIP WAITING LIST"
