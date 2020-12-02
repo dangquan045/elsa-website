@@ -1,14 +1,15 @@
 Congratulations!
 
-Four of your friends signed up with your code. 
-
 You’re #{{order}} in line. 
 
-You can do it! 
+We’ll notify you as soon as you’re a VIP.
 
-Get {{need_to_invite}} more friends to sign up with your code to skip the line and become an ELSA VIP instantly! 
+Want to skip the line and become an ELSA VIP instantly (worth $1,000)?
 
+Invite 5 friends to install ELSA using your referral link below:
 
-Share with: 
-Facebook: <a href="https://www.facebook.com/sharer/sharer.php?u={{link}}" target="_blank">Share</a>
-Email:
+{{link}}
+
+Share with:
+Facebook: https://www.facebook.com/sharer/sharer.php?u={{link}}"
+Email:  https://elsaspeak.com/api/vip-waiting-email?email={{email}}&link={{link}}
