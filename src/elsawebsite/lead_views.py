@@ -469,6 +469,10 @@ class PaymentDeal(BaseLead):
                 return HttpResponseRedirect(redirect_url)
             if not email:
                 return HttpResponseRedirect(redirect_url)
+            if lead_source == 'BOGO':
+                discount_code = 'THANKGIVINGVI'
+            if lead_source == 'LP18':
+                discount_code = 'LP18'
             return self.render(request, name, email, phone, membership, lead_source, discount_code, currency, crm_id,
                                crm_type='DEAL')
         else:
@@ -506,7 +510,10 @@ class PaymentLead(BaseLead):
                 name = json_data['Full_Name']
                 phone = json_data['Phone']
                 lead_source = json_data['Lead_Source'] or ''
-
+                if lead_source == 'BOGO':
+                    discount_code = 'THANKGIVINGVI'
+                if lead_source == 'LP18':
+                    discount_code = 'LP18'
             except Exception:
                 logger.exception('PaymentLead')
                 return HttpResponseRedirect(redirect_url)
