@@ -1476,7 +1476,11 @@ class VipWaittingList(View):
         htmly = get_template(f'emails/campaign/vip-waiting-2020.html')
         text_content = plaintext.render(data)
         html_content = htmly.render(data)
-        email_subject = "Welcome to ELSA VIP WAITING LIST"
+        email_subject = "Congratulations! You're signed up for ELSA VIP"
+        if data.get('lang') == 'vi':
+            email_subject = "Chúc mừng! Bạn đã ghi danh vào ELSA VIP"
+        elif data.get('lang') == 'ja':
+            email_subject = "Congratulations! You're signed up for ELSA VIP"
         email.send_mail_v2_async(
             [data['email']], email_subject, text_content, html_content
         )
