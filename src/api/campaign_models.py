@@ -43,7 +43,7 @@ class VipWaitingList(ElsaModel):
         return f'{self.campaign}:{self.lang}:{self.get_order()}:{self.email}'
 
     def get_order(self):
-        return self.id + 723
+        return self.id + 7230
 
     @classmethod
     def gen_deep_link(cls, email, id, lang='en'):
