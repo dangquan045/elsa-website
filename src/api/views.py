@@ -1350,9 +1350,11 @@ class VipWaittingEmail(View):
         _subject = request.POST.get('subject')
         htmly = get_template(f'emails/campaign/vip-waiting-2020-mail.html')
         _html = htmly.render({'link': request.POST.get('link')})
+        plaintext = get_template(f'emails/campaign/vip-waiting-2020-mail.txt')
+        text_content = plaintext.render({'link': request.POST.get('link')})
         try:
             email.send_mail_v2_user(
-                from_, to_, _subject, '', _html
+                from_, to_, _subject, text_content, _html
             )
             send = 'done'
         except:
