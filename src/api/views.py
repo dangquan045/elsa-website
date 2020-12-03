@@ -1324,6 +1324,9 @@ class VipWaittingEmail(View):
     def get(self, request):
         email = request.GET.get('email')
         link = request.GET.get('link')
+        if not email:
+            return HttpResponse('Not Found!', status=404)
+
         obj = VipWaitingList.get(email)
         lang = obj.lang
         data = {
