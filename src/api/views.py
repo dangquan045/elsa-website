@@ -1388,7 +1388,7 @@ class VipWaittingList(View):
         )
         # return response['Count']
         if len(response['Items']) > 0:
-            return response['Items'][0].get('referral_count', 1)
+            return int(response['Items'][0].get('referral_count', 1))
         else:
             return 0
 
@@ -1423,7 +1423,7 @@ class VipWaittingList(View):
                 data = {
                     'email': email,
                     'status': 'success',
-                    'order': obj.id,
+                    'order': obj.get_order(),
                     'invite_number': 0,
                     'vip': False,
                     'link': obj.invite_link,
@@ -1440,7 +1440,7 @@ class VipWaittingList(View):
         data = {
             'email': email,
             'status': 'success',
-            'order': obj.id,
+            'order': obj.get_order(),
             'invite_number': invite_number,
             'vip': invite_number >= 5,
             'link': obj.invite_link,

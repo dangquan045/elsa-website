@@ -40,7 +40,10 @@ class VipWaitingList(ElsaModel):
         return _id
 
     def get_referral_id(self):
-        return f'{self.campaign}:{self.lang}:{self.id}:{self.email}'
+        return f'{self.campaign}:{self.lang}:{self.get_order()}:{self.email}'
+
+    def get_order(self):
+        return self.id + 723
 
     @classmethod
     def gen_deep_link(cls, email, id, lang='en'):
@@ -77,7 +80,7 @@ class VipWaitingList(ElsaModel):
         kwargs['invite_id'] = cls.gen_new_id()
         # kwargs['invite_link'] = cls.gen_deep_link(kwargs['email'])
         obj, created = cls._get_or_create(fields, **kwargs)
-        invite_link = cls.gen_deep_link(kwargs['email'], obj.id, kwargs.get('lang', 'en'))
+        invite_link = cls.gen_deep_link(kwargs['email'], obj.get_order(), kwargs.get('lang', 'en'))
         obj.invite_link = invite_link
         obj.save()
         return obj, created
