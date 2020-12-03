@@ -1308,9 +1308,8 @@ class VipWaittingEmailTmp(View):
         link = request.GET.get('link')
         lang = request.GET.get('lang')
         # obj = VipWaitingList.get(email)
-        email_ = parse.unquote(_email)
         data = {
-            'email': email_,
+            'email': _email,
             'link': link,
         }
         template = 'emails/campaign/vip-waiting-2020-mail.html'
