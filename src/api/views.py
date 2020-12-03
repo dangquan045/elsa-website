@@ -1350,10 +1350,30 @@ class VipWaittingEmail(View):
         return render(request, template, context=data)
 
 
-
 class VipWaittingList(View):
     def validate_email(self, email):
         return False
+
+    @pf.run_async_in_thread
+    def write_dynamo_record(self, obj):
+        data = {
+            "back_link": obj.invite_link,
+            "created_at": round(tm.time()),
+            "email": obj.email,
+            "referral_id": obj.get_referral_id(),
+            "updated_at": round(tm.time())
+        }
+        dynamodb = boto3.resource(
+            'dynamodb',
+            aws_access_key_id=settings.AWS_ACCESS_KEY_ID,
+            aws_secret_access_key=settings.AWS_SECRET_ACCESS_KEY,
+            region_name=settings.REGION_NAME
+        )
+        table = dynamodb.Table(os.getenv('VIP_WAITING_TABLE'))
+        response = table.put_item(Item=data, ReturnValues='ALL_OLD')
+        if str(response.get('ResponseMetadata', {}).get('HTTPStatusCode')) == '200':
+            return True
+        return ValueError(f'Insert Fail {json.dumps(response)}')
 
     def get_invite_number(self, id):
         dynamodb = boto3.resource(
@@ -1411,6 +1431,7 @@ class VipWaittingList(View):
                     'lang': obj.lang,
                 }
                 self.send_email(data)
+                self.write_dynamo_record(obj)
                 print('return')
                 return HttpResponse(
                     json.dumps(data),

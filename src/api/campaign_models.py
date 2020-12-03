@@ -40,7 +40,7 @@ class VipWaitingList(ElsaModel):
         return _id
 
     def get_referral_id(self):
-        return f'{self.campaign}_{self.email}'
+        return f'{self.campaign}:{self.lang}:{self.id}:{self.email}'
 
     @classmethod
     def gen_deep_link(cls, email, id, lang='en'):

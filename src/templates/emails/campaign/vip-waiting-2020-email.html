@@ -18,7 +18,7 @@
         .input-email {
             margin-top: 40px;
             margin-bottom: 30px;
-            max-width: 400px;
+            width: 100%;
         }
         input[type=text], input[type=submit], input[type=email], span.box {
             width: 100%;
@@ -29,6 +29,7 @@
             box-sizing: border-box;
             border-radius: 5px;
         }
+        
         input[type=submit] {
             background-color: #4CAF50;
             color: white;
@@ -43,21 +44,44 @@
                 width: 100%;
             }
         }
-
+        .container {
+            background: #fefefe;
+            border-collapse: collapse;
+            border-radius: 16px!important;
+            border-spacing: 0;
+            float: none;
+            margin: 0 auto;
+            padding-bottom: 45px;
+            /* text-align: center; */
+            vertical-align: top;
+            max-width: 590px;
+        }
     </style>
+    <script>
+         onsubmit="myFunction()"
+    </script>
 	</head>
 	<body>
-        <form method="POST">
-            <div class="input-email">
-                <span style="color: #ccc; width: 40px;">From hung.vu@elsanow.io</span>
-                <input  type="hidden" name="from" type="email" value="{{email}}">
-                <span style="color: #ccc; width: 40px;">To</span><input name="to" type="email">
-                <span style="color: #ccc; width: 40px;">Subject</span><input name="subject" type="text" value="Practice your English with me">
-                <input type="hidden" name="link" value="{{link}}">
-                <input type="submit" value="Send">
-            </div>
-        </form>
-        <iframe src="http://0.0.0.0:5000/api/vip-waiting-email-tmp"></iframe>
+        
+        <div class="container">
+            <form method="POST" onsubmit="myFunction()">
+                <div class="input-email">
+                    <span style="color:black;">From {{email}}</span>
+                    <input  type="hidden" name="from" type="email" value="{{email}}">
+                    <span style="color: black;">to</span><input name="to" type="email" placeholder="Your friend's email">
+                    <span style="color: black;">Subject</span><input name="subject" type="text" value="Practice your English with me">
+                    <input type="hidden" name="link" value="{{link}}">
+                    <input type="submit" value="Send">
+                </div>
+            </form>
+            <iframe src="http://0.0.0.0:5000/api/vip-waiting-email-tmp?link={{link}}"></iframe>
+        </div>
+        {% include "pieces/loader.html" %}
+        <script>
+            function myFunction() {
+                loadingL();
+            }
+            </script>
 	</body>
 
 </html>
