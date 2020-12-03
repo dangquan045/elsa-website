@@ -1306,12 +1306,17 @@ class VipWaittingEmailTmp(View):
     def get(self, request):
         email = request.GET.get('email')
         link = request.GET.get('link')
+        lang = request.GET.get('lang')
         # obj = VipWaitingList.get(email)
         data = {
             'email': email,
             'link': link,
         }
         template = 'emails/campaign/vip-waiting-2020-mail.html'
+        if lang == 'vi':
+            template = 'emails/campaign/vip-waiting-2020-mail-vi.html'
+        elif lang == 'ja':
+            template = 'emails/campaign/vip-waiting-2020-mail-ja.html'
         return render(request, template, context=data)
 
 
@@ -1319,12 +1324,18 @@ class VipWaittingEmail(View):
     def get(self, request):
         email = request.GET.get('email')
         link = request.GET.get('link')
-        # obj = VipWaitingList.get(email)
+        obj = VipWaitingList.get(email)
+        lang = obj.lang
         data = {
             'email': email,
             'link': link,
+            'lang': obj.lang
         }
         template = 'emails/campaign/vip-waiting-2020-email.html'
+        if lang == 'vi':
+            template = 'emails/campaign/vip-waiting-2020-email-vi.html'
+        elif lang == 'ja':
+            template = 'emails/campaign/vip-waiting-2020-email-ja.html'
         return render(request, template, context=data)
 
     def post(self, request):
@@ -1341,12 +1352,18 @@ class VipWaittingEmail(View):
             send = 'done'
         except:
             send = 'fail'
+        lang = request.POST.get('lang', 'en')
         data = {
             'email': _from,
             'link': request.POST.get('link'),
-            'send': send
+            'send': send,
+            'lang': lang
         }
         template = 'emails/campaign/vip-waiting-2020-email.html'
+        if lang == 'vi':
+            template = 'emails/campaign/vip-waiting-2020-email-vi.html'
+        elif lang == 'ja':
+            template = 'emails/campaign/vip-waiting-2020-email-ja.html'
         return render(request, template, context=data)
 
 
