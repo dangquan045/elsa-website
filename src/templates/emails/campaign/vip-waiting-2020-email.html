@@ -66,15 +66,16 @@
         <div class="container">
             <form method="POST" onsubmit="myFunction()">
                 <div class="input-email">
-                    <span style="color:black;">From {{email}}</span>
+                    <span style="color:black;">From {{email}} </span>
                     <input  type="hidden" name="from" type="email" value="{{email}}">
-                    <span style="color: black;">to</span><input name="to" type="email" placeholder="Your friend's email">
+                    <input  type="hidden" name="lang" type="text" value="{{lang|default:'en'}}">
+                    <span style="color: black;">to</span><input name="to" type="email" placeholder="Email">
                     <span style="color: black;">Subject</span><input name="subject" type="text" value="Practice your English with me">
                     <input type="hidden" name="link" value="{{link}}">
                     <input type="submit" value="Send">
                 </div>
             </form>
-            <iframe src="/api/vip-waiting-email-tmp?link={{link}}"></iframe>
+            <iframe src="/api/vip-waiting-email-tmp?link={{link}}&lang={{lang|default:'en'}}"></iframe>
         </div>
         {% include "pieces/loader.html" %}
         <script>
