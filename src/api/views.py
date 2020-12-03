@@ -1349,7 +1349,7 @@ class VipWaittingEmail(View):
         from_ = parse.unquote(_from)
         _subject = request.POST.get('subject')
         htmly = get_template(f'emails/campaign/vip-waiting-2020-mail.html')
-        _html = htmly.render({})
+        _html = htmly.render({'link': request.POST.get('link')})
         try:
             email.send_mail_v2_user(
                 from_, to_, _subject, '', _html
@@ -1359,7 +1359,7 @@ class VipWaittingEmail(View):
             send = 'fail'
         lang = request.POST.get('lang', 'en')
         data = {
-            'email': parse.quote(_from),
+            'email': from_,
             'link': request.POST.get('link'),
             'send': send,
             'lang': lang
