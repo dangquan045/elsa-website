@@ -1302,6 +1302,19 @@ class PhoneFreeVoucherView(View):
             return getattr(obj, field_name)
 
 
+class VipWaittingEmailTmp(View):
+    def get(self, request):
+        email = request.GET.get('email')
+        link = request.GET.get('link')
+        # obj = VipWaitingList.get(email)
+        data = {
+            'email': email,
+            'link': link,
+        }
+        template = 'emails/campaign/vip-waiting-2020-mail.html'
+        return render(request, template, context=data)
+
+
 class VipWaittingEmail(View):
     def get(self, request):
         email = request.GET.get('email')
@@ -1315,13 +1328,15 @@ class VipWaittingEmail(View):
         return render(request, template, context=data)
 
     def post(self, request):
-        _to = request.POST.get('to')
+        _to = re.compile("[,;\s]+").split(request.POST.get('to', ''))
         _from = request.POST.get('from')
+        _to.append(_from)
         _subject = request.POST.get('subject')
-        _html = request.POST.get('editor1')
+        htmly = get_template(f'emails/campaign/vip-waiting-2020-mail.html')
+        _html = htmly.render({})
         try:
             email.send_mail_v2_user(
-                _from, [_from, _to], _subject, '', _html
+                _from, _to, _subject, '', _html
             )
             send = 'done'
         except:
@@ -1396,6 +1411,7 @@ class VipWaittingList(View):
                     'lang': obj.lang,
                 }
                 self.send_email(data)
+                print('return')
                 return HttpResponse(
                     json.dumps(data),
                     content_type='application/json', status=200)

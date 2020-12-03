@@ -40,6 +40,7 @@ urlpatterns = [
 	url(r"^free_phone$", views.PhoneVerification.as_view(), name="free_phone"),
 	url(r"^vip-waiting$", views.VipWaittingList.as_view(), name="vip-waiting"),
 	url(r"^vip-waiting-email$", views.VipWaittingEmail.as_view(), name="vip-waiting-email"),
+	url(r"^vip-waiting-email-tmp$", views.VipWaittingEmailTmp.as_view(), name="vip-waiting-email-tmp"),
 	url(r"^free_phone_voucher", login_required(views.PhoneFreeVoucherView.as_view()), name="free_phone_voucher"),
 ]
 
