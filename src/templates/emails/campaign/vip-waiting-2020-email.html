@@ -18,93 +18,46 @@
         .input-email {
             margin-top: 40px;
             margin-bottom: 30px;
+            max-width: 400px;
         }
+        input[type=text], input[type=submit], input[type=email], span.box {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            display: inline-block;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+            border-radius: 5px;
+        }
+        input[type=submit] {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+        }
+        iframe {
+            width: 600px;
+            height: 500px;
+        }
+        @media (max-width: 600px) {
+            iframe {
+                width: 100%;
+            }
+        }
+
     </style>
 	</head>
 	<body>
         <form method="POST">
             <div class="input-email">
-                From: {{email}}
+                <span style="color: #ccc; width: 40px;">From hung.vu@elsanow.io</span>
                 <input  type="hidden" name="from" type="email" value="{{email}}">
-                To: <input name="to" type="email">
-                Subject: <input style="width: 200px" name="subject" type="text" value="Practice your English with me">
+                <span style="color: #ccc; width: 40px;">To</span><input name="to" type="email">
+                <span style="color: #ccc; width: 40px;">Subject</span><input name="subject" type="text" value="Practice your English with me">
                 <input type="hidden" name="link" value="{{link}}">
-                <button type="submit">Send</button>
+                <input type="submit" value="Send">
             </div>
-
-            <textarea cols="80" id="editor1" name="editor1" rows="10" data-sample-short>
-                <p style="margin:auto; text-align: center;"><img alt="ELSA VIP" src="https://elsaspeak.com/wp-content/uploads/2020/12/banner_1_d.svg" /></p>
-
-                <p>&nbsp;</p>
-                
-                <h1 style="margin:auto; text-align: center;">Practice your English with me!</h1>
-                
-                <p style="margin:auto; text-align: center;">ELSA is a free app that helps you speak English clearly and confidently.</p>
-                
-                <p style="margin:auto; text-align: center;">Here&rsquo;s my link to check it out:</p>
-                
-                <p style="margin:auto; text-align: center;">{{link}}</p>
-                
-                <p style="margin:auto; text-align: center;">
-                    <a  style="text-decoration: none" href="https://www.facebook.com/elsaspeak/" target="_blank">
-                        <img  style="outline: none" alt="" src="https://elsaspeak.com/wp-content/uploads/2020/12/fb-icon-vip.svg" /> 
-                    </a> 
-                    <a  style="text-decoration: none" href="https://twitter.com/elsa_speak?lang=en" target="_blank"> 
-                        <img  style="outline: none" alt="" src="https://elsaspeak.com/wp-content/uploads/2020/12/twitter-icon-vip.svg" />
-                    </a> 
-                    <a  style="text-decoration: none" href="https://www.youtube.com/channel/UC-ytFRrtZ2s3xASXa47VDiQ" target="_blank"> 
-                        <img  style="outline: none" alt="" src="https://elsaspeak.com/wp-content/uploads/2020/12/youtube-icon-vip.svg" />
-                    </a> 
-                    <a  style="text-decoration: none" href="https://www.instagram.com/elsa_speak/" target="_blank"> 
-                        <img  style="outline: none" alt="" src="https://elsaspeak.com/wp-content/uploads/2020/12/insta-icon-vip.svg" />
-                    </a>
-                </p>
-                
-                <p style="margin:auto; text-align: center;"><img alt="Sent with love from Elsa" src="https://elsaspeak.com/wp-content/uploads/2020/12/send-love.svg" style="margin-top:38px" /><br />
-                <img alt="139 Old Orchard Drive, Los Gatos, CA 95032" src="https://elsaspeak.com/wp-content/uploads/2020/12/elsa-address.svg" style="margin-top:24px" /></p>
-                
-                <p style="margin:auto; text-align: center;">
-                    <a style="text-decoration: none" href="mailto:support@elsanow.io">
-                        <img  style="outline: none" alt="" src="https://elsaspeak.com/wp-content/uploads/2020/12/elsa-email.svg" /> 
-                    </a> 
-                    <a href="tel:+84 904 065 063"> 
-                        <img   style="outline: none" alt="" src="https://elsaspeak.com/wp-content/uploads/2020/12/elsa-phone.svg" /> 
-                    </a>
-                </p>
-                
-                <p style="margin:auto; text-align: center;">Unsubcribe<a href="xxx" target="_blank"> </a></p>            
-            </textarea>
         </form>
-        <script>
-        CKEDITOR.replace('editor1', {
-            uiColor: '#CCEAEE',
-            height: 500,
-            stylesSet: [
-                {
-                    name: 'margin-auto',
-                    element: 'p h1',
-                    styles: {
-                        'margin': 'auto',
-                        'text-align': 'center'
-                    }
-                },
-                {
-                    name: 'outline-none',
-                    element: 'img',
-                    styles: {
-                        'outline': 'none!important',
-                    }
-                },
-                {
-                    name: 'deco-none',
-                    element: 'a',
-                    styles: {
-                        'text-decoration': 'none',
-                    }
-                }
-            ]
-        });
-        </script>
+        <iframe src="http://0.0.0.0:5000/api/vip-waiting-email-tmp"></iframe>
 	</body>
 
 </html>
