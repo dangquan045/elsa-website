@@ -1304,12 +1304,13 @@ class PhoneFreeVoucherView(View):
 
 class VipWaittingEmailTmp(View):
     def get(self, request):
-        email = request.GET.get('email')
+        _email = request.GET.get('email')
         link = request.GET.get('link')
         lang = request.GET.get('lang')
         # obj = VipWaitingList.get(email)
+        email_ = parse.unquote(_email)
         data = {
-            'email': email,
+            'email': email_,
             'link': link,
         }
         template = 'emails/campaign/vip-waiting-2020-mail.html'
@@ -1322,15 +1323,15 @@ class VipWaittingEmailTmp(View):
 
 class VipWaittingEmail(View):
     def get(self, request):
-        email = request.GET.get('email')
+        _email = request.GET.get('email')
         link = request.GET.get('link')
-        if not email:
+        if not _email:
             return HttpResponse('Not Found!', status=404)
-
-        obj = VipWaitingList.get(email)
+        email_ = parse.unquote(_email)
+        obj = VipWaitingList.get(email_)
         lang = obj.lang
         data = {
-            'email': email,
+            'email': _email,
             'link': link,
             'lang': obj.lang
         }
@@ -1345,19 +1346,21 @@ class VipWaittingEmail(View):
         _to = re.compile("[,;\s]+").split(request.POST.get('to', ''))
         _from = request.POST.get('from')
         _to.append(_from)
+        to_ = [parse.unquote(_) for _ in _to]
+        from_ = parse.unquote(_from)
         _subject = request.POST.get('subject')
         htmly = get_template(f'emails/campaign/vip-waiting-2020-mail.html')
         _html = htmly.render({})
         try:
             email.send_mail_v2_user(
-                _from, _to, _subject, '', _html
+                from_, to_, _subject, '', _html
             )
             send = 'done'
         except:
             send = 'fail'
         lang = request.POST.get('lang', 'en')
         data = {
-            'email': _from,
+            'email': parse.quote(_from),
             'link': request.POST.get('link'),
             'send': send,
             'lang': lang
@@ -1408,7 +1411,7 @@ class VipWaittingList(View):
         )
         # return response['Count']
         if len(response['Items']) > 0:
-            return int(response['Items'][0].get('referral_count', 1))
+            return int(response['Items'][0].get('referral_count', 0))
         else:
             return 0
 
@@ -1420,7 +1423,7 @@ class VipWaittingList(View):
         return HttpResponse(template.render(RequestContext(request)))
 
     def post(self, request):
-        email = request.POST.get('email')
+        _email = request.POST.get('email')
         lang = request.POST.get('lang')
         if not lang:
             url = request.META.get('HTTP_REFERER', '')
@@ -1432,16 +1435,17 @@ class VipWaittingList(View):
                         lang = _lang
         if not lang:
             lang = 'en'
-        _ = self.validate_email(email)
+        email_ = parse.unquote(_email)
+        _ = self.validate_email(email_)
         if _:
             return HttpResponse(json.dumps({'error': _}),
                                 content_type='application/json', status=400)
-        obj = VipWaitingList.get(email)
+        obj = VipWaitingList.get(email_)
         if not obj:
-            obj, created = VipWaitingList.get_or_create(email=email, lang=lang)
+            obj, created = VipWaitingList.get_or_create(email=email_, lang=lang)
             if created:
                 data = {
-                    'email': email,
+                    'email': parse.quote(email_),
                     'status': 'success',
                     'order': obj.get_order(),
                     'invite_number': 0,
@@ -1458,7 +1462,7 @@ class VipWaittingList(View):
                     content_type='application/json', status=200)
         invite_number = self.get_invite_number(obj.get_referral_id())
         data = {
-            'email': email,
+            'email': parse.quote(email_),
             'status': 'success',
             'order': obj.get_order(),
             'invite_number': invite_number,
@@ -1482,5 +1486,5 @@ class VipWaittingList(View):
         elif data.get('lang') == 'ja':
             email_subject = "Congratulations! You're signed up for ELSA VIP"
         email.send_mail_v2_async(
-            [data['email']], email_subject, text_content, html_content
+            [parse.unquote(data['email'])], email_subject, text_content, html_content
         )

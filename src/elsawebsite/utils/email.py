@@ -101,7 +101,7 @@ def send_mail_v2_user(from_address, to_addrs, subject, text_body, html_body):
             logger.error(f'Sendgrid fail {res.status_code} {res.headers}')
     except Exception as e:
         logger.exception("Send Email failed")
-        pf.send_email(subject, text_body, settings.EMAIL_HOST_USER,
+        pf.send_email(subject, text_body, from_address,
                       [to_addrs] if isinstance(to_addrs, str) else to_addrs,
                       html=html_body)
 
