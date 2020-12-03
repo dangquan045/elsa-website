@@ -1,0 +1,11 @@
+Practice your English with me!
+
+ELSA is a free app that helps you speak English clearly and confidently.
+
+Here’s my link to check it out:
+
+{{link}}
+
+Share with:
+Facebook: https://www.facebook.com/sharer/sharer.php?u={{link}}"
+Email:  https://elsaspeak.com/api/vip-waiting-email?email={{email}}&link={{link}}

@@ -69,7 +69,7 @@
                     <span style="color:black;">差出人 {{email}}</span>
                     <input  type="hidden" name="from" type="email" value="{{email}}">
                     <input  type="hidden" name="lang" type="text" value="{{lang|default:'en'}}">
-                    <span style="color: black;">宛先</span><input name="to" type="email" placeholder="Email">
+                    <span style="color: black;">宛先</span><input name="to" type="email" placeholder="Emails (separate by ,)" multiple>
                     <span style="color: black;">件名</span><input name="subject" type="text" value="ELSAと一緒に英語の練習をしよう!">
                     <input type="hidden" name="link" value="{{link}}">
                     <input type="submit" value="送信">

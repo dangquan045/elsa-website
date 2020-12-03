@@ -74,8 +74,9 @@ def send_mail_v2(to_addrs, subject, text_body, html_body):
                       html=html_body)
 
 
+@pf.run_async_in_thread
 def send_mail_v2_user(from_address, to_addrs, subject, text_body, html_body):
-    logger.info(f'send email to {to_addrs} {subject} {text_body}')
+    print(f'send email to {to_addrs} {subject} {text_body}')
     key = settings.SENDGRID_KEY
     sg = sendgrid.SendGridAPIClient(api_key=key)
     data = dict()
@@ -85,9 +86,17 @@ def send_mail_v2_user(from_address, to_addrs, subject, text_body, html_body):
         to = [{"email": to_addrs}]
 
     data['personalizations'] = [{"to": to}]
+    ELSA_EMAIL = "support@elsaspeak.io"
+    ELSA_EMAIL_NAME = "ELSA"
+    # EMAIL_SENDER_TEMPLATE = {
+    #     "from": {
+    #         "email": ELSA_EMAIL,
+    #         "name": ELSA_EMAIL_NAME
+    #     }
+    # }
     EMAIL_SENDER_TEMPLATE = {
         "from": {
-            "email": from_address,
+            "email": ELSA_EMAIL,
             "name": from_address
         }
     }
