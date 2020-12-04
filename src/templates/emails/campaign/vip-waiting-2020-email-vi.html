@@ -82,6 +82,9 @@
             function myFunction() {
                 loadingL();
             }
+            window.onbeforeunload = function(){
+                stopLoadingL();
+            };
             </script>
 	</body>
 

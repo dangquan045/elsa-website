@@ -73,6 +73,9 @@
                     <span style="color: black;">Subject</span><input name="subject" type="text" value="Practice your English with me">
                     <input type="hidden" name="link" value="{{link}}">
                     <input type="submit" value="Send">
+                    {% if send == 'done' %}
+                    <p id="alert" style="color: #28a745;text-align: center;">Sent!</p>
+                    {% endif %}
                 </div>
             </form>
             <iframe src="/api/vip-waiting-email-tmp?link={{link}}&lang={{lang|default:'en'}}"></iframe>
@@ -80,9 +83,14 @@
         {% include "pieces/loader.html" %}
         <script>
             function myFunction() {
+                var x = document.getElementById('alert')
+                if (x) x.style.display = "none";
                 loadingL();
             }
-            </script>
+            window.onbeforeunload = function(){
+                stopLoadingL();
+            };
+        </script>
 	</body>
 
 </html>
