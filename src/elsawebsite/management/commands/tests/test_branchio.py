@@ -18,7 +18,8 @@ class Command(BaseCommand):
                                       'description': "ELSA is the world's best way to improve your English speaking skills. Pronounce English like an American through real-world conversations on ELSA.",
                                       'image_url': 'https://elsaspeak.com/assets/img/backgrounds/facebook_banner-01.png',
                                       'title': "ELSA - Speak English fluently, easily, confidently",
-                                  }
+                                  },
+                                  desktop_url='https://elsaspeak.com/vip'
                                   ).link
         print(link)
         # print(ReadLink(link).call_branch_io())
