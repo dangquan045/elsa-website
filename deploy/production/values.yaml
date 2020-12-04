@@ -23,16 +23,14 @@ nginx:
 website:
   resources:
     requests:
-      cpu: 200m
-      memory: 1000Mi
+      cpu: 10m
+      memory: 500Mi
   variables:
     NO_WORKERS: 4
     ELSA_STAGE: production
     ENVIRON: PROD
     STAGING_URL: http://user-server.user-server
     PRODUCTION_URL: http://user-server.user-server
-    VOUCHER_LOGIN_URL: https://us-oregon-cron.elsanow.co/api/v1/account/login
-    VOUCHER_CREATION_URL: https://us-oregon-cron.elsanow.co/admin/create/voucher
     VOUCHER_SERVER: http://vouchers.access-services:8000
     NEW_VOUCHER_CREATION_URL: http://vouchers.access-services:8000/i/api/1/vouchers
     REDIS_DB_HOST: website-redis-master
@@ -80,15 +78,13 @@ cronjob:
   crons:
     dhl-tracking:
       schedule: "*/5 * * * *"
-      curl_arg: https://www.elsaspeak.com/dhl/dhl-tracking
+      curl_arg: http://website/dhl/dhl-tracking
     unique-discount-code:
       schedule: "*/10 * * * *"
-      curl_arg: https://www.elsaspeak.com/api/cron-unique-discount-code
+      curl_arg: http://website/api/cron-unique-discount-code
     gsheet:
       schedule: "0 * * * *"
-      curl_arg: https://www.elsaspeak.com/api/cron-gsheet
+      curl_arg: http://website/api/cron-gsheet
     download-ratio:
       schedule: "0 0 * * *"
-      curl_arg: https://www.elsaspeak.com/api/download-ratio
-  
-  
+      curl_arg: http://website/api/download-ratio
