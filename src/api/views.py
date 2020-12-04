@@ -1348,13 +1348,22 @@ class VipWaittingEmail(View):
         to_ = [parse.unquote(_) for _ in _to]
         from_ = parse.unquote(_from)
         _subject = request.POST.get('subject')
-        htmly = get_template(f'emails/campaign/vip-waiting-2020-mail.html')
-        _html = htmly.render({'link': request.POST.get('link')})
+        template = f'emails/campaign/vip-waiting-2020.html'
+        lang = request.POST.get('lang')
+        email_subject = _subject or "Congratulations! You're signed up for ELSA VIP"
+        if lang == 'vi':
+            template = f'emails/campaign/vip-waiting-2020-vi.html'
+            email_subject = _subject or "Chúc mừng! Bạn đã ghi danh vào ELSA VIP"
+        elif lang == 'ja':
+            template = f'emails/campaign/vip-waiting-2020-ja.html'
+            email_subject = _subject or "おめでとうございます！ELSA VIPにお申し込みが完了しました。"
+        htmly = get_template(template)
+        html_content = htmly.render({'link': request.POST.get('link')})
         plaintext = get_template(f'emails/campaign/vip-waiting-2020-mail.txt')
         text_content = plaintext.render({'link': request.POST.get('link')})
         try:
             email.send_mail_v2_user(
-                from_, to_, _subject, text_content, _html
+                from_, to_, email_subject, text_content, html_content
             )
             send = 'done'
         except:
@@ -1458,6 +1467,11 @@ class VipWaittingList(View):
                     'need_to_invite': 5,
                     'lang': obj.lang,
                 }
+                if settings.ELSA_STAGE == 'staging':
+                    unsubcribe = f'https://staging.elsanow.co/user/api/v1/account/campaign/{obj.get_referral_id()}/unsubscribe'
+                else:
+                    unsubcribe = f'https://api.elsanow.io/user/api/v1/account/campaign/{obj.get_referral_id()}/unsubscribe'
+                data['unsubcribe'] = unsubcribe
                 self.send_email(data)
                 self.write_dynamo_record(obj)
                 print('return')
@@ -1474,6 +1488,7 @@ class VipWaittingList(View):
             'link': obj.invite_link,
             'need_to_invite': max(0, 5-invite_number),
             'lang': obj.lang,
+            'referral_id': obj.get_referral_id()
         }
         return HttpResponse(
             json.dumps(data),
