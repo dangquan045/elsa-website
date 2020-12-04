@@ -6,7 +6,7 @@ replicaCount: 1
 
 nginx:
   image:
-    repository: nginx
+    repository: registry.gitlab.com/elsacorp/infrastructure/kube-helm/nginx
     tag: latest
     pullPolicy: IfNotPresent
     resources: {}
