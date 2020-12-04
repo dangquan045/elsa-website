@@ -1375,11 +1375,11 @@ class VipWaittingEmail(View):
             'send': send,
             'lang': lang
         }
-        template = 'emails/campaign/vip-waiting-2020-email.html'
+        template = 'emails/campaign/vip-waiting-2020-mail.html'
         if lang == 'vi':
-            template = 'emails/campaign/vip-waiting-2020-email-vi.html'
+            template = 'emails/campaign/vip-waiting-2020-mail-vi.html'
         elif lang == 'ja':
-            template = 'emails/campaign/vip-waiting-2020-email-ja.html'
+            template = 'emails/campaign/vip-waiting-2020-mail-ja.html'
         return render(request, template, context=data)
 
 
