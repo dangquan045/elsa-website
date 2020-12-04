@@ -47,6 +47,11 @@ class VipWaitingList(ElsaModel):
 
     @classmethod
     def gen_deep_link(cls, email, id, lang='en'):
+        _url = 'https://elsaspeak.com/vip'
+        url = {
+            'ja': 'https://elsaspeak.com/vip-ja',
+            'vi': 'https://elsaspeak.com/vip-vi',
+        }
         return CreateReferralLink(
             email,
             f'{cls.campaign}:{lang}:{id}:{email}',
@@ -56,7 +61,8 @@ class VipWaitingList(ElsaModel):
                 'description': 'ELSA opened up their VIP program for 2021 and you don’t want to miss this! ELSA is a free app that helps you speak English clearly and confidently. Become an ELSA VIP with me!',
                 'image_url': 'https://elsaspeak.com/assets/img/backgrounds/facebook_banner-01.png',
                 'title': "ELSA - Speak English fluently, easily, confidently",
-            }
+            },
+            desktop_url=url.get(lang, _url)
         ).link
 
     # @classmethod
