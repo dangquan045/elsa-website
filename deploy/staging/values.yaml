@@ -19,7 +19,7 @@ nginx:
 website:
   resources:
     requests:
-      cpu: 50m
+      cpu: 10m
       memory: 200Mi
   variables:
     NO_WORKERS: 1
@@ -47,7 +47,8 @@ website:
 wordpress:
   resources:
     requests:
-      memory: 200Mi
+      memory: 300Mi
+      cpu: 10m
   persistence:
     enabled: true
     size: 2Gi
@@ -70,9 +71,10 @@ postgresql:
     port: 5432
   resources:
     requests:
-      memory: 200Mi
+      memory: 50Mi
+      cpu: 10m
     limits:
-      memory: 1024Mi
+      memory: 200Mi
   updateStrategy:
     type: OnDelete
 
