@@ -1384,6 +1384,8 @@ class VipWaittingList(View):
             "back_link": obj.invite_link,
             "created_at": round(tm.time()),
             "email": obj.email,
+            "ordering": obj.get_order(),
+            "campaign_code": obj.campaign,
             "referral_id": obj.get_referral_id(),
             "updated_at": round(tm.time())
         }
@@ -1399,7 +1401,7 @@ class VipWaittingList(View):
             return True
         return ValueError(f'Insert Fail {json.dumps(response)}')
 
-    def get_invite_number(self, id):
+    def get_invite_number(self, obj):
         dynamodb = boto3.resource(
             'dynamodb',
             aws_access_key_id=settings.AWS_ACCESS_KEY_ID,
@@ -1408,13 +1410,14 @@ class VipWaittingList(View):
         )
         table = dynamodb.Table(os.getenv('VIP_WAITING_TABLE'))
         response = table.query(
-            KeyConditionExpression=Key('referral_id').eq(id)
+            IndexName='email-campaign_code-index',
+            KeyConditionExpression=Key('email').eq(obj.email) & Key('campaign_code').eq(obj.campaign)
         )
         # return response['Count']
         if len(response['Items']) > 0:
-            return int(response['Items'][0].get('referral_count', 0))
+            return int(response['Items'][0].get('referral_count', 0)), int(response['Items'][0].get('ordering', 0))
         else:
-            return 0
+            return 0, 0
 
     def get(self, request):
         template = Template('<form method="POST">'
@@ -1461,11 +1464,11 @@ class VipWaittingList(View):
                 return HttpResponse(
                     json.dumps(data),
                     content_type='application/json', status=200)
-        invite_number = self.get_invite_number(obj.get_referral_id())
+        invite_number, order = self.get_invite_number(obj)
         data = {
             'email': parse.quote(email_),
             'status': 'success',
-            'order': obj.get_order(),
+            'order': order or obj.get_order(),
             'invite_number': invite_number,
             'vip': invite_number >= 5,
             'link': obj.invite_link,
@@ -1478,14 +1481,18 @@ class VipWaittingList(View):
 
     def send_email(self, data):
         plaintext = get_template(f'emails/campaign/vip-waiting-2020.txt')
-        htmly = get_template(f'emails/campaign/vip-waiting-2020.html')
-        text_content = plaintext.render(data)
-        html_content = htmly.render(data)
+
         email_subject = "Congratulations! You're signed up for ELSA VIP"
+        template = f'emails/campaign/vip-waiting-2020.html'
         if data.get('lang') == 'vi':
+            template = f'emails/campaign/vip-waiting-2020-vi.html'
             email_subject = "Chúc mừng! Bạn đã ghi danh vào ELSA VIP"
         elif data.get('lang') == 'ja':
-            email_subject = "Congratulations! You're signed up for ELSA VIP"
+            template = f'emails/campaign/vip-waiting-2020-ja.html'
+            email_subject = "おめでとうございます！ELSA VIPにお申し込みが完了しました。"
+        htmly = get_template(template)
+        text_content = plaintext.render(data)
+        html_content = htmly.render(data)
         email.send_mail_v2_async(
             [parse.unquote(data['email'])], email_subject, text_content, html_content
         )
