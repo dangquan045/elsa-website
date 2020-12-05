@@ -232,7 +232,7 @@
             color: #000000;
         }
         .share-button {
-            margin-top: 64px;
+            margin-top: 24px;
         }
         .share-button img{
             width: 48px;
@@ -255,6 +255,25 @@
             color: #B7B7B7;
             cursor: pointer;
             background-color: #FFFFFF;
+        }
+        .link-button {
+            margin-top: 32px;
+            height: 40px;
+            width: 151px;   
+            border: #0a94e4 solid 1px;
+            border-radius: 40px;
+            font-family: SF Pro Display;
+            font-style: normal;
+            font-weight: normal;
+            font-size: 16px;
+            line-height: 3px;
+            /* or 25% */
+            text-align: center;
+
+            color: #FFFFFF;
+            cursor: pointer;
+            background-color: #0a94e4;
+            margin-bottom: 40px;
         }
         .info {
             margin-top: 56px;
@@ -301,18 +320,29 @@
             <section class="body">
                 <div class="content">
                     <p class="congra">
-                        Hãy thực hành tiếng anh cùng tôi!
+                        Hãy giúp mình trở thành thành viên VIP của ELSA
                     </p>
-                    <p class="invite-number">
-                        ELSA là một app miễn phí giúp bạn nói tiếng anh rõ ràng và trôi chảy.
+                    <p class="note">
+                        ELSA vừa cho ra mắt chương trình thành viên VIP của ELSA với những quyền lợi đặc biệt (giá trị tới $1000) bắt đầu từ năm 2021.
+                    </p>
+                    <p class="note">
+                        Mình cần 5 người bạn đăng ký tài khoản với ELSA để giúp mình có được một suất thành viên VIP miễn phí (mình sẽ tiết kiệm được $1000). Hiện chỉ còn vài suất VIP nữa thôi.
                     </p>
                     <p class="question">
-                        Mở đường link dưới đây để dùng thử:
+                        Giúp mình nhé! Nhấn vào nút dưới đây để tải và đăng ký tài khoản ELSA:
                     </p>
-                    <p class="link">
+                    <!-- <a class="link">
                         {{link}}
+                    </p> -->
+                    <a href="{{link}}" target="_blank">
+                        <button class="link-button">
+                            Mình sẽ giúp bạn
+                        </button>
+                    </a>
+
+                    <p class="note">
+                        ELSA sử dụng công nghệ trí tuệ nhân tạo hàng đầu thế giới để giúp mình nói tiếng Anh trôi chảy và tự tin hơn. Bạn cũng nên thử <a href="www.elsaspeak.com/vip-vi">chương trình thành viên VIP</a> của ELSA xem nhé
                     </p>
-                    
                     <div class="share-button">
                         <a href="https://www.facebook.com/elsaspeak/" style="margin-right: 16px;"  target="_blank">
                             <img src="http://lussopixels.com/elsa/assets/welcome/fb.png" alt="">
@@ -350,11 +380,11 @@
                         </table>
                     </center>
                     
-                    <a href="xxx" target="_blank">
+                    <!-- <a href="https://elsaspeak.com" target="_blank">
                         <button class="unsubcribe">
-                            Huỷ Đăng Ký
+                            Unsubcribe
                         </button>
-                    </a>
+                    </a> -->
                 </div>
             </section>
         </div>

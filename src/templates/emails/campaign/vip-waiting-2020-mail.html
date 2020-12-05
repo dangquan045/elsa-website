@@ -232,7 +232,7 @@
             color: #000000;
         }
         .share-button {
-            margin-top: 64px;
+            margin-top: 24px;
         }
         .share-button img{
             width: 48px;
@@ -255,6 +255,25 @@
             color: #B7B7B7;
             cursor: pointer;
             background-color: #FFFFFF;
+        }
+        .link-button {
+            margin-top: 32px;
+            height: 40px;
+            width: 151px;   
+            border: #0a94e4 solid 1px;
+            border-radius: 40px;
+            font-family: SF Pro Display;
+            font-style: normal;
+            font-weight: normal;
+            font-size: 16px;
+            line-height: 3px;
+            /* or 25% */
+            text-align: center;
+
+            color: #FFFFFF;
+            cursor: pointer;
+            background-color: #0a94e4;
+            margin-bottom: 40px;
         }
         .info {
             margin-top: 56px;
@@ -301,18 +320,29 @@
             <section class="body">
                 <div class="content">
                     <p class="congra">
-                        Practice your English with me!
+                        Help me become ELSA VIP!
                     </p>
-                    <p class="invite-number">
-                        ELSA is a free app that helps you speak English clearly and confidently.
+                    <p class="note">
+                        ELSA just opened up their ELSA VIP program with very exciting exclusive benefits ($1,000 value) beginning 2021. 
+                    </p>
+                    <p class="note">
+                        I will need 5 friends to register an account with ELSA for me to secure my VIP spot for free (save me $1,000)!!! There are only very few spots left!
                     </p>
                     <p class="question">
-                        Here’s my link to check it out:
+                        Help me now! Click here to download ELSA and signup.
                     </p>
-                    <p class="link">
+                    <!-- <a class="link">
                         {{link}}
+                    </p> -->
+                    <a href="{{link}}" target="_blank">
+                        <button class="link-button">
+                            I will help you
+                        </button>
+                    </a>
+
+                    <p class="note">
+                        ELSA is the world’s best AI that helps me speak English fluently and confidently. You should check out <a href="www.elsaspeak.com/vip">their VIP program as well</a> 
                     </p>
-                    
                     <div class="share-button">
                         <a href="https://www.facebook.com/elsaspeak/" style="margin-right: 16px;"  target="_blank">
                             <img src="http://lussopixels.com/elsa/assets/welcome/fb.png" alt="">
@@ -350,11 +380,11 @@
                         </table>
                     </center>
                     
-                    <a href="https://elsaspeak.com" target="_blank">
+                    <!-- <a href="https://elsaspeak.com" target="_blank">
                         <button class="unsubcribe">
                             Unsubcribe
                         </button>
-                    </a>
+                    </a> -->
                 </div>
             </section>
         </div>
