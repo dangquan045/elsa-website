@@ -1487,7 +1487,7 @@ class VipWaittingList(View):
             'vip': invite_number >= 5,
             'link': obj.invite_link,
             'need_to_invite': max(0, 5-invite_number),
-            'lang': obj.lang,
+            'lang': lang,
             'referral_id': obj.get_referral_id()
         }
         return HttpResponse(
