@@ -1329,16 +1329,23 @@ class VipWaittingEmail(View):
         email_ = parse.unquote(_email)
         obj = VipWaitingList.get(email_)
         lang = obj.lang
-        data = {
-            'email': _email,
-            'link': link,
-            'lang': obj.lang
-        }
+        email_subject = "Help me become ELSA VIP!"
+        if lang == 'vi':
+            email_subject = "Hãy giúp mình trở thành thành viên VIP của ELSA"
+        elif lang == 'ja':
+            email_subject = "ELSA VIPになるのを助けてください！"
+
         template = 'emails/campaign/vip-waiting-2020-email.html'
         if lang == 'vi':
             template = 'emails/campaign/vip-waiting-2020-email-vi.html'
         elif lang == 'ja':
             template = 'emails/campaign/vip-waiting-2020-email-ja.html'
+        data = {
+            'email': _email,
+            'link': link,
+            'lang': obj.lang,
+            'subject': email_subject,
+        }
         return render(request, template, context=data)
 
     def post(self, request):
@@ -1350,13 +1357,13 @@ class VipWaittingEmail(View):
         _subject = request.POST.get('subject')
         template = f'emails/campaign/vip-waiting-2020-mail.html'
         lang = request.POST.get('lang')
-        email_subject = _subject or "Congratulations! You're signed up for ELSA VIP"
+        email_subject = _subject or "Help me become ELSA VIP!"
         if lang == 'vi':
             template = f'emails/campaign/vip-waiting-2020-mail-vi.html'
-            email_subject = _subject or "Chúc mừng! Bạn đã ghi danh vào ELSA VIP"
+            email_subject = _subject or "Hãy giúp mình trở thành thành viên VIP của ELSA"
         elif lang == 'ja':
             template = f'emails/campaign/vip-waiting-2020-mail-ja.html'
-            email_subject = _subject or "おめでとうございます！ELSA VIPにお申し込みが完了しました。"
+            email_subject = _subject or "ELSA VIPになるのを助けてください！"
         htmly = get_template(template)
         html_content = htmly.render({'link': request.POST.get('link')})
         plaintext = get_template(f'emails/campaign/vip-waiting-2020-mail.txt')
@@ -1373,7 +1380,8 @@ class VipWaittingEmail(View):
             'email': from_,
             'link': request.POST.get('link'),
             'send': send,
-            'lang': lang
+            'lang': lang,
+            'subject': email_subject
         }
         template = 'emails/campaign/vip-waiting-2020-email.html'
         if lang == 'vi':
