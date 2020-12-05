@@ -97,7 +97,7 @@ def send_mail_v2_user(from_address, to_addrs, subject, text_body, html_body):
     EMAIL_SENDER_TEMPLATE = {
         "from": {
             "email": ELSA_EMAIL,
-            "name": from_address
+            "name": from_address.split('@')[0]
         }
     }
     data.update(EMAIL_SENDER_TEMPLATE)
