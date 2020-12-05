@@ -1,6 +1,7 @@
 import json
 import re
 import uuid
+import random
 
 from django.db import models, IntegrityError
 from datetime import timedelta
@@ -25,6 +26,7 @@ class VipWaitingList(ElsaModel):
     invite_number = models.IntegerField(default=0)
     invite_id = models.CharField(max_length=160, unique=True)
     invite_link = models.CharField(max_length=160, unique=True, null=True)
+    order = models.IntegerField(default=0)
     lang = models.CharField(max_length=6, default='en')
 
     class Meta:
@@ -43,7 +45,9 @@ class VipWaitingList(ElsaModel):
         return f'{self.campaign}:{self.lang}:{self.get_order()}:{self.email}'
 
     def get_order(self):
-        return self.id + 81
+        if not self.order:
+            self.order = self.id + 81 + (self.id - 1700) * 7 + random.randint(1, 6)
+        return self.order
 
     @classmethod
     def gen_deep_link(cls, email, id, lang='en'):
@@ -86,7 +90,9 @@ class VipWaitingList(ElsaModel):
         kwargs['invite_id'] = cls.gen_new_id()
         # kwargs['invite_link'] = cls.gen_deep_link(kwargs['email'])
         obj, created = cls._get_or_create(fields, **kwargs)
-        invite_link = cls.gen_deep_link(kwargs['email'], obj.get_order(), kwargs.get('lang', 'en'))
+        order = obj.get_order()
+        obj.order = order
+        invite_link = cls.gen_deep_link(kwargs['email'], order, kwargs.get('lang', 'en'))
         obj.invite_link = invite_link
         obj.save()
         return obj, created

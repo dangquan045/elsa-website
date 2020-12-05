@@ -232,7 +232,7 @@
             color: #000000;
         }
         .share-button {
-            margin-top: 64px;
+            margin-top: 24px;
         }
         .share-button img{
             width: 48px;
@@ -255,6 +255,25 @@
             color: #B7B7B7;
             cursor: pointer;
             background-color: #FFFFFF;
+        }
+        .link-button {
+            margin-top: 32px;
+            height: 40px;
+            width: 151px;   
+            border: #0a94e4 solid 1px;
+            border-radius: 40px;
+            font-family: SF Pro Display;
+            font-style: normal;
+            font-weight: normal;
+            font-size: 16px;
+            line-height: 3px;
+            /* or 25% */
+            text-align: center;
+
+            color: #FFFFFF;
+            cursor: pointer;
+            background-color: #0a94e4;
+            margin-bottom: 40px;
         }
         .info {
             margin-top: 56px;
@@ -301,18 +320,30 @@
             <section class="body">
                 <div class="content">
                     <p class="congra">
-                        ELSAと一緒に英語の練習をしよう!
+                        ELSA VIPになるのを助けてください！
                     </p>
-                    <p class="invite-number">
-                        ELSAは、あなたが自信を持ってはっきりと英語を話すのに役立つ無料のアプリです。
+                    <p class="note">
+                        11万円相当の素晴らしいメリットがついてくるELSAアプリの VIPプログラムへの登録が始まりました（プログラムは2021年ローンチ予定）。 
+                    </p>
+                    <p class="note">
+                        5人の友達がELSAアプリに登録した時点で、私はVIPになれます（VIPメンバーシップは11万円相当です）。VIPへの招待状には限りがあるので、早く5人の友だちの助けが必要です！
                     </p>
                     <p class="question">
-                        ここに私のリンクがありますので、チェックしてみてください。
+                        ELSA VIPになるのを助けてください！クリックしてELSAアプリをインストール・ユーザー登録してください。
                     </p>
-                    <p class="link">
+                    <!-- <a class="link">
                         {{link}}
+                    </p> -->
+                    <a href="{{link}}" target="_blank">
+                        <button class="link-button">
+                            助けます
+                        </button>
+                    </a>
+
+                    <p class="note">
+                        エルサは世界有数の人工知能英会話アプリです！自身をもって英語を話せるようになりましょう。VIPになるためには<a href="www.elsaspeak.com/vip">ここ</a> をチェック！
+
                     </p>
-                    
                     <div class="share-button">
                         <a href="https://www.facebook.com/elsaspeak/" style="margin-right: 16px;"  target="_blank">
                             <img src="http://lussopixels.com/elsa/assets/welcome/fb.png" alt="">
@@ -350,11 +381,11 @@
                         </table>
                     </center>
                     
-                    <a href="xxx" target="_blank">
+                    <!-- <a href="https://elsaspeak.com" target="_blank">
                         <button class="unsubcribe">
                             Unsubcribe
                         </button>
-                    </a>
+                    </a> -->
                 </div>
             </section>
         </div>
