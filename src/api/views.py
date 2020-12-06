@@ -1509,7 +1509,7 @@ class VipWaittingList(View):
         template = f'emails/campaign/vip-waiting-2020.html'
         if data.get('lang') == 'vi':
             template = f'emails/campaign/vip-waiting-2020-vi.html'
-            email_subject = "Chúc mừng! Bạn đã ghi danh vào ELSA VIP"
+            email_subject = "Chúc mừng! Bạn đã đăng ký vào danh sách chờ của ELSA VIP"
         elif data.get('lang') == 'ja':
             template = f'emails/campaign/vip-waiting-2020-ja.html'
             email_subject = "おめでとうございます！ELSA VIPにお申し込みが完了しました。"
