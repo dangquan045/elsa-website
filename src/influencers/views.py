@@ -20,6 +20,18 @@ class InfluencerView(BaseLandingView):
         'EN': 'promo_campaigns/english_template_newprice.html',  # Global
         'ID': 'promo_campaigns/indonesia_template.html'  # Indoneisa
     }
+    lang_by_country = {
+        'VN': 'vi',
+        'JP': 'ja',
+        'IN': 'ih',  # India
+        # 'EN': 'en',  # Global
+        'US': 'en',
+        'ID': 'id',  # Indoneisa
+        'TH': 'th',
+    }
+
+    def get_language_code(self, request, country):
+        return self.lang_by_country.get(country, request.LANGUAGE_CODE)
 
     def get(self, request, influencer_id):
         try:
@@ -72,6 +84,7 @@ class InfluencerView(BaseLandingView):
                 'special_bogo_display': 'none !important;',
                 'facebook_ids': facebook_ids(),
                 'country': country,
+                'LANGUAGE_CODE': self.get_language_code(request, influencer.country),
                 'paypay_client_id': settings.PAYPAY_CLIENT_ID,
                 'merchant_id': settings.MERCHANT_ID,
                 # ----

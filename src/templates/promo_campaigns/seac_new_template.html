@@ -106,6 +106,15 @@
 			font-size: 1.25rem;
 			line-height: 1.25rem;
 		}
+		.col-logo {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
+		.center-child {
+			justify-content: center;
+    		display: flex;
+		}
 	</style>
 	 {% include "promo_campaigns/seac_tracking/gtag_part_1.html" %}
 </head>
@@ -124,9 +133,17 @@
 				</a></div>
 
 				<div class="col-12 col-md-9 col-nav">
-					<a href="#section-01" class="btn-nav btn">เกี่ยวกับผลิตภัณฑ์</a>
-					<a href="#section-02" class="btn-nav btn">ประโยชน์ที่จะได้รับ</a>
-					<a href="#section-100" class="btn-nav btn btn-primary">สมัครตอนนี้</a>
+					<div class="row">
+						<div class="col-12 col-sm-4 center-child">
+							<a href="#section-01" class="btn-nav btn">เกี่ยวกับผลิตภัณฑ์</a>
+						</div>
+						<div class="col-12 col-sm-4 center-child">
+							<a href="#section-02" class="btn-nav btn">ประโยชน์ที่จะได้รับ</a>
+						</div>
+						<div class="col-12 col-sm-4 center-child">
+							<a href="#section-100" class="btn-nav btn btn-primary">สมัครตอนนี้</a>
+						</div>
+					</div>
 				</div>
 			</div>
 		</div>
