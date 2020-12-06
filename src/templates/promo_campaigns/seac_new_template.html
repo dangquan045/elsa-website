@@ -120,7 +120,7 @@
 					<img src="{% static "assets/vn/lp10/images/logo-noi.png" %}"
 						alt="" class="navbar-logo smaller_logo"/>
 						<img style="padding: 2px">
-						<img src="{{header_logo}}" alt="SEAC" class="navbar-logo smaller_logo">
+						<img src="{% static logo_name %}" alt="SEAC" class="navbar-logo smaller_logo">
 				</a></div>
 
 				<div class="col-12 col-md-9 col-nav">
@@ -131,7 +131,6 @@
 			</div>
 		</div>
 	</header>
-
 	<div class="main">
 		<div class="section-banner">
 			<div class="img">
@@ -413,6 +412,80 @@
 				</div>
 			</div>
 		</div>
+		<!-- <div id="section-100" class="section section-register">
+			<div class="container">
+				<div class="section-title">
+					<h2>ข้อเสนอสุดพิเศษ!</h2>
+					<h3>ซื้อ ELSA PRO ผ่าน SEAC ได้แล้ววันนี้ พร้อมรับส่วนลดพิเศษ</h3>
+				</div>
+				<div class="packages">
+					<div class="package-list clr">
+						<div class="row">
+							<div class="package-box">
+								<div class="box-header">
+									<h4>ELSA PRO: สมาชิก 1 เดือน</h4>
+									<div class="old-price">199 บาท</div>
+									<div class="new-price">169 บาท</div>
+								</div>
+								<div class="box-content">
+									<ul>
+										<li> แผนการเรียนรู้เฉพาะบุคคล</li>
+										<li> {{elsa_info.number_of_lessons_format}}+ บทเรียนครอบคลุม 37 หัวข้อ</li>
+										<li> 12 ทักษะการออกเสียงภาษาอังกฤษ</li>
+										<li> บทเรียนได้รับการอัปเดตอยู่เสมอ</li>
+									</ul>
+									<div class="button">
+										<a href="javascript:;" class="btn btn-primary btn-select select-plan" data-select="1" data-type="one_month_credit">ซื้อ ELSA PRO 1 เดือน</a>
+									</div>
+								</div>
+							</div>
+							<div class="package-box package-primary">
+								<div class="box-header">
+									<h4>ELSA PRO: สมาชิก 1 ปี</h4>
+									<div class="old-price">&nbsp;&nbsp;1599 บาท&nbsp;&nbsp;</div>
+									<div class="new-price">1399 บาท</div>
+								</div>
+								<div class="box-content">
+									<ul>
+										<li> แผนการเรียนรู้เฉพาะบุคคล</li>
+										<li> {{elsa_info.number_of_lessons_format}}+ บทเรียนครอบคลุม 37 หัวข้อ</li>
+										<li> 12 ทักษะการออกเสียงภาษาอังกฤษ</li>
+										<li> บทเรียนได้รับการอัปเดตอยู่เสมอ</li>
+									</ul>
+									<div class="button">
+										<a href="javascript:;" class="btn btn-primary btn-select select-plan" data-select="0" data-type="one_year_credit">ซื้อ ELSA PRO 1 ปี
+										</a>
+									</div>
+								</div>
+							</div>
+							<div class="package-box">
+								<div class="box-header">
+									<h4>ELSA PRO: สมาชิก 3 เดือน
+									</h4>
+									<div class="old-price">&nbsp;&nbsp;519 บาท&nbsp;&nbsp;</div>
+									<div class="new-price">439 บาท
+									</div>
+								</div>
+								<div class="box-content">
+									<ul>
+										<li> แผนการเรียนรู้เฉพาะบุคคล</li>
+										<li> {{elsa_info.number_of_lessons_format}}+ บทเรียนครอบคลุม 37 หัวข้อ</li>
+										<li> 12 ทักษะการออกเสียงภาษาอังกฤษ</li>
+										<li> บทเรียนได้รับการอัปเดตอยู่เสมอ</li>
+									</ul>
+									<div class="button">
+										<a href="javascript:;" class="btn btn-primary btn-select select-plan" data-select="1" data-type="three_months_credit">ซื้อ ELSA PRO 3 เดือน
+										</a>
+									</div>
+								</div>
+							</div>
+						</div>
+
+					</div>
+				</div>
+
+			</div>
+		</div> -->
 		<section class="elsa-section section-pricing" id="section-100">
 			<div class="container">
 					<div class="elsa-banner text-center">
@@ -421,6 +494,32 @@
 									<br/>
 									<span class="text-success elsa-title-2">ซื้อ ELSA PRO ผ่าน SEAC ได้แล้ววันนี้ <br/>พร้อมรับส่วนลดพิเศษ</span>
 							</h2>
+
+
+
+							<!-- <div class="subtitle font-weight-semibold wow fadeInDown" data-wow-delay="0.5s">
+									Hurry! The offer expires in:
+							</div>
+							<div class="row no-gutters count-down" style="width: 50%; margin: 0 auto; color: white;">
+								<div class="hour col-4 col-lg-4">
+									<h1 class="time-digit" id="hour">24</h1><span class="time-divider">:</span>
+									<h4 class="time-caption">Hours</h4>
+
+								</div>
+								<div class="minutes col-4 col-lg-4">
+									<h1 class="time-digit" id="minutes">0</h1><span class="time-divider">:</span>
+									<h4 class="time-caption">Minutes</h4>
+								</div>
+								<div class="seconds col-4 col-lg-4">
+									<h1 class="time-digit" id="seconds">0</h1>
+									<h4 class="time-caption">Seconds</h4>
+								</div>
+							</div> -->
+
+							<!-- <div class="subtitle font-weight-semibold wow fadeInDown" data-wow-delay="0.5s">
+									Extensive discount for you
+							</div> -->
+
 					</div>
 					<div class="elsa-pricing text-center">
 							<div class="row no-gutters">
@@ -566,7 +665,6 @@
 				</div>
 		</section>
 	</div>
-
 	<input type="hidden" id="crm_id">
 	<!-- Modal save information -->
 	<div class="elsa-modal modal fade" id="js-elsa-information" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">
@@ -611,7 +709,6 @@
 			</div>
 		</div>
 	</div>
-
 	<!-- Modal -->
 	<div class="elsa-modal modal fade" id="js-elsa-upgrade" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">
 		<div class="modal-dialog modal-dialog-centered" role="document">
@@ -710,7 +807,6 @@
 			</div>
 		</div>
 	</div>
-
 	<section class="elsa-section section-guide">
 		<div class="container">
 				<div class="row">
@@ -741,8 +837,7 @@
 						</div>
 				</div>
 		</div>
-	</section>
-
+</section>
 	<section class="elsa-section section-mobile-app">
 		<div class="container">
 				<div class="row">
@@ -776,13 +871,12 @@
 				</div>
 		</div>
 	</section>
-
 	<footer class="elsa-footer">
 		<div class="footer-info">
 				<div class="container">
 						<div class="row">
 								<div class="col-12 col-lg-2 col-xl-3 footer-block footer-logo-block">
-										<img src="{{footer_logo}}" alt="ELSA" class="elsa-footer-logo">
+										<img src="{% static "assets/third-party/logo/SEAC logo_RGB_Red.png" %}" alt="SEAC" class="elsa-footer-logo">
 								</div>
 								<div class="col-12 col-sm-6 col-md-6 col-lg-4 footer-block">
 										<div class="title text-uppercase font-weight-semibold">
@@ -837,8 +931,10 @@
 						</li>
 				</ul>
 		</div>
-	</footer>
+</footer>
 </div>
+
+<!-- <script src="{% static "assets/vn/lp10/js/libs.js" %}"></script> -->
 
 <script>
 	{% autoescape off %}
