@@ -184,7 +184,7 @@ def create_chatbot_lead(last_name: str, phone_number: str, email: str,
     elif package == "two_year_credit":
         package_name = "KHÓA HỌC NÓI TIẾNG ANH ELSA 2 NĂM"
     else:
-        package == "lifetime_membership"
+        package = "lifetime_membership"
         package_name = "KHÓA HỌC NÓI TIẾNG ANH ELSA KHÔNG GIỚI HẠN"
 
     if promotion in ['null', None]:
