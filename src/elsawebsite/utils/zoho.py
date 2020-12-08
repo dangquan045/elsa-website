@@ -4,6 +4,7 @@ from typing import Union, Tuple
 from . import zoho_fake, zoho_v1
 import requests
 import json
+import pendulum
 # from elsa_dw.zoho.auth import token_updater
 # from elsa_dw.zoho.crm.client import CRMClient
 from elsa_dw.facebook.ads import FacebookAdsInfo
@@ -443,7 +444,7 @@ def get_contact_id_from_deal_zoho(record_id):
     raise ValueError('Unimplemented')
 
 
-def _add_to_params(params, name: str, value: [str, int, float]) -> Dict:
+def _add_to_params(params, name: str, value: [str, int, float]):
     if value:
         params[name] = value
 
