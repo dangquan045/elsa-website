@@ -6,8 +6,8 @@ __email__ = "tomia@elsanow.io"
 
 import logging
 
-from ..commons import crm_exceptions
 from .module import RecordModule
+from ..commons import crm_exceptions
 
 __all__ = ['DealsModule']
 logger = logging.getLogger(__name__)
@@ -26,7 +26,7 @@ class DealsModule(RecordModule):
             raise crm_exceptions.InvalidDealsModuleError
 
     def get_deals(self, fields):
-        return self.get_records(fields=fields)
+        return self.get_multiple_records(fields=fields)
 
     def get_related_data(self, record_id: str, related_module_name: str):
         url = f"{self.module_name}/{record_id}/{related_module_name}"

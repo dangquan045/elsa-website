@@ -18,15 +18,24 @@ crm_envar_settings = Dynaconf(envvar_prefix="ZOHO_CRM", load_dotenv=True)
 
 
 def mem_cache_handle() -> redis.Redis:
-    if os.getenv('ENVIRON') == 'DEV' or os.getenv('IS_GITLAB_CI'):
-        redislite.patch.patch_redis(settings.REDIS_DB_FILE)
-        mem_cache = redislite.Redis(settings.REDIS_DB_FILE, decode_responses=True)
-    else:
+    # if os.getenv('ENVIRON') == 'DEV' or os.getenv('IS_GITLAB_CI'):
+    #     redislite.patch.patch_redis(settings.REDIS_DB_FILE)
+    #     mem_cache = redislite.Redis(settings.REDIS_DB_FILE, decode_responses=True)
+    # else:
+    #     mem_cache = redis.Redis(
+    #         host=os.getenv('REDIS_DB_HOST'),
+    #         port=6379,
+    #         db=1,
+    #         decode_responses=True
+    #     )
+
+    try:
         mem_cache = redis.Redis(
             host=os.getenv('REDIS_DB_HOST'),
             port=6379,
             db=1,
-            decode_responses=True
         )
+    except ConnectionError as er:
+        raise er
 
     return mem_cache

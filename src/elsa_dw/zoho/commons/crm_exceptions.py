@@ -19,8 +19,7 @@ class APIException(Exception):
             super().__init__(text, err_message)
         else:
             response = response if isinstance(response, dict) else response.json()
-            print(response)
-            # super().__init__(f"{response['code']} - {response['message']} - {response['details']}")
+            super().__init__(f"{response['code']} - {response['message']} - {response['details']}")
 
     def __str__(self):
         return self.err_message
@@ -47,7 +46,7 @@ class CRMException(Exception):
 
 
 class BaseError(Exception):
-    message = 'Unkow Error'
+    message = 'Unkown Error'
 
     def __str__(self):
         return self.message
@@ -62,7 +61,7 @@ class CRMRuntimeError(RuntimeError):
 
 
 class TokenPersistenceError(BaseError):
-    pass
+    message = "An error occurred while getting the token!!!"
 
 
 class GetConvertedLeadError(BaseError):

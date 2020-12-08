@@ -6,50 +6,39 @@ __email__ = "tomia@elsanow.io"
 
 import logging
 from apscheduler.schedulers.background import BackgroundScheduler
-from .authenticator import OAuthenticator
+from .token_handler import TokenHandler
 
-logging.basicConfig()
-logging.getLogger(__name__).setLevel(logging.INFO)
+logger = logging.getLogger(__name__)
 
 
 sched = BackgroundScheduler(
-            {
-                'apscheduler.executors.default': {
-                    'class': 'apscheduler.executors.pool:ThreadPoolExecutor',
-                    'max_workers': '1'
-                },
-                'apscheduler.jobstores.memory': {
-                    'class': 'apscheduler.jobstores.memory:MemoryJobStore',
-                },
-                'apscheduler.job_defaults.coalesce': 'false',
-                'apscheduler.job_defaults.max_instances': '1',
-                'apscheduler.timezone': 'Asia/Ho_Chi_Minh',
-            }
-        )
+    {
+        'apscheduler.executors.default': {
+            'class': 'apscheduler.executors.pool:ThreadPoolExecutor',
+            'max_workers': '4'
+        },
+        'apscheduler.jobstores.memory': {
+            'class': 'apscheduler.jobstores.memory:MemoryJobStore',
+        },
+        'apscheduler.job_defaults.coalesce': 'False',
+        'apscheduler.job_defaults.max_instances': '1',
+        'apscheduler.timezone': 'UTC',
+        # 'apscheduler.misfire_grace_time': '120',
+    }
+)
 
+sched._logger = logging
 sched.start()
 
 
-@sched.scheduled_job('interval', minutes=54)
-def updater():
+@sched.scheduled_job('interval', minutes=5)
+def zoho_token_updater():
     try:
-        OAuthenticator().token_controller()
-    except (KeyboardInterrupt, SystemExit) as e:
-        sched.shutdown(wait=False)
-        raise e
-#
-#
-# @sched.scheduled_job('interval', minutes=5)
-# def health_check():
-#     try:
-#         _saved_token: dict = TokenPersistence().get_token
-#         if _saved_token is None:
-#             OAuthenticator().refresh_access_token()
-#         elif _saved_token is not None:
-#             now: int = pendulum.now(tz="Asia/Ho_Chi_Minh").int_timestamp
-#             token_expired_in: int = int((int(_saved_token.get("expired_time")) - now) / 60)
-#             if now > token_expired_in
-#     except crm_exceptions.TokenPersistenceError:
-#         raise crm_exceptions.TokenPersistenceError(
-#             "An error occurred while getting the token!!!"
-#         )
+        logger.info("Starting scheduler...")
+        ZOHOAuthenticator().token_controller()
+    except (KeyboardInterrupt, SystemExit):
+        logger.info("Stopping scheduler...")
+        sched.shutdown()
+        logger.info("Scheduler shut down successfully!")
+
+

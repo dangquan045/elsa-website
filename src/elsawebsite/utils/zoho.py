@@ -48,104 +48,108 @@ def create_lead_crm(name, phone, email, lead_source, membership,
                     order_info={},
                     **kwargs) -> str:
     raise ValueError('Unimplemented')
-    # UNDEFINED_VALUE = "Undefined"
-    #
-    # """
-    # Prefix
-    # c: common
-    # f: facebook ads
-    # g: google ads
-    # """
-    #
-    # # TODO: Load CRM_METADATA from dw_apis_core module later.
-    # # Normalize the utm_medium key
-    # if facebook_adset:
-    #     c_utm_medium = facebook_adset
-    # elif "facebook_adset" in query_dict:
-    #     c_utm_medium = query_dict.get("facebook_adset", UNDEFINED_VALUE)
-    # elif "utm_medium" in query_dict:
-    #     c_utm_medium = query_dict.get("utm_medium", UNDEFINED_VALUE)
-    # else:
-    #     c_utm_medium = UNDEFINED_VALUE
-    #
-    # # Normalize the common paramters
-    # c_lead_source = post_data.get("lead_source")
-    # c_utm_source = query_dict.get("utm_source")
-    # c_utm_campaign = query_dict.get("utm_campaign")
-    # c_utm_content = query_dict.get("utm_content")
-    # c_utm_term = query_dict.get("utm_term")
-    # c_assess_status = query_dict.get("status")
-    #
-    # c_gender = post_data.get("Gender")
-    # c_job_title = post_data.get("Job_Title")
-    # c_why_elsa = post_data.get("Why_ELSA")
-    # c_age = post_data.get("Age")
-    # c_need = post_data.get("Need")
-    # c_children_name = post_data.get("children_name")
-    # c_children_old = post_data.get("children_old")
-    # c_name_agents = post_data.get("name_agents")
-    # c_name_fanpage = post_data.get("name_fanpage")
-    # c_note = post_data.get("note")
-    #
-    # # Normalize the ad id for facebook ads
-    # f_campaign_id = query_dict.get("campaign_id")
-    # f_adset_id = query_dict.get("adset_id")
-    # f_ads_id = query_dict.get("ads_id")
-    # f_fbclid = query_dict.get("fbclid")
-    #
-    # # Normalize the ad id for google ads
-    # g_campaign_id = query_dict.get("campaignid")
-    # g_adgroup_id = query_dict.get("adgroupid")
-    # g_ad_id = query_dict.get("adid")
-    # g_keyword = query_dict.get(r"keyword")
-    # g_matchtype = query_dict.get(r"matchtype")
-    # g_gclid = query_dict.get("gclid")
-    #
-    # data = {
-    #     "data": [
-    #         {
-    #             **kwargs,
-    #             "Last_Name": name,
-    #             "Phone": phone,
-    #             "Email": email,
-    #             "Lead_Source": c_lead_source if c_lead_source else lead_source,
-    #             "Package": membership,
-    #             "UTM_Medium_1": c_utm_medium,
-    #             "UTM_Source": c_utm_source if c_utm_source else utm_source,
-    #             "UTM_Campaign": c_utm_campaign if c_utm_campaign else utm_campaign,
-    #             "UTM_Content": c_utm_content if c_utm_content else utm_content,
-    #             "UTM_Term": c_utm_term if c_utm_term else utm_term,
-    #             "campaign_id": f_campaign_id or g_campaign_id or "",
-    #             "adset_id": f_adset_id or g_adgroup_id or "",
-    #             "ads_id": f_ads_id or g_ad_id or "",
-    #             "G_Keyword": g_keyword,
-    #             "G_Matchtype": g_matchtype,
-    #             "GCLID_Field": g_gclid if g_gclid else gclid_field,
-    #             "FBCLID_Field": f_fbclid,
-    #             "assess_status": c_assess_status,
-    #             "Age": c_age,
-    #             "Need": c_need,
-    #             "Job_Title": c_job_title,
-    #             "Why_ELSA": c_why_elsa,
-    #             "Gender": c_gender,
-    #             "Children_Name": c_children_name,
-    #             "Children_Old": c_children_old,
-    #             "Agents": c_name_agents,
-    #             "Fanpages": c_name_fanpage,
-    #             "Lead_Detail": c_note,
-    #             "City": city,
-    #             "District": district,
-    #             "Ward": ward,
-    #         }
-    #     ]
-    # }
-    #
-    # response = crm_client.leads.create_lead(records=data)
-    # crm_id = response['data'][0]['details']['id']
-    # logger.info("Sync lead to ZohoCRM. Data: {} crm_id: {}".format(
-    #     data, crm_id))
-    #
-    # return crm_id
+    UNDEFINED_VALUE = "Undefined"
+
+    """
+    Prefix
+    c: common
+    f: facebook ads
+    g: google ads
+    """
+
+    # TODO: Load CRM_METADATA from dw_apis_core module later.
+    # Normalize the utm_medium key
+    if facebook_adset:
+        c_utm_medium = facebook_adset
+    elif "facebook_adset" in query_dict:
+        c_utm_medium = query_dict.get("facebook_adset", UNDEFINED_VALUE)
+    elif "utm_medium" in query_dict:
+        c_utm_medium = query_dict.get("utm_medium", UNDEFINED_VALUE)
+    else:
+        c_utm_medium = UNDEFINED_VALUE
+
+    # Normalize the common paramters
+    c_lead_source = post_data.get("lead_source")
+    c_utm_source = query_dict.get("utm_source")
+    c_utm_campaign = query_dict.get("utm_campaign")
+    c_utm_content = query_dict.get("utm_content")
+    c_utm_term = query_dict.get("utm_term")
+    c_assess_status = query_dict.get("status")
+
+    c_gender = post_data.get("Gender")
+    c_job_title = post_data.get("Job_Title")
+    c_why_elsa = post_data.get("Why_ELSA")
+    c_age = post_data.get("Age")
+    c_need = post_data.get("Need")
+    c_children_name = post_data.get("children_name")
+    c_children_old = post_data.get("children_old")
+    c_name_agents = post_data.get("name_agents")
+    c_name_fanpage = post_data.get("name_fanpage")
+    c_note = post_data.get("note")
+
+    # Normalize the ad id for facebook ads
+    f_campaign_id = query_dict.get("campaign_id")
+    f_adset_id = query_dict.get("adset_id")
+    f_ads_id = query_dict.get("ads_id")
+    f_fbclid = query_dict.get("fbclid")
+
+    # Normalize the ad id for google ads
+    g_campaign_id = query_dict.get("campaignid")
+    g_adgroup_id = query_dict.get("adgroupid")
+    g_ad_id = query_dict.get("adid")
+    g_keyword = query_dict.get(r"keyword")
+    g_matchtype = query_dict.get(r"matchtype")
+    g_gclid = query_dict.get("gclid")
+
+    crm_insert_data = {
+        "data": [
+            {
+                **kwargs,
+                "Last_Name": name,
+                "Phone": phone,
+                "Email": email,
+                "Lead_Source": c_lead_source if c_lead_source else lead_source,
+                "Package": membership,
+                "UTM_Medium_1": c_utm_medium,
+                "UTM_Source": c_utm_source if c_utm_source else utm_source,
+                "UTM_Campaign": c_utm_campaign if c_utm_campaign else utm_campaign,
+                "UTM_Content": c_utm_content if c_utm_content else utm_content,
+                "UTM_Term": c_utm_term if c_utm_term else utm_term,
+                "campaign_id": f_campaign_id or g_campaign_id or "",
+                "adset_id": f_adset_id or g_adgroup_id or "",
+                "ads_id": f_ads_id or g_ad_id or "",
+                "G_Keyword": g_keyword,
+                "G_Matchtype": g_matchtype,
+                "GCLID_Field": g_gclid if g_gclid else gclid_field,
+                "FBCLID_Field": f_fbclid,
+                "assess_status": c_assess_status,
+                "Age": c_age,
+                "Need": c_need,
+                "Job_Title": c_job_title,
+                "Why_ELSA": c_why_elsa,
+                "Gender": c_gender,
+                "Children_Name": c_children_name,
+                "Children_Old": c_children_old,
+                "Agents": c_name_agents,
+                "Fanpages": c_name_fanpage,
+                "note": c_note,
+                "City": city,
+                "District": district,
+                "Ward": ward,
+            }
+        ]
+    }
+
+    response = requests.post(
+        url="https://www.zohoapis.com/crm/v2/Leads",
+        json=crm_insert_data,
+        headers={"Authorization": "Zoho-oauthtoken " + zoho_v1.get_zoho_token()}
+    )
+    response_json = json.loads(response.text)["data"][0]
+    crm_id = response_json["details"]["id"]
+    logger.info("Sync lead to ZohoCRM. Data: {} crm_id: {}".format(
+        crm_insert_data, crm_id))
+    return crm_id
 
 
 def create_chatbot_lead(last_name: str, phone_number: str, email: str,
@@ -271,6 +275,32 @@ def get_client_info(record_id):
 @fake_zoho
 def get_lead_by_lead_id(lead_id):
     raise ValueError('Unimplemented')
+
+# @fake_zoho
+# def get_lead_by_lead_id(lead_id: str, fields=()) -> Dict:
+#     """Returns the informations for single deal by lead id.
+#         If the lead has been converted, will search in Converted Leads Module
+#     """
+#     headers = {"Authorization": "Zoho-oauthtoken " + zoho_v1.get_zoho_token()}
+#     url = "https://www.zohoapis.com/crm/v2/Leads/%s" % lead_id
+#     response = requests.get(url=url, headers=headers)
+#     try:
+#         if isinstance(response, requests.Response):
+#             if response.status_code == 200:
+#                 return json.loads(response.text)["data"][0]
+#
+#             elif response.status_code == 204:
+#                 logger.warning(f"Record {lead_id} was converted, try to search on Converted Lead")
+#                 try:
+#                     resp = search_lead(converted='both', criteria=f'crm_lead_id:equals:{lead_id}')
+#                     for response in resp:
+#                         return response["data"][0]
+#
+#                 except Exception as ex:
+#                     raise ex
+#
+#     except Exception as er:
+#         raise er
 
 
 @fake_zoho
@@ -411,3 +441,113 @@ def update_payment_deal_on_zoho(record_id, voucher_list, method):
 @fake_zoho
 def get_contact_id_from_deal_zoho(record_id):
     raise ValueError('Unimplemented')
+
+
+def _add_to_params(params, name: str, value: [str, int, float]) -> Dict:
+    if value:
+        params[name] = value
+
+
+def search_lead(fields=(), start_page: int = 1, per_page: int = 200, converted='false',
+                criteria=None, email=None, phone=None, word=None):
+    assert any([criteria, email, phone, word]), 'Please specify search criteria'
+    if not isinstance(fields, (list, tuple)):
+        raise (TypeError('Fields must be a list or tuple'))
+    if converted not in ['false', 'true', 'both']:
+        raise (TypeError('Param converted mush be in false/true/both'))
+    if per_page < 1 or per_page > 200:
+        raise (TypeError('Param per_page must be an integer >= 1 and smaller than 200'))
+    if start_page < 1:
+        raise (ValueError('Param start_page must be an integer >= 1'))
+
+    params = {'page': start_page, 'per_page': per_page}
+    fields = ','.join(fields)
+    _add_to_params(params=params, name='fields', value=fields)
+    _add_to_params(params=params, name='criteria', value=criteria)
+    _add_to_params(params=params, name='converted', value=converted)
+    _add_to_params(params=params, name='email', value=email)
+    _add_to_params(params=params, name='phone', value=phone)
+    _add_to_params(params=params, name='word', value=word)
+
+    url = "https://www.zohoapis.com/crm/v2/Leads/search"
+    headers = {"Authorization": "Zoho-oauthtoken " + zoho_v1.get_zoho_token()}
+
+    try:
+        more_pages = True
+        while more_pages:
+            batch_response = requests.get(url=url, headers=headers, params=params)
+            response = json.loads(batch_response.text)
+            msg = (f"Error occurred for {url}. "
+                   f"Error Code: {batch_response.status_code}. "
+                   f"Response Error_content: The search value is not valid")
+            try:
+                if batch_response.status_code != 200 or not response:
+                    logger.error(msg)
+                    return
+
+                if batch_response.status_code == 200:
+                    if not isinstance(response, dict):
+                        logger.error(f"Error occurred for {url}. "
+                                     f"Error Code: {batch_response.status_code}. "
+                                     f"Response Error_content: The search value is not valid")
+                        return
+
+                    if isinstance(response, dict):
+                        if not response['info']['more_records']:
+                            yield response
+
+                        else:
+                            more_pages = response['info']['more_records']
+                            params['page'] += 1
+                            for record in response['data']:
+                                yield record
+
+                else:
+                    raise RuntimeError(f"Error occured when searching Converted Lead, params: {params}")
+
+            except Exception as ex:
+                raise ex
+    except Exception as er:
+        raise er
+
+
+def convert_lead_to_many_deals(lead_id, payment_method, amount, deal_name, voucher_list, number_of_deal=1):
+    """
+    Ticket: https://elsacorp.atlassian.net/browse/WEB-829
+    Concept:
+    1. Nếu lead chưa convert:
+        -
+
+    - Nếu lead đã convert
+    """
+    if not isinstance(number_of_deal, int):
+        raise TypeError("number_of_deal must be int")
+
+    # TODO : Update above funcs
+    zoho_v1.update_lead_payment_method(record_id=lead_id, payment_method=payment_method)
+    lead_owner_id = zoho_v1.get_lead_owner(record_id=lead_id)
+
+    headers = {"Authorization": "Zoho-oauthtoken " + zoho_v1.get_zoho_token()}
+    url = f"https://www.zohoapis.com/crm/v2/Leads/{lead_id}/actions/convert"
+
+    closing_date = pendulum.now(tz='Asia/Ho_Chi_Minh').to_date_string()
+    code = ', '.join(voucher_list)
+
+    data = {
+        "data": [
+            {
+                "overwrite": True,
+                "assign_to": lead_owner_id,
+                "Deals": {
+                    "Payment_method": payment_method,
+                    "Deal_Name": deal_name,
+                    "Closing_Date": closing_date,
+                    "Stage": 'Closed Won',
+                    "Amount": int(amount),
+                    "Code": str(code)
+                }
+            }
+        ]
+    }
+
+
