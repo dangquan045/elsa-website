@@ -54,7 +54,18 @@ class Command(BaseCommand):
         # b25lX3llYXJfY3JlZGl0X18rMTc3MDM2NjE5OThfX25nb2NkaWVtYnRAeWFob28uY29tX19URUxWSV9fX19MRUFEX19MZSBuZ29jIGRpZW1fXzM4LjU2X191c2Q=
 
     def handle(self, *args, **options):
-        tx = '46G029435C592410H'
-        print(self.get_paypal_data(tx))
+        tx = '0FJ59308TG197041E'
+        paypal_data = self.get_paypal_data(tx)
+        print(paypal_data)
+        api = 'https://elsaspeak.com/payment/paypal1'
+        cc = paypal_data.get('mc_currency')
+        amt = paypal_data["mc_gross"]
+        item_name = str(paypal_data.get('item_name', paypal_data.get('item_name1', '')))
+        item_number = str(paypal_data.get('item_number', paypal_data.get('item_number1', '')))
+        if paypal_data.get("custom"):
+            link = f'{api}?amt={amt}&cc={cc}&cm={paypal_data["custom"]}&item_name={item_name}&item_number={item_number}&st=Completed&tx={tx}'
+        else:
+            link = f'{api}?amt={amt}&cc={cc}&item_name={item_name}&item_number={item_number}&st=Completed&tx={tx}'
+        print(link)
         # print(self.check_signature())
         print(voucher_util.check_voucher_created(tx))
