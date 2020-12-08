@@ -40,7 +40,7 @@ def send_mail(to_addrs, subject, body, content_type="text/plain"):
         pf.send_email(subject, body, settings.EMAIL_HOST_USER, [to_addrs] if isinstance(to_addrs, str) else to_addrs)
 
 
-def send_mail_v2(to_addrs, subject, text_body, html_body):
+def send_mail_v2(to_addrs, subject, text_body, html_body, tracking_category=()):
     logger.info(f'send email to {to_addrs} {subject} {text_body}')
     key = settings.SENDGRID_KEY
     sg = sendgrid.SendGridAPIClient(api_key=key)
@@ -62,7 +62,21 @@ def send_mail_v2(to_addrs, subject, text_body, html_body):
     data.update(EMAIL_SENDER_TEMPLATE)
     data['subject'] = subject
     data['content'] = [{"type": "text/plain", "value": text_body}, {"type": "text/html", "value": html_body}]
-
+    if tracking_category:
+        tracking_data = {
+            "tracking_settings": {
+                "click_tracking": {
+                    "enable": True,
+                    "enable_text": True
+                },
+                "open_tracking": {
+                    "enable": True,
+                    "substitution_tag": "%opentrack"
+                }
+            }
+        }
+        data["categories"] = tracking_category
+        data['tracking_settings'] = tracking_data
     try:
         res = sg.client.mail.send.post(request_body=data)
         if res.status_code <= 200 or res.status_code >= 300:
@@ -75,7 +89,7 @@ def send_mail_v2(to_addrs, subject, text_body, html_body):
 
 
 @pf.run_async_in_thread
-def send_mail_v2_user(from_address, to_addrs, subject, text_body, html_body):
+def send_mail_v2_user(from_address, to_addrs, subject, text_body, html_body, tracking_category=()):
     print(f'send email to {to_addrs} {subject} {text_body}')
     key = settings.SENDGRID_KEY
     sg = sendgrid.SendGridAPIClient(api_key=key)
@@ -103,7 +117,26 @@ def send_mail_v2_user(from_address, to_addrs, subject, text_body, html_body):
     data.update(EMAIL_SENDER_TEMPLATE)
     data['subject'] = subject
     data['content'] = [{"type": "text/plain", "value": text_body}, {"type": "text/html", "value": html_body}]
+    data['reply_to'] = {
+        "email": from_address,
+        "name": from_address.split('@')[0]
+    }
 
+    if tracking_category:
+        tracking_data = {
+            "tracking_settings": {
+                "click_tracking": {
+                    "enable": True,
+                    "enable_text": True
+                },
+                "open_tracking": {
+                    "enable": True,
+                    "substitution_tag": "%opentrack"
+                }
+            }
+        }
+        data["categories"] = tracking_category
+        data['tracking_settings'] = tracking_data
     try:
         res = sg.client.mail.send.post(request_body=data)
         if res.status_code <= 200 or res.status_code >= 300:
