@@ -1506,14 +1506,14 @@ class VipWaittingList(View):
     def send_email(self, data):
         plaintext = get_template(f'emails/campaign/vip-waiting-2020.txt')
 
-        email_subject = "Welcome to ELSA VIP Waitlist!"
+        email_subject = "Don't forget! FINAL STEP to secure ELSA VIP"
         template = f'emails/campaign/vip-waiting-2020.html'
         if data.get('lang') == 'vi':
             template = f'emails/campaign/vip-waiting-2020-vi.html'
-            email_subject = "Chúc mừng! Bạn đã đăng ký vào danh sách chờ của ELSA VIP"
+            email_subject = "Đừng quên! BƯỚC CUỐI CÙNG để trở thành VIP của ELSA"
         elif data.get('lang') == 'ja':
             template = f'emails/campaign/vip-waiting-2020-ja.html'
-            email_subject = "おめでとうございます！ELSA VIPにお申し込みが完了しました。"
+            email_subject = "お忘れなく！ELSA VIPになるための最後のステップ"
         htmly = get_template(template)
         text_content = plaintext.render(data)
         html_content = htmly.render(data)
