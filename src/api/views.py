@@ -1371,7 +1371,7 @@ class VipWaittingEmail(View):
         try:
             email.send_mail_v2_user(
                 from_, to_, email_subject, text_content, html_content,
-                tracking_category=('VIP Waiting List', 'VIP Waiting List Invitation')
+                tracking_category=('VIP Waiting List Invitation',)
             )
             send = 'done'
         except:
@@ -1519,5 +1519,5 @@ class VipWaittingList(View):
         html_content = htmly.render(data)
         email.send_mail_v2_async(
             [parse.unquote(data['email'])], email_subject, text_content, html_content,
-            tracking_category=('VIP Waiting List', 'VIP Waiting List Confirmation')
+            tracking_category=('VIP Waiting List Confirmation',)
         )
