@@ -1505,7 +1505,7 @@ class VipWaittingList(View):
     def send_email(self, data):
         plaintext = get_template(f'emails/campaign/vip-waiting-2020.txt')
 
-        email_subject = "Congratulations! You're signed up for ELSA VIP"
+        email_subject = "Welcome to ELSA VIP Waitlist!"
         template = f'emails/campaign/vip-waiting-2020.html'
         if data.get('lang') == 'vi':
             template = f'emails/campaign/vip-waiting-2020-vi.html'
