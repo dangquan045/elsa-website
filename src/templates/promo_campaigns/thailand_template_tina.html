@@ -122,6 +122,23 @@
 			justify-content: center;
 			display: flex;
 		}
+
+        @media screen and (min-width: 768px) {
+            .section-banner .img img {
+                width: auto;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .section-banner .img img {
+                max-width: 575.98px;
+                height: auto;
+            }
+
+            .section-banner {
+                padding-bottom: 71.25%;
+            }
+        }
 	</style>
 	{% include "promo_campaigns/seac_tracking/gtag_part_1.html" %}
 </head>
@@ -137,7 +154,6 @@
 							<img src="{% static "assets/vn/lp10/images/logo-noi.png" %}" alt=""
 								class="navbar-logo smaller_logo" />
 						</a></div>
-
 					<div class="col-12 col-md-9 col-nav">
 						<div class="row">
 							<div class="col-12 col-sm-4 center-child">
@@ -154,10 +170,9 @@
 				</div>
 			</div>
 		</header>
-
 		<div class="main">
-			<div class="section-banner">
-				<div class="img">
+			<div class="section-banner" style="background-color: #F0F4F7;">
+				<div class="img text-center">
 					<img class="lazy-img-loaded" src="https://elsaspeak.com/wp-content/uploads/2020/12/tina_taylor.jpg" alt="" />
 				</div>
 			</div>
@@ -299,14 +314,14 @@
 			</section>
 			<div id="section-01" class="section section-about" style="background-color: #F0F4F7;">
 				<div class="container">
-					<div class="cont-main clr row">
-                        <div class="col-md-6 d-flex">
+					<div class="cont-main clr row justify-content-center">
+                        <div class="col-md-5 col-xs-6 d-flex">
                             <div class="img mx-auto">
                                 <img class="spr-lazy-img" data-img="https://elsaspeak.com/wp-content/uploads/2020/12/tina_3_steps.jpg"
                                     src="{% static "assets/vn/lp10/images/img-01-blank.gif" %}" alt="" />
                             </div>
                         </div>
-						<div class="col-md-6 text" style="max-width: 420px;">
+						<div class="col-md-5 col-xs-6 text">
                             <h3>สำเนียงเป๊ะได้ด้วย 3 ขั้นตอนง่าย ๆ</h3>
                             <ol>
                                 <li>1) ฟังเสียงภาษาอังกฤษ</li>
@@ -403,9 +418,7 @@
 				</div>
 			</div>
 		</div>
-
 		<input type="hidden" id="crm_id">
-
 		<section class="elsa-section section-guide">
 			<div class="container">
 				<div class="row">
@@ -441,7 +454,6 @@
 				</div>
 			</div>
 		</section>
-
 		<section class="elsa-section section-mobile-app">
 			<div class="container">
 				<div class="row">
@@ -478,7 +490,6 @@
 				</div>
 			</div>
 		</section>
-
 		<footer class="elsa-footer">
 			<div class="footer-info">
 				<div class="container">
@@ -495,7 +506,6 @@
 								<p>
 									{{extra_info.footer_address}}
 								</p>
-
 							</div>
 						</div>
 						<div class="col-12 col-sm-6 col-md-6 col-lg-4 footer-block">
@@ -543,14 +553,9 @@
 		</footer>
 	</div>
 	<script>
-		{
-			%
-			autoescape off %
-		}
-		const environ = "{{environ}}"; {
-			%
-			endautoescape %
-		}
+		{% autoescape off %}
+		const environ = "{{environ}}"; 
+		{% endautoescape %}
 		var DISCOUNT_CODE = "{{discount_code}}";
 		var LEAD_SOURCE = "{{lead_source|default:''}}";
 		var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
