@@ -35,17 +35,18 @@ sched = BackgroundScheduler(
 
 sched._logger = logging
 sched.start()
+logger.info("Starting scheduler...")
 
 
 @sched.scheduled_job('interval', minutes=5)
 def zoho_token_updater():
     try:
-        logger.info("Starting scheduler...")
+        logger.info("Scheduler is running every 5 minutes")
         sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         sock.bind(("127.0.0.1", 47200))
         TokenHandler().token_controller()
     except socket.error:
-        logger.info(f"APScheduler already started, PID {os.getpid()} DO NOTHING")
+        logger.info(f"Scheduler already started, PID {os.getpid()} DO NOTHING")
     except (KeyboardInterrupt, SystemExit):
         logger.info("Stopping scheduler...")
         sched.shutdown()

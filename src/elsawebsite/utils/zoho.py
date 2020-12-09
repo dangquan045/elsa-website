@@ -6,12 +6,14 @@ import requests
 import json
 import pendulum
 from elsawebsite.elsa_dw.zoho.auth import token_updater
-# from elsa_dw.zoho.crm.client import CRMClient
+from elsawebsite.elsa_dw.zoho.auth import get_token
+from elsawebsite.elsa_dw.zoho.crm.client import CRMClient
 from elsawebsite.elsa_dw.facebook.ads.ads_info import FacebookAdsInfo
 from elsawebsite.elsa_dw.vilidate_email import remove_vietnamese_accent, validate_email
 
 token_updater.zoho_token_updater()
-# crm_client = CRMClient()
+crm_token = get_token()
+crm_client = CRMClient(crm_token)
 logger = logging.getLogger(__name__)
 
 
@@ -48,9 +50,7 @@ def create_lead_crm(name, phone, email, lead_source, membership,
                     query_dict={},
                     order_info={},
                     **kwargs) -> str:
-    raise ValueError('Unimplemented')
     UNDEFINED_VALUE = "Undefined"
-
     """
     Prefix
     c: common
@@ -141,11 +141,12 @@ def create_lead_crm(name, phone, email, lead_source, membership,
         ]
     }
 
-    response = requests.post(
-        url="https://www.zohoapis.com/crm/v2/Leads",
-        json=crm_insert_data,
-        headers={"Authorization": "Zoho-oauthtoken " + zoho_v1.get_zoho_token()}
-    )
+    # response = requests.post(
+    #     url="https://www.zohoapis.com/crm/v2/Leads",
+    #     json=crm_insert_data,
+    #     headers={"Authorization": "Zoho-oauthtoken " + zoho_v1.get_zoho_token()}
+    # )
+    response = crm_client.leads.create_lead(crm_insert_data)
     response_json = json.loads(response.text)["data"][0]
     crm_id = response_json["details"]["id"]
     logger.info("Sync lead to ZohoCRM. Data: {} crm_id: {}".format(
@@ -228,12 +229,12 @@ def create_chatbot_lead(last_name: str, phone_number: str, email: str,
 
     }
 
-    # response = crm_client.leads.create_lead(crm_insert_data)
-    response = requests.post(
-        url="https://www.zohoapis.com/crm/v2/Leads",
-        json=crm_insert_data,
-        headers={"Authorization": "Zoho-oauthtoken " + zoho_v1.get_zoho_token()}
-    )
+    # response = requests.post(
+    #     url="https://www.zohoapis.com/crm/v2/Leads",
+    #     json=crm_insert_data,
+    #     headers={"Authorization": "Zoho-oauthtoken " + zoho_v1.get_zoho_token()}
+    # )
+    response = crm_client.leads.create_lead(crm_insert_data)
     response_json = json.loads(response.text)["data"][0]
     crm_id = response_json["details"]["id"]
     logger.info("Sync lead to ZohoCRM. Data: {} crm_id: {}".format(

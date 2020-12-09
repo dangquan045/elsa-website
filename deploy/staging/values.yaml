@@ -1,4 +1,4 @@
-replicaCount: 1
+replicaCount: 2
 
 ingress:
   hosts:
@@ -22,7 +22,7 @@ website:
       cpu: 10m
       memory: 200Mi
   variables:
-    NO_WORKERS: 1
+    NO_WORKERS: 2
     ELSA_STAGE: staging
     ENVIRON: STG
     STAGING_URL: http://user-server.user-server
