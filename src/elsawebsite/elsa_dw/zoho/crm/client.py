@@ -8,9 +8,9 @@ __email__ = "tomia@elsanow.io"
 import attr
 import requests
 import logging
-from ..commons.crm_settings import crm_envar_settings
+from ..auth.token_handler import TokenHandler
+from elsawebsite import settings
 from .leads import LeadsModule
-from ..auth.authenticator import OAuthenticator
 
 __all__ = ['CRMClient']
 
@@ -24,9 +24,6 @@ class OAuthenticator(requests.Session):
 
     def __attrs_post_init__(self):
         super().__init__()
-        # self.headers.update({"Authorization": f"Zoho-oauthtoken {self._access_token}",
-        #                      "Content-Type": "application/json"
-        #                      })
         self.access_token = self.zoho_token
         logger.info(self.headers)
 
@@ -49,11 +46,12 @@ class OAuthenticator(requests.Session):
 
         if response.status_code == 401:
             # TODO: Get new token
-            msg = "AUTHORIZATION ERROR::: status_code: 401 ,Invalid API key provided"
+            msg = "AUTHORIZATION ERROR::: status_code: 401 ,Invalid API key provided, try to refresh new token"
             logger.error(msg)
+            TokenHandler().token_controller()
 
     def request(self, method, url, *args, **kwargs):
-        url = crm_envar_settings.BASE_URL + url.lstrip("/")
+        url = settings.ZOHO_CRM_BASE_URL + url.lstrip("/")
         response = super().request(method, url, *args, **kwargs)
         self.check_for_error(response=response)
         return response

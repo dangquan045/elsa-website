@@ -1,16 +1,16 @@
 from functools import wraps
 import logging
-from typing import Union, Tuple
+from typing import Tuple
 from . import zoho_fake, zoho_v1
 import requests
 import json
 import pendulum
-# from elsa_dw.zoho.auth import token_updater
+from elsawebsite.elsa_dw.zoho.auth import token_updater
 # from elsa_dw.zoho.crm.client import CRMClient
-from elsa_dw.facebook.ads import FacebookAdsInfo
-from elsa_dw.vilidate_email import remove_vietnamese_accent, validate_email
+from elsawebsite.elsa_dw.facebook.ads.ads_info import FacebookAdsInfo
+from elsawebsite.elsa_dw.vilidate_email import remove_vietnamese_accent, validate_email
 
-# token_updater.zoho_token_updater()
+token_updater.zoho_token_updater()
 # crm_client = CRMClient()
 logger = logging.getLogger(__name__)
 

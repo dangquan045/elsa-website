@@ -5,17 +5,24 @@ __maintainer__ = "Tomia"
 __email__ = "tomia@elsanow.io"
 
 import logging
+import os
+import socket
+
 from apscheduler.schedulers.background import BackgroundScheduler
+
 from .token_handler import TokenHandler
 
 logger = logging.getLogger(__name__)
-
 
 sched = BackgroundScheduler(
     {
         'apscheduler.executors.default': {
             'class': 'apscheduler.executors.pool:ThreadPoolExecutor',
-            'max_workers': '4'
+            'max_workers': '20'
+        },
+        'apscheduler.executors.processpool': {
+            'type': 'processpool',
+            'max_workers': '5'
         },
         'apscheduler.jobstores.memory': {
             'class': 'apscheduler.jobstores.memory:MemoryJobStore',
@@ -23,7 +30,6 @@ sched = BackgroundScheduler(
         'apscheduler.job_defaults.coalesce': 'False',
         'apscheduler.job_defaults.max_instances': '1',
         'apscheduler.timezone': 'UTC',
-        # 'apscheduler.misfire_grace_time': '120',
     }
 )
 
@@ -35,10 +41,12 @@ sched.start()
 def zoho_token_updater():
     try:
         logger.info("Starting scheduler...")
-        ZOHOAuthenticator().token_controller()
+        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        sock.bind(("127.0.0.1", 47200))
+        TokenHandler().token_controller()
+    except socket.error:
+        logger.info(f"APScheduler already started, PID {os.getpid()} DO NOTHING")
     except (KeyboardInterrupt, SystemExit):
         logger.info("Stopping scheduler...")
         sched.shutdown()
         logger.info("Scheduler shut down successfully!")
-
-

@@ -6,13 +6,15 @@ __email__ = "tomia@elsanow.io"
 
 import logging
 from urllib.parse import urljoin
+
 import attr
+import msgpack
 import pendulum
 import requests
-import msgpack
+from elsawebsite import settings
 from redis import exceptions
 
-from ..commons.crm_settings import crm_envar_settings, mem_cache_handle
+from ..commons.crm_settings import mem_cache_handle
 from ..commons.crm_utils import Singleton
 
 logger = logging.getLogger(__name__)
@@ -23,13 +25,13 @@ logger.info(f"""ZOHO CRM AUTHENTICATOR::: STARTING......""")
 class TokenHandler(metaclass=Singleton):
 
     def __attrs_post_init__(self):
-        self.base_url: str = crm_envar_settings.BASE_URL
-        self.base_auth_url: str = crm_envar_settings.REFRESH_TOKEN_URL
-        self.redirect_uri: str = crm_envar_settings.REDIRECT_URI
-        self.scope: str = crm_envar_settings.SCOPE
-        self.client_id: str = crm_envar_settings.CLIENT_ID
-        self.client_secret: str = crm_envar_settings.CLIENT_SECRET
-        self.refresh_token: str = crm_envar_settings.REFRESH_TOKEN
+        self.base_url: str = settings.ZOHO_CRM_BASE_URL
+        self.base_auth_url: str = settings.ZOHO_CRM_REFRESH_TOKEN_URL
+        self.redirect_uri: str = settings.ZOHO_CRM_REDIRECT_URI
+        self.scope: str = settings.ZOHO_CRM_SCOPE
+        self.client_id: str = settings.ZOHO_CRM_CLIENT_ID
+        self.client_secret: str = settings.ZOHO_CRM_CLIENT_SECRET
+        self.refresh_token: str = settings.ZOHO_CRM_REFRESH_TOKEN
 
     def __repr__(self):
         return object.__repr__(self)
@@ -42,21 +44,19 @@ class TokenHandler(metaclass=Singleton):
                 access_token = _saved_token.get("access_token")
                 now: int = pendulum.now('UTC').int_timestamp
                 token_expired_in: int = int((int(_saved_token.get("expired_time")) - now) / 60)
-                # if token_expired_in < 53:
-                #     logger.error("[DEBUG ONLY]: try to refresh new one")
-                #     self.refresh_access_token()
 
-                if token_expired_in > 0:
+                if token_expired_in <= 0:
+                    logger.info("Access token has expired, try to refresh new one")
+                    self.refresh_access_token()
+
+                else:
                     if self._token_health_check(access_token=access_token):
                         logger.info("Access token will be expired after %d minutes" % token_expired_in)
-                        return access_token
+                        return
 
                     else:
                         logger.info("Access token has expired or Invalid, try to refresh new one")
                         self.refresh_access_token()
-                else:
-                    logger.info("Access token has expired, try to refresh new oneS")
-                    self.refresh_access_token()
 
             if _saved_token is None:
                 # Avoid can't get token from redis
@@ -81,7 +81,7 @@ class TokenHandler(metaclass=Singleton):
                 try:
                     access_token = response_json.get("access_token")
                     self._persistence_token(access_token)
-                    return access_token
+                    return
 
                 except Exception as ex:
                     logger.exception(ex)

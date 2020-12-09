@@ -13,8 +13,8 @@ from django.conf import settings
 
 from zohoelsa.models import Token
 from elsawebsite.exception import RefreshTokenError
-from elsa_dw.zoho.crm import CRMClient
-from elsa_dw.zoho.commons import crm_exceptions
+from elsawebsite.elsa_dw.zoho.crm.client import CRMClient
+from ..elsa_dw.zoho.commons import crm_exceptions
 from . import zoho_fake
 
 logging.basicConfig()
