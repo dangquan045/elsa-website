@@ -1326,7 +1326,7 @@ class VipWaittingEmail(View):
         link = request.GET.get('link')
         if not _email:
             return HttpResponse('Not Found!', status=404)
-        email_ = parse.unquote(_email)
+        email_ = parse.unquote(_email).strip().replace(' ', '+')
         obj = VipWaitingList.get(email_)
         lang = obj.lang
         email_subject = "Help me become ELSA VIP!"
