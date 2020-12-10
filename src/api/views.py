@@ -1328,6 +1328,8 @@ class VipWaittingEmail(View):
             return HttpResponse('Not Found!', status=404)
         email_ = parse.unquote(_email)
         obj = VipWaitingList.get(email_)
+        if not obj:
+            return HttpResponse('Not Found!', status=404)
         lang = obj.lang
         email_subject = "Help me become ELSA VIP!"
         if lang == 'vi':

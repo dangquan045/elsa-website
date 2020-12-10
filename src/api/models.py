@@ -822,3 +822,13 @@ class ChatbotLead(ElsaModel):
     def get_or_create(cls, **kwargs):
         fields = ['name', 'email', 'phone', 'messenger_user_id']
         return cls._get_or_create(fields, **kwargs)
+
+    @classmethod
+    def get_or_create_with_lead(cls, **kwargs):
+        fields = ['name', 'email', 'phone', 'messenger_user_id', 'lead_id']
+        return cls._get_or_create(fields, **kwargs)
+
+    @classmethod
+    def update_or_create_with_lead(cls, **kwargs):
+        fields = ['name', 'email', 'phone', 'messenger_user_id', 'lead_id']
+        return cls._update_or_create(fields, **kwargs)
