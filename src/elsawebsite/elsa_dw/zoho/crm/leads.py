@@ -72,8 +72,30 @@ class LeadsModule(RecordModule):
         self._add_to_params(params=params, name='phone', value=phone)
         self._add_to_params(params=params, name='word', value=word)
 
-        yield self._get_records(start_page=start_page, per_page=per_page, params=params,
-                                fields=fields, search_records=True)
+        try:
+            response = self.session.request(method="GET",
+                                            url=f'{self.module_name}/search',
+                                            params=params)
+            msg = (f"Error occurred for {self.module_name}. "
+                   f"Error Code: {response.status_code}. "
+                   f"Response Error_content: The search value is not valid")
+
+            if isinstance(response, requests.Response):
+                if response.status_code != 200:
+                    logger.error(msg)
+                    return
+
+                elif response.status_code == 200:
+                    return response
+
+            else:
+                raise RuntimeError(f"Error occured when searching Converted Lead, params: {params}")
+
+        except Exception as ex:
+            raise ex
+
+    def search_leads(self):
+        raise ValueError('Unimplemented')
 
         # fields = (), start_page: int = 1, per_page: int = 200, converted = 'false',
         # criteria = None, email = None, phone = None, word = None
