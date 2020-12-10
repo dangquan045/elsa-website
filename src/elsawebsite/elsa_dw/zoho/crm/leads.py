@@ -5,8 +5,7 @@ __maintainer__ = "Tomia"
 __email__ = "tomia@elsanow.io"
 
 import logging
-from typing import Union
-
+import json
 import attr
 import requests
 
@@ -21,7 +20,6 @@ class LeadsModule(RecordModule):
     module_name = attr.ib(default='Leads', init=False)
 
     def create_lead(self, records: dict = None):
-        # TODO: Need to test
         return self._create(records=records)
 
     def convert_lead(self, record_id: str, owner: str, deal=None):
@@ -43,15 +41,15 @@ class LeadsModule(RecordModule):
     def get_lead_by_lead_id(self, record_id: str, params={}, fields=()):
         """
         Returns the informations for single lead by lead id.
-        If the lead has been converted, will search in Converted Leads Module
         """
         return self.get_single_record(record_id=record_id,
                                       params=params,
                                       fields=fields)
 
     def get_lead_owner(self, record_id):
-        return self.get_single_record(record_id=record_id,
-                                      params={'fields': 'Owner'})
+        response = self.get_single_record(record_id=record_id,
+                                          params={'fields': 'Owner'})
+        return json.loads(response.text)['data'][0]['Owner']['id']
 
     def update_lead_info(self, record_id: str):
         data = {

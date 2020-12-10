@@ -138,6 +138,12 @@ class RecordModule(Base):
                                      per_page=per_page,
                                      fields=fields)
 
+    def update_record(self, record_id, data):
+        return self.session.request(method="PUT",
+                                    url=f"{self.module_name}/{record_id}",
+                                    json=data
+                                    )
+
     # def search_record(self, start_page: int = 1, per_page: int = 200, criteria=None, email=None, phone=None, word=None,
     #                   converted=None, fields=()):
     #     assert any([criteria, email, phone, word]), 'Please specify search criteria'

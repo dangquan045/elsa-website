@@ -256,27 +256,42 @@ def _get_ad_info(ad_id) -> Tuple:
 
         return campaign_id, campaign_name, adset_id, adset_name, ads_id, ads_name
 
-# @fake_zoho
-# def get_lead_by_lead_id(lead_id: str):
-#     """Returns the informations for single deal by lead id.
-#     If the lead has been converted, will search in Converted Leads Module"""
-#     return crm_client.leads.get_lead(record_id=lead_id)
-#
-#
-# @fake_zoho
-# def get_deal_by_deal_id(deal_id: str):
-#     """Returns the informations for single deal by deal id"""
-#     return crm_client.deals.get_deal(record_id=deal_id)
-
 
 @fake_zoho
 def get_client_info(record_id):
-    raise ValueError('Unimplemented')
+    client_info = {}
+    try:
+        response = crm_client.deals.get_deal_by_deal_id(record_id=record_id)
+        logger.info(f"get_client_info(): getting record ID {record_id} - response {json.loads(response.text)}")
+        json_response = json.loads(response.text)['data'][0]
+        client_info["membership"] = json_response['Package_sold']
+        client_info["pick_address"] = json_response["Pick_up_address_N_i_l_y_h_ng"]
+        client_info["client_name"] = json_response['Contact_Name']['name']
+        client_info["client_city"] = json_response['City_Th_nh_Ph']
+        client_info["client_district"] = json_response['District_Qu_n_Huya_n']
+        client_info["client_ward"] = json_response['Ward_Ph_ng_X1']
+        client_info["tel"] = json_response["Phone_number"]
+        client_info["amount"] = json_response["Amount"]
+        client_info["address"] = json_response["Address"]
+        client_info["pick_name"] = json_response["Pick_Name"]
+        client_info["pick_tel"] = json_response["Pick_Tel"]
+        note = json_response.get("deal_notes") or "KHÓA HỌC NÓI TIẾNG ANH ELSA CHUẨN BẢN XỨ, CHO MỞ HÀNG"
+        client_info["note"] = note[:120]
+
+    except Exception as e:
+        logger.exception(f"get_client_info(): getting record ID {record_id} from zoho failed: {str(e)}")
+        return None
+    return client_info
 
 
 @fake_zoho
 def get_lead_by_lead_id(lead_id):
-    raise ValueError('Unimplemented')
+    """
+    Returns the informations for single deal by lead id.
+    If the lead has been converted, will search in Converted Leads Module
+    """
+    response = crm_client.leads.get_lead_by_lead_id(record_id=lead_id)
+    return response.text
 
 # @fake_zoho
 # def get_lead_by_lead_id(lead_id: str, fields=()) -> Dict:
@@ -307,7 +322,12 @@ def get_lead_by_lead_id(lead_id):
 
 @fake_zoho
 def get_deal_from_deal_zoho(record_id):
-    raise ValueError('Unimplemented')
+    try:
+        response = crm_client.deals.get_deal_by_deal_id(record_id=record_id)
+        deal_info = json.load(response.text)['data'][0]
+    except Exception:
+        deal_info = {}
+    return deal_info
 
 
 def get_lead_from_deal_zoho(record_id='', deal_info={}):
@@ -318,7 +338,13 @@ def get_lead_from_deal_zoho(record_id='', deal_info={}):
 
 @fake_zoho
 def get_info_from_contact_zoho(contact_id):
-    raise ValueError('Unimplemented')
+    try:
+        response = crm_client.contacts.get_contact_by_contact_id(contact_id)
+        info = json.loads(response.text)['data'][0]
+    except Exception as e:
+        logger.exception(f'get_info_from_contact_zoho({contact_id})')
+        info = False
+    return info
 
 
 def package_sold_to_membership(package_sold):
@@ -343,7 +369,13 @@ def package_sold_to_membership(package_sold):
 
 @fake_zoho
 def get_data_from_deal_v0(crm_id):
-    raise ValueError('Unimplemented')
+    deal_info = get_deal_from_deal_zoho(crm_id)
+    customer_info = get_info_from_contact_zoho(deal_info['Contact_Name']['id'])
+    membership = package_sold_to_membership(deal_info['Package_sold'])
+    email = customer_info.get('Email')
+    name = customer_info['Full_Name']
+    phone = customer_info['Phone']
+    return name, email, phone, membership, crm_id, deal_info['Stage']
 
 
 def extract_deal_info_for_sms(crm_id, deal_info):
@@ -373,41 +405,106 @@ def extract_deal_info_for_tracking(deal_info):
 
 @fake_zoho
 def get_data_from_deal(crm_id):
-    raise ValueError('Unimplemented')
+    deal_info = get_deal_from_deal_zoho(crm_id)
+    return extract_deal_info_for_sms(crm_id, deal_info)
 
 
 @fake_zoho
 def get_amount_from_deal(crm_id):
-    raise ValueError('Unimplemented')
+    deal_info = get_deal_from_deal_zoho(crm_id)
+    if deal_info:
+        code = deal_info['Code']
+        amount = deal_info['Amount']
+        email = deal_info.get('Email')
+        if not email:
+            customer_info = get_info_from_contact_zoho(deal_info['Contact_Name']['id'])
+            email = customer_info.get('Email')
+        name = deal_info['Deal_Name']
+        phone = deal_info['Phone_number']
+        stage = deal_info['Stage']
+        membership = package_sold_to_membership(deal_info['Package_sold'])
+        return code, amount, name, email, phone, membership, crm_id, stage
+    return None
 
 
 @fake_zoho
-def update_crm_field(crm_id, field, value, _type="LEAD", zoho_access_token=''):
-    raise ValueError('Unimplemented')
+def update_crm_field(crm_id, field, value, _type="LEAD"):
+    if _type not in ["LEAD", "DEAL"]:
+        raise ValueError("_type must be in LEAD, DEAL")
+    client = crm_client.leads if _type == "LEAD" else crm_client.deals
+    if value:
+        data = {"data": [{field: value}],
+                "wf_trigger": "true"}
+
+        try:
+            response = client.update_record(record_id=crm_id, data=data, module=_type)
+            logger.info(f'update_crm_field {_type} crm_id {crm_id}, {field} {value}: {response.text}')
+
+        except Exception as e:
+            logger.exception(f'update_crm_field {_type} crm_id {crm_id}, {field} {value} cause {e}')
+            return None
 
 
 @fake_zoho
-def update_crm_fields(crm_id, field_value, _type="LEAD", zoho_access_token=''):
-    raise ValueError('Unimplemented')
+def update_crm_fields(crm_id, field_value, _type="LEAD"):
+    if _type not in ["LEAD", "DEAL"]:
+        raise ValueError("_type must be in LEAD, DEAL")
+    client = crm_client.leads if _type == "LEAD" else crm_client.deals
+    if field_value:
+        data = {
+            "data": [{**field_value}],
+            "wf_trigger": "true"
+        }
+
+        try:
+            response = client.update_record(record_id=crm_id, data=data)
+            logger.info(f'update_crm_field {_type} crm_id {crm_id}, {field_value}: {response.text}')
+
+        except Exception as e:
+            logger.exception(f'update_crm_field {_type} crm_id {crm_id}, {field_value} cause {e}')
+            return None
 
 
 @fake_zoho
-def update_crm_field_lead(crm_id, field, value, zoho_access_token=''):
-    raise ValueError('Unimplemented')
+def update_crm_field_lead(crm_id, field, value):
+    return update_crm_field(crm_id, field, value, _type="LEAD")
 
 
 @fake_zoho
-def update_crm_field_deal(crm_id, field, value, zoho_access_token=''):
-    raise ValueError('Unimplemented')
+def update_crm_field_deal(crm_id, field, value):
+    return update_crm_field(crm_id, field, value, _type="DEAL")
 
 
 @fake_zoho
-def update_shipment_status(crm_id, delivery_status, reason='', zoho_access_token=''):
-    raise ValueError('Unimplemented')
+def update_shipment_status(crm_id, delivery_status, reason=''):
+    if delivery_status:
+        data = {
+            "data": [
+                {
+                    "Delivery_Status": delivery_status,
+                    "Reason_1": reason,
+                }
+            ],
+            "wf_trigger": "true"
+        }
+
+        try:
+            logger.info(f'update_shipment_status {crm_id}')
+            response = crm_client.deals.update_record(record_id=crm_id, data=data)
+            return response.text
+        except Exception as e:
+            logger.exception(f'update_shipment_status crm_id {crm_id}, delivery_status {delivery_status} cause {e}')
+            return None
+
 
 @fake_zoho
 def get_lead_owner(record_id):
-    raise ValueError('Unimplemented')
+    try:
+        lead_owner_id = crm_client.leads.get_lead_owner(record_id=record_id)
+    except Exception:
+        lead_owner_id = 3360854000000161021  # default Owner ELSA PM
+
+    return lead_owner_id
 
 
 @fake_zoho
@@ -417,7 +514,38 @@ def update_lead_payment_method(record_id, payment_method):
 
 @fake_zoho
 def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_list):
-    raise ValueError('Unimplemented')
+    """
+    Close Won a lead
+    """
+    update_lead_payment_method(record_id, payment_method)  # so that Contacts will
+    # have online payment method and Sam can set contact payment method default to COD
+    lead_owner_id = get_lead_owner(record_id)
+
+    closing_date = pendulum.now().to_date_string()
+    code = ', '.join(voucher_list)
+    data = {
+        "data": [
+            {
+                "overwrite": True,
+                "assign_to": lead_owner_id,
+                "Deals": {
+                    "Payment_method": payment_method,
+                    "Deal_Name": deal_name,
+                    "Closing_Date": closing_date,
+                    "Stage": 'Closed Won',
+                    "Amount": int(amount),
+                    "Code": str(code)
+                }
+            }
+        ]
+    }
+    try:
+        response = requests.post(url, json=data, headers=headers)
+        deal_id = json.loads(response.text)['data'][0]['Deals']
+        update_deal_on_zoho(deal_id, voucher_list)
+    except Exception as e:
+        logger.exception(f'convert_lead_to_deal lead_id {record_id}, deal_name {deal_name}')
+    return True
 
 
 @fake_zoho
@@ -450,106 +578,67 @@ def _add_to_params(params, name: str, value: [str, int, float]):
         params[name] = value
 
 
-def search_lead(fields=(), start_page: int = 1, per_page: int = 200, converted='false',
-                criteria=None, email=None, phone=None, word=None):
-    assert any([criteria, email, phone, word]), 'Please specify search criteria'
-    if not isinstance(fields, (list, tuple)):
-        raise (TypeError('Fields must be a list or tuple'))
-    if converted not in ['false', 'true', 'both']:
-        raise (TypeError('Param converted mush be in false/true/both'))
-    if per_page < 1 or per_page > 200:
-        raise (TypeError('Param per_page must be an integer >= 1 and smaller than 200'))
-    if start_page < 1:
-        raise (ValueError('Param start_page must be an integer >= 1'))
+# def search_lead(fields=(), start_page: int = 1, per_page: int = 200, converted='false',
+#                 criteria=None, email=None, phone=None, word=None):
+#     assert any([criteria, email, phone, word]), 'Please specify search criteria'
+#     if not isinstance(fields, (list, tuple)):
+#         raise (TypeError('Fields must be a list or tuple'))
+#     if converted not in ['false', 'true', 'both']:
+#         raise (TypeError('Param converted mush be in false/true/both'))
+#     if per_page < 1 or per_page > 200:
+#         raise (TypeError('Param per_page must be an integer >= 1 and smaller than 200'))
+#     if start_page < 1:
+#         raise (ValueError('Param start_page must be an integer >= 1'))
+#
+#     params = {'page': start_page, 'per_page': per_page}
+#     fields = ','.join(fields)
+#     _add_to_params(params=params, name='fields', value=fields)
+#     _add_to_params(params=params, name='criteria', value=criteria)
+#     _add_to_params(params=params, name='converted', value=converted)
+#     _add_to_params(params=params, name='email', value=email)
+#     _add_to_params(params=params, name='phone', value=phone)
+#     _add_to_params(params=params, name='word', value=word)
+#
+#     url = "https://www.zohoapis.com/crm/v2/Leads/search"
+#     headers = {"Authorization": "Zoho-oauthtoken " + zoho_v1.get_zoho_token()}
+#
+#     try:
+#         more_pages = True
+#         while more_pages:
+#             batch_response = requests.get(url=url, headers=headers, params=params)
+#             response = json.loads(batch_response.text)
+#             msg = (f"Error occurred for {url}. "
+#                    f"Error Code: {batch_response.status_code}. "
+#                    f"Response Error_content: The search value is not valid")
+#             try:
+#                 if batch_response.status_code != 200 or not response:
+#                     logger.error(msg)
+#                     return
+#
+#                 if batch_response.status_code == 200:
+#                     if not isinstance(response, dict):
+#                         logger.error(f"Error occurred for {url}. "
+#                                      f"Error Code: {batch_response.status_code}. "
+#                                      f"Response Error_content: The search value is not valid")
+#                         return
+#
+#                     if isinstance(response, dict):
+#                         if not response['info']['more_records']:
+#                             yield response
+#
+#                         else:
+#                             more_pages = response['info']['more_records']
+#                             params['page'] += 1
+#                             for record in response['data']:
+#                                 yield record
+#
+#                 else:
+#                     raise RuntimeError(f"Error occured when searching Converted Lead, params: {params}")
+#
+#             except Exception as ex:
+#                 raise ex
+#     except Exception as er:
+#         raise er
 
-    params = {'page': start_page, 'per_page': per_page}
-    fields = ','.join(fields)
-    _add_to_params(params=params, name='fields', value=fields)
-    _add_to_params(params=params, name='criteria', value=criteria)
-    _add_to_params(params=params, name='converted', value=converted)
-    _add_to_params(params=params, name='email', value=email)
-    _add_to_params(params=params, name='phone', value=phone)
-    _add_to_params(params=params, name='word', value=word)
-
-    url = "https://www.zohoapis.com/crm/v2/Leads/search"
-    headers = {"Authorization": "Zoho-oauthtoken " + zoho_v1.get_zoho_token()}
-
-    try:
-        more_pages = True
-        while more_pages:
-            batch_response = requests.get(url=url, headers=headers, params=params)
-            response = json.loads(batch_response.text)
-            msg = (f"Error occurred for {url}. "
-                   f"Error Code: {batch_response.status_code}. "
-                   f"Response Error_content: The search value is not valid")
-            try:
-                if batch_response.status_code != 200 or not response:
-                    logger.error(msg)
-                    return
-
-                if batch_response.status_code == 200:
-                    if not isinstance(response, dict):
-                        logger.error(f"Error occurred for {url}. "
-                                     f"Error Code: {batch_response.status_code}. "
-                                     f"Response Error_content: The search value is not valid")
-                        return
-
-                    if isinstance(response, dict):
-                        if not response['info']['more_records']:
-                            yield response
-
-                        else:
-                            more_pages = response['info']['more_records']
-                            params['page'] += 1
-                            for record in response['data']:
-                                yield record
-
-                else:
-                    raise RuntimeError(f"Error occured when searching Converted Lead, params: {params}")
-
-            except Exception as ex:
-                raise ex
-    except Exception as er:
-        raise er
-
-
-def convert_lead_to_many_deals(lead_id, payment_method, amount, deal_name, voucher_list, number_of_deal=1):
-    """
-    Ticket: https://elsacorp.atlassian.net/browse/WEB-829
-    Concept:
-    1. Nếu lead chưa convert:
-        -
-
-    - Nếu lead đã convert
-    """
-    if not isinstance(number_of_deal, int):
-        raise TypeError("number_of_deal must be int")
-
-    # TODO : Update above funcs
-    zoho_v1.update_lead_payment_method(record_id=lead_id, payment_method=payment_method)
-    lead_owner_id = zoho_v1.get_lead_owner(record_id=lead_id)
-
-    headers = {"Authorization": "Zoho-oauthtoken " + zoho_v1.get_zoho_token()}
-    url = f"https://www.zohoapis.com/crm/v2/Leads/{lead_id}/actions/convert"
-
-    closing_date = pendulum.now(tz='Asia/Ho_Chi_Minh').to_date_string()
-    code = ', '.join(voucher_list)
-
-    data = {
-        "data": [
-            {
-                "overwrite": True,
-                "assign_to": lead_owner_id,
-                "Deals": {
-                    "Payment_method": payment_method,
-                    "Deal_Name": deal_name,
-                    "Closing_Date": closing_date,
-                    "Stage": 'Closed Won',
-                    "Amount": int(amount),
-                    "Code": str(code)
-                }
-            }
-        ]
-    }
 
 

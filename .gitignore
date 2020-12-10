@@ -127,3 +127,4 @@ src/elsawebsite/ratio.json
 
 # Helm release package
 *.tgz
+/src/elsawebsite/elsa_dw/misc_testing.py

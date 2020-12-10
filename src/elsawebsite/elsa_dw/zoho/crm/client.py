@@ -11,6 +11,8 @@ import logging
 from ..auth.token_handler import TokenHandler
 from elsawebsite import settings
 from .leads import LeadsModule
+from .contacts import ContactsModule
+from .deals import DealsModule
 
 __all__ = ['CRMClient']
 
@@ -25,7 +27,6 @@ class OAuthenticator(requests.Session):
     def __attrs_post_init__(self):
         super().__init__()
         self.access_token = self.zoho_token
-        logger.info(self.headers)
 
     @property
     def access_token(self) -> str:
@@ -65,11 +66,9 @@ class CRMClient:
     def __attrs_post_init__(self):
         self.session = OAuthenticator(self.crm_token)
         self.leads = LeadsModule(session=self.session)
+        self.contacts = ContactsModule(session=self.session)
+        self.deals = DealsModule(session=self.session)
 
-        # self.deals = DealsModule(session=self.session)
-        # self.contacts = ContactsModule(module_name='Contacts')
-        # self.users = UsersModule()
-        # self.settings = ModuleManagement()
 
 
 
