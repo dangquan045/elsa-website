@@ -5,15 +5,15 @@ from . import zoho_fake, zoho_v1
 import requests
 import json
 import pendulum
-from elsawebsite.elsa_dw.zoho.auth import token_updater
-from elsawebsite.elsa_dw.zoho.auth import get_token
+# from elsawebsite.elsa_dw.zoho.auth import token_updater
+# from elsawebsite.elsa_dw.zoho.auth import get_token
 from elsawebsite.elsa_dw.zoho.crm.client import CRMClient
 from elsawebsite.elsa_dw.facebook.ads.ads_info import FacebookAdsInfo
 from elsawebsite.elsa_dw.vilidate_email import remove_vietnamese_accent, validate_email
 
-token_updater.zoho_token_updater()
-crm_token = get_token()
-crm_client = CRMClient(crm_token)
+# token_updater.zoho_token_updater()
+# crm_token = get_token()
+crm_client = CRMClient()
 logger = logging.getLogger(__name__)
 
 

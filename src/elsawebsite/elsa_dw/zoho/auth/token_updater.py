@@ -38,7 +38,7 @@ sched.start()
 logger.info("Starting scheduler...")
 
 
-@sched.scheduled_job('interval', minutes=5)
+@sched.scheduled_job('interval', minutes=1)
 def zoho_token_updater():
     try:
         logger.info("Scheduler is running every 5 minutes")

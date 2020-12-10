@@ -8,7 +8,8 @@ __email__ = "tomia@elsanow.io"
 import attr
 import requests
 import logging
-from ..auth.token_handler import TokenHandler
+from ..auth.token_handler import TokenHandler, TokenPersistenceHandler
+from ..auth import token_updater
 from elsawebsite import settings
 from .leads import LeadsModule
 from .contacts import ContactsModule
@@ -17,6 +18,7 @@ from .deals import DealsModule
 __all__ = ['CRMClient']
 
 logger = logging.getLogger(__name__)
+token_updater.zoho_token_updater()
 
 
 @attr.s
@@ -61,7 +63,7 @@ class OAuthenticator(requests.Session):
 @attr.s
 class CRMClient:
 
-    crm_token = attr.ib()
+    crm_token = TokenPersistenceHandler().get_token.get("access_token")
 
     def __attrs_post_init__(self):
         self.session = OAuthenticator(self.crm_token)
