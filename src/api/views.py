@@ -1322,12 +1322,14 @@ class VipWaittingEmailTmp(View):
 
 class VipWaittingEmail(View):
     def get(self, request):
-        _email = request.GET.get('email')
+        _email = request.GET.get('email').strip().replace(' ', '+')
         link = request.GET.get('link')
         if not _email:
             return HttpResponse('Not Found!', status=404)
         email_ = parse.unquote(_email)
         obj = VipWaitingList.get(email_)
+        if not obj:
+            return HttpResponse('Not Found!', status=404)
         lang = obj.lang
         email_subject = "Help me become ELSA VIP!"
         if lang == 'vi':

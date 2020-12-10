@@ -715,7 +715,10 @@ class ChatBotView(BaseLeadView):
                 """data require to have key 'messenger_user_id"""
                 if not data['messenger_user_id']:
                     raise KeyError('messenger_user_id')
-
+                # obj = ChatbotLead.get(data['messenger_user_id'])
+                # if obj and obj.lead_id:
+                #     return HttpResponse(json.dumps(
+                #         {'msg': "existed data"}), content_type='application/json', status=201)
                 _phone = data.get('phone_number')
                 phone = None
                 if _phone:
@@ -751,7 +754,7 @@ class ChatBotView(BaseLeadView):
                 data['lead_id'] = crm_id
                 data['email'] = email
                 # all data remain in data is saved to json column data
-                ChatbotLead.new(**data)
+                ChatbotLead.update_or_create_with_lead(**data)
             except KeyError as e:
                 msg = f'Wrong/Missing key!!!!!!!! {e}'
                 logger.error(msg)
@@ -775,7 +778,7 @@ class ChatBotView(BaseLeadView):
         except Exception as e:
             logger.exception('/api/integration-chatbot :: Server Error')
             return HttpResponse(json.dumps(
-                {'msg': str(e)}), content_type='application/json', status=500)
+                {'msg': str(e)}), content_type='application/json', status=400)
 
 
 class ChatbotPayment(DiscountAPI):
@@ -808,7 +811,10 @@ class ChatbotPayment(DiscountAPI):
             'web_tracking_lead_source': request.GET.get('web_tracking_lead_source', 'CB_Direct'),
         }
 
-        lead, created = ChatbotLead.get_or_create(**data)
+        if not data.get('lead_id'):
+            lead, created = ChatbotLead.get_or_create(**data)
+        else:
+            lead, created = ChatbotLead.get_or_create_with_lead(**data)
         if not created:
             data['name'] = data.get('name') or lead.name
             data['email'] = data.get('email') or lead.email
