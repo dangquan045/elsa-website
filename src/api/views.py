@@ -1610,6 +1610,7 @@ class registerCampaign(VipWaittingList):
         register = CampaignRegistration.get_by_camp_email(email_, campaign_code)
         data = {
             "email": email_,
+            "lang": lang
         }
         if not register:
             register, created = CampaignRegistration.get_or_create(email=email_, lang=lang, campaign_code=campaign_code)
