@@ -99,3 +99,65 @@ class VipWaitingList(ElsaModel):
         obj.invite_link = invite_link
         obj.save()
         return obj, created
+
+
+class CampaignRegistration(ElsaModel):
+    feature = 'iphone12_2020'
+    unique_fields = ['email', 'campaign_code']
+    campaign_code = models.CharField(max_length=100)
+    email = models.CharField(max_length=100)
+    invite_number = models.IntegerField(default=0)
+    invite_link = models.CharField(max_length=160, unique=True, null=True)
+    order = models.IntegerField(default=0)
+    lang = models.CharField(max_length=6, default='en')
+
+    def get_referral_id(self):
+        return f'{self.campaign_code}:{self.lang}:{self.get_order()}:{self.email}'
+    
+    def get_order(self):
+        if not self.order:
+            # self.order = self.id + 81 + (self.id - 1700) * 7 + random.randint(1, 6)
+            self.order = self.id + 23700 - 4438
+        if self.order < 0:
+            self.order = self.id + 81
+        return self.order
+
+    @classmethod
+    def get_by_camp_email(cls, email, campaign_code):
+        return cls._get_one(email=email, campaign_code=campaign_code)
+    
+    @classmethod
+    def get_or_create(cls, **kwargs):
+        fields = ['email', 'lang', 'campaign_code']
+        obj, created = cls._get_or_create(fields, **kwargs)
+        order = obj.get_order()
+        obj.order = order
+        invite_link = cls.gen_deep_link(kwargs['email'], order, kwargs["campaign_code"], kwargs.get('lang', 'en'))
+        obj.invite_link = invite_link
+        obj.save()
+        return obj, created
+
+    @classmethod
+    def gen_deep_link(cls, email, id, campaign_code, lang='en'):
+        _url = 'https://elsaspeak.com/iphone-12'
+        url = {
+            'ja': 'https://elsaspeak.com/iphone-12-ja',
+            'vi': 'https://elsaspeak.com/iphone-12-vi',
+        }
+        return CreateReferralLink(
+            email,
+            f'{campaign_code}:{lang}:{id}:{email}',
+            campaign_code,
+            cls.feature,
+            og={
+                'description': 'Download the ELSA app and register for an account for a chance to win an iPhone 12 for FREE.',
+                'image_url': 'https://elsaspeak.com/assets/img/backgrounds/facebook_banner-01.png',
+                'title': "ELSA - Speak English fluently, easily, confidently",
+            },
+            desktop_url=url.get(lang, _url)
+        ).link
+
+class CampaignActionType(ElsaModel):
+    action_name = models.CharField(max_length=256)
+    entry_number = models.IntegerField(default=0)
+    camp_email_reg = models.ForeignKey(CampaignRegistration, on_delete=models.CASCADE)
