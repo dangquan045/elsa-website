@@ -42,5 +42,8 @@ urlpatterns = [
 	url(r"^vip-waiting-email$", views.VipWaittingEmail.as_view(), name="vip-waiting-email"),
 	url(r"^vip-waiting-email-tmp$", views.VipWaittingEmailTmp.as_view(), name="vip-waiting-email-tmp"),
 	url(r"^free_phone_voucher", login_required(views.PhoneFreeVoucherView.as_view()), name="free_phone_voucher"),
+	url(r"^campaign/registration$", views.registerCampaign.as_view(), name="campaign-registration"),
+	url(r"^campaign/bonus-entry$", views.BonusEntry.as_view(), name="campaign-bonus-entry"),
+	url(r"^campaign/referral-count$", views.ReferralCount.as_view(), name="campaign-referral-count"),
 ]
 
