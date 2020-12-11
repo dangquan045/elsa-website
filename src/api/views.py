@@ -22,7 +22,7 @@ from django.conf import settings
 from django.views import View
 from django.template.loader import get_template
 
-from api.campaign_models import VipWaitingList
+from api.campaign_models import VipWaitingList, CampaignRegistration
 from api.models import CodID, get_model, Gsheet, FreeVoucherPhoneLimit, ChatbotLead
 from discount.models import UniqueDiscountCode
 from elsawebsite import utils
@@ -46,6 +46,7 @@ from third_parties.hubspot_tool import HubSpotTool
 from third_parties.hubspot_tool.exceptions import DuplicateDataError
 
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
+from elsa_dw.vilidate_email import validate_email
 import hashlib
 import json
 import logging
@@ -1523,3 +1524,145 @@ class VipWaittingList(View):
             [parse.unquote(data['email'])], email_subject, text_content, html_content,
             tracking_category=('VIP Waiting List Confirmation',)
         )
+
+
+class registerCampaign(VipWaittingList):
+    DATE_CAMPAIGN_START = datetime(2020, 12, 12)
+    def validate_email(self, email):
+        return False
+    
+    @pf.run_async_in_thread
+    def write_dynamo_record(self, obj):
+        data = {
+            "back_link": obj.invite_link,
+            "created_at": round(tm.time()),
+            "email": obj.email,
+            "ordering": obj.get_order(),
+            "campaign_code": obj.campaign_code,
+            "referral_id": obj.get_referral_id(),
+            "updated_at": round(tm.time())
+        }
+        dynamodb = boto3.resource(
+            'dynamodb',
+            aws_access_key_id=settings.AWS_ACCESS_KEY_ID,
+            aws_secret_access_key=settings.AWS_SECRET_ACCESS_KEY,
+            region_name=settings.REGION_NAME
+        )
+        table = dynamodb.Table(os.getenv('VIP_WAITING_TABLE'))
+        response = table.put_item(Item=data, ReturnValues='ALL_OLD')
+        if str(response.get('ResponseMetadata', {}).get('HTTPStatusCode')) == '200':
+            return True
+        return ValueError(f'Insert Fail {json.dumps(response)}')
+
+    def get_elsa_acc_by_email(self, email):
+        dynamodb = boto3.resource(
+            'dynamodb',
+            aws_access_key_id=settings.AWS_ACCESS_KEY_ID,
+            aws_secret_access_key=settings.AWS_SECRET_ACCESS_KEY,
+            region_name=settings.REGION_NAME
+        )
+        table = dynamodb.Table(os.getenv('USER_TABLE_DYNAMO'))
+        try:
+            response = table.query(
+                KeyConditionExpression=Key('email').eq(email),
+                IndexName='email-index',
+            )
+            if not response['Items']:
+                return None
+            return response['Items']
+        except Exception as ex:
+            logger.exception(f'Some thing went wrong {json.dumps(response)}')
+            return None
+        
+    def get(self, request):
+        template = Template('<form method="POST">'
+               '<input type="email" name="email">'
+               '<input type="submit" name="submit">'
+               '</form>')
+        return HttpResponse(template.render(RequestContext(request)))
+    def check_old_acc(self, elsa_accs):
+        is_old_elsa_acc = False
+        for elsa_acc in elsa_accs:
+            created_date_acc = datetime.strptime(
+                str(elsa_acc['created_at']), "%Y%m%d%H%M%S")
+            if created_date_acc < self.DATE_CAMPAIGN_START:
+                is_old_elsa_acc = True
+                break
+        return is_old_elsa_acc
+
+    def post(self, request):
+        _email = request.POST.get('email')
+        lang = request.POST.get('lang')
+        campaign_code = request.POST.get('campaign_code')
+        if not lang:
+            url = request.META.get('HTTP_REFERER', '')
+            if url:
+                _ = url.split('/')
+                if len(_) > 3:
+                    _lang = _[3]
+                    if _lang in ('en', 'vi', 'ja'):
+                        lang = _lang
+        if not lang:
+            lang = 'en'
+        email_ = parse.unquote(_email)
+        _ = self.validate_email(email_)
+        if _:
+            return HttpResponse(json.dumps({'error': _}),
+                                content_type='application/json', status=400)
+        register = CampaignRegistration.get_by_camp_email(email_, campaign_code)
+        data = {
+            "email": email_,
+            "lang": lang
+        }
+        if not register:
+            register, created = CampaignRegistration.get_or_create(email=email_, lang=lang, campaign_code=campaign_code)
+            if created:
+                self.write_dynamo_record(register)
+                # print('return')
+                if settings.ELSA_STAGE == 'staging':
+                    unsubcribe = f'https://staging.elsanow.co/user/api/v1/account/campaign/{register.get_referral_id()}/unsubscribe'
+                else:
+                    unsubcribe = f'https://api.elsanow.io/user/api/v1/account/campaign/{register.get_referral_id()}/unsubscribe'
+                data['unsubcribe'] = unsubcribe
+                data['link'] = register.invite_link
+                # data['is_exist_email'] = False
+                # self.send_email(data)
+                # elsa_accs = self.get_elsa_acc_by_email(email_)
+                # if elsa_accs and len(elsa_accs) >= 0:
+                #     data['is_exist_email'] = True
+                #     data['is_old_elsa_acc'] = self.check_old_acc(elsa_accs)
+                return HttpResponse(
+                    json.dumps(data),
+                    content_type='application/json', status=200)
+        
+        return HttpResponse(
+                json.dumps(data),
+                content_type='application/json', status=200)
+
+    def send_email(self, data):
+        plaintext = get_template(f'emails/campaign/iphone12/confirmed.txt')
+
+        email_subject = "Win a brand new iphone 12 pro"
+        template = f'emails/campaign/iphone12/confirmed.html'
+        # if data.get('lang') == 'vi':
+        #     template = f'emails/campaign/vip-waiting-2020-vi.html'
+        #     email_subject = "Đừng quên! BƯỚC CUỐI CÙNG để trở thành VIP của ELSA"
+        # elif data.get('lang') == 'ja':
+        #     template = f'emails/campaign/vip-waiting-2020-ja.html'
+        #     email_subject = "お忘れなく！ELSA VIPになるための最後のステップ"
+        htmly = get_template(template)
+        text_content = plaintext.render(data)
+        html_content = htmly.render(data)
+        email.send_mail_v2_async(
+            [parse.unquote(data['email'])], email_subject, text_content, html_content,
+            tracking_category=('Iphone12 List Confirmation',)
+        )
+
+
+class BonusEntry(View):
+    def get(self, request):
+        return None
+
+class ReferralCount(View):
+    def get(self, request):
+        return None
