@@ -115,12 +115,13 @@ class CampaignRegistration(ElsaModel):
         return f'{self.campaign_code}:{self.lang}:{self.get_order()}:{self.email}'
     
     def get_order(self):
-        if not self.order:
-            # self.order = self.id + 81 + (self.id - 1700) * 7 + random.randint(1, 6)
-            self.order = self.id + 23700 - 4438
-        if self.order < 0:
-            self.order = self.id + 81
-        return self.order
+        return self.id
+        # if not self.order:
+        #     # self.order = self.id + 81 + (self.id - 1700) * 7 + random.randint(1, 6)
+        #     self.order = self.id + 23700 - 4438
+        # if self.order < 0:
+        #     self.order = self.id + 81
+        # return self.order
 
     @classmethod
     def get_by_camp_email(cls, email, campaign_code):
