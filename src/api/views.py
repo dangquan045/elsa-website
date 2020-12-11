@@ -46,7 +46,6 @@ from third_parties.hubspot_tool import HubSpotTool
 from third_parties.hubspot_tool.exceptions import DuplicateDataError
 
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
-from elsa_dw.vilidate_email import validate_email
 import hashlib
 import json
 import logging
@@ -1618,7 +1617,6 @@ class registerCampaign(VipWaittingList):
             register, created = CampaignRegistration.get_or_create(email=email_, lang=lang, campaign_code=campaign_code)
             if created:
                 self.write_dynamo_record(register)
-                # print('return')
                 if settings.ELSA_STAGE == 'staging':
                     unsubcribe = f'https://staging.elsanow.co/user/api/v1/account/campaign/{register.get_referral_id()}/unsubscribe'
                 else:
