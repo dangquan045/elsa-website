@@ -5,14 +5,11 @@ from . import zoho_fake, zoho_v1
 import requests
 import json
 import pendulum
-# from elsawebsite.elsa_dw.zoho.auth import token_updater
-# from elsawebsite.elsa_dw.zoho.auth import get_token
 from elsawebsite.elsa_dw.zoho.crm.client import CRMClient
+from elsawebsite.elsa_dw.zoho.commons.crm_exceptions import CRMAPIException
 from elsawebsite.elsa_dw.facebook.ads.ads_info import FacebookAdsInfo
 from elsawebsite.elsa_dw.vilidate_email import remove_vietnamese_accent, validate_email
 
-# token_updater.zoho_token_updater()
-# crm_token = get_token()
 crm_client = CRMClient()
 logger = logging.getLogger(__name__)
 
@@ -86,7 +83,7 @@ def create_lead_crm(name, phone, email, lead_source, membership,
     c_children_old = post_data.get("children_old")
     c_name_agents = post_data.get("name_agents")
     c_name_fanpage = post_data.get("name_fanpage")
-    c_note = post_data.get("note")
+    c_note = post_data.get("Note")
 
     # Normalize the ad id for facebook ads
     f_campaign_id = query_dict.get("campaign_id")
@@ -141,11 +138,6 @@ def create_lead_crm(name, phone, email, lead_source, membership,
         ]
     }
 
-    # response = requests.post(
-    #     url="https://www.zohoapis.com/crm/v2/Leads",
-    #     json=crm_insert_data,
-    #     headers={"Authorization": "Zoho-oauthtoken " + zoho_v1.get_zoho_token()}
-    # )
     response = crm_client.leads.create_lead(crm_insert_data)
     response_json = json.loads(response.text)["data"][0]
     crm_id = response_json["details"]["id"]
@@ -154,11 +146,11 @@ def create_lead_crm(name, phone, email, lead_source, membership,
     return crm_id
 
 
-def create_chatbot_lead(last_name: str, phone_number: str, email: str,
+def create_chatbot_lead(last_name: str, phone_number: str, email: str, amount: int,
                         package: str, ad_id: str, source: str,
                         level: str, promotion: str, plugin: str, messenger_user_id: str,
+                        street, ward, district, city,
                         ) -> str:
-
     if isinstance(last_name, str):
         last_name = last_name[0:80]
     else:
@@ -179,13 +171,7 @@ def create_chatbot_lead(last_name: str, phone_number: str, email: str,
     else:
         campaign_id, campaign_name, adset_id, adset_name, ads_id, ads_name = ("",) * 6
 
-    if package == "one_month_credit":
-        package_name = "KHÓA HỌC NÓI TIẾNG ANH ELSA 1 THÁNG"
-    elif package == "three_months_credit":
-        package_name = "KHÓA HỌC NÓI TIẾNG ANH ELSA 3 THÁNG"
-    elif package == "six_months_credit":
-        package_name = "KHÓA HỌC NÓI TIẾNG ANH ELSA 6 THÁNG"
-    elif package == "one_year_credit":
+    if package == "one_year_credit":
         package_name = "KHÓA HỌC NÓI TIẾNG ANH ELSA 1 NĂM"
     elif package == "two_year_credit":
         package_name = "KHÓA HỌC NÓI TIẾNG ANH ELSA 2 NĂM"
@@ -207,34 +193,35 @@ def create_chatbot_lead(last_name: str, phone_number: str, email: str,
     crm_insert_data = {
         "data": [
             {
-                "Last_Name": f"{last_name}",
-                "Phone": f"{phone_number}",
-                "Email": f"{email}",
-                "Lead_Source": f"{lead_source}",
-                "Package": f"{package}",
-                "Package_Name": f"{package_name}",
-                "Promotions": f"{promotion}",
+                "Last_Name": last_name,
+                "Phone": phone_number,
+                "Email": email,
+                "Lead_Source": lead_source,
+                "Package": package,
+                "Package_Name": package_name,
+                "Amount": amount,
+                "Promotions": promotion,
                 "UTM_Source": "Facebook_",
-                "UTM_Medium_1": f"{campaign_name}",
-                "UTM_Campaign": f"{adset_name}",
-                "UTM_Content": f"{ads_name}",
-                "campaign_id": f"{campaign_id}",
-                "adset_id": f"{adset_id}",
-                "ads_id": f"{ads_id}",
-                "plugin": f"{plugin}",
+                "UTM_Medium_1": campaign_name,
+                "UTM_Campaign": adset_name,
+                "UTM_Content": ads_name,
                 "UTM_Term": "Chatfuel",
-                "level": level,
+                "campaign_id": campaign_id,
+                "adset_id": adset_id,
+                "ads_id": ads_id,
                 "messenger_user_id": messenger_user_id,
+                "Entity_Lead_Source": "FB_Chatbot",
+                "plugin": plugin,
+                "level": level,
+                "Street": street,
+                "Ward": ward,
+                "Distric": district,
+                "City_new": city,
             }
         ]
 
     }
 
-    # response = requests.post(
-    #     url="https://www.zohoapis.com/crm/v2/Leads",
-    #     json=crm_insert_data,
-    #     headers={"Authorization": "Zoho-oauthtoken " + zoho_v1.get_zoho_token()}
-    # )
     response = crm_client.leads.create_lead(crm_insert_data)
     response_json = json.loads(response.text)["data"][0]
     crm_id = response_json["details"]["id"]
@@ -277,7 +264,7 @@ def get_client_info(record_id):
         client_info["pick_name"] = json_response["Pick_Name"]
         client_info["pick_tel"] = json_response["Pick_Tel"]
         note = json_response.get("deal_notes") or "KHÓA HỌC NÓI TIẾNG ANH ELSA CHUẨN BẢN XỨ, CHO MỞ HÀNG"
-        client_info["note"] = note[:120]
+        client_info["Note"] = note[:120]
 
     except Exception as e:
         logger.exception(f"get_client_info(): getting record ID {record_id} from zoho failed: {str(e)}")
@@ -417,7 +404,7 @@ def get_amount_from_deal(crm_id):
 
 
 @fake_zoho
-def update_crm_field(crm_id, field, value, _type="LEAD"):
+def update_crm_field(record_id, field, value, _type="LEAD"):
     if _type not in ["LEAD", "DEAL"]:
         raise ValueError("_type must be in LEAD, DEAL")
     client = crm_client.leads if _type == "LEAD" else crm_client.deals
@@ -426,16 +413,16 @@ def update_crm_field(crm_id, field, value, _type="LEAD"):
                 "wf_trigger": "true"}
 
         try:
-            response = client.update_record(record_id=crm_id, data=data, module=_type)
-            logger.info(f'update_crm_field {_type} crm_id {crm_id}, {field} {value}: {response.text}')
+            response = client.update_record(record_id=record_id, data=data)
+            logger.info(f'update_crm_field {_type} record_id {record_id}, {field} {value}: {response.text}')
 
         except Exception as e:
-            logger.exception(f'update_crm_field {_type} crm_id {crm_id}, {field} {value} cause {e}')
+            logger.exception(f'update_crm_field {_type} record_id {record_id}, {field} {value} cause {e}')
             return None
 
 
 @fake_zoho
-def update_crm_fields(crm_id, field_value, _type="LEAD"):
+def update_crm_fields(record_id, field_value, _type="LEAD"):
     if _type not in ["LEAD", "DEAL"]:
         raise ValueError("_type must be in LEAD, DEAL")
     client = crm_client.leads if _type == "LEAD" else crm_client.deals
@@ -446,26 +433,26 @@ def update_crm_fields(crm_id, field_value, _type="LEAD"):
         }
 
         try:
-            response = client.update_record(record_id=crm_id, data=data)
-            logger.info(f'update_crm_field {_type} crm_id {crm_id}, {field_value}: {response.text}')
+            response = client.update_record(record_id=record_id, data=data)
+            logger.info(f'update_crm_field {_type} record_id {record_id}, {field_value}: {response.text}')
 
         except Exception as e:
-            logger.exception(f'update_crm_field {_type} crm_id {crm_id}, {field_value} cause {e}')
+            logger.exception(f'update_crm_field {_type} record_id {record_id}, {field_value} cause {e}')
             return None
 
 
 @fake_zoho
-def update_crm_field_lead(crm_id, field, value):
-    return update_crm_field(crm_id, field, value, _type="LEAD")
+def update_crm_field_lead(record_id, field, value):
+    return update_crm_field(record_id, field, value, _type="LEAD")
 
 
 @fake_zoho
-def update_crm_field_deal(crm_id, field, value):
-    return update_crm_field(crm_id, field, value, _type="DEAL")
+def update_crm_field_deal(record_id, field, value):
+    return update_crm_field(record_id, field, value, _type="DEAL")
 
 
 @fake_zoho
-def update_shipment_status(crm_id, delivery_status, reason=''):
+def update_shipment_status(record_id, delivery_status, reason=''):
     if delivery_status:
         data = {
             "data": [
@@ -478,11 +465,11 @@ def update_shipment_status(crm_id, delivery_status, reason=''):
         }
 
         try:
-            logger.info(f'update_shipment_status {crm_id}')
-            response = crm_client.deals.update_record(record_id=crm_id, data=data)
+            logger.info(f'update_shipment_status {record_id}')
+            response = crm_client.deals.update_record(record_id=record_id, data=data)
             return response.text
         except Exception as e:
-            logger.exception(f'update_shipment_status crm_id {crm_id}, delivery_status {delivery_status} cause {e}')
+            logger.exception(f'update_shipment_status crm_id {record_id}, delivery_status {delivery_status} cause {e}')
             return None
 
 
@@ -498,64 +485,159 @@ def get_lead_owner(record_id):
 
 @fake_zoho
 def update_lead_payment_method(record_id, payment_method):
-    raise ValueError('Unimplemented')
+    return update_crm_field(record_id, 'Payment_method', payment_method, _type="LEAD")
 
 
 @fake_zoho
 def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_list):
-    raise ValueError('Unimplemented')
-    # """
-    # Close Won a lead
-    # """
-    # update_lead_payment_method(record_id, payment_method)  # so that Contacts will
-    # # have online payment method and Sam can set contact payment method default to COD
-    # lead_owner_id = get_lead_owner(record_id)
-    #
-    # closing_date = pendulum.now().to_date_string()
-    # code = ', '.join(voucher_list)
-    # data = {
-    #     "data": [
-    #         {
-    #             "overwrite": True,
-    #             "assign_to": lead_owner_id,
-    #             "Deals": {
-    #                 "Payment_method": payment_method,
-    #                 "Deal_Name": deal_name,
-    #                 "Closing_Date": closing_date,
-    #                 "Stage": 'Closed Won',
-    #                 "Amount": int(amount),
-    #                 "Code": str(code)
-    #             }
-    #         }
-    #     ]
-    # }
-    # try:
-    #     response = requests.post(url, json=data, headers=headers)
-    #     deal_id = json.loads(response.text)['data'][0]['Deals']
-    #     update_deal_on_zoho(deal_id, voucher_list)
-    # except Exception as e:
-    #     logger.exception(f'convert_lead_to_deal lead_id {record_id}, deal_name {deal_name}')
-    # return True
+    """
+    Close Won a lead
+    """
+    update_lead_payment_method(record_id, payment_method)  # so that Contacts will
+    # have online payment method and Sam can set contact payment method default to COD
+    lead_owner_id = get_lead_owner(record_id)
+
+    code = ', '.join(voucher_list)
+    data = {
+        "data": [
+            {
+                "overwrite": True,
+                "assign_to": lead_owner_id,
+                "notify_lead_owner": True,
+                "Deals": {
+                    "Payment_method": payment_method,
+                    "Deal_Name": deal_name,
+                    "Amount": int(amount),
+                    "Code": str(code)
+                }
+            }
+        ]
+    }
+    try:
+        response = crm_client.leads.convert_lead(record_id=record_id, data=data)
+        logger.info(json.loads(response.text))
+        if response.status_code == 200:
+            deal_id = json.loads(response.text)['data'][0]['Deals']
+            logger.info(deal_id)
+            update_deal_on_zoho(deal_id, voucher_list)
+
+        elif response.status_code == 202:
+            if json.loads(response.text)['data'][0]['code'] == 'INVALID_DATA':
+                logger.error(CRMAPIException(response=response))
+                raise CRMAPIException(response=response)
+
+            elif json.loads(response.text)['data'][0]['code'] == 'ID_ALREADY_CONVERTED':
+                logger.warning(f"{record_id} already converted. Create a new deal using copy leads")
+                try:
+                    searching = crm_client.leads.search_lead(converted='both',
+                                                             criteria=f'crm_lead_id:equals:{record_id}')
+                    if searching.status_code == 200:
+                        data = json.loads(searching.text)['data'][0]
+                        logger.info(f"Found record {record_id} on Converted Leads. Trying create a new Deal.....")
+                        data_tracking_map: dict = lead_tracking_mapper(lead_dict_data=data)
+                        deal_data = {
+                            "data": [
+                                {
+                                    "Deal_Name": deal_name,
+                                    "Payment_method": payment_method,
+                                    "Amount": int(amount),
+                                    "Code": str(code),
+                                    **data_tracking_map
+                                }]}
+                        deal_response = crm_client.deals.create_deal(records=deal_data)
+
+                        if deal_response.status_code == 201:
+                            deal_id = json.loads(deal_response.text)['data'][0]["details"]["id"]
+                            logger.info(f"Created new deal {deal_id} successfully, deal data: {deal_data}")
+                            update_deal_on_zoho(deal_id, voucher_list)
+                        else:
+                            logger.error(CRMAPIException(response=deal_response))
+                            raise CRMAPIException(response=deal_response)
+
+                except Exception as e:
+                    raise e
+        else:
+            logger.error(CRMAPIException(response=response))
+            raise CRMAPIException(response=response)
+
+    except Exception as e:
+        logger.exception(f'convert_lead_to_deal lead_id {record_id}, deal_name {deal_name} cause {e}')
 
 
 @fake_zoho
 def update_lead_address(record_id, street, date, city='', district='', ward=''):
-    raise ValueError('Unimplemented')
-
-
-@fake_zoho
-def update_lead_street(record_id, street):
-    raise ValueError('Unimplemented')
+    try:
+        data = {
+            "data": [{
+                "Street": street,
+                "Description": date,
+                "City_new": city,  # Change api_name from "City_Th_nh_Ph" to "City_new"
+                "District": district,
+                "Ward": ward,
+            }],
+            "wf_trigger": "true"
+        }
+        response = crm_client.leads.update_record(record_id=record_id, data=data)
+        logger.info(f"Updated for {record_id} with {response.text}")
+    except:
+        logger.exception(f"Failed saving lead (id {record_id})")
 
 
 @fake_zoho
 def update_deal_on_zoho(record_id, voucher_list, method='online'):
-    raise ValueError('Unimplemented')
+    """
+    Close Won a deal
+    """
+    closing_date = pendulum.now().to_date_string()
+
+    code = ', '.join(voucher_list)
+    data = {
+        "data": [
+            {
+                "Closing_Date": closing_date,
+                "Stage": 'Closed Won',
+                "Code": str(code)
+            }
+        ]
+    }
+    if method == 'cod':
+        # Deal COD only closed manually
+        data = {
+            "data": [
+                {
+                    "Code": str(code)
+                }
+            ]
+        }
+    try:
+        response = crm_client.deals.update_record(record_id=record_id, data=data)
+        logger.info(f"Updated for {record_id} with {response.text}")
+    except Exception as e:
+        logger.exception(f'update_deal_on_zoho deal_id {record_id} voucher_list {voucher_list} cause {e}')
 
 
 @fake_zoho
 def update_payment_deal_on_zoho(record_id, voucher_list, method):
-    raise ValueError('Unimplemented')
+    """
+        Close Won a deal
+        """
+    closing_date = pendulum.now().to_date_string()
+    code = ', '.join(voucher_list)
+    data = {
+        "data": [
+            {
+                "Closing_Date": closing_date,
+                "Stage": 'Closed Won',
+                "Code": str(code),
+                "Payment_method": method,
+            }
+        ]
+    }
+    try:
+        response = crm_client.deals.update_record(record_id=record_id, data=data)
+        logger.info(f"Updated for {record_id} with {response.text}")
+    except Exception as e:
+        logger.exception(f'update_payment_deal_on_zoho deal_id {record_id} voucher_list {voucher_list} cause {e}')
 
 
 @fake_zoho
@@ -568,3 +650,40 @@ def get_contact_id_from_deal_zoho(record_id):
         logger.exception(f'get_contact_id_from_deal_zoho deal_id {record_id} cause {e}')
         contact_id = False
     return contact_id
+
+
+def lead_tracking_mapper(lead_dict_data):
+    if not isinstance(lead_dict_data, dict):
+        raise ValueError('lead_dict_data must be dict')
+
+    deal_out_put = {
+        # TODO: Check deal out put key
+        "Phone_number": lead_dict_data.get("Phone"),
+        "Email": lead_dict_data.get("Email"),
+        "Package": lead_dict_data.get("Package"),
+        "Package_sold": lead_dict_data.get("Package_Name"),
+        "Promotions": lead_dict_data.get("Promotions"),
+        "Discount_Code": lead_dict_data.get("Discount_Code"),
+        "Lead_Source": lead_dict_data.get("Lead_Source"),
+        "UTM_Source": lead_dict_data.get("UTM_Source"),
+        "UTM_Medium_1": lead_dict_data.get("UTM_Medium_1"),
+        "UTM_Campaign": lead_dict_data.get("UTM_Campaign"),
+        "UTM_Content": lead_dict_data.get("UTM_Content"),
+        "UTM_Term": lead_dict_data.get("UTM_Content"),
+        "campaign_id": lead_dict_data.get("campaign_id"),
+        "adset_id": lead_dict_data.get("adset_id"),
+        "ads_id": lead_dict_data.get("ads_id"),
+        "GCLID_Field": lead_dict_data.get("GCLID_Field"),
+        "FBCLID_Field": lead_dict_data.get("FBCLID_Field"),
+        "crm_lead_id": lead_dict_data.get("crm_lead_id"),
+        "Pick_up_address_N_i_l_y_h_ng": lead_dict_data.get("Street"),
+        "Ward_Ph_ng_X1": lead_dict_data.get("Ward"),
+        "District_Qu_n_Huya_n": lead_dict_data.get("District"),
+        "City_Th_nh_Ph": lead_dict_data.get("City_new"),
+    }
+
+    return deal_out_put
+
+
+def deal_tracking_mapper(deal_dict_data):
+    raise ValueError('Unimplemented')

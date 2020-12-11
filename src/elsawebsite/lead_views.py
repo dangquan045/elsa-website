@@ -716,8 +716,6 @@ class ChatBotView(BaseLeadView):
                     raise KeyError("messenger_user_id")
                 messenger_user_id = data["messenger_user_id"]
                 obj = ChatbotLead.get(messenger_user_id)
-                if obj.lead_id:
-                    logger.warning(f"{messenger_user_id} already created lead, try create new one!!!")
 
                 _phone = data.get('phone_number', '')
                 phone_number = check_phone(_phone)
@@ -728,23 +726,22 @@ class ChatBotView(BaseLeadView):
                 name = str(data.get('last_name', '')) + ' ' + str(data.get('first_name', ''))
                 email = data.get('email', '')
                 package = data.get('package', '')
+                amount = data.get('amount', 0)
                 ad_id = data.get('ref', '')
                 source = data.get('source', '')
                 promotion = data.get('promotion', '')
                 plugin = data.get('plugin', '')
                 level = data.get('level', '')
+                street = data.get('street', '')
+                ward = data.get('ward', '')
+                district = data.get('district', '')
+                city = data.get('city', '')
 
                 # Save new lead to CRM
-                crm_id = zoho.create_chatbot_lead(last_name=name,
-                                                  phone_number=phone_number,
-                                                  email=email,
-                                                  package=package,
-                                                  ad_id=ad_id,
-                                                  source=source,
-                                                  promotion=promotion,
-                                                  plugin=plugin,
-                                                  level=level,
-                                                  messenger_user_id=messenger_user_id,
+                crm_id = zoho.create_chatbot_lead(last_name=name, phone_number=phone_number, email=email, package=package,
+                                                  amount=amount, ad_id=ad_id, source=source, promotion=promotion,
+                                                  plugin=plugin, level=level, messenger_user_id=messenger_user_id,
+                                                  street=street, ward=ward, district=district, city=city
                                                   )
                 data['name'] = name
                 data['phone'] = phone_number
@@ -763,10 +760,8 @@ class ChatBotView(BaseLeadView):
                                     content_type='application/json', status=400)
             except Exception as e:
                 logger.exception('/api/integration-chatbot')
-                return HttpResponse(json.dumps(
-                    {
-                        'msg': 'Can not save to database {}'.format(e),
-                    }), content_type='application/json', status=500)
+                return HttpResponse(content=json.dumps({'msg': 'Can not save to database {}'.format(e)}),
+                                    content_type='application/json', status=500)
 
             return HttpResponse(
                 content=json.dumps({'msg': 'Success', **data, }),
@@ -774,8 +769,8 @@ class ChatBotView(BaseLeadView):
                 status=200)
         except Exception as e:
             logger.exception('/api/integration-chatbot :: Server Error')
-            return HttpResponse(json.dumps(
-                {'msg': str(e)}), content_type='application/json', status=400)
+            return HttpResponse(content=json.dumps({'msg': str(e)}),
+                                content_type='application/json', status=400)
 
 
 class ChatbotPayment(DiscountAPI):
@@ -824,16 +819,11 @@ class ChatbotPayment(DiscountAPI):
                 return HttpResponse(json.dumps(
                     {'msg': "Wrong phone number"}), content_type='application/json', status=400)
 
-            lead_id = zoho.create_chatbot_lead(last_name=data['name'],
-                                               phone_number=phone_number,
-                                               email=data['email'],
-                                               package=data['membership'],
-                                               ad_id=None,
-                                               source=None,
-                                               promotion=None,
-                                               plugin=None,
-                                               level=None,
-                                               messenger_user_id=messenger_user_id,
+            lead_id = zoho.create_chatbot_lead(last_name=data['name'], phone_number=phone_number, email=data['email'],
+                                               package=data['membership'], amount=int(data.get('price', 0)),
+                                               ad_id=None, source=None, promotion=None, plugin=None, level=None,
+                                               messenger_user_id=messenger_user_id, street=None, ward=None,
+                                               district=None, city=None
                                                )
 
             data['crm_id'] = lead_id
