@@ -1,4 +1,6 @@
 {% load static %}
+{% load humanize %}
+{% load ui_filters %}
 
 <!DOCTYPE html>
 <html lang="ja-jp">
@@ -540,14 +542,14 @@
                                     class="tagline text-warning font-weight-bold text-uppercase flash animated infinite slow">
                                     <font style="vertical-align: inherit;">
                                         <font style="vertical-align: inherit;">
-                                            Limited Time only !
+                                            期間限定セール
                                         </font>
                                     </font>
                                 </div>
                                 <div class="name text-dark font-weight-semibold">
                                     <font style="vertical-align: inherit;">
                                         <font style="vertical-align: inherit;">
-                                            2 annual ELSA PRO <br/>membership
+                                            ELSA PRO<br/>年間会員 2年分
                                         </font>
                                     </font>
                                 </div>
@@ -561,7 +563,7 @@
                                 <div class="original-price text-line-through text-secondary">
                                     <font style="vertical-align: inherit;">
                                         <font style="vertical-align: inherit;">
-                                            <!-- ¥ {{prices.base_prices.one_year_credit}} -->
+                                            ¥ {{prices.base_prices.one_year_credit|mul:2}}
                                         </font>
                                     </font>
                                 </div>
@@ -570,7 +572,7 @@
                                         class="select-plan btn btn-cta btn-success btn-block btn-lg-smaller text-uppercase font-weight-bold">
                                         <font style="vertical-align: inherit;">
                                             <font style="vertical-align: inherit;">
-                                                Claim my gift<!-- 永久会員プランの購入 -->
+                                                今すぐもらう
                                             </font>
                                         </font>
                                     </a>
@@ -630,7 +632,7 @@
                                 <div class="name text-dark font-weight-semibold">
                                     <font style="vertical-align: inherit;">
                                         <font style="vertical-align: inherit;">
-                                            ELSA PRO<br>年間会員
+                                            ELSA PRO<br>永久会員
                                         </font>
                                     </font>
                                 </div>
@@ -653,7 +655,7 @@
                                         class="select-plan btn btn-cta btn-info btn-block btn-lg-smaller text-uppercase font-weight-bold">
                                         <font style="vertical-align: inherit;">
                                             <font style="vertical-align: inherit;">
-                                                年間プランの購入
+                                                永久会員プランの購入
                                             </font>
                                         </font>
                                     </a>
@@ -953,35 +955,40 @@
                         <h3 class="title font-weight-semibold">ELSA PROの会員を選んでください</h3>
                         <div class="elsa-plan-chooser row" id="js-elsa-plan">
                             <div class="col-12 col-md-4">
-                                <a class="item item-success active" href="#" data-type="lifetime_membership">
+                                <a class="item item-info active" href="#" data-type="lifetime_membership">
                                     <div class="plan-checkbox">
                                         <i class="elsa-icon icon-check"></i>
                                     </div>
-                                    <h4 class="subtitle font-weight-semibold mb-2">ELSA PRO ライフタイム会員</h4>
+                                    <h4 class="subtitle font-weight-semibold mb-2">ELSA PRO<br> ライフタイム会員</h4>
                                     <div class="price clearfix">
-                                        <span class="sale-price text-success font-weight-bold float-left mr-2">¥
+                                        <span class="sale-price text-info font-weight-bold float-left mr-2">¥
                                             {{prices.discount_prices.lifetime_membership}}</span>
                                         <span class="original-price text-secondary text-line-through float-left">¥
                                             {{prices.base_prices.lifetime_membership}}</span>
 
                                     </div>
                                     <div class="text font-weight-semibold mt-1">
-                                        <span class="text-success">
+                                        <span class="text-info">
                                             {{prices.discount_percent.lifetime_membership}}%</span>
                                         セール
                                     </div>
                                 </a>
                             </div>
                             <div class="col-12 col-md-4">
-                                <a class="item item-info" href="#" data-type="one_year_credit">
+                                <a class="item item-success" href="#" data-type="one_year_credit">
                                     <div class="plan-checkbox">
                                         <i class="elsa-icon icon-check"></i>
                                     </div>
-                                    <h4 class="subtitle font-weight-semibold mb-2">2 annual ELSA PRO membership</h4>
+                                    <h4 class="subtitle font-weight-semibold mb-2">ELSA PRO<br> 年間会員 2年分</h4>
                                     <div class="price clearfix">
-                                        <span class="sale-price text-info font-weight-bold float-left mr-2">
+                                        <span class="sale-price text-success font-weight-bold float-left mr-2">
                                             ¥ {{prices.base_prices.one_year_credit}}
                                         </span>
+                                        {% if prices.discount_percent.one_year_credit %}
+                                        <span class="original-price text-secondary text-line-through float-left">
+                                            ¥ {{prices.base_prices.one_year_credit|mul:2}}
+                                        </span>
+                                        {% endif %}
                                     </div>
                                 </a>
                             </div>
@@ -990,7 +997,7 @@
                                     <div class="plan-checkbox">
                                         <i class="elsa-icon icon-check"></i>
                                     </div>
-                                    <h4 class="subtitle font-weight-semibold mb-2">ELSA PRO ３ヶ月会員</h4>
+                                    <h4 class="subtitle font-weight-semibold mb-2">ELSA PRO<br> ３ヶ月会員</h4>
                                     <div class="price clearfix">
                                         <span class="sale-price text-info font-weight-bold float-left mr-2">
                                             ¥ {{prices.discount_prices.three_months_credit}}</span>
