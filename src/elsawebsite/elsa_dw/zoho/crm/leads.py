@@ -22,20 +22,10 @@ class LeadsModule(RecordModule):
     def create_lead(self, records: dict = None):
         return self._create(records=records)
 
-    def convert_lead(self, record_id: str, owner: str, deal=None):
-        # TODO: Need to test
-        data = {
-            'data': [{'overwrite': True,
-                      'notify_lead_owner': False,
-                      'notify_new_entity_owner': False,
-                      'assign_to': owner,
-                      }]
-        }
-        if deal:
-            data['Deals'] = deal
-
-        converting = requests.post(f"{self.module_name}/{record_id}/actions/convert", json=data)
-
+    def convert_lead(self, record_id: str, data):
+        converting = self.session.request(method="POST",
+                                          url=f"{self.module_name}/{record_id}/actions/convert",
+                                          json=data)
         return converting
 
     def get_lead_by_lead_id(self, record_id: str, params={}, fields=()):
@@ -49,13 +39,14 @@ class LeadsModule(RecordModule):
     def get_lead_owner(self, record_id):
         response = self.get_single_record(record_id=record_id,
                                           params={'fields': 'Owner'})
-        return json.loads(response.text)['data'][0]['Owner']['id']
+        if response.status_code == 200:
+            return json.loads(response.text)['data'][0]['Owner']['id']
+        else:
+            raise RuntimeError(f"Can not found record {record_id} on module {self.module_name}."
+                               f"Cause {response.status_code} with {response.reason}")
 
-    def update_lead_info(self, record_id: str):
-        data = {
-            'crm_lead_id': record_id,
-        }
-        return self._update(records=data)
+    def update_lead_info(self, record_id: str, data):
+        return self.update_record(record_id=record_id, data=data)
 
     def search_lead(self, start_page: int = 1, per_page: int = 200, criteria=None, email=None, phone=None, word=None,
                     converted=None, fields=()):

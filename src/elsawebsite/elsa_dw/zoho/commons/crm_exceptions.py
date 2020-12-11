@@ -5,10 +5,11 @@ __maintainer__ = "Tomia"
 __email__ = "tomia@elsanow.io"
 
 import logging
-
+import requests
+import json
 logger = logging.getLogger(__name__)
 
-__all__ = ['APIException']
+__all__ = ['APIException', 'CRMAPIException']
 
 
 class APIException(Exception):
@@ -25,23 +26,29 @@ class APIException(Exception):
         return self.err_message
 
 
-class CRMException(Exception):
+class CRMAPIException(Exception):
     """
     This is the custom exception class for handling for Client Library exceptions
     """
-    message = 'Error occurred for {url}. Error Code: {code}. Response Error_content: {err_message}'
+    message = 'Error occurred for {url} with status_code: {status_code}. ' \
+              'Error Code: {err_code}. Response Error_content: {err_message}. Details: {details}'
 
-    def __init__(self, url, status_code, err_message, exception_code='error'):
-        self.url = url
-        self.status_code = status_code
-        self.error_message = err_message
-        self.error_code = exception_code
-        Exception.__init__(self, status_code)
+    def __init__(self, response: requests.Response):
+        self.response_loads = json.loads(response.text)['data'][0]
+        self.url = response.url
+        self.status_code = response.status_code
+        self.error_code = self.response_loads['code']
+        self.error_detials = self.response_loads['details']
+        self.error_message = self.response_loads['message']
+
+        Exception.__init__(self, self.status_code)
 
     def __str__(self):
         return self.message.format(url=self.url,
-                                   code=self.status_code,
+                                   status_code=self.status_code,
+                                   err_code=self.error_code,
                                    err_message=self.error_message,
+                                   details=self.error_detials,
                                    )
 
 

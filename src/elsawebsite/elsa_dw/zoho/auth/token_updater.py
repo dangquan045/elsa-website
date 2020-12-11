@@ -38,10 +38,10 @@ sched.start()
 logger.info("Starting scheduler...")
 
 
-@sched.scheduled_job('interval', minutes=5)
+@sched.scheduled_job('interval', minutes=10)
 def zoho_token_updater():
     try:
-        logger.info("Scheduler is running every 5 minutes")
+        logger.info("Scheduler is running every 10 minutes")
         sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         sock.bind(("127.0.0.1", 47200))
         TokenHandler().token_controller()

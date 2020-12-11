@@ -48,7 +48,6 @@ class OAuthenticator(requests.Session):
     def check_for_error(response: requests.Response):
 
         if response.status_code == 401:
-            # TODO: Get new token
             msg = "AUTHORIZATION ERROR::: status_code: 401 ,Invalid API key provided, try to refresh new token"
             logger.error(msg)
             TokenHandler().token_controller()
