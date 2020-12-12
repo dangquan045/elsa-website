@@ -162,3 +162,20 @@ class CampaignActionType(ElsaModel):
     action_name = models.CharField(max_length=256)
     entry_number = models.IntegerField(default=0)
     camp_email_reg = models.ForeignKey(CampaignRegistration, on_delete=models.CASCADE)
+
+    @classmethod
+    def get_by_camp_email(cls, camp_email_reg):
+        return cls.objects.filter(camp_email_reg=camp_email_reg)
+
+    @classmethod
+    def create_action(cls, action_name, entry_number, camp_email_reg):
+        signup_action = CampaignActionType()
+        signup_action.action_name = action_name
+        signup_action.entry_number = entry_number
+        signup_action.camp_email_reg_id = camp_email_reg
+        obj = signup_action.save()
+        return obj
+
+    @classmethod
+    def get_by_email_action_name(cls, camp_email_reg, action_name):
+        return cls._get_one(camp_email_reg=camp_email_reg, action_name=action_name)

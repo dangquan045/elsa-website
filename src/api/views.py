@@ -22,7 +22,7 @@ from django.conf import settings
 from django.views import View
 from django.template.loader import get_template
 
-from api.campaign_models import VipWaitingList, CampaignRegistration
+from api.campaign_models import VipWaitingList, CampaignRegistration, CampaignActionType
 from api.models import CodID, get_model, Gsheet, FreeVoucherPhoneLimit, ChatbotLead
 from discount.models import UniqueDiscountCode
 from elsawebsite import utils
@@ -1524,7 +1524,12 @@ class VipWaittingList(View):
 
 
 class registerCampaign(VipWaittingList):
-    DATE_CAMPAIGN_START = datetime(2020, 12, 12)
+    DATE_CAMPAIGN_START = datetime(2020, 11, 17)
+    NUMBER_ENTRY_SIGNUP_APP = 20
+    NUMBER_ENTRY_EACH_INVITE = 5
+    VISIT_FACEBOOK_ACTION_NAME = 'visit_facebook'
+    SIGNUP_ACTION_NAME = 'signup_app_camp_time'
+    INVITE_FRIEND_ACTION_NAME = 'invite_friend'
     def validate_email(self, email):
         return False
     
@@ -1570,7 +1575,26 @@ class registerCampaign(VipWaittingList):
         except Exception as ex:
             logger.exception(f'Some thing went wrong {json.dumps(response)}')
             return None
-        
+
+    def get_invite_friend_by_referal_id(self, obj):
+        dynamodb = boto3.resource(
+            'dynamodb',
+            aws_access_key_id=settings.AWS_ACCESS_KEY_ID,
+            aws_secret_access_key=settings.AWS_SECRET_ACCESS_KEY,
+            region_name=settings.REGION_NAME
+        )
+        table = dynamodb.Table(os.getenv('VIP_WAITING_TABLE'))
+        try:
+            response = table.query(
+                KeyConditionExpression=Key('referral_id').eq(obj.get_referral_id()),
+            )
+            if not response['Items']:
+                return None
+            return response['Items']
+        except Exception as ex:
+            logger.exception(f'Some thing went wrong {json.dumps(response)}')
+            return None
+
     def get(self, request):
         template = Template('<form method="POST">'
                '<input type="email" name="email">'
@@ -1609,8 +1633,13 @@ class registerCampaign(VipWaittingList):
         register = CampaignRegistration.get_by_camp_email(email_, campaign_code)
         data = {
             "email": email_,
-            "lang": lang
+            "lang": lang,
+            "is_exist_email_elsa": False
         }
+        elsa_accs = self.get_elsa_acc_by_email(email_)
+        if elsa_accs and len(elsa_accs) >= 0:
+            data['is_exist_email_elsa'] = True
+            data['is_old_elsa_acc'] = self.check_old_acc(elsa_accs)
         if not register:
             register, created = CampaignRegistration.get_or_create(email=email_, lang=lang, campaign_code=campaign_code)
             if created:
@@ -1621,16 +1650,22 @@ class registerCampaign(VipWaittingList):
                     unsubcribe = f'https://api.elsanow.io/user/api/v1/account/campaign/{register.get_referral_id()}/unsubscribe'
                 data['unsubcribe'] = unsubcribe
                 data['link'] = register.invite_link
-                # data['is_exist_email'] = False
-                # self.send_email(data)
-                # elsa_accs = self.get_elsa_acc_by_email(email_)
-                # if elsa_accs and len(elsa_accs) >= 0:
-                #     data['is_exist_email'] = True
-                #     data['is_old_elsa_acc'] = self.check_old_acc(elsa_accs)
+                self.send_email(data)
+                if data["is_exist_email_elsa"] and not data['is_old_elsa_acc']: # check user download and sign-up app after start_date campaign
+                    data["signup_app_camp_time"] = self.NUMBER_ENTRY_SIGNUP_APP # 20 entries for download and sign-up in campaign time
                 return HttpResponse(
                     json.dumps(data),
                     content_type='application/json', status=200)
-        
+        else:
+            invite_activity = self.get_invite_friend_by_referal_id(register)
+            detail_activities = CampaignActionType.get_by_camp_email(register.id)
+            for activity in detail_activities:
+                data[activity.action_name] = activity.entry_number
+            if invite_activity and "referral_count" in invite_activity[0]:
+                data["invite_friend"] = int(invite_activity[0]["referral_count"]) * self.NUMBER_ENTRY_EACH_INVITE
+            if "signup_app_camp_time" not in data and data["is_exist_email_elsa"] and not data['is_old_elsa_acc']: # check user download and sign-up app after start_date campaign
+                data["signup_app_camp_time"] = self.NUMBER_ENTRY_SIGNUP_APP
+                CampaignActionType.create_action("signup_app_camp_time", self.NUMBER_ENTRY_SIGNUP_APP, register.id)
         return HttpResponse(
                 json.dumps(data),
                 content_type='application/json', status=200)
@@ -1658,6 +1693,34 @@ class registerCampaign(VipWaittingList):
 class BonusEntry(View):
     def get(self, request):
         return None
+    
+    def post(self, request):
+        email = request.POST.get('email')
+        campaign_code = request.POST.get('campaign_code')
+        action_name = request.POST.get('action_name')
+        entry_number = request.POST.get('entry_number')
+        register = CampaignRegistration.get_by_camp_email(email, campaign_code)
+        if register:
+            if not CampaignActionType.get_by_email_action_name(register.id, action_name):
+                CampaignActionType.create_action(action_name, entry_number, register.id)
+                data = {
+                    'email': email,
+                    'action_name': action_name,
+                    'entry_number': entry_number
+                }
+                return HttpResponse(
+                    json.dumps(data),
+                    content_type='application/json', status=200)
+            else:
+                return HttpResponse(
+                    f"{action_name} has exist for email: {email}",
+                    content_type='application/json', status=200)
+        else:
+            return HttpResponse(
+                json.dumps({'error': 'email not found'}),
+                content_type='application/json', status=404)
+
+
 
 class ReferralCount(View):
     def get(self, request):
