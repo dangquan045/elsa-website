@@ -715,7 +715,6 @@ class ChatBotView(BaseLeadView):
                 if not data["messenger_user_id"]:
                     raise KeyError("messenger_user_id")
                 messenger_user_id = data["messenger_user_id"]
-                obj = ChatbotLead.get(messenger_user_id)
 
                 _phone = data.get('phone_number', '')
                 phone_number = check_phone(_phone)
@@ -748,10 +747,7 @@ class ChatBotView(BaseLeadView):
                 data['lead_id'] = crm_id
                 data['email'] = email
 
-                if not obj.lead_id:
-                    ChatbotLead.new(**data)
-                else:
-                    ChatbotLead.update_or_create_with_lead(**data)
+                ChatbotLead.update_or_create_with_lead(**data)
 
             except KeyError as e:
                 msg = f'Wrong/Missing key!!!!!!!! {e}'

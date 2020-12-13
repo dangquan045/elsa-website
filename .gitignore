@@ -124,7 +124,7 @@ debug.log
 */ratio.json
 *redis.db
 src/elsawebsite/ratio.json
-
+/src/elsawebsite/elsa_dw/misc_testing.py
 # Helm release package
 *.tgz
-/src/elsawebsite/elsa_dw/misc_testing.py
+

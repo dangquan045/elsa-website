@@ -538,7 +538,7 @@ def get_lead_owner(record_id: str):
     response = crm_client.leads.get_lead_owner(record_id=record_id)
     try:
         lead_owner_id = json.loads(response)['data'][0]['Owner']['id']
-    except crm_exceptions.InvalidDataError:
+    except Exception:
         lead_owner_id = 3360854000000161021  # default Owner ELSA VIETNAM
     return lead_owner_id
     # token = get_zoho_token()

@@ -39,35 +39,35 @@ class TokenHandler(metaclass=Singleton):
     def token_controller(self) -> str:
         try:
             _saved_token: dict = TokenPersistenceHandler().get_token
-            logger.info(f"{__class__.__name__}::: Get from Redis:::  {_saved_token}")
+            logger.info(f"{type(self).__name__}::: Get from Redis:::  {_saved_token}")
             if _saved_token is not None:
                 access_token = _saved_token.get("access_token")
                 now: int = pendulum.now('UTC').int_timestamp
                 token_expired_in: int = int((int(_saved_token.get("expired_time")) - now) / 60)
 
                 if token_expired_in <= 0:
-                    logger.info("Access token has expired, try to refresh new one")
+                    logger.info(f"{type(self).__name__}::: Access token has expired, try to refresh new one")
                     self.refresh_access_token()
 
                 else:
                     if self._token_health_check(access_token=access_token):
-                        logger.info("Access token will be expired after %d minutes" % token_expired_in)
+                        logger.info(f"{type(self).__name__}::: Access token will be expired after %d minutes" % token_expired_in)
                         return
 
                     else:
-                        logger.info("Access token has expired or Invalid, try to refresh new one")
+                        logger.info(f"{type(self).__name__}::: Access token has expired or Invalid, try to refresh new one")
                         self.refresh_access_token()
 
             if _saved_token is None:
                 # Avoid can't get token from redis
-                logger.info("Access token is empty, request new token from Zoho")
+                logger.info(f"{type(self).__name__}::: Access token is empty, request new token from Zoho")
                 self.refresh_access_token()
 
         except Exception as ex:
             raise ex
 
     def refresh_access_token(self):
-        logger.info(f"{__class__.__name__}::: Refresh new token from server.....")
+        logger.info(f"{type(self).__name__}::: Refresh new token from server.....")
         url = (urljoin(self.base_auth_url, "token") +
                f"?refresh_token={self.refresh_token}"
                f"&client_id={self.client_id}"
@@ -81,7 +81,6 @@ class TokenHandler(metaclass=Singleton):
                 try:
                     access_token = response_json.get("access_token")
                     self._persistence_token(access_token)
-                    return
 
                 except Exception as ex:
                     logger.exception(ex)
@@ -89,9 +88,8 @@ class TokenHandler(metaclass=Singleton):
         except Exception as ex:
             logger.exception(ex)
 
-    @staticmethod
-    def _persistence_token(access_token):
-        logger.info(f"{__class__.__name__}::: Updating new token to Redis. Token::: {access_token}")
+    def _persistence_token(self, access_token):
+        logger.info(f"{type(self).__name__}::: Updating new token to Redis. Token::: {access_token}")
         now = pendulum.now('UTC')
         created_time = now.to_datetime_string()
         expired_time = now.add(minutes=50).int_timestamp
@@ -103,13 +101,14 @@ class TokenHandler(metaclass=Singleton):
 
         try:
             TokenPersistenceHandler().set_token(dict_obj=dict_obj)
-            logger.info("Update new token successfully")
+            logger.info(f"{type(self).__name__}::: Update new token successfully")
+            return dict_obj
         except Exception as er:
             logger.error(f"An error occurred while saving the token!!!::: {er}")
             raise er
 
     def _token_health_check(self, access_token):
-        logger.info("Token health checking.........")
+        logger.info(f"{type(self).__name__}::: Token health checking.........")
         super_admin_crm_user_id = 3360854000000161021  # Do not change this id
         url = (urljoin(self.base_url, "users") +
                f"/{super_admin_crm_user_id}")
@@ -118,21 +117,24 @@ class TokenHandler(metaclass=Singleton):
 
         if 'users' in response.keys():
             if str(response['users'][0]['id']) == str(super_admin_crm_user_id):
-                logger.info("TOKEN VALID")
+                logger.info(f"{type(self).__name__}::: {access_token} is VALID")
                 return True
 
         elif 'code' in response.keys():
             # TODO: Check another case if token expired
             if 'INVALID_TOKEN' in response['code']:
-                logger.error("TOKEN INVALID, try refresh new one")
+                logger.error(f"{type(self).__name__}::: TOKEN INVALID, try refresh new one")
                 return False
 
 
-@attr.s
+@attr.s(repr=False)
 class TokenPersistenceHandler:
 
     def __attrs_post_init__(self):
         self.persistence_name = "zoho_crm_token"
+
+    def __repr__(self):
+        return object.__repr__(self)
 
     def set_token(self, dict_obj):
         try:
@@ -146,7 +148,7 @@ class TokenPersistenceHandler:
         try:
             return self._get_token_from_redis()
         except exceptions.ResponseError as er:
-            logger.error(f"Can not get response from Redis, causing {er}")
+            logger.error(f"{type(self).__name__}::: Can not get response from Redis, causing {er}")
         except Exception as e:
             raise e
 
@@ -165,13 +167,13 @@ class TokenPersistenceHandler:
         if o is not None:
             return msgpack.unpackb(o)
         else:
-            dump_token = {
+            token = {
                 "access_token": "1000.6e4c6d8eb82aa09e8ddecf7c33e9fe53.dcea05cb8a17b729352c204ed2384d81",
                 "created_time": "2020-10-11 20:47:27",
                 "expired_time": "1602427347"
             }
-            # dump_token avoid Error when mem cache is null
+            # # dump_token avoid Error when mem cache is null
             mem_cache_handle().set(name=self.persistence_name,
-                                   value=msgpack.packb(dump_token))
-            return dump_token
+                                   value=msgpack.packb(token))
+            return token
 

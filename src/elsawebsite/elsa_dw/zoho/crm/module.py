@@ -16,7 +16,7 @@ STABLE_MODULES = ["Leads", "Contacts", "Deals"]
 logger = logging.getLogger(__name__)
 
 
-@attr.s
+@attr.s(repr=False)
 class Base:
     session: requests.Session = attr.ib()
     module_name = attr.ib()

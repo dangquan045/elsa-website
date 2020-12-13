@@ -10,7 +10,7 @@ from elsawebsite.elsa_dw.zoho.commons.crm_exceptions import CRMAPIException
 from elsawebsite.elsa_dw.facebook.ads.ads_info import FacebookAdsInfo
 from elsawebsite.elsa_dw.vilidate_email import remove_vietnamese_accent, validate_email
 
-crm_client = CRMClient()
+crm_client = CRMClient(process_content=False)
 logger = logging.getLogger(__name__)
 
 
@@ -518,7 +518,6 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
         logger.info(json.loads(response.text))
         if response.status_code == 200:
             deal_id = json.loads(response.text)['data'][0]['Deals']
-            logger.info(deal_id)
             update_deal_on_zoho(deal_id, voucher_list)
 
         elif response.status_code == 202:
