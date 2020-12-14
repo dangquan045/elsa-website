@@ -1,12 +1,14 @@
 from functools import wraps
 import logging
 from typing import Tuple
+import airflow
 from . import zoho_fake, zoho_v1
 import requests
 import json
 import pendulum
+from helper import profile as pf
 from elsawebsite.elsa_dw.zoho.crm.client import CRMClient
-from elsawebsite.elsa_dw.zoho.commons.crm_exceptions import CRMAPIException
+from elsawebsite.elsa_dw.zoho.commons import APIResponseHandler
 from elsawebsite.elsa_dw.facebook.ads.ads_info import FacebookAdsInfo
 from elsawebsite.elsa_dw.vilidate_email import remove_vietnamese_accent, validate_email
 
@@ -39,6 +41,7 @@ def fake_zoho(func):
     return wrapper
 
 
+@pf.logger_args
 @fake_zoho
 def create_lead_crm(name, phone, email, lead_source, membership,
                     facebook_adset='', utm_source='', utm_campaign='', utm_content='', utm_term='', gclid_field='',
@@ -137,15 +140,19 @@ def create_lead_crm(name, phone, email, lead_source, membership,
             }
         ]
     }
+    try:
+        response = crm_client.leads.create_lead(crm_insert_data)
+        response_json = json.loads(response.text)["data"][0]
+        crm_id = response_json["details"]["id"]
+        logger.info("Sync lead to ZohoCRM. Data: {} crm_id: {}".format(
+            crm_insert_data, crm_id))
+        return crm_id
+    except Exception as e:
+        logger.error(e)
+        raise e
 
-    response = crm_client.leads.create_lead(crm_insert_data)
-    response_json = json.loads(response.text)["data"][0]
-    crm_id = response_json["details"]["id"]
-    logger.info("Sync lead to ZohoCRM. Data: {} crm_id: {}".format(
-        crm_insert_data, crm_id))
-    return crm_id
 
-
+@pf.logger_args
 def create_chatbot_lead(last_name: str, phone_number: str, email: str, amount: int,
                         package: str, ad_id: str, source: str,
                         level: str, promotion: str, plugin: str, messenger_user_id: str,
@@ -221,13 +228,16 @@ def create_chatbot_lead(last_name: str, phone_number: str, email: str, amount: i
         ]
 
     }
-
-    response = crm_client.leads.create_lead(crm_insert_data)
-    response_json = json.loads(response.text)["data"][0]
-    crm_id = response_json["details"]["id"]
-    logger.info("Sync lead to ZohoCRM. Data: {} crm_id: {}".format(
-        crm_insert_data, crm_id))
-    return crm_id
+    try:
+        response = crm_client.leads.create_lead(crm_insert_data)
+        response_json = json.loads(response.text)["data"][0]
+        crm_id = response_json["details"]["id"]
+        logger.info("Sync lead to ZohoCRM. Data: {} crm_id: {}".format(
+            crm_insert_data, crm_id))
+        return crm_id
+    except Exception as e:
+        logger.error(e)
+        raise e
 
 
 def _get_ad_info(ad_id) -> Tuple:
@@ -522,8 +532,8 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
 
         elif response.status_code == 202:
             if json.loads(response.text)['data'][0]['code'] == 'INVALID_DATA':
-                logger.error(CRMAPIException(response=response))
-                raise CRMAPIException(response=response)
+                logger.error(APIResponseHandler(response=response))
+                raise APIResponseHandler(response=response)
 
             elif json.loads(response.text)['data'][0]['code'] == 'ID_ALREADY_CONVERTED':
                 logger.warning(f"{record_id} already converted. Create a new deal using copy leads")
@@ -550,14 +560,14 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
                             logger.info(f"Created new deal {deal_id} successfully, deal data: {deal_data}")
                             update_deal_on_zoho(deal_id, voucher_list)
                         else:
-                            logger.error(CRMAPIException(response=deal_response))
-                            raise CRMAPIException(response=deal_response)
+                            logger.error(APIResponseHandler(response=deal_response))
+                            raise APIResponseHandler(response=deal_response)
 
                 except Exception as e:
                     raise e
         else:
-            logger.error(CRMAPIException(response=response))
-            raise CRMAPIException(response=response)
+            logger.error(APIResponseHandler(response=response))
+            raise APIResponseHandler(response=response)
 
     except Exception as e:
         logger.exception(f'convert_lead_to_deal lead_id {record_id}, deal_name {deal_name} cause {e}')

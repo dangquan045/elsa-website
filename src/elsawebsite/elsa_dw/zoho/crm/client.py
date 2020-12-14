@@ -10,11 +10,13 @@ import json
 import functools
 from typing import Iterator
 import logging
-from requests import Session, RequestException
+from requests import RequestException
+import httpx
+import asyncio
 from ..auth.token_handler import TokenHandler, TokenPersistenceHandler
 from ..auth import token_updater
 from elsawebsite import settings
-from ..commons.crm_exceptions import CRMAPIException
+from ..commons.crm_exceptions import APIResponseHandler
 from .leads import LeadsModule
 from .contacts import ContactsModule
 from .deals import DealsModule
@@ -75,7 +77,7 @@ class OAuthClient(requests.Session):
             response.raise_for_status()
             self.check_for_error(response=response)
         except RequestException as ex:
-            raise CRMAPIException(response, ex)
+            raise APIResponseHandler(response, ex)
         except Exception as e:
             raise e
 
@@ -102,7 +104,7 @@ class ResourceOAuthClient(OAuthClient):
                 response = response.json()
             response = response.text if response.encoding else response.content
         except RequestException as ex:
-            raise CRMAPIException(response, ex)
+            raise APIResponseHandler(response, ex)
         except Exception as e:
             raise e
 

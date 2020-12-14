@@ -123,8 +123,10 @@ debug.log
 *ratio.json
 */ratio.json
 *redis.db
-src/elsawebsite/ratio.json
-/src/elsawebsite/elsa_dw/misc_testing.py
+*/elsawebsite/ratio.json
+*/elsawebsite/elsa_dw/misc_testing.py
+src/elsawebsite/elsa_dw/zohocrm_oauthtokens.json
+*/elsawebsite/redis.db.settings
 # Helm release package
 *.tgz
 

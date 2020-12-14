@@ -8,7 +8,7 @@ import logging
 import json
 import attr
 import requests
-
+from ..commons import APIResponseHandler
 from .module import RecordModule
 
 __all__ = ['LeadsModule']
@@ -20,13 +20,24 @@ class LeadsModule(RecordModule):
     module_name = attr.ib(default='Leads', init=False)
 
     def create_lead(self, records: dict = None):
-        return self._create(records=records)
+        try:
+            response = self._create(records=records)
+            logger.info(APIResponseHandler(response))
+            return response
+        except Exception as e:
+            logger.error(e)
+            raise e
 
     def convert_lead(self, record_id: str, data):
-        converting = self.session.request(method="POST",
-                                          url=f"{self.module_name}/{record_id}/actions/convert",
-                                          json=data)
-        return converting
+        try:
+            converting = self.session.request(method="POST",
+                                              url=f"{self.module_name}/{record_id}/actions/convert",
+                                              json=data)
+            logger.info(APIResponseHandler(converting))
+            return converting
+        except Exception as e:
+            logger.error(e)
+            raise e
 
     def get_lead_by_lead_id(self, record_id: str, params={}, fields=()):
         """
@@ -87,4 +98,3 @@ class LeadsModule(RecordModule):
 
     def search_leads(self):
         raise ValueError('Unimplemented')
-

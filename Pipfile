@@ -33,12 +33,13 @@ redis-collections = "*"
 hubspot-api-client = "*"
 pendulum = "==1.4.4"
 msgpack = "==1.0.0"
-attrs = "==19.3.0"
 backoff = "==1.10.0"
 apscheduler = "==3.6.3"
-dnspython = "*"
-idna = "*"
-facebook-business = "==8.0.5"
+tinydb = "==4.3.0"
+facebook-business = "==9.0.0"
+google-api-python-client = "==1.12.8"
+google-ads = "*"
+google-api-core = "==1.23.0"
 
 [dev-packages]
 

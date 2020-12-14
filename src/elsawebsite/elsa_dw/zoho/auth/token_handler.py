@@ -5,16 +5,18 @@ __maintainer__ = "Tomia"
 __email__ = "tomia@elsanow.io"
 
 import logging
+import os
+from pathlib import Path, PurePosixPath
 from urllib.parse import urljoin
-
 import attr
 import msgpack
 import pendulum
+import redis
 import requests
-from elsawebsite import settings
 from redis import exceptions
+from tinydb import TinyDB
 
-from ..commons.crm_settings import mem_cache_handle
+from elsawebsite import settings
 from ..commons.crm_utils import Singleton
 
 logger = logging.getLogger(__name__)
@@ -51,11 +53,13 @@ class TokenHandler(metaclass=Singleton):
 
                 else:
                     if self._token_health_check(access_token=access_token):
-                        logger.info(f"{type(self).__name__}::: Access token will be expired after %d minutes" % token_expired_in)
+                        logger.info(
+                            f"{type(self).__name__}::: Access token will be expired after %d minutes" % token_expired_in)
                         return
 
                     else:
-                        logger.info(f"{type(self).__name__}::: Access token has expired or Invalid, try to refresh new one")
+                        logger.info(
+                            f"{type(self).__name__}::: Access token has expired or Invalid, try to refresh new one")
                         self.refresh_access_token()
 
             if _saved_token is None:
@@ -127,53 +131,74 @@ class TokenHandler(metaclass=Singleton):
                 return False
 
 
-@attr.s(repr=False)
 class TokenPersistenceHandler:
 
-    def __attrs_post_init__(self):
-        self.persistence_name = "zoho_crm_token"
+    server_env = "DEV" if settings.ENVIRON == "DEV" or os.getenv("IS_GITLAB_CI") else "PROD"
+    persistence_name = "zoho_crm_token"
 
-    def __repr__(self):
-        return object.__repr__(self)
+    @property
+    def persistence_connect_handle(self):
+        if self.server_env == "PROD":
+            return redis.Redis(host=os.getenv('REDIS_DB_HOST'),
+                               port=6379,
+                               db=1,
+                               )
+
+        else:
+            tiny_db = TinyDB(
+                PurePosixPath(Path(__file__).resolve().parent).joinpath("zohocrm_oauthtokens.json"),
+                sort_keys=True,
+                indent=4,
+                separators=(',', ': ')
+            )
+            return tiny_db.table(self.persistence_name)
 
     def set_token(self, dict_obj):
-        try:
-            self._set_token_to_redis(dict_obj=dict_obj)
-        except exceptions.RedisError as e:
-            msg = f"Can not get response from Redis, causing {e}"
-            raise msg
+        if self.server_env == "PROD":
+            try:
+                self._set_token_to_redis(dict_obj=dict_obj)
+            except exceptions.RedisError as e:
+                msg = f"Can not get response from Redis, causing {e}"
+                raise msg
+        else:
+            self.persistence_connect_handle.insert(dict_obj)
 
     @property
     def get_token(self) -> dict:
-        try:
-            return self._get_token_from_redis()
-        except exceptions.ResponseError as er:
-            logger.error(f"{type(self).__name__}::: Can not get response from Redis, causing {er}")
-        except Exception as e:
-            raise e
+        if self.server_env == "PROD":
+            try:
+                return self._get_token_from_redis()
+            except exceptions.ResponseError as er:
+                logger.error(f"{type(self).__name__}::: Can not get response from Redis, cause {er}")
+            except Exception as e:
+                raise e
+        else:
+            return self.persistence_connect_handle.get(
+                doc_id=len(self.persistence_connect_handle)
+                # always returns a last record
+            )
 
     def _set_token_to_redis(self,
                             dict_obj: dict,
                             ):
-        return mem_cache_handle().set(name=self.persistence_name,
-                                      value=msgpack.packb(dict_obj))
+        return self.persistence_connect_handle.set(name=self.persistence_name,
+                                                   value=msgpack.packb(dict_obj))
 
     def _get_token_from_redis(self) -> dict:
         try:
-            o = mem_cache_handle().get(name=self.persistence_name)
+            o = self.persistence_connect_handle.get(name=self.persistence_name)
         except:
             o = None
 
         if o is not None:
             return msgpack.unpackb(o)
         else:
-            token = {
+            dump_token = {
                 "access_token": "1000.6e4c6d8eb82aa09e8ddecf7c33e9fe53.dcea05cb8a17b729352c204ed2384d81",
                 "created_time": "2020-10-11 20:47:27",
                 "expired_time": "1602427347"
             }
             # # dump_token avoid Error when mem cache is null
-            mem_cache_handle().set(name=self.persistence_name,
-                                   value=msgpack.packb(token))
-            return token
-
+            self.persistence_connect_handle.set(name=self.persistence_name,
+                                                value=msgpack.packb(dump_token))
+            return dump_token
