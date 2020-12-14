@@ -6,23 +6,21 @@ __email__ = "tomia@elsanow.io"
 
 
 import attr
-from dynaconf import Dynaconf
+from elsawebsite import settings
 from facebook_business.api import (
     FacebookAdsApi, FacebookSession
 )
 
 __all__ = "MarketingAPI"
 
-fb_settings = Dynaconf(envvar_prefix="FB_ADS", load_dotenv=True)
-
 
 @attr.s
 class MarketingAPI:
 
     batch = attr.ib(default=None)
-    app_id = fb_settings('APP_ID')
-    app_secret = fb_settings('APP_SECRET')
-    access_token = fb_settings('ACCESS_TOKEN')
+    app_id = settings.FB_ADS_APP_ID
+    app_secret = settings.FB_ADS_APP_SECRET
+    access_token = settings.FB_ADS_ACCESS_TOKEN
 
     def __attrs_post_init__(self):
         __session = FacebookSession(app_id=self.app_id,

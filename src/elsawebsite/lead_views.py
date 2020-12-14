@@ -703,83 +703,70 @@ class ChatBotView(BaseLeadView):
                 return HttpResponse(json.dumps(
                     {'msg': "invalid hash"}), content_type='application/json', status=401)
             data = request.POST.dict()
-            # logger.info(f"[INVESTIGATE]_1{__class__.__name__}:::: {data}")
             if not data:
                 try:
                     data = json.loads(request.body.decode('utf-8'))
-                    logger.info(f"[INVESTIGATE]_2{__class__.__name__}:::: {data}")
                 except:
                     logger.warning('/api/integration-chatbot :: No data found')
                     return HttpResponse(json.dumps(
                         {'msg': "missing data"}), content_type='application/json', status=400)
             try:
                 """data require to have key 'messenger_user_id"""
-                # logger.info(f"[INVESTIGATE]_3{__class__.__name__}:::: {data}")
-                if not data['messenger_user_id']:
-                    raise KeyError('messenger_user_id')
+                if not data["messenger_user_id"]:
+                    raise KeyError("messenger_user_id")
+                messenger_user_id = data["messenger_user_id"]
 
-                _phone = data.get('phone_number')
-                phone = None
-                if _phone:
-                    phone = ''.join([c for c in _phone if c.isdigit()])
-
-                if not phone:
-                    # TODO: Validate phone number
+                _phone = data.get('phone_number', '')
+                phone_number = check_phone(_phone)
+                if not phone_number:
                     return HttpResponse(json.dumps(
                         {'msg': "Wrong phone number"}), content_type='application/json', status=400)
 
                 name = str(data.get('last_name', '')) + ' ' + str(data.get('first_name', ''))
                 email = data.get('email', '')
                 package = data.get('package', '')
-                ad_id = data.get('original_ref', '')
+                amount = data.get('amount', 0)
+                ad_id = data.get('ref', '')
                 source = data.get('source', '')
                 promotion = data.get('promotion', '')
                 plugin = data.get('plugin', '')
                 level = data.get('level', '')
+                street = data.get('street', '')
+                ward = data.get('ward', '')
+                district = data.get('district', '')
+                city = data.get('city', '')
 
                 # Save new lead to CRM
-                crm_id = zoho.create_chatbot_lead(last_name=name,
-                                                  phone_number=phone,
-                                                  email=email,
-                                                  package=package,
-                                                  ad_id=ad_id,
-                                                  source=source,
-                                                  promotion=promotion,
-                                                  plugin=plugin,
-                                                  level=level,
+                crm_id = zoho.create_chatbot_lead(last_name=name, phone_number=phone_number, email=email, package=package,
+                                                  amount=amount, ad_id=ad_id, source=source, promotion=promotion,
+                                                  plugin=plugin, level=level, messenger_user_id=messenger_user_id,
+                                                  street=street, ward=ward, district=district, city=city
                                                   )
-                # logger.info(f"[INVESTIGATE]_4{__class__.__name__}:::: {crm_id}")
                 data['name'] = name
-                data['phone'] = phone
+                data['phone'] = phone_number
                 data['lead_id'] = crm_id
                 data['email'] = email
-                # logger.info(f"[INVESTIGATE]_5{__class__.__name__}:::: {data}")
-                # all data remain in data is saved to json column data
-                ChatbotLead.new(**data)
+
+                ChatbotLead.update_or_create_with_lead(**data)
+
             except KeyError as e:
                 msg = f'Wrong/Missing key!!!!!!!! {e}'
                 logger.error(msg)
-                return HttpResponse(json.dumps(
-                    {'msg': msg}), content_type='application/json', status=400)
+                return HttpResponse(content=json.dumps({'msg': msg, **data}),
+                                    content_type='application/json', status=400)
             except Exception as e:
                 logger.exception('/api/integration-chatbot')
-                return HttpResponse(json.dumps(
-                    {
-                        'msg': 'Can not save to database {}'.format(e),
-                    }), content_type='application/json', status=500)
+                return HttpResponse(content=json.dumps({'msg': 'Can not save to database {}'.format(e)}),
+                                    content_type='application/json', status=500)
 
             return HttpResponse(
-                content=json.dumps(
-                    {'msg': 'Success',
-                     **data,
-                     }
-                ),
+                content=json.dumps({'msg': 'Success', **data, }),
                 content_type='application/json',
                 status=200)
         except Exception as e:
             logger.exception('/api/integration-chatbot :: Server Error')
-            return HttpResponse(json.dumps(
-                {'msg': str(e)}), content_type='application/json', status=500)
+            return HttpResponse(content=json.dumps({'msg': str(e)}),
+                                content_type='application/json', status=400)
 
 
 class ChatbotPayment(DiscountAPI):
@@ -797,10 +784,9 @@ class ChatbotPayment(DiscountAPI):
             'messenger_user_id': messenger_user_id,  # Thís one is key id
             'voucher': request.GET.get('voucher', ''),
             'discount_code': request.GET.get('discount_code', 'TELVI'),
-            'lead_source': 'CB_Direct',  # Default is `CB_Direct` if
+            'lead_source': 'CB_Direct',  # Default is `CB_Direct`
             'membership': request.GET.get('membership') or 'lifetime_membership',
             'price': request.GET.get('price'),
-            # 'name': request.GET.get('name', ''),
             'name': str(request.GET.get('last_name', '')) + ' ' + str(request.GET.get('first_name', '')),
             'email': request.GET.get('email', ''),
             'phone': request.GET.get('phone_number', 'phone'),
@@ -811,39 +797,32 @@ class ChatbotPayment(DiscountAPI):
             'method': request.GET.get('method', self.method),
             'web_tracking_lead_source': request.GET.get('web_tracking_lead_source', 'CB_Direct'),
         }
-        # logger.info(f"[INVESTIGATE]_1{__class__.__name__}:::: {data}")
 
-        lead, created = ChatbotLead.get_or_create(**data)
+        if not data.get('lead_id'):
+            lead, created = ChatbotLead.get_or_create(**data)
+        else:
+            lead, created = ChatbotLead.get_or_create_with_lead(**data)
         if not created:
             data['name'] = data.get('name') or lead.name
             data['email'] = data.get('email') or lead.email
             data['phone'] = data.get('phone') or lead.phone
             data['crm_id'] = data.get('crm_id') or lead.lead_id
-            # logger.info(f"[INVESTIGATE]_2{__class__.__name__}:::: {data}")# for payment url
+            # for payment url
         else:
             _phone = data['phone']
-            phone = None
-            if _phone:
-                phone = ''.join([phone for phone in _phone if phone.isdigit()])
-
-            if not phone:
-                # TODO: Validate phone number
+            phone_number = check_phone(_phone)
+            if not phone_number:
                 return HttpResponse(json.dumps(
                     {'msg': "Wrong phone number"}), content_type='application/json', status=400)
 
-            lead_id = zoho.create_chatbot_lead(last_name=data['name'],
-                                               phone_number=data['phone'],
-                                               email=data['email'],
-                                               package=data['membership'],
-                                               ad_id=None,
-                                               source=None,
-                                               promotion=None,
-                                               plugin=None,
-                                               level=None,
+            lead_id = zoho.create_chatbot_lead(last_name=data['name'], phone_number=phone_number, email=data['email'],
+                                               package=data['membership'], amount=int(data.get('price', 0)),
+                                               ad_id=None, source=None, promotion=None, plugin=None, level=None,
+                                               messenger_user_id=messenger_user_id, street=None, ward=None,
+                                               district=None, city=None
                                                )
 
             data['crm_id'] = lead_id
-            logger.info(f"[INVESTIGATE]_3{__class__.__name__}:::: {data}")
             lead.lead_id = lead_id
             lead.save()
 
@@ -872,3 +851,12 @@ class ChatbotPayment(DiscountAPI):
 
 class ChatbotPaymentPayoo(ChatbotPayment):
     method = 'payoo'
+
+
+def check_phone(phone_number):
+    re_phone = re.compile(r'^(?:\+?)?[0-9]\d{2,12}$')
+    phone = ''.join([c for c in phone_number if c.isdigit()])
+    if re_phone.match(phone) and len(phone) > 9:
+        return phone
+    else:
+        return False
