@@ -45,6 +45,7 @@ website:
     ZOHO_CRM_ACCESS_TYPE: offline
     PAYOO_API: https://www.payoo.vn/v2/paynow/order/create
     VIP_WAITING_TABLE: vip-waiting-list
+    USER_TABLE_DYNAMO: users
 
 wordpress:
   nodeSelector:
