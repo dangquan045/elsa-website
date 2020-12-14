@@ -38,6 +38,7 @@ from zohoelsa.models import Leads, LeadsFake, LeadsGlobal
 from discount.models import DiscountCode
 from elsawebsite.utils import s3
 from elsawebsite.utils.redis import mem_cache as EXCHANGE_CRM_MEM
+
 reader = GeoIP2(settings.GEOIP_PATH)
 
 logger = logging.getLogger(__name__)
@@ -47,7 +48,6 @@ log_cookie_all_view_function = pf.create_log_cookie_decorator_for_class(logger=l
 
 
 class BaseView(View):
-
 
     @staticmethod
     def free_voucher(membership_param='three_months_credit', prefix='COVID', is_new=False):
@@ -132,7 +132,7 @@ class BaseView(View):
     @staticmethod
     def generate_payoo_params(*args, **kwargs):
         return payment_portal.generate_payoo_params(*args, **kwargs)
-    
+
     @staticmethod
     def generate_payoo_qr(*args, **kwargs):
         return payment_portal.generate_payoo_qr(*args, **kwargs)
@@ -164,6 +164,7 @@ class BaseView(View):
         return zoho.update_lead_address(*args, **kwargs)
 
     @staticmethod
+    @pf.logger_args
     def create_lead_crm(*args, **kwargs):
         return zoho.create_lead_crm(*args, **kwargs)
 
@@ -190,8 +191,8 @@ class BaseView(View):
 
     @staticmethod
     def create_lead_fake(crm_id_fake, name, phone, email, lead_source, membership,
-                        facebook_adset='', utm_source='', utm_campaign='', utm_content='', utm_term='',
-                        gclid_field='', extra_crmid= '', **kwargs):
+                         facebook_adset='', utm_source='', utm_campaign='', utm_content='', utm_term='',
+                         gclid_field='', extra_crmid='', **kwargs):
         lead = LeadsFake(
             crmid_fake=crm_id_fake, email=email, name=name, phone=phone, membership=membership, lead_source=lead_source,
             utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign,
@@ -265,7 +266,7 @@ class BaseView(View):
         if not re.match(r"^[+]*[(]{0,1}[0-9]{1,4}[)]{0,1}[-\s\./0-9]*$", phone):
             validate_status = False
             message.append('wrong_phone_format')
-        
+
         return {'status': validate_status, 'message': message}
 
 
@@ -386,8 +387,8 @@ class BasePaymentView(BaseView):
         currency = currency.upper()
         currency_ratio = s3.currency_ratio()
         if (
-            not currency_ratio.get('success')
-            or f"USD{currency}" not in currency_ratio.get('quotes', {})
+                not currency_ratio.get('success')
+                or f"USD{currency}" not in currency_ratio.get('quotes', {})
         ):
             logger.warning(f"Currency rate {currency} is not exist")
             if currency == 'VND':
@@ -402,17 +403,17 @@ class BasePaymentView(BaseView):
                 return 1
             else:
                 raise ValueError('Currency rate is not exist')
-        
+
         resp_currency = float(currency_ratio['quotes'][f"USD{currency}"])
         logger.info(f'using rate USD{currency} at {resp_currency}')
         return resp_currency
 
     def convert_currency(self, amount, ratio, decimal=2):
-        return round(float(amount)/float(ratio), decimal)
+        return round(float(amount) / float(ratio), decimal)
 
     @pf.run_async_in_thread  # to avoid customers have to wait to long
     @pf.exception_catch  # to stop raising exception
-    @pf.create_exception_email_notify_decorator(from_email=settings.EMAIL_HOST_USER,to_emails=settings.ADMIN_MAILS)
+    @pf.create_exception_email_notify_decorator(from_email=settings.EMAIL_HOST_USER, to_emails=settings.ADMIN_MAILS)
     @pf.create_exception_log_decorator(logger=logger,
                                        pre_message='Exception while working with gsheet',
                                        pos_message='TODO: manual re-run the above function')
@@ -425,7 +426,7 @@ class BasePaymentView(BaseView):
 
     @pf.run_async_in_thread  # to avoid customers have to wait to long
     @pf.exception_catch  # to stop raising exception
-    @pf.create_exception_email_notify_decorator(from_email=settings.EMAIL_HOST_USER,to_emails=settings.ADMIN_MAILS)
+    @pf.create_exception_email_notify_decorator(from_email=settings.EMAIL_HOST_USER, to_emails=settings.ADMIN_MAILS)
     @pf.create_exception_log_decorator(logger=logger,
                                        pre_message='Exception while working with gsheet',
                                        pos_message='TODO: manual re-run the above function')
@@ -507,8 +508,8 @@ class BasePaymentView(BaseView):
         user_info['crm_id'] = crm_id
         payment_info['method'] = method
         SuccessPayment.new(crm_id=crm_id, lead_source=lead_source, method=method, user_info=user_info,
-                                        discount_info=discount_info, payment_info=payment_info,
-                                        campaign_info=campaign_info)
+                           discount_info=discount_info, payment_info=payment_info,
+                           campaign_info=campaign_info)
 
 
 class MultiMembership:
@@ -543,7 +544,8 @@ class MultiMembership:
 
         return order_description, amount_order
 
-    def get_amount_second_discount(self, membership, discount_second: DiscountSecond, discount_code='', currency='', method=''):
+    def get_amount_second_discount(self, membership, discount_second: DiscountSecond, discount_code='', currency='',
+                                   method=''):
         memberships = self.break_memberships(membership)
         result = {}
         discount_payoo_momo = 0
@@ -644,7 +646,7 @@ class BaseLead(BaseView):
         web_tracking_lead_source = request.POST.get('web_tracking_lead_source', '')
         if web_tracking_lead_source:
             self.save_web_tracking_lead_source(crm_id, web_tracking_lead_source,
-                                               query_dict = self.get_query_dict(request))
+                                               query_dict=self.get_query_dict(request))
         # else:
         #     if not crm_id.startswith(settings.NON_ZOHO_PREFIX):
         #         web_tracking_lead_source = self.get_web_tracking_lead_source(crm_id)
@@ -706,7 +708,8 @@ class BaseLead(BaseView):
             'Amount': amount_order,
             'Package_Name': order_description.upper(),
         }
-        email = settings.DEFAULT_USER_EMAIL if not re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)", email) else email
+        email = settings.DEFAULT_USER_EMAIL if not re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)",
+                                                            email) else email
         lead = self.check_phone_submit(phone, lead_source)
         if lead:
             crm_id = lead.CRMID
@@ -734,8 +737,9 @@ class BaseLead(BaseView):
                 'Currency': currency.upper(),
             }
             crm_id = self.create_lead_crm(name, phone, email, lead_source, membership,
-                        facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
-                        post_data=post_data, query_dict=query_dict, order_info=order_info, **new_param)
+                                          facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
+                                          post_data=post_data, query_dict=query_dict, order_info=order_info,
+                                          **new_param)
         except:
             logger.exception('Add new lead to crm fail')
             # TODO: Cronjob to add lead?
@@ -744,13 +748,14 @@ class BaseLead(BaseView):
             subject_email, from_email = f'CRM ID {crm_id} nonzoho', settings.EMAIL_HOST_USER
             content_email = 'Create zoho lead fail. A fake lead record is saved to database. ' \
                             'Contact developer to get infomation.'
-            to_emails = ('cs@elsanow.io', 'hung.vu@elasnow.io',)
+            to_emails = ('cs@elsanow.io', 'hung.vu@elasnow.io', 'tomia@elsanow.io')
             pf.send_email_async(subject_email, content_email, from_email, to_emails)
 
         # save lead to database
         self.save_lead_db(is_fake, crm_id, name, phone, email, lead_source, membership,
-                    facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field, ** new_param)
-        return self.render(request, name, email, phone, membership, lead_source, discount_code, currency, crm_id, crm_type='LEAD')
+                          facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field, **new_param)
+        return self.render(request, name, email, phone, membership, lead_source, discount_code, currency, crm_id,
+                           crm_type='LEAD')
 
     def handle_registration_form_v2(self, request):
         # global EXCHANGE_CRM_MEM
@@ -786,7 +791,8 @@ class BaseLead(BaseView):
             'Amount': amount_order,
             'Package_Name': order_description.upper(),
         }
-        email = settings.DEFAULT_USER_EMAIL if not re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)", email) else email
+        email = settings.DEFAULT_USER_EMAIL if not re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)",
+                                                            email) else email
         _ = self.validate_form(phone, name)
         if not _['status']:
             message = ','.join(_["message"])
@@ -809,7 +815,8 @@ class BaseLead(BaseView):
                 'lead_source': lead_source,
                 'discount_code': discount_code,
                 'member_quantity': '{' + f'"{membership}":"1"' + '}',
-                'is_extra_member': '1' if membership not in ['lifetime_membership', 'one_year_credit', 'two_years_credit'] else ''
+                'is_extra_member': '1' if membership not in ['lifetime_membership', 'one_year_credit',
+                                                             'two_years_credit'] else ''
             }
             for key in param_map:
                 if query_string == '':
@@ -836,11 +843,12 @@ class BaseLead(BaseView):
         self.save_lead(request_id, name, phone, email, lead_source, membership,
                        facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
                        post_data=post_data, query_dict=query_dict, order_info=order_info, **new_param)
-        return self.render(request, name, email, phone, membership, lead_source, discount_code, currency, request_id, crm_type='LEAD')
+        return self.render(request, name, email, phone, membership, lead_source, discount_code, currency, request_id,
+                           crm_type='LEAD')
 
     @pf.run_async_in_thread
     def save_lead_db(self, is_fake, crm_id, name, phone, email, lead_source, membership,
-                    facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field, **kwargs):
+                     facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field, **kwargs):
         if is_fake:
             lead_fake = self.create_lead_fake(crm_id, name, phone, email, lead_source, membership,
                                               facebook_adset, utm_source, utm_campaign, utm_content, utm_term,
@@ -849,6 +857,7 @@ class BaseLead(BaseView):
                                          facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
                                          **{'CRMID': crm_id, **kwargs})
 
+    @pf.logger_args
     @pf.run_async_in_thread
     def save_lead(self, request_id, name, phone, email, lead_source, membership,
                   facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
@@ -863,11 +872,14 @@ class BaseLead(BaseView):
             pass
         is_fake = False
         try:
-            crm_id = self.create_lead_crm(name, phone, email, lead_source, membership,
-                                          facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
+            crm_id = self.create_lead_crm(name=name, phone=phone, email=email, lead_source=lead_source,
+                                          membership=membership,
+                                          facebook_adset=facebook_adset, utm_source=utm_source,
+                                          utm_campaign=utm_campaign,
+                                          utm_content=utm_content, utm_term=utm_term, gclid_field=gclid_field,
                                           post_data=post_data, query_dict=query_dict, order_info=order_info, **kwargs)
-        except:
-            logger.exception('Add new lead to crm fail')
+        except Exception as e:
+            logger.exception(f'Add new lead to crm fail cause {e} and request_id {request_id}')
             crm_id = request_id
             is_fake = True
         self.save_exchange_info(request_id, crm_id)
@@ -880,7 +892,7 @@ class BaseLead(BaseView):
                 subject_email, from_email = f'CRM ID {crm_id} nonzoho', settings.EMAIL_HOST_USER
                 content_email = 'Create zoho lead fail. A fake lead record is saved to database. ' \
                                 'Contact developer to get infomation.'
-                to_emails = ('cs@elsanow.io', 'hung.vu@elasnow.io',)
+                to_emails = ('cs@elsanow.io', 'hung.vu@elasnow.io', 'tomia@elsanow.io')
                 pf.send_email_async(subject_email, content_email, from_email, to_emails)
             except:
                 pass

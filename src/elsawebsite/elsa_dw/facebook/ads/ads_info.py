@@ -5,6 +5,7 @@ __maintainer__ = "Tomia"
 __email__ = "tomia@elsanow.io"
 
 from typing import Dict, Tuple, Any, Union, Iterator
+
 from facebook_business.adobjects.ad import Ad
 from facebook_business.adobjects.adaccount import AdAccount
 from facebook_business.adobjects.adset import AdSet

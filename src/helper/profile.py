@@ -7,6 +7,7 @@ from threading import Thread
 from multiprocessing import Process
 from django.core.mail import EmailMultiAlternatives
 from django.urls import resolve
+import requests
 
 
 def how_long(func):
@@ -259,6 +260,14 @@ def create_retry_decorator(condition_func, waiting_time=1, raise_ex=False, last_
                         raise e
         return wrapper
     return rerun
+
+
+def logger_args(func):
+    @wraps(func)
+    def wrapper(*arg, **kwargs):
+        logging.info("[NONZOHO INVESTIGATE]::: {}({})".format(func.__name__, ','.join([str(arg), str(kwargs)])))
+        return func(*arg, **kwargs)
+    return wrapper
 
 
 if __name__ == '__main__':
