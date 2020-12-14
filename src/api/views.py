@@ -1524,7 +1524,7 @@ class VipWaittingList(View):
 
 
 class registerCampaign(VipWaittingList):
-    DATE_CAMPAIGN_START = datetime(2020, 11, 17)
+    DATE_CAMPAIGN_START = datetime(2020, 12, 12)
     NUMBER_ENTRY_SIGNUP_APP = 20
     NUMBER_ENTRY_EACH_INVITE = 5
     VISIT_FACEBOOK_ACTION_NAME = 'visit_facebook'
