@@ -724,8 +724,8 @@ class ChatBotView(BaseLeadView):
 
                 name = str(data.get('last_name', '')) + ' ' + str(data.get('first_name', ''))
                 email = data.get('email', '')
-                package = data.get('package', '')
-                amount = data.get('amount', 0)
+                package = data.get('package', 'lifetime_membership')
+                amount = data.get('amount', 1995000)
                 ad_id = data.get('ref', '')
                 source = data.get('source', '')
                 promotion = data.get('promotion', '')
@@ -789,7 +789,7 @@ class ChatbotPayment(DiscountAPI):
             'price': request.GET.get('price'),
             'name': str(request.GET.get('last_name', '')) + ' ' + str(request.GET.get('first_name', '')),
             'email': request.GET.get('email', ''),
-            'phone': request.GET.get('phone_number', 'phone'),
+            'phone': request.GET.get('phone_number'),
             'currency': request.GET.get('currency', 'vnd').lower(),
             'crm_id': request.GET.get('crm_id', ''),
             'lead_id': request.GET.get('crm_id', ''),  # for ChatbotLead
