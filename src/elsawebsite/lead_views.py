@@ -816,7 +816,7 @@ class ChatbotPayment(DiscountAPI):
                     {'msg': "Wrong phone number"}), content_type='application/json', status=400)
 
             lead_id = zoho.create_chatbot_lead(last_name=data['name'], phone_number=phone_number, email=data['email'],
-                                               package=data['membership'], amount=int(data.get('price', 0)),
+                                               package=data['membership'], amount=int(data.get('price', 1995000)),
                                                ad_id=None, source=None, promotion=None, plugin=None, level=None,
                                                messenger_user_id=messenger_user_id, street=None, ward=None,
                                                district=None, city=None
