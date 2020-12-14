@@ -1,7 +1,6 @@
 from functools import wraps
 import logging
 from typing import Tuple
-import airflow
 from . import zoho_fake, zoho_v1
 import requests
 import json
