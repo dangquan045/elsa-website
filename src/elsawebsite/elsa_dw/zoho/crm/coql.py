@@ -6,9 +6,9 @@ __email__ = "tomia@elsanow.io"
 
 
 import logging
-import attr
-import requests
+
 from .module import Base
+
 logger = logging.getLogger(__name__)
 
 
