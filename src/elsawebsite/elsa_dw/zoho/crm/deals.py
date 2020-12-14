@@ -4,9 +4,11 @@ __author__ = "Tomia"
 __maintainer__ = "Tomia"
 __email__ = "tomia@elsanow.io"
 
-import logging
-import attr
 import json
+import logging
+
+import attr
+
 from .module import RecordModule
 
 __all__ = ['DealsModule']

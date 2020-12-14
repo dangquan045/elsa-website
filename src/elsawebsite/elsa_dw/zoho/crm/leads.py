@@ -4,12 +4,14 @@ __author__ = "Tomia"
 __maintainer__ = "Tomia"
 __email__ = "tomia@elsanow.io"
 
-import logging
 import json
+import logging
+
 import attr
 import requests
-from ..commons import APIResponseHandler
+
 from .module import RecordModule
+from ..commons import APIResponseHandler
 
 __all__ = ['LeadsModule']
 logger = logging.getLogger(__name__)

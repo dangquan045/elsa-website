@@ -4,23 +4,23 @@ __author__ = "Tomia"
 __maintainer__ = "Tomia"
 __email__ = "tomia@elsanow.io"
 
+import functools
+import json
+import logging
+import re
+from typing import Iterator
+
 import attr
 import requests
-import json
-import functools
-from typing import Iterator
-import logging
 from requests import RequestException
-import httpx
-import asyncio
-from ..auth.token_handler import TokenHandler, TokenPersistenceHandler
-from ..auth import token_updater
+
 from elsawebsite import settings
-from ..commons.crm_exceptions import APIResponseHandler
-from .leads import LeadsModule
 from .contacts import ContactsModule
 from .deals import DealsModule
-import re
+from .leads import LeadsModule
+from ..auth import token_updater
+from ..auth.token_handler import TokenHandler, TokenPersistenceHandler
+from ..commons.crm_exceptions import APIResponseHandler
 
 __all__ = ['CRMClient']
 

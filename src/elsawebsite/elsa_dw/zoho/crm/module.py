@@ -4,12 +4,12 @@ __author__ = "Tomia"
 __maintainer__ = "Tomia"
 __email__ = "tomia@elsanow.io"
 
-from typing import Generator, List, Dict
+import json
+import logging
+from typing import Dict
 
 import attr
 import requests
-import json
-import logging
 
 __all__ = ["Base", "RecordModule"]
 STABLE_MODULES = ["Leads", "Contacts", "Deals"]

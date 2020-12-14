@@ -5,8 +5,9 @@ __maintainer__ = "Tomia"
 __email__ = "tomia@elsanow.io"
 
 import logging
+
 import attr
-import requests
+
 from .module import RecordModule
 
 __all__ = ['ContactsModule']
