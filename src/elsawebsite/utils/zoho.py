@@ -7,7 +7,7 @@ import json
 import pendulum
 from helper import profile as pf
 from elsawebsite.elsa_dw.zoho.crm.client import CRMClient
-from elsawebsite.elsa_dw.zoho.commons import APIResponseHandler
+# from elsawebsite.elsa_dw.zoho.commons import APIResponseHandler
 from elsawebsite.elsa_dw.facebook.ads.ads_info import FacebookAdsInfo
 from elsawebsite.elsa_dw.vilidate_email import remove_vietnamese_accent, validate_email
 
@@ -294,13 +294,21 @@ def get_lead_by_lead_id(lead_id):
                 return response.text
 
             elif response.status_code == 204:
-                logger.warning(f"Record {lead_id} was converted, try to search on Converted Lead")
+                logger.warning(f"Record {lead_id} was converted/deleted, try to search on Converted Lead")
                 try:
                     response = crm_client.leads.search_lead(converted='both', criteria=f'crm_lead_id:equals:{lead_id}')
-                    return response.text
+                    if response is None:
+                        deleted_records = crm_client.leads.check_deleted_lead
+                        for dict_item in deleted_records:
+                            if str(lead_id) == str(dict_item.get('id')):
+                                logger.error(f"{lead_id} was deleted!!!!!!Please check with CRM Super Administrator")
+                                return
+                    else:
+                        return response.text
 
                 except Exception as e:
                     raise e
+
     except Exception as ex:
         raise ex
 
@@ -531,8 +539,9 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
 
         elif response.status_code == 202:
             if json.loads(response.text)['data'][0]['code'] == 'INVALID_DATA':
-                logger.error(APIResponseHandler(response=response))
-                raise APIResponseHandler(response=response)
+                msg = json.loads(response.text)
+                logger.error(msg)
+                # raise APIResponseHandler(response=response)
 
             elif json.loads(response.text)['data'][0]['code'] == 'ID_ALREADY_CONVERTED':
                 logger.warning(f"{record_id} already converted. Create a new deal using copy leads")
@@ -559,14 +568,14 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
                             logger.info(f"Created new deal {deal_id} successfully, deal data: {deal_data}")
                             update_deal_on_zoho(deal_id, voucher_list)
                         else:
-                            logger.error(APIResponseHandler(response=deal_response))
-                            raise APIResponseHandler(response=deal_response)
+                            logger.error("Get an error when create new deal")
+                            # raise APIResponseHandler(response=deal_response)
 
                 except Exception as e:
                     raise e
-        else:
-            logger.error(APIResponseHandler(response=response))
-            raise APIResponseHandler(response=response)
+        # else:
+        #     logger.error(APIResponseHandler(response=response))
+            # raise APIResponseHandler(response=response)
 
     except Exception as e:
         logger.exception(f'convert_lead_to_deal lead_id {record_id}, deal_name {deal_name} cause {e}')
@@ -694,4 +703,12 @@ def lead_tracking_mapper(lead_dict_data):
 
 
 def deal_tracking_mapper(deal_dict_data):
-    raise ValueError('Unimplemented')
+    if not isinstance(deal_dict_data, dict):
+        raise ValueError('lead_dict_data must be dict')
+
+    lead_out_put = {
+        "Phone": deal_dict_data.get("Phone_number"),
+        "Email": deal_dict_data.get("Email"),
+        "Package_Name": deal_dict_data.get("Package_sold"),
+
+    }

@@ -20,7 +20,7 @@ from .deals import DealsModule
 from .leads import LeadsModule
 from ..auth import token_updater
 from ..auth.token_handler import TokenHandler, TokenPersistenceHandler
-from ..commons.crm_exceptions import APIResponseHandler
+# from ..commons.crm_exceptions import APIResponseHandler
 
 __all__ = ['CRMClient']
 
@@ -71,17 +71,13 @@ class OAuthClient(requests.Session):
     def request(self, method, url, *args, **kwargs):
         """Send request with relative or absolute path and return response."""
         url = settings.ZOHO_CRM_BASE_URL + url.lstrip("/")
-        response: requests.Response = None
-        try:
-            response = super().request(method, url, *args, **kwargs)
-            response.raise_for_status()
-            self.check_for_error(response=response)
-        except RequestException as ex:
-            raise APIResponseHandler(response, ex)
-        except Exception as e:
-            raise e
-
+        # response: requests.Response = None
+        response = super().request(method, url, *args, **kwargs)
         return response
+            # response.raise_for_status()
+            # self.check_for_error(response=response)
+        # except RequestException as ex:
+        #     raise APIResponseHandler(response, ex)
 
 
 @attr.s
@@ -98,13 +94,13 @@ class ResourceOAuthClient(OAuthClient):
         response: requests.Response = None
         try:
             response = super().request(method, url, *args, **kwargs)
-            response.raise_for_status()
+            # response.raise_for_status()
             self.check_for_error(response=response)
             if self.content_type(response) == 'json':
                 response = response.json()
             response = response.text if response.encoding else response.content
-        except RequestException as ex:
-            raise APIResponseHandler(response, ex)
+        # except RequestException as ex:
+        #     raise APIResponseHandler(response, ex)
         except Exception as e:
             raise e
 
@@ -114,7 +110,7 @@ class ResourceOAuthClient(OAuthClient):
         """Iterate lines or chunks from streamed GET request."""
         response = super().request(method='GET', url=url, stream=True, *args, **kwargs)
         self.check_for_error(response=response)
-        response.raise_for_status()
+        # response.raise_for_status()
         content_type = self.content_type(response)
         if content_type == 'json':
             response.encoding = response.encoding or 'utf8'
@@ -136,7 +132,8 @@ class CRMClient:
     crm_token = TokenPersistenceHandler().get_token.get("access_token")
 
     def __attrs_post_init__(self):
-        self.auth_client = ResourceOAuthClient(self.crm_token) if self.process_content else OAuthClient(self.crm_token)
+        # self.auth_client = ResourceOAuthClient(self.crm_token) if self.process_content else OAuthClient(self.crm_token)
+        self.auth_client = OAuthClient(self.crm_token)
         self.leads = LeadsModule(self.auth_client)
         self.contacts = ContactsModule(self.auth_client)
         self.deals = DealsModule(self.auth_client)
