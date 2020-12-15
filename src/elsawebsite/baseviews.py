@@ -49,6 +49,7 @@ log_cookie_all_view_function = pf.create_log_cookie_decorator_for_class(logger=l
 
 class BaseView(View):
 
+
     @staticmethod
     def free_voucher(membership_param='three_months_credit', prefix='COVID', is_new=False):
         """
@@ -191,8 +192,8 @@ class BaseView(View):
 
     @staticmethod
     def create_lead_fake(crm_id_fake, name, phone, email, lead_source, membership,
-                         facebook_adset='', utm_source='', utm_campaign='', utm_content='', utm_term='',
-                         gclid_field='', extra_crmid='', **kwargs):
+                        facebook_adset='', utm_source='', utm_campaign='', utm_content='', utm_term='',
+                        gclid_field='', extra_crmid= '', **kwargs):
         lead = LeadsFake(
             crmid_fake=crm_id_fake, email=email, name=name, phone=phone, membership=membership, lead_source=lead_source,
             utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign,
@@ -872,11 +873,8 @@ class BaseLead(BaseView):
             pass
         is_fake = False
         try:
-            crm_id = self.create_lead_crm(name=name, phone=phone, email=email, lead_source=lead_source,
-                                          membership=membership,
-                                          facebook_adset=facebook_adset, utm_source=utm_source,
-                                          utm_campaign=utm_campaign,
-                                          utm_content=utm_content, utm_term=utm_term, gclid_field=gclid_field,
+            crm_id = self.create_lead_crm(name, phone, email, lead_source, membership,
+                                          facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
                                           post_data=post_data, query_dict=query_dict, order_info=order_info, **kwargs)
         except Exception as e:
             logger.exception(f'Add new lead to crm fail cause {e} and request_id {request_id}')
