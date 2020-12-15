@@ -1678,7 +1678,7 @@ class registerCampaign(VipWaittingList):
     def send_email(self, data):
         plaintext = get_template(f'emails/campaign/iphone12/confirmed.txt')
 
-        email_subject = "Win a brand new iphone 12 pro"
+        email_subject = "You have entered the iPhone free giveaway campaign by ELSA! Act now to increase your chance for FREE!"
         template = f'emails/campaign/iphone12/confirmed.html'
         # if data.get('lang') == 'vi':
         #     template = f'emails/campaign/vip-waiting-2020-vi.html'
@@ -1745,11 +1745,11 @@ class EmailInviteFriend(View):
         elif lang == 'ja':
             email_subject = "Win the iPhone 12 Pro for FREE"
 
-        template = 'emails/campaign/iphone12/email_invitation.html'
+        template = 'emails/campaign/iphone12/invite_friend_template.html'
         if lang == 'vi':
-            template = 'emails/campaign/iphone12/email_invitation.html'
+            template = 'emails/campaign/iphone12/invite_friend_template.html'
         elif lang == 'ja':
-            template = 'emails/campaign/iphone12/email_invitation.html'
+            template = 'emails/campaign/iphone12/invite_friend_template.html'
         data = {
             'email': _email,
             'link': link,
@@ -1793,6 +1793,22 @@ class EmailInviteFriend(View):
             'send': send,
             'lang': lang,
             'subject': email_subject
+        }
+        template = 'emails/campaign/iphone12/invite_friend_template.html'
+        if lang == 'vi':
+            template = 'emails/campaign/iphone12/invite_friend_template.html'
+        elif lang == 'ja':
+            template = 'emails/campaign/iphone12/invite_friend_template.html'
+        return render(request, template, context=data)
+
+class EmailInviteFriendTmp(View):
+    def get(self, request):
+        _email = request.GET.get('email')
+        link = request.GET.get('link')
+        lang = request.GET.get('lang')
+        data = {
+            'email': _email,
+            'link': link,
         }
         template = 'emails/campaign/iphone12/email_invitation.html'
         if lang == 'vi':
