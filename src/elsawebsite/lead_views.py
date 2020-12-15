@@ -796,7 +796,7 @@ class ChatbotPayment(DiscountAPI):
             'discount_code': request.GET.get('discount_code', 'TELVI'),
             'lead_source': 'CB_Direct',  # Default is `CB_Direct`
             'membership': request.GET.get('membership') or 'lifetime_membership',
-            'price': request.GET.get('price'),
+            'price': request.GET.get('price', 1995000),
             # 'name': request.GET.get('name', ''),
             'name': str(request.GET.get('last_name', '')) + ' ' + str(request.GET.get('first_name', '')),
             'email': request.GET.get('email', ''),
@@ -804,6 +804,10 @@ class ChatbotPayment(DiscountAPI):
             'currency': request.GET.get('currency', 'vnd').lower(),
             'crm_id': request.GET.get('crm_id', ''),
             'lead_id': request.GET.get('crm_id', ''),  # for ChatbotLead
+            'street': request.GET.get('street', ''),
+            'ward': request.GET.get('ward', ''),
+            'district': request.GET.get('district', ''),
+            'city': request.GET.get('city', ''),
             'type': request.GET.get('type', 'LEAD'),
             'method': request.GET.get('method', self.method),
             'web_tracking_lead_source': request.GET.get('web_tracking_lead_source', 'CB_Direct'),
@@ -828,10 +832,10 @@ class ChatbotPayment(DiscountAPI):
                     {'msg': "Wrong phone number"}), content_type='application/json', status=400)
 
             lead_id = zoho.create_chatbot_lead(last_name=data['name'], phone_number=phone_number, email=data['email'],
-                                               package=data['membership'], amount=int(data.get('price', 1995000)),
+                                               package=data['membership'], amount=data['price'],
                                                ad_id=None, source=None, promotion=None, plugin=None, level=None,
-                                               messenger_user_id=messenger_user_id, street=None, ward=None,
-                                               district=None, city=None
+                                               messenger_user_id=messenger_user_id, street=data['street'],
+                                               ward=data['ward'], district=data['district'], city=data['city']
                                                )
 
             data['crm_id'] = lead_id
