@@ -316,6 +316,7 @@ def get_lead_by_lead_id(lead_id):
 
 @fake_zoho
 def get_deal_from_deal_zoho(record_id):
+    raise ValueError('Unimplemented')
     try:
         response = crm_client.deals.get_deal_by_deal_id(record_id=record_id)
         deal_info = json.loads(response.text)['data'][0]
@@ -405,6 +406,7 @@ def get_data_from_deal(crm_id):
 
 @fake_zoho
 def get_amount_from_deal(crm_id):
+    raise ValueError('Unimplemented')
     deal_info = get_deal_from_deal_zoho(crm_id)
     if deal_info:
         code = deal_info['Code']
