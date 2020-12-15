@@ -1745,11 +1745,11 @@ class EmailInviteFriend(View):
         elif lang == 'ja':
             email_subject = "Win the iPhone 12 Pro for FREE"
 
-        template = 'emails/campaign/iphone12/invite-friend-email.html'
+        template = 'emails/campaign/iphone12/email_invitation.html'
         if lang == 'vi':
-            template = 'emails/campaign/iphone12/invite-friend-email-vi.html'
+            template = 'emails/campaign/iphone12/email_invitation.html'
         elif lang == 'ja':
-            template = 'emails/campaign/iphone12/invite-friend-email-ja.html'
+            template = 'emails/campaign/iphone12/email_invitation.html'
         data = {
             'email': _email,
             'link': link,
@@ -1765,23 +1765,23 @@ class EmailInviteFriend(View):
         to_ = [parse.unquote(_) for _ in _to]
         from_ = parse.unquote(_from)
         _subject = request.POST.get('subject')
-        template = f'emails/campaign/vip-waiting-2020-mail.html'
+        template = f'emails/campaign/iphone12/email_invitation.html'
         lang = request.POST.get('lang')
         email_subject = _subject or "Help me become ELSA VIP!"
         if lang == 'vi':
-            template = f'emails/campaign/vip-waiting-2020-mail-vi.html'
+            template = f'emails/campaign/iphone12/email_invitation.html'
             email_subject = _subject or "Hãy giúp mình trở thành thành viên VIP của ELSA"
         elif lang == 'ja':
-            template = f'emails/campaign/vip-waiting-2020-mail-ja.html'
+            template = f'emails/campaign/iphone12/email_invitation.html'
             email_subject = _subject or "ELSA VIPになるのを助けてください！"
         htmly = get_template(template)
         html_content = htmly.render({'link': request.POST.get('link')})
-        plaintext = get_template(f'emails/campaign/vip-waiting-2020-mail.txt')
+        plaintext = get_template(f'emails/campaign/iphone12/email_invitation.txt')
         text_content = plaintext.render({'link': request.POST.get('link')})
         try:
             email.send_mail_v2_user(
                 from_, to_, email_subject, text_content, html_content,
-                tracking_category=('VIP Waiting List Invitation',)
+                tracking_category=('IPHONE12 2020 Invitation',)
             )
             send = 'done'
         except:
@@ -1794,9 +1794,9 @@ class EmailInviteFriend(View):
             'lang': lang,
             'subject': email_subject
         }
-        template = 'emails/campaign/vip-waiting-2020-email.html'
+        template = 'emails/campaign/iphone12/email_invitation.html'
         if lang == 'vi':
-            template = 'emails/campaign/vip-waiting-2020-email-vi.html'
+            template = 'emails/campaign/iphone12/email_invitation.html'
         elif lang == 'ja':
-            template = 'emails/campaign/vip-waiting-2020-email-ja.html'
+            template = 'emails/campaign/iphone12/email_invitation.html'
         return render(request, template, context=data)
