@@ -755,7 +755,7 @@ class ChatBotView(BaseLeadView):
                 ChatbotLead.update_or_create_with_lead(**data)
             except KeyError as e:
                 msg = f'Wrong/Missing key!!!!!!!! {e}'
-                logger.error(msg)
+                logger.error(f"[INVESTIGATE]::: {msg} and data:: {data}")
                 return HttpResponse(json.dumps(
                     {'msg': msg}), content_type='application/json', status=400)
             except Exception as e:
