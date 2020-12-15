@@ -10,6 +10,7 @@ import logging
 import attr
 
 from .module import RecordModule
+from ..commons import APIResponseHandler
 
 __all__ = ['DealsModule']
 logger = logging.getLogger(__name__)
@@ -20,7 +21,13 @@ class DealsModule(RecordModule):
     module_name = attr.ib(default='Deals', init=False)
 
     def create_deal(self, records: dict = None):
-        return self._create(records=records)
+        try:
+            response = self._create(records=records)
+            logger.info(APIResponseHandler(response))
+            return response
+        except Exception as e:
+            logger.error(e)
+            raise e
 
     def get_deal_by_deal_id(self, record_id: str, params={}, fields=()):
         """

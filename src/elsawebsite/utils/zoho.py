@@ -309,7 +309,7 @@ def get_lead_by_lead_id(lead_id):
 def get_deal_from_deal_zoho(record_id):
     try:
         response = crm_client.deals.get_deal_by_deal_id(record_id=record_id)
-        deal_info = json.load(response.text)['data'][0]
+        deal_info = json.loads(response.text)['data'][0]
     except Exception:
         deal_info = {}
     return deal_info
