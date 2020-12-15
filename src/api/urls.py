@@ -2,8 +2,11 @@ from django.conf.urls import url, include
 from django.contrib.auth.decorators import login_required
 
 from api import views, youth_union, assessment_test
+from api import ai_api
 
 urlpatterns = [
+	url(r"^ss/query/(?P<job_id>.*)/$", ai_api.SilentListener.as_view(), name="ss-get"),
+	url(r"^ss/submit$", ai_api.SilentListener.as_view(), name="ss-post"),
 	url(r"^health-check", views.HealthChecker.as_view(), name="health-check"),
 	url(r"^getcode", views.FPTGetCode.as_view(), name="fptgetcode"),
 	url(r"^sms-hook", views.SMSFreeCode.as_view(), name="smscode"),
@@ -45,5 +48,6 @@ urlpatterns = [
 	url(r"^campaign/registration$", views.registerCampaign.as_view(), name="campaign-registration"),
 	url(r"^campaign/bonus-entry$", views.BonusEntry.as_view(), name="campaign-bonus-entry"),
 	url(r"^campaign/referral-count$", views.ReferralCount.as_view(), name="campaign-referral-count"),
+	url(r"^campaign/invite-friend-email$", views.EmailInviteFriend.as_view(), name="invite-friend-email"),
 ]
 

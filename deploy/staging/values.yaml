@@ -43,6 +43,7 @@ website:
     ZOHO_CRM_ACCESS_TYPE: offline
     PAYOO_API: https://newsandbox.payoo.com.vn/v2/paynow/order/create
     VIP_WAITING_TABLE: ghost-vip-waiting-list
+    USER_TABLE_DYNAMO: ghost-users
 
 wordpress:
   resources:
