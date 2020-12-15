@@ -141,6 +141,7 @@ def create_lead_crm(name, phone, email, lead_source, membership,
     }
     try:
         response = crm_client.leads.create_lead(crm_insert_data)
+        logger.info(response)
         response_json = json.loads(response.text)["data"][0]
         crm_id = response_json["details"]["id"]
         logger.info("Sync lead to ZohoCRM. Data: {} crm_id: {}".format(
@@ -179,7 +180,7 @@ def create_chatbot_lead(last_name: str, phone_number: str, email: str, amount: i
 
     if package == "one_year_credit":
         package_name = "KHÓA HỌC NÓI TIẾNG ANH ELSA 1 NĂM"
-    elif package == "two_year_credit":
+    elif package == "two_years_credit":
         package_name = "KHÓA HỌC NÓI TIẾNG ANH ELSA 2 NĂM"
     else:
         package = "lifetime_membership"
@@ -470,24 +471,25 @@ def update_crm_field_deal(record_id, field, value):
 
 @fake_zoho
 def update_shipment_status(record_id, delivery_status, reason=''):
-    if delivery_status:
-        data = {
-            "data": [
-                {
-                    "Delivery_Status": delivery_status,
-                    "Reason_1": reason,
-                }
-            ],
-            "wf_trigger": "true"
-        }
-
-        try:
-            logger.info(f'update_shipment_status {record_id}')
-            response = crm_client.deals.update_record(record_id=record_id, data=data)
-            return response.text
-        except Exception as e:
-            logger.exception(f'update_shipment_status crm_id {record_id}, delivery_status {delivery_status} cause {e}')
-            return None
+    raise ValueError('Unimplemented')
+    # if delivery_status:
+    #     data = {
+    #         "data": [
+    #             {
+    #                 "Delivery_Status": delivery_status,
+    #                 "Reason_1": reason,
+    #             }
+    #         ],
+    #         "wf_trigger": "true"
+    #     }
+    #
+    #     try:
+    #         logger.info(f'update_shipment_status {record_id}')
+    #         response = crm_client.deals.update_record(record_id=record_id, data=data)
+    #         return response.text
+    #     except Exception as e:
+    #         logger.exception(f'update_shipment_status crm_id {record_id}, delivery_status {delivery_status} cause {e}')
+    #         return None
 
 
 @fake_zoho
