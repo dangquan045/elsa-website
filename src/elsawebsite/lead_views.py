@@ -707,7 +707,7 @@ class ChatBotView(BaseLeadView):
             if not data:
                 try:
                     data = json.loads(request.body.decode('utf-8'))
-                    logger.info(f"[INVESTIGATE]_2{__class__.__name__}:::: {data}")
+                    # logger.info(f"[INVESTIGATE]_2{__class__.__name__}:::: {data}")
                 except:
                     logger.warning('/api/integration-chatbot :: No data found')
                     return HttpResponse(json.dumps(
