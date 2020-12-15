@@ -11,7 +11,7 @@ import attr
 import requests
 
 from .module import RecordModule
-from ..commons import APIResponseHandler
+# from ..commons import APIResponseHandler
 
 __all__ = ['LeadsModule']
 logger = logging.getLogger(__name__)
@@ -24,7 +24,8 @@ class LeadsModule(RecordModule):
     def create_lead(self, records: dict = None):
         try:
             response = self._create(records=records)
-            logger.info(APIResponseHandler(response))
+            logger.info(response)
+            # logger.info(APIResponseHandler(response))
             return response
         except Exception as e:
             logger.error(e)
@@ -35,7 +36,7 @@ class LeadsModule(RecordModule):
             converting = self.session.request(method="POST",
                                               url=f"{self.module_name}/{record_id}/actions/convert",
                                               json=data)
-            logger.info(APIResponseHandler(converting))
+            # logger.info(APIResponseHandler(converting))
             return converting
         except Exception as e:
             logger.error(e)
@@ -82,12 +83,12 @@ class LeadsModule(RecordModule):
                                             params=params)
             msg = (f"Error occurred for {self.module_name}. "
                    f"Error Code: {response.status_code}. "
-                   f"Response Error_content: The search value is not valid")
+                   f"Response Error_content: The search value is not valid.")
 
             if isinstance(response, requests.Response):
                 if response.status_code != 200:
                     logger.error(msg)
-                    return
+                    return None
 
                 elif response.status_code == 200:
                     return response
@@ -100,3 +101,10 @@ class LeadsModule(RecordModule):
 
     def search_leads(self):
         raise ValueError('Unimplemented')
+
+    @property
+    def check_deleted_lead(self):
+        response = self.session.request(method="GET",
+                                        url=f"{self.module_name}/deleted?type=all")
+        response = json.loads(response.text)['data']
+        return response
