@@ -131,3 +131,30 @@ class ReadLink(BranchIoApi):
     @property
     def fields(self):
         return {"url": self.link, "branch_key": BRANCHIO_KEY}
+
+class CreateDeepLink(CreateLink):
+    def __init__(self, campaign, feature, og={}, desktop_url = ''):
+        # self.user = user
+        self.campaign = campaign
+        self.feature = feature
+        self.og = og
+        self.desktop_url = desktop_url
+        super().__init__()
+
+    @property
+    def body(self):
+        data = {
+            "branch_key": BRANCHIO_KEY,
+            "feature": self.feature,
+            "channel": "web",
+            "campaign": self.campaign,
+            "data": {
+                "$og_title": self.og['title'],
+                "$og_image_url": self.og['image_url'],
+                "$og_description": self.og['description'],
+                # "user_name": self.user,
+            },
+        }
+        if self.desktop_url:
+            data['data']["$desktop_url"] = self.desktop_url
+        return data

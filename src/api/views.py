@@ -1526,9 +1526,10 @@ class VipWaittingList(View):
 
 
 class registerCampaign(VipWaittingList):
-    DATE_CAMPAIGN_START = datetime(2020, 12, 12)
+    DATE_CAMPAIGN_START = datetime(2020, 12, 14)
     NUMBER_ENTRY_SIGNUP_APP = 20
     NUMBER_ENTRY_EACH_INVITE = 5
+    REGISTER_CAMPAIGN = 'register_campaign'
     VISIT_FACEBOOK_ACTION_NAME = 'visit_facebook'
     SIGNUP_ACTION_NAME = 'signup_app_camp_time'
     INVITE_FRIEND_ACTION_NAME = 'invite_friend'
@@ -1646,6 +1647,7 @@ class registerCampaign(VipWaittingList):
             register, created = CampaignRegistration.get_or_create(email=email_, lang=lang, campaign_code=campaign_code)
             if created:
                 self.write_dynamo_record(register)
+                CampaignActionType.create_action(self.REGISTER_CAMPAIGN, 1, register.id)
                 if settings.ELSA_STAGE == 'staging':
                     unsubcribe = f'https://staging.elsanow.co/user/api/v1/account/campaign/{register.get_referral_id()}/unsubscribe'
                 else:

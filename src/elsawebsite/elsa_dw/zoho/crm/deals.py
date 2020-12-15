@@ -10,7 +10,7 @@ import logging
 import attr
 
 from .module import RecordModule
-from ..commons import APIResponseHandler
+# from ..commons import APIResponseHandler
 
 __all__ = ['DealsModule']
 logger = logging.getLogger(__name__)
@@ -23,7 +23,7 @@ class DealsModule(RecordModule):
     def create_deal(self, records: dict = None):
         try:
             response = self._create(records=records)
-            logger.info(APIResponseHandler(response))
+            # logger.info(APIResponseHandler(response))
             return response
         except Exception as e:
             logger.error(e)
@@ -48,3 +48,10 @@ class DealsModule(RecordModule):
 
     def update_deal_info(self, record_id: str, data):
         return self.update_record(record_id=record_id, data=data)
+
+    @property
+    def check_deleted_lead(self):
+        response = self.session.request(method="GET",
+                                        url=f"{self.module_name}/deleted?type=all")
+        response = json.loads(response.text)['data']
+        return response
