@@ -107,7 +107,7 @@
             color: black;
         }
         .section-pricing {
-            background: url(https://elsaspeak.com/wp-content/uploads/2020/11/thankgiving_desktop.png) no-repeat;
+            background: url(https://elsaspeak.com/wp-content/uploads/2020/12/hero-desktop-1.png) no-repeat;
             background-position: center top;
             background-size: 100% auto!important;
         }
@@ -136,11 +136,11 @@
                 padding-top: 32vw;
                 background-position: center top;
                 /* background-size: 100% auto; */
-                background: url(https://elsaspeak.com/wp-content/uploads/2020/11/thankgiving_mobile.png) no-repeat;
+                background: url(https://elsaspeak.com/wp-content/uploads/2020/12/hero-mobile.png) no-repeat;
             }
         }
         @media (min-width: 992px){
-            .container {
+            .section-pricing .container {
                 max-width: 800px!important;
             }
             .section-plan {
@@ -188,7 +188,7 @@
                                 <div class="sale-price text-info font-weight-bold">
                                     {{prices.discount_prices.lifetime_membership|intcomma:False|currency:prices.currency }}
                                 </div>
-                                <div class="original-price text-line-through text-secondary">
+                                <div class="original-price text-line-through text-secondary" style="font-size: 1.5rem;">
                                     {{prices.base_prices.lifetime_membership|intcomma:False|currency:prices.currency }}
                                 </div>
                                 <div class="cta">
@@ -364,15 +364,15 @@
                             <div class="row">
                                 <div class="col-12 col-sm-6">
                                     <a href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa"
-                                        class="btn btn-black btn-block wow fadeInUp" data-wow-delay="0.25s">
-                                        <img src="{% static "assets/v2/images/play-store.svg" %}" alt="Google play"
+                                        class="btn btn-block wow fadeInUp" data-wow-delay="0.25s">
+                                        <img src="https://elsaspeak.com/wp-content/uploads/2020/12/GooglePlay.png" alt="Google play"
                                             class="img-fluid">
                                     </a>
                                 </div>
                                 <div class="col-12 col-sm-6">
                                     <a href="https://apps.apple.com/app/apple-store/id1083804886?pt=118113862&ct={{web_tracking_lead_source|default:''}}&mt=8"
-                                        class="btn btn-black btn-block wow fadeInUp" data-wow-delay="0.5s">
-                                        <img src="{% static "assets/v2/images/app-store.svg" %}" alt="App Store"
+                                        class="btn btn-block wow fadeInUp" data-wow-delay="0.5s">
+                                        <img src="https://elsaspeak.com/wp-content/uploads/2020/12/Appstore.png" alt="App Store"
                                             class="img-fluid">
                                     </a>
                                 </div>
