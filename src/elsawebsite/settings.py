@@ -454,11 +454,11 @@ if ELSA_STAGE == 'development':
 PAYOO_API=os.getenv('PAYOO_API', 'https://www.payoo.vn/v2/paynow/order/create')
 
 # ZOHO CRM CREDS
-ZOHO_CRM_BASE_URL = os.getenv('ZOHO_CRM_BASE_URL')
-ZOHO_CRM_AUTHORIZE_URL = os.getenv('ZOHO_CRM_AUTHORIZE_URL')
-ZOHO_CRM_REFRESH_TOKEN_URL = os.getenv('ZOHO_CRM_REFRESH_TOKEN_URL')
-ZOHO_CRM_REDIRECT_URI = os.getenv('ZOHO_CRM_REDIRECT_URI')
-ZOHO_CRM_SCOPE = os.getenv('ZOHO_CRM_SCOPE')
+ZOHO_CRM_BASE_URL = os.getenv('ZOHO_CRM_BASE_URL', 'https://www.zohoapis.com/crm/v2/')
+ZOHO_CRM_AUTHORIZE_URL = os.getenv('ZOHO_CRM_AUTHORIZE_URL', 'https://accounts.zoho.com/oauth/v2')
+ZOHO_CRM_REFRESH_TOKEN_URL = os.getenv('ZOHO_CRM_REFRESH_TOKEN_URL', 'https://accounts.zoho.com/oauth/v2/token')
+ZOHO_CRM_REDIRECT_URI = os.getenv('ZOHO_CRM_REDIRECT_URI', 'https://www.elsaspeak.com/appspecial')
+ZOHO_CRM_SCOPE = os.getenv('ZOHO_CRM_SCOPE', 'ZohoCRM.users.ALL,ZohoCRM.org.ALL,ZohoCRM.settings.ALL,ZohoCRM.modules.ALL,ZohoCRM.coql.READ')
 ZOHO_CRM_ACCESS_TYPE = os.getenv('ZOHO_CRM_ACCESS_TYPE', 'offline')
 ZOHO_CRM_CLIENT_ID = os.getenv('ZOHO_CRM_CLIENT_ID')
 ZOHO_CRM_CLIENT_SECRET = os.getenv('ZOHO_CRM_CLIENT_SECRET')

@@ -11,7 +11,6 @@ from elsawebsite.elsa_dw.zoho.crm.client import CRMClient
 from elsawebsite.elsa_dw.facebook.ads.ads_info import FacebookAdsInfo
 from elsawebsite.elsa_dw.vilidate_email import remove_vietnamese_accent, validate_email
 
-crm_client = CRMClient(process_content=False)
 logger = logging.getLogger(__name__)
 
 
@@ -144,9 +143,9 @@ def create_lead_crm(name, phone, email, lead_source, membership,
         headers = {"Authorization": "Zoho-oauthtoken " + zoho_v1.get_zoho_token()}
         response = requests.post(url="https://www.zohoapis.com/crm/v2/Leads",
                                  json=crm_insert_data, headers=headers)
-        logger.info(response)
-        response_json = json.loads(response.text)["data"][0]
-        crm_id = response_json["details"]["id"]
+        response_json = json.loads(response.text)
+        logger.info(response_json)
+        crm_id = response_json["data"][0]["details"]["id"]
         logger.info("Sync lead to ZohoCRM. Data: {} crm_id: {}".format(
             crm_insert_data, crm_id))
         return crm_id
@@ -236,8 +235,9 @@ def create_chatbot_lead(last_name: str, phone_number: str, email: str, amount: i
         headers = {"Authorization": "Zoho-oauthtoken " + zoho_v1.get_zoho_token()}
         response = requests.post(url="https://www.zohoapis.com/crm/v2/Leads",
                                  json=crm_insert_data, headers=headers)
-        response_json = json.loads(response.text)["data"][0]
-        crm_id = response_json["details"]["id"]
+        response_json = json.loads(response.text)
+        logger.info(response_json)
+        crm_id = response_json["data"][0]["details"]["id"]
         logger.info("Sync lead to ZohoCRM. Data: {} crm_id: {}".format(
             crm_insert_data, crm_id))
         return crm_id
@@ -264,8 +264,11 @@ def _get_ad_info(ad_id) -> Tuple:
 @fake_zoho
 def get_client_info(record_id):
     client_info = {}
+    url = "https://www.zohoapis.com/crm/v2/Deals/" + record_id
+    headers = {"Authorization": "Zoho-oauthtoken " + zoho_v1.get_zoho_token()}
     try:
-        response = crm_client.deals.get_deal_by_deal_id(record_id=record_id)
+        # response = crm_client.deals.get_deal_by_deal_id(record_id=record_id)
+        response = requests.get(url=url, headers=headers)
         logger.info(f"get_client_info(): getting record ID {record_id} - response {json.loads(response.text)}")
         json_response = json.loads(response.text)['data'][0]
         client_info["membership"] = json_response['Package_sold']
@@ -294,6 +297,8 @@ def get_lead_by_lead_id(lead_id):
     Returns the informations for single deal by lead id.
     If the lead has been converted, will search in Converted Leads Module
     """
+    token = zoho_v1.get_zoho_token()
+    crm_client = CRMClient(crm_token=token)
     response = crm_client.leads.get_lead_by_lead_id(record_id=lead_id)
     try:
         if isinstance(response, requests.Response):
@@ -304,14 +309,7 @@ def get_lead_by_lead_id(lead_id):
                 logger.warning(f"Record {lead_id} was converted/deleted, try to search on Converted Lead")
                 try:
                     response = crm_client.leads.search_lead(converted='both', criteria=f'crm_lead_id:equals:{lead_id}')
-                    if response is None:
-                        deleted_records = crm_client.leads.check_deleted_lead
-                        for dict_item in deleted_records:
-                            if str(lead_id) == str(dict_item.get('id')):
-                                logger.error(f"{lead_id} was deleted!!!!!!Please check with CRM Super Administrator")
-                                return
-                    else:
-                        return response.text
+                    return response.text
 
                 except Exception as e:
                     raise e
@@ -339,6 +337,8 @@ def get_lead_from_deal_zoho(record_id='', deal_info={}):
 
 @fake_zoho
 def get_info_from_contact_zoho(contact_id):
+    token = zoho_v1.get_zoho_token()
+    crm_client = CRMClient(crm_token=token)
     try:
         response = crm_client.contacts.get_contact_by_contact_id(contact_id)
         info = json.loads(response.text)['data'][0]
@@ -431,17 +431,24 @@ def get_amount_from_deal(crm_id):
 
 @fake_zoho
 def update_crm_field(record_id, field, value, _type="LEAD"):
-    if _type not in ["LEAD", "DEAL"]:
-        raise ValueError("_type must be in LEAD, DEAL")
-    client = crm_client.leads if _type == "LEAD" else crm_client.deals
+    # if _type not in ["LEAD", "DEAL"]:
+    #     raise ValueError("_type must be in LEAD, DEAL")
+    # client = crm_client.leads if _type == "LEAD" else crm_client.deals
     if value:
+        if _type == "LEAD":
+            url = "https://www.zohoapis.com/crm/v2/Leads/" + record_id
+        elif _type == "DEAL":
+            url = "https://www.zohoapis.com/crm/v2/Deals/" + record_id
+        else:
+            raise ValueError('UNIMPLEMENTED')
         data = {"data": [{field: value}],
                 "wf_trigger": "true"}
-
+        headers = {"Authorization": "Zoho-oauthtoken " + zoho_v1.get_zoho_token()}
         try:
-            response = client.update_record(record_id=record_id, data=data)
+            # response = client.update_record(record_id=record_id, data=data)
+            response = requests.put(url, json=data, headers=headers)
             logger.info(f'update_crm_field {_type} record_id {record_id}, {field} {value}: {response.text}')
-
+            response = zoho_v1.retry_put_zoho_with_new_token(response, url, data)
         except Exception as e:
             logger.exception(f'update_crm_field {_type} record_id {record_id}, {field} {value} cause {e}')
             return None
@@ -449,18 +456,26 @@ def update_crm_field(record_id, field, value, _type="LEAD"):
 
 @fake_zoho
 def update_crm_fields(record_id, field_value, _type="LEAD"):
-    if _type not in ["LEAD", "DEAL"]:
-        raise ValueError("_type must be in LEAD, DEAL")
-    client = crm_client.leads if _type == "LEAD" else crm_client.deals
+    # if _type not in ["LEAD", "DEAL"]:
+    #     raise ValueError("_type must be in LEAD, DEAL")
+    # client = crm_client.leads if _type == "LEAD" else crm_client.deals
     if field_value:
+        if _type == "LEAD":
+            url = "https://www.zohoapis.com/crm/v2/Leads/" + record_id
+        elif _type == "DEAL":
+            url = "https://www.zohoapis.com/crm/v2/Deals/" + record_id
+        else:
+            raise ValueError('UNIMPLEMENTED')
         data = {
             "data": [{**field_value}],
             "wf_trigger": "true"
         }
-
+        headers = {"Authorization": "Zoho-oauthtoken " + zoho_v1.get_zoho_token()}
         try:
-            response = client.update_record(record_id=record_id, data=data)
+            # response = client.update_record(record_id=record_id, data=data)
+            response = requests.put(url, json=data, headers=headers)
             logger.info(f'update_crm_field {_type} record_id {record_id}, {field_value}: {response.text}')
+            response = zoho_v1.retry_put_zoho_with_new_token(response, url, data)
 
         except Exception as e:
             logger.exception(f'update_crm_field {_type} record_id {record_id}, {field_value} cause {e}')
@@ -502,6 +517,8 @@ def update_shipment_status(record_id, delivery_status, reason=''):
 
 @fake_zoho
 def get_lead_owner(record_id):
+    token = zoho_v1.get_zoho_token()
+    crm_client = CRMClient(crm_token=token)
     try:
         lead_owner_id = crm_client.leads.get_lead_owner(record_id=record_id)
     except Exception:
@@ -540,6 +557,8 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
             }
         ]
     }
+    token = zoho_v1.get_zoho_token()
+    crm_client = CRMClient(crm_token=token)
     try:
         response = crm_client.leads.convert_lead(record_id=record_id, data=data)
         logger.info(json.loads(response.text))
@@ -593,6 +612,8 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
 
 @fake_zoho
 def update_lead_address(record_id, street, date, city='', district='', ward=''):
+    token = zoho_v1.get_zoho_token()
+    crm_client = CRMClient(crm_token=token)
     try:
         data = {
             "data": [{
@@ -636,8 +657,13 @@ def update_deal_on_zoho(record_id, voucher_list, method='online'):
                 }
             ]
         }
+    url = "https://www.zohoapis.com/crm/v2/Deals/" + record_id
+    headers = {"Authorization": "Zoho-oauthtoken " + zoho_v1.get_zoho_token()}
+
     try:
-        response = crm_client.deals.update_record(record_id=record_id, data=data)
+        # response = crm_client.deals.update_record(record_id=record_id, data=data)
+        response = requests.put(url, json=data, headers=headers)
+        response = zoho_v1.retry_put_zoho_with_new_token(response, url, data)
         logger.info(f"Updated for {record_id} with {response.text}")
     except Exception as e:
         logger.exception(f'update_deal_on_zoho deal_id {record_id} voucher_list {voucher_list} cause {e}')
@@ -660,8 +686,12 @@ def update_payment_deal_on_zoho(record_id, voucher_list, method):
             }
         ]
     }
+    url = "https://www.zohoapis.com/crm/v2/Deals/" + record_id
+    headers = {"Authorization": "Zoho-oauthtoken " + zoho_v1.get_zoho_token()}
     try:
-        response = crm_client.deals.update_record(record_id=record_id, data=data)
+        # response = crm_client.deals.update_record(record_id=record_id, data=data)
+        response = requests.put(url, json=data, headers=headers)
+        response = zoho_v1.retry_put_zoho_with_new_token(response, url, data)
         logger.info(f"Updated for {record_id} with {response.text}")
     except Exception as e:
         logger.exception(f'update_payment_deal_on_zoho deal_id {record_id} voucher_list {voucher_list} cause {e}')
@@ -669,6 +699,8 @@ def update_payment_deal_on_zoho(record_id, voucher_list, method):
 
 @fake_zoho
 def get_contact_id_from_deal_zoho(record_id):
+    token = zoho_v1.get_zoho_token()
+    crm_client = CRMClient(crm_token=token)
     try:
         response = crm_client.deals.get_deal_by_deal_id(record_id=record_id,
                                                         fields=['Contact_Name'])
