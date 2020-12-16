@@ -12,7 +12,7 @@ import requests
 import xmltodict
 from django.conf import settings
 from django.http import HttpResponse
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 
 from api.models import PaypalPending
 from elsawebsite.discount_plan import DiscountSecond, DiscountFirst, PACKAGES, BUY1GET1
@@ -584,6 +584,8 @@ class PayooNotify(BasePaymentViewVN):
             try:
                 membership, phone, customer_email, discount_code, price_reducing_code, data_type, name = _[:7]
                 lead_source = _[7]
+                if lead_source == 'CB_Direct':
+                    return redirect('https://m.me/elsaspeakvn?ref=thank-you')
             except (ValueError, IndexError):
                 logger.info(f'Old payoo payment {_}')
                 return render(request, fail_template,
@@ -817,6 +819,8 @@ class MomoReturn(BasePaymentViewVN):
             try:
                 membership, phone, customer_email, discount_code, price_reducing_code, data_type, name = _[:7]
                 lead_source = _[7]
+                if lead_source == 'CB_Direct':
+                    return redirect('https://m.me/elsaspeakvn?ref=thank-you')
             except ValueError:
                 logger.warning(f'Old payoo payment {_}')
                 return render(request, fail_template,

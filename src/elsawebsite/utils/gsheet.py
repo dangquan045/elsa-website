@@ -177,6 +177,8 @@ def open_sheet_by_key_v0(key, worksheet=0):
 @_retry
 def post_to_gsheet_payoo(tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, device, phone,
                          method, formatted_date='', month='', price_reducing_code=''):
+    if discount_code.startswith('LP18'):
+        discount_code = f'TELVI{discount_code[4:]}'
     sheet = open_sheet_by_key(AUTOMATED_VOUCHER_RECORD_PAYOO_ID,
                               worksheet=AUTOMATED_VOUCHER_RECORD_PAYOO_YEAR_SHEET)
     # for voucher in voucher_list:
@@ -189,7 +191,8 @@ def post_to_gsheet_payoo(tx, discount_percent, voucher_list, customer_email, dis
 @_retry
 def post_to_rev_tracking_payoo(tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, device, phone,
                                method, formatted_date='', month='', price_reducing_code=''):
-
+    if discount_code.startswith('LP18'):
+        discount_code = f'TELVI{discount_code[4:]}'
     rev_tracking_sheet = open_sheet_by_key(REV_TRACKING_ID, worksheet=1)
     # for voucher in voucher_list:
     voucher = ', '.join(voucher_list)
@@ -201,6 +204,8 @@ def post_to_rev_tracking_payoo(tx, discount_percent, voucher_list, customer_emai
 @_retry
 def post_to_gsheet_paypal(tx, discount_percent, voucher_list, customer_email, discount_code, membership,
                           amt='', formatted_date='', device='',  price_reducing_code=''):
+    if discount_code.startswith('LP18'):
+        discount_code = f'TELVI{discount_code[4:]}'
     sheet = open_sheet(AUTOMATED_VOUCHER_RECORD_PAYPAL_NAME,
                        worksheet=AUTOMATED_VOUCHER_RECORD_PAYPAL_YEAR_SHEET)
     month = sheet.cell(2, 8, value_render_option='FORMULA').value
@@ -215,6 +220,8 @@ def post_to_gsheet_paypal(tx, discount_percent, voucher_list, customer_email, di
 def post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, customer_email, discount_code, membership,
                                 amt='', formatted_date='',
                                 device='',  price_reducing_code=''):
+    if discount_code.startswith('LP18'):
+        discount_code = f'TELVI{discount_code[4:]}'
     month = str(datetime.datetime.now().month)
     if formatted_date:
         _ = formatted_date.split("-")
