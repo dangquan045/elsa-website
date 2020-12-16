@@ -6,7 +6,7 @@ __email__ = "tomia@elsanow.io"
 
 import logging
 import os
-import socket
+# import socket
 
 from apscheduler.schedulers.background import BackgroundScheduler
 
@@ -42,8 +42,8 @@ logger.info("Starting scheduler...")
 def zoho_token_updater():
     try:
         logger.info("Scheduler is running every 10 minutes")
-        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-        sock.bind(("127.0.0.1", 47200))
+        # sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        # sock.bind(("127.0.0.1", 47200))
         TokenHandler().token_controller()
     except socket.error:
         logger.info(f"Scheduler already started, PID {os.getpid()} DO NOTHING")
