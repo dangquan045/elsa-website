@@ -140,7 +140,10 @@ def create_lead_crm(name, phone, email, lead_source, membership,
         ]
     }
     try:
-        response = crm_client.leads.create_lead(crm_insert_data)
+        # response = crm_client.leads.create_lead(crm_insert_data)
+        headers = {"Authorization": "Zoho-oauthtoken " + zoho_v1.get_zoho_token()}
+        response = requests.post(url="https://www.zohoapis.com/crm/v2/Leads",
+                                 json=crm_insert_data, headers=headers)
         logger.info(response)
         response_json = json.loads(response.text)["data"][0]
         crm_id = response_json["details"]["id"]
@@ -229,7 +232,10 @@ def create_chatbot_lead(last_name: str, phone_number: str, email: str, amount: i
 
     }
     try:
-        response = crm_client.leads.create_lead(crm_insert_data)
+        # response = crm_client.leads.create_lead(crm_insert_data)
+        headers = {"Authorization": "Zoho-oauthtoken " + zoho_v1.get_zoho_token()}
+        response = requests.post(url="https://www.zohoapis.com/crm/v2/Leads",
+                                 json=crm_insert_data, headers=headers)
         response_json = json.loads(response.text)["data"][0]
         crm_id = response_json["details"]["id"]
         logger.info("Sync lead to ZohoCRM. Data: {} crm_id: {}".format(
