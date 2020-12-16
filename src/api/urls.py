@@ -49,5 +49,6 @@ urlpatterns = [
 	url(r"^campaign/bonus-entry$", views.BonusEntry.as_view(), name="campaign-bonus-entry"),
 	url(r"^campaign/referral-count$", views.ReferralCount.as_view(), name="campaign-referral-count"),
 	url(r"^campaign/invite-friend-email$", views.EmailInviteFriend.as_view(), name="invite-friend-email"),
+	url(r"^campaign/invite-friend-tmp$", views.EmailInviteFriendTmp.as_view(), name="invite-friend-tmp"),
 ]
 
