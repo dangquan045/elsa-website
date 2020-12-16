@@ -323,12 +323,12 @@ def get_lead_by_lead_id(lead_id):
 @fake_zoho
 def get_deal_from_deal_zoho(record_id):
     raise ValueError('Unimplemented')
-    # try:
-    #     response = crm_client.deals.get_deal_by_deal_id(record_id=record_id)
-    #     deal_info = json.loads(response.text)['data'][0]
-    # except Exception:
-    #     deal_info = {}
-    # return deal_info
+    try:
+        response = crm_client.deals.get_deal_by_deal_id(record_id=record_id)
+        deal_info = json.loads(response.text)['data'][0]
+    except Exception:
+        deal_info = {}
+    return deal_info
 
 
 def get_lead_from_deal_zoho(record_id='', deal_info={}):
@@ -413,20 +413,20 @@ def get_data_from_deal(crm_id):
 @fake_zoho
 def get_amount_from_deal(crm_id):
     raise ValueError('Unimplemented')
-    # deal_info = get_deal_from_deal_zoho(crm_id)
-    # if deal_info:
-    #     code = deal_info['Code']
-    #     amount = deal_info['Amount']
-    #     email = deal_info.get('Email')
-    #     if not email:
-    #         customer_info = get_info_from_contact_zoho(deal_info['Contact_Name']['id'])
-    #         email = customer_info.get('Email')
-    #     name = deal_info['Deal_Name']
-    #     phone = deal_info['Phone_number']
-    #     stage = deal_info['Stage']
-    #     membership = package_sold_to_membership(deal_info['Package_sold'])
-    #     return code, amount, name, email, phone, membership, crm_id, stage
-    # return None
+    deal_info = get_deal_from_deal_zoho(crm_id)
+    if deal_info:
+        code = deal_info['Code']
+        amount = deal_info['Amount']
+        email = deal_info.get('Email')
+        if not email:
+            customer_info = get_info_from_contact_zoho(deal_info['Contact_Name']['id'])
+            email = customer_info.get('Email')
+        name = deal_info['Deal_Name']
+        phone = deal_info['Phone_number']
+        stage = deal_info['Stage']
+        membership = package_sold_to_membership(deal_info['Package_sold'])
+        return code, amount, name, email, phone, membership, crm_id, stage
+    return None
 
 
 @fake_zoho
