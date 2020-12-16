@@ -283,7 +283,7 @@ def get_client_info(record_id):
         client_info["pick_name"] = json_response["Pick_Name"]
         client_info["pick_tel"] = json_response["Pick_Tel"]
         note = json_response.get("deal_notes") or "KHÓA HỌC NÓI TIẾNG ANH ELSA CHUẨN BẢN XỨ, CHO MỞ HÀNG"
-        client_info["Note"] = note[:120]
+        client_info["note"] = note[:120]
 
     except Exception as e:
         logger.exception(f"get_client_info(): getting record ID {record_id} from zoho failed: {str(e)}")
