@@ -1793,9 +1793,9 @@ class EmailInviteFriend(View):
             template = f'emails/campaign/iphone12/email_invitation.html'
             email_subject = _subject or "ELSA VIPになるのを助けてください！"
         htmly = get_template(template)
-        html_content = htmly.render({'link': request.POST.get('link')})
+        html_content = htmly.render({'link_invite': request.POST.get('link')})
         plaintext = get_template(f'emails/campaign/iphone12/email_invitation.txt')
-        text_content = plaintext.render({'link': request.POST.get('link')})
+        text_content = plaintext.render({'link_invite': request.POST.get('link')})
         try:
             email.send_mail_v2_user(
                 from_, to_, email_subject, text_content, html_content,
@@ -1826,7 +1826,7 @@ class EmailInviteFriendTmp(View):
         lang = request.GET.get('lang')
         data = {
             'email': _email,
-            'link': link,
+            'link_invite': link,
         }
         template = 'emails/campaign/iphone12/email_invitation.html'
         if lang == 'vi':
