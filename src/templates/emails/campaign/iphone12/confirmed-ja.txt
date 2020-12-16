@@ -1,0 +1,13 @@
+Hi {{email}}
+Thanks for your entry into: Win a brand new iPhone 12 Pro 
+
+There are 3 more actions you could complete which would improve your chance to win by 600%
+. + 1 Entry - Visit our Facebook Page
+. + 20 Entry - Download the app and register an account.
+. + 5 Entry - Every friend that joins ELSA using your referral link:
+
+{{link}}
+
+Share with:
+Facebook: https://www.facebook.com/sharer/sharer.php?u={{link}}"
+Email:  https://elsaspeak.com/api/vip-waiting-email?email={{email}}&link={{link}}
