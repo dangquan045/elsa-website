@@ -1697,9 +1697,10 @@ class registerCampaign(VipWaittingList):
         )
 
     def send_email_signup(self, data):
+        data['total_entries'] = self.total_entries(data)
         plaintext = get_template(f'emails/campaign/iphone12/install_signup.txt')
 
-        email_subject = "You have entered the iPhone free giveaway campaign by ELSA! Act now to increase your chance for FREE!"
+        email_subject = "Thank you for joining the iPhone 12 Pro giveaway!"
         template = f'emails/campaign/iphone12/install_signup.html'
         if data.get('lang') == 'vi':
             template = f'emails/campaign/iphone12/install_signup.html'
@@ -1714,6 +1715,19 @@ class registerCampaign(VipWaittingList):
             [parse.unquote(data['email'])], email_subject, text_content, html_content,
             tracking_category=('Iphone12 install signup account',)
         )
+
+    def total_entries(self, data):
+        total_entries = 0
+        if "register_campaign" in data:
+            total_entries = total_entries + 1
+        if "visit_facebook" in data:
+            total_entries = total_entries + 1
+        if "signup_app_camp_time" in data:
+            total_entries = total_entries + 20
+        if "invite_friend" in data:
+            total_entries = total_entries + data["invite_friend"]
+
+        return total_entries
 
 class BonusEntry(View):
     def get(self, request):
