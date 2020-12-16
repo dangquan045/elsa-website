@@ -58,7 +58,6 @@ class TokenHandler(metaclass=Singleton):
                     if self._token_health_check(access_token=access_token):
                         logger.info(
                             f"{type(self).__name__}::: Access token will be expired after %d minutes" % token_expired_in)
-                        return
 
                     else:
                         logger.info(
@@ -88,6 +87,7 @@ class TokenHandler(metaclass=Singleton):
                 try:
                     access_token = response_json.get("access_token")
                     self._persistence_token(access_token)
+                    return access_token
 
                 except Exception as ex:
                     logger.exception(ex)
@@ -115,7 +115,7 @@ class TokenHandler(metaclass=Singleton):
             raise er
 
     def _token_health_check(self, access_token):
-        logger.info(f"{type(self).__name__}::: Token health checking.........")
+        logger.info(f"token_health_check::: Token health checking.........")
         super_admin_crm_user_id = 3360854000000161021  # Do not change this id
         url = (urljoin(self.base_url, "users") +
                f"/{super_admin_crm_user_id}")
@@ -124,13 +124,13 @@ class TokenHandler(metaclass=Singleton):
 
         if 'users' in response.keys():
             if str(response['users'][0]['id']) == str(super_admin_crm_user_id):
-                logger.info(f"{type(self).__name__}::: {access_token} is VALID")
+                logger.info(f"token_health_check::: {access_token} is VALID")
                 return True
 
         elif 'code' in response.keys():
             # TODO: Check another case if token expired
             if 'INVALID_TOKEN' in response['code']:
-                logger.error(f"{type(self).__name__}::: TOKEN INVALID, try refresh new one")
+                logger.error(f"token_health_check::: TOKEN INVALID, try refresh new one")
                 return False
 
 
@@ -205,3 +205,16 @@ class TokenPersistenceHandler:
             self.persistence_connect_handle.set(name=self.persistence_name,
                                                 value=msgpack.packb(dump_token))
             return dump_token
+
+
+def get_token_for_client():
+
+    try:
+        _token = TokenPersistenceHandler().get_token
+        if _token is not None:
+            access_token = _token.get("access_token")
+            if not access_token:
+                access_token = ''
+
+    except Exception as e:
+        raise e

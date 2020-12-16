@@ -23,7 +23,7 @@ class DealsModule(RecordModule):
     def create_deal(self, records: dict = None):
         try:
             response = self._create(records=records)
-            # logger.info(APIResponseHandler(response))
+            logger.info(response.text)
             return response
         except Exception as e:
             logger.error(e)
