@@ -570,7 +570,6 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
             if json.loads(response.text)['data'][0]['code'] == 'INVALID_DATA':
                 msg = json.loads(response.text)
                 logger.error(msg)
-                # raise APIResponseHandler(response=response)
 
             elif json.loads(response.text)['data'][0]['code'] == 'ID_ALREADY_CONVERTED':
                 logger.warning(f"{record_id} already converted. Create a new deal using copy leads")
@@ -591,20 +590,15 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
                                     **data_tracking_map
                                 }]}
                         deal_response = crm_client.deals.create_deal(records=deal_data)
-
                         if deal_response.status_code == 201:
                             deal_id = json.loads(deal_response.text)['data'][0]["details"]["id"]
                             logger.info(f"Created new deal {deal_id} successfully, deal data: {deal_data}")
                             update_deal_on_zoho(deal_id, voucher_list)
                         else:
                             logger.error("Get an error when create new deal")
-                            # raise APIResponseHandler(response=deal_response)
 
                 except Exception as e:
                     raise e
-        # else:
-        #     logger.error(APIResponseHandler(response=response))
-            # raise APIResponseHandler(response=response)
 
     except Exception as e:
         logger.exception(f'convert_lead_to_deal lead_id {record_id}, deal_name {deal_name} cause {e}')
