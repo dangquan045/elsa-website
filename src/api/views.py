@@ -1656,7 +1656,7 @@ class registerCampaign(VipWaittingList):
                 data['link_invite'] = register.invite_link
                 if not data["is_exist_email_elsa"] or not data['is_old_elsa_acc']: # check user download and sign-up app after start_date campaign
                     data["signup_app_camp_time"] = self.NUMBER_ENTRY_SIGNUP_APP # 20 entries for download and sign-up in campaign time
-                    self.send_email(data)
+                    self.send_email_confirm(data)
                 return HttpResponse(
                     json.dumps(data),
                     content_type='application/json', status=200)
@@ -1675,7 +1675,7 @@ class registerCampaign(VipWaittingList):
                 json.dumps(data),
                 content_type='application/json', status=200)
 
-    def send_email(self, data):
+    def send_email_confirm(self, data):
         plaintext = get_template(f'emails/campaign/iphone12/confirmed.txt')
 
         email_subject = "You have entered the iPhone free giveaway campaign by ELSA! Act now to increase your chance for FREE!"
@@ -1694,6 +1694,24 @@ class registerCampaign(VipWaittingList):
             tracking_category=('Iphone12 List Confirmation',)
         )
 
+    def send_email_signup(self, data):
+        plaintext = get_template(f'emails/campaign/iphone12/confirmed.txt')
+
+        email_subject = "You have entered the iPhone free giveaway campaign by ELSA! Act now to increase your chance for FREE!"
+        template = f'emails/campaign/iphone12/confirmed.html'
+        # if data.get('lang') == 'vi':
+        #     template = f'emails/campaign/vip-waiting-2020-vi.html'
+        #     email_subject = "Đừng quên! BƯỚC CUỐI CÙNG để trở thành VIP của ELSA"
+        # elif data.get('lang') == 'ja':
+        #     template = f'emails/campaign/vip-waiting-2020-ja.html'
+        #     email_subject = "お忘れなく！ELSA VIPになるための最後のステップ"
+        htmly = get_template(template)
+        text_content = plaintext.render(data)
+        html_content = htmly.render(data)
+        email.send_mail_v2_async(
+            [parse.unquote(data['email'])], email_subject, text_content, html_content,
+            tracking_category=('Iphone12 List Confirmation',)
+        )
 
 class BonusEntry(View):
     def get(self, request):
