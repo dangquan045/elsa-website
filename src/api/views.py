@@ -1654,9 +1654,9 @@ class registerCampaign(VipWaittingList):
                     unsubcribe = f'https://api.elsanow.io/user/api/v1/account/campaign/{register.get_referral_id()}/unsubscribe'
                 data['unsubcribe'] = unsubcribe
                 data['link_invite'] = register.invite_link
-                self.send_email(data)
-                if data["is_exist_email_elsa"] and not data['is_old_elsa_acc']: # check user download and sign-up app after start_date campaign
+                if not data["is_exist_email_elsa"] or not data['is_old_elsa_acc']: # check user download and sign-up app after start_date campaign
                     data["signup_app_camp_time"] = self.NUMBER_ENTRY_SIGNUP_APP # 20 entries for download and sign-up in campaign time
+                    self.send_email(data)
                 return HttpResponse(
                     json.dumps(data),
                     content_type='application/json', status=200)
