@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en" style="background:#F1F1F1!important">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title></title>
+    <style>
+        @media screen {
+            @font-face {
+                font-weight: 600;
+                font-style: normal;
+                font-family: 'SF Pro Rounded';
+                src: url('https://elsaspeak.com/assets/css/fonts/covid-19/SF-Pro-Rounded-Regular.ttf');
+            }
+            @font-face {
+                font-family: "SF Pro Rounded";
+                font-weight: 400;
+                font-style: normal;
+                src: url('https://elsaspeak.com/assets/css/fonts/covid-19/SF-Pro-Rounded-Regular.ttf');
+            }
+        }
+        
+        @media only screen {
+            html {
+                min-height: 100%;
+                background: #f3f3f3
+            }
+        }
+        
+        @media only screen and (max-width:604px) {
+            .small-float-center {
+                margin: 0 auto!important;
+                float: none!important;
+                text-align: center!important
+            }
+        }
+        
+        @media only screen and (max-width:604px) {
+            table.body img {
+                width: auto;
+                height: auto
+            }
+            table.body center {
+                min-width: 0!important
+            }
+            table.body .container {
+                width: 95%!important
+            }
+            table.body .columns {
+                height: auto!important;
+                -moz-box-sizing: border-box;
+                -webkit-box-sizing: border-box;
+                box-sizing: border-box;
+                padding-left: 24px!important;
+                padding-right: 24px!important
+            }
+            table.body .columns .columns {
+                padding-left: 0!important;
+                padding-right: 0!important
+            }
+            table.body .collapse .columns {
+                padding-left: 0!important;
+                padding-right: 0!important
+            }
+            th.small-6 {
+                display: inline-block!important;
+                width: 50%!important
+            }
+            th.small-12 {
+                display: inline-block!important;
+                width: 100%!important
+            }
+            .columns th.small-12 {
+                display: block!important;
+                width: 100%!important
+            }
+            table.menu {
+                width: 100%!important
+            }
+            table.menu td,
+            table.menu th {
+                width: auto!important;
+                display: inline-block!important
+            }
+            table.menu.vertical td,
+            table.menu.vertical th {
+                display: block!important
+            }
+            table.menu[align=center] {
+                width: auto!important
+            }
+        }
+        
+        @media only screen and (max-width:589px) {
+            table.body .container {
+                width: 100%!important
+            }
+            .mobile-p-0 {
+                padding-bottom: 0!important
+            }
+            .mobile-visible {
+                display: table!important
+            }
+            .desktop-visible {
+                display: none!important
+            }
+            .mobile-text-center {
+                text-align: center!important
+            }
+            .container {
+                padding: 0;
+                border-radius: 0!important
+            }
+            .m-pt-0 {
+                padding-top: 0!important
+            }
+            .logo {
+                margin: auto
+            }
+            .head-desktop {
+                display: none!important
+            }
+            .head-mobile {
+                display: block!important
+            }
+        }
+        .link-ref {
+            margin-top: 48px;
+            max-width: 346px;
+            height: 48px;
+
+            border: 1px solid #DDDDDD;
+            box-sizing: border-box;
+            border-radius: 16px;
+            
+
+            font-family: SF Pro Rounded;
+            font-style: normal;
+            /* font-weight: 600; */
+            font-size: 16px;
+            line-height: 46px;
+            /* identical to box height, or 150% */
+            text-align: center;
+            margin: auto;
+            /* Blue 1 */
+            color: #2F80ED;
+        }
+        .link-landing-page {
+            margin-top: 48px;
+            max-width: 303px;
+            height: 56px;
+            border: 1px solid #DDDDDD;
+            box-sizing: border-box;
+            border-radius: 33px;
+            font-family: SF Pro Rounded;
+            font-style: normal;
+            /* font-weight: 600; */
+            font-size: 16px;
+            font-weight: 600;
+            font-size: 18px;
+            line-height: 46px;
+            text-align: center;
+            background: linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%);
+            border-radius: 123px;
+            margin: auto;
+        }
+        .unsubcribe {
+            margin-top: 32px;
+            height: 40px;
+            width: 151px;   
+            border: #B7B7B7 solid 1px;
+            border-radius: 40px;
+            font-family: SF Pro Rounded;
+            font-style: normal;
+            font-weight: normal;
+            font-size: 12px;
+            line-height: 3px;
+            /* or 25% */
+            text-align: center;
+
+            color: #B7B7B7;
+            cursor: pointer;
+            background-color: #FFFFFF;
+        }
+        .sharewith {
+            margin-top: 24px;
+            max-width: 526px;
+            height: 24px;
+
+            font-family: SF Pro Rounded;
+            font-style: normal;
+            font-weight: normal;
+            font-size: 14px;
+            line-height: 24px;
+            /* identical to box height, or 171% */
+            text-align: center;
+
+            color: #000000;
+        }
+        .share-button {
+            margin-top: 16px;
+        }
+        .share-button img{
+            width: 48px !important;
+            height: 48px !important;
+        }
+    </style>
+</head>
+
+<body style="-moz-box-sizing:border-box;-ms-text-size-adjust:100%;-webkit-box-sizing:border-box;-webkit-text-size-adjust:100%;Margin:0;background:#F1F1F1!important;box-sizing:border-box;color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:14px;font-weight:400;line-height:24px;margin:0;min-width:100%;padding:0;text-align:left;width:100%!important"><span class="preheader" style="color:#f3f3f3;display:none!important;font-size:1px;line-height:1px;max-height:0;max-width:0;mso-hide:all!important;opacity:0;overflow:hidden;visibility:hidden"></span>
+    <table class="body" style="Margin:0;background:#F1F1F1!important;border-collapse:collapse;border-spacing:0;color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:14px;font-weight:400;height:100%;line-height:24px;margin:0;padding:0;text-align:left;vertical-align:top;width:100%">
+        <tr style="padding:0;text-align:left;vertical-align:top">
+            <td class="center" align="center" valign="top" style="-moz-hyphens:auto;-webkit-hyphens:auto;Margin:0;border-collapse:collapse!important;color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:14px;font-weight:400;hyphens:auto;line-height:24px;margin:0;padding:0;text-align:left;vertical-align:top;word-wrap:break-word">
+                <center data-parsed style="min-width:580px;width:100%">
+                    <table class="spacer desktop-visible float-center" style="Margin:0 auto;border-collapse:collapse;border-spacing:0;display:table;float:none;margin:0 auto;padding:0;text-align:center;vertical-align:top;width:100%">
+                        <tbody>
+                            <tr style="padding:0;text-align:left;vertical-align:top">
+                                <td height="48px" style="-moz-hyphens:auto;-webkit-hyphens:auto;Margin:0;border-collapse:collapse!important;color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:48px;font-weight:400;hyphens:auto;line-height:48px;margin:0;mso-line-height-rule:exactly;padding:0;text-align:left;vertical-align:top;word-wrap:break-word">&#xA0;</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table align="center" class="container float-center" style="Margin:0 auto;background:#fefefe;border-collapse:collapse;border-radius:16px!important;border-spacing:0;float:none;margin:0 auto;padding:24px;text-align:center;vertical-align:top;width:580px">
+                        <tbody>
+                            <tr style="padding:0;text-align:left;vertical-align:top">
+                                <td style="-moz-hyphens:auto;-webkit-hyphens:auto;Margin:0;border-collapse:collapse!important;color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:14px;font-weight:400;hyphens:auto;line-height:24px;margin:0;padding:0;text-align:left;vertical-align:top;word-wrap:break-word">
+                                    <table class="spacer" style="border-collapse:collapse;border-spacing:0;padding:0;text-align:left;vertical-align:top;width:100%">
+                                        <tbody>
+                                            <tr style="padding:0;text-align:left;vertical-align:top">
+                                                <td height="24px" style="-moz-hyphens:auto;-webkit-hyphens:auto;Margin:0;border-collapse:collapse!important;color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:24px;font-weight:400;hyphens:auto;line-height:24px;margin:0;mso-line-height-rule:exactly;padding:0;text-align:left;vertical-align:top;word-wrap:break-word">&#xA0;</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <table class="row" style="border-collapse:collapse;border-spacing:0;display:table;padding:0;position:relative;text-align:left;vertical-align:top;width:100%">
+                                        <tbody>
+                                            <tr style="padding:0;text-align:left;vertical-align:top">
+                                                <th class="mobile-p-0 small-12 large-12 columns first last" style="Margin:0 auto;color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:14px;font-weight:400;line-height:24px;margin:0 auto;padding:0;padding-bottom:24px;padding-left:24px;padding-right:24px;text-align:left;width:556px">
+                                                    <table style="border-collapse:collapse;border-spacing:0;padding:0;text-align:left;vertical-align:top;width:100%">
+                                                        <tr style="padding:0;text-align:left;vertical-align:top">
+                                                            <th style="Margin:0;color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:14px;font-weight:400;line-height:24px;margin:0;padding:0;text-align:left"><img class="logo" src="http://lussopixels.com/elsa/assets/welcome/logo.png" alt style="-ms-interpolation-mode:bicubic;clear:both;display:block;max-width:100%;outline:0;text-decoration:none;width:115px; margin: auto;"></th>
+                                                            <th class="expander" style="Margin:0;color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:14px;font-weight:400;line-height:24px;margin:0;padding:0!important;text-align:left;visibility:hidden;width:0"></th>
+                                                        </tr>
+                                                    </table>
+                                                </th>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <table class="row" style="border-collapse:collapse;border-spacing:0;display:table;padding:0;position:relative;text-align:left;vertical-align:top;width:100%">
+                                        <tbody>
+                                            <tr style="padding:0;text-align:left;vertical-align:top">
+                                                <th class="small-12 large-12 columns first last" style="Margin:0 auto;color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:14px;font-weight:400;line-height:24px;margin:0 auto;padding:0;padding-bottom:24px;padding-left:24px;padding-right:24px;text-align:left;width:556px">
+                                                    <table style="border-collapse:collapse;border-spacing:0;padding:0;text-align:left;vertical-align:top;width:100%">
+                                                        <tr style="padding:0;text-align:left;vertical-align:top">
+                                                            <th style="Margin:0;color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:14px;font-weight:400;line-height:24px;margin:0;padding:0;text-align:left"><img class="head-desktop" src="https://elsaspeak.com/wp-content/uploads/2020/12/iphone12_mailconfirm_header.png" alt style="-ms-interpolation-mode:bicubic;clear:both;display:block;max-width:100%;outline:0;text-decoration:none;width:auto"></th>
+                                                            <th class="expander" style="Margin:0;color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:14px;font-weight:400;line-height:24px;margin:0;padding:0!important;text-align:left;visibility:hidden;width:0"></th>
+                                                        </tr>
+                                                    </table>
+                                                </th>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <img class="head-mobile" src="https://elsaspeak.com/wp-content/uploads/2020/12/iphone12_mailconfirm_header.png" alt style="-ms-interpolation-mode:bicubic;clear:both;display:none;max-width:100%;outline:0;text-decoration:none;width:auto">
+                                    <table class="spacer" style="border-collapse:collapse;border-spacing:0;padding:0;text-align:left;vertical-align:top;width:100%">
+                                        <tbody>
+                                            <tr style="padding:0;text-align:left;vertical-align:top">
+                                                <td height="12px" style="-moz-hyphens:auto;-webkit-hyphens:auto;Margin:0;border-collapse:collapse!important;color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:12px;font-weight:400;hyphens:auto;line-height:12px;margin:0;mso-line-height-rule:exactly;padding:0;text-align:left;vertical-align:top;word-wrap:break-word">&#xA0;</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <table class="row" style="border-collapse:collapse;border-spacing:0;display:table;padding:0;position:relative;text-align:left;vertical-align:top;width:100%">
+                                        <tbody>
+                                            <tr style="padding:0;text-align:left;vertical-align:top">
+                                                <th class="small-12 large-12 columns first last" style="Margin:0 auto;color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:14px;font-weight:400;line-height:24px;margin:0 auto;padding:0;padding-bottom:24px;padding-left:24px;padding-right:24px;text-align:left;width:556px">
+                                                    <table style="border-collapse:collapse;border-spacing:0;padding:0;text-align:left;vertical-align:top;width:100%">
+                                                        <tr style="padding:0;text-align:left;vertical-align:top">
+                                                            <th style="Margin:0;color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:14px;font-weight:400;line-height:24px;margin:0;padding:0;text-align:left">
+                                                                <table class="spacer" style="border-collapse:collapse;border-spacing:0;padding:0;text-align:left;vertical-align:top;width:100%">
+                                                                    <tbody>
+                                                                        <tr style="padding:0;text-align:left;vertical-align:top">
+                                                                            <td height="12px" style="-moz-hyphens:auto;-webkit-hyphens:auto;Margin:0;border-collapse:collapse!important;color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:12px;font-weight:400;hyphens:auto;line-height:12px;margin:0;mso-line-height-rule:exactly;padding:0;text-align:left;vertical-align:top;word-wrap:break-word">&#xA0;</td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                </table>
+                                                                <h4 style="Margin:0;Margin-bottom:10px;color:inherit;font-family:SF Pro Rounded,Arial,sans-serif;font-size:24px;font-weight:bold;line-height:24px;margin:0;margin-bottom:10px;padding:0;text-align:center;word-wrap:normal">Chào {{email}},</h4>
+                                                                <p style="Margin:0;Margin-bottom:10px;color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:18px;font-weight:400;line-height:32px;margin:0;margin-bottom:10px;padding:0;text-align:center">Cảm ơn bạn đã tham gia chương trình Rút thăm trúng thưởng iPhone 12.</p>
+                                                                <table class="spacer" style="border-collapse:collapse;border-spacing:0;padding:0;text-align:left;vertical-align:top;width:100%">
+                                                                    <tbody>
+                                                                        <tr style="padding:0;text-align:left;vertical-align:top">
+                                                                            <td height="12px" style="-moz-hyphens:auto;-webkit-hyphens:auto;Margin:0;border-collapse:collapse!important;color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:12px;font-weight:400;hyphens:auto;line-height:12px;margin:0;mso-line-height-rule:exactly;padding:0;text-align:left;vertical-align:top;word-wrap:break-word">&#xA0;</td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                </table>
+                                                                <p style="Margin:0;Margin-bottom:10px;color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:18px;font-weight:400;line-height:32px;margin:0;margin-bottom:10px;padding:0;text-align:center">Nhớ tải ứng dụng ELSA Speak để tăng cơ hội trúng giải nhé!</p>
+                                                                <table class="spacer" style="border-collapse:collapse;border-spacing:0;padding:0;text-align:left;vertical-align:top;width:100%">
+                                                                    <tbody>
+                                                                        <tr style="padding:0;text-align:left;vertical-align:top">
+                                                                            <td height="12px" style="-moz-hyphens:auto;-webkit-hyphens:auto;Margin:0;border-collapse:collapse!important;color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:12px;font-weight:400;hyphens:auto;line-height:12px;margin:0;mso-line-height-rule:exactly;padding:0;text-align:left;vertical-align:top;word-wrap:break-word">&#xA0;</td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                </table>
+                                                                <p class="head-mobile" style="display: none;margin-top: 48px; max-width: 303px;height: 56px;border: 1px solid #DDDDDD;box-sizing: border-box;border-radius: 33px;font-family: SF Pro Rounded,Arial,sans-serif;font-style: normal;line-height: 46px;text-align: center;background: linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%);border-radius: 123px;margin: auto; color: #ffffff;">
+                                                                    <a href="https://elsaspeak.onelink.me/1AuS/4a0b3497" style="color: #ffffff; text-decoration: none; font-weight: 600;font-size: 18px;">
+                                                                        Tăng cơ hội ngay!
+                                                                    </a>
+                                                                </p>
+                                                                <p class="head-desktop" style="margin-top: 48px; max-width: 303px;height: 56px;border: 1px solid #DDDDDD;box-sizing: border-box;border-radius: 33px;font-family: SF Pro Rounded,Arial,sans-serif;font-style: normal;line-height: 46px;text-align: center;background: linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%);border-radius: 123px;margin: auto; color: #ffffff;">
+                                                                    <a href="https://elsaspeak.com/iphone-12-confirm?email={{email}}&lang={{lang}}" style="color: #ffffff; text-decoration: none; font-weight: 600;font-size: 18px;">
+                                                                        Tăng cơ hội ngay!
+                                                                    </a>
+                                                                </p>
+                                                                <table class="spacer" style="border-collapse:collapse;border-spacing:0;padding:0;text-align:left;vertical-align:top;width:100%">
+                                                                    <tbody>
+                                                                        <tr style="padding:0;text-align:left;vertical-align:top">
+                                                                            <td height="12px" style="-moz-hyphens:auto;-webkit-hyphens:auto;Margin:0;border-collapse:collapse!important;color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:12px;font-weight:400;hyphens:auto;line-height:12px;margin:0;mso-line-height-rule:exactly;padding:0;text-align:left;vertical-align:top;word-wrap:break-word">&#xA0;</td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                </table>
+                                                                <hr style="border: solid 0.1px #E6E6E6;" />
+                                                                <table class="spacer" style="border-collapse:collapse;border-spacing:0;padding:0;text-align:left;vertical-align:top;width:100%">
+                                                                    <tbody>
+                                                                        <tr style="padding:0;text-align:left;vertical-align:top">
+                                                                            <td height="12px" style="-moz-hyphens:auto;-webkit-hyphens:auto;Margin:0;border-collapse:collapse!important;color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:12px;font-weight:400;hyphens:auto;line-height:12px;margin:0;mso-line-height-rule:exactly;padding:0;text-align:left;vertical-align:top;word-wrap:break-word">&#xA0;</td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                </table>
+                                                                <p style="Margin:0;Margin-bottom:10px;color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:18px;line-height:30px;margin:0;margin-bottom:10px;padding:0;text-align:left">
+                                                                    Muốn thêm nhiều cơ hội trúng giải? Hoàn tất 3 nhiệm vụ bên dưới để thêm suất bốc thăm!
+                                                                </p>
+                                                                <table class="spacer" style="border-collapse:collapse;border-spacing:0;padding:0;text-align:left;vertical-align:top;width:100%">
+                                                                    <tbody>
+                                                                        <tr style="padding:0;text-align:left;vertical-align:top">
+                                                                            <td height="12px" style="-moz-hyphens:auto;-webkit-hyphens:auto;Margin:0;border-collapse:collapse!important;color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:12px;font-weight:400;hyphens:auto;line-height:12px;margin:0;mso-line-height-rule:exactly;padding:0;text-align:left;vertical-align:top;word-wrap:break-word">&#xA0;</td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                </table>
+                                                                <center data-parsed style="min-width:508px;width:100%">
+                                                                    <p class="text-center float-center" style="Margin:0;Margin-bottom:10px;color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:18px;font-weight:400;line-height:24px;margin:0;margin-bottom:10px;padding:0;text-align:left" align="center">
+                                                                        <img src="https://elsaspeak.com/wp-content/uploads/2020/12/iphone12_arrow_icon.png" style="width: 18px;height: 18px; vertical-align: text-top;">
+                                                                        &nbsp; <b>+ 1 suất bốc thăm</b> -  Theo dõi trang <a  style="color: #478DFF" href="https://www.facebook.com/groups/409409903269125/?ref=share">Facebook của ELSA</a> </p>
+                                                                </center>
+                                                                <table class="spacer" style="border-collapse:collapse;border-spacing:0;padding:0;text-align:left;vertical-align:top;width:100%">
+                                                                    <tbody>
+                                                                        <tr style="padding:0;text-align:left;vertical-align:top">
+                                                                            <td height="12px" style="-moz-hyphens:auto;-webkit-hyphens:auto;Margin:0;border-collapse:collapse!important;color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:12px;font-weight:400;hyphens:auto;line-height:12px;margin:0;mso-line-height-rule:exactly;padding:0;text-align:left;vertical-align:top;word-wrap:break-word">&#xA0;</td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                </table>
+                                                                <center data-parsed style="min-width:508px;width:100%">
+                                                                    <p class="text-center float-center" style="Margin:0;Margin-bottom:10px;color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:18px;font-weight:400;line-height:24px;margin:0;margin-bottom:10px;padding:0;text-align:left" align="center">
+                                                                        <img src="https://elsaspeak.com/wp-content/uploads/2020/12/iphone12_arrow_icon.png" style="width: 18px;height: 18px; vertical-align: text-top;">
+                                                                        &nbsp; <b>+ 20 suất bốc thăm </b> - <a style="color: #478DFF" href="https://elsaspeak.onelink.me/1AuS/4a0b3497">
+                                                                            Tải ứng dụng
+                                                                        </a>& đăng ký tài khoản.</p>
+                                                                </center>
+                                                                <table class="spacer" style="border-collapse:collapse;border-spacing:0;padding:0;text-align:left;vertical-align:top;width:100%">
+                                                                    <tbody>
+                                                                        <tr style="padding:0;text-align:left;vertical-align:top">
+                                                                            <td height="12px" style="-moz-hyphens:auto;-webkit-hyphens:auto;Margin:0;border-collapse:collapse!important;color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:12px;font-weight:400;hyphens:auto;line-height:12px;margin:0;mso-line-height-rule:exactly;padding:0;text-align:left;vertical-align:top;word-wrap:break-word">&#xA0;</td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                </table>
+                                                                <center data-parsed style="min-width:508px;width:100%">
+                                                                    <p class="text-center float-center" style="Margin:0;Margin-bottom:10px;color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:18px;font-weight:400;line-height:24px;margin:0;margin-bottom:10px;padding:0;text-align:left" align="center">
+                                                                        <img src="https://elsaspeak.com/wp-content/uploads/2020/12/iphone12_arrow_icon.png" style="width: 18px;height: 18px; vertical-align: text-top;">
+                                                                        &nbsp; <b>+ 5 suất bốc thăm </b>-  Mời bạn bè đăng ký tài khoản ELSA qua đường link bên dưới. Bạn có thể mời càng nhiều bạn càng tốt (5 bạn đăng ký tài khoản ELSA thành công, bạn sẽ được cộng 25 suất bốc thăm): </p>
+                                                                </center>
+                                                                <p class="link-ref">
+                                                                    {{link_invite}}
+                                                                </p>
+                                                                
+                                                                <p class="sharewith">
+                                                                    Chia sẻ:
+                                                                </p>
+                                                                <div class="share-button" style="text-align: center;">
+                                                                    <a href="https://www.facebook.com/sharer/sharer.php?u={{link_invite}}" style="margin-right: 16px; text-decoration: none;"  target="_blank">
+                                                                        <img src="https://elsaspeak.com/wp-content/uploads/2020/12/fb-ic-share-2.png" alt="">
+                                                                    </a>
+                                                                    <a href="http://www.twitter.com/share?url={{link_invite}}" style="margin-right: 16px;"  target="_blank">
+                                                                        <img src="https://elsaspeak.com/wp-content/uploads/2020/12/tt-ic-share.png" alt=""></a>
+                                                                    <a href="https://elsaspeak.com/api/campaign/invite-friend-email?email={{email}}&link={{link_invite}}&lang={{lang}}"><img src="https://elsaspeak.com/wp-content/uploads/2020/12/email-ic-share-2.png" alt=""></a>
+                                                                </div>
+                                                                <br />
+                                                                <p style="font-family: SF Pro Rounded; font-style: normal; font-weight: normal; font-size: 14px; line-height: 20px; text-align: center;color: #000000; opacity: 0.78;">*Để được xác nhận giới thiệu thành công, bạn của bạn phải tải và đăng ký 1 tài khoản ELSA.</p>
+                                                                <p style="Margin:0;Margin-bottom:10px;color:#000000;font-family:SF Pro Rounded,Arial,sans-serif;font-size:16px;font-weight:normal;line-height:25px;margin:0;margin-bottom:10px;padding:0;text-align:center;opacity: 0.9;">Kết thúc vào Thứ Hai, 04/01/2021, lúc 0h đêm (múi giờ Thái Bình Dương)</p>
+                                                                <table class="spacer" style="border-collapse:collapse;border-spacing:0;padding:0;text-align:left;vertical-align:top;width:100%">
+                                                                    <tbody>
+                                                                        <tr style="padding:0;text-align:left;vertical-align:top">
+                                                                            <td height="12px" style="-moz-hyphens:auto;-webkit-hyphens:auto;Margin:0;border-collapse:collapse!important;color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:12px;font-weight:400;hyphens:auto;line-height:12px;margin:0;mso-line-height-rule:exactly;padding:0;text-align:left;vertical-align:top;word-wrap:break-word">&#xA0;</td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                </table>
+                                                                
+                                                                <center data-parsed style="min-width:508px;width:100%">
+                                                                    <p class="text-center float-center" style="Margin:0;Margin-bottom:10px;color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:14px;font-weight:400;line-height:24px;margin:0;margin-bottom:10px;padding:0;text-align:center" align="center">Sent with <b style="color:#FF5A96">&#9829;</b> from ELSA</p>
+                                                                </center>
+                                                                <table class="spacer" style="border-collapse:collapse;border-spacing:0;padding:0;text-align:left;vertical-align:top;width:100%">
+                                                                    <tbody>
+                                                                        <tr style="padding:0;text-align:left;vertical-align:top">
+                                                                            <td height="16px" style="-moz-hyphens:auto;-webkit-hyphens:auto;Margin:0;border-collapse:collapse!important;color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:16px;font-weight:400;hyphens:auto;line-height:16px;margin:0;mso-line-height-rule:exactly;padding:0;text-align:left;vertical-align:top;word-wrap:break-word">&#xA0;</td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                </table>
+                                                                <center data-parsed style="min-width:508px;width:100%">
+                                                                    <p class="text-center float-center" style="Margin:0;Margin-bottom:10px;color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:14px;font-weight:400;line-height:24px;margin:0;margin-bottom:10px;padding:0;text-align:center" align="center"><img src="http://lussopixels.com/elsa/assets/welcome/location.png" alt style="-ms-interpolation-mode:bicubic;clear:both;display:inline;height:auto;max-width:100%;outline:0;text-decoration:none;vertical-align:-3px;width:12px">&nbsp; 121 Day Street, San Francisco, CA 94131</p>
+                                                                </center>
+                                                                <table class="spacer" style="border-collapse:collapse;border-spacing:0;padding:0;text-align:left;vertical-align:top;width:100%">
+                                                                    <tbody>
+                                                                        <tr style="padding:0;text-align:left;vertical-align:top">
+                                                                            <td height="4px" style="-moz-hyphens:auto;-webkit-hyphens:auto;Margin:0;border-collapse:collapse!important;color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:4px;font-weight:400;hyphens:auto;line-height:4px;margin:0;mso-line-height-rule:exactly;padding:0;text-align:left;vertical-align:top;word-wrap:break-word">&#xA0;</td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                </table>
+                                                                <center data-parsed style="min-width:508px;width:100%">
+                                                                    <table align="center" class="menu float-center" style="Margin:0 auto;border-collapse:collapse;border-spacing:0;float:none;margin:0 auto;padding:0;text-align:center;vertical-align:top;width:auto!important">
+                                                                        <tr style="padding:0;text-align:left;vertical-align:top">
+                                                                            <td style="-moz-hyphens:auto;-webkit-hyphens:auto;Margin:0;border-collapse:collapse!important;color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:14px;font-weight:400;hyphens:auto;line-height:24px;margin:0;padding:0;text-align:left;vertical-align:top;word-wrap:break-word">
+                                                                                <table style="border-collapse:collapse;border-spacing:0;padding:0;text-align:left;vertical-align:top;width:100%">
+                                                                                    <tr style="padding:0;text-align:left;vertical-align:top">
+                                                                                        <a href="mailto:support@elsanow.io" style="Margin:0;color:#2199e8;font-family:SF Pro Rounded,Arial,sans-serif;font-size:14px!important;font-weight:400;line-height:24px;margin:0;padding:0;text-align:left;text-decoration:none"><img src="http://lussopixels.com/elsa/assets/welcome/envelope.png" alt style="-ms-interpolation-mode:bicubic;border:none;clear:both;display:inline;height:auto;max-width:100%;outline:0;text-decoration:none;vertical-align:-2px;width:15px">&nbsp; support@elsanow.io</a>&nbsp;&nbsp;&nbsp;
+                                                                                        <a href="tel:+84904065063" style="Margin:0;color:#2199e8;font-family:SF Pro Rounded,Arial,sans-serif;font-size:14px!important;font-weight:400;line-height:24px;margin:0;padding:0;text-align:left;text-decoration:none"><img src="http://lussopixels.com/elsa/assets/welcome/phone.png" alt style="-ms-interpolation-mode:bicubic;border:none;clear:both;display:inline;height:auto;max-width:100%;outline:0;text-decoration:none;vertical-align:-2px;width:15px">&nbsp; +84 904 065 063</a>
+                                                                                    </tr>
+                                                                                </table>
+                                                                            </td>
+                                                                        </tr>
+                                                                    </table>
+                                                                </center>
+                                                                <center data-parsed style="min-width:508px;width:100%">
+                                                                    <a href="{{unsubcribe|default:'#'}}" style="text-align: center;" target="_blank">
+                                                                        <button class="unsubcribe">
+                                                                            Ngừng nhận tin
+                                                                        </button>
+                                                                    </a>
+                                                                </center>
+                                                                
+                                                                <center data-parsed style="min-width:508px;width:100%">
+                                                                    <table align="center" class="menu float-center" style="Margin:0 auto;border-collapse:collapse;border-spacing:0;float:none;margin:0 auto;padding:0;text-align:center;vertical-align:top;width:auto!important">
+                                                                        <tr style="padding:0;text-align:left;vertical-align:top">
+                                                                            <td style="-moz-hyphens:auto;-webkit-hyphens:auto;Margin:0;border-collapse:collapse!important;color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:14px;font-weight:400;hyphens:auto;line-height:24px;margin:0;padding:0;text-align:left;vertical-align:top;word-wrap:break-word">
+                                                                                <table style="border-collapse:collapse;border-spacing:0;padding:0;text-align:left;vertical-align:top;width:100%">
+                                                                                    <tr style="padding:0;text-align:left;vertical-align:top">
+                                                                                        <a href="<%asm_global_unsubscribe_url%>" target="_blank" style="Margin:0;color:#0056D2!important;font-family:SF Pro Rounded,Arial,sans-serif;font-size:12px!important;font-weight:400;line-height:24px;margin:0;padding:0;text-align:left;text-decoration:none"></a>
+                                                                                    </tr>
+                                                                                </table>
+                                                                            </td>
+                                                                        </tr>
+                                                                    </table>
+                                                                </center>
+                                                                <table class="spacer" style="border-collapse:collapse;border-spacing:0;padding:0;text-align:left;vertical-align:top;width:100%">
+                                                                    <tbody>
+                                                                        <tr style="padding:0;text-align:left;vertical-align:top">
+                                                                            <td height="32px" style="-moz-hyphens:auto;-webkit-hyphens:auto;Margin:0;border-collapse:collapse!important;color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:32px;font-weight:400;hyphens:auto;line-height:32px;margin:0;mso-line-height-rule:exactly;padding:0;text-align:left;vertical-align:top;word-wrap:break-word">&#xA0;</td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                </table>
+                                                            </th>
+                                                        </tr>
+                                                    </table>
+                                                </th>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </center>
+            </td>
+        </tr>
+    </table>
+    <!-- prevent Gmail on iOS font size manipulation -->
+    <div style="display:none;white-space:nowrap;font:15px courier;line-height:0">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</div>
+</body>
+
+</html>
