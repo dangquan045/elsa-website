@@ -45,6 +45,8 @@ class TokenHandler(metaclass=Singleton):
             logger.info(f"{type(self).__name__}::: Get from Redis:::  {_saved_token}")
             if _saved_token is not None:
                 access_token = _saved_token.get("access_token")
+                if not access_token:
+                    access_token = ''
                 now: int = pendulum.now('UTC').int_timestamp
                 token_expired_in: int = int((int(_saved_token.get("expired_time")) - now) / 60)
 
