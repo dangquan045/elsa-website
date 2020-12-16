@@ -1777,7 +1777,7 @@ class EmailInviteFriend(View):
         if lang == 'vi':
             email_subject = "Cơ hội nhận ngay 1 điện thoại iPhone 12 Pro hoàn toàn MIỄN PHÍ!"
         elif lang == 'ja':
-            email_subject = "Win the iPhone 12 Pro for FREE"
+            email_subject = "新品のiPhone 12 Proを抽選でもらっちゃおう！"
 
         template = 'emails/campaign/iphone12/invite_friend_template.html'
         if lang == 'vi':
@@ -1807,7 +1807,7 @@ class EmailInviteFriend(View):
             email_subject = _subject or "Cơ hội nhận ngay 1 điện thoại iPhone 12 Pro hoàn toàn MIỄN PHÍ!"
         elif lang == 'ja':
             template = f'emails/campaign/iphone12/email_invitation-ja.html'
-            email_subject = _subject or "ELSA VIPになるのを助けてください！"
+            email_subject = _subject or "新品のiPhone 12 Proを抽選でもらっちゃおう！"
         htmly = get_template(template)
         html_content = htmly.render({'link_invite': request.POST.get('link')})
         plaintext = get_template(f'emails/campaign/iphone12/email_invitation.txt')
