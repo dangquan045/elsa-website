@@ -1661,6 +1661,7 @@ class registerCampaign(VipWaittingList):
                     json.dumps(data),
                     content_type='application/json', status=200)
         else:
+            data['link_invite'] = register.invite_link
             invite_activity = self.get_invite_friend_by_referal_id(register)
             detail_activities = CampaignActionType.get_by_camp_email(register.id)
             for activity in detail_activities:
@@ -1670,7 +1671,8 @@ class registerCampaign(VipWaittingList):
             if "signup_app_camp_time" not in data and data["is_exist_email_elsa"] and not data['is_old_elsa_acc']: # check user download and sign-up app after start_date campaign
                 data["signup_app_camp_time"] = self.NUMBER_ENTRY_SIGNUP_APP
                 CampaignActionType.create_action("signup_app_camp_time", self.NUMBER_ENTRY_SIGNUP_APP, register.id)
-            data['link_invite'] = register.invite_link
+                self.send_email_signup(data)
+
         return HttpResponse(
                 json.dumps(data),
                 content_type='application/json', status=200)
@@ -1695,22 +1697,22 @@ class registerCampaign(VipWaittingList):
         )
 
     def send_email_signup(self, data):
-        plaintext = get_template(f'emails/campaign/iphone12/confirmed.txt')
+        plaintext = get_template(f'emails/campaign/iphone12/install_signup.txt')
 
         email_subject = "You have entered the iPhone free giveaway campaign by ELSA! Act now to increase your chance for FREE!"
-        template = f'emails/campaign/iphone12/confirmed.html'
-        # if data.get('lang') == 'vi':
-        #     template = f'emails/campaign/vip-waiting-2020-vi.html'
-        #     email_subject = "Đừng quên! BƯỚC CUỐI CÙNG để trở thành VIP của ELSA"
-        # elif data.get('lang') == 'ja':
-        #     template = f'emails/campaign/vip-waiting-2020-ja.html'
-        #     email_subject = "お忘れなく！ELSA VIPになるための最後のステップ"
+        template = f'emails/campaign/iphone12/install_signup.html'
+        if data.get('lang') == 'vi':
+            template = f'emails/campaign/iphone12/install_signup.html'
+            email_subject = "Đừng quên! BƯỚC CUỐI CÙNG để trở thành VIP của ELSA"
+        elif data.get('lang') == 'ja':
+            template = f'emails/campaign/iphone12/install_signup.html'
+            email_subject = "お忘れなく！ELSA VIPになるための最後のステップ"
         htmly = get_template(template)
         text_content = plaintext.render(data)
         html_content = htmly.render(data)
         email.send_mail_v2_async(
             [parse.unquote(data['email'])], email_subject, text_content, html_content,
-            tracking_category=('Iphone12 List Confirmation',)
+            tracking_category=('Iphone12 install signup account',)
         )
 
 class BonusEntry(View):
