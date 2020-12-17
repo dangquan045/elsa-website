@@ -1661,6 +1661,7 @@ class registerCampaign(VipWaittingList):
                     json.dumps(data),
                     content_type='application/json', status=200)
         else:
+            data['link_invite'] = register.invite_link
             invite_activity = self.get_invite_friend_by_referal_id(register)
             detail_activities = CampaignActionType.get_by_camp_email(register.id)
             for activity in detail_activities:
@@ -1670,7 +1671,8 @@ class registerCampaign(VipWaittingList):
             if "signup_app_camp_time" not in data and data["is_exist_email_elsa"] and not data['is_old_elsa_acc']: # check user download and sign-up app after start_date campaign
                 data["signup_app_camp_time"] = self.NUMBER_ENTRY_SIGNUP_APP
                 CampaignActionType.create_action("signup_app_camp_time", self.NUMBER_ENTRY_SIGNUP_APP, register.id)
-            data['link_invite'] = register.invite_link
+                self.send_email_signup(data)
+
         return HttpResponse(
                 json.dumps(data),
                 content_type='application/json', status=200)
@@ -1680,12 +1682,12 @@ class registerCampaign(VipWaittingList):
 
         email_subject = "You have entered the iPhone free giveaway campaign by ELSA! Act now to increase your chance for FREE!"
         template = f'emails/campaign/iphone12/confirmed.html'
-        # if data.get('lang') == 'vi':
-        #     template = f'emails/campaign/vip-waiting-2020-vi.html'
-        #     email_subject = "Đừng quên! BƯỚC CUỐI CÙNG để trở thành VIP của ELSA"
-        # elif data.get('lang') == 'ja':
-        #     template = f'emails/campaign/vip-waiting-2020-ja.html'
-        #     email_subject = "お忘れなく！ELSA VIPになるための最後のステップ"
+        if data.get('lang') == 'vi':
+            template = f'emails/campaign/iphone12/confirmed-vi.html'
+            email_subject = "Bạn đã đăng ký tham gia chương trình Rút thăm trúng iPhone từ ELSA! Tăng xác suất chiến thắng của bạn ngay!"
+        elif data.get('lang') == 'ja':
+            template = f'emails/campaign/iphone12/confirmed-ja.html'
+            email_subject = "お忘れなく！ELSA VIPになるための最後のステップ"
         htmly = get_template(template)
         text_content = plaintext.render(data)
         html_content = htmly.render(data)
@@ -1695,23 +1697,37 @@ class registerCampaign(VipWaittingList):
         )
 
     def send_email_signup(self, data):
-        plaintext = get_template(f'emails/campaign/iphone12/confirmed.txt')
+        data['total_entries'] = self.total_entries(data)
+        plaintext = get_template(f'emails/campaign/iphone12/install_signup.txt')
 
-        email_subject = "You have entered the iPhone free giveaway campaign by ELSA! Act now to increase your chance for FREE!"
-        template = f'emails/campaign/iphone12/confirmed.html'
-        # if data.get('lang') == 'vi':
-        #     template = f'emails/campaign/vip-waiting-2020-vi.html'
-        #     email_subject = "Đừng quên! BƯỚC CUỐI CÙNG để trở thành VIP của ELSA"
-        # elif data.get('lang') == 'ja':
-        #     template = f'emails/campaign/vip-waiting-2020-ja.html'
-        #     email_subject = "お忘れなく！ELSA VIPになるための最後のステップ"
+        email_subject = "Thank you for joining the iPhone 12 Pro giveaway!"
+        template = f'emails/campaign/iphone12/install_signup.html'
+        if data.get('lang') == 'vi':
+            template = f'emails/campaign/iphone12/install_signup-vi.html'
+            email_subject = "Cảm ơn bạn đã tham gia chương trình Rút thăm trúng thưởng iPhone 12 Pro của ELSA."
+        elif data.get('lang') == 'ja':
+            template = f'emails/campaign/iphone12/install_signup-ja.html'
+            email_subject = "お忘れなく！ELSA VIPになるための最後のステップ"
         htmly = get_template(template)
         text_content = plaintext.render(data)
         html_content = htmly.render(data)
         email.send_mail_v2_async(
             [parse.unquote(data['email'])], email_subject, text_content, html_content,
-            tracking_category=('Iphone12 List Confirmation',)
+            tracking_category=('Iphone12 install signup account',)
         )
+
+    def total_entries(self, data):
+        total_entries = 0
+        if "register_campaign" in data:
+            total_entries = total_entries + 1
+        if "visit_facebook" in data:
+            total_entries = total_entries + 1
+        if "signup_app_camp_time" in data:
+            total_entries = total_entries + 20
+        if "invite_friend" in data:
+            total_entries = total_entries + data["invite_friend"]
+
+        return total_entries
 
 class BonusEntry(View):
     def get(self, request):
@@ -1759,15 +1775,15 @@ class EmailInviteFriend(View):
         email_ = parse.unquote(_email)
         email_subject = "Win the iPhone 12 Pro for FREE"
         if lang == 'vi':
-            email_subject = "Win the iPhone 12 Pro for FREE"
+            email_subject = "Cơ hội nhận ngay 1 điện thoại iPhone 12 Pro hoàn toàn MIỄN PHÍ!"
         elif lang == 'ja':
-            email_subject = "Win the iPhone 12 Pro for FREE"
+            email_subject = "新品のiPhone 12 Proを抽選でもらっちゃおう！"
 
         template = 'emails/campaign/iphone12/invite_friend_template.html'
         if lang == 'vi':
-            template = 'emails/campaign/iphone12/invite_friend_template.html'
+            template = 'emails/campaign/iphone12/invite_friend_template-vi.html'
         elif lang == 'ja':
-            template = 'emails/campaign/iphone12/invite_friend_template.html'
+            template = 'emails/campaign/iphone12/invite_friend_template-ja.html'
         data = {
             'email': _email,
             'link': link,
@@ -1785,17 +1801,17 @@ class EmailInviteFriend(View):
         _subject = request.POST.get('subject')
         template = f'emails/campaign/iphone12/email_invitation.html'
         lang = request.POST.get('lang')
-        email_subject = _subject or "Help me become ELSA VIP!"
+        email_subject = _subject or "Win the iPhone 12 Pro for FREE"
         if lang == 'vi':
-            template = f'emails/campaign/iphone12/email_invitation.html'
-            email_subject = _subject or "Hãy giúp mình trở thành thành viên VIP của ELSA"
+            template = f'emails/campaign/iphone12/email_invitation-vi.html'
+            email_subject = _subject or "Cơ hội nhận ngay 1 điện thoại iPhone 12 Pro hoàn toàn MIỄN PHÍ!"
         elif lang == 'ja':
-            template = f'emails/campaign/iphone12/email_invitation.html'
-            email_subject = _subject or "ELSA VIPになるのを助けてください！"
+            template = f'emails/campaign/iphone12/email_invitation-ja.html'
+            email_subject = _subject or "新品のiPhone 12 Proを抽選でもらっちゃおう！"
         htmly = get_template(template)
-        html_content = htmly.render({'link': request.POST.get('link')})
+        html_content = htmly.render({'link_invite': request.POST.get('link')})
         plaintext = get_template(f'emails/campaign/iphone12/email_invitation.txt')
-        text_content = plaintext.render({'link': request.POST.get('link')})
+        text_content = plaintext.render({'link_invite': request.POST.get('link')})
         try:
             email.send_mail_v2_user(
                 from_, to_, email_subject, text_content, html_content,
@@ -1814,9 +1830,9 @@ class EmailInviteFriend(View):
         }
         template = 'emails/campaign/iphone12/invite_friend_template.html'
         if lang == 'vi':
-            template = 'emails/campaign/iphone12/invite_friend_template.html'
+            template = 'emails/campaign/iphone12/invite_friend_template-vi.html'
         elif lang == 'ja':
-            template = 'emails/campaign/iphone12/invite_friend_template.html'
+            template = 'emails/campaign/iphone12/invite_friend_template-ja.html'
         return render(request, template, context=data)
 
 class EmailInviteFriendTmp(View):
@@ -1826,11 +1842,11 @@ class EmailInviteFriendTmp(View):
         lang = request.GET.get('lang')
         data = {
             'email': _email,
-            'link': link,
+            'link_invite': link,
         }
         template = 'emails/campaign/iphone12/email_invitation.html'
         if lang == 'vi':
-            template = 'emails/campaign/iphone12/email_invitation.html'
+            template = 'emails/campaign/iphone12/email_invitation-vi.html'
         elif lang == 'ja':
-            template = 'emails/campaign/iphone12/email_invitation.html'
+            template = 'emails/campaign/iphone12/email_invitation-ja.html'
         return render(request, template, context=data)
