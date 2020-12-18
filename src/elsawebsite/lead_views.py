@@ -36,6 +36,7 @@ from .baseviews import BaseLeadView, BaseView, BaseLead, MultiMembership
 from .utils import zoho, payment_portal, gsheet
 from helper import profile as pf
 from elsawebsite.utils import ELSA_INFO, get_ip
+from .utils.affiliate_tracking import Affiliate
 
 DEFAULT_PREFIX = 'TELVI'
 
@@ -284,7 +285,8 @@ class DiscountAPI(BaseLeadView):
             'method': request.POST.get('method', ''),
             'web_tracking_lead_source': request.POST.get('web_tracking_lead_source',
                                                          request.POST.get('lead_source', '')),
-            'query_dict': self.get_query_dict(request)
+            'query_dict': self.get_query_dict(request),
+            'cookie': request.COOKIES,
         }
         return JsonResponse(self.handle(data))
 
@@ -354,7 +356,7 @@ class DiscountAPIPaypal(DiscountAPI):
             # lead_fake = self.create_lead_fake(order_no, data['name'], data['phone'], data['email'], data['lead_source'],
             #                                   data['membership'], extra_crmid= 'PAYPAL')
         self.save_web_tracking_lead_source(crm_id, data['web_tracking_lead_source'],
-                                           query_dict=data['query_dict'])
+                                           **data)
         session = payment_portal.PayPalTweak.combine_info(data['membership'], data['phone'], data['email'],
                                                           data['discount_code'], data['voucher'], data['type'],
                                                           data['name'], str(amt), data["currency"], data['lead_source'])
@@ -384,6 +386,12 @@ class PaymentCOD(BaseView):
             logger.exception('/payment GET saving unique discount code ')
         try:
             payment_method = self.update_lead_cod(request)
+            web_tracking_lead_source = request.GET.get('web_tracking_lead_source')
+            record_id = request.GET.get('record_id')
+            if request.GET.get('web_tracking_lead_source') == 'INFACCESSTRADE':
+                logger.info(f'cod {web_tracking_lead_source} {record_id}')
+                Affiliate.accesstrade_create_order(web_tracking_lead_source, record_id, method='COD',
+                                                   cookie=request.COOKIES)
             return render(request, self.get_template, {"submitted_msg": "Done", "payment_method": payment_method})
         except:
             logger.exception('/payment GET save_cod_info ')
@@ -593,7 +601,8 @@ class AjaxPayment(BaseLeadView):
                                           post_data=post_data, query_dict=query_dict, order_info=order_info, **new_param
                                           )
             self.save_web_tracking_lead_source(crm_id, web_tracking_lead_source,
-                                               query_dict = self.get_query_dict(request))
+                                               query_dict=self.get_query_dict(request),
+                                               cookie=request.COOKIES)
             lead.CRMID = crm_id
             try:
                 lead.save()
@@ -683,7 +692,8 @@ class AjaxGlobalLead(BaseLead, LandingPageAffiliate):
         if not crm_id:
             crm_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
         self.save_web_tracking_lead_source(crm_id, web_tracking_lead_source,
-                                           query_dict=self.get_query_dict(request))
+                                           query_dict=self.get_query_dict(request),
+                                           cookie=request.COOKIES)
         lead = self.create_lead_global(crm_id, currency, country, lead_source, discount_code, membership, search, email, name, phone, gclid_field)
         return HttpResponse(json.dumps({'record_id': crm_id}), content_type='application/json')
 
