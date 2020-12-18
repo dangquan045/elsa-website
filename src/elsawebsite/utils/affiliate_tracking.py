@@ -1,0 +1,190 @@
+import json
+import os
+import logging
+import time
+from urllib import parse
+import requests
+
+from datetime import timedelta, datetime
+from django.utils import timezone
+from api.models import AffiliateTracking, TrackingLeadSource
+from elsawebsite.discount_plan import DiscountSecond, DiscountFirst
+from elsawebsite.utils import zoho
+from helper.profile import create_retry_decorator
+from helper import profile as pf
+logger = logging.getLogger(__name__)
+ACCESSTRADE_KEY = 'vCe6zoiN0T9djXQhKck9EUf646xHKimy'
+
+
+def last_exception_handler(func_name, except_str, *args, **kwargs):
+    logger.warning('Gheet writing exception, saving the case to database')
+    AffiliateTracking.new(function=func_name, args_dumped=json.dumps(args), kwarg_dumped=json.dumps(kwargs), reason=except_str[:100])
+
+
+class AffiliateException(ValueError):
+    pass
+
+
+def cond(e, times):
+    if times >= 3:
+        return False
+    if not isinstance(e, AffiliateException):
+        return False
+    logger.warning('Exception on Affiliate, retrying')
+    return True
+
+
+_retry = create_retry_decorator(cond, waiting_time=5, raise_ex=True, last_exception_handler=last_exception_handler)
+
+
+# @pf.run_async_in_thread
+@_retry
+def accesstrade_order(web_tracking_lead_source, record_id, payment_info, method='COD', close='won'):
+    package = payment_info.get('membership')
+    transaction_id = f'{record_id}_{round(time.time())}'
+    try:
+        if method != 'COD':
+            _aff_sid = ''
+            _ = TrackingLeadSource.get_tracking(record_id)
+            data = _.data
+            if data:
+                _aff_sid = data.get('query_dict', {}).get('aff_sid')
+                if not _aff_sid:
+                    _aff_sid = data.get('cookie', {}).get('_aff_sid')
+            price = payment_info.get('price')
+            discount = payment_info.get('discount')
+            phone = payment_info.get('phone')
+            accesstrade_create_order_api(transaction_id, package, _aff_sid, price, discount, phone)
+        return accesstrade_close_order_api(transaction_id, package, close=close)
+    except:
+        logger.exception('accesstrade_order')
+        raise
+
+
+@pf.run_async_in_thread
+@_retry
+def accesstrade_create_order(web_tracking_lead_source, record_id, method='COD', cookie={}):
+    lead_info = zoho.get_lead_by_lead_id(record_id)
+    if lead_info:
+        try:
+            json_data = json.loads(lead_info)["data"][0]
+            package = zoho.package_sold_to_membership(json_data['Package'])
+            if not package:
+                package = 'lifetime_membership'
+            phone = json_data['Phone']
+            second_discount_code = json_data['Discount_Code']
+            price = json_data['Amount']
+        except Exception:
+            logger.exception('accesstrade_create_order')
+            raise
+    else:
+        raise AffiliateException(f'no lead info {record_id}')
+
+    # discount_first = DiscountFirst(discount_code, 'vnd')
+    # discount = discount_first.re_calulate_discount(price, package)
+    if not second_discount_code or second_discount_code == 'None':
+        discount = 0
+    else:
+        discount_code = 'INFACCESSTRADE'
+        discount_first = DiscountFirst(discount_code, 'vnd')
+        discount_price, list_price = discount_first.get_price_info(None, package)
+        discount = round((discount_price - price)/discount_price)
+    _aff_sid = cookie.get('_aff_sid', '')
+    if not _aff_sid:
+        _ = TrackingLeadSource.get_tracking_lead_source(record_id)
+        data = _.data
+        if data:
+            _aff_sid = data.get('query_dict', {}).get('aff_sid')
+            if not _aff_sid:
+                _aff_sid = data.get('cookie', {}).get('_aff_sid')
+    return accesstrade_create_order_api(record_id, package, _aff_sid, price, discount, phone)
+
+
+def accesstrade_create_order_api(record_id, package, _aff_sid, price, discount, phone):
+    body = {
+      "conversion_id": record_id,
+      "conversion_result_id": "30",
+      "tracking_id": _aff_sid,
+      "transaction_id": record_id,
+      "transaction_time": (timezone.now() + timedelta(hours=7)).strftime("%Y-%m-%dT%H:%M:%S"),
+      "transaction_value": price,
+      "transaction_discount": discount,
+      "extra":
+        {
+          "phone_number": phone
+        }
+      ,
+      "items": [
+        {
+          "id": package,
+          "sku": package,
+          "name": package,
+          "price": price,
+          "quantity": 1,
+          "category": package,
+          "category_id": package
+        }
+      ]
+    }
+    access_key = ACCESSTRADE_KEY
+    res = requests.post('https://api.accesstrade.vn/v1/postbacks/conversions', json=body,
+                        headers={
+                            'Authorization': f'Token {access_key}',
+                            'Content-Type': 'application/json'
+                        })
+    logger.info(f'accesstrade api {body} {res.text} {res.status_code}')
+    if res.status_code != 200:
+        raise AffiliateException(f'status_code: {res.status_code}')
+
+
+def accesstrade_close_order_api(transaction_id, package, close='won'):
+    if close == 'won':
+        body = {
+          "transaction_id": transaction_id,
+          "status": 1,
+          "items": [
+            {
+              "id": package,
+              "status": 1
+            }
+          ]
+        }
+    else:
+        body = {
+            "transaction_id": transaction_id,
+            "status": 2,
+            "rejected_reason": "cancelled by customer",
+            "items": [
+                {
+                    "id": package,
+                    "status": 2,
+                    "extra":
+                        {
+                            "rejected_reason": "cancelled by customer"
+                        }
+                },
+            ]
+        }
+    access_key = ACCESSTRADE_KEY
+    res = requests.put('https://api.accesstrade.vn/v1/postbacks/conversions', json=body,
+                        headers={
+                            'Authorization': f'Token {access_key}',
+                            'Content-Type': 'application/json'
+                        })
+    logger.info(f'accesstrade api {body} {res.text} {res.status_code}')
+    if res.status_code == 200:
+        return
+    else:
+        raise AffiliateException(f'status_code: {res.status_code}')
+
+
+class Affiliate:
+    @staticmethod
+    def accesstrade_create_order(web_tracking_lead_source, record_id, method="COD", cookie={}):
+        logger.warning('accesstrade_create_order')
+        accesstrade_create_order(web_tracking_lead_source, record_id, method=method, cookie=cookie)
+
+    @staticmethod
+    def accesstrade_order(web_tracking_lead_source, record_id, payment_info, method='COD', close='won'):
+        logger.warning('accesstrade_order')
+        accesstrade_order(web_tracking_lead_source, record_id, payment_info, method=method, close=close)
