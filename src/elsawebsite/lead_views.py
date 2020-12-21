@@ -846,7 +846,7 @@ class ChatbotPayment(DiscountAPI):
 
             lead_id = zoho.create_chatbot_lead(last_name=data['name'], phone_number=phone_number, email=data['email'],
                                                package=data['membership'], amount=data['price'],
-                                               ad_id=None, source=None, promotion=None, plugin=None, level=None,
+                                               ad_id='', source='', promotion='', plugin='', level='',
                                                messenger_user_id=messenger_user_id, street=data['street'],
                                                ward=data['ward'], district=data['district'], city=data['city']
                                                )

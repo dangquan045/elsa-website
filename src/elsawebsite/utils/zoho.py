@@ -131,7 +131,7 @@ def create_lead_crm(name, phone, email, lead_source, membership,
                 "Children_Old": c_children_old,
                 "Agents": c_name_agents,
                 "Fanpages": c_name_fanpage,
-                "note": c_note,
+                "Note": c_note,
                 "City": city,
                 "District": district,
                 "Ward": ward,
@@ -174,9 +174,9 @@ def create_chatbot_lead(last_name: str, phone_number: str, email: str, amount: i
     """
     Split ad_id from ref. E.g: 'ad id: 23844365936110009'
     """
-    _ad_id = ad_id.replace('ad id: ', '')
-    if _ad_id.isdigit():
-        campaign_id, campaign_name, adset_id, adset_name, ads_id, ads_name = _get_ad_info(_ad_id)
+    if ad_id.__contains__('ad id'):
+        ad_id = ad_id.replace('ad id: ', '')
+        campaign_id, campaign_name, adset_id, adset_name, ads_id, ads_name = _get_ad_info(ad_id)
     else:
         campaign_id, campaign_name, adset_id, adset_name, ads_id, ads_name = ("",) * 6
 
@@ -247,18 +247,17 @@ def create_chatbot_lead(last_name: str, phone_number: str, email: str, amount: i
 
 
 def _get_ad_info(ad_id) -> Tuple:
-    if ad_id != 'null':
-        ad_info: tuple = FacebookAdsInfo().get_ad_info_from_ad_id(ad_id)
-        account_id = list(list(ad_info)[0].keys())[0]
-        account_name = list(list(ad_info)[0].values())[0]
-        campaign_id = list(list(ad_info)[1].keys())[0]
-        campaign_name = list(list(ad_info)[1].values())[0]
-        adset_id = list(list(ad_info)[2].keys())[0]
-        adset_name = list(list(ad_info)[2].values())[0]
-        ads_id = list(list(ad_info)[3].keys())[0]
-        ads_name = list(list(ad_info)[3].values())[0]
+    ad_info: tuple = FacebookAdsInfo().get_ad_info_from_ad_id(ad_id)
+    account_id = list(list(ad_info)[0].keys())[0]
+    account_name = list(list(ad_info)[0].values())[0]
+    campaign_id = list(list(ad_info)[1].keys())[0]
+    campaign_name = list(list(ad_info)[1].values())[0]
+    adset_id = list(list(ad_info)[2].keys())[0]
+    adset_name = list(list(ad_info)[2].values())[0]
+    ads_id = list(list(ad_info)[3].keys())[0]
+    ads_name = list(list(ad_info)[3].values())[0]
 
-        return campaign_id, campaign_name, adset_id, adset_name, ads_id, ads_name
+    return campaign_id, campaign_name, adset_id, adset_name, ads_id, ads_name
 
 
 @fake_zoho
