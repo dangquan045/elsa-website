@@ -148,6 +148,28 @@
                       {%endif%}
                     </h3>
                     <br>
+                    {% if voucher and voucher|slice:":7" == 'CENGAGE'%}
+                    <div style="color: black; text-align: left; border: solid 1px black; padding: 10px;">
+                      {%if country == 'VN'%}
+                        <p><strong>Bước 1:</strong> Tải ứng dụng ELSA nếu bạn chưa có</p>
+                        <p><strong>Bước 2:</strong> Mở ứng dụng ELSA</p>
+                        <p><strong>Bước 3:</strong> Đăng nhập bằng email hoặc tài khoản facebook mà bạn đã kích hoạt mã</p>
+                        <p><strong>Bước 4:</strong> Chọn <strong>Khám phá</strong> <img src="https://elsaspeak.com/wp-content/uploads/2020/12/discover_tab.png"></p>
+                        <p><strong>Bước 5:</strong> Chọn <strong>Chủ đề</strong></p>
+                        <p><strong>Bước 6:</strong> Bạn sẽ thấy chủ đề sách của Cengage</p>
+                        <p>Chú ý rằng có thể mất 24 giờ để chủ đề Cengage xuất hiện trên ứng dụng</p> 
+                      {%else%}
+                        <p><strong>Step 1:</strong> Download the app if you did not install</p>
+                        <p><strong>Step 3:</strong> Open the app</p>
+                        <p><strong>Step 2:</strong> Login with the same email address or facebook account used to redeem your code</p>
+                        <p><strong>Step 4:</strong> Tap on <strong>Explode</strong> tab <img src="https://elsaspeak.com/wp-content/uploads/2020/12/discover_tab.png"></p>
+                        <p><strong>Step 5:</strong> Tap on <strong>Topic</strong> tab on top</p>
+                        <p><strong>Step 6:</strong> You should see the topic name: Cengage book topic</p>
+                        <p>Note that it might take up to 24 hours before Cengage topic is availabe in the app</p>
+                      {%endif%}
+                    </div>
+                    {% endif %}
+                    <br>
                     <div class="box_download">
                       <p style="color: black; text-align: left; margin-bottom: 7px"><i class="fa fa-arrow-down"></i> 
                         {%if country == 'VN'%}

@@ -50,7 +50,8 @@ def redeem(request, voucher, user_ip, session_token, country=''):
     if 200 <= response.status_code < 300:
         # if response.status_code == 202:
         return render(request, 'pages/results.html', {
-            'country': country
+            'country': country,
+            'voucher': voucher,
         })
     # check if user already adds voucher to account
     elif response.status_code == 400:

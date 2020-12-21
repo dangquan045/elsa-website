@@ -628,7 +628,7 @@ class BasePaymentViewVN(MultiMembership, BasePaymentView):
 
 
 @log_cookie_all_view_function
-class BaseLead(BaseView):
+class BaseLead(BasePaymentView):
     post_template = 'vn/pay_now_payment.html'
     paypal_ID = '2PJCQ3AV6RLFA'
     add_payoo_param = True
