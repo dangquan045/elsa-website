@@ -91,6 +91,9 @@ class DiscountAPI(BaseLeadView):
     gen_payment_params = False
 
     def update_crm(self, data):
+        data['crm_amount'] = data['new_price']
+        if data['currency'].lower() != 'vnd':
+            data['crm_amount'] = self.convert_usd_to_vnd(data['new_price'])
         if data['type'] == 'LEAD':
             self.update_crm_lead(data)
         else:
@@ -103,7 +106,7 @@ class DiscountAPI(BaseLeadView):
         zoho.update_crm_fields(data['crm_id'],  # WEB-813
                                {
                                    'Discount_Code': data['voucher'],
-                                   'Amount': int(data['new_price'])
+                                   'Amount': int(data['crm_amount'])
                                },
                                _type="DEAL")
 
@@ -121,7 +124,7 @@ class DiscountAPI(BaseLeadView):
         zoho.update_crm_fields(data['crm_id'],  # WEB-813
                                {
                                    'Discount_Code': data['voucher'],
-                                   'Amount': int(data['new_price'])
+                                   'Amount': int(data['crm_amount'])
                                },
                                _type="LEAD")
 
