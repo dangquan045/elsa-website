@@ -158,7 +158,7 @@ def create_lead_crm(name, phone, email, lead_source, membership,
 def create_chatbot_lead(last_name: str, phone_number: str, email: str, amount: int,
                         package: str, ad_id: str, source: str,
                         level: str, promotion: str, plugin: str, messenger_user_id: str,
-                        street, ward, district, city,
+                        street='', ward='', district='', city='', note='',
                         ) -> str:
     if isinstance(last_name, str):
         last_name = last_name[0:80]
@@ -226,6 +226,7 @@ def create_chatbot_lead(last_name: str, phone_number: str, email: str, amount: i
                 "Ward": ward,
                 "Distric": district,
                 "City_new": city,
+                "Note": note,
             }
         ]
 
