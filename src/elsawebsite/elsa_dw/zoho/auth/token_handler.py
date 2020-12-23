@@ -21,7 +21,6 @@ from elsawebsite import settings
 from ..commons.crm_utils import Singleton
 
 logger = logging.getLogger(__name__)
-logger.info(f"""ZOHO CRM AUTHENTICATOR::: STARTING......""")
 
 
 @attr.s(repr=False)
@@ -42,7 +41,7 @@ class TokenHandler(metaclass=Singleton):
     def token_controller(self) -> str:
         try:
             _saved_token: dict = TokenPersistenceHandler().get_token
-            logger.info(f"{type(self).__name__}::: Get from Redis:::  {_saved_token}")
+            logger.debug(f"{type(self).__name__}::: Get from Redis:::  {_saved_token}")
             if _saved_token is not None:
                 access_token = _saved_token.get("access_token")
                 if not access_token:
@@ -115,7 +114,7 @@ class TokenHandler(metaclass=Singleton):
             raise er
 
     def _token_health_check(self, access_token):
-        logger.info(f"token_health_check::: Token health checking.........")
+        logger.debug(f"token_health_check::: Token health checking.........")
         super_admin_crm_user_id = 3360854000000161021  # Do not change this id
         url = (urljoin(self.base_url, "users") +
                f"/{super_admin_crm_user_id}")

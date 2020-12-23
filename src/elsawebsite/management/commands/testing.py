@@ -2,7 +2,7 @@
 # from .tests.test_gsheet_functions import Command
 # from .tests.test_crm_get_deal_info import Command
 # from .tests.test_get_sms_id_from_deal_id import Command
-from .tests.test_paypal_api import Command
+# from .tests.test_paypal_api import Command
 # from .tests.test_convert_currency import Command
 # from .tests.test_time_zone import Command
 # from .tests.test_voucher_free_model import Command
@@ -30,3 +30,4 @@ from .tests.test_paypal_api import Command
 # from .tests.test_json_field import Command
 # from .tests.test_hubspot import Command
 # from .tests.test_branchio import Command
+from elsawebsite.elsa_dw.misc_testing import Command

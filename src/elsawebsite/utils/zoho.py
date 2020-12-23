@@ -1,14 +1,13 @@
 from functools import wraps
 import logging
-from typing import Tuple
+import uuid
 from . import zoho_fake, zoho_v1
 import requests
 import json
 import pendulum
 from helper import profile as pf
 from elsawebsite.elsa_dw.zoho.crm.client import CRMClient
-# from elsawebsite.elsa_dw.zoho.commons import APIResponseHandler
-from elsawebsite.elsa_dw.facebook.ads.ads_info import FacebookAdsInfo
+from .zoho_helpers import lead_tracking_mapper, deal_tracking_mapper, get_fb_ad_info, search_email_from_redis
 from elsawebsite.elsa_dw.vilidate_email import remove_vietnamese_accent, validate_email
 
 logger = logging.getLogger(__name__)
@@ -44,10 +43,8 @@ def fake_zoho(func):
 def create_lead_crm(name, phone, email, lead_source, membership,
                     facebook_adset='', utm_source='', utm_campaign='', utm_content='', utm_term='', gclid_field='',
                     city='', district='', ward='',
-                    post_data={},
-                    query_dict={},
-                    order_info={},
-                    **kwargs) -> str:
+                    post_data={}, query_dict={}, order_info={}, **kwargs) -> str:
+
     UNDEFINED_VALUE = "Undefined"
     """
     Prefix
@@ -55,12 +52,14 @@ def create_lead_crm(name, phone, email, lead_source, membership,
     f: facebook ads
     g: google ads
     """
+    if search_email_from_redis(str(email.lower())) == '1':
+        crm_id = f"ZOHOBLOCKED-{uuid.uuid4()}"
+        return crm_id
 
-    # TODO: Load CRM_METADATA from dw_apis_core module later.
     # Normalize the utm_medium key
-    if facebook_adset:
-        c_utm_medium = facebook_adset
-    elif "facebook_adset" in query_dict:
+    # if facebook_adset:
+    #     c_utm_medium = facebook_adset
+    if "facebook_adset" in query_dict:
         c_utm_medium = query_dict.get("facebook_adset", UNDEFINED_VALUE)
     elif "utm_medium" in query_dict:
         c_utm_medium = query_dict.get("utm_medium", UNDEFINED_VALUE)
@@ -131,7 +130,7 @@ def create_lead_crm(name, phone, email, lead_source, membership,
                 "Children_Old": c_children_old,
                 "Agents": c_name_agents,
                 "Fanpages": c_name_fanpage,
-                "Note": c_note,
+                "note": c_note,
                 "City": city,
                 "District": district,
                 "Ward": ward,
@@ -156,9 +155,9 @@ def create_lead_crm(name, phone, email, lead_source, membership,
 
 @pf.logger_args
 def create_chatbot_lead(last_name: str, phone_number: str, email: str, amount: int,
-                        package: str, ad_id: str, source: str,
-                        level: str, promotion: str, plugin: str, messenger_user_id: str,
-                        street, ward, district, city,
+                        package: str, ad_id: str, source='',
+                        level='', promotion='', plugin='', messenger_user_id='',
+                        street='', ward='', district='', city='', note='',
                         ) -> str:
     if isinstance(last_name, str):
         last_name = last_name[0:80]
@@ -176,7 +175,7 @@ def create_chatbot_lead(last_name: str, phone_number: str, email: str, amount: i
     """
     if ad_id.__contains__('ad id'):
         ad_id = ad_id.replace('ad id: ', '')
-        campaign_id, campaign_name, adset_id, adset_name, ads_id, ads_name = _get_ad_info(ad_id)
+        campaign_id, campaign_name, adset_id, adset_name, ads_id, ads_name = get_fb_ad_info(ad_id)
     else:
         campaign_id, campaign_name, adset_id, adset_name, ads_id, ads_name = ("",) * 6
 
@@ -226,6 +225,7 @@ def create_chatbot_lead(last_name: str, phone_number: str, email: str, amount: i
                 "Ward": ward,
                 "Distric": district,
                 "City_new": city,
+                "note": note,
             }
         ]
 
@@ -244,20 +244,6 @@ def create_chatbot_lead(last_name: str, phone_number: str, email: str, amount: i
     except Exception as e:
         logger.error(e)
         raise e
-
-
-def _get_ad_info(ad_id) -> Tuple:
-    ad_info: tuple = FacebookAdsInfo().get_ad_info_from_ad_id(ad_id)
-    account_id = list(list(ad_info)[0].keys())[0]
-    account_name = list(list(ad_info)[0].values())[0]
-    campaign_id = list(list(ad_info)[1].keys())[0]
-    campaign_name = list(list(ad_info)[1].values())[0]
-    adset_id = list(list(ad_info)[2].keys())[0]
-    adset_name = list(list(ad_info)[2].values())[0]
-    ads_id = list(list(ad_info)[3].keys())[0]
-    ads_name = list(list(ad_info)[3].values())[0]
-
-    return campaign_id, campaign_name, adset_id, adset_name, ads_id, ads_name
 
 
 @fake_zoho
@@ -702,48 +688,3 @@ def get_contact_id_from_deal_zoho(record_id):
         logger.exception(f'get_contact_id_from_deal_zoho deal_id {record_id} cause {e}')
         contact_id = False
     return contact_id
-
-
-def lead_tracking_mapper(lead_dict_data):
-    if not isinstance(lead_dict_data, dict):
-        raise ValueError('lead_dict_data must be dict')
-
-    deal_out_put = {
-        # TODO: Check deal out put key
-        "Phone_number": lead_dict_data.get("Phone"),
-        "Email": lead_dict_data.get("Email"),
-        "Package": lead_dict_data.get("Package"),
-        "Package_sold": lead_dict_data.get("Package_Name"),
-        "Promotions": lead_dict_data.get("Promotions"),
-        "Discount_Code": lead_dict_data.get("Discount_Code"),
-        "Lead_Source": lead_dict_data.get("Lead_Source"),
-        "UTM_Source": lead_dict_data.get("UTM_Source"),
-        "UTM_Medium_1": lead_dict_data.get("UTM_Medium_1"),
-        "UTM_Campaign": lead_dict_data.get("UTM_Campaign"),
-        "UTM_Content": lead_dict_data.get("UTM_Content"),
-        "UTM_Term": lead_dict_data.get("UTM_Content"),
-        "campaign_id": lead_dict_data.get("campaign_id"),
-        "adset_id": lead_dict_data.get("adset_id"),
-        "ads_id": lead_dict_data.get("ads_id"),
-        "GCLID_Field": lead_dict_data.get("GCLID_Field"),
-        "FBCLID_Field": lead_dict_data.get("FBCLID_Field"),
-        "crm_lead_id": lead_dict_data.get("crm_lead_id"),
-        "Pick_up_address_N_i_l_y_h_ng": lead_dict_data.get("Street"),
-        "Ward_Ph_ng_X1": lead_dict_data.get("Ward"),
-        "District_Qu_n_Huya_n": lead_dict_data.get("District"),
-        "City_Th_nh_Ph": lead_dict_data.get("City_new"),
-    }
-
-    return deal_out_put
-
-
-def deal_tracking_mapper(deal_dict_data):
-    if not isinstance(deal_dict_data, dict):
-        raise ValueError('lead_dict_data must be dict')
-
-    lead_out_put = {
-        "Phone": deal_dict_data.get("Phone_number"),
-        "Email": deal_dict_data.get("Email"),
-        "Package_Name": deal_dict_data.get("Package_sold"),
-
-    }

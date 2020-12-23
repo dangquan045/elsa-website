@@ -606,6 +606,9 @@ class AjaxPayment(BaseLeadView):
             self.save_web_tracking_lead_source(crm_id, web_tracking_lead_source,
                                                query_dict=self.get_query_dict(request),
                                                cookie=request.COOKIES)
+            if crm_id.startswith("ZOHOBLOCKED"):
+                raise ValueError(f"Blacklist {email}/{phone}")
+
             lead.CRMID = crm_id
             try:
                 lead.save()
@@ -751,12 +754,13 @@ class ChatBotView(BaseLeadView):
                 ward = data.get('ward', '')
                 district = data.get('district', '')
                 city = data.get('city', '')
+                note = data.get('note', '')
 
                 # Save new lead to CRM
-                crm_id = zoho.create_chatbot_lead(last_name=name, phone_number=phone_number, email=email, package=package,
+                crm_id = self.create_chatbot_lead(last_name=name, phone_number=phone_number, email=email, package=package,
                                                   amount=amount, ad_id=ad_id, source=source, promotion=promotion,
                                                   plugin=plugin, level=level, messenger_user_id=messenger_user_id,
-                                                  street=street, ward=ward, district=district, city=city
+                                                  street=street, ward=ward, district=district, city=city, note=note,
                                                   )
                 # logger.info(f"[INVESTIGATE]_4{__class__.__name__}:::: {crm_id}")
                 data['name'] = name
@@ -824,6 +828,7 @@ class ChatbotPayment(DiscountAPI):
             'type': request.GET.get('type', 'LEAD'),
             'method': request.GET.get('method', self.method),
             'web_tracking_lead_source': request.GET.get('web_tracking_lead_source', 'CB_Direct'),
+            'note': request.GET.get('note', ''),
         }
         # logger.info(f"[INVESTIGATE]_1{__class__.__name__}:::: {data}")
 
@@ -844,11 +849,12 @@ class ChatbotPayment(DiscountAPI):
                 return HttpResponse(json.dumps(
                     {'msg': "Wrong phone number"}), content_type='application/json', status=400)
 
-            lead_id = zoho.create_chatbot_lead(last_name=data['name'], phone_number=phone_number, email=data['email'],
+            lead_id = self.create_chatbot_lead(last_name=data['name'], phone_number=phone_number, email=data['email'],
                                                package=data['membership'], amount=data['price'],
                                                ad_id='', source='', promotion='', plugin='', level='',
                                                messenger_user_id=messenger_user_id, street=data['street'],
-                                               ward=data['ward'], district=data['district'], city=data['city']
+                                               ward=data['ward'], district=data['district'], city=data['city'],
+                                               note=data['note']
                                                )
 
             data['crm_id'] = lead_id
