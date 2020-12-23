@@ -135,7 +135,12 @@ payment.payWithPaypal = function () {
                 'lead_source': LEAD_SOURCE,
                 'membership': membership,
                 'price': price,
-                'method': 'paypal'
+                'method': 'paypal',
+                'email': payment.orderInformation.email,
+                'phone': payment.orderInformation.phone,
+                'crm_id': payment.orderInformation.record_id,
+                'name': payment.orderInformation.name,
+                'type': payment.orderInformation.type,
             },
             function(data, status, xhr) {
                 // alert(data);

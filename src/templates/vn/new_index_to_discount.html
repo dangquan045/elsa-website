@@ -176,7 +176,7 @@
 		<div class="container" >
 			<div class="row justify-content-center">
 				<div class="form-holder col-md-10 col-md-offset-1 col-xs-12">
-						<form id="payment-form" action="{{payment_url|default:'/new-payment'}}" method="POST" style="margin-top: -260px">
+						<form id="payment-form" action="{{payment_url|default:'/payment/new-payment'}}" method="POST" style="margin-top: -260px">
 						<div class="row" style="margin-bottom: 10px;">
 							<div class="col-md-12 col-xs-12 pull-right text-center">
 								<center>
@@ -483,7 +483,7 @@
 										<input type="tel" placeholder="{% trans 'Phone number' %} *" minlength="8" maxlength="15" class="form-control" id="mobile" name="phone"  required><br />
 										<input type="email" placeholder="Email *" class="form-control" id="email" name="email" required>
                     					<input type="hidden" id="gclid_field" name="gclid_field" value="">
-
+										<input type="hidden" id="gclid_field" name="gclid_field" value="">
 									</div>
 								</div>
 							</div>
@@ -906,7 +906,7 @@
 			{% if lead_source != 'Affiliate' %}
 			<div class="row justify-content-center">
 				<div class="form-holder col-md-10 col-md-offset-1 col-xs-12">
-					<form id="payment-form" action="{{payment_url|default:'/new-payment'}}" method="POST">
+					<form id="payment-form" action="{{payment_url|default:'/payment/new-payment'}}" method="POST">
 						<div class="row" style="margin-bottom: 10px;">
 							<div class="col-md-12 col-xs-12 pull-right text-center">
 								<center>
@@ -1490,6 +1490,9 @@
 	}
      </script>
 
+	{% if web_tracking_lead_source == 'INFACCESSTRADE' %}
+	{% include "vn/payment/section/AT_integration_script.html" %}
+	{% endif %}
 
 </body>
 </html>

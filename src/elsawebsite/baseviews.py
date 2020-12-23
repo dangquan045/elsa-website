@@ -38,6 +38,7 @@ from zohoelsa.models import Leads, LeadsFake, LeadsGlobal
 from discount.models import DiscountCode
 from elsawebsite.utils import s3
 from elsawebsite.utils.redis import mem_cache as EXCHANGE_CRM_MEM
+from .utils.affiliate_tracking import Affiliate
 
 reader = GeoIP2(settings.GEOIP_PATH)
 
@@ -238,6 +239,7 @@ class BaseView(View):
             self.update_lead_address_crm(record_id, street, date, city, district, ward)
             return payment_method
         else:
+            logger.exception('cod no record id')
             raise ValueError('no record id')
 
     @staticmethod
@@ -480,13 +482,13 @@ class BasePaymentView(BaseView):
     @pf.run_async_in_thread
     def save_payment(self, crm_id, lead_source, method, user_info, payment_info, discount_info, campaign_info):
         web_tracking_lead_source = campaign_info.get('web_tracking_lead_source', '')
+        lead_id = crm_id
+        if user_info.get('type') == 'DEAL':
+            lead_id = campaign_info.get('lead_id', '')
+            if not lead_id:
+                lead_id = zoho.get_lead_from_deal_zoho(record_id=crm_id)
+                campaign_info['lead_id'] = lead_id
         if not web_tracking_lead_source:
-            lead_id = crm_id
-            if user_info.get('type') == 'DEAL':
-                lead_id = campaign_info.get('lead_id', '')
-                if not lead_id:
-                    lead_id = zoho.get_lead_from_deal_zoho(record_id=crm_id)
-                    campaign_info['lead_id'] = lead_id
             web_tracking_lead_source = self.get_web_tracking_lead_source(lead_id)
             campaign_info['web_tracking_lead_source'] = web_tracking_lead_source
         if web_tracking_lead_source.startswith('REFERRAL_'):
@@ -510,6 +512,20 @@ class BasePaymentView(BaseView):
         SuccessPayment.new(crm_id=crm_id, lead_source=lead_source, method=method, user_info=user_info,
                            discount_info=discount_info, payment_info=payment_info,
                            campaign_info=campaign_info)
+        if web_tracking_lead_source == 'INFACCESSTRADE':
+            membership = discount_info.get('membership')
+            discount_first = DiscountFirst(discount_info.get('discount_code'), 'vnd')
+            price = self.convert_usd_to_vnd(discount_info.get('amount'))
+            discount_price, list_price = discount_first.get_price_info(None, membership)
+            _discount = round((discount_price - price) / discount_price)
+            # _discount = discount_first.re_calulate_discount(price, membership)
+            payment_info ={
+                'membership': membership,
+                'price': price,
+                'discount': _discount,
+                'phone': user_info.get('phone'),
+            }
+            Affiliate.accesstrade_order(web_tracking_lead_source, lead_id, payment_info, method=method.upper())
 
 
 class MultiMembership:
@@ -612,7 +628,7 @@ class BasePaymentViewVN(MultiMembership, BasePaymentView):
 
 
 @log_cookie_all_view_function
-class BaseLead(BaseView):
+class BaseLead(BasePaymentView):
     post_template = 'vn/pay_now_payment.html'
     paypal_ID = '2PJCQ3AV6RLFA'
     add_payoo_param = True
@@ -646,7 +662,8 @@ class BaseLead(BaseView):
         web_tracking_lead_source = request.POST.get('web_tracking_lead_source', '')
         if web_tracking_lead_source:
             self.save_web_tracking_lead_source(crm_id, web_tracking_lead_source,
-                                               query_dict=self.get_query_dict(request))
+                                               query_dict=self.get_query_dict(request),
+                                               cookie=request.COOKIES)
         # else:
         #     if not crm_id.startswith(settings.NON_ZOHO_PREFIX):
         #         web_tracking_lead_source = self.get_web_tracking_lead_source(crm_id)
@@ -840,9 +857,10 @@ class BaseLead(BaseView):
             'Package_Name': order_description.upper(),
             'Currency': currency.upper(),
         }
+        cookie = request.COOKIES
         self.save_lead(request_id, name, phone, email, lead_source, membership,
                        facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
-                       post_data=post_data, query_dict=query_dict, order_info=order_info, **new_param)
+                       post_data=post_data, query_dict=query_dict, order_info=order_info, cookie=cookie, **new_param)
         return self.render(request, name, email, phone, membership, lead_source, discount_code, currency, request_id,
                            crm_type='LEAD')
 
@@ -861,7 +879,7 @@ class BaseLead(BaseView):
     @pf.run_async_in_thread
     def save_lead(self, request_id, name, phone, email, lead_source, membership,
                   facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
-                  post_data={}, query_dict={}, order_info={}, **kwargs):
+                  post_data={}, query_dict={}, order_info={}, cookie={}, **kwargs):
         try:
             lead = self.check_phone_submit(phone, lead_source)
             if lead:
@@ -882,7 +900,7 @@ class BaseLead(BaseView):
             logger.exception(f'Add new lead to crm fail cause {e} and request_id {request_id}')
             crm_id = request_id
             is_fake = True
-        self.save_exchange_info(request_id, crm_id)
+        self.save_exchange_info(request_id, crm_id, query_dict=query_dict, cookie=cookie)
         # save lead to database
         if is_fake:
             lead_fake = self.create_lead_fake(crm_id, name, phone, email, lead_source, membership,
@@ -900,12 +918,14 @@ class BaseLead(BaseView):
                                          facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
                                          **{'CRMID': crm_id, **kwargs})
 
-    def save_exchange_info(self, request_id, crm_id):
+    def save_exchange_info(self, request_id, crm_id, query_dict={}, cookie={}):
         # global EXCHANGE_CRM_MEM
         EXCHANGE_CRM_MEM[request_id] = crm_id
         web_tracking_lead_source = self.get_web_tracking_lead_source(request_id)
         if web_tracking_lead_source:
-            self.save_web_tracking_lead_source(crm_id, web_tracking_lead_source)
+            self.save_web_tracking_lead_source(crm_id, web_tracking_lead_source,
+                                               query_dict=query_dict,
+                                               cookie=cookie)
 
     def extra_params(self, request):
         return {}

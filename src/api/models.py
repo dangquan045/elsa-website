@@ -666,6 +666,10 @@ class TrackingLeadSource(ElsaModel):
         return cls._get_one_col('data', crm_id=crm_id)
 
     @classmethod
+    def get_tracking(cls, crm_id):
+        return cls._get_one(crm_id=crm_id)
+
+    @classmethod
     def get_tracking_lead_source(cls, crm_id):
         return cls._get_one_col('web_tracking_lead_source', crm_id=crm_id)
         # try:
@@ -832,3 +836,42 @@ class ChatbotLead(ElsaModel):
     def update_or_create_with_lead(cls, **kwargs):
         fields = ['name', 'email', 'phone', 'messenger_user_id', 'lead_id']
         return cls._update_or_create(fields, **kwargs)
+
+
+class AffiliateTracking(models.Model):
+    function = models.CharField(max_length=60)
+    args = models.CharField(max_length=1000)
+    kwargs = models.CharField(max_length=1000)
+    flag = models.BooleanField(default=False)
+    reason = models.CharField(max_length=100)
+
+    crm_id = models.CharField(max_length=100, null=True, blank=True)
+    tracking = models.CharField(max_length=100, null=True, blank=True)
+
+    created = models.DateTimeField(auto_now_add=True)
+    last_modified = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f'{self.function}(args={self.args}, kwargs={self.kwargs})'
+
+    @classmethod
+    def get(cls, crm_id, tracking):
+        try:
+            return cls.objects.get(crm_id=crm_id, tracking=tracking)
+        except cls.DoesNotExist:
+            return None
+
+    @classmethod
+    def get_fail_cases(cls):
+        return cls.objects.filter(flag=False)
+
+    @classmethod
+    def new(cls, function, args_dumped, kwarg_dumped, reason=''):
+        try:
+            web_tracking_lead_source = str(json.loads(args_dumped)[0])[:100]
+            crm_id = str(json.loads(args_dumped)[1])[:100]
+        except:
+            web_tracking_lead_source = ''
+            crm_id = ''
+        return cls.objects.create(function=function, args=args_dumped, kwargs=kwarg_dumped, reason=reason,
+                                  tracking=web_tracking_lead_source, crm_id=crm_id)
