@@ -312,6 +312,7 @@ def get_client_info(record_id):
         logger.info(f"get_client_info(): getting record ID {record_id} - response {json.loads(response.text)}")
         json_response = json.loads(response.text)['data'][0]
         client_info["membership"] = json_response['Package_sold']
+        client_info["package"] = package_sold_to_membership(json_response['Package_sold'])
         client_info["pick_address"] = json_response["Pick_up_address_N_i_l_y_h_ng"]
         client_info["client_name"] = json_response['Contact_Name']['name']
         client_info["client_city"] = json_response['City_Th_nh_Ph']

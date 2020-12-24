@@ -125,7 +125,7 @@ class DiscountFirst:
             amount_order = self.get(membership)['discount_price']
         if not price:
             price = amount_order
-        if float(amount_order) > float(price):
+        if abs(float(amount_order) - float(price))/float(amount_order) > 0.01:
             return False
         return price
 
