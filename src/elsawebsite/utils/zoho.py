@@ -49,17 +49,21 @@ def get_token_from_redis():
 
 
 def create_lead_handler(crm_insert_data):
-    if crm_insert_data.get("data")[0]["Lead_Source"] == "LP22":
+    if crm_insert_data.get("data")[0]["Lead_Source"] in ["LP18", "LP22"]:
+        is_emailmkt_lp = True
+    else:
+        is_emailmkt_lp = False
+
+    if is_emailmkt_lp:
         # Avoid LP22 spam refresh new access token get max attempt per hour then website refresh token will be revoked
         # Assume the tokens updating the latest
         token = get_token_from_redis()
     else:
         token = zoho_v1.get_zoho_token()
 
+    url = "https://www.zohoapis.com/crm/v2/Leads"
     headers = {"Authorization": "Zoho-oauthtoken " + str(token)}
-    logger.info(headers)
-    response = requests.post(url="https://www.zohoapis.com/crm/v2/Leads",
-                             json=crm_insert_data, headers=headers)
+    response = requests.post(url=url, json=crm_insert_data, headers=headers)
 
     logger.info(json.loads(response.text))
     if response.status_code == 201:
@@ -70,10 +74,10 @@ def create_lead_handler(crm_insert_data):
             crm_insert_data, crm_id))
         return crm_id
 
-    elif response.status_code == 401 and json.loads(response.text)["code"] == "INVALID_TOKEN":
-        logger.warning(f"An error occurred while creating new Lead, trying new one")
+    elif json.loads(response.text)["code"] == "INVALID_TOKEN":
+        logger.error(f"An error occurred while creating new Lead, trying new one")
         time.sleep(random.random())
-        token = TokenHandler().refresh_access_token()
+        TokenHandler().refresh_access_token() if is_emailmkt_lp else zoho_v1.get_zoho_token(refresh=True)
         return None
 
 
@@ -180,13 +184,16 @@ def create_lead_crm(name, phone, email, lead_source, membership,
     }
     try:
         create_lead_attempts_retry = 2
-        crm_id = None
         while create_lead_attempts_retry > 0:
             crm_id = create_lead_handler(crm_insert_data)
-            if crm_id is None:
+            if not crm_id:
                 create_lead_attempts_retry += -1
             else:
                 break
+
+        if crm_id is None:
+            raise ValueError("crm is None")
+
         return crm_id
 
     except Exception as e:
