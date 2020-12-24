@@ -43,18 +43,18 @@ def accesstrade_order(web_tracking_lead_source, record_id, payment_info, method=
     package = payment_info.get('membership')
     transaction_id = f'{record_id}_{round(time.time())}'
     try:
-        if method != 'COD':
-            _aff_sid = ''
-            _ = TrackingLeadSource.get_tracking(record_id)
-            data = _.data
-            if data:
-                _aff_sid = data.get('query_dict', {}).get('aff_sid')
-                if not _aff_sid:
-                    _aff_sid = data.get('cookie', {}).get('_aff_sid')
-            price = payment_info.get('price')
-            discount = payment_info.get('discount')
-            phone = payment_info.get('phone')
-            accesstrade_create_order_api(transaction_id, package, _aff_sid, price, discount, phone)
+        # if method != 'COD':
+        _aff_sid = ''
+        _ = TrackingLeadSource.get_tracking(record_id)
+        data = _.data
+        if data:
+            _aff_sid = data.get('query_dict', {}).get('aff_sid')
+            if not _aff_sid:
+                _aff_sid = data.get('cookie', {}).get('_aff_sid')
+        price = payment_info.get('price')
+        discount = payment_info.get('discount')
+        phone = payment_info.get('phone')
+        accesstrade_create_order_api(transaction_id, package, _aff_sid, price, discount, phone)
         return accesstrade_close_order_api(transaction_id, package, close=close)
     except:
         logger.exception('accesstrade_order')
