@@ -280,13 +280,16 @@ def create_chatbot_lead(last_name: str, phone_number: str, email: str, amount: i
     }
     try:
         create_lead_attempts_retry = 2
-        crm_id = None
         while create_lead_attempts_retry > 0:
             crm_id = create_lead_handler(crm_insert_data)
-            if crm_id is None:
+            if not crm_id:
                 create_lead_attempts_retry += -1
             else:
                 break
+
+        if crm_id is None:
+            raise ValueError("crm is None")
+
         return crm_id
 
     except Exception as e:
