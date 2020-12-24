@@ -64,7 +64,8 @@ def post_to_giaohang(client_info, crm_id):
         headers = {"Token": settings.GHTK_TOKEN,
                    "Content-Type": "application/json"}
         data = {
-            "products": [{"name": client_info["membership"], "quantity": 1, "weight": .01}],
+            "products": [{"name": client_info["membership"], "quantity": 1, "weight": .01,
+                          "product_code": client_info["package"]}],
             "order": {
                 "id": crm_id,
                 "pick_name": client_info["pick_name"],
