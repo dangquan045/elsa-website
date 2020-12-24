@@ -1,7 +1,4 @@
-import logging
 import sys
-
-logger = logging.getLogger(__name__)
 
 text_type = str
 
@@ -84,7 +81,6 @@ class Singleton(type):
 
         if cls.__instance is None:
             cls.__instance = super(Singleton, cls).__call__(*args, **kwargs)
-            logger.info(cls.__instance)
         return cls.__instance
 
     def __getattr__(self, item):
