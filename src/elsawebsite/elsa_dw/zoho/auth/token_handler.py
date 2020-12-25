@@ -21,6 +21,14 @@ from elsawebsite import settings
 from ..commons.crm_utils import Singleton
 
 logger = logging.getLogger(__name__)
+logger.debug(f"""ZOHO CRM AUTHENTICATOR::: STARTING......""")
+server_env = "DEV" if settings.ENVIRON == "DEV" or os.getenv("IS_GITLAB_CI") else "PROD"
+
+
+if server_env != "PROD":
+    TIME_ZONE = "Asia/Ho_Chi_Minh"
+else:
+    TIME_ZONE = "UTC"
 
 
 @attr.s(repr=False)
@@ -43,30 +51,37 @@ class TokenHandler(metaclass=Singleton):
             _saved_token: dict = TokenPersistenceHandler().get_token
             logger.debug(f"{type(self).__name__}::: Get from Redis:::  {_saved_token}")
             if _saved_token is not None:
-                access_token = _saved_token.get("access_token")
-                if not access_token:
-                    access_token = ''
-                now: int = pendulum.now('UTC').int_timestamp
+                access_token = _saved_token.get("access_token", "")
+                # if not access_token:
+                #     access_token = ''
+                now: int = pendulum.now(str(TIME_ZONE)).int_timestamp
                 token_expired_in: int = int((int(_saved_token.get("expired_time")) - now) / 60)
 
-                if token_expired_in <= 0:
-                    logger.info(f"{type(self).__name__}::: Access token has expired, try to refresh new one")
-                    self.refresh_access_token()
+                if access_token:
+                    if token_expired_in > 0:
+                        return access_token
 
-                else:
-                    if self._token_health_check(access_token=access_token):
-                        logger.info(
-                            f"{type(self).__name__}::: Access token will be expired after %d minutes" % token_expired_in)
-
-                    else:
-                        logger.info(
-                            f"{type(self).__name__}::: Access token has expired or Invalid, try to refresh new one")
+                    elif token_expired_in <= 0:
+                        logger.info(f"{type(self).__name__}::: Access token has expired, try to refresh new one")
                         self.refresh_access_token()
+
+                    # if self._token_health_check(access_token=access_token):
+                    #     logger.debug(
+                    #         f"{type(self).__name__}::: Access token will be expired after %d minutes" % token_expired_in)
+                    #     return access_token
+                    #
+                    # else:
+                    #     logger.warning(
+                    #         f"{type(self).__name__}::: Access token has expired or Invalid, try to refresh new one")
+                    #     return self.refresh_access_token()
+
+                if not access_token:
+                    return self.refresh_access_token()
 
             if _saved_token is None:
                 # Avoid can't get token from redis
-                logger.info(f"{type(self).__name__}::: Access token is empty, request new token from Zoho")
-                self.refresh_access_token()
+                logger.warning(f"{type(self).__name__}::: Access token is empty, request new token from Zoho")
+                return self.refresh_access_token()
 
         except Exception as ex:
             raise ex
@@ -95,8 +110,7 @@ class TokenHandler(metaclass=Singleton):
             logger.exception(ex)
 
     def _persistence_token(self, access_token):
-        logger.info(f"{type(self).__name__}::: Updating new token to Redis. Token::: {access_token}")
-        now = pendulum.now('UTC')
+        now = pendulum.now(str(TIME_ZONE))
         created_time = now.to_datetime_string()
         expired_time = now.add(minutes=50).int_timestamp
         dict_obj = {
@@ -107,8 +121,7 @@ class TokenHandler(metaclass=Singleton):
 
         try:
             TokenPersistenceHandler().set_token(dict_obj=dict_obj)
-            logger.info(f"{type(self).__name__}::: Update new token successfully")
-            return dict_obj
+            logger.info(f"{type(self).__name__}::: Update new token successfully Token::: {access_token}")
         except Exception as er:
             logger.error(f"An error occurred while saving the token!!!::: {er}")
             raise er
@@ -135,12 +148,11 @@ class TokenHandler(metaclass=Singleton):
 
 class TokenPersistenceHandler:
 
-    server_env = "DEV" if settings.ENVIRON == "DEV" or os.getenv("IS_GITLAB_CI") else "PROD"
     persistence_name = "zoho_crm_token"
 
     @property
     def persistence_connect_handle(self):
-        if self.server_env == "PROD":
+        if server_env == "PROD":
             return redis.Redis(host=os.getenv('REDIS_DB_HOST'),
                                port=6379,
                                db=1,
@@ -156,7 +168,7 @@ class TokenPersistenceHandler:
             return tiny_db.table(self.persistence_name)
 
     def set_token(self, dict_obj):
-        if self.server_env == "PROD":
+        if server_env == "PROD":
             try:
                 self._set_token_to_redis(dict_obj=dict_obj)
             except exceptions.RedisError as e:
@@ -167,7 +179,7 @@ class TokenPersistenceHandler:
 
     @property
     def get_token(self) -> dict:
-        if self.server_env == "PROD":
+        if server_env == "PROD":
             try:
                 return self._get_token_from_redis()
             except exceptions.ResponseError as er:
@@ -204,16 +216,3 @@ class TokenPersistenceHandler:
             self.persistence_connect_handle.set(name=self.persistence_name,
                                                 value=msgpack.packb(dump_token))
             return dump_token
-
-
-def get_token_for_client():
-
-    try:
-        _token = TokenPersistenceHandler().get_token
-        if _token is not None:
-            access_token = _token.get("access_token")
-            if not access_token:
-                access_token = ''
-
-    except Exception as e:
-        raise e

@@ -4,11 +4,23 @@ import uuid
 from . import zoho_fake, zoho_v1
 import requests
 import json
+import random
+import time
+from functools import wraps
+from typing import Tuple
+
 import pendulum
 from helper import profile as pf
 from elsawebsite.elsa_dw.zoho.crm.client import CRMClient
 from .zoho_helpers import lead_tracking_mapper, deal_tracking_mapper, get_fb_ad_info, search_email_from_redis
+import requests
+
+from elsawebsite.elsa_dw.facebook.ads.ads_info import FacebookAdsInfo
 from elsawebsite.elsa_dw.vilidate_email import remove_vietnamese_accent, validate_email
+from elsawebsite.elsa_dw.zoho.auth.token_handler import TokenPersistenceHandler, TokenHandler
+from elsawebsite.elsa_dw.zoho.crm.client import CRMClient
+from helper import profile as pf
+from . import zoho_fake, zoho_v1
 
 logger = logging.getLogger(__name__)
 
@@ -36,6 +48,44 @@ def fake_zoho(func):
             pass
 
     return wrapper
+
+
+def get_token_from_redis():
+    crm_token = TokenHandler().token_controller()
+    return crm_token
+
+
+def create_lead_handler(crm_insert_data):
+    if crm_insert_data.get("data")[0]["Lead_Source"] in ["LP18", "LP22"]:
+        is_emailmkt_lp = True
+    else:
+        is_emailmkt_lp = False
+
+    if is_emailmkt_lp:
+        # Avoid LP22 spam refresh new access token get max attempt per hour then website refresh token will be revoked
+        # Assume the tokens updating the latest
+        token = get_token_from_redis()
+    else:
+        token = zoho_v1.get_zoho_token()
+
+    url = "https://www.zohoapis.com/crm/v2/Leads"
+    headers = {"Authorization": "Zoho-oauthtoken " + str(token)}
+    response = requests.post(url=url, json=crm_insert_data, headers=headers)
+
+    logger.info(json.loads(response.text))
+    if response.status_code == 201:
+        response_json = json.loads(response.text)
+
+        crm_id = response_json["data"][0]["details"]["id"]
+        logger.info("Sync lead to ZohoCRM. Data: {} crm_id: {}".format(
+            crm_insert_data, crm_id))
+        return crm_id
+
+    elif json.loads(response.text)["code"] == "INVALID_TOKEN":
+        logger.error(f"An error occurred while creating new Lead, trying new one")
+        time.sleep(random.random())
+        TokenHandler().refresh_access_token() if is_emailmkt_lp else zoho_v1.get_zoho_token(refresh=True)
+        return None
 
 
 @pf.logger_args
@@ -72,18 +122,19 @@ def create_lead_crm(name, phone, email, lead_source, membership,
     c_utm_campaign = query_dict.get("utm_campaign")
     c_utm_content = query_dict.get("utm_content")
     c_utm_term = query_dict.get("utm_term")
-    c_assess_status = query_dict.get("status")
+    c_assess_status = query_dict.get("status", "")
 
-    c_gender = post_data.get("Gender")
-    c_job_title = post_data.get("Job_Title")
-    c_why_elsa = post_data.get("Why_ELSA")
-    c_age = post_data.get("Age")
-    c_need = post_data.get("Need")
-    c_children_name = post_data.get("children_name")
-    c_children_old = post_data.get("children_old")
-    c_name_agents = post_data.get("name_agents")
-    c_name_fanpage = post_data.get("name_fanpage")
-    c_note = post_data.get("Note")
+    c_gender = post_data.get("Gender", "")
+    c_job_title = post_data.get("Job_Title", "")
+    c_why_elsa = post_data.get("Why_ELSA", "")
+    c_age = post_data.get("Age", "")
+    c_need = post_data.get("Need", "")
+    c_children_name = post_data.get("children_name", "")
+    c_children_old = post_data.get("children_old", "")
+    c_name_agents = post_data.get("name_agents", "")
+    c_name_fanpage = post_data.get("name_fanpage", "")
+    c_note = post_data.get("Note", "")
+    c_lead_detail = post_data.get("lead_detail", "")
 
     # Normalize the ad id for facebook ads
     f_campaign_id = query_dict.get("campaign_id")
@@ -130,7 +181,8 @@ def create_lead_crm(name, phone, email, lead_source, membership,
                 "Children_Old": c_children_old,
                 "Agents": c_name_agents,
                 "Fanpages": c_name_fanpage,
-                "note": c_note,
+                "Note": c_note,
+                "Lead_Detail": c_lead_detail,
                 "City": city,
                 "District": district,
                 "Ward": ward,
@@ -138,16 +190,19 @@ def create_lead_crm(name, phone, email, lead_source, membership,
         ]
     }
     try:
-        # response = crm_client.leads.create_lead(crm_insert_data)
-        headers = {"Authorization": "Zoho-oauthtoken " + zoho_v1.get_zoho_token()}
-        response = requests.post(url="https://www.zohoapis.com/crm/v2/Leads",
-                                 json=crm_insert_data, headers=headers)
-        response_json = json.loads(response.text)
-        logger.info(response_json)
-        crm_id = response_json["data"][0]["details"]["id"]
-        logger.info("Sync lead to ZohoCRM. Data: {} crm_id: {}".format(
-            crm_insert_data, crm_id))
+        create_lead_attempts_retry = 2
+        while create_lead_attempts_retry > 0:
+            crm_id = create_lead_handler(crm_insert_data)
+            if not crm_id:
+                create_lead_attempts_retry += -1
+            else:
+                break
+
+        if crm_id is None:
+            raise ValueError("crm is None")
+
         return crm_id
+
     except Exception as e:
         logger.error(e)
         raise e
@@ -155,8 +210,8 @@ def create_lead_crm(name, phone, email, lead_source, membership,
 
 @pf.logger_args
 def create_chatbot_lead(last_name: str, phone_number: str, email: str, amount: int,
-                        package: str, ad_id: str, source='',
-                        level='', promotion='', plugin='', messenger_user_id='',
+                        package: str, ad_id: str, source: str,
+                        level: str, promotion: str, plugin: str, messenger_user_id: str,
                         street='', ward='', district='', city='', note='',
                         ) -> str:
     if isinstance(last_name, str):
@@ -225,22 +280,25 @@ def create_chatbot_lead(last_name: str, phone_number: str, email: str, amount: i
                 "Ward": ward,
                 "Distric": district,
                 "City_new": city,
-                "note": note,
+                "Note": note,
             }
         ]
 
     }
     try:
-        # response = crm_client.leads.create_lead(crm_insert_data)
-        headers = {"Authorization": "Zoho-oauthtoken " + zoho_v1.get_zoho_token()}
-        response = requests.post(url="https://www.zohoapis.com/crm/v2/Leads",
-                                 json=crm_insert_data, headers=headers)
-        response_json = json.loads(response.text)
-        logger.info(response_json)
-        crm_id = response_json["data"][0]["details"]["id"]
-        logger.info("Sync lead to ZohoCRM. Data: {} crm_id: {}".format(
-            crm_insert_data, crm_id))
+        create_lead_attempts_retry = 2
+        while create_lead_attempts_retry > 0:
+            crm_id = create_lead_handler(crm_insert_data)
+            if not crm_id:
+                create_lead_attempts_retry += -1
+            else:
+                break
+
+        if crm_id is None:
+            raise ValueError("crm is None")
+
         return crm_id
+
     except Exception as e:
         logger.error(e)
         raise e
@@ -257,6 +315,7 @@ def get_client_info(record_id):
         logger.info(f"get_client_info(): getting record ID {record_id} - response {json.loads(response.text)}")
         json_response = json.loads(response.text)['data'][0]
         client_info["membership"] = json_response['Package_sold']
+        client_info["package"] = package_sold_to_membership(json_response['Package_sold'])
         client_info["pick_address"] = json_response["Pick_up_address_N_i_l_y_h_ng"]
         client_info["client_name"] = json_response['Contact_Name']['name']
         client_info["client_city"] = json_response['City_Th_nh_Ph']

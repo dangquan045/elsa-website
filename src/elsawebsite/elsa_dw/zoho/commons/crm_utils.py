@@ -1,6 +1,5 @@
 import sys
 
-
 text_type = str
 
 

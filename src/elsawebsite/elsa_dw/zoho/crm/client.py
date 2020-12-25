@@ -46,7 +46,7 @@ class OAuthClient(requests.Session):
         self.headers.update({"Authorization": f"Zoho-oauthtoken {self.crm_token}",
                              "Content-Type": "application/json"
                              })
-        logger.info(f"{type(self).__name__}:::[INVESTIGATE] {self.headers}")
+        logger.debug(f"{type(self).__name__}:::[INVESTIGATE] {self.headers}")
 
     @staticmethod
     def check_for_error(response: requests.Response):

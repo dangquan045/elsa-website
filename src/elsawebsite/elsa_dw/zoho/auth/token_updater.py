@@ -13,7 +13,7 @@ from elsawebsite.utils.zoho_helpers import push_email_blacklist_to_redis
 from .token_handler import TokenHandler
 
 logging.basicConfig()
-logging.getLogger('apscheduler').setLevel(logging.ERROR)
+logging.getLogger('apscheduler').setLevel(logging.INFO)
 
 sched = BackgroundScheduler(
     {
@@ -29,11 +29,12 @@ sched = BackgroundScheduler(
             'class': 'apscheduler.jobstores.memory:MemoryJobStore',
         },
         'apscheduler.job_defaults.coalesce': 'False',
-        'apscheduler.job_defaults.max_instances': '1',
+        'apscheduler.job_defaults.max_instances': '2',
         'apscheduler.timezone': 'UTC',
     }
 )
 
+sched._logger = logging
 sched.start()
 logging.info("Starting scheduler...")
 
@@ -41,12 +42,12 @@ logging.info("Starting scheduler...")
 @sched.scheduled_job('interval', minutes=30)
 def zoho_token_updater():
     try:
-        logging.info("Scheduler is running every 30 minutes")
-        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-        sock.bind(("127.0.0.1", 47200))
+        logging.info("Scheduler.zoho_token_updater is running every 30 minutes")
+        # sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        # sock.bind(("127.0.0.1", 47200))
         TokenHandler().token_controller()
-    except socket.error:
-        logging.info(f"Scheduler already started, PID {os.getpid()} DO NOTHING")
+    # except socket.error:
+    #     logger.info(f"Scheduler already started, PID {os.getpid()} DO NOTHING")
     except (KeyboardInterrupt, SystemExit):
         logging.info("Stopping scheduler...")
         sched.shutdown()
@@ -65,4 +66,5 @@ def blacklist_updater():
     except (KeyboardInterrupt, SystemExit):
         logging.info("Stopping scheduler...")
         sched.shutdown()
+        logging.info("Scheduler shut down successfully!")
         logging.info("Scheduler shut down successfully!")
