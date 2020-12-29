@@ -755,7 +755,7 @@ class BaseLead(BasePaymentView):
             crm_id = self.create_lead_crm(name, phone, email, lead_source, membership,
                                           facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
                                           post_data=post_data, query_dict=query_dict, order_info=order_info,
-                                          **new_param)
+                                          cookie=request.COOKIE, **new_param)
             if crm_id.startswith("ZOHOBLOCKED"):
                 raise ValueError(f"Blacklist {email}/{phone}")
         except:
@@ -896,7 +896,8 @@ class BaseLead(BasePaymentView):
                                           facebook_adset=facebook_adset, utm_source=utm_source,
                                           utm_campaign=utm_campaign,
                                           utm_content=utm_content, utm_term=utm_term, gclid_field=gclid_field,
-                                          post_data=post_data, query_dict=query_dict, order_info=order_info, **kwargs)
+                                          post_data=post_data, query_dict=query_dict, order_info=order_info,
+                                          cookie=cookie, **kwargs)
 
             if crm_id.startswith("ZOHOBLOCKED"):
                 raise ValueError(f"Blacklist {email}/{phone}")

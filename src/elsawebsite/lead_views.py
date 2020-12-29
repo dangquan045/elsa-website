@@ -37,6 +37,7 @@ from .utils import zoho, payment_portal, gsheet
 from helper import profile as pf
 from elsawebsite.utils import ELSA_INFO, get_ip
 from .utils.affiliate_tracking import Affiliate
+from elsawebsite.utils.zoho_helpers import email_validator, check_phone
 
 DEFAULT_PREFIX = 'TELVI'
 
@@ -539,6 +540,7 @@ class PaymentLead(BaseLead):
 # -> mapping to Tomia name: if .startwiths('1') ...
 class AjaxPayment(BaseLeadView):
     def post(self, request):
+        print("CALL AJAX")
         email = request.POST.get('email', '')
         membership = request.POST.get('membership') or 'lifetime_membership'
         memberships = self.break_memberships(membership)
@@ -601,8 +603,9 @@ class AjaxPayment(BaseLeadView):
             post_data = request.POST.dict()
             crm_id = self.create_lead_crm(name, phone, email, lead_source, membership,
                                           facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
-                                          post_data=post_data, query_dict=query_dict, order_info=order_info, **new_param
-                                          )
+                                          post_data=post_data, query_dict=query_dict, order_info=order_info,
+                                          cookie=request.COOKIES, **new_param)
+
             self.save_web_tracking_lead_source(crm_id, web_tracking_lead_source,
                                                query_dict=self.get_query_dict(request),
                                                cookie=request.COOKIES)
@@ -737,12 +740,13 @@ class ChatBotView(BaseLeadView):
 
                 _phone = data.get('phone_number', '')
                 phone_number = check_phone(_phone)
+                email = data.get('email', '')
+                email = email_validator(email)
                 if not phone_number:
                     return HttpResponse(json.dumps(
                         {'msg': "Wrong phone number"}), content_type='application/json', status=400)
 
                 name = str(data.get('last_name', '')) + ' ' + str(data.get('first_name', ''))
-                email = data.get('email', '')
                 package = data.get('package', 'lifetime_membership')
                 amount = data.get('amount', 1995000)
                 ad_id = data.get('ref', '')
@@ -807,6 +811,8 @@ class ChatbotPayment(DiscountAPI):
 
     def get(self, request):
         messenger_user_id = request.GET.get('messenger_user_id')
+        email = request.GET.get('email', '')
+        email = email_validator(email)
         data = {
             'messenger_user_id': messenger_user_id,  # Thís one is key id
             'voucher': request.GET.get('voucher', ''),
@@ -814,9 +820,8 @@ class ChatbotPayment(DiscountAPI):
             'lead_source': 'CB_Direct',  # Default is `CB_Direct`
             'membership': request.GET.get('membership') or 'lifetime_membership',
             'price': request.GET.get('price', 1995000),
-            # 'name': request.GET.get('name', ''),
             'name': str(request.GET.get('last_name', '')) + ' ' + str(request.GET.get('first_name', '')),
-            'email': request.GET.get('email', ''),
+            'email': email,
             'phone': request.GET.get('phone_number'),
             'currency': request.GET.get('currency', 'vnd').lower(),
             'crm_id': request.GET.get('crm_id', ''),
@@ -887,12 +892,3 @@ class ChatbotPayment(DiscountAPI):
 
 class ChatbotPaymentPayoo(ChatbotPayment):
     method = 'payoo'
-
-
-def check_phone(phone_number):
-    re_phone = re.compile(r'^(?:\+?)?[0-9]\d{2,12}$')
-    phone = ''.join([c for c in phone_number if c.isdigit()])
-    if re_phone.match(phone) and len(phone) > 9:
-        return phone
-    else:
-        return False

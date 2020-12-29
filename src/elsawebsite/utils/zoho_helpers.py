@@ -1,11 +1,13 @@
-import json
 import gspread
 import os
 import redis
+import re
 # from elsawebsite.utils.redis import mem_cache
 from oauth2client.service_account import ServiceAccountCredentials
 from elsawebsite import settings
 from elsawebsite.elsa_dw.facebook.ads.ads_info import FacebookAdsInfo
+from django.core.validators import validate_email
+from django.core.exceptions import ValidationError
 
 mem_cache = redis.Redis(host=os.getenv('REDIS_DB_HOST'),
                         port=6379,
@@ -13,36 +15,37 @@ mem_cache = redis.Redis(host=os.getenv('REDIS_DB_HOST'),
                         )
 
 
-def query_dict_parser(query_dict):
-    utm_source = query_dict.get("utm_source", "")
-    utm_medium = query_dict.get("utm_medium", "")
-    utm_campaign = query_dict.get("utm_campaign", "")
-    utm_content = query_dict.get("utm_content", "")
-    utm_term = query_dict.get("utm_term", "")
-    campaign_id = query_dict.get("campaign_id", "")
-    adset_id = query_dict.get("adset_id", "")
-    ads_id = query_dict.get("ads_id", "")
-    fbclid = query_dict.get("fbclid", "")
-    gclid = query_dict.get("gclid", "")
-    campaign_id = query_dict.get("campaignid", "")
-    adgroup_id = query_dict.get("adgroupid", "")
-    ad_id = query_dict.get("adid", "")
-    keyword = query_dict.get(r"keyword", "")
-    matchtype = query_dict.get(r"matchtype", "")
-    gclid = query_dict.get("gclid", "")
+def remove_email_vietnamese_accent(s):
+    s = s.lower()
+    s = re.sub('[áàảãạăắằẳẵặâấầẩẫậ]', 'a', s)
+    s = re.sub('[éèẻẽẹêếềểễệ]', 'e', s)
+    s = re.sub('[óòỏõọôốồổỗộơớờởỡợ]', 'o', s)
+    s = re.sub('[íìỉĩị]', 'i', s)
+    s = re.sub('[úùủũụưứừửữự]', 'u', s)
+    s = re.sub('[ýỳỷỹỵ]', 'y', s)
+    s = re.sub('đ', 'd', s)
+    s = s.strip()
+    s = s.replace(" ", "")
+    return s
 
 
-def post_data_parser(post_data):
-    c_gender = post_data.get("Gender", "")
-    c_job_title = post_data.get("Job_Title", "")
-    c_why_elsa = post_data.get("Why_ELSA", "")
-    c_age = post_data.get("Age", "")
-    c_need = post_data.get("Need", "")
-    c_children_name = post_data.get("children_name", "")
-    c_children_old = post_data.get("children_old", "")
-    c_name_agents = post_data.get("name_agents", "")
-    c_name_fanpage = post_data.get("name_fanpage", "")
-    c_note = post_data.get("Note", "")
+def email_validator(email_address):
+    email_address = remove_email_vietnamese_accent(email_address)
+
+    try:
+        validate_email(email_address)
+    except ValidationError:
+        return "crm.admin@elsanow.io"
+    return email_address.lower()
+
+
+def check_phone(phone_number):
+    re_phone = re.compile(r'^(?:\+?)?[0-9]\d{2,12}$')
+    phone = ''.join([c for c in phone_number if c.isdigit()])
+    if re_phone.match(phone) and len(phone) > 9:
+        return phone
+    else:
+        return False
 
 
 def get_fb_ad_info(ad_id):
