@@ -444,14 +444,36 @@ class PayooQRCode(BaseLeadView):
         name = request.GET.get('name', '')
         phone = request.GET.get('phone', '')
         discount_code = request.GET.get('discount_code', '')
-        currency = request.POST.get('currency', '')
+        currency = 'vnd'
         _type = request.GET.get('type', 'LEAD')
         lead_source = request.GET.get('lead_source', '')
 
         order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
+        data = {
+            'voucher': request.GET.get('voucher', ''),
+            'discount_code': request.GET.get('discount_code', ''),
+            'lead_source': request.GET.get('lead_source', ''),
+            'membership': request.GET.get('membership') or 'lifetime_membership',
+            'price': amount_order,
+            'name': request.GET.get('name', ''),
+            'email': request.GET.get('email', ''),
+            'phone': request.GET.get('phone', ''),
+            'currency': 'vnd',
+            'crm_id': request.GET.get('record_id', ''),
+            'type': request.GET.get('type', 'LEAD'),
+            'method': request.GET.get('method', ''),
+            'web_tracking_lead_source': request.GET.get('web_tracking_lead_source',
+                                                         request.GET.get('lead_source', '')),
+            'query_dict': self.get_query_dict(request),
+            'cookie': request.COOKIES,
+        }
+        check_discount = DiscountAPI().handle(data)
+        if check_discount['is_valid'] and check_discount.get('new_price'):
+            amount_order = check_discount.get('new_price')
         payoo_qr = self.generate_payoo_qr(amount_order,
             order_description, membership, name, phone,
-            email, record_id, discount_code, data_type=_type, lead_source=lead_source
+            email, record_id, discount_code, data_type=_type, lead_source=lead_source,
+            price_reducing_code=data['voucher'],
             )
         return HttpResponse(json.dumps(payoo_qr), content_type='application/json')
 
