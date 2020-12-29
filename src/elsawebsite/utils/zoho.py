@@ -2,18 +2,17 @@ import json
 import logging
 import random
 import time
+import uuid
 from functools import wraps
-from typing import Tuple
 
 import pendulum
 import requests
 
-from elsawebsite.elsa_dw.facebook.ads.ads_info import FacebookAdsInfo
-from elsawebsite.elsa_dw.vilidate_email import remove_vietnamese_accent, validate_email
-from elsawebsite.elsa_dw.zoho.auth.token_handler import TokenPersistenceHandler, TokenHandler
+from elsawebsite.elsa_dw.zoho.auth.token_handler import TokenHandler
 from elsawebsite.elsa_dw.zoho.crm.client import CRMClient
 from helper import profile as pf
 from . import zoho_fake, zoho_v1
+from .zoho_helpers import lead_tracking_mapper, get_fb_ad_info, search_email_from_redis
 
 logger = logging.getLogger(__name__)
 
@@ -86,102 +85,70 @@ def create_lead_handler(crm_insert_data):
 def create_lead_crm(name, phone, email, lead_source, membership,
                     facebook_adset='', utm_source='', utm_campaign='', utm_content='', utm_term='', gclid_field='',
                     city='', district='', ward='',
-                    post_data={},
-                    query_dict={},
-                    order_info={},
-                    **kwargs) -> str:
-    UNDEFINED_VALUE = "Undefined"
-    """
-    Prefix
-    c: common
-    f: facebook ads
-    g: google ads
-    """
+                    post_data={}, query_dict={}, order_info={}, cookie={}, **kwargs) -> str:
 
-    # TODO: Load CRM_METADATA from dw_apis_core module later.
-    # Normalize the utm_medium key
-    # if facebook_adset:
-    #     c_utm_medium = facebook_adset
-    if "facebook_adset" in query_dict:
-        c_utm_medium = query_dict.get("facebook_adset", UNDEFINED_VALUE)
-    elif "utm_medium" in query_dict:
-        c_utm_medium = query_dict.get("utm_medium", UNDEFINED_VALUE)
-    else:
-        c_utm_medium = UNDEFINED_VALUE
+    LEAD_INFORMATION = {
+        "Last_Name": post_data.get("name", name),
+        "Phone": post_data.get("phone", phone),
+        "Email": post_data.get("email", email),
+        "Package": post_data.get("membership", membership),
+        "Package_Name": order_info.get("Package_Name", ""),
+        "Discount_Code": order_info.get("Discount_Code", ""),
+        "Amount": order_info.get("Amount"),
 
-    # Normalize the common paramters
-    c_lead_source = post_data.get("lead_source")
-    c_utm_source = query_dict.get("utm_source")
-    c_utm_campaign = query_dict.get("utm_campaign")
-    c_utm_content = query_dict.get("utm_content")
-    c_utm_term = query_dict.get("utm_term")
-    c_assess_status = query_dict.get("status", "")
+    }
 
-    c_gender = post_data.get("Gender", "")
-    c_job_title = post_data.get("Job_Title", "")
-    c_why_elsa = post_data.get("Why_ELSA", "")
-    c_age = post_data.get("Age", "")
-    c_need = post_data.get("Need", "")
-    c_children_name = post_data.get("children_name", "")
-    c_children_old = post_data.get("children_old", "")
-    c_name_agents = post_data.get("name_agents", "")
-    c_name_fanpage = post_data.get("name_fanpage", "")
-    c_note = post_data.get("Note", "")
-    c_lead_detail = post_data.get("lead_detail", "")
+    TRACKING_PARAMETERS = {
+        "Lead_Source": post_data.get("lead_source", "") or order_info.get("Lead_source", ""),
+        "UTM_Medium_1": query_dict.get("utm_medium", "facebook_adset"),
+        "UTM_Source": query_dict.get("utm_source", ""),
+        "UTM_Campaign": query_dict.get("utm_campaign", ""),
+        "UTM_Content": query_dict.get("utm_content", ""),
+        "UTM_Term": query_dict.get("utm_term", ""),
+        "campaign_id": query_dict.get("campaign_id", "campaignid"),
+        "adset_id": query_dict.get("adset_id", "adgroupid"),
+        "ads_id": query_dict.get("ads_id", "adid"),
+        "G_Keyword": query_dict.get(r"keyword", ""),
+        "G_Matchtype": query_dict.get(r"matchtype", ""),
+        "GCLID_Field": query_dict.get("gclid", ""),
+        "FBCLID_Field": cookie.get("_fbc", ""),
+        "fbp": cookie.get("_fbp", ""),
+        "ga": cookie.get("_ga", ""),
+        "gid": cookie.get("_gid", ""),
+        "browser_id": cookie.get("browser_id", ""),
+        "visits": cookie.get("visits", ""),
+        "assess_status": query_dict.get("status", ""),
+    }
 
-    # Normalize the ad id for facebook ads
-    f_campaign_id = query_dict.get("campaign_id")
-    f_adset_id = query_dict.get("adset_id")
-    f_ads_id = query_dict.get("ads_id")
-    f_fbclid = query_dict.get("fbclid")
-
-    # Normalize the ad id for google ads
-    g_campaign_id = query_dict.get("campaignid")
-    g_adgroup_id = query_dict.get("adgroupid")
-    g_ad_id = query_dict.get("adid")
-    g_keyword = query_dict.get(r"keyword")
-    g_matchtype = query_dict.get(r"matchtype")
-    g_gclid = query_dict.get("gclid")
+    CUSTOMER_INSIGHTS = {
+        "Age": post_data.get("Age", ""),
+        "Need": post_data.get("Need", ""),
+        "Job_Title": post_data.get("Job_Title", ""),
+        "Why_ELSA": post_data.get("Why_ELSA", ""),
+        "Gender": post_data.get("Gender", ""),
+        "Children_Name": post_data.get("children_name", ""),
+        "Children_Old": post_data.get("children_old", ""),
+        "Agents": post_data.get("name_agents", ""),
+        "Fanpages": post_data.get("name_fanpage", ""),
+        "Note": post_data.get("Note", ""),
+        "Lead_Detail": post_data.get("lead_detail", ""),
+        "messenger_user_id": str(post_data.get("messenger_user_id", "")),
+    }
 
     crm_insert_data = {
         "data": [
             {
                 **kwargs,
-                "Last_Name": name,
-                "Phone": phone,
-                "Email": email,
-                "Lead_Source": c_lead_source if c_lead_source else lead_source,
-                "Package": membership,
-                "UTM_Medium_1": c_utm_medium,
-                "UTM_Source": c_utm_source if c_utm_source else utm_source,
-                "UTM_Campaign": c_utm_campaign if c_utm_campaign else utm_campaign,
-                "UTM_Content": c_utm_content if c_utm_content else utm_content,
-                "UTM_Term": c_utm_term if c_utm_term else utm_term,
-                "campaign_id": f_campaign_id or g_campaign_id or "",
-                "adset_id": f_adset_id or g_adgroup_id or "",
-                "ads_id": f_ads_id or g_ad_id or "",
-                "G_Keyword": g_keyword,
-                "G_Matchtype": g_matchtype,
-                "GCLID_Field": g_gclid if g_gclid else gclid_field,
-                "FBCLID_Field": f_fbclid,
-                "assess_status": c_assess_status,
-                "Age": c_age,
-                "Need": c_need,
-                "Job_Title": c_job_title,
-                "Why_ELSA": c_why_elsa,
-                "Gender": c_gender,
-                "Children_Name": c_children_name,
-                "Children_Old": c_children_old,
-                "Agents": c_name_agents,
-                "Fanpages": c_name_fanpage,
-                "Note": c_note,
-                "Lead_Detail": c_lead_detail,
+                **LEAD_INFORMATION,
+                **TRACKING_PARAMETERS,
+                **CUSTOMER_INSIGHTS,
                 "City": city,
                 "District": district,
                 "Ward": ward,
             }
         ]
     }
+
     try:
         create_lead_attempts_retry = 2
         while create_lead_attempts_retry > 0:
@@ -212,18 +179,13 @@ def create_chatbot_lead(last_name: str, phone_number: str, email: str, amount: i
     else:
         raise ValueError("Last_name must be string")
 
-    if email:
-        email = remove_vietnamese_accent(email)
-        # If email incorrect format, use noinfo@elsanow.io instead
-        email = email if validate_email(email) else "noinfo@elsannow.io"
-
     # Mapping Facebook Ads
     """
     Split ad_id from ref. E.g: 'ad id: 23844365936110009'
     """
     if ad_id.__contains__('ad id'):
         ad_id = ad_id.replace('ad id: ', '')
-        campaign_id, campaign_name, adset_id, adset_name, ads_id, ads_name = _get_ad_info(ad_id)
+        campaign_id, campaign_name, adset_id, adset_name, ads_id, ads_name = get_fb_ad_info(ad_id)
     else:
         campaign_id, campaign_name, adset_id, adset_name, ads_id, ads_name = ("",) * 6
 
@@ -295,20 +257,6 @@ def create_chatbot_lead(last_name: str, phone_number: str, email: str, amount: i
     except Exception as e:
         logger.error(e)
         raise e
-
-
-def _get_ad_info(ad_id) -> Tuple:
-    ad_info: tuple = FacebookAdsInfo().get_ad_info_from_ad_id(ad_id)
-    account_id = list(list(ad_info)[0].keys())[0]
-    account_name = list(list(ad_info)[0].values())[0]
-    campaign_id = list(list(ad_info)[1].keys())[0]
-    campaign_name = list(list(ad_info)[1].values())[0]
-    adset_id = list(list(ad_info)[2].keys())[0]
-    adset_name = list(list(ad_info)[2].values())[0]
-    ads_id = list(list(ad_info)[3].keys())[0]
-    ads_name = list(list(ad_info)[3].values())[0]
-
-    return campaign_id, campaign_name, adset_id, adset_name, ads_id, ads_name
 
 
 @fake_zoho
@@ -754,48 +702,3 @@ def get_contact_id_from_deal_zoho(record_id):
         logger.exception(f'get_contact_id_from_deal_zoho deal_id {record_id} cause {e}')
         contact_id = False
     return contact_id
-
-
-def lead_tracking_mapper(lead_dict_data):
-    if not isinstance(lead_dict_data, dict):
-        raise ValueError('lead_dict_data must be dict')
-
-    deal_out_put = {
-        # TODO: Check deal out put key
-        "Phone_number": lead_dict_data.get("Phone"),
-        "Email": lead_dict_data.get("Email"),
-        "Package": lead_dict_data.get("Package"),
-        "Package_sold": lead_dict_data.get("Package_Name"),
-        "Promotions": lead_dict_data.get("Promotions"),
-        "Discount_Code": lead_dict_data.get("Discount_Code"),
-        "Lead_Source": lead_dict_data.get("Lead_Source"),
-        "UTM_Source": lead_dict_data.get("UTM_Source"),
-        "UTM_Medium_1": lead_dict_data.get("UTM_Medium_1"),
-        "UTM_Campaign": lead_dict_data.get("UTM_Campaign"),
-        "UTM_Content": lead_dict_data.get("UTM_Content"),
-        "UTM_Term": lead_dict_data.get("UTM_Content"),
-        "campaign_id": lead_dict_data.get("campaign_id"),
-        "adset_id": lead_dict_data.get("adset_id"),
-        "ads_id": lead_dict_data.get("ads_id"),
-        "GCLID_Field": lead_dict_data.get("GCLID_Field"),
-        "FBCLID_Field": lead_dict_data.get("FBCLID_Field"),
-        "crm_lead_id": lead_dict_data.get("crm_lead_id"),
-        "Pick_up_address_N_i_l_y_h_ng": lead_dict_data.get("Street"),
-        "Ward_Ph_ng_X1": lead_dict_data.get("Ward"),
-        "District_Qu_n_Huya_n": lead_dict_data.get("District"),
-        "City_Th_nh_Ph": lead_dict_data.get("City_new"),
-    }
-
-    return deal_out_put
-
-
-def deal_tracking_mapper(deal_dict_data):
-    if not isinstance(deal_dict_data, dict):
-        raise ValueError('lead_dict_data must be dict')
-
-    lead_out_put = {
-        "Phone": deal_dict_data.get("Phone_number"),
-        "Email": deal_dict_data.get("Email"),
-        "Package_Name": deal_dict_data.get("Package_sold"),
-
-    }

@@ -26,6 +26,7 @@ __all__ = ['CRMClient']
 
 logger = logging.getLogger(__name__)
 token_updater.zoho_token_updater()
+# token_updater.blacklist_updater()
 
 
 def content_type(response, **patterns):

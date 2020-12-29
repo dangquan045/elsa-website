@@ -6,14 +6,14 @@ __email__ = "tomia@elsanow.io"
 
 import logging
 import os
-# import socket
+import socket
 
 from apscheduler.schedulers.background import BackgroundScheduler
-
+from elsawebsite.utils.zoho_helpers import push_email_blacklist_to_redis
 from .token_handler import TokenHandler
 
 logging.basicConfig()
-logging.getLogger('apscheduler').setLevel(logging.INFO)
+logging.getLogger('apscheduler').setLevel(logging.WARNING)
 
 sched = BackgroundScheduler(
     {
@@ -52,3 +52,19 @@ def zoho_token_updater():
         logging.info("Stopping scheduler...")
         sched.shutdown()
         logging.info("Scheduler shut down successfully!")
+#
+#
+# @sched.scheduled_job('interval', hours=12)
+# def blacklist_updater():
+#     try:
+#         logging.info("Scheduler.blacklist is running every 12 hourse")
+#         sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+#         sock.bind(("127.0.0.1", 47200))
+#         push_email_blacklist_to_redis()
+#     except socket.error:
+#         logging.info(f"Scheduler already started, PID {os.getpid()} DO NOTHING")
+#     except (KeyboardInterrupt, SystemExit):
+#         logging.info("Stopping scheduler...")
+#         sched.shutdown()
+#         logging.info("Scheduler shut down successfully!")
+#         logging.info("Scheduler shut down successfully!")

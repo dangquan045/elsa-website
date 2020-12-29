@@ -165,7 +165,6 @@ class BaseView(View):
         return zoho.update_lead_address(*args, **kwargs)
 
     @staticmethod
-    @pf.logger_args
     def create_lead_crm(*args, **kwargs):
         return zoho.create_lead_crm(*args, **kwargs)
 
@@ -756,7 +755,9 @@ class BaseLead(BasePaymentView):
             crm_id = self.create_lead_crm(name, phone, email, lead_source, membership,
                                           facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
                                           post_data=post_data, query_dict=query_dict, order_info=order_info,
-                                          **new_param)
+                                          cookie=request.COOKIE, **new_param)
+            if crm_id.startswith("ZOHOBLOCKED"):
+                raise ValueError(f"Blacklist {email}/{phone}")
         except:
             logger.exception('Add new lead to crm fail')
             # TODO: Cronjob to add lead?
@@ -895,7 +896,12 @@ class BaseLead(BasePaymentView):
                                           facebook_adset=facebook_adset, utm_source=utm_source,
                                           utm_campaign=utm_campaign,
                                           utm_content=utm_content, utm_term=utm_term, gclid_field=gclid_field,
-                                          post_data=post_data, query_dict=query_dict, order_info=order_info, **kwargs)
+                                          post_data=post_data, query_dict=query_dict, order_info=order_info,
+                                          cookie=cookie, **kwargs)
+
+            if crm_id.startswith("ZOHOBLOCKED"):
+                raise ValueError(f"Blacklist {email}/{phone}")
+
         except Exception as e:
             logger.exception(f'Add new lead to crm fail cause {e} and request_id {request_id}')
             crm_id = request_id
