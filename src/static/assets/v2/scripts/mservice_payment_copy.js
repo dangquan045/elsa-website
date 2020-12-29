@@ -266,6 +266,8 @@ payment.showBank = function (bank) {
 }
 
 payment.payWithQRCode = function () {
+    payment.orderInformation['voucher'] = $('#discount-input').val();
+    // payment.orderInformation['price'] = payment.price
     $.ajax({
         type: "GET",
         url: '/payment/get-qr-code',
