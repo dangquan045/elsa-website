@@ -53,8 +53,7 @@ class TokenHandler(metaclass=Singleton):
             if _saved_token is not None:
                 access_token = _saved_token.get("access_token", "")
                 if not access_token:
-                    access_token = ''
-                self.refresh_access_token()
+                    self.refresh_access_token()
 
                 now: int = pendulum.now(str(TIME_ZONE)).int_timestamp
                 token_expired_in: int = int((int(_saved_token.get("expired_time")) - now) / 60)
