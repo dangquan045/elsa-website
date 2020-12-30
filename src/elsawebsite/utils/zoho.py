@@ -100,14 +100,14 @@ def create_lead_crm(name, phone, email, lead_source, membership,
 
     TRACKING_PARAMETERS = {
         "Lead_Source": post_data.get("lead_source", "") or order_info.get("Lead_source", ""),
-        "UTM_Medium_1": query_dict.get("utm_medium", "facebook_adset"),
-        "UTM_Source": query_dict.get("utm_source", ""),
+        "UTM_Medium_1": query_dict.get("utm_medium", "") or query_dict.get("facebook_adset", ""),
+        "UTM_Source": query_dict.get("utm_source", "") or utm_source,
         "UTM_Campaign": query_dict.get("utm_campaign", ""),
         "UTM_Content": query_dict.get("utm_content", ""),
         "UTM_Term": query_dict.get("utm_term", ""),
-        "campaign_id": query_dict.get("campaign_id", "campaignid"),
-        "adset_id": query_dict.get("adset_id", "adgroupid"),
-        "ads_id": query_dict.get("ads_id", "adid"),
+        "campaign_id": query_dict.get("campaign_id", "") or query_dict.get("campaignid", ""),
+        "adset_id": query_dict.get("adset_id", "adgroupid") or query_dict.get("adgroupid", ""),
+        "ads_id": query_dict.get("ads_id", "adid") or query_dict.get("adid", ""),
         "G_Keyword": query_dict.get(r"keyword", ""),
         "G_Matchtype": query_dict.get(r"matchtype", ""),
         "GCLID_Field": query_dict.get("gclid", ""),
@@ -189,13 +189,8 @@ def create_chatbot_lead(last_name: str, phone_number: str, email: str, amount: i
     else:
         campaign_id, campaign_name, adset_id, adset_name, ads_id, ads_name = ("",) * 6
 
-    if package == "one_year_credit":
-        package_name = "KHÓA HỌC NÓI TIẾNG ANH ELSA 1 NĂM"
-    elif package == "two_years_credit":
-        package_name = "KHÓA HỌC NÓI TIẾNG ANH ELSA 2 NĂM"
-    else:
+    if not package or package == "":
         package = "lifetime_membership"
-        package_name = "KHÓA HỌC NÓI TIẾNG ANH ELSA KHÔNG GIỚI HẠN"
 
     if promotion in ['null', None]:
         if 'JSON Ad' in source and ad_id.isdigit():
@@ -216,8 +211,7 @@ def create_chatbot_lead(last_name: str, phone_number: str, email: str, amount: i
                 "Email": email,
                 "Lead_Source": lead_source,
                 "Package": package,
-                "Package_Name": package_name,
-                "Amount": amount,
+                "Amount": int(amount),
                 "Promotions": promotion,
                 "UTM_Source": "Facebook_",
                 "UTM_Medium_1": campaign_name,
