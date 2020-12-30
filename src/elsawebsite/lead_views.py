@@ -841,7 +841,7 @@ class ChatbotPayment(DiscountAPI):
             'discount_code': request.GET.get('discount_code', 'TELVI'),
             'lead_source': 'CB_Direct',  # Default is `CB_Direct`
             'membership': request.GET.get('membership') or 'lifetime_membership',
-            'price': request.GET.get('price', 1995000),
+            'price': int(request.GET.get('price', 1995000)),
             'name': str(request.GET.get('last_name', '')) + ' ' + str(request.GET.get('first_name', '')),
             'email': email,
             'phone': request.GET.get('phone_number'),
@@ -857,37 +857,35 @@ class ChatbotPayment(DiscountAPI):
             'web_tracking_lead_source': request.GET.get('web_tracking_lead_source', 'CB_Direct'),
             'note': request.GET.get('note', '')
         }
-        # logger.info(f"[INVESTIGATE]_1{__class__.__name__}:::: {data}")
 
         if not data.get('lead_id'):
             lead, created = ChatbotLead.get_or_create(**data)
         else:
             lead, created = ChatbotLead.get_or_create_with_lead(**data)
-        if not created:
-            data['name'] = data.get('name') or lead.name
-            data['email'] = data.get('email') or lead.email
-            data['phone'] = data.get('phone') or lead.phone
-            data['crm_id'] = data.get('crm_id') or lead.lead_id
-            # logger.info(f"[INVESTIGATE]_2{__class__.__name__}:::: {data}")# for payment url
-        else:
-            _phone = data['phone']
-            phone_number = check_phone(_phone)
-            if not phone_number:
-                return HttpResponse(json.dumps(
-                    {'msg': "Wrong phone number"}), content_type='application/json', status=400)
+        # if not created:
+        data['name'] = data.get('name') or lead.name
+        data['email'] = data.get('email') or lead.email
+        data['phone'] = data.get('phone') or lead.phone
+        data['crm_id'] = data.get('crm_id') or lead.lead_id
 
-            lead_id = self.create_chatbot_lead(last_name=data['name'], phone_number=phone_number, email=data['email'],
-                                               package=data['membership'], amount=data['price'],
-                                               ad_id='', source='', promotion='', plugin='', level='',
-                                               messenger_user_id=messenger_user_id, street=data['street'],
-                                               ward=data['ward'], district=data['district'], city=data['city'],
-                                               note=data['note'],
-                                               )
+        _phone = data['phone']
+        phone_number = check_phone(_phone)
+        if not phone_number:
+            return HttpResponse(json.dumps(
+                {'msg': "Wrong phone number"}), content_type='application/json', status=400)
 
-            data['crm_id'] = lead_id
-            # logger.info(f"[INVESTIGATE]_3{__class__.__name__}:::: {data}")
-            lead.lead_id = lead_id
-            lead.save()
+        lead_id = self.create_chatbot_lead(last_name=data['name'], phone_number=phone_number, email=data['email'],
+                                           package=data['membership'], amount=data['price'],
+                                           ad_id='', source='', promotion='', plugin='', level='',
+                                           messenger_user_id=messenger_user_id, street=data['street'],
+                                           ward=data['ward'], district=data['district'], city=data['city'],
+                                           note=data['note'],
+                                           )
+
+        data['crm_id'] = lead_id
+        # logger.info(f"[INVESTIGATE]_3{__class__.__name__}:::: {data}")
+        lead.lead_id = lead_id
+        lead.save()
 
         json_response = self.handle(data)
         momo_url = json_response.get('momo_url')
