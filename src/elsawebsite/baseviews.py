@@ -501,14 +501,16 @@ class BasePaymentView(BaseView):
         SuccessPayment.new(crm_id=crm_id, lead_source=lead_source, method=method, user_info=user_info,
                            discount_info=discount_info, payment_info=payment_info,
                            campaign_info=campaign_info)
+
+        membership = discount_info.get('membership')
+        discount_first = DiscountFirst(discount_info.get('discount_code'), 'vnd')
+        price = self.convert_usd_to_vnd(discount_info.get('amount'))
+        discount_price, list_price = discount_first.get_price_info(None, membership)
+
         # TODO: save VAT to gsheet
         vat = OrderVAT.get(crm_id)
-        print(vat)
         if vat is not None:
             payment_method = user_info.get('cod_partner') if method == 'cod' else method
-            membership = discount_info.get('membership')
-            discount_first = DiscountFirst(discount_info.get('discount_code'), 'vnd')
-            discount_price, list_price = discount_first.get_price_info(None, membership)
             now = datetime.datetime.now()
             formatted_date = now.strftime("%Y-%m-%d")
             gsheet.post_to_tracking_vat(vat_address=vat.address,
@@ -518,17 +520,13 @@ class BasePaymentView(BaseView):
                                         vat_number=vat.number,
                                         payment_method=payment_method,
                                         membership=membership,
-                                        base_price=list_price,
+                                        base_price=price,
                                         quantity=1,
-                                        total_price=discount_price,
+                                        total_price=price,
                                         deal_date=formatted_date
                                         )
 
         if web_tracking_lead_source == 'INFACCESSTRADE':
-            membership = discount_info.get('membership')
-            discount_first = DiscountFirst(discount_info.get('discount_code'), 'vnd')
-            price = self.convert_usd_to_vnd(discount_info.get('amount'))
-            discount_price, list_price = discount_first.get_price_info(None, membership)
             _discount = round((discount_price - price) / discount_price)
             # _discount = discount_first.re_calulate_discount(price, membership)
             payment_info = {

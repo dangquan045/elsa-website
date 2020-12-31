@@ -23,6 +23,9 @@ $(document).ready(function () {
         payment.initDiscount();
     });
     payment.getPrice();
+    $('#vat-checkbox').on('change', function () {
+        $('#collapseVat input, #collapseVat textarea').prop('disabled', !$('#vat-checkbox').prop('checked'));
+    })
     // $('#city').keyup(function () {
     //     if (this.value.length > 0) {
     //         $('#district').show();
@@ -222,9 +225,9 @@ payment.SaveVAT = function () {
             crm_id: payment.orderInformation.record_id,
         },
         dataType: 'json',
-        success: function (result) {
-            console.log(result)
-        }
+        // success: function (result) {
+        //     console.log(result)
+        // }
     });
 }
 
