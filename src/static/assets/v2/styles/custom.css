@@ -111,7 +111,7 @@
     width: 30px;
     height: 30px;
 }
-.payment-form .alert-danger {
+.payment-form .alert-danger, .vat-info .alert-danger {
     color: #a94442;
     background-color: #f2dede;
     border-color: #ebccd1;

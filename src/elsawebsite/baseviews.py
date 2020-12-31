@@ -1,43 +1,33 @@
-import re
-import uuid
-from urllib import parse
-
-from django.contrib.admin.utils import flatten
-from django.http import HttpResponseRedirect, HttpResponse
-from django.shortcuts import render
-from django.template import Template, RequestContext
-from django.utils.http import is_safe_url
-
-from api.models import SuccessPayment, ReferralPayment, Referral, TrackingLeadSource
-from elsawebsite.utils import email
-from django.core.mail import send_mail, get_connection
-from elsawebsite.discount_plan import DiscountFirst, DiscountSecond, BUY1GET1, Discount, PACKAGES
-from elsawebsite.utils.province import VN_PROVINCES
-from .exception import *
-from helper import profile as pf
-from influencers.models import Influencer
-import boto3
 import datetime
 import json
 import logging
-import gspread
-import os
-import requests
+import re
 import time
+import uuid
+from urllib import parse
 
-from boto3.dynamodb.conditions import Key
-from oauth2client.service_account import ServiceAccountCredentials
-from django.utils import timezone
 from django.conf import settings
+from django.contrib.admin.utils import flatten
 from django.contrib.gis.geoip2 import GeoIP2
-from django.core.mail import EmailMultiAlternatives
+from django.http import HttpResponseRedirect, HttpResponse
+from django.shortcuts import render
+from django.template import Template, RequestContext
 from django.template.loader import get_template
+from django.utils import timezone
+from django.utils.http import is_safe_url
 from django.views import View
-from .utils import gsheet, zoho, payment_portal, discount, interval, voucher_util
-from zohoelsa.models import Leads, LeadsFake, LeadsGlobal
+
+from api.models import SuccessPayment, ReferralPayment, Referral, TrackingLeadSource, OrderVAT
 from discount.models import DiscountCode
+from elsawebsite.discount_plan import DiscountFirst, DiscountSecond, BUY1GET1, PACKAGES
+from elsawebsite.utils import email
 from elsawebsite.utils import s3
+from elsawebsite.utils.province import VN_PROVINCES
 from elsawebsite.utils.redis import mem_cache as EXCHANGE_CRM_MEM
+from helper import profile as pf
+from zohoelsa.models import Leads, LeadsFake
+from .exception import *
+from .utils import gsheet, zoho, payment_portal, discount, interval, voucher_util
 from .utils.affiliate_tracking import Affiliate
 
 reader = GeoIP2(settings.GEOIP_PATH)
@@ -511,14 +501,35 @@ class BasePaymentView(BaseView):
         SuccessPayment.new(crm_id=crm_id, lead_source=lead_source, method=method, user_info=user_info,
                            discount_info=discount_info, payment_info=payment_info,
                            campaign_info=campaign_info)
+
+        membership = discount_info.get('membership')
+        discount_first = DiscountFirst(discount_info.get('discount_code'), 'vnd')
+        price = self.convert_usd_to_vnd(discount_info.get('amount'))
+        discount_price, list_price = discount_first.get_price_info(None, membership)
+
+        # TODO: save VAT to gsheet
+        vat = OrderVAT.get(crm_id)
+        if vat is not None:
+            payment_method = user_info.get('cod_partner') if method == 'cod' else method
+            now = datetime.datetime.now()
+            formatted_date = now.strftime("%Y-%m-%d")
+            gsheet.post_to_tracking_vat(vat_address=vat.address,
+                                        vat_company=vat.company,
+                                        vat_email=vat.email,
+                                        vat_name=vat.name,
+                                        vat_number=vat.number,
+                                        payment_method=payment_method,
+                                        membership=membership,
+                                        base_price=price,
+                                        quantity=1,
+                                        total_price=price,
+                                        deal_date=formatted_date
+                                        )
+
         if web_tracking_lead_source == 'INFACCESSTRADE':
-            membership = discount_info.get('membership')
-            discount_first = DiscountFirst(discount_info.get('discount_code'), 'vnd')
-            price = self.convert_usd_to_vnd(discount_info.get('amount'))
-            discount_price, list_price = discount_first.get_price_info(None, membership)
             _discount = round((discount_price - price) / discount_price)
             # _discount = discount_first.re_calulate_discount(price, membership)
-            payment_info ={
+            payment_info = {
                 'membership': membership,
                 'price': price,
                 'discount': _discount,

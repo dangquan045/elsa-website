@@ -131,6 +131,51 @@
     </div>
     <div class="clearfix mt-4"></div>
     <div style="display: flex;align-items: baseline;justify-content: space-between;">
+        <div class="col-md-12 form-check">
+            <input type="checkbox" id="vat-checkbox" class="form-check-input" value="vat" data-toggle="collapse" data-target="#collapseVat" aria-expanded="false" aria-controls="collapseVat" style="margin-top: 8px;">
+            <label for="vat-checkbox" class="form-check-label title font-weight-semibold" style="font-size: 1.125rem;">Thông tin xuất hoá đơn</label>
+        </div>
+    </div>
+    <div class="row vat-info collapse mt-4" id="collapseVat">
+        <div class="col-12">
+            <div class="form-group inner-addon left-addon">
+                <p>ELSA PHÁT HÀNH HÓA ĐƠN ĐIỆN TỬ THEO THÔNG TIN BÊN DƯỚI:</p>
+            </div>
+            <div class="form-group inner-addon left-addon">
+                <p><label for="vat-number">Mã số thuế:</label></p>
+                <input id="vat-number" class="form-control" type="text" placeholder="">
+            </div>
+            <div class="form-group inner-addon left-addon">
+                <p><label for="vat-company">Tên doanh nghiệp:</label></p>
+                <input id="vat-company" class="form-control" type="text" placeholder="">
+            </div>
+            <div class="form-group inner-addon left-addon">
+                <p><label for="vat-name-input">Tên người mua:</label></p>
+                <input id="vat-name-input" class="form-control" type="text" placeholder="">
+            </div>
+            <div class="form-group inner-addon left-addon">
+                <p><label for="vat-address">Địa chỉ công ty:</label></p>
+                <textarea id="vat-address" class="form-control" type="text" placeholder=""></textarea>
+            </div>
+            <div class="form-group inner-addon left-addon">
+                <p><label for="vat-email">Email nhận hóa đơn:</label></p>
+                <input id="vat-email" class="form-control" type="text" placeholder="">
+            </div>
+            <div class="form-group inner-addon left-addon">
+                <p>Lưu ý:</p>
+                <ul>
+                    <li>Hóa đơn sẽ được xuất sau trong vòng 24 giờ kể từ thời điểm khách hàng nhận chương trình học.</li>
+                    <li>Trường hợp khách hàng không đăng ký thông tin hóa đơn trong quá trình thanh toán, ELSA sẽ không hỗ trợ xuất hóa đơn sau đó.</li>
+                    <li>ELSA từ chối xử lý các yêu cầu phát sinh trong việc kê khai thuế đối với những hóa đơn từ 20 triệu đồng trở lên thanh toán bằng tiền mặt.</li>
+                </ul>
+            </div>
+            <div class="row">
+                <div id="msg-err-vat" class="col-md-12"></div>
+            </div>
+        </div>
+    </div>
+    <div class="clearfix mt-4"></div>
+    <div style="display: flex;align-items: baseline;justify-content: space-between;">
         <h3 class="title font-weight-semibold">Hình thức thanh toán</h3>
         <a href="javascript:;" id="have_code" onclick="payment.haveCode()">Bạn có mã giảm giá?</a>
     </div>
@@ -650,4 +695,13 @@
         document.getElementById('inner_one_month_percent_price').innerHTML = prices.discount_percent.one_month_credit
       
     </script>
+    <style>
+        .vat-info .alert-danger {
+            color: #a94442;
+            background-color: #f2dede;
+            border-color: #ebccd1;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+    </style>
 </div>
