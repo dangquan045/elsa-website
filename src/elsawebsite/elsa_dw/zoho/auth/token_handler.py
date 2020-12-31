@@ -51,12 +51,11 @@ class TokenHandler(metaclass=Singleton):
             _saved_token: dict = TokenPersistenceHandler().get_token
             logger.debug(f"{type(self).__name__}::: Get from Redis:::  {_saved_token}")
             if _saved_token is not None:
-                access_token = _saved_token.get("access_token", "")
-                if not access_token:
-                    self.refresh_access_token()
-
-                now: int = pendulum.now(str(TIME_ZONE)).int_timestamp
+                access_token = _saved_token.get("access_token")
+                now: int = pendulum.now("UTC").int_timestamp
                 token_expired_in: int = int((int(_saved_token.get("expired_time")) - now) / 60)
+                if not access_token:
+                    return self.refresh_access_token()
 
                 if access_token:
                     if token_expired_in > 0:
@@ -64,20 +63,7 @@ class TokenHandler(metaclass=Singleton):
 
                     elif token_expired_in <= 0:
                         logger.info(f"{type(self).__name__}::: Access token has expired, try to refresh new one")
-                        self.refresh_access_token()
-
-                    # if self._token_health_check(access_token=access_token):
-                    #     logger.debug(
-                    #         f"{type(self).__name__}::: Access token will be expired after %d minutes" % token_expired_in)
-                    #     return access_token
-                    #
-                    # else:
-                    #     logger.warning(
-                    #         f"{type(self).__name__}::: Access token has expired or Invalid, try to refresh new one")
-                    #     return self.refresh_access_token()
-
-                if not access_token:
-                    return self.refresh_access_token()
+                        return self.refresh_access_token()
 
             if _saved_token is None:
                 # Avoid can't get token from redis
@@ -111,7 +97,7 @@ class TokenHandler(metaclass=Singleton):
             logger.exception(ex)
 
     def _persistence_token(self, access_token):
-        now = pendulum.now(str(TIME_ZONE))
+        now = pendulum.now("UTC")
         created_time = now.to_datetime_string()
         expired_time = now.add(minutes=50).int_timestamp
         dict_obj = {

@@ -9,7 +9,8 @@ import pendulum
 import requests
 
 from elsawebsite.elsa_dw.zoho.auth.token_handler import TokenHandler
-from elsawebsite.elsa_dw.zoho.crm.client import CRMClient
+# from elsawebsite.elsa_dw.zoho.crm.client import CRMClient
+from elsawebsite.elsa_dw.zoho.crm.v2.client import CRMClient
 from helper import profile as pf
 from . import zoho_fake, zoho_v1
 from .zoho_helpers import lead_tracking_mapper, get_fb_ad_info, search_email_from_redis
@@ -47,6 +48,16 @@ def get_token_from_redis():
     return crm_token
 
 
+def crm_client_handler(refresh_token=False):
+    if not refresh_token:
+        crm_token = zoho_v1.get_zoho_token()
+        crm_client = CRMClient(crm_token=crm_token)
+    else:
+        crm_token = zoho_v1.get_zoho_token(refresh=True)
+        crm_client = CRMClient(crm_token=crm_token)
+    return crm_client
+
+
 def create_lead_handler(crm_insert_data):
     if crm_insert_data.get("data")[0]["Lead_Source"] in ["LP18", "LP22"]:
         is_emailmkt_lp = True
@@ -60,9 +71,12 @@ def create_lead_handler(crm_insert_data):
     else:
         token = zoho_v1.get_zoho_token()
 
-    url = "https://www.zohoapis.com/crm/v2/Leads"
-    headers = {"Authorization": "Zoho-oauthtoken " + str(token)}
-    response = requests.post(url=url, json=crm_insert_data, headers=headers)
+    # url = "https://www.zohoapis.com/crm/v2/Leads"
+    # headers = {"Authorization": "Zoho-oauthtoken " + str(token)}
+    # response = requests.post(url=url, json=crm_insert_data, headers=headers)
+
+    crm_client = CRMClient(crm_token=token)
+    response = crm_client.leads.create_lead(data=crm_insert_data)
 
     logger.info(json.loads(response.text))
     if response.status_code == 201:
@@ -256,13 +270,10 @@ def create_chatbot_lead(last_name: str, phone_number: str, email: str, amount: i
 @fake_zoho
 def get_client_info(record_id):
     client_info = {}
-    url = "https://www.zohoapis.com/crm/v2/Deals/" + record_id
-    headers = {"Authorization": "Zoho-oauthtoken " + zoho_v1.get_zoho_token()}
     try:
-        # response = crm_client.deals.get_deal_by_deal_id(record_id=record_id)
-        response = requests.get(url=url, headers=headers)
-        logger.info(f"get_client_info(): getting record ID {record_id} - response {json.loads(response.text)}")
-        json_response = json.loads(response.text)['data'][0]
+        json_response = get_deal_from_deal_zoho(record_id=record_id)
+        logger.info(f"get_client_info(): getting record ID {record_id} - response {json_response}")
+
         client_info["membership"] = json_response['Package_sold']
         client_info["package"] = package_sold_to_membership(json_response['Package_sold'])
         client_info["pick_address"] = json_response["Pick_up_address_N_i_l_y_h_ng"]
@@ -279,8 +290,10 @@ def get_client_info(record_id):
         client_info["note"] = note[:120]
 
     except Exception as e:
-        logger.exception(f"get_client_info(): getting record ID {record_id} from zoho failed: {str(e)}")
-        return None
+        msg = f"get_client_info(): getting record ID {record_id} from zoho failed: {str(e)}"
+        logger.exception(msg)
+        raise ValueError(msg)
+
     return client_info
 
 
@@ -290,33 +303,46 @@ def get_lead_by_lead_id(lead_id):
     Returns the informations for single deal by lead id.
     If the lead has been converted, will search in Converted Leads Module
     """
-    token = zoho_v1.get_zoho_token()
-    crm_client = CRMClient(crm_token=token)
-    response = crm_client.leads.get_lead_by_lead_id(record_id=lead_id)
     try:
-        if isinstance(response, requests.Response):
-            if response.status_code == 200:
-                return response.text
+        crm_client = crm_client_handler(refresh_token=False)
+        response = crm_client.leads.get_lead_by_lead_id(record_id=lead_id)
 
-            elif response.status_code == 204:
-                logger.warning(f"Record {lead_id} was converted/deleted, try to search on Converted Lead")
-                try:
-                    response = crm_client.leads.search_lead(converted='both', criteria=f'crm_lead_id:equals:{lead_id}')
-                    return response.text
+        if response.status_code == 401:
+            crm_client = crm_client_handler(refresh_token=True)
+            response = crm_client.leads.search_lead(criteria=f'crm_lead_id:equals:{lead_id}')
+            return response.text
 
-                except Exception as e:
-                    raise e
+        elif response.status_code == 200:
+            return response.text
+
+        elif response.status_code == 204:
+            logger.warning(f"Record {lead_id} was converted/deleted, try to search on Converted Lead")
+            response = crm_client.leads.search_lead(criteria=f'crm_lead_id:equals:{lead_id}')
+            return response.text
+
+        else:
+            raise ValueError(f"Get an error when search lead, record {lead_id}")
 
     except Exception as ex:
+        logger.error(ex)
         raise ex
 
 
 @fake_zoho
 def get_deal_from_deal_zoho(record_id):
-    raise ValueError('Unimplemented')
     try:
+        crm_client = crm_client_handler(refresh_token=False)
         response = crm_client.deals.get_deal_by_deal_id(record_id=record_id)
-        deal_info = json.loads(response.text)['data'][0]
+
+        if response.status_code == 401:
+            crm_client = crm_client_handler(refresh_token=True)
+            response = crm_client.deals.get_deal_by_deal_id(record_id=record_id)
+            deal_info = json.loads(response.text)['data'][0]
+
+        elif response.status_code == 200:
+            deal_info = json.loads(response.text)['data'][0]
+        else:
+            raise ValueError(f"Get an error when get deal, record {record_id}")
     except Exception:
         deal_info = {}
     return deal_info
@@ -330,11 +356,18 @@ def get_lead_from_deal_zoho(record_id='', deal_info={}):
 
 @fake_zoho
 def get_info_from_contact_zoho(contact_id):
-    token = zoho_v1.get_zoho_token()
-    crm_client = CRMClient(crm_token=token)
     try:
+        crm_client = crm_client_handler(refresh_token=False)
         response = crm_client.contacts.get_contact_by_contact_id(contact_id)
-        info = json.loads(response.text)['data'][0]
+        if response.status_code == 401:
+            crm_client = crm_client_handler(refresh_token=True)
+            response = crm_client.contacts.get_contact_by_contact_id(contact_id)
+            info = json.loads(response.text)['data'][0]
+        elif response.status_code == 200:
+            info = json.loads(response.text)['data'][0]
+        else:
+            raise ValueError(f"Get an error when get contact, record {contact_id}")
+
     except Exception as e:
         logger.exception(f'get_info_from_contact_zoho({contact_id})')
         info = False
@@ -405,7 +438,7 @@ def get_data_from_deal(crm_id):
 
 @fake_zoho
 def get_amount_from_deal(crm_id):
-    raise ValueError('Unimplemented')
+    # raise ValueError('Unimplemented')
     deal_info = get_deal_from_deal_zoho(crm_id)
     if deal_info:
         code = deal_info['Code']
@@ -419,6 +452,7 @@ def get_amount_from_deal(crm_id):
         stage = deal_info['Stage']
         membership = package_sold_to_membership(deal_info['Package_sold'])
         return code, amount, name, email, phone, membership, crm_id, stage
+
     return None
 
 
@@ -510,9 +544,8 @@ def update_shipment_status(record_id, delivery_status, reason=''):
 
 @fake_zoho
 def get_lead_owner(record_id):
-    token = zoho_v1.get_zoho_token()
-    crm_client = CRMClient(crm_token=token)
     try:
+        crm_client = crm_client_handler(refresh_token=False)
         lead_owner_id = crm_client.leads.get_lead_owner(record_id=record_id)
     except Exception:
         lead_owner_id = 3360854000000161021  # default Owner ELSA PM
@@ -550,12 +583,20 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
             }
         ]
     }
-    token = zoho_v1.get_zoho_token()
-    crm_client = CRMClient(crm_token=token)
+
     try:
+        crm_client = crm_client_handler(refresh_token=False)
         response = crm_client.leads.convert_lead(record_id=record_id, data=data)
         logger.info(json.loads(response.text))
-        if response.status_code == 200:
+
+        if response.status_code == 401:
+            logger.warning("convert_lead_to_deal::: Invalid token, refresh new one...")
+            crm_client = crm_client_handler(refresh_token=True)
+            response = crm_client.leads.convert_lead(record_id=record_id, data=data)
+            deal_id = json.loads(response.text)['data'][0]['Deals']
+            update_deal_on_zoho(deal_id, voucher_list)
+
+        elif response.status_code == 200:
             deal_id = json.loads(response.text)['data'][0]['Deals']
             update_deal_on_zoho(deal_id, voucher_list)
 
@@ -599,8 +640,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
 
 @fake_zoho
 def update_lead_address(record_id, street, date, city='', district='', ward=''):
-    token = zoho_v1.get_zoho_token()
-    crm_client = CRMClient(crm_token=token)
+
     try:
         data = {
             "data": [{
@@ -612,7 +652,13 @@ def update_lead_address(record_id, street, date, city='', district='', ward=''):
             }],
             "wf_trigger": "true"
         }
+        crm_client = crm_client_handler(refresh_token=False)
         response = crm_client.leads.update_record(record_id=record_id, data=data)
+
+        if response.status_code == 401:
+            crm_client = crm_client_handler(refresh_token=True)
+            response = crm_client.leads.update_record(record_id=record_id, data=data)
+
         logger.info(f"Updated for {record_id} with {response.text}")
     except:
         logger.exception(f"Failed saving lead (id {record_id})")

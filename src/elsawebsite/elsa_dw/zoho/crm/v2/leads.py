@@ -1,0 +1,36 @@
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+__author__ = "Tomia"
+__maintainer__ = "Tomia"
+__email__ = "tomia@elsanow.io"
+__version__ = "2.0.0"
+
+import attr
+from .records import Record
+
+
+@attr.s
+class Leads(Record):
+
+    module_name = attr.ib(default="Leads", init=False)
+
+    def create_lead(self, data):
+        return self.create_record(data=data)
+
+    def get_lead_by_lead_id(self, record_id, fields=()):
+        return self.get_single_record(record_id=record_id, fields=fields)
+
+    def get_lead_owner(self, record_id):
+        return self.get_lead_by_lead_id(record_id=record_id, fields=["Owner"])
+
+    def convert_lead(self, record_id, convert_data):
+        return self.update_record(record_id=record_id, data=convert_data)
+
+    def search_lead(self, *args, **kwargs):
+        return self.search_record(*args, **kwargs)
+    
+    def delete_lead(self, record_id):
+        return self.delete_record(record_id=record_id)
+
+
+
