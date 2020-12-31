@@ -48,11 +48,11 @@ payment.qr_method = ''
 if (payment.membership === 'one_year_credit') {
     payment.price = payment.price || 865000;
     payment.price += payment.discount;
-}else if (payment.membership === 'six_months_credit') {
+} else if (payment.membership === 'six_months_credit') {
     payment.price = payment.price || 489000;
-}else if (payment.membership === 'three_months_credit') {
+} else if (payment.membership === 'three_months_credit') {
     payment.price = payment.price || 289000;
-}else if (payment.membership === 'one_month_credit') {
+} else if (payment.membership === 'one_month_credit') {
     payment.price = payment.price || 99000;
 } else if (payment.membership === 'two_years_credit') {
     payment.price = payment.price || 1395000;
@@ -96,12 +96,12 @@ payment.payWithMomo = function () {
 }
 
 payment.payWithPayoo = function () {
-    if($('form#frmPayByPayoo input[name=OrdersForPayoo]').val()) {
+    if ($('form#frmPayByPayoo input[name=OrdersForPayoo]').val()) {
         $('#frmPayByPayoo').submit();
     } else {
         payment.getPayooForm(payment.orderInformation);
     }
-    
+
 }
 payment.getPayooForm = function (orderInformation) {
     $.ajax({
@@ -142,7 +142,7 @@ payment.payWithPaypal = function () {
                 'name': payment.orderInformation.name,
                 'type': payment.orderInformation.type,
             },
-            function(data, status, xhr) {
+            function (data, status, xhr) {
                 // alert(data);
                 button.button('reset');
                 if (data['new_price']) {
@@ -167,11 +167,11 @@ payment.initDiscount = function () {
 payment.getPrice = function () {
     if (payment.membership === 'one_year_credit') {
         payment.price = payment.price || 895000;
-    }else if (payment.membership === 'six_months_credit') {
+    } else if (payment.membership === 'six_months_credit') {
         payment.price = payment.price || 489000;
-    }else if (payment.membership === 'three_months_credit') {
+    } else if (payment.membership === 'three_months_credit') {
         payment.price = payment.price || 289000;
-    }else if (payment.membership === 'one_month_credit') {
+    } else if (payment.membership === 'one_month_credit') {
         payment.price = payment.price || 99000;
     } else if (payment.membership === 'two_years_credit') {
         payment.price = payment.price || 1395000;
@@ -181,7 +181,7 @@ payment.getPrice = function () {
     var price = payment.price;
     var pay_price = payment.price;
     var discount = 0;
-    if(payment.membership === 'one_year_credit' || payment.membership === 'lifetime_membership'){
+    if (payment.membership === 'one_year_credit' || payment.membership === 'lifetime_membership') {
         if (payment.method === 1 || payment.method === 2) {
 
             // console.log(payment.membership)
@@ -190,26 +190,65 @@ payment.getPrice = function () {
         }
     }
     payment.pay_price = pay_price
-    pay_price = pay_price.toLocaleString('it-IT', {style: 'currency', currency: 'VND'});
-    discount = discount.toLocaleString('it-IT', {style: 'currency', currency: 'VND'});
-    price = price.toLocaleString('it-IT', {style: 'currency', currency: 'VND'});
+    pay_price = pay_price.toLocaleString('it-IT', { style: 'currency', currency: 'VND' });
+    discount = discount.toLocaleString('it-IT', { style: 'currency', currency: 'VND' });
+    price = price.toLocaleString('it-IT', { style: 'currency', currency: 'VND' });
     $('#price').html(price);
     $('#total_pay').html(pay_price);
     $('#discount').html(discount);
-    if (payment.method === 3 ) {
+    if (payment.method === 3) {
         price = parseFloat(DISCOUNT_FIRST.usd)
         pay_price = price;
         discount = 0;
-        pay_price = pay_price.toLocaleString('it-IT', {style: 'currency', currency: 'USD'});
-        discount = discount.toLocaleString('it-IT', {style: 'currency', currency: 'USD'});
-        price = price.toLocaleString('it-IT', {style: 'currency', currency: 'USD'});
+        pay_price = pay_price.toLocaleString('it-IT', { style: 'currency', currency: 'USD' });
+        discount = discount.toLocaleString('it-IT', { style: 'currency', currency: 'USD' });
+        price = price.toLocaleString('it-IT', { style: 'currency', currency: 'USD' });
         $('#price').html(price);
         $('#total_pay').html(pay_price);
         $('#discount').html(discount);
     }
 }
 
+payment.SaveVAT = function () {
+    $.ajax({
+        type: "POST",
+        url: '/payment/ajax-vat',
+        data: {
+            number: $('#vat-number').val(),
+            company: $('#vat-company').val(),
+            name: $('#vat-name-input').val(),
+            address: $('#vat-address').val(),
+            email: $('#vat-email').val(),
+            crm_id: payment.orderInformation.record_id,
+        },
+        dataType: 'json',
+        success: function (result) {
+            console.log(result)
+        }
+    });
+}
+
 payment.Order = function () {
+    if ($('#vat-checkbox').prop("checked")) {
+        if (!payment.validate('vat-number')) {
+            alert('Vui lòng điền Mã số thuế');
+            return
+        }
+        if (!payment.validate('vat-company')) {
+            alert('Vui lòng điền Tên doanh nghiệp');
+            return
+        }
+        if (!payment.validate('vat-address')) {
+            alert('Vui lòng điền Địa chỉ công ty');
+            return
+        }
+        if (!payment.validateEmail('vat-email')) {
+            alert('Vui lòng điền Email nhận hóa đơn');
+            return
+        }
+        payment.SaveVAT();
+    }
+
     if (payment.method === 1) {
         payment.payWithPayoo();
     } else if (payment.method === 2) {
@@ -217,42 +256,48 @@ payment.Order = function () {
     } else if (payment.method === 3) {
         payment.payWithPaypal();
     } else if (payment.method === 5) {
-        if(!payment.validate('city')){
+        if (!payment.validate('city')) {
             alert('Vui lòng điền Tỉnh / Thành Phố');
             return
         }
-        if(!payment.validate('district')){
+        if (!payment.validate('district')) {
             alert('Vui lòng điền Quận / Huyện');
             return
         }
-        if(!payment.validate('ward')){
+        if (!payment.validate('ward')) {
             alert('Vui lòng điền Phường / Xã');
             return
         }
-        if(!payment.validate('Street')){
+        if (!payment.validate('Street')) {
             alert('Vui lòng điền Địa chỉ chi tiết');
             return
         }
         $('#leadsForm').submit();
-    } else if (payment.method === 6){
+    } else if (payment.method === 6) {
         payment.payWithQRCode();
-    }else {
+    } else {
         var alert_text = 'Cám ơn quý học viên đã tin dùng ELSA Speak!\n' +
             'Sau khi chuyển khoản thành công mã kích hoạt thường sẽ được gửi đến quý học viên trong 24h kể từ lúc chuyển khoản (không bao gồm cuối tuần và các ngày lễ) qua email và tin nhắn.\n' +
             'Hotline: 0904 065 063 (9:00 - 18:00 từ Thứ 2 - Thứ 6) \n' +
             'Email: support@elsanow.io';
         swal({
-          title: "Cám ơn quý học viên đã tin dùng ELSA Speak!",
-          text: alert_text,
-          icon: "success"
+            title: "Cám ơn quý học viên đã tin dùng ELSA Speak!",
+            text: alert_text,
+            icon: "success"
         });
     }
 }
+
 payment.validate = function (field) {
-    if($('#'+field).val() <= 0){
+    if ($('#' + field).val() <= 0) {
         return false
     }
     return true;
+}
+
+payment.validateEmail = function (field) {
+    var reg = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,24}))$/
+	return ($('#' + field).val() == "") ? "" : (reg.test($('#' + field).val())) ? true : false;
 }
 
 payment.showBank = function (bank) {
@@ -276,7 +321,7 @@ payment.payWithQRCode = function () {
         success: function (result) {
             if (result.is_error === false) {
                 var alert_text = 'Vui lòng đợi trong giây lát...';
-                
+
                 var linkQR = ""
                 var obj_need = {}
                 try {
@@ -286,11 +331,11 @@ payment.payWithQRCode = function () {
                         }
                     }
                     var linkQR = !obj_need ? result.response.QRCodeLink : obj_need.QRCodeLink
-                } catch(e) {
+                } catch (e) {
                     var alert_text = 'Cám ơn quý học viên đã tin dùng ELSA Speak!\n' +
-                    'Thanh toán QR hiện đang có vấn đề. Vui lòng thử lại sau hoặc liên hệ.\n' +
-                    'Hotline: 0904 065 063 (9:00 - 18:00 từ Thứ 2 - Thứ 6) \n' +
-                    'Email: support@elsanow.io';
+                        'Thanh toán QR hiện đang có vấn đề. Vui lòng thử lại sau hoặc liên hệ.\n' +
+                        'Hotline: 0904 065 063 (9:00 - 18:00 từ Thứ 2 - Thứ 6) \n' +
+                        'Email: support@elsanow.io';
                     swal({
                         title: 'Cám ơn quý học viên đã tin dùng ELSA Speak!',
                         text: alert_text,
@@ -298,17 +343,17 @@ payment.payWithQRCode = function () {
                     });
                 }
                 //TODO lay name APP
-                var nameAPP =  payment.qr_method == 'PAYOO' ? 'Internet Banking' : obj_need.AppSupportModels[0].ApplicationName
+                var nameAPP = payment.qr_method == 'PAYOO' ? 'Internet Banking' : obj_need.AppSupportModels[0].ApplicationName
                 swal({
                     title: `Quét mã QR dưới đây bằng ứng dụng ${nameAPP} để thanh toán!`,
                     text: alert_text,
                     icon: "success"
                 });
-                
+
                 $('.swal-text').html(
-                    '<center><img style="width:250px;height:250px"src = "'+linkQR+'"></img></center><br> \n' + 
+                    '<center><img style="width:250px;height:250px"src = "' + linkQR + '"></img></center><br> \n' +
                     '<div style="text-align:center"><span>Lưu ý: Mã QR này sẽ hết hạn sau 10 phút kể từ lúc tạo</span><br> \n' +
-                    '<span>Số hoá đơn: '+payment.orderInformation.record_id+'</span></div>')
+                    '<span>Số hoá đơn: ' + payment.orderInformation.record_id + '</span></div>')
             } else {
                 var alert_text = 'Cám ơn quý học viên đã tin dùng ELSA Speak!\n' +
                     'Thanh toán QR hiện đang có vấn đề. Vui lòng thử lại sau hoặc liên hệ.\n' +
@@ -324,7 +369,7 @@ payment.payWithQRCode = function () {
     });
 }
 
-$(document).on('change', ".change-payment__label input[type=radio]", function() {
+$(document).on('change', ".change-payment__label input[type=radio]", function () {
     payment.qr_method = $(".change-payment__label input[type='radio']:checked").val()
     $('#paynow').prop("disabled", false);
     $('#btn_buy_now_mobile').prop('disabled', false);
