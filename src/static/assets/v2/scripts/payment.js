@@ -303,6 +303,8 @@ payment.changePlan = function (plan) {
 }
 
 payment.submitPaypal = function () {
+	if (!payment.validateVAT()) return;
+
 	if (payment.paypal_code) {
 		console.log("submit payapl called");
 		$('#paypal-form').submit();
@@ -327,6 +329,8 @@ payment.bankCopy = function (text) {
 }
 
 payment.step3 = function () {
+	if (!payment.validateVAT()) return;
+
 	popup.close('popup-step-2')
 	loading.show()
 	payment.information.membership = payment.package
@@ -363,6 +367,8 @@ payment.finish = function () {
 	window.location = '/payment/payment?record_id=' + payment.record_id + '&Email=' + payment.information.email + '&Last+Name=' + payment.information.name + '&Phone=' + payment.information.phone + '&Street=' + address
 }
 payment.payWithMomo = function () {
+	if (!payment.validateVAT()) return;
+
 	loading.show()
 	payment.information.membership = payment.package
 	payment.information.discount_code = payment.online_code
@@ -396,7 +402,9 @@ payment.payWithMomo = function () {
 }
 
 payment.payWithPayoo = function () {
- loading.show()
+	if(!payment.validateVAT()) return
+	
+ 	loading.show()
 	payment.information.membership = payment.package
 	payment.information.discount_code = payment.online_code
 	payment.information.lead_source = payment.lead_source
@@ -465,7 +473,10 @@ payment.haveCode = function () {
 	$('#frmHaveCode > input[name=discount_code]').val(payment.online_code);
 	$('#frmHaveCode').submit();
 }
+
 payment.payWithQRCode = function () {
+	if (!payment.validateVAT()) return;
+
 	popup.close('popup-step-2')
 	loading.show()
 	payment.information.membership = payment.package
@@ -525,6 +536,70 @@ payment.payWithQRCode = function () {
 				payment.transaction_qr = alert_text
             }
         }
+    });
+}
+
+payment.validate = function (field) {
+    if ($('#' + field).val() <= 0) {
+        return false
+    }
+    return true;
+}
+
+payment.validateEmail = function (field) {
+    var reg = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,24}))$/
+	return ($('#' + field).val() == "") ? "" : (reg.test($('#' + field).val())) ? true : false;
+}
+
+payment.validateVAT = function () {
+	if ($('#vat-checkbox').prop("checked")) {
+		let msg_error = ''
+		const err_html_messages = {
+			'wrong_number': '<p>- Vui lòng điền Mã số thuế</p>',
+			'wrong_company': '<p>- Vui lòng điền Tên doanh nghiệp</p>',
+			"wrong_address": '<p>- Vui lòng điền Địa chỉ công ty</p>',
+			'wrong_email': '<p>- Vui lòng nhập đúng định dạng Email nhận hóa đơn</p>'
+		};
+		if (!payment.validate('vat-number')) {
+			msg_error += err_html_messages['wrong_number']
+		}
+		if (!payment.validate('vat-company')) {
+			msg_error += err_html_messages['wrong_company']
+		}
+		if (!payment.validate('vat-address')) {
+			msg_error += err_html_messages['wrong_address']
+		}
+		if (!payment.validateEmail('vat-email')) {
+			msg_error += err_html_messages['wrong_email']
+		}
+		if (msg_error) {
+			const html_error = '<div class="alert alert-danger">' + msg_error + '</div>';
+			$('#msg-err-vat').html(html_error);
+			document.getElementById('msg-err-vat').scrollIntoView();
+			return;
+		}
+		$('#msg-err-vat').html('');
+        payment.saveVAT();
+	}
+	return true;
+}
+
+payment.saveVAT = function () {
+    $.ajax({
+        type: "POST",
+        url: '/payment/ajax-vat',
+        data: {
+            number: $('#vat-number').val(),
+            company: $('#vat-company').val(),
+            name: $('#vat-name-input').val(),
+            address: $('#vat-address').val(),
+            email: $('#vat-email').val(),
+            crm_id: payment.record_id,
+        },
+        dataType: 'json',
+        // success: function (result) {
+        //     console.log(result)
+        // }
     });
 }
 
