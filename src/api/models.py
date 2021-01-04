@@ -1,13 +1,12 @@
 import json
 import re
 import uuid
-
-from django.db import models, IntegrityError
 from datetime import timedelta
 
+from django.contrib.postgres.fields import JSONField
+from django.db import models, IntegrityError
 from django.db.models import F
 from django.utils import timezone
-from django.contrib.postgres.fields import JSONField
 
 
 def next_days():
@@ -137,6 +136,7 @@ class FreeVoucherO(models.Model):
 
     class Meta:
         abstract = True
+
     # indexes = [
     # 	models.Index(fields=['phone'], name='phone_idx'),
     # 	# models.Index(fields=['email'], name='email_idx'),
@@ -875,3 +875,32 @@ class AffiliateTracking(models.Model):
             crm_id = ''
         return cls.objects.create(function=function, args=args_dumped, kwargs=kwarg_dumped, reason=reason,
                                   tracking=web_tracking_lead_source, crm_id=crm_id)
+
+
+class OrderVAT(ElsaModel):
+    unique_fields = ['order_id']
+    crm_id = models.CharField(max_length=160)
+    number = models.CharField(max_length=100)
+    company = models.CharField(max_length=160)
+    name = models.CharField(max_length=160, null=True)
+    address = models.CharField(max_length=255)
+    email = models.CharField(max_length=160)
+
+    @classmethod
+    def new(cls, **kwargs):
+        fields = ['number', 'company', 'name', 'address', 'email', 'crm_id']
+        return cls._new(fields, **kwargs)
+
+    @classmethod
+    def update_or_create(cls, **kwargs):
+        try:
+            return cls.objects.update_or_create(defaults=kwargs, crm_id=kwargs.get('crm_id', ''))
+        except IntegrityError:
+            return None
+
+    @classmethod
+    def get(cls, crm_id):
+        try:
+            return cls.objects.get(crm_id=crm_id)
+        except cls.DoesNotExist:
+            return None

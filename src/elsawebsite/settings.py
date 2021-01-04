@@ -10,12 +10,9 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/1.9/ref/settings/
 """
 import os
-import logging
 import re
 
-from django.utils.log import DEFAULT_LOGGING
 from django.utils.translation import ugettext_lazy as _
-from logdna import LogDNAHandler
 from dotenv import load_dotenv
 
 # Build paths inside the project like this: os.path.join(BASE_DIR, ...)
@@ -286,7 +283,10 @@ LOGGING = {
 			'propagate': True,
 			# 'level': 'DEBUG',
 		},
-
+		'django.db.backends': {
+			'level': 'DEBUG',
+			'handlers': ['console'],
+		}
 	},
 }  # if not DEBUG else {}
 
@@ -400,7 +400,8 @@ IGNORABLE_404_URLS = [
 AUTOMATED_VOUCHER_RECORD_PAYPAL_NAME = os.getenv('AUTOMATED_VOUCHER_RECORD_PAYPAL_NAME')
 AUTOMATED_VOUCHER_RECORD_PAYOO_ID = os.getenv('AUTOMATED_VOUCHER_RECORD_PAYOO_ID')
 REV_TRACKING_YEAR_ID = os.getenv('REV_TRACKING_YEAR_ID')
-
+REV_TRACKING_YEAR_ID_N = os.getenv('REV_TRACKING_YEAR_ID_N', REV_TRACKING_YEAR_ID)
+TRACKING_VAT = os.getenv('TRACKING_VAT', '1A1kAT3QpQO0dep6Ft-sqLekz8LBIZ2WrEDHqE7L6uYg')
 # dhl
 DHL_TEST_URL = os.getenv('DHL_TEST_URL')
 DHL_PRODUCTION_URL = os.getenv('DHL_PRODUCTION_URL')

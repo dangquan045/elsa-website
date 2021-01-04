@@ -265,7 +265,7 @@ def create_retry_decorator(condition_func, waiting_time=1, raise_ex=False, last_
 def logger_args(func):
     @wraps(func)
     def wrapper(*arg, **kwargs):
-        logging.info("[NONZOHO INVESTIGATE]::: {}({})".format(func.__name__, ','.join([str(arg), str(kwargs)])))
+        logging.info("[ZOHO WRAPPER]::: {}({})".format(func.__qualname__, ','.join([str(arg), str(kwargs)])))
         return func(*arg, **kwargs)
     return wrapper
 

@@ -24,7 +24,7 @@ from django.utils import timezone
 from django.conf import settings
 from django.views.decorators.http import require_GET
 
-from api.models import ChatbotLead
+from api.models import ChatbotLead, OrderVAT
 from api.views import PhoneVerification
 from discount.models import DiscountCodeRestriction
 from elsawebsite.discount_plan import DiscountSecond, DiscountFirst
@@ -37,8 +37,10 @@ from .utils import zoho, payment_portal, gsheet
 from helper import profile as pf
 from elsawebsite.utils import ELSA_INFO, get_ip
 from .utils.affiliate_tracking import Affiliate
+from elsawebsite.utils.zoho_helpers import email_validator, check_phone
 
 DEFAULT_PREFIX = 'TELVI'
+
 
 class TestLog:
     def info(self, msg):
@@ -54,6 +56,7 @@ log_cookie_all_view_function = pf.create_log_cookie_decorator_for_class(logger=l
 @log_cookie_all_view_function
 class NewPayment(BaseLeadView):
     add_payoo_param = False
+
     def handle_registration_form(self, request):
         return self.handle_registration_form_v2(request)
 
@@ -186,7 +189,7 @@ class DiscountAPI(BaseLeadView):
                                                        data['discount_code'], data['email'], data['phone'],
                                                        data['name'],
                                                        data['type'], price_reducing_code=data['voucher'],
-                                                       lead_source=data['lead_source']),}
+                                                       lead_source=data['lead_source']), }
 
         return {
             **payoo_params,
@@ -297,7 +300,7 @@ class DiscountAPI(BaseLeadView):
 class DiscountMultiAPI(DiscountAPI):
     def handle(self, data):
         # TODO: check first price
-        #order_description = self.check_first_price(data)
+        # order_description = self.check_first_price(data)
         discount_second = None
         if data['voucher']:
             discount_second = DiscountSecond(data['voucher'])
@@ -321,7 +324,8 @@ class DiscountMultiAPI(DiscountAPI):
                                                                                 method=data['method'],
                                                                                 )
                     can_apply = discount_second.code.can_apply(data['method'])
-                    is_valid = discount_second.code.is_valid(data['discount_code'], data['currency'], data['lead_source'])
+                    is_valid = discount_second.code.is_valid(data['discount_code'], data['currency'],
+                                                             data['lead_source'])
                     if is_valid and data['crm_id']:
                         data['new_price'] = amount
                         self.update_crm(data)
@@ -342,7 +346,7 @@ class DiscountMultiAPI(DiscountAPI):
                     'message': str(e)
                 }
         else:
-            return self.code_non_exist_response()   
+            return self.code_non_exist_response()
 
 
 class DiscountAPIPaypal(DiscountAPI):
@@ -443,15 +447,37 @@ class PayooQRCode(BaseLeadView):
         name = request.GET.get('name', '')
         phone = request.GET.get('phone', '')
         discount_code = request.GET.get('discount_code', '')
-        currency = request.POST.get('currency', '')
+        currency = 'vnd'
         _type = request.GET.get('type', 'LEAD')
         lead_source = request.GET.get('lead_source', '')
 
         order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
+        data = {
+            'voucher': request.GET.get('voucher', ''),
+            'discount_code': request.GET.get('discount_code', ''),
+            'lead_source': request.GET.get('lead_source', ''),
+            'membership': request.GET.get('membership') or 'lifetime_membership',
+            'price': amount_order,
+            'name': request.GET.get('name', ''),
+            'email': request.GET.get('email', ''),
+            'phone': request.GET.get('phone', ''),
+            'currency': 'vnd',
+            'crm_id': request.GET.get('record_id', ''),
+            'type': request.GET.get('type', 'LEAD'),
+            'method': request.GET.get('method', ''),
+            'web_tracking_lead_source': request.GET.get('web_tracking_lead_source',
+                                                        request.GET.get('lead_source', '')),
+            'query_dict': self.get_query_dict(request),
+            'cookie': request.COOKIES,
+        }
+        check_discount = DiscountAPI().handle(data)
+        if check_discount['is_valid'] and check_discount.get('new_price'):
+            amount_order = check_discount.get('new_price')
         payoo_qr = self.generate_payoo_qr(amount_order,
-            order_description, membership, name, phone,
-            email, record_id, discount_code, data_type=_type, lead_source=lead_source
-            )
+                                          order_description, membership, name, phone,
+                                          email, record_id, discount_code, data_type=_type, lead_source=lead_source,
+                                          price_reducing_code=data['voucher'],
+                                          )
         return HttpResponse(json.dumps(payoo_qr), content_type='application/json')
 
 
@@ -487,7 +513,7 @@ class PaymentDeal(BaseLead):
             return self.render(request, name, email, phone, membership, lead_source, discount_code, currency, crm_id,
                                crm_type='DEAL')
         else:
-            logger.warning(f"Can't get deal by deal_id: {deal_id}" )
+            logger.warning(f"Can't get deal by deal_id: {deal_id}")
             return HttpResponseRedirect(redirect_url)
 
 
@@ -535,10 +561,23 @@ class PaymentLead(BaseLead):
             return HttpResponseRedirect(redirect_url)
 
 
+class AjaxVat(BaseLeadView):
+    def post(self, request):
+        print("CALL AJAX VAT")
+        data = request.POST.dict()
+        try:
+            OrderVAT.update_or_create(**data)
+            return HttpResponse(json.dumps({}), content_type='application/json')
+        except:
+            logger.exception('Add new order vat fail')
+            return HttpResponse(json.dumps({}), content_type='application/json')
+
+
 # TODO: if inheriting BaseLeadView: '1 x lifetime_membership' -> '1 x Khóa học nói tiếng Anh ELSA không giới hạn'
 # -> mapping to Tomia name: if .startwiths('1') ...
 class AjaxPayment(BaseLeadView):
     def post(self, request):
+        print("CALL AJAX")
         email = request.POST.get('email', '')
         membership = request.POST.get('membership') or 'lifetime_membership'
         memberships = self.break_memberships(membership)
@@ -577,15 +616,21 @@ class AjaxPayment(BaseLeadView):
             'Package_Name': order_description.upper(),
             'Currency': currency.upper(),
         }
-        email = settings.DEFAULT_USER_EMAIL if not re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)", email) else email
+        email = settings.DEFAULT_USER_EMAIL if not re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)",
+                                                            email) else email
         validate_info = self.validate_form(phone, name)
         if not validate_info['status']:
             return JsonResponse({
                 'validate_status': validate_info['status'],
                 'message': validate_info['message']
             })
-        logger.info("{} purchased {} from {} through facebook_adset {} with discount_code {}. Campaign: {}".format(email,
-                    membership, utm_source, facebook_adset, discount_code, utm_campaign))
+        logger.info(
+            "{} purchased {} from {} through facebook_adset {} with discount_code {}. Campaign: {}".format(email,
+                                                                                                           membership,
+                                                                                                           utm_source,
+                                                                                                           facebook_adset,
+                                                                                                           discount_code,
+                                                                                                           utm_campaign))
 
         lead = self.check_phone_submit(phone, lead_source)
         if lead:
@@ -601,11 +646,15 @@ class AjaxPayment(BaseLeadView):
             post_data = request.POST.dict()
             crm_id = self.create_lead_crm(name, phone, email, lead_source, membership,
                                           facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
-                                          post_data=post_data, query_dict=query_dict, order_info=order_info, **new_param
-                                          )
+                                          post_data=post_data, query_dict=query_dict, order_info=order_info,
+                                          cookie=request.COOKIES, **new_param)
+
             self.save_web_tracking_lead_source(crm_id, web_tracking_lead_source,
                                                query_dict=self.get_query_dict(request),
                                                cookie=request.COOKIES)
+            if crm_id.startswith("ZOHOBLOCKED"):
+                raise ValueError(f"Blacklist {email}/{phone}")
+
             lead.CRMID = crm_id
             try:
                 lead.save()
@@ -631,6 +680,7 @@ class CheckPayment(BaseView):
     """
     API to check if a phone is already submitted and validate form
     """
+
     def get(self, request):
         phone = request.GET.get('phone', '')
         name = request.GET.get('name', '')
@@ -640,16 +690,17 @@ class CheckPayment(BaseView):
         validate_info = self.validate_form(phone, name)
 
         return JsonResponse({
-                'can_payment': can_payment,
-                'validate_status': validate_info['status'],
-                'message': validate_info['message']
-            })
+            'can_payment': can_payment,
+            'validate_status': validate_info['status'],
+            'message': validate_info['message']
+        })
 
 
 class ValidatePayment(BaseView):
     """
     API to validation data payment
     """
+
     def get(self, request):
         phone = request.GET.get('phone', '')
         name = request.GET.get('name', '')
@@ -657,9 +708,9 @@ class ValidatePayment(BaseView):
         validate_info = self.validate_form(phone, name)
 
         return JsonResponse({
-                'validate_status': validate_info['status'],
-                'message': validate_info['message']
-            })
+            'validate_status': validate_info['status'],
+            'message': validate_info['message']
+        })
 
 
 class AjaxGlobalLead(BaseLead, LandingPageAffiliate):
@@ -697,7 +748,8 @@ class AjaxGlobalLead(BaseLead, LandingPageAffiliate):
         self.save_web_tracking_lead_source(crm_id, web_tracking_lead_source,
                                            query_dict=self.get_query_dict(request),
                                            cookie=request.COOKIES)
-        lead = self.create_lead_global(crm_id, currency, country, lead_source, discount_code, membership, search, email, name, phone, gclid_field)
+        lead = self.create_lead_global(crm_id, currency, country, lead_source, discount_code, membership, search, email,
+                                       name, phone, gclid_field)
         return HttpResponse(json.dumps({'record_id': crm_id}), content_type='application/json')
 
 
@@ -734,12 +786,13 @@ class ChatBotView(BaseLeadView):
 
                 _phone = data.get('phone_number', '')
                 phone_number = check_phone(_phone)
+                email = data.get('email', '')
+                email = email_validator(email)
                 if not phone_number:
                     return HttpResponse(json.dumps(
                         {'msg': "Wrong phone number"}), content_type='application/json', status=400)
 
                 name = str(data.get('last_name', '')) + ' ' + str(data.get('first_name', ''))
-                email = data.get('email', '')
                 package = data.get('package', 'lifetime_membership')
                 amount = data.get('amount', 1995000)
                 ad_id = data.get('ref', '')
@@ -751,12 +804,14 @@ class ChatBotView(BaseLeadView):
                 ward = data.get('ward', '')
                 district = data.get('district', '')
                 city = data.get('city', '')
+                note = data.get('note', '')
 
                 # Save new lead to CRM
-                crm_id = zoho.create_chatbot_lead(last_name=name, phone_number=phone_number, email=email, package=package,
+                crm_id = self.create_chatbot_lead(last_name=name, phone_number=phone_number, email=email,
+                                                  package=package,
                                                   amount=amount, ad_id=ad_id, source=source, promotion=promotion,
                                                   plugin=plugin, level=level, messenger_user_id=messenger_user_id,
-                                                  street=street, ward=ward, district=district, city=city
+                                                  street=street, ward=ward, district=district, city=city, note=note
                                                   )
                 # logger.info(f"[INVESTIGATE]_4{__class__.__name__}:::: {crm_id}")
                 data['name'] = name
@@ -803,16 +858,17 @@ class ChatbotPayment(DiscountAPI):
 
     def get(self, request):
         messenger_user_id = request.GET.get('messenger_user_id')
+        email = request.GET.get('email', '')
+        email = email_validator(email)
         data = {
             'messenger_user_id': messenger_user_id,  # Thís one is key id
             'voucher': request.GET.get('voucher', ''),
             'discount_code': request.GET.get('discount_code', 'TELVI'),
             'lead_source': 'CB_Direct',  # Default is `CB_Direct`
             'membership': request.GET.get('membership') or 'lifetime_membership',
-            'price': request.GET.get('price', 1995000),
-            # 'name': request.GET.get('name', ''),
+            'price': int(request.GET.get('price', 1995000)),
             'name': str(request.GET.get('last_name', '')) + ' ' + str(request.GET.get('first_name', '')),
-            'email': request.GET.get('email', ''),
+            'email': email,
             'phone': request.GET.get('phone_number'),
             'currency': request.GET.get('currency', 'vnd').lower(),
             'crm_id': request.GET.get('crm_id', ''),
@@ -824,37 +880,37 @@ class ChatbotPayment(DiscountAPI):
             'type': request.GET.get('type', 'LEAD'),
             'method': request.GET.get('method', self.method),
             'web_tracking_lead_source': request.GET.get('web_tracking_lead_source', 'CB_Direct'),
+            'note': request.GET.get('note', '')
         }
-        # logger.info(f"[INVESTIGATE]_1{__class__.__name__}:::: {data}")
 
         if not data.get('lead_id'):
             lead, created = ChatbotLead.get_or_create(**data)
         else:
             lead, created = ChatbotLead.get_or_create_with_lead(**data)
-        if not created:
-            data['name'] = data.get('name') or lead.name
-            data['email'] = data.get('email') or lead.email
-            data['phone'] = data.get('phone') or lead.phone
-            data['crm_id'] = data.get('crm_id') or lead.lead_id
-            # logger.info(f"[INVESTIGATE]_2{__class__.__name__}:::: {data}")# for payment url
-        else:
-            _phone = data['phone']
-            phone_number = check_phone(_phone)
-            if not phone_number:
-                return HttpResponse(json.dumps(
-                    {'msg': "Wrong phone number"}), content_type='application/json', status=400)
+        # if not created:
+        data['name'] = data.get('name') or lead.name
+        data['email'] = data.get('email') or lead.email
+        data['phone'] = data.get('phone') or lead.phone
+        data['crm_id'] = data.get('crm_id') or lead.lead_id
 
-            lead_id = zoho.create_chatbot_lead(last_name=data['name'], phone_number=phone_number, email=data['email'],
-                                               package=data['membership'], amount=data['price'],
-                                               ad_id='', source='', promotion='', plugin='', level='',
-                                               messenger_user_id=messenger_user_id, street=data['street'],
-                                               ward=data['ward'], district=data['district'], city=data['city']
-                                               )
+        _phone = data['phone']
+        phone_number = check_phone(_phone)
+        if not phone_number:
+            return HttpResponse(json.dumps(
+                {'msg': "Wrong phone number"}), content_type='application/json', status=400)
 
-            data['crm_id'] = lead_id
-            # logger.info(f"[INVESTIGATE]_3{__class__.__name__}:::: {data}")
-            lead.lead_id = lead_id
-            lead.save()
+        lead_id = self.create_chatbot_lead(last_name=data['name'], phone_number=phone_number, email=data['email'],
+                                           package=data['membership'], amount=data['price'],
+                                           ad_id='', source='', promotion='', plugin='', level='',
+                                           messenger_user_id=messenger_user_id, street=data['street'],
+                                           ward=data['ward'], district=data['district'], city=data['city'],
+                                           note=data['note'],
+                                           )
+
+        data['crm_id'] = lead_id
+        # logger.info(f"[INVESTIGATE]_3{__class__.__name__}:::: {data}")
+        lead.lead_id = lead_id
+        lead.save()
 
         json_response = self.handle(data)
         momo_url = json_response.get('momo_url')
@@ -881,12 +937,3 @@ class ChatbotPayment(DiscountAPI):
 
 class ChatbotPaymentPayoo(ChatbotPayment):
     method = 'payoo'
-
-
-def check_phone(phone_number):
-    re_phone = re.compile(r'^(?:\+?)?[0-9]\d{2,12}$')
-    phone = ''.join([c for c in phone_number if c.isdigit()])
-    if re_phone.match(phone) and len(phone) > 9:
-        return phone
-    else:
-        return False

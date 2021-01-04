@@ -47,6 +47,69 @@
                 <b><i>*Mã giảm giá không áp dụng cho học viên thanh toán với Paypal</i></b> -->
             </div>
         </div>
+        <div class="row">
+            <div class="col-md-12 form-check" style="margin-top: -8px;">
+                <input type="checkbox" id="vat-checkbox" class="form-check-input" value="vat" data-toggle="collapse" data-target="#collapseVat" aria-expanded="false" aria-controls="collapseVat">
+                <label for="vat-checkbox" class="form-check-label font-weight-semibold" style="font-size: 15px;">Thông tin xuất hoá đơn</label>
+            </div>
+        </div>
+        <div class="row vat-info collapse" id="collapseVat" style="margin-bottom: 20px;">
+            <div class="row">
+                <div class="col-xs-12">
+                    <p style="padding-top: 10px;">ELSA PHÁT HÀNH HÓA ĐƠN ĐIỆN TỬ THEO THÔNG TIN BÊN DƯỚI:</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-4">
+                    <p><label for="vat-number">Mã số thuế:</label></p>
+                </div>
+                <div class="col-xs-8">
+                    <input id="vat-number" class="form-control" type="text" placeholder="">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-4">
+                    <p><label for="vat-company">Tên doanh nghiệp:</label></p>
+                </div>
+                <div class="col-xs-8">
+                    <input id="vat-company" class="form-control" type="text" placeholder="">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-4">
+                    <p><label for="vat-name-input">Tên người mua:</label></p>
+                </div>
+                <div class="col-xs-8">
+                    <input id="vat-name-input" class="form-control" type="text" placeholder="">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-4">
+                    <p><label for="vat-address">Địa chỉ công ty:</label></p>
+                </div>
+                <div class="col-xs-8">
+                    <textarea id="vat-address" class="form-control" type="text" placeholder="" style="width: 216px;"></textarea>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-4">
+                    <p><label for="vat-email">Email nhận hóa đơn:</label></p>
+                </div>
+                <div class="col-xs-8">
+                    <input id="vat-email" class="form-control" type="text" placeholder="">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12">
+                    <p>Lưu ý:</p>
+                    <ul>
+                        <li>Hóa đơn sẽ được xuất sau trong vòng 24 giờ kể từ thời điểm khách hàng nhận chương trình học.</li>
+                        <li>Trường hợp khách hàng không đăng ký thông tin hóa đơn trong quá trình thanh toán, ELSA sẽ không hỗ trợ xuất hóa đơn sau đó.</li>
+                        <li>ELSA từ chối xử lý các yêu cầu phát sinh trong việc kê khai thuế đối với những hóa đơn từ 20 triệu đồng trở lên thanh toán bằng tiền mặt.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
     </div>
     <div class="row">
         <div class="col-md-12" style="margin-top: -8px;">

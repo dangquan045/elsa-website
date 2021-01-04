@@ -539,18 +539,18 @@ class HolidaySpecial(BaseLandingView):
             discount_code = "HolidaySpecialJP"
         elif (country == 'IN'):
             page_template = 'promo_campaigns/new_holiday_template.html'
-            paypal_code = "RL83BSD4VJQZU"
+            paypal_code = "RL83BSD4VJQZU" #28,500 to 5,699; 20,00 to 1,599 TODO: need update
             discount_code = "HolidaySpecialIN"
         elif (country == "TH"):
             page_template = "promo_campaigns/new_holiday_template.html"
-            paypal_code = "XRHWN6VJJQ448"
+            paypal_code = "XRHWN6VJJQ448"  # like welcome special
             discount_code = "HolidaySpecialTH"
         else:
             if (country == 'US'):
                 paypal_code = 'CGEZT46TV7V26'
                 discount_code = "HolidaySpecialUS"
             else:
-                paypal_code = "UYLT2LMLEB4XQ"
+                paypal_code = "UYLT2LMLEB4XQ"  # 494.99 to 98.99 but 44.99 to 35.99 for one year TODO: fix 1 year
                 discount_code = "HolidaySpecialEN"
             page_template = 'promo_campaigns/new_holiday_template.html'
         logger.info("User visit landing page Holiday special from country {}, Paypal code: {}".format(
@@ -650,13 +650,13 @@ class WelcomeSpecialEN(BaseLandingView):
             page_template = 'promo_campaigns/elsa-pro.html'
         elif (country == 'JP') or request.LANGUAGE_CODE == 'ja':
             page_template = 'promo_campaigns/special_jp_template.html'
-            paypal_code = "V5P6ARL85JTXC"
+            paypal_code = "V5P6ARL85JTXC"  # 10980/5900
         elif (country == 'IN'):
-            page_template = 'promo_campaigns/new_holiday_template.html'
-            paypal_code = "SPMCT5SJFDGKN"
+            page_template = 'promo_campaigns/new_holiday_template.html'  # like elsa_pro
+            paypal_code = "SPMCT5SJFDGKN"  # only one year pacakge at 20,00 to 1599 INR (20%)
         elif (country == "TH"):
-            page_template = 'promo_campaigns/new_holiday_template.html'
-            paypal_code = "VXCNXYXD6Q36L"
+            page_template = 'promo_campaigns/new_holiday_template.html' # like elsa_pro
+            paypal_code = "VXCNXYXD6Q36L"  # 14,989 to 2,973; 1,599 to 1,439
         else:
             page_template = 'promo_campaigns/new_holiday_template.html'
             paypal_code = "87BYPUDQQW4H2"

@@ -1,17 +1,17 @@
+import datetime
 import json
-import os
 import logging
+import os
 from urllib import parse
 
 import gspread
-import datetime
-
 from django.conf import settings
 from oauth2client.service_account import ServiceAccountCredentials
 
 from api.models import Gsheet
 from helper.profile import create_retry_decorator
 from influencers.models import Influencer
+
 logger = logging.getLogger(__name__)
 
 list_of_discount_codes = ['APPEN01', 'APPVI01', 'APPJA01', 'EMAVI01', 'EMAEN01', 'TELVI01', 'EMAENHO',
@@ -26,6 +26,7 @@ AUTOMATED_VOUCHER_RECORD_PAYPAL_YEAR_SHEETs = {
     2019: 0,
     2020: 1,
     2018: 2,
+    2021: 3,
 }
 AUTOMATED_VOUCHER_RECORD_PAYPAL_YEAR_SHEET = AUTOMATED_VOUCHER_RECORD_PAYPAL_YEAR_SHEETs[CURRENT_YEAR]
 
@@ -33,10 +34,17 @@ AUTOMATED_VOUCHER_RECORD_PAYOO_ID = settings.AUTOMATED_VOUCHER_RECORD_PAYOO_ID
 AUTOMATED_VOUCHER_RECORD_PAYOO_YEAR_SHEETs = {
     2019: 0,
     2020: 1,
+    2021: 2,
 }
 AUTOMATED_VOUCHER_RECORD_PAYOO_YEAR_SHEET = AUTOMATED_VOUCHER_RECORD_PAYOO_YEAR_SHEETs[CURRENT_YEAR]
 
-REV_TRACKING_ID = settings.REV_TRACKING_YEAR_ID
+REV_TRACKING_IDs = {
+    2020: settings.REV_TRACKING_YEAR_ID,
+    2021: settings.REV_TRACKING_YEAR_ID_N,
+}
+REV_TRACKING_ID = REV_TRACKING_IDs[CURRENT_YEAR]
+
+TRACKING_VAT = settings.TRACKING_VAT
 
 logger.info(f'''USING GSHEET FOR YEAR {CURRENT_YEAR}:
 AUTOMATED_VOUCHER_RECORD_PAYPAL_YEAR_SHEET: {AUTOMATED_VOUCHER_RECORD_PAYPAL_YEAR_SHEET}
@@ -66,7 +74,7 @@ class GsheetWriter:
 
     @staticmethod
     def post_to_gsheet_paypal(tx, discount_percent, voucher_list, customer_email, discount_code, membership,
-                              amt='', formatted_date='', device='',  price_reducing_code=''):
+                              amt='', formatted_date='', device='', price_reducing_code=''):
         return post_to_gsheet_paypal(tx, discount_percent, voucher_list, customer_email, discount_code, membership,
                                      amt=amt, formatted_date=formatted_date, device=device,
                                      price_reducing_code=price_reducing_code)
@@ -74,10 +82,11 @@ class GsheetWriter:
     @staticmethod
     def post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, customer_email, discount_code, membership,
                                     amt='', formatted_date='',
-                                    device='',  price_reducing_code=''):
-        return post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, customer_email, discount_code, membership,
+                                    device='', price_reducing_code=''):
+        return post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, customer_email, discount_code,
+                                           membership,
                                            amt=amt, formatted_date=formatted_date,
-                                           device=device,  price_reducing_code=price_reducing_code)
+                                           device=device, price_reducing_code=price_reducing_code)
 
     @staticmethod
     def special_sheets(membership, voucher_list, customer_email, discount_code, amt, discount_percent,
@@ -99,7 +108,8 @@ _client = create_new_client()
 
 def last_exception_handler(func_name, except_str, *args, **kwargs):
     logger.warning('Gheet writing exception, saving the case to database')
-    Gsheet.new(function=func_name, args_dumped=json.dumps(args), kwarg_dumped=json.dumps(kwargs), reason=except_str[:100])
+    Gsheet.new(function=func_name, args_dumped=json.dumps(args), kwarg_dumped=json.dumps(kwargs),
+               reason=except_str[:100])
 
 
 def cond(e, times):
@@ -175,7 +185,8 @@ def open_sheet_by_key_v0(key, worksheet=0):
 
 
 @_retry
-def post_to_gsheet_payoo(tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, device, phone,
+def post_to_gsheet_payoo(tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, device,
+                         phone,
                          method, formatted_date='', month='', price_reducing_code=''):
     if discount_code.startswith('LP18'):
         discount_code = f'TELVI{discount_code[4:]}'
@@ -183,27 +194,30 @@ def post_to_gsheet_payoo(tx, discount_percent, voucher_list, customer_email, dis
                               worksheet=AUTOMATED_VOUCHER_RECORD_PAYOO_YEAR_SHEET)
     # for voucher in voucher_list:
     voucher = ', '.join(voucher_list)
-    row = [tx, membership, voucher, parse.unquote(customer_email), formatted_date, str(phone), month, (discount_percent*.01), discount_code,
+    row = [tx, membership, voucher, parse.unquote(customer_email), formatted_date, str(phone), month,
+           (discount_percent * .01), discount_code,
            amt, amt, method, price_reducing_code]
     sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
 
 @_retry
-def post_to_rev_tracking_payoo(tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, device, phone,
+def post_to_rev_tracking_payoo(tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt,
+                               device, phone,
                                method, formatted_date='', month='', price_reducing_code=''):
     if discount_code.startswith('LP18'):
         discount_code = f'TELVI{discount_code[4:]}'
     rev_tracking_sheet = open_sheet_by_key(REV_TRACKING_ID, worksheet=1)
     # for voucher in voucher_list:
     voucher = ', '.join(voucher_list)
-    row = [membership, voucher, parse.unquote(customer_email), formatted_date, phone, month, (discount_percent*.01), discount_code, amt,
+    row = [membership, voucher, parse.unquote(customer_email), formatted_date, phone, month, (discount_percent * .01),
+           discount_code, amt,
            amt, '', method, price_reducing_code]
     rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
 
 @_retry
 def post_to_gsheet_paypal(tx, discount_percent, voucher_list, customer_email, discount_code, membership,
-                          amt='', formatted_date='', device='',  price_reducing_code=''):
+                          amt='', formatted_date='', device='', price_reducing_code=''):
     if discount_code.startswith('LP18'):
         discount_code = f'TELVI{discount_code[4:]}'
     sheet = open_sheet(AUTOMATED_VOUCHER_RECORD_PAYPAL_NAME,
@@ -219,7 +233,7 @@ def post_to_gsheet_paypal(tx, discount_percent, voucher_list, customer_email, di
 @_retry
 def post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, customer_email, discount_code, membership,
                                 amt='', formatted_date='',
-                                device='',  price_reducing_code=''):
+                                device='', price_reducing_code=''):
     if discount_code.startswith('LP18'):
         discount_code = f'TELVI{discount_code[4:]}'
     month = str(datetime.datetime.now().month)
@@ -237,7 +251,7 @@ def post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, customer_ema
     # for voucher in voucher_list:
     voucher = ', '.join(voucher_list)
     row = [membership, voucher, customer_email, formatted_date, month,
-           (discount_percent*.01), discount_code, amt, gross_revenue, device, price_reducing_code]
+           (discount_percent * .01), discount_code, amt, gross_revenue, device, price_reducing_code]
     rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
     special_sheets(membership, voucher_list, customer_email, discount_code,
                    amt, discount_percent, formatted_date=formatted_date)
@@ -328,8 +342,17 @@ def special_sheets(membership, voucher_list, customer_email, discount_code, amt,
                 logger.warning(f'Influencer not exist with discount_code {discount_code}')
 
 
+@_retry
+def post_to_tracking_vat(deal_date, vat_number, vat_company, vat_name, vat_address, membership, quantity, base_price,
+                         total_price, payment_method, vat_email):
+    tracking_sheet = open_sheet_by_key(TRACKING_VAT, worksheet=0)
+    row = [deal_date, vat_number, vat_company, vat_name, vat_address, membership, quantity, base_price,
+           total_price, payment_method, vat_email]
+    tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+
+
 if __name__ == "__main__":
     _args = ('77556530X4211025X', -20, ['APPEN01CIWFDA'],
-            'fordmarcos@gmail.com', 'APPEN01', 'one_year_credit', 35.99)
+             'fordmarcos@gmail.com', 'APPEN01', 'one_year_credit', 35.99)
     _kwargs = {'formatted_date': '2019-12-20', 'device': '!iPhone'}
     post_to_rev_tracking_paypal(*_args, **_kwargs)

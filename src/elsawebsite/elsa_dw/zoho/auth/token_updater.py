@@ -6,13 +6,14 @@ __email__ = "tomia@elsanow.io"
 
 import logging
 import os
-# import socket
+import socket
 
 from apscheduler.schedulers.background import BackgroundScheduler
-
+from elsawebsite.utils.zoho_helpers import push_email_blacklist_to_redis
 from .token_handler import TokenHandler
 
-logger = logging.getLogger(__name__)
+logging.basicConfig()
+logging.getLogger('apscheduler').setLevel(logging.WARNING)
 
 sched = BackgroundScheduler(
     {
@@ -28,26 +29,42 @@ sched = BackgroundScheduler(
             'class': 'apscheduler.jobstores.memory:MemoryJobStore',
         },
         'apscheduler.job_defaults.coalesce': 'False',
-        'apscheduler.job_defaults.max_instances': '1',
+        'apscheduler.job_defaults.max_instances': '2',
         'apscheduler.timezone': 'UTC',
     }
 )
 
 sched._logger = logging
 sched.start()
-logger.info("Starting scheduler...")
+logging.info("Starting scheduler...")
 
 
 @sched.scheduled_job('interval', minutes=30)
 def zoho_token_updater():
     try:
-        logger.info("Scheduler is running every 30 minutes")
+        logging.info("Scheduler.zoho_token_updater is running every 30 minutes")
         # sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         # sock.bind(("127.0.0.1", 47200))
         TokenHandler().token_controller()
     # except socket.error:
     #     logger.info(f"Scheduler already started, PID {os.getpid()} DO NOTHING")
     except (KeyboardInterrupt, SystemExit):
-        logger.info("Stopping scheduler...")
+        logging.info("Stopping scheduler...")
         sched.shutdown()
-        logger.info("Scheduler shut down successfully!")
+        logging.info("Scheduler shut down successfully!")
+#
+#
+# @sched.scheduled_job('interval', hours=12)
+# def blacklist_updater():
+#     try:
+#         logging.info("Scheduler.blacklist is running every 12 hourse")
+#         sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+#         sock.bind(("127.0.0.1", 47200))
+#         push_email_blacklist_to_redis()
+#     except socket.error:
+#         logging.info(f"Scheduler already started, PID {os.getpid()} DO NOTHING")
+#     except (KeyboardInterrupt, SystemExit):
+#         logging.info("Stopping scheduler...")
+#         sched.shutdown()
+#         logging.info("Scheduler shut down successfully!")
+#         logging.info("Scheduler shut down successfully!")
