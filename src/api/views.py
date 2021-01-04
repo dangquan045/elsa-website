@@ -294,7 +294,8 @@ class FPTGetCode(SmsService):
                                                  'amount': self.convert_to_usd(amount, currency.lower()),
                                                  'currency': 'USD',
                                                  'discount_code': discount_code,
-                                                 'price_reducing_code': ''},
+                                                 'price_reducing_code': '',
+                                                 'vnd': amount},
                                   campaign_info={'web_tracking_lead_source': web_tracking_lead_source,
                                                  'lead_id': lead_id,
                                                  })
