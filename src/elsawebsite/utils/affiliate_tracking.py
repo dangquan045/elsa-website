@@ -41,9 +41,11 @@ _retry = create_retry_decorator(cond, waiting_time=5, raise_ex=True, last_except
 @_retry
 def accesstrade_order(web_tracking_lead_source, record_id, payment_info, method='COD', close='won'):
     package = payment_info.get('membership')
-    transaction_id = f'{record_id}_{round(time.time())}'
     try:
-        # if method != 'COD':
+        if method != 'COD':
+            transaction_id = f'{record_id}_{round(time.time())}'
+        else:
+            transaction_id = record_id
         _aff_sid = ''
         _ = TrackingLeadSource.get_tracking(record_id)
         data = _.data

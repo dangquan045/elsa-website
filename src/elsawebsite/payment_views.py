@@ -757,7 +757,8 @@ class PayooNotify(BasePaymentViewVN):
                                       discount_info={'voucher': voucher_list, 'membership': membership,
                                                      'amount': total_amount, 'currency': 'USD',
                                                      'discount_code': discount_code,
-                                                     'price_reducing_code': price_reducing_code},
+                                                     'price_reducing_code': price_reducing_code,
+                                                     'vnd': vnd_amount},
                                       campaign_info={})
                     if _type == 'DEAL':
                         zoho.update_payment_deal_on_zoho(crm_id, voucher_list, 'PAYOO')
@@ -955,7 +956,8 @@ class MomoReturn(BasePaymentViewVN):
                                   discount_info={'voucher': voucher_list, 'membership': membership,
                                                  'amount': amount, 'currency': 'USD',
                                                  'discount_code': discount_code,
-                                                 'price_reducing_code': price_reducing_code},
+                                                 'price_reducing_code': price_reducing_code,
+                                                 'vnd': vnd_amount},
                                   campaign_info={})
                 if _type == 'DEAL':
                     zoho.update_payment_deal_on_zoho(crm_id, voucher_list, 'MOMO')

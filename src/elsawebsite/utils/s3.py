@@ -40,11 +40,54 @@ def currency_ratio():
             except:
                 raise
 
+class Converter:
+    def convert_to_usd(self, amount, currency='usd'):
+        if currency == 'usd':
+            return amount
+        ratio = self.get_usd_ratio(currency=currency)
+        print('-ratio', ratio)
+        return self.convert_currency(amount, ratio, decimal=2)
+
+    def convert_usd_to_vnd(self, amount):
+        vnd_amount = round(amount * self.get_usd_ratio('vnd'), -3)
+        return vnd_amount
+
+    def get_usd_ratio(self, currency='usd'):
+        currency = currency.upper()
+        if currency == 'RP':
+            currency = 'IDR'
+        _currency_ratio = currency_ratio()
+        if (
+                not _currency_ratio.get('success')
+                or f"USD{currency}" not in _currency_ratio.get('quotes', {})
+        ):
+            logger.warning(f"Currency rate {currency} is not exist")
+            if currency == 'VND':
+                return 23250
+            elif currency == 'THB':
+                return 30.26
+            elif currency == 'JPY':
+                return 105.53
+            elif currency == 'BRL':
+                return 5.33
+            elif currency == 'USD':
+                return 1
+            else:
+                raise ValueError('Currency rate is not exist')
+
+        resp_currency = float(_currency_ratio['quotes'][f"USD{currency}"])
+        logger.info(f'using rate USD{currency} at {resp_currency}')
+        return resp_currency
+
+    def convert_currency(self, amount, ratio, decimal=2):
+        return round(float(amount) / float(ratio), decimal)
+
 
 def update_data():
     _currency_ratio = get_file(settings.CURRENCY_FILE, settings.ELSA_CONFIG_BUCKET, settings.CURRENCY_RATIO)
     if _currency_ratio and _currency_ratio.get('quotes'):
         mem_cache.hmset('currency_ratio_quotes', _currency_ratio['quotes'])
+    update_price_data()
 
 
 def price():
@@ -76,11 +119,31 @@ def update_object(obj, data):
             obj[key] = data[key]
 
 
+def update_usd_to_price_data(obj):
+    converter = Converter()
+    all_discount_plan = obj['ALL_DISCOUNT_PLAN']
+    for code in obj['ALL_DISCOUNT_PLAN']:
+        _currency = all_discount_plan[code]['currency']
+        if _currency not in ['usd', 'jpy', 'brl', 'thb']:
+            usd = {}
+            base_usd = {}
+            discount_prices = all_discount_plan[code]['discount_prices']
+            base_prices = all_discount_plan[code]['base_prices']
+            for key in discount_prices:
+                usd[key] = converter.convert_to_usd(discount_prices[key], _currency)
+                base_usd[key] = converter.convert_to_usd(base_prices[key], _currency)
+            all_discount_plan[code].update({
+                'usd': usd,
+                'base_usd': base_usd
+            })
+
+
 def update_price_data():
     global price_cache_last_time
     global price_data
     _price_data = get_file(settings.PRICE_FILE, settings.ELSA_CONFIG_BUCKET, settings.PRICE_S3_KEY)
     if _price_data:
+        update_usd_to_price_data(_price_data)
         _price_cache_last_time = datetime.now().strftime('%Y%m%d-%H:%M:%S')
         update_object(price_data, _price_data)
         _cache_object = {
@@ -95,21 +158,21 @@ def get_file(filename, bucket, key):
     try:
         s3.download_file(bucket, key, filename)
     except:
-        logger.exception('Update currency ratio')
+        logger.exception('download s3 file')
     with open(filename, 'r') as data:
         try:
             return json.load(data)
         except:
-            logger.exception('Currency ratio bad data')
+            logger.exception('s3 config bad json')
             return {}
 
 
 try:
     if settings.ENVIRON in ['DEV', 'PROD', 'STG'] and not os.getenv('IS_GITLAB_CI'):
         update_data()
-        update_price_data()
+        # update_price_data()
 except:  # avoid error in ci
-    pass
+    raise
 
 
 if __name__=="__main__":

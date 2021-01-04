@@ -205,6 +205,8 @@ class DiscountSecond:
         if '.' in str(price):
             decimal_len = len(str(price).rsplit('.', 1)[-1])
             return round(reduce_price, decimal_len)
+        if currency.lower() == 'vnd':
+            return round(reduce_price, -3)
         return round(reduce_price)
 
     def check_price(self, amt, discount_code, currency, membership):
