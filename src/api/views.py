@@ -300,7 +300,6 @@ class FPTGetCode(SmsService):
                                                  })
         except Exception as e:
             logger.exception(e)
-            pass
 
 
 class SMSFreeCode(SmsService):
