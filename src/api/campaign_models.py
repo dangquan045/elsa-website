@@ -179,3 +179,8 @@ class CampaignActionType(ElsaModel):
     @classmethod
     def get_by_email_action_name(cls, camp_email_reg, action_name):
         return cls._get_one(camp_email_reg=camp_email_reg, action_name=action_name)
+
+class CampaignEntryIDs(ElsaModel):
+    unique_fields = ["entry_id"]
+    entry_id = models.CharField(max_length=100)
+    camp_email_reg = models.ForeignKey(CampaignRegistration, on_delete=models.CASCADE)
