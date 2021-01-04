@@ -9,7 +9,6 @@ import os
 import socket
 
 from apscheduler.schedulers.background import BackgroundScheduler
-from elsawebsite.utils.zoho_helpers import push_email_blacklist_to_redis
 from .token_handler import TokenHandler
 
 logging.basicConfig()
