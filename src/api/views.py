@@ -279,7 +279,7 @@ class FPTGetCode(SmsService):
                 discount_code = 'TELVI'
                 name, deal_email, phone, membership, crm_id, stage = zoho.extract_deal_info_for_sms(deal_id, deal_info)
                 lead_source, amount, currency, _vl, lead_id = zoho.extract_deal_info_for_tracking(deal_info)
-                cod_partner = 'GHTK' if deal_info['Delivery_Status'].lower() == 'đã đối soát' else 'DHL'
+                cod_partner = 'GHTK' if deal_info['Delivery_Status'] and deal_info['Delivery_Status'].lower() == 'đã đối soát' else 'DHL'
                 if not voucher_list:
                     voucher_list = _vl
                 web_tracking_lead_source = ''
@@ -298,7 +298,8 @@ class FPTGetCode(SmsService):
                                   campaign_info={'web_tracking_lead_source': web_tracking_lead_source,
                                                  'lead_id': lead_id,
                                                  })
-        except:
+        except Exception as e:
+            logger.exception(e)
             pass
 
 
