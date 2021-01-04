@@ -26,6 +26,9 @@ class Leads(Record):
     def convert_lead(self, record_id, convert_data):
         return self.update_record(record_id=record_id, data=convert_data)
 
+    def update_lead_info(self, record_id, *args, **kwargs):
+        return self.update_record(record_id=record_id, *args, **kwargs)
+
     def search_lead(self, *args, **kwargs):
         return self.search_record(*args, **kwargs)
     

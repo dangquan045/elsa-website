@@ -723,6 +723,8 @@ def update_payment_deal_on_zoho(record_id, voucher_list, method):
     headers = {"Authorization": "Zoho-oauthtoken " + zoho_v1.get_zoho_token()}
     try:
         # response = crm_client.deals.update_record(record_id=record_id, data=data)
+        crm_client = crm_client_handler(refresh_token=False)
+        response = crm_client.deals.update_deal_info()
         response = requests.put(url, json=data, headers=headers)
         response = zoho_v1.retry_put_zoho_with_new_token(response, url, data)
         logger.info(f"Updated for {record_id} with {response.text}")
@@ -732,12 +734,19 @@ def update_payment_deal_on_zoho(record_id, voucher_list, method):
 
 @fake_zoho
 def get_contact_id_from_deal_zoho(record_id):
-    token = zoho_v1.get_zoho_token()
-    crm_client = CRMClient(crm_token=token)
     try:
+        crm_client = crm_client_handler(refresh_token=False)
         response = crm_client.deals.get_deal_by_deal_id(record_id=record_id,
                                                         fields=['Contact_Name'])
-        contact_id = json.loads(response.text)['data'][0]['Contact_Name']['id']
+        if response.status_code == 200:
+            contact_id = json.loads(response.text)['data'][0]['Contact_Name']['id']
+
+        elif response.status_code == 401:
+            crm_client = crm_client_handler(refresh_token=True)
+            response = crm_client.deals.get_deal_by_deal_id(record_id=record_id,
+                                                            fields=['Contact_Name'])
+            contact_id = json.loads(response.text)['data'][0]['Contact_Name']['id']
+
     except Exception as e:
         logger.exception(f'get_contact_id_from_deal_zoho deal_id {record_id} cause {e}')
         contact_id = False
