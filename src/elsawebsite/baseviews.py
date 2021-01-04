@@ -508,6 +508,9 @@ class BasePaymentView(BaseView):
         discount_price, list_price = discount_first.get_price_info(None, membership)
 
         vat = OrderVAT.get(crm_id)
+        if vat is None:
+            vat = OrderVAT.get(lead_id)
+
         if vat is not None:
             try:
                 payment_method = user_info.get('cod_partner') if method == 'cod' else method
