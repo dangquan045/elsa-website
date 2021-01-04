@@ -507,24 +507,26 @@ class BasePaymentView(BaseView):
         price = self.convert_usd_to_vnd(discount_info.get('amount'))
         discount_price, list_price = discount_first.get_price_info(None, membership)
 
-        # TODO: save VAT to gsheet
         vat = OrderVAT.get(crm_id)
         if vat is not None:
-            payment_method = user_info.get('cod_partner') if method == 'cod' else method
-            now = datetime.datetime.now()
-            formatted_date = now.strftime("%Y-%m-%d")
-            gsheet.post_to_tracking_vat(vat_address=vat.address,
-                                        vat_company=vat.company,
-                                        vat_email=vat.email,
-                                        vat_name=vat.name,
-                                        vat_number=vat.number,
-                                        payment_method=payment_method,
-                                        membership=membership,
-                                        base_price=price,
-                                        quantity=1,
-                                        total_price=price,
-                                        deal_date=formatted_date
-                                        )
+            try:
+                payment_method = user_info.get('cod_partner') if method == 'cod' else method
+                now = datetime.datetime.now()
+                formatted_date = now.strftime("%Y-%m-%d")
+                gsheet.post_to_tracking_vat(vat_address=vat.address,
+                                            vat_company=vat.company,
+                                            vat_email=vat.email,
+                                            vat_name=vat.name,
+                                            vat_number=vat.number,
+                                            payment_method=payment_method,
+                                            membership=membership,
+                                            base_price=price,
+                                            quantity=1,
+                                            total_price=price,
+                                            deal_date=formatted_date
+                                            )
+            except:
+                logger.error('post_to_tracking_vat fail')
 
         if web_tracking_lead_source == 'INFACCESSTRADE':
             _discount = round((discount_price - price) / discount_price)
