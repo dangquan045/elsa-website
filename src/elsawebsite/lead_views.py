@@ -887,30 +887,30 @@ class ChatbotPayment(DiscountAPI):
             lead, created = ChatbotLead.get_or_create(**data)
         else:
             lead, created = ChatbotLead.get_or_create_with_lead(**data)
-        # if not created:
-        data['name'] = data.get('name') or lead.name
-        data['email'] = data.get('email') or lead.email
-        data['phone'] = data.get('phone') or lead.phone
-        data['crm_id'] = data.get('crm_id') or lead.lead_id
+        if not created:
+            data['name'] = data.get('name') or lead.name
+            data['email'] = data.get('email') or lead.email
+            data['phone'] = data.get('phone') or lead.phone
+            data['crm_id'] = data.get('crm_id') or lead.lead_id
+        else:
+            _phone = data['phone']
+            phone_number = check_phone(_phone)
+            if not phone_number:
+                return HttpResponse(json.dumps(
+                    {'msg': "Wrong phone number"}), content_type='application/json', status=400)
 
-        _phone = data['phone']
-        phone_number = check_phone(_phone)
-        if not phone_number:
-            return HttpResponse(json.dumps(
-                {'msg': "Wrong phone number"}), content_type='application/json', status=400)
+            lead_id = self.create_chatbot_lead(last_name=data['name'], phone_number=phone_number, email=data['email'],
+                                               package=data['membership'], amount=data['price'],
+                                               ad_id='', source='', promotion='', plugin='', level='',
+                                               messenger_user_id=messenger_user_id, street=data['street'],
+                                               ward=data['ward'], district=data['district'], city=data['city'],
+                                               note=data['note'],
+                                               )
 
-        lead_id = self.create_chatbot_lead(last_name=data['name'], phone_number=phone_number, email=data['email'],
-                                           package=data['membership'], amount=data['price'],
-                                           ad_id='', source='', promotion='', plugin='', level='',
-                                           messenger_user_id=messenger_user_id, street=data['street'],
-                                           ward=data['ward'], district=data['district'], city=data['city'],
-                                           note=data['note'],
-                                           )
-
-        data['crm_id'] = lead_id
-        # logger.info(f"[INVESTIGATE]_3{__class__.__name__}:::: {data}")
-        lead.lead_id = lead_id
-        lead.save()
+            data['crm_id'] = lead_id
+            # logger.info(f"[INVESTIGATE]_3{__class__.__name__}:::: {data}")
+            lead.lead_id = lead_id
+            lead.save()
 
         json_response = self.handle(data)
         momo_url = json_response.get('momo_url')
@@ -932,8 +932,20 @@ class ChatbotPayment(DiscountAPI):
                 if response.json()['result'] == 'success':
                     payoo_url = response.json()['order']['payment_url']
                     return redirect(payoo_url)
+            if self.method == 'cod':
+                try:
+                    request.GET._mutable = True
+                    request.GET.update({'record_id': data['crm_id']})
+                    request.GET._mutable = False
+                    return PaymentCOD().get(request)
+                except:
+                    logger.exception('Chatbot COD')
             return JsonResponse(json_response)
 
 
 class ChatbotPaymentPayoo(ChatbotPayment):
     method = 'payoo'
+
+
+class ChatbotPaymentCOD(ChatbotPayment):
+    method = 'cod'

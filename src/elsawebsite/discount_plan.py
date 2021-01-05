@@ -85,6 +85,7 @@ class DiscountFirst:
     def __init__(self, discount_code, currency):
         s3.price()
         if discount_code not in plans.ALL_DISCOUNT_PLAN:
+            # TODO: detect country
             if currency not in plans.DEFAULT_DISCOUNT_PLAN:
                 currency = 'vnd'
             discount_code = plans.DEFAULT_DISCOUNT_PLAN[currency]
