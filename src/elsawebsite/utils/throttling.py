@@ -23,6 +23,7 @@ SENSITIVE_URLS = [
 def real_ip(request, log=False):
     try:
         if log:
+            logger.info(f'[RAW_URI: {request.META.get("RAW_URI")}]')
             if request.META.get("RAW_URI") not in SENSITIVE_URLS:
                 logger.info(f''
                             # f'REMOTE_ADDR {request.META.get("REMOTE_ADDR")}  '
