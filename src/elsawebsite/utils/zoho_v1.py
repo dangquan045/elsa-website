@@ -351,7 +351,8 @@ def extract_deal_info_for_tracking(deal_info):
         lead_source = deal_info['Lead_Source'] or ''
         amount = float(deal_info['Amount'])
         currency = deal_info.get('$currency_symbol', 'VND')
-        voucher_list = [deal_info.get('Code', '')]
+        voucher = deal_info.get('Code', '')
+        voucher_list = [voucher] if voucher and voucher != 'None' else []
         lead_id = deal_info.get('crm_lead_id')
         return lead_source, amount, currency, voucher_list, lead_id
     return None
