@@ -23,32 +23,44 @@ SENSITIVE_URLS = [
 def real_ip(request, log=False):
     try:
         if log:
-            logger.info(f'[RAW_URI: {request.META.get("RAW_URI")}]')
-            if request.META.get("RAW_URI") not in SENSITIVE_URLS:
-                logger.info(f''
-                            # f'REMOTE_ADDR {request.META.get("REMOTE_ADDR")}  '
-                            f'[RAW_URI: {request.META.get("RAW_URI")}] | '
+            request_body = ''
+            try:
+                request_body = request.body
+            except:
+                logger.exception('log api')
+            try:
+                if request.META.get("RAW_URI") not in SENSITIVE_URLS:
+                    logger.info(f''
+                                # f'REMOTE_ADDR {request.META.get("REMOTE_ADDR")}  '
+                                f'[RAW_URI: {request.META.get("RAW_URI")}] | '
+                                f'[HTTP_CF_CONNECTING_IP {request.META.get("HTTP_CF_CONNECTING_IP")}] | '
+                                f'[HTTP_X_FORWARDED_FOR: {request.META.get("HTTP_X_FORWARDED_FOR")}] | '
+                                f'[AGENT: {request.META.get("HTTP_USER_AGENT")}] |'
+                                f'[Cf-Ipcountry: {request.META.get("HTTP_CF_IPCOUNTRY")}] |'
+                                f'[GET: {request.GET.dict()}] |'
+                                f'[POST: {request.POST.dict()}] |'
+                                f'[BODY: {request_body}] |'
+                                f'[METHOD: {request.method}]')
+                else:
+                    get_data = {key: request.GET.get(key) for key in request.GET.dict() if key != 'password'}
+                    post_data = {key: request.POST.get(key) for key in request.POST.dict() if key != 'password'}
+                    logger.info(f''
+                                # f'REMOTE_ADDR {request.META.get("REMOTE_ADDR")}  '
+                                f'[RAW_URI: {request.META.get("RAW_URI")}] | '
+                                f'[HTTP_CF_CONNECTING_IP {request.META.get("HTTP_CF_CONNECTING_IP")}] | '
+                                f'[HTTP_X_FORWARDED_FOR: {request.META.get("HTTP_X_FORWARDED_FOR")}] | '
+                                f'[AGENT: {request.META.get("HTTP_USER_AGENT")}] |'
+                                f'[Cf-Ipcountry: {request.META.get("HTTP_CF_IPCOUNTRY")}] |'
+                                f'[GET: {get_data}] |'
+                                f'[POST: {post_data}] |'
+                                f'[METHOD: {request.method}]')
+            except:
+                logger.exception('log api')
+                logger.info(f'[RAW_URI: {request.META.get("RAW_URI")}] | '
                             f'[HTTP_CF_CONNECTING_IP {request.META.get("HTTP_CF_CONNECTING_IP")}] | '
                             f'[HTTP_X_FORWARDED_FOR: {request.META.get("HTTP_X_FORWARDED_FOR")}] | '
                             f'[AGENT: {request.META.get("HTTP_USER_AGENT")}] |'
-                            f'[Cf-Ipcountry: {request.META.get("HTTP_CF_IPCOUNTRY")}] |'
-                            f'[GET: {request.GET.dict()}] |'
-                            f'[POST: {request.POST.dict()}] |'
-                            f'[BODY: {request.body}] |'
-                            f'[METHOD: {request.method}]')
-            else:
-                get_data = {key: request.GET.get(key) for key in request.GET.dict() if key != 'password'}
-                post_data = {key: request.POST.get(key) for key in request.POST.dict() if key != 'password'}
-                logger.info(f''
-                            # f'REMOTE_ADDR {request.META.get("REMOTE_ADDR")}  '
-                            f'[RAW_URI: {request.META.get("RAW_URI")}] | '
-                            f'[HTTP_CF_CONNECTING_IP {request.META.get("HTTP_CF_CONNECTING_IP")}] | '
-                            f'[HTTP_X_FORWARDED_FOR: {request.META.get("HTTP_X_FORWARDED_FOR")}] | '
-                            f'[AGENT: {request.META.get("HTTP_USER_AGENT")}] |'
-                            f'[Cf-Ipcountry: {request.META.get("HTTP_CF_IPCOUNTRY")}] |'
-                            f'[GET: {get_data}] |'
-                            f'[POST: {post_data}] |'
-                            f'[METHOD: {request.method}]')
+                            f'[Cf-Ipcountry: {request.META.get("HTTP_CF_IPCOUNTRY")}]')
         if 'HTTP_CF_CONNECTING_IP' in request.META:
             return request.META.get('HTTP_CF_CONNECTING_IP')
         elif 'HTTP_X_FORWARDED_FOR' in request.META:
