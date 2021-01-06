@@ -283,10 +283,10 @@ LOGGING = {
 			'propagate': True,
 			# 'level': 'DEBUG',
 		},
-		'django.db.backends': {
-			'level': 'DEBUG',
-			'handlers': ['console'],
-		}
+		# 'django.db.backends': {
+		# 	'level': 'DEBUG',
+		# 	'handlers': ['console'],
+		# }
 	},
 }  # if not DEBUG else {}
 
