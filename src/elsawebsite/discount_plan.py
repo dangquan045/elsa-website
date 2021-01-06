@@ -85,6 +85,7 @@ class DiscountFirst:
     def __init__(self, discount_code, currency):
         s3.price()
         if discount_code not in plans.ALL_DISCOUNT_PLAN:
+            # TODO: detect country
             if currency not in plans.DEFAULT_DISCOUNT_PLAN:
                 currency = 'vnd'
             discount_code = plans.DEFAULT_DISCOUNT_PLAN[currency]
@@ -205,6 +206,8 @@ class DiscountSecond:
         if '.' in str(price):
             decimal_len = len(str(price).rsplit('.', 1)[-1])
             return round(reduce_price, decimal_len)
+        if currency.lower() == 'vnd':
+            return round(reduce_price, -3)
         return round(reduce_price)
 
     def check_price(self, amt, discount_code, currency, membership):

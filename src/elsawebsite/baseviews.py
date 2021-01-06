@@ -261,7 +261,7 @@ class BaseView(View):
         return {'status': validate_status, 'message': message}
 
 
-class BasePaymentView(BaseView):
+class BasePaymentView(BaseView, s3.Converter):
     gsheet_client = None
     email_template_folder = 'emails'
     to_email = 'hung.vu@elsanow.io'
@@ -363,45 +363,6 @@ class BasePaymentView(BaseView):
     # def get_voucher_json(self, membership, quantity, discount_percent, discount_code, amt):
     #     return voucher_util.get_voucher_json(membership, quantity, discount_percent, discount_code, amt)
 
-    def convert_to_usd(self, amount, currency='usd'):
-        if currency == 'usd':
-            return amount
-        ratio = self.get_usd_ratio(currency=currency)
-        print('-ratio', ratio)
-        return self.convert_currency(amount, ratio, decimal=2)
-
-    def convert_usd_to_vnd(self, amount):
-        vnd_amount = int(amount * self.get_usd_ratio('vnd'))
-        return vnd_amount
-
-    def get_usd_ratio(self, currency='usd'):
-        currency = currency.upper()
-        currency_ratio = s3.currency_ratio()
-        if (
-                not currency_ratio.get('success')
-                or f"USD{currency}" not in currency_ratio.get('quotes', {})
-        ):
-            logger.warning(f"Currency rate {currency} is not exist")
-            if currency == 'VND':
-                return 23250
-            elif currency == 'THB':
-                return 30.26
-            elif currency == 'JPY':
-                return 105.53
-            elif currency == 'BRL':
-                return 5.33
-            elif currency == 'USD':
-                return 1
-            else:
-                raise ValueError('Currency rate is not exist')
-
-        resp_currency = float(currency_ratio['quotes'][f"USD{currency}"])
-        logger.info(f'using rate USD{currency} at {resp_currency}')
-        return resp_currency
-
-    def convert_currency(self, amount, ratio, decimal=2):
-        return round(float(amount) / float(ratio), decimal)
-
     @pf.run_async_in_thread  # to avoid customers have to wait to long
     @pf.exception_catch  # to stop raising exception
     @pf.create_exception_email_notify_decorator(from_email=settings.EMAIL_HOST_USER, to_emails=settings.ADMIN_MAILS)
@@ -501,13 +462,18 @@ class BasePaymentView(BaseView):
         SuccessPayment.new(crm_id=crm_id, lead_source=lead_source, method=method, user_info=user_info,
                            discount_info=discount_info, payment_info=payment_info,
                            campaign_info=campaign_info)
-
+        # For VN only
         membership = discount_info.get('membership')
         discount_first = DiscountFirst(discount_info.get('discount_code'), 'vnd')
-        price = self.convert_usd_to_vnd(discount_info.get('amount'))
+        price = float(discount_info.get('vnd', 0))
+        if not price:
+            price = self.convert_usd_to_vnd(discount_info.get('amount'))
         discount_price, list_price = discount_first.get_price_info(None, membership)
 
         vat = OrderVAT.get(crm_id)
+        if vat is None:
+            vat = OrderVAT.get(lead_id)
+
         if vat is not None:
             try:
                 payment_method = user_info.get('cod_partner') if method == 'cod' else method

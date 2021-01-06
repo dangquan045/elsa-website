@@ -31,6 +31,7 @@ urlpatterns = [
     url(r"^payment$", lead_views.PaymentCOD.as_view(), name="payment"),  # (only) api (GET) save COD info (leadsForm)
     url(r"^chatbot-payment$", lead_views.ChatbotPayment.as_view(), name="chatbot-momo"),
     url(r"^chatbot-payment-payoo$", lead_views.ChatbotPaymentPayoo.as_view(), name="chatbot-payoo"),
+    url(r"^chatbot-payment-cod$", lead_views.ChatbotPaymentCOD.as_view(), name="chatbot-cod"),
     url(r"^chatbot", lead_views.ChatBotView.as_view(), name="chatbot"),
 
     # ----- Landing-page's submit form action: check/save lead into crm & database and render payment page
