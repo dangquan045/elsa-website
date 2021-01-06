@@ -282,6 +282,8 @@ class FPTGetCode(SmsService):
                 cod_partner = 'GHTK' if deal_info['Delivery_Status'] and deal_info['Delivery_Status'].lower() == 'đã đối soát' else 'DHL'
                 if not voucher_list:
                     voucher_list = _vl
+                if not voucher_list:
+                    return
                 web_tracking_lead_source = ''
                 if lead_id:
                     web_tracking_lead_source = self.get_web_tracking_lead_source(lead_id)

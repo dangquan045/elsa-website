@@ -459,9 +459,15 @@ class BasePaymentView(BaseView, s3.Converter):
                 logger.error('saving referral payment fail')
         user_info['crm_id'] = crm_id
         payment_info['method'] = method
-        SuccessPayment.new(crm_id=crm_id, lead_source=lead_source, method=method, user_info=user_info,
-                           discount_info=discount_info, payment_info=payment_info,
-                           campaign_info=campaign_info)
+        if user_info.get('type') == 'DEAL' and method.lower() == 'cod':
+            # one deal one payment
+            SuccessPayment.update_or_create(crm_id=crm_id, lead_source=lead_source, method=method, user_info=user_info,
+                               discount_info=discount_info, payment_info=payment_info,
+                               campaign_info=campaign_info)
+        else:
+            SuccessPayment.new(crm_id=crm_id, lead_source=lead_source, method=method, user_info=user_info,
+                               discount_info=discount_info, payment_info=payment_info,
+                               campaign_info=campaign_info)
         # For VN only
         membership = discount_info.get('membership')
         discount_first = DiscountFirst(discount_info.get('discount_code'), 'vnd')

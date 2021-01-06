@@ -549,6 +549,15 @@ class SuccessPayment(models.Model):
         model_data['extra_info'] = extra_info
         return cls.objects.create(**model_data)
 
+    @classmethod
+    def update_or_create(cls, **kwargs):
+        fields = ['crm_id', 'lead_source', 'method', 'user_info',
+                  'payment_info', 'discount_info', 'campaign_info']
+        unique_fields = ['crm_id']
+        model_data = {key: kwargs.get(key, '') for key in fields}
+        unique_data = {key: kwargs.get(key, '') for key in unique_fields}
+        return cls.objects.update_or_create(defaults=model_data, **unique_data)
+
 
 class ElsaModel(models.Model):
     unique_fields = ['id']
