@@ -20,7 +20,7 @@ class Deals(Record):
         return self.get_single_record(record_id=record_id, fields=fields)
 
     def get_deal_owner(self, record_id):
-        return self.get_deal_by_deal_id(record_id=record_id, fields=["Owner"])
+        return self.get_single_record(record_id=record_id, fields=["Owner"])
 
     def update_deal_info(self, record_id, *args, **kwargs):
         return self.update_record(record_id=record_id, *args, **kwargs)

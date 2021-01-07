@@ -11,10 +11,6 @@ from .leads import Leads
 from .contacts import Contacts
 from .deals import Deals
 from .coql import COQL
-from ...auth import token_updater
-
-
-token_updater.zoho_token_updater()
 
 
 @attr.s

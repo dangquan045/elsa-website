@@ -6,6 +6,7 @@ __email__ = "tomia@elsanow.io"
 __version__ = "2.0.0"
 
 import attr
+import requests
 from .records import Record
 
 
@@ -20,11 +21,11 @@ class Leads(Record):
     def get_lead_by_lead_id(self, record_id, fields=()):
         return self.get_single_record(record_id=record_id, fields=fields)
 
-    def get_lead_owner(self, record_id):
-        return self.get_lead_by_lead_id(record_id=record_id, fields=["Owner"])
+    def get_owner(self, record_id):
+        return self.get_single_record(record_id=record_id, fields=["Owner"])
 
-    def convert_lead(self, record_id, convert_data):
-        return self.update_record(record_id=record_id, data=convert_data)
+    def convert_lead(self, record_id, data):
+        return requests.post(url=f"{self.module}/{str(record_id)}/actions/convert", json=data, headers=self.headers)
 
     def update_lead_info(self, record_id, *args, **kwargs):
         return self.update_record(record_id=record_id, *args, **kwargs)

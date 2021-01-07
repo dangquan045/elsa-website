@@ -5,6 +5,7 @@ __maintainer__ = "Tomia"
 __email__ = "tomia@elsanow.io"
 __version__ = "2.0.0"
 
+import re
 import json
 import logging
 from elsawebsite import settings
@@ -14,6 +15,13 @@ import requests
 
 STABLE_MODULES = ["Leads", "Contacts", "Deals"]
 logger = logging.getLogger(__name__)
+
+
+def content_type(response, **patterns):
+    """Return name for response's content-type based on regular expression matches."""
+    ct = response.headers.get('content-type', '')
+    matches = (name for name, pattern in patterns.items() if re.match(pattern, ct))
+    return next(matches, '')
 
 
 @attr.s
@@ -80,17 +88,16 @@ class Record:
     def delete_record(self, record_id):
         return requests.delete(url=f"{self.module}/{str(record_id)}", headers=self.headers)
 
-    def search_record(self, start_page: int = 1, per_page: int = 200, criteria=None, email=None,
+    def search_record(self, start_page=1, per_page=200, criteria=None, email=None,
                       phone=None, word=None, fields=()):
         assert any([criteria, email, phone, word]), "Please specify search criteria"
 
         params = dict(page=start_page, per_page=per_page, fields=fields, criteria=criteria,
                       email=email, phone=phone, word=word)
 
-        if self.module == "Leads":
-            params = {**params, "converted": "true"}
+        params = {**params, "converted": "true"} if self.module_name == "Leads" else params
 
         return requests.get(url=f"{self.module}/search", params=params, headers=self.headers)
-    
+
     def check_deleted_lead(self):
-        return requests.get(url=f"{self.module_name}/deleted?type=all", headers=self.headers)
+        return requests.get(url=f"{self.module}/deleted?type=all", headers=self.headers)
