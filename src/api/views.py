@@ -623,14 +623,17 @@ class WebhookZoho(FPTGetCode):
             return HttpResponse(json.dumps(
                 {'message': "ignored"}), content_type='application/json', status=200)
         # TODO: bundle of packages ???
-        send_to_fpt_cod(deal_name, email, phone, membership, deal_id, stage)
+        send_to_fpt_cod(deal_name, email, phone, membership, deal_id, stage)  # create new sms order
+        # (if deal_id existed -> do nothing)
 
         return HttpResponse(json.dumps(
             {'message': "saved to sms"}), content_type='application/json', status=200)
 
 
 class ZohoCODStageChange(View):
-
+    """
+    Update sms payment status whenever Stage change
+    """
     @staticmethod
     def update_by_create_api(deal_id, shipment_object=None):
         name, email, phone, membership, crm_id, stage = zoho.get_data_from_deal(deal_id)
@@ -681,16 +684,16 @@ class ZohoCODStageChange(View):
             return HttpResponse(json.dumps(
                 {'msg': "invalid hash"}), content_type='application/json', status=401)
         try:
-            if stage == 'Proposal/Price Quote':
+            if stage.lower() == 'proposal/price quote':
                 # If the stage of a deal on CRM changes from failed delivery to proposal,
                 # the payment status on SMS system must change from “huy” to “chua thanh toan” immediately
                 self.update_sms(deal_id, 0)
-            elif stage in ['Failed Delivery', "Closed Lost"]:
+            elif stage.lower() in ['failed delivery', "closed lost"]:
                 # Once the stage of a deal on CRM changes from proposal to failed delivery,
                 # the payment status on SMS system must change from “chua thanh toan” to “huy” immediately.
                 # and all the proccess of sending voucher code will run as usual.
                 self.update_sms(deal_id, 2)
-            elif stage == "Closed Won" and voucher_code and voucher_code.strip != "":
+            elif stage.lower() == "closed won":
                 self.update_sms(deal_id, 1)
 
         except:
