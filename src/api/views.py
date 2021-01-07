@@ -168,7 +168,78 @@ class HealthChecker(View):
             }), content_type='application/json', status=200)
 
 
-class FPTGetCode(SmsService):
+class ZohoCODStageChange(View):
+    """
+    Update sms payment status whenever Stage change
+    """
+    @staticmethod
+    def update_by_create_api(deal_id, shipment_object=None):
+        name, email, phone, membership, crm_id, stage = zoho.get_data_from_deal(deal_id)
+        logger.info('ZohoCODStageChange')
+        order_id = fpt.send_to_fpt_cod(name, email, phone, membership, deal_id, stage, shipment_object=shipment_object)
+        if order_id:
+            return order_id
+        else:
+            raise ValueError('create order fail, check send_to_fpt_cod')
+
+    def update_sms(self, deal_id, payment_status):
+        """
+        public static function getOptionPaymentStatus(){
+            return  array(
+                '' => '',
+                '2' => 'Hủy',
+                '1' => 'Đã thanh toán',
+                '0' => 'Chưa thanh toán',
+            );
+        }
+        """
+        order_id = self.get_sms_id_from_deal_id(deal_id)
+        fpt.update_sms_payment_status_api(order_id, payment_status)
+
+    @staticmethod
+    def get_sms_id_from_deal_id(deal_id):
+        t = None
+        try:
+            # Method 1: get from shipment table
+            t = Shipment.objects.get(dhl_id="VNBWA" + deal_id)
+            if not t.fpt_sms_order_id:
+                logger.warning(f'sms not bind with shipment {deal_id}')
+                raise ValueError(f'sms not bind with shipment {deal_id}')
+            return t.fpt_sms_order_id
+        except:
+            # Method 2: using sms api
+            return ZohoCODStageChange.update_by_create_api(deal_id, shipment_object=t)
+
+    def post(self, request):
+        token_hook = request.POST.get('Token-Hook', '')
+        amount = request.POST.get('deal_selling_price', '')
+        deal_id = request.POST.get('deal_id', '')
+        package_sold = request.POST.get('deal_package_sold', '')
+        stage = request.POST.get('deal_stage', '')
+        voucher_code = request.POST.get("voucher_code", None)
+
+        if token_hook != settings.WEBHOOK_ZOHO_TOKEN:
+            return HttpResponse(json.dumps(
+                {'msg': "invalid hash"}), content_type='application/json', status=401)
+        try:
+            if stage == 'Proposal/Price Quote':
+                # If the stage of a deal on CRM changes from failed delivery to proposal,
+                # the payment status on SMS system must change from “huy” to “chua thanh toan” immediately
+                self.update_sms(deal_id, 0)
+            elif stage in ['Failed Delivery', "Closed Lost"]:
+                # Once the stage of a deal on CRM changes from proposal to failed delivery,
+                # the payment status on SMS system must change from “chua thanh toan” to “huy” immediately.
+                # and all the proccess of sending voucher code will run as usual.
+                self.update_sms(deal_id, 2)
+            elif stage == "Closed Won" and voucher_code and voucher_code.strip != "":
+                self.update_sms(deal_id, 1)
+
+        except:
+            logger.exception(f'ZohoCODStageChange {request.POST}')
+        return HttpResponse(json.dumps({'status': 200}), content_type='application/json', status=200)
+
+
+class FPTGetCode(SmsService, ZohoCODStageChange):
     def get_voucher(self, crm_id):
         try:
             _ = CodID.objects.get(id=crm_id)
@@ -265,14 +336,14 @@ class FPTGetCode(SmsService):
         voucher = ', '.join(voucher_list)
         self.save_voucher(deal_id, voucher, phone_param)
         self.send_email(name, email, voucher_list, discount_code, 'VN')
-        self.deal_cod_close_won(deal_id, voucher_list, data)
+        self.deal_cod_close_won(deal_id, voucher_list, data, auto=True)
         # Deal COD only closed manually
         zoho.update_deal_on_zoho(deal_id, voucher_list, method='cod')
         return HttpResponse(json.dumps(
             {'voucher': voucher}), content_type='application/json', status=200)
 
     @pf.run_async_in_thread
-    def deal_cod_close_won(self, deal_id, voucher_list=[], data={}):
+    def deal_cod_close_won(self, deal_id, voucher_list=[], data={}, auto=False):
         try:
             deal_info = zoho.get_deal_from_deal_zoho(deal_id)
             if deal_info:
@@ -284,6 +355,8 @@ class FPTGetCode(SmsService):
                     voucher_list = _vl
                 if not voucher_list:
                     return
+                if not auto:
+                    self.update_sms(deal_id, 1)
                 web_tracking_lead_source = ''
                 if lead_id:
                     web_tracking_lead_source = self.get_web_tracking_lead_source(lead_id)
@@ -303,6 +376,50 @@ class FPTGetCode(SmsService):
                                                  })
         except Exception as e:
             logger.exception(e)
+
+
+class WebhookZoho(FPTGetCode):
+
+    def post(self, request):
+        logger.info('WebhookZoho')
+        # 28/02/2020: Hung Vu
+        # Stop using this webhook since sms order will be created after creating shipment order
+        # But some order is not created on /giaohang but on thirdparty web -> reverted
+        token_hook = request.POST.get('Token-Hook', '')
+        amount = request.POST.get('amount', '')
+        deal_id = request.POST.get('deal_id', '')
+        package_sold = request.POST.get('package_sold', '')
+        payment_method = request.POST.get('payment_method', '')
+        phone = request.POST.get('phone', '')
+        deal_name = request.POST.get('deal_name', '')
+        email = request.POST.get('email', '')
+        stage = request.POST.get('stage', '')
+
+        if token_hook != settings.WEBHOOK_ZOHO_TOKEN:
+            return HttpResponse(json.dumps(
+                {'msg': "invalid hash"}), content_type='application/json', status=401)
+        if payment_method != 'COD':
+            return HttpResponse(json.dumps(
+                {'msg': "Payment method must be COD"}), content_type='application/json', status=400)
+        # memberships = MultiMembership.break_memberships(package_sold)
+        # for package_sold in memberships:
+        #     membership = zoho.package_sold_to_membership(package_sold)
+        #     # bundle of packages -> multiple sms orders???
+        #    for i in range(int(memberships[package_sold])):
+        #        send_to_fpt_cod(deal_name, email, phone, membership, deal_id, stage)
+
+        membership = zoho.package_sold_to_membership(package_sold)
+        if stage.lower() == 'closed won':
+            self.deal_cod_close_won(deal_id)
+        if stage.lower() == 'closed lost':
+            return HttpResponse(json.dumps(
+                {'message': "ignored"}), content_type='application/json', status=200)
+        # TODO: bundle of packages ???
+        send_to_fpt_cod(deal_name, email, phone, membership, deal_id, stage)  # create new sms order
+        # (if deal id existed -> ko lam gi)
+
+        return HttpResponse(json.dumps(
+            {'message': "saved to sms"}), content_type='application/json', status=200)
 
 
 class SMSFreeCode(SmsService):
@@ -584,121 +701,6 @@ class ModelFreeVoucherNullJaView(ModelFreeVoucherNullThView):
 
 class ModelFreeVoucherAllView(ModelFreeVoucherView):
     _models = get_model('covallv')
-
-
-class WebhookZoho(FPTGetCode):
-
-    def post(self, request):
-        logger.info('WebhookZoho')
-        # 28/02/2020: Hung Vu
-        # Stop using this webhook since sms order will be created after creating shipment order
-        # But some order is not created on /giaohang but on thirdparty web -> reverted
-        token_hook = request.POST.get('Token-Hook', '')
-        amount = request.POST.get('amount', '')
-        deal_id = request.POST.get('deal_id', '')
-        package_sold = request.POST.get('package_sold', '')
-        payment_method = request.POST.get('payment_method', '')
-        phone = request.POST.get('phone', '')
-        deal_name = request.POST.get('deal_name', '')
-        email = request.POST.get('email', '')
-        stage = request.POST.get('stage', '')
-
-        if token_hook != settings.WEBHOOK_ZOHO_TOKEN:
-            return HttpResponse(json.dumps(
-                {'msg': "invalid hash"}), content_type='application/json', status=401)
-        if payment_method != 'COD':
-            return HttpResponse(json.dumps(
-                {'msg': "Payment method must be COD"}), content_type='application/json', status=400)
-        # memberships = MultiMembership.break_memberships(package_sold)
-        # for package_sold in memberships:
-        #     membership = zoho.package_sold_to_membership(package_sold)
-        #     # bundle of packages -> multiple sms orders???
-        #    for i in range(int(memberships[package_sold])):
-        #        send_to_fpt_cod(deal_name, email, phone, membership, deal_id, stage)
-
-        membership = zoho.package_sold_to_membership(package_sold)
-        if stage.lower() == 'closed won':
-            self.deal_cod_close_won(deal_id)
-        if stage.lower() == 'closed lost':
-            return HttpResponse(json.dumps(
-                {'message': "ignored"}), content_type='application/json', status=200)
-        # TODO: bundle of packages ???
-        send_to_fpt_cod(deal_name, email, phone, membership, deal_id, stage)  # create new sms order
-        # (if deal_id existed -> do nothing)
-
-        return HttpResponse(json.dumps(
-            {'message': "saved to sms"}), content_type='application/json', status=200)
-
-
-class ZohoCODStageChange(View):
-    """
-    Update sms payment status whenever Stage change
-    """
-    @staticmethod
-    def update_by_create_api(deal_id, shipment_object=None):
-        name, email, phone, membership, crm_id, stage = zoho.get_data_from_deal(deal_id)
-        logger.info('ZohoCODStageChange')
-        order_id = fpt.send_to_fpt_cod(name, email, phone, membership, deal_id, stage, shipment_object=shipment_object)
-        if order_id:
-            return order_id
-        else:
-            raise ValueError('create order fail, check send_to_fpt_cod')
-
-    def update_sms(self, deal_id, payment_status):
-        """
-        public static function getOptionPaymentStatus(){
-            return  array(
-                '' => '',
-                '2' => 'Hủy',
-                '1' => 'Đã thanh toán',
-                '0' => 'Chưa thanh toán',
-            );
-        }
-        """
-        order_id = self.get_sms_id_from_deal_id(deal_id)
-        fpt.update_sms_payment_status_api(order_id, payment_status)
-
-    @staticmethod
-    def get_sms_id_from_deal_id(deal_id):
-        t = None
-        try:
-            # Method 1: get from shipment table
-            t = Shipment.objects.get(dhl_id="VNBWA" + deal_id)
-            if not t.fpt_sms_order_id:
-                logger.warning(f'sms not bind with shipment {deal_id}')
-                raise ValueError(f'sms not bind with shipment {deal_id}')
-            return t.fpt_sms_order_id
-        except:
-            # Method 2: using sms api
-            return ZohoCODStageChange.update_by_create_api(deal_id, shipment_object=t)
-
-    def post(self, request):
-        token_hook = request.POST.get('Token-Hook', '')
-        amount = request.POST.get('deal_selling_price', '')
-        deal_id = request.POST.get('deal_id', '')
-        package_sold = request.POST.get('deal_package_sold', '')
-        stage = request.POST.get('deal_stage', '')
-        voucher_code = request.POST.get("voucher_code", None)
-
-        if token_hook != settings.WEBHOOK_ZOHO_TOKEN:
-            return HttpResponse(json.dumps(
-                {'msg': "invalid hash"}), content_type='application/json', status=401)
-        try:
-            if stage.lower() == 'proposal/price quote':
-                # If the stage of a deal on CRM changes from failed delivery to proposal,
-                # the payment status on SMS system must change from “huy” to “chua thanh toan” immediately
-                self.update_sms(deal_id, 0)
-            elif stage.lower() in ['failed delivery', "closed lost", "duplicated"]:
-                # Once the stage of a deal on CRM changes from proposal to failed delivery,
-                # the payment status on SMS system must change from “chua thanh toan” to “huy” immediately.
-                # and all the proccess of sending voucher code will run as usual.
-                self.update_sms(deal_id, 2)
-            elif stage.lower() == "closed won":
-                self.update_sms(deal_id, 1)
-
-        except:
-            logger.exception(f'ZohoCODStageChange {request.POST}')
-        return HttpResponse(json.dumps({'status': 200}), content_type='application/json', status=200)
 
 
 class LeadToDealView(View):
