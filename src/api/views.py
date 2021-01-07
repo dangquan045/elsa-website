@@ -688,7 +688,7 @@ class ZohoCODStageChange(View):
                 # If the stage of a deal on CRM changes from failed delivery to proposal,
                 # the payment status on SMS system must change from “huy” to “chua thanh toan” immediately
                 self.update_sms(deal_id, 0)
-            elif stage.lower() in ['failed delivery', "closed lost"]:
+            elif stage.lower() in ['failed delivery', "closed lost", "duplicated"]:
                 # Once the stage of a deal on CRM changes from proposal to failed delivery,
                 # the payment status on SMS system must change from “chua thanh toan” to “huy” immediately.
                 # and all the proccess of sending voucher code will run as usual.
