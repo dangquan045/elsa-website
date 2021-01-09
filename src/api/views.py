@@ -26,7 +26,7 @@ from api.campaign_models import VipWaitingList, CampaignRegistration, CampaignAc
 from api.models import CodID, get_model, Gsheet, FreeVoucherPhoneLimit, ChatbotLead
 from discount.models import UniqueDiscountCode
 from elsawebsite import utils
-from elsawebsite.utils import fpt, voucher_util, payment_portal
+from elsawebsite.utils import fpt, voucher_util, payment_portal, zoho_helpers
 from elsawebsite.utils.gsheet import GsheetWriter
 from zohoelsa.models import Leads
 from api.config import voucher_json, prices, discount
@@ -50,6 +50,7 @@ import hashlib
 import json
 import logging
 import requests
+from elsawebsite.elsa_dw.facebook.ads.postback_events import postback_data_to_facebook_pixels
 logger = logging.getLogger(__name__)
 
 
@@ -1857,3 +1858,70 @@ class EmailInviteFriendTmp(View):
         elif lang == 'ja':
             template = 'emails/campaign/iphone12/email_invitation-ja.html'
         return render(request, template, context=data)
+
+
+class PostbackLeadToFacebookPixels(View):
+
+    def post(self, request):
+        try:
+            token_hook = request.POST.get('Token-Hook', '')
+            if token_hook != settings.WEBHOOK_ZOHO_TOKEN:
+                return HttpResponse(json.dumps(
+                    {'msg': "invalid hash"}), content_type='application/json', status=401)
+
+            lead_id = request.POST.get('lead_id', '')
+            crm_status = request.POST.get('crm_status', '')
+            sale_level = request.POST.get('sale_level', '')
+            fbcid = request.POST.get('fbcid', '')
+            fbpid = request.POST.get('fbpid', '')
+            email = request.POST.get('email', '')
+            package = request.POST.get('package_sold', '')
+            package = zoho.package_sold_to_membership(package)
+            amount = request.POST.get('amount', '')
+            payment_method = request.POST.get('payment_method', '')
+            city = request.POST.get('city', '')
+            city = zoho_helpers.remove_email_vietnamese_accent(city.strip())
+            ad_id = request.POST.get('ad_id', '')
+
+            postback_data_to_facebook_pixels(lead_id, crm_status, sale_level, fbcid, fbpid, email, package, amount,
+                                             payment_method, city, ad_id, "Lead")
+
+            return HttpResponse(json.dumps({'msg': 'Postback Facebook Lead successfully'}), content_type='application/json', status=200)
+
+        except Exception as ex:
+            logger.exception("/api/postback_deal:: Server Error")
+            return HttpResponse(json.dumps({'msg': str(ex)}), content_type='application/json', status=500)
+
+
+class PostbackDealToFacebookPixels(View):
+
+    def post(self, request):
+        try:
+            token_hook = request.POST.get('Token-Hook', '')
+            if token_hook != settings.WEBHOOK_ZOHO_TOKEN:
+                return HttpResponse(json.dumps(
+                    {'msg': "invalid hash"}), content_type='application/json', status=401)
+
+            deal_id = request.POST.get('deal_id', '')
+            deal_stage = request.POST.get('deal_stage', '')
+            sale_level = request.POST.get('sale_level', '')
+            fbcid = request.POST.get('fbcid', '')
+            fbpid = request.POST.get('fbpid', '')
+            email = request.POST.get('email', '')
+            package_sold = request.POST.get('package_sold', '')
+            package_sold = zoho.package_sold_to_membership(package_sold)
+            amount = request.POST.get('amount', '')
+            payment_method = request.POST.get('payment_method', '')
+            city = request.POST.get('city', '')
+            city = zoho_helpers.remove_email_vietnamese_accent(city.strip())
+            ad_id = request.POST.get('ad_id', '')
+
+            postback_data_to_facebook_pixels(deal_id, deal_stage, sale_level, fbcid, fbpid, email, package_sold, amount,
+                                             payment_method, city, ad_id, "Deal")
+
+            return HttpResponse(json.dumps({'msg': 'Postback Facebook Deal successfully'}),
+                                content_type='application/json', status=200)
+
+        except Exception as ex:
+            logger.exception("/api/postback_deal:: Server Error")
+            return HttpResponse(json.dumps({'msg': str(ex)}), content_type='application/json', status=500)

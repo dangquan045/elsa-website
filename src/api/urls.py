@@ -50,5 +50,7 @@ urlpatterns = [
 	url(r"^campaign/referral-count$", views.ReferralCount.as_view(), name="campaign-referral-count"),
 	url(r"^campaign/invite-friend-email$", views.EmailInviteFriend.as_view(), name="invite-friend-email"),
 	url(r"^campaign/invite-friend-tmp$", views.EmailInviteFriendTmp.as_view(), name="invite-friend-tmp"),
+	url(r"^postback_lead_to_facebook", views.PostbackLeadToFacebookPixels.as_view(), name="postback_lead_to_facebook"),
+	url(r"^postback_deal_to_facebook", views.PostbackDealToFacebookPixels.as_view(), name="postback_deal_to_facebook"),
 ]
 
