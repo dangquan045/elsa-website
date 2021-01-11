@@ -4,8 +4,6 @@ __author__ = "Tomia"
 __maintainer__ = "Tomia"
 __email__ = "tomia@elsanow.io"
 
-import logging
-
 import pendulum
 from hashlib import sha256
 from facebook_business.adobjects.serverside.custom_data import CustomData
@@ -14,17 +12,12 @@ from facebook_business.adobjects.serverside.event_request import EventRequest
 from facebook_business.adobjects.serverside.user_data import UserData
 from elsawebsite.elsa_dw.facebook.ads.api_initialize import MarketingAPI
 from elsawebsite.utils.zoho_helpers import get_fb_ad_info
-from helper import profile
-
-logger = logging.getLogger(__name__)
-logger.setLevel(logging.DEBUG)
 
 
-@profile.logger_args
 def postback_data_to_facebook_pixels(crm_id, status, sale_level, fbc, fbp, email, package, amount, payment_method,
                                      city, ad_id, module="Lead"):
 
-    event_name = "WebConversion_Lead" if module == "Lead" else "WebConversion_Lead"
+    event_name = "WebConversion_Lead" if module == "Lead" else "WebConversion_Deal"
     campaign_id, campaign_name, adset_id, adset_name, ads_id, ads_name = get_fb_ad_info(ad_id)
     MarketingAPI()
 
