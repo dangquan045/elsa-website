@@ -95,7 +95,7 @@ def create_lead_crm(name, phone, email, lead_source, membership,
         "Email": post_data.get("email", email),
         "Package": post_data.get("membership", membership),
         "Package_Name": order_info.get("Package_Name", ""),
-        "Discount_Code": order_info.get("Discount_Code", ""),
+        "Discount_Code_Selling_Price": order_info.get("Discount_Code_Selling_Price", ""),
         "Amount": order_info.get("Amount"),
 
     }
