@@ -480,7 +480,7 @@ class BasePaymentView(BaseView, s3.Converter):
         if vat is None:
             vat = OrderVAT.get(lead_id)
 
-        if vat is not None:
+        if vat is not None and not vat.is_tracked:
             try:
                 payment_method = user_info.get('cod_partner') if method == 'cod' else method
                 now = datetime.datetime.now()
@@ -497,6 +497,7 @@ class BasePaymentView(BaseView, s3.Converter):
                                             total_price=price,
                                             deal_date=formatted_date
                                             )
+                OrderVAT.update_or_create(is_tracked=True, crm_id=vat.crm_id)
             except:
                 logger.error('post_to_tracking_vat fail')
 
