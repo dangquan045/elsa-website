@@ -894,6 +894,7 @@ class OrderVAT(ElsaModel):
     name = models.CharField(max_length=160, null=True)
     address = models.CharField(max_length=255)
     email = models.CharField(max_length=160)
+    is_tracked = models.BooleanField(default=False)
 
     @classmethod
     def new(cls, **kwargs):
