@@ -9,7 +9,6 @@ import os
 import socket
 
 from apscheduler.schedulers.background import BackgroundScheduler
-from elsawebsite.utils.zoho_helpers import push_email_blacklist_to_redis
 from .token_handler import TokenHandler
 
 logging.basicConfig()
@@ -47,7 +46,7 @@ def zoho_token_updater():
         # sock.bind(("127.0.0.1", 47200))
         TokenHandler().token_controller()
     # except socket.error:
-    #     logger.info(f"Scheduler already started, PID {os.getpid()} DO NOTHING")
+    #     logging.info(f"Scheduler.zoho_token_updater already started, PID {os.getpid()} DO NOTHING")
     except (KeyboardInterrupt, SystemExit):
         logging.info("Stopping scheduler...")
         sched.shutdown()

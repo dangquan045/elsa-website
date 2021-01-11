@@ -25,12 +25,6 @@ logger.debug(f"""ZOHO CRM AUTHENTICATOR::: STARTING......""")
 server_env = "DEV" if settings.ENVIRON == "DEV" or os.getenv("IS_GITLAB_CI") else "PROD"
 
 
-if server_env != "PROD":
-    TIME_ZONE = "Asia/Ho_Chi_Minh"
-else:
-    TIME_ZONE = "UTC"
-
-
 @attr.s(repr=False)
 class TokenHandler(metaclass=Singleton):
 
@@ -49,14 +43,13 @@ class TokenHandler(metaclass=Singleton):
     def token_controller(self) -> str:
         try:
             _saved_token: dict = TokenPersistenceHandler().get_token
-            logger.debug(f"{type(self).__name__}::: Get from Redis:::  {_saved_token}")
+            logger.info(f"{type(self).__name__}::: Get from Database:::  {_saved_token}")
             if _saved_token is not None:
-                access_token = _saved_token.get("access_token", "")
-                if not access_token:
-                    self.refresh_access_token()
-
-                now: int = pendulum.now(str(TIME_ZONE)).int_timestamp
+                access_token = _saved_token.get("access_token")
+                now: int = pendulum.now("UTC").int_timestamp
                 token_expired_in: int = int((int(_saved_token.get("expired_time")) - now) / 60)
+                if not access_token:
+                    return self.refresh_access_token()
 
                 if access_token:
                     if token_expired_in > 0:
@@ -64,20 +57,7 @@ class TokenHandler(metaclass=Singleton):
 
                     elif token_expired_in <= 0:
                         logger.info(f"{type(self).__name__}::: Access token has expired, try to refresh new one")
-                        self.refresh_access_token()
-
-                    # if self._token_health_check(access_token=access_token):
-                    #     logger.debug(
-                    #         f"{type(self).__name__}::: Access token will be expired after %d minutes" % token_expired_in)
-                    #     return access_token
-                    #
-                    # else:
-                    #     logger.warning(
-                    #         f"{type(self).__name__}::: Access token has expired or Invalid, try to refresh new one")
-                    #     return self.refresh_access_token()
-
-                if not access_token:
-                    return self.refresh_access_token()
+                        return self.refresh_access_token()
 
             if _saved_token is None:
                 # Avoid can't get token from redis
@@ -95,25 +75,21 @@ class TokenHandler(metaclass=Singleton):
                f"&client_secret={self.client_secret}"
                "&grant_type=refresh_token")
         response = requests.post(url=url)
-        response.raise_for_status()
+
         try:
             if response.status_code == 200:
                 response_json = response.json()
-                try:
-                    access_token = response_json.get("access_token")
-                    self._persistence_token(access_token)
-                    return access_token
-
-                except Exception as ex:
-                    logger.exception(ex)
+                access_token = response_json.get("access_token")
+                self._persistence_token(access_token)
+                return access_token
 
         except Exception as ex:
-            logger.exception(ex)
+            raise ex
 
     def _persistence_token(self, access_token):
-        now = pendulum.now(str(TIME_ZONE))
+        now = pendulum.now("UTC")
         created_time = now.to_datetime_string()
-        expired_time = now.add(minutes=50).int_timestamp
+        expired_time = now.add(minutes=30).int_timestamp
         dict_obj = {
             'created_time': created_time,
             'access_token': access_token,
@@ -124,8 +100,8 @@ class TokenHandler(metaclass=Singleton):
             TokenPersistenceHandler().set_token(dict_obj=dict_obj)
             logger.info(f"{type(self).__name__}::: Update new token successfully Token::: {access_token}")
         except Exception as er:
-            logger.error(f"An error occurred while saving the token!!!::: {er}")
-            raise er
+            msg = f"An error occurred while saving the token!!!::: {er}"
+            raise msg
 
     def _token_health_check(self, access_token):
         logger.debug(f"token_health_check::: Token health checking.........")
@@ -153,67 +129,67 @@ class TokenPersistenceHandler:
 
     @property
     def persistence_connect_handle(self):
-        if server_env == "PROD":
-            return redis.Redis(host=os.getenv('REDIS_DB_HOST'),
-                               port=6379,
-                               db=1,
-                               )
-
-        else:
-            tiny_db = TinyDB(
-                PurePosixPath(Path(__file__).resolve().parent).joinpath("zohocrm_oauthtokens.json"),
-                sort_keys=True,
-                indent=4,
-                separators=(',', ': ')
-            )
-            return tiny_db.table(self.persistence_name)
+        # if server_env == "PROD":
+        #     return redis.Redis(host=os.getenv('REDIS_DB_HOST'),
+        #                        port=6379,
+        #                        db=1,
+        #                        )
+        #
+        # else:
+        tiny_db = TinyDB(
+            PurePosixPath(Path(__file__).resolve().parent).joinpath("zohocrm_oauthtokens.json"),
+            sort_keys=True,
+            indent=4,
+            separators=(',', ': ')
+        )
+        return tiny_db.table(self.persistence_name)
 
     def set_token(self, dict_obj):
-        if server_env == "PROD":
-            try:
-                self._set_token_to_redis(dict_obj=dict_obj)
-            except exceptions.RedisError as e:
-                msg = f"Can not get response from Redis, causing {e}"
-                raise msg
-        else:
-            self.persistence_connect_handle.insert(dict_obj)
+        # if server_env == "PROD":
+        #     try:
+        #         self._set_token_to_redis(dict_obj=dict_obj)
+        #     except exceptions.RedisError as e:
+        #         msg = f"Can not get response from Redis, causing {e}"
+        #         raise msg
+        # else:
+        self.persistence_connect_handle.insert(dict_obj)
 
     @property
     def get_token(self) -> dict:
-        if server_env == "PROD":
-            try:
-                return self._get_token_from_redis()
-            except exceptions.ResponseError as er:
-                logger.error(f"{type(self).__name__}::: Can not get response from Redis, cause {er}")
-            except Exception as e:
-                raise e
-        else:
-            return self.persistence_connect_handle.get(
-                doc_id=len(self.persistence_connect_handle)
-                # always returns a last record
-            )
+        # if server_env == "PROD":
+        #     try:
+        #         return self._get_token_from_redis()
+        #     except exceptions.ResponseError as er:
+        #         logger.error(f"{type(self).__name__}::: Can not get response from Redis, cause {er}")
+        #     except Exception as e:
+        #         raise e
+        # else:
+        return self.persistence_connect_handle.get(
+            doc_id=len(self.persistence_connect_handle)
+            # always returns a last record
+        )
 
-    def _set_token_to_redis(self,
-                            dict_obj: dict,
-                            ):
-        return self.persistence_connect_handle.set(name=self.persistence_name,
-                                                   value=msgpack.packb(dict_obj))
-
-    def _get_token_from_redis(self) -> dict:
-        try:
-            o = self.persistence_connect_handle.get(name=self.persistence_name)
-        except:
-            o = None
-
-        if o is not None:
-            return msgpack.unpackb(o)
-        else:
-            dump_token = {
-                "access_token": "1000.6e4c6d8eb82aa09e8ddecf7c33e9fe53.dcea05cb8a17b729352c204ed2384d81",
-                "created_time": "2020-10-11 20:47:27",
-                "expired_time": "1602427347"
-            }
-            # # dump_token avoid Error when mem cache is null
-            self.persistence_connect_handle.set(name=self.persistence_name,
-                                                value=msgpack.packb(dump_token))
-            return dump_token
+    # def _set_token_to_redis(self,
+    #                         dict_obj: dict,
+    #                         ):
+    #     return self.persistence_connect_handle.set(name=self.persistence_name,
+    #                                                value=msgpack.packb(dict_obj))
+    #
+    # def _get_token_from_redis(self) -> dict:
+    #     try:
+    #         o = self.persistence_connect_handle.get(name=self.persistence_name)
+    #     except:
+    #         o = None
+    #
+    #     if o is not None:
+    #         return msgpack.unpackb(o)
+    #     else:
+    #         dump_token = {
+    #             "access_token": "1000.6e4c6d8eb82aa09e8ddecf7c33e9fe53.dcea05cb8a17b729352c204ed2384d81",
+    #             "created_time": "2020-10-11 20:47:27",
+    #             "expired_time": "1602427347"
+    #         }
+    #         # # dump_token avoid Error when mem cache is null
+    #         self.persistence_connect_handle.set(name=self.persistence_name,
+    #                                             value=msgpack.packb(dump_token))
+    #         return dump_token
