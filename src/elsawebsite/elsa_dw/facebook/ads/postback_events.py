@@ -14,11 +14,13 @@ from facebook_business.adobjects.serverside.event_request import EventRequest
 from facebook_business.adobjects.serverside.user_data import UserData
 from elsawebsite.elsa_dw.facebook.ads.api_initialize import MarketingAPI
 from elsawebsite.utils.zoho_helpers import get_fb_ad_info
+from helper import profile
 
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.DEBUG)
 
 
+@profile.logger_args
 def postback_data_to_facebook_pixels(crm_id, status, sale_level, fbc, fbp, email, package, amount, payment_method,
                                      city, ad_id, module="Lead"):
 
@@ -43,7 +45,7 @@ def postback_data_to_facebook_pixels(crm_id, status, sale_level, fbc, fbp, email
                     'payment_method': payment_method,
                     'package': package,
                     'amount': amount,
-                    'status': status,
+                    'crm_status': status,
                     'sale_level': sale_level,
                     'ads_id': ad_id,
                     'ads_name': adset_name,
