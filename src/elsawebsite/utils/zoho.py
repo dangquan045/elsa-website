@@ -280,7 +280,6 @@ def get_client_info(record_id):
     except Exception as e:
         msg = f"get_client_info(): getting record ID {record_id} from zoho failed: {str(e)}"
         logger.exception(msg)
-        raise ValueError(msg)
 
     return client_info
 
@@ -457,7 +456,7 @@ def crm_update_record(record_id, data, module="LEAD"):
         elif module == "DEAL":
             response = crm_client_handler().deals.update_deal_info(record_id=record_id, data=data)
             if response.status_code == 401:
-                response = crm_client_handler(refresh=True).leads.update_lead_info(record_id=record_id, data=data)
+                response = crm_client_handler(refresh=True).deals.update_deal_info(record_id=record_id, data=data)
         else:
             raise ValueError('UNIMPLEMENTED')
         logger.info(f'Update {module}/record_id {record_id}, {data}: {response.text}')
