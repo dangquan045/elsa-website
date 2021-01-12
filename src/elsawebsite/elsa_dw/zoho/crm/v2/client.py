@@ -20,7 +20,7 @@ class CRMClient:
     # TODO: crm_token validate
 
     def __attrs_post_init__(self):
-        self.leads = Leads(self.crm_token)
-        self.contacts = Contacts(self.crm_token)
-        self.deals = Deals(self.crm_token)
-        self.coql = COQL(self.crm_token)
+        self.LEADS = Leads(self.crm_token)
+        self.CONTACTS = Contacts(self.crm_token)
+        self.DEALS = Deals(self.crm_token)
+        self.COQL = COQL(self.crm_token)

@@ -1927,3 +1927,24 @@ class PostbackDealToFacebookPixels(View):
         except Exception as ex:
             logger.exception("/api/postback_deal:: Server Error")
             return HttpResponse(json.dumps({'msg': str(ex)}), content_type='application/json', status=500)
+
+
+class FailedDealNotification(View):
+
+    def post(self, request):
+        try:
+            token_hook = request.POST.get('Token-Hook', '')
+            if token_hook != settings.WEBHOOK_ZOHO_TOKEN:
+                return HttpResponse(json.dumps(
+                    {'msg': "invalid hash"}), content_type='application/json', status=401)
+
+            deal_id = request.POST.get('deal_id', '')
+            phone = request.POST.get('phone', '')
+            zoho.search_failed_deal(phone=phone, deal_id=deal_id)
+
+            return HttpResponse(json.dumps({'msg': 'Send notification successfully'}),
+                                content_type='application/json', status=200)
+
+        except Exception as ex:
+            logger.exception("/api/failed_deal_notify:: Server Error")
+            return HttpResponse(json.dumps({'msg': str(ex)}), content_type='application/json', status=500)
