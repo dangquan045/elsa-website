@@ -248,12 +248,13 @@ class Discount:
         self.BUY1GET1[code] = copy.deepcopy(self.BUY1GET1[parent_plan])
         return self.BUY1GET1
 
-    def check_buy1get1(self, discount_code, membership, quantity):
+    def check_buy1get1(self, discount_code, membership, quantity, method=''):
         s3.price()
         if discount_code in self.BUY1GET1:
-            condition = self.BUY1GET1[discount_code]['condition'][0]
-            if membership in condition['membership'] and int(quantity) >= condition['quantity']:
-                return self.BUY1GET1[discount_code]['promo']
+            if not self.BUY1GET1[discount_code].get('method') or self.BUY1GET1[discount_code]['method'].lower() == method.lower():
+                condition = self.BUY1GET1[discount_code]['condition'][0]
+                if membership in condition['membership'] and int(quantity) >= condition['quantity']:
+                    return self.BUY1GET1[discount_code]['promo']
         return []
 
 
