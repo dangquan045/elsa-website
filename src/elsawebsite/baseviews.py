@@ -395,7 +395,14 @@ class BasePaymentView(BaseView, s3.Converter):
         if prefix.startswith('LP18'):
             prefix = f'TELVI{discount_code[4:]}'
         voucher_dict = voucher_util.gen_voucher_list(membership, quantity, discount_percent, prefix, amt)
-        buy1get1 = BUY1GET1.check_buy1get1(discount_code, membership, quantity)
+        buy1get1 = BUY1GET1.check_buy1get1(discount_code, membership, quantity, method=method)
+        if method.lower() == 'payoo':
+            prefix = f'{discount_code}PA' if discount_code != "" else 'TELVIPA'
+        elif method.lower() == 'momo':
+            prefix = f'{discount_code}MO' if discount_code != "" else 'TELVIMO'
+        elif method.lower() == 'paypal':
+            prefix = discount_code if discount_code != 'TELVI' else 'TELVI01'
+            prefix = prefix if prefix != 'APPVI' else 'APPVI01'
         for item in buy1get1:
             if item['membership'] not in voucher_dict:
                 voucher_dict.update(voucher_util.gen_voucher_list(item['membership'], item['quantity'], 100, prefix, 0))

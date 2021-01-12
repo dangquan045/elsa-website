@@ -157,7 +157,8 @@ class NewPayPal(BasePaymentView):
             # To avoid that using create-order api method (amount is set via api)
             if price_reducing_code:
                 usd_amount = self.convert_to_usd(amt, currency)
-                prefix = discount_code if discount_code != 'TELVI' else 'TELVI01'
+                # prefix = discount_code if discount_code != 'TELVI' else 'TELVI01'
+                prefix = discount_code
                 discount_second = DiscountSecond(price_reducing_code, used=True, membership=_membership,
                                                  method='paypal', price=usd_amount, prefix=prefix, lead_source=lead_source)
                 if not discount_second.check_price(amt, discount_code, currency, membership):
@@ -222,9 +223,10 @@ class NewPayPal(BasePaymentView):
 
         usd_amount = self.convert_to_usd(amt, currency)
         discount_percent = self.get_discount_percent(discount_code, currency, amt, membership)
+        prefix = discount_code
+        voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, prefix, usd_amount, method='papal')
         prefix = discount_code if discount_code != 'TELVI' else 'TELVI01'
         prefix = prefix if prefix != 'APPVI' else 'APPVI01'
-        voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, prefix, usd_amount)
         self.code_applied(price_reducing_code)
 
         _membership_amount = usd_amount
@@ -715,14 +717,16 @@ class PayooNotify(BasePaymentViewVN):
                 customer_country = 'VN'
 
                 quantity = 1
+                if not discount_code:
+                    discount_code = 'TELVI'
                 discount_percent = self.get_discount_percent(discount_code, 'vnd', float(vnd_amount), str(membership))
-                discount_code = f'{discount_code}PA' if discount_code != "" else 'TELVIPA'
 
                 if not voucher_created:
                     self.code_applied(price_reducing_code)
                     voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code,
                                                          total_amount, price_reducing_code=price_reducing_code,
                                                          method='payoo', lead_source='')
+                    discount_code = f'{discount_code}PA' if discount_code != "" else 'TELVIPA'
                     now = datetime.datetime.now()
                     formatted_date = now.strftime("%Y-%m-%d")
                     month = now.strftime("%m")
@@ -903,10 +907,10 @@ class MomoReturn(BasePaymentViewVN):
                 logger.warning(f'Old payoo payment {_}')
                 return render(request, page_template,
                               {"error_message": "Your payment did not go through. Please try again"})
-
+            if not discount_code:
+                discount_code = 'TELVI'
             quantity = 1
             discount_percent = self.get_discount_percent(discount_code, 'vnd', float(vnd_amount), str(membership))
-            discount_code = f'{discount_code}MO' if discount_code != "" else 'TELVIMO'
 
             crm_id = payment_portal.MomoTweak.get_user_info(order_id)
             logger.info(f'Payment success order_id: {order_id}')
@@ -924,6 +928,7 @@ class MomoReturn(BasePaymentViewVN):
                 voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, amount,
                                                      price_reducing_code=price_reducing_code,
                                                      method='momo', lead_source='')
+                discount_code = f'{discount_code}MO' if discount_code != "" else 'TELVIMO'
                 now = datetime.datetime.now()
                 formatted_date = now.strftime("%Y-%m-%d")
                 month = now.strftime("%m")
@@ -993,10 +998,7 @@ class PaymentFix(BasePaymentViewVN):
     def simple_process(self, request, count_discount_code_applied, price_reducing_code, membership, discount_percent,
                        total_amount, vnd_amount,
                        customer_name, customer_email, phone, _type, order_id, crm_id, method='MOMO', lead_source=''):
-        if method.lower() == 'momo':
-            discount_code = 'TELVIMO'
-        else:
-            discount_code = 'TELVIPA'
+        discount_code = 'TELVI'
 
         if count_discount_code_applied:
             self.code_applied(price_reducing_code)
@@ -1008,6 +1010,10 @@ class PaymentFix(BasePaymentViewVN):
             voucher_dict = self.gen_voucher_list(membership, 1, discount_percent, discount_code, total_amount,
                                                  price_reducing_code=price_reducing_code,
                                                  method=method, lead_source=lead_source)
+            if method.lower() == 'momo':
+                discount_code = 'TELVIMO'
+            else:
+                discount_code = 'TELVIPA'
             now = datetime.datetime.now()
             formatted_date = now.strftime("%Y-%m-%d")
             month = now.strftime("%m")
@@ -1054,6 +1060,7 @@ class PaymentFix(BasePaymentViewVN):
     def base_zoho(self, request, order_id, crm_id, method='MOMO', lead_source=''):  # TODO get lead_source from CRM
         _type = request.GET.get('lead_or_deal', 'LEAD')
         discount_code = request.GET.get('discount_code', 'TELVI')
+        # TODO: discount_code can get from zoho
         count_discount_code_applied = True
         flag = 1
         if _type == 'LEAD':
@@ -1314,9 +1321,10 @@ class PaypalFix(NewPayPal):
         page_template = self.get_template(customer_country)
         quantity = 1
         discount_percent = self.get_discount_percent(discount_code, currency, amt, membership)
+        prefix = discount_code
+        voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, prefix, usd_amount, method='papal')
         prefix = discount_code if discount_code != 'TELVI' else 'TELVI01'
         prefix = prefix if prefix != 'APPVI' else 'APPVI01'
-        voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, prefix, usd_amount)
         self.code_applied(price_reducing_code)
 
         _membership_amount = usd_amount
