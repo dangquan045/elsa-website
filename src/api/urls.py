@@ -52,5 +52,6 @@ urlpatterns = [
 	url(r"^campaign/invite-friend-tmp$", views.EmailInviteFriendTmp.as_view(), name="invite-friend-tmp"),
 	url(r"^postback_lead_to_facebook", views.PostbackLeadToFacebookPixels.as_view(), name="postback_lead_to_facebook"),
 	url(r"^postback_deal_to_facebook", views.PostbackDealToFacebookPixels.as_view(), name="postback_deal_to_facebook"),
+	url(r"^failed_deal_notify", views.FailedDealNotification.as_view(), name="failed_deal_notify"),
 ]
 
