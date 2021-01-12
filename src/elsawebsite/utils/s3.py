@@ -110,11 +110,14 @@ def update_object(obj, data):
     logger.info('Updating price data')
     for key in data:
         if key in obj:
-            if type(data[key]) == list:
+            if type(obj[key]) == list:
                 obj[key].clear()
                 obj[key].extend(data[key])
-            else:
+            elif type(obj[key]) == dict:
+                obj[key].clear()
                 obj[key].update(data[key])
+            else:
+                obj[key] = data[key]
         else:
             obj[key] = data[key]
 
