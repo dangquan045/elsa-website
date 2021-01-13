@@ -744,6 +744,5 @@ def search_failed_deal(phone, deal_id):
                     to_emails = ('logistics@elsanow.io', deal_owner_email)
                     pf.send_email_async(subject_email, content_email, from_email, to_emails)
 
-
     except Exception as ex:
         raise ex
