@@ -188,7 +188,7 @@ def update_sms_payment_status_api(order_id, payment_status):
         fpt_api_url = f'api/v1/orders/{order_id}/update-payment-status'
         body = {"payment_status": payment_status}
         response = cal_fpt_sms_api(fpt_api_url, body)
-        logger.info(f'update_sms_payment_status: {response.status_code}')
+        logger.info(f'update_sms_payment_status: {order_id} {body} {response.status_code} {response.text}')
         return response.status_code
     except Exception as e:
         logger.exception('update_sms_payment_status')
