@@ -351,7 +351,7 @@ class FPTGetCode(SmsService, ZohoCODStageChange):
                 discount_code = 'TELVI'
                 name, deal_email, phone, membership, crm_id, stage = zoho.extract_deal_info_for_sms(deal_id, deal_info)
                 lead_source, amount, currency, _vl, lead_id = zoho.extract_deal_info_for_tracking(deal_info)
-                cod_partner = 'GHTK' if deal_info['Delivery_Status'] and deal_info['Delivery_Status'].lower() == 'đã đối soát' else 'DHL'
+                cod_partner = 'GHTK' if deal_info['Delivery_Partners'] and deal_info['Delivery_Partners'].lower() == 'ghtk' else 'DHL'
                 if not voucher_list:
                     voucher_list = _vl
                 if not voucher_list:
