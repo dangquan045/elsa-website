@@ -746,9 +746,8 @@ class BaseLead(BasePaymentView):
                 'Currency': currency.upper(),
             }
             crm_id = self.create_lead_crm(name, phone, email, lead_source, membership,
-                                          facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
                                           post_data=post_data, query_dict=query_dict, order_info=order_info,
-                                          cookie=request.COOKIE, **new_param)
+                                          cookie=request.COOKIE)
             if crm_id.startswith("ZOHOBLOCKED"):
                 raise ValueError(f"Blacklist {email}/{phone}")
         except:
@@ -885,12 +884,8 @@ class BaseLead(BasePaymentView):
         is_fake = False
         try:
             crm_id = self.create_lead_crm(name=name, phone=phone, email=email, lead_source=lead_source,
-                                          membership=membership,
-                                          facebook_adset=facebook_adset, utm_source=utm_source,
-                                          utm_campaign=utm_campaign,
-                                          utm_content=utm_content, utm_term=utm_term, gclid_field=gclid_field,
-                                          post_data=post_data, query_dict=query_dict, order_info=order_info,
-                                          cookie=cookie, **kwargs)
+                                          membership=membership, post_data=post_data, query_dict=query_dict,
+                                          order_info=order_info, cookie=cookie, **kwargs)
 
             if crm_id.startswith("ZOHOBLOCKED"):
                 raise ValueError(f"Blacklist {email}/{phone}")

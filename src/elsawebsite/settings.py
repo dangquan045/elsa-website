@@ -365,7 +365,7 @@ WEBHOOK_CHATFUEL_TOKEN = os.getenv('WEBHOOK_CHATFUEL_TOKEN')
 
 SITEMAP_PATH_DEFAUT = os.path.join(os.path.abspath(os.path.dirname(__file__)),
 						"../templates/pages/sitemap")
-DEFAULT_USER_EMAIL = "noinfo@elsannow.io"
+DEFAULT_USER_EMAIL = "crm.admin@elsanow.io"
 
 # rate limit settings
 DEFAULT_LIMIT_RATE = '10/m'

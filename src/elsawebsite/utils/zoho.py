@@ -86,9 +86,8 @@ def create_lead_handler(crm_insert_data):
 @pf.logger_args
 @fake_zoho
 def create_lead_crm(name, phone, email, lead_source, membership,
-                    facebook_adset='', utm_source='', utm_campaign='', utm_content='', utm_term='', gclid_field='',
-                    city='', district='', ward='',
                     post_data={}, query_dict={}, order_info={}, cookie={}, **kwargs) -> str:
+
     LEAD_INFORMATION = {
         "Last_Name": post_data.get("name", name),
         "Phone": post_data.get("phone", phone),
@@ -101,9 +100,9 @@ def create_lead_crm(name, phone, email, lead_source, membership,
     }
 
     TRACKING_PARAMETERS = {
-        "Lead_Source": post_data.get("lead_source", "") or order_info.get("Lead_source", ""),
-        "UTM_Medium_1": query_dict.get("utm_medium", "") or query_dict.get("facebook_adset", ""),
-        "UTM_Source": query_dict.get("utm_source", "") or utm_source,
+        "Lead_Source": post_data.get("lead_source") or order_info.get("Lead_source") or lead_source,
+        "UTM_Medium_1": query_dict.get("utm_medium", ""),
+        "UTM_Source": query_dict.get("utm_source", ""),
         "UTM_Campaign": query_dict.get("utm_campaign", ""),
         "UTM_Content": query_dict.get("utm_content", ""),
         "UTM_Term": query_dict.get("utm_term", ""),
@@ -144,9 +143,6 @@ def create_lead_crm(name, phone, email, lead_source, membership,
                 **LEAD_INFORMATION,
                 **TRACKING_PARAMETERS,
                 **CUSTOMER_INSIGHTS,
-                "City": city,
-                "District": district,
-                "Ward": ward,
             }
         ]
     }
