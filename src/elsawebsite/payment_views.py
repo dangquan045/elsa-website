@@ -145,6 +145,7 @@ class NewPayPal(BasePaymentView):
                 _membership, phone, _, discount_code, price_reducing_code, _type, _, _amt, _currency, lead_source = \
                     payment_portal.PayooTweak.break_info(session)
             except:
+                print(payment_portal.PayooTweak.break_info(session))
                 _membership, phone, _, discount_code, price_reducing_code, _type, _, _amt, _currency = \
                     payment_portal.PayooTweak.break_info(session)
                 lead_source = ''
@@ -510,7 +511,7 @@ class PayPal(NewPayPal):
         usd_amount = self.convert_to_usd(amt, currency)
 
         discount_percent = self.old_get_discount_percent(membership, usd_amount)
-        # group discount
+        # group discount (family appspecial-cd4, stopped)
         if discount_code == 'APPVI03' and amt == 128.12:
             quantity = 5
             membership = "one_year_credit"
