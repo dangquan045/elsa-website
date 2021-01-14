@@ -42,6 +42,7 @@ urlpatterns = [
     url(r'^zohoelsa/', include('zohoelsa.urls')),
     url(r"^youglish$", views.Youglish.as_view(), name="youglish"),
     url(r'^promo/', include('elsawebsite.urls_promo')),
+    url(r'^for-elsa-check-only/', include('elsawebsite.urls_promo_to_check')),
     url(r'^payment/', include('elsawebsite.urls_payment')),
     url(r'^internal/', include('elsawebsite.urls_utilities')),
     url(r'^app/', include('elsawebsite.urls_account')),
@@ -59,7 +60,7 @@ urlpatterns = [
 
     # =============================
     url(r"^elsa-instant$", views.ElsaInstantView.as_view(), name="elsa-instant"),
-    url(r"^decemberevent2019", views.WordEventView.as_view(), name="word-event"),
+    # url(r"^decemberevent2019", views.WordEventView.as_view(), name="word-event"),
 
     # ELSA WEBSITE PAGES -----------------------------------------------------------------------------------------------
     url(r"^contact-vn$", views.ContactVN.as_view(), name="contact-vn"),
@@ -72,19 +73,19 @@ urlpatterns = [
     url(r"^unsubscribe$", views.unsubscribe, name="unsubscribe"),
 
     # LANDING PAGE --------------------------------------------------------------------------------------
-    url(r"^lp5-bame", landing_views.FamilyPromotion.as_view(), name="lp5-bame"),
-    url(r"^hoctienganhvoiai$", landing_views.LearnWithAI.as_view(), name="hoctienganhvoiai"),
-    url(r"^noitienganhvoiai$", landing_views.SpeakWithAI.as_view(), name="noitienganhvoiai"),
+    # url(r"^lp5-bame", landing_views.FamilyPromotion.as_view(), name="lp5-bame"),
+    # url(r"^hoctienganhvoiai$", landing_views.LearnWithAI.as_view(), name="hoctienganhvoiai"),
+    # url(r"^noitienganhvoiai$", landing_views.SpeakWithAI.as_view(), name="noitienganhvoiai"),
     url(r"^vn$", landing_views.ElsaVN.as_view(), name="vn"),
     url(r"^vn-special$", landing_views.ElsaVNSPECIAL.as_view(), name="vn-special"),
     url(r"^bd$", landing_views.ElsaBDLandng.as_view(), name="bd"),
-    url(r"^vn-at$", landing_views.ElsaVNAT.as_view(), name="vn-at"),
+    # url(r"^vn-at$", landing_views.ElsaVNAT.as_view(), name="vn-at"),
     url(r"^chuantienganh$", landing_views.LearningEnglish.as_view(), name="chuantienganh"),
-    url(r"^nhatnghetinh$", landing_views.NhatNgheTinh.as_view(), name="nhatnghetinh"),
+    # url(r"^nhatnghetinh$", landing_views.NhatNgheTinh.as_view(), name="nhatnghetinh"),
     # -----
-    url(r"^op$", landing_views.Adgo.as_view(), name="op"),
-    url(r"^op1$", landing_views.OnlinePayment.as_view(), name="onlinepayment1"),
-    url(r"^vn-google$", landing_views.ElsaVNSPECIALGOOGLE.as_view(), name="vn-google$"),
+    # url(r"^op$", landing_views.Adgo.as_view(), name="op"),
+    # url(r"^op1$", landing_views.OnlinePayment.as_view(), name="onlinepayment1"),
+    # url(r"^vn-google$", landing_views.ElsaVNSPECIALGOOGLE.as_view(), name="vn-google$"),
 ]
 
 
@@ -114,6 +115,7 @@ urlpatterns += i18n_patterns(
     url(r"^inf$", landing_views.LandingPageDiscount.as_view(), name="inf"),
     url(r"^base/inf$", landing_views.LandingPageBaseInf.as_view(), name="base_inf"),
     url(r'^promo/', include('elsawebsite.urls_promo')),
+    url(r'^for-elsa-check-only/', include('elsawebsite.urls_promo_to_check')),
 ) + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
 
 # admin reset password
