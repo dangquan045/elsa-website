@@ -33,6 +33,7 @@ class BaseLandingView(BaseView):
         'ja': 'jpy',
         'id': 'Rp',
         'en-us': 'usd',
+        'cad': 'cad',
     }
     prefixes = {}
     url = ''
