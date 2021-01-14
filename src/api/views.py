@@ -1872,6 +1872,8 @@ class PostbackLeadToFacebookPixels(View):
                     {'msg': "invalid hash"}), content_type='application/json', status=401)
 
             lead_id = request.POST.get('lead_id', '')
+            phone = request.POST.get('phone', '')
+            lead_source = request.POST.get('lead_source', '')
             crm_status = request.POST.get('crm_status', '')
             sale_level = request.POST.get('sale_level', '')
             fbcid = request.POST.get('fbcid', '')
@@ -1885,8 +1887,8 @@ class PostbackLeadToFacebookPixels(View):
             city = zoho_helpers.remove_email_vietnamese_accent(city.strip())
             ad_id = request.POST.get('ad_id', '')
 
-            postback_data_to_facebook_pixels(lead_id, crm_status, sale_level, fbcid, fbpid, email, package, amount,
-                                             payment_method, city, ad_id, "Lead")
+            postback_data_to_facebook_pixels(lead_id, phone, lead_source, crm_status, sale_level, fbcid, fbpid, email,
+                                             package, amount, payment_method, city, ad_id, "Lead")
 
             return HttpResponse(json.dumps({'msg': 'Postback Facebook Lead successfully'}), content_type='application/json', status=200)
 
@@ -1905,6 +1907,8 @@ class PostbackDealToFacebookPixels(View):
                     {'msg': "invalid hash"}), content_type='application/json', status=401)
 
             deal_id = request.POST.get('deal_id', '')
+            phone = request.POST.get('phone', '')
+            lead_source = request.POST.get('lead_source', '')
             deal_stage = request.POST.get('deal_stage', '')
             sale_level = request.POST.get('sale_level', '')
             fbcid = request.POST.get('fbcid', '')
@@ -1918,8 +1922,8 @@ class PostbackDealToFacebookPixels(View):
             city = zoho_helpers.remove_email_vietnamese_accent(city.strip())
             ad_id = request.POST.get('ad_id', '')
 
-            postback_data_to_facebook_pixels(deal_id, deal_stage, sale_level, fbcid, fbpid, email, package_sold, amount,
-                                             payment_method, city, ad_id, "Deal")
+            postback_data_to_facebook_pixels(deal_id, phone, lead_source, deal_stage, sale_level, fbcid, fbpid, email,
+                                             package_sold, amount, payment_method, city, ad_id, "Deal")
 
             return HttpResponse(json.dumps({'msg': 'Postback Facebook Deal successfully'}),
                                 content_type='application/json', status=200)
