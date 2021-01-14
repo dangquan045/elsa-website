@@ -88,41 +88,6 @@
 												<td><strike>VND 989,000</strike></td>
 											</tr>
 											{%endif%}
-
-											{% if discount == '10%' %}
-											<tr style="color: orange;">
-												<th scope="row" >6 Tháng (tiết kiệm 10%) </th>
-												<td>VND 439,000</td>
-												<td><strike>VND 489,000</strike></td>
-											</tr>
-											<tr style="color: red;">
-												<th scope="row" >3 Tháng (tiết kiệm 10%)</th>
-												<td>VND 259,000</td>
-												<td><strike>VND 289,000</strike></td>
-											</tr>
-											{% elif discount == '20%' %}
-											<tr style="color: orange;">
-												<th scope="row" >6 Tháng (tiết kiệm 20%) </th>
-												<td>VND 391,200</td>
-												<td><strike>VND 489,000</strike></td>
-											</tr>
-											<tr style="color: red;">
-												<th scope="row" >3 Tháng (tiết kiệm 20%)</th>
-												<td>VND 231,200</td>
-												<td><strike>VND 289,000</strike></td>
-											</tr>
-											{% else %}
-												<tr style="color: orange;">
-													<th scope="row" >6 Tháng </th>
-													<td>VND 489,000</td>
-													<td>VND 489,000</td>
-												</tr>
-												<tr style="color: red;">
-													<th scope="row" >3 Tháng</th>
-													<td>VND 289,000</td>
-													<td>VND 289,000</td>
-												</tr>
-											{% endif %}
 										</tbody>
 
 										</table>
@@ -231,16 +196,6 @@
 							<td>$26.99</td>
 							<td><strike>$29.99</strike></td>
 							</tr>
-							<tr style="color: orange;">
-							<th scope="row" >6-Month (10% off)</th>
-							<td>$16.19</td>
-							<td><strike>$17.99</strike></td>
-							</tr>
-							<tr style="color: red;">
-							<th scope="row" >3-Month (10% off)</th>
-							<td>$8.09</td>
-							<td><strike>$8.99</strike></td>
-							</tr>
 						</tbody>
 						{%else%}
 						<tbody style="font-weight: 700;">
@@ -253,16 +208,6 @@
 							<th scope="row">1 Year (20% off)</th>
 							<td>$34.85</td>
 							<td><strike>$42.99</strike></td>
-							</tr>
-							<tr style="color: orange;">
-							<th scope="row" >6-Month</th>
-							<td>$21.34</td>
-							<td>$21.34</td>
-							</tr>
-							<tr style="color: red;">
-							<th scope="row" >3-Month</th>
-							<td>$12.46</td>
-							<td>$12.46</td>
 							</tr>
 						</tbody>
 						{%endif%}
@@ -284,8 +229,6 @@
 						<tr><td><input type="hidden" name="on0" value="Elsa Pro Membership">Elsa Pro Membership</td></tr><tr><td><select name="os0" id="paypal-select" style="width: 40%;">
 							<option value="lifetime_membership">Lifetime</option>
 							<option value="one_year_credit">1 Year</option>
-							<option value="six_months_credit">6 Months</option>
-							<option value="three_months_credit">3 Months</option>
 						</select> </td></tr>
 						</table>
 						<input type="hidden" name="currency_code" value="USD">

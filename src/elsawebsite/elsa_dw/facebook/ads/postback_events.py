@@ -66,4 +66,4 @@ def postback_data_to_facebook_pixels(crm_id, phone, lead_source, status, sale_le
     )
 
     event_request.execute()
-    logger.info(f"postback_data_to_facebook_pixels:: {event}")
+    # logger.info(f"postback_data_to_facebook_pixels:: {event}")
