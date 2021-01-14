@@ -36,7 +36,7 @@ def postback_data_to_facebook_pixels(crm_id, phone, lead_source, status, sale_le
                 fbc=fbc,
                 fbp=fbp,
                 email=sha256(email.lower().encode('utf-8')).hexdigest(),
-                phone=sha256(phone.lower().encode('utf-8')).hexdigest(),
+                phone=sha256(str(phone).encode('utf-8')).hexdigest(),
                 city=sha256(city.lower().encode('utf-8')).hexdigest(),
 
             ),
