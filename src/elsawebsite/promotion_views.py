@@ -62,86 +62,6 @@ class TestAppSpecial(View):
         })
 
 
-class AppSpecialnpl(View):
-    def get(self, request):
-        # country = get_ip(request)
-        # device = ""
-        # try:
-        # 	user_agent = request.META.get('HTTP_USER_AGENT', '').lower()
-        # 	logger.debug("user_agent: ", user_agent.lower())
-        # except:
-        # 	logger.debug("error geting user agent")
-        page_template = 'promo_campaigns/special_jp_template.html'
-        paypal_code = "JF4J2KWALZE8C"  # 9980 Yen
-        return render(request, page_template, {
-            'deal_name': "App Special",
-            'discount_code': "APPJAPL",
-            'paypal_code': paypal_code,
-            'special_bogo_display': 'none !important;',
-            'facebook_ids': facebook_ids(),
-            'device': 'iPhone',
-            'elsa_info': ELSA_INFO,
-            'environ': settings.ENVIRON,
-        })
-
-
-class AppSpecialnph(View):
-    def get(self, request):
-        country = get_ip(request)
-        device = ""
-        try:
-            user_agent = request.META.get('HTTP_USER_AGENT', '').lower()
-        except:
-            logger.debug("error geting user agent")
-        page_template = 'promo_campaigns/special_jp_template.html'
-        paypal_code = "P7WQFG97GM7L4"  # 13480 Yen
-
-        return render(request, page_template, {
-            'deal_name': "App Special",
-            'discount_code': "APPJAPH",
-            'paypal_code': paypal_code,
-            'special_bogo_display': 'none !important;',
-            'facebook_ids': facebook_ids(),
-            'device': 'iPhone',
-            'elsa_info': ELSA_INFO,
-            'environ': settings.ENVIRON,
-        })
-
-
-class SeacTH(View):
-    page_template = 'promo_campaigns/seac_tl_template.html'
-    paypal_code = "AW8HVUM8ZBRHG"
-    title = 'ELSA-SEACThailand'
-
-    def get(self, request):
-        country = get_ip(request)
-        device = "!iPhone"
-        try:
-            user_agent = request.META.get('HTTP_USER_AGENT', '').lower()
-            if "iphone" in user_agent.lower():
-                device = "iPhone"
-        except:
-            logger.error('Failed to get user agent')
-
-        return render(request, self.page_template, {
-            'title': self.title,
-            'discount_code': "",
-            'paypal_code': self.paypal_code,
-            'special_bogo_display': 'none !important;',
-            'facebook_ids': facebook_ids(),
-            'country': country,
-            'device': device,
-            'elsa_info': ELSA_INFO,
-            'environ': settings.ENVIRON,
-        })
-
-
-class SeacYournextu(SeacTH):
-    page_template = 'promo_campaigns/seac_yournextu_template.html'
-    paypal_code = 'SC7NU47SY597E'
-    title = 'ELSA-SEACThailand-Yournextu'
-
-
 class AppSpecialVN(View):
     def get(self, request):
         page_template = 'promo_campaigns/new_holiday_vn_template.html'
@@ -190,49 +110,6 @@ class AppSpecialCd4(View):
         })
 
 
-class Promembership(View):
-    def get(self, request):
-        language = translation.get_language()
-        if language == 'vi':
-            country = 'VN'
-        elif language == 'ja':
-            country = 'JA'
-        elif language == 'en':
-            country = 'US'
-        else:
-            country = get_ip(request)
-        if country == 'VN':
-            page_template = 'promo_campaigns/promembership_vn_template.html'
-            paypal_code = "VF6DFYDBH2M8Q"
-        elif country == 'JA':
-            page_template = 'promo_campaigns/special_jp_template.html'
-            paypal_code = "8RMNU457L6Q8G"
-        elif country == 'IN':
-            page_template = 'promo_campaigns/new_holiday_template.html'
-            paypal_code = "285VUTEEEC7HY"
-        elif country == "TH":
-            page_template = 'promo_campaigns/new_holiday_template.html'
-            paypal_code = "TPE9YY5TLN9WA"
-        else:
-            if country == 'US':
-                paypal_code = "THVGEBS48992E"
-            else:
-                paypal_code = "PUCPFPHZ3PNSN"
-            page_template = 'promo_campaigns/new_holiday_template.html'
-
-        return render(request, page_template, {
-            'deal_name': "App Special",
-            'discount_code': "APPSPECIALVN",
-            'paypal_code': paypal_code,
-            'special_bogo_display': 'none !important;',
-            'facebook_ids': facebook_ids(),
-            'country': country,
-            'device': 'iPhone',
-            'elsa_info': ELSA_INFO,
-            'environ': settings.ENVIRON,
-        })
-
-
 class XmasSpecial(View):
     def get(self, request):
         country = get_ip(request)
@@ -258,104 +135,6 @@ class XmasSpecial(View):
         })
 
 
-class CEOSpecialEN(View):
-    def get(self, request):
-        country = get_ip(request)
-        online_code = ""
-        if (country == 'VN'):
-            page_template = 'promo_campaigns/new_holiday_vn_template.html'
-            paypal_code = "LEQW3MNX89J2U"
-            online_code = "EMAVICE"
-        elif (country == 'JP'):
-            page_template = 'promo_campaigns/special_jp_template.html'
-            paypal_code = "U3HPCSTJGDDPS"
-        else:
-            if (country == 'US'):
-                paypal_code = "4E5486RLH4Y9U"
-            else:
-                paypal_code = "2W5EKE7QHVTJC"
-            page_template = 'promo_campaigns/new_holiday_template.html'
-        logger.info("User visit landing page CEO special from country %s, Paypal code: %s" %
-                    (country, paypal_code))
-        return render(request, page_template, {
-            'deal_name': "VIP",
-            'pixel_id': "1932551870109661",
-            'discount_code': "CEO_GIFT",
-            'paypal_code': paypal_code,
-            'online_code': online_code,
-            'facebook_ids': facebook_ids(),
-            'country': country,
-            'elsa_info': ELSA_INFO,
-            'lead_source': 'ceospecial',
-            'environ': settings.ENVIRON,
-        })
-
-
-class CEOSpecialVN(View):
-    def get(self, request):
-        page_template = 'promo_campaigns/new_holiday_vn_template.html'
-        return render(request, page_template, {
-            'pixel_id': "1932551870109661",
-            'deal_name': "VIP",
-            'discount_code': "CEO_GIFTVN",
-            'online_code': "EMAVICE",
-            'paypal_code': "LEQW3MNX89J2U",
-            'facebook_ids': facebook_ids(),
-            'elsa_info': ELSA_INFO,
-            'environ': settings.ENVIRON,
-        })
-
-
-class Day7SpecialEN(View):
-    def get(self, request):
-        country = get_ip(request)
-        online_code = ""
-        if (country == 'VN') or request.LANGUAGE_CODE == 'vi':
-            page_template = 'promo_campaigns/new_holiday_vn_template.html'
-            paypal_code = "TB9CU9JZNR3PN"
-            online_code = "EMAVID7"
-        elif (country == 'JP') or request.LANGUAGE_CODE == 'ja':
-            page_template = 'promo_campaigns/special_jp_template.html'
-            paypal_code = "V69SW9JZ92ZBC"
-        elif (country == 'IN'):
-            page_template = 'promo_campaigns/new_holiday_template.html'
-            paypal_code = "2NW9RUD95XQVC"
-        else:
-            if (country == 'US'):
-                paypal_code = "TXGEVJJ66WJVQ"
-            else:
-                paypal_code = "D45K8Z8WEAZ3W"
-            page_template = 'promo_campaigns/new_holiday_template.html'
-        logger.info("User visit landing page Day 7 special from country %s, Paypal code: %s" %
-                    (country, paypal_code))
-        return render(request, page_template, {
-            'pixel_id': "1932551870109661",
-            'deal_name': "Day 7",
-            'discount_code': "DAY7",
-            'paypal_code': paypal_code,
-            'online_code': online_code,
-            'facebook_ids': facebook_ids(),
-            'country': country,
-            'elsa_info': ELSA_INFO,
-            'lead_source': 'day7special',
-            'environ': settings.ENVIRON,
-        })
-
-
-class Day7SpecialVN(View):
-    def get(self, request):
-        page_template = 'promo_campaigns/new_holiday_vn_template.html'
-        return render(request, page_template, {
-            'pixel_id': "1932551870109661",
-            'deal_name': "Day 7",
-            'discount_code': "DAY7VN",
-            'paypal_code': "V47VX83XVKDWN",
-            'facebook_ids': facebook_ids(),
-            'elsa_info': ELSA_INFO,
-            'environ': settings.ENVIRON,
-        })
-
-
 class ERG(View):
     def get(self, request):
         paypal_code = "5CX42RTF7MW34"
@@ -369,70 +148,6 @@ class ERG(View):
             'paypal_code': paypal_code,
             'facebook_ids': facebook_ids(),
             'country': "US",
-            'elsa_info': ELSA_INFO,
-            'environ': settings.ENVIRON,
-        })
-
-
-class EmailSpecialEN(BaseLandingView):
-    def get(self, request):
-        country = get_ip(request)
-        online_code = ""
-        hide_lifetime_membership = hide_lifetime(country)
-        if (country == 'VN') or request.LANGUAGE_CODE == 'vi':
-            set_lang(request, 'vi')
-            request.LANGUAGE_CODE = 'vi'
-            # page_template = 'promo_campaigns/new_holiday_vn_template.html'
-            paypal_code = "V47VX83XVKDWN"
-            online_code = "EMAVIEM"
-            discount_code = online_code
-            self.prefix = discount_code
-            page_template = 'promo_campaigns/elsa-pro.html'
-        elif (country == 'JP') or request.LANGUAGE_CODE == 'ja':
-            page_template = 'promo_campaigns/special_jp_template.html'
-            paypal_code = "U3HPCSTJGDDPS"
-            discount_code = "EMAILSPECIALJP"
-        elif (country == 'IN'):
-            page_template = 'promo_campaigns/new_holiday_template.html'
-            paypal_code = "RL83BSD4VJQZU"
-            discount_code = "EMAILSPECIALIN"
-        else:
-            if (country == 'US'):
-                paypal_code = '4E5486RLH4Y9U'
-                discount_code = "EMAILSPECIALUS"
-            else:
-                paypal_code = "2W5EKE7QHVTJC"
-                discount_code = "EMAILSPECIALEN"
-            page_template = 'promo_campaigns/new_holiday_template.html'
-        logger.info("User visit landing page Email special from country %s, Paypal code: %s" %
-                    (country, paypal_code))
-        return render(request, page_template, {
-            'pixel_id': "1932551870109661",
-            'deal_name': "Email Special",
-            'discount_code': discount_code,
-            'online_code': online_code,
-            'paypal_code': paypal_code,
-            'facebook_ids': facebook_ids(),
-            'country': country,
-            'elsa_info': ELSA_INFO,
-            'lead_source': 'EmailSpecial',
-            'hide_lifetime': hide_lifetime_membership,
-            'order_description': ORDER_DESCRIPTION.get(request.LANGUAGE_CODE),
-            'prices': self.get_prices(request),
-            'environ': settings.ENVIRON,
-        })
-
-
-class EmailSpecialVN(View):
-    def get(self, request):
-        page_template = 'promo_campaigns/new_holiday_vn_template.html'
-        return render(request, page_template, {
-            'pixel_id': "1932551870109661",
-            'deal_name': "Email Special",
-            'discount_code': "EMAILSPECIALVN",
-            'online_code': "EMAVIEM",
-            'paypal_code': "V47VX83XVKDWN",
-            'facebook_ids': facebook_ids(),
             'elsa_info': ELSA_INFO,
             'environ': settings.ENVIRON,
         })
@@ -520,72 +235,6 @@ class FacebookVN(View):
         })
 
 
-class HolidaySpecial(BaseLandingView):
-    def get(self, request):
-        country = get_ip(request)
-        online_code = ""
-        if (country == 'VN') or request.LANGUAGE_CODE == 'vi':
-            set_lang(request, 'vi')
-            request.LANGUAGE_CODE = 'vi'
-            # page_template = 'promo_campaigns/new_holiday_vn_template.html'
-            paypal_code = "V47VX83XVKDWN"
-            online_code = "EMAVIHO"
-            discount_code = online_code
-            self.prefix = discount_code
-            page_template = 'promo_campaigns/elsa-pro.html'
-        elif (country == 'JP') or request.LANGUAGE_CODE == 'ja':
-            page_template = 'promo_campaigns/special_jp_template.html'
-            paypal_code = "KHGY4WWGH84LW"
-            discount_code = "HolidaySpecialJP"
-        elif (country == 'IN'):
-            page_template = 'promo_campaigns/new_holiday_template.html'
-            paypal_code = "RL83BSD4VJQZU" #28,500 to 5,699; 20,00 to 1,599 TODO: need update
-            discount_code = "HolidaySpecialIN"
-        elif (country == "TH"):
-            page_template = "promo_campaigns/new_holiday_template.html"
-            paypal_code = "XRHWN6VJJQ448"  # like welcome special
-            discount_code = "HolidaySpecialTH"
-        else:
-            if (country == 'US'):
-                paypal_code = 'CGEZT46TV7V26'
-                discount_code = "HolidaySpecialUS"
-            else:
-                paypal_code = "UYLT2LMLEB4XQ"  # 494.99 to 98.99 but 44.99 to 35.99 for one year TODO: fix 1 year
-                discount_code = "HolidaySpecialEN"
-            page_template = 'promo_campaigns/new_holiday_template.html'
-        logger.info("User visit landing page Holiday special from country {}, Paypal code: {}".format(
-            country, paypal_code))
-        return render(request, page_template, {
-            'pixel_id': "1932551870109661",
-            'deal_name': "Holiday Special",
-            'online_code': online_code,
-            'discount_code': discount_code,
-            'paypal_code': paypal_code,
-            'facebook_ids': facebook_ids(),
-            'country': country,
-            'elsa_info': ELSA_INFO,
-            'lead_source': 'HolidaySpecial',
-            'order_description': ORDER_DESCRIPTION.get(request.LANGUAGE_CODE),
-            'prices': self.get_prices(request),
-            'environ': settings.ENVIRON,
-        })
-
-
-class HolidaySpecialVN(View):
-    def get(self, request):
-        page_template = 'promo_campaigns/new_holiday_vn_template.html'
-        return render(request, page_template, {
-            'pixel_id': "1932551870109661",
-            'deal_name': "Holiday Special",
-            'discount_code': "HolidaySpecialVN",
-            'online_code': "EMAVIHO",
-            'paypal_code': "V47VX83XVKDWN",
-            'facebook_ids': facebook_ids(),
-            'elsa_info': ELSA_INFO,
-            'environ': settings.ENVIRON,
-        })
-
-
 class Singles(View):
     def get(self, request):
         return render(request, 'promo_campaigns/single_special_template.html', {
@@ -633,53 +282,9 @@ class SuperSaleVN(View):
         })
 
 
-class WelcomeSpecialEN(BaseLandingView):
-    def get(self, request):
-        discount_code = "WelcomeSpecial"
-        country = get_ip(request)
-        online_code = ""
-        hide_lifetime_membership = hide_lifetime(country)
-        if (country == 'VN') or request.LANGUAGE_CODE == 'vi':
-            set_lang(request, 'vi')
-            request.LANGUAGE_CODE = 'vi'
-            # page_template = 'promo_campaigns/new_holiday_vn_template.html'
-            paypal_code = "VGLGFYH7UBDLW"
-            online_code = "EMAVIWE"
-            discount_code = online_code
-            self.prefix = discount_code
-            page_template = 'promo_campaigns/elsa-pro.html'
-        elif (country == 'JP') or request.LANGUAGE_CODE == 'ja':
-            page_template = 'promo_campaigns/special_jp_template.html'
-            paypal_code = "V5P6ARL85JTXC"  # 10980/5900
-        elif (country == 'IN'):
-            page_template = 'promo_campaigns/new_holiday_template.html'  # like elsa_pro
-            paypal_code = "SPMCT5SJFDGKN"  # only one year pacakge at 20,00 to 1599 INR (20%)
-        elif (country == "TH"):
-            page_template = 'promo_campaigns/new_holiday_template.html' # like elsa_pro
-            paypal_code = "VXCNXYXD6Q36L"  # 14,989 to 2,973; 1,599 to 1,439
-        else:
-            page_template = 'promo_campaigns/new_holiday_template.html'
-            paypal_code = "87BYPUDQQW4H2"
-        logger.info("User visit landing page Welcome special from country {}".format(country))
-        return render(request, page_template, {
-            'pixel_id': "1932551870109661",
-            'deal_name': "Welcome",
-            'discount_code': discount_code,
-            'paypal_code': paypal_code,
-            'online_code': online_code,
-            'country': country,
-            'facebook_ids': facebook_ids(),
-            'elsa_info': ELSA_INFO,
-            'hide_lifetime': hide_lifetime_membership,
-            'order_description': ORDER_DESCRIPTION.get(request.LANGUAGE_CODE),
-            'prices': self.get_prices(request),
-            'lead_source': 'WelcomeSpecial',
-            'environ': settings.ENVIRON,
-        })
-
-
 class ElsaProView(BaseLandingView):
-    template = 'promo_campaigns/elsa-pro.html'
+    pixel_id = ''
+    template = 'promo_campaigns/elsa-pro.html'  # TODO: repair JP translation using weblio_new_paypal.html
     prefix = 'WEBENPRO'
     prefix_map = {
         'VN': 'WEBVIPRO',
@@ -691,33 +296,52 @@ class ElsaProView(BaseLandingView):
     extra_promotion = ''
     lead_source = 'homepage'
     deal_name = "App Special"
-    country = 'VN'
+    country = ''  # rest of the world
+    specified_country = ''
+    specified_language = ''
     web_tracking_lead_source = 'homepage'
+    hide_lifetime_membership = False
 
     def get(self, request):
+        if self.specified_language:
+            set_lang(request, self.specified_language)
+        path = request.path
+        if '/for-elsa-check-only/' in path:
+            print('language')
+            language = translation.get_language()
+            print(language)
+            if language == 'vi':  # local currency (lang first)
+                self.country = 'VN'
+            elif language == 'ja':
+                self.country = 'JP'
+            elif language == 'hi':
+                self.country = 'IN'
+            elif language == 'id':
+                self.country = 'ID'
+            elif language == 'th':
+                self.country = 'TH'
+            elif language in ('es', 'br'):
+                self.country = 'BR'
+            elif language == 'en-us':
+                self.country = 'US'
+        else:
+            country = get_ip(request)
+            self.country = country
+        if self.specified_country:
+            self.country = self.specified_country
+        print(self.country)
         return self._get(request)
 
     def _get(self, request):
-        language = translation.get_language()
-        country = get_ip(request)
-        if country == 'US':  # usd country (IP first)
-            self.country = 'US'
-        elif language == 'vi':  # local currency (lang first)
-            self.country = 'VN'
-        elif language == 'ja':
-            self.country = 'JP'
-        elif language == 'hi':
-            self.country = 'IN'
-        elif language == 'id':
-            self.country = 'ID'
-        else:
-            self.country = country
         self.web_tracking_lead_source = request.GET.get('lead_source', self.web_tracking_lead_source)
         self.prefix = self.prefix_map.get(self.country, self.prefix)
         return self.render(request, self.country)
 
     def render(self, request, country):
+        if country == 'JP':
+            self.template = 'pages/weblio_new_paypal.html'
         return render(request, self.template, {
+            'pixel_id': self.pixel_id,
             'extra_promotion': self.extra_promotion,
             'deal_name': self.deal_name,
             'discount_code': self.prefix,
@@ -733,6 +357,7 @@ class ElsaProView(BaseLandingView):
             'order_description': ORDER_DESCRIPTION.get(request.LANGUAGE_CODE),
             'environ': settings.ENVIRON,
             'branch_io_key': settings.BRANCH_IO_KEY,
+            'hide_lifetime': None if not self.hide_lifetime_membership else hide_lifetime(country)
         })
 
 
@@ -796,7 +421,7 @@ class ReferralView(ElsaProView):
             return self._get(request)
 
 
-class AppSpecialEN(BaseLandingView):
+class AppSpecialEN(ElsaProView):
     template = 'promo_campaigns/elsa-pro.html'
     prefix = 'APPEN01'
     prefix_map = {
@@ -810,67 +435,147 @@ class AppSpecialEN(BaseLandingView):
     extra_promotion = ''
     lead_source = 'AppSpecial'
     deal_name = "App Special"
-    country = 'VN'
+    country = ''
     web_tracking_lead_source = 'AppSpecial'
 
-    def get(self, request):
-        country = get_ip(request)
-        device = ""
-        online_code = ""
-        discount_code = "APPSPECIAL"
-        try:
-            user_agent = request.META.get('HTTP_USER_AGENT', '').lower()
-            if "iphone" in user_agent.lower():
-                device = "iPhone"
-            else:
-                device = "!iPhone"
-        except:
-            logger.debug("error geting user agent")
-        if country == 'US':
-            if device == "iPhone":
-                paypal_code = "THVGEBS48992E"
-            else:
-                paypal_code = "XAEXLDNRL5XEC"
-            page_template = 'promo_campaigns/new_holiday_template.html'
-        elif country == 'JP' or request.LANGUAGE_CODE == 'ja':
-            if device == "iPhone":
-                paypal_code = "GHCUA848T8P6W"
-            else:
-                paypal_code = "VSM8WTHTL2UV2"
-            page_template = 'promo_campaigns/special_jp_template.html'
-        else:
-            self.country = country
-            self.web_tracking_lead_source = request.GET.get('lead_source', self.web_tracking_lead_source)
-            self.prefix = self.prefix_map.get(self.country, self.prefix)
-            print(self.country, self.prefix)
-            discount_code = self.prefix
-            page_template = 'promo_campaigns/elsa-pro.html'
-            paypal_code = ""
-        # elif (country == 'IN'):
-        #     page_template = 'promo_campaigns/new_holiday_template.html'
-        #     paypal_code = "MSHWPYTWTD57C"
-        # elif (country == "TH"):
-        #     page_template = 'promo_campaigns/new_holiday_template.html'
-        #     paypal_code = "Z65DUWK3TE4JC"
-        # else:
-        #     paypal_code = "PUCPFPHZ3PNSN"
-        #     page_template = 'promo_campaigns/new_holiday_template.html'
-        logger.info("User visit landing page appspecial from country %s, Paypal code: %s" %
-                    (country, paypal_code))
-        return render(request, page_template, {
-            'deal_name': "App Special",
-            'pixel_id': "1932551870109661",
-            'online_code': online_code,
-            'discount_code': discount_code,
-            'paypal_code': paypal_code,
-            'special_bogo_display': 'none !important;',
-            'facebook_ids': facebook_ids(),
-            'country': country,
-            'device': device,
-            'lead_source': 'AppSpecial',
-            'elsa_info': ELSA_INFO,
-            'prices': self.get_prices(request),
-            'environ': settings.ENVIRON,
-            'order_description': ORDER_DESCRIPTION.get(request.LANGUAGE_CODE),
-            'web_tracking_lead_source': self.web_tracking_lead_source,
-        })
+
+class HolidaySpecial(ElsaProView):
+    template = 'promo_campaigns/elsa-pro.html'
+    prefix = 'EMAENHO'
+    prefix_map = {
+        'VN': 'EMAVIHO',
+        'US': 'EMAUSHO',
+        'JP': 'EMAJAHO',
+        'IN': 'EMAINHO',
+        'TH': 'EMATHHO',
+    }
+    extra_promotion = ''
+    lead_source = 'HolidaySpecial'
+    deal_name = "Holiday Special"
+    country = ''
+    web_tracking_lead_source = 'HolidaySpecial'
+
+
+class HolidaySpecialVN(HolidaySpecial):
+    specified_country = 'VN'
+    specified_language = 'vi'
+
+
+class EmailSpecialEN(ElsaProView):
+    pixel_id = "1932551870109661"
+    template = 'promo_campaigns/elsa-pro.html'
+    prefix = 'EMAENEM'
+    prefix_map = {
+        'VN': 'EMAVIEM',
+        'US': 'EMAUSEM',
+        'JP': 'EMAJAEM',
+        'IN': 'EMAINEM',
+        'TH': 'EMATHEM',
+    }
+    extra_promotion = ''
+    lead_source = 'EmailSpecial'
+    deal_name = "Email Special"
+    country = ''
+    web_tracking_lead_source = 'EmailSpecial'
+
+
+class EmailSpecialVN(EmailSpecialEN):
+    specified_country = 'VN'
+    specified_language = 'vi'
+
+
+class Day7SpecialEN(ElsaProView):
+    pixel_id = "1932551870109661"
+    template = 'promo_campaigns/elsa-pro.html'
+    prefix = 'EMAEND7'
+    prefix_map = {
+        'VN': 'EMAVID7',
+        'US': 'EMAUSD7',
+        'JP': 'EMAJAD7',
+        'IN': 'EMAIND7',
+    }
+    extra_promotion = ''
+    lead_source = 'day7special'
+    deal_name = "Day 7"
+    country = ''
+    web_tracking_lead_source = 'day7special'
+
+
+class Day7SpecialVN(Day7SpecialEN):
+    specified_country = 'VN'
+    specified_language = 'vi'
+
+
+class WelcomeSpecialEN(ElsaProView):
+    pixel_id = "1932551870109661"
+    template = 'promo_campaigns/elsa-pro.html'
+    prefix = 'EMAENWE'
+    prefix_map = {
+        'VN': 'EMAVIWE',
+        'US': 'EMAUSWE',
+        'JP': 'EMAJAWE',
+        'IN': 'EMAINWE',
+    }
+    extra_promotion = ''
+    lead_source = 'WelcomeSpecial'
+    deal_name = "Welcome"
+    country = ''
+    web_tracking_lead_source = 'WelcomeSpecial'
+    hide_lifetime_membership = True
+    # TODO hide lifetime like  'promo_campaigns/new_holiday_template.html'
+
+
+class CEOSpecialEN(ElsaProView):
+    pixel_id = "1932551870109661"
+    template = 'promo_campaigns/elsa-pro.html'
+    prefix = 'EMAENCE'
+    prefix_map = {
+        'VN': 'EMAVICE',
+        'US': 'EMAUSCE',
+        'JP': 'EMAJACE',
+        'IN': 'EMAINCE',
+    }
+    extra_promotion = ''
+    lead_source = 'ceospecial'
+    deal_name = "CEO GIFT"
+    country = ''
+    web_tracking_lead_source = 'ceospecial'
+
+
+class CEOSpecialVN(CEOSpecialEN):
+    specified_country = 'VN'
+    specified_language = 'vi'
+
+
+class AppSpecialnpl(ElsaProView):
+    prefix = 'APPJAPL'
+    prefix_map = {
+        'JP': 'APPJAPL',
+    }
+    extra_promotion = ''
+    lead_source = 'AppSpecialnpl'
+    deal_name = "App Special"
+    country = 'JP'
+    specified_country = 'JP'
+    specified_language = 'ja'
+    web_tracking_lead_source = 'AppSpecialnpl'
+    hide_lifetime_membership = False
+
+
+class AppSpecialnph(ElsaProView):
+    prefix = 'APPJAPH'
+    prefix_map = {
+        'JP': 'APPJAPH',
+    }
+    extra_promotion = ''
+    lead_source = 'AppSpecialnph'
+    deal_name = "App Special"
+    country = 'JP'
+    specified_country = 'JP'
+    specified_language = 'ja'
+    web_tracking_lead_source = 'AppSpecialnph'
+    hide_lifetime_membership = False
+
+
+class Promembership(ElsaProView):
+    pass
