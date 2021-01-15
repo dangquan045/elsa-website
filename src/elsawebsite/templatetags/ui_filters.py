@@ -1,8 +1,9 @@
 import logging
+from decimal import Decimal
 
 from django import template
-from decimal import Decimal
 from django.template.defaultfilters import stringfilter
+
 register = template.Library()
 logger = logging.getLogger(__name__)
 
@@ -58,17 +59,17 @@ def convert_discount_price(value, country):
 
 @register.filter()
 def currency(value, currency):
-	switcher ={
-        'vnd': lambda value: "%s Đ" % (value),
-        'usd': lambda value: "$%s" % (value),
-        'jpy': lambda value: "¥%s" % (value),
-        'Rp': lambda value: "Rp %s" % (value),
+	switcher = {
+		'vnd': lambda value: "%s Đ" % (value),
+		'usd': lambda value: "$%s" % (value),
+		'jpy': lambda value: "¥%s" % (value),
+		'Rp': lambda value: "Rp %s" % (value),
 		'inr': lambda value: "INR %s" % (value),
 		'brl': lambda value: "R$%s" % (value),
 		'thb': lambda value: "฿%s" % (value),
 		'cad': lambda value: "C$%s" % (value),
-    }
-	return switcher.get(currency)(value)
+	}
+	return switcher.get(currency)(value) if currency in switcher else f'{value} {currency}'
 
 
 @register.filter()

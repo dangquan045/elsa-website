@@ -122,9 +122,12 @@
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WDX5M62"
         height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
      <!-- End Google Tag Manager (noscript) -->
-    <header class="navbar elsa-navbar bg-white">
-        <a class="navbar-brand m-0 p-0" href="/" aria-label="Elsa Speak AI">
-            <img src="{% static "assets/v2/images/logo.png" %}" alt="Elsa Speak AI" class="navbar-logo">
+    <header class="navbar elsa-navbar bg-white" style="{% if extra_info and extra_info.header_style %}{{ extra_info.header_style }}{% endif %}">
+        <a class="navbar-brand m-0 p-0" href="/" aria-label="Elsa Speak AI" style="display: contents">
+            <img src="{% if extra_info and extra_info.header_logo %}{{ extra_info.header_logo }}{% else %}{% static "assets/v2/images/logo.png" %}{% endif %}" alt="Elsa Speak AI" class="navbar-logo">
+            {% if partner_logo != '' %}
+            <img src="{{ partner_logo }}" alt="" class="logo" style="max-height: 40px">
+            {% endif %}
         </a>
         <ul class="navbar-nav flex-row ml-md-auto d-none d-md-flex"></ul>
         {% if country != 'VN'%}
@@ -136,7 +139,6 @@
     {%if extra_promotion != '' %}
 
     <section class="elsa-section text-center" style="background:#f2bb4d; padding: 20px; color: white;">
-
         <h3 style="margin: 0 !important;"><strong class="free-membership">{{extra_promotion}}</strong></h3>
         <h5 style="margin: 0; color: #f9636a"><strong>72 HOUR FLASH SALE!</strong></h5>
     </section>
@@ -154,8 +156,6 @@
                     <br>
                     {% endif %}
                 </h2>
-
-
 
                 <div class="subtitle font-weight-semibold wow fadeInDown" data-wow-delay="0.5s">
                     {% trans "Hurry! Offer expires in"%}:
@@ -177,15 +177,12 @@
                     </div>
                 </div>
                 {%endif%}
-
                 <!-- <div class="subtitle font-weight-semibold wow fadeInDown" data-wow-delay="0.5s">
 								Extensive discount for you
 						</div> -->
-
             </div>
             <div class="elsa-pricing text-center">
                 <div class="row no-gutters">
-
                     <div class="{%if hide_lifetime %}hide {%endif%}col-12 col-lg-6 order-lg-2 order-1 package_lifetime_membership">
                         <div class="item item-2 item-highlighted bg-white wow fadeInUp">
                             {% if prices.discount_percent.lifetime_membership %}
@@ -219,7 +216,6 @@
                                         {% trans 'Purchase lifetime pack'%}
                                     </a>
                                 </div>
-
                             </div>
                             <ul class="elsa-plan-features list-unstyled text-left">
                                 <li>
@@ -243,7 +239,6 @@
                                 {%endif%}
                             </ul>
                         </div>
-
                     </div>
                     {%if hide_lifetime %}
                     <div class="col-12 col-lg-12 order-lg-12 order-1">
@@ -257,7 +252,6 @@
                                     {% trans 'Discount'%}
                                     <br />
                                     <span class="rate">{{prices.discount_percent.one_year_credit}}%</span>
-
                                 </div>
                                 {% endif %}
                                 <div class="elsa-pricing-info">
@@ -307,6 +301,27 @@
             </div>
         </div>
     </section>
+
+    {% if extra_info and extra_info.testimonial_text or extra_info.testimonial_photo %}
+    <section class="elsa-section section-about mt-3">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 col-md-5 col-lg-6 d-flex align-items-center text-center order-2 order-md-1">
+                    <div class="thumbnail w-100 wow fadeInLeft">
+                        <img src="{{ extra_info.testimonial_photo }}" alt="" class="img-fluid" style="max-width: 300px">
+                    </div>
+                </div>
+                <div class="col-12 col-md-7 col-lg-6 d-flex align-items-center order-1 order-md-2">
+                    <div class="info w-100">
+                        <div class="description text-secondary wow fadeInUp" data-wow-delay="0.25s">
+                            {{ extra_info.testimonial_text|safe }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    {% endif %}
 
     <section class="elsa-section section-plan">
         <div class="container">
@@ -447,9 +462,7 @@
         </div>
     </section>
 
-    <section class="elsa-section section-member text-center">
-
-    </section>
+    {#<section class="elsa-section section-member text-center"></section>#}
 
     <section class="elsa-section section-mobile-app">
         <div class="container">
