@@ -3,7 +3,7 @@ import re
 from pathlib import PurePosixPath
 import logging
 import gspread
-import attr
+import socket
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
 from oauth2client.service_account import ServiceAccountCredentials
@@ -128,15 +128,20 @@ def fetch_data_from_spreadsheet(work_sheet_name):
 
 @sched.scheduled_job(trigger='cron', day_of_week='mon-fri', hour=0)
 def save_maillist_to_db():
-    if server_env == "PROD":
-        logging.info("Scheduler.save_maillist_to_db is running @daily from Mon to Fri")
-        query = Query()
-        for i in fetch_data_from_spreadsheet("crm_email_blacklist"):
-            if not tiny_db_blacklist.search(query.email == i['email'].lower()):
-                _ = {'email': i['email'].lower()}
-                tiny_db_blacklist.insert(_)
-    else:
-        logger.warning(f"Scheduler.save_maillist_to_db stopped. Because only run on PROD, current is {server_env}")
+    try:
+        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        sock.bind(("127.0.0.1", 47201))
+        if server_env == "PROD":
+            logging.info("Scheduler.save_maillist_to_db is running @daily from Mon to Fri")
+            query = Query()
+            for i in fetch_data_from_spreadsheet("crm_email_blacklist"):
+                if not tiny_db_blacklist.search(query.email == i['email'].lower()):
+                    _ = {'email': i['email'].lower()}
+                    tiny_db_blacklist.insert(_)
+        else:
+            logger.warning(f"Scheduler.save_maillist_to_db stopped. Because only run on PROD, current is {server_env}")
+    except socket.error:
+        logging.info(f"Scheduler.zoho_token_updater already started, PID {os.getpid()} DO NOTHING")
 
 
 def is_disposable(e):
