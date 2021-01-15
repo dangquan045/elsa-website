@@ -159,7 +159,7 @@ class UpdateShipment(View):
             order_id, shipment_status, shipment_status_sms_code)
 
     def update_zoho(self, record_id, status, reason=''):
-        zoho.update_shipment_status(record_id, status, reason=reason)
+        zoho.update_shipment_status(record_id=record_id, delivery_status=status, reason=reason, delivery_partners='GHTK')
 
     # def test(self):
     # 	status_code = str(21)
