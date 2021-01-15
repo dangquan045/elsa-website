@@ -14,10 +14,11 @@ from elsawebsite import settings
 from elsawebsite.elsa_dw.zoho.crm.v2.client import CRMClient
 from helper import profile as pf
 from . import zoho_fake, zoho_v1
-from .zoho_helpers import lead_tracking_mapper, get_fb_ad_info, search_email_from_redis
+from .zoho_helpers import lead_tracking_mapper, get_fb_ad_info, save_maillist_to_db, is_disposable
 
 logger = logging.getLogger(__name__)
 token_updater.zoho_token_updater()
+save_maillist_to_db()
 
 
 def fake_zoho(func):
@@ -86,13 +87,16 @@ def create_lead_handler(crm_insert_data):
 @pf.logger_args
 @fake_zoho
 def create_lead_crm(name, phone, email, lead_source, membership,
-                    facebook_adset='', utm_source='', utm_campaign='', utm_content='', utm_term='', gclid_field='',
-                    city='', district='', ward='',
                     post_data={}, query_dict={}, order_info={}, cookie={}, **kwargs) -> str:
+
+    email = post_data.get("email", email)
+    _name = post_data.get("name", name)
+    last_name = _name + "---BLOCKED-EMAIL" if is_disposable(email) else _name
+
     LEAD_INFORMATION = {
-        "Last_Name": post_data.get("name", name),
+        "Last_Name": last_name,
         "Phone": post_data.get("phone", phone),
-        "Email": post_data.get("email", email),
+        "Email": email,
         "Package": post_data.get("membership", membership),
         "Package_Name": order_info.get("Package_Name", ""),
         "Discount_Code_Selling_Price": order_info.get("Discount_Code_Selling_Price", ""),
@@ -101,9 +105,9 @@ def create_lead_crm(name, phone, email, lead_source, membership,
     }
 
     TRACKING_PARAMETERS = {
-        "Lead_Source": post_data.get("lead_source", "") or order_info.get("Lead_source", ""),
-        "UTM_Medium_1": query_dict.get("utm_medium", "") or query_dict.get("facebook_adset", ""),
-        "UTM_Source": query_dict.get("utm_source", "") or utm_source,
+        "Lead_Source": post_data.get("lead_source") or order_info.get("Lead_source") or lead_source,
+        "UTM_Medium_1": query_dict.get("utm_medium", ""),
+        "UTM_Source": query_dict.get("utm_source", ""),
         "UTM_Campaign": query_dict.get("utm_campaign", ""),
         "UTM_Content": query_dict.get("utm_content", ""),
         "UTM_Term": query_dict.get("utm_term", ""),
@@ -144,9 +148,6 @@ def create_lead_crm(name, phone, email, lead_source, membership,
                 **LEAD_INFORMATION,
                 **TRACKING_PARAMETERS,
                 **CUSTOMER_INSIGHTS,
-                "City": city,
-                "District": district,
-                "Ward": ward,
             }
         ]
     }
@@ -176,10 +177,10 @@ def create_chatbot_lead(last_name: str, phone_number: str, email: str, amount: i
                         level: str, promotion: str, plugin: str, messenger_user_id: str,
                         street='', ward='', district='', city='', note='',
                         ) -> str:
-    if isinstance(last_name, str):
-        last_name = last_name[0:80]
-    else:
-        raise ValueError("Last_name must be string")
+
+    _name = last_name
+    _name = _name[0:80]
+    last_name = _name + "---BLOCKED-EMAIL" if is_disposable(email) else _name
 
     # Mapping Facebook Ads
     """
@@ -744,7 +745,6 @@ def search_failed_deal(phone, deal_id):
                                     f'https://crm.zoho.com/crm/org670830725/tab/Potentials/{deal_id}'
                     to_emails = ('logistics@elsanow.io', deal_owner_email)
                     pf.send_email_async(subject_email, content_email, from_email, to_emails)
-
 
     except Exception as ex:
         raise ex
