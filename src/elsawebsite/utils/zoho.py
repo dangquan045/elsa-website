@@ -497,11 +497,12 @@ def update_crm_field_deal(record_id, field, value):
 
 
 @fake_zoho
-def update_shipment_status(record_id, delivery_status, reason=''):
+def update_shipment_status(record_id, delivery_status, reason='', delivery_partners=''):
     data = {
         "data": [
             {
                 "Delivery_Status": delivery_status,
+                "Delivery_Partners": delivery_partners,
                 "Reason_1": reason,
             }
         ],
@@ -510,7 +511,7 @@ def update_shipment_status(record_id, delivery_status, reason=''):
     try:
 
         response = crm_update_record(record_id=record_id, data=data, module="DEAL")
-        logger.info(f'update_shipment_status {record_id}, delivery_status {delivery_status} successful. {response.text}')
+        logger.info(f'update_shipment_status {record_id}, delivery_status {delivery_status}, delivery_partners {delivery_partners} successful. {response.text}')
         return response.text
 
     except Exception as e:
