@@ -1,18 +1,23 @@
-import gspread
 import os
-import redis
 import re
-# from elsawebsite.utils.redis import mem_cache
+from pathlib import PurePosixPath
+import logging
+import gspread
+import attr
+from django.core.exceptions import ValidationError
+from django.core.validators import validate_email
 from oauth2client.service_account import ServiceAccountCredentials
+from tinydb import TinyDB, Query
+
 from elsawebsite import settings
 from elsawebsite.elsa_dw.facebook.ads.ads_info import FacebookAdsInfo
-from django.core.validators import validate_email
-from django.core.exceptions import ValidationError
+from elsawebsite.elsa_dw.zoho.commons.scheduler import sched
 
-mem_cache = redis.Redis(host=os.getenv('REDIS_DB_HOST'),
-                        port=6379,
-                        db=1,
-                        )
+logger = logging.getLogger(__name__)
+server_env = "DEV" if settings.ENVIRON == "DEV" or os.getenv("IS_GITLAB_CI") else "PROD"
+tiny_db_blacklist = TinyDB(
+            PurePosixPath(settings.MAIN_DIR + "/elsa_dw/misc").joinpath("email_blacklist.json"),
+            sort_keys=False, indent=4, separators=(',', ': ')).table("zoho_crm_email_blacklist")
 
 
 def remove_email_vietnamese_accent(s):
@@ -114,29 +119,30 @@ def create_gspread_client():
     return gspread.authorize(creds)
 
 
-def fetch_data_from_blacklist():
+def fetch_data_from_spreadsheet(work_sheet_name):
     client = create_gspread_client().open_by_key(key="1m0e8c2xAjPPAKp_vCp7wiv5h0AplzvnR_qT3P2KMTbg")
-    worksheet = client.worksheet("crm_email_blacklist")
-    return worksheet.col_values(1)
+    worksheet = client.worksheet(work_sheet_name)
+    data = worksheet.get_all_records()
+    return data
 
 
-def push_email_blacklist_to_redis():
-    current_list = fetch_data_from_blacklist()
-    for email in current_list:
-        try:
-            mem_cache.hexists("crm_email_blacklist", str(email))
-            print(f"update {email}")
-        except Exception as e:
-            raise e
+@sched.scheduled_job(trigger='cron', day_of_week='mon-fri', hour=0)
+def save_maillist_to_db():
+    if server_env == "PROD":
+        logging.info("Scheduler.save_maillist_to_db is running @daily from Mon to Fri")
+        query = Query()
+        for i in fetch_data_from_spreadsheet("crm_email_blacklist"):
+            if not tiny_db_blacklist.search(query.email == i['email'].lower()):
+                _ = {'email': i['email'].lower()}
+                tiny_db_blacklist.insert(_)
+    else:
+        logger.warning(f"Scheduler.save_maillist_to_db stopped. Because only run on PROD, current is {server_env}")
 
 
-def search_email_from_redis(email):
-    try:
-        return_email = mem_cache.hget(name="crm_email_blacklist", key=str(email))
-        print(return_email)
-        if return_email is not None:
-            return return_email.decode('utf-8')
-        else:
-            return None
-    except Exception as e:
-        raise e
+def is_disposable(e):
+    query = Query()
+    if tiny_db_blacklist.search(query.email == e.lower()):
+        return True
+
+    return False
+

@@ -748,8 +748,6 @@ class BaseLead(BasePaymentView):
             crm_id = self.create_lead_crm(name, phone, email, lead_source, membership,
                                           post_data=post_data, query_dict=query_dict, order_info=order_info,
                                           cookie=request.COOKIE)
-            if crm_id.startswith("ZOHOBLOCKED"):
-                raise ValueError(f"Blacklist {email}/{phone}")
         except:
             logger.exception('Add new lead to crm fail')
             # TODO: Cronjob to add lead?
@@ -886,9 +884,6 @@ class BaseLead(BasePaymentView):
             crm_id = self.create_lead_crm(name=name, phone=phone, email=email, lead_source=lead_source,
                                           membership=membership, post_data=post_data, query_dict=query_dict,
                                           order_info=order_info, cookie=cookie, **kwargs)
-
-            if crm_id.startswith("ZOHOBLOCKED"):
-                raise ValueError(f"Blacklist {email}/{phone}")
 
         except Exception as e:
             logger.exception(f'Add new lead to crm fail cause {e} and request_id {request_id}')

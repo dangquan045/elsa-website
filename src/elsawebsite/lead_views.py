@@ -651,8 +651,6 @@ class AjaxPayment(BaseLeadView):
             self.save_web_tracking_lead_source(crm_id, web_tracking_lead_source,
                                                query_dict=self.get_query_dict(request),
                                                cookie=request.COOKIES)
-            if crm_id.startswith("ZOHOBLOCKED"):
-                raise ValueError(f"Blacklist {email}/{phone}")
 
             lead.CRMID = crm_id
             try:

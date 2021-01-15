@@ -137,7 +137,7 @@ class TokenPersistenceHandler:
         #
         # else:
         tiny_db = TinyDB(
-            PurePosixPath(Path(__file__).resolve().parent).joinpath("zohocrm_oauthtokens.json"),
+            PurePosixPath(settings.MAIN_DIR + "/elsa_dw/misc").joinpath("zohocrm_oauthtokens.json"),
             sort_keys=True,
             indent=4,
             separators=(',', ': ')
