@@ -157,8 +157,7 @@
 <body class="">
     <section class="elsa-section text-center discount-banner" style="background:#f2bb4d; padding: 20px; color: white;">
         <h3 class="promotion-text" style="margin: 0 !important;">
-            <strong class="free-membership">One-time only {{prices.discount_percent.lifetime_membership}}% off</strong> ELSA Pro Lifetime membership!<br>
-            Available only <strong class="free-membership">for the first 300 lucky users!</strong>
+            {% blocktrans  with discount=prices.discount_percent.lifetime_membership%}<strong class="free-membership">One-time only {{discount}}% off</strong> ELSA Pro Lifetime membership!<br>Available only <strong class="free-membership">for the first 300 lucky users!</strong>{% endblocktrans %}
         </h3>
     </section>
 
@@ -179,11 +178,10 @@
                             <div class="elsa-pricing-info">
                                 <div
                                     class="tagline text-warning font-weight-bold text-uppercase flash animated infinite slow">
-                                    One-time offer<br>
-                                    for the first 300 users!
+                                    {% blocktrans %}One-time offer<br> for the first 300 users!{% endblocktrans %}
                                 </div>
                                 <div class="name text-dark font-weight-semibold">
-                                    ELSA Pro Lifetime membership
+                                    {% trans 'ELSA Pro Lifetime membership'%}
                                 </div>
                                 <div class="sale-price text-info font-weight-bold">
                                     {{prices.discount_prices.lifetime_membership|intcomma:False|currency:prices.currency }}
@@ -196,7 +194,7 @@
                                         {%if country == 'VN'%}onclick="payment.step1()"
                                         {%else%}onclick="selectPackage('life_time')" {%endif%}
                                         class="select-plan btn btn-cta btn-success btn-block btn-lg text-uppercase font-weight-bold">
-                                        Get {{prices.discount_percent.lifetime_membership}}% off <br>Lifetime membership!
+                                        {% blocktrans   with discount=prices.discount_percent.lifetime_membership%}Get {{discount}}% off <br>Lifetime membership!{% endblocktrans %}
                                     </a>
                                 </div>
                             </div>
@@ -219,7 +217,7 @@
             {% if country != 'VN'%}
             <a href="#js-elsa-upgrade" data-toggle="modal"
                 class="btn btn-success btn-block btn-lg btn-cta text-uppercase font-weight-bold">
-                Get {{prices.discount_percent.lifetime_membership}}% off Lifetime membership! 
+                {% blocktrans with discount=prices.discount_percent.lifetime_membership%}Get {{discount}}% off <br>Lifetime membership!{% endblocktrans %}
             </a>
             {%endif%}
             <table class="table elsa-plans-table">
@@ -339,7 +337,7 @@
                         <a href="{%if country == 'VN'%}javascript:;{%else%}#js-elsa-upgrade{%endif%}"
                             {%if country == 'VN'%}onclick="payment.step1(1)" {%endif%} data-toggle="modal"
                             class="btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp"
-                            data-wow-delay="0.5s">Get {{prices.discount_percent.lifetime_membership}}% off <br>Lifetime membership! 
+                            data-wow-delay="0.5s">{% blocktrans with discount=prices.discount_percent.lifetime_membership%}Get {{discount}}% off <br>Lifetime membership!{% endblocktrans %}
                         </a>
                     </div>
                 </div>
