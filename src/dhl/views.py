@@ -146,7 +146,7 @@ class NewTracking(View):
     @staticmethod
     def update_zoho(_id, status_name):
         crm_id = _id.replace("VNBWA", "")
-        zoho.update_shipment_status(crm_id, status_name)
+        zoho.update_shipment_status(record_id=crm_id, delivery_status=status_name, delivery_partners='DHL')
 
     @staticmethod
     def get_tracking_status(chunk):
