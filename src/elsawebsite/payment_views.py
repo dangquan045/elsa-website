@@ -27,7 +27,7 @@ from .utils import zoho
 from .utils import payment_portal
 from helper import profile as pf
 from .exception import UnimplementedPrice
-
+PAYPAL_METHOD = 'paypal'
 logger = logging.getLogger(__name__)
 
 log_all_view_function = pf.create_exception_log_decorator_for_class(logger=logger,
@@ -225,7 +225,8 @@ class NewPayPal(BasePaymentView):
         usd_amount = self.convert_to_usd(amt, currency)
         discount_percent = self.get_discount_percent(discount_code, currency, amt, membership)
         prefix = discount_code
-        voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, prefix, usd_amount, method='papal')
+        voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, prefix, usd_amount,
+                                             method=PAYPAL_METHOD)
         prefix = discount_code if discount_code != 'TELVI' else 'TELVI01'
         prefix = prefix if prefix != 'APPVI' else 'APPVI01'
         self.code_applied(price_reducing_code)
@@ -446,7 +447,7 @@ class PayPal(NewPayPal):
                 email.send_mail_async(settings.ADMIN_MAILS,
                                       'Pending Payment',
                                       f'Request: {request.META.get("RAW_URI")} \n \nData: {paypal_data}')
-            self.saving_pending_payment(tx, request.META.get("RAW_URI"), paypal_data)
+            self.saving_pending_payment(tx, request.META.get("RAW_URI", request.path), paypal_data)
 
         if not paypal_data or response_status != 'SUCCESS':
             # NOTE: paypal_data become unavailable after few days
@@ -1323,7 +1324,8 @@ class PaypalFix(NewPayPal):
         quantity = 1
         discount_percent = self.get_discount_percent(discount_code, currency, amt, membership)
         prefix = discount_code
-        voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, prefix, usd_amount, method='papal')
+        voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, prefix, usd_amount,
+                                             method=PAYPAL_METHOD)
         prefix = discount_code if discount_code != 'TELVI' else 'TELVI01'
         prefix = prefix if prefix != 'APPVI' else 'APPVI01'
         self.code_applied(price_reducing_code)

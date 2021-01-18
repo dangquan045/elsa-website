@@ -13,11 +13,11 @@ from elsawebsite.utils import zoho
 from helper.profile import create_retry_decorator
 from helper import profile as pf
 logger = logging.getLogger(__name__)
-ACCESSTRADE_KEY = 'vCe6zoiN0T9djXQhKck9EUf646xHKimy'
+ACCESSTRADE_KEY = os.getenv('ACCESSTRADE_KEY', '')
 
 
 def last_exception_handler(func_name, except_str, *args, **kwargs):
-    logger.warning('Gheet writing exception, saving the case to database')
+    logger.warning('Affiliate tracking exception, saving the case to database')
     AffiliateTracking.new(function=func_name, args_dumped=json.dumps(args), kwarg_dumped=json.dumps(kwargs), reason=except_str[:100])
 
 
@@ -56,7 +56,9 @@ def accesstrade_order(web_tracking_lead_source, record_id, payment_info, method=
         price = payment_info.get('price')
         discount = payment_info.get('discount')
         phone = payment_info.get('phone')
-        accesstrade_create_order_api(transaction_id, package, _aff_sid, price, discount, phone)
+        transaction_time = (_.created + timedelta(hours=7)).strftime("%Y-%m-%dT%H:%M:%S")
+        accesstrade_create_order_api(transaction_id, package, _aff_sid, price, discount, phone,
+                                     transaction_time=transaction_time)
         return accesstrade_close_order_api(transaction_id, package, close=close)
     except:
         logger.exception('accesstrade_order')
@@ -66,6 +68,14 @@ def accesstrade_order(web_tracking_lead_source, record_id, payment_info, method=
 @pf.run_async_in_thread
 @_retry
 def accesstrade_create_order(web_tracking_lead_source, record_id, method='COD', cookie={}):
+    """
+    for COD only
+    :param web_tracking_lead_source:
+    :param record_id:
+    :param method:
+    :param cookie:
+    :return:
+    """
     lead_info = zoho.get_lead_by_lead_id(record_id)
     if lead_info:
         try:
@@ -92,23 +102,27 @@ def accesstrade_create_order(web_tracking_lead_source, record_id, method='COD', 
         discount_price, list_price = discount_first.get_price_info(None, package)
         discount = round((discount_price - price)/discount_price)
     _aff_sid = cookie.get('_aff_sid', '')
+    _ = TrackingLeadSource.get_tracking(record_id)
     if not _aff_sid:
-        _ = TrackingLeadSource.get_tracking_lead_source(record_id)
         data = _.data
         if data:
             _aff_sid = data.get('query_dict', {}).get('aff_sid')
             if not _aff_sid:
                 _aff_sid = data.get('cookie', {}).get('_aff_sid')
-    return accesstrade_create_order_api(record_id, package, _aff_sid, price, discount, phone)
+    transaction_time = (_.created + timedelta(hours=7)).strftime("%Y-%m-%dT%H:%M:%S")
+    return accesstrade_create_order_api(record_id, package, _aff_sid, price, discount, phone,
+                                        transaction_time=transaction_time)
 
 
-def accesstrade_create_order_api(record_id, package, _aff_sid, price, discount, phone):
+def accesstrade_create_order_api(record_id, package, _aff_sid, price, discount, phone, transaction_time=''):
+    if not transaction_time:
+        transaction_time = (timezone.now() + timedelta(hours=7)).strftime("%Y-%m-%dT%H:%M:%S")
     body = {
       "conversion_id": record_id,
       "conversion_result_id": "30",
       "tracking_id": _aff_sid,
       "transaction_id": record_id,
-      "transaction_time": (timezone.now() + timedelta(hours=7)).strftime("%Y-%m-%dT%H:%M:%S"),
+      "transaction_time": transaction_time,
       "transaction_value": price,
       "transaction_discount": discount,
       "extra":
