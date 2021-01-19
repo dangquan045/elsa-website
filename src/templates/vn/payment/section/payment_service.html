@@ -125,7 +125,7 @@
                         let message = data['is_valid'];
                         message = message.replace('Applied', 'Áp dụng thành công!');
 
-                        if (total_amount_discount == 0) {
+                        if (total_amount_discount == 0 && message != 'Applied') {
                             message = 'Rất tiếc, mã giảm giá không giảm trên gói học này!'
                         } else {
                             $('#cod_price_reducing_code').val(voucher);
