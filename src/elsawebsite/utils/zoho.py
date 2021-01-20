@@ -144,7 +144,6 @@ def create_lead_crm(name, phone, email, lead_source, membership,
     crm_insert_data = {
         "data": [
             {
-                # **kwargs,
                 **LEAD_INFORMATION,
                 **TRACKING_PARAMETERS,
                 **CUSTOMER_INSIGHTS,
@@ -564,6 +563,9 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
 
     try:
         crm_client = crm_client_handler()
+        crm_update_record(record_id=record_id,
+                          data={"data": [{"Submit_Deal": True}]},
+                          module="LEAD")
         response = crm_client.LEADS.convert_lead(record_id=record_id, data=data)
 
         if response.status_code == 401:
