@@ -390,7 +390,8 @@ class BasePaymentView(BaseView, s3.Converter):
             gsheet.post_to_gsheet_payoo(*args, **kwargs)
 
     @staticmethod
-    def gen_voucher_list(membership, quantity, discount_percent, discount_code, amt, method=''):
+    def gen_voucher_list(membership, quantity, discount_percent, discount_code, amt, method='', price_reducing_code='',
+                         code=None, lead_source=''):
         prefix = discount_code
         if prefix.startswith('LP18'):
             prefix = f'TELVI{discount_code[4:]}'
@@ -411,6 +412,10 @@ class BasePaymentView(BaseView, s3.Converter):
                 voucher_dict[item['membership']].extend(
                     _voucher_dict[item['membership']]
                 )
+        # TODO: check buy_one_get_one for price_reducing_code
+        # if not code:
+        #     code = DiscountSecond(price_reducing_code, used=True, membership=membership, method=method,
+        #                           price=amt, prefix=discount_code, lead_source=lead_source).code
         return voucher_dict
 
     @staticmethod
@@ -607,7 +612,9 @@ class BasePaymentViewVN(MultiMembership, BasePaymentView):
             usd_amount_order = self.convert_to_usd(vn_amount_order, 'vnd')
             voucher_list.update(BasePaymentView.gen_voucher_list(name, memberships[name],
                                                                  discount_percent, discount_code,
-                                                                 usd_amount_order, method=method))
+                                                                 usd_amount_order, method=method,
+                                                                 price_reducing_code=price_reducing_code,
+                                                                 code=code))
         try:
             if self.convert_to_usd(total_amt, 'vnd') != float(amt):
                 logger.warning(f'VN - generate voucher - amount of money: {amt} usd != {total_amt} vnd'
