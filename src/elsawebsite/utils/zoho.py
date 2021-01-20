@@ -99,7 +99,7 @@ def create_lead_crm(name, phone, email, lead_source, membership,
         "Email": email,
         "Package": post_data.get("membership", membership),
         "Package_Name": order_info.get("Package_Name", ""),
-        "Discount_Code_Selling_Price": order_info.get("Discount_Code_Selling_Price", ""),
+        "Discount_Code_Selling_Price": order_info.get("Discount_Code", ""),
         "Amount": order_info.get("Amount"),
 
     }
@@ -144,7 +144,7 @@ def create_lead_crm(name, phone, email, lead_source, membership,
     crm_insert_data = {
         "data": [
             {
-                **kwargs,
+                # **kwargs,
                 **LEAD_INFORMATION,
                 **TRACKING_PARAMETERS,
                 **CUSTOMER_INSIGHTS,
