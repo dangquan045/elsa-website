@@ -216,13 +216,13 @@ class ZohoCODStageChange(SmsService):
     def postback(self, deal_id):
         deal_info = zoho.get_deal_from_deal_zoho(deal_id)
         if deal_info:
-            # name, deal_email, phone, membership, crm_id, stage = zoho.extract_deal_info_for_sms(deal_id, deal_info)
+            name, deal_email, phone, membership, crm_id, stage = zoho.extract_deal_info_for_sms(deal_id, deal_info)
             lead_source, amount, currency, _vl, lead_id = zoho.extract_deal_info_for_tracking(deal_info)
             web_tracking_lead_source = ''
             if lead_id:
                 web_tracking_lead_source = self.get_web_tracking_lead_source(lead_id)
             if web_tracking_lead_source == 'INFACCESSTRADE':
-                Affiliate.accesstrade_order_cod_close_lost(web_tracking_lead_source, lead_id, membership='')
+                Affiliate.accesstrade_order_cod_close_lost(web_tracking_lead_source, lead_id, membership=membership)
 
     def post(self, request):
         token_hook = request.POST.get('Token-Hook', '')
