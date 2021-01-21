@@ -427,6 +427,7 @@ class WebhookZoho(FPTGetCode):
         if stage.lower() == 'closed won':
             self.deal_cod_close_won(deal_id)
         if stage.lower() == 'closed lost':
+            self.postback(deal_id)
             return HttpResponse(json.dumps(
                 {'message': "ignored"}), content_type='application/json', status=200)
         # TODO: bundle of packages ???
