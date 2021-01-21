@@ -123,6 +123,8 @@ def create_lead_crm(name, phone, email, lead_source, membership,
         "gid": cookie.get("_gid", ""),
         "browser_id": cookie.get("browser_id", ""),
         "visits": cookie.get("visits", ""),
+        "user_agent": cookie.get("user_agent", ""),
+        "user_ip": cookie.get("user_ip", ""),
         "assess_status": query_dict.get("status", ""),
     }
 

@@ -855,7 +855,11 @@ class BaseLead(BasePaymentView):
             'Package_Name': order_description.upper(),
             'Currency': currency.upper(),
         }
+
         cookie = request.COOKIES
+        cookie["user_agent"] = request.META.get("HTTP_USER_AGENT", "")
+        cookie["user_ip"] = request.META.get("REMOTE_ADDR", "")
+
         self.save_lead(request_id, name, phone, email, lead_source, membership,
                        facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
                        post_data=post_data, query_dict=query_dict, order_info=order_info, cookie=cookie, **new_param)
