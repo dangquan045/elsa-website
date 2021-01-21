@@ -1901,11 +1901,15 @@ class PostbackLeadToFacebookPixels(View):
             city = request.POST.get('city', '')
             city = zoho_helpers.remove_email_vietnamese_accent(city.strip())
             ad_id = request.POST.get('ad_id', '')
+            user_agent = request.POST.get('user_agent', '')
+            user_ip = request.POST.get('user_ip', '')
 
             postback_data_to_facebook_pixels(lead_id, phone, lead_source, crm_status, sale_level, fbcid, fbpid, email,
-                                             package, amount, payment_method, city, ad_id, "Lead")
+                                             package, amount, payment_method, city, ad_id, user_agent, user_ip, "Lead")
 
-            return HttpResponse(json.dumps({'msg': 'Postback Facebook Lead successfully'}), content_type='application/json', status=200)
+            return HttpResponse(json.dumps({'msg': 'Postback Facebook Lead successfully'}),
+                                content_type='application/json',
+                                status=200)
 
         except Exception as ex:
             logger.exception("/api/postback_deal:: Server Error")
@@ -1936,9 +1940,11 @@ class PostbackDealToFacebookPixels(View):
             city = request.POST.get('city', '')
             city = zoho_helpers.remove_email_vietnamese_accent(city.strip())
             ad_id = request.POST.get('ad_id', '')
+            user_agent = request.POST.get('user_agent', '')
+            user_ip = request.POST.get('user_ip', '')
 
             postback_data_to_facebook_pixels(deal_id, phone, lead_source, deal_stage, sale_level, fbcid, fbpid, email,
-                                             package_sold, amount, payment_method, city, ad_id, "Deal")
+                                             package_sold, amount, payment_method, city, ad_id, user_agent, user_ip, "Deal")
 
             return HttpResponse(json.dumps({'msg': 'Postback Facebook Deal successfully'}),
                                 content_type='application/json', status=200)

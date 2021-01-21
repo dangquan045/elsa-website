@@ -644,9 +644,14 @@ class AjaxPayment(BaseLeadView):
             search = request.POST.get('search', self.get_referrer(request))
             query_dict = self.search_to_json(search)
             post_data = request.POST.dict()
+
+            cookie = request.COOKIES
+            cookie["user_agent"] = request.META.get("HTTP_USER_AGENT", "")
+            cookie["user_ip"] = request.META.get("REMOTE_ADDR", "")
+
             crm_id = self.create_lead_crm(name, phone, email, lead_source, membership,
                                           post_data=post_data, query_dict=query_dict, order_info=order_info,
-                                          cookie=request.COOKIES)
+                                          cookie=cookie)
 
             self.save_web_tracking_lead_source(crm_id, web_tracking_lead_source,
                                                query_dict=self.get_query_dict(request),

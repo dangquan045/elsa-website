@@ -18,7 +18,7 @@ logger = logging.getLogger(__name__)
 
 
 def postback_data_to_facebook_pixels(crm_id, phone, lead_source, status, sale_level, fbc, fbp, email, package, amount, payment_method,
-                                     city, ad_id, module="Lead"):
+                                     city, ad_id, user_agent, user_ip, module="Lead"):
 
     if lead_source in ["CB_MSG", "CB_RMK"]:
         event_name = "CB_Lead" if module == "Lead" else "CB_Deal"
@@ -38,6 +38,8 @@ def postback_data_to_facebook_pixels(crm_id, phone, lead_source, status, sale_le
                 email=sha256(email.lower().encode('utf-8')).hexdigest(),
                 phone=sha256(str(phone).encode('utf-8')).hexdigest(),
                 city=sha256(city.lower().encode('utf-8')).hexdigest(),
+                client_ip_address=str(user_ip),
+                client_user_agent=str(user_agent),
 
             ),
             custom_data=CustomData(
