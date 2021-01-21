@@ -547,10 +547,7 @@ class PaymentLead(BaseLead):
                 name = json_data['Full_Name']
                 phone = json_data['Phone']
                 lead_source = json_data['Lead_Source'] or ''
-                if lead_source == 'BOGO':
-                    discount_code = 'THANKGIVINGVI'
-                if lead_source == 'LP18':
-                    discount_code = 'LP18'
+                discount_code = json_data.get('Discount_Code_Selling_Price') or discount_code
             except Exception:
                 logger.exception('PaymentLead')
                 return HttpResponseRedirect(redirect_url)
