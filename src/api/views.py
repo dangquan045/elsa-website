@@ -27,6 +27,7 @@ from api.models import CodID, get_model, Gsheet, FreeVoucherPhoneLimit, ChatbotL
 from discount.models import UniqueDiscountCode
 from elsawebsite import utils
 from elsawebsite.utils import fpt, voucher_util, payment_portal, zoho_helpers
+from elsawebsite.utils.affiliate_tracking import Affiliate
 from elsawebsite.utils.gsheet import GsheetWriter
 from zohoelsa.models import Leads
 from api.config import voucher_json, prices, discount
@@ -169,7 +170,7 @@ class HealthChecker(View):
             }), content_type='application/json', status=200)
 
 
-class ZohoCODStageChange(View):
+class ZohoCODStageChange(SmsService):
     """
     Update sms payment status whenever Stage change
     """
@@ -211,6 +212,18 @@ class ZohoCODStageChange(View):
             # Method 2: using sms api
             return ZohoCODStageChange.update_by_create_api(deal_id, shipment_object=t)
 
+    @pf.run_async_in_thread
+    def postback(self, deal_id):
+        deal_info = zoho.get_deal_from_deal_zoho(deal_id)
+        if deal_info:
+            # name, deal_email, phone, membership, crm_id, stage = zoho.extract_deal_info_for_sms(deal_id, deal_info)
+            lead_source, amount, currency, _vl, lead_id = zoho.extract_deal_info_for_tracking(deal_info)
+            web_tracking_lead_source = ''
+            if lead_id:
+                web_tracking_lead_source = self.get_web_tracking_lead_source(lead_id)
+            if web_tracking_lead_source == 'INFACCESSTRADE':
+                Affiliate.accesstrade_order_cod_close_lost(web_tracking_lead_source, lead_id, membership='')
+
     def post(self, request):
         token_hook = request.POST.get('Token-Hook', '')
         amount = request.POST.get('deal_selling_price', '')
@@ -232,6 +245,7 @@ class ZohoCODStageChange(View):
                 # the payment status on SMS system must change from “chua thanh toan” to “huy” immediately.
                 # and all the proccess of sending voucher code will run as usual.
                 self.update_sms(deal_id, 2)
+                self.postback(deal_id)
             elif stage == "Closed Won" and voucher_code and voucher_code.strip != "":
                 self.update_sms(deal_id, 1)
 
@@ -240,7 +254,7 @@ class ZohoCODStageChange(View):
         return HttpResponse(json.dumps({'status': 200}), content_type='application/json', status=200)
 
 
-class FPTGetCode(SmsService, ZohoCODStageChange):
+class FPTGetCode(ZohoCODStageChange):
     def get_voucher(self, crm_id):
         try:
             _ = CodID.objects.get(id=crm_id)

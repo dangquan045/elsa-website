@@ -64,6 +64,14 @@ def accesstrade_order(web_tracking_lead_source, record_id, payment_info, method=
         logger.exception('accesstrade_order')
         raise
 
+@_retry
+def accesstrade_order_cod_close_lost(web_tracking_lead_source, lead_id, membership=''):
+    transaction_id = lead_id
+    package = membership
+    # _ = TrackingLeadSource.get_tracking(lead_id)
+    # transaction_time = (_.created + timedelta(hours=7)).strftime("%Y-%m-%dT%H:%M:%S")
+    return accesstrade_close_order_api(transaction_id, package, close='lost')
+
 
 @pf.run_async_in_thread
 @_retry
@@ -170,16 +178,16 @@ def accesstrade_close_order_api(transaction_id, package, close='won'):
             "transaction_id": transaction_id,
             "status": 2,
             "rejected_reason": "cancelled by customer",
-            "items": [
-                {
-                    "id": package,
-                    "status": 2,
-                    "extra":
-                        {
-                            "rejected_reason": "cancelled by customer"
-                        }
-                },
-            ]
+            # "items": [
+            #     {
+            #         "id": package,
+            #         "status": 2,
+            #         "extra":
+            #             {
+            #                 "rejected_reason": "cancelled by customer"
+            #             }
+            #     },
+            # ]
         }
     access_key = ACCESSTRADE_KEY
     res = requests.put('https://api.accesstrade.vn/v1/postbacks/conversions', json=body,
@@ -204,3 +212,8 @@ class Affiliate:
     def accesstrade_order(web_tracking_lead_source, record_id, payment_info, method='COD', close='won'):
         logger.warning('accesstrade_order')
         accesstrade_order(web_tracking_lead_source, record_id, payment_info, method=method, close=close)
+
+    @staticmethod
+    def accesstrade_order_cod_close_lost(web_tracking_lead_source, lead_id, membership=''):
+        logger.warning('accesstrade_order_cod_close_lost')
+        accesstrade_order_cod_close_lost(web_tracking_lead_source, lead_id, membership=membership)
