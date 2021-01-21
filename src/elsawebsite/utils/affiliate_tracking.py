@@ -174,21 +174,20 @@ def accesstrade_close_order_api(transaction_id, package, close='won'):
           ]
         }
     else:
-
         body = {
             "transaction_id": transaction_id,
             "status": 2,
             "rejected_reason": "cancelled by customer",
-            # "items": [
-            #     {
-            #         "id": package,
-            #         "status": 2,
-            #         "extra":
-            #             {
-            #                 "rejected_reason": "cancelled by customer"
-            #             }
-            #     },
-            # ]
+            "items": [
+                {
+                    "id": package,
+                    "status": 2,
+                    "extra":
+                        {
+                            "rejected_reason": "cancelled by customer"
+                        }
+                },
+            ]
         }
     access_key = ACCESSTRADE_KEY
     res = requests.put('https://api.accesstrade.vn/v1/postbacks/conversions', json=body,
