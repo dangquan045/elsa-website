@@ -174,6 +174,7 @@ def accesstrade_close_order_api(transaction_id, package, close='won'):
           ]
         }
     else:
+
         body = {
             "transaction_id": transaction_id,
             "status": 2,
