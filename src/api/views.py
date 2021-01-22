@@ -1891,20 +1891,21 @@ class PostbackLeadToFacebookPixels(View):
             lead_source = request.POST.get('lead_source', '')
             crm_status = request.POST.get('crm_status', '')
             sale_level = request.POST.get('sale_level', '')
-            fbcid = request.POST.get('fbcid', '')
-            fbpid = request.POST.get('fbpid', '')
+            fbcid = request.POST.get('fbcid', None)  # non valuable
+            fbpid = request.POST.get('fbpid', None)  # non valuable
             email = request.POST.get('email', '')
+            fb_lead_id = request.POST.get('fb_lead_id', None)  # non valuable
             package = request.POST.get('package_sold', '')
             package = zoho.package_sold_to_membership(package)
             amount = request.POST.get('amount', '')
             payment_method = request.POST.get('payment_method', '')
-            city = request.POST.get('city', '')
-            city = zoho_helpers.remove_email_vietnamese_accent(city.strip())
+            c = request.POST.get('city', None)
+            city = zoho_helpers.remove_email_vietnamese_accent(c.strip()) if c else None
             ad_id = request.POST.get('ad_id', '')
-            user_agent = request.POST.get('user_agent', '')
-            user_ip = request.POST.get('user_ip', '')
+            user_agent = request.POST.get('user_agent', None)
+            user_ip = request.POST.get('user_ip', None)
 
-            postback_data_to_facebook_pixels(lead_id, phone, lead_source, crm_status, sale_level, fbcid, fbpid, email,
+            postback_data_to_facebook_pixels(lead_id, phone, lead_source, crm_status, sale_level, fbcid, fbpid, email, fb_lead_id,
                                              package, amount, payment_method, city, ad_id, user_agent, user_ip, "Lead")
 
             return HttpResponse(json.dumps({'msg': 'Postback Facebook Lead successfully'}),
@@ -1930,20 +1931,21 @@ class PostbackDealToFacebookPixels(View):
             lead_source = request.POST.get('lead_source', '')
             deal_stage = request.POST.get('deal_stage', '')
             sale_level = request.POST.get('sale_level', '')
-            fbcid = request.POST.get('fbcid', '')
-            fbpid = request.POST.get('fbpid', '')
+            fbcid = request.POST.get('fbcid', None)  # non valuable
+            fbpid = request.POST.get('fbpid', None)  # non valuable
             email = request.POST.get('email', '')
+            fb_lead_id = request.POST.get('fb_lead_id', None)  # non valuable
             package_sold = request.POST.get('package_sold', '')
             package_sold = zoho.package_sold_to_membership(package_sold)
             amount = request.POST.get('amount', '')
             payment_method = request.POST.get('payment_method', '')
-            city = request.POST.get('city', '')
-            city = zoho_helpers.remove_email_vietnamese_accent(city.strip())
+            c = request.POST.get('city', None)
+            city = zoho_helpers.remove_email_vietnamese_accent(c.strip()) if c else None
             ad_id = request.POST.get('ad_id', '')
-            user_agent = request.POST.get('user_agent', '')
-            user_ip = request.POST.get('user_ip', '')
+            user_agent = request.POST.get('user_agent', None)
+            user_ip = request.POST.get('user_ip', None)
 
-            postback_data_to_facebook_pixels(deal_id, phone, lead_source, deal_stage, sale_level, fbcid, fbpid, email,
+            postback_data_to_facebook_pixels(deal_id, phone, lead_source, deal_stage, sale_level, fbcid, fbpid, email, fb_lead_id,
                                              package_sold, amount, payment_method, city, ad_id, user_agent, user_ip, "Deal")
 
             return HttpResponse(json.dumps({'msg': 'Postback Facebook Deal successfully'}),
