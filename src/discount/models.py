@@ -37,7 +37,6 @@ class DiscountCode(models.Model):
     six_months_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
     one_year_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
     lifetime_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
-    two_years_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
 
     one_month_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     three_month_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
@@ -45,6 +44,14 @@ class DiscountCode(models.Model):
     one_year_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     lifetime_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     two_years_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    two_years_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
+
+    one_month_bogo = models.CharField(max_length=20, default=None, null=True, blank=True)
+    three_months_bogo = models.CharField(max_length=20, default=None, null=True, blank=True)
+    six_months_bogo = models.CharField(max_length=20, default=None, null=True, blank=True)
+    one_year_bogo = models.CharField(max_length=20, default=None, null=True, blank=True)
+    two_years_bogo = models.CharField(max_length=20, default=None, null=True, blank=True)
+    lifetime_bogo = models.CharField(max_length=20, default=None, null=True, blank=True)
 
     # IF YOU WANT TO SET ALLOW METHODS (USING SPACE FOR MULTIPLE VALUES): USING FIELD allow_methods
     # IF YOU WANT TO SET NOT ALLOW METHODS (USING SPACE FOR MULTIPLE VALUES): USING FIELD not_allow_methods
@@ -77,7 +84,7 @@ class DiscountCode(models.Model):
     def is_unique(self):
         if self.unique:
             return True
-    
+
     def using_base_price(self):
         if self.is_base_price:
             return True
