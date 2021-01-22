@@ -126,7 +126,7 @@
         <a class="navbar-brand m-0 p-0" href="/" aria-label="Elsa Speak AI" style="display: contents">
             <img src="{% if extra_info and extra_info.header_logo %}{{ extra_info.header_logo }}{% else %}{% static "assets/v2/images/logo.png" %}{% endif %}" alt="Elsa Speak AI" class="navbar-logo">
             {% if partner_logo != '' %}
-            <img src="{{ partner_logo }}" alt="" class="logo" style="max-height: 40px">
+            <img src="{{ partner_logo }}" alt="" class="logo" style="{% if extra_info and extra_info.partner_logo_style %}{{ extra_info.partner_logo_style }}{% else %}max-height: 40px{% endif %}">
             {% endif %}
         </a>
         <ul class="navbar-nav flex-row ml-md-auto d-none d-md-flex"></ul>
@@ -136,8 +136,8 @@
         </a>
         {%endif%}
     </header>
-    {%if extra_promotion != '' %}
 
+    {%if extra_promotion != '' %}
     <section class="elsa-section text-center" style="background:#f2bb4d; padding: 20px; color: white;">
         <h3 style="margin: 0 !important;"><strong class="free-membership">{{extra_promotion}}</strong></h3>
         <h5 style="margin: 0; color: #f9636a"><strong>72 HOUR FLASH SALE!</strong></h5>
@@ -148,12 +148,16 @@
         <div class="container">
             <div class="elsa-banner text-center">
                 <h2 class="elsa-title-1 title font-weight-bold wow fadeInDown">
-                    {% trans "Speak Better English"%}
-                    <br />
-                    {% trans "with"%}
-                    <span class="text-success">ELSA PRO</span>
-                    {% if extra_promotion != '' %}
-                    <br>
+                    {% if extra_info and extra_info.header_text %}
+                        {{ extra_info.header_text|safe }}
+                    {% else %}
+                        {% trans "Speak Better English"%}
+                        <br />
+                        {% trans "with"%}
+                        <span class="text-success">ELSA PRO</span>
+                        {% if extra_promotion != '' %}
+                        <br>
+                        {% endif %}
                     {% endif %}
                 </h2>
 
@@ -470,8 +474,12 @@
                 <div class="col-12 col-md-6 d-flex align-items-center">
                     <div class="info w-100">
                         <h2 class="elsa-title-2 title font-weight-bold wow fadeInUp">
-                            {% trans "Practice your pronunciation more easily"%},<br />
-                            {% trans "100% accurately with Elsa Speak"%}
+                            {% if extra_info and extra_info.download_text %}
+                                {{ extra_info.download_text|safe }}
+                            {% else %}
+                                {% trans "Practice your pronunciation more easily"%},<br />
+                                {% trans "100% accurately with Elsa Speak"%}
+                            {% endif %}
                         </h2>
                         <div class="cta">
                             <div class="row">
