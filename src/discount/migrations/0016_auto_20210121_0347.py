@@ -16,7 +16,7 @@ class Migration(migrations.Migration):
         ),
         migrations.AddField(
             model_name='discountcode',
-            name='three_month_bogo',
+            name='three_months_bogo',
             field=models.CharField(blank=True, default=None, max_length=20, null=True),
         ),
         migrations.AddField(

@@ -47,11 +47,11 @@ class DiscountCode(models.Model):
     two_years_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
 
     one_month_bogo = models.CharField(max_length=20, default=None, null=True, blank=True)
-    three_month_bogo = models.CharField(max_length=20, default=None, null=True, blank=True)
+    three_months_bogo = models.CharField(max_length=20, default=None, null=True, blank=True)
     six_months_bogo = models.CharField(max_length=20, default=None, null=True, blank=True)
     one_year_bogo = models.CharField(max_length=20, default=None, null=True, blank=True)
-    lifetime_bogo = models.CharField(max_length=20, default=None, null=True, blank=True)
     two_years_bogo = models.CharField(max_length=20, default=None, null=True, blank=True)
+    lifetime_bogo = models.CharField(max_length=20, default=None, null=True, blank=True)
 
     # IF YOU WANT TO SET ALLOW METHODS (USING SPACE FOR MULTIPLE VALUES): USING FIELD allow_methods
     # IF YOU WANT TO SET NOT ALLOW METHODS (USING SPACE FOR MULTIPLE VALUES): USING FIELD not_allow_methods
