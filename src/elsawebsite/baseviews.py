@@ -417,7 +417,7 @@ class BasePaymentView(BaseView, s3.Converter):
             code = DiscountSecond(price_reducing_code, used=True, membership=membership, method=method,
                                   price=amt, prefix=discount_code, lead_source=lead_source).code
             membership_bogo = getattr(code, membership.replace('credit', 'bogo').replace('membership', 'bogo'), '')
-            if membership_bogo != '':
+            if membership_bogo:
                 logger.info(f'Apply buy {membership} get {membership_bogo} for DiscountSecond {price_reducing_code}')
                 if membership_bogo not in voucher_dict:
                     voucher_dict.update(voucher_util.gen_voucher_list(membership_bogo, 1, 100, prefix, 0))
