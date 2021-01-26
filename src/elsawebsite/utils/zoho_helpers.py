@@ -4,6 +4,7 @@ from pathlib import PurePosixPath
 import logging
 import gspread
 import socket
+import pendulum
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
 from oauth2client.service_account import ServiceAccountCredentials
@@ -151,3 +152,13 @@ def is_disposable(e):
 
     return False
 
+
+def write_blacklist_deal_to_spreadhseet(deal_id, deal_name, deal_phone, deal_email, package_sold,
+                                        deal_owner, closed_lost_count):
+    deal_link = f'https://crm.zoho.com/crm/org670830725/tab/Potentials/{deal_id}'
+    client = create_gspread_client().open_by_key(key="1TAxPFm6GonW1sOxGaO40dVcEfXnn8IpOzkydJFrNzCw")
+    updated_time = pendulum.now(tz='Asia/Ho_Chi_Minh').to_datetime_string()
+    ws = client.worksheet("deal_list")
+    row = [deal_id, deal_name, deal_phone, deal_email, package_sold,
+           deal_owner, deal_link, closed_lost_count, updated_time]
+    ws.append_row(values=row)

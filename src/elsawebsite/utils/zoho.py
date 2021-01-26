@@ -13,12 +13,12 @@ from elsawebsite.elsa_dw.zoho.auth import token_updater
 from elsawebsite import settings
 from elsawebsite.elsa_dw.zoho.crm.v2.client import CRMClient
 from helper import profile as pf
-from . import zoho_fake, zoho_v1
-from .zoho_helpers import lead_tracking_mapper, get_fb_ad_info, save_maillist_to_db, is_disposable
+from . import zoho_fake, zoho_v1, zoho_helpers
+# from .zoho_helpers import lead_tracking_mapper, get_fb_ad_info, save_maillist_to_db, is_disposable
 
 logger = logging.getLogger(__name__)
 token_updater.zoho_token_updater()
-save_maillist_to_db()
+zoho_helpers.save_maillist_to_db()
 
 
 def fake_zoho(func):
@@ -91,7 +91,7 @@ def create_lead_crm(name, phone, email, lead_source, membership,
 
     email = post_data.get("email", email)
     _name = post_data.get("name", name)
-    last_name = _name + "---BLOCKED-EMAIL" if is_disposable(email) else _name
+    last_name = _name + "---BLOCKED-EMAIL" if zoho_helpers.is_disposable(email) else _name
 
     LEAD_INFORMATION = {
         "Last_Name": last_name,
@@ -181,7 +181,7 @@ def create_chatbot_lead(last_name: str, phone_number: str, email: str, amount: i
 
     _name = last_name
     _name = _name[0:80]
-    last_name = _name + "---BLOCKED-EMAIL" if is_disposable(email) else _name
+    last_name = _name + "---BLOCKED-EMAIL" if zoho_helpers.is_disposable(email) else _name
 
     # Mapping Facebook Ads
     """
@@ -189,7 +189,7 @@ def create_chatbot_lead(last_name: str, phone_number: str, email: str, amount: i
     """
     if ad_id.__contains__('ad id'):
         ad_id = ad_id.replace('ad id: ', '')
-        campaign_id, campaign_name, adset_id, adset_name, ads_id, ads_name = get_fb_ad_info(ad_id)
+        campaign_id, campaign_name, adset_id, adset_name, ads_id, ads_name = zoho_helpers.get_fb_ad_info(ad_id)
     else:
         campaign_id, campaign_name, adset_id, adset_name, ads_id, ads_name = ("",) * 6
 
@@ -592,7 +592,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
                     searching = get_lead_by_lead_id(lead_id=record_id)
                     data = json.loads(searching)['data'][0]
                     logger.info(f"Found record {record_id} on Converted Leads. Trying create a new Deal.....")
-                    data_tracking_map: dict = lead_tracking_mapper(lead_dict_data=data)
+                    data_tracking_map: dict = zoho_helpers.lead_tracking_mapper(lead_dict_data=data)
                     deal_data = {
                         "data": [
                             {
@@ -724,7 +724,7 @@ def search_failed_deal(phone, deal_id):
 
     try:
         crm_client = crm_client_handler()
-        fields = ['Deal_Name', 'Phone_number', 'Stage', 'Payment_method', 'Owner']
+        fields = ['Deal_Name', 'Phone_number', 'Email', 'Package_sold', 'Stage', 'Payment_method', 'Owner']
         response = crm_client.DEALS.search_deal(fields=fields, phone=phone)
         if response.status_code == 200:
             response_json = json.loads(response.text)
@@ -749,6 +749,13 @@ def search_failed_deal(phone, deal_id):
                                     f'https://crm.zoho.com/crm/org670830725/tab/Potentials/{deal_id}'
                     to_emails = ('logistics@elsanow.io', deal_owner_email)
                     pf.send_email_async(subject_email, content_email, from_email, to_emails)
+                    # Save records to spreadsheet
+                    deal_phone = response_json['data']['Phone_number']
+                    deal_email = response_json['data']['Email']
+                    package_sold = response_json['data']['Package_sold']
+                    deal_owner_name = response_json['data']['Owner']['name']
+                    zoho_helpers.write_blacklist_deal_to_spreadhseet(deal_id, deal_name, deal_phone, deal_email, package_sold,
+                                                                     deal_owner_name, closed_lost_count)
 
     except Exception as ex:
         raise ex
