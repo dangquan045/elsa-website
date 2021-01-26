@@ -22,7 +22,7 @@ def postback_data_to_facebook_pixels(crm_id, phone, lead_source, status, sale_le
 
     if lead_source in ["CB_MSG", "CB_RMK"]:
         event_name = "CB_Lead" if module == "Lead" else "CB_Deal"
-    elif lead_source == "LEADFORM":
+    elif lead_source == "LEAD_FORM":
         event_name = "LeadForm_Lead" if module == "Lead" else "LeadForm_Deal"
     else:
         event_name = "WebConversion_Lead" if module == "Lead" else "WebConversion_Deal"
@@ -35,6 +35,9 @@ def postback_data_to_facebook_pixels(crm_id, phone, lead_source, status, sale_le
     elif len(phone) > 10:
         phone = vn_prefix + phone[-9:]
 
+    fbcid = fbc if fbc and fbc.startswith("fb") else None
+    fbpid = fbp if fbc and fbc.startswith("fb") else None  # Check if fbc startwith "fb" => fbp is valid
+
     MarketingAPI()
 
     event: list = [
@@ -42,8 +45,8 @@ def postback_data_to_facebook_pixels(crm_id, phone, lead_source, status, sale_le
             event_name=event_name,
             event_time=pendulum.now(tz='Asia/Ho_Chi_Minh').int_timestamp,
             user_data=UserData(
-                fbc=fbc if fbc else None,
-                fbp=fbp if fbp else None,
+                fbc=fbcid,
+                fbp=fbpid,
                 lead_id=fb_lead_id if fb_lead_id else None,
                 email=sha256(email.lower().encode('utf-8')).hexdigest(),
                 phone=sha256(str(phone).encode('utf-8')).hexdigest(),
