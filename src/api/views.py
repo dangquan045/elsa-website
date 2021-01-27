@@ -1901,12 +1901,11 @@ class PostbackLeadToFacebookPixels(View):
             payment_method = request.POST.get('payment_method', '')
             c = request.POST.get('city', None)
             city = zoho_helpers.remove_email_vietnamese_accent(c.strip()) if c else None
-            ad_id = request.POST.get('ad_id', '')
             user_agent = request.POST.get('user_agent', None)
             user_ip = request.POST.get('user_ip', None)
 
             postback_data_to_facebook_pixels(lead_id, phone, lead_source, crm_status, sale_level, fbcid, fbpid, email, fb_lead_id,
-                                             package, amount, payment_method, city, ad_id, user_agent, user_ip, "Lead")
+                                             package, amount, payment_method, city, user_agent, user_ip, "Lead")
 
             return HttpResponse(json.dumps({'msg': 'Postback Facebook Lead successfully'}),
                                 content_type='application/json',
@@ -1941,12 +1940,11 @@ class PostbackDealToFacebookPixels(View):
             payment_method = request.POST.get('payment_method', '')
             c = request.POST.get('city', None)
             city = zoho_helpers.remove_email_vietnamese_accent(c.strip()) if c else None
-            ad_id = request.POST.get('ad_id', '')
             user_agent = request.POST.get('user_agent', None)
             user_ip = request.POST.get('user_ip', None)
 
             postback_data_to_facebook_pixels(deal_id, phone, lead_source, deal_stage, sale_level, fbcid, fbpid, email, fb_lead_id,
-                                             package_sold, amount, payment_method, city, ad_id, user_agent, user_ip, "Deal")
+                                             package_sold, amount, payment_method, city, user_agent, user_ip, "Deal")
 
             return HttpResponse(json.dumps({'msg': 'Postback Facebook Deal successfully'}),
                                 content_type='application/json', status=200)
