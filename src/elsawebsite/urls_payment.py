@@ -19,6 +19,7 @@ urlpatterns = [
     url(r"^new-payment/thank-you/paypal", payment_views.PayPal.as_view(), name="paypal1"),
     url(r"^new-payment/thank-you/payoo", payment_views.PayooNotify.as_view(), name="payoo_get"),
     url(r"^notify_payoo$", payment_views.PayooNotify.as_view(), name="notify_payoo_post"),
+    url(r"^notify_adyen$", payment_views.AdyenNotify.as_view(), name="notify_adyen_post"),
 
     # ----- Landing page and payment page in one place using Ajax api to save lead (like promotion pages)
     url(r"^quantity-payment", landing_views.QuantityPayment.as_view(), name="quantity-payment"),

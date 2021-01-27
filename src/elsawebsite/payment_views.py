@@ -552,6 +552,12 @@ class PayPal(NewPayPal):
 
 
 @log_api_method
+class AdyenNotify(BasePaymentViewVN):
+    def post(self, request):
+        return HttpResponse('[accepted]')
+
+
+@log_api_method
 class PayooNotify(BasePaymentViewVN):
     def get(self, request):
         """
