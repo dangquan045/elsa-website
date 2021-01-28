@@ -743,7 +743,7 @@ def search_failed_deal(phone, deal_id):
                         deal_name = deal_name + ' [BLACKLIST]'
                         deal_owner_email = i['Owner']['email']
 
-                if closed_lost_count >= 3:
+                if closed_lost_count >= 2:
                     update_crm_field(record_id=deal_id, field='Deal_Name', value=deal_name, _type="DEAL")
                     subject_email, from_email = f'[CRM] - DEAL ID {deal_id} IN BLACKLIST', settings.EMAIL_HOST_USER
                     content_email = f'The Deal ID {deal_id} created has phone number in the blacklist. ' \
@@ -758,6 +758,70 @@ def search_failed_deal(phone, deal_id):
                     deal_owner_name = response_json['data']['Owner']['name']
                     zoho_helpers.write_blacklist_deal_to_spreadhseet(deal_id, deal_name, deal_phone, deal_email, package_sold,
                                                                      deal_owner_name, closed_lost_count)
+
+    except Exception as ex:
+        raise ex
+
+
+def get_deal_by_deal_id(deal_id, fields=()):
+
+    try:
+        crm_client = crm_client_handler()
+        response = crm_client.DEALS.search_deal(criteria=f'crm_deal_id:equals:{deal_id}', fields=fields)
+
+        if response.status_code == 401:
+            crm_client = crm_client_handler(refresh=True)
+            response = crm_client.DEALS.search_deal(criteria=f'crm_deal_id:equals:{deal_id}', fields=fields)
+            return response.text
+
+        elif response.status_code == 200:
+            return response.text
+
+        else:
+            raise ValueError(f"Get an error when search Deal, record {deal_id}")
+
+    except Exception as ex:
+        logger.error(ex)
+        raise ex
+
+
+def clone_deal_from_deal(in_deal_id, change_payment_method=False):
+
+    try:
+        crm_client = crm_client_handler()
+
+        fields = ("Deal_Name", "Phone_number", "Email", "Package", "Package_sold", "Amount", "Payment_method", "Promotions",
+                  "Owner", "Discount_Code", "Discount_Code_Selling_Price", "Lead_Source", "UTM_Source", "Source_List",
+                  "UTM_Medium", "UTM_Campaign", "UTM_Content", "UTM_Term", "campaign_id", "adset_id", "ads_id",
+                  "GCLID_Field", "FBCLID_Field", "crm_lead_id", "Pick_up_address_N_i_l_y_h_ng", "Ward_Ph_ng_X1",
+                  "District_Qu_n_Huya_n", "City_Th_nh_Ph", "messenger_user_id", "G_Keyword", "G_Matchtype", "fbp",
+                  "browser_id", "user_agent", "user_ip", "Contact_Name")
+        response = get_deal_by_deal_id(deal_id=in_deal_id, fields=fields)
+        json_response = json.loads(response)['data'][0]
+
+        out_data = {}
+        for i in fields:
+            if i == 'Owner':
+                out_data['Owner'] = json_response[i]['id']
+            # elif i == 'Contact_Name':
+            #     out_data['Contact'] = json_response[i]['id']
+            else:
+                out_data[i] = json_response[i]
+
+        if change_payment_method:
+            out_data['Payment_method'] = "Bank transfer (after telesale)"
+
+        deal_data = {"data": [{**out_data}]}
+
+        # Create a new deal
+        deal_response = crm_client.DEALS.create_deal(data=deal_data)
+        if deal_response.status_code == 401:
+            deal_response = crm_client_handler(True).DEALS.create_deal(data=deal_data)
+
+        deal_id = json.loads(deal_response.text)['data'][0]['details']['id']
+        logger.info(f"clone_deal_from_deal::: {in_deal_id} ==>> {deal_id}")
+
+        return deal_id
 
     except Exception as ex:
         raise ex

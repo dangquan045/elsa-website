@@ -80,8 +80,10 @@ def lead_tracking_mapper(lead_dict_data):
         "Package_sold": lead_dict_data.get("Package_Name"),
         "Promotions": lead_dict_data.get("Promotions"),
         "Discount_Code": lead_dict_data.get("Discount_Code"),
+        "Discount_Code_Selling_Price": lead_dict_data.get("Discount_Code_Selling_Price"),
         "Lead_Source": lead_dict_data.get("Lead_Source"),
         "UTM_Source": lead_dict_data.get("UTM_Source"),
+        "Source_List": lead_dict_data.get("Source_List"),
         "UTM_Medium_1": lead_dict_data.get("UTM_Medium_1"),
         "UTM_Campaign": lead_dict_data.get("UTM_Campaign"),
         "UTM_Content": lead_dict_data.get("UTM_Content"),
@@ -96,6 +98,16 @@ def lead_tracking_mapper(lead_dict_data):
         "Ward_Ph_ng_X1": lead_dict_data.get("Ward"),
         "District_Qu_n_Huya_n": lead_dict_data.get("District"),
         "City_Th_nh_Ph": lead_dict_data.get("City_new"),
+        "messenger_user_id": lead_dict_data.get("messenger_user_id"),
+        "G_Keyword": lead_dict_data.get("G_Keyword"),
+        "G_Matchtype": lead_dict_data.get("G_Matchtype"),
+        "fbp": lead_dict_data.get("fbp"),
+        "ga": lead_dict_data.get("ga"),
+        "gid": lead_dict_data.get("gid"),
+        "browser_id": lead_dict_data.get("browser_id"),
+        "user_agent": lead_dict_data.get("user_agent"),
+        "user_ip": lead_dict_data.get("user_agent"),
+
     }
 
     return deal_out_put
