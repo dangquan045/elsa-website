@@ -53,5 +53,6 @@ urlpatterns = [
 	url(r"^postback_lead_to_facebook", views.PostbackLeadToFacebookPixels.as_view(), name="postback_lead_to_facebook"),
 	url(r"^postback_deal_to_facebook", views.PostbackDealToFacebookPixels.as_view(), name="postback_deal_to_facebook"),
 	url(r"^failed_deal_notify", views.FailedDealNotification.as_view(), name="failed_deal_notify"),
+	url(r"^clone_deal_from_deal_lost", views.CloneDealFromDealLost.as_view(), name="clone_deal_from_deal_lost"),
 ]
 

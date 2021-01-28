@@ -1973,3 +1973,29 @@ class FailedDealNotification(View):
         except Exception as ex:
             logger.exception("/api/failed_deal_notify:: Server Error")
             return HttpResponse(json.dumps({'msg': str(ex)}), content_type='application/json', status=500)
+
+
+class CloneDealFromDealLost(View):
+
+    def post(self, request):
+        try:
+            token_hook = request.POST.get('Token-Hook', '')
+            if token_hook != settings.WEBHOOK_ZOHO_TOKEN:
+                return HttpResponse(json.dumps(
+                    {'msg': "invalid hash"}), content_type='application/json', status=401)
+
+            deal_id = request.POST.get('deal_id', '')
+            change_payment_method = request.POST.get('change_payment_method', False)
+
+            new_deal_id = zoho.clone_deal_from_deal(in_deal_id=deal_id, change_payment_method=change_payment_method)
+
+            return HttpResponse(json.dumps({'msg': 'Clone new deal successfully',
+                                            'new_deal_id': new_deal_id}),
+                                content_type='application/json', status=200)
+
+        except Exception as ex:
+            logger.exception("/api/clone_deal_from_deal_lost:: Server Error")
+            return HttpResponse(json.dumps({'msg': str(ex)}), content_type='application/json', status=500)
+
+
+
