@@ -54,7 +54,7 @@ TABLE_NAME = os.getenv('TABLE_NAME')
 ALLOWED_HOSTS = ["*"]
 ADMINS = [("khoa", "khoa@elsanow.io"), ('hung', 'hung.vu@elsanow.io')]
 ADMIN_MAILS = [_[1] for _ in ADMINS]
-# MANAGERS = [('hung', 'hung.vu@elsanow.io')]
+MANAGERS = [('hung', 'hung.vu@elsanow.io')]
 # GOOGLE RECAPTCHA KEYS
 CAPTCHA_URL = os.getenv('CAPTCHA_URL')
 GOOGLE_RECAPTCHA_SITE_KEY = os.getenv('GOOGLE_RECAPTCHA_SITE_KEY')
