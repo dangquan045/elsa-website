@@ -38,8 +38,16 @@ class InfluencerView(BaseLandingView):
             influencer = Influencer.objects.get(
                 influencer_id=str(influencer_id), active=1
             )
-            country = get_country(request)
-            set_language_on_ip(request)
+            country = request.GET.get('_country_', get_country(request))
+            if request.GET.get('_lang_'):
+                try:
+                    set_lang(request, lang=request.GET.get('_lang_'))
+                except:
+                    pass
+            else:
+                # support_languages = []  # TODO: add to model or create a table link-lang_supported
+                # if country in support_languages:  # some template are not ready for translation (<100% transalated)
+                set_language_on_ip(request)
             self.prefix = influencer.default_discount_code
             if influencer.discount_code_map:
                 self.prefix = influencer.discount_code_map.get(country, self.prefix)

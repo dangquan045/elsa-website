@@ -133,7 +133,7 @@
     <section class="elsa-section text-center" style="background:#f2bb4d; padding: 20px; color: white;">
 
         <h3 style="margin: 0 !important;"><strong class="free-membership">{{extra_promotion}}</strong></h3>
-        <h5 style="margin: 0; color: #f9636a"><strong>72 HOUR FLASH SALE!</strong></h5>
+        <h5 style="margin: 0; color: #f9636a"><strong>{% trans '72 HOUR FLASH SALE!'%}</strong></h5>
     </section>
     {%endif%}
 
@@ -141,10 +141,7 @@
         <div class="container">
             <div class="elsa-banner text-center">
                 <h2 class="elsa-title-1 title font-weight-bold wow fadeInDown">
-                    {% trans "Improve your spoken English"%}
-                    <br />
-                    {% trans "with"%}
-                    <span class="text-success">ELSA PRO</span>
+                    {% trans 'Improve your spoken English <br/>with <span class="text-success">ELSA PRO</span>'%}
                     {% if extra_promotion != '' %}
                     <br>
                     {% endif %}

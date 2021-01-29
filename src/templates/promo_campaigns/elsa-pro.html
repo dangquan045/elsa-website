@@ -140,7 +140,7 @@
     {%if extra_promotion != '' %}
     <section class="elsa-section text-center" style="background:#f2bb4d; padding: 20px; color: white;">
         <h3 style="margin: 0 !important;"><strong class="free-membership">{{extra_promotion}}</strong></h3>
-        <h5 style="margin: 0; color: #f9636a"><strong>72 HOUR FLASH SALE!</strong></h5>
+        <h5 style="margin: 0; color: #f9636a"><strong>{% trans '72 HOUR FLASH SALE!'%}</strong></h5>
     </section>
     {%endif%}
 
@@ -151,10 +151,7 @@
                     {% if extra_info and extra_info.header_text %}
                         {{ extra_info.header_text|safe }}
                     {% else %}
-                        {% trans "Speak Better English"%}
-                        <br />
-                        {% trans "with"%}
-                        <span class="text-success">ELSA PRO</span>
+                        {% trans 'Speak Better English <br/>with <span class="text-success">ELSA PRO</span>'%}
                         {% if extra_promotion != '' %}
                         <br>
                         {% endif %}
@@ -291,6 +288,7 @@
                                         <i class="elsa-icon icon-check"></i>
                                         {{elsa_info.number_of_lessons_format}} {% trans 'lessons'%} {% if country == 'VN'%}, 40 chủ đề{%endif%}
                                     </li>
+                                    <!-- TODO: check this -->
                                     {% if country == 'VN'%}
                                     <li>
                                         <i class="elsa-icon icon-check"></i>
@@ -432,6 +430,7 @@
 
                         <div class="description text-secondary wow fadeInUp" data-wow-delay="0.25s">
                             {% if country != 'VN'%}
+                            {% blocktrans %}
                             <p>
                                 After completing payment transaction, Elsa team would send you a confirmation email
                                 with<span class="font-weight-semibold">"activation code"</span>
@@ -443,6 +442,7 @@
                                 Please remember to check your <span class="font-weight-semibold">MAILBOX/ SPAM</span>
                                 regularly.
                             </p>
+                            {% endblocktrans %}
                             {%else%}
                             <p>Sau khi bạn hoàn tất chuyển khoản, đội ngũ ELSA sẽ email cho bạn
                                 <span class="text-danger"><span class="font-weight-semibold">trong vòng 24h</span>
@@ -477,8 +477,7 @@
                             {% if extra_info and extra_info.download_text %}
                                 {{ extra_info.download_text|safe }}
                             {% else %}
-                                {% trans "Practice your pronunciation more easily"%},<br />
-                                {% trans "100% accurately with Elsa Speak"%}
+                            {% blocktrans %}Practice your pronunciation more easily,<br />100% accurately with Elsa Speak{% endblocktrans %}
                             {% endif %}
                         </h2>
                         <div class="cta">
