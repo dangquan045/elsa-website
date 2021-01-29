@@ -310,6 +310,7 @@
 
                         <div class="description text-secondary wow fadeInUp" data-wow-delay="0.25s">
                             {% if country != 'VN'%}
+                            {% blocktrans %}
                             <p>
                                 After completing payment transaction, Elsa team would send you a confirmation email
                                 with<span class="font-weight-semibold">"activation code"</span>
@@ -321,6 +322,7 @@
                                 Please remember to check your <span class="font-weight-semibold">MAILBOX/ SPAM</span>
                                 regularly.
                             </p>
+                            {% endblocktrans %}
                             {%else%}
                             <p>Sau khi bạn hoàn tất chuyển khoản, đội ngũ ELSA sẽ email cho bạn
                                 <span class="text-danger"><span class="font-weight-semibold">trong vòng 24h</span>
@@ -355,8 +357,7 @@
                 <div class="col-12 col-md-6 d-flex align-items-center">
                     <div class="info w-100">
                         <h2 class="elsa-title-2 title font-weight-bold wow fadeInUp">
-                            {% trans "Practice your pronunciation more easily"%},<br />
-                            {% trans "100% accurately with Elsa Speak"%}
+                            {% blocktrans %}Practice your pronunciation more easily,<br />100% accurately with Elsa Speak{% endblocktrans %}
                         </h2>
                         <div class="cta">
                             <div class="row">
