@@ -1608,8 +1608,8 @@ msgstr "Daftar Sekarang"
 #: templates/vn/new_index_to_discount.html:518
 #: templates/vn/new_index_to_discount.html:732
 #: templates/vn/new_index_to_discount.html:816
-msgid "Save up to 79%% on fees today"
-msgstr "Hemat hingga 79%"
+msgid "Save up to %(discount)s%% on fees today"
+msgstr "Hemat hingga %(discount)s%%"
 
 #: templates/vn/new_index_to_discount.html:112
 #: templates/vn/new_index_to_discount.html:114
