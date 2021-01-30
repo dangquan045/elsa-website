@@ -1724,10 +1724,8 @@ msgstr "ĐĂNG KÝ NGAY"
 #: templates/vn/new_index_to_discount_affiliate_dinogo.html:572
 #: templates/vn/new_index_to_discount_affiliate_dinogo.html:786
 #: templates/vn/new_index_to_discount_affiliate_dinogo.html:870
-#, fuzzy, python-format
-#| msgid "Save up to 79%% on fees today"
-msgid "Save up to 79%% on fees today"
-msgstr "Tiết kiệm học phí tới 79% trong hôm nay"
+msgid "Save up to %(discount)s%% on fees today"
+msgstr "Tiết kiệm học phí tới %(discount)s%%  trong hôm nay"
 
 #: templates/vn/new_index_to_discount.html:125
 #: templates/vn/new_index_to_discount.html:127

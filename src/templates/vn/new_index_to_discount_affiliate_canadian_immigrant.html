@@ -120,15 +120,7 @@
 							<p class="rednote"><strong>
 								{% if "lifetime_membership" in memberships %}
 									{% if prices.discount_percent.lifetime_membership %}
-										{% if prices.discount_percent.lifetime_membership == 79 %}
-											{% trans "Save up to 79% on fees today" %}
-										{% else %}
-											{% if LANGUAGE_CODE == 'vi' %}
-											{% trans "discount" %}<span class="rate"> {{ prices.discount_percent.lifetime_membership }}%</span>
-											{% else %}
-											<span class="rate">{{ prices.discount_percent.lifetime_membership }}%</span>{% trans "discount" %}
-											{% endif %}
-										{% endif %}
+										{% blocktrans  with discount=prices.discount_percent.lifetime_membership %}Save up to {{discount}}% on fees today{% endblocktrans %}
 									{% endif %}
 								{% endif %}
 

@@ -1389,7 +1389,7 @@ msgstr "REGISTRE-SE AGORA"
 #: templates/vn/new_index_to_discount.html:732
 #: templates/vn/new_index_to_discount.html:816
 #, python-format
-msgid "Save up to 79%% on fees today"
+msgid "Save up to %(discount)s%% on fees today"
 msgstr ""
 
 #: templates/vn/new_index_to_discount.html:112
