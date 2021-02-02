@@ -203,6 +203,9 @@ class DiscountSecond:
         else:
             reduce_price = self.code.apply_discount(float(price), membership)[membership]
         print(price, reduce_price)
+        if currency.lower() == 'usd':
+            decimal_len = 2
+            return round(reduce_price, decimal_len)
         if '.' in str(price):
             decimal_len = len(str(price).rsplit('.', 1)[-1])
             return round(reduce_price, decimal_len)
@@ -212,7 +215,12 @@ class DiscountSecond:
 
     def check_price(self, amt, discount_code, currency, membership):
         new_price = self.price(discount_code, currency, membership)
-        if new_price > float(amt):
+        _amt = float(amt)
+        if '.' in str(new_price):
+            decimal_len = len(str(new_price).rsplit('.', 1)[-1])
+            _amt = round(float(amt), decimal_len)
+        # if new_price > round(float(amt), decimal_len):
+        if abs(float(new_price) - _amt) / float(new_price) > 0.01:
             return False
         return amt
 
