@@ -46,6 +46,7 @@ urlpatterns = [
     url(r'^payment/', include('elsawebsite.urls_payment')),
     url(r'^internal/', include('elsawebsite.urls_utilities')),
     url(r'^app/', include('elsawebsite.urls_account')),
+    url(r'^web-subscribes/', include('elsawebsite.urls_subscribes')),
     url(r'^covid19', include('elsawebsite.urls_covid19')),
     url(r'^auth/', include('social_django.urls', namespace='social')),
     # url(r"^inf$", landing_views.LandingPageDiscount.as_view(), name="inf"),

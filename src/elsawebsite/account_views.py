@@ -11,7 +11,6 @@ from django.utils.translation import ugettext_lazy
 
 logger = logging.getLogger(__name__)
 
-
 sorry_message = ugettext_lazy('Service is not available! We are sorry for this inconvenient. Please try again later.')
 not_found_message = ugettext_lazy('Sorry, we can not find your account, please try again later!')
 
@@ -46,7 +45,7 @@ def redeem(request, voucher, user_ip, session_token, country=''):
         logger.exception(f'Redeem Voucher with voucher: {voucher} fail to request voucher server {headers}')
         session_context['error'] = sorry_message
         return render(request, template_redeem, session_context)
-    logger.info(f'Redeem Voucher with voucher: {VOUCHER_URL} {voucher} - header: {headers} - reponse: {response.text} {response.status_code}')
+    logger.info(f'Redeem Voucher with voucher: {VOUCHER_URL} {voucher} - header: {headers} - response: {response.text} {response.status_code}')
     if 200 <= response.status_code < 300:
         # if response.status_code == 202:
         return render(request, 'pages/results.html', {
@@ -73,7 +72,7 @@ def redeem(request, voucher, user_ip, session_token, country=''):
             error = f'Bạn đã kích hoạt một mã miễn phí gần đây, không thể kích hoạt thêm' if country == 'VN' \
                 else f"Sorry, you already redeem a free voucher recently, you can not redeem more"
         if 'depleted' in error:
-            error = f'Mã kích hoạt {voucher} không chính xác hoặc đã hết hạn' if country == 'VN'\
+            error = f'Mã kích hoạt {voucher} không chính xác hoặc đã hết hạn' if country == 'VN' \
                 else f"Invalid Code or expired {voucher}"
         elif 'already' in error:
             if country == 'VN':
@@ -139,6 +138,9 @@ class LoginView(View):
         template_login, _ = self.get_template()
         return render(request, template_login, {'error': message, **self.captcha_context})
 
+    def after_login(self, request, template, context):
+        return render(request, template, context)
+
     @ratelimit(key='ip', method='POST', rate=settings.DEFAULT_LIMIT_RATE, block=True)
     def post(self, request):
         set_lang(request, self.lang)
@@ -152,7 +154,6 @@ class LoginView(View):
         facebook_token = request.POST.get('facebook_token')
         country = self.country
         _, template_redeem = self.get_template()
-
         # user_ip based on utils/throttling.py
         user_ip = real_ip(request)
         if not self.check_capcha(request):
@@ -165,6 +166,7 @@ class LoginView(View):
         else:
             LOGIN_URL = settings.APP_LOGIN_URL
             TOKEN = settings.PRODUCTION_TOKEN
+
         headers = {
             "x-access-token": TOKEN,
             "X-Forwarded-For": user_ip,
@@ -199,8 +201,10 @@ class LoginView(View):
                 session_context = {"server": server, "session_token": session_token}
                 if voucher != "":
                     return redeem(request, voucher, user_ip, session_token, country=country)
+                # TODO: customize to reused
                 # render redeem form after login
-                return render(request, template_redeem, session_context)
+                # return render(request, template_redeem, session_context)
+                return self.after_login(request, template=template_redeem, context=session_context)
             except:
                 logger.exception('Login return empty session')
                 return redirect('login')
@@ -347,7 +351,7 @@ def resetPassword(request):
             backend_notification(PASSWORD_RESET_URL, response.status_code)
             # return defaults.server_error(request, template_name='500.html')
             return render(request, template_login,
-                      {"error": sorry_message})
+                          {"error": sorry_message})
         else:  # or response.status_code == 404
             error = 'Địa chỉ email không chính xác' if country == 'VN' else 'Invalid Email Address'
             return render(request, template_login, {"error": error})
@@ -373,8 +377,8 @@ class ResetPassView(View):
 
         TOKEN = settings.PRODUCTION_TOKEN
         headers = {"x-access-token": TOKEN,
-                                        "X-Forwarded-For": user_ip,
-                                        "cf-connecting-ip": user_ip}
+                   "X-Forwarded-For": user_ip,
+                   "cf-connecting-ip": user_ip}
         data = {
             "hash": hash,
             "password": password

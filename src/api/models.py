@@ -914,3 +914,29 @@ class OrderVAT(ElsaModel):
             return cls.objects.get(crm_id=crm_id)
         except cls.DoesNotExist:
             return None
+
+
+class Subscription(ElsaModel):
+    id = models.CharField(max_length=36, primary_key=True)
+    voucher_code = models.CharField(max_length=24, null=True, blank=True)
+    email = models.CharField(max_length=200, null=True, blank=True)
+    session_token = models.CharField(max_length=250, null=True, blank=True)
+    reason = models.TextField(null=True, blank=True)
+    is_success = models.BooleanField(default=False)
+
+    def __str__(self):
+        if self.id:
+            return self.id
+        return None
+
+    def get_voucher(self):
+        if self.voucher_code:
+            return self.voucher_code
+        return None
+
+    @classmethod
+    def update_or_create(cls, **kwargs):
+        try:
+            return cls.objects.update_or_create(defaults=kwargs, id=kwargs.get('id', ''))
+        except IntegrityError:
+            return None

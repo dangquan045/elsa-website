@@ -1,0 +1,105 @@
+{% load static %}
+{% load humanize %}
+{% load ui_filters %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel='stylesheet' href="{% static "assets/vn/web_subscribes/css/process.css" %}">
+    {#        <link rel='stylesheet' id='wp-pagenavi-css'  href='https://vn-stag.elsaspeak.com/wp-content/plugins/wp-pagenavi/pagenavi-css.css?ver=2.70' type='text/css' media='all' />#}
+    <link rel='stylesheet' id='bootstrap-css' href='{% static "assets/vn/web_subscribes/css/bootstrap.css" %}'
+          type='text/css' media='all'/>
+    <link rel='stylesheet' id='fontawesome-css' href='{% static "assets/vn/web_subscribes/css/font-awesome.min.css" %}'
+          type='text/css' media='all'/>
+    <link rel='stylesheet' id='font_style-css' href='{% static "assets/vn/web_subscribes/fonts/font-custom.css" %}'
+          type='text/css' media='all'/>
+    <link rel='stylesheet' id='google_font-css'
+          href='https://fonts.googleapis.com/icon?family=Material+Icons&#038;display=swap&#038;ver=5.4.2'
+          type='text/css' media='all'/>
+    <link rel='stylesheet' id='aos-css' href='{% static "assets/vn/web_subscribes/css/aos.css" %}' type='text/css'
+          media='all'/>
+    <link rel='stylesheet' id='swiper-css' href='{% static "assets/vn/web_subscribes/css/swiper-bundle.min.css" %}'
+          type='text/css' media='all'/>
+    <link rel='stylesheet' id='header-style-css' href='{% static "assets/vn/web_subscribes/css/header.css" %}'
+          type='text/css' media='all'/>
+    <link rel='stylesheet' id='footer-style-css' href='{% static "assets/vn/web_subscribes/css/footer.css" %}'
+          type='text/css' media='all'/>
+    <link rel='stylesheet' id='global-style-css' href='{% static "assets/vn/web_subscribes/css/style.css" %}'
+          type='text/css' media='all'/>
+    <link rel='stylesheet' id='popup-payment-style-css' href='{% static "assets/vn/web_subscribes/css/popup.css" %}'
+          type='text/css' media='all'/>
+    <link rel='stylesheet' id='contact_page-css' href='{% static "assets/vn/web_subscribes/css/contact-page.css" %}'
+          type='text/css' media='all'/>
+    {#        <script type="bde24aedabe6b34696f816a1-text/javascript" src='https://vn-stag.elsaspeak.com/wp-content/themes/elsa-tot/library/jquery/jquery-3.2.1.js?ver=3.2.1'></script>#}
+    <title>Web Subscribe</title>
+</head>
+<body>
+<div class="page-header">
+    <a id="logo-header-elsa-atag" href="https://vn.elsaspeak.com">
+        <img id="logo-header-elsa" src="https://vn.elsaspeak.com/wp-content/uploads/2020/09/LOGO-ELSA.svg"
+             alt="ELSA Speak"></a>
+    <div style="font-size: 17px;">Đăng ký</div>
+</div>
+<hr>
+<div class="main">
+    <div class="container">
+        <div class="process">
+            <picture>
+                <source srcset="https://vn-stag.elsaspeak.com/wp-content/themes/theme_web_subcribes/images/processmb.svg"
+                        media="(max-width: 767px)">
+                <img src="https://vn-stag.elsaspeak.com/wp-content/themes/theme_web_subcribes/images/process.svg"
+                     alt="">
+            </picture>
+        </div>
+        <div class="title">
+            <h2>Chào mừng bạn đã quay trở lại!</h2>
+            <h2>Đăng ký tài khoản ELSA thật đơn giản.</h2>
+        </div>
+        <div id="login-box" class="col-md-12">
+            <form id="login-form" class="form" action="/web-subscribes/process" method="post">
+                <div class="form-group">
+                    <input type="hidden" name="voucher" id="voucher">
+                    <input type="hidden" class="server" name="server">
+                    <input type="email" placeholder="Email" class="form-control" id="email" name="email"
+                           required="required" autofocus autocomplete="off">
+                    <input type="password" placeholder="Mật Khẩu" name="password" id="password" class="form-control"
+                           required="required">
+                </div>
+                <p class="text-center">{{ error }}</p>
+                <div class="form-group" style="padding-top: 40px;">
+                    <button class="continue" id="login-btn">Tiếp tục</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Javascript -->
+<script src={% static "assets/js/jquery-1.11.1.min.js" %}></script>
+<script src="https://cdn.rawgit.com/nnattawat/flip/master/dist/jquery.flip.min.js"></script>
+<script src={% static "assets/bootstrap/js/bootstrap.min.js" %}></script>
+<script type="text/javascript">
+    $('#login-form').bind('submit', function (e) {
+        var button = $('#login-btn');
+
+        // Disable the submit button while evaluating if the form should be submitted
+        button.prop('disabled', true);
+        button.button('loading');
+        var valid = true;
+
+        // TODO: Do stuff (validations, etc) here and set
+        // "valid" to false if the validation fails
+
+        if (!valid) {
+            // Prevent form from submitting if validation failed
+            e.preventDefault();
+
+            // Reactivate the button if the form was not submitted
+            button.prop('disabled', false);
+            button.button('reset');
+        }
+    });
+</script>
+</body>
+</html>

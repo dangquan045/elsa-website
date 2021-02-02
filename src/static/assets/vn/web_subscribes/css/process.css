@@ -1,0 +1,94 @@
+html {
+    margin: 0;
+    padding: 0;
+    font-size: 62.5%;
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    background: #fff;
+    line-height: 1;
+    margin: 0;
+    padding: 0 0 0 0;
+    font-family: 'Open Sans', Calibri, Geneva, sans-serif;
+    color: #000;
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+    font-size: 14px;
+}
+.process{
+    text-align: center;
+    padding: 30px 0 30px 0;
+}
+.title{
+    text-align: center;
+    padding: 13px;
+}
+.title h2{
+    font-size: 30px;
+	font-weight: 600;
+}
+
+input#password, input#email {
+    height: 80px;
+    width: 360px;
+    background-color: rgb(247, 247, 247);
+    border-radius: 5px;
+    margin-bottom: 10px;
+    border: 1px solid transparent;
+    font-size: 18px;
+    padding: 20px;
+}
+#login-form{
+    width: 360px;
+    margin: auto;
+}
+#login-box{
+    text-align: center;
+}
+.continue{
+    font-size: 18px;
+    border-radius: 30px;
+    padding: 20px 130px 20px 120px;
+    color: #fff;   
+    background: linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%);
+    border: none;
+}
+@media screen and (max-width: 767px){
+    .title h2 {
+        font-size: 23px;
+		font-weight: 600;
+    }
+    @media(max-width:414px){
+        .title h2 {
+            font-size: 20px;
+			font-weight: 600;
+        }
+    }
+    @media (max-width: 375px){
+        .title h2 {
+            font-size: 18px;
+			font-weight: 600;
+        }
+        .form-group{
+            margin-right: 4rem;
+        }
+        input#password, input#email, input#password1 {
+            height: 80px;
+            width: 320px;
+            background-color: rgb(247, 247, 247);
+            border-radius: 5px;
+            margin-bottom: 10px;
+            border: 1px solid transparent;
+            font-size: 18px;
+            padding: 20px;
+        }
+		#register-link{
+			margin-right: 55px;
+		}
+    }
+  }
+  
