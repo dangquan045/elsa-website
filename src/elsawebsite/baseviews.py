@@ -22,15 +22,14 @@ from discount.models import DiscountCode
 from elsawebsite.discount_plan import DiscountFirst, DiscountSecond, BUY1GET1, PACKAGES
 from elsawebsite.utils import email
 from elsawebsite.utils import s3
-from elsawebsite.utils.notification import backend_notification
 from elsawebsite.utils.province import VN_PROVINCES
 from elsawebsite.utils.redis import mem_cache as EXCHANGE_CRM_MEM
 from helper import profile as pf
 from zohoelsa.models import Leads, LeadsFake
+from .account_views import handle_redeem
 from .exception import *
 from .utils import gsheet, zoho, payment_portal, discount, interval, voucher_util
 from .utils.affiliate_tracking import Affiliate
-from .account_views import redeem, handle_redeem
 
 reader = GeoIP2(settings.GEOIP_PATH)
 
@@ -284,7 +283,11 @@ class BasePaymentView(BaseView, s3.Converter):
                 if response is None:
                     Subscription.update_or_create(reason='Service is not available', id=data.id)
                 elif 200 <= response.status_code < 300:
-                    Subscription.update_or_create(is_success=True, voucher_code=voucher_code, reason='', id=data.id)
+                    Subscription.update_or_create(is_success=True,
+                                                  voucher_code=voucher_code,
+                                                  reason='',
+                                                  session_token='',
+                                                  id=data.id)
                 else:
                     logger.info(f'Subscription Failed [{response.status_code}] {response.text}')
                     reason = f'text: {response.text} - status_code {response.status_code}'

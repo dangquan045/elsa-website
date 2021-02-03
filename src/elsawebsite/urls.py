@@ -178,17 +178,11 @@ class AccountRedirectView(MyRedirectView):
         return f'/app{self.request.get_full_path()}'
 
 
-class SubscriptionRedirectView(MyRedirectView):
-    def get_redirect_url(self, *args, **kwargs):
-        return f'/subscribes{self.request.get_full_path()}'
-
-
 all_current_influencer = r"^aesla$|^maxip$|^cleversun$|^apc$|^asemlink$|^americanaccentcourse$|^ayni$|^bacduong$|^brazil$|^betteryou$|^chinguyen$|^choimirai$|^cindy$|^congbui$|^coquynh$|^dreamplex$|^ee$|^phil$|^eccyl$|^englishvlog$|^fptday$|^habac$|^haotruong$|^hienho$|^hoavan$|^hoctienganhnhanh$|^hoctienganhtrondoi$|^hotrovietluan$|^ieltsphucnguyen$|^idp$|^kennyn$|^khuyenhoc$|^kinyuunikki$|^kevinkien$|^lekhamart$|^learnwithtom$|^makeeasieryourlearning$|^mailam$|^mikaringojuice$|^moonesl$|^mynguyen$|^ngocbach$|^ngotongminhdat$|^nhitran$|^nikpeachey$|^openm$|^phatnguyen$|^santabanta$|^tienganhcothuy$|^techboxhindi$|^seanlaurence$|^sg$|^son$|^speakenglishfluently$|^talk2misslan$|^tienganhsieutoc$|^thaidinh$|^thanhlam$|^thaynamtienganh$|^tofluency$|^trangdang$|^trucquynh$|^triangleEnglish$|^tuhocIELTS9$|^clbsv$|^tu-hoc-noi-chuan-giong-my$|^tuvungcotloi$|^ucan$|^vacc2017$|^wao$|^welevn$|^willielts$|^hoclieumo$|^weblio$"
 all_current_promo = r"^seac$|^yournextu$|^appspecialnpl$|^appspecialnph$|^testappspecial$|^xmasspecial$|^appspecial$|^appspecial-cd3$|^appspecial-cd4$|^ceospecial$|^day7special$|^emailspecial$|^erg$|^holidayspecial$|^fbspecial$|^press$|^welcomespecial$|^welcomespecial-en$|^fbinbox|^appspecial-vn$|^ceospecial-vn$|^day7special-vn$|^elsasupersale-vn$|^emailspecial-vn$|^fbspecial-vn$|^holidaySpecial-vn$|^vipdeal-vn$|^e-e-learning$|^appspecial-en$|^ceospecial-en$|^day7special-en$|^emailspecial-en$|^falldeal$|^fbspecial-en$|^holidaySpecial-en$|^vipdeal$|^specialdeal$"
 all_current_payment = r"^momo-fix$|^payoo-fix$|^get-momo-url$|^get-payoo-form|^new-payment/thank-you/momo|^paypal1$|^new-payment/thank-you/paypal|^new-payment/thank-you/payoo|^quantity-payment|^payment$|^new-payment$|^new-payment-sendo$|^payment-noncod$|^payment-lead/(.*)$|^payment-deal/(.*)$|^ajax-payment|^ajax-global-lead|^ajax-check-lead|^check-payment|^validate-payment|^new-payment-discount$|^check-discount$|^check-discount-multi$|^check-discount-paypal$"
 all_current_internal = r"^zoho$|^giaohang$|^statistics|^check-lead|^ajax-filters|^redirect-view|^logit|^googlec7e62fe3a5ce64c9.html$|^googlec54ae7914c848522$"
 all_app_related = r"^account$|^login$|^passwordReset$|^reset-password$|^redeem$|^kichhoat$|^signup$"
-all_subscription_related = r"^process$|^package$|^signup$"
 
 urlpatterns += [
     # INFLUENCERS  -----------------------------------------------------------------------------------------------------
@@ -201,6 +195,4 @@ urlpatterns += [
     url(all_current_internal, InternalRedirectView.as_view()),
     # ACCOUNT  ---------------------------------------------------------------------------------------------------------
     url(all_app_related, AccountRedirectView.as_view()),
-    # SUBSCRIPTION  ----------------------------------------------------------------------------------------------------
-    url(all_subscription_related, SubscriptionRedirectView.as_view()),
 ]
