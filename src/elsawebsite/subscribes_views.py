@@ -30,8 +30,8 @@ class ProcessView(LoginView, BaseLandingView):
         # context['phone'] = request.POST.get('phone')
         context['name'] = request.POST.get('name')
         context['discount_code'] = 'SUBSCRIPT'
-        context['lead_source'] = 'web-subscribes'
-        context['web_tracking_lead_source'] = 'web-subscribes'
+        context['lead_source'] = 'subscribes'
+        context['web_tracking_lead_source'] = 'subscribes'
         logger.info(f"Subscription Process: {context}")
         return render(request, template, context)
 

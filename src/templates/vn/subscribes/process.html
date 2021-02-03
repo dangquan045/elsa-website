@@ -203,7 +203,7 @@
             -->
             <!-- facebook login -->
             <!-- email login -->
-            <form id="login-form" class="form" action="/web-subscribes/process" method="post">
+            <form id="login-form" class="form" action="/subscribes/process" method="post">
                 <div class="form-group">
                     <input type="hidden" name="voucher" id="voucher">
                     <input type="hidden" class="server" name="server">
@@ -347,7 +347,7 @@
 
         $.ajax({
             type: "POST",
-            url: '/web-subscribes/signup',
+            url: '/subscribes/signup',
             data: {
                 name: name,
                 email: email,
