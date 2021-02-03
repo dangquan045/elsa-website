@@ -1,0 +1,557 @@
+{% load static %}
+{% load humanize %}
+{% load ui_filters %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel='stylesheet' href="{% static "assets/vn/web_subscribes/css/package.css" %}">
+    <link rel='stylesheet' id='bootstrap-css' href='{% static "assets/vn/web_subscribes/css/bootstrap.css" %}'
+          type='text/css' media='all'/>
+    <link rel='stylesheet' id='fontawesome-css' href='{% static "assets/vn/web_subscribes/css/font-awesome.min.css" %}'
+          type='text/css' media='all'/>
+    <link rel='stylesheet' id='font_style-css' href='{% static "assets/vn/web_subscribes/fonts/font-custom.css" %}'
+          type='text/css' media='all'/>
+    <link rel='stylesheet' id='google_font-css'
+          href='https://fonts.googleapis.com/icon?family=Material+Icons&#038;display=swap&#038;ver=5.4.2'
+          type='text/css' media='all'/>
+    <link rel='stylesheet' id='aos-css' href='{% static "assets/vn/web_subscribes/css/aos.css" %}' type='text/css'
+          media='all'/>
+    <link rel='stylesheet' id='swiper-css' href='{% static "assets/vn/web_subscribes/css/swiper-bundle.min.css" %}'
+          type='text/css' media='all'/>
+    <link rel='stylesheet' id='header-style-css' href='{% static "assets/vn/web_subscribes/css/header.css" %}'
+          type='text/css' media='all'/>
+    <link rel='stylesheet' id='footer-style-css' href='{% static "assets/vn/web_subscribes/css/footer.css" %}'
+          type='text/css' media='all'/>
+    <link rel='stylesheet' id='global-style-css' href='{% static "assets/vn/web_subscribes/css/style.css" %}'
+          type='text/css' media='all'/>
+    <link rel='stylesheet' id='popup-payment-style-css' href='{% static "assets/vn/web_subscribes/css/popup.css" %}'
+          type='text/css' media='all'/>
+    <link rel='stylesheet' id='contact_page-css' href='{% static "assets/vn/web_subscribes/css/contact-page.css" %}'
+          type='text/css' media='all'/>
+    <title>Web Subscribe</title>
+</head>
+<body>
+<div class="page-header">
+    <a id="logo-header-elsa-atag" href="https://vn.elsaspeak.com">
+        <img id="logo-header-elsa" src="https://vn.elsaspeak.com/wp-content/uploads/2020/09/LOGO-ELSA.svg"
+             alt="ELSA Speak"></a>
+    <div style="font-size: 17px;"><a href="/subscribes/process" id="myBtn">Đăng xuất</a></div>
+</div>
+<hr>
+<div class="main">
+    <div class="container">
+        <div class="process">
+            <picture>
+                <source srcset="https://vn-stag.elsaspeak.com/wp-content/themes/theme_web_subcribes/images/processmb.svg"
+                        media="(max-width: 767px)">
+                <img src="https://vn-stag.elsaspeak.com/wp-content/themes/theme_web_subcribes/images/process2.svg"
+                     alt="">
+            </picture>
+        </div>
+        <div class="title">
+            <h2>Chọn gói dịch vụ phù hợp với bạn</h2>
+        </div>
+        <div class="simpleContainer" data-transitioned-child="true">
+            <div class="centerContainer narrowCenterContainer"
+                 style="display: block; transform: none; opacity: 1; transition-duration: 250ms;">
+                <div class="planFormContainer" data-uia="form-plan-selection">
+                    <div class="container goi">
+                        <div class="planGrid planGrid--has3Plans" data-uia="plan-grid">
+                            <div class="planGrid__header">
+                                <div class="planGrid__selector planGrid__planSelector  ">
+                                    <span class="planGrid__selectorDescription"
+                                          id="planGrid_planChoice_description"></span>
+                                    <label class="planGrid__selectorChoice planGrid__planChoice A btn-package "
+                                           data-index="1">
+                                        <input type="radio" name="planChoice"
+                                               class="planGrid__selectorInput planGrid__planInput">
+                                        <span class="planGrid__selectorLabel planGrid__planLabel g6t "
+                                              id="pg6t">6 tháng</span>
+                                    </label>
+                                    <label class="planGrid__selectorChoice planGrid__planChoice A  btn-package"
+                                           data-index="2" style="margin-left: 20px;">
+                                        <input type="radio" name="planChoice"
+                                               class="planGrid__selectorInput planGrid__planInput">
+                                        <span class="planGrid__selectorLabel planGrid__planLabel g1n"
+                                              id="pg1n">1 năm</span>
+                                    </label>
+                                    <label class="planGrid__selectorChoice planGrid__planChoice A  btn-package"
+                                           data-index="3" style="margin-left: 20px;">
+                                        <input type="radio" name="planChoice"
+                                               class="planGrid__selectorInput planGrid__planInput">
+                                        <span class="planGrid__selectorLabel planGrid__planLabel g2n"
+                                              id="pg2n">2 năm</span>
+                                    </label>
+                                    <label class="planGrid__selectorChoice planGrid__planChoice A btn-package"
+                                           data-index="4" style="margin-left: 30px;">
+                                        <input type="radio" name="planChoice"
+                                               class="planGrid__selectorInput planGrid__planInput">
+                                        <span class="planGrid__selectorLabel planGrid__planLabel gtd " id="pgtd">Trọn đời</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <table class="planGrid__featureTable">
+                                <tbody class="planGrid__featureTableBody">
+                                <tr role="row" class="planGrid__featureTableRow planGrid__featureTableRow--planPrice">
+                                    <td class="planGrid__cell planGrid__featureCell">Giá gói ELSA Pro</td>
+                                    <td class="planGrid__cell planGrid__cell--isSelected planGrid__stringCell X">
+                                        <div class="price">
+                                            <!-- <del style="color:red;text-decoration: none;"><b style="font-size:14px;">Giá Early Bird</b></del> -->
+                                            <ins style="font-weight: 700;text-decoration: none; white-space: nowrap;">
+                                                {{ prices.discount_prices.six_months_credit|intcomma:False|currency:prices.currency }}
+                                            </ins>
+                                        </div>
+                                    </td>
+
+                                    <td class="planGrid__cell planGrid__stringCell Y">
+                                        <div class="price">
+                                            <!-- <del  >989.000&nbsp;₫</del> -->
+                                            <ins style="font-weight: 700;text-decoration: none; white-space: nowrap;">
+                                                {{ prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }}
+                                            </ins>
+                                        </div>
+                                    </td>
+                                    <td class="planGrid__cell planGrid__stringCell Z">
+                                        <div class="price">
+                                            <!-- <del  >1.978.000&nbsp;₫</del> -->
+                                            <ins style="font-weight: 700;text-decoration: none; white-space: nowrap;">
+                                                {{ prices.discount_prices.two_years_credit|intcomma:False|currency:prices.currency }}
+                                            </ins>
+                                        </div>
+                                    </td>
+                                    <td class="planGrid__cell planGrid__stringCell T">
+                                        <div class="price">
+                                            <!-- <del  >9.125.000&nbsp;₫</del> -->
+                                            <ins style="font-weight: 700; text-decoration: none; white-space: nowrap;">
+                                                {{ prices.discount_prices.lifetime_membership|intcomma:False|currency:prices.currency }}
+                                            </ins>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr role="row" class="planGrid__featureTableRow planGrid__featureTableRow--noField">
+                                    <td class="planGrid__cell planGrid__featureCell">Từ điển ELSA</td>
+                                    <td class="planGrid__cell planGrid__cell--isSelected planGrid__booleanCell X">
+                                        <span class="planGrid__booleanIcon" aria-hidden="true">
+                                            <svg id="thin-check" viewBox="0 0 26 26"
+                                                 class="planGrid__booleanGraphic planGrid__booleanGraphic--isCheck"
+                                                 focusable="false">
+                                                <path d="M9.19 22.892L.5 14.198l1.232-1.233 7.236 7.24L23.793.516l1.38 1.04L9.19 22.892"></path>
+                                            </svg>
+                                        </span>
+                                    </td>
+                                    <td class="planGrid__cell planGrid__booleanCell Y">
+                                        <span class="planGrid__booleanIcon" aria-hidden="true">
+                                            <svg id="thin-check" viewBox="0 0 26 26"
+                                                 class="planGrid__booleanGraphic planGrid__booleanGraphic--isCheck"
+                                                 focusable="false">
+                                                <path d="M9.19 22.892L.5 14.198l1.232-1.233 7.236 7.24L23.793.516l1.38 1.04L9.19 22.892"></path>
+                                            </svg>
+                                        </span>
+                                    </td>
+                                    <td class="planGrid__cell planGrid__booleanCell Z">
+                                        <span class="planGrid__booleanIcon" aria-hidden="true">
+                                            <svg id="thin-check" viewBox="0 0 26 26"
+                                                 class="planGrid__booleanGraphic planGrid__booleanGraphic--isCheck"
+                                                 focusable="false">
+                                                <path d="M9.19 22.892L.5 14.198l1.232-1.233 7.236 7.24L23.793.516l1.38 1.04L9.19 22.892"></path>
+                                            </svg>
+                                        </span>
+                                    </td>
+                                    <td class="planGrid__cell planGrid__booleanCell T">
+                                        <span class="planGrid__booleanIcon" aria-hidden="true">
+                                            <svg id="thin-check" viewBox="0 0 26 26"
+                                                 class="planGrid__booleanGraphic planGrid__booleanGraphic--isCheck"
+                                                 focusable="false">
+                                                <path d="M9.19 22.892L.5 14.198l1.232-1.233 7.236 7.24L23.793.516l1.38 1.04L9.19 22.892"></path>
+                                            </svg>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr role="row" class="planGrid__featureTableRow planGrid__featureTableRow--noField">
+                                    <td class="planGrid__cell planGrid__featureCell">Nội dung bài học cập nhật liên
+                                        tục
+                                    </td>
+                                    <td class="planGrid__cell planGrid__cell--isSelected planGrid__booleanCell X">
+                                        <span class="planGrid__booleanIcon" aria-hidden="true">
+                                            <svg id="thin-check" viewBox="0 0 26 26"
+                                                 class="planGrid__booleanGraphic planGrid__booleanGraphic--isCheck"
+                                                 focusable="false">
+                                                <path d="M9.19 22.892L.5 14.198l1.232-1.233 7.236 7.24L23.793.516l1.38 1.04L9.19 22.892"></path>
+                                            </svg>
+                                        </span>
+                                    </td>
+                                    <td class="planGrid__cell planGrid__booleanCell Y">
+                                        <span class="planGrid__booleanIcon" aria-hidden="true">
+                                            <svg id="thin-check" viewBox="0 0 26 26"
+                                                 class="planGrid__booleanGraphic planGrid__booleanGraphic--isCheck"
+                                                 focusable="false">
+                                                <path d="M9.19 22.892L.5 14.198l1.232-1.233 7.236 7.24L23.793.516l1.38 1.04L9.19 22.892"></path>
+                                            </svg>
+                                        </span>
+                                    </td>
+                                    <td class="planGrid__cell planGrid__booleanCell Z">
+                                        <span class="planGrid__booleanIcon" aria-hidden="true">
+                                            <svg id="thin-check" viewBox="0 0 26 26"
+                                                 class="planGrid__booleanGraphic planGrid__booleanGraphic--isCheck"
+                                                 focusable="false">
+                                                <path d="M9.19 22.892L.5 14.198l1.232-1.233 7.236 7.24L23.793.516l1.38 1.04L9.19 22.892"></path>
+                                            </svg>
+                                        </span>
+                                    </td>
+                                    <td class="planGrid__cell planGrid__booleanCell T">
+                                        <span class="planGrid__booleanIcon" aria-hidden="true">
+                                            <svg id="thin-check" viewBox="0 0 26 26"
+                                                 class="planGrid__booleanGraphic planGrid__booleanGraphic--isCheck"
+                                                 focusable="false">
+                                                <path d="M9.19 22.892L.5 14.198l1.232-1.233 7.236 7.24L23.793.516l1.38 1.04L9.19 22.892"></path>
+                                            </svg>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr role="row" class="planGrid__featureTableRow planGrid__featureTableRow--planPrice">
+                                    <td class="planGrid__cell planGrid__featureCell">Thời gian học</td>
+                                    <td class="planGrid__cell planGrid__cell--isSelected planGrid__stringCell X">
+                                        <div class="price">
+                                            <!-- <del style="color:red;text-decoration: none;"><b style="font-size:14px;">Giá Early Bird</b></del> -->
+                                            <ins style="font-weight: 700;text-decoration: none;">6 tháng</ins>
+                                        </div>
+                                    </td>
+
+                                    <td class="planGrid__cell planGrid__stringCell Y">
+                                        <div class="price">
+                                            <!-- <del  >989.000&nbsp;₫</del> -->
+                                            <ins style="font-weight: 700;text-decoration: none;">1 năm</ins>
+                                        </div>
+                                    </td>
+                                    <td class="planGrid__cell planGrid__stringCell Z">
+                                        <div class="price">
+                                            <!-- <del  >1.978.000&nbsp;₫</del> -->
+                                            <ins style="font-weight: 700;text-decoration: none;">2 năm</ins>
+                                        </div>
+                                    </td>
+                                    <td class="planGrid__cell planGrid__stringCell T">
+                                        <div class="price">
+                                            <!-- <del  >9.125.000&nbsp;₫</del> -->
+                                            <ins style="font-weight: 700; text-decoration: none;">Không giới hạn</ins>
+                                        </div>
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="layoutmb">
+                <div class="container">
+                    <div class="sixmonth a1 styleMobile btn-package" data-index="1">
+                        <h4 style="text-align: left;font-size: 17px; ">6 tháng</h4st>
+                            <div class="price" style="text-align: right;margin-top: -15px;font-size: 15px;">
+                                <!-- <del style="color:red;text-decoration: none;padding-bottom: 11px;"><b >Giá Early Bird</b></del> <br> -->
+                                <ins style="padding-bottom: 51px;font-weight: 700;text-decoration: none;">
+                                    {{ prices.discount_prices.six_months_credit|intcomma:False|currency:prices.currency }}
+                                </ins>
+                            </div>
+                    </div>
+                    <div class="oneyear a1 styleMobile  btn-package" data-index="2">
+                        <h4 style="text-align: left;font-size: 17px;">1 năm</h4>
+                        <div class="price" style="text-align: right;margin-top: -15px;font-size: 15px;">
+                            <!-- <del style="padding-bottom: 11px;">989.000 Đ</del> <br> -->
+                            <ins style="padding-bottom: 51px;font-weight: 700;text-decoration: none;">
+                                {{ prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }}
+                            </ins>
+                        </div>
+                        <!-- <div class="flagg"> <span class="giamgiamb" style="-webkit-transform: rotate(45deg);">-10%</span></div> -->
+                    </div>
+                    <div class="twoyears a1 styleMobile btn-package" data-index="3">
+                        <h4 style="text-align: left;font-size: 17px;">2 năm</h4>
+                        <div class="price" style="text-align: right;margin-top: -15px;font-size: 15px;">
+                            <!-- <del style="padding-bottom: 11px;">1.978.000 Đ</del> <br> -->
+                            <ins style="padding-bottom: 51px;font-weight: 700;text-decoration: none;">
+                                {{ prices.discount_prices.two_years_credit|intcomma:False|currency:prices.currency }}
+                            </ins>
+                        </div>
+                        <!-- <div class="flagg"> <span class="giamgiamb"  style="-webkit-transform: rotate(45deg);">-29%</span></div> -->
+                    </div>
+                    <div class="lifetime a1 styleMobile btn-package" data-index="4">
+                        <h4 style="text-align: left;font-size: 17px; ">Trọn đời</h4>
+                        <div class="price" style="text-align: right;margin-top: -15px;font-size: 15px;">
+
+                            <ins style="padding-bottom: 51px;font-weight: 700;text-decoration: none;">
+                                {{ prices.discount_prices.lifetime_membership|intcomma:False|currency:prices.currency }}
+                            </ins>
+                        </div>
+                        <!-- <div class="flag_1mb"> <span class="giamgiamb"  >Nhập mã XMAS20</span></div> -->
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+        <div class="form-group" style="padding-top: 40px;text-align: center;">
+            <form action="/subscribes/package" class="form" method="post" id="package-form">
+                <input type="hidden" name="session_token" value={{ session_token }}>
+                <input type="hidden" name="membership" id="package">
+                <input type="hidden" name="discount_code" value="{{ discount_code }}">
+                <input type="hidden" name="lead_source" value="{{ lead_source }}">
+                <input type="hidden" name="currency" value="vnd">
+                <input type="hidden" name="web_tracking_lead_source" value="{{ web_tracking_lead_source|default:''}}">
+                <input type="hidden" name="utm_source" value="{{ utm_source }}">
+                <input type="hidden" name="email" value="{{ email }}">
+                <input type="hidden" name="record_id" id="record_id" value="">
+                <div class="form-group">
+                    <input type="text" maxlength="100" placeholder="Tên của bạn" class="form-control" name="name"
+                           required="required">
+                    <input value="" name="phone" maxlength="100" type="text" required="required" class="form-control"
+                           placeholder="Số điện thoại">
+                </div>
+                <div class="text-center" id="package-err" style="font-size: 18px; color: red;"></div>
+                <div class="form-group" style="text-align: center; margin-top: 20px;">
+                    <button class="continue" id="package-btn">Tiếp tục</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Javascript -->
+<script src={% static "assets/js/jquery-1.11.1.min.js" %}></script>
+<script src="https://cdn.rawgit.com/nnattawat/flip/master/dist/jquery.flip.min.js"></script>
+<script src={% static "assets/bootstrap/js/bootstrap.min.js" %}></script>
+<script type="text/javascript">
+    // Desktop
+    var btn = document.getElementsByClassName("A");
+    for (let i = 0; i < btn.length; i++) {
+        var item = btn[i];
+        item.addEventListener('click', function () {
+            for (let j = 0; j < 5; j++) {
+                if (i === 0) {
+                    console.log("a");
+                    document.getElementById('package').value = 'six_months_credit';
+                    document.getElementsByClassName("planGrid__planLabel")[0].style.opacity = 1;
+                    document.getElementsByClassName("planGrid__planLabel")[1].style.opacity = 0.5;
+                    document.getElementsByClassName("planGrid__planLabel")[2].style.opacity = 0.5;
+                    document.getElementsByClassName("planGrid__planLabel")[3].style.opacity = 0.5;
+                    if (document.getElementsByClassName("X")[j]) {
+                        document.getElementsByClassName("X")[j].style.fill = " #7471F6";
+                        document.getElementsByClassName("X")[j].style.color = "  #7471F6";
+                    }
+                    if (document.getElementsByClassName("Y")[j]) {
+                        document.getElementsByClassName("Y")[j].style.fill = "#222326";
+                        document.getElementsByClassName("Y")[j].style.color = "#222326";
+                    }
+                    if (document.getElementsByClassName("Z")[j]) {
+                        document.getElementsByClassName("Z")[j].style.fill = "#222326";
+                        document.getElementsByClassName("Z")[j].style.color = "#222326";
+                    }
+                    if (document.getElementsByClassName("T")[j]) {
+                        document.getElementsByClassName("T")[j].style.fill = "#222326";
+                        document.getElementsByClassName("T")[j].style.color = "#222326";
+                    }
+                } else if (i === 1) {
+                    console.log("b");
+                    document.getElementById('package').value = 'one_year_credit';
+                    document.getElementsByClassName("planGrid__planLabel")[0].style.opacity = 0.5;
+                    document.getElementsByClassName("planGrid__planLabel")[1].style.opacity = 1;
+                    document.getElementsByClassName("planGrid__planLabel")[2].style.opacity = 0.5;
+                    document.getElementsByClassName("planGrid__planLabel")[3].style.opacity = 0.5;
+                    if (document.getElementsByClassName("X")[j]) {
+                        document.getElementsByClassName("X")[j].style.fill = "#222326";
+                        document.getElementsByClassName("X")[j].style.color = "#222326";
+                    }
+                    if (document.getElementsByClassName("Y")[j]) {
+                        document.getElementsByClassName("Y")[j].style.fill = "  #7471F6";
+                        document.getElementsByClassName("Y")[j].style.color = "  #7471F6";
+                    }
+                    if (document.getElementsByClassName("Z")[j]) {
+                        document.getElementsByClassName("Z")[j].style.fill = "#222326";
+                        document.getElementsByClassName("Z")[j].style.color = "#222326";
+                    }
+                    if (document.getElementsByClassName("T")[j]) {
+                        document.getElementsByClassName("T")[j].style.fill = "#222326";
+                        document.getElementsByClassName("T")[j].style.color = "#222326";
+                    }
+                } else if (i === 2) {
+                    console.log("c");
+                    document.getElementById('package').value = 'two_years_credit';
+                    document.getElementsByClassName("planGrid__planLabel")[0].style.opacity = 0.5;
+                    document.getElementsByClassName("planGrid__planLabel")[1].style.opacity = 0.5;
+                    document.getElementsByClassName("planGrid__planLabel")[2].style.opacity = 1;
+                    document.getElementsByClassName("planGrid__planLabel")[3].style.opacity = 0.5;
+                    if (document.getElementsByClassName("X")[j]) {
+                        document.getElementsByClassName("X")[j].style.fill = "#222326";
+                        document.getElementsByClassName("X")[j].style.color = "#222326";
+                    }
+                    if (document.getElementsByClassName("Y")[j]) {
+                        document.getElementsByClassName("Y")[j].style.fill = "#222326";
+                        document.getElementsByClassName("Y")[j].style.color = "#222326";
+                    }
+                    if (document.getElementsByClassName("Z")[j]) {
+                        document.getElementsByClassName("Z")[j].style.fill = " #7471F6";
+                        document.getElementsByClassName("Z")[j].style.color = "  #7471F6";
+                    }
+                    if (document.getElementsByClassName("T")[j]) {
+                        document.getElementsByClassName("T")[j].style.fill = "#222326";
+                        document.getElementsByClassName("T")[j].style.color = "#222326";
+                    }
+                } else if (i === 3) {
+                    console.log("d");
+                    document.getElementById('package').value = 'lifetime_membership';
+                    document.getElementsByClassName("planGrid__planLabel")[0].style.opacity = 0.5;
+                    document.getElementsByClassName("planGrid__planLabel")[1].style.opacity = 0.5;
+                    document.getElementsByClassName("planGrid__planLabel")[2].style.opacity = 0.5;
+                    document.getElementsByClassName("planGrid__planLabel")[3].style.opacity = 1;
+                    if (document.getElementsByClassName("X")[j]) {
+                        document.getElementsByClassName("X")[j].style.fill = "#606060";
+                        document.getElementsByClassName("X")[j].style.color = "#606060";
+                    }
+                    if (document.getElementsByClassName("Y")[j]) {
+                        document.getElementsByClassName("Y")[j].style.fill = "#606060";
+                        document.getElementsByClassName("Y")[j].style.color = "#606060";
+                    }
+                    if (document.getElementsByClassName("Z")[j]) {
+                        document.getElementsByClassName("Z")[j].style.fill = "#606060";
+                        document.getElementsByClassName("Z")[j].style.color = "#606060";
+                    }
+                    if (document.getElementsByClassName("T")[j]) {
+                        document.getElementsByClassName("T")[j].style.fill = "  #7471F6";
+                        document.getElementsByClassName("T")[j].style.color = "  #7471F6";
+                    }
+                }
+            }
+        });
+    }
+
+    // Mobile
+    var btn = document.getElementsByClassName("a1");
+    for (let i = 0; i < btn.length; i++) {
+        var item = btn[i];
+        item.addEventListener('click', function () {
+            for (let j = 0; j < 4; j++) {
+                if (i === 0) {
+                    document.getElementById('package').value = 'six_months_credit';
+                    document.getElementsByClassName("a1")[0].classList.add("changeStyleMobile");
+                    document.getElementsByClassName("a1")[1].classList.remove("changeStyleMobile");
+                    document.getElementsByClassName("a1")[2].classList.remove("changeStyleMobile");
+                    document.getElementsByClassName("a1")[3].classList.remove("changeStyleMobile");
+                } else if (i === 1) {
+                    document.getElementById('package').value = 'one_year_credit';
+                    document.getElementsByClassName("a1")[1].classList.add("changeStyleMobile");
+                    document.getElementsByClassName("a1")[0].classList.remove("changeStyleMobile");
+                    document.getElementsByClassName("a1")[2].classList.remove("changeStyleMobile");
+                    document.getElementsByClassName("a1")[3].classList.remove("changeStyleMobile");
+                } else if (i === 2) {
+                    document.getElementById('package').value = 'two_years_credit';
+                    document.getElementsByClassName("a1")[2].classList.add("changeStyleMobile");
+                    document.getElementsByClassName("a1")[0].classList.remove("changeStyleMobile");
+                    document.getElementsByClassName("a1")[1].classList.remove("changeStyleMobile");
+                    document.getElementsByClassName("a1")[3].classList.remove("changeStyleMobile");
+                } else if (i === 3) {
+                    document.getElementById('package').value = 'lifetime_membership';
+                    document.getElementsByClassName("a1")[3].classList.add("changeStyleMobile");
+                    document.getElementsByClassName("a1")[1].classList.remove("changeStyleMobile");
+                    document.getElementsByClassName("a1")[2].classList.remove("changeStyleMobile");
+                    document.getElementsByClassName("a1")[0].classList.remove("changeStyleMobile");
+                }
+            }
+        });
+    }
+
+    // Submit
+    $('#package-btn').on('click', function (e) {
+        e.preventDefault();
+
+        var button = $(this);
+
+        // Disable the submit button while evaluating if the form should be submitted
+        button.prop('disabled', true);
+        button.button('loading');
+
+        var msg_error = '';
+        var membership = document.getElementById('package').value;
+        var name = $('#package-form input[name=name]').val();
+        var phone = $('#package-form input[name=phone]').val();
+        var err_html_messages = {
+            'empty_name': '<p>- Vui lòng nhập tên</p>',
+            'max_name': '<p>- Vui lòng nhập tên ngắn hơn 80 kí tự</p>',
+            'wrong_phone_format': '<p>- Vui lòng nhập đúng định dạng số điện thoại</p>',
+            'empty_package': '<p>- Vui lòng chọn gói dịch vụ</p>',
+        };
+
+        if (!validate(membership)) {
+            msg_error += err_html_messages['empty_package']
+        }
+        if (!validate(name)) {
+            msg_error += err_html_messages['empty_name']
+        }
+        if (name.length > 80) {
+            msg_error += err_html_messages['max_name']
+        }
+        if (!validatePhone(phone)) {
+            msg_error += err_html_messages['wrong_phone_format']
+        }
+        if (msg_error) {
+            $('#package-err').html(msg_error);
+            button.prop('disabled', false);
+            button.button('reset');
+            return
+        }
+
+        $.ajax({
+            type: "POST",
+            url: '/payment/ajax-payment',
+            data: {
+                name: $('input[name=name]').val(),
+                phone: $('input[name=phone]').val(),
+                email: $('input[name=email]').val(),
+                membership: membership,
+                discount_code: $('input[name=discount_code]').val(),
+                lead_source: $('input[name=lead_source]').val(),
+                source: $('input[name=utm_source]').val(),
+                web_tracking_lead_source: $('input[name=web_tracking_lead_source]').val(),
+            },
+            dataType: 'json',
+            success: function (result) {
+                if (result.validate_status == false) {
+                    console.error(result.message)
+                } else {
+                    document.getElementById('record_id').value = result.record_id;
+
+                    $('#package-form').submit()
+                }
+            }
+        });
+    });
+
+    function validate(field) {
+        if (field <= 0) {
+            return false
+        }
+        return true;
+    }
+
+    function validatePhone(field) {
+        var flag = false;
+        var phone = field;
+        phone = phone.replace('(+84)', '0');
+        phone = phone.replace('+84', '0');
+        phone = phone.replace('0084', '0');
+        phone = phone.replace(/ /g, '');
+        if (phone != '') {
+            if (phone.length == 10) {
+                if (phone.match(/^\d{10}/)) {
+                    flag = true;
+                }
+            } else if (phone.length == 11) {
+                if (phone.match(/^\d{11}/)) {
+                    flag = true;
+                }
+            }
+        }
+        return flag;
+    }
+</script>
+</body>
+</html>

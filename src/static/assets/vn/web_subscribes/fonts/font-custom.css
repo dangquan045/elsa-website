@@ -1,0 +1,39 @@
+@font-face {
+    font-family: 'AvenirNext';
+    src: url('./Avenir-Next-New/avenirnextmedium06.woff') format('woff'), url('./Avenir-Next-New/avenirnextmedium06.woff2') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'AvenirNext';
+    src: url('./Avenir-Next-New/avenirnextdemibold03.woff') format('woff'), url('./Avenir-Next-New/avenirnextdemibold03.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'AvenirNext';
+    src: url('./Avenir-Next-New/avenirnextbold01.woff') format('woff'), url('./Avenir-Next-New/avenirnextbold01.woff2') format('woff2');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'AvenirNext';
+    src: url('./Avenir-Next-New/avenirnextregular08.woff') format('woff'), url('./Avenir-Next-New/avenirnextregular08.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'BrownVN';
+    src: url('./Avenir-Next-New/brownbold.eot');
+    src: url('./Avenir-Next-New/brownbold.eot?#iefix') format('embedded-opentype'), url('./Avenir-Next-New/brownbold.svg#brownbold') format('svg'), url('./Avenir-Next-New/brownbold.ttf') format('truetype'), url('./Avenir-Next-New/brownbold.woff') format('woff'), url('./Avenir-Next-New/brownbold.woff2') format('woff2');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}

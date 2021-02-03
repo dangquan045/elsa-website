@@ -17,7 +17,7 @@ from django.utils import timezone
 from django.utils.http import is_safe_url
 from django.views import View
 
-from api.models import SuccessPayment, ReferralPayment, Referral, TrackingLeadSource, OrderVAT
+from api.models import SuccessPayment, ReferralPayment, Referral, TrackingLeadSource, OrderVAT, Subscription
 from discount.models import DiscountCode
 from elsawebsite.discount_plan import DiscountFirst, DiscountSecond, BUY1GET1, PACKAGES
 from elsawebsite.utils import email
@@ -26,6 +26,7 @@ from elsawebsite.utils.province import VN_PROVINCES
 from elsawebsite.utils.redis import mem_cache as EXCHANGE_CRM_MEM
 from helper import profile as pf
 from zohoelsa.models import Leads, LeadsFake
+from .account_views import handle_redeem
 from .exception import *
 from .utils import gsheet, zoho, payment_portal, discount, interval, voucher_util
 from .utils.affiliate_tracking import Affiliate
@@ -266,6 +267,32 @@ class BasePaymentView(BaseView, s3.Converter):
     email_template_folder = 'emails'
     to_email = 'hung.vu@elsanow.io'
     method = 'paypal'
+
+    def subscription(self, crm_id, voucher_dict):
+        # TODO: redeem
+        data = Subscription.get(crm_id=crm_id, is_success=False)
+        if data is not None:
+            logger.info(f'Apply subscription [crm_id] {crm_id} [voucher_dict] {voucher_dict} [package] {data.membership}')
+            voucher_code = voucher_dict[data.membership]
+            if len(voucher_code) > 0:
+                voucher_code = voucher_code[0]
+                json_data = data.data
+                response = handle_redeem(voucher_code,
+                                         user_ip=json_data.get('user_ip'),
+                                         session_token=json_data.get('session_token'))
+                if response is None:
+                    Subscription.update_or_create(reason='Service is not available', id=data.id)
+                elif 200 <= response.status_code < 300:
+                    json_data['session_token'] = ''
+                    Subscription.update_or_create(is_success=True,
+                                                  voucher_code=voucher_code,
+                                                  reason='',
+                                                  data=json_data,
+                                                  id=data.id)
+                else:
+                    logger.info(f'Subscription Failed [{response.status_code}] {response.text}')
+                    reason = f'text: {response.text} - status_code {response.status_code}'
+                    Subscription.update_or_create(reason=reason, id=data.id)
 
     def get_fail_template(self, customer_country):
         if customer_country == 'VN':

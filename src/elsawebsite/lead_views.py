@@ -71,6 +71,11 @@ class NewPaymentSendo(NewPayment):
 
 
 @log_cookie_all_view_function
+class NewPaymentSubscription(NewPayment):
+    not_allow_cod = True
+
+
+@log_cookie_all_view_function
 class NewPaymentDiscount(NewPayment):
     """
     This view is used for Influencers to promote their fan with discount code
@@ -363,7 +368,8 @@ class DiscountAPIPaypal(DiscountAPI):
             # lead_fake = self.create_lead_fake(order_no, data['name'], data['phone'], data['email'], data['lead_source'],
             #                                   data['membership'], extra_crmid= 'PAYPAL')
         self.save_web_tracking_lead_source(crm_id, data['web_tracking_lead_source'],
-                                           **{key: data[key] for key in data if key not in ['crm_id', 'web_tracking_lead_source']})
+                                           **{key: data[key] for key in data if
+                                              key not in ['crm_id', 'web_tracking_lead_source']})
         session = payment_portal.PayPalTweak.combine_info(data['membership'], data['phone'], data['email'],
                                                           data['discount_code'], data['voucher'], data['type'],
                                                           data['name'], str(amt), data["currency"], data['lead_source'])

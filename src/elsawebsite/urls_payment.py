@@ -38,6 +38,7 @@ urlpatterns = [
     # ----- Landing-page's submit form action: check/save lead into crm & database and render payment page
     url(r"^new-payment$", lead_views.NewPayment.as_view(), name="new-payment"),
     url(r"^new-payment-sendo$", lead_views.NewPaymentSendo.as_view(), name="new-payment-sendo"),
+    url(r"^new-payment-subscription", lead_views.NewPaymentSubscription.as_view(), name="new-payment-subscription"),
     # just no paypal and cod
     url(r"^payment-noncod$", lead_views.PaymentNonCOD.as_view(), name="new-payment-noncod"),
 
