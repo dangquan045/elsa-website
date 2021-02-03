@@ -17,11 +17,12 @@ from django.utils import timezone
 from django.utils.http import is_safe_url
 from django.views import View
 
-from api.models import SuccessPayment, ReferralPayment, Referral, TrackingLeadSource, OrderVAT
+from api.models import SuccessPayment, ReferralPayment, Referral, TrackingLeadSource, OrderVAT, Subscription
 from discount.models import DiscountCode
 from elsawebsite.discount_plan import DiscountFirst, DiscountSecond, BUY1GET1, PACKAGES
 from elsawebsite.utils import email
 from elsawebsite.utils import s3
+from elsawebsite.utils.notification import backend_notification
 from elsawebsite.utils.province import VN_PROVINCES
 from elsawebsite.utils.redis import mem_cache as EXCHANGE_CRM_MEM
 from helper import profile as pf
@@ -29,6 +30,7 @@ from zohoelsa.models import Leads, LeadsFake
 from .exception import *
 from .utils import gsheet, zoho, payment_portal, discount, interval, voucher_util
 from .utils.affiliate_tracking import Affiliate
+from .account_views import redeem, handle_redeem
 
 reader = GeoIP2(settings.GEOIP_PATH)
 
@@ -267,6 +269,27 @@ class BasePaymentView(BaseView, s3.Converter):
     to_email = 'hung.vu@elsanow.io'
     method = 'paypal'
 
+    def subscription(self, crm_id, voucher_dict):
+        # TODO: redeem
+        data = Subscription.get(crm_id)
+        if data is not None:
+            logger.info(f'Apply subscription [crm_id] {crm_id} [voucher_dict] {voucher_dict} [package] {data.membership}')
+            voucher_code = voucher_dict[data.membership]
+            if len(voucher_code) > 0:
+                voucher_code = voucher_code[0]
+                json_data = data.data
+                response = handle_redeem(voucher_code,
+                                         user_ip=json_data.get('user_ip'),
+                                         session_token=json_data.get('session_token'))
+                if response is None:
+                    Subscription.update_or_create(reason='Service is not available', id=data.id)
+                elif 200 <= response.status_code < 300:
+                    Subscription.update_or_create(is_success=True, voucher_code=voucher_code, reason='', id=data.id)
+                else:
+                    logger.info(f'Subscription Failed [{response.status_code}] {response.text}')
+                    reason = f'text: {response.text} - status_code {response.status_code}'
+                    Subscription.update_or_create(reason=reason, id=data.id)
+
     def get_fail_template(self, customer_country):
         if customer_country == 'VN':
             page_template = 'pages/paypal-vn.html'
@@ -484,8 +507,8 @@ class BasePaymentView(BaseView, s3.Converter):
         if user_info.get('type') == 'DEAL' and method.lower() == 'cod':
             # one deal one payment
             SuccessPayment.update_or_create(crm_id=crm_id, lead_source=lead_source, method=method, user_info=user_info,
-                               discount_info=discount_info, payment_info=payment_info,
-                               campaign_info=campaign_info)
+                                            discount_info=discount_info, payment_info=payment_info,
+                                            campaign_info=campaign_info)
         else:
             SuccessPayment.new(crm_id=crm_id, lead_source=lead_source, method=method, user_info=user_info,
                                discount_info=discount_info, payment_info=payment_info,

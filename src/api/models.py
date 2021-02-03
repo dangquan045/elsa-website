@@ -917,22 +917,17 @@ class OrderVAT(ElsaModel):
 
 
 class Subscription(ElsaModel):
-    id = models.CharField(max_length=36, primary_key=True)
+    crm_id = models.CharField(max_length=160)
     voucher_code = models.CharField(max_length=24, null=True, blank=True)
     email = models.CharField(max_length=200, null=True, blank=True)
-    session_token = models.CharField(max_length=250, null=True, blank=True)
     reason = models.TextField(null=True, blank=True)
     is_success = models.BooleanField(default=False)
+    membership = models.CharField(max_length=30, null=True, blank=True)
 
-    def __str__(self):
-        if self.id:
-            return self.id
-        return None
-
-    def get_voucher(self):
-        if self.voucher_code:
-            return self.voucher_code
-        return None
+    @classmethod
+    def new(cls, **kwargs):
+        fields = ['email', 'membership', 'crm_id']
+        return cls._new(fields, **kwargs)
 
     @classmethod
     def update_or_create(cls, **kwargs):
@@ -940,3 +935,7 @@ class Subscription(ElsaModel):
             return cls.objects.update_or_create(defaults=kwargs, id=kwargs.get('id', ''))
         except IntegrityError:
             return None
+
+    @classmethod
+    def get(cls, crm_id):
+        return cls._get_one(crm_id=crm_id, is_success=False)

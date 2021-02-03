@@ -15,18 +15,19 @@ from django.http import HttpResponse
 from django.shortcuts import render, redirect
 
 from api.models import PaypalPending
-from elsawebsite.discount_plan import DiscountSecond, DiscountFirst, PACKAGES, BUY1GET1
+from elsawebsite.discount_plan import DiscountSecond, DiscountFirst, PACKAGES
 from elsawebsite.utils import email
 from elsawebsite.utils.currency_format import two_decimal_number
 from elsawebsite.utils.payment_portal import PayPalTweak
+from helper import profile as pf
 from zohoelsa.models import LeadsGlobal
 from .baseviews import BasePaymentView, BasePaymentViewVN
-from .utils import get_ip, get_device
-from .utils import fpt
-from .utils import zoho
-from .utils import payment_portal
-from helper import profile as pf
 from .exception import UnimplementedPrice
+from .utils import fpt
+from .utils import get_ip, get_device
+from .utils import payment_portal
+from .utils import zoho
+
 PAYPAL_METHOD = 'paypal'
 logger = logging.getLogger(__name__)
 
@@ -35,11 +36,12 @@ log_all_view_function = pf.create_exception_log_decorator_for_class(logger=logge
                                                                     pos_message='Please review the code', group='all')
 
 log_api_method_paypal = pf.create_exception_log_decorator_for_class(logger=logger,
-                                                             pre_message='Exception on Payment view',
-                                                             pos_message='Please review the code', group='get post',
-                                                             from_email=settings.EMAIL_HOST_USER,
-                                                             to_emails=settings.ADMIN_MAILS
-                                                             )
+                                                                    pre_message='Exception on Payment view',
+                                                                    pos_message='Please review the code',
+                                                                    group='get post',
+                                                                    from_email=settings.EMAIL_HOST_USER,
+                                                                    to_emails=settings.ADMIN_MAILS
+                                                                    )
 
 log_api_method = pf.create_exception_log_decorator_for_class(logger=logger,
                                                              pre_message='Exception on Payment view',
@@ -161,13 +163,17 @@ class NewPayPal(BasePaymentView):
                 # prefix = discount_code if discount_code != 'TELVI' else 'TELVI01'
                 prefix = discount_code
                 discount_second = DiscountSecond(price_reducing_code, used=True, membership=_membership,
-                                                 method='paypal', price=usd_amount, prefix=prefix, lead_source=lead_source)
+                                                 method='paypal', price=usd_amount, prefix=prefix,
+                                                 lead_source=lead_source)
                 if not discount_second.check_price(amt, discount_code, currency, membership):
-                    logger.warning(f'Paypal fail case: {request.GET.dict()} discount: {discount_code} - {price_reducing_code}')
+                    logger.warning(
+                        f'Paypal fail case: {request.GET.dict()} discount: {discount_code} - {price_reducing_code}')
                     return self.fail_case(request)
-            logger.info(f'Paypal success {tx} {paypal_data} {discount_code} {price_reducing_code} {crm_id} {_type} {phone}')
+            logger.info(
+                f'Paypal success {tx} {paypal_data} {discount_code} {price_reducing_code} {crm_id} {_type} {phone}')
             # return self.test_case(request)
-            return self.success_case(request, tx, paypal_data, discount_code, price_reducing_code, crm_id, _type, phone, lead_source)
+            return self.success_case(request, tx, paypal_data, discount_code, price_reducing_code, crm_id, _type, phone,
+                                     lead_source)
         else:
             raise ValueError('No orderNo, need to check this case')
             # TODO: Inform user to contact support or detect membership, prefix base on amt
@@ -197,7 +203,8 @@ class NewPayPal(BasePaymentView):
                        'discount_code': '', 'method': 'paypal', 'lead_source': '', 'transaction_id': tx,
                        'amount': amt})
 
-    def success_case(self, request, tx, paypal_data, discount_code, price_reducing_code, crm_id, _type, phone, lead_source):
+    def success_case(self, request, tx, paypal_data, discount_code, price_reducing_code, crm_id, _type, phone,
+                     lead_source):
         device = get_device(request)
         # user info
         amt = float(paypal_data['mc_gross'])
@@ -234,7 +241,7 @@ class NewPayPal(BasePaymentView):
 
         _membership_amount = usd_amount
         for _membership, voucher_list in voucher_dict.items():
-            if phone and customer_country == 'VN':
+            if phone and customer_country == 'VN' and discount_code != 'SUBSCRIPT':
                 fpt.send_to_fpt(name, customer_email, voucher_list, phone, str(_membership), 'PAYPAL')
         if len(list(voucher_dict.keys())) > 1:
             voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
@@ -246,11 +253,19 @@ class NewPayPal(BasePaymentView):
                               membership)
         formatted_date = datetime.datetime.now().strftime("%Y-%m-%d")
         self.post_to_rev_tracking(tx, discount_percent, voucher_list, customer_email, discount_code,
-                                  membership, _membership_amount, formatted_date=formatted_date, device=device, price_reducing_code=price_reducing_code)
+                                  membership, _membership_amount, formatted_date=formatted_date, device=device,
+                                  price_reducing_code=price_reducing_code)
         self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, discount_code,
-                            membership, _membership_amount, formatted_date=formatted_date, device=device, price_reducing_code=price_reducing_code)
+                            membership, _membership_amount, formatted_date=formatted_date, device=device,
+                            price_reducing_code=price_reducing_code)
 
-        self.send_email(name, customer_email, voucher_list, discount_code, customer_country)
+        if discount_code == 'SUBSCRIPT':
+            # TODO: auto redeem
+            page_template = 'vn/subscribes/thankyou.html'
+            self.subscription(crm_id, voucher_dict)
+        else:
+            self.send_email(name, customer_email, voucher_list, discount_code, customer_country)
+
         self.save_payment(crm_id, lead_source, 'paypal',
                           user_info={'name': name, 'email': customer_email, 'phone': phone,
                                      'type': _type, 'country': customer_country},
@@ -273,7 +288,8 @@ class NewPayPal(BasePaymentView):
                 discount_price, list_price = DiscountFirst(discount_code, currency).get_price_info(amt, membership)
             except:
                 discount_price, list_price = 0, 0
-            self.update_lead_global(membership, crm_id, tx, paypal_data, discount_price, list_price, price_reducing_code, voucher_list)
+            self.update_lead_global(membership, crm_id, tx, paypal_data, discount_price, list_price,
+                                    price_reducing_code, voucher_list)
 
             # filter data lead from crm_id
             try:
@@ -294,12 +310,14 @@ class NewPayPal(BasePaymentView):
                 pass
         return render(request, page_template,
                       {"voucher_list": voucher_list,
-                       "customer_email": customer_email, 'name': name, 'discount_code': discount_code, 'method': 'paypal',
+                       "customer_email": customer_email, 'name': name, 'discount_code': discount_code,
+                       'method': 'paypal',
                        'lead_source': lead_source, 'transaction_id': tx, 'amount': amt, 'currency': currency.upper(),
                        'data_lead_global': data_lead_global, 'query_dict': query_dict})
 
     @pf.run_async_in_thread
-    def update_lead_global(self, membership, crm_id, tx, paypal_data, discount_price, list_price, price_reducing_code, voucher_list):
+    def update_lead_global(self, membership, crm_id, tx, paypal_data, discount_price, list_price, price_reducing_code,
+                           voucher_list):
         voucher = ', '.join(voucher_list)
         LeadsGlobal.objects.filter(crm_id=crm_id).update(paypal_tx=tx[:30], paypal_data=paypal_data,
                                                          list_price=list_price, discount_price=discount_price,
@@ -326,10 +344,13 @@ class PayPal(NewPayPal):
         },
         'one_year_credit': {
             'usd': {
-                'ALL_PREFIX': (21.50, 75, 23.99, 26.99, 27.38, 29.99, 43.00, 52.99, 34.35, 35.99, 59.99, 38.56, 55.99, 53.02, 128.12, 35.10)
+                'ALL_PREFIX': (
+                    21.50, 75, 23.99, 26.99, 27.38, 29.99, 43.00, 52.99, 34.35, 35.99, 59.99, 38.56, 55.99, 53.02,
+                    128.12,
+                    35.10)
             },
             'thb': {
-                'ALL_PREFIX': (1599, 1439, 1399, 1289,799),
+                'ALL_PREFIX': (1599, 1439, 1399, 1289, 799),
                 'BDSEACTH': (1599, 1399, 799),
                 'BDUNYTH': (1599, 1289, 799),
             },
@@ -354,7 +375,7 @@ class PayPal(NewPayPal):
         },
         'one_month_credit': {
             'usd': {
-                'ALL_PREFIX': (7.01, ),
+                'ALL_PREFIX': (7.01,),
             },
             'thb': {
                 'ALL_PREFIX': (199, 169, 149),
@@ -535,6 +556,7 @@ class PayPal(NewPayPal):
                                   membership, _membership_amount, formatted_date=formatted_date, device=device)
         self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, discount_code,
                             membership, _membership_amount, formatted_date=formatted_date, device=device)
+        # TODO: no crm_id, how to auto redeem ???
         self.send_email(name, customer_email, voucher_list, discount_code, customer_country)
         self.save_payment(f'HOSTED_PAYPAL_BUTTON_{tx}', '', 'hosted_paypal_button',
                           user_info={'name': name, 'email': customer_email, 'country': customer_country},
@@ -573,7 +595,7 @@ class PayooNotify(BasePaymentViewVN):
         if order_no == '':
             logger.warning('Thankyou payoo is missing order_no')
             return render(request, page_template,
-                          {"error_message": "Your payment did not go through. Please try again"}) 
+                          {"error_message": "Your payment did not go through. Please try again"})
 
         crm_id, session = payment_portal.PayooTweak.get_user_info(order_no)
         session = request.GET.get('session', session)
@@ -586,7 +608,8 @@ class PayooNotify(BasePaymentViewVN):
         payoo_checksum = hashlib.sha512(string_check.encode()).hexdigest()
 
         if checksum != payoo_checksum:
-            logger.warning('Thankyou payoo wrong checksum {checksum} compare with {payoo_checksum} generated from {string_check}')
+            logger.warning(
+                'Thankyou payoo wrong checksum {checksum} compare with {payoo_checksum} generated from {string_check}')
             return render(request, fail_template,
                           {"error_message": "Your payment did not go through. Please try again"})
 
@@ -739,13 +762,19 @@ class PayooNotify(BasePaymentViewVN):
                     now = datetime.datetime.now()
                     formatted_date = now.strftime("%Y-%m-%d")
                     month = now.strftime("%m")
-                    self.send_email(customer_name, customer_email, self.list_from_dict(voucher_dict, True, 'vi'),
-                                    discount_code, customer_country,
-                                    **self.bonus(price_reducing_code, membership=membership))
                     _membership_amount = total_amount
-                    for _membership, voucher_list in voucher_dict.items():
-                        fpt.send_to_fpt(customer_name, customer_email, voucher_list,
-                                        phone, str(_membership), 'PAYOO')
+
+                    if discount_code == 'SUBSCRIPT':
+                        # TODO: auto redeem
+                        self.subscription(crm_id, voucher_dict)
+                    else:
+                        self.send_email(customer_name, customer_email, self.list_from_dict(voucher_dict, True, 'vi'),
+                                        discount_code, customer_country,
+                                        **self.bonus(price_reducing_code, membership=membership))
+                        for _membership, voucher_list in voucher_dict.items():
+                            fpt.send_to_fpt(customer_name, customer_email, voucher_list,
+                                            phone, str(_membership), 'PAYOO')
+
                     if len(list(voucher_dict.keys())) > 1:
                         voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
                     else:
@@ -753,7 +782,8 @@ class PayooNotify(BasePaymentViewVN):
                         # voucher_list = self.list_from_dict(voucher_dict)
                     self.post_to_dynamodb(order_no, discount_percent, voucher_list, customer_email, str(discount_code),
                                           str(membership))
-                    self.post_to_rev_tracking(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
+                    self.post_to_rev_tracking(crm_id, discount_percent, voucher_list, customer_email,
+                                              str(discount_code),
                                               str(membership), _membership_amount, device, phone, 'PAYOO',
                                               formatted_date=formatted_date, month=month,
                                               price_reducing_code=price_reducing_code)
@@ -766,7 +796,7 @@ class PayooNotify(BasePaymentViewVN):
                                       user_info={'name': name, 'email': customer_email, 'phone': phone,
                                                  'type': _type, 'country': customer_country},
                                       payment_info={'data': {'data': data, 'keyFields': keyFields,
-                                                                   'signature': signature}},
+                                                             'signature': signature}},
                                       discount_info={'voucher': voucher_list, 'membership': membership,
                                                      'amount': total_amount, 'currency': 'USD',
                                                      'discount_code': discount_code,
@@ -846,15 +876,21 @@ class MomoReturn(BasePaymentViewVN):
             except:
                 logger.exception('wait_for_voucher on momo thankyou api')
                 return render(request, fail_template,
-                              {"error_message": "Sorry, sytem timeout. Please contact us if you need support!"})
+                              {"error_message": "Sorry, system timeout. Please contact us if you need support!"})
 
-            voucher_list = self.get_voucher_list(order_id)
-            # voucher_list = self.list_from_dict(self.get_voucher_dict(crm_id), True, 'vi')
-            name = 'quý khách hàng'
-            customer_email = 'EMAIL'
-            return render(request, page_template,
-                          {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
-                           'discount_code': discount_code})
+            if discount_code == 'SUBSCRIPT':
+                # TODO: auto redeem
+                voucher_dict = self.get_voucher_dict(order_id)
+                self.subscription(crm_id, voucher_dict)
+                return render(request, 'vn/subscribes/thankyou.html')
+            else:
+                voucher_list = self.get_voucher_list(order_id)
+                # voucher_list = self.list_from_dict(self.get_voucher_dict(crm_id), True, 'vi')
+                name = 'quý khách hàng'
+                customer_email = 'EMAIL'
+                return render(request, page_template,
+                              {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
+                               'discount_code': discount_code})
         else:
             return render(request, fail_template,
                           {"error_message": "Your payment did not go through. Please try again"})
@@ -902,7 +938,7 @@ class MomoReturn(BasePaymentViewVN):
             logger.warning(
                 f'MomoReturn Post :: signature {signature} != check_signature {check_signature}')
             return render(request, page_template,
-                            {"error_message": "Your payment did not go through. Please try again"})
+                          {"error_message": "Your payment did not go through. Please try again"})
 
         if errorCode == '0':
             vnd_amount = amount
@@ -941,12 +977,18 @@ class MomoReturn(BasePaymentViewVN):
                 now = datetime.datetime.now()
                 formatted_date = now.strftime("%Y-%m-%d")
                 month = now.strftime("%m")
-                self.send_email(name, customer_email, self.list_from_dict(voucher_dict, True, 'vi'), discount_code,
-                                country,
-                                **self.bonus(price_reducing_code, membership=membership))
                 _membership_amount = amount
-                for _membership, voucher_list in voucher_dict.items():
-                    fpt.send_to_fpt(name, customer_email, voucher_list, phone, str(_membership), 'MOMO')
+
+                if discount_code == 'SUBSCRIPT':
+                    # TODO: auto redeem
+                    page_template = 'vn/subscribes/thankyou.html'
+                    self.subscription(crm_id, voucher_dict)
+                else:
+                    self.send_email(name, customer_email, self.list_from_dict(voucher_dict, True, 'vi'), discount_code,
+                                    country,
+                                    **self.bonus(price_reducing_code, membership=membership))
+                    for _membership, voucher_list in voucher_dict.items():
+                        fpt.send_to_fpt(name, customer_email, voucher_list, phone, str(_membership), 'MOMO')
 
                 if len(list(voucher_dict.keys())) > 1:
                     voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
@@ -977,12 +1019,14 @@ class MomoReturn(BasePaymentViewVN):
                     zoho.update_payment_deal_on_zoho(crm_id, voucher_list, 'MOMO')
                 else:
                     zoho.convert_lead_to_deal(crm_id, 'MoMo', vnd_amount, name, voucher_list)
+
                 name = 'quý khách hàng'
                 customer_email = 'EMAIL'
                 return render(request, page_template,
                               {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
                                'discount_code': discount_code})
             else:
+                # TODO: do we need handle auto redeem ???
                 # voucher_list = self.get_voucher_list(crm_id)
                 # voucher_list = self.list_from_dict(self.get_voucher_dict(crm_id), True, 'vi')
                 name = 'quý khách hàng'
@@ -1026,11 +1070,19 @@ class PaymentFix(BasePaymentViewVN):
             now = datetime.datetime.now()
             formatted_date = now.strftime("%Y-%m-%d")
             month = now.strftime("%m")
-
-            self.send_email(customer_name, customer_email, self.list_from_dict(voucher_dict, True, 'vi'), discount_code,'VN')
             _membership_amount = total_amount
-            for _membership, voucher_list in voucher_dict.items():
-                fpt.send_to_fpt(customer_name, customer_email, voucher_list, phone, str(_membership), method)
+
+            if discount_code == 'SUBSCRIPT':
+                # TODO: auto redeem
+                self.subscription(crm_id, voucher_dict)
+            else:
+                self.send_email(customer_name,
+                                customer_email,
+                                self.list_from_dict(voucher_dict, True, 'vi'),
+                                discount_code,
+                                'VN')
+                for _membership, voucher_list in voucher_dict.items():
+                    fpt.send_to_fpt(customer_name, customer_email, voucher_list, phone, str(_membership), method)
 
             if len(list(voucher_dict.keys())) > 1:
                 voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
@@ -1209,7 +1261,8 @@ class MomoFix(PaymentFix):
                 return render(request, self.get_fail_template('VN'),
                               {"error_message": "Your payment did not go through. Please try again"})
             customer_name = customer_email
-            order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
+            order_description, amount_order = self.get_amount(membership, discount_code=discount_code,
+                                                              currency=currency)
             # TODO: recalculate real price if price_reducing_code is not null
             vnd_amount = amount_order
             total_amount = self.convert_to_usd(amount_order, currency='vnd')
@@ -1279,7 +1332,8 @@ class PayooFix(PaymentFix):
                     return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
                 customer_name = name
                 tx = crm_id
-                order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
+                order_description, amount_order = self.get_amount(membership, discount_code=discount_code,
+                                                                  currency=currency)
                 vnd_amount = amount_order
                 total_amount = self.convert_to_usd(amount_order, currency='vnd')
                 discount_percent = self.get_discount_percent(discount_code, 'vnd', float(vnd_amount), str(membership))
@@ -1338,9 +1392,11 @@ class PaypalFix(NewPayPal):
         self.code_applied(price_reducing_code)
 
         _membership_amount = usd_amount
+
         for _membership, voucher_list in voucher_dict.items():
-            if phone and customer_country == 'VN':
+            if phone and customer_country == 'VN' and discount_code != 'SUBSCRIPT':
                 fpt.send_to_fpt(name, customer_email, voucher_list, phone, str(_membership), 'PAYPAL')
+
         if len(list(voucher_dict.keys())) > 1:
             voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
         else:
@@ -1357,7 +1413,12 @@ class PaypalFix(NewPayPal):
                             membership, _membership_amount, formatted_date=formatted_date, device=device,
                             price_reducing_code=price_reducing_code)
 
-        self.send_email(name, customer_email, voucher_list, discount_code, customer_country)
+        if discount_code == 'SUBSCRIPT':
+            # TODO: auto redeem
+            self.subscription(crm_id, voucher_dict)
+        else:
+            self.send_email(name, customer_email, voucher_list, discount_code, customer_country)
+
         self.save_payment(crm_id, lead_source, 'paypal',
                           user_info={'name': name, 'email': customer_email, 'phone': phone,
                                      'type': _type, 'country': customer_country},

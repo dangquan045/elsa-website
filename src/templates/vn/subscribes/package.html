@@ -291,7 +291,7 @@
             </div>
         </div>
         <div class="form-group" style="padding-top: 40px;text-align: center;">
-            <form action="/web-subscribes/package" method="post" id="package-form">
+            <form action="/web-subscribes/package" class="form" method="post" id="package-form">
                 <input type="hidden" name="session_token" value={{ session_token }}>
                 <input type="hidden" name="membership" id="package">
                 <input type="hidden" name="discount_code" value="{{ discount_code }}">
@@ -301,9 +301,16 @@
                 <input type="hidden" name="utm_source" value="{{ utm_source }}">
                 <input type="hidden" name="email" value="{{ email }}">
                 <input type="hidden" name="record_id" id="record_id" value="">
-                <input type="hidden" name="name" value="subscribes">
-                <input type="hidden" name="phone" value="0123456789">
-                <button class="continue" id="package-btn">Tiếp tục</button>
+                <div class="form-group">
+                    <input type="text" maxlength="100" placeholder="Tên của bạn" class="form-control" name="name"
+                           required="required">
+                    <input value="" name="phone" maxlength="100" type="text" required="required" class="form-control"
+                           placeholder="Số điện thoại">
+                </div>
+                <div class="text-center" id="package-err" style="font-size: 18px; color: red;"></div>
+                <div class="form-group" style="text-align: center; margin-top: 20px;">
+                    <button class="continue" id="package-btn">Tiếp tục</button>
+                </div>
             </form>
         </div>
     </div>
@@ -462,38 +469,89 @@
         button.prop('disabled', true);
         button.button('loading');
 
-        // TODO: Do stuff (validations, etc) here and set
+        var msg_error = '';
         var membership = document.getElementById('package').value;
-        if (membership.length !== 0) {
-            $.ajax({
-                type: "POST",
-                url: '/payment/ajax-payment',
-                data: {
-                    name: 'subscribes',
-                    phone: '0123456789',
-                    email: $('input[name=email]').val(),
-                    membership: membership,
-                    discount_code: $('input[name=discount_code]').val(),
-                    lead_source: $('input[name=lead_source]').val(),
-                    source: $('input[name=utm_source]').val(),
-                    web_tracking_lead_source: $('input[name=web_tracking_lead_source]').val(),
-                },
-                dataType: 'json',
-                success: function (result) {
-                    if (result.validate_status == false) {
-                        console.error(result.message)
-                    } else {
-                        document.getElementById('record_id').value = result.record_id;
+        var name = $('#package-form input[name=name]').val();
+        var phone = $('#package-form input[name=phone]').val();
+        var err_html_messages = {
+            'empty_name': '<p>- Vui lòng nhập tên</p>',
+            'max_name': '<p>- Vui lòng nhập tên ngắn hơn 80 kí tự</p>',
+            'wrong_phone_format': '<p>- Vui lòng nhập đúng định dạng số điện thoại</p>',
+            'empty_package': '<p>- Vui lòng chọn gói dịch vụ</p>',
+        };
 
-                        $('#package-form').submit()
-                    }
-                }
-            });
-        } else {
+        if (!validate(membership)) {
+            msg_error += err_html_messages['empty_package']
+        }
+        if (!validate(name)) {
+            msg_error += err_html_messages['empty_name']
+        }
+        if (name.length > 80) {
+            msg_error += err_html_messages['max_name']
+        }
+        if (!validatePhone(phone)) {
+            msg_error += err_html_messages['wrong_phone_format']
+        }
+        if (msg_error) {
+            $('#package-err').html(msg_error);
             button.prop('disabled', false);
             button.button('reset');
+            return
         }
+
+        $.ajax({
+            type: "POST",
+            url: '/payment/ajax-payment',
+            data: {
+                name: $('input[name=name]').val(),
+                phone: $('input[name=phone]').val(),
+                email: $('input[name=email]').val(),
+                membership: membership,
+                discount_code: $('input[name=discount_code]').val(),
+                lead_source: $('input[name=lead_source]').val(),
+                source: $('input[name=utm_source]').val(),
+                web_tracking_lead_source: $('input[name=web_tracking_lead_source]').val(),
+            },
+            dataType: 'json',
+            success: function (result) {
+                if (result.validate_status == false) {
+                    console.error(result.message)
+                } else {
+                    document.getElementById('record_id').value = result.record_id;
+
+                    $('#package-form').submit()
+                }
+            }
+        });
     });
+
+    function validate(field) {
+        if (field <= 0) {
+            return false
+        }
+        return true;
+    }
+
+    function validatePhone(field) {
+        var flag = false;
+        var phone = field;
+        phone = phone.replace('(+84)', '0');
+        phone = phone.replace('+84', '0');
+        phone = phone.replace('0084', '0');
+        phone = phone.replace(/ /g, '');
+        if (phone != '') {
+            if (phone.length == 10) {
+                if (phone.match(/^\d{10}/)) {
+                    flag = true;
+                }
+            } else if (phone.length == 11) {
+                if (phone.match(/^\d{11}/)) {
+                    flag = true;
+                }
+            }
+        }
+        return flag;
+    }
 </script>
 </body>
 </html>

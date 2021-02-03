@@ -1,13 +1,13 @@
 {% load static %}
 {% load humanize %}
 {% load ui_filters %}
+{% load i18n %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel='stylesheet' href="{% static "assets/vn/web_subscribes/css/process.css" %}">
-    {#        <link rel='stylesheet' id='wp-pagenavi-css'  href='https://vn-stag.elsaspeak.com/wp-content/plugins/wp-pagenavi/pagenavi-css.css?ver=2.70' type='text/css' media='all' />#}
     <link rel='stylesheet' id='bootstrap-css' href='{% static "assets/vn/web_subscribes/css/bootstrap.css" %}'
           type='text/css' media='all'/>
     <link rel='stylesheet' id='fontawesome-css' href='{% static "assets/vn/web_subscribes/css/font-awesome.min.css" %}'
@@ -31,15 +31,147 @@
           type='text/css' media='all'/>
     <link rel='stylesheet' id='contact_page-css' href='{% static "assets/vn/web_subscribes/css/contact-page.css" %}'
           type='text/css' media='all'/>
-    {#        <script type="bde24aedabe6b34696f816a1-text/javascript" src='https://vn-stag.elsaspeak.com/wp-content/themes/elsa-tot/library/jquery/jquery-3.2.1.js?ver=3.2.1'></script>#}
     <title>Web Subscribe</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        /* The Modal (background) */
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed; /* Stay in place */
+            z-index: 1; /* Sit on top */
+            padding-top: 100px; /* Location of the box */
+            left: 0;
+            top: 0;
+            width: 100%; /* Full width */
+            height: 100%; /* Full height */
+            overflow: auto; /* Enable scroll if needed */
+            background-color: rgb(0, 0, 0); /* Fallback color */
+            background-color: rgba(0, 0, 0, 0.4); /* Black w/ opacity */
+        }
+
+        /* Modal Content */
+        .modal-content {
+            background-color: #fefefe;
+            margin: auto;
+            border: 1px solid transparent;
+            width: 60%;
+            box-shadow: 4px 3px 10px rgba(0, 0, 0, .25);
+        }
+
+        /* The Close Button */
+        .close {
+            color: #aaaaaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: #000;
+            text-decoration: none;
+            cursor: pointer;
+        }
+    </style>
+
+    <!-- Google Analytics -->
+    <script>
+        (function (i, s, o, g, r, a, m) {
+            i['GoogleAnalyticsObject'] = r;
+            i[r] = i[r] || function () {
+                (i[r].q = i[r].q || []).push(arguments)
+            }, i[r].l = 1 * new Date();
+            a = s.createElement(o),
+                m = s.getElementsByTagName(o)[0];
+            a.async = 1;
+            a.src = g;
+            m.parentNode.insertBefore(a, m)
+        })(window, document, 'script', '//www.google-analytics.com/analytics.js', 'ga');
+
+        ga('create', 'UA-64202623-2', 'auto');
+        ga('send', 'pageview');
+    </script>
+    <!-- End Google Analytics -->
+    <script>
+        /**
+         * Function that tracks a click on an outbound link in Analytics
+         * This function takes a valid URL string as an argument, and uses that URL string
+         * as the event label. Setting the transport method to 'beacon' lets the hit be sent
+         * using 'navigator.sendBeacon' in browser that support it.
+         */
+        var trackOutboundLink = function (url) {
+            ga('send', 'event', 'outbound', 'click', url, {
+                'transport': 'beacon',
+                'hitCallback': function () {
+                    document.location = url;
+                }
+            });
+        }
+    </script>
+    {% if captcha %}
+        <script src="https://www.google.com/recaptcha/api.js"></script>
+    {% endif %}
 </head>
 <body>
+<!-- facebook oauth -->
+<script>
+    window.fbAsyncInit = function () {
+        FB.init({
+            appId: '817185751731429',
+            cookie: true,  // enable cookies to allow the server to access the session
+            xfbml: true,  // parse social plugins on this page
+            version: 'v2.4' // use graph api version 2.5
+        });
+    };
+
+    function checkLoginState(type) {
+        // prompt user to login via facebook
+        FB.login(function (response) {
+                if (response.authResponse) {
+                    processResponse(response, type);
+                } else {
+                    console.log('User cancelled login or did not fully authorize.');
+                }
+            },
+            {
+                scope: 'email'
+            }
+        );
+    }
+
+    // Load the SDK asynchronously
+    (function (d, s, id) {
+        var js, fjs = d.getElementsByTagName(s)[0];
+        if (d.getElementById(id)) return;
+        js = d.createElement(s);
+        js.id = id;
+        js.src = "//connect.facebook.net/en_US/sdk.js";
+        fjs.parentNode.insertBefore(js, fjs);
+    }(document, 'script', 'facebook-jssdk'));
+
+    // Add access token as hidden fields, submit forms to backend
+    function processResponse(response, type) {
+
+        document.getElementById('fb_login_token').value = response.authResponse.accessToken;
+        document.getElementById('fb_signup_token').value = response.authResponse.accessToken;
+
+        FB.api('/me', function (response) {
+            if (type === "login") {
+                document.getElementById("fb_login").submit();
+            } else if (type === "signup") {
+                document.getElementById("fb_signup").submit();
+            }
+        });
+    }
+</script> <!-- end facebook oauth -->
 <div class="page-header">
     <a id="logo-header-elsa-atag" href="https://vn.elsaspeak.com">
         <img id="logo-header-elsa" src="https://vn.elsaspeak.com/wp-content/uploads/2020/09/LOGO-ELSA.svg"
              alt="ELSA Speak"></a>
-    <div style="font-size: 17px;">Đăng ký</div>
+    <div style="font-size: 17px;"><a href="#" id="myBtn">Đăng ký</a></div>
 </div>
 <hr>
 <div class="main">
@@ -57,6 +189,20 @@
             <h2>Đăng ký tài khoản ELSA thật đơn giản.</h2>
         </div>
         <div id="login-box" class="col-md-12">
+            <!-- facebook login (not support yet) -->
+            <!--
+            <form action="/app/login" method="post" id="fb_login">
+                <input type="hidden" id="fb_voucher" name="voucher">
+                <input type="hidden" class="server" name="server">
+                <input type="hidden" id="fb_login_token" name="facebook_token">
+                <input type="hidden" name="type" value="fb_login">
+            </form>
+            <button class="screen-btn facebook-btn"
+                    onclick="checkLoginState('login');">{% trans 'Login with facebook' %}</button>
+            <h1 class="text-center mt-3 mb-3">OR</h1>
+            -->
+            <!-- facebook login -->
+            <!-- email login -->
             <form id="login-form" class="form" action="/web-subscribes/process" method="post">
                 <div class="form-group">
                     <input type="hidden" name="voucher" id="voucher">
@@ -68,9 +214,48 @@
                 </div>
                 <p class="text-center">{{ error }}</p>
                 <div class="form-group" style="padding-top: 40px;">
-                    <button class="continue" id="login-btn">Tiếp tục</button>
+                    <button class="continue w-100" id="login-btn">Tiếp tục</button>
                 </div>
             </form>
+            <!-- email login -->
+        </div>
+    </div>
+</div>
+
+<div id="myModal" class="modal">
+    <!-- Modal content -->
+    <div class="">
+        <!-- <span class="close"></span> -->
+        <div class="container login" style=" padding-bottom: 39px;">
+            <h2>Đăng Nhập Tài Khoản ELSA</h2>
+            <span class="close-x">&times;</span>
+            <div class="button-social" style="padding-bottom: 30px; padding-top: 20px;">
+                <button class="fb"><img
+                        src="https://vn-stag.elsaspeak.com/wp-content/themes/theme_web_subcribes/images/fb.svg" alt="">
+                    <span class="separator"></span>
+                    <span style="vertical-align: middle; padding-left: 10px;">Đăng nhập với tài khoản Facebook</span>
+                </button>
+            </div>
+            <div><img src="https://vn-stag.elsaspeak.com/wp-content/themes/theme_web_subcribes/images/or.svg" alt="">
+            </div>
+            <div id="signup-box" class="col-md-12">
+                <form id="signup-form" class="form" action="" method="post">
+                    <div class="form-group">
+                        <input type="text" placeholder="Tên của bạn" class="form-control" name="name"
+                               required="required">
+                        <input type="email" placeholder="Email" class="form-control" name="email"
+                               required="required">
+                        <input type="password" placeholder="Mật Khẩu" name="password" id="txtNewPassword"
+                               class="form-control" autocomplete="new-password" required="required">
+                        <input type="password" placeholder="Xác nhận mật khẩu" name="password" id="txtConfirmPassword"
+                               class="form-control" autocomplete="new-password" required="required">
+                    </div>
+                    <div class="text-center" id="signup-err" style="font-size: 18px; color: red;"></div>
+                    <div class="form-group" style="text-align: center; margin-top: 20px;">
+                        <button class="continue w-100" id="signup-btn">Đăng ký</button>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
 </div>
@@ -80,26 +265,139 @@
 <script src="https://cdn.rawgit.com/nnattawat/flip/master/dist/jquery.flip.min.js"></script>
 <script src={% static "assets/bootstrap/js/bootstrap.min.js" %}></script>
 <script type="text/javascript">
+    // Get the modal
+    var modal = document.getElementById("myModal");
+
+    // Get the button that opens the modal
+    var btn = document.getElementById("myBtn");
+
+    // Get the <span> element that closes the modal
+    var span = document.getElementsByClassName("close-x")[0];
+
+    // When the user clicks the button, open the modal
+    btn.onclick = function () {
+        modal.style.display = "block";
+    };
+
+    // When the user clicks on <span> (x), close the modal
+    span.onclick = function () {
+        modal.style.display = "none";
+    };
+
+    // When the user clicks anywhere outside of the modal, close it
+    window.onclick = function (event) {
+        if (event.target == modal) {
+            modal.style.display = "none";
+        }
+    }
+</script>
+<script type="text/javascript">
     $('#login-form').bind('submit', function (e) {
         var button = $('#login-btn');
-
         // Disable the submit button while evaluating if the form should be submitted
         button.prop('disabled', true);
         button.button('loading');
         var valid = true;
-
         // TODO: Do stuff (validations, etc) here and set
         // "valid" to false if the validation fails
-
         if (!valid) {
             // Prevent form from submitting if validation failed
             e.preventDefault();
-
             // Reactivate the button if the form was not submitted
             button.prop('disabled', false);
             button.button('reset');
         }
     });
+    $('#signup-btn').on('click', function (e) {
+        e.preventDefault();
+        var button = $(this);
+        button.prop('disabled', true);
+        button.button('loading');
+
+        var msg_error = '';
+        var name = $('#signup-form input[name=name]').val();
+        var email = $('#signup-form input[name=email]').val();
+        var password = $('#signup-form input[name=password]').val();
+        var confirmPassword = $("#txtConfirmPassword").val();
+        var err_html_messages = {
+            'empty_name': '<p>- Vui lòng nhập tên</p>',
+            'max_name': '<p>- Vui lòng nhập tên ngắn hơn 80 kí tự</p>',
+            'wrong_email_format': '<p>- Vui lòng nhập đúng định dạng email</p>',
+            'pass_not_match': '<p>- Mật khẩu không đúng!</p>',
+        };
+
+        if (!validate(name)) {
+            msg_error += err_html_messages['empty_name']
+        }
+        if (name.length > 80) {
+            msg_error += err_html_messages['max_name']
+        }
+        if (!validateEmail(email)) {
+            msg_error += err_html_messages['wrong_email_format']
+        }
+        if (password !== confirmPassword) {
+            msg_error += err_html_messages['pass_not_match']
+        }
+        if (msg_error) {
+            $('#signup-err').html(msg_error);
+            button.prop('disabled', false);
+            button.button('reset');
+            return
+        }
+
+        $.ajax({
+            type: "POST",
+            url: '/web-subscribes/signup',
+            data: {
+                name: name,
+                email: email,
+                password: password
+            },
+            dataType: 'json',
+            success: function (result) {
+                if (result.status === 'error') {
+                    $('#signup-err').text(result.message)
+                } else {
+                    $('#login-form input[name=email]').val(email);
+                    $('#login-form input[name=password]').val(password);
+                    $('#login-form').submit()
+                }
+            }
+        });
+    });
+
+    function validate(field) {
+        if (field <= 0) {
+            return false
+        }
+        return true;
+    }
+
+    function validateEmail(field) {
+        var reg = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,24}))$/
+        return (field === "") ? "" : !!(reg.test(field));
+    }
+
+    function validatePhone(field) {
+        var flag = false;
+        var phone = field;
+        phone = phone.replace('(+84)', '0');
+        phone = phone.replace('+84', '0');
+        phone = phone.replace('0084', '0');
+        phone = phone.replace(/ /g, '');
+        if (phone != '') {
+            if (phone.length == 10) {
+                if (phone.match(/^\d{10}/)) {
+                    flag = true;
+                }
+            } else if (phone.length == 11) {
+                if (phone.match(/^\d{11}/)) {
+                    flag = true;
+                }
+            }
+        }
+        return flag;
+    }
 </script>
 </body>
 </html>

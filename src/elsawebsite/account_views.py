@@ -1,13 +1,14 @@
-from django.conf import settings
-from django.shortcuts import (redirect, render)
-from django.views import View, defaults
-from django.http import (HttpResponse, HttpResponseRedirect, HttpResponseNotFound)
-from ratelimit.decorators import ratelimit
-from elsawebsite.utils.notification import backend_notification
-from .utils.throttling import real_ip
+from urllib.parse import quote_plus
 
-from .utils import *
+from django.http import (HttpResponse)
+from django.shortcuts import (redirect, render)
 from django.utils.translation import ugettext_lazy
+from django.views import View
+from ratelimit.decorators import ratelimit
+
+from elsawebsite.utils.notification import backend_notification
+from .utils import *
+from .utils.throttling import real_ip
 
 logger = logging.getLogger(__name__)
 
@@ -15,8 +16,32 @@ sorry_message = ugettext_lazy('Service is not available! We are sorry for this i
 not_found_message = ugettext_lazy('Sorry, we can not find your account, please try again later!')
 
 
+def handle_redeem(voucher, user_ip, session_token):
+    if settings.ELSA_STAGE in ('development', 'staging'):
+        TOKEN = settings.DEVELOPMENT_TOKEN
+        VOUCHER_BASE_URL = settings.STAGING_VOUCHER_URL
+    else:
+        TOKEN = settings.PRODUCTION_TOKEN
+        VOUCHER_BASE_URL = settings.VOUCHER_URL
+
+    headers = {"x-access-token": TOKEN,
+               "x-session-token": session_token,
+               "X-Forwarded-For": user_ip,
+               "cf-connecting-ip": user_ip}
+    VOUCHER_URL = VOUCHER_BASE_URL + voucher.strip()
+
+    try:
+        response = requests.post(VOUCHER_URL, headers=headers)
+        logger.info(f'Redeem Voucher with voucher: {VOUCHER_URL} {voucher} - '
+                    f'header: {headers} - response: {response.text} {response.status_code}')
+        return response
+    except:
+        logger.exception(f'Redeem Voucher with voucher: {voucher} fail to request voucher server {headers}')
+        return None
+
+
 def redeem(request, voucher, user_ip, session_token, country=''):
-    logger.info(f'Redem voucher {voucher} - ip: {user_ip} - session_token: {session_token}')
+    logger.info(f'Redeem voucher {voucher} - ip: {user_ip} - session_token: {session_token}')
     template_redeem = 'pages/redeem_vn.html' if country == 'VN' else 'pages/redeem.html'
     template_login = 'pages/login_vn.html' if country == 'VN' else 'pages/login.html'
     server = request.POST.get('server')
@@ -29,23 +54,17 @@ def redeem(request, voucher, user_ip, session_token, country=''):
         return render(request, template_redeem, session_context)
 
     if settings.ELSA_STAGE in ('development', 'staging'):
-        TOKEN = settings.DEVELOPMENT_TOKEN
         VOUCHER_BASE_URL = settings.STAGING_VOUCHER_URL
     else:
-        TOKEN = settings.PRODUCTION_TOKEN
         VOUCHER_BASE_URL = settings.VOUCHER_URL
-    headers = {"x-access-token": TOKEN,
-               "x-session-token": session_token,
-               "X-Forwarded-For": user_ip,
-               "cf-connecting-ip": user_ip}
+
     VOUCHER_URL = VOUCHER_BASE_URL + voucher.strip()
-    try:
-        response = requests.post(VOUCHER_URL, headers=headers)
-    except:
-        logger.exception(f'Redeem Voucher with voucher: {voucher} fail to request voucher server {headers}')
+
+    response = handle_redeem(voucher, user_ip, session_token)
+    if response is None:
         session_context['error'] = sorry_message
         return render(request, template_redeem, session_context)
-    logger.info(f'Redeem Voucher with voucher: {VOUCHER_URL} {voucher} - header: {headers} - response: {response.text} {response.status_code}')
+
     if 200 <= response.status_code < 300:
         # if response.status_code == 202:
         return render(request, 'pages/results.html', {
@@ -106,7 +125,53 @@ class LoginView(View):
         'captcha': captcha
     }
 
-    def check_capcha(self, request):
+    def handle_login(self, request):
+        email = request.POST.get('email')
+        password = request.POST.get('password')
+        request_type = request.POST.get('type')
+        facebook_token = request.POST.get('facebook_token')
+
+        # user_ip based on utils/throttling.py
+        user_ip = real_ip(request)
+        if not self.check_captcha(request):
+            return ugettext_lazy('Invalid captcha')
+
+        # change urls and tokens there's a server params in url
+        if settings.ELSA_STAGE in ('development', 'staging'):
+            LOGIN_URL = settings.STAGING_LOGIN_URL
+            TOKEN = settings.DEVELOPMENT_TOKEN
+        else:
+            LOGIN_URL = settings.APP_LOGIN_URL
+            TOKEN = settings.PRODUCTION_TOKEN
+
+        headers = {
+            "x-access-token": TOKEN,
+            "X-Forwarded-For": user_ip,
+            "cf-connecting-ip": user_ip,
+            "elsa-app": 'website'
+        }
+
+        # Check if it is a fb login
+        if request_type == 'fb_login':
+            if not facebook_token:
+                return ugettext_lazy('Fail to login with facebook, please try again!')
+            body = {"facebook_token": facebook_token}
+        else:
+            if not email or not password:
+                return ugettext_lazy('Missing email or password')
+            body = {"email": email, "password": password}
+
+        print(f"Login {LOGIN_URL}, {headers} email {email} facebook_token {facebook_token}")
+
+        try:
+            response = requests.post(LOGIN_URL, headers=headers, json=body)
+            print(f"Login {LOGIN_URL}, {headers} response:  {response.status_code}, {response.text}")
+            return response
+        except:
+            print(f'Fail to request login server')
+            return sorry_message
+
+    def check_captcha(self, request):
         if self.captcha:
             user_ip = real_ip(request)
             CAPTCHA_URL = settings.CAPTCHA_URL
@@ -146,50 +211,17 @@ class LoginView(View):
         set_lang(request, self.lang)
         self.country = get_ip(request)
         # Form Params
-        email = request.POST.get('email')
-        password = request.POST.get('password')
         voucher = request.POST.get('voucher')
-        request_type = request.POST.get('type')
         server = request.POST.get('server')
-        facebook_token = request.POST.get('facebook_token')
         country = self.country
         _, template_redeem = self.get_template()
         # user_ip based on utils/throttling.py
         user_ip = real_ip(request)
-        if not self.check_capcha(request):
-            return self.error_case(request, ugettext_lazy('Invalid captcha'))
 
-        # change urls and tokens there's a server params in url
-        if settings.ELSA_STAGE in ('development', 'staging'):
-            LOGIN_URL = settings.STAGING_LOGIN_URL
-            TOKEN = settings.DEVELOPMENT_TOKEN
-        else:
-            LOGIN_URL = settings.APP_LOGIN_URL
-            TOKEN = settings.PRODUCTION_TOKEN
+        response = self.handle_login(request)
+        if isinstance(response, str):
+            return self.error_case(request, response)
 
-        headers = {
-            "x-access-token": TOKEN,
-            "X-Forwarded-For": user_ip,
-            "cf-connecting-ip": user_ip,
-            "elsa-app": 'website'
-        }
-
-        # Check if it is a fb login
-        if request_type == 'fb_login':
-            if not facebook_token:
-                return self.error_case(request, ugettext_lazy('Fail to login with facebook, please try again!'))
-            body = {"facebook_token": facebook_token}
-        else:
-            if not email or not password:
-                return self.error_case(request, ugettext_lazy('Missing email or password'))
-            body = {"email": email, "password": password}
-        print(f"Login {LOGIN_URL}, {headers} email {email} facebook_token {facebook_token}")
-        try:
-            response = requests.post(LOGIN_URL, headers=headers, json=body)
-        except:
-            print(f'Fail to request login server')
-            return self.error_case(request, sorry_message)
-        print(f"Login {LOGIN_URL}, {headers} response:  {response.status_code}, {response.text}")
         if response.status_code == 200:
             try:
                 session_token = json.loads(response.text)['session']
@@ -208,7 +240,12 @@ class LoginView(View):
             except:
                 logger.exception('Login return empty session')
                 return redirect('login')
+
         elif 500 <= response.status_code < 600:  # 5xx
+            if settings.ELSA_STAGE in ('development', 'staging'):
+                LOGIN_URL = settings.STAGING_LOGIN_URL
+            else:
+                LOGIN_URL = settings.APP_LOGIN_URL
             backend_notification(LOGIN_URL, response.status_code)
             return self.error_case(request, sorry_message)
 
@@ -231,7 +268,7 @@ class RedeemVoucherView(LoginView):
         voucher = request.POST.get('voucher')
         user_ip = real_ip(request)
         country = get_ip(request)
-        if not self.check_capcha(request):
+        if not self.check_captcha(request):
             return self.error_case(request, ugettext_lazy('Invalid captcha'))
         return redeem(request, voucher, user_ip, session_token, country=country)
 
@@ -242,30 +279,24 @@ class RedeemVoucherVNView(RedeemVoucherView):
 
 class SignUp(LoginView):
 
-    def post(self, request):
-        set_lang(request, self.lang)
-        # form params
+    def handle_signup(self, request):
         username = request.POST.get('username')
         email = request.POST.get('email')
         password = request.POST.get('password')
         finish_onboard = request.POST.get('finish_onboard').lower() == 'true' if request.POST.get('finish_onboard') else False
         facebook_token = request.POST.get('facebook_token')
         request_type = request.POST.get('type')
-        server = request.POST.get('server')
         user_ip = real_ip(request)
-        country = get_ip(request)
-        _, template_redeem = self.get_template()
-        if not self.check_capcha(request):
-            return self.error_case(request, ugettext_lazy('Invalid captcha'))
+        if not self.check_captcha(request):
+            return ugettext_lazy('Invalid captcha')
         # change urls and tokens there's a server params in url
         if settings.ELSA_STAGE in ('development', 'staging'):
             SIGNUP_URL = settings.STAGING_SIGNUP_URL
             TOKEN = settings.DEVELOPMENT_TOKEN
-            LOGIN_URL = settings.STAGING_LOGIN_URL
         else:
-            LOGIN_URL = settings.APP_LOGIN_URL
             SIGNUP_URL = settings.SIGNUP_URL
             TOKEN = settings.PRODUCTION_TOKEN
+
         headers = {"x-access-token": TOKEN, "X-Forwarded-For": user_ip, "cf-connecting-ip": user_ip}
         # check if it is a fb signup
         if request_type == "fb_signup":
@@ -277,13 +308,38 @@ class SignUp(LoginView):
         logger.info(f"Signup {SIGNUP_URL}, {headers} email {email} facebook_token {facebook_token}")
         try:
             response = requests.post(SIGNUP_URL, headers=headers, json=body)
+            logger.info(f"Signup {SIGNUP_URL}, {headers} response:  {response.status_code}, {response.text}")
+            return {
+                'response': response,
+                'headers': headers,
+                'body': body,
+            }
         except:
             logger.exception(f'Fail to request signup server')
-            return self.error_case(request, sorry_message)
-        logger.info(f"Signup {SIGNUP_URL}, {headers} response:  {response.status_code}, {response.text}")
+            return sorry_message
+
+    def post(self, request):
+        set_lang(request, self.lang)
+        # form params
+        server = request.POST.get('server')
+        country = get_ip(request)
+        _, template_redeem = self.get_template()
+
+        if settings.ELSA_STAGE in ('development', 'staging'):
+            SIGNUP_URL = settings.STAGING_SIGNUP_URL
+            LOGIN_URL = settings.STAGING_LOGIN_URL
+        else:
+            LOGIN_URL = settings.APP_LOGIN_URL
+            SIGNUP_URL = settings.SIGNUP_URL
+
+        data = self.handle_signup(request)
+        if isinstance(data, str):
+            return self.error_case(request, data)
+
+        response, headers, body = data['response'], data['headers'], data['body']
+
         if response.status_code == 201:
             # sign users in after they have successfully signed up
-            logger.info(f"Login {LOGIN_URL}, {headers}  email {email} facebook_token {facebook_token}")
             try:
                 login_response = requests.post(LOGIN_URL, headers=headers, json=body)
             except:
@@ -317,6 +373,7 @@ class SignUp(LoginView):
 
 
 def resetPassword(request):
+    print(f'[ResetPasswordRequest] {request.POST.dict()}')
     if request.method == 'GET':
         return redirect('login')
 
@@ -332,14 +389,19 @@ def resetPassword(request):
             return render(request, template_login, {'error': ugettext_lazy('Missing email')})
 
         if settings.ELSA_STAGE in ('development', 'staging'):
-            PASSWORD_RESET_URL = settings.STAGING_PASSWORD_RESET_URL + email
+            PASSWORD_RESET_URL = settings.STAGING_PASSWORD_RESET_URL
             TOKEN = settings.DEVELOPMENT_TOKEN
         else:
-            PASSWORD_RESET_URL = settings.PASSWORD_RESET_URL + email
+            PASSWORD_RESET_URL = settings.PASSWORD_RESET_URL
             TOKEN = settings.PRODUCTION_TOKEN
+
+        PASSWORD_RESET_URL = PASSWORD_RESET_URL + quote_plus(email)
+
         user_ip = real_ip(request)
         headers = {"x-access-token": TOKEN, "X-Forwarded-For": user_ip, "cf-connecting-ip": user_ip}
         response = requests.get(PASSWORD_RESET_URL, headers=headers)
+        print(f'[ResetPasswordView] {PASSWORD_RESET_URL} [response] {response.status_code}, {response.text} '
+              f'[headers] {headers}')
         logger.info(f"Reset password {headers} -- {response.status_code}, {response.text}")
         # message = json.loads(response.text)['message'] + ""
         message = "Một liên kết đã được gửi tới {} để thay đổi mật khẩu của bạn. Vui lòng kiểm tra email của bạn và thư mục Spam".format(
@@ -367,6 +429,7 @@ class ResetPassView(View):
 
     def post(self, request):
         set_lang(request)
+        print(f'[ResetPassRequest] {request.POST.dict()}')
         hash = request.GET.get('h')
         server = request.GET.get('server')
         password = request.POST.get('password')
@@ -384,6 +447,7 @@ class ResetPassView(View):
             "password": password
         }
         response = requests.post(LOGIN_URL, headers=headers, json=data)
+        print(f'[ResetPassView] {LOGIN_URL} {response}')
         country = get_ip(request)
         template_login = 'pages/login_vn.html' if country == 'VN' else 'pages/login.html'
         if 500 <= response.status_code < 600:  # 5xx
@@ -514,7 +578,8 @@ class Dashboard(View):
             else:
                 body = {"email": email, "password": password}
             response = requests.delete(DELETE_URL, headers=delete_headers, json=body)
-            logger.info(f"Delete Body:  {body} delete_headers {delete_headers} Response from delete: {response.text}, {response.status_code}")
+            logger.info(f"Delete Body:  {body} delete_headers {delete_headers} "
+                        f"Response from delete: {response.text}, {response.status_code}")
             success_msg = ugettext_lazy("Your account was successfully deleted. If you changed your mind, please sign up again.")
             if response.status_code == 200:
                 return render(request, 'pages/login.html', {"error": success_msg})
