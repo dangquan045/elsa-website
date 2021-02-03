@@ -3,7 +3,7 @@ kind: ConfigMap
 metadata:
   name: {{ include "website.fullname" . }}-routing
   labels:
-  {{ include "website.labels" . | indent 4 }}
+{{ include "website.labels" . | indent 4 }}
 data:
   elsaspeak.conf: |-
     {{- if .Values.nginx.cache.enabled }}
