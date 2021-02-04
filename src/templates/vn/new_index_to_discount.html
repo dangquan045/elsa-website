@@ -110,8 +110,12 @@
 								<img alt src="{{partner_logo}}" class="logo">
 								{% endif %}
 							</a>
-							<h2 class="slogann">{% trans "Anyone can" %}</h2>
-							<h2 class="slogan">{% trans "speak English" %}</h2>
+                            {% if extra_info and extra_info.slogan %}
+                                <h2>{{ extra_info.slogan }}</h2>
+                            {% else %}
+                                <h2 class="slogann">{% trans "Anyone can" %}</h2>
+                                <h2 class="slogan">{% trans "speak English" %}</h2>
+                            {% endif %}
 							<a href="#dangki" class="btn buttonred scrollToDangKy">
 								{% trans "REGISTER NOW" %}
 							</a>
@@ -123,7 +127,7 @@
 								{% endif %}
 
 								{% if show_discount_percent %}
-								</br>
+								<br/>
 								{% blocktrans %}Use discount code {{show_discount}} to get another {{show_discount_percent}}% off{% endblocktrans %}
 								{% endif %}
 							</strong></p>
@@ -500,8 +504,28 @@
 	</footer>
 	{% endif %}
 	<!--end dk-->
-	
-	<section id="section1">
+
+    {% if extra_info and extra_info.testimonial_text %}
+    <section id="testimonial">
+        <div class="container">
+			<div class="row">
+				<div class="col-md-6 col-xs-12">
+                    <center>
+                        <img alt src="{{ extra_info.testimonial_photo }}" class="">
+                    </center>
+				</div>
+				<div class="col-md-4 col-xs-12" style="padding-top: 100px;">
+					<div class="row">
+						<div class="col-md-12 col-xs-12">
+                            {{ extra_info.testimonial_text|safe }}
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+    </section>
+    {% endif %}
+	<section id="section1" {% if extra_info and extra_info.hide_section and "section1" in extra_info.hide_section %}style="display:none;"{% endif %}>
 		<div class="container">
 			<div class="col-md-10 col-md-offset-1 col-xs-12">
 				<div class="row">
@@ -585,7 +609,7 @@
 			</div>
 		</div>
 	</section>
-	<section id="section2">
+	<section id="section2" {% if extra_info and extra_info.hide_section and "section2" in extra_info.hide_section %}style="display:none;"{% endif %}>
 		<div class="container-fluid">
 			<div class="row">
 				<div class="col-md-6 col-xs-12">
@@ -674,7 +698,7 @@
 			</div>
 		</div>
 	</section>
-	<section id="section3">
+	<section id="section3" {% if extra_info and extra_info.hide_section and "section3" in extra_info.hide_section %}style="display:none;"{% endif %}>
 		<div class="container">
 			<div class="row">
 				<center>
@@ -723,7 +747,7 @@
 			</div>
 		</div>
 	</section>
-	<section id="section4">
+	<section id="section4" {% if extra_info and extra_info.hide_section and "section4" in extra_info.hide_section %}style="display:none;"{% endif %}>
 		<div class="container">
 			<div class="row">
 				<center>
@@ -799,8 +823,12 @@
 			</div>
 		</div>
 	</section>
-	{% include "vn/sections/section5.html" %}
-	<section id="section6">
+	{% if extra_info and extra_info.hide_section and "section5" in extra_info.hide_section %}
+
+    {% else %}
+        {% include "vn/sections/section5.html" %}
+    {% endif %}
+	<section id="section6" {% if extra_info and extra_info.hide_section and "section6" in extra_info.hide_section %}style="display:none;"{% endif %}>
 		<div class="container">
 			<div class="row">
 				<div class="col-md-12">
@@ -885,9 +913,9 @@
 		</div>
 	</section>
 	{% if LANGUAGE_CODE != 'es' and LANGUAGE_CODE != 'br' %}
-	{% if lead_source != 'AFF' %}
-		{% include "vn/payment/section/FAQ_section.html" %}
-	{% endif %}
+        {% if lead_source != 'AFF' %}
+            {% include "vn/payment/section/FAQ_section.html" %}
+        {% endif %}
 	{% endif %}
 	<footer id="dangki" style="{% if lead_source == 'Affiliate'%} padding-top: 50px!important {%endif%}">
 		<div class="container" >
@@ -903,7 +931,7 @@
 									<p><strong>{% trans "HURRY UP! TIME LEFT" %}:</strong></p>
 									<p><strong>{% trans "ENTER COUPON CODE TO RECEIVE DISCOUNTS" %}</strong></p>
 								</center>
-																<div id="countdown"></div>
+                                <div id="countdown"></div>
 							</div>
 						</div>
 						<!-- EDIT FROM HERE -->
