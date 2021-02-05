@@ -393,17 +393,16 @@ class BasePaymentView(BaseView, s3.Converter):
     def gen_voucher_list(membership, quantity, discount_percent, discount_code, amt, method='', price_reducing_code='',
                          code=None, lead_source=''):
         prefix = discount_code
-        if prefix.startswith('LP18'):
-            prefix = f'TELVI{discount_code[4:]}'
         voucher_dict = voucher_util.gen_voucher_list(membership, quantity, discount_percent, prefix, amt)
         buy1get1 = BUY1GET1.check_buy1get1(discount_code, membership, quantity, method=method)
-        if method.lower() == 'payoo':
-            prefix = f'{discount_code}PA' if discount_code != "" else 'TELVIPA'
-        elif method.lower() == 'momo':
-            prefix = f'{discount_code}MO' if discount_code != "" else 'TELVIMO'
-        elif method.lower() == 'paypal':
-            prefix = discount_code if discount_code != 'TELVI' else 'TELVI01'
-            prefix = prefix if prefix != 'APPVI' else 'APPVI01'
+        prefix = gsheet.modify_prefix(prefix, method=method)
+        # if method.lower() == 'payoo':
+        #     prefix = f'{discount_code}PA' if discount_code != "" else 'TELVIPA'
+        # elif method.lower() == 'momo':
+        #     prefix = f'{discount_code}MO' if discount_code != "" else 'TELVIMO'
+        # elif method.lower() == 'paypal':
+        #     prefix = discount_code if discount_code != 'TELVI' else 'TELVI01'
+        #     prefix = prefix if prefix != 'APPVI' else 'APPVI01'
         for item in buy1get1:
             if item['membership'] not in voucher_dict:
                 voucher_dict.update(voucher_util.gen_voucher_list(item['membership'], item['quantity'], 100, prefix, 0))
@@ -451,88 +450,126 @@ class BasePaymentView(BaseView, s3.Converter):
         else:
             return data
 
+    def save_voucher(self, order_no, crm_id, membership, voucher_list, customer_email, discount_code, discount_percent,
+                     price_reducing_code, device, phone, _membership_amount, method):
+        # TODO: decide to use this function or not
+        now = datetime.datetime.now()
+        formatted_date = now.strftime("%Y-%m-%d")
+        month = now.strftime("%m")
+        self.post_to_dynamodb(order_no, discount_percent, voucher_list, customer_email, str(discount_code),
+                              str(membership))
+        # payoo - momo
+        if method.lower() in ('momo', 'payoo'):
+            self.post_to_rev_tracking(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
+                                      str(membership), _membership_amount, device, phone, method=method.upper(),
+                                      formatted_date=formatted_date, month=month,
+                                      price_reducing_code=price_reducing_code)
+            self.post_to_gsheet(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
+                                str(membership), _membership_amount, device, phone, method=method.upper(),
+                                formatted_date=formatted_date, month=month,
+                                price_reducing_code=price_reducing_code)
+
+        else:
+            # paypal
+            self.post_to_rev_tracking(order_no, discount_percent, voucher_list, customer_email, discount_code,
+                                      membership, _membership_amount, formatted_date=formatted_date, device=device,
+                                      price_reducing_code=price_reducing_code)
+            self.post_to_gsheet(order_no, discount_percent, voucher_list, customer_email, discount_code,
+                                membership, _membership_amount, formatted_date=formatted_date, device=device,
+                                price_reducing_code=price_reducing_code)
+        gsheet.special_sheets(membership, voucher_list, customer_email, discount_code,
+                       _membership_amount, discount_percent, formatted_date=formatted_date)
+
     @pf.run_async_in_thread
     def save_payment(self, crm_id, lead_source, method, user_info, payment_info, discount_info, campaign_info):
-        web_tracking_lead_source = campaign_info.get('web_tracking_lead_source', '')
-        lead_id = crm_id
-        if user_info.get('type') == 'DEAL':
-            lead_id = campaign_info.get('lead_id', '')
-            if not lead_id:
-                lead_id = zoho.get_lead_from_deal_zoho(record_id=crm_id)
-                campaign_info['lead_id'] = lead_id
-        if not web_tracking_lead_source:
-            web_tracking_lead_source = self.get_web_tracking_lead_source(lead_id)
-            campaign_info['web_tracking_lead_source'] = web_tracking_lead_source
-        if web_tracking_lead_source.startswith('REFERRAL_'):
-            referral_id = web_tracking_lead_source[9:]
-            campaign_info['lead_source'] = 'REFERRAL'
-            campaign_info['referral_id'] = referral_id
-            try:
-                referral_link = Referral.get_referral_link(referral_id)
-                ReferralPayment.new(crm_id=crm_id, referral_id=referral_id,
-                                    email=user_info.get('email'), phone=user_info.get('phone'),
-                                    membership=discount_info.get('membership'),
-                                    amount=discount_info.get('amount'),
-                                    currency=discount_info.get('currency', 'USD'),
-                                    voucher=discount_info.get('voucher', [''])[0],
-                                    referral_link=referral_link,
-                                    )
-            except:
-                logger.error('saving referral payment fail')
-        user_info['crm_id'] = crm_id
-        payment_info['method'] = method
-        if user_info.get('type') == 'DEAL' and method.lower() == 'cod':
-            # one deal one payment
-            SuccessPayment.update_or_create(crm_id=crm_id, lead_source=lead_source, method=method, user_info=user_info,
-                               discount_info=discount_info, payment_info=payment_info,
-                               campaign_info=campaign_info)
-        else:
-            SuccessPayment.new(crm_id=crm_id, lead_source=lead_source, method=method, user_info=user_info,
-                               discount_info=discount_info, payment_info=payment_info,
-                               campaign_info=campaign_info)
-        # For VN only
-        membership = discount_info.get('membership')
-        discount_first = DiscountFirst(discount_info.get('discount_code'), 'vnd')
-        price = float(discount_info.get('vnd', 0))
-        if not price:
-            price = self.convert_usd_to_vnd(discount_info.get('amount'))
-        discount_price, list_price = discount_first.get_price_info(None, membership)
+        logger.info(f'save_payment crm_id={crm_id}, lead_source={lead_source}, method={method}, user_info={user_info},'
+                    f'payment_info={payment_info}, discount_info={discount_info}, campaign_info={campaign_info}')
+        try:
+            web_tracking_lead_source = campaign_info.get('web_tracking_lead_source', '')
+            lead_id = crm_id
+            if user_info.get('type') == 'DEAL':
+                lead_id = campaign_info.get('lead_id', '')
+                if not lead_id:
+                    lead_id = zoho.get_lead_from_deal_zoho(record_id=crm_id)
+                    campaign_info['lead_id'] = lead_id
+            if not web_tracking_lead_source:
+                web_tracking_lead_source = self.get_web_tracking_lead_source(lead_id)
+                campaign_info['web_tracking_lead_source'] = web_tracking_lead_source
+            if web_tracking_lead_source.startswith('REFERRAL_'):
+                referral_id = web_tracking_lead_source[9:]
+                campaign_info['lead_source'] = 'REFERRAL'
+                campaign_info['referral_id'] = referral_id
+                try:
+                    referral_link = Referral.get_referral_link(referral_id)
+                    ReferralPayment.new(crm_id=crm_id, referral_id=referral_id,
+                                        email=user_info.get('email'), phone=user_info.get('phone'),
+                                        membership=discount_info.get('membership'),
+                                        amount=discount_info.get('amount'),
+                                        currency=discount_info.get('currency', 'USD'),
+                                        voucher=discount_info.get('voucher', [''])[0],
+                                        referral_link=referral_link,
+                                        )
+                except:
+                    logger.error('saving referral payment fail')
+            user_info['crm_id'] = crm_id
+            payment_info['method'] = method
+            if user_info.get('type') == 'DEAL' and method.lower() == 'cod':
+                # one deal one payment
+                SuccessPayment.update_or_create(crm_id=crm_id, lead_source=lead_source, method=method, user_info=user_info,
+                                   discount_info=discount_info, payment_info=payment_info,
+                                   campaign_info=campaign_info)
+            else:
+                SuccessPayment.new(crm_id=crm_id, lead_source=lead_source, method=method, user_info=user_info,
+                                   discount_info=discount_info, payment_info=payment_info,
+                                   campaign_info=campaign_info)
+            # For VN only
+            membership = discount_info.get('membership')
+            discount_first = DiscountFirst(discount_info.get('discount_code'), 'vnd')
+            price = float(discount_info.get('vnd', 0))
+            if not price:
+                price = self.convert_usd_to_vnd(discount_info.get('amount'))
+            discount_price, list_price = discount_first.get_price_info(None, membership)
 
-        vat = OrderVAT.get(crm_id)
-        if vat is None:
-            vat = OrderVAT.get(lead_id)
+            vat = OrderVAT.get(crm_id)
+            if vat is None:
+                vat = OrderVAT.get(lead_id)
 
-        if vat is not None and not vat.is_tracked:
-            try:
-                payment_method = user_info.get('cod_partner') if method == 'cod' else method
-                now = datetime.datetime.now()
-                formatted_date = now.strftime("%Y-%m-%d")
-                gsheet.post_to_tracking_vat(vat_address=vat.address,
-                                            vat_company=vat.company,
-                                            vat_email=vat.email,
-                                            vat_name=vat.name,
-                                            vat_number=vat.number,
-                                            payment_method=payment_method,
-                                            membership=membership,
-                                            base_price=price,
-                                            quantity=1,
-                                            total_price=price,
-                                            deal_date=formatted_date
-                                            )
-                OrderVAT.update_or_create(is_tracked=True, crm_id=vat.crm_id)
-            except:
-                logger.error('post_to_tracking_vat fail')
+            if vat is not None and not vat.is_tracked:
+                try:
+                    payment_method = user_info.get('cod_partner') if method == 'cod' else method
+                    now = datetime.datetime.now()
+                    formatted_date = now.strftime("%Y-%m-%d")
+                    gsheet.post_to_tracking_vat(vat_address=vat.address,
+                                                vat_company=vat.company,
+                                                vat_email=vat.email,
+                                                vat_name=vat.name,
+                                                vat_number=vat.number,
+                                                payment_method=payment_method,
+                                                membership=membership,
+                                                base_price=price,
+                                                quantity=1,
+                                                total_price=price,
+                                                deal_date=formatted_date
+                                                )
+                    OrderVAT.update_or_create(is_tracked=True, crm_id=vat.crm_id)
+                except:
+                    logger.error('post_to_tracking_vat fail')
 
-        if web_tracking_lead_source == 'INFACCESSTRADE':
-            _discount = round((discount_price - price) / discount_price)
-            # _discount = discount_first.re_calulate_discount(price, membership)
-            payment_info = {
-                'membership': membership,
-                'price': price,
-                'discount': _discount,
-                'phone': user_info.get('phone'),
-            }
-            Affiliate.accesstrade_order(web_tracking_lead_source, lead_id, payment_info, method=method.upper())
+            if web_tracking_lead_source == 'INFACCESSTRADE':
+                _discount = round((discount_price - price) / discount_price)
+                # _discount = discount_first.re_calulate_discount(price, membership)
+                payment_info = {
+                    'membership': membership,
+                    'price': price,
+                    'discount': _discount,
+                    'phone': user_info.get('phone'),
+                }
+                Affiliate.accesstrade_order(web_tracking_lead_source, lead_id, payment_info, method=method.upper())
+            logger.info(f'save_payment finish')
+        except Exception as eee:
+            email.send_mail(settings.ADMIN_MAILS, 'Success payment saving', f'Error: {eee}')
+            logger.exception('save_payment')
+            raise
 
 
 class MultiMembership:
