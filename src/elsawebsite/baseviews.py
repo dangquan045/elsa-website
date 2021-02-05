@@ -74,7 +74,7 @@ class BaseView(View):
 
     @staticmethod
     def display_discount(prefix='', currency='', lead_source=''):
-        discount_codes = {'payoo': 'PAYOO50'}
+        discount_codes = {'payoo': 'PAYOO50', 'OL': 'OP30'}
         codes = {method: DiscountCode.get(discount_codes[method]) for method in discount_codes}
         data = {method: {
             'can_apply': codes[method].is_valid_silent(prefix, currency, lead_source, method=method)
