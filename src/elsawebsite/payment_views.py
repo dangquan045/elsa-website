@@ -228,8 +228,8 @@ class NewPayPal(BasePaymentView):
         voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, prefix, usd_amount,
                                              method=PAYPAL_METHOD, price_reducing_code=price_reducing_code,
                                              lead_source=lead_source)
-        prefix = discount_code if discount_code != 'TELVI' else 'TELVI01'
-        prefix = prefix if prefix != 'APPVI' else 'APPVI01'
+        # prefix = discount_code if discount_code != 'TELVI' else 'TELVI01'
+        # prefix = prefix if prefix != 'APPVI' else 'APPVI01'
         self.code_applied(price_reducing_code)
 
         _membership_amount = usd_amount
@@ -735,7 +735,7 @@ class PayooNotify(BasePaymentViewVN):
                     voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code,
                                                          total_amount, price_reducing_code=price_reducing_code,
                                                          method='payoo', lead_source='')
-                    discount_code = f'{discount_code}PA' if discount_code != "" else 'TELVIPA'
+                    # discount_code = f'{discount_code}PA' if discount_code != "" else 'TELVIPA'
                     now = datetime.datetime.now()
                     formatted_date = now.strftime("%Y-%m-%d")
                     month = now.strftime("%m")
@@ -937,7 +937,7 @@ class MomoReturn(BasePaymentViewVN):
                 voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, amount,
                                                      price_reducing_code=price_reducing_code,
                                                      method='momo', lead_source='')
-                discount_code = f'{discount_code}MO' if discount_code != "" else 'TELVIMO'
+                # discount_code = f'{discount_code}MO' if discount_code != "" else 'TELVIMO'
                 now = datetime.datetime.now()
                 formatted_date = now.strftime("%Y-%m-%d")
                 month = now.strftime("%m")
@@ -1019,10 +1019,7 @@ class PaymentFix(BasePaymentViewVN):
             voucher_dict = self.gen_voucher_list(membership, 1, discount_percent, discount_code, total_amount,
                                                  price_reducing_code=price_reducing_code,
                                                  method=method, lead_source=lead_source)
-            if method.lower() == 'momo':
-                discount_code = 'TELVIMO'
-            else:
-                discount_code = 'TELVIPA'
+            discount_code = 'TELVI'
             now = datetime.datetime.now()
             formatted_date = now.strftime("%Y-%m-%d")
             month = now.strftime("%m")
