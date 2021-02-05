@@ -13,7 +13,7 @@ import ast
 
 from boto3.dynamodb.conditions import Key
 from django.http import HttpResponse
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from datetime import timedelta, datetime, time
 
 from django.template import Template, RequestContext
@@ -1998,4 +1998,64 @@ class CloneDealFromDealLost(View):
             return HttpResponse(json.dumps({'msg': str(ex)}), content_type='application/json', status=500)
 
 
+class CheckPaypal(View):
+    def get_paypal_data(self, tx):
+        url = settings.PAYPAL_URL
+        identity_token = settings.PAYPAL_IDENTITY_TOKEN
+        body = {"cmd": "_notify-synch", "tx": tx, "at": identity_token}
+        paypal_response = requests.post(url, body)
 
+        fields = paypal_response.text.split('\n')
+        transaction_status = fields[0]
+        if transaction_status == 'SUCCESS':
+            transaction_fields = dict()
+            for field in fields[1:(len(fields) - 1)]:
+                details = field.split('=')
+                transaction_fields[details[0]] = details[1]
+            return transaction_fields
+        return {}
+
+    def get(self, request):
+        transaction_id = request.GET.get('transaction_id')
+        if not transaction_id:
+            template = Template('<h3>Input Paypal Transaction ID</h3>'
+                                '<form method="GET">'
+                                '<input type="text" name="transaction_id">'
+                                '<input type="submit" name="submit">'
+                                '</form>')
+            return HttpResponse(template.render(RequestContext(request)))
+        else:
+            tx = transaction_id
+            try:
+                voucher = voucher_util.get_voucher_list(tx)
+                if voucher:
+                    template = Template(f'<h3>{tx}: Voucher Generated: {voucher}</h3>'
+                                        f'<h3>Input Other Paypal Transaction ID</h3>'
+                                        f'<form method="GET">'
+                                        f'<input type="text" name="transaction_id">'
+                                        f'<input type="submit" name="submit">'
+                                        f'</form>')
+                    return HttpResponse(template.render(RequestContext(request)))
+            except:
+                pass
+            paypal_data = self.get_paypal_data(tx)
+            api = 'https://elsaspeak.com/payment/paypal1'
+            cc = paypal_data.get('mc_currency')
+            try:
+                amt = paypal_data["mc_gross"]
+                item_name = str(paypal_data.get('item_name', paypal_data.get('item_name1', '')))
+                item_number = str(paypal_data.get('item_number', paypal_data.get('item_number1', '')))
+                if paypal_data.get("custom"):
+                    link = f'{api}?amt={amt}&cc={cc}&cm={paypal_data["custom"]}&item_name={item_name}&item_number={item_number}&st=Completed&tx={tx}'
+                else:
+                    link = f'{api}?amt={amt}&cc={cc}&item_name={item_name}&item_number={item_number}&st=Completed&tx={tx}'
+                return redirect(link)
+            except Exception as e:
+                template = Template(f'<h3>{tx}: Sorry, we can not find the data. '
+                                    f'Please generate new voucher for the user if her payment was success</h3>'
+                                    f'<h3>Input Other Paypal Transaction ID</h3>'
+                                    f'<form method="GET">'
+                                    f'<input type="text" name="transaction_id">'
+                                    f'<input type="submit" name="submit">'
+                                    f'</form>')
+                return HttpResponse(template.render(RequestContext(request)))

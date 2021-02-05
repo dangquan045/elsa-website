@@ -25,6 +25,7 @@ urlpatterns = [
 	url(r"^voucher-free-ja$", login_required(views.ModelFreeVoucherJaView.as_view()), name="list-voucher-free-ja"),
 	url(r"^voucher-free-null-ja$", login_required(views.ModelFreeVoucherNullJaView.as_view()), name="list-voucher-free-null-ja"),
 	url(r"^voucher-free-all$", login_required(views.ModelFreeVoucherAllView.as_view()), name="list-voucher-free-all"),
+	url(r"^check-paypal$", login_required(views.CheckPaypal.as_view()), name="check-paypal"),
 	url(r"^cron-gsheet$", views.GheetCron.as_view(), name="cron-gheet"),
 	url(r"^cron-unique-discount-code$", views.ClearUsingCron.as_view(), name="clear-using-flag"),
 	url(r"^cron-unique-discount-code-cod$", views.ClearUsingCronCOD.as_view(), name="clear-using-flag"),

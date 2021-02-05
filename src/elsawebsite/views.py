@@ -29,9 +29,6 @@ class Youglish(View):
         return render(request, 'pages/youglish.html')
 
 
-
-
-
 class RegularPayment(View):
     def get(self, request):
         return render(request, 'pages/thankyou.html')
@@ -312,6 +309,7 @@ class LandingPageB2BView(View):
 class LPB2BThankYouView(View):
     def get(self, request):
         return render(request, 'pages/b2b/thankyou.html')
+
 
 class ElsaInstantView(View):
     def get(self, request):

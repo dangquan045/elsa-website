@@ -157,7 +157,7 @@
 <body class="">
     <section class="elsa-section text-center discount-banner" style="background:#f2bb4d; padding: 20px; color: white;">
         <h3 class="promotion-text" style="margin: 0 !important;">
-            {% blocktrans  with discount=prices.discount_percent.one_year_credit%}<strong class="free-membership">One-time only {{discount}}% off</strong> ELSA Pro Annual membership!<br>Available only <strong class="free-membership">for the first 300 lucky users!</strong>{% endblocktrans %}
+            {% blocktrans  with discount=prices.discount_percent.one_year_credit%}<strong class="free-membership">One-time only {{discount}}% off</strong> ELSA Pro Annual membership!<br>Available only <strong class="free-membership">for the first 300 lucky users!</strong>{% endblocktrans %}
         </h3>
     </section>
 
@@ -181,7 +181,7 @@
                                     {% blocktrans %}One-time offer<br> for the first 300 users!{% endblocktrans %}
                                 </div>
                                 <div class="name text-dark font-weight-semibold">
-                                    {% trans 'ELSA Pro Annual membership'%}
+                                    {% trans 'ELSA Pro Annual membership'%}
                                 </div>
                                 <div class="sale-price text-info font-weight-bold">
                                     {{prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }}
@@ -192,9 +192,9 @@
                                 <div class="cta">
                                     <a href="javascript:;" data-type="one_year_credit"
                                         {%if country == 'VN'%}onclick="payment.step1()"
-                                        {%else%}onclick="selectPackage('life_time')" {%endif%}
+                                        {%else%}onclick="selectPackage('one_year')" {%endif%}
                                         class="select-plan btn btn-cta btn-success btn-block btn-lg text-uppercase font-weight-bold">
-                                        {% blocktrans   with discount=prices.discount_percent.one_year_credit%}Get {{discount}}% off <br>Annual membership!{% endblocktrans %}
+                                        {% blocktrans   with discount=prices.discount_percent.one_year_credit%}Get {{discount}}% off <br>Annual membership!{% endblocktrans %}
                                     </a>
                                 </div>
                             </div>
@@ -217,7 +217,7 @@
             {% if country != 'VN'%}
             <a href="#js-elsa-upgrade" data-toggle="modal"
                 class="btn btn-success btn-block btn-lg btn-cta text-uppercase font-weight-bold">
-                {% blocktrans with discount=prices.discount_percent.one_year_credit%}Get {{discount}}% off <br>Annual membership!{% endblocktrans %}
+                {% blocktrans with discount=prices.discount_percent.one_year_credit%}Get {{discount}}% off <br>Annual membership!{% endblocktrans %}
             </a>
             {%endif%}
             <table class="table elsa-plans-table">
@@ -339,7 +339,7 @@
                         <a href="{%if country == 'VN'%}javascript:;{%else%}#js-elsa-upgrade{%endif%}"
                             {%if country == 'VN'%}onclick="payment.step1(1)" {%endif%} data-toggle="modal"
                             class="btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp"
-                            data-wow-delay="0.5s">{% blocktrans with discount=prices.discount_percent.one_year_credit%}Get {{discount}}% off <br>Annual membership!{% endblocktrans %}
+                            data-wow-delay="0.5s">{% blocktrans with discount=prices.discount_percent.one_year_credit%}Get {{discount}}% off <br>Annual membership!{% endblocktrans %}
                         </a>
                     </div>
                 </div>
@@ -427,12 +427,12 @@
                             <div class="col-12 col-md-12">
                                 <a class="item item-success active" href="javascript:;" data-type="one_year_credit"
                                     {%if country == 'VN'%}onclick="payment.step1()"
-                                    {%else%}onclick="selectPackage('life_time')" {%endif%}>
+                                    {%else%}onclick="selectPackage('one_year')" {%endif%}>
                                     <div class="plan-checkbox">
                                         <i class="elsa-icon icon-check"></i>
                                     </div>
                                     <h4 class="subtitle font-weight-semibold mb-2">
-                                        {% trans 'ELSA PRO pack for lifetime'%}</h4>
+                                        {% trans 'ELSA PRO pack for one year'%}</h4>
                                     <div class="price clearfix">
 
                                         <span class="sale-price text-success font-weight-bold float-left mr-2">
@@ -639,7 +639,7 @@
             if (package === 'one_year') {
                 membership = 'one_year_credit';
             } else if (package === 'life_time') {
-                membership = 'one_year_credit';
+                membership = 'lifetime_membership';
             }
             var e = $(this).data("type");
 
