@@ -83,12 +83,14 @@ class DiscountFirst:
     The real price offer to user
     """
     def __init__(self, discount_code, currency):
+        self.input_discount_code = discount_code
         s3.price()
         if discount_code not in plans.ALL_DISCOUNT_PLAN:
             # TODO: detect country
             if currency not in plans.DEFAULT_DISCOUNT_PLAN:
                 currency = 'vnd'
             discount_code = plans.DEFAULT_DISCOUNT_PLAN[currency]
+        self.discount_code = discount_code
         self.currency = currency
         self.plan = plans.ALL_DISCOUNT_PLAN[discount_code]
 
@@ -100,7 +102,9 @@ class DiscountFirst:
             order_description = ORDER_DESCRIPTION['en'][membership]
             logging.warning(f'Order description unavailable lang={lang} membership={membership} plan={self.plan}'
                             f'ORDER_DESCRIPTION={ORDER_DESCRIPTION.get(lang)}')
-        # TODO: raise error if membership is not defined
+        if not self.plan['discount_prices'].get(membership):
+            logging.warning(f'Missing membership {membership} on {self.plan} | '
+                            f'{self.input_discount_code} {self.discount_code}')
         return {
             'currency': self.plan['currency'],
             'membership': membership,
@@ -127,6 +131,9 @@ class DiscountFirst:
             amount_order = self.get(membership)['discount_price']
         if not price:
             price = amount_order
+        if float(amount_order) == 0:
+            # TODO: return False but notify Slack
+            raise ValueError(f'Missing price for {membership} {self.input_discount_code} {self.discount_code}')
         if abs(float(amount_order) - float(price))/float(amount_order) > 0.01:
             return False
         return price
