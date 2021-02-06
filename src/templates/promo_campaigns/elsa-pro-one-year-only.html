@@ -191,7 +191,7 @@
                                 </div>
                                 <div class="cta">
                                     <a href="javascript:;" data-type="one_year_credit"
-                                        {%if country == 'VN'%}onclick="payment.step1()"
+                                        {%if country == 'VN'%}onclick="payment.step1(1)"
                                         {%else%}onclick="selectPackage('one_year')" {%endif%}
                                         class="select-plan btn btn-cta btn-success btn-block btn-lg text-uppercase font-weight-bold">
                                         {% blocktrans   with discount=prices.discount_percent.one_year_credit%}Get {{discount}}% off <br>Annual membership!{% endblocktrans %}
@@ -426,7 +426,7 @@
                         <div class="elsa-plan-chooser row" id="js-elsa-plan">
                             <div class="col-12 col-md-12">
                                 <a class="item item-success active" href="javascript:;" data-type="one_year_credit"
-                                    {%if country == 'VN'%}onclick="payment.step1()"
+                                    {%if country == 'VN'%}onclick="payment.step1(1)"
                                     {%else%}onclick="selectPackage('one_year')" {%endif%}>
                                     <div class="plan-checkbox">
                                         <i class="elsa-icon icon-check"></i>

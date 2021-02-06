@@ -100,6 +100,7 @@ class DiscountFirst:
             order_description = ORDER_DESCRIPTION['en'][membership]
             logging.warning(f'Order description unavailable lang={lang} membership={membership} plan={self.plan}'
                             f'ORDER_DESCRIPTION={ORDER_DESCRIPTION.get(lang)}')
+        # TODO: raise error if membership is not defined
         return {
             'currency': self.plan['currency'],
             'membership': membership,
