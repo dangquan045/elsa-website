@@ -7,7 +7,7 @@ from django.template import Template, RequestContext
 from django.template.response import TemplateResponse
 
 from dhl import utils as dhl
-from .utils import fpt, giaohang, zoho
+from .utils import fpt, giaohang, zoho, email
 from django.views import View
 from django.shortcuts import (redirect, render)
 from django.http import HttpResponse
@@ -47,15 +47,17 @@ class Logit(View):
         message = request.POST.get('message', '')
         level = request.POST.get('level', 'info')
         if level == "critical":
-            logger.critical(message)
+            logger.critical(f'Client Log [{level}]: {message}')
+            email.send_mail(settings.ADMIN_MAILS, 'Client Log', f'{level}: {message}')
         elif level == "error":
-            logger.error(message)
+            logger.error(f'Client Log [{level}]: {message}')
+            email.send_mail(settings.ADMIN_MAILS, 'Client Log', f'{level}: {message}')
         elif level == "warn":
-            logger.warn(message)
+            logger.warn(f'Client Log [{level}]: {message}')
         elif level == "info":
-            logger.info(message)
+            logger.info(f'Client Log [{level}]: {message}')
         elif level == "debug":
-            logger.debug(message)
+            logger.debug(f'Client Log [{level}]: {message}')
         else:
             logger.debug("No valid combination passed in")
         return HttpResponse(json.dumps({'message': message}), content_type='application/json')
