@@ -444,10 +444,10 @@ class PayPal(NewPayPal):
         status = request.GET.get('st')
         # if status == 'Pending' or paypal_data.get('payment_status') == 'Pending':
         if paypal_data.get('payment_status') == 'Pending':
-            if settings.ENVIRON == 'PROD':
-                email.send_mail_async(settings.ADMIN_MAILS,
-                                      'Pending Payment',
-                                      f'Request: {request.META.get("RAW_URI")} \n \nData: {paypal_data}')
+            # if settings.ENVIRON == 'PROD':
+            #     email.send_mail_async(settings.ADMIN_MAILS,
+            #                           'Pending Payment',
+            #                           f'Request: {request.META.get("RAW_URI")} \n \nData: {paypal_data}')
             self.saving_pending_payment(tx, request.META.get("RAW_URI", request.path), paypal_data)
 
         if not paypal_data or response_status != 'SUCCESS':
