@@ -264,7 +264,7 @@ class BaseView(View):
 class BasePaymentView(BaseView, s3.Converter):
     gsheet_client = None
     email_template_folder = 'emails'
-    to_email = 'hung.vu@elsanow.io'
+    to_email = 'cs@elsanow.io'
     method = 'paypal'
 
     def get_fail_template(self, customer_country):
