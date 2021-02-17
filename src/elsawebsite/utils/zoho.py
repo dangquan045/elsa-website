@@ -727,7 +727,7 @@ def search_failed_deal(phone, deal_id):
     try:
         crm_client = crm_client_handler()
         fields = ['Deal_Name', 'Phone_number', 'Email', 'Package_sold', 'Stage', 'Payment_method', 'Owner']
-        response = crm_client.DEALS.search_deal(fields=fields, phone=phone)
+        response = crm_client.DEALS.search_deal(phone=phone)
         if response.status_code == 200:
             response_json = json.loads(response.text)
             if response_json['info']['count'] > 1:
@@ -758,6 +758,8 @@ def search_failed_deal(phone, deal_id):
                     deal_owner_name = response_json['data']['Owner']['name']
                     zoho_helpers.write_blacklist_deal_to_spreadhseet(deal_id, deal_name, deal_phone, deal_email, package_sold,
                                                                      deal_owner_name, closed_lost_count)
+        else:
+            logger.error(f"search_failed_deal::: Get an error when search Deal, record {deal_id}, response {response}")
 
     except Exception as ex:
         raise ex
