@@ -194,14 +194,13 @@
                                 <span class="rate">{{prices.discount_percent.lifetime_membership}}%</span>
                             </div>
                             {% endif %}
-                            <div class="elsa-pricing-info">
+                            <div class="elsa-pricing-info" {% if extra_info and extra_info.lifetime_background %}style="{{extra_info.lifetime_background}}"{% endif %}>
                                 <div
                                     class="tagline text-warning font-weight-bold text-uppercase flash animated infinite slow">
                                     {% trans 'Favorite pack'%}
                                 </div>
                                 <div class="name text-dark font-weight-semibold">
-                                    {% trans 'ELSA PRO pack for lifetime'%}
-
+                                    {% trans 'ELSA PRO <br>pack for lifetime'%}
                                 </div>
                                 <div class="sale-price text-info font-weight-bold">
                                     {{prices.discount_prices.lifetime_membership|intcomma:False|currency:prices.currency }}
@@ -257,7 +256,7 @@
                                 {% endif %}
                                 <div class="elsa-pricing-info">
                                     <div class="name text-dark font-weight-semibold">
-                                        {% trans 'ELSA PRO pack for 1-year'%}
+                                        {% trans 'ELSA PRO <br>pack for 1-year'%}
                                     </div>
                                     <div class="sale-price text-info font-weight-bold">
                                         {{prices.discount_prices.one_year_credit|intcomma:False|currency:prices.currency }}
