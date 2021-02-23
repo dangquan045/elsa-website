@@ -115,6 +115,9 @@
                 </div>
                 {% if allow_discount %}
                     {% include "vn/payment/section/desktop/discount.html" %}
+                    {% if display_discount and "OL" in display_discount %}
+                        {% include "vn/payment/section/display_online_discount.html" %}
+                    {% endif %}
                 {% endif %}
                 <!-- <div class="row">
                     <div class="col-xs-8">

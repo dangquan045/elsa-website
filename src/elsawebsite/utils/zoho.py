@@ -727,7 +727,7 @@ def search_failed_deal(phone, deal_id):
     try:
         crm_client = crm_client_handler()
         fields = ['Deal_Name', 'Phone_number', 'Email', 'Package_sold', 'Stage', 'Payment_method', 'Owner']
-        response = crm_client.DEALS.search_deal(fields=fields, phone=phone)
+        response = crm_client.DEALS.search_deal(phone=phone)
         if response.status_code == 200:
             response_json = json.loads(response.text)
             if response_json['info']['count'] > 1:
@@ -758,6 +758,8 @@ def search_failed_deal(phone, deal_id):
                     deal_owner_name = response_json['data']['Owner']['name']
                     zoho_helpers.write_blacklist_deal_to_spreadhseet(deal_id, deal_name, deal_phone, deal_email, package_sold,
                                                                      deal_owner_name, closed_lost_count)
+        else:
+            logger.error(f"search_failed_deal::: Get an error when search Deal, record {deal_id}, response {response}")
 
     except Exception as ex:
         raise ex
@@ -767,11 +769,11 @@ def get_deal_by_deal_id(deal_id, fields=()):
 
     try:
         crm_client = crm_client_handler()
-        response = crm_client.DEALS.search_deal(criteria=f'crm_deal_id:equals:{deal_id}', fields=fields)
+        response = crm_client.DEALS.get_deal_by_deal_id(record_id=deal_id, fields=fields)
 
         if response.status_code == 401:
             crm_client = crm_client_handler(refresh=True)
-            response = crm_client.DEALS.search_deal(criteria=f'crm_deal_id:equals:{deal_id}', fields=fields)
+            response = crm_client.DEALS.get_deal_by_deal_id(record_id=deal_id, fields=fields)
             return response.text
 
         elif response.status_code == 200:
@@ -785,7 +787,7 @@ def get_deal_by_deal_id(deal_id, fields=()):
         raise ex
 
 
-def clone_deal_from_deal(in_deal_id, change_payment_method=False):
+def clone_deal_from_deal(in_deal_id):
 
     try:
         crm_client = crm_client_handler()
@@ -796,20 +798,15 @@ def clone_deal_from_deal(in_deal_id, change_payment_method=False):
                   "GCLID_Field", "FBCLID_Field", "crm_lead_id", "Pick_up_address_N_i_l_y_h_ng", "Ward_Ph_ng_X1",
                   "District_Qu_n_Huya_n", "City_Th_nh_Ph", "messenger_user_id", "G_Keyword", "G_Matchtype", "fbp",
                   "browser_id", "user_agent", "user_ip", "Contact_Name")
-        response = get_deal_by_deal_id(deal_id=in_deal_id, fields=fields)
+        response = get_deal_by_deal_id(deal_id=in_deal_id)
         json_response = json.loads(response)['data'][0]
 
         out_data = {}
         for i in fields:
             if i == 'Owner':
                 out_data['Owner'] = json_response[i]['id']
-            # elif i == 'Contact_Name':
-            #     out_data['Contact'] = json_response[i]['id']
             else:
                 out_data[i] = json_response[i]
-
-        if change_payment_method:
-            out_data['Payment_method'] = "Bank transfer (after telesale)"
 
         deal_data = {"data": [{**out_data}]}
 

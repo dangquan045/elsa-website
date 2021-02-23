@@ -8,7 +8,7 @@ from helper import profile as pf
 logger = logging.getLogger(__name__)
 
 
-def send_mail(to_addrs, subject, body, content_type="text/plain"):
+def send_mail(to_addrs, subject, body, content_type="text/plain", bcc_to_admins=True):
     logger.info(f'send email to {to_addrs} {subject} {body} {content_type}')
     key = settings.SENDGRID_KEY
     sg = sendgrid.SendGridAPIClient(api_key=key)
@@ -17,8 +17,18 @@ def send_mail(to_addrs, subject, body, content_type="text/plain"):
         to = [{"email": to_addr} for to_addr in to_addrs]
     else:
         to = [{"email": to_addrs}]
-
-    data['personalizations'] = [{"to": to}]
+    if not bcc_to_admins:
+        data['personalizations'] = [{"to": to}]
+    else:
+        data['personalizations'] = [{
+            "to": to,
+            "bcc": [
+                {
+                    "email": email[1],
+                    "name": email[0]
+                } for email in settings.ADMINS
+            ],
+        }]
     ELSA_EMAIL = "support@elsaspeak.io"
     ELSA_EMAIL_NAME = "ELSA"
     EMAIL_SENDER_TEMPLATE = {
@@ -35,12 +45,14 @@ def send_mail(to_addrs, subject, body, content_type="text/plain"):
         res = sg.client.mail.send.post(request_body=data)
         if res.status_code <= 200 or res.status_code >= 300:
             logger.error(f'Sendgrid fail {res.status_code} {res.headers}')
+            if bcc_to_admins:
+                send_mail(to_addrs, subject, body, content_type="text/plain", bcc_to_admins=False)
     except Exception as e:
         logger.exception("Send Email failed")
         pf.send_email(subject, body, settings.EMAIL_HOST_USER, [to_addrs] if isinstance(to_addrs, str) else to_addrs)
 
 
-def send_mail_v2(to_addrs, subject, text_body, html_body, tracking_category=()):
+def send_mail_v2(to_addrs, subject, text_body, html_body, tracking_category=(), bcc_to_admins=True):
     logger.info(f'send email to {to_addrs} {subject} {text_body}')
     key = settings.SENDGRID_KEY
     sg = sendgrid.SendGridAPIClient(api_key=key)
@@ -50,7 +62,18 @@ def send_mail_v2(to_addrs, subject, text_body, html_body, tracking_category=()):
     else:
         to = [{"email": to_addrs}]
 
-    data['personalizations'] = [{"to": to}]
+    if not bcc_to_admins:
+        data['personalizations'] = [{"to": to}]
+    else:
+        data['personalizations'] = [{
+            "to": to,
+            "bcc": [
+                {
+                    "email": email[1],
+                    "name": email[0]
+                } for email in settings.ADMINS
+            ],
+        }]
     ELSA_EMAIL = "support@elsaspeak.io"
     ELSA_EMAIL_NAME = "ELSA"
     EMAIL_SENDER_TEMPLATE = {
@@ -81,6 +104,8 @@ def send_mail_v2(to_addrs, subject, text_body, html_body, tracking_category=()):
         res = sg.client.mail.send.post(request_body=data)
         if res.status_code <= 200 or res.status_code >= 300:
             logger.error(f'Sendgrid fail {res.status_code} {res.headers}')
+            if bcc_to_admins:
+                send_mail_v2(to_addrs, subject, text_body, html_body, tracking_category=(), bcc_to_admins=False)
     except Exception as e:
         logger.exception("Send Email failed")
         pf.send_email(subject, text_body, settings.EMAIL_HOST_USER,

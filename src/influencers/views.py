@@ -44,6 +44,8 @@ class InfluencerView(BaseLandingView):
                     set_lang(request, lang=request.GET.get('_lang_'))
                 except:
                     pass
+            elif influencer.extra_info and influencer.extra_info.get('lang'):
+                set_lang(request, lang=influencer.extra_info.get('lang'))
             else:
                 # support_languages = []  # TODO: add to model or create a table link-lang_supported
                 # if country in support_languages:  # some template are not ready for translation (<100% transalated)
@@ -72,7 +74,7 @@ class InfluencerView(BaseLandingView):
                 partner_logo = influencer.extra_info.get('partner_logo', '')
             else:
                 memberships = self.memberships
-                partner_logo= ''
+                partner_logo = ''
             context = {
                 "name": influencer.influencer_name,
                 "paypal_ID": influencer.paypal_id,

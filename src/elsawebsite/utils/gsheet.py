@@ -184,18 +184,29 @@ def open_sheet_by_key_v0(key, worksheet=0):
     return client.open_by_key(key).get_worksheet(worksheet)
 
 
+def modify_prefix(discount_code, method):
+    prefix = discount_code
+    if method.lower() == 'payoo':
+        prefix = f'{discount_code}PA' if discount_code != "" else 'TELVIPA'
+    elif method.lower() == 'momo':
+        prefix = f'{discount_code}MO' if discount_code != "" else 'TELVIMO'
+    elif method.lower() == 'paypal':
+        prefix = discount_code if discount_code != 'TELVI' else 'TELVI01'
+        prefix = prefix if prefix != 'APPVI' else 'APPVI01'
+    return prefix
+
+
 @_retry
 def post_to_gsheet_payoo(tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt, device,
                          phone,
                          method, formatted_date='', month='', price_reducing_code=''):
-    if discount_code.startswith('LP18'):
-        discount_code = f'TELVI{discount_code[4:]}'
     sheet = open_sheet_by_key(AUTOMATED_VOUCHER_RECORD_PAYOO_ID,
                               worksheet=AUTOMATED_VOUCHER_RECORD_PAYOO_YEAR_SHEET)
     # for voucher in voucher_list:
     voucher = ', '.join(voucher_list)
+    prefix = modify_prefix(discount_code, method)
     row = [tx, membership, voucher, parse.unquote(customer_email), formatted_date, str(phone), month,
-           (discount_percent * .01), discount_code,
+           (discount_percent * .01), prefix,
            amt, amt, method, price_reducing_code]
     sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
@@ -204,15 +215,16 @@ def post_to_gsheet_payoo(tx, discount_percent, voucher_list, customer_email, dis
 def post_to_rev_tracking_payoo(tx, discount_percent, voucher_list, customer_email, discount_code, membership, amt,
                                device, phone,
                                method, formatted_date='', month='', price_reducing_code=''):
-    if discount_code.startswith('LP18'):
-        discount_code = f'TELVI{discount_code[4:]}'
     rev_tracking_sheet = open_sheet_by_key(REV_TRACKING_ID, worksheet=1)
     # for voucher in voucher_list:
     voucher = ', '.join(voucher_list)
+    prefix = modify_prefix(discount_code, method)
     row = [membership, voucher, parse.unquote(customer_email), formatted_date, phone, month, (discount_percent * .01),
-           discount_code, amt,
+           prefix, amt,
            amt, '', method, price_reducing_code]
     rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+    special_sheets(membership, voucher_list, customer_email, discount_code,
+                   amt, discount_percent, formatted_date=formatted_date)
 
 
 @_retry
