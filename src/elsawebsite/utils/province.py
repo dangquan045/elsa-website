@@ -1,4 +1,5 @@
 from api.models import LCWardModel, LCDistrictModel, LCProvinceModel
+VN_PROVINCES = {}
 
 
 class LocationProvinceView:
@@ -56,4 +57,8 @@ class LocationWardView():
         return data
 
 
-VN_PROVINCES = LocationProvinceView().get_provinces('VN')
+def get_vn_provinces():
+    global VN_PROVINCES
+    if not VN_PROVINCES:
+        VN_PROVINCES = LocationProvinceView().get_provinces('VN')
+    return VN_PROVINCES
