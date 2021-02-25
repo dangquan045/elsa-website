@@ -13,7 +13,7 @@
     <h3 class="title font-weight-semibold">Chọn gói ELSA PRO muốn đăng ký</h3>
     <div class="elsa-plan-chooser row" id="js-elsa-plan">
         <div class="col-12 col-md-6" id="lifetime_membership" style="display: none;">
-            <a class="item item-success active" onclick="payment.changePlan('lifetime_membership')"
+            <div class="item item-success active" onclick="payment.changePlan('lifetime_membership')" style="cursor: pointer;"
                data-type="lifetime_membership">
                 <div class="plan-checkbox">
                     <i class="elsa-icon icon-check"></i>
@@ -25,14 +25,17 @@
                     <span class="original-price text-secondary text-line-through float-left">
                     <span id="inner_life_base_price"></span> VND</span>
                 </div>
+                <div class="funddin">
+                    <span>hoặc ≈ <span  style="font-weight: 600;" id="funddin_life_discount_price"></span><span  style="font-weight: 600;">đ x 3 kỳ</span> với <span style="color: #47C5F6; font-weight: 600;">Fundiin</span> <a href="https://fundiin.vn/ecompopup/" style="text-decoration: underline;">tìm hiểu (?)</a></span>
+                </div>
                 <div class="text font-weight-semibold mt-1">
                     Tiết kiệm
                     <span class="text-success"><span id="inner_life_percent_price"></span>%</span> <!--80-->
                 </div>
-            </a>
+            </div>
         </div>
         <div class="col-12 col-md-6" id="two_years_credit" style="display: none;">
-            <a class="item item-info" onclick="payment.changePlan('two_years_credit')"
+            <div class="item item-info" onclick="payment.changePlan('two_years_credit')" style="cursor: pointer;"
                data-type="two_years_credit">
                 <div class="plan-checkbox">
                     <i class="elsa-icon icon-check"></i>
@@ -40,19 +43,22 @@
                 <h4 class="subtitle font-weight-semibold mb-2">Gói ELSA PRO 2 năm</h4>
                 <div class="price clearfix">
                     <span class="sale-price text-info font-weight-bold float-left mr-2">
-                    <span id="inner_two_year_discount_price"></span> VND</span>
+                    <span id="inner_two_years_discount_price"></span> VND</span>
                     <span class="original-price text-secondary text-line-through float-left">
-					<span id="inner_two_year_base_price"></span> VND</span>
+					<span id="inner_two_years_base_price"></span> VND</span>
+                </div>
+                <div class="funddin">
+                    <span>hoặc ≈ <span  style="font-weight: 600;" id="funddin_two_years_discount_price"></span><span  style="font-weight: 600;">đ x 3 kỳ</span> với <span style="color: #47C5F6; font-weight: 600;">Fundiin</span> <a href="https://fundiin.vn/ecompopup/" style="text-decoration: underline;">tìm hiểu (?)</a></span>
                 </div>
                 <div class="text font-weight-semibold mt-1">
                     Tiết kiệm
-                    <span class="text-info"><span id="inner_two_year_percent_price"></span>%</span>
+                    <span class="text-info"><span id="inner_two_years_percent_price"></span>%</span>
                 </div>
 
-            </a>
+            </div>
         </div>
         <div class="col-12 col-md-6" id="one_year_credit" style="display: none;">
-            <a class="item item-info" onclick="payment.changePlan('one_year_credit')"
+            <div class="item item-info" onclick="payment.changePlan('one_year_credit')" style="cursor: pointer;"
                data-type="one_year_credit">
                 <div class="plan-checkbox">
                     <i class="elsa-icon icon-check"></i>
@@ -60,19 +66,22 @@
                 <h4 class="subtitle font-weight-semibold mb-2">Gói ELSA PRO 1 năm</h4>
                 <div class="price clearfix">
                     <span class="sale-price text-info font-weight-bold float-left mr-2">
-                    <span id="inner_one_discount_price"></span> VND</span>
+                    <span id="inner_one_year_discount_price"></span> VND</span>
                     <span class="original-price text-secondary text-line-through float-left">
-					<span id="inner_one_base_price"></span> VND</span>
+					<span id="inner_one_year_base_price"></span> VND</span>
+                </div>
+                <div class="funddin">
+                    <span>hoặc ≈ <span  style="font-weight: 600;" id="funddin_one_year_discount_price"></span><span  style="font-weight: 600;">đ x 3 kỳ</span> với <span style="color: #47C5F6; font-weight: 600;">Fundiin</span> <a href="https://fundiin.vn/ecompopup/" style="text-decoration: underline;">tìm hiểu (?)</a></span>
                 </div>
                 <div class="text font-weight-semibold mt-1">
                     Tiết kiệm
-                    <span class="text-info"><span id="inner_one_percent_price"></span>%</span>
+                    <span class="text-info"><span id="inner_one_year_percent_price"></span>%</span>
                 </div>
 
-            </a>
+            </div>
         </div>
         <div class="col-12 col-md-6" id="six_months_credit" style="display: none;">
-            <a class="item item-success" onclick="payment.changePlan('six_months_credit')"
+            <div class="item item-success" onclick="payment.changePlan('six_months_credit')" style="cursor: pointer;"
                data-type="six_months_credit">
                 <div class="plan-checkbox">
                     <i class="elsa-icon icon-check"></i>
@@ -80,20 +89,23 @@
                 <h4 class="subtitle font-weight-semibold mb-2">Gói ELSA PRO 6 tháng</h4>
                 <div class="price clearfix">
                     <span class="sale-price text-success font-weight-bold float-left mr-2">
-                        <span id="inner_six_discount_price"></span> VND
+                        <span id="inner_six_months_discount_price"></span> VND
                     </span>
                     <span class="original-price text-secondary float-left">
-                        &nbsp;<span id="inner_six_base_price" style="display: none;"></span>
+                        &nbsp;<span id="inner_six_months_base_price" style="display: none;"></span>
                     </span>
+                </div>
+                <div class="funddin">
+                    <span>hoặc ≈ <span  style="font-weight: 600;" id="funddin_six_months_discount_price"></span><span  style="font-weight: 600;">đ x 3 kỳ</span> với <span style="color: #47C5F6; font-weight: 600;">Fundiin</span> <a href="https://fundiin.vn/ecompopup/" style="text-decoration: underline;">tìm hiểu (?)</a></span>
                 </div>
                 <div class="text font-weight-semibold mt-1">
                     Gói Học Mới Ra Mắt
-                    <span id="inner_six_percent_price" style="display: none;"></span>
+                    <span id="inner_six_months_percent_price" style="display: none;"></span>
                 </div>
-            </a>
+            </div>
         </div>
         <div class="col-12 col-md-6" id="three_months_credit" style="display: none;">
-            <a class="item item-info" onclick="payment.changePlan('three_months_credit')"
+            <div class="item item-info" onclick="payment.changePlan('three_months_credit')" style="cursor: pointer;"
                data-type="three_months_credit">
                 <div class="plan-checkbox">
                     <i class="elsa-icon icon-check"></i>
@@ -101,18 +113,21 @@
                 <h4 class="subtitle font-weight-semibold mb-2">Gói ELSA PRO 3 tháng</h4>
                 <div class="price clearfix">
                     <span class="sale-price text-info font-weight-bold float-left mr-2">
-                    <span id="inner_three_discount_price"></span> VND</span>
+                    <span id="inner_three_months_discount_price"></span> VND</span>
                     <span class="original-price text-secondary text-line-through float-left">
-                                       <span id="inner_three_base_price"></span> VND</span>
+                                       <span id="inner_three_months_base_price"></span> VND</span>
+                </div>
+                <div class="funddin">
+                    <span>hoặc ≈ <span  style="font-weight: 600;" id="funddin_three_months_discount_price"></span><span  style="font-weight: 600;">đ x 3 kỳ</span> với <span style="color: #47C5F6; font-weight: 600;">Fundiin</span> <a href="https://fundiin.vn/ecompopup/" style="text-decoration: underline;">tìm hiểu (?)</a></span>
                 </div>
                 <div class="text font-weight-semibold mt-1">
                     Tiết kiệm
-                    <span class="text-info"><span id="inner_three_percent_price"></span>%</span>
+                    <span class="text-info"><span id="inner_three_months_percent_price"></span>%</span>
                 </div>
-            </a>
+            </div>
         </div>
         <div class="col-12 col-md-6" id="one_month_credit" style="display: none;">
-            <a class="item item-success" onclick="payment.changePlan('one_month_credit')"
+            <div class="item item-success" onclick="payment.changePlan('one_month_credit')" style="cursor: pointer;"
                data-type="one_month_credit">
                 <div class="plan-checkbox">
                     <i class="elsa-icon icon-check"></i>
@@ -128,7 +143,7 @@
                     Tiết kiệm
                     <span class="text-success"><span id="inner_one_month_percent_price"></span>%</span>
                 </div>
-            </a>
+            </div>
         </div>
     </div>
     <div class="clearfix mt-4"></div>
@@ -587,8 +602,18 @@
 
         <div class="card elsa-card mt-3" id="method_cod">
             <a class="card-header collapsed" href="javascript:;" onclick="payment.step3()">
-                <i style="color: #adbcd2; font-size: 24px;" class="fa fa-map-marker mr-3 float-left"></i>
+                <!-- <i style="color: #adbcd2; font-size: 24px;" class="fa fa-map-marker mr-3 float-left"></i> -->
+                <i class="elsa-svg icon-cod mr-3 float-left" style="height: 24px;width: 48px;background-image: url(/static/assets/v2/images/cash-on-delivery.jpg);"></i>
                 <span class="float-left text-body font-weight-semibold name">Giao mã tài khoản tận nơi, miễn phí giao hàng</span>
+                <span class="toggle-icon">
+									<i class="elsa-icon icon-chevron-right"></i>
+								</span>
+            </a>
+        </div>
+        <div class="card elsa-card mt-3" id="method_funddin">
+            <a class="card-header collapsed" href="javascript:;" onclick="payment.payWithFundiin()" id="elsa-paypal">
+                <i class="elsa-svg icon-funddin mr-3 float-left" style="height: 24px;width: 72px;background-image: url(/static/assets/v2/images/fundiin-logo.png);"></i>
+                <span class="float-left text-body font-weight-semibold name">Trả góp trong 3 kỳ miễn lãi qua Fundiin</span>
                 <span class="toggle-icon">
 									<i class="elsa-icon icon-chevron-right"></i>
 								</span>
@@ -664,33 +689,90 @@
         <input type="hidden" name="phone" value=""/>
         <input type="hidden" name="record_id" value=""/>
     </form>
+    <script>
+        if (payment) {
+            payment.payWithFundiin = function() {
+                if (!payment.validateVAT()) return;
+                var voucher = '';
+                var price = prices.discount_prices[membership];
+                loadingL();
+                $.post(
+                    '/payment/check-discount-fundiin$',
+                    {   
+                        voucher: voucher,
+                        currency:  prices.currency,
+                        price: price,
+                        method: 'fundiin',
+                        crm_id: payment.record_id,
+                        email: payment.information.email,
+                        name: payment.information.name,
+                        phone: payment.information.phone,
+                        discount_code: payment.discount_percent,
+                        type: 'LEAD',
+                        membership: payment.package,
+                        lead_source: payment.lead_source,
+                        web_tracking_lead_source: payment.web_tracking_lead_source,
+                    },
+                    function(data, status, xhr) {
+                        stopLoadingL();
+                        if(data.is_valid && data.fundiin_success) window.location.href = '/payment/new-payment/thank-you/fundiin?o=${data.fundiin_message}';
+                        else {
+                            let errorCode = -1;
+                            try {
+                                errorCode = JSON.parse(data.fundiin_message).code
+                            } catch (error) {
+                                
+                            }
+                            if (errorCode == -1005) alert(`Không gửi được tin nhắn đến bạn, hãy kiểm tra lại điện thoại của bạn có đang hoạt động`);
+                            else
+                                alert(`Giao dịch thiết lập thất bại, hãy thử lại sau hoặc liên hệ chúng tôi để được hỗ trợ, xin lỗi bạn về sự bất tiện này. [Mã lỗi: ${errorCode}]`)
+                        }
+                        check_memership_cache[membership] = data
+                        process_with_data(data, membership);
+                    }
+                );
+            }
+        }
+    </script>
     <script type="text/javascript">
         function convertCurrency (price) {
             if (price){
                 return (+price).toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,').replace('.00', '')
             }
         }
+        function toFunddinPrice(price) {
+            if (price){
+                return (Math.floor((+price)/3000)*1000).toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,').replace('.00', '')
+            }
+        }
+        document.getElementById('funddin_life_discount_price').innerHTML = toFunddinPrice(prices.discount_prices.lifetime_membership)
+        document.getElementById('funddin_one_year_discount_price').innerHTML = toFunddinPrice(prices.discount_prices.one_year_credit)
+        document.getElementById('funddin_six_months_discount_price').innerHTML = toFunddinPrice(prices.discount_prices.six_months_credit)
+        document.getElementById('funddin_three_months_discount_price').innerHTML = toFunddinPrice(prices.discount_prices.three_months_credit)
+
         document.getElementById('inner_life_discount_price').innerHTML = convertCurrency(prices.discount_prices.lifetime_membership)
         document.getElementById('inner_life_base_price').innerHTML = convertCurrency(prices.base_prices.lifetime_membership)
         document.getElementById('inner_life_percent_price').innerHTML = prices.discount_percent.lifetime_membership
 
-        document.getElementById('inner_one_discount_price').innerHTML = convertCurrency(prices.discount_prices.one_year_credit)
-        document.getElementById('inner_one_base_price').innerHTML = convertCurrency(prices.base_prices.one_year_credit)
-        document.getElementById('inner_one_percent_price').innerHTML = prices.discount_percent.one_year_credit
+        document.getElementById('inner_one_year_discount_price').innerHTML = convertCurrency(prices.discount_prices.one_year_credit)
+        document.getElementById('inner_one_year_base_price').innerHTML = convertCurrency(prices.base_prices.one_year_credit)
+        document.getElementById('inner_one_year_percent_price').innerHTML = prices.discount_percent.one_year_credit
 
         if(prices.discount_prices.two_years_credit) {
-            document.getElementById('inner_two_year_discount_price').innerHTML = convertCurrency(prices.discount_prices.two_years_credit)
-            document.getElementById('inner_two_year_base_price').innerHTML = convertCurrency(prices.base_prices.two_years_credit)
-            document.getElementById('inner_two_year_percent_price').innerHTML = prices.discount_percent.two_years_credit
+            document.getElementById('funddin_two_years_discount_price').innerHTML = toFunddinPrice(prices.discount_prices.two_years_credit)
+
+            document.getElementById('inner_two_years_discount_price').innerHTML = convertCurrency(prices.discount_prices.two_years_credit)
+            document.getElementById('inner_two_years_base_price').innerHTML = convertCurrency(prices.base_prices.two_years_credit)
+            document.getElementById('inner_two_years_percent_price').innerHTML = prices.discount_percent.two_years_credit
         }
         
-        document.getElementById('inner_six_discount_price').innerHTML = convertCurrency(prices.discount_prices.six_months_credit)
-        document.getElementById('inner_six_base_price').innerHTML = convertCurrency(prices.base_prices.six_months_credit)
-        document.getElementById('inner_six_percent_price').innerHTML = prices.discount_percent.six_months_credit
+        document.getElementById('inner_six_months_discount_price').innerHTML = convertCurrency(prices.discount_prices.six_months_credit)
+        document.getElementById('inner_six_months_base_price').innerHTML = convertCurrency(prices.base_prices.six_months_credit)
+        document.getElementById('inner_six_months_percent_price').innerHTML = prices.discount_percent.six_months_credit
 
-        document.getElementById('inner_three_discount_price').innerHTML = convertCurrency(prices.discount_prices.three_months_credit)
-        document.getElementById('inner_three_base_price').innerHTML = convertCurrency(prices.base_prices.three_months_credit)
-        document.getElementById('inner_three_percent_price').innerHTML = prices.discount_percent.three_months_credit
+        document.getElementById('inner_three_months_discount_price').innerHTML = convertCurrency(prices.discount_prices.three_months_credit)
+        document.getElementById('inner_three_months_base_price').innerHTML = convertCurrency(prices.base_prices.three_months_credit)
+        document.getElementById('inner_three_months_percent_price').innerHTML = prices.discount_percent.three_months_credit
 
         document.getElementById('inner_one_month_discount_price').innerHTML = convertCurrency(prices.discount_prices.one_month_credit)
         document.getElementById('inner_one_month_base_price').innerHTML = convertCurrency(prices.base_prices.one_month_credit)

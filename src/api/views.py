@@ -1214,14 +1214,15 @@ class PhoneVerification(BaseView):
                                     content_type='application/json', status=400)
 
 
-class PhoneFreeVoucherView(View):
-    _models = FreeVoucherPhoneLimit
+class BaseListView(View):
+    _models = None
     null = False
     prefix = 'VN'
-    keys = ['phone', 'campaign', 'membership', 'sms_number', 'voucher', 'created']
-    keys_more = ['phone', 'campaign', 'membership', 'sms_number', 'voucher', 'created']
+    keys = ['updated', 'phone', 'email', 'membership', 'voucher', 'created']
     _template = 'vn/free_voucher.html'
     re_phone = re.compile("^[+]?[0-9]{2,15}$")
+    title = 'List '
+    description = 'List'
 
     def query(self):
         return self._models.objects.filter(voucher__isnull=self.null)
@@ -1261,9 +1262,9 @@ class PhoneFreeVoucherView(View):
             from_date = datetime.combine(previous, time())
             to_date = datetime.combine(today, time())
 
-        rows = self.query().values(*self.keys).order_by('created').filter(
-            created__gte=from_date,
-            created__lte=to_date
+        rows = self.query().values(*self.keys).order_by('updated').filter(
+            updated__gte=from_date,
+            updated__lte=to_date
         )
 
         if len(rows) == 0:
@@ -1274,10 +1275,9 @@ class PhoneFreeVoucherView(View):
 
     def get(self, request):
         context = {
-            'title': 'Free Voucher',
-            'description': 'Free voucher - limited by phone',
-            'keys': self.keys,
-            'keys_more': self.keys_more
+            'title': self.title,
+            'description': self.description,
+            'keys_more': self.keys,
         }
         rows = self.get_rows(request)
         context['rows'] = rows
@@ -1285,24 +1285,23 @@ class PhoneFreeVoucherView(View):
 
     def post(self, request):
         context = {
-            'title': 'Free Voucher',
-            'description': 'Free voucher - support covid19',
-            'keys': self.keys,
-            'keys_more': self.keys_more
+            'title': self.title,
+            'description': self.description,
+            'keys_more': self.keys,
         }
         query = request.POST.get('query', '')
 
         rows = self.query()
 
         if query != 'export csv':
-            # if '@' in query:
-            #     rows = rows.filter(email=query)
+            if '@' in query:
+                rows = rows.filter(email=query)
 
             if len(query) in [9, 10, 11] or self.re_phone.match(query):
                 rows = rows.filter(phone=query)
-            rows = rows.values(*self.keys).order_by('created')
+            rows = rows.values(*self.keys).order_by('updated')
         else:
-            rows = rows.values(*self.keys).order_by('created')
+            rows = rows.values(*self.keys).order_by('updated')
             return self._export_csv(rows, self.keys)
 
         context['rows'] = self.process_paginator(rows, 1, 15)
@@ -1325,6 +1324,17 @@ class PhoneFreeVoucherView(View):
             return obj[field_name]
         except (TypeError, KeyError):
             return getattr(obj, field_name)
+
+
+class PhoneFreeVoucherView(BaseListView):
+    _models = FreeVoucherPhoneLimit
+    null = False
+    prefix = 'VN'
+    keys = ['phone', 'campaign', 'membership', 'sms_number', 'voucher', 'created']
+    _template = 'vn/free_voucher.html'
+    re_phone = re.compile("^[+]?[0-9]{2,15}$")
+    title = 'Free Voucher'
+    description = 'Free voucher - limited by phone'
 
 
 class VipWaittingEmailTmp(View):

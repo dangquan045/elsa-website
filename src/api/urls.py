@@ -1,7 +1,7 @@
 from django.conf.urls import url, include
 from django.contrib.auth.decorators import login_required
 
-from api import views, youth_union, assessment_test
+from api import views, youth_union, assessment_test, fundiin
 from api import ai_api
 
 urlpatterns = [

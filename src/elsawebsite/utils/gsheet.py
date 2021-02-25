@@ -190,6 +190,8 @@ def modify_prefix(discount_code, method):
         prefix = f'{discount_code}PA' if discount_code != "" else 'TELVIPA'
     elif method.lower() == 'momo':
         prefix = f'{discount_code}MO' if discount_code != "" else 'TELVIMO'
+    elif method.lower() == 'fundiin':
+        prefix = f'{discount_code}FU' if discount_code != "" else 'TELVIFU'
     elif method.lower() == 'paypal':
         prefix = discount_code if discount_code != 'TELVI' else 'TELVI01'
         prefix = prefix if prefix != 'APPVI' else 'APPVI01'

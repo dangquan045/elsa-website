@@ -24,6 +24,7 @@ from django.utils import timezone
 from django.conf import settings
 from django.views.decorators.http import require_GET
 
+from api.fundiin import CreateOrder
 from api.models import ChatbotLead, OrderVAT
 from api.views import PhoneVerification
 from discount.models import DiscountCodeRestriction
@@ -374,6 +375,32 @@ class DiscountAPIPaypal(DiscountAPI):
             'signature': signature,
             'order_no': order_no,
             'discount_code': discount_code
+        }
+
+
+class DiscountAPIFundiin(DiscountAPI):
+    def generate_payment_params(self, is_valid, new_price, order_description, data):
+        if is_valid:
+            amt = new_price
+        else:
+            amt = data['price']
+
+        amt = two_decimal_number(amt)
+        crm_id = data["crm_id"]
+        if not crm_id:
+            crm_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
+            lead_fake = self.create_lead_fake(crm_id, data['name'], data['phone'], data['email'], data['lead_source'],
+                                              data['membership'], extra_crmid= 'Fundiin')
+        self.save_web_tracking_lead_source(crm_id, data['web_tracking_lead_source'],
+                                           **{key: data[key] for key in data if key not in ['crm_id', 'web_tracking_lead_source']})
+        fields = ['order_id', 'crm_id', 'type', 'name', 'email', 'phone',
+                  'membership', 'discount_code', 'price', 'lead_source']
+        obj = {key: data.get(key,' ') for key in fields}
+        obj['second_discount_code'] = data.get('voucher', '')
+        is_success, message = CreateOrder().call_fundiin_booking_api(obj)
+        return {
+            'fundiin_success': is_success,
+            'fundiin_message': message,
         }
 
 
