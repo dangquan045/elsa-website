@@ -457,24 +457,34 @@
                             {% blocktrans %}Practice your pronunciation more easily,<br />100% accurately with Elsa Speak{% endblocktrans %}
                             {% endif %}
                         </h2>
-                        <div class="cta">
-                            <div class="row">
-                                <div class="col-12 col-sm-6">
-                                    <a href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa"
-                                        class="btn btn-black btn-block wow fadeInUp" data-wow-delay="0.25s">
-                                        <img src="{% static "assets/v2/images/play-store.svg" %}" alt="Google play"
-                                            class="img-fluid">
-                                    </a>
-                                </div>
-                                <div class="col-12 col-sm-6">
-                                    <a href="https://apps.apple.com/app/apple-store/id1083804886?pt=118113862&ct={{web_tracking_lead_source|default:''}}&mt=8"
-                                        class="btn btn-black btn-block wow fadeInUp" data-wow-delay="0.5s">
-                                        <img src="{% static "assets/v2/images/app-store.svg" %}" alt="App Store"
-                                            class="img-fluid">
-                                    </a>
+                        {% if extra_info and extra_info.hide_download %}
+                            <div class="text-center pt-5">
+                                <a href="{%if country == 'VN'%}javascript:;{%else%}#js-elsa-upgrade{%endif%}"
+                                   {%if country == 'VN'%}onclick="payment.step1()" {%endif%} data-toggle="modal"
+                                   class="btn btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp"
+                                   style="padding: 15px 30px;"
+                                   data-wow-delay="0.5s">{% trans "Upgrade to ELSA PRO"%}</a>
+                            </div>
+                        {% else %}
+                            <div class="cta">
+                                <div class="row">
+                                    <div class="col-12 col-sm-6">
+                                        <a href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa"
+                                            class="btn btn-black btn-block wow fadeInUp" data-wow-delay="0.25s">
+                                            <img src="{% static "assets/v2/images/play-store.svg" %}" alt="Google play"
+                                                class="img-fluid">
+                                        </a>
+                                    </div>
+                                    <div class="col-12 col-sm-6">
+                                        <a href="https://apps.apple.com/app/apple-store/id1083804886?pt=118113862&ct={{web_tracking_lead_source|default:''}}&mt=8"
+                                            class="btn btn-black btn-block wow fadeInUp" data-wow-delay="0.5s">
+                                            <img src="{% static "assets/v2/images/app-store.svg" %}" alt="App Store"
+                                                class="img-fluid">
+                                        </a>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
+                        {% endif %}
                     </div>
                 </div>
                 <div class="col-12 col-md-6">
