@@ -9,7 +9,7 @@ from django.views import View
 from elsawebsite.baseviews import BaseView
 from elsawebsite.utils import ELSA_INFO, set_vi_language, set_lang
 from elsawebsite.discount_plan import DiscountFirst, ORDER_DESCRIPTION
-from elsawebsite.utils.province import VN_PROVINCES
+from elsawebsite.utils.province import get_vn_provinces
 
 logger = logging.getLogger(__name__)
 
@@ -129,7 +129,7 @@ class QuantityPayment(BaseLandingView):
         return {'member_quantity': member_quantity_json, 
                 'check_discount_url': '/payment/check-discount-multi',
                 'is_extra_member': is_extra_member,
-                'vn_provinces': VN_PROVINCES,
+                'vn_provinces': get_vn_provinces(),
                 'multiple': self.multiple,
             }
 
@@ -143,7 +143,7 @@ class ShoppingCart(BaseLandingView):
 
     def get_extra_param(self, request):
         return {
-            'vn_provinces': VN_PROVINCES,
+            'vn_provinces': get_vn_provinces(),
             'multiple': self.multiple,
         }
 

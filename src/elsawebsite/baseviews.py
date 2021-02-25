@@ -22,7 +22,7 @@ from discount.models import DiscountCode
 from elsawebsite.discount_plan import DiscountFirst, DiscountSecond, BUY1GET1, PACKAGES
 from elsawebsite.utils import email
 from elsawebsite.utils import s3
-from elsawebsite.utils.province import VN_PROVINCES
+from elsawebsite.utils.province import get_vn_provinces
 from elsawebsite.utils.redis import mem_cache as EXCHANGE_CRM_MEM
 from helper import profile as pf
 from zohoelsa.models import Leads, LeadsFake
@@ -551,7 +551,8 @@ class BasePaymentView(BaseView, s3.Converter):
                                                 total_price=price,
                                                 deal_date=formatted_date
                                                 )
-                    OrderVAT.update_or_create(is_tracked=True, crm_id=vat.crm_id)
+                    vat.is_tracked = True
+                    vat.save()
                 except:
                     logger.error('post_to_tracking_vat fail')
 
@@ -740,7 +741,7 @@ class BaseLead(BasePaymentView):
                                                                     lead_source=lead_source),
                           'tracking_lead': self.tracking_lead,
                           'discount_first': discount_first,
-                          'vn_provinces': VN_PROVINCES,
+                          'vn_provinces': get_vn_provinces(),
                       })
 
     def handle_registration_form(self, request):

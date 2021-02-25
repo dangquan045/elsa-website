@@ -538,6 +538,11 @@ class SuccessPayment(models.Model):
     created = models.DateTimeField(auto_now_add=True)
     updated = models.DateTimeField(auto_now=True)
 
+    class Meta:
+        indexes = [
+            models.Index(fields=['crm_id'], name='success_payment_crm_id_idx')
+        ]
+
     @classmethod
     def new(cls, **kwargs):
         fields = ['crm_id', 'lead_source', 'method', 'user_info',
@@ -887,14 +892,20 @@ class AffiliateTracking(models.Model):
 
 
 class OrderVAT(ElsaModel):
-    unique_fields = ['order_id']
-    crm_id = models.CharField(max_length=160)
+    # This model need to improve (add order_no to handle the rare case: one lead_id can buy multiple times)
+    # Other solution: mapping success payment package (need to add field package to this model)
+    crm_id = models.CharField(max_length=160)  # not sure if crm_id is unique
     number = models.CharField(max_length=100)
     company = models.CharField(max_length=160)
     name = models.CharField(max_length=160, null=True)
     address = models.CharField(max_length=255)
     email = models.CharField(max_length=160)
     is_tracked = models.BooleanField(default=False)
+
+    class Meta:
+        indexes = [
+            models.Index(fields=['crm_id', 'is_tracked'], name='ordervat_crm_id_idx')
+        ]
 
     @classmethod
     def new(cls, **kwargs):
@@ -904,13 +915,15 @@ class OrderVAT(ElsaModel):
     @classmethod
     def update_or_create(cls, **kwargs):
         try:
-            return cls.objects.update_or_create(defaults=kwargs, crm_id=kwargs.get('crm_id', ''))
+            # return cls.objects.update_or_create(defaults=kwargs, crm_id=kwargs.get('crm_id', ''), is_tracked=False)
+            # Create new one
+            return cls.objects.create(**kwargs)
         except IntegrityError:
             return None
 
     @classmethod
     def get(cls, crm_id):
         try:
-            return cls.objects.get(crm_id=crm_id)
-        except cls.DoesNotExist:
+            return cls.objects.filter(crm_id=crm_id, is_tracked=False).order_by('created').last()
+        except (cls.DoesNotExist, IndexError):
             return None
