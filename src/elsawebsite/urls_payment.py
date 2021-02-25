@@ -1,6 +1,7 @@
 from django.conf.urls import url
 from django.contrib.auth.decorators import login_required
 
+from api import fundiin
 from elsawebsite import payment_views, baseviews
 from elsawebsite import lead_views
 from elsawebsite import landing_views
@@ -18,8 +19,13 @@ urlpatterns = [
     url(r"^paypal1$", payment_views.PayPal.as_view(), name="paypal1"),
     url(r"^new-payment/thank-you/paypal", payment_views.PayPal.as_view(), name="paypal1"),
     url(r"^new-payment/thank-you/payoo", payment_views.PayooNotify.as_view(), name="payoo_get"),
+    url(r"^new-payment/thank-you/fundiin", payment_views.Fundiin.as_view(), name="fundiin_get"),
     url(r"^notify_payoo$", payment_views.PayooNotify.as_view(), name="notify_payoo_post"),
     url(r"^notify_adyen$", payment_views.AdyenNotify.as_view(), name="notify_adyen_post"),
+    # Fundiin
+    url(r"^fundiin/update_tags$", fundiin.UpdateTag.as_view(), name="fundiin_update_tags"),
+	url(r"^fundiin/update_payment$", fundiin.UpdateOrder.as_view(), name="fundiin_update_payment"),
+	url(r"^fundiin/order_detail", fundiin.OrderDetail.as_view(), name="fundiin_order_detail"),
 
     # ----- Landing page and payment page in one place using Ajax api to save lead (like promotion pages)
     url(r"^quantity-payment", landing_views.QuantityPayment.as_view(), name="quantity-payment"),
@@ -57,5 +63,6 @@ urlpatterns = [
     url(r"^check-discount$", lead_views.DiscountAPI.as_view(), name="check-discount"),
     url(r"^check-discount-multi$", lead_views.DiscountMultiAPI.as_view(), name="check-discount-multi"),
     url(r"^check-discount-paypal$", lead_views.DiscountAPIPaypal.as_view(), name="check-discount-paypal"),
+    url(r"^check-discount-fundiin$", lead_views.DiscountAPIFundiin.as_view(), name="check-discount-fundiin"),
     url(r"^exchange_crm_id$", baseviews.ExchangeCrm.as_view(), name="exchange_crm_id"),
 ]

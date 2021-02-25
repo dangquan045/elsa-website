@@ -60,7 +60,7 @@ def refresh_token():
     return ACCESS_TOKEN
 
 
-last_token = Token.objects.last()
+last_token = None
 refresh_token_attempts = []
 
 
@@ -90,6 +90,8 @@ def get_zoho_token(refresh=False):
 def get_zoho_token_v0(refresh=False):
     global last_token
     try:
+        if not last_token:
+            last_token = Token.objects.last()
         if refresh or last_token.is_expired():
             last_token.access_token = refresh_token()
             last_token.save()
