@@ -20,9 +20,9 @@ urlpatterns = [
     # UTILITIES  -------------------------------------------------------------------------------------------------------
     url(r"^giaohang$", login_required(utilities_views.GiaoHang.as_view()), name="giaohang"),
     url(r"^updateshipment$", utilities_views.UpdateShipment.as_view(), name="updateshipment"),
-    url(r"^statistics", utilities_views.Statistics.as_view(), name="statistics"),
+    # url(r"^statistics", utilities_views.Statistics.as_view(), name="statistics"),
     url(r"^check-lead", utilities_views.ChechLead.as_view(), name="check-lead"),
-    url(r"^ajax-filters", utilities_views.AjaxFilters.as_view(), name="statistics"),
+    # url(r"^ajax-filters", utilities_views.AjaxFilters.as_view(), name="statistics"),
     url(r"^redirect-view", utilities_views.RedirectWebView.as_view(), name="redirect-view"),
     url(r"^logit", utilities_views.Logit.as_view(), name="logit"),
 

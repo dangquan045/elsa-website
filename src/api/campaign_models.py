@@ -111,6 +111,11 @@ class CampaignRegistration(ElsaModel):
     order = models.IntegerField(default=0)
     lang = models.CharField(max_length=6, default='en')
 
+    class Meta:
+        indexes = [
+            models.Index(fields=['email', 'campaign_code'], name='campaign_registration_idx'),
+        ]
+
     def get_referral_id(self):
         return f'{self.campaign_code}:{self.lang}:{self.get_order()}:{self.email}'
     
@@ -158,10 +163,17 @@ class CampaignRegistration(ElsaModel):
             desktop_url=url.get(lang, _url)
         ).link
 
+
 class CampaignActionType(ElsaModel):
     action_name = models.CharField(max_length=256)
     entry_number = models.IntegerField(default=0)
     camp_email_reg = models.ForeignKey(CampaignRegistration, on_delete=models.CASCADE)
+
+    class Meta:
+        indexes = [
+            models.Index(fields=['camp_email_reg'], name='camp_email_reg_idx'),
+            models.Index(fields=['camp_email_reg', 'action_name'], name='camp_action_idx'),
+        ]
 
     @classmethod
     def get_by_camp_email(cls, camp_email_reg):
@@ -179,6 +191,7 @@ class CampaignActionType(ElsaModel):
     @classmethod
     def get_by_email_action_name(cls, camp_email_reg, action_name):
         return cls._get_one(camp_email_reg=camp_email_reg, action_name=action_name)
+
 
 class CampaignEntryIDs(ElsaModel):
     unique_fields = ["entry_id"]

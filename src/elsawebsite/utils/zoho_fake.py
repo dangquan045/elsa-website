@@ -8,7 +8,7 @@ from contextlib import contextmanager
 
 import requests
 import logging
-from zohoelsa.models import Token, Leads, LeadsFake
+from zohoelsa.models import LeadsFake
 from elsawebsite.exception import RefreshTokenError
 
 logger = logging.getLogger(__name__)

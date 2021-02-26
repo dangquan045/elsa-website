@@ -223,6 +223,12 @@ class UniqueDiscountCode(models.Model):
     created = models.DateTimeField(auto_now_add=True)
     last_modified = models.DateTimeField(auto_now=True)
 
+    class Meta:
+        indexes = [
+            models.Index(fields=['used', 'using', 'last_modified'], name='unique_discount_code_idx'),
+            models.Index(fields=['method','used', 'using', 'last_modified'], name='udc_method_idx')
+        ]
+
     @classmethod
     def is_exist(cls, code):
         if cls.objects.filter(unique_code=code).count() > 0:
@@ -231,11 +237,15 @@ class UniqueDiscountCode(models.Model):
 
     @classmethod
     def clean_using_ten_mins(cls):
+        # When user apply a unique discount code -> used=False, using=True so that code can not be used
+        # until we update using=False after 10 minutes
         cls.objects.filter(~Q(method='bank'), ~Q(method='cod'), used=False, using=True,
                            last_modified__lt=timezone.now() - timedelta(minutes=10)).update(using=False)
 
     @classmethod
     def clean_using_three_days(cls):
+        # for COD, Bank it take 3 day to have the result so the code is freeze for 3 days. Need to unfreezing
+        # it (update using=False) so user can reused it
         cls.objects.filter(used=False, using=True,
                            last_modified__lt=timezone.now() - timedelta(days=3)).update(using=False)
 

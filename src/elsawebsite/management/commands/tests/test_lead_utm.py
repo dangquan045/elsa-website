@@ -1,4 +1,3 @@
-from api.models import Youth
 from zohoelsa.models import LeadsGlobal
 
 from django.core.management.base import BaseCommand, CommandError

@@ -29,7 +29,7 @@ from elsawebsite import utils
 from elsawebsite.utils import fpt, voucher_util, payment_portal, zoho_helpers
 from elsawebsite.utils.affiliate_tracking import Affiliate
 from elsawebsite.utils.gsheet import GsheetWriter
-from zohoelsa.models import Leads
+# from zohoelsa.models import Leads
 from api.config import voucher_json, prices, discount
 from helper import profile as pf
 from elsawebsite.utils import (
@@ -37,7 +37,7 @@ from elsawebsite.utils import (
     zoho, s3, email
 )
 from api.models import (
-    ChatFuelModel, LCProvinceModel,
+    LCProvinceModel,
     LCDistrictModel, LCWardModel
 )
 from elsawebsite.utils.throttling import real_ip
@@ -719,113 +719,113 @@ class ModelFreeVoucherAllView(ModelFreeVoucherView):
     _models = get_model('covallv')
 
 
-class LeadToDealView(View):
+# class LeadToDealView(View):
+#
+#     def post(self, request):
+#         logger.info(
+#             '/api/lead-to-deal :: POST {}'.format(dict(request.POST)))
+#         return HttpResponse(json.dumps(
+#             {'msg': 'Get deal information'}), content_type='application/json', status=200)
+#
+#     def process(self, request):
+#         try:
+#             token_hook = request.POST.get('Token-Hook', '')
+#             lead_id = request.POST.get('lead_id', '')
+#             deal_id = request.POST.get('deal_id', '')
+#             logger.info(
+#                 f'/api/lead-to-deal :: Lead id: "{lead_id}" and  Deal id: "{deal_id}" and token_hook: "{token_hook}"')
+#             if token_hook != settings.WEBHOOK_ZOHO_TOKEN:
+#                 logger.warning('/api/lead-to-deal :: Token hook is not exist')
+#                 return HttpResponse(json.dumps(
+#                     {'msg': "invalid hash"}), content_type='application/json', status=401)
+#
+#             if (
+#                 lead_id == ''
+#                 or deal_id == ''
+#             ):
+#                 logger.warning('/api/lead-to-deal :: Lead id or Deal id is not exist')
+#                 return HttpResponse(json.dumps(
+#                     {'msg': "lead id or deal id is not exist"}), content_type='application/json', status=400)
+#
+#             try:
+#                 Leads.objects.filter(CRMID=lead_id, deal_id__isnull=True).update(deal_id=deal_id)
+#             except Exception as e:
+#                 logger.exception(f'/api/lead-to-deal :: Update deal id into Leads fail with lead_id: {lead_id}')
+#                 return HttpResponse(json.dumps(
+#                     {'msg': str(e)}), content_type='application/json', status=500)
+#             logger.info('/api/lead-to-deal :: Update deal id into Leads successfully')
+#             return HttpResponse(json.dumps(
+#                 {'msg': 'Update dead_id successfully'}), content_type='application/json', status=200)
+#         except Exception as e:
+#             logger.exception('/api/lead-to-deal :: Server Error')
+#             return HttpResponse(json.dumps(
+#                 {'msg': str(e)}), content_type='application/json', status=500)
 
-    def post(self, request):
-        logger.info(
-            '/api/lead-to-deal :: POST {}'.format(dict(request.POST)))
-        return HttpResponse(json.dumps(
-            {'msg': 'Get deal information'}), content_type='application/json', status=200)
 
-    def process(self, request):
-        try:
-            token_hook = request.POST.get('Token-Hook', '')
-            lead_id = request.POST.get('lead_id', '')
-            deal_id = request.POST.get('deal_id', '')
-            logger.info(
-                f'/api/lead-to-deal :: Lead id: "{lead_id}" and  Deal id: "{deal_id}" and token_hook: "{token_hook}"')
-            if token_hook != settings.WEBHOOK_ZOHO_TOKEN:
-                logger.warning('/api/lead-to-deal :: Token hook is not exist')
-                return HttpResponse(json.dumps(
-                    {'msg': "invalid hash"}), content_type='application/json', status=401)
-
-            if (
-                lead_id == ''
-                or deal_id == ''
-            ):
-                logger.warning('/api/lead-to-deal :: Lead id or Deal id is not exist')
-                return HttpResponse(json.dumps(
-                    {'msg': "lead id or deal id is not exist"}), content_type='application/json', status=400)
-
-            try:
-                Leads.objects.filter(CRMID=lead_id, deal_id__isnull=True).update(deal_id=deal_id)
-            except Exception as e:
-                logger.exception(f'/api/lead-to-deal :: Update deal id into Leads fail with lead_id: {lead_id}')
-                return HttpResponse(json.dumps(
-                    {'msg': str(e)}), content_type='application/json', status=500)
-            logger.info('/api/lead-to-deal :: Update deal id into Leads successfully')
-            return HttpResponse(json.dumps(
-                {'msg': 'Update dead_id successfully'}), content_type='application/json', status=200)
-        except Exception as e:
-            logger.exception('/api/lead-to-deal :: Server Error')
-            return HttpResponse(json.dumps(
-                {'msg': str(e)}), content_type='application/json', status=500)
-
-
-class IntegrationChatBotView(View):
-
-    def post(self, request):
-        try:
-            # token_hook = request.headers.get('Token-Hook')
-            # if token_hook != settings.WEBHOOK_CHATFUEL_TOKEN:
-            #     logger.warning('/api/integration-chatbotl :: Token hook is not exist')
-            #     return HttpResponse(json.dumps(
-            #         {'msg': "invalid hash"}), content_type='application/json', status=401)
-            data = request.POST.dict()
-            if not data:
-                try:
-                    data = json.loads(request.body.decode('utf-8'))
-                except:
-                    logger.warning('/api/integration-chatbotl :: No data found')
-                    return HttpResponse(json.dumps(
-                        {'msg': "invalid data"}), content_type='application/json', status=400)
-            # TODO: @Tomia create crm lead here
-            lead_id = ''
-            try:
-                ChatFuelModel.objects.create(
-                    messenger_user_id=data['messenger_user_id'],
-                    first_name=data['first_name'],
-                    last_name=data['last_name'],
-                    gender=data['gender'],
-                    phone_number=data['phone_number'],
-                    package=data['package'],
-                    label=data['label'],
-                    email=data['email'],
-                    ref=data['ref'],
-                    original_ref=data['original_ref'],
-                    timezone=data['timezone'],
-                    locale=data['locale'],
-                    source=data['source'],
-                    last_seen=data['last_seen'],
-                    signed_up=data['signed_up'],
-                    last_visited_block_name=data['last_visited_block_name'],
-                    last_visited_block_id=data['last_visited_block_id'],
-                    last_clicked_button_name=data['last_clicked_button_name'],
-                    status="New",
-                    promotion=data['promotion'],
-                    plugin=data.get('plugin', '')[:300],
-                    CRMID=lead_id
-                )
-            except KeyError as e:
-                msg = f'Wrong/Missing key!!!!!!!! {e}'
-                logger.error(msg)
-                return HttpResponse(json.dumps(
-                    {'msg': msg}), content_type='application/json', status=400)
-            except Exception as e:
-                logger.exception('/api/integration-chatbot')
-                return HttpResponse(json.dumps(
-                    {
-                        'msg': 'Can not save to database {}'.format(e),
-                    }), content_type='application/json', status=500)
-
-            return HttpResponse(json.dumps(
-                {
-                    'msg': 'Success'
-                }), content_type='application/json', status=200)
-        except Exception as e:
-            logger.exception('/api/integration-chatbot :: Server Error')
-            return HttpResponse(json.dumps(
-                {'msg': str(e)}), content_type='application/json', status=500)
+# class IntegrationChatBotView(View):
+#
+#     def post(self, request):
+#         try:
+#             # token_hook = request.headers.get('Token-Hook')
+#             # if token_hook != settings.WEBHOOK_CHATFUEL_TOKEN:
+#             #     logger.warning('/api/integration-chatbotl :: Token hook is not exist')
+#             #     return HttpResponse(json.dumps(
+#             #         {'msg': "invalid hash"}), content_type='application/json', status=401)
+#             data = request.POST.dict()
+#             if not data:
+#                 try:
+#                     data = json.loads(request.body.decode('utf-8'))
+#                 except:
+#                     logger.warning('/api/integration-chatbotl :: No data found')
+#                     return HttpResponse(json.dumps(
+#                         {'msg': "invalid data"}), content_type='application/json', status=400)
+#             # TODO: @Tomia create crm lead here
+#             lead_id = ''
+#             try:
+#                 ChatFuelModel.objects.create(
+#                     messenger_user_id=data['messenger_user_id'],
+#                     first_name=data['first_name'],
+#                     last_name=data['last_name'],
+#                     gender=data['gender'],
+#                     phone_number=data['phone_number'],
+#                     package=data['package'],
+#                     label=data['label'],
+#                     email=data['email'],
+#                     ref=data['ref'],
+#                     original_ref=data['original_ref'],
+#                     timezone=data['timezone'],
+#                     locale=data['locale'],
+#                     source=data['source'],
+#                     last_seen=data['last_seen'],
+#                     signed_up=data['signed_up'],
+#                     last_visited_block_name=data['last_visited_block_name'],
+#                     last_visited_block_id=data['last_visited_block_id'],
+#                     last_clicked_button_name=data['last_clicked_button_name'],
+#                     status="New",
+#                     promotion=data['promotion'],
+#                     plugin=data.get('plugin', '')[:300],
+#                     CRMID=lead_id
+#                 )
+#             except KeyError as e:
+#                 msg = f'Wrong/Missing key!!!!!!!! {e}'
+#                 logger.error(msg)
+#                 return HttpResponse(json.dumps(
+#                     {'msg': msg}), content_type='application/json', status=400)
+#             except Exception as e:
+#                 logger.exception('/api/integration-chatbot')
+#                 return HttpResponse(json.dumps(
+#                     {
+#                         'msg': 'Can not save to database {}'.format(e),
+#                     }), content_type='application/json', status=500)
+#
+#             return HttpResponse(json.dumps(
+#                 {
+#                     'msg': 'Success'
+#                 }), content_type='application/json', status=200)
+#         except Exception as e:
+#             logger.exception('/api/integration-chatbot :: Server Error')
+#             return HttpResponse(json.dumps(
+#                 {'msg': str(e)}), content_type='application/json', status=500)
 
 
 class LocationProvinceView(View):

@@ -29,5 +29,10 @@ class Shipment(models.Model):
     created = models.DateTimeField(auto_now_add=True, null=True, blank=True)
     last_modified = models.DateTimeField(auto_now=True, null=True, blank=True)
 
+    class Meta:
+        indexes = [
+            models.Index(fields=['remitted', 'partner', 'delivery_status'], name='dhl_shipment_idx'),
+        ]
+
     def __str__(self):
         return self.dhl_id

@@ -78,13 +78,13 @@ cronjob:
     tag: latest
   crons:
     dhl-tracking:
-      schedule: "*/5 * * * *"
+      schedule: "*/6 * * * *"
       curl_arg: http://website/dhl/dhl-tracking
     unique-discount-code:
       schedule: "*/10 * * * *"
       curl_arg: http://website/api/cron-unique-discount-code
     gsheet:
-      schedule: "0 * * * *"
+      schedule: "*/8 * * * *"
       curl_arg: http://website/api/cron-gsheet
     download-ratio:
       schedule: "0 0 * * *"

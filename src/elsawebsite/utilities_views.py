@@ -13,7 +13,7 @@ from django.shortcuts import (redirect, render)
 from django.http import HttpResponse
 from django.utils import timezone
 from django.conf import settings
-from zohoelsa.models import Leads
+# from zohoelsa.models import Leads
 from elsawebsite.utils import MappingURLWeb
 from discount.models import (
     UniqueDiscountCode, DiscountCode
@@ -193,17 +193,17 @@ class UpdateShipment(View):
             return HttpResponse(status=500)
 
 
-class Statistics(View):
-    def get(self, request):
-        return render(request, 'crm/login.html')
-
-    def post(self, request):
-        email = request.POST.get('email', '')
-        password = request.POST.get('password', '')
-        if email == settings.CRM_LOGIN_EMAIL and password == settings.CRM_LOGIN_PASSWORD:
-            return render(request, 'crm/statistics.html')
-        else:
-            return render(request, 'crm/login.html')
+# class Statistics(View):
+#     def get(self, request):
+#         return render(request, 'crm/login.html')
+#
+#     def post(self, request):
+#         email = request.POST.get('email', '')
+#         password = request.POST.get('password', '')
+#         if email == settings.CRM_LOGIN_EMAIL and password == settings.CRM_LOGIN_PASSWORD:
+#             return render(request, 'crm/statistics.html')
+#         else:
+#             return render(request, 'crm/login.html')
 
 
 class ChechLead(View):
@@ -220,71 +220,71 @@ class ChechLead(View):
             return render(request, 'crm/login.html')
 
 
-class AjaxFilters(View):
-    @staticmethod
-    def _export_csv(leads):
-        output = []
-        response = HttpResponse(content_type='text/csv')
-        writer = csv.writer(response)
-        writer.writerow(['Membership', 'Name', 'Phone', 'Email', 'Lead source',
-                         'Address', 'CRMID', 'UTM source', 'UTM campaign',
-                         'Facebook adset', 'Created'])
-        for lead in leads:
-            output.append([lead.membership,
-                           lead.name, lead.phone,
-                           lead.email, lead.lead_source,
-                           lead.address, lead.CRMID,
-                           lead.utm_source, lead.utm_campaign,
-                           lead.facebook_adset, lead.created])
-        writer.writerows(output)
-        return response
-
-    def get(self, request):
-        phone = request.GET.get('phone', '')
-        facebook_adset = request.GET.get('facebook_adset', '')
-        lead_source = request.GET.get('lead_source', '')
-        start_date = request.GET.get('start_date')
-        end_date = request.GET.get('end_date')
-        time_zone = request.GET.get('time_zone', 'Asia/Ho_Chi_Minh')
-        type = request.GET.get('type_filter', 'json')
-        try:
-            date_time_obj = datetime.datetime.strptime(start_date, '%m/%d/%Y')
-            created = date_time_obj
-            end_date_time_obj = datetime.datetime.strptime(
-                end_date, '%m/%d/%Y')
-            end_date = end_date_time_obj
-        except Exception as e:
-            created = timezone.now()
-            end_date = timezone.now()
-
-        tz = pytz.timezone(time_zone)
-        created = timezone.make_aware(created, tz)
-        end_date = timezone.make_aware(end_date, tz)
-        leads = Leads.objects.filter(phone__contains=phone,
-                                     facebook_adset__contains=facebook_adset,
-                                     utm_source__contains=lead_source,
-                                     created__range=(created, end_date)).order_by('-created').all()
-        if type == 'json':
-            dataLists = []
-            for lead in leads:
-                row = {}
-                row[0] = lead.membership
-                row[1] = lead.name
-                row[2] = lead.phone
-                row[3] = lead.email
-                row[4] = lead.lead_source
-                row[5] = lead.address
-                row[6] = lead.CRMID
-                row[7] = lead.utm_source
-                row[8] = lead.utm_campaign
-                row[9] = lead.facebook_adset
-                row[10] = lead.created.strftime("%d/%m/%Y %H:%M %p")
-                row[11] = '<a href="/payment-lead/%s" target="_blank">Link Payment</a>' % lead.CRMID
-                dataLists.append(row)
-
-            return HttpResponse(json.dumps({'data': dataLists}), content_type='application/json')
-        else:
-            return self._export_csv(leads)
+# class AjaxFilters(View):
+#     @staticmethod
+#     def _export_csv(leads):
+#         output = []
+#         response = HttpResponse(content_type='text/csv')
+#         writer = csv.writer(response)
+#         writer.writerow(['Membership', 'Name', 'Phone', 'Email', 'Lead source',
+#                          'Address', 'CRMID', 'UTM source', 'UTM campaign',
+#                          'Facebook adset', 'Created'])
+#         for lead in leads:
+#             output.append([lead.membership,
+#                            lead.name, lead.phone,
+#                            lead.email, lead.lead_source,
+#                            lead.address, lead.CRMID,
+#                            lead.utm_source, lead.utm_campaign,
+#                            lead.facebook_adset, lead.created])
+#         writer.writerows(output)
+#         return response
+#
+#     def get(self, request):
+#         phone = request.GET.get('phone', '')
+#         facebook_adset = request.GET.get('facebook_adset', '')
+#         lead_source = request.GET.get('lead_source', '')
+#         start_date = request.GET.get('start_date')
+#         end_date = request.GET.get('end_date')
+#         time_zone = request.GET.get('time_zone', 'Asia/Ho_Chi_Minh')
+#         type = request.GET.get('type_filter', 'json')
+#         try:
+#             date_time_obj = datetime.datetime.strptime(start_date, '%m/%d/%Y')
+#             created = date_time_obj
+#             end_date_time_obj = datetime.datetime.strptime(
+#                 end_date, '%m/%d/%Y')
+#             end_date = end_date_time_obj
+#         except Exception as e:
+#             created = timezone.now()
+#             end_date = timezone.now()
+#
+#         tz = pytz.timezone(time_zone)
+#         created = timezone.make_aware(created, tz)
+#         end_date = timezone.make_aware(end_date, tz)
+#         leads = Leads.objects.filter(phone__contains=phone,
+#                                      facebook_adset__contains=facebook_adset,
+#                                      utm_source__contains=lead_source,
+#                                      created__range=(created, end_date)).order_by('-created').all()
+#         if type == 'json':
+#             dataLists = []
+#             for lead in leads:
+#                 row = {}
+#                 row[0] = lead.membership
+#                 row[1] = lead.name
+#                 row[2] = lead.phone
+#                 row[3] = lead.email
+#                 row[4] = lead.lead_source
+#                 row[5] = lead.address
+#                 row[6] = lead.CRMID
+#                 row[7] = lead.utm_source
+#                 row[8] = lead.utm_campaign
+#                 row[9] = lead.facebook_adset
+#                 row[10] = lead.created.strftime("%d/%m/%Y %H:%M %p")
+#                 row[11] = '<a href="/payment-lead/%s" target="_blank">Link Payment</a>' % lead.CRMID
+#                 dataLists.append(row)
+#
+#             return HttpResponse(json.dumps({'data': dataLists}), content_type='application/json')
+#         else:
+#             return self._export_csv(leads)
 
 
 class RedirectWebView(View):
