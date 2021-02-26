@@ -1,7 +1,8 @@
 from django.conf.urls import url, include
 from django.contrib.auth.decorators import login_required
 
-from api import views, assessment_test, fundiin
+from api import views, assessment_test, fundiin, cron_views
+
 # from api import ai_api
 
 urlpatterns = [
@@ -27,6 +28,7 @@ urlpatterns = [
 	url(r"^voucher-free-all$", login_required(views.ModelFreeVoucherAllView.as_view()), name="list-voucher-free-all"),
 	url(r"^check-paypal$", login_required(views.CheckPaypal.as_view()), name="check-paypal"),
 	url(r"^cron-gsheet$", views.GheetCron.as_view(), name="cron-gheet"),
+	url(r"^cron/clean$", cron_views.CleanCron.as_view(), name="cron-clear"),
 	url(r"^cron-unique-discount-code$", views.ClearUsingCron.as_view(), name="clear-using-flag"),
 	url(r"^cron-unique-discount-code-cod$", views.ClearUsingCronCOD.as_view(), name="clear-using-flag"),
 	url(r"^download-ratio$", views.DownloadFileRatio.as_view(), name="download-ratio"),

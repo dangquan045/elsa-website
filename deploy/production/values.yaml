@@ -89,3 +89,6 @@ cronjob:
     download-ratio:
       schedule: "0 0 * * *"
       curl_arg: http://website/api/download-ratio
+    clean:
+      schedule: "*/4 * * * *"
+      curl_arg: http://website/api/cron/clean
