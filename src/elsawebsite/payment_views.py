@@ -180,6 +180,13 @@ class NewPayPal(BasePaymentView):
         last_name = paypal_data['last_name']
         customer_email = 'EMAIL'  # paypal_data['payer_email'].replace('%40', '@') can not expose user info
         customer_country = paypal_data['residence_country']
+        item_number = paypal_data['item_number']
+
+        if 'SUBSCRIPT' in item_number:
+            # TODO: show subscription result page
+            page_template = 'vn/subscribes/thankyou.html'
+            is_success = self.check_subscription(tx)
+            return render(request, page_template, {"is_success": is_success})
 
         try:
             first_name = urllib.parse.unquote(first_name)
@@ -234,7 +241,7 @@ class NewPayPal(BasePaymentView):
 
         _membership_amount = usd_amount
         for _membership, voucher_list in voucher_dict.items():
-            if phone and customer_country == 'VN':
+            if phone and customer_country == 'VN' and discount_code != 'SUBSCRIPT':
                 fpt.send_to_fpt(name, customer_email, voucher_list, phone, str(_membership), 'PAYPAL')
         if len(list(voucher_dict.keys())) > 1:
             voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
@@ -250,7 +257,13 @@ class NewPayPal(BasePaymentView):
         self.post_to_gsheet(tx, discount_percent, voucher_list, customer_email, discount_code,
                             membership, _membership_amount, formatted_date=formatted_date, device=device, price_reducing_code=price_reducing_code)
 
-        self.send_email(name, customer_email, voucher_list, discount_code, customer_country)
+        if discount_code == 'SUBSCRIPT':
+            # TODO: auto redeem
+            page_template = 'vn/subscribes/thankyou.html'
+            self.subscription(crm_id, voucher_dict, tx, membership)
+        else:
+            self.send_email(name, customer_email, voucher_list, discount_code, customer_country)
+
         self.save_payment(crm_id, lead_source, 'paypal',
                           user_info={'name': name, 'email': customer_email, 'phone': phone,
                                      'type': _type, 'country': customer_country},
@@ -716,6 +729,16 @@ class PayooNotify(BasePaymentViewVN):
                 logger.exception('wait_for_voucher on payoo thankyou api')
                 return render(request, fail_template,
                               {"error_message": "Sorry, sytem timeout. Please contact us if you need support!"})
+
+            if discount_code == 'SUBSCRIPT':
+                # TODO: if subsciption is success show thank you else try again and show result
+                page_template = 'vn/subscribes/thankyou.html'
+                is_success = self.check_subscription(order_no)
+                if not is_success:
+                    voucher_dict = self.get_voucher_dict(order_no)
+                    is_success = self.subscription(crm_id, voucher_dict, order_no, membership)
+                return render(request, page_template, {"is_success": is_success})
+
             voucher_list = self.get_voucher_list(order_no)
             # voucher_list = self.list_from_dict(self.get_voucher_dict(tx), True, 'vi')
             name = 'quý khách hàng'
@@ -848,9 +871,12 @@ class PayooNotify(BasePaymentViewVN):
                     now = datetime.datetime.now()
                     formatted_date = now.strftime("%Y-%m-%d")
                     month = now.strftime("%m")
-                    self.send_email(customer_name, customer_email, self.list_from_dict(voucher_dict, True, 'vi'),
-                                    discount_code, customer_country,
-                                    **self.bonus(price_reducing_code, membership=membership))
+                    if discount_code == 'SUBSCRIPT':
+                        # TODO: auto redeem
+                        self.subscription(crm_id, voucher_dict, order_no, membership)
+                    else:
+                        self.send_email(customer_name, customer_email, self.list_from_dict(voucher_dict, True, 'vi'),
+                                        discount_code, customer_country, **self.bonus(price_reducing_code, membership=membership))
                     _membership_amount = total_amount
                     for _membership, voucher_list in voucher_dict.items():
                         fpt.send_to_fpt(customer_name, customer_email, voucher_list,
@@ -957,6 +983,15 @@ class MomoReturn(BasePaymentViewVN):
                 return render(request, fail_template,
                               {"error_message": "Sorry, sytem timeout. Please contact us if you need support!"})
 
+            if discount_code == 'SUBSCRIPT':
+                # TODO: if subsciption is success show thank you else try again and show result
+                page_template = 'vn/subscribes/thankyou.html'
+                is_success = self.check_subscription(order_id)
+                if not is_success:
+                    voucher_dict = self.get_voucher_dict(order_id)
+                    is_success = self.subscription(crm_id, voucher_dict, order_id, membership)
+                return render(request, page_template, {"is_success": is_success})
+
             voucher_list = self.get_voucher_list(order_id)
             # voucher_list = self.list_from_dict(self.get_voucher_dict(crm_id), True, 'vi')
             name = 'quý khách hàng'
@@ -1050,12 +1085,17 @@ class MomoReturn(BasePaymentViewVN):
                 now = datetime.datetime.now()
                 formatted_date = now.strftime("%Y-%m-%d")
                 month = now.strftime("%m")
-                self.send_email(name, customer_email, self.list_from_dict(voucher_dict, True, 'vi'), discount_code,
-                                country,
-                                **self.bonus(price_reducing_code, membership=membership))
                 _membership_amount = amount
-                for _membership, voucher_list in voucher_dict.items():
-                    fpt.send_to_fpt(name, customer_email, voucher_list, phone, str(_membership), 'MOMO')
+
+                if discount_code == 'SUBSCRIPT':
+                    # TODO: auto redeem
+                    self.subscription(crm_id, voucher_dict, order_id, membership)
+                    page_template = 'vn/subscribes/thankyou.html'
+                else:
+                    self.send_email(name, customer_email, self.list_from_dict(voucher_dict, True, 'vi'), discount_code,
+                                    country, **self.bonus(price_reducing_code, membership=membership))
+                    for _membership, voucher_list in voucher_dict.items():
+                        fpt.send_to_fpt(name, customer_email, voucher_list, phone, str(_membership), 'MOMO')
 
                 if len(list(voucher_dict.keys())) > 1:
                     voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
