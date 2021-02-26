@@ -28,6 +28,7 @@ class Interval:
 
 
 class AllConditions:
+    # TODO: remove this logic
     bonus_newyear = Interval('bonus_newyear', '13/1/2020', '31/1/2020')
 
     def generate_condition(self):

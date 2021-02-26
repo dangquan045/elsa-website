@@ -8,7 +8,7 @@ from django.http import HttpResponse
 from django.shortcuts import render
 from django.views import View
 
-from api.models import YouthUnionStat, Youth, YouthUnionProvince, YouthUnionDistrict, YouthUnionSchool, \
+from api.youth_model import YouthUnionStat, Youth, YouthUnionProvince, YouthUnionDistrict, YouthUnionSchool, \
     YouthUnionUniversity
 from elsawebsite import utils
 from elsawebsite.utils import email

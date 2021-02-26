@@ -75,6 +75,12 @@ class Voucher(models.Model):
     def __str__(self):
         return f'{self.voucher}'
 
+    class Meta:
+        indexes = [
+            models.Index(fields=['voucher'], name='voucher_voucher_idx'),
+            models.Index(fields=['prefix', 'membership', 'price', 'flag'], name='voucher_search_idx'),
+        ]
+
     @classmethod
     def get(cls, prefix, membership, price):
         return cls.objects.filter(prefix=prefix, membership=membership,
@@ -87,9 +93,9 @@ class Voucher(models.Model):
         return cls.objects.create(voucher_type=voucher_type, voucher=voucher,
                                   membership=membership, prefix=prefix, price=price)
 
-    @classmethod
-    def update_email(cls, voucher, email):
-        cls.objects.filter(voucher=voucher).update(email=email, flag=True)
+    # @classmethod
+    # def update_email(cls, voucher, email):
+    #     cls.objects.filter(voucher=voucher).update(email=email, flag=True)
 
 
 class CodID(models.Model):
@@ -302,34 +308,6 @@ def get_model(prefix):
     return FreeVoucher
 
 
-class ChatFuelModel(models.Model):
-    messenger_user_id = models.CharField(max_length=200, null=True)
-    first_name = models.CharField(max_length=200, null=True)
-    last_name = models.CharField(max_length=200, null=True)
-    gender = models.CharField(max_length=200, null=True)
-    phone_number = models.CharField(max_length=200, null=True)
-    package = models.CharField(max_length=200, null=True)
-    label = models.CharField(max_length=200, null=True)
-    email = models.CharField(max_length=200, null=True)
-    ref = models.CharField(max_length=200, null=True)
-    original_ref = models.CharField(max_length=200, null=True)
-    timezone = models.CharField(max_length=200, null=True)
-    locale = models.CharField(max_length=200, null=True)
-    source = models.CharField(max_length=200, null=True)
-    last_seen = models.CharField(max_length=200, null=True)
-    signed_up = models.CharField(max_length=200, null=True)
-    last_visited_block_name = models.CharField(max_length=200, null=True)
-    last_visited_block_id = models.CharField(max_length=200, null=True)
-    last_clicked_button_name = models.CharField(max_length=200, null=True)
-    status = models.CharField(max_length=200, null=True)
-    promotion = models.CharField(max_length=300, null=True)
-    plugin = models.CharField(max_length=300, null=True, blank=True)
-    CRMID = models.CharField(max_length=200, null=True)
-
-    def __str__(self):
-        return self.messenger_user_id
-
-
 class LCProvinceModel(models.Model):
     country_code = models.CharField(max_length=2, default='VN')
     code = models.CharField(max_length=5, null=True)
@@ -377,152 +355,6 @@ class LCWardModel(models.Model):
 
     def __str__(self):
         return self.commune_name
-
-
-class Youth(models.Model):
-    email = models.CharField(max_length=200, null=True, blank=True)
-    external_id = models.CharField(max_length=200, primary_key=True)
-    phone = models.CharField(max_length=20, null=True, blank=True)
-    name = models.CharField(max_length=200, null=True, blank=True)
-    score = models.FloatField(default=0)
-    tested = models.BooleanField(default=False)
-    dob = models.CharField(max_length=20, null=True, blank=True)
-    province_id = models.CharField(max_length=5)
-    school_id = models.CharField(max_length=18, null=True, blank=True)
-    district = models.CharField(max_length=100, null=True, blank=True)
-    school = models.CharField(max_length=200, null=True, blank=True)
-    is_new_user = models.BooleanField(default=False)
-    json_data = JSONField(null=True, blank=True)
-    score_detail = JSONField(null=True, blank=True)
-    pupil_or_student = models.CharField(max_length=20)
-    created = models.DateTimeField(auto_now_add=True)
-    last_modified = models.DateTimeField(auto_now=True)
-
-    @classmethod
-    def new(cls, data):
-        fields = ['name', 'phone', 'province_id', 'district',
-                  'dob', 'school_id', 'pupil_or_student',
-                  'email', 'external_id', 'is_new_user']
-        model_data = {key: data.get(key, '') for key in fields}
-        try:
-            return cls.objects.get(external_id=data['external_id'])
-        except cls.DoesNotExist:
-            return cls.objects.create(**model_data)
-
-
-class YouthNotRegister(models.Model):
-    external_id = models.CharField(max_length=200, unique=True)
-    score = models.FloatField(default=0)
-    score_detail = JSONField(null=True, blank=True)
-    created = models.DateTimeField(auto_now_add=True)
-    last_modified = models.DateTimeField(auto_now=True)
-
-
-class YouthUnionStat(models.Model):
-    name = models.CharField(max_length=200)
-    _id = models.CharField(max_length=15, null=True, blank=True)
-    school_or_province = models.CharField(max_length=20)
-    total = models.IntegerField(default=0)
-
-    class Meta:
-        indexes = [
-            models.Index(fields=['_id', 'school_or_province'], name='youth_stat_idx'),
-        ]
-
-
-class YouthUnionUniversity(models.Model):
-    school_id = models.CharField(primary_key=True, max_length=5)
-    name = models.CharField(max_length=200)
-
-
-class YouthUnionProvince(models.Model):
-    # province_id = code
-    province_id = models.CharField(primary_key=True, max_length=5)
-    code = models.CharField(max_length=5)
-    name = models.CharField(max_length=200)
-
-
-class YouthUnionDistrict(models.Model):
-    # district_id = f'{province_id}-{code}'
-    district_id = models.CharField(primary_key=True, max_length=5)
-    province_id = models.CharField(max_length=5)
-    code = models.CharField(max_length=5)
-    name = models.CharField(max_length=200)
-
-
-class YouthUnionSchool(models.Model):
-    # school_id = f'{district_id}-{code}'
-    school_id = models.CharField(primary_key=True, max_length=18)
-    province_id = models.CharField(max_length=5)
-    district_id = models.CharField(max_length=5)
-    code = models.CharField(max_length=5)
-    name = models.CharField(max_length=200)
-
-
-class AssessmentTestUser(models.Model):
-    client_id = models.CharField(unique=True, max_length=36)
-    cookie_id = models.CharField(null=True, max_length=36)
-    elsa_id = models.CharField(null=True, max_length=36)
-    crm_id = models.CharField(null=True, max_length=36)
-    user_agent = models.CharField(null=True, max_length=300)
-    user_info = JSONField(null=True)
-    campaign_info = JSONField(null=True)
-    payment_info = JSONField(null=True)
-    extra_info = JSONField(null=True)
-    created = models.DateTimeField(auto_now_add=True)
-    updated = models.DateTimeField(auto_now=True)
-
-    @classmethod
-    def new(cls, data):
-        if not data.get('client_id'):
-            raise ValueError('missing client id')
-        fields = ['client_id', 'cookie_id', 'user_agent', 'user_info',
-                  'campaign_info', 'extra_info', 'elsa_id', 'crm_id']
-        model_data = {key: data.get(key, '') for key in fields}
-        model_data['user_agent'] = model_data['user_agent'][:300]
-        return cls.objects.create(**model_data)
-
-    @classmethod
-    def update_or_create(cls, data):
-        if not data.get('client_id'):
-            raise ValueError('missing client id')
-        fields = ['client_id', 'cookie_id', 'user_agent', 'user_info',
-                  'campaign_info', 'extra_info', 'elsa_id', 'crm_id']
-        model_data = {key: data.get(key, '') for key in fields}
-        model_data['user_agent'] = model_data['user_agent'][:300]
-        return cls.objects.update_or_create(defaults=model_data, client_id=data.get('client_id'))
-
-
-class AssessmentTestAction(models.Model):
-    client_id = models.CharField(max_length=36)
-    test_id = models.CharField(null=True, max_length=36)
-    sentence_id = models.CharField(null=True, max_length=36)
-    sentence = models.CharField(null=True, max_length=360)
-    score = models.DecimalField(max_digits=10, decimal_places=2, default=0)
-    score_detail = JSONField(null=True)
-    action = models.CharField(null=True, max_length=10)
-    created = models.DateTimeField(auto_now_add=True)
-    updated = models.DateTimeField(auto_now=True)
-
-    @classmethod
-    def new(cls, data):
-        if not data.get('client_id'):
-            raise ValueError('missing client id')
-        fields = ['client_id', 'test_id', 'sentence_id', 'sentence',
-                  'score', 'score_detail', 'action']
-        model_data = {key: data.get(key, '') for key in fields}
-        return cls.objects.create(**model_data)
-
-    @classmethod
-    def update_or_create(cls, data):
-        if not data.get('client_id'):
-            raise ValueError('missing client id')
-        fields = ['client_id', 'test_id', 'sentence_id', 'sentence',
-                  'score', 'score_detail', 'action']
-        unique_fields = ['client_id', 'test_id', 'sentence_id']
-        model_data = {key: data.get(key, '') for key in fields}
-        unique_data = {key: data.get(key, '') for key in unique_fields}
-        return cls.objects.update_or_create(defaults=model_data, **unique_data)
 
 
 class SuccessPayment(models.Model):
@@ -672,7 +504,7 @@ class PaypalPending(ElsaModel):
 
 class TrackingLeadSource(ElsaModel):
     unique_fields = ['crm_id']
-    crm_id = models.CharField(max_length=160)
+    crm_id = models.CharField(max_length=160, unique=True)
     web_tracking_lead_source = models.TextField()
 
     @classmethod
@@ -690,11 +522,6 @@ class TrackingLeadSource(ElsaModel):
         #     return cls.objects.get(crm_id=crm_id).web_tracking_lead_source
         # except cls.DoesNotExist:
         #     return ''
-
-    @classmethod
-    def new(cls, **kwargs):
-        fields = ['crm_id', 'web_tracking_lead_source']
-        return cls._new(fields, **kwargs)
 
     @classmethod
     def get_or_create(cls, **kwargs):
@@ -853,6 +680,7 @@ class ChatbotLead(ElsaModel):
 
 
 class AffiliateTracking(models.Model):
+    # Save affiliate failed job
     function = models.CharField(max_length=60)
     args = models.CharField(max_length=1000)
     kwargs = models.CharField(max_length=1000)

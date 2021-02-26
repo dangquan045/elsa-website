@@ -593,7 +593,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
                 try:
                     searching = get_lead_by_lead_id(lead_id=record_id)
                     data = json.loads(searching)['data'][0]
-                    logger.info(f"Found record {record_id} on Converted Leads. Trying create a new Deal.....")
+                    logger.info(f"Found record {record_id} on Converted Lead. Trying create a new Deal.....")
                     data_tracking_map: dict = zoho_helpers.lead_tracking_mapper(lead_dict_data=data)
                     deal_data = {
                         "data": [
