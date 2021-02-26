@@ -16,6 +16,30 @@ sorry_message = ugettext_lazy('Service is not available! We are sorry for this i
 not_found_message = ugettext_lazy('Sorry, we can not find your account, please try again later!')
 
 
+def handle_redeem(voucher, user_ip, session_token):
+    if settings.ELSA_STAGE in ('development', 'staging'):
+        TOKEN = settings.DEVELOPMENT_TOKEN
+        VOUCHER_BASE_URL = settings.STAGING_VOUCHER_URL
+    else:
+        TOKEN = settings.PRODUCTION_TOKEN
+        VOUCHER_BASE_URL = settings.VOUCHER_URL
+
+    headers = {"x-access-token": TOKEN,
+               "x-session-token": session_token,
+               "X-Forwarded-For": user_ip,
+               "cf-connecting-ip": user_ip}
+    VOUCHER_URL = VOUCHER_BASE_URL + voucher.strip()
+
+    try:
+        response = requests.post(VOUCHER_URL, headers=headers)
+        logger.info(f'Redeem Voucher with voucher: {VOUCHER_URL} {voucher} - '
+                    f'header: {headers} - response: {response.text} {response.status_code}')
+        return response
+    except:
+        logger.exception(f'Redeem Voucher with voucher: {voucher} fail to request voucher server {headers}')
+        return None
+
+
 def redeem(request, voucher, user_ip, session_token, country=''):
     logger.info(f'Redem voucher {voucher} - ip: {user_ip} - session_token: {session_token}')
     template_redeem = 'pages/redeem_vn.html' if country == 'VN' else 'pages/redeem.html'

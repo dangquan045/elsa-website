@@ -72,6 +72,11 @@ class NewPaymentSendo(NewPayment):
 
 
 @log_cookie_all_view_function
+class NewPaymentSubscription(NewPayment):
+    not_allow_cod = True
+
+
+@log_cookie_all_view_function
 class NewPaymentDiscount(NewPayment):
     """
     This view is used for Influencers to promote their fan with discount code
