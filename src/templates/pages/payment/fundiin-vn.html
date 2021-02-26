@@ -7,7 +7,22 @@
 {%endblock%}
 {%block content%}
 <head>
-<!-- Google Tag Manager -->
+    <!-- Google Tag Manager -->
+   </script> <!-- Global site tag (gtag.js) - Google Analytics --> <script async src="https://www.googletagmanager.com/gtag/js?id=UA-123524315-1"></script> <script> window.dataLayer=window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      
+      gtag('js', new Date());
+      gtag('config', 'UA-123524315-1');
+   </script> 
+
+   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+   j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+   'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+   })(window,document,'script','dataLayer','GTM-PLTDG4D');</script>
+   <!-- Google Tag Manager -->
       <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
       new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
       j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
@@ -28,6 +43,31 @@
          <img src="http://global.ymtracking.com/conv?transaction_id={{data_lead_global.Elsa_clickid}}&order_id={{transaction_id}}&event='purchase'&external_id={{transaction_id}}&order_amount={{amount}}&source='Elsacorp'" alt="">
       {%endif%}
       {%endif%}
+      <script> !function (f, b, e, v, n, t, s) {
+         if (f.fbq) return;
+         n=f.fbq=function () {
+             n.callMethod ? n.callMethod.apply(n, arguments): n.queue.push(arguments)
+         }
+         ;
+         if (!f._fbq) f._fbq=n;
+         n.push=n;
+         n.loaded=!0;
+         n.version='2.0';
+         n.queue=[];
+         t=b.createElement(e);
+         t.async=!0;
+         t.src=v;
+         s=b.getElementsByTagName(e)[0];
+         s.parentNode.insertBefore(t, s)
+         }
+         
+         (window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+         fbq('init', '1932551870109661');
+         fbq('track', 'PageView');
+         fbq('track', 'CompletePayment')
+         fbq('init', '325175681738700');
+         fbq('track', 'CompleteOnlinePayment')
+      </script>
 </head>
 <body class="container" style="font-family: 'Source Sans Pro', 'Lucida Console', 'sans-serif'; background: linear-gradient(rgba(0, 0, 0, .2), rgba(0, 0, 0, .2)), url(https://www.elsaspeak.com/assets/img/backgrounds/profile-bg.jpg); background-attachment: fixed; background-size: cover;">
    <div class="card" style="padding: 20px; margin: 20px;">
