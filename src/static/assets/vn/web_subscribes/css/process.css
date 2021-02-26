@@ -221,7 +221,7 @@ body {
     font-weight: 500;
 }
 
-#signup-form {
+#signup-form, #password-form {
     width: 360px;
     margin: auto;
 }

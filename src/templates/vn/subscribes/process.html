@@ -171,7 +171,7 @@
     <a id="logo-header-elsa-atag" href="https://vn.elsaspeak.com">
         <img id="logo-header-elsa" src="https://vn.elsaspeak.com/wp-content/uploads/2020/09/LOGO-ELSA.svg"
              alt="ELSA Speak"></a>
-    <div style="font-size: 17px;"><a href="javascript:void(0)" id="myBtn">Đăng ký</a></div>
+    <div style="font-size: 17px;"><a href="javascript:void(0)" id="myBtnSignUp">Đăng ký</a></div>
 </div>
 <hr>
 <div class="main">
@@ -189,196 +189,291 @@
             <h2>Đăng ký tài khoản ELSA thật đơn giản.</h2>
         </div>
         <div id="login-box" class="col-md-12">
-            <!-- facebook login (not support yet) -->
-            <!--
-            <form action="/app/login" method="post" id="fb_login">
+            <!-- facebook login -->
+            <form action="/subscribes/process" method="post" id="fb_login">
                 <input type="hidden" id="fb_voucher" name="voucher">
                 <input type="hidden" class="server" name="server">
                 <input type="hidden" id="fb_login_token" name="facebook_token">
                 <input type="hidden" name="type" value="fb_login">
             </form>
             <button class="screen-btn facebook-btn"
-                    onclick="checkLoginState('login');">{% trans 'Login with facebook' %}</button>
-            <h1 class="text-center mt-3 mb-3">OR</h1>
-            -->
+                    onclick="checkLoginState('login');"><img
+                    src="{% static 'assets/vn/web_subscribes/img/fb.svg' %}" alt="">
+                <span class="separator"></span>
+                <span style="vertical-align: middle; padding-left: 10px;">Đăng nhập với Facebook</span></button>
             <!-- facebook login -->
-            <!-- email login -->
-            <form id="login-form" class="form" action="/subscribes/process" method="post">
-                <div class="form-group">
-                    <input type="hidden" name="voucher" id="voucher">
-                    <input type="hidden" class="server" name="server">
-                    <input type="email" placeholder="Email" class="form-control" id="email" name="email"
-                           required="required" autofocus autocomplete="off">
-                    <input type="password" placeholder="Mật Khẩu" name="password" id="password" class="form-control"
-                           required="required">
-                </div>
-                <p class="text-center">{{ error }}</p>
-                <div class="form-group" style="padding-top: 40px;">
-                    <button class="continue w-100" id="login-btn">Tiếp tục</button>
-                </div>
-            </form>
-            <!-- email login -->
-        </div>
-    </div>
-</div>
-
-<div id="myModal" class="modal">
-    <!-- Modal content -->
-    <div class="">
-        <!-- <span class="close"></span> -->
-        <div class="container login" style=" padding-bottom: 39px;">
-            <h2>Đăng Nhập Tài Khoản ELSA</h2>
-            <span class="close-x">&times;</span>
-            <div class="button-social" style="padding-bottom: 30px; padding-top: 20px;">
-                <button class="fb"><img
-                        src="https://vn-stag.elsaspeak.com/wp-content/themes/theme_web_subcribes/images/fb.svg" alt="">
-                    <span class="separator"></span>
-                    <span style="vertical-align: middle; padding-left: 10px;">Đăng nhập với tài khoản Facebook</span>
-                </button>
-            </div>
-            <div><img src="https://vn-stag.elsaspeak.com/wp-content/themes/theme_web_subcribes/images/or.svg" alt="">
-            </div>
-            <div id="signup-box" class="col-md-12">
-                <form id="signup-form" class="form" action="" method="post">
+            <br/>
+            <div class="mt-2 mb-2">
+                <img src="{% static 'assets/vn/web_subscribes/img/or.svg' %}" alt="">
+                <br/>
+                <!-- email login -->
+                <form id="login-form" class="form" action="/subscribes/process" method="post">
                     <div class="form-group">
-                        <input type="text" placeholder="Tên của bạn" class="form-control" name="name"
+                        <input type="hidden" name="voucher" id="voucher">
+                        <input type="hidden" class="server" name="server">
+                        <input type="email" placeholder="Email" class="form-control" id="email" name="email"
+                               required="required" autofocus autocomplete="off">
+                        <input type="password" placeholder="Mật Khẩu" name="password" id="password" class="form-control"
                                required="required">
-                        <input type="email" placeholder="Email" class="form-control" name="email"
-                               required="required">
-                        <input type="password" placeholder="Mật Khẩu" name="password" id="txtNewPassword"
-                               class="form-control" autocomplete="new-password" required="required">
-                        <input type="password" placeholder="Xác nhận mật khẩu" name="password" id="txtConfirmPassword"
-                               class="form-control" autocomplete="new-password" required="required">
+                        {% if captcha %}
+                            <div class="g-recaptcha" data-sitekey="6Ld8TwcUAAAAALFGykjpmmSayRog-OpT3PdbzVo0"
+                                 data-theme="dark"></div>
+                        {% endif %}
                     </div>
-                    <div class="text-center" id="signup-err" style="font-size: 18px; color: red;"></div>
-                    <div class="form-group" style="text-align: center; margin-top: 20px;">
-                        <button class="continue w-100" id="signup-btn">Đăng ký</button>
+                    <p class="text-center">{{ error }}</p>
+                    <div class="form-group" style="padding-top: 40px;">
+                        <button class="continue w-100" id="login-btn">Tiếp tục</button>
+                    </div>
+                    <div id="register-link" style="padding: 10px;">
+                        <a href="javascript:void(0)" id="myBtnReset">Quên mật khẩu?</a>
                     </div>
                 </form>
+                <!-- email login -->
             </div>
         </div>
     </div>
-</div>
 
-<!-- Javascript -->
-<script src={% static "assets/js/jquery-1.11.1.min.js" %}></script>
-<script src="https://cdn.rawgit.com/nnattawat/flip/master/dist/jquery.flip.min.js"></script>
-<script src={% static "assets/bootstrap/js/bootstrap.min.js" %}></script>
-<script type="text/javascript">
-    // Get the modal
-    var modal = document.getElementById("myModal");
+    <div id="signUpModal" class="modal">
+        <!-- Modal content -->
+        <div class="">
+            <!-- <span class="close"></span> -->
+            <div class="container login" style=" padding-bottom: 39px;">
+                <h2>Đăng Ký Tài Khoản ELSA</h2>
+                <span class="close-x">&times;</span>
+                <div class="button-social" style="padding-bottom: 30px; padding-top: 20px;">
+                    <!-- facebook signup -->
+                    <form action="/subscribes/signup" method="post" id="fb_signup">
+                        <input type="hidden" id="fb_signup_token" name="facebook_token">
+                        <input type="hidden" name="type" value="fb_signup">
+                        <input type="hidden" class="server" name="server">
+                        <input type="hidden" name="finish_onboard" value="false">
+                    </form>
+                    <button class="fb" onclick="checkLoginState('signup');">
+                        <img src="{% static 'assets/vn/web_subscribes/img/fb.svg' %}" alt="">
+                        <span class="separator"></span>
+                        <span style="vertical-align: middle; padding-left: 10px;">Đăng ký với Facebook</span>
+                    </button>
+                    <!-- facebook signup -->
+                </div>
+                <div><img src="{% static 'assets/vn/web_subscribes/img/or.svg' %}" alt="">
+                </div>
+                <div id="signup-box" class="col-md-12">
+                    <!-- email signup -->
+                    <form id="signup-form" class="form" action="" method="post">
+                        <div class="form-group">
+                            <input type="text" placeholder="Tên của bạn" class="form-control" name="name"
+                                   required="required">
+                            <input type="email" placeholder="Email" class="form-control" name="email"
+                                   required="required">
+                            <input type="password" placeholder="Mật Khẩu" name="password" id="txtNewPassword"
+                                   class="form-control" autocomplete="new-password" required="required">
+                            <input type="password" placeholder="Xác nhận mật khẩu" name="password"
+                                   id="txtConfirmPassword"
+                                   class="form-control" autocomplete="new-password" required="required">
+                        </div>
+                        <div class="text-center" id="signup-err" style="font-size: 18px; color: red;"></div>
+                        <div class="form-group" style="text-align: center; margin-top: 20px;">
+                            <button class="continue w-100" id="signup-btn">Đăng ký</button>
+                        </div>
+                    </form>
+                    <!-- email signup -->
+                </div>
+            </div>
+        </div>
+    </div>
 
-    // Get the button that opens the modal
-    var btn = document.getElementById("myBtn");
+    <div id="resetModal" class="modal">
+        <!-- Modal content -->
+        <div class="">
+            <div class="container login" style=" padding-bottom: 39px;">
+                <h2>Quên mật khẩu?</h2>
+                <span class="close-x">&times;</span>
+                <div id="signup-box" class="col-md-12">
+                    <!-- reset pass -->
+                    <form id="password-form" class="form" action="" method="post">
+                        <div class="form-group">
+                            <input type="hidden" name="pw-server" id="pw-server">
+                            <input type="email" placeholder="{% trans 'Email' %}" required name="email" autofocus
+                                   class="form-control">
+                        </div>
+                        <div class="text-center" id="reset-err" style="font-size: 18px; color: red;"></div>
+                        <div class="form-group" style="text-align: center; margin-top: 20px;">
+                            <button class="continue w-100" id="reset-btn">Gửi yêu cầu</button>
+                        </div>
+                    </form>
+                    <!-- reset pass -->
+                </div>
+            </div>
+        </div>
+    </div>
 
-    // Get the <span> element that closes the modal
-    var span = document.getElementsByClassName("close-x")[0];
+    <!-- Javascript -->
+    <script src={% static "assets/js/jquery-1.11.1.min.js" %}></script>
+    <script src="https://cdn.rawgit.com/nnattawat/flip/master/dist/jquery.flip.min.js"></script>
+    <script src={% static "assets/bootstrap/js/bootstrap.min.js" %}></script>
+    <script type="text/javascript">
+        // Get the modal
+        var signUp = document.getElementById("signUpModal");
+        var reset = document.getElementById("resetModal");
 
-    // When the user clicks the button, open the modal
-    btn.onclick = function () {
-        modal.style.display = "block";
-    };
+        // Get the button that opens the modal
+        var btnSignUp = document.getElementById("myBtnSignUp");
+        var btnReset = document.getElementById("myBtnReset");
 
-    // When the user clicks on <span> (x), close the modal
-    span.onclick = function () {
-        modal.style.display = "none";
-    };
+        // Get the <span> element that closes the modal
+        var closeSignUp = document.getElementsByClassName("close-x")[0];
+        var closeReset = document.getElementsByClassName("close-x")[1];
 
-    // When the user clicks anywhere outside of the modal, close it
-    window.onclick = function (event) {
-        if (event.target == modal) {
-            modal.style.display = "none";
-        }
-    }
-</script>
-<script type="text/javascript">
-    $('#login-form').bind('submit', function (e) {
-        var button = $('#login-btn');
-        // Disable the submit button while evaluating if the form should be submitted
-        button.prop('disabled', true);
-        button.button('loading');
-        var valid = true;
-        // TODO: Do stuff (validations, etc) here and set
-        // "valid" to false if the validation fails
-        if (!valid) {
-            // Prevent form from submitting if validation failed
-            e.preventDefault();
-            // Reactivate the button if the form was not submitted
-            button.prop('disabled', false);
-            button.button('reset');
-        }
-    });
-    $('#signup-btn').on('click', function (e) {
-        e.preventDefault();
-        var button = $(this);
-        button.prop('disabled', true);
-        button.button('loading');
-
-        var msg_error = '';
-        var name = $('#signup-form input[name=name]').val();
-        var email = $('#signup-form input[name=email]').val();
-        var password = $('#signup-form input[name=password]').val();
-        var confirmPassword = $("#txtConfirmPassword").val();
-        var err_html_messages = {
-            'empty_name': '<p>- Vui lòng nhập tên</p>',
-            'max_name': '<p>- Vui lòng nhập tên ngắn hơn 80 kí tự</p>',
-            'wrong_email_format': '<p>- Vui lòng nhập đúng định dạng email</p>',
-            'pass_not_match': '<p>- Mật khẩu không đúng!</p>',
+        // When the user clicks the button, open the modal
+        btnSignUp.onclick = function () {
+            signUp.style.display = "block";
+        };
+        btnReset.onclick = function () {
+            reset.style.display = "block";
         };
 
-        if (!validate(name)) {
-            msg_error += err_html_messages['empty_name']
-        }
-        if (name.length > 80) {
-            msg_error += err_html_messages['max_name']
-        }
-        if (!validateEmail(email)) {
-            msg_error += err_html_messages['wrong_email_format']
-        }
-        if (password !== confirmPassword) {
-            msg_error += err_html_messages['pass_not_match']
-        }
-        if (msg_error) {
-            $('#signup-err').html(msg_error);
-            button.prop('disabled', false);
-            button.button('reset');
-            return
-        }
+        // When the user clicks on <span> (x), close the modal
+        closeSignUp.onclick = function () {
+            signUp.style.display = "none";
+        };
+        closeReset.onclick = function () {
+            reset.style.display = "none";
+        };
 
-        $.ajax({
-            type: "POST",
-            url: '/subscribes/signup',
-            data: {
-                name: name,
-                email: email,
-                password: password
-            },
-            dataType: 'json',
-            success: function (result) {
-                if (result.status === 'error') {
-                    $('#signup-err').text(result.message);
-                    button.prop('disabled', false);
-                    button.button('reset');
-                } else {
-                    $('#login-form input[name=email]').val(email);
-                    $('#login-form input[name=password]').val(password);
-                    $('#login-form').submit()
-                }
+        // When the user clicks anywhere outside of the signUp, close it
+        window.onclick = function (event) {
+            if (event.target == signUp) {
+                signUp.style.display = "none";
+            }
+            if (event.target == reset) {
+                reset.style.display = "none";
+            }
+        }
+    </script>
+    <script type="text/javascript">
+        $('#login-form').bind('submit', function (e) {
+            var button = $('#login-btn');
+            // Disable the submit button while evaluating if the form should be submitted
+            button.prop('disabled', true);
+            button.button('loading');
+            var valid = true;
+            // TODO: Do stuff (validations, etc) here and set
+            // "valid" to false if the validation fails
+            if (!valid) {
+                // Prevent form from submitting if validation failed
+                e.preventDefault();
+                // Reactivate the button if the form was not submitted
+                button.prop('disabled', false);
+                button.button('reset');
             }
         });
-    });
+        $('#signup-btn').on('click', function (e) {
+            e.preventDefault();
+            var button = $(this);
+            button.prop('disabled', true);
+            button.button('loading');
 
-    function validate(field) {
-        if (field <= 0) {
-            return false
+            var msg_error = '';
+            var name = $('#signup-form input[name=name]').val();
+            var email = $('#signup-form input[name=email]').val();
+            var password = $('#signup-form input[name=password]').val();
+            var confirmPassword = $("#txtConfirmPassword").val();
+            var err_html_messages = {
+                'empty_name': '<p>- Vui lòng nhập tên</p>',
+                'max_name': '<p>- Vui lòng nhập tên ngắn hơn 80 kí tự</p>',
+                'wrong_email_format': '<p>- Vui lòng nhập đúng định dạng email</p>',
+                'pass_not_match': '<p>- Mật khẩu không đúng!</p>',
+            };
+
+            if (!validate(name)) {
+                msg_error += err_html_messages['empty_name']
+            }
+            if (name.length > 80) {
+                msg_error += err_html_messages['max_name']
+            }
+            if (!validateEmail(email)) {
+                msg_error += err_html_messages['wrong_email_format']
+            }
+            if (password !== confirmPassword) {
+                msg_error += err_html_messages['pass_not_match']
+            }
+            if (msg_error) {
+                $('#signup-err').html(msg_error);
+                button.prop('disabled', false);
+                button.button('reset');
+                return
+            }
+
+            $.ajax({
+                type: "POST",
+                url: '/subscribes/signup',
+                data: {
+                    name: name,
+                    email: email,
+                    password: password
+                },
+                dataType: 'json',
+                success: function (result) {
+                    if (result.status === 'error') {
+                        $('#signup-err').text(result.message);
+                        button.prop('disabled', false);
+                        button.button('reset');
+                    } else {
+                        $('#login-form input[name=email]').val(email);
+                        $('#login-form input[name=password]').val(password);
+                        $('#login-form').submit()
+                    }
+                }
+            });
+        });
+        $('#reset-btn').on('click', function (e) {
+            e.preventDefault();
+            var button = $(this);
+            button.prop('disabled', true);
+            button.button('loading');
+
+            var msg_error = '';
+            var email = $('#password-form input[name=email]').val();
+            var err_html_messages = {
+                'wrong_email_format': '<p>- Vui lòng nhập đúng định dạng email</p>'
+            };
+
+            if (!validateEmail(email)) {
+                msg_error += err_html_messages['wrong_email_format']
+            }
+            if (msg_error) {
+                $('#reset-err').html(msg_error);
+                button.prop('disabled', false);
+                button.button('reset');
+                return
+            }
+
+            $.ajax({
+                type: "POST",
+                url: '/subscribes/passwordReset',
+                data: {
+                    email: email
+                },
+                dataType: 'json',
+                success: function (result) {
+                    $('#reset-err').text(result.message);
+                    button.prop('disabled', false);
+                    button.button('reset');
+                }
+            });
+        });
+
+        function validate(field) {
+            if (field <= 0) {
+                return false
+            }
+            return true;
         }
-        return true;
-    }
 
-    function validateEmail(field) {
-        var reg = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,24}))$/
-        return (field === "") ? "" : !!(reg.test(field));
-    }
-</script>
+        function validateEmail(field) {
+            var reg = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,24}))$/
+            return (field === "") ? "" : !!(reg.test(field));
+        }
+    </script>
 </body>
 </html>
