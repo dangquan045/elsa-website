@@ -72,7 +72,7 @@ data:
       location ~ ^/(seac|yournextu|appspecialnpl|appspecialnph|testappspecial|xmasspecial|appspecial|appspecial-cd3|appspecial-cd4|ceospecial|day7special|emailspecial|erg|holidayspecial|fbspecial|press|welcomespecial|welcomespecial-en|fbinbox|appspecial-vn|ceospecial-vn|day7special-vn|elsasupersale-vn|emailspecial-vn|fbspecial-vn|holidaySpecial-vn|vipdeal-vn|e-e-learning|appspecial-en|ceospecial-en|day7special-en|emailspecial-en|falldeal|fbspecial-en|holidaySpecial-en|vipdeal|specialdeal) {
         return 307 https://$host/promo$uri$is_args$args;
       }
-      # # Payment #
+      # Payment #
       location ~ ^/(payment)$ {
         return 307 https://$host/payment/payment$is_args$args;
       }
@@ -106,7 +106,7 @@ data:
         proxy_set_header   X-Forwarded-Host $server_name;
       }
       # Views #  Groups
-      location ~ ^/(i18n|app|base|inf|api|dhl|admin|reset|promo|payment|internal|discount|zohoelsa|auth|for-elsa-check-only)/ {
+      location ~ ^/(i18n|app|subscribes|base|inf|api|dhl|admin|reset|promo|payment|internal|discount|zohoelsa|auth|for-elsa-check-only)/ {
         proxy_pass         http://127.0.0.1:8000;
         proxy_redirect     off;
         proxy_set_header   Host $host;
