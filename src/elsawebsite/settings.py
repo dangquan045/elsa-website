@@ -140,6 +140,11 @@ MIDDLEWARE = [
 	'django.contrib.messages.middleware.MessageMiddleware'
 ]
 
+SESSION_COOKIE_AGE = 1209600  # 2 weeks
+SESSION_COOKIE_SAMESITE = 'Strict'
+SESSION_COOKIE_SECURE = True
+SESSION_ENGINE = 'django.contrib.sessions.backends.signed_cookies'
+
 CORS_ORIGIN_WHITELIST = [
     "https://elsaspeak.blog",
 	"http://cms-elsa.elsanow.io",
@@ -355,6 +360,10 @@ MOMO_PARTNER_CODE = os.getenv('MOMO_PARTNER_CODE')
 MOMO_ACCESS_KEY = os.getenv('MOMO_ACCESS_KEY')
 MOMO_SECRET_KEY = os.getenv('MOMO_SECRET_KEY')
 
+FUNDIIN_DOMAIN = os.getenv('FUNDIIN_DOMAIN')
+FUNDIIN_BRAND_NAME = os.getenv('FUNDIIN_BRAND_NAME')
+FUNDIIN_PRIVATECODE = os.getenv('FUNDIIN_PRIVATECODE')
+FUNDIIN_SHOP_ID = os.getenv('FUNDIIN_SHOP_ID')
 
 SMS_SERVICE_URL = os.getenv('SMS_SERVICE_URL')
 SMS_SERVER_EMAIL = os.getenv('SMS_SERVER_EMAIL')
