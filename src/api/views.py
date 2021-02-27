@@ -1212,6 +1212,8 @@ class PhoneVerification(BaseView):
             else:
                 return HttpResponse(json.dumps({'error': 'Invalid data'}),
                                     content_type='application/json', status=400)
+        return HttpResponse(json.dumps({'error': 'Invalid data'}),
+                            content_type='application/json', status=400)
 
 
 class BaseListView(View):
