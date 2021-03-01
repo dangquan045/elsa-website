@@ -1,3 +1,4 @@
+import copy
 import json
 import re
 import uuid
@@ -776,6 +777,12 @@ class Subscription(ElsaModel):
     def new(cls, **kwargs):
         fields = ['email', 'membership', 'crm_id']
         return cls._new(fields, **kwargs)
+
+    @classmethod
+    def clone(cls, obj):
+        obj_new = copy.deepcopy(obj)
+        obj_new.pk = None
+        obj_new.save()
 
     @classmethod
     def update_or_create(cls, **kwargs):

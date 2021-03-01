@@ -450,6 +450,10 @@
 																		   id="username">{{ name }}</label></span>,
 																		Thank you for joining ELSA PRO
 																		community!<br>
+                                                                        {% if is_subscription %}
+                                                                            We're having a problem with redeeming code. <br/>
+                                                                            Please try again or contact us via <span><a href="mailto:support@elsanow.io?Subject=Report%20a%20problem" target="_top">support@elsanow.io</a></span>.<br/>
+                                                                        {% endif %}
 																		Below is your activation code to unlock your
 																		access:
 																	 </p>
