@@ -272,13 +272,15 @@ class BasePaymentView(BaseView, s3.Converter):
         # redeem
         data = Subscription.get(crm_id=crm_id, is_success=False, membership=membership)
         if data is None:
+            email.send_mail_async(settings.ADMIN_MAILS, 'subscription', f"Can't find subscription with [crm_id] {crm_id}, [membership] {membership}")
             # check if wrong membership
             data = Subscription.get(crm_id=crm_id, is_success=False)
             if data is not None:
-                # notify, clone the exists and continue
-                logger.exception(f'Find subscription [crm_id] {crm_id} with wrong [membership] {membership} [current_membership] {data.membership}')
-                Subscription.clone(data)
+                # clone the exists and continue
+                logger.warning(f'Find subscription [crm_id] {crm_id} with wrong [membership] {membership} [current_membership] {data.membership}')
+                data = Subscription.clone(data)
                 data.membership = membership
+
         flag = False
         if data is not None:
             voucher_code = voucher_dict[membership]

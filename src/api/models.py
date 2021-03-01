@@ -782,7 +782,7 @@ class Subscription(ElsaModel):
     def clone(cls, obj):
         obj_new = copy.deepcopy(obj)
         obj_new.pk = None
-        obj_new.save()
+        return obj_new
 
     @classmethod
     def update_or_create(cls, **kwargs):
