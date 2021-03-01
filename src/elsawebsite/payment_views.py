@@ -749,7 +749,7 @@ class PayooNotify(BasePaymentViewVN):
                     page_template = 'vn/subscribes/thankyou.html'
                     return render(request, page_template)
                 except:
-                    logger.exception('wait_for_subscription on momo thankyou api')
+                    logger.exception('wait_for_subscription on payoo thankyou api')
                     is_subscription = True
 
             voucher_list = self.get_voucher_list(order_no)

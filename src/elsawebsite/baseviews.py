@@ -269,51 +269,55 @@ class BasePaymentView(BaseView, s3.Converter):
     method = 'paypal'
 
     def subscription(self, crm_id, voucher_dict, order_id, membership):
-        # redeem
-        data = Subscription.get(crm_id=crm_id, is_success=False, membership=membership)
-        if data is None:
-            email.send_mail_async(settings.ADMIN_MAILS, 'subscription', f"Can't find subscription with [crm_id] {crm_id}, [membership] {membership}")
-            # check if wrong membership
-            data = Subscription.get(crm_id=crm_id, is_success=False)
-            if data is not None:
-                # clone the exists and continue
-                logger.warning(f'Find subscription [crm_id] {crm_id} with wrong [membership] {membership} [current_membership] {data.membership}')
-                data = Subscription.clone(data)
-                data.membership = membership
+        try:
+            # redeem
+            data = Subscription.get(crm_id=crm_id, is_success=False, membership=membership)
+            if data is None:
+                email.send_mail_async(settings.ADMIN_MAILS, 'subscription', f"Can't find subscription with [crm_id] {crm_id}, [membership] {membership}, [order_id] {order_id}")
+                # check if wrong membership
+                data = Subscription.get(crm_id=crm_id, is_success=False)
+                if data is not None:
+                    # clone the exists and continue
+                    logger.warning(f'Find subscription [order_id] {order_id} [crm_id] {crm_id} with wrong [membership] {membership} [current_membership] {data.membership}')
+                    data = Subscription.clone(data)
+                    data.membership = membership
 
-        flag = False
-        if data is not None:
-            voucher_code = voucher_dict[membership]
-            if len(voucher_code) > 0:
-                voucher_code = voucher_code[0]
-                json_data = data.data
-                user_ip = json_data.get('user_ip')
-                session_token = json_data.get('session_token')
-                if len(user_ip) > 0 and len(session_token) > 0:
-                    response = handle_redeem(voucher_code,
-                                             user_ip=json_data.get('user_ip'),
-                                             session_token=json_data.get('session_token'))
-                    data.order_id = order_id
-                    if response is None:
-                        data.reason = 'Service is not available'
-                        data.save()
-                    elif 200 <= response.status_code < 300:
-                        json_data['session_token'] = ''
-                        data.is_success = True
-                        data.voucher_code = voucher_code
-                        data.reason = ''
-                        data.data = json_data
-                        flag = True
+            flag = False
+            if data is not None:
+                voucher_code = voucher_dict[membership]
+                if len(voucher_code) > 0:
+                    voucher_code = voucher_code[0]
+                    json_data = data.data
+                    user_ip = json_data.get('user_ip')
+                    session_token = json_data.get('session_token')
+                    if len(user_ip) > 0 and len(session_token) > 0:
+                        response = handle_redeem(voucher_code,
+                                                 user_ip=json_data.get('user_ip'),
+                                                 session_token=json_data.get('session_token'))
+                        data.order_id = order_id
+                        if response is None:
+                            data.reason = 'Service is not available'
+                        elif 200 <= response.status_code < 300:
+                            json_data['session_token'] = ''
+                            data.is_success = True
+                            data.voucher_code = voucher_code
+                            data.reason = ''
+                            data.data = json_data
+                            flag = True
+                        else:
+                            logger.info(f'Subscription Failed [{response.status_code}] {response.text}')
+                            data.reason = f'text: {response.text} - status_code {response.status_code}'
                     else:
-                        logger.info(f'Subscription Failed [{response.status_code}] {response.text}')
-                        data.reason = f'text: {response.text} - status_code {response.status_code}'
+                        data.reason = 'No session_token or user_ip'
                 else:
-                    data.reason = 'No session_token or user_ip'
-            else:
-                data.reason = 'No voucher_code'
-            data.save()
-            logger.info(f'Apply subscription [crm_id] {crm_id} [voucher_dict] {voucher_dict} [order_id] {order_id} [package] {membership} [status] {flag} [reason] {data.reason}')
-        return flag
+                    data.reason = 'No voucher_code'
+                data.save()
+                logger.info(f'Apply subscription [crm_id] {crm_id} [voucher_dict] {voucher_dict} [order_id] {order_id} [package] {membership} [status] {flag} [reason] {data.reason}')
+            return flag
+        except Exception as e:
+            email.send_mail_async(settings.ADMIN_MAILS, 'subscription', f'Error: {e}')
+            logger.exception(f'subscription [crm_id] {crm_id} [membership] {membership} [order_id] {order_id}: {e}')
+            return False
 
     def wait_for_subscription(self, order_id):
         count = 0
