@@ -190,6 +190,8 @@ AUTHENTICATION_BACKENDS = (
     'social_core.backends.google.GoogleOAuth2',  # for Google authentication
     'django.contrib.auth.backends.ModelBackend',
 )
+SOCIAL_AUTH_REDIRECT_IS_HTTPS = True
+SOCIAL_AUTH_FIELDS_STORED_IN_SESSION = ['state']
 
 WSGI_APPLICATION = "elsawebsite.wsgi.application"
 
