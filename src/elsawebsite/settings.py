@@ -141,7 +141,7 @@ MIDDLEWARE = [
 ]
 
 SESSION_COOKIE_AGE = 1209600  # 2 weeks
-SESSION_COOKIE_SAMESITE = 'Strict'
+# SESSION_COOKIE_SAMESITE = 'Strict'
 SESSION_COOKIE_SECURE = True
 SESSION_ENGINE = 'django.contrib.sessions.backends.signed_cookies'
 
@@ -326,7 +326,6 @@ LANGUAGES = (
 	('en-us', _('American')),
 )
 # AXES_BEHIND_REVERSE_PROXY = True
-
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/1.9/howto/static-files/
