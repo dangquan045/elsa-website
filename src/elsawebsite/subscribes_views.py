@@ -1,3 +1,5 @@
+from urllib.parse import quote_plus
+
 from django.http import HttpResponse
 from django.shortcuts import (render, redirect)
 from django.utils.translation import ugettext_lazy
@@ -78,12 +80,10 @@ class ProcessView(BaseLandingView):
             if not email or not password:
                 return ugettext_lazy('Missing email or password')
             body = {"email": email, "password": password}
-
-        print(f"Login {LOGIN_URL}, {headers} email {email} facebook_token {facebook_token}")
-
+        logger.info(f"Login {LOGIN_URL}, {headers} email {email} facebook_token {facebook_token}")
         try:
             response = requests.post(LOGIN_URL, headers=headers, json=body)
-            print(f"Login {LOGIN_URL}, {headers} response:  {response.status_code}, {response.text}")
+            logger.info(f"Login {LOGIN_URL}, {headers} response:  {response.status_code}, {response.text}")
             if response.status_code == 200:
                 return response
             elif 500 <= response.status_code < 600:
@@ -92,7 +92,7 @@ class ProcessView(BaseLandingView):
             else:  # or response.status_code == 404
                 return 'Không đúng email hoặc mật khẩu đăng nhập'
         except:
-            print(f'Fail to request login server')
+            logger.info(f'Fail to request login server')
             return sorry_message
 
     def check_captcha(self, request):
@@ -145,7 +145,10 @@ class ProcessView(BaseLandingView):
 
 
 class SignUpView(ProcessView):
-    def handle_signup(self, request):
+    def get(self, request):
+        return redirect('process')
+
+    def post(self, request):
         username = request.POST.get('username')
         email = request.POST.get('email')
         password = request.POST.get('password')
@@ -162,7 +165,6 @@ class SignUpView(ProcessView):
         else:
             SIGNUP_URL = settings.SIGNUP_URL
             TOKEN = settings.PRODUCTION_TOKEN
-
         headers = {"x-access-token": TOKEN, "X-Forwarded-For": user_ip, "cf-connecting-ip": user_ip}
         # check if it is a fb signup
         if request_type == "fb_signup":
@@ -171,40 +173,26 @@ class SignUpView(ProcessView):
             body = {"email": email, "password": password,
                     "finish_onboard": finish_onboard, "username": username}
         # make call to user server
-        logger.info(f"Signup {SIGNUP_URL}, {headers} email {email} facebook_token {facebook_token}")
-        try:
-            response = requests.post(SIGNUP_URL, headers=headers, json=body)
-            logger.info(f"Signup {SIGNUP_URL}, {headers} response:  {response.status_code}, {response.text}")
-            return {
-                'response': response,
-                'headers': headers,
-                'body': body,
-            }
-        except:
-            logger.exception(f'Fail to request signup server')
-            return sorry_message
-
-    def get(self, request):
-        return redirect('process')
-
-    def post(self, request):
-        data = self.handle_signup(request)
-        logger.info(f"Subscription Signup: {request.POST.dict()} {data}")
-        response, headers, body = data['response'], data['headers'], data['body']
+        logger.info(f"Subscription Signup {SIGNUP_URL}, {headers} email {email} facebook_token {facebook_token}")
         context = {
             'status': 'error',
             'message': ''
         }
-        if isinstance(response, str):
-            context['message'] = response
-        elif response.status_code == 201:
-            context['status'] = 'success'
-        elif response.status_code == 409:
-            context['message'] = 'Tài khoản email đã được sử dụng trước đây, vui lòng đăng nhập'
-        elif 500 <= response.status_code < 600:  # 5xx
+        try:
+            response = requests.post(SIGNUP_URL, headers=headers, json=body)
+            logger.info(f"Subscription Signup {SIGNUP_URL}, {headers} response: {response.status_code}, {response.text}")
+            if response.status_code == 201:
+                context['status'] = 'success'
+            elif response.status_code == 409:
+                context['message'] = 'Tài khoản email đã được sử dụng trước đây, vui lòng đăng nhập'
+            elif 500 <= response.status_code < 600:  # 5xx
+                context['message'] = sorry_message
+                backend_notification(SIGNUP_URL, response.status_code)
+            else:  # or response.status_code == 404
+                context['message'] = 'Vui lòng thử lại mà không có ký tự đặc biệt trong mật khẩu của bạn'
+        except:
+            logger.exception(f'Fail to request signup server')
             context['message'] = sorry_message
-        else:  # or response.status_code == 404
-            context['message'] = 'Vui lòng thử lại mà không có ký tự đặc biệt trong mật khẩu của bạn'
 
         return HttpResponse(json.dumps(context), content_type='application/json')
 
@@ -227,3 +215,36 @@ def package(request):
                          user_ip=real_ip(request))
 
         return NewPaymentSubscription().handle_registration_form(request)
+
+
+def resetPassword(request):
+    if request.method == 'GET':
+        return redirect('process')
+
+    if request.method == 'POST':
+        set_lang(request)
+        email = request.POST.get('email', '').strip()
+        if settings.ELSA_STAGE in ('development', 'staging'):
+            PASSWORD_RESET_URL = settings.STAGING_PASSWORD_RESET_URL
+            TOKEN = settings.DEVELOPMENT_TOKEN
+        else:
+            PASSWORD_RESET_URL = settings.PASSWORD_RESET_URL
+            TOKEN = settings.PRODUCTION_TOKEN
+        PASSWORD_RESET_URL = PASSWORD_RESET_URL + quote_plus(email)
+        user_ip = real_ip(request)
+        headers = {"x-access-token": TOKEN, "X-Forwarded-For": user_ip, "cf-connecting-ip": user_ip}
+        response = requests.get(PASSWORD_RESET_URL, headers=headers)
+        logger.info(f"Reset password {headers} -- {response.status_code}, {response.text}")
+        print(f"Reset password {headers} -- {response.status_code}, {response.text}")
+        context = {
+            'status': 'error',
+            'message': sorry_message
+        }
+        if response.status_code == 200:
+            context['status'] = 'success'
+            context['message'] = f"Một liên kết đã được gửi tới {email} để thay đổi mật khẩu của bạn. Vui lòng kiểm tra email của bạn và thư mục Spam"
+        elif 500 <= response.status_code < 600:  # 5xx
+            backend_notification(PASSWORD_RESET_URL, response.status_code)
+        else:  # or response.status_code == 404
+            context['message'] = 'Địa chỉ email không chính xác'
+        return HttpResponse(json.dumps(context), content_type='application/json')

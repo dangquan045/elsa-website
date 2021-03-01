@@ -12,6 +12,29 @@
 <style type="text/css">body, p, div{ font-family:arial; font-size:14px;} body{ color:#000000;} body a{ color:#1188E6; text-decoration:none;} p{ margin:0; padding:0;} table.wrapper{ width:100% !important; table-layout:fixed; -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:100%; -moz-text-size-adjust:100%; -ms-text-size-adjust:100%;} img.max-width{ max-width:100% !important;} .column.of-2{ width:50%;} .column.of-3{ width:33.333%;} .column.of-4{ width:25%;} @media screen and (max-width:480px){ .preheader .rightColumnContent, .footer .rightColumnContent{ text-align:left !important;} .preheader .rightColumnContent div, .preheader .rightColumnContent span, .footer .rightColumnContent div, .footer .rightColumnContent span{ text-align:left !important;} .preheader .rightColumnContent, .preheader .leftColumnContent{ font-size:80% !important; padding:5px 0;} table.wrapper-mobile{ width:100% !important; table-layout:fixed;} img.max-width{ height:auto !important; max-width:480px !important;} a.bulletproof-button{ display:block !important; width:auto !important; font-size:80%; padding-left:0 !important; padding-right:0 !important;} .columns{ width:100% !important;} .column{ display:block !important; width:100% !important; padding-left:0 !important; padding-right:0 !important; margin-left:0 !important; margin-right:0 !important;}}</style>
 <!--user entered Head Start-->
 <style>@media screen and (max-width:500px){ html, body{ font-family:'Open Sans', sans-serif; height:100%; width:100%; padding:0; margin:0; text-align:center;} div #intro{ margin-bottom:10px;} #intro #code-button{ width:90%; height:40px; z-index:999999;} #intro h1, #intro p{ padding:0 7px 0 7px;} #intro img{ width:20%; padding-top:30px;} #intro #code-button #code{ font-size:22px;} #intro #code-button{ width:80%;} #arrow{ display:none;} #tapdiv{ display:inline-block;} #ttc{ margin:0 auto; position:relative; } #ttc p{ font-family:'Gloria Hallelujah', cursive; } #instructions table{ margin:auto 0;} .steps p{ font-size:14px; padding-top:10px;} .steps td h2{ font-size:25px;} .steps td h3{ font-size:20px;} .steps td h4{ font-size:15px; left:12px; top:-8px;} .steps td .video a img{ width:300px;} #instructions table td{ margin-left:-40px; margin-right:-40px;} .steps td img{ width:320px;} .logo td img{ width:215px;} .logo td{ cellpadding:1px; cellspacing:1px;} #apple{ right:30px; margin-right:-90px; margin-left:-70px;} #google{ left:30px; margin-left:-90px; margin-right:-70px;} #footer #contacts p{ font-size:17px;}} body{ font-family:'Open Sans', sans-serif; height:100%; width:100%; padding:0; margin:0;} #tap-mobile{ display:none;} #tap-mobile{ font-family:'Gloria Hallelujah', cursive;} #instructions table{ padding:1px;} h1, h2, h3, h4, p{ color:#28415C;} p{ line-height:20px; font-size:15px; font-weight:lighter;} #ttc{ margin-bottom:20px;} #ttc p{ font-family:'Gloria Hallelujah', cursive; position:relative; } #tapdiv{ position:relative; top:-40px; left:220px;} .steps h3{ font-size:26px;} #intro img{ width:150px;} #intro p{ padding-bottom:25px;} #intro{ text-align:center; margin-bottom:-20px;} #code-button{ background:#25BDFF; border-radius:4px; width:80%; height:50px; margin:auto; padding:0; text-align:center; z-index:9999;} #code-button label{ font-size:30px;} #code{ padding-top:5px; text-align:center; border:0px; font-size:30px; background-color:transparent; color:white; font-weight:bold;} #code label{ position:relative; top:4px;} #arrow img{ width:40px; top:-30px; left:190px;} h2{ font-size:32px;} .steps{ background:#E9F8FF; text-align:center;} #instructions{ background:#E9F8FF; margin:0 auto; text-align:center; position:relative; } #instructions table{ width:100%; margin:0 auto; text-align:center;} #instructions table td{ padding:0; margin:0;} #instructions table{ border-collapse:collapse;} table, td{ border:0px;} .steps img{ width:300px;} .steps td img, .steps td h4{ display:inline; position:relative;} h4{ top:-10px; left:20px; font-size:25px;} .logo img{ width:295px; position:relative; margin-bottom:-24px; bottom:20px;} .video img{ width:500px;} .steps p{ padding-top:14px;} #apple{ right:50px; margin-right:-100px; margin-left:-60px;} #google{ left:50px; margin-left:-100px; margin-right:-60px;} #footer{ background:#1B2937; margin:0 auto; text-align:center; padding:0;} #footer-elsa{ width:120px; margin-bottom:3px;} #footer h2{ line-height:24px; color:white; font-weight:lighter; font-size:30px;} #social-icon img{ width:24px; position:relative; margin:14px;} #footer p{ color:#545E69;} #footer{ padding:45px 40px 15px 40px;} #contact{ position:relative; right:10px; padding-top:12px; padding-bottom:16px; text-align:center;} #contacts p{ font-size:22px;}</style>
+<style>
+    .steps td .video a img {
+        width: 100%;
+        max-width: 500px;
+    }
+
+    @media screen and (max-width: 500px) {
+        .steps td .video a img {
+            width: 100%;
+        }
+    }
+
+    #instructions {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    @media (max-width: 414px) {
+        #instructions {
+            padding: 0px;
+        }
+    }
+</style>
 {% endblock %}
 {% block scriptGTM %}
 <!-- Google Tag Manager -->
@@ -27,24 +50,21 @@
                 j.src =
                     'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
                 f.parentNode.insertBefore(j, f);
-            })(window, document, 'script', 'dataLayer', 'GTM-T96GNZT');</script>
+            })(window, document, 'script', 'dataLayer', 'GTM-PLTDG4D');</script>
 <!-- End Google Tag Manager -->
 {% endblock %}
 {% block content %}
 <!-- Google Tag Manager (noscript) -->
 <noscript>
-    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T96GNZT"
-        height="0" width="0" style="display:none;visibility:hidden"></iframe>
+    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PLTDG4D" height="0" width="0" style="display:none;visibility:hidden"></iframe>
 </noscript>
 <!-- End Google Tag Manager (noscript) -->
-<center class="wrapper" data-link-color="#1188E6"
-    data-body-style="font-size: 14px; font-family: arial; color: #000000; background-color: #28415C;">
+<center class="wrapper" data-link-color="#1188E6" data-body-style="font-size: 14px; font-family: arial; color: #000000; background-color: #28415C;">
     <div class="webkit">
         <table cellpadding="0" cellspacing="0" border="0" width="100%" class="wrapper" bgcolor="#28415C">
             <tr>
                 <td valign="top" bgcolor="#28415C" width="100%">
-                    <table width="100%" role="content-container" class="outer" align="center" cellpadding="0"
-                        cellspacing="0" border="0">
+                    <table width="100%" role="content-container" class="outer" align="center" cellpadding="0" cellspacing="0" border="0">
                         <tr>
                             <td width="100%">
                                 <table width="100%" cellpadding="0" cellspacing="0" border="0">
@@ -56,131 +76,67 @@
 												<tr>
 													<td width="620">
 														<![endif]-->
-                                            <table width="100%" cellpadding="0" cellspacing="0" border="0"
-                                                style="width: 100%; max-width:620px;" align="center">
+                                            <table width="100%" cellpadding="0" cellspacing="0" border="0" style="width: 100%; max-width:620px;" align="center">
                                                 <tr>
-                                                    <td role="modules-container"
-                                                        style="padding: 0px 0px 0px 0px; color: #000000; text-align: left;"
-                                                        bgcolor="#ffffff" width="100%" align="left">
-                                                        <table class="module preheader preheader-hide" role="module"
-                                                            data-type="preheader" border="0" cellpadding="0"
-                                                            cellspacing="0" width="100%"
-                                                            style="display: none !important; mso-hide: all; visibility: hidden; opacity: 0; color: transparent; height: 0; width: 0;">
+                                                    <td role="modules-container" style="padding: 0px 0px 0px 0px; color: #000000; text-align: left;" bgcolor="#ffffff" width="100%" align="left">
+                                                        <table class="module preheader preheader-hide" role="module" data-type="preheader" border="0" cellpadding="0" cellspacing="0" width="100%" style="display: none !important; mso-hide: all; visibility: hidden; opacity: 0; color: transparent; height: 0; width: 0;">
                                                             <tr>
                                                                 <td role="module-content">
                                                                     <p></p>
                                                                 </td>
                                                             </tr>
                                                         </table>
-                                                        <table class="module" role="module" data-type="code"
-                                                            border="0" cellpadding="0" cellspacing="0"
-                                                            width="100%" style="table-layout: fixed;">
+                                                        <table class="module" role="module" data-type="code" border="0" cellpadding="0" cellspacing="0" width="100%" style="table-layout: fixed;">
                                                             <tr>
                                                                 <td height="100%" valign="top">
-                                                                    <div id="intro"
-                                                                        style="text-align: center; margin-bottom: -20px;">
-                                                                        <img style="width: 150px;"
-                                                                            src="https://marketing-image-production.s3.amazonaws.com/uploads/23d90fd839e0dacf50540e09fd9a0533962a6cd8727f6709efc00ed225bcd79eff713bd1f3001f03b981713b4a78370d083b584be033ad2ef9d7e6c0be91fa55.png">
+                                                                    <div id="intro" style="text-align: center; margin-bottom: -20px;">
+                                                                        <img style="width: 150px;" src="https://marketing-image-production.s3.amazonaws.com/uploads/23d90fd839e0dacf50540e09fd9a0533962a6cd8727f6709efc00ed225bcd79eff713bd1f3001f03b981713b4a78370d083b584be033ad2ef9d7e6c0be91fa55.png" alt="">
                                                                         <h1>Welcome to ELSA PRO!</h1>
-                                                                        <p style="padding-bottom: 25px;">Dear
-                                                                            Sir/Madam, Thank you for joining ELSA
-                                                                            PRO community!</p>
-                                                                        <!--<div id="arrow" style="position: relative;">-->
-                                                                        <!-- <img src="https://marketing-image-production.s3.amazonaws.com/uploads/58d46ba71539da3b5859df9bc90d95184a2d7eded3a9bee02c80464c1f7499294a278356185a0141088f6cac8f3a64f84031ee3359172925296e7ab1fd2abd0a.png" style="position: relative;">-->
-                                                                        <!-- </div>--> <br>
+                                                                        <p style="padding-bottom: 25px;">Chân thành cảm ơn bạn đã đăng kí thẻ thành viên ELSA PRO.</p>
+                                                                        {% if is_success is None or is_success %}
+                                                                        {% else %}
+                                                                            <p>Chúng tôi đang thực hiện việc kích hoạt tài khoản của bạn, vui lòng chờ trong giây lát..</p>
+                                                                        {% endif %}
+                                                                        <br/>
                                                                     </div>
-                                                                    <style>
-                                                                        .steps td .video a img {
-                                                                            width: 100%;
-                                                                            max-width: 500px;
-                                                                        }
-
-                                                                        @media screen and (max-width: 500px) {
-                                                                            .steps td .video a img {
-                                                                                width: 100%;
-                                                                            }
-                                                                        }
-
-                                                                        #instructions {
-                                                                            padding-left: 20px;
-                                                                            padding-right: 20px;
-                                                                        }
-
-                                                                        @media (max-width: 414px) {
-                                                                            #instructions {
-                                                                                padding: 0px;
-                                                                            }
-                                                                        }
-                                                                    </style>
                                                                     <div id="instructions">
                                                                         <table style="border-collapse: collapse; width: 100%;margin: 0 auto;text-align: center;padding: 1px;table-layout: fixed;">
                                                                             <tbody>
-                                                                                <tr class="steps"
-                                                                                    style="    background: #E9F8FF;text-align: center;">
+                                                                                <tr class="steps" style="    background: #E9F8FF;text-align: center;">
                                                                                     <td colspan="2">
-                                                                                        <p style="padding-bottom: 22px;   padding-top: 14px; line-height: 20px;font-size: 15px;font-weight: lighter;">
-                                                                                            Xem hướng dẫn học hiệu quả
-                                                                                            cùng ELSA: </p>
-                                                                                        <div class="video"><a
-                                                                                                target="_blank"
-                                                                                                href="https://youtu.be/oY_sij8jtl4">
-                                                                                                <img style="    display: inline;"
-                                                                                                    src="https://marketing-image-production.s3.amazonaws.com/uploads/84af0885e2fd1c691c8bd9923c5893961ca98353808234d20e233211a4c195d3972b5d1d87600f4224ff8401f3504898f9f9039a49e348d44062e3fe0771d812.png">
-                                                                                            </a></div>
+                                                                                        <p style="padding-bottom: 22px;   padding-top: 14px; line-height: 20px;font-size: 15px;font-weight: lighter;">Xem hướng dẫn học hiệu quả cùng ELSA: </p>
+                                                                                        <div class="video"><a target="_blank" href="https://youtu.be/oY_sij8jtl4"><img style="    display: inline;" src="https://marketing-image-production.s3.amazonaws.com/uploads/84af0885e2fd1c691c8bd9923c5893961ca98353808234d20e233211a4c195d3972b5d1d87600f4224ff8401f3504898f9f9039a49e348d44062e3fe0771d812.png" alt=""></a></div>
                                                                                         <p style="padding-bottom: 24px;   padding-top: 14px; line-height: 20px;font-size: 15px;font-weight: lighter;">
-                                                                                            Cảm ơn quý học viên đã tin
-                                                                                            tưởng ELSA. <br>Nếu quý học
-                                                                                            viên cần thêm bất kì sự hỗ
-                                                                                            trợ nào,
-                                                                                            <br>hãy liên hệ với chúng
-                                                                                            tôi thông qua <span><a
-                                                                                                    target="_blank"
-                                                                                                    href="mailto:support@elsanow.io?Subject=Report%20a%20problem"
-                                                                                                    target="_top">support@elsanow.io</a></span>.
-                                                                                            <br>Vui lòng không trả lời
-                                                                                            email này.
+                                                                                            Cảm ơn quý học viên đã tin tưởng ELSA. <br>Nếu quý học viên cần thêm bất kì sự hỗ trợ nào,
+                                                                                            <br>hãy liên hệ với chúng tôi thông qua <span><a target="_blank" href="mailto:support@elsanow.io?Subject=Report%20a%20problem">support@elsanow.io</a></span>.
+                                                                                            <br>Vui lòng không trả lời email này.
                                                                                         </p>
                                                                                     </td>
                                                                                 </tr>
                                                                                 <tr class="steps">
                                                                                     <td colspan="2">
-                                                                                        <h3 style="font-size: 26px;">
-                                                                                            Chúc quý học viên học tốt
-                                                                                            cùng ELSA!</h3>
+                                                                                        <h3 style="font-size: 26px;">Chúc quý học viên học tốt cùng ELSA!</h3>
                                                                                     </td>
                                                                                 </tr>
                                                                             </tbody>
                                                                         </table>
                                                                     </div>
-                                                                    <div style="padding: 45px 40px 15px 40px;background: #1B2937;margin: 0 auto;text-align: center;"
-                                                                        id="footer">
-                                                                        <img id="footer-elsa"
-                                                                            style="    width: 120px;margin-bottom: 3px;"
-                                                                            src="https://marketing-image-production.s3.amazonaws.com/uploads/404c55877688644d8302d028a629d91227655d029c9716f35f8359a675cab443f163c9758af019840213ec3050ee85cb92be2cea31b03c1585707d71d03bc7f6.png">
-                                                                        <div id="contacts"
-                                                                            style="    font-family: arial;font-size: 14px;">
+                                                                    <div style="padding: 45px 40px 15px 40px;background: #1B2937;margin: 0 auto;text-align: center;" id="footer">
+                                                                        <img id="footer-elsa" style="    width: 120px;margin-bottom: 3px;" src="https://marketing-image-production.s3.amazonaws.com/uploads/404c55877688644d8302d028a629d91227655d029c9716f35f8359a675cab443f163c9758af019840213ec3050ee85cb92be2cea31b03c1585707d71d03bc7f6.png" alt="">
+                                                                        <div id="contacts" style="    font-family: arial;font-size: 14px;">
                                                                             <p style="line-height: 35px; color: white; padding-top: 20px;">
                                                                                 Email: support@elsanow.io <br>
-                                                                                Hotline: 1900 633 413 <br></p>
+                                                                                Hotline: 1900 633 413 <br>
+                                                                            </p>
                                                                         </div>
-                                                                        <p style="padding-top: 20px;color: #545E69; line-height: 20px;font-size: 15px;font-weight: lighter;">
-                                                                            Follow us on social media for
-                                                                            updates!</p>
-                                                                        <div id="social-icon"><a
-                                                                                href="https://www.facebook.com/elsaspeak/"><img
-                                                                                    style="width: 24px;position: relative;margin: 14px;"
-                                                                                    src="https://marketing-image-production.s3.amazonaws.com/uploads/0bd06096a170d1b09664671b41567c07db679c41616f9ca63a5cd0d605870c6a4b5c6c42e5f2a60cab1729ae90be6db9235e886c0e820b28bf2155678de35cb1.png"></a>
-                                                                            <a href="https://twitter.com/elsa_speak?lang=en"><img
-                                                                                    style="width: 24px;position: relative;margin: 14px;"
-                                                                                    src="https://marketing-image-production.s3.amazonaws.com/uploads/eca3a21fbac941ea67a630bbb75945e0aecbd5c299e701c172729886c68c1b5ac220eee0be9bd67c831854eec20b1bc11aa997c2903d53a5f67b36a5ace65982.png"></a>
-                                                                            <a href="https://www.youtube.com/channel/UC-ytFRrtZ2s3xASXa47VDiQ"><img
-                                                                                    style="width: 24px;position: relative;margin: 14px;"
-                                                                                    src="https://marketing-image-production.s3.amazonaws.com/uploads/64cd05a0d2d637f74c495ab91cc338b0ae6cb5f22001075444dff9f9a6992593dc355ec9597542131a519d2f480980a81906a1b58eab70c35181da31f49f9ec4.png"
-                                                                                    style="bottom: 4px;"></a>
+                                                                        <p style="padding-top: 20px;color: #545E69; line-height: 20px;font-size: 15px;font-weight: lighter;">Follow us on social media for updates!</p>
+                                                                        <div id="social-icon">
+                                                                            <a href="https://www.facebook.com/elsaspeak/"><img style="width: 24px;position: relative;margin: 14px;" src="https://marketing-image-production.s3.amazonaws.com/uploads/0bd06096a170d1b09664671b41567c07db679c41616f9ca63a5cd0d605870c6a4b5c6c42e5f2a60cab1729ae90be6db9235e886c0e820b28bf2155678de35cb1.png" alt=""></a>
+                                                                            <a href="https://twitter.com/elsa_speak?lang=en"><img style="width: 24px;position: relative;margin: 14px;" src="https://marketing-image-production.s3.amazonaws.com/uploads/eca3a21fbac941ea67a630bbb75945e0aecbd5c299e701c172729886c68c1b5ac220eee0be9bd67c831854eec20b1bc11aa997c2903d53a5f67b36a5ace65982.png" alt=""></a>
+                                                                            <a href="https://www.youtube.com/channel/UC-ytFRrtZ2s3xASXa47VDiQ"><img style="width: 24px;position: relative;margin: 14px;bottom: 4px;" src="https://marketing-image-production.s3.amazonaws.com/uploads/64cd05a0d2d637f74c495ab91cc338b0ae6cb5f22001075444dff9f9a6992593dc355ec9597542131a519d2f480980a81906a1b58eab70c35181da31f49f9ec4.png" alt=""></a>
                                                                         </div>
                                                                         <p style="color: #545E69;color: #545E69; line-height: 20px;font-size: 15px;font-weight: lighter;">
-                                                                            Sent with <span><img
-                                                                                    src="https://marketing-image-production.s3.amazonaws.com/uploads/6841d6b9d1428e4ab4f83c7bf6d58313c5da0baaf6650474909a56cff99744b9aea937097615688c0aa8a674de6f01c1c6862429ba50ed633153481cf0af67c7.png"></span>
+                                                                            Sent with <span><img src="https://marketing-image-production.s3.amazonaws.com/uploads/6841d6b9d1428e4ab4f83c7bf6d58313c5da0baaf6650474909a56cff99744b9aea937097615688c0aa8a674de6f01c1c6862429ba50ed633153481cf0af67c7.png" alt=""></span>
                                                                             from Elsa,
                                                                             San Francisco,
                                                                             California

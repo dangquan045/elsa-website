@@ -455,7 +455,10 @@
 																			<img style="width: 150px;" src="https://marketing-image-production.s3.amazonaws.com/uploads/23d90fd839e0dacf50540e09fd9a0533962a6cd8727f6709efc00ed225bcd79eff713bd1f3001f03b981713b4a78370d083b584be033ad2ef9d7e6c0be91fa55.png">
 																			<h1>Mã thành viên ELSA!</h1>
 																			<p style="padding-bottom: 25px;"> Thân gửi <span><label id="username"> {{name}}
-																				</label></span>,
+																				</label></span>,<br/>
+                                                                                {% if is_subscription %}
+                                                                                    Đã có lỗi xảy ra trong quá trình tự động kích hoạt, quý học viên vui lòng kích hoạt bằng mã theo hướng dẫn dưới đây.<br>
+                                                                                {% endif %}
 																				ELSA xin gửi mã kích hoạt:
 																			</p>
 																			{% for voucher in voucher_list %}
