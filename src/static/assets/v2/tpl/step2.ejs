@@ -732,7 +732,7 @@
                     },
                     function(data, status, xhr) {
                         stopLoadingL();
-                        if(data.is_valid && data.fundiin_success) window.location.href = '/payment/new-payment/thank-you/fundiin?o=${data.fundiin_message}';
+                        if(/* data.is_valid && */data.fundiin_success) window.location.href = '/payment/new-payment/thank-you/fundiin?o=${data.fundiin_message}';
                         else {
                             let errorCode = -1;
                             try {
