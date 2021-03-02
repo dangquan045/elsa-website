@@ -241,8 +241,8 @@
                                  data-theme="dark"></div>
                         {% endif %}
                     </div>
-                    <p class="text-center">{{ error }}</p>
-                    <div class="form-group" style="padding-top: 40px;">
+                    <p class="text-center" style="font-size: 16px; color: red;">{{ error }}</p>
+                    <div class="form-group" style="padding-top: 20px;">
                         <button class="continue w-100" id="login-btn">Tiếp tục</button>
                     </div>
                     <div id="register-link" style="padding: 10px;">
@@ -292,7 +292,7 @@
                                    id="txtConfirmPassword"
                                    class="form-control" autocomplete="new-password" required="required">
                         </div>
-                        <div class="text-center" id="signup-err" style="font-size: 18px; color: red;"></div>
+                        <div class="text-center" id="signup-err" style="font-size: 16px; color: red;"></div>
                         <div class="form-group" style="text-align: center; margin-top: 20px;">
                             <button class="continue w-100" id="signup-btn">Đăng ký</button>
                         </div>
@@ -317,7 +317,7 @@
                             <input type="email" placeholder="{% trans 'Email' %}" required name="email" autofocus
                                    class="form-control">
                         </div>
-                        <div class="text-center" id="reset-err" style="font-size: 18px; color: red;"></div>
+                        <div class="text-center" id="reset-err" style="font-size: 16px; color: red;"></div>
                         <div class="form-group" style="text-align: center; margin-top: 20px;">
                             <button class="continue w-100" id="reset-btn">Gửi yêu cầu</button>
                         </div>
@@ -424,28 +424,9 @@
                 button.button('reset');
                 return
             }
-
-            $.ajax({
-                type: "POST",
-                url: '/subscribes/signup',
-                data: {
-                    name: name,
-                    email: email,
-                    password: password
-                },
-                dataType: 'json',
-                success: function (result) {
-                    if (result.status === 'error') {
-                        $('#signup-err').text(result.message);
-                        button.prop('disabled', false);
-                        button.button('reset');
-                    } else {
-                        $('#login-form input[name=email]').val(email);
-                        $('#login-form input[name=password]').val(password);
-                        $('#login-form').submit()
-                    }
-                }
-            });
+            var form = document.getElementById('signup-form');
+			form.action = '/subscribes/signup';
+			form.submit();
         });
         $('#reset-btn').on('click', function (e) {
             e.preventDefault();
