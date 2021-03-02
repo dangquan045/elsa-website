@@ -506,7 +506,7 @@
 	<!--end dk-->
 
     {% if extra_info and extra_info.testimonial_text %}
-    <section id="testimonial">
+    <section id="testimonial" style="margin-top: 20px;">
         <div class="container">
 			<div class="row">
 				<div class="col-md-6 col-xs-12">
@@ -523,6 +523,12 @@
 				</div>
 			</div>
 		</div>
+    </section>
+	{% elif extra_info and extra_info.testimonial_photo%}
+	<section id="testimonial" style="margin-top: 20px;">
+		<center>
+			<img alt src="{{ extra_info.testimonial_photo }}" style="width: 100%;">
+		</center>
     </section>
     {% endif %}
 	<section id="section1" {% if extra_info and extra_info.hide_section and "section1" in extra_info.hide_section %}style="display:none;"{% endif %}>

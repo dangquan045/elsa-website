@@ -6,8 +6,8 @@ from elsawebsite import landing_views
 
 urlpatterns = [
     # Influencers/partner
-    url(r"^seac$", partner_views.SeacTH.as_view(), name="seacthailand-en"),
-    url(r"^yournextu$", partner_views.SeacYournextu.as_view(), name="yournextu-en"),
+    # url(r"^seac$", partner_views.SeacTH.as_view(), name="seacthailand-en"),
+    # url(r"^yournextu$", partner_views.SeacYournextu.as_view(), name="yournextu-en"),
 
     # PROMOTION PAGE  --------------------------------------------------------------------------------------------------
     # Japan holiday promos
