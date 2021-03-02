@@ -148,7 +148,7 @@ class SignUpView(ProcessView):
     def get(self, request):
         return redirect('process')
 
-    def post(self, request):
+    def handle_signup(self, request):
         username = request.POST.get('username')
         email = request.POST.get('email')
         password = request.POST.get('password')
@@ -194,7 +194,15 @@ class SignUpView(ProcessView):
             logger.exception(f'Fail to request signup server')
             context['message'] = sorry_message
 
-        return HttpResponse(json.dumps(context), content_type='application/json')
+        return context
+
+    def post(self, request):
+        response = self.handle_signup(request)
+
+        if response['status'] == 'error':
+            return self.error_case(request, response['message'])
+        else:
+            redirect('process')
 
 
 def package(request):
