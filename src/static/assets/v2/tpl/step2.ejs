@@ -680,23 +680,6 @@
         <input type="hidden" name="phone" value=""/>
         <input type="hidden" name="record_id" value=""/>
     </form>
-    <style>
-        <%if (env == 'DEV' || env == 'STG') { %>
-            .funddin {
-                display: block;
-            }
-            #method_funddin {
-                display: block;
-            }
-        <% } else{ %>
-            .funddin {
-                display: none;
-            }
-            #method_funddin {
-                display: none;
-            }
-        <% } %>
-    </style>
     <script>
         if (payment) {
             payment.payWithFundiin = function() {
