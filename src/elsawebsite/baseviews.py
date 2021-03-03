@@ -20,7 +20,7 @@ from django.views import View
 from api.models import SuccessPayment, ReferralPayment, Referral, TrackingLeadSource, OrderVAT, Subscription
 from discount.models import DiscountCode
 from elsawebsite.discount_plan import DiscountFirst, DiscountSecond, BUY1GET1, PACKAGES
-from elsawebsite.utils import email
+from elsawebsite.utils import email, fpt
 from elsawebsite.utils import s3
 from elsawebsite.utils.province import get_vn_provinces
 from elsawebsite.utils.redis import mem_cache as EXCHANGE_CRM_MEM
@@ -30,7 +30,7 @@ from .account_views import handle_redeem
 from .exception import *
 from .utils import gsheet, zoho, payment_portal, discount, interval, voucher_util
 from .utils.affiliate_tracking import Affiliate
-
+PAYPAL_METHOD = settings.PAYPAL_METHOD
 reader = GeoIP2(settings.GEOIP_PATH)
 
 logger = logging.getLogger(__name__)
@@ -267,6 +267,91 @@ class BasePaymentView(BaseView, s3.Converter):
     email_template_folder = 'emails'
     to_email = 'cs@elsanow.io'
     method = 'paypal'
+
+    def success_payment(self, order_no, crm_id, _type, customer_name, customer_country, customer_email, phone,
+                        lead_source, discount_code, price_reducing_code, membership, quantity, amount, currency, device,
+                        method, payment_info):
+        # TODO: use this function for paypal, payoo, momo
+        try:
+            voucher_created = self.check_voucher_created(order_no)
+        except Exception as e:
+            logger.exception("check_voucher_created {}".format(order_no))
+            voucher_created = False
+
+        if not voucher_created:
+            usd_amount = self.convert_to_usd(amount, currency)
+            if currency.lower() == 'vnd':
+                vnd_amount = amount
+            else:
+                vnd_amount = self.convert_usd_to_vnd(usd_amount)
+            discount_percent = self.get_discount_percent(discount_code, currency, amount, membership)
+            if not discount_code:
+                discount_code = 'TELVI'
+            self.code_applied(price_reducing_code)
+            voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code,
+                                                 usd_amount, price_reducing_code=price_reducing_code,
+                                                 method=method.lower(), lead_source='')
+
+            lang = 'vi' if customer_country == 'VN' else 'en'
+            if len(list(voucher_dict.keys())) > 1:
+                voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang=lang)
+            else:
+                voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang=lang)
+
+            self.post_to_dynamodb(order_no, discount_percent, voucher_list, customer_email, str(discount_code),
+                                  str(membership))
+            now = datetime.datetime.now()
+            formatted_date = now.strftime("%Y-%m-%d")
+            month = now.strftime("%m")
+            _membership_amount = usd_amount
+
+            if discount_code == 'SUBSCRIPT':
+                # auto redeem
+                self.subscription(crm_id, voucher_dict, order_no, membership)
+            else:
+                self.send_email(customer_name, customer_email, voucher_list,
+                                discount_code, customer_country,
+                                **self.bonus(price_reducing_code, membership=membership))
+                if phone and customer_country == 'VN':
+                    for _membership, _voucher_list in voucher_dict.items():
+                        fpt.send_to_fpt(customer_name, customer_email, _voucher_list,
+                                        phone, str(_membership), method)
+
+            if method == PAYPAL_METHOD:
+                self.post_to_rev_tracking(order_no, discount_percent, voucher_list, customer_email, discount_code,
+                                          membership, _membership_amount, formatted_date=formatted_date, device=device,
+                                          price_reducing_code=price_reducing_code)
+                self.post_to_gsheet(order_no, discount_percent, voucher_list, customer_email, discount_code,
+                                    membership, _membership_amount, formatted_date=formatted_date, device=device,
+                                    price_reducing_code=price_reducing_code)
+            else:
+                self.post_to_rev_tracking(crm_id, discount_percent, voucher_list, customer_email, discount_code,
+                                          membership, _membership_amount, device, phone, method,
+                                          formatted_date=formatted_date, month=month,
+                                          price_reducing_code=price_reducing_code)
+                self.post_to_gsheet(crm_id, discount_percent, voucher_list, customer_email, str(discount_code),
+                                    str(membership), _membership_amount, device, phone, method,
+                                    formatted_date=formatted_date, month=month,
+                                    price_reducing_code=price_reducing_code)
+
+            self.save_payment(crm_id, lead_source, method.lower(),
+                              user_info={'name': customer_name, 'email': customer_email, 'phone': phone,
+                                         'type': _type, 'country': customer_country},
+                              payment_info={'data': payment_info},
+                              discount_info={'voucher': voucher_list, 'membership': membership,
+                                             'amount': usd_amount, 'currency': 'USD',
+                                             'discount_code': discount_code,
+                                             'price_reducing_code': price_reducing_code,
+                                             'vnd': vnd_amount},
+                              campaign_info={})
+            if not crm_id.startswith(settings.NON_ZOHO_PREFIX):
+                if _type == 'DEAL':
+                    zoho.update_payment_deal_on_zoho(crm_id, voucher_list, method)
+                else:
+                    zoho.convert_lead_to_deal(crm_id, method, vnd_amount,
+                                              customer_name, voucher_list)
+            return voucher_list
+        return self.get_voucher_list(order_no)
 
     def subscription(self, crm_id, voucher_dict, order_id, membership):
         try:

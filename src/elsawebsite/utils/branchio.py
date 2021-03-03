@@ -132,6 +132,7 @@ class ReadLink(BranchIoApi):
     def fields(self):
         return {"url": self.link, "branch_key": BRANCHIO_KEY}
 
+
 class CreateDeepLink(CreateLink):
     def __init__(self, campaign, feature, og={}, desktop_url = ''):
         # self.user = user

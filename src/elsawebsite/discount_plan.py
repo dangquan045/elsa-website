@@ -148,7 +148,7 @@ class DiscountFirst:
         _ = self.get(membership)
         if self.currency == 'usd' and 'usd' in self.plan:
             discount_price = _['usd']
-            return 100 - (100 - _['discount_percent']) * amt / discount_price
+            return 100 - (100 - float(_['discount_percent'])) * float(amt) / float(discount_price)
         base_price = self.get(membership)['base_price']
         return 100 - round(100 * float(amt)/float(base_price))
 
