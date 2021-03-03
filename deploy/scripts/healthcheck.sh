@@ -6,7 +6,7 @@ max_retries=24
 retry_counter=0
 APPLICATION=$PROJECT
 
-while [ `kubectl get pod --no-headers --namespace=$KUBE_NAMESPACE|grep $APPLICATION |awk '{print $3}'|grep -vE "Running|Completed|Terminating"|wc -l` != 0 ]
+while [ `kubectl get pod --no-headers --namespace=$KUBE_NAMESPACE|grep $APPLICATION |awk '{print $3}'|grep -vE "Running|Completed|Terminating"|"Evicted"|wc -l` != 0 ]
 do
   if [ ${retry_counter} -eq ${max_retries} ]; then
       echo "Max attempts reached"
