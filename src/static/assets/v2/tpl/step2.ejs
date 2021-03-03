@@ -731,9 +731,13 @@
                             } catch (error) {
                                 
                             }
-                            if (errorCode == -1005) alert(`Không gửi được tin nhắn đến bạn, hãy kiểm tra lại điện thoại của bạn có đang hoạt động`);
-                            else
-                                alert(`Giao dịch thiết lập thất bại, hãy thử lại sau hoặc liên hệ chúng tôi để được hỗ trợ, xin lỗi bạn về sự bất tiện này. [Mã lỗi: ${errorCode}]`)
+                            if (errorCode == -1005) {
+                                alert('Không gửi được tin nhắn đến bạn, hãy kiểm tra lại điện thoại của bạn có đang hoạt động');
+                            } else if (errorCode == -1068) {
+                                alert('Số điện thoại chưa được hỗ trợ');
+                            } else {
+                                alert(`Giao dịch thiết lập thất bại, hãy thử lại sau hoặc liên hệ chúng tôi để được hỗ trợ, xin lỗi bạn về sự bất tiện này. [Mã lỗi: ${errorCode}]`);
+                            }
                         }
                         // TODO: Allow buy multiple time???
                     }
