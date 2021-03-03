@@ -160,12 +160,14 @@ class OrderDetail(FundiinRequest):
             order_id = data.get('order_id')
             shop_id = data.get('shop_id')
         if not order_id or shop_id != SHOP_ID:
+            logger.warning(f'Fundiin Error: not [order_id]: {order_id} or [shop_id] {shop_id} != {SHOP_ID}')
             return HttpResponse('Not Found', status=400)
 
         obj = FundiinOrder.get(order_id)
         if obj:
             return HttpResponse(json.dumps(obj.get_detail()), status=200, content_type='application/json')
 
+        logger.warning(f'Fundiin Error: not found [order_id]: {order_id}')
         return HttpResponse('Not Found', status=400)
 
 
