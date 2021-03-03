@@ -156,8 +156,13 @@ class SignUpView(ProcessView):
         facebook_token = request.POST.get('facebook_token')
         request_type = request.POST.get('type')
         user_ip = real_ip(request)
+        context = {
+            'status': 'error',
+            'message': ''
+        }
         if not self.check_captcha(request):
-            return ugettext_lazy('Invalid captcha')
+            context['message'] = ugettext_lazy('Invalid captcha')
+            return context
         # change urls and tokens there's a server params in url
         if settings.ELSA_STAGE in ('development', 'staging'):
             SIGNUP_URL = settings.STAGING_SIGNUP_URL
@@ -174,10 +179,7 @@ class SignUpView(ProcessView):
                     "finish_onboard": finish_onboard, "username": username}
         # make call to user server
         logger.info(f"Subscription Signup {SIGNUP_URL}, {headers} email {email} facebook_token {facebook_token}")
-        context = {
-            'status': 'error',
-            'message': ''
-        }
+
         try:
             response = requests.post(SIGNUP_URL, headers=headers, json=body)
             logger.info(f"Subscription Signup {SIGNUP_URL}, {headers} response: {response.status_code}, {response.text}")
@@ -202,7 +204,7 @@ class SignUpView(ProcessView):
         if response['status'] == 'error':
             return self.error_case(request, response['message'])
         else:
-            redirect('process')
+            return redirect('process')
 
 
 def package(request):
