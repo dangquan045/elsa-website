@@ -20,10 +20,10 @@ from .models import ElsaModel
 from .views import BaseListView
 
 logger = logging.getLogger(__name__)
-FUNDIIN_DOMAIN = 'https://fundiin.vn/api'
-BRAND_NAME = 'elsa'
-PRIVATECODE = '2?AHyA9NZPEGBE$jN&lKLVWwT%$H?^kB#oYV6IaujK%JQlNBQL'
-SHOP_ID = 'FD2888729964'
+FUNDIIN_DOMAIN = settings.FUNDIIN_DOMAIN
+BRAND_NAME = settings.FUNDIIN_BRAND_NAME
+PRIVATECODE = settings.FUNDIIN_PRIVATECODE
+SHOP_ID = settings.FUNDIIN_SHOP_ID
 STATUS = {
     1: 'Fundiin đã tiếp nhận đơn hàng',
     2: 'Chờ thanh toán',

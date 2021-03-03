@@ -295,7 +295,7 @@ payment.toogleMethod = function(method) {
 
 payment.changePlan = function (plan) {
 	$('#js-elsa-plan').find('.item.active').removeClass('active');
-	$('a[data-type=' + plan + ']').addClass('active');
+	$('div[data-type=' + plan + ']').addClass('active');
 	$('#paypal-form input[name="os0"]').val(plan);
 	$('#paypal-form input[name="item_name"]').val(plan);
 	payment.package = plan;
