@@ -39,6 +39,8 @@
                     <div class="row">
                         <div class="col-8 col-sm-8  col-xs-12">
                             {% trans "Pay with paypal, debit or credit card" %}
+                            <br>
+                            <span class="text-danger">*{% trans "After you complete your purchase please wait and don't close or refresh the page until we show you the result and instruction" %}</span>
                         </div>
                         <div class="col-4 col-sm-4 text-center col-xs-12">
                             {% include "vn/payment/section/paypal_new_form.html" %}

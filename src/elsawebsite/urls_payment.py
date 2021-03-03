@@ -22,6 +22,7 @@ urlpatterns = [
     url(r"^new-payment/thank-you/fundiin", payment_views.Fundiin.as_view(), name="fundiin_get"),
     url(r"^notify_payoo$", payment_views.PayooNotify.as_view(), name="notify_payoo_post"),
     url(r"^notify_adyen$", payment_views.AdyenNotify.as_view(), name="notify_adyen_post"),
+    url(r"^notify_paypal$", payment_views.PaypalNotify.as_view(), name="notify_paypal_post"),
     # Fundiin
     url(r"^fundiin/update_tags$", fundiin.UpdateTag.as_view(), name="fundiin_update_tags"),
 	url(r"^fundiin/update_payment$", fundiin.UpdateOrder.as_view(), name="fundiin_update_payment"),
