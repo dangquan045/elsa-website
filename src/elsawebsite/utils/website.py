@@ -165,6 +165,7 @@ def set_language_on_ip(request):
     user_language = COUNTRY_LANGUAGE_MAP.get(country, 'en')
     translation.activate(user_language)
     request.session[translation.LANGUAGE_SESSION_KEY] = user_language
+    return user_language
 
 
 def sitemap(request):

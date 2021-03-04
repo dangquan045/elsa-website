@@ -157,7 +157,11 @@
 <body class="">
     <section class="elsa-section text-center discount-banner" style="background:#f2bb4d; padding: 20px; color: white;">
         <h3 class="promotion-text" style="margin: 0 !important;">
+            {%if campaign_text %}
+            {{campaign_text.banner_title|safe}}<br>{{campaign_text.banner_sub_title|safe}}
+            {%else%}
             {% blocktrans  with discount=prices.discount_percent.lifetime_membership%}<strong class="free-membership">One-time only {{discount}}% off</strong> ELSA Pro Lifetime membership!<br>Available only <strong class="free-membership">for the first 300 lucky users!</strong>{% endblocktrans %}
+            {% endif %}
         </h3>
     </section>
 
@@ -178,7 +182,11 @@
                             <div class="elsa-pricing-info">
                                 <div
                                     class="tagline text-warning font-weight-bold text-uppercase flash animated infinite slow">
+                                    {%if campaign_text.box_title %}
+                                        {{campaign_text.box_title|safe}}
+                                    {%else%}
                                     {% blocktrans %}One-time offer<br> for the first 300 users!{% endblocktrans %}
+                                    {% endif %}
                                 </div>
                                 <div class="name text-dark font-weight-semibold">
                                     {% trans 'ELSA Pro Lifetime membership'%}

@@ -283,7 +283,11 @@
 <body class="" cz-shortcut-listen="true">
     <section class="elsa-section text-center discount-banner" style="background:#f2bb4d; padding: 20px; color: white;">
         <h4 class="promotion-text" style="margin: 0 !important;">
+            {%if campaign_text %}
+            {{campaign_text.banner_sub_title|safe}}<br>{{campaign_text.banner_title|safe}}
+            {%else%}
             <strong class="free-membership">一度きりの大セール！</strong>先着300名様に対して、<br>ELSA Pro生涯会員が<strong class="free-membership">{{prices.discount_percent.lifetime_membership}}％オフ！</strong>お急ぎください。
+            {% endif %}
         </h4>
     </section>
 
@@ -307,7 +311,11 @@
                                 {%endif%}
                                     <div class="elsa-pricing-info" style="background: url({{extra_info.lifetime_background}}); background-position: center center; background-size: cover;">
                                         <div class="tagline text-warning font-weight-bold text-uppercase flash animated infinite slow"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">
+                                            {%if campaign_text.box_title %}
+                                                {{campaign_text.box_title|safe}}
+                                            {%else%}
                                             先着300名様のみ！
+                                            {% endif %}
                                         </font></font></div>
                                         <div class="name text-dark font-weight-semibold"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">
                                             ELSA PRO<br>生涯会員{{prices.discount_percent.lifetime_membership}}％オフ
