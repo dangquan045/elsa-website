@@ -587,6 +587,19 @@ class PaypalNotify(BasePaymentViewVN):
         return HttpResponse('[accepted]')
 
 
+@log_api_method
+class PaypalNotify(BasePaymentViewVN):
+    def post(self, request):
+        data = request.POST.dict()
+        # tx = data.get('txn_id')
+        # email = data.get('payer_email')
+        # item_number = data.get('item_number')
+        # order_no = item_number.split('-ELSASPEAK-')[-1]
+        # crm_id, session = payment_portal.PayPalTweak.get_user_info(order_no)
+        # TODO: run sendmail? - create job
+        return HttpResponse('[accepted]')
+
+
 class Fundiin(BasePaymentViewVN):
     def get(self, request):
         # Thank you
