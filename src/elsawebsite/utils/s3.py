@@ -49,7 +49,9 @@ class Converter:
         return self.convert_currency(amount, ratio, decimal=2)
 
     def convert_usd_to_vnd(self, amount):
-        vnd_amount = round(amount * self.get_usd_ratio('vnd'), -3)
+        ratio = self.get_usd_ratio('vnd')
+        logger.info(f'convert_usd_to_vnd {amount} type {type(amount)} {ratio} type {type(ratio)}')
+        vnd_amount = round(float(amount) * float(ratio), -3)
         return vnd_amount
 
     def get_usd_ratio(self, currency='usd'):
