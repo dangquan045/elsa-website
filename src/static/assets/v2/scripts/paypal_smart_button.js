@@ -158,9 +158,9 @@ function initPayPalButton(check_data) {
         },
         onApprove: function(data, actions) {
             console.log(data, actions);
+            loadingL();
             return actions.order.capture().then(function(details) {
                 // alert('Transaction completed by ' + details.payer.name.given_name + '!');
-                loadingL();
                 location.href = `/payment/paypal1?amt=${check_data.value}&cc=${check_data.currency_code}&cm=${check_data.custom_id}&item_name=${check_data.item_name}&item_number=${check_data.item_number}&st=Completed&tx=${details.purchase_units[0].payments.captures[0].id}`;
             });
         },

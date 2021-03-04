@@ -39,17 +39,20 @@ class InfluencerView(BaseLandingView):
                 influencer_id=str(influencer_id), active=1
             )
             country = request.GET.get('_country_', get_country(request))
+            user_language = 'en'
             if request.GET.get('_lang_'):
                 try:
-                    set_lang(request, lang=request.GET.get('_lang_'))
+                    user_language = request.GET.get('_lang_')
+                    set_lang(request, lang=user_language)
                 except:
                     pass
             elif influencer.extra_info and influencer.extra_info.get('lang'):
-                set_lang(request, lang=influencer.extra_info.get('lang'))
+                user_language = influencer.extra_info.get('lang')
+                set_lang(request, lang=user_language)
             else:
                 # support_languages = []  # TODO: add to model or create a table link-lang_supported
                 # if country in support_languages:  # some template are not ready for translation (<100% transalated)
-                set_language_on_ip(request)
+                user_language = set_language_on_ip(request)
             self.prefix = influencer.default_discount_code
             if influencer.discount_code_map:
                 self.prefix = influencer.discount_code_map.get(country, self.prefix)
@@ -72,10 +75,13 @@ class InfluencerView(BaseLandingView):
             if influencer.extra_info:
                 memberships = influencer.extra_info.get('memberships', self.memberships)
                 partner_logo = influencer.extra_info.get('partner_logo', '')
+                campaign_text = influencer.extra_info.get('campaign_text', {}).get(user_language.lower(), {})
             else:
                 memberships = self.memberships
                 partner_logo = ''
+                campaign_text = {}
             context = {
+                "campaign_text": campaign_text,
                 "name": influencer.influencer_name,
                 "paypal_ID": influencer.paypal_id,
                 "discount": discount,
