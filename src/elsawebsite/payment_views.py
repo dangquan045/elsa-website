@@ -472,6 +472,11 @@ class PayPal(NewPayPal):
             # TODO: inform user to contact support
             logger.warning(f'/paypal1 empty data with tx {tx}')
             return self.fail_case(request)
+        if paypal_data.get('receiver_id') != settings.MERCHANT_ID:
+            email.send_mail_async(settings.ADMIN_MAILS, 'paypal case need to check receiver_id',
+                                  f'{paypal_data} {request.GET.dict()}')
+            return self.fail_case(request)
+
         logger.info(f'/paypal1 tx: {tx} data: {paypal_data}')
         try:
             voucher_created = self.check_voucher_created(tx)
@@ -483,20 +488,29 @@ class PayPal(NewPayPal):
             pass
 
         item_number = request.GET.get('item_number')
-        if request.GET.get('item_name') in PACKAGES or request.GET.get('cm') or \
-                '-ELSASPEAK-' in item_number or \
-                settings.NON_ZOHO_PREFIX in item_number or \
-                PayPalTweak.paypal_sign in item_number:
-            # Paypal using new method
-            logger.info('user pay with new paypal method')
-            return self.new_api(request, paypal_data)
+        if not item_number:
+            logger.warning(f'Paypal return url without item_number {request.GET.dict()}')
+            item_number = paypal_data.get(item_number)
+        if item_number:
+            if request.GET.get('item_name') in PACKAGES or request.GET.get('cm') or \
+                    '-ELSASPEAK-' in item_number or \
+                    settings.NON_ZOHO_PREFIX in item_number or \
+                    PayPalTweak.paypal_sign in item_number:
+                # Paypal using new method
+                logger.info('user pay with new paypal method')
+                return self.new_api(request, paypal_data)
+        else:
+            logger.error(f'Paypal data do not have item_number {paypal_data}')
+            email.send_mail_async(settings.ADMIN_MAILS, 'paypal case need to check item_number',
+                                  f'{paypal_data} {request.GET.dict()}')
+
+        # OLD paypal method
+        discount_code = item_number
+        if not discount_code:
+            raise ValueError(f'Paypal old no campaign: {paypal_data} {request.GET.dict()}')
+            # TODO: list all campaign to check
 
         device = get_device(request)
-        discount_code = request.GET.get('item_number')
-        if not discount_code:
-            raise ValueError(f'Paypal old no campaign: {request.GET.dict()}')
-        # TODO: list all campaign to check
-
         transaction_fields = paypal_data
         # extract transaction fields
         amt = float(transaction_fields['mc_gross'])
