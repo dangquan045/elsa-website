@@ -2122,6 +2122,7 @@ class CheckPaypal(NewPayPal):
         try:
             membership, phone, _email, discount_code, price_reducing_code, _type, name, amt, currency, lead_source = \
                 payment_portal.PayooTweak.break_info(session)
+            amt = float(amt)
         except:
             reason = 'Wrong Item No (example: INFID-ELSASPEAK-PAYPAL_NONZOHO-28ecf710-c914-4985-8649-ac9a047a0bbb_paypal_b6ef)'
             return self.fail_case(request, reason)

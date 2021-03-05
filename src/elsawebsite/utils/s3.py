@@ -50,7 +50,7 @@ class Converter:
 
     def convert_usd_to_vnd(self, amount):
         ratio = self.get_usd_ratio('vnd')
-        logger.info(f'convert_usd_to_vnd {amount} type {type(amount)} {ratio} type {type(ratio)}')
+        # logger.info(f'convert_usd_to_vnd {amount} type {type(amount)} {ratio} type {type(ratio)}')
         vnd_amount = round(float(amount) * float(ratio), -3)
         return vnd_amount
 
