@@ -92,7 +92,9 @@ class PaypalCron(PayPal):
         logger.info('Start gsheet cronjob: re-run gsheet writing fail cases')
         rows = PaypalPayment.get_cases()
         if len(rows) < 1:
-            return
+            return HttpResponse(json.dumps({
+                'job': 'finish',
+            }), content_type='application/json', status=200)
         for row in rows:
             row.handled = True
             row.save()
@@ -111,7 +113,7 @@ class PaypalCron(PayPal):
         try:
             voucher = voucher_util.get_voucher_list(tx)
             if voucher:
-                row.voucher = voucher
+                row.voucher = ','.join(voucher)
                 row.save()
                 return HttpResponse('[done]')
         except:
