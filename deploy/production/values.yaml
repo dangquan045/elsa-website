@@ -82,13 +82,16 @@ cronjob:
       curl_arg: http://website/dhl/dhl-tracking
     unique-discount-code:
       schedule: "*/10 * * * *"
-      curl_arg: http://website/api/cron-unique-discount-code
+      curl_arg: http://website/api/cron/cron-unique-discount-code
     gsheet:
       schedule: "*/8 * * * *"
-      curl_arg: http://website/api/cron-gsheet
+      curl_arg: http://website/api/cron/cron-gsheet
     download-ratio:
       schedule: "0 0 * * *"
-      curl_arg: http://website/api/download-ratio
+      curl_arg: http://website/api/cron/download-ratio
     clean:
       schedule: "0 0 * * *"
       curl_arg: http://website/api/cron/clean
+    paypal:
+      schedule: "* * * * *"
+      curl_arg: http://website/api/cron/paypal

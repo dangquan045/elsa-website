@@ -14,7 +14,7 @@ from django.conf import settings
 from django.http import HttpResponse
 from django.shortcuts import render, redirect
 
-from api.models import PaypalPending
+from api.models import PaypalPending, PaypalPayment
 from elsawebsite.discount_plan import DiscountSecond, DiscountFirst, PACKAGES, BUY1GET1
 from elsawebsite.utils import email
 from elsawebsite.utils.currency_format import two_decimal_number
@@ -490,7 +490,7 @@ class PayPal(NewPayPal):
         item_number = request.GET.get('item_number')
         if not item_number:
             logger.warning(f'Paypal return url without item_number {request.GET.dict()}')
-            item_number = paypal_data.get(item_number)
+            item_number = paypal_data.get('item_number')
         if item_number:
             if request.GET.get('item_name') in PACKAGES or request.GET.get('cm') or \
                     '-ELSASPEAK-' in item_number or \
@@ -589,28 +589,79 @@ class AdyenNotify(BasePaymentViewVN):
 
 
 @log_api_method
-class PaypalNotify(BasePaymentViewVN):
+class PaypalNotify(NewPayPal):
     def post(self, request):
         data = request.POST.dict()
-        # tx = data.get('txn_id')
-        # email = data.get('payer_email')
-        # item_number = data.get('item_number')
-        # order_no = item_number.split('-ELSASPEAK-')[-1]
-        # crm_id, session = payment_portal.PayPalTweak.get_user_info(order_no)
-        # TODO: run sendmail? - create job
-        return HttpResponse('[accepted]')
+        tx = data.get('txn_id')
+        response_status, paypal_data = self.get_paypal_data(tx)
+        if paypal_data.get('payment_status') == 'Pending':
+            self.saving_pending_payment(tx, request.META.get("RAW_URI", request.path), paypal_data)
 
+        if not paypal_data or response_status != 'SUCCESS':
+            return HttpResponse('[accepted]')
 
-@log_api_method
-class PaypalNotify(BasePaymentViewVN):
-    def post(self, request):
-        data = request.POST.dict()
-        # tx = data.get('txn_id')
-        # email = data.get('payer_email')
-        # item_number = data.get('item_number')
-        # order_no = item_number.split('-ELSASPEAK-')[-1]
-        # crm_id, session = payment_portal.PayPalTweak.get_user_info(order_no)
-        # TODO: run sendmail? - create job
+        if paypal_data.get('receiver_id') != settings.MERCHANT_ID:
+            email.send_mail_async(settings.ADMIN_MAILS, 'paypal case need to check receiver_id',
+                                  f'{paypal_data} {request.GET.dict()}')
+            return HttpResponse('[accepted]')
+
+        issue = None
+        agent = request.META.get('HTTP_USER_AGENT')
+        if agent and agent != 'PayPal IPN ( https://www.paypal.com/ipn )':
+            logger.warning(f'paypal case need to check agent: {agent} {data}')
+            email.send_mail_async(settings.ADMIN_MAILS, 'paypal case need to check agent',
+                                  f' {agent} {data}')
+            issue = 'agent'
+
+        if paypal_data.get('receiver_id') != settings.MERCHANT_ID:
+            logger.warning(f'paypal case need to check receiver_id: {paypal_data}')
+            email.send_mail_async(settings.ADMIN_MAILS, 'paypal case need to check receiver_id',
+                                  f'{paypal_data}')
+            return HttpResponse('[accepted]')
+
+        payer_email = paypal_data.get('payer_email')
+        item_number = paypal_data.get('item_number')
+        signature = paypal_data.get('custom')
+        order_no = None
+        crm_id, session = None, None
+        session_breakdown = {}
+        if item_number:
+            order_no = item_number.split('-ELSASPEAK-')[-1]
+            if order_no:
+                crm_id, session = payment_portal.PayPalTweak.get_user_info(order_no)
+                try:
+                    _membership, phone, _email, discount_code, price_reducing_code, _type, _name, _amt, _currency, lead_source = \
+                        payment_portal.PayooTweak.break_info(session)
+                    session_breakdown = {
+                        'membership': _membership,
+                        'phone': phone,
+                        'email': _email,
+                        'discount_code': discount_code,
+                        'price_reducing_code': price_reducing_code,
+                        'type': _type,
+                        'name': _name,
+                        'amt': _amt,
+                        'currency': _currency,
+                        'lead_source': lead_source
+                    }
+                    if not self.is_match(paypal_data, _amt, order_no, _membership, _currency, signature):
+                        logger.warning(f'Paypal fail case not matched: {paypal_data}')
+                        email.send_mail_async(settings.ADMIN_MAILS, 'paypal case need to check receiver_id',
+                                              f'{paypal_data}')
+                        issue = 'matching'
+
+                except:
+                    raise ValueError(f'bad session {session}')
+            else:
+                issue = 'order_no'
+        else:
+            issue = 'item_number'
+
+        PaypalPayment.update_or_create(transaction_id=tx, issue=issue,
+                                       email=payer_email, item_number=item_number,
+                                       order_no=order_no, crm_id=crm_id, session=session,
+                                       session_breakdown=session_breakdown,
+                                       data=paypal_data)
         return HttpResponse('[accepted]')
 
 

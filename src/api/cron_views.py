@@ -1,3 +1,15 @@
+import time as tm
+import gspread
+from django.conf import settings
+from api.models import Gsheet, PaypalPayment
+from discount.models import UniqueDiscountCode
+from elsawebsite.discount_plan import DiscountSecond
+from elsawebsite.payment_views import PayPal
+
+from elsawebsite.utils.gsheet import GsheetWriter
+
+from elsawebsite.utils import email, s3, voucher_util, payment_portal
+
 import json
 import logging
 from django.utils import timezone
@@ -5,7 +17,66 @@ from django.utils import timezone
 from django.contrib.sessions.models import Session
 from django.http import HttpResponse
 from django.views import View
+
 logger = logging.getLogger(__name__)
+
+PAYPAL_METHOD = settings.PAYPAL_METHOD
+
+
+class DownloadFileRatio(View):
+    def get(self, request):
+        try:
+            s3.update_data()
+        except Exception as e:
+            return HttpResponse(json.dumps({
+                'download': f"{str(e)}",
+            }), content_type='application/json', status=500)
+
+        return HttpResponse(json.dumps({
+            'download': 'successfully',
+        }), content_type='application/json', status=200)
+
+
+class GheetCron(View):
+    def get(self, request):
+        logger.info('Start gsheet cronjob: re-run gsheet writing fail cases')
+        rows = Gsheet.get_fail_cases()
+        if len(rows) > 100:
+            email.send_mail(settings.ADMIN_MAILS, 'Gsheet rerun', f'number cases: {len(rows)}')
+        for row in rows[:20]:
+            row.flag = True
+            row.save()
+            try:
+                tm.sleep(1)
+                func = getattr(GsheetWriter, row.function)
+                func(*json.loads(row.args), **json.loads(row.kwargs))
+            except gspread.exceptions.APIError as e:
+                logger.exception('Gsheet Cronjob')
+                return HttpResponse(json.dumps({
+                    'error': str(e),
+                }), content_type='application/json', status=200)
+            except: # should only db error since all gsheet function is silent by decorator with exception handler
+                logger.exception('Gsheet Cronjob')
+                pass
+        return HttpResponse(json.dumps({
+            'job': 'finish',
+        }), content_type='application/json', status=200)
+
+
+class ClearUsingCron(View):
+    def get(self, request):
+        UniqueDiscountCode.clean_using_ten_mins()
+        return HttpResponse(json.dumps({
+            'job': 'finish',
+        }), content_type='application/json', status=200)
+
+
+class ClearUsingCronCOD(View):
+    def get(self, request):
+        UniqueDiscountCode.clean_using_three_days()
+        return HttpResponse(json.dumps({
+            'job': 'finish',
+        }), content_type='application/json', status=200)
 
 
 class CleanCron(View):
@@ -14,3 +85,85 @@ class CleanCron(View):
         _ = Session.objects.filter(expire_date__lt=timezone.now()).delete()
         logger.info(f'Finish cronjob: clearsessions {_}')
         return HttpResponse(json.dumps(_), content_type='application/json', status=200)
+
+
+class PaypalCron(PayPal):
+    def get(self, request):
+        logger.info('Start gsheet cronjob: re-run gsheet writing fail cases')
+        rows = PaypalPayment.get_cases()
+        if len(rows) < 1:
+            return
+        for row in rows:
+            row.handled = True
+            row.save()
+            try:
+                self.handle(row)
+            except Exception as e:
+                logger.exception('Paypal Cronjob')
+                raise ValueError(f'Paypal Cronjob {row.transaction_id}: {e}')
+
+        return HttpResponse(json.dumps({
+            'job': 'finish',
+        }), content_type='application/json', status=200)
+
+    def handle(self, row):
+        tx = row.transaction_id
+        try:
+            voucher = voucher_util.get_voucher_list(tx)
+            if voucher:
+                row.voucher = voucher
+                row.save()
+                return HttpResponse('[done]')
+        except:
+            pass
+        paypal_data = row.data.get('data')
+
+        amt = float(paypal_data['mc_gross'])
+        item_number = paypal_data.get('item_number')
+        currency = paypal_data['mc_currency'].lower()
+        first_name = paypal_data['first_name']
+        last_name = paypal_data['last_name']
+        customer_name = (first_name + ' ' + last_name).replace('+', ' ')
+        customer_email = paypal_data['payer_email'].replace('%40', '@')
+        customer_country = paypal_data['residence_country']
+        quantity = paypal_data.get('quantity', 1)
+        device = ''
+        # ------------------------------------------------------------------------------------
+        order_no = item_number.split('-ELSASPEAK-')[-1]
+        if order_no:
+            crm_id, session = payment_portal.PayPalTweak.get_user_info(order_no)
+            try:
+                membership, phone, _email, discount_code, price_reducing_code, _type, name, amt, currency, lead_source = \
+                    payment_portal.PayooTweak.break_info(session)
+                amt = float(amt)
+            except:
+                raise
+            discount_code = discount_code.split(',')[0]
+            if price_reducing_code:
+                usd_amount = self.convert_to_usd(amt, currency)
+                prefix = discount_code
+                discount_second = DiscountSecond(price_reducing_code, used=True, membership=membership,
+                                                 method='paypal', price=usd_amount, prefix=prefix, lead_source=lead_source)
+                if not discount_second.check_price(amt, discount_code, currency, membership):
+                    reason = f'Price is not correct {tx}'
+                    raise ValueError(reason)
+        else:
+            crm_id = ''
+            phone = ''
+            _type = ''
+            lead_source = ''
+            discount_code = item_number
+            price_reducing_code = ''
+            membership, currency = self.get_membership_currency(amt, discount_code)
+        payment_info = {
+            'data': paypal_data
+        }
+        # ------------------------------------------------------------------------------------
+        voucher_list = self.success_payment(tx, crm_id, _type, customer_name, customer_country, customer_email, phone,
+                                            lead_source, discount_code, price_reducing_code, membership, quantity,
+                                            amt, currency,
+                                            device, settings.PAYPAL_METHOD, payment_info)
+
+        row.voucher = ','.join(voucher_list)
+        row.save()
+        return HttpResponse('[done]')
