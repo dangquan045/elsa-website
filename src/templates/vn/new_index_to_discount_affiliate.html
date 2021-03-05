@@ -184,7 +184,7 @@
 							<div class="col-md-12 col-xs-12 formbox">
 								<div class="col-md-12 col-xs-12">
 									<!-- mobile -->
-									{% if "lifetime_membership" in memberships %}
+								{% if "lifetime_membership" in memberships %}
 									<div class="row mobile">
 										<div class="col-md-12 col-sm-12 col-xs-12" >
 											{% if prices.discount_percent.lifetime_membership %}
@@ -220,8 +220,8 @@
 											</button>
 										</div>
 									</div>
-									{% endif %}
-									{% if "two_years_credit" in memberships %}
+								{% endif %}
+								{% if "two_years_credit" in memberships %}
 									<div class="row mobile" style="position: relative; z-index: 100; min-height: 20px; top: 10px;">
 										<div class="col-md-12 col-sm-12 col-xs-12" >
 											{% if prices.discount_percent.two_years_credit %}
@@ -255,8 +255,8 @@
 											</button>
 										</div>
 									</div>
-									{% endif %}
-									{% if "one_year_credit" in memberships %}
+								{% endif %}
+								{% if "one_year_credit" in memberships %}
 									<div class="row mobile" style="position: relative; z-index: 100; min-height: 20px; top: 10px;">
 										<div class="col-md-12 col-sm-12 col-xs-12" >
 											{% if prices.discount_percent.one_year_credit %}
@@ -290,8 +290,8 @@
 											</button>
 										</div>
 									</div>
-									{% endif %}
-									{% if "six_months_credit" in memberships %}
+								{% endif %}
+								{% if "six_months_credit" in memberships %}
 									<!-- 6-months -->
 									<div class="row mobile mobile-info" style="position: relative; top: 10px; margin-bottom: 30px;">
 										<div class="col-md-8 col-sm-8 col-xs-9"  style="margin-left: -10px; margin-top: -10px; margin-bottom: 20px;">
@@ -308,8 +308,8 @@
 											</button>
 										</div>
 									</div>
-									{% endif %}
-									{% if "three_months_credit" in memberships %}
+								{% endif %}
+								{% if "three_months_credit" in memberships %}
 									<!-- 3-months -->
 									<div class="row mobile mobile-info" style="position: relative; top: 10px; margin-bottom: 30px;">
 										<div class="col-md-8 col-sm-8 col-xs-9"  style="margin-left: -10px; margin-top: -10px; margin-bottom: 20px;">
@@ -326,8 +326,8 @@
 											</button>
 										</div>
 									</div>
-									{% endif %}
-									{% if "one_month_credit" in memberships %}
+								{% endif %}
+								{% if "one_month_credit" in memberships %}
 									<!-- 1-months -->
 									<div class="row mobile mobile-info" style="position: relative; top: 10px;">
 										<div class="col-md-8 col-sm-8 col-xs-9"  style="margin-left: -10px; margin-top: -10px; margin-bottom: 20px;">
@@ -344,10 +344,10 @@
 											</button>
 										</div>
 									</div>
-									{% endif %}
+								{% endif %}
 									<!-- desktop discount bubble-->
 									<div class="row desktop" style="position: relative; z-index: 9999;">
-										{% if "lifetime_membership" in memberships %}
+									{% if "lifetime_membership" in memberships %}
 										<div class="col-md-6 col-sm-6 col-xs-6" >
 											{% if prices.discount_percent.lifetime_membership %}
 											<div class="elsa-sale-badge elsa-sale-badge-left font-weight-bold text-uppercase bg-lifetime">
@@ -359,8 +359,8 @@
 											</div>
 											{% endif %}
 										</div>
-										{% endif %}
-										{% if "two_years_credit" in memberships %}
+									{% endif %}
+									{% if "two_years_credit" in memberships %}
 										<div class="col-md-6 col-sm-6 col-xs-6" >
 											{% if prices.discount_percent.two_years_credit %}
 											<div class="elsa-sale-badge elsa-sale-badge-left font-weight-bold text-uppercase bg-lifetime">
@@ -372,10 +372,10 @@
 											</div>
 											{% endif %}
 										</div>
-										{% endif %}
-										{% if "one_year_credit" in memberships %}
+									{% endif %}
+									{% if "one_year_credit" in memberships %}
 										<div class="col-md-6 col-sm-6 col-xs-6">
-											{% if prices.discount_percent.one_year_credit %}
+										{% if prices.discount_percent.one_year_credit %}
 											{% if LANGUAGE_CODE == 'vi'%}
 											<div class="elsa-sale-badge elsa-sale-badge-right font-weight-bold text-uppercase bg-1year">
 											
@@ -389,13 +389,13 @@
 											
 											</div>
 											{% endif %}
-											{% endif %}
-										</div>
 										{% endif %}
+										</div>
+									{% endif %}
 									</div>
 									<div class="row">
 										<div class="desktop package_box">
-											{% for member in memberships %}
+										{% for member in memberships %}
 											<div class="col-md-6 col-sm-6 col-xs-6"
 											{% if forloop.counter > 2 %}  style="margin-top: 10px;" {% else %} style="margin-top: -30px;" {% endif%}>
 												<div class="pricing-info" >
@@ -460,14 +460,15 @@
 											{% if forloop.counter == 4 and memberships|length_is:"5" %}
 												<!-- <div class="col-md-3 col-sm-3 col-xs-6" style="margin-top: 10px;margin-left: 20px;" ></div> -->
 											{% endif %}
-											{% endfor %}
+										{% endfor %}
 
 										</div>
 									</div>
 								</div>
 							</div>
 								<!-- NAME/NUMBER/EMAIL FORM -->
-							{% if LANGUAGE_CODE == 'vi' %}
+						<!-- LANGUAGE_CODE = {{LANGUAGE_CODE}} -->
+						{% if LANGUAGE_CODE == 'vi' %}
 							<div class="row" id="register-form">
 								<div class="col-md-12 col-xs-12">		
 									<div id="info-form">
@@ -482,14 +483,13 @@
 							</div>
                             <div class="row" >
 								<div id="msg-err" class="col-md-12 "></div>
-							{% include "vn/payment/section/payment_info.html" %}
-						</div>
-						<div class="row text-center buttonfinal">
-
-							<button type="button" class="btn buttonred final btn-register" id="load" style="width: 200px;" data-loading-text="<i class='fa fa-circle-o-notch fa-spin'></i> Đang xử lý">
-                                {% trans "REGISTER NOW" %}
-                            </button>
-						</div>
+								{% include "vn/payment/section/payment_info.html" %}
+							</div>
+							<div class="row text-center buttonfinal">
+								<button type="button" class="btn buttonred final btn-register" id="load" style="width: 200px;" data-loading-text="<i class='fa fa-circle-o-notch fa-spin'></i> Đang xử lý">
+									{% trans "REGISTER NOW" %}
+								</button>
+							</div>
 						{% endif %}
 					</form>
 	
