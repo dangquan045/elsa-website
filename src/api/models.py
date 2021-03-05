@@ -809,6 +809,7 @@ class PaypalPayment(ElsaModel):
     class Meta:
         indexes = [
             models.Index(fields=['handled', 'created'], name='paypal_handled_idx'),
+            # models.Index(fields=['handled', 'created', 'issue'], name='paypal_issue_idx'),
         ]
 
     @classmethod
@@ -830,4 +831,6 @@ class PaypalPayment(ElsaModel):
 
     @classmethod
     def get_first(cls):
-        return cls.objects.filter(handled=False, created__lt=timezone.now() - timedelta(seconds=30))[:1]
+        return cls.objects.filter(handled=False,
+                                  # issue__is_null=False,
+                                  created__lt=timezone.now() - timedelta(seconds=30))[:1]
