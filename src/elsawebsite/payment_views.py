@@ -619,6 +619,9 @@ class PaypalNotify(NewPayPal):
                                   f'{paypal_data}')
             return HttpResponse('[accepted]')
 
+        if float(paypal_data['mc_gross']) <= 0:
+            # refund case
+            return HttpResponse('[accepted]')
         payer_email = paypal_data.get('payer_email')
         item_number = paypal_data.get('item_number')
         signature = paypal_data.get('custom')
@@ -646,7 +649,7 @@ class PaypalNotify(NewPayPal):
                     }
                     if not self.is_match(paypal_data, _amt, order_no, _membership, _currency, signature):
                         logger.warning(f'Paypal fail case not matched: {paypal_data}')
-                        email.send_mail_async(settings.ADMIN_MAILS, 'paypal case need to check receiver_id',
+                        email.send_mail_async(settings.ADMIN_MAILS, 'paypal case need to check matching',
                                               f'{paypal_data}')
                         issue = 'matching'
 
