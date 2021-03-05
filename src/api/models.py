@@ -818,11 +818,11 @@ class PaypalPayment(ElsaModel):
         return False
 
     @classmethod
-    def update_or_create(cls, **kwargs):
-        fields = ['transaction_id', 'good']
+    def get_or_create(cls, **kwargs):
+        fields = ['transaction_id']
         if kwargs.get('issue'):
             fields.append('issue')
-        return cls._update_or_create(fields, **kwargs)
+        return cls._get_or_create(fields, **kwargs)
 
     @classmethod
     def get_cases(cls):
