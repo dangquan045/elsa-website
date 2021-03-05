@@ -17,7 +17,7 @@ from django.db import models
 from elsawebsite.payment_views import Fundiin
 from elsawebsite.utils import email
 from .models import ElsaModel
-from .views import BaseListView
+from .report_views import BaseListView
 
 logger = logging.getLogger(__name__)
 FUNDIIN_DOMAIN = settings.FUNDIIN_DOMAIN

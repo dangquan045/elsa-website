@@ -797,3 +797,37 @@ class Subscription(ElsaModel):
             return cls.objects.filter(**kwargs).latest('id')
         except cls.DoesNotExist:
             return None
+
+
+class PaypalPayment(ElsaModel):
+    unique_fields = ['transaction_id']
+    transaction_id = models.CharField(max_length=100, unique=True)
+    issue = models.CharField(max_length=100, null=True)
+    handled = models.BooleanField(default=False)
+    voucher = models.CharField(max_length=100, null=True)
+
+    class Meta:
+        indexes = [
+            models.Index(fields=['handled', 'created'], name='paypal_handled_idx'),
+        ]
+
+    @classmethod
+    def exist(cls, transaction_id):
+        if cls.objects.filter(transaction_id=transaction_id).count() > 0:
+            return True
+        return False
+
+    @classmethod
+    def update_or_create(cls, **kwargs):
+        fields = ['transaction_id', 'good']
+        if kwargs.get('issue'):
+            fields.append('issue')
+        return cls._update_or_create(fields, **kwargs)
+
+    @classmethod
+    def get_cases(cls):
+        return cls.objects.filter(handled=False, created__lt=timezone.now() - timedelta(seconds=30))[:10]
+
+    @classmethod
+    def get_first(cls):
+        return cls.objects.filter(handled=False, created__lt=timezone.now() - timedelta(seconds=30))[:1]
