@@ -621,6 +621,7 @@ class PaypalNotify(NewPayPal):
 
         if float(paypal_data['mc_gross']) <= 0:
             # refund case
+            # TODO: save but mark as refund (or refund table)
             return HttpResponse('[accepted]')
         payer_email = paypal_data.get('payer_email')
         item_number = paypal_data.get('item_number')
