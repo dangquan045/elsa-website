@@ -742,21 +742,21 @@ class GetPrice(View):
 
 class GetPriceByCode(View):
     def get(self, request):
-        arr = []
+        obj = {}
         try:
             from elsawebsite.utils.s3 import price
             data = price()
             codes = request.GET.get('code')
             for code in codes.split(','):
                 if code in data['ALL_DISCOUNT_PLAN']:
-                    arr.append(data['ALL_DISCOUNT_PLAN'][code])
+                    obj[code] = data['ALL_DISCOUNT_PLAN'][code]
             return HttpResponse(json.dumps({
-                'data': arr,
+                'data': obj,
             }), content_type='application/json', status=200)
         except Exception as e:
             return HttpResponse(json.dumps({
-                'data': arr,
-            }), content_type='application/json', status=400)
+                'data': obj,
+            }), content_type='application/json', status=200)
 
 
 class PhoneVerification(BaseView):
