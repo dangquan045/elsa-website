@@ -50,6 +50,10 @@ log_api_method = pf.create_exception_log_decorator_for_class(logger=logger,
 
 
 class NewPayPal(BasePaymentView):
+    def check_price(self, discount_code, currency, price, membership):
+        discount_first = DiscountFirst(discount_code, currency)
+        return discount_first.check_membership(price, membership)
+
     def get_name(self, customer_country):
         if customer_country == 'VN':
             return 'quý khách hàng'
@@ -151,7 +155,8 @@ class NewPayPal(BasePaymentView):
             if _membership != membership or float(_amt) != float(amt) or _currency != currency:
                 # If someone can hack the signature
                 logger.warning(f'Paypal fail case not matched: {request.GET.dict()} {_membership} {_amt} {_currency}')
-                return self.fail_case(request)
+                if not self.check_price(discount_code, currency, amt, membership):
+                    return self.fail_case(request)
             # since amount is set via form, need to check it is correct.
             # To avoid that using create-order api method (amount is set via api)
             if price_reducing_code:
@@ -601,6 +606,7 @@ class PaypalNotify(NewPayPal):
             return HttpResponse('[accepted]')
 
         if paypal_data.get('receiver_id') != settings.MERCHANT_ID:
+            logger.warning(f'paypal case need to check receiver_id: {paypal_data}')
             email.send_mail_async(settings.ADMIN_MAILS, 'paypal case need to check receiver_id',
                                   f'{paypal_data} {request.GET.dict()}')
             return HttpResponse('[accepted]')
@@ -612,12 +618,6 @@ class PaypalNotify(NewPayPal):
             email.send_mail_async(settings.ADMIN_MAILS, 'paypal case need to check agent',
                                   f' {agent} {data}')
             issue = 'agent'
-
-        if paypal_data.get('receiver_id') != settings.MERCHANT_ID:
-            logger.warning(f'paypal case need to check receiver_id: {paypal_data}')
-            email.send_mail_async(settings.ADMIN_MAILS, 'paypal case need to check receiver_id',
-                                  f'{paypal_data}')
-            return HttpResponse('[accepted]')
 
         if float(paypal_data['mc_gross']) <= 0:
             # refund case
