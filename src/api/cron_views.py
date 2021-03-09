@@ -135,20 +135,29 @@ class PaypalCron(PayPal):
         if order_no:
             crm_id, session = payment_portal.PayPalTweak.get_user_info(order_no)
             try:
-                membership, phone, _email, discount_code, price_reducing_code, _type, name, amt, currency, lead_source = \
+                _membership, phone, _email, discount_code, price_reducing_code, _type, name, _amt, _currency, lead_source = \
                     payment_portal.PayooTweak.break_info(session)
                 amt = float(amt)
             except:
                 raise
             discount_code = discount_code.split(',')[0]
+            # Using data from paypal since user can swap sessions
+            membership = str(paypal_data.get('item_name', paypal_data.get('item_name1', '')))
             if price_reducing_code:
                 usd_amount = self.convert_to_usd(amt, currency)
                 prefix = discount_code
                 discount_second = DiscountSecond(price_reducing_code, used=True, membership=membership,
                                                  method='paypal', price=usd_amount, prefix=prefix, lead_source=lead_source)
                 if not discount_second.check_price(amt, discount_code, currency, membership):
-                    reason = f'Price is not correct {tx}'
-                    raise ValueError(reason)
+                    row.issue = 'incorrect second discount'
+                    row.save()
+                    return HttpResponse('[done]')
+            else:
+                if _membership != membership or float(_amt) != float(amt) or _currency != currency:
+                    if not self.check_price(discount_code, currency, amt, membership):
+                        row.issue = 'incorrect first discount'
+                        row.save()
+                        return HttpResponse('[done]')
         else:
             crm_id = ''
             phone = ''

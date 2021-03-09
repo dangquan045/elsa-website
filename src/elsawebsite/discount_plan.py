@@ -138,6 +138,32 @@ class DiscountFirst:
             return False
         return price
 
+    def check_membership(self, price, membership):
+        """
+        if price missing or presence but incorrect, return False
+        :param price:
+        :param membership:
+        :return:
+        """
+        try:
+            # print(self.get(membership))
+            if self.currency == 'usd' and 'usd' in self.plan:
+                amount_order = self.get(membership)['usd']
+            else:
+                amount_order = self.get(membership)['discount_price']
+            if not price:
+                return False
+            if float(amount_order) == 0:
+                # TODO: return False but notify Slack
+                raise ValueError(f'Missing price for {membership} {self.input_discount_code} {self.discount_code}')
+            if abs(float(amount_order) - float(price))/float(amount_order) > 0.01:
+                return False
+            return True
+        except:
+            logging.exception(f'check_membership {price}, {membership} {self.discount_code} {self.currency}')
+            return False
+
+
     def get_price_info(self, amt, membership):
         _ = self.get(membership)
         if self.currency == 'usd' and 'usd' in self.plan:

@@ -1,3 +1,5 @@
+import json
+
 import requests
 from django.conf import settings
 
@@ -5,6 +7,7 @@ import logging
 
 from django.core.management.base import BaseCommand, CommandError
 
+from elsawebsite.payment_views import NewPayPal, PaypalNotify
 from elsawebsite.utils import payment_portal, voucher_util
 from elsawebsite.utils.currency_format import two_decimal_number
 
@@ -53,9 +56,11 @@ class Command(BaseCommand):
         print(session)
         # b25lX3llYXJfY3JlZGl0X18rMTc3MDM2NjE5OThfX25nb2NkaWVtYnRAeWFob28uY29tX19URUxWSV9fX19MRUFEX19MZSBuZ29jIGRpZW1fXzM4LjU2X191c2Q=
 
-    def handle(self, *args, **options):
-        tx = '0FJ59308TG197041E'
+    def test(self, *args, **options):
+        tx = '4R9645312E612140F'
         paypal_data = self.get_paypal_data(tx)
+        _1, _2 = NewPayPal().get_paypal_data(tx)
+        assert json.dumps(paypal_data) == json.dumps(_2)
         print(paypal_data)
         api = 'https://elsaspeak.com/payment/paypal1'
         cc = paypal_data.get('mc_currency')
@@ -69,3 +74,19 @@ class Command(BaseCommand):
         print(link)
         # print(self.check_signature())
         print(voucher_util.check_voucher_created(tx))
+
+    def test_matching(self):
+        data = {'mc_gross': '164.43', 'settle_amount': '26.55', 'protection_eligibility': 'Eligible', 'address_status': 'confirmed', 'payer_id': 'CXRNQUZVJGB8N', 'tax': '0.00', 'address_street': 'Rua+Trujilo+40+202%0D%0AJardim+Lind%C3%B3ia', 'payment_date': '14%3A14%3A55+Mar+07%2C+2021+PST', 'payment_status': 'Completed', 'charset': 'UTF-8', 'address_zip': '91050-360', 'first_name': 'Juliana', 'mc_fee': '7.83', 'address_country_code': 'BR', 'exchange_rate': '0.169541', 'address_name': 'Juliana+Strelow', 'settle_currency': 'USD', 'custom': '0a2b9cd0e7b7f493c03d4947045832beb1b7cc44660d86df5516faaf8806fdc0', 'payer_status': 'unverified', 'business': 'payment%40elsanow.io', 'address_country': 'Brazil', 'address_city': 'Porto+Alegre', 'quantity': '1', 'payer_email': 'ju_strelow%40hotmail.com', 'txn_id': '2RD11712HY315940G', 'payment_type': 'instant', 'last_name': 'Strelow', 'address_state': 'RS', 'receiver_email': 'payment%40elsanow.io', 'payment_fee': '', 'shipping_discount': '0.00', 'insurance_amount': '0.00', 'receiver_id': 'WM3SE49UXNE64', 'txn_type': 'web_accept', 'item_name': 'one_year_credit', 'discount': '0.00', 'mc_currency': 'BRL', 'item_number': 'INFENGLISHBR-ELSASPEAK-PAYPAL_NONZOHO-e86f031c-2072-4d3a-8ff5-316e29b59e29_paypal_40f9', 'residence_country': 'BR', 'shipping_method': 'Default', 'handling_amount': '0.00', 'transaction_subject': '', 'payment_gross': '', 'shipping': '0.00'}
+        return PaypalNotify().handle(data)
+
+    def test_check_membership(self):
+        discount_code = 'INFENGLISHBR'
+        currency = 'brl'
+        amt = '234.89'
+        membership = 'lifetime_membership'
+        print(NewPayPal().check_price(discount_code, currency, amt, membership))
+
+    def handle(self, *args, **options):
+        # self.test(*args, **options)
+        # print(self.test_matching())
+        self.test_check_membership()
