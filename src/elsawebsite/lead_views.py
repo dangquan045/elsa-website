@@ -368,7 +368,8 @@ class DiscountAPIPaypal(DiscountAPI):
             crm_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
             # lead_fake = self.create_lead_fake(order_no, data['name'], data['phone'], data['email'], data['lead_source'],
             #                                   data['membership'], extra_crmid= 'PAYPAL')
-        self.save_web_tracking_lead_source(crm_id, data['web_tracking_lead_source'],
+        if data['web_tracking_lead_source']:
+            self.save_web_tracking_lead_source(crm_id, data['web_tracking_lead_source'],
                                            **{key: data[key] for key in data if key not in ['crm_id', 'web_tracking_lead_source']})
         session = payment_portal.PayPalTweak.combine_info(data['membership'], data['phone'], data['email'],
                                                           data['discount_code'], data['voucher'], data['type'],
@@ -396,7 +397,8 @@ class DiscountAPIFundiin(DiscountAPI):
             crm_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
             lead_fake = self.create_lead_fake(crm_id, data['name'], data['phone'], data['email'], data['lead_source'],
                                               data['membership'], extra_crmid= 'Fundiin')
-        self.save_web_tracking_lead_source(crm_id, data['web_tracking_lead_source'],
+        if data['web_tracking_lead_source']:
+            self.save_web_tracking_lead_source(crm_id, data['web_tracking_lead_source'],
                                            **{key: data[key] for key in data if key not in ['crm_id', 'web_tracking_lead_source']})
         fields = ['order_id', 'crm_id', 'type', 'name', 'email', 'phone',
                   'membership', 'discount_code', 'price', 'lead_source']
@@ -678,8 +680,8 @@ class AjaxPayment(BaseLeadView):
             crm_id = self.create_lead_crm(name, phone, email, lead_source, membership,
                                           post_data=post_data, query_dict=query_dict, order_info=order_info,
                                           cookie=cookie)
-
-            self.save_web_tracking_lead_source(crm_id, web_tracking_lead_source,
+            if web_tracking_lead_source:
+                self.save_web_tracking_lead_source(crm_id, web_tracking_lead_source,
                                                query_dict=self.get_query_dict(request),
                                                cookie=request.COOKIES)
 
@@ -773,7 +775,8 @@ class AjaxGlobalLead(BaseLead, LandingPageAffiliate):
         web_tracking_lead_source = request.POST.get('web_tracking_lead_source', lead_source)
         if not crm_id:
             crm_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
-        self.save_web_tracking_lead_source(crm_id, web_tracking_lead_source,
+        if web_tracking_lead_source:
+            self.save_web_tracking_lead_source(crm_id, web_tracking_lead_source,
                                            query_dict=self.get_query_dict(request),
                                            cookie=request.COOKIES)
         lead = self.create_lead_global(crm_id, currency, country, lead_source, discount_code, membership, search, email,

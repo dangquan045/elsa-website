@@ -10,6 +10,7 @@
                 </button>
                 <div class="elsa-upgrade-container">
                     <h3 class="title font-weight-semibold">{% trans "Payment Information" %}</h3>
+                    
                     <div class="row">
                         <div class="col-8 col-xs-8">
                             <p  id="name_membership"></p>
@@ -18,8 +19,11 @@
                             <p id="price"></p>
                         </div>
                     </div>
+                    <!-- {{extra_info}} -->
                     {% if lead_source != 'AFF' %}
-                        {% include "vn/payment/section/discount_button.html" %}
+                        {%if not extra_info or not extra_info.hide_discount_button %}
+                            {% include "vn/payment/section/discount_button.html" %}
+                        {% endif %}
                     {% endif %}
                     <div class="row">
                         <div class="col-12 col-xs-12">
@@ -115,25 +119,29 @@
 
         $('#paypal-form input[name="item_name"]').val(membership);
         // we using currency USD for currency not support paypal
-        $('#paypal-form input[name="amount"]').val(prices.usd ? prices.usd[membership] : prices.discount_prices[membership]);
-        $('#paypal-form input[name="currency_code"]').val(prices.usd ? 'USD' : prices.currency.toUpperCase());
+        $('#paypal-form input[name="amount"]').val((prices.usd_require || _getParam('currency')=='usd') ? prices.usd[membership] : prices.discount_prices[membership]);
+        $('#paypal-form input[name="currency_code"]').val((prices.usd_require || _getParam('currency')=='usd') ? 'USD' : prices.currency.toUpperCase());
 
         $('#apply-discount-message').text('');
         $('#apply-discount-message').hide();
         $("#js-elsa-upgrade").modal("show")
     }
+    function _getParam(p) {
+        var match = RegExp('[?&]' + p + '=([^&]*)').exec(window.location.search);
+        return match && decodeURIComponent(match[1].replace(/\+/g, ' '));
+    }
     function check_paypal(is_pay, button) {
         voucher = $('#discount-input').val();
         membership = $('#paypal-form input[name="item_name"]').val();
         // price = parseFloat($('#paypal-form input[name="amount"]').val())
-        price = prices.usd ? prices.usd[membership] : prices.discount_prices[membership];
+        price = (prices.usd_require || _getParam('currency')=='usd') ? prices.usd[membership] : prices.discount_prices[membership];
         // button.button('loading');
         loadingL();
         $.post(
-            '/check-discount-paypal',
+            '/payment/check-discount-paypal',
             {
                 'voucher': voucher,
-                'currency': prices.usd ? 'USD' : prices.currency,
+                'currency': (prices.usd_require || _getParam('currency')=='usd') ? 'USD' : prices.currency,
                 'discount_code': "{{discount_code}}",
                 'lead_source': "{{lead_source|default:''}}",
                 'web_tracking_lead_source': "{{web_tracking_lead_source|default:''}}",
@@ -147,7 +155,7 @@
                 // if (!is_pay) button.button('reset');
                 if (!is_pay) stopLoadingL();
                 if (data['new_price']) {
-                    var price_showing = prices.usd ? Math.round((data['new_price'] * prices.discount_prices[membership])/ prices.usd[membership]) : data['new_price']
+                    var price_showing = (prices.usd_require || _getParam('currency')=='usd') ? Math.round((data['new_price'] * prices.discount_prices[membership])/ prices.usd[membership]) : data['new_price']
                     $('#paypal-form input[name="amount"]').val(data['new_price']);
                     // $('#paypal-form input[name="currency_code"]').val(prices.currency.toUpperCase());
                     // $("#total_pay").text(data['new_price'] + prices.currency.toUpperCase());
