@@ -641,7 +641,10 @@
         });
 
         ///
-
+        function _getParam(p) {
+            var match = RegExp('[?&]' + p + '=([^&]*)').exec(window.location.search);
+            return match && decodeURIComponent(match[1].replace(/\+/g, ' '));
+        }
         function selectPackage(package) {
             var membership = package;
             if (package === 'one_year') {
@@ -653,8 +656,8 @@
 
             $('#paypal-form input[name="item_name"]').val(membership);
             // // we using currency USD for currency not support paypal
-            $('#paypal-form input[name="amount"]').val(prices.usd ? prices.usd[membership] : prices.discount_prices[membership]);
-            $('#paypal-form input[name="currency_code"]').val(prices.usd ? 'USD' : prices.currency.toUpperCase());
+            $('#paypal-form input[name="amount"]').val((prices.usd_require || _getParam('currency')=='usd') ? prices.usd[membership] : prices.discount_prices[membership]);
+            $('#paypal-form input[name="currency_code"]').val((prices.usd_require || _getParam('currency')=='usd') ? 'USD' : prices.currency.toUpperCase());
         }
     </script>
 </body>

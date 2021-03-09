@@ -129,7 +129,7 @@ def update_usd_to_price_data(obj):
     all_discount_plan = obj['ALL_DISCOUNT_PLAN']
     for code in obj['ALL_DISCOUNT_PLAN']:
         _currency = all_discount_plan[code]['currency']
-        if _currency not in ['usd', 'jpy', 'brl', 'thb']:
+        if _currency not in settings.PAYPAL_SUPPORT_CURRENCIES:
             usd = {}
             base_usd = {}
             discount_prices = all_discount_plan[code]['discount_prices']
@@ -139,9 +139,21 @@ def update_usd_to_price_data(obj):
                 base_usd[key] = converter.convert_to_usd(base_prices[key], _currency)
             all_discount_plan[code].update({
                 'usd': usd,
-                'base_usd': base_usd
+                'base_usd': base_usd,
+                'usd_require': 'yes'
             })
-
+        elif _currency != 'usd':
+            usd = {}
+            base_usd = {}
+            discount_prices = all_discount_plan[code]['discount_prices']
+            base_prices = all_discount_plan[code]['base_prices']
+            for key in discount_prices:
+                usd[key] = converter.convert_to_usd(discount_prices[key], _currency)
+                base_usd[key] = converter.convert_to_usd(base_prices[key], _currency)
+            all_discount_plan[code].update({
+                'usd': usd,
+                'base_usd': base_usd,
+            })
 
 def update_price_data():
     global price_cache_last_time

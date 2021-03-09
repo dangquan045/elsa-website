@@ -14,6 +14,10 @@ function paypal(membership) {
     $('#apply-discount-message').text('');
     $('#apply-discount-message').hide();
 }
+function _getParam(p) {
+    var match = RegExp('[?&]' + p + '=([^&]*)').exec(window.location.search);
+    return match && decodeURIComponent(match[1].replace(/\+/g, ' '));
+}
 function check_paypal(is_pay, button) {
     // voucher = $('#discount-input').val();
     var voucher = '';
@@ -22,9 +26,9 @@ function check_paypal(is_pay, button) {
         membership = 'lifetime_membership';
         $('#paypal-form input[name="item_name"]').val(membership);
     }
-    var price = prices.usd ? prices.usd[membership] : prices.discount_prices[membership];
+    var price = (prices.usd_require || _getParam('currency')=='usd') ? prices.usd[membership] : prices.discount_prices[membership];
     $('#paypal-form input[name="amount"]').val(price);
-    $('#paypal-form input[name="currency_code"]').val(prices.usd ? 'USD' : prices.currency.toUpperCase());
+    $('#paypal-form input[name="currency_code"]').val((prices.usd_require || _getParam('currency')=='usd') ? 'USD' : prices.currency.toUpperCase());
     // button.button('loading');
     loadingL();
     var crm_id = '';
@@ -44,7 +48,7 @@ function check_paypal(is_pay, button) {
         {   
             'crm_id': crm_id,
             'voucher': voucher,
-            'currency':  prices.usd ? 'USD' : prices.currency,
+            'currency':  (prices.usd_require || _getParam('currency')=='usd') ? 'USD' : prices.currency,
             'discount_code': DISCOUNT_CODE,
             'lead_source': LEAD_SOURCE,
             'web_tracking_lead_source': web_tracking_lead_source,
@@ -57,7 +61,7 @@ function check_paypal(is_pay, button) {
             // button.button('reset');
             if (!is_pay) stopLoadingL();
             if (data['new_price']) {
-                var price_showing = prices.usd ? Math.round((data['new_price'] * prices.discount_prices[membership])/ prices.usd[membership]) : data['new_price']
+                var price_showing = (prices.usd_require || _getParam('currency')=='usd') ? Math.round((data['new_price'] * prices.discount_prices[membership])/ prices.usd[membership]) : data['new_price']
                 $('#paypal-form input[name="amount"]').val(data['new_price']);
                 // $('#paypal-form input[name="currency_code"]').val(prices.currency.toUpperCase());
                 // $("#total_pay").text(data['new_price'] + prices.currency.toUpperCase());

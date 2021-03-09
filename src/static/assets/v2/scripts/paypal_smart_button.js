@@ -25,7 +25,7 @@ try {
 function process_with_data(data, membership) {
     stopLoadingL();
     if (data['new_price']) {
-        var price_showing = prices.usd ? Math.round((data['new_price'] * prices.discount_prices[membership])/ prices.usd[membership]) : data['new_price']
+        var price_showing = (prices.usd_require || _getParam('currency')=='usd') ? Math.round((data['new_price'] * prices.discount_prices[membership])/ prices.usd[membership]) : data['new_price']
         $('#paypal-form input[name="amount"]').val(data['new_price']);
         // $('#paypal-form input[name="currency_code"]').val(prices.currency.toUpperCase());
         // $("#total_pay").text(data['new_price'] + prices.currency.toUpperCase());
@@ -56,18 +56,21 @@ function process_with_data(data, membership) {
             item_name: membership,
             item_number: `${data['discount_code']}-ELSASPEAK-${data['order_no']}`,
             value: data['new_price'],
-            currency_code: prices.usd ? 'USD' : prices.currency.toUpperCase(),
+            currency_code: (prices.usd_require || _getParam('currency')=='usd') ? 'USD' : prices.currency.toUpperCase(),
             custom_id: data['signature'],
         });
     }  
 }
-
+function _getParam(p) {
+    var match = RegExp('[?&]' + p + '=([^&]*)').exec(window.location.search);
+    return match && decodeURIComponent(match[1].replace(/\+/g, ' '));
+}
 function check_paypal() {
     // voucher = $('#discount-input').val();
     var membership = $('#paypal-form input[name="item_name"]').val();
-    var price = prices.usd ? prices.usd[membership] : prices.discount_prices[membership];
+    var price = (prices.usd_require || _getParam('currency')=='usd') ? prices.usd[membership] : prices.discount_prices[membership];
     $('#paypal-form input[name="amount"]').val(price);
-    $('#paypal-form input[name="currency_code"]').val(prices.usd ? 'USD' : prices.currency.toUpperCase());
+    $('#paypal-form input[name="currency_code"]').val((prices.usd_require || _getParam('currency')=='usd') ? 'USD' : prices.currency.toUpperCase());
     loadingL();
     var crm_id = '';
     try {
@@ -89,7 +92,7 @@ function check_paypal() {
             {   
                 'crm_id': crm_id,
                 'voucher': voucher,
-                'currency':  prices.usd ? 'USD' : prices.currency,
+                'currency':  (prices.usd_require || _getParam('currency')=='usd') ? 'USD' : prices.currency,
                 'discount_code': DISCOUNT_CODE,
                 'lead_source': LEAD_SOURCE,
                 'web_tracking_lead_source': web_tracking_lead_source,

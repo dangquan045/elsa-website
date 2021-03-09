@@ -130,7 +130,7 @@ payment.payWithPaypal = function () {
     button.button('loading');
     if (!new_price || !order_no || !signature) {
         $.post(
-            '/check-discount-paypal',
+            '/payment/check-discount-paypal',
             {
                 'voucher': $('#discount-input').val(),
                 'currency': 'usd',
