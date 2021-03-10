@@ -4,7 +4,7 @@ from django.contrib.postgres.fields import JSONField
 
 # Create your models here.
 class Influencer(models.Model):
-	country = models.CharField(max_length=2, default='EN', null=True)
+	country = models.CharField(max_length=10, default='EN', null=True)
 	influencer_id = models.CharField(max_length=100, primary_key=True)
 	paypal_id = models.CharField(max_length=100, null=True)
 	gsheet_id = models.CharField(max_length=200, null=True)
