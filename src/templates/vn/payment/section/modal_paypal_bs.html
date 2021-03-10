@@ -117,11 +117,6 @@
         $("#price").text(prices.discount_prices[membership] + prices.currency.toUpperCase());
         $("#total_pay").text(prices.discount_prices[membership] + prices.currency.toUpperCase());
 
-        $('#paypal-form input[name="item_name"]').val(membership);
-        // we using currency USD for currency not support paypal
-        $('#paypal-form input[name="amount"]').val((prices.usd_require || _getParam('currency')=='usd') ? prices.usd[membership] : prices.discount_prices[membership]);
-        $('#paypal-form input[name="currency_code"]').val((prices.usd_require || _getParam('currency')=='usd') ? 'USD' : prices.currency.toUpperCase());
-
         $('#apply-discount-message').text('');
         $('#apply-discount-message').hide();
         $("#js-elsa-upgrade").modal("show")
@@ -130,6 +125,7 @@
         var match = RegExp('[?&]' + p + '=([^&]*)').exec(window.location.search);
         return match && decodeURIComponent(match[1].replace(/\+/g, ' '));
     }
+    var checked_membership;
     function check_paypal(is_pay, button) {
         voucher = $('#discount-input').val();
         membership = $('#paypal-form input[name="item_name"]').val();
@@ -162,6 +158,11 @@
                     $("#total_pay").text(price_showing + prices.currency.toUpperCase());
                     $('#paypal-form input[name="item_number"]').val(`${data['discount_code']}-ELSASPEAK-${data['order_no']}`);
                     $('#paypal-form input[name="custom"]').val(data['signature']);
+                    checked_membership = membership;
+                    $('#paypal-form input[name="item_name"]').val(membership);
+                    // we using currency USD for currency not support paypal
+                    $('#paypal-form input[name="amount"]').val((prices.usd_require || _getParam('currency')=='usd') ? prices.usd[membership] : prices.discount_prices[membership]);
+                    $('#paypal-form input[name="currency_code"]').val((prices.usd_require || _getParam('currency')=='usd') ? 'USD' : prices.currency.toUpperCase());
                 }
                 if (voucher) {
                     if (data['is_valid']) {
@@ -182,10 +183,13 @@
                     }
                 }
                 if (data['signature'] && data['order_no'] && data['new_price'] && data['message'] != 'Bad price') {
+                    checked_membership = membership;
                     if (is_pay) {
                         $("#paypal-form").submit();
                     }
-                }  
+                } else {
+                    alert('[Error] Please try again. We are really sorry for this inconvenience')
+                }
             }
         );
     }
@@ -198,6 +202,9 @@
     $('#submit-paypal').on('click', function(e) {
         e.preventDefault();
         if (!$('#paypal-form input[name="custom"]').val() || !$('#paypal-form input[name="item_number"]').val()){
+            check_paypal(true, $( this ));
+        } else if (checked_membership != membership) { // detect membership change
+            // Mar 10 2021 [BUG] (Louis): if the last check_paypal did not submit form -> user change package -> do not call check_paypal again and  submit form with wrong data
             check_paypal(true, $( this ));
         } else {
             $("#paypal-form").submit();

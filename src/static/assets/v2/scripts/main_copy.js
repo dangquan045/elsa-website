@@ -1,15 +1,15 @@
 "use strict";
-function paypal(membership) {
-    if (!membership) {
-        membership = 'lifetime_membership';
-    }
-    $("#name_membership").text(order_description?order_description[membership]:membership);
-    $("#price").text(prices.discount_prices[membership] + prices.currency.toUpperCase());
-    $("#total_pay").text(prices.discount_prices[membership] + prices.currency.toUpperCase());
+var membership_, checked_membership;
 
-    $('#paypal-form input[name="item_name"]').val(membership);
-    $('#paypal-form input[name="amount"]').val(prices.discount_prices[membership]);
-    $('#paypal-form input[name="currency_code"]').val(prices.currency.toUpperCase());
+function paypal(_membership) {
+    console.log('xxx: ' + _membership)
+    membership_ = _membership
+    if (!membership_) {
+        membership_ = 'lifetime_membership';
+    }
+    $("#name_membership").text(order_description?order_description[membership_]:membership_);
+    $("#price").text(prices.discount_prices[membership_] + prices.currency.toUpperCase());
+    $("#total_pay").text(prices.discount_prices[membership_] + prices.currency.toUpperCase());
 
     $('#apply-discount-message').text('');
     $('#apply-discount-message').hide();
@@ -21,15 +21,7 @@ function _getParam(p) {
 function check_paypal(is_pay, button) {
     // voucher = $('#discount-input').val();
     var voucher = '';
-    let membership = $('#paypal-form input[name="item_name"]').val();
-    if (!membership) {
-        membership = 'lifetime_membership';
-        $('#paypal-form input[name="item_name"]').val(membership);
-    }
-    var price = (prices.usd_require || _getParam('currency')=='usd') ? prices.usd[membership] : prices.discount_prices[membership];
-    $('#paypal-form input[name="amount"]').val(price);
-    $('#paypal-form input[name="currency_code"]').val((prices.usd_require || _getParam('currency')=='usd') ? 'USD' : prices.currency.toUpperCase());
-    // button.button('loading');
+    var price = (prices.usd_require || _getParam('currency')=='usd') ? prices.usd[membership_] : prices.discount_prices[membership_];
     loadingL();
     var crm_id = '';
     try {
@@ -52,7 +44,7 @@ function check_paypal(is_pay, button) {
             'discount_code': DISCOUNT_CODE,
             'lead_source': LEAD_SOURCE,
             'web_tracking_lead_source': web_tracking_lead_source,
-            'membership': membership,
+            'membership': membership_,
             'price': price,
             'method': 'paypal'
         },
@@ -61,13 +53,16 @@ function check_paypal(is_pay, button) {
             // button.button('reset');
             if (!is_pay) stopLoadingL();
             if (data['new_price']) {
-                var price_showing = (prices.usd_require || _getParam('currency')=='usd') ? Math.round((data['new_price'] * prices.discount_prices[membership])/ prices.usd[membership]) : data['new_price']
+                var price_showing = (prices.usd_require || _getParam('currency')=='usd') ? Math.round((data['new_price'] * prices.discount_prices[membership_])/ prices.usd[membership_]) : data['new_price']
+                var currency = (prices.usd_require || _getParam('currency')=='usd') ? 'USD' : prices.currency.toUpperCase()
                 $('#paypal-form input[name="amount"]').val(data['new_price']);
-                // $('#paypal-form input[name="currency_code"]').val(prices.currency.toUpperCase());
-                // $("#total_pay").text(data['new_price'] + prices.currency.toUpperCase());
+                $('#paypal-form input[name="currency_code"]').val(currency);
+                $("#total_pay").text(price_showing + currency);
                 $("#total_pay").text(price_showing + prices.currency.toUpperCase());
                 $('#paypal-form input[name="item_number"]').val(`${data['discount_code']}-ELSASPEAK-${data['order_no']}`);
                 $('#paypal-form input[name="custom"]').val(data['signature']);
+                checked_membership = membership_;
+                $('#paypal-form input[name="item_name"]').val(membership_);
             }
             if (voucher) {
                 if (data['is_valid']) {
@@ -88,6 +83,7 @@ function check_paypal(is_pay, button) {
                 }
             }
             if (data['signature'] && data['order_no'] && data['new_price'] && data['message'] != 'Bad price') {
+                checked_membership = membership_;
                 if (is_pay) {
                     $("#paypal-form").submit();
                 }
@@ -110,10 +106,8 @@ var showModal = function(){
 
 $("document").ready(function(){
     $('#js-elsa-upgrade').on('shown.bs.modal', function() {
-        let membership = $('#paypal-form input[name="item_name"]').val();
-        if (!membership) {
-            membership = $('.item.active').data('type');
-            $('#paypal-form input[name="item_name"]').val(membership);
+        if (!membership_) {
+            membership_ = $('.item.active').data('type');
         }
     });
     $(".js-copy").on("click",function(e){
@@ -140,7 +134,6 @@ $("document").ready(function(){
     }),
     $("#elsa-paypal").on("click",function(){
         check_paypal(true, $(this));
-        // $("#paypal-form").submit()
     }),
     $(".select-plan").on("click",showModal),
     $(".btn-download").on("click",function(){
@@ -156,6 +149,9 @@ $("document").ready(function(){
     $('#submit-paypal').on('click', function(e) {
         e.preventDefault();
         if (!$('#paypal-form input[name="custom"]').val() || !$('#paypal-form input[name="item_number"]').val()){
+            check_paypal(true, $( this ));
+        } else if (checked_membership != membership_) { // detect membership change
+            // Mar 10 2021 [BUG] (Louis): if the last check_paypal did not submit form -> user change package -> do not call check_paypal again and  submit form with wrong data
             check_paypal(true, $( this ));
         } else {
             $("#paypal-form").submit();

@@ -492,6 +492,8 @@ class PayPal(NewPayPal):
         except Exception as e:
             pass
 
+        if paypal_data.get('custom'):
+            return self.new_api(request, paypal_data)
         item_number = request.GET.get('item_number')
         if not item_number:
             logger.warning(f'Paypal return url without item_number {request.GET.dict()}')

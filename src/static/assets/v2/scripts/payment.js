@@ -297,9 +297,10 @@ payment.changePlan = function (plan) {
 	$('#js-elsa-plan').find('.item.active').removeClass('active');
 	$('div[data-type=' + plan + ']').addClass('active');
 	$('#paypal-form input[name="os0"]').val(plan);
-	$('#paypal-form input[name="item_name"]').val(plan);
+	// $('#paypal-form input[name="item_name"]').val(plan);
 	payment.package = plan;
-	payment.changeMethod(plan)
+	payment.changeMethod(plan);
+	paypal(plan)
 }
 
 payment.submitPaypal = function () {
@@ -309,11 +310,7 @@ payment.submitPaypal = function () {
 		console.log("submit payapl called");
 		$('#paypal-form').submit();
 	} else {
-		if (!$('#paypal-form input[name="custom"]').val() || !$('#paypal-form input[name="item_number"]').val()){
-			check_paypal(true, $( this ));
-		} else {
-			$("#paypal-form").submit();
-		}
+		check_paypal(true, $( this ));
 	}
 	
 }
