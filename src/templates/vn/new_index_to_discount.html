@@ -172,7 +172,8 @@
 		<div class="container" >
 			<div class="row justify-content-center">
 				<div class="form-holder col-md-10 col-md-offset-1 col-xs-12">
-						<form id="payment-form" action="{{payment_url|default:'/payment/new-payment'}}" method="POST" style="margin-top: -260px">
+					<form id="payment-form" action="{{payment_url|default:'/payment/new-payment'}}" method="POST" style="margin-top: -260px">
+						{% if not extra_info or not extra_info.hide_countdown %}
 						<div class="row" style="margin-bottom: 10px;">
 							<div class="col-md-12 col-xs-12 pull-right text-center">
 								<center>
@@ -182,6 +183,7 @@
 																<div id="countdown"></div>
 							</div>
 						</div>
+						{% endif %}
 						<!-- EDIT FROM HERE -->
 						<div class="row" style="margin-top: 30px;">
 							<div class="col-md-12 col-xs-12 formbox">

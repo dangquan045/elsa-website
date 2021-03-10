@@ -14,8 +14,10 @@ import logging
 
 class InfluencerView(BaseLandingView):
     influencers_by_country_templates = {
+        'VN': 'pages/misslan_template.html',
         'VI': 'pages/misslan_template.html',
         'JA': 'promo_campaigns/japan_template_newprice.html',
+        'JP': 'promo_campaigns/japan_template_newprice.html',
         'IN': 'promo_campaigns/india_template_ninety_percent_one_year.html',  # India
         'EN': 'promo_campaigns/english_template_newprice.html',  # Global
         'ID': 'promo_campaigns/indonesia_template.html'  # Indoneisa
