@@ -157,7 +157,7 @@ payment.payWithPaypal = function () {
                 }
             }
         );
-    } else {
+    } else {  // call api check discount already
         $('#paypal-form').submit();
     }
 }

@@ -78,7 +78,7 @@ class Converter:
                 raise ValueError('Currency rate is not exist')
 
         resp_currency = float(_currency_ratio['quotes'][f"USD{currency}"])
-        logger.info(f'using rate USD{currency} at {resp_currency}')
+        # logger.info(f'using rate USD{currency} at {resp_currency}')
         return resp_currency
 
     def convert_currency(self, amount, ratio, decimal=2):
