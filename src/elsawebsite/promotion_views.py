@@ -62,20 +62,20 @@ class TestAppSpecial(View):
         })
 
 
-class AppSpecialVN(View):
-    def get(self, request):
-        page_template = 'promo_campaigns/new_holiday_vn_template.html'
-        return render(request, page_template, {
-            'pixel_id': "1932551870109661",
-            'deal_name': "App Special",
-            'discount_code': "APPVI",
-            'online_code': "APPVI",
-            'paypal_code': "VF6DFYDBH2M8Q",
-            'special_bogo_display': 'none !important;',
-            'facebook_ids': facebook_ids(),
-            'elsa_info': ELSA_INFO,
-            'environ': settings.ENVIRON,
-        })
+# class AppSpecialVN(View):
+#     def get(self, request):
+#         page_template = 'promo_campaigns/new_holiday_vn_template.html'
+#         return render(request, page_template, {
+#             'pixel_id': "1932551870109661",
+#             'deal_name': "App Special",
+#             'discount_code': "APPVI",
+#             'online_code': "APPVI",
+#             'paypal_code': "VF6DFYDBH2M8Q",
+#             'special_bogo_display': 'none !important;',
+#             'facebook_ids': facebook_ids(),
+#             'elsa_info': ELSA_INFO,
+#             'environ': settings.ENVIRON,
+#         })
 
 
 class AppSpecialCd3(View):
@@ -437,6 +437,11 @@ class AppSpecialEN(ElsaProView):
     deal_name = "App Special"
     country = ''
     web_tracking_lead_source = 'AppSpecial'
+
+
+class AppSpecialVN(AppSpecialEN):
+    specified_country = 'VN'
+    specified_language = 'vi'
 
 
 class HolidaySpecial(ElsaProView):
