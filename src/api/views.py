@@ -55,6 +55,7 @@ import logging
 import requests
 from elsawebsite.elsa_dw.facebook.ads.postback_events import postback_data_to_facebook_pixels
 from zohoelsa.models import LeadsGlobal
+
 PAYPAL_METHOD = settings.PAYPAL_METHOD
 logger = logging.getLogger(__name__)
 
@@ -99,6 +100,7 @@ class ZohoCODStageChange(SmsService):
     """
     Update sms payment status whenever Stage change
     """
+
     @staticmethod
     def update_by_create_api(deal_id, shipment_object=None):
         name, email, phone, membership, crm_id, stage = zoho.get_data_from_deal(deal_id)
@@ -233,7 +235,7 @@ class FPTGetCode(ZohoCODStageChange):
 
         elif membership_param == 'one_month_credit':
             subprefix = '1M'
-        
+
         elif membership_param == 'two_years_credit':
             subprefix = '2Y'
 
@@ -390,7 +392,7 @@ class SMSFreeCode(SmsService):
     def return_log(data, msg, status):
         logger.warning(f'SMSFreeCode fail case: data: {data} reason: {msg}')
         return HttpResponse(json.dumps(
-                    {"msg": msg}), content_type='application/json', status=status)
+            {"msg": msg}), content_type='application/json', status=status)
 
     def post(self, request):
         logger.info(f'SMSFreeCode: {request.body}')
@@ -476,20 +478,20 @@ class LocationProvinceView(View):
         list_province = LCProvinceModel.objects.filter(country_code=country)
         if search != '':
             list_province = list_province.filter(province_name__contains=search)
-        
+
         if len(list_province) == 0:
             return HttpResponse(json.dumps({
                 'resp': [],
                 'messages': f'Not found'
             }), content_type='application/json', status=200)
-        
+
         data = []
         for province in list_province:
             data.append({
                 'id': province.id,
                 'text': province.province_name
             })
-        
+
         return HttpResponse(json.dumps({
             'resp': data,
             'messsages': 'Successfully'
@@ -520,20 +522,20 @@ class LocationDistrictView(View):
         )
         if search != '':
             list_district = list_district.filter(district_name__contains=search)
-            
+
         if len(list_district) == 0:
             return HttpResponse(json.dumps({
                 'resp': [],
                 'messages': f'Not found'
             }), content_type='application/json', status=200)
-        
+
         data = []
         for district in list_district:
             data.append({
                 'id': district.id,
                 'text': district.district_name
             })
-        
+
         return HttpResponse(json.dumps({
             'resp': data,
             'messsages': 'Successfully'
@@ -573,14 +575,14 @@ class LocationWardView(View):
                 'resp': [],
                 'messages': f'Not found'
             }), content_type='application/json', status=200)
-        
+
         data = []
         for ward in list_ward:
             data.append({
                 'id': ward.id,
                 'text': ward.commune_name
             })
-        
+
         return HttpResponse(json.dumps({
             'resp': data,
             'messsages': 'Successfully'
@@ -702,7 +704,7 @@ class LandingPageB2BView(View):
             text_content = plaintext.render(email_fill_dict)
             html_content = htmly.render(email_fill_dict)
             email.send_mail_v2_async(
-                [ self.receiver_email ], self.email_subject, text_content, html_content
+                [self.receiver_email], self.email_subject, text_content, html_content
             )
 
         json_resp = {
@@ -736,6 +738,25 @@ class GetPrice(View):
             return HttpResponse(json.dumps({
                 'download': f"{str(e)}",
             }), content_type='application/json', status=500)
+
+
+class GetPriceByCode(View):
+    def get(self, request):
+        obj = {}
+        try:
+            from elsawebsite.utils.s3 import price
+            data = price()
+            codes = request.GET.get('code')
+            for code in codes.split(','):
+                if code in data['ALL_DISCOUNT_PLAN']:
+                    obj[code] = data['ALL_DISCOUNT_PLAN'][code]
+            return HttpResponse(json.dumps({
+                'data': obj,
+            }), content_type='application/json', status=200)
+        except Exception as e:
+            return HttpResponse(json.dumps({
+                'data': obj,
+            }), content_type='application/json', status=200)
 
 
 class PhoneVerification(BaseView):
@@ -856,7 +877,7 @@ class CheckPaypal(NewPayPal):
                                     f'<h3 style="color: red;">{tx}: Sorry, we can not find the data for this transaction</h3>'
                                     f'<p><b>If her payment was successful</b> please input more information to rerun the case:</p>'
                                     f'{self.post_form.format(transaction_id=transaction_id)}'
-                                   )
+                                    )
                 return HttpResponse(template.render(RequestContext(request)))
 
     def post(self, request):
@@ -910,9 +931,9 @@ class CheckPaypal(NewPayPal):
         }
         method = PAYPAL_METHOD
         voucher_list = self.success_payment(tx, crm_id, _type, customer_name, customer_country, customer_email, phone,
-                                 lead_source, discount_code, price_reducing_code, membership, quantity,
-                                 amt, currency,
-                                 device, method, payment_info)
+                                            lead_source, discount_code, price_reducing_code, membership, quantity,
+                                            amt, currency,
+                                            device, method, payment_info)
         # ------------------------------------------------------------------------------------
         data_lead_global = {}
         query_dict = {}
