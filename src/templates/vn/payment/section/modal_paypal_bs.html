@@ -90,8 +90,9 @@
         }
         
     }
+    var membership, checked_membership;
     function paypal(package) {
-        var membership = package;
+        membership = package;
         if(package === 'one_year'){
             membership = 'one_year_credit';
         } else if(package === 'six_months'){
@@ -125,10 +126,9 @@
         var match = RegExp('[?&]' + p + '=([^&]*)').exec(window.location.search);
         return match && decodeURIComponent(match[1].replace(/\+/g, ' '));
     }
-    var checked_membership;
+    
     function check_paypal(is_pay, button) {
         voucher = $('#discount-input').val();
-        membership = $('#paypal-form input[name="item_name"]').val();
         // price = parseFloat($('#paypal-form input[name="amount"]').val())
         price = (prices.usd_require || _getParam('currency')=='usd') ? prices.usd[membership] : prices.discount_prices[membership];
         // button.button('loading');

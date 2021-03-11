@@ -45,7 +45,7 @@ class Converter:
         if currency == 'usd':
             return amount
         ratio = self.get_usd_ratio(currency=currency)
-        print('-ratio', ratio)
+        # print('-ratio', ratio)
         return self.convert_currency(amount, ratio, decimal=2)
 
     def convert_usd_to_vnd(self, amount):

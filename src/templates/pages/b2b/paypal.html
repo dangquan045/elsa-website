@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<title>Paypal</title>
+	<link rel="stylesheet" href="">
+</head>
+<body>
+	<div id="paypal-button-container"></div>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
+	<script src="https://www.paypal.com/sdk/js?client-id=AXE598NzUedLXAmIdf6ok4Exn5FHsNUW9CRdI5VZvkFqUe4dLcd2qPCVWefdWjjuXXTwUaKvAfcaA-Vd&merchant-id=C7ES26HTEK8L2&currency=USD&debug=false&locale=en_US"></script>
+	<script>
+		const DISCOUNT_CODE = 'B2B';
+        const api = '/api/b2b/paypal'
+		var ButtonComponent;
+		// var locale = 'en-US';
+		function process_with_data(data, memberships) {
+		    // stop loading;
+		    if (data['signature'] && data['order_no'] && data['new_price'] && data['message'] != 'Bad price') {
+		        initPayPalButton({
+                    order_no: data['order_no'],
+		            memberships: memberships,
+		            item_number: `${data['discount_code']}-ELSASPEAK-${data['order_no']}`,
+		            value: data['new_price'],
+		            currency_code: data['currency'],
+		            custom_id: data['signature'],
+		            invoice_id: data['order_no'],
+                    item_name: 'ELSA for Organisation',
+		        });
+		    }  
+		}
+
+		function check_paypal() {
+			// loading;
+		    var price = 10;
+		    var currency = 'USD';
+		    var order_no = '1234556';
+		    var memberships = {
+                'lifetime_membership': 5,
+                'one_year_credit': 5
+		    }
+		    $.post(
+	            api,
+	            {   
+	                'discount_code': DISCOUNT_CODE,
+	                'memberships': JSON.stringify(memberships),
+	                'price': price,
+	                'currency':  currency,
+	     			'order_no': order_no	
+	            },
+	            function(data, status, xhr) {
+	            	if (data.message == 'ok') {
+	            		process_with_data(data, memberships);
+	            	} else {
+	            		alert('[Error] Please try again. We are really sorry for this inconvenience')
+	            	}
+	                
+	            }
+	        );
+		    // let data = {
+		    //  	discount_code: DISCOUNT_CODE,
+		    //  	order_no: '123456',
+		    //  	new_price: 10,
+		    //  	currency: 'USD',
+		    //  	signature: '1234567890',
+		    //  	message: 'ok',
+		    // };
+
+		}
+		function initPayPalButton(check_data) {
+		    if (ButtonComponent) ButtonComponent.close();
+		    ButtonComponent = paypal.Buttons({
+		    	style: {
+				    // layout:  'horizontal', //'vertical',
+				    layout:  'vertical',
+				    // color:   'white', //'blue',
+				    color: 'blue',
+				    // shape:   'rect', // 'pill'
+				    shape: 'pill',
+				    label:   'paypal',
+				    // size: {
+				    // 	height: 50
+				    // }
+				},
+		        createOrder: function(data, actions) {
+		            // stop loading;
+		            return actions.order.create({
+		                purchase_units: [{
+		                    name: check_data.item_name,
+		                    sku: check_data.item_number,
+		                    amount: {
+		                        value: check_data.value,
+		                        currency_code: check_data.currency_code,
+		                        breakdown: {
+		                            item_total: {
+		                                value: check_data.value,
+		                                currency_code: check_data.currency_code,
+		                            },
+		                        }
+		                    },
+		                    // reference_id: '123456', //256 Required for multiple purchase units when you must update the order through PATCH
+		                    custom_id: check_data.custom_id, //127 (payee only)
+		                    invoice_id: check_data.invoice_id, //127 (for both payee and payer),
+		                    // description: '345678',
+		                    // soft_descriptor: '456789',
+		                    // payment_instruction: '',
+		                    items: [{
+		                        name: check_data.item_name,
+		                        unit_amount: {
+		                            value: check_data.value,
+		                            currency_code: check_data.currency_code,
+		                        },
+		                        quantity: 1,
+		                        sku: check_data.item_number,
+		                        // description: '',
+		                    }],
+		                }],
+		                application_context: {
+		                    // locale: locale || 'en-VN',
+		                    landing_page: 'BILLING', //LOGIN, BILLING, NO_PREFERENCE
+		                    shipping_preference: 'NO_SHIPPING', //GET_FROM_FILE, NO_SHIPPING, SET_PROVIDED_ADDRESS
+		                    return_url: `${document.location.origin}/payment/paypal1`,
+		                    cancel_url: document.URL,
+		                    user_action: 'PAY_NOW',
+		                    payment_method: {
+		                        payee_preferred: 'IMMEDIATE_PAYMENT_REQUIRED'
+		                    },// Customize button (optional)
+		                }
+		            });
+		        },
+		        onApprove: function(data, actions) {
+		            console.log(data, actions);
+		            // loading;
+		            return actions.order.capture().then(function(details) {
+		                // alert('Transaction completed by ' + details.payer.name.given_name + '!');
+		                location.href = `${api}?order_no=${check_data.order_no}&transaction_id=${details.purchase_units[0].payments.captures[0].id}`;
+		            });
+		        },
+
+		        onError: function(err) {
+		            alert(err);
+		        }
+		    })
+		    ButtonComponent.render('#paypal-button-container');
+		}
+	</script>
+</body>
+</html>
