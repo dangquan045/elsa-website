@@ -13,6 +13,7 @@ from tinydb import TinyDB, Query
 from elsawebsite import settings
 from elsawebsite.elsa_dw.facebook.ads.ads_info import FacebookAdsInfo
 from elsawebsite.elsa_dw.zoho.commons.scheduler import sched
+from elsawebsite.utils import email
 
 logger = logging.getLogger(__name__)
 server_env = "DEV" if settings.ENVIRON == "DEV" or os.getenv("IS_GITLAB_CI") else "PROD"
@@ -155,7 +156,10 @@ def save_maillist_to_db():
             logger.warning(f"Scheduler.save_maillist_to_db stopped. Because only run on PROD, current is {server_env}")
     except socket.error:
         logging.info(f"Scheduler.zoho_token_updater already started, PID {os.getpid()} DO NOTHING")
-
+    except Exception as e:
+        email.send_mail_async(['tomia@elsanow.io'], 'save_maillist_to_db', f'{e}')
+        logging.exception('save_maillist_to_db')
+        pass
 
 def is_disposable(e):
     query = Query()
