@@ -131,13 +131,13 @@
         voucher = $('#discount-input').val();
         // price = parseFloat($('#paypal-form input[name="amount"]').val())
         price = (prices.usd_require || _getParam('currency')=='usd') ? prices.usd[membership] : prices.discount_prices[membership];
-        // button.button('loading');
+        var _currency = (prices.usd_require || _getParam('currency')=='usd') ? 'USD' : prices.currency;
         loadingL();
         $.post(
             '/payment/check-discount-paypal',
             {
                 'voucher': voucher,
-                'currency': (prices.usd_require || _getParam('currency')=='usd') ? 'USD' : prices.currency,
+                'currency': _currency,
                 'discount_code': "{{discount_code}}",
                 'lead_source': "{{lead_source|default:''}}",
                 'web_tracking_lead_source': "{{web_tracking_lead_source|default:''}}",
@@ -151,18 +151,16 @@
                 // if (!is_pay) button.button('reset');
                 if (!is_pay) stopLoadingL();
                 if (data['new_price']) {
-                    var price_showing = (prices.usd_require || _getParam('currency')=='usd') ? Math.round((data['new_price'] * prices.discount_prices[membership])/ prices.usd[membership]) : data['new_price']
+                    var price_showing = _currency=='USD' ? Math.round((data['new_price'] * prices.discount_prices[membership])/ prices.usd[membership]) : data['new_price']
                     $('#paypal-form input[name="amount"]').val(data['new_price']);
-                    // $('#paypal-form input[name="currency_code"]').val(prices.currency.toUpperCase());
-                    // $("#total_pay").text(data['new_price'] + prices.currency.toUpperCase());
+
                     $("#total_pay").text(price_showing + prices.currency.toUpperCase());
                     $('#paypal-form input[name="item_number"]').val(`${data['discount_code']}-ELSASPEAK-${data['order_no']}`);
                     $('#paypal-form input[name="custom"]').val(data['signature']);
                     checked_membership = membership;
                     $('#paypal-form input[name="item_name"]').val(membership);
                     // we using currency USD for currency not support paypal
-                    $('#paypal-form input[name="amount"]').val((prices.usd_require || _getParam('currency')=='usd') ? prices.usd[membership] : prices.discount_prices[membership]);
-                    $('#paypal-form input[name="currency_code"]').val((prices.usd_require || _getParam('currency')=='usd') ? 'USD' : prices.currency.toUpperCase());
+                    $('#paypal-form input[name="currency_code"]').val(_currency.toUpperCase());
                 }
                 if (voucher) {
                     if (data['is_valid']) {
@@ -188,6 +186,7 @@
                         $("#paypal-form").submit();
                     }
                 } else {
+                    if (!voucher)
                     alert('[Error] Please try again. We are really sorry for this inconvenience')
                 }
             }
