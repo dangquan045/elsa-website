@@ -22,6 +22,7 @@ function check_paypal(is_pay, button) {
     // voucher = $('#discount-input').val();
     var voucher = '';
     var price = (prices.usd_require || _getParam('currency')=='usd') ? prices.usd[membership_] : prices.discount_prices[membership_];
+    var _currency = (prices.usd_require || _getParam('currency')=='usd') ? 'USD' : prices.currency;
     loadingL();
     var crm_id = '';
     try {
@@ -40,7 +41,7 @@ function check_paypal(is_pay, button) {
         {   
             'crm_id': crm_id,
             'voucher': voucher,
-            'currency':  (prices.usd_require || _getParam('currency')=='usd') ? 'USD' : prices.currency,
+            'currency':  _currency,
             'discount_code': DISCOUNT_CODE,
             'lead_source': LEAD_SOURCE,
             'web_tracking_lead_source': web_tracking_lead_source,
@@ -53,12 +54,9 @@ function check_paypal(is_pay, button) {
             // button.button('reset');
             if (!is_pay) stopLoadingL();
             if (data['new_price']) {
-                var price_showing = (prices.usd_require || _getParam('currency')=='usd') ? Math.round((data['new_price'] * prices.discount_prices[membership_])/ prices.usd[membership_]) : data['new_price']
-                var currency = (prices.usd_require || _getParam('currency')=='usd') ? 'USD' : prices.currency.toUpperCase()
                 $('#paypal-form input[name="amount"]').val(data['new_price']);
-                $('#paypal-form input[name="currency_code"]').val(currency);
-                $("#total_pay").text(price_showing + currency);
-                $("#total_pay").text(price_showing + prices.currency.toUpperCase());
+                $('#paypal-form input[name="currency_code"]').val(_currency.toUpperCase());
+                $("#total_pay").text(data['new_price'] + _currency.toUpperCase());
                 $('#paypal-form input[name="item_number"]').val(`${data['discount_code']}-ELSASPEAK-${data['order_no']}`);
                 $('#paypal-form input[name="custom"]').val(data['signature']);
                 checked_membership = membership_;

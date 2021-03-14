@@ -23,8 +23,8 @@ try {
 function process_with_data(data, _membership_) {
     stopLoadingL();
     if (data['new_price']) {
-        var price_showing = (prices.usd_require || _getParam('currency')=='usd') ? Math.round((data['new_price'] * prices.discount_prices[_membership_])/ prices.usd[_membership_]) : data['new_price']
         var currency = (prices.usd_require || _getParam('currency')=='usd') ? 'USD' : prices.currency.toUpperCase()
+        var price_showing = currency=='USD' ? Math.round((data['new_price'] * prices.discount_prices[_membership_])/ prices.usd[_membership_]) : data['new_price']
         $('#paypal-form input[name="amount"]').val(data['new_price']);
         $('#paypal-form input[name="currency_code"]').val(currency);
         $("#total_pay").text(price_showing + currency);
