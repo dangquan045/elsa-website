@@ -654,10 +654,11 @@ class LandingPageB2BView(View):
         name = json_data["name"]
         organization_name = json_data["organization_name"]
         phone_number = json_data["phone_number"]
-        job_title = json_data["job_title"]
-        note = json_data["note"]
+        job_title = json_data["job_title"] or 'optional'
+        note = json_data["note"] or 'hello'
         submitted_time = datetime.utcnow()
-
+        expected_number_of_learner = json_data.get('expected_number_of_learner', 0)
+        company_size = json_data.get('organization_size', 0)
         # ads params
         search = request.POST.get('search', self.get_referrer(request))
         query_dict = self.search_to_json(search)
@@ -669,6 +670,10 @@ class LandingPageB2BView(View):
         ads_kwargs = {key: query_dict.get(key, "") for key in ads_params}
         hubspot = HubSpotTool()
         company_obj = None
+        ads_kwargs.update({
+            "expected_number_of_learner": expected_number_of_learner,
+            "numberofemployees": company_size
+        })
         try:
             company_obj = hubspot.create_new_company_and_contact(
                 company_name=organization_name,
@@ -695,6 +700,8 @@ class LandingPageB2BView(View):
                 "submission_datetime_str": submitted_time.strftime("%b %d, %Y - %H:%M %p UTC"),
                 "company_name": organization_name,
                 "contact_name": name,
+                "expected_number_of_learner": expected_number_of_learner,
+                "company_size": company_size,
                 "job_title": job_title,
                 "contact_email": contact_email,
                 "contact_phone_number": phone_number,

@@ -110,6 +110,7 @@ class HubSpotTool:
                         "lastname": last_name,
                         "mobilephone": client_phone_number,
                         "jobtitle": job_title,
+                        "message": note,
                     }
                 }
             )
