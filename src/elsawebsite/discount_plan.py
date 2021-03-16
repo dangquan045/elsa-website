@@ -105,13 +105,15 @@ class DiscountFirst:
         if not self.plan['discount_prices'].get(membership):
             logging.warning(f'Missing membership {membership} on {self.plan} | '
                             f'{self.input_discount_code} {self.discount_code}')
+            raise ValueError(f'Missing price for {membership} {self.input_discount_code} {self.discount_code}')
+        # TODO: using default code for missing membership
         return {
             'currency': self.plan['currency'],
             'membership': membership,
             'order_description': order_description,
-            'base_price': self.plan['base_prices'].get(membership, 0),
-            'discount_percent': self.plan['discount_percent'].get(membership, '0'),
-            'discount_price': self.plan['discount_prices'].get(membership, 0),
+            'base_price': self.plan['base_prices'][membership],
+            'discount_percent': self.plan['discount_percent'][membership],
+            'discount_price': self.plan['discount_prices'][membership],
             'order_description_short': ORDER_DESCRIPTION_SHORT.get(lang, ORDER_DESCRIPTION_SHORT['en'])[membership],
             'usd': self.plan.get('usd', {}).get(membership, 0),
             'base_usd': self.plan.get('base_usd', {}).get(membership, 0),
