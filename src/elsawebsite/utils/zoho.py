@@ -727,13 +727,14 @@ def search_failed_deal(phone, deal_id):
     try:
         crm_client = crm_client_handler()
         fields = ['Deal_Name', 'Phone_number', 'Email', 'Package_sold', 'Stage', 'Payment_method', 'Owner']
-        response = crm_client.DEALS.search_deal(phone=phone)
+        response = crm_client.DEALS.search_deal(phone=phone, fields=fields)
         if response.status_code == 200:
             response_json = json.loads(response.text)
             if response_json['info']['count'] > 1:
                 closed_lost_count = 0
                 deal_name = ''
                 deal_owner_email = ''
+                deal_phone = ''
                 for i in response_json['data']:
                     if i['Stage'] in ['Duplicated', 'Closed Lost']:
                         closed_lost_count += 1
@@ -752,16 +753,17 @@ def search_failed_deal(phone, deal_id):
                     to_emails = ('logistics@elsanow.io', deal_owner_email)
                     pf.send_email_async(subject_email, content_email, from_email, to_emails)
                     # Save records to spreadsheet
-                    deal_phone = response_json['data']['Phone_number']
-                    deal_email = response_json['data']['Email']
-                    package_sold = response_json['data']['Package_sold']
-                    deal_owner_name = response_json['data']['Owner']['name']
+                    deal_phone = response_json['data'][0]['Phone_number']
+                    deal_email = response_json['data'][0]['Email']
+                    package_sold = response_json['data'][0]['Package_sold']
+                    deal_owner_name = response_json['data'][0]['Owner']['name']
                     zoho_helpers.write_blacklist_deal_to_spreadhseet(deal_id, deal_name, deal_phone, deal_email, package_sold,
                                                                      deal_owner_name, closed_lost_count)
         else:
             logger.error(f"search_failed_deal::: Get an error when search Deal, record {deal_id}, response {response}")
 
     except Exception as ex:
+        logger.error(ex)
         raise ex
 
 
