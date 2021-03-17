@@ -281,7 +281,7 @@
 </head>
 
 <body class="" cz-shortcut-listen="true">
-    <section class="elsa-section text-center discount-banner" style="background:#f2bb4d; padding: 20px; color: white;">
+    <section class="elsa-section text-center discount-banner" style="background:{{extra_info.top_bar_color|default:'#f2bb4d'}}; padding: 20px; color: white;">
         <h4 class="promotion-text" style="margin: 0 !important;">
             {%if campaign_text %}
             {{campaign_text.banner_sub_title|safe}}<br>{{campaign_text.banner_title|safe}}
