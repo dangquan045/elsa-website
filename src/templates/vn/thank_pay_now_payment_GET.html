@@ -15,7 +15,8 @@
 
 	<link rel="stylesheet" href="{% static "assets/v2/styles/style.css" %}">
 	<link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
-
+	{% include "vn/payment/section/gtag_part_1.html" %}
+	{% include "vn/payment/facebook_pixel_track_method.html" %}
 </head>
 
 <body class="">
@@ -30,69 +31,7 @@
 {% else %}
 
 {% endif %}
-<footer class="elsa-footer">
-		<div class="footer-info">
-				<div class="container">
-						<div class="row">
-								<div class="col-12 col-lg-2 col-xl-3 footer-block footer-logo-block">
-										<img src="{% static "assets/v2/images/logo.png" %}" alt="Elsa Speak AI" class="elsa-footer-logo">
-								</div>
-								<div class="col-12 col-sm-6 col-md-6 col-lg-3 footer-block">
-										<div class="title text-uppercase font-weight-semibold">
-												Elsa Speak
-										</div>
-										<div class="content">
-												<p>121 Day Street, San Francisco, CA 94131</p>
-										</div>
-								</div>
-								<div class="col-12 col-sm-6 col-md-6 col-lg-6 footer-block">
-										<div class="title text-uppercase font-weight-semibold">
-												Hỗ trợ
-										</div>
-										<div class="content">
-												<p class="has-icon">
-														<i class="elsa-icon icon-email"></i>
-														<span class="font-weight-semibold">Email:</span>
-														<a href="mailto:support@elsanow.io" class="text-body">support@elsanow.io</a>
-												</p>
-												<p class="has-icon">
-														<i class="elsa-icon icon-phone"></i>
-														<span class="font-weight-semibold">Tổng đài CSKH:</span>
-														<a href="tel:+1900 633 413" class="text-body">1900 633 413</a>
-												</p>
-												<p class="has-icon">
-													<i class="elsa-icon icon-phone"></i>
-													<span class="font-weight-semibold">Tư vấn chương trình học:</span>
-													<a href="tel:+84 904 065 063" class="text-body">+84 904 065 063</a>
-												</p>
-										</div>
-								</div>
-						</div>
-				</div>
-		</div>
-		<div class="footer-copyright d-flex">
-				<p class="copyright">
-						Elsa Speak 2018 All rights reserved
-				</p>
-				<ul class="footer-social list-unstyled d-flex mb-0">
-						<li>
-								<a href="https://www.facebook.com/elsaspeak" target="_blank" rel="noopener">
-										<i class="elsa-icon icon-facebook"></i>
-								</a>
-						</li>
-						<li>
-								<a href="https://twitter.com/elsa_speak" target="_blank" rel="noopener">
-										<i class="elsa-icon icon-twitter"></i>
-								</a>
-						</li>
-						<li>
-								<a href="https://www.instagram.com/elsa_speak" target="_blank" rel="noopener">
-										<i class="elsa-icon icon-instagram"></i>
-								</a>
-						</li>
-				</ul>
-		</div>
-</footer>
+
 </body>
 
 </html>

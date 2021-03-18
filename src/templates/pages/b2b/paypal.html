@@ -11,7 +11,7 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
 	<script src="https://www.paypal.com/sdk/js?client-id=AXE598NzUedLXAmIdf6ok4Exn5FHsNUW9CRdI5VZvkFqUe4dLcd2qPCVWefdWjjuXXTwUaKvAfcaA-Vd&merchant-id=C7ES26HTEK8L2&currency=USD&debug=false&locale=en_US"></script>
 	<script>
-		const DISCOUNT_CODE = 'B2B';
+		const DISCOUNT_CODE = 'B2BSMALL';
         const api = '/api/b2b/paypal'
 		var ButtonComponent;
 		// var locale = 'en-US';
@@ -63,22 +63,36 @@
 		    // };
 
 		}
+
         
-		function initPayPalButton(check_data) {
+		function initPayPalButton(check_data, show='card') {
+			var allowed = [ paypal.FUNDING.PAYPAL ];
+			var disallowed = [ paypal.FUNDING.CARD, paypal.FUNDING.PAYLATER ];
+			var fundingSource = paypal.FUNDING.PAYPAL;
+			if (show=='card') {
+				allowed = [ paypal.FUNDING.CARD ];
+				disallowed = [ paypal.FUNDING.PAYPAL, paypal.FUNDING.PAYLATER ];
+				fundingSource = paypal.FUNDING.CARD;
+			} 
 		    if (ButtonComponent) ButtonComponent.close();
 		    ButtonComponent = paypal.Buttons({
 		    	style: {
 				    // layout:  'horizontal', //'vertical',
-				    layout:  'vertical',
-				    // color:   'white', //'blue',
-				    color: 'blue',
+				    // layout:  'vertical',
+				    color:   'white', //'blue',
 				    // shape:   'rect', // 'pill'
 				    shape: 'pill',
-				    label:   'paypal',
+				    // label:   'paypal',
 				    // size: {
 				    // 	height: 50
 				    // }
 				},
+				// Customize button (optional)
+				funding: {
+					allowed: allowed,
+					disallowed: disallowed
+				},
+				fundingSource: fundingSource,
 		        createOrder: function(data, actions) {
 		            // stop loading;
 		            return actions.order.create({
@@ -125,30 +139,30 @@
 		                }
 		            });
 		        },
-                onInit: function(data, actions) {
-                    // Disable the buttons
-                    actions.disable();
+                // onInit: function(data, actions) {
+                //     // Disable the buttons
+                //     actions.disable();
 
-                    // Listen for changes to the checkbox
-                    document.querySelector('#terms')
-                    .addEventListener('change', function(event) {
-                        // Enable or disable the button when it is checked or unchecked
-                        if (event.target.checked) {
-                        actions.enable();
-                        } else {
-                        actions.disable();
-                        }
-                    });
-                },
+                //     // Listen for changes to the checkbox
+                //     document.querySelector('#terms')
+                //     .addEventListener('change', function(event) {
+                //         // Enable or disable the button when it is checked or unchecked
+                //         if (event.target.checked) {
+                //         actions.enable();
+                //         } else {
+                //         actions.disable();
+                //         }
+                //     });
+                // },
 
-                    // onClick is called when the button is clicked
-                onClick: function() {
+                // onClick is called when the button is clicked
+                // onClick: function() {
 
-                    // Show a validation error if the checkbox is not checked
-                    if (!document.querySelector('#terms').checked) {
-                        alert("You need to check the Terms Agreement button!")
-                    }
-                },
+                //     // Show a validation error if the checkbox is not checked
+                //     if (!document.querySelector('#terms').checked) {
+                //         alert("You need to check the Terms Agreement button!")
+                //     }
+                // },
 		        onApprove: function(data, actions) {
 		            console.log(data, actions);
 		            // loading;
