@@ -1336,7 +1336,7 @@ msgstr "Plan ELSA Pro Lifetime"
 #: templates/promo_campaigns/elsa-pro-xmas.html:342
 #, python-format
 msgid "Get %(discount)s%% off <br>Lifetime membership!"
-msgstr "AHORRA UN %(discount)s%% EN TU PLAN <br>PRO LIFETIME PARA SIEMPRE"
+msgstr "AHORRA UN %(discount)s%% EN <br>TU PLAN PRO LIFETIME"
 
 #: templates/promo_campaigns/elsa-pro-lifetime-only.html:211
 #: templates/promo_campaigns/elsa-pro-one-year-bogo.html:259
@@ -1690,7 +1690,7 @@ msgstr "Plan ELSA Pro Anual"
 #: templates/promo_campaigns/elsa-pro-one-year-only.html:220
 #: templates/promo_campaigns/elsa-pro-one-year-only.html:342
 msgid "Get %(discount)s%% off <br>Annual membership!"
-msgstr "AHORRA UN %(discount)s%% EN TU PLAN <br>PRO ANUAL PARA SIEMPRE"
+msgstr "AHORRA UN %(discount)s%% EN <br>TU PLAN PRO ANUAL"
 
 #: templates/promo_campaigns/elsa-pro-one-year-only.html:435
 msgid "ELSA PRO pack for one year"

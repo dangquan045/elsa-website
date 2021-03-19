@@ -157,7 +157,11 @@
 <body class="">
     <section class="elsa-section text-center discount-banner" style="background:{{extra_info.top_bar_color|default:'#f2bb4d'}}; padding: 20px; color: white;">
         <h3 class="promotion-text" style="margin: 0 !important;">
+            {%if campaign_text %}
+            {{campaign_text.banner_title|safe}}<br>{{campaign_text.banner_sub_title|safe}}
+            {%else%}
             {% blocktrans  with discount=prices.discount_percent.one_year_credit%}<strong class="free-membership">One-time only {{discount}}% off</strong> ELSA Pro Annual membership!<br>Available only <strong class="free-membership">for the first 300 lucky users!</strong>{% endblocktrans %}
+            {% endif %}
         </h3>
     </section>
 

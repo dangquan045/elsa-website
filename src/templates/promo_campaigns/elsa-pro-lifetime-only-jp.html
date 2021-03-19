@@ -284,7 +284,7 @@
     <section class="elsa-section text-center discount-banner" style="background:{{extra_info.top_bar_color|default:'#f2bb4d'}}; padding: 20px; color: white;">
         <h4 class="promotion-text" style="margin: 0 !important;">
             {%if campaign_text %}
-            {{campaign_text.banner_sub_title|safe}}<br>{{campaign_text.banner_title|safe}}
+            {{campaign_text.banner_title|safe}}<br>{{campaign_text.banner_sub_title|safe}}
             {%else%}
             <strong class="free-membership">一度きりの大セール！</strong>先着300名様に対して、<br>ELSA Pro生涯会員が<strong class="free-membership">{{prices.discount_percent.lifetime_membership}}％オフ！</strong>お急ぎください。
             {% endif %}
