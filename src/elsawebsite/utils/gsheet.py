@@ -342,6 +342,9 @@ def special_sheets(membership, voucher_list, customer_email, discount_code, amt,
                 influencer = Influencer.objects.filter(discount_code__contains=discount_code)[0]
                 if not influencer.gsheet_id or influencer.gsheet_id == 'need_updating':
                     return
+                all_discount_codes = [x.strip() for x in influencer.discount_code.split(',')]
+                if discount_code not in all_discount_codes:
+                    return
                 sheet = open_sheet_by_key(influencer.gsheet_id, worksheet=0)
                 note = ""
                 rev_share = sheet.cell(2, 10, value_render_option='FORMULA').value
