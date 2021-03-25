@@ -161,6 +161,7 @@ def save_maillist_to_db():
         logging.exception('save_maillist_to_db')
         pass
 
+
 def is_disposable(e):
     query = Query()
     if tiny_db_blacklist.search(query.email == e.lower()):
@@ -169,7 +170,7 @@ def is_disposable(e):
     return False
 
 
-def write_blacklist_deal_to_spreadhseet(deal_id, deal_name, deal_phone, deal_email, package_sold,
+def write_blacklist_deal_to_spreadsheet(deal_id, deal_name, deal_phone, deal_email, package_sold,
                                         deal_owner, closed_lost_count):
     deal_link = f'https://crm.zoho.com/crm/org670830725/tab/Potentials/{deal_id}'
     client = create_gspread_client().open_by_key(key="1TAxPFm6GonW1sOxGaO40dVcEfXnn8IpOzkydJFrNzCw")
