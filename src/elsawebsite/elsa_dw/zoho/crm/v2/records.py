@@ -95,8 +95,7 @@ class Record:
         params = dict(page=start_page, per_page=per_page, fields=fields, criteria=criteria,
                       email=email, phone=phone, word=word)
 
-        params = {**params, "converted": "true"} if self.module_name == "Leads" else params
-
+        params = {**params, "converted": "both"} if self.module_name == "Leads" else params
         return requests.get(url=f"{self.module}/search", params=params, headers=self.headers)
 
     def check_deleted_lead(self):

@@ -84,7 +84,7 @@ def create_lead_handler(crm_insert_data):
         raise msg
 
 
-@pf.logger_args
+# @pf.logger_args
 @fake_zoho
 def create_lead_crm(name, phone, email, lead_source, membership,
                     post_data={}, query_dict={}, order_info={}, cookie={}, **kwargs) -> str:
@@ -173,7 +173,7 @@ def create_lead_crm(name, phone, email, lead_source, membership,
         raise e
 
 
-@pf.logger_args
+# @pf.logger_args
 def create_chatbot_lead(last_name: str, phone_number: str, email: str, amount: int,
                         package: str, ad_id: str, source: str,
                         level: str, promotion: str, plugin: str, messenger_user_id: str,
@@ -748,7 +748,7 @@ def search_failed_deal(phone, deal_id):
                     update_crm_field(record_id=deal_id, field='Deal_Name', value=deal_name, _type="DEAL")
                     subject_email, from_email = f'[CRM] - DEAL ID {deal_id} IN BLACKLIST', settings.EMAIL_HOST_USER
                     content_email = f'The Deal ID {deal_id} created has phone number in the blacklist. ' \
-                                    f'Because {phone} canceled cancel too many COD deals.' \
+                                    f'Because {phone} canceled too many COD deals.' \
                                     f'https://crm.zoho.com/crm/org670830725/tab/Potentials/{deal_id}'
                     to_emails = ('logistics@elsanow.io', deal_owner_email)
                     pf.send_email_async(subject_email, content_email, from_email, to_emails)
@@ -757,7 +757,7 @@ def search_failed_deal(phone, deal_id):
                     deal_email = response_json['data'][0]['Email']
                     package_sold = response_json['data'][0]['Package_sold']
                     deal_owner_name = response_json['data'][0]['Owner']['name']
-                    zoho_helpers.write_blacklist_deal_to_spreadhseet(deal_id, deal_name, deal_phone, deal_email, package_sold,
+                    zoho_helpers.write_blacklist_deal_to_spreadsheet(deal_id, deal_name, deal_phone, deal_email, package_sold,
                                                                      deal_owner_name, closed_lost_count)
         else:
             logger.error(f"search_failed_deal::: Get an error when search Deal, record {deal_id}, response {response}")
