@@ -130,9 +130,10 @@ class NewPayPal(BasePaymentView):
         currency = request.GET.get('cc').lower()
 
         signature = request.GET.get('cm')
-        # if not signature:
-        #     logger.warning(f'Paypal new lack of signature: {request.GET.dict()}')
-        #     raise ValueError('No signature, need to check this case')
+        if not signature:
+            signature = paypal_data.get('custom')
+            # logger.warning(f'Paypal new lack of signature: {request.GET.dict()}')
+            # raise ValueError('No signature, need to check this case')
         # if status != 'Completed':  # pending reason: unclaimed (unconfigured currency)
         #         #     logger.warning(f'Paypal fail case uncompleted: {request.GET.dict()}')
         #         #     return self.fail_case(request)
