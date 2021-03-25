@@ -124,7 +124,7 @@ class NewPayPal(BasePaymentView):
         # ?amt=0.09&cc=USD&cm=no_discount&item_name=lifetime_membership&item_number=123456&st=Completed&tx=1HC88332KM942881C
         tx = request.GET.get('tx')
         amt = two_decimal_number(request.GET.get('amt'))
-        order_no = request.GET.get('item_number').split('-ELSASPEAK-')[-1]
+        order_no = request.GET.get('item_number', '').split('-ELSASPEAK-')[-1]
         membership = request.GET.get('item_name', '')
         status = request.GET.get('st')
         currency = request.GET.get('cc').lower()
@@ -139,6 +139,14 @@ class NewPayPal(BasePaymentView):
         if not paypal_data:
             logger.warning(f'empty paypal data with tx {tx}')
             return self.fail_case(request)
+            
+        if not order_no:
+            paypal_item_number = str(paypal_data.get('item_number', paypal_data.get('item_number1', '')))
+            paypal_item_number = paypal_item_number.split("-ELSASPEAK-")[-1]
+            order_no = paypal_item_number
+
+        if not membership:
+            membership = str(paypal_data.get('item_name', paypal_data.get('item_name1', '')))
         if not self.is_match(paypal_data, amt, order_no, membership, currency, signature):
             logger.info(f'paypal_data {paypal_data}')
             logger.warning(f'Paypal fail case not matched: {request.GET.dict()}')
