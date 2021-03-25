@@ -834,3 +834,12 @@ class PaypalPayment(ElsaModel):
         return cls.objects.filter(handled=False,
                                   # issue__is_null=False,
                                   created__lt=timezone.now() - timedelta(seconds=30))[:1]
+
+class CouponCodeFpt(models.Model):
+    serial = models.CharField(max_length=60)
+    code = models.CharField(max_length=60, unique=True)
+    type_code = models.CharField(max_length=10, default='', null=True)
+    expired_date = models.DateTimeField()
+
+    def __str__(self):
+        return self.number

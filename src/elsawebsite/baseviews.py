@@ -17,7 +17,7 @@ from django.utils import timezone
 from django.utils.http import is_safe_url
 from django.views import View
 
-from api.models import SuccessPayment, ReferralPayment, Referral, TrackingLeadSource, OrderVAT, Subscription
+from api.models import SuccessPayment, ReferralPayment, Referral, TrackingLeadSource, OrderVAT, Subscription, CouponCodeFpt
 from discount.models import DiscountCode
 from elsawebsite.discount_plan import DiscountFirst, DiscountSecond, BUY1GET1, PACKAGES
 from elsawebsite.utils import email, fpt
@@ -481,6 +481,23 @@ class BasePaymentView(BaseView, s3.Converter):
     def bonus(price_reducing_code, membership=''):
         """For email template"""
         return discount.bonus(price_reducing_code, membership)
+        
+    # remove this when event expired on 30/04/2021
+    def send_mail_coupon_fpt(self, to_list, to_email):
+        coupon_instance = CouponCodeFpt.objects.first()
+        coupon_interval = interval.Interval('coupon_fpt', '24/3/2021', '30/04/2021')
+        if coupon_instance and coupon_interval.is_valid():
+            if coupon_instance.type_code == 'coupon':
+                subject = '[ELSAxFPT] QUÀ TẶNG GIẢM 20% GÓI FPT PLAY'
+                htmly = get_template(f'{self.email_template_folder}/coupon-fpt.html')
+            else:
+                htmly = get_template(f'{self.email_template_folder}/gift-fpt.html')
+                subject = '[ELSAxFPT] QUÀ TẶNG SỬ DỤNG GÓI FPT PLAY 1 THÁNG'
+            from_email = settings.EMAIL_HOST_USER
+            d = {'coupon_code': coupon_instance.code, 'customer_email': to_email}
+            html_content = htmly.render(d)
+            email.send_mail_v2_async(to_list, subject, html_content, html_content)
+            CouponCodeFpt.objects.get(code=coupon_instance.code).delete()
 
     def send_email(self, name, to_email, voucher_list, discount_code, country, **kwargs):
         try:
@@ -501,6 +518,10 @@ class BasePaymentView(BaseView, s3.Converter):
             text_content = plaintext.render(d)
             html_content = htmly.render(d)
             email.send_mail_v2_async(to_list, subject, text_content, html_content)
+            # remove this when event expired on 30/04/2021
+            if country == 'VN':
+                self.send_mail_coupon_fpt(to_list, to_email)
+
         except Exception as e:
             logger.exception("Send Email failed")
 
