@@ -485,10 +485,13 @@ class BasePaymentView(BaseView, s3.Converter):
     # remove this when event expired on 30/04/2021
     def send_mail_coupon_fpt(self, to_list, to_email):
         coupon_instance = CouponCodeFpt.objects.filter(flag=False).first()
-        coupon_instance.flag = True
-        coupon_instance.save()
         coupon_interval = interval.Interval('coupon_fpt', '24/3/2021', '30/04/2021')
         if coupon_instance and coupon_interval.is_valid():
+            coupon_instance.flag = True
+            try:
+                coupon_instance.save()
+            except Exception as e:
+                logger.exception("Can not update flag coupon")
             if coupon_instance.type_code == 'coupon':
                 subject = '[ELSAxFPT] QUÀ TẶNG GIẢM 20% GÓI FPT PLAY'
                 htmly = get_template(f'{self.email_template_folder}/coupon-fpt.html')
