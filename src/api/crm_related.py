@@ -142,7 +142,7 @@ class CheckDuplicatedAndJunkLead(View):
 
     @staticmethod
     def post(request):
-        from elsawebsite.utils.zoho_services import search_lead_by_phone, junk_lead_handler
+        from elsawebsite.utils.zoho_services import search_lead_by_phone
         try:
             token_hook = request.POST.get('Token-Hook', '')
             if token_hook != settings.WEBHOOK_ZOHO_TOKEN:
@@ -154,11 +154,6 @@ class CheckDuplicatedAndJunkLead(View):
             current_created_time = request.POST.get('current_created_time')
             current_lead_phone = request.POST.get('current_lead_phone')
             current_lead_email = request.POST.get('current_lead_email')
-
-            try:
-                junk_lead_handler(lead_id=current_lead_id, phone_number=current_lead_phone)
-            except RuntimeError as re:
-                raise re
 
             if search_lead_by_phone(current_lead_id=current_lead_id, current_lead_name=current_lead_name,
                                     current_created_time=current_created_time, phone=current_lead_phone,
