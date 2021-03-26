@@ -5,7 +5,7 @@ import uuid
 from datetime import timedelta
 
 from django.contrib.postgres.fields import JSONField
-from django.db import models, IntegrityError
+from django.db import models, IntegrityError, transaction
 from django.db.models import F
 from django.utils import timezone
 
@@ -844,3 +844,20 @@ class CouponCodeFpt(models.Model):
 
     def __str__(self):
         return self.code
+
+    class Meta:
+        indexes = [
+            models.Index(fields=['flag'], name='couponcodefpt_flag'),
+        ]
+
+    @classmethod
+    def get_coupon_instance(cls):
+        try:
+            with transaction.atomic():
+                coupon_instance = cls.objects.select_for_update().filter(flag=False).first()
+                if coupon_instance:
+                    coupon_instance.flag = True
+                    coupon_instance.save()
+                return coupon_instance
+        except:
+            return None
