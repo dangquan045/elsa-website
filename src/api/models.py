@@ -839,7 +839,8 @@ class CouponCodeFpt(models.Model):
     serial = models.CharField(max_length=60)
     code = models.CharField(max_length=60, unique=True)
     type_code = models.CharField(max_length=10, default='', null=True)
+    flag = models.BooleanField(default=False)
     expired_date = models.DateTimeField()
 
     def __str__(self):
-        return self.number
+        return self.code
