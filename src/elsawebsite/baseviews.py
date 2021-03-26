@@ -484,25 +484,26 @@ class BasePaymentView(BaseView, s3.Converter):
         
     # remove this when event expired on 30/04/2021
     def send_mail_coupon_fpt(self, to_list, to_email):
-        coupon_instance = CouponCodeFpt.objects.filter(flag=False).first()
         coupon_interval = interval.Interval('coupon_fpt', '24/3/2021', '30/04/2021')
-        if coupon_instance and coupon_interval.is_valid():
-            coupon_instance.flag = True
-            try:
-                coupon_instance.save()
-            except Exception as e:
-                logger.exception("Can not update flag coupon")
-            if coupon_instance.type_code == 'coupon':
-                subject = '[ELSAxFPT] QUÀ TẶNG GIẢM 20% GÓI FPT PLAY'
-                htmly = get_template(f'{self.email_template_folder}/coupon-fpt.html')
-            else:
-                htmly = get_template(f'{self.email_template_folder}/gift-fpt.html')
-                subject = '[ELSAxFPT] QUÀ TẶNG SỬ DỤNG GÓI FPT PLAY 1 THÁNG'
-            from_email = settings.EMAIL_HOST_USER
-            d = {'coupon_code': coupon_instance.code, 'customer_email': to_email}
-            html_content = htmly.render(d)
-            email.send_mail_v2_async(to_list, subject, html_content, html_content)
-            CouponCodeFpt.objects.get(code=coupon_instance.code).delete()
+        if not coupon_interval.is_valid():
+            return
+        try:
+            coupon_instance = CouponCodeFpt.get_coupon_instance()
+            if coupon_instance:
+                if coupon_instance.type_code == 'coupon':
+                    subject = '[ELSAxFPT] QUÀ TẶNG GIẢM 20% GÓI FPT PLAY'
+                    htmly = get_template(f'{self.email_template_folder}/coupon-fpt.html')
+                else:
+                    htmly = get_template(f'{self.email_template_folder}/gift-fpt.html')
+                    subject = '[ELSAxFPT] QUÀ TẶNG SỬ DỤNG GÓI FPT PLAY 1 THÁNG'
+                from_email = settings.EMAIL_HOST_USER
+                d = {'coupon_code': coupon_instance.code, 'customer_email': to_email}
+                html_content = htmly.render(d)
+                email.send_mail_v2_async(to_list, subject, html_content, html_content)
+        except:
+            pass
+
+
 
     def send_email(self, name, to_email, voucher_list, discount_code, country, **kwargs):
         try:
