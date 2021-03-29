@@ -71,15 +71,18 @@ def currency(value, currency):
 	# }
 	# return switcher.get(currency)(value) if currency in switcher else f'{value} {currency}'
 	currencies_json =  get_currency_json()
-	currency_obj = currencies_json[currency]
 	currency_string = ""
-	gap = ""
-	if currency_obj['has_space'] == True:
-		gap = " "
-	if currency_obj['left_or_right'] == 'left':
-		currency_string = f'{currency_obj["symbol"]}{gap}{value}'
+	currency_obj = currencies_json[currency]
+	if currency_obj:
+		gap = ""
+		if currency_obj['has_space'] == True:
+			gap = " "
+		if currency_obj['left_or_right'] == 'left':
+			currency_string = f'{currency_obj["symbol"]}{gap}{value}'
+		else:
+			currency_string = f'{value}{gap}{currency_obj["symbol"]}'
 	else:
-		currency_string = f'{value}{gap}{currency_obj["symbol"]}'
+		currency_string = f'{value} {currency}'
 
 	return currency_string
 
