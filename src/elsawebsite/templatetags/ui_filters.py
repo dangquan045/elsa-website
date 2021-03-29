@@ -59,19 +59,39 @@ def convert_discount_price(value, country):
 
 @register.filter()
 def currency(value, currency):
-	switcher = {
-		'vnd': lambda value: "%s Đ" % (value),
-		'usd': lambda value: "$%s" % (value),
-		'jpy': lambda value: "¥%s" % (value),
-		'Rp': lambda value: "Rp %s" % (value),
-		'inr': lambda value: "INR %s" % (value),
-		'brl': lambda value: "R$%s" % (value),
-		'thb': lambda value: "฿%s" % (value),
-		'cad': lambda value: "C$%s" % (value),
-	}
-	return switcher.get(currency)(value) if currency in switcher else f'{value} {currency}'
+	# switcher = {
+	# 	'vnd': lambda value: "%sĐ" % (value),
+	# 	'usd': lambda value: "$%s" % (value),
+	# 	'jpy': lambda value: "¥%s" % (value),
+	# 	'Rp': lambda value: "Rp %s" % (value),
+	# 	'inr': lambda value: "INR %s" % (value),
+	# 	'brl': lambda value: "R$%s" % (value),
+	# 	'thb': lambda value: "฿%s" % (value),
+	# 	'cad': lambda value: "C$%s" % (value),
+	# }
+	# return switcher.get(currency)(value) if currency in switcher else f'{value} {currency}'
+	currencies_json =  get_currency_json()
+	currency_obj = currencies_json[currency]
+	currency_string = ""
+	gap = ""
+	if currency_obj['has_space'] == True:
+		gap = " "
+	if currency_obj['left_or_right'] == 'left':
+		currency_string = f'{currency_obj["symbol"]}{gap}{value}'
+	else:
+		currency_string = f'{value}{gap}{currency_obj["symbol"]}'
 
+	return currency_string
 
+def get_currency_json():
+	try:
+		from elsawebsite.utils.s3 import price
+		data = price()
+		return data['CURRENCY']
+	except Exception as e:
+		logger.warning(
+			'Can not get currency'
+		)
 @register.filter()
 def get_item(obj, field_name):
 	try:
