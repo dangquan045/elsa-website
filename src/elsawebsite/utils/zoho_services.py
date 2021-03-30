@@ -81,13 +81,15 @@ def search_lead_by_phone(current_lead_id, current_lead_name, current_created_tim
             return False
 
         elif P_response.status_code == 401:
-            logger.info(f"search_lead_by_phone:: Handle lead {current_lead_id} GET 401.")
+            logger.info(f"search_lead_by_phone:: Handle lead {current_lead_id} GET 401. "
+                        f"Header:: {P_response.headers}. "
+                        f"Response:: {P_response.text}. ")
             # TODO: Check 401
             return False
 
         elif P_response.status_code == 204:
             # Can not find the record
-            logger.info(f"search_lead_by_phone:: Handle lead {current_lead_id} GET 204.")
+            logger.info(f"search_lead_by_phone:: Handle lead {current_lead_id} GET 204. Cause {P_response.headers}")
             return False
 
         elif P_response.status_code == 200:
