@@ -77,6 +77,7 @@ payment.orderInformation = {
     membership: MEMBERSHIP,
     momo_url: ''
 }
+
 payment.payWithMomo = function () {
     if (payment.orderInformation.momo_url) {
         location.href = payment.orderInformation.momo_url;
@@ -106,6 +107,7 @@ payment.payWithPayoo = function () {
     }
 
 }
+
 payment.getPayooForm = function (orderInformation) {
     $.ajax({
         type: "GET",
@@ -119,6 +121,7 @@ payment.getPayooForm = function (orderInformation) {
         }
     });
 }
+
 payment.payWithPaypal = function () {
     // $('#paypal-form').submit();
     var new_price = $('#paypal-form input[name="amount"]').val();
@@ -210,6 +213,9 @@ payment.getPrice = function () {
         $('#total_pay').html(pay_price);
         $('#discount').html(discount);
     }
+    var fundiin_price = payment.price;
+    fundiin_price = (Math.floor((+fundiin_price)/3000)*1000).toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,').replace('.00', '');
+    $('#fundiin-price').text(fundiin_price);
 }
 
 payment.SaveVAT = function () {
@@ -278,6 +284,8 @@ payment.Order = function () {
         $('#leadsForm').submit();
     } else if (payment.method === 6) {
         payment.payWithQRCode();
+    } else if (payment.method === 7) {
+        payment.payWithFundiin();
     } else {
         var alert_text = 'Cám ơn quý học viên đã tin dùng ELSA Speak!\n' +
             'Sau khi chuyển khoản thành công mã kích hoạt thường sẽ được gửi đến quý học viên trong 24h kể từ lúc chuyển khoản (không bao gồm cuối tuần và các ngày lễ) qua email và tin nhắn.\n' +
@@ -370,6 +378,36 @@ payment.payWithQRCode = function () {
             }
         }
     });
+}
+
+payment.payWithFundiin = function () {
+    var data = payment.orderInformation;
+    data.price = payment.price;
+    data.method = 'fundiin';
+    data.type = 'LEAD';
+    $.post(
+        '/payment/check-discount-fundiin',
+        data,
+        function (data, status, xhr) {
+            if (data.fundiin_success) window.location.href = '/payment/new-payment/thank-you/fundiin?o=' + data.fundiin_message;
+            else {
+                var errorCode = -1;
+                try {
+                    errorCode = JSON.parse(data.fundiin_message).code
+                } catch (error) {
+
+                }
+                if (errorCode == -1005) {
+                    alert('Không gửi được tin nhắn đến bạn, hãy kiểm tra lại điện thoại của bạn có đang hoạt động');
+                } else if (errorCode == -1068) {
+                    alert('Số điện thoại chưa được hỗ trợ');
+                } else {
+                    alert(`Giao dịch thiết lập thất bại, hãy thử lại sau hoặc liên hệ chúng tôi để được hỗ trợ, xin lỗi bạn về sự bất tiện này. [Mã lỗi: ${errorCode}]`);
+                }
+            }
+            // TODO: Allow buy multiple time???
+        }
+    );
 }
 
 $(document).on('change', ".change-payment__label input[type=radio]", function () {
