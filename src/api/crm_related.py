@@ -9,6 +9,7 @@ from elsawebsite.utils import (
 
 import json
 import logging
+import time
 
 from elsawebsite.elsa_dw.facebook.ads.postback_events import postback_data_to_facebook_pixels
 
@@ -154,6 +155,8 @@ class CheckDuplicatedAndJunkLead(View):
             current_created_time = request.POST.get('current_created_time')
             current_lead_phone = request.POST.get('current_lead_phone')
             current_lead_email = request.POST.get('current_lead_email')
+
+            time.sleep(3)  # Delay for 10s , wait for CRM init data.
 
             if search_lead_by_phone(current_lead_id=current_lead_id, current_lead_name=current_lead_name,
                                     current_created_time=current_created_time, phone=current_lead_phone,
