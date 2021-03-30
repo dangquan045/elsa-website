@@ -70,7 +70,6 @@
 
     {% include "vn/ad_channel_tracking/linkedin.html" %}
 	<style>
-		
 		@media (min-width: 1026px){
 			.package_box {
 				display: flex;
@@ -79,6 +78,9 @@
 				justify-content: center
 			}
 		}
+        {% if extra_info and extra_info.custom_style %}
+            {{ custom_style }}
+        {% endif %}
 	</style>
 </head>
 <body>
@@ -134,7 +136,7 @@
 							<a href="#">
 								<img alt src="{% static "assets/vn/images/logo.png" %}" class="logo">
 								{% if partner_logo %}
-								<img alt src="{{partner_logo}}" class="logo">
+								<img alt src="{{partner_logo}}" class="logo" id="partner-logo">
 								{% endif %}
 							</a>
                             {% if extra_info and extra_info.slogan %}
