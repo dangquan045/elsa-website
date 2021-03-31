@@ -713,6 +713,17 @@ class LandingPageB2BView(View):
             email.send_mail_v2_async(
                 [self.receiver_email], self.email_subject, text_content, html_content
             )
+            # TODO: send to client
+            plaintext = get_template(f'{self.email_template_folder}/b2b-book-demo-confirm-en.txt')
+            htmly = get_template(f'{self.email_template_folder}/b2b-book-demo-confirm-en.html')
+            email_fill_dict = {
+                "contact_name": name,
+            }
+            text_content = plaintext.render(email_fill_dict)
+            html_content = htmly.render(email_fill_dict)
+            email.send_mail_v2_async(
+                [contact_email], "Get in touch", text_content, html_content
+            )
 
         json_resp = {
             "success": True
