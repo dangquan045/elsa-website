@@ -123,6 +123,13 @@
 			display: flex;
 		}
 
+        #block-upgrade a {
+            display: inline-block;
+            border-radius: 7px;
+            padding: 18px 16px;
+            font-size: 19px;
+        }
+
         @media screen and (min-width: 768px) {
             .section-banner .img img {
                 width: auto;
@@ -132,6 +139,10 @@
         @media (max-width: 575.98px) {
             .section-banner {
                 padding-bottom: 71.25%;
+            }
+
+            #block-upgrade {
+                text-align: center;
             }
         }
 	</style>
@@ -457,6 +468,13 @@
 							<h2 class="elsa-title-3-rem title font-weight-bold wow fadeInUp">
 								ฝึกสำเนียงให้ง่ายขึ้น<br />และได้ผล 100% กับแอพ Elsa Speak
 							</h2>
+                            {% if extra_info and extra_info.hide_download %}
+                            <div class="pt-5" id="block-upgrade" >
+                                <a href="#js-elsa-upgrade" data-toggle="modal"
+								    class="btn-cta btn-success btn-lg font-weight-bold text-uppercase wow fadeInUp"
+								    data-wow-delay="0.5s">อัพเกรดเป็น Elsa Pro</a>
+                            </div>
+                            {% else %}
 							<div class="cta">
 								<div class="row">
 									<div class="col-12 col-sm-6">
@@ -475,6 +493,7 @@
 									</div>
 								</div>
 							</div>
+                            {% endif %}
 						</div>
 					</div>
 					<div class="col-12 col-md-6">
