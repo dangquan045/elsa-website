@@ -152,13 +152,14 @@ def save_maillist_to_db():
                 if not tiny_db_blacklist.search(query.email == i['email'].lower()):
                     _ = {'email': i['email'].lower()}
                     tiny_db_blacklist.insert(_)
+            logger.info(f"We have {len(tiny_db_blacklist)} blocked emails")
         else:
             logger.warning(f"Scheduler.save_maillist_to_db stopped. Because only run on PROD, current is {server_env}")
     except socket.error:
         logging.info(f"Scheduler.zoho_token_updater already started, PID {os.getpid()} DO NOTHING")
     except Exception as e:
         email.send_mail_async(['tomia@elsanow.io'], 'save_maillist_to_db', f'{e}')
-        logging.exception('save_maillist_to_db')
+        logging.exception(f'save_maillist_to_db:: {e}')
         pass
 
 

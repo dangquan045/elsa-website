@@ -1,12 +1,14 @@
-import logging
-from elsawebsite.utils.zoho import update_crm_fields
-from .zoho_helpers import create_gspread_client
-from helper import profile as pf
-from elsawebsite import settings
 import json
+import logging
+
 import pendulum
-from elsawebsite.elsa_dw.zoho.crm.v2.client import CRMClient
+
+from elsawebsite import settings
 from elsawebsite.elsa_dw.zoho.auth.token_handler import TokenHandler
+from elsawebsite.elsa_dw.zoho.crm.v2.client import CRMClient
+from elsawebsite.utils.zoho import update_crm_fields
+from helper import profile as pf
+from .zoho_helpers import create_gspread_client
 
 logger = logging.getLogger(__name__)
 SUPER_ADMIN_EMAIL = 'crm.admin@elsanow.io'
@@ -14,7 +16,7 @@ SUPER_ADMIN_ID = '3360854000000161021'
 UQ = ['C_3.3', 'E_1.3', 'E_2.3']
 QL = ['E_1.1', 'E_1.2', 'E_2.1', 'E_2.2']
 DEAL_QL = ['E_3.2', 'E_4.2', 'E_5.2']
-WHITE_LIST_EMAIL = ['abc@gmail.com', ]
+WHITE_LIST_EMAIL = ['abc@gmail.com', 'crm.admin@elsanow.io', 'noinfo@elsanow.io', 'noinfor@elsanow.io']
 TODAY = pendulum.today(tz='Asia/Ho_Chi_Minh')
 
 """
@@ -39,7 +41,27 @@ def crm_client_handler(refresh=False):
 
 
 def convert_phone_number(phone_number: str):
-    phone_number = '0' + phone_number[3:] if phone_number.startswith('+84') else phone_number
+    """
+    VIETTEL: 086, 096, 097, 098 | 016 ==> 03 | 032, 033, 034, 035, 036, 037, 038, 039
+    VINAPHONE: 088, 091, 094 | 0123 > 083, 0124 > 084, 0125 > 085, 0127 > 081, 0129 > 082
+    MOBIPHONE: 089, 090, 093 | 0120 > 070, 0121 > 079, 0122 > 077, 0126 > 076, 0128 > 078
+    VIETNAMMOBILE: 092, 056, 058
+    GMOBILE: 099, 059
+    """
+    if len(phone_number) <= 10:
+        return phone_number
+    else:
+        if phone_number.startswith('84'):
+            if phone_number[2:3] == '0':
+                phone_number = phone_number[2:]
+            else:
+                phone_number = '0' + phone_number[2:]
+        elif phone_number.startswith('+84'):
+            if phone_number[3:4] == '0':
+                phone_number = phone_number[3:]
+            else:
+                phone_number = '0' + phone_number[3:]
+
     return phone_number
 
 
@@ -95,15 +117,26 @@ def search_lead_by_phone(current_lead_id, current_lead_name, current_created_tim
 
         elif P_response.status_code == 204:
             # Can not find the record
-            logger.info(f"search_lead_by_phone:: Handle lead {current_lead_id} GET 204. "
-                        f"There is no content available for the request.")
-            return False
+            attempts_retry = 2
+            import time
+            while attempts_retry > 0:
+                time.sleep(3)
+                _P_response = crm_client.LEADS.search_lead(phone=phone)
+                if _P_response.status_code == 204:
+                    attempts_retry += -1
+                elif _P_response.status_code == 200:
+                    P_response_json = json.loads(_P_response.text)
+                    break
+                else:
+                    logger.info(f"search_lead_by_phone:: Handle lead {current_lead_id} GET 204 after tried 3 times. "
+                                f"There is no content available for the request.")
+                    return False
 
         elif P_response.status_code == 200:
             P_response_json = json.loads(P_response.text)
 
         elif P_response.status_code == 401:
-            logger.info(f"search_lead_by_phone:: Handle lead {current_lead_id} GET 401. Hence refresh token")
+            logger.info(f"search_lead_by_phone:: Handle lead {current_lead_id} GET 401. Hence refreshing...")
             crm_client = crm_client_handler(refresh=True)
             P_response = crm_client.LEADS.search_lead(phone=phone)
             P_response_json = json.loads(P_response.text)
@@ -177,3 +210,113 @@ def search_lead_by_phone(current_lead_id, current_lead_name, current_created_tim
 
     except Exception as ex:
         raise ex
+
+
+def search_lead_by_email(current_lead_id, current_lead_name, current_created_time, phone: str, email: str) -> bool:
+
+    if email.__contains__('test') | email.__contains__('dev') | email.__contains__('elsanow.io') | email in WHITE_LIST_EMAIL:
+        return False
+
+    else:
+        try:
+            crm_client = crm_client_handler()
+            E_response = crm_client.LEADS.search_lead(email=email)
+            E_response_json: dict = {}
+
+            if E_response.status_code == 204:
+                # Can not find the record
+                attempts_retry = 2
+                import time
+                while attempts_retry > 0:
+                    time.sleep(3)
+                    _E_response = crm_client.LEADS.search_lead(email=email)
+                    if _E_response.status_code == 204:
+                        attempts_retry += -1
+                    elif _E_response.status_code == 200:
+                        E_response_json = json.loads(_E_response.text)
+                        break
+                    else:
+                        logger.info(f"search_lead_by_phone:: Handle lead {current_lead_id} GET 204 after tried 3 times. "
+                                    f"There is no content available for the request.")
+                        return False
+
+            elif E_response.status_code == 200:
+                E_response_json = json.loads(E_response.text)
+
+            elif E_response.status_code == 401:
+                logger.info(f"search_lead_by_email:: Handle lead {current_lead_id} GET 401. Hence refreshing...")
+                crm_client = crm_client_handler(refresh=True)
+                E_response = crm_client.LEADS.search_lead(email=email)
+                E_response_json = json.loads(E_response.text)
+
+            try:
+                E_count = E_response_json['info']['count']
+            except ValueError:
+                E_count = 0
+
+            if E_count <= 1:
+                # Case No.1: Unique lead
+                logger.info(f"search_lead_by_email:: Handle lead {current_lead_id} GET 200. Case: Unique lead")
+                return False
+            else:
+                # Case No.2: Duplicated lead
+                P_data = E_response_json['data']
+                Sub_Level_V2 = P_data[1]['Sub_Level_V2']
+                if Sub_Level_V2 in UQ:
+                    # Case unqualified lead
+                    logger.info(f"search_lead_by_email:: Handle lead {current_lead_id} GET 200. Case: Unqualified lead")
+                    return False
+                else:
+                    list_owner_email: list = []
+                    owner_ids: list = []
+                    owner_name: list = []
+                    for i in P_data:
+                        # Get owner infos from P
+                        list_owner_email.append(i['Owner']['email'])
+                        owner_ids.append(i['Owner']['id'])
+                        owner_name.append(i['Owner']['name'])
+
+                    # Case qualified lead/converted but found more than 2 leads/deals
+                    P_created_time = pendulum.parse(P_data[1]['Created_Time'], tz='Asia/Ho_Chi_Minh')
+
+                    if TODAY.diff(P_created_time).in_days() > 30:
+                        # In case > T30
+                        logger.info(
+                            f"search_lead_by_email:: Handle lead {current_lead_id} GET 200. Case greater than 30 days")
+                        return False
+                    else:
+                        try:
+                            if str(crm_client.USERS.get_user_status(owner_ids[0])).lower() == 'active':
+                                # Return lead to the last owner
+                                update_crm_fields(record_id=current_lead_id,
+                                                  field_value={
+                                                      'Owner': {
+                                                          'id': owner_ids[1],
+                                                      },
+                                                      'CRM_Reason_V2': 'C3_Duplicated',
+                                                  },
+                                                  _type='LEAD')
+
+                                send_email_to_owner(current_lead_id, current_lead_name, current_created_time,
+                                                    list_owner_email[1], phone)
+
+                                insert_duplicated_record_to_spreadsheet(current_lead_id=current_lead_id, email=email,
+                                                                        lead_name=current_lead_name, phone=phone,
+                                                                        created_time=current_created_time,
+                                                                        lead_owner=owner_name[1])
+
+                                logger.info(
+                                    f"search_lead_by_email:: Handle lead {current_lead_id} GET 200. Updated CRM Reason")
+                                return True
+                            else:
+                                logger.info(
+                                    f"search_lead_by_email:: Handle lead {current_lead_id} >> {owner_ids[0]} was deactivated.")
+                                return False
+                        except Exception as e:
+                            logger.error(
+                                f"search_lead_by_email:: Handle lead {current_lead_id} << Get an error when check User status, cause {e}.")
+                            return False
+
+        except Exception as ex:
+            raise ex
+
