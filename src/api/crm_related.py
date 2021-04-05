@@ -143,7 +143,7 @@ class CheckDuplicatedAndJunkLead(View):
 
     @staticmethod
     def post(request):
-        from elsawebsite.utils.zoho_services import search_lead_by_phone
+        from elsawebsite.utils.zoho_services import search_lead_by_phone, search_lead_by_email
         try:
             token_hook = request.POST.get('Token-Hook', '')
             if token_hook != settings.WEBHOOK_ZOHO_TOKEN:
@@ -156,14 +156,25 @@ class CheckDuplicatedAndJunkLead(View):
             current_lead_phone = request.POST.get('current_lead_phone')
             current_lead_email = request.POST.get('current_lead_email')
 
-            time.sleep(3)  # Delay for 10s , wait for CRM init data.
-
             if search_lead_by_phone(current_lead_id=current_lead_id, current_lead_name=current_lead_name,
                                     current_created_time=current_created_time, phone=current_lead_phone,
                                     email=current_lead_email):
-                # Case No.1: Duplicated lead
+                # Check phone
                 return HttpResponse(json.dumps({'msg': f'{current_lead_id} was duplicated. Sent email to lead owner.'}),
                                     content_type='application/json', status=200)
+
+            elif not search_lead_by_phone(current_lead_id=current_lead_id, current_lead_name=current_lead_name,
+                                          current_created_time=current_created_time, phone=current_lead_phone,
+                                          email=current_lead_email):
+
+                if search_lead_by_email(current_lead_id=current_lead_id, current_lead_name=current_lead_name,
+                                        current_created_time=current_created_time, phone=current_lead_phone,
+                                        email=current_lead_email):
+
+                    # Check email
+                    return HttpResponse(
+                        json.dumps({'msg': f'{current_lead_id} was duplicated. Sent email to lead owner.'}),
+                        content_type='application/json', status=200)
 
             else:
                 return HttpResponse(json.dumps({'msg': f'{current_lead_id} is unique.'}),
