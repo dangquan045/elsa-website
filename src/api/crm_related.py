@@ -153,32 +153,30 @@ class CheckDuplicatedAndJunkLead(View):
             current_lead_id = request.POST.get('current_lead_id')
             current_lead_name = request.POST.get('current_lead_name')
             current_created_time = request.POST.get('current_created_time')
-            current_lead_phone = request.POST.get('current_lead_phone')
-            current_lead_email = request.POST.get('current_lead_email')
+            current_lead_phone = str(request.POST.get('current_lead_phone'))
+            current_lead_email = str(request.POST.get('current_lead_email'))
 
             if search_lead_by_phone(current_lead_id=current_lead_id, current_lead_name=current_lead_name,
                                     current_created_time=current_created_time, phone=current_lead_phone,
                                     email=current_lead_email):
                 # Check phone
-                return HttpResponse(json.dumps({'msg': f'{current_lead_id} was duplicated. Sent email to lead owner.'}),
-                                    content_type='application/json', status=200)
+                return HttpResponse(
+                    json.dumps({'msg': f'{current_lead_id} was duplicated/assigned/converted/unqualified.'}),
+                    content_type='application/json', status=200)
 
-            elif not search_lead_by_phone(current_lead_id=current_lead_id, current_lead_name=current_lead_name,
-                                          current_created_time=current_created_time, phone=current_lead_phone,
-                                          email=current_lead_email):
-
+            else:
                 if search_lead_by_email(current_lead_id=current_lead_id, current_lead_name=current_lead_name,
                                         current_created_time=current_created_time, phone=current_lead_phone,
                                         email=current_lead_email):
-
                     # Check email
                     return HttpResponse(
-                        json.dumps({'msg': f'{current_lead_id} was duplicated. Sent email to lead owner.'}),
+                        json.dumps({'msg': f'{current_lead_id} was duplicated/assigned/converted/unqualified.'}),
                         content_type='application/json', status=200)
 
-            else:
-                return HttpResponse(json.dumps({'msg': f'{current_lead_id} is unique.'}),
-                                    content_type='application/json', status=200)
+                else:
+                    return HttpResponse(
+                        json.dumps({'msg': f'{current_lead_id} is unique.'}),
+                        content_type='application/json', status=200)
 
         except Exception as ex:
             logger.exception(f"api/check_duplicated_lead:: Server Error cause {str(ex)}")
