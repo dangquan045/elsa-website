@@ -16,7 +16,8 @@ SUPER_ADMIN_ID = '3360854000000161021'
 UQ = ['C_3.3', 'E_1.3', 'E_2.3']
 QL = ['E_1.1', 'E_1.2', 'E_2.1', 'E_2.2']
 DEAL_QL = ['E_3.2', 'E_4.2', 'E_5.2']
-WHITE_LIST_EMAIL = ['abc@gmail.com', 'crm.admin@elsanow.io', 'noinfo@elsanow.io', 'noinfor@elsanow.io']
+WHITE_LIST_EMAIL = ['abc@gmail.com', 'crm.admin@elsanow.io', 'noinfo@elsanow.io', 'noinfor@elsanow.io',
+                    'pm@elsanow.io']
 TODAY = pendulum.today(tz='Asia/Ho_Chi_Minh')
 
 """
@@ -107,7 +108,6 @@ def insert_duplicated_record_to_spreadsheet(current_lead_id, email, lead_name, p
 
 
 def search_lead_by_phone(current_lead_id, current_lead_name, current_created_time, phone, email) -> bool:
-    phone = convert_phone_number(phone)
     crm_client = crm_client_handler()
     try:
         P_response = crm_client.LEADS.search_lead(phone=phone)
@@ -117,7 +117,7 @@ def search_lead_by_phone(current_lead_id, current_lead_name, current_created_tim
 
         elif P_response.status_code == 204:
             # Can not find the record
-            attempts_retry = 2
+            attempts_retry = 3  # Increase attempts = 3, total 9s
             import time
             while attempts_retry > 0:
                 time.sleep(3)
@@ -130,7 +130,7 @@ def search_lead_by_phone(current_lead_id, current_lead_name, current_created_tim
                 else:
                     logger.info(f"search_lead_by_phone:: Handle lead {current_lead_id} GET 204 after tried 3 times. "
                                 f"There is no content available for the request.")
-                    return False
+                    return True
 
         elif P_response.status_code == 200:
             P_response_json = json.loads(P_response.text)
@@ -141,10 +141,12 @@ def search_lead_by_phone(current_lead_id, current_lead_name, current_created_tim
             P_response = crm_client.LEADS.search_lead(phone=phone)
             P_response_json = json.loads(P_response.text)
 
-        try:
-            P_count = P_response_json['info']['count']
-        except ValueError:
+        P_info = P_response_json.get('info', None)
+
+        if not P_info:
             P_count = 0
+        else:
+            P_count = P_info.get('count', 0)
 
         if P_count <= 1:
             # Case No.1: Unique lead
@@ -154,10 +156,15 @@ def search_lead_by_phone(current_lead_id, current_lead_name, current_created_tim
             # Case No.2: Duplicated lead
             P_data = P_response_json['data']
             Sub_Level_V2 = P_data[1]['Sub_Level_V2']
-            if Sub_Level_V2 in UQ:
+            if P_data[0]['$converted']:
+                logger.info(f"search_lead_by_phone:: Handle lead {current_lead_id} was converted.")
+                return True
+
+            elif Sub_Level_V2 in UQ:
                 # Case unqualified lead
                 logger.info(f"search_lead_by_phone:: Handle lead {current_lead_id} GET 200. Case: Unqualified lead")
-                return False
+                return True
+
             else:
                 list_owner_email: list = []
                 owner_ids: list = []
@@ -167,6 +174,11 @@ def search_lead_by_phone(current_lead_id, current_lead_name, current_created_tim
                     list_owner_email.append(i['Owner']['email'])
                     owner_ids.append(i['Owner']['id'])
                     owner_name.append(i['Owner']['name'])
+
+                if str(owner_ids[0]) != SUPER_ADMIN_ID:
+                    # Case a lead was assigned to saleman.
+                    logger.info(f"search_lead_by_phone:: Handle lead {current_lead_id} GET 200. A lead was assigned to saleman. ")
+                    return True
 
                 # Case qualified lead/converted but found more than 2 leads/deals
                 P_created_time = pendulum.parse(P_data[1]['Created_Time'], tz='Asia/Ho_Chi_Minh')
@@ -214,8 +226,8 @@ def search_lead_by_phone(current_lead_id, current_lead_name, current_created_tim
 
 def search_lead_by_email(current_lead_id, current_lead_name, current_created_time, phone: str, email: str) -> bool:
 
-    if email.__contains__('test') | email.__contains__('dev') | email.__contains__('elsanow.io') | email in WHITE_LIST_EMAIL:
-        return False
+    if email.__contains__('test') or email.__contains__('dev') or email.__contains__('elsanow.io') or email in WHITE_LIST_EMAIL:
+        return True
 
     else:
         try:
@@ -238,7 +250,7 @@ def search_lead_by_email(current_lead_id, current_lead_name, current_created_tim
                     else:
                         logger.info(f"search_lead_by_phone:: Handle lead {current_lead_id} GET 204 after tried 3 times. "
                                     f"There is no content available for the request.")
-                        return False
+                        return True
 
             elif E_response.status_code == 200:
                 E_response_json = json.loads(E_response.text)
@@ -249,10 +261,12 @@ def search_lead_by_email(current_lead_id, current_lead_name, current_created_tim
                 E_response = crm_client.LEADS.search_lead(email=email)
                 E_response_json = json.loads(E_response.text)
 
-            try:
-                E_count = E_response_json['info']['count']
-            except ValueError:
+            E_info = E_response_json.get('info', None)
+
+            if not E_info:
                 E_count = 0
+            else:
+                E_count = E_info.get('count', 0)
 
             if E_count <= 1:
                 # Case No.1: Unique lead
@@ -265,7 +279,7 @@ def search_lead_by_email(current_lead_id, current_lead_name, current_created_tim
                 if Sub_Level_V2 in UQ:
                     # Case unqualified lead
                     logger.info(f"search_lead_by_email:: Handle lead {current_lead_id} GET 200. Case: Unqualified lead")
-                    return False
+                    return True
                 else:
                     list_owner_email: list = []
                     owner_ids: list = []
