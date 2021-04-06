@@ -2,7 +2,7 @@
 
 # Healthcheck pods up and running before exiting deployment in 2 minutes
 
-max_retries=24
+max_retries=60
 retry_counter=0
 APPLICATION=$PROJECT
 
