@@ -1,11 +1,11 @@
-Hi {{ contact_name }},
+Hello {{ contact_name }},
 
-Thank you for your interest in our award-winning artificial intelligence (AI)-powered language app! We are committed to helping your team become more confident in English speaking skills and boost your business success.
+Thank you for your interest in our award-winning AI-powered language app!  We’re committed to helping your team members improve their English speaking skills and reach their goals.
 
-Our professional team will reach out to you shortly to help you select the best plan for your team. In the meantime, please feel free to review our [recent new features and updates]
+Our team will reach out to you shortly to help you select the best plan for your team.
 
-We are looking forward to helping your team grow!
+We’re looking forward to helping your team grow!
 
-Best regards.
+Best regards,
 
 The ELSA Team
