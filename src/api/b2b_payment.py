@@ -11,6 +11,7 @@ from api.models import ElsaModel
 from elsawebsite.discount_plan import DiscountFirst
 from elsawebsite.payment_views import NewPayPal
 from elsawebsite.utils import payment_portal, email
+
 logger = logging.getLogger(__name__)
 
 
@@ -125,18 +126,17 @@ class CheckPaypal(NewPayPal):
         print(request.POST.get('memberships'))
         print(request.POST.dict())
         memberships = json.loads(request.POST.get('memberships', '{}'))
-        new_price, error = self.check_price(discount_code, currency, price, memberships)
-
+        new_price, new_currency, error = self.check_price(discount_code, currency, price, memberships)
         if new_price:
-            PaypalB2BOrder.update_or_create(order_id=order_no, currency=currency, price=new_price,
-                                         discount_code=discount_code, memberships=memberships)
-            print(f'{new_price}_{order_no}_{discount_code}_{currency}')
-            signature = payment_portal.PayPalTweak.sign(f'{new_price}_{order_no}_{discount_code}_{currency}')
+            PaypalB2BOrder.update_or_create(order_id=order_no, currency=new_currency, price=new_price,
+                                            discount_code=discount_code, memberships=memberships)
+            print(f'{new_price}_{order_no}_{discount_code}_{new_currency}')
+            signature = payment_portal.PayPalTweak.sign(f'{new_price}_{order_no}_{discount_code}_{new_currency}')
             return JsonResponse({
                 'discount_code': discount_code,
                 'order_no': order_no,
                 'new_price': new_price,
-                'currency': 'USD',
+                'currency': new_currency,
                 'signature': signature,
                 'message': 'ok',
             })
@@ -151,19 +151,25 @@ class CheckPaypal(NewPayPal):
             _discount_code = 'B2BSMALL'
             if total_number > 50:
                 _discount_code = 'B2BMEDIUM'
+            if currency.lower() == 'vnd':
+                _discount_code += 'VI'
             if _discount_code != discount_code:
                 return False, 'Wrong discount code!'
-            discoun_first = DiscountFirst(_discount_code, currency.lower())
-            plan = discoun_first.plan
+            discount_first = DiscountFirst(_discount_code, currency.lower())
+            print(f'[discount_first] {vars(discount_first)}')
+            plan = discount_first.plan
             if currency.lower() != 'usd' or plan['currency'] == 'usd':
                 prices = plan['discount_prices']
             else:
                 prices = plan['usd']
-            print(prices)
             total_values = sum(map(lambda k: int(memberships[k]) * prices[k], memberships))
-            if abs(total_values - float(price))/total_values > 0.01:
+            if abs(total_values - float(price)) / total_values > 0.01:
                 return False, 'Wrong price!'
-            return round(price, 2), 'ok'
+            if plan['usd_require'] == 'yes':
+                usd_price = plan['usd']
+                total_usd = sum(map(lambda k: int(memberships[k]) * usd_price[k], memberships))
+                return round(total_usd, 2), 'USD', 'ok'
+            return round(price, 2), currency, 'ok'
         except Exception as e:
             logger.exception('check price')
-            return False, str(e)
+            return False, currency, str(e)
