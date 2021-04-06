@@ -165,7 +165,7 @@ class CheckPaypal(NewPayPal):
             total_values = sum(map(lambda k: int(memberships[k]) * prices[k], memberships))
             if abs(total_values - float(price)) / total_values > 0.01:
                 return False, 'Wrong price!'
-            if plan['usd_require'] == 'yes':
+            if plan.get('usd_require') == 'yes':
                 usd_price = plan['usd']
                 total_usd = sum(map(lambda k: int(memberships[k]) * usd_price[k], memberships))
                 return round(total_usd, 2), 'USD', 'ok'
