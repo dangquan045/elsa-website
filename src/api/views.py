@@ -722,7 +722,7 @@ class LandingPageB2BView(View):
             text_content = plaintext.render(email_fill_dict)
             html_content = htmly.render(email_fill_dict)
             email.send_mail_v2_async(
-                [contact_email], "Get in touch", text_content, html_content
+                [contact_email], "Request Confirmation - Your ELSA demo is on its way!", text_content, html_content
             )
 
         json_resp = {
