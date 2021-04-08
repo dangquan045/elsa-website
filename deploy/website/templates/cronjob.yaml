@@ -9,6 +9,8 @@ spec:
     spec:
       template:
         spec:
+          imagePullSecrets:
+            - name: {{ .Values.website.image.secret }}
           restartPolicy: Never
           containers:
           - image: "{{ $.Values.cronjob.image.repository }}:{{ $.Values.cronjob.image.tag }}"
