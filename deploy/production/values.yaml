@@ -74,7 +74,7 @@ redis:
 
 cronjob:
   image:
-    repository: byrnedo/alpine-curl
+    repository: registry.gitlab.com/elsacorp/infrastructure/kube-helm/curl
     tag: latest
   crons:
     dhl-tracking:
