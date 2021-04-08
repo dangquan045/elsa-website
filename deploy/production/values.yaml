@@ -76,6 +76,7 @@ cronjob:
   image:
     repository: registry.gitlab.com/elsacorp/infrastructure/kube-helm/curl
     tag: latest
+    secret: gitlab-registry 
   crons:
     dhl-tracking:
       schedule: "*/6 * * * *"
