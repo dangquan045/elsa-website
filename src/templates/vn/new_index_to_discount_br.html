@@ -88,6 +88,9 @@
 		.buttonred {
 			min-width: 250px;
 		}
+		{% if extra_info and extra_info.custom_style %}
+            {{ extra_info.custom_style }}
+        {% endif %}
 	</style>
 </head>
 <body>
@@ -143,7 +146,7 @@
 							<a href="#">
 								<img alt src="{% static "assets/vn/images/logo.png" %}" class="logo">
 								{% if partner_logo %}
-								<img alt src="{{partner_logo}}" class="logo">
+								<img alt src="{{partner_logo}}" class="logo" id="partner-logo">
 								{% endif %}
 							</a>
                             {% if extra_info and extra_info.slogan %}
