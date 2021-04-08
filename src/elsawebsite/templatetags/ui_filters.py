@@ -72,7 +72,7 @@ def currency(value, currency):
 	# return switcher.get(currency)(value) if currency in switcher else f'{value} {currency}'
 	currencies_json =  get_currency_json()
 	currency_string = ""
-	currency_obj = currencies_json[currency]
+	currency_obj = currencies_json.get(currency)
 	if currency_obj:
 		gap = ""
 		if currency_obj['has_space'] == True:
@@ -86,15 +86,19 @@ def currency(value, currency):
 
 	return currency_string
 
+
 def get_currency_json():
 	try:
 		from elsawebsite.utils.s3 import price
 		data = price()
 		return data['CURRENCY']
-	except Exception as e:
+	except:
 		logger.warning(
 			'Can not get currency'
 		)
+		return {}
+
+
 @register.filter()
 def get_item(obj, field_name):
 	try:
