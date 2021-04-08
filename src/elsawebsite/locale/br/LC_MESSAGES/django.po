@@ -1222,7 +1222,7 @@ msgstr ""
 #: templates/promo_campaigns/elsa-pro.html:168
 #: templates/promo_campaigns/elsa-pro.html:228
 msgid "Discount"
-msgstr ""
+msgstr "de desconto"
 
 #: templates/promo_campaigns/elsa-pro.html:176
 msgid "Favorite pack"
@@ -1453,7 +1453,7 @@ msgstr ""
 #: templates/vn/vn_alternate_options.html:26
 #: templates/vn/vn_alternate_options.html:48
 msgid "ELSA PRO: Lifetime membership"
-msgstr ""
+msgstr "ELSA PRO: para sempre"
 
 #: templates/vn/new_index_to_discount.html:213
 #: templates/vn/new_index_to_discount.html:248
