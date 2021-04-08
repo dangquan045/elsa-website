@@ -80,13 +80,16 @@ class BaseLandingView(BaseView):
     def get_lead_source(self, request):
         return request.GET.get('lead_source', self.lead_source) #if settings.ENVIRON == 'PROD' else 'DEV-TEST'
 
+    def _get_template(self, request):
+        return self.get_template
+
     def get(self, request):
         set_lang(request, self.lang)
         discount_code = self.get_discount_code(request)
         lead_source = self.get_lead_source(request)
         currency = self.currencies.get(request.LANGUAGE_CODE, self.currency)
         memberships = self.memberships_lang.get(request.LANGUAGE_CODE, self.memberships)
-        return render(request, self.get_template, {**self.get_basic_param(request),
+        return render(request, self._get_template(request), {**self.get_basic_param(request),
                                                    **self.get_extra_param(request),
                                                     # -----------------------------
                                                     'environ': settings.ENVIRON,
@@ -211,6 +214,11 @@ class LandingPageDiscount(BaseLandingView):
     extra_param = {
         "show_lang": False
     }
+
+    def _get_template(self, request):
+        if request.LANGUAGE_CODE.lower() == 'br':
+            return 'vn/new_index_to_discount_br.html'
+        return self.get_template
 
 
 class LandingPageStudent(LandingPageDiscount):
