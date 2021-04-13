@@ -207,7 +207,7 @@ class LandingPageDiscount(BaseLandingView):
         'id': ("lifetime_membership", "one_year_credit", "three_months_credit"),
         'hi': ("one_year_credit", "three_months_credit", "one_month_credit"),
         'es': ("one_year_credit", "three_months_credit", "one_month_credit"),
-        'br': ("one_year_credit", "three_months_credit", "one_month_credit"),
+        'br': ("lifetime_membership", "one_year_credit", "three_months_credit", "one_month_credit"),
         'en-us': ("one_year_credit", "three_months_credit", "one_month_credit"),
     }
     url = '/inf'
