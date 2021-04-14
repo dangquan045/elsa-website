@@ -161,14 +161,13 @@ def send_mail_v3(to_addrs, subject, text_body, html_body, tracking_category=(), 
         data["categories"] = tracking_category
         data['tracking_settings'] = tracking_data
     try:
-        key = settings.SENDGRID_KEY
-        sg = SendGridAPIClient(api_key=key)
+        sg = SendGridAPIClient(api_key=settings.SENDGRID_KEY_B2B)
         sg.send(data)
     except SendGridException as send_error:
-        logger.error("Sending application email error: %s", send_error)
-        # pf.send_email(subject, text_body, settings.EMAIL_HOST_USER,
-        #               [to_addrs] if isinstance(to_addrs, str) else to_addrs,
-        #               html=html_body)
+        logger.exception("Send Email error: %s", send_error)
+        pf.send_email(subject, text_body, settings.EMAIL_HOST_USER,
+                      [to_addrs] if isinstance(to_addrs, str) else to_addrs,
+                      html=html_body)
 
 
 @pf.run_async_in_thread
