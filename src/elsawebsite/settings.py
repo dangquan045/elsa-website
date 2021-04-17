@@ -448,6 +448,7 @@ ZOHO_REFRESH_TOKEN = os.getenv('ZOHO_REFRESH_TOKEN', '')
 
 BRANCH_IO_KEY = os.getenv('BRANCH_IO_KEY')
 SENDGRID_KEY = os.getenv('SENDGRID_KEY')
+SENDGRID_KEY_B2B = os.getenv('SENDGRID_KEY_B2B')
 GHTK_TOKEN = os.getenv('GHTK_TOKEN')
 SMS_TO_KEY = os.getenv('SMS_TO_KEY')
 TWILIO_SID = os.getenv('TWILIO_SID')

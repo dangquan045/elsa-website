@@ -596,7 +596,7 @@ class LandingPageB2BView(View):
         'captcha': captcha
     }
     email_template_folder = 'emails/elsa-b2b'
-    receiver_email = "bizdev@elsanow.io"
+    receiver_email = "b2bsupport@elsanow.io"
     email_subject = "New MQL from B2B landing page"
     base_hubspot_company_url = "https://app.hubspot.com/contacts/7353637/company/{}/"
 
@@ -710,8 +710,9 @@ class LandingPageB2BView(View):
             }
             text_content = plaintext.render(email_fill_dict)
             html_content = htmly.render(email_fill_dict)
-            email.send_mail_v2_async(
-                [self.receiver_email], self.email_subject, text_content, html_content
+            email.send_mail_v3_async(
+                to_addrs=[self.receiver_email], subject=self.email_subject, text_body=text_content,
+                html_body=html_content, from_addr=self.receiver_email
             )
             # TODO: send to client
             plaintext = get_template(f'{self.email_template_folder}/b2b-book-demo-confirm-en.txt')
@@ -721,8 +722,9 @@ class LandingPageB2BView(View):
             }
             text_content = plaintext.render(email_fill_dict)
             html_content = htmly.render(email_fill_dict)
-            email.send_mail_v2_async(
-                [contact_email], "Request Confirmation - Your ELSA demo is on its way!", text_content, html_content
+            email.send_mail_v3_async(
+                to_addrs=[contact_email], subject="Request Confirmation - Your ELSA demo is on its way!",
+                text_body=text_content, html_body=html_content, from_addr=self.receiver_email
             )
 
         json_resp = {
