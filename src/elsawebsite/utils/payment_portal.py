@@ -104,6 +104,11 @@ class PayooTweak(Tweak):
             _order = PayooOrder2.get(crm_id)
             return _order.session
         except:
+            try:
+                _order = PayooOrder.get(crm_id)
+                return _order.session
+            except:
+                pass
             return ''
 
 
@@ -140,6 +145,11 @@ class PayPalTweak(Tweak):
             _order = PaypalOrder.get(crm_id)
             return _order.session
         except:
+            try:
+                _order = PayooOrder.get(crm_id)
+                return _order.session
+            except:
+                pass
             return ''
 
 
