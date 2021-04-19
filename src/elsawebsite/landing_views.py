@@ -218,6 +218,8 @@ class LandingPageDiscount(BaseLandingView):
     def _get_template(self, request):
         if request.LANGUAGE_CODE.lower() == 'br':
             return 'vn/new_index_to_discount_br.html'
+        if request.LANGUAGE_CODE.lower() == 'hi':
+            return 'vn/new_index_to_discount_in.html'
         return self.get_template
 
 

@@ -14,7 +14,7 @@ from django.conf import settings
 from django.http import HttpResponse
 from django.shortcuts import render, redirect
 
-from api.models import PaypalPending, PaypalPayment
+from api.models import PaypalPending, PaypalPayment, MojoPayment
 from elsawebsite.discount_plan import DiscountSecond, DiscountFirst, PACKAGES, BUY1GET1
 from elsawebsite.utils import email
 from elsawebsite.utils.currency_format import two_decimal_number
@@ -619,7 +619,7 @@ class PaypalNotify(NewPayPal):
         if paypal_data.get('receiver_id') != settings.MERCHANT_ID:
             logger.warning(f'paypal case need to check receiver_id: {paypal_data}')
             email.send_mail_async(settings.ADMIN_MAILS, 'paypal case need to check receiver_id',
-                                  f'{paypal_data} {request.GET.dict()}')
+                                  f'{paypal_data} {request.POST.dict()}')
             return HttpResponse('[accepted]')
 
         issue = None
@@ -970,6 +970,122 @@ class PayooNotify(BasePaymentViewVN):
         except:
             logger.exception("/notify_payoo: POST {}".format(dict(request.POST)))  # Payoo will retry, slack will log
             # return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
+
+
+@log_api_method
+class MojoReturn(BasePaymentView):
+    # OPTIONS: handle voucher at get or post?
+    # Best: handle on get, post to save payment and run cron to re-check (like paypal)
+    # Easy: post handle, like payoo, momo
+    def handle_voucher(self, payment_request_id, payment_info):
+        if payment_info and payment_info.get('success') \
+                and payment_info.get('payment_request', {}).get('status') == 'Completed':
+            order_no = payment_request_id
+            payments = payment_info.get('payment_request', {}).get('payments')
+            if len(payments) > 0:
+                payment = payments[0]
+            else:
+                payment = {}
+            quantity = 1
+            device = ''
+            method = settings.INSTAMOJO_METHOD
+            customer_name = payment_info.get('payment_request', {}).get('buyer_name') or payment.get(
+                'buyer_name') or 'Mr/Ms'
+            customer_email = payment_info.get('payment_request', {}).get('email') or payment.get('buyer_email') \
+                             or 'Missing Email'
+            phone = payment_info.get('payment_request', {}).get('phone') or payment.get('buyer_phone') or ''
+            amount = payment_info.get('amount', {}).get('phone') or payment.get('amount')
+            currency = payment_info.get('amount', {}).get('currency') or payment.get('currency') or 'INR'
+            crm_id, _type, lead_source, discount_code, price_reducing_code, membership \
+                = self.get_order_info(order_no)
+            voucher_list = self.success_payment(order_no, crm_id, _type, customer_name, 'in',
+                                                customer_email, phone,
+                                                lead_source, discount_code, price_reducing_code, membership,
+                                                quantity,
+                                                amount, currency.lower(),
+                                                device, method, payment_info)
+            return voucher_list
+        return None
+
+    def get(self, request):
+        """
+        Wait for voucher being created and show customer
+        :param request: from momo portal
+        :return:
+        """
+        country = get_ip(request)
+        page_template = self.get_template(country)
+        fail_template = self.get_fail_template(country)
+        payment_id = request.GET.get('payment_id')
+        payment_status = request.GET.get('payment_status')
+        payment_request_id = request.GET.get('payment_request_id')
+        if not payment_id:
+            return render(request, fail_template,
+                          {"error_message": "Your payment did not go through. Please try again"})
+        try:
+            payment_info = payment_portal.get_mojo_payment(payment_request_id)
+            voucher_list = self.handle_voucher(payment_request_id, payment_info)
+            if voucher_list:
+                payments = payment_info.get('payment_request', {}).get('payments')
+                if len(payments) > 0:
+                    payment = payments[0]
+                else:
+                    payment = {}
+                customer_name = payment_info.get('payment_request', {}).get('buyer_name') or payment.get(
+                    'buyer_name') or ''
+                customer_email = 'EMAIL'
+                return render(request, page_template,
+                              {"voucher_list": voucher_list, "customer_email": customer_email, 'name': customer_name,
+                               'discount_code': 'ELSA INDIA', "is_subscription": None})
+            else:
+                pass
+
+        except:
+            logger.exception('MojoReturn get')
+            pass
+        return render(request, fail_template,
+                      {"error_message": "Your payment did not go through. Please try again"})
+
+    def get_order_info(self, order_no):
+        print(payment_portal.MojoTweak.get_user_info(order_no))
+        crm_id, membership, phone, c_email, discount_code, price_reducing_code, data_type, name, lead_source = \
+            payment_portal.MojoTweak.get_user_info(order_no)
+        return crm_id, data_type, lead_source, discount_code, price_reducing_code, membership
+
+
+@log_api_method
+class MojoNotify(NewPayPal):
+    def post(self, request):
+        data = request.POST.dict()
+        # [HTTP_CF_CONNECTING_IP None] |
+        # [HTTP_X_FORWARDED_FOR: 13.234.252.41, 10.21.1.221] |
+        # [AGENT: python-requests/2.24.0] -> RELEASE CLOUDFLARE RULE
+        # {'amount': '499.00', 'buyer': 'sikha4work@gmail.com', 'buyer_name': 'Sikha Chakraborty',
+        #  'buyer_phone': '+918392059201', 'currency': 'INR', 'fees': '9.48',
+        #  'longurl': 'https://www.instamojo.com/@elsain/6930efd7666d46bf8832668ef92bdfb5',
+        #  'payment_id': 'MOJO3420981880303025', 'payment_request_id': '6930efd7666d46bf8832668ef92bdfb5',
+        #  'purpose': 'one_month_credit', 'shorturl': 'https://imjo.in/eXwHb6', 'status': 'Credit',
+        #  'mac': 'deb4cb93ff76cee3f063481bea2a6c6ef23147dd'}
+        # TODO: save and create cronjob
+        payment_request_id = data.get('payment_request_id')
+        payment_info = payment_portal.get_mojo_payment(payment_request_id)
+        issue = None
+        if payment_info and payment_info.get('success'):
+            if payment_info.get('payment_request', {}).get('status') == 'Completed':
+                order_no = payment_request_id
+            else:
+                logger.warning(f'mojo case need to check status: {payment_info}')
+                email.send_mail_async(settings.ADMIN_MAILS, 'mojo case need to check status',
+                                      f'{payment_info} {request.GET.dict()}')
+                issue = payment_info.get('payment_request', {}).get('status')
+            crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
+                payment_portal.MojoTweak.get_user_info(payment_request_id)
+            MojoPayment.get_or_create(transaction_id=payment_request_id, issue=issue,
+                                      email=payer_email, crm_id=crm_id,
+                                      payment_info=payment_info)
+        else:
+            pass
+        return HttpResponse('[accepted]')
 
 
 @log_api_method

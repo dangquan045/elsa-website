@@ -1,10 +1,10 @@
 import time as tm
 import gspread
 from django.conf import settings
-from api.models import Gsheet, PaypalPayment
+from api.models import Gsheet, PaypalPayment, MojoPayment
 from discount.models import UniqueDiscountCode
 from elsawebsite.discount_plan import DiscountSecond
-from elsawebsite.payment_views import PayPal
+from elsawebsite.payment_views import PayPal, MojoReturn
 
 from elsawebsite.utils.gsheet import GsheetWriter
 
@@ -87,9 +87,50 @@ class CleanCron(View):
         return HttpResponse(json.dumps(_), content_type='application/json', status=200)
 
 
+class MojoCron(MojoReturn):
+    def get(self, request):
+        logger.info('Start mojo cronjob')
+        rows = MojoPayment.get_cases()
+        if len(rows) < 1:
+            return HttpResponse(json.dumps({
+                'job': 'finish',
+            }), content_type='application/json', status=200)
+        for row in rows:
+            row.handled = True
+            row.save()
+            try:
+                self.handle(row)
+            except Exception as e:
+                logger.exception('Paypal Cronjob')
+                raise ValueError(f'Paypal Cronjob {row.transaction_id}: {e}')
+
+        return HttpResponse(json.dumps({
+            'job': 'finish',
+        }), content_type='application/json', status=200)
+
+    def handle(self, row):
+        payment_request_id = row.transaction_id
+        try:
+            voucher = voucher_util.get_voucher_list(payment_request_id)
+            if voucher:
+                row.voucher = ','.join(voucher)
+                row.save()
+                return HttpResponse('[done]')
+        except:
+            pass
+        payment_info = row.data.get('payment_info')
+        if payment_info and payment_info.get('success'):
+            if payment_info.get('payment_request', {}).get('status') != 'Completed':
+                payment_info = payment_portal.get_mojo_payment(payment_request_id)
+        voucher_list = self.handle_voucher(payment_request_id, payment_info)
+        row.voucher = ','.join(voucher_list)
+        row.save()
+        return HttpResponse('[done]')
+
+
 class PaypalCron(PayPal):
     def get(self, request):
-        logger.info('Start gsheet cronjob: re-run gsheet writing fail cases')
+        logger.info('Start paypal cronjob')
         rows = PaypalPayment.get_cases()
         if len(rows) < 1:
             return HttpResponse(json.dumps({

@@ -25,8 +25,8 @@ django-cors-headers="*"
 django-ratelimit = "*"
 django-ipware = "*"
 sendgrid = "*"
-twilio = "*"
-social-auth-app-django = "*"
+twilio = "==6.50.0"
+social-auth-app-django = "==4.0.0"
 python-dotenv = "*"
 redislite = "*"
 redis-collections = "*"
@@ -41,6 +41,7 @@ google-api-python-client = "==1.12.8"
 google-ads = "*"
 google-api-core = "==1.23.0"
 attrs = "*"
+instamojo-wrapper = "*"
 
 [dev-packages]
 

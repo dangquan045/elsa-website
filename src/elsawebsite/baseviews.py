@@ -31,6 +31,7 @@ from .exception import *
 from .utils import gsheet, zoho, payment_portal, discount, interval, voucher_util
 from .utils.affiliate_tracking import Affiliate
 PAYPAL_METHOD = settings.PAYPAL_METHOD
+INSTAMOJO_METHOD = settings.INSTAMOJO_METHOD
 reader = GeoIP2(settings.GEOIP_PATH)
 
 logger = logging.getLogger(__name__)
@@ -266,7 +267,7 @@ class BasePaymentView(BaseView, s3.Converter):
     gsheet_client = None
     email_template_folder = 'emails'
     to_email = 'cs@elsanow.io'
-    method = 'paypal'
+    method = PAYPAL_METHOD
 
     def success_payment(self, order_no, crm_id, _type, customer_name, customer_country, customer_email, phone,
                         lead_source, discount_code, price_reducing_code, membership, quantity, amount, currency, device,
@@ -317,7 +318,7 @@ class BasePaymentView(BaseView, s3.Converter):
                         fpt.send_to_fpt(customer_name, customer_email, _voucher_list,
                                         phone, str(_membership), method)
 
-            if method == PAYPAL_METHOD:
+            if method in [PAYPAL_METHOD, INSTAMOJO_METHOD]:
                 self.post_to_rev_tracking(order_no, discount_percent, voucher_list, customer_email, discount_code,
                                           membership, _membership_amount, formatted_date=formatted_date, device=device,
                                           price_reducing_code=price_reducing_code)
@@ -503,8 +504,6 @@ class BasePaymentView(BaseView, s3.Converter):
         except:
             pass
 
-
-
     def send_email(self, name, to_email, voucher_list, discount_code, country, **kwargs):
         try:
             if country == 'VN':
@@ -557,7 +556,7 @@ class BasePaymentView(BaseView, s3.Converter):
                                        pos_message='TODO: manual re-run the above function')
     @pf.create_exception_catch_decorator(custom_exception=PostToGoogleSheetError)
     def post_to_rev_tracking(self, *args, **kwargs):
-        if self.method == 'paypal':
+        if self.method == PAYPAL_METHOD:
             gsheet.post_to_rev_tracking_paypal(*args, **kwargs)
         else:
             gsheet.post_to_rev_tracking_payoo(*args, **kwargs)
@@ -570,7 +569,7 @@ class BasePaymentView(BaseView, s3.Converter):
                                        pos_message='TODO: manual re-run the above function')
     @pf.create_exception_catch_decorator(custom_exception=PostToGoogleSheetError)
     def post_to_gsheet(self, *args, **kwargs):
-        if self.method == 'paypal':
+        if self.method == PAYPAL_METHOD:
             gsheet.post_to_gsheet_paypal(*args, **kwargs)
         else:
             gsheet.post_to_gsheet_payoo(*args, **kwargs)

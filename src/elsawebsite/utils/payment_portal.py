@@ -9,7 +9,9 @@ import uuid
 from django.utils import timezone
 import pytz
 import requests
-from payoo.models import PayooOrder
+from instamojo_wrapper import Instamojo
+
+from payoo.models import PayooOrder, MomoOrder, PaypalOrder, MojoOrder, PayooOrder2
 from elsawebsite import settings
 logger = logging.getLogger(__name__)
 
@@ -61,14 +63,13 @@ class MomoTweak(Tweak):
     def create_order_no(crm_id, session=''):
         # Need to be unique
         order_no = f'{crm_id}_momo_{str(uuid.uuid4())[:8]}'
-        PayooOrder.update_or_create(order_no=order_no, session=session)
+        MomoOrder.update_or_create(order_no=order_no, session=session)
         return order_no
 
     @staticmethod
     def get_user_info(order_no):
         _ = order_no.split('_momo_')
         crm_id = _[0]
-        # session = PayooTweak.get_order_session(order_no)
         return crm_id
 
 
@@ -87,7 +88,7 @@ class PayooTweak(Tweak):
     def create_order_no(crm_id, session=''):
         # Payoo order need to be short
         random_id = f'{crm_id}_payoo_{str(uuid.uuid4())[:4]}'
-        PayooOrder.update_or_create(order_no=random_id, session=session)
+        PayooOrder2.update_or_create(order_no=random_id, session=session)
         return random_id
 
     @staticmethod
@@ -100,13 +101,13 @@ class PayooTweak(Tweak):
     @staticmethod
     def get_order_session(crm_id):
         try:
-            payoo_order = PayooOrder.get(crm_id)
-            return payoo_order.session
+            _order = PayooOrder2.get(crm_id)
+            return _order.session
         except:
             return ''
 
 
-class PayPalTweak(PayooTweak):
+class PayPalTweak(Tweak):
     paypal_sign = 'PAYPAL_'
 
     @staticmethod
@@ -119,7 +120,7 @@ class PayPalTweak(PayooTweak):
     @staticmethod
     def create_order_no(crm_id, session=''):
         order_no = f'{PayPalTweak.paypal_sign}{crm_id}_paypal_{str(uuid.uuid4())[:4]}'
-        PayooOrder.update_or_create(order_no=order_no, session=session)
+        PaypalOrder.update_or_create(order_no=order_no, session=session)
         return order_no
 
     @staticmethod
@@ -130,8 +131,47 @@ class PayPalTweak(PayooTweak):
             crm_id = paypal_crm_id[len(PayPalTweak.paypal_sign):]
         else:
             crm_id = paypal_crm_id
-        session = PayooTweak.get_order_session(order_no)
+        session = PayPalTweak.get_order_session(order_no)
         return crm_id, session
+
+    @staticmethod
+    def get_order_session(crm_id):
+        try:
+            _order = PaypalOrder.get(crm_id)
+            return _order.session
+        except:
+            return ''
+
+
+class MojoTweak(Tweak):
+    @staticmethod
+    def create_order_no(order_id, session=''):
+        # Need to be unique
+        MojoOrder.update_or_create(order_no=order_id, session=session)
+        return order_id
+
+    @staticmethod
+    def combine_info(*args):
+        _ = '__'.join(args)
+        return _
+
+    @staticmethod
+    def break_info(combine):
+        _ = combine
+        return _.split('__')
+
+    @staticmethod
+    def get_user_info(order_no):
+        session = MojoTweak.get_order_session(order_no)
+        return MojoTweak.break_info(session)
+
+    @staticmethod
+    def get_order_session(order_no):
+        try:
+            _order = MojoOrder.get(order_no)
+            return _order.session
+        except:
+            return ''
 
 
 def generate_momo_url(crm_id, membership, amount, order_info, discount_code, email, phone, name,
@@ -335,3 +375,44 @@ def generate_payoo_qr(amount_order, order_description, membership, name, phone, 
     data['message'] = "Successfully"
     data['response'] = response_data
     return data
+
+
+def get_mojo_client():
+    _ = dict(api_key=settings.MOJO_API_KEY,
+             auth_token=settings.MOJO_AUTH_TOKEN)
+    if settings.ENVIRON in ['DEV', 'STG']:
+        _.update(endpoint='https://test.instamojo.com/api/1.1/')
+    return Instamojo(**_)
+
+
+def get_mojo_payment(request_id):
+    api = get_mojo_client()
+    return api.payment_request_status(request_id)
+
+
+def generate_mojo_url(crm_id, membership, amount, order_info, discount_code, email, phone, name,
+                      data_type='LEAD', price_reducing_code='', lead_source=''):
+    amount = max(float(amount), 0)
+
+    return_url = f"{settings.DOMAIN}/payment/new-payment/thank-you/mojo"
+    notify_url = f"{settings.DOMAIN}/payment/notify_mojo"
+
+    api = get_mojo_client()
+    response = api.payment_request_create(
+        amount=amount,
+        purpose=order_info,
+        send_email=True if email else False,
+        email=email,
+        buyer_name=name,
+        redirect_url=return_url,
+        webhook=notify_url,
+        allow_repeated_payments=False
+    )
+    order_id = response['payment_request']['id']  # saving? (order_id, membership?)
+    request_id = MojoTweak.combine_info(crm_id, membership, phone, email, discount_code,
+                                        price_reducing_code, data_type,
+                                        name, lead_source)
+
+    order_no = MojoTweak.create_order_no(order_id, session=request_id, )
+    # using new table?
+    return response['payment_request']['longurl']

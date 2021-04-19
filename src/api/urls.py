@@ -25,6 +25,7 @@ urlpatterns = [
 	url(r"^cron/cron-gsheet$", cron_views.GheetCron.as_view(), name="cron-gheet"),
 	url(r"^cron/clean$", cron_views.CleanCron.as_view(), name="cron-clear"),
 	url(r"^cron/paypal$", cron_views.PaypalCron.as_view(), name="cron-paypal"),
+	url(r"^cron/mojo", cron_views.MojoCron.as_view(), name="cron-mojo"),
 	url(r"^cron/cron-unique-discount-code$", cron_views.ClearUsingCron.as_view(), name="clear-using-flag"),
 	url(r"^cron/cron-unique-discount-code-cod$", cron_views.ClearUsingCronCOD.as_view(), name="clear-using-flag"),
 	url(r"^cron/download-ratio$", cron_views.DownloadFileRatio.as_view(), name="download-ratio"),
