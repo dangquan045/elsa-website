@@ -1,14 +1,16 @@
 from django.db import models, IntegrityError
+from django.contrib.postgres.fields import JSONField
 
 
-class PayooOrder(models.Model):
+class PaymentOrder(models.Model):
     order_no = models.CharField(max_length=200, primary_key=True)
     session = models.CharField(max_length=500)
-    created = models.DateTimeField(auto_now_add=True)
-    last_modified = models.DateTimeField(auto_now=True)
+    data = JSONField(null=True)
+    created = models.DateTimeField(auto_now_add=True, null=True, blank=True)
+    updated = models.DateTimeField(auto_now=True, null=True, blank=True)
 
-    def __repr__(self):
-        return self.order_no
+    class Meta:
+        abstract = True
 
     @classmethod
     def get(cls, order_no):
@@ -23,3 +25,23 @@ class PayooOrder(models.Model):
             return cls.objects.update_or_create(defaults=kwargs, order_no=kwargs.get('order_no', ''))
         except IntegrityError:
             return None
+
+
+class PayooOrder(PaymentOrder):
+    pass
+
+
+class PayooOrder2(PaymentOrder):
+    pass
+
+
+class MomoOrder(PaymentOrder):
+    pass
+
+
+class PaypalOrder(PaymentOrder):
+    pass
+
+
+class MojoOrder(PaymentOrder):
+    pass

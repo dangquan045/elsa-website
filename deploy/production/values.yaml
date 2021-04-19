@@ -96,3 +96,6 @@ cronjob:
     paypal:
       schedule: "* * * * *"
       curl_arg: http://website/api/cron/paypal
+    mojo:
+      schedule: "*/5 * * * *"
+      curl_arg: http://website/api/cron/mojo

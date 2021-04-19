@@ -12,9 +12,11 @@ urlpatterns = [
     url(r"^payoo-fix$", login_required(payment_views.PayooFix.as_view()), name="payoo-fix"),
     # url(r"^paypal-fix$", login_required(payment_views.PaypalFix.as_view()), name="payoo-fix"),
     url(r"^get-momo-url$", lead_views.MomoUrl.as_view(), name="get-momo-url"),
+    url(r"^get-mojo-url$", lead_views.MomoUrl.as_view(), name="get-momo-url"),
     url(r"^get-payoo-form", lead_views.PayooForm.as_view(), name="get-payoo-form"),
     url(r"^get-qr-code", lead_views.PayooQRCode.as_view(), name="get-payoo-qr"),
     url(r"^new-payment/thank-you/momo", payment_views.MomoReturn.as_view(), name="return_momo_get"),
+    url(r"^new-payment/thank-you/mojo", payment_views.MojoReturn.as_view(), name="return_mojo_get"),
     url(r"^notify_momo$", payment_views.MomoReturn.as_view(), name="notify_momo_post"),
     url(r"^paypal1$", payment_views.PayPal.as_view(), name="paypal1"),
     url(r"^new-payment/thank-you/paypal", payment_views.PayPal.as_view(), name="paypal1"),
@@ -23,6 +25,7 @@ urlpatterns = [
     url(r"^notify_payoo$", payment_views.PayooNotify.as_view(), name="notify_payoo_post"),
     url(r"^notify_adyen$", payment_views.AdyenNotify.as_view(), name="notify_adyen_post"),
     url(r"^notify_paypal$", payment_views.PaypalNotify.as_view(), name="notify_paypal_post"),
+    url(r"^notify_mojo$", payment_views.MojoNotify.as_view(), name="notify_mojo_post"),
     # Fundiin
     url(r"^fundiin/update_tags$", fundiin.UpdateTag.as_view(), name="fundiin_update_tags"),
 	url(r"^fundiin/update_payment$", fundiin.UpdateOrder.as_view(), name="fundiin_update_payment"),
@@ -65,6 +68,7 @@ urlpatterns = [
     url(r"^check-discount$", lead_views.DiscountAPI.as_view(), name="check-discount"),
     url(r"^check-discount-multi$", lead_views.DiscountMultiAPI.as_view(), name="check-discount-multi"),
     url(r"^check-discount-paypal$", lead_views.DiscountAPIPaypal.as_view(), name="check-discount-paypal"),
+    url(r"^check-discount-mojo$", lead_views.DiscountAPIMojo.as_view(), name="check-discount-mojo"),
     url(r"^check-discount-fundiin$", lead_views.DiscountAPIFundiin.as_view(), name="check-discount-fundiin"),
     url(r"^exchange_crm_id$", baseviews.ExchangeCrm.as_view(), name="exchange_crm_id"),
 ]

@@ -98,6 +98,7 @@ class PaymentNonCOD(NewPayment):
 class DiscountAPI(BaseLeadView):
     http_method_names = ['post']
     gen_payment_params = False
+    default_currency = 'vnd'
 
     def update_crm(self, data):
         data['crm_amount'] = data['new_price']
@@ -291,7 +292,7 @@ class DiscountAPI(BaseLeadView):
             'name': request.POST.get('name', ''),
             'email': request.POST.get('email', ''),
             'phone': request.POST.get('phone', ''),
-            'currency': request.POST.get('currency', 'vnd').lower(),
+            'currency': request.POST.get('currency', self.default_currency).lower(),
             'crm_id': request.POST.get('crm_id', ''),
             'type': request.POST.get('type', 'LEAD'),
             'method': request.POST.get('method', ''),
@@ -356,6 +357,8 @@ class DiscountMultiAPI(DiscountAPI):
 
 
 class DiscountAPIPaypal(DiscountAPI):
+    default_currency = 'usd'
+
     def generate_payment_params(self, is_valid, new_price, order_description, data):
         if is_valid:
             amt = new_price
@@ -411,6 +414,43 @@ class DiscountAPIFundiin(DiscountAPI):
         }
 
 
+class DiscountAPIMojo(DiscountAPI):
+    default_currency = 'inr'
+
+    def generate_payment_params(self, is_valid, new_price, order_description, data):
+        if is_valid:
+            amt = new_price
+        else:
+            amt = data['price']
+
+        amt = two_decimal_number(amt)
+        crm_id = data["crm_id"]
+        if not crm_id:
+            crm_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
+            # lead_fake = self.create_lead_fake(crm_id, data['name'], data['phone'], data['email'], data['lead_source'],
+            #                                   data['membership'], extra_crmid= 'Fundiin')
+        if data['web_tracking_lead_source']:
+            self.save_web_tracking_lead_source(crm_id, data['web_tracking_lead_source'],
+                                           **{key: data[key] for key in data if key not in ['crm_id', 'web_tracking_lead_source']})
+        fields = ['order_id', 'crm_id', 'type', 'name', 'email', 'phone',
+                  'membership', 'discount_code', 'price', 'lead_source']
+        obj = {key: data.get(key,' ') for key in fields}
+        obj['second_discount_code'] = data.get('voucher', '')
+
+        membership = data.get('membership', '')
+        email = data.get('email', '')  # TODO: decide to ask for email or not
+        name = data.get('name', '')
+        phone = data.get('phone', '')
+        discount_code = data.get('discount_code') or 'INFIN'
+        # currency = 'INR'
+        _type = data.get('type', 'LEAD')
+        lead_source = data.get('lead_source', '')
+        pay_url = payment_portal.generate_mojo_url(crm_id, membership, amt, order_description,
+                                                   discount_code, email, phone, name, _type, lead_source=lead_source,
+                                                   )
+        return {'mojo_url': pay_url}
+
+
 @log_cookie_all_view_function
 class PaymentCOD(BaseView):
     http_method_names = ['get']
@@ -445,6 +485,28 @@ class MomoUrl(BaseLeadView):
     """
     http_method_names = ['get']
     pass
+
+
+class MojoUrl(BaseLeadView):
+    http_method_names = ['get']
+    get_api = 'gen mojo payment url'
+    prefix_default = 'INFIN'
+
+    def get(self, request):
+        membership = request.GET.get('membership', '')
+        email = request.GET.get('email', '')
+        record_id = request.GET.get('record_id', '')
+        name = request.GET.get('name', '')
+        phone = request.GET.get('phone', '')
+        discount_code = request.GET.get('discount_code', self.prefix_default)
+        currency = request.POST.get('currency', '')
+        _type = request.GET.get('type', 'LEAD')
+        lead_source = request.GET.get('lead_source', '')
+        order_description, amount = self.get_amount(membership, discount_code=discount_code, currency=currency)
+        pay_url = payment_portal.generate_mojo_url(record_id, membership, amount, order_description,
+                                      discount_code, email, phone, name, _type, lead_source=lead_source,
+                                      )
+        return HttpResponse(json.dumps({'pay_url': pay_url}), content_type='application/json')
 
 
 class PayooForm(BaseLeadView):
