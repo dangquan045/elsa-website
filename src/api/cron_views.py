@@ -123,8 +123,9 @@ class MojoCron(MojoReturn):
             if payment_info.get('payment_request', {}).get('status') != 'Completed':
                 payment_info = payment_portal.get_mojo_payment(payment_request_id)
         voucher_list = self.handle_voucher(payment_request_id, payment_info)
-        row.voucher = ','.join(voucher_list)
-        row.save()
+        if voucher_list:
+            row.voucher = ','.join(voucher_list)
+            row.save()
         return HttpResponse('[done]')
 
 

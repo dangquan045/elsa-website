@@ -1005,7 +1005,7 @@ class MojoReturn(BasePaymentView):
                                                 amount, currency.lower(),
                                                 device, method, payment_info)
             return voucher_list
-        return None
+        return []
 
     def get(self, request):
         """
