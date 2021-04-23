@@ -846,6 +846,40 @@ class AjaxGlobalLead(BaseLead, LandingPageAffiliate):
         return HttpResponse(json.dumps({'record_id': crm_id}), content_type='application/json')
 
 
+class AjaxIdLead(BaseLead, LandingPageAffiliate):
+    def create_lead_id(self, crm_id, currency, country, lead_source, discount_code, membership,
+                           search, email, name, phone, gclid_field):
+        try:
+            now = datetime.datetime.now()
+            formatted_date = now.strftime("%Y-%m-%d")
+            gsheet.post_to_id_lead(crm_id, name, email, phone, membership, discount_code, lead_source, search, formatted_date)
+        except Exception as e:
+            logger.error(f"Fail sync lead to database {str(e)}")
+
+    def post(self, request):
+        email = request.POST.get('email', '')
+        membership = request.POST.get('membership', '')
+        name = request.POST.get('name', '')
+        phone = request.POST.get('phone', '')
+        lead_source = request.POST.get('lead_source', '')
+        discount_code = request.POST.get('discount_code', self.prefix_default)
+        gclid_field = request.POST.get('gclid_field', '')
+        search = request.POST.get('search', self.get_referrer(request))
+        currency = request.POST.get('currency', 'usd')
+        country = get_ip(request)
+        crm_id = request.POST.get('crm_id')
+        web_tracking_lead_source = request.POST.get('web_tracking_lead_source', lead_source)
+        if not crm_id:
+            crm_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
+        if web_tracking_lead_source:
+            self.save_web_tracking_lead_source(crm_id, web_tracking_lead_source,
+                                           query_dict=self.get_query_dict(request),
+                                           cookie=request.COOKIES)
+        self.create_lead_id(crm_id, currency, country, lead_source, discount_code, membership, search, email,
+                            name, phone, gclid_field)
+        return HttpResponse(json.dumps({'record_id': crm_id}), content_type='application/json')
+
+
 class ChatBotView(BaseLeadView):
     http_method_names = ['post']
 

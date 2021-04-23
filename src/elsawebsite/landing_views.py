@@ -220,6 +220,8 @@ class LandingPageDiscount(BaseLandingView):
             return 'vn/new_index_to_discount_br.html'
         if request.LANGUAGE_CODE.lower() == 'hi':
             return 'vn/new_index_to_discount_in.html'
+        if request.LANGUAGE_CODE.lower() == 'id':
+            return 'vn/new_index_to_discount_id.html'
         return self.get_template
 
 
