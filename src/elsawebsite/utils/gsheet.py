@@ -94,6 +94,17 @@ class GsheetWriter:
         return special_sheets(membership, voucher_list, customer_email, discount_code, amt, discount_percent,
                               formatted_date=formatted_date)
 
+    @staticmethod
+    def post_to_tracking_vat(deal_date, vat_number, vat_company, vat_name, vat_address, membership, quantity,
+                             base_price,
+                             total_price, payment_method, vat_email):
+        return post_to_tracking_vat(deal_date, vat_number, vat_company, vat_name, vat_address, membership, quantity,
+                                    base_price, total_price, payment_method, vat_email)
+
+    @staticmethod
+    def post_to_id_lead(*args):
+        return post_to_id_lead(*args)
+
 
 def create_new_client():
     DIRNAME = os.path.dirname(os.path.dirname(__file__))
@@ -365,6 +376,22 @@ def post_to_tracking_vat(deal_date, vat_number, vat_company, vat_name, vat_addre
     tracking_sheet = open_sheet_by_key(TRACKING_VAT, worksheet=0)
     row = [deal_date, vat_number, vat_company, vat_name, vat_address, membership, quantity, base_price,
            total_price, payment_method, vat_email]
+    tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+
+
+@_retry
+def post_to_tracking_vat(deal_date, vat_number, vat_company, vat_name, vat_address, membership, quantity, base_price,
+                         total_price, payment_method, vat_email):
+    tracking_sheet = open_sheet_by_key(TRACKING_VAT, worksheet=0)
+    row = [deal_date, vat_number, vat_company, vat_name, vat_address, membership, quantity, base_price,
+           total_price, payment_method, vat_email]
+    tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
+
+
+@_retry
+def post_to_id_lead(*args):
+    tracking_sheet = open_sheet_by_key(settings.ID_LEAD_SHEET, worksheet=0)
+    row = [*args]
     tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
 

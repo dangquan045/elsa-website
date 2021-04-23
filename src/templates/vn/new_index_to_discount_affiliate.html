@@ -201,7 +201,9 @@
 							<div class="col-md-12 col-xs-12 pull-right text-center">
 								<center>
 									<h3><strong>{% trans "HURRY UP! TIME LEFT" %}:</strong></h3>
-									<h3><strong>{% trans "ENTER COUPON CODE TO RECEIVE DISCOUNTS" %}</strong></h3>
+									{%if not extra_info or not extra_info.hide_discount_button %}
+										<h3><strong>{% trans "ENTER COUPON CODE TO RECEIVE DISCOUNTS" %}</strong></h3>
+									{% endif %}
 								</center>
 																<div id="countdown"></div>
 							</div>

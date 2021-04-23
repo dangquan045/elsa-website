@@ -67,7 +67,9 @@
     var prices = {{prices}};
     var order_description = {{ order_description|default:'{}' }};
     {% endautoescape %}
-    //console.log(prices)
+    var DISCOUNT_CODE = "{{discount_code}}";
+	var LEAD_SOURCE = "{{lead_source|default:''}}";
+	var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
     var LANGUAGE_CODE = "{{LANGUAGE_CODE|default:'vi'}}";
     var lead_source = "{{lead_source}}"
     var map = {
