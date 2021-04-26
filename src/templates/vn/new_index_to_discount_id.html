@@ -70,7 +70,6 @@
 
     {% include "vn/ad_channel_tracking/linkedin.html" %}
 	<style>
-		
 		@media (min-width: 1026px){
 			.package_box {
 				display: flex;
@@ -98,7 +97,6 @@
 			src: url("{% static "assets/v2/assets/fonts/elsa-icon.woff" %}");
 		}
 		.elsa-icon {
-
 			font-family: elsa-icon-fix!important;
 		}
 		.mb-15 {
@@ -137,6 +135,9 @@
 		.input-group1 {
 			display: flex;
 		}
+        {% if extra_info and extra_info.custom_style %}
+            {{ extra_info.custom_style }}
+        {% endif %}
 	</style>
 </head>
 <body>
@@ -250,7 +251,7 @@
 										<h3><strong>{% trans "ENTER COUPON CODE TO RECEIVE DISCOUNTS" %}</strong></h3>
 									{% endif %}
 								</center>
-																<div id="countdown"></div>
+								<div id="countdown"></div>
 							</div>
 						</div>
 						<!-- EDIT FROM HERE -->
@@ -574,7 +575,34 @@
 		</div>
 	</footer>
 	<!--end dk-->
-	
+    
+	{% if extra_info and extra_info.testimonial_text %}
+    <section id="testimonial" style="margin-top: 60px;">
+        <div class="container">
+			<div class="row" style="display: flex; flex-wrap: wrap;">
+				<div class="col-md-6 col-xs-12 testimonial-photo" style="margin: auto;">
+                    <center>
+                        <img alt src="{{ extra_info.testimonial_photo }}" style="{{ extra_info.testimonial_style|default:'' }}">
+                    </center>
+				</div>
+				<div class="col-md-6 col-xs-12 testimonial-text" style="padding-top: 100px;">
+					<div class="row">
+						<div class="col-md-12 col-xs-12">
+                            {{ extra_info.testimonial_text|safe }}
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+    </section>
+	{% elif extra_info and extra_info.testimonial_photo %}
+	<section id="testimonial" style="margin-top: 60px;">
+		<center>
+			<img alt src="{{ extra_info.testimonial_photo }}" style="{{ extra_info.testimonial_style|default:'width: 100%;' }}">
+		</center>
+    </section>
+    {% endif %}
+
 	<section id="section1">
 		<div class="container">
 			<div class="col-md-10 col-md-offset-1 col-xs-12">
