@@ -66,6 +66,7 @@ if (payment.membership === 'one_year_credit') {
 // TODO: throw error and push notification to admin if not payment.price
 payment.pay_price = 1995000;
 payment.orderInformation = {
+    crm_id: RECORD_ID,
     record_id: RECORD_ID,
     email: RECORD_EMAIL,
     name: RECORD_NAME,
@@ -381,10 +382,24 @@ payment.payWithQRCode = function () {
 }
 
 payment.payWithFundiin = function () {
-    var data = payment.orderInformation;
-    data.price = payment.price;
-    data.method = 'fundiin';
-    data.type = 'LEAD';
+    // var data = payment.orderInformation;
+    // data.price = payment.price;
+    // data.method = 'fundiin';
+    // data.type = 'LEAD';
+    var data = {
+        'voucher': $('#discount-input').val(),
+        'currency': 'vnd',
+        'discount_code': payment.orderInformation.discount_code,
+        'lead_source': payment.orderInformation.lead_source,
+        'membership': payment.orderInformation.membership,
+        'price': payment.price,
+        'method': 'fundiin',
+        'email': payment.orderInformation.email,
+        'phone': payment.orderInformation.phone,
+        'crm_id': payment.orderInformation.record_id,
+        'name': payment.orderInformation.name,
+        'type': payment.orderInformation.type,
+    }
     $.post(
         '/payment/check-discount-fundiin',
         data,
