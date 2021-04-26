@@ -373,7 +373,7 @@ class DiscountAPIPaypal(DiscountAPI):
             #                                   data['membership'], extra_crmid= 'PAYPAL')
         if data['web_tracking_lead_source']:
             self.save_web_tracking_lead_source(crm_id, data['web_tracking_lead_source'],
-                                           **{key: data[key] for key in data if key not in ['crm_id', 'web_tracking_lead_source']})
+                                               **{key: data[key] for key in data if key not in ['crm_id', 'web_tracking_lead_source']})
         session = payment_portal.PayPalTweak.combine_info(data['membership'], data['phone'], data['email'],
                                                           data['discount_code'], data['voucher'], data['type'],
                                                           data['name'], str(amt), data["currency"], data['lead_source'])
@@ -397,15 +397,17 @@ class DiscountAPIFundiin(DiscountAPI):
         amt = two_decimal_number(amt)
         crm_id = data["crm_id"]
         if not crm_id:
+            logger.warning(f"crm_id empty: {data}")
             crm_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
+            data["crm_id"] = crm_id
             lead_fake = self.create_lead_fake(crm_id, data['name'], data['phone'], data['email'], data['lead_source'],
-                                              data['membership'], extra_crmid= 'Fundiin')
+                                              data['membership'], extra_crmid='Fundiin')
         if data['web_tracking_lead_source']:
             self.save_web_tracking_lead_source(crm_id, data['web_tracking_lead_source'],
-                                           **{key: data[key] for key in data if key not in ['crm_id', 'web_tracking_lead_source']})
+                                               **{key: data[key] for key in data if key not in ['crm_id', 'web_tracking_lead_source']})
         fields = ['order_id', 'crm_id', 'type', 'name', 'email', 'phone',
                   'membership', 'discount_code', 'price', 'lead_source']
-        obj = {key: data.get(key,' ') for key in fields}
+        obj = {key: data.get(key, ' ') for key in fields}
         obj['second_discount_code'] = data.get('voucher', '')
         is_success, message = CreateOrder().call_fundiin_booking_api(obj)
         return {
