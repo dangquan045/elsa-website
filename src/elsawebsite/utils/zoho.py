@@ -84,6 +84,22 @@ def create_lead_handler(crm_insert_data):
         raise msg
 
 
+def break_quantity_memberships(membership):
+    _memberships = membership.split(' and ')
+    memberships = {}
+    for _ in _memberships:
+        info = _.split(' x ')
+        number, name = info if len(info) > 1 else (1, info[0])
+        memberships[name] = int(number)
+    return memberships
+
+
+def is_quantity(membership):
+    memberships = break_quantity_memberships(membership)
+    quantity = sum(memberships.values())
+    return quantity > 1
+
+
 # @pf.logger_args
 @fake_zoho
 def create_lead_crm(name, phone, email, lead_source, membership,
@@ -92,6 +108,13 @@ def create_lead_crm(name, phone, email, lead_source, membership,
     email = post_data.get("email", email)
     _name = post_data.get("name", name)
     last_name = _name + "---BLOCKED-EMAIL" if zoho_helpers.is_disposable(email) else _name
+
+    QUANTITY_PACKAGE = {
+        "quantity_package": post_data.get("membership", membership),
+    }
+    if is_quantity(QUANTITY_PACKAGE["quantity_package"]):
+        # TODO: @Tomia -> go with quantity function, remember to add **QUANTITY_PACKAGE to crm_insert_data
+        print(f'Quantity! {QUANTITY_PACKAGE["quantity_package"]}')
 
     LEAD_INFORMATION = {
         "Last_Name": last_name,
@@ -151,6 +174,7 @@ def create_lead_crm(name, phone, email, lead_source, membership,
                 **LEAD_INFORMATION,
                 **TRACKING_PARAMETERS,
                 **CUSTOMER_INSIGHTS,
+                **QUANTITY_PACKAGE
             }
         ]
     }
