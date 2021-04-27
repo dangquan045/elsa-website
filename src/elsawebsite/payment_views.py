@@ -192,16 +192,7 @@ class NewPayPal(BasePaymentView):
         last_name = paypal_data['last_name']
         customer_email = 'EMAIL'  # paypal_data['payer_email'].replace('%40', '@') can not expose user info
         customer_country = paypal_data['residence_country']
-        item_number = paypal_data['item_number']
-
-        is_subscription = False
-        if 'SUBSCRIPT' in item_number:
-            is_success = self.check_subscription(tx)
-            if is_success:
-                return render(request, 'vn/subscribes/thankyou.html')
-            else:
-                is_subscription = True
-
+        # No need to check subscription
         try:
             first_name = urllib.parse.unquote(first_name)
             last_name = urllib.parse.unquote(last_name)
@@ -216,7 +207,7 @@ class NewPayPal(BasePaymentView):
         return render(request, page_template,
                       {"voucher_list": voucher_list, "customer_email": customer_email, 'name': name,
                        'discount_code': '', 'method': 'paypal', 'lead_source': '', 'transaction_id': tx,
-                       'amount': amt, "is_subscription": is_subscription})
+                       'amount': amt})
 
     def success_case(self, request, tx, paypal_data, discount_code, price_reducing_code, crm_id, _type, phone, lead_source):
         device = get_device(request)
@@ -499,7 +490,7 @@ class PayPal(NewPayPal):
                 logger.warning(f'Rerun paypal {request.GET.dict()}')
                 return self.rerun_success_case(request, tx, paypal_data)
         except Exception as e:
-            pass
+            raise
 
         if paypal_data.get('custom'):
             return self.new_api(request, paypal_data)
