@@ -97,7 +97,7 @@ def break_quantity_memberships(membership):
 def is_quantity(membership):
     memberships = break_quantity_memberships(membership)
     quantity = sum(memberships.values())
-    return quantity > 1
+    return quantity > 1 or '1 x ' in membership
 
 
 # @pf.logger_args
