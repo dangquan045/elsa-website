@@ -242,10 +242,10 @@ let handleCustomerInfo = function(){
 		btnNextStep = $('.btn-next-step');
 	//Process to next step - payment and update customer info cart
 	btnNextStep.on('click', function(e){
-		if (!allowOnePackages()) {
-			alert("Hiện tại bạn chỉ có thể mua một gói học cho một lần");
-			return false;
-		}
+		// if (!allowOnePackages()) {
+		// 	alert("Hiện tại bạn chỉ có thể mua một gói học cho một lần");
+		// 	return false;
+		// }
 		e.preventDefault();
 		let name = fNameCustomerForm.val(),
 			phone = lNameCustomerForm.val(),
@@ -353,10 +353,10 @@ payment.process = function () {
 }
 
 payment.Order = function () {
-	if (!allowOnePackages()) {
-		alert("Hiện tại bạn chỉ có thể mua một gói học cho một lần");
-		return false;
-	}
+	// if (!allowOnePackages()) {
+	// 	alert("Hiện tại bạn chỉ có thể mua một gói học cho một lần");
+	// 	return false;
+	// }
 	if (payment.method === 'payoo') {
 		payment.payWithPayoo(payment.orderInformation);
 	} else if (payment.method === 'momo') {

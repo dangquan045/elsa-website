@@ -38,7 +38,7 @@ class BaseLandingView(BaseView):
     prefixes = {}
     url = ''
     extra_param = {}
-    memberships = ()
+    memberships = []
     memberships_lang = {}
 
     def get_extra_param(self, request):
@@ -114,6 +114,8 @@ class QuantityPayment(BaseLandingView):
     lead_source = 'QUANTITY'
     lang = 'vi'
     multiple = True
+    memberships = ["lifetime_membership", "one_year_credit", "six_months_credit", "three_months_credit",
+                   "one_month_credit"]
 
     def get_extra_param(self, request):
         member_quantity = request.GET.get('member_quantity', '{"lifetime_membership":"1"}')
@@ -288,6 +290,9 @@ class LandingPageAffiliate(LandingPageDiscount):
         'br': 'AFFBR',
     }
     url = '/aff'
+
+    def _get_template(self, request):
+        return self.get_template
 
 
 class ElsaVNAT(BaseLandingView):

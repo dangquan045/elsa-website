@@ -107,7 +107,7 @@ class DiscountFirst:
                             f'{self.input_discount_code} {self.discount_code}')
             raise ValueError(f'Missing price for {membership} {self.input_discount_code} {self.discount_code}')
         # TODO: using default code for missing membership
-        return {
+        data = {
             'currency': self.plan['currency'],
             'membership': membership,
             'order_description': order_description,
@@ -115,9 +115,14 @@ class DiscountFirst:
             'discount_percent': self.plan['discount_percent'][membership],
             'discount_price': self.plan['discount_prices'][membership],
             'order_description_short': ORDER_DESCRIPTION_SHORT.get(lang, ORDER_DESCRIPTION_SHORT['en'])[membership],
-            'usd': self.plan.get('usd', {}).get(membership, 0),
-            'base_usd': self.plan.get('base_usd', {}).get(membership, 0),
         }
+        if 'usd' in self.plan:
+            data['usd'] = self.plan['usd'][membership]
+            data['base_usd'] = self.plan['base_usd'][membership]
+        elif self.plan['currency'] == 'usd':
+            data['usd'] = self.plan['discount_prices'][membership]
+            data['base_usd'] = self.plan['base_prices'][membership]
+        return data
 
     def check_price(self, price, membership):
         """
@@ -127,7 +132,7 @@ class DiscountFirst:
         :param membership:
         :return:
         """
-        if self.currency == 'usd' and 'usd' in self.plan:
+        if self.currency == 'usd':
             amount_order = self.get(membership)['usd']
         else:
             amount_order = self.get(membership)['discount_price']

@@ -44,7 +44,7 @@ urlpatterns = [
     # url(r"^e-e-learning$", promotion_views.Mutsuo.as_view(), name="e-e-learning"),
 
     # Global landing page
-    url(r"^aff$", landing_views.LandingPageAffiliate.as_view(), name="aff"),
+    # url(r"^aff$", landing_views.LandingPageAffiliate.as_view(), name="aff"),
 
     # unused
     # url(r"^new-package$", landing_views.ElsaVNSPECIALNEWPRICE.as_view(), name="promo-vn-special-new"),

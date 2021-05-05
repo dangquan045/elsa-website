@@ -7,6 +7,7 @@ import logging
 import math
 import urllib
 import uuid
+from urllib import parse
 
 import requests
 import xmltodict
@@ -20,7 +21,7 @@ from elsawebsite.utils import email
 from elsawebsite.utils.currency_format import two_decimal_number
 from elsawebsite.utils.payment_portal import PayPalTweak
 from zohoelsa.models import LeadsGlobal
-from .baseviews import BasePaymentView, BasePaymentViewVN
+from .baseviews import BasePaymentView, BasePaymentViewVN, BasePaymentViewPP
 from .utils import get_ip, get_device
 from .utils import fpt
 from .utils import zoho
@@ -49,7 +50,8 @@ log_api_method = pf.create_exception_log_decorator_for_class(logger=logger,
                                                              )
 
 
-class NewPayPal(BasePaymentView):
+class NewPayPal(BasePaymentViewPP):
+
     def check_price(self, discount_code, currency, price, membership):
         discount_first = DiscountFirst(discount_code, currency)
         return discount_first.check_membership(price, membership)
@@ -76,8 +78,11 @@ class NewPayPal(BasePaymentView):
         transaction_fields = dict()
         for field in fields[1:(len(fields) - 1)]:
             details = field.split('=')
-            logger.debug(f"details: {details}")
-            transaction_fields[details[0]] = details[1]
+            try:
+                transaction_fields[details[0]] = details[1]
+            except IndexError:
+                raise IndexError(f"details: {details}")
+
         return response_status, transaction_fields
 
     @pf.run_async_in_thread
@@ -91,22 +96,27 @@ class NewPayPal(BasePaymentView):
         """
         if float(paypal_data.get('mc_gross')) != float(amt):
             logger.warning('paypal money not match')
+            print('paypal money not match')
             return False
         if str(paypal_data.get('mc_currency').lower()) != str(currency):
             logger.warning('paypal currency not match')
+            print('paypal currency not match')
             return False
-        item_name = str(paypal_data.get('item_name', paypal_data.get('item_name1', '')))
+        item_name = parse.unquote_plus(str(paypal_data.get('item_name', paypal_data.get('item_name1', ''))))
         if item_name != str(membership):
-            logger.warning(f'paypal membership not match')
+            logger.warning(f'paypal membership not match {paypal_data}')
+            print(f'paypal membership not match {paypal_data}')
             return False
         paypal_item_number = str(paypal_data.get('item_number', paypal_data.get('item_number1', '')))
         paypal_item_number = paypal_item_number.split("-ELSASPEAK-")[-1]
         if paypal_item_number != str(order_no):
             logger.warning('paypal order_no not match')
+            print('paypal order_no not match')
             return False
         check_signature = payment_portal.PayPalTweak.sign(f'{amt}_{order_no}_{membership}_{currency}')
         if check_signature != signature:
             logger.warning(f'paypal signature not match {amt}_{order_no}_{membership}_{currency}')
+            print(f'paypal signature not match {amt}_{order_no}_{membership}_{currency}')
             return False
         return True
 
@@ -125,7 +135,7 @@ class NewPayPal(BasePaymentView):
         tx = request.GET.get('tx')
         amt = two_decimal_number(request.GET.get('amt'))
         order_no = request.GET.get('item_number', '').split('-ELSASPEAK-')[-1]
-        membership = request.GET.get('item_name', '')
+        membership = parse.unquote_plus(request.GET.get('item_name', ''))
         status = request.GET.get('st')
         currency = request.GET.get('cc').lower()
 
@@ -213,7 +223,7 @@ class NewPayPal(BasePaymentView):
         device = get_device(request)
         # user info
         amt = float(paypal_data['mc_gross'])
-        membership = paypal_data.get('item_name') or paypal_data.get('item_name1')
+        membership = parse.unquote_plus(paypal_data.get('item_name') or paypal_data.get('item_name1'))
         currency = paypal_data['mc_currency'].lower()
         logger.debug("membership: %s currency %s" % (membership, currency))
 

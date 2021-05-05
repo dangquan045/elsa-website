@@ -16,7 +16,7 @@ let changeTabSection = function(){
 	tabBarSection2.addClass('active');
 	customerInfo.removeClass('hidden');
 	mainContainer.addClass('pd-134');
-	payment.method = $('.payment-gr > ul > li.active').attr('data-type');
+	payment.method = $('.payment-gr > ul > li.active .payment-type').attr('data-type');
 	check_discount_30();
 };
 //Collapse Payment Type
@@ -88,6 +88,7 @@ let allowOnePackages = () => {
 let saveLead = function(name, phone, email, callback) {
 	if (validate(name, phone, email)) {
 		//next step
+		loadingL();
 		payment.information = {
 			name: name,
 			phone: phone,
@@ -127,6 +128,7 @@ let saveLead = function(name, phone, email, callback) {
 					$('input[name=record_id]').val(result.record_id);
 					callback();
 				}
+				stopLoadingL()
 			}
 		});
 	}
@@ -147,10 +149,10 @@ let handleCustomerInfo = function(){
 		btnNextStep = $('.btn-next-step');
 	//Process to next step - payment and update customer info cart
 	btnNextStep.on('click', function(e){
-		if (!allowOnePackages()) {
-			alert("Hiện tại bạn chỉ có thể mua một gói học cho một lần");
-			return false;
-		}
+		// if (!allowOnePackages()) {
+		// 	alert("Hiện tại bạn chỉ có thể mua một gói học cho một lần");
+		// 	return false;
+		// }
 		e.preventDefault();
 		let name = fNameCustomerForm.val(),
 			phone = lNameCustomerForm.val(),
