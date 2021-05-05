@@ -116,6 +116,8 @@ class BaseView(View):
     def get_first_discount(membership, discount_code='', currency=''):
         discount_first = DiscountFirst(discount_code, currency)
         _ = discount_first.get(membership)
+        if currency == 'usd':
+            return _['order_description'], _['usd']
         return _['order_description'], _['discount_price']
 
     @staticmethod
@@ -713,7 +715,7 @@ class BasePaymentView(BaseView, s3.Converter):
             price = float(discount_info.get('vnd', 0))
             if not price:
                 price = self.convert_usd_to_vnd(discount_info.get('amount'))
-            discount_price, list_price = discount_first.get_price_info(None, membership)
+            # discount_price, list_price = discount_first.get_price_info(None, membership)
 
             vat = OrderVAT.get(crm_id)
             if vat is None:
@@ -742,7 +744,9 @@ class BasePaymentView(BaseView, s3.Converter):
                     logger.error('post_to_tracking_vat fail')
 
             if web_tracking_lead_source == 'INFACCESSTRADE':
-                _discount = round((discount_price - price) / discount_price)
+                # TODO: correct
+                # _discount = round((discount_price - price) / discount_price)
+                _discount = self.get_discount_percent(discount_info.get('discount_code'), 'vnd', price, membership)
                 # _discount = discount_first.re_calulate_discount(price, membership)
                 payment_info = {
                     'membership': membership,
@@ -773,6 +777,39 @@ class MultiMembership:
             memberships[name] = int(number)
         return memberships
 
+    def get_discount_percent(self, discount_code, currency, amt, membership):
+        return self.get_first_discount_plan( membership, discount_code=discount_code, currency=currency)['discount_percent']
+
+    def get_first_discount_plan(self, membership, discount_code='', currency=''):
+        memberships = self.break_memberships(membership)
+        discount_first = DiscountFirst(discount_code, currency)
+        result = {}
+        for name in memberships:
+            membership_discount_first = discount_first.get(name)
+            result[name] = membership_discount_first
+
+        order_description = ' and '.join(
+            [f'{memberships[name]} x {result[name]["order_description"]}' for name in memberships if memberships[name]])
+        order_description_short = ' and '.join(
+            [f'{memberships[name]} x {result[name]["order_description_short"]}' for name in memberships if memberships[name]])
+        discount_payoo_momo = 0
+        discount_price = sum([result[name]["discount_price"] * memberships[name] for name in memberships]) + discount_payoo_momo
+        base_price = sum([result[name]["base_price"] * memberships[name] for name in memberships])
+        usd = sum([result[name]["usd"] * memberships[name] for name in memberships])
+        base_usd = sum([result[name]["base_usd"] * memberships[name] for name in memberships])
+        discount_percent = 100 - round(discount_price * 100 / base_price)
+        return {
+            'currency': membership_discount_first['currency'],
+            'membership': membership,
+            'order_description': order_description,
+            'base_price': base_price,
+            'discount_percent': discount_percent,
+            'discount_price': discount_price,
+            'order_description_short': order_description_short,
+            'usd': usd,
+            'base_usd': base_usd,
+        }
+
     def get_amount(self, membership, discount_code='', currency=''):
         memberships = self.break_memberships(membership)
         result = {}
@@ -782,11 +819,13 @@ class MultiMembership:
             result[name] = (order_description, amount_order)
             # if name in ('one_year_credit', 'lifetime_membership'):
             #     discount_payoo_momo = -30000
-
-        order_description = ' and '.join(
-            [f'{memberships[name]} x {result[name][0]}' for name in memberships if memberships[name]])
-
-        amount_order = sum([int(result[name][1]) * memberships[name] for name in memberships]) + discount_payoo_momo
+        if sum(memberships.values()) > 1:
+            order_description = ' + '.join(
+                [f'{memberships[name]} x {result[name][0]}' for name in memberships if memberships[name]])
+        else:
+            for name in memberships:
+                order_description = result[name][0]
+        amount_order = sum([result[name][1] * memberships[name] for name in memberships]) + discount_payoo_momo
 
         return order_description, amount_order
 
@@ -811,6 +850,45 @@ class MultiMembership:
         return order_description, amount_order
 
 
+class BasePaymentViewPP(MultiMembership, BasePaymentView):
+    """
+    For paypal multiple membership
+    """
+    currency = 'usd'
+
+    def gen_voucher_list(self, membership, quantity, discount_percent, discount_code, amt,
+                        method='paypal', price_reducing_code='', lead_source=''):
+        voucher_list = {}
+        code = None
+        if price_reducing_code:
+            code = DiscountSecond(price_reducing_code, used=True, membership=membership, method=method,
+                                  price=amt, prefix=discount_code, lead_source=lead_source).code
+        memberships = self.break_memberships(membership)
+        total_amt = 0
+        total_quantity = 0
+        for name in memberships:
+            _, usd_amount_order = self.get_base_amount(name, discount_code=discount_code, currency=self.currency)
+            if code:
+                usd_amount_order = round(code.apply_discount(usd_amount_order, name)[name])
+            total_amt += usd_amount_order * memberships[name]
+            total_quantity += memberships[name]
+            voucher_list.update(BasePaymentView.gen_voucher_list(name, memberships[name],
+                                                                 discount_percent, discount_code,
+                                                                 usd_amount_order, method=method,
+                                                                 price_reducing_code=price_reducing_code,
+                                                                 code=code))
+            print(name, voucher_list)
+        try:
+            if total_amt != float(amt):
+                logger.warning(f'VN - generate voucher - amount of money: {amt} usd != {total_amt} vnd'
+                               f'{discount_code} {price_reducing_code}')
+            if total_quantity > 1:
+                logger.info(f'VN - generate multi voucher {total_quantity}')
+        except:
+            pass
+        return voucher_list
+
+
 class BasePaymentViewVN(MultiMembership, BasePaymentView):
     """
     For payoo and momo portal only
@@ -825,8 +903,6 @@ class BasePaymentViewVN(MultiMembership, BasePaymentView):
         voucher_list = {}
         code = None
         if price_reducing_code:
-            # code = DiscountCode.get(code=price_reducing_code)
-            # TODO: for payoo and momo -> added PA and MO to discount code -> could be bug
             code = DiscountSecond(price_reducing_code, used=True, membership=membership, method=method,
                                   price=amt, prefix=discount_code, lead_source=lead_source).code
         memberships = self.break_memberships(membership)
@@ -836,7 +912,6 @@ class BasePaymentViewVN(MultiMembership, BasePaymentView):
             if method == 'cod':
                 vn_amount_order = amt
             else:
-                # TODO: discount code on base amount
                 _, vn_amount_order = self.get_base_amount(name, discount_code=discount_code, currency=self.currency)
                 if code:
                     vn_amount_order = round(code.apply_discount(vn_amount_order, name)[name])
@@ -907,6 +982,7 @@ class BaseLead(BasePaymentView):
                           'paypal_ID': self.paypal_ID,
                           'check_discount_url': self.check_discount_url,
                           'membership': membership,
+                          'order_description': order_description,
                           'name': name,
                           'email': email,
                           'type': crm_type,

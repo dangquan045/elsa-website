@@ -12,7 +12,7 @@ urlpatterns = [
     url(r"^payoo-fix$", login_required(payment_views.PayooFix.as_view()), name="payoo-fix"),
     # url(r"^paypal-fix$", login_required(payment_views.PaypalFix.as_view()), name="payoo-fix"),
     url(r"^get-momo-url$", lead_views.MomoUrl.as_view(), name="get-momo-url"),
-    url(r"^get-mojo-url$", lead_views.MomoUrl.as_view(), name="get-momo-url"),
+    url(r"^get-mojo-url$", lead_views.MojoUrl.as_view(), name="get-mojo-url"),
     url(r"^get-payoo-form", lead_views.PayooForm.as_view(), name="get-payoo-form"),
     url(r"^get-qr-code", lead_views.PayooQRCode.as_view(), name="get-payoo-qr"),
     url(r"^new-payment/thank-you/momo", payment_views.MomoReturn.as_view(), name="return_momo_get"),
@@ -70,6 +70,7 @@ urlpatterns = [
     url(r"^check-discount-multi$", lead_views.DiscountMultiAPI.as_view(), name="check-discount-multi"),
     url(r"^check-discount-paypal$", lead_views.DiscountAPIPaypal.as_view(), name="check-discount-paypal"),
     url(r"^check-discount-mojo$", lead_views.DiscountAPIMojo.as_view(), name="check-discount-mojo"),
+    url(r"^check-discount-qr$", lead_views.DiscountPayooQRCode.as_view(), name="check-discount-qr"),
     url(r"^check-discount-fundiin$", lead_views.DiscountAPIFundiin.as_view(), name="check-discount-fundiin"),
     url(r"^exchange_crm_id$", baseviews.ExchangeCrm.as_view(), name="exchange_crm_id"),
 ]

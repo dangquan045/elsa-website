@@ -31,11 +31,13 @@ payWithPaypal = function (orderInformation) {
                     $('#paypal-form input[name="amount"]').val(data['new_price']);
                     $('#paypal-form input[name="item_number"]').val(`${data['discount_code']}-ELSASPEAK-${data['order_no']}`);
                     $('#paypal-form input[name="custom"]').val(data['signature']);
+                    $('#paypal-form input[name="item_name"]').val(membership);
                     $("#paypal-form").submit();
                 }
                 stopLoadingL()
             }
         );
+        // TODO: handle http error
     } else {
         $('#paypal-form').submit();
         stopLoadingL()

@@ -433,7 +433,12 @@ def extract_deal_info_for_sms(crm_id, deal_info):
         name = deal_info['Deal_Name']
         phone = deal_info['Phone_number']
         stage = deal_info['Stage']
-        membership = package_sold_to_membership(deal_info['Package_sold'])
+        membership = deal_info.get('quantity_package')
+        if not membership:
+            membership = deal_info.get('Package')
+            if not membership:
+                membership = package_sold_to_membership(deal_info.get('Package_sold'))
+        membership = membership or 'lifetime_membership'
         return name, email, phone, membership, crm_id, stage
     return None
 

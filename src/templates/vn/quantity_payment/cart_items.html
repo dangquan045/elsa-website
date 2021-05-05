@@ -1,33 +1,9 @@
-{% with membership='lifetime_membership' product_name='Gói trọn đời' product_price='1.995.000' %}
-    {% include "vn/quantity_payment/cart_item.html" %}
-{% endwith %}
-{% with membership='two_years_credit' product_name='Gói hai năm' product_price='1395000' %}
-    {% include "vn/quantity_payment/cart_item.html" %}
-{% endwith %}
-{% with membership='one_year_credit' product_name='Gói một năm' product_price='895.000' %}
-    {% include "vn/quantity_payment/cart_item.html" %}
-{% endwith %}
-{% with membership='six_months_credit' product_name='Gói sáu tháng' product_price='489.000' %}
-    {% include "vn/quantity_payment/cart_item.html" %}
-{% endwith %}
-{% with membership='three_months_credit' product_name='Gói ba tháng' product_price='289.000' %}
-    {% include "vn/quantity_payment/cart_item.html" %}
-{% endwith %}
-{% with membership='one_month_credit' product_name='Gói một tháng' product_price='99.000' %}
-    {% include "vn/quantity_payment/cart_item.html" %}
-{% endwith %}<!--
-{% if is_extra_member %}
-{% with membership='six_months_credit' product_name='Gói sáu tháng' product_price='489.000' %}
-    {% include "vn/quantity_payment/cart_item.html" %}
-{% endwith %}
-{% with membership='three_months_credit' product_name='Gói ba tháng' product_price='289.000' %}
-    {% include "vn/quantity_payment/cart_item.html" %}
-{% endwith %}
-{% with membership='one_month_credit' product_name='Gói một tháng' product_price='99.000' %}
-    {% include "vn/quantity_payment/cart_item.html" %}
-{% endwith %}
-{% endif %}
--->
+{% load ui_filters %}
+{% for membership in memberships %}
+    {% with product_name=order_description|get_item:membership product_price=prices.discount_prices|get_item:membership %}
+        {% include "vn/quantity_payment/cart_item.html" %}
+    {% endwith %}
+{% endfor %}
 <style>  
     .quantity > div {
         display: inline-block;
@@ -100,6 +76,22 @@
     }
 </style>
 <script>
+	{% autoescape off %}
+	const prices = {{ prices }};
+	const order_description = {{ order_description|default:'{}' }};
+	const DISCOUNT_FIRST = {{discount_first|default:'{}' }};
+	const MULTIPLE = "{{multiple}}" == 'True';
+	const MEMBERSHIPS = {{memberships|default:'[]'}};
+	const environ = "{{environ}}";
+	var price_membership = {{prices.discount_prices}};
+	{% endautoescape %}
+	var DISCOUNT_CODE = "{{discount_code|default:''}}";
+	var LEAD_SOURCE = "{{lead_source|default:''}}";
+	var ENVIRON = "{{environ|default:'PROD'}}";
+	var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
+	var PRICE = "{{price|default:''}}";
+</script>
+<script>
     //TODO get order from param
     var urlSite = window.location.href
 	var newTempUrlSite = new URL(urlSite)
@@ -133,14 +125,7 @@
             order && 'one_month_credit' in order ? parseInt(order['one_month_credit']) : 0
         ),
     }
-    var price_membership = {
-        'lifetime_membership' : 1995000,
-        'one_year_credit': 895000,
-        'six_months_credit': 489000,
-        'three_months_credit': 289000,
-        'one_month_credit': 99000,
-        'two_years_credit': 1395000,
-    };
+    // var price_membership = prices.discount_prices;
     function calculateTotalMoney(discount_money) {
         let temp = 0;
         $.each(quantity, (key, val) => {
@@ -178,7 +163,7 @@
     function buildMembership() {
         let memOrderString = '';
         for (let o in quantity) {
-            if (quantity[o] > 0) return o;  // only one
+            // if (quantity[o] > 0) return o;  // only oneRerun paypal
             if(quantity.hasOwnProperty(o)) {
                 if (quantity[o] > 0) {
                     memOrderString += memOrderString ? ` and ${quantity[o]} x ${o}` : `${quantity[o]} x ${o}`
