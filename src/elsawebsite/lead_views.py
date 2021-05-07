@@ -757,6 +757,7 @@ class AjaxPayment(BaseLeadView):
         currency = request.POST.get('currency', 'vnd')
         order_description, amount_order = self.get_amount(membership, discount_code=discount_code,
                                                                   currency=currency)
+        amount_dict = self.get_amount_dict(membership, discount_code=discount_code, currency=currency)
         # TODO: refactor with momo/payoo discount
         new_param = {
             'campaign_id': request.POST.get('campaign_id'),
@@ -809,7 +810,7 @@ class AjaxPayment(BaseLeadView):
 
             crm_id = self.create_lead_crm(name, phone, email, lead_source, membership,
                                           post_data=post_data, query_dict=query_dict, order_info=order_info,
-                                          cookie=cookie)
+                                          cookie=cookie, amount_dict=amount_dict)
             if web_tracking_lead_source:
                 self.save_web_tracking_lead_source(crm_id, web_tracking_lead_source,
                                                query_dict=self.get_query_dict(request),

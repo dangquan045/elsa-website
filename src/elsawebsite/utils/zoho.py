@@ -14,6 +14,7 @@ from elsawebsite import settings
 from elsawebsite.elsa_dw.zoho.crm.v2.client import CRMClient
 from helper import profile as pf
 from . import zoho_fake, zoho_v1, zoho_helpers
+
 # from .zoho_helpers import lead_tracking_mapper, get_fb_ad_info, save_maillist_to_db, is_disposable
 
 logger = logging.getLogger(__name__)
@@ -100,11 +101,44 @@ def is_quantity(membership):
     return quantity > 1 or '1 x ' in membership
 
 
-# @pf.logger_args
+def quantity_package(membership, amount_dict):
+    _membership = break_quantity_memberships(membership)
+
+    lifetime_quantity = _membership["lifetime_membership"]
+    lifetime_amount = amount_dict["lifetime_membership"]
+    two_years_quantity = _membership["two_years_credit"]
+    two_years_amount = amount_dict["lifetime_membership"]
+    one_year_quantity = _membership["one_year_credit"]
+    one_year_amount = amount_dict["lifetime_membership"]
+    six_months_quantity = _membership["six_months_credit"]
+    six_months_amount = amount_dict["lifetime_membership"]
+    three_months_quantity = _membership["three_months_credit"]
+    three_months_amount = amount_dict["lifetime_membership"]
+    one_month_quantity = _membership["one_month_credit"]
+    one_month_amount = amount_dict["lifetime_membership"]
+
+    quantity_dict = {
+        "LT_quantity": lifetime_quantity,
+        "LT_amount": lifetime_amount,
+        "2Y_quantity": two_years_quantity,
+        "2Y_amount": two_years_amount,
+        "1Y_quantity": one_year_quantity,
+        "1Y_amount": one_year_amount,
+        "6M_quantity": six_months_quantity,
+        "6M_amount": six_months_amount,
+        "3M_quantity": three_months_quantity,
+        "3M_amount": three_months_amount,
+        "1M_quantity": one_month_quantity,
+        "1M_amount": one_month_amount,
+    }
+
+    return quantity_dict
+
+
 @fake_zoho
 def create_lead_crm(name, phone, email, lead_source, membership,
-                    post_data={}, query_dict={}, order_info={}, cookie={}, **kwargs) -> str:
-
+                    post_data={}, query_dict={}, order_info={}, cookie={}, amount_dict={},
+                    **kwargs) -> str:
     email = post_data.get("email", email)
     _name = post_data.get("name", name)
     last_name = _name + "---BLOCKED-EMAIL" if zoho_helpers.is_disposable(email) else _name
@@ -114,7 +148,11 @@ def create_lead_crm(name, phone, email, lead_source, membership,
     }
     if is_quantity(QUANTITY_PACKAGE["quantity_package"]):
         # TODO: @Tomia -> go with quantity function, remember to add **QUANTITY_PACKAGE to crm_insert_data
-        print(f'Quantity! {QUANTITY_PACKAGE["quantity_package"]}')
+        QUANTITY_PACKAGE = {
+            **QUANTITY_PACKAGE,
+            **quantity_package(membership, amount_dict)
+        }
+        print(f'Quantity! {QUANTITY_PACKAGE}')
 
     LEAD_INFORMATION = {
         "Last_Name": last_name,
@@ -204,7 +242,6 @@ def create_chatbot_lead(last_name: str, phone_number: str, email: str, amount: i
                         level: str, promotion: str, plugin: str, messenger_user_id: str,
                         street='', ward='', district='', city='', note='',
                         ) -> str:
-
     _name = last_name
     _name = _name[0:80]
     last_name = _name + "---BLOCKED-EMAIL" if zoho_helpers.is_disposable(email) else _name
@@ -545,7 +582,8 @@ def update_shipment_status(record_id, delivery_status, reason='', delivery_partn
     try:
 
         response = crm_update_record(record_id=record_id, data=data, module="DEAL")
-        logger.info(f'update_shipment_status {record_id}, delivery_status {delivery_status}, delivery_partners {delivery_partners} successful. {response.text}')
+        logger.info(
+            f'update_shipment_status {record_id}, delivery_status {delivery_status}, delivery_partners {delivery_partners} successful. {response.text}')
         return response.text
 
     except Exception as e:
@@ -753,7 +791,6 @@ def get_contact_id_from_deal_zoho(record_id):
 
 
 def search_failed_deal(phone, deal_id):
-
     try:
         crm_client = crm_client_handler()
         fields = ['Deal_Name', 'Phone_number', 'Email', 'Package_sold', 'Stage', 'Payment_method', 'Owner']
@@ -787,7 +824,8 @@ def search_failed_deal(phone, deal_id):
                     deal_email = response_json['data'][0]['Email']
                     package_sold = response_json['data'][0]['Package_sold']
                     deal_owner_name = response_json['data'][0]['Owner']['name']
-                    zoho_helpers.write_blacklist_deal_to_spreadsheet(deal_id, deal_name, deal_phone, deal_email, package_sold,
+                    zoho_helpers.write_blacklist_deal_to_spreadsheet(deal_id, deal_name, deal_phone, deal_email,
+                                                                     package_sold,
                                                                      deal_owner_name, closed_lost_count)
         else:
             logger.error(f"search_failed_deal::: Get an error when search Deal, record {deal_id}, response {response}")
@@ -798,7 +836,6 @@ def search_failed_deal(phone, deal_id):
 
 
 def get_deal_by_deal_id(deal_id, fields=()):
-
     try:
         crm_client = crm_client_handler()
         response = crm_client.DEALS.get_deal_by_deal_id(record_id=deal_id, fields=fields)
@@ -820,16 +857,16 @@ def get_deal_by_deal_id(deal_id, fields=()):
 
 
 def clone_deal_from_deal(in_deal_id):
-
     try:
         crm_client = crm_client_handler()
 
-        fields = ("Deal_Name", "Phone_number", "Email", "Package", "Package_sold", "Amount", "Payment_method", "Promotions",
-                  "Owner", "Discount_Code", "Discount_Code_Selling_Price", "Lead_Source", "UTM_Source", "Source_List",
-                  "UTM_Medium", "UTM_Campaign", "UTM_Content", "UTM_Term", "campaign_id", "adset_id", "ads_id",
-                  "GCLID_Field", "FBCLID_Field", "crm_lead_id", "Pick_up_address_N_i_l_y_h_ng", "Ward_Ph_ng_X1",
-                  "District_Qu_n_Huya_n", "City_Th_nh_Ph", "messenger_user_id", "G_Keyword", "G_Matchtype", "fbp",
-                  "browser_id", "user_agent", "user_ip", "Contact_Name")
+        fields = (
+            "Deal_Name", "Phone_number", "Email", "Package", "Package_sold", "Amount", "Payment_method", "Promotions",
+            "Owner", "Discount_Code", "Discount_Code_Selling_Price", "Lead_Source", "UTM_Source", "Source_List",
+            "UTM_Medium", "UTM_Campaign", "UTM_Content", "UTM_Term", "campaign_id", "adset_id", "ads_id",
+            "GCLID_Field", "FBCLID_Field", "crm_lead_id", "Pick_up_address_N_i_l_y_h_ng", "Ward_Ph_ng_X1",
+            "District_Qu_n_Huya_n", "City_Th_nh_Ph", "messenger_user_id", "G_Keyword", "G_Matchtype", "fbp",
+            "browser_id", "user_agent", "user_ip", "Contact_Name")
         response = get_deal_by_deal_id(deal_id=in_deal_id)
         json_response = json.loads(response)['data'][0]
 
