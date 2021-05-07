@@ -200,7 +200,7 @@ def create_lead_crm(name, phone, email, lead_source, membership,
 
 # @pf.logger_args
 def create_chatbot_lead(last_name: str, phone_number: str, email: str, amount: int,
-                        package: str, ad_id: str, source: str,
+                        package: str, ad_id: str, source: str, chat_type: str,
                         level: str, promotion: str, plugin: str, messenger_user_id: str,
                         street='', ward='', district='', city='', note='',
                         ) -> str:
@@ -222,16 +222,22 @@ def create_chatbot_lead(last_name: str, phone_number: str, email: str, amount: i
     if not package or package == "":
         package = "lifetime_membership"
 
-    if promotion in ['null', None]:
-        if 'JSON Ad' in source and ad_id.isdigit():
-            lead_source = "CB_MSG"
+    lead_source = 'Undefined'
+
+    if chat_type == 'ManyChat':
+        lead_source = 'ManyChat'
+
+    elif chat_type == 'ManyChat':
+        if promotion in ['null', None]:
+            if 'JSON Ad' in source and ad_id.isdigit():
+                lead_source = "CB_MSG"
+            else:
+                lead_source = 'CB_Direct'
         else:
-            lead_source = 'CB_Direct'
-    else:
-        if 'JSON Ad' in source and ad_id.isdigit():
-            lead_source = "CB_MSG"
-        else:
-            lead_source = 'CB_RMK'
+            if 'JSON Ad' in source and ad_id.isdigit():
+                lead_source = "CB_MSG"
+            else:
+                lead_source = 'CB_RMK'
 
     crm_insert_data = {
         "data": [
@@ -253,7 +259,6 @@ def create_chatbot_lead(last_name: str, phone_number: str, email: str, amount: i
                 "adset_id": adset_id,
                 "ads_id": ads_id,
                 "messenger_user_id": messenger_user_id,
-                "Entity_Lead_Source": "FB_Chatbot",
                 "plugin": plugin,
                 "level": level,
                 "Street": street,
