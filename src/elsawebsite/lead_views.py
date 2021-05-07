@@ -201,11 +201,13 @@ class DiscountAPI(BaseLeadView):
             if data['method'] == 'qr-code':
                 payoo_qr = {
                     'payoo_qr': self.generate_payoo_qr(new_price,
-                                          order_description, data["membership"], data['name'], data['phone'],
-                                          data['email'], data['crm_id'], data['discount_code'], data_type=data['type'],
-                                          lead_source=data['lead_source'],
-                                          price_reducing_code=data['voucher'],
-                                          )
+                                                       order_description, data["membership"], data['name'],
+                                                       data['phone'],
+                                                       data['email'], data['crm_id'], data['discount_code'],
+                                                       data_type=data['type'],
+                                                       lead_source=data['lead_source'],
+                                                       price_reducing_code=data['voucher'],
+                                                       )
                 }
         return {
             **payoo_params,
@@ -408,7 +410,8 @@ class DiscountAPIPaypal(DiscountMultiAPI):
             #                                   data['membership'], extra_crmid= 'PAYPAL')
         if data['web_tracking_lead_source']:
             self.save_web_tracking_lead_source(crm_id, data['web_tracking_lead_source'],
-                                               **{key: data[key] for key in data if key not in ['crm_id', 'web_tracking_lead_source']})
+                                               **{key: data[key] for key in data if
+                                                  key not in ['crm_id', 'web_tracking_lead_source']})
         session = payment_portal.PayPalTweak.combine_info(data['membership'], data['phone'], data['email'],
                                                           data['discount_code'], data['voucher'], data['type'],
                                                           data['name'], str(amt), data["currency"], data['lead_source'])
@@ -439,7 +442,8 @@ class DiscountAPIFundiin(DiscountMultiAPI):
                                               data['membership'], extra_crmid='Fundiin')
         if data['web_tracking_lead_source']:
             self.save_web_tracking_lead_source(crm_id, data['web_tracking_lead_source'],
-                                               **{key: data[key] for key in data if key not in ['crm_id', 'web_tracking_lead_source']})
+                                               **{key: data[key] for key in data if
+                                                  key not in ['crm_id', 'web_tracking_lead_source']})
         fields = ['order_id', 'crm_id', 'type', 'name', 'email', 'phone',
                   'membership', 'discount_code', 'price', 'lead_source']
         obj = {key: data.get(key, ' ') for key in fields}
@@ -468,10 +472,11 @@ class DiscountAPIMojo(DiscountMultiAPI):
             #                                   data['membership'], extra_crmid= 'Fundiin')
         if data['web_tracking_lead_source']:
             self.save_web_tracking_lead_source(crm_id, data['web_tracking_lead_source'],
-                                           **{key: data[key] for key in data if key not in ['crm_id', 'web_tracking_lead_source']})
+                                               **{key: data[key] for key in data if
+                                                  key not in ['crm_id', 'web_tracking_lead_source']})
         fields = ['order_id', 'crm_id', 'type', 'name', 'email', 'phone',
                   'membership', 'discount_code', 'price', 'lead_source']
-        obj = {key: data.get(key,' ') for key in fields}
+        obj = {key: data.get(key, ' ') for key in fields}
         obj['second_discount_code'] = data.get('voucher', '')
 
         membership = data.get('membership', '')
@@ -505,7 +510,8 @@ class DiscountPayooQRCode(DiscountMultiAPI):
                                               data['membership'], extra_crmid='QR')
         if data['web_tracking_lead_source']:
             self.save_web_tracking_lead_source(crm_id, data['web_tracking_lead_source'],
-                                               **{key: data[key] for key in data if key not in ['crm_id', 'web_tracking_lead_source']})
+                                               **{key: data[key] for key in data if
+                                                  key not in ['crm_id', 'web_tracking_lead_source']})
         payoo_qr = self.generate_payoo_qr(amt,
                                           order_description, data["membership"], data['name'], data['phone'],
                                           data['email'], crm_id, data['discount_code'], data_type=data['type'],
@@ -568,8 +574,8 @@ class MojoUrl(BaseLeadView):
         lead_source = request.GET.get('lead_source', '')
         order_description, amount = self.get_amount(membership, discount_code=discount_code, currency=currency)
         pay_url = payment_portal.generate_mojo_url(record_id, membership, amount, order_description,
-                                      discount_code, email, phone, name, _type, lead_source=lead_source,
-                                      )
+                                                   discount_code, email, phone, name, _type, lead_source=lead_source,
+                                                   )
         return HttpResponse(json.dumps({'pay_url': pay_url}), content_type='application/json')
 
 
@@ -756,7 +762,7 @@ class AjaxPayment(BaseLeadView):
 
         currency = request.POST.get('currency', 'vnd')
         order_description, amount_order = self.get_amount(membership, discount_code=discount_code,
-                                                                  currency=currency)
+                                                          currency=currency)
         # TODO: refactor with momo/payoo discount
         new_param = {
             'campaign_id': request.POST.get('campaign_id'),
@@ -812,8 +818,8 @@ class AjaxPayment(BaseLeadView):
                                           cookie=cookie)
             if web_tracking_lead_source:
                 self.save_web_tracking_lead_source(crm_id, web_tracking_lead_source,
-                                               query_dict=self.get_query_dict(request),
-                                               cookie=request.COOKIES)
+                                                   query_dict=self.get_query_dict(request),
+                                                   cookie=request.COOKIES)
 
             lead.CRMID = crm_id
             try:
@@ -908,8 +914,8 @@ class AjaxGlobalLead(BaseLead, LandingPageAffiliate):
             crm_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
         if web_tracking_lead_source:
             self.save_web_tracking_lead_source(crm_id, web_tracking_lead_source,
-                                           query_dict=self.get_query_dict(request),
-                                           cookie=request.COOKIES)
+                                               query_dict=self.get_query_dict(request),
+                                               cookie=request.COOKIES)
         lead = self.create_lead_global(crm_id, currency, country, lead_source, discount_code, membership, search, email,
                                        name, phone, gclid_field)
         return HttpResponse(json.dumps({'record_id': crm_id}), content_type='application/json')
@@ -917,11 +923,12 @@ class AjaxGlobalLead(BaseLead, LandingPageAffiliate):
 
 class AjaxIdLead(BaseLead):
     def create_lead_id(self, crm_id, currency, country, lead_source, discount_code, membership,
-                           search, email, name, phone, gclid_field):
+                       search, email, name, phone, gclid_field):
         try:
             now = datetime.datetime.now()
             formatted_date = now.strftime("%Y-%m-%d")
-            gsheet.post_to_id_lead(crm_id, name, email, phone, membership, discount_code, lead_source, search, formatted_date)
+            gsheet.post_to_id_lead(crm_id, name, email, phone, membership, discount_code, lead_source, search,
+                                   formatted_date)
         except Exception as e:
             logger.error(f"Fail sync lead to database {str(e)}")
 
@@ -942,8 +949,8 @@ class AjaxIdLead(BaseLead):
             crm_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
         if web_tracking_lead_source:
             self.save_web_tracking_lead_source(crm_id, web_tracking_lead_source,
-                                           query_dict=self.get_query_dict(request),
-                                           cookie=request.COOKIES)
+                                               query_dict=self.get_query_dict(request),
+                                               cookie=request.COOKIES)
         self.create_lead_id(crm_id, currency, country, lead_source, discount_code, membership, search, email,
                             name, phone, gclid_field)
         return HttpResponse(json.dumps({'record_id': crm_id}), content_type='application/json')
@@ -1007,7 +1014,8 @@ class ChatBotView(BaseLeadView):
                                                   package=package,
                                                   amount=amount, ad_id=ad_id, source=source, promotion=promotion,
                                                   plugin=plugin, level=level, messenger_user_id=messenger_user_id,
-                                                  street=street, ward=ward, district=district, city=city, note=note
+                                                  street=street, ward=ward, district=district, city=city, note=note,
+                                                  chat_type='Chatfuel'
                                                   )
                 # logger.info(f"[INVESTIGATE]_4{__class__.__name__}:::: {crm_id}")
                 data['name'] = name
@@ -1145,3 +1153,88 @@ class ChatbotPaymentPayoo(ChatbotPayment):
 
 class ChatbotPaymentCOD(ChatbotPayment):
     method = 'cod'
+
+
+class ChatbotManyChat(BaseLeadView):
+    http_method_names = ['post']
+
+    def get_query_dict(self, request):
+        search = request.POST.get('search', self.get_referrer(request))
+        return self.search_to_json(search)
+
+    def post(self, request):
+        try:
+            token_hook = request.headers.get('Token-Hook')
+            if token_hook != settings.WEBHOOK_CHATFUEL_TOKEN:
+                logger.warning('/api/manychat :: Token hook is not exist')
+                return HttpResponse(json.dumps(
+                    {'msg': "invalid hash"}), content_type='application/json', status=401)
+            data = request.POST.dict()
+            if not data:
+                try:
+                    data = json.loads(request.body.decode('utf-8'))
+                except:
+                    logger.warning('/api/manychat :: No data found')
+                    return HttpResponse(json.dumps(
+                        {'msg': "missing data"}), content_type='application/json', status=400)
+
+            try:
+                """data require to have key 'messenger_user_id"""
+
+                if not data['messenger_user_id']:
+                    raise KeyError('messenger_user_id')
+                messenger_user_id = data['messenger_user_id']
+
+                _phone = data.get('phone_number', '')
+                phone_number = check_phone(_phone)
+                email = data.get('email', '')
+                email = email_validator(email)
+                if not phone_number:
+                    return HttpResponse(json.dumps(
+                        {'msg': "Wrong phone number"}), content_type='application/json', status=400)
+
+                name = str(data.get('last_name', '')) + ' ' + str(data.get('first_name', ''))
+                package = data.get('package', 'lifetime_membership')
+                amount = data.get('amount', 1995000)
+
+                crm_id = self.create_chatbot_lead(last_name=name, phone_number=phone_number, email=email,
+                                                  package=package, amount=amount, ad_id='', source='', promotion='',
+                                                  plugin='', level='', messenger_user_id=messenger_user_id,
+                                                  street='', ward='', district='', city='', note='',
+                                                  chat_type='ManyChat'
+                                                  )
+
+                data['name'] = name
+                data['phone'] = phone_number
+                data['lead_id'] = crm_id
+                data['email'] = email
+
+                # all data remain in data is saved to json column data
+                ChatbotLead.update_or_create_with_lead(**data)
+            except KeyError as e:
+                msg = f'Wrong/Missing key!!!!!!!! {e}'
+                logger.error(f"[INVESTIGATE]::: {msg} and data:: {data}")
+                return HttpResponse(json.dumps(
+                    {'msg': msg}), content_type='application/json', status=400)
+            except Exception as e:
+                logger.exception('/api/integration-chatbot')
+                return HttpResponse(json.dumps(
+                    {
+                        'msg': 'Can not save to database {}'.format(e),
+                    }), content_type='application/json', status=500)
+
+            return HttpResponse(
+                content=json.dumps(
+                    {'msg': 'Success',
+                     **data,
+                     }
+                ),
+                content_type='application/json',
+                status=200)
+
+
+
+        except Exception as e:
+            logger.exception('/api/manychat :: Server Error')
+            return HttpResponse(json.dumps(
+                {'msg': str(e)}), content_type='application/json', status=400)
