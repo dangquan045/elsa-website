@@ -222,12 +222,10 @@ def create_chatbot_lead(last_name: str, phone_number: str, email: str, amount: i
     if not package or package == "":
         package = "lifetime_membership"
 
-    lead_source = 'Undefined'
-
     if chat_type == 'ManyChat':
         lead_source = 'ManyChat'
 
-    elif chat_type == 'ManyChat':
+    elif chat_type == 'Chatfuel':
         if promotion in ['null', None]:
             if 'JSON Ad' in source and ad_id.isdigit():
                 lead_source = "CB_MSG"
@@ -238,6 +236,8 @@ def create_chatbot_lead(last_name: str, phone_number: str, email: str, amount: i
                 lead_source = "CB_MSG"
             else:
                 lead_source = 'CB_RMK'
+    else:
+        lead_source = 'Undefined'
 
     crm_insert_data = {
         "data": [

@@ -1108,7 +1108,7 @@ class ChatbotPayment(DiscountAPI):
                                                ad_id='', source='', promotion='', plugin='', level='',
                                                messenger_user_id=messenger_user_id, street=data['street'],
                                                ward=data['ward'], district=data['district'], city=data['city'],
-                                               note=data['note'],
+                                               note=data['note'], chat_type='Chatfuel'
                                                )
 
             data['crm_id'] = lead_id
