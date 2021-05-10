@@ -777,6 +777,7 @@ class AjaxPayment(BaseLeadView):
             'Amount': amount_order,
             'Package': membership,
             'quantity_package': membership,
+            'amount_dict': self.get_amount_dict(membership, discount_code=discount_code, currency=currency),
             'Package_Name': order_description.upper(),
             'Currency': currency.upper(),
         }

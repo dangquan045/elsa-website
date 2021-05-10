@@ -837,7 +837,7 @@ class MultiMembership:
             order_description, amount_per_package = self.get_base_amount(name,
                                                                          discount_code=discount_code,
                                                                          currency=currency)
-            amount_dict[name] = (order_description, amount_per_package)
+            amount_dict[name] = amount_per_package
 
         return amount_dict
 

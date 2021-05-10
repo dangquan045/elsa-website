@@ -104,32 +104,32 @@ def is_quantity(membership):
 def parse_quantity_package(membership, amount_dict):
     _membership = break_quantity_memberships(membership)
 
-    lifetime_quantity = _membership.get("lifetime_membership", "")
-    lifetime_amount = amount_dict.get("lifetime_membership", "")
-    two_years_quantity = _membership.get("two_years_credit", "")
-    two_years_amount = amount_dict.get("two_years_credit", "")
-    one_year_quantity = _membership.get("one_year_credit", "")
-    one_year_amount = amount_dict.get("one_year_credit", "")
-    six_months_quantity = _membership.get("six_months_credit", "")
-    six_months_amount = amount_dict.get("six_months_credit", "")
-    three_months_quantity = _membership.get("three_months_credit", "")
-    three_months_amount = amount_dict.get("three_months_credit", "")
-    one_month_quantity = _membership.get("one_month_credit", "")
-    one_month_amount = amount_dict.get("one_month_credit", "")
+    lifetime_quantity = _membership.get("lifetime_membership", 0)
+    lifetime_amount = amount_dict.get("lifetime_membership", 0)
+    two_years_quantity = _membership.get("two_years_credit", 0)
+    two_years_amount = amount_dict.get("two_years_credit", 0)
+    one_year_quantity = _membership.get("one_year_credit", 0)
+    one_year_amount = amount_dict.get("one_year_credit", 0)
+    six_months_quantity = _membership.get("six_months_credit", 0)
+    six_months_amount = amount_dict.get("six_months_credit", 0)
+    three_months_quantity = _membership.get("three_months_credit", 0)
+    three_months_amount = amount_dict.get("three_months_credit", 0)
+    one_month_quantity = _membership.get("one_month_credit", 0)
+    one_month_amount = amount_dict.get("one_month_credit", 0)
 
     quantity_dict = {
-        "LT_quantity": lifetime_quantity,
-        "LT_amount": lifetime_amount,
-        "2Y_quantity": two_years_quantity,
-        "2Y_amount": two_years_amount,
-        "1Y_quantity": one_year_quantity,
-        "1Y_amount": one_year_amount,
-        "6M_quantity": six_months_quantity,
-        "6M_amount": six_months_amount,
-        "3M_quantity": three_months_quantity,
-        "3M_amount": three_months_amount,
-        "1M_quantity": one_month_quantity,
-        "1M_amount": one_month_amount,
+        "lifetime_quantity": lifetime_quantity,
+        "lifetime_amount": int(lifetime_amount)*int(lifetime_quantity),
+        "two_years_quantity": two_years_quantity,
+        "two_years_amount": int(two_years_amount)*int(two_years_quantity),
+        "one_year_quantity": one_year_quantity,
+        "one_year_amount": int(one_year_amount)*int(one_year_quantity),
+        "six_months_quantity": six_months_quantity,
+        "six_months_amount": int(six_months_amount)*int(six_months_quantity),
+        "three_months_quantity": three_months_quantity,
+        "three_months_amount": int(three_months_amount)*int(three_months_quantity),
+        "one_month_quantity": one_month_quantity,
+        "one_month_amount": int(one_month_amount)*int(one_month_quantity),
     }
 
     return quantity_dict
@@ -137,8 +137,7 @@ def parse_quantity_package(membership, amount_dict):
 
 # @fake_zoho
 def create_lead_crm(name, phone, email, lead_source, membership,
-                    post_data={}, query_dict={}, order_info={}, cookie={}, amount_dict={},
-                    **kwargs) -> str:
+                    post_data={}, query_dict={}, order_info={}, cookie={}, **kwargs) -> str:
     email = post_data.get("email", email)
     _name = post_data.get("name", name)
     last_name = _name + "---BLOCKED-EMAIL" if zoho_helpers.is_disposable(email) else _name
@@ -148,6 +147,7 @@ def create_lead_crm(name, phone, email, lead_source, membership,
     }
 
     quantity_check = is_quantity(QUANTITY_PACKAGE["quantity_package"])
+    amount_dict = order_info.get('amount_dict', {})
 
     if quantity_check:
         # TODO: @Tomia -> go with quantity function, remember to add **QUANTITY_PACKAGE to crm_insert_data
@@ -163,7 +163,7 @@ def create_lead_crm(name, phone, email, lead_source, membership,
         "Email": email,
         # "Package": post_data.get("membership", membership),
         "Package": post_data.get("membership", membership) if not quantity_check else "quantity_package",
-        # "Package_Name": order_info.get("Package_Name", ""),
+        "Package_Name": order_info.get("Package_Name", ""),
         "Discount_Code_Selling_Price": order_info.get("Discount_Code", ""),
         "Amount": order_info.get("Amount"),
 
