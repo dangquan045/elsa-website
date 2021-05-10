@@ -14,7 +14,6 @@ from elsawebsite import settings
 from elsawebsite.elsa_dw.zoho.crm.v2.client import CRMClient
 from helper import profile as pf
 from . import zoho_fake, zoho_v1, zoho_helpers
-
 # from .zoho_helpers import lead_tracking_mapper, get_fb_ad_info, save_maillist_to_db, is_disposable
 
 logger = logging.getLogger(__name__)
@@ -246,6 +245,7 @@ def create_chatbot_lead(last_name: str, phone_number: str, email: str, amount: i
                         level: str, promotion: str, plugin: str, messenger_user_id: str,
                         street='', ward='', district='', city='', note='',
                         ) -> str:
+
     _name = last_name
     _name = _name[0:80]
     last_name = _name + "---BLOCKED-EMAIL" if zoho_helpers.is_disposable(email) else _name
@@ -598,8 +598,7 @@ def update_shipment_status(record_id, delivery_status, reason='', delivery_partn
     try:
 
         response = crm_update_record(record_id=record_id, data=data, module="DEAL")
-        logger.info(
-            f'update_shipment_status {record_id}, delivery_status {delivery_status}, delivery_partners {delivery_partners} successful. {response.text}')
+        logger.info(f'update_shipment_status {record_id}, delivery_status {delivery_status}, delivery_partners {delivery_partners} successful. {response.text}')
         return response.text
 
     except Exception as e:
@@ -807,6 +806,7 @@ def get_contact_id_from_deal_zoho(record_id):
 
 
 def search_failed_deal(phone, deal_id):
+
     try:
         crm_client = crm_client_handler()
         fields = ['Deal_Name', 'Phone_number', 'Email', 'Package_sold', 'Stage', 'Payment_method', 'Owner']
@@ -840,8 +840,7 @@ def search_failed_deal(phone, deal_id):
                     deal_email = response_json['data'][0]['Email']
                     package_sold = response_json['data'][0]['Package_sold']
                     deal_owner_name = response_json['data'][0]['Owner']['name']
-                    zoho_helpers.write_blacklist_deal_to_spreadsheet(deal_id, deal_name, deal_phone, deal_email,
-                                                                     package_sold,
+                    zoho_helpers.write_blacklist_deal_to_spreadsheet(deal_id, deal_name, deal_phone, deal_email, package_sold,
                                                                      deal_owner_name, closed_lost_count)
         else:
             logger.error(f"search_failed_deal::: Get an error when search Deal, record {deal_id}, response {response}")
@@ -852,6 +851,7 @@ def search_failed_deal(phone, deal_id):
 
 
 def get_deal_by_deal_id(deal_id, fields=()):
+
     try:
         crm_client = crm_client_handler()
         response = crm_client.DEALS.get_deal_by_deal_id(record_id=deal_id, fields=fields)
@@ -873,16 +873,16 @@ def get_deal_by_deal_id(deal_id, fields=()):
 
 
 def clone_deal_from_deal(in_deal_id):
+
     try:
         crm_client = crm_client_handler()
 
-        fields = (
-            "Deal_Name", "Phone_number", "Email", "Package", "Package_sold", "Amount", "Payment_method", "Promotions",
-            "Owner", "Discount_Code", "Discount_Code_Selling_Price", "Lead_Source", "UTM_Source", "Source_List",
-            "UTM_Medium", "UTM_Campaign", "UTM_Content", "UTM_Term", "campaign_id", "adset_id", "ads_id",
-            "GCLID_Field", "FBCLID_Field", "crm_lead_id", "Pick_up_address_N_i_l_y_h_ng", "Ward_Ph_ng_X1",
-            "District_Qu_n_Huya_n", "City_Th_nh_Ph", "messenger_user_id", "G_Keyword", "G_Matchtype", "fbp",
-            "browser_id", "user_agent", "user_ip", "Contact_Name")
+        fields = ("Deal_Name", "Phone_number", "Email", "Package", "Package_sold", "Amount", "Payment_method", "Promotions",
+                  "Owner", "Discount_Code", "Discount_Code_Selling_Price", "Lead_Source", "UTM_Source", "Source_List",
+                  "UTM_Medium", "UTM_Campaign", "UTM_Content", "UTM_Term", "campaign_id", "adset_id", "ads_id",
+                  "GCLID_Field", "FBCLID_Field", "crm_lead_id", "Pick_up_address_N_i_l_y_h_ng", "Ward_Ph_ng_X1",
+                  "District_Qu_n_Huya_n", "City_Th_nh_Ph", "messenger_user_id", "G_Keyword", "G_Matchtype", "fbp",
+                  "browser_id", "user_agent", "user_ip", "Contact_Name")
         response = get_deal_by_deal_id(deal_id=in_deal_id)
         json_response = json.loads(response)['data'][0]
 
