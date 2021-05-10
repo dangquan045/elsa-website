@@ -100,11 +100,43 @@ def is_quantity(membership):
     return quantity > 1 or '1 x ' in membership
 
 
-# @pf.logger_args
+def parse_quantity_package(membership, amount_dict):
+    _membership = break_quantity_memberships(membership)
+
+    lifetime_quantity = _membership.get("lifetime_membership", 0)
+    lifetime_amount = amount_dict.get("lifetime_membership", 0)
+    two_years_quantity = _membership.get("two_years_credit", 0)
+    two_years_amount = amount_dict.get("two_years_credit", 0)
+    one_year_quantity = _membership.get("one_year_credit", 0)
+    one_year_amount = amount_dict.get("one_year_credit", 0)
+    six_months_quantity = _membership.get("six_months_credit", 0)
+    six_months_amount = amount_dict.get("six_months_credit", 0)
+    three_months_quantity = _membership.get("three_months_credit", 0)
+    three_months_amount = amount_dict.get("three_months_credit", 0)
+    one_month_quantity = _membership.get("one_month_credit", 0)
+    one_month_amount = amount_dict.get("one_month_credit", 0)
+
+    quantity_dict = {
+        "lifetime_quantity": lifetime_quantity,
+        "lifetime_amount": int(lifetime_amount)*int(lifetime_quantity),
+        "two_years_quantity": two_years_quantity,
+        "two_years_amount": int(two_years_amount)*int(two_years_quantity),
+        "one_year_quantity": one_year_quantity,
+        "one_year_amount": int(one_year_amount)*int(one_year_quantity),
+        "six_months_quantity": six_months_quantity,
+        "six_months_amount": int(six_months_amount)*int(six_months_quantity),
+        "three_months_quantity": three_months_quantity,
+        "three_months_amount": int(three_months_amount)*int(three_months_quantity),
+        "one_month_quantity": one_month_quantity,
+        "one_month_amount": int(one_month_amount)*int(one_month_quantity),
+    }
+
+    return quantity_dict
+
+
 @fake_zoho
 def create_lead_crm(name, phone, email, lead_source, membership,
                     post_data={}, query_dict={}, order_info={}, cookie={}, **kwargs) -> str:
-
     email = post_data.get("email", email)
     _name = post_data.get("name", name)
     last_name = _name + "---BLOCKED-EMAIL" if zoho_helpers.is_disposable(email) else _name
@@ -112,15 +144,24 @@ def create_lead_crm(name, phone, email, lead_source, membership,
     QUANTITY_PACKAGE = {
         "quantity_package": post_data.get("membership", membership),
     }
-    if is_quantity(QUANTITY_PACKAGE["quantity_package"]):
+
+    quantity_check = is_quantity(QUANTITY_PACKAGE["quantity_package"])
+    amount_dict = order_info.get('amount_dict', {})
+
+    if quantity_check:
         # TODO: @Tomia -> go with quantity function, remember to add **QUANTITY_PACKAGE to crm_insert_data
-        print(f'Quantity! {QUANTITY_PACKAGE["quantity_package"]}')
+        QUANTITY_PACKAGE = {
+            **QUANTITY_PACKAGE,
+            **parse_quantity_package(membership, amount_dict)
+        }
+        # print(f'Quantity! {QUANTITY_PACKAGE}')
 
     LEAD_INFORMATION = {
         "Last_Name": last_name,
         "Phone": post_data.get("phone", phone),
         "Email": email,
-        "Package": post_data.get("membership", membership),
+        # "Package": post_data.get("membership", membership),
+        "Package": post_data.get("membership", membership) if not quantity_check else "quantity_package",
         "Package_Name": order_info.get("Package_Name", ""),
         "Discount_Code_Selling_Price": order_info.get("Discount_Code", ""),
         "Amount": order_info.get("Amount"),
@@ -517,8 +558,15 @@ def update_crm_field(record_id, field, value, _type="LEAD"):
 
 @fake_zoho
 def update_crm_fields(record_id, field_value, _type="LEAD"):
+    quantity_package = field_value.get('quantity_package', '')
+    amount_dict = field_value.get('amount_dict', {})
+    quantity_check = is_quantity(quantity_package)
+
+    if quantity_check:
+        QUANTITY_PACKAGE = parse_quantity_package(quantity_package, amount_dict)
+
     data = {
-        "data": [{**field_value}],
+        "data": [{**field_value, **QUANTITY_PACKAGE}],
         "wf_trigger": "true"
     }
 

@@ -829,6 +829,18 @@ class MultiMembership:
 
         return order_description, amount_order
 
+    def get_amount_dict(self, membership, discount_code, currency):
+        memberships = self.break_memberships(membership)
+        amount_dict = {}
+
+        for name in memberships:
+            order_description, amount_per_package = self.get_base_amount(name,
+                                                                         discount_code=discount_code,
+                                                                         currency=currency)
+            amount_dict[name] = amount_per_package
+
+        return amount_dict
+
     def get_amount_second_discount(self, membership, discount_second: DiscountSecond, discount_code='', currency='',
                                    method=''):
         memberships = self.break_memberships(membership)
