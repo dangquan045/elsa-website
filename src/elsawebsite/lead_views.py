@@ -771,6 +771,7 @@ class AjaxPayment(BaseLeadView):
             'Discount_Code': discount_code,
             'Amount': amount_order,
             'Package': membership,
+            'amount_dict': amount_dict,
             'quantity_package': membership,
             'Package_Name': order_description.upper(),
             'Currency': currency.upper(),
@@ -823,8 +824,9 @@ class AjaxPayment(BaseLeadView):
                 pass
             return HttpResponse(json.dumps({'record_id': crm_id}), content_type='application/json')
         except:
-            logger.exception('Add new lead to crm fail')
-            return HttpResponse(json.dumps({'record_id': ''}), content_type='application/json')
+            # logger.exception('Add new lead to crm fail')
+            raise
+            # return HttpResponse(json.dumps({'record_id': ''}), content_type='application/json')
 
 
 class AjaxCheckLead(View):

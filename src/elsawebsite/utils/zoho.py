@@ -101,21 +101,21 @@ def is_quantity(membership):
     return quantity > 1 or '1 x ' in membership
 
 
-def quantity_package(membership, amount_dict):
+def parse_quantity_package(membership, amount_dict):
     _membership = break_quantity_memberships(membership)
 
-    lifetime_quantity = _membership["lifetime_membership"]
-    lifetime_amount = amount_dict["lifetime_membership"]
-    two_years_quantity = _membership["two_years_credit"]
-    two_years_amount = amount_dict["lifetime_membership"]
-    one_year_quantity = _membership["one_year_credit"]
-    one_year_amount = amount_dict["lifetime_membership"]
-    six_months_quantity = _membership["six_months_credit"]
-    six_months_amount = amount_dict["lifetime_membership"]
-    three_months_quantity = _membership["three_months_credit"]
-    three_months_amount = amount_dict["lifetime_membership"]
-    one_month_quantity = _membership["one_month_credit"]
-    one_month_amount = amount_dict["lifetime_membership"]
+    lifetime_quantity = _membership.get("lifetime_membership", "")
+    lifetime_amount = amount_dict.get("lifetime_membership", "")
+    two_years_quantity = _membership.get("two_years_credit", "")
+    two_years_amount = amount_dict.get("two_years_credit", "")
+    one_year_quantity = _membership.get("one_year_credit", "")
+    one_year_amount = amount_dict.get("one_year_credit", "")
+    six_months_quantity = _membership.get("six_months_credit", "")
+    six_months_amount = amount_dict.get("six_months_credit", "")
+    three_months_quantity = _membership.get("three_months_credit", "")
+    three_months_amount = amount_dict.get("three_months_credit", "")
+    one_month_quantity = _membership.get("one_month_credit", "")
+    one_month_amount = amount_dict.get("one_month_credit", "")
 
     quantity_dict = {
         "LT_quantity": lifetime_quantity,
@@ -135,7 +135,7 @@ def quantity_package(membership, amount_dict):
     return quantity_dict
 
 
-@fake_zoho
+# @fake_zoho
 def create_lead_crm(name, phone, email, lead_source, membership,
                     post_data={}, query_dict={}, order_info={}, cookie={}, amount_dict={},
                     **kwargs) -> str:
@@ -146,20 +146,24 @@ def create_lead_crm(name, phone, email, lead_source, membership,
     QUANTITY_PACKAGE = {
         "quantity_package": post_data.get("membership", membership),
     }
-    if is_quantity(QUANTITY_PACKAGE["quantity_package"]):
+
+    quantity_check = is_quantity(QUANTITY_PACKAGE["quantity_package"])
+
+    if quantity_check:
         # TODO: @Tomia -> go with quantity function, remember to add **QUANTITY_PACKAGE to crm_insert_data
         QUANTITY_PACKAGE = {
             **QUANTITY_PACKAGE,
-            **quantity_package(membership, amount_dict)
+            **parse_quantity_package(membership, amount_dict)
         }
-        print(f'Quantity! {QUANTITY_PACKAGE}')
+        # print(f'Quantity! {QUANTITY_PACKAGE}')
 
     LEAD_INFORMATION = {
         "Last_Name": last_name,
         "Phone": post_data.get("phone", phone),
         "Email": email,
-        "Package": post_data.get("membership", membership),
-        "Package_Name": order_info.get("Package_Name", ""),
+        # "Package": post_data.get("membership", membership),
+        "Package": post_data.get("membership", membership) if not quantity_check else "quantity_package",
+        # "Package_Name": order_info.get("Package_Name", ""),
         "Discount_Code_Selling_Price": order_info.get("Discount_Code", ""),
         "Amount": order_info.get("Amount"),
 
@@ -549,8 +553,15 @@ def update_crm_field(record_id, field, value, _type="LEAD"):
 
 @fake_zoho
 def update_crm_fields(record_id, field_value, _type="LEAD"):
+    quantity_package = field_value.get('quantity_package', '')
+    amount_dict = field_value.get('amount_dict', {})
+    quantity_check = is_quantity(quantity_package)
+
+    if quantity_check:
+        QUANTITY_PACKAGE = parse_quantity_package(quantity_package, amount_dict)
+
     data = {
-        "data": [{**field_value}],
+        "data": [{**field_value, **QUANTITY_PACKAGE}],
         "wf_trigger": "true"
     }
 
