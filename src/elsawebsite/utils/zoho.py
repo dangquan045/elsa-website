@@ -134,7 +134,7 @@ def parse_quantity_package(membership, amount_dict):
     return quantity_dict
 
 
-# @fake_zoho
+@fake_zoho
 def create_lead_crm(name, phone, email, lead_source, membership,
                     post_data={}, query_dict={}, order_info={}, cookie={}, **kwargs) -> str:
     email = post_data.get("email", email)
