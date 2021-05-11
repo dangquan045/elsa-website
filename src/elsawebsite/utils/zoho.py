@@ -94,6 +94,16 @@ def break_quantity_memberships(membership):
     return memberships
 
 
+def break_quantity_package_sold(package_sold):
+    _memberships = package_sold.split(' + ')
+    memberships = {}
+    for _ in _memberships:
+        info = _.lower().split(' x ')
+        number, name = info if len(info) > 1 else (1, info[0])
+        memberships[name] = int(number)
+    return memberships
+
+
 def is_quantity(membership):
     memberships = break_quantity_memberships(membership)
     quantity = sum(memberships.values())
@@ -441,20 +451,29 @@ def get_info_from_contact_zoho(contact_id):
 
 def package_sold_to_membership(package_sold):
     membership = 'lifetime_membership'
-    if package_sold.lower().endswith('1 năm') or package_sold.lower() == 'one_year_credit':
-        membership = 'one_year_credit'
+    _package_solds = break_quantity_package_sold(package_sold)
+    memberships = {}
+    for package_sold in _package_solds:
+        membership = 'lifetime_membership'
+        if package_sold.lower().endswith('1 năm') or package_sold.lower() == 'one_year_credit':
+            membership = 'one_year_credit'
 
-    elif package_sold.lower().endswith('6 tháng') or package_sold.lower() == 'six_months_credit':
-        membership = 'six_months_credit'
+        elif package_sold.lower().endswith('6 tháng') or package_sold.lower() == 'six_months_credit':
+            membership = 'six_months_credit'
 
-    elif package_sold.lower().endswith('3 tháng') or package_sold.lower() == 'three_months_credit':
-        membership = 'three_months_credit'
+        elif package_sold.lower().endswith('3 tháng') or package_sold.lower() == 'three_months_credit':
+            membership = 'three_months_credit'
 
-    elif package_sold.lower().endswith('1 tháng') or package_sold.lower() == 'one_month_credit':
-        membership = 'one_month_credit'
+        elif package_sold.lower().endswith('1 tháng') or package_sold.lower() == 'one_month_credit':
+            membership = 'one_month_credit'
 
-    elif package_sold.lower().endswith('2 năm') or package_sold.lower() == 'two_years_credit':
-        membership = 'two_years_credit'
+        elif package_sold.lower().endswith('2 năm') or package_sold.lower() == 'two_years_credit':
+            membership = 'two_years_credit'
+
+        memberships[membership] = _package_solds[package_sold]
+    if sum(memberships.values()) > 1:
+        membership = ' + '.join(
+            [f'{memberships[name]} x {name}' for name in memberships if memberships[name]])
 
     return membership
 
@@ -463,12 +482,21 @@ def package_sold_to_membership(package_sold):
 def get_data_from_deal_v0(crm_id):
     deal_info = get_deal_from_deal_zoho(crm_id)
     customer_info = get_info_from_contact_zoho(deal_info['Contact_Name']['id'])
-    membership = package_sold_to_membership(deal_info['Package_sold'])
+    membership = get_membership(deal_info)
     email = customer_info.get('Email')
     name = customer_info['Full_Name']
     phone = customer_info['Phone']
     return name, email, phone, membership, crm_id, deal_info['Stage']
 
+
+def get_membership(crm_info):
+    membership = crm_info.get('quantity_package')
+    if not membership:
+        membership = crm_info.get('Package')
+        if not membership or membership.lower() == 'quantity_package':
+            membership = package_sold_to_membership(crm_info.get('Package_sold'))
+    membership = membership or 'lifetime_membership'
+    return membership
 
 def extract_deal_info_for_sms(crm_id, deal_info):
     if deal_info:
@@ -479,12 +507,7 @@ def extract_deal_info_for_sms(crm_id, deal_info):
         name = deal_info['Deal_Name']
         phone = deal_info['Phone_number']
         stage = deal_info['Stage']
-        membership = deal_info.get('quantity_package')
-        if not membership:
-            membership = deal_info.get('Package')
-            if not membership:
-                membership = package_sold_to_membership(deal_info.get('Package_sold'))
-        membership = membership or 'lifetime_membership'
+        membership = get_membership(deal_info)
         return name, email, phone, membership, crm_id, stage
     return None
 
@@ -520,7 +543,9 @@ def get_amount_from_deal(crm_id):
         name = deal_info['Deal_Name']
         phone = deal_info['Phone_number']
         stage = deal_info['Stage']
-        membership = package_sold_to_membership(deal_info['Package_sold'])
+        # membership = get_membership(deal_info)
+        # Should use package sold for COD since quantity_package field may not be update
+        membership = package_sold_to_membership(deal_info.get('Package_sold'))
         return code, amount, name, email, phone, membership, crm_id, stage
 
     return None

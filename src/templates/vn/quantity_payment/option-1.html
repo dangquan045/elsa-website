@@ -501,6 +501,9 @@
 <script type="text/javascript" src="{% static "assets/js/validate_form.js" %}"></script>
 <script type="text/javascript" src="{% static "assets/pay/js/common.js" %}?v=0.1"></script>
 <script>
+	$( document ).ajaxComplete(function() {
+		stopLoadingL();
+	});
 	var coll = document.getElementsByClassName("collapsible");
 	var i;
 	// var icon;
@@ -716,6 +719,7 @@
                 send_data,
                 function(data, status, xhr) {
                     // alert(data);
+					stopLoadingL();
                     let total_amount_discount = 0;
                     if (data['is_valid']) {
                         payment.orderInformation['voucher'] = voucher;

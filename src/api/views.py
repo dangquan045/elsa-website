@@ -265,16 +265,17 @@ class FPTGetCode(ZohoCODStageChange):
             logger.warning(f'{phone_param} crm amount error {amount}')
             return HttpResponse(json.dumps(
                 {'msg': 'amount error'}), content_type='application/json', status=400)
-        if membership != membership_param:
-            logger.warning(f"{phone_param} membership from sms: {membership_param} != membership on CRM: {membership}")
-            return HttpResponse(json.dumps(
-                {'msg': 'membership error'}), content_type='application/json', status=400)
+        # TODO: fix sms server to work with multiple package
+        # if membership != membership_param:
+        #     logger.warning(f"{phone_param} membership from sms: {membership_param} != membership on CRM: {membership}")
+        #     return HttpResponse(json.dumps(
+        #         {'msg': 'membership error'}), content_type='application/json', status=400)
         if not self.equal(phone, phone_param):
             logger.warning(f"{phone_param} from sms != phone on CRM: {phone}")
             return HttpResponse(json.dumps(
                 {'msg': 'incorrect phone'}), content_type='application/json', status=400)
         voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, amt, method='cod')
-        voucher_list = self.list_from_dict(voucher_dict)
+        voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True)
         voucher = ', '.join(voucher_list)
         self.save_voucher(deal_id, voucher, phone_param)
         self.send_email(name, email, voucher_list, discount_code, 'VN')

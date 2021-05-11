@@ -854,7 +854,7 @@ class MultiMembership:
             # if name in ('one_year_credit', 'lifetime_membership') and method in ('payoo', 'momo') and currency == 'vnd':
             #         discount_payoo_momo = -30000
 
-        order_description = ' and '.join(
+        order_description = ' + '.join(
             [f'{memberships[name]} x {result[name][0]}' for name in memberships if memberships[name]])
 
         amount_order = sum([result[name][1] for name in memberships]) + discount_payoo_momo
