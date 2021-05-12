@@ -449,7 +449,7 @@ def get_info_from_contact_zoho(contact_id):
     return info
 
 
-def package_sold_to_membership(package_sold):
+def package_sold_to_membership(package_sold, allow_multiple_package=True):
     membership = 'lifetime_membership'
     _package_solds = break_quantity_package_sold(package_sold)
     memberships = {}
@@ -471,7 +471,7 @@ def package_sold_to_membership(package_sold):
             membership = 'two_years_credit'
 
         memberships[membership] = _package_solds[package_sold]
-    if sum(memberships.values()) > 1:
+    if allow_multiple_package and sum(memberships.values()) > 1:
         membership = ' + '.join(
             [f'{memberships[name]} x {name}' for name in memberships if memberships[name]])
 
