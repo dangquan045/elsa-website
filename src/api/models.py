@@ -101,7 +101,7 @@ class Voucher(models.Model):
 
 class CodID(models.Model):
     id = models.CharField(max_length=36, primary_key=True)
-    voucher_code = models.CharField(max_length=24, null=True, blank=True)
+    voucher_code = models.CharField(max_length=200, null=True, blank=True)
     phone = models.CharField(max_length=24, null=True, blank=True)
 
     def __str__(self):
@@ -118,7 +118,7 @@ class CodID(models.Model):
     def update_or_create(cls, **kwargs):
         try:
             return cls.objects.update_or_create(defaults=kwargs, id=kwargs.get('id', ''))
-        except IntegrityError:
+        except:
             return None
 
 
