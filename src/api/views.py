@@ -274,9 +274,15 @@ class FPTGetCode(ZohoCODStageChange):
             logger.warning(f"{phone_param} from sms != phone on CRM: {phone}")
             return HttpResponse(json.dumps(
                 {'msg': 'incorrect phone'}), content_type='application/json', status=400)
+        amt = self.convert_to_usd(amt, 'vnd')
+        memberships = self.break_memberships(membership)
         voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code, amt, method='cod')
-        voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True)
+        if sum(memberships.values()) > 1:
+            voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True)
+        else:
+            voucher_list = self.list_from_dict(voucher_dict)
         voucher = ', '.join(voucher_list)
+        logger.info(f'deal {deal_id} phone {phone} get voucher {voucher}')
         self.save_voucher(deal_id, voucher, phone_param)
         self.send_email(name, email, voucher_list, discount_code, 'VN')
         self.deal_cod_close_won(deal_id, voucher_list, data, auto=True)
