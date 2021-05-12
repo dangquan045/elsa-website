@@ -472,7 +472,7 @@ def package_sold_to_membership(package_sold, allow_multiple_package=True):
 
         memberships[membership] = _package_solds[package_sold]
     if allow_multiple_package and sum(memberships.values()) > 1:
-        membership = ' + '.join(
+        membership = ' and '.join(
             [f'{memberships[name]} x {name}' for name in memberships if memberships[name]])
 
     return membership
