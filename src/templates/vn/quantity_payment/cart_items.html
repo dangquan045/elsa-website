@@ -1,7 +1,9 @@
 {% load ui_filters %}
 {% for membership in memberships %}
     {% with product_name=order_description|get_item:membership product_price=prices.discount_prices|get_item:membership %}
+        {% if product_name and product_price %}
         {% include "vn/quantity_payment/cart_item.html" %}
+        {% endif %}
     {% endwith %}
 {% endfor %}
 <style>  
