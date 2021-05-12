@@ -104,7 +104,10 @@ def get_item(obj, field_name):
 	try:
 		return obj[field_name]
 	except (TypeError, KeyError):
-		return getattr(obj, field_name)
+		try:
+			return getattr(obj, field_name)
+		except AttributeError:
+			return None
 
 
 @register.filter()
