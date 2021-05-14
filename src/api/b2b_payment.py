@@ -1,11 +1,10 @@
 import json
 import logging
 
-import requests
 from django.conf import settings
 from django.db import models
 from django.http import HttpResponse, JsonResponse
-from django.shortcuts import redirect, render
+from django.shortcuts import render
 
 from api.models import ElsaModel
 from elsawebsite.discount_plan import DiscountFirst
@@ -147,24 +146,27 @@ class CheckPaypal(NewPayPal):
 
     def check_price(self, discount_code, currency, price, memberships):
         try:
-            total_number = sum([int(v) for v in memberships.values()])
-            _discount_code = 'B2BSMALL'
-            if total_number > 50:
-                _discount_code = 'B2BMEDIUM'
-            if currency.lower() == 'vnd':
-                _discount_code += 'VI'
-            if _discount_code != discount_code:
-                return False, 'Wrong discount code!'
-            discount_first = DiscountFirst(_discount_code, currency.lower())
-            print(f'[discount_first] {vars(discount_first)}')
+            discount_first = DiscountFirst(discount_code, currency.lower())
             plan = discount_first.plan
+            print(f'[discount_first] {vars(discount_first)}')
+            # double check currency
+            if currency.lower() != plan.get('currency'):
+                return False, False, 'Wrong currency code!'
+            # double check discount code
+            total_number = sum([int(v) for v in memberships.values()])
+            _discount_code = 'B2BMEDIUM' if total_number > 50 else 'B2BSMALL'
+            _discount_code += plan.get('lang').upper()
+            if _discount_code != discount_code:
+                return False, False, 'Wrong discount code!'
+            # double check total price
             if currency.lower() != 'usd' or plan['currency'] == 'usd':
                 prices = plan['discount_prices']
             else:
                 prices = plan['usd']
             total_values = sum(map(lambda k: int(memberships[k]) * prices[k], memberships))
             if abs(total_values - float(price)) / total_values > 0.01:
-                return False, 'Wrong price!'
+                return False, False, 'Wrong price!'
+            # pass, return original price or convert to usd
             if plan.get('usd_require') == 'yes':
                 usd_price = plan['usd']
                 total_usd = sum(map(lambda k: int(memberships[k]) * usd_price[k], memberships))
@@ -172,4 +174,4 @@ class CheckPaypal(NewPayPal):
             return round(price, 2), currency, 'ok'
         except Exception as e:
             logger.exception('check price')
-            return False, currency, str(e)
+            return False, False, str(e)
