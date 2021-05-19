@@ -803,7 +803,10 @@ class PhoneVerification(BaseView):
         return signature
 
     def gen_vouchers(self, phone, campaign, membership, discount_second=None):
+        # 19 May 2021 (louis) campaign = unique-discount-code -> too long for a prefix
+        campaign = campaign.split('-')[0]
         vouchers = FreeVoucherPhoneLimit.get_voucher(phone, campaign, membership)
+        # In one campaign: Limitation: 1 phone number can not get > 1 voucher
         if not vouchers:
             vouchers = self.free_voucher(membership_param=membership,
                                          prefix=campaign,
