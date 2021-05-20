@@ -55,7 +55,7 @@ wordpress:
       memory: 1Gi
   persistence:
     enabled: true
-    size: 5Gi
+    size: 10Gi
     path: /var/www/html
   statefulset:
     updateStrategy: RollingUpdate
