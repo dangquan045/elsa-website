@@ -1543,7 +1543,7 @@ msgstr "할인"
 #: templates/promo_campaigns/elsa-pro-thankgiving.html:185
 #: templates/promo_campaigns/elsa-pro.html:227
 msgid "Favorite pack"
-msgstr "최고의 가치"
+msgstr "제일 좋아하는 팩"
 
 #: templates/promo_campaigns/elsa-pro-kr.html:228
 #: templates/promo_campaigns/elsa-pro-no-countdown.html:181
