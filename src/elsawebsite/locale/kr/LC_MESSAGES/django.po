@@ -1492,13 +1492,13 @@ msgstr ""
 #: templates/promo_campaigns/elsa-pro.html:180
 msgid ""
 "Speak Better English <br/>with <span class=\"text-success\">ELSA PRO</span>"
-msgstr "<span class=\"text-success\">ELSA PRO</span> 로 영어를 더 잘 합니다"
+msgstr "<span class=\"text-success\">ELSA PRO</span> 로 영어를 더 잘하세요!"
 
 #: templates/promo_campaigns/elsa-pro-kr.html:186
 #: templates/promo_campaigns/elsa-pro-score.html:153
 #: templates/promo_campaigns/elsa-pro.html:188
 msgid "Hurry! Offer expires in"
-msgstr "빨리요! 오퍼는 이 시건 후에 끝난다"
+msgstr "빨리 하세요! 특가는 이 시간 지난 후에 끝나겠습니다!"
 
 #: templates/promo_campaigns/elsa-pro-kr.html:192
 #: templates/promo_campaigns/elsa-pro-score.html:159
@@ -1543,13 +1543,13 @@ msgstr "할인"
 #: templates/promo_campaigns/elsa-pro-thankgiving.html:185
 #: templates/promo_campaigns/elsa-pro.html:227
 msgid "Favorite pack"
-msgstr "제일 좋아하는 팩"
+msgstr "최고의 가치"
 
 #: templates/promo_campaigns/elsa-pro-kr.html:228
 #: templates/promo_campaigns/elsa-pro-no-countdown.html:181
 #: templates/promo_campaigns/elsa-pro.html:230
 msgid "ELSA PRO <br>pack for lifetime"
-msgstr "ELSA PRO <br>의 평생으로 팩"
+msgstr "ELSA PRO의<br>평생 회원권"
 
 #: templates/promo_campaigns/elsa-pro-kr.html:241
 #: templates/promo_campaigns/elsa-pro-no-countdown.html:194
@@ -1558,7 +1558,7 @@ msgstr "ELSA PRO <br>의 평생으로 팩"
 #: templates/promo_campaigns/elsa-pro-thankgiving.html:202
 #: templates/promo_campaigns/elsa-pro.html:243
 msgid "Purchase lifetime pack"
-msgstr "평생 팩을 구매"
+msgstr "평생 회원권 구매"
 
 #: templates/promo_campaigns/elsa-pro-kr.html:248
 #: templates/promo_campaigns/elsa-pro-kr.html:306
@@ -1609,14 +1609,14 @@ msgstr "개의 레슨"
 #: templates/promo_campaigns/elsa-pro-no-countdown.html:237
 #: templates/promo_campaigns/elsa-pro.html:286
 msgid "ELSA PRO <br>pack for 1-year"
-msgstr "ELSA PRO <br>의 1년으로 팩"
+msgstr "ELSA PRO의<br>1년 회원권"
 
 #: templates/promo_campaigns/elsa-pro-kr.html:299
 #: templates/promo_campaigns/elsa-pro-no-countdown.html:251
 #: templates/promo_campaigns/elsa-pro-score.html:271
 #: templates/promo_campaigns/elsa-pro.html:301
 msgid "Purchase 1-year pack"
-msgstr "1년 팩 구매"
+msgstr "1년 회원권 구매"
 
 #: templates/promo_campaigns/elsa-pro-kr.html:357
 #: templates/promo_campaigns/elsa-pro-lifetime-only.html:211
@@ -1773,7 +1773,7 @@ msgstr "메일 박스 /스팸 메일 정기적으로 확인하는 것을 잊지 
 msgid ""
 "Practice your pronunciation more easily,<br />100%% accurately with Elsa "
 "Speak"
-msgstr "발음을 더 쉽게 연습하세요 <br />Elsa Speak 로 100%% 정확하게 입니다"
+msgstr "발음을 더 쉽게 연습하세요 <br />ELSA Speak 으로 100%% 정확한 영어하세요!"
 
 #: templates/promo_campaigns/elsa-pro-kr.html:553
 #: templates/promo_campaigns/elsa-pro-lifetime-only.html:402
