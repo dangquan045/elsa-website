@@ -925,23 +925,23 @@ class BasePaymentViewVN(MultiMembership, BasePaymentView):
             _, vn_amount_order = self.get_base_amount(name, discount_code=discount_code, currency=self.currency)
             if code:
                 vn_amount_order = round(code.apply_discount(vn_amount_order, name)[name])
+            usd_amount_order = self.convert_to_usd(vn_amount_order, 'vnd')
             if method == 'cod':
                 # IMPORTANT: COD price is dealing price, it is not the same with config price (usually smaller)
                 # case 0: 1 package
                 # case 2: multiple packages. TODO: allocate right amount money to each voucher
-                vn_amount_order = min(remaining_amt, vn_amount_order)
-                remaining_amt = max(0, remaining_amt - vn_amount_order)
+                usd_amount_order = min(remaining_amt, usd_amount_order)
+                remaining_amt = max(0, remaining_amt - usd_amount_order)
             total_amt += vn_amount_order * memberships[name]
             total_quantity += memberships[name]
-            usd_amount_order = self.convert_to_usd(vn_amount_order, 'vnd')
             voucher_list.update(BasePaymentView.gen_voucher_list(name, memberships[name],
                                                                  discount_percent, discount_code,
                                                                  usd_amount_order, method=method,
                                                                  price_reducing_code=price_reducing_code,
                                                                  code=code))
         try:
-            if self.convert_to_usd(total_amt, 'vnd') != float(amt):
-                logger.warning(f'VN - generate voucher - amount of money: {amt} usd != {total_amt} vnd'
+            if self.convert_to_usd(total_amt, 'vnd') > float(amt):
+                logger.warning(f'VN - generate voucher - amount of money: {amt} usd < {total_amt} vnd'
                                f'{discount_code} {price_reducing_code}')
             if total_quantity > 1:
                 logger.info(f'VN - generate multi voucher {total_quantity}')
