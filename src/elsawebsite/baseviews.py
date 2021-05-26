@@ -920,11 +920,17 @@ class BasePaymentViewVN(MultiMembership, BasePaymentView):
         memberships = self.break_memberships(membership)
         total_amt = 0
         total_quantity = 0
-
+        remaining_amt = amt
         for name in memberships:
             _, vn_amount_order = self.get_base_amount(name, discount_code=discount_code, currency=self.currency)
             if code:
                 vn_amount_order = round(code.apply_discount(vn_amount_order, name)[name])
+            if method == 'cod':
+                # IMPORTANT: COD price is dealing price, it is not the same with config price (usually smaller)
+                # case 0: 1 package
+                # case 2: multiple packages. TODO: allocate right amount money to each voucher
+                vn_amount_order = min(remaining_amt, vn_amount_order)
+                remaining_amt = max(0, remaining_amt - vn_amount_order)
             total_amt += vn_amount_order * memberships[name]
             total_quantity += memberships[name]
             usd_amount_order = self.convert_to_usd(vn_amount_order, 'vnd')
