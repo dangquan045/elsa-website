@@ -10,8 +10,9 @@ from django.utils import timezone
 import pytz
 import requests
 from instamojo_wrapper import Instamojo
+import xendit
 
-from payoo.models import PayooOrder, MomoOrder, PaypalOrder, MojoOrder, PayooOrder2
+from payoo.models import PayooOrder, MomoOrder, PaypalOrder, MojoOrder, PayooOrder2, XenditOrder, PaymentOrder
 from elsawebsite import settings
 logger = logging.getLogger(__name__)
 
@@ -153,12 +154,21 @@ class PayPalTweak(Tweak):
             return ''
 
 
-class MojoTweak(Tweak):
-    @staticmethod
-    def create_order_no(order_id, session=''):
-        # Need to be unique
-        MojoOrder.update_or_create(order_no=order_id, session=session)
-        return order_id
+class Tweak2(Tweak):
+    _model = PaymentOrder
+    _prefix = ''
+
+    @classmethod
+    def build_order_no(cls, order_id):
+        order_no = f"{cls._prefix}{order_id}"
+        return order_no
+
+    @classmethod
+    def create_order_no(cls, order_id, session=''):
+        # Need to be unique on dynamo table
+        order_no = cls.build_order_no(order_id)
+        cls._model.update_or_create(order_no=order_no, session=session)
+        return order_no
 
     @staticmethod
     def combine_info(*args):
@@ -170,18 +180,28 @@ class MojoTweak(Tweak):
         _ = combine
         return _.split('__')
 
-    @staticmethod
-    def get_user_info(order_no):
-        session = MojoTweak.get_order_session(order_no)
-        return MojoTweak.break_info(session)
+    @classmethod
+    def get_user_info(cls, order_no):
+        session = cls.get_order_session(order_no)
+        return cls.break_info(session)
 
-    @staticmethod
-    def get_order_session(order_no):
+    @classmethod
+    def get_order_session(cls, order_no):
         try:
-            _order = MojoOrder.get(order_no)
+            _order = cls._model.get(order_no)
             return _order.session
         except:
             return ''
+
+
+class MojoTweak(Tweak2):
+    _model = MojoOrder
+    _prefix = settings.INSTAMOJO_METHOD
+
+
+class XenditTweak(Tweak2):
+    _model = XenditOrder
+    _prefix = settings.XENDIT_METHOD
 
 
 def generate_momo_url(crm_id, membership, amount, order_info, discount_code, email, phone, name,
@@ -426,3 +446,48 @@ def generate_mojo_url(crm_id, membership, amount, order_info, discount_code, ema
     order_no = MojoTweak.create_order_no(order_id, session=request_id, )
     # using new table?
     return response['payment_request']['longurl']
+
+
+def get_xendit_client():
+    x = xendit.Xendit(api_key=settings.XENDIT_API_KEY)
+    return x.Invoice
+
+
+def get_xendit_payment(invoice_id):
+    Invoice = get_xendit_client()
+    return Invoice.get(
+        invoice_id=invoice_id,
+    ).__dict__
+
+
+def generate_xendit_url(crm_id, membership, amount, order_info, discount_code, email, phone, name,
+                      data_type='LEAD', price_reducing_code='', lead_source=''):
+    amount = max(float(amount), 0)
+
+    return_url = f"{settings.DOMAIN}/payment/new-payment/thank-you/xendit?crm_id={crm_id}"
+    notify_url = f"{settings.DOMAIN}/payment/notify_xendit"
+    # failure_redirect_url= f"{settings.DOMAIN}/payment/xendit-failure?crm_id={crm_id}"
+
+    Invoice = get_xendit_client()
+    invoice = Invoice.create(
+        external_id=crm_id,
+        amount=amount,
+        payer_email=email,
+        description=order_info,
+        should_send_email=True if email else False,  # email the customer when an invoice is created, paid, or expired
+        success_redirect_url=return_url,
+        # failure_redirect_url=failure_redirect_url,
+        # invoice_duration=86400, # seconds
+        # reminder_time_unit='hours',
+        # reminder_time=8,  # Signifies when a reminder notification will be sent before the invoice expires.
+    )
+    # print(invoice)
+    order_id = invoice.id  # saving? (order_id, membership?)
+    # crm_id = invoice['external_id']
+    request_id = XenditTweak.combine_info(order_id, membership, phone, email, discount_code,
+                                        price_reducing_code, data_type,
+                                        name, lead_source)
+
+    order_no = XenditTweak.create_order_no(crm_id, session=request_id, )
+    # using new table?
+    return invoice.invoice_url

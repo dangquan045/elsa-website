@@ -320,7 +320,7 @@ class BasePaymentView(BaseView, s3.Converter):
                         fpt.send_to_fpt(customer_name, customer_email, _voucher_list,
                                         phone, str(_membership), method)
 
-            if method in [PAYPAL_METHOD, INSTAMOJO_METHOD]:
+            if method in [PAYPAL_METHOD, INSTAMOJO_METHOD, settings.XENDIT_METHOD]:
                 self.post_to_rev_tracking(order_no, discount_percent, voucher_list, customer_email, discount_code,
                                           membership, _membership_amount, formatted_date=formatted_date, device=device,
                                           price_reducing_code=price_reducing_code)
@@ -1265,6 +1265,8 @@ class BaseLead(BasePaymentView):
         currency = request.POST.get('currency', '')
         _type = request.GET.get('type', 'LEAD')
         lead_source = request.GET.get('lead_source', '')
+        if not record_id:
+            record_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
         order_description, amount = self.get_amount(membership, discount_code=discount_code, currency=currency)
         try:
             return self.generate_momo_url(record_id, membership, amount, order_description,

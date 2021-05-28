@@ -43,6 +43,7 @@ google-ads = "*"
 google-api-core = "==1.23.0"
 attrs = "*"
 instamojo-wrapper = "*"
+xendit-python = "*"
 
 [dev-packages]
 

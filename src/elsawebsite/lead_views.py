@@ -457,6 +457,12 @@ class DiscountAPIFundiin(DiscountMultiAPI):
 
 class DiscountAPIMojo(DiscountMultiAPI):
     default_currency = 'inr'
+    prefix_default = 'INFIN'
+    return_key = 'mojo_url'
+
+    @staticmethod
+    def generate_url_function(*args, **kwargs):
+        return payment_portal.generate_mojo_url(*args, **kwargs)
 
     def generate_payment_params(self, is_valid, new_price, order_description, data):
         if is_valid:
@@ -468,29 +474,32 @@ class DiscountAPIMojo(DiscountMultiAPI):
         crm_id = data["crm_id"]
         if not crm_id:
             crm_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
-            # lead_fake = self.create_lead_fake(crm_id, data['name'], data['phone'], data['email'], data['lead_source'],
-            #                                   data['membership'], extra_crmid= 'Fundiin')
         if data['web_tracking_lead_source']:
             self.save_web_tracking_lead_source(crm_id, data['web_tracking_lead_source'],
                                                **{key: data[key] for key in data if
                                                   key not in ['crm_id', 'web_tracking_lead_source']})
-        fields = ['order_id', 'crm_id', 'type', 'name', 'email', 'phone',
-                  'membership', 'discount_code', 'price', 'lead_source']
-        obj = {key: data.get(key, ' ') for key in fields}
-        obj['second_discount_code'] = data.get('voucher', '')
 
         membership = data.get('membership', '')
         email = data.get('email', '')  # TODO: decide to ask for email or not
         name = data.get('name', '')
         phone = data.get('phone', '')
-        discount_code = data.get('discount_code') or 'INFIN'
-        # currency = 'INR'
+        discount_code = data.get('discount_code') or self.prefix_default
         _type = data.get('type', 'LEAD')
         lead_source = data.get('lead_source', '')
-        pay_url = payment_portal.generate_mojo_url(crm_id, membership, amt, order_description,
+        pay_url = self.generate_url_function(crm_id, membership, amt, order_description,
                                                    discount_code, email, phone, name, _type, lead_source=lead_source,
                                                    )
-        return {'mojo_url': pay_url}
+        return {self.return_key: pay_url}
+
+
+class DiscountAPIXendit(DiscountAPIMojo):
+    default_currency = 'Rp'  # TODO: using IDR instead of Rp
+    prefix_default = 'INFID'
+    return_key = 'pay_url'
+
+    @staticmethod
+    def generate_url_function(*args, **kwargs):
+        return payment_portal.generate_xendit_url(*args, **kwargs)
 
 
 class DiscountPayooQRCode(DiscountMultiAPI):
@@ -572,8 +581,35 @@ class MojoUrl(BaseLeadView):
         currency = request.POST.get('currency', '')
         _type = request.GET.get('type', 'LEAD')
         lead_source = request.GET.get('lead_source', '')
+        if not record_id:
+            record_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
         order_description, amount = self.get_amount(membership, discount_code=discount_code, currency=currency)
         pay_url = payment_portal.generate_mojo_url(record_id, membership, amount, order_description,
+                                                   discount_code, email, phone, name, _type, lead_source=lead_source,
+                                                   )
+        return HttpResponse(json.dumps({'pay_url': pay_url}), content_type='application/json')
+
+
+class XenditUrl(BaseLeadView):
+    http_method_names = ['get']
+    get_api = 'gen xendit payment url'
+    prefix_default = 'INFID'
+    default_currency = 'Rp'
+
+    def get(self, request):
+        membership = request.GET.get('membership', '')
+        email = request.GET.get('email', '')
+        record_id = request.GET.get('record_id', '')
+        name = request.GET.get('name', '')
+        phone = request.GET.get('phone', '')
+        discount_code = request.GET.get('discount_code', self.prefix_default)
+        currency = request.POST.get('currency', '')
+        _type = request.GET.get('type', 'LEAD')
+        lead_source = request.GET.get('lead_source', '')
+        if not record_id:
+            record_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
+        order_description, amount = self.get_amount(membership, discount_code=discount_code, currency=currency)
+        pay_url = payment_portal.generate_xendit_url(record_id, membership, amount, order_description,
                                                    discount_code, email, phone, name, _type, lead_source=lead_source,
                                                    )
         return HttpResponse(json.dumps({'pay_url': pay_url}), content_type='application/json')
@@ -593,7 +629,8 @@ class PayooForm(BaseLeadView):
         currency = request.POST.get('currency', '')
         _type = request.GET.get('type', 'LEAD')
         lead_source = request.GET.get('lead_source', '')
-
+        if not record_id:
+            record_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
         order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
         return HttpResponse(json.dumps(self.generate_payoo_params(amount_order,
                                                                   order_description, membership, name, phone,
@@ -616,7 +653,8 @@ class PayooQRCode(BaseLeadView):
         currency = 'vnd'
         _type = request.GET.get('type', 'LEAD')
         lead_source = request.GET.get('lead_source', '')
-
+        if not record_id:
+            record_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
         order_description, amount_order = self.get_amount(membership, discount_code=discount_code, currency=currency)
         data = {
             'voucher': request.GET.get('voucher', ''),

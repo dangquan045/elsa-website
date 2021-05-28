@@ -1,0 +1,205 @@
+{% load i18n %} 
+{% include "pieces/loader.html" %}
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+<input hidden type="text" id="crm_id" value="">
+<div class="modal fade" id="js-elsa-upgrade" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <i class="icon-close"></i>
+                </button>
+                <div class="elsa-upgrade-container">
+                    <h3 class="title font-weight-semibold">{% trans "Payment Information" %}</h3>
+                    
+                    <div class="row">
+                        <div class="col-8 col-xs-8">
+                            <p  id="name_membership"></p>
+                        </div>
+                        <div class="col-4 col-xs-4 text-center">
+                            <p id="price"></p>
+                        </div>
+                    </div>
+                    <!-- {{extra_info}} -->
+                    {% if lead_source != 'AFF' %}
+                        {%if not extra_info or not extra_info.hide_discount_button %}
+                            {% include "vn/payment/section/discount_button.html" %}
+                        {% endif %}
+                    {% endif %}
+                    <div class="row">
+                        <div class="col-12 col-xs-12">
+                            <p id="apply-discount-message" style="display: none;color: red;"></p>
+                        </div>
+                    </div>
+                    <div class="row" style="border-top: 1px solid #EEE; padding-top: 20px;margin-top: 10px;">
+                        <div class="col-8 col-xs-8">
+                            <p style="font-size: 15px;">
+                                {% trans "Total" %}
+                            </p>
+                        </div>
+                        <div class="col-4 col-xs-4 text-center">
+                            <p style="color: #D40C17; font-size: 15px;" id="total_pay"></p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-8 col-sm-8  col-xs-12">
+                            {% trans "Pay with xendit" %}
+                            <br>
+                            <span class="text-danger">*{% trans "After you complete your purchase please wait and don't close or refresh the page until we show you the result and instruction" %}</span>
+                        </div>
+                        <div class="col-4 col-sm-4 text-center col-xs-12">
+                            <buttton class="btn btn-success" id="xendit">Pay Now</buttton>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+	<!-- Modal -->
+    <input type="hidden" name="url" value="">
+	<style>
+		
+    </style>
+    <!-- <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script> -->
+
+<script>
+    {% autoescape off %}
+    var prices = {{prices}};
+    var order_description = {{ order_description|default:'{}' }};
+    {% endautoescape %}
+    var DISCOUNT_CODE = "{{discount_code}}";
+	var LEAD_SOURCE = "{{lead_source|default:''}}";
+	var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
+    var LANGUAGE_CODE = "{{LANGUAGE_CODE|default:'vi'}}";
+    var lead_source = "{{lead_source}}"
+    var map = {
+        'lifetime_membership': 'life_time',
+        'one_year_credit': 'one_year',
+        'six_months_credit': 'six_months',
+        'three_months_credit': 'three_months',
+        'one_month_credit': 'one_month',
+        'two_years_credit': 'two_years',
+    }
+    function newSelectMembership(package) {
+        xendit(package);
+    }
+    var membership, checked_membership;
+    function xendit(package) {
+        membership = package;
+        if(package === 'one_year'){
+            membership = 'one_year_credit';
+        } else if(package === 'six_months'){
+            membership = 'six_months_credit';
+        } else if(package === 'three_months'){
+            membership = 'three_months_credit';
+        } else if(package === 'one_month'){
+            membership = 'one_month_credit';
+        } else if (package === 'life_time') {
+            membership = 'lifetime_membership';
+        } else if (package === 'two_years') {
+            membership = 'two_years_credit';
+        }
+
+        var e=$(this).data("type");
+        if (!e) {
+            e = $(this).attr('data-type');
+        }
+        if (!e) {
+            e = 'lifetime_membership';
+        }
+        $("#name_membership").text(order_description?order_description[membership]:membership);
+        $("#price").text(prices.discount_prices[membership] + prices.currency.toUpperCase());
+        $("#total_pay").text(prices.discount_prices[membership] + prices.currency.toUpperCase());
+
+        $('#apply-discount-message').text('');
+        $('#apply-discount-message').hide();
+        $("#js-elsa-upgrade").modal("show")
+    }
+    function _getParam(p) {
+        var match = RegExp('[?&]' + p + '=([^&]*)').exec(window.location.search);
+        return match && decodeURIComponent(match[1].replace(/\+/g, ' '));
+    }
+    
+    function check_discount(is_pay, button) {
+        voucher = $('#discount-input').val();
+        // price = parseFloat($('#paypal-form input[name="amount"]').val())
+        price = prices.discount_prices[membership];
+        var _currency = 'IDR';  //payment_seac.information.currency
+        loadingL();
+        $.post(
+            '/payment/check-discount-xendit',
+            {
+                'voucher': voucher,
+                'currency': _currency,
+                'discount_code': "{{discount_code}}",
+                'lead_source': "{{lead_source|default:''}}",
+                'web_tracking_lead_source': "{{web_tracking_lead_source|default:''}}",
+                'membership': membership,
+                'price': price,
+                'method': 'xendit',
+                'crm_id': $('#crm_id').val(),
+                'name': payment_seac.information.name,
+                'phone': payment_seac.information.phone,
+                'email': payment_seac.information.email
+            },
+            function(data, status, xhr) {
+                if (data['new_price']) {
+                    var price_showing = data['new_price']
+                    checked_membership = membership;
+                }
+                if (voucher) {
+                    if (data['is_valid']) {
+                        let message = data['is_valid'];
+                        // message = message.replace('Applied', 'Áp dụng thành công!')
+                        total_amount_discount = price - data['new_price'];
+                        if (total_amount_discount == 0) {
+                            message = 'Sorry, the discount code does not apply for this package!'
+                        }
+                        $('#apply-discount-message').text(message);
+                        $('#apply-discount-message').css("color", "green");
+                        $('#apply-discount-message').show();
+                    } else {
+                        let message = data['message'];
+                        $('#apply-discount-message').text(message);
+                        $('#apply-discount-message').css("color", "red");
+                        $('#apply-discount-message').show();
+                    }
+                }
+                if (data['pay_url'] && data['new_price'] && data['message'] != 'Bad price') {
+                    checked_membership = membership;
+                    $('input[name="url"]').val(data['pay_url'])
+                    if (is_pay) {
+                        location.href = data['pay_url'];
+                    }
+                } else {
+                    if (!voucher)
+                    alert('[Error] Please try again. We are really sorry for this inconvenience')
+                }
+                stopLoadingL();
+            }
+        ).fail(function(response) {
+            stopLoadingL();
+            alert('Error: ' + response.responseText);
+        });;
+    }
+    $("#discount-button").click(function () {
+            $('#apply-discount-message').text('');
+            $('#apply-discount-message').hide();
+            check_discount(false, $( this ));
+    });
+
+    $('#xendit').on('click', function(e) {
+        e.preventDefault();
+        if (!$('input[name="url"]').val()){
+            check_discount(true, $( this ));
+        } else if (checked_membership != membership) { // detect membership change
+            // if the last check_mojo did not submit form -> user change package -> call check_mojo again
+            check_discount(true, $( this ));
+        } else {
+            location.href = $('input[name="url"]').val();
+        }
+        return false;
+    });
+</script>
