@@ -15,11 +15,11 @@ from django.conf import settings
 from django.http import HttpResponse
 from django.shortcuts import render, redirect
 
-from api.models import PaypalPending, PaypalPayment, MojoPayment
+from api.models import PaypalPending, PaypalPayment, MojoPayment, XenditPayment
 from elsawebsite.discount_plan import DiscountSecond, DiscountFirst, PACKAGES, BUY1GET1
 from elsawebsite.utils import email
 from elsawebsite.utils.currency_format import two_decimal_number
-from elsawebsite.utils.payment_portal import PayPalTweak
+from elsawebsite.utils.payment_portal import PayPalTweak, MojoTweak, XenditTweak
 from zohoelsa.models import LeadsGlobal
 from .baseviews import BasePaymentView, BasePaymentViewVN, BasePaymentViewPP
 from .utils import get_ip, get_device
@@ -975,13 +975,30 @@ class PayooNotify(BasePaymentViewVN):
 
 @log_api_method
 class MojoReturn(BasePaymentView):
-    # OPTIONS: handle voucher at get or post?
-    # Best: handle on get, post to save payment and run cron to re-check (like paypal)
-    # Easy: post handle, like payoo, momo
-    def handle_voucher(self, payment_request_id, payment_info):
+    _tweak = MojoTweak
+    _method = settings.INSTAMOJO_METHOD
+    _country_code = 'IN'
+    _default_currency = 'INR'
+    # OPTIONS: handle voucher at GET or POST? Depend on which request come first. According to log dna:
+    # May 25 04:33:53 [elsawebsite.utils.throttling:33] [RAW_URI: /payment/notify_mojo]
+    # May 25 04:33:58 [elsawebsite.utils.throttling:33] [RAW_URI: /payment/new-payment/thank-you/mojo?
+    # OPTION 1 [first choose]: handle on GET (better user experience),
+    # POST to save payment and run cron to re-check (like handling paypal)
+    # - but paypal also wait few seconds before redirecting)
+    # OPTION 2 [best - final]: POST handle, like payoo, momo, GET wait for voucher -> dynamo issue (-> cache)
+    # TODO: know which request came first and then let the later request bypass/waiting
+
+    def get_order_no(self, _id, payment_info):
+        # unique id on dynamodb table
+        return self._tweak.build_order_no(_id)
+
+    def payment_info_checking(self, payment_info):
         if payment_info and payment_info.get('success') \
                 and payment_info.get('payment_request', {}).get('status') == 'Completed':
-            order_no = payment_request_id
+            return True
+
+    def handle_voucher(self, payment_request_id, payment_info):
+        if self.payment_info_checking(payment_info):
             payments = payment_info.get('payment_request', {}).get('payments')
             if len(payments) > 0:
                 payment = payments[0]
@@ -989,24 +1006,36 @@ class MojoReturn(BasePaymentView):
                 payment = {}
             quantity = 1
             device = ''
-            method = settings.INSTAMOJO_METHOD
-            customer_name = payment_info.get('payment_request', {}).get('buyer_name') or payment.get(
-                'buyer_name') or 'Mr/Ms'
-            customer_email = payment_info.get('payment_request', {}).get('email') or payment.get('buyer_email') \
-                             or 'Missing Email'
-            phone = payment_info.get('payment_request', {}).get('phone') or payment.get('buyer_phone') or ''
-            amount = payment_info.get('amount', {}).get('phone') or payment.get('amount')
-            currency = payment_info.get('amount', {}).get('currency') or payment.get('currency') or 'INR'
-            crm_id, _type, lead_source, discount_code, price_reducing_code, membership \
-                = self.get_order_info(order_no)
-            voucher_list = self.success_payment(order_no, crm_id, _type, customer_name, 'in',
+            method = self._method
+            # customer_name = payment_info.get('payment_request', {}).get('buyer_name') or payment.get(
+            #     'buyer_name') or 'Mr/Ms'
+            customer_name = payment.get('buyer_name') or 'Mr/Ms'
+            # customer_email = payment_info.get('payment_request', {}).get('email') or payment.get('buyer_email') \
+            #                  or 'Missing Email'
+
+            customer_email = payment.get('buyer_email') or 'Missing Email'
+            phone = payment.get('buyer_phone') or ''
+            amount = payment_info.get('payment_request', {}).get('amount')
+            if amount != payment.get('amount'):
+                logger.warning(f'mojo case need to check status: {payment_info}')
+                email.send_mail_async(settings.ADMIN_MAILS, 'mojo case need to check amount', f'{payment_info}')
+            currency = payment_info.get('payment_request', {}).get('currency') or payment.get('currency') \
+                       or self._default_currency
+
+            order_no = self.get_order_no(payment_request_id, payment_info)
+            crm_id, membership, phone, c_email, discount_code, price_reducing_code, data_type, name, lead_source = \
+                self._tweak.get_user_info(order_no)
+            voucher_list = self.success_payment(order_no, crm_id, data_type, customer_name, self._country_code,
                                                 customer_email, phone,
                                                 lead_source, discount_code, price_reducing_code, membership,
                                                 quantity,
-                                                amount, currency.lower(),
+                                                float(amount), currency.lower(),
                                                 device, method, payment_info)
             return voucher_list
         return []
+
+    def GET_checking(self, payment_info):
+        return self.payment_info_checking(payment_info)
 
     def get(self, request):
         """
@@ -1025,19 +1054,29 @@ class MojoReturn(BasePaymentView):
                           {"error_message": "Your payment did not go through. Please try again"})
         try:
             payment_info = payment_portal.get_mojo_payment(payment_request_id)
-            voucher_list = self.handle_voucher(payment_request_id, payment_info)
-            if voucher_list:
-                payments = payment_info.get('payment_request', {}).get('payments')
-                if len(payments) > 0:
-                    payment = payments[0]
-                else:
-                    payment = {}
-                customer_name = payment_info.get('payment_request', {}).get('buyer_name') or payment.get(
-                    'buyer_name') or ''
-                customer_email = 'EMAIL'
-                return render(request, page_template,
-                              {"voucher_list": voucher_list, "customer_email": customer_email, 'name': customer_name,
-                               'discount_code': 'ELSA INDIA', "is_subscription": None})
+            # May 26 (Louis): move handling voucher from GET to POST
+            # voucher_list = self.handle_voucher(payment_request_id, payment_info)
+            if self.GET_checking(payment_info):
+                try:
+                    order_no = self.get_order_no(payment_request_id, payment_info)
+                    self.wait_for_voucher(order_no)
+                except:
+                    logger.exception('wait_for_voucher on payoo thankyou api')
+                    return render(request, fail_template,
+                                  {"error_message": "Sorry, sytem timeout. Please contact us if you need support!"})
+                voucher_list = self.get_voucher_list(order_no)
+                if voucher_list:
+                    payments = payment_info.get('payment_request', {}).get('payments')
+                    if len(payments) > 0:
+                        payment = payments[0]
+                    else:
+                        payment = {}
+                    customer_name = payment_info.get('payment_request', {}).get('buyer_name') or payment.get(
+                        'buyer_name') or ''
+                    customer_email = 'EMAIL'
+                    return render(request, page_template,
+                                  {"voucher_list": voucher_list, "customer_email": customer_email, 'name': customer_name,
+                                   'discount_code': 'ELSA INDIA', "is_subscription": None})
             else:
                 pass
 
@@ -1047,20 +1086,14 @@ class MojoReturn(BasePaymentView):
         return render(request, fail_template,
                       {"error_message": "Your payment did not go through. Please try again"})
 
-    def get_order_info(self, order_no):
-        print(payment_portal.MojoTweak.get_user_info(order_no))
-        crm_id, membership, phone, c_email, discount_code, price_reducing_code, data_type, name, lead_source = \
-            payment_portal.MojoTweak.get_user_info(order_no)
-        return crm_id, data_type, lead_source, discount_code, price_reducing_code, membership
-
 
 @log_api_method
-class MojoNotify(NewPayPal):
+class MojoNotify(MojoReturn):
     def post(self, request):
         data = request.POST.dict()
         # [HTTP_CF_CONNECTING_IP None] |
         # [HTTP_X_FORWARDED_FOR: 13.234.252.41, 10.21.1.221] |
-        # [AGENT: python-requests/2.24.0] -> RELEASE CLOUDFLARE RULE
+        # [AGENT: Instamojo-Webhook/1.0] (stag: [AGENT: python-requests/2.24.0]) ->TODO: UNDO RELEASING CLOUDFLARE RULE
         # {'amount': '499.00', 'buyer': 'sikha4work@gmail.com', 'buyer_name': 'Sikha Chakraborty',
         #  'buyer_phone': '+918392059201', 'currency': 'INR', 'fees': '9.48',
         #  'longurl': 'https://www.instamojo.com/@elsain/6930efd7666d46bf8832668ef92bdfb5',
@@ -1069,21 +1102,150 @@ class MojoNotify(NewPayPal):
         #  'mac': 'deb4cb93ff76cee3f063481bea2a6c6ef23147dd'}
         # TODO: save and create cronjob
         payment_request_id = data.get('payment_request_id')
-        payment_info = payment_portal.get_mojo_payment(payment_request_id)
+        payment_info = payment_portal.get_mojo_payment(payment_request_id)  # To avoid being hacked - find payment info
         issue = None
+        # May 26 (Louis): move handling voucher from GET to POST
+        voucher_list = self.handle_voucher(payment_request_id, payment_info)
+        logger.info(f'Mojo {payment_request_id} {voucher_list}')
         if payment_info and payment_info.get('success'):
             if payment_info.get('payment_request', {}).get('status') == 'Completed':
                 order_no = payment_request_id
             else:
                 logger.warning(f'mojo case need to check status: {payment_info}')
                 email.send_mail_async(settings.ADMIN_MAILS, 'mojo case need to check status',
-                                      f'{payment_info} {request.GET.dict()}')
+                                      f'{payment_info} {data}')
                 issue = payment_info.get('payment_request', {}).get('status')
+            # crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
+            #     payment_portal.MojoTweak.get_user_info(payment_request_id)
+            order_no = self.get_order_no(payment_request_id, payment_info)
             crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
-                payment_portal.MojoTweak.get_user_info(payment_request_id)
+                self._tweak.get_user_info(order_no)
             MojoPayment.get_or_create(transaction_id=payment_request_id, issue=issue,
                                       email=payer_email, crm_id=crm_id,
-                                      payment_info=payment_info)
+                                      payment_info=payment_info,
+                                      voucher=','.join(voucher_list))
+        else:
+            pass
+        return HttpResponse('[accepted]')
+
+
+@log_api_method
+class XenditNotify(MojoNotify):
+    _tweak = XenditTweak
+    _method = settings.XENDIT_METHOD
+    _country_code = 'ID'
+    _default_currency = 'IDR'
+
+    def payment_info_checking(self, payment_info):
+        if payment_info and payment_info.get('status') in ('PAID', 'SETTLED'):
+            return True
+
+    def handle_voucher(self, crm_id, payment_info):
+        if self.payment_info_checking(payment_info):
+            quantity = 1
+            device = ''
+            method = self._method
+            customer_name = 'Mr/Ms'
+            customer_email = payment_info.get('payer_email') or 'Missing Email'
+            phone = ''
+            amount = payment_info.get('amount')
+            currency = payment_info.get('currency') or self._default_currency
+
+            order_no = self.get_order_no(crm_id, payment_info)
+            invoice_id, membership, phone, c_email, discount_code, price_reducing_code, data_type, name, lead_source = \
+                self._tweak.get_user_info(order_no)
+            customer_email = c_email
+            customer_name = name
+            voucher_list = self.success_payment(order_no, crm_id, data_type, customer_name, self._country_code,
+                                                customer_email, phone,
+                                                lead_source, discount_code, price_reducing_code, membership,
+                                                quantity,
+                                                amount, currency.lower(),
+                                                device, method, payment_info)
+            return voucher_list
+        return []
+
+    def get(self, request):
+        """
+        Wait for voucher being created and show customer
+        :param request: crm_id
+        :return:
+        """
+        country = get_ip(request)
+        page_template = self.get_template(country)
+        fail_template = self.get_fail_template(country)
+        crm_id = request.GET.get('crm_id')
+        order_no = self.get_order_no(crm_id, None)
+        invoice_id, membership, phone, c_email, discount_code, price_reducing_code, data_type, name, lead_source = \
+            self._tweak.get_user_info(order_no)
+        if not invoice_id:
+            return render(request, fail_template,
+                          {"error_message": "Your payment did not go through. Please try again"})
+        try:
+            payment_info = payment_portal.get_xendit_payment(invoice_id)
+            # May 26 (Louis): move handling voucher from GET to POST
+            # voucher_list = self.handle_voucher(payment_request_id, payment_info)
+            if self.GET_checking(payment_info):
+                try:
+                    self.wait_for_voucher(order_no)
+                except:
+                    logger.exception('wait_for_voucher on payoo thankyou api')
+                    return render(request, fail_template,
+                                  {"error_message": "Sorry, sytem timeout. Please contact us if you need support!"})
+                voucher_list = self.get_voucher_list(order_no)
+                if voucher_list:
+                    customer_name = name
+                    customer_email = 'EMAIL'
+                    return render(request, page_template,
+                                  {"voucher_list": voucher_list, "customer_email": customer_email, 'name': customer_name,
+                                   'discount_code': 'ELSA INDONESIA', "is_subscription": None})
+            else:
+                pass
+
+        except:
+            logger.exception('Xendit get')
+            pass
+        return render(request, fail_template,
+                      {"error_message": "Your payment did not go through. Please try again"})
+
+    def post(self, request):
+        data = json.loads(request.body.decode('utf-8'))
+        # [HTTP_CF_CONNECTING_IP 52.41.247.32] |
+        # [HTTP_X_FORWARDED_FOR: 172.68.189.113, 10.10.1.191] |
+        # [AGENT: axios/0.21.0]
+        # POST: {}
+        # BODY: b'{"id":"579c8d61f23fa4ca35e52da4","external_id":"invoice_123124123",
+        # "user_id":"5781d19b2e2385880609791c","is_high":true,
+        # "payment_method":"BANK_TRANSFER","status":"PAID","merchant_name":"Xendit",
+        # "amount":50000,"paid_amount":50000,"bank_code":"PERMATA",
+        # "paid_at":"2016-10-12T08:15:03.404Z","payer_email":"wildan@xendit.co",
+        # "description":"This is a description",
+        # "adjusted_received_amount":47500,
+        # "fees_paid_amount":0,"updated":"2016-10-10T08:15:03.404Z",
+        # "created":"2016-10-10T08:15:03.404Z",
+        # "currency":"IDR","payment_channel":"PERMATA","payment_destination":"888888888888"}'
+        # TODO: save and create cronjob
+        payment_request_id = data.get('id')
+        crm_id = data.get('external_id')
+        payer_email = data.get('payer_email')
+        payment_info = payment_portal.get_xendit_payment(payment_request_id)  # To avoid being hacked-find payment info
+        order_no = self.get_order_no(crm_id, payment_info)
+        issue = None
+        # May 26 (Louis): move handling voucher from GET to POST
+        voucher_list = self.handle_voucher(crm_id, payment_info)
+        logger.info(f'Xendit {crm_id} {payment_request_id} {voucher_list}')
+        if payment_info:
+            if payment_info.get('status') not in ('PAID', 'SETTLED'):
+                logger.warning(f'xendit case need to check status: {payment_info}')
+                email.send_mail_async(settings.ADMIN_MAILS, 'xendit case need to check status',
+                                      f'{payment_info} {data}')
+                issue = payment_info.get('status')
+            # crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
+            #     self._tweak.get_user_info(order_no)
+            XenditPayment.get_or_create(transaction_id=payment_request_id, issue=issue,
+                                      email=payer_email, crm_id=crm_id,
+                                      payment_info=payment_info,
+                                       voucher=','.join(voucher_list))
         else:
             pass
         return HttpResponse('[accepted]')

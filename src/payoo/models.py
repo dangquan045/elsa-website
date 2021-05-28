@@ -45,3 +45,7 @@ class PaypalOrder(PaymentOrder):
 
 class MojoOrder(PaymentOrder):
     pass
+
+
+class XenditOrder(PaymentOrder):
+    pass

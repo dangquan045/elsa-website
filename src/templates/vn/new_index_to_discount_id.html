@@ -1144,7 +1144,7 @@
     <script src="{% static "assets/js/moment.min.js" %}" ></script>
 	<script src="{% static "assets/vn/js/jquery.countdown.min.js" %}"></script>
     <script src="{% static "assets/vn/js/myscript.js" %}?v=0.0.9" async></script>
-	{% include "vn/payment/section/modal_paypal.html" %}
+	{% include "vn/payment/section/modal_xendit_bs.html" %}
 	<!-- Modal save information -->
 	<div class="elsa-modal modal fade" id="js-elsa-information" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">
 		<div class="modal-dialog modal-dialog-centered" role="document">
@@ -1220,6 +1220,12 @@
 				if (phone.match(/^\d{7,13}/)) {
 					flag = true;
 				}
+				if (phone.startsWith('+62')) {
+					phone = phone.replace(/^[+62]/g, '');
+					if (phone.match(/^\d{7,13}/)) {
+						flag = true;
+					}
+				}
 			}
 			return flag;
 		}
@@ -1264,11 +1270,11 @@
 			// TODO: prevent re-submit
 			if ($('#crm_id').val()) {
 				$("#js-elsa-information").modal("hide")
-				return paypal(seac_membership);
+				return xendit(seac_membership);
 			}
 			if (localStorage.getItem("elsa-phone") && localStorage.getItem("elsa-phone")==payment_seac.information.phone) {
 				$("#js-elsa-information").modal("hide")
-				return paypal(seac_membership);
+				return xendit(seac_membership);
 			} else {
 				localStorage.setItem("elsa-phone", payment_seac.information.phone);
 			}
@@ -1283,14 +1289,14 @@
 						stopLoadingL();
 						$("#js-elsa-information").modal("hide")
 						$('#crm_id').val(result.record_id);
-						paypal(seac_membership);
+						xendit(seac_membership);
 					}else{
 						stopLoadingL();
 						// var html_error = '<div class="alert alert-danger">' +
 						// 		'Register Unsuccessful' +
 						// 		'</div>';
 						// 	$('#msg-err').html(html_error);
-						paypal(seac_membership);
+						xendit(seac_membership);
 					}
 				},
 				error: function() {
@@ -1299,7 +1305,7 @@
 					// 		'Server Error' +
 					// 		'</div>';
 					// 	$('#msg-err').html(html_error);
-					paypal(seac_membership);
+					xendit(seac_membership);
 				}
 			});
 			
