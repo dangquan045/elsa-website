@@ -15,13 +15,6 @@ WARNING: One code can be redeemed once - in one account only. You can use that P
 
 To redeem the code:
 
-1. For Android users:
-- Redeem directly inside the app
-- Go to your Profile screen --> Edit Profile => Get ELSA PRO --> "Have a Promo code" => Click and redeem code
-- Log out and log in again to the app and your code should be activated
-- See more detail here [https://youtu.be/BXlVwYhdrdE]
-
-2. For iOS users:
 - Go to >https://elsaspeak.com/redeem
 - Log in using your correct ELSA account
 - Insert your code into the text box and click "Redeem"

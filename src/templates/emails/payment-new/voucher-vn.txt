@@ -16,14 +16,7 @@ LƯU Ý: Mã code chỉ có thể kích hoạt đúng MỘT lần trên MỘT t�
 
 Hướng dẫn nhập mã:
 
-1. Đối với Android: nhập mã trực tiếp qua app
-- Profile (hồ sơ)=> Get ELSA Pro (Học cùng ELSA PRO) => Have a Promo code? (Có mã kích hoạt?) => Nhập mã đã nhận vào và nhấn “Redeem” (kích hoạt).
-- Log out (Đăng xuất) => Log in (Đăng nhập)
-- Nhập mã thành công => Kiểm tra tại màn hình Profile (phía dưới tên người dùng, bên trái).
-Xem thêm hướng dẫn tại <a href="https://youtu.be/meXz5eh00Dg">video hướng dẫn này</a>
-
-
-2. Bạn cũng có thể nhập mã trên trang web https:/elsaspeak.com/kichhoat
+Truy cập trang web https:/elsaspeak.com/kichhoat
 - Đăng nhập vào tài khoản ELSA bằng email/facebook => Đánh dấu tick vào ô "Tôi không phải là người máy" (Nếu bạn chưa đăng ký, bạn có thể tạo tài khoản trực tiếp ở website này bằng cách nhấp vào nút “Đăng ký”)
 - Nhập mã kích hoạt với các kí tự viết IN HOA và bấm “Redeem” → Mã được kích hoạt thành công.
 - Mở ứng dụng ELSA Speak, đăng xuất và đăng nhập lại ELSA Speak bằng email/facebook vừa kích hoạt để hệ thống cập nhật.
