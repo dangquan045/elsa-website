@@ -58,6 +58,15 @@ wordpress:
     updateStrategy: RollingUpdate
   php:
     configDir: /usr/local/etc/php/conf.d
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+        - matchExpressions:
+          - key: failure-domain.beta.kubernetes.io/zone
+            operator: In
+            values: 
+            - eu-west-1a
 
 postgresql:
   volumePermissions:
@@ -78,6 +87,16 @@ postgresql:
       memory: 200Mi
   updateStrategy:
     type: OnDelete
+  master:
+    affinity:
+      nodeAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          nodeSelectorTerms:
+          - matchExpressions:
+            - key: failure-domain.beta.kubernetes.io/zone
+              operator: In
+              values: 
+              - eu-west-1a
 
 redis:
   cluster:
@@ -88,6 +107,16 @@ redis:
       size: 1Gi
     statefulset:
       updateStrategy: OnDelete
+    affinity:
+      nodeAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          nodeSelectorTerms:
+          - matchExpressions:
+            - key: failure-domain.beta.kubernetes.io/zone
+              operator: In
+              values: 
+              - eu-west-1a
+
 
 mysql:
   root:
@@ -103,3 +132,12 @@ mysql:
       type: OnDelete
     persistence:
       size: 4Gi
+    affinity:
+      nodeAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          nodeSelectorTerms:
+          - matchExpressions:
+            - key: failure-domain.beta.kubernetes.io/zone
+              operator: In
+              values: 
+              - eu-west-1a
