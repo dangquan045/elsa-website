@@ -598,7 +598,7 @@ class LocationWardView(View):
 
 
 class LandingPageB2BView(View):
-    captcha = True
+    captcha = False
     captcha_context = {
         'GOOGLE_RECAPTCHA_SITE_KEY': settings.GOOGLE_RECAPTCHA_V2_SITE_KEY,
         'captcha': captcha
