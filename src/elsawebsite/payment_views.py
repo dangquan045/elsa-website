@@ -926,10 +926,11 @@ class PayooNotify(BasePaymentViewVN):
                     else:
                         self.send_email(customer_name, customer_email, self.list_from_dict(voucher_dict, True, 'vi'),
                                         discount_code, customer_country, **self.bonus(price_reducing_code, membership=membership))
+
+                        for _membership, voucher_list in voucher_dict.items():
+                            fpt.send_to_fpt(customer_name, customer_email, voucher_list,
+                                            phone, str(_membership), 'PAYOO')
                     _membership_amount = total_amount
-                    for _membership, voucher_list in voucher_dict.items():
-                        fpt.send_to_fpt(customer_name, customer_email, voucher_list,
-                                        phone, str(_membership), 'PAYOO')
                     if len(list(voucher_dict.keys())) > 1:
                         voucher_list = self.list_from_dict(voucher_dict, add_membership_info=True, lang='en')
                     else:
