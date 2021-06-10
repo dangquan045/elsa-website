@@ -21,7 +21,7 @@ To redeem the code:
 - You will see a confirmation page once your code has been successfully redeemed
 - Go to your app and check on your ELSA Pro status. It should show Account: X Days Remaining
 - If your profile does not display that status, try re-logging in and restoring your purchase
-- See more detail here [https://youtu.be/WeOVgKqB1bo]
+- See more detail here [https://youtu.be/FKdSGneXikU]
 
 For more instructions on how to redeem a code, please watch this video tutorial: https://youtu.be/BXlVwYhdrdE</a>.
 
