@@ -8,6 +8,7 @@ from django.db import models
 from django.core.exceptions import ValidationError
 from django.utils.translation import gettext_lazy as _
 from .exception import *
+SPECIAL_CODES = ['ELSAVIN']  # TODO: bring this to database and load to redis
 
 
 def validate_percent(value):
@@ -304,7 +305,10 @@ class UniqueDiscountCode(models.Model):
                 obj = cls(unique_code=unique_code, discount_code=discount_code)
             else:
                 obj = cls(unique_code=unique_code)
-            codes.append(f'{discount_code}-{unique_code}')
+            if discount_code in SPECIAL_CODES:
+                codes.append(f'{discount_code}{unique_code}')
+            else:
+                codes.append(f'{discount_code}-{unique_code}')
             bulk.append(obj)
             if len(bulk) >= chunk_size:
                 cls.objects.bulk_create(bulk)
@@ -312,6 +316,18 @@ class UniqueDiscountCode(models.Model):
         if len(bulk) > 0:
             cls.objects.bulk_create(bulk)
         return codes
+
+    @staticmethod
+    def split(price_reducing_second_code):
+        _ = price_reducing_second_code.split('-')
+        if len(_) == 2:
+            return _
+
+        for code in SPECIAL_CODES:
+            if price_reducing_second_code.startswith(code):
+                _ = (code, price_reducing_second_code[len(code):])
+                return _
+        return [price_reducing_second_code]
 
 
 class DiscountCodeRestriction(models.Model):
