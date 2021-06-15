@@ -321,11 +321,11 @@ class UniqueDiscountCode(models.Model):
     def split(price_reducing_second_code):
         _ = price_reducing_second_code.split('-')
         if len(_) == 2:
-            return _
+            return (_[0], _[1].lower())
 
         for code in SPECIAL_CODES:
             if price_reducing_second_code.startswith(code):
-                _ = (code, price_reducing_second_code[len(code):])
+                _ = (code, price_reducing_second_code[len(code):].lower())
                 return _
         return [price_reducing_second_code]
 
