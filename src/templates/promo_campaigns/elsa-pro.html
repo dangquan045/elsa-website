@@ -157,11 +157,10 @@
                         {% endif %}
                     {% endif %}
                 </h2>
-
+                {%if country != 'VN'%}
                 <div class="subtitle font-weight-semibold wow fadeInDown" data-wow-delay="0.5s">
                     {% trans "Hurry! Offer expires in"%}:
                 </div>
-                {%if country != 'VN'%}
                 <div class="row no-gutters count-down" style="width: 50%; margin: 0 auto; color: white;">
                     <div class="hour col-4 col-lg-4">
                         <h1 class="time-digit" id="hour">24</h1><span class="time-divider">:</span>
@@ -228,10 +227,9 @@
                                 </li>
                                 <li>
                                     <i class="elsa-icon icon-check"></i>
-                                    {{elsa_info.number_of_lessons_format}} {% trans 'lessons'%}{% if country == 'VN'%},
-                                    40 chủ đề{%endif%}
+                                    {{elsa_info.number_of_lessons_format}} {% trans 'lessons'%}
                                 </li>
-                                {% if country == 'VN'%}
+                                {% if country == 'VN' and LANGUAGE_CODE == 'vi' %}
                                 <li>
                                     <i class="elsa-icon icon-check"></i>
                                     Thời gian học KHÔNG GIỚI HẠN
@@ -285,10 +283,10 @@
                                     </li>
                                     <li>
                                         <i class="elsa-icon icon-check"></i>
-                                        {{elsa_info.number_of_lessons_format}} {% trans 'lessons'%} {% if country == 'VN'%}, 40 chủ đề{%endif%}
+                                        {{elsa_info.number_of_lessons_format}} {% trans 'lessons'%}
                                     </li>
                                     <!-- TODO: check this -->
-                                    {% if country == 'VN'%}
+                                    {% if country == 'VN' and LANGUAGE_CODE == 'vi'%}
                                     <li>
                                         <i class="elsa-icon icon-check"></i>
                                         Thời gian học 1 năm
@@ -428,7 +426,7 @@
                         </h2>
 
                         <div class="description text-secondary wow fadeInUp" data-wow-delay="0.25s">
-                            {% if country != 'VN'%}
+                            {% if country != 'VN' or LANGUAGE_CODE != 'vi'%}
                             {% blocktrans %}
                             <p>
                                 After completing payment transaction, Elsa team would send you a confirmation email
@@ -664,7 +662,7 @@
                                 <span class="font-weight-semibold">Email:</span>
                                 <a href="mailto:support@elsanow.io" class="text-body">support@elsanow.io</a>
                             </p>
-                            {%if country == 'VN'%}
+                            {%if country == 'VN' and LANGUAGE_CODE == 'vi'%}
                             <p class="has-icon">
                                 <i class="elsa-icon icon-phone"></i>
                                 <span class="font-weight-semibold">Tư vấn chương trình học:</span>
@@ -676,6 +674,12 @@
                                 <span class="font-weight-semibold">Tổng đài CSKH:</span>
                                 <a href="tel:1900 633 413" class="text-body">1900 633 413</a>
 
+                            </p>
+                            {% else %}
+                            <p class="has-icon">
+                                <i class="elsa-icon icon-phone"></i>
+                                <span class="font-weight-semibold">Phone:</span>
+                                <a href="tel:+84904065063" class="text-body">+84 904 065 063</a>
                             </p>
                             {%endif%}
                         </div>

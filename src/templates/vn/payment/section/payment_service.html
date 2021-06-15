@@ -40,6 +40,7 @@
             if (response != 'working') {
                 RECORD_ID = response;
                 payment.orderInformation.record_id = RECORD_ID;
+                payment.orderInformation['crm_id'] = RECORD_ID;
                 $('#record_id').val(RECORD_ID);
             }
         }).fail(function() { // retry
@@ -49,6 +50,7 @@
                 if (response != 'working') {
                     RECORD_ID = response;
                     payment.orderInformation.record_id = RECORD_ID;
+                    payment.orderInformation['crm_id'] = RECORD_ID;
                     $('#record_id').val(RECORD_ID);
                 }
             });

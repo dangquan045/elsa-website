@@ -303,8 +303,7 @@ class ElsaProView(BaseLandingView):
     hide_lifetime_membership = False
 
     def get(self, request):
-        if self.specified_language:
-            set_lang(request, self.specified_language)
+        set_lang(request, self.specified_language)
         path = request.path
         if '/for-elsa-check-only/' in path:
             print('language')
