@@ -20,6 +20,7 @@ stages:
   script:
     - deploy/scripts/setup_gpg.sh
     - helm secrets upgrade --install $PROJECT deploy/$PROJECT
+      --wait
       --namespace=$KUBE_NAMESPACE
       --set-string website.image.tag=$CI_COMMIT_SHORT_SHA
       -f deploy/$environment/values.yaml
