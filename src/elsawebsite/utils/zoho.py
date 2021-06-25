@@ -218,6 +218,8 @@ def create_lead_crm(name, phone, email, lead_source, membership,
         "Lead_Detail": post_data.get("lead_detail", ""),
         "messenger_user_id": str(post_data.get("messenger_user_id", "")),
         "video_challenge": post_data.get("video_challenge", ""),
+        "yob": post_data.get("yob", ""),
+        "school": post_data.get("school", ""),
         
     }
 
