@@ -8,6 +8,7 @@ Expected number of learner: {{ expected_number_of_learner }}
 Contact: {{ contact_name }}
 Title of contact: {{ job_title }}
 Email: {{ contact_email }}
+Country: {{ country }}
 Phone number: {{ contact_phone_number }}
 Let us know how we can help you (if any): {{ note }}
 
