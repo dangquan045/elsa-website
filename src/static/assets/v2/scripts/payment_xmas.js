@@ -110,7 +110,7 @@ payment.step2 = function () {
         paypal_package: payment.package,
     }
     setTimeout(function(){
-         popup.openXmas('popup-step-2', '',  new EJS({url: '/assets/v2/tpl/step2.ejs'}).render(data));
+         popup.openXmas('popup-step-2', '',  new EJS({url: '/assets/v2/tpl/step2.ejs?v=2.0.0'}).render(data));
          payment.changePlan(payment.package)
     }, 500);
 }
