@@ -664,7 +664,7 @@ class LandingPageB2BView(View):
         name = json_data["name"]
         organization_name = json_data["organization_name"]
         phone_number = json_data["phone_number"]
-        country = json_data["country"]
+        country = json_data.get('country', '')
         job_title = json_data["job_title"] or 'optional'
         note = json_data["note"] or 'hello'
         submitted_time = datetime.utcnow()
