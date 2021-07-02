@@ -605,6 +605,8 @@ class LandingPageB2BView(View):
     }
     email_template_folder = 'emails/elsa-b2b'
     receiver_email = "b2bsupport@elsanow.io"
+    if settings.ELSA_STAGE in ('development', 'staging'):
+        receiver_email = "staging-b2bsupport@elsanow.io"
     email_subject = "New MQL from B2B landing page"
     base_hubspot_company_url = "https://app.hubspot.com/contacts/7353637/company/{}/"
 
@@ -662,6 +664,7 @@ class LandingPageB2BView(View):
         name = json_data["name"]
         organization_name = json_data["organization_name"]
         phone_number = json_data["phone_number"]
+        country = json_data.get('country', '')
         job_title = json_data["job_title"] or 'optional'
         note = json_data["note"] or 'hello'
         submitted_time = datetime.utcnow()
@@ -712,6 +715,7 @@ class LandingPageB2BView(View):
                 "company_size": company_size,
                 "job_title": job_title,
                 "contact_email": contact_email,
+                "country": country,
                 "contact_phone_number": phone_number,
                 "note": note,
                 "company_hubspot_url": self.base_hubspot_company_url.format(comany_obj_id)
