@@ -23,6 +23,15 @@ PACKAGES = _PRICE_['PACKAGES']
 ORDER_DESCRIPTION = _PRICE_['ORDER_DESCRIPTION']
 ORDER_DESCRIPTION_SHORT = _PRICE_['ORDER_DESCRIPTION_SHORT']
 
+OXFORD_BOOKS = {
+    '1': 'Oxford Starter',
+    '2': 'Oxford Elementary',
+    '3': 'Oxford Pre-Intermediate',
+    '4': 'Oxford Intermediate',
+    '5': 'Oxford Upper-Intermediate',
+    '6': 'Oxford Advanced',
+    'ALL': 'Oxford All Books'
+}
 
 def create_info(packages_info):
     data = {_: packages_info[i] for i, _ in enumerate(PACKAGES) if len(packages_info) > i}
