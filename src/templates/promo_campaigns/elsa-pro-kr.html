@@ -253,10 +253,10 @@
                             </li>
                             <li>
                                 <i class="elsa-icon icon-check"></i>
-                                {{ elsa_info.number_of_lessons_format }} {% trans 'lessons' %}{% if country == 'VN' %},
+                                {{ elsa_info.number_of_lessons_format }} {% trans 'lessons' %}{% if country == 'VN' and LANGUAGE_CODE == 'vi' %},
                                 40 chủ đề{% endif %}
                             </li>
-                            {% if country == 'VN' %}
+                            {% if country == 'VN' and LANGUAGE_CODE == 'vi' %}
                                 <li>
                                     <i class="elsa-icon icon-check"></i>
                                     Thời gian học KHÔNG GIỚI HẠN
@@ -311,11 +311,11 @@
                         </li>
                         <li>
                             <i class="elsa-icon icon-check"></i>
-                            {{ elsa_info.number_of_lessons_format }} {% trans 'lessons' %} {% if country == 'VN' %}, 40
+                            {{ elsa_info.number_of_lessons_format }} {% trans 'lessons' %} {% if country == 'VN' and LANGUAGE_CODE == 'vi' %}, 40
                             chủ đề{% endif %}
                         </li>
                         <!-- TODO: check this -->
-                        {% if country == 'VN' %}
+                        {% if country == 'VN' and LANGUAGE_CODE == 'vi' %}
                             <li>
                                 <i class="elsa-icon icon-check"></i>
                                 Thời gian học 1 năm
@@ -455,14 +455,7 @@
                     </h2>
 
                     <div class="description text-secondary wow fadeInUp" data-wow-delay="0.25s">
-                        {% if country != 'VN' %}
-                            <p>
-                                {% blocktrans %}After completing payment transaction, Elsa team would send you a confirmation email with "activation code" within 24 hours (except weekend/holiday) to continue using ELSA application{% endblocktrans %}
-                            </p>
-                            <p>
-                                {% blocktrans %}Please remember to check your MAILBOX/ SPAM regularly.{% endblocktrans %}
-                            </p>
-                        {% else %}
+                        {% if country == 'VN' and LANGUAGE_CODE == 'vi' %}
                             <p>Sau khi bạn hoàn tất chuyển khoản, đội ngũ ELSA sẽ email cho bạn
                                 <span class="text-danger"><span class="font-weight-semibold">trong vòng 24h</span>
                                     (Trừ cuối tuần/ngày lễ)</span>
@@ -472,6 +465,13 @@
                             <p>Hãy chú ý check
                                 <span class="font-weight-semibold">HỘP THƯ/SPAM</span>
                                 thường xuyên nhé!</p>
+                        {% else %}
+                            <p>
+                                {% blocktrans %}After completing payment transaction, Elsa team would send you a confirmation email with "activation code" within 24 hours (except weekend/holiday) to continue using ELSA application{% endblocktrans %}
+                            </p>
+                            <p>
+                                {% blocktrans %}Please remember to check your MAILBOX/ SPAM regularly.{% endblocktrans %}
+                            </p>
                         {% endif %}
 
                     </div>
@@ -626,8 +626,7 @@
                                 </a>
                             </div>
                             <div class="hint">
-                                <span
-                                        class="text-danger">*</span>{% trans "Please don't refresh the page after you make your purchase" %}
+                                <span class="text-danger">*</span>{% trans "Please don't refresh the page after you make your purchase" %}
                             </div>
                         </div>
                         <div class="hint">
@@ -669,7 +668,7 @@
                     </div>
                     <div class="content">
                         <p>121 Day Street, San Francisco, CA 94131</p>
-                        {% if country == 'VN' %}
+                        {% if country == 'VN' and LANGUAGE_CODE == 'vi' %}
                             <p class="mt-2">Working Hours (GMT+7): 09:00 AM - 18:00 PM (Monday - Friday)</p>
                         {% endif %}
                     </div>
@@ -685,7 +684,7 @@
                             <span class="font-weight-semibold">Email:</span>
                             <a href="mailto:support@elsanow.io" class="text-body">support@elsanow.io</a>
                         </p>
-                        {% if country == 'VN' %}
+                        {% if country == 'VN' and LANGUAGE_CODE == 'vi' %}
                             <p class="has-icon">
                                 <i class="elsa-icon icon-phone"></i>
                                 <span class="font-weight-semibold">Tư vấn chương trình học:</span>
