@@ -1,25 +1,18 @@
 {% load static %}
 <label class="row" for="select-card">
     <div class="method card active">
-        <input id="select-card" type="radio" name="method" checked="checked" value="1"
-               style="margin-top: 25px;"/>
+    <input id="select-card" type="radio" name="method" checked="checked" value="1" style="margin-top: 25px;">
         <div class="circle">
-            <img style="width: 43px !important;" src="{% static "assets/v2/images/payoo-logo.png" %}"/>
+            <img src="{% static "assets/v2/images/payoo-logo.png" %}">
         </div>
         <div class="description card-desc">
-            <p>
-
-                <strong>Thanh toán bằng thẻ ATM, Visa, Mastercard, JCB và tại cửa hàng tiện lợi</strong>
-            </p>
-
-                  <p>
-                <span class="highlight-desc">Nhận mã ngay </span>khi thanh toán thành công. <br/>
-                    {% if membership == "one_year_credit" or membership == 'lifetime_membership' %} 
-                        {% include "vn/payment/section/display_payoo_discount.html" %}
-                    {% endif %}
-            </p>
-
-
+            <p class="title">Thanh toán bằng thẻ <b> ATM, Visa, Mastercard, JCB và tại cửa hàng tiện lợi</b></p>
+            <p class="sub-title-1"><b> Nhận mã ngay</b> khi thanh toán thành công</p>
+            {% if membership == "one_year_credit" or membership == 'lifetime_membership' %}
+                <p class="sub-title-2">
+                    {% include "vn/payment/section/display_payoo_discount.html" %}
+                </p>
+            {% endif %}
         </div>
     </div>
 </label>
