@@ -323,10 +323,10 @@ class BasePaymentView(BaseView, s3.Converter):
             if method in [PAYPAL_METHOD, INSTAMOJO_METHOD, settings.XENDIT_METHOD]:
                 self.post_to_rev_tracking(order_no, discount_percent, voucher_list, customer_email, discount_code,
                                           membership, _membership_amount, formatted_date=formatted_date, device=device,
-                                          price_reducing_code=price_reducing_code)
+                                          price_reducing_code=price_reducing_code, method=method)
                 self.post_to_gsheet(order_no, discount_percent, voucher_list, customer_email, discount_code,
                                     membership, _membership_amount, formatted_date=formatted_date, device=device,
-                                    price_reducing_code=price_reducing_code)
+                                    price_reducing_code=price_reducing_code, method=method)
             else:
                 self.post_to_rev_tracking(crm_id, discount_percent, voucher_list, customer_email, discount_code,
                                           membership, _membership_amount, device, phone, method,
