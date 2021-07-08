@@ -27,6 +27,10 @@ AUTOMATED_VOUCHER_RECORD_PAYPAL_YEAR_SHEETs = {
     2020: 1,
     2018: 2,
     2021: 3,
+    2022: 4,
+    2023: 5,
+    2024: 6,
+    2025: 7
 }
 AUTOMATED_VOUCHER_RECORD_PAYPAL_YEAR_SHEET = AUTOMATED_VOUCHER_RECORD_PAYPAL_YEAR_SHEETs[CURRENT_YEAR]
 
@@ -35,6 +39,10 @@ AUTOMATED_VOUCHER_RECORD_PAYOO_YEAR_SHEETs = {
     2019: 0,
     2020: 1,
     2021: 2,
+    2022: 3,
+    2023: 4,
+    2024: 5,
+    2025: 6
 }
 AUTOMATED_VOUCHER_RECORD_PAYOO_YEAR_SHEET = AUTOMATED_VOUCHER_RECORD_PAYOO_YEAR_SHEETs[CURRENT_YEAR]
 
@@ -242,7 +250,7 @@ def post_to_rev_tracking_payoo(tx, discount_percent, voucher_list, customer_emai
 
 @_retry
 def post_to_gsheet_paypal(tx, discount_percent, voucher_list, customer_email, discount_code, membership,
-                          amt='', formatted_date='', device='', price_reducing_code=''):
+                          amt='', formatted_date='', device='', price_reducing_code='', method='paypal'):
     if discount_code.startswith('LP18'):
         discount_code = f'TELVI{discount_code[4:]}'
     sheet = open_sheet(AUTOMATED_VOUCHER_RECORD_PAYPAL_NAME,
@@ -251,14 +259,14 @@ def post_to_gsheet_paypal(tx, discount_percent, voucher_list, customer_email, di
     # for voucher in voucher_list:
     voucher = ', '.join(voucher_list)
     row = [tx, membership, discount_percent, discount_code,
-           voucher, parse.unquote(customer_email), formatted_date, month, "", amt, price_reducing_code]
+           voucher, parse.unquote(customer_email), formatted_date, month, "", amt, price_reducing_code, method]
     sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
 
 
 @_retry
 def post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, customer_email, discount_code, membership,
                                 amt='', formatted_date='',
-                                device='', price_reducing_code=''):
+                                device='', price_reducing_code='', method='paypal'):
     if discount_code.startswith('LP18'):
         discount_code = f'TELVI{discount_code[4:]}'
     month = str(datetime.datetime.now().month)
@@ -276,14 +284,15 @@ def post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, customer_ema
     # for voucher in voucher_list:
     voucher = ', '.join(voucher_list)
     row = [membership, voucher, customer_email, formatted_date, month,
-           (discount_percent * .01), discount_code, amt, gross_revenue, device, price_reducing_code]
+           (discount_percent * .01), discount_code, amt, gross_revenue, device, price_reducing_code, method]
     rev_tracking_sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
     special_sheets(membership, voucher_list, customer_email, discount_code,
-                   amt, discount_percent, formatted_date=formatted_date)
+                   amt, discount_percent, formatted_date=formatted_date, method=method)
 
 
 @_retry
-def special_sheets(membership, voucher_list, customer_email, discount_code, amt, discount_percent, formatted_date=''):
+def special_sheets(membership, voucher_list, customer_email, discount_code, amt, discount_percent, formatted_date='',
+                   method='paypal'):
     month = str(datetime.datetime.now().month)
     year = str(datetime.datetime.now().year)
     if formatted_date:
@@ -319,7 +328,7 @@ def special_sheets(membership, voucher_list, customer_email, discount_code, amt,
         # for voucher in voucher_list:
         voucher = ', '.join(voucher_list)
         row = [membership, voucher, customer_email,
-               formatted_date, month, discount_percent, amt, year, note, rev_share]
+               formatted_date, month, discount_percent, amt, year, note, rev_share, method]
         sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
     elif discount_code == 'INFAYNIAU':
         if settings.ENVIRON != 'PROD':
@@ -333,7 +342,7 @@ def special_sheets(membership, voucher_list, customer_email, discount_code, amt,
             price = membership
         # for voucher in voucher_list:
         voucher = ', '.join(voucher_list)
-        row = [membership, voucher, customer_email, formatted_date, price, month]
+        row = [membership, voucher, customer_email, formatted_date, price, month, method]
         sheet.insert_row(row, index=2, value_input_option="USER_ENTERED")
     else:
         now = datetime.datetime.now()
@@ -345,7 +354,7 @@ def special_sheets(membership, voucher_list, customer_email, discount_code, amt,
             sheet = open_sheet_by_key(influencer_rev_map[discount_code], worksheet=0)
             # for voucher in voucher_list:
             voucher = ', '.join(voucher_list)
-            row = [membership, voucher, formatted_date, amt, discount_percent, month, "PayPal"]
+            row = [membership, voucher, formatted_date, amt, discount_percent, month, method]
             sheet.insert_row(row, index=2)
         else:
             try:
@@ -362,7 +371,7 @@ def special_sheets(membership, voucher_list, customer_email, discount_code, amt,
                 # for voucher in voucher_list:
                 voucher = ', '.join(voucher_list)
                 row = [membership, voucher, customer_email,
-                       formatted_date, month, discount_percent, amt, year, note, rev_share]
+                       formatted_date, month, discount_percent, amt, year, note, rev_share, method]
                 sheet.insert_row(row, index=2)
             except Influencer.DoesNotExist:
                 logger.warning(f'Influencer not exist with discount_code {discount_code}')
