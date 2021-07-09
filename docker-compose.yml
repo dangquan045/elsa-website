@@ -1,0 +1,18 @@
+version: '2.3'
+services:
+  website:
+    build:
+      context: .
+      dockerfile: Dockerfile_local
+    image: website:latest
+    ports:
+      - "5000:8000"
+    tty: true
+    network_mode: bridge
+    volumes:
+      - ./src:/var/www/elsa
+    working_dir: /var/www/elsa
+    environment:
+      - PYTHONPATH=/var/www/elsa
+      - DJANGO_SETTINGS_MODULE=elsawebsite.settings
+    entrypoint: python3 manage.py runserver 0.0.0.0:8000
