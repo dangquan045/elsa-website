@@ -1,0 +1,28 @@
+# Declare build stage
+FROM python:3.7-slim as build
+
+WORKDIR /tmp/elsa
+
+# Copy sources into build stage to be able to fetch and compile dependencies
+COPY . .
+
+RUN apt-get update && \
+    apt-get install -y \
+                    --no-install-recommends \
+                    --no-install-suggests \
+                    gcc autoconf libc6-dev && \
+    pip install --upgrade .
+
+# Declare runtime stage
+FROM python:3.7-slim
+
+# Set env to ensure that pipenv always looks for the virtualenv in the current
+# working directory
+ENV PYTHONOPTIMIZE=2
+
+# Copy prepared sources directory from build stage
+COPY --from=build  /usr/local /usr/local
+RUN pip install django_extensions
+
+WORKDIR /var/www/elsa
+# EXPOSE 5000
