@@ -18,9 +18,9 @@ Installation
 ------------
 
 
-Deploy from local
+Run with docker on local
 ------------------
+on your .env file, set `DATABASES_HOST=host.docker.internal`
 ```bash
-./deploy.sh
-cd deploy && ansible-playbook --key-file private.key -i production deploy.yml --ask-vault-pass
+docker-compose up
 ```
