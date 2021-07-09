@@ -1,8 +1,8 @@
 {% load static %}
 <div class="desktop">
-    <div class="row" style="padding-bottom: 20px;display: flex;justify-content: center;align-items: center;">
+    <div class="row" style="padding-bottom: 32px;display: flex;justify-content: center;align-items: center;">
         <div class="col-12">
-            <h1 style="float:left; margin: 0 auto;">Thanh toán khoá học</h1>
+            <h1 style="float:left; margin: 0 auto;font-weight: 800;">Thanh toán khoá học</h1>
             <div class="countdown">
                 Thời gian còn :
                 <span id="countdown-payment"></span>
@@ -86,7 +86,7 @@
                 <hr/>
                 <div class="row">
                     <div class="col-xs-8">
-                        <p>{% include "vn/payment/section/membership_name.html" %}</p>
+                        <p>{% include "vn/payment/section/membership_name.html" %}:</p>
                     </div>
                     <div class="col-xs-4">
                         <p id="price"></p>
@@ -94,7 +94,7 @@
                 </div>
                 <div class="row">
                     <div class="col-xs-8">
-                        <p>Giảm giá khuyến mại</p>
+                        <p>Giảm giá khuyến mại:</p>
                     </div>
                     <div class="col-xs-4">
                         <p id="discount"></p>
@@ -102,10 +102,10 @@
                 </div>
                 <div class="row">
                     <div class="col-xs-8">
-                        <p>Phí vận chuyển</p>
+                        <p>Phí vận chuyển:</p>
                     </div>
                     <div class="col-xs-4">
-                        <p>Miễn phí</p>
+                        <p style="float:right;">Miễn phí</p>
                     </div>
                 </div>
                 {% if allow_discount %}
@@ -127,74 +127,76 @@
                         <p id="apply-discount-message" style="display: none;color: red;"></p>
                     </div>
                 </div>
-                <div class="row" style="border-top: 1px solid #EEE; padding-top: 20px;margin-top: 10px;">
-                    <div class="col-xs-8">
-                        <p>
-                            Tổng tiền thanh toán
+                <hr>
+                <div class="row" style="padding-top: 12px;padding-bottom: 8px;">
+                    <div class="col-xs-7">
+                        <p style="font-weight: 700;">
+                            Tổng tiền thanh toán:
                         </p>
                     </div>
-                    <div class="col-xs-4">
-                        <p style="color: #D40C17; font-size: 15px;" id="total_pay"></p>
+                    <div class="col-xs-5">
+                        <p style="color: #EA001B; font-size: 15px;float: right;font-weight: 700;" id="total_pay"></p>
                     </div>
                 </div>
             </div>
-            <div class="row notePayment">
+            <!--<div class="row notePayment">
                 <div class="col-md-12">
-                    <!-- <b><i>*Ưu đãi giảm 30,000 vnd chỉ áp dụng với Payoo và MoMo</i></b> -->
-                    <!-- <br>
-                    <b><i>*Mã giảm giá không áp dụng cho học viên thanh toán với Paypal</i></b> -->
+                     <b><i>*Ưu đãi giảm 30,000 vnd chỉ áp dụng với Payoo và MoMo</i></b> 
+                     <br>
+                    <b><i>*Mã giảm giá không áp dụng cho học viên thanh toán với Paypal</i></b> 
                 </div>
-            </div>
-            <div class="row vat-info" style="margin-top: 20px;">
-                <div class="form-check" style="border-bottom: 1px solid #EEE; padding: 10px;">
+            </div>-->
+            <div class="row vat-info">
+                <div class="form-check" style="padding: 12px 16px 4px 16px;">
                     <input type="checkbox" id="vat-checkbox" class="form-check-input" value="vat">
                     <label for="vat-checkbox" class="form-check-label">Thông tin xuất hoá đơn</label>
                 </div>
+                <hr>
                 <div class="row">
                     <div class="col-xs-12">
-                        <p style="padding-top: 10px;">ELSA PHÁT HÀNH HÓA ĐƠN ĐIỆN TỬ THEO THÔNG TIN BÊN DƯỚI:</p>
+                        <p style="padding-top: 4px;">ELSA PHÁT HÀNH HÓA ĐƠN ĐIỆN TỬ THEO THÔNG TIN BÊN DƯỚI:</p>
                     </div>
                 </div>
                 <div id="collapseVat">
                     <div class="row">
-                        <div class="col-xs-12">
+                        <div class="col-xs-6 col-md-12 col-sm-12">
                             <p><label for="vat-number">Mã số thuế:</label></p>
                         </div>
-                        <div class="col-xs-12">
-                            <input id="vat-number" class="form-control" type="text" placeholder="" disabled>
+                        <div class="col-xs-6 col-md-12 col-sm-12">
+                            <input id="vat-number" class="form-control" type="text" placeholder="Mã số thuế" disabled>
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-xs-12">
+                        <div class="col-xs-6 col-md-12 col-sm-12">
                             <p><label for="vat-company">Tên doanh nghiệp:</label></p>
                         </div>
-                        <div class="col-xs-12">
-                            <input id="vat-company" class="form-control" type="text" placeholder="" disabled>
+                        <div class="col-xs-6 col-md-12 col-sm-12">
+                            <input id="vat-company" class="form-control" type="text" placeholder="Tên doanh nghiệp" disabled>
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-xs-12">
+                        <div class="col-xs-6 col-md-12 col-sm-12">
                             <p><label for="vat-name-input">Tên người mua:</label></p>
                         </div>
-                        <div class="col-xs-12">
-                            <input id="vat-name-input" class="form-control" type="text" placeholder="" disabled>
+                        <div class="col-xs-6 col-md-12 col-sm-12">
+                            <input id="vat-name-input" class="form-control" type="text" placeholder="Tên người mua" disabled>
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-xs-12">
+                        <div class="col-xs-6 col-md-12 col-sm-12">
                             <p><label for="vat-address">Địa chỉ công ty:</label></p>
                         </div>
-                        <div class="col-xs-12">
-                            <textarea id="vat-address" class="form-control" type="text" placeholder=""
-                                      style="width: 250px;" disabled></textarea>
+                        <div class="col-xs-6 col-md-12 col-sm-12">
+                            <textarea id="vat-address" class="form-control" type="text" placeholder="Địa chỉ công ty"
+                                      style="background-color: #ECECF2 !important;border: none;margin-bottom: 8px;margin-top: 4px;" disabled></textarea>
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-xs-12">
+                        <div class="col-xs-6 col-md-12 col-sm-12">
                             <p><label for="vat-email">Email nhận hóa đơn:</label></p>
                         </div>
-                        <div class="col-xs-12">
-                            <input id="vat-email" class="form-control" type="text" placeholder="" disabled>
+                        <div class="col-xs-6 col-md-12 col-sm-12">
+                            <input id="vat-email" class="form-control" type="text" placeholder="Email nhận hóa đơn" disabled>
                         </div>
                     </div>
                     <hr/>
