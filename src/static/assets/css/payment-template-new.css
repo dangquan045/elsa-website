@@ -401,7 +401,7 @@
   
   @media (max-width: 768px) and (min-width: 320px){
   .mobile{
-    margin: -32px 0px 32px 0px;
+    margin: 0px 0px 48px 0px;
     display: inline-block;
   }
   
@@ -412,6 +412,15 @@
   }
   
   @media (max-width: 992px) and (min-width: 320px){
+    .check-box {
+        background: linear-gradient(180deg, #FFFFFF 0%, #ECECF2 100%);
+        border: 1px solid #C4C4C4;
+        box-sizing: border-box;
+        border-radius: 10px;
+        margin: 0 15px 0 15px;
+        padding: 16px 0px 16px 24px;
+        width: 92%;
+    }
     .option5{
         padding: 12px 10px;
       }
@@ -422,7 +431,7 @@
         padding: 0px 12px 0 30px;
       }
   .option4, .option5, .option6 {
-     margin: -11px 10px 10px 10px;
+     margin: -11px 15px 10px 15px;
   }
   .method {
     padding: 5px 5px 5px 15px;
@@ -451,7 +460,8 @@
     margin-left:0px;
   }
   .payment-method button {
-    width:340px !important;
+    width:320px !important;
+    margin: 8px 0 32px 0px !important;
   }
   nav img {
     width: 12rem;
@@ -467,7 +477,7 @@
     margin: 0px 0px 10px 0px !important;
   }
   .method {
-    margin: 0px 10px 10px 10px;
+    margin: 0px 15px 10px 15px;
   }
   .customer-info, .payment-method{
     margin: 0;
@@ -552,9 +562,7 @@
   max-width: none;
   display: block;
   }
-  .mobile .active .description{
-  color: #fff;
-  }
+
   
   .notePayment {
   margin: 5px 0 0 30px;

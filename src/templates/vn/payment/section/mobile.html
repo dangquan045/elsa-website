@@ -1,106 +1,183 @@
 {% load static %}
 <div class="mobile" style="width:100%;">
-    <div class="row">
-        <div class="col-md-12" style="margin-top: -8px;">
-            <p style="margin-left: 10px;">Thông tin đơn hàng</p>
-        </div>
-    </div>
-    <div class="row customer-info" style="margin-bottom: 20px;">
-        <div class="row">
-            <div class="col-xs-4">
-                <p>
-                    Họ và tên:
+    <div class="row" style="margin-right: 7px;margin-left: 7px;">
+        <div class="col-xs-12 mobile">
+            <div class="row customer-info">
+                <p class="side-box-heading">Thông tin khách hàng
                 </p>
+                <hr>
+                <div class="row">
+                    <div class="col-xs-4">
+                        <p>
+                            <b>Họ và tên:</b>
+                        </p>
+                    </div>
+                    <div class="col-xs-8">
+                        <p id="name">{{ name }}</p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-4" style="top: -5px;">
+                        <p>
+                            <b>Số điện thoại:</b>
+                        </p>
+                    </div>
+                    <div class="col-xs-8" style="top: -5px;">
+                        <p id="number">
+                            {{ phone }}
+                        </p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-4" style="top: -10px;">
+                        <p>
+                            <b>Email:</b>
+                        </p>
+                    </div>
+                    <div class="col-xs-8" style="top: -10px;">
+                        <p id="email">{{ email }}</p>
+                    </div>
+                </div>
             </div>
-            <div class="col-xs-8">
-                <p id="name">
-                    {{ name }}
+            <div class="row total-summary">
+                <p class="side-box-heading">
+                    Thông tin đơn hàng
                 </p>
+                <hr/>
+                <div class="row">
+                    <div class="col-xs-8">
+                        <p>{% include "vn/payment/section/membership_name.html" %}:</p>
+                    </div>
+                    <div class="col-xs-4">
+                        <p id="price"></p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-8">
+                        <p>Giảm giá khuyến mại:</p>
+                    </div>
+                    <div class="col-xs-4">
+                        <p id="discount"></p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-8">
+                        <p>Phí vận chuyển:</p>
+                    </div>
+                    <div class="col-xs-4">
+                        <p style="float:right;">Miễn phí</p>
+                    </div>
+                </div>
+                {% if allow_discount %}
+                    {% include "vn/payment/section/mobile/discount.html" %}
+                    {% if display_discount and "OL" in display_discount %}
+                        {% include "vn/payment/section/display_online_discount.html" %}
+                    {% endif %}
+                {% endif %}
+                <!-- <div class="row">
+                    <div class="col-xs-8">
+                        <input id="discount-input" class="form-control" type="text" placeholder="Nhập mã giảm giá">
+                    </div>
+                    <div class="col-xs-4">
+                        <button id="discount-button" class="btn btn-info">ÁP DỤNG</button>
+                    </div>
+                </div> -->
+                <div class="row">
+                    <div class="col-xs-12">
+                        <p id="apply-discount-message" style="display: none;color: red;"></p>
+                    </div>
+                </div>
+                <hr>
+                <div class="row" style="padding-top: 12px;padding-bottom: 8px;">
+                    <div class="col-xs-8">
+                        <p style="font-weight: 700;">
+                            Tổng tiền thanh toán:
+                        </p>
+                    </div>
+                    <div class="col-xs-4">
+                        <p style="color: #EA001B; font-size: 15px;float: right;font-weight: 700;" id="total_pay"></p>
+                    </div>
+                </div>
             </div>
         </div>
-        <div class="row">
-            <div class="col-xs-4" style="top: -5px;">
-                <p>
-                    Số điện thoại:
-                </p>
-            </div>
-            <div class="col-xs-8" style="top: -5px;">
-                <p id="number">
-                    {{ phone }}
-                </p>
-            </div>
+        <div class="col-xs-12">
+            <p class="payment-method-head">Chọn hình thức thanh toán</p>
         </div>
-        <div class="row">
-            <div class="col-xs-4" style="top: -10px;">
-                <p>
-                    Email:
-                </p>
-            </div>
-            <div class="col-xs-8" style="top: -10px;">
-                <p id="email">{{ email }}</p>
-            </div>
-        </div>
-        <div class="row notePayment isPaddingMobile">
-            <div class="col-md-12">
-                <!-- <b><i>*Ưu đãi giảm 30,000 vnd chỉ áp dụng với Payoo và MoMo</i></b> -->
-                <!-- <br>
-                <b><i>*Mã giảm giá không áp dụng cho học viên thanh toán với Paypal</i></b> -->
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-12 form-check" style="margin-top: -8px;">
-                <input type="checkbox" id="vat-checkbox" class="form-check-input" value="vat" data-toggle="collapse" data-target="#collapseVat" aria-expanded="false" aria-controls="collapseVat">
-                <label for="vat-checkbox" class="form-check-label font-weight-semibold" style="font-size: 15px;">Thông tin xuất hoá đơn</label>
-            </div>
-        </div>
-        <div class="row vat-info collapse" id="collapseVat" style="margin-bottom: 20px;">
+        <div class="col-xs-12 payment-method">
+            {% include "vn/payment/section/mobile/payoo.html" %}
+            {% include "vn/payment/section/mobile/momo.html" %}
+            {% if allow_payoo_qr %}
+                {% include "vn/payment/section/mobile/qr_payoo.html" %}
+            {% endif %}
+            {% if allow_paypal %}
+                {% include "vn/payment/section/mobile/paypal.html" %}
+            {% endif %}
+            <!-- include "vn/payment/section/desktop/bank_transfer.html"  -->
+            {% if not not_allow_cod %}
+                {% include "vn/payment/section/mobile/cod.html" %}
+            {% endif %}
+            {% include "vn/payment/section/mobile/fundiin.html" %}
             <div class="row">
-                <div class="col-xs-12">
-                    <p style="padding-top: 10px;">ELSA PHÁT HÀNH HÓA ĐƠN ĐIỆN TỬ THEO THÔNG TIN BÊN DƯỚI:</p>
+                <div class="col-xs-12" style="text-align: center;">
+                    <button id="paynow" class="btn" onclick="payment.Order()"
+                            style="width: 360px;font-size: 24px;line-height: 28px;border-radius: 50px;padding: 21px 0px 21px 0px; color: white; background: rgb(64,164,237); background: linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%); margin:20px 0 20px 10px;">
+                        ĐẶT MUA
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 form-check check-box">
+            <input type="checkbox" id="vat-checkbox" class="form-check-input" value="vat" data-toggle="collapse" data-target="#collapseVat" aria-expanded="false" aria-controls="collapseVat">
+            <label for="vat-checkbox" class="form-check-label font-weight-semibold" style="font-size: 15px;">Thông tin xuất hoá đơn</label>
+        </div>
+        <div class="row vat-info collapse col-xs-12" id="collapseVat" style="margin: 0px 15px 0px 15px !important;width: 92%;border: none;">
+            <div class="row">
+                <div class="col-xs-12" style="padding: 0px;">
+                    <p style="padding-top: 25px;padding-bottom: 8px;">ELSA PHÁT HÀNH HÓA ĐƠN ĐIỆN TỬ THEO THÔNG TIN BÊN DƯỚI:</p>
                 </div>
             </div>
             <div class="row">
-                <div class="col-xs-4">
+                <div class="col-xs-4" style="padding: 0px;">
                     <p><label for="vat-number">Mã số thuế:</label></p>
                 </div>
-                <div class="col-xs-8">
+                <div class="col-xs-8" style="padding: 0px;">
                     <input id="vat-number" class="form-control" type="text" placeholder="">
                 </div>
             </div>
             <div class="row">
-                <div class="col-xs-4">
+                <div class="col-xs-4" style="padding: 0px;">
                     <p><label for="vat-company">Tên doanh nghiệp:</label></p>
                 </div>
-                <div class="col-xs-8">
+                <div class="col-xs-8" style="padding: 0px;">
                     <input id="vat-company" class="form-control" type="text" placeholder="">
                 </div>
             </div>
             <div class="row">
-                <div class="col-xs-4">
+                <div class="col-xs-4" style="padding: 0px;">
                     <p><label for="vat-name-input">Tên người mua:</label></p>
                 </div>
-                <div class="col-xs-8">
+                <div class="col-xs-8" style="padding: 0px;">
                     <input id="vat-name-input" class="form-control" type="text" placeholder="">
                 </div>
             </div>
             <div class="row">
-                <div class="col-xs-4">
+                <div class="col-xs-4" style="padding: 0px;">
                     <p><label for="vat-address">Địa chỉ công ty:</label></p>
                 </div>
-                <div class="col-xs-8">
-                    <textarea id="vat-address" class="form-control" type="text" placeholder="" style="width: 216px;"></textarea>
+                <div class="col-xs-8" style="padding: 0px;">
+                    <textarea id="vat-address" class="form-control" type="text" placeholder="" style="width: 100%;background-color: #ECECF2 !important;border:none;margin: 4px 0 8px 0;"></textarea>
                 </div>
             </div>
             <div class="row">
-                <div class="col-xs-4">
+                <div class="col-xs-4" style="padding: 0px;">
                     <p><label for="vat-email">Email nhận hóa đơn:</label></p>
                 </div>
-                <div class="col-xs-8">
+                <div class="col-xs-8" style="padding: 0px;">
                     <input id="vat-email" class="form-control" type="text" placeholder="">
                 </div>
             </div>
             <div class="row">
-                <div class="col-xs-12">
+                <div class="col-xs-12" style="padding: 0px;">
                     <p>Lưu ý:</p>
                     <ul>
                         <li>Hóa đơn sẽ được xuất trong vòng 7 - 10 ngày làm việc kể từ thời điểm khách hàng nhận chương trình học.</li>
@@ -110,69 +187,6 @@
                 </div>
             </div>
         </div>
-    </div>
-    <div class="row">
-        <div class="col-md-12" style="margin-top: -8px;">
-            <p style="margin-left: 10px;">CHỌN HÌNH THỨC THANH TOÁN</p>
-        </div>
-    </div>
-    <div class="row payment-method" style="margin-bottom: 250px;">
-        <div class="col-md-12">
-            {% include "vn/payment/section/mobile/payoo.html" %}
-            {% include "vn/payment/section/mobile/momo.html" %}
-            {% if allow_payoo_qr %} 
-                {% include "vn/payment/section/mobile/qr_payoo.html" %}
-            {% endif %}
-            {% if allow_paypal %} 
-                {% include "vn/payment/section/mobile/paypal.html" %}
-            {% endif %}
-            <!--  include "vn/payment/section/mobile/bank_transfer.html"  -->
-            {% if not not_allow_cod %} 
-                {% include "vn/payment/section/mobile/cod.html" %}
-            {% endif %}
-            {% include "vn/payment/section/mobile/fundiin.html" %}
-        </div>
-    </div>
-
-    <div class="row footer">
-        <div class="col-md-12">
-            {% if allow_discount %}
-                {% include "vn/payment/section/mobile/discount.html" %}
-                {% if display_discount and "OL" in display_discount %}
-                    {% include "vn/payment/section/display_online_discount.html" %}
-                {% endif %}
-            {% endif %}
-            <!-- <div class="row" style="float: left; margin: 15px;">
-                <div class="col-xs-8">
-                    <input id="discount-input" class="form-control" type="text" placeholder="Nhập mã giảm giá">
-                </div>
-                <div class="col-xs-4">
-                    <button id="discount-button" class="btn btn-info">ÁP DỤNG</button>
-                </div>
-            </div> -->
-            <div class="row" style="display: inline-block;">
-                <p id="apply-discount-message" style="display: none; color: red;"></p>
-            </div>
-            <div class="row discount-amount" style="text-align: left; margin-left: 15px;">
-                <div class="col-xs-8">
-                    <p>
-                        Giảm giá khuyến mại
-                    </p>
-                </div>
-                <div class="col-xs-4" style="margin-left: -36px;">
-                    <p id="discount"></p>
-                </div>
-            </div>
-            <p style="float: left; margin-top: 5px; font-weight: bolder;">
-                    {% include "vn/payment/section/membership_name.html" %}:  <span id="total_pay" style="color: #D40C17"></span>
-            </p>
-            <button id="btn_buy_now_mobile" type="button" onclick="payment.Order()"
-                    style="width: 100%; font-size: 15px; color: white; height: 44px;background: rgb(64,164,237); background: linear-gradient(16deg, rgba(64,164,237,1) 0%, rgba(35,189,82,1) 100%); margin-top: -3px;">
-                ĐẶT MUA
-            </button>
-
-        </div>
-
     </div>
 </div>
 <style>
