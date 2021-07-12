@@ -19,7 +19,7 @@ from django.views import View
 
 from api.models import SuccessPayment, ReferralPayment, Referral, TrackingLeadSource, OrderVAT, Subscription, CouponCodeFpt
 from discount.models import DiscountCode
-from elsawebsite.discount_plan import DiscountFirst, DiscountSecond, BUY1GET1, PACKAGES
+from elsawebsite.discount_plan import DiscountFirst, DiscountSecond, BUY1GET1, PACKAGES, ORDER_DESCRIPTION, OXFORD_BOOKS
 from elsawebsite.utils import email, fpt
 from elsawebsite.utils import s3
 from elsawebsite.utils.province import get_vn_provinces
@@ -327,10 +327,10 @@ class BasePaymentView(BaseView, s3.Converter):
             if method in [PAYPAL_METHOD, INSTAMOJO_METHOD, settings.XENDIT_METHOD]:
                 self.post_to_rev_tracking(order_no, discount_percent, voucher_list, customer_email, discount_code,
                                           membership, _membership_amount, formatted_date=formatted_date, device=device,
-                                          price_reducing_code=price_reducing_code)
+                                          price_reducing_code=price_reducing_code, method=method)
                 self.post_to_gsheet(order_no, discount_percent, voucher_list, customer_email, discount_code,
                                     membership, _membership_amount, formatted_date=formatted_date, device=device,
-                                    price_reducing_code=price_reducing_code)
+                                    price_reducing_code=price_reducing_code, method=method)
             else:
                 self.post_to_rev_tracking(crm_id, discount_percent, voucher_list, customer_email, discount_code,
                                           membership, _membership_amount, device, phone, method,
@@ -642,23 +642,39 @@ class BasePaymentView(BaseView, s3.Converter):
             code = DiscountSecond(price_reducing_code, used=True, membership=membership, method=method,
                                   price=amt, prefix=discount_code, lead_source=lead_source).code
         if code:
-            membership_bogo = getattr(code, membership.replace('credit', 'bogo').replace('membership', 'bogo'), '')
-            if membership_bogo:
-                logger.info(f'Apply buy {membership} get {membership_bogo} for DiscountSecond {price_reducing_code}')
-                if membership_bogo not in voucher_dict:
-                    voucher_dict.update(voucher_util.gen_voucher_list(membership_bogo, 1, 100, prefix, 0))
-                else:
-                    _voucher_dict = voucher_util.gen_voucher_list(membership_bogo, 1, 100, prefix, 0)
-                    voucher_dict[membership_bogo].extend(_voucher_dict[membership_bogo])
+            _membership_bogo = getattr(code, membership.replace('credit', 'bogo').replace('membership', 'bogo'), '')
+            if _membership_bogo:
+                logger.info(f'Apply buy {membership} get {_membership_bogo} for DiscountSecond {price_reducing_code}')
+                memberships_bogo = [x.strip() for x in _membership_bogo.split(',')]
+                for membership_bogo in memberships_bogo:
+                    if membership_bogo in PACKAGES:
+                        if membership_bogo not in voucher_dict:
+                            voucher_dict.update(voucher_util.gen_voucher_list(membership_bogo, 1, 100, prefix, 0))
+                        else:
+                            _voucher_dict = voucher_util.gen_voucher_list(membership_bogo, 1, 100, prefix, 0)
+                            voucher_dict[membership_bogo].extend(_voucher_dict[membership_bogo])
+                    else:
+                        re_check = re.match('^(TELVIOXFORD)|(BDOXFORD)', membership_bogo)
+                        if re_check:
+                            _num = re_check.end()
+                            _OXFORD_MEMBERSHIP_TYPE = 'lifetime_membership'
+                            _OXFORD_VOUCHER_KEY = 'Oxford'
+                            if len(membership_bogo) > _num and membership_bogo[_num] in OXFORD_BOOKS:
+                                _OXFORD_VOUCHER_KEY = OXFORD_BOOKS[membership_bogo[_num]]
+                            elif len(membership_bogo) > _num + 2 and membership_bogo[_num:_num+3] in OXFORD_BOOKS:
+                                _OXFORD_VOUCHER_KEY = OXFORD_BOOKS[membership_bogo[_num]]
+
+                            _voucher_dict = voucher_util.gen_voucher_list(_OXFORD_MEMBERSHIP_TYPE, 1, 100, membership_bogo, 0)
+                            if _OXFORD_VOUCHER_KEY not in voucher_dict:
+                                voucher_dict[_OXFORD_VOUCHER_KEY] = _voucher_dict[_OXFORD_MEMBERSHIP_TYPE]
+                            else:
+                                voucher_dict[_OXFORD_VOUCHER_KEY].extend(_voucher_dict[_OXFORD_MEMBERSHIP_TYPE])
 
         return voucher_dict
 
     @staticmethod
     def translate(membership, lang):
-        if lang == 'vi':
-            return BasePaymentView.get_amount(membership)[0]
-        else:
-            return membership.replace('_', ' ')
+        return ORDER_DESCRIPTION.get(lang, {}).get(membership, membership.replace('_', ' '))
 
     @staticmethod
     def list_from_dict(data, add_membership_info=False, lang='en'):
