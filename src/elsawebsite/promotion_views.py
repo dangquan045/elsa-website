@@ -297,7 +297,7 @@ class ElsaProView(BaseLandingView):
     lead_source = 'homepage'
     deal_name = "App Special"
     country = ''  # rest of the world
-    specified_country = ''
+    specified_country = 'us'
     specified_language = ''
     web_tracking_lead_source = 'homepage'
     hide_lifetime_membership = False

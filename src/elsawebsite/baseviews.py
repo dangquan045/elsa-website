@@ -129,6 +129,10 @@ class BaseView(View):
         return payment_portal.generate_payoo_params(*args, **kwargs)
 
     @staticmethod
+    def generate_order_stripe_sub(*args, **kwargs):
+        return payment_portal.generate_stripe_sub_order(*args, **kwargs)
+
+    @staticmethod
     def generate_payoo_qr(*args, **kwargs):
         return payment_portal.generate_payoo_qr(*args, **kwargs)
 
@@ -355,6 +359,41 @@ class BasePaymentView(BaseView, s3.Converter):
                                               customer_name, voucher_list)
             return voucher_list
         return self.get_voucher_list(order_no)
+
+
+    def success_payment_stripe_sub(self, order_no, crm_id, _type, customer_name, customer_country, customer_email, phone,
+                        lead_source, discount_code, price_reducing_code, membership, quantity, amount, currency, device,
+                        method, payment_info):
+        voucher_list = [] # for subscription we dont need voucher
+        now = datetime.datetime.now()
+        formatted_date = now.strftime("%Y-%m-%d")
+        usd_amount = self.convert_to_usd(amount, currency)
+        if currency.lower() == 'vnd':
+            vnd_amount = amount
+        else:
+            vnd_amount = self.convert_usd_to_vnd(usd_amount)
+        # import pdb; pdb.set_trace()
+        discount_percent = self.get_discount_percent(discount_code, currency, amount, membership)
+        _membership_amount = usd_amount
+        self.post_to_rev_tracking(order_no, discount_percent, voucher_list, customer_email, discount_code,
+                                          membership, _membership_amount, formatted_date=formatted_date, device=device,
+                                          price_reducing_code=price_reducing_code)
+        self.post_to_gsheet(order_no, discount_percent, voucher_list, customer_email, discount_code,
+                            membership, _membership_amount, formatted_date=formatted_date, device=device,
+                            price_reducing_code=price_reducing_code)
+
+        self.save_payment(crm_id, lead_source, method.lower(),
+                              user_info={'name': customer_name, 'email': customer_email, 'phone': phone,
+                                         'type': _type, 'country': customer_country},
+                              payment_info={'data': payment_info},
+                              discount_info={'voucher': voucher_list, 'membership': membership,
+                                             'amount': usd_amount, 'currency': 'USD',
+                                             'discount_code': discount_code,
+                                             'price_reducing_code': price_reducing_code,
+                                             'vnd': vnd_amount},
+                              campaign_info={})
+        # return {}  
+
 
     def subscription(self, crm_id, voucher_dict, order_id, membership):
         try:

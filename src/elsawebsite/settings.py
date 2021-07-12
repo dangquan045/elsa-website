@@ -72,6 +72,8 @@ STAGING_SIGNUP_URL = STAGING_URL + "/api/v1/account"
 STAGING_DOWNLOAD_DATA_URL = STAGING_URL + "/api/v1/account/user-data?" \
 										  "deliver_to="
 STAGING_DELETE_URL = STAGING_URL + "/api/v1/account"
+# STAGING PAYMENT URL
+STAGING_PAYMENT_URL = "https://payment-stag.elsanow.co"
 
 # USER PRODUCTION URL
 #PRODUCTION_URL = "https://pool.elsanow.io/user" 
@@ -93,6 +95,8 @@ VOUCHER_CREATION_URL = os.getenv('VOUCHER_CREATION_URL')
 NEW_VOUCHER_CREATION_URL = os.getenv('NEW_VOUCHER_CREATION_URL')
 VOUCHER_ELSA_ACCESS = os.getenv('VOUCHER_ELSA_ACCESS')
 VOUCHER_SECRET_KEY = os.getenv('VOUCHER_SECRET_KEY')
+# PAYMENT PROD
+PAYMENT_URL = "https://payment.elsanow.co"
 
 #x access tokens
 PRODUCTION_TOKEN = os.getenv('PRODUCTION_TOKEN')
@@ -360,6 +364,8 @@ XENDIT_METHOD = 'xendit'
 XENDIT_API_KEY = os.getenv('XENDIT_API_KEY')
 XENDIT_CALLBACK_TOKEN = os.getenv('XENDIT_CALLBACK_TOKEN')
 
+STRIPESUB_METHOD = 'stripe_sub'
+
 PAYOO_USERNAME = os.getenv('PAYOO_USERNAME')
 PAYOO_SHOP_ID = os.getenv('PAYOO_SHOP_ID')
 PAYOO_KEY = os.getenv('PAYOO_KEY')
@@ -469,10 +475,14 @@ if ELSA_STAGE == 'staging':
 	CORS_ORIGIN_WHITELIST.extend([
 		'https://elsa.toponseek.com',
 		'https://elsacms.toponseek.com',
-		'https://elsaspeak.com'
+		'https://elsaspeak.com',
+		'http://127.0.0.1:5000'
 	])
 if ELSA_STAGE == 'development':
 	DOMAIN = os.getenv('DOMAIN', 'http://127.0.0.1:5000')
+	CORS_ORIGIN_WHITELIST.extend([
+		'http://127.0.0.1:5000'
+	])
 
 PAYOO_API=os.getenv('PAYOO_API', 'https://www.payoo.vn/v2/paynow/order/create')
 
