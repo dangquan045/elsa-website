@@ -113,15 +113,65 @@
         }
     </style>
 
+    <style>
+        #card-error {
+            text-align: left;
+            line-height: 17px;
+            width: 100%;
+            margin-top: .25rem;
+            font-size: 80%;
+            color: #dc3545;
+        }
+
+        #card-element {
+            border-radius: 4px 4px 0 0;
+            padding: 12px;
+            border: 1px solid rgba(50, 50, 93, 0.1);
+            height: 44px;
+            width: 100%;
+            background: white;
+        }
+
+        #payment-request-button {
+            margin-bottom: 32px;
+        }
+
+        /* Buttons and links */
+        #stripe-form button {
+            background: #5469d4;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            border-radius: 0 0 4px 4px;
+            border: 0;
+            padding: 12px 16px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: block;
+            transition: all 0.2s ease;
+            box-shadow: 0px 4px 5.5px 0px rgba(0, 0, 0, 0.07);
+            width: 100%;
+        }
+
+        #stripe-form button:hover {
+            filter: contrast(115%);
+        }
+
+        #stripe-form button:disabled {
+            opacity: 0.5;
+            cursor: default;
+        }
+    </style>
+
 </head>
 
 <body class="">
-     <!-- Google Tag Manager (noscript) -->
-     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PLTDG4D"
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PLTDG4D"
         height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WDX5M62"
         height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-     <!-- End Google Tag Manager (noscript) -->
+    <!-- End Google Tag Manager (noscript) -->
     <header class="navbar elsa-navbar bg-white" style="{% if extra_info and extra_info.header_style %}{{ extra_info.header_style }}{% endif %}">
         <a class="navbar-brand m-0 p-0" href="/" aria-label="Elsa Speak AI" style="display: contents">
             <img src="{% if extra_info and extra_info.header_logo %}{{ extra_info.header_logo }}{% else %}{% static "assets/v2/images/logo.png" %}{% endif %}" alt="Elsa Speak AI" class="navbar-logo">
@@ -527,7 +577,8 @@
                         <i class="elsa-icon icon-close"></i>
                     </button>
                     <div class="elsa-upgrade-container">
-                        <h3 class="title font-weight-semibold"> {% trans 'Select the ELSA PRO package'%}</h3>
+                        <!--
+                        <h3 class="title font-weight-semibold">{% trans 'Select the ELSA PRO package'%}</h3>
                         <div class="elsa-plan-chooser row" id="js-elsa-plan">
                             <div class="{%if hide_lifetime %}hide {%endif%}col-12 col-md-6">
                                 <a class="item item-success active" href="javascript:;" data-type="lifetime_membership"
@@ -591,6 +642,7 @@
                             </div>
                         </div>
                         <div class="clearfix mt-4"></div>
+                        -->
                         <div class="elsa-payment-method" id="elsa-payment-method">
                             <div class="card elsa-card">
                                 <a class="card-header collapsed" href="javascript:;" id="elsa-paypal">
@@ -619,6 +671,27 @@
                     </form> -->
                         <div style="display: none;">
                             {% include "vn/payment/section/paypal_new_form.html" %}
+                        </div>
+                        <!-- Stripe -->
+                        <div style="margin-top: 20px;">
+                            <form id="stripe-form">
+                                <input type="hidden" name="item_name">
+                                <input type="hidden" name="order_no">
+                                <div class="form-group">
+                                    <label for="email">Email</label>
+                                    <input id="email" name="email" class="form-control" value="quyen+10072330@eslanow.io" required/>
+                                </div>
+                                <div class="form-group">
+                                    <label for="card-element">Card</label>
+                                    <div id="card-element">
+                                        <!-- Elements will create input elements here -->
+                                    </div>
+                                </div>
+                                <!-- We'll put the error messages in this element -->
+                                <p id="card-error" role="alert"></p>
+
+                                <button id="submit">Pay</button>
+                            </form>
                         </div>
                     </div>
                 </div>
@@ -766,7 +839,9 @@
     {%if country != 'VN'%}
     <script src="{% static "assets/v2/scripts/countdown.js" %}"></script>
     {%endif%}
-    <script src="{% static "assets/v2/scripts/main_copy.js" %}?v=0.0.4"></script>
+    <script src="{% static "assets/v2/scripts/pay_with_paypal.js" %}?v=0.0.1"></script>
+    <script src="https://js.stripe.com/v3/"></script>
+    <script src="{% static "assets/v2/scripts/stripe.js" %}?v=0.0.1"></script>
     
     <script>
         //load price from input BE
@@ -797,11 +872,11 @@
             });
         });
 
-        ///
         function _getParam(p) {
             var match = RegExp('[?&]' + p + '=([^&]*)').exec(window.location.search);
             return match && decodeURIComponent(match[1].replace(/\+/g, ' '));
         }
+
         function selectPackage(package) {
             var membership = package;
             if (package === 'one_year') {
@@ -812,10 +887,14 @@
             var e = $(this).data("type");
 
             $('#paypal-form input[name="item_name"]').val(membership);
-            // // we using currency USD for currency not support paypal
+            // we using currency USD for currency not support paypal
             $('#paypal-form input[name="amount"]').val((prices.usd_require || _getParam('currency')=='usd') ? prices.usd[membership] : prices.discount_prices[membership]);
             $('#paypal-form input[name="currency_code"]').val((prices.usd_require || _getParam('currency')=='usd') ? 'USD' : prices.currency.toUpperCase());
+
+            $('#stripe-form input[name="item_name"]').val(membership);
         }
+        
+        $(".select-plan").on("click", checkStripe);
     </script>
 </body>
 

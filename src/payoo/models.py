@@ -49,3 +49,7 @@ class MojoOrder(PaymentOrder):
 
 class XenditOrder(PaymentOrder):
     pass
+
+
+class StripeOnetimeOrder(PaymentOrder):
+    pass

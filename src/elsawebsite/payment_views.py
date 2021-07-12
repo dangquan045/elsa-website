@@ -28,6 +28,7 @@ from .utils import zoho
 from .utils import payment_portal
 from helper import profile as pf
 from .exception import UnimplementedPrice
+
 PAYPAL_METHOD = settings.PAYPAL_METHOD
 logger = logging.getLogger(__name__)
 
@@ -36,11 +37,11 @@ log_all_view_function = pf.create_exception_log_decorator_for_class(logger=logge
                                                                     pos_message='Please review the code', group='all')
 
 log_api_method_paypal = pf.create_exception_log_decorator_for_class(logger=logger,
-                                                             pre_message='Exception on Payment view',
-                                                             pos_message='Please review the code', group='get post',
-                                                             from_email=settings.EMAIL_HOST_USER,
-                                                             to_emails=settings.ADMIN_MAILS
-                                                             )
+                                                                    pre_message='Exception on Payment view',
+                                                                    pos_message='Please review the code', group='get post',
+                                                                    from_email=settings.EMAIL_HOST_USER,
+                                                                    to_emails=settings.ADMIN_MAILS
+                                                                    )
 
 log_api_method = pf.create_exception_log_decorator_for_class(logger=logger,
                                                              pre_message='Exception on Payment view',
@@ -361,7 +362,7 @@ class PayPal(NewPayPal):
                 'ALL_PREFIX': (21.50, 75, 23.99, 26.99, 27.38, 29.99, 43.00, 52.99, 34.35, 35.99, 59.99, 38.56, 55.99, 53.02, 128.12, 35.10)
             },
             'thb': {
-                'ALL_PREFIX': (1599, 1439, 1399, 1289,799),
+                'ALL_PREFIX': (1599, 1439, 1399, 1289, 799),
                 'BDSEACTH': (1599, 1399, 799),
                 'BDUNYTH': (1599, 1289, 799),
             },
@@ -386,7 +387,7 @@ class PayPal(NewPayPal):
         },
         'one_month_credit': {
             'usd': {
-                'ALL_PREFIX': (7.01, ),
+                'ALL_PREFIX': (7.01,),
             },
             'thb': {
                 'ALL_PREFIX': (199, 169, 149),
@@ -674,10 +675,10 @@ class PaypalNotify(NewPayPal):
             issue = 'item_number'
 
         PaypalPayment.get_or_create(transaction_id=tx, issue=issue,
-                                       email=payer_email, item_number=item_number,
-                                       order_no=order_no, crm_id=crm_id, session=session,
-                                       session_breakdown=session_breakdown,
-                                       data=paypal_data)
+                                    email=payer_email, item_number=item_number,
+                                    order_no=order_no, crm_id=crm_id, session=session,
+                                    session_breakdown=session_breakdown,
+                                    data=paypal_data)
         return HttpResponse('[accepted]')
 
 
@@ -712,7 +713,7 @@ class Fundiin(BasePaymentViewVN):
         quantity = 1
         device = ''
         payment_info = {'order_no': order_no, 'status': order.payment_status_meaning,
-                                                     'tag': order.tag}
+                        'tag': order.tag}
         method = 'FUNDIIN'
         v = self.success_payment(order_no, crm_id, _type, customer_name, customer_country, customer_email, phone,
                                  lead_source, discount_code, price_reducing_code, membership, quantity,
@@ -742,7 +743,7 @@ class PayooNotify(BasePaymentViewVN):
         if order_no == '':
             logger.warning('Thankyou payoo is missing order_no')
             return render(request, page_template,
-                          {"error_message": "Your payment did not go through. Please try again"}) 
+                          {"error_message": "Your payment did not go through. Please try again"})
 
         crm_id, session = payment_portal.PayooTweak.get_user_info(order_no)
         session = request.GET.get('session', session)
@@ -951,7 +952,7 @@ class PayooNotify(BasePaymentViewVN):
                                       user_info={'name': name, 'email': customer_email, 'phone': phone,
                                                  'type': _type, 'country': customer_country},
                                       payment_info={'data': {'data': data, 'keyFields': keyFields,
-                                                                   'signature': signature}},
+                                                             'signature': signature}},
                                       discount_info={'voucher': voucher_list, 'membership': membership,
                                                      'amount': total_amount, 'currency': 'USD',
                                                      'discount_code': discount_code,
@@ -980,6 +981,7 @@ class MojoReturn(BasePaymentView):
     _method = settings.INSTAMOJO_METHOD
     _country_code = 'IN'
     _default_currency = 'INR'
+
     # OPTIONS: handle voucher at GET or POST? Depend on which request come first. According to log dna:
     # May 25 04:33:53 [elsawebsite.utils.throttling:33] [RAW_URI: /payment/notify_mojo]
     # May 25 04:33:58 [elsawebsite.utils.throttling:33] [RAW_URI: /payment/new-payment/thank-you/mojo?
@@ -1244,9 +1246,9 @@ class XenditNotify(MojoNotify):
             # crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source = \
             #     self._tweak.get_user_info(order_no)
             XenditPayment.get_or_create(transaction_id=payment_request_id, issue=issue,
-                                      email=payer_email, crm_id=crm_id,
-                                      payment_info=payment_info,
-                                       voucher=','.join(voucher_list))
+                                        email=payer_email, crm_id=crm_id,
+                                        payment_info=payment_info,
+                                        voucher=','.join(voucher_list))
         else:
             pass
         return HttpResponse('[accepted]')
@@ -1376,7 +1378,7 @@ class MomoReturn(BasePaymentViewVN):
             logger.warning(
                 f'MomoReturn Post :: signature {signature} != check_signature {check_signature}')
             return render(request, page_template,
-                            {"error_message": "Your payment did not go through. Please try again"})
+                          {"error_message": "Your payment did not go through. Please try again"})
 
         if errorCode == '0':
             vnd_amount = amount
@@ -1507,7 +1509,7 @@ class PaymentFix(BasePaymentViewVN):
             formatted_date = now.strftime("%Y-%m-%d")
             month = now.strftime("%m")
 
-            self.send_email(customer_name, customer_email, self.list_from_dict(voucher_dict, True, 'vi'), discount_code,'VN')
+            self.send_email(customer_name, customer_email, self.list_from_dict(voucher_dict, True, 'vi'), discount_code, 'VN')
             _membership_amount = total_amount
             for _membership, voucher_list in voucher_dict.items():
                 fpt.send_to_fpt(customer_name, customer_email, voucher_list, phone, str(_membership), method)
@@ -1778,3 +1780,57 @@ class PayooFix(PaymentFix):
         API_KEY = request.GET.get('api_key')
         if API_KEY == settings.API_KEY:
             return self.base_payoo_order_id(request)
+
+
+class StripeOneTime(BasePaymentView):
+    def post(self, request):
+        try:
+            data = json.loads(request.body.decode('utf-8'))
+            print(f'StripeOneTime {data}')
+            logger.info(f"[INVESTIGATE]_1{__class__.__name__}:::: {data}")
+
+            # TODO: validate
+            is_valid = True
+            if not data['id']:
+                is_valid = False
+            if not data['email']:
+                is_valid = False
+            if not data['card']:
+                is_valid = False
+
+            # TODO: should double check data ?
+            if is_valid:
+                order_no = f"{settings.STRIPE_METHOD}{data['id']}"
+                membership, phone, c_email, discount_code, price_reducing_code, data_type, name, price, currency, lead_source, crm_id = payment_portal.StripeOnetimeTweak.get_user_info(order_no)
+
+            if not membership:
+                is_valid = False
+
+            if not is_valid:
+                return HttpResponse(json.dumps({'message': 'Missing params'}), content_type='application/json', status=400)
+
+            resp = payment_portal.purchase_stripe_onetime(data['card'], data['email'], data['id'])
+            if not resp.get('is_error'):
+                result = resp.get('response')
+                print(result)
+
+                device = get_device(request)
+                voucher_list = self.success_payment(order_no=order_no, crm_id=crm_id, _type=data_type,
+                                     customer_name=name, customer_email=data['email'], phone=phone,
+                                     lead_source=lead_source, discount_code=discount_code, price_reducing_code=price_reducing_code,
+                                     membership=membership,quantity=1,amount=price,currency=currency,method=settings.STRIPE_METHOD,
+                                     payment_info=result, customer_country='',device=device)
+                print(voucher_list)
+
+                return HttpResponse(
+                    content=json.dumps({}),
+                    content_type='application/json',
+                    status=200
+                )
+            else:
+                # TODO: handle fail case
+                return HttpResponse(json.dumps({'message': resp.get('message')}), content_type='application/json', status=400)
+
+        except Exception as e:
+            logger.exception(e)
+            return HttpResponse(json.dumps({'message': str(e)}), content_type='application/json', status=400)
