@@ -456,15 +456,16 @@ class DiscountAPIStripeOnetime(DiscountMultiAPI):
         if data['order_no']:
             order_no = data['order_no']
             membership, phone, c_email, discount_code, price_reducing_code, data_type, name, price, currency, lead_source, crm_id = payment_portal.StripeOnetimeTweak.get_user_info(order_no)
+            token = order_no.replace(settings.STRIPE_METHOD, '')
             if len(data['email']) > 0:
                 c_email = data['email']
                 name = data['name']
                 session = payment_portal.StripeOnetimeTweak.combine_info(membership, phone, c_email, discount_code,
                                                                          price_reducing_code, data_type, name, price,
                                                                          currency, lead_source, crm_id)
-                payment_portal.StripeOnetimeTweak.create_order_no(json_data['token'], session)
+                payment_portal.StripeOnetimeTweak.create_order_no(token, session)
             json_data['order_no'] = order_no
-            json_data['token'] = order_no.replace(settings.STRIPE_METHOD, '')
+            json_data['token'] = token
             return json_data
 
         resp = self.get_stripe_token(amt, data["currency"])

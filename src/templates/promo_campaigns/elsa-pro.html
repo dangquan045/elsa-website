@@ -689,27 +689,26 @@
                                     <a class="card-header collapsed" href="javascript:;" id="elsa-paypal">
                                         <i class="elsa-svg icon-paypal mr-3 float-left"></i>
                                         <span id="checkout-paypal"
-                                            class="float-left text-body font-weight-semibold name">{% trans 'Pay with PayPal'%}*</span>
+                                            class="float-left text-body font-weight-semibold name">{% trans 'Pay with PayPal'%}</span>
                                         <span class="toggle-icon">
                                         </span>
                                     </a>
                                 </div>
                             </div>
                         </div>
-                        <div class="hint">
-                            <span
-                                class="text-danger">*</span>{% trans "Please don't refresh the page after you make your purchase"%}
+                        <!-- <div class="hint">
+                            <span class="text-danger">*</span>{% trans "Please don't refresh the page after you make your purchase"%}
                         </div>
                         <div class="hint">
                             <span class="text-danger">*</span>
                             {% trans "Note: For payment transfer over the weekend, due to bank closure, Elsa can only receive the payment on Monday. Please expect to receive your activation code by 2pm Monday at the latest."%}
                         </div>
-                        <!-- <form id="paypal-form" action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
-						<input type="hidden" name="cmd" value="_s-xclick">
-						<input type="hidden" name="hosted_button_id" value="{{paypal_code}}">
-						<input type="hidden" name="os0" value="lifetime_membership">
-						<input type="hidden" name="currency_code" value="USD">
-                    </form> -->
+                        <form id="paypal-form" action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+                            <input type="hidden" name="cmd" value="_s-xclick">
+                            <input type="hidden" name="hosted_button_id" value="{{paypal_code}}">
+                            <input type="hidden" name="os0" value="lifetime_membership">
+                            <input type="hidden" name="currency_code" value="USD">
+                        </form> -->
                         <div style="display: none;">
                             {% include "vn/payment/section/paypal_new_form.html" %}
                         </div>
@@ -719,12 +718,12 @@
                                 <input type="hidden" name="item_name">
                                 <input type="hidden" name="order_no">
                                 <div class="form-group">
-                                    <label for="email">Name (As appear on your card)</label>
-                                    <input id="name" name="name" class="form-control" value="quyen" required/>
+                                    <label for="email">Email</label>
+                                    <input id="email" name="email" class="form-control" value="" required/>
                                 </div>
                                 <div class="form-group">
-                                    <label for="email">Email</label>
-                                    <input id="email" name="email" class="form-control" value="quyen+10072330@eslanow.io" required/>
+                                    <label for="name">Name (As appear on your card)</label>
+                                    <input id="name" name="name" class="form-control" value="" required/>
                                 </div>
                                 <div class="form-group">
                                     <label for="card-element">Card</label>
@@ -740,10 +739,10 @@
                                         </div>
                                         <div class="col-md-2 col-lg-2 col-sm-2 col-xs-2">
                                             <p style="margin-top: -3px;">/</p>
-                                            <input id="year" name="year" class="form-control card-year"  placeholder="YY" required/>
+                                            <input id="year" name="year" class="form-control card-year"  placeholder="YYYY" required/>
                                         </div>
                                         <div class="col-md-2 col-lg-2 col-sm-2 col-xs-2">
-                                            <input id="cvc" name="cvc" class="form-control card-cvc" placeholder="CVC"/>
+                                            <input maxlength="3" id="cvc" name="cvc" class="form-control card-cvc" placeholder="CVC"/>
                                         </div>
                                     </div>
                                 </div>
@@ -901,8 +900,8 @@
     {%endif%}
     <script src="{% static "assets/v2/scripts/pay_with_paypal.js" %}?v=0.0.1"></script>
     <script src="https://js.stripe.com/v3/"></script>
-    <script src="{% static "assets/v2/scripts/stripe.js" %}?v=0.0.15"></script>
-    <script src="{% static "assets/v2/scripts/creditcard.js" %}?v=0.0.15"></script>
+    <script src="{% static "assets/v2/scripts/pay_with_stripe.js" %}?v=0.0.1"></script>
+    <script src="{% static "assets/v2/scripts/creditcard.js" %}?v=0.0.1"></script>
     <script>
         //load price from input BE
         // $('input[name=life_base_price]').val(prices.base_prices.lifetime_membership)
@@ -923,53 +922,7 @@
         //         });
         //     }, false);
         // }
-        $('.card-number').change(function () {
-            if(!isValid(this.value)) {
-                $('#card-error').text('Credit card is invalid!');
-            }
-            else {
-                $('#card-error').text('');
-            }
-            card=getCreditCardNameByNumber(this.value);
-            console.log(card);
-            if(card=='Visa') {
-                $('.card-icon').html('<i class="fa fa-cc-visa"></i>')
-            }
-            else if(card=='Mastercard') {
-                $('.card-icon').html('<i class="fa fa-cc-mastercard"></i>')
-            }
-            else if(card=='Discover') {
-                $('.card-icon').html('<i class="fa fa-cc-discover"></i>')
-            }
-            else if(card=='Amex') {
-                $('.card-icon').html('<i class="fa fa-cc-amex"></i>')
-            }
-            else if(card=='Mastercard') {
-                $('.card-icon').html('<i class="fa fa-cc-mastercard"></i>')
-            }
-            else {
-                $('#card-icon').text('<i class="fa fa-credit-card"></i>');
-            }
-        });
-        $('.card-cvc').change(function () {
-            number=$('.card-number').val();
-            if(!isSecurityCodeValid(number,this.value)) {
-                $('#card-error').text('CVC is invalid!');
-            }
-            else {
-                $('#card-error').text('');
-            }
-        });
-        $('.card-month, .card-year').change(function () {
-            month=$('.card-month').val();
-            year=$('.card-year').val();
-            if(!isExpirationDateValid(month,year)) {
-                $('#card-error').text('Card Expired!');
-            }
-            else {
-                $('#card-error').text('');
-            }
-        });
+
         $('.btn-cta').click(function () {
             var buttonText = jQuery(this).text();
             gtag('event', 'click', {
