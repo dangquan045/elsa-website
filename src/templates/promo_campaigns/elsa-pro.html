@@ -26,6 +26,8 @@
     <link rel="stylesheet" href="{% static "assets/v2/styles/bootstrap.css" %}">
     <link rel="stylesheet" href="{% static "assets/v2/styles/style.css" %}">
     <link rel="stylesheet" href="{% static "assets/v2/styles/countdown.css" %}">
+    <link rel="stylesheet" href="{% static "assets/v2/styles/login-modal.css" %}">
+    <link rel="stylesheet" href="{% static "assets/v2/styles/flex.css" %}">
     {%endif%}
     <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
     <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
@@ -516,6 +518,97 @@
         </div>
     </section>
 
+
+      <!-- Modal -->
+      {%if country != 'VN'%}
+      <div class="elsa-modal modal fade" id="js-elsa-signup" tabindex="-1" role="dialog" aria-labelledby=""
+          aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered" role="document">
+              <div class="modal-content">
+                  <div class="modal-body">
+                      <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                          <i class="elsa-icon icon-close"></i>
+                      </button>
+                      <div  id="js-elsa-signup-container" class="elsa-upgrade-container flex flex-col items-center mx-auto">
+                        <img src="/static/assets/v2/images/logo.png" alt="Elsa Speak AI" class="navbar-logo">
+                        <h4 class="font-weight-semibold" style="margin-top: 20px;font-size: 40px;font-weight: 700;">{% trans 'Create a free account' %}</h4>
+                        <p style="margin-top: 2px; font-size:18px;">{% blocktrans %}Already have an account? <a href="#" id="change2-signin-btn">Login</a>{% endblocktrans %}</p>
+    
+                        <!-- facebook signup -->
+                        <form action="/app/signup" method="post" id="fb_signup">
+                            <input type="hidden" id="fb_signup_token" name="facebook_token">
+                        </form>
+                        <button id="facebook-signup-btn" class="screen-btn facebook-btn btn btn-cta btn-info btn-lg font-weight-bold flex items-center" onclick="checkLoginState('signup');"> 
+                            <img src="/static/assets/v2/images/fb-logo.png" alt="" class="facebook-logo mr-3"/>
+                            {% trans 'Sign up with facebook' %}
+                            </button>
+                        <!-- facebook signup -->
+            
+                            <p style="margin-top: 16px; margin-bottom: 0px; font-size:14px; color: #121131; opacity:0.4;">{% trans 'OR' %}</p>
+                        <!-- email signup -->
+                        <div class="input-group flex flex-col items-center" style=" margin-top:14px;">
+                          
+                            <form id="signup-form" method="POST" style="width:100%;">
+                                <input type="hidden" name="finish_onboard" value="false">
+                                <input type="hidden" class="server" name="server">
+                                <input type="text" class="form-control my-2" id="signup_username" placeholder="{% trans 'Name' %}" name="username" autofocus>
+                                <input type="email" class="form-control my-2"  placeholder="{% trans 'Your email' %}" name="email"
+                                    id="signup_email" required="required">
+                                <input type="password" class="form-control my-2" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}" title="Must contain at least one number and one uppercase and lowercase letter, and at least 8 or more characters" placeholder="{% trans 'Your password' %}" required="required"
+                                    class="password" id="signup_password" name="password" minlength="6">
+                                <input type="password" class="form-control my-2"  placeholder="{% trans 'Confirm your password' %}" required="required"
+                                class="password" id="confirm_signup_password" name="confirm_password" minlength="8">
+                            </form>
+                            <p style="width: 60%; margin:auto; font-size: 14px; margin-top:32px; text-align: center;">{% blocktrans %}By continuing, you agree to ELSA’s <a href="/terms">Terms of Use</a> and <a href="/privacy">Privacy Policy.</a>{% endblocktrans %}</p>
+                            <p id="pw-error margin-bottom:0px;" class="hidden"></p>
+                            <button class="screen-btn btn btn-cta btn-info  btn-lg font-weight-bold signup-btn " type="submit" id="signup-btn" style="margin-top: 12px;"
+                            >{% trans 'Create My Free Account' %}</button>
+                        </div>
+                        
+                        <!-- email signup -->
+                          </div>
+                              <!-- signin container start -->
+                          <div id="js-elsa-signin-container"  class="elsa-upgrade-container flex flex-col items-center mx-auto" style="display: none;">
+                        <img src="/static/assets/v2/images/logo.png" alt="Elsa Speak AI" class="navbar-logo">
+                        <h4 class="font-weight-semibold" style="margin-top: 20px;font-size: 40px;font-weight: 700;">{% trans 'Create a free account' %}</h4>
+                        <p style="margin-top: 2px; font-size:18px;">{% blocktrans %}Don't have an account? <a href="#" id="change2-signup-btn">Sign Up</a>{% endblocktrans %}</p>
+    
+                        <!-- facebook signup -->
+                        <form action="/app/signup" method="post" id="fb_signin">
+                            <input type="hidden" id="fb_signin_token" name="facebook_token">
+                        </form>
+                        <button id="facebook-signup-btn" class="screen-btn facebook-btn btn btn-cta btn-info btn-lg font-weight-bold flex items-center" onclick="checkLoginState('signin');"> 
+                            <img src="/static/assets/v2/images/fb-logo.png" alt="" class="facebook-logo mr-3"/>
+                            {% trans 'Sign in with facebook' %}
+                            </button>
+                        <!-- facebook signup -->
+            
+                            <p style="margin-top: 16px; margin-bottom: 0px; font-size:14px; color: #121131; opacity:0.4;">{% trans 'OR' %}</p>
+                        <!-- email signup -->
+                        <div class="input-group flex flex-col items-center" style=" margin-top:14px;">
+                            <form id="signin-form" method="POST" name="signup" style="width:100%;">
+                                <input type="email" class="form-control my-2"  placeholder="{% trans 'Your email' %}" name="email"
+                                    id="signin_email" required="required">
+                                <input type="password" class="form-control my-2" placeholder="{% trans 'Your password' %}" required="required"
+                                    class="password" id="signin_password" name="password" minlength="6">          
+                                <p id="pw-error margin-bottom:0px;" class="hidden"></p>
+                                <button class="screen-btn btn btn-cta btn-info  btn-lg font-weight-bold signup-btn " type="submit" id="signin-btn" style="margin-top: 12px;"
+                                >{% trans 'Login' %}</button>
+                            </form>
+                          
+                        </div>
+                        
+                        <!-- email signup -->
+                          </div>
+                        <!-- signin container end -->
+                  </div>
+              </div>
+          </div>
+      </div>
+      {%endif%}
+
+    
+
     <!-- Modal -->
     {%if country != 'VN'%}
     <div class="elsa-modal modal fade" id="js-elsa-upgrade" tabindex="-1" role="dialog" aria-labelledby=""
@@ -626,6 +719,8 @@
         </div>
     </div>
     {%endif%}
+    
+    
     <input type="hidden" name="paypal_code" value="{{paypal_code}}">
     <input type="hidden" name="discount_code" value="{{discount_code}}">
     <input type="hidden" name="online_code" value="{{online_code}}">
@@ -762,12 +857,13 @@
     <script src="{% static "assets/v2/scripts/ejs.min.js" %}?t=1539184848"></script>
     <script src="{% static "assets/v2/scripts/popup.js" %}?t=1539184848"></script>
     <script src="{% static "assets/v2/scripts/payment.js" %}?v=0.0.4"></script>
+    
     {%endif%}
     {%if country != 'VN'%}
     <script src="{% static "assets/v2/scripts/countdown.js" %}"></script>
     {%endif%}
     <script src="{% static "assets/v2/scripts/main_copy.js" %}?v=0.0.4"></script>
-    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.min.js"></script>
     <script>
         //load price from input BE
         // $('input[name=life_base_price]').val(prices.base_prices.lifetime_membership)
@@ -816,6 +912,202 @@
             $('#paypal-form input[name="amount"]').val((prices.usd_require || _getParam('currency')=='usd') ? prices.usd[membership] : prices.discount_prices[membership]);
             $('#paypal-form input[name="currency_code"]').val((prices.usd_require || _getParam('currency')=='usd') ? 'USD' : prices.currency.toUpperCase());
         }
+
+
+        window.fbAsyncInit = function () {
+            FB.init({
+                appId: '817185751731429',
+                cookie: true,  // enable cookies to allow the server to access
+                // the session
+                xfbml: true,  // parse social plugins on this page
+                version: 'v2.4' // use graph api version 2.5
+            });
+        };
+
+
+
+        function checkLoginState(type) {
+            // prompt user to login via facebook
+            FB.login(function (response) {
+                if (response.authResponse) {
+                    processResponse(response, type);
+                } else {
+                    console.log('User cancelled login or did not fully authorize.');
+                }
+            },
+                {
+                    scope: 'email'
+                }
+            );
+        }
+        // Load the SDK asynchronously
+        (function (d, s, id) {
+            var js, fjs = d.getElementsByTagName(s)[0];
+            if (d.getElementById(id)) return;
+            js = d.createElement(s); js.id = id;
+            js.src = "//connect.facebook.net/en_US/sdk.js";
+            fjs.parentNode.insertBefore(js, fjs);
+        }(document, 'script', 'facebook-jssdk'));
+
+        // Add access token as hidden fields, submit forms to backend
+        function processResponse(response, type) {
+
+            document.getElementById('fb_login_token').value = response.authResponse.accessToken;
+            document.getElementById('fb_signup_token').value = response.authResponse.accessToken;
+
+            FB.api('/me', function (response) {
+                if (type === "login") {
+                    document.getElementById("fb_login").submit();
+                    fbSubmitSigninForm(response.authResponse.accessToken);
+                }
+                else if (type === "signup") {
+                    document.getElementById("fb_signup").submit();
+                    fbSubmitSignupForm(response.authResponse.accessToken);
+                }
+            });
+        }
+
+
+        function fbSubmitSignupForm(facebook_token) {
+            $.ajax({
+                    type: "POST",
+                    url: "/api/signup",
+                    data: JSON.stringify({
+                        password: '',
+                        username: '',
+                        email: '',
+                        type: 'fb_signup',
+                        finish_onboard: false,
+                        facebook_token: facebook_token,
+                        server: '',
+                    }),
+                    success:  function (response) {
+                        window.session_token = response.session_token
+                    },
+                    contentType: 'application/json',
+                    error: function (jqXHR, textStatus, errorMessage) {
+                        console.log("error:" , errorMessage,textStatus,jqXHR);
+                        if (jqXHR.responseJSON.msg)
+                        {
+                            alert(jqXHR.responseJSON.msg);
+                        }
+                    }
+                });
+        }
+
+
+        $("document").ready(function () {
+             $("#signup-form").validate({
+                rules: {
+                    username: {
+                        required: true,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
+                    },
+                    password: {
+                        required: true,
+                        minlength: 8,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
+                    },
+                    confirm_password: {
+                         required: true,
+                    },
+                    email: {
+                        required:true
+                    }
+                },
+                messages: {
+                    name: {
+                    required: "We need your email address to contact you",
+                    minlength: jQuery.validator.format("At least {0} characters required!")
+                    }
+                },
+             });
+
+            $('#signup-btn').click(function (event) {
+                event.preventDefault();
+                console.log( $("#signup-form"))
+                    const password = document.getElementById('signup_password').value;
+                    const conf_password = document.getElementById('confirm_signup_password').value;
+                    if (password != conf_password) {
+                        alert('The password and confirmation password do not match.')
+                        return;
+                    }
+                    $.ajax({
+                        type: "POST",
+                        url: "/api/signup",
+                        data: JSON.stringify({
+                            password: document.getElementById('signup_password').value,
+                            username: document.getElementById('signup_username').value,
+                            email: document.getElementById('signup_email').value,
+                            type: 'signup',
+                            finish_onboard: false,
+                            facebook_token: '',
+                            server: '',
+                        }),
+                        success:  function (response) {
+                            window.session_token = response.session_token
+                        },
+                        contentType: 'application/json',
+                        error: function (jqXHR, textStatus, errorMessage) {
+                            console.log("error:" , errorMessage,textStatus,jqXHR);
+                            if (jqXHR.responseJSON.msg)
+                            {
+                                alert(jqXHR.responseJSON.msg);
+                            }
+                        }
+                    });
+            });
+
+              
+            });
+
+             $('#signin-btn').click(function (event) {
+                event.preventDefault();
+                $.ajax({
+                    type: "POST",
+                    url: "/api/login",
+                    data: JSON.stringify({
+                        password: document.getElementById('signin_password').value,
+                        username: '',
+                        email: document.getElementById('signin_email').value,
+                        type: 'login',
+                        finish_onboard: false,
+                        facebook_token: '',
+                        server: '',
+                    }),
+                    success:  function (response) {
+                        window.session_token = response.session_token
+                    },
+                    contentType: 'application/json',
+                    error: function (jqXHR, textStatus, errorMessage) {
+                        console.log("error:" , errorMessage,textStatus,jqXHR);
+                        if (jqXHR.responseJSON.msg)
+                        {
+                            alert(jqXHR.responseJSON.msg);
+                        }
+                    }
+                });
+            });
+
+            $('#change2-signin-btn').click(function (event) {
+                console.log("swap");
+                event.preventDefault();
+                $('#js-elsa-signup-container').hide();
+	            $('#js-elsa-signin-container').show();
+            });
+
+            $('#change2-signup-btn').click(function (event) {
+                console.log("swap");
+                event.preventDefault();
+                $('#js-elsa-signin-container').hide();
+	            $('#js-elsa-signup-container').show();
+            });
+        })
+     
     </script>
 </body>
 

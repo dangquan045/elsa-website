@@ -1,0 +1,38 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap');
+
+.facebook-btn {
+    background: #5890FF;
+    border-radius: 28px;
+    padding: 18px 81px;
+    border-color: #5890FF;
+    font-weight: 500 !important;
+}
+
+.signup-btn {
+    background: linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%);
+    border-radius: 28px;
+}
+
+#js-elsa-signup .btn,
+#js-elsa-signin .btn {
+    width: 380px;
+    height: 56px;
+}
+
+#js-elsa-signup .form-control,
+#js-elsa-signin .form-control {
+    height: 48px;
+}
+
+#js-elsa-signup .elsa-upgrade-container,
+#js-elsa-signin .elsa-upgrade-container {
+    width: 380px;
+}
+
+#facebook-signup-btn {
+    font-family: 'Roboto', sans-serif;
+}
+
+.hidden {
+    display: none;
+}

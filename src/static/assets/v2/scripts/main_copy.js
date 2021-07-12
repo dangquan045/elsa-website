@@ -1,5 +1,5 @@
 "use strict";
-var membership_, checked_membership;
+var membership_, checked_membership, session_token;
 
 function paypal(_membership) {
     console.log('xxx: ' + _membership)
@@ -7,7 +7,7 @@ function paypal(_membership) {
     if (!membership_) {
         membership_ = 'lifetime_membership';
     }
-    $("#name_membership").text(order_description?order_description[membership_]:membership_);
+    $("#name_membership").text(order_description ? order_description[membership_] : membership_);
     $("#price").text(prices.discount_prices[membership_] + prices.currency.toUpperCase());
     $("#total_pay").text(prices.discount_prices[membership_] + prices.currency.toUpperCase());
 
@@ -21,8 +21,8 @@ function _getParam(p) {
 function check_paypal(is_pay, button) {
     // voucher = $('#discount-input').val();
     var voucher = '';
-    var price = (prices.usd_require || _getParam('currency')=='usd') ? prices.usd[membership_] : prices.discount_prices[membership_];
-    var _currency = (prices.usd_require || _getParam('currency')=='usd') ? 'USD' : prices.currency;
+    var price = (prices.usd_require || _getParam('currency') == 'usd') ? prices.usd[membership_] : prices.discount_prices[membership_];
+    var _currency = (prices.usd_require || _getParam('currency') == 'usd') ? 'USD' : prices.currency;
     loadingL();
     var crm_id = '';
     try {
@@ -38,10 +38,10 @@ function check_paypal(is_pay, button) {
     }
     $.post(
         '/payment/check-discount-paypal',
-        {   
+        {
             'crm_id': crm_id,
             'voucher': voucher,
-            'currency':  _currency,
+            'currency': _currency,
             'discount_code': DISCOUNT_CODE,
             'lead_source': LEAD_SOURCE,
             'web_tracking_lead_source': web_tracking_lead_source,
@@ -49,7 +49,7 @@ function check_paypal(is_pay, button) {
             'price': price,
             'method': 'paypal'
         },
-        function(data, status, xhr) {
+        function (data, status, xhr) {
             // alert(data);
             // button.button('reset');
             if (!is_pay) stopLoadingL();
@@ -85,72 +85,84 @@ function check_paypal(is_pay, button) {
                 if (is_pay) {
                     $("#paypal-form").submit();
                 }
-            }  
+            }
         }
     );
 }
 
-var showModal = function(){
-    var e=$(this).data("type");
+var showModal = function () {
+    var e = $(this).data("type");
     if (!e) {
         e = $(this).attr('data-type');
     }
     paypal(e);
-    var t=$("#js-elsa-plan");
+    var t = $("#js-elsa-plan");
     t.find(".item.active").removeClass("active"),
-    $(".item").filter('[data-type="'+e+'"]').addClass("active")
+        $(".item").filter('[data-type="' + e + '"]').addClass("active")
     $("#js-elsa-upgrade").modal("show");
 }
 
-$("document").ready(function(){
-    $('#js-elsa-upgrade').on('shown.bs.modal', function() {
+var showLoginModal = function () {
+    $("#js-elsa-signup").modal("show");
+    // if (session_token) {
+    //     $("#js-elsa-login").modal("show");
+    // } else {
+    //     showModal();
+    // }
+}
+
+
+
+
+$("document").ready(function () {
+    $('#js-elsa-upgrade').on('shown.bs.modal', function () {
         if (!membership_) {
             membership_ = $('.item.active').data('type');
         }
     });
-    $(".js-copy").on("click",function(e){
+    $(".js-copy").on("click", function (e) {
         e.preventDefault();
-        var t=$(this),
-        a=$(t.attr("data-target")),
-        i=document.createElement("input");
-        i.style="position: absolute; left: -1000px; top: -1000px; z-index:99999",
-        i.value=a.text(),
-        document.getElementById("js-elsa-upgrade").appendChild(i),i.select(),
-        document.execCommand("copy"),document.getElementById("js-elsa-upgrade").removeChild(i)
+        var t = $(this),
+            a = $(t.attr("data-target")),
+            i = document.createElement("input");
+        i.style = "position: absolute; left: -1000px; top: -1000px; z-index:99999",
+            i.value = a.text(),
+            document.getElementById("js-elsa-upgrade").appendChild(i), i.select(),
+            document.execCommand("copy"), document.getElementById("js-elsa-upgrade").removeChild(i)
     });
-    var t=$("#js-elsa-plan");
-    t.find(".item").on("click",function(e){
+    var t = $("#js-elsa-plan");
+    t.find(".item").on("click", function (e) {
         e.preventDefault();
-        var a=$(this);
+        var a = $(this);
         t.find(".item.active").removeClass("active"),
-        $('#paypal-form input[name="os0"]').val(a.data("type")),a.addClass("active");
-        var e=$(this).data("type");
+            $('#paypal-form input[name="os0"]').val(a.data("type")), a.addClass("active");
+        var e = $(this).data("type");
         if (!e) {
             e = $(this).attr('data-type');
         }
         paypal(e);
     }),
-    $("#elsa-paypal").on("click",function(){
-        check_paypal(true, $(this));
-    }),
-    $(".select-plan").on("click",showModal),
-    $(".btn-download").on("click",function(){
-        var t="https://itunes.apple.com/us/app/elsa-speak/id1083804886";
-        "Android"===e.isMobile()&&(t="https://play.google.com/store/apps/details?id=us.nobarriers.elsa"),
-        "unknown"===e.isMobile()?$("html,body").animate({scrollTop:$(".section-mobile-app").offset().top},"slow"):window.location.href=t
-    });
+        $("#elsa-paypal").on("click", function () {
+            check_paypal(true, $(this));
+        }),
+        $(".select-plan").on("click", showLoginModal),
+        $(".btn-download").on("click", function () {
+            var t = "https://itunes.apple.com/us/app/elsa-speak/id1083804886";
+            "Android" === e.isMobile() && (t = "https://play.google.com/store/apps/details?id=us.nobarriers.elsa"),
+                "unknown" === e.isMobile() ? $("html,body").animate({ scrollTop: $(".section-mobile-app").offset().top }, "slow") : window.location.href = t
+        });
     $("#discount-button").click(function () {
         $('#apply-discount-message').text('');
         $('#apply-discount-message').hide();
-        check_paypal(false, $( this ));
+        check_paypal(false, $(this));
     });
-    $('#submit-paypal').on('click', function(e) {
+    $('#submit-paypal').on('click', function (e) {
         e.preventDefault();
-        if (!$('#paypal-form input[name="custom"]').val() || !$('#paypal-form input[name="item_number"]').val()){
-            check_paypal(true, $( this ));
+        if (!$('#paypal-form input[name="custom"]').val() || !$('#paypal-form input[name="item_number"]').val()) {
+            check_paypal(true, $(this));
         } else if (checked_membership != membership_) { // detect membership change
             // Mar 10 2021 [BUG] (Louis): if the last check_paypal did not submit form -> user change package -> do not call check_paypal again and  submit form with wrong data
-            check_paypal(true, $( this ));
+            check_paypal(true, $(this));
         } else {
             $("#paypal-form").submit();
         }

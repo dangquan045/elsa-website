@@ -1,0 +1,197 @@
+from django.http import HttpResponse
+from django.shortcuts import render, redirect
+from django.conf import settings
+from django.views import View
+# from zohoelsa.models import Leads
+from api.config import voucher_json, prices, discount
+from elsawebsite.utils.throttling import real_ip
+from elsawebsite.utils.website import get_ip, set_lang
+from helper import profile as pf
+
+import json
+import logging
+import requests
+
+from django.conf import settings
+from django.shortcuts import (redirect, render)
+from django.views import View, defaults
+from django.http import (
+    HttpResponse, HttpResponseRedirect, HttpResponseNotFound)
+from ratelimit.decorators import ratelimit
+from elsawebsite.utils.notification import backend_notification
+from django.utils.translation import ugettext_lazy
+
+PAYPAL_METHOD = settings.PAYPAL_METHOD
+logger = logging.getLogger(__name__)
+
+sorry_message = ugettext_lazy(
+    'Service is not available! We are sorry for this inconvenient. Please try again later.')
+not_found_message = ugettext_lazy(
+    'Sorry, we can not find your account, please try again later!')
+
+
+class LoginView(View):
+    lang = ''
+    country = ''
+    captcha = False
+    captcha_context = {
+        'GOOGLE_RECAPTCHA_SITE_KEY': settings.GOOGLE_RECAPTCHA_SITE_KEY,
+        'captcha': captcha
+    }
+
+    @ratelimit(key='ip', method='POST', rate=settings.DEFAULT_LIMIT_RATE, block=True)
+    def post(self, request):
+        data = json.loads(request.body.decode('utf-8'))
+        set_lang(request, self.lang)
+        # form params
+        username = data['username']
+        email = data['email']
+        password = data['password']
+        finish_onboard = data['finish_onboard']
+        facebook_token = data['facebook_token']
+        request_type = data['type']
+        server = data['server']
+        user_ip = real_ip(request)
+        country = get_ip(request)
+
+
+        # change urls and tokens there's a server params in url
+        if settings.ELSA_STAGE in ('development', 'staging'):
+            LOGIN_URL = settings.STAGING_LOGIN_URL
+            TOKEN = settings.DEVELOPMENT_TOKEN
+        else:
+            LOGIN_URL = settings.APP_LOGIN_URL
+            TOKEN = settings.PRODUCTION_TOKEN
+        headers = {
+            "x-access-token": TOKEN,
+            "X-Forwarded-For": user_ip,
+            "cf-connecting-ip": user_ip,
+            "elsa-app": 'website'
+        }
+
+        # Check if it is a fb login
+        if request_type == 'fb_login':
+            if not facebook_token:
+                return HttpResponse(json.dumps(
+                {'msg': ugettext_lazy('Fail to login with facebook, please try again!')}), content_type='application/json', status=501)
+            body = {"facebook_token": facebook_token}
+        else:
+            if not email or not password:
+                return self.error_case(request, ugettext_lazy('Missing email or password'))
+            body = {"email": email, "password": password}
+        print(
+            f"Login {LOGIN_URL}, {headers} email {email} facebook_token {facebook_token}")
+        try:
+            response = requests.post(LOGIN_URL, headers=headers, json=body)
+        except:
+            print(f'Fail to request login server')
+            return self.error_case(request, sorry_message)
+        print(
+            f"Login {LOGIN_URL}, {headers} response:  {response.status_code}, {response.text}")
+        if response.status_code == 200:
+            try:
+                session_token = json.loads(response.text)['session']
+                print(session_token)
+                # check if voucher exists in hidden field
+                if session_token.strip() == '':
+                    logger.warning('Login return empty session')
+                    return redirect('login')
+                session_context = {"server": server,
+                                   "session_token": session_token}
+                if voucher != "":
+                    return redeem(request, voucher, user_ip, session_token, country=country)
+                # render redeem form after login
+                return render(request, template_redeem, session_context)
+            except:
+                logger.exception('Login return empty session')
+                return redirect('login')
+        elif 500 <= response.status_code < 600:  # 5xx
+            backend_notification(LOGIN_URL, response.status_code)
+            return self.error_case(request, sorry_message)
+
+        else:  # or response.status_code == 404
+            if country == 'VN':
+                error = 'Không đúng email hoặc mật khẩu đăng nhập'
+            else:
+                error = 'Invalid email/password'
+            return HttpResponse(json.dumps(
+                {'msg': sorry_message}), content_type='application/json', status=501)
+
+
+class SignUp(LoginView):
+
+    def post(self, request):
+        data = json.loads(request.body.decode('utf-8'))
+        set_lang(request, self.lang)
+        # form params
+        username = data['username']
+        email = data['email']
+        password = data['password']
+        finish_onboard = data['finish_onboard']
+        facebook_token = data['facebook_token']
+        request_type = data['type']
+        server = data['server']
+        user_ip = real_ip(request)
+        country = get_ip(request)
+
+       
+        # change urls and tokens there's a server params in url
+        if settings.ELSA_STAGE in ('development', 'staging'):
+            SIGNUP_URL = settings.STAGING_SIGNUP_URL
+            TOKEN = settings.DEVELOPMENT_TOKEN
+            LOGIN_URL = settings.STAGING_LOGIN_URL
+        else:
+            LOGIN_URL = settings.APP_LOGIN_URL
+            SIGNUP_URL = settings.SIGNUP_URL
+            TOKEN = settings.PRODUCTION_TOKEN
+        headers = {"x-access-token": TOKEN,
+                   "X-Forwarded-For": user_ip, "cf-connecting-ip": user_ip}
+        # check if it is a fb signup
+        if request_type == "fb_signup":
+            body = {"facebook_token": facebook_token,
+                    "finish_onboard": finish_onboard}
+        else:
+            body = {"email": email, "password": password,
+                    "finish_onboard": finish_onboard, "username": username}
+        # make call to user server
+        logger.info(
+            f"Signup {SIGNUP_URL}, {headers} email {email} facebook_token {facebook_token}")
+        try:
+            response = requests.post(SIGNUP_URL, headers=headers, json=body)
+        except:
+            logger.exception(f'Fail to request signup server')
+            return HttpResponse(json.dumps(
+                {'msg': sorry_message}), content_type='application/json', status=501)
+        logger.info(
+            f"Signup {SIGNUP_URL}, {headers} response:  {response.status_code}, {response.text}")
+        if response.status_code == 201:
+            # sign users in after they have successfully signed up
+            logger.info(
+                f"Login {LOGIN_URL}, {headers}  email {email} facebook_token {facebook_token}")
+            try:
+                login_response = requests.post(
+                    LOGIN_URL, headers=headers, json=body)
+            except:
+                logger.exception(f'Fail to request signup server')
+                return HttpResponse(json.dumps(
+                    {'msg': sorry_message}), content_type='application/json', status=501)
+            logger.info(
+                f"Login {LOGIN_URL}, {headers} response:  {login_response.status_code}, {login_response.text}")
+            print (login_response.text)
+            session_token = json.loads(login_response.text)['session']
+            # get session token to pass to voucher
+            return HttpResponse(json.dumps(
+            {'msg': 'Welcome to Elsa!','server': server, 'session_token':session_token, 'server':server}), content_type='application/json', status=201)
+         
+        elif response.status_code == 409:
+            _error = 'Tài khoản email đã được sử dụng trước đây, vui lòng đăng nhập' if country == 'VN' else 'Email already exists. Please sign in.'
+            return HttpResponse(json.dumps(
+                {'msg': _error}), content_type='application/json', status=400)
+        elif 500 <= response.status_code < 600:  # 5xx
+            backend_notification(SIGNUP_URL, response.status_code)
+            return HttpResponse(json.dumps(
+                {'msg': sorry_message}), content_type='application/json', status=501)
+        else:  # or response.status_code == 404
+            _error = 'Vui lòng thử lại mà không có ký tự đặc biệt trong mật khẩu của bạn' if country == 'VN' else 'Please try again without special characters in your password'
+            return HttpResponse(json.dumps(
+                {'msg': _error}), content_type='application/json', status=400)
