@@ -139,6 +139,17 @@ class QuantityPayment(BaseLandingView):
             }
 
 
+class QuantityPaymentAllPackages(QuantityPayment):
+    def get_extra_param(self, request):
+        _ = super().get_extra_param(request)
+        _.update({
+            'is_extra_member': 1,
+            'list_membership': ','.join(self.memberships)
+        })
+
+        return _
+
+
 class ShoppingCart(BaseLandingView):
     get_template = 'vn/quantity_payment/multiple.html'
     lead_source = 'QUANTITY'

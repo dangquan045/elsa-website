@@ -605,7 +605,7 @@
 
 	//TODO list membership need show: one_month_credit,three_months_credit,six_months_credit,one_year_credit,lifetime_membership
 	//Default: one_year_credit,lifetime_membership
-	var membership = checkGetParamURL('membership') ? checkGetParamURL('membership') : '';
+	var membership = checkGetParamURL('membership') ? checkGetParamURL('membership') : "{{list_membership|default:''}}";
 	var order = checkGetParamURL('order') ? JSON.parse(checkGetParamURL('order')) : ''
 	var method = {
 		cod: checkGetParamURL('cod') ? JSON.parse(checkGetParamURL('cod')) : true,
