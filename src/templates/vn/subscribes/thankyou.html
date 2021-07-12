@@ -1,153 +1,230 @@
+{% extends "pages/base_payment.html" %}
+{% load static %}
+{% load i18n %}
+{% load ui_filters %}
+{% block scriptFB %}
+<script>
+    fbq('init', '325175681738700');
+    fbq('track', 'CompleteOnlinePayment')
+</script>
+{% endblock %}
+{% block style %}
 <style>
     @font-face {
-  font-family: 'Nunito';
-  font-weight: normal;
-  font-style: normal;
-  src:  url('../../../static/assets/v2/fonts/Nunito-Regular.ttf');
-}
-body {
-  font-family: "Nunito";
-  width: 100%;
-  color: #222326;
-  min-height: 100%;
-}
-.navbar {
-  position: relative;
-  min-height: 90px;
-  margin-bottom: 20px;
-  border: 1px solid transparent;
-  border-bottom: 1px solid #C4C4C4;
-  margin-bottom: 32px;
-  background-color: white;
-  text-align: center;
-  display: block;
-}
-nav img {
-  width: 150px;
-  height: 50px;
-  margin: 16px 0 16px 60px;
-  float: left;
-}
-.header-text {
-  font-size: 16px;
-  line-height:21px;
-  font-weight: 700;
-  float: right;
-  margin: 30px 60px 30px 0px;
-}
-.center-text {
-  font-size: 30px;
-  line-height: 23px;
-  text-align: center;
-  font-weight: 700;
-  margin-bottom: 16px;
-}
-.center-sub-text {
-  font-size: 18px;
-  line-height: 24px;
-}
-.center-sub-text-1 {
-  font-size: 16px;
-  line-height: 21px;
-}
-.center-button {
-  text-align: center;
-  font-size: 24px;
-  line-height: 28px;
-  font-weight: 700;
-  color: #ffffff;
-  background: linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%);
-  width: 360px;
-  display: inline-block;
-  border-radius: 50px;
-  padding: 22px 0px;
-  margin-top: 30px;
-}
-.center-button-1 {
-  border: 1px solid #cfcfcf;
-  text-align: center;
-  font-size: 18px;
-  line-height: 24px;
-  font-weight: 700;
-  color: #2F80ED;
-  width: 346px;
-  display: inline-block;
-  border-radius: 16px;
-  padding: 11px 0px;
-  margin-bottom: 8px;
-}
-.center-content {
-  text-align: center;
-  margin-top: 250px;
-}
-.center-content-1 {
-  text-align: center;
-  margin-top: 94px;
-}
-.center-content-2 {
-  text-align: center;
-  margin-top: 64px;
-}
-.center-image {
-  width: 320px;
-}
-.center-image-1 {
-  margin-top:22px;
-  width: 320px;
-  margin-bottom: 16px;
-}
-.center-sub-link {
-  font-size: 13px;
-  line-height: 24px;
-  color: #2F80ED;
-  text-decoration: underline;
+        font-family: 'Nunito';
+        font-weight: normal;
+        font-style: normal;
+        src: url('../../../static/assets/v2/fonts/Nunito-Regular.ttf');
+    }
 
-}
-@media (max-width: 768px) {
+    body {
+        font-family: "Nunito";
+        width: 100%;
+        color: #222326;
+        min-height: 100%;
+    }
 
-  nav img {
-    width: 120px;
-    height: 40px;
-    margin: 12px 0 12px 20px;
-    float: left;
-  }
-  .header-text {
-    margin: 20px 20px 20px 0px;
-  }
-  .center-button {
-    width:340px;
-  }
-  .center-content {
-    margin-top: 200px;
-  }
-  .center-content-1 {
-    margin-top: 25px;
-  }
-  .center-content-2 {
-    margin-top: 32px;
-  }
-  .center-text {
-    line-height: 32px;
-    margin-bottom: 32px;
-    margin-left: 16px;
-    margin-right: 16px;
-  }
-}
+    .navbar {
+        position: relative;
+        min-height: 90px;
+        border: 1px solid transparent;
+        border-bottom: 1px solid #C4C4C4;
+        margin-bottom: 32px;
+        background-color: white;
+        text-align: center;
+        display: block;
+    }
+
+    nav img {
+        width: 150px;
+        height: 50px;
+        margin: 16px 0 16px 60px;
+        float: left;
+    }
+
+    .header-text {
+        font-size: 16px;
+        line-height: 21px;
+        font-weight: 700;
+        float: right;
+        margin: 30px 60px 30px 0px;
+    }
+
+    .center-text {
+        font-size: 30px;
+        line-height: 23px;
+        text-align: center;
+        font-weight: 700;
+        margin-bottom: 16px;
+    }
+
+    .center-sub-text {
+        font-size: 18px;
+        line-height: 24px;
+    }
+
+    .center-sub-text-1 {
+        font-size: 16px;
+        line-height: 21px;
+    }
+
+    .center-button {
+        text-align: center;
+        font-size: 24px;
+        line-height: 28px;
+        font-weight: 700;
+        color: #ffffff;
+        background: linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%);
+        width: 360px;
+        display: inline-block;
+        border-radius: 50px;
+        padding: 22px 0px;
+        margin-top: 30px;
+    }
+
+    .center-button-1 {
+        border: 1px solid #cfcfcf;
+        text-align: center;
+        font-size: 18px;
+        line-height: 24px;
+        font-weight: 700;
+        color: #2F80ED;
+        width: 346px;
+        display: inline-block;
+        border-radius: 16px;
+        padding: 11px 0px;
+        margin-bottom: 8px;
+    }
+
+    .center-content {
+        text-align: center;
+        margin-top: 250px;
+    }
+
+    .center-content-1 {
+        text-align: center;
+        margin-top: 94px;
+    }
+
+    .center-content-2 {
+        text-align: center;
+        margin-top: 64px;
+    }
+
+    .center-image {
+        width: 320px;
+    }
+
+    .center-image-1 {
+        margin-top: 22px;
+        width: 320px;
+        margin-bottom: 16px;
+    }
+
+    .center-sub-link {
+        font-size: 13px;
+        line-height: 24px;
+        color: #2F80ED;
+        text-decoration: underline;
+
+    }
+
+    @media (max-width: 768px) {
+
+        nav img {
+            width: 120px;
+            height: 40px;
+            margin: 12px 0 12px 20px;
+            float: left;
+        }
+
+        .header-text {
+            margin: 20px 20px 20px 0px;
+        }
+
+        .center-button {
+            width: 340px;
+        }
+
+        .center-content {
+            margin-top: 200px;
+        }
+
+        .center-content-1 {
+            margin-top: 25px;
+        }
+
+        .center-content-2 {
+            margin-top: 32px;
+        }
+
+        .center-text {
+            line-height: 32px;
+            margin-bottom: 32px;
+            margin-left: 16px;
+            margin-right: 16px;
+        }
+    }
 
 
 </style>
-<body class="">
-	<nav class="navbar">
-    	<div class="desktop">
-        	<img src="../../../static/assets/v2/images/logo.png">
-        	<p class="header-text">Đăng xuất</p>
-    	</div>
-	</nav>
-    <div class="center-content-1">
-        <img src="../../../static/assets/v2/images/celeb-m.png" class="center-image">
-        <p class="center-text">Thanh toán thành công</p>
-        <p class="center-sub-text-1"><b>Mã kích hoạt của bạn sẽ được giao trong 24h tới</b><br> (Không tính thứ 7, chủ nhật và các ngày lễ)</p>
-        <p class="center-sub-text">Check email để xem thông tin chi tiết nhé!</p>
-
+{% endblock %}
+{% block scriptGTM %}
+<!-- Google Tag Manager -->
+<script>
+    (function(w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({
+            'gtm.start': new Date().getTime(),
+            event: 'gtm.js'
+        });
+        var f = d.getElementsByTagName(s)[0],
+            j = d.createElement(s),
+            dl = l != 'dataLayer' ? '&l=' + l : '';
+        j.async = true;
+        j.src =
+        'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-WQNZLV3');
+</script>
+<script>
+    (function(w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({
+            'gtm.start': new Date().getTime(),
+            event: 'gtm.js'
+        });
+        var f = d.getElementsByTagName(s)[0],
+            j = d.createElement(s),
+            dl = l != 'dataLayer' ? '&l=' + l : '';
+        j.async = true;
+        j.src =
+        'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-PLTDG4D');
+</script>
+<!-- End Google Tag Manager -->
+{% endblock %}
+{% block content %}
+<!-- Google Tag Manager (noscript) -->
+<noscript>
+    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WQNZLV3" height="0" width="0" style="display:none;visibility:hidden"></iframe>
+    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PLTDG4D" height="0" width="0" style="display:none;visibility:hidden"></iframe>
+</noscript>
+<!-- End Google Tag Manager (noscript) -->
+<nav class="navbar">
+    <div class="desktop">
+        <img src="{% static "assets/v2/images/logo.png" %}" alt="">
+        <!-- <p class="header-text">Đăng xuất</p> -->
     </div>
-</body>
+</nav>
+<div class="center-content-1">
+    <img src="{% static "assets/v2/images/celeb-m.png" %}" class="center-image" alt="">
+    <p class="center-text">Thanh toán thành công</p>
+    <p class="center-sub-text-1">Bạn đã trở thành thành viên Pro của ELSA!</p>
+    {% if is_success is None or is_success %}
+    {% else %}
+        <p class="center-sub-text">Chúng tôi đang thực hiện việc kích hoạt tài khoản của bạn, vui lòng chờ trong giây lát..</p>
+    {% endif %}
+</div>
+{% endblock %}
