@@ -145,6 +145,9 @@
             margin: -8px 0px 0px -15px;
             float: left;
         }
+        .card-number:focus,.card-cvc:focus,.card-year:focus,.card-month:focus {
+            box-shadow: none;
+        }
         .card-cvc {
             border: none;
             margin: -8px -10px 0px 0px;
@@ -726,8 +729,8 @@
                                 <div class="form-group">
                                     <label for="card-element">Card</label>
                                     <div id="card-element" class="card-element"> 
-                                        <div class="col-md-1 col-lg-1 col-sm-1 col-xs-1">
-                                            <i class="fa fa-credit-card card-icon"></i>
+                                        <div class="col-md-1 col-lg-1 col-sm-1 col-xs-1 card-icon">
+                                            <i class="fa fa-credit-card"></i>
                                         </div>
                                         <div class="col-md-5 col-lg-5 col-sm-5 col-xs-5">
                                             <input id="card_number" name="card_number" class="form-control card-number" placeholder="CARD NUMBER" required/>
@@ -898,8 +901,8 @@
     {%endif%}
     <script src="{% static "assets/v2/scripts/pay_with_paypal.js" %}?v=0.0.1"></script>
     <script src="https://js.stripe.com/v3/"></script>
-    <script src="{% static "assets/v2/scripts/stripe.js" %}?v=0.0.1"></script>
-    
+    <script src="{% static "assets/v2/scripts/stripe.js" %}?v=0.0.15"></script>
+    <script src="{% static "assets/v2/scripts/creditcard.js" %}?v=0.0.15"></script>
     <script>
         //load price from input BE
         // $('input[name=life_base_price]').val(prices.base_prices.lifetime_membership)
@@ -920,6 +923,53 @@
         //         });
         //     }, false);
         // }
+        $('.card-number').change(function () {
+            if(!isValid(this.value)) {
+                $('#card-error').text('Credit card is invalid!');
+            }
+            else {
+                $('#card-error').text('');
+            }
+            card=getCreditCardNameByNumber(this.value);
+            console.log(card);
+            if(card=='Visa') {
+                $('.card-icon').html('<i class="fa fa-cc-visa"></i>')
+            }
+            else if(card=='Mastercard') {
+                $('.card-icon').html('<i class="fa fa-cc-mastercard"></i>')
+            }
+            else if(card=='Discover') {
+                $('.card-icon').html('<i class="fa fa-cc-discover"></i>')
+            }
+            else if(card=='Amex') {
+                $('.card-icon').html('<i class="fa fa-cc-amex"></i>')
+            }
+            else if(card=='Mastercard') {
+                $('.card-icon').html('<i class="fa fa-cc-mastercard"></i>')
+            }
+            else {
+                $('#card-icon').text('<i class="fa fa-credit-card"></i>');
+            }
+        });
+        $('.card-cvc').change(function () {
+            number=$('.card-number').val();
+            if(!isSecurityCodeValid(number,this.value)) {
+                $('#card-error').text('CVC is invalid!');
+            }
+            else {
+                $('#card-error').text('');
+            }
+        });
+        $('.card-month, .card-year').change(function () {
+            month=$('.card-month').val();
+            year=$('.card-year').val();
+            if(!isExpirationDateValid(month,year)) {
+                $('#card-error').text('Card Expired!');
+            }
+            else {
+                $('#card-error').text('');
+            }
+        });
         $('.btn-cta').click(function () {
             var buttonText = jQuery(this).text();
             gtag('event', 'click', {
