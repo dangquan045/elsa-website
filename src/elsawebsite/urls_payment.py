@@ -29,12 +29,14 @@ urlpatterns = [
     url(r"^notify_paypal$", payment_views.PaypalNotify.as_view(), name="notify_paypal_post"),
     url(r"^notify_mojo$", payment_views.MojoNotify.as_view(), name="notify_mojo_post"),
     url(r"^notify_xendit$", payment_views.XenditNotify.as_view(), name="notify_xendit_post"),
+    # Stripe
+    url(r"^new-payment/thank-you/stripe", payment_views.StripeNotify.as_view(), name="return_stripe_get"),
+    url(r"^notify_stripe$", payment_views.StripeNotify.as_view(), name="notify_stripe_post"),
     # Fundiin
     url(r"^fundiin/update_tags$", fundiin.UpdateTag.as_view(), name="fundiin_update_tags"),
     url(r"^fundiin/update_payment$", fundiin.UpdateOrder.as_view(), name="fundiin_update_payment"),
     url(r"^fundiin/order_detail", fundiin.OrderDetail.as_view(), name="fundiin_order_detail"),
-    # Stripe
-    url(r"^purchase-stripe-onetime", payment_views.StripeOneTime.as_view(), name="purchase_stripe_onetime"),
+
     # ----- Landing page and payment page in one place using Ajax api to save lead (like promotion pages)
     url(r"^quantity-payment", landing_views.QuantityPayment.as_view(), name="quantity-payment"),
     url(r"^shopping_cart", landing_views.ShoppingCart.as_view(), name="shopping_cart"),

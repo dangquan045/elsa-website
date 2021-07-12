@@ -548,37 +548,25 @@ def get_stripe_token(amount_order, currency):
     return data
 
 
-def purchase_stripe_onetime(card, email, token):
-    headers = {
-        "elsa-access": settings.PAYMENT_ELSA_ACCESS,
-        "elsa-signature": settings.PAYMENT_ELSA_SIGNATURE,
-        "Content-Type": "application/json"
-    }
-
-    body = {
-        "card": card,
-        "email": email,
-        "id": token,
-    }
-
+def get_stripe_payment_detail(p_id):
     data = {
         "is_error": False,
         "message": "",
         "response": {}
     }
-    url = settings.PAYMENT_URL + '/payments/payment'
+    url = settings.PAYMENT_URL + '/payments/payment/' + p_id
 
     try:
-        resp = requests.post(url, headers=headers, json=body)
-        print(f'[purchase_stripe_onetime] {vars(resp)}')
+        resp = requests.get(url)
+        print(f'[get_stripe_payment_detail] {vars(resp)}')
     except Exception as e:
-        logger.exception(f"Call Purchase Stripe Onetime Error {str(e)}")
+        logger.exception(f"Call Create Payment Intent Token Error {str(e)}")
         data["is_error"] = True
         data["message"] = str(e)
         return data
 
     if resp.status_code != 200:
-        logger.exception(f"Call Purchase Stripe Onetime Error with status code {resp.status_code}")
+        logger.exception(f"Call Get Payment Detail {p_id} Error with status code {resp.status_code}")
         data["is_error"] = True
         data["message"] = f"Something error status code: {resp.status_code} - response: {resp.text}"
         return data
@@ -586,9 +574,9 @@ def purchase_stripe_onetime(card, email, token):
     try:
         resp_json = json.loads(resp.text)
     except Exception as e:
-        logger.exception(f"Purchase Stripe Onetime parse json is wrong {str(e)}")
+        logger.exception(f"Payment Intent Token parse json is wrong {str(e)}")
         data["is_error"] = True
-        data["message"] = f"Purchase Stripe Onetime json is wrong {str(e)}"
+        data["message"] = f"Parse Payment Intent Token json is wrong {str(e)}"
         return data
 
     data['message'] = "Successfully"

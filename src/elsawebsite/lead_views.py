@@ -454,10 +454,15 @@ class DiscountAPIStripeOnetime(DiscountMultiAPI):
         }
 
         if data['order_no']:
-            # order_no = f"{settings.STRIPE_METHOD}{crm_id}"
             order_no = data['order_no']
-            info = payment_portal.StripeOnetimeTweak.get_user_info(order_no)
-            print(f'[info] {info}')
+            membership, phone, c_email, discount_code, price_reducing_code, data_type, name, price, currency, lead_source, crm_id = payment_portal.StripeOnetimeTweak.get_user_info(order_no)
+            if len(data['email']) > 0:
+                c_email = data['email']
+                name = data['name']
+                session = payment_portal.StripeOnetimeTweak.combine_info(membership, phone, c_email, discount_code,
+                                                                         price_reducing_code, data_type, name, price,
+                                                                         currency, lead_source, crm_id)
+                payment_portal.StripeOnetimeTweak.create_order_no(json_data['token'], session)
             json_data['order_no'] = order_no
             json_data['token'] = order_no.replace(settings.STRIPE_METHOD, '')
             return json_data
@@ -466,12 +471,10 @@ class DiscountAPIStripeOnetime(DiscountMultiAPI):
         if not resp.get('is_error'):
             payment = resp.get('response')
             token = payment.get('id')
-            # ChobVykgBihaICk7B10+JjArF2weLV9WKRVW
             session = payment_portal.StripeOnetimeTweak.combine_info(data['membership'], data['phone'], data['email'], data['discount_code'],
                                                                      data['voucher'], data['type'], data['name'], str(amt),
                                                                      data["currency"], data['lead_source'], crm_id)
             json_data['order_no'] = payment_portal.StripeOnetimeTweak.create_order_no(token, session)
-            # stripeChobVykgBihaICk7B10+JjArF2weLV9WKRVW
             json_data['token'] = token
 
         return json_data

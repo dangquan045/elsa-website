@@ -329,7 +329,7 @@ class BasePaymentView(BaseView, s3.Converter):
                         fpt.send_to_fpt(customer_name, customer_email, _voucher_list,
                                         phone, str(_membership), method)
 
-            if method in [PAYPAL_METHOD, INSTAMOJO_METHOD, settings.XENDIT_METHOD]:
+            if method in [PAYPAL_METHOD, INSTAMOJO_METHOD, settings.XENDIT_METHOD, settings.STRIPE_METHOD]:
                 self.post_to_rev_tracking(order_no, discount_percent, voucher_list, customer_email, discount_code,
                                           membership, _membership_amount, formatted_date=formatted_date, device=device,
                                           price_reducing_code=price_reducing_code, method=method)

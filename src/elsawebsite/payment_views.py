@@ -19,7 +19,7 @@ from api.models import PaypalPending, PaypalPayment, MojoPayment, XenditPayment
 from elsawebsite.discount_plan import DiscountSecond, DiscountFirst, PACKAGES, BUY1GET1
 from elsawebsite.utils import email
 from elsawebsite.utils.currency_format import two_decimal_number
-from elsawebsite.utils.payment_portal import PayPalTweak, MojoTweak, XenditTweak
+from elsawebsite.utils.payment_portal import PayPalTweak, MojoTweak, XenditTweak, StripeOnetimeTweak
 from zohoelsa.models import LeadsGlobal
 from .baseviews import BasePaymentView, BasePaymentViewVN, BasePaymentViewPP
 from .utils import get_ip, get_device
@@ -1192,9 +1192,9 @@ class XenditNotify(MojoNotify):
                 try:
                     self.wait_for_voucher(order_no)
                 except:
-                    logger.exception('wait_for_voucher on payoo thankyou api')
+                    logger.exception('wait_for_voucher on xendit thankyou api')
                     return render(request, fail_template,
-                                  {"error_message": "Sorry, sytem timeout. Please contact us if you need support!"})
+                                  {"error_message": "Sorry, system timeout. Please contact us if you need support!"})
                 voucher_list = self.get_voucher_list(order_no)
                 if voucher_list:
                     customer_name = name
@@ -1782,55 +1782,69 @@ class PayooFix(PaymentFix):
             return self.base_payoo_order_id(request)
 
 
-class StripeOneTime(BasePaymentView):
-    def post(self, request):
+@log_api_method
+class StripeNotify(BasePaymentView):
+    _tweak = StripeOnetimeTweak
+    _method = settings.STRIPE_METHOD
+
+    def get(self, request):
+        """
+        Wait for voucher being created and show customer
+        :param request: crm_id
+        :return:
+        """
+        country = get_ip(request)
+        page_template = self.get_template(country)
+        fail_template = self.get_fail_template(country)
+
+        p_id = request.GET.get('id')
+
         try:
-            data = json.loads(request.body.decode('utf-8'))
-            print(f'StripeOneTime {data}')
-            logger.info(f"[INVESTIGATE]_1{__class__.__name__}:::: {data}")
-
-            # TODO: validate
-            is_valid = True
-            if not data['id']:
-                is_valid = False
-            if not data['email']:
-                is_valid = False
-            if not data['card']:
-                is_valid = False
-
-            # TODO: should double check data ?
-            if is_valid:
-                order_no = f"{settings.STRIPE_METHOD}{data['id']}"
-                membership, phone, c_email, discount_code, price_reducing_code, data_type, name, price, currency, lead_source, crm_id = payment_portal.StripeOnetimeTweak.get_user_info(order_no)
-
-            if not membership:
-                is_valid = False
-
-            if not is_valid:
-                return HttpResponse(json.dumps({'message': 'Missing params'}), content_type='application/json', status=400)
-
-            resp = payment_portal.purchase_stripe_onetime(data['card'], data['email'], data['id'])
+            resp = payment_portal.get_stripe_payment_detail(p_id)
             if not resp.get('is_error'):
-                result = resp.get('response')
-                print(result)
+                payment = resp.get('response')
+                if payment['status'] != 'succeeded':
+                    return render(request, fail_template,
+                                  {"error_message": "Your payment did not go through. Please try again"})
+                else:
+                    order_no = f"{settings.STRIPE_METHOD}{order_no}"
+                    try:
+                        self.wait_for_voucher(order_no)
+                    except:
+                        logger.exception('wait_for_voucher on stripe thankyou api')
+                        return render(request, fail_template,
+                                      {"error_message": "Sorry, system timeout. Please contact us if you need support!"})
+                    voucher_list = self.get_voucher_list(order_no)
+                    if voucher_list:
+                        customer_name = name
+                        customer_email = 'EMAIL'
+                        return render(request, page_template,
+                                      {'voucher_list': voucher_list, 'customer_email': customer_email, 'name': customer_name,
+                                       'is_subscription': None})
 
-                device = get_device(request)
-                voucher_list = self.success_payment(order_no=order_no, crm_id=crm_id, _type=data_type,
-                                     customer_name=name, customer_email=data['email'], phone=phone,
-                                     lead_source=lead_source, discount_code=discount_code, price_reducing_code=price_reducing_code,
-                                     membership=membership,quantity=1,amount=price,currency=currency,method=settings.STRIPE_METHOD,
-                                     payment_info=result, customer_country='',device=device)
-                print(voucher_list)
+        except:
+            logger.exception('get_stripe_payment_detail')
+            pass
 
-                return HttpResponse(
-                    content=json.dumps({}),
-                    content_type='application/json',
-                    status=200
-                )
-            else:
-                # TODO: handle fail case
-                return HttpResponse(json.dumps({'message': resp.get('message')}), content_type='application/json', status=400)
+        return render(request, fail_template,
+                      {"error_message": "Your payment did not go through. Please try again"})
 
-        except Exception as e:
-            logger.exception(e)
-            return HttpResponse(json.dumps({'message': str(e)}), content_type='application/json', status=400)
+    def post(self, request):
+        body = json.loads(request.body.decode('utf-8'))
+        logger.info(f'[StripeNotify] {data}')
+
+        event = body.get('event', '')
+
+        if data.get('event') == 'Succeeded':
+            data = body['data']
+            order_no = f"{self._method}{data['id']}"
+            membership, phone, c_email, discount_code, price_reducing_code, data_type, name, price, currency, lead_source, crm_id = self._tweak.get_user_info(order_no)
+            device = get_device(request)
+            voucher_list = self.success_payment(order_no=order_no, crm_id=crm_id, _type=data_type,
+                                                customer_name=name, customer_email=data['email'], phone=phone,
+                                                lead_source=lead_source, discount_code=discount_code, price_reducing_code=price_reducing_code,
+                                                membership=membership, quantity=1, amount=price, currency=currency, method=self._method,
+                                                payment_info=result, customer_country='', device=device)
+            logger.info(f'Stripe {crm_id} {order_no} {voucher_list}')
+
+        return HttpResponse('[accepted]')

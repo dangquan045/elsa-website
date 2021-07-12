@@ -1,6 +1,5 @@
 'use strict';
 
-var stripe = Stripe('pk_test_51IvgVsFCHl1SIGfYdUDl7A8vSoDN79L9ncjYflvs23YeQLORTJ3zB2moa25pKCQKvGRBsnpkGQY78pvLH4AJjUKB006VZC5A0r');
 var stripe_data = {};
 
 // Calls stripe.confirmCardPayment
@@ -94,48 +93,8 @@ var checkStripe = function () {
 
                 $('#stripe-form input[name="order_no"]').val(data['order_no']);
 
-                initStripe(json);
                 showModal();
             }
         }
     );
-};
-
-var initStripe = function (data) {
-    var elements = stripe.elements();
-    var style = {
-        base: {
-            color: "#32325d",
-            fontFamily: 'Arial, sans-serif',
-            fontSmoothing: "antialiased",
-            fontSize: "16px",
-            "::placeholder": {
-                color: "#32325d"
-            }
-        },
-        invalid: {
-            fontFamily: 'Arial, sans-serif',
-            color: "#fa755a",
-            iconColor: "#fa755a"
-        }
-    };
-
-    var card = elements.create("card", {style: style});
-    // Stripe injects an iframe into the DOM
-    card.mount("#card-element");
-
-    card.on("change", function (event) {
-        // Disable the Pay button if there are no card details in the Element
-        document.querySelector("button").disabled = event.empty;
-        document.querySelector("#card-error").textContent = event.error ? event.error.message : "";
-    });
-
-    var form = document.getElementById("stripe-form");
-    form.addEventListener("submit", function (event) {
-        event.preventDefault();
-        // Complete payment when the submit button is clicked
-        // var email = $('#stripe-form input[name="email"]').val();
-        // payWithCard(data.token, data.order_no, email, card);
-        console.log(card)
-    }, false);
 };
