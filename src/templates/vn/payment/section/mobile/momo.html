@@ -1,24 +1,18 @@
 {% load static %}
-<label for="select-momo" class="select-method row momo"
-        style="border-bottom: 1px solid #EEE; margin: 0 -16px 0 -16px;">
-    <div class="method" style="height: auto;">
-        <input id="select-momo" type="radio" name="method" value="2" style="margin: 29px 10px 0 -20px;">
-        <div class="circle" style="margin: 15px 8px 0 3px;">
-            <img src="{% static "assets/img/payment/momo.png" %}" style="width:22px;">
+<label class="row" for="select-momo">
+    <div class="method momo" style="height:auto;">
+        <input id="select-momo" type="radio" name="method" value="2" style="margin-top: 26px;"/>
+        <div class="circle">
+            <img src="{% static "assets/img/payment/momo.png" %}"/>
         </div>
         <div class="description momo-desc">
-            <p style="font-size: 13px;">
-                Thanh toán qua MoMo
-            </p>
-            <p style="margin: -4px 0 3px 48px; font-size: 12px;">
-                <span class="highlight-desc">Nhận mã ngay </span>khi thanh toán thành công. <br/>
-            </p>
-                {% if membership == "one_year_credit" or membership == 'lifetime_membership' %}
-                    <p style="margin: -2px 0 3px 48px; font-size: 12px;">
-                {% include "vn/payment/section/display_momo_discount.html" %}
-            </p>
-                {% endif %}
-
+            <p class="title">Thanh toán qua MoMo</p>
+            <p class="sub-title-1"><b>Nhận mã ngay</b> khi thanh toán thành công.</p>
+            {% if membership == "one_year_credit" or membership == 'lifetime_membership' %}
+                <p class="sub-title-2">
+                    {% include "vn/payment/section/display_momo_discount.html" %}
+                </p>
+            {% endif %}
         </div>
     </div>
 </label>

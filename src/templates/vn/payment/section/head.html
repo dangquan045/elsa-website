@@ -22,7 +22,7 @@
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
     <link href="https://fonts.googleapis.com/css?family=Open+Sans&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css?family=Gloria+Hallelujah&display=swap" rel="stylesheet">
-    <link href="{% static "assets/css/payment-template.css" %}?v=0.0.13" rel="stylesheet">
+    <link href="{% static "assets/css/payment-template-new.css" %}?v=0.0.13" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/css/select2.min.css" rel="stylesheet" />
 
     <script src="{% static "assets/v2/scripts/vendor.js" %}"></script>
@@ -32,6 +32,11 @@
 
     {% endblock %}
     <style>
+        .select2-container--default .select2-selection--single {
+            background-color: #ECECF2;
+             border: none;
+            border-radius: 5px;
+        }
         .black-text {
             color: black !important;
         }
@@ -42,28 +47,21 @@
             }
         }
         .select2-container {
-            width: 90%!important;
-            margin: 0 10px;
+            width: 100%!important;
+            margin-bottom: 8px;
         }
-        .select2-container--open .select2-dropdown {
-            left: -10px;
-        }
-
-    </style>
-    <style>
         .elsa-svg.icon-payoo {
             background-image: url({% static "assets/v2/images/payoo-logo.png" %});
             width: 44px;
             height: 24px;
         }
-    
+
         .elsa-svg.icon-momo {
             background-image: url({% static "assets/v2/images/momo-logo.png" %});
             width: 30px;
             height: 30px;
         }
-    </style>
-    <style>
+
         .label-time {
             display: inline-block;
             position: relative;
@@ -75,11 +73,11 @@
             border-radius: 5px;
             margin: 5px;
         }
-    
+
         .label-time .text {
             font-size: 18px;
         }
-    
+
     </style>
     <script>
         $(document).ready(function () {

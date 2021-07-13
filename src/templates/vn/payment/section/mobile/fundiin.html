@@ -1,16 +1,14 @@
 {% load static %}
-<label for="select-fundiin" class="select-method row fundiin" style="border-bottom: 1px solid #EEE; margin: 0 -16px 0 -16px;">
-    <div class="method" style="height: auto;">
-        <input id="select-fundiin" type="radio" name="method" value="7" style="margin: 12px 10px 0 -20px;">
-        <div class="circle" style="margin: 3px 8px 0 3px;">
-            <img src="{% static "assets/v2/images/fundiin-logo.png" %}" style="width:22px;">
+<label class="row" for="select-fundiin">
+    <div class="method fundiin" style="height:auto;">
+        <input id="select-fundiin" type="radio" name="method" value="7" style="margin-top: 19px;"/>
+        <div class="circle">
+            <img src="{% static "assets/v2/images/fundiin-logo.png" %}" style="width: 40px; margin-top: 20px;"/>
         </div>
         <div class="description fundiin-desc">
-            <p style="font-size: 13px;">
-                Trả sau 3 kỳ miễn lãi qua Fundiin
-            </p>
-            <p style="margin: -4px 0 3px 48px; font-size: 12px;">
-                <span>≈ <span  style="font-weight: 600;" id="fundiin-price"></span>
+            <p class="title">Trả sau 3 kỳ miễn lãi qua Fundiin</p>
+            <p class="sub-title-1">
+                <span>≈ <span style="font-weight: 600;" id="fundiin-price"></span>
                 <span style="font-weight: 600;">đ x 3 kỳ</span> với <span class="highlight-desc" style="color: #47C5F6; font-weight: 600;">Fundiin</span>&nbsp;
                 <a href="javascript:;" onclick="$('#fundiin-detail').modal('show');">tìm hiểu (?)</a></span>
             </p>
@@ -19,6 +17,6 @@
 </label>
 <style>
     #fundiin-img {
-        max-width: 275px;
+        max-width: 375px;
     }
 </style>
