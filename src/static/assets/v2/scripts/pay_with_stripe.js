@@ -31,7 +31,9 @@ var payWithCard = function (token) {
         },
         error: function (jqXhr, textStatus, errorThrown) {
             stopLoadingL();
-            alert(jqXhr.responseJSON.detail);
+            $('#pay-error').show();
+            $('#pay-error').text(jqXhr.responseJSON.detail);
+            setTimeout(function() { $("#pay-error").fadeOut(1500); }, 4000);
         }
     });
 };
