@@ -1328,6 +1328,7 @@
         $('#signup-btn').click(function (event) {
             event.preventDefault();
             console.log($("#signup-form"));
+            const email = document.getElementById('signin_email').value;
             const password = document.getElementById('signup_password').value;
             const conf_password = document.getElementById('confirm_signup_password').value;
             if (password != conf_password) {
@@ -1349,6 +1350,7 @@
                 }),
                 success: function (response) {
                     window.session_token = response.session_token;
+                    $('#email').val(email);
                     showModal();
                 },
                 contentType: 'application/json',
@@ -1363,6 +1365,7 @@
         });
 
         $('#signin-btn').click(function (event) {
+            const email = document.getElementById('signin_email').value;
             event.preventDefault();
             loadingL();
             $.ajax({
@@ -1379,6 +1382,7 @@
                 }),
                 success: function (response) {
                     window.session_token = response.session_token;
+                    $('#email').val(email);
                     showModal();
                 },
                 contentType: 'application/json',
