@@ -52,3 +52,6 @@ class XenditOrder(PaymentOrder):
 
 class StripeSubOrder(PaymentOrder):
     pass
+
+class StripeOnetimeOrder(PaymentOrder):
+    pass

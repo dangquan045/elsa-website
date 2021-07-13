@@ -31,10 +31,13 @@ urlpatterns = [
     url(r"^notify_mojo$", payment_views.MojoNotify.as_view(), name="notify_mojo_post"),
     url(r"^notify_xendit$", payment_views.XenditNotify.as_view(), name="notify_xendit_post"),
     url(r"^notify_stripe_subscription$", payment_views.StripeSubNotify.as_view(), name="notify_stripe_sub_post"),
+    # Stripe
+    url(r"^new-payment/thank-you/stripe", payment_views.StripeNotify.as_view(), name="return_stripe_get"),
+    url(r"^notify_stripe$", payment_views.StripeNotify.as_view(), name="notify_stripe_post"),
     # Fundiin
     url(r"^fundiin/update_tags$", fundiin.UpdateTag.as_view(), name="fundiin_update_tags"),
-	url(r"^fundiin/update_payment$", fundiin.UpdateOrder.as_view(), name="fundiin_update_payment"),
-	url(r"^fundiin/order_detail", fundiin.OrderDetail.as_view(), name="fundiin_order_detail"),
+    url(r"^fundiin/update_payment$", fundiin.UpdateOrder.as_view(), name="fundiin_update_payment"),
+    url(r"^fundiin/order_detail", fundiin.OrderDetail.as_view(), name="fundiin_order_detail"),
 
     # ----- Landing page and payment page in one place using Ajax api to save lead (like promotion pages)
     url(r"^quantity-payment", landing_views.QuantityPayment.as_view(), name="quantity-payment"),
@@ -79,5 +82,6 @@ urlpatterns = [
     url(r"^check-discount-xendit$", lead_views.DiscountAPIXendit.as_view(), name="check-discount-xendit"),
     url(r"^check-discount-qr$", lead_views.DiscountPayooQRCode.as_view(), name="check-discount-qr"),
     url(r"^check-discount-fundiin$", lead_views.DiscountAPIFundiin.as_view(), name="check-discount-fundiin"),
+    url(r"^check-discount-stripe-onetime", lead_views.DiscountAPIStripeOnetime.as_view(), name="check-discount-stripe"),
     url(r"^exchange_crm_id$", baseviews.ExchangeCrm.as_view(), name="exchange_crm_id"),
 ]
