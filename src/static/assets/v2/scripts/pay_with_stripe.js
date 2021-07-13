@@ -2,6 +2,7 @@
 
 var stripe_data = {};
 var sub_stripe_payment = {}
+var products = []
 var payWithCard = function (token) {
     var cvc = Number($('#cvc').val());
     var json = {
@@ -57,7 +58,7 @@ var onetimeStripeOrder = function (_crm_id, _voucher, _currency, _web_tracking_l
                     'order_no': data['order_no'],
                     'crm_id': data['crm_id']
                 };
-                Object.assign(stripe_data, {[_package]: json});
+                Object.assign(stripe_data, { [_package]: json });
 
                 $('#stripe-form input[name="order_no"]').val(data['order_no']);
             }
@@ -71,7 +72,7 @@ var onetimeStripeOrder = function (_crm_id, _voucher, _currency, _web_tracking_l
 }
 var subStripeOrder = function (_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price) {
     var membership_ = _package;
-    $.ajax({
+    return $.ajax({
         type: "GET",
         url: '/payment/get-stripe-sub_order',
         data: {
@@ -89,30 +90,38 @@ var subStripeOrder = function (_crm_id, _voucher, _currency, _web_tracking_lead_
         success: function (data) {
             callback_create_stripe_order(data, membership_)
         }
+    }).fail(function () {
+        console.log("error");
     });
 }
-var callback_create_stripe_order = function (data, membership_) {
-    // alert(data);
-    // button.button('reset');
-    stopLoadingL();
+
+var callback_create_stripe_order = function (data, membership) {
+    sub_stripe_payment.orderId = data
 }
 
 function getProducts() {
     var url_products = 'https://payment-stag.elsanow.co/payments/products?type=' + type_product + '&codes=' + DISCOUNT_CODE;
-    $.get(
+    return $.get(
         url_products,
         function (data) {
             products = data;
+            var product = data.find(x => x.package === 'one_year_membership');
+            sub_stripe_payment.productId = product.id
         }
     ).fail(function () {
         console.log("error");
     });
 }
 
+function convertMembershipToPackage(membership)
+{
+
+}
+
 function getPayments() {
     var url_payment = 'https://payment-stag.elsanow.co/account/payments';
     var token = 'OGHo/O0SG/hLYs0TXTitMLs1mqKKU4e/Sk9oNoJjSB4Q0C7YKgnWTZCbMy51Tl4hbLN4HNyYwgrMR0831YrHr8srHNFD/CzvE7AgZJpdj9UDGGK1EtqHe5uY7PaMwxNr0dSK8gYadmIlEKPjAtEYC87bmUtV60fRynVN8VnPxUQM5yI8r8OoujvRXgFbV6w+0rf9AIIsOX+AfZetOslGtw==';
-    $.ajax({
+    return $.ajax({
         url: url_payment,
         type: "GET",
         beforeSend: function (xhr) {
@@ -120,11 +129,23 @@ function getPayments() {
             xhr.setRequestHeader('store', 'stripe');
         },
         success: function (resp) {
-            console.log(resp)
         },
     }).fail(function () {
         alert("error");
+      
     });
+}
+async function subStripeOrderAsync(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price) {
+    loadingL();
+    try {
+        let resp = await getProducts();
+        resp = await getPayments();
+        resp = await subStripeOrder(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price)
+    }
+    catch (error) {
+        console.log(error)
+    }
+    stopLoadingL();
 }
 
 var checkStripe = function () {
@@ -149,9 +170,7 @@ var checkStripe = function () {
     if (_package === 'lifetime_membership') {
         onetimeStripeOrder(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price)
     } else {
-        getProducts();
-        getPayments();
-        subStripeOrder(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price)
+        subStripeOrderAsync(_crm_id, _voucher, _currency, _web_tracking_lead_source, _package, _price)
     }
 };
 
@@ -200,21 +219,69 @@ $("document").ready(function () {
     $('#stripe-form').on('submit', function (event) {
         event.preventDefault();
         var _package = $('#stripe-form input[name="item_name"]').val();
+        var _card_number = $('#stripe-form input[name="card_number"]').val();
+        var _month = $('#stripe-form input[name="month"]').val();
+        var _year = $('#stripe-form input[name="year"]').val();
+        var _cvc = $('#stripe-form input[name="cvc"]').val();
         loadingL();
-        $.post(
-            '/payment/check-discount-stripe-onetime',
-            {
-                'crm_id': stripe_data[_package]['crm_id'],
-                'order_no': stripe_data[_package]['order_no'],
-                'email': $('#email').val(),
-                'name': $('#name').val(),
-            },
-            function (data, status, xhr) {
-                if (data['token']) {
-                    payWithCard(data['token']);
+        if (_package === 'lifetime_membership') {
+            $.post(
+                '/payment/check-discount-stripe-onetime',
+                {
+                    'crm_id': stripe_data[_package]['crm_id'],
+                    'order_no': stripe_data[_package]['order_no'],
+                    'email': $('#email').val(),
+                    'name': $('#name').val(),
+                },
+                function (data, status, xhr) {
+                    if (data['token']) {
+                        payWithCard(data['token']);
+                    }
                 }
-            }
-        );
+            );
+        } else {
+            console.log(sub_stripe_payment)
+            var cvc = Number($('#cvc').val());
+            var json = {
+                'email': $('#email').val(),
+                'card': {
+                    "cvc": cvc,
+                    "exp_month": $('#month').val(),
+                    "exp_year": $('#year').val().substr(-2),
+                    "name": $('#name').val(),
+                    "number": Number($('#card_number').val().replace(/ /g, ''))
+                },
+                'order_id': sub_stripe_payment.orderId,
+                'payment_method_id': sub_stripe_payment.paymentId,
+                'product_id': sub_stripe_payment.productId,
+                'return_url': ''
+            };
+            if (cvc === 0) delete json.card.cvc;
+            var token = getSessionToken();
+            $.ajax({
+                url: 'https://payment-stag.elsanow.co/account/subscription',
+                dataType: 'json',
+                type: 'post',
+                contentType: 'application/json',
+                data: JSON.stringify(json),
+                beforeSend: function (xhr) {
+                    xhr.setRequestHeader('x-session-token', token);
+                    xhr.setRequestHeader('store', 'stripe');
+                },
+                success: function (data, textStatus, jQxhr) {
+                    console.log(data);
+                    stopLoadingL();
+                    // TODO: handle payment status
+                },
+                error: function (jqXhr, textStatus, errorThrown) {
+                    stopLoadingL();
+                    // TODO: show friendly error
+                    console.log(errorThrown);
+                }
+            });
+        }
+
+
     });
 
 });
