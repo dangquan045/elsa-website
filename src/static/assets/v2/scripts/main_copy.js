@@ -127,7 +127,7 @@ function getPayments() {
     });
 }
 var showModal = function(){
-    $("#js-elsa-signup").modal('hide');
+
     var e=$(this).data("type");
     if (!e) {
         e = $(this).attr('data-type');
@@ -139,20 +139,6 @@ var showModal = function(){
         $(".item").filter('[data-type="' + e + '"]').addClass("active")
     $("#js-elsa-upgrade").modal("show");
 }
-
-var showLoginModal = function () {
-
-    if (!window.session_token) {
-
-        $("#js-elsa-signup").modal("show");
-    } else {
-
-        $("#js-elsa-signup").modal('hide');
-        showModal();
-    }
-}
-
-
 
 
 $("document").ready(function () {
@@ -187,7 +173,7 @@ $("document").ready(function () {
         $("#elsa-paypal").on("click", function () {
             check_paypal(true, $(this));
         }),
-        $(".select-plan").on("click", showLoginModal),
+        // $(".select-plan").on("click", showLoginModal),
         $(".btn-download").on("click", function () {
             var t = "https://itunes.apple.com/us/app/elsa-speak/id1083804886";
             "Android" === e.isMobile() && (t = "https://play.google.com/store/apps/details?id=us.nobarriers.elsa"),
