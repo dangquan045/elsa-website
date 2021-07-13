@@ -1256,12 +1256,13 @@ class XenditNotify(MojoNotify):
 @log_api_method
 class StripeSubNotify(XenditNotify):
     _tweak = StripeSubTweak
-    _method = 'stripe'
+    _method = settings.STRIPE_METHOD
     def get(self, request):
-        pass
+        page_template = 'pages/payment/thank-you-stripe.html'
+        return render(request, page_template, {})
     
     def post(self, request):
-        data = json.loads(request.body.decode('utf-8'))
+        data = json.loads(request.body.decode('utf-8')).get('data')
         payment_request_id = data.get('order_id')
         payment_info = {}
         quantity = data.get('quantity') or 1
@@ -1270,13 +1271,15 @@ class StripeSubNotify(XenditNotify):
         phone = ''
         amount = data.get('amount')
         currency = data.get('currency') or self._default_currency
+        status = data.get('status')
         order_no = self.get_order_no(payment_request_id, payment_info)
         
         crm_id, membership, phone, c_email, discount_code, price_reducing_code, data_type, name, lead_source = \
             self._tweak.get_user_info(order_no)
         customer_email = c_email
         customer_name = name
-        self.success_payment_stripe_sub(order_no, crm_id, data_type, customer_name, self._country_code,
+        if status == 'active':
+            self.success_payment_stripe_sub(order_no, crm_id, data_type, customer_name, self._country_code,
                                                 customer_email, phone,
                                                 lead_source, discount_code, price_reducing_code, membership,
                                                 quantity,
